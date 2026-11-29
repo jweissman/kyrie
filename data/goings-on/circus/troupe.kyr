@@ -77,9 +77,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Greets "A broad-shouldered woman in a man's coat and gaiters, with a curry-comb in one hand and an apple in the other, is grooming an old grey horse who is pretending not to notice. 'Wilhelmina Ostrander,' she says. 'Billie. I keep the horses: the four ponies and His Lordship here, Bucephalus, who keeps himself. My father was a drover. I've been kicked by everything with legs.' She hands the horse the apple. 'Don't feed him. He'll tell you he's starving. He's lying.'".
     Greets again "Billie Ostrander nods without stopping what her hands are doing.".
   }
-  Species circus_horse "an old grey horse" like horse tame described "A tall grey horse, almost white with age, with a Roman nose, a plume holder on his bridle, and the bearing of a retired general who has heard better speeches.".
+  Species circus_horse "a grey horse" like horse tame described "A tall grey horse, almost white with age, with a Roman nose, a plume holder on his bridle, and the bearing of a retired general who has heard better speeches.".
   Person bucephalus "Bucephalus" at tober_a {
-    Role "the circus's old grey horse". Species circus_horse. Peaceable. Pronouns he.
+    Role "the circus's old grey horse". Species circus_horse. Variant elder. Peaceable. Pronouns he.
     Greets "Bucephalus looks at you down the length of his nose, decides you have no apples, and looks at the horizon instead.".
   }
   Person quirk "Sidney Quirk" at tober_a {

@@ -70,7 +70,7 @@ describe('a creature of its kind, varied', () => {
       .toThrow(/two variations of its age/);
     expect(() => new Content('x').createCreature(ItemCatalog.canon, 'r', { raceId: 'wolf', variations: ['purple'] }, 'r')).toThrow(/purple/);
   });
-  it('is laid on by its country: frost where the winters are long, and none where nothing hints at it', () => {
+  it('is laid on by its country: frost where the winters are long, and only what hints at a mild meadow there', () => {
     const wolf = { species: 'wolf', count: 2, label: 'the wolves', role: 'a wolf', nature: 'wild' };
     const draws = Array.from({ length: 60 }, (_, i) => new Draw(`v${i}`));
     const cold = draws.map(d => RegionEcology.varied(wolf, { habitat: 'snow', climate: 'cold' }, d));
@@ -78,7 +78,10 @@ describe('a creature of its kind, varied', () => {
     expect(cold.every(b => !b.variations?.includes('marsh'))).toBe(true);
     const mild = Array.from({ length: 60 }, (_, i) => RegionEcology.varied(wolf, { habitat: 'meadow',
       climate: 'temperate' }, new Draw(`m${i}`)));
-    expect(mild.every(b => !b.variations)).toBe(true);
+    const meadow = Object.entries(CreatureVariants.variations).filter(([, v]) => v.hint?.includes("'meadow'"))
+      .map(([id]) => id);
+    expect(mild.every(b => (b.variations ?? []).every(v => meadow.includes(v)))).toBe(true);
+    expect(mild.some(b => b.variations?.includes('meadowbred'))).toBe(true);
   });
   it('holds only what Kyr has: each variation\'s traits and abilities are known ones, on a kind of creature', () => {
     for (const [id, v] of Object.entries(CreatureVariants.variations)) {

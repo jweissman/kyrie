@@ -48,3 +48,48 @@ Feature: Creatures with lore
       (handoff-beta.md) and never filed | mission-22/handoff-beta.md; srd-proving-cases.md
     Status: open (25 Nov)
     When: rules
+
+  Scenario: The bestiary's census holds its ratchet
+    Spec: test/small/bestiary-census.test.ts
+    In: the bestiary census
+    Test: is no worse than its ratchet
+
+  Scenario: A beast bred in its country, in every habitat
+    Spec: test/small/variants-by-country.test.ts
+    In: the variations of the country
+    Test: lays a variation of its country on what dens in every habitat
+
+  Scenario: The axis of challenge spans a kind's danger within the budget spent on it
+    Spec: test/small/variants-by-country.test.ts
+    In: the axis of challenge
+    Test: lays the greater only where a budget is spent on it, and within it
+
+  @OR-3700 @P3 @requirement
+  Scenario: A local kind cannot be written like a composed base
+    Wanted: A local kind cannot be written like a composed base: Kyr's `Species x "…" like lion` takes one ident, so a
+      story's kind with its own words (the circus's old lion, the menagerie's young owlbear) lays its variations on
+      each Person instead (Variant elder.). The language lane's: `like lion/elder`, or `like lion, elder`, so the kind
+      carries them | the bestiary builder, 29 November (the compound names melted)
+    Status: open (29 Nov)
+    How: a requirement of Kyr.ohm's LocalSpecies (the language lane); acceptance: the nine melted kinds say their
+      variations on the kind, and the bestiary census's compound names stay 0
+    When: M22-beta, Language
+
+  @OR-3701 @P3 @requirement
+  Scenario: A giant's rock is thrown and caught as a thrown thing
+    Wanted: A giant's rock is thrown and caught as a thrown thing: Hurl a rock is struck as the giant's blow with its
+      extra harm, and its Huge reach carries it over a side's front; the SRD's range and rock catching wait on thrown
+      things in a fight | the bestiary builder, 29 November (giants as a size)
+    Status: open (29 Nov)
+    How: a requirement; acceptance: a giant throws at range, and one who catches rocks may catch it (a save)
+    When: rules
+
+  @OR-3702 @P3 @requirement
+  Scenario: The variations of challenge are measured, not estimated
+    Wanted: The variations of challenge are measured, not estimated: lesser 0.6, greater 1.75, dread 3, great 1.75,
+      giant 3 and the brood-mother 1.5 are the bestiary builder's estimates from the measured great rat, centipede and
+      snake; `bin/kyrie bestiary challenge` should measure each on a few kinds | the bestiary builder, 29 November
+    Status: open (29 Nov)
+    How: a requirement; acceptance: data/catalog/challenge.json holds wolf/greater, bear/paragon and the like, and the
+      factors are read from them
+    When: M22-beta, World

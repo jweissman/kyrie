@@ -99,9 +99,9 @@ Module circus "Wapshott's Peregrine Circus" {
 
   // ── Cordelia: inside the company, or across the court ──────────────────────────────────────────────────────
   Relation lionLent(group). Relation lionHere(group).
-  Species old_lion "an old lion" like lion tame described "A lion with a grey muzzle, a torn ear and a mane gone thin and pale, nearly blind, who moves like a great tired dog and lies down wherever he stops.".
+  Species tober_lion "a lion" like lion tame described "A lion with a grey muzzle, a torn ear and a mane gone thin and pale, nearly blind, who moves like a great tired dog and lies down wherever he stops.".
   Person neb "Nebuchadnezzar" at tober_a {
-    Role "an old blind lion". Species old_lion. Peaceable. Pronouns he.
+    Role "an old blind lion". Species tober_lion. Variant elder. Peaceable. Pronouns he.
     Greets "The old lion lifts his head toward your voice, and breathes in your smell for a long time, and lays his head down again, satisfied, as if you would do.".
   }
   Initially Assert offstage(neb).

@@ -34,9 +34,9 @@ Module players "The players on the green" {
     Role "the players' clown". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
     Greets "A thin man with a face like a folded napkin is lying on his back on the ground with a bear's head on his stomach. He raises one hand without moving anything else. 'Mind her,' he says. 'She is asleep, and she is a duchess when she wakes.'".
   }
-  Species dancing_bear "an old dancing bear" like bear tame described "A big brown bear, grey about the muzzle, with a leather collar and no teeth to speak of. She smells of honey and wet straw.".
+  Species dancing_bear "a dancing bear" like bear tame described "A big brown bear, grey about the muzzle, with a leather collar and no teeth to speak of. She smells of honey and wet straw.".
   Person the_bear "Patience" at green {
-    Role "the players' bear". Species dancing_bear. Peaceable. Pronouns she.
+    Role "the players' bear". Species dancing_bear. Variant elder. Peaceable. Pronouns she.
     Greets "Patience ambles to the end of her rope to see who you are, and goes through your hands for honey.".
   }
   Thing wagon "the players' wagon" at green {

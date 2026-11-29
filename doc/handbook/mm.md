@@ -3351,76 +3351,90 @@ Inanimate Nature: Immune to charm, immune to fear, immune to stun, immune to sle
 
 ## Variations
 
-A creature is its kind with any of these laid over it, one of each axis: an old great rat, a frost wolf, a great brood-mother of the cave spiders. An author gives them in a Person (Variant elder.); a generated country lays them on what dens where the hint holds.
+A creature is its kind with any of these laid over it, one of each axis: an old great rat, a frost wolf, a great brood-mother of the cave spiders. An author gives them in a Person (Variant elder.); a generated country lays them on what dens where it says, and the deep on what it fields by its depth, the more dangerous ones within the danger it spends on them.
 
-| Variation | Axis | Called | What is seen | Adds | Laid on where |
+| Variation | Axis | Called | What is seen | Adds | Where it is met |
 |---|---|---|---|---|---|
-| young | age | young | not yet grown: quick, unsure of itself, and readier to run | Strength -2, Constitution -2, Dexterity +1, health -1 a level | only by an author |
-| elder | age | old | grey and scarred, the one the others make way for, and the last to run | Strength +1, Constitution +2, Dexterity -1, Wisdom +2, health +1 a level, Stout Constitution | only by an author |
-| runt | size | runt | small for its kind, and the quicker for it | Strength -2, Constitution -1, Dexterity +2, health -1 a level | only by an author |
-| great | size | great | twice the size of the rest of its kind | Strength +3, Constitution +2, Dexterity -2, health +2 a level | only by an author |
-| brood_mother | role | brood-mother | swollen and slow, keeping to her eggs and not leaving them | Strength +1, Constitution +3, Dexterity -2, health +3 a level | only by an author |
-| drove | breed | drove | a small working dog, quick on its feet and accustomed to the road | — | only by an author |
-| pack_leader | role | lead | the one the rest follow, and watch | Strength +1, Constitution +1, Charisma +2, health +1 a level, Berserker Rage | only by an author |
-| frost | region | frost | thick-coated and pale, bred where the winters are long | Frost adapted | #climate == 'cold' \|\| #habitat == 'snow' |
-| marsh | region | fen | dark and slick with the mud of the fens it was bred in | Marsh adapted | #habitat == 'fen' |
-| sunburnt | region | sun-scorched | lean and dun-coloured, bred where the sun is hard | Fire lineage | #climate == 'arid' |
-| cave | haunt | cave | of the deep dark: pale, long in the leg, at home where nothing sees | Dexterity +1 | #habitat == 'cave' \|\| #habitat == 'barrow' \|\| #habitat == 'ruin' |
-| starving | disposition | starving | ribs showing; it will not wait to be sure of you | Strength -1, Constitution -2, Dexterity +1, Berserker Rage | #habitat == 'snow' \|\| #habitat == 'fells' \|\| #habitat == 'heights' |
-| blighted | corruption | blighted | something has got into it: patchy, weeping, and wrong in the way it moves | Constitution +1, Charisma -3, Poison lineage | #habitat == 'barrow' \|\| #habitat == 'ruin' |
-| skeletal | undeath | skeletal | bare bone held together by what raised it, nothing in its eye-pits but a faint light | Strength -2, Constitution -3, Undead Nature, Bloodless | only by an author |
-| skeletal_held | undeath | skeletal | bare bone held together by what raised it, nothing in its eye-pits but a faint light | Strength -2, Constitution -3, Undead Nature, Bone Resilience | only by an author |
-| spectral | undeath | spectral | a cold grey shape of what it was, which blows go through | Undead Nature, Ethereal Form | only by an author |
-| vampiric | undeath | vampiric | pale and red-mouthed, quicker than it was alive, and hungry for blood | Strength +1, Dexterity +1, Charisma +2, Wisdom +1, Constitution -1, Undead Nature, Regeneration, Vampiric Touch, Charm Person, Dominate Person | only by an author |
-| zombie | undeath | rotting | dead flesh walking, slow and stinking, falling apart as it comes | Dexterity -2, Intelligence -4, Wisdom -2, Undead Nature, Infect | only by an author |
-| custodian | role | custodian | set to keep a place, with a sweep of the arm and a chain for whoever will not go | Sweeping Strike | only by an author |
-| clay | material | clay | made of clay: red-brown, smooth when wet and cracking when dry | Constitution +2, Dexterity -1 | only by an author |
-| stone | material | stone | made of stone: grey, rough-dressed | Constitution +3, Dexterity -2 | only by an author |
-| iron | material | iron | made of iron: grey-black, rust at the seams | Constitution +4, Dexterity -3, Strength +1 | only by an author |
-| wood | material | wood | made of wood: grained, brown to grey | Constitution +1, Strength -1 | only by an author |
-| gold | material | gold | made of gold: deep yellow that does not dull | Constitution +5, Dexterity -4, Strength +2 | only by an author |
-| bone | material | bone | made of bone: yellow-white, porous at the ends | Constitution +2, Dexterity -1, Strength +1 | only by an author |
-| crystal | material | crystal | made of crystal: clear, with the light caught in it | Constitution +3, Dexterity -2, Intelligence +1 | only by an author |
-| silver | material | silver | made of silver: white and bright, blackening in the air | Constitution +4, Dexterity -3, Charisma +1, Wisdom +1 | only by an author |
-| glass | material | glass | made of glass: clear or green, sharp where it breaks | Constitution +1, Charisma +2, Intelligence +1 | only by an author |
-| platinum | material | platinum | made of platinum: grey-white and very heavy | Constitution +5, Dexterity -4, Strength +2, Charisma +1 | only by an author |
-| barrow | breed | barrow | of the old breed of the barrows: quick, grey and long-nailed, its bite and claws stiffening what they touch | Strength +2, Dexterity +4, Intelligence +3, Wisdom +5, Charisma +7 | only by an author |
-| royal | breed | royal | one of the kings of the barrows, laid in his grave-goods and embalmed to keep: tall and heavy-handed, slow, and so terrible to see that the living stand still before him | Strength +12, Dexterity +2, Constitution -2, Intelligence -4, Wisdom +2, Charisma +10, Despair | only by an author |
-| fell | breed | fell | of the fell breed: as heavy as a bear and as quick as an owl, with a hug that breaks bones | Strength +4, Dexterity +4, Constitution +10, Intelligence -1, Wisdom +9, Charisma +7 | only by an author |
-| long | breed | long | as long as a man, of the old drains and the warm dark: its bite numbs, and goes on numbing after | Strength +4, Dexterity +8, Constitution +5, Wisdom +5, Charisma -2 | only by an author |
-| midden | breed | midden | of the middens and the drains, the size of a dog: its bite carries the filth fever | Strength +6, Dexterity +7, Constitution +6, Intelligence -2, Wisdom +2, Charisma +1 | only by an author |
-| wild | breed | wild | of the old woods, heavy in the shoulder and quick to anger, and once it has charged it does not stop | — | only by an author |
-| cellar | breed | cellar | of the cellars and the sewers: small, quick and grey, and there is never only one | Strength -2, Dexterity +5, Constitution +4, Intelligence -1, Wisdom +2, Charisma -1 | only by an author |
-| flesh | material | flesh | stitched together from the dead and bolted at the joints: steel does little to it | Strength +4, Dexterity +2, Constitution -7, Intelligence -8, Wisdom +2, Charisma -7 | only by an author |
-| bronze | material | bronze | made of bronze: brown-gold, dark with handling | Constitution +3, Dexterity -2, Strength +1 | only by an author |
-| black_lineage | lineage | black | its fine scales devour light | Acid lineage, Acid breath | only by an author |
-| blue_lineage | lineage | blue | its shining azure scales sparkle like the summer sky | Lightning lineage, Lightning breath | only by an author |
-| brass_lineage | lineage | brass | its polished scales reflect like burnished steel | Disintegrating breath | only by an author |
-| bronze_lineage | lineage | bronze | its scales gleam like polished metal | Deafening breath | only by an author |
-| copper_lineage | lineage | copper | its scales glow like embers in a fire | Blinding breath | only by an author |
-| gold_lineage | lineage | gold | its shimmering scales shine like the midday sun | Holy breath | only by an author |
-| green_lineage | lineage | green | its green and brown scales blend seamlessly with the forest foliage | Poison lineage, Poison breath | only by an author |
-| red_lineage | lineage | red | its crimson scales shimmer like molten lava | Fire lineage, Fire breath | only by an author |
-| silver_lineage | lineage | silver | its glowing scales shimmer like moonlight on water | Maddening breath | only by an author |
-| white_lineage | lineage | white | its opalescent scales glisten like freshly fallen snow | Cold lineage, Cold breath | only by an author |
-| air_element | element | air | made of air | Air Affinity, Fire Vulnerability, Lightning Bolt | only by an author |
-| ash_element | element | ash | made of ash | Air Affinity, Fire Vulnerability, Hide | only by an author |
-| crystal_element | element | crystal | made of crystal | Water Affinity, Earth Vulnerability, Prismatic Spray | only by an author |
-| dust_element | element | dust | made of dust | Earth Affinity, Air Vulnerability, Poison Cloud | only by an author |
-| earth_element | element | earth | made of earth | Earth Affinity, Air Vulnerability, Earthquake | only by an author |
-| fire_element | element | fire | made of fire | Fire Affinity, Water Vulnerability, Burning Hands | only by an author |
-| ice_element | element | ice | made of ice | Water Affinity, Earth Vulnerability, Ray of Frost | only by an author |
-| jewel_element | element | jewel | made of jewel | Water Affinity, Earth Vulnerability, Prismatic Spray | only by an author |
-| lava_element | element | lava | made of lava | Fire Affinity, Water Vulnerability, Burning Hands | only by an author |
-| mud_element | element | mud | made of mud | Earth Affinity, Air Vulnerability, Slow | only by an author |
-| salt_element | element | salt | made of salt | Fire Affinity, Water Vulnerability, Acid Spray | only by an author |
-| sand_element | element | sand | made of sand | Earth Affinity, Air Vulnerability, Sandstorm | only by an author |
-| smoke_element | element | smoke | made of smoke | Air Affinity, Fire Vulnerability, Hide | only by an author |
-| steam_element | element | steam | made of steam | Fire Affinity, Water Vulnerability, Scald | only by an author |
-| storm_element | element | storm | made of storm | Air Affinity, Fire Vulnerability, Lightning Bolt | only by an author |
-| water_element | element | water | made of water | Water Affinity, Earth Vulnerability, Drench | only by an author |
-| wood_element | element | wood | made of wood | Earth Affinity, Air Vulnerability, Ensnare | only by an author |
-| male | sex |  | the male: heavier, horned or antlered, and readier to stand | Strength +2, Dexterity -1, Constitution +2, Charisma +1 | only by an author |
+| young | age | young | not yet grown: quick, unsure of itself, and readier to run | Strength -2, Constitution -2, Dexterity +1, health -1 a level | Laid in the meadow, or the grove, or the lake and shore; Generated in the below of the deep; Met in Tallow Deep; Met in Wapshott's Peregrine Circus |
+| elder | age | old | grey and scarred, the one the others make way for, and the last to run | Strength +1, Constitution +2, Dexterity -1, Wisdom +2, health +1 a level, Stout Constitution | Laid in the barrow, or the snowfields, or the deep, from its level 2 down; Generated in the barrow of the deep; Generated in the ecology of the world; Met in Gosse's Company; Met in The players on the green; Met in Wapshott's Peregrine Circus; A kind of the catalog |
+| runt | size | runt | small for its kind, and the quicker for it | Strength -2, Constitution -1, Dexterity +2, health -1 a level | Laid in the heath and moor, or the waste and dunes |
+| great | size | great | twice the size of the rest of its kind | Strength +3, Constitution +2, Dexterity -2, health +2 a level | Laid in the deep, from its level 2 down; Generated in the barrow of the deep; Generated in the deep of the deep; Generated in the ecology of the world; Generated in the singing of the deep; Generated in the waterworks of the deep; Met in A den in the wild; Met in The Numbered House; Met in The silent lord; Met in Wapshott's Peregrine Circus; A kind of the catalog |
+| giant | size | giant | as tall as a house and as heavy as a cart of stone | Strength +6, Constitution +4, Dexterity -2, health +4 a level, Huge, Hurl a rock | Laid in the deep, from its level 4 down |
+| lesser | challenge | lesser | small and weak for its kind | Strength -2, Constitution -2, health -1 a level | Laid in the farm and settlement, or the meadow |
+| greater | challenge | greater | bigger and surer than the rest of its kind | Strength +2, Constitution +2, Wisdom +1, health +1 a level, Stout Constitution | Laid in the deep, from its level 2 down |
+| paragon | challenge | dread | scarred by all that has tried it, and afraid of nothing | Strength +4, Constitution +4, Dexterity +1, Wisdom +2, health +3 a level, Stout Constitution, Berserker Rage | Laid in the deep, from its level 3 down |
+| brood_mother | role | brood-mother | swollen and slow, keeping to her eggs and not leaving them | Strength +1, Constitution +3, Dexterity -2, health +3 a level | Laid in the deep, from its level 2 down; Generated in the undertown of the town; Met in A brood under the hill |
+| drove | breed | drove | a small working dog, quick on its feet and accustomed to the road | — | Met in The drover who did not come home |
+| pack_leader | role | lead | the one the rest follow, and watch | Strength +1, Constitution +1, Charisma +2, health +1 a level, Berserker Rage | Laid in the fells, or the heath and moor, or the wood |
+| frost | region | frost | thick-coated and pale, bred where the winters are long | Frost adapted | Laid in a cold country, or the snowfields; Generated in the ecology of the world; A kind of the catalog |
+| marsh | region | fen | dark and slick with the mud of the fens it was bred in | Marsh adapted | Laid in the fen |
+| sunburnt | region | sun-scorched | lean and dun-coloured, bred where the sun is hard | Fire lineage | Laid in a dry country, or the waste and dunes |
+| cave | haunt | cave | of the deep dark: pale, long in the leg, at home where nothing sees | Dexterity +1 | Laid in the cave, or the barrow, or the ruin; Generated in the deep of the deep; Generated in the ecology of the world; Met in A den in the wild; A kind of the catalog |
+| woodland | region | greenwood | dappled, and quiet underfoot | Leaf-shadowed | Laid in the wood |
+| grove_fed | region | grove | sleek and unafraid, as nothing hunts in its grove | Grove-kept | Laid in the grove |
+| riverbred | region | river | long in the body and sleek from the water | Dexterity +1, Strength -1, Water-bred | Laid in the river and bank |
+| lakebred | region | lake | heavy and pale in the belly | Constitution +1, Dexterity -1, Water-bred | Laid in the lake and shore |
+| shorebred | region | shore | crusted with salt | Salt hide | Laid in the sea and shore |
+| hillbred | region | hill | rangy and hard in the foot | Constitution +1, Dexterity -1, Hill-bred | Laid in the fells |
+| cragbred | region | crag | sure-footed and deep in the chest | Crag-footed | Laid in the heights |
+| moorbred | region | moor | dun and wiry | Dexterity +1, Strength -1, Wind-wise | Laid in the heath and moor |
+| meadowbred | region | lowland | glossy and well fed | Constitution +1, Wisdom -1 | Laid in the meadow |
+| yard | haunt | yard | bold and scarred, at home among houses and their refuse | Midden-hardy | Laid in the farm and settlement |
+| starving | disposition | starving | ribs showing; it will not wait to be sure of you | Strength -1, Constitution -2, Dexterity +1, Berserker Rage | Laid in the snowfields, or the fells, or the heights |
+| blighted | corruption | blighted | something has got into it: patchy, weeping, and wrong in the way it moves | Constitution +1, Charisma -3, Poison lineage | Laid in the barrow, or the ruin |
+| skeletal | undeath | skeletal | bare bone held together by what raised it, nothing in its eye-pits but a faint light | Strength -2, Constitution -3, Undead Nature, Bloodless | The dead of a den in a barrow or a ruin; Generated in the barrow of the deep; Generated in the deep of the deep; Generated in the ecology of the world; A kind of the catalog |
+| skeletal_held | undeath | skeletal | bare bone held together by what raised it, nothing in its eye-pits but a faint light | Strength -2, Constitution -3, Undead Nature, Bone Resilience | A kind of the catalog |
+| spectral | undeath | spectral | a cold grey shape of what it was, which blows go through | Undead Nature, Ethereal Form | The dead of a den in a barrow or a ruin |
+| vampiric | undeath | vampiric | pale and red-mouthed, quicker than it was alive, and hungry for blood | Strength +1, Dexterity +1, Charisma +2, Wisdom +1, Constitution -1, Undead Nature, Regeneration, Vampiric Touch, Charm Person, Dominate Person | The dead of a den in a barrow or a ruin |
+| zombie | undeath | rotting | dead flesh walking, slow and stinking, falling apart as it comes | Dexterity -2, Intelligence -4, Wisdom -2, Undead Nature, Infect | The dead of a den in a barrow or a ruin; A kind of the catalog |
+| custodian | role | custodian | set to keep a place, with a sweep of the arm and a chain for whoever will not go | Sweeping Strike | Laid in the ruin, or the deep, from its level 3 down; A kind of the catalog |
+| clay | material | clay | made of clay: red-brown, smooth when wet and cracking when dry | Constitution +2, Dexterity -1 | What a kind is made of, wherever it is met; A kind of the catalog |
+| stone | material | stone | made of stone: grey, rough-dressed | Constitution +3, Dexterity -2 | What a kind is made of, wherever it is met; A kind of the catalog |
+| iron | material | iron | made of iron: grey-black, rust at the seams | Constitution +4, Dexterity -3, Strength +1 | What a kind is made of, wherever it is met; Met in The Lull; A kind of the catalog |
+| wood | material | wood | made of wood: grained, brown to grey | Constitution +1, Strength -1 | What a kind is made of, wherever it is met; A kind of the catalog |
+| gold | material | gold | made of gold: deep yellow that does not dull | Constitution +5, Dexterity -4, Strength +2 | What a kind is made of, wherever it is met; A kind of the catalog |
+| bone | material | bone | made of bone: yellow-white, porous at the ends | Constitution +2, Dexterity -1, Strength +1 | What a kind is made of, wherever it is met; A kind of the catalog |
+| crystal | material | crystal | made of crystal: clear, with the light caught in it | Constitution +3, Dexterity -2, Intelligence +1 | What a kind is made of, wherever it is met; A kind of the catalog |
+| silver | material | silver | made of silver: white and bright, blackening in the air | Constitution +4, Dexterity -3, Charisma +1, Wisdom +1 | What a kind is made of, wherever it is met; A kind of the catalog |
+| glass | material | glass | made of glass: clear or green, sharp where it breaks | Constitution +1, Charisma +2, Intelligence +1 | What a kind is made of, wherever it is met; Met in Quittance; A kind of the catalog |
+| platinum | material | platinum | made of platinum: grey-white and very heavy | Constitution +5, Dexterity -4, Strength +2, Charisma +1 | What a kind is made of, wherever it is met; A kind of the catalog |
+| barrow | breed | barrow | of the old breed of the barrows: quick, grey and long-nailed, its bite and claws stiffening what they touch | Strength +2, Dexterity +4, Intelligence +3, Wisdom +5, Charisma +7 | Generated in the undertown of the town; A kind of the catalog |
+| royal | breed | royal | one of the kings of the barrows, laid in his grave-goods and embalmed to keep: tall and heavy-handed, slow, and so terrible to see that the living stand still before him | Strength +12, Dexterity +2, Constitution -2, Intelligence -4, Wisdom +2, Charisma +10, Despair | Generated in the barrow of the deep; A kind of the catalog |
+| fell | breed | fell | of the fell breed: as heavy as a bear and as quick as an owl, with a hug that breaks bones | Strength +4, Dexterity +4, Constitution +10, Intelligence -1, Wisdom +9, Charisma +7 | Met in Tallow Deep; Met in The Numbered House; A kind of the catalog |
+| long | breed | long | as long as a man, of the old drains and the warm dark: its bite numbs, and goes on numbing after | Strength +4, Dexterity +8, Constitution +5, Wisdom +5, Charisma -2 | Generated in the undertown of the town; A kind of the catalog |
+| midden | breed | midden | of the middens and the drains, the size of a dog: its bite carries the filth fever | Strength +6, Dexterity +7, Constitution +6, Intelligence -2, Wisdom +2, Charisma +1 | Generated in the undertown of the town; A kind of the catalog |
+| wild | breed | wild | of the old woods, heavy in the shoulder and quick to anger, and once it has charged it does not stop | — | Generated in the meetings of the wild; A kind of the catalog |
+| cellar | breed | cellar | of the cellars and the sewers: small, quick and grey, and there is never only one | Strength -2, Dexterity +5, Constitution +4, Intelligence -1, Wisdom +2, Charisma -1 | Met nowhere yet |
+| flesh | material | flesh | stitched together from the dead and bolted at the joints: steel does little to it | Strength +4, Dexterity +2, Constitution -7, Intelligence -8, Wisdom +2, Charisma -7 | A kind of the catalog |
+| bronze | material | bronze | made of bronze: brown-gold, dark with handling | Constitution +3, Dexterity -2, Strength +1 | What a kind is made of, wherever it is met; A kind of the catalog |
+| black_lineage | lineage | black | its fine scales devour light | Acid lineage, Acid breath | What a kind is made of, wherever it is met; Generated in the below of the deep; A kind of the catalog |
+| blue_lineage | lineage | blue | its shining azure scales sparkle like the summer sky | Lightning lineage, Lightning breath | What a kind is made of, wherever it is met; A kind of the catalog |
+| brass_lineage | lineage | brass | its polished scales reflect like burnished steel | Disintegrating breath | What a kind is made of, wherever it is met; A kind of the catalog |
+| bronze_lineage | lineage | bronze | its scales gleam like polished metal | Deafening breath | What a kind is made of, wherever it is met; A kind of the catalog |
+| copper_lineage | lineage | copper | its scales glow like embers in a fire | Blinding breath | What a kind is made of, wherever it is met; A kind of the catalog |
+| gold_lineage | lineage | gold | its shimmering scales shine like the midday sun | Holy breath | What a kind is made of, wherever it is met; A kind of the catalog |
+| green_lineage | lineage | green | its green and brown scales blend seamlessly with the forest foliage | Poison lineage, Poison breath | What a kind is made of, wherever it is met; A kind of the catalog |
+| red_lineage | lineage | red | its crimson scales shimmer like molten lava | Fire lineage, Fire breath | What a kind is made of, wherever it is met; Generated in the below of the deep; Met in The Rose of Orlane; A kind of the catalog |
+| silver_lineage | lineage | silver | its glowing scales shimmer like moonlight on water | Maddening breath | What a kind is made of, wherever it is met; A kind of the catalog |
+| white_lineage | lineage | white | its opalescent scales glisten like freshly fallen snow | Cold lineage, Cold breath | What a kind is made of, wherever it is met; A kind of the catalog |
+| air_element | element | air | made of air | Air Affinity, Fire Vulnerability, Lightning Bolt | What a kind is made of, wherever it is met; A kind of the catalog |
+| ash_element | element | ash | made of ash | Air Affinity, Fire Vulnerability, Hide | What a kind is made of, wherever it is met; A kind of the catalog |
+| crystal_element | element | crystal | made of crystal | Water Affinity, Earth Vulnerability, Prismatic Spray | What a kind is made of, wherever it is met; Generated in the deep of the deep; Generated in the singing of the deep; A kind of the catalog |
+| dust_element | element | dust | made of dust | Earth Affinity, Air Vulnerability, Poison Cloud | What a kind is made of, wherever it is met; Generated in the singing of the deep; A kind of the catalog |
+| earth_element | element | earth | made of earth | Earth Affinity, Air Vulnerability, Earthquake | What a kind is made of, wherever it is met; Generated in the deep of the deep; Generated in the singing of the deep; A kind of the catalog |
+| fire_element | element | fire | made of fire | Fire Affinity, Water Vulnerability, Burning Hands | What a kind is made of, wherever it is met; A kind of the catalog |
+| ice_element | element | ice | made of ice | Water Affinity, Earth Vulnerability, Ray of Frost | What a kind is made of, wherever it is met; Generated in the waterworks of the deep; A kind of the catalog |
+| jewel_element | element | jewel | made of jewel | Water Affinity, Earth Vulnerability, Prismatic Spray | What a kind is made of, wherever it is met; Generated in the deep of the deep; A kind of the catalog |
+| lava_element | element | lava | made of lava | Fire Affinity, Water Vulnerability, Burning Hands | What a kind is made of, wherever it is met; A kind of the catalog |
+| mud_element | element | mud | made of mud | Earth Affinity, Air Vulnerability, Slow | What a kind is made of, wherever it is met; Generated in the deep of the deep; Generated in the waterworks of the deep; A kind of the catalog |
+| salt_element | element | salt | made of salt | Fire Affinity, Water Vulnerability, Acid Spray | What a kind is made of, wherever it is met; Generated in the waterworks of the deep; A kind of the catalog |
+| sand_element | element | sand | made of sand | Earth Affinity, Air Vulnerability, Sandstorm | What a kind is made of, wherever it is met; A kind of the catalog |
+| smoke_element | element | smoke | made of smoke | Air Affinity, Fire Vulnerability, Hide | What a kind is made of, wherever it is met; A kind of the catalog |
+| steam_element | element | steam | made of steam | Fire Affinity, Water Vulnerability, Scald | What a kind is made of, wherever it is met; Generated in the deep of the deep; A kind of the catalog |
+| storm_element | element | storm | made of storm | Air Affinity, Fire Vulnerability, Lightning Bolt | What a kind is made of, wherever it is met; A kind of the catalog |
+| water_element | element | water | made of water | Water Affinity, Earth Vulnerability, Drench | What a kind is made of, wherever it is met; Generated in the waterworks of the deep; Met in Tallow Deep; A kind of the catalog |
+| wood_element | element | wood | made of wood | Earth Affinity, Air Vulnerability, Ensnare | What a kind is made of, wherever it is met; A kind of the catalog |
+| male | sex |  | the male: heavier, horned or antlered, and readier to stand | Strength +2, Dexterity -1, Constitution +2, Charisma +1 | Laid in the wood, or the heath and moor, or the fells; A kind of the catalog |
 
 ## Natural abilities
 
@@ -3517,6 +3531,14 @@ Weapon attack against one enemy; take 2 levels from it, until a restoration. Aga
 Every enemy is frightened for 2 turns (a Wisdom save against 12 avoids it). Frightened: −2 to hit, −5 initiative, −1 to every roll, −2 to every save. Again after 3 turns.
 
 > A long howl that turns the blood cold: whoever hears it fights afraid for a while.
+
+### Hurl a rock
+
+*Kyr · natural ability* · `ability:hurl_rock`
+
+Weapon attack against one enemy; 2d6 + statMod(strength) bludgeoning damage to it (may leave whoever it hurts stunned: a Constitution save against 15 avoids it). Stunned: −2 to every roll, cannot act.
+
+> A rock the size of a man's chest, thrown: 2d6 more than the blow, and its strength's, where it lands.
 
 ### Lightning breath
 
@@ -3873,6 +3895,78 @@ Resists 75% of lightning.
 *Kyr · nature trait* · `trait:poison_lineage`
 
 Resists 75% of poison.
+
+### Leaf-shadowed
+
+*Kyr · nature trait* · `trait:leaf_shadowed`
+
++1 evasion.
+
+> Dappled like the light under trees: the harder to strike.
+
+### Grove-kept
+
+*Kyr · nature trait* · `trait:grove_kept`
+
++2 against charms, +1 against magic.
+
+> Grown where nothing hunts it, under an old grove's ward: hard to charm or bewitch.
+
+### Water-bred
+
+*Kyr · nature trait* · `trait:water_bred`
+
++1 against what can be dodged, resists 25% of cold.
+
+> At home in cold water: the cold bites it less, and it slips aside.
+
+### Salt hide
+
+*Kyr · nature trait* · `trait:salt_hide`
+
+Resists 25% of cold, takes 25% more lightning.
+
+> A hide crusted with salt: proof against the cold of the sea, and the worse for lightning.
+
+### Hill-bred
+
+*Kyr · nature trait* · `trait:hill_bred`
+
++1 initiative.
+
+> Bred on the open fells: first to move.
+
+### Crag-footed
+
+*Kyr · nature trait* · `trait:crag_footed`
+
++2 against what can be dodged, resists 25% of cold.
+
+> Sure on any ledge: hard to knock down, and used to the cold of the heights.
+
+### Wind-wise
+
+*Kyr · nature trait* · `trait:wind_wise`
+
++2 initiative.
+
+> Bred on the open moor, where it scents what comes long before it sees it: quick to move.
+
+### Midden-hardy
+
+*Kyr · nature trait* · `trait:midden_hardy`
+
++2 against disease, +1 against poison.
+
+> Bred on refuse: sickness and poison take it slowly.
+
+### Huge
+
+*Kyr · nature trait* · `trait:giant_size`
+
+2 easier to hit.
+
+> As tall as a house: easy to hit, hard to hide, and long enough in the arm to reach over a foe's front.
 
 ## Plants
 

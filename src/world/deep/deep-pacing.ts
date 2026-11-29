@@ -65,7 +65,7 @@ export class DeepPacing {
         content.dwellers = this.dwellers({ room, groups: odds.challenging ? elites : groups, depth: level.index, i },
           !!odds.challenging, new Draw(`${room.id}:dwellers`));
         stood ||= !!odds.challenging || content.dwellers.group.temperament !== 'wary';
-        if (level.index > 0) { content.dwellers = this.composed(content.dwellers, purpose); }
+        if (level.index > 0) { content.dwellers = this.composed(content.dwellers, purpose, level.index); }
       }
       if (way && !way.between && draw.next() < odds.trap) { content.trap = this.trap(way, level.index, draw, laid); }
       if (draw.next() < odds.puzzle) { content.riddle = this.riddle(level.index, draw); }
@@ -121,14 +121,14 @@ export class DeepPacing {
   // of a group of creatures written for it, composed for the room's danger (its
   // level as Orsino's challenge): the bestiary met in the deep, not only what the purpose names.
   // Drawn by the room apart from the rest of its level, so what else the level holds is as it was.
-  private static composed(d: DeepDwellers, purpose: DeepPurpose): DeepDwellers {
+  private static composed(d: DeepDwellers, purpose: DeepPurpose, depth: number): DeepDwellers {
     // The site's own people (its goblins, its tomb-robbers) are its faction, with their own words; only its creatures
     // give way to a party of the canon.
     const draw = new Draw(`${d.id}:party`);
     if (!purpose.dwellerHabitats?.length || d.group.ancestry || !draw.chance(0.5)) { return d; }
     // For a company of one, as the written dwellers of these depths were (two ghouls of the second level).
     const party = Parties.compose({ habitats: purpose.dwellerHabitats, challenge: d.level, draw, company: 1,
-      ...d.elite ? { most: 3 } : {} });
+      depth, ...d.elite ? { most: 3 } : {} });
     if (!party) { return d; }
     const [first, second] = party.members.map(({ level, variations, ...m }) => ({ level,
       group: { species: m.species, count: m.count, label: m.label, role: m.role, temperament: m.temperament,

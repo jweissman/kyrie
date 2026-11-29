@@ -23,6 +23,8 @@ export interface Variation {
   // What it multiplies its kind's measured challenge by (the axis of challenge: a lesser rat, a dread bear), so that
   // what composes an encounter spends its budget on what it makes (see Challenge.of).
   challenge?: number;
+  // How often a hint that fits lays it (one in two, if unsaid): a dread beast is rarer than a greater.
+  chance?: number;
   // Where a kind made with it lives, and how commonly (an elemental of sand in the desert), beside its base's.
   habitats?: string[]; abundance?: number;
   // What it makes the creature proof against (a fraction) or hurt by (a negative one), as its kind's are.
@@ -89,17 +91,24 @@ export class CreatureVariants {
   ): string[] {
     return this.fittingFor(catalog.creature(species), where, chance);
   }
-  static fittingFor(made: Species, where: Record<string, DeemValue>, chance: () => number): string[] {
+  // budgeted: where what composes an encounter spends a budget on what it lays (the deep's parties), so that a
+  // variation that makes a kind more dangerous (its challenge above one: a greater, a dread, a giant) may be laid;
+  // never on a den's fixed numbers. A place's depth is none where it does not say one (the open country).
+  static fittingFor(made: Species, where: Record<string, DeemValue>, chance: () => number, budgeted = false): string[] {
     // A kind named for what varies it (a cave spider: great, of the caves) has those axes taken already.
-    const own = made.variations ?? [], kind = made.kind ?? 'animal';
+    const own = made.variations ?? [], kind = made.kind ?? 'animal', facts = { depth: 0, ...where };
     const deem = new Deem({ seed: 1 }), taken = new Set<string>(own.map(id => this.variations[id]!.axis));
     return Object.entries(this.variations).filter(([, v]) => {
-      if (!v.hint || taken.has(v.axis) || !v.kinds.includes(kind)
+      if (!v.hint || taken.has(v.axis) || !v.kinds.includes(kind) || (v.challenge ?? 1) > 1 && !budgeted
         || (v.types && !v.types.includes(made.type ?? ''))) { return false; }
-      const fits = deem.evaluate(v.hint, where) === true && chance() < 0.5;
+      const fits = deem.evaluate(v.hint, facts) === true && chance() < (v.chance ?? 0.5);
       if (fits) { taken.add(v.axis); }
       return fits;
     }).map(([id]) => id);
+  }
+  // What the variations of a composed kind multiply its measured challenge by (a greater wolf, a dread bear).
+  static challenge(ids: readonly string[]): number {
+    return ids.reduce((n, id) => n * (this.variations[id]?.challenge ?? 1), 1);
   }
   // Whether a kind is only ever met with what it lacks: it requires a variation of an axis (an elemental, an element)
   // and its record gives it none (the Elemental bare; not the fire elemental).

@@ -124,7 +124,7 @@ Module quittance "Quittance" {
   // will do, and slipped past if the company is quiet.
   Species ds_glassman "a glass man" like golem temperament proud described "A man of dark glass in a clerk's coat, his cuffs smoking, a ledger of glass under one arm and a pen of glass in the other hand. He has no face but the shine on it.".
   Person ds_glassmen "the glass men" at furnace_row {
-    Role "auditors of the Last Stair". Species ds_glassman. Level 3. Numbers 3.
+    Role "auditors of the Last Stair". Species ds_glassman. Variant glass. Level 3. Numbers 3.
     State ds_auditing blocking "At the head of the Last Stair three glass men stand between the furnaces, with their ledgers open.".
     Guards furnace_hearth.
     Temperament proud.

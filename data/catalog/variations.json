@@ -1,30 +1,62 @@
 {
-  "about": "What makes one creature other than the rest of its kind, along one axis each: how old it is, how big, what part it has among its kind, the country it was bred in, how it is disposed, what has got into it. A creature is its species with any of these laid over it, one at most of each axis (Variant elder. Variant great. in a Person), never a species of its own for each (the owner, 4 November night). Each says the word it is called by before its kind (an old great rat), what is seen of it, and what it adds: to its qualities, its health at each level, its abilities and its natural traits (data/catalog/traits.json). kinds: the kinds of creature it can be (animal, monster, spirit). hint: a Deem condition on where it is met, by which a generated country lays it on what dens there (climate: arid, cold, humid, temperate, tropical; habitat: the kind of country, as RegionEcology names it); one without a hint is only ever an author's.",
+  "about": "What makes one creature other than the rest of its kind, along one axis each: how old it is, how big, what part it has among its kind, the country it was bred in, how it is disposed, what has got into it. A creature is its species with any of these laid over it, one at most of each axis (Variant elder. Variant great. in a Person), never a species of its own for each (the owner, 4 November night). Each says the word it is called by before its kind (an old great rat), what is seen of it, and what it adds: to its qualities, its health at each level, its abilities and its natural traits (data/catalog/traits.json). kinds: the kinds of creature it can be (animal, monster, spirit). hint: a Deem condition on where it is met, by which a generated country lays it on what dens there (climate: arid, cold, humid, temperate, tropical; habitat: the kind of country, as RegionEcology names it); one without a hint is only ever an author's. chance: how often a hint that fits lays it (one in two, if unsaid). challenge: what it multiplies its kind's measured challenge by (the axis of challenge, and a giant), so that what composes an encounter spends its budget on what it makes; one above one is laid only where a budget is spent on it (the deep's parties, by #depth), never on a den's fixed numbers.",
   "variations": {
     "young": {
       "axis": "age", "word": "young", "kinds": ["animal", "monster"],
       "says": "not yet grown: quick, unsure of itself, and readier to run",
-      "attributes": { "strength": -2, "constitution": -2, "dexterity": 1 }, "health": -1
+      "attributes": { "strength": -2, "constitution": -2, "dexterity": 1 }, "health": -1,
+      "hint": "#habitat == 'meadow' || #habitat == 'grove' || #habitat == 'lake'", "chance": 0.3
     },
     "elder": {
       "axis": "age", "word": "old", "kinds": ["animal", "monster"],
       "says": "grey and scarred, the one the others make way for, and the last to run",
-      "attributes": { "strength": 1, "constitution": 2, "dexterity": -1, "wisdom": 2 }, "health": 1, "traits": ["sturdy"]
+      "attributes": { "strength": 1, "constitution": 2, "dexterity": -1, "wisdom": 2 }, "health": 1, "traits": ["sturdy"],
+      "hint": "#habitat == 'barrow' || #habitat == 'snow' || #depth >= 1", "chance": 0.3
     },
     "runt": {
       "axis": "size", "word": "runt", "kinds": ["animal", "monster"],
       "says": "small for its kind, and the quicker for it",
-      "attributes": { "strength": -2, "constitution": -1, "dexterity": 2 }, "health": -1
+      "attributes": { "strength": -2, "constitution": -1, "dexterity": 2 }, "health": -1,
+      "hint": "#habitat == 'heath' || #habitat == 'desert'"
     },
     "great": {
       "axis": "size", "word": "great", "kinds": ["animal", "monster"],
       "says": "twice the size of the rest of its kind",
-      "attributes": { "strength": 3, "constitution": 2, "dexterity": -2 }, "health": 2, "temperament": "territorial"
+      "attributes": { "strength": 3, "constitution": 2, "dexterity": -2 }, "health": 2, "temperament": "territorial",
+      "challenge": 1.75, "hint": "#depth >= 1", "chance": 0.25
+    },
+    "giant": {
+      "axis": "size", "word": "giant", "kinds": ["animal", "monster"],
+      "says": "as tall as a house and as heavy as a cart of stone",
+      "attributes": { "strength": 6, "constitution": 4, "dexterity": -2 }, "health": 4,
+      "traits": ["giant_size"], "abilities": ["hurl_rock"], "temperament": "territorial", "challenge": 3,
+      "hint": "#depth >= 3", "chance": 0.1,
+      "source": { "kyr": true, "srd35": "type:giant", "notes": "The step beyond great (the owner, 29 November: \"Giants were really a variant of existing creatures\"): the SRD giant's Huge size and its reach (giant_size) and its rock throwing (hurl_rock). Its rock catching waits on a thrown rock to catch. A frost giant is a people, giant, frost; never a species." }
+    },
+    "lesser": {
+      "axis": "challenge", "word": "lesser", "kinds": ["animal", "monster"],
+      "says": "small and weak for its kind",
+      "attributes": { "strength": -2, "constitution": -2 }, "health": -1, "challenge": 0.6,
+      "hint": "#habitat == 'settlement' || #habitat == 'meadow'"
+    },
+    "greater": {
+      "axis": "challenge", "word": "greater", "kinds": ["animal", "monster"],
+      "says": "bigger and surer than the rest of its kind",
+      "attributes": { "strength": 2, "constitution": 2, "wisdom": 1 }, "health": 1, "traits": ["sturdy"],
+      "challenge": 1.75, "hint": "#depth >= 1", "chance": 0.35
+    },
+    "paragon": {
+      "axis": "challenge", "word": "dread", "kinds": ["animal", "monster"],
+      "says": "scarred by all that has tried it, and afraid of nothing",
+      "attributes": { "strength": 4, "constitution": 4, "dexterity": 1, "wisdom": 2 }, "health": 3,
+      "traits": ["sturdy", "fierce"], "temperament": "territorial", "challenge": 3,
+      "hint": "#depth >= 2", "chance": 0.15
     },
     "brood_mother": {
       "axis": "role", "word": "brood-mother", "kinds": ["animal"],
       "says": "swollen and slow, keeping to her eggs and not leaving them",
-      "attributes": { "strength": 1, "constitution": 3, "dexterity": -2 }, "health": 3
+      "attributes": { "strength": 1, "constitution": 3, "dexterity": -2 }, "health": 3,
+      "challenge": 1.5, "hint": "#depth >= 1", "chance": 0.2
     },
     "drove": {
       "axis": "breed", "word": "drove", "kinds": ["animal"], "types": ["beast"],
@@ -41,7 +73,8 @@
     "pack_leader": {
       "axis": "role", "word": "lead", "kinds": ["animal"],
       "says": "the one the rest follow, and watch",
-      "attributes": { "strength": 1, "constitution": 1, "charisma": 2 }, "health": 1, "traits": ["fierce"]
+      "attributes": { "strength": 1, "constitution": 1, "charisma": 2 }, "health": 1, "traits": ["fierce"],
+      "hint": "#habitat == 'fells' || #habitat == 'heath' || #habitat == 'wood'", "chance": 0.2
     },
     "frost": {
       "axis": "region", "word": "frost", "kinds": ["animal", "monster"],
@@ -56,13 +89,60 @@
     "sunburnt": {
       "axis": "region", "word": "sun-scorched", "kinds": ["animal", "monster"],
       "says": "lean and dun-coloured, bred where the sun is hard",
-      "traits": ["fire_lineage"], "hint": "#climate == 'arid'"
+      "traits": ["fire_lineage"], "hint": "#climate == 'arid' || #habitat == 'desert'"
     },
     "cave": {
       "axis": "haunt", "word": "cave", "kinds": ["animal"],
       "says": "of the deep dark: pale, long in the leg, at home where nothing sees",
       "attributes": { "dexterity": 1 },
       "hint": "#habitat == 'cave' || #habitat == 'barrow' || #habitat == 'ruin'"
+    },
+    "woodland": {
+      "axis": "region", "word": "greenwood", "kinds": ["animal", "monster"],
+      "says": "dappled, and quiet underfoot", "traits": ["leaf_shadowed"], "hint": "#habitat == 'wood'"
+    },
+    "grove_fed": {
+      "axis": "region", "word": "grove", "kinds": ["animal", "monster"],
+      "says": "sleek and unafraid, as nothing hunts in its grove", "traits": ["grove_kept"],
+      "hint": "#habitat == 'grove'"
+    },
+    "riverbred": {
+      "axis": "region", "word": "river", "kinds": ["animal", "monster"],
+      "says": "long in the body and sleek from the water", "attributes": { "dexterity": 1, "strength": -1 },
+      "traits": ["water_bred"], "hint": "#habitat == 'river'"
+    },
+    "lakebred": {
+      "axis": "region", "word": "lake", "kinds": ["animal", "monster"],
+      "says": "heavy and pale in the belly", "attributes": { "constitution": 1, "dexterity": -1 },
+      "traits": ["water_bred"], "hint": "#habitat == 'lake'"
+    },
+    "shorebred": {
+      "axis": "region", "word": "shore", "kinds": ["animal", "monster"],
+      "says": "crusted with salt", "traits": ["salt_hide"], "hint": "#habitat == 'sea'"
+    },
+    "hillbred": {
+      "axis": "region", "word": "hill", "kinds": ["animal", "monster"],
+      "says": "rangy and hard in the foot", "attributes": { "constitution": 1, "dexterity": -1 },
+      "traits": ["hill_bred"], "hint": "#habitat == 'fells'"
+    },
+    "cragbred": {
+      "axis": "region", "word": "crag", "kinds": ["animal", "monster"],
+      "says": "sure-footed and deep in the chest", "traits": ["crag_footed"], "hint": "#habitat == 'heights'"
+    },
+    "moorbred": {
+      "axis": "region", "word": "moor", "kinds": ["animal", "monster"],
+      "says": "dun and wiry", "attributes": { "dexterity": 1, "strength": -1 }, "traits": ["wind_wise"],
+      "hint": "#habitat == 'heath'"
+    },
+    "meadowbred": {
+      "axis": "region", "word": "lowland", "kinds": ["animal", "monster"],
+      "says": "glossy and well fed", "attributes": { "constitution": 1, "wisdom": -1 },
+      "hint": "#habitat == 'meadow'"
+    },
+    "yard": {
+      "axis": "haunt", "word": "yard", "kinds": ["animal"],
+      "says": "bold and scarred, at home among houses and their refuse", "traits": ["midden_hardy"],
+      "hint": "#habitat == 'settlement'"
     },
     "starving": {
       "axis": "disposition", "word": "starving", "kinds": ["animal"],
@@ -81,7 +161,7 @@
     "spectral": {"axis": "undeath", "word": "spectral", "kinds": ["animal", "monster"], "says": "a cold grey shape of what it was, which blows go through", "attributes": {}, "abilities": [], "traits": ["undead", "incorporeal"], "source": {"orsino": "creatureTemplate:spectral", "fidelity": "faithful", "notes": "Orsino's undead template, as a variation of its own axis; what the dead are proof against or hurt by is their traits' (undead, skeletal, incorporeal)."}, "type": "undead"},
     "vampiric": {"axis": "undeath", "word": "vampiric", "kinds": ["animal", "monster"], "says": "pale and red-mouthed, quicker than it was alive, and hungry for blood", "attributes": {"strength": 1, "dexterity": 1, "charisma": 2, "wisdom": 1, "constitution": -1}, "abilities": ["life_drain", "charm", "dominate_person"], "traits": ["undead", "regeneration"], "source": {"orsino": "creatureTemplate:vampiric", "fidelity": "faithful", "notes": "Orsino's undead template, as a variation of its own axis; what the dead are proof against or hurt by is their traits' (undead, skeletal, incorporeal)."}, "type": "undead"},
     "zombie": {"axis": "undeath", "word": "rotting", "kinds": ["animal", "monster"], "says": "dead flesh walking, slow and stinking, falling apart as it comes", "attributes": {"dexterity": -2, "intelligence": -4, "wisdom": -2}, "abilities": ["infect"], "traits": ["undead"], "source": {"orsino": "creatureTemplate:zombie", "fidelity": "faithful", "notes": "Orsino's undead template, as a variation of its own axis; what the dead are proof against or hurt by is their traits' (undead, skeletal, incorporeal)."}, "type": "undead"},
-    "custodian": {"axis": "role", "word": "custodian", "kinds": ["monster"], "types": ["construct"], "says": "set to keep a place, with a sweep of the arm and a chain for whoever will not go", "abilities": ["sweep"], "weapon": "heavy_chain", "resistances": {"physical": 0.35, "radiant": -0.25}, "source": {"kyr": true, "notes": "The bronze custodian's sweep and chain and its proof against blows, as a role any construct can be set to (the low-water undercroft's, the cistern's)."}},
+    "custodian": {"axis": "role", "word": "custodian", "kinds": ["monster"], "types": ["construct"], "says": "set to keep a place, with a sweep of the arm and a chain for whoever will not go", "abilities": ["sweep"], "weapon": "heavy_chain", "resistances": {"physical": 0.35, "radiant": -0.25}, "hint": "#habitat == 'ruin' || #depth >= 2", "chance": 0.3, "source": {"kyr": true, "notes": "The bronze custodian's sweep and chain and its proof against blows, as a role any construct can be set to (the low-water undercroft's, the cistern's)."}},
     "clay": {"axis": "material", "word": "clay", "says": "made of clay: red-brown, smooth when wet and cracking when dry", "kinds": ["monster"], "types": ["construct"], "material": "clay", "attributes": {"constitution": 2, "dexterity": -1}, "source": {"orsino": "golemSubstance:clay", "fidelity": "faithful"}},
     "stone": {"axis": "material", "word": "stone", "says": "made of stone: grey, rough-dressed", "kinds": ["monster"], "types": ["construct"], "material": "stone", "attributes": {"constitution": 3, "dexterity": -2}, "source": {"orsino": "golemSubstance:stone", "fidelity": "faithful"}},
     "iron": {"axis": "material", "word": "iron", "says": "made of iron: grey-black, rust at the seams", "kinds": ["monster"], "types": ["construct"], "material": "iron", "attributes": {"constitution": 4, "dexterity": -3, "strength": 1}, "source": {"orsino": "golemSubstance:iron", "fidelity": "faithful"}},
@@ -128,6 +208,6 @@
     "storm_element": {"axis": "element", "portrait": null, "word": "storm", "says": "made of storm", "kinds": ["monster"], "types": ["elemental"], "abilities": ["lightning_bolt"], "traits": ["air_affinity", "fire_vulnerability"], "source": {"orsino": "elemental:storm", "fidelity": "faithful", "notes": "Orsino's elementalModifiers and elementalAbilities for the element."}, "habitats": ["heights"], "abundance": 1},
     "water_element": {"axis": "element", "portrait": null, "word": "water", "says": "made of water", "kinds": ["monster"], "types": ["elemental"], "abilities": ["drench"], "traits": ["water_affinity", "earth_vulnerability"], "source": {"orsino": "elemental:water", "fidelity": "faithful", "notes": "Orsino's elementalModifiers and elementalAbilities for the element."}, "habitats": ["lake"], "abundance": 1},
     "wood_element": {"axis": "element", "portrait": null, "word": "wood", "says": "made of wood", "kinds": ["monster"], "types": ["elemental"], "abilities": ["ensnare"], "traits": ["earth_affinity", "air_vulnerability"], "source": {"orsino": "elemental:wood", "fidelity": "faithful", "notes": "Orsino's elementalModifiers and elementalAbilities for the element."}, "habitats": ["grove"], "abundance": 1},
-    "male": {"axis": "sex", "word": "", "says": "the male: heavier, horned or antlered, and readier to stand", "kinds": ["animal"], "attributes": {"strength": 2, "dexterity": -1, "constitution": 2, "charisma": 1}, "source": {"orsino": "animal:stag", "fidelity": "adapted", "notes": "What Orsino's stag has over its deer."}}
+    "male": {"axis": "sex", "word": "", "says": "the male: heavier, horned or antlered, and readier to stand", "kinds": ["animal"], "attributes": {"strength": 2, "dexterity": -1, "constitution": 2, "charisma": 1}, "hint": "#habitat == 'wood' || #habitat == 'heath' || #habitat == 'fells'", "chance": 0.3, "source": {"orsino": "animal:stag", "fidelity": "adapted", "notes": "What Orsino's stag has over its deer."}}
   }
 }

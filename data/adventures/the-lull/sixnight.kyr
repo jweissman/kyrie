@@ -101,7 +101,7 @@ Module lull "The Lull" {
   // The Overseer, in the bell loft, over the pay-chest.
   Species overseer_kind "a tall shape of iron and lint" like golem temperament territorial described "Taller than a door, a coat of grey lint over a frame of iron, a hand like a bell-clapper, and where the face should be a bailiff's iron hat with nothing under it.".
   Person overseer "the Overseer" at limbo {
-    Role "a tall shape of iron and lint with a bailiff's hat for a face, beside the bell". Species overseer_kind. Level 6. Pronouns it.
+    Role "a tall shape of iron and lint with a bailiff's hat for a face, beside the bell". Species overseer_kind. Variant iron. Level 6. Pronouns it.
     Temperament territorial.
     Lair bell_loft. Refuge loom_floor. Fears performance.
     Warns "By the bell, in the grey light, something unfolds that you took for a heap of sacking: tall, iron under lint, a bailiff's hat where a face should be. It lifts one long arm toward the bell-rope. It does not care that you are here; it cares that you are idle here. It will ring, and come, unless you take up work, or lie down like a striker, or are gone. Someone who could sing the strikers' hymn at it might make it remember what it lost.".

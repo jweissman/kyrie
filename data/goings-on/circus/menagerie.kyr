@@ -293,10 +293,10 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert knows(actor, owlbear_ways). }
   }
   Entity owlbear_ways: fact "Billie Ostrander says the beast in the orchards is a young owlbear, mad for honey: to bring it in you want the cage-wagon iron-strapped, a net, honey to bring it, and somebody it will look at while the net closes.".
-  Species young_owlbear "a young owlbear" like owlbear temperament territorial described "A beast the size of a bullock, shaggy brown with a ruff of grey feathers, with the round, staring, horn-beaked face of an owl and great hooked claws on its forepaws. It is young: there is down still on its ruff, and it moves with the clumsy suddenness of a puppy that could kill you.".
+  Species menagerie_owlbear "an owlbear" like owlbear temperament territorial described "A beast the size of a bullock, shaggy brown with a ruff of grey feathers, with the round, staring, horn-beaked face of an owl and great hooked claws on its forepaws. It is young: there is down still on its ruff, and it moves with the clumsy suddenness of a puppy that could kill you.".
   Person bramble "the young owlbear" at orchard_a {
     Role "a young owlbear, raiding the skeps" when not exhibit(bramble) and not brambleLoose(wapshotts).
-    Role "the menagerie's owlbear". Species young_owlbear. Pronouns she.
+    Role "the menagerie's owlbear". Species menagerie_owlbear. Variant young. Pronouns she.
     Known as "Bramble, the menagerie's owlbear" when exhibit(bramble) and not brambleLoose(wapshotts).
         Warns "Something moves under the apple trees, and stands up. It is the size of a bullock, with a ruff of grey feathers and a round white owl's face, and it looks at you down its beak, and screams: a long, tearing, ridiculous, horrible scream, like a gate the size of a church. Then it comes a step nearer, swaying. You have a moment, no more, to do something other than fight.".
     Comes "The owlbear comes at you through the skeps in a run like a landslide.".
@@ -423,9 +423,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Role "the carrier". Ancestry human. Peaceable. Pronouns he. Manner jovial.
     Greets "A red-faced man in a smock is sitting on the shafts of his broken wagon with his chin in his hands, staring at the tortoise. 'A sailor gave him me,' he says. 'Against a debt. Eleven shillings, and a tortoise thrown in. I thought he meant a little one. He broke my wagon getting off it.' He sighs. 'He eats a cabbage an hour. He's eaten my wife's garden. If you want him, you can have him for what the sailor owed me, and the use of my blessing.'".
   }
-  Species old_tortoise "a giant tortoise" like turtle tame described "A tortoise the size of a hip-bath, his shell domed and seamed like an old map, his neck wrinkled like a glove, his eye small, black, and immensely patient. He moves at the pace of a minute hand, toward cabbages.".
+  Species menagerie_tortoise "a tortoise" like turtle tame described "A tortoise the size of a hip-bath, his shell domed and seamed like an old map, his neck wrinkled like a glove, his eye small, black, and immensely patient. He moves at the pace of a minute hand, toward cabbages.".
   Person methuselah "the giant tortoise" at carrier_c {
-    Role "a tortoise of great age, eating a cabbage". Species old_tortoise. Peaceable. Pronouns he.
+    Role "a tortoise of great age, eating a cabbage". Species menagerie_tortoise. Variant elder. Variant great. Peaceable. Pronouns he.
     Greets "The tortoise lifts his head, at the speed of a clock's hour hand, and regards you, and goes back to his cabbage as if you were a passing season.".
   }
   Relation tortoiseBought(group). Relation tortoiseHome(concern). Relation cabbages(group). Relation sledgeBuilt(group). Relation honoriaBack(concern). Measure backDay(concern).

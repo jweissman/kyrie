@@ -9,9 +9,20 @@ import { Canon } from '../canon/canon';
 export class Challenge {
   static readonly kinds = (table as unknown as { kinds: Record<string, [number, number]> }).kinds;
   // A kind's challenge at a level: unmeasured kinds (an author's own, not yet measured) by their base's, else a
-  // first-level warrior's.
+  // first-level warrior's. A kind composed with a variation of challenge (wolf/greater) is its kind's, multiplied by
+  // what that variation says.
   static of(kind: string, level = 1): number {
-    const id = Canon.resolve('species', kind);
+    const [plain, factor] = this.challenged(Canon.resolve('species', kind));
+    return this.plain(plain, level) * factor;
+  }
+  // A composed kind measured as it is (rat/great) is its own measure.
+  private static challenged(id: string): [string, number] {
+    if (Object.hasOwn(this.kinds, id)) { return [id, 1]; }
+    const [base, ...ids] = id.split('/'), counted = ids.filter(v => Canon.variations[v]?.challenge);
+    return counted.length ? [[base, ...ids.filter(v => !counted.includes(v))].join('/'),
+      counted.reduce((n, v) => n * Canon.variations[v]!.challenge!, 1)] : [id, 1];
+  }
+  private static plain(id: string, level: number): number {
     const [first, fifth] = this.kinds[id] ?? this.kinds[Canon.isBody(id) ? Canon.creature(id).variantOf ?? '' : '']
       ?? [1, 5];
     return Math.max(first / 4, first + (fifth - first) * (level - 1) / 4);

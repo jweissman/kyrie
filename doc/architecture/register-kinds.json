@@ -5340,6 +5340,24 @@
    "was": "defect",
    "pri": "P2",
    "why": "29 Nov: OR-96's remainder, 29 November (map-1129): a measure or enrichment wanted, split so that its row closes; no contract broken"
+  },
+  "OR-3700": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a local kind's variations said on the kind (Kyr's LocalSpecies), filed by the bestiary builder for the language lane; no contract broken"
+  },
+  "OR-3701": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a giant's rock thrown at range and caught, wanted beside Hurl a rock (bestiary-1129); no contract broken"
+  },
+  "OR-3702": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the variations of challenge measured where they are estimated (bestiary-1129); no contract broken"
   }
  },
  "blockedBy": {

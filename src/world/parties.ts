@@ -2,7 +2,9 @@ import { Canon } from '../canon/canon';
 import { Counted } from '../counted';
 import { Challenge } from './challenge';
 import { CreatureVariants } from '../creature-variants';
-import type { Draw } from './land/draw';
+import { Draw } from './land/draw';
+import type { DeemValue } from 'deem';
+import type { Species } from '../rules/catalog-schema';
 
 // One kind of a party: how many, at what level, and how it is called and meets a company.
 export interface Member {
@@ -54,8 +56,10 @@ export class Parties {
   }
   // Orsino's budget was twice the room's challenge for a party of four; a company here is often one, a lone life and a
   // fellow or two, and the budget is that share of it (company, 4 if unsaid).
-  static compose(at: { habitats: readonly string[]; challenge: number; draw: Draw; most?: number; company?: number }):
-    Party | undefined {
+  // depth: how deep it is met (the deep's level), where the variations of challenge are laid by their hints on the
+  // kinds drawn (a greater wolf of the second level), each spending the budget as what it makes.
+  static compose(at: { habitats: readonly string[]; challenge: number; draw: Draw; most?: number; company?: number;
+    depth?: number }): Party | undefined {
     const budget = 2 * at.challenge * (at.company ?? 4) / 4, kinds = this.eligible(at.habitats), draw = at.draw;
     const within = kinds.filter(([id]) => Challenge.of(id) <= budget);
     const beyond = kinds.filter(([id]) => Challenge.of(id) > budget && Challenge.of(id) <= budget * 4);
@@ -74,13 +78,33 @@ export class Parties {
   }
   // So many of a kind within a budget: Orsino's two to five (one of a kind met alone), fewer where each would be beyond
   // its share, each at the highest level its share allows.
-  static group(kind: string, budget: number, at: { draw: Draw; most?: number }): Member {
+  static group(drawn: string, budget: number,
+    at: { draw: Draw; most?: number; depth?: number; habitats?: readonly string[] }): Member {
+    const kind = this.challenged(drawn, budget, at);
     let n = Canon.creature(kind).alone ? 1 : Math.min(at.most ?? 5, 2 + at.draw.int(4));
     while (n > 1 && Challenge.of(kind) > budget / n) { n--; }
     // Each no higher than its share of the budget, as Orsino gave its members levels (a pair of bats is not of the
     // eighteenth level for being slight).
     const share = budget / n;
     return this.member(kind, n, Challenge.level(kind, share, Math.max(1, Math.ceil(share))) ?? 1);
+  }
+  // A kind drawn with the variations of challenge its hints lay where it is met, at a depth (wolf/greater), if one of
+  // it is still within the budget; else as it was drawn.
+  private static challenged(kind: string, budget: number, at: { draw: Draw; depth?: number;
+    habitats?: readonly string[] }): string {
+    if (at.depth === undefined) { return kind; }
+    const made = Canon.creature(kind), where = { habitat: at.habitats?.[0] ?? 'cave', climate: 'temperate',
+      depth: at.depth };
+    // Nothing drawn where nothing could be laid (the first level): what is drawn there is as it was.
+    if (!this.laid(made, where, () => 0).length) { return kind; }
+    const draw = new Draw(`${kind}:challenge:${at.draw.next()}`);
+    const laid = this.laid(made, where, () => draw.next());
+    const varied = laid.length ? `${kind}/${laid.join('/')}` : kind;
+    return Challenge.of(varied) <= budget ? varied : kind;
+  }
+  private static laid(made: Species, where: Record<string, DeemValue>, chance: () => number): string[] {
+    return CreatureVariants.fittingFor(made, where, chance, true)
+      .filter(v => CreatureVariants.variations[v]!.challenge);
   }
   // One of a party: a composed kind (golem/glass) is its base with its variations, as an author would write it.
   static member(kind: string, count: number, level: number): Member {

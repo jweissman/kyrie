@@ -190,6 +190,9 @@ export interface Statistics {
 // commonly.
 export interface Overlay {
   axis: string; word: string; says: string; kinds: string[]; types?: string[]; habitats?: string[]; abundance?: number;
+  // Where generation lays it (a Deem condition), how often there, and what it multiplies its kind's challenge by
+  // (see CreatureVariants' Variation).
+  hint?: string; chance?: number; challenge?: number;
   // The temper and the type a kind made with it has (a great kind stands its ground; the skeletal are undead).
   temperament?: string; type?: string;
   // A variation that is a stat block of its own (the SRD adaptation briefing's golem decision, the lead, 13 November:

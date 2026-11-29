@@ -1,10 +1,11 @@
 {
- "about": "The bestiary census's ratchet (bun scripts/bestiary-census.ts --write; test/small/bestiary-census): the habitats without a variation of the country, the compound-named definitions and the variations met nowhere may only fall; the variations laid by a Deem hint and the kinds whose challenge spans three bands may only rise.",
+ "about": "The bestiary census's ratchet (bun scripts/bestiary-census.ts --write; test/small/bestiary-census): the habitats without a variation of the country, the compound-named definitions, the variations met nowhere and those no hint lays (met only where generation or a story names them) may only fall; the variations laid by a Deem hint and the kinds whose challenge spans three bands may only rise.",
  "ratchet": {
-  "without": 11,
-  "compounds": 9,
-  "unmet": 4,
-  "hinted": 6,
-  "spanning": 0
+  "without": 0,
+  "compounds": 2,
+  "unmet": 1,
+  "unhinted": 10,
+  "hinted": 28,
+  "spanning": 31
  }
 }

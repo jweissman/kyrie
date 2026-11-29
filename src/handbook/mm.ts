@@ -1,3 +1,4 @@
+import { VariationPlaces } from '../canon/variation-places';
 import { Amounts } from '../rules/amounts';
 import { Defenses } from '../rules/defenses';
 import type { Species } from '../rules/catalog-schema';
@@ -112,10 +113,11 @@ export class MonsterManual {
   variations(): Section {
     return { id: 'variations', title: 'Variations', intro: ['A creature is its kind with any of these laid over it, one '
       + 'of each axis: an old great rat, a frost wolf, a great brood-mother of the cave spiders. An author gives them in a '
-      + 'Person (Variant elder.); a generated country lays them on what dens where the hint holds.'],
-    table: { head: ['Variation', 'Axis', 'Called', 'What is seen', 'Adds', 'Laid on where'],
+      + 'Person (Variant elder.); a generated country lays them on what dens where it says, and the deep on what it '
+      + 'fields by its depth, the more dangerous ones within the danger it spends on them.'],
+    table: { head: ['Variation', 'Axis', 'Called', 'What is seen', 'Adds', 'Where it is met'],
       rows: Object.entries(CreatureVariants.variations).map(([id, v]) => [id, v.axis, v.word, v.says,
-        MonsterManual.adds(v) || '—', v.hint ?? 'only by an author']) } };
+        MonsterManual.adds(v) || '—', VariationPlaces.where(id)]) } };
   }
   static adds(v: (typeof CreatureVariants.variations)[string]): string {
     return [...Object.entries(v.attributes ?? {}).map(([k, n]) => `${HandbookText.capital(k)} ${MonsterManual.signed(n)}`),

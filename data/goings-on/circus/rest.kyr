@@ -102,9 +102,9 @@ Module circus "Wapshott's Peregrine Circus" {
   }
 
   // ── Old Tom, the raven of the Rest ─────────────────────────────────────────────────────────────────────────
-  Species rest_raven "a great raven" like raven tame described "A raven the size of a cat, black with a sheen of purple, with a grey beard of feathers at his throat and a white feather in one wing. He has a voice like a creaking door and a vocabulary three hundred years old.".
+  Species rest_raven "a raven" like raven tame described "A raven the size of a cat, black with a sheen of purple, with a grey beard of feathers at his throat and a white feather in one wing. He has a voice like a creaking door and a vocabulary three hundred years old.".
   Person tom "Old Tom" at gate_tower {
-    Role "the raven of the King's Rest". Species rest_raven. Peaceable. Pronouns he.
+    Role "the raven of the King's Rest". Species rest_raven. Variant great. Peaceable. Pronouns he.
     Greets "The raven looks at you with one eye and says, distinctly, in an old man's voice: 'MAKE WAY. MAKE WAY FOR THE KING.' Then, in a different voice, younger: 'Tom! Supper!' Then he laughs, exactly like Jabez Orme.".
   }
   Rule tom_down when hour(clock) >= 7 and hour(clock) < 9 and not at(tom, tober_r) { Assert at(tom, tober_r). }

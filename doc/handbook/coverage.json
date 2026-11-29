@@ -1076,7 +1076,7 @@
     "faithful": 126,
     "adapted": 143,
     "represented": 10,
-    "kyr": 122,
+    "kyr": 132,
     "unsupported": 4,
     "unreachable": 0,
     "data-only": 104
@@ -1128,7 +1128,7 @@
       "faithful": 0,
       "adapted": 2,
       "represented": 0,
-      "kyr": 13,
+      "kyr": 14,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -1141,7 +1141,7 @@
       "faithful": 26,
       "adapted": 0,
       "represented": 0,
-      "kyr": 10,
+      "kyr": 19,
       "unsupported": 4,
       "unreachable": 0,
       "data-only": 0
@@ -21975,6 +21975,13 @@
    "section": "natural-abilities"
   },
   {
+   "id": "ability:hurl_rock",
+   "title": "Hurl a rock",
+   "status": "kyr",
+   "book": "mm",
+   "section": "natural-abilities"
+  },
+  {
    "id": "ability:breathe_lightning",
    "title": "Lightning breath",
    "status": "kyr",
@@ -22278,6 +22285,69 @@
   {
    "id": "trait:poison_lineage",
    "title": "Poison lineage",
+   "status": "kyr",
+   "book": "mm",
+   "section": "creature-traits"
+  },
+  {
+   "id": "trait:leaf_shadowed",
+   "title": "Leaf-shadowed",
+   "status": "kyr",
+   "book": "mm",
+   "section": "creature-traits"
+  },
+  {
+   "id": "trait:grove_kept",
+   "title": "Grove-kept",
+   "status": "kyr",
+   "book": "mm",
+   "section": "creature-traits"
+  },
+  {
+   "id": "trait:water_bred",
+   "title": "Water-bred",
+   "status": "kyr",
+   "book": "mm",
+   "section": "creature-traits"
+  },
+  {
+   "id": "trait:salt_hide",
+   "title": "Salt hide",
+   "status": "kyr",
+   "book": "mm",
+   "section": "creature-traits"
+  },
+  {
+   "id": "trait:hill_bred",
+   "title": "Hill-bred",
+   "status": "kyr",
+   "book": "mm",
+   "section": "creature-traits"
+  },
+  {
+   "id": "trait:crag_footed",
+   "title": "Crag-footed",
+   "status": "kyr",
+   "book": "mm",
+   "section": "creature-traits"
+  },
+  {
+   "id": "trait:wind_wise",
+   "title": "Wind-wise",
+   "status": "kyr",
+   "book": "mm",
+   "section": "creature-traits"
+  },
+  {
+   "id": "trait:midden_hardy",
+   "title": "Midden-hardy",
+   "status": "kyr",
+   "book": "mm",
+   "section": "creature-traits"
+  },
+  {
+   "id": "trait:giant_size",
+   "title": "Huge",
    "status": "kyr",
    "book": "mm",
    "section": "creature-traits"
