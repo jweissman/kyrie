@@ -88,25 +88,41 @@ describe('Interface › The Spectrum\'s painting filter', () => {
     expect(warm.length / figure.length).toBeGreaterThan(0.8);
   });
   it('filters a screen in a few milliseconds once warm', () => {
-    const median = (image: Uint8ClampedArray) => {
-      for (let i = 0; i < 5; i++) { ZxFilter.screen(image); }
-      const times = Array.from({ length: 9 }, () => {
-        const t = performance.now();
-        ZxFilter.screen(image);
-        return performance.now() - t;
-      });
-      return times.sort((a, b) => a - b)[4]!;
+    // Timed against a baseline measured beside it, not against the wall clock alone: a loaded runner slows both
+    // alike (lookbook-1129's lane, run 46250254968: the painting's 20.1 ms against a bound of 20, where the nightly had
+    // read it in a third of that). The baseline is a fixed pass over the same image (a weighted distance per pixel,
+    // sixteen times), each filter timed between two of its runs, the medians of nine compared.
+    const baseline = (image: Uint8ClampedArray) => {
+      let sum = 0;
+      for (let k = 0; k < 16; k++) {
+        for (let i = 0; i < image.length; i += 4) {
+          const r = image[i]! - 128, g = image[i + 1]! - 128, b = image[i + 2]! - 128;
+          sum += (r * r * 2 + g * g * 4 + b * b * 3) >>> 3;
+        }
+      }
+      return sum;
     };
-    // A painting's like: smooth, a few colours a cell. About 6.6 ms in Bun here, about twice that on CI's runner; a
+    const timed = (f: () => unknown) => { const t = performance.now(); f(); return performance.now() - t; };
+    const mid = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)]!;
+    const ratio = (image: Uint8ClampedArray) => {
+      for (let i = 0; i < 5; i++) { ZxFilter.screen(image); baseline(image); }
+      const filter: number[] = [], base: number[] = [];
+      for (let i = 0; i < 9; i++) {
+        base.push(timed(() => baseline(image)));
+        filter.push(timed(() => ZxFilter.screen(image)));
+      }
+      return mid(filter) / mid(base);
+    };
+    // A painting's like: smooth, a few colours a cell. About 2.3 baselines in Bun here (4.2 ms against 1.8); a
     // painting in Chromium about 5 ms (from about 7: the report of OR-2419).
     const smooth = Known.image([0, 0, 0], (x, y) => [(x + y * 0.3) & 255, (140 + Math.sin(x / 20) * 60 + y * 0.2) & 255,
       (60 + y * 0.8) & 255]);
-    expect(median(smooth)).toBeLessThan(20);
-    // Noise is the worst case (every colour nearest a few pixels of every cell, so every pair is tried): about 17 ms
-    // here, 35 on CI's runner; its bound held where the first filter's was, the tightened one the painting's above.
+    expect(ratio(smooth)).toBeLessThan(6);
+    // Noise is the worst case (every colour nearest a few pixels of every cell, so every pair is tried): about 7
+    // baselines here; its bound, as the painting's, a little over twice what is read.
     const noise = Known.image([0, 0, 0], (x, y) => [(x * 37 + y * 11) % 256, (x * 13 + y * 29) % 256,
       (x * 7 + y * 41) % 256]);
-    expect(median(noise)).toBeLessThan(40);
+    expect(ratio(noise)).toBeLessThan(16);
   });
   it('fills a screen of any whole number of cells, as large as the page, and refuses one of part cells', () => {
     const w = 152, h = 320, data = new Uint8ClampedArray(w * h * 4).fill(255);
