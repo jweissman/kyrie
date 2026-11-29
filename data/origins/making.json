@@ -1,5 +1,5 @@
 {
-  "why": "The reference game's core, as the owner set it on 28 November: \"really dialing things back\". A life begun in a reference country is human. It may follow any of six callings. It takes no perk. Creation asks only among these (CreationOffers), and a step left with one card is not asked. Every other drawn country offers the same callings with any people and any perk. The owner asked for four on 28 November, evening: \"just figure out four classes for now, not seven\". On 29 November they gave six figures. The mystic and the ranger are the new two, both offered. The mystic is the 3.5 SRD's psion under the game's rules, its first three levels (OR-2440; the figures OR-2441). The cleric and the bard stay in the catalog for the world's people. They are not offered to a new life (ReferenceSettlement.offers). A setting that narrows nothing (an authored campaign, a spec's own) offers the whole catalog. No drawn country asks what the life did before, nor its trade (OR-2227). The owner would have it learned in play or not at all. A life begun in a drawn country may take one of the black cards, or none (cards: doc/design/arcana-2026-11-29.md).",
+  "why": "The reference game's core, as the owner set it on 28 November: \"really dialing things back\". A life begun in a reference country is human. It may follow any of six callings. It takes no perk. Creation asks only among these (CreationOffers), and a step left with one card is not asked. Every other drawn country offers the same callings with any people and any perk. The owner asked for four on 28 November, evening: \"just figure out four classes for now, not seven\". On 29 November they gave six figures. The mystic and the ranger are the new two, both offered. The mystic is the 3.5 SRD's psion under the game's rules, its first three levels (OR-2440; the figures OR-2441). The cleric and the bard stay in the catalog for the world's people. They are not offered to a new life (ReferenceSettlement.offers). A setting that narrows nothing (an authored campaign, a spec's own) offers the whole catalog. No drawn country asks what the life did before, nor its trade (OR-2227). The owner would have it learned in play or not at all. A life begun in a drawn country may take one of the black cards, or none (cards: doc/design/arcana-2026-11-29.md). It is asked its standing (doc/design/direction-2026-11-29-standing.md).",
   "ancestries": [
     "human"
   ],
@@ -15,6 +15,12 @@
   "unasked": [
     "before",
     "trade"
+  ],
+  "standings": [
+    "commoner",
+    "hero",
+    "aristocrat",
+    "prince"
   ],
   "figures": {
     "why": "The callings' small figures (the owner, 28 November, evening: \"little icons in the game for selecting the class\"). The sheet is assets/classes.png: six white figures on black, each 64 pixels square (the owner gave the last two on 29 November). From the top they are the mage with a staff and the thief with a short blade. Then the warrior with a raised sword, and the monk kneeling with a fist raised. Then the mystic, the mind's arts crossed, and the ranger among the grasses. The game reads web/reader/paintings/figures/callings.png, the same bytes.",

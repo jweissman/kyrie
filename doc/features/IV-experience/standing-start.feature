@@ -1,0 +1,94 @@
+# IV. Experience › Beginning.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
+
+  Scenario: asks the standing in a phase of its own, its four by what each holds and owes, taken by a hold
+    Spec: test/features/character/standing-chosen.pin.test.ts
+    In: Character › A standing chosen at the start
+    Test: asks the standing in a phase of its own, its four by what each holds and owes, taken by a hold
+
+  Scenario: sets out with the standing chosen, the commoner with a knife and the life made saying so
+    Spec: test/features/character/standing-chosen.pin.test.ts
+    In: Character › A standing chosen at the start
+    Test: sets out with the standing chosen, the commoner with a knife and the life made saying so
+
+  Scenario: is drawn by the mono page and by the Spectrum as every step is, its four rows and the way out
+    Spec: test/features/character/standing-chosen.pin.test.ts
+    In: Character › A standing chosen at the start
+    Test: is drawn by the mono page and by the Spectrum as every step is, its four rows and the way out
+
+  Scenario: sets out each of the four with its own purse, kit, name and clock
+    Spec: test/features/character/standing-starts.pin.test.ts
+    In: Character › Each standing's start
+    Test: sets out each of the four with its own purse, kit, name and clock
+
+  Scenario: earns a living by the day in the first town, spent and slept, until someone vouches for them
+    Spec: test/features/character/standing-commoner.pin.test.ts
+    In: Character › The commoner lives in the engine
+    Test: earns a living by the day in the first town, spent and slept, until someone vouches for them
+
+  Scenario: does not offer the First Aims to a commoner who has done two of its parts
+    Spec: test/features/character/standing-commoner.pin.test.ts
+    In: Character › The commoner lives in the engine
+    Test: does not offer the First Aims to a commoner who has done two of its parts
+
+  Scenario: buys plate and wears it into the fights, is above hiring on, and meets the house's debt
+    Spec: test/features/character/standing-aristocrat.pin.test.ts
+    In: Character › The aristocrat starts rich, with a clock running
+    Test: buys plate and wears it into the fights, is above hiring on, and meets the house's debt
+
+  Scenario: loses the house's name when the purse is spent past the debt, and can be taken on after
+    Spec: test/features/character/standing-aristocrat.pin.test.ts
+    In: Character › The aristocrat starts rich, with a clock running
+    Test: loses the house's name when the purse is spent past the debt, and can be taken on after
+
+  @OR-3946 @P1 @requirement
+  Scenario: The prince's succession decided by the world on the tenth day
+    Wanted: The prince's clock proven in play: the claimant's letter on the first evening, and on the tenth day the
+      claim held where the deep under the town was gone down into, else passed (the station an aristocrat's) | the
+      owner, 29 November, evening ("the prince tests clocks and factions")
+    Status: open (29 Nov)
+    How: data/standing/prince is written (succession, deed_done, claim_held, claim_lost); wanted, a seeded walk
+      that holds the deed and one that does not, and a claimant who acts on the clock (an envoy to the town, a rival
+      bidding for the town's three: a faction, OR-3171's demands from above)
+    When: M22-beta, Game
+
+  @OR-3947 @P2 @direction
+  Scenario: The vizier, the king and the Dark Lord as standings of the same world
+    Wanted: The rest of 19 November's six (directions-2026-11-19.md §3, §5; OR-3989, OR-3991): a vizier (delegated
+      authority, a principal's orders on their own clock, intelligence and intrigue), a king (office: orders that move
+      companies, an envoy's acts), a Dark Lord (an advanced start or a transformation), each a combination of holdings,
+      reach, obligations and clocks in data and Kyr, never an engine of its own | the owner, 19 and 29 November
+    Status: open (29 Nov)
+    How: one more entry in data/standing/standings.json and a module of its own each; first the two-faction spike (§5) that
+      the king's and the vizier's orders need
+    When: M22-gamma
+
+  @OR-3948 @P2 @requirement
+  Scenario: Retainers who come with a standing
+    Wanted: An aristocrat's steward and a prince's sworn man-at-arms set out with them (travelsWith from the first),
+      costing their keep, leaving when unpaid | doc/design/direction-2026-11-29-standing.md
+    Status: open (29 Nov)
+    How: a companion written by the standing's module as RegionRecruits writes one, its wage a clock
+    When: M22-beta, Game
+
+  @OR-3949 @P1 @requirement
+  Scenario: The quest-giver's heroic work and the institutions gated by standing
+    Wanted: The town's reliable quest-giver and its institutions (anchors-1129) each ask `not lowly(party)` of their
+      heroic jobs and ranks, and offer a commoner the ordinary work (the floor), so a commoner lives first and is
+      vouched for before the heroic work opens | the owner, 29 November, evening ("The commoner shouldn't have access
+      to most heroic-level quests and engagements")
+    Status: open (29 Nov)
+    How: one condition on each heroic job and rank (data/rules/station.kyr's lowly, genteel); a pin that a commoner is
+      offered the floor's work and not the heroic, and a hero both
+    When: M22-beta, Game
+
+  @OR-3950 @P2 @direction
+  Scenario: Hidden perks and the jackpot path drawn by standing
+    Wanted: The creation brief's rare draws (catfolk's, Omniscience, the Knight of faith) placed by the life-lot: the
+      poorest start carrying the most room for the hidden one | the owner, 29 November (owner-planes-creation-death)
+    Status: open (29 Nov)
+    How: a standing's table names its hidden perk chances; designed in direction-2026-11-29-standing.md, not built
+    When: M22-beta, creation

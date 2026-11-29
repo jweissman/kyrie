@@ -50,8 +50,11 @@ export interface Setting {
 // and its trade: the owner, 28 November, evening, OR-2227).
 // cards: the black cards a life may begin with (the arcana: doc/design/arcana-2026-11-29.md), offered only where the
 // setting names them; unsaid, none.
+// standings: the standings a life may begin in (doc/design/direction-2026-11-29-standing.md), offered only where the
+// setting names them; unsaid, none, and the life is a hero's.
 export interface Offers {
   ancestries?: string[]; callings?: string[]; perks?: string[]; unasked?: CreationStepId[]; cards?: string[];
+  standings?: string[];
 }
 // A small figure drawn beside a name (the callings': the owner, 28 November, evening), as a cell of a sheet of square
 // figures one above another, light on dark: the sheet by its name, the cell by its place from the top, and how many
@@ -124,6 +127,10 @@ export interface Catalog {
   // technique, its price and its perk in plain words (Charm.told), and its face, a cell of the cards' sheet.
   cards?: { id: string; name: string; line: string; gift: string; battle?: string; price: string[]; perk: string;
     figure?: Figure }[];
+  // The standings a life may begin in (data/standing/standings.json), where the setting offers them: each by
+  // name, what it holds and owes in a line and a sentence, the reference's facts of it, and what it carries in hand
+  // where that is not the calling's weapon (a commoner's knife).
+  standings?: { id: string; name: string; line: string; say: string; facts: [string, string][]; carries?: string }[];
   signs: { id: string; name: string; month: string; line: string; stars: number[][]; lines: number[][];
     figure?: string; gifts: { id: string; name: string; text: string; does: string }[]; entry?: CatalogEntry }[];
   campaigns: CampaignChoice[];

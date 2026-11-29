@@ -8,12 +8,14 @@ import type { Catalog, Member, Offers } from './protocol';
 export class CreationOffers {
   static narrowed(catalog: Catalog, offers?: Offers): Catalog {
     // The black cards only where the setting names them (none, unsaid: CreationFlow.card).
-    if (!offers) { return { ...catalog, cards: [] }; }
+    // So the standings (none, unsaid: CreationFlow.standing).
+    if (!offers) { return { ...catalog, cards: [], standings: [] }; }
     const callings = this.kept(catalog.callings, offers.callings), open = new Set(callings.map(x => x.id));
     const ancestries = this.kept(catalog.ancestries, offers.ancestries)
       .map(a => ({ ...a, callings: a.callings.filter(c => open.has(c)) }));
     return { ...catalog, ancestries, callings, perks: this.kept(catalog.perks ?? [], offers.perks),
-      cards: (catalog.cards ?? []).filter(x => offers.cards?.includes(x.id)) };
+      cards: (catalog.cards ?? []).filter(x => offers.cards?.includes(x.id)),
+      standings: (catalog.standings ?? []).filter(x => offers.standings?.includes(x.id)) };
   }
   // Those of a list offered by id: all, where none are named.
   private static kept<T extends { id: string }>(all: T[], ids?: string[]): T[] {

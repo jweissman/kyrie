@@ -23,13 +23,16 @@ export class CreationPortrait {
     const sign = c.signs.find(s => s.id === m.sign), was = c.backgrounds.find(b => b.id === m.backgroundId);
     const held = m.weapon ?? (calling && CreationRules.best(calling.weapons, m, c)?.id);
     const weapon = calling?.weapons.find(w => w.id === held)?.name.toLowerCase();
-    const carries = [weapon, ...was?.gear ?? []].filter((x): x is string => !!x);
+    // A standing's own kit in place of the calling's arms (a commoner's knife: Standings).
+    const lot = c.standings?.find(x => x.id === m.standing);
+    const carries = (lot?.carries ? [lot.carries] : [weapon, ...was?.gear ?? []]).filter((x): x is string => !!x);
     const people = c.ancestries.find(a => a.id === m.raceId)?.name.toLowerCase();
     const who = [people, calling?.name.toLowerCase()].filter(Boolean).join(' ');
     const face = CreationPortrait.face(flow);
     return { name: m.name ?? '', ...face ? { face } : {}, facts: [
       ...who ? [{ head: 'Calling', value: Words.upper(who), ...calling?.figure ? { figure: calling.figure } : {} }] : [],
       ...sign ? [{ head: 'Born under', value: sign.name.replace(/^the /, 'The ') }] : [],
+      ...lot ? [{ head: 'Standing', value: lot.name }] : [],
       ...was ? [{ head: 'Before this', value: Words.upper(BackgroundCatalog.called(was, m.pronouns).toLowerCase()) }] : [],
       { head: 'Carries', value: carries.length ? Words.upper(Words.listed(carries)) : 'Nothing but the clothes they stand in' }] };
   }
@@ -67,10 +70,12 @@ export class CreationPortrait {
   }
   // The making's phases (the owner, 29 November: "let's make sure we do work out phases so we can show steps of
   // creation"), each the steps it gathers in the order they are asked: who one is (how one presents, the people, the
-  // stars), the calling (its way, its first spells), the life before (its trade, and what sets one apart, which it
-  // gave), and the name. A step of no phase stands as a phase of its own, by its review's head.
+  // stars), the standing born to (a phase of its own: the owner, 29 November, evening), the calling (its way, its
+  // first spells), the life before (its trade, and what sets one apart, which it gave), and the name. A step of no
+  // phase stands as a phase of its own, by its review's head.
   static readonly phases: { id: string; label: string; steps: CreationStepId[] }[] = [
     { id: 'who', label: 'Who', steps: ['presenting', 'you', 'sign'] },
+    { id: 'standing', label: 'Standing', steps: ['standing'] },
     { id: 'calling', label: 'Calling', steps: ['calling', 'specialty', 'learn'] },
     { id: 'before', label: 'Before', steps: ['before', 'trade', 'perk'] },
     { id: 'name', label: 'Name', steps: ['name'] }];

@@ -2131,6 +2131,23 @@
        "default": true
       },
       {
+       "id": "standing-start",
+       "title": "A standing chosen at the start: commoner, hero, aristocrat, prince",
+       "feature": "creation",
+       "pins": [
+        "Character › A standing chosen at the start",
+        "Character › The commoner lives in the engine",
+        "Character › The aristocrat starts rich, with a clock running",
+        "Character › Each standing's start"
+       ],
+       "words": [
+        "standing",
+        "commoner",
+        "aristocrat",
+        "prince"
+       ]
+      },
+      {
        "id": "openings",
        "title": "Openings",
        "feature": "opening",

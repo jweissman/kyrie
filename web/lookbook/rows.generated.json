@@ -25704,6 +25704,133 @@
      }
     }
    ],
+   "standings": [
+    {
+     "id": "commoner",
+     "name": "Commoner",
+     "line": "Three coin, a knife, and a living to make.",
+     "say": "Nobody knows your name and nobody is waiting on you. You work for your bread, and the heroic work is not offered to you until you have earned a name.",
+     "facts": [
+      [
+       "Purse",
+       "3 coin"
+      ],
+      [
+       "Carries",
+       "A knife and a candle: your calling's arms and armour are not yours yet"
+      ],
+      [
+       "Known to",
+       "Nobody"
+      ],
+      [
+       "Owes",
+       "Nothing but your bed and your bread"
+      ],
+      [
+       "Reaches",
+       "The town's work, hired by the day; not the heroic undertakings"
+      ],
+      [
+       "Rises",
+       "On twenty coin earned by your own work, the store-keeper vouches for you"
+      ]
+     ],
+     "carries": "a knife"
+    },
+    {
+     "id": "hero",
+     "name": "Hero",
+     "line": "Your calling's kit, a little coin, and the road.",
+     "say": "You have come for the work no one else will do. Every undertaking is open to you, and no one owns your time.",
+     "facts": [
+      [
+       "Purse",
+       "What you came with"
+      ],
+      [
+       "Carries",
+       "Your calling's arms and armour"
+      ],
+      [
+       "Known to",
+       "Nobody"
+      ],
+      [
+       "Owes",
+       "Nothing"
+      ],
+      [
+       "Reaches",
+       "Every undertaking"
+      ]
+     ]
+    },
+    {
+     "id": "aristocrat",
+     "name": "Aristocrat",
+     "line": "Three hundred coin, a known name, and a debt.",
+     "say": "Your house's name opens doors and its coin buys widely. On the fifth day its creditor calls for a hundred. Working for your keep is beneath you.",
+     "facts": [
+      [
+       "Purse",
+       "300 coin"
+      ],
+      [
+       "Carries",
+       "Your calling's arms and armour"
+      ],
+      [
+       "Known to",
+       "The town's people know your house"
+      ],
+      [
+       "Owes",
+       "100 coin to the house's creditor, called on the fifth day. Unmet, the house's name is lost"
+      ],
+      [
+       "Beneath you",
+       "Hiring on, and working for your keep"
+      ],
+      [
+       "Reaches",
+       "Every undertaking"
+      ]
+     ]
+    },
+    {
+     "id": "prince",
+     "name": "Prince",
+     "line": "Six hundred coin, a claim, and a rival.",
+     "say": "You are heir to a seat, and the town speaks well of you. A claimant disputes it. Do a deed below the ground by the tenth day, or the claim passes.",
+     "facts": [
+      [
+       "Purse",
+       "600 coin"
+      ],
+      [
+       "Carries",
+       "Your calling's arms and armour"
+      ],
+      [
+       "Known to",
+       "The town speaks well of you"
+      ],
+      [
+       "Owes",
+       "A deed below the ground by the tenth day: the deep under the town gone down into. Undone, the claim passes"
+      ],
+      [
+       "Beneath you",
+       "Hiring on, and working for your keep"
+      ],
+      [
+       "Reaches",
+       "Every undertaking"
+      ]
+     ]
+    }
+   ],
    "campaigns": []
   },
   "steps": {

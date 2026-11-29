@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Creation } from '../../../web/engine/creation';
+import { EngineCreation } from '../../../web/engine/engine-creation';
+import { ComposedOptions } from '../../../web/reader/creation/composed-options';
+import { ComposedCreation } from '../../../web/reader/creation/composed-creation';
+import { ZxCreation } from '../../../web/reader/spectrum/zx-creation';
+import type { ReaderApp } from '../../../web/reader/reader-app';
+import type { Setting } from '../../../src/creation/protocol';
+import making from '../../../data/origins/making.json';
+
+// Feature pins: see test/features/choice/consequence.pin.test.ts. Character › A standing chosen at the start (the
+// owner, 29 November, evening: "selecting your 'standing' or status (commoner, hero, aristocrat, prince) — these should
+// play as increasing difficulty levels … having a phase of creation dedicated to picking this"; doc/design/
+// direction-2026-11-29-standing.md; the feature map's standing-start). The engine asks it as a step of its own, in a
+// phase of its own, after who one is: four cards from the easiest, each by what it holds and owes in a line and the
+// reference's facts of it, taken by a hold. Unchosen, the life is a hero, today's start. The commoner sets out with a
+// knife, not the calling's arms, and the life made says so. Both clients draw the step as they draw every step: nothing
+// of it is the page's.
+const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
+const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
+  party: [Creation.protagonist('human', 'standing', names)],
+  offers: { ancestries: making.ancestries, callings: making.callings, perks: making.perks, unasked: ['before', 'trade'],
+    standings: making.standings } };
+const made = (setting = core) => {
+  const e = new EngineCreation(); e.begun(setting, { campaign: 'generated', seed: 'standing' }); return e;
+};
+const step = (e: EngineCreation) => e.state().steps.find(s => s.id === 'standing')!;
+describe('Character › A standing chosen at the start', () => {
+  it('asks the standing in a phase of its own, its four by what each holds and owes, taken by a hold', () => {
+    const e = made(), s = step(e);
+    expect(e.state().stages.map(x => [x.id, x.steps!.map(t => t.id)])).toEqual([['who', ['presenting', 'sign']],
+      ['standing', ['standing']], ['calling', ['calling']], ['name', ['name']], ['go', ['go']]]);
+    expect([s.ask, s.present, s.press]).toEqual(['Choose your standing', 'rows',
+      { kind: 'hold', ms: expect.any(Number), take: 'Be born to this' }]);
+    expect(s.cards.map(c => [c.name, c.line])).toEqual([['Commoner', 'Three coin, a knife, and a living to make.'],
+      ['Hero', 'Your calling\'s kit, a little coin, and the road.'],
+      ['Aristocrat', 'Three hundred coin, a known name, and a debt.'], ['Prince', 'Six hundred coin, a claim, and a rival.']]);
+    // What each holds and owes, as the reference says it beside the card.
+    expect(s.cards[0]!.entry!.facts.map(([h]) => h)).toEqual(['Purse', 'Carries', 'Known to', 'Owes', 'Reaches', 'Rises']);
+    expect(s.cards[2]!.entry!.facts).toContainEqual(['Owes',
+      '100 coin to the house\'s creditor, called on the fifth day. Unmet, the house\'s name is lost']);
+    // Unchosen, a hero: drawn, never shown as chosen.
+    expect([s.chosen, s.drawn]).toEqual([undefined, 'hero']);
+    // A setting that names no standings asks none (an authored campaign, a spec's own).
+    expect(step(made({ ...core, offers: { ...core.offers!, standings: undefined } }))).toBeUndefined();
+  });
+  it('sets out with the standing chosen, the commoner with a knife and the life made saying so', () => {
+    const e = made();
+    e.choose('presenting', 'she'); e.choose('sign', 'sign_fox'); e.choose('standing', 'commoner');
+    const s = e.state();
+    expect([s.at, s.member.standing, step(e).chosen]).toEqual(['calling', 'commoner', 'commoner']);
+    e.choose('calling', 'warrior');
+    const after = e.state();
+    expect(after.portrait.facts.filter(f => ['Standing', 'Carries'].includes(f.head)).map(f => [f.head, f.value]))
+      .toEqual([['Standing', 'Commoner'], ['Carries', 'A knife']]);
+    expect(after.life.at(-1)).toBe('A knife in hand.');
+    expect(after.review.find(r => r.step === 'standing')).toEqual({ step: 'standing', head: 'Standing', name: 'Commoner' });
+    expect(e.starting().party[0]!.standing).toBe('commoner');
+    // A hero carries the calling's weapon, as today.
+    const hero = made();
+    hero.choose('standing', 'hero'); hero.choose('calling', 'warrior');
+    expect(hero.state().life.at(-1)).toMatch(/^An? \w+ in hand\.$/);
+    expect(hero.state().life.at(-1)).not.toBe('A knife in hand.');
+  });
+  it('is drawn by the mono page and by the Spectrum as every step is, its four rows and the way out', () => {
+    const s = step(made()), offer = ComposedOptions.of(s);
+    const mono = renderToStaticMarkup(createElement(ComposedCreation.Options, { offer, page: s.page,
+      turn: () => undefined, lit: '', consider: () => undefined, choose: () => undefined, read: () => undefined,
+      press: s.press }));
+    for (const id of making.standings) { expect(mono).toContain(`data-option="${id}"`); }
+    const none = () => undefined;
+    const opening = { roll: none, begin: none, choose: none, drawn: none, move: none, title: none, edit: none };
+    const app = { state: { waiting: false, creation: { back: true, portrait: {} } }, opening } as unknown as ReaderApp;
+    expect(ZxCreation.step(app, s).rows.map(r => r.label)).toEqual(['Commoner', 'Hero', 'Aristocrat', 'Prince',
+      'Set out now']);
+  });
+});
