@@ -43,6 +43,8 @@ export interface BundleRequest {
   // it is placed in, not as a country of its own (Mission 18's Gate B). Its places then lie in that country, and the
   // map, the sky and the news are that country's.
   within?: string;
+  // The module that staged it (StagedSituations): what it tells of a place, it tells as that module does.
+  stagedBy?: string;
 }
 export interface CampaignManifest {
   version: 1; name: string; modules: BundleRequest[]; party?: import('../content').CreatureGenerationContext[];
@@ -77,7 +79,9 @@ export interface BundleManifest {
   canon?: string[];
   // Each export's entity, or the entity and the part it plays ({ "entity": "held", "role": "fact" }: ModuleExports).
   exports?: Record<string, ExportEntry>;
-  generation?: { type: string; context?: Record<string, DeemValue>; tables?: string; templates?: string };
+  // given: what a staging may give in place of a draw (Given hint "…"), beside the context's keys (StagedSituations).
+  generation?: { type: string; context?: Record<string, DeemValue>; given?: string[]; tables?: string;
+    templates?: string };
   // Experience for each companion when the module's goal first holds.
   experience?: number;
   // Why a going-on keeps no clock, when it keeps none: it waits on the company, and grows no worse for it (PT-29).
@@ -420,11 +424,13 @@ export class ModuleBundle {
       if (told.length) { instance.campaign = { ...instance.campaign!, shadows: told }; }
       imports = this.imports(options.unbound ? { ...bound, optional: bound.imports } : bound, request,
         options.installed, instance.module);
+      // What its stagings are bound to is exported for them, a relation bound as a role among it (KX-03).
+      const exports = StagedSituations.exports(ModuleExports.locals(manifest.exports), staged);
       draft = new ModuleNamespace(instance, combined, { id: request.id, seed, imports, globals: bound.globals ?? [],
-        exports: StagedSituations.exports(ModuleExports.locals(manifest.exports), staged), kinds: options.kinds })
-        .draft();
+        exports, kinds: options.kinds }).draft();
       ModuleSymbols.prepare(draft, { id: request.id, context: vocabulary, imports, source, module: instance.module,
-        requested: request.imports, exports: manifest.exports, installed: options.installed, unbound: options.unbound,
+        requested: request.imports, exports: { ...exports, ...manifest.exports }, installed: options.installed,
+        unbound: options.unbound,
         mine, files: own, rules, declared: sources, parse: this.parsed.bind(this), parseOwn: this.own.bind(this) });
     } catch (error) {
       throw Diagnostics.explain(error, files.slice(0, situationPaths.length), files.slice(situationPaths.length));

@@ -1,25 +1,5 @@
 Module thrume "Thrume" {
-  Relation thmCoinFound(group). Relation thmDangerSettled(group). Relation thmRiHelped(group).
-
-  // A small First Count coin, hidden in this place's own old measure.
-  Observe thm_coin_hint at lantern_back when not thmCoinFound(party)
-    "A seam of dry salt runs behind the Red Lantern. It ends at a board no carter will move.".
-  Action thm_find_coin(actor: group, site: place) "Lift the board at the end of the salt seam" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lantern_back) and not thmCoinFound(actor).
-    Time 15 minutes.
-    On success { Assert thmCoinFound(actor). Give count_coin to actor. }
-    Result "A blank face, green around the rim. The night carters used it to mark a bed left empty for a sleeper who never came back from the ridge.".
-  }
-
-  // The world changes at the road before the company arrives.
-  Observe thm_count_begins at salt_road when befell(ash_count_begun) and not befell(ash_broken) and not befell(ash_triumphs)
-    "Grey tallies stand by the salt road. The night carts are counted as beds for the Ash’s levy.".
-  Observe thm_count_broken at salt_road when befell(ash_broken)
-    "The tallies are rubbed out with brine. The carts sleep where they choose.".
-  Observe thm_count_triumph at salt_road when befell(ash_triumphs)
-    "The Ash counts the sleepers at the Salt Office. The night carts run only under guard.".
-  Observe thm_party_saved at salt_road when thmDangerSettled(party)
-    "The sleep-house keeps its lanterns. No collector counts the sleepers at the Salt Road.".
+  Relation thmDangerSettled(group). Relation thmRiHelped(group).
 
   Person thm_counting_leader "Deacon Marat Lo" nowhere {
     Role "a sleep-tithe deacon who counts the unseen through lantern shadows". Ancestry human. Calling cleric. Level 4.
@@ -32,38 +12,27 @@ Module thrume "Thrume" {
     Warns "Four wardens wear salt-grey wraps. Their lanterns are turned toward the sleepers’ doors.".
   }
   Initially Assert serves(thm_counting_party, thm_counting_leader).
-  Rule thm_arrive when befell(ash_count_begun) and not befell(ash_broken) and not befell(ash_triumphs) and not thmDangerSettled(party) {
-    Assert at(thm_counting_party, salt_road). Assert at(thm_counting_leader, salt_road).
-  }
-  Action thm_fight(actor: group, site: place) "Break Deacon Lo’s watch at the salt road" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, salt_road) and at(thm_counting_party, salt_road) and at(thm_counting_leader, salt_road) and not thmDangerSettled(actor).
-    Time 1 minute.
-    On success { Assert assails(thm_counting_party, actor). Assert assails(thm_counting_leader, actor). }
-    Result "Deacon Marat shutters the lantern. Four sleep-tithe wardens lay a salt-chain across the cattle path.".
-  }
-  Rule thm_force_broken when at(thm_counting_party, salt_road) and at(thm_counting_leader, salt_road) and (not able(thm_counting_party) or routed(thm_counting_party)) and (not able(thm_counting_leader) or routed(thm_counting_leader)) and assails(thm_counting_party, party) and assails(thm_counting_leader, party) {
-    Assert thmDangerSettled(party). Retract at(thm_counting_party, salt_road). Retract at(thm_counting_leader, salt_road).
-  }
-  Action thm_coin_way(actor: group, site: place) "Offer the blank coin as the price of an empty bed" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, salt_road) and at(thm_counting_party, salt_road) and at(thm_counting_leader, salt_road)
-      and not thmDangerSettled(actor) and holding(actor, count_coin).
-    Time 5 minutes.
-    On success { Assert thmDangerSettled(actor). Retract at(thm_counting_party, salt_road). Retract at(thm_counting_leader, salt_road). }
-    Result "The leader recognizes a carter’s old mark. He leaves the night carts off his list.".
-  }
-  Action thm_ash_way(actor: group, site: place) "Show the company’s place on the Ash board" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, salt_road) and at(thm_counting_party, salt_road) and at(thm_counting_leader, salt_road)
-      and not thmDangerSettled(actor) and befell(company_sworn_ash).
-    Time 5 minutes.
-    On success { Assert thmDangerSettled(actor). Retract at(thm_counting_party, salt_road). Retract at(thm_counting_leader, salt_road). }
-    Result "The tithe-takers see the twelfth column and leave the night carts alone.".
-  }
-  Action thm_tally_way(actor: group, site: place) "Hold up the Ash’s grey tally-board" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, salt_road) and at(thm_counting_party, salt_road) and at(thm_counting_leader, salt_road)
-      and not thmDangerSettled(actor) and holding(actor, ash_tally).
-    Time 5 minutes.
-    On success { Assert thmDangerSettled(actor). Retract at(thm_counting_party, salt_road). Retract at(thm_counting_leader, salt_road). }
-    Result "The slate settles the matter for the tithe-takers. They take their sacks east.".
+  // The Ash's count, staged with this place's own words (data/situations/ash-count: OR-2162).
+  Stage count "the Ash's count" of ash-count at salt_road {
+    hiding bound to lantern_back.
+    leader bound to thm_counting_leader.
+    force bound to thm_counting_party.
+    dealt_with bound to thmDangerSettled.
+    Given hint "A seam of dry salt runs behind the Red Lantern. It ends at a board no carter will move.".
+    Given seek "Lift the board at the end of the salt seam".
+    Given unearthed "A blank face, green around the rim. The night carters used it to mark a bed left empty for a sleeper who never came back from the ridge.".
+    Given board_up "Grey tallies stand by the salt road. The night carts are counted as beds for the Ash’s levy.".
+    Given board_down "The tallies are rubbed out with brine. The carts sleep where they choose.".
+    Given board_won "The Ash counts the sleepers at the Salt Office. The night carts run only under guard.".
+    Given road_clear "The sleep-house keeps its lanterns. No collector counts the sleepers at the Salt Road.".
+    Given face_them "Break Deacon Lo’s watch at the salt road".
+    Given faced "Deacon Marat shutters the lantern. Four sleep-tithe wardens lay a salt-chain across the cattle path.".
+    Given offer_coin "Offer the blank coin as the price of an empty bed".
+    Given coin_taken "The leader recognizes a carter’s old mark. He leaves the night carts off his list.".
+    Given show_oath "Show the company’s place on the Ash board".
+    Given oath_seen "The tithe-takers see the twelfth column and leave the night carts alone.".
+    Given show_tally "Hold up the Ash’s grey tally-board".
+    Given tally_seen "The slate settles the matter for the tithe-takers. They take their sacks east.".
   }
   Action thm_local_way(actor: group, site: place) "Carry Hesper’s hush-stone through the salt watch" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, salt_road) and at(thm_counting_party, salt_road) and at(thm_counting_leader, salt_road)

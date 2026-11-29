@@ -4825,5 +4825,11 @@
   "was": "defect",
   "pri": "P3",
   "why": "OR-2151's remainder: a prose economy wanted against a standing contract, no contract broken"
+ },
+ "OR-2590": {
+  "kind": "requirement",
+  "was": "defect",
+  "pri": "P3",
+  "why": "OR-2162's remainder: a kit's reach wanted (optional parts), no contract broken"
  }
 }

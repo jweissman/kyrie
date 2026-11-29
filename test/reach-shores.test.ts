@@ -2,9 +2,10 @@ import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { Placed } from './support/placed';
 
-// The Ash's lesser forces in thirteen adventures with no seat of its board (data/adventures/<dir>/count.kyr): in each,
-// a counting-coin behind an out-of-the-way search, and once the count begins a force on the way in that a company can
-// fight, or turn aside with the coin, a local's help or the Ash's own oath. Skeel's case plays every way round it; the
+// The Ash's lesser forces in thirteen adventures with no seat of its board (data/adventures/<dir>/count.kyr), each the
+// Ash's Count staged with the place's own words (data/situations/ash-count, OR-2162): in each, a counting-coin behind
+// an out-of-the-way search, and once the count begins a force on the way in that a company can fight, or turn aside
+// with the coin, a local's help or the Ash's own oath. Skeel's case plays every way round it; the
 // rest play the coin and the oath, which every one of them shares.
 type Case = [campaign: string, module: string, prefix: string, coinRoom: string, coinAct: string, roadRoom: string];
 const cases: Case[] = [
@@ -29,7 +30,7 @@ describe('the Ash\'s lesser forces, on thirteen ways in', () => {
       const j = await Journey.start(`data/campaigns/${campaign}.campaign.json`, `reach-${mod}`);
       Placed.at(j, `${mod}__${coinRoom}`);
       await j.play('=+1', coinAct);
-      expect(j.holds(`${mod}__${p}CoinFound`, 'party')).toBe(true);
+      expect(j.holds(`${mod}count__found`, 'party')).toBe(true);
       const sworn = await Journey.start(`data/campaigns/${campaign}.campaign.json`, `reach-${mod}-ash`);
       sworn.assert('befell', 'ash_count_begun');
       sworn.assert('befell', 'company_sworn_ash');

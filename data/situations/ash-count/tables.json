@@ -1,0 +1,176 @@
+{
+ "countHint": {
+  "about": "The Ash's count's draws by the country's terrain (#terrain), where a staging gives none: the coin's hiding and its finding, and the board on the road as the count begins, breaks or wins.",
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "Under {hiding} one stone has a new edge of green bronze, below the old tide-line.",
+    "A post at {hiding} has been cut and plugged again, low down, where the flood would hide it."
+   ],
+   "hills": [
+    "A stone of the wall at {hiding} has been lifted and set back crooked.",
+    "The turf at {hiding} has been cut in a square and laid down again."
+   ],
+   "mountain": [
+    "One slab of {hiding} rings hollow under a boot.",
+    "A cairn-stone at {hiding} has lichen on its underside."
+   ],
+   "forest": [
+    "The roots at {hiding} have been dug round and covered with old leaves.",
+    "A knot-hole in the beam at {hiding} has been stopped with fresh wax."
+   ],
+   "frost": [
+    "The ice at {hiding} has been cut and let freeze again, cloudy where it was cut.",
+    "A stone at {hiding} is free of rime, as if it were lifted this winter."
+   ],
+   "desert": [
+    "The sand at {hiding} lies flat over one hollow, where the wind has not been at it.",
+    "One brick of {hiding} is newer than the rest, and set without mortar."
+   ]
+  }
+ },
+ "countFind": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "Probe under the old tide-mark at {hiding}",
+    "Prise out the plugged post at {hiding}"
+   ],
+   "hills": [
+    "Lift the crooked stone at {hiding}",
+    "Turn back the cut turf at {hiding}"
+   ],
+   "mountain": [
+    "Lever up the hollow slab at {hiding}",
+    "Take down the cairn at {hiding}"
+   ],
+   "forest": [
+    "Dig among the roots at {hiding}",
+    "Pick the wax out of the beam at {hiding}"
+   ],
+   "frost": [
+    "Break the cloudy ice at {hiding}",
+    "Lift the bare stone at {hiding}"
+   ],
+   "desert": [
+    "Dig out the still hollow at {hiding}",
+    "Work loose the new brick at {hiding}"
+   ]
+  }
+ },
+ "countFound": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "A worn bronze disc comes free, green at the rim. The old wardens kept one here for every boat that came home in the First Count."
+   ],
+   "hills": [
+    "A thin bronze disc lies in the earth, eleven strokes round its rim. A shepherd's count, kept from the First."
+   ],
+   "mountain": [
+    "Under the stone is a bronze disc no bigger than a thumbnail. The carriers left one here for every mule that came over in the First Count."
+   ],
+   "forest": [
+    "A green bronze disc drops into your hand. The charcoal-burners hid one for every hearth in the First Count."
+   ],
+   "frost": [
+    "Frozen into the hole is a bronze disc, eleven notches round it. The sledge-folk kept one for every family that came through the First winter."
+   ],
+   "desert": [
+    "A bronze disc lies in the hollow, its face worn smooth. The well-keepers hid one for every caravan in the First Count."
+   ]
+  }
+ },
+ "countBegins": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "A grey board stands on the bank at {road}. A clerk has chalked every boat beneath the tide marks."
+   ],
+   "hills": [
+    "A grey board is nailed to the gate at {road}. Every flock and every hand is chalked on it."
+   ],
+   "mountain": [
+    "A grey board is wedged among the stones at {road}. The carriers are written down as they come over."
+   ],
+   "forest": [
+    "A grey board is fixed to a tree at {road}. Every hearth in the wood is chalked on it."
+   ],
+   "frost": [
+    "A grey board stands on the ice at {road}. The sledges are counted as they pass."
+   ],
+   "desert": [
+    "A grey board stands by the well at {road}. The caravans are entered on it, beast by beast."
+   ]
+  }
+ },
+ "countBroken": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "The board has gone from {road}. The water has left its own line where it stood."
+   ],
+   "hills": [
+    "The board is gone from {road}, and the gate swings free."
+   ],
+   "mountain": [
+    "The board lies split among the stones at {road}."
+   ],
+   "forest": [
+    "The board has come down at {road}; moss is on the nail already."
+   ],
+   "frost": [
+    "The board has gone through the ice at {road}."
+   ],
+   "desert": [
+    "The board is half under the sand at {road}, and nobody digs it out."
+   ]
+  }
+ },
+ "countTriumph": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "A grey board is fixed at {road}. A clerk counts the boats before they go out."
+   ],
+   "hills": [
+    "The Ash's board stands at {road}, and nobody passes it uncounted."
+   ],
+   "mountain": [
+    "A clerk sits by the Ash's board at {road}, and the carriers queue to be written down."
+   ],
+   "forest": [
+    "The Ash's board is nailed at {road}. The wood is quiet; nobody wants to be counted."
+   ],
+   "frost": [
+    "The Ash's board stands on the ice at {road}, and the sledges stop beside it."
+   ],
+   "desert": [
+    "The Ash's board stands at the well at {road}. Nobody draws water before they are counted."
+   ]
+  }
+ },
+ "countSaved": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "No chalk is left at {road}. The tide has the bank to itself."
+   ],
+   "hills": [
+    "No chalk is left at {road}. The gate is only a gate again."
+   ],
+   "mountain": [
+    "No chalk is left at {road}. The carriers come over without stopping."
+   ],
+   "forest": [
+    "No chalk is left at {road}. Smoke goes up again from the clearings."
+   ],
+   "frost": [
+    "No chalk is left at {road}. The sledges run past without slowing."
+   ],
+   "desert": [
+    "No chalk is left at {road}. The well is drawn from as it always was."
+   ]
+  }
+ }
+}

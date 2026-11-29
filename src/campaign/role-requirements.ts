@@ -3,6 +3,7 @@ import { ModuleCompiler } from '../lang/module-compiler';
 import type { Module, Predicate, Value } from '../lang/module';
 import { ModuleWriter } from '../lang/module-writer';
 import { World } from '../lang/world';
+import { ModuleExports } from './module-exports';
 
 export interface RoleContract { type: string; conditions?: string[] }
 export interface BoundRole { role: string; entity: string; type: string; conditions: Predicate[] }
@@ -28,7 +29,9 @@ export class RoleRequirements {
   }
   static validate(roles: BoundRole[], module: Module, world: World) {
     for (const role of roles) {
-      if (!module.entities.some(e => e.id === role.entity && e.type === role.type)) {
+      // A relation or a measure bound as a role (a staging's settled: StagedSituations) is the module's vocabulary.
+      const word = ['relation', 'measure'].includes(role.type) && ModuleExports.vocabulary(role.entity, module) === role.type;
+      if (!word && !module.entities.some(e => e.id === role.entity && e.type === role.type)) {
         throw new Error(`Role ${role.role} requires ${role.type}: ${role.entity}`);
       }
       for (const condition of role.conditions) {

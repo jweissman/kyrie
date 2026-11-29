@@ -1,6 +1,7 @@
 import type { BundleRequest, BundleManifest } from './module-bundle';
 import type { BundleSource } from './bundle-source';
 import type { Entity, Module, SourceFile, StagingSpec } from '../lang';
+import { ModuleExports } from './module-exports';
 
 // A staging read with the manifest of the situation it stages, and where that manifest is.
 export interface Staged { spec: StagingSpec; path: string; manifest: BundleManifest }
@@ -48,9 +49,9 @@ export class StagedSituations {
       for (const role of imports) {
         const to = bound[role];
         if (!to) { throw say(`Stage ${spec.id} leaves ${spec.of}'s role ${role} unbound: say ${role} bound to …`); }
-        this.typed(entities.get(to), { id: spec.id, role, to, type: roles[role]?.type }, say);
+        this.typed(entities.get(to) ?? this.word(to, module), { id: spec.id, role, to, type: roles[role]?.type }, say);
       }
-      const drawn = Object.keys(manifest.generation?.context ?? {});
+      const drawn = [...Object.keys(manifest.generation?.context ?? {}), ...manifest.generation?.given ?? []];
       for (const key of Object.keys(spec.given)) {
         if (!drawn.includes(key)) {
           throw say(`Stage ${spec.id} gives ${key}, which ${spec.of}'s tables do not draw (${drawn.join(', ') || 'none'})`);
@@ -58,10 +59,16 @@ export class StagedSituations {
       }
     }
   }
+  // A relation or a measure of the module's own, bound as a role is (KX-03): the place's own way of saying it has dealt
+  // with what the situation brings (settled bound to sklDangerSettled), which its own acts assert too.
+  private static word(name: string, module: Module): Pick<Entity, 'type'> | undefined {
+    const type = ModuleExports.vocabulary(name, module);
+    return type ? { type } : undefined;
+  }
   private static fail(files: SourceFile[], spec: StagingSpec, message: string): Error {
     return new Error(this.at(files, spec, message));
   }
-  private static typed(entity: Entity | undefined, r: { id: string; role: string; to: string; type?: string },
+  private static typed(entity: Pick<Entity, 'type'> | undefined, r: { id: string; role: string; to: string; type?: string },
     say: (m: string) => Error) {
     if (!entity) { throw say(`Stage ${r.id} binds ${r.role} to ${r.to}, which this module does not declare`); }
     if (r.type && entity.type !== r.type) {
@@ -87,7 +94,7 @@ export class StagedSituations {
       imports: Object.fromEntries(Object.keys(this.bindings(spec, manifest))
         .map(role => [role, `${request.id}.${this.export(spec, role)}`])),
       ...Object.keys(spec.given).length ? { context: { ...spec.given } } : {},
-      randomIdentity: `${request.randomIdentity ?? request.id}/${spec.id}`,
+      randomIdentity: `${request.randomIdentity ?? request.id}/${spec.id}`, stagedBy: request.stagedBy ?? request.id,
       ...request.chapter ? { chapter: true } : {}, ...request.begun !== undefined ? { begun: request.begun } : {} }));
   }
   // Its installation's id, as a scenario's modules are named (letters and figures only): the module's and the

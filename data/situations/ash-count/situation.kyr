@@ -1,0 +1,83 @@
+Module ash_count "The Ash's count" {
+  Description "The Ash has begun to count the marches. Its collectors come down the road to a place that was counted once before, in the First Count, and left a coin of it hidden there. Whoever finds the coin, or carries the Ash's own board or oath, may send them off without a fight.".
+  Entity party: group "Your company".
+  Place road "the road" is room.
+  Place hiding "the hiding-place" is room.
+  Entity leader: group "the collector".
+  Entity force: group "the collector's men".
+  // Whether the company has dealt with the count here, in any way: the place's own, which its own ways (a local's
+  // help, a trick of the country) settle too.
+  Relation dealt_with(group).
+  Relation found(group).
+
+  // What the tables draw by the country, or the staging gives: the coin's hiding-place and its finding, the board on
+  // the road as the count begins, breaks or wins, the road when it is dealt with, and each way of dealing with it.
+  Entity hint: fact "Under {hiding} one stone has a new edge of green bronze.".
+  Entity seek: fact "Search under {hiding}".
+  Entity unearthed: fact "A worn bronze disc comes free, eleven strokes round its rim.".
+  Entity board_up: fact "A grey board stands at {road}.".
+  Entity board_down: fact "The board has gone from {road}.".
+  Entity board_won: fact "The Ash's board is fixed at {road}.".
+  Entity road_clear: fact "No chalk is left at {road}.".
+  Entity face_them: fact "Stand against {force}".
+  Entity faced: fact "{force} close on you across {road}.".
+  Entity offer_coin: fact "Offer the green coin as an older count".
+  Entity coin_taken: fact "The coin bears an older mark than the board. The collectors take it, and go back up the road to have it counted.".
+  Entity show_oath: fact "Show the company’s place on the Ash board".
+  Entity oath_seen: fact "The company’s place is on the board already. The collectors stand aside.".
+  Entity show_tally: fact "Hold up the Ash’s grey tally-board".
+  Entity tally_seen: fact "The slate is enough. The collectors let you by.".
+
+  // ── The coin, hidden in the place's own old measure ─────────────────────────────────────────────────────────────
+  Observe coin_hint at hiding when not found(party) "{hint}".
+  Action find_coin(actor: group, site: place) "{seek}" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hiding) and not found(actor).
+    Time 15 minutes.
+    On success { Assert found(actor). Give count_coin to actor. }
+    Result "{unearthed}".
+  }
+
+  // ── The board, before the company arrives ───────────────────────────────────────────────────────────────────────
+  Observe count_begins at road when befell(ash_count_begun) and not befell(ash_broken) and not befell(ash_triumphs)
+    "{board_up}".
+  Observe count_broken at road when befell(ash_broken) "{board_down}".
+  Observe count_triumph at road when befell(ash_triumphs) "{board_won}".
+  Observe party_saved at road when dealt_with(party) "{road_clear}".
+
+  // ── The collectors on the road, and the ways past them ──────────────────────────────────────────────────────────
+  Rule arrive when befell(ash_count_begun) and not befell(ash_broken) and not befell(ash_triumphs) and not dealt_with(party) {
+    Assert at(force, road). Assert at(leader, road).
+  }
+  Action stand_against(actor: group, site: place) "{face_them}" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(actor, road) and at(force, road) and at(leader, road)
+      and not dealt_with(actor).
+    Time 1 minute.
+    On success { Assert assails(force, actor). Assert assails(leader, actor). }
+    Result "{faced}".
+  }
+  Rule force_broken when at(force, road) and at(leader, road) and (not able(force) or routed(force))
+    and (not able(leader) or routed(leader)) and assails(force, party) and assails(leader, party) {
+    Assert dealt_with(party). Retract at(force, road). Retract at(leader, road).
+  }
+  Action coin_way(actor: group, site: place) "{offer_coin}" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(actor, road) and at(force, road) and at(leader, road)
+      and not dealt_with(actor) and holding(actor, count_coin).
+    Time 5 minutes.
+    On success { Assert dealt_with(actor). Retract at(force, road). Retract at(leader, road). }
+    Result "{coin_taken}".
+  }
+  Action ash_way(actor: group, site: place) "{show_oath}" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(actor, road) and at(force, road) and at(leader, road)
+      and not dealt_with(actor) and befell(company_sworn_ash).
+    Time 5 minutes.
+    On success { Assert dealt_with(actor). Retract at(force, road). Retract at(leader, road). }
+    Result "{oath_seen}".
+  }
+  Action tally_way(actor: group, site: place) "{show_tally}" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(actor, road) and at(force, road) and at(leader, road)
+      and not dealt_with(actor) and holding(actor, ash_tally).
+    Time 5 minutes.
+    On success { Assert dealt_with(actor). Retract at(force, road). Retract at(leader, road). }
+    Result "{tally_seen}".
+  }
+}

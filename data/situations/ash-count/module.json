@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "about": "The Ash's Count (OR-2162; doc/adventures/shapes-2026-11-28.md §3): the Ash has begun to count the marches, and its collectors come down the road to a place the First Count reached, which hid a coin of it. Staged at the road the collectors come down (Stage … of ash-count at <road> { hiding bound to <place>. leader bound to <person>. force bound to <person>. dealt_with bound to <relation>. }), the collector and the men theirs (a force with no captain binds both to itself), and the place's own relation of having dealt with them bound as dealt_with, so that its own ways past (a local's help, a trick of the country) settle it too. A staging may give each line in place of its draw (Given hint \"…\"); its tables draw the rest by the country's terrain. Its authored examples are the thirteen ways in the census found written as one template (Fair Weather, Skerrow, the Tail-Race and ten more), each now a staging of it with its own words.",
+  "source": "situation.kyr",
+  "unclocked": "it waits on the Ash: the count begins as the world's event does (ash_count_begun), not by an hour of its own, and the collectors stand on the road until they are dealt with or the board is broken or wins",
+  "rules": ["core", "canon", "belongings"],
+  "globals": ["party"],
+  "canon": ["ash_count_begun", "company_sworn_ash", "ash_broken", "ash_triumphs"],
+  "imports": ["party", "road", "hiding", "leader", "force", "dealt_with"],
+  "at": "road",
+  "roles": {
+    "party": { "type": "group" },
+    "road": { "type": "place" },
+    "hiding": { "type": "place" },
+    "leader": { "type": "group" },
+    "force": { "type": "group" },
+    "dealt_with": { "type": "relation" }
+  },
+  "generation": {
+    "type": "ash_count",
+    "context": { "terrain": "marsh" },
+    "given": ["hint", "seek", "unearthed", "board_up", "board_down", "board_won", "road_clear", "face_them", "faced", "offer_coin",
+      "coin_taken", "show_oath", "oath_seen", "show_tally", "tally_seen"],
+    "tables": "tables.json",
+    "templates": "templates.json"
+  },
+  "exports": {
+    "found": "found"
+  }
+}

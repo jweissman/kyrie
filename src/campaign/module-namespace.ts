@@ -15,6 +15,8 @@ export interface ModuleDraft {
   symbols?: import('./module-symbols').InstalledSymbols;
   // Installed into a world already under way (a country beyond a march): its ending closes its chapter, not the book.
   chapter?: boolean;
+  // The module that staged it (StagedSituations), whose telling of a place its own lines run on with.
+  stagedBy?: string;
   // The situations it stages (StagedSituations), to be installed after it.
   staged?: import('./module-bundle').BundleRequest[];
 }
@@ -240,6 +242,7 @@ export class ModuleNamespace {
       outcomes: structuredClone(definition.outcomes), exports: draft.exports,
       ...(draft.exported ? { exported: { ...draft.exported } } : {}),
       ...(draft.symbols ? { symbols: structuredClone(draft.symbols) } : {}),
-      ...(draft.experience ? { experience: draft.experience } : {}), ...(draft.chapter ? { chapter: true } : {}) };
+      ...(draft.experience ? { experience: draft.experience } : {}), ...(draft.chapter ? { chapter: true } : {}),
+      ...(draft.stagedBy ? { stagedBy: draft.stagedBy } : {}) };
   }
 }

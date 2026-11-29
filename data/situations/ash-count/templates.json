@@ -1,0 +1,32 @@
+{
+  "ash_count": {
+    "__no_id": true,
+    "terrain": "marsh",
+    "name": "The Ash's count",
+    "creatures": [],
+    "actors": {
+      "order": []
+    },
+    "initial": [],
+    "outcomes": [],
+    "labels": "=gen(ash_count_labels)"
+  },
+  "ash_count_labels": {
+    "__no_id": true,
+    "hint": "=defined('hint') ? #hint : lookup(countHint, #terrain)",
+    "seek": "=defined('seek') ? #seek : lookup(countFind, #terrain)",
+    "unearthed": "=defined('unearthed') ? #unearthed : lookup(countFound, #terrain)",
+    "board_up": "=defined('board_up') ? #board_up : lookup(countBegins, #terrain)",
+    "board_down": "=defined('board_down') ? #board_down : lookup(countBroken, #terrain)",
+    "board_won": "=defined('board_won') ? #board_won : lookup(countTriumph, #terrain)",
+    "road_clear": "=defined('road_clear') ? #road_clear : lookup(countSaved, #terrain)",
+    "face_them": "=defined('face_them') ? #face_them : 'Stand against {force}'",
+    "faced": "=defined('faced') ? #faced : '{force} close on you across {road}.'",
+    "offer_coin": "=defined('offer_coin') ? #offer_coin : 'Offer the green coin as an older count'",
+    "coin_taken": "=defined('coin_taken') ? #coin_taken : 'The coin bears an older mark than the board. The collectors take it, and go back up the road to have it counted.'",
+    "show_oath": "=defined('show_oath') ? #show_oath : 'Show the company’s place on the Ash board'",
+    "oath_seen": "=defined('oath_seen') ? #oath_seen : 'The company’s place is on the board already. The collectors stand aside.'",
+    "show_tally": "=defined('show_tally') ? #show_tally : 'Hold up the Ash’s grey tally-board'",
+    "tally_seen": "=defined('tally_seen') ? #tally_seen : 'The slate is enough. The collectors let you by.'"
+  }
+}

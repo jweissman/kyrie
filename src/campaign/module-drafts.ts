@@ -15,6 +15,7 @@ export class ModuleDrafts {
     if (request.within) { ModuleDrafts.nest(draft, request.within); }
     if (manifest.experience) { draft.experience = manifest.experience; }
     if (request.chapter) { draft.chapter = true; }
+    if (request.stagedBy) { draft.stagedBy = request.stagedBy; }
     if (staged.length) { draft.staged = StagedSituations.requests(staged, request); }
     return draft;
   }

@@ -22,7 +22,10 @@ export class SemanticIds {
     for (const path of this.modules()) {
       const read = await ExportRoles.module(path), where = path.slice(KyrLint.root.length + 1);
       if ('error' in read) { out.push(`${where} unread: ${read.error}`); continue; }
-      out.push(...(read.semantic ?? []).map(r => `${where} ${r.kind}:${r.name}: ${r.phases.map(p => p.id).join(', ')}`));
+      // Its Routes, Promises and Occasions, whose phases a replay names: not a staging (Fair Weather's Ash's count),
+      // which has none, and is the situation's installation, not a declaration with a course of its own.
+      out.push(...(read.semantic ?? []).filter(r => r.kind !== 'staging')
+        .map(r => `${where} ${r.kind}:${r.name}: ${r.phases.map(p => p.id).join(', ')}`));
     }
     return out;
   }

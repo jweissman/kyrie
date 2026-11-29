@@ -180,8 +180,10 @@ export class ScreenModel {
     const known = here !== undefined && [...before].some(id => defs.get(id)?.place === here && !defs.get(id)?.anchor);
     const fresh = known ? (last?.perceptions ?? []).filter(p => p.kind === 'observation' && !before.has(p.id))
       .map(p => FictionalTime.prose(p.text)) : [];
-    // Lines one installation tells about the place run on as one paragraph; what is new stands on its own.
+    // Lines one installation tells about the place run on as one paragraph; what is new stands on its own. A situation
+    // a module stages tells of the place as that module does (StagedSituations: the Ash's count of Fair Weather).
     const paragraphs: { text: string; from: string; fresh: boolean }[] = [], says = new Map<string, string[]>();
+    const teller = new Map(campaign.installations.flatMap(i => i.stagedBy ? [[i.id, i.stagedBy] as const] : []));
     for (const o of view.observations) {
       // An observation near a variable is told of the one it found (id@entity).
       const [base, subject] = o.id.split('@') as [string, string | undefined];
@@ -189,7 +191,8 @@ export class ScreenModel {
       if (def?.anchor === 'near' && present.has(place)) { says.set(place, [...says.get(place) ?? [], text]); continue; }
       // Only what describes the place itself runs on; a thing or person seen from here keeps its own paragraph.
       const own = def && (!def.anchor || def.anchor === 'at') && def.place === here;
-      const from = own && o.id.includes('__') ? o.id.split('__')[0]! : '', prior = paragraphs.at(-1), isFresh = fresh.includes(text);
+      const by = own && o.id.includes('__') ? o.id.split('__')[0]! : '', from = teller.get(by) ?? by;
+      const prior = paragraphs.at(-1), isFresh = fresh.includes(text);
       if (prior && from && prior.from === from && !prior.fresh && !isFresh) { prior.text = `${prior.text} ${text}`; }
       else { paragraphs.push({ text, from, fresh: isFresh }); }
     }
