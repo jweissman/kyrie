@@ -40,6 +40,24 @@ export class TwoExpeditions {
     return new TwoExpeditions(r, journey.session.campaign, r.said('look'), o);
   }
   get world(): World { return this.campaign.world; }
+  // The life as it stands, played on beside it under another seed (its draws keyed by it: RandomStreams), for trials
+  // of what comes after (scripts/second-descent-trials.ts). A harness's reach into the campaign's state, never play's.
+  fork(seed: string): TwoExpeditions {
+    const session = this.r.session.copy();
+    (session.campaign as unknown as { current: { seed: string } }).current.seed = seed;
+    const r = new Runner(session), w = new TwoExpeditions(r, session.campaign, r.said('look'), { ...this.o, census: false,
+      scenes: undefined });
+    w.trip = this.trip;
+    return w;
+  }
+  // Whether the company is gone: every one of it fallen, or the life ended.
+  wiped(): boolean { return !!this.s.end || !this.holds('able', 'party'); }
+  // A night in the town as a careful player keeps one: a bed at the shrine, then first light.
+  async night(): Promise<void> {
+    await this.to('green'); await this.to('shrine'); await this.maybe('^Take a pallet|^Rest six hours');
+    if (await this.maybe('^Wait until dark')) { /* (the day out first) */ }
+    await this.maybe('^Wait until first light');
+  }
   static P(x: string): string { return `region__s1_${x}`; }
   at(): string | undefined { return this.world.one('at', 'party'); }
   holds(name: string, ...args: string[]): boolean { return this.world.test(ModuleWriter.call(name, ...args)); }
@@ -171,15 +189,24 @@ export class TwoExpeditions {
   }
   // The second expedition: down by the way chalked on the board in one act, the portal stone's counterweight freed,
   // the foot of the stair; the delver got up and brought out.
+  // careful: after a night in the town, whatever has come in since (the deep's newcomers) is met on the way down and
+  // fought where it bars the way, as the descent stops for it.
   async second(choice: Exclude<Choice, 'main'>): Promise<void> {
     await this.to('green'); await this.maybe('^Light a torch');
     this.trip = 'two';
-    await this.act('^Down to the back-stone'); await this.lit();
-    await this.act('^Lever the jammed counterweight'); await this.lit();
+    const back = TwoExpeditions.P('ud_barrow_back_stone');
+    for (let i = 0; i < 4 && this.at() !== back && !this.wiped(); i++) {
+      if (await this.maybe('^Attack ')) { await this.lit(); continue; }
+      await this.act('^(Down to|To) the back-stone'); await this.lit();
+    }
+    if (await this.maybe('^Attack ')) { await this.lit(); }
+    if (this.wiped()) { return; }
+    await this.maybe('^Lever the jammed counterweight'); await this.lit();
     this.scene = `problem-${choice}`;
     await this.act('^Down to the foot of the stair'); await this.lit();
     this.told.foot = this.steps.at(-1)!.told.join(' ');
     if (choice === 'hand') { await this.maybe('^Attack'); await this.lit(); }
+    if (this.wiped()) { return; }
     await this.act(`^Ask ${this.name('overdue')} to come with you`);
     await this.act(`^Out to ${this.name('green')}`);
     this.trip = 'town3';
@@ -194,7 +221,7 @@ export class TwoExpeditions {
     this.trip = 'two';
     await this.to('green'); await this.maybe('^Light a torch');
     await this.act('^Down to the back-stone'); await this.lit();
-    await this.maybe('^Search here'); await this.maybe('tally-stick'); await this.maybe('^Attack'); await this.lit();
+    await this.maybe('^Search (here|the )'); await this.maybe('tally-stick'); await this.maybe('^Attack'); await this.lit();
     await this.act(`^Out to ${this.name('green')}`);
     this.trip = 'town3';
     await this.to('taproom');

@@ -88,7 +88,7 @@ export class TallyTown {
   // The town with its second expedition (TownReturn): hailed already, where asked, as a first return leaves it.
   static second(o: { hailed?: boolean } = {}): Promise<Tiny> {
     return this.start(TallyTown.quiet, 30, o.hailed ? ['Initially Assert oak_hail(party).',
-      'Initially Set oak_trips(party) to 1.', 'Initially Assert oak_stake(party).', 'Initially Set oak_stake_by(party) to 432.'] : [], true);
+      'Initially Assert oak_stake(party).', 'Initially Set oak_stake_by(party) to 432.'] : [], true);
   }
   static n(t: Tiny, name: string, ...args: string[]): number {
     return t.world.number(ModuleWriter.call(name, ...args));

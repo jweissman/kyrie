@@ -23,7 +23,11 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // four rules woken as the company moved, 225 more), and the station rules beside it (standing-1129's: its keep and
 // song asked of a house's station): rules 4,796 -> 4,863, groundings 3,356 -> 3,429 and 2,866 -> 2,939 (two for the
 // work asked once the matter is heard), held 601.
-const kept = { rules: 4863, held: 601, groundings: 3429, nothing: 2939 };
+// The second expedition's (expedition2-1129): rules 4,863 -> 4,886, the first return met at the board's house, the
+// delver found and brought home, his time, and the dead let by the blessed, each one rule woken as the company moves;
+// groundings 3,429 -> 3,434 and 2,939 -> 2,944, the five questions of the matter (what the Company stands, the hand, the
+// blessing, and each closed), asked as the board is.
+const kept = { rules: 4886, held: 601, groundings: 3434, nothing: 2944 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

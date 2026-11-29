@@ -20,7 +20,7 @@ describe('the second expedition', () => {
     const t = await T.second();
     await down(t);
     await go(t, 'oak_ud_b', 'oak_ud_a', 'oak_ud', 'oak_green');
-    expect(T.n(t, 't__oak_trips', 'party')).toBe(1);
+    expect(T.holds(t, 't__oak_hail', 'party')).toBe(false);
     await go(t, 'oak_taproom');
     expect(T.told(t)).toMatch(/'Wenna, back up from the first level,' says Finnan\./);
     expect(T.told(t)).toMatch(/'Swein Pendle's party went down the stair three days ago, and is not up\.'/);
