@@ -1,6 +1,7 @@
 import type { World } from './world';
 import { WorldReads, type Picks } from './world-reads';
 import { AskedEntities } from './asked-entities';
+import { FactLineage } from './fact-lineage';
 
 type Held = ReturnType<World['held']>;
 // A reading of the world kept with what it read (see WorldReads): the names, their stamps (and the line) of the world
@@ -77,8 +78,10 @@ export class KeptReading {
     if (!changed) { changed = this.differ(was, is.held(name)); values.set(was[1] ?? this.none, changed); }
     return changed;
   }
-  private static differ([wasFacts, wasValues]: Held, [isFacts, isValues]: Held): string[] {
-    const out: string[] = [];
+  private static differ(was: Held, is: Held): string[] {
+    const lined = this.lined(was, is);
+    if (lined) { return lined; }
+    const [wasFacts, wasValues] = was, [isFacts, isValues] = is, out: string[] = [];
     if (wasFacts !== isFacts) {
       for (const [key, call] of this.moved(wasFacts, isFacts)) { this.picks(key, call.args, out); }
       for (const [key, call] of wasFacts ?? []) { if (!isFacts?.has(key)) { this.picks(key, call.args, out); } }
@@ -89,6 +92,28 @@ export class KeptReading {
         if (isValues?.get(key)?.value !== m.value) { out.push(WorldReads.pick(2, key)); }
       }
       for (const [key] of isValues ?? []) { if (!wasValues?.has(key)) { out.push(WorldReads.pick(2, key)); } }
+    }
+    return out;
+  }
+  // The same, read off the keys written since the lists' common root (FactLineage), where both lists have one: every
+  // fact either holds but those is the root's, in the root's order, or one both had from the line they share, in its
+  // order, so that only those written since can differ (a screen compared its kept readings of where everyone is by
+  // going through all 1,500 facts of it three times, for each world a person walked in). A fact held in both and put
+  // back in one (another object under its key) is compared whole, as before: whether it has moved is its place among
+  // all of them (see moved), and taken for moved wherever it was put back, the projection's capable facts, written
+  // again each time and last already, had made some four hundred kept readings of a walk stale.
+  private static lined([wasFacts, wasValues]: Held, [isFacts, isValues]: Held): string[] | undefined {
+    const facts = wasFacts === isFacts ? [] : FactLineage.touched(wasFacts, isFacts);
+    const values = wasValues === isValues ? [] : FactLineage.touched(wasValues, isValues);
+    if (!facts || !values) { return undefined; }
+    const out: string[] = [];
+    for (const key of facts) {
+      const a = wasFacts?.get(key), b = isFacts?.get(key);
+      if (a && b && a !== b) { return undefined; }
+      if (a !== b) { this.picks(key, (a ?? b)!.args, out); }
+    }
+    for (const key of values) {
+      if (wasValues?.get(key)?.value !== isValues?.get(key)?.value) { out.push(WorldReads.pick(2, key)); }
     }
     return out;
   }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { FactLineage, ModuleParser, ModuleWriter, World, type Change } from '../../src/lang/index';
+import { FactLineage, KeptReading, ModuleParser, ModuleWriter, World, type Change } from '../../src/lang/index';
 
 // A world's lists read off their lines (FactLineage) read as the whole lists do: the facts by an argument, in the
 // order the lists hold them; what an exclusive assert displaces; what differs between two worlds; and the change
@@ -55,6 +55,24 @@ describe('a world read off its lists\' lines', () => {
         expect(lined[i]!.changes(lined[j]!)).toEqual(whole[i]!.changes(whole[j]!));
       }
     }
+  });
+  it('keeps a reading only while what it picked is as it was', () => {
+    // Readings that pick a few facts of where everyone is (who is at a place among them, in the order the list holds
+    // them, which a fact put back changes), kept from world to world along each one's line: each kept value is what
+    // reading it afresh gives, and some are kept.
+    const keys = things.slice(0, 6).map((t, i) => ({ t, p: places[i % 5]! }));
+    let kept = 0;
+    for (const w of lined) {
+      for (const key of keys) {
+        const fresh = () => [...w.related('at', key.t).map(World.format), w.relatedTo('tag', key.t).length,
+          ...w.relatedTo('at', key.p).map(World.format)];
+        let ran = false;
+        const value = KeptReading.memo(w, key, () => { ran = true; return fresh(); });
+        if (!ran) { kept++; }
+        expect(value).toEqual(fresh());
+      }
+    }
+    expect(kept).toBeGreaterThan(100);
   });
   it('gives a list copied to be written a line, and roots it again once much is written', () => {
     const w = new World(m).apply([{ kind: 'assert', call: call('at', 't0', 'p0') }]);
