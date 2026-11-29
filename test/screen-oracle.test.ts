@@ -4,6 +4,7 @@ import { Runner } from '../src/cli/runner';
 import { PlayerRevision } from '../src/presentation/player-revision';
 import { KeptParts } from '../src/ui/kept-parts';
 import { Outcome } from '../src/presentation/outcome';
+import { WorldMemo } from '../src/lang/world-memo';
 import { CharacterSheets } from '../src/presentation/character-sheet';
 import { AbilityRows } from '../src/ui/ability-rows';
 import { ScreenModel } from '../src/ui/screen-model';
@@ -18,7 +19,7 @@ import { Ombra } from './support/ombra';
 // The screen as the game builds it, with every part it keeps and carries from one revision to the next and every part
 // it leaves unasked, is the screen built afresh (OR-860 to OR-864): with the player's revision, the page's kept parts,
 // the members' sheets and techniques and what an act would teach carried off (PlayerRevision.keeping,
-// KeptParts.keeping, CharacterSheets.keeping, AbilityRows.keeping, Outcome.carrying), every reading
+// KeptParts.keeping, CharacterSheets.keeping, AbilityRows.keeping, Outcome.carrying, WorldMemo.carrying), every reading
 // is worked out whole at every ask. At every
 // turn of the golden walk, and at every stop of a seeded journey on a1, the screen and the narrator's leaf are the same
 // either way, on the same campaign. And at every hour of a wait in Ombra, whose people's roles turn on where they are
@@ -26,8 +27,11 @@ import { Ombra } from './support/ombra';
 const keepers = [PlayerRevision, KeptParts, CharacterSheets, AbilityRows];
 const afresh = <T>(f: () => T): T => {
   for (const k of keepers) { k.keeping = false; }
-  Outcome.carrying = false;
-  try { return f(); } finally { for (const k of keepers) { k.keeping = true; } Outcome.carrying = true; }
+  Outcome.carrying = false; WorldMemo.carrying = false;
+  try { return f(); } finally {
+    for (const k of keepers) { k.keeping = true; }
+    Outcome.carrying = true; WorldMemo.carrying = true;
+  }
 };
 const seen = (c: Campaign) => {
   const screen = ScreenModel.build(c);

@@ -207,8 +207,10 @@ export class Operators {
   }
   // What a query proposes for one pattern of its arguments, found once a world (see WorldMemo) and given back under
   // the asker's names for what is open: nine ways with things (attack, listen, push, pry, burn…) each asked what the
-  // company reaches, at a millisecond each, in every world (OR-183).
-  private static readonly proposals = new WorldMemo<Binding[]>();
+  // company reaches, at a millisecond each, in every world (OR-183). And carried on to the next world while what it
+  // read holds there (WorldMemo's across): the company's reach worked out again only where it, or someone about it,
+  // has moved.
+  private static readonly proposals = new WorldMemo<Binding[]>(true);
   private static proposed(world: World, query: Call): Binding[] {
     const open = [...new Set(query.args.filter(a => a.startsWith('?')))];
     const plain = { ...query, args: query.args.map(a => a.startsWith('?') ? `?$${open.indexOf(a)}` : a) };
