@@ -54,7 +54,7 @@ describe('Character › A calling\'s figure, the design system\'s', () => {
   it('stands at its icon size in the calling\'s row of figures, the one come forward whole', () => {
     const step = made().state().steps.find(s => s.id === 'calling')!;
     const html = renderToStaticMarkup(createElement(ComposedCreation.Options, { offer: ComposedOptions.of(step),
-      more: 0, unfold: () => undefined, lit: 'monk', consider: () => undefined, choose: () => undefined, read: () => undefined,
+      turn: () => undefined, lit: 'monk', consider: () => undefined, choose: () => undefined, read: () => undefined,
       press: step.press }));
     const sizes = drawn(html);
     expect(sizes.length).toBe(making.callings.length);
