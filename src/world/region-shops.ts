@@ -9,6 +9,8 @@ import shops from '../../data/generation/scenes/shops.json';
 import folk from '../../data/generation/scenes/folk.json';
 import gems from '../../data/catalog/items/gems.json';
 import { RegionKey } from './region-key';
+import { KyrTemplates } from './kyr-template';
+import settlement from '../../data/generation/town/settlement.kyrt' with { type: 'text' };
 
 interface Kind { role: string; room: string; painting: string; scene: string; stones?: number }
 
@@ -28,6 +30,15 @@ export class RegionShops {
   // What each family buys back of what it sells (data/rules/belongings.kyr, sell_ware).
   static readonly trades: Record<string, string> = { remedies: 'trade_remedies', general: 'trade_gear',
     arms: 'trade_arms', rare: 'trade_rare' };
+  // A trader's house, its keeper and what they sell, in the author's words (data/generation/town/settlement.kyrt's
+  // `trader`): the chandler's, a general store's and a shop of the country's.
+  static readonly template = KyrTemplates.parse(settlement);
+  // Each section declared alone, so that the purse's line (several declarations, written as its text) leaves the
+  // house and its look made as values.
+  static trader(values: Record<string, string>, generator: string): string[] {
+    return this.template.sections.filter(t => t.group === 'trader' && (!t.when || values[t.when]))
+      .flatMap(t => KyrTemplates.declared(t.lines, values, `${generator} trader`));
+  }
   static dealsIn(who: string, family?: string): string {
     const trade = family && this.trades[family];
     return trade ? ` Initially Assert dealsIn(${who}, ${trade}).` : '';
@@ -97,19 +108,15 @@ export class RegionShops {
   }
   private static shop(region: Region, s: Settlement, at: { kind: string; n: number; shelves: [string, number][] }):
     string[] {
-    const q = JSON.stringify, k = this.kinds[at.kind]!, id = `${s.id}_${at.kind}`, keeper = `${id}_keeper`;
+    const k = this.kinds[at.kind]!, id = `${s.id}_${at.kind}`, keeper = `${id}_keeper`;
     const ancestry = s.folk ?? region.ancestry, { name, pronoun, draw } = this.keeper(region, s, at.kind);
     const room = k.room.replace('{keeper}', name);
     // Two of what is cheap; one of what is dear (a jeweller has one ring of protection, not a pair).
     const sells = at.shelves.map(([what, fee]) => `Sells ${what} for ${fee} coin from ${fee > 100 ? 1 : 2}.`).join(' ')
       + (RegionShops.families[at.kind] === 'remedies' ? ` ${Herbals.buys().map(([what, fee]) => `Buys ${what} for ${fee} coin.`).join(' ')}` : '');
     const likeness = CommunityWriter.likenessOf(region, { pronoun, painting: k.painting, id: keeper });
-    return [`  Place ${id} ${q(room)} is room within ${s.id} at 3, ${1 + at.n} indoors.`,
-      `  Passage ${id}_door ${q(`${name}'s door`)} is door between ${id} and ${s.id}_green.`,
-      `  Person ${keeper} ${q(name)} at ${id} { Role ${q(k.role)}. Ancestry ${ancestry}.${likeness} Peaceable.`
-        + ` Pronouns ${pronoun}. Manner ${draw.pick(['proud', 'cheerful', 'acerbic', 'stoic', 'jovial'])}. ${sells} }`,
-      `  Initially Assert buysValuables(${keeper}). Initially Set purse(${keeper}) to 300.`
-        + ` Initially Set quantity(${keeper}, gold) to 300.${RegionShops.dealsIn(keeper, RegionShops.families[at.kind])}`,
-      `  Observe ${id}_scene at ${id} as fixture when true ${q(k.scene)}.`];
+    return RegionShops.trader({ t: s.id, id, room, x: '3', y: `${1 + at.n}`, keeper, name, role: k.role, ancestry,
+      likeness, pronoun, manner: draw.pick(['proud', 'cheerful', 'acerbic', 'stoic', 'jovial']), sells, purse: '300',
+      deals: RegionShops.dealsIn(keeper, RegionShops.families[at.kind]), scene: k.scene }, 'shops');
   }
 }

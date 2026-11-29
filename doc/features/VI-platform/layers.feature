@@ -547,7 +547,9 @@ Feature: Architecture and layers
       six origins, byte for byte the same; each declaration made as a value the field its own Kyr parses to; text
       and values the same module and game on s0, a1, iscoed), 51 → 31 in 21 files. 29 Nov, lang-42-1129: a town's
       faith 2 and what its innkeeper tells of the country round 2 (town/settlement.kyrt's holy, seen, told and asked;
-      the same proofs), 31 → 27 in 19 files. Left: region-borders.ts 5 (the borders' rumour and notice), deep-loosed.ts
+      the same proofs), 31 → 27 in 19 files. 29 Nov, lang-43-1129: a trader's house, its keeper and what they sell, of
+      the chandler, the general stores and the country's shops 3 (town/settlement.kyrt's trader, each section declared
+      alone; the same proofs), 27 → 24 in 16 files. Left: region-borders.ts 5 (the borders' rumour and notice), deep-loosed.ts
       4, region-weather.ts 2 (already declared as values: the census counts the Kyr written beside them for
       inspection), then the ones
     When: M22-beta, Instruments

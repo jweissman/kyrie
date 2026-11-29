@@ -97,19 +97,15 @@ export class GeneralStores {
       .flatMap(k => this.store(region, k));
   }
   private static store(region: Region, at: ReturnType<typeof GeneralStores.keepers>[number]): string[] {
-    const q = JSON.stringify, k = this.table.kinds[at.kind]!, s = at.s, id = `${s.id}_${at.kind}`, keeper = `${id}_keeper`;
+    const k = this.table.kinds[at.kind]!, s = at.s, id = `${s.id}_${at.kind}`, keeper = `${id}_keeper`;
     const store = this.table.stores[at.kind]!, purse = store.purse[this.size(region, at.i)];
     const likeness = CommunityWriter.likenessOf(region, { pronoun: at.pronoun, painting: k.painting, id: keeper });
     const sells = this.shelves(region, at.i, at.kind).map(([what, fee, n]) => `Sells ${what} for ${fee} coin from ${n}.`)
       .join(' ');
-    return [`  Place ${id} ${q(k.room.replace('{keeper}', at.name))} is room within ${s.id} at 4, ${this.kinds(region, at.i)
-      .indexOf(at.kind)} indoors.`,
-    `  Passage ${id}_door ${q(`${at.name}'s door`)} is door between ${id} and ${s.id}_green.`,
-    `  Person ${keeper} ${q(at.name)} at ${id} { Role ${q(k.role)}. Ancestry ${s.folk ?? region.ancestry}.${likeness}`
-      + ` Peaceable. Pronouns ${at.pronoun}. Manner ${at.draw.pick(['proud', 'cheerful', 'acerbic', 'stoic', 'jovial'])}.`
-      + ` ${sells} }`,
-    `  Initially Assert buysValuables(${keeper}). Initially Set purse(${keeper}) to ${purse}.`
-      + ` Initially Set quantity(${keeper}, gold) to ${purse}.${RegionShops.dealsIn(keeper, 'general')}`,
-    `  Observe ${id}_scene at ${id} as fixture when true ${q(k.scene)}.`];
+    return RegionShops.trader({ t: s.id, id, room: k.room.replace('{keeper}', at.name), x: '4',
+      y: `${this.kinds(region, at.i).indexOf(at.kind)}`, keeper, name: at.name, role: k.role,
+      ancestry: s.folk ?? region.ancestry, likeness, pronoun: at.pronoun,
+      manner: at.draw.pick(['proud', 'cheerful', 'acerbic', 'stoic', 'jovial']), sells, purse: `${purse}`,
+      deals: RegionShops.dealsIn(keeper, 'general'), scene: k.scene }, 'stores');
   }
 }

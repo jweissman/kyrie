@@ -9,6 +9,10 @@
 // `seen` it told by what stands there ({text}), and its past ({past}) in the company's notes on seeing it. What the
 // innkeeper tells of the country round (src/world/region-rumours.ts): `told` that it was asked, of {name}; `asked`
 // the asking of {keeper}, the places counted off ({named}), and what the company knows of them after ({!known}).
+// Its traders' houses (src/world/region-shops.ts, general-stores.ts, outfitters.ts): `trader` {id}, {room}, at {x},
+// {y} off the green, its door, and its keeper {keeper}, {name}, of {ancestry}, {role}, with a likeness ({!likeness})
+// and what they sell ({!sells}); what a dealer buys with, their {purse} ({!deals}: what they deal in); and the house as
+// it is seen ({scene}).
 // And `trade`, where roads come into it: while anyone tolls one ({!tolled}, any of them tolled) the inn's meal is
 // dearer ({dear}) and is not made good; when they are open ({!open}), and the farms have not been robbed, it is
 // {price} again and the inn restocks a sack a day up to {stock}; and they grumble at {at} while it is tolled.
@@ -36,6 +40,14 @@
   }
 --- down
   Rule {v}_down when state({v}, above) and not at(party, {t}_shrine) { Assert state({v}, below). }
+--- trader house
+  Place {id} "{room}" is room within {t} at {x}, {y} indoors.
+  Passage {id}_door "{name}'s door" is door between {id} and {t}_green.
+  Person {keeper} "{name}" at {id} { Role "{role}". Ancestry {ancestry}.{!likeness} Peaceable. Pronouns {pronoun}. Manner {manner}. {!sells} }
+--- trader purse if purse
+  Initially Assert buysValuables({keeper}). Initially Set purse({keeper}) to {purse}. Initially Set quantity({keeper}, gold) to {purse}.{!deals}
+--- trader seen if scene
+  Observe {id}_scene at {id} as fixture when true "{scene}".
 --- trade
   Rule {t}_dear when ({!tolled}) and goodsPrice({t}_innkeeper, rations) < {dear} { Set goodsPrice({t}_innkeeper, rations) to {dear}. }
   Rule {t}_cheap when {!open} and goodsPrice({t}_innkeeper, rations) > {price} { Set goodsPrice({t}_innkeeper, rations) to {price}. }
