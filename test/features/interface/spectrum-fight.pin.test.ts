@@ -88,7 +88,9 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     expect(html).toContain('<span class="zx-gauge-bar" aria-hidden="true">███░░░░░</span>'
       + '<span class="zx-foe-marks">prone, guarded</span>');
     // Under them, what the other side means to do.
-    expect(html).toContain('</ul><p class="zx-line zx-k-coming">The first rat means to bite Wenna.</p></div></section>');
+    // (in a block of their own, which scrolls where they are many: the foes above them never give way).
+    expect(html).toContain('</ul><div class="zx-coming"><p class="zx-line zx-k-coming">The first rat means to bite Wenna.</p>'
+      + '</div></div></section>');
     // The actions: the menu the engine projects for the fight, walked a level at a time, under whose turn it is.
     const rows = ZxTree.rows(app, app.menu.sections, { path: [], go: () => undefined });
     expect([...html.matchAll(/data-row="([^"]+)"/g)].map(m => m[1])).toEqual(rows.map(r => r.id));

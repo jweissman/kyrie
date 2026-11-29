@@ -36,7 +36,8 @@ export class ZxField {
       <ZxField.Region name="foes" rect={at.foes} grid={grid}>
         <ul className="zx-foes" aria-label="Whom you face">{field.foes.map(f => <ZxField.Foe key={f.id}
           foe={at.foes.width >= ZxField.sprited ? f : ZxField.unsprited(f)} aimed={aimed === f.id} />)}</ul>
-        {(field.coming ?? []).map((l, i) => <p key={i} className="zx-line zx-k-coming">{l.text}</p>)}
+        {(field.coming ?? []).length > 0 && <div className="zx-coming">{field.coming!.map((l, i) =>
+          <p key={i} className="zx-line zx-k-coming">{l.text}</p>)}</div>}
       </ZxField.Region>
       <ZxField.Region name="actions" rect={at.actions} grid={grid}>{children}</ZxField.Region>
       <ZxField.Region name="log" rect={at.log} grid={grid}><ZxField.Log lines={field.log} /></ZxField.Region>

@@ -60,7 +60,7 @@ describe('Interface › A committed row and a held screen in the Spectrum', () =
   it('draws the row taken in BRIGHT inverse, its line full at once', () => {
     expect(Held.rule(Held.zx, '.zx-row[data-committed], .zx-row.lit[data-committed]'))
       .toMatch(/background: var\(--zx-bright\); color: var\(--zx-paper\)/);
-    expect(Held.rule(Held.zx, '.zx-row[data-press="hold"][data-committed]::after')).toMatch(/width: 100%; transition: none/);
+    expect(Held.rule(Held.zx, '.zx-row[data-committed] .zx-fill')).toMatch(/clip-path: inset\(0 0 0 0\); transition: none/);
   });
   it('draws every other row held in the dim ink, its bar the normal colour, outweighing the painted page\'s fade', () => {
     const held = ':root[data-held] #page.zx .zx-row:not([data-committed])';

@@ -30,7 +30,10 @@ export class ZxWeather {
   static readonly lightness = [0, 1, 2, 3, 4, 5, 6, 7] as const;
   static readonly most = 5;
   // Drops a cell at the fullest rain (a storm's), and the length of a drop's trail and its fall a tick, in pixels.
-  static readonly drops = 1.2;
+  static readonly drops = 0.3;
+  // Streaks a column of cells at the fullest rain, how many cells long, and the ticks a streak takes to fall a cell.
+  static readonly streaked = 0.4;
+  static readonly long = 3;
   static readonly flakes = 0.7;
   // The 4×4 Bayer thresholds, for the fog.
   static readonly bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + 0.5) / 16);
@@ -41,7 +44,10 @@ export class ZxWeather {
       : { width, height, pixels: new Uint8Array(n), cells: base.cells.map(c => ({ ...c })) };
     ZxWeather.night(base, air.dark, to);
     if (air.fog > 0) { ZxWeather.fog(to, air, t); }
-    if (air.rain > 0) { ZxWeather.rain(base, to, { rain: air.rain, storm: air.storm, wind: air.wind }, t); }
+    if (air.rain > 0) {
+      ZxWeather.streaks(to, { rain: air.rain, storm: air.storm, wind: air.wind }, t);
+      ZxWeather.rain(base, to, { rain: air.rain, storm: air.storm, wind: air.wind }, t);
+    }
     if (air.snow > 0) { ZxWeather.snow(to, air.snow, t); }
     return to;
   }
@@ -87,6 +93,44 @@ export class ZxWeather {
   // The cell a pixel stands in.
   private static cell(s: ZxScreen, i: number): ZxCell {
     return s.cells[((i / s.width / 8) | 0) * (s.width >> 3) + ((i % s.width) >> 3)]!;
+  }
+  // The rain by the attributes, as the machine drew weather (the owner, 29 November: "Is the digital rain using
+  // actually-valid zx spectrum techniques? … colour drifts by attribute in lines and waves; granular drops at cursor or
+  // cell level"; OR-3062): streaks of cells falling down their columns a cell at a time, the head's ink a step down the
+  // dark's ladder and BRIGHT off, the cells behind it BRIGHT off, aslant a column every few rows where the wind drives
+  // it; and in a storm, sheets of it, a band of cells two deep with BRIGHT off sweeping down the screen on the slant.
+  // Never a colour lighter than the cell's own. The pixel drops (rain, below) are the rarer cheat over it.
+  static streaks(to: ZxScreen, air: { rain: number; storm: number; wind: number }, t: number) {
+    const { width, height } = to, cols = width >> 3, rows = height >> 3;
+    const count = Math.round(cols * ZxWeather.streaked * Math.min(1, air.rain)), pace = air.storm > 0.5 ? 2 : 3;
+    for (let d = 0; d < count; d++) {
+      const h = ZxWeather.hash(d * 7919 + 3), span = rows + ZxWeather.long;
+      const head = ((h % span) + Math.floor(t / pace)) % span;
+      for (let k = 0; k < ZxWeather.long; k++) {
+        const cy = head - k, slant = air.wind > 0 ? Math.floor(cy / 3) : 0, cx = ((h >>> 10) % cols + slant) % cols;
+        if (cy >= 0 && cy < rows) { ZxWeather.dimmed(to, cy * cols + cx, k === 0); }
+      }
+    }
+    if (air.storm <= 0) { return; }
+    const sweep = (Math.floor(t / 4) % (rows + cols)) - cols;
+    for (let cx = 0; cx < cols; cx++) {
+      for (const cy of [sweep + (cols - cx) >> 1, (sweep + (cols - cx) >> 1) + 1]) {
+        if (cy >= 0 && cy < rows) { ZxWeather.dimmed(to, cy * cols + cx, false); }
+      }
+    }
+  }
+  // A cell's BRIGHT put out, and at a streak's head its ink a step down the ladder, its ink pixels redrawn in it.
+  private static dimmed(to: ZxScreen, k: number, head: boolean) {
+    const c = to.cells[k]!;
+    c.bright = false;
+    if (!head) { return; }
+    const was = c.ink, ink = ZxWeather.ladder[was]!;
+    if (ink === was) { return; }
+    const cols = to.width >> 3, cx = (k % cols) * 8, cy = ((k / cols) | 0) * 8;
+    for (let y = cy; y < cy + 8; y++) {
+      for (let i = y * to.width + cx, e = i + 8; i < e; i++) { if (to.pixels[i] === was) { to.pixels[i] = ink; } }
+    }
+    c.ink = ink;
   }
   private static rain(base: ZxScreen, to: ZxScreen, air: { rain: number; storm: number; wind: number }, t: number) {
     const { width, height } = to, cells = (width >> 3) * (height >> 3), fewer = ZxWeather.fewer(base);

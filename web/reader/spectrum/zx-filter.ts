@@ -25,7 +25,8 @@ export interface ZxScreen {
 }
 // dither: the 2×2 ordered dither (else each pixel the nearer); lift: the pre-pass (else the pixels as they come);
 // width and height: the screen's, whole cells (the Spectrum's 256×192 if not given).
-export interface ZxOptions { dither?: boolean; lift?: boolean; width?: number; height?: number }
+// saturation: the pre-pass's (a likeness's less than a place's: ZxFilter.likeness).
+export interface ZxOptions { dither?: boolean; lift?: boolean; width?: number; height?: number; saturation?: number }
 export class ZxFilter {
   static readonly width = 256;
   static readonly height = 192;
@@ -41,6 +42,11 @@ export class ZxFilter {
   // The 2×2 Bayer thresholds, by where a pixel stands in its square.
   static readonly bayer = [0.125, 0.625, 0.875, 0.375];
   static readonly saturation = 2.5;
+  // A likeness's (the owner, 29 November: "some that is beautiful noise and crunch but some of it is unreadable mess";
+  // OR-3063): at the place's 2.5 a face washed to a field of yellow; at 1.6 its skin is mixed of white, yellow and red,
+  // and the eyes and mouth hold (scratch sheet 7-dither, five paintings, four ways: 2.5, 1.6, 1.2 and 1.6 by the 4×4
+  // dither, whose finer mixes strewed the dark grounds with stray pixels).
+  static readonly likeness = 1.6;
   // The most a channel is stretched (the lead's spike, 29 November: a dark warm painting's thin blue, stretched to its
   // own percentiles, had come up a full blue and drowned the hierophant and the sphinx in it).
   static readonly gain = 2;
@@ -65,7 +71,8 @@ export class ZxFilter {
     const width = options.width ?? ZxFilter.width, height = options.height ?? ZxFilter.height, n = width * height;
     if (width % 8 || height % 8 || rgba.length < n * 4) { throw new Error(`the filter wants ${width}×${height} pixels, whole cells`); }
     const px = ZxFilter.work(n);
-    if (options.lift === false) { ZxFilter.plain(rgba, n, px); } else { ZxFilter.lifted(rgba, n, px); }
+    if (options.lift === false) { ZxFilter.plain(rgba, n, px); }
+    else { ZxFilter.lifted(rgba, n, px, options.saturation ?? ZxFilter.saturation); }
     const pixels = new Uint8Array(n), cells: ZxCell[] = new Array<ZxCell>(n / 64), near = ZxFilter.near;
     const bayer = options.dither === false ? ZxFilter.flat : ZxFilter.bayer;
     for (let cy = 0, k = 0; cy < height; cy += 8) {
@@ -116,10 +123,10 @@ export class ZxFilter {
   // saturation raised about each pixel's own grey, contrast about the middle, and the darks lifted (a gamma under one).
   private static readonly hist = new Uint32Array(768);
   private static readonly stretch = new Uint8Array(768);
-  private static lifted(rgba: Uint8ClampedArray | Uint8Array, n: number, out: Uint8Array) {
+  private static lifted(rgba: Uint8ClampedArray | Uint8Array, n: number, out: Uint8Array, s: number) {
     // Its balance read from the painting's own pixels: none left clear by it (alpha 0: the screen a likeness does not
     // reach, ZxPainting.crop), which are black and would hold its darks off the stretch.
-    const hist = ZxFilter.hist.fill(0), stretch = ZxFilter.stretch, s = ZxFilter.saturation;
+    const hist = ZxFilter.hist.fill(0), stretch = ZxFilter.stretch;
     let seen = 0;
     for (let i = 0; i < n; i++) {
       if (rgba[i * 4 + 3] === 0) { continue; }

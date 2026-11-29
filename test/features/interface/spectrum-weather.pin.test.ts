@@ -114,8 +114,15 @@ describe('Interface › The Spectrum\'s weather and night', () => {
     const base = Screens.made({ cols: 8, rows: 6 }), rain = Screens.air({ rain: 1, storm: 1, wind: 1 });
     const a = ZxWeather.draw(base, rain, 10), b = ZxWeather.draw(base, rain, 11);
     expect(Screens.within(a)).toBe(true);
-    // A few pixels a cell, never a wash: the attributes as they were, the trails a share of the pixels.
-    expect(a.cells).toEqual(base.cells);
+    // A few pixels a cell, never a wash. The attributes changed only as the machine's rain changed them (OR-3062:
+    // streaks and a storm's sheets of cells): BRIGHT put out, an ink a step down the dark's ladder, never lighter.
+    a.cells.forEach((c, k) => {
+      const was = base.cells[k]!;
+      expect(c.paper).toBe(was.paper);
+      expect(c.ink === was.ink || c.ink === ZxWeather.ladder[was.ink]).toBe(true);
+      expect(c.bright && !was.bright).toBe(false);
+    });
+    expect(a.cells.some((c, k) => c.bright !== base.cells[k]!.bright || c.ink !== base.cells[k]!.ink)).toBe(true);
     const share = Screens.changed(base, a) / base.pixels.length;
     expect(share).toBeGreaterThan(0.02);
     expect(share).toBeLessThan(0.15);

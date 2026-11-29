@@ -212,7 +212,7 @@ export class ZxPainting {
     let data: ImageData;
     try { data = ctx.getImageData(0, 0, width, height); } catch { return ZxPainting.unread(ctx, width, height); }
     const filtering = performance.now();
-    const screen = ZxFilter.screen(data.data, { width, height });
+    const screen = ZxFilter.screen(data.data, { width, height, ...at.sitter ? { saturation: ZxFilter.likeness } : {} });
     ZxFilter.rgba(screen, data.data);
     const filter = performance.now() - filtering;
     ZxPainting.timings.push({ src, ms: performance.now() - started, filter });

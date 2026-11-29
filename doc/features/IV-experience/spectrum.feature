@@ -334,6 +334,11 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The menu's rows alike in both clients
     Test: says what mono says of a held row once a press has armed it
 
+  Scenario: keeps a likeness's skin a mix of white and yellow, where a place's saturation washes it yellow
+    Spec: test/features/interface/spectrum-filter.pin.test.ts
+    In: Interface › The Spectrum's painting filter
+    Test: keeps a likeness's skin a mix of white and yellow, where a place's saturation washes it yellow
+
   @OR-2222 @P3 @direction
   Scenario: The Spectrum
     Wanted: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five

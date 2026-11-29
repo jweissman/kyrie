@@ -139,4 +139,20 @@ describe('Interface › The Spectrum\'s painting filter', () => {
     ZxFilter.warm();
     expect(ZxFilter.screen(image)).toEqual(before);
   });
+  it('keeps a likeness\'s skin a mix of white and yellow, where a place\'s saturation washes it yellow', () => {
+    // A face's warm mid-tone between a white and a dark ground (OR-3063: "some of it is unreadable mess").
+    const image = Known.image([20, 16, 14], (x, y) => x < 32 && y < 32 ? [250, 250, 250]
+      : x >= 64 && x < 192 && y >= 48 && y < 144 ? [196, 150, 116] : undefined);
+    const yellow = (s: ZxScreen) => {
+      let n = 0;
+      for (let y = 48; y < 144; y++) {
+        for (let x = 64; x < 192; x++) { n += s.pixels[y * Known.w + x] === 6 ? 1 : 0; }
+      }
+      return n;
+    };
+    const place = ZxFilter.screen(image), face = ZxFilter.screen(image, { saturation: ZxFilter.likeness });
+    expect(ZxFilter.likeness).toBeLessThan(ZxFilter.saturation);
+    expect(yellow(face)).toBeLessThan(yellow(place) * 0.8);
+    expect(Known.cell(face, 31, 23)).toEqual(Known.cell(place, 31, 23));
+  });
 });

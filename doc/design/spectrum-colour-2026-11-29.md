@@ -138,3 +138,41 @@ The lookbook draws both clients from the engine's own answers (`bin/kyrie lookbo
 | a row's second look | under its words (row-aside), or a toast or card | the reserved line under the rows | open: mono's half is OR-2557, the lesson for the painted page |
 | a calling's figure | at icon size on its card | was not drawn | drawn two cells square on its row (OR-3055); the lookbook's census falls from 14 to 13 |
 | the keys | 1 to 9 unseen, arrows, Enter | the same, and Q/A, O/P | |
+
+## The owner's later play: hold, rain, faces, the foes, the fight that came back
+
+The owner played main again later the same day. What each point came to on this branch:
+
+1. **"Centre characters' portraits so the UI never cuts them"**, with the character page's portrait shifted left.
+   Fixed by OR-3050 above. On the branch the likeness is held with its face in the middle of the cells left of the box
+   (`11-tlc-after/…/20-the-character`), where main still crops about the screen's middle.
+2. **The long press, "as beautiful as possible"; "completely opaque whether you're doing it, if it's even possible"**
+   (OR-3054). A held row says HOLD before it is pressed. While held, the row turns to its own inverse from the left,
+   a cell of the box at a time over the hold's time, as a Spectrum's menu bar turned attribute by attribute. It stays
+   turned once taken, and lets go at once if released. A tap arms it, saying "Hold it, or press again." in mono's
+   words. Frames: `9-hold-wipe/<size>/hold-NN`.
+3. **"Is the digital rain using actually-valid zx spectrum techniques?"** (OR-3062). It had been: every drop pixel is
+   its cell's ink or paper. But it was pixel-level drawing over the whole screen, which a real machine would struggle
+   to move at that rate. The rain now begins at the attributes, as the machine's weather did:
+   - streaks of cells falling down their columns a cell at a time, the head's ink a step down the dark's ladder with
+     BRIGHT off, and BRIGHT off behind it, aslant in the wind;
+   - in a storm, sheets of it: a two-cell band with BRIGHT off sweeping down on the slant.
+
+   The pixel drops are kept as the rarer cheat over them, a quarter of their old number. Never a colour lighter.
+   Frames: `10-rain-before` and `10-rain-after` (`frames/<size>/rain-coming-in-NN`).
+4. **"Some that is beautiful noise and crunch but some of it is unreadable mess"** (OR-3063). The sheet
+   (`7-dither/dither-sheet.png`, `dither-saturation.png`: five paintings by the 2×2 dither, by the 4×4 dither, and at
+   saturations 2.5, 1.6 and 1.2) found two things:
+   - The faces' mess was colour, not dithering. At the place's saturation of 2.5, skin washed to a field of yellow.
+     At 1.6 it is a mix of white, yellow and red, and the eyes and mouth hold. So a likeness is filtered at 1.6
+     (ZxFilter.likeness), and a place keeps its 2.5, where the clash is the beauty.
+   - The 4×4 dither's finer mixes strewed every dark ground with stray pixels, so the 2×2 stays.
+5. **"Kept looping back into a fight that was over"**: not a loop in the Spectrum's flow on this branch. The walk
+   (`8-after-the-fight/walk.txt` and frames) won the first fight at the foot of the stair, and the scene came back
+   with the next band already on the company: "The swift banshees come at you without a sound. The bone hounds are
+   watching you. In 7 minutes they will be on you." Taking the stair's rope (or Attack) began the banshees' fight,
+   and after it the bone hounds wait. Three bands met at one spot read as the same fight coming back. This is the
+   engine's world and its fight, for the combat builder.
+6. **TLC.** A fight's foes no longer give way to what they mean to do. The three banshees had shown as one, the
+   second and third scrolled away under three lines of intent. The list keeps its height, and the intents scroll
+   under it.

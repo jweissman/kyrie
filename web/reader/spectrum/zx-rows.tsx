@@ -66,11 +66,16 @@ export class ZxRows {
         : ZxRows.held(row) && !row.shut ? <span className="zx-hold">{ZxRows.hold}</span> : null}
     </>;
     const cls = `zx-row${lit ? ' lit' : ''}${armed ? ' armed' : ''}${row.shut ? ' shut' : ''}${f ? ' figured' : ''}${pressed ? ' pressed' : ''}`;
+    // A row the engine holds carries its own inverse under a clip (the owner, 29 November: "completely opaque whether
+    // you're doing it, if it's even possible"; OR-3054): while held, the clip opens from the left a cell at a time
+    // over the hold's time, the row turning to its inverse as a Spectrum's menu bar turned, attribute by attribute;
+    // taken, it stays turned. The same words, never a second line.
+    const fill = ZxRows.held(row) && !row.shut ? <span className="zx-fill" aria-hidden="true">{inside}</span> : null;
     if (row.href) {
       return <a className={cls} href={row.href} target="_blank" rel="noopener" data-row={row.id} data-n={n}
         onMouseEnter={onLight} onFocus={onLight}>{inside}</a>;
     }
     return <button type="button" className={cls} data-control="zx-row" data-row={row.id} data-n={n} onMouseEnter={onLight} onFocus={onLight}
-      {...row.shut ? { 'aria-disabled': true } : handlers} {...row.tone ? { 'data-tone': row.tone } : {}}>{inside}</button>;
+      {...row.shut ? { 'aria-disabled': true } : handlers} {...row.tone ? { 'data-tone': row.tone } : {}}>{inside}{fill}</button>;
   }
 }

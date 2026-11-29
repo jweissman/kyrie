@@ -6,7 +6,8 @@
 // storm by night), a talk by night (the likeness only dimmed), and the storm still under reduced motion; then two
 // frame sequences, two frames a second, its time run faster: rain coming in (a minute and a half in about seven
 // seconds) and night falling (twenty seconds in about seven). How long each drawing of the air took is printed.
-//   bun scripts/spectrum-weather-sheets.ts [--out dir]
+// --site: a site built already (another tree's, for the sheets before), else this tree's.
+//   bun scripts/spectrum-weather-sheets.ts [--out dir] [--site dir]
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -35,15 +36,16 @@ class WeatherSheets {
   static async main(args: string[]): Promise<void> {
     const at = args.indexOf('--out'), only = args.indexOf('--size'), out = resolve(at >= 0 && args[at + 1] ? args[at + 1]! : 'spectrum-weather-sheets');
     await rm(out, { recursive: true, force: true });
-    const site = await mkdtemp(join(tmpdir(), 'kyrie-spectrum-weather-'));
-    await SiteBuild.site(site, {});
+    const given = args.indexOf('--site'), built = given >= 0 ? args[given + 1] : undefined;
+    const site = built ? resolve(built) : await mkdtemp(join(tmpdir(), 'kyrie-spectrum-weather-'));
+    if (!built) { await SiteBuild.site(site, {}); }
     const browser = await MonoBrowser.launch(['--allow-file-access-from-files']), shots: SheetShot[] = [];
     try {
       const sizes = only >= 0 ? [args[only + 1]!] : WeatherSheets.sizes;
       for (const size of sizes) { await WeatherSheets.walk(browser, { site, size, out, shots }); }
       await SheetCompose.write(browser, out, { sizes, shots, misses: [],
         meta: `The Spectrum's weather and night, ${new Date().toISOString().slice(0, 16)}: the first scene under every sky` });
-    } finally { await browser.close(); await rm(site, { recursive: true, force: true }); }
+    } finally { await browser.close(); if (!built) { await rm(site, { recursive: true, force: true }); } }
     console.log(`${shots.length} pictures in ${out}`);
   }
   static async walk(browser: Browser, at: { site: string; size: string; out: string; shots: SheetShot[] }) {

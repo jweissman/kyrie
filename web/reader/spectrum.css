@@ -63,6 +63,12 @@
 .zx-foes, .zx-log { flex: 0 1 auto; min-height: 0; margin: 0; padding: 0; overflow-y: auto; scrollbar-width: none; }
 .zx-foes::-webkit-scrollbar, .zx-log::-webkit-scrollbar { display: none; }
 .zx-foes { list-style: none; display: flex; flex-direction: column; gap: 0.5em; }
+/* The foes never give way to what they mean to do: the list keeps its height, and the lines under it scroll within
+   what is left (three banshees had shown as one, the second and third scrolled away under their intents). */
+.zx-foes-region .zx-foes { flex: none; overflow: visible; }
+.zx-foes-region .zx-coming { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex;
+  flex-direction: column; gap: 1em; }
+.zx-foes-region .zx-coming::-webkit-scrollbar { display: none; }
 .zx-foe { flex: none; display: grid; grid-template-columns: 1ch minmax(0, 1fr) auto; column-gap: 1ch; line-height: 1.25;
   background: var(--zx-paper); }
 .zx-foe-state { grid-column: 2 / 4; display: flex; gap: 1ch; min-width: 0; }
@@ -122,10 +128,16 @@
    time over the hold's time (whole steps, never a slide or a fade), as mono's fill crosses its row. */
 .zx-hold { white-space: nowrap; color: var(--zx-dim); text-align: right; }
 .zx-row.lit .zx-hold { color: var(--zx-paper); }
-.zx-row[data-press="hold"]::after { content: ''; position: absolute; left: 0; bottom: 0;
-  height: calc(var(--zx-font) / 4); width: 0; background: var(--zx-bright); }
-.zx-row[data-press="hold"][data-holding]::after { width: 100%; transition: width var(--hold, 650ms) steps(20, end); }
-.zx-row.lit[data-press="hold"]::after { background: var(--zx-paper); }
+/* The fill: the row's own words in its inverse, under a clip that opens from the left in twenty whole steps while it
+   is held (a cell of the box at a time), shut again at once when it is let go; open, and still, once taken. */
+.zx-fill { position: absolute; inset: 0; display: grid; grid-template-columns: inherit; column-gap: inherit;
+  align-items: inherit; padding: inherit; box-sizing: border-box; background: var(--zx-bright); color: var(--zx-paper);
+  clip-path: inset(0 100% 0 0); pointer-events: none; }
+.zx-row.lit .zx-fill { background: var(--zx-paper); color: var(--zx-bright); }
+.zx-fill :is(.zx-aside, .zx-hold, .zx-price) { color: inherit; }
+.zx-row[data-holding] .zx-fill { clip-path: inset(0 0 0 0); transition: clip-path var(--hold, 650ms) steps(20, end); }
+.zx-row[data-committed] .zx-fill { clip-path: inset(0 0 0 0); transition: none; background: var(--zx-bright);
+  color: var(--zx-paper); }
 /* A row's bar: none where it is nothing in particular, else the Spectrum's BRIGHT colour nearest the Atlas's. */
 .row-mark.zx-bar.tone-gold { background: #FFFF00; }
 .row-mark.zx-bar.tone-red { background: #FF0000; }
@@ -138,7 +150,6 @@
    its bar the Spectrum's normal colour where it had the BRIGHT, a plain one empty; nothing faded, only inked. */
 .zx-row[data-committed], .zx-row.lit[data-committed] { background: var(--zx-bright); color: var(--zx-paper); }
 .zx-row[data-committed] .zx-aside, .zx-row[data-committed] .zx-price { color: var(--zx-paper); }
-.zx-row[data-press="hold"][data-committed]::after { width: 100%; transition: none; background: var(--zx-paper); }
 :root[data-held] #page.zx { cursor: progress; }
 :root[data-held] #page.zx .zx-row:not([data-committed]) { background: var(--zx-paper); color: var(--zx-dim); opacity: 1;
   transition: none; }

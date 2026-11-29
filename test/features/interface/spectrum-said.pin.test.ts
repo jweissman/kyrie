@@ -32,8 +32,9 @@ describe('Interface › What the Spectrum says before it is pressed', () => {
     expect(held).toContain('data-press="hold"');
     expect(held).toMatch(/class="zx-hold"[^>]*>HOLD</);
     expect(plain).not.toContain('zx-hold');
-    // Its fill in whole steps, never a slide.
-    expect(Said.css).toMatch(/\.zx-row\[data-press="hold"\]\[data-holding\]::after \{[^}]*steps\(/);
+    // Its fill the row's own words in inverse, opened from the left in whole steps, never a slide.
+    expect(held).toMatch(/<span class="zx-fill" aria-hidden="true">/);
+    expect(Said.css).toMatch(/\.zx-row\[data-holding\] \.zx-fill \{[^}]*clip-path: inset\(0 0 0 0\)[^}]*steps\(/);
   });
   it('draws a calling\'s figure beside its row, two cells square', () => {
     const html = Said.html({ rows: [{ id: 'warrior', label: 'Warrior', figure: { sheet: 'callings', at: 1, of: 6 },
