@@ -5,10 +5,10 @@ import { SkyTexture } from './sky-texture';
 // The sky behind the sign's page, drawn live (the owner, 17 November: "pixellated; jerky; not dynamic or suggestive enough
 // of spatial depth"): a canvas at the screen's own pixel density, so that no star is a scaled-up picture of one, and layers
 // of stars at four depths that slide past one another by different amounts as the ring turns (the far ones barely move, the
-// near ones go by), eased frame by frame rather than jumped, with a slow drift of its own and a few stars that twinkle. A star
+// near ones go by), eased rather than jumped, with a slow drift of its own; no star twinkles (OR-2510: no light moves). A star
 // is a rectangle of a device pixel or two where it is faint and a soft glow where it is bright; the brightest carry a long
 // fine cross. Deterministic: the same sky every time. Stopped while the page is hidden or the reader asks for less motion.
-interface Star { x: number; y: number; size: number; alpha: number; colour: number; phase: number; twinkle: boolean }
+interface Star { x: number; y: number; size: number; alpha: number; colour: number }
 interface Layer { depth: number; stars: Star[]; glow: boolean }
 
 export class SkyCanvas {
@@ -33,7 +33,9 @@ export class SkyCanvas {
         if (r.next() > keep) { continue; }
         const u = r.next() ** 3;
         stars.push({ x, y, size: size[0] + (size[1] - size[0]) * u, alpha: alpha[0] + (alpha[1] - alpha[0]) * u ** .6,
-          colour: (r.next() * 14) | 0, phase: r.next() * 6.28, twinkle: r.next() < .22 });
+          colour: (r.next() * 14) | 0 });
+        // Two draws a star once twinkled by, still drawn so that the sky is the one it was.
+        r.next(); r.next();
       }
       return { depth, stars, glow };
     };
@@ -114,7 +116,7 @@ export class SkyCanvas {
         const vx = ((s.x - slide) % this.tile + this.tile) % this.tile - 200;
         if (vx > 1800) { continue; }
         const x = (ox + vx * scale) * dpr, y = (oy + s.y * scale) * dpr, k = s.size * scale * dpr;
-        const a = s.alpha * (s.twinkle ? .78 + .22 * Math.sin(t * 1.9 + s.phase) : 1), rgb = SkyTexture.stars[SkyTexture.mix[s.colour % 14]!]!;
+        const a = s.alpha, rgb = SkyTexture.stars[SkyTexture.mix[s.colour % 14]!]!;
         if (layer.glow) {
           const sp = this.sprite(s.colour), size = k * 9;
           g.globalAlpha = Math.min(1, a); g.drawImage(sp, x - size / 2, y - size / 2, size, size);

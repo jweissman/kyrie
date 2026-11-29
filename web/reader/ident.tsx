@@ -7,14 +7,14 @@ import { Figures } from './creation/figures';
 // start behind them (OpeningPages.stabbed: shown only where there is that start to make). Kyr's own first (the owner,
 // 28 November, evening: "'kyr studios' -> kyr console lights up, does basic startup (existing big atlas indicator icon,
 // maybe restyled a bit or intensified)"): the Atlas's indicator, the small upright line that marks an opportunity at
-// the left of an act's row, drawn once in heroic size, rising from its foot, the five tones of the Atlas flowing slowly
-// through it in one OKLab gradient (the owner, 26 November), sparks struck from its tip as it rises (OR-1804); and at its
-// tip the console, the Atlas's diamond, its four facets lit one after another in the tones and its light coming up,
-// as the studio's name comes up beneath. Then the game's own, tiny (the owner: "then the wizard from these icons … in
+// the left of an act's row, drawn once in heroic size, rising from its foot, the five tones of the Atlas in it in one
+// OKLab gradient (the owner, 26 November), still (29 November: "No wavey lights/spotlights/etc"; OR-2510), sparks struck
+// from its tip as it rises (OR-1804); and at its tip the console, the Atlas's diamond, its four facets lit one after
+// another in the tones, no glow about it, as the studio's name comes up beneath. Then the game's own, tiny (the owner: "then the wizard from these icons … in
 // prismatic colors and 'Westernesse' below it, plain white"): the mage's figure (Identity.figure) in the five tones,
 // and the game's name under it; and all of it goes out to black. Every part moves by its opacity and its transform
 // alone, which the browser's compositor plays without the page's thread: the page's script is read beneath it (the
-// long task of its first second), and nothing of the mark waits on it. Its colours move within it; nothing flashes or
+// long task of its first second), and nothing of the mark waits on it. Its colours stand still; nothing flashes or
 // blinks (OR-507). Any key or touch ends it (TitlePage.useBeat). One who asks for less motion is never shown it
 // (TitlePage.first, SiteBuild.early). The seven towers it had been (OR-528) remain the title's emblem (Ident.Glyph).
 export class Ident {
@@ -50,7 +50,6 @@ export class Ident {
             <span className="indicator-console">
               {Ident.tones.slice(0, 4).map((t, i) => <i key={t} className="facet"
                 style={{ ...delay(Ident.at.console + i * Ident.facet), '--facet': `var(--tone-${t})` } as CSSProperties} />)}
-              <i className="console-light" style={delay(Ident.at.console + 4 * Ident.facet)} />
             </span>
             {Ident.sparks.map((x, i) => <i key={i} className="spark" style={{ '--sh': `${x.height}%`, '--sd': `${x.at}ms`,
               '--st': `${x.lasts}ms`, '--sx': `${x.dx}px`, '--sy': `${x.dy}px`, '--ss': `${x.size}px` } as CSSProperties} />)}

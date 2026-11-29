@@ -113,17 +113,8 @@
 .obs-far { --k: .1; } .obs-band { --k: .25; } .obs-mid { --k: .5; } .obs-ring { --k: 1; }
 .obs-drift { transform-box: view-box; animation: obs-drift 420s ease-in-out infinite alternate; }
 @keyframes obs-drift { from { transform: translateX(-70px); } to { transform: translateX(70px); } }
-@keyframes obs-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-.obs-mid > g:nth-child(9n) { animation: obs-twinkle 5.5s ease-in-out infinite; }
-.obs-mid > g:nth-child(13n) { animation: obs-twinkle 7.5s ease-in-out -3s infinite; }
-.obs-far circle:nth-child(17n) { animation: obs-twinkle 9s ease-in-out -5s infinite; }
-/* A meteor now and then, long apart. */
-.obs-meteor { position: absolute; width: 130px; height: 1.4px; opacity: 0; pointer-events: none; transform-origin: 100% 50%;
-  background: linear-gradient(90deg, transparent, rgba(236, 240, 255, .9)); animation: obs-meteor 41s linear infinite; }
-.obs-meteor.a { left: 22%; top: 16%; --run: 260px; --tilt: 24deg; animation-delay: 9s; }
-.obs-meteor.b { left: 64%; top: 9%; --run: 300px; --tilt: 31deg; animation-duration: 67s; animation-delay: 31s; }
-@keyframes obs-meteor { 0%, 3.4%, 100% { opacity: 0; transform: rotate(var(--tilt)) translateX(0); }
-  0.4% { opacity: .95; } 3% { opacity: 0; transform: rotate(var(--tilt)) translateX(var(--run)); } }
+/* No star twinkles and no meteor crosses (the owner, 29 November: "No wavey lights/spotlights/etc"; OR-2510): the sky
+   is still but for its slow drift and the turn between its signs. */
 .obs-sign { cursor: pointer; }
 .obs-sign .obs-hit { fill: transparent; }
 .obs-sign line { stroke: transparent; stroke-width: 1.3; stroke-linecap: round; transition: stroke 500ms var(--ease); }
@@ -146,8 +137,8 @@
   animation: obs-draw 900ms var(--ease) both; }
 @keyframes obs-draw { from { stroke-dashoffset: 1; opacity: .2; } to { stroke-dashoffset: 0; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .obs-sign.lit line { animation: none; } }
-@keyframes obs-flare { 0% { stroke-width: 1.6; } 35% { stroke-width: 3.4; stroke: #fff; } 100% { stroke-width: 2; } }
-.obs-sign.flare line { animation: obs-flare 340ms var(--ease) both; }
+/* Chosen, the sign holds lit a moment as the page goes on: its lines a little firmer, still (no flare: OR-2510). */
+.obs-sign.flare line { stroke-width: 2; }
 /* On a tall screen the sky is drawn smaller, under the rows (Observatory.view): its name, lines and stars are drawn larger
    in the sky's units, so that they are the size they are on a wide one. */
 @media (max-aspect-ratio: 5/6) {
@@ -157,9 +148,7 @@
 .composed[data-page="sign"] .composed-col { background: radial-gradient(closest-side, rgba(7, 8, 12, .55), transparent); }
 @media (prefers-reduced-motion: reduce) {
   .obs-ring, .obs-far, .obs-mid, .obs-band { transition: opacity 300ms; } .obs-drift { animation: none; }
-  .obs-mid > g, .obs-far circle, .obs-meteor { animation: none !important; } .obs-sign line, .obs-sign .obs-star, .obs-figure,
-    .obs-sign .obs-core, .obs-sign .obs-halo { transition: none; }
-  .obs-sign.flare line { animation: none; }
+  .obs-sign line, .obs-sign .obs-star, .obs-figure, .obs-sign .obs-core, .obs-sign .obs-halo { transition: none; }
   .obs-lens, .observatory.zoomed .obs-sign { transition: none; }
 }
 /* One page template with the resting scene (the owner, 15 November: some pages reflowed and juddered as the choice changed,
@@ -461,12 +450,8 @@
   .figure-card { font-size: 10.5px; letter-spacing: .1em; }
 }
 .composed-rows[data-committed] .figure-card:not([data-taken]) { opacity: .4; transition: opacity 120ms ease; }
-/* Setting out held long (SetOut, OR-2228), and the life made: the row's fill whole and held, a light crossing it once,
-   the name over the page come forward and the review behind it quiet. Opacity and transform alone; once, no colour. */
-.composed-go .set-out .made-light { position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(90deg, rgba(236, 234, 230, 0), rgba(236, 234, 230, .42), rgba(236, 234, 230, 0));
-  transform: translateX(-100%); animation: made-light .8s var(--ease) forwards; }
-@keyframes made-light { to { transform: translateX(100%); } }
+/* Setting out held long (SetOut, OR-2228), and the life made: the row's fill whole and held, the name over the page
+   come forward and the review behind it quiet; no light crosses it (OR-2510). Opacity and transform alone; no colour. */
 .composed-go .ask, .composed-go .composed-review { transition: transform .6s var(--ease), opacity .6s var(--ease); }
 .composed-go:has([data-made]) .ask { transform: scale(1.06); transform-origin: 0 50%; }
 .composed-go:has([data-made]) .composed-review { opacity: .3; }
