@@ -1,0 +1,26 @@
+# mathematical-traces: an ordinary Mathematical remainder at a site, portable research rather than a wonder
+// (src/world/mathematical-traces.ts). A Kyr template (see src/world/kyr-template.ts); the words
+// mathematical-traces.json draws go in as Kyr strings ({!name}, {!seen}, {!read}...). `trace` the remainder {id} in
+// {room}, its rubbing, and the reading that copies it.
+--- trace
+  Thing {id} {!name} at {room} {
+    Holds.
+    State faint closed {!seen}.
+    State copied {!read}.
+  }
+  Item {id}_rubbing "a Mathematical rubbing" is mathematical_rubbing in {id}.
+  Entity {id}_dc: difficulty "a Mathematical remainder".
+  Initially Set toBeat({id}_dc) to 30.
+  Relation {id}_failed(group).
+  Relation {id}_target(thing).
+  Initially Assert {id}_target({id}).
+  Action {id}_read(actor: group, target: thing) {!resolve} {
+    Requires able(actor) and at(actor, {room}) and at(target, {room}) and {id}_target(target)
+      and not benighted(actor) and state(target, faint)
+      and (capable(actor, mathematics) or tried({id}, looking)) and not {id}_failed(actor).
+    Time 10 minutes. Resolve check(actor, mathematics, {id}_dc).
+    On success { Retract state(target, faint). Assert state(target, copied). }
+    On failure { Assert {id}_failed(actor). }
+    Result {!read}.
+    Otherwise {!unresolved}.
+  }

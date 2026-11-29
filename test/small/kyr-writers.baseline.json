@@ -6,7 +6,6 @@
   "src/world/features.ts": 4,
   "src/world/frontier.ts": 2,
   "src/world/general-stores.ts": 1,
-  "src/world/mathematical-traces.ts": 5,
   "src/world/memorial.ts": 2,
   "src/world/origins.ts": 1,
   "src/world/outfitters.ts": 1,
@@ -26,5 +25,5 @@
   "src/world/town-matters.ts": 1,
   "src/world/tract-values.ts": 1
  },
- "templates": 68
+ "templates": 69
 }
