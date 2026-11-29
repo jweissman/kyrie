@@ -36,7 +36,10 @@ export class ZxField {
       <ZxField.Region name="foes" rect={at.foes} grid={grid}>
         <ul className="zx-foes" aria-label="Whom you face">{field.foes.map(f => <ZxField.Foe key={f.id} foe={f}
           aimed={aimed === f.id} />)}</ul>
-        {(field.coming ?? []).map((l, i) => <p key={i} className="zx-line zx-k-coming">{l.text}</p>)}
+        {/* What is coming gives way before the foes do: it scrolls within its own room (OR-4284: at 1366 by 650 three
+            banshees' intents had squeezed the foes' list out of sight). */}
+        {(field.coming ?? []).length > 0 && <div className="zx-coming">
+          {field.coming!.map((l, i) => <p key={i} className="zx-line zx-k-coming">{l.text}</p>)}</div>}
       </ZxField.Region>
       <ZxField.Region name="actions" rect={at.actions} grid={grid}>{children}</ZxField.Region>
       <ZxField.Region name="log" rect={at.log} grid={grid}><ZxField.Log lines={field.log} /></ZxField.Region>

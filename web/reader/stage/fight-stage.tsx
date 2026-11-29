@@ -26,7 +26,8 @@ export class FightStage {
   }
   // The acts and the sides each say when more of them lies below (see Scrolled).
   static View({ app }: { app: ReaderApp }) {
-    const [log, show] = useState(false), moves = useRef(null), sides = useRef(null);
+    const [log, show] = useState(false), moves = useRef(null), sides = useRef(null),
+      told = useRef(null), field = useRef(null);
     const [aiming, aim] = useState<Aiming | undefined>(), [panel, open] = useState<string | undefined>();
     const s = app.state, frame = s.frame!, combat = frame.combat!, mark = s.fight;
     // Aiming and an open kind are let go whenever the fight moves on, and with Escape.
@@ -43,7 +44,8 @@ export class FightStage {
     const first = mark?.first ?? true, after = combat.after ?? [];
     // Ended, the fight says how, once, above (the owner, 11 November late: "The fight is won" over "The fight is over").
     const turn = combat.outcome ? '' : combat.ours ? `${combat.actorName}’s turn` : `${combat.actorName} acts`;
-    Scrolled.useCue(moves, combat); Scrolled.useCue(sides, combat); Scrolled.useHeld(sides, '.ours', combat);
+    Scrolled.useCue(moves, combat); Scrolled.useCue(sides, combat); Scrolled.useCue(told, combat); Scrolled.useCue(field, combat);
+    Scrolled.useHeld(sides, '.ours', combat);
     // A fight the page never had to ask about (one foregone, fought through by the company's own tactics: BP-01) is
     // told by its end, in a sentence or two, not shown as a fight page.
     if (combat.outcome && (mark?.first ?? true)) { return <FightStage.Told app={app} log={log} show={show} />; }
@@ -58,9 +60,17 @@ export class FightStage {
           <FightStage.LogMark log={log} show={show} words={log ? 'What just happened' : 'The fight so far'} /></p>}
         narrative={<>{(combat.laws ?? []).map(l => <p key={l.name} className="law"><b>{l.name}.</b> {l.text}</p>)}
         <div className="sides" ref={sides}>
-          <ul className="side ours" aria-label="The company">{combat.allies.map(f => <FightStage.Card key={`${f.id}:${f.hp}`} fighter={f}
-            took={mark ? (mark.hp[f.id] ?? f.hp) - f.hp : 0} app={app} target={aiming?.targets.get(f.id)} />)}</ul>
-          <div className="beat" aria-live="polite">{log ? <FightLog.Memo exchanges={combat.exchanges} /> : <>
+          {/* The field of cards, the foes and the company, and what has just passed beside it on a wide screen (the
+              field the page's left, the telling over the hand's column: OR-4280); on a narrow one the field is no box
+              of its own and the three stand in the sides as they did. */}
+          <div className="field" ref={field}>
+            <ul className="side ours" aria-label="The company">{combat.allies.map(f => <FightStage.Card key={`${f.id}:${f.hp}`} fighter={f}
+              took={mark ? (mark.hp[f.id] ?? f.hp) - f.hp : 0} app={app} target={aiming?.targets.get(f.id)} />)}</ul>
+            <ul className="side foes" aria-label="Against you">{combat.foes.map(f => <FightStage.Card key={`${f.id}:${f.hp}`} fighter={f}
+              took={mark ? (mark.hp[f.id] ?? f.hp) - f.hp : 0} foe dark={!!frame.screen.dark} app={app}
+              target={aiming?.targets.get(f.id)} />)}</ul>
+          </div>
+          <div className="beat" aria-live="polite" ref={told}>{log ? <FightLog.Memo exchanges={combat.exchanges} /> : <>
             {first && frame.opening.filter(Boolean).map((l, i) => <p key={`o${i}`} className="began">{Typography.curl(l)}</p>)}
             {/* At the start, how the fight stands, in the beat where the eye is: its middle had stood empty, the
                 reckoning in small italics at the corner (Mission 21's critique, finding 5). */}
@@ -87,9 +97,6 @@ export class FightStage {
             {combat.outcome && <FightStage.Aftermath app={app} />}
             {!recent.length && !first && !after.length && <p className="quiet">Nothing has changed.</p>}
           </>}</div>
-          <ul className="side foes" aria-label="Against you">{combat.foes.map(f => <FightStage.Card key={`${f.id}:${f.hp}`} fighter={f}
-            took={mark ? (mark.hp[f.id] ?? f.hp) - f.hp : 0} foe dark={!!frame.screen.dark} app={app}
-            target={aiming?.targets.get(f.id)} />)}</ul>
         </div>
         <div className="turn"><p className="now">{turn}
           {s.pending && <span className="working"> · {Typography.curl(Words.lastSaid(s.pending.said))}…</span>}</p>
@@ -184,7 +191,9 @@ export class FightStage {
             hand as it struck (CN-06: no reflow). */}
         {foe && (!f.down && f.intent ? <FightStage.Intent intent={f.intent} />
           : <p className="intent-held" aria-hidden="true">{'\u00a0'}</p>)}
-        {foe && !f.down && f.defenses && <p className="defenses">{Words.upper(f.defenses)}.</p>}
+        {/* What a foe shrugs off or fears is said against each blow aimed at it, in the row that chooses it (resists,
+            vulnerable), and by the company's lore at the fight's start: not on its card, whose size is the company's
+            (OR-4282; a list of resistances had made a card a line or two taller than the rest). */}
         {/* Said as what it is, a blow's chance of landing (OR-1133's cold reading: "3 in 5" alone had to be guessed). */}
         {target && FightStage.chance(target) && <span className="chance">Hits {FightStage.chance(target)}</span>}
         {/* The reticle over the card: the act's own target, drawn as every choice is (OR-94). */}
