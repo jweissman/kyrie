@@ -20,6 +20,9 @@ export interface Variants { aspects: Record<string, Variant>; templates: Record<
 export interface Variation {
   axis: string; word: string; says: string; kinds: string[]; attributes?: Record<string, number>; health?: number;
   abilities?: string[]; traits?: string[]; hint?: string;
+  // What it multiplies its kind's measured challenge by (the axis of challenge: a lesser rat, a dread bear), so that
+  // what composes an encounter spends its budget on what it makes (see Challenge.of).
+  challenge?: number;
   // Where a kind made with it lives, and how commonly (an elemental of sand in the desert), beside its base's.
   habitats?: string[]; abundance?: number;
   // What it makes the creature proof against (a fraction) or hurt by (a negative one), as its kind's are.
