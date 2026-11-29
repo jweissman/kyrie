@@ -2,6 +2,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, MouseEv
 import type { Choice } from '../../../src/ui/choice-list';
 import { Act, type Draw } from './act';
 import type { Attested } from '../../../src/presentation/attest';
+import { Presses } from '../../../src/presentation/press';
 import { Glyphs } from '../creation/glyphs';
 import { RowWords } from './row-words';
 import { RowAside } from './row-aside';
@@ -65,8 +66,7 @@ export class ChoiceRow {
     if (!RowWords.said(parts.label)) { return RowWords.refuse(choice.id, 'ChoiceRow.Act'); }
     if (RowWords.signed(parts.label)) { RowWords.unsigned(choice.id, 'ChoiceRow.Act'); }
     // The act just done, offered again, says it is held to repeat (Frame.repeat, OR-2226) in place of its own aside.
-    const repeat = choice.command && draw.app.state.frame?.repeat?.command === choice.command
-      ? draw.app.state.frame.repeat.press.take : undefined;
+    const repeat = Presses.again(draw.app.state.frame?.repeat, choice.command)?.press.take;
     return <Act.View choice={choice} draw={draw} quiet={quiet} number={number}
       className={`${ChoiceRow.cls}${className ? ` ${className}` : ''}`}>
       <ChoiceRow.Parts {...parts} {...repeat ? { aside: repeat } : {}} glyph={parts.glyph ?? choice.emblem}

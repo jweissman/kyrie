@@ -29,4 +29,9 @@ export class Presses {
     return !Presses.held(press) ? 0 : press.ms >= Presses.long ? 2 : 1;
   }
   static held(press: Press | undefined): press is Held { return press?.kind === 'hold'; }
+  // The act just done, where a choice of this command offers it again (Frame.repeat): held to be done again, as every
+  // client's row of it takes it; none where the choice is another act, or nothing was just done.
+  static again(repeat: Repeat | undefined, command: string | undefined): Repeat | undefined {
+    return command && repeat?.command === command ? repeat : undefined;
+  }
 }
