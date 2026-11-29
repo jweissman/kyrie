@@ -52,9 +52,12 @@ describe('the golden route, after the fourth cold play', () => {
   });
   // Defect 17: a fight had opened on a line of hit points, and an ossuary on "The snakes are here."
   it('opens a fight on what came at the company, and says what the snakes are', () => {
-    // The first fight now the footpads' in the road (line 27's stop), then the barrow's first.
+    // The first fight now the footpads' in the road (line 27's stop), then the barrow's first. It opens on the asking
+    // that failed and what came of it, the onslaught said once, within it (OR-2965: a line said within another is
+    // said once, in the other; it had been said alone and again at the end of the asking's result).
     const fights = told.filter(s => s.moment === 'fight'), barrow = told.findIndex(s => s.at === 'region__w8');
-    expect(fights[0]?.scene.lines[0]).toBe('Two footpads come at you.');
+    expect(fights[0]?.scene.lines[0]).toMatch(/^You talk it over with two footpads, and get nowhere.*Two footpads come at you\.$/);
+    expect(fights[0]?.scene.lines.filter(l => l.includes('Two footpads come at you.'))).toHaveLength(1);
     // The barrow's first now the device set across the long passage (OR-1234's denser deep, iscoed's draw), and what
     // is in a room said by what it is: the cross-chamber's rats, as the ossuary's snakes were.
     expect(told.slice(barrow).find(s => s.moment === 'fight')?.scene.lines[0])
