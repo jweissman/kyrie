@@ -3331,6 +3331,12 @@
    "pri": "P3",
    "why": "content written more plainly where it reads better: no contract broken"
   },
+  "OR-2460": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "OR-1842's remainder: content written more plainly where it reads better, no contract broken"
+  },
   "OR-1334": {
    "kind": "direction",
    "was": "defect",
