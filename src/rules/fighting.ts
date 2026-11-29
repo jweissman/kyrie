@@ -38,6 +38,10 @@ export interface AttackRoll {
 
 // Orsino's Fighting rules (src/orsino/rules/Fighting.ts), with Orsino's numbers.
 export class Fighting {
+  // A creature's initiative: d20, its Dexterity modifier and any initiative bonus (rolled once a fight: Battle.round).
+  static initiative(m: Modifiers, dexterity: number, d20: () => number): number {
+    return Fighting.d20(d20, m) + Fighting.statMod(dexterity) + (m.initiative ?? 0);
+  }
   static statMod(score: number): number { return FantasyRules.statMod(score); }
   static thac0(level: number): number { return 20 - Math.floor(level / 2); }
   static maxSpellLevel(level: number): number { return Math.ceil(level / 2); }
