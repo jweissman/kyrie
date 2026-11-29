@@ -6,6 +6,8 @@ Module eelbell "The Eel Bell" {
   }
   Relation ringer(group). Relation dyceTold(group). Relation posyTrusts(group). Relation toldSount(group).
   Relation helpedWickens(group). Relation maudlinBetrayed(group). Relation rushbyBitter(group).
+  Relation eveOffered(group). Relation grandamSold(group). Relation grandamKept(group). Relation grandamRung(group).
+  Relation oldMouthMarked(group).
 
   Discovery run_known "The Silver Run falls on the third night's spring tide: every boat in Quillet will be out on the washes in the dark, because the eels run once.".
   Discovery gate_known "Ansgar Dyce is the last Water-Warden of the Quillet gate. The gate has not closed in forty years.".
@@ -83,7 +85,7 @@ Module eelbell "The Eel Bell" {
   Topic dyce_pieces with dyce "Ask Dyce for the Grandam's pieces" when not dyceTold(party) {
     Says "'No,' says Dyce, not unkindly, and goes back to the hinge. 'No, I do not think so. It is not metal.'".
   }
-  Topic dyce_pieces_given with dyce "Ask Dyce for the Grandam's pieces" when dyceTold(party) once {
+  Topic dyce_pieces_given with dyce "Ask Dyce for the Grandam's pieces" when dyceTold(party) and state(grandam, pieces) once {
     Says "He is silent again, but it is a different silence. 'A bell remembers its metal,' he says, 'the founders say. If you must have something of it, take three. Leave the lip.' You go up the ladder with him, and he lifts three pieces off the sacking one at a time, as he might lift a child off a bed, and puts them in your arms.".
     On discuss { Give 3 eb_gannet to actor. }
   }
@@ -102,6 +104,23 @@ Module eelbell "The Eel Bell" {
   Topic dyce_cracked with dyce "Tell Dyce the new bell has cracked" when cracked(bell) once {
     Says "Dyce looks at you, and for the first time he seems to be present. 'Cracked,' he says. 'Aye. At the first stroke? Then it has said what it had to say. Bring it.' He is already on his feet. 'Give me the windlass and I will have it up by morning. I know what a cracked bell is for.'".
     On discuss { Assert dyceHelps(actor). Assert ringer(dyce). Increase rope(bell) by 2. }
+  }
+
+  // ── Eve Rasp, dealer in failed works ─────────────────────────────────────────────────────────────────────────────
+  Person rasp "Eve Rasp" at loft {
+    Role "dealer in failed works". Ancestry human. Pronouns she. Manner jovial. Peaceable.
+    Greets "A woman in a travel coat is kneeling beside the Grandam's pieces with her cheek to the bronze, as if listening for a pulse. 'Founders' Exchange,' she says, not moving away. 'Eve Rasp. A cracked work belongs somewhere it can be asked a second question.'".
+    Greets again "'Still here,' says Eve Rasp. 'So is your question, I notice.'".
+  }
+  Topic rasp_offer with rasp "Ask Eve Rasp what the Grandam is worth" when state(grandam, pieces) once {
+    Says "'Twelve coin, on my own account,' says Rasp. 'Thirty if I say a cathedral broke it. I prefer twelve. At twelve it is still a bell that did its work and failed; at thirty it is a story somebody else has bought. The pieces leave today unless the Warden has a better use for them than memory.'".
+    On discuss { Assert eveOffered(actor). }
+  }
+  Topic rasp_failure with rasp "Ask Eve Rasp why she buys failures" when true once {
+    Says "Rasp turns the Grandam's broken lip over in her hands. 'Because people lie about success. They sand it smooth and tell you what it cost in weather. A failure keeps the pressure on it. This one has eleven hours in it, and all seven names.' She looks toward Dyce on the ladder. 'You can melt it, preserve it, or ring it once more badly. Only one of those answers pretends nothing happened.'".
+  }
+  Topic dyce_grandam with dyce "Ask Dyce to keep the Grandam out of Eve Rasp's crate" when eveOffered(party) and state(grandam, pieces) once {
+    Says "Dyce listens to Rasp's offer with his hand on the gate. 'She is right that it is not metal. She is wrong about who gets to say.' He points up to the old test cradle under the loft shelf. 'Carry it, and the cradle is yours. I will not see a door-knocker made of this and called honest.'".
   }
 
   // ── Tobias Rushby of the weirs ───────────────────────────────────────────────────────────────────────────────────

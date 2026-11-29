@@ -38,10 +38,15 @@ Module eelbell "The Eel Bell" {
   Observe weirs_run at weirs as ambience when true "A boy is mending a trap with his teeth and a knife, looking at the sky.".
   Observe clearing_scene at clearing when true "A mound of turf as big as a cottage smokes quietly on the ridge. It is a clamp: charcoal, under turf, burning without flame, and a man sits by it with a stool and a blanket.".
   Observe gate_scene at gate_foot when true "The Water-Wardens' sea-gate stands in the bank, two great leaves of black oak that have not met in forty years, with the tide-line green up the posts. A squat tower rises beside it, and a lean-to at its foot with a stove.".
-  Observe loft_scene at loft when true "A timber frame as wide as a barn door, with nothing hanging in it. Under the louvres a wide, flat shelf of sacking holds the shapes of a bell, in pieces, laid out in order.".
+  Observe loft_scene at loft when state(grandam, pieces) "A timber frame as wide as a barn door, with nothing hanging in it. Under the louvres a wide, flat shelf of sacking holds the shapes of a bell, in pieces, laid out in order.".
 
   Thing frame "the empty bell-frame" at loft {
     State empty "Two oak cheeks and a headstock worn with ropes. The frame is empty.".
     State hung "The new bell hangs in the frame, its rope coiled on the floor below.".
+  }
+  Thing grandam "the Grandam in pieces" at loft {
+    State pieces "The cracked bell lies on sacking in sections, their neighbours chalked against each one so the pieces cannot tell a different story. Gaps in the chalk show what Dyce has already given for the new casting.".
+    State cradled "The Grandam's surviving lip has been lashed into an old test cradle of oak and rope. It is an instrument no longer, and not quite scrap.".
+    State sold "Eve Rasp's padded crate waits on the staithe. Chalk marks on its boards record the pieces Dyce kept from the casting pot, and the shape between them says which story was bought.".
   }
 }
