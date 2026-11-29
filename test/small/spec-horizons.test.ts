@@ -33,7 +33,7 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 204 → 208: the core's four callings' first hours, each on its horizon (the thief's, the monk's and the warrior's on
 // probing, the mage's on care and the canon).
 // 236 → 237: a portrait of one's own people (portraits-1129), a tiny world on its horizon.
-const kept = { horizon: 237, rules: 89 };
+const kept = { horizon: , rules:  };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

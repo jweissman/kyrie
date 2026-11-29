@@ -100,6 +100,11 @@ Feature: Fights that cost
     In: Conflict › Going in unseen
     Test: seen, is in the forecourt, and the dead fall on it
 
+  Scenario: lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
+    Spec: test/features/conflict/bare-hands.pin.test.ts
+    In: Conflict › A bare hand's blow
+    Test: lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
+
   @CP-19 @P1 @requirement
   Scenario: Split from CP-18
     Wanted: Split from CP-18: the first hour's fights on the representative route (the content thread's 3x to 10x,

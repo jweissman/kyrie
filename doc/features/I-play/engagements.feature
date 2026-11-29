@@ -43,6 +43,11 @@ Feature: Engagements and warnings
     In: Conflict › A band answered more ways than one
     Test: warned off (seed p4), quits the den once the company has gone, and the den is found empty
 
+  Scenario: reckons the fight on the way down to it, says it is met going in, and does not lead it
+    Spec: test/features/conflict/heard-below.pin.test.ts
+    In: Conflict › A band heard below, reckoned on the way down
+    Test: reckons the fight on the way down to it, says it is met going in, and does not lead it
+
   @CB-28 @P2 @requirement
   Scenario: Two forecast cases unmeasured
     Wanted: Two forecast cases unmeasured: hobs reckoned "hard" that never hit want a placed-band measurement (hobs

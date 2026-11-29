@@ -93,3 +93,13 @@ Feature: Each calling with something of its own
     Spec: test/features/character/the-mystic-first-hour.pin.test.ts
     In: Character › The mystic's first hour
     Test: offers a warrior at the same table no reading and no ring
+
+  Scenario: leads a seer's ward before the way down into a level not seen, and the way once it is raised
+    Spec: test/features/character/ward-before.pin.test.ts
+    In: Character › A ward raised before going on
+    Test: leads a seer's ward before the way down into a level not seen, and the way once it is raised
+
+  Scenario: leads no ward where nothing new lies on the way, nor for a calling without one
+    Spec: test/features/character/ward-before.pin.test.ts
+    In: Character › A ward raised before going on
+    Test: leads no ward where nothing new lies on the way, nor for a calling without one

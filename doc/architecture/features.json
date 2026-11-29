@@ -10,6 +10,9 @@
    "conflict/words-before-blows": "fight",
    "conflict/words-at-a-cost": "fight",
    "conflict/going-in-unseen": "fight",
+   "conflict/heard-below": "fight",
+   "conflict/bare-hands": "fight",
+   "character/ward-before": "creation",
    "conflict/parley": "fight",
    "world/kings-door": "discovery",
    "world/known-way": "discovery",
@@ -779,6 +782,8 @@
   ]
  ],
  "rows": {
+  "OR-2760": "discovery",
+  "OR-2761": "fight",
   "OR-1500": "adventures",
   "OR-1501": "adventures",
   "OR-1504": "undertakings",

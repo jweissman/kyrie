@@ -191,7 +191,8 @@
        "pins": [
         "Conflict › An engagement answered",
         "Conflict › Transparent stakes",
-        "Conflict › A band answered more ways than one"
+        "Conflict › A band answered more ways than one",
+        "Conflict › A band heard below, reckoned on the way down"
        ],
        "words": [
         "warn",
@@ -219,7 +220,8 @@
         "Conflict › The banshees' fight turns",
         "Conflict › Words before blows",
         "Conflict › Words that could cost a life",
-        "Conflict › Going in unseen"
+        "Conflict › Going in unseen",
+        "Conflict › A bare hand's blow"
        ],
        "default": true
       },
@@ -399,6 +401,7 @@
        "feature": "creation",
        "pins": [
         "Character › Each calling's first hour",
+        "Character › A ward raised before going on",
         "Character › The thief's first hour",
         "Character › The monk's first hour",
         "Character › The mage's first hour",
