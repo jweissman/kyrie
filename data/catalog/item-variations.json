@@ -1,0 +1,58 @@
+{
+  "about": "What makes one thing other than the rest of its kind, along one axis each, as variations.json does for creatures (the owner, 29 November, night: \"we shouldn't have 'dagger' and 'fine dagger' or '+1 great dagger' defined differently, they're all just 'dagger' with different effects\"). A thing is its base kind with any of these laid over it, one at most of each axis, named by its path as a creature is (dagger/great/ironglass), and called by their words before its own in the order of the axes (a +1 fine great jeweled ironglass dagger). kinds: what it can be laid on (weapon, armor). What each does: steps, the size steps its blows take up the SRD's table for a weapon's damage by size (Medium to Large is one; srd35-westernesse-v1, the same as the attributes'), its mass and price doubled for each; toHit, what it adds to every blow struck with it; plus, what it adds to every blow's damage and to an armour's protection; material, what it is made of (data/catalog/materials.json), which passes what the material passes; modifiers, what its bearer has of it besides (a graft's, the arcana's: a charm's two); value, its price as the base's times so much and so much more; rare, a thing a dealer in rare things buys as a wonder; plates, its own painting for a base whose own would contradict it.",
+  "axes": ["enchantment", "make", "size", "adornment", "material", "graft"],
+  "variations": {
+    "great": {
+      "axis": "size", "word": "great", "kinds": ["weapon"], "steps": 1, "value": { "times": 2 },
+      "says": "made for a big hand, an ogre's, and heavy in anyone else's",
+      "source": { "kyr": true, "conversion": "srd35-westernesse-v1", "notes": "The SRD 3.5's Large weapon: its damage one step up the table of damage by size (1d4 to 1d6, 1d8 to 2d6), its weight and its cost doubled. A wielder fights with a weapon of their own size." }
+    },
+    "huge": {
+      "axis": "size", "word": "huge", "kinds": ["weapon"], "steps": 2, "value": { "times": 4 },
+      "says": "made for a giant's hand, too big for any other",
+      "source": { "kyr": true, "conversion": "srd35-westernesse-v1", "notes": "The SRD 3.5's Huge weapon: two steps up the table of damage by size (1d4 to 1d8, 1d8 to 3d6), its weight and its cost doubled twice." }
+    },
+    "fine": {
+      "axis": "make", "word": "fine", "kinds": ["weapon", "armor"], "toHit": 1, "armor": 1, "value": { "times": 4 },
+      "says": "a smith's best make of it, of better stuff and closer to the hand",
+      "source": { "kyr": true, "srd35": "equipment:masterwork", "conversion": "srd35-westernesse-v1", "notes": "The SRD 3.5's masterwork weapon, +1 to hit (kept at this scale: the SRD's +1 on a d20 is this game's +1). A fine coat keeps the point more of armour it had (OR-323), where the SRD's masterwork armour lessens its check penalty instead, which Kyr does not count. Four times the price, as the fine makes had been (REV-04), in place of the SRD's 300 gp more." }
+    },
+    "plus1": {
+      "axis": "enchantment", "word": "+1", "kinds": ["weapon", "armor"], "toHit": 1, "plus": 1, "magic": true, "rare": true, "value": { "plus": 200 },
+      "says": "worked with a charm that guides it",
+      "source": { "kyr": true, "srd35": "magic-item:+1", "conversion": "srd35-westernesse-v1", "notes": "The SRD 3.5's +1 enhancement: +1 to hit and to damage, or +1 to an armour's protection. Its price, the SRD's 2,000 gp, at the coin's scale (a coin for every ten)." }
+    },
+    "plus2": {
+      "axis": "enchantment", "word": "+2", "kinds": ["weapon", "armor"], "toHit": 2, "plus": 2, "magic": true, "rare": true, "value": { "plus": 800 },
+      "says": "worked with a strong charm that guides it",
+      "source": { "kyr": true, "srd35": "magic-item:+2", "conversion": "srd35-westernesse-v1", "notes": "The SRD 3.5's +2 enhancement (8,000 gp, at the coin's scale)." }
+    },
+    "plus3": {
+      "axis": "enchantment", "word": "+3", "kinds": ["weapon", "armor"], "toHit": 3, "plus": 3, "magic": true, "rare": true, "value": { "plus": 1800 },
+      "says": "worked with a great charm that guides it",
+      "source": { "kyr": true, "srd35": "magic-item:+3", "conversion": "srd35-westernesse-v1", "notes": "The SRD 3.5's +3 enhancement (18,000 gp, at the coin's scale)." }
+    },
+    "jeweled": {
+      "axis": "adornment", "word": "jeweled", "kinds": ["weapon"], "value": { "plus": 298 },
+      "says": "its hilt encrusted with precious gems",
+      "plates": { "dagger": "valuables/jeweled_dagger" },
+      "source": { "kyr": true, "orsino": "junk:jeweled_dagger", "fidelity": "adapted", "notes": "Orsino's jeweled dagger, a treasure of 300 gold, as the dagger it is with its gems: worth 298 more than the dagger's two, so that the jeweled dagger is worth what it was. It is a dagger and fights as one." }
+    },
+    "ironglass": {
+      "axis": "material", "word": "ironglass", "kinds": ["weapon"], "material": "ironglass", "rare": true,
+      "modifiers": { "bonusDamage": "1d2" }, "value": { "plus": 148 },
+      "says": "forged from rare ironglass, known for its sharpness and durability",
+      "source": { "kyr": true, "orsino": "equipment:ironglass_dagger", "fidelity": "adapted", "notes": "Orsino's ironglass dagger (150 gold, 1d2 more on every blow) as the dagger it is, of ironglass: the 1d2 is the material's, and worth 148 more than the dagger, so that the ironglass dagger is what it was." }
+    },
+    "cold_iron": {
+      "axis": "material", "word": "cold-iron", "kinds": ["weapon"], "material": "cold_iron", "value": { "times": 2 },
+      "says": "forged cold, of iron the fey cannot abide",
+      "source": { "kyr": true, "srd35": "special-material:cold-iron", "conversion": "srd35-westernesse-v1", "notes": "The SRD 3.5's cold iron: twice the price, and a blade of it passes a guard only cold iron passes (data/catalog/materials.json)." }
+    },
+    "silver": {
+      "axis": "material", "word": "silver", "kinds": ["weapon"], "material": "silver", "plus": -1, "value": { "plus": 2 },
+      "says": "its edge laid with alchemical silver",
+      "source": { "kyr": true, "srd35": "special-material:alchemical-silver", "conversion": "srd35-westernesse-v1", "notes": "The SRD 3.5's alchemical silver: a blade of it passes a guard only silver passes, and its blows take a point less (the SRD's −1 on damage, kept at this scale). Its price, the SRD's 20 gp more for a light weapon, at the coin's scale." }
+    }
+  }
+}

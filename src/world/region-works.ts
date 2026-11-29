@@ -137,10 +137,10 @@ export class RegionWorks {
       greatname: this.called(great),
       premium: String(2 * this.worth(common)), richpremium: String(Math.round(1.5 * this.worth(rich))) };
   }
-  private static worth(id: string): number { return Canon.items[id]?.value ?? 10;
+  private static worth(id: string): number { return Canon.item(id)?.value ?? 10;
   }
   private static called(id: string): string {
-    return ItemNames.called(Canon.items[id]?.name ?? id.replace(/_/g, ' '));
+    return ItemNames.called(Canon.item(id)?.name ?? id.replace(/_/g, ' '));
   }
   // Which way the old bound runs past a work near the region's edge: along that edge.
   private static bound(region: Region, site: Site): string {

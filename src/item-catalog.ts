@@ -116,7 +116,16 @@ export class CatalogContext {
   // A kind by its id, if it is one.
   find(id: string): ItemDefinition | undefined {
     return Object.hasOwn(this.own, id) ? this.own[id] : Object.hasOwn(CatalogContext.base,
-      id) ? CatalogContext.base[id] : undefined;
+      id) ? CatalogContext.base[id] : id.includes('/') ? CatalogContext.composed(id) : undefined;
+  }
+  // A base and what varies it (dagger/great/ironglass: see ItemOverlays), lowered once.
+  private static readonly composedItems = new Map<string, ItemDefinition | undefined>();
+  private static composed(id: string): ItemDefinition | undefined {
+    if (!this.composedItems.has(id)) {
+      const made = CanonRuntime.item(id);
+      this.composedItems.set(id, made ? this.frozen(CanonRuntime.lowered(made)) : undefined);
+    }
+    return this.composedItems.get(id);
   }
   definition(id: string): ItemKind | undefined {
     return this.itemKinds[id] ?? CanonRuntime.item(id);
@@ -239,6 +248,8 @@ export class CatalogContext {
     return stock;
   }
   // How many things a slot holds at once: a ring to each hand, one of anything else (the item audit's G10).
+  // What a dealer in rare things buys: a wonder, or a thing of a rare make (dagger/ironglass).
+  static wonder(id: string): boolean { return CanonRuntime.isWonder(id); }
   static holds(slot: string): number { return slot === 'ring' ? 2 : 1; }
   // A quality as its bearer has it with what they wear (a belt of giant strength's six), out of a fight as in one (the
   // item audit's G9: a field check and what one can carry had read the bare quality).
@@ -255,14 +266,14 @@ export class CatalogContext {
       return i.equipped ? [d.modifiers ?? {}] : d.charm ? [d.charm.carried] : [];
     });
   }
-  weapon(id: string, name?: string, material?: string): WeaponProfile {
-    const w = this.get(id).weapon;
+  weapon(id: string, name?: string, worked?: string): WeaponProfile {
+    const w = this.get(id).weapon, material = worked ?? this.get(id).material;
     if (!w) { throw new Error(`${id} is not a weapon`); }
     // Made of a material that passes a guard (a longsword of silver), it carries what the material passes.
     const passes = material ? Canon.materials[material]?.passes : undefined;
     // A wonder's blade is magic (what the wonders' file holds: a bolt-blade, the sword of ages), and passes a guard
     // that only magic passes (the unicorn's 10/magic: the SRD adaptation briefing, §3); its own tags beside.
-    const tags = [...w.tags ?? [], ...Canon.wonders.has(id) && !w.tags?.includes('magic') ? ['magic'] : [],
+    const tags = [...w.tags ?? [], ...CatalogContext.wonder(id) && !w.tags?.includes('magic') ? ['magic'] : [],
       ...passes && !w.tags?.includes(passes) ? [passes] : []];
     return { id, name: name ?? this.get(id).name, damage: w.damage, type: w.type,
       ...w.weight ? { weight: w.weight } : {},

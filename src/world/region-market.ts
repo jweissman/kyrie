@@ -68,8 +68,8 @@ export class RegionMarket {
     const blades = t.draw.shuffle(this.blades).slice(0, 3);
     // And one coat of the smith's best, drawn after the rest, so that nothing drawn before it moves (OR-323).
     const coat = t.draw.pick(this.coats), wares = [...blades, coat];
-    const sells = wares.map(b => ` Sells ${b} for ${Canon.items[b]?.value ?? 40} coin from 1.`).join('');
-    const rack = [...blades.map(b => `a ${Canon.items[b]?.name ?? b}`), `a coat of ${Canon.items[coat]?.name ?? coat}`];
+    const sells = wares.map(b => ` Sells ${b} for ${Canon.item(b)?.value ?? 40} coin from 1.`).join('');
+    const rack = [...blades.map(b => `a ${Canon.item(b)?.name ?? b}`), `a coat of ${Canon.item(coat)?.name ?? coat}`];
     const at = { s: s.id, inn: s.inn, folk: s.folk ?? region.ancestry, name: t.name, pronoun: t.pronoun,
       fee: String(fee), likeness, sells, sold: this.listed(rack), lessons: this.lessons(taught) };
     return [...this.section('yard', at), ...taught.map(a => `  Initially Assert teaches(${who}, ${a}).`),

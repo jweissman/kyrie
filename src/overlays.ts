@@ -148,7 +148,7 @@ export class Overlays {
   static trades(id: string, item?: ItemDefinition): string[] {
     if (!item || item.weapon?.natural) { return []; }
     const by: Record<string, string> = { weapon: 'trade_arms', armor: 'trade_arms', gear: 'trade_gear',
-      tool: 'trade_gear', equipment: 'trade_gear', consumable: 'trade_remedies' }, wonder = Canon.wonders.has(id),
+      tool: 'trade_gear', equipment: 'trade_gear', consumable: 'trade_remedies' }, wonder = ItemCatalog.wonder(id),
       category = item.category ?? '';
     // A magic sword is a smith's to buy as well; a ring or a wand only the rare dealer's.
     const own = wonder && ['equipment', 'consumable'].includes(category) ? undefined : by[category];

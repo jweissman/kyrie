@@ -74,7 +74,7 @@ export class GeneralStores {
     const worth = Herbals.fee(kind, this.worth(kind)), fee = local ? Math.max(1, Math.floor(worth * 3 / 4)) : worth;
     return [kind, fee, worth > 8 ? 1 : local ? plenty + 1 : plenty];
   }
-  private static worth(kind: string): number { return Canon.items[kind]?.value ?? 1; }
+  private static worth(kind: string): number { return Canon.item(kind)?.value ?? 1; }
   // Every store of the country, with its keeper: a name no one else has (taken: every name the country's people
   // already have), given and family both, so that no one drawn after them can be taken for them.
   static keepers(region: Region, taken: Set<string>): { s: Settlement; i: number; kind: string; name: string;

@@ -4289,7 +4289,7 @@ Orsino's planes, traps, wonders, treasure and magic items, with how much of each
 | Gloves of Dexterity | gloves | uncommon | dex 1 | faithful |
 | Helm of Intellect | helm | uncommon | int 2 | faithful |
 | Helm of the Stars | helm | rare | str 1 dex 1 con 1 int 1 wis 1 cha 1 | faithful |
-| Ironglass Dagger | dagger | common | bonusDamage 1d2 | faithful |
+| Ironglass Dagger | dagger | common | bonusDamage 1d2 | adapted |
 | Longsword of Flames | weapon | rare | onAttackHit [{"type":"damage","amount":"1d6","kind":"fire","target":"target"}] | faithful |
 | Mantle of Charisma | cloak | uncommon | cha 4 | faithful |
 | Phoenix Talon | weapon | legendary | onAttackHit [{"type":"damage","amount":"=3d6","kind":"fire","target":"target"},{"type":"heal","amount":"=1d8","target":"self"}] | faithful |

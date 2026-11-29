@@ -7,7 +7,9 @@
   "traits": {},
   "items": {
     "healingdraught": "minor_healing_potion",
-    "fire_flask": "oil_firebomb"
+    "fire_flask": "oil_firebomb",
+    "ironglass_dagger": "dagger/ironglass",
+    "jeweled_dagger": "dagger/jeweled"
   },
   "classes": {
     "fighter": "warrior",

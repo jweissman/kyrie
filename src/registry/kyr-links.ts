@@ -1,4 +1,5 @@
 import { Canon } from '../canon/canon';
+import { CanonRuntime } from '../canon/canon-runtime';
 import { Content } from '../content';
 import { ItemCatalog } from '../item-catalog';
 import { Overlays } from '../overlays';
@@ -12,7 +13,7 @@ export class KyrLinks {
     const [family, id = ''] = link.split(/:(.*)/s);
     switch (family) {
       case 'background': return Object.hasOwn(Canon.backgrounds, id);
-      case 'item': return Object.hasOwn(Canon.items, id);
+      case 'item': return !!CanonRuntime.item(id);
       case 'ability': return Object.hasOwn(Canon.abilities, id);
       case 'condition': return Object.hasOwn(Canon.conditions, id);
       case 'trait': return Object.hasOwn(Canon.traits, id);

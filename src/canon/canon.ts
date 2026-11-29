@@ -37,6 +37,7 @@ import orsinoBackgrounds from '../../data/catalog/orsino/backgrounds.json';
 import professions from '../../data/catalog/professions.json';
 import forms from '../../data/catalog/forms.json';
 import { Defenses } from '../rules/defenses';
+import { ItemOverlays } from './item-overlays';
 import { BackgroundCatalog, type BackgroundTables, type CompiledBackground, type Forms, type KyrProfession } from '../rules/background-catalog';
 import type {
   Ability, Ancestry, CharacterClass, Condition, Deity, Domain, Habitat, ItemKind, Plant, Procedure, Skill,
@@ -72,25 +73,16 @@ export class Canon {
   }
   // The item a plant yields by its own name is its gathered thing (an item and a plant are never one id).
   private static yielded(plant: string, yields: string): string { return yields === plant ? `${plant}_gathered` : yields; }
+  // A fine make of each ordinary weapon and of each worn coat of metal or leather, a smith's best work (REV-04, the
+  // owner's note of 31 October: "no real way to improve weapons"; OR-323), named fine_<kind> as the masters sell them:
+  // each the kind with the fine make laid over it (item-variations.json), never a kind of its own (see ItemOverlays).
   private static fine(items: Record<string, ItemKind>): Record<string, ItemKind> {
-    const made = Object.entries(items).filter(([id, i]) => i.category === 'weapon' && i.weapon && !id.startsWith('fine_')
-      && /^\d+d\d+$/.test(i.weapon.damage.replace(/\s/g, '')) && (i.value ?? 0) > 0 && (i.value ?? 0) <= 50)
-      .map(([id, i]): [string, ItemKind] => [`fine_${id}`, { ...i, name: `fine ${i.name}`, value: (i.value ?? 1) * 4,
-        description: `${i.description} A smith's best make of it, of better steel and balanced to the hand: it bites `
-          + 'a little deeper.', weapon: { ...i.weapon!, damage: `${i.weapon!.damage.replace(/\s/g, '')}+1` },
-        source: { kyr: true, notes: `A fine make of ${id}, for the capability market's masters to sell (REV-04).` } }]);
-    return { ...items, ...Object.fromEntries(made), ...Canon.fineArmour(items) };
-  }
-  // And of each worn coat of metal or leather: a point more of armour, four times the price, the dear thing a first
-  // town's master-at-arms has to sell (OR-323: a ware worth saving a few outings' coin for).
-  private static fineArmour(items: Record<string, ItemKind>): Record<string, ItemKind> {
-    return Object.fromEntries(Object.entries(items).filter(([id, i]) => i.category === 'armor' && i.slot === 'body'
-      && !!i.armor && ['metal', 'leather'].includes(i.armor.type) && !id.startsWith('fine_')
-      && (i.value ?? 0) > 0 && (i.value ?? 0) <= 100)
-      .map(([id, i]): [string, ItemKind] => [`fine_${id}`, { ...i, name: `fine ${i.name.toLowerCase()}`,
-        value: (i.value ?? 1) * 4, description: `${i.description} A smith's best make of it, closer-fitted and of `
-          + 'better stuff: it turns a blow a little more often.', armor: { ...i.armor!, ac: i.armor!.ac + 1 },
-        source: { kyr: true, notes: `A fine make of ${id}, for the capability market's masters to sell (OR-323).` } }]));
+    return { ...items, ...Object.fromEntries(Object.entries(items).filter(([id, i]) => !id.startsWith('fine_')
+      && (i.category === 'weapon' && !!i.weapon && /^\d+d\d+$/.test(i.weapon.damage.replace(/\s/g, ''))
+        && (i.value ?? 0) > 0 && (i.value ?? 0) <= 50
+        || i.category === 'armor' && i.slot === 'body' && !!i.armor && ['metal', 'leather'].includes(i.armor.type)
+        && (i.value ?? 0) > 0 && (i.value ?? 0) <= 100))
+      .map(([id]) => [`fine_${id}`, ItemOverlays.compose(`${id}/fine`, b => items[b])!])) };
   }
   private static merge<T extends { source?: Source }>(family: string, generated: Record<string, unknown>,
     own: Record<string, unknown>): Record<string, T> {
@@ -195,10 +187,27 @@ export class Canon {
   }
   static readonly aliases = aliases as unknown as Record<Family, Record<string, string>>;
   static resolve(family: Family, id: string): string { return this.aliases[family]?.[id] ?? id; }
+  // A kind of thing by its id or an old name for it (aliases.json: jeweled_dagger is dagger/jeweled), or a base and
+  // what varies it (dagger/great/ironglass: see ItemOverlays), composed once.
+  static item(id: string): ItemKind | undefined {
+    const named = this.resolve('items', id);
+    if (Object.hasOwn(this.items, named)) { return this.items[named]; }
+    if (!ItemOverlays.composed(named)) { return undefined; }
+    if (!this.composedItems.has(named)) {
+      this.composedItems.set(named, ItemOverlays.compose(named, b => Object.hasOwn(this.items, b)
+        ? this.items[b] : undefined));
+    }
+    return this.composedItems.get(named);
+  }
+  private static readonly composedItems = new Map<string, ItemKind | undefined>();
+  // What a dealer in rare things buys: a wonder (data/catalog/items/wonders.json), or a thing of a rare make.
+  static isWonder(id: string): boolean {
+    return this.wonders.has(id) || ItemOverlays.rare(this.resolve('items', id));
+  }
   // Orsino's background rows composed with Kyr's background kinds (see BackgroundCatalog).
   static readonly backgrounds: Record<string, CompiledBackground> = BackgroundCatalog.compile(
     orsinoBackgrounds.backgrounds,
-    backgrounds as unknown as BackgroundTables, id => Object.hasOwn(Canon.items, Canon.resolve('items', id)),
+    backgrounds as unknown as BackgroundTables, id => !!Canon.item(id),
     { kyr: professions.professions as unknown as Record<string, KyrProfession>,
       forms: forms.forms as Record<string, Forms> });
   static readonly backgroundKinds = (backgrounds as unknown as BackgroundTables).backgroundKindMeaning.groups;

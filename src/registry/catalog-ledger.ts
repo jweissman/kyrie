@@ -10,6 +10,8 @@ import variants from '../../data/catalog/orsino/variants.json';
 import { CreatureVariants } from '../creature-variants';
 import type { AdaptationRecord, Ledger } from './orsino-registry';
 import { Canon } from '../canon/canon';
+import { ItemOverlays } from '../canon/item-overlays';
+import { CanonRuntime } from '../canon/canon-runtime';
 
 interface Generated {
   source?: { orsino?: string; fidelity?: 'faithful' | 'adapted' }; unsupported?: object; omits?: Record<string, string>;
@@ -23,7 +25,8 @@ export class CatalogLedger {
     ['ability', abilities.abilities as Record<string, Generated>],
     ['condition', conditions.conditions as Record<string, Generated>],
     // Orsino's items are authored records now (data/catalog/items/), by their provenance.
-    ['item', Object.fromEntries(Object.entries(Canon.items).filter(([, i]) => i.source?.orsino)) as Record<string, Generated>],
+    ['item', { ...Object.fromEntries(Object.entries(Canon.items).filter(([, i]) => i.source?.orsino)),
+      ...CatalogLedger.overlaid() } as Record<string, Generated>],
     ['trait', traits.traits as Record<string, Generated>],
     ['domain', blessings.blessings as Record<string, Generated>],
     // Orsino's kinds are authored records now (animals.json, monsters.json), and its overlays variations.
@@ -31,6 +34,14 @@ export class CatalogLedger {
     ['variation', variations.variations as unknown as Record<string, Generated>],
     ['device', devices.devices as unknown as Record<string, Generated>],
   ];
+  // A thing an old name names as its base and what varies it (jeweled_dagger: dagger/jeweled), by the provenance of
+  // the overlay that came from Orsino.
+  private static overlaid(): Record<string, Generated> {
+    return Object.fromEntries(Object.entries(CanonRuntime.itemAliases()).flatMap(([alias, to]) => {
+      const source = to.split('/').slice(1).map(v => ItemOverlays.overlays[v]?.source).find(s => s?.orsino);
+      return source ? [[alias, { source }]] : [];
+    }));
+  }
   static records(): AdaptationRecord[] {
     // Backgrounds are compiled from Orsino's rows and Kyr's kind tables at load; the compiled catalog is the record.
     const families = [...this.families, ['background', Canon.backgrounds as Record<string, Generated>] as const];

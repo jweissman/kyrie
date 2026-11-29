@@ -74,9 +74,10 @@ export class CanonValidation {
     for (const [family, entries] of Object.entries(families)) {
       for (const [alias, target] of Object.entries(Canon.aliases[family as keyof typeof families] ?? {})) {
         if (Object.hasOwn(entries, alias)) { this.fail(`alias ${alias}`, `shadows a canonical ${family} identifier`); }
-        // A species' alias may name a kind composed of a base and its variations (fire_elemental is
-        // elemental/fire_element).
-        const known = family === 'species' ? Canon.isSpecies(target) : Object.hasOwn(entries, target);
+        // A species' alias or an item's may name a kind composed of a base and its variations (fire_elemental is
+        // elemental/fire_element, jeweled_dagger dagger/jeweled).
+        const known = family === 'species' ? Canon.isSpecies(target)
+          : family === 'items' ? !!Canon.item(target) : Object.hasOwn(entries, target);
         if (!known) { this.fail(`alias ${alias}`, `names unknown ${family} ${target}`); }
       }
     }
@@ -127,8 +128,7 @@ export class CanonValidation {
       if (!s.type || !types.includes(s.type)) { this.fail(where, `has unknown type ${s.type}`); }
       if (!Canon.items[s.statistics.weapon]?.weapon) { this.fail(where, `natural weapon ${s.statistics.weapon} is not a weapon`); }
       if (s.statistics.armor && !Canon.items[s.statistics.armor]?.armor) { this.fail(where, `natural armour ${s.statistics.armor} is not armour`); }
-      this.hitDice(where, s.statistics);
-      this.expressions(where, s.statistics);
+      this.hitDice(where, s.statistics); this.expressions(where, s.statistics);
       this.riders(where, s.statistics.riders);
       (s.abilities ?? []).forEach(a => this.ability(where, a, ['natural', 'technique', 'spell']));
       for (const t of s.traits ?? []) {

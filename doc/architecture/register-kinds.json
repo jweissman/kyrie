@@ -4878,6 +4878,12 @@
    "was": "defect",
    "pri": "P3",
    "why": "OR-158's remainder: overlays by season and by the deep's haunt, a generation direction, no contract broken"
+  },
+  "OR-2621": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "OR-2620's remainder: overlays drawn by generation and the two named wonders, wanted surface, no contract broken"
   }
  },
  "blockedBy": {

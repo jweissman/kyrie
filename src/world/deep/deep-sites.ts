@@ -328,5 +328,5 @@ export class DeepSites {
     return fragment ? { fragment } : {};
   }
   // A catalog item by its own name: "a lantern".
-  static called(id: string): string { return ItemNames.called(Canon.items[id]?.name ?? id.replace(/_/g, ' ')); }
+  static called(id: string): string { return ItemNames.called(Canon.item(id)?.name ?? id.replace(/_/g, ' ')); }
 }

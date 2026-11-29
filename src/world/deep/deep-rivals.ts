@@ -129,6 +129,6 @@ export class DeepRivals {
   private static round(n: number): number { return Math.round(n / 10) * 10; }
   private static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
   private static called(id: string): string {
-    return ItemNames.called(Canon.items[id]?.name ?? id.replace(/_/g, ' '));
+    return ItemNames.called(Canon.item(id)?.name ?? id.replace(/_/g, ' '));
   }
 }

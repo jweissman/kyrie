@@ -24,7 +24,7 @@ export class LocalKinds {
   fork(): LocalKinds { return new LocalKinds(this.items, this.species); }
   kind(id: string): ItemKind | undefined {
     const name = Canon.resolve('items', id);
-    return this.items[name] ?? Canon.items[name];
+    return this.items[name] ?? Canon.item(name);
   }
   item(module: string, spec: LocalKindSpec, capabilities: ReadonlySet<string> = new Set()):
     ItemKind & { mass?: number } {
@@ -90,7 +90,7 @@ export class LocalKinds {
   }
   signature(name: string): string | undefined {
     const item = this.items[name], species = this.species[name];
-    if (!item && !species) { return Canon.items[name] || Canon.species[name] || Canon.isBody(name) ? undefined : ''; }
+    if (!item && !species) { return Canon.item(name) || Canon.species[name] || Canon.isBody(name) ? undefined : ''; }
     return `${item ? JSON.stringify(item, (_key, value) => _key === 'source' ? undefined : value) : ''}\u0000`
       + `${species ? JSON.stringify(species, (_key, value) => _key === 'source' ? undefined : value) : ''}`;
   }

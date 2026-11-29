@@ -12,14 +12,20 @@ export interface RuntimeItem {
   capability?: string; ability?: string; use?: string; casterLevel?: number;
   modifiers?: Modifiers; hooks?: Hooks; weapon?: WeaponStats; armorAc?: number; armor?: ItemKind['armor']; fuel?: string;
   charges?: number; tool?: string[]; aids?: string[]; charm?: ItemKind['charm'];
+  // What it is made of (a dagger of ironglass), where its kind says (see ItemOverlays).
+  material?: string;
 }
 
 // Lowers the canonical catalogs into the shapes the executor reads: the ability list for AbilityUse, condition
 // definitions for Effects, item definitions for ItemCatalog, and the passive modifiers of traits.
 export class CanonRuntime {
   static resolve(family: Family, id: string): string { return Canon.resolve(family, id); }
-  static item(id: string): ItemKind | undefined { return Canon.items[this.resolve('items', id)]; }
+  static item(id: string): ItemKind | undefined { return Canon.item(id); }
   static itemIds(): string[] { return Object.keys(Canon.items); }
+  // The old names of things, each with what it names now (jeweled_dagger: dagger/jeweled).
+  static itemAliases(): Readonly<Record<string, string>> { return Canon.aliases.items ?? {}; }
+  // What a dealer in rare things buys (see Canon.isWonder).
+  static isWonder(id: string): boolean { return Canon.isWonder(id); }
   static isBody(id: string): boolean { return Canon.isBody(id); }
   static isVariation(id: string): boolean { return Object.hasOwn(Canon.variations, id); }
   static vary(id: string, species: Species, variations: string[]): Species {
@@ -99,8 +105,15 @@ export class CanonRuntime {
       .filter(([, c]) => !c.unsupported)));
   }
   static items(): Record<string, RuntimeItem> {
-    const own = Object.fromEntries(Object.entries(Canon.items).map(([id, i]) => [id, {
-      name: i.name, description: i.description, ...i.value !== undefined ? { value: i.value } : {},
+    const own = Object.fromEntries(Object.entries(Canon.items).map(([id, i]) => [id, this.lowered(i)]));
+    // An old name for a thing composed of a base and what varies it (jeweled_dagger: dagger/jeweled) is that thing.
+    const composed = Object.entries(Canon.aliases.items ?? {}).filter(([, to]) => !own[to] && Canon.item(to))
+      .map(([alias, to]) => [alias, this.lowered(Canon.item(to)!)]);
+    return { ...this.withAliases('items', own), ...Object.fromEntries(composed) };
+  }
+  // What the executor reads of a kind of thing.
+  static lowered(i: ItemKind): RuntimeItem {
+    return { name: i.name, description: i.description, ...i.value !== undefined ? { value: i.value } : {},
       ...i.mass !== undefined ? { mass: i.mass } : {}, ...i.carries !== undefined ? { carries: i.carries } : {},
       ...i.category ? { category: i.category } : {}, ...i.slot ? { slot: i.slot } : {},
       ...i.grants?.skill ? { capability: i.grants.skill } : {},
@@ -110,8 +123,8 @@ export class CanonRuntime {
       ...i.use ? { use: i.use } : {}, ...i.casterLevel !== undefined ? { casterLevel: i.casterLevel } : {},
       ...i.fuel ? { fuel: i.fuel } : {},
       ...i.charges ? { charges: i.charges } : {}, ...i.tool ? { tool: i.tool } : {},
-      ...i.aids ? { aids: i.aids } : {}, ...i.charm ? { charm: i.charm } : {} } as RuntimeItem]));
-    return this.withAliases('items', own);
+      ...i.aids ? { aids: i.aids } : {}, ...i.charm ? { charm: i.charm } : {},
+      ...i.material ? { material: i.material } : {} } as RuntimeItem;
   }
   // The permanent modifiers and hooks of the traits a creature holds, with the perks that hold only somewhere (in a
   // forest) or with something (a heavy weapon) when they do.

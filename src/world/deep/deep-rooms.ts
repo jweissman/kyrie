@@ -51,7 +51,7 @@ export class DeepRooms {
   // A thing by its own name: the makers' own by the name the site gives it, a catalog item by the catalog's.
   static called(id: string, purpose?: DeepPurpose): string {
     const own = Object.values(purpose?.valuables ?? {}).flat().find(v => v.id === id);
-    return own ? own.name : ItemNames.called(Canon.items[id]?.name ?? id.replace(/_/g, ' '));
+    return own ? own.name : ItemNames.called(Canon.item(id)?.name ?? id.replace(/_/g, ' '));
   }
   private static dwellers(d: DeepDwellers, room: string): string[] {
     const q = this.q, g = d.group, label = d.aspect ? g.label.replace(/^the /, `the ${d.aspect} `) : g.label;

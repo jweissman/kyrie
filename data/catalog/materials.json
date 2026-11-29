@@ -81,6 +81,17 @@
       },
       "passes": "silver"
     },
+    "ironglass": {
+      "name": "Ironglass",
+      "kind": "metal",
+      "hardness": 7,
+      "looks": "black and glassy, with a grey sheen along the edge",
+      "source": {
+        "orsino": "equipment:ironglass_dagger",
+        "fidelity": "adapted",
+        "notes": "Orsino's ironglass, rare and keen, which its dagger was forged from (data/catalog/item-variations.json: a blade of it takes 1d2 more on every blow)."
+      }
+    },
     "gold": {
       "name": "Gold",
       "kind": "metal",

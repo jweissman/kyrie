@@ -2831,27 +2831,27 @@ Each thing is carried by one companion. A weapon or armour works only for a call
 | Darkwood Staff | 1d6 | bludgeoning | staff | light |  | Faithful |
 | dart | 1d3 | piercing | dart | light | missile | Faithful |
 | falchion | 2d4 | slashing | blade | medium |  | Faithful |
-| fine battleaxe | 1d8+1 | slashing | axe | heavy |  | Kyr |
-| fine broadsword | 2d4+1 | slashing | blade | medium |  | Kyr |
-| fine claymore | 2d4+1 | slashing | blade | heavy |  | Kyr |
-| fine club | 1d4+1 | bludgeoning | club | light |  | Kyr |
-| fine cutlass | 1d6+1 | slashing | blade | light |  | Kyr |
-| fine dagger | 1d4+1 | piercing | blade | light |  | Kyr |
-| fine dart | 1d3+1 | piercing | dart | light | missile | Kyr |
-| fine falchion | 2d4+1 | slashing | blade | medium |  | Kyr |
-| fine greatsword | 1d10+1 | slashing | blade | heavy |  | Kyr |
-| fine halberd | 1d10+1 | slashing | polearm | heavy |  | Kyr |
-| fine handaxe | 1d6+1 | slashing | axe | light |  | Kyr |
-| fine javelin | 1d6+1 | piercing | polearm | light | sets against a charge | Kyr |
-| fine longbow | 1d6+1 | piercing | bow | medium | missile | Kyr |
-| fine longsword | 1d8+1 | slashing | blade | medium |  | Kyr |
-| fine morningstar | 2d4+1 | piercing | morningstar | medium |  | Kyr |
-| fine scimitar | 1d8+1 | slashing | blade | medium |  | Kyr |
-| fine shortbow | 1d4+1 | piercing | bow | light | missile | Kyr |
-| fine shortsword | 1d6+1 | slashing | blade | light |  | Kyr |
-| fine sling | 1d4+1 | bludgeoning | sling | light | missile | Kyr |
-| fine spear | 1d6+1 | piercing | spear | light | sets against a charge | Kyr |
-| fine staff | 1d6+1 | bludgeoning | staff | light |  | Kyr |
+| fine battleaxe | 1d8 | slashing | axe | heavy |  | Kyr |
+| fine broadsword | 2d4 | slashing | blade | medium |  | Kyr |
+| fine claymore | 2d4 | slashing | blade | heavy |  | Kyr |
+| fine club | 1d4 | bludgeoning | club | light |  | Kyr |
+| fine cutlass | 1d6 | slashing | blade | light |  | Kyr |
+| fine dagger | 1d4 | piercing | blade | light |  | Kyr |
+| fine dart | 1d3 | piercing | dart | light | missile | Kyr |
+| fine falchion | 2d4 | slashing | blade | medium |  | Kyr |
+| fine greatsword | 1d10 | slashing | blade | heavy |  | Kyr |
+| fine halberd | 1d10 | slashing | polearm | heavy |  | Kyr |
+| fine handaxe | 1d6 | slashing | axe | light |  | Kyr |
+| fine javelin | 1d6 | piercing | polearm | light | sets against a charge | Kyr |
+| fine longbow | 1d6 | piercing | bow | medium | missile | Kyr |
+| fine longsword | 1d8 | slashing | blade | medium |  | Kyr |
+| fine morningstar | 2d4 | piercing | morningstar | medium |  | Kyr |
+| fine scimitar | 1d8 | slashing | blade | medium |  | Kyr |
+| fine shortbow | 1d4 | piercing | bow | light | missile | Kyr |
+| fine shortsword | 1d6 | slashing | blade | light |  | Kyr |
+| fine sling | 1d4 | bludgeoning | sling | light | missile | Kyr |
+| fine spear | 1d6 | piercing | spear | light | sets against a charge | Kyr |
+| fine staff | 1d6 | bludgeoning | staff | light |  | Kyr |
 | glaive | 1d10+1 | slashing | polearm | heavy | sets against a charge | Faithful |
 | greatclub | 1d8+2 | bludgeoning | club | heavy |  | Faithful |
 | greatsword | 1d10 | slashing | blade | heavy |  | Faithful |
@@ -2863,8 +2863,9 @@ Each thing is carried by one companion. A weapon or armour works only for a call
 | heavy mace | 1d6+1 | bludgeoning | mace | heavy |  | Faithful |
 | heavy pick | 1d6+1 | piercing | pick | heavy |  | Faithful |
 | heavy warhammer | 1d6+1 | bludgeoning | warhammer | heavy |  | Faithful |
-| Ironglass Dagger | 1d4 | piercing | blade | light |  | Faithful |
+| ironglass dagger | 1d4 | piercing | blade | light |  | Kyr |
 | javelin | 1d6 | piercing | polearm | light | sets against a charge | Faithful |
+| jeweled dagger | 1d4 | piercing | blade | light |  | Kyr |
 | katana | 1d8+1 | slashing | blade | medium |  | Faithful |
 | kusarigama | 1d6+2 | slashing | polearm | medium |  | Faithful |
 | lance | 2d4+1 | piercing | polearm | heavy | sets against a charge | Faithful |
@@ -5244,16 +5245,6 @@ Used: Paralyzing Touch, at no cost.
 - Worth: 80
 
 > A small crown adorned with semi-precious stones.
-
-#### Jeweled dagger
-
-*Faithful · treasure* · `item:jeweled_dagger`
-
-<img src="../../web/reader/paintings/valuables/jeweled_dagger.webp" alt="" width="128">
-
-- Worth: 300
-
-> A dagger with a hilt encrusted with precious gems.
 
 #### Jeweled statue
 

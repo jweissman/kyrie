@@ -30,7 +30,7 @@ export class Seats {
   // Where a kind of thing points in this world, if it points anywhere: its identity, and the place and country the
   // world builds it in.
   static pointed(world: World, kind: string): Pointing | undefined {
-    const identity = Canon.items[Canon.resolve('items', kind)]?.points;
+    const identity = Canon.item(kind)?.points;
     if (!identity) { return undefined; }
     const byId = EntityIndex.of(world.module.entities).byId, place = this.place(world, identity);
     const cell = (place && this.cell(world, place)) ?? WorldShape.seat(identity);

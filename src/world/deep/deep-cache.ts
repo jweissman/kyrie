@@ -38,7 +38,7 @@ export class DeepCache {
       ...own.length ? [draw.pick(own)] : [], ...own.length > 1 && draw.chance(0.5) ? [draw.pick(own)] : []];
   }
   private static of(kinds: string[], categories: string[]): string[] {
-    return kinds.filter(k => categories.includes(Canon.items[k]?.category ?? ''));
+    return kinds.filter(k => categories.includes(Canon.item(k)?.category ?? ''));
   }
   // The chamber's cell: the nearest the room's own not taken by another room of its level.
   private static free(rooms: DeepRoom[], room: DeepRoom): [number, number] {
