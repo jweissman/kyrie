@@ -569,6 +569,9 @@
    figures, its plate first, scrolling within itself. */
 @media (orientation: portrait) and (min-width: 761px) {
   .composed .calling-spread { top: calc(max(96px, 11.5vh) + 130px); }
+  /* Its leaves narrow and tall: the plate across the left leaf, its six and its block under it. */
+  .calling-spread .leaf-body { flex-direction: column; }
+  .calling-spread .calling-plate { --plate: min(100cqw, 58cqh); }
 }
 @media (max-width: 760px) {
   .composed .calling-spread { position: relative; inset: auto; height: max(320px, calc(100dvh - 380px));
