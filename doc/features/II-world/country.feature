@@ -313,3 +313,23 @@ Feature: Countries and regions
       languages project's words for fells, carr, wold, reach and waste; the chain turned on for another tongue once
       the owner has heard Vyrmál's
     When: M23, world
+
+  Scenario: Regional character shaping what is normal: a country's climate sets what its gardens grow
+    Spec: test/small/gardens-by-climate.test.ts
+    In: gardens
+    Test: grow bamboo, cinnamon and amaranth in the warm, and never in a temperate or cold country
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Myth & World
+      Structure Colliding With Ground Truth: "Regional character shaping what is normal"
+    Note: crosses II settlement-matrix
+
+  @OR-3164 @P3 @direction
+  Scenario: Regional character in what people expect of a traveller
+    Wanted: Regional character shaping what is normal, in its people: a place's climate, terrain, scarcity or history
+      sets what people expect a traveller to carry, fear, trade or watch for
+    Status: open (29 Nov)
+    How: a region's baseline expectations as facts its people read (what a traveller should carry, the season's fear,
+      what is scarce), said in talk and priced in trade
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Myth & World
+      Structure Colliding With Ground Truth: "Regional character shaping what is normal"
+    Note: the climate's crops are met; the expectations are this row
+    When: M22-beta, feature map

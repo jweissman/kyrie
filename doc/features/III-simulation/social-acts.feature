@@ -3,3 +3,12 @@
 # scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Asking, telling, persuading, bargaining, deceiving, threatening, inspiring, apologising and promising
+
+  Scenario: Bargaining when both sides have something to lose: the manifest read against the tally out-bargains the Captain
+    Spec: test/quittance-barge.test.ts
+    In: The Scuttled Barge: lore and a deal with the Captain
+    Test: the manifest against the tally: four hundred jars entered, three hundred and eleven chalked; the tariff
+      board read as a clerk would; Dree out-bargained and the Margaret called as agreed
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Escalation, Leverage,
+      and Non-Binary Outcomes: "Bargaining when both sides have something to lose"
+    Note: crosses III contracts and price-knowledge

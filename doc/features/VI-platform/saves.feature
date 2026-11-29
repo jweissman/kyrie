@@ -27,3 +27,11 @@ Feature: Saving and loading
       command aliases and digests narrowed to what a step reads, without hiding meaningful changes
     Sources: R6, H §2.10, UNT-217
     When: M21, lead
+
+  Scenario: Resuming into a world that kept its history: the day goes on from what was told in a game kept and opened again
+    Spec: test/small/mornings-told.test.ts
+    In: the day's turn, told
+    Test: goes on from what was told in a game kept and opened again, as the same game does
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Saves, Start-Up, and
+      World Continuity: "Resuming into a world that kept moving or kept its history"
+    Note: crosses III world-goes-on

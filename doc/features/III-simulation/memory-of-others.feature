@@ -18,3 +18,11 @@ Feature: People who remember what was done to them and with them
     Spec: test/small/town-standing.test.ts
     In: the path to companionship with the first town
     Test: falls by two when the bell is sold instead of given back, and she says so
+
+  Scenario: Retaliation with a memory: a band lied to falls on the company a night later, when it comes back
+    Spec: test/features/conflict/parley.pin.test.ts
+    In: Conflict › A band answered more ways than one
+    Test: lied to (seed p3), lets the tunnel slip, and after a night falls on the company when it comes back
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Escalation, Leverage,
+      and Non-Binary Outcomes: "Retaliation with a memory"
+    Note: crosses III choices (delayed fallout)

@@ -38,3 +38,23 @@ Feature: Lodging and rest
       cities is generation breadth past the first hour. Was: Deferred, unverified since 8 Nov
     Sources: M19-207 (remainder), M19-210, capability-audit
     When: later
+
+  Scenario: Downtime that means something: a night at an inn costs coin, feeds the company and mends it
+    Spec: test/expedition.test.ts
+    In: food and rest
+    Test: an inn sells a night: coin goes to the innkeeper, the company eats, sleeps eight hours and recovers
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Quiet Ground vs.
+      Active Pressure: "Downtime that actually means something"
+    Note: crosses I routine
+
+  @OR-3167 @P3 @direction
+  Scenario: Downtime with small choices and risks of its own: gear tended, stock taken, weather waited out
+    Wanted: Downtime that actually means something: resting, tending gear, taking stock or waiting out bad weather as
+      a breath between pressures, with small choices and risks of its own
+    Status: open (29 Nov)
+    How: a rest offers what to do with it (mend, study, talk, keep watch) and what may come meanwhile, by the place
+      and the weather
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Quiet Ground vs.
+      Active Pressure: "Downtime that actually means something"
+    Note: the inn's night is met; downtime's choices are this row
+    When: M22-beta, feature map

@@ -16,3 +16,11 @@ Feature: Settlements by terrain and scale
     Status: deferred (24 Nov)
     How: M22-gamma (doc/architecture/mission-22-gamma/COMMISSION.md); beta prepares only its proving cases
     When: M22-gamma, World
+
+  Scenario: Local character: two towns of different trades stock and price differently
+    Spec: test/general-stores.test.ts
+    In: a country's general stores and clothiers
+    Test: stock by the trade of the place: two towns of different trades sell differently, each its own trade cheaper
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › World Scale, Sprawl,
+      and Unvisited Edges: "Crowding, sprawl, and local character"
+    Note: crosses II country
