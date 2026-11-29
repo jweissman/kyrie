@@ -4386,6 +4386,24 @@
    "was": "defect",
    "pri": "P3",
    "why": "28 Nov: an instrument wanted (what a long frame with no script in it is), measured while OR-2224's frames were timed; no target missed"
+  },
+  "OR-2502": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: an instrument the owner asked for (prose rules on dialogue as censuses and ratchets); no contract the game claimed was broken by its absence"
+  },
+  "OR-2504": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "OR-2502's remainder: the corpus's counts held so they only fall, a burn-down by editing, not a broken contract"
+  },
+  "OR-2505": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "OR-2500's remainder: a measurement owed to confirm a derived constant; the latch's contract holds by it"
   }
  },
  "blockedBy": {
