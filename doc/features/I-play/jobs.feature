@@ -87,6 +87,16 @@ Feature: Jobs, debts and payoffs
     In: World › The tally-board
     Test: gives a warrior three jobs in a row down in the deep, a place in the Company and a rank, and the deep below
 
+  Scenario: A lowly Company member hauls grain for wages and records a deed at the board
+    Spec: test/features/world/eastwater-tradecraft.pin.test.ts
+    In: World › Eastwater Tradecraft
+    Test: lets a lowly Company member haul one physical sack, earn wages, and record a deed at the board
+
+  Scenario: Eastwater work is handed on only to a Company member
+    Spec: test/features/world/eastwater-tradecraft.pin.test.ts
+    In: World › Eastwater Tradecraft
+    Test: asks a Company member, not a stranger, to take either route
+
   @OR-4041 @P2 @requirement
   Scenario: The tally-board's jobs varied by the town's cares
     Wanted: The tally-board's jobs drawn from more kinds than four (a rope fixed at a stair, a cache carried down for

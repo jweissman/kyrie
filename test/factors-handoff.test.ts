@@ -38,8 +38,13 @@ class World {
 
 describe('the factor who buys old bronze', () => {
   it('is placed once, by a herald that goes ahead of two countries, and bound to both', async () => {
-    const { s, frontier } = await World.start();
+    const { w, s, frontier } = await World.start();
     expect(s.campaign.module.entities.filter(e => e.id === 'factors__factor').length).toBe(1);
+    const placed = w.report.placements.find(p => p.scenario === 'factors')!;
+    expect(placed.bindings.town).not.toBe('s1');
+    expect(placed.modules).toContain('eastwater');
+    expect(s.campaign.module.entities.some(e => e.id === 'eastwater__floor')).toBe(true);
+    expect(s.campaign.module.entities.some(e => e.id === 'region__s1_co')).toBe(true);
     const carter = s.campaign.module.entities.find(e => e.id === 'factors__carter');
     expect(carter).toBeDefined();
     await GeneratedWorld.travel(s, 'gate_longman');

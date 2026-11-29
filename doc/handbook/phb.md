@@ -1603,6 +1603,7 @@ Brings persuasion, and knows someone who hears news at a market.
 | Drawing master | +3 dexterity, +1 intelligence | 2 | anyone | Persuasion | Kyr |
 | Embroiderer | +3 dexterity, +1 intelligence | 2 | anyone | Persuasion | Kyr |
 | Engraver | +3 dexterity, +1 intelligence | 2 | anyone | Persuasion | Kyr |
+| Factor | +3 dexterity, +1 intelligence | 2 | anyone | Persuasion | Kyr |
 | Factotum | +2 intelligence, +1 dexterity, +1 wisdom | 1 | anyone | Persuasion | Adapted |
 | Farmer | +2 constitution, +1 strength, +1 wisdom | 1 | anyone | Persuasion | Adapted |
 | Financier | +3 dexterity, +1 intelligence | 3 | anyone | Persuasion | Kyr |

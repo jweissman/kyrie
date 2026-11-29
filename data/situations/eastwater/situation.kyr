@@ -1,0 +1,85 @@
+Module eastwater "The grain before the bell" {
+  Description "A factor's measuring floor at a harbour: grain bought before the market bell, a Company contract, and two ways of carrying the work.".
+  Entity party: group "Your company".
+  Place taproom "the factor's taproom" is room.
+  Place green "the harbour green" is room.
+  Place board "the Company's board" is room.
+  Entity factor: group "the factor".
+  Entity keeper: group "the Company's keeper".
+  Entity company: institution "the Company".
+
+  Place floor "the Eastwater measuring floor" is room.
+  Passage floor_door "the measuring-floor door" is door between taproom and floor.
+  Person clerk "Mere, the tally-clerk" at floor {
+    Role "Aster's tally-clerk, who keeps the before-bell count". Profession factor. Peaceable. Pronouns she. Manner stoic.
+  }
+
+  Kind grain_sack_kind "a sack of Eastwater grain" is gear worth 0 weighing 3 described "A coarse sack of barley, tied with a blue cord and marked with the day's Eastwater tally.".
+  Kind grain_warrant "a warrant for Eastwater grain" is document described "A fair copy of the pre-bell sale, with the Company's name under Aster's seal: one sack, paid and to be delivered at the next cart.".
+  Entity grain_waiting: fact "One marked sack of Eastwater grain waits on the harbour green for the Company to haul.".
+  Item sack "a sack of Eastwater grain" is grain_sack_kind at green hidden until grain_waiting.
+
+  Entity grain_job: fact "The Company needs one lot of Eastwater grain entered before the market bell.".
+  Relation haul_taken(entity). Relation haul_done(entity). Relation haul_recorded(entity).
+  Relation office_taken(entity). Relation office_audited(entity). Relation grain_bought(entity). Relation office_recorded(entity).
+  Measure grainStock(entity). Measure grainPrice(entity).
+  Query beforeBell() means hour(clock) < 9.
+  Initially Set grainStock(factor) to 6. Initially Set grainStock(company) to 0. Initially Set grainPrice(factor) to 12.
+  Initially Set jobTier(grain_job) to 1.
+
+  Topic keeper_haul with keeper "Ask {keeper} for work the Company needs carried" when lowly(actor)
+      and rankIn(actor, company) >= jobTier(grain_job) and not haul_taken(grain_job) and not office_taken(grain_job) once {
+    Says "{keeper} rubs a mark off the board. 'Aster bought a sack before the bell. It is waiting on the harbour green. Bring it to the Eastwater clerk, and bring me the clerk's tally.'".
+    On discuss { Assert haul_taken(grain_job). Assert knows(actor, grain_job). Assert knows(actor, grain_waiting). }
+  }
+  Topic keeper_office with keeper "Ask {keeper} for the Company's office work" when genteel(actor)
+      and rankIn(actor, company) >= jobTier(grain_job) and not office_taken(grain_job) and not haul_taken(grain_job) once {
+    Says "{keeper} takes a clean chit from the board. 'Aster is buying grain before the bell. Audit the weight. If the lot is good, take it for the Company at Aster's counted price, and bring me the warrant.'".
+    On discuss { Assert office_taken(grain_job). Assert knows(actor, grain_job). }
+  }
+
+  Objective haul_sack when haul_taken(grain_job) and not haul_done(grain_job) toward sack by green
+    "Carry the marked sack from the harbour green to Mere at the Eastwater measuring floor.".
+  Objective record_haul when haul_done(grain_job) and not haul_recorded(grain_job) toward keeper
+    "Bring the Eastwater clerk's tally back to {keeper} and have it entered as a Company deed.".
+  Topic weigh_sack with clerk "Bring the Company's sack over the Eastwater scale" when lowly(actor)
+      and holding(actor, grain_sack_kind) and haul_taken(grain_job) and not haul_done(grain_job) once {
+    Says "Mere checks the cord, rolls the sack onto the beam, and enters the weight. Aster's boy brings three coin. The sack goes to the factor's bay, out of the rain.".
+    On discuss { Spend grain_sack_kind from actor. Assert haul_done(grain_job).
+      Increase grainStock(factor) by 1. Increase quantity(actor, gold) by 3. Decrease quantity(factor, gold) by 3.
+      Increase wages(actor) by 3. }
+  }
+  Topic haul_report with keeper "Give {keeper} the Eastwater clerk's tally" when haul_done(grain_job)
+      and not haul_recorded(grain_job) once {
+    Says "{keeper} lays the tally beside your name and writes one mark. 'One lot carried. The grain is where the factor can account for it.'".
+    On discuss { Assert haul_recorded(grain_job). Increase deedsFor(actor, company) by 1. }
+  }
+
+  Objective audit_lot when office_taken(grain_job) and not office_audited(grain_job) toward factor
+    "At Aster's table, audit the grain's before-bell weight and ask for the Company's copy.".
+  Topic factor_audit with factor "Read the pre-bell grain weights with {factor}" when genteel(actor)
+      and office_taken(grain_job) and not office_audited(grain_job) once {
+    Says "{factor} opens the book at the day's first sale. Weight, cord, ship, bell. The figures are not pretty, but the sack and the sum agree.".
+    On discuss { Assert office_audited(grain_job). }
+  }
+  Topic buy_grain with factor "Buy one pre-bell sack for the Company at the counted price" when genteel(actor)
+      and beforeBell() and office_audited(grain_job) and not grain_bought(grain_job) and grainStock(factor) >= 1
+      and quantity(actor, gold) >= grainPrice(factor) once {
+    Says "{factor} writes the Company as buyer, seals the copy, and takes the coin. 'Twelve, before the bell. My carter will know the warrant.'".
+    On discuss { Decrease quantity(actor, gold) by grainPrice(factor). Increase quantity(factor, gold) by grainPrice(factor).
+      Decrease grainStock(factor) by 1. Increase grainStock(company) by 1. Give grain_warrant to actor.
+      Assert grain_bought(grain_job). }
+  }
+  Objective deposit_warrant when grain_bought(grain_job) and not office_recorded(grain_job) toward keeper
+    "Take Aster's sealed grain warrant to {keeper} and have the Company's stock entered.".
+  Topic warrant_report with keeper "Give {keeper} Aster's grain warrant" when holding(actor, grain_warrant)
+      and grain_bought(grain_job) and not office_recorded(grain_job) once {
+    Says "{keeper} checks the seal, marks one sack in the Company's stock, and folds the warrant into the board's ledger. 'Aster will answer for the weight. We will answer for the grain.'".
+    On discuss { Spend grain_warrant from actor. Assert office_recorded(grain_job).
+      Increase deedsFor(actor, company) by 1. }
+  }
+
+  Observe floor_scene at floor as fixture when true "A beam scale stands on a brick floor beside stacked empty sacks. A clerk enters cord, weight and bell in three columns.".
+  Observe stock_seen near factor when (haul_done(grain_job) or grain_bought(grain_job)) "The Eastwater tally lies open beside Aster's hand, one new line in today's ink.".
+  Goal haul_recorded(grain_job) or office_recorded(grain_job).
+}

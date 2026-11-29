@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "about": "The first playable Tradecraft slice: one grain exchange at Eastwater, handed on by a different town's Company board. A lowly Company member hauls and weighs a physical sack; a genteel member audits the pre-bell book and purchases stock by a warrant. Both record a Company deed at the board, away from the first town.",
+  "source": "situation.kyr",
+  "rules": ["core", "bonds", "station", "needs", "belongings", "probing"],
+  "globals": ["party"],
+  "imports": ["party", "taproom", "green", "board", "factor", "keeper", "company"],
+  "roles": {
+    "party": { "type": "group" },
+    "taproom": { "type": "place" },
+    "green": { "type": "place" },
+    "board": { "type": "place" },
+    "factor": { "type": "group" },
+    "keeper": { "type": "group" },
+    "company": { "type": "institution" }
+  },
+  "at": "taproom",
+  "exports": {
+    "deed": "grain_job",
+    "grain": "grain_warrant",
+    "hauling": "haul_recorded",
+    "office": "office_recorded"
+  }
+}

@@ -7,7 +7,7 @@
   "weight": 1,
   "places": {
     "town": {
-      "settlement": "largest"
+      "settlement": "toward:east"
     }
   },
   "modules": [
@@ -18,6 +18,19 @@
         "party": "@party",
         "taproom": "@town.taproom",
         "keeper": "@town.innkeeper"
+      }
+    },
+    {
+      "id": "eastwater",
+      "bundle": "../situations/eastwater/module.json",
+      "imports": {
+        "party": "@party",
+        "taproom": "@town.taproom",
+        "green": "@town.green",
+        "board": "@region.company_board",
+        "factor": "factors.factor",
+        "keeper": "@region.company_keeper",
+        "company": "@region.company_co"
       }
     }
   ],

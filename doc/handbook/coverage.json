@@ -801,7 +801,7 @@
     "faithful": 716,
     "adapted": 432,
     "represented": 4,
-    "kyr": 675,
+    "kyr": 676,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -840,7 +840,7 @@
       "faithful": 1,
       "adapted": 214,
       "represented": 0,
-      "kyr": 383,
+      "kyr": 384,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -4722,6 +4722,13 @@
   {
    "id": "background:engraver",
    "title": "Engraver",
+   "status": "kyr",
+   "book": "phb",
+   "section": "backgrounds/backgrounds-trade"
+  },
+  {
+   "id": "background:factor",
+   "title": "Factor",
    "status": "kyr",
    "book": "phb",
    "section": "backgrounds/backgrounds-trade"

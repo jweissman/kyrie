@@ -15,7 +15,7 @@ Module factors "The factor who buys old bronze" {
   Place gone "gone" is room.
 
   Person factor "The factor" at taproom {
-    Role "a factor of the Founders' Exchange, who buys old bronze". Peaceable. Manner jovial.
+    Role "a factor of the Founders' Exchange, who buys old bronze". Profession factor. Peaceable. Manner jovial.
     Greets "{factor} looks up from a ledger and weighs you with a look before weighing anything else. 'Founders' Exchange,' says {factor}. 'Bells, fittings, weir-metal, anything green. Fourteen to the pound for good bronze, nine for scrap, and no questions. I do not ask where a thing was, only what it weighs.'".
     Buys bell_teeth for 9 coin.
   }

@@ -507,6 +507,9 @@
        "id": "markets",
        "title": "Markets and prices",
        "feature": "trade",
+       "pins": [
+        "World › Eastwater Tradecraft"
+       ],
        "words": [
         "buy",
         "sell",

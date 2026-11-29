@@ -11,8 +11,9 @@ import type { Region, Settlement, Site } from '../region-writer';
 import powers from '../../../data/generation/deep/powers.json';
 
 interface Power {
-  founding: string[]; office: string; role: string; calling: string; manner: string; share: number; advance: number;
-  band: string; gear: string[]; asked: string; advanced: string; out: string; trace: string; fell: string; fate: string;
+  founding: string[]; office: string; role: string; calling: string; profession?: string; manner: string;
+  share: number; advance: number; band: string; gear: string[]; asked: string; advanced: string; out: string;
+  trace: string; fell: string; fate: string;
   won: string; sold: string; gone: string;
 }
 // The ids a site's rivals are written with: the ambition, its head, the keeper and the prize, and where those are.
@@ -69,7 +70,8 @@ export class DeepRivals {
     const offer = `${this.upper(this.fill(power.office, r))} at ${seat.name} wants ${r.prize}, and will pay for it.`;
     return this.kyr('head', { id, head, w, folk, green: `${seat.id}_green`, band: q(this.fill(power.band, r)),
       office: q(this.fill(power.office, r)), role: q(this.fill(power.role, r)), manner: power.manner,
-      calling: calling ? ` Calling ${calling}.` : '', first: String(this.first), pace: String(this.pace),
+      calling: calling ? ` Calling ${calling}.` : '', profession: power.profession ? ` Profession ${power.profession}.` : '',
+      first: String(this.first), pace: String(this.pace),
       purse: String(r.raised + 100), kind: r.kind, price: String(r.price), offer: q(offer),
       ask: q(`Ask {${head}} about ${purpose.hook.topic}`), asked: q(this.fill(power.asked, r)),
       story: purpose.objective.goal ? ` Assert knows(actor, ${w}_story).` : '',

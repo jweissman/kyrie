@@ -352,12 +352,18 @@ export class RegionWriter {
     ...RegionGates.ids(region),
     ...(region.history?.makers ?? []).flatMap(m => [`history_${m.art}`, `history_${m.art}_fate`]),
     ...region.history ? ['history_successors'] : [],
-    ...company?.start?.approach ? [`${company.start.approach.settlement}_approach`] : [], ...this.notice(region, company),
+    ...company?.start?.approach ? [`${company.start.approach.settlement}_approach`] : [],
+    ...company ? [`${RegionPractitioners.home(region, company).id}_co`] : [], ...this.notice(region, company),
     ...this.workings(region, company),
     ...StockOpenings.ids(company?.start?.opening),
     ...practitioners.map(p => p.id)];
     // A site's land is the wild country it stands in, or its own stretch of open country.
     const lands = region.sites.map(w => [`${w.id}_land`, w.zone ?? `${w.id}_land`]);
+    const home = company ? RegionPractitioners.home(region, company) : undefined;
+    const board = home ? ReferenceSettlement.is(region, home) ? `${home.id}_taproom`
+      : SettlementWriter.standing(region, home, 'innkeeper') : undefined;
+    const companyBoard = home ? [['company_board', board!], ['company_keeper', `${home.id}_innkeeper`],
+      ['company_co', `${home.id}_co`]] : [];
     // A ford, a bridge and a pass are where a road can be held; a road through a wood and the edge of wild country
     // are known to all.
     const held = roads.filter(r => r.form && r.form.form !== 'wood').map(r => ['chokepoint', r.way]);
@@ -372,7 +378,7 @@ export class RegionWriter {
       ...region.sites.filter(w => w.work?.imperial && !taken[w.id]).map(w => ['taken', w.id, 'empire'])];
     return { version: 1, source: sources, rules: ['world', 'elements', 'devotion', 'arcana', 'bonds'], globals: ['party'],
       canon: [ModuleCanon.imbar, ...region.settlements.flatMap(s => s.seat ? [s.seat] : [])], ...beyond ? { imports: ['party'], roles: { party: { type: 'group' } } } : {},
-      exports: Object.fromEntries([...ids.map(id => [id, id]), ...lands]), assembly: { commitments },
+      exports: Object.fromEntries([...ids.map(id => [id, id]), ...lands, ...companyBoard]), assembly: { commitments },
       chart: this.chart(region, roads) };
   }
   // The region's land for its map: the cover of each cell, the rivers and roads, and the cell of each place on it.

@@ -2068,6 +2068,22 @@
     "notes": "The portrait far-shooter (untitled): a profession of arms, its scores those most of its kind's give, its purse its kind's by its station."
    }
   },
+  "factor": {
+   "name": "Factor",
+   "use": "profession",
+   "kind": "trade",
+   "attributes": {
+    "dexterity": 3,
+    "intelligence": 1
+   },
+   "gold": 20,
+   "painting": "broker",
+   "station": "middling",
+   "source": {
+    "kyr": true,
+    "notes": "The broker portrait: a factor buys and sells for an office or company, and carries its measure, account and authority."
+   }
+  },
   "feller": {
    "name": "Feller",
    "kind": "wild",

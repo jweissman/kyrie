@@ -24,6 +24,16 @@ Feature: Markets and prices
     In: trade's question
     Test: keeps the trade's page through a thing bought, and goes back to the first on Back
 
+  Scenario: A genteel Company buys Eastwater grain before the bell and transfers stock by warrant
+    Spec: test/features/world/eastwater-tradecraft.pin.test.ts
+    In: World › Eastwater Tradecraft
+    Test: lets a genteel Company member audit and buy before the bell, transferring grain stock by warrant
+
+  Scenario: An audited Company cannot buy Eastwater grain after the market bell
+    Spec: test/features/world/eastwater-tradecraft.pin.test.ts
+    In: World › Eastwater Tradecraft
+    Test: does not let an audited gentility buy the lot after the market bell
+
   @BO-12 @P1 @requirement
   Scenario: A verb gained by a lesson in the first hour
     Wanted: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over first

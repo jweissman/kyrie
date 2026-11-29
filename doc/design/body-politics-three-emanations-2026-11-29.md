@@ -2,8 +2,15 @@
 
 *Exploratory play, 29 November 2026. Branch: `copilot/eastwater-crafts-probe`.*
 
-This is a setting probe, not canon and not an installation. It asks how a cult, a troupe and a spy network can be three
-living bodies in one capital without becoming three interchangeable secret factions.
+This is direction only, not an installation. The playable work lives in the narrower Eastwater Tradecraft slice; this
+note tests future Statecraft and Stagecraft pressure once the harbour office, Company board and first grain exchange are
+proved.
+
+**Built elsewhere:** a factor profession, an eastern measuring floor, Company rank and deed gates, a commoner haul, a
+genteel pre-bell purchase, grain stock and a physical warrant.
+
+**Open here:** cult growth, inquisition procedure, role capture, royal misidentification, Sevenfold chapters and their
+foreign drift. None of those bodies is seated by this note yet.
 
 Their shared substance is **recognition**: who is believed to be who, and what follows from that belief.
 

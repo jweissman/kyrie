@@ -29,7 +29,7 @@ export type CompiledBackground = Background & { kind: string; omits?: Omissions;
 // A profession the portraits show that Orsino's backgrounds do not (data/catalog/professions.json, written by
 // scripts/professions.ts): of a kind, with scores and purse derived from its kind's Orsino rows.
 export interface KyrProfession {
-  name: string; kind: string; attributes: Record<string, number>; gold: number; painting: string;
+  name: string; use?: 'profession'; kind: string; attributes: Record<string, number>; gold: number; painting: string;
   source: { kyr: true; notes: string };
 }
 
@@ -71,7 +71,7 @@ export class BackgroundCatalog {
       const index = (tables.backgroundKind.groups[p.kind]?.length ?? 0) + (at.get(p.kind) ?? 0);
       at.set(p.kind, (at.get(p.kind) ?? 0) + 1);
       const one = this.one(id, { attributes: p.attributes, gold: p.gold, source: { orsino: '' } },
-        { kind: p.kind, index, meaning, change: { name: p.name } }, has);
+        { kind: p.kind, index, meaning, change: { name: p.name, ...p.use ? { use: p.use } : {} } }, has);
       return [id, { ...one, painting: p.painting, source: { kyr: true as const, notes: p.source.notes } }];
     }));
   }

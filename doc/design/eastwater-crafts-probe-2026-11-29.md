@@ -2,9 +2,37 @@
 
 *Exploratory sketch, 29 November 2026. Branch: `copilot/eastwater-crafts-probe`.*
 
-This is not yet canon and installs nothing. It tests one question: can a second institution beside an anchor's Company
-have a public trade, a private statecraft, and a theatrical or theological mask without becoming one generic secret
-society?
+This is not yet canon in the large. The first proving slice is now implemented away from the start: Aster's factor
+scenario is placed at the eastern harbour, and its Eastwater grain module is handed on by the home's Company board.
+The rest of this note remains direction.
+
+## Built slice and open direction
+
+**Settled in play**
+
+- `factor` is a real profession using the broker portrait.
+- Aster and the Guldríce agent follow that profession path.
+- the Company's `rankIn` and `deedsFor` gate and record Eastwater work;
+- a commoner can haul and weigh one physical grain sack for wages;
+- a genteel company can audit the pre-bell weights and buy one sack for Company stock;
+- the purchase closes at 09:00, and the warrant is a physical document transferred to the board;
+- the factor's office is placed toward the east, not in the first town.
+
+The proof is [eastwater-tradecraft.pin.test.ts](../../test/features/world/eastwater-tradecraft.pin.test.ts). Its authored
+module is [data/situations/eastwater](../../data/situations/eastwater/), installed beside the factor in
+[factors.scenario.json](../../data/scenarios/factors.scenario.json).
+
+**Open**
+
+- the other four resource families and the five-node tournament;
+- conversions beyond grain stock, coin and the Company's warrant;
+- a recurrent Eastwater contract rather than one lot;
+- the Statecraft audit as an office with duties, succession and sanctions;
+- the Stagecraft rehearsal loft, the Wharf Tragedians and their public procession;
+- Aline, the Miller's Fellowship and other ways to carry grain, credentials or rumours onward.
+
+The built slice tests one question: can a second institution beside an anchor's Company have a real exchange without
+emptying the first town or inventing a parallel faction engine?
 
 ## The shape
 

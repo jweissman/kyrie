@@ -6,7 +6,7 @@
 --- head
   // The head, at the settlement's heart, with the coin to pay for the prize: what they want, and an advance.
   Entity {id}: ambition {!band}.
-  Person {head} {!office} at {green} { Role {!role}. Ancestry {folk}.{!calling} Peaceable. Manner {manner}. }
+  Person {head} {!office} at {green} { Role {!role}. Ancestry {folk}.{!calling}{!profession} Peaceable. Manner {manner}. }
   Initially Assert pursues({head}, {id}). Initially Set stageDue({id}) to {first}. Initially Set pace({id}) to {pace}.
   Initially Set quantity({head}, gold) to {purse}. Initially Set pays({head}, {kind}) to {price}.
   Entity {id}_offer: fact {!offer}.
