@@ -1,4 +1,5 @@
 import type { Act, CombatScreen, ExitRow, ItemRow, MemberRow, Screen, TargetRow, Transition } from './screen-types';
+import { Settled } from './settled';
 import { Patience } from './patience'; import { Tending } from './tending'; import { Marks } from './marks';
 import { Counted } from '../counted'; import { OutOf } from '../presentation/out-of';
 import { SpellSchools } from '../presentation/spell-schools';
@@ -382,19 +383,14 @@ export class ChoiceList {
     }).filter(s => s.choices.length).concat(this.pace(c));
   }
   // The fight's pace, as acts like any other (CN-04, CN-06: they had been the page's own buttons): the one whose turn
-  // it is left to fight it by the company's own tactics, and a fight as good as won pressed on to its end, each turn
+  // it is left to fight it by the company's own tactics, and a fight won beyond doubt settled (Settled), each turn
   // so, unless it turns (REV-16). Their commands are the fight's own (fight:auto, fight:through).
   private static pace(c: CombatScreen): Section[] {
     const choices: Choice[] = [{ id: 'fight:auto', label: `Let ${c.actorName} fight this turn`, tone: 'ability',
       command: 'fight:auto', note: 'by your own tactics' },
-    ...this.decided(c) ? [{ id: 'fight:through', label: 'Press on to the end', tone: 'ability' as const,
-      command: 'fight:through', note: 'as good as won: every turn by your own tactics, unless it turns' }] : []];
+    ...Settled.is(c) ? [{ id: 'fight:through', label: Settled.label, tone: 'ability' as const,
+      command: 'fight:through', note: 'won beyond doubt: fought out by your own tactics, unless it turns' }] : []];
     return [{ id: 'pace', title: 'The fight\'s pace', tone: 'ability', glyph: '⚔', choices }];
-  }
-  // As good as won: every foe standing at half or less, every one of the company at more than half.
-  static decided(c: Record<'foes' | 'allies', readonly { hp: number; maxHp: number }[]>): boolean {
-    const standing = c.foes.filter(f => f.hp > 0);
-    return standing.length > 0 && standing.every(f => f.hp <= f.maxHp / 2) && c.allies.every(f => f.hp > f.maxHp / 2);
   }
   // A long list of abilities or spells shows the three that would do most good now, in their usual order, and folds
   // the rest under one choice, a tap away.

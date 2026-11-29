@@ -40,7 +40,7 @@ describe('a company fallen', () => {
   it('is told its ending by the terminal', async () => {
     const t = await Tiny.start(hall, { party, horizon: ['inhabitants'] });
     const walked = await noColor(() => TerminalWalk.run(t.session,
-      WalkStyle.scripted(['Attack the barrow-king', 'Press on to the end'])));
+      WalkStyle.scripted(['Attack the barrow-king', 'Settle it'])));
     const text = walked.transcript.join('\n');
     expect(text).toMatch(/^Ama is dead$/m);
     expect(text).toMatch(/Ama fell at the hall/);

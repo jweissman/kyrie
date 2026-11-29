@@ -7,7 +7,8 @@ import { ItemCatalog } from '../item-catalog';
 import { ItemNames } from 'kyr-lang';
 import { CombatChoices } from '../ui/combat-choices';
 import { CombatTelling } from '../ui/combat-telling';
-import { ChoiceList } from '../ui/choice-list';
+import { DangerSense } from '../presentation/danger-sense';
+import { Settled } from '../ui/settled';
 import { FightTurn } from '../fight-turn';
 import type { ActType } from '../presentation/offer';
 import { ActionFeedbackView, type ActionFeedback } from '../presentation/action-feedback';
@@ -104,12 +105,13 @@ export class RunnerFight {
         aspects: ['flee', 'demand'].includes(c.ability.id) ? [] : ['danger'],
         label: RunnerFight.called(b, c.ability, m.target, c.requiresTarget) })));
     const actor = RunnerFight.name(b, state.actor);
-    // Pressed on to its end only where it is as good as won, as the page offers it (ChoiceList.decided; cold play 7,
+    // Pressed on to its end only where it is as good as won, as the page offers it (Settled.is; cold play 7,
     // CL-59: offered among the four from the first round, it took a cleric of ten hit points to death in two).
+    const standing = DangerSense.known(b).reckoning;
     const sides = { foes: state.combatants.filter(f => f.team !== 'fighters'),
-      allies: state.combatants.filter(f => f.team === 'fighters') };
+      allies: state.combatants.filter(f => f.team === 'fighters'), ...standing ? { standing } : {} };
     return [...hand, { id: RunnerFight.auto, label: `Let ${actor} fight this turn`, type: 'fight', aspects: [], marks: [] },
-      ...ChoiceList.decided(sides) ? [{ id: RunnerFight.through, label: 'Press on to the end', type: 'fight' as const,
+      ...Settled.is(sides) ? [{ id: RunnerFight.through, label: Settled.label, type: 'fight' as const,
         aspects: [], marks: [] }] : []];
   }
   // The four led with in a fight, as the page's hand leads: the weapon's blow, the way out, this turn, the rest of it.
