@@ -44,7 +44,7 @@ describe('the frame after an act, in kite', () => {
   it('says what an answer opened, and leads a company of one to the brother who would now join it', async () => {
     await g.perform('talk_to(drover__son)');
     const v = await g.perform('drover__son_plan');
-    // (Walter: the brother's given name drawn apart from the town's, the Company's hand and its overdue delver among them.)
+    // (Walter: his given name drawn apart from the town's, the Company's hand and its overdue delver among them.)
     expect(v.after).toMatchObject({ attempt: 'Ask Walter Sedge what he means to do',
       result: '\'Go after him,\' says Walter Sedge.' });
     expect(v.after!.next).toMatchObject({ choice: 'drover__son#talk', command: 'recruit(drover__son)', why: 'companion' });
