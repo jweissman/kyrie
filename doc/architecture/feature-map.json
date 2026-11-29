@@ -2076,7 +2076,8 @@
         "Interface › No long presses on the way in",
         "Interface › The title's embers in the wind",
         "Interface › The studio's mark, struck",
-        "Interface › The studio's stab and the game's"
+        "Interface › The studio's stab and the game's",
+        "Interface › The encyclopedia, brought back subtly"
        ],
        "words": [
         "title",
@@ -2103,7 +2104,9 @@
         "Interface › Creation's stages and the life made",
         "Interface › The phases of creation",
         "Character › The calling as an instrument",
-        "Interface › The sky floats"
+        "Interface › The sky floats",
+        "Character › A calling's figure, the design system's",
+        "Character › Each calling's page, a page deep"
        ],
        "default": true
       },

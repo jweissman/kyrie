@@ -102,6 +102,9 @@
    "interface/creation-stages": "creation",
    "interface/creation-phases": "creation",
    "interface/sky-drift": "creation",
+   "character/calling-figure-mark": "creation",
+   "character/calling-pages": "creation",
+   "interface/encyclopedia-four": "opening",
    "interface/place-mark-places": "page-ui",
    "character/calling-instrument": "creation"
   },
@@ -2090,7 +2093,12 @@
   "OR-2511": "creation",
   "OR-2515": "page-ui",
   "OR-2516": "creation",
-  "OR-2517": "creation"
+  "OR-2517": "creation",
+  "OR-2512": "creation",
+  "OR-2513": "creation",
+  "OR-2514": "opening",
+  "OR-2518": "creation",
+  "OR-2519": "creation"
  },
  "aspects": [
   {

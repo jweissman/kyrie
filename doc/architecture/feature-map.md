@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 322 pins (291 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 866 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 332 pins (301 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 868 live rows, 294 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -844,9 +844,12 @@ page's colours and opportunities.)
 
 ### Beginning
 
-- **The title and Play** · 21 pins · 3 defects · 16 asks
+- **The title and Play** · 24 pins · 3 defects · 16 asks
   - ✓ carries each spark in a gust that crosses the dark from the left, the lighter further
   - ✓ moves the sparks only, by the wind's one cycle, in no colour, and not at all for less motion
+  - ✓ is a quiet book link on the title, the engine's hint, beside the four rows and never one of them
+  - ✓ opens on four big cards, Wonders, Ancestries, Callings and Perks, each its chapter
+  - ✓ changes nothing in play: the encyclopedia stays unearned there until a library is stood in
   - ✓ gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading
   - ✓ is drawn by the page as the engine gives it, no row of the page's own
   - ✓ is asked in the terminal by the same rows, Options said to be the page's
@@ -864,7 +867,7 @@ page's colours and opportunities.)
   - ✓ strikes sparks from the indicator's tip as it rises, each out before the mark goes
   - ✓ draws them in no colour, once, by their light and place alone
   - ✓ offers New Game, Continue, Options and Quit, in that order, Continue only with a life to continue
-  - ✓ is drawn as those rows and nothing else to press
+  - ✓ is drawn as those rows and nothing else to press, but the encyclopedia's quiet book link
   - ✓ takes Quit honestly: the game put away, kept, and a way back to the title
   - requirement FH-01 P2: No person has accepted the first hour: PD-14's five cold players have never been run
   - direction TO-03 P1: The studio stab, the title and creation as one designed passage: a few composed seconds of…
@@ -882,16 +885,23 @@ page's colours and opportunities.)
   - requirement OB-17 P1: M22's first phase is done only when several cold-play reports in a row are positive (the owner, 17…
   - direction WD-14 P3: A module cannot begin the company in a place of its own: the company is declared in the region's…
   - requirement AT-08 P2: The first choices present in the first quarter hour (the owner's thought, 19 November): help…
-- **Character creation** · 33 pins · 7 defects · 15 asks
+- **Character creation** · 40 pins · 8 defects · 16 asks
   - ✓ hints cards for the ancestry alone, one card to each of its rows, none of them a choice
   - ✓ opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
   - ✓ says first, on every people's page, what it gives in play, read from the rules, and its people after
   - ✓ turns to the next and the last people while open, round again at the ends
+  - ✓ has three sizes, each a whole fraction of its cell, and its rules the same on the page and in the book
+  - ✓ stands at its icon size in the calling's row of figures, the one come forward whole
+  - ✓ stands at its icon size by the calling's name on its page in the book, in the life made and in the review
+  - ✓ stands at its icon size by each offered calling's name in the encyclopedia, and in a row on its card
   - ✓ gives each calling offered its cell of the sheet, the mage first, the mystic's its fifth
   - ✓ asks the calling as figures, each card its own, and the hold still takes it
   - ✓ draws a card as its figure beside its name: no mark, no border, the sheet read as a mask
   - ✓ stands the figures in a row, the one considered come forward and said in a line
-  - ✓ once taken, stands for the life tiny in the rail and in the life made, never large
+  - ✓ once taken, stands for the life tiny in the rail, and at its icon size in the life made
+  - ✓ gives every calling offered its statbox, levels, definition, place among folk and ways
+  - ✓ opens in creation's book as its page, read from its figure: statbox, levels, account and ways
+  - ✓ is the Callings chapter of the encyclopedia, each a page: its statbox, its levels, its account
   - ✓ makes a mage with a school and spells, and a warrior with neither, from the same flow
   - ○ a calling, a people and a past each open a way through one problem the others do not
   - ✓ says of every people where it lives and how many, and of each a life may begin as how it is seen and what that means
@@ -924,6 +934,7 @@ page's colours and opportunities.)
   - requirement OR-2445 P3: The mystic past the third level is not the SRD's: its points keep the third level's 11 (the SRD's…
   - requirement OR-2446 P3: The telepath's Mindlink (a word with one who shares no tongue) has nothing to answer: the world…
   - requirement OR-2448 P3: The character page's power points gauge (drawn where a member has points: a mystic's) and the…
+  - requirement OR-2519 P3: A mage's ways read as the catalog's second-person blurbs ("You are skilled in protective magics…
   - direction OR-511 P3: Creation's choices given weight: the painting shifting with the choice, portraits as framed cameos
   - requirement OR-1273 P2: The sky instrument (the stars at birth) is jerky and not majestic: it wants slow, cool-blue…
   - requirement OR-1211 P1: One path to a protagonist (the owner, 26 November: "the engine should be the only way to generate…

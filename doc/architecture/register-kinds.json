@@ -4321,6 +4321,30 @@
    "pri": "P0",
    "why": "29 Nov: the owner's ask that the sky be the sky, slow and majestic, reusable by other instruments; closed on its pins"
   },
+  "OR-2512": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "29 Nov: the owner's ask that the calling figures be design-system elements, one size up; closed on its pins"
+  },
+  "OR-2513": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "29 Nov: the owner's ask for a calling's page a page deep; content wanted, closed on its pins"
+  },
+  "OR-2514": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's ask that the encyclopedia come back subtly, a link and four cards; closed on its pins"
+  },
+  "OR-2519": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: prose wanted for the mage's schools on its page; no contract broken"
+  },
   "OR-2486": {
    "kind": "direction",
    "was": "defect",
