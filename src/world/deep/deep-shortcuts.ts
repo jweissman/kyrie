@@ -1,5 +1,7 @@
+import text from '../../../data/generation/deep/shortcuts.kyrt' with { type: 'text' };
 import type { DeepLayout } from './deep-layout';
 import type { DeepShortcut } from './deep-purposes';
+import { KyrTemplates } from '../kyr-template';
 
 // A delver's way down to a depth already reached (the cold play of 25 November, D1: out of a deep site was one move
 // from anywhere, and in was every cleared room again, eight to eleven moves a trip, so that a fifth expedition was
@@ -10,6 +12,7 @@ import type { DeepShortcut } from './deep-purposes';
 // down to that level in one act. A place in the world and an act in the menu, within the site: no map click.
 export class DeepShortcuts {
   static readonly q = JSON.stringify;
+  static readonly template = KyrTemplates.parse(text);
   static lines(layout: DeepLayout, shortcuts: readonly DeepShortcut[]): string[] {
     return shortcuts.flatMap(s => this.one(layout, s));
   }
@@ -23,14 +26,8 @@ export class DeepShortcuts {
     const gear = s.geared ? layout.links.find(l => l.between && l.b === room.id && l.mechanism === 'winch') : undefined;
     const needs = [s.needs ? ` needing ${s.needs}` : '', s.consumes ? ` consuming ${s.consumes}` : '',
       gear ? ` when state(${gear.id}_wheel, turning)${s.geared ? ` ${q(s.geared)}` : ''}` : ''].join('');
-    return [`  Discovery ${known} ${q(s.told)}.`,
-      `  Thing ${id} ${q(s.thing)} at ${room.id} {`, `    State unmade ${q(s.unmade)}.`, `    State made ${q(s.made)}.`,
-      `    Change make ${q(s.make)} from unmade to made${needs}.`, '  }',
-      `  Observe ${id}_made at ${room.id} when state(${id}, made) and not knows(party, ${known}) ${q(s.told)}`
-        + ` teaches ${known}.`,
-      // Made, it secures the room it hangs into: a staging point gone down to from above in one act (Descents).
-      `  Initially Assert securedBy(${id}, ${room.id}). Initially Assert secureWhen(${id}, made).`,
-      `  Passage ${id}_way ${q(s.way)} is ${s.kind} between ${layout.site} and ${room.id} taking ${s.minutes} minutes`
-        + ` hidden until ${known}.`];
+    return KyrTemplates.group(this.template, 'shortcut', { id, known, room: room.id, site: layout.site, told: s.told,
+      thing: s.thing, unmade: s.unmade, made: s.made, make: s.make, way: s.way, kind: s.kind,
+      minutes: String(s.minutes), needs }, 'deep shortcuts');
   }
 }

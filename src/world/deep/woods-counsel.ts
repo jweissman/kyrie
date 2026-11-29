@@ -1,3 +1,5 @@
+import text from '../../../data/generation/deep/counsel.kyrt' with { type: 'text' };
+import { KyrTemplates } from '../kyr-template';
 
 // What the shrine-keeper of the reference town can say of each level below the first of the deep place under the old
 // woods, once the company has been down to the level above it (the owner, 25 November: "the early levels teach
@@ -11,6 +13,7 @@ interface Depth { id: string; name: string; wants: Set<Want> }
 type Want = 'blunt' | 'fire' | 'pole';
 export interface Defense { kind: string; unless?: string[]; to?: string[]; amount?: number }
 export class WoodsCounsel {
+  static readonly template = KyrTemplates.parse(text);
   static readonly said: Record<Want, string> = {
     blunt: 'Bones turn a blade down there. Take something that breaks them: a club, or a mace.',
     fire: 'The wrapped dead hardly feel iron. They burn, though. Take fire.',
@@ -19,15 +22,13 @@ export class WoodsCounsel {
   // defenses: a kind of creature's defenses, as the catalog has them (DeepSites.defenses).
   static lines(at: { t: string; w: string; priest: string }, written: string[],
     defenses: (species: string) => Defense[]): string[] {
-    const q = JSON.stringify, depths = this.depths(at.w, written, defenses);
+    const depths = this.depths(at.w, written, defenses);
     return depths.slice(1).flatMap((d, i) => {
       const above = depths[i]!, wants = [...d.wants];
       if (!wants.length) { return []; }
       const id = `${at.w}_counsel_${i + 2}`;
-      return [`  Topic ${id} with ${at.priest} ${q(`Ask {${at.priest}} what lies past ${above.name}`)}`
-        + ` when been(party, ?p) and deepLevelOf(?p, ${above.id}) once {`,
-        `    Says ${q(`'Past ${above.name} it is worse,' says {${at.priest}}. '${wants.map(w => this.said[w]).join(' ')}'`)}.`,
-        '  }'];
+      return KyrTemplates.group(this.template, 'counsel', { id, priest: at.priest, above: above.name, level: above.id,
+        wants: wants.map(w => this.said[w]).join(' ') }, 'deep woods');
     });
   }
   // The deep place's levels in order, each with its rooms and what its dwellers and its ways want.

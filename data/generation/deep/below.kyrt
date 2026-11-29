@@ -1,0 +1,9 @@
+# below: the warden of the level beneath a deep site's last, in its den, and the hoard it lies on.
+// A Kyr template (see src/world/kyr-template.ts), written where a site's purpose goes further down (see
+// src/world/deep/deep-below.ts, which draws the warden). {id} is the warden, {label} and {role} its words, {den} its
+// room, {within} its level, {hoard} the place under the hoard; {species}, {count}, {rank} and {temperament} what it
+// is, {varied} its variants as Kyr; {seen} what is seen of the hoard while it lives.
+--- warden
+  Person {id} "{label}" at {den} { Role "{role}". Species {species}.{!varied} Numbers {count}. Level {rank}. Temperament {temperament}. Lair {den}. }
+  Place {hoard} "under the hoard" is room within {within}.
+  Observe {id}_hoard_seen at {den} when able({id}) "{seen}".

@@ -1,3 +1,5 @@
+import text from '../../../data/generation/deep/history.kyrt' with { type: 'text' };
+import { KyrTemplates } from '../kyr-template';
 import type { DeepLayout, DeepRoom } from './deep-layout';
 import type { DeepPurpose, Valuable } from './deep-purposes';
 
@@ -14,16 +16,20 @@ export interface Alteration {
 }
 export class DeepHistory {
   static readonly q = JSON.stringify;
+  static readonly template = KyrTemplates.parse(text);
+  private static kyr(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(this.template, group, values, 'deep history');
+  }
   static lines(layout: DeepLayout, alterations: Alteration[], values: Record<string, string>): string[] {
     const rooms = layout.levels.flatMap(l => l.rooms);
     return alterations.flatMap((a, n) => {
       const room = rooms.find(r => r.role === a.role);
       if (!room) { return []; }
       const id = `${room.id}_after${n}`;
-      return [...a.scene ? [`  Observe ${id} at ${room.id} when true ${this.q(this.fill(a.scene, values))}.`] : [],
+      return [...a.scene ? this.kyr('scene', { id, room: room.id, scene: this.fill(a.scene, values) }) : [],
         ...a.document ? this.document(`${id}_doc`, room, { ...a.document, text: this.fill(a.document.text, values) }) : [],
         ...a.barrier ? this.barrier(`${id}_bar`, layout, { room, ...a.barrier }) : [],
-        ...a.valuable ? [`  Item ${id}_find ${this.q(a.valuable.name)} is ${a.valuable.id} at ${room.id}.`] : [],
+        ...a.valuable ? this.kyr('find', { id, name: a.valuable.name, kind: a.valuable.id, room: room.id }) : [],
         ...a.hidden ? this.hidden(`${id}_cache`, room, a.hidden) : []];
     });
   }
@@ -45,30 +51,19 @@ export class DeepHistory {
   }
   // Read, it says what they wrote, once, and the company knows of the kingdom that came after the makers.
   private static document(id: string, room: DeepRoom, d: NonNullable<Alteration['document']>): string[] {
-    const q = this.q;
-    return [`  Thing ${id} ${q(d.name)} at ${room.id} {`, `    State unread ${q(d.shut)}.`,
-      `    State read ${q(`You have read ${d.name.replace(/^an? /, 'the ')}.`)}.`,
-      `    Change read ${q(d.label)} from unread to read.`, '  }',
-      // What it says is said whenever it is read, though the history it tells was known before (from a song);
-      // only what it teaches is not taught again.
-      `  Observe ${id}_says at ${room.id} of ${id} as reading when state(${id}, read) ${q(d.text)} teaches history_successors.`];
+    return this.kyr('document', { id, room: room.id, name: d.name, shut: d.shut,
+      read: `You have read ${d.name.replace(/^an? /, 'the ')}.`, label: d.label, text: d.text });
   }
   private static barrier(id: string, layout: DeepLayout, b: NonNullable<Alteration['barrier']> & { room: DeepRoom }):
     string[] {
-    const rooms = layout.levels.flatMap(l => l.rooms), q = this.q;
+    const rooms = layout.levels.flatMap(l => l.rooms);
     const way = layout.links.find(l => !l.mechanism && [l.a, l.b].includes(b.room.id)
       && rooms.some(r => r.role === b.to && [l.a, l.b].includes(r.id)));
     if (!way) { return []; }
-    return [`  Thing ${id} ${q(b.name)} on ${way.id} {`, `    State standing blocking ${q(b.text)}.`, `    State down ${q(b.down)}.`,
-      `    Change drag ${q(b.label)} from standing to down needing brawn or crowbar.`, '  }'];
+    return this.kyr('barrier', { id, way: way.id, name: b.name, text: b.text, down: b.down, label: b.label });
   }
-  // Something hidden, found by searching where it was hidden, and told there while it is still there: taken, the
-  // room no longer says the beads lie among the bones.
+  // Something hidden, found by searching where it was hidden, and told there while it is still there.
   private static hidden(id: string, room: DeepRoom, h: NonNullable<Alteration['hidden']>): string[] {
-    const q = this.q;
-    return [`  Discovery ${id} ${q(h.found)}.`,
-      `  Item ${id}_find ${q(h.valuable.name)} is ${h.valuable.id} at ${room.id} hidden until ${id}.`,
-      `  Observe ${id}_seen at ${room.id} when searched(party, ${room.id}) and at(${id}_find, ${room.id}) ${q(h.found)}`
-      + ` teaches ${id}.`];
+    return this.kyr('hidden', { id, room: room.id, found: h.found, name: h.valuable.name, kind: h.valuable.id });
   }
 }

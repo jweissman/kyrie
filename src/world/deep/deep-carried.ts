@@ -1,8 +1,10 @@
+import text from '../../../data/generation/deep/carried.kyrt' with { type: 'text' };
 import table from '../../../data/generation/deep/hoards.json';
 import treasure from '../../../data/generation/tables/treasure.json';
 import type { DeepPurpose } from './deep-purposes';
 import { DeepRooms } from './deep-rooms';
 import { Stones } from './stones';
+import { KyrTemplates } from '../kyr-template';
 
 // What a band of newcomers to a deep site carries (OR-1622: newcomers moving into emptied rooms had brought nothing to
 // take), rolled on Deem's `carried` template by what kind of thing they are and how deep their level is
@@ -13,6 +15,7 @@ import { Stones } from './stones';
 export interface Carried { things: number; tier: string; coin: number }
 export class DeepCarried {
   static readonly q = JSON.stringify;
+  static readonly template = KyrTemplates.parse(text);
   static readonly kinds = new Set(Object.keys(treasure.carriedThings.groups));
   // The depths the template's tiers are written for; deeper is as the deepest.
   static readonly deepest = Object.keys(treasure.carriedTier.groups).length - 1;
@@ -42,11 +45,10 @@ export class DeepCarried {
     return things.length ? [...lines, ...this.dropped(at, things)] : lines;
   }
   static readonly said = 'What they had brought down with them lies where they fell.';
-  // Set down where they fall, in whichever room they had moved into.
+  // Set down where they fall, in whichever room they had moved into (data/generation/deep/carried.kyrt).
   private static dropped(at: { id: string; beyond: string; said?: string }, things: string[]): string[] {
     const { id, beyond } = at, moved = things.map(x => `Retract at(${x}, ${beyond}). Assert at(${x}, ?r).`).join(' ');
-    return [`  Relation ${id}_dropped().`,
-      `  Rule ${id}_drops when dead(${id}) and at(${id}, ?r) and distinct(?r, ${beyond}) and not ${id}_dropped()`
-        + ` says ${this.q(at.said ?? this.said)} { Assert ${id}_dropped(). ${moved} }`];
+    return KyrTemplates.declared(this.template.sections.flatMap(t => t.lines),
+      { id, beyond, said: at.said ?? this.said, moved }, 'deep carried');
   }
 }

@@ -1,0 +1,8 @@
+# carried: what a band of newcomers to a deep site brought down, set down where they fall.
+// A Kyr template (see src/world/kyr-template.ts), written for every band that moves into a deep site's emptied rooms
+// (see src/world/deep/deep-carried.ts, which rolls what they carry on Deem's `carried` template and names each thing).
+// {id} is the band's id, {beyond} the workings they wait in, {said} what is told as they fall, and {moved} the things
+// moved from the workings to the room where they fell, as Kyr's changes.
+--- dropped
+  Relation {id}_dropped().
+  Rule {id}_drops when dead({id}) and at({id}, ?r) and distinct(?r, {beyond}) and not {id}_dropped() says "{said}" { Assert {id}_dropped(). {!moved} }

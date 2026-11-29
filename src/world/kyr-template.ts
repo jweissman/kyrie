@@ -64,4 +64,9 @@ export class KyrTemplates {
   static declared(lines: string[], values: Record<string, string>, generator: string): string[] {
     return ModuleSource.filled(lines, values, this.fill(lines, values), { generator, construct: 'template' });
   }
+  // A group's sections of a template, all of them, declared so (a generator's Kyr moved into data: OR-2155).
+  static group(template: KyrTemplate, group: string, values: Record<string, string>, generator: string): string[] {
+    return this.declared(template.sections.filter(s => s.group === group).flatMap(s => s.lines), values,
+      `${generator} ${group}`);
+  }
 }

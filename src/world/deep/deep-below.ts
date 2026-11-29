@@ -1,4 +1,6 @@
 import below from '../../../data/generation/deep/below.json';
+import text from '../../../data/generation/deep/below.kyrt' with { type: 'text' };
+import { KyrTemplates } from '../kyr-template';
 import { Draw } from '../land/draw';
 import type { DeepLayout } from './deep-layout';
 import type { DeepGroup, DeepLevelSpec, DeepPurpose, DeepRole } from './deep-purposes';
@@ -24,6 +26,7 @@ interface Below {
 export class DeepBelow {
   static readonly file = below as unknown as Below;
   static readonly q = JSON.stringify;
+  static readonly template = KyrTemplates.parse(text);
   // The purpose with its level below: the file's level after the makers' last, reached from the room the purpose
   // names, its dwellers and its worst at the new depth. A purpose that names no way down is as it was.
   static extend(purpose: DeepPurpose): DeepPurpose {
@@ -42,12 +45,11 @@ export class DeepBelow {
     const level = layout.levels.find(l => l.id === `${layout.site}_${this.file.level.id}`);
     const den = level?.rooms.find(r => r.role === this.file.level.warden);
     if (!purpose.below || !level || !den) { return []; }
-    const w = new Draw(`${key}:below:warden`).pick(this.file.wardens), q = this.q, id = `${level.id}_warden`;
+    const w = new Draw(`${key}:below:warden`).pick(this.file.wardens), id = `${level.id}_warden`;
     const hoard = `${level.id}_hoard`, varied = (w.variations ?? []).map(v => ` Variant ${v}.`).join('');
-    return [`  Person ${id} ${q(w.label)} at ${den.id} { Role ${q(w.role)}. Species ${w.species}.${varied}`
-      + ` Numbers ${w.count}. Level ${w.level}. Temperament ${w.temperament}. Lair ${den.id}. }`,
-    `  Place ${hoard} "under the hoard" is room within ${level.id}.`,
-    `  Observe ${id}_hoard_seen at ${den.id} when able(${id}) ${q(this.file.hoard.seen)}.`,
+    return [...KyrTemplates.group(this.template, 'warden', { id, label: w.label, den: den.id, role: w.role,
+      species: String(w.species), varied, count: String(w.count), rank: String(w.level), temperament: w.temperament,
+      hoard, within: level.id, seen: this.file.hoard.seen }, 'deep below'),
     ...DeepSounds.lines(layout, { id, room: den.id, temperament: w.temperament, elite: true,
       kind: w.kind }),
     ...DeepCarried.lines({ id, beyond: hoard, purpose, key: `${key}:below:hoard`, kind: 'hoard', depth: level.index,
