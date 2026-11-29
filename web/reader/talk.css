@@ -56,10 +56,12 @@
 .lines .line.you.waiting::after { content: ' …'; }
 .lines .line.speech { font-size: 20.5px; line-height: 1.55; }
 .lines .line.telling, .lines .line.change { color: var(--ivory); }
-.lines .line.event, .lines .line.tally { font: 400 14.5px/1.45 var(--do); color: var(--dim); }
+/* One family for everything the flow says (the owner, 29 November: speech, italic narration, and "a completely
+   different font" for what was got had been three faces): the told face, roman, throughout; a deed's line quieter. */
+.lines .line.event, .lines .line.tally { font: 400 18px/1.5 var(--told); color: var(--dim); }
 /* Things learned: plain words under a neutral label, no Atlas tone beside them; what is learnt is the Book's note,
    its pip on the Book's mark (the owner, 25 November, OR-513). */
-.lines .line.learned { padding: 4px 0; font: 400 15px/1.45 var(--do); }
+.lines .line.learned { padding: 4px 0; font: 400 18px/1.5 var(--told); }
 .lines .line.learned b { display: block; font: 500 10.5px var(--do); letter-spacing: .2em; text-transform: uppercase;
   color: var(--dim); margin-bottom: 2px; }
 /* The next of things learned together goes on in the same block, under the one label. */
@@ -198,7 +200,7 @@
 .talk .dialogue .answer, .talk .dialogue .answer > .choosing { flex: none; max-height: none; overflow: visible;
   mask-image: none; }
 .talk .dialogue .answer { border-top: 0; padding: 10px 0 var(--safe-b); }
-.talk .lines .line.you { font: italic 400 18px/1.55 var(--told); letter-spacing: 0; color: var(--dim); margin-top: 22px; }
+.talk .lines .line.you { font: 400 18px/1.55 var(--told); letter-spacing: 0; color: var(--dim); margin-top: 22px; }
 .talk .lines .line.you::before { display: none; }
 .talk .lines .line.speech, .talk .lines .line.telling { font: 400 20px/1.55 var(--told); color: var(--ivory); }
 .talk .replies .row-key, .talk .leave .row-key { display: none; }

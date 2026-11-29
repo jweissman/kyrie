@@ -117,7 +117,7 @@ export class Act {
   static named(app: ReaderApp): Record<string, [string, string]> {
     const many = (app.state.frame?.screen.party.length ?? 0) > 1;
     return { company: [many ? 'Company' : 'Character', 'c'], journal: ['Notes', 'j'], pack: ['Pack', 'i'],
-      story: ['Story', 'h'] };
+      story: ['Log', 'h'] };
   }
   static Sheets({ app }: { app: ReaderApp }) {
     const named = Act.named(app);

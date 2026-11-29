@@ -50,7 +50,9 @@ describe('talking to Owain on the green', () => {
     for (const l of [...greeted, ...asked]) {
       expect(l.text).not.toMatch(/salter|notice is nailed|caulking|Gwil Pryce|Boats put in/);
     }
-    expect(asked.filter(l => l.kind === 'learned').map(l => l.text)).toEqual(['Owain: thirty-six crossed; four went into the Black Rhyne']);
+    // What it taught is the Book's, not said under his answer (the owner, 29 November: "you know now" optional).
+    expect(asked.filter(l => l.kind === 'learned')).toEqual([]);
+    expect(t.frame.leaf.exchange?.noted?.map(n => n.text)).toContain('Owain: thirty-six crossed; four went into the Black Rhyne');
     // His question, answered one way of three, and his answer to it plain.
     expect(t.replies()).toEqual(expect.arrayContaining(['Tell Owain nobody hangs a man for four head of cattle',
       'Tell Owain you will find the four', "Tell Owain you don't know"]));

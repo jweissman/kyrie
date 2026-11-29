@@ -190,15 +190,17 @@ export class Sheet {
     return story ? [...story, ...recent.filter(e => e.id > last)] : recent;
   }
   // Everything so far, place by place; what was said before is not set down again (the owner, 3 November: the same
-  // answer to the same question twice was two entries), only that it was.
+  // answer to the same question twice was two entries), only that it was. The engine's log (the owner, 29 November:
+  // "a separate 'engine log' where you can see game history for full details", reviewable from the Notes): what was
+  // told, and under it what was got and spent, the experience and the levels, which the flow no longer tells.
   private static story(entries: Entry[]) { return <Sheet.Story entries={entries} />; }
   static Story({ entries: all }: { entries: Entry[] }) {
     const [query, ask] = useState(''), entries = StorySearch.filter(all, query);
     let place = '';
     const told = new Set<string>();
     return (
-      <article className="story" aria-label="The story so far">
-        <h2>The story so far</h2>
+      <article className="story" aria-label="The log" data-region="log">
+        <h2>The log</h2>
         {/* Searched by the words, as the page's own find; a presentation operation, nothing in the game changes. */}
         <p className="story-search"><input type="search" value={query} placeholder="Search the story" aria-label="Search the story"
           data-action="story-search" onChange={e => ask(e.target.value)} />
@@ -212,7 +214,8 @@ export class Sheet {
           return <div key={e.id}>{chapter}
             {e.said && !Words.restates(Words.echo(Words.lastSaid(e.said)), e.lines[0])
               && <p className="you">{Words.echo(Words.lastSaid(e.said))}</p>}
-            {again ? <p className="again">The same as before.</p> : fresh.map((l, i) => <p key={i}><Told.Said text={l} /></p>)}</div>;
+            {again ? <p className="again">The same as before.</p> : fresh.map((l, i) => <p key={i}><Told.Said text={l} /></p>)}
+            {e.notes.map((n, i) => <p key={`n${i}`} className="logged">{Typography.curl(n.replace(/^◆ In the journal: /, 'Noted: '))}</p>)}</div>;
         }) : <p className="none">{query ? 'Nothing in the story says that.' : 'Nothing has happened yet.'}</p>}
       </article>
     );

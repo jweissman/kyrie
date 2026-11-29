@@ -9,7 +9,9 @@ import type { Screen, TargetRow } from '../ui/screen-types';
 import { ActionFeedbackView, type ActionFeedback } from './action-feedback';
 import { FictionalTime } from '../campaign/fictional-time';
 import { Typography } from './typography';
-import { Narration } from './narration'; import { LineMoments, type Typed } from './line-moments';
+import { Narration } from './narration';
+import { ScreenEconomy } from './screen-economy';
+import { LineMoments, type Typed } from './line-moments';
 import { Spoken } from './spoken'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
 import { Succession } from './succession'; import { Readings } from './readings';
@@ -29,6 +31,9 @@ import type { Glance as GlanceView } from './glance-types'; import type { Asked 
 // What it is besides, where it is a moment, a roll or a part of a view (see LineMoments).
 export interface ExchangeLine extends Typed {
   text: string; kind: 'speech' | 'telling' | 'event' | 'change' | 'fight' | 'roll' | 'opening' | 'revelation'; by?: string;
+  // An engine update (experience gained, a level, a thing or coin got: ScreenEconomy.update): the log's and the Book's,
+  // never said in the flow (the owner, 29 November), kept here for what reads the moment (a level's news).
+  update?: true;
 }
 // notes: in the narration's words, for the terminal; noted: the same by kind, for the page (AR-05).
 // aims: the aims it took up, by id with their words (the notes say them too, in the narration's words).
@@ -527,8 +532,10 @@ export class Narrator {
   private static spoken(campaign: Campaign, lines: ExchangeLine[], operator: Operator | undefined,
     at: { informant?: string; fight: boolean }): ReturnType<typeof SpeechOwed.told> {
     const id = operator?.speaker ?? at.informant;
-    return SpeechOwed.told(LineMoments.typed(Spoken.by(lines, campaign, operator)),
+    const told = SpeechOwed.told(LineMoments.typed(Spoken.by(lines, campaign, operator)),
       id ? { id, name: this.nameOf(campaign, id) } : undefined, at.fight);
+    // Each engine update marked as one (ExchangeLine.update), for the flow to leave to the log.
+    return { ...told, lines: told.lines.map(l => ScreenEconomy.update(l.text) ? { ...l, update: true as const } : l) };
   }
   private static nameOf(campaign: Campaign, id: string): string {
     return this.short(campaign.module.entities.find(e => e.id === id)?.name ?? id);

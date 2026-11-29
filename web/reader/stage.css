@@ -33,7 +33,7 @@
 .chapter { font: var(--type-kicker); letter-spacing: var(--track-kicker); text-transform: uppercase; color: var(--dim); margin: 0 0 8px; }
 .place { font: 300 clamp(30px, 3.4vw, 46px)/1.08 var(--do); letter-spacing: .01em; margin: 0 0 10px; text-wrap: balance;
   color: var(--ivory); }
-.dark-note { font: italic 400 19px/1.5 var(--told); color: var(--dim); }
+.dark-note { font: 400 19px/1.5 var(--told); color: var(--dim); }
 .establish > p { margin-bottom: .8em; }
 .establish > p:first-child { font-size: 20px; line-height: 1.6; }
 .recall { color: var(--dim); font-size: 16.5px; }
@@ -41,23 +41,22 @@
 .presence.quiet p { color: var(--dim); font-size: 16.5px; }
 .changed { margin: 22px 0; }
 .changed .label { color: var(--dim); }
-.changed p { font-style: italic; }
 .recap { margin: 0 0 22px; padding: 12px 16px; background: var(--raised); }
 .recap .last .at { color: var(--dim); font: 400 13px var(--do); margin-right: 6px; }
-.journey p, .travelled p { font-style: italic; color: var(--dim); }
+.journey p, .travelled p { color: var(--dim); }
 /* What has just happened, in its own words, under what the company did. */
 .happened { margin: 0 0 24px; }
-.happened .you { font: 500 12.5px/1.4 var(--do); letter-spacing: .08em; color: var(--dim); margin: 0 0 8px; }
+.happened .you { font: 400 17px/1.5 var(--told); color: var(--dim); margin: 0 0 8px; }
 .happened .you::before { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 9px 1px 1px;
   background: var(--accent); transform: rotate(45deg); }
 .happened .speech { font-size: 20px; line-height: 1.55; }
-.happened .change { font-style: italic; }
 .happened .opening { font-size: 19px; }
 /* A revelation (NAR-14): what an author marked as deserving the page to itself, set apart from the run of it. */
-/* Set apart by its size and its italic alone: text is text, no bar beside it (OR-513). */
+/* Set apart by its size and the room about it alone: text is text, no bar beside it (OR-513), and roman, as the
+   rest of the flow is (one family, the owner, 29 November). */
 .happened .revelation, .lines .line.revelation { margin: 20px 0; padding: 4px 0;
-  font-size: 19px; font-style: italic; }
-.happened .fight { font: 400 15.5px/1.45 var(--do); color: var(--dim); }
+  font-size: 19px; }
+.happened .fight { font: 400 17px/1.5 var(--told); color: var(--dim); }
 .happened.tone-fail p { color: var(--dim); }
 /* A fight ended and what came to be known are told plainly: red is for danger still to come, blue for no notice in
    general (the owner, 11 November late: a fight's end in a red edge, its new aims in a blue one inside it). */

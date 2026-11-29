@@ -1,5 +1,4 @@
 import { OpenCommand, type Receipt } from './open-command';
-import { AimSaid } from '../presentation/aim-said';
 import type { CreatureGenerationContext } from '../content';
 import { Costs } from '../costs';
 import { Campaign, type CampaignEvent, type CampaignSave } from '../campaign/campaign';
@@ -297,12 +296,11 @@ export class PlaySession {
     if (aim && !Undertakings.held(this.campaign).some(o => o.id === aim)) { throw new Error(`No aim ${aim} is held`); }
     Undertakings.follow(this.campaign, aim || undefined);
     this.steps.push({ command: `follow:${aim}`, digest: Digest.of(this.campaign) });
-    // The aim in the words the screen gives it (its aims are these), not a whole screen built for them: the page builds
-    // the screen as the command ends, and every follow had built it twice (OR-91).
-    const view = PlayerView.observe(this.campaign), aims = Undertakings.shown(this.campaign, view.objectives ?? [],
-      view.location?.id ?? '').aims, text = aims?.find(a => a.id === aim)?.text ?? aim;
+    // Told as the act it is, not by the aim's words again: the row taken said them, and the menu leads toward it in
+    // gold (the owner, 29 November: "If we're letting you take up that aim, and it's in the recommended action list,
+    // why also mention it in narration?"). Nor is a screen built for it (OR-91).
     return { action: 'follow', elapsed: 0, changes: [], result: 'success', combat: [],
-      response: aim ? `You set your mind to it: ${AimSaid.title(text)}.` : 'You set your mind to nothing in particular.' };
+      response: aim ? 'You set your mind to it.' : 'You set your mind to nothing in particular.' };
   }
   // A command of the session's own, no act of the world: an aim followed (follow:), or the focus (focus:…), whose
   // steps are kept as follow:'s are, so that a replay reaches the same focus; told as no event of the world.
