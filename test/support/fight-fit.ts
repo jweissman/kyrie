@@ -1,0 +1,157 @@
+/// <reference lib="dom" />
+import type { Page } from 'playwright-core';
+
+// Whether a fight fits its window (OR-4281): every card, every row and every word of it inside the window, and inside
+// each box that clips it. A box that hides what overflows it (overflow hidden or clip, an ellipsis) and cuts words is
+// a fault, as the window's edge is: the old census had exempted clipped text, which is how the owner's fight of 29
+// November, the company's cards run off the right edge, was missed. A box that scrolls on its own axis does not cut
+// what lies beyond its fold, which scrolling shows (its fade says it goes on); but a foe's name and intent are in view
+// as the fight is first drawn.
+export class FightFit {
+  static async faults(page: Page, whole = true, root = '.fight'): Promise<string[]> {
+    return page.evaluate(([whole, root]) => {
+      const out: string[] = [], W = innerWidth, H = innerHeight;
+      const fight = document.querySelector(root);
+      if (!fight) { return ['no fight drawn']; }
+      const name = (e: Element) => {
+        const text = (e.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 40);
+        return `${e.tagName.toLowerCase()}.${[...e.classList].join('.')} "${text}"`;
+      };
+      const shown = (e: Element) => {
+        const s = getComputedStyle(e), r = e.getBoundingClientRect();
+        return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+      };
+      // The leaves that carry words, each word's own extent (a text node's range, not its block's).
+      const words: [Element, DOMRect][] = [];
+      const walker = document.createTreeWalker(fight, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        if (!(n.textContent ?? '').trim() || !n.parentElement || !shown(n.parentElement)) { continue; }
+        // A part's dot, out of sight past its line's left edge by design where it begins a line (see fight.css).
+        if (n.parentElement.matches('.sep')) { continue; }
+        const range = document.createRange(); range.selectNodeContents(n);
+        for (const r of range.getClientRects()) { if (r.width > 0) { words.push([n.parentElement, r]); } }
+      }
+      const boxes: [Element, DOMRect][] = [...fight.querySelectorAll('.fighter, .hand-menu > *, .status > *, .beat, .turn')]
+        .filter(shown).map(e => [e, e.getBoundingClientRect()]);
+      // Its pseudo-element's label (the acting card's tag) is in its card's box above its edge.
+      const tags: [Element, DOMRect][] = [...fight.querySelectorAll('.fighter.acting')].map(e => {
+        const r = e.getBoundingClientRect(), s = getComputedStyle(e, '::before');
+        const right = parseFloat(s.right) || 0, w = parseFloat(s.width) || 0;
+        return [e, new DOMRect(r.right - right - w, r.top + (parseFloat(s.top) || 0), w, parseFloat(s.height) || 0)];
+      });
+      for (const [e, r] of [...words, ...boxes, ...tags]) {
+        if (r.left < -0.5 || r.right > W + 0.5) {
+          out.push(`past the window's ${r.left < 0 ? 'left' : 'right'} edge (${Math.round(r.left)}–${Math.round(r.right)} of ${W}): ${name(e)}`);
+          continue;
+        }
+        // Under the window's foot is a fault unless a box that scrolls holds it (its fold, which scrolling shows).
+        const scroller = (() => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) {
+          const y = getComputedStyle(a).overflowY; if (y === 'auto' || y === 'scroll') { return a; } } return undefined; })();
+        if (r.bottom > H + 0.5 && !(scroller && scroller.getBoundingClientRect().bottom <= H + 0.5)) {
+          out.push(`under the window's foot (${Math.round(r.bottom)} of ${H}): ${name(e)}`); continue;
+        }
+        // Each ancestor that clips: one that hides its overflow cuts, on either axis; one that scrolls cuts only across
+        // (what lies past its fold is clipped to it, for the boxes above it).
+        let top = r.top, bottom = r.bottom;
+        for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) {
+          const s = getComputedStyle(a), b = a.getBoundingClientRect();
+          const hides = (v: string) => v === 'hidden' || v === 'clip';
+          const x = s.overflowX !== 'visible';
+          const y = hides(s.overflowY);
+          if (s.overflowY === 'auto' || s.overflowY === 'scroll') {
+            top = Math.max(top, b.top); bottom = Math.min(bottom, b.bottom);
+            if (bottom <= top) { break; }
+          }
+          if (x && (r.left < b.left - 0.5 || r.right > b.right + 0.5)) {
+            out.push(`cut across by ${name(a).split(' "')[0]} (${Math.round(r.left)}–${Math.round(r.right)} in ${Math.round(b.left)}–${Math.round(b.right)}): ${name(e)}`);
+            break;
+          }
+          if (y && (top < b.top - 0.5 || bottom > b.bottom + 0.5)) {
+            out.push(`cut at the foot by ${name(a).split(' "')[0]} (${Math.round(bottom)} of ${Math.round(b.bottom)}): ${name(e)}`);
+            break;
+          }
+        }
+      }
+      // No words over others: each region's words clear of every other region's (the telling had run under the rows).
+      const regions = ['.beat', '.field', '.status', '.sides', '.turn', '.moves', '.zx-head', '.zx-region', '.zx-log', '.zx-rows',
+        '.zx-console', '.zx-text'];
+      const region = (e: Element) => regions.find(r => e.closest(r));
+      // Only what is in sight: words past a scrolling box's fold are under it, not over anything.
+      const sighted = words.flatMap(([e, r]): [Element, DOMRect][] => {
+        let top = r.top, bottom = r.bottom;
+        for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) {
+          if (getComputedStyle(a).overflowY === 'visible') { continue; }
+          const b = a.getBoundingClientRect();
+          top = Math.max(top, b.top); bottom = Math.min(bottom, b.bottom);
+        }
+        return bottom - top > 1 ? [[e, new DOMRect(r.left, top, r.width, bottom - top)]] : [];
+      });
+      for (let i = 0; i < sighted.length; i++) {
+        for (let j = i + 1; j < sighted.length; j++) {
+          const [ea, a] = sighted[i]!, [eb, b] = sighted[j]!;
+          if (region(ea) === region(eb)) { continue; }
+          if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) {
+            out.push(`words over words: ${name(ea)} and ${name(eb)}`);
+          }
+        }
+      }
+      // An ellipsis is words cut.
+      for (const e of fight.querySelectorAll('*')) {
+        const s = getComputedStyle(e);
+        if (shown(e) && s.textOverflow === 'ellipsis' && e.scrollWidth > e.clientWidth + 1) { out.push(`cut short: ${name(e)}`); }
+      }
+      // A foe's name and intent in view as the fight is first drawn, inside the field that holds them.
+      // The field: its own box on a wide screen, the sides' on a narrow one.
+      const field = [...document.querySelectorAll('.fight .field, .fight .sides')].map(e => e.getBoundingClientRect())
+        .find(r => r.height > 0);
+      for (const f of whole ? fight.querySelectorAll('.foes .fighter') : []) {
+        for (const part of f.querySelectorAll('.n b, .intent, [data-part="intent"]')) {
+          const r = part.getBoundingClientRect();
+          if (shown(part) && field && (r.bottom > Math.min(field.bottom, H) + 0.5 || r.top < field.top - 0.5)) {
+            out.push(`a foe's ${part.matches('.n b') ? 'name' : 'intent'} out of view (${Math.round(r.top)}–${Math.round(r.bottom)} in ${Math.round(field.top)}–${Math.round(field.bottom)}): ${name(part)}`);
+          }
+        }
+      }
+      // Every face wholly inside its card (the owner, 29 November: Naivara's circle had run past her card's foot).
+      for (const f of fight.querySelectorAll('.fighter')) {
+        const c = f.getBoundingClientRect();
+        for (const face of f.querySelectorAll('.face')) {
+          const r = face.getBoundingClientRect();
+          const edges = (b: DOMRect) => [b.left, b.top, b.right, b.bottom].map(Math.round);
+          if (shown(face) && (r.left < c.left - 0.5 || r.right > c.right + 0.5 || r.top < c.top - 0.5
+            || r.bottom > c.bottom + 0.5)) {
+            out.push(`a face out of its card (${edges(r).join(',')} in ${edges(c).join(',')}): ${name(f)}`);
+          }
+        }
+      }
+      return [...new Set(out)];
+    }, [whole, root] as const);
+  }
+  // Every card in view in the field as first drawn, none needing the field scrolled (the owner, 29 November: a fight
+  // of six against four fits the stage without scrolling, from 1366 by 650).
+  static async scrolled(page: Page): Promise<string[]> {
+    return page.evaluate(() => {
+      const field = [...document.querySelectorAll('.fight .field, .fight .sides')].map(e => e.getBoundingClientRect())
+        .find(r => r.height > 0)!;
+      return [...document.querySelectorAll('.fight .fighter')].filter(f => {
+        const r = f.getBoundingClientRect();
+        return r.bottom > Math.min(field.bottom, innerHeight) + 0.5;
+      }).map(f => `a card under the field's fold: ${(f.textContent ?? '').trim().slice(0, 30)}`);
+    });
+  }
+  // The cards' sizes, foe and friend: one box for both sides (the owner, 29 November).
+  static async sizes(page: Page): Promise<string[]> {
+    return page.evaluate(() => [...new Set([...document.querySelectorAll('.fight .fighter')]
+      .map(f => { const r = f.getBoundingClientRect(); return `${Math.round(r.width)}x${Math.round(r.height)}`; }))]);
+  }
+  // The room between the field of cards and the column beside it (the telling, the hand's rows): the layout's gap, not
+  // an empty track (the foes' track had stood 282 px wider than its cards, OR-4280).
+  static async gap(page: Page): Promise<number> {
+    return page.evaluate(() => {
+      const cards = [...document.querySelectorAll('.fight .fighter')].map(e => e.getBoundingClientRect().right);
+      const column = [...document.querySelectorAll('.fight .hand-menu > *, .fight .beat')].map(e =>
+        e.getBoundingClientRect().left + parseFloat(getComputedStyle(e).paddingLeft));
+      return Math.round(Math.min(...column) - Math.max(...cards));
+    });
+  }
+}

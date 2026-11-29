@@ -488,3 +488,40 @@ Feature: Rows, lenses and the frame
       then the Book, the thing and the fight told; the Spectrum's ZxScreen made a dress of PageFrame (its slots its
       regions), not a frame of its own
     When: M22-beta, Instruments
+
+  Scenario: a company of 1 against 1, at every size
+    Spec: test/fight-fit-browser.test.ts
+    In: a fight that fits its window
+    Test: a company of 1 against 1, at every size
+
+  Scenario: a company of 2 against 3, at every size
+    Spec: test/fight-fit-browser.test.ts
+    In: a fight that fits its window
+    Test: a company of 2 against 3, at every size
+
+  Scenario: a company of 3 against 5, at every size
+    Spec: test/fight-fit-browser.test.ts
+    In: a fight that fits its window
+    Test: a company of 3 against 5, at every size
+
+  @OR-4282 @P1 @requirement
+  Scenario: a company of 4 against 6, at every size
+    Spec: test/fight-fit-browser.test.ts
+    In: a fight that fits its window
+    Test: a company of 4 against 6, at every size
+    Status: closed (29 Nov, fightlayout-1129): one card's box for foe and friend (a face of --face square, the name,
+      how hurt beside the bar, two lines; one on a short stage), a modest size, so that six foes and four of the company
+      fit the stage unscrolled from 1366 by 650; a foe's likeness a plate of the face's size, no longer a tall portrait
+      card; what a foe shrugs off or fears said against each blow in the row that aims it, not on its card | the owner,
+      29 November, night: the foes' cards "should be 'the same' as the player card sizes, which we should keep
+      reasonable so we can pack more in for larger fights"
+
+  Scenario: a company of 1 against 6, at every size
+    Spec: test/fight-fit-browser.test.ts
+    In: a fight that fits its window
+    Test: a company of 1 against 6, at every size
+
+  Scenario: a company of 4 against 1, at every size
+    Spec: test/fight-fit-browser.test.ts
+    In: a fight that fits its window
+    Test: a company of 4 against 1, at every size

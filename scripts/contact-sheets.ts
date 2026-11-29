@@ -23,6 +23,7 @@ import { SheetCore } from './contact-sheet-core';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 import { SheetRail } from './contact-sheet-rail';
 import { SheetTurn } from './contact-sheet-turn';
+import { SheetFight } from './contact-sheet-fight';
 import { SheetUndercroft } from './contact-sheet-undercroft';
 import { SheetOpenings } from './contact-sheet-openings';
 import { SheetCallings } from './contact-sheet-callings';
@@ -36,12 +37,12 @@ export class ContactSheets {
   static readonly walks: [string, (run: SheetRun) => Promise<void>][] = [
     ['title', SheetWalks.title], ['make', SheetWalks.creation], ['kept', SheetWalks.kept], ['hour', SheetHour.walk],
     ['books', SheetWalks.books]];
-  // Walked only when asked for by name, held to no ratchet: the rail's own pages (OR-1880), the fight's turn (OR-1971),
-  // the undercroft's first minutes (OR-2320), the hole's and the ravine's (OR-2310), the callings' pages and figures
-  // (OR-2512, OR-2513, OR-2514).
+  // Walked only when asked for by name, held to no ratchet: the rail's own pages (OR-1880), the fight's turn
+  // (OR-1971), its layout (OR-4280), the undercroft's first minutes (OR-2320), the hole's and the ravine's (OR-2310),
+  // the callings' pages and figures (OR-2512, OR-2513, OR-2514).
   static readonly asked: [string, (run: SheetRun) => Promise<void>][] = [['rail', SheetRail.walk],
-    ['turn', SheetTurn.walk], ['undercroft', SheetUndercroft.walk], ['hole', SheetOpenings.walkHole],
-    ['ravine', SheetOpenings.walkRavine], ['callings', SheetCallings.walk],
+    ['turn', SheetTurn.walk], ['fight', SheetFight.walk], ['undercroft', SheetUndercroft.walk],
+    ['hole', SheetOpenings.walkHole], ['ravine', SheetOpenings.walkRavine], ['callings', SheetCallings.walk],
     ['standings', SheetStandings.walk]];
   // --core: the core pages alone, each at its full resolution, at a desk's, an upright tablet's and a phone's size, for
   // a design review (OR-1091: SheetCore); held to no ratchet, the whole run's to hold.
