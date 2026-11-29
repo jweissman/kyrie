@@ -4135,6 +4135,12 @@
    "pri": "P3",
    "why": "OR-2600's remainder: the voices of other shapes, no contract broken"
   },
+  "OR-2603": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "OR-2561's remainder: the reference widened further, no contract broken"
+  },
   "OR-2220": {
    "kind": "direction",
    "was": "defect",
