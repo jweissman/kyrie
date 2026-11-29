@@ -36,6 +36,7 @@ import { Spectrum } from './spectrum/spectrum';
 import { Stage } from './stage/stage';
 import { Attending } from '../../src/ui/attention';
 import { ArmedRow } from '../../src/frame/armed-row';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { GlanceStage } from './stage/glance';
 import { Folds } from './folds';
 
@@ -240,16 +241,17 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     else if (!this.state.unkept) { this.setState({ unkept: true }); }
   }
   private built?: { frame?: Frame; view: View; open: string[]; examined?: string; member: string; menu: Menu };
-  // What can be chosen now, built once for each frame, view, thing looked at, member shown and set of open choices: in
-  // a talk, the engine's question (its rows, as every client has them).
+  // What can be chosen now, drawn once for each frame, view, thing looked at, member shown and set of open choices:
+  // the engine's question as it is (QuestionMenu.drawn, OR-2803: a talk's rows, the resting scene's, a fight's hand,
+  // the pack and the company's pages), as every client has it.
   get menu(): Menu {
     const { frame, view, open, examined, member } = this.state, b = this.built;
     if (b && b.frame === frame && b.view === view && b.open === open && b.examined === examined && b.member === member) {
       return b.menu;
     }
-    const talked = view === 'here' && !frame?.combat && frame ? TalkQuestion.menu(frame) : undefined;
-    this.built = { frame, view, open, examined, member,
-      menu: talked ?? MenuModel.build(frame, view, open, { attention: ReaderApp.attending(this.state), member }) };
+    const thing = ReaderApp.attending(this.state);
+    this.built = { frame, view, open, examined, member, menu: QuestionMenu.drawn(frame, view, open,
+      { ...thing.kind === 'thing' ? { examined: thing.id } : {}, member }) };
     return this.built.menu;
   }
   // A choice made: what it opens is shown beneath it (or put away again); a fight goes on; or the company does it.
@@ -441,7 +443,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // A conversation goes on: what was open with someone (what to buy from them) stays open, if they are still there
   // with more to offer. Anything else is put away.
   private kept(next: Frame, attention: Attention): string[] {
-    const subjects = MenuModel.build(next, 'here', [], { attention }).scene?.subjects ?? [];
+    const subjects = QuestionMenu.drawn(next, 'here', [], attention.kind === 'thing' ? { examined: attention.id } : {})
+      .scene?.subjects ?? [];
     return this.state.open.filter(id => subjects.some(s => s.kind !== 'thing' && s.choices.some(c => c.id === id && c.children)));
   }
   readonly back = () => {
@@ -524,7 +527,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   inspect() {
     const s = this.state, menu = this.menu, frame = s.frame, command = frame?.question?.armed?.command;
     const armed = command ? Attending.all(menu.choices).find(c => c.command === command)
-      ?? ArmedRow.row(command, { ...frame.menu ? { menu: frame.menu } : {}, place: frame.question?.place?.rows ?? [] })
+      ?? ArmedRow.row(command, frame.question!)
       : undefined;
     const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', options: 'options', campaigns: 'campaigns',
       company: 'create', loading: 'create' }[s.phase]

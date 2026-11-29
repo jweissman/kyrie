@@ -6,7 +6,8 @@ import type { Choice } from '../../src/ui/choice-list';
 
 // The engine's side of a repeat (OR-2226; RepeatGuard): a hand's press of the act just answered, again back to back,
 // is not taken, and the frame is told again saying so; and every frame says of the act just done, where its menu
-// offers it again, that it is held to be done again (Frame.repeat), which every client reads.
+// offers it again (its question's resting scene), that it is held to be done again (Frame.repeat), which every
+// client reads.
 export class EngineRepeat {
   constructor(private readonly session: () => PlaySession | undefined, private readonly settled: () => Frame) {}
   // The frame told again in place of a refused press; nothing where the command is to be done.
@@ -17,7 +18,7 @@ export class EngineRepeat {
   }
   // What a frame says of the act just done: held to be done again, where it is offered again.
   hint(frame: Frame) {
-    const command = this.session()?.repeats.again(c => EngineRepeat.offers(frame.menu?.choices ?? [], c));
+    const command = this.session()?.repeats.again(c => EngineRepeat.offers(frame.question?.resting?.choices ?? [], c));
     if (command) { frame.repeat = { command, press: Presses.hold(RepeatGuard.hint) }; } else { delete frame.repeat; }
   }
   private static offers(choices: Choice[], command: string): boolean {

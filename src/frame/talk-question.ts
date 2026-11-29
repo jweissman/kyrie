@@ -17,8 +17,8 @@ import { PlayerFrame } from '../presentation/player-frame';
 import { SpeechOwed } from '../presentation/speech-owed';
 import type { PlaceAsked } from './place-question';
 import type { Depth } from './row-depth';
-import type { SheetNode } from './sheet-tree';
-import type { MenuMarks } from './menu-tree';
+import type { Books, SheetNode } from './sheet-tree';
+import type { MenuMarks, Resting } from './menu-tree';
 import type { WayNode } from './place-ways';
 
 // The question asked from the focus, on every frame (OR-1451, engine-focus.md §4): the focus, and while it is a talk,
@@ -35,9 +35,12 @@ import type { WayNode } from './place-ways';
 // from these (OR-2803), never from the frame's menu.
 // ways: every way from here, with what goes by it and its marks (PlaceWays), whatever the focus, where the frame's menu
 // is had: the page's Go…, its ways lens and its rail read them as they are (OR-2803).
+// resting: the resting scene's menu (its rows, sections, scene, the journeys and the places about, what the glance
+// leads with and where each row is drawn: MenuTree), and books, the pack and each of the company's own page
+// (SheetTree.books): a client draws them as they are, with the folds it has open (QuestionMenu.drawn, OR-2803).
 export interface Question {
   focus: Focus; talk?: TalkAsked; place?: PlaceAsked; fight?: SheetNode; armed?: Armed; marks?: MenuMarks;
-  ways?: WayNode[];
+  ways?: WayNode[]; resting?: Resting; books?: Books;
 }
 export interface Armed { command: string; said: string }
 // A conversation's question: whom, what has passed (its lines), and what can be said now, in the order it is drawn

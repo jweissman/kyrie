@@ -3,6 +3,8 @@ import { Tiny } from '../support/tiny';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { Fold } from '../../src/presentation/fold';
+import { MenuModel, type View } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import type { Frame } from '../../src/creation/protocol';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import { PlaceMark } from '../../web/reader/stage/place-mark';
@@ -14,7 +16,8 @@ import { ChoiceRow } from '../../web/reader/stage/choice-row';
 // One Question on the frame (OR-2803): what a client reads of the resting scene is the question's, the frame's menu
 // (Frame.menu) to be retired once nothing reads it. Each slice moves one kind of it into the question: first the
 // scene's marks (Question.marks: the place's own, the map's, each row's, each lens's), the same whatever the focus;
-// then every way from here (Question.ways, PlaceWays).
+// then every way from here (Question.ways, PlaceWays); then the resting scene's menu and the books (Question.resting,
+// Question.books), which the page draws as they are (QuestionMenu.drawn), never building its own from the frame.
 // Setting-independent: a lane with a tablet to read, a way on and someone to talk to, on the kernel.
 const lane = `
   Place lane "the lane" is room at 0, 0 outdoors.
@@ -68,5 +71,25 @@ describe('one question on the frame', () => {
     const look = framed.menu.choices.filter(c => /#look$/.test(c.id));
     expect(AtHand.leaves(page, { choices: look } as never)).toEqual(look.flatMap(c => marks.rows[c.id] ?? []));
     expect(AtHand.leaves(page, { choices: look } as never).length).toBeGreaterThan(0);
+  });
+  it('carries the resting scene\'s menu and the books, which the page draws as the frame\'s menu had them', async () => {
+    const t = await Tiny.start(lane, { horizon: ['probing'] });
+    const at = asked(t), { marks, ways, books, ...resting } = at.framed.menu;
+    expect([at.question.marks, at.question.ways]).toEqual([marks, ways]);
+    expect(at.question.resting).toEqual(resting);
+    expect(at.question.books).toBe(books!);
+    const frame = { ...at.framed, question: at.question } as Frame, only = { ...frame, menu: undefined } as never;
+    for (const view of ['here', 'pack', 'company'] as View[]) {
+      expect(QuestionMenu.drawn(only, view, [])).toEqual(MenuModel.build(frame, view, []));
+    }
+    const tablet = /^(.+)#look$/.exec(resting.choices.find(c => /tablet#look$/.test(c.id))!.id)![1]!;
+    expect(QuestionMenu.drawn(only, 'here', [], { examined: tablet })).toEqual(MenuModel.build(frame, 'here', [],
+      { attention: { kind: 'thing', id: tablet } }));
+    expect(QuestionMenu.drawn(only, 'here', [], { examined: tablet }).examined?.subject.id).toBe(tablet);
+    const who = t.screen.people[0]!.id;
+    await t.session.perform(`focus:talk:${who}`);
+    const talk = asked(t), talking = { ...talk.framed, question: talk.question } as Frame;
+    expect(QuestionMenu.drawn({ ...talking, menu: undefined } as never, 'here', [])).toEqual(MenuModel.build(talking,
+      'here', [], { attention: { kind: 'person', id: who } }));
   });
 });

@@ -44,9 +44,11 @@ describe('the same act twice by a hand, back to back', () => {
   it('says in the frame that the act just done, offered again, is held to repeat; refused, told so', async () => {
     let now = 0;
     const guard = new RepeatGuard(() => now), session = { repeats: guard } as unknown as PlaySession;
-    const menu = (...commands: string[]) => ({ choices: [{ id: 'wait…', label: 'Wait…', children: commands.map(command =>
-      ({ id: command, label: command, command }) as Choice) }] }) as unknown as Frame['menu'];
-    let shown: Frame = { menu: menu('wait', 'rest') } as Frame;
+    // The question's resting scene (OR-2803), with the act among its rows.
+    const asked = (...commands: string[]) => ({ resting: { choices: [{ id: 'wait…', label: 'Wait…',
+      children: commands.map(command => ({ id: command, label: command, command }) as Choice) }] } }) as unknown as
+      Frame['question'];
+    let shown: Frame = { question: asked('wait', 'rest') } as Frame;
     const repeats = new EngineRepeat(() => session, () => { repeats.hint(shown); return shown; });
     guard.answered('wait');
     repeats.hint(shown);
@@ -60,7 +62,7 @@ describe('the same act twice by a hand, back to back', () => {
     now += RepeatGuard.window;
     expect(repeats.pressed({ kind: 'perform', command: 'wait', hand: true })).toBeUndefined();
     // Where the act is offered no more, nothing is said of it.
-    shown = { menu: menu('rest') } as Frame;
+    shown = { question: asked('rest') } as Frame;
     repeats.hint(shown);
     expect(shown.repeat).toBeUndefined();
   });

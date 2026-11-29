@@ -2,7 +2,7 @@ import type { Choice, Section } from '../ui/choice-list';
 import { SheetTree } from './sheet-tree';
 import { ChoiceTree } from '../ui/choice-tree';
 import { SceneModel, type Scene } from '../ui/scene';
-import { Attending, type Attention, type Examined, type Talk } from '../ui/attention';
+import type { Attention, Examined, Talk } from '../ui/attention';
 import type { Frame } from '../creation/protocol';
 import type { Glance, Promoted } from '../presentation/glance-types';
 import { Words } from '../presentation/words';
@@ -12,6 +12,7 @@ import { Leaving } from '../presentation/leaving';
 import { MenuTree } from './menu-tree';
 import { TalkQuestion } from './talk-question';
 import { Surfaces } from '../presentation/surfaces';
+import { QuestionMenu } from './question-menu';
 
 // A journey under way: from where, to where, by what way and how long. Said while the engine works it out, never
 // held on the screen for its own sake.
@@ -42,6 +43,8 @@ export interface Sheets { look: string[]; ways: string[]; more: string[] }
 export class MenuModel {
   // A person attended to is the engine's question of a talk with them (TalkQuestion, OR-1455): the page keeps nothing
   // of what was asked, heard or traded; a census asks another page of it, or its trade, as the session would.
+  // The frame's menu read whole, for the specs and censuses that hold it to the question a client draws (the page draws
+  // the question: QuestionMenu.drawn, OR-2803).
   static build(frame: Frame | undefined, view: View, open: string[],
     at: { attention?: Attention; member?: string; page?: number; trading?: boolean } = {}): Menu {
     const { attention, member } = at;
@@ -52,14 +55,13 @@ export class MenuModel {
       const attended = attention?.kind === 'person' ? TalkQuestion.menu({ screen: frame.screen,
         question: MenuTree.question(frame, { kind: 'talk', with: attention.id, page: at.page ?? 0,
           trading: !!at.trading }) }) : attention?.kind === 'thing'
-        ? this.examining(SceneModel.build(frame.screen), opened, attention.id) : undefined;
+        ? QuestionMenu.examining(SceneModel.build(frame.screen), opened, attention.id) : undefined;
       return attended ?? MenuTree.opened(frame.menu, opened);
     }
     // A fight's hand, the pack or one of the company's page: the frame's own node, its folds as they are open
     // (SheetTree, OR-2062).
-    const books = frame.menu?.books, who = member && books?.company[member] ? member : frame.screen.party[0]?.id;
-    return SheetTree.opened(frame.combat ? frame.question?.fight : view === 'pack' ? books?.pack
-      : books?.company[who ?? ''], opened);
+    return SheetTree.opened(frame.combat ? frame.question?.fight
+      : QuestionMenu.book(frame.menu?.books, frame.screen, view, member), opened);
   }
   // The place, and after its ways out, the places the company knows the way to and could set out for. A level's
   // development is spent in the character, where what each way of spending it changes is said: here it is only said
@@ -273,13 +275,6 @@ export class MenuModel {
   }
   // Something looked at: what can be done with it, by kind, and turning away (the page's own until OR-1452). The scene
   // is kept whole, so what is said is said to them by name.
-  private static examining(scene: Scene, opened: Set<string>, id: string): Menu | undefined {
-    const examined = Attending.thing(scene, id);
-    const choices = examined && [...examined.groups.flatMap(g => g.choices.flatMap(c => this.unfold(c, opened))),
-      examined.back];
-    return examined && { scene, examined, choices: choices!, sections: examined.groups.map(g => ({ id: g.title,
-      title: g.title, tone: 'thing' as const, glyph: '·', choices: g.choices })) };
-  }
   private static unfold(c: Choice, open: Set<string>): Choice[] {
     return [c, ...open.has(c.id) && c.children ? c.children.flatMap(k => this.unfold(k, open)) : []];
   }
