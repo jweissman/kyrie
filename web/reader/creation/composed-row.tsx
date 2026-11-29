@@ -33,6 +33,7 @@ export class ComposedRow {
     return <ChoiceRow.Button className={`composed-row${chosen || taken ? ' chosen' : ''}`} data={{ option: option.id }} own={own}
       plain={chosen || taken ? 'chosen' : 'neutral'}
       label={Typography.curl(option.name)} {...option.glyph ? { glyph: option.glyph } : {}}
+      {...option.figure ? { figure: option.figure } : {}}
       aside={Typography.curl(option.shut ?? option.aside ?? '')} extra={children} {...n !== undefined ? { number: n } : {}} />;
   }
   // What a choice's control does, whatever it is drawn as (a row, a figure: FigureCard): considered as the hand or the

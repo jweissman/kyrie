@@ -9,7 +9,8 @@ export class LifeCard {
   static View({ portrait }: { portrait: Portrait }) {
     return <aside className="creation-entry creation-life" data-region="life" aria-label="Your character">
       <dl>{portrait.facts.map(f => <div key={f.head}><dt>{f.head}</dt>
-        <dd>{f.figure && <Figures.View figure={f.figure} className="figure life-figure" />}{Typography.curl(f.value)}</dd></div>)}</dl>
+        <dd>{f.figure && <Figures.View figure={f.figure} size="icon" className="life-figure" />}
+          {Typography.curl(f.value)}</dd></div>)}</dl>
     </aside>;
   }
 }

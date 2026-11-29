@@ -3,6 +3,8 @@ import type { Choice } from '../../../src/ui/choice-list';
 import { Act, type Draw } from './act';
 import type { Attested } from '../../../src/presentation/attest';
 import { Glyphs } from '../creation/glyphs';
+import { Figures } from '../creation/figures';
+import type { Figure } from '../../../src/creation/protocol';
 import { RowWords } from './row-words';
 import { RowAside } from './row-aside';
 
@@ -26,6 +28,8 @@ export interface RowParts {
   // RowDepths), on its words' title, in plain words; more: on a touch screen, the way to it beside its words, in its
   // key's slot (SecondLook.Mark, OR-2270).
   look?: string; more?: ReactNode;
+  // A calling's figure before its words, the design system's at its icon size (FigureMark, OR-2512), in the row's ink.
+  figure?: Figure;
 }
 export class ChoiceRow {
   static readonly cls = 'choice-row';
@@ -43,14 +47,16 @@ export class ChoiceRow {
   // row with none, an arrow at its left instead, had been drawn beside the menu).
   // No number is drawn (the Spectrum's lesson, OR-2555: the numbers had been the loudest thing in the menu, louder
   // than the colour): the indicator is the row's one mark, and its key stays an unseen shortcut, said in Help.
-  static Parts({ indicator, plain, label, aside, extra, glyph, look, more }: RowParts) {
+  static Parts({ indicator, plain, label, aside, extra, glyph, look, more, figure }: RowParts) {
     const fill = indicator?.tone ? `var(--tone-${indicator.tone})` : ChoiceRow.plains[plain ?? 'neutral'];
     return <>
       <i className={`prism-bar row-mark${!indicator?.tone && (plain ?? 'neutral') === 'neutral' ? ' neutral' : ''}`}
         style={{ '--prism': fill } as CSSProperties} data-witness={indicator?.witnesses.map(w => w.id).join(' ') || undefined}
         {...indicator?.tone ? { role: 'img', 'aria-label': indicator.words } : { 'aria-hidden': true }} />
       {/* A companion is its icon alone, beside the words, wherever the row's indicator has one (TP-03). */}
-      <span className="n row-label" {...look ? { title: look } : {}}>{glyph && <Glyphs.View id={glyph} className="row-glyph" />}{label}
+      <span className="n row-label" {...look ? { title: look } : {}}>{figure
+        ? <Figures.View figure={figure} size="icon" className="row-figure" />
+        : glyph && <Glyphs.View id={glyph} className="row-glyph" />}{label}
         {indicator?.companion && <Glyphs.View id="companion" className="led-icon" label="could join you" />}</span>
       {aside && <RowAside.View>{aside}</RowAside.View>}
       {extra}

@@ -58,7 +58,7 @@ export class Ident {
         </div>
         <div className="stab stab-game">
           <span className="game-figure" style={delay(Ident.at.figure)}>
-            <Figures.View figure={figure} className="figure" fill={`url(#${Ident.prism})`} apart="ident"
+            <Figures.View figure={figure} size="whole" className="figure" fill={`url(#${Ident.prism})`} apart="ident"
               defs={<linearGradient id={Ident.prism} x1="0" y1="0" x2="1" y2="1">
                 {Ident.tones.map((t, i) => <stop key={t} offset={i / (Ident.tones.length - 1)}
                   style={{ stopColor: `var(--tone-${t})` }} />)}</linearGradient>} /></span>

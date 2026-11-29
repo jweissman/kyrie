@@ -47,6 +47,7 @@ describe('Interface › The phases of creation', () => {
     const html = renderToStaticMarkup(createElement(StagesRail.View, { stages, label: 'stages', go: () => undefined }));
     // A tick for each step of each phase, two lit done, one here; the figure in the calling's phase, by its own mask.
     expect((html.match(/<i data-step=/g) ?? []).length).toBe(stages.flatMap(s => s.steps!).length);
-    expect(html).toMatch(/data-phase="calling".*class="figure stage-figure".*mask id="stage-callings-1"/);
+    expect(html).toMatch(
+      /data-phase="calling".*class="calling-figure figure-tiny stage-figure".*mask id="stage-callings-1"/);
   });
 });
