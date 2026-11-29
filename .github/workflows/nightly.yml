@@ -269,11 +269,11 @@ jobs:
         continue-on-error: true
         with: { name: "paintings-readings-${{ github.run_attempt }}", path: kyrie/quantity-paintings.json, if-no-files-found: ignore }
   # The Kyr lint: every campaign held to errors and recommended content to warnings too; the drawn worlds a1, iscoed
-  # and kite held to errors, their warnings told in the log.
+  # and kite held to errors, their warnings told in the log. Then the reference interpreter beside the runtime.
   kyr-lint:
     name: "2 · kyr lint, campaigns and drawn worlds"
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -294,6 +294,16 @@ jobs:
       - run: bin/kyrie lint
       - if: always()
         run: bin/kyrie lint --world a1 --world iscoed --world kite
+      # Kyr's reference interpreter beside the runtime (OR-2561): every tiny world the fragment specs start, played on
+      # both by the same steps and compared after each, held to its ratchet (scripts/kyr-oracle.baseline.json: the
+      # agreeing no fewer, none differing). The specs' own failures are the suite's to say; this reads the verdicts.
+      - name: The reference beside the runtime
+        if: always()
+        run: |
+          files=$(grep -rl 'Tiny.start' test/small test/features | sort | tr '\n' ' ')
+          test -n "$files" || { echo "no fragment specs"; exit 1; }
+          KYR_ORACLE=oracle.jsonl bun test --timeout=30000 $files > oracle.log 2>&1 || true
+          bun scripts/kyr-oracle.ts oracle.jsonl --check
   # 3. Simulated play: players of every temper through the game's own offered commands and journeys, every step held
   # to what play must keep true; a failure is written with what makes it again. Evidence until a night has seen it
   # green (continue-on-error), then a gate.
