@@ -1,0 +1,32 @@
+Module labour "Work by the day" {
+  // What a body can hire on for in the town the life begins in (doc/design/direction-2026-11-29-standing.md), by the
+  // day at the store and by the afternoon at the house. It pays a little, takes its hours and spends the worker's
+  // strength: fatigue, six points to a day's waking, and a body spent is weary until it has slept (needs.kyr's weary,
+  // which a bed or a camp lifts). A weary body is not taken on. Beneath a house (station.kyr's genteel). Every coin
+  // earned so is wages, all told (a commoner is vouched for on them).
+  Entity party: group "You".
+  Place shop "the store" is room. Place taproom "the house" is room.
+  Entity storekeeper: group "the store-keeper". Entity housekeeper: group "the house's keeper".
+  Measure fatigue(group). Measure toiledFrom(group).
+  Rule spent when sleeps(?g) and fatigue(?g) >= 6 and lastSlept(?g) <= toiledFrom(?g) and not weary(?g) says "Your back aches and your hands are raw. Nobody will take you on again until you have slept." { Assert weary(?g). }
+  Rule slept_off when sleeps(?g) and fatigue(?g) > 0 and lastSlept(?g) > toiledFrom(?g) { Set fatigue(?g) to 0. }
+  Action hire_store(actor: group, site: place) "Hire on at the store for the day, 3 coin" {
+    Description "A day's carrying and stacking, paid at the end of it.".
+    Requires able(actor) and at(actor, site) and at(actor, shop) and able(storekeeper) and at(storekeeper, shop)
+      and not dark() and not weary(actor) and not genteel(actor) and quantity(storekeeper, gold) >= 3.
+    Time 48.
+    On success { Increase quantity(actor, gold) by 3. Decrease quantity(storekeeper, gold) by 3. Increase wages(actor) by 3.
+      Increase fatigue(actor) by 4. Set toiledFrom(actor) to lastSlept(actor). }
+    Result "You carry sacks in from the cart and stack them till the light goes. {storekeeper} counts three coin into your hand.".
+  }
+  Action split_wood(actor: group, site: place) "Split wood for the house's fire, 2 coin" {
+    Description "An afternoon at the chopping block behind the house.".
+    Requires able(actor) and at(actor, site) and at(actor, taproom) and able(housekeeper) and at(housekeeper, taproom)
+      and not weary(actor) and not genteel(actor) and quantity(housekeeper, gold) >= 2.
+    Time 24.
+    On success { Increase quantity(actor, gold) by 2. Decrease quantity(housekeeper, gold) by 2. Increase wages(actor) by 2.
+      Increase fatigue(actor) by 2. Set toiledFrom(actor) to lastSlept(actor). }
+    Result "You split a stack of logs and carry them in. Your shoulders ache. {housekeeper} pays you two coin.".
+  }
+  Goal false.
+}

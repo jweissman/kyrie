@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "about": "The prince's standing: a name spoken well of, and a claim to prove by a deed below the ground by the tenth day.",
+  "source": "prince.kyr",
+  "rules": [
+    "world",
+    "bonds"
+  ],
+  "globals": [
+    "party"
+  ],
+  "imports": [
+    "party",
+    "home",
+    "deep",
+    "storekeeper",
+    "housekeeper",
+    "shrinekeeper"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    },
+    "home": {
+      "type": "place"
+    },
+    "deep": {
+      "type": "place"
+    },
+    "storekeeper": {
+      "type": "group"
+    },
+    "housekeeper": {
+      "type": "group"
+    },
+    "shrinekeeper": {
+      "type": "group"
+    }
+  }
+}

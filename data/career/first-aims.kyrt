@@ -29,13 +29,14 @@ Module first_aims "First aims" {
 // travellers sit; then, where Dun Rìerdan is not yet learnt of, the green, where the Rì's proclamation is posted under
 // the town's notices. Each is of the one story (aims__), so the one followed goes on into the next as it arises
 // (Undertakings.after); each is held only while the whole is not achieved, which is what the Notes read its parts from
-// (AimParts).
+// (AimParts). None is offered a commoner (station.kyr's lowly): the heroic undertakings open once the life is
+// vouched for (doc/design/direction-2026-11-29-standing.md).
 --- body aims
   Milestone oriented "found your feet in {region}" worth 100 when {!parts}.
-  Objective orient when ({!any}) and not achieved(oriented) and not achieved(dungeon_explored) toward {first} "Find your feet in {region}: go down into the workings under {home}, find someone who will go with you{far}.".
-  Objective help when ({!any}) and not achieved(oriented) and achieved(dungeon_explored) and not achieved(help_gained) toward company "Find your feet in {region}: find someone who will go with you{far}.".
+  Objective orient when ({!any}) and not lowly(party) and not achieved(oriented) and not achieved(dungeon_explored) toward {first} "Find your feet in {region}: go down into the workings under {home}, find someone who will go with you{far}.".
+  Objective help when ({!any}) and not lowly(party) and not achieved(oriented) and achieved(dungeon_explored) and not achieved(help_gained) toward company "Find your feet in {region}: find someone who will go with you{far}.".
 --- body farther if career
-  Objective far when ({!any}) and not achieved(oriented) and achieved(dungeon_explored) and achieved(help_gained) and not achieved(far_learnt) toward posted "Find your feet in {region}: learn where Dun Rìerdan lies, from the Rì's proclamation under the notices in {home}.".
+  Objective far when ({!any}) and not lowly(party) and not achieved(oriented) and achieved(dungeon_explored) and achieved(help_gained) and not achieved(far_learnt) toward posted "Find your feet in {region}: learn where Dun Rìerdan lies, from the Rì's proclamation under the notices in {home}.".
 --- body told
   Event oriented_told when achieved(oriented) "You have found your feet in {region}: its workings, a friend on the road, and the way the world goes on beyond it.".
   Goal false.

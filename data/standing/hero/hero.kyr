@@ -1,0 +1,6 @@
+Module standing "A hero" {
+  // Today's start (doc/design/direction-2026-11-29-standing.md): every undertaking open, and no clock but the world's.
+  Entity party: group "You".
+  Initially Assert stationOf(party, station_hero).
+  Goal false.
+}

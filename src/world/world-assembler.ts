@@ -98,8 +98,9 @@ export class WorldAssembler {
     region.calendar = RegionWeather.year(new Expressions(RandomStreams.key(seed, 'world', 'calendar')));
     // One protagonist, with an origin in this world; or a company, each with an old acquaintance somewhere in it.
     const origin = options.origin ? (await Origins.load(base)).find(o => o.manifest.id === options.origin) : undefined;
-    const party = origin ? [Origins.protagonist(origin.manifest, (options.party ?? this.fixture)[0]!,
-      { chosen: !!options.party, region, placements })] : options.party ?? this.fixture;
+    // Outfitted by the standing the life begins in (a commoner's own knife: Standings).
+    const party = origin ? [WorldStart.kit(Origins.protagonist(origin.manifest, (options.party ?? this.fixture)[0]!,
+      { chosen: !!options.party, region, placements }))] : options.party ?? this.fixture;
     const contacts = origin ? [] : this.contacts(region, party, seed);
     const slug = seed.replace(/[^A-Za-z0-9]/g, '').slice(0, 24) || 'world', root = `world-${slug}`;
     const files: Record<string, string> = {};
@@ -115,7 +116,7 @@ export class WorldAssembler {
       root, files, modules });
     const path = base.resolve(`${root}.campaign.json`);
     const framework = options.framework === null ? [] : await this.framework(base, region, options.framework);
-    const company = { size: party.length, contacts, ...told ? { start: told.start, coin: told.coin } : {} };
+    const company = { size: party.length, contacts, ...WorldStart.started(told, origin && party[0]) };
     this.write(region, { files, root, placements, company, vocabulary });
     const kits = framework.map(k => ({ ...k, optional: true }));
     // What the inn's count says of the places the kits make their own, written once they are placed (FH-24).

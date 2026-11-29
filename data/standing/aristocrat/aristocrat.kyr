@@ -1,0 +1,22 @@
+Module standing "An aristocrat" {
+  // A house's name and its coin, and its debt (doc/design/direction-2026-11-29-standing.md). The town's three know the
+  // house from the first (said by a rule, since they are the region's). On the fifth day the creditor's man comes:
+  // met, the purse pays it; unmet, the house's name is lost and the life is a commoner's from that evening.
+  Entity party: group "You".
+  Place home "the town" is room.
+  Entity storekeeper: group "the store-keeper". Entity housekeeper: group "the house's keeper". Entity shrinekeeper: group "the shrine's keeper".
+  Initially Assert stationOf(party, station_aristocrat).
+  Relation named(group).
+  Rule name_known when not named(party) { Assert named(party). Set standingWith(storekeeper, party) to 1.
+    Set standingWith(housekeeper, party) to 1. Set standingWith(shrinekeeper, party) to 1. }
+  Entity debt: fact "Your house owes its creditor 100 coin. The creditor's man comes for it on the fifth day.".
+  Initially Assert established(debt). Initially Assert knows(party, debt).
+  Relation called(group).
+  Objective house_debt when stationOf(party, station_aristocrat) and not called(party) "Keep 100 coin for your house's creditor. His man comes on the fifth day.".
+  Event debt_met when watch(clock) >= 576 and not called(party) and stationOf(party, station_aristocrat) and quantity(party, gold) >= 100 "The creditor's man finds you and holds out his hand. You count a hundred coin into it, and he goes." then {
+    Assert called(party). Decrease quantity(party, gold) by 100. }
+  Event debt_unmet when watch(clock) >= 576 and not called(party) and stationOf(party, station_aristocrat) and quantity(party, gold) < 100 "The creditor's man comes for the hundred coin, and you do not have it. By evening {home} knows your house is ruined. Nobody makes way for you now." then {
+    Assert called(party). Retract stationOf(party, station_aristocrat). Assert stationOf(party, station_commoner).
+    Set standingWith(storekeeper, party) to 0. Set standingWith(housekeeper, party) to 0. Set standingWith(shrinekeeper, party) to 0. }
+  Goal false.
+}

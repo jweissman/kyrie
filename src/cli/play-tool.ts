@@ -9,6 +9,7 @@
 // PlayParts).
 //   bin/kyrie play <campaign.json | module.kyr> [--seed s] [--steps steps.json] [--probe "..."]... [step ...]
 //   bin/kyrie play --world <seed> [--origin debt [--chain salvage|carry|recover]] [--as elf/ranger/Aud]
+//     [--standing commoner|hero|aristocrat|prince]
 //     [--opening adit|none] [step ...]  (a stock opening begun in first, see StockOpenings: a scripted life --as begins
 //     in none unless asked; one made by creation, in its country's own)
 //   bin/kyrie play scene|character <id> --in <adventure> [--context <name>] [step ...]
@@ -45,7 +46,7 @@ export class PlayTool {
     const flags = new Map<string, string[]>(), rest: string[] = [];
     for (let i = 0; i < args.length; i++) {
       const a = args[i]!;
-      const flag = /^--(seed|steps|probe|world|origin|as|in|context|keep|roll|chain|opening|people)$/.exec(a);
+      const flag = /^--(seed|steps|probe|world|origin|as|in|context|keep|roll|chain|opening|people|standing)$/.exec(a);
       if (flag) { flags.set(flag[1]!, [...flags.get(flag[1]!) ?? [], args[++i] ?? '']); }
       else if (['--choices', '--profile', '--earned', '--strict-atlas', '--whole'].includes(a)) { flags.set(a.slice(2), ['yes']); }
       else { rest.push(a); }
@@ -55,7 +56,7 @@ export class PlayTool {
       context: flags.get('context')?.[0] } : undefined;
     return { campaign: world || part ? undefined : rest[0], steps: world ? rest : rest.slice(part ? 2 : 1), world, part,
       origin: flags.get('origin')?.[0], as: flags.get('as')?.[0], chain: flags.get('chain')?.[0],
-      opening: flags.get('opening')?.[0], people: flags.get('people')?.[0],
+      opening: flags.get('opening')?.[0], people: flags.get('people')?.[0], standing: flags.get('standing')?.[0],
       seed: flags.get('seed')?.[0] ?? 'journey', file: flags.get('steps')?.[0], probes: flags.get('probe') ?? [],
       choices: flags.has('choices'), keep: flags.get('keep')?.[0], profile: flags.has('profile'), earned: flags.has('earned'),
       strict: flags.has('strict-atlas'), whole: flags.has('whole'),
@@ -94,8 +95,9 @@ export class PlayTool {
       return { journey: await Journey.start(o.campaign!, o.seed, party), lead: [], source: NodeBundleSource.shared };
     }
     // Who --as names is made as creation makes them: the world's rolls placed where the calling wants them (CL-08).
+    // --standing: the lot it begins in (Standings: commoner, hero, aristocrat, prince).
     const one = { name, raceId, classId, rolled: Creation.rolled(o.world, classId),
-      ...backgroundId ? { backgroundId } : {} };
+      ...backgroundId ? { backgroundId } : {}, ...o.standing ? { standing: o.standing } : {} };
     // A life made by creation begins in its country's opening; one scripted --as, only in one asked for by name.
     const opening = made || o.opening ? StockOpenings.chosen(o.world, o.opening) : undefined;
     // Its far placements held back until neared or shown, as every client begins a life (PendingPlacements, OR-1822):
@@ -117,7 +119,7 @@ export class PlayTool {
   // check's roll, the steps) is not of it.
   static ask(o: ReturnType<typeof PlayTool.parse>, made?: CreatureGenerationContext): unknown[] {
     return ['play', o.world, o.as ?? null, o.origin ?? null, o.chain ?? null, o.opening ?? null, o.whole,
-      made ?? null];
+      made ?? null, ...o.standing ? [o.standing] : []];
   }
   // The start kept for these options, taken up, its country beyond drawn as a drawn world's is (see DrawnWorld).
   private static async snapshot(o: ReturnType<typeof PlayTool.parse>, made?: CreatureGenerationContext)

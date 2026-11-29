@@ -57,6 +57,9 @@ export type CreatureGenerationContext = Partial<Record<Attribute, number>> & {
   perk?: string;
   // The black card chosen at creation (the arcana: data/catalog/items/arcana.json), carried from the first, worn.
   charm?: string;
+  // The standing chosen at creation (data/standing/standings.json): the lot the life begins in, its station
+  // a fact of the world (see Standings). Unsaid, a hero's.
+  standing?: string;
   // A kind with Hit Dice has their listed average, unless its dice are rolled from its own seed (the SRD adaptation
   // briefing, §1: an optional rolled-monster mode, the same expression thrown).
   hitPoints?: 'listed' | 'rolled';
