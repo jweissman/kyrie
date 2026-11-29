@@ -71,9 +71,8 @@ export class ZxPlay {
       const way = (leaf.moved ? leaf.journey ?? [] : []).map(t => ({ text: ZxPages.plain(t), kind: 'journey' }));
       return [...error, ...way, ...dark, ...place, ...about, ...goal, ...happened];
     }
-    return [...error, ...happened, ...dark, ...place.slice(0, 1).map(l => ({ ...l, text: ZxPlay.first(l.text) }))];
+    return [...error, ...happened, ...dark, ...place.slice(0, 1)];
   }
-  static first(text: string): string { return /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text; }
   // Someone talked with: their likeness where they have one, else the place's; the exchange's last lines; the
   // talk's question (TalkQuestion: an answer owed, what can be said, Trade, the leave).
   static talk(app: ReaderApp): ZxParts {
