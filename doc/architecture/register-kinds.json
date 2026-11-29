@@ -3391,6 +3391,48 @@
    "pri": "P3",
    "why": "29 Nov: the filter's measured time against the brief's target of a few milliseconds; nothing a player meets is broken"
   },
+  "OR-2553": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's request for the Spectrum's sound, built; nothing a player met was broken"
+  },
+  "OR-2554": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "29 Nov: the owner's asks for the Spectrum's frame after playing it (numbers, the bar, the painting, the diamond), built"
+  },
+  "OR-2555": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a lesson from the Spectrum proposed for the painted page; no contract broken"
+  },
+  "OR-2556": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a lesson from the Spectrum proposed for the painted page; no contract broken"
+  },
+  "OR-2557": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a lesson from the Spectrum proposed for the painted page; no contract broken"
+  },
+  "OR-2558": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a lesson from the Spectrum proposed for the painted page; no contract broken"
+  },
+  "OR-2559": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "29 Nov: the owner's asks (the Spectrum the default, its console themed), built; nothing a player met was broken"
+  },
   "OR-1842": {
    "kind": "direction",
    "was": "defect",
@@ -4683,7 +4725,9 @@
   "OR-2411": "TB-09",
   "OR-2412": "TB-09",
   "OR-2413": "TB-09",
-  "OR-2416": "TB-09"
+  "OR-2416": "TB-09",
+  "OR-2551": "TB-09",
+  "OR-2558": "OR-2551"
  },
  "OR-1490": {
   "kind": "defect",
