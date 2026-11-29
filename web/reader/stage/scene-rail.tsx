@@ -208,11 +208,11 @@ export class SceneRail {
   // the journeys the map itself is for), never inferred apart from it (the owner's trust contracts, 18 November, C:
   // "Put away the map" had been blank beside a place with something to do).
   static local(app: ReaderApp): Attested | undefined {
-    return Fold.mark(app.state.frame?.menu.marks.local ?? [], Guidance.shown(app));
+    return Fold.mark(app.state.frame?.question?.marks?.local ?? [], Guidance.shown(app));
   }
   // The map's mark: the aim's gold where a journey across the country is its next step (that journey its one leaf).
   static map(app: ReaderApp): Attested | undefined {
-    const mark = Fold.mark(app.state.frame?.menu.marks.map ?? [], Guidance.shown(app));
+    const mark = Fold.mark(app.state.frame?.question?.marks?.map ?? [], Guidance.shown(app));
     return mark?.tone === 'gold' ? mark : undefined;
   }
   static mapLit(app: ReaderApp): boolean { return !!SceneRail.map(app); }

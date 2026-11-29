@@ -39,4 +39,7 @@ describe('what a client decides for itself', () => {
   it('no web/ file pages creation\'s cards or makes its ways out (OR-2411)', () => {
     expect(ClientDecisions.total(now, 'creation')).toBe(0);
   });
+  it('no web/ file reads the scene\'s marks from the frame\'s menu rather than the question (OR-2803)', () => {
+    expect(ClientDecisions.total(now, 'marks')).toBe(0);
+  });
 });

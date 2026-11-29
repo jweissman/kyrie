@@ -116,7 +116,7 @@ export class ThreeClients {
   // A focus as the harness compares it: the place, or whom the company talks with.
   private static focus(f?: Question['focus']): string { return f?.kind === 'talk' ? `person:${f.with}` : 'place'; }
   private pageRows(): Record<string, string[]> {
-    const m = this.menu(), marks = this.page.frame.menu.marks, talk = this.page.frame.question?.talk;
+    const m = this.menu(), marks = this.page.frame.question!.marks!, talk = this.page.frame.question?.talk;
     // A kind's row on the place's page turns to its own pages (OR-1495), a row of the question's as the others have it.
     const place = this.page.frame.question?.place;
     const kinds = place ? PlaceQuestion.paged(place).filter(r => r.command.startsWith('focus:'))

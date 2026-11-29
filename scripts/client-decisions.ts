@@ -39,6 +39,10 @@ export class ClientDecisions {
     // OR-2411: creation's cards paged, and its ways out (Back, Another country, Set out now) drawn, by a client.
     creation: { why: 'creation\'s cards paged or its ways out made by a client (CreationPages, OR-2411)',
       at: /['"](Set out now|Another country)['"]|\(more \+ from\)|\(paging\.page \+ from\)/g },
+    // OR-2803, its first slice: the scene's marks (the place's, the map's, each row's, each lens's) read from the
+    // frame's menu (Frame.menu), not the question (Question.marks), which is to be the one thing on the frame.
+    marks: { why: 'the scene\'s marks read from the frame\'s menu, not the question (Question.marks, OR-2803)',
+      at: /\bmenu\??!?\.marks\b/g },
   };
   static count(root = '.'): Counts {
     const out: Counts = {};

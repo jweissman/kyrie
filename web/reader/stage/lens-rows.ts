@@ -64,9 +64,9 @@ export class LensRows {
   // lens's own command for it, so that what the opener is led for is found on it (AT-07: the gathered tablets plain).
   // A row that opens rows of its own (a talk, a thing's look) is marked by the fold of those rows, never by its own
   // reasons (Fold; AT-07 I1, I2): what it says is in it, is.
-  // The frame holds each (MenuTree's marks): the page reads them.
+  // The question holds each (its marks, MenuTree's): the page reads them.
   static leaves(app: ReaderApp, lens: Lens, id: string): Leaf[] {
-    return app.state.frame?.menu.marks.lensed[lens]?.[id] ?? [];
+    return app.state.frame?.question?.marks?.lensed[lens]?.[id] ?? [];
   }
   // The witnesses of a way or thing's rows in the lens (its choice, or the acts done to it): a tile over the painting
   // is marked by these where the lens is what opens, never by a derivation of its own.

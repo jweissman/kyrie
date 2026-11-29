@@ -198,7 +198,9 @@ Feature: Rows, lenses and the frame
       leads, leading, said, overland, destinations, around: MapMenu, NextPull, Told). Then, once no web/ file reads
       frame.menu or calls MenuModel.build (a kind of the census at 0), Frame.menu and MenuModel.build are retired,
       EngineRepeat and the parity census reading the question
-    Status: open (29 Nov)
+    Status: open (29 Nov), advanced (arch3-1129): (1) the marks are the question's (Question.marks, the resting
+      scene's whatever the focus), every client drawing them from it (test/small/one-question;
+      test/small/client-decisions, kind marks: no web/ file reads them from frame.menu, 14 to 0)
     When: M22-beta, Instruments
 
   @OR-149 @P1 @requirement

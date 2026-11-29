@@ -100,7 +100,7 @@ export class ZxPlay {
     return { kind: 'scene', id: `thing:${ex.subject.id}:${frame.screen.elapsed}`, ...ZxPlay.head(app, frame),
       ...ZxPlay.picture(frame), title: ZxPages.plain(ex.subject.name),
       lines: (ex.subject.says ?? []).map(t => ({ text: ZxPages.plain(t) })),
-      rows: choices.map(c => ZxPlay.row(app, c, { marks: frame.menu.marks.rows, depths: undefined })), lit: 0,
+      rows: choices.map(c => ZxPlay.row(app, c, { marks: frame.question?.marks?.rows ?? {}, depths: undefined })), lit: 0,
       back: app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
 }

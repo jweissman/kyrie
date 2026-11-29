@@ -60,7 +60,7 @@ export class GoldFollower {
     const act = gold.find(x => x.row.command && !x.row.command.startsWith('focus:'))?.row;
     const opener = gold.find(x => !x.row.command && x.row.children?.length)?.row;
     const inside = opener ? this.flat(opener.children!).filter(c => c.command) : [];
-    const within = inside.find(c => Fold.mark(f.menu.marks.within[c.id] ?? [], true)?.tone === 'gold') ?? inside[0];
+    const within = inside.find(c => Fold.mark(f.question?.marks?.within[c.id] ?? [], true)?.tone === 'gold') ?? inside[0];
     const page = gold.find(x => x.row.command?.startsWith('focus:'))?.row;
     const follow = rows.find(x => x.row.command?.startsWith('follow:'))?.row;
     const leave = f.question?.talk ? rows.find(x => /^take_leave\(/.test(x.row.command ?? ''))?.row : undefined;

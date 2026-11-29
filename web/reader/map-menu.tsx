@@ -29,7 +29,7 @@ export class MapMenu {
     // The journey's own, and the place's aim's step beside it, as the frame holds them (MenuMarks.journeys): since a
     // row past the four has its witness, a journey's own (what it is for) had hidden the aim's gold its place carries
     // (follow-offered, 19 November).
-    const indicator = Fold.mark(app.state.frame?.menu?.marks.journeys?.[act] ?? [], Guidance.shown(app));
+    const indicator = Fold.mark(app.state.frame?.question?.marks?.journeys?.[act] ?? [], Guidance.shown(app));
     return indicator?.tone === 'gold' ? { indicator } : { plain: 'neutral' };
   }
   // Put away the map: the tone of what the place it returns to leads with (SceneRail.local), never its own colour.
