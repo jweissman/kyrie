@@ -4986,6 +4986,18 @@
    "was": "defect",
    "pri": "P3",
    "why": "29 Nov: the Spectrum's depth words a second derivation of the engine's Depth.said, the same words today; no contract broken"
+  },
+  "OR-2540": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "The lookbook's census: pages drawn outside the one frame, ratcheted to fall; the move through PageFrame is wanted work, each page playing as before"
+  },
+  "OR-2541": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "OR-543's remainder: the terrains in the lookbook, a design instrument"
   }
  },
  "blockedBy": {
@@ -5068,6 +5080,7 @@
   "OR-2412": "TB-09",
   "OR-2413": "TB-09",
   "OR-2416": "TB-09",
-  "OR-2551": "TB-09"
+  "OR-2551": "TB-09",
+  "OR-2542": "OR-2411"
  }
 }

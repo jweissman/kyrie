@@ -411,3 +411,29 @@ Feature: Rows, lenses and the frame
     Spec: test/features/interface/mono-lessons.pin.test.ts
     In: Interface › The Spectrum's lessons on the painted page
     Test: says a considered row's second look in one reserved line of fixed height, never under the row
+
+  Scenario: draws every element by the game's own component, by import
+    Spec: test/small/lookbook.test.ts
+    In: the lookbook
+    Test: draws every element by the game's own component, by import
+
+  Scenario: counts what does not go through the one frame, and the count only falls
+    Spec: test/small/lookbook.test.ts
+    In: the lookbook
+    Test: counts what does not go through the one frame, and the count only falls
+
+  @OR-2540 @P2 @requirement
+  Scenario: Fourteen pages and parts are drawn outside the one frame
+    Wanted: Fourteen pages and parts are drawn outside the one frame (the lookbook's census, doc/lookbook/frame-census.json):
+      the resting scene (WorldStage), the place's glance page (PlaceStage), a thing looked at (ThingStage), the Book
+      and the end of a life (BookStage), a fight told by its end (FightStage.Told) and the Spectrum's screen and boot
+      make their pages themselves, marking PageFrame's slots by hand or not at all (the resting scene's rail carries
+      no rail slot); the campaigns' and an authored company's pages draw no frame; and the place-mark, the stages
+      rail, the creation card and the calling's figure are drawn by the painted page alone. Wanted: each page drawn by
+      PageFrame.View (the Spectrum's screen its dress of it), the census falling to none | lookbook-1129, 29 November
+    Status: open (29 Nov): the census's count only falls (test/small/lookbook); each page moved through the frame is
+      one divergence fewer, written by `bin/kyrie lookbook`
+    How: the frame's slots given what WorldStage lays out today (its painting, head, told column, menu and rail),
+      then the Book, the thing and the fight told; the Spectrum's ZxScreen made a dress of PageFrame (its slots its
+      regions), not a frame of its own
+    When: M22-beta, Instruments

@@ -102,7 +102,25 @@ Feature: Paintings and portraits
       regression check too), the colour Atlas with each tone's meaning and where it may appear, and each terrain with
       a representative hex as the board draws it, its paintings by light and weather, and what is likely found there
       from the generation tables. The terrains are also in the Encyclopedia, from the same data | the owner, 25 Nov
-    Status: open (25 Nov)
+    Status: closed (29 Nov, lookbook-1129): `bin/kyrie lookbook [--html dir]` plays one fixed Kyr fragment through the
+      engine's own host (EngineHost.adopt) and keeps its frames as the lookbook's rows (web/lookbook/rows.generated.json);
+      every frame and element is drawn from them by the game's own page and components, in both clients, its markup
+      kept in doc/lookbook/specimens.html; the palette from Emphasis with the colour grammar; the one frame outlined;
+      published at out/site/lookbook beside the handbooks. The terrains are OR-2541's
+    Spec: test/small/lookbook.test.ts
+    In: the lookbook
+    Test: builds: its rows are the engine's answers now, and its specimens what the components draw of them now
+    When: M22-beta, presentation
+
+  @OR-2541 @P3 @direction
+  Scenario: The lookbook's terrains
+    Wanted: The lookbook's terrains (OR-543's third part): each terrain's representative hex as the board draws it,
+      its paintings by light and weather (Scenery's variants, the weather-free fallback where none), and what is
+      likely found there from the generation tables, drawn in the lookbook from the same data as the Encyclopedia |
+      lookbook-1129, 29 November
+    Status: open (29 Nov)
+    How: a terrain section of web/lookbook drawn from the engine's tables and the paintings' corpus (no hand list),
+      each terrain a specimen of the board's hex and Scenery's choices at each light and sky
     When: M22-beta, presentation
 
   @OR-2626 @P2 @requirement

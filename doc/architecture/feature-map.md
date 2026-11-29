@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 465 pins (434 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 754 live rows, 299 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 465 pins (434 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 757 live rows, 302 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -995,7 +995,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 17 met · 32 wanted · 28 defects
+- **Rows, lenses and the frame** · represented · 19 met · 33 wanted · 28 defects
   - ✓ holds the page from the take until the engine's next screen, the keys' choosing kept from it
   - ✓ lets go when the control taken is gone, and not for another control gone
   - ✓ is never left held: with no answer it lets go at its time, and says so for a while
@@ -1042,6 +1042,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2428 P3: The page still says one thing of the dark in its own words: to a company the engine says has no…
   - requirement OR-1884 P2: The compass as an instrument of its own: today it is the places lens's mark (its rows the ways out…
   - requirement OR-1881 P3: An illiterate character has no book, not even of themselves (the owner, 27 November, late):…
+  - requirement OR-2540 P2: Fourteen pages and parts are drawn outside the one frame (the lookbook's census,…
 - **Free-form input** · no representative · 0 met · 2 wanted · 1 defects
   - ○ an act typed in the player's own words, outside the four, is understood or refused
   - requirement OR-361 P2: Free-form input: the capability as its pins hold it (an act typed in the player's own words,…
@@ -1051,7 +1052,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 64 met · 8 wanted · 2 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 64 met · 8 wanted · 5 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1140,7 +1141,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Pictures
 
-- **Paintings and portraits** · represented · 12 met · 12 wanted · 11 defects
+- **Paintings and portraits** · represented · 13 met · 12 wanted · 11 defects
   - ✓ is the same for the same name, whatever the order of the paintings, and spread among them
   - ✓ keeps everyone's portrait when one is painted later, but whoever it is drawn for
   - ✓ sets out in the face creation showed
@@ -1158,7 +1159,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-467 P3: A place's painting chosen by its kind is not held to its family (Scenery.of picks from the…
   - direction OR-471 P3: A valley in rain: the valley's family (scene-valley, -spring, -summer, -autumn, -night) has no…
   - direction OR-523 P3: The page's small copies of the paintings (web/reader/paintings, some 1 250 files) are generated…
-  - direction OR-543 P3: A lookbook (the owner, 25 November): `bin/kyrie lookbook` writes a design manual beside the…
+  - direction OR-2541 P3: The lookbook's terrains (OR-543's third part): each terrain's representative hex as the board…
   - requirement OR-2626 P2: A lizardfolk has no face: the player characters' corpus (data/paintings/pcs.json) paints humans,…
   - requirement OR-2700 P3: Elf men have one portrait of the cleric, the ranger and the commoner, where every other calling of…
   - requirement OR-2701 P3: The peoples painted one to a sheet are painted as one sitter, mostly a woman: the fishfolk,…
@@ -1355,12 +1356,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **The oracle: what is seen, for a developer** · represented · 2 met · 0 wanted · 0 defects
   - ✓ is the engine's report: the seed, the commit, the place and the last act's command and timings
   - ✓ is offered by the page only in a dev build, on this machine, or under ?oracle
-- **Documentation and the register** · represented · 1 met · 1 wanted · 1 defects
-  - requirement OR-2102 P3: The feature map is a markdown file: the owner asks to see it as a web page, beside the lookbook…
+- **Documentation and the register** · represented · 2 met · 0 wanted · 1 defects
 
 ## Negative space
 
-### Common blockers (14)
+### Common blockers (15)
 
 Rows that, done, would retire many at once (register-kinds.json's blockedBy), by how many they block.
 
@@ -1392,6 +1392,8 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
   - OR-1720 (Dungeons and sites)
 - **WM-06** :  · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
+- **OR-2411** P2: Creation's paging and its edge are the page's: a step's cards are shown four at a time, three and More… where there are more (ComposedCreation.Options), and… · blocks 1 (0 P0/P1) over 1 capabilities
+  - OR-2542 (The Spectrum: the player descaled, a rendering option)
 
 ### Capabilities without a representative (195)
 

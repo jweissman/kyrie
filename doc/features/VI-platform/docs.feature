@@ -14,7 +14,11 @@ Feature: Documentation and the register
     Wanted: The feature map is a markdown file: the owner asks to see it as a web page, beside the lookbook (OR-543),
       read top-down with its aspects, capabilities, pins, rows and negative space | the owner, 28 November
       (`scripts/support health`: "good information but hardly human readable")
-    Status: open (28 Nov)
-    How: acceptance: `bun scripts/feature-map.ts --html` writes a page published with the handbooks (or beside the
-      lookbook), drawn from feature-map.json and the register alone, failing when stale like the markdown
+    Status: closed (29 Nov, lookbook-1129): `bun scripts/feature-map.ts --html <file>` (scripts/feature-map-page.tsx)
+      draws the tree from FeatureMap.data() alone on the backstage's folio, each capability opened to its pins and
+      rows, then the negative space; the site's build publishes it at lookbook/feature-map.html, linked from the
+      lookbook
+    Spec: test/small/feature-map-page.test.ts
+    In: the feature map's page
+    Test: draws every capability of the tree, each aspect, and the negative space
     When: M22-beta, Instruments
