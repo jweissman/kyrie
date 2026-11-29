@@ -13,6 +13,8 @@
 #   OB-05), not the runner on a revision built here; the browser's libraries as the host needs them (LD_LIBRARY_PATH).
 #   With --creation <seed> the life is made through the creation page's own rows, drawn by the seed, and with
 #   --origin <id> made so in that reason (OR-1972: "A new life, at once" always begins the brothers' errand).
+# --query '?client=spec': the Spectrum, the default client, read from its title (scripts/cold-play/spectrum-runner.ts);
+#   unasked, the painted page.
 # --opening <id>: the life begun in that stock opening (the undercroft: OR-2320), on the page (its ?stock=) or the
 #   runner here (bin/kyrie run --opening), the factor of the openings experiment (OR-2311).
 set -euo pipefail

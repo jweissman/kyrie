@@ -161,3 +161,16 @@ Feature: Markets and prices
     Status: open (17 Nov)
     How: a finding for the slice's salt road
     When: M22, trade
+
+  @OR-2963 @P2 @requirement
+  Scenario: A store's trade leads with what it sells, not with the company's own kit
+    Wanted: A store's trade leads with what it sells, not with selling what the company wields and wears: at Cedric's
+      store (s0) the first of ten pages is four Sell rows, a battleaxe, chain mail, a torch and a ten-foot pole, and the
+      counter begins on the second, so an aim-follower took it for a store with nothing to buy (cold round D1, T13);
+      a careful reader paged through all ten and back to find selling again (D2, T11 to T16 and T36 to T48) |
+      cold rounds D1 (the Spectrum) and D2 (the painted page), 29 November
+    Status: open (29 Nov)
+    How: TradeQuestion.rows orders the sales first (src/frame/trade-question.ts); the counter first (or what the
+      company came for, an aim's want, then the counter), the sales after it, each still a page at a time, held by a
+      case of test/small/trade-question for both clients
+    When: M22-beta, Game

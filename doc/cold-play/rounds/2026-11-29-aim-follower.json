@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-29",
+  "sha": "2323756271e041c33600897821cdfaed9c57efaf",
+  "kind": "aim-follower",
+  "session": "cold-D1-2026-11-29T14:16Z",
+  "rubric": {
+    "id": "first-hour",
+    "version": "1"
+  },
+  "criteria": {
+    "beginning": {
+      "score": 4,
+      "max": 4
+    },
+    "agency": {
+      "score": 3,
+      "max": 4
+    },
+    "trust": {
+      "score": 3,
+      "max": 4
+    },
+    "discovery": {
+      "score": 4,
+      "max": 4
+    },
+    "continuation": {
+      "score": 3,
+      "max": 4
+    }
+  },
+  "total": 85,
+  "clarity": 8,
+  "wantingToGoOn": 8,
+  "moves": 80,
+  "fictionalTime": "8:00 a.m. to 2:58 p.m. of day 1, in a storm above ground (the stair at 9:27, the errand seen through at 12:50, the back-stone at 2:58)",
+  "client": "the Spectrum (the default rendering; ?client=spec)",
+  "configuration": {
+    "agent": "claude -p (Claude Code 2.1.312 native binary)",
+    "model": "claude-sonnet-5-5",
+    "tools": [
+      "send.sh",
+      "show.py (by path)"
+    ],
+    "prompt": "scripts/cold-play.sh on cold-1129 (regimen v1, --kind; the page runner's Spectrum reader, scripts/cold-play/spectrum-runner.ts, written for this round: the runner had read only the painted page)"
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "audit": "The lead checked the citations against out.jsonl. 80 moves sent, three refused as not on the page (T40 'go', T53 a travel row from the page before, T70 'fight:auto' after the fight was won). The agent could not write log.md or report.md (the files did not exist, and its tools allow Edit only); its report is its reply, kept as report.md, with no think-aloud log. Beginning 4 holds (T1-4: two rows to the first goal, the letter to Hadrian and her way to the stones). Agency 3 holds (T33 drawing the dead out to fight them at the forecourt, T42-43 the glyph unsaid of five ways past it, T45-46 the robbers talked round, T62-66 the switch looked at and prodded with the pole). Trust 3 is kept, though two of its citations are the instrument's, not the game's: T60's 'id mismatched its label' is the runner's id (the row's command) beside the engine's intent, and defect 9 (the third zombie's gauge hidden, T33) was the runner's own: it said each distinct line of a page once, so the third foe's bar, the same as the first's, was dropped (OR-2967, mended on this branch before round D2). Its T76 citation holds in part: the seven coin were told, but only after Back, and the examined thing's page never says what came of the act done to it (OR-2961; the mirror at T51 too). No score is moved. Discovery 4 holds (T17-18 the humming stone, T32 and T43 the glyph read as a word and unsaid, T47-49 the casket's riddle, T62 the hidden switch by search). Continuation 3 holds, on a concrete reason: the jar of day Hadrian named (T57) and the jammed counterweight at the back-stone, with the foot of the stair below (T77). Not filed: the gold to the landing (T8: the aim led way by way, the field path Hadrian named, while a journey row went to the stones at once; by design), 'Births and burials' (T5: the thin first town, by design), the torch spent by the copying (T25: warned, 'The torch has 50 minutes left: it will give out first. Choose it again to do it.', and chosen again).",
+  "filed": [
+    "OR-2960",
+    "OR-2961",
+    "OR-2962",
+    "OR-2963",
+    "OR-2964",
+    "OR-2965",
+    "OR-2966",
+    "OR-2967",
+    "OR-2969"
+  ],
+  "evidence": [
+    "doc/cold-play/rounds/2026-11-29-aim-follower/out.jsonl",
+    "doc/cold-play/rounds/2026-11-29-aim-follower/lines.txt",
+    "doc/cold-play/rounds/2026-11-29-aim-follower/report.md",
+    "doc/cold-play/rounds/2026-11-29-aim-follower/played.txt",
+    "doc/cold-play/rounds/2026-11-29-aim-follower/prompt.md"
+  ]
+}

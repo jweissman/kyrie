@@ -5,14 +5,15 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 468 pins (437 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 763 live rows, 302 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 494 pins (463 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 772 live rows, 305 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
 ### Scenes and their acts
 
-- **Acts offered in a scene** · represented · 5 met · 1 wanted · 2 defects
+- **Acts offered in a scene** · represented · 1 met · 2 wanted · 2 defects
   - requirement OR-1102 P2: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target>…
+  - requirement OR-2966 P2: In someone's own store or house, they are among the four: standing in Cedric's store (s0) the four…
 - **Looking, searching and reading a place** · represented · 1 met · 8 wanted · 3 defects
   - ○ a second look or search at a place gives something its first look did not
   - ○ every layer (world, country, region, hex, building) has its icon, shown where it is named
@@ -132,7 +133,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
-- **Fights that cost** · represented · 18 met · 16 wanted · 19 defects
+- **Fights that cost** · represented · 18 met · 16 wanted · 20 defects
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
@@ -293,7 +294,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-386 P3: The owner's "calculations on demand" (OR-307): the folio writes no modifier beside a value, and…
   - requirement OR-2521 P2: A path to companionship with the dealer in what the woods give (Orym on s1938, Finnan on s0), as…
   - requirement OR-2522 P2: A shrine-keeper whose people the setting lets be no cleric (a halfling, as Samwise on s0) joins…
-- **Each calling with something of its own** · represented · 20 met · 0 wanted · 0 defects
+- **Each calling with something of its own** · represented · 20 met · 1 wanted · 0 defects
   - ✓ as a warrior: down under the stones, sweeping and cleaving
   - ✓ as a mage: down under the stones, with Light to see by
   - ✓ as a thief: down under the stones, still standing, never led into words that could cost her life
@@ -314,6 +315,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ offers a mage neither the force nor the catch, and a thief the catch
   - ✓ leads a seer's ward before the way down into a level not seen, and the way once it is raised
   - ✓ leads no ward where nothing new lies on the way, nor for a calling without one
+  - requirement OR-2519 P3: The mage's ways read as the catalog's second-person blurbs on its page ("You are skilled in…
 - **Levels and growth** · represented · 1 met · 3 wanted · 0 defects
   - ○ a level gained opens a way to talk, climb, decipher or slip past that was shut before
   - requirement OR-1246 P2: Perks of the Atlas's tones earn lenses (a perception perk the look lens, a trade perk a trade…
@@ -348,7 +350,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Trade
 
-- **Markets and prices** · represented · 4 met · 13 wanted · 2 defects
+- **Markets and prices** · represented · 4 met · 14 wanted · 2 defects
   - requirement BO-12 P1: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over…
   - requirement OR-1440 P1: Five expeditions on the reference seed prepare and go about much the same way (the economy…
   - direction OR-678 P1: Progression and economy (the owner's playtest, 25 November): little treasure, nothing to spend it…
@@ -362,6 +364,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-610 P2: A domain-tier buyer, and something to buy between the field and the domain: a deep site's prize…
   - requirement PV-01 P2: **The Alchemist:** collect three plants, experiment, discover a preparation, reproduce it, use or…
   - direction WD-04 P2: No price follows a country's want: a merchant's stock and prices are by trade, the same wherever…
+  - requirement OR-2963 P2: A store's trade leads with what it sells, not with selling what the company wields and wears: at…
 
 ### Character development, charms and the Book
 
@@ -851,7 +854,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Beginning
 
-- **The title and Play** · represented · 33 met · 14 wanted · 4 defects
+- **The title and Play** · represented · 37 met · 16 wanted · 4 defects
   - ✓ hangs the curtain with no light at all: the embers on a flat dark
   - ✓ lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out
   - ✓ gives the dark depth: the near larger, brighter and quicker, most far; a few sparks thrown up fast
@@ -859,6 +862,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ stops while the page is put away and goes on where it was, never leaping
   - ✓ blows by one cycle of breath, gust and lull that crosses the dark from the left
   - ✓ carries the near sparks further than the far, and none at all for less motion
+  - ✓ is a quiet book link on the title, the engine's row with its own act, beside the four and never one of them
+  - ✓ opens on four big cards, Wonders, Ancestries, Callings and Perks, the engine's page in both clients
+  - ✓ gives each calling its page a page deep in the frame, drawn by both clients
+  - ✓ changes nothing in play: the encyclopedia stays unearned there until a library is stood in
   - ✓ gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading
   - ✓ is drawn by the page as the engine gives it, no row of the page's own
   - ✓ is asked in the terminal by the same rows, Options said to be the page's
@@ -880,7 +887,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ draws each page of the opening with its way on, or the answers to whoever is met
   - ✓ is asked so in the terminal: the title's rows numbered, and the wait said
   - ✓ offers New Game, Continue, Options and Quit, in that order, Continue only with a life to continue
-  - ✓ is drawn as those rows and nothing else to press
+  - ✓ is drawn as those rows and nothing else to press, but the encyclopedia's quiet book link
   - ✓ takes Quit honestly: the game put away, kept, and a way back to the title
   - requirement OB-17 P1: M22's first phase is done only when several cold-play reports in a row are positive (the owner, 17…
   - requirement OR-133 P1: Stories made plain on the page: the brief's Story/Incident block for an authored title and problem…
@@ -896,7 +903,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction TO-05 P2: A vocabulary of exceptional responsive interactions with particular things (a lock's mechanism, an…
   - direction OR-2254 P3: Kyr's console lit by the start-up's own stages: its four facets are timed (650 ms on, a tenth of a…
   - direction OR-2442 P3: The embers on the title and in creation stand against a plain light; a volumetric fog behind them…
-- **Character creation** · represented · 39 met · 14 wanted · 8 defects
+  - requirement OR-2518 P2: press-1128's ember field (turbulence of a few slow waves, the wind's gusts, sparks thrown up as…
+  - direction OR-2901 P3: The encyclopedia's other three cards open pages in the frame, as the callings' does: from the…
+- **Character creation** · represented · 46 met · 15 wanted · 7 defects
   - ✓ asks which black card came into the life's hands, each its face, its price and its gift said plainly
   - ✓ is not asked where the setting offers no card
   - ✓ takes a card, or none, and the card taken is carried from the first
@@ -905,11 +914,18 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
   - ✓ says first, on every people's page, what it gives in play, read from the rules, and its people after
   - ✓ turns to the next and the last people while open, round again at the ends
+  - ✓ has three sizes, each a whole fraction of its cell, and its rules the same on the page and in the book
+  - ✓ stands at its icon size in the calling's row of figures, the one come forward whole
+  - ✓ stands at its icon size by the calling's name on its page in the book, in the life made and in the review
+  - ✓ stands at its icon size by each offered calling's name in the encyclopedia, and in a row on its card
   - ✓ gives each calling offered its cell of the sheet, the mage first, the mystic's its fifth
   - ✓ asks the calling as figures, each card its own, and the hold still takes it
   - ✓ draws a card as its figure beside its name: no mark, no border, the sheet read as a mask
   - ✓ stands the figures in a row, the one considered come forward and said in a line
-  - ✓ once taken, stands for the life tiny in the rail and in the life made, never large
+  - ✓ once taken, stands for the life tiny in the rail, and at its icon size in the life made
+  - ✓ gives every calling offered its statbox, levels, definition, place among folk and ways
+  - ✓ opens in creation's book as its page, read from its figure: statbox, levels, account and ways
+  - ✓ is the Callings chapter of the encyclopedia, each a page: its statbox, its levels, its account
   - ✓ makes a mage with a school and spells, and a warrior with neither, from the same flow
   - ○ a calling, a people and a past each open a way through one problem the others do not
   - ✓ says of every people where it lives and how many, and of each a life may begin as how it is seen and what that means
@@ -947,7 +963,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-511 P3: Creation's choices given weight: the painting shifting with the choice, portraits as framed cameos…
   - direction OR-2586 P3: The book does not grow: one slot to a tier, every tier open from the first, and only cards are…
   - requirement OR-2841 P3: The terminal shows a step's cards four at a time with the rest under more…
-- **Openings** · represented · 18 met · 2 wanted · 1 defects
+  - requirement OR-2900 P3: The Spectrum's making reads a calling's page as the painted page's book does: on mono a calling…
+- **Openings** · represented · 18 met · 2 wanted · 2 defects
   - ✓ has a drover's lad for the drover, and a bailiff's man for the debtor, each willing to come
   - ✓ holds its beats, by act, in the strict grounds
   - ✓ is begun only when asked: the country keeps its own start
@@ -1002,7 +1019,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 23 met · 32 wanted · 30 defects
+- **Rows, lenses and the frame** · represented · 23 met · 32 wanted · 32 defects
   - ✓ holds the page from the take until the engine's next screen, the keys' choosing kept from it
   - ✓ lets go when the control taken is gone, and not for another control gone
   - ✓ is never left held: with no answer it lets go at its time, and says so for a while
@@ -1058,7 +1075,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 64 met · 8 wanted · 6 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 79 met · 8 wanted · 5 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1073,6 +1090,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is a template of its own, drawn while the engine says the company sits at a card table
   - ✓ lays out her leader painted, the hands face down and the company's black card, with the tricks as pips
   - ✓ lays out creation's three black cards, the one considered bright
+  - ✓ draws the row taken in BRIGHT inverse, its line full at once
+  - ✓ draws every other row held in the dim ink, its bar the normal colour, outweighing the painted page's fade
+  - ✓ takes a held row by Enter again as a hold takes it, committed first
+  - ✓ takes nothing while the screen is held for the engine's answer
   - ✓ draws three regions, the foes at the top left, the actions at the top right, the log along the foot
   - ✓ fixes each region by the grid, never by its words: more foes, a longer log and a lit row move no box
   - ✓ draws the foes, the actions and the log each from the engine's rows
@@ -1090,9 +1111,18 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ draws nothing a Spectrum could not: no alpha, gradient, blur, shadow, rounding or opacity
   - ✓ is the KYR console: a steady border by the page's mood, its own status line and ROM, never Sinclair's
   - ✓ lets a template of its own be registered, drawn in the one frame with a body of its own
+  - ✓ says each key and what it does as one, narrower than the fight's actions, and wraps between them
+  - ✓ draws each as its own span on the screen
+  - ✓ draws the sign's twelve three at a time, one More…, and Set out now, at a desk and on a phone
+  - ✓ keeps one More… where the step deals again too, and none where its cards are four or fewer
+  - ✓ pages no row an engine question has paged, and four at a time what none has
+  - ✓ draws one More… on the screen itself
   - ✓ is a row of Options, the engine's setting, whose taking makes the Spectrum the application's theme
   - ✓ is applied by the frame to every page, the title too, and asked for by the address
   - ✓ names the clients Mono and Spec, and is asked for one by ?client= beside ?render=
+  - ✓ holds the scene's row of the act just done, says so under it, and takes it as a repeat meant
+  - ✓ holds nothing where nothing was just done
+  - ✓ is the fight's and the book's too, by the one derivation
   - ✓ holds every mood, of two seeds, to the bounds of harshness, attack, peak and loudness
   - ✓ makes its voices soft: middle levels, swelling in, no tune above E5, a round bass but in a fight
   - ✓ lilts: most moods in triple time, the tune breathing between phrases
@@ -1105,6 +1135,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ draws a piece from a seed and a mood: the same each time, another for another mood
   - ✓ takes the moment's mood from the engine: the pages before play, a fight and its release, and the place
   - ✓ is a setting of Options in the Spectrum's dress alone, off the first time
+  - ✓ says each quality by the engine's short name and a bar of four on a phone, fitting its narrowest line
+  - ✓ says each name whole at a desk, fitting its line beside the bar and the longest word
   - ✓ is a template of its own, its rows the engine's trade question's page in its order, the engine's pages
   - ✓ puts the purse in the status line, each ware's price at its right and a sale's takings, from the row's price
   - ✓ says what the trader buys in a line, and draws what cannot be had today as the question's shut rows
@@ -1191,7 +1223,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Kyr and Deem
 
-- **Authoring forms and their lint** · represented · 6 met · 28 wanted · 18 defects
+- **Authoring forms and their lint** · represented · 7 met · 28 wanted · 18 defects
   - requirement OR-1370 P1: A reference in the symbol table has only its containing declaration's position, not the…
   - requirement OR-1371 P1: The symbol table's reference walker does not yet inventory every name-bearing field or bind every…
   - requirement OR-700 P1: Kyr's compiler as binding authority: every declaration and reference has one identity, kind,…
@@ -1339,7 +1371,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2057 P3: No type says what kind of data it is: compiled modules, projected facts, revisions, screens,…
   - direction OR-2285 P3: The strings a world keeps: after OR-2282, 230,000 string cells (22 MB) at an s0 start, 139,000…
   - requirement OR-2560 P2: The engine still writes scenario Kyr as text outside the deep: 38 files of src write 205…
-- **Testing instruments** · represented · 1 met · 22 wanted · 11 defects
+- **Testing instruments** · represented · 1 met · 22 wanted · 12 defects
   - requirement OR-1151 P1: An oracle in dev builds (the owner: "an oracle ball somewhere in dev builds that shows the world…
   - requirement OR-508 P1: Standing rule: every page change lands with a contact sheet at 1280 and 390 that its builder has…
   - direction OR-1080 P2: Cold-testing a fragment alone (the owner): a gauntlet scenario that elides everything but fighting…
@@ -1373,8 +1405,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 Rows that, done, would retire many at once (register-kinds.json's blockedBy), by how many they block.
 
-- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 15 (9 P0/P1) over 9 capabilities
-  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2980 (Acts offered in a scene)
+- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 16 (9 P0/P1) over 10 capabilities
+  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2412 (Openings), OR-2413 (Acts offered in a scene)
 - **OR-743** :  · blocks 10 (2 P0/P1) over 6 capabilities
   - NP-19 (Narration), NP-18 (Narration), PL-29 (Companions and hirelings), T24-09 (Fights that cost), OR-195 (Fights that cost), GR-23 (Aims and the gold thread), CO-19 (Narration), CP-15 (The Atlas: marks and their witnesses), GR-21 (Aims and the gold thread), CL-50 (Dungeons and sites)
 - **AP-03** :  · blocks 7 (5 P0/P1) over 7 capabilities

@@ -24,7 +24,7 @@ export class PageRunner {
     const s = await this.d.inspect();
     const text: string = await this.page.evaluate(() =>
       (document.querySelector<HTMLElement>('.stage') ?? document.body).innerText);
-    const lines = [...new Set(text.split('\n').map(l => l.trim()).filter(Boolean))].slice(0, 80);
+    const lines = PageRunner.lines(text);
     const choices: ChoiceShape[] = s.choices, led = new Set((s.glance?.acts ?? []).map(a => a.choice));
     // What it leads with is what the page draws in its menu, by the drawn row's own id and words: a find led with is
     // drawn as its own act ("Listen at it"), not as its look, and the look had been offered to the player in its place,
@@ -41,6 +41,12 @@ export class PageRunner {
       aims: (s.aims ?? []).map(a => ({ id: a.id, text: a.text, ...a.followed ? { followed: true } : {} })),
       ...s.error ? { error: s.error } : {} };
   }
+  // The page's words as lines, a line repeated at once said once: never every repeat on the page, which had taken a
+  // second foe's gauge (the same bar as the first's) and its "down" from what the blind player read (cold round D1's
+  // third zombie "with no gauge").
+  static lines(text: string): string[] {
+    return text.split('\n').map(l => l.trim()).filter((l, i, all) => l && l !== all[i - 1]).slice(0, 100);
+  }
   private static row(c: ChoiceShape): Row {
     return { id: c.id, label: c.label, ...c.disabled ? { aspects: [`shut: ${c.disabled}`] } : {} };
   }
@@ -56,7 +62,9 @@ export class PageRunner {
   }
   private static none(): void { /* the page still busy: what it shows is said as it stands */ }
   async move(line: string): Promise<Record<string, unknown>> {
-    const m = JSON.parse(line) as { act?: string; look?: boolean; follow?: string };
+    const m = JSON.parse(line) as { act?: string; look?: boolean; follow?: string; key?: string };
+    // A key pressed, as the page says one is a way (Escape, back).
+    if (m.key) { await this.d.key(m.key); this.turn++; return this.said(); }
     // An aim followed is its row on the page (follow:<aim>), taken as any row is.
     const act = m.follow ? `follow:${m.follow}` : m.act;
     // How it was done (MonoDriver.act): by the page's controls, the map's, or, where the driver found no control a
@@ -161,7 +169,10 @@ export class PageRunner {
     if (made) { /* made through creation, row by row */ } else if (await page.$('[data-action="set-out-now"]')) {
       await page.click('[data-action="set-out-now"]');
     } else { await page.click('[data-action="start"]'); }
-    await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"]', { timeout: 180000 });
+    // Attached, not visible: on the deployed page of 29 November (4266b4fb) the play's root is never seen as visible
+    // to Playwright though the scene is drawn, so waiting to see it timed out on every life (cold round D2's start).
+    await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"]',
+      { timeout: 180000, state: 'attached' });
     const r = new PageRunner(page, new MonoDriver(page));
     PageRunner.out({ ...await r.said(), ...made ? { made } : {} }, errors);
     for await (const line of createInterface({ input: process.stdin })) {
@@ -172,5 +183,9 @@ export class PageRunner {
 }
 if (import.meta.main) {
   const a = PageRunner.args(process.argv.slice(2));
-  await PageRunner.main(a.url, a.query, a.creation);
+  // The Spectrum, the default client, asked for by its address (?client=spec): read from its title (spectrum-runner).
+  const { SpectrumRunner } = await import('./spectrum-runner');
+  if (SpectrumRunner.asked(a.query)) { await SpectrumRunner.run(a.url, a.query); } else {
+    await PageRunner.main(a.url, a.query, a.creation);
+  }
 }

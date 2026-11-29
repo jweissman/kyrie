@@ -39,3 +39,14 @@ Feature: Acts offered in a scene
     Spec: test/small/scene-told.test.ts
     In: what the scene tells
     Test: tells what came of an act done where the company stands after the place, the place then only looked about
+
+  @OR-2966 @P2 @requirement
+  Scenario: In someone's own store or house, they are among the four
+    Wanted: In someone's own store or house, they are among the four: standing in Cedric's store (s0) the four were
+      four ways out (To the landing, Elara's house, the edge of the old woods, the fallen stones) and Talk to Cedric was
+      only under Something else…, which the aim-follower read as a dead end (cold round D1, T10 to T11, the Spectrum;
+      the same four on the painted page, D2 T41, Talk to Cedric among the rest) | cold rounds D1 and D2, 29 November
+    Status: open (29 Nov)
+    How: the place question's four (FourWords, PlaceQuestion) weigh the keeper of the place stood in above its ways out
+      where no aim's way is gold; a case of test/small/one-menu at the reference store
+    When: M22-beta, Game
