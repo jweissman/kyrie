@@ -74,6 +74,6 @@ describe('Character › A standing chosen at the start', () => {
     const opening = { roll: none, begin: none, choose: none, drawn: none, move: none, title: none, edit: none };
     const app = { state: { waiting: false, creation: { back: true, portrait: {} } }, opening } as unknown as ReaderApp;
     expect(ZxCreation.step(app, s).rows.map(r => r.label)).toEqual(['Commoner', 'Hero', 'Aristocrat', 'Prince',
-      'Set out now']);
+      'Set out now', 'Back']);
   });
 });
