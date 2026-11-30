@@ -252,3 +252,19 @@ Feature: Start-up and loading
     Status: open (30 Nov) · done: a name drawn held apart from the names given by lookup, not each in turn
       (test/small/name-chain-apart against the old reading), the start's names 183 -> 133 ms
     When: M22-beta, startup
+
+  @OR-4544 @P1 @requirement
+  Scenario: The start's seam: what of the country is written from who comes, moved to the company's own module
+    Wanted: The start's seam: what of the country is written from who comes, moved to the company's own module
+      (OR-4543's lever, perf7, 30 Nov: doc/architecture/mission-22-beta/start-seam.md). A second life on the same seed
+      in one process still takes 3.2 to 3.3 s headless (the world written 0.85 s, the campaign 2.2 s, 36 installs 0.95):
+      what is left is written and installed for the company. Seven crossings found: the region module's company.kyr
+      (with the undertown and outskirts under the home town, sized by the company), the region's letter and origin,
+      the family read by the placements' names, contacts read by their words, the inn's count, a kin origin's name,
+      and the campaign file. Wanted, in four steps each proved by the first frame's digest and the golden walk's (each
+      origin on s0 and s4, and a custom build): draws moved by the protagonist re-keyed; company.kyr a module of its own
+      installed under the region's namespace and random identity; the rest read through it; then the country made
+      ahead once a seed and the company's module installed at Play (about 0.7 to 0.9 s reckoned, not yet measured)
+      | perf7-1130, 30 Nov (three lives in one process timed by Costs; WorldAssembler.built read for every party read)
+    Status: open (30 Nov)
+    When: M22-beta, startup
