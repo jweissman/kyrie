@@ -1,3 +1,4 @@
+import { HealthPace } from './pace';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FeatureCoverage } from '../features/coverage';
@@ -166,6 +167,7 @@ export class HealthReport {
       `  measured checkout: ${snapshot.sha}`,
       `World start (charged, the rest of performance aside): ${HealthScoreModel.said(s.start)}, from ${s.start.source}`,
       ...this.performance(PerformanceSynthesis.rows(HealthRead.root)),
+      ...HealthPace.said(HealthPace.read(HealthRead.root, snapshot.date)),
       ...this.hypotheses(Hypotheses.judged(HealthRead.root)),
     ];
     return out;

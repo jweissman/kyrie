@@ -1,3 +1,4 @@
+import { HealthPace } from './pace';
 import { FeatureCoverage } from '../features/coverage';
 import { Tui } from '../tui';
 import { HealthReport } from './report';
@@ -24,6 +25,7 @@ export class HealthCompact {
         c)}`),
       ...this.features(snapshot, c),
       ...this.performance(PerformanceSynthesis.rows(HealthRead.root), c),
+      '', ...HealthPace.said(HealthPace.read(HealthRead.root, new Date().toISOString().slice(0, 10))),
       ...this.drivers('Drivers, for better', this.better(s).slice(0, 5), c),
       ...this.drivers('Drivers, for worse', this.worse(s).slice(0, 5), c),
       ...trees.some(t => t.raw < 0 || t.raw > 100) ? [Tui.dim('  (a tree is held between 0 and 100: its drivers are '
