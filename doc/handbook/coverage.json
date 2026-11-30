@@ -801,7 +801,7 @@
     "faithful": 716,
     "adapted": 432,
     "represented": 4,
-    "kyr": 675,
+    "kyr": 679,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -905,7 +905,7 @@
       "faithful": 240,
       "adapted": 84,
       "represented": 0,
-      "kyr": 126,
+      "kyr": 128,
       "unsupported": 7,
       "unreachable": 0,
       "data-only": 0
@@ -944,7 +944,7 @@
       "faithful": 52,
       "adapted": 4,
       "represented": 0,
-      "kyr": 14,
+      "kyr": 16,
       "unsupported": 3,
       "unreachable": 0,
       "data-only": 0
@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 431,
+    "kyr": 441,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 379,
+      "kyr": 389,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -9116,6 +9116,20 @@
    "section": "equipment/gear"
   },
   {
+   "id": "item:aphrodite",
+   "title": "Aphrodite",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:winter",
+   "title": "Winter",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
    "id": "item:the_fool",
    "title": "the Fool",
    "status": "kyr",
@@ -12231,8 +12245,22 @@
    "section": "techniques"
   },
   {
+   "id": "ability:fair_face",
+   "title": "The Fair Face",
+   "status": "kyr",
+   "book": "phb",
+   "section": "techniques"
+  },
+  {
    "id": "ability:the_kindling",
    "title": "The Kindling",
+   "status": "kyr",
+   "book": "phb",
+   "section": "techniques"
+  },
+  {
+   "id": "ability:long_frost",
+   "title": "The Long Frost",
    "status": "kyr",
    "book": "phb",
    "section": "techniques"
@@ -14674,6 +14702,20 @@
    "section": "world-rules/rules-arcana"
   },
   {
+   "id": "rule:world_arcana.legend_aphrodite",
+   "title": "legend_aphrodite",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.legend_winter",
+   "title": "legend_winter",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
    "id": "rule:world_arcana.legend_fool",
    "title": "legend_fool",
    "status": "kyr",
@@ -14781,6 +14823,62 @@
   {
    "id": "rule:world_arcana.bonfire_dark",
    "title": "bonfire_dark",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.aphrodite_jealous",
+   "title": "aphrodite_jealous",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.aphrodite_seen",
+   "title": "aphrodite_seen",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.aphrodite_forgiven",
+   "title": "aphrodite_forgiven",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.winterSpoiled",
+   "title": "winterSpoiled",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.winter_due",
+   "title": "winter_due",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.winter_dearth",
+   "title": "winter_dearth",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.winter_apart",
+   "title": "winter_apart",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.winter_wakeful",
+   "title": "winter_wakeful",
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-arcana"
