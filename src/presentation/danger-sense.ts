@@ -121,7 +121,9 @@ export class DangerSense {
       (c.state.inventory ?? []).filter(i => i.equipped).map(i => i.definition), c.state.daily ?? {}])]);
     // A bout is reckoned as it will be fought, and said to be one: the odds of a sparring bout had read as a killing
     // (the Quiet in the Sky's QIS-04).
-    const place: Place = { ...Environment.encounter(w, campaign.playerActor, [], group), ...dark,
+    // And as the company would meet it: weary, or ready for it (told of it before: forewarned, OR-4290), as the fight
+    // itself has its members (Campaign.encounterBattle); the dark as above.
+    const place: Place = { ...Environment.encounter(w, campaign.playerActor, read.partyIds, group), dark: dark.dark,
       catalog: campaign.catalog };
     return { ours, foes, key, place };
   }
@@ -306,20 +308,24 @@ export class DangerSense {
       ...foes.map(c => ({ creatureId: c.id, team: 'goblins' as const }))], { seed, maxTurns: FightOdds.turns, ...where,
       rehearsed: true });
     // Fought until nothing is left to do, which is when it has ended (its state read, never copied, a turn: view).
+    // The foes fight as they do in the fight itself, each by the blow it has shown it means (Battle.chosen): played by
+    // the company's tactics instead, two gnolls a warrior and her companion beat one time in two had been reckoned
+    // "you would likely beat them" (OR-4290, the second descent's trials).
+    const company = new Set(ours.map(c => c.id));
     for (let legal = battle.legalCommands(); legal.length; legal = battle.legalCommands()) {
-      battle.step(Tactics.choose(battle.view, battle.plain(legal)));
+      battle.step(company.has(battle.view.actor) ? Tactics.choose(battle.view, battle.plain(legal)) : battle.chosen());
     }
     const bite = this.blows(battle, new Set(ours.map(c => c.id)), new Set(foes.map(f => f.id)));
     // The last foe running off is the company's fight won, not lost (three rats with a flee in them, beaten in play,
     // had been reckoned "more than you can take": a1's corn-store, 3 November).
     const end = battle.events.findLast(e => e.type === 'end'), routed = battle.state.outcome === 'escaped'
       && end?.type === 'end' && !!end.fled && end.fled.team !== 'fighters';
-    const company = battle.state.combatants.filter(f => f.team === 'fighters');
-    const lead = (company.find(f => f.id === ours[0]?.id)?.hp ?? 0) === 0;
+    const side = battle.state.combatants.filter(f => f.team === 'fighters');
+    const lead = (side.find(f => f.id === ours[0]?.id)?.hp ?? 0) === 0;
     if (battle.state.outcome !== 'fighters' && !routed) { return { won: false, fell: [], hurt: 1, lead, ...bite }; }
-    return { won: true, fell: company.filter(f => f.hp === 0).map(f => f.id), lead,
-      harmed: company.some(f => f.statuses.some(c => ConditionSense.tone(c.id) === 'hurt')),
-      hurt: 1 - company.reduce((sum, f) => sum + f.hp, 0) / ours.reduce((sum, c) => sum + c.state.hp, 0),
+    return { won: true, fell: side.filter(f => f.hp === 0).map(f => f.id), lead,
+      harmed: side.some(f => f.statuses.some(c => ConditionSense.tone(c.id) === 'hurt')),
+      hurt: 1 - side.reduce((sum, f) => sum + f.hp, 0) / ours.reduce((sum, c) => sum + c.state.hp, 0),
       ...this.held(battle.events, new Set(foes.map(f => f.id))), ...bite };
   }
   // The company's blows that landed on the foes in a fight, those half or more shrugged off, and the kinds of harm
