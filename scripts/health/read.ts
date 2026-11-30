@@ -1,3 +1,4 @@
+import { PerformanceSynthesis } from './performance';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -150,7 +151,8 @@ export class HealthRead {
       p1: rows.filter(r => r.pri === 'P1').map(r => ({ id: r.id, status: r.status,
         existedYesterday: yesterday.ids.has(r.id), ...this.aspectOf(r, tree) })), ratchets: this.ratchets(targets),
       start: this.start(),
-      acceptance: Acceptance.read(this.root), verdict: this.verdict() };
+      acceptance: Acceptance.read(this.root), verdict: this.verdict(),
+      performance: PerformanceSynthesis.rows(this.root) };
     const sources = Object.fromEntries(this.paths(targets)
       .map(path => [path, this.blob(readFileSync(join(this.root, path)))]));
     return { date, sha: this.git(['rev-parse', 'HEAD']), sources: { ...sources, ...grace.sources, ...yesterday.sources },

@@ -38,8 +38,10 @@ describe('project health calculation', () => {
     expect(result.debt.cost).toBe(0.2); // one finding: 0.7 × log10(2)
     // The sum of the trees' thirds: Experience nothing (no verdict and no cold round: its aspect's coverage is no part
     // of it); Game its aspects less the P1s and the ratchet; World.
-    expect(result.trees.map(t => t.value)).toEqual([0, 0.9 * 50 - 3 - 0.2, 0.9 * 50]);
-    expect(result.headline).toBeCloseTo((0 + 0.9 * 50 - 3.2 + 0.9 * 50) / 3);
+    // Coverage is no part of any tree (the owner, 30 November): Game reads nothing but what it pays, World nothing.
+    expect(result.trees.map(t => t.value)).toEqual([0, 0, 0]);
+    expect(result.trees.map(t => t.raw)).toEqual([0, -3.2, 0]);
+    expect(result.headline).toBe(0);
     expect(result.p0).toEqual(['OR-900']);
   });
   it('applies the exact seven- and fourteen-day boundaries and caps P1 cost', () => {
@@ -66,6 +68,7 @@ describe('project health calculation', () => {
     high.verdict = { date: '2026-11-27', fun: 10, fifth: true, said: 'a joy' };
     high.acceptance = ['atlas', 'quality', 'quantity'].map(id => ({ id, name: id, source: 'tonight',
       measures: [{ id: 'm', label: 'M', holds: true, said: '' }] }));
+    high.performance = [{ id: 'decision', label: 'a decision', target: 15, reading: 12 }];
     expect(HealthScoreModel.compute(high).headline).toBe(100);
     expect(HealthScoreModel.compute(high).verified).toBe(true);
     expect(HealthScoreModel.clamp(105)).toBe(100);

@@ -62,6 +62,10 @@ export class HealthCompact {
         out.push({ points: w.feature * a.value! / asked / third, what: `${a.id} ${a.name}`, tree: t.name,
           note: `${a.met} of ${a.eligible} capabilities represented` });
       }
+      if (t.performance) {
+        out.push({ points: w.performance * t.performance / third, what: 'performance against its targets', tree: t.name,
+          note: `${Math.round(t.performance)} of 100` });
+      }
       if (t.acceptance.value) {
         out.push({ points: w.acceptance * t.acceptance.value / third, what: 'acceptance', tree: t.name,
           note: t.acceptance.instruments.filter(i => i.value !== null).map(i => `${i.id} ${i.held}/${i.measures.length}`)

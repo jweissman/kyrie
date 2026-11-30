@@ -33,7 +33,11 @@ export interface HealthInput {
   acceptance?: Instrument[];
   // The owner's last verdict of play (HealthTrees' Verdict); none, and Experience's half for it is nothing.
   verdict?: Verdict | null;
+  // Each performance measure with a target, as read tonight (PerformanceSynthesis.rows); none, and Game's share for
+  // it is nothing.
+  performance?: Performed[];
 }
+export interface Performed { id: string; label: string; target: number | null; reading: number | null }
 export interface Age { id: string; date: string | null; days: number | null; cost: number; newToday: boolean;
   tree: TreeId }
 export interface AspectScore {
@@ -46,7 +50,7 @@ export interface Move { text: string; why: string; basis: string; points: number
   tree: TreeId }
 export interface TreeScore {
   id: TreeId; name: string; value: number; raw: number;
-  cold: number | null; feature: number | null; aspects: AspectScore[];
+  cold: number | null; feature: number | null; aspects: AspectScore[]; performance: number | null;
   // Game's line for the engine: aspects V and VI, and the engine's ratchets.
   engine: { feature: number | null; cost: number } | null;
   acceptance: AcceptanceScore; p1: number; debt: number; start: number;
@@ -71,7 +75,7 @@ export interface HealthScore {
 }
 interface Parts { verdict?: Verdict | null; cold: number; rounds: ColdRound[]; aspects: AspectScore[]; defects: Age[];
   ratchets: Ratchet[];
-  start: HealthScore['start']; instruments: Instrument[] }
+  start: HealthScore['start']; instruments: Instrument[]; performed: Performed[] }
 
 export class HealthScoreModel {
   static readonly months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
@@ -143,7 +147,8 @@ export class HealthScoreModel {
     const aspects = input.aspects.map(a => this.aspect(a)), feature = this.mean(aspects.map(a => a.value));
     const defects = input.p1.map(d => this.defect(d, input.date)), ratchets = this.ratchets(input, defects);
     const parts: Parts = { cold, rounds, aspects, defects, ratchets, start: this.start(input.start),
-      instruments: input.acceptance ?? [], verdict: input.verdict };
+      instruments: input.acceptance ?? [], verdict: input.verdict,
+      performed: (input.performance ?? []).filter(p => p.target !== null && p.reading !== null) };
     const trees = HealthTrees.all.map(t => this.tree(t, parts));
     const result: HealthScore = { verified: rounds.length === 3 && feature !== null,
       headline: this.clamp(trees.reduce((n, t) => n + t.value, 0) / trees.length),
@@ -179,15 +184,19 @@ export class HealthScoreModel {
     const debt = Math.round(10 * mine.reduce((n, r) => n + this.owed(r), 0)) / 10;
     const start = t.cold ? parts.start.cost : 0, w = HealthTrees.weights(t);
     const owner = t.cold && parts.verdict ? 10 * parts.verdict.fun : null;
+    const performance = w.performance ? this.mean(parts.performed.map(p => this.performs(p))) : null;
     const gains = w.owner * (owner ?? 0) + w.cold * (t.cold ? parts.cold : 0) + w.feature * (feature ?? 0)
-      + w.acceptance * (acceptance.value ?? 0);
+      + w.performance * (performance ?? 0) + w.acceptance * (acceptance.value ?? 0);
     const capped = t.cold ? Math.max(0, gains - HealthTrees.cap(parts.verdict)) : 0;
     const raw = gains - capped - p1 - debt - start;
     const engine = t.engine ? { feature: this.mean(t.engine.map(i => parts.aspects[i]!.value)),
       cost: Math.round(10 * mine.filter(r => r.engine).reduce((n, r) => n + this.owed(r), 0)) / 10 } : null;
     return { id: t.id, name: t.name, value: this.clamp(raw), raw, cold: t.cold ? parts.cold : null, feature, aspects,
+      performance,
       engine, acceptance, p1, debt, start, owner, capped, moves: [], largest: [] };
   }
+  // A measure against its target, out of 100: met is 100, twice the target 50, ten times 10.
+  static performs(p: Performed): number { return 100 * Math.min(1, p.target! / Math.max(p.reading!, 1e-9)); }
   // A zero-target ratchet owes by its own count, absolutely: 0.7 × log10(1 + count), so that halving any analyzer's
   // count is worth the same (about 0.2) wherever it stands, and a count at zero owes nothing (the owner, 28 November:
   // "favor absolute measurements … summing the outputs of static analyzers").
@@ -213,8 +222,15 @@ export class HealthScoreModel {
       moves.push(this.move({ text: `Close or split ${d.id}`, basis: 'one row, re-checked',
         why: `a P1 ${d.days === null ? 'undated' : `${d.days} days open`}` }, d.cost, 1, t));
     }
-    const asked = t.aspects.filter(a => a.eligible > 0).length;
-    for (const a of t.aspects) {
+    if (w.performance) {
+      for (const p of parts.performed.filter(p => this.performs(p) < 100)) {
+        moves.push(this.move({ text: `Bring "${p.label}" to its target`, why: 'BRIEF.md §4\'s target, unmet',
+          basis: `${p.reading} against ${p.target}` }, w.performance * (100 - this.performs(p)) / parts.performed.length,
+        3, t));
+      }
+    }
+    const asked = w.feature ? t.aspects.filter(a => a.eligible > 0).length : 0;
+    for (const a of asked ? t.aspects : []) {
       const each = 100 * w.feature / asked / a.eligible;
       for (const c of a.missing) { moves.push(this.capability(a, c, each, t)); }
     }

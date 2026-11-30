@@ -50,13 +50,14 @@ describe('the health meter\'s acceptance component', () => {
     // The quality gate and the parity censuses are Game's; the world gate, not read, World's.
     expect(result.trees.map(t => [t.id, t.acceptance.value])).toEqual([['experience', null], ['game', 75],
       ['world', null]]);
-    // Experience: no verdict, no round.
-    expect(result.headline).toBeCloseTo((0 + (0.9 * 100 + 0.1 * 75) + 0.9 * 100) / 3);
+    // Experience: no verdict, no round; Game, no performance read and its gate's two fifths; World, its gate not read
+    // (coverage is no part of any tree).
+    expect(result.headline).toBeCloseTo((0 + 0.4 * 75 + 0) / 3);
     const move = result.moves.find(m => m.text === 'Bring within its band "B"');
-    expect([move?.tree, move?.points]).toEqual(['game', 10 / 2 / 2 / 3]);
+    expect([move?.tree, move?.points]).toEqual(['game', 40 / 2 / 2 / 3]);
     for (const t of HealthTrees.all) {
       const w = HealthTrees.weights(t);
-      expect(w.owner + w.cold + w.feature + w.acceptance).toBeCloseTo(1);
+      expect(w.owner + w.cold + w.feature + w.performance + w.acceptance).toBeCloseTo(1);
     }
   });
   it('reads tonight\'s readings where the nightly names them, and says an instrument not read', () => {

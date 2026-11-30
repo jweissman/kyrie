@@ -14,6 +14,8 @@ const input = (): HealthInput => ({
   ratchets: [{ id: 'edges', name: 'Edges', count: 9, why: 'none permitted' }],
   start: { ms: 2500, source: 'a reading' },
   verdict: { date: '2026-11-27', fun: 6, fifth: false, said: 'getting there' },
+  // A measure met, so that no tree is held at nothing by its clamp (the drivers add up where nothing is clamped).
+  performance: [{ id: 'decision', label: 'a decision', target: 15, reading: 12 }],
 });
 describe("the health meter's default", () => {
   it('drives the headline by its own terms: what each part brings less what each cost takes', () => {

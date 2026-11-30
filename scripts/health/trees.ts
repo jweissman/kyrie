@@ -31,9 +31,16 @@ export class HealthTrees {
   // experience is currently miserable, it's not fun to play yet really at all. And yet we're given 15 points for
   // it?"): the owner's own verdict of play half, cold play two fifths; its aspect's coverage, which says we can test
   // the experience and not that it is good, is no part of it (it stays in the Features section).
-  static weights(tree: TreeDef): { owner: number; cold: number; feature: number; acceptance: number } {
-    return tree.cold ? { owner: 0.5, cold: 0.4, feature: 0, acceptance: 0.1 }
-      : { owner: 0, cold: 0, feature: 0.9, acceptance: 0.1 };
+  // Coverage is no part of any tree (the owner, 30 November: "Experience and Platform are green and near 100% when both
+  // of those things are miserable … why are we getting +20 from the game?"): a pinned capability says we can test a
+  // thing, not that it is good, and it stays in the Features section. Game reads how play performs, each measure
+  // against BRIEF.md §4's target (three fifths), and the experience gate's bands (two fifths); World, the world
+  // gate's bands whole.
+  static weights(tree: TreeDef): { owner: number; cold: number; feature: number; performance: number;
+    acceptance: number } {
+    const none = { owner: 0, cold: 0, feature: 0, performance: 0, acceptance: 0 };
+    return tree.cold ? { ...none, owner: 0.5, cold: 0.4, acceptance: 0.1 }
+      : tree.id === 'game' ? { ...none, performance: 0.6, acceptance: 0.4 } : { ...none, acceptance: 1 };
   }
   // And the owner's verdict caps it: Experience reads no better than the owner's last word on play, at ten points a
   // point of fun.

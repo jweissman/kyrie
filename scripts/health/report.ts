@@ -39,10 +39,12 @@ export class HealthReport {
   // The headline's parts, as its weights say them.
   static weighed(): string[] {
     const e = HealthTrees.weights(HealthTrees.all.find(t => t.cold)!), g = HealthTrees.weights(HealthTrees.all[1]!);
+    const w = HealthTrees.weights(HealthTrees.all[2]!);
     return ['the headline: the sum of the three trees\' thirds, each tree less what it pays',
       `Experience ${e.owner} × the owner's verdict of play (ten a point of fun) + ${e.cold} × cold play + `
-        + `${e.acceptance} × acceptance, no better than the verdict; its aspect's coverage is no part of it; `
-        + `Game and World ${g.feature} × their aspects + ${g.acceptance} × acceptance`,
+        + `${e.acceptance} × acceptance, no better than the verdict; Game ${g.performance} × performance against `
+        + `its targets + ${g.acceptance} × the experience gate; World ${w.acceptance} × the world gate; coverage is `
+        + 'no part of any tree (the Features section)',
       `cold play counts above ${HealthTrees.floor}: each round's (total − ${HealthTrees.floor}) / `
         + `${100 - HealthTrees.floor}, so 75 reads 37.5`];
   }
@@ -50,12 +52,11 @@ export class HealthReport {
   static trees(s: HealthScore): string[] {
     if (!s.trees) { return ['Trees: none (a snapshot from before them)']; }
     return ['Trees (each 0 to 100; the headline the sum of their thirds):', ...s.trees.map(t => `  ${t.name} `
-      + `${this.number(t.value)}: ${t.cold === null ? '' : `cold play ${this.number(t.cold)}, `}aspects `
-      + `${t.feature === null ? 'nothing asked' : this.number(t.feature)}, acceptance ${t.acceptance.value === null
+      + `${this.number(t.value)}: ${t.cold === null ? '' : `cold play ${this.number(t.cold)}, `}`
+      + `${t.performance === null ? '' : `performance ${this.number(t.performance)}, `}acceptance ${t.acceptance.value === null
         ? 'not read' : this.number(t.acceptance.value)}; −${t.p1} P1s, −${t.debt} ratchets`
-      + `${t.cold === null ? '' : `, −${this.number(t.start)} start`}${t.engine ? `; the engine `
-        + `${t.engine.feature === null ? 'nothing asked' : this.number(t.engine.feature)}, its ratchets −${t.engine.cost}`
-        : ''}`)];
+      + `${t.cold === null ? '' : `, −${this.number(t.start)} start`}${t.engine ? `; the engine's ratchets `
+        + `−${t.engine.cost}` : ''}`)];
   }
   // Each acceptance instrument's share held, and each measure that does not hold.
   static acceptance(s: HealthScore): string[] {
