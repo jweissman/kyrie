@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 548 pins (517 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 873 live rows, 294 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 548 pins (517 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 869 live rows, 289 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -40,7 +40,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ finds no rat under the corn-store: a swept path first, then a night's watch and a word decide it
   - ✓ finds a child at the corn-store's grain: her prints first, then bread, not a blow, and where she is sent
   - requirement RI-01 P1: One existing place worth returning to: repeatable, time-consuming investigation with…
-- **Pastimes and pleasures** · represented · 26 met · 0 wanted · 1 defects
+- **Pastimes and pleasures** · represented · 26 met · 0 wanted · 0 defects
   - ✓ is answered by the character's own people: the drover's and the weir's heir's differ
   - ✓ is written for a penny, and its answer is under the stone a day later, read for nothing
   - ✓ has someone invite the company to sit before it asks anything
@@ -108,7 +108,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1104 P2: Slice 6: revealing and soothing: Try revealing here teaches revealedBy facts (the way under the…
   - direction OR-854 P3: The put question and the spoken answer are readings of existing forms (a question's condition…
   - direction OR-855 P3: Knowledge checks in talk use Kyrie's own skills (woodcraft for what the SRD calls Nature, lore for…
-- **Questions asked on grounds** · represented · 3 met · 0 wanted · 1 defects
+- **Questions asked on grounds** · represented · 4 met · 0 wanted · 0 defects
   - ✓ offers the mill only once it is heard of, and says who told it
   - ✓ writes the reference game's questions with their grounds in their conditions
   - ✓ says where what was known from the first came from
@@ -235,7 +235,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Undertakings
 
-- **Aims and the gold thread** · represented · 19 met · 10 wanted · 26 defects
+- **Aims and the gold thread** · represented · 19 met · 10 wanted · 25 defects
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -419,7 +419,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The land
 
-- **Countries and regions** · represented · 1 met · 30 wanted · 7 defects
+- **Countries and regions** · represented · 1 met · 30 wanted · 6 defects
   - requirement OR-173 P1: Activities fictionalized without participation: the Fun Friday pins say what is done and remember…
   - requirement WD-02 P1: The first country is composed by accretion: its own seed's land, then 27 authored provinces and 13…
   - requirement WD-09 P1: A country inherits one word from above, its terrain: nothing says what polity, livelihoods, roads,…
@@ -1312,7 +1312,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Pictures
 
-- **Paintings and portraits** · represented · 13 met · 14 wanted · 10 defects
+- **Paintings and portraits** · represented · 13 met · 15 wanted · 9 defects
   - ✓ is the same for the same name, whatever the order of the paintings, and spread among them
   - ✓ keeps everyone's portrait when one is painted later, but whoever it is drawn for
   - ✓ sets out in the face creation showed
@@ -1339,6 +1339,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2704 P3: The figures painted whole (the kobolds, the centaurs, and in part the snakefolk and the ogres)…
   - requirement OR-1093 P1: The portrait corpus under-used: 1,293 paintings, 434 of them single-sitter portraits, yet people…
   - direction OR-4020 P3: Paintings the first hour lacks (toll-house hall and counting-house, a warehouse, a muck pit, cave…
+  - requirement OR-4511 P2: A census of painted subjects against what each place is, in every country (OA-14's remainder,…
 - **Paintings by terrain, subject, season, weather and light** · represented · 1 met · 2 wanted · 0 defects
   - requirement OR-442 P2: Asset metadata and placement interfaces (the direction's §6 and §11, beta case 6): a painting's…
   - direction OR-454 P3: The visual atlas (gamma G5): assets indexed terrain → subject → place or archetype → season →…
@@ -1633,12 +1634,12 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
   - OR-1350 (Fights that cost), OR-182 (Accessibility and readability), AR-15 (Architecture and layers), OA-06 (Journeys over known ways), PL-04 (Fights that cost)
 - **OR-310** :  · blocks 4 (2 P0/P1) over 4 capabilities
   - CO-03 (Countries and regions), BO-12 (Markets and prices), WD-17 (The title and Play), US-04 (Aims and the gold thread)
-- **OR-442** :  · blocks 4 (1 P0/P1) over 2 capabilities
-  - OR-454 (Paintings by terrain, subject, season, weather and light), OA-14 (Paintings and portraits), CP-04 (Paintings and portraits), OR-46 (Paintings and portraits)
 - **OR-521** :  · blocks 4 (0 P0/P1) over 3 capabilities
   - OR-532 (Aims and the gold thread), TB-12 (Playing in the terminal), GR-09 (Aims and the gold thread), OR-219 (Architecture and layers)
 - **AX-04** :  · blocks 3 (3 P0/P1) over 1 capabilities
   - OR-144 (Start-up and loading), OR-137 (Start-up and loading), OR-127 (Start-up and loading)
+- **OR-442** :  · blocks 3 (0 P0/P1) over 2 capabilities
+  - OR-454 (Paintings by terrain, subject, season, weather and light), CP-04 (Paintings and portraits), OR-46 (Paintings and portraits)
 - **OR-2402** :  · blocks 1 (1 P0/P1) over 1 capabilities
   - OR-23 (Openings)
 - **OR-451** :  · blocks 1 (0 P0/P1) over 1 capabilities
