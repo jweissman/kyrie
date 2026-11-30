@@ -26,7 +26,8 @@ export class TalkFocus {
   // had taken a conversation's second place).
   static readonly orders = new Set(['hold_here']);
   static of(all: Choice[],
-    at: { led?: string; marked?: string[]; heard?: string[]; asked: string[]; weighty?: string[]; paying?: string[] }) {
+    at: { led?: string; marked?: string[]; heard?: string[]; asked: string[]; weighty?: string[]; paying?: string[];
+      coloured?: string[] }) {
     const replies = TalkFocus.simple(all).filter(c => !TalkFocus.orders.has(c.does ?? ''));
     const answers = replies.filter(c => c.answer);
     const services = replies.filter(c => !c.answer && TalkFocus.service(c));
@@ -45,14 +46,22 @@ export class TalkFocus {
     // New since the last thing said: not offered then (a group, if none of what it holds was).
     const opened = at.heard ? fresh.filter(c => !heard.has(c.id) && !c.children?.some(k => heard.has(k.id))
       && !led.includes(c)) : [];
-    const ranked = [...led, ...opened, ...fresh.filter(c => !led.includes(c) && !opened.includes(c))];
+    // What bears a colour of the Atlas (TalkQuestion's fold) before what bears none: a blue question had stood on the
+    // talk's second page behind a plain one, its talk's row blue at the place (thread-1130).
+    const marks = TalkFocus.marked.bind(TalkFocus, new Set(at.coloured ?? []));
+    const rest = fresh.filter(c => !led.includes(c) && !opened.includes(c));
+    const ranked = [...led, ...opened.filter(marks), ...rest.filter(marks), ...opened.filter(c => !marks(c)),
+      ...rest.filter(c => !marks(c))];
     // A short list is shown whole, one flat list of what can be said; only a long one keeps its few and a fold (the
     // owner, 15 November: no cluster to open to find the rest; hearsay is one question, NewsFold, so lists are short).
     const most = Math.max(1, TalkFocus.most - (answers.length ? 1 : 0));
     const room = ranked.length <= TalkFocus.flat ? ranked.length : most;
     // What the last answer opened is among the few, but in its written place, after what is led: put first, it had
     // moved every other topic down after each question (round 6, the register's FH-16).
-    const few = ranked.slice(0, room), first = few.filter(c => led.includes(c));
+    // And what bears a colour stands with what is led, before the rest in their written place, so that a page cut
+    // short keeps it.
+    const few = ranked.slice(0, room), first = [...few.filter(c => led.includes(c)),
+      ...few.filter(c => !led.includes(c) && marks(c))];
     const salient = [...first, ...said.filter(c => few.includes(c) && !first.includes(c))];
     return { answers, salient, more: [...ranked.slice(room), ...spent], services,
       opened: new Set(opened.map(c => c.id)) };
@@ -65,6 +74,10 @@ export class TalkFocus {
     // for it (appraise, appraise_beyond) is among them, where its sale will be (UI-13).
     const sales = services.filter(c => !!c.does && /^(sell|appraise)(_|$)/.test(c.does));
     return { sales, rest: services.filter(c => !sales.includes(c)) };
+  }
+  // Whether it bears a colour of the Atlas, by the ids of what does (itself, or a row it holds).
+  static marked(coloured: ReadonlySet<string>, c: Choice): boolean {
+    return coloured.has(c.id) || !!c.children?.some(k => coloured.has(k.id));
   }
   // Whether saying it pays the company (see Owed).
   static pays(c: Choice, paying?: string[]): boolean {

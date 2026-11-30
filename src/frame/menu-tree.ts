@@ -3,7 +3,7 @@ import { SceneModel, type Scene } from '../ui/scene';
 import { Attending } from '../ui/attention';
 import type { Frame } from '../creation/protocol';
 import type { Lens, Promoted } from '../presentation/glance-types';
-import { Fold, type Chosen, type Leaf } from '../presentation/fold';
+import { Fold, type Leaf } from '../presentation/fold';
 import { Attest, type Projected } from '../presentation/attest';
 import { MenuModel, type Menu, type Sheets } from './menu-model';
 import { TalkQuestion, type Question } from './talk-question';
@@ -14,6 +14,7 @@ import { RowDepths } from './row-depths';
 import { SheetTree, type Books } from './sheet-tree';
 import { ArmedRow } from './armed-row';
 import { PlaceWays, type WayNode } from './place-ways';
+import { RowFold } from './row-fold';
 import { PlaceFacets } from '../presentation/place-facets';
 import { PlayerRevision } from '../presentation/player-revision';
 import { Costs } from '../costs';
@@ -203,17 +204,17 @@ export class MenuTree {
   }
   // The marks of a menu drawn over the frame's glance (a spec's hand-made frame and menu read them too).
   static marks(frame: Pick<Frame, 'leaf' | 'screen'>, menu: Menu, raw?: Scene): MenuMarks {
-    const g = frame.leaf.glance, chosen = MenuModel.lead.bind(MenuModel, menu);
+    const g = frame.leaf.glance, chosen = MenuModel.lead.bind(MenuModel, menu), paying = frame.screen.paying ?? [];
     const around = frame.screen.around ?? [];
     const next = g?.acts.find(a => a.continues && a.choice.startsWith('travel:')
       && !around.some(d => `travel:${d.id}` === a.choice));
     const ids = new Set([...g?.acts ?? [], ...Object.values(g?.lenses ?? {}).flatMap(l => l.promoted),
       ...g?.offer?.primary ?? [], ...g?.offer?.rest ?? []].map(a => a.choice));
-    return { place: Fold.led(g, chosen), local: Fold.led(g, chosen, true),
+    const scene = raw ?? SceneModel.build(frame.screen), fold = new RowFold(g, paying, { menu, scene, chosen });
+    return { place: Fold.led(g, chosen, false, paying), local: Fold.led(g, chosen, true, paying),
       map: next ? [Fold.step(next.choice, [Attest.witness(g, next.choice)])] : [],
-      led: Object.fromEntries([...ids].map(id => [id, Fold.of(g, chosen(id), id, true)])),
-      ...this.rows(g, menu, chosen), lensed: this.lensed(g, chosen),
-      replies: this.replies(g, raw ?? SceneModel.build(frame.screen), frame.screen.paying ?? []),
+      led: Object.fromEntries([...ids].map(id => [id, fold.of(chosen(id), id)])),
+      ...this.rows(menu, fold), lensed: this.lensed(g, fold), replies: this.replies(scene, fold),
       places: Object.fromEntries([...frame.screen.exits.map(e => e.destination.id), ...around.map(d => d.id)]
         .map(id => [id, [Fold.step(`sensed:${id}`, [Attest.sensed(g, id)])]])), journeys: this.journeys(frame) };
   }
@@ -233,45 +234,27 @@ export class MenuTree {
     }
     return out;
   }
-  private static replies(g: Projected | undefined, scene: Scene, paying: readonly string[]): Record<string, Leaf[]> {
+  private static replies(scene: Scene, fold: RowFold): Record<string, Leaf[]> {
     const out: Record<string, Leaf[]> = {};
-    for (const c of Attending.all(scene.subjects.flatMap(s => s.choices))) {
-      out[c.id] ??= c.children?.length && !c.command ? Attending.all(c.children).filter(k => !k.children?.length)
-        .map(k => this.reply(g, k, paying)) : [this.reply(g, c, paying)];
-    }
+    for (const c of Attending.all(scene.subjects.flatMap(s => s.choices))) { out[c.id] ??= fold.of(c, c.id); }
     return out;
   }
-  // What a reply bears: what the glance found in it, what it teaches and what pays; asked again, nothing.
-  private static reply(g: Projected | undefined, k: Choice, paying: readonly string[]): Leaf {
-    return Fold.leaf(k, /_again(\(|$)/.test(k.command ?? '') ? [] : Attest.reply(g, k, paying));
-  }
-  private static rows(g: Projected | undefined, menu: Menu, chosen: Chosen): Pick<MenuMarks, 'rows' | 'within'> {
-    const scene = menu.scene, rows: Record<string, Leaf[]> = {}, within: Record<string, Leaf[]> = {};
-    if (!scene) { return { rows, within }; }
+  private static rows(menu: Menu, fold: RowFold): Pick<MenuMarks, 'rows' | 'within'> {
+    const scene = menu.scene, rows: Record<string, Leaf[]> = {};
+    if (!scene) { return { rows, within: rows }; }
     const all = Attending.all([...[...scene.subjects, ...scene.still ?? []].flatMap(s => s.choices), ...scene.near,
       ...scene.far, ...scene.you, ...menu.around ?? []]);
-    const next = new Set((g?.acts ?? []).filter(a => a.continues).flatMap(a => chosen(a.choice)?.id ?? []));
-    for (const c of all) {
-      rows[c.id] ??= Fold.of(g, c, c.id, next.has(c.id));
-      within[c.id] ??= c.children?.length && !c.command ? Fold.of(g, c, c.id, true)
-        : [Fold.leaf(c, Attest.within(g, c))];
-    }
-    return { rows, within };
+    for (const c of all) { rows[c.id] ??= fold.of(c, c.id); }
+    return { rows, within: rows };
   }
-  private static lensed(g: Projected | undefined, chosen: Chosen): MenuMarks['lensed'] {
+  private static lensed(g: Projected | undefined, fold: RowFold): MenuMarks['lensed'] {
     return Object.fromEntries(Object.entries(g?.lenses ?? {}).map(([lens, l]) => {
       const inside = Object.values(l.leaves ?? {}).flat();
       const ids = new Set([...l.promoted, ...l.rest, ...inside].map(a => a.choice));
-      const led = [...g?.acts ?? [], ...l.promoted];
-      return [lens, Object.fromEntries([...ids].map(id => [id, this.lens(g, { led, id,
-        command: inside.find(a => a.choice === id)?.command }, chosen)]))];
+      return [lens, Object.fromEntries([...ids].map(id => {
+        const command = inside.find(a => a.choice === id)?.command;
+        return [id, fold.of(fold.drawn(id) ?? (command ? { id, label: '', tone: 'way', command } : undefined), id)];
+      }))];
     }));
-  }
-  // An act within an opener the menu does not hold unopened (a tablet's reading, gathered by focus) is known by the
-  // lens's own command for it, so that what the opener is led for is found on it (AT-07: the gathered tablets plain).
-  private static lens(g: Projected | undefined, { led, id, command }: { led: Promoted[]; id: string; command?: string },
-    chosen: Chosen): Leaf[] {
-    const on = led.some(a => a.choice === id && a.continues);
-    return Fold.of(g, chosen(id) ?? (command ? { id, label: '', tone: 'way', command } : undefined), id, on);
   }
 }

@@ -1596,6 +1596,14 @@
         ]
        },
        {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+        "witnesses": []
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+        "witnesses": []
+       },
+       {
         "id": "company/0:Wait a while",
         "witnesses": [
          {
@@ -1855,6 +1863,14 @@
           "kind": "direct"
          }
         ]
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+        "witnesses": []
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+        "witnesses": []
        }
       ],
       "exit:t__smithy": [
@@ -2037,6 +2053,14 @@
           "kind": "direct"
          }
         ]
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+        "witnesses": []
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+        "witnesses": []
        }
       ],
       "t__wenna/0:Talk/0:Ask Wenna about the road": [
@@ -2194,6 +2218,20 @@
       "t__wenna#talk": [
        {
         "id": "t__wenna#talk",
+        "witnesses": [
+         {
+          "id": "t__wenna#talk",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+        "witnesses": []
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
         "witnesses": []
        }
       ],
@@ -2278,37 +2316,73 @@
       "exit:t__smithy": [
        {
         "id": "exit:t__smithy",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "exit:t__smithy",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait a while": [
        {
         "id": "company/0:Wait a while",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait a while",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait an hour": [
        {
         "id": "company/0:Wait an hour",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait an hour",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait until dark": [
        {
         "id": "company/0:Wait until dark",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait until dark",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait and watch, until something changes": [
        {
         "id": "company/0:Wait and watch, until something changes",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait and watch, until something changes",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Make camp for the night": [
        {
         "id": "company/0:Make camp for the night",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Make camp for the night",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ]
      },
@@ -2370,6 +2444,14 @@
            "kind": "direct"
           }
          ]
+        },
+        {
+         "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+         "witnesses": []
+        },
+        {
+         "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+         "witnesses": []
         }
        ],
        "t__wenna/0:Talk/0:Ask Wenna about the road": [
@@ -5835,6 +5917,14 @@
         ]
        },
        {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+        "witnesses": []
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+        "witnesses": []
+       },
+       {
         "id": "company/0:Wait a while",
         "witnesses": [
          {
@@ -6088,6 +6178,14 @@
           "kind": "direct"
          }
         ]
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+        "witnesses": []
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+        "witnesses": []
        }
       ],
       "exit:t__smithy": [
@@ -6270,6 +6368,14 @@
           "kind": "direct"
          }
         ]
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+        "witnesses": []
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+        "witnesses": []
        }
       ],
       "t__wenna/0:Talk/0:Ask Wenna about the road": [
@@ -6427,6 +6533,20 @@
       "t__wenna#talk": [
        {
         "id": "t__wenna#talk",
+        "witnesses": [
+         {
+          "id": "t__wenna#talk",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+        "witnesses": []
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
         "witnesses": []
        }
       ],
@@ -6511,37 +6631,73 @@
       "exit:t__smithy": [
        {
         "id": "exit:t__smithy",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "exit:t__smithy",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait a while": [
        {
         "id": "company/0:Wait a while",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait a while",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait an hour": [
        {
         "id": "company/0:Wait an hour",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait an hour",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait until dark": [
        {
         "id": "company/0:Wait until dark",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait until dark",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait and watch, until something changes": [
        {
         "id": "company/0:Wait and watch, until something changes",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait and watch, until something changes",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Make camp for the night": [
        {
         "id": "company/0:Make camp for the night",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Make camp for the night",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ]
      },
@@ -6603,6 +6759,14 @@
            "kind": "direct"
           }
          ]
+        },
+        {
+         "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+         "witnesses": []
+        },
+        {
+         "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+         "witnesses": []
         }
        ],
        "t__wenna/0:Talk/0:Ask Wenna about the road": [
@@ -10214,6 +10378,11 @@
          "id": "t__wenna#talk",
          "aspects": [],
          "kind": "direct"
+        },
+        {
+         "id": "t__road",
+         "aspects": [],
+         "kind": "direct"
         }
        ]
       },
@@ -10264,6 +10433,11 @@
        "witnesses": [
         {
          "id": "t__wenna#talk",
+         "aspects": [],
+         "kind": "direct"
+        },
+        {
+         "id": "t__road",
          "aspects": [],
          "kind": "direct"
         }
@@ -10322,8 +10496,27 @@
           "id": "t__wenna#talk",
           "aspects": [],
           "kind": "direct"
+         },
+         {
+          "id": "t__road",
+          "aspects": [],
+          "kind": "direct"
          }
         ]
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+        "witnesses": [
+         {
+          "id": "t__road",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+        "witnesses": []
        }
       ],
       "t__well#look": [
@@ -10538,8 +10731,27 @@
           "id": "t__wenna#talk",
           "aspects": [],
           "kind": "direct"
+         },
+         {
+          "id": "t__road",
+          "aspects": [],
+          "kind": "direct"
          }
         ]
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+        "witnesses": [
+         {
+          "id": "t__road",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+        "witnesses": []
        }
       ],
       "t__wenna/0:Talk/0:Ask Wenna about the road": [
@@ -10715,6 +10927,20 @@
           "kind": "direct"
          }
         ]
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+        "witnesses": [
+         {
+          "id": "t__road",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+        "witnesses": []
        }
       ],
       "t__wenna/0:Talk/0:Ask Wenna about the road": [
@@ -10804,37 +11030,73 @@
       "exit:t__smithy": [
        {
         "id": "exit:t__smithy",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "exit:t__smithy",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait a while": [
        {
         "id": "company/0:Wait a while",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait a while",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait an hour": [
        {
         "id": "company/0:Wait an hour",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait an hour",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait until dark": [
        {
         "id": "company/0:Wait until dark",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait until dark",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait and watch, until something changes": [
        {
         "id": "company/0:Wait and watch, until something changes",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait and watch, until something changes",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Make camp for the night": [
        {
         "id": "company/0:Make camp for the night",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Make camp for the night",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ]
      },
@@ -10894,8 +11156,27 @@
            "id": "t__wenna#talk",
            "aspects": [],
            "kind": "direct"
+          },
+          {
+           "id": "t__road",
+           "aspects": [],
+           "kind": "direct"
           }
          ]
+        },
+        {
+         "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+         "witnesses": [
+          {
+           "id": "t__road",
+           "aspects": [],
+           "kind": "direct"
+          }
+         ]
+        },
+        {
+         "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+         "witnesses": []
         }
        ],
        "t__wenna/0:Talk/0:Ask Wenna about the road": [
@@ -14608,6 +14889,11 @@
          "id": "t__wenna#talk",
          "aspects": [],
          "kind": "direct"
+        },
+        {
+         "id": "t__smithy",
+         "aspects": [],
+         "kind": "direct"
         }
        ]
       },
@@ -14658,6 +14944,11 @@
        "witnesses": [
         {
          "id": "t__wenna#talk",
+         "aspects": [],
+         "kind": "direct"
+        },
+        {
+         "id": "t__smithy",
          "aspects": [],
          "kind": "direct"
         }
@@ -14714,6 +15005,25 @@
         "witnesses": [
          {
           "id": "t__wenna#talk",
+          "aspects": [],
+          "kind": "direct"
+         },
+         {
+          "id": "t__smithy",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+        "witnesses": []
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+        "witnesses": [
+         {
+          "id": "t__smithy",
           "aspects": [],
           "kind": "direct"
          }
@@ -14920,6 +15230,25 @@
           "id": "t__wenna#talk",
           "aspects": [],
           "kind": "direct"
+         },
+         {
+          "id": "t__smithy",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+        "witnesses": []
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+        "witnesses": [
+         {
+          "id": "t__smithy",
+          "aspects": [],
+          "kind": "direct"
          }
         ]
        }
@@ -15097,6 +15426,20 @@
           "kind": "direct"
          }
         ]
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+        "witnesses": []
+       },
+       {
+        "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+        "witnesses": [
+         {
+          "id": "t__smithy",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "t__wenna/0:Talk/0:Ask Wenna about the road": [
@@ -15186,37 +15529,73 @@
       "exit:t__smithy": [
        {
         "id": "exit:t__smithy",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "exit:t__smithy",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait a while": [
        {
         "id": "company/0:Wait a while",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait a while",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait an hour": [
        {
         "id": "company/0:Wait an hour",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait an hour",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait until dark": [
        {
         "id": "company/0:Wait until dark",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait until dark",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Wait and watch, until something changes": [
        {
         "id": "company/0:Wait and watch, until something changes",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Wait and watch, until something changes",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "company/0:Make camp for the night": [
        {
         "id": "company/0:Make camp for the night",
-        "witnesses": []
+        "witnesses": [
+         {
+          "id": "company/0:Make camp for the night",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ]
      },
@@ -15274,6 +15653,25 @@
          "witnesses": [
           {
            "id": "t__wenna#talk",
+           "aspects": [],
+           "kind": "direct"
+          },
+          {
+           "id": "t__smithy",
+           "aspects": [],
+           "kind": "direct"
+          }
+         ]
+        },
+        {
+         "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
+         "witnesses": []
+        },
+        {
+         "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
+         "witnesses": [
+          {
+           "id": "t__smithy",
            "aspects": [],
            "kind": "direct"
           }

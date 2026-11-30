@@ -5,7 +5,7 @@ import { TalkFocus } from '../ui/talk-focus';
 import type { Counter } from '../ui/trade-model';
 import type { Frame } from '../creation/protocol';
 import { Fold, type Leaf } from '../presentation/fold';
-import { Attest } from '../presentation/attest';
+import { Emphasis } from '../presentation/emphasis';
 import type { Focus, Conversation } from '../session/focus';
 import { Wares, type Ware } from './wares';
 import { TradeQuestion } from './trade-question';
@@ -111,21 +111,29 @@ export class TalkQuestion {
     // What the place led with about them as they were turned to, or as it leads now.
     const marked = conversation?.turned.length ? conversation.turned
       : (g?.acts ?? []).filter(a => a.subject === who).flatMap(a => (a.inside ?? []).map(x => x.command));
+    // What bears a colour of the Atlas, by its one fold (Threads, the owner, 30 November: "the heuristic should promote
+    // those actions"): among the few before what bears none.
+    const replies = this.replies(g, talk, screen.paying ?? [], asked);
+    const coloured = Object.keys(replies).filter(id => Emphasis.ranked(replies[id]!.flatMap(l => l.witnesses
+      .flatMap(w => w.aspects)), true).length);
     const focused = TalkFocus.of(rest, { ...led ? { led } : {}, marked, ...heard ? { heard } : {}, asked,
-      weighty: screen.weighty ?? [], paying: screen.paying ?? [] });
+      weighty: screen.weighty ?? [], paying: screen.paying ?? [], coloured });
     const trades = wares.length > 0 || focused.services.length > 0 || (counter?.buys.length ?? 0) > 0;
     // Asking them to go on stands over the page, as the leave does, taking no room of it: what is had of them on each
     // page stays as it was while they finish.
     const on = focus.owed?.with === who ? SpeechOwed.row(focus.owed) : undefined;
     const room = 3 - focused.answers.length;
     const { sales, rest: services } = TalkFocus.parted(focused.services);
-    // Trade leads only where there is something worth trading; else what the company lacks and needs stands in its
-    // place, and the counter waits a page down (TradeUse).
-    const use = TradeUse.of(campaign, wares, sales), leads = trades && use.useful;
+    // Trade leads only where there is something worth trading, or where what is had of them bears a colour (a
+    // valuable they would buy: thread-1130); else what the company lacks and needs stands in its place, and the counter
+    // waits a page down (TradeUse). Where Trade bears a colour, it stands among the few that bear one.
+    const use = TradeUse.of(campaign, wares, sales), bearing = TalkFocus.marked.bind(TalkFocus, new Set(coloured));
+    const bears = focused.services.some(bearing), leads = trades && (use.useful || bears);
     const salient = [...focused.salient, ...trades && !leads ? use.wanted : []];
-    const order = [...salient, ...leads ? ['trade' as const] : [], ...focused.more];
+    const order: (Choice | 'trade')[] = leads && bears
+      ? [...salient.filter(bearing), 'trade', ...salient.filter(c => !bearing(c)), ...focused.more]
+      : [...salient, ...leads ? ['trade' as const] : [], ...focused.more];
     const paged = this.paged(order, trades && !leads, room, focus.page);
-    const replies = this.replies(g, talk, screen.paying ?? [], asked);
     const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading, ...on ? { owed: on } : {}, asked,
       opened: [...focused.opened],
       answers: focused.answers, shown: paged.shown, page: { at: paged.at, of: paged.pages }, trades, sales, services,
@@ -163,9 +171,7 @@ export class TalkQuestion {
     Record<string, Leaf[]> {
     const out: Record<string, Leaf[]> = {};
     for (const c of Attending.all(talk.replies)) {
-      out[c.id] ??= (c.children?.length && !c.command ? Attending.all(c.children).filter(k => !k.children?.length)
-        : [c]).map(k => Fold.leaf(k, /_again(\(|$)/.test(k.command ?? '') ? [] : Attest.reply(g, k, paying)))
-        .filter(l => !asked.includes(l.id));
+      out[c.id] ??= Fold.paid(g, c, c.id, paying).filter(l => !asked.includes(l.id));
     }
     return out;
   }

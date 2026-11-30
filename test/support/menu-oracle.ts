@@ -8,6 +8,7 @@ import { SceneModel } from '../../src/ui/scene';
 import { Attending } from '../../src/ui/attention';
 import { Fold } from '../../src/presentation/fold';
 import { Attest } from '../../src/presentation/attest';
+import { RowFold } from '../../src/frame/row-fold';
 
 // The frame's menu held to what the page had built for itself (OR-1071, the menu and lens tree's first increment):
 // the resting scene's menu as the frame holds it, drawn with any fold the player opens (MenuTree.opened), is the menu
@@ -31,59 +32,52 @@ export class MenuOracle {
       out.push(`${at}: the menu differs`);
     }
     const g = frame.leaf.glance, menu = this.built(frame, []), chosen = MenuModel.lead.bind(MenuModel, menu);
-    const around = frame.screen.around ?? [];
+    const around = frame.screen.around ?? [], paying = frame.screen.paying ?? [];
+    const fold = new RowFold(g, paying, { menu, scene: SceneModel.build(frame.screen), chosen });
     const next = g?.acts.find(a => a.continues && a.choice.startsWith('travel:')
       && !around.some(d => `travel:${d.id}` === a.choice));
-    const marks = { place: Fold.led(g, chosen), local: Fold.led(g, chosen, true),
+    const marks = { place: Fold.led(g, chosen, false, paying), local: Fold.led(g, chosen, true, paying),
       map: next ? [Fold.step(next.choice, [Attest.witness(g, next.choice)])] : [] };
     for (const [k, leaves] of Object.entries(marks)) {
       if (!this.same(tree.marks[k as keyof typeof marks], leaves)) { out.push(`${at}: the ${k} mark differs`); }
     }
     for (const a of [...g?.acts ?? [], ...g?.offer?.primary ?? []]) {
-      if (!this.same(tree.marks.led[a.choice], Fold.of(g, chosen(a.choice), a.choice, true))) {
+      if (!this.same(tree.marks.led[a.choice], fold.of(chosen(a.choice), a.choice))) {
         out.push(`${at}: the mark of ${a.choice} differs`);
       }
     }
-    return [...out, ...this.rows(frame, tree.marks, menu), ...this.lensed(frame, tree.marks, menu),
-      ...this.replies(frame, tree.marks)];
+    return [...out, ...this.rows(tree.marks, menu, fold), ...this.lensed(frame, tree.marks, fold),
+      ...this.replies(frame, tree.marks, fold)];
   }
-  // Each row of the scene as Look… and a thing's pane had marked it (AtHand.leaves: the aim's gold only where it
-  // carries the aim on), and as a row inside an opener had (PlaceStage.Within).
-  private static rows(frame: Frame, marks: MenuMarks, menu: Menu): string[] {
-    const g = frame.leaf.glance, scene = menu.scene!, out: string[] = [];
-    const carries = (c: Choice) => !!g?.acts.some(a => a.continues && MenuModel.lead(menu, a.choice)?.id === c.id);
+  // Each row of the scene, by the one fold every view reads (RowFold, thread-1130: Look… and a thing's pane had
+  // folded a row apart from a row within an opener, and both apart from a talk's and a lens's).
+  private static rows(marks: MenuMarks, menu: Menu, fold: RowFold): string[] {
+    const scene = menu.scene!, out: string[] = [];
     for (const c of Attending.all([...[...scene.subjects, ...scene.still ?? []].flatMap(s => s.choices), ...scene.near,
       ...scene.far, ...scene.you])) {
-      if (!this.same(marks.rows[c.id], Fold.of(g, c, c.id, carries(c)))) { out.push(`the row ${c.id} differs`); }
-      const within = c.children?.length && !c.command ? Fold.of(g, c, c.id, true) : [Fold.leaf(c, Attest.within(g, c))];
-      if (!this.same(marks.within[c.id], within)) { out.push(`the row ${c.id} within differs`); }
+      if (!this.same(marks.rows[c.id], fold.of(c, c.id))) { out.push(`the row ${c.id} differs`); }
+      if (!this.same(marks.within[c.id], marks.rows[c.id])) { out.push(`the row ${c.id} within differs`); }
     }
     return out;
   }
-  // Each reply to someone here as the talk drawer had marked it (TalkStage.leaves over Attest.reply), nothing asked.
-  private static replies(frame: Frame, marks: MenuMarks): string[] {
-    const g = frame.leaf.glance, paying = frame.screen.paying ?? [], out: string[] = [];
-    const drawn = (c: Choice) => /_again(\(|$)/.test(c.command ?? '') ? [] : Attest.reply(g, c, paying);
-    for (const s of SceneModel.build(frame.screen).subjects.filter(x => x.kind === 'person' || x.kind === 'companion')) {
-      const talk = Attending.talk(SceneModel.build(frame.screen), s.id);
-      for (const c of talk?.replies ?? []) {
-        const was = c.children?.length && !c.command ? Attending.all(c.children).filter(k => !k.children?.length)
-          .map(k => Fold.leaf(k, drawn(k))) : [Fold.leaf(c, drawn(c))];
-        if (!this.same(marks.replies[c.id], was)) { out.push(`the reply ${c.id} differs`); }
+  // Each reply to someone here, as the talk drawer marks it: by the same fold, nothing asked.
+  private static replies(frame: Frame, marks: MenuMarks, fold: RowFold): string[] {
+    const out: string[] = [], scene = SceneModel.build(frame.screen);
+    for (const s of scene.subjects.filter(x => x.kind === 'person' || x.kind === 'companion')) {
+      for (const c of Attending.talk(scene, s.id)?.replies ?? []) {
+        if (!this.same(marks.replies[c.id], fold.of(c, c.id))) { out.push(`the reply ${c.id} differs`); }
       }
     }
     return out;
   }
-  // Each lens's row as LensRows had marked it.
-  private static lensed(frame: Frame, marks: MenuMarks, menu: Menu): string[] {
+  // Each lens's row, by the same fold.
+  private static lensed(frame: Frame, marks: MenuMarks, fold: RowFold): string[] {
     const g = frame.leaf.glance, out: string[] = [];
     for (const [lens, l] of Object.entries(g?.lenses ?? {}) as [Lens, Lensed][]) {
       const inside = Object.values(l.leaves ?? {}).flat();
       for (const a of [...l.promoted, ...l.rest, ...inside]) {
-        const id = a.choice, on = [...g?.acts ?? [], ...l.promoted].some(x => x.choice === id && x.continues);
-        const command = inside.find(x => x.choice === id)?.command;
-        const was = Fold.of(g, MenuModel.lead(menu, id) ?? (command ? { id, label: '', command } as Choice : undefined),
-          id, on);
+        const id = a.choice, command = inside.find(x => x.choice === id)?.command;
+        const was = fold.of(fold.drawn(id) ?? (command ? { id, label: '', command } as Choice : undefined), id);
         if (!this.same(marks.lensed[lens]?.[id], was)) { out.push(`the ${lens} lens's ${id} differs`); }
       }
     }

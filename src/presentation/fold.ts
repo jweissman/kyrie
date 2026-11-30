@@ -17,6 +17,8 @@ export interface Leaf {
 }
 // How the page names a choice by its id (the menu's own), where it draws one.
 export type Chosen = (id: string) => Choice | undefined;
+// How a choice is folded: its gold shown or not, and what pays the company.
+interface Folded { gilded: boolean; paying: readonly string[] }
 export class Fold {
   // A leaf: an act that does something of its own (a way gone by, though a door on it can be listened at), or one that
   // opens nothing; an opener (rows, and no command of its own) is refused.
@@ -41,12 +43,23 @@ export class Fold {
   static mark(leaves: readonly Leaf[], gilded: boolean): Attested | undefined {
     return Attest.of(leaves.flatMap(l => l.witnesses), gilded);
   }
-  // The leaves of a choice as the glance projects it: an opener's rows (each by what the glance found in it), else the
-  // choice itself by the glance's witness for it, or for what is within it; its gold only where it carries the aim on
-  // (gilded), as the four draw it.
+  // The leaves of a choice as the glance projects it, the one fold every view of the menu reads (the owner, 30
+  // November: "the indicator threads should never lie or be broken"; Threads): an opener's rows, each by its own; else
+  // the choice itself by everything the glance found of it (what it leads with or offers, what an opener it is inside
+  // is led for, the aim's next step where it is that) and what the act itself does (it teaches, it pays the company:
+  // Attest.reply, the screen's paying); a question asked again bears nothing. Its gold only where it carries the aim
+  // on (gilded). The place's rows, a row within an opener, a lens's and a talk's had each been folded apart, so that a
+  // reading that taught was blue in the talk and plain at the place, its talk's row plain over it (thread-1130).
   static of(g: Projected | undefined, c: Choice | undefined, id: string, gilded: boolean): Leaf[] {
+    return Fold.folded(g, c, id, { gilded, paying: [] });
+  }
+  // The same, gilded, with what pays the company (the screen's paying): the menu's own fold (MenuTree.marks).
+  static paid(g: Projected | undefined, c: Choice | undefined, id: string, paying: readonly string[]): Leaf[] {
+    return Fold.folded(g, c, id, { gilded: true, paying });
+  }
+  private static folded(g: Projected | undefined, c: Choice | undefined, id: string, at: Folded): Leaf[] {
     if (c?.children?.length && !c.command) {
-      return Attending.all(c.children).filter(k => !k.children?.length).map(k => Fold.leaf(k, Attest.within(g, k)));
+      return Attending.all(c.children).filter(k => !k.children?.length).map(k => Fold.one(g, k, k.id, at));
     }
     // An act the glance leads with that no row of the page's names (a talk, as the engine leads with it): what it is
     // led for inside, each by its own act, never the act's own reasons (I2).
@@ -55,15 +68,24 @@ export class Fold {
     if (inside) {
       return inside.map(x => Fold.leaf({ id: x.command, command: x.command }, [Attest.witness(g, x.command)]));
     }
-    const w = Attest.witness(g, id) ?? Attest.within(g, c ?? { id, label: '' } as Choice)[0];
-    return [Fold.leaf(c ?? { id }, [gilded ? w : Attest.less(w, 'undertaking')])];
+    return [Fold.one(g, c, id, at)];
+  }
+  // One act's leaf, as above.
+  private static one(g: Projected | undefined, c: Choice | undefined, id: string, { gilded, paying }: Folded): Leaf {
+    const row = c ?? { id, label: '' } as Choice;
+    // Nor does an act that cannot be done now (it costs more than the purse holds): the Atlas marks an opportunity
+    // here, and "Pay Levan what you owe" had been blue, beyond reach, on the debt's third page (thread-1130).
+    if (/_again(\(|$)/.test(row.command ?? '') || row.disabled) { return Fold.leaf(row, []); }
+    const own = Attest.witness(g, id), ws = [own, ...Attest.reply(g, row, paying).filter(w => w.id !== own?.id
+      || w.aspects.some(a => !own.aspects.includes(a)))];
+    return Fold.leaf(row, gilded ? ws : ws.map(w => Attest.less(w, 'undertaking')));
   }
   // What the glance leads with here, each act by its leaves (an opener by its rows): the place's own mark. Less the
   // journeys across the country (local), as the way back from the map carries it (the owner's trust contracts, C:
   // "Put away the map" had been blank beside a place with something to do).
-  static led(g: Projected | undefined, chosen: Chosen, local = false): Leaf[] {
+  static led(g: Projected | undefined, chosen: Chosen, local = false, paying: readonly string[] = []): Leaf[] {
     return (g?.acts ?? []).filter(a => !local || !a.choice.startsWith('travel:'))
-      .flatMap(a => Fold.of(g, chosen(a.choice), a.choice, true));
+      .flatMap(a => Fold.paid(g, chosen(a.choice), a.choice, paying));
   }
   // Someone here, as the engine reckons them (Likenesses, M21's PL-32): the one witness the glance issues for their
   // likeness, made of the acts with them the glance leads with, the rows their drawer draws and a danger seen in them,
