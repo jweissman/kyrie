@@ -693,3 +693,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-cards.pin.test.ts
     In: Interface › The cards in the Spectrum
     Test: lays out creation's five black cards, the one considered bright
+
+  Scenario: draws Back past the first step, from the engine's ways out, and none on the first
+    Spec: test/features/interface/spectrum-making.pin.test.ts
+    In: Interface › One More… on a step of the Spectrum's making
+    Test: draws Back past the first step, from the engine's ways out, and none on the first
