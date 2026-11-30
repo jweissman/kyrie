@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 548 pins (517 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 874 live rows, 290 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 549 pins (518 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 874 live rows, 290 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -383,7 +383,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Trade
 
-- **Markets and prices** · represented · 4 met · 14 wanted · 2 defects
+- **Markets and prices** · represented · 5 met · 14 wanted · 2 defects
+  - ✓ leads a trader with Trade only for a trade worth making, draws nothing dearer than the purse
   - requirement BO-12 P1: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over…
   - requirement OR-1440 P1: Five expeditions on the reference seed prepare and go about much the same way (the economy…
   - direction OR-678 P1: Progression and economy (the owner's playtest, 25 November): little treasure, nothing to spend it…
