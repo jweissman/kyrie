@@ -119,10 +119,9 @@ export class WorldAssembler {
     const framework = options.framework === null ? [] : await this.framework(base, region, options.framework);
     const company = { size: party.length, contacts, ...WorldStart.started(told, origin && party[0]) };
     this.write(region, { files, root, placements, company, vocabulary });
-    const kits = framework.map(k => ({ ...k, optional: true }));
     // What the inn's count says of the places the kits make their own, written once they are placed (FH-24).
     const written = new OverlayBundleSource(base, files);
-    const listed = [...modules, ...life, ...kits];
+    const listed = [...modules, ...life, ...framework.map(k => ({ ...k, optional: true }))];
     const held = await RegionHeld.of(region, listed, { seed, path, source: written, vocabulary });
     region.told = held.told;
     if (Object.keys(region.told).length) { this.write(region, { files, root, placements, company, vocabulary }); }
@@ -130,7 +129,8 @@ export class WorldAssembler {
     // Its stories' people drawn apart from its own people's names (OR-418: see StoryCasts).
     const names = StoryPeople.held(region, files, `${root}/region/`);
     files[path] = JSON.stringify({ version: 1, name: region.name, modules: listed, party, names,
-      calendar: region.calendar, ...lazy.length ? { lazy, start: RegionWriter.start(region, company) } : {},
+      calendar: region.calendar, ...lazy.length ? { lazy } : {},
+      ...RegionWriter.ahead(files, { region, company, life, root, lazy: lazy.length > 0 }),
       pitch: { heading: `A company in ${region.name}`, text: `${region.name} is ${RegionWriter.terrain(region.terrain)} `
         + `country, home to ${RegionWriter.peoples(region)}, who keep the faith of ${region.deity}. Nobody hires a `
         + 'company for nothing: listen in the taprooms, at the shrines and on the roads, and go where the trouble is. '

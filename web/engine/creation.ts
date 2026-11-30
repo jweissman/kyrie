@@ -27,6 +27,7 @@ import { MechanicsText } from '../../src/presentation/mechanics-text';
 import { Checks } from '../../src/rules/checks';
 import type { Trait } from '../../src/rules/catalog-schema';
 import { ProtagonistNames } from '../../src/world/protagonist-names';
+import { StoryPeople } from '../../src/world/story-people';
 import { FirstSpells } from '../../src/creation/first-spells';
 import { CardLines } from '../../src/creation/card-lines';
 import { ReferenceCatalog } from './reference-catalog';
@@ -234,8 +235,9 @@ export class Creation {
     const { region, placements } = await WorldDrawings.of(seed, source, terrain ? { region: { terrain } } : {});
     const title = region.name;
     const origins = Origins.choices(await Origins.load(source), region, placements, Content.vocabulary());
-    const names = ProtagonistNames.drawn(region, seed), offers = ReferenceSettlement.offers(region) as Setting['offers'];
-    return { title, generated: true, origins, terrain: region.terrain, names, offers,
+    const held = StoryPeople.country(region), names = ProtagonistNames.drawn(region, seed, held);
+    const offers = ReferenceSettlement.offers(region) as Setting['offers'];
+    return { title, generated: true, origins, terrain: region.terrain, names, held, offers,
       pitch: { heading: `Who comes to ${title}?`, text: `${title} is ${Creation.country(region.terrain)} country. `
         + 'You come into it alone, for a reason of your own; whoever goes with you, you will meet on the way.' },
       party: [Creation.protagonist(Creation.people(region.ancestry, offers), seed, names)] };

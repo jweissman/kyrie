@@ -157,8 +157,19 @@ export class ModuleSource {
     Promise<(FileSource | undefined)[]> {
     const files = typeof manifest.source === 'string' ? [manifest.source] : manifest.source;
     return Promise.all(files.map(async f => manifest.ir?.[f]
-      ? JSON.parse(await source.read(source.resolve(manifest.ir[f], path))) as FileSource : undefined));
+      ? ModuleSource.parsed(await source.read(source.resolve(manifest.ir[f], path))) : undefined));
   }
+  // What was declared beside a file, read once for its text and shared, never changed by a reader: a country's files
+  // were read again by every reader of every life that came into it (OR-4544), a few megabytes each time.
+  private static parsed(text: string): FileSource {
+    const known = this.parses.get(text);
+    if (known) { return known; }
+    const made = JSON.parse(text) as FileSource;
+    this.parses.set(text, made);
+    for (const oldest of this.parses.keys()) { if (this.parses.size <= 96) { break; } this.parses.delete(oldest); }
+    return made;
+  }
+  private static readonly parses = new Map<string, FileSource>();
   // A file's text with what was declared beside it put back where its lines were (see parted): the file as its writer
   // wrote it, for what reads a file's words (who the country's people are, as they come).
   // In one pass from the start, each declaration's Kyr in place of its empty lines (put back from the end, each into

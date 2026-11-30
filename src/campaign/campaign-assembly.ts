@@ -4,7 +4,9 @@ import { CanonInstall } from './canon-install';
 import { CompanyChoices } from './company-choices';
 import { EngineDeclarations } from './engine-declarations';
 import type { Assembly } from './load-cache';
-import { ModuleBundle } from './module-bundle';
+import { ModuleBundle, type BundleRequest, type CampaignManifest } from './module-bundle';
+import { CountryCache } from './country-cache';
+import { Installed } from '../ports/installed';
 import { ModuleInstallations } from './module-installations';
 import { PendingPlacements } from './pending-placements';
 import { StoryCasts } from './story-casts';
@@ -28,31 +30,28 @@ export class CampaignAssembly {
   static async assemble({ path, seed, source, at, vocabulary }: CampaignAssemblyRequest): Promise<Campaign> {
     const manifest = await ModuleBundle.campaign(path, source, vocabulary, seed);
     const party = at.party ?? manifest.party, step = at.step;
-    const canon = await CanonInstall.first(seed, source, vocabulary, manifest); let campaign: Campaign | undefined;
     // Its stories drawn apart in its order, from its country's people and those cast before them (OR-418).
     const modules = [...manifest.modules], names = await StoryCasts.drawApart(modules, { seed, source,
       among: manifest.names });
-    const held = new Set<string>(); let last = modules.length - 1;
+    // The country made before for another life, taken up; else made, and kept as who comes is installed into it.
+    const key = CountryCache.key(manifest, modules, { seed, lazy: at.lazy, installation: Installed.current().id });
+    const holding = { lazy: at.lazy, manifest, modules, source, path };
+    const kept = key ? await CountryCache.take(key, c => this.hold(c, holding)) : undefined;
+    const made = CountryCache.boundary(modules);
+    let campaign = kept?.campaign; const held = kept?.held ?? new Set<string>();
+    let last = modules.findLastIndex(r => !held.has(r.id));
     for (const [i, request] of modules.entries()) {
-      if (held.has(request.id)) { continue; }
+      if (held.has(request.id) || (kept && i < made)) { continue; }
+      if (key && i === made && !kept) { CountryCache.keep(key, campaign!); }
       await step?.(i, modules.length);
       if (campaign) {
         await campaign.install({ ...request, ...party ? { chosen: party } : {} }, source, false, i === last);
         continue;
       }
-      const chosen = { party, canonless: manifest.canon === false };
-      const draft = await ModuleBundle.load(request, { seed, installed: canon?.campaign.installations,
-        party: party?.length, canonless: chosen.canonless, kinds: canon?.module.catalog, vocabulary, names }, source);
-      const first = CampaignAssembly.joined(canon, draft, chosen);
-      // The names its world holds, for what it installs after (see StoryCasts).
-      if (names.length) { first.campaign!.names = names; }
-      campaign = new Campaign(seed, first, vocabulary, { dated: CanonInstall.dated(manifest) });
-      // What the first stages, after it (StagedSituations), joined as the rest are.
-      for (const staged of draft.staged ?? []) { await campaign.install(staged, source, false, i === last); }
+      campaign = await this.country(request, { seed, source, vocabulary, manifest, names, party, last: i === last });
       // What it may hold back until the company nears it, held back, the country being in (see PendingPlacements).
       if (at.lazy && manifest.lazy?.length) {
-        const pending = await PendingPlacements.hold(campaign, manifest.lazy, modules,
-          { source, path, start: manifest.start });
+        const pending = await this.hold(campaign, holding);
         PendingPlacements.keep(campaign, pending);
         for (const r of pending.flatMap(p => p.requests)) { held.add(r.id); }
         last = modules.findLastIndex(r => !held.has(r.id));
@@ -62,6 +61,30 @@ export class CampaignAssembly {
     // here again only what settling changed), and the joined whole checked.
     campaign!.refreshProjection(); ModuleInstallations.check(campaign!.module, campaign!.world);
     CanonInstall.named(campaign!, manifest); return campaign!;
+  }
+  // What a country holds back until the company nears it, held by where the company begins (see PendingPlacements).
+  private static hold(campaign: Campaign, at: { lazy?: boolean; manifest: CampaignManifest;
+    modules: BundleRequest[]; source: BundleSource; path: string }) {
+    const lazy = at.lazy ? at.manifest.lazy ?? [] : [];
+    return lazy.length ? PendingPlacements.hold(campaign, lazy, at.modules, { source: at.source, path: at.path,
+      start: at.manifest.start }) : Promise.resolve([]);
+  }
+  // The campaign made of the canon and its first module, and what that stages after it.
+  private static async country(request: BundleRequest, at: { seed: string; source: BundleSource;
+    vocabulary: VocabularyContext; manifest: CampaignManifest; names: string[]; party?: CreatureGenerationContext[];
+    last: boolean }): Promise<Campaign> {
+    const { seed, source, vocabulary, manifest, names } = at;
+    const canon = await CanonInstall.first(seed, source, vocabulary, manifest);
+    const chosen = { party: at.party, canonless: manifest.canon === false };
+    const draft = await ModuleBundle.load(request, { seed, installed: canon?.campaign.installations,
+      party: at.party?.length, canonless: chosen.canonless, kinds: canon?.module.catalog, vocabulary, names }, source);
+    const first = CampaignAssembly.joined(canon, draft, chosen);
+    // The names its world holds, for what it installs after (see StoryCasts).
+    if (names.length) { first.campaign!.names = names; }
+    const campaign = new Campaign(seed, first, vocabulary, { dated: CanonInstall.dated(manifest) });
+    // What the first stages, after it (StagedSituations), joined as the rest are.
+    for (const staged of draft.staged ?? []) { await campaign.install(staged, source, false, at.last); }
+    return campaign;
   }
   // A draft joined to what is installed before it, the company chosen written into the one that declares it.
   private static joined(base: InstalledInstance | undefined, draft: ModuleDraft,

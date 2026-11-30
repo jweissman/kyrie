@@ -114,6 +114,8 @@ export class CreationFlow {
   readonly member: Member;
   origin?: string;
   private named = false;
+  // A name written that someone of the country has already (Setting.held), refused, and said at the name (OR-4544).
+  private refused?: string;
   // Whether the reason for having come was named (a tester's address or a spec: no step asks it); else the world
   // gives it at setting out, as the life's circumstance (see circumstance).
   private asked = false;
@@ -309,7 +311,8 @@ export class CreationFlow {
       ...this.card(),
       // The names of your people as one list, a hand of them at a time (creation's one dense menu: the owner, 17
       // November), another hand dealt on asking, and a field to write your own in.
-      { id: 'name', ask: 'Choose your name', present: 'list', all: true, ...this.mine('name', m.name),
+      { id: 'name', ask: this.refused ? `Someone here is called ${this.refused}: choose another name` : 'Choose your name',
+        present: 'list', all: true, ...this.mine('name', m.name),
         write: 'Or write your own',
         roll: 'other names of your people', again: 'Roll again', cards: CreationDefaults.table(m, this.setting, this.rolls)
           .map(name => ({ id: name, name, say: '' })), names: CreationDefaults.names(m, this.setting) },
@@ -455,6 +458,8 @@ export class CreationFlow {
       return;
     }
     if (step === 'name') {
+      this.refused = this.setting.held?.includes(value.trim()) ? value.trim() : undefined;
+      if (this.refused) { return; }
       m.name = value.trim() || CreationDefaults.names(m, this.setting)[0] || m.name;
       this.named = !!value.trim();
       return;
