@@ -10,6 +10,7 @@ import type { Focus, Conversation } from '../session/focus';
 import { Wares, type Ware } from './wares';
 import { TradeQuestion } from './trade-question';
 import { Paging } from './paging';
+import { TradeUse } from './trade-use';
 import type { TalkLine } from './talk-lines';
 import type { Menu } from './menu-model';
 import type { Campaign } from '../campaign/campaign';
@@ -117,8 +118,13 @@ export class TalkQuestion {
     // page stays as it was while they finish.
     const on = focus.owed?.with === who ? SpeechOwed.row(focus.owed) : undefined;
     const room = 3 - focused.answers.length;
-    const paged = Paging.of([...focused.salient, ...trades ? ['trade' as const] : [], ...focused.more], room, focus.page);
     const { sales, rest: services } = TalkFocus.parted(focused.services);
+    // Trade leads only where there is something worth trading; else what the company lacks and needs stands in its
+    // place, and the counter waits a page down (TradeUse).
+    const use = TradeUse.of(campaign, wares, sales), leads = trades && use.useful;
+    const salient = [...focused.salient, ...trades && !leads ? use.wanted : []];
+    const order = [...salient, ...leads ? ['trade' as const] : [], ...focused.more];
+    const paged = this.paged(order, trades && !leads, room, focus.page);
     const replies = this.replies(g, talk, screen.paying ?? [], asked);
     const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading, ...on ? { owed: on } : {}, asked,
       opened: [...focused.opened],
@@ -126,14 +132,22 @@ export class TalkQuestion {
       wares, short: counter?.short ?? [], buys: counter?.buys ?? [] };
     const traded = focus.trading ? TradeQuestion.rows(out, { page: focus.page, who: counter?.name ?? talk.subject.name,
       purse: screen.purse.coin }) : undefined;
-    const rows = (traded?.rows ?? this.talking(out, focused.salient, focused.more)).map(row => {
+    const rows = (traded?.rows ?? this.talking(out, salient, focused.more)).map(row => {
       const name = campaign && PlayerFrame.keptRows(campaign).find(r => r.choice.id === row.id)?.choice.name;
       return name ? { ...row, label: name } : row;
     });
-    const hidden = traded?.hidden ?? [...focused.salient, ...trades ? ['trade' as const] : [], ...focused.more]
+    const hidden = traded?.hidden ?? [...order, ...trades && !leads ? ['trade' as const] : []]
       .filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? focused.services : [x]);
     return { ...out, ...traded ? { page: traded.page } : {}, rows,
       marks: this.marks(rows, replies, { services: focused.services, hidden }) };
+  }
+  // The page of what can be said: Trade among it where it leads; where it does not, after the rest, and never on the
+  // first page (where the rest fits there, Trade is a page of its own).
+  private static paged(order: (Choice | 'trade')[], tail: boolean, room: number, page: number) {
+    if (!tail) { return Paging.of(order, room, page); }
+    const all = Paging.of([...order, 'trade' as const], room, page);
+    if (all.pages > 1 || !order.length || room <= 0) { return all; }
+    return page % 2 ? { shown: ['trade' as const], at: 1, pages: 2 } : { shown: [...order], at: 0, pages: 2 };
   }
   // Talking: an answer owed, the page shown (Trade in its place among it), taking leave, and the next page.
   private static talking(q: Omit<TalkAsked, 'rows' | 'marks'>, salient: Choice[], more: Choice[]): Choice[] {

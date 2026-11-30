@@ -24,6 +24,11 @@ Feature: Markets and prices
     In: trade's question
     Test: keeps the trade's page through a thing bought, and goes back to the first on Back
 
+  Scenario: Nothing offered dearer than the purse, and Trade led with only where a trade is worth making
+    Spec: test/features/choice/offered-afforded.pin.test.ts
+    In: Choice & Consequence › Nothing offered that cannot be paid for
+    Test: leads a trader with Trade only for a trade worth making, draws nothing dearer than the purse
+
   @BO-12 @P1 @requirement
   Scenario: A verb gained by a lesson in the first hour
     Wanted: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over first

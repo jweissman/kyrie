@@ -518,6 +518,9 @@
         "shop",
         "market"
        ],
+       "pins": [
+        "Choice & Consequence › Nothing offered that cannot be paid for"
+       ],
        "default": true
       }
      ]
