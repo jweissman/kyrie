@@ -108,7 +108,8 @@ export class Discovery {
       const at = located.get(c.call.args[0]!) ?? new Set();
       located.set(c.call.args[0]!, at.add(c.call.args[1]));
     }
-    for (const source of module.entities.filter(e => e.type === 'source')) {
+    // A source imported is its owner's, checked where it is declared.
+    for (const source of module.entities.filter(e => e.type === 'source' && !imported.includes(e.id))) {
       const facts = world.related('reveals', source.id);
       if (facts.length !== 1 || located.get(source.id)?.size !== 1) {
         throw new Error('Each discovery source requires one fact and one initial location');

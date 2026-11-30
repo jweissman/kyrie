@@ -9,6 +9,9 @@ import { ModuleInstallations } from './module-installations';
 import { PendingPlacements } from './pending-placements';
 import { StoryCasts } from './story-casts';
 import type { VocabularyContext } from 'kyr-lang';
+import type { InstalledInstance } from './installed-instance';
+import type { ModuleDraft } from './module-namespace';
+import type { CreatureGenerationContext } from '../content';
 
 interface CampaignAssemblyRequest {
   path: string;
@@ -34,13 +37,19 @@ export class CampaignAssembly {
       if (held.has(request.id)) { continue; }
       await step?.(i, modules.length);
       if (campaign) { await campaign.install(request, source, false, i === last); continue; }
+      const chosen = { party, canonless: manifest.canon === false };
       const draft = await ModuleBundle.load(request, { seed, installed: canon?.campaign.installations,
-        party: party?.length, canonless: manifest.canon === false, kinds: canon?.module.catalog, vocabulary,
-        names }, source);
-      const catalog = ModuleInstallations.catalogAmong(canon?.module.catalog, draft.instance.module.catalog);
-      if (party) { CompanyChoices.apply(draft, party, manifest.canon === false, catalog); }
-      EngineDeclarations.declare(draft, catalog);
-      const first = ModuleInstallations.prepare(canon, draft, 0, false);
+        party: party?.length, canonless: chosen.canonless, kinds: canon?.module.catalog, vocabulary, names }, source);
+      let first = CampaignAssembly.joined(canon, draft, chosen);
+      // Its parts after it (ModuleExtension: the company's own module, after its country), before the campaign is made
+      // of them: the company is among them.
+      for (const part of modules.filter(r => r.under === request.id)) {
+        const installed = first.campaign!.installations;
+        first = CampaignAssembly.joined(first, await ModuleBundle.load(part, { seed, installed, host: first.module,
+          party: party?.length, canonless: chosen.canonless, kinds: first.module.catalog, vocabulary, names }, source),
+        chosen);
+        held.add(part.id);
+      }
       // The names its world holds, for what it installs after (see StoryCasts).
       if (names.length) { first.campaign!.names = names; }
       campaign = new Campaign(seed, first, vocabulary, { dated: CanonInstall.dated(manifest) });
@@ -58,5 +67,15 @@ export class CampaignAssembly {
     // here again only what settling changed), and the joined whole checked.
     campaign!.refreshProjection(); ModuleInstallations.check(campaign!.module, campaign!.world);
     CanonInstall.named(campaign!, manifest); return campaign!;
+  }
+  // A draft joined to what is installed before it, the company chosen written into the one that declares it.
+  private static joined(base: InstalledInstance | undefined, draft: ModuleDraft,
+    at: { party?: CreatureGenerationContext[]; canonless: boolean }): InstalledInstance {
+    const catalog = ModuleInstallations.catalogAmong(base?.module.catalog, draft.instance.module.catalog);
+    if (at.party && draft.instance.campaign!.actors.some(a => a.player)) {
+      CompanyChoices.apply(draft, at.party, at.canonless, catalog);
+    }
+    EngineDeclarations.declare(draft, catalog);
+    return ModuleInstallations.prepare(base, draft, 0, false);
   }
 }

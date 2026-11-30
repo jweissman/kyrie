@@ -124,7 +124,7 @@ export class Campaign implements WatchHost {
       const { seed, elapsed, canonless } = this.current, vocabulary = this.vocabulary.fork();
       const draft = await ModuleBundle.load(request, { seed, elapsed: request.begun ?? elapsed,
         installed: this.definition.installations, names: this.definition.names, canonless,
-        kinds: this.compiled.catalog, vocabulary }, source);
+        kinds: this.compiled.catalog, vocabulary, ...request.under ? { host: this.module } : {} }, source);
       this.vocabulary = vocabulary; this.installBoundary();
       if (this.current.elapsed !== startedAt) { throw new Error('Campaign advanced while loading module; retry installation'); }
       EngineDeclarations.declare(draft, CreatureStore.catalogAmong(this.module.catalog, draft.instance.module.catalog));

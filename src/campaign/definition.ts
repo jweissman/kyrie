@@ -20,6 +20,9 @@ export interface InstalledModule {
   chapter?: boolean;
   // The module that staged it (StagedSituations): what it tells of a place runs on with what that module tells.
   stagedBy?: string;
+  // How many dice its lines settled as it was installed ((2d6): Settling), where any: a part installed after it
+  // (ModuleExtension) that settles its own would draw otherwise than as one of its files, and is refused.
+  rolled?: number;
 }
 export interface CampaignDefinition {
   schemas?: Operator[];
