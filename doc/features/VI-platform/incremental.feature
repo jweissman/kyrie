@@ -95,7 +95,16 @@ Feature: Incremental computation
       does), and a rule on the clock asked at the watch its threshold comes; then an uneventful leg advanced to the
       next watch in which anything could happen. Every way an attack or interruption can reach a traveller must still
       reach them (the brief: no shortcut may break simulation truth): proven by the incremental watch equal to the
-      full one on seeded journeys
+      full one on seeded journeys · 30 Nov, perf4: **fewer solved, not fewer asked.** Of the rules solved on the golden
+      walk (227 ms in all), the temperaments' family was most (temper_warns and temper_bars 108 ms, 72 solves each, every
+      watch a creature walked): each began from every creature with a temper. Each now asks first a guard of nothing
+      from the company's place (faced, waylaid; an owner's things carried, borrowed; a company laden, burdened), proved
+      within its rule by test/small/rule-guards (conjunctive containment over the shared rules' text, mutation-checked)
+      and played identically (the walk's 72 step digests, 630 rules fired, 59 turns said). Rules solved 227 -> 90 ms; a
+      leg's median 43.8 -> 36.3 ms over three alternated runs, the decision 25 -> 23. Left: what a woken rule costs to put
+      back to sleep (some 15,000 wakes a walk at about 13 us, the dwellers' wanderings woken by every watch's dice), and
+      a leg's own work beside its watches (the ways and the fights asked twice a leg, 1 to 5 ms; a greeting's telling
+      grounding every act to ask what is owed, 18 to 53 ms on a leg; the arrival's attention, 23 to 91)
     When: M22, lead
 
   @OR-183 @P1 @requirement
@@ -265,3 +274,19 @@ Feature: Incremental computation
     Sources: AX-10 (a watch asks fewer rules); perf4, 30 Nov: the temperaments' rules began from every creature with
       a temper each watch, about half the rules' solving on the golden walk; each now asks first from the company's
       place (faced, waylaid), its step digests and rules fired identical before and after
+
+  @OR-4540 @P1 @requirement
+  Scenario: A still turn's p95 is the danger reckoned for a foe first met: fifteen fights played out, 60 to 120 ms
+    Wanted: A still turn's p95 is the danger reckoned for a foe first met: fifteen fights played out, 60 to 120 ms
+      (perf4, 30 Nov: the golden walk's 51 trial fights, every one of a new key, 296 ms, all on four turns: a room with
+      a badger, the gate-well's conger before and after a candle is lit, a new hex; FightHelp.reckoning 64 to 118 ms of
+      those turns' screens, ScreenModel.target the rest). A still turn by part, the median of 53 (local, load 2 to 3):
+      the screen 27 ms (the chart 5.2, the journeys 3.4, withheld 3.0, the grouping 2.6), the act's feedback 22 (most of
+      it what the company perceives, worked out first here for the revision: the legal actions 9, perception 7, the
+      chronicle), the leaf 13.5 (the glance 10: an aim's keeper reckoned beyond the company, the arrival's attention,
+      the scene), the act 10, the question asked 5. Wanted: the reckoning played where the player cannot wait on it (the
+      host's idle, as DangerSense.advance already allows, or the frame drawn first and the mark sent after, as a fight's
+      blow is: DangerSense.later), so that a turn meeting a foe settles at once; then the median's parts, by OR-2790
+      | perf4-1130, 30 Nov (scratchpad probes over the golden walk: per-turn part timings, DangerSense.trial counted)
+    Status: open (30 Nov)
+    When: M22-beta, Instruments
