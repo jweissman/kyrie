@@ -1421,6 +1421,14 @@
       "abilities": [
         "defend"
       ],
+      "features": [
+        { "level": 3, "abilities": ["feint"] },
+        { "level": 6, "abilities": ["guard"] },
+        { "level": 9, "traits": ["held_mind"] },
+        { "level": 12, "traits": ["veteran"] },
+        { "level": 15, "traits": ["weapon_master"] },
+        { "level": 18, "traits": ["unbroken"] }
+      ],
       "playable": true,
       "adventuring": false,
       "standing": "aristocrat",

@@ -65,8 +65,10 @@ export class Pastime {
     return host ? `A night waited out is no rest: ${host.name} has a bed, under Trade.`
       // Who keeps travellers (an innkeeper, a brothers' guest-master: SettlementWriter.keeper), not the priest, who has no
       // bed to give (round 11, T at Mossminster: the prior was asked, and the guest-master not found).
-      : 'Nowhere to sleep here: a night waited out is no rest. A bed is had of an innkeeper or a guest-master '
-        + '(under Trade), or a camp made out in the country.';
+      // Not "nowhere to sleep here": a bed the purse cannot pay for is not offered (the owner, 30 November), and is
+      // still there.
+      : 'A night waited out is no rest. A bed is had of an innkeeper or a guest-master (under Trade), or a camp '
+        + 'made out in the country.';
   }
   static readonly slept = 'Sleep brings back strength and spells: a bed had of an innkeeper or a guest-master '
     + '(under Trade), or a camp made out in the country.';

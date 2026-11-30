@@ -95,8 +95,10 @@ describe('a night waited out', () => {
     const sheet = Night.sheet(s);
     expect(sheet).not.toContain(Pastime.sleepless());
     expect(sheet).toMatch(/has a bed, under Trade/);
-    // With nothing in the purse, the bed is there and why it cannot be had is said (round 8, M).
+    // With nothing in the purse, the bed is not offered (the owner, 30 November: nothing offered that cannot be paid
+    // for), and the sheet does not say there is no bed (round 8, M).
     Night.apply(s, [{ kind: 'set', call: ModuleWriter.call('quantity', 'party', 'gold'), value: ModuleWriter.number(0) }]);
-    expect(Night.sheet(s)).toMatch(/has a bed, but: /);
+    expect(Night.sheet(s)).not.toMatch(/has a bed, under Trade|Nowhere to sleep/);
+    expect(Night.sheet(s)).toMatch(/A bed is had of an innkeeper/);
   }, 120000);
 });
