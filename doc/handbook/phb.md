@@ -5727,6 +5727,30 @@ Constitution +2.
 
 > A black card: one figure with its arms raised in the fire, and the crowd all round it, and nobody putting it out. Whoever carries it does not tire of the heat.
 
+#### Aphrodite
+
+*Kyr · equipment* · `item:aphrodite`
+
+- Worn: charm
+
+Lets its bearer use The Fair Face.
+
+Charisma +2.
+
+> A black card: a reclining woman twice, head to foot like a court card. Whoever carries it is easier to love.
+
+#### Winter
+
+*Kyr · equipment* · `item:winter`
+
+- Worn: charm
+
+Lets its bearer use The Long Frost.
+
+Wisdom +2.
+
+> A black card: a long-haired woman holding a staff across her body, a tall frosted window behind her. Whoever carries it endures.
+
 #### the Fool
 
 *Kyr · equipment* · `item:the_fool`
@@ -9958,6 +9982,14 @@ One enemy is taunted for 3 turns (a Wisdom save against 18 + level + the caster'
 
 > The Horned Bride's: one blow with her behind it, as hard as two. Her blade comes back on the hand that called it. Once a day.
 
+### The Fair Face
+
+*Kyr · technique* · `ability:fair_face`
+
+One enemy is calmed for 2 turns (a Wisdom save against 13 avoids it); 2 piercing damage to yourself (may leave whoever it hurts bleeding: a Constitution save against 15 avoids it). Calmed: cannot act; and when attacked, end calmed on whoever has it. Bleeding: takes 1d2 (1–2) bleed damage each turn. Once a day, until a night's rest.
+
+> Aphrodite's: show one foe the face it would love, and it lowers its hands until a blow breaks the spell. Love takes its share: two points of your own blood. Once a day.
+
 ### The Kindling
 
 *Kyr · technique* · `ability:the_kindling`
@@ -9965,6 +9997,14 @@ One enemy is taunted for 3 turns (a Wisdom save against 18 + level + the caster'
 2d6 (2–12) fire damage to every enemy (a Dexterity save against 13 avoids it; may leave whoever it hurts burning: a Constitution save against 15 avoids it); 1d6 (1–6) fire damage to yourself (may leave whoever it hurts burning: a Constitution save against 15 avoids it). Burning: takes 1d3 (1–3) fire damage each turn. Once a day, until a night's rest.
 
 > The Bonfire's: raise your arms, and the fire is all round you and every foe in it. You stand in it too. Once a day.
+
+### The Long Frost
+
+*Kyr · technique* · `ability:long_frost`
+
+2d6 (2–12) cold damage to every enemy (a Constitution save against 13 avoids it; may leave whoever it hurts frozen: a Dexterity save against 15 avoids it); 1d4 (1–4) cold damage to yourself (may leave whoever it hurts frozen: a Dexterity save against 15 avoids it). Frozen: Dexterity −5, cannot act. Once a day, until a night's rest.
+
+> Winter's: breathe out, and the frost is on every foe. It is on your own hands too. Once a day.
 
 ### Trickfire
 

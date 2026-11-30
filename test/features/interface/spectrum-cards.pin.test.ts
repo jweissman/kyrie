@@ -26,7 +26,8 @@ describe('Interface › The cards in the Spectrum', () => {
   it('lays out her leader painted, the hands face down and the company\'s black card, with the tricks as pips', () => {
     const table = { mine: 1, hers: 0, theirs: 'magician', yours: 'masked_heart', carried: ['masked_heart'] };
     expect(ZxCards.table(table).map(c => c.face.kind)).toEqual(['painted', 'back', 'back', 'black']);
-    expect(ZxCards.table(table).at(-1)).toEqual({ face: { kind: 'black', at: 0 }, bright: true });
+    expect(ZxCards.table(table).at(-1)).toEqual({ face: { kind: 'black', at: 0, sheet: 'cards' }, bright: true });
+    expect(ZxCards.face('winter')).toEqual({ kind: 'black', at: 0, sheet: 'winter' });
     expect(ZxCards.tricks(table)).toBe('YOU ■□   HER □□');
     expect(ZxCards.leaders(table)).toBe('Her leader: the Magician. Yours: the Masked Heart.');
     expect(ZxCards.leaders({ mine: 0, hers: 0, carried: [] })).toBe('You lead with no card.');
@@ -35,13 +36,13 @@ describe('Interface › The cards in the Spectrum', () => {
     expect(html).toContain('data-cards="4"');
     expect(html).toMatch(/image-rendering:\s*pixelated/);
   });
-  it('lays out creation\'s three black cards, the one considered bright', () => {
+  it('lays out creation\'s five black cards, the one considered bright', () => {
     const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' },
       names: { human: { she: ['Wenna'] } }, party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', pronouns: 'she' }],
       offers: { ancestries: making.ancestries, callings: making.callings, perks: making.perks, cards: making.cards } };
     const step = new CreationFlow(setting, Creation.catalog()).steps().find(s => s.id === 'card')!;
     const html = renderToStaticMarkup(createElement(ZxCards.Faces, { step, lit: 'bonfire' }));
-    expect(html).toContain('data-cards="3"');
+    expect(html).toContain('data-cards="5"');
     expect(html).toContain('aria-label="the black cards"');
   });
 });

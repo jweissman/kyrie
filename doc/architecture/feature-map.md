@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 150 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 538 pins (507 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 854 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 150 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 541 pins (510 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 856 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -345,7 +345,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1871 P2: A deep room's scattered coins are not gathered up with the rest of what lies there: they are a…
   - requirement OR-1872 P2: Replenishing is one buy at a time: the delver buys two torches, a ration and a firebomb in four…
   - requirement OR-1874 P2: In the dark, a light is offered once for each kind each of the company carries ("Odile: light a…
-- **Belongings with a history** · represented · 9 met · 4 wanted · 0 defects
+- **Belongings with a history** · represented · 12 met · 6 wanted · 0 defects
+  - ✓ raise charisma and wisdom, one carried and two worn, and lend the Fair Face and the Long Frost
+  - ✓ Aphrodite: every eye is on you, and whoever knows you forgives you once you are out of sight
+  - ✓ Winter: a ration spoils each day, none will join, and the cold keeps you awake
   - ○ an item has its history and maker, said when it is looked at, and a use beyond its numbers
   - ✓ raises a quality by one carried and by two worn, and lends its technique in a fight, once a day at a cost
   - ✓ is learnt carried three days: what it raises is raised for good, once
@@ -359,6 +362,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-1203 P2: Group configuration bonuses (Orsino's party formations and complementary roles) not carried into…
   - requirement OR-460 P3: The wonders met have no place in the Book: a wonder's discovery is known and kept, but the Notes…
   - direction OR-2621 P3: Named wonders still restate a base weapon (the restated-weapon lint's baseline: the Warden's blade…
+  - requirement OR-4500 P3: Aphrodite's first price (no one joins while a companion travels with the company:…
+  - direction OR-4501 P3: The five black cards' prices and gifts drawn from a few hooks, so that three repeat: Aphrodite's…
 - **Lodging and rest** · represented · 6 met · 2 wanted · 2 defects
   - ✓ is rented, keeps what is left in its chest two days, greets the company back, and gives the room's night
   - ✓ has the answer to a letter home sent up to the room's pillow
@@ -1169,7 +1174,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ thins the music by night and fills it again by day, over seconds
   - ✓ is a template of its own, drawn while the engine says the company sits at a card table
   - ✓ lays out her leader painted, the hands face down and the company's black card, with the tricks as pips
-  - ✓ lays out creation's three black cards, the one considered bright
+  - ✓ lays out creation's five black cards, the one considered bright
   - ✓ is a row of Options in the Spectrum's dress alone, its first value the default
   - ✓ draws a painting by the moment alone: the same moment the same table, every time
   - ✓ never makes a colour lighter by the light, and keeps every cell's BRIGHT
@@ -1978,11 +1983,11 @@ The first principle of housekeeping: every capability has a met scenario whose s
 ### Proofs that do not hold (6)
 
 - Engagements and warnings: "reckons the fight on the way down to it, says it is met going in, and does not lead it": no test "reckons the fight on the way down to it, says it is met going in, and does not lead it" in test/features/conflict/heard-below.pin.test.ts
-- The title and Play: "is done by its act in both of the page's clients alike": failed on its last run
 - The Spectrum: the player descaled, a rendering option: "at 1280 by 800 the foes' region holds two whole cards": no test "at 1280 by 800 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
 - The Spectrum: the player descaled, a rendering option: "at 1024 by 768 the foes' region holds two whole cards": no test "at 1024 by 768 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
 - The Spectrum: the player descaled, a rendering option: "at 820 by 1180 the foes' region holds two whole cards": no test "at 820 by 1180 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
 - The Spectrum: the player descaled, a rendering option: "at 390 by 844 the foes' region holds two whole cards": no test "at 390 by 844 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
+- The Spectrum: the player descaled, a rendering option: "lays out creation's three black cards, the one considered bright": no test "lays out creation's three black cards, the one considered bright" in test/features/interface/spectrum-cards.pin.test.ts
 
 ### Pins not yet met (31)
 

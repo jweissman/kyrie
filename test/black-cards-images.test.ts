@@ -11,4 +11,12 @@ describe.skipIf(!process.env.KYRIE_IMAGES)('the black cards', () => {
     expect(page.equals(own)).toBe(true);
     expect([own.readUInt32BE(16), own.readUInt32BE(20)]).toEqual([128, 600]);
   });
+  // Aphrodite and Winter (the owner, 29 November, night): a sheet each, one card of 128 by 200, as the page reads it.
+  it('are the owner\'s Aphrodite and Winter, byte for byte, a card each', () => {
+    for (const id of ['aphrodite', 'winter']) {
+      const own = readFileSync(`assets/${id}.png`), page = readFileSync(`web/reader/${Figures.src(id)}`);
+      expect([id, page.equals(own)]).toEqual([id, true]);
+      expect([own.readUInt32BE(16), own.readUInt32BE(20)]).toEqual([128, 200]);
+    }
+  });
 });

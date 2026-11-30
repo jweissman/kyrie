@@ -25702,6 +25702,44 @@
       "w": 128,
       "h": 200
      }
+    },
+    {
+     "id": "aphrodite",
+     "name": "Aphrodite",
+     "line": "A black card: a reclining woman twice, head to foot like a court card. Whoever carries it is easier to love.",
+     "gift": "Charisma one higher while it is carried, two while it is worn; carried three days, the one is yours for good.",
+     "battle": "The Fair Face: once a day, one foe lowers its hands until struck. It costs two hit points.",
+     "price": [
+      "She is jealous: no one joins you while a companion travels with you.",
+      "Every eye is on you: no one fails to see you."
+     ],
+     "perk": "No one you have met stays angry: whoever knows you forgives you once you are out of sight.",
+     "figure": {
+      "sheet": "aphrodite",
+      "at": 0,
+      "of": 1,
+      "w": 128,
+      "h": 200
+     }
+    },
+    {
+     "id": "winter",
+     "name": "Winter",
+     "line": "A black card: a long-haired woman holding a staff across her body, a tall frosted window behind her. Whoever carries it endures.",
+     "gift": "Wisdom one higher while it is carried, two while it is worn; carried three days, the one is yours for good.",
+     "battle": "The Long Frost: two sixes of cold on every foe, once a day. It numbs you for a four.",
+     "price": [
+      "Dearth: a ration spoils in the pack each day.",
+      "The cold keeps others off: no one joins you while you carry it."
+     ],
+     "perk": "The cold keeps you awake: you never grow weary for want of sleep.",
+     "figure": {
+      "sheet": "winter",
+      "at": 0,
+      "of": 1,
+      "w": 128,
+      "h": 200
+     }
     }
    ],
    "standings": [

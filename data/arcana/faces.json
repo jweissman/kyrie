@@ -1,5 +1,5 @@
 {
- "about": "The arcana's faces (the owner, 29 November; doc/design/arcana-2026-11-29.md): the twenty-two major arcana, each an old master's painting of the corpus (assets/portraits, assets/bg; the page reads web/reader/paintings/<painting>.webp) chosen by its subject, cropped as a card (crop: the fraction of the painting's width and height, a card of 128 by 200), with its meaning upright and reversed and its game effect stated; the further cards of rituals and of events, from paintings of rituals and events the owner named; and the black cards, the dark suit apart from the twenty-two (data/catalog/items/arcana.json, assets/cards.png). built: whether its game effect is built yet (data/generation/town/neighbours.kyrt's table, data/rules/arcana.kyr); the rest are stated, to be built (OR-2584). elsewhere: the files that already show its painting, at the time it was chosen.",
+ "about": "The arcana's faces (the owner, 29 November; doc/design/arcana-2026-11-29.md): the twenty-two major arcana, each an old master's painting of the corpus (assets/portraits, assets/bg; the page reads web/reader/paintings/<painting>.webp) chosen by its subject, cropped as a card (crop: the fraction of the painting's width and height, a card of 128 by 200), with its meaning upright and reversed and its game effect stated; the further cards of rituals and of events, from paintings of rituals and events the owner named; and the black cards, the dark suit apart from the twenty-two (data/catalog/items/arcana.json; the first three cells of assets/cards.png, each later one a sheet of its own, assets/<id>.png). built: whether its game effect is built yet (data/generation/town/neighbours.kyrt's table, data/rules/arcana.kyr); the rest are stated, to be built (OR-2584). elsewhere: the files that already show its painting, at the time it was chosen.",
  "major": [
   {
    "n": 0,
@@ -1078,6 +1078,18 @@
    "id": "bonfire",
    "name": "the Bonfire",
    "cell": 2
+  },
+  {
+   "id": "aphrodite",
+   "name": "Aphrodite",
+   "sheet": "aphrodite",
+   "cell": 0
+  },
+  {
+   "id": "winter",
+   "name": "Winter",
+   "sheet": "winter",
+   "cell": 0
   }
  ]
 }

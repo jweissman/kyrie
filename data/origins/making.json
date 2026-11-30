@@ -37,10 +37,12 @@
   "cards": [
     "masked_heart",
     "horned_bride",
-    "bonfire"
+    "bonfire",
+    "aphrodite",
+    "winter"
   ],
   "card figures": {
-    "why": "The black cards' faces (the owner, 29 November, late: \"3 'cards' that I'm imagining are the 'forbidden' cards. Maybe you have to choose one to start\"). The sheet is assets/cards.png: three white figures on black, each 128 by 200, one above another. From the top: the Masked Heart, the Horned Bride, the Bonfire. The game reads web/reader/paintings/figures/cards.png, the same bytes.",
+    "why": "The black cards' faces (the owner, 29 November, late: \"3 'cards' that I'm imagining are the 'forbidden' cards. Maybe you have to choose one to start\"). The sheet is assets/cards.png: three white figures on black, each 128 by 200, one above another. From the top: the Masked Heart, the Horned Bride, the Bonfire. The game reads web/reader/paintings/figures/cards.png, the same bytes. Aphrodite and Winter came on 29 November, night. Each is a sheet of its own: assets/aphrodite.png and assets/winter.png, 128 by 200. The game reads them from web/reader/paintings/figures, the same bytes. The strip of three is kept as the owner drew it.",
     "sheet": "cards",
     "cells": [
       "masked_heart",
@@ -48,6 +50,10 @@
       "bonfire"
     ],
     "w": 128,
-    "h": 200
+    "h": 200,
+    "own": {
+      "aphrodite": "aphrodite",
+      "winter": "winter"
+    }
   }
 }

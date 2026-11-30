@@ -21,9 +21,12 @@ describe('Character › A card to begin with', () => {
   it('asks which black card came into the life\'s hands, each its face, its price and its gift said plainly', () => {
     const step = new CreationFlow(core, Creation.catalog()).steps().find(s => s.id === 'card')!;
     expect(step.ask).toBe('Before all this, a card came into your hands. Which?');
-    expect(step.cards.map(c => c.id)).toEqual(['masked_heart', 'horned_bride', 'bonfire', 'none']);
+    // Five cards and none (the owner's Aphrodite and Winter, 29 November, night, each a sheet of its own).
+    expect(step.cards.map(c => c.id)).toEqual(['masked_heart', 'horned_bride', 'bonfire', 'aphrodite', 'winter', 'none']);
     expect(step.cards.slice(0, 3).map(c => c.figure)).toEqual([0, 1, 2].map(at => ({ sheet: 'cards', at, of: 3, w: 128,
       h: 200 })));
+    expect(step.cards.slice(3, 5).map(c => c.figure)).toEqual(['aphrodite', 'winter'].map(sheet => ({ sheet, at: 0,
+      of: 1, w: 128, h: 200 })));
     const bride = step.cards[1]!;
     expect(bride.say).toContain('Its price: you eat twice as often. No one who sees her yields to you');
     expect(bride.say).toContain('Its gift: she keeps the watch');

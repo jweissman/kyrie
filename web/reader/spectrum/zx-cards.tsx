@@ -18,19 +18,20 @@ import type { Depths } from './zx-rows';
 // - the card table (Fog at the window table), a template of its own: while the engine says the company is engaged at
 //   a card table (Screen.engaged.table), her leader face up, the two hands face down, the tricks taken as pips, and the
 //   company's leader face up; the rows the engine's own, as the scene's are built (ZxPlay.row);
-// - creation's card step (Faces): the three black cards side by side, the one considered BRIGHT.
-// A black card is drawn from its cell of the owner's sheet at half its size (64 by 100), ink on paper, white on black;
+// - creation's card step (Faces): the black cards side by side, the one considered BRIGHT.
+// A black card is drawn from its cell of the owner's sheet (the three's strip, or a card's own: data/arcana/faces.json)
+// at half its size (64 by 100), ink on paper, white on black;
 // a painted card (a leader of the major arcana) cropped as its card (data/arcana/faces.json) and put through the
 // Spectrum's filter (ZxFilter), so that both read as the same machine's. Nothing is drawn of the page's own: no
 // control, no alpha, no gradient; colours only the Spectrum's fifteen.
-type Face = { kind: 'black'; at: number } | { kind: 'painted'; painting: string; crop: { x: number; y: number; w: number; h: number } }
+type Face = { kind: 'black'; at: number; sheet: string }
+  | { kind: 'painted'; painting: string; crop: { x: number; y: number; w: number; h: number } }
   | { kind: 'back' };
 interface Laid { face: Face; bright?: boolean; ink?: number }
 export class ZxCards {
   // A card at the Spectrum's size: eight cells across, twelve and a half down, drawn on whole cells (100 rows).
   static readonly w = 64;
   static readonly h = 100;
-  static readonly black = ['masked_heart', 'horned_bride', 'bonfire'];
   // Its colours by the Spectrum's attribute bits: white ink, black paper; a black card's border magenta.
   static readonly ink = { white: 7, magenta: 3, black: 0, cyan: 5, yellow: 6 };
   static draws(app: ReaderApp): boolean { return !!app.state.frame?.screen.engaged?.table; }
@@ -74,8 +75,8 @@ export class ZxCards {
   }
   // A card's face by its id: a black card's cell of the sheet, or a major arcanum's painting and crop.
   static face(id: string): Face | undefined {
-    const at = ZxCards.black.indexOf(id);
-    if (at >= 0) { return { kind: 'black', at }; }
+    const black = faces.black.find(b => b.id === id) as { cell: number; sheet?: string } | undefined;
+    if (black) { return { kind: 'black', at: black.cell, sheet: black.sheet ?? 'cards' }; }
     const m = faces.major.find(x => x.id === id.replace(/^the_/, ''));
     return m ? { kind: 'painted', painting: m.painting, crop: m.crop } : undefined;
   }
@@ -131,7 +132,7 @@ export class ZxCards {
     const ink = ZxFilter.rgb(card.ink ?? ZxCards.ink.white, !!card.bright), paper = ZxFilter.rgb(0, false);
     if (card.face.kind === 'back') { return ZxCards.back(ctx, ink); }
     const img = new Image();
-    img.src = card.face.kind === 'black' ? Figures.src('cards') : Shell.url(card.face.painting);
+    img.src = card.face.kind === 'black' ? Figures.src(card.face.sheet) : Shell.url(card.face.painting);
     try { await img.decode(); } catch { return undefined; }
     if (card.face.kind === 'black') {
       ctx.drawImage(img, 0, 200 * card.face.at, 128, 200, 0, 0, w, h);
