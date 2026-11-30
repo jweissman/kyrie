@@ -32,7 +32,15 @@ export class TownReturn {
       ...foot.flatMap(b => [...this.put(values, 'foot', this.band(at, b)),
         ...this.dead(at, b) ? this.put(values, 'footdead', this.band(at, b)) : []]),
       ...this.put(values, 'hail'),
-      ...at.bands.filter(b => this.dead(at, b)).flatMap(b => this.put(values, 'dead', this.band(at, b)))];
+      ...at.bands.filter(b => this.dead(at, b)).flatMap(b => this.put(values, 'dead', this.band(at, b))),
+      ...this.comers(at).flatMap(b => this.put(values, 'warn', { ...this.band(at, b),
+        beyond: `${at.layout.levels[0]!.id}_beyond` }))];
+  }
+  // Who comes in on the first level while the company is up (DeepTime's first newcomers): what the second expedition
+  // meets on the way down, told in the town before it goes (OR-4291).
+  static comers(at: Pick<ReturnTown, 'layout' | 'bands'>): TallyBand[] {
+    const first = at.layout.levels[0];
+    return first ? at.bands.filter(b => b.id === `${first.id}_newcomers`) : [];
   }
   // The way down from the first level to the second.
   static stair(at: Pick<ReturnTown, 'layout'>): DeepLink | undefined {

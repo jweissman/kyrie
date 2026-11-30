@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { TallyTown as T } from '../support/tally-town';
+import { Environment } from '../../src/campaign/environment';
 
 // The second expedition set by the first return (data/generation/town/notice.kyrt's return groups,
 // src/world/town-return.ts; the owner's focus strike, 29 November, late night), in the tally-board's fragment
@@ -32,7 +33,10 @@ describe('the second expedition', () => {
     for (const kit of ['hand', 'bless'] as const) {
       const t = await T.second({ hailed: true });
       await t.play('^Ask Finnan what the Company will stand you');
-      expect(T.told(t)).toMatch(/Juliana Pendle to go down with you, or Samwise's blessing against the dead/);
+      expect(T.told(t))
+        .toMatch(/Juliana Pendle to go down with you, or Samwise's blessing against the dead/);
+      // Who may come in below while the company is up, rumoured where the choice is put (the first level's newcomers).
+      expect(T.told(t)).toMatch(/And the gnolls have been seen on the hills, digging at graves,[’'] says Finnan/);
       if (kit === 'hand') {
         await t.play('^Ask Juliana Pendle to go down with you, on the Company');
         expect([T.holds(t, 'willing', 't__oak_cohand', 'party'), T.n(t, 'hire', 't__oak_cohand')]).toEqual([true, 0]);
@@ -52,6 +56,29 @@ describe('the second expedition', () => {
         expect(T.holds(t, 'willing', 't__oak_cohand', 'party')).toBe(true);
         expect(T.n(t, 'hire', 't__oak_cohand')).toBe(20);
       }
+    }
+  });
+  it('tells the town of whoever came in below since, forewarned the company meets them ready, and blessed they break', async () => {
+    const gnolls = 't__oak_ud_one_newcomers';
+    for (const kit of ['none', 'bless'] as const) {
+      const t = await T.second({ hailed: true, comers: true });
+      // Told in the town by whoever the company is with (the board's keeper at her fire, here), grounded in who has
+      // come in; else as the town has it.
+      await t.play('^Ask Finnan what the Company will stand you');
+      expect(T.holds(t, 'forewarned', 'party', gnolls)).toBe(true);
+      expect(T.told(t)).toMatch(/The gnolls have gone down into the first level since you came up,[’'] says Finnan\./);
+      expect(T.told(t)).toMatch(/A charcoal-burner saw them go/);
+      if (kit === 'bless') {
+        await go(t, 'oak_green', 'oak_shrine'); await t.play('^Ask Samwise to bless you against the dead');
+        expect(T.told(t)).toMatch(/So will what digs at them/);
+      }
+      await down(t);
+      // Met where they came in: ready for them (Environment.ready); before the shrine's ash, they hold off, and would
+      // break once half are down.
+      expect(Environment.encounter(t.world, 'party', ['party'], gnolls).ready).toEqual(['party']);
+      expect([T.holds(t, 'tolerates', gnolls, 'party'), T.holds(t, 'breaks', gnolls)])
+        .toEqual([kit === 'bless', kit === 'bless']);
+      if (kit === 'bless') { expect(T.told(t)).toMatch(/The gnolls catch the ash on your brow and draw back/); }
     }
   });
   it('brings the overdue delver up: paid, the deed recorded, and owing the company his life', async () => {

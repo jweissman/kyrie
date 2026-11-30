@@ -250,7 +250,7 @@
     On discuss { Assert {t}_kit(actor). Assert {t}_kit_hand(actor). Set hire({hand}) to 0. Assert willing({hand}, actor). }
   }
   Topic {t}_bless with {priest} "Ask {{priest}} to bless you against the dead" when {t}_stood(actor) and {t}_stake(actor) and not {t}_kit(actor) and not {t}_saved(actor) and not {t}_fetched(actor) once {
-    Says "{{priest}} marks your brow with ash from the lamp. 'The dead will know it until your work below is done.'".
+    Says "{{priest}} marks your brow with ash from the lamp. 'The dead will know it until your work below is done. So will what digs at them.'".
     On discuss { Assert {t}_kit(actor). Assert {t}_blessed(actor). }
   }
   // The one not taken, closed, and said so where it is asked.
@@ -300,3 +300,19 @@
   Initially Assert tolerates({b}, {lost}).
 --- returnfootdead
   Rule {t}_found_by_{b} when {t}_blessed(party) and together(party, {lost}) and at({b}, {foot}) and able({b}) and not {t}_found(party) says "{bandup} turn from the ash on your brow. 'Here,' says {lostname}, from a niche in the wall. 'My leg is broken.'" { Assert {t}_found(party). Assert acceptsEscort({lost}, party). Assert {t}_let_by({b}). }
+// Whoever comes in on the first level while the company is up (the deep's first newcomers): rumoured when the
+// Company's offer is asked, as seen on the hills; told in the town once they have gone in, before the company goes down
+// again, by the shrine's keeper or the board's where it is with them, else as the town has it. Told, the company is
+// forewarned, and meets them ready (core.kyr). Blessed, it carries the shrine's ward against what digs at the dead:
+// they will not come at it while the ash is on its brow, and break once half of them are down if it comes at them.
+// {b} the band, {bandname} and {bandup}; {beyond} the workings they come in from.
+--- returnwarn
+  Rule {t}_rumour_{b} when {t}_stood(party) and at({b}, {beyond}) and not {t}_kit(party) once says "'And {bandname} have been seen on the hills, digging at graves,' says {{keeper}}." { }
+  Rule {t}_warn_priest_{b} when {t}_stake(party) and within(party, {t}) and not at({b}, {beyond}) and able({b}) and not forewarned(party, {b}) and together(party, {priest}) says "'{bandup} have gone down into {firstname} since you came up,' says {{priest}}. 'A charcoal-burner saw them go.'" { Assert forewarned(party, {b}). }
+  Rule {t}_warn_keeper_{b} when {t}_stake(party) and within(party, {t}) and not at({b}, {beyond}) and able({b}) and not forewarned(party, {b}) and together(party, {keeper}) says "'{bandup} have gone down into {firstname} since you came up,' says {{keeper}}. 'A charcoal-burner saw them go.'" { Assert forewarned(party, {b}). }
+  Rule {t}_warn_{b} when {t}_stake(party) and within(party, {t}) and not at({b}, {beyond}) and able({b}) and not forewarned(party, {b}) and not together(party, {priest}) and not together(party, {keeper}) says "Word goes round the town: {bandname} have gone down into {firstname} since you came up. A charcoal-burner saw them go." { Assert forewarned(party, {b}). }
+  Rule {t}_warded_{b} when {t}_blessed(party) and not tolerates({b}, party) { Assert tolerates({b}, party). Assert breaks({b}). }
+  Rule {t}_unwarded_{b} when not {t}_blessed(party) and {t}_kit(party) and not {t}_kit_hand(party) and tolerates({b}, party) { Retract tolerates({b}, party). }
+  // Said as a clue where they are met, never held behind the arrival's three sentences (Narrator.revealed).
+  Entity {t}_ward_{b}_known: fact "{bandup} will not come at one marked with the shrine's ash, and break once half of them are down.".
+  Rule {t}_ward_{b} when {t}_blessed(party) and together(party, {b}) and able({b}) and not {t}_let_by({b}) says "{bandup} catch the ash on your brow and draw back. They will not come at you while it is there." teaches {t}_ward_{b}_known { Assert {t}_let_by({b}). }

@@ -28,10 +28,15 @@ export class TallyTown {
     oak_shrine: 'the shrine',
     oak_ud: 'the stair under the fallen stones', ...Object.fromEntries(TallyTown.layout.levels.flatMap(l =>
       l.rooms.map(r => [r.id, r.name]))) };
+  // Who comes in on the first level while the company is up (DeepTime's first newcomers), in the second expedition's
+  // fragment: in the workings beyond, or come in (to the far room).
+  static readonly comers = { id: 'oak_ud_one_newcomers', name: 'the gnolls', room: 'oak_ud_one_beyond', level: 0,
+    rank: 12 };
   static town(key: string, second = false): Town {
     return { t: 'oak', town: 'Oakhythe', key, site: 'the barrow', wooded: true, keeper: 'oak_innkeeper',
       keeperName: 'Finnan', house: 'oak_taproom', priest: 'oak_priest', priestName: 'Samwise', merchant: 'oak_merchant',
-      merchantName: 'Levan', ledge: 'oak_ud', layout: second ? this.stairs : this.layout, bands: this.bands,
+      merchantName: 'Levan', ledge: 'oak_ud', layout: second ? this.stairs : this.layout,
+      bands: second ? [...this.bands, this.comers] : this.bands,
       lost: ['Gervase', 'Jennet'],
       // The second expedition's people (TownReturn), where it is asked for.
       ...second ? { overdue: { lost: 'Swein Pendle', hand: 'Juliana Pendle', folk: 'human', calling: 'warrior' } } : {} };
@@ -45,7 +50,7 @@ export class TallyTown {
   // looking: the draw is the generator's, never set by hand.
   static readonly quiet = Array.from({ length: 60 }, (_, i) => `k${i}`)
     .find(k => !TownTally.jobs(TallyTown.town(k)).slice(0, 3).some(j => j.kind === 'slay'))!;
-  static kyr(key = TallyTown.quiet, coin = 30, extra: string[] = [], second = false): string {
+  static kyr(key = TallyTown.quiet, coin = 30, extra: string[] = [], second: boolean | 'comers' = false): string {
     const places = this.layout.levels.flatMap(l => l.rooms.map(r =>
       `Place ${r.id} "${r.name}" is room within oak at ${r.x + 1}, ${l.index + 3} underground.\nInitially Assert deepLevelOf(${r.id}, ${l.id}).`));
     const ways = this.layout.levels.flatMap(l => l.rooms.slice(1).map((r, i) =>
@@ -77,18 +82,23 @@ export class TallyTown {
       'Topic oak_innkeeper_matter with oak_innkeeper "Ask {oak_innkeeper} what the matter is in Oakhythe" when not '
         + 'toldMatter(oak_innkeeper, actor) once { Says "\'Rain on the thatch.\'". On discuss { Assert '
         + 'toldMatter(oak_innkeeper, actor). } }',
-      ...TownTally.lines(this.town(key, second)),
+      ...second ? ['Place oak_ud_one_beyond "the workings beyond" is room within oak_ud_one.',
+        `Person oak_ud_one_newcomers "the gnolls" at ${second === 'comers' ? 'oak_ud_c' : 'oak_ud_one_beyond'} { Role "a pack`
+        + ' of gnolls". Species rat. Numbers 2. Level 1. }'] : [],
+      ...TownTally.lines(this.town(key, !!second)),
       ...extra, 'Company party "You" of 1 at oak_taproom.', `Initially Set quantity(party, gold) to ${coin}.`, 'Goal false.',
     ].join('\n');
   }
-  static async start(key?: string, coin?: number, extra?: string[], second = false): Promise<Tiny> {
+  static async start(key?: string, coin?: number, extra?: string[], second: boolean | 'comers' = false):
+    Promise<Tiny> {
     return Tiny.start(this.kyr(key, coin, extra, second), { horizon: second ? [...this.horizon, 'people'] : this.horizon,
       seed: 'tally', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', gear: ['torch'] } as never] });
   }
   // The town with its second expedition (TownReturn): hailed already, where asked, as a first return leaves it.
-  static second(o: { hailed?: boolean } = {}): Promise<Tiny> {
+  // comers: the first level's newcomers come in since the company came up (else in the workings beyond).
+  static second(o: { hailed?: boolean; comers?: boolean } = {}): Promise<Tiny> {
     return this.start(TallyTown.quiet, 30, o.hailed ? ['Initially Assert oak_hail(party).',
-      'Initially Assert oak_stake(party).', 'Initially Set oak_stake_by(party) to 432.'] : [], true);
+      'Initially Assert oak_stake(party).', 'Initially Set oak_stake_by(party) to 432.'] : [], o.comers ? 'comers' : true);
   }
   static n(t: Tiny, name: string, ...args: string[]): number {
     return t.world.number(ModuleWriter.call(name, ...args));

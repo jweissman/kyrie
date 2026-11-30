@@ -44,10 +44,12 @@ export class Environment {
     const morale = !!against && !fierce && !FallAwaited.of(world.module, against);
     return morale ? { morale, ...skittish ? { skittish } : {} } : undefined;
   }
-  // A company that drew out what it fights, and waited for it (inhabitants.kyr): its members meet it ready.
+  // A company that drew out what it fights, and waited for it, or was told of it before it went to meet it
+  // (forewarned: inhabitants.kyr): its members meet it ready.
   static ready(world: World, at: { actor?: string; against?: string }, members: string[]): { ready?: string[] } {
-    return at.actor && at.against && DeclaredReads.optional(world, 'awaits', at.actor).some(r => r.args[1] === at.against)
-      ? { ready: members } : {};
+    const { actor, against } = at;
+    return actor && against && ['awaits', 'forewarned'].some(name => DeclaredReads.optional(world, name, actor)
+      .some(r => r.args[1] === against)) ? { ready: members } : {};
   }
   // A company weary for want of sleep, or hungry for want of food (needs.kyr): its members fight weary. Hunger had cost
   // nothing, so that a company waited a thousand watches without rations and lost nothing (M19-130). Only where the

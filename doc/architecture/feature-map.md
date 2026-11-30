@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 552 pins (521 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 879 live rows, 291 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 553 pins (522 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 879 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -119,7 +119,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Conflict
 
-- **Engagements and warnings** · represented · 10 met · 7 wanted · 10 defects
+- **Engagements and warnings** · represented · 10 met · 7 wanted · 12 defects
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -265,7 +265,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2131 P2: Nothing is gold until the player takes the aim up: the first frame of every life draws the aim to…
   - requirement OR-650 P2: A shut place with nothing found leads nowhere in its site: at Porthalen Hall's press-door (iscoed,…
   - direction OR-469 P3: The First Aims' other horizons (the direction's §9: find Dun Rìerdan, explore the southern…
-- **Jobs, debts and payoffs** · represented · 22 met · 6 wanted · 0 defects
+- **Jobs, debts and payoffs** · represented · 23 met · 6 wanted · 0 defects
   - ✓ leads to each part in turn under the gold, focus held, the Notes saying which parts are done
   - ✓ recognises what the company did unprompted, offers the undertaking after, and rewards each part once
   - ✓ is led from the proof to the sale, paid, and on to the road west, by the gold alone
@@ -287,6 +287,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ gates by station: a commoner the humble jobs and no rank past the first, a house nothing beneath it
   - ✓ meets the first return by name and deed, sets the matter, and chalks the way walked to go down in one act
   - ✓ stands one of two, and the one not taken is closed where it is asked, saying why
+  - ✓ tells the town of whoever came in below since, forewarned the company meets them ready, and blessed they break
   - ✓ brings the overdue delver up: paid, the deed recorded, and owing the company his life
   - requirement OR-310 P1: The starting situations too alike and too dull: across runs similar errands and fetches, hours of…
   - requirement OR-4041 P2: The tally-board's jobs drawn from more kinds than four (a rope fixed at a stair, a cache carried…
@@ -1099,7 +1100,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The page
 
-- **The Atlas: marks and their witnesses** · represented · 8 met · 16 wanted · 6 defects
+- **The Atlas: marks and their witnesses** · represented · 5 met · 14 wanted · 6 defects
   - ✓ draws blue on a likeness exactly where its drawer has a blue question
   - ✓ where ${kind} lies on the green
   - ✓ is broken where an act is drawn for what it does not bring
@@ -1107,8 +1108,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ are kept, every facet drawn on a thirty-turn walk
   - ✓ marked green as having something for you, leads its talk with the reply that pays, marked
   - ✓ tells one search for one place, with what is known of the place under it
-  - requirement OR-4630 P2: A colour borne on a check drawn as a forecast (thread-1130): a row whose colour comes of its act's…
-  - direction OR-4631 P3: The fight's hand held to the threads (thread-1130): Threads reads the place's question and the…
   - requirement AP-18 P1: R9's false-promise corpus: the broken promises of cold plays 2-7 (mission-22/cold) replayed as…
   - direction AT-10 P1: The opportunity architecture's M23 part (AT-07 split, 19 November;…
   - requirement OR-534 P1: Knowledge integrity across walks (split from OR-524, 25 Nov): the noninterference cases are…

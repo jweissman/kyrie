@@ -190,16 +190,18 @@ export class TwoExpeditions {
   // The second expedition: down by the way chalked on the board in one act, the portal stone's counterweight freed,
   // the foot of the stair; the delver got up and brought out.
   // careful: after a night in the town, whatever has come in since (the deep's newcomers) is met on the way down and
-  // fought where it bars the way, as the descent stops for it.
+  // fought where it bars the way, as the descent stops for it; the blessed, whom they will not come at (the shrine's
+  // ward), go by them.
   async second(choice: Exclude<Choice, 'main'>): Promise<void> {
     await this.to('green'); await this.maybe('^Light a torch');
     this.trip = 'two';
     const back = TwoExpeditions.P('ud_barrow_back_stone');
+    const fights = async () => choice !== 'bless' && await this.maybe('^Attack ');
     for (let i = 0; i < 4 && this.at() !== back && !this.wiped(); i++) {
-      if (await this.maybe('^Attack ')) { await this.lit(); continue; }
+      if (await fights()) { await this.lit(); continue; }
       await this.act('^(Down to|To) the back-stone'); await this.lit();
     }
-    if (await this.maybe('^Attack ')) { await this.lit(); }
+    if (await fights()) { await this.lit(); }
     if (this.wiped()) { return; }
     await this.maybe('^Lever the jammed counterweight'); await this.lit();
     this.scene = `problem-${choice}`;

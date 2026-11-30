@@ -2,8 +2,8 @@
 // the newcomers in the back-stone, and two warriors were wiped 29% of the time): the reference life played once to
 // the eve of its second trip (its first descent, the return met, the preparation taken, a night at the shrine), then
 // the second trip played again under each seed (TwoExpeditions.fork): down by the way chalked on the board, whatever
-// has come in fought where it bars the way, the delver got up and brought out. Said: how often the company came home,
-// how often it was wiped, and what it met.
+// has come in fought where it bars the way (gone by, by the blessed), the delver got up and brought out. Said: how
+// often the company came home (out of the deep and into the town), how often it was wiped, and what it met.
 //   bun scripts/second-descent-trials.ts [none|hand|bless] [trials]
 import { TwoExpeditions } from '../test/support/two-expeditions';
 
@@ -20,7 +20,10 @@ export class SecondDescentTrials {
         await t.second(kit === 'none' ? 'hand' : kit);
         if (t.wiped()) { wiped++; } else { home++; }
       } catch (e) {
-        if (t.wiped()) { wiped++; } else { stuck++; console.error(`trial${i}: ${String(e).slice(0, 300)}`); }
+        // Out of the deep and back in the town, the trip is over, whatever the walk asked after.
+        if (t.wiped()) { wiped++; } else if (t.trip === 'town3') { home++; } else {
+          stuck++; console.error(`trial${i}: ${String(e).slice(0, 300)}`);
+        }
       }
       for (const x of t.steps.filter(s => s.kind === 'fight')) { met.set(x.label, (met.get(x.label) ?? 0) + 1); }
     }

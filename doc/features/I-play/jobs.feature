@@ -126,6 +126,11 @@ Feature: Jobs, debts and payoffs
     In: the second expedition
     Test: brings the overdue delver up: paid, the deed recorded, and owing the company his life
 
+  Scenario: tells the town of whoever came in below since, forewarned the company meets them ready, and blessed they break
+    Spec: test/small/second-expedition.test.ts
+    In: the second expedition
+    Test: tells the town of whoever came in below since, forewarned the company meets them ready, and blessed they break
+
   Scenario: meets the first return by name and deed, and sends the company down again to a new problem, with the Company's hand
     Spec: test/features/world/the-second-expedition.pin.test.ts
     In: World › The second expedition
