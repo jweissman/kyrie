@@ -12,7 +12,7 @@ describe('the length of a talk\'s answer', () => {
     expect(AnswerCensus.sentences('\'Up at three,\' says Wat. \'Every day of my life.\'')).toBe(2);
   });
   it('is no longer, over what every first hour meets, than it was', () => {
-    const held = { mean: 2.63 }, r = AnswerCensus.read();
+    const held = { mean: 2.62 }, r = AnswerCensus.read();
     expect(r.answers).toBeGreaterThan(300);
     expect(r.mean).toBeLessThanOrEqual(held.mean);
   });
