@@ -18,3 +18,8 @@ Feature: Questions asked on grounds
     Spec: test/features/choice/grounded-questions.pin.test.ts
     In: Choice › A question asked on grounds
     Test: says where what was known from the first came from
+
+  Scenario: asks nothing unheard of of any life creation offers on the reference seed
+    Spec: test/first-town-grounds.test.ts
+    In: a fresh life's first town
+    Test: asks nothing unheard of of any life creation offers on the reference seed

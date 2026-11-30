@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { FirstQuestions } from './support/first-questions';
+import { QuantityOrigins } from '../scripts/quantity/origins';
 
 // A question asked on grounds (OR-1680; the pin is test/features/choice/grounded-questions), in a whole fresh life: the
 // reference game come into by the brothers' errand (the life creation begins with, its country's first origin), and
@@ -20,4 +21,24 @@ describe('a fresh life\'s first town', () => {
       'the country off the road', 'whether .* would come'].join('|'));
     expect(grounds.filter(([label, by]) => !by && !anyone.test(label) && !/brothers' letter/.test(label))).toEqual([]);
   }, 30000);
+  // Over the reference seed (s0, the owner's) and every life creation offers there (OR-1082, the owner: "you shouldn't
+  // just start being able to ask incredibly specific questions about the world without grounding it somehow"): every
+  // question the first town offers says how the company knows enough to ask it, or is anyone's to ask, or asks after
+  // the life's own matter (a sister, a debt). Measured 30 November on s0 and s4: ten lives, none asked of anything
+  // unheard of (s4 left to the census by hand, for the suite's time).
+  it('asks nothing unheard of of any life creation offers on the reference seed', async () => {
+    const anyone = new RegExp(['what the matter is', 'news of', 'where (he|she|they) (is|are) going',
+      'the country off the road', 'whether .* would come', 'what (he|she|they) (is|are) carrying',
+      'about your sister', 'where a person finds', 'for (\\w+) days more'].join('|'));
+    const ungrounded: string[] = [];
+    for (const origin of await QuantityOrigins.offered('s0')) {
+      const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--origin', origin,
+        '--as', 'human/warrior/Wenna']));
+      for (const a of FirstQuestions.census(journey.session)) {
+        const bare = a.grounds.filter(([label, by]) => /^Ask /.test(label) && !by && !anyone.test(label));
+        ungrounded.push(...bare.map(([label]) => `${origin} ${a.name}: ${label}`));
+      }
+    }
+    expect(ungrounded).toEqual([]);
+  }, 90000);
 });
