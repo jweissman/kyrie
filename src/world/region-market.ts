@@ -39,13 +39,24 @@ export class RegionMarket {
     const s = region.settlements[i]!;
     if (s.size !== 'town') { return []; }
     const market = Foundings.of(region, i).kind === 'market';
-    return [...this.yard(region, s), ...market ? this.scrivener(region, s) : []];
+    return [...this.yard(region, s), ...market ? this.scrivener(region, s, false) : []];
+  }
+  // The letter from home read at each market town's scrivener's (lines), which the company's own lines say: what it
+  // says is the company's (RegionLetters), and the country the same whoever comes.
+  static letters(region: Region): string[] {
+    return region.settlements.flatMap((s, i) => s.size === 'town' && Foundings.of(region, i).kind === 'market'
+      ? this.section('scrivenerletter', this.letter(region, s)) : []);
+  }
+  private static letter(region: Region, s: Settlement): Record<string, string> {
+    const letter = region.letter ?? RegionLetters.table.default[0]!;
+    return { s: s.id, letterfrom: letter.from, letter: letter.news };
   }
   // The town the company begins in has both, whatever its size: the first place it comes back to with what it won
   // (the owner, 2 November: the town's economy with deep sinks, training, better weapons, new verbs).
   static home(region: Region, s: Settlement): string[] {
     const i = region.settlements.indexOf(s), market = Foundings.of(region, i).kind === 'market';
-    return [...s.size === 'town' ? [] : this.yard(region, s), ...s.size === 'town' && market ? [] : this.scrivener(region, s)];
+    return [...s.size === 'town' ? [] : this.yard(region, s),
+      ...s.size === 'town' && market ? [] : this.scrivener(region, s, true)];
   }
   // Everyone who teaches, or would teach, in the country, by name, so that no one else is given theirs: any settlement
   // may be the one the company begins in, which keeps a yard and a scrivener whatever its size (seed wren's Dagny,
@@ -82,14 +93,15 @@ export class RegionMarket {
   private static listed(names: string[]): string { return `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`; }
   // The scrivener's, and the curtain at the back of it: shut, and saying so, until the company asks after the older
   // books; behind it someone who teaches arcane spells, found, not posted.
-  private static scrivener(region: Region, s: Settlement): string[] {
+  // read: with the letter from home read there (the company's own lines: letters).
+  private static scrivener(region: Region, s: Settlement, read: boolean): string[] {
     const t = this.teacher(region, s, 'arcane'), who = `${s.id}_scriv_reader`;
     const taught = t.draw.shuffle(this.spells).slice(0, 3), fee = 45 + Math.floor(t.draw.next() * 4) * 5;
     const likeness = CommunityWriter.likenessOf(region, { pronoun: t.pronoun, painting: 'esotericist', id: who });
-    const letter = region.letter ?? RegionLetters.table.default[0]!;
     const at = { s: s.id, town: s.name, folk: s.folk ?? region.ancestry, name: t.name, pronoun: t.pronoun,
-      fee: String(fee), likeness, lessons: this.lessons(taught), letterfrom: letter.from, letter: letter.news };
-    return [...this.section('scrivener', at), ...taught.map(a => `  Initially Assert teaches(${who}, ${a}).`),
+      fee: String(fee), likeness, lessons: this.lessons(taught) };
+    return [...this.section('scrivener', at), ...read ? this.section('scrivenerletter', this.letter(region, s)) : [],
+      ...taught.map(a => `  Initially Assert teaches(${who}, ${a}).`),
       ...this.section('scrivenerafter', at)];
   }
 }

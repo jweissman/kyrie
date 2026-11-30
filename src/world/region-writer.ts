@@ -2,6 +2,7 @@ import type { BundleRequest } from '../campaign/module-bundle';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { CountryCache } from '../campaign/country-cache';
 import { TextHash } from 'kyr-lang';
+import { RegionMarket } from './region-market';
 import { ModuleSource, type VocabularyContext } from 'kyr-lang';
 import { RegionNews } from './region-news';
 import { RegionIds } from '../region-ids';
@@ -324,7 +325,7 @@ export class RegionWriter {
       ...ReferenceSettlement.others(region).flatMap(t => RegionPleasures.lines(region, t, home.id)),
       // And something going on there that moves on by the days, with or without the company (see RegionAfoot).
       ...ReferenceSettlement.others(region).flatMap(t => RegionAfoot.lines(region, t)),
-      ...RegionTies.lines(region), ...RegionThreads.lines(region));
+      ...RegionTies.lines(region), ...RegionThreads.lines(region), ...RegionMarket.letters(region));
     lines.push(...this.told('company', { name: company.size > 1 ? 'Your company' : 'You', size: `${company.size}`,
       at: company.start ? StockOpenings.place(company.start) : `${region.settlements[0]!.id}_green`,
       coin: `${company.coin ?? 12}` }));
