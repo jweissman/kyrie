@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 548 pins (517 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 871 live rows, 290 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 548 pins (517 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 874 live rows, 290 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1476,7 +1476,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-525 P1: Restoration, carried as a beta commitment at alpha's close (trust-contracts.md: "to do") and never…
   - requirement PR-02 P2: R6: durable command aliases and step-scoped digests for kept transcripts
   - direction OR-4005 P3: Saves carry the compiled module rather than chiefly state (Finding F: a 2.8 MB checkpoint, 1.6 MB…
-- **Start-up and loading** · represented · 2 met · 15 wanted · 8 defects
+- **Start-up and loading** · represented · 2 met · 17 wanted · 8 defects
   - ✓ keeps the game once, however many legs it goes
   - requirement OR-126 P1: The first fifteen seconds as four clicks in about 4 s: new game, accept the world, generate a…
   - requirement OR-137 P1: The start itself to about a second, and kept: restored across loads rather than drawn again (9-17…
@@ -1493,12 +1493,14 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2714 P2: The page's Play to its first act on a world made ahead, in Chromium: the site served (a page from…
   - requirement OR-2712 P3: Creation's choices joined to a world made ahead: a snapshot is of one start's whole ask, so a life…
   - requirement OR-2715 P3: What a drawn start still parses as text, once the default starts are taken up from a world made…
+  - requirement OR-4543 P1: A new life not made ahead assembles its whole world for whoever comes: about 4 s headless (perf6,…
+  - requirement OR-4544 P1: The start's seam: what of the country is written from who comes, moved to the company's own module…
 - **Starts that agree: fresh, made ahead or resumed, on the same facts and rules** · represented · 1 met · 0 wanted · 0 defects
 - **State that does not fit refused or mended cleanly: an old save, a stale act, a mismatched module set** · represented · 3 met · 0 wanted · 0 defects
 
 ### The engine
 
-- **Incremental computation** · represented · 7 met · 15 wanted · 12 defects
+- **Incremental computation** · represented · 8 met · 16 wanted · 12 defects
   - ✓ keeps each record and the revision
   - ✓ replaces only the record that changed, and moves the revision
   - ✓ is not solved again while the clock moves, and fires once the part that failed holds
@@ -1519,6 +1521,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2790 P1: A still turn's presentation worked out again whole though little of it changed, its parts turning…
   - requirement OR-2791 P2: A schema's groundings asked again for a supposed world kept for two worlds only…
   - requirement OR-4540 P1: A still turn's p95 is the danger reckoned for a foe first met: fifteen fights played out, 60 to…
+  - requirement OR-4542 P2: Every person's painting chosen again when a module is joined to the world: 68 to 82 ms (perf5, 30…
 - **Architecture and layers** · represented · 2 met · 33 wanted · 14 defects
   - requirement AX-04 P1: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing the…
   - direction AX-07 P1: Exploring changes what is drawn (a cell drawn first, or after its neighbour, differs): global…
@@ -2002,7 +2005,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Free-form input** (The page): 2 wanted, 0 defects
 - **Places whose resources, dwellers, building and troubles come from one history** (Generation and coherent worlds): 1 wanted, 0 defects
 
-### Proofs that do not hold (15)
+### Proofs that do not hold (16)
 
 - Engagements and warnings: "reckons the fight on the way down to it, says it is met going in, and does not lead it": no test "reckons the fight on the way down to it, says it is met going in, and does not lead it" in test/features/conflict/heard-below.pin.test.ts
 - Jobs, debts and payoffs: "meets the first return by name and deed, and sends the company down again to a new problem, with the Company's hand": no test "meets the first return by name and deed, and sends the company down again to a new problem, with the Company's hand" in test/features/world/the-second-expedition.pin.test.ts
@@ -2019,6 +2022,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - The Spectrum: the player descaled, a rendering option: "at 820 by 1180 the foes' region holds two whole cards": no test "at 820 by 1180 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
 - The Spectrum: the player descaled, a rendering option: "at 390 by 844 the foes' region holds two whole cards": no test "at 390 by 844 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
 - The Spectrum: the player descaled, a rendering option: "lays out creation's three black cards, the one considered bright": no test "lays out creation's three black cards, the one considered bright" in test/features/interface/spectrum-cards.pin.test.ts
+- Incremental computation: "A band a step on, reckoned while the player reads, is marked as it would be": no test "is marked as it would be, the turn into its room playing no fight (in the dark)" in test/small/danger-ahead.test.ts
 
 ### Pins not yet met (31)
 
