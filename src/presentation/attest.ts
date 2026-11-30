@@ -114,7 +114,12 @@ export class Attest {
   static reply(g: Projected | undefined, c: Choice, paying: readonly string[] = []): Witness[] {
     const id = c.command ?? c.id, pays = !!c.command && paying.includes(c.command.replace(/\(.*$/, ''));
     const own = [...c.teaches ? ['knowledge' as const] : [], ...pays ? ['payoff' as const] : []];
-    const borne = g ? this.grounded(g, id, own, 'direct') : this.make(id, own, 'direct');
+    // Where the glance grounds its claims (Grounds), what the act itself would teach or pay is drawn only as grounded
+    // there (Grounds.replies): an act the grounds name nothing for raises nothing, so that no fold over it claims what
+    // the act's own row could not (a search on the old ride had folded blue into Something else… in the strict
+    // first act, with nothing the company knew to say it would learn there: thread-1130).
+    const borne = !g ? this.make(id, own, 'direct') : g.grounds && !g.grounds[id] ? this.make(id, [], 'direct')
+      : this.grounded(g, id, own, 'direct');
     return [...this.within(g, c), ...borne.aspects.map(a => this.make(id, [a], 'direct', { grounds: borne.grounds }))];
   }
   // A witness less one of its aspects (a way led with for what is there, its gold the aim's next step's alone): made

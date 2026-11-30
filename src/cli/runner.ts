@@ -25,6 +25,7 @@ import { RunnerPayoff } from './runner-payoff';
 import { RunnerLed } from './runner-led';
 import { Glance } from '../presentation/glance';
 import { Promotion } from '../ui/promotion';
+import { TerminalMarks } from './terminal-marks';
 import { RunnerOffer, type Kept } from './runner-offer';
 import { DoableJourneys } from '../presentation/doable-journeys';
 import { Itineraries } from '../ui/itinerary';
@@ -215,7 +216,7 @@ export class Runner {
       rest: [...made.offer.primary, ...made.offer.rest].filter(o => !shown.has(o.id)), ...this.paging(question) } }
       : !asked && question?.place ? { ...made, offer: { ...made.offer, ...this.paging(question) } } : made;
     this.again.keep(RunnerOffer.flat([...out.offer.primary, ...out.offer.rest, ...out.under]));
-    return out;
+    return question?.marks ? RunnerOffer.marked(out, new TerminalMarks(question, g ?? undefined)) : out;
   }
   // The place's page and Something else… (PlaceQuestion.next), where there is more than one.
   private paging(question?: Question): { page?: { at: number; of: number; next: string } } {

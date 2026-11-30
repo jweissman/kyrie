@@ -12,6 +12,12 @@ import type { SceneSubject } from './scene';
 // every act inside them plain). These are the reasons Affordances had left with no act of their own.
 export class Leaves {
   // The place's own act, not done yet (not a topic: what is asked of someone is theirs).
+  // An act writing of the company alone (watering the drove: watered(actor)), a care and no discovery: never worth a
+  // look for it (opportunity-profile-held-drove, 19 November; the golden route's promises, thread-1130).
+  static chore(command: string | undefined, r: Reading): boolean {
+    const touched = command ? r.touches?.get(command) : undefined;
+    return !!touched?.size && [...touched].every(a => a === 'actor' || a === 'party');
+  }
   static owned(choices: Choice[], r: Reading): Choice | undefined {
     return choices.find(c => c.command && (c.own || r.authored.has(c.command)) && !r.speakers.has(c.command)
       && !r.done.has(c.command));

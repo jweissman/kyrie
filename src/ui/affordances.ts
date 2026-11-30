@@ -627,6 +627,7 @@ export class Affordances {
       ...at.exit ? { exit: at.exit } : {}, kind: at.kind, whys, ...at.notes ? { notes: at.notes } : {},
       order: 0, marks: this.marksOf(c, command), ...c.minutes ? { minutes: c.minutes } : {},
       ...this.risky(c) ? { risk: true } : {}, ...c.own ? { own: true } : {}, ...c.teaches ? { teaches: true } : {},
+      ...!at.subject && Leaves.chore(command, at.r) ? { chore: true as const } : {},
       ...command && at.r.done.has(command) ? { known: true } : {},
       ...at.visited !== undefined ? { visited: at.visited } : {}, ...at.pointed ? { pointed: true } : {},
       ...c.disabled ? { barred: true } : {},

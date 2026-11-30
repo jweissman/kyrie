@@ -8,6 +8,7 @@ import { RunnerTalks } from './runner-talks';
 import type { Offered, Said } from './runner';
 import { ChoiceWords } from '../ui/choice-words';
 import { Leaving } from '../presentation/leaving';
+import { TerminalMarks } from './terminal-marks';
 
 // Where the runner keeps a row of the rest: the page's lenses, the place's own first; then the company's gear, and
 // the journeys (twelve "Set out for…" had come before the place's things: cold play 5, CL-33).
@@ -56,6 +57,19 @@ export class RunnerOffer {
       rest: Leaving.last([...grouped.rest, ...primary.filter(o => Leaving.is(o, ways))], o => Leaving.is(o, ways)),
       ...Object.keys(more).length ? { more } : {} },
       under: [...under, ...folded, ...pack], journeys: [...grouped.lenses.journeys ?? [], ...folded], pack };
+  }
+  // Each row's aspects as the frame's one fold has them (TerminalMarks over the question's marks, as the terminal and
+  // the page read them), where it holds the row: the runner had kept the offer's own, and drew a talk plain whose
+  // replies the page's fold bore (the carter's talk on the road in, thread-1130).
+  static marked<T extends { offer: Said['offer']; under: Offered[] }>(out: T, marks: TerminalMarks): T {
+    const one = RunnerOffer.remarked.bind(RunnerOffer, marks);
+    return { ...out, offer: { ...out.offer, primary: out.offer.primary.map(one), rest: out.offer.rest.map(one) },
+      under: out.under.map(one) };
+  }
+  private static remarked(marks: TerminalMarks, o: Offered): Offered {
+    const m = marks.of(o.does ?? o.id), opens = o.opens?.map(k => RunnerOffer.remarked(marks, k));
+    const aspects = m.leaves ? [...new Set([...o.aspects, ...TerminalMarks.aspects(m)])] : o.aspects;
+    return { ...o, aspects, ...opens ? { opens } : {} };
   }
   // A lens's own acts, ranked as the scene's are, each as a row that can be done.
   static lensed(screen: Screen, g: Glance, names: Map<string, string>, lens: Lens): Said['offer'] {

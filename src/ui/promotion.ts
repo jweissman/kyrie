@@ -33,6 +33,8 @@ export interface Candidate {
   known?: boolean; visited?: boolean; pointed?: boolean;
   // Not to be led with at all: disabled, on a companion, on the dead.
   barred?: boolean;
+  // Its success writes of the company alone (see Affordances.chore): the place's own, and no discovery.
+  chore?: true;
   // An opener with a focus (a riddle read on a door), the commands of its rows: read there, never led loose beside it.
   holds?: string[];
   // The ways of one choice it is one of, by choice, itself among them (see Alternatives): led together or not at all.
@@ -461,7 +463,8 @@ export class Promotion {
   // dead man's tablet) is something to learn, blue, not only something worth a look (the owner, 12 November: a bare
   // link that "clearly gives you a clue"); nothing else is (see Aspects).
   private static aspects(c: Candidate, why: Why, whys: Why[]): Aspect[] {
-    return Aspects.of([why, ...whys.filter(w => w !== why)], c.marks, c.visited === true, !!c.teaches);
+    const by = [why, ...whys.filter(w => w !== why)].filter(w => !c.chore || w !== 'own');
+    return Aspects.of(by, c.marks, c.visited === true, !!c.teaches);
   }
   // Of an opener, each act within it a reason is for, with the aspects those reasons give it, best first: so that what
   // its likeness is drawn as is found again within it (the owner, 12 November: a blue pip, and no blue question).
