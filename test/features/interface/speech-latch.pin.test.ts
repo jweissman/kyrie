@@ -39,27 +39,22 @@ async function heard(id: string, name: string, line: string): Promise<string[]> 
   return turns;
 }
 describe('Interface › A turn says three things or fills five lines, whichever first', () => {
-  it('has Orym say the old woods in turns of three things, the five he said at once among them', async () => {
+  // Cut to three sentences by the owner's limit of 30 November (test/small/answer-length), Orym's and Aster's answers
+  // are each said in one turn within both bounds; a longer turn's cutting is held by the cases below.
+  it('has Orym say the old woods in one turn, within both bounds', async () => {
     const line = says('wood_asked', 'Orym');
-    // Said whole, it is past both bounds.
-    expect(SpeechTurns.said(line)).toBeGreaterThan(SpeechMeasure.things);
-    expect(SpeechMeasure.drawn(Typography.curl(line))).toBeGreaterThan(SpeechMeasure.lines);
-    // Cut by the axe of 29 November to five sentences (from nine), still past a turn: said in two.
     const turns = await heard('orym', 'Orym', line);
-    expect(turns.length).toBeGreaterThan(1);
-    expect(turns.map(x => SpeechTurns.said(x)).every(n => n <= SpeechMeasure.things)).toBe(true);
-    expect(turns.map(x => SpeechMeasure.drawn(x)).every(n => n <= SpeechMeasure.lines)).toBe(true);
-    expect(turns[0]).toStartWith('‘Go up by the field path and keep to the old ride,’ says Orym');
+    expect(turns).toHaveLength(1);
+    expect(SpeechTurns.said(turns[0]!)).toBeLessThanOrEqual(SpeechMeasure.things);
+    expect(SpeechMeasure.drawn(turns[0]!)).toBeLessThanOrEqual(SpeechMeasure.lines);
     expect(bare(turns.join(' '))).toBe(bare(line));
   });
-  it('has Aster tell where the woundwort grows in turns, each within the bounds', async () => {
+  it('has Aster tell where the woundwort grows in one turn, within both bounds', async () => {
     const line = says('wood_why_herbs', 'Aster');
     const turns = await heard('aster', 'Aster', line);
-    expect(turns.length).toBeGreaterThan(1);
-    for (const x of turns) {
-      expect(SpeechTurns.said(x)).toBeLessThanOrEqual(SpeechMeasure.things);
-      expect(SpeechMeasure.drawn(x)).toBeLessThanOrEqual(SpeechMeasure.lines);
-    }
+    expect(turns).toHaveLength(1);
+    expect(SpeechTurns.said(turns[0]!)).toBeLessThanOrEqual(SpeechMeasure.things);
+    expect(SpeechMeasure.drawn(turns[0]!)).toBeLessThanOrEqual(SpeechMeasure.lines);
     expect(bare(turns.join(' '))).toBe(bare(line));
   });
   it('breaks a turn of four things into two, and of six lines into two, and restores neither', () => {

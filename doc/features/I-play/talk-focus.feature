@@ -24,15 +24,15 @@ Feature: Conversation held to its focus
     In: Interface › Speech said in turns
     Test: tells what he does apart from what he says, a paragraph each
 
-  Scenario: has Orym say the old woods in turns of three things, the five he said at once among them
+  Scenario: has Orym say the old woods in one turn, within both bounds
     Spec: test/features/interface/speech-latch.pin.test.ts
     In: Interface › A turn says three things or fills five lines, whichever first
-    Test: has Orym say the old woods in turns of three things, the five he said at once among them
+    Test: has Orym say the old woods in one turn, within both bounds
 
-  Scenario: has Aster tell where the woundwort grows in turns, each within the bounds
+  Scenario: has Aster tell where the woundwort grows in one turn, within both bounds
     Spec: test/features/interface/speech-latch.pin.test.ts
     In: Interface › A turn says three things or fills five lines, whichever first
-    Test: has Aster tell where the woundwort grows in turns, each within the bounds
+    Test: has Aster tell where the woundwort grows in one turn, within both bounds
 
   Scenario: breaks a turn of four things into two, and of six lines into two, and restores neither
     Spec: test/features/interface/speech-latch.pin.test.ts
