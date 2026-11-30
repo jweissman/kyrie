@@ -14,6 +14,21 @@ Feature: The Atlas: marks and their witnesses
     In: a mark on the page
     Test: marked green as having something for you, leads its talk with the reply that pays, marked
 
+  Scenario: are said broken where a talk's row is drawn plain over a reply that teaches, and where two views differ
+    Spec: test/small/threads.test.ts
+    In: the Atlas threads
+    Test: are said broken where a talk's row is drawn plain over a reply that teaches, and where two views differ
+
+  Scenario: put what bears a colour among a talk's few before what bears none
+    Spec: test/small/threads.test.ts
+    In: the Atlas threads
+    Test: put what bears a colour among a talk's few before what bears none
+
+  Scenario: break no more than the ratchet keeps, on the golden walk and the three players on s0
+    Spec: test/thread-census.test.ts
+    In: the Atlas threads across the walks
+    Test: break no more than the ratchet keeps, on the golden walk and the three players on s0
+
   Scenario: tells one search for one place, with what is known of the place under it
     Spec: test/marks-kept.test.ts
     In: a mark on the page
@@ -36,6 +51,24 @@ Feature: The Atlas: marks and their witnesses
     Spec: test/laboratory-promises.test.ts
     In: the laboratory's promises
     Test: are kept, every facet drawn on a thirty-turn walk
+
+  @OR-4630 @P2 @requirement
+  Scenario: A colour borne on a check drawn as a forecast
+    Wanted: A colour borne on a check drawn as a forecast (thread-1130): a row whose colour comes of its act's success
+      under a check or a die ("Pole Ianto's fuel boat down the cut · likely · one try", gold and blue) says its odds in
+      its words but is drawn as certain; its witness should be grounded as uncertain (Grounds, signal) where the act
+      resolves by a check, so that Threads' forecast kind reads it, and the page draws it as the condition it is
+      (Indicator.condition), never as a promise kept
+    Status: open (30 Nov)
+    When: M22-beta, Game
+
+  @OR-4631 @P3 @direction
+  Scenario: The fight's hand held to the threads
+    Wanted: The fight's hand held to the threads (thread-1130): Threads reads the place's question and the talks it
+      opens; a fight's hand (SheetTree.fight) is folded by its own rows and read by no census. Bring it under the
+      one fold once the fight's page settles (the fight's page was outside this branch)
+    Status: open (30 Nov)
+    When: M22-beta, Instruments
 
   @AP-18 @P1 @requirement
   Scenario: R9's false-promise corpus

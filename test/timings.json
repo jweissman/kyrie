@@ -1491,6 +1491,8 @@
     "test/sennow.test.ts": 14000,
     "test/sennow-placed.test.ts": 20000,
     "test/start-snapshot-world.test.ts": 25450,
-    "test/engine-ahead.test.ts": 30000
+    "test/engine-ahead.test.ts": 30000,
+    "test/thread-census.test.ts": 51000,
+    "test/thread-census-wide.test.ts": 63000
   }
 }

@@ -96,6 +96,10 @@
   {
    "file": "test/lazy-placements-s0.test.ts",
    "why": "s0 begun eagerly and lazily: its held-back placements the same to the company and, taken up, what they would have been (a story or rule change that breaks waiting)"
+  },
+  {
+   "file": "test/thread-census.test.ts",
+   "why": "the Atlas threads at every turn of the golden walk and the three cheap players on s0 (a province, kit or rule moving every world can break a thread anywhere)"
   }
  ],
  "budget": {

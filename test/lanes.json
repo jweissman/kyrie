@@ -34,7 +34,9 @@
    "test/mercy-census.test.ts": "the warrior's golden walk replayed and every command it is offered read by Mercy and printed back (about twenty seconds): CI's suite and the night's, never the push lane's ten seconds; what was sent is test/small/mercy-commands'",
    "test/features/character/standing-commoner.pin.test.ts": "a commoner's four days of work on s0 and the golden walk's opening on Iscoed, two whole drawn lives (about sixteen seconds): CI's suite and the night's",
    "test/features/character/standing-aristocrat.pin.test.ts": "an aristocrat's five days on s0, twice, two whole drawn lives (about eleven seconds): CI's suite and the night's",
-   "test/features/character/standing-starts.pin.test.ts": "the same warrior set out on s0 in each of the four standings, four whole drawn lives (about twenty-five seconds): CI's suite and the night's"
+   "test/features/character/standing-starts.pin.test.ts": "the same warrior set out on s0 in each of the four standings, four whole drawn lives (about twenty-five seconds): CI's suite and the night's",
+   "test/thread-census.test.ts": "the Atlas threads at every turn of the golden walk and the three cheap players on s0 (about fifty seconds): the world canary's, CI's suite and the night's, never the push lane's ten seconds; its fragment is test/small/threads",
+   "test/thread-census-wide.test.ts": "the Atlas threads at every turn of the three cheap players on s4 and the five lives creation offers on s0 (about a minute): CI's suite and the night's, never the push lane's ten seconds"
   }
  }
 }
