@@ -76,6 +76,6 @@ export class AimAside {
     const open = screen.exits.filter(e => !e.blocked), only = open.length === 1 && open[0]!.destination.id === room;
     const into = !only && !!c.exit && screen.exits.some(e => e.id === c.exit && e.destination.id === room);
     return into ? { ...c, whys: [], held: true }
-      : { ...c, whys: c.whys.filter(w => !['named', 'toward', 'advance', 'about', 'bound'].includes(w)) };
+      : { ...c, whys: c.whys.filter(w => !['named', 'toward', 'advance', 'about', 'bound', 'leads'].includes(w)) };
   }
 }
