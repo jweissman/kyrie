@@ -83,3 +83,69 @@ protagonist's chosen name is refused in creation when the country already holds 
 The second needs no change to the country and is the cheaper one.
 
 Not yet changed in code: dropped alone, the check is lost for the lives whose name collides.
+
+## Step 2: the company's part, a module installed under the country's (seam-1130, 30 November)
+
+The runtime now installs a module as a part of another (`BundleRequest.under`, ModuleExtension): named under its host's
+namespace, drawing on its host's random identity (the host's installation's seed), compiled against a header of what the
+host declares (the host's own entities, kinds, relations, measures and queries, named as its files named them), and
+joined to the host's installation (its exports become the host's: the origin imports the approach as `region.…` still).
+What compiling it with the header derived of the header's own (a passage's escort, the worth the engine declares of a
+kind) is the host's already, and is taken out as it joins. The country's `company.kyr` is that module: `company.json`
+beside the country's manifest, requested as `region-company` under `region`, installed before the campaign is made, since
+the company is in it. Where the country names its company, it stands in for it (`Entity party: group`, as a country
+beyond does), and the part's `Company party` completes it.
+
+Three things the whole had done implicitly, made explicit:
+
+- **The company first.** Compiled as one module, the company came before the country's people (ModuleAssembly) and its
+  members' gear before theirs (Overlays.declareGear, by creature). A part that brings the player puts its actor, its
+  creatures, their member entities and their gear before the host's own of each sort (CompanyFirst). Without it, the
+  golden walk's 29th turn lit the traveller's candle, not Wenna's.
+- **The deep under the reference woods is the country's.** The country's own lines name it (the shrine's lost bell lies
+  in it; the merchant asks after it), so it cannot be the company's: RegionUndertown's catacombs for the reference town,
+  sized by no company, are now written in the country (`deep.kyr`, before the stand-in), and the company's part writes
+  only a non-reference home's undertown. It was the one crossing in the other direction: of s0, s4 and iscoed, nothing
+  else the country names is declared by the company.
+- **Dice.** A module's `(2d6)` are settled in one stream in order (Settling), not keyed by identity. The country settles
+  none, so the part's stream is the one its lines had as the country's file. A part that would settle dice after its host
+  has is refused rather than drawn otherwise (InstalledModule.rolled; filed as OR-4600).
+
+Not the same as the whole, and not observable on any walk below: the part's entities come after what the host's
+compiling made of its own (as one module's, before it). Its facts, ids, draws, creatures and their order are the whole's.
+
+**Proved equal**, base (perf8-1130 at 3c781ed0e) against this branch, the lives one after another in one process on
+each side:
+
+- the golden walk: the first frame, all 59 lines' answers (turns said, with every screen's rows and marks), the digest
+  after each, the rules fired (630) and the installs (40), identical;
+- every origin creation offers on s0 and s4 (order, debt, wanderer, map, lost) and a custom build on each (a dwarf
+  cleric acolyte) and on iscoed (an elf mage apprentice): the first frame and its digest identical, and then fifteen
+  steps of the gold-follower (HonestPlayer), each step's line and digest identical;
+- wider, every origin offered and a custom build on a1, thorn, wren, kite, d4 and cov7 (39 lives, kin, herbs and courier
+  among them): the first frame, its digest and eight gold-follower steps identical.
+
+A crossing the s0, s4 and iscoed lives did not show, found by test/journey-kept-once: the company's room (RegionRoom) tells
+a letter sent up `instead of` the country's letter waiting under the stone (Superseded). A part's lines told instead of
+its host's are now lowered on the host's line as the part joins, as they were across one module's files.
+
+On a fragment (test/small/module-extension): a host and its part installed one after the other are the host's and the
+part's lines installed as one module (facts, digest, actors and creatures in order, the same declarations, the seeds and
+the dice); a part joins a running campaign the same way (Campaign.install with `under`); a part is refused without its
+host, and where it would settle dice after its host.
+
+**Time** (three lives in one process on the golden walk's seed; start, first frame, world written, campaign assembled
+with its installs; ms, the first of two runs each, the second within 150 ms of it):
+
+| Life | base | step 2 |
+|---|---|---|
+| human warrior (the first) | 3,779 · 4,029 · 939 · 2,254 (36) | 3,963 · 4,224 · 1,034 · 2,395 (37) |
+| human mage (again) | 2,945 · 3,103 · 802 · 1,927 (36) | 3,141 · 3,342 · 868 · 2,061 (37) |
+| dwarf cleric (again) | 2,844 · 2,970 · 735 · 1,911 (36) | 3,195 · 3,359 · 875 · 2,136 (37) |
+
+Step 2 costs about 150 to 250 ms: the part compiled against its header (the country's declarations) and joined, a
+37th install. Step 4 is where time moves: the country made once a seed, and only the part installed at Play.
+
+Next, step 3: the letter, the origin, contacts, the inn's count, a kin origin's name and the campaign file read through
+the company's part, digests equal; and the protagonist's name in `taken` (StoryPeople.folk), held there until step 4's
+cached country, when creation checks a name against the cached country's list.

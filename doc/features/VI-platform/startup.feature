@@ -235,6 +235,11 @@ Feature: Start-up and loading
       in Your Hands): "Predictable pacing and tactile responsiveness"
     Note: crosses VI felt-weight
 
+  Scenario: A module installed as a part of another is what its lines were as one of the host's files
+    Spec: test/small/module-extension.test.ts
+    In: a module installed as a part of another
+    Test: is what its lines were as one of the host's files: its ids, its draws, its company
+
   @OR-4543 @P1 @requirement
   Scenario: A new life not made ahead assembles its whole world for whoever comes: about 4 s headless
     Wanted: A new life not made ahead assembles its whole world for whoever comes: about 4 s headless (perf6, 30 Nov,
@@ -270,6 +275,11 @@ Feature: Start-up and loading
     How: 30 Nov, perf8: step 1's first finding (start-seam.md): the protagonist's name out of the placements' `taken`
       changes nothing on the golden walk (digests, rules fired, turns said, marks identical), so the draws are keyed by
       identity already; what it buys is the rule that no story person shares the protagonist's name, which must move to
-      the company's side. Wanted first: the owner's or the lead's call between an alias for one life and refusing the
-      name in creation where the country holds it
+      the company's side. The lead's call: the name stays in `taken` until step 4's cached country, then creation checks
+      a name against it · 30 Nov, seam-1130: step 2 done (start-seam.md): company.kyr a module of its own
+      (company.json), installed after the country as a part of it (BundleRequest.under, ModuleExtension), the company
+      first among the country's own, the deep under the reference woods written with the country; the golden walk
+      (first frame, 59 answers and digests, 630 rules fired) and every origin on s0 and s4 and a custom build on each
+      (first frame, digest, fifteen gold-follower steps) identical to the whole; about 150 to 250 ms dearer until step
+      4. Next: step 3
     When: M22-beta, startup
