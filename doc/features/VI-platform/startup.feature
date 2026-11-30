@@ -234,3 +234,21 @@ Feature: Start-up and loading
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Operating (The Machine
       in Your Hands): "Predictable pacing and tactile responsiveness"
     Note: crosses VI felt-weight
+
+  @OR-4543 @P1 @requirement
+  Scenario: A new life not made ahead assembles its whole world for whoever comes: about 4 s headless
+    Wanted: A new life not made ahead assembles its whole world for whoever comes: about 4 s headless (perf6, 30 Nov,
+      the golden walk's start, warm parse store, three runs 3,970 to 4,140 ms to the first frame, 4,120 to 4,290 to the
+      first act; from a world made ahead, as New Game's Play and Set out now take it, 343 to 358 and 583 to 610: BRIEF
+      §3.1's 1.5 s met headless on that path). By phase (Costs, and a CPU profile of the start): the campaign assembled
+      2.3 s (36 modules installed about 1.0 s, compiling and validating them 0.5, the creatures' facts projected 0.4),
+      the world written for the company 1.2 s (the region's files: news 0.4, the undertown 0.3, shops and market 0.5,
+      the names drawn 0.2), creation's catalog and the country read for it 0.4 s. The world and the campaign are written
+      for who comes (WorldAssembler.built takes the party: an origin's protagonist, their kin, contacts), so a life made
+      in creation (Build a character) on a seed made ahead still draws them whole: OR-23's Setting out. Wanted: the
+      country and its installed modules made once a seed, apart from the company's own (its protagonist, kin and
+      contacts written as a module of their own), so that any life on a seed made ahead assembles only that; proved by
+      the start's digests and the golden walk's equal to the whole assembly's | perf6-1130, 30 Nov
+    Status: open (30 Nov) · done: a name drawn held apart from the names given by lookup, not each in turn
+      (test/small/name-chain-apart against the old reading), the start's names 183 -> 133 ms
+    When: M22-beta, startup
