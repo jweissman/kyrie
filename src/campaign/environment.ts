@@ -54,6 +54,12 @@ export class Environment {
   // world keeps food and sleep (a world of a fight's rules without them: BX-02's packages).
   // A company with no light where it fights fights in the dark: walking on and fighting there had cost nothing, and the
   // dark had said "easily won" of what nobody could see (Mission 20's third round, D 59–74).
+  // The world as it would be were an actor where another stands (a band a step on, its fight reckoned ahead: OR-4540),
+  // the light, the ground and the laws there read as if it were; the world itself where no other is named.
+  static where(world: World, actor: string | undefined, other?: string): World {
+    const there = other && actor ? world.one('at', other) : undefined;
+    return there ? world.apply([{ kind: 'assert', call: ModuleWriter.call('at', actor!, there) }]) : world;
+  }
   static dark(world: World, actor: string | undefined, members: string[]): { dark?: string[] } {
     return actor && world.declares('benighted') && world.test(ModuleWriter.call('benighted', actor)) ? { dark: members } : {};
   }
