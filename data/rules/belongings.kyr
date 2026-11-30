@@ -40,7 +40,9 @@ Module belongings "What the company carries" {
   Measure carried(member). Measure capacity(member).
   Query laden(a: group) means memberOf(?m, a) and carried(?m) > capacity(?m).
   Relation weighed(group).
-  Rule laden_felt when laden(?a) and company(?a) and not weighed(?a)
+  // Whether a company is laden, asked of the company (laden asked of anyone goes through every member of every band).
+  Query burdened() means company(?a) and laden(?a).
+  Rule laden_felt when burdened() and laden(?a) and company(?a) and not weighed(?a)
     says "What you carry drags at you: you will go at half your pace until you set something down." { Assert weighed(?a). }
   Rule laden_eased when weighed(?a) and not laden(?a) says "You go easier for what you have set down." { Retract weighed(?a). }
   // How fast a member goes, in hundredths of their own, where a module says (the stilling: half at a point of dose);
@@ -60,23 +62,27 @@ Module belongings "What the company carries" {
   // the Factor who saw her own letter had turned hostile, and every word with her was closed (What Tessary Owes' W8).
   Relation resentment(group, entity).
   Query unlent(o: group, i: item, c: group) means carries(c, i) and not lends(o, i, c) and not objected(o, i).
-  Rule owner_objects when owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and perceives(?o, ?c)
+  // Whether the company carries anything of anyone's, asked from what it carries: what every rule of an owner's (or a
+  // servant's) objecting asks first, so that a watch in which it carries nothing of anyone's asks no more of them; asked
+  // from whatever anyone owns, each had gone through every owner's things every watch (AX-10).
+  Query borrowed() means company(?c) and carries(?c, ?i) and owns(?o, ?i).
+  Rule owner_objects when borrowed() and owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and perceives(?o, ?c)
     and not objection(?o, ?w) and not resentment(?o, ?r) says "{?o} sees {?i} in your hands. 'That is mine.'" {
     Assert objected(?o, ?i). Assert hostile(?o, ?c).
   }
-  Rule owner_objects_aloud when owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and perceives(?o, ?c)
+  Rule owner_objects_aloud when borrowed() and owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and perceives(?o, ?c)
     and objection(?o, ?w) and not resentment(?o, ?r) says "{?w}" { Assert objected(?o, ?i). Assert hostile(?o, ?c). }
-  Rule owner_resents when owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and perceives(?o, ?c)
+  Rule owner_resents when borrowed() and owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and perceives(?o, ?c)
     and resentment(?o, ?w) says "{?w}" { Assert objected(?o, ?i). }
-  Rule servant_objects when owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and serves(?s, ?o) and perceives(?s, ?c)
+  Rule servant_objects when borrowed() and owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and serves(?s, ?o) and perceives(?s, ?c)
     and not objection(?s, ?w) and not resentment(?o, ?r) says "{?s} sees {?i} in your hands, and goes to tell {?o}." {
     Assert objected(?o, ?i). Assert hostile(?o, ?c).
   }
-  Rule servant_objects_aloud when owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and serves(?s, ?o)
+  Rule servant_objects_aloud when borrowed() and owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and serves(?s, ?o)
     and perceives(?s, ?c) and objection(?s, ?w) and not resentment(?o, ?r) says "{?w}" {
     Assert objected(?o, ?i). Assert hostile(?o, ?c).
   }
-  Rule servant_tells when owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and serves(?s, ?o) and perceives(?s, ?c)
+  Rule servant_tells when borrowed() and owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and serves(?s, ?o) and perceives(?s, ?c)
     and resentment(?o, ?r) says "{?s} sees {?i} in your hands, and goes to tell {?o}." { Assert objected(?o, ?i). }
   Measure price(item).
   // How many of a kind a seller has out for sale. What is used up (a torch, a flask of oil) comes back to the shelf:

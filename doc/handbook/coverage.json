@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 429,
+    "kyr": 431,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 377,
+      "kyr": 379,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -14898,6 +14898,13 @@
    "section": "world-rules/rules-belongings"
   },
   {
+   "id": "rule:belongings.burdened",
+   "title": "burdened",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-belongings"
+  },
+  {
    "id": "rule:belongings.laden_felt",
    "title": "laden_felt",
    "status": "kyr",
@@ -14942,6 +14949,13 @@
   {
    "id": "rule:belongings.resentment",
    "title": "resentment",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-belongings"
+  },
+  {
+   "id": "rule:belongings.borrowed",
+   "title": "borrowed",
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-belongings"

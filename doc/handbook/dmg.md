@@ -382,7 +382,7 @@ Also kept, without comment: wearing, forSale, soldBy, wearable, consumable, canT
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 1 | 32 | 12 | 7 | 11 | 24 |
+| 1 | 32 | 12 | 9 | 11 | 24 |
 
 #### relieves
 
@@ -438,13 +438,19 @@ What a kind of thing weighs, where it says (a module's own kind, "weighing 2"); 
 
 What each member carries, and can carry (see Burden): a company with anyone carrying more is laden, and goes slowly, at half its pace.
 
+#### burdened
+
+*Kyr · query()* · `rule:belongings.burdened`
+
+Whether a company is laden, asked of the company (laden asked of anyone goes through every member of every band).
+
 #### laden_felt
 
 *Kyr · rule* · `rule:belongings.laden_felt`
 
 Says: "What you carry drags at you: you will go at half your pace until you set something down."
 
-> When: laden(?a); company(?a); not (weighed(?a))
+> When: burdened(); laden(?a); company(?a); not (weighed(?a))
 
 > Then: Assert weighed(?a).
 
@@ -490,13 +496,19 @@ Whose a thing is, and to whom they have lent it. An owner, or one who serves the
 
 One who resents it says so in their own words ("Resents" in a person), and is not made the company's enemy by it: the Factor who saw her own letter had turned hostile, and every word with her was closed (What Tessary Owes' W8).
 
+#### borrowed
+
+*Kyr · query()* · `rule:belongings.borrowed`
+
+Whether the company carries anything of anyone's, asked from what it carries: what every rule of an owner's (or a servant's) objecting asks first, so that a watch in which it carries nothing of anyone's asks no more of them; asked from whatever anyone owns, each had gone through every owner's things every watch (AX-10).
+
 #### owner_objects
 
 *Kyr · rule* · `rule:belongings.owner_objects`
 
 Says: "{?o} sees {?i} in your hands. 'That is mine.'"
 
-> When: owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); perceives(?o, ?c); not (objection(?o, ?w)); not (resentment(?o, ?r))
+> When: borrowed(); owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); perceives(?o, ?c); not (objection(?o, ?w)); not (resentment(?o, ?r))
 
 > Then: Assert objected(?o, ?i). Assert hostile(?o, ?c).
 
@@ -506,7 +518,7 @@ Says: "{?o} sees {?i} in your hands. 'That is mine.'"
 
 Says: "{?w}"
 
-> When: owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); perceives(?o, ?c); objection(?o, ?w); not (resentment(?o, ?r))
+> When: borrowed(); owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); perceives(?o, ?c); objection(?o, ?w); not (resentment(?o, ?r))
 
 > Then: Assert objected(?o, ?i). Assert hostile(?o, ?c).
 
@@ -516,7 +528,7 @@ Says: "{?w}"
 
 Says: "{?w}"
 
-> When: owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); perceives(?o, ?c); resentment(?o, ?w)
+> When: borrowed(); owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); perceives(?o, ?c); resentment(?o, ?w)
 
 > Then: Assert objected(?o, ?i).
 
@@ -526,7 +538,7 @@ Says: "{?w}"
 
 Says: "{?s} sees {?i} in your hands, and goes to tell {?o}."
 
-> When: owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); serves(?s, ?o); perceives(?s, ?c); not (objection(?s, ?w)); not (resentment(?o, ?r))
+> When: borrowed(); owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); serves(?s, ?o); perceives(?s, ?c); not (objection(?s, ?w)); not (resentment(?o, ?r))
 
 > Then: Assert objected(?o, ?i). Assert hostile(?o, ?c).
 
@@ -536,7 +548,7 @@ Says: "{?s} sees {?i} in your hands, and goes to tell {?o}."
 
 Says: "{?w}"
 
-> When: owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); serves(?s, ?o); perceives(?s, ?c); objection(?s, ?w); not (resentment(?o, ?r))
+> When: borrowed(); owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); serves(?s, ?o); perceives(?s, ?c); objection(?s, ?w); not (resentment(?o, ?r))
 
 > Then: Assert objected(?o, ?i). Assert hostile(?o, ?c).
 
@@ -546,7 +558,7 @@ Says: "{?w}"
 
 Says: "{?s} sees {?i} in your hands, and goes to tell {?o}."
 
-> When: owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); serves(?s, ?o); perceives(?s, ?c); resentment(?o, ?r)
+> When: borrowed(); owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); serves(?s, ?o); perceives(?s, ?c); resentment(?o, ?r)
 
 > Then: Assert objected(?o, ?i).
 
