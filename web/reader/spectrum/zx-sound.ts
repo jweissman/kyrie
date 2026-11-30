@@ -31,6 +31,23 @@ export class ZxSound {
   static readonly gain = AySafety.usual;
   // The piece for the page now (a seed and a mood), or none.
   static song(app: ReaderApp): AyPlay | null {
+    return ZxSound.dwell(ZxSound.asked(app), Date.now());
+  }
+  // A piece is kept a while (the owner, 30 November: "switching too quickly as you navigated around town"): another
+  // place's piece waits until this one has sounded for `ZxSound.least` milliseconds; a fight, its release, silence and
+  // the pages before play change it at once.
+  static readonly least = 40_000;
+  private static held?: { play: AyPlay; since: number };
+  static dwell(asked: AyPlay | null, now: number): AyPlay | null {
+    const held = ZxSound.held, places: readonly string[] = Moods.places;
+    const waits = !!asked && !!held && places.includes(asked.mood) && places.includes(held.play.mood)
+      && now - held.since < ZxSound.least;
+    if (waits) { return held.play; }
+    const same = !!asked && !!held && asked.seed === held.play.seed && asked.mood === held.play.mood;
+    if (!same) { ZxSound.held = asked ? { play: asked, since: now } : undefined; }
+    return asked;
+  }
+  static asked(app: ReaderApp): AyPlay | null {
     const s = app.state;
     if (s.options.sound !== 'on') { return null; }
     const mood = ['title', 'begin', 'options', 'closed', 'game'].includes(s.phase) ? Moods.page('title')

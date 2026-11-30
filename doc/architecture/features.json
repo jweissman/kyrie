@@ -66,6 +66,7 @@
    "interface/spectrum-soft": "page-ui",
    "interface/spectrum-audio": "page-ui",
    "interface/spectrum-audio-places": "page-ui",
+   "interface/spectrum-music-form": "page-ui",
    "interface/spectrum-weather": "page-ui",
    "interface/spectrum-making": "page-ui",
    "interface/spectrum-committed": "page-ui",

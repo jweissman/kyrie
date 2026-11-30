@@ -8,7 +8,7 @@ export type Options = Settings;
 
 export class ReaderOptions {
   static readonly key = 'kyr-options';
-  static readonly usual: Options = { size: 'usual', rolls: 'shown', render: 'spectrum', sound: 'off' };
+  static readonly usual: Options = { size: 'usual', rolls: 'shown', render: 'spectrum', sound: 'on' };
   static read(query?: URLSearchParams): Options {
     const render = ReaderOptions.asked(query);
     try {

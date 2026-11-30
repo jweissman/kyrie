@@ -610,6 +610,16 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's music by place
     Test: keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
 
+  Scenario: sounds A, another A, an arpeggio, and A again
+    Spec: test/features/interface/spectrum-music-form.pin.test.ts
+    In: Interface › The Spectrum's music in a form, kept a while
+    Test: sounds A, another A, an arpeggio, and A again
+
+  Scenario: keeps a place's piece through a walk round the town, and changes at once for a fight
+    Spec: test/features/interface/spectrum-music-form.pin.test.ts
+    In: Interface › The Spectrum's music in a form, kept a while
+    Test: keeps a place's piece through a walk round the town, and changes at once for a fight
+
   Scenario: takes the weather and the light from the world's own state, in the frame's hint
     Spec: test/features/interface/spectrum-weather.pin.test.ts
     In: Interface › The Spectrum's weather and night

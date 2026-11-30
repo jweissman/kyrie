@@ -122,9 +122,9 @@ describe('Interface › The Spectrum\'s sound', () => {
     expect(writes('s0', 'dark')).not.toEqual(writes('s1', 'dark'));
     for (const mood of Moods.all) {
       const song = AyComposer.compose('kyr', mood);
-      // Eight bars of twelve rows (triple time) or sixteen (a fight's), every track as long.
+      // Four sections of eight bars, of twelve rows (triple time) or sixteen (a fight's), every track as long.
       const lengths = song.tracks.map(tr => tr.notes.split(' ').length);
-      expect([96, 128]).toContain(lengths[0]!);
+      expect([96, 128].map(n => n * AyComposer.form.length)).toContain(lengths[0]!);
       expect(lengths).toEqual([lengths[0]!, lengths[0]!, lengths[0]!]);
       const notes = song.tracks.flatMap(tr => tr.notes.split(' '));
       expect(notes.every(n => /^[.-]$/.test(n) || AyTracker.midi(n) !== undefined)).toBe(true);

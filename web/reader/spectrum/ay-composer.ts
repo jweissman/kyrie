@@ -11,10 +11,15 @@ import type { AySong, AyTrack } from './ay-tracker';
 // channel the choir holding the chord, or the horns' second voice a fifth above the first. Soft, sombre and lilting
 // (the owner, 29 November: "a bit harsh and painful -- I wonder if it could be softer, more sombre -- lilting"): minor
 // modes and slow tempos, most moods in triple time (a bar of twelve rows), the tune breathing in two-bar phrases and
-// never above E5, the bass a round soft square (the buzz a fight's alone).
+// never above E5, the bass a round soft square (the buzz a fight's alone). In a form, not a loop (the owner, 30
+// November: "deathly dull when looped forever"; "simple but beautiful melodic cells (strings/woodwinds on uarp over
+// flat chords and sound bed)"): A, the tune again on another contour (A'), B, the lead rising through each bar's chord
+// as an arpeggio over the same bed, and A again, eight bars each.
 type Table = { groups: Record<string, string[]> };
 export class AyComposer {
   static readonly bars = 8;
+  // The sections, in order: the tune by a contour's draw, or the arpeggio.
+  static readonly form: readonly (number | 'arp')[] = [0, 1, 'arp', 0];
   private readonly scale: number[];
   private readonly tonic: number;
   constructor(readonly seed: string, readonly mood: Mood) {
@@ -26,10 +31,12 @@ export class AyComposer {
     const chords = this.draw('musicProgression').split(' ').map(Number), bass = AyComposer.rows(this.draw('musicBass'));
     const lead = this.draw('musicLead'), speed = Number(this.draw('musicSpeed')), voice = this.draw('musicBassVoice');
     const [low, high] = this.draw('musicOctave').split(' ').map(Number) as [number, number];
-    const bars = Array.from({ length: AyComposer.bars }, (_, i) => chords[i % chords.length]!);
+    const bars = Array.from({ length: AyComposer.bars * AyComposer.form.length }, (_, i) => chords[i % chords.length]!);
     const bassline = bars.flatMap(root => bass.map(t => t === 'R' ? this.note(root, low) : t === '5'
       ? this.note(root + 4, low) : t === '8' ? this.note(root + 7, low) : t));
-    const tune = this.tune(bars, lead === 'horn' ? high - 1 : high);
+    const octave = lead === 'horn' ? high - 1 : high, section = bars.slice(0, AyComposer.bars);
+    const tune = AyComposer.form.map(f => f === 'arp' ? this.arp(section, octave) : this.tune(section, octave, f))
+      .join(' ');
     return { id: `${this.mood}:${this.seed}`, speed, tracks: [{ instrument: voice, notes: bassline.join(' ') },
       { instrument: lead, notes: tune }, this.third({ bars, bass, lead, tune })] };
   }
@@ -68,9 +75,9 @@ export class AyComposer {
   // on its chord (its root, third or fifth, whichever is nearest), kept within an octave and a half of the root and
   // never above E5 (an octave down where it would be); every second bar's last quarter a rest, so that the tune
   // breathes in phrases of two bars.
-  private tune(bars: number[], octave: number): string {
-    const rhythm = [...AyComposer.rows(this.draw('musicRhythm')), ...AyComposer.rows(this.draw('musicRhythm', 1))];
-    const contour = this.draw('musicContour').split(' ').map(Number), breath = rhythm.length - rhythm.length / 4;
+  private tune(bars: number[], octave: number, nth = 0): string {
+    const rhythm = this.rhythm(), breath = rhythm.length - rhythm.length / 4;
+    const contour = this.draw('musicContour', nth).split(' ').map(Number);
     let degree = bars[0]! + 2, step = 0;
     return bars.flatMap((root, b) => rhythm.map((t, i) => {
       if (b % 2 === 1 && i >= breath) { return i === breath ? '.' : '-'; }
@@ -81,6 +88,23 @@ export class AyComposer {
       const sung = this.note(degree, octave), midi = AyComposer.midi(sung);
       return midi > AyComposer.highest ? AyComposer.name(midi - 12) : sung;
     })).join(' ');
+  }
+  private rhythm(): string[] {
+    return [...AyComposer.rows(this.draw('musicRhythm')), ...AyComposer.rows(this.draw('musicRhythm', 1))];
+  }
+  // The arpeggio, bar by bar: the tune's rhythm, each struck note the next of the chord rising (its root, third, fifth
+  // and octave), from the bar's root again; the same breath every second bar.
+  private arp(bars: number[], octave: number): string {
+    const rhythm = this.rhythm(), breath = rhythm.length - rhythm.length / 4, up = [0, 2, 4, 7];
+    return bars.flatMap((root, b) => {
+      let n = 0;
+      return rhythm.map((t, i) => {
+        if (b % 2 === 1 && i >= breath) { return i === breath ? '.' : '-'; }
+        if (t !== 'x') { return t; }
+        const sung = this.note(root + up[n++ % up.length]!, octave), midi = AyComposer.midi(sung);
+        return midi > AyComposer.highest ? AyComposer.name(midi - 12) : sung;
+      });
+    }).join(' ');
   }
   // A note token's MIDI number (A4 69).
   static midi(token: string): number {

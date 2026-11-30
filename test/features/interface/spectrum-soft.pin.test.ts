@@ -59,7 +59,7 @@ describe('Interface › The Spectrum\'s sound is soft', () => {
     }
   });
   it('lilts: most moods in triple time, the tune breathing between phrases', () => {
-    const triple = Moods.all.filter(m => AyComposer.compose('kyr', m).tracks[0].notes.split(' ').length === 8 * 12);
+    const triple = Moods.all.filter(m => AyComposer.compose('kyr', m).tracks[0].notes.split(' ').length === 8 * 12 * AyComposer.form.length);
     expect(triple.length).toBeGreaterThanOrEqual(5);
     const title = AyComposer.compose('kyr', 'title').tracks[1].notes.split(' ');
     // Every second bar's last quarter a rest.
