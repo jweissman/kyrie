@@ -18,7 +18,7 @@ import { Content, type CreatureGenerationContext } from '../content';
 import type { CombatEvent, Fighter } from '../model';
 import { Beside } from './beside'; import { Checks } from '../rules/checks';
 import type { Operator } from './planner'; import { RuntimeCapabilities } from './runtime-capabilities';
-import { EngineDeclarations } from './engine-declarations'; import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick'; import { Mercy } from './mercy';
+import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick'; import { Mercy } from './mercy';
 import { WatchLoop, type WatchHost } from './watch-loop'; import { Environment } from './environment';
 import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
 import { ActionTime } from './action-time'; import { Engagement } from './engagement';
@@ -74,10 +74,10 @@ export class Campaign implements WatchHost {
     for (const entry of this.definition.creatures) {
       this.creatures.insert(ModuleInstallations.creature(this.catalog, entry, content));
     }
+    // A country made ahead has no company until its part is installed (ModuleExtension, OR-4544): none plays it yet.
     const player = this.definition.actors.find(a => a.player);
-    if (!player) { throw new Error('Campaign needs a player actor'); }
     const inhabitants = Object.fromEntries(this.definition.actors.map(a => [a.id, [...a.members]]));
-    this.current = { seed, world: instance.world, partyIds: [...player.members], inhabitants, elapsed: 0,
+    this.current = { seed, world: instance.world, partyIds: [...player?.members ?? []], inhabitants, elapsed: 0,
       deadline: instance.budget, outcome: 'active', ...Object.fromEntries(Object.entries(dated ?? {}).filter(([, v]) => v)) };
     // The clock reads the hour from the start: how long until dark, until first light, until the day turns.
     this.commit(this.world.apply(CampaignTick.clock(this.world, this.current)));
@@ -127,13 +127,16 @@ export class Campaign implements WatchHost {
         kinds: this.compiled.catalog, vocabulary, ...request.under ? { host: this.module } : {} }, source);
       this.vocabulary = vocabulary; this.installBoundary();
       if (this.current.elapsed !== startedAt) { throw new Error('Campaign advanced while loading module; retry installation'); }
-      EngineDeclarations.declare(draft, CreatureStore.catalogAmong(this.module.catalog, draft.instance.module.catalog));
+      ModuleInstallations.declared(draft, this.module.catalog, { party: request.chosen, canonless: !!canonless });
       const next = ModuleInstallations.prepare({ module: this.module, world: this.current.world, live: this.world,
         budget: this.current.deadline, campaign: this.definition }, draft, request.begun ?? elapsed, checked);
-      const { actors, store, world } = ModuleInstallations.populate(next, this.creatures, this.current);
+      const { actors, store, world } = ModuleInstallations.populate(next, this.creatures, this.current,
+        !!draft.part);
       this.compiled = next.module; this.definition = next.campaign; this.creatures = store;
       this.commit(world); this.current.deadline = next.budget;
       for (const actor of actors) { this.current.inhabitants[actor.id] = [...actor.members]; }
+      // The company come into a country made without it: who plays it from now (Campaign: a country made ahead).
+      if (!this.current.partyIds.length) { this.current.partyIds = [...actors.find(a => a.player)?.members ?? []]; }
       // Everyone's facts projected, by the campaign's own projection (so that what it asks next is only what changed);
       // or, joined unchecked for a game being assembled, nobody's yet: everyone's once the last is in.
       if (everyone) { this.refresh(); }

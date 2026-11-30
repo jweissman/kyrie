@@ -36,8 +36,8 @@ export class PendingPlacements {
   static readonly ahead = 2;
   // The units of the manifest held back from a world being assembled, its first module (the country) installed.
   static async hold(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[],
-    at: { source: BundleSource; path: string }): Promise<PendingPlacement[]> {
-    const start = campaign.world.one('at', 'party') ?? '';
+    at: { source: BundleSource; path: string; start?: string }): Promise<PendingPlacement[]> {
+    const start = at.start ?? campaign.world.one('at', 'party') ?? '';
     const byId = new Map(modules.map(r => [r.id, r]));
     let held = units.flatMap(u => {
       const requests = u.modules.flatMap(id => byId.get(id) ?? []);

@@ -346,6 +346,14 @@ export class RegionWriter {
     }
     for (const [name, text] of Object.entries(parts)) { files[`${root}/region/${name}`] = text; }
   }
+  // Where the company begins, as the country names it: the town its start is in (a manifest's start).
+  static start(region: Region, company: Company): string {
+    return `${this.id}__${RegionPractitioners.home(region, company).id}`;
+  }
+  // A world's files but the company's part of its country (company.kyr, and what stands beside it).
+  static country(files: Record<string, string>): Record<string, string> {
+    return Object.fromEntries(Object.entries(files).filter(([p]) => !/\/region\/company\./.test(p)));
+  }
   // What of a module's files stands beside each as its values (ModuleSource), by the file's name.
   private static ir(names: string[]): { ir?: Record<string, string> } {
     const listed = names.filter(n => n.endsWith('.ir.json'));
