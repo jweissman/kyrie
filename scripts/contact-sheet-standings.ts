@@ -40,6 +40,8 @@ export class SheetStandings {
           await cam.shot(`standing-${other}`, `Creation: the ${other} read at a press`);
         }
       }
+      // The black cards' step pictured once (Aphrodite and Winter beside the three: five and none, 29 November).
+      if (where === 'card' && read) { await cam.shot('card', 'Creation: the black cards, five and none'); }
       // The one asked read last, so that it is the card considered when it is held (a phone takes the considered one).
       if (where === 'standing') { await page.click(`[data-option="${id}"]`); }
       const pick = where === 'standing' ? `[data-option="${id}"]`

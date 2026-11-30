@@ -94,14 +94,16 @@ export class Creation {
       ...c?.abilities.includes('set_spear') ? { braces: true } : {},
       entry: ReferenceCatalog.entry(`class:${id}`), weapons: this.arms(id), ...this.figure(id) };
   }
-  // The black cards, each said plainly as the catalog tells it (Charm.told), its face a cell of the cards' sheet.
+  // The black cards, each said plainly as the catalog tells it (Charm.told), its face a cell of the cards' sheet, or a
+  // sheet of its own (Aphrodite's and Winter's: the owner's strip of three kept as drawn).
   private static cards(): NonNullable<Catalog['cards']> {
-    const { sheet, cells, w, h } = making['card figures'];
-    return cells.map((id, at) => {
-      const item = ItemCatalog.canon.definition(id)!, told = item.charm!.told!;
+    const { sheet, cells, w, h, own } = making['card figures'], sheets: Record<string, string> = own;
+    return making.cards.map(id => {
+      const item = ItemCatalog.canon.definition(id)!, told = item.charm!.told!, alone = sheets[id];
       return { id, name: item.name, line: item.description, gift: told.gift,
         ...told.battle ? { battle: told.battle } : {}, price: [...told.price], perk: told.perk,
-        figure: { sheet, at, of: cells.length, w, h } };
+        figure: alone ? { sheet: alone, at: 0, of: 1, w, h }
+          : { sheet, at: cells.indexOf(id), of: cells.length, w, h } };
     });
   }
   // A calling's small figure, where the setting draws one (data/origins/making.json's figures).

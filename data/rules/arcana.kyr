@@ -6,8 +6,10 @@ Module world_arcana "The arcana: cards that are charms" {
   Kind booktier.
   Relation arcanum(itemkind). Relation blackCard(itemkind).
   Initially Assert arcanum(masked_heart). Initially Assert arcanum(horned_bride). Initially Assert arcanum(bonfire).
+  Initially Assert arcanum(aphrodite). Initially Assert arcanum(winter).
   Initially Assert arcanum(the_fool).
   Initially Assert blackCard(masked_heart). Initially Assert blackCard(horned_bride). Initially Assert blackCard(bonfire).
+  Initially Assert blackCard(aphrodite). Initially Assert blackCard(winter).
   // A company's leader at any table (doc/design/arcana-2026-11-29.md): the card it wears in the charm slot, in play
   // from the first card dealt, shaping the whole game; what the others carry only shortens the odds.
   Query leads(c: group, k: itemkind) means memberOf(?m, c) and ownedItem(?i, ?m) and wearing(?i, ?m) and itemKind(?i, k)
@@ -67,6 +69,7 @@ Module world_arcana "The arcana: cards that are charms" {
   Relation teachesQuality(itemkind, quality).
   Initially Assert teachesQuality(masked_heart, charisma). Initially Assert teachesQuality(horned_bride, strength).
   Initially Assert teachesQuality(bonfire, constitution). Initially Assert teachesQuality(the_fool, dexterity).
+  Initially Assert teachesQuality(aphrodite, charisma). Initially Assert teachesQuality(winter, wisdom).
   Measure heldSince(group, itemkind). Relation learntFrom(member, itemkind).
   Rule card_taken_up when company(?c) and holding(?c, ?k) and arcanum(?k) and heldSince(?c, ?k) < 1 {
     Set heldSince(?c, ?k) to watch(clock) + 1.
@@ -113,6 +116,8 @@ Module world_arcana "The arcana: cards that are charms" {
   Initially Assert tierGives(masked_heart, tier_skills, deception). Initially Assert tierGives(masked_heart, tier_abilities, stealth).
   Initially Assert tierGives(horned_bride, tier_skills, intimidation). Initially Assert tierGives(horned_bride, tier_abilities, brawn).
   Initially Assert tierGives(bonfire, tier_skills, performance). Initially Assert tierGives(bonfire, tier_abilities, flame).
+  Initially Assert tierGives(aphrodite, tier_skills, persuasion). Initially Assert tierGives(aphrodite, tier_abilities, insight).
+  Initially Assert tierGives(winter, tier_skills, woodcraft). Initially Assert tierGives(winter, tier_abilities, wayfinding).
   Initially Assert tierGives(the_fool, tier_skills, tumbling). Initially Assert tierGives(the_fool, tier_abilities, climbing).
   Rule tier_gives when setIn(?c, ?k, ?t) and tierGives(?k, ?t, ?a) and not granted(?c, ?a) {
     Assert granted(?c, ?a). Assert tierGiven(?c, ?a).
@@ -132,6 +137,10 @@ Module world_arcana "The arcana: cards that are charms" {
     says "{?o} has heard of the Bride's own, and stands out of your way." { Assert legendHeard(?o, ?c). }
   Rule legend_bonfire when setIn(?c, bonfire, tier_legend) and peaceable(?o) and perceives(?o, ?c) and not legendHeard(?o, ?c)
     says "{?o} has heard of the one who stood in the fire, and comes a little closer." { Assert legendHeard(?o, ?c). }
+  Rule legend_aphrodite when setIn(?c, aphrodite, tier_legend) and peaceable(?o) and perceives(?o, ?c) and not legendHeard(?o, ?c)
+    says "{?o} has heard of one the goddess favours, and smooths their hair." { Assert legendHeard(?o, ?c). }
+  Rule legend_winter when setIn(?c, winter, tier_legend) and peaceable(?o) and perceives(?o, ?c) and not legendHeard(?o, ?c)
+    says "{?o} has heard of the one who walked out of the winter, and offers you the fire." { Assert legendHeard(?o, ?c). }
   Rule legend_fool when setIn(?c, the_fool, tier_legend) and peaceable(?o) and perceives(?o, ?c) and not legendHeard(?o, ?c)
     says "{?o} has heard of someone who walked off a cliff and landed on their feet, and grins at you." { Assert legendHeard(?o, ?c). }
   // Bonds: a card pledged, which no table can take (data/generation/town/neighbours.kyrt's table).
@@ -184,5 +193,31 @@ Module world_arcana "The arcana: cards that are charms" {
     Assert granted(?c, light). Assert bonfireLit(?c).
   }
   Rule bonfire_dark when bonfireLit(?c) and not holding(?c, bonfire) { Retract granted(?c, light). Retract bonfireLit(?c). }
+  // ---- Aphrodite: jealousy (no one joins the company while a companion travels in it), and every eye on her bearer
+  // (no one the company would go unseen by fails to see it); her gift, that whoever has met the company forgives it
+  // once it is out of their sight.
+  Rule aphrodite_jealous when company(?c) and holding(?c, aphrodite) and memberOf(?m, ?c) and companion(?m)
+    and willing(?r, ?c) and not firstHeld(?c, aphrodite)
+    says "{?r} sees who already walks beside you, and stays behind." { Retract willing(?r, ?c). }
+  Rule aphrodite_seen when company(?c) and holding(?c, aphrodite) and unseen(?c, ?o) and not secondHeld(?c, aphrodite) {
+    Retract unseen(?c, ?o).
+  }
+  Rule aphrodite_forgiven when company(?c) and holding(?c, aphrodite) and hostile(?o, ?c) and peaceable(?o)
+    and acquainted(?o, ?c) and not perceives(?o, ?c) { Retract hostile(?o, ?c). }
+  // ---- Winter: dearth (a ration spoils in the pack each day), and the cold keeps others off (none joins the company
+  // while it is carried); its gift, that the cold keeps the bearer awake (the company never grows weary).
+  // Paid by the day, as the Masked Heart's coin (day(clock): a rule woken once a day, never each watch).
+  Measure winterSpoiled(group).
+  Rule winter_due when company(?c) and holding(?c, winter) and winterSpoiled(?c) < 1 { Set winterSpoiled(?c) to day(clock). }
+  Rule winter_dearth when company(?c) and holding(?c, winter) and winterSpoiled(?c) >= 1
+    and day(clock) > winterSpoiled(?c) and not firstHeld(?c, winter)
+    says "A ration has spoiled in the pack. Winter takes its due each day." {
+    Decrease quantity(?c, rations) by 1 or to nothing. Set winterSpoiled(?c) to day(clock).
+  }
+  Rule winter_apart when company(?c) and holding(?c, winter) and willing(?r, ?c) and not secondHeld(?c, winter)
+    says "{?r} feels the cold on you, and keeps their distance." { Retract willing(?r, ?c). }
+  Rule winter_wakeful when company(?c) and holding(?c, winter) and weary(?c) {
+    Retract weary(?c). Set lastSlept(?c) to watch(clock).
+  }
   Goal false.
 }

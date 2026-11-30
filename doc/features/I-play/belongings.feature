@@ -85,3 +85,39 @@ Feature: Belongings with a history
       drawing an overlay by depth (the SRD's treasure by level) and a smith selling one; the PHB's item variations
       table
     When: M23, rules
+
+  Scenario: raise charisma and wisdom, one carried and two worn, and lend the Fair Face and the Long Frost
+    Spec: test/features/character/aphrodite-and-winter.pin.test.ts
+    In: Character › Aphrodite and Winter
+    Test: raise charisma and wisdom, one carried and two worn, and lend the Fair Face and the Long Frost
+
+  Scenario: Aphrodite: every eye is on you, and whoever knows you forgives you once you are out of sight
+    Spec: test/features/character/aphrodite-and-winter.pin.test.ts
+    In: Character › Aphrodite and Winter
+    Test: Aphrodite: every eye is on you, and whoever knows you forgives you once you are out of sight
+
+  Scenario: Winter: a ration spoils each day, none will join, and the cold keeps you awake
+    Spec: test/features/character/aphrodite-and-winter.pin.test.ts
+    In: Character › Aphrodite and Winter
+    Test: Winter: a ration spoils each day, none will join, and the cold keeps you awake
+
+  @OR-4500 @P3 @requirement
+  Scenario: Aphrodite's jealousy met with a companion beside, and the card step looked at
+    Wanted: Aphrodite's first price (no one joins while a companion travels with the company: data/rules/arcana.kyr's
+      aphrodite_jealous) proved where a companion is a member, which a fragment cannot yet make (companion(member) is
+      set only by the session when a recruit joins); and creation's card step, five cards and None of them, looked at
+      on a contact sheet at 1366×650 and 390×844 (the standings walk now pictures it: bun scripts/contact-sheets.ts
+      --walks standings; no browser on the builder's machine, 29 November) | the cards' integration, 29 November
+    Status: open (29 Nov)
+    How: a fragment harness that seats a companion; the contact sheet run in CI's contact-sheets job
+    When: M22-beta, Game
+
+  @OR-4501 @P3 @direction
+  Scenario: Black cards whose prices are their own
+    Wanted: The five black cards' prices and gifts drawn from a few hooks, so that three repeat: Aphrodite's every
+      eye on you is the Bonfire's will not be hidden, Winter's none will join is the Masked Heart's, and Winter's
+      wakefulness is the Horned Bride's watch. Give Aphrodite and Winter hooks of their own (a bond that binds, a fire
+      that cannot warm) once the rules have them | the cards' integration, 29 November
+    Status: open (29 Nov)
+    How: direction
+    When: M22-beta, Game

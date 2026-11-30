@@ -34,7 +34,7 @@ Also kept, without comment: arcanum, blackCard, cardTable, dealerLeads, learntFr
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 2 | 14 | 7 | 8 | 20 | 3 |
+| 2 | 14 | 8 | 8 | 29 | 3 |
 
 #### booktier
 
@@ -190,6 +190,26 @@ Says: "{?o} has heard of the one who stood in the fire, and comes a little close
 
 > Then: Assert legendHeard(?o, ?c).
 
+#### legend_aphrodite
+
+*Kyr · rule* · `rule:world_arcana.legend_aphrodite`
+
+Says: "{?o} has heard of one the goddess favours, and smooths their hair."
+
+> When: setIn(?c, aphrodite, tier_legend); peaceable(?o); perceives(?o, ?c); not (legendHeard(?o, ?c))
+
+> Then: Assert legendHeard(?o, ?c).
+
+#### legend_winter
+
+*Kyr · rule* · `rule:world_arcana.legend_winter`
+
+Says: "{?o} has heard of the one who walked out of the winter, and offers you the fire."
+
+> When: setIn(?c, winter, tier_legend); peaceable(?o); perceives(?o, ?c); not (legendHeard(?o, ?c))
+
+> Then: Assert legendHeard(?o, ?c).
+
 #### legend_fool
 
 *Kyr · rule* · `rule:world_arcana.legend_fool`
@@ -317,6 +337,76 @@ Says: "They have seen what you carry. Nobody here will be asking for quarter."
 > When: bonfireLit(?c); not (holding(?c, bonfire))
 
 > Then: Retract granted(?c, light). Retract bonfireLit(?c).
+
+#### aphrodite_jealous
+
+*Kyr · rule* · `rule:world_arcana.aphrodite_jealous`
+
+---- Aphrodite: jealousy (no one joins the company while a companion travels in it), and every eye on her bearer (no one the company would go unseen by fails to see it); her gift, that whoever has met the company forgives it once it is out of their sight.
+
+Says: "{?r} sees who already walks beside you, and stays behind."
+
+> When: company(?c); holding(?c, aphrodite); memberOf(?m, ?c); companion(?m); willing(?r, ?c); not (firstHeld(?c, aphrodite))
+
+> Then: Retract willing(?r, ?c).
+
+#### aphrodite_seen
+
+*Kyr · rule* · `rule:world_arcana.aphrodite_seen`
+
+> When: company(?c); holding(?c, aphrodite); unseen(?c, ?o); not (secondHeld(?c, aphrodite))
+
+> Then: Retract unseen(?c, ?o).
+
+#### aphrodite_forgiven
+
+*Kyr · rule* · `rule:world_arcana.aphrodite_forgiven`
+
+> When: company(?c); holding(?c, aphrodite); hostile(?o, ?c); peaceable(?o); acquainted(?o, ?c); not (perceives(?o, ?c))
+
+> Then: Retract hostile(?o, ?c).
+
+#### winterSpoiled
+
+*Kyr · measure(group)* · `rule:world_arcana.winterSpoiled`
+
+---- Winter: dearth (a ration spoils in the pack each day), and the cold keeps others off (none joins the company while it is carried); its gift, that the cold keeps the bearer awake (the company never grows weary). Paid by the day, as the Masked Heart's coin (day(clock): a rule woken once a day, never each watch).
+
+#### winter_due
+
+*Kyr · rule* · `rule:world_arcana.winter_due`
+
+> When: company(?c); holding(?c, winter); winterSpoiled(?c) < 1
+
+> Then: Set winterSpoiled(?c) to day(clock).
+
+#### winter_dearth
+
+*Kyr · rule* · `rule:world_arcana.winter_dearth`
+
+Says: "A ration has spoiled in the pack. Winter takes its due each day."
+
+> When: company(?c); holding(?c, winter); winterSpoiled(?c) >= 1; day(clock) > winterSpoiled(?c); not (firstHeld(?c, winter))
+
+> Then: Decrease quantity(?c, rations) by 1 or to nothing. Set winterSpoiled(?c) to day(clock).
+
+#### winter_apart
+
+*Kyr · rule* · `rule:world_arcana.winter_apart`
+
+Says: "{?r} feels the cold on you, and keeps their distance."
+
+> When: company(?c); holding(?c, winter); willing(?r, ?c); not (secondHeld(?c, winter))
+
+> Then: Retract willing(?r, ?c).
+
+#### winter_wakeful
+
+*Kyr · rule* · `rule:world_arcana.winter_wakeful`
+
+> When: company(?c); holding(?c, winter); weary(?c)
+
+> Then: Retract weary(?c). Set lastSlept(?c) to watch(clock).
 
 ### What people hold true, and how they come to let it go
 

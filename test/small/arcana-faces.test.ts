@@ -19,7 +19,7 @@ describe('the arcana\'s faces', () => {
       expect(card.effect.length).toBeGreaterThan(10);
     }
     expect(faces.major.every(m => m.upright && m.reversed)).toBe(true);
-    expect(faces.black.map(b => b.id)).toEqual(['masked_heart', 'horned_bride', 'bonfire']);
+    expect(faces.black.map(b => b.id)).toEqual(['masked_heart', 'horned_bride', 'bonfire', 'aphrodite', 'winter']);
   });
   it('are read at the window table by their own names and meanings, the Fool kept apart', () => {
     const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
