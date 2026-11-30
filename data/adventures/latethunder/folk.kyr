@@ -1,0 +1,176 @@
+Module latethunder "The Late Thunder" {
+  // ── Gert Mirelow, who sits with her back to the village ───────────────────────────────────────────────────────────
+  Person gert "Gert Mirelow" at green {
+    Role "who keeps the bench on the green". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+    Greets "A woman of fifty sits on the bench at the green's upper edge, her back to the houses, watching the hill. A shawl, a flask, and beside her an upturned cup, kept clean. 'If you've come to look at it,' she says, 'look from somewhere else.'".
+    Greets again "'Still here,' says Gert, to the hill." when not gertWilling(party).
+    Greets again "Gert has stood up. It looks like a thing she is learning." when gertWilling(party).
+    Farewell "'Mind the step,' says Gert, and then, to nobody, 'It's what I say.'".
+  }
+  Topic gert_bench with gert "Ask Gert why she sits with her back to the village" when true once {
+    Says "'Because that's where she'll come from,' says Gert, without turning. 'The hill. I know it's eleven years. I know what you think. I have had a good look at what the village thinks, and I'd sooner look at the hill.'".
+  }
+  Topic gert_late with gert "Ask Gert what is coming down the field" when true once {
+    Says "'The thunder,' says Gert. 'From the midsummer. It's late.' She says it as one speaks of a lodger. 'Drice has been pegging it since he could hold a mallet: a yard a day, near enough. It'll be on the green the third dusk. Evert Ashgrove will tell you it will bring the dam down. Evert has a great deal to say about a sound.'".
+    On discuss { Assert knows(actor, thunder_late). }
+  }
+  Topic gert_bease with gert "Ask Gert about her daughter" when true once {
+    Says "'Bease. Fifteen. She kept the goats on the Rise and washed when she was asked twice.' Gert turns the clean cup a quarter turn on the bench. 'Every evening I stood there at the edge of the green, where the grass stops, and called her down. Down, you weather-hen, tea's on. And the whole hill would say it back to me. Coming! Coming! The dale learned it. The rooks do it.'".
+    On discuss { Assert knows(actor, tea_call). }
+  }
+  Topic gert_stopped with gert "Ask Gert why she has not called since" when knows(actor, tea_call) once {
+    Says "She does not answer for a good while. 'I was calling,' she says. 'I had my mouth open. She'd got to the Com- when it came down.' Gert looks at her own two hands. 'Whatever is up there heard me. It heard me say her name, and it came for what it heard. I shall not feed it another.'".
+    On discuss { Assert knows(actor, gert_afraid). }
+  }
+  Topic gert_told_with_drice with gert "Tell Gert, with Drice beside you, what the thunder says" when driceSpoke(party) and knows(actor, words_known) and not gertWilling(party) once {
+    Says "Drice has come down the field behind you and stands at the end of the bench with the mallet hanging from his hand. 'It says Coming, Ma,' he says. 'It's said it every day. I didn't tell you because you'd have stood in the road.' Gert Mirelow does not move at all. Then she takes the clean cup off the bench and holds it in her lap in both hands. 'Third dusk,' she says. 'I'll want my good shawl.'".
+    On discuss { Assert gertWilling(party). }
+  }
+  Action gert_persuade(actor: group) "Tell Gert that you have stood in the front, and it says 'Coming'" {
+    Speaker gert.
+    Requires able(actor) and company(actor) and at(actor, green) and at(gert, green) and knows(actor, words_known) and not driceSpoke(party) and not gertWilling(party).
+    Time 30 minutes.
+    Resolve check(actor, persuasion, dc_hard).
+    On success { Assert gertWilling(party). }
+    Result "You tell it badly, and she lets you. 'Say it again,' says Gert. You say it again. She nods once, the way a person nods at a sum that has finally come out. 'Third dusk,' she says. 'I'll want my good shawl.'".
+    Otherwise "'You heard a wind,' says Gert. 'Or you were sorry for me.' She turns her face to the hill, and the interview is over. Perhaps someone she trusts could say it, or perhaps another hour.".
+  }
+
+  // ── Evert Ashgrove, who has the wool ─────────────────────────────────────────────────────────────────────────────
+  Person evert "Evert Ashgrove" at mill_floor {
+    Role "miller and fuller". Ancestry human. Pronouns he. Manner grim. Peaceable.
+    Greets "Flour to the elbows and a face the same colour. Behind him bales of wool stand to the rafters. 'No,' says Evert Ashgrove, before you have spoken. 'Whatever it is. Unless it is lifting.'".
+    Greets again "'Well?' says Evert, with a bale on his shoulder.".
+  }
+  Topic evert_wool with evert "Ask Evert what the wool is for" when true once {
+    Says "'To put across the Neck of the field, where it narrows, forty yards, head-high, packed hard. Wool eats sound; it's what it's for.' He sets the bale down. 'It took the roof off Over-Cleugh's dairy in a breath, and the farmer's wife has not heard her own children since. When that reaches my race it will bring the wheel down, and the dam after it, and the dam is Brattle. Third noon, I shall have it stacked. You may help or you may keep out of the way.'".
+    On discuss { Assert knows(actor, wall_plan). }
+  }
+  Topic evert_hawin with evert "Ask Evert about his brother" when true once {
+    Says "'Hawin went out to the edge in his twentieth year, to hear what the Listeners said they heard.' Evert wipes his hands, which makes no difference. 'He heard it. He's never heard anything since. I will not have the dale go the same road. If you think me hard you may think so after.'".
+  }
+  Topic evert_laugh with evert "Tell Evert what is in the edge of it" when knows(actor, laugh_known) once {
+    Says "He sits down on a bale, slowly. 'A girl laughing.' He says it a second time, as a man tries a word in a foreign language. 'Gert's girl.' His face does something that flour does not hide. 'Don't tell Gert it is laughing. She will want to stand in front of it.'".
+    On discuss { Assert evertDoubts(party). }
+  }
+  Topic evert_halves with evert "Tell Evert the wool will bury a girl alive" when knows(actor, twin_halves) and knows(actor, bease_held) once {
+    Says "'Say that plainly.' You do. Evert Ashgrove looks at the bales, which he has stacked, and sheared, and sold, and carried, for thirty years. 'A sound smothered doesn't stop. It lies down inside the wool, and goes on.' He turns away. 'Find me something else to put in front of my dam. I'll leave the wool where it lies as long as I've a better thing to lean on.'".
+    On discuss { Assert evertDoubts(party). }
+  }
+  Topic evert_sour with evert "Ask Evert about the wool across the Neck" when state(wall, pulled) once {
+    Says "'You pulled it down,' says Evert. 'Forty yards of fleece. I dried that.' He does not shout, but the flour comes off his sleeves in a little cloud. 'I'll carry it back up the field myself, if it comes to it. If you are wrong, I shall say so at the funeral.'".
+  }
+  Rule evert_holds when evertDoubts(party) and (gertWilling(party) or hawinWilling(party)) and not evertStopped(party) and not state(wall, built) once says "Word goes round the dale by the washing-lines that somebody is going to answer the thunder, and that Evert Ashgrove has taken his wool-carts off the Neck and put them back in the mill-yard, and sat on one." {
+    Assert evertStopped(party).
+  }
+
+  // ── Hawin Ashgrove, who hears through his hands ──────────────────────────────────────────────────────────────────
+  Person hawin "Hawin Ashgrove" at ringing_chamber {
+    Role "ringer of Great Tuesday". Ancestry human. Pronouns he. Manner compassionate. Peaceable.
+    Greets "A big man sits against the wall under the rope with his palm flat on the stones, eyes shut, like one taking a pulse. When your shadow falls on him he looks up. 'You come down heavy on the left,' he says, a good deal too loud. 'Sit. I can't hear you, but I can read the floor, and I will watch your mouth.'".
+    Greets again "'Left foot,' says Hawin, pleased with himself.".
+  }
+  Topic hawin_ear with hawin "Ask Hawin what he heard in the field" when true once {
+    Says "'Everything,' says Hawin. He smiles, as people do who have told it before and not been believed. 'It was like the whole inside of a person. Then it was a day and a night of nothing at all, and then there was the floor. The floor has been talking to me ever since. This tower is the best listener in the Cleugh.'".
+  }
+  Topic hawin_bell with hawin "Ask Hawin about the bell under the sack" when true once {
+    Says "'Great Tuesday. Cast for a flood, rung for a funeral, hung for good. Nobody has rung her since the thunder came, by the Reeve's order.' He lays his hand on the wall. 'A bell is the only thing in Brattle that talks the way I listen. She doesn't stop a sound, mind. She takes it. A struck bell is a sound that has been asked in. If a thunder came to her door, she would hold it as one holds a hand.'".
+    On discuss { Assert knows(actor, bell_takes). }
+  }
+  Topic hawin_will_early with hawin "Ask Hawin to ring Great Tuesday when the thunder comes" when knows(actor, bell_takes) and not knows(actor, laugh_known) and not hawinWilling(party) {
+    Says "'I do not ring a bell at a thing I have not seen the face of,' says Hawin. 'Go and look. Put your ear to it. Then tell me what it is.'".
+  }
+  Topic hawin_will with hawin "Ask Hawin to ring Great Tuesday when the thunder comes" when knows(actor, bell_takes) and knows(actor, laugh_known) and not hawinWilling(party) once {
+    Says "'A girl.' He watches your mouth for the second time. 'Then I'll take the sack off her myself. I shall have to be quick. The first time a bell takes a thing, it knocks the ringer down, and then it is very quiet.' He grins. 'I should like to hear something, once more, with my whole body.'".
+    On discuss { Assert hawinWilling(party). }
+  }
+  Action ring_bell(actor: group) "Cut the sack from Great Tuesday and ring her into the Hush" {
+    Speaker hawin.
+    Requires able(actor) and company(actor) and at(actor, ringing_chamber) and at(hawin, ringing_chamber) and hawinWilling(party) and at(front_edge, green) and not answered(party) and not rungOut(party).
+    Time 10 minutes.
+    On success { Assert rungOut(party). Assert freed(party). Retract at(front_edge, green). Assert at(bease, green). }
+    Result "Hawin has the rope in both fists, and the sack drops from Great Tuesday's mouth like a shed skin. The stillness comes in through the trap and the floor, and the bell strikes her own note, once, on nothing, and the Hush leans in and goes into her like water into a jar. The tower hums to its footings. A word is said, high, and glad, and from a very long way away inside it: Coming! Hawin is lying on the floor with his arms spread. 'Oh,' he says, loudly. 'Oh. It is a girl.'".
+  }
+
+  // ── Odiot Larkin, who sells quiet ────────────────────────────────────────────────────────────────────────────────
+  Person odiot "Odiot Larkin" at taproom {
+    Role "hush-wax pedlar and seller of front seats". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+    Greets "A man with a tray of tallow-coloured plugs hung round his neck, and a placard on his chest: STAND IN THE PRESENCE OF NOTHING. 'Odiot Larkin,' he says, in a whisper that carries to the cellar. 'Hush-wax, a plug for three coin, warranted against every noise short of the Last. Front seats on the Long Field at a penny. Gentlemen of the Ash pay double. Everybody pays double the second day.'".
+    Greets again "'Bargains in quiet!' whispers Odiot.".
+  }
+  Action buy_wax(actor: group) "Buy a plug of hush-wax from Odiot for 3 coin" {
+    Speaker odiot.
+    Requires able(actor) and company(actor) and at(actor, taproom) and at(odiot, taproom) and quantity(actor, gold) >= 3 and not holding(actor, lt_wax).
+    Time 2 minutes.
+    On success { Decrease quantity(actor, gold) by 3. Give lt_wax to actor. }
+    Result "Odiot rolls you a plug between thumb and finger, warm, the colour of a candle-end. 'Worn in one ear only,' he whispers. 'In both, you will have stopped the sound and will not know what you are being protected from. People do. It is my chief difficulty.'".
+  }
+  Topic odiot_seats with odiot "Ask Odiot about the front seats" when true once {
+    Says "'Folding stools, a penny. The view is entirely of a field. But the field has a line across it, and on one side of the line the barley moves, and I am the man who will tell you which side to be on.' He lowers his voice to its normal pitch, which is a bellow. 'I do not say the thing is not dangerous. I say that a danger one has paid for is a different kind of danger.'".
+  }
+  Topic odiot_half with odiot "Ask Odiot what a thunder is for" when true once {
+    Says "'A remark,' says Odiot, delighted to be asked. 'The flash is the speaking and the thunder is the being heard, and they're one thing in two halves. Your light leaves first because it is quick and your sound follows because it is thorough. But hold the sound back, and the light stays where it landed. It is not done until it is received.' He taps the tray. 'Somebody is stood in the foot of that light. There'll be somebody always, in the foot of the light. That is what I think about, at night.'".
+    On discuss { Assert knows(actor, twin_halves). }
+  }
+  Topic odiot_ways with odiot "Ask Odiot how a sound is put to rest" when knows(actor, twin_halves) once {
+    Says "'Three ways, and I sell one of them.' He counts them on his plugs. 'Smother it: wool, felt, a hill. That is not rest, that is a sound buried alive, and it goes on lying there under the wool, remarking. Take it in: a vessel, a good large vessel, with a note of its own. A bell, if you have a bell. Or answer it.' He shrugs. 'That wants nobody but the one it was meant for. It's cheapest. It's the hardest to get anyone to do.'".
+    On discuss { Assert knows(actor, ways_known). }
+  }
+  Topic odiot_ash with odiot "Ask Odiot who the man in the grey coat is" when true once {
+    Says "'Maugh Tarlow of the Ash's grey board, measuring up the dale for his masters in Dun Rì. He wants the bell.' Odiot spreads his hands. 'I have told him that a bell is a bell. He has told me that a bell that can swallow a thunder might be made to give one back, at the right wall. I have seldom been so frightened of a polite person.'".
+    On discuss { Assert knows(actor, ash_wants). }
+  }
+
+  // ── Maugh Tarlow, who measures ───────────────────────────────────────────────────────────────────────────────────
+  Person maugh "Maugh Tarlow" at green {
+    Role "assessor of the Ash's grey board". Ancestry human. Pronouns he. Manner proud. Peaceable.
+    Greets "A thin man in a grey coat stands in the road below the green holding a tuning fork up to the hill, as if the hill were being asked for its name. He lets it ring against his ear, and writes. 'Tarlow,' he says. 'For the Board. Please don't slam anything. I am recording.'".
+    Greets again "'Not now, I am listening,' says Maugh Tarlow, kindly.".
+  }
+  Topic maugh_bell with maugh "Ask Maugh what he wants with Great Tuesday" when true once {
+    Says "'A bell of eleven hundredweight with a note nobody can tune. It has the most interesting mouth in the Cleugh.' He hears himself, and adjusts. 'The Board is counting what a country holds that a lord might want. A thing that can take in a thunder might be sent to a wall with it, that is all. I am not a wicked man. I have not been a soldier. I should like to keep a bell, and a bell is cheaper than a siege.'".
+    On discuss { Assert knows(actor, ash_wants). }
+  }
+  Topic maugh_told with maugh "Tell Maugh what the thunder is" when knows(actor, words_known) and not maughSatisfied(party) once {
+    Says "'A girl,' says Maugh Tarlow. He does not write it down. 'Saying Coming.' He puts the tuning fork in his pocket, where it rings very faintly against something, and for a moment looks like a man who has been handed a child. 'It is not a thing one carries to a wall. I shall write that the Board's interest in Great Tuesday is an interest in a bell. They will not like it. I shall write it very clearly.'".
+    On discuss { Assert maughSatisfied(party). }
+  }
+
+  // ── Drice Mirelow, who pegs it ───────────────────────────────────────────────────────────────────────────────────
+  Person drice "Drice Mirelow" at long_field {
+    Role "who pegs the front". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+    Greets "A boy of fourteen with a mallet and a pocket of white pegs kneels at the edge of the stillness, writing a date on a peg with a stub of pencil. He does not look round. 'Don't step over the line,' he says. 'Everybody does once. They don't do it twice.'".
+    Greets again "'Yesterday it was here,' says Drice, and points at nothing, and then at a peg, and then a little further.".
+  }
+  Topic drice_pegs with drice "Ask Drice how fast it comes" when true once {
+    Says "'Four yards a day, and four more at night, if the wind's behind it. It was at the Rise eleven years ago. It'll be on the green the third dusk, about when the washing comes in.' He taps the last peg with the mallet. 'I'm never wrong. I've never been wrong. I should like to have been wrong, once.'".
+    On discuss { Assert knows(actor, thunder_late). }
+  }
+  Topic drice_cagey with drice "Ask Drice what he hears at the edge" when not knows(actor, laugh_known) once {
+    Says "'I'm not saying.' He has gone red to the ears. 'You'd have to stand there. Everybody says it's a roar. It isn't. Put your ear to the front yourself, and then we'll see if you're any good at telling.'".
+  }
+  Topic drice_hear with drice "Tell Drice you have listened at the edge" when knows(actor, laugh_known) and not driceSpoke(party) once {
+    Says "He puts down the mallet. 'It's laughing,' he says. 'And then, if you go in, it's a word. I was three. I remember a hill that said it.' He swallows. 'Coming. It says Coming, and I've never told Ma, because she'd have stood in the road, and because I thought if I said it out loud it would stop.' He looks at his pegs, a mile of them. 'She doesn't call any more. It's been waiting, I think. It keeps getting nearer and she never calls.'".
+    On discuss { Assert driceSpoke(party). Assert knows(actor, words_known). }
+  }
+  Topic drice_ma with drice "Ask Drice about his mother" when true once {
+    Says "'She sits. She lets me do the pegs. She doesn't want to know where it is, but she has the day's number by suppertime, I don't know how. I think she counts the washing.'".
+  }
+
+  // ── Belin Tibbet, who keeps the Dry Ear ──────────────────────────────────────────────────────────────────────────
+  Person belin "Belin Tibbet" at taproom {
+    Role "keeper of the Dry Ear". Profession innkeeper. Ancestry human. Pronouns she. Manner cheerful. Peaceable.
+    Sells rations for 2 coin from 4.
+    Greets "'A bed is a bed and a meal's a meal,' mouths the woman behind the bar, and then, remembering, says it again at a whisper. 'Mind the stools. We've footed them in felt. If you drop a plate, drop it on the rushes, and apologise to the plate.'".
+  }
+  Topic belin_house with belin "Ask Belin what the village does with itself, all this quiet" when true once {
+    Says "'Mostly sign.' She shows you three, quickly, and one is rude. 'We've a cheese-board, a washing-line code, and a very good choir that doesn't sing. The children have the worst of it: they learn to scream with their mouths shut. It's a thing you cannot unlearn.' She polishes a tankard that rings no more than a loaf. 'But I'll say this. In eleven years nobody has had a quarrel, because you cannot finish one.'".
+  }
+
+  // ── Bease Mirelow, once the thunder is in ────────────────────────────────────────────────────────────────────────
+  Person bease "Bease Mirelow" nowhere {
+    Role "the goat-girl, back from the Rise". Ancestry human. Pronouns she. Manner cheerful. Peaceable.
+    Greets "A barefoot girl of fifteen stands in the middle of the green, looking at a village that seems to have grown a great deal of washing while she was out. 'Is it still tea?' she says. 'I shouted, and I'd got to Coming, and I thought I'd best come.'".
+    Greets again "'Drice is *tall*,' says Bease Mirelow, in the tone of a complaint.".
+  }
+}
