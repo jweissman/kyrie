@@ -1,5 +1,6 @@
 import type { BundleRequest } from '../campaign/module-bundle';
 import type { BundleSource } from '../campaign/bundle-source';
+import { TextHash } from 'kyr-lang';
 import { ModuleSource, type VocabularyContext } from 'kyr-lang';
 import { RegionNews } from './region-news';
 import { RegionIds } from '../region-ids';
@@ -221,9 +222,17 @@ export class RegionWriter {
   private static braces(line: string): number {
     return [...line.replace(/"(?:[^"\\]|\\.)*"/g, '')].reduce((n, c) => n + (c === '{' ? 1 : c === '}' ? -1 : 0), 0);
   }
+  // The country's own lines, written once for a country as it stands (the same whoever comes into it: OR-4544), each
+  // caller its own copy; written again for a country otherwise (a letter home read at a scrivener's, the inn's count).
   private static body(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {
-    return RegionNews.writing(region, () => this.parts(region, taken, vocabulary));
+    const key = TextHash.of(JSON.stringify([region, taken])), kept = this.bodies.get(key);
+    if (kept) { return [...kept]; }
+    const lines = RegionNews.writing(region, () => this.parts(region, taken, vocabulary));
+    this.bodies.set(key, lines);
+    for (const oldest of this.bodies.keys()) { if (this.bodies.size <= 4) { break; } this.bodies.delete(oldest); }
+    return [...lines];
   }
+  private static readonly bodies = new Map<string, string[]>();
   private static parts(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {
     const q = JSON.stringify, lines: string[] = [];
     lines.push(
@@ -346,9 +355,19 @@ export class RegionWriter {
     }
     for (const [name, text] of Object.entries(parts)) { files[`${root}/region/${name}`] = text; }
   }
-  // Where the company begins, as the country names it: the town its start is in (a manifest's start).
-  static start(region: Region, company: Company): string {
-    return `${this.id}__${RegionPractitioners.home(region, company).id}`;
+  // What a campaign's manifest says of its country made ahead of who comes (CountryCache): what its country is, and,
+  // where it holds placements back, where the company begins as the country names it (the town its start is in).
+  static ahead(files: Record<string, string>, at: { region: Region; company: Company; life: BundleRequest[];
+    root: string; lazy: boolean }): { country: string; start?: string } {
+    return { country: this.made(files, at.life.map(r => r.bundle.slice(r.bundle.indexOf(at.root)))),
+      ...at.lazy ? { start: `${this.id}__${RegionPractitioners.home(at.region, at.company).id}` } : {} };
+  }
+  // What a world's country is, as written (CampaignManifest.country): its files but the company's part and who comes
+  // (the modules of the bundles given, the start's: their directories), by their texts.
+  static made(files: Record<string, string>, life: readonly string[]): string {
+    const dirs = life.map(b => b.replace(/[^/]*$/, '')).filter(d => !d.endsWith('/region/'));
+    const own = Object.entries(this.country(files)).filter(([p]) => !dirs.some(d => p.startsWith(d)));
+    return TextHash.of(own.sort(([a], [b]) => a < b ? -1 : 1).map(([p, t]) => `${p}\u0000${TextHash.of(t)}`).join('\n'));
   }
   // A world's files but the company's part of its country (company.kyr, and what stands beside it).
   static country(files: Record<string, string>): Record<string, string> {
@@ -369,7 +388,7 @@ export class RegionWriter {
   // The company's part: what it declares that the country's other modules name (its approach, its opening, the
   // home town's workings and notice, the home town's own people), and what is fixed of those people for the kits.
   private static partManifest(region: Region, company: Company): object {
-    const own = RegionPractitioners.of(region, company).slice(RegionPractitioners.of(region).length);
+    const own = RegionPractitioners.own(region, company);
     const ids = [...this.companyIds(region, company), ...own.map(p => p.id)];
     return { version: 1, source: ['company.kyr'], rules: RegionWriter.rules, globals: ['party'],
       canon: this.canon(region), exports: Object.fromEntries(ids.map(id => [id, id])),

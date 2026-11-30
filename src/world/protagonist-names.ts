@@ -17,8 +17,9 @@ export type Pronouns = 'she' | 'he' | 'they';
 // to anyone (Wren, Flint), then all the rest.
 export class ProtagonistNames {
   static readonly said: Pronouns[] = ['she', 'he', 'they'];
-  static drawn(region: Region, seed: string): Record<string, Record<Pronouns, string[]>> {
-    const taken = Outfitters.everyone(region);
+  // held: every name someone of the country has (StoryPeople.country), which a name drawn is drawn apart from too.
+  static drawn(region: Region, seed: string, held: readonly string[] = []): Record<string, Record<Pronouns, string[]>> {
+    const taken = new Set([...Outfitters.everyone(region), ...held]);
     const given = folk.given as Record<string, Partial<Record<Pronouns, string[]>>>;
     const more = naming.more as Record<string, Partial<Record<Pronouns, string[]>>>;
     return Object.fromEntries((Content.playableRaces as string[]).map(people => {

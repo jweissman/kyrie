@@ -94,8 +94,9 @@ export class StoryPeople {
   // fresh playtests of 7 November).
   static folk(placement: Placement, region: Region, kin?: { folk?: string; own?: string }): Record<string, DeemValue> {
     const town = region.settlements.find(t => Object.values(placement.bindings).includes(t.id));
-    const taken = this.country(region), own = kin?.own ? [kin.own] : [];
-    return { ...town ? { folk: town.folk ?? region.ancestry, townName: town.name } : {}, taken: [...taken, ...own],
+    // The protagonist's own name is not among them: creation draws and takes it apart from the country's (Setting.held)
+    // so that the country is the same whoever comes (OR-4544).
+    return { ...town ? { folk: town.folk ?? region.ancestry, townName: town.name } : {}, taken: this.country(region),
       ...kin?.folk ? { folk: kin.folk, kin: true, ...kin.own ? { own: kin.own } : {} } : {} };
   }
 }

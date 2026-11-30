@@ -19,8 +19,15 @@ export class KeptParses {
   static readonly version = 6;
   static key(context: VocabularyContext, text: string, declared: readonly Declared[] = []): string {
     return `\u0002${this.version}:${context.id}:${context.verbKey}${context.macroKey ? `:${context.macroKey}` : ''}\u0000${TextHash.of(text)}${declared.length
-      ? `\u0000${TextHash.of(JSON.stringify(declared))}` : ''}`;
+      ? `\u0000${this.declared(declared)}` : ''}`;
   }
+  // What was declared for a text, by its hash, kept for the declarations read once and shared (ModuleSource.sources).
+  private static declared(declared: readonly Declared[]): string {
+    let hash = this.hashes.get(declared);
+    if (hash === undefined) { hash = TextHash.of(JSON.stringify(declared)); this.hashes.set(declared, hash); }
+    return hash;
+  }
+  private static readonly hashes = new WeakMap<object, string>();
   // The kept parse, or the text parsed (ModuleParser.parse keeps a copy of its own).
   static of(context: VocabularyContext, text: string, declared: readonly Declared[],
     parse: (t: string, d: readonly Declared[]) => Module): Module {

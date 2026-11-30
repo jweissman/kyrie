@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
+import { CountryCache } from '../../src/campaign/country-cache';
 import { Campaign } from '../../src/campaign/campaign';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
@@ -40,7 +41,7 @@ const manifest = (source: string[]) => JSON.stringify({ version: 1, source, rule
   exports: { party: 'party' } });
 const campaign = (modules: object[]) => JSON.stringify({ version: 1, name: 'Parts', canon: false, modules,
   party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
-const source = new OverlayBundleSource(NodeBundleSource.shared, {
+const files: Record<string, string> = {
   'parts/host.kyr': host, 'parts/stand.kyr': stand, 'parts/part.kyr': part, 'parts/shed.kyr': shed,
   'parts/whole.json': manifest(['host.kyr', 'part.kyr']),
   'parts/host.json': manifest(['host.kyr', 'stand.kyr']),
@@ -51,7 +52,11 @@ const source = new OverlayBundleSource(NodeBundleSource.shared, {
   'parts/whole.campaign.json': campaign([{ id: 'host', bundle: 'whole.json' }]),
   'parts/all.campaign.json': campaign([{ id: 'host', bundle: 'all.json' }]),
   'parts/split.campaign.json': campaign([{ id: 'host', bundle: 'host.json' },
-    { id: 'host-part', bundle: 'part.json', under: 'host' }]) });
+    { id: 'host-part', bundle: 'part.json', under: 'host' }]),
+  // A country made once for every life after it (its `country`: what its files are, as its assembler wrote them).
+  'parts/ahead.campaign.json': JSON.stringify({ ...JSON.parse(campaign([{ id: 'host', bundle: 'host.json' },
+    { id: 'host-part', bundle: 'part.json', under: 'host' }])), country: 'parts' }) };
+const source = new OverlayBundleSource(NodeBundleSource.shared, files);
 const load = (name: string) => Campaign.load(source.resolve(`parts/${name}.campaign.json`), 'parts', source);
 // What a game is, all of it a player or a replay could tell apart: its facts and measures, each creature's state
 // (Digest), its people and creatures in their order (the company first), every declaration it has, and what each id
@@ -77,6 +82,22 @@ describe('a module installed as a part of another', () => {
     const all = read(await load('all')), joined = read(c);
     expect(joined).toEqual(all);
     expect(c.installations.find(m => m.id === 'host')?.exports).toEqual({ party: 'party' });
+  });
+  it('comes into a country made ahead for another life as into one made whole for it', async () => {
+    // Each life from a source of its own: a campaign loaded again from the same is a copy of the first (LoadCache).
+    const installs = spyOn(ModuleBundle, 'load'), life = (name: string) => {
+      const own = new OverlayBundleSource(NodeBundleSource.shared, files);
+      return Campaign.loaded(own.resolve('parts/ahead.campaign.json'), 'parts', own,
+        [{ name, raceId: 'human', classId: 'warrior' }]);
+    };
+    try {
+      CountryCache.forget();
+      const whole = read(await life('Bea')), made = installs.mock.calls.length;
+      CountryCache.forget(); await life('Ama'); installs.mockClear();
+      const ahead = read(await life('Bea'));
+      expect(ahead).toEqual(whole);
+      expect([made, installs.mock.calls.length]).toEqual([2, 1]);
+    } finally { installs.mockRestore(); CountryCache.forget(); }
   });
   it('is refused where it would settle dice after its host has', async () => {
     const c = await load('split');

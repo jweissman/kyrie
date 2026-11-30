@@ -41,6 +41,9 @@ export interface Setting {
   // the order they are offered: of the people's own names, none a name someone of the country already has (see
   // ProtagonistNames).
   names?: Record<string, Partial<Record<'she' | 'he' | 'they', string[]>>>;
+  // The names someone of a generated country has already (StoryPeople.country), which a name written is refused for
+  // and a name drawn is drawn apart from: no one in the country's stories shares the protagonist's (OR-4544).
+  held?: string[];
   // What a life made here may be, where the setting narrows it (see CreationOffers): the reference game's core, a
   // human of four callings and no perk (the owner, 28 November); unsaid, the whole catalog.
   offers?: Offers;

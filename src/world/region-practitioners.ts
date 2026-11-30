@@ -14,10 +14,13 @@ export class RegionPractitioners {
     // The reference game's town has no roster of its own people, nor outskirts (see ReferenceSettlement).
     const folk = ReferenceSettlement.others(region).flatMap(s => Communities.plan(region, s).residents
       .flatMap(r => r.work.craft ? [{ id: r.id, craft: r.work.craft, at: s.id }] : []));
-    const home = company && this.home(region, company);
-    const own = home && !ReferenceSettlement.is(region, home)
+    return [...folk, ...company ? this.own(region, company) : []];
+  }
+  // The home town's own, written in the company's part (its outskirts), where its town is not the reference game's.
+  static own(region: Region, company: Company): { id: string; craft: string; at: string; written?: boolean }[] {
+    const home = this.home(region, company);
+    return !ReferenceSettlement.is(region, home)
       ? RegionOutskirts.practitioners(region, home).map(p => ({ ...p, at: home.id, written: true })) : [];
-    return [...folk, ...own];
   }
   // The town the company begins in, whose own people the outskirts' sections are written for (see RegionWriter.lines).
   static home(region: Region, company: Company) {
