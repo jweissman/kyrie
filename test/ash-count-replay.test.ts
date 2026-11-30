@@ -21,7 +21,7 @@ const cases: Case[] = [
       'Throw Jago’s pie to the Cawse hounds',
       'Keep Jory Bracken from claiming the shipwrecked']],
   ['skerrow', 'skerrow', 'skerrow', 'lamp_room', 'shore_road', 'lined(actor)',
-    'edfdd0a7c70ea68c', [
+    '71d19d9d3b8276cf', [
       'Lift the brass-edged tile under the lamp-room mat',
       'Offer the old coin as the keeper’s due',
       'Show the company’s place on the Ash board',
@@ -46,7 +46,7 @@ const cases: Case[] = [
       'Lay Bascom’s netting across the booked gangway',
       'Keep Captain Dorr’s press-gang off the quay road']],
   ['the-long-man', 'the-long-man', 'longman', 'rest', 'road_end', 'noticedCart(dunnet)',
-    '29fa626d60e3a688', [
+    '15e63b8b43e3b498', [
       'Lift the stone bowl in the keeper’s niche',
       'Offer the old coin as the mill-keeper’s water mark',
       'Show the company’s place on the Ash board',
@@ -160,6 +160,9 @@ async function digest(c: Case): Promise<string> {
   return hash(paths);
 }
 
+// Re-pinned 30 November (descent-1130, OR-4290's honest reckoning): skerrow's and the-long-man's digests moved only by
+// where a foe's "Attack" row stands among the rest, the danger now reckoned as the fight plays; every path holds the
+// same rows, compared row by row against main.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {
