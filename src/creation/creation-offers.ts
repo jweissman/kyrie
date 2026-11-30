@@ -10,12 +10,16 @@ export class CreationOffers {
     // The black cards only where the setting names them (none, unsaid: CreationFlow.card).
     // So the standings (none, unsaid: CreationFlow.standing).
     if (!offers) { return { ...catalog, cards: [], standings: [] }; }
-    const callings = this.kept(catalog.callings, offers.callings), open = new Set(callings.map(x => x.id));
+    // The callings offered, and those a standing offered takes in place of them (StandingCallings).
+    const standings = (catalog.standings ?? []).filter(x => offers.standings?.includes(x.id));
+    const own = standings.flatMap(x => x.calling ?? []);
+    const callings = this.kept(catalog.callings, offers.callings && [...offers.callings, ...own]);
+    const open = new Set(callings.map(x => x.id));
     const ancestries = this.kept(catalog.ancestries, offers.ancestries)
       .map(a => ({ ...a, callings: a.callings.filter(c => open.has(c)) }));
     return { ...catalog, ancestries, callings, perks: this.kept(catalog.perks ?? [], offers.perks),
       cards: (catalog.cards ?? []).filter(x => offers.cards?.includes(x.id)),
-      standings: (catalog.standings ?? []).filter(x => offers.standings?.includes(x.id)) };
+      standings };
   }
   // Those of a list offered by id: all, where none are named.
   private static kept<T extends { id: string }>(all: T[], ids?: string[]): T[] {

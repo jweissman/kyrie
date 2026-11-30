@@ -111,10 +111,11 @@ export class CompanyPortraits {
   static kind(who: Pick<Sitting, 'classId' | 'backgroundId'>): string | undefined {
     const resolved = who.classId ? Canon.resolve('classes', who.classId) : 'commoner';
     const calling = this.near[resolved] ?? resolved;
-    if (calling !== 'commoner') {
+    if (calling !== 'commoner' && calling !== 'noble') {
       return !this.general.has(calling) && this.usable.some(p => p.class === calling) ? calling : undefined;
     }
-    return this.courtly.has(who.backgroundId ?? '') ? 'aristocrat' : 'commoner';
+    // A noble (born to a house, no calling) is painted as the court's.
+    return calling === 'noble' || this.courtly.has(who.backgroundId ?? '') ? 'aristocrat' : 'commoner';
   }
   // The words a member of the company is spoken of in, as the world says them: those of the group they are. One who
   // joined is the group they joined as (a recruit's own "he"); the one who came alone is the company, as creation

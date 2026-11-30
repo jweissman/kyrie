@@ -13,7 +13,7 @@ const stated: Record<string, string> = {
   'human mystic man': 'monk', 'human mystic woman': 'monk',
   'lizardfolk warrior man': 'neither', 'lizardfolk warrior woman': 'neither',
   'lizardfolk ranger man': 'neither', 'lizardfolk ranger woman': 'neither',
-  'lizardfolk thief man': 'woman', 'lizardfolk commoner man': 'woman',
+  'lizardfolk thief man': 'woman', 'lizardfolk commoner man': 'woman', 'lizardfolk noble man': 'woman',
 };
 const offered = [...Content.playableRaces, 'lizardfolk'];
 
@@ -25,7 +25,9 @@ describe('a portrait for every life offered', () => {
         for (const as of ['man', 'woman'] as Presentation[]) {
           const p = CompanyPortraits.chosen({ raceId: people, classId: calling, presentation: as, key: 'k' });
           expect([people, calling, as, p?.ancestry]).toEqual([people, calling, as, people]);
-          const how = p!.class !== calling ? p!.class : p!.presentation !== as ? p!.presentation : undefined;
+          // (A noble, born to a house, is painted as the court's: CompanyPortraits.kind.)
+          const own = calling === 'noble' ? 'aristocrat' : calling;
+          const how = p!.class !== own ? p!.class : p!.presentation !== as ? p!.presentation : undefined;
           if (how) { fell[`${people} ${calling} ${as}`] = how; }
         }
       }

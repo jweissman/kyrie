@@ -12,6 +12,7 @@ import { CreationEntries } from './creation-entries';
 import { CreationReview, type Reviewed } from './creation-review';
 import { Presses, type Press } from '../presentation/press';
 import { CreationOffers } from './creation-offers';
+import { StandingCallings } from './standing-callings';
 
 // One card of a step: what it is, in a few words and a sentence, the group it is shown under (a trade's kind), and why
 // it cannot be taken, where it cannot (a way an elf may not take).
@@ -283,8 +284,9 @@ export class CreationFlow {
       // November, evening: "little icons in the game for selecting the class … simple cards (no borders, just a
       // subtitle with what they are)").
       CreationFlow.figured({ id: 'calling', ask: 'Choose your calling', present: 'rows', emblems: true,
-        ...this.mine('calling', m.classId), cards: c.callings
-        .filter(x => !people || people.callings.includes(x.id)).map(x => ({ id: x.id, name: x.name, line: x.line,
+        ...this.mine('calling', m.classId), cards: c.callings.filter(x => StandingCallings.offered(c, m.standing, x.id)
+          && (!people || people.callings.includes(x.id) || StandingCallings.own(c, m.standing) === x.id))
+          .map(x => ({ id: x.id, name: x.name, line: x.line,
           text: x.text, emblem: x.id, ...x.figure ? { figure: x.figure } : {}, ...CreationFlow.said(x),
           ...CreationFlow.has(CreationEntries.calling(x)) })) }),
       ...this.specialty(), ...this.spells(),
@@ -460,7 +462,16 @@ export class CreationFlow {
     if (step === 'sign') { m.sign = value; return; }
     if (step === 'perk') { m.perk = value; return; }
     // A hero's is today's start, said by none: a life that took it is the life that took nothing.
-    if (step === 'standing') { if (value === CreationFlow.unborn) { delete m.standing; } else { m.standing = value; } return; }
+    if (step === 'standing') {
+      if (value === CreationFlow.unborn) { delete m.standing; } else { m.standing = value; }
+      // A standing that takes its own calling (the aristocrat's noble) takes it now; one left, a heroic one again.
+      const calling = StandingCallings.after(this.catalog, m);
+      if (calling) {
+        this.change('classId', calling);
+        CreationDefaults.settle(m, this.catalog, { trade: !this.given(), ...was ? { was } : {} });
+      }
+      return;
+    }
     if (step === 'card') { if (value === CreationFlow.without) { delete m.charm; } else { m.charm = value; } return; }
     if (step === 'specialty') { m.traits = value ? [value] : []; delete m.spells; }
     else if (step === 'before') { m.backgroundId = this.trade(value) ?? m.backgroundId; this.past = true; this.dealt = 0; }

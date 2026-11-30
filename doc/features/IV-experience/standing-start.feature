@@ -14,6 +14,11 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
     In: Character › A standing chosen at the start
     Test: sets out with the standing chosen, the commoner with a knife and the life made saying so
 
+  Scenario: makes an aristocrat a noble, not asked a heroic calling, and a hero a hero again
+    Spec: test/features/character/standing-chosen.pin.test.ts
+    In: Character › A standing chosen at the start
+    Test: makes an aristocrat a noble, not asked a heroic calling, and a hero a hero again
+
   Scenario: is drawn by the mono page and by the Spectrum as every step is, its four rows and the way out
     Spec: test/features/character/standing-chosen.pin.test.ts
     In: Character › A standing chosen at the start

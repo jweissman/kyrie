@@ -20357,6 +20357,19 @@
       "of": 6
      },
      "braces": []
+    },
+    {
+     "id": "noble",
+     "name": "Noble",
+     "text": "No calling: a house.",
+     "line": "",
+     "specializations": [],
+     "qualities": {},
+     "hitDie": 6,
+     "armour": "clothing, hide armor, leather armor, fine hide armor, fine leather armor",
+     "skills": [],
+     "weapons": [],
+     "braces": []
     }
    ],
    "qualities": [
@@ -25810,15 +25823,19 @@
      "id": "aristocrat",
      "name": "Aristocrat",
      "line": "Three hundred coin, a known name, and a debt.",
-     "say": "Your house's name opens doors and its coin buys widely. On the fifth day its creditor calls for a hundred. Working for your keep is beneath you.",
+     "say": "Your house's name opens doors and its coin buys widely. You were raised to be obeyed, not to fight: you hire those who do. On the fifth day its creditor calls for a hundred.",
      "facts": [
       [
        "Purse",
        "300 coin"
       ],
       [
+       "Calling",
+       "None: a house. Others fight and delve for you, for coin"
+      ],
+      [
        "Carries",
-       "Your calling's arms and armour"
+       "A dagger, and the purse that hires the rest"
       ],
       [
        "Known to",
@@ -25836,7 +25853,8 @@
        "Reaches",
        "Every undertaking"
       ]
-     ]
+     ],
+     "calling": "noble"
     },
     {
      "id": "prince",

@@ -81,7 +81,8 @@ describe('the entry beside a choice', () => {
   // "Gold 25" and the inquisitor's "70 gold": the calling's gold is given to no one, and a trade's is paid as coin.
   it('says only the coin a life is given, as the purse counts it', () => {
     const catalog = Creation.catalog(), flow = new CreationFlow(setting, catalog);
-    for (const c of catalog.callings) {
+    // (Each calling the step offers: a standing's own, the noble, is not asked.)
+    for (const c of flow.steps().find(s => s.id === 'calling')!.cards) {
       expect([c.id, card(flow.steps(), 'calling', c.id).facts.map(([k]) => k)]).not.toContainEqual([c.id,
         expect.arrayContaining(['Gold'])]);
     }

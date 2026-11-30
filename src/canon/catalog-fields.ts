@@ -31,7 +31,7 @@ const fields = {
     'techniques', 'feature', 'source', 'appearance', 'society', 'build', 'ages', 'demography', 'regard', 'life',
     'homeland', 'size', 'hide', 'natural', 'portrait', 'tongues'],
   class: ['name', 'description', 'life', 'defined', 'becomes', 'regard', 'gather', 'paid', 'hitDie', 'attributes',
-    'gold', 'abilities', 'playable', 'adventuring', 'skills', 'learns', 'practice', 'specializations', 'weapons', 'armor',
+    'gold', 'abilities', 'playable', 'adventuring', 'standing', 'skills', 'learns', 'practice', 'specializations', 'weapons', 'armor',
     'startingGear', 'features', 'proficiencies', 'slots',
     'spellcasting', 'powers', 'drawn', 'rank', 'omits', 'source'],
   skill: ['name', 'description', 'source', 'rests', 'means'],
