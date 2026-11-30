@@ -392,3 +392,43 @@ Feature: Adventures and their endings
     Status: open (29 Nov)
     How: data/situations/<id>, as the Short-Handed Passage (OR-2151), with a Vessel (OR-4148) for its boat
     When: M22-beta, World
+
+  Scenario: has the talks that were only words teach what they tell, and Corwen mend only once he has said he can
+    Spec: test/ombry.test.ts
+    In: When the Moths Are Late mended at integration
+    Test: has the talks that were only words teach what they tell, and Corwen mend only once he has said he can
+
+  Scenario: has Sister Cuthra tell where the moths come from: Selve, and its night of the dark
+    Spec: test/ombry.test.ts
+    In: When the Moths Are Late mended at integration
+    Test: has Sister Cuthra tell where the moths come from: Selve, and its night of the dark
+
+  @OR-4150 @P3 @requirement
+  Scenario: When the Moths Are Late's thin parts (doc/adventures/ombry/friction.md)
+    Wanted: When the Moths Are Late's thin parts: the day before dusk is asking people one thing each (the goat
+      stair's hazard is rarely met, since Nettie shows the safe way); the vigil between descent and dawn is a handful
+      of topics, then waiting; the company's voice and Hesper's endings overlap in feel, and the harp makes the voice
+      check rarely worth it; an unwon Hesper leaves The Flight Goes By reachable only by wrong answers; no painting
+      names the scarp, the thorn or the moths' lights; nobody has played it | doc/adventures/ombry/friction.md
+      (adventure/ombry-late-moths), integrated 29 November
+    Status: open (29 Nov): mended at integration: it is a province (west, the Ombry country, on hills and heath, its
+      marker Cuthra), placed so that no way in moves; its pitch said the template's words and says its own; five talks
+      whose words were all they did teach what they tell, and Corwen mends the harp only once he has said he can; one
+      cycle with the Seventh Dark (Cuthra and Nan Brisley each tell that Ombry's lampmoths are Selve's lampwings);
+      the Teasels are Gwatkins (Teasel is Woadsel's painter's); its prose cut to the axe's standard; a witness for the
+      Empty Seat (Sister Cuthra)
+    How: a day obstacle (the goat stair met unshown, the harp's glass wanted from the furnace's own batch); the vigil
+      given a task (names carried, the eggs counted); the cycle read by play: a dark broken at Selve leaves Ombry's
+      scarp empty in a world where both are placed (OR-4152)
+    When: M22-beta, World
+
+  @OR-4152 @P3 @direction
+  Scenario: A kit from the Seventh Dark and the moths at Ombry: the creature's cycle across two places
+    Wanted: A kit from the Seventh Dark and When the Moths Are Late: one creature's life told in two places (it rises
+      in one, lays and dies in the other), each place's night its own adventure, and what one place does to the flight
+      written to the world so that the other's next night reads it; the claimant (the Llys's factor, the regency's
+      herald) wanting what each night leaves | the integration of When the Moths Are Late, 29 November
+    Status: open (29 Nov)
+    How: data/situations/<id>, as the Short-Handed Passage (OR-2151): a shared world fact for the flight, set by
+      Selve's ending and read by Ombry's scarp
+    When: M22-beta, World

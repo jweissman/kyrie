@@ -1486,6 +1486,8 @@
     "test/woadsel-placed.test.ts": 20000,
     "test/seventhdark.test.ts": 20000,
     "test/seventhdark-placed.test.ts": 20000,
+    "test/ombry.test.ts": 30000,
+    "test/ombry-placed.test.ts": 20000,
     "test/sennow.test.ts": 14000,
     "test/sennow-placed.test.ts": 20000,
     "test/start-snapshot-world.test.ts": 25450,

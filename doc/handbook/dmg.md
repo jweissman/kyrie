@@ -3692,6 +3692,15 @@ The worlds that ship with the game.
 
 > Thirty miles of road the Aeneans built in a season and the mountains have taken back in eleven hundred years: bridges down, galleries fallen, mansios roofless. At its far end, they say, someone still lights the lamps. Choose three companions, and decide what to carry.
 
+### When the Moths Are Late
+
+*Kyr* · `campaign:ombry`
+
+- Regions and sites: ombry
+- Kits placed: —
+
+> The lampmoths sit on the Lantern Scarp and will not come down. The old Caller who answered them is dead, and the moths go over the ridge at two in the morning.
+
 ### Over Exall
 
 *Kyr* · `campaign:overexall`

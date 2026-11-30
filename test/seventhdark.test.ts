@@ -114,6 +114,13 @@ describe("The Seventh Dark", () => {
       expect(j.holds('wardenTold', 'party')).toBe(true);
       expect(j.holds('state', sd('candle'), sd('out'))).toBe(true);
     }, 60000);
+    // One cycle with Ombry Steps (When the Moths Are Late): Nan tells where the lampwings go, and what comes back.
+    it('has Nan tell where the lampwings go: to the thorn at Ombry Steps, and back down the streams', async () => {
+      const j = await start();
+      await j.play(...steps.arrive, '>' + sd('kitchen'), 'Ask Ilsabet what the Dimming is', ...steps.nan,
+        'Ask Nan where the lampwings go');
+      expect(j.holds('knows', 'party', sd('cycle_known'))).toBe(true);
+    }, 60000);
     it('pitches its own night, not the template\'s words', async () => {
       const c = JSON.parse(await Bun.file(campaign).text()) as { pitch: { text: string } };
       expect(c.pitch.text).toContain('Selve');

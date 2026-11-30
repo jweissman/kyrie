@@ -368,3 +368,15 @@ Feature: Generation and tables
     Status: open (29 Nov)
     How: direction
     When: M22-beta, Instruments
+
+  @OR-4151 @P3 @direction
+  Scenario: When the Moths Are Late's Kyr and journey proposals
+    Wanted: When the Moths Are Late's Kyr and journey proposals: a journey's seed pinning a named Deem draw (`Draw
+      phrase 1 to 3`, set by a test) in place of probing seeds; `If` in a topic's effects, so that a right or wrong
+      answer need not live in a rule over measures; anchors for an Ending and a Chapter (their "heard everywhere"
+      advice, checked on main: still given); a construct for the fate rules before an Ending (`accounting()` copied by
+      hand); a compile error saying `as sign` comes before `when` in an Observe; a scenery hint for a scarp and an
+      orchard | doc/adventures/ombry/friction.md (adventure/ombry-late-moths), integrated 29 November
+    Status: open (29 Nov)
+    How: direction
+    When: M22-beta, Instruments

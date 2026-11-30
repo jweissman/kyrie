@@ -1,0 +1,43 @@
+{
+  "nettie": [
+    ">ombry__lower",
+    "Ask Nettie what she is counting",
+    "Ask Nettie to show you the safe way up the scarp",
+    "Ask Nettie about the Caller"
+  ],
+  "hesper_trust": [
+    ">ombry__sweep",
+    "Ask Hesper why the moths are late",
+    "Tell Hesper what you have heard of the night on the scarp",
+    "Ask Hesper what her mother did on the terrace"
+  ],
+  "cottage": [
+    "open the Caller's door with Hesper's key",
+    "Into Rhosyn Gwatkin's house by the Caller's door",
+    "Look closely",
+    "^Take$"
+  ],
+  "shutter": [
+    ">ombry__yard",
+    "Into Rhosyn Gwatkin's house by the shutter that never latches",
+    "Look closely",
+    "^Take$"
+  ],
+  "corwen": [
+    ">ombry__furnace",
+    "Ask Corwen about the furnace",
+    "Ask Corwen to bank the furnace at dusk",
+    "Ask Corwen about the Caller's glass harp",
+    "Say nothing for an hour while Corwen mends the harp"
+  ],
+  "lamps": [
+    ">ombry__taproom",
+    "Ask Tomos to snuff the inn's lamps at dusk",
+    ">ombry__road",
+    "Ask Ferrand to put out his lamps tonight"
+  ],
+  "listen": [
+    ">ombry__ledge",
+    "=78"
+  ]
+}

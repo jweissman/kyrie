@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 538 pins (507 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 864 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 538 pins (507 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 867 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -533,7 +533,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2160 P3: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the…
   - requirement OR-2163 P3: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the…
   - requirement OR-2590 P3: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census)…
-- **Adventures and their endings** · represented · 20 met · 21 wanted · 2 defects
+- **Adventures and their endings** · represented · 22 met · 23 wanted · 2 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -570,6 +570,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-4145 P3: A kit from the Seventh Dark: a night a whole place keeps an abstention (a dark, a silence, a fast)…
   - requirement OR-4146 P3: The Looking-Water's thin parts: the Dark Pass is one act with no check and no witness, and…
   - direction OR-4149 P3: A kit from the Looking-Water: a public work that saves lives (a lamp, a dam, a road) and will…
+  - requirement OR-4150 P3: When the Moths Are Late's thin parts: the day before dusk is asking people one thing each (the…
+  - direction OR-4152 P3: A kit from the Seventh Dark and When the Moths Are Late: one creature's life told in two places…
 - **Wonders and traps** · represented · 9 met · 0 wanted · 0 defects
   - ✓ is the thing, whence it comes, how rare and what for, each a fact of its own
   - ✓ is discovered by meeting it in a light, known from then on, and the same on a return and in a replay
@@ -1401,7 +1403,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement AU-09 P2: Structure, namespaces and diagnostics: state names share the module namespace; a module's kinds…
   - requirement AU-15 P2: About 200 legacy objectives without `toward` still rely on inference from their words
   - direction AU-16 P3: Calling and ancestry data: a dwarf thief refused only after load; halflings not playable; the…
-- **Generation and tables** · represented · 2 met · 27 wanted · 0 defects
+- **Generation and tables** · represented · 2 met · 28 wanted · 0 defects
   - direction AB-12 P2: A Deem template that invokes Kyr (a drawn fact selecting an authored section)
   - direction AU-04 P2: Kyr time and state forms: State … when / Retract; a die rolled once; Reset; named clocks and table…
   - direction AU-10 P2: Deem: module-local tables, weighted and conditional choice, generated families; draw order…
@@ -1429,6 +1431,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-4141 P3: The Blue Hour at Woadsel's Kyr and Deem proposals, with AU-10 and OR-1641: a daily form (`Daily at…
   - direction OR-4144 P3: The Seventh Dark's Kyr, Deem and journey proposals: a Light concept (lit and out states, one query…
   - direction OR-4148 P3: The Looking-Water's Kyr and tool proposals, with OR-1112 (a vessel that travels) and OR-1641 (a…
+  - direction OR-4151 P3: When the Moths Are Late's Kyr and journey proposals: a journey's seed pinning a named Deem draw…
 
 ### Generation and coherent worlds
 
@@ -1982,7 +1985,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Free-form input** (The page): 2 wanted, 0 defects
 - **Places whose resources, dwellers, building and troubles come from one history** (Generation and coherent worlds): 1 wanted, 0 defects
 
-### Proofs that do not hold (10)
+### Proofs that do not hold (12)
 
 - Engagements and warnings: "reckons the fight on the way down to it, says it is met going in, and does not lead it": no test "reckons the fight on the way down to it, says it is met going in, and does not lead it" in test/features/conflict/heard-below.pin.test.ts
 - Adventures and their endings: "pays the rest of Hester's purse once there is blue to show for it": no describe "The Blue Hour at Woadsel mended at integration" in test/woadsel.test.ts
@@ -1990,6 +1993,8 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Adventures and their endings: "drowns the lamps and tells Ilsabet, without the gleaning: the drowned lamps": no describe "The Seventh Dark mended at integration" in test/seventhdark.test.ts
 - Adventures and their endings: "has Ilsabet, told what burns, put out the herald's candle herself, as she says she will": no describe "The Seventh Dark mended at integration" in test/seventhdark.test.ts
 - Adventures and their endings: "Tegwen, told her window is dark in the water, comes down to the boat: she would not be at home": no describe "The Looking-Water mended at integration" in test/sennow.test.ts
+- Adventures and their endings: "has the talks that were only words teach what they tell, and Corwen mend only once he has said he can": no describe "When the Moths Are Late mended at integration" in test/ombry.test.ts
+- Adventures and their endings: "has Sister Cuthra tell where the moths come from: Selve, and its night of the dark": no describe "When the Moths Are Late mended at integration" in test/ombry.test.ts
 - The Spectrum: the player descaled, a rendering option: "at 1280 by 800 the foes' region holds two whole cards": no test "at 1280 by 800 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
 - The Spectrum: the player descaled, a rendering option: "at 1024 by 768 the foes' region holds two whole cards": no test "at 1024 by 768 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
 - The Spectrum: the player descaled, a rendering option: "at 820 by 1180 the foes' region holds two whole cards": no test "at 820 by 1180 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts

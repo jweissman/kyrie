@@ -160,6 +160,12 @@ Module seventhdark "The Seventh Dark" {
     Says "'Oil, pressed in the hour after, with the honey in. It burns blue nine nights.' She sets the stone down. 'The Gleaning is Selve's.'".
     On discuss { Assert knows(actor, spent_oil_known). }
   }
+  // The cycle with Ombry Steps (When the Moths Are Late), as Selve tells it: the same moths, one flight.
+  Topic nan_whither with nan "Ask Nan where the lampwings go" when not dimmed() and knows(actor, moths_known) once {
+    Says "'To the thorn at Ombry Steps, in the hills. They sing on its scarp. They lay in the thorn and die.' She presses a petal flat. 'What hatches comes down the streams to us and sleeps seven years. Ombry calls them lampmoths.'".
+    On discuss { Assert knows(actor, cycle_known). }
+  }
+  Discovery cycle_known "Nan Brisley says the lampwings fly on to Ombry Steps, lay in its thorn and die. What hatches comes down the streams to Selve's meadow and sleeps seven years.".
   Action touch_bud(actor: group, site: place) "Lay your hand where Nan Brisley lays hers" {
     Speaker nan.
     Requires able(actor) and at(actor, site) and at(actor, stones) and at(nan, stones) and dimmed() and not glows() and not knows(actor, warm_known).

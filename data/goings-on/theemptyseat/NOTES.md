@@ -369,6 +369,7 @@ plan. The core city retains a costly fallback for each job, so the siege cannot 
 | Woadsel vale — Ludo Greaves | Lights the infirmary by what the blind can do in the dark, and asks that the claimants stand where the people can see them rather than send their light down from a balcony. If the painter's glasses were turned out to the west, he says so, and nobody is comforted. |
 | Selve country — Ilsabet Quard | Runs the blackout drill for the night sorties: which lights the walls can spare, and which betray the gate. A meadow that was cut or a dark that was broken stays so; Master Notler's oil reached the old Rì's lamps only if the gleaning happened. |
 | Sennow country — Tegwen Corvane | Sends the bearing of the Hart over the Gate, so the wall's signal fires can be hooded from the enemy and still seen by the road. If the lens was smashed, the drovers lost that winter are named; if the siblings never shared a boat, Idris's tables arrive without him. |
+| Ombry country — Sister Cuthra | Brings the Keepers' cords of names to the dead Rì's vigil, and says aloud which lamps were filled from swept thorn. If Old Gammer was rung or the thorn was swept, she names the seven years without moths; only a spared thorn earns the Llys's quiet. |
 
 ### The second bell: the offer that almost works
 

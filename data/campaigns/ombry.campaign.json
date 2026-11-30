@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "When the Moths Are Late",
+  "pitch": {
+    "heading": "When the Moths Are Late",
+    "text": "The lampmoths sit on the Lantern Scarp and will not come down. The old Caller who answered them is dead, and the moths go over the ridge at two in the morning."
+  },
+  "modules": [
+    {
+      "id": "ombry",
+      "bundle": "../adventures/ombry/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

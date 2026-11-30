@@ -1305,6 +1305,37 @@
    "heard": "North, under a pass, the tarn at Sennow stills one night a year and shows next year's sky, and the Rì's lamp at the Gate will drown it. The Rì's succession is open as the Ash advances; Tegwen Corvane, the Reader of the Water, has a word for whoever is crowned.",
    "skyline": "a long dark tarn in a bowl of rock under a pass, and in the pass a stone drum in scaffolding",
    "far": "a tarn under a pass shows next year's sky one night a year, and a lamp is being built over it"
+  },
+  {
+   "id": "ombry",
+   "province": true,
+   "bundle": "ombry/placed.json",
+   "entry": "road",
+   "marker": "cuthra",
+   "side": "west",
+   "beside": [
+    "hills",
+    "forest",
+    "marsh",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "hills",
+    "heath"
+   ],
+   "name": "the Ombry country",
+   "topic": "the moths at Ombry Steps",
+   "terrain": "hills",
+   "rumour": "'Up in the hills,' says {keeper}, 'Ombry Steps is built as a stair, with a black thorn orchard on top. Once in seven years the lampmoths come down off the scarp into it for one night, the same moths that rise at Selve. The old Caller died at midwinter, and nobody knows how to ask them down.' {keeper} lowers a cup. 'Word from Dun Rì is that the succession is open and the Ash is advancing. The Chamberlain has sent a man to wait for nine hundred lamps, and Sister Cuthra of the Keepers has come to whisper names.'",
+   "heard": "West, in the hills, Ombry Steps waits for the lampmoths that come down off its scarp one night in seven years, after they rise from Selve's meadow. The old Caller is dead, and nobody knows how to answer them. The Rì's succession is open as the Ash advances; the Chamberlain of the Llys wants nine hundred lamps for the vigil.",
+   "skyline": "a hill built up in nine terraces like a stair, and over it a long scarp under a grey haze that does not move with the wind",
+   "far": "a village built as a stair waits for the moths that come once in seven years, and nobody in it knows how to call them down",
+   "after": {
+    "talk": "The talk in the taverns is of Ombry Steps in the west hills, and whether the moths came down. Everyone has an opinion. Nobody has been.",
+    "told": "{keeper} hears you out about the scarp, the thorn, and the village's lights going out one window at a time. 'Seven years,' {keeper} says. 'My mother saw the last one from a cart, far off, and cried.' {keeper} sets a cup in front of you and names no price."
+   }
   }
  ]
 }

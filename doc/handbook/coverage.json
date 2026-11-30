@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 426,
+    "kyr": 427,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1049,7 +1049,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 46,
+      "kyr": 47,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -17287,6 +17287,13 @@
   {
    "id": "campaign:muster",
    "title": "The Long Muster's Road",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "campaigns"
+  },
+  {
+   "id": "campaign:ombry",
+   "title": "When the Moths Are Late",
    "status": "kyr",
    "book": "dmg",
    "section": "campaigns"

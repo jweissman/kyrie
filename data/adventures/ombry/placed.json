@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "source": [
+    "site.kyr",
+    "people.kyr",
+    "moths.kyr",
+    "endings.kyr",
+    "placed.kyr"
+  ],
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar"
+  ],
+  "imports": [
+    "party",
+    "word"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    }
+  },
+  "exports": {
+    "party": "party",
+    "region": "country",
+    "road": "road"
+  },
+  "optional": [
+    "word"
+  ]
+}

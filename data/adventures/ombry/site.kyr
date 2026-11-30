@@ -1,0 +1,115 @@
+Module ombry "When the Moths Are Late" {
+  Description "A village built as a stair in the Rì's hills, on the one night in seven years the lampmoths come down off the scarp.".
+
+  Place country "the Ombry country" is region within imbar.
+  Place village "Ombry Steps" is settlement within country at 0, 0.
+  Place orchard "the thorn orchard" is site within country at 1, 0.
+  Place scarp "the Lantern Scarp" is wilderness within country at 2, 0.
+  Place inn "the Seventh Year" is building within village.
+  Place glassworks "Lisk's glassworks" is building within village.
+  Place cottage "Rhosyn Gwatkin's house" is building within village.
+
+  Place road "the carters' turning" is room within village at 0, 3 outdoors.
+  Place lower "the lower terrace" is room within village at 0, 2 outdoors.
+  Place sweep "the sweepers' terrace" is room within village at 0, 1 outdoors.
+  Place yard "the chapel yard" is room within village at 1, 1 outdoors.
+  Place taproom "the Seventh Year's taproom" is room within inn at 0, 0.
+  Place furnace "the furnace floor" is room within glassworks at 0, 0.
+  Place cottage_room "the Caller's room" is room within cottage at 0, 0.
+  Place calling "the Calling Terrace" is room within orchard at 0, 0 outdoors.
+  Place thorns "the thorn rows" is room within orchard at 1, 0 outdoors.
+  Place ledge "the scarp's edge" is room within scarp at 0, 0 outdoors.
+
+  Passage turning_road "the terrace road" is road between road and lower taking 5 minutes.
+  Passage sweep_path "the steps to the sweepers' terrace" is path between lower and sweep taking 5 minutes.
+  Passage yard_path "the chapel path" is path between sweep and yard taking 5 minutes.
+  Passage inn_door "the Seventh Year's door" is door between lower and taproom.
+  Passage glass_door "the glassworks door" is door between lower and furnace.
+  Passage cottage_door "the Caller's door" is door between sweep and cottage_room.
+  Passage shutter "the shutter that never latches" is crawl between yard and cottage_room hidden until shutter_known.
+  Passage orchard_stair "the orchard stair" is path between sweep and calling taking 10 minutes.
+  Passage thorn_path "the path into the thorn" is path between calling and thorns taking 5 minutes.
+  Passage goat_stair "the goat stair" is path between calling and ledge taking 30 minutes.
+
+  // ── The country, as it is told ──────────────────────────────────────────────────────────────────────────────────
+  Observe road_scene at road when true "A dry-stone wall and a cart with its tilt let down. A man sleeps under it. Above the road the hill rises in nine terraces, like a stair.".
+  Observe lower_scene at lower when true "The lowest terrace is a street, a wall on one side and the sky on the other. The Seventh Year's sign hangs over it: a moth in a lantern.".
+  Observe sweep_scene at sweep when true "Goose-feather brooms hang from every rail in bundles of twelve. Everyone on the terrace keeps looking up the hill.".
+  Observe yard_scene at yard when true "A chapel the size of a barn. Its bell stands on a timber frame in the yard, since the belfry roof fell in the Wet year. It is four hundredweight of bronze on a rope.".
+  Observe taproom_scene at taproom when true "A taproom built for crowds. Eleven people are in it tonight, all turned toward the window.".
+  Observe furnace_scene at furnace when true "A glass furnace that has not gone out in nineteen years. The man at it does not look up. The room glows red.".
+  Observe cottage_scene at cottage_room when true "One swept room, the chair turned to the window. Seven notches are cut in the lintel, with two small drawings in lamp-black under each.".
+  Observe calling_scene at calling when true "A flat shelf of grey stone at the top of the village, with a stool on it. Behind it the black thorn rises in rows, and over the thorn is the scarp.".
+  Observe thorns_scene at thorns when true "Low black thorn in rows, the bark furred with grey moss. It smells of a struck match.".
+  Observe ledge_scene at ledge when true "Bare slate, and air that never quite moves. The whole village lies below. Behind you the scarp climbs to a ridge you cannot see.".
+
+  Observe day_haze at calling as sign when watch(clock) < 60 and flight() == 0 "A grey haze hangs along the top of the scarp and does not move with the wind. It is not smoke.".
+  Observe waiting_calling at calling as sign when watch(clock) >= 60 and flight() == 0 "Along the top of the scarp small cold lights come out, one by one. They do not come down.".
+  Observe waiting_village at sweep as sign when watch(clock) >= 60 and flight() == 0 "Lights have come out on the scarp, small, cold and very many. The terrace stops to look. The lights stay where they are.".
+  Observe waiting_lower at lower as sign when watch(clock) >= 60 and flight() == 0 "Lights have come out on the scarp, small, cold and very many.".
+
+  // ── The goat stair ──────────────────────────────────────────────────────────────────────────────────────────────
+  Hazard slate_slip "loose slate on the goat stair" means { Deal (1d4) physical damage to ally unless dexterity save against (12). }
+  Thing scree "the slate on the goat stair" on goat_stair {
+    State loose dangerous "Loose slate covers the goat stair. Small white chalk crosses mark some of it.".
+    State sure "The goat stair is loose slate, but Nettie's crosses show where it holds.".
+    Hurts with slate_slip when loose then loose.
+  }
+
+  // ── The cottage ─────────────────────────────────────────────────────────────────────────────────────────────────
+  Thing latch "the Caller's latch" on cottage_door {
+    State fast blocking "The Caller's door is latched. Nobody has lifted the latch since midwinter.".
+    State lifted "The Caller's door stands ajar.".
+    Change lift "Slip the Caller's latch" from fast to lifted needing lockwork.
+    Change open_key "Open the Caller's door with Hesper's key" from fast to lifted needing cottage_key_kind.
+  }
+  Kind cottage_key_kind "the Caller's key" is gear worth 0 weighing 0 described "A door key worn thin, on a loop of red wool a child once chewed.".
+  Thing lintel "the notched lintel" at cottage_room {
+    State marked "The lintel is worn dark at one corner, where a hand was laid on it seven times.".
+  }
+  Observe lintel_turn near lintel when tried(lintel, looking) "Under each notch are two drawings. Above is the line the moths sang: a stroke that climbs, falls, or lies flat. Below is the line the Caller sang back, turned over like a cup. Climbs are answered by falls, and falls by climbs. Only the flat stroke has a flat answer, a little lower." teaches turn_known.
+  Observe lintel_held near lintel when tried(lintel, looking) "The flat stroke is the one drawing not turned. Beside it, in a small hand: a hand held out, not shaken." teaches held_known.
+  Kind harp_kind "the Caller's glass harp" is gear worth 0 weighing 3 described "A shallow bowl of thin green glass on a spindle, a groove worn round its rim by a wet finger. It is cracked from the edge to the middle.".
+  Item harp "the Caller's glass harp" is harp_kind at cottage_room {
+    State cracked "The glass harp is cracked from rim to spindle. It gives a note, but not the right one.".
+    State mended "The glass harp is mended with a seam of clear glass, and rings clean.".
+  }
+
+  // ── The bell ────────────────────────────────────────────────────────────────────────────────────────────────────
+  Thing old_gammer "Old Gammer, the chapel bell" at yard {
+    State hung "Old Gammer stands on its frame, green at the lip, its rope looped out of children's reach.".
+    State rung "Old Gammer still sways on its frame. The yard is full of its sound.".
+    Change toll "Pull Old Gammer's rope" from hung to rung when watch(clock) >= 60 "Nothing is on the scarp yet to hear it. At dusk, the innkeeper says, if at all.".
+  }
+
+  // ── The thorn ───────────────────────────────────────────────────────────────────────────────────────────────────
+  Thing thornbark "the glimmer-thorn" at thorns {
+    State mossy "The bark is furred with grey moss from root to crown.".
+    State bared "One branch is brushed bare of moss. Under it the bark is set with small pale seeds, close as a rash.".
+    Change brush "Brush the moss off a branch" from mossy to bared.
+    Wonder natural rare for aesthetic, scientific "The glimmer-thorn never blooms. Once in seven years the moths seed it in a night. For six years it lies under its moss.".
+  }
+  Observe bark_eggs near thornbark when state(thornbark, bared) "The pale seeds in the bark are the size of lentils. They are not seeds. They are eggs, the next flight, laid to wait seven years." teaches egg_known.
+
+  // ── What the moths are ────────────────────────────────────────────────────────────────────────────────────────
+  Discovery moths_known "The lampmoths come off the Lantern Scarp one night in seven years. They lay their eggs in the glimmer-thorn and die. The village sweeps up what they shed and sells it as lamp-dust.".
+  Discovery turn_known "The Caller never copied the moths. She turned their shape over: a climb answered by a fall, a fall by a climb.".
+  Discovery held_known "A held note is answered by a held note, a little lower: a hand held out, not shaken.".
+  Discovery heard_rise "On the scarp, the moths sang a climb that hangs.".
+  Discovery heard_fall "On the scarp, the moths sang a fall that stops short.".
+  Discovery heard_held "On the scarp, the moths sang one note, held, that shakes.".
+  Discovery lamps_known "The moths lean toward the village's lights. While anything in Ombry Steps is lit, they go to it, not to the thorn.".
+  Discovery scarp_child "When Hesper Gwatkin was nine, her mother took her up the scarp. The moths would not come down until she stopped crying.".
+  Discovery shutter_known "The shutter at the back of the Caller's house never latches. Nettie has used it for years.".
+  Discovery egg_known "The glimmer-thorn's eggs lie in its bark, under the moss. Sweeping the thorn rows sweeps them away.".
+  Discovery bell_known "In the Wet year, with the Caller ill, Old Gammer was rung, and some of the moths came down.".
+  Discovery light_known "A light carried up the scarp turns the moths. They go straight over the ridge.".
+  // The cycle with Selve (the Seventh Dark), as the Keepers tell it: the same moths, one flight.
+  Discovery cycle_known "The Keepers say Ombry's lampmoths are Selve's lampwings. They sleep seven years under the wake-lilies by Selve's mere, rise on the night Selve keeps dark, and fly to the Lantern Scarp. What hatches in the thorn goes down the streams to the meadows.".
+  // What the talk tells, kept (mended at integration: these talks' words had been all they did).
+  Discovery listening_known "Every seventh summer the Caller spent weeks up the scarp, listening, before the night.".
+  Discovery moss_hint "Sister Cuthra says the sweepers brush more than dust off the thorn with its moss.".
+  Discovery mend_known "Corwen Lisk can mend the Caller's glass harp in an hour at his furnace, if nobody speaks.".
+  Discovery count_known "Nettie Perrow counted six thousand moths on the thorn before she ran out of wall.".
+  Discovery four_lamps "Ferrand Opie will fill four lamp-glasses from the thorn, not nine hundred, and tell the Chamberlain the Rì was a modest man.".
+}
