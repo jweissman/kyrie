@@ -7,14 +7,16 @@ import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 
 class Worlds {
-  // The country's files, without who comes into it, for a protagonist of an origin and a calling.
+  // The country's files, its manifest among them, without who comes into it (the company's part, company.json and its
+  // company.kyr: RegionWriter.part), for a protagonist of an origin and a calling.
   static async country(origin: string, classId: string): Promise<string[]> {
     const w = await WorldAssembler.assemble('thorn', NodeBundleSource.shared,
       { origin, party: [{ name: origin === 'kin' ? 'Osric' : 'Wenna', raceId: 'human', classId: classId as 'mage' }] });
-    const manifest = JSON.parse(await w.source.read(w.path.replace('.campaign.json', '/region/module.json'))) as
-      { source: string[] };
-    return Promise.all(manifest.source.filter(f => f !== 'company.kyr')
-      .map(f => w.source.read(w.path.replace('.campaign.json', `/region/${f}`))));
+    const text = await w.source.read(w.path.replace('.campaign.json', '/region/module.json'));
+    const manifest = JSON.parse(text) as { source: string[] };
+    expect(manifest.source).not.toContain('company.kyr');
+    return [text, ...await Promise.all(manifest.source
+      .map(f => w.source.read(w.path.replace('.campaign.json', `/region/${f}`))))];
   }
   static assemble(seed: string, terrain?: string) {
     return WorldAssembler.assemble(seed, NodeBundleSource.shared, terrain ? { region: { terrain } } : {});

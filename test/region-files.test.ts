@@ -15,8 +15,10 @@ describe('a generated country', () => {
     for (const seed of ['wren', 'thorn', 'a1', 'd4', 'cov7']) {
       const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared,
         { origin: 'kin', party: [{ name: 'Wenna', raceId: 'dwarf', classId: 'warrior' }] });
-      const region = w.source.resolve(`world-${seed}/region/module.json`);
-      const files = (JSON.parse(await w.source.read(region)) as { source: string[] }).source;
+      // The country's, and its company's part's after them (RegionWriter.part).
+      const region = w.source.resolve(`world-${seed}/region/module.json`), part = w.source.resolve('company.json', region);
+      const files = (await Promise.all([region, part].map(async m => (JSON.parse(await w.source.read(m)) as
+        { source: string[] }).source))).flat();
       const vocabulary = CanonVocabulary.context();
       for (const file of files) {
         try { ModuleParser.parseWithin(vocabulary, await w.source.read(w.source.resolve(file, region))); }

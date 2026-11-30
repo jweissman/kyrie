@@ -1,3 +1,5 @@
+import type { BundleRequest } from '../campaign/module-bundle';
+import type { BundleSource } from '../campaign/bundle-source';
 import { ModuleSource, type VocabularyContext } from 'kyr-lang';
 import { RegionNews } from './region-news';
 import { RegionIds } from '../region-ids';
@@ -164,7 +166,8 @@ export class RegionWriter {
   static source(region: Region, company: Company | null, taken: Record<string, string>,
     vocabulary: VocabularyContext): string {
     // One text whole (a fixture, an author's look): what was declared as values written as its Kyr.
-    const body = ModuleSource.text([...this.body(region, taken, vocabulary), ...this.company(region, company)]);
+    const body = ModuleSource.text([...this.body(region, taken, vocabulary), ...this.deep(region, company),
+      ...this.company(region, company)]);
     return [`Module ${this.id} ${JSON.stringify(region.name)} {`, ...body, '}'].join('\n');
   }
   // The same, as the files of one module: the country in parts small enough to be read one at a time, then who
@@ -194,8 +197,12 @@ export class RegionWriter {
     // What a writer declared as values (ModuleSource) goes beside its file, not in it: its declarations, each at the
     // character its line would have begun at (nothing of it in the text), and their Kyr for inspection, never parsed
     // (AX-04, generated-ir.md).
-    // Who comes in is written so too (the undertown's sections, filled as values: OR-1900).
+    // Who comes in is written so too (the undertown's sections, filled as values: OR-1900), as a module of its own
+    // installed as a part of the country's (RegionWriter.part); the country names the company it stands in for as
+    // the one a country beyond does, after the deep under its woods (deep.kyr).
     const named = [...parts.map((lines, i) => [i ? `region-${i + 1}.kyr` : 'region.kyr', lines] as const),
+      ...company ? [['deep.kyr', [...ModuleSource.written(() => this.deep(region, company)), ...this.told('beyond')]] as
+        [string, string[]]] : [],
       ['company.kyr', ModuleSource.written(() => this.company(region, company))] as const];
     return Object.fromEntries(named.flatMap(([name, lines]) => RegionWriter.file(head, name, lines)));
   }
@@ -262,6 +269,13 @@ export class RegionWriter {
     const home = FirstAims.home(region, company.start), { found, explored } = FirstAims.rooms(region, home);
     return [...found, ...explored].map(r => `${home!.id}_u_${r}`);
   }
+  // The deep under the reference game's woods (RegionUndertown's catacombs there, sized by no company): the country's,
+  // which its shrine's lost bell lies in and its merchant asks after, written with the company's lines it once was
+  // among, after the country's own (OR-4544).
+  private static deep(region: Region, company: Company | null): string[] {
+    const town = ReferenceSettlement.of(region);
+    return company && town ? RegionUndertown.lines(region, town) : [];
+  }
   // Who comes into the country, and where: a region beyond the first has no company of its own.
   private static company(region: Region, company: Company | null): string[] {
     const lines: string[] = [];
@@ -277,8 +291,9 @@ export class RegionWriter {
     if (company.start?.opening) { lines.push(...StockOpenings.lines(company.start.opening)); }
     const home = RegionPractitioners.home(region, company);
     // The reference game's town has none of the rest: no Hall nor hill above it, no pastimes and nothing afoot on its
-    // heart (see ReferenceSettlement); its room is the loft let once the company has been below (OR-1130).
-    lines.push(...RegionUndertown.lines(region, home, company.size),
+    // heart (see ReferenceSettlement); its room is the loft let once the company has been below (OR-1130). The deep
+    // under its woods is the country's (deep), whoever comes.
+    lines.push(...ReferenceSettlement.is(region, home) ? [] : RegionUndertown.lines(region, home, company.size),
       ...ReferenceSettlement.is(region, home) ? RegionRoom.reference(home)
         : [...RegionRoom.lines(region, home), ...RegionOutskirts.lines(region, home, company.size)],
       // A few pleasant things to do on every settlement's green (see RegionPleasures).
@@ -317,19 +332,57 @@ export class RegionWriter {
   // A region beyond the first imports the one company from the first. Every one is a country of Imbar, the world's
   // own (data/imbar), as the authored countries beyond its marches are: the road over a march is no planar crossing.
   // The region's module written into a world's files: its manifest and its parts.
+  // A country with a company of its own writes the company's part apart (company.json): its own module, installed
+  // after the country's as a part of it (ModuleExtension, OR-4544), so that the country reads the same whoever comes.
   static write(files: Record<string, string>, root: string, region: Region,
     at: { company: Company | null; taken: Record<string, string>; beyond?: boolean; vocabulary: VocabularyContext }) {
-    const parts = this.files(region, at.company, at.taken, at.vocabulary);
-    const sources = Object.keys(parts).filter(n => RegionWriter.readsAsKyr(n)), ir = Object.keys(parts).filter(n => n.endsWith('.ir.json'));
-    files[`${root}/region/module.json`] = JSON.stringify({ ...this.manifest(region, at.taken, at.beyond,
-      { ...at.company ? { company: at.company } : {}, sources }),
-    ...ir.length ? { ir: Object.fromEntries(ir.map(n => [n.replace(/\.ir\.json$/, ''), n])) } : {} });
+    const parts = this.files(region, at.company, at.taken, at.vocabulary), names = Object.keys(parts);
+    const country = at.company ? names.filter(n => !n.startsWith('company.kyr')) : names;
+    const manifest = this.manifest(region, at.taken, at.beyond, country.filter(n => RegionWriter.readsAsKyr(n)));
+    files[`${root}/region/module.json`] = JSON.stringify({ ...manifest, ...this.ir(country) });
+    if (at.company) {
+      files[`${root}/region/${RegionWriter.partFile}`] = JSON.stringify({ ...this.partManifest(region, at.company),
+        ...this.ir(names.filter(n => !country.includes(n))) });
+    }
     for (const [name, text] of Object.entries(parts)) { files[`${root}/region/${name}`] = text; }
   }
-  static manifest(region: Region, taken: Record<string, string> = {}, beyond = false,
-    { company, sources = ['region.kyr'] }: { company?: Company; sources?: string[] } = {}): object {
+  // What of a module's files stands beside each as its values (ModuleSource), by the file's name.
+  private static ir(names: string[]): { ir?: Record<string, string> } {
+    const listed = names.filter(n => n.endsWith('.ir.json'));
+    return listed.length ? { ir: Object.fromEntries(listed.map(n => [n.replace(/\.ir\.json$/, ''), n])) } : {};
+  }
+  // The company's part of a country: its manifest's name beside the country's; and the requests that install the
+  // country, then its company's part after it, as a part of it.
+  static readonly partFile = 'company.json';
+  static requests(root: string, base: BundleSource): BundleRequest[] {
+    return [{ id: this.id, bundle: base.resolve(`${root}/region/module.json`) },
+      { id: `${this.id}-company`, bundle: base.resolve(`${root}/region/${this.partFile}`), under: this.id }];
+  }
+  // The company's part: what it declares that the country's other modules name (its approach, its opening, the
+  // home town's workings and notice, the home town's own people), and what is fixed of those people for the kits.
+  private static partManifest(region: Region, company: Company): object {
+    const own = RegionPractitioners.of(region, company).slice(RegionPractitioners.of(region).length);
+    const ids = [...this.companyIds(region, company), ...own.map(p => p.id)];
+    return { version: 1, source: ['company.kyr'], rules: RegionWriter.rules, globals: ['party'],
+      canon: this.canon(region), exports: Object.fromEntries(ids.map(id => [id, id])),
+      assembly: { commitments: own.flatMap(p => [['practises', p.id, p.craft], ['dwells', p.id, p.at],
+        ...p.written ? [['written', p.id]] : []]) } };
+  }
+  private static readonly rules = ['world', 'elements', 'devotion', 'arcana', 'bonds'];
+  // The canon a country names: Imbar, and the canon's cities seated in it.
+  private static canon(region: Region): string[] {
+    return [ModuleCanon.imbar, ...region.settlements.flatMap(s => s.seat ? [s.seat] : [])];
+  }
+  // The ids the company's own lines declare, which the country's other modules may name.
+  private static companyIds(region: Region, company?: Company): string[] {
+    const approach = company?.start?.approach;
+    return [...approach ? [`${approach.settlement}_approach`] : [], ...this.notice(region, company),
+      ...this.workings(region, company), ...StockOpenings.ids(company?.start?.opening)];
+  }
+  // The country's manifest (its company's own written apart, with its part: partManifest).
+  static manifest(region: Region, taken: Record<string, string> = {}, beyond = false, sources = ['region.kyr']): object {
     const roads = RegionGeography.roads(region), ways = roads.map(r => r.way);
-    const practitioners = RegionPractitioners.of(region, company);
+    const practitioners = RegionPractitioners.of(region);
     const zones = RegionGeography.atlas(region).zones;
     const ids = ['party', 'region', ...region.settlements.flatMap(s => {
       const has = SettlementWriter.rooms(region, s);
@@ -352,9 +405,6 @@ export class RegionWriter {
     ...RegionGates.ids(region),
     ...(region.history?.makers ?? []).flatMap(m => [`history_${m.art}`, `history_${m.art}_fate`]),
     ...region.history ? ['history_successors'] : [],
-    ...company?.start?.approach ? [`${company.start.approach.settlement}_approach`] : [], ...this.notice(region, company),
-    ...this.workings(region, company),
-    ...StockOpenings.ids(company?.start?.opening),
     ...practitioners.map(p => p.id)];
     // A site's land is the wild country it stands in, or its own stretch of open country.
     const lands = region.sites.map(w => [`${w.id}_land`, w.zone ?? `${w.id}_land`]);
@@ -370,8 +420,8 @@ export class RegionWriter {
       ...region.sites.map(w => ['siteKind', w.id, w.kind]), ...Object.entries(taken).map(([w, by]) => ['taken', w, by]),
       // The Empire's posting-house is no band's hold: a kit may not take it, as no scenario may.
       ...region.sites.filter(w => w.work?.imperial && !taken[w.id]).map(w => ['taken', w.id, 'empire'])];
-    return { version: 1, source: sources, rules: ['world', 'elements', 'devotion', 'arcana', 'bonds'], globals: ['party'],
-      canon: [ModuleCanon.imbar, ...region.settlements.flatMap(s => s.seat ? [s.seat] : [])], ...beyond ? { imports: ['party'], roles: { party: { type: 'group' } } } : {},
+    return { version: 1, source: sources, rules: RegionWriter.rules, globals: ['party'],
+      canon: this.canon(region), ...beyond ? { imports: ['party'], roles: { party: { type: 'group' } } } : {},
       exports: Object.fromEntries([...ids.map(id => [id, id]), ...lands]), assembly: { commitments },
       chart: this.chart(region, roads) };
   }

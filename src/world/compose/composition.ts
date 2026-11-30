@@ -56,7 +56,13 @@ export class Composition {
     const modules: BundleRequest[] = [], placements: Placement[] = [], refused: Composed['refused'] = [];
     let composer: Composer | undefined;
     for (const entry of entries) {
-      if (!this.isKit(entry)) { modules.push(entry); await this.region(vocabulary, ledger, entry, source); continue; }
+      if (!this.isKit(entry)) {
+        modules.push(entry);
+        // A part of a module (ModuleExtension) is read with it, as one: the company's places among the country's.
+        const parts = this.parts(entries, entry.id);
+        if (!entry.under) { await this.region(vocabulary, ledger, entry, { source, parts }); }
+        continue;
+      }
       composer ??= new Composer(ledger, { seed, source, context: this.context(ledger) });
       const kit = await Kits.load(source, entry.kit);
       const placement = composer.place(kit, { kit: kit.manifest.id, id: entry.id,
@@ -87,25 +93,39 @@ export class Composition {
       ...(entry.fix ? { fix: entry.fix } : {}) });
     return { ...(placement ? { placement } : {}), trace: composer.trace, ledger: before.ledger };
   }
-  // A module that describes itself for assembly contributes its places and ways to the ledger.
+  private static parts(entries: ManifestEntry[], id: string): string[] {
+    return entries.flatMap(e => !this.isKit(e) && e.under === id ? [e.bundle] : []);
+  }
+  // A module that describes itself for assembly contributes its places and ways to the ledger; with its parts
+  // (bundles: their manifests), whose places and ways are its own.
   static async region(context: VocabularyContext, ledger: Ledger, entry: BundleRequest,
-    source: BundleSource): Promise<void> {
-    const manifest = JSON.parse(await source.read(entry.bundle)) as BundleManifest & { assembly?: AssemblyNote };
-    if (!manifest.assembly) { return; }
-    // A module in several files (a generated region) is read whole: its places and ways are in all of them.
-    const files = Array.isArray(manifest.source) ? manifest.source : [manifest.source];
-    // Each with what was declared for it as values (ModuleSource), as the module is loaded: its ways across country
-    // are among them (AX-04: read without them, the composer had placed the raiders' hold elsewhere).
-    const texts = await Promise.all(files.map(f => source.read(source.resolve(f, entry.bundle))));
-    const sources = await ModuleSource.sources(manifest, entry.bundle, source);
-    // Read, never changed: the parses as they are kept, uncopied (KeptParses).
+    { source, parts = [] }: { source: BundleSource; parts?: string[] }): Promise<void> {
+    const [own, ...more] = await Promise.all([entry.bundle, ...parts].map(p => this.manifest(source, p)));
+    if (!own!.manifest.assembly) { return; }
+    const all = [own!, ...more];
+    const parsed = (await Promise.all(all.map(m => this.files(context, m.manifest, m.path, source)))).flat();
+    const company = parsed.find(m => m.company)?.company;
+    const module = { ...parsed[0]!, ...company ? { company } : {}, entities: parsed.flatMap(m => m.entities),
+      initial: parsed.flatMap(m => m.initial) };
+    const commitments = all.flatMap(m => m.manifest.assembly?.commitments ?? []);
+    Geography.read(ledger, { install: entry.id, module,
+      exports: Object.assign({}, ...all.map(m => ModuleExports.locals(m.manifest.exports))) as Record<string, string>,
+      ...commitments.length ? { commitments } : {} });
+  }
+  private static async manifest(source: BundleSource, path: string) {
+    return { path, manifest: JSON.parse(await source.read(path)) as BundleManifest & { assembly?: AssemblyNote } };
+  }
+  // A module in several files (a generated region) is read whole: its places and ways are in all of them. Each with
+  // what was declared for it as values (ModuleSource), as the module is loaded: its ways across country are among
+  // them (AX-04: read without them, the composer had placed the raiders' hold elsewhere). Read, never changed: the
+  // parses as they are kept, uncopied (KeptParses).
+  private static async files(context: VocabularyContext, manifest: BundleManifest, path: string,
+    source: BundleSource): Promise<Module[]> {
+    const names = Array.isArray(manifest.source) ? manifest.source : [manifest.source];
+    const texts = await Promise.all(names.map(f => source.read(source.resolve(f, path))));
+    const sources = await ModuleSource.sources(manifest, path, source);
     const parse = ModuleParser.parseWithin.bind(ModuleParser, context);
-    const parts = texts.map((text, i) => KeptParses.of(context, text, sources[i]?.declared ?? [], parse));
-    const company = parts.find(m => m.company)?.company;
-    const module = { ...parts[0]!, ...company ? { company } : {}, entities: parts.flatMap(m => m.entities),
-      initial: parts.flatMap(m => m.initial) };
-    Geography.read(ledger, { install: entry.id, module, exports: ModuleExports.locals(manifest.exports),
-      ...(manifest.assembly.commitments ? { commitments: manifest.assembly.commitments } : {}) });
+    return texts.map((text, i) => KeptParses.of(context, text, sources[i]?.declared ?? [], parse));
   }
   // The region's context for Deem: its terrain, as committed.
   static context(ledger: Ledger): Record<string, string> {
