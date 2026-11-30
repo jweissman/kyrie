@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { Fits, type Seen } from '../../src/ui/fits';
 import { PaintedSky } from '../../src/ui/painted-sky';
 import { Scenery } from '../../src/ui/scenery';
@@ -90,5 +92,28 @@ describe('a painting against the sky', () => {
           .toEqual([weather, terrain, true]);
       }
     }
+  });
+});
+
+// A painting of the wrong subject, though it contradicts no state (OA-14): the Black Rhyne and the drove country's
+// marsh and river towns painted as a windmill on a bluff, the king's treasury as silver plate and fruit or a nautilus
+// cup on a table, the hall of the bones and a barrow's passages as an angel among bodies (another world's faith). None
+// is chosen for a place by what kind of place it is (data/paintings/scenery.json); the windmill only for a mill.
+describe('a painting by the kind of place', () => {
+  it('is never a still life, an angel among the dead, or a windmill but at a mill', () => {
+    const scenery = JSON.parse(readFileSync(join(import.meta.dir, '../../data/paintings/scenery.json'), 'utf8')) as
+      Record<string, unknown>;
+    const chosen: [string, string][] = [];
+    const walk = (v: unknown, at: string): void => {
+      if (typeof v === 'string') { chosen.push([at, v]); return; }
+      if (Array.isArray(v)) { v.forEach((x, i) => walk(x, `${at}[${i}]`)); return; }
+      if (v && typeof v === 'object') {
+        for (const [k, x] of Object.entries(v)) { if (k !== 'words' && k !== 'kind') { walk(x, `${at}.${k}`); } }
+      }
+    };
+    walk({ ...scenery, about: [] }, 'scenery');
+    expect(chosen.filter(([, p]) => ['silver', 'cup', 'perdition'].includes(p))).toEqual([]);
+    const kinds = scenery.kinds as { kind: string }[], mill = kinds.findIndex(k => k.kind === 'mill');
+    expect(chosen.filter(([at, p]) => p === 'mill' && !at.startsWith(`scenery.kinds[${mill}]`))).toEqual([]);
   });
 });

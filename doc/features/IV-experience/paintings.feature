@@ -237,3 +237,17 @@ Feature: Paintings and portraits
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was CP-02
       (doc/architecture/register-archive.md)
     When: re-heard, 29 Nov
+
+  @OR-4511 @P2 @requirement
+  Scenario: A census of painted subjects against what each place is, in every country
+    Wanted: A census of painted subjects against what each place is, in every country (OA-14's remainder, split 30
+      November by gate-1130): each place of each country's first hour read with the painting chosen for it, by what
+      the painting shows (data/paintings/seen.json), so that a subject wrong though it contradicts no state (a windmill
+      for a marsh, a still life for a treasury, an angel among bodies for a crypt) is found by an instrument rather
+      than by a player
+    Status: open (30 Nov)
+    How: a script over the reference seeds and the other countries' openings, listing each place, its kind and the
+      painting's shows words; the wrong ones fixed in data/paintings/scenery.json and pinned in
+      test/small/paintings-fit
+    Sources: OA-14 (split from OA-13, 20 November)
+    When: M22-beta, World
