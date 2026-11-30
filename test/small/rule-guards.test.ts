@@ -73,8 +73,10 @@ describe('a rule asked first of a guard', () => {
   const modules = Guards.modules(), queries = new Map(modules.flatMap(m => m.queries).map(q => [q.name, q]));
   const guarded = modules.flatMap(m => m.rules ?? []).filter(r => Guards.guard(r, queries));
   it('asks nothing the rule does not: the guard holds wherever the rule does', () => {
-    // The temperaments' meeting the company (faced) and an ambusher next door (waylaid).
-    expect(guarded.map(r => r.id)).toEqual(expect.arrayContaining(['temper_warns', 'temper_bars', 'temper_betrayed']));
+    // The temperaments' meeting the company (faced), an ambusher next door (waylaid), an owner's things carried
+    // (borrowed) and a company laden (burdened).
+    expect(guarded.map(r => r.id)).toEqual(expect.arrayContaining(['temper_warns', 'temper_bars', 'temper_betrayed',
+      'owner_objects', 'servant_tells', 'laden_felt']));
     expect(guarded.filter(r => !Guards.implied(r, queries)).map(r => r.id)).toEqual([]);
   });
   it('is found out where it asks more than the rule', () => {
