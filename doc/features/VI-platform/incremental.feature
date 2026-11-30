@@ -289,4 +289,33 @@ Feature: Incremental computation
       blow is: DangerSense.later), so that a turn meeting a foe settles at once; then the median's parts, by OR-2790
       | perf4-1130, 30 Nov (scratchpad probes over the golden walk: per-turn part timings, DangerSense.trial counted)
     Status: open (30 Nov)
+    How: 30 Nov, perf5: **a band a step on, reckoned while the player reads** (DangerSense.step and .near through
+      ReckonedAhead: the page's host between frames, Runner.idle between a runner's turns, the gate's walk calling it
+      untimed): the turn into its room plays no fight, its mark the one it would be (test/small/danger-ahead, lit and
+      dark, mutation-checked; the golden walk's digests and every person's mark on 59 screens identical). The walk's
+      fights on a turn 51 -> 21. Left, and why the p95 holds (143 to 153 ms, three runs): a candle lit in the dark (the
+      lit fight is another, 15 fights on the turn), a new hex's band, and turns slow for other reasons (OR-4542: a
+      country's paintings drawn again; the green's place screen). The act's feedback hypothesis measured and refuted: a
+      still turn grounds the legal actions once (the revision's, 40 of 53 turns one miss of CampaignGrounding's memo,
+      the rest a greeting's Owed in the telling), and perception once (observe, kept by the revision), which the screen
+      and the leaf read; the feedback's 22 ms is that one computation, made first there
     When: M22-beta, Instruments
+
+  @OR-4542 @P2 @requirement
+  Scenario: Every person's painting chosen again when a module is joined to the world: 68 to 82 ms
+    Wanted: Every person's painting chosen again when a module is joined to the world: 68 to 82 ms (perf5, 30 Nov:
+      Sittings.sitting kept by the module, so a placement taken up on coming into the adit's gallery, and a hex drawn
+      on a journey, paint the whole world's people afresh; the gallery's turn 159 ms, its screen 104). Wanted: the people
+      the world held before kept in what they were given, and only those joined painted, after them, as the order
+      Sittings keeps already says ("whoever the world holds later is painted after everyone it held before"); proved by
+      the incremental choice equal to the whole one on the walks that join modules (a country's own likenesses, taken
+      first, are what could make them differ: shown or ruled out first)
+      | perf5-1130, 30 Nov (Sittings.sitting and .fit timed by turn over the golden walk)
+    Status: open (30 Nov)
+    When: M22-beta, Instruments
+
+  Scenario: A band a step on, reckoned while the player reads, is marked as it would be
+    Spec: test/small/danger-ahead.test.ts
+    In: a band a step on, reckoned while the player reads
+    Test: is marked as it would be, the turn into its room playing no fight (in the dark)
+    Sources: OR-4540; perf5, 30 Nov
