@@ -26,7 +26,9 @@ describe('Porthalen Hall, by the gold', () => {
   // read off the bar; it is the innkeeper's to hand over now (OR-370), and the rats are the press key's chain
   // (test/press-key).
   it('goes on into the Hall to the press-door, and is told it is shut, not walked to and fro', async () => {
-    const q = await FirstQuarter.walk('iscoed', 'kin', 'mage', 14);
+    // Twenty steps (from fourteen, thread-1130): with each talk's row bearing what its replies teach, the walk asks the
+    // five at the landing who have something to tell before the receipt, then goes the same way into the Hall.
+    const q = await FirstQuarter.walk('iscoed', 'kin', 'mage', 20);
     const places = q.steps.map(x => x.place);
     expect(places).toContain('the library');
     expect(q.steps.map(x => x.command)).toContain('push(region__s1_manor_press)');
