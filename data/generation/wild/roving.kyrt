@@ -25,14 +25,14 @@
     Assert at({r}, ?p). Assert roved({r}).
   }
   Topic {r}_news with {r} "Ask the pedlar what news there is off the roads" when not knows(actor, {site}_found) once {
-    Says "'News?' The pedlar eases the frame off {his} shoulders. 'There's {seen} off to the {toward}. I don't go near it, and nor do the farms. But you look like you might.' And you are told the way, as a pedlar knows a way: by gates and stiles and the lone thorn.".
+    Says "'There's {seen} off to the {toward},' says the pedlar, easing the frame off {his} shoulders. 'I don't go near it, but you look like you might.' And you are told the way, as a pedlar knows a way: by gates and stiles and the lone thorn.".
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
   }
 >> lead
   // And once that is known, the time of day: someone met on the road can always be spoken to (the cold playtest, 14
   // November: a pedlar who lifted his staff from a long way off could not be talked to at all; CO-07).
   Topic {r}_road with {r} "Pass the time of day with the pedlar" when knows(actor, {site}_found) once {
-    Says "'Mind how you go,' says the pedlar, shifting the frame on {his} shoulders. 'The farms are close this year, and the dogs are closer. I'm for {town}, if the weather holds.' And {he} goes on along the track, slow, the staff going before.".
+    Says "'Mind how you go: the dogs are close this year,' says the pedlar. 'I'm for {town}, if the weather holds.' And {he} goes on along the track, the staff going before.".
   }
 --- any shepherd 3
   // A shepherd after a ewe gone astray: found by searching where {he} says, she is worth a cheese and a coin or two.
@@ -45,7 +45,7 @@
   }
   Entity {r}_ewe: fact "A ewe astray in the bracken, caught by her fleece.".
   Topic {r}_ask with {r} "Ask the shepherd what is lost" when not knows(actor, {r}_lost) once {
-    Says "'A ewe,' says the shepherd. 'Old Blackface. She goes off every lambing and I spend a day after her. She'll be in the bracken somewhere hereabouts, caught by the fleece as like as not. If you come on her, I'd thank you.'".
+    Says "'A ewe, Old Blackface,' says the shepherd. 'She'll be in the bracken somewhere hereabouts, caught by the fleece as like as not. If you come on her, I'd thank you.'".
     On discuss { Assert knows(actor, {r}_lost). }
   }
   Entity {r}_lost: fact "A shepherd's ewe is astray hereabouts.".

@@ -33,10 +33,10 @@
     Resents "The steward looks at what you have in your hands, and then at you, for a long moment. 'I shall have to ask you to go,' the steward says, 'and not to come back.' And opens the front door, and stands by it until you do.".
   }
   Topic {t}_manor_steward_house with {t}_manor_steward "Ask {{t}_manor_steward} about the Hall" when true once {
-    Says "'The family is at court for the season, and the Hall is kept for them,' says {{t}_manor_steward}. 'There has been a house here since the kingdom of {kingdom}, and stone in it older than that. You may look round, if you touch nothing. The library is open to anyone who can read.'".
+    Says "'The family is at court for the season, and the Hall is kept for them,' says {{t}_manor_steward}. 'You may look round, if you touch nothing. The library is open to anyone who can read.'".
   }
   Topic {t}_manor_steward_hill with {t}_manor_steward "Ask {{t}_manor_steward} about the stones on the hill" when true once {
-    Says "'That was {old}, up there, before anybody,' says {{t}_manor_steward}. 'There is a hall of theirs with no roof, and a dome, and a tree older than either. Go up by day. After dark there are lights in the dome, and the last boy who went up to see what they were came down not knowing his own name for a week.'".
+    Says "'That was {old}, up there: a hall with no roof, a dome, and a tree older than either,' says {{t}_manor_steward}. 'Go up by day. After dark there are lights in the dome, and the last boy who went to see them came down not knowing his own name.'".
   }
   // What is in the house is the household's: carried where the steward can see it, it is resented, the company is
   // shown out, and both doors are shut to it after (round 3's D: taking what was not his had changed nothing).
@@ -114,7 +114,7 @@
   Initially Set encounterXp({t}_stones_wisps) to 40.
   Observe {t}_stones_glow at {t}_green as sign when able({t}_stones_wisps) and (hour(clock) >= 19 or hour(clock) < 6) "Up on the hill above the roofs, in the dome of the old stones, a pale light goes round and round.".
   Topic {t}_manor_steward_lights with {t}_manor_steward "Tell {{t}_manor_steward} the lights in the dome are put out" when not able({t}_stones_wisps) and state({t}_manor_bar, open) once {
-    Says "'Are they,' says {{t}_manor_steward}, and for once looks at you properly. 'Then the family will be glad of it, and so will the boy's mother.' From the ring of keys a small purse comes out. 'For your trouble. Not a word to anybody that I paid it.'".
+    Says "'Are they,' says {{t}_manor_steward}, and for once looks at you properly. From the ring of keys a small purse comes out. 'For your trouble, and not a word to anybody that I paid it.'".
     On discuss { Give 8 gold to actor. }
   }
 --- dome quiet 1

@@ -259,7 +259,7 @@
     On discuss { Assert knows(actor, {w}_posts). }
   }
   Topic {w}_scholar_joins with {w}_scholar "Ask {{w}_scholar} to come with you" when able({w}_scholar) once {
-    Says "{{w}_scholar} stares. 'To the next stage? Yes. I cannot pay you, but I can read anything the Empire cut.'".
+    Says "{{w}_scholar} stares. 'To the next stage, yes. I cannot pay you, but I can read anything the Empire cut.'".
     On discuss { Assert willing({w}_scholar, actor). Set hire({w}_scholar) to 0. }
   }
 --- present carters 2
@@ -268,7 +268,7 @@
   }
   Observe {w}_carters_seen at {w}_stable when able({w}_carters) "A fire burns in an iron basket in the middle of the stable floor. Mules stand in the stalls. A carter is mending a harness with a bone needle, another is asleep on a pile of sacks, and a third stirs a pot and looks you over, without alarm.".
   Topic {w}_carters_ask with {w}_carters "Ask the carters about the stage" when able({w}_carters) once {
-    Says "'It's a good stable,' says the one stirring the pot. 'Forty stalls and a roof that holds. We pay the Stone, naturally. Don't touch the Lady in the hall, she's on a good terms with us. As for the rest,' a shrug, 'if there's coin in it, it's in the hall, and the clever ones know that, and haven't found it.'".
+    Says "'It's a good stable: forty stalls and a roof that holds,' says the one stirring the pot. 'We pay the Stone, naturally, and don't touch the Lady in the hall. If there's coin in it, it's in the hall, and the clever ones haven't found it.'".
   }
 --- present boars 2
   Person {w}_boars "the boars" at {w}_granary {
@@ -288,11 +288,11 @@
   }
   Observe {w}_keeper_seen at {w}_shrine when able({w}_keeper) "The lamp in its bracket is lit. An old woman sits on the bench beside it, her hands in her lap, watching the figure.".
   Topic {w}_keeper_who with {w}_keeper "Ask {{w}_keeper} who the figure is" when able({w}_keeper) once {
-    Says "'The Lady of the Way,' says {{w}_keeper}. 'They waved her on, not down: she only asks you to go well. My grandmother kept her lamp. Keep out of the baths: the floor's weak.' A look at your hands. 'You can leave a coin. You don't have to.'".
+    Says "'The Lady of the Way: she only asks you to go well,' says {{w}_keeper}. 'Keep out of the baths: the floor's weak.' A look at your hands: 'You can leave a coin, but you don't have to.'".
     On discuss { Assert knows(actor, {w}_wayfarer). }
   }
   Topic {w}_keeper_why with {w}_keeper "Ask {{w}_keeper} why she keeps the lamp" when able({w}_keeper) once {
-    Says "'My grandmother kept it, and hers, and none of them ever said why,' says {{w}_keeper}. 'It is what is done. If the Posts came again I should not like them to find the house dark. Do not tell me they won't.'".
+    Says "'My grandmother kept it, and hers, and none of them ever said why,' says {{w}_keeper}. 'It is what is done. If the Posts came again I should not like them to find the house dark.'".
   }
 --- present wolves 1
   Person {w}_wolves "the wolves" at {w}_stable {
@@ -310,26 +310,26 @@
   Observe {w}_forgot_seen at {w}_yard when true "No one has used the stage since the Posts left. A fig tree is growing out of the well-head. The cobbles are almost all moss.".
 --- hook road 2
   Topic {w}_hook with {merchant} "Ask {{merchant}} about the old paved road" when toldMatter({merchant}, actor) and not knows(actor, {w}_named) once {
-    Says "'There's a stretch of the old road out in {where},' says {{merchant}}. 'Paved, like nothing you've seen, and straight. A stage-house at the end of it with the roof still on half. My grandfather said nobody ever got the door of the office open, and there was a lamp in the window on certain nights. I would pay well for the road's own paper, if it was there.'".
+    Says "'There's a stretch of the old road out in {where}, paved and straight, with a stage-house at the end of it,' says {{merchant}}. 'Nobody ever got the door of the office open, and there was a lamp in the window on certain nights. I would pay well for the road's own paper, if it was there.'".
     On discuss { Assert knows(actor, {w}_named). Assert knows(actor, {w}_found). }
   }
 --- hook stone 1
   Topic {w}_hook with {priest} "Ask {{priest}} about the stone with coins in it" when not knows(actor, {w}_named) once {
-    Says "'The numbered stone?' says {{priest}}. 'Everyone knows it. It is at {name}, in {where}. You leave a coin in the dish and you go on safely. It is no part of the faith of {deity}, but I don't forbid it. They were here a very long time before us, whoever they were; I would not say a word against the road.'".
+    Says "'Everyone knows the numbered stone, at {name}, in {where},' says {{priest}}. 'You leave a coin in the dish and you go on safely. It is no part of the faith of {deity}, but I would not say a word against the road.'".
     On discuss { Assert knows(actor, {w}_named). Assert knows(actor, {w}_found). }
   }
 --- hook lamp 1
   Topic {w}_hook with {keeper} "Ask {{keeper}} about the lamp on the old road" when not knows(actor, {w}_named) once {
-    Says "'There's a lamp,' says {{keeper}}, 'at {name}, in {where}. Lit, some nights, on the old paved road, in a house with nobody in it. I don't hold with it, and the carters swear by it. If you see it, go in by the arch. Never by the loft.'".
+    Says "'There's a lamp at {name}, in {where}, lit some nights in a house with nobody in it,' says {{keeper}}. 'I don't hold with it, and the carters swear by it. If you see it, go in by the arch, never by the loft.'".
     On discuss { Assert knows(actor, {w}_named). Assert knows(actor, {w}_found). }
   }
 --- echo carters 1
   Topic {w}_echo with {teller} "Ask {{teller}} about the road in" when toldMatter({teller}, actor) and not knows(actor, {w}_named) once {
-    Says "'Along the old road?' says {{teller}}. 'There is a paved road, God knows from when, that runs straight for no reason, out in {where}. It goes to a stage-house, empty. Some say a ghost keeps the books. I say if it's a ghost, it keeps them well.'".
+    Says "'Along the old road?' says {{teller}}. 'There is a paved road that runs straight for no reason out in {where}, to an empty stage-house. Some say a ghost keeps the books, and keeps them well.'".
     On discuss { Assert knows(actor, {w}_named). Assert knows(actor, {w}_found). }
   }
 --- echo toll 1
   Topic {w}_echo with {teller} "Ask {{teller}} what is on the road" when toldMatter({teller}, actor) and not knows(actor, {w}_named) once {
-    Says "'I came by a place called {name},' says {{teller}}, 'that has a post with a dish on it. The carters pay the dish. I do not know who it's for. I paid, mind you.'".
+    Says "'I came by a place called {name} that has a post with a dish on it,' says {{teller}}. 'The carters pay the dish, and I do not know who it's for. I paid, mind you.'".
     On discuss { Assert knows(actor, {w}_named). }
   }

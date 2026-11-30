@@ -95,10 +95,10 @@
   }
   Observe {w}_hermit_seen at {w}_church when true "A lean-to of branches stands against the altar steps, and a fire is kept in a ring of stones in the nave.".
   Topic {w}_hermit_tells with {w}_hermit "Ask {{w}_hermit} about the brothers" when true once {
-    Says "'They kept the old learning,' says {{w}_hermit}, 'which is to say, they went out to every stone in the country with ink and parchment and copied what was cut on it, and argued for three hundred years over what it meant. Their glossary is in the press in the scriptorium. With it you could read the old stones yourselves. I have, all of them, near enough.'".
+    Says "'They kept the old learning: they copied what was cut on every stone in the country, and argued three hundred years over what it meant,' says {{w}_hermit}. 'Their glossary is in the press in the scriptorium. With it you could read the old stones yourselves.'".
   }
   Topic {w}_hermit_makers with {w}_hermit "Ask {{w}_hermit} about the old people" when true once {
-    Says "'{craft} {belief}' {{w}_hermit} pokes the fire. 'So the brothers worked out, from the stones. They thought the old people were wiser than any since. I think they were only older.'".
+    Says "'{craft} {belief}' {{w}_hermit} pokes the fire. 'So the brothers worked out, from the stones, and thought the old people wiser than any since. I think they were only older.'".
     On discuss { Assert knows(actor, {makersfact}). }
   }
 --- present wisps 1
@@ -115,6 +115,6 @@
   }
 --- hook bells 1
   Topic {w}_hook with {keeper} "Ask {{keeper}} about the ruined abbey" when not knows(actor, {w}_named) once {
-    Says "'{name}, down in {where},' says {{keeper}}. 'No bell in it these three hundred years, and yet on still nights you hear one, once, about midnight. My father heard it. I have not, and I do not want to.'".
+    Says "'{name}, down in {where},' says {{keeper}}. 'No bell in it these three hundred years, and yet on still nights you hear one, once, about midnight. I have not, and I do not want to.'".
     On discuss { Assert knows(actor, {w}_named). Assert knows(actor, {w}_found). }
   }
