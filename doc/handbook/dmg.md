@@ -2094,7 +2094,7 @@ Also kept, without comment: arrival, plea, greeting, greeted, petted, warned, yi
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 1 | 32 | 3 | 4 | 23 | 7 |
+| 1 | 32 | 3 | 6 | 23 | 7 |
 
 #### temperament
 
@@ -2167,6 +2167,12 @@ Plain words for a creature whose place gives it none, by temperament: temper_wor
 *Kyr · query(g: group, c: group)* · `rule:inhabitants.confronts`
 
 A company that yielded to it in a bout (see yields) is not set upon again by it.
+
+#### faced
+
+*Kyr · query()* · `rule:inhabitants.faced`
+
+Whether anyone of a temperament stands where a company does: what every rule a temperament meets the company by asks, said first and asked from the company's place (the few there), so that a watch with no one there asks no more of the rest; asked from the temperaments, every rule had gone through all of them every watch (AX-10).
 
 #### temper_shies
 
@@ -2280,7 +2286,7 @@ The first meeting: a warning stops the company where it stands, whatever it was 
 
 Says: "{?w}"
 
-> When: temperament(?g, ?t); warnsFirst(?t); company(?c); confronts(?g, ?c); not (warned(?g, ?c)); warning(?g, ?w)
+> When: faced(); temperament(?g, ?t); warnsFirst(?t); company(?c); confronts(?g, ?c); not (warned(?g, ?c)); warning(?g, ?w)
 
 > Then: Assert warned(?g, ?c). Assert halts(?g, ?c). Set patience(?g) to (watch(clock) + 1).
 
@@ -2292,7 +2298,7 @@ A keeper of its post bars the way and says so before it strikes: a company that 
 
 Says: "{?w}"
 
-> When: temperament(?g, temper_obedient); company(?c); confronts(?g, ?c); lair(?g, ?p); at(?g, ?p); not (warned(?g, ?c)); warning(?g, ?w)
+> When: faced(); temperament(?g, temper_obedient); company(?c); confronts(?g, ?c); lair(?g, ?p); at(?g, ?p); not (warned(?g, ?c)); warning(?g, ?w)
 
 > Then: Assert warned(?g, ?c). Assert halts(?g, ?c). Set patience(?g) to (watch(clock) + 1).
 
@@ -2312,7 +2318,7 @@ Says: "{?o}"
 
 Says: "{?o}"
 
-> When: temperament(?g, temper_savage); company(?c); confronts(?g, ?c); onslaught(?g, ?o)
+> When: faced(); temperament(?g, temper_savage); company(?c); confronts(?g, ?c); onslaught(?g, ?o)
 
 > Then: Assert assails(?g, ?c).
 
@@ -2332,15 +2338,19 @@ One who moves quietly takes the company through, keeping to the dark, and on by 
 
 > Then: Assert at(actor, farside). Assert tried_steal_by(actor, origin, thruroom, farside).
 
+#### waylaid
+
+*Kyr · query()* · `rule:inhabitants.waylaid`
+
+One that lies in wait gives itself away to a company next door, on a way it can see, before it springs: told once, in its kind's words or its own (the novice covenant: GTR-25's "an ambusher's first page is its blow"). Going on in is the company's choice, and it springs as before on one without keen eyes. Whether one that lies in wait stands next door to a company, asked from the company's place (see faced).
+
 #### temper_betrayed
 
 *Kyr · rule* · `rule:inhabitants.temper_betrayed`
 
-One that lies in wait gives itself away to a company next door, on a way it can see, before it springs: told once, in its kind's words or its own (the novice covenant: GTR-25's "an ambusher's first page is its blow"). Going on in is the company's choice, and it springs as before on one without keen eyes.
-
 Says: "{?s}"
 
-> When: temperament(?g, temper_ambush); company(?c); able(?g); not (routed(?g)); at(?g, ?p); at(?c, ?q); connects(?w, ?q, ?p); visibleTo(?w, ?c); not (tolerates(?g, ?c)); not (betrayed(?g, ?c)); sign(?g, ?s)
+> When: waylaid(); temperament(?g, temper_ambush); company(?c); able(?g); not (routed(?g)); at(?g, ?p); at(?c, ?q); connects(?w, ?q, ?p); visibleTo(?w, ?c); not (tolerates(?g, ?c)); not (betrayed(?g, ?c)); sign(?g, ?s)
 
 > Then: Assert betrayed(?g, ?c).
 
@@ -2350,7 +2360,7 @@ Says: "{?s}"
 
 Says: "{?o}"
 
-> When: temperament(?g, temper_ambush); company(?c); confronts(?g, ?c); not (capable(?c, perception)); not (warned(?g, ?c)); onslaught(?g, ?o)
+> When: faced(); temperament(?g, temper_ambush); company(?c); confronts(?g, ?c); not (capable(?c, perception)); not (warned(?g, ?c)); onslaught(?g, ?o)
 
 > Then: Assert assails(?g, ?c).
 
@@ -2360,7 +2370,7 @@ Says: "{?o}"
 
 Says: "{?w}"
 
-> When: temperament(?g, temper_ambush); company(?c); confronts(?g, ?c); capable(?c, perception); not (warned(?g, ?c)); warning(?g, ?w)
+> When: faced(); temperament(?g, temper_ambush); company(?c); confronts(?g, ?c); capable(?c, perception); not (warned(?g, ?c)); warning(?g, ?w)
 
 > Then: Assert warned(?g, ?c). Assert halts(?g, ?c). Set patience(?g) to (watch(clock) + 1).
 
@@ -2370,7 +2380,7 @@ Says: "{?w}"
 
 Says: "{?o}"
 
-> When: temperament(?g, temper_wary); company(?c); confronts(?g, ?c); refuge(?g, ?r); at(?g, ?r); onslaught(?g, ?o)
+> When: faced(); temperament(?g, temper_wary); company(?c); confronts(?g, ?c); refuge(?g, ?r); at(?g, ?r); onslaught(?g, ?o)
 
 > Then: Assert assails(?g, ?c).
 
@@ -2380,7 +2390,7 @@ Says: "{?o}"
 
 Says: "{?f}"
 
-> When: temperament(?g, temper_wary); company(?c); confronts(?g, ?c); refuge(?g, ?r); not (at(?g, ?r)); flinch(?g, ?f)
+> When: faced(); temperament(?g, temper_wary); company(?c); confronts(?g, ?c); refuge(?g, ?r); not (at(?g, ?r)); flinch(?g, ?f)
 
 > Then: Assert at(?g, ?r).
 
@@ -2390,7 +2400,7 @@ Says: "{?f}"
 
 A tame one greets whoever comes, once, if it is awake: in its own words (Greets), or as its kind does (data/voice/greet.json).
 
-> When: temperament(?g, temper_tame); company(?c); together(?g, ?c); alert(?g); not (greeted(?g, ?c)); not (hostile(?g, ?c))
+> When: faced(); temperament(?g, temper_tame); company(?c); together(?g, ?c); alert(?g); not (greeted(?g, ?c)); not (hostile(?g, ?c))
 
 > Then: Assert greeted(?g, ?c). Assert tolerates(?g, ?c).
 

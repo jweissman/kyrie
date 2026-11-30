@@ -90,6 +90,10 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // A company that yielded to it in a bout (see yields) is not set upon again by it.
   Query confronts(g: group, c: group) means together(g, c) and company(c) and able(g) and not routed(g)
     and not tolerates(g, c) and not assails(g, c) and not captured(g, c) and not yielded(c, g).
+  // Whether anyone of a temperament stands where a company does: what every rule a temperament meets the company by
+  // asks, said first and asked from the company's place (the few there), so that a watch with no one there asks no
+  // more of the rest; asked from the temperaments, every rule had gone through all of them every watch (AX-10).
+  Query faced() means company(?c) and at(?c, ?p) and at(?g, ?p) and temperament(?g, ?t).
 
   // Fear comes first: whatever it fears, brought into its presence, drives it back to its refuge.
   Rule temper_shies when fears(?g, ?k) and company(?c) and together(?g, ?c) and capable(?c, ?k) and able(?g)
@@ -135,7 +139,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   }
   Rule temper_let_go when warned(?g, ?c) and not together(?g, ?c) { Retract warned(?g, ?c). }
   // The first meeting: a warning stops the company where it stands, whatever it was doing, and it must answer.
-  Rule temper_warns when temperament(?g, ?t) and warnsFirst(?t) and company(?c) and confronts(?g, ?c) and not warned(?g, ?c)
+  Rule temper_warns when faced() and temperament(?g, ?t) and warnsFirst(?t) and company(?c) and confronts(?g, ?c) and not warned(?g, ?c)
     and warning(?g, ?w) says "{?w}" {
     Assert warned(?g, ?c). Assert halts(?g, ?c). Set patience(?g) to watch(clock) + 1.
   }
@@ -144,7 +148,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Initially Assert warnsFirst(temper_proud). Initially Assert warnsFirst(temper_seizing).
   // A keeper of its post bars the way and says so before it strikes: a company that has only just come is not fallen
   // on before it can do anything (Gosse's Company's 14, Low Water's 2). Away from its post it does nothing.
-  Rule temper_bars when temperament(?g, temper_obedient) and company(?c) and confronts(?g, ?c) and lair(?g, ?p)
+  Rule temper_bars when faced() and temperament(?g, temper_obedient) and company(?c) and confronts(?g, ?c) and lair(?g, ?p)
     and at(?g, ?p) and not warned(?g, ?c) and warning(?g, ?w) says "{?w}" {
     Assert warned(?g, ?c). Assert halts(?g, ?c). Set patience(?g) to watch(clock) + 1.
   }
@@ -153,7 +157,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     and onslaught(?g, ?o) says "{?o}" {
     Assert assails(?g, ?c). Retract warned(?g, ?c).
   }
-  Rule temper_falls_on when temperament(?g, temper_savage) and company(?c) and confronts(?g, ?c) and onslaught(?g, ?o)
+  Rule temper_falls_on when faced() and temperament(?g, temper_savage) and company(?c) and confronts(?g, ?c) and onslaught(?g, ?o)
     says "{?o}" {
     Assert assails(?g, ?c).
   }
@@ -181,34 +185,37 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // One that lies in wait gives itself away to a company next door, on a way it can see, before it springs: told once,
   // in its kind's words or its own (the novice covenant: GTR-25's "an ambusher's first page is its blow"). Going on in
   // is the company's choice, and it springs as before on one without keen eyes.
-  Rule temper_betrayed when temperament(?g, temper_ambush) and company(?c) and able(?g) and not routed(?g)
+  // Whether one that lies in wait stands next door to a company, asked from the company's place (see faced).
+  Query waylaid() means company(?c) and at(?c, ?q) and connects(?w, ?q, ?p) and at(?g, ?p)
+    and temperament(?g, temper_ambush).
+  Rule temper_betrayed when waylaid() and temperament(?g, temper_ambush) and company(?c) and able(?g) and not routed(?g)
     and at(?g, ?p) and at(?c, ?q) and connects(?w, ?q, ?p) and visibleTo(?w, ?c) and not tolerates(?g, ?c)
     and not betrayed(?g, ?c) and sign(?g, ?s) says "{?s}" {
     Assert betrayed(?g, ?c).
   }
-  Rule temper_springs when temperament(?g, temper_ambush) and company(?c) and confronts(?g, ?c)
+  Rule temper_springs when faced() and temperament(?g, temper_ambush) and company(?c) and confronts(?g, ?c)
     and not capable(?c, perception) and not warned(?g, ?c)
     and onslaught(?g, ?o) says "{?o}" {
     Assert assails(?g, ?c).
   }
-  Rule temper_spotted when temperament(?g, temper_ambush) and company(?c) and confronts(?g, ?c)
+  Rule temper_spotted when faced() and temperament(?g, temper_ambush) and company(?c) and confronts(?g, ?c)
     and capable(?c, perception) and not warned(?g, ?c)
     and warning(?g, ?w) says "{?w}" {
     Assert warned(?g, ?c). Assert halts(?g, ?c). Set patience(?g) to watch(clock) + 1.
   }
-  Rule temper_cornered when temperament(?g, temper_wary) and company(?c) and confronts(?g, ?c)
+  Rule temper_cornered when faced() and temperament(?g, temper_wary) and company(?c) and confronts(?g, ?c)
     and refuge(?g, ?r) and at(?g, ?r)
     and onslaught(?g, ?o) says "{?o}" {
     Assert assails(?g, ?c).
   }
-  Rule temper_slinks when temperament(?g, temper_wary) and company(?c) and confronts(?g, ?c)
+  Rule temper_slinks when faced() and temperament(?g, temper_wary) and company(?c) and confronts(?g, ?c)
     and refuge(?g, ?r) and not at(?g, ?r)
     and flinch(?g, ?f) says "{?f}" {
     Assert at(?g, ?r).
   }
   // A tame one greets whoever comes, once, if it is awake: in its own words (Greets), or as its kind does
   // (data/voice/greet.json).
-  Rule temper_greets when temperament(?g, temper_tame) and company(?c) and together(?g, ?c) and alert(?g)
+  Rule temper_greets when faced() and temperament(?g, temper_tame) and company(?c) and together(?g, ?c) and alert(?g)
     and not greeted(?g, ?c) and not hostile(?g, ?c) {
     Assert greeted(?g, ?c). Assert tolerates(?g, ?c).
   }
