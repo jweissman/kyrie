@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Companions and hirelings
 
+  Scenario: A town's merchant got to know, and asked along for the counter's cover, the counter going too
+    Spec: test/features/character/merchant-along.pin.test.ts
+    In: Character › A town's merchant got to know, and asked along
+    Test: tells where home was, where next and the trade, then comes along for twenty coin, the counter shut
+
   Scenario: walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
     Spec: test/features/character/a-bond-with-the-keeper.pin.test.ts
     In: Character › A bond with the keeper
@@ -118,3 +123,13 @@ Feature: Companions and hirelings
       nearest their people allow to a cleric's, or the peoples' callings widened | OR-2520's walk on s0
     Status: open (29 Nov)
     When: M22-beta, World
+
+  @OR-4572 @P2 @direction
+  Scenario: The reference town's store-keeper got to know, and whether asked along
+    Wanted: The reference town's store-keeper got to know, and whether asked along: a drawn town's merchant can now be
+      asked where home was, where next and the trade, and asked along for twenty coin, the counter going too
+      (test/features/character/merchant-along); the reference game's (Levan at Oakhythe) is not, since the loop is
+      fitted out at that counter. The call to make: getting to know without the hire there, or a second trader who
+      can go | play-1130, 30 November
+    Status: open (30 Nov)
+    When: M22-beta, Game

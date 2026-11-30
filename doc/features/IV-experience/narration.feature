@@ -213,3 +213,15 @@ Feature: Narration
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OR-138
       (doc/architecture/register-archive.md)
     When: re-heard, 29 Nov
+
+  @OR-4570 @P1 @requirement
+  Scenario: Every answer a talk shows held to three sentences, not only the first hour's tables
+    Wanted: Every answer a talk shows held to three sentences, not only the first hour's tables: test/small/answer-length
+      is now a hard limit (none past three, the mean 2.62), but it reads only the Says of data/origins, generation and
+      voice; answers written by the engine (TownMatters, the region's writers), the adventures' talk and a Topic's
+      later Says are not counted, and the trader whose answer scrolled the owner's page (Dayereth, a drawn town's) was
+      not found among them | the owner's play, 30 November; play-1130
+    Status: open (30 Nov)
+    How: acceptance: the census widened to every answer a talk page can show (the engine's own lines and the
+      adventures'), or a walk-based pin that no talk turn of the first minutes over the kept seeds shows past three
+    When: M22-beta, Game

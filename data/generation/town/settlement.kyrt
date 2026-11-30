@@ -69,3 +69,70 @@
     Says "{{keeper}} counts them off on a hand. '{named}. Nobody goes to them that has any sense,' and {{keeper}} tells you how each is come to.".
     On discuss { {!known} Assert knows(actor, {t}_country_told). }
   }
+// merchant: a town's merchant got to know, and asked along (the owner's play, 30 November: "I'd love to travel with this little merchant by my side. I'd fight for her").
+// A Kyr template (see src/world/kyr-template.ts), written for every drawn town's merchant ({t}_merchant; {town} its
+// name; {hire} where the merchant may be asked along). Once the merchant has said what the matter is, three things can
+// be asked of them, each an answer of a few sentences: where home was, where next, and the trade. Each heard is kept
+// by the world (its relation). All three heard, the merchant can be asked along: twenty coin to cover the
+// counter while it is shut, and then they are willing (people.kyr's recruit, at its hire). What the world keeps: the
+// counter goes with them, so the town's shop is shut while they travel with the company.
+--- merchant_home salt
+  Relation {t}_merchant_heard_home(group).
+  Topic {t}_merchant_home with {t}_merchant "Ask {{t}_merchant} where home was" when toldMatter({t}_merchant, actor) once {
+    Says "'The salt coast,' says {{t}_merchant}. 'My mother kept a stall on the harbour wall, and I kept it after her.'".
+    On discuss { Assert {t}_merchant_heard_home(actor). }
+  }
+--- merchant_home mill
+  Relation {t}_merchant_heard_home(group).
+  Topic {t}_merchant_home with {t}_merchant "Ask {{t}_merchant} where home was" when toldMatter({t}_merchant, actor) once {
+    Says "'A mill town upriver,' says {{t}_merchant}. 'I was the miller's youngest, and liked the carts better than the stones.'".
+    On discuss { Assert {t}_merchant_heard_home(actor). }
+  }
+--- merchant_home pack
+  Relation {t}_merchant_heard_home(group).
+  Topic {t}_merchant_home with {t}_merchant "Ask {{t}_merchant} where home was" when toldMatter({t}_merchant, actor) once {
+    Says "'Over the hills,' says {{t}_merchant}. 'I came with a pedlar's pack, and stayed when the pack was empty.'".
+    On discuss { Assert {t}_merchant_heard_home(actor). }
+  }
+--- merchant_road fairs
+  Relation {t}_merchant_heard_road(group).
+  Topic {t}_merchant_road with {t}_merchant "Ask {{t}_merchant} where next" when toldMatter({t}_merchant, actor) once {
+    Says "'South, to the autumn fairs,' says {{t}_merchant}. 'A counter is a fine place to wait, and a poor one to stay.'".
+    On discuss { Assert {t}_merchant_heard_road(actor). }
+  }
+--- merchant_road under
+  Relation {t}_merchant_heard_road(group).
+  Topic {t}_merchant_road with {t}_merchant "Ask {{t}_merchant} where next" when toldMatter({t}_merchant, actor) once {
+    Says "'Under the hills, once,' says {{t}_merchant}. 'Everything I sell comes up from there, and I have never seen it.'".
+    On discuss { Assert {t}_merchant_heard_road(actor). }
+  }
+--- merchant_road out
+  Relation {t}_merchant_heard_road(group).
+  Topic {t}_merchant_road with {t}_merchant "Ask {{t}_merchant} where next" when toldMatter({t}_merchant, actor) once {
+    Says "'Out,' says {{t}_merchant}. 'One more winter behind this counter and I will grow into it.'".
+    On discuss { Assert {t}_merchant_heard_road(actor). }
+  }
+--- merchant_trade worth
+  Relation {t}_merchant_heard_trade(group).
+  Topic {t}_merchant_trade with {t}_merchant "Ask {{t}_merchant} about the trade" when toldMatter({t}_merchant, actor) once {
+    Says "'I buy what lasts, at a fair price,' says {{t}_merchant}. 'I know what a thing is worth before its owner does.'".
+    On discuss { Assert {t}_merchant_heard_trade(actor). }
+  }
+--- merchant_trade news
+  Relation {t}_merchant_heard_trade(group).
+  Topic {t}_merchant_trade with {t}_merchant "Ask {{t}_merchant} about the trade" when toldMatter({t}_merchant, actor) once {
+    Says "'Salt and oil, mostly,' says {{t}_merchant}. 'The news is free, and worth what it costs.'".
+    On discuss { Assert {t}_merchant_heard_trade(actor). }
+  }
+--- merchant_trade bargain
+  Relation {t}_merchant_heard_trade(group).
+  Topic {t}_merchant_trade with {t}_merchant "Ask {{t}_merchant} about the trade" when toldMatter({t}_merchant, actor) once {
+    Says "'I weigh, and I bargain,' says {{t}_merchant}. 'Out in the country, that feeds a company for half the coin.'".
+    On discuss { Assert {t}_merchant_heard_trade(actor). }
+  }
+// All three known: asked along, at the counter's cover; willing then, the company's own recruit asks them in.
+--- merchant_join if hire
+  Topic {t}_merchant_join with {t}_merchant "Ask {{t}_merchant} to come along" when {t}_merchant_heard_home(actor) and {t}_merchant_heard_road(actor) and {t}_merchant_heard_trade(actor) once {
+    Says "'Twenty coin to cover the counter while it is shut,' says {{t}_merchant}. 'Then I come, and I can hold a blade.'".
+    On discuss { Set hire({t}_merchant) to 20. Assert willing({t}_merchant, actor). }
+  }
