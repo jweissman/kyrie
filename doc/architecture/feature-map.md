@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 549 pins (518 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 874 live rows, 290 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 550 pins (519 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 873 live rows, 290 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -986,7 +986,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2442 P3: The embers on the title and in creation stand against a plain light; a volumetric fog behind them…
   - requirement OR-2518 P2: press-1128's ember field (turbulence of a few slow waves, the wind's gusts, sparks thrown up as…
   - direction OR-2901 P3: The encyclopedia's other three cards open pages in the frame, as the callings' does: from the…
-- **Character creation** · represented · 46 met · 17 wanted · 3 defects
+- **Character creation** · represented · 47 met · 16 wanted · 3 defects
   - ✓ asks which black card came into the life's hands, each its face, its price and its gift said plainly
   - ✓ is not asked where the setting offers no card
   - ✓ takes a card, or none, and the card taken is carried from the first
@@ -1032,7 +1032,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ cross-fades one who asks for less motion, the view going out and coming back changed, nothing sliding
   - ✓ each see acts the others do not
   - requirement OR-1211 P1: One path to a protagonist (the owner, 26 November: "the engine should be the only way to generate…
-  - requirement OR-123 P1: No Back in creation: optional choices feel like an irreversible funnel (the owner, 19 November;…
   - requirement OR-153 P1: Perk selection as the last stage of character creation: the owner, "I do think adding perk…
   - direction OR-1083 P2: A feat or perk chosen at every level (the owner: "you want to know feats and perks are chosen at…
   - requirement OR-1273 P2: The sky instrument (the stars at birth) is jerky and not majestic: it wants slow, cool-blue…
@@ -1232,6 +1231,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ draws the sign's twelve three at a time, one More…, and Set out now, at a desk and on a phone
   - ✓ keeps one More… where the step deals again too, and none where its cards are four or fewer
   - ✓ pages no row an engine question has paged, and four at a time what none has
+  - ✓ draws Back past the first step, from the engine's ways out, and none on the first
   - ✓ draws one More… on the screen itself
   - ✓ sounds A, another A, an arpeggio, and A again
   - ✓ keeps a place's piece through a walk round the town, and changes at once for a fight
