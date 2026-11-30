@@ -16,8 +16,10 @@ const drawn = async (opening?: string) => {
   const origin = await PlayTool.given('iscoed', party[0]!);
   const w = await WorldAssembler.assemble('iscoed', NodeBundleSource.shared, { party, origin, ...opening ? { opening } : {} });
   const read = (path: string) => w.source.read(w.source.resolve(path)).catch(() => '');
-  const manifest = JSON.parse(await read('world-iscoed/region/module.json')) as { source: string[] };
-  const region = (await Promise.all(manifest.source.map(f => read(`world-iscoed/region/${f}`)))).join('\n');
+  // The country's files, and its company's part's after them (RegionWriter.part).
+  const sources = await Promise.all(['module.json', 'company.json'].map(async m =>
+    (JSON.parse(await read(`world-iscoed/region/${m}`)) as { source: string[] }).source));
+  const region = (await Promise.all(sources.flat().map(f => read(`world-iscoed/region/${f}`)))).join('\n');
   return { region, origin: await read('world-iscoed/origin/origin.kyr'), opening: await read('world-iscoed/opening/opening.kyr'),
     campaign: JSON.parse(await read(w.path)) as { modules: { id: string }[] } };
 };

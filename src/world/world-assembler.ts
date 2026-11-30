@@ -104,7 +104,8 @@ export class WorldAssembler {
     const contacts = origin ? [] : this.contacts(region, party, seed);
     const slug = seed.replace(/[^A-Za-z0-9]/g, '').slice(0, 24) || 'world', root = `world-${slug}`;
     const files: Record<string, string> = {};
-    const modules: BundleRequest[] = [{ id: RegionWriter.id, bundle: base.resolve(`${root}/region/module.json`) }];
+    // The country, and the company's own part of it after it (RegionWriter.requests: OR-4544).
+    const modules: BundleRequest[] = RegionWriter.requests(root, base);
     // The family an origin makes the protagonist's own are of the protagonist's people: a human mage's brother had
     // been an elf ranger, the town's folk (play 10).
     const family = { own: party[0]!.name, ...origin?.manifest.binder === 'kin' ? { folk: party[0]!.raceId } : {} };

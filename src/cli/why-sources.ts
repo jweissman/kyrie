@@ -52,7 +52,9 @@ export class WhySources {
         const name = relative(NodeBundleSource.root, file);
         own.push((await this.source.read(file)).split('\n').map((text, i) => ({ file: name, line: i + 1, text })));
       }
-      files.set(request.id, [...files.get(request.id) ?? [], ...own]);
+      // A part of a module (ModuleExtension) is read as its host's, whose ids it has.
+      const id = request.under ?? request.id;
+      files.set(id, [...files.get(id) ?? [], ...own]);
     }
     return this.files = files;
   }
