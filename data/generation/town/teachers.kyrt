@@ -47,6 +47,9 @@
     Result "You say it, and the scrivener writes it down. Twice the pen stops to ask how a word is spelled where you come from. It comes to less than you meant. The road was long. You are well. Tell them not to worry. The scrivener sands it, folds it and writes the name of your village on the back. 'A penny,' {{s}_scriv_clerk} says. 'The carrier goes up the valley on Thursdays. Answers come here, under the stone.'".
   }
   Observe {s}_letter_waiting at {s}_scriv when {s}_letter_sent(party) and not {s}_letter_read(party) and watch(clock) >= {s}_letter_at(party) + 144 "Under the stone on the counter, among the letters waiting to be called for, there is one with your name on it. You know the hand.".
+--- scrivenerletter
+  // The letter from home read: the company's, which its letter is (where it begins and why), so written with the
+  // company's own lines for every town but its own (OR-4544).
   Action {s}_read_reply "Have the scrivener read you the letter from home" at {s}_scriv {
     Requires at({s}_scriv_clerk, {s}_scriv) and {s}_letter_sent(actor) and not {s}_letter_read(actor) and watch(clock) >= {s}_letter_at(actor) + 144.
     Time 1.
