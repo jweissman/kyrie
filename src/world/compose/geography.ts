@@ -20,7 +20,10 @@ export class Geography {
     const ref = new Map(Object.entries(region.exports)
       .map(([name, local]) => [local, Geography.id(region.install, name)]));
     const places = module.entities.filter(e => e.space);
-    const company = module.company?.id;
+    // The company it declares; or, in a country made for whoever comes (its company a part installed after it:
+    // ModuleExtension), the party it stands in for, where no company is known yet.
+    const known = ledger.commitments.some(c => c.fact === 'company');
+    const company = module.company?.id ?? (!known && ref.get('party') ? 'party' : undefined);
     if (company && ref.get(company)) { ledger.commit('company', [ref.get(company)!], by); }
     for (const place of places) { this.area(ledger, { place, places, ref }, by); }
     const edges = this.edges(module);

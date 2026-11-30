@@ -102,10 +102,10 @@ export class WorldAssembler {
     const party = origin ? [WorldStart.kit(Origins.protagonist(origin.manifest, (options.party ?? this.fixture)[0]!,
       { chosen: !!options.party, region, placements }))] : options.party ?? this.fixture;
     const contacts = origin ? [] : this.contacts(region, party, seed);
-    const slug = seed.replace(/[^A-Za-z0-9]/g, '').slice(0, 24) || 'world', root = `world-${slug}`;
-    const files: Record<string, string> = {};
-    // The country, and the company's own part of it after it (RegionWriter.requests: OR-4544).
-    const modules: BundleRequest[] = RegionWriter.requests(root, base);
+    const root = `world-${seed.replace(/[^A-Za-z0-9]/g, '').slice(0, 24) || 'world'}`, files: Record<string, string> = {};
+    // The country first, then who comes (the company's part, the start's modules) and the kits, installed into it, so
+    // that the country can be made ahead of who comes (OR-4544).
+    const [country, part] = RegionWriter.requests(root, base), modules = [country!], life: BundleRequest[] = [part!];
     // The family an origin makes the protagonist's own are of the protagonist's people: a human mage's brother had
     // been an elf ranger, the town's folk (play 10).
     const family = { own: party[0]!.name, ...origin?.manifest.binder === 'kin' ? { folk: party[0]!.raceId } : {} };
@@ -114,7 +114,7 @@ export class WorldAssembler {
       root, modules, family, lazy });
     // Where the life begins: its origin, a stock opening chosen ahead of it, and what comes with them (WorldStart).
     const told = await WorldStart.begun(base, origin, options.opening, { seed, region, placements, party, contacts,
-      root, files, modules });
+      root, files, modules: life });
     const path = base.resolve(`${root}.campaign.json`);
     const framework = options.framework === null ? [] : await this.framework(base, region, options.framework);
     const company = { size: party.length, contacts, ...WorldStart.started(told, origin && party[0]) };
@@ -122,14 +122,15 @@ export class WorldAssembler {
     const kits = framework.map(k => ({ ...k, optional: true }));
     // What the inn's count says of the places the kits make their own, written once they are placed (FH-24).
     const written = new OverlayBundleSource(base, files);
-    const held = await RegionHeld.of(region, [...modules, ...kits], { seed, path, source: written, vocabulary });
+    const listed = [...modules, ...life, ...kits];
+    const held = await RegionHeld.of(region, listed, { seed, path, source: written, vocabulary });
     region.told = held.told;
     if (Object.keys(region.told).length) { this.write(region, { files, root, placements, company, vocabulary }); }
     if (options.memorial) { Memorials.remember(options.memorial, files, `${root}/region`); }
     // Its stories' people drawn apart from its own people's names (OR-418: see StoryCasts).
     const names = StoryPeople.held(region, files, `${root}/region/`);
-    files[path] = JSON.stringify({ version: 1, name: region.name, modules: [...modules, ...kits], party, names,
-      calendar: region.calendar, ...lazy.length ? { lazy } : {},
+    files[path] = JSON.stringify({ version: 1, name: region.name, modules: listed, party, names,
+      calendar: region.calendar, ...lazy.length ? { lazy, start: RegionWriter.start(region, company) } : {},
       pitch: { heading: `A company in ${region.name}`, text: `${region.name} is ${RegionWriter.terrain(region.terrain)} `
         + `country, home to ${RegionWriter.peoples(region)}, who keep the faith of ${region.deity}. Nobody hires a `
         + 'company for nothing: listen in the taprooms, at the shrines and on the roads, and go where the trouble is. '

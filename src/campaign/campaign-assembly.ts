@@ -36,20 +36,14 @@ export class CampaignAssembly {
     for (const [i, request] of modules.entries()) {
       if (held.has(request.id)) { continue; }
       await step?.(i, modules.length);
-      if (campaign) { await campaign.install(request, source, false, i === last); continue; }
+      if (campaign) {
+        await campaign.install({ ...request, ...party ? { chosen: party } : {} }, source, false, i === last);
+        continue;
+      }
       const chosen = { party, canonless: manifest.canon === false };
       const draft = await ModuleBundle.load(request, { seed, installed: canon?.campaign.installations,
         party: party?.length, canonless: chosen.canonless, kinds: canon?.module.catalog, vocabulary, names }, source);
-      let first = CampaignAssembly.joined(canon, draft, chosen);
-      // Its parts after it (ModuleExtension: the company's own module, after its country), before the campaign is made
-      // of them: the company is among them.
-      for (const part of modules.filter(r => r.under === request.id)) {
-        const installed = first.campaign!.installations;
-        first = CampaignAssembly.joined(first, await ModuleBundle.load(part, { seed, installed, host: first.module,
-          party: party?.length, canonless: chosen.canonless, kinds: first.module.catalog, vocabulary, names }, source),
-        chosen);
-        held.add(part.id);
-      }
+      const first = CampaignAssembly.joined(canon, draft, chosen);
       // The names its world holds, for what it installs after (see StoryCasts).
       if (names.length) { first.campaign!.names = names; }
       campaign = new Campaign(seed, first, vocabulary, { dated: CanonInstall.dated(manifest) });
@@ -57,7 +51,8 @@ export class CampaignAssembly {
       for (const staged of draft.staged ?? []) { await campaign.install(staged, source, false, i === last); }
       // What it may hold back until the company nears it, held back, the country being in (see PendingPlacements).
       if (at.lazy && manifest.lazy?.length) {
-        const pending = await PendingPlacements.hold(campaign, manifest.lazy, modules, { source, path });
+        const pending = await PendingPlacements.hold(campaign, manifest.lazy, modules,
+          { source, path, start: manifest.start });
         PendingPlacements.keep(campaign, pending);
         for (const r of pending.flatMap(p => p.requests)) { held.add(r.id); }
         last = modules.findLastIndex(r => !held.has(r.id));

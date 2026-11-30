@@ -42,6 +42,8 @@ export interface BundleRequest {
   // The installed module it is a part of (ModuleExtension): named under that one's namespace, drawing on its random
   // identity, compiled against what it declares; installed after it, as no installation of its own.
   under?: string;
+  // The company chosen for the one that declares the company (CompanyChoices), where a campaign assembles it.
+  chosen?: import('../content').CreatureGenerationContext[];
 }
 export interface CampaignManifest {
   version: 1; name: string; modules: BundleRequest[]; party?: import('../content').CreatureGenerationContext[];
@@ -59,6 +61,9 @@ export interface CampaignManifest {
   // How the campaign's kits were composed into it, when it asks for any; what it may hold back until the company nears
   // it (see PendingPlacements).
   composition?: Composed; lazy?: import('./pending-placements').LazyUnit[];
+  // Where the company begins, as the country names it (its town), where its company comes in after the country (a
+  // part: ModuleExtension): what is held back is held by its distance from there.
+  start?: string;
 }
 // A module manifest: the Kyr source files it consists of, the rule modules it is written against, what it imports
 // and exports, and optional DEEM generation. Every region, site, situation and institution is such a module.

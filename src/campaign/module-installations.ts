@@ -17,6 +17,9 @@ import type { Creature } from '../creature';
 import { VenturingSurveys } from './venturing-surveys';
 import { ModuleExtension } from './module-extension';
 import { CompanyFirst } from './company-first';
+import { CompanyChoices } from './company-choices';
+import { EngineDeclarations } from './engine-declarations';
+import type { CreatureGenerationContext } from '../content';
 
 export class ModuleInstallations {
   static catalogAmong(...kinds: (Module['catalog'] | undefined)[]) {
@@ -43,13 +46,15 @@ export class ModuleInstallations {
   // any have joined the company or left it: see Membership) are the campaign's to project, once, through its own
   // projection, when it next asks (Campaign.install): a world assembled from forty modules had projected each one's
   // newcomers as it came in, then everyone twice over at the end (0.5 s of a new life's start).
+  // part: a part joined among its host's own (ModuleExtension), its creatures where its campaign keeps them.
   static populate(next: CampaignInstance & { live?: World }, creatures: CreatureStore,
-    current: Parameters<typeof Membership.live>[1]) {
+    current: Parameters<typeof Membership.live>[1], part = false) {
     const had = new Set(Object.keys(current.inhabitants)), held = new Set(creatures.live.map(c => c.id));
     const actors = next.campaign!.actors.filter(a => !had.has(a.id));
     const added = next.campaign!.creatures.filter(c => !held.has(c.id));
     const catalog = CreatureStore.catalogOf(next.module.catalog);
-    const store = creatures.with(catalog, added.map(entry => this.creature(catalog, entry)));
+    const store = creatures.with(catalog, added.map(entry => this.creature(catalog, entry)),
+      part ? next.campaign!.creatures.map(c => c.id) : undefined);
     const world = next.live ?? new World(next.module, next.world);
     CreatureFacts.initialize(world, actors, store);
     Progression.outcomes(world, next.campaign!);
@@ -109,6 +114,16 @@ export class ModuleInstallations {
   private static completes(draft: ModuleDraft, previous: Module['entities'][number] | undefined,
     entity: Module['entities'][number]): boolean {
     return !!draft.part && !!previous && previous.type === entity.type && !entity.id.includes('__');
+  }
+  // What the engine declares of a draft (EngineDeclarations), among its campaign's kinds, and the company chosen
+  // written into the one that declares it (CompanyChoices).
+  static declared(draft: ModuleDraft, kinds: Module['catalog'], at: { party?: CreatureGenerationContext[];
+    canonless: boolean }) {
+    const catalog = CreatureStore.catalogAmong(kinds, draft.instance.module.catalog);
+    if (at.party && draft.instance.campaign!.actors.some(a => a.player)) {
+      CompanyChoices.apply(draft, at.party, at.canonless, catalog);
+    }
+    EngineDeclarations.declare(draft, catalog);
   }
   // A relation or measure imported (KX-03) is declared by the importer as its definer declares it, or refused: the
   // edge is typed, as an entity's import is held to the type its role names.
@@ -178,16 +193,17 @@ export class ModuleInstallations {
     this.admit(base?.module.entities ?? [], incoming.module, draft);
     const schemas = this.union(prior?.schemas ?? [], addition.schemas!, a => a.id);
     const company = new CompanyFirst(draft, prior?.creatures ?? []);
-    const module = this.joined(base?.module, incoming.module, draft, schemas);
-    module.entities = company.entities(module.entities);
+    const module = company.module(this.joined(base?.module, incoming.module, draft, schemas), incoming.module);
     const conflicts = [...(prior?.conflicts ?? []), ...(addition.conflicts ?? [])];
     const shadows = [...(prior?.shadows ?? []), ...(addition.shadows ?? [])];
-    const definition: CampaignDefinition = { schemas, ...(conflicts.length ? { conflicts } : {}),
+    const definition: CampaignDefinition = { schemas: module.actions, ...(conflicts.length ? { conflicts } : {}),
       ...(shadows.length ? { shadows } : {}), ...(prior?.names ? { names: prior.names } : {}),
       installations: draft.part ? this.joinedTo(prior?.installations ?? [], draft)
         : [...(prior?.installations ?? []), ModuleNamespace.record(draft, elapsed)],
-      actors: this.extended(company.actors([...prior?.actors ?? [], ...addition.actors]), addition.extensions ?? []),
-      creatures: company.creatures([...prior?.creatures ?? [], ...addition.creatures]),
+      actors: this.extended(company.actors(company.among([...prior?.actors ?? [], ...addition.actors],
+        new Set(addition.actors.map(a => a.id)), a => a.id)), addition.extensions ?? []),
+      creatures: company.creatures(company.among([...prior?.creatures ?? [], ...addition.creatures],
+        new Set(addition.creatures.map(c => c.id)), c => c.id)),
       pressures: [...(prior?.pressures ?? []), ...addition.pressures.map(p => ({ ...p, at: elapsed + p.at }))],
       outcomes: [...(prior?.outcomes ?? []), ...addition.outcomes.map(o => ({ ...o, id: `${draft.id}.${o.id}` }))] };
     const actorIds = definition.actors.map(a => a.id), members = definition.actors.flatMap(a => a.members);

@@ -48,10 +48,17 @@ export class CreatureStore {
   // A store with these creatures besides. Records are replaced when they change, never changed where they lie, so
   // the two stores can share the ones they both hold.
   // Of a campaign's kinds as they are now (a module installed brings its own, and creatures who carry them).
-  with(catalog: ItemCatalog, added: Creature[]): CreatureStore {
+  // order: the ids in the order their campaign keeps them, where a module joins among others' rather than after them
+  // (a part among its host's own: CompanyFirst); any other after them, as they were.
+  with(catalog: ItemCatalog, added: Creature[], order?: readonly string[]): CreatureStore {
     const next = new CreatureStore(catalog);
     next.records = new Map(this.records);
     for (const creature of added) { next.insert(creature); }
+    if (order) {
+      const listed = order.filter(id => next.records.has(id)), seen = new Set(listed);
+      next.records = new Map([...listed, ...[...next.records.keys()].filter(id => !seen.has(id))]
+        .map(id => [id, next.records.get(id)!]));
+    }
     return next;
   }
   get(id: string): Creature {
