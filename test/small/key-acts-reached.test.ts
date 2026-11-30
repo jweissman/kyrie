@@ -4,14 +4,19 @@ import type { Frame } from '../../src/creation/protocol';
 import { GlanceStage } from '../../web/reader/stage/glance';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import { Tiny } from '../support/tiny';
+import { Terminal } from '../../src/cli/terminal';
+import { TerminalScene } from '../../src/cli/terminal-scene';
+import { QuestionAsked } from '../../src/frame/question-asked';
+import { ScreenModel } from '../../src/ui/screen-model';
 
 // Key acts not a lens deep, and the places in the scene (AP-07: slip past the hobs, the Gaffer's ledge, a found box,
 // the nest, all under a lens; places only in Go… and not in the scene; re-checked 28 November, after the one menu,
 // OR-1490, and no lens until earned, OR-1491). A first-level company has earned no lens, so nothing it can do waits
 // under one: the place's ways stand among the engine's four, and every act at hand (the cart's, the hatch's two) is
 // on a page of the place's one menu. And the page draws a thing that holds one act as that act, in its own words, not
-// the thing's name (MT-18): the cart is "Lead the horse while he heaves". The engine's question itself still lists the
-// cart by its name, which the terminal and the runner print (OR-2080).
+// the thing's name (MT-18): the cart is "Lead the horse while he heaves". So does the engine's question, by the act's
+// words and its command, so that every client reading it (the terminal, the runner, the Spectrum) says and does it
+// alike (OR-2080: it had listed the cart by its name, the act a press under it).
 const lane = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Place lane "the lane" is room at 0, 1 outdoors.
@@ -44,5 +49,17 @@ describe('the key acts of a place, with no lens earned', () => {
     const four = GlanceStage.offered(app)!.map(a => a.label);
     expect(four).toContain('Lead the horse while he heaves');
     expect(four).not.toContain('the cart');
+  });
+  it('asks a thing that holds one act as that act, by its words and command, and the terminal lists it so', async () => {
+    const t = await Tiny.start(lane, { party, horizon: ['probing'] });
+    const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+    const four = MenuTree.question(framed, { kind: 'place', page: 0 })!.place!;
+    const cart = four.rows.slice(0, four.promoted).find(r => r.id === 't__cart#look')!;
+    expect([cart.label, cart.command]).toEqual(['Lead the horse while he heaves', 'change_thing(t__cart_heave)']);
+    const c = t.campaign, screen = ScreenModel.build(c), leaf = new TerminalScene().leaf(c, screen);
+    const question = QuestionAsked.settle(t.session, MenuTree.framed({ screen, leaf } as unknown as Frame));
+    const first = Terminal.foreground(t.session, leaf.glance, screen, { question }).first.map(l => l.name);
+    expect(first).toContain('Lead the horse while he heaves');
+    expect(first).not.toContain('the cart');
   });
 });

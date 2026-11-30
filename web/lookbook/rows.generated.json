@@ -1431,8 +1431,9 @@
       },
       {
        "id": "t__well#look",
-       "label": "the well",
-       "tone": "thing"
+       "label": "Draw up the bucket",
+       "tone": "thing",
+       "command": "change_thing(t__well_draw)"
       },
       {
        "id": "exit:t__smithy",
@@ -5681,8 +5682,9 @@
       },
       {
        "id": "t__well#look",
-       "label": "the well",
-       "tone": "thing"
+       "label": "Draw up the bucket",
+       "tone": "thing",
+       "command": "change_thing(t__well_draw)"
       },
       {
        "id": "exit:t__smithy",
