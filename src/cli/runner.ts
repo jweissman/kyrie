@@ -11,6 +11,7 @@ import { ScreenModel } from '../ui/screen-model';
 import type { Screen } from '../ui/screen-types';
 import { Typography } from '../presentation/typography';
 import { AimSaid } from '../presentation/aim-said';
+import { ReckonedAhead } from '../presentation/reckoned-ahead';
 import { Undertakings } from '../presentation/undertakings';
 import { Promises } from '../presentation/promises';
 import { TerminalScene, type Turned } from './terminal-scene';
@@ -276,6 +277,15 @@ export class Runner {
   exchange(): Exchange | undefined {
     const c = this.campaign;
     return this.told && Narrator.leaf(c, this.standing.screen, this.told).exchange;
+  }
+  // While the agent reads what was said: the fights an act here could lead to reckoned ahead, as the page's host
+  // reckons them between frames (DangerAhead, OR-4540), so that a step into a foe's room reads its danger kept. Each
+  // fight is the one the turn would play, so nothing said changes; only when it is played.
+  idle(): void {
+    const c = this.campaign;
+    if (!c.running || this.fight.fighting || c.command) { return; }
+    const ahead = ReckonedAhead.of(c);
+    for (let n = 0; n < 400 && ReckonedAhead.next(c, ahead); n++) { /* one fight at a time */ }
   }
   // A line from an agent, answered by what the turn then says, or an error.
   async ask(line: string): Promise<Said | { error: string }> {

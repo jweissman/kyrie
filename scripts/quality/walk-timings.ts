@@ -58,7 +58,7 @@ export class WalkTimings {
     const ahead = await this.madeAhead(o, journey.session);
     Earned.grant(journey.session.campaign);
     const r = new Runner(journey.session);
-    r.said();
+    r.said(); this.reading = 0;
     const begun = performance.now() - t0 - ahead.ms, turns: Turn[] = [], held: number[] = [], depths = new RowDepths();
     this.timing(journey.session.campaign);
     const step = this.stepping();
@@ -66,6 +66,7 @@ export class WalkTimings {
     try {
       for (const line of GoldenWalk.lines()) {
         turns.push(await this.turn(r, line));
+        this.idle(r);
         depths.take(journey.session.told?.question);
         if (turns.length === 1) { held.push(this.heap()); }
       }
@@ -76,6 +77,14 @@ export class WalkTimings {
       ...this.decided(turns), ...this.legged(turns),
       heap: this.kept(held, turns.length), ...this.held(held), ...await this.hosted(),
       wide: { value: wide.intents, note: `of ${wide.rows} rows, ${wide.titles} titles wider than ${wide.width}` } };
+  }
+  // Between turns, as the page's host between frames while the player reads (DangerAhead): the fights an act here
+  // could lead to reckoned ahead (Runner.idle, OR-4540), untimed but counted, so that a turn is the act and its frame.
+  static reading = 0;
+  private static idle(r: Runner): void {
+    const t = performance.now();
+    r.idle();
+    this.reading += performance.now() - t;
   }
   private static async turn(r: Runner, line: string): Promise<Turn> {
     const t = performance.now(), mark = Costs.mark(), from = this.legs.length;
@@ -109,7 +118,7 @@ export class WalkTimings {
     return { turn: { value: Math.round(this.at(all, 0.5)),
       note: `p90 ${Math.round(this.at(all, 0.9))} ms over ${all.length} turns` },
       still: { value: Math.round(this.at(still, 0.5)), note: `over ${still.length} turns setting out on no journey, target 30` },
-      still95: { value: Math.round(this.at(still, 0.95)), note: `the slowest ${Math.round(still.at(-1)!)} ms` } };
+      still95: { value: Math.round(this.at(still, 0.95)), note: `the slowest ${Math.round(still.at(-1)!)} ms; ${Math.round(this.reading)} ms reckoned ahead between turns` } };
   }
   private static decided(turns: Turn[]): Pick<Record<Walked, Reading>, 'decision' | 'decision95'> {
     const acts = this.sorted(turns.filter(t => t.act?.n === 1 && !t.legs.length).map(t => t.act!.ms));

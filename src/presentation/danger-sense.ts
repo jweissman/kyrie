@@ -1,3 +1,4 @@
+import { ModuleWriter } from 'kyr-lang';
 import type { ItemCatalog } from '../item-catalog';
 import { LevelDrain } from '../rules/level-drain';
 import { Canon } from '../canon/canon';
@@ -102,7 +103,8 @@ export class DangerSense {
   private static readonly verdicts = new Map<string, boolean>();
   static readonly grave: ReadonlySet<Danger> = new Set(['grave', 'deadly']);
   // Who would fight, the key their fights are seeded by, and where; none where either side has no one standing.
-  private static setup(campaign: Campaign, group: string) {
+  // ahead: as it would stand were the company where the group is (step): its light, ground and laws there.
+  private static setup(campaign: Campaign, group: string, ahead = false) {
     const read = campaign.readout;
     const foes = this.standing(campaign, Beside.members(campaign.world, read.inhabitants, group));
     const ours = this.standing(campaign, read.partyIds);
@@ -111,7 +113,9 @@ export class DangerSense {
     // So is the level one stands at (drained of some), and what one has used today.
     // And whether the company has a light to fight by where it stands with them: in the dark it had been "easily won"
     // of what nobody could see. A band elsewhere is not reckoned by the light here, which is not the light there.
-    const w = campaign.world, actor = campaign.playerActor;
+    const actor = campaign.playerActor, there = campaign.world.one('at', group);
+    const moved = ahead && actor && there ? [{ kind: 'assert' as const, call: ModuleWriter.call('at', actor, there) }] : [];
+    const w = moved.length ? campaign.world.apply(moved) : campaign.world;
     const together = !!actor && w.one('at', group) === w.one('at', actor);
     const dark = together ? Environment.dark(w, actor, read.partyIds) : {};
     // (The key seeds the trials: a fight in the light is keyed, and so reckoned, as it was before darkness counted.)
@@ -120,7 +124,7 @@ export class DangerSense {
       (c.state.inventory ?? []).filter(i => i.equipped).map(i => i.definition), c.state.daily ?? {}])]);
     // A bout is reckoned as it will be fought, and said to be one: the odds of a sparring bout had read as a killing
     // (the Quiet in the Sky's QIS-04).
-    const place: Place = { ...Environment.encounter(campaign.world, campaign.playerActor, [], group), ...dark,
+    const place: Place = { ...Environment.encounter(w, campaign.playerActor, [], group), ...dark,
       catalog: campaign.catalog };
     return { ours, foes, key, place };
   }
@@ -261,8 +265,51 @@ export class DangerSense {
     }
     return { held: [...laid].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'held' };
   }
-  // One fight played out: whether the company won it, who of it fell, and how hurt it came out.
+  // Each fight played out, kept by its seed (which names the fighters as they stand: see setup), so that a fight
+  // played ahead while the player reads (step, advance) is not played again when the reckoning is asked at the act.
+  private static readonly tried = new Map<string, Trial>();
+  // How many fights not yet played may be played now (step's one; none counted otherwise).
+  private static budget?: number;
   private static trial(ours: Creature[], foes: Creature[], seed: string, place: Place): Trial {
+    // By its seed and where it is fought (the light, the ground, the laws): a fight played ahead where the company
+    // would stand otherwise than it does is not the one it fights.
+    const at = `${seed}|${JSON.stringify({ ...place, catalog: undefined })}`, kept = this.tried.get(at);
+    if (kept) { return kept; }
+    if (this.budget !== undefined && this.budget-- <= 0) { throw DangerSense.pending; }
+    const made = this.fought(ours, foes, seed, place);
+    if (this.tried.size > 2000) { this.tried.clear(); }
+    this.tried.set(at, made);
+    return made;
+  }
+  private static readonly pending = new Error('one fight played; the reckoning goes on at the next step');
+  // One fight more toward the whole reckoning of a group as reckon would make it were the company in its room (the same
+  // fights, in its order), played while the player reads (DangerAhead, OR-4540): whether all are played now. Only the
+  // fights are kept, each by where it is fought: the reckoning is made at the act from them, as it would be (fifteen
+  // fights a foe first met had cost a still turn 60 to 120 ms).
+  static step(campaign: Campaign, group: string): boolean {
+    this.budget = 1;
+    try {
+      const set = this.setup(campaign, group, true);
+      if (set && !this.reckoned.has(set.key)) { this.play(set.ours, set.foes, set.key, set.place); }
+      return true;
+    } catch (e) {
+      if (e === DangerSense.pending) { return false; }
+      throw e;
+    } finally { this.budget = undefined; }
+  }
+  // Those the company could meet a step on: a band with a temper of its own in a place one way from here, not
+  // letting the company be. Reckoned ahead, the step into their room finds the danger already weighed.
+  static near(campaign: Campaign): string[] {
+    const w = campaign.world, actor = campaign.playerActor, here = actor && w.one('at', actor);
+    if (!here || !w.relates('connects') || !w.relates('temperament')) { return []; }
+    const bands = campaign.readout.inhabitants, tolerates = w.relates('tolerates');
+    const beyond = new Set(w.related('connects').filter(c => c.args[1] === here).map(c => c.args[2]!));
+    return [...beyond].flatMap(p => w.relatedTo('at', p).map(r => r.args[0]!))
+      .filter(g => g !== actor && !!bands[g]?.length && w.related('temperament', g).length > 0
+        && !(tolerates && w.related('tolerates', g).some(r => r.args[1] === actor)));
+  }
+  // One fight played out: whether the company won it, who of it fell, and how hurt it came out.
+  private static fought(ours: Creature[], foes: Creature[], seed: string, place: Place): Trial {
     // (The store copies what it is given.)
     const { catalog, ...where } = place, store = new CreatureStore(catalog, [...ours, ...foes]);
     const battle = Battle.encounter(store, [...ours.map(c => ({ creatureId: c.id, team: 'fighters' as const })),
