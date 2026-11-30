@@ -16,7 +16,7 @@ A companion's ancestry adds to their qualities, decides which callings are open 
 - Folk of: forest country, marsh country, mountain country, frost country and desert country
 - Tongue: Common; Westron in what the old kingdom named
 - Names: Agnes, Alys, Annis, Alfric, Aldred, Ambrose, Ash, Wren, Robin
-- Callings: Warrior, Mage, Thief, Cleric, Bard, Ranger, Monk, Mystic
+- Callings: Warrior, Mage, Thief, Cleric, Bard, Ranger, Monk, Mystic, Noble
 - Born with: Humanoid Traits, Fast Learner, Jack of All Trades
 
 +1 against charms, +1 against fear.
@@ -45,7 +45,7 @@ Jack of All Trades: +1 to searching.
 - Folk of: forest country and marsh country
 - Tongue: Quenya
 - Names: Adrie, Birel, Caelynn, Aelar, Beiro, Carric, Ara, Lia, Rolen
-- Callings: Warrior, Thief, Ranger, Bard, Mage
+- Callings: Warrior, Thief, Ranger, Bard, Mage, Noble
 - Born with: Humanoid Traits, Graceful, Keen Senses
 - May not take: Necromancy Specialist
 
@@ -79,7 +79,7 @@ Keen Senses: +4 to searching.
 - Folk of: mountain country, frost country and desert country
 - Tongue: Khuzdul
 - Names: Brannoc, Dagny, Eldis, Adrik, Baern, Brottor, Flint, Cobble, Tarn
-- Callings: Warrior, Cleric
+- Callings: Warrior, Cleric, Noble
 - Born with: Humanoid Traits, Stout Constitution, Enduring
 
 +1 against charms, +1 against fear.
@@ -284,7 +284,7 @@ Jack of All Trades: +1 to searching.
 - Ages: Grown at fourteen; old at sixty.
 - Folk of: marsh country
 - Tongue: Vyrmál
-- Callings: Warrior, Ranger, Thief
+- Callings: Warrior, Ranger, Thief, Noble
 - Born with: Humanoid Traits, Small and Quick, Inquisitive Mind
 
 +1 against charms, +1 against fear.
@@ -314,7 +314,7 @@ Jack of All Trades: +1 to searching.
 - Ages: Grown at fifteen; old at sixty.
 - Lives among others in: forest country and desert country
 - Names: Ember, Haze, Luna, Ash, Cinder, Dusk, Ginger, Jinx, Misty
-- Callings: Warrior, Thief, Ranger, Bard, Mage, Cleric, Monk
+- Callings: Warrior, Thief, Ranger, Bard, Mage, Cleric, Monk, Noble
 - Born with: Humanoid Traits, Graceful, Not How I Remember It
 
 +1 against charms, +1 against fear.
@@ -392,7 +392,7 @@ Keen Senses: +4 to searching.
 - Ages: Grown at ten; old at forty.
 - Lives among others in: mountain country and frost country
 - Names: Aquila, Iris, Kestrel, Orion, Soren, Quill, Plume, Swift, Piper
-- Callings: Warrior, Thief, Ranger, Bard, Mage, Cleric, Monk
+- Callings: Warrior, Thief, Ranger, Bard, Mage, Cleric, Monk, Noble
 - Born with: Humanoid Traits, Graceful, Inquisitive Mind
 
 +1 against charms, +1 against fear.
@@ -821,6 +821,26 @@ A thrust of the will, and a few points of it a day; no armour, but a ward of its
 > **What they are paid.** A mystic is paid for the truth of things: whether a buyer means to pay, or a witness saw what he swears to. It is uncertain work and poorly paid. Most live by a plainer trade and keep the other to themselves.
 
 *Adapted: The 3.5 SRD's Psion (OR-2440), a proof slice of its first three levels in the game's 5e-shaped rules. A d6 hit die for the psion's d4, as the wizard's in 5e; Intelligence its key; power points 2, 6 and 11 at the first three levels with the Intelligence modifier added (the SRD's bonus points, simplified), all back on a long rest (camp_recovery), two on a night in the open, as a rough rest gives one slot; three powers known at first level, Mind Thrust and Inertial Armor and its discipline's own (the seer's Defensive Precognition, the telepath's Empathy), each spending its points as stated. The psion's weapons (club, dagger, crossbows, quarterstaff, shortspear) as the light of those kinds; no armour, and none hinders a power. Its saves are the game's by ability, as every calling's (none is proficient in a save), its Intelligence and Wisdom placed high, and at the second level a held mind (held_mind: better saves against magic and madness), the 5e psion's saves of the mind; Mind Thrust's DC is the SRD's 10 + the power's level + the Intelligence modifier. Past the third level it is not yet the SRD's: a level above keeps the third's points, and the calling traits it takes at the fifth, ninth, thirteenth and seventeenth (fleet, diamond_body, slippery, veteran: a mind a moment ahead, schooled against harm) stand for the psion's higher powers until they are built (OR-2445). Omitted: the other four disciplines, the psicrystal, powers known past the first level, and the world's people drawn to it (drawn: false).*
+
+### Noble
+
+*Kyr · calling* · `class:noble`
+
+- STR 0 · DEX 0 · CON 0 · INT 0 · WIS 0 · CHA 0
+- Hit die: d6
+- Leans on: 
+- Saves: Fortitude best, Will worst
+- Armour: Cloth or leather (light); sets out in clothing
+- Weapons: Blade (light); sets out with a dagger
+- Carries: Nothing of its own
+- Coin: None: a life's purse is the life's, not the calling's
+- Can learn: Persuasion, lore, insight, intimidation
+
+No calling: a house.
+
+> Birth rather than a calling: a house's name, its learning, and a blade worn more than used.
+
+> A noble is born to a house, not trained to a calling. They were taught to read, to be obeyed and to pay; others fight and delve for them, for coin.
 
 ### Specializations
 
@@ -10282,6 +10302,31 @@ Kyr's experience table runs to level 20, as Orsino's does for feats.
 | 15 | 206400 | 13 | — |
 | 16 | 247400 | 12 | — |
 | 17 | 293500 | 12 | Veteran |
+| 18 | 345000 | 11 | — |
+| 19 | 402200 | 11 | — |
+| 20 | 465400 | 10 | — |
+
+### Noble
+
+| Level | Experience | THAC0 | New in kind |
+|---|---|---|---|
+| 1 | 0 | 20 | — |
+| 2 | 1000 | 19 | — |
+| 3 | 3000 | 19 | — |
+| 4 | 6200 | 18 | — |
+| 5 | 10900 | 18 | — |
+| 6 | 17400 | 17 | — |
+| 7 | 26000 | 17 | — |
+| 8 | 37000 | 16 | — |
+| 9 | 50700 | 16 | — |
+| 10 | 67400 | 15 | — |
+| 11 | 87400 | 15 | — |
+| 12 | 111000 | 14 | — |
+| 13 | 138500 | 14 | — |
+| 14 | 170200 | 13 | — |
+| 15 | 206400 | 13 | — |
+| 16 | 247400 | 12 | — |
+| 17 | 293500 | 12 | — |
 | 18 | 345000 | 11 | — |
 | 19 | 402200 | 11 | — |
 | 20 | 465400 | 10 | — |

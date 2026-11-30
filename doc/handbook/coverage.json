@@ -801,7 +801,7 @@
     "faithful": 716,
     "adapted": 432,
     "represented": 4,
-    "kyr": 679,
+    "kyr": 680,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -827,7 +827,7 @@
       "faithful": 3,
       "adapted": 25,
       "represented": 0,
-      "kyr": 1,
+      "kyr": 2,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -1383,6 +1383,13 @@
   {
    "id": "class:mystic",
    "title": "Mystic",
+   "status": "kyr",
+   "book": "phb",
+   "section": "callings"
+  },
+  {
+   "id": "class:noble",
+   "title": "Noble",
    "status": "kyr",
    "book": "phb",
    "section": "callings"
@@ -24657,6 +24664,12 @@
   }
  ],
  "problems": [
+  {
+   "book": "phb",
+   "entry": "class:noble",
+   "kind": "dead levels",
+   "text": "Noble: levels 2–20 bring nothing new in kind."
+  },
   {
    "book": "phb",
    "entry": "trait:feywild",
