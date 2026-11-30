@@ -23,7 +23,7 @@ import { SaveOutcome } from './rules/save-outcome';
 import { Lasting } from './rules/lasting';
 import { Images } from './rules/images';
 import { ConditionAmount } from './rules/condition-amount';
-import { Windup } from './rules/windup';
+import { Windup } from './windup';
 import type { Attribute } from './creature';
 
 const ATTRIBUTES: Attribute[] = ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'];

@@ -1,5 +1,4 @@
-import { Counted } from '../counted';
-import { BandNames } from '../narrative/band-names';
+import { CombatPresenter } from './combat-presenter';
 import type { Telling } from './combat-telling';
 
 // An exchange as told, and what made it a plain blow, where it was one: the blows of one act at one fighter and
@@ -40,11 +39,8 @@ export class FoeVolley {
   private static one(run: Volleyed[], named: (id: string) => string): Telling {
     const first = run[0]!.telling, target = named(run[0]!.plain!.target);
     const hits = run.flatMap(r => r.plain!.hits), misses = run.reduce((n, r) => n + r.plain!.misses, 0);
-    const of = hits.length + misses;
-    const parts = [...misses ? [`${FoeVolley.count(misses, of)} ${misses === 1 ? 'misses' : 'miss'}`] : [],
-      ...hits.length ? [FoeVolley.landed(hits, of)] : []];
-    const who = FoeVolley.who(run.map(r => r.telling.actor!), named);
-    const cause = `${who.said} ${who.many ? 'set' : 'sets'} on ${target}: ${parts.join(', ')}.`;
+    const cause = CombatPresenter.volley([...new Set(run.map(r => r.telling.actor!))].map(named), target,
+      { hits, misses });
     const effect = run.at(-1)!.plain!.fell ? `${target.charAt(0).toUpperCase()}${target.slice(1)} falls.` : '';
     const struck = new Map<string, { id: string; amount: number; hp: number }>();
     for (const s of run.flatMap(r => r.telling.struck ?? [])) {
@@ -53,26 +49,5 @@ export class FoeVolley {
     return { text: [cause, effect].filter(Boolean).join(' '), cause, ...effect ? { effect } : {},
       detail: run.map(r => [r.telling.cause ?? r.telling.text, r.telling.detail].filter(Boolean).join(' ')).join(' '),
       round: first.round, actor: first.actor!, ...struck.size ? { struck: [...struck.values()] } : {} };
-  }
-  // "one misses", "two miss", "both miss", "all three hit".
-  private static count(n: number, of: number): string {
-    if (n === of && n > 1) { return n === 2 ? 'both' : `all ${Counted.words[n] ?? n}`; }
-    return Counted.words[n] ?? String(n);
-  }
-  // "one hits, for 3"; "two hit, for 7"; "one hits, to no harm".
-  private static landed(hits: number[], of: number): string {
-    const sum = hits.reduce((a, b) => a + b, 0), n = hits.length;
-    return `${FoeVolley.count(n, of)} ${n === 1 ? 'hits' : 'hit'}${sum ? `, for ${sum}` : ', to no harm'}`;
-  }
-  // Who set on them: the members of one band of one kind by the kind ("the spirits", of "the first spirit" and "the
-  // second spirit"; "the agile bone hounds", of "the second of the agile bone hounds"), anyone else by name.
-  private static who(actors: string[], named: (id: string) => string): { said: string; many: boolean } {
-    const names = [...new Set(actors)].map(named);
-    const nth = new RegExp(`^the (?:${BandNames.ordinals.join('|')}|last) (of )?`, 'i');
-    const kinds = new Set(names.map(n => n.replace(nth, (_, of?: string) => of ? '' : 'the ')));
-    const [kind] = kinds, banded = names.length > 1 && kinds.size === 1 && names.every(n => nth.test(n));
-    const said = banded ? names.every(n => / of /i.test(n)) ? kind! : `the ${Counted.plural(kind!.replace(/^the /, ''))}`
-      : names.length === 1 ? names[0]! : `${names.slice(0, -1).join(', ')} and ${names.at(-1)!}`;
-    return { said: said.charAt(0).toUpperCase() + said.slice(1), many: names.length > 1 };
   }
 }

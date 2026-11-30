@@ -1,5 +1,5 @@
-import type { CombatEvent, Fighter } from '../model';
-import type { EffectContext } from '../effect-context';
+import type { CombatEvent, Fighter } from './model';
+import type { EffectContext } from './effect-context';
 
 // A heavy blow wound up (an ability with a windup: the she-bear's maul, a mummy's smash): its winder gathers itself
 // for a turn, on its card ("winds up Smash at Wenna"), and lands it on its next. The company can answer it (OR-3304,

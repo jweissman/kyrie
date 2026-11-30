@@ -160,4 +160,24 @@ export class CombatPresenter {
               : 'You are clear of the fight.';
     }
   }
+  // The other side's plain blows in a round at one of the company, as one line (FoeVolley): "The spirits set on
+  // Mildred: one misses, one hits, for 3." Who set on them: the members of one band of one kind by the kind ("the
+  // spirits", of "the first spirit" and "the second spirit"; "the agile bone hounds", of "the second of the agile bone
+  // hounds"), anyone else by name.
+  static volley(names: string[], target: string, blows: { hits: number[]; misses: number }): string {
+    const { hits, misses } = blows, of = hits.length + misses, sum = hits.reduce((a, b) => a + b, 0);
+    const parts = [...misses ? [`${this.howMany(misses, of)} ${misses === 1 ? 'misses' : 'miss'}`] : [],
+      ...hits.length ? [`${this.howMany(hits.length, of)} ${hits.length === 1 ? 'hits' : 'hit'}${sum ? `, for ${sum}`
+        : ', to no harm'}`] : []];
+    const nth = /^the \w+ (of )?/i, kinds = new Set(names.map(n => n.replace(nth, (_, o?: string) => o ? '' : 'the ')));
+    const [kind] = kinds, banded = names.length > 1 && kinds.size === 1 && names.every(n => nth.test(n));
+    const who = banded ? names.every(n => / of /i.test(n)) ? kind! : `the ${Counted.plural(kind!.replace(/^the /, ''))}`
+      : names.length === 1 ? names[0]! : `${names.slice(0, -1).join(', ')} and ${names.at(-1)!}`;
+    return `${who.charAt(0).toUpperCase()}${who.slice(1)} ${names.length > 1 ? 'set' : 'sets'} on ${target}: ${parts.join(', ')}.`;
+  }
+  // "one", "two", "both", "all three".
+  private static howMany(n: number, of: number): string {
+    if (n === of && n > 1) { return n === 2 ? 'both' : `all ${Counted.words[n] ?? n}`; }
+    return Counted.words[n] ?? String(n);
+  }
 }

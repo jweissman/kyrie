@@ -6,7 +6,7 @@ import { CombatProjection } from './combat-projection';
 import { Content } from './content'; import { Expressions } from './expressions';
 import { Effects, type EffectContext } from './effects';
 import { Targeting } from './targeting'; import { Fighting } from './rules/fighting';
-import { Morale } from './rules/morale'; import { Windup, type Staggering } from './rules/windup'; import { ShakingOff } from './rules/shaking-off';
+import { Morale } from './rules/morale'; import { Windup, type Staggering } from './windup'; import { ShakingOff } from './rules/shaking-off';
 import { Tactics } from './tactics'; import { Parley } from './parley'; import { BattleRoll } from './battle-roll';
 import { Quarry } from './quarry'; import { Positions } from './rules/positions'; import { HitDicePool } from './rules/hit-dice-pool';
 import { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
