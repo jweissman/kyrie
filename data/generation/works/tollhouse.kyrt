@@ -89,7 +89,7 @@
   Observe {w}_otters at {w}_quay when true "Otters have a holt among the barge-ribs; one watches you from the water, and goes under without a ripple.".
 --- hook strongroom 2
   Topic {w}_hook with {merchant} "Ask {{merchant}} about the old toll-house" when not knows(actor, {w}_named) once {
-    Says "'{name}, on the water in {where},' says {{merchant}}. 'The princes took their toll there, and the toll went into a strongroom, and nobody I ever heard of got the strongroom open. My grandfather tried, with a crowbar. He said the door laughed at him.'".
+    Says "'{name}, on the water in {where},' says {{merchant}}. 'The princes' toll went into a strongroom there that nobody I ever heard of got open. My grandfather tried with a crowbar, and said the door laughed at him.'".
     On discuss { Assert knows(actor, {w}_named). Assert knows(actor, {w}_found). }
   }
 --- hook lights 1
