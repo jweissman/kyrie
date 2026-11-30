@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Act Three at Lowlight",
+  "pitch": {
+    "heading": "Act Three at Lowlight",
+    "text": "Once in thirty-one years the sea goes out from the Pellmouth Flats and a drowned theatre stands open under the stars. The play inside it has never had its third act. The Bore comes back at an hour the almanac gets wrong."
+  },
+  "modules": [
+    {
+      "id": "lowlight",
+      "bundle": "../adventures/lowlight/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ],
+  "calendar": {
+    "year": 1312,
+    "month": 9,
+    "day": 12
+  },
+  "night": {
+    "falls": 18,
+    "lifts": 6
+  }
+}
