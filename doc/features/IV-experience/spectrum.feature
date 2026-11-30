@@ -688,3 +688,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-embers.pin.test.ts
     In: Interface › The Spectrum's embers
     Test: rises a whole cell a tick, slowly, between the status line and the console line, never on the words' lines
+
+  Scenario: lays out creation's five black cards, the one considered bright
+    Spec: test/features/interface/spectrum-cards.pin.test.ts
+    In: Interface › The cards in the Spectrum
+    Test: lays out creation's five black cards, the one considered bright

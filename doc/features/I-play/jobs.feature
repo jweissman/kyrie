@@ -159,3 +159,8 @@ Feature: Jobs, debts and payoffs
       expedition2-1129, 29 Nov
     Status: open (29 Nov)
     When: M22-beta, Instruments
+
+  Scenario: meets the first return by name and deed, and sends the company down again to a new problem, with ${choice === 'hand' ? 'the Company's hand' : 'the blessing'}
+    Wanted: meets the first return by name and deed, and sends the company down again to a new problem, with ${choice
+      === 'hand' ? 'the Company's hand' : 'the blessing'}
+    Toward: test/features/world/the-second-expedition.pin.test.ts (World › The second expedition: it.todo)
