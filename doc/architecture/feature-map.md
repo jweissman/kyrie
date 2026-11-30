@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 548 pins (517 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 872 live rows, 294 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 548 pins (517 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 873 live rows, 294 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -352,7 +352,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1871 P2: A deep room's scattered coins are not gathered up with the rest of what lies there: they are a…
   - requirement OR-1872 P2: Replenishing is one buy at a time: the delver buys two torches, a ration and a firebomb in four…
   - requirement OR-1874 P2: In the dark, a light is offered once for each kind each of the company carries ("Odile: light a…
-- **Belongings with a history** · represented · 12 met · 6 wanted · 0 defects
+- **Belongings with a history** · represented · 12 met · 7 wanted · 0 defects
   - ✓ raise charisma and wisdom, one carried and two worn, and lend the Fair Face and the Long Frost
   - ✓ Aphrodite: every eye is on you, and whoever knows you forgives you once you are out of sight
   - ✓ Winter: a ration spoils each day, none will join, and the cold keeps you awake
@@ -371,6 +371,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2621 P3: Named wonders still restate a base weapon (the restated-weapon lint's baseline: the Warden's blade…
   - requirement OR-4500 P3: Aphrodite's first price (no one joins while a companion travels with the company:…
   - direction OR-4501 P3: The five black cards' prices and gifts drawn from a few hooks, so that three repeat: Aphrodite's…
+  - requirement OR-4502 P3: Aphrodite's and Winter's daily prices (a ration spoiled, none joining) are asked each day over the…
 - **Lodging and rest** · represented · 6 met · 2 wanted · 2 defects
   - ✓ is rented, keeps what is left in its chest two days, greets the company back, and gives the room's night
   - ✓ has the answer to a letter home sent up to the room's pillow

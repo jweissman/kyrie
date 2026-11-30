@@ -31,7 +31,9 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // groundings 3,429 -> 3,434 and 2,939 -> 2,944, the five questions of the matter (what the Company stands, the hand,
 // the blessing, and each closed), asked as the board is.
 // Both together: groundings 3,429 -> 3,435 and 2,939 -> 2,945, rules 4,863 -> 4,886.
-const kept = { rules: 4886, held: 601, groundings: 3435, nothing: 2945 };
+// Aphrodite and Winter (cards-1129): rules 4,886 -> 4,924, the two cards' daily prices (a ration spoiled, none
+// joining) asked each day though no one in the walk holds them; held to the holder is OR-4502.
+const kept = { rules: 4924, held: 601, groundings: 3435, nothing: 2945 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

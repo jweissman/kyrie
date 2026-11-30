@@ -121,3 +121,13 @@ Feature: Belongings with a history
     Status: open (29 Nov)
     How: direction
     When: M22-beta, Game
+
+  @OR-4502 @P3 @requirement
+  Scenario: A black card's daily price asked only where someone holds the card
+    Wanted: Aphrodite's and Winter's daily prices (a ration spoiled, none joining) are asked each day over the golden
+      walk though no one holds either card: the reads census's rules rose 4,886 -> 4,924 with them (test/reads-census).
+      Hold each card's rules to its holder, so that a card no one has drawn costs nothing | the cards' landing, 30
+      November
+    Status: open (30 Nov)
+    How: the rule held idle on the card's holding (RuleTimers or the rule's own condition)
+    When: M22-beta, Instruments
