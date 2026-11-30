@@ -39,4 +39,15 @@ export class Beside {
   static members(world: World, inhabitants: Read['inhabitants'], group: string): string[] {
     return this.groups(world, group).flatMap(g => inhabitants[g] ?? []);
   }
+  // The bands a company could meet a step on: one with a temper of its own in a place one way from where it stands,
+  // not letting it be (their fight reckoned ahead while the player reads: DangerSense.step, OR-4540).
+  static near(world: World, actor: string | undefined, read: Pick<Read, 'inhabitants'>): string[] {
+    const here = actor && world.one('at', actor);
+    if (!here || !world.relates('connects') || !world.relates('temperament')) { return []; }
+    const tolerates = world.relates('tolerates');
+    const beyond = new Set(world.related('connects').filter(c => c.args[1] === here).map(c => c.args[2]!));
+    return [...beyond].flatMap(p => world.relatedTo('at', p).map(r => r.args[0]!))
+      .filter(g => g !== actor && !!read.inhabitants[g]?.length && world.related('temperament', g).length > 0
+        && !(tolerates && world.related('tolerates', g).some(r => r.args[1] === actor)));
+  }
 }

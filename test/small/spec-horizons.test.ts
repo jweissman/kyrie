@@ -46,7 +46,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 252 → 253: the page and the terminal draw one question (maturity-1129, TB-09), on the kernel.
 // 253 → 254: the second expedition set by the first return (expedition2-1129), on the same and the people.
 // 254 → 255: Aphrodite and Winter, two black cards more (cards-1129), on the arcana.
-const kept = { horizon: 255, rules: 89 };
+// 255 → 256: a band a step on reckoned while the player reads (perf5-1130, OR-4540), on the inhabitants.
+const kept = { horizon: 256, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

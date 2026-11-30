@@ -1,4 +1,3 @@
-import { ModuleWriter } from 'kyr-lang';
 import type { ItemCatalog } from '../item-catalog';
 import { LevelDrain } from '../rules/level-drain';
 import { Canon } from '../canon/canon';
@@ -113,9 +112,7 @@ export class DangerSense {
     // So is the level one stands at (drained of some), and what one has used today.
     // And whether the company has a light to fight by where it stands with them: in the dark it had been "easily won"
     // of what nobody could see. A band elsewhere is not reckoned by the light here, which is not the light there.
-    const actor = campaign.playerActor, there = campaign.world.one('at', group);
-    const moved = ahead && actor && there ? [{ kind: 'assert' as const, call: ModuleWriter.call('at', actor, there) }] : [];
-    const w = moved.length ? campaign.world.apply(moved) : campaign.world;
+    const actor = campaign.playerActor, w = Environment.where(campaign.world, actor, ahead ? group : undefined);
     const together = !!actor && w.one('at', group) === w.one('at', actor);
     const dark = together ? Environment.dark(w, actor, read.partyIds) : {};
     // (The key seeds the trials: a fight in the light is keyed, and so reckoned, as it was before darkness counted.)
@@ -297,16 +294,9 @@ export class DangerSense {
       throw e;
     } finally { this.budget = undefined; }
   }
-  // Those the company could meet a step on: a band with a temper of its own in a place one way from here, not
-  // letting the company be. Reckoned ahead, the step into their room finds the danger already weighed.
+  // Those the company could meet a step on (Beside.near): a band with a temper one way from here.
   static near(campaign: Campaign): string[] {
-    const w = campaign.world, actor = campaign.playerActor, here = actor && w.one('at', actor);
-    if (!here || !w.relates('connects') || !w.relates('temperament')) { return []; }
-    const bands = campaign.readout.inhabitants, tolerates = w.relates('tolerates');
-    const beyond = new Set(w.related('connects').filter(c => c.args[1] === here).map(c => c.args[2]!));
-    return [...beyond].flatMap(p => w.relatedTo('at', p).map(r => r.args[0]!))
-      .filter(g => g !== actor && !!bands[g]?.length && w.related('temperament', g).length > 0
-        && !(tolerates && w.related('tolerates', g).some(r => r.args[1] === actor)));
+    return Beside.near(campaign.world, campaign.playerActor, campaign.readout);
   }
   // One fight played out: whether the company won it, who of it fell, and how hurt it came out.
   private static fought(ours: Creature[], foes: Creature[], seed: string, place: Place): Trial {
