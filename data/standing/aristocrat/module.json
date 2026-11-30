@@ -12,7 +12,6 @@
   "imports": [
     "party",
     "home",
-    "taproom",
     "storekeeper",
     "housekeeper",
     "shrinekeeper"
@@ -32,9 +31,6 @@
     },
     "shrinekeeper": {
       "type": "group"
-    },
-    "taproom": {
-      "type": "place"
     }
   }
 }

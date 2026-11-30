@@ -30,12 +30,11 @@
   Place near "the old place" is room.
   Objective owing_out when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and knows(party, door) toward near "You owe {creditor} {owed(loan)} coin by market day. Under the fallen stones a stair goes down into a barrow: what lies with its dead would pay it.".
 // Come over the hills: where work is heard of is known from the first, and the way to it from the landing (OR-1689).
-// Not for a house's heir, to whom work is beneath them: the aristocrat's own arrival and aim are its standing's.
 --- wanderer
   Entity keeper: group "Whoever keeps the house". Entity stones: fact "Where the old stones are".
   Entity heard: fact "Work is heard of at {inn}". Entity indoor: passage "The way in".
   Initially Assert established(heard). Initially Assert knows(party, heard).
   Initially Assert leadsTo(heard, inn). Initially Assert leadsVia(heard, indoor).
-  Objective work when not been(party, inn) and not genteel(party) toward inn "Go to {inn} and ask after the work in {home} that others will not do.".
-  Rule work_told when at(party, inn) and not knows(party, stones) and not genteel(party) once says "‘Work?’ says {keeper}. ‘Hiring on pays coppers. The tally-board pays better, and all of it is under the woods.’" { }
-  Objective work_woods when been(party, inn) and not knows(party, stones) and not genteel(party) toward inn "Ask {keeper} about the old woods: what pays in {home} comes out of them.".
+  Objective work when not been(party, inn) toward inn "Go to {inn} and ask after the work in {home} that others will not do.".
+  Rule work_told when at(party, inn) and not knows(party, stones) once says "‘Work?’ says {keeper}. ‘Hiring on pays coppers. The tally-board pays better, and all of it is under the woods.’" { }
+  Objective work_woods when been(party, inn) and not knows(party, stones) toward inn "Ask {keeper} about the old woods: what pays in {home} comes out of them.".

@@ -14,11 +14,6 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
     In: Character › A standing chosen at the start
     Test: sets out with the standing chosen, the commoner with a knife and the life made saying so
 
-  Scenario: makes an aristocrat a noble, not asked a heroic calling, and a hero a hero again
-    Spec: test/features/character/standing-chosen.pin.test.ts
-    In: Character › A standing chosen at the start
-    Test: makes an aristocrat a noble, not asked a heroic calling, and a hero a hero again
-
   Scenario: is drawn by the mono page and by the Spectrum as every step is, its four rows and the way out
     Spec: test/features/character/standing-chosen.pin.test.ts
     In: Character › A standing chosen at the start
@@ -97,15 +92,3 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
     Status: open (29 Nov)
     How: a standing's table names its hidden perk chances; designed in direction-2026-11-29-standing.md, not built
     When: M22-beta, creation
-
-  @OR-4573 @P2 @requirement
-  Scenario: An aristocrat set out by address takes no heroic calling either
-    Wanted: An aristocrat set out by address takes no heroic calling either: creation makes the aristocrat a noble
-      (StandingCallings), but a life set out with `--as human/warrior/… --standing aristocrat` (the runner, the terminal,
-      test/features/character/standing-aristocrat and standing-starts) still sets out a warrior born to a house, who
-      buys plate and wears it | play-1130, 30 November
-    Status: open (30 Nov)
-    How: acceptance: the world's start takes the standing's calling whatever the address says (or refuses the pair,
-      as a people refuses a calling), and the aristocrat's pin re-cut for the noble: a crew hired with the house's coin
-      and armour it can wear, its debt met or lost as now
-    When: M22-beta, Game

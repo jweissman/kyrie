@@ -11,8 +11,8 @@ import { FigureMark } from '../../../src/presentation/figure-mark';
 // it), its question, its cards as rows the engine's page at a time (CreationPages, OR-2411: three and More… where
 // there are more, the engine turning the page), each taken as the step says (a hold where it is consequential: read at
 // the first press, taken at the second or a hold), what the lit card is said under them. A step that draws a name has
-// its line to write one in under the rows. Setting out at once and Back, the engine's ways out, rows of their own,
-// last (Back is Escape as well). Creation's instruments (the sky's wheel of signs, the
+// its line to write one in under the rows. Back is Escape; setting out at once, the engine's way out, a row of its own,
+// last. Creation's instruments (the sky's wheel of signs, the
 // people's cards and their book, the entry beside the question) are not drawn: the Spectrum reads the same cards as
 // rows (OR-2412, a separation finding: what the instruments add is the page's, not the step's).
 export class ZxCreation {
@@ -33,7 +33,9 @@ export class ZxCreation {
       chosen: step.chosen === c.id || !!step.picked?.includes(c.id), go: () => ZxCreation.choose(app, step, c.id) }));
     if (page?.more) { rows.push({ id: 'more', label: `${page.more.label} (${page.more.aside})`, go: () => app.opening.turn() }); }
     if (step.roll !== undefined) { rows.push({ id: 'roll', label: step.again ?? 'Other names…', go: () => app.opening.roll() }); }
-    rows.push(...ZxCreation.edges(app, step.edges));
+    for (const e of (step.edges ?? []).filter(x => x.act === 'set-out')) {
+      rows.push({ id: e.id, label: e.label, ...e.say ? { say: e.say } : {}, go: () => app.opening.edge(e.act) });
+    }
     const place = step.place ? [`Step ${step.place.at} of ${step.place.of}`] : [];
     // The engine's page of the step (CreationPages): drawn as it is, never paged again by the frame (OR-2542, OR-2844).
     return { kind: 'page', id: `create:${step.id}:${n}`, head: place, title: ZxPages.plain(step.ask), rows, paged: true,
@@ -44,13 +46,6 @@ export class ZxCreation {
         ...ZxCreation.face(app) } : {},
       // A step of cards with faces (the black cards: the arcana) draws them over the rows (ZxCards.Faces).
       ...step.id === 'card' ? { body: <ZxCards.Faces step={step} /> } : {} };
-  }
-  // The engine's ways out where the making stands (CreationPages.edges, OR-2411), each a row by its act: setting out at
-  // once, and Back, last, past the first step (the owner, 30 November: "Creation has no Back button"; Escape alone
-  // had been it). Another country is the title's to offer, not a row of the first step's.
-  static edges(app: ReaderApp, edges: CreationStep['edges'] = []): ZxRow[] {
-    return [...edges.filter(x => x.act === 'set-out'), ...edges.filter(x => x.act === 'back')]
-      .map(e => ({ id: e.id, label: e.label, ...e.say ? { say: e.say } : {}, go: () => app.opening.edge(e.act) }));
   }
   // A card taken: at a step of many, each one taken or let go and the last going on; a name drawn borne as drawn.
   static choose(app: ReaderApp, step: CreationStep, id: string) {
@@ -77,7 +72,7 @@ export class ZxCreation {
     const review = app.state.creation?.review ?? [];
     const rows: ZxRow[] = [{ id: 'set-out', label: `Set out into ${ZxPages.plain(country)}`, go: app.opening.begin },
       ...review.map(r => ({ id: `review-${r.step}`, label: `${r.head}: ${ZxPages.plain(r.name)}`,
-        go: () => app.opening.to(r.step) })), ...ZxCreation.edges(app, app.state.creation?.edges)];
+        go: () => app.opening.to(r.step) }))];
     return { kind: 'page', id: 'create:go', title: ZxPages.plain(name), rows, lit: 0, ...ZxCreation.face(app),
       lines: [{ text: ZxPages.plain((app.state.creation?.life ?? []).join(' ')) }],
       ...app.state.creation?.back ? { back: () => app.opening.move('back') } : {} };

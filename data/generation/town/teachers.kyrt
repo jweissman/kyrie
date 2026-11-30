@@ -32,7 +32,7 @@
   Person {s}_scriv_clerk "the scrivener" at {s}_scriv { Role "who writes letters for those who cannot". Ancestry {folk}. Peaceable. Manner acerbic. }
   Discovery {s}_scriv_curtain "Behind the scrivener's curtain in {town}, {name} teaches spells, to those who cast them, for coin.".
   Topic {s}_scriv_curtain_asked with {s}_scriv_clerk "Ask {{s}_scriv_clerk} after the older books" when not knows(actor, {s}_scriv_curtain) {
-    Says "{{s}_scriv_clerk} looks at you over the pen for a long moment, then draws the curtain back. 'Not books: better. Mind the step.'".
+    Says "{{s}_scriv_clerk} looks at you over the pen for a long moment, then gets up and draws the curtain back. 'Not books,' {{s}_scriv_clerk} says. 'Better. Mind the step.'".
     On discuss { Assert knows(actor, {s}_scriv_curtain). }
   }
   Person {s}_scriv_reader "{name}" at {s}_scriv_back { Role "who teaches spells, for {fee} coin a lesson". Ancestry {folk}.{!likeness} Peaceable. Pronouns {pronoun}. Manner proud. }

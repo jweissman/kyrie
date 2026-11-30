@@ -1,5 +1,5 @@
 {
-  "why": "The standings a life may begin in, the easiest first (doc/design/direction-2026-11-29-standing.md). Each is a station of the world (data/rules/station.kyr). Each sets the coin in the purse; unsaid, the origin's. Each sets the kit carried; unsaid, the calling's. A calling it names is the only one it takes, in place of the heroic callings (the aristocrat's noble: the owner, 30 November). Known is how well the first town's three know the name. The Kyr of its clocks and its work is standing.kyrt's group of its id. The hero is today's start, what a life set out at once is.",
+  "why": "The standings a life may begin in, the easiest first (doc/design/direction-2026-11-29-standing.md). Each is a station of the world (data/rules/station.kyr). Each sets the coin in the purse; unsaid, the origin's. Each sets the kit carried; unsaid, the calling's. Known is how well the first town's three know the name. The Kyr of its clocks and its work is standing.kyrt's group of its id. The hero is today's start, what a life set out at once is.",
   "default": "hero",
   "standings": [
     {
@@ -36,14 +36,12 @@
       "id": "aristocrat",
       "name": "Aristocrat",
       "line": "Three hundred coin, a known name, and a debt.",
-      "say": "Your house's name opens doors and its coin buys widely. You were raised to be obeyed, not to fight: you hire those who do. On the fifth day its creditor calls for a hundred.",
+      "say": "Your house's name opens doors and its coin buys widely. On the fifth day its creditor calls for a hundred. Working for your keep is beneath you.",
       "coin": 300,
       "known": 1,
-      "calling": "noble",
       "facts": [
         ["Purse", "300 coin"],
-        ["Calling", "None: a house. Others fight and delve for you, for coin"],
-        ["Carries", "A dagger, and the purse that hires the rest"],
+        ["Carries", "Your calling's arms and armour"],
         ["Known to", "The town's people know your house"],
         ["Owes", "100 coin to the house's creditor, called on the fifth day. Unmet, the house's name is lost"],
         ["Beneath you", "Hiring on, and working for your keep"],

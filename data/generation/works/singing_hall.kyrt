@@ -63,7 +63,7 @@
   Observe {w}_still at {w}_hall when true "Nothing moves here but the echoes of yourselves.".
 --- hook song 2
   Topic {w}_hook with {keeper} "Ask {{keeper}} about the cave that sings" when not knows(actor, {w}_named) once {
-    Says "'There is a doorway in a crag out in {where} that sings when the wind is in the north,' says {{keeper}}. '{name}, the old folk called it. Children dare each other to go in, and none go far.'".
+    Says "'There is a doorway in a crag out in {where} that sings when the wind is in the north,' says {{keeper}}. '{name}, the old folk called it. Children dare each other to go in. None of them go far.'".
     On discuss { Assert knows(actor, {w}_named). Assert knows(actor, {w}_found). }
   }
 --- hook echo 1

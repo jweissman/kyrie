@@ -4,7 +4,6 @@ Module standing "An aristocrat" {
   // met, the purse pays it; unmet, the house's name is lost and the life is a commoner's from that evening.
   Entity party: group "You".
   Place home "the town" is room.
-  Place taproom "the house" is room.
   Entity storekeeper: group "the store-keeper". Entity housekeeper: group "the house's keeper". Entity shrinekeeper: group "the shrine's keeper".
   Initially Assert stationOf(party, station_aristocrat).
   Relation named(group).
@@ -12,12 +11,6 @@ Module standing "An aristocrat" {
     Set standingWith(housekeeper, party) to 1. Set standingWith(shrinekeeper, party) to 1. }
   Entity debt: fact "Your house owes its creditor 100 coin. The creditor's man comes for it on the fifth day.".
   Initially Assert established(debt). Initially Assert knows(party, debt).
-  // The heir's aim (the owner, 30 November: "An aristocrat has no heroic callings, but a different starting
-  // situation"): not work, which is beneath a house, but a crew to command, hired; until someone travels with it.
-  Query crewed(g: group) means travelsWith(?r, g).
-  Entity hiring: fact "Those who would go anywhere for coin are found at {taproom}".
-  Initially Assert established(hiring). Initially Assert knows(party, hiring). Initially Assert leadsTo(hiring, taproom).
-  Objective house_crew when stationOf(party, station_aristocrat) and not crewed(party) toward taproom "Hire a crew: at {taproom} there are those who would go anywhere for coin.".
   Relation called(group).
   Objective house_debt when stationOf(party, station_aristocrat) and not called(party) "Keep 100 coin for your house's creditor. His man comes on the fifth day.".
   Event debt_met when watch(clock) >= 576 and not called(party) and stationOf(party, station_aristocrat) and quantity(party, gold) >= 100 "The creditor's man finds you and holds out his hand. You count a hundred coin into it, and he goes." then {

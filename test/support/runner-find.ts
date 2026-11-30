@@ -32,9 +32,9 @@ export class RunnerFind {
         const found = 'error' in at ? undefined : RunnerFind.paged(all, at, label);
         if (found && !('error' in at)) { return { said: at, o: found }; }
       }
-      // Or under their Trade (the engine's question, OR-1451: what is had of them for coin), wherever it stands: a page
-      // down where nothing worth trading leads it (TradeUse).
-      const trading = await r.ask(JSON.stringify({ act: 'focus:trade:on' }));
+      // Or under their Trade (the engine's question, OR-1451: what is had of them for coin).
+      const trading = all(turned).some(x => x.does === 'focus:trade:on')
+        ? await r.ask(JSON.stringify({ act: 'focus:trade:on' })) : undefined;
       // A long counter a page at a time (TradeQuestion, OR-2551).
       const sold = trading && !('error' in trading) ? await TalkWay.paged(r, trading, x => label.test(x.label))
         : undefined;

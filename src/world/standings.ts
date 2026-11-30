@@ -12,7 +12,7 @@ import type { Region, Settlement } from './region-writer';
 // facts of it.
 export interface Standing {
   id: string; name: string; line: string; say: string; coin?: number; kit?: string[]; carries?: string;
-  calling?: string; facts: string[][];
+  facts: string[][];
 }
 
 // The lot a life begins in (the owner, 29 November, evening; doc/design/direction-2026-11-29-standing.md), as the
@@ -66,7 +66,7 @@ export class Standings {
   }
   // What each standing's module is bound to, as its manifest imports them.
   private static readonly imports: Record<string, string[]> = { commoner: ['party', 'home', 'shop', 'storekeeper'],
-    aristocrat: ['party', 'home', 'taproom', 'storekeeper', 'housekeeper', 'shrinekeeper'],
+    aristocrat: ['party', 'home', 'storekeeper', 'housekeeper', 'shrinekeeper'],
     prince: ['party', 'home', 'deep', 'storekeeper', 'housekeeper', 'shrinekeeper'] };
   // Where one of the town's three stands, as the region has them: in their own room, or on the heart.
   private static where(region: Region, home: Settlement, role: 'merchant' | 'innkeeper'): string {

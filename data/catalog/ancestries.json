@@ -18,8 +18,7 @@
         "ranger",
         "monk",
         "mystic",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "playable": true,
       "homeland": "valley",
@@ -59,8 +58,7 @@
         "ranger",
         "bard",
         "mage",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "playable": true,
       "homeland": "woodland",
@@ -100,8 +98,7 @@
       "classes": [
         "warrior",
         "cleric",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "playable": true,
       "homeland": "mountain",
@@ -139,8 +136,7 @@
       "classes": [
         "thief",
         "ranger",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "mountain",
       "attributes": {
@@ -174,8 +170,7 @@
         "warrior",
         "ranger",
         "thief",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "plains",
       "attributes": {
@@ -243,8 +238,7 @@
         "warrior",
         "thief",
         "bard",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "plains",
       "attributes": {
@@ -280,8 +274,7 @@
         "thief",
         "bard",
         "mage",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "mountain",
       "attributes": {
@@ -328,8 +321,7 @@
         "bard",
         "ranger",
         "monk",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "valley",
       "attributes": {
@@ -364,8 +356,7 @@
         "warrior",
         "thief",
         "ranger",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "waste",
       "attributes": {
@@ -406,8 +397,7 @@
         "warrior",
         "ranger",
         "thief",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "marsh",
       "attributes": {
@@ -450,8 +440,7 @@
         "mage",
         "cleric",
         "monk",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "playable": true,
       "homeland": "plains",
@@ -488,8 +477,7 @@
       "classes": [
         "mage",
         "cleric",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "sky",
       "attributes": {
@@ -523,8 +511,7 @@
       "classes": [
         "mage",
         "cleric",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "coast",
       "attributes": {
@@ -563,8 +550,7 @@
         "mage",
         "cleric",
         "monk",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "playable": true,
       "homeland": "sky",
@@ -603,8 +589,7 @@
         "thief",
         "bard",
         "mage",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "sky",
       "attributes": {
@@ -647,8 +632,7 @@
       "size": "large",
       "classes": [
         "warrior",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "waste",
       "attributes": {
@@ -687,8 +671,7 @@
       "classes": [
         "warrior",
         "mage",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "waste",
       "attributes": {
@@ -727,8 +710,7 @@
         "ranger",
         "thief",
         "mage",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "coast",
       "attributes": {
@@ -766,8 +748,7 @@
         "warrior",
         "ranger",
         "cleric",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "coast",
       "attributes": {
@@ -807,8 +788,7 @@
         "warrior",
         "thief",
         "ranger",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "desert",
       "attributes": {
@@ -845,8 +825,7 @@
       "portrait": "pcs/warrior-troll-neither-trolls-i",
       "classes": [
         "warrior",
-        "commoner",
-        "noble"
+        "commoner"
       ],
       "homeland": "woodland",
       "attributes": {

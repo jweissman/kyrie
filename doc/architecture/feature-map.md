@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 552 pins (521 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 877 live rows, 291 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 548 pins (517 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 874 live rows, 290 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -305,10 +305,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The company
 
-- **Companions and hirelings** · represented · 9 met · 9 wanted · 3 defects
+- **Companions and hirelings** · represented · 7 met · 8 wanted · 3 defects
   - ✓ walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
   - ✓ draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
-  - ✓ tells where home was, where next and the trade, then comes along for twenty coin, the counter shut
   - ✓ a companion fights with the weapon she carries, never her fists
   - ✓ her weapon's sale is asked about first, in the runner as on the page
   - ✓ lets the company work for its keep, and then sleep on the house
@@ -321,7 +320,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-386 P3: The owner's "calculations on demand" (OR-307): the folio writes no modifier beside a value, and…
   - requirement OR-2521 P2: A path to companionship with the dealer in what the woods give (Orym on s1938, Finnan on s0), as…
   - requirement OR-2522 P2: A shrine-keeper whose people the setting lets be no cleric (a halfling, as Samwise on s0) joins…
-  - direction OR-4572 P2: The reference town's store-keeper got to know, and whether asked along: a drawn town's merchant…
 - **Each calling with something of its own** · represented · 21 met · 1 wanted · 0 defects
   - ✓ as a warrior: down under the stones, sweeping and cleaving
   - ✓ as a mage: down under the stones, with Light to see by
@@ -385,8 +383,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Trade
 
-- **Markets and prices** · represented · 6 met · 14 wanted · 2 defects
-  - ✓ leads a trader with Trade only for a trade worth making, draws nothing dearer than the purse
+- **Markets and prices** · represented · 4 met · 14 wanted · 2 defects
   - requirement BO-12 P1: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over…
   - requirement OR-1440 P1: Five expeditions on the reference seed prepare and go about much the same way (the economy…
   - direction OR-678 P1: Progression and economy (the owner's playtest, 25 November): little treasure, nothing to spend it…
@@ -988,7 +985,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2442 P3: The embers on the title and in creation stand against a plain light; a volumetric fog behind them…
   - requirement OR-2518 P2: press-1128's ember field (turbulence of a few slow waves, the wind's gusts, sparks thrown up as…
   - direction OR-2901 P3: The encyclopedia's other three cards open pages in the frame, as the callings' does: from the…
-- **Character creation** · represented · 47 met · 16 wanted · 3 defects
+- **Character creation** · represented · 46 met · 17 wanted · 3 defects
   - ✓ asks which black card came into the life's hands, each its face, its price and its gift said plainly
   - ✓ is not asked where the setting offers no card
   - ✓ takes a card, or none, and the card taken is carried from the first
@@ -1034,6 +1031,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ cross-fades one who asks for less motion, the view going out and coming back changed, nothing sliding
   - ✓ each see acts the others do not
   - requirement OR-1211 P1: One path to a protagonist (the owner, 26 November: "the engine should be the only way to generate…
+  - requirement OR-123 P1: No Back in creation: optional choices feel like an irreversible funnel (the owner, 19 November;…
   - requirement OR-153 P1: Perk selection as the last stage of character creation: the owner, "I do think adding perk…
   - direction OR-1083 P2: A feat or perk chosen at every level (the owner: "you want to know feats and perks are chosen at…
   - requirement OR-1273 P2: The sky instrument (the stars at birth) is jerky and not majestic: it wants slow, cool-blue…
@@ -1048,12 +1046,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2900 P3: The Spectrum's making reads a calling's page as the painted page's book does: on mono a calling…
   - requirement OR-3193 P2: The sky's drift between constellations measured in a browser for its frames (dropped frames, the…
   - direction OR-4003 P3: One unusual gift per sign, a global effect and not a stat bump (the owner's play, 18 November)
-- **A standing chosen at the start: commoner, hero, aristocrat, prince** · represented · 9 met · 6 wanted · 1 defects
+- **A standing chosen at the start: commoner, hero, aristocrat, prince** · represented · 8 met · 5 wanted · 0 defects
   - ✓ buys plate and wears it into the fights, is above hiring on, and meets the house's debt
   - ✓ loses the house's name when the purse is spent past the debt, and can be taken on after
   - ✓ asks the standing in a phase of its own, its four by what each holds and owes, taken by a hold
   - ✓ sets out with the standing chosen, the commoner with a knife and the life made saying so
-  - ✓ makes an aristocrat a noble, not asked a heroic calling, and a hero a hero again
   - ✓ is drawn by the mono page and by the Spectrum as every step is, its four rows and the way out
   - ✓ earns a living by the day in the first town, spent and slept, until someone vouches for them
   - ✓ does not offer the First Aims to a commoner who has done two of its parts
@@ -1063,7 +1060,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-3948 P2: An aristocrat's steward and a prince's sworn man-at-arms set out with them (travelsWith from the…
   - requirement OR-3949 P1: The town's reliable quest-giver and its institutions (anchors-1129) each ask `not lowly(party)` of…
   - direction OR-3950 P2: The creation brief's rare draws (catfolk's, Omniscience, the Knight of faith) placed by the…
-  - requirement OR-4573 P2: An aristocrat set out by address takes no heroic calling either: creation makes the aristocrat a…
 - **Openings** · represented · 18 met · 4 wanted · 2 defects
   - ✓ has a drover's lad for the drover, and a bailiff's man for the debtor, each willing to come
   - ✓ holds its beats, by act, in the strict grounds
@@ -1180,7 +1176,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 109 met · 8 wanted · 6 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 108 met · 8 wanted · 6 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1235,7 +1231,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ draws the sign's twelve three at a time, one More…, and Set out now, at a desk and on a phone
   - ✓ keeps one More… where the step deals again too, and none where its cards are four or fewer
   - ✓ pages no row an engine question has paged, and four at a time what none has
-  - ✓ draws Back past the first step, from the engine's ways out, and none on the first
   - ✓ draws one More… on the screen itself
   - ✓ sounds A, another A, an arpeggio, and A again
   - ✓ keeps a place's piece through a walk round the town, and changes at once for a fight
@@ -1288,7 +1283,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 6 met · 19 wanted · 18 defects
+- **Narration** · represented · 6 met · 18 wanted · 18 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1309,7 +1304,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-3132 P3: Not every place opens on what is seen: where a place's lead line has variants in several senses…
   - requirement OR-3133 P1: The axe carried on through the corpus, by how often a line is read (the owner, 29 November: "we…
   - direction OR-4001 P3: Show dice rolls, a setting (the owner, 20 November: "I'd prefer 'how it fell' to be a global…
-  - requirement OR-4570 P1: Every answer a talk shows held to three sentences, not only the first hour's tables:…
 - **Voices and dialogue** · represented · 1 met · 4 wanted · 1 defects
   - ○ two people of different callings and peoples answer the same question in distinct registers
   - requirement OR-362 P2: Voices and dialogue: the capability as its pins hold it (two people of different callings and…

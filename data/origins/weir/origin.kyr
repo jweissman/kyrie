@@ -34,37 +34,37 @@ Module origin "Your aunt's weir" {
     On success { Assert lifted(actor). Assert knows(actor, lifted_once). }
   }
   Topic sell_eels with nest "Sell Nest the creel of eels" when holding(actor, eel_kind) and not sold(actor) once {
-    Says "Nest weighs the creel and counts out three coin. 'Tegwen got four. Tegwen didn't let them sit.'".
+    Says "Nest weighs the creel in one hand. 'Three coin, and I take them to Porthalen myself.' She counts it out. 'Tegwen got four. Tegwen didn't let them sit.'".
     On discuss { Spend eel_kind from actor. Increase quantity(actor, gold) by 3. Assert sold(actor). }
   }
   // Before anything is done she has something to say of what she spoke of, the gate and the weir: spoken to, she had
   // said "Lost?" and had nothing more (cold play 5, CL-36's 7).
   Topic nest_gate with nest "Ask Nest what is wrong with the sea-gate" when not knows(actor, cut) and not knows(actor, shut) once {
-    Says "Nest jerks her chin at the gatehouse. 'The ebb brings the gate down, and the flood lifts it like a door with no latch on it. The spring tide comes in six days.'".
+    Says "'Wrong?' Nest jerks her chin at the gatehouse. 'It comes down on the ebb like it always did. Then the flood lifts it again, like a door with no latch on it. The Rì's engineers come in the summer.' She spits. 'The spring tide comes in six days.'".
   }
   Topic nest_weir with nest "Ask Nest about Tegwen's weir" when not sold(actor) once {
-    Says "'Lift the trap every morning, down the path past her door,' says Nest. 'I'll take what's in it to {town} for three coin a creel. Tegwen got four.'".
+    Says "'Lift the trap every morning, down the path past her door,' says Nest. 'I'll take what's in it to {town} for you. Three coin a creel. Tegwen got four.'".
   }
   // Nest answers what the company finds and does at the gate (cold play 5's 7 and 8: she had nothing to say of the
   // sawn pin, and "Still here. I suppose that's something." to the one who had shut it).
   Topic nest_pin with nest "Tell Nest the pawl's pin was sawn through" when knows(actor, cut) once {
-    Says "'Sawn,' says Nest. 'A boat goes up the sluice-cut at night with no lantern on it. Eel-men don't saw iron.'".
+    Says "Nest stops with her hand on the net. 'Sawn,' she says. 'Then somebody wants that gate open.' She looks down the fen to the sea-bank. 'There's a boat goes up the sluice-cut at night, under the bank, with no lantern on it. I took it for eel-men from {town}. Eel-men don't saw iron.'".
   }
   // Told at once, on coming down from the bank, it was held behind the hamlet's own answer (the gate's).
   Topic nest_shut with nest "Tell Nest the sea-gate shuts" when knows(actor, shut) once {
-    Says "'I heard it stop,' says Nest. 'Half the lane came out to listen to nothing.' She does not thank you, and goes back to her nets.".
+    Says "'I heard it stop,' says Nest. 'Half the lane came out to listen to nothing.' She does not thank you. 'Tegwen would have liked that,' she says, and goes back to her nets.".
     On discuss { Assert nestHeard(actor). }
   }
   // Ifan Rhys is her neighbour on the lane: what was done about his boat is hers to answer, each way once (the
   // defect-centres review's sea-gate increment: three people answering one deed differently: the reeve, Ifan, Nest).
   Topic nest_let with nest "Tell Nest about Ifan Rhys's boat" when letThrough(actor) and not named(actor) once {
-    Says "'He was in at my door with a sack of flour,' says Nest. 'Tegwen let him through once. She said the gate was the Rì's and the children were the lane's.'".
+    Says "'I know,' says Nest. 'He was in at my door with a sack of flour, as if I'd asked for it.' She looks at you sideways. 'Tegwen let him through once. She said the gate was the Rì's and the children were the lane's.'".
   }
   Topic nest_turned with nest "Tell Nest about Ifan Rhys's boat" when turnedBack(actor) and not named(actor) once {
-    Says "'I heard him go back down,' says Nest. 'It is the Rì's gate, and you did what the paper says. It will be a long winter on this lane all the same.'".
+    Says "'I heard him go back down,' says Nest. 'His wife was at the well this morning and did not speak to anyone.' She pulls a net straight. 'It is the Rì's gate. You did what the paper says. It will be a long winter on this lane all the same.'".
   }
   Topic nest_named with nest "Tell Nest about Ifan Rhys's boat" when named(actor) once {
-    Says "Nest does not look up from the net. 'The reeve's men have chalked his boat, and the whole lane knows who went to {town}. I'd not have done it from outside.'".
+    Says "Nest does not look up from the net. 'The reeve's men have chalked his boat,' she says. 'The whole lane knows who went to {town}.' A long pause. 'I'd have done the same, maybe. I'd not have done it from outside.'".
   }
   // The life's own errand (OR-247: the lease was in the pack and never an aim, and the sea-gate's story took the life
   // over): the weir is the company's, and kept by lifting its trap and selling what is in it, Nest's way.

@@ -129,10 +129,8 @@ export interface Catalog {
     figure?: Figure }[];
   // The standings a life may begin in (data/standing/standings.json), where the setting offers them: each by
   // name, what it holds and owes in a line and a sentence, the reference's facts of it, and what it carries in hand
-  // where that is not the calling's weapon (a commoner's knife); and the calling it takes in place of the heroic ones,
-  // where it names one (the aristocrat's: StandingCallings).
-  standings?: { id: string; name: string; line: string; say: string; facts: [string, string][]; carries?: string;
-    calling?: string }[];
+  // where that is not the calling's weapon (a commoner's knife).
+  standings?: { id: string; name: string; line: string; say: string; facts: [string, string][]; carries?: string }[];
   signs: { id: string; name: string; month: string; line: string; stars: number[][]; lines: number[][];
     figure?: string; gifts: { id: string; name: string; text: string; does: string }[]; entry?: CatalogEntry }[];
   campaigns: CampaignChoice[];

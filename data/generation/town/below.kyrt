@@ -33,6 +33,6 @@
   Person {w}_waiting "{name}" at {w} { Role "come down after a brother who went below". Ancestry {folk}. Calling {calling}. Peaceable. Pronouns {he}. }
   Initially Set hire({w}_waiting) to {fee}.
   Topic {w}_waiting_ask with {w}_waiting "Ask {name} whether {he} would come down with you" when true once {
-    Says "'My brother went down at the turn of the year,' says {name}. 'I will come for {fee} coin. If we find him, we bring him up.'".
+    Says "'My brother went down at the turn of the year,' says {name}. 'I have sat on this ledge three nights. I will come for {fee} coin. If we find him, we bring him up.'".
     On discuss { Assert willing({w}_waiting, actor). }
   }

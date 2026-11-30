@@ -27,12 +27,12 @@ Module origin "What is owed" {
   Relation sized(group).
   Topic where_coin with creditor "Ask {creditor} where a person finds fifty coin" when owed(loan) > 0 and not called(actor)
     and not sized(actor) and not capable(actor, lockwork) once {
-    Says "{creditor} snorts. 'Not by honest work, in ten days: the notice by the well has jobs that will keep you fed. For fifty, you go out where nobody else will go, and {keeper} at {inn} hears where.'".
+    Says "{creditor} snorts. 'Not by honest work, in ten days. The notice by the well has jobs that will keep you fed. For fifty, you go out where nobody else will go: {keeper} at {inn} hears where.'".
     On discuss { Assert sized(actor). Assert spoke(actor). }
   }
   Topic where_coin_thief with creditor "Ask {creditor} where a person finds fifty coin" when owed(loan) > 0 and not called(actor)
     and not sized(actor) and capable(actor, lockwork) once {
-    Says "{creditor} looks at your hands, then at the drawer. 'Not in my shop: the notice by the well, if you like your work honest. At {inn}, {keeper} knows places where nobody minds what you take.'".
+    Says "{creditor} looks at your hands, then at the drawer. 'Not in my shop. The notice by the well, if you like your work honest. At {inn}, {keeper} knows places where nobody minds what you take.'".
     On discuss { Assert sized(actor). Assert spoke(actor). }
   }
   // Gone out of the shop, the creditor has been heard: the aim does not go back to the shop on coming in again (the owner,
@@ -41,7 +41,7 @@ Module origin "What is owed" {
   // Asked for, the terms are said; taken, they are kept (the follow-up review asked, and owed five coin more).
   Topic more_time with creditor "Ask {creditor} for five days more" when owed(loan) > 0 and not extended(actor)
     and not termed(actor) and not called(actor) once {
-    Says "{creditor} looks at you for a long moment. 'Five days, and five coin more for the asking. Take it or leave it.'".
+    Says "{creditor} looks at you for a long moment. 'Five days. And five coin more, for the asking. Take it or leave it.'".
     On discuss { Assert termed(actor). Assert spoke(actor). }
   }
   Topic take_time with creditor "Take the five days, for five coin more" when owed(loan) > 0 and termed(actor)
@@ -50,7 +50,7 @@ Module origin "What is owed" {
     On discuss { Assert extended(actor). Increase owed(loan) by 5. }
   }
   Topic pay with creditor "Pay {creditor} what you owe" when owed(loan) > 0 and quantity(actor, gold) >= owed(loan) once {
-    Says "{creditor} counts it twice, and sweeps it into the drawer. 'We're square.' For the first time, a smile.{after}".
+    Says "{creditor} counts it twice, and sweeps it into the drawer. 'We're square.' For the first time, a smile. 'I didn't think you would.'{after}".
     On discuss { Decrease quantity(actor, gold) by owed(loan). Set owed(loan) to 0. Retract inDebtTo(actor, creditor). Assert squared(actor).
       Assert knows(actor, named). Assert knows(actor, found). }
   }

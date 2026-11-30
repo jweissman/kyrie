@@ -252,8 +252,6 @@ export interface CharacterClass {
   defined?: string; becomes?: string; regard?: string; gather?: string; paid?: string;
   name: string; description: string; hitDie: number; attributes: Partial<Record<Attribute, number>>; gold: number;
   abilities: string[]; playable?: boolean; adventuring?: false; skills?: string[];
-  // The standing a calling is born to, and taken by alone (the aristocrat's noble): never a heroic calling.
-  standing?: string;
   // The skills the calling can take up with a level's development, beyond those it starts with: what a warrior or
   // a thief might learn on the road, each opening acts in the world (see Advancement.teachable).
   learns?: string[];

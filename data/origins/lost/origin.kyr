@@ -18,7 +18,7 @@ Module origin "Gone under" {
   Entity told_door: fact "Your sister went in at the door of {work}, where the light gives out, and did not come out.".
   Initially Assert leadsTo(told_door, delving).
   Topic sister with keeper "Ask {keeper} about your sister" when not carries(actor, pin) once {
-    Says "{keeper} is quiet a moment. 'I remember her, laughing about silver with the two of them.' Lower: 'They left her at the door of {work}, where the light gives out.'".
+    Says "{keeper} is quiet a moment. 'I remember her, laughing about silver with the two of them.' Lower: 'They came back alone and drank hard. One said she would not turn back at the door of {work}, where the light gives out, so they left her there. Look at the door.'".
     On discuss { Assert knows(actor, told_door). }
   }
   // What is left of her there: found by one who looks, at the door she went in by, where the innkeeper says to look

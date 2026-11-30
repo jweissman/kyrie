@@ -3,10 +3,7 @@ Module origin "Over the hills" {
   Entity party: group "You".
   Place approach "The way in" is room.
   Observe arrival at approach as fixture when true "{scene}".
-  Observe purpose at approach as feature when watch(clock) < 1 and not genteel(party) "You have come over the hills into {region} with your trade and little else. Any country has work for one who will do what others will not.{hear}".
-  // A house's heir comes on the house's business, not for work (the owner, 30 November: "An aristocrat has no heroic
-  // callings, but a different starting situation"): what is fought or delved for, it hires (its aim is its standing's).
-  Observe purpose_house at approach as feature when watch(clock) < 1 and genteel(party) "You come into {region} on your house's business, with its purse and its name. Others fight and delve for coin: you pay them.".
+  Observe purpose at approach as feature when watch(clock) < 1 "You have come over the hills into {region} with your trade and little else. Any country has work for one who will do what others will not.{hear}".
 {incident}
   Goal false.
 }

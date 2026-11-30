@@ -30,7 +30,7 @@
     Change damp "Help pack fresh turf over the flaring side of the stack" from flaring to damped.
   }
   Topic {m}_burner_ask with {m}_burner "Ask the charcoal-burner about the wood" when not knows(actor, {site}_found) once {
-    Says "'There's {seen} off to the {toward},' says the charcoal-burner. 'Things go in and don't come out, or come out wrong.' And you are told the way, as a burner tells it, by the trees.".
+    Says "'There's {seen} off to the {toward},' says the charcoal-burner, wiping a black hand across a black face. 'Burners don't cut near it. Things go in and don't come out, or come out wrong.' And you are told the way, as a burner tells it, by the trees.".
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
   }
   Topic {m}_burner_thanks with {m}_burner "Tell the charcoal-burner the stack is damped down" when state({m}_stack, damped) and not wildSpent({m}_stack) once {
@@ -88,7 +88,7 @@
   Item {m}_stand_2 "a twist of betony" is betony in {m}_stand hidden until {m}_stand_hid.
   Initially Assert crop({m}_stand_1, {m}_stand). Initially Assert crop({m}_stand_2, {m}_stand).
   Topic {m}_hunter_ask with {m}_hunter "Ask the honey-hunter about the wood" when not knows(actor, {site}_found) once {
-    Says "'Bees don't go {toward}, where there's {seen},' says the honey-hunter. 'Nor do I.' And you are told the way, tree by tree.".
+    Says "'Bees go where they like, so I go where they go,' says the honey-hunter, pushing the sacking up. 'Except {toward}, where there's {seen}. They don't go near it, and nor do I.' And you are told the way, tree by tree.".
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
   }
   Topic {m}_hunter_thanks with {m}_hunter "Tell the honey-hunter the comb is down safe" when state({m}_oak, cut) and not wildSpent({m}_oak) once {
@@ -108,7 +108,7 @@
     Change fetch "Get down to the ledge and bring the cragfast ewe up" from stuck to fetched needing rope or climbing.
   }
   Topic {m}_herd_ask with {m}_herd "Ask the shepherd about the fell" when not knows(actor, {site}_found) once {
-    Says "'You'll want to keep off to the {toward},' says the shepherd. 'There's {seen} over that way, and my dogs won't go near it.' And you are told the way, as a shepherd knows it.".
+    Says "'You'll want to keep off to the {toward},' says the shepherd. 'There's {seen} over that way. My father's dogs wouldn't go near it, nor mine won't.' And you are told the way, as a shepherd knows it.".
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
   }
   Topic {m}_herd_thanks with {m}_herd "Tell the shepherd the cragfast ewe is back with the flock" when state({m}_ewe, fetched) and not wildSpent({m}_ewe) once {
@@ -159,7 +159,7 @@
     Result "The knot holds. The maker lets the kite climb, paying out the string between both hands. 'She used to hold that end,' the maker says. 'Before she grew up.'".
   }
   Topic {m}_maker_way with {m}_maker "Ask what the kite showed beyond the heath" when state({m}_kite, flying) and not knows(actor, {site}_found) once {
-    Says "The maker points {toward}. 'The tail caught on {seen} last spring, and I found steps going down.' The maker shows you where to leave the track.".
+    Says "'There!' The maker points {toward}. 'The tail caught on {seen} last spring. I went after it: steps below the ground, cold air coming up.' The maker shows you where to leave the track.".
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
   }
 >> lead
@@ -175,7 +175,7 @@
     Change free "Wade in and heave the eel-trap out from under the branch" from jammed to freed.
   }
   Topic {m}_eeler_ask with {m}_eeler "Ask the eel-catcher about the fen" when not knows(actor, {site}_found) once {
-    Says "'There's {seen} off to the {toward}, and nobody poles that way that has any sense,' says the eel-catcher. 'But since you ask.' And you are told the way, and which ground bears a foot and which does not.".
+    Says "'Off to the {toward}?' says the eel-catcher. 'There's {seen}. Nobody poles that way that has any sense. But since you ask.' And you are told the way, and which ground bears a foot on the way, and which does not.".
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
   }
   Topic {m}_eeler_thanks with {m}_eeler "Tell the eel-catcher the trap is up out of the channel" when state({m}_trap, freed) and not wildSpent({m}_trap) once {
@@ -214,7 +214,7 @@
     Change pen "Help drive the heifer back through the gap, and stop it with a hurdle" from strayed to penned.
   }
   Topic {m}_hayward_ask with {m}_hayward "Ask the hayward about the country round about" when not knows(actor, {site}_found) once {
-    Says "'Beasts won't graze to the {toward}, where there's {seen} past the last field,' says the hayward. 'Folk from {town} don't go, but there's a way, if you want it.' And you are told it, gate by gate.".
+    Says "'Beasts won't graze to the {toward},' says the hayward. 'There's {seen} that way, past the last field. Folk from {town} don't go, but there's a way, if you want it.' And you are told it, gate by gate as far as the gates go.".
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
   }
   Topic {m}_hayward_thanks with {m}_hayward "Tell the hayward the heifer is back in her field" when state({m}_heifer, penned) and not wildSpent({m}_heifer) once {

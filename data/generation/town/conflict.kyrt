@@ -25,7 +25,7 @@
   Initially Set encounterXp({t}_rooke_men) to 80.
   Observe {t}_rooke_table at {b}_green when not {t}_rooke_end(party) "A trestle table under the well, a ledger open on it, a lead seal on a cord, and, as the light goes, a queue of villagers with their dues in cloth, not speaking.".
   Topic {t}_rooke_dues with {t}_rooke "Ask Maudlin Rooke what the dues are for" when not {t}_rooke_end(party) once {
-    Says "'Somebody keeps the road clear, and somebody must be paid,' says Maudlin Rooke. 'Four crowns a hearth, under the Office's seal. You do not look like a person who has paid.'".
+    Says "'Somebody keeps the road clear, and somebody must be paid,' says Maudlin Rooke. 'I have the Office's seal. Four crowns a hearth.' A smile. 'You do not look like a person who has paid.'".
     On discuss { Assert {t}_rooke_asked(party). }
   }
   Thing {t}_receipt_a "the dues-receipt nailed to the post" at {t}_green {
@@ -60,7 +60,7 @@
   Observe {t}_dues_b at {b}_green when watch(clock) >= 120 and not {t}_rooke_end(party) "A hayrick stands blackened at the edge of the town, and a woman is sweeping the ash from a doorstep into the road without looking up.".
   Relation {t}_rooke_warned(group). Relation {t}_rooke_backed(group).
   Topic {t}_rooke_challenge with {t}_rooke "Tell Maudlin Rooke her seal is a forgery, in front of the queue" when knows(party, {t}_forged) and not {t}_rooke_warned(party) and not {t}_rooke_challenged(party) and not {t}_rooke_bought(party) and not {t}_rooke_end(party) once {
-    Says "Maudlin Rooke does not stop smiling. Behind her two men take their hands out of their belts, and one has a sword. 'You have the length of a breath to say you were mistaken.'".
+    Says "Maudlin Rooke does not stop smiling, which is how you know. 'The gentleman has found a *wing*,' she says to the queue. Behind her two men take their hands out of their belts, and one has a sword, not drawn. 'You have the length of a breath to say you were mistaken.'".
     On discuss { Assert {t}_rooke_warned(party). }
   }
   Topic {t}_rooke_stand with {t}_rooke "Stand by it: the seal is a forgery" when {t}_rooke_warned(party) and not {t}_rooke_backed(party) and not {t}_rooke_challenged(party) and not {t}_rooke_end(party) once {
@@ -68,17 +68,17 @@
     On discuss { Assert {t}_rooke_challenged(party). }
   }
   Topic {t}_rooke_back with {t}_rooke "Say you were mistaken, and go" when {t}_rooke_warned(party) and not {t}_rooke_backed(party) and not {t}_rooke_challenged(party) and not {t}_rooke_end(party) once {
-    Says "'There,' says Maudlin Rooke, and the queue breathes out. 'I shall remember it, and so will they. You will find it a smaller country, after.'".
+    Says "'There,' says Maudlin Rooke, and the queue breathes out. 'That was not so hard.' She turns a page of her ledger. 'I shall remember it, and so will they. You will find it a smaller country, after.'".
     On discuss { Assert {t}_rooke_backed(party). }
   }
   Topic {t}_rooke_buy with {t}_rooke "Tell Maudlin Rooke you will say nothing, for half" when knows(party, {t}_forged) and not {t}_rooke_challenged(party) and not {t}_rooke_bought(party) and not {t}_rooke_end(party) once {
-    Says "'Half,' says Maudlin Rooke, and looks at you as at a good coin. 'Twenty now, and a share each quarter. I shall remember you, and so will my men.'".
+    Says "'Half,' says Maudlin Rooke, and looks at you as at a good coin. 'You are the first who has understood the arrangement.' A purse. 'Twenty now, and a share each quarter. I shall remember you, and so will my men.'".
     On discuss { Assert {t}_rooke_bought(party). Give 20 gold to actor. }
   }
   Objective {t}_rooke_aim_seal when (knows(party, {t}_rec_a) or knows(party, {t}_rec_b) or knows(party, {t}_rec_c)) and not knows(party, {t}_forged) and not {t}_rooke_end(party) toward {t}_manor_muniments "Hold the bailiff's receipt up against the seal on the Hall's old grant: a wheel, or a wheel with a wing.".
   Objective {t}_rooke_aim_act when knows(party, {t}_forged) and not {t}_rooke_end(party) toward {t}_reeve "The bailiff's seal is a forgery: tell {{t}_reeve}, or face her before the queue, or take her price.".
   Topic {t}_rooke_report with {t}_reeve "Tell {{t}_reeve} the bailiff's seal is a forgery" when knows(party, {t}_forged) and not {t}_rooke_reported(party) and not {t}_rooke_end(party) once {
-    Says "{{t}_reeve} puts the receipt in his coat. 'I cannot raise the wardens on a seal, but the castellan's clerk can. It will take days, and once it is said to the right clerk it cannot be hidden.'".
+    Says "{{t}_reeve} puts the receipt in his coat. 'A wheel, and no wing. I cannot raise the wardens on a seal, but the castellan's clerk can. It will take days, and once it is said to the right clerk it cannot be hidden.'".
     On discuss { Assert {t}_rooke_reported(party). }
   }
   Rule {t}_rooke_fall heard at {t}_green when {t}_rooke_reported(party) and watch(clock) >= 72 and not {t}_rooke_end(party) says "A rider in the castellan's colours comes down the road and stops at the well at {bname}; the bailiff's table is gone by dusk, and her men with it, and nobody says where." { Assert {t}_rooke_end(party). }

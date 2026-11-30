@@ -80,7 +80,7 @@
   Observe {t}_wood_above at {t}_green as fixture when true "Above the last field the old woods come down, dark under the hill." teaches {t}_wood_seen.
   // Asked, the one who buys what the woods give asks back, and tells what they know of the woods.
   Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about the old woods" when knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge) once {
-    Says "'Go up by the field path and keep to the old ride,' says {{dealer}}. 'Bring back woundwort: there's a price for it here. Keep out of the holly, where a boar has had two dogs this year.'".
+    Says "'Go up by the field path and keep to the old ride,' says {{dealer}}. 'Bring back woundwort: there's a price for it here. Keep out of the holly, where a boar has had two dogs this year. The old stones are up the ride, where the beeches start. Nobody goes there.'".
     On discuss { Assert knows(actor, {t}_wood_stones_known). }
   }
   // The one who buys what the woods give asks the company in turn (OR-850; src/campaign/put-questions.ts): what brings it
@@ -92,7 +92,7 @@
     On discuss { Assert {t}_wood_met(actor). }
   }
   Topic {t}_wood_why_herbs with {dealer} "Say you have come for what grows there" answering {t}_wood_why when true {
-    Says "'Woundwort, then,' says {{dealer}}. 'It grows on the old ride, in the gap where an oak came down and the sun gets in. Bring it here for a price.'".
+    Says "'Woundwort, then,' says {{dealer}}. 'It grows on the old ride, in the gap where an oak came down and the sun gets in. Bring it here. There's a price for it.'".
     On discuss { Assert knows(actor, {t}_wood_wort). }
   }
   Topic {t}_wood_why_stones with {dealer} "Say you are going up to the old stones" answering {t}_wood_why when true {
@@ -123,7 +123,7 @@
     Otherwise "You call it sorrel. 'Woundwort,' says {{dealer}}. 'See the grey under the leaf? I could teach you to read the woods. Five coin.'".
   }
   Topic {t}_wood_plant_unknown with {dealer} "Say you do not know" answering {t}_wood_plant when true {
-    Says "'Woundwort, for a wound that won't close,' says {{dealer}}. 'I could teach you to read the woods. Five coin.'".
+    Says "'Woundwort,' says {{dealer}}. 'For a wound that won't close. I could teach you to read the woods. Five coin.'".
   }
   Action {t}_wood_lesson(actor: group, pupil: member, site: place) "Pay {{dealer}} 5 coin to teach {pupil} to read the woods" {
     Speaker {dealer}.
@@ -139,7 +139,7 @@
   // shrine-keeper asks before she says what lies under them (and so the place's name, which the old sayings of it and
   // her own grief at the king's door are asked by).
   Topic {t}_wood_burners_told with {dealer} "Ask {{dealer}} why the burners left the woods" when {t}_wood_shown(actor) and not knows(actor, {t}_wood_hut) once {
-    Says "{{dealer}} puts the woundwort down. 'My father's lamp is under the bench in the burners' hut. There's a door cut on the stone, he said.'".
+    Says "{{dealer}} puts the woundwort down. 'My father, the last of the burners, took his lamp up to the old stones one night. He came down with it out, and never lit it again. There's a door cut on the stone, he said, drawn shut for a reason. His lamp's under the bench in the hut.'".
     On discuss { Assert knows(actor, {t}_wood_hut). Assert knows(actor, {t}_wood_mark). }
   }
   // The shrine-keeper tests what the company says it knows of the stones before telling what is under them (OR-851):
@@ -161,7 +161,7 @@
     On discuss { Assert {t}_rite_doubted(actor). Assert knows(actor, {t}_rite_look). }
   }
   Topic {t}_rite_door with {t}_priest "Say a door, drawn shut" answering {t}_rite when true {
-    Says "{{t}_priest} lets out a breath. 'Then you've seen it: between two of the stones a stair goes down, into {site}. Take more light than you think you need.'".
+    Says "{{t}_priest} lets out a breath. 'Then you've seen it. Between two of the stones a stair goes down, into {site}. Take more light than you think you need.'".
     On discuss { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
   }
   Topic {t}_rite_hand with {t}_priest "Say an open hand" answering {t}_rite when true {

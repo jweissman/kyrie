@@ -35,7 +35,7 @@ Module origin "The brothers' errand" {
   // Come in off the road, the town named: the opening had told the letter and never where (its critique).
   Observe arrival at shrine as feature when watch(clock) < 1 "{homename} is smaller than the brothers said. You ask the way to the {priestly}, and go in.".
   Topic give_letter with priest "Give {priest} the brothers' letter" when expects(priest, actor) once {
-    Says "{priest} reads it twice by the door. 'The old Prior's hand: there is a bed in the back. {work} is out in {where}; go in daylight, and take the shrine's rope.'".
+    Says "{priest} reads it twice by the door. 'The old Prior's hand. There is a bed in the back. {work} is out in {where}. Go in daylight, and take the shrine's rope: the old places were not built to be walked into.'".
     On discuss { Retract expects(priest, actor). Assert delivered(actor). Assert knows(actor, found). Assert offers(priest, bed).
       Assert knows(actor, rope_handed). Give shrine_rope to actor. }
   }

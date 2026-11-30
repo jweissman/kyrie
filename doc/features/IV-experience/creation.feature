@@ -189,9 +189,6 @@ Feature: Character creation
       'creation's Back / Set out now words' was about their idiom, this about the way back itself)
     Status: open (19 Nov)
     When: M22, lead
-    Spec: test/features/interface/spectrum-making.pin.test.ts
-    In: Interface › One More… on a step of the Spectrum's making
-    Test: draws Back past the first step, from the engine's ways out, and none on the first
 
   @OR-153 @P1 @requirement
   Scenario: Perk selection as the last stage of character creation

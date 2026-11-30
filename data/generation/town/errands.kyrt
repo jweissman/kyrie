@@ -10,7 +10,7 @@
   Initially Assert leadsTo({r}_willows, {to}).
 --- willowask
   Topic {r}_where with {r} "Ask {name} where willow grows" when not knows(actor, {r}_willows) {
-    Says "'Willow? There's a good stand on {places},' says {name}. 'Strip the bark, not the wood.'".
+    Says "'Willow? By the water, same as everywhere,' says {name}. 'There's a good stand on {places}. Strip the bark, not the wood.'".
     On discuss { Assert knows(actor, {r}_willows). }
   }
 --- strayed
@@ -21,12 +21,12 @@
 --- road
   // Up the road to {other}.
   Topic {r}_goat with {r} "Ask {name} what the matter is" when not cameHome({goat}) once {
-    Says "'{goatname} has had her tether through again,' says {name}. 'She'll be off up the road to {other}, eating somebody's hedge. If you see her, bring her home.'".
+    Says "'{goatname} has had her tether through again,' says {name}. 'She'll be off up the road to {other}, eating somebody's hedge. If you see her, bring her home. She comes for anyone who walks like they mean it.'".
   }
 --- garden
   // Where no road is free for her: in the town.
   Topic {r}_goat with {r} "Ask {name} what the matter is" when not cameHome({goat}) once {
-    Says "'{goatname} has had her tether through again,' says {name}. 'She will be in somebody's garden. If you see her, bring her home.'".
+    Says "'{goatname} has had her tether through again,' says {name}. 'She will be in somebody's garden. If you see her, bring her home. She comes for anyone who walks like they mean it.'".
   }
 --- home
   Rule {goat}_thanks heard near {r} when cameHome({goat}) and not grateful({r}, party) says "{name} catches {goatname}'s broken tether and ties it twice. 'Thank you. Here.' A coin, warm from a pocket." {
@@ -35,7 +35,7 @@
   // Someone needs a thing the shop sells ({wants} its kind, {thing} what they call it), and pays for it brought.
   Initially Assert wants({r}, {wants}).
   Topic {r}_wants with {r} "Ask {name} what the matter is" when not grateful({r}, party) once {
-    Says "'I need a {thing} and I can't go for one,' says {name}. 'If you can get one, I'd pay you back and a bit over.'".
+    Says "'I need a {thing} and I've no time to go for one,' says {name}. 'If you can get one, I'd pay you back and a bit over.'".
   }
   Rule {r}_thanks heard near {r} when keeps({r}, ?g) and not grateful({r}, party) says "'That's the one,' says {name}, and pays you for it and a coin besides." {
     Assert grateful({r}, party). Increase quantity(party, gold) by price(?g). Increase quantity(party, gold) by 1. }

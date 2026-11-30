@@ -171,17 +171,17 @@
   Relation {t}_u_apprentice_kept(entity). Relation {t}_u_apprentice_fled(entity).
   Measure {t}_u_store_given_at(group). Measure {t}_u_thanked_at(group).
   Topic {t}_u_apprentice_job_ask with {t}_merchant "Ask {{t}_merchant} about the rats in the corn-store" when (toldMatter({t}_merchant, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_store)) and not {t}_u_given({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job) once {
-    Says "'Rats,' says {{t}_merchant}: 'a sack a night, and never a hole gnawed.' At the shelves the apprentice stops, then starts again. A key comes off a nail: 'Find where they get in under the trapdoor, for ten coin and a lantern.'".
+    Says "'Rats,' says {{t}_merchant}. 'A sack a night, and never a hole gnawed.' At the shelves the apprentice stops, then starts again. A key comes off a nail. 'There's a trapdoor in the floor: find where they get in. Ten coin, and a lantern.'".
     On discuss { Assert knows(actor, {t}_u_apprentice_job). Assert {t}_u_given({t}_u_apprentice_job). Give corn_store_key to actor. Assert keyholder(actor, {t}_u_store_lock). Set {t}_u_store_given_at({t}_merchant) to watch(clock). }
   }
   Topic {t}_u_apprentice_rats with {t}_u_apprentice "Ask the apprentice about the rats" when knows(actor, {t}_u_apprentice_job) and not {t}_u_apprentice_caught({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job) once {
-    Says "'Rats,' says the apprentice, to the shelf. 'Big ones. I'd not go down there at night.'".
+    Says "'Rats,' says the apprentice, to the shelf. 'Big ones. I'd not go down there, me. Not at night.'".
   }
   Observe {t}_u_apprentice_path at {t}_u_cellar as sign when not knows(party, {t}_u_apprentice_swept) and not {t}_u_done({t}_u_apprentice_job) "There are no droppings in the spilled grain, and no gnawing on the stair. A broom has swept a path through it to a hole in the far wall." teaches {t}_u_apprentice_swept.
   Observe {t}_u_apprentice_greased at {t}_u_store as sign noticed by lockwork when not knows(party, {t}_u_apprentice_bolt) and not {t}_u_done({t}_u_apprentice_job) "The trapdoor's bolt is greased, and the grease is new. Rats do not grease bolts." teaches {t}_u_apprentice_bolt.
   Observe {t}_u_apprentice_by_day at {t}_u_cellar when knows(party, {t}_u_apprentice_swept) and not dark() and not {t}_u_apprentice_caught({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job) "Whoever sweeps the path comes when the town is asleep: the grain on it is fresh-spilled since last night.".
   Topic {t}_u_apprentice_dawn with {t}_innkeeper "Ask {{t}_innkeeper} about the corn-store's rats" when knows(actor, {t}_u_apprentice_job) and not knows(actor, {t}_u_apprentice_landing) and not {t}_u_done({t}_u_apprentice_job) once {
-    Says "{{t}_innkeeper} snorts. 'Twice this week there were sacks on the landing at dawn, going into a boat with a ring painted on its bow. Rats don't row.'".
+    Says "{{t}_innkeeper} snorts. 'Rats? I'm up before light. Twice this week there were sacks on the landing at dawn, going into a boat with a ring painted on its bow. Rats don't row.'".
     On discuss { Assert knows(actor, {t}_u_apprentice_landing). }
   }
   // The crux: a night's watch in the cellar, for whoever has seen that it is no rat.
@@ -222,17 +222,17 @@
     On discuss { Increase quantity(actor, gold) by 6. Give lantern to actor. Assert {t}_u_paid({t}_u_apprentice_job). Retract knows(actor, {t}_u_apprentice_job). }
   }
   Topic {t}_u_apprentice_late with {t}_merchant "Tell {{t}_merchant} what was taking the grain" when {t}_u_apprentice_fled({t}_u_apprentice_job) and not {t}_u_paid({t}_u_apprentice_job) and (knows(actor, {t}_u_apprentice_swept) or knows(actor, {t}_u_apprentice_bolt) or knows(actor, {t}_u_apprentice_landing)) once {
-    Says "'Gone in the night, and you knew it was no rat,' says {{t}_merchant}. Four coin come across the counter, and no lantern. 'For knowing.'".
+    Says "'The lad,' says {{t}_merchant}. 'Gone in the night, and you knew it was no rat.' Four coin come across the counter, and no lantern. 'For knowing.'".
     On discuss { Increase quantity(actor, gold) by 4. Assert {t}_u_paid({t}_u_apprentice_job). Retract knows(actor, {t}_u_apprentice_job). }
   }
   // What the house came to, read after by the merchant, the innkeeper and the lad himself (the study's consequence
   // by approach): the lad marched up is gone, and the merchant does the tally; kept, he is a friend who knows the drain.
   Topic {t}_u_apprentice_favour with {t}_merchant "Ask {{t}_merchant} how the corn-store is keeping" when grateful({t}_merchant, actor) and {t}_u_apprentice_exposed({t}_u_apprentice_job) and watch(clock) >= {t}_u_thanked_at({t}_merchant) + 72 once {
-    Says "'I keep the tally myself now,' says {{t}_merchant}. A candle and a flask of oil come across the counter. 'No charge.'".
+    Says "'Dry and quiet,' says {{t}_merchant}. 'I keep the tally myself now.' A candle and a flask of oil come across the counter. 'No charge.'".
     On discuss { Give candle to actor. Give lamp_oil to actor. }
   }
   Topic {t}_u_apprentice_drain with {t}_u_apprentice "Ask the apprentice about the old drain" when {t}_u_apprentice_kept({t}_u_apprentice_job) and not knows(actor, {t}_u_drain_warm) once {
-    Says "The lad looks round for {{t}_merchant} first. 'The men came up it every night, past a long thing all legs that lies up by the bakehouse flue. Keep to the cold side and it won't stir.'".
+    Says "The lad looks round for {{t}_merchant} first. 'The men came up it every night. There's a long thing down there, all legs, that lies up by the bakehouse flue where the stone is warm. Keep to the cold side and it won't stir. They always did.'".
     On discuss { Assert knows(actor, {t}_u_drain_warm). }
   }
   Topic {t}_u_apprentice_told with {t}_innkeeper "Ask {{t}_innkeeper} what is said of the corn-store" when {t}_u_apprentice_exposed({t}_u_apprentice_job) once {
@@ -280,12 +280,12 @@
   Relation {t}_u_runaway_handed(entity). Relation {t}_u_runaway_lost(entity).
   Measure {t}_u_store_given_at(group). Measure {t}_u_thanked_at(group).
   Topic {t}_u_runaway_job_ask with {t}_merchant "Ask {{t}_merchant} about what is at the grain" when (knows(actor, {t}_u_notice) or been(actor, {t}_u_store)) and not {t}_u_given({t}_u_runaway_job) and not {t}_u_done({t}_u_runaway_job) once {
-    Says "'Something's at my grain,' says {{t}_merchant}, and a key comes off a nail. 'Rid me of it in two days, or I lay poison. Ten coin, and a lantern.'".
+    Says "'Something's at my grain,' says {{t}_merchant}. 'Sacks slit, the bread off my sill. A fox, or rats too clever for a trap.' A key comes off a nail. 'Rid me of it in two days, or I lay poison. Ten coin, and a lantern.'".
     On discuss { Assert knows(actor, {t}_u_runaway_job). Assert {t}_u_given({t}_u_runaway_job). Give corn_store_key to actor. Assert keyholder(actor, {t}_u_store_lock). Set {t}_u_store_given_at({t}_merchant) to watch(clock). }
   }
   Observe {t}_u_runaway_tracks at {t}_u_cellar as sign when not knows(party, {t}_u_runaway_prints) and not {t}_u_done({t}_u_runaway_job) "In the grain by the far wall are a child's bare prints. They go to a hole low in the wall." teaches {t}_u_runaway_prints.
   Topic {t}_u_runaway_asked with {t}_priest "Ask {{t}_priest} about a child gone missing" when knows(actor, {t}_u_runaway_prints) and not knows(actor, {t}_u_runaway_who) and not {t}_u_done({t}_u_runaway_job) once {
-    Says "{{t}_priest} sits down. 'A girl ran from the mill at the ford before the frosts, and her master said she drowned. If it is her, send her here, not back to him.'".
+    Says "'A child?' {{t}_priest} sits down. 'A girl ran from the mill at the ford before the frosts. Her master said she drowned. If it is her, send her here, not back to him.'".
     On discuss { Assert knows(actor, {t}_u_runaway_who). }
   }
   // Come at, she is down the hole at the back: what will not do is said before it is tried.
@@ -326,7 +326,7 @@
   Rule {t}_u_runaway_onward when ({t}_u_paid({t}_u_runaway_job) or ({t}_u_done({t}_u_runaway_job) and not {t}_u_given({t}_u_runaway_job))) and not {t}_u_done({t}_u_onward) { Assert {t}_u_done({t}_u_onward). Assert {t}_u_onward_by({t}_u_warren). }
   Milestone {t}_u_runaway_found "found who was at the corn-store's grain, and won her trust" worth 120 when {t}_u_runaway_trusts({t}_u_runaway_job).
   Topic {t}_u_runaway_paid with {t}_merchant "Tell {{t}_merchant} what has been at the grain" when {t}_u_runaway_sheltered({t}_u_runaway_job) and not {t}_u_paid({t}_u_runaway_job) once {
-    Says "'A child. On my corn, all winter.' {{t}_merchant} counts out ten coin, a lantern and two flasks of oil.".
+    Says "'A child. On my corn, all winter.' {{t}_merchant} is quiet a while. Ten coin are counted out, and a lantern and two flasks of oil set beside them. 'Tell the priest there's a sack for her at harvest. And not a word of it to the mill.'".
     On discuss { Increase quantity(actor, gold) by 10. Give lantern to actor. Give 2 lamp_oil to actor. Assert {t}_u_paid({t}_u_runaway_job). Retract knows(actor, {t}_u_runaway_job). Assert grateful({t}_merchant, actor). Set {t}_u_thanked_at({t}_merchant) to watch(clock). }
   }
   Topic {t}_u_runaway_bounty with {t}_merchant "Ask {{t}_merchant} for the ten coin for the corn-store" when {t}_u_runaway_handed({t}_u_runaway_job) and not {t}_u_paid({t}_u_runaway_job) once {
@@ -340,11 +340,11 @@
   // What came of her, read after by the merchant, the priest and the girl herself (consequence by approach): kept at
   // the shrine she tells what she saw below; sent back, the priest says so.
   Topic {t}_u_runaway_favour with {t}_merchant "Ask {{t}_merchant} how the corn-store is keeping" when grateful({t}_merchant, actor) and {t}_u_runaway_sheltered({t}_u_runaway_job) and watch(clock) >= {t}_u_thanked_at({t}_merchant) + 72 once {
-    Says "'Dry and quiet: the priest's girl sweeps it out for a loaf,' says {{t}_merchant}. A candle and a flask of oil come across the counter. 'No charge.'".
+    Says "'Dry and quiet,' says {{t}_merchant}. 'The priest's girl sweeps it out for a loaf.' A candle and a flask of oil come across the counter. 'No charge.'".
     On discuss { Give candle to actor. Give lamp_oil to actor. }
   }
   Topic {t}_u_runaway_below with {t}_u_runaway "Ask the girl what she saw down below" when {t}_u_runaway_sheltered({t}_u_runaway_job) and not knows(actor, {t}_u_letters) once {
-    Says "'There's letters in a ring on the big stone where the drain goes into the old place,' she says. 'Three are rubbed deep, like somebody's thumb did it.' She shows you with her own thumb, on the table.".
+    Says "'There's letters,' she says, 'on the big stone where the drain goes into the old place. Round in a ring. Three are rubbed deep, like somebody's thumb did it.' She shows you with her own thumb, on the table.".
     On discuss { Assert knows(actor, {t}_u_letters). }
   }
   Topic {t}_u_runaway_mill_asked with {t}_u_runaway "Ask the girl what the mill called her" when {t}_u_runaway_sheltered({t}_u_runaway_job) and not knows(actor, {t}_u_runaway_mill) once {
@@ -392,7 +392,7 @@
   Entity {t}_u_rats_job: fact "Clear the rats out of the corn-store cellar, under the old corn-store at {town}.".
   Entity {t}_u_rats_source: fact "The rats come up into the cellar by a run of their own from their nest below, over the old drain.".
   Topic {t}_u_rats_job_ask with {t}_merchant "Ask {{t}_merchant} about the rats in the corn-store" when (toldMatter({t}_merchant, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_store)) and not {t}_u_given({t}_u_rats_job) and not {t}_u_done({t}_u_rats_job) once {
-    Says "'Rats, {nestof}, have got into the old corn-store,' says {{t}_merchant}. 'Kill them, and find where they get in under the trapdoor. Ten coin, and a lantern.'{ratsbane}".
+    Says "'Rats, {nestof}, have got into the old corn-store from underneath,' says {{t}_merchant}. 'I've lost a third of the grain.' A key comes off a nail. 'There's a trapdoor in the floor. Kill them, and find where they get in. Ten coin, and a lantern.'{ratsbane}".
     On discuss { Assert knows(actor, {t}_u_rats_job). Assert {t}_u_given({t}_u_rats_job). Give corn_store_key to actor. Assert keyholder(actor, {t}_u_store_lock). }
   }
   Observe {t}_u_rats_run_seen at {t}_u_warren as sign when not knows(party, {t}_u_rats_source) "The rats have worn a path in the dirt along the back wall of the runs. It goes down through the old brickwork, toward the smell of the drain." teaches {t}_u_rats_source.
@@ -453,15 +453,15 @@
   Objective {t}_u_rats_job_way when {t}_u_done({t}_u_rats_job) and not knows(party, {t}_u_rats_source) and not {t}_u_nest_cleared({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) toward {t}_u_warren by {t}_u_cellar "The rats in {{t}_u_cellar} are dead. Find where they got in: there will be more where they came from.".
   Objective {t}_u_rats_job_run when {t}_u_done({t}_u_rats_job) and knows(party, {t}_u_rats_source) and not {t}_u_nest_cleared({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) toward {t}_u_nest, {t}_u_buck by {t}_u_warren "Clear the nest down the rats' run from {{t}_u_warren} under {{t}_u_store}. Deal with the old buck rat that keeps it, or they will be back.".
   Topic {t}_u_rats_job_paid with {t}_merchant "Tell {{t}_merchant} the rats under the corn-store are dead, nest and all" when {t}_u_done({t}_u_rats_job) and {t}_u_nest_cleared({t}_u_rats_job) and not {t}_u_halved({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) once {
-    Says "{{t}_merchant} hears about the nest and the old buck rat, and counts out ten coin, with a lantern and two flasks of oil set on the counter. 'That drain goes under half the town,' says {{t}_merchant}. 'If you're going back down it, go with a light that won't blow out.'".
+    Says "{{t}_merchant} hears about the nest and the old buck rat with a face that says the grain is the least of it. Ten coin are counted out, and a lantern and two flasks of oil set on the counter beside them. 'That drain goes under half the town,' says {{t}_merchant}. 'If you're going back down it, go with a light that won't blow out.'".
     On discuss { Increase quantity(actor, gold) by 10. Give lantern to actor. Give 2 lamp_oil to actor. Assert {t}_u_paid({t}_u_rats_job). Retract knows(actor, {t}_u_rats_job). Assert grateful({t}_merchant, actor). Set {t}_u_thanked_at({t}_merchant) to watch(clock). }
   }
   Topic {t}_u_rats_job_rest with {t}_merchant "Tell {{t}_merchant} the rats' nest in the drain is cleared" when {t}_u_done({t}_u_rats_job) and {t}_u_nest_cleared({t}_u_rats_job) and {t}_u_halved({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) once {
-    Says "{{t}_merchant} hears about the nest and the old buck rat, and counts out the other four coin, with a lantern and two flasks of oil set on the counter. 'That drain goes under half the town,' says {{t}_merchant}. 'If you're going back down it, go with a light that won't blow out.'".
+    Says "{{t}_merchant} hears about the nest and the old buck rat, and counts out the other four coin. A lantern and two flasks of oil go on the counter beside them. 'That drain goes under half the town,' says {{t}_merchant}. 'If you're going back down it, go with a light that won't blow out.'".
     On discuss { Increase quantity(actor, gold) by 4. Give lantern to actor. Give 2 lamp_oil to actor. Assert {t}_u_paid({t}_u_rats_job). Retract knows(actor, {t}_u_rats_job). Assert grateful({t}_merchant, actor). Set {t}_u_thanked_at({t}_merchant) to watch(clock). }
   }
   Topic {t}_u_rats_job_half with {t}_merchant "Tell {{t}_merchant} the rats under the corn-store are dead" when {t}_u_done({t}_u_rats_job) and not {t}_u_nest_cleared({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) once {
-    Says "'Dead,' says {{t}_merchant}, and counts out six coin. 'Find where the rest come from and clear it. Then you'll have the other four, and the lantern.'".
+    Says "'Dead,' says {{t}_merchant}. 'And the rest of them coming up the same way they came, I don't doubt.' Six coin are counted out. 'Find where they come from and clear it. Then you'll have the other four, and the lantern.'".
     On discuss { Increase quantity(actor, gold) by 6. Assert {t}_u_halved({t}_u_rats_job). }
   }
   // Owed only to a company that took the job, and "the rest" only once half was paid: one that had killed the rats
@@ -485,7 +485,7 @@
   // company as a friend; come back a day on, and there is a friend's price on what lights the way down.
   Measure {t}_u_thanked_at(group).
   Topic {t}_u_favour with {t}_merchant "Ask {{t}_merchant} how the corn-store is keeping" when grateful({t}_merchant, actor) and watch(clock) >= {t}_u_thanked_at({t}_merchant) + 72 once {
-    Says "'The grain is going out by the cartload,' says {{t}_merchant}. A candle and a flask of oil come across the counter. 'No charge.'".
+    Says "'Dry and quiet,' says {{t}_merchant}. 'The grain is going out by the cartload.' A candle and a flask of oil come across the counter. 'No charge.'".
     On discuss { Give candle to actor. Give lamp_oil to actor. }
   }
   // The torn door is the next thing asked, in the merchant's own words (FF-06): set back, it is forgiven.
@@ -501,7 +501,7 @@
   }
   Item {t}_u_cellar_purse "an old corn-factor's purse" is steel_coin at {t}_u_cellar hidden until {t}_u_cellar_box.
   Topic {t}_u_cellar_box_asked with {t}_merchant "Ask {{t}_merchant} about the strongbox under the cellar sacks" when knows(actor, {t}_u_cellar_box) once {
-    Says "{{t}_merchant} turns the empty box over and laughs. 'The old corn-factor's, who went off owing half the town. Keep what was in it.'".
+    Says "{{t}_merchant} turns the empty box over and laughs. 'Not mine. The old corn-factor's, who went off owing half the town. Keep what was in it.'".
     On discuss { Increase quantity(actor, gold) by 2. }
   }
 --- yard dead
@@ -528,7 +528,7 @@
   Milestone {t}_u_dead_laid "laid the dead under the churchyard down again" worth 150 when {t}_u_done({t}_u_raiser) or not able({t}_u_raiser).
   // Spoken to, he has something to say of himself, not only dice to be rolled against him (cold play 6, CL-54's 15).
   Topic {t}_u_raiser_who with {t}_u_raiser "Ask the man with the black candle who he is" when able({t}_u_raiser) and at({t}_u_raiser, {t}_u_ossuary) once {
-    Says "'A reader,' he says. 'I took a book out of a grave, and it says the dead will answer if they are asked properly. I have been asking.'".
+    Says "'A reader,' he says. 'I took a book out of a grave, and it says the dead will answer if they are asked properly.' The flame on the skull does not move. 'I have been asking. They have not said anything I wanted yet.'".
   }
   // His dead stand with him while the candle burns: a fight with him is with them (the man died to one blow, alone,
   // with his dead looking on: Mission 20's fourth round, F 100–101). Pinching the candle out is still the way past.
@@ -542,7 +542,7 @@
   // Not once the job is done: a warrior who forced the crypt door and laid the dead had still been offered the job,
   // and the key, after the pay (the owner, 7 November). So for each job asked of.
   Topic {t}_u_dead_job_ask with {t}_priest "Ask {{t}_priest} about the noises under the churchyard" when (toldMatter({t}_priest, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_yard)) and not {t}_u_given({t}_u_dead_job) and not {t}_u_done({t}_u_dead_job) once {
-    Says "{{t}_priest} looks at the floor. 'The dead are up out of the catacombs, and there are lights in the churchyard that are not mine.' The crypt key is unhooked from a belt: 'Lay them and find who did it, for fifteen coin.'".
+    Says "{{t}_priest} looks at the floor. 'Something has come up out of the bone-heaps in the catacombs, and there are lights in the churchyard at night that are not mine.' The crypt key is unhooked from a belt. 'Lay them, and find who is doing it. Fifteen coin, and what the shrine can give.'".
     On discuss { Assert knows(actor, {t}_u_dead_job). Assert {t}_u_given({t}_u_dead_job). Give crypt_key to actor. Assert keyholder(actor, {t}_u_crypt_lock). }
   }
   Topic {t}_u_dead_lodger_ask with {t}_innkeeper "Ask {{t}_innkeeper} who goes out at night" when knows(actor, {t}_u_dead_robbed) and not knows(actor, {t}_u_dead_lodger) and not {t}_u_done({t}_u_raiser) once {
@@ -623,15 +623,15 @@
   // Its words say the ossuary, as the priest would: the gold reads where the company knows them to be (OR-881).
   Objective {t}_u_dead_job_aim when {t}_u_given({t}_u_dead_job) and not {t}_u_done({t}_u_dead_job) toward {t}_u_dead, {t}_u_raiser by {t}_u_yard "Lay the dead in {{t}_u_ossuary} under {{t}_u_yard} at {town}, and find out who raised them.".
   Topic {t}_u_dead_job_paid with {t}_priest "Tell {{t}_priest} the dead under the churchyard are laid, and the man who raised them gone" when {t}_u_done({t}_u_dead_job) and {t}_u_done({t}_u_raiser) and not {t}_u_halved({t}_u_dead_job) and not {t}_u_paid({t}_u_dead_job) once {
-    Says "{{t}_priest} hears it all with eyes shut, then says the names of the three in the opened graves. Then 15 coin, and from the shrine's chest a charm of ashwood and two stoppered bottles. 'The charm is for going among the dead, the bottles for after.'".
+    Says "{{t}_priest} hears it all with eyes shut, then says the names of the three in the opened graves. Then 15 coin, and from the shrine's chest a charm of ashwood and bronze wire and two stoppered bottles. 'The charm is for going among the dead. The bottles are for after.'".
     On discuss { Increase quantity(actor, gold) by 15. Give ashwood_charm to actor. Give 2 minor_healing_potion to actor. Assert {t}_u_paid({t}_u_dead_job). Retract knows(actor, {t}_u_dead_job). }
   }
   Topic {t}_u_dead_job_rest with {t}_priest "Tell {{t}_priest} the man who raised the dead under the churchyard is gone" when {t}_u_done({t}_u_dead_job) and {t}_u_done({t}_u_raiser) and {t}_u_halved({t}_u_dead_job) and not {t}_u_paid({t}_u_dead_job) once {
-    Says "{{t}_priest} hears it all with eyes shut, then says the names of the three in the opened graves. Then the rest of the money, and from the shrine's chest a charm of ashwood and two stoppered bottles. 'The charm is for going among the dead, the bottles for after.'".
+    Says "{{t}_priest} hears it all with eyes shut, then says the names of the three in the opened graves. Then the rest of the money, and from the shrine's chest a charm of ashwood and bronze wire and two stoppered bottles. 'The charm is for going among the dead. The bottles are for after.'".
     On discuss { Increase quantity(actor, gold) by 5. Give ashwood_charm to actor. Give 2 minor_healing_potion to actor. Assert {t}_u_paid({t}_u_dead_job). Retract knows(actor, {t}_u_dead_job). }
   }
   Topic {t}_u_dead_job_half with {t}_priest "Tell {{t}_priest} the dead under the churchyard are laid" when {t}_u_done({t}_u_dead_job) and not {t}_u_done({t}_u_raiser) and not {t}_u_paid({t}_u_dead_job) once {
-    Says "'Laid,' says {{t}_priest}, 'until whoever raised them comes back with another candle.' Ten coin. 'Find who it is, and the rest is yours.'".
+    Says "'Laid,' says {{t}_priest}, 'until whoever raised them comes back with another candle.' Ten coin. 'Find who it is. Then the rest is yours, and more.'".
     On discuss { Increase quantity(actor, gold) by 10. Assert {t}_u_halved({t}_u_dead_job). }
   }
   Objective {t}_u_dead_job_owed when {t}_u_done({t}_u_dead_job) and {t}_u_done({t}_u_raiser) and not {t}_u_paid({t}_u_dead_job) toward {t}_priest "Tell {{t}_priest} at {{priestat}} that the dead are laid, and the man who raised them gone. Fifteen coin are yours, and what the shrine can give.".
@@ -700,13 +700,13 @@
     On discuss { Assert knows(actor, {t}_u_burial_chapter). }
   }
   Topic {t}_u_pickers_job_ask with {t}_priest "Ask {{t}_priest} about the bones in the churchyard" when (knows(actor, {t}_u_notice) or been(actor, {t}_u_yard)) and not {t}_u_given({t}_u_pickers_job) and not {t}_u_done({t}_u_pickers_job) once {
-    Says "{{t}_priest} looks at the floor. 'Every morning there are gnawed bones on the path, come up from the catacombs, and it is not foxes.' The crypt key is unhooked from a belt: fifteen coin, and the shrine's thanks.".
+    Says "{{t}_priest} looks at the floor. 'Every morning there are gnawed bones on the path, come up from the catacombs. Job Dunstall says foxes. It is not foxes.' The crypt key is unhooked from a belt: fifteen coin, and the shrine's thanks.".
     On discuss { Assert knows(actor, {t}_u_pickers_job). Assert {t}_u_given({t}_u_pickers_job). Give crypt_key to actor. Assert keyholder(actor, {t}_u_crypt_lock). }
   }
   // The sexton, asked once the stripped shelves are seen, says what he did, and gives up what he has not yet sold, and
   // the bone-house book.
   Topic {t}_u_sexton_asked with {t}_u_sexton "Ask Job Dunstall who opened the old shelves in the ossuary" when knows(actor, {t}_u_pickers_why) and not knows(actor, {t}_u_sexton_sold) once {
-    Says "The sexton leans on his spade a long time. 'The dead don't want it: bronze by the pound, lead by the hundredweight.' He brings out a sack, with a book on it of the old words for the bone-house.".
+    Says "The sexton leans on his spade a long time. 'The dead don't want it. Bronze by the pound, lead by the hundredweight.' He brings out a sack, with a book on it of the old words for the bone-house.".
     On discuss { Assert knows(actor, {t}_u_sexton_sold). Give grave_goods to actor. Give sexton_book to actor. }
   }
   Topic {t}_u_sexton_who with {t}_u_sexton "Ask Job Dunstall about the bones on the path" when not knows(actor, {t}_u_pickers_why) once {
@@ -736,7 +736,7 @@
   Milestone {t}_u_pickers_laid "laid to rest what was eating the churchyard's old dead" worth 150 when {t}_u_done({t}_u_pickers).
   Objective {t}_u_pickers_job_aim when {t}_u_given({t}_u_pickers_job) and not {t}_u_done({t}_u_pickers_job) toward {t}_u_pickers by {t}_u_yard "Find what comes up out of {{t}_u_crypt} under {{t}_u_yard} at {town}, and lay it.".
   Topic {t}_u_pickers_job_paid with {t}_priest "Tell {{t}_priest} what was coming up out of the catacombs, and that it is laid" when {t}_u_done({t}_u_pickers_job) and not {t}_u_paid({t}_u_pickers_job) once {
-    Says "{{t}_priest} hears it all with eyes shut. Then 15 coin, and from the shrine's chest a charm of ashwood and two stoppered bottles. 'Job will dig for nothing this winter: he offered.'".
+    Says "{{t}_priest} hears it all with eyes shut. Then 15 coin, and from the shrine's chest a charm of ashwood and bronze wire and two stoppered bottles. 'Job will dig for nothing this winter. He offered.'".
     On discuss { Increase quantity(actor, gold) by 15. Give ashwood_charm to actor. Give 2 minor_healing_potion to actor. Assert {t}_u_paid({t}_u_pickers_job). Retract knows(actor, {t}_u_pickers_job). }
   }
   Objective {t}_u_pickers_job_owed when {t}_u_done({t}_u_pickers_job) and not {t}_u_paid({t}_u_pickers_job) toward {t}_priest "Tell {{t}_priest} at {{priestat}} what came up out of the catacombs. Fifteen coin are yours, and what the shrine can give.".
@@ -775,11 +775,11 @@
   // With the key, a remedy for the bite: a cave spider's venom stays in the blood after the fight, and a lone first
   // company bitten once had died of it at full health (the builder's descent of 8 November).
   Topic {t}_u_spiders_job_ask with {t}_innkeeper "Ask {{t}_innkeeper} about the old quarry" when (toldMatter({t}_innkeeper, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_pit)) and not {t}_u_given({t}_u_spiders_job) and not {t}_u_done({t}_u_spiders_job) once {
-    Says "'Nobody goes in the old quarry now,' says {{t}_innkeeper}. A small key and a phial go down on the counter. 'Twelve coin to whoever burns out the webs: drink the phial when one has you.'".
+    Says "'Nobody goes in the old quarry now,' says {{t}_innkeeper}. 'Webs across the adit thick as sailcloth, and the Hobb boy came out of it white.' A small key goes down on the counter, and a phial with a waxed cork. 'Twelve coin from the house to whoever burns them out, and the firemen's salve. Drink the phial the moment one has you. Talk to the boy first.'".
     On discuss { Assert knows(actor, {t}_u_spiders_job). Assert {t}_u_given({t}_u_spiders_job). Give quarry_key to actor. Give antidote to actor. Assert keyholder(actor, {t}_u_adit_lock). }
   }
   Topic {t}_u_hobb_told with {t}_u_hobb "Ask Dannel Hobb what he saw in the old quarry" when knows(actor, {t}_u_spiders_job) and not knows(actor, {t}_u_spiders_eggs) once {
-    Says "The boy looks at the door. 'There's a big one at the back, bigger than a dog. I dropped Dad's knife there.'".
+    Says "The boy looks at the door. 'There's a big one at the back, bigger than a dog. And white bags hanging up, like puddings. They was moving. I dropped Dad's knife there.'".
     On discuss { Assert knows(actor, {t}_u_spiders_eggs). }
   }
   // A ranger's way (Mission 19): one who reads wild country reads the web at the adit, and knows what the boy saw
@@ -840,11 +840,11 @@
     On discuss { Increase quantity(actor, gold) by 5. Give fireproof_salve to actor. Give rope to actor. Assert {t}_u_paid({t}_u_spiders_job). Retract knows(actor, {t}_u_spiders_job). }
   }
   Topic {t}_u_spiders_job_half with {t}_innkeeper "Tell {{t}_innkeeper} the spiders in the old quarry are dead" when {t}_u_done({t}_u_spiders_job) and state({t}_u_eggs, hanging) and not {t}_u_paid({t}_u_spiders_job) once {
-    Says "'And the eggs?' says {{t}_innkeeper}, and sees your face. 'Then they'll be back by spring.' Seven coin: 'Burn them and the rest is yours.'".
+    Says "'And the eggs?' says {{t}_innkeeper}, and sees your face. 'Then they'll be back by spring.' Seven coin. 'Burn them and the rest is yours.'".
     On discuss { Increase quantity(actor, gold) by 7. Assert {t}_u_halved({t}_u_spiders_job). }
   }
   Topic {t}_u_hobb_knife with {t}_u_hobb "Give Dannel Hobb his father's knife back" when holding(actor, hobb_knife) once {
-    Says "The boy takes it in both hands. That evening his mother comes to find you, with a bottle wrapped in a cloth: 'From the boy.'".
+    Says "The boy takes it in both hands. That evening his mother comes to find you, with a bottle wrapped in a cloth. 'From the boy,' she says. 'It's what I had by me.'".
     On discuss { Spend hobb_knife from actor. Give minor_healing_potion to actor. }
   }
   Objective {t}_u_spiders_job_owed when {t}_u_done({t}_u_spiders_job) and state({t}_u_eggs, burnt) and not {t}_u_paid({t}_u_spiders_job) toward {t}_innkeeper "Tell {{t}_innkeeper} at {{innkeeperat}} that the spiders are dead and their eggs burned. Twelve coin are yours, with salve and rope.".
@@ -884,7 +884,7 @@
   // Asked after only by one who has heard of it, on the notice on the well-post (the one plain lead to what is under
   // the town), or has seen the clawed gate for themselves (OR-370: the first town's jobs uncovered, not handed out).
   Topic {t}_u_bear_job_ask with {t}_innkeeper "Ask {{t}_innkeeper} about the old quarry" when (toldMatter({t}_innkeeper, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_pit)) and not {t}_u_given({t}_u_bear_job) and not {t}_u_done({t}_u_bear_job) once {
-    Says "'Something's denned in the old quarry, with claw-marks on the gate the height of my head,' says {{t}_innkeeper}. A small key is put down on the counter. 'Twelve coin from the house to whoever clears it.'".
+    Says "'Something's denned in the old quarry,' says {{t}_innkeeper}. 'There's claw-marks on the gate the height of my head, and the wolves that follow it have got bold. We put a gate on it.' A small key, put down on the counter. 'Twelve coin from the house to whoever clears it.'".
     On discuss { Assert knows(actor, {t}_u_bear_job). Assert {t}_u_given({t}_u_bear_job). Give quarry_key to actor. Assert keyholder(actor, {t}_u_adit_lock). }
   }
   // A ranger's way: one who reads wild country reads the den's mouth, and knows she has a cub.
@@ -985,7 +985,7 @@
   // its centipede lies up; known, the company keeps to the cold side, and it does not stir.
   Entity {t}_u_drain_warm: fact "The old drain's centipede lies up by the bakehouse flue, where the stone is warm. It does not stir for one who keeps to the cold side.".
   Topic {t}_u_drain_asked with {t}_innkeeper "Ask {{t}_innkeeper} about the old drain under {town}" when (toldMatter({t}_innkeeper, actor) or been(actor, {t}_u_drain)) and not knows(actor, {t}_u_drain_warm) once {
-    Says "'The old drain?' says {{t}_innkeeper}. 'There's a long thing down there, all legs, that lies up by the bakehouse flue where the stone is warm. Keep to the cold side and it won't stir.'".
+    Says "'The old drain?' says {{t}_innkeeper}. 'There's a long thing down there, all legs. It lies up by the bakehouse flue, where the stone is warm. Keep to the cold side and it won't stir.'".
     On discuss { Assert knows(actor, {t}_u_drain_warm). }
   }
   Action {t}_u_drain_cold "Keep to the cold side of the drain, away from the warm stone" at {t}_u_drain {
@@ -1134,7 +1134,7 @@
   }
   Entity {t}_u_hand_horizon: fact "The sellsword says the Black Pike garrison once offered contracts. Her torn copy is evidence of the claim. She cannot name a paymaster or show a route there.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the sellsword what work she is after" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
-    Says "'Two coin and a share, and I'll come,' she says. 'I have a torn Black Pike contract, and no captain to honour it.'".
+    Says "She looks you over. 'Going down under this town? Two coin and a share, and I'll come. I have a torn Black Pike contract, and no captain to honour it.'".
     On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 2. }
   }
 --- hand acolyte 1
@@ -1143,7 +1143,7 @@
   }
   Entity {t}_u_hand_horizon: fact "The acolyte says an old master meant to send him to the Ninth Lamp chapter. He has never found a member. He does not know where the chapter keeps.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the acolyte where he is going" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
-    Says "He counts the coppers in his palm. 'I know the rites for the dead: feed me and I'll come. My master spoke of the Ninth Lamp, but nobody knows where its chapter sits.'".
+    Says "He counts the coppers in his palm. 'I know the rites for the dead. Feed me and I'll come. My master spoke of the Ninth Lamp, but nobody knows where its chapter sits.'".
     On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 0. }
   }
 --- hand tinker 1
@@ -1174,7 +1174,7 @@
   }
   Entity {t}_u_hand_horizon: fact "The bailiff's man blames an Office of the King's Measures. He has heard of changed weights. He does not know any office, auditor or clerk to name.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the bailiff's man what he is waiting for" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
-    Says "'Same as you're waiting to pay: my wages,' he says. 'The Measures office changed the bushel, they say. Two coin.'".
+    Says "'My wages,' he says. 'Same as you're waiting to pay. The Measures office changed the bushel, they say. Two coin.'".
     On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 2. }
   }
 --- hand eelboy 3 if fromweir
@@ -1192,7 +1192,7 @@
   }
   Entity {t}_u_hand_horizon: fact "The salt-raker says she can read Eastwater factors' marks. She knows no named office or factor. The marks are all she has seen.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the raker what she will do now" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
-    Says "'Whatever pays but raking, for two coin.' She shows her palm. 'I know the Eastwater factors' marks.'".
+    Says "'Whatever pays but raking. Two coin.' She shows her palm. 'I know the Eastwater factors' marks.'".
     On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 2. }
   }
 --- hand carter 3 if fromkin

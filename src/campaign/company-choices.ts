@@ -24,9 +24,7 @@ export class CompanyChoices {
   // make its company of any of the catalog's callings, one of no adventuring calling among them: a plot-holder at an
   // allotment society's meeting is a commoner, not a warrior (BX-01's L1, its first half).
   static refused(c: CreatureGenerationContext, own = false): string | undefined {
-    // A life of a standing that takes its own calling (the aristocrat's noble, born to it) takes it.
-    const born = Object.entries(Callings.table()).filter(([, k]) => !!c.standing && k.standing === c.standing);
-    const callings = own ? Object.keys(Callings.table()) : [...Content.playableClasses, ...born.map(([id]) => id)];
+    const callings = own ? Object.keys(Callings.table()) : Content.playableClasses;
     return this.one(c, 'ancestry', c.raceId!, Content.playableRaces)
       ?? this.one(c, 'calling', Creation.classId(c.classId!), callings)
       ?? (c.backgroundId ? this.one(c, 'background', c.backgroundId, Object.keys(Canon.backgrounds)) : undefined)
