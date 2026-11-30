@@ -257,3 +257,11 @@ Feature: Incremental computation
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Incremental
       Computation, Causality, and World Time: "Bounded re-evaluation under local change"
     Note: crosses VI bounded-cost
+
+  Scenario: A rule asked first of a guard asks nothing the rule does not
+    Spec: test/small/rule-guards.test.ts
+    In: a rule asked first of a guard
+    Test: asks nothing the rule does not: the guard holds wherever the rule does
+    Sources: AX-10 (a watch asks fewer rules); perf4, 30 Nov: the temperaments' rules began from every creature with
+      a temper each watch, about half the rules' solving on the golden walk; each now asks first from the company's
+      place (faced, waylaid), its step digests and rules fired identical before and after
