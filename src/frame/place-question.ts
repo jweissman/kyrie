@@ -7,6 +7,7 @@ import { Attending } from '../ui/attention';
 import type { MenuNode } from './menu-tree';
 import type { Depth } from './row-depth';
 import { SpeechOwed } from '../presentation/speech-owed';
+import { Doable } from '../presentation/doable';
 import type { Owed } from '../presentation/speech-turns';
 
 // The place's question (the owner's playtest of 27 November, OR-1490: "one page, one menu, strict four"): what can be
@@ -46,7 +47,7 @@ export class PlaceQuestion {
     const offer = frame.leaf.glance?.offer, menu = frame.menu;
     if (!offer || !menu || frame.combat) { return undefined; }
     const all = [...Attending.all(menu.choices), ...Attending.all(menu.scene.subjects.flatMap(x => x.choices))];
-    const four = offer.primary.map(o => this.chosen(all, o));
+    const four = offer.primary.map(o => this.alone(frame, menu, this.chosen(all, o), o));
     const led = new Set(four.flatMap(c => [c.id, c.command ?? '']));
     const rest = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu)]
       .filter(c => !led.has(c.id) && !(c.command && led.has(c.command)));
@@ -154,6 +155,21 @@ export class PlaceQuestion {
   private static chosen(all: Choice[], o: Offered): Choice {
     return all.find(c => c.id === o.choice) ?? all.find(c => !!o.command && c.command === o.command)
       ?? { id: o.choice, label: o.label, tone: 'way', command: o.command ?? o.choice };
+  }
+  // A thing at hand that holds one act is that act, in its words and by its command, as the page draws it (Doable's
+  // only: "Lead the horse while he heaves", never "the cart" with the act a press under it), so that every client
+  // reading the question says and does it alike (OR-2080). It keeps the thing's id, which its marks and depths are by.
+  private static alone(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, c: Choice, o: Offered): Choice {
+    const g = frame.leaf.glance, kids = c.children ?? Attending.all(menu.scene.subjects.flatMap(s => s.choices))
+      .find(k => k.id === c.id)?.children;
+    if (c.command || c.focus || !kids?.length || !g) { return c; }
+    const row = Doable.one(g, frame.screen, c.id, o.command);
+    const kid = row.only && row.does ? Attending.all(kids).find(k => k.command === row.does && !k.children?.length)
+      : undefined;
+    if (!kid) { return c; }
+    const thing = { ...c, label: kid.label, command: kid.command! };
+    delete thing.children;
+    return thing;
   }
   // The page shown as every client does it (OR-1494: one projection): each row that does something by a command, with
   // the Atlas aspects its mark bears, Something else… apart (next); a thing's page (opened, not done) and the
