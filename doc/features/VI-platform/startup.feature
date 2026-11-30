@@ -267,4 +267,9 @@ Feature: Start-up and loading
       ahead once a seed and the company's module installed at Play (about 0.7 to 0.9 s reckoned, not yet measured)
       | perf7-1130, 30 Nov (three lives in one process timed by Costs; WorldAssembler.built read for every party read)
     Status: open (30 Nov)
+    How: 30 Nov, perf8: step 1's first finding (start-seam.md): the protagonist's name out of the placements' `taken`
+      changes nothing on the golden walk (digests, rules fired, turns said, marks identical), so the draws are keyed by
+      identity already; what it buys is the rule that no story person shares the protagonist's name, which must move to
+      the company's side. Wanted first: the owner's or the lead's call between an alias for one life and refusing the
+      name in creation where the country holds it
     When: M22-beta, startup

@@ -66,3 +66,20 @@ each step provable:
 3. Move items 2, 5 and 6 into the company's module, each read through it.
 4. Then the cache: the country made ahead once a seed (StartSnapshots, with no company), the company's module
    installed into it at Play. Prove the save and its replay equal to a whole assembly.
+
+## Step 1, first finding (perf8-1130, 30 November)
+
+The protagonist's name taken out of what a placement's people are drawn apart from (`StoryPeople.folk`'s `taken`,
+for any origin but kin): the golden walk is unchanged in everything compared. Its 72 step digests, 630 rules fired,
+60 turns said (the first frame among them) and 59 screens' marks are identical. So Deem's `taken` only refuses a
+name that collides. It does not shift the draws, and the draws are already keyed by identity, not by sequence.
+
+What the name in `taken` buys is a rule about the company: no one in a story is called by the protagonist's own name
+(the fresh playtests of 7 November: a dwarf Rangrim met a Rangrim). Kept in the country, it makes the country
+depend on the company. Moved, it must become the company module's: where a person of the country shares the
+protagonist's name, they are known by another name for this life (an alias the company's module declares). That
+needs one decision before code: whether an alias may rename a country's person for one life, or whether the
+protagonist's chosen name is refused in creation when the country already holds it.
+The second needs no change to the country and is the cheaper one.
+
+Not yet changed in code: dropped alone, the check is lost for the lives whose name collides.
