@@ -24666,12 +24666,6 @@
  "problems": [
   {
    "book": "phb",
-   "entry": "class:noble",
-   "kind": "dead levels",
-   "text": "Noble: levels 2–20 bring nothing new in kind."
-  },
-  {
-   "book": "phb",
    "entry": "trait:feywild",
    "kind": "unreachable",
    "text": "Not every one of its ancestries can be chosen by players."
