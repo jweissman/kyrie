@@ -21,6 +21,7 @@ import { StandardRules } from './standard-rules';
 import { ModuleSymbols } from './module-symbols';
 import { StoryCasts } from './story-casts'; import { PendingPlacements } from './pending-placements';
 import { StagedSituations } from './staged-situations'; import { ModuleDrafts } from './module-drafts';
+import { ModuleExtension } from './module-extension';
 // A file read ahead: its text, the kinds it was read among, and what was declared for it as values.
 interface Ahead { text: string; kinds: string; declared: FileSource['declared'] }
 
@@ -38,6 +39,9 @@ export interface BundleRequest {
   within?: string;
   // The module that staged it (StagedSituations): what it tells of a place, it tells as that module does.
   stagedBy?: string;
+  // The installed module it is a part of (ModuleExtension): named under that one's namespace, drawing on its random
+  // identity, compiled against what it declares; installed after it, as no installation of its own.
+  under?: string;
 }
 export interface CampaignManifest {
   version: 1; name: string; modules: BundleRequest[]; party?: import('../content').CreatureGenerationContext[];
@@ -221,13 +225,13 @@ export class ModuleBundle {
   // Several files of one module, joined: the first's identity, everything each declares. What each file declares
   // for itself as it is read (a way's kind, a thing's state) is declared once; anything else declared twice is still
   // an error.
-  private static merge(context: VocabularyContext, modules: Module[]): Module {
-    const merged = this.joined(modules);
+  private static merge(context: VocabularyContext, modules: Module[], part = false): Module {
+    const merged = this.joined(modules, part);
     WorldConstructs.given(context, merged); Routes.company(merged);
     return merged;
   }
   // Where each file's names were declared is each file's, and the module joined has none (DeclarationSites).
-  private static joined(modules: Module[]): Module {
+  private static joined(modules: Module[], part = false): Module {
     const first = { ...modules[0]! }, seen = new Set<string>(), entities = modules.flatMap(m => m.entities)
       .filter(e => seen.size < seen.add(`${e.id}\u0000${JSON.stringify(e)}`).size);
     delete first.sites;
@@ -246,7 +250,7 @@ export class ModuleBundle {
       observations: modules.flatMap(m => m.observations ?? []), objectives: modules.flatMap(m => m.objectives ?? []),
       ...modules.some(m => m.semantic) ? { semantic: modules.flatMap(m => m.semantic ?? []) } : {},
       ...modules.some(m => m.stagings) ? { stagings: modules.flatMap(m => m.stagings ?? []) } : {},
-      ...LocalKinds.merge(...modules.map(m => m.catalog)) });
+      ...LocalKinds.merge(...modules.map(m => m.catalog)) }, !part);
   }
   // A relation declared alike in two files is one relation: what an Ending declares for itself in each file it is in
   // (concluded) was declared twice, and a module with endings in two files would not load (the review's A16).
@@ -372,6 +376,8 @@ export class ModuleBundle {
     seed: string; installed?: InstalledModule[]; elapsed?: number; names?: readonly string[]; party?: number;
     canonless?: boolean; kinds?: Module['catalog'];
     vocabulary: VocabularyContext;
+    // The campaign's module as it stands, for a part of one installed (request.under) to be compiled against.
+    host?: Module;
     // Read on its own, its imports unbound (what its exports are: ExportRoles), never to be played.
     unbound?: boolean;
   }, source: BundleSource): Promise<ModuleDraft> {
@@ -379,17 +385,14 @@ export class ModuleBundle {
     const path = source.resolve(request.bundle), manifest = JSON.parse(await source.read(path)) as BundleManifest;
     ModuleBundle.check(manifest);
     const canon = ModuleCanon.is(path, source) ? undefined : await ModuleCanon.declarations(source, options.vocabulary);
-    const { situations: situationPaths, rules: rulePaths } = await StandardRules.paths(manifest, path, source,
-      options.canonless);
-    const texts = await ModuleFiles.read({ manifest, path, source, situations: situationPaths, rules: rulePaths });
-    const files = [...situationPaths, ...rulePaths].map((p, i) => ({ path: p, text: texts[i]! }));
     // Its own files first, each read among every kind they declare (see `own`), and then the shared rules; or its own
     // as they were compiled before beside the same rules (see CompiledModules).
-    const own = files.slice(0, situationPaths.length), rules = files.slice(situationPaths.length);
+    const { texts, own, rules } = await this.files(manifest, path, source, options.canonless);
     const ruleSources = rules.map(f => ({ file: f.path, module: this.uncopied(options.vocabulary.fork(), f) }));
     const vocabulary = options.vocabulary.withRuleSources(ruleSources);
     const { key, kept, mine, sources, read } = await this.reading(vocabulary, own, rules, { manifest, path, source });
-    const seed = this.seeded(options.seed, kept?.id ?? mine[0]!.id, request);
+    const host = ModuleExtension.of(request, options);
+    const seed = host?.record.seed ?? this.seeded(options.seed, kept?.id ?? mine[0]!.id, request);
     const generated = { ...this.generated(manifest, texts.slice(-2) as [string, string], seed,
       StoryCasts.context(manifest, request, { names: options.names, now: options.elapsed })),
     imports: manifest.imports ?? [] };
@@ -398,7 +401,7 @@ export class ModuleBundle {
     // canon's), and the shared rules too go to compose uncopied, which writes into neither (ModuleCompiler.instantiate
     // lowers into a module of its own: AX-04, test/small/frozen-modules).
     const made = kept ?? this.compiled({ context: vocabulary, key, own, mine, combined,
-      valued: sources.some(Boolean), reads });
+      valued: sources.some(Boolean), reads, part: !!host });
     const composed = kept ? ModuleBundle.owned(CompiledModules.filed(kept, own.map(f => f.path))) : made.module;
     const told = made.told;
     ModuleBundle.sized(composed, options.party);
@@ -409,47 +412,58 @@ export class ModuleBundle {
     // A module read before (and kept parsed) puts its own kinds back for the campaign being assembled.
     ModuleBundle.catalogs([vocabulary, options.vocabulary], [combined.catalog, composed.catalog]);
     let draft: ModuleDraft, imports: Record<string, string>;
+    const rolled = { n: 0 }, header = host && ModuleExtension.header(host.module, host.record.id, composed,
+      { rules: combined, globals: bound.globals ?? [] });
     try {
-      const instance = ModuleAssembly.compose(composed, combined, generated,
-        { seed, kinds: options.kinds, vocabulary });
+      const instance = ModuleAssembly.compose(header?.module ?? composed, combined, generated,
+        { seed, kinds: options.kinds, vocabulary, rolled, ...header ? { declared: header.declared } : {} });
       ModuleCanon.settle(instance.module, given);
       StagedSituations.check(staged, instance.module, own);
       if (told.length) { instance.campaign = { ...instance.campaign!, shadows: told }; }
       imports = this.imports(options.unbound ? { ...bound, optional: bound.imports } : bound, request,
-        options.installed, instance.module);
+        host ? options.installed?.filter(m => m !== host.record) : options.installed, instance.module);
       // What its stagings are bound to is exported for them, a relation bound as a role among it (KX-03).
       const exports = StagedSituations.exports(ModuleExports.locals(manifest.exports), staged);
-      draft = new ModuleNamespace(instance, combined, { id: request.id, seed, imports, globals: bound.globals ?? [],
-        exports, kinds: options.kinds }).draft();
-      ModuleSymbols.prepare(draft, { id: request.id, context: vocabulary, imports, source, module: instance.module,
+      draft = new ModuleNamespace(instance, combined, { id: host?.record.id ?? request.id, seed, imports,
+        globals: bound.globals ?? [], exports, kinds: options.kinds }).draft();
+      ModuleExtension.drafted(draft, { host, rolled: rolled.n, compiled: instance.module, own: composed, request });
+      ModuleSymbols.prepare(draft, { id: draft.id, context: vocabulary, imports, source, module: instance.module,
         requested: request.imports, exports: { ...exports, ...manifest.exports }, installed: options.installed,
         unbound: options.unbound,
         mine, files: own, rules, declared: sources, parse: this.parsed.bind(this), parseOwn: this.own.bind(this) });
     } catch (error) {
-      throw Diagnostics.explain(error, files.slice(0, situationPaths.length), files.slice(situationPaths.length));
+      throw Diagnostics.explain(error, own, rules);
     }
     draft.roles = options.unbound ? [] : RoleRequirements.bind(manifest.roles ?? {}, imports);
     return ModuleDrafts.finish(draft, { request, manifest, staged });
+  }
+  // A module's files read: its own, then the shared rules it is read with; and the texts of all, in that order.
+  private static async files(manifest: BundleManifest, path: string, source: BundleSource, canonless?: boolean) {
+    const { situations, rules } = await StandardRules.paths(manifest, path, source, canonless);
+    const texts = await ModuleFiles.read({ manifest, path, source, situations, rules });
+    const files = [...situations, ...rules].map((p, i) => ({ path: p, text: texts[i]! }));
+    return { texts, own: files.slice(0, situations.length), rules: files.slice(situations.length) };
   }
   // A module's own files joined, and what it names that the shared rules name too made its own, within it (see
   // ModuleShadow); kept by its texts and the rules' edition.
   // A module of a generator's values naming a shared rule's own (none does) is refused: renamed in the text, the
   // values would be read where their lines are no more.
-  // reads: what reading its files and the shared rules asked of the kinds (see CompiledModules).
+  // reads: what reading its files and the shared rules asked of the kinds (see CompiledModules). part: a part of a
+  // module (ModuleExtension), whose lines told instead of its host's are lowered as it joins the host.
   private static compiled(at: { context: VocabularyContext; key: string; own: SourceFile[];
-    mine: Module[]; combined: Module; valued: boolean; reads: KindReads }): Compiled {
+    mine: Module[]; combined: Module; valued: boolean; reads: KindReads; part?: boolean }): Compiled {
     const { context, key, own, mine, combined } = at;
     const made = context.reading(() => {
       const local = context.fork();
       local.install(LocalKinds.merge(...mine.map(m => m.catalog)).catalog);
-      const parsed = this.merge(local, mine), shadowed = ModuleShadow.shared(parsed, combined);
+      const parsed = this.merge(local, mine, at.part), shadowed = ModuleShadow.shared(parsed, combined);
       if (at.valued && shadowed.functions.length) {
         throw new Error(`A module declared in part as values names the shared rules' ${shadowed.functions.join(', ')}`);
       }
       let module = parsed;
       if (shadowed.functions.length) {
         module = this.merge(local, own.map(f => SemanticRecords.filed(
-          this.parsed(local, { ...f, text: ModuleShadow.text(f.text, shadowed) }), f.path)));
+          this.parsed(local, { ...f, text: ModuleShadow.text(f.text, shadowed) }), f.path)), at.part);
       }
       module = ModuleShadow.apart(module, shadowed);
       return { module, id: mine[0]!.id, told: ModuleShadow.told(shadowed), files: own.map(f => f.path) };

@@ -16,6 +16,12 @@ export interface ModuleDraft {
   stagedBy?: string;
   // The situations it stages (StagedSituations), to be installed after it.
   staged?: import('./module-bundle').BundleRequest[];
+  // Installed as a part of the module of its id, already installed (ModuleExtension): joined to it, no installation
+  // of its own; its request's own id, for what is said of it; and the entities it declares itself, as named, the
+  // rest of what it was compiled with being its host's.
+  part?: string; own?: ReadonlySet<string>;
+  // How many dice its lines settled (InstalledModule.rolled).
+  rolled?: number;
 }
 export interface ModuleBindings {
   id: string; seed: string; imports: Record<string, string>; globals: string[]; exports: Record<string, string>;
@@ -170,7 +176,8 @@ export class ModuleNamespace {
         place: o.place.startsWith('?') ? o.place : this.entities[o.place]!, when: this.predicate(o.when),
         ...o.from ? { from: this.entities[o.from] ?? o.from } : {},
         text: this.text(o.text), ...(o.teaches ? { teaches: this.entities[o.teaches]! } : {}),
-        ...(o.about ? { about: this.entities[o.about] ?? o.about } : {}) })),
+        ...(o.about ? { about: this.entities[o.about] ?? o.about } : {}),
+        ...o.instead ? { instead: `${this.bindings.id}__${o.instead}` } : {} })),
       ...original.semantic ? { semantic: original.semantic.map(r => this.semantic(r)) } : {},
       initial: original.initial.map(c => this.change(c)), goal: this.predicate(original.goal),
       actions: definition.schemas!.map(a => this.action(a)) };
@@ -242,6 +249,6 @@ export class ModuleNamespace {
       ...(draft.exported ? { exported: { ...draft.exported } } : {}),
       ...(draft.symbols ? { symbols: structuredClone(draft.symbols) } : {}),
       ...(draft.experience ? { experience: draft.experience } : {}), ...(draft.chapter ? { chapter: true } : {}),
-      ...(draft.stagedBy ? { stagedBy: draft.stagedBy } : {}) };
+      ...(draft.stagedBy ? { stagedBy: draft.stagedBy } : {}), ...draft.rolled ? { rolled: draft.rolled } : {} };
   }
 }

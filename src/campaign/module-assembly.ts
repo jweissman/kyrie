@@ -9,6 +9,7 @@ import { FieldUse } from './field-use';
 import { Exposure } from './exposure';
 import { Content, type CreatureGenerationContext } from '../content';
 import { Expressions } from '../expressions';
+import { CountedDice } from './counted-dice';
 import { Cast } from './cast';
 import { ItemTraits } from './item-traits';
 import type { CampaignActor, CampaignDefinition, CampaignInstance } from './definition';
@@ -38,7 +39,10 @@ export type AdventureManifest = SituationManifest;
 // Combines declarative content and a reusable ruleset; contains no adventure-specific decisions.
 export class ModuleAssembly {
   static compose(situationSource: string | Module, rulesSource: string | Module, manifest: AdventureManifest,
-    at: { seed: string; kinds: Module['catalog']; vocabulary: import('kyr-lang').VocabularyContext }): CampaignInstance {
+    at: { seed: string; kinds: Module['catalog']; vocabulary: import('kyr-lang').VocabularyContext;
+      // What another installation declares, given it to be compiled against (ModuleExtension's header): what it
+      // establishes, and where its sources are, its own to check. rolled: counts the dice its lines settle.
+      declared?: readonly string[]; rolled?: { n: number } }): CampaignInstance {
     const situation = typeof situationSource === 'string'
       ? ModuleParser.parseWithin(at.vocabulary, situationSource) : situationSource;
     const rules = typeof rulesSource === 'string' ? ModuleParser.parseWithin(at.vocabulary, rulesSource) : rulesSource;
@@ -76,8 +80,8 @@ export class ModuleAssembly {
     // Checked once, with each pressure's measure, outcome and goal a well-formed predicate over it: the whole module,
     // the shared rules' every declaration with it, had been checked again after it was instantiated, which settles
     // only its dice (AX-03; that each install checks the shared rules at all: test/shared-validity).
-    const compiler = new ModuleCompiler(RuntimeCapabilities.signatures, false, seed => new Expressions(seed),
-      at.vocabulary);
+    const compiler = new ModuleCompiler(RuntimeCapabilities.signatures, false,
+      seed => ModuleAssembly.dice(seed, at.rolled), at.vocabulary);
     const instance = compiler.instantiate(module, at.seed, this.predicates(definition));
     for (const p of instance.module.pursuits ?? []) {
       const owner = definition.actors.find(a => a.id === p.actor)
@@ -86,12 +90,17 @@ export class ModuleAssembly {
       const goal = goals.find(g => g.id === p.id)!;
       goal.when = p.when; goal.target = p.target;
     }
-    Discovery.validate(instance.module, new World(instance.module, instance.world), manifest.imports);
+    Discovery.validate(instance.module, new World(instance.module, instance.world),
+      at.declared ? [...manifest.imports ?? [], ...at.declared] : manifest.imports);
     // Its schemas are its actions: the installation names each afresh (ModuleNamespace.action), and nothing between
     // reads them but to check them.
     definition.schemas = instance.module.actions;
     this.readOnly(instance, definition);
     return { ...instance, campaign: definition };
+  }
+  // A module's dice, each counted where it is asked.
+  private static dice(seed: string, rolled?: { n: number }): import('kyr-lang').Dice {
+    return rolled ? new CountedDice(new Expressions(seed), rolled) : new Expressions(seed);
   }
   // A situation joined to its ruleset, with its information, discoveries and generated facts and measures.
   private static joined(situation: Module, rules: Module, manifest: AdventureManifest): Module {

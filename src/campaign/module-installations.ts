@@ -4,7 +4,7 @@ import { RoleRequirements } from './role-requirements';
 import { ModuleCompiler, ModuleWriter, type Instance, type Module, type Signature, World, Discovery,
   EngineOwned } from 'kyr-lang';
 import { ModuleNamespace, type ModuleDraft } from './module-namespace';
-import type { CampaignActor, CampaignDefinition, CampaignInstance } from './definition';
+import type { CampaignActor, CampaignDefinition, CampaignInstance, InstalledModule } from './definition';
 import { CreatureStore } from '../creature-store';
 import type { ItemCatalog } from '../item-catalog';
 import { Membership } from './membership';
@@ -15,6 +15,8 @@ import { Content } from '../content';
 import { InstalledInstance } from './installed-instance';
 import type { Creature } from '../creature';
 import { VenturingSurveys } from './venturing-surveys';
+import { ModuleExtension } from './module-extension';
+import { CompanyFirst } from './company-first';
 
 export class ModuleInstallations {
   static catalogAmong(...kinds: (Module['catalog'] | undefined)[]) {
@@ -85,6 +87,7 @@ export class ModuleInstallations {
     const known = new Map(existing.map(e => [e.id, e]));
     for (const entity of incoming.entities) {
       const previous = known.get(entity.id);
+      if (ModuleInstallations.completes(draft, previous, entity)) { continue; }
       if (draft.imports.includes(entity.id)) {
         if (!previous || previous.type !== entity.type) { throw new Error(`Invalid typed import ${entity.id}`); }
       } else if (previous && !(ModuleNamespace.canonical.includes(entity.type)
@@ -101,6 +104,12 @@ export class ModuleInstallations {
       }
     }
   }
+  // A global its host stood in for that a part of it declares (ModuleExtension): the company the country names as
+  // `party`, which the company's own module declares as who it is. The part's declaration is the one kept.
+  private static completes(draft: ModuleDraft, previous: Module['entities'][number] | undefined,
+    entity: Module['entities'][number]): boolean {
+    return !!draft.part && !!previous && previous.type === entity.type && !entity.id.includes('__');
+  }
   // A relation or measure imported (KX-03) is declared by the importer as its definer declares it, or refused: the
   // edge is typed, as an entity's import is held to the type its role names.
   private static agree(left: Signature[], right: Signature[], imports: Set<string>) {
@@ -114,7 +123,12 @@ export class ModuleInstallations {
   // The campaign module with an installation joined to it.
   private static joined(base: Module | undefined, incoming: Module, draft: ModuleDraft,
     schemas: Module['actions']): Module {
-    const existing = base?.entities ?? [], known = new Set(existing.map(e => e.id)), imports = new Set(draft.imports);
+    const before = base?.entities ?? [], imports = new Set(draft.imports);
+    const had = draft.part ? new Map(before.map(e => [e.id, e])) : undefined;
+    const completed = new Set(had ? incoming.entities.filter(e => this.completes(draft, had.get(e.id), e))
+      .map(e => e.id) : []);
+    const existing = completed.size ? before.filter(e => !completed.has(e.id)) : before;
+    const known = new Set(existing.map(e => e.id));
     this.agree([...base?.relations ?? [], ...base?.measures ?? []], [...incoming.relations, ...incoming.measures],
       imports);
     const entities = [...existing, ...incoming.entities.filter(e => !imports.has(e.id) && !known.has(e.id))];
@@ -126,7 +140,7 @@ export class ModuleInstallations {
       queries: this.union(base?.queries ?? [], incoming.queries, q => q.name),
       pursuits: [...(base?.pursuits ?? []), ...(incoming.pursuits ?? [])],
       rules: this.union(base?.rules ?? [], incoming.rules ?? [], r => r.id),
-      observations: [...(base?.observations ?? []), ...(incoming.observations ?? [])],
+      observations: ModuleExtension.superseding(base?.observations ?? [], incoming.observations ?? []),
       objectives: [...(base?.objectives ?? []), ...(incoming.objectives ?? [])],
       ...base?.semantic || incoming.semantic ? { semantic: [...base?.semantic ?? [], ...incoming.semantic ?? []] } : {},
       initial: [...(base?.initial ?? []), ...incoming.initial], actions: schemas,
@@ -142,30 +156,46 @@ export class ModuleInstallations {
     new ModuleCompiler(RuntimeCapabilities.signatures, true).validate(module);
     Discovery.validate(module, world);
   }
+  // A part's exports are its host's, as if declared by it (another module imports the company's approach as the
+  // region's): the host's installation, with them.
+  private static joinedTo(installations: InstalledModule[], draft: ModuleDraft): InstalledModule[] {
+    return installations.map(m => m.id !== draft.id ? m : { ...m, exports: { ...m.exports, ...draft.exports },
+      ...draft.exported ? { exported: { ...m.exported, ...draft.exported } } : {},
+      ...draft.rolled ? { rolled: (m.rolled ?? 0) + draft.rolled } : {} });
+  }
   // base.live: the world the installation joins, as it is (given, it is not built again from every fact).
   static prepare(base: (CampaignInstance & { live?: World }) | undefined, draft: ModuleDraft, elapsed: number,
     checked = true): InstalledInstance {
-    // A draft is made for the one installation, and is the installation's own to change.
+    // A draft is made for the one installation, and is the installation's own to change; a part's, its header taken
+    // out again (ModuleExtension).
+    if (draft.part && base) { ModuleExtension.strip(draft, base.module, draft.own ?? new Set()); }
     const incoming = draft.instance, addition = incoming.campaign!;
     ClockShift.apply(incoming.module, addition, draft.id, elapsed);
     const prior = base?.campaign;
-    if (prior?.installations?.some(m => m.id === draft.id)) { throw new Error('Module already installed'); }
+    if (!draft.part && prior?.installations?.some(m => m.id === draft.id)) {
+      throw new Error('Module already installed');
+    }
     this.admit(base?.module.entities ?? [], incoming.module, draft);
     const schemas = this.union(prior?.schemas ?? [], addition.schemas!, a => a.id);
+    const company = new CompanyFirst(draft, prior?.creatures ?? []);
     const module = this.joined(base?.module, incoming.module, draft, schemas);
+    module.entities = company.entities(module.entities);
     const conflicts = [...(prior?.conflicts ?? []), ...(addition.conflicts ?? [])];
     const shadows = [...(prior?.shadows ?? []), ...(addition.shadows ?? [])];
     const definition: CampaignDefinition = { schemas, ...(conflicts.length ? { conflicts } : {}),
       ...(shadows.length ? { shadows } : {}), ...(prior?.names ? { names: prior.names } : {}),
-      installations: [...(prior?.installations ?? []), ModuleNamespace.record(draft, elapsed)],
-      actors: this.extended([...(prior?.actors ?? []), ...addition.actors], addition.extensions ?? []),
-      creatures: [...(prior?.creatures ?? []), ...addition.creatures],
+      installations: draft.part ? this.joinedTo(prior?.installations ?? [], draft)
+        : [...(prior?.installations ?? []), ModuleNamespace.record(draft, elapsed)],
+      actors: this.extended(company.actors([...prior?.actors ?? [], ...addition.actors]), addition.extensions ?? []),
+      creatures: company.creatures([...prior?.creatures ?? [], ...addition.creatures]),
       pressures: [...(prior?.pressures ?? []), ...addition.pressures.map(p => ({ ...p, at: elapsed + p.at }))],
       outcomes: [...(prior?.outcomes ?? []), ...addition.outcomes.map(o => ({ ...o, id: `${draft.id}.${o.id}` }))] };
     const actorIds = definition.actors.map(a => a.id), members = definition.actors.flatMap(a => a.members);
     const pressureIds = definition.pressures.map(p => p.id);
     // A world with no one in it yet (the canon alone, installed before anything else) has no company to control.
-    if ((definition.actors.length && definition.actors.filter(a => a.player).length !== 1)
+    // A country whose company comes as a part of it (ModuleExtension) has none until the part is in: a campaign is
+    // made with one (Campaign).
+    if (definition.actors.filter(a => a.player).length > 1
       || new Set(actorIds).size !== actorIds.length
       || new Set(members).size !== members.length) { throw new Error('Each actor/creature must have one controller'); }
     if (new Set(pressureIds).size !== pressureIds.length
