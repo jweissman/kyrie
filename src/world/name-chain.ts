@@ -45,7 +45,8 @@ export class NameChain {
   // The same, each with its score.
   ranked(count: number, random: () => number, excluded: ReadonlySet<string> = new Set(),
     words: ReadonlySet<string> = new Set()): [string, number][] {
-    const pool = new Set<string>(), tried = new Set<string>(), against = [...this.learnt, ...excluded];
+    const pool = new Set<string>(), tried = new Set<string>();
+    const against = NameChain.against([...this.learnt, ...excluded]);
     for (let tries = 0; pool.size < count * 20 && tries < count * 1000; tries++) {
       const name = this.one(random), key = name.toLowerCase();
       // Each drawn once is judged once: most draws are drawn again.
@@ -57,9 +58,21 @@ export class NameChain {
       .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).slice(0, count);
   }
   // Apart from every name given: not one, not a beginning or a part of one, and (of four letters or more) none is its
-  // beginning or a part of it.
-  private apart(key: string, names: readonly string[]): boolean {
-    return !names.some(e => e.startsWith(key) || e.includes(key) || e.length >= 4 && key.includes(e));
+  // beginning or a part of it. Read off the names given made once a draw (perf6, OR-4543): every name joined, which a
+  // part of one is found in, and those of four letters or more, which each part of the name drawn is looked up in;
+  // each name drawn had been held against every name given in turn (the golden walk's start: 183 -> 133 ms).
+  private static against(names: readonly string[]): { joined: string; long: Set<string>; most: number } {
+    const long = new Set(names.filter(e => e.length >= 4));
+    return { joined: `\n${names.join('\n')}\n`, long, most: Math.max(0, ...[...long].map(e => e.length)) };
+  }
+  private apart(key: string, names: { joined: string; long: Set<string>; most: number }): boolean {
+    if (names.joined.includes(key)) { return false; }
+    for (let i = 0; i < key.length; i++) {
+      for (let j = i + 4; j <= Math.min(key.length, i + names.most); j++) {
+        if (names.long.has(key.slice(i, j))) { return false; }
+      }
+    }
+    return true;
   }
   // How well a name sounds, as the names learnt sound: the mean likelihood of each of its letters after those before
   // it (and of its ending), less 0.25 for each letter past five and 1 for each run of three consonants or vowels.
