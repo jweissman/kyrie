@@ -1,0 +1,51 @@
+{
+ "arrive": [
+  "To Thackrow market"
+ ],
+ "enter": [
+  "Give your name for the Race"
+ ],
+ "scout": [
+  "To the tithe barn gable",
+  "To the tanners' slope",
+  "To the roof-garden"
+ ],
+ "prepare": [
+  "Buy a smoke-pot",
+  "Take a honey-cake",
+  "Walk the row with the smoke-pot, before the flag"
+ ],
+ "backToGable": [
+  "To the tanners' slope",
+  "To the tithe barn gable"
+ ],
+ "backToMarket": [
+  "To the tanners' slope",
+  "To the tithe barn gable",
+  "To Thackrow market"
+ ],
+ "learnAbel": [
+  "Ask Mother Wickes whose house",
+  "Into Mistress Hollin's house",
+  "Ask Mistress Hollin about the shutter",
+  "Out to Thackrow market"
+ ],
+ "winFenn": [
+  "Ask Pip who is favoured",
+  "Into the Tilers' Arms",
+  "Ask Fenn why he goes round",
+  "Tell Fenn that Dorcas Hollin would like",
+  "Ask him to come with you",
+  "Out to Thackrow market",
+  "Into Mistress Hollin's house",
+  "Bring Fenn Peverel in"
+ ],
+ "flag": [
+  "=168"
+ ],
+ "finish": [
+  "To the roof-garden",
+  "To the Minster leads",
+  "To the top of the spire"
+ ]
+}

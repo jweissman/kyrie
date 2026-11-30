@@ -1336,6 +1336,33 @@
     "talk": "The talk in the taverns is of Ombry Steps in the west hills, and whether the moths came down. Everyone has an opinion. Nobody has been.",
     "told": "{keeper} hears you out about the scarp, the thorn, and the village's lights going out one window at a time. 'Seven years,' {keeper} says. 'My mother saw the last one from a cart, far off, and cried.' {keeper} sets a cup in front of you and names no price."
    }
+  },
+  {
+   "id": "ridgerace",
+   "province": true,
+   "bundle": "ridgerace/placed.json",
+   "entry": "road",
+   "marker": "wickes",
+   "side": "south",
+   "beside": [
+    "hills",
+    "forest",
+    "marsh",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "meadow",
+    "heath"
+   ],
+   "name": "Thackrow",
+   "topic": "the Ridge Race at Thackrow",
+   "terrain": "hills",
+   "rumour": "'South, where the lanes close over,' says {keeper}, 'there is a town called Thackrow, built so close that its roofs touch from the tithe barn to the Minster. They run a race along the tops of them on the second day of the fair, and whoever touches the bronze cock on the spire may ask the town for one thing. Five years running it has been the same tiler. There is a house on the course that nobody runs through. Ask a child; they all know why.'",
+   "heard": "South lies Thackrow, a town whose roofs touch from end to end. On the second day of its fair they race along the tops of them to a bronze cock on the Minster spire, and the winner may ask the town for one thing. A house on the course has stood shut to the race for nine years.",
+   "skyline": "a town with no streets to speak of, its roofs run together, and small figures walking on them",
+   "far": "a town races along its own rooftops to touch a bronze cock, and the winner may ask the town for one thing"
   }
  ]
 }
