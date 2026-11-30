@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 550 pins (519 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 873 live rows, 290 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 551 pins (520 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 873 live rows, 290 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1046,11 +1046,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2900 P3: The Spectrum's making reads a calling's page as the painted page's book does: on mono a calling…
   - requirement OR-3193 P2: The sky's drift between constellations measured in a browser for its frames (dropped frames, the…
   - direction OR-4003 P3: One unusual gift per sign, a global effect and not a stat bump (the owner's play, 18 November)
-- **A standing chosen at the start: commoner, hero, aristocrat, prince** · represented · 8 met · 5 wanted · 0 defects
+- **A standing chosen at the start: commoner, hero, aristocrat, prince** · represented · 9 met · 5 wanted · 0 defects
   - ✓ buys plate and wears it into the fights, is above hiring on, and meets the house's debt
   - ✓ loses the house's name when the purse is spent past the debt, and can be taken on after
   - ✓ asks the standing in a phase of its own, its four by what each holds and owes, taken by a hold
   - ✓ sets out with the standing chosen, the commoner with a knife and the life made saying so
+  - ✓ makes an aristocrat a noble, not asked a heroic calling, and a hero a hero again
   - ✓ is drawn by the mono page and by the Spectrum as every step is, its four rows and the way out
   - ✓ earns a living by the day in the first town, spent and slept, until someone vouches for them
   - ✓ does not offer the First Aims to a commoner who has done two of its parts

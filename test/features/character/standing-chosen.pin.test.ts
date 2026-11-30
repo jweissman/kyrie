@@ -64,6 +64,20 @@ describe('Character › A standing chosen at the start', () => {
     expect(hero.state().life.at(-1)).toMatch(/^An? \w+ in hand\.$/);
     expect(hero.state().life.at(-1)).not.toBe('A knife in hand.');
   });
+  // The aristocrat takes no heroic calling (the owner, 30 November: "An aristocrat has no heroic callings, but a
+  // different starting situation"): born to a house, a noble, its calling's step not asked; another standing chosen
+  // after, a heroic calling again, and the noble never among them.
+  it('makes an aristocrat a noble, not asked a heroic calling, and a hero a hero again', () => {
+    const e = made();
+    e.choose('presenting', 'she'); e.choose('sign', 'sign_fox'); e.choose('standing', 'aristocrat');
+    const s = e.state();
+    expect([s.member.classId, s.steps.some(x => x.id === 'calling'), s.at]).toEqual(['noble', false, 'name']);
+    expect(e.starting().party[0]).toMatchObject({ standing: 'aristocrat', classId: 'noble' });
+    e.choose('to', 'standing'); e.choose('standing', 'hero');
+    const hero = e.state(), calling = hero.steps.find(x => x.id === 'calling')!;
+    expect(hero.member.classId).not.toBe('noble');
+    expect(calling.cards.map(c => c.id).sort()).toEqual([...making.callings].sort());
+  });
   it('is drawn by the mono page and by the Spectrum as every step is, its four rows and the way out', () => {
     const s = step(made()), offer = ComposedOptions.of(s);
     const mono = renderToStaticMarkup(createElement(ComposedCreation.Options, { offer, page: s.page,

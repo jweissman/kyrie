@@ -49,7 +49,9 @@ export class Creation {
         forbids: [...Canon.ancestries[id]?.forbiddenTraits ?? []],
         qualities: { ...Canon.ancestries[id]?.attributes ?? {} } as Record<string, number>, gifts: this.gifts(id),
         entry: ReferenceCatalog.entry(`ancestry:${id}`) })),
-      callings: (Content.playableClasses as string[]).map(id => this.calling(id)),
+      // And the callings a standing takes in place of the heroic ones (the aristocrat's noble), asked only of it.
+      callings: [...new Set([...Content.playableClasses as string[], ...Standings.all.flatMap(x => x.calling ?? [])])]
+        .map(id => this.calling(id)),
       qualities: CreatureSchema.attributes.map(id => ({ id, name: CharacterSheets.names[id],
         rests: CharacterSheets.rests[id] })),
       worth: Array.from({ length: 31 }, (_, score) => score ? Fighting.statMod(score) : 0),
@@ -74,7 +76,8 @@ export class Creation {
       cards: this.cards(),
       // The standings a life may begin in (Standings), as the setting offers them.
       standings: Standings.all.map(x => ({ id: x.id, name: x.name, line: x.line, say: x.say,
-        facts: x.facts.map(([h, v]) => [h, v] as [string, string]), ...x.carries ? { carries: x.carries } : {} })),
+        facts: x.facts.map(([h, v]) => [h, v] as [string, string]), ...x.carries ? { carries: x.carries } : {},
+        ...x.calling ? { calling: x.calling } : {} })),
       campaigns: [...Scenarios.list.map(s => ({ id: s.manifest, title: s.title, note: s.note, detail: s.detail,
         seed: s.seed, ...s.recommended ? { recommended: true } : {} })),
       { id: this.generated, title: 'A generated region', seed: 'thorn',

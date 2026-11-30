@@ -109,7 +109,7 @@ Enduring: +2 hit points each level.
 - STR −2 · DEX +2 · CON −1 · INT +1 · WIS −1 · CHA −2
 - Build: Three feet or a little more, thin and slight.
 - Ages: Grown at eight; old at sixty.
-- Callings: Thief, Ranger, Commoner
+- Callings: Thief, Ranger, Commoner, Noble
 - Born with: Humanoid Traits, Small
 
 +1 against charms, +1 against fear.
@@ -131,7 +131,7 @@ Enduring: +2 hit points each level.
 - STR +2 · DEX +1 · CON +1 · INT −2 · WIS −3 · CHA −1
 - Build: Tall and strongly built, long-armed.
 - Ages: Grown in their late teens.
-- Callings: Warrior, Ranger, Thief, Commoner
+- Callings: Warrior, Ranger, Thief, Commoner, Noble
 - Born with: Humanoid Traits, Enduring, Dread Fortitude
 
 +1 against charms, +1 against fear.
@@ -177,7 +177,7 @@ Enduring: +2 hit points each level.
 - Ages: Grown at twenty; old at a hundred and fifty.
 - Lives among others in: forest country, marsh country, mountain country and desert country
 - Names: Andry, Bree, Callie, Alton, Cade, Eldon, Bramble, Clover, Tansy
-- Callings: Warrior, Thief, Bard, Commoner
+- Callings: Warrior, Thief, Bard, Commoner, Noble
 - Born with: Humanoid Traits, Small and Quick, Not How I Remember It, Small
 
 +1 against charms, +1 against fear.
@@ -205,7 +205,7 @@ Enduring: +2 hit points each level.
 - Ages: Grown at forty; old at four hundred.
 - Lives among others in: forest country and mountain country
 - Names: Bimpnottin, Caramip, Ellyjobell, Alston, Boddynock, Dimble, Pip, Tock, Quill
-- Callings: Thief, Bard, Mage, Commoner
+- Callings: Thief, Bard, Mage, Commoner, Noble
 - Born with: Humanoid Traits, Tinker, Inquisitive Mind, Small
 - May not take: Necromancy Specialist, Abjuration Specialist, Conjuration Specialist, Divination Specialist, Enchantment Specialist, Evocation Specialist
 
@@ -231,7 +231,7 @@ Enduring: +2 hit points each level.
 - Build: Of human height, a little more slender.
 - Ages: Grown at twenty; old at a hundred and eighty.
 - Lives among others in: forest country and marsh country
-- Callings: Warrior, Mage, Thief, Cleric, Bard, Ranger, Monk, Commoner
+- Callings: Warrior, Mage, Thief, Cleric, Bard, Ranger, Monk, Commoner, Noble
 - Born with: Humanoid Traits, Graceful, Fast Learner
 
 +1 against charms, +1 against fear.
@@ -256,7 +256,7 @@ Enduring: +2 hit points each level.
 - Build: Taller and heavier than most humans, six feet and more.
 - Ages: Grown at fourteen; old at seventy-five.
 - Lives among others in: mountain country, frost country and desert country
-- Callings: Warrior, Thief, Ranger, Commoner
+- Callings: Warrior, Thief, Ranger, Commoner, Noble
 - Born with: Humanoid Traits, Jack of All Trades, Berserker Rage
 
 +1 against charms, +1 against fear.
@@ -343,7 +343,7 @@ Jack of All Trades: +1 to searching.
 - Build: Of human height, slight, and lighter than they look.
 - Ages: Grown at twenty; old at a hundred and fifty.
 - Lives among others in: frost country
-- Callings: Mage, Cleric, Commoner
+- Callings: Mage, Cleric, Commoner, Noble
 - Born with: Humanoid Traits, Tinker, Ethereal Form
 
 +1 against charms, +1 against fear.
@@ -366,7 +366,7 @@ Jack of All Trades: +1 to searching.
 - Build: Of human height.
 - Ages: Grown at twenty; old at a hundred and fifty.
 - Lives among others in: marsh country
-- Callings: Mage, Cleric, Commoner
+- Callings: Mage, Cleric, Commoner, Noble
 - Born with: Humanoid Traits, Keen Senses, Stout Constitution
 
 +1 against charms, +1 against fear.
@@ -421,7 +421,7 @@ Keen Senses: +4 to searching.
 - Build: Of no one height: as high as a child, or as a man, as they choose to be seen.
 - Ages: They do not grow old as others do.
 - Lives among others in: forest country
-- Callings: Cleric, Thief, Bard, Mage, Commoner
+- Callings: Cleric, Thief, Bard, Mage, Commoner, Noble
 - Born with: Humanoid Traits, Ethereal Form, Faerie Charm
 - May not take: Deathspeaker, Warbringer, Necromancy Specialist, Abjuration Specialist, Conjuration Specialist, Divination Specialist, Evocation Specialist
 
@@ -446,7 +446,7 @@ Faerie Charm: what they cast lasts 1 turn longer.
 - STR +4 · DEX 0 · CON +2 · INT −2 · WIS 0 · CHA −1
 - Build: Seven feet tall and heavy in the shoulder.
 - Ages: Grown at twenty; a keeper may hold one way for a century.
-- Callings: Warrior, Commoner
+- Callings: Warrior, Commoner, Noble
 - Born with: Humanoid Traits, Enduring, Berserker Rage, Large
 
 +1 against charms, +1 against fear.
@@ -474,7 +474,7 @@ Enduring: +2 hit points each level.
 - STR +5 · DEX 0 · CON +2 · INT −2 · WIS 0 · CHA −2
 - Build: Nine or ten feet tall and broad to match.
 - Ages: Grown at fifteen; old at sixty.
-- Callings: Warrior, Mage, Commoner
+- Callings: Warrior, Mage, Commoner, Noble
 - Born with: Humanoid Traits, Enduring, Berserker Rage, Large
 
 +1 against charms, +1 against fear.
@@ -503,7 +503,7 @@ Enduring: +2 hit points each level.
 - Build: Of human length from crown to tail-fin, and light in the water.
 - Ages: Grown at eighteen; old at a hundred and twenty.
 - Tongue: Vyrmál
-- Callings: Bard, Ranger, Thief, Mage, Commoner
+- Callings: Bard, Ranger, Thief, Mage, Commoner, Noble
 - Born with: Humanoid Traits, Graceful, Faerie Charm
 
 +1 against charms, +1 against fear.
@@ -530,7 +530,7 @@ Faerie Charm: what they cast lasts 1 turn longer.
 - Build: Of human height, lean and finned.
 - Ages: Grown at twelve; old at fifty.
 - Tongue: Vyrmál
-- Callings: Warrior, Ranger, Cleric, Commoner
+- Callings: Warrior, Ranger, Cleric, Commoner, Noble
 - Born with: Humanoid Traits, Stout Constitution, Keen Senses
 
 +1 against charms, +1 against fear.
@@ -557,7 +557,7 @@ Keen Senses: +4 to searching.
 - Build: About eight hands tall, light and wiry.
 - Ages: Grown at six; old at a hundred and twenty.
 - Tongue: Vyrmál
-- Callings: Warrior, Thief, Ranger, Commoner
+- Callings: Warrior, Thief, Ranger, Commoner, Noble
 - Born with: Humanoid Traits, Tinker, Small
 
 +1 against charms, +1 against fear.
@@ -581,7 +581,7 @@ Keen Senses: +4 to searching.
 - STR +6 · DEX +2 · CON +6 · INT −2 · WIS −1 · CHA −2
 - Build: Nine feet tall, long-armed and lean.
 - Ages: Grown at forty; the oldest are older than the bridges they keep.
-- Callings: Warrior, Commoner
+- Callings: Warrior, Commoner, Noble
 - Born with: Humanoid Traits, Enduring, Rises Again, Large
 
 +1 against charms, +1 against fear.

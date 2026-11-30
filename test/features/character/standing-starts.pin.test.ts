@@ -32,8 +32,9 @@ describe('Character › Each standing\'s start', () => {
       aims: [] });
     expect(hero!.weapon).not.toBe('dagger');
     const kit = { weapon: hero!.weapon, armour: hero!.armour };
+    // The aristocrat's first aim a crew to hire, not work (the owner, 30 November: "a different starting situation").
     expect(aristocrat).toEqual({ ...kit, purse: 300, station: 'station_aristocrat', known: 1,
-      aims: ['standing__house_debt'] });
+      aims: ['standing__house_crew', 'standing__house_debt'] });
     expect(prince).toEqual({ ...kit, purse: 600, station: 'station_prince', known: 2,
       aims: ['standing__succession'] });
   }, 90_000);

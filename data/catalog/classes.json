@@ -1410,6 +1410,66 @@
         "woodcraft",
         "brawn"
       ]
+    },
+    "noble": {
+      "name": "Noble",
+      "description": "Birth rather than a calling: a house's name, its learning, and a blade worn more than used.",
+      "life": "A noble is born to a house, not trained to a calling. They were taught to read, to be obeyed and to pay; others fight and delve for them, for coin.",
+      "hitDie": 6,
+      "attributes": {},
+      "gold": 0,
+      "abilities": [
+        "defend"
+      ],
+      "adventuring": false,
+      "standing": "aristocrat",
+      "weapons": [
+        "dagger"
+      ],
+      "armor": [
+        "cloth"
+      ],
+      "startingGear": [],
+      "proficiencies": {
+        "weapons": {
+          "kinds": [
+            "blade"
+          ],
+          "weights": [
+            "light"
+          ]
+        },
+        "armor": {
+          "kinds": [
+            "cloth",
+            "leather"
+          ],
+          "weights": [
+            "light"
+          ]
+        },
+        "items": {
+          "kinds": [
+            "kit",
+            "potion",
+            "flask"
+          ]
+        }
+      },
+      "slots": {
+        "base": 0
+      },
+      "source": {
+        "kyr": true,
+        "notes": "Birth rather than a calling, an aristocrat's (the owner, 30 November: an aristocrat takes no heroic calling, but a different starting situation). Orsino has no noble class."
+      },
+      "practice": "No calling: a house.",
+      "learns": [
+        "persuasion",
+        "lore",
+        "insight",
+        "intimidation"
+      ]
     }
   }
 }
