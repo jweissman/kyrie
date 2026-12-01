@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 569 pins (538 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 896 live rows, 300 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 582 pins (551 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 896 live rows, 299 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -293,9 +293,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-4041 P2: The tally-board's jobs drawn from more kinds than four (a rope fixed at a stair, a cache carried…
   - requirement OR-4441 P1: The rescued delver's word (the others went on to the king's door) made the third expedition's…
   - direction OR-4442 P2: AimAdvances.match passes over a wait whose arguments are all variables (posted(?j), taken(?j)), so…
-- **Notes, journal and recap** · represented · 1 met · 5 wanted · 0 defects
+- **Notes, journal and recap** · represented · 4 met · 5 wanted · 0 defects
   - ✓ holds the Notes to what still holds, the aims few, and far news to one question a person
   - ○ the notes hold the open threads and the decisions taken, and say what happened since a return
+  - ✓ composes a page for each matter, person and word the company has learned, and no more
+  - ✓ names what every row acts on: no Follow this, the map only once earned, and each page its way back
+  - ✓ draws them as the encyclopedia's cards, with no row of the page's own but the book's
   - requirement OA-10 P2: Review U2, evidence with identity and provenance: an undertaking records what is known, who or…
   - requirement OR-346 P2: Notes, journal and recap: the capability as its pins hold it (holds the Notes to what still holds,…
   - direction US-13 P2: Semantic enrichment: history transitions, structural constructs, notes as evidence, dramatic…
@@ -412,7 +415,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Perks that make possible what was impossible** · no representative · 0 met · 0 wanted · 0 defects
 - **Charms with identities and properties of their own, fitted or not** · no representative · 0 met · 0 wanted · 0 defects
 - **A charm that gives differently in each slot it fits** · no representative · 0 met · 0 wanted · 0 defects
-- **The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions** · represented · 2 met · 0 wanted · 0 defects
+- **The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions** · represented · 3 met · 0 wanted · 0 defects
 - **Letters, schooling, wealth and standing as different roads to more agency** · no representative · 0 met · 0 wanted · 0 defects
 - **Undertakings done that become Deeds, with their skills, perks, recognition and duties** · represented · 1 met · 0 wanted · 0 defects
 - **Epic growth that brings new kinds of identity or power, not bigger numbers** · no representative · 0 met · 0 wanted · 0 defects
@@ -991,7 +994,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2518 P2: press-1128's ember field (turbulence of a few slow waves, the wind's gusts, sparks thrown up as…
   - direction OR-2901 P3: The encyclopedia's other three cards open pages in the frame, as the callings' does: from the…
   - requirement OR-4855 P2: The game's page keeps a Save and quit a browser has no use for: the title's Quit went for that…
-- **Character creation** · represented · 47 met · 16 wanted · 3 defects
+- **Character creation** · represented · 49 met · 16 wanted · 4 defects
   - ✓ asks which black card came into the life's hands, each its face, its price and its gift said plainly
   - ✓ is not asked where the setting offers no card
   - ✓ takes a card, or none, and the card taken is carried from the first
@@ -1067,7 +1070,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-3949 P1: The town's reliable quest-giver and its institutions (anchors-1129) each ask `not lowly(party)` of…
   - direction OR-3950 P2: The creation brief's rare draws (catfolk's, Omniscience, the Knight of faith) placed by the…
   - requirement OR-4573 P2: An aristocrat set out by address takes no heroic calling either: creation makes the aristocrat a…
-- **Openings** · represented · 21 met · 5 wanted · 2 defects
+- **Openings** · represented · 25 met · 5 wanted · 2 defects
+  - ✓ keeps the first goal as the opening's note in the log
+  - ✓ says no first goal on any page of the opening
+  - ✓ fades nothing that informs in: the opening's words, a thing seen through and a level gained come at once
   - ✓ has a drover's lad for the drover, and a bailiff's man for the debtor, each willing to come
   - ✓ holds its beats, by act, in the strict grounds
   - ✓ is begun only when asked: the country keeps its own start
@@ -1130,7 +1136,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 39 met · 32 wanted · 32 defects
+- **Rows, lenses and the frame** · represented · 42 met · 32 wanted · 32 defects
+  - ✓ is hinted by the engine, every page of the Book alike
+  - ✓ lays the paper under the whole window, no dark table, no glass and no leaf laid on it
+  - ✓ sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type
   - ✓ holds the page from the take until the engine's next screen, the keys' choosing kept from it
   - ✓ lets go when the control taken is gone, and not for another control gone
   - ✓ is never left held: with no answer it lets go at its time, and says so for a while
@@ -1180,8 +1189,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Free-form input** · no representative · 0 met · 2 wanted · 0 defects
   - ○ an act typed in the player's own words, outside the four, is understood or refused
   - requirement OR-361 P2: Free-form input: the capability as its pins hold it (an act typed in the player's own words,…
-- **Accessibility and readability** · represented · 1 met · 5 wanted · 3 defects
+- **Accessibility and readability** · represented · 5 met · 5 wanted · 3 defects
   - ○ the text can be made larger and higher in contrast, and motion reduced, from the options
+  - ✓ changes a companion by the engine's rows, each naming what it changes and to what, and no select
+  - ✓ sets the paper's words in four sizes, and what is read at a measure of 45 to 75 characters
+  - ✓ lays a faint grain on the paper, never a glow
+  - ✓ tells the one chosen in creation from the one considered, whether or not the keys are on it
   - requirement OB-06 P2: The owner's rulings of 16 Nov, their unverified remainders (owner-rulings-nov16.md's status): #3…
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
@@ -1308,7 +1321,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 10 met · 24 wanted · 18 defects
+- **Narration** · represented · 13 met · 23 wanted · 18 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1330,9 +1343,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-3133 P1: The axe carried on through the corpus, by how often a line is read (the owner, 29 November: "we…
   - direction OR-4001 P3: Show dice rolls, a setting (the owner, 20 November: "I'd prefer 'how it fell' to be a global…
   - requirement OR-4570 P1: Every answer a talk shows held to three sentences, not only the first hour's tables:…
-  - requirement OR-4912 P2: A perception is told only where the character's perception reaches it: the engine scans the lines…
-  - requirement OR-4913 P2: A sure perception is marked as sure (the owner's 'deep blue', 1 December): a line the character…
-  - requirement OR-4914 P2: Speech is rendered verbatim by every client (the owner's narratology, 1 December): what someone…
+  - requirement OR-4915 P2: The Spectrum marks a sure perception as the page and the terminal do: Sure.of(leaf, line) beside…
+  - direction OR-4916 P2: A sure perception's mark takes the owner's deep blue (the owner's narratology, 1 December: "some…
   - requirement OR-4790 P2: The rest of the corpus's labels said plainly: 652 labels under data/ (the adventures, the…
   - requirement OR-4791 P2: A gold or blue row's why says why in a few words, not the whole aim again: a row toward the…
 - **Voices and dialogue** · represented · 1 met · 4 wanted · 1 defects
@@ -1418,7 +1430,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Kyr and Deem
 
-- **Authoring forms and their lint** · represented · 8 met · 31 wanted · 17 defects
+- **Authoring forms and their lint** · represented · 9 met · 33 wanted · 15 defects
   - requirement OR-1370 P1: A reference in the symbol table has only its containing declaration's position, not the…
   - requirement OR-1371 P1: The symbol table's reference walker does not yet inventory every name-bearing field or bind every…
   - requirement OR-700 P1: Kyr's compiler as binding authority: every declaration and reference has one identity, kind,…
@@ -1450,6 +1462,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement AU-09 P2: Structure, namespaces and diagnostics: state names share the module namespace; a module's kinds…
   - requirement AU-15 P2: About 200 legacy objectives without `toward` still rely on inference from their words
   - direction AU-16 P3: Calling and ancestry data: a dwarf thief refused only after load; halflings not playable; the…
+  - requirement OR-4917 P3: An aim reads a riddle's states by name, not its lowered flags: the old woods' {t}_wood_answer is…
+  - requirement OR-4918 P3: The Riddle form lowers through the transition IR's own steps, not to Operators beside it: today it…
 - **Generation and tables** · represented · 2 met · 28 wanted · 0 defects
   - direction AB-12 P2: A Deem template that invokes Kyr (a drawn fact selecting an authored section)
   - direction AU-04 P2: Kyr time and state forms: State … when / Retract; a die rolled once; Reset; named clocks and table…
@@ -1611,7 +1625,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-389 P3: The runner begins in a world past the title (bin/kyrie run --world …), so its agents never meet…
   - requirement OR-761 P3: The world gate's distances count ways the company cannot yet take: NoviceCountry.distances…
   - requirement WD-15 P2: The lab's aim-followers (autoplay `gold`, `follow`) realize none of Iscoed's invitations: they…
-- **The oracle: what is seen, for a developer** · represented · 3 met · 0 wanted · 0 defects
+- **The oracle: what is seen, for a developer** · represented · 4 met · 0 wanted · 0 defects
   - ✓ is within two presses of every page, the title, a life's making and play, in the page's two clients
   - ✓ names the seed, the life, the place and the last acts, saves a record that replays to the same digests, 
   - ✓ is the engine's report: the seed, the commit, the place and the last act's command and timings
