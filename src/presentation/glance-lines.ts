@@ -123,12 +123,12 @@ export class GlanceLines {
     if (!line) { return undefined; }
     const text = Typography.curl(FictionalTime.prose(line.text));
     const recalled = at.back && !dark && at.recall.saw(line.id);
-    return { id: line.id, text: recalled ? this.recalled(text, at.recall.arrivals(screen.place.id)) : this.trim(text) };
+    return { id: line.id, text: recalled ? this.recalled(text, at.recall.seenOnArrival(line.id)) : this.trim(text) };
   }
   // Which of a place's sentences a return recalls (OR-5444: the wanderer on s0 heard "A quay of grey stone, green with
   // weed…" fifteen times in 120 turns): the first, the first time it is come back to, and after that the next that
   // stands alone, in turn, as a detail noticed again (one that leans on the sentence before it, "Its pillars…", does
-  // not), by how many times the company has come there; so that every client recalls the same.
+  // not), by how many times the company has seen the line as it came; so that every client recalls the same.
   static recalled(text: string, times: number): string {
     const alone = this.sentences(text).filter((x, i) => i === 0 || !this.leaning.test(x));
     return alone[Math.max(0, times - 1) % Math.max(1, alone.length)] ?? text;
