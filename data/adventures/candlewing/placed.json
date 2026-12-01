@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "source": [
+    "site.scene",
+    "folk.scene",
+    "fates.scene",
+    "placed.scene"
+  ],
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar"
+  ],
+  "exports": {
+    "party": "party",
+    "region": "candlewood",
+    "road": "road"
+  },
+  "imports": [
+    "party"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    }
+  }
+}

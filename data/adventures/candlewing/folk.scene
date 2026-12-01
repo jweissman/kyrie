@@ -1,0 +1,206 @@
+---
+id: candlewing
+title: The Candlewing Road
+---
+PERSON ennor: Ennor Tillet, at cottage
+Role "the Warden of the Walk". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*An old woman sits very straight at a bare table with her hands flat on it, and turns her face to the door a moment before it opens. Her eyes are the colour of milk.*
+ENNOR. Wipe your feet. I will hear it if you do not.
+AGAIN:
+ENNOR. Still here. Good. Sit if you like. There is nothing to sit on.
+FAREWELL:
+ENNOR. Mind the Walk. It is older than you, and straighter.
+---
+SCENE ennor-hush with ennor
+> [once] Ask Ennor about the Hush
+ENNOR. Doors shut. Hearths banked. No lamp but amber. Nobody on the Walk but me. Two hundred years, and not one child has ever asked why. I think they know.
+*She taps the felt-wrapped stick on the table, twice.*
+ENNOR. Felt, so the stones will not ring. The host does not like a noise.
+(learn amber_known)
+> [once] Ask Ennor about the host
+ENNOR. They come out of the oaks, at the second hour after the chapel's seventh. By the green they are a river. By the shore they are a road. Then they go out over the water, and I turn round.
+*She says it as one reads out a bill.*
+(learn rising_known)
+> [once] [when knows(party, line_known) or knows(party, plan_known)] Ask Ennor where the host goes
+ENNOR (after a time). Straight. Fifty-one years I have watched them go straight. A thing that goes that straight is going somewhere.
+*Her hand moves on the table, as if it were laying out a line.*
+ENNOR. Do not tell Dammary I said so. She would put it on a notice.
+(learn line_known)
+> [once] Ask Ennor about her eyes
+ENNOR. They are going. I see a lamp as a smell, now. By spring I will not see a lamp. A Warden who cannot see is a Warden who listens, and the host makes no sound. So.
+*She lifts her chin, a little.*
+ENNOR. So I am asking nobody for anything.
+> [once] Ask Ennor why the cottage is bare
+*Ennor is silent long enough that Pim, on the step, stops breathing.*
+ENNOR. The cat has a home at the Haddocks'. The bed is Pim's. The shawl is for the stick. I have no more use of any of it, tonight.
+*She does not say tonight and then what.*
+(learn plan_known)
+> [when knows(party, plan_known) and not ennorAccepted(party)] Tell Ennor you will read the road for her
+*Ennor turns her face to you, and for the first time the milk in her eyes seems to have something moving in it.*
+ENNOR. You are not to be sorry for me.
+*A pause.*
+ENNOR. The stones are a stride wide, and a foot under. If they are lit, you say left, or right. If they are not lit, you say nothing, and we sit down, and I will think of something dull to say about it.
+(ennorAccepted)
+---
+SITUATION ennor-stay with ennor
+> [when knows(party, plan_known) and not knows(party, pim_known) and not ennorSet(actor) and not ennorStays(actor) and at(ennor, shore)] Ask Ennor to stay on the shore
+*You say that a road is a road, and that she has had fifty-one years of this one. You say that the water is black, and that she is seventy-nine. Ennor lets you finish.*
+(check persuasion hard) (ennorStays)
+OTHERWISE:
+*'I did not ask,' says Ennor, quite gently. She turns her face to the water. You have said all you had to say, and she has heard it.*
+(ennorSet)
+> [when knows(party, pim_known) and not ennorSet(actor) and not ennorStays(actor) and at(ennor, shore)] Tell Ennor that Pim has not slept
+*'He has the stick next year,' you say. 'He is eleven. He thinks he is to do it alone.' Ennor's hand closes on the felt.*
+(check persuasion fair) (ennorStays)
+OTHERWISE:
+*'Then he will learn it alone,' says Ennor. 'As I did.' Her voice is not quite steady. She faces the water.*
+(ennorSet)
+---
+SITUATION ennor-rules
+```kyr
+Rule ennor_leads when risingHour() and at(ennor, ?p) and at(ennor, cottage) and not dead(ennor) { Retract at(ennor, ?p). Assert at(ennor, edge). }
+Rule ennor_green when overHour() and at(ennor, ?p) and at(ennor, edge) { Retract at(ennor, ?p). Assert at(ennor, green). }
+Rule ennor_shore when shoreHour() and at(ennor, ?p) and at(ennor, green) { Retract at(ennor, ?p). Assert at(ennor, shore). }
+Rule ennor_crosses when at(ennor, ?p) and at(ennor, shore) and not ennorStays(party) and not ennorAccepted(party) and crossHour() and (state(waterroad, lit) or state(waterroad, jarlit)) and not ennorCrossed(party)
+  { Retract at(ennor, ?p). Assert at(ennor, orchard). Assert ennorCrossed(party). }
+Rule ennor_crosses_late when at(ennor, ?p) and at(ennor, shore) and not ennorStays(party) and ennorAccepted(party) and lateCrossHour() and (state(waterroad, lit) or state(waterroad, jarlit)) and not ennorCrossed(party)
+  { Retract at(ennor, ?p). Assert at(ennor, orchard). Assert ennorCrossed(party). }
+Rule ennor_follows when at(party, orchard) and at(ennor, ?p) and at(ennor, shore) and ennorAccepted(party) and not ennorStays(party)
+  says "Ennor comes over the water behind you with one hand on your shoulder, and does not once look down." { Retract at(ennor, ?p). Assert at(ennor, orchard). Assert ennorCrossed(party). }
+Rule ennor_lost when at(ennor, ?p) and at(ennor, shore) and not ennorStays(party) and not ennorAccepted(party) and crossHour() and state(waterroad, dim) and not ennorLost(party) and not dead(ennor)
+  says "Ennor Tillet steps off the last stone of the shore, as she has stepped off it in her mind for fifty-one years, and the Lorn Mere takes her without a sound." { Assert ennorLost(party). Slay ennor. }
+```
+---
+PERSON pim: Pim Tillet, at cottage
+Role "the Warden's great-nephew". Ancestry human. Pronouns he. Manner cheerful. Peaceable.
+*A boy of eleven sits on the step with a felt-wrapped stick across his knees, rubbing the felt the wrong way, as if to see whether it would come off.*
+PIM. It is not heavy. It is only that you hold it.
+AGAIN:
+PIM. Aunt says I am to hold it carefully.
+---
+SCENE pim-stick with pim
+> [once] Ask Pim about the stick
+PIM. I am to have it next year. Aunt says it is easy. You walk in front and do not talk. I do not talk anyway.
+*He turns the stick over.*
+PIM. What if they do not follow me?
+> [once] Ask Pim how Ennor is
+PIM. She gave away the cat. She will not eat. She sits at the window, which is silly, because she cannot see out of it.
+*He rubs the felt.*
+PIM. I think she is saying goodbye to it. I do not know to what. I have not slept.
+(learn pim_known)
+---
+PERSON dammary: Dammary Haddock, at green
+Role "the Reeve of Wennock". Ancestry human. Pronouns she. Manner proud. Peaceable.
+*A broad woman in a good coat stands in the middle of the green with a taper in one hand and a list in the other, watching a ladder, a man and a lantern as if she had paid for each of them separately. She has.*
+DAMMARY. You are early for the Fete, or late for the harvest. I have no use for either, and I am glad of you anyway.
+AGAIN:
+DAMMARY. Mind the cords.
+FAREWELL:
+DAMMARY. Come back at seven, when it is lit. You will not have seen anything like it.
+---
+SCENE dammary-fete with dammary
+> [once] Ask Dammary about the Fete
+DAMMARY. A hundred lanterns, over the green, lit at seven. They will see it from the Dun Rì road. Nobody has ever come to see Wennock sit in the dark, and I am done with the dark.
+*She says it without lifting her voice, to the lantern in front of her.*
+> [once] Ask Dammary why Wennock needs a Fete
+DAMMARY. The bridge went in March. Half of the young went after it. A bridge costs more than the whole green, and I have a hundred and ten people and one idea.
+*She looks at the list.*
+(learn bridge_known)
+> [once] Ask Dammary about the Hush
+DAMMARY. A village afraid of its own wood. Two hundred years sitting in the dark with the shutters closed so that the moths will not see us. I carried the stick for Ennor when I was ten. I was never asked why, either.
+*She turns the taper over in her hand.*
+DAMMARY. I mean to have one night in the year when Wennock is looked at.
+> [once] [when knows(party, pale_known)] Tell Dammary the moths steer by white light
+DAMMARY. By Pennet's say-so. She has also said they steer by a star.
+*She does not look at the lanterns.*
+DAMMARY. And if they come down, they come down. It is a moth.
+---
+SITUATION dammary-hold with dammary
+> [when not reeveHolds(actor) and not reeveCross(actor) and not state(lamps, amber) and state(lamps, strung) and knows(actor, pale_known)] Ask Dammary to hold the lamps until the host is by
+*'The lanterns are white,' you say. 'The host steers by white. Light them at seven and it will come down on the green and burn.' Dammary stands very still. 'It is a moth,' she says, and then, because she is not stupid, 'how many?'*
+(check persuasion fair) (reeveHolds)
+OTHERWISE:
+*'I have a hundred and ten people,' says Dammary. 'And a note of hand.' She turns away to the ladder. She will not be asked again.*
+(reeveCross)
+> [when not reeveHolds(actor) and not reeveCross(actor) and not state(lamps, amber) and state(lamps, strung) and not knows(actor, pale_known)] Ask Dammary to hold the lamps until the host is by
+*You say that the Hush has been kept two hundred years and that it might be kept one more night. Dammary looks at you as if you had asked her to unbuild the bridge.*
+(check persuasion hard) (reeveHolds)
+OTHERWISE:
+*'Two hundred years,' says Dammary, 'is a long time to sit in the dark.' She does not say it unkindly. She does not say anything else.*
+(reeveCross)
+> [when state(lamps, amber) and not reeveGlad(actor)] Show Dammary the amber lanterns
+*Dammary walks the length of the green with her hands behind her back, looking up. At the end she turns. 'Nobody else will have these,' she says. 'Nobody else has the colour.' She is nearly laughing. 'Tea. A hundred lanterns the colour of strong tea. Oswin Whitlow, you are a menace.' You can see her already writing the notice.*
+(reeveGlad)
+---
+PERSON oswin: Oswin Whitlow, at glasshouse
+Role "a glassblower from the city". Ancestry human. Pronouns he. Manner cheerful. Peaceable.
+*A lean man in a leather apron holds a lantern up to the furnace and squints through it, humming. He has the face of someone who has made one beautiful thing and has not yet been told what it is for.*
+OSWIN. Look at that. Not a flaw. Not a bubble. I have made a thing that is clearer than water, and a hundred of it.
+AGAIN:
+OSWIN. Mind the heat.
+---
+SCENE oswin-glass with oswin
+> [once] Ask Oswin about the white glass
+OSWIN. Soda, ash, and a trick with the sand that I will take to the grave. It is the clearest glass in the country. They will see it from the Dun Rì road. The Reeve says so, and she is the only one in Wennock who talks to me.
+*He tips the lantern, and light runs along it like water.*
+> [once] Ask Oswin whether he has seen a candlewing
+OSWIN. Never. I came for the lanterns. Nobody said what they were lit for. I thought a fair.
+*He puts the lantern down, quite gently.*
+> [once] [when knows(party, pale_known)] Tell Oswin the moths steer by white light
+OSWIN. Ah.
+*For a long moment he says nothing. Then he takes off the apron, and folds it, and puts it on the bench.*
+OSWIN. I can blow amber. Iron and a little manganese, and I would have to have sand from the mere, because mine is too clean. Two hours at the furnace. Eight in coin: the iron is dear. I would have done it if anyone had said.
+---
+SITUATION oswin-blow with oswin
+> [when knows(actor, pale_known) and sandGot(actor) and not shadesMade(actor) and timeToBlow() and quantity(actor, gold) >= 8] Give Oswin the mere sand and eight coin for amber glass
+*You tip the white sand on his bench and count out the coin. Oswin does not speak. He puts a cut of glass on the pipe, and the furnace opens its mouth, and for two hours the shed is a great orange room full of a man's breath. When he lays down the last shade it is the colour of strong tea, held up to a window.*
+(time 12) (-8 gold) (shadesMade)
+> [when knows(actor, pale_known) and not shadesMade(actor) and not timeToBlow()] Ask Oswin whether there is still time
+*Oswin looks at the bell-rope through the window, and at the furnace. 'Two hours to blow, and the bell is sooner than that,' he says. 'I am so sorry.'*
+---
+PERSON pennet: Ottoline Pennet, at edge
+Role "a lepidopterist". Ancestry human. Pronouns she. Manner jovial. Peaceable.
+*A stout woman in a man's coat has set up a folding stool at the wood's edge with a net across her knees and a pocket-watch open in her hand, and appears to be about to be proved right.*
+PENNET. Eleven years, and I have it to the minute. Do not speak. Do you know what time it is? No. I do.
+AGAIN:
+PENNET. Hush.
+---
+SCENE pennet-moths with pennet
+> [once] Ask Pennet how the host finds its way
+PENNET. By a star. The Heron, I think, or one of the low ones. It rises, they rise. It is the only explanation, and I have been mocked for it in four colleges.
+*She lowers her voice.*
+PENNET. It is not the Heron. I have also, privately, noticed that they go for the Wennock chapel lamp, and the Hush has no lamp but amber, and they never touch amber. A star is more dignified.
+(learn pale_known) (learn amber_known)
+> [once] Ask Pennet when the host comes
+PENNET. Two hours after the seventh bell. I have been to eleven. They do not vary by a minute, and I have never once got the minute right.
+(learn rising_known)
+> [once] [when knows(party, rising_known)] Ask Pennet where the host goes
+PENNET. Over the Lorn Mere in a line. I have the bearing. It is two miles of open water and then nothing on any chart, and I do not swim. I have always supposed it was the sea.
+*She looks at the water-colour of the sky, with longing.*
+PENNET. Somebody should go and look. Not me.
+(learn line_known)
+---
+PERSON sprake: Hobart Sprake, at green
+Role "a dyer from the Dun Rì road". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+*A heavy man sits on the tail of a cart stacked with empty glass jars, wrapped in a yellow scarf so bright it hurts. On his boots is a dust the colour of old butter.*
+SPRAKE. Do you know what yellow is? No. Nobody does. They have never had to find out.
+AGAIN:
+SPRAKE. Mind the jars.
+---
+SCENE sprake-dust with sprake
+> [once] Ask Sprake about the yellow
+SPRAKE. Candle-gold. The best yellow in Imbar, and it is the dust off a candlewing's wing. You take a moth in the hand and press, and a pinch comes off. A good night in Wennock, and I could dye the sails of the whole Dun Rì fleet.
+*He looks at the jars with real love.*
+(learn dust_known)
+> [once] Ask Sprake about the lanterns
+SPRAKE. I lent the Reeve the cost. Against a night's dust, if the host comes down on the green. She does not like to hear it put so. I have not put it so to her. I am a gentleman.
+*He tugs the scarf.*
+(learn loan_known)
+> [once] [when knows(party, dust_known)] Ask Sprake how many moths a night would give him
+SPRAKE. All of them, if they burn. A hundred thousand. A third of the host, and they would not miss it.
+*He believes this, quite honestly, and it is not clear that he is wrong.*
+---
+SITUATION sprake-jar with sprake
+> [when not jarGot(actor) and quantity(actor, gold) >= 6] Buy a jar of live candlewings from Sprake for six coin
+*Sprake lifts a jar from the cart and holds it up. A dozen candlewings crawl on the glass, each as big as your hand, and the jar glows like milk with a lamp behind it. 'Caught them at noon in the oaks, sleeping,' he says. 'They give light till dawn. I never charge more than six. It seems indecent.'*
+(-6 gold) (jarGot)

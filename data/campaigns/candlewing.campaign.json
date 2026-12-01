@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Candlewing Road",
+  "pitch": {
+    "heading": "The Candlewing Road",
+    "text": "What is asked, and why it matters."
+  },
+  "modules": [
+    {
+      "id": "candlewing",
+      "bundle": "../adventures/candlewing/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

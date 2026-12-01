@@ -1,0 +1,68 @@
+// The Candlewing Road, played by the labels a player sees. The night keeps its own clock from the company's coming:
+// lamps at seven, the Hush at eight, the host rising at ten, over the green at eleven, at the shore at midnight.
+Module candlewing_endings "The Candlewing Road, its endings" {
+  Spec amber_crossing "amber glass hung before seven: the host passes whole, the water shows its road, and the company crosses with Ennor: The Orchard of Wings" seed journey
+    from arrive, lore, ennor, amber {
+    Expect state(lamps, amber).
+    Expect reeveGlad(party).
+    Play "=until state(lamps, lit_amber)", "=until crossHour()", ">shore".
+    Expect passed(wennock) and not burned(wennock).
+    Expect state(waterroad, lit).
+    Play "To the far shore".
+    Expect ennorCrossed(party).
+    Play "Say nothing of the far shore".
+    Expect reached(orchard_kept) and count(reached(?ending)) == 1.
+  }
+
+  Spec notice "the far shore told to Wennock: The Notice" seed journey from arrive, lore, ennor, amber {
+    Play "=until crossHour()", ">shore", "To the far shore", "Tell Wennock where the moths go".
+    Expect reached(orchard_told).
+  }
+
+  Spec gold_rain "white lanterns lit, the host burned, no light on the water, Ennor steps off alone: Gold Rain" seed journey
+    from arrive, lore {
+    Play "=until crossHour()", ">shore".
+    Expect burned(wennock) and not passed(wennock).
+    Expect state(waterroad, dim).
+    Expect ennorLost(party).
+    Expect dead(ennor).
+    Play "=until dawnHour()".
+    Expect reached(gold_rain).
+  }
+
+  Spec jar_crossing "a jar of live candlewings lights the water the burned host did not: the company crosses to a thin orchard" seed journey
+    from arrive, lore, ennor, jar {
+    Play "=until shoreHour()", ">shore".
+    Expect state(waterroad, dim).
+    Play "Hold the jar of candlewings out over the water".
+    Expect state(waterroad, jarlit).
+    Expect not ennorLost(party).
+    Play "=until lateCrossHour()", "To the far shore".
+    Expect state(sleepers, few).
+    Expect ennorCrossed(party).
+    Play "Say nothing of the far shore".
+    Expect reached(orchard_kept).
+  }
+
+  Spec warden_stays_by_pim "told that Pim has not slept, Ennor stays on the shore" seed journey from arrive, lore, pim, amber {
+    Play "=until shoreHour()", ">shore".
+    Roll pass.
+    Play "Tell Ennor that Pim has not slept".
+    Play "=until dawnHour()".
+    Expect not ennorCrossed(party).
+    Expect reached(warden_stays).
+  }
+
+  Spec walks_on "the host passed whole, the company stayed on the green, Ennor crossed alone: The Warden Walks On" seed journey
+    from arrive, lore, amber {
+    Play "=until dawnHour()".
+    Expect ennorCrossed(party).
+    Expect reached(walks_on).
+  }
+
+  Spec stripped "pulling the wicks keeps the host whole and the Reeve's good will gone" seed journey from arrive, lore {
+    Play "Pull the wicks from the Fete lanterns", "=until overHour()".
+    Expect passed(wennock).
+    Expect state(lamps, stripped).
+  }
+}
