@@ -49,6 +49,11 @@ export type CombatController = (battle: Battle) => Promise<Command>;
 export interface SessionCheckpoint {
   version: 1 | 2; transcript: Transcript; save: CampaignSave; focus?: Focus; conversation?: Conversation }
 
+// The game between commands, as a host marks it before an act it will tell (see PlaySession.mark).
+export interface SessionMark {
+  campaign: ReturnType<Campaign['mark']>; steps: number; receipts: number; focus: ReturnType<SessionFocus['mark']>;
+  last?: OpenCommand; journeyed?: Journeyed; repeats: ReturnType<RepeatGuard['mark']>;
+}
 export interface Expander { expand(campaign: Campaign): Promise<unknown> }
 export type { Receipt } from './open-command';
 
@@ -161,6 +166,24 @@ export class PlaySession {
     const { focus, conversation } = this.attending.kept;
     return { version: 2, transcript: this.transcript, save: this.campaign.save(true, live), focus,
       ...conversation ? { conversation } : {} };
+  }
+  // The game as it stands between commands, to be taken back to whole (retract): marked by a host before an act whose
+  // frame it builds after the session has ended the command (ActWhole, the page's engine), so that an act whose
+  // telling fails is no act at all (BRIEF §5C: the view is among what a command commits whole or leaves alone).
+  mark(): SessionMark {
+    if (this.busy) { throw new Error('Mark only between campaign commands'); }
+    return { campaign: this.campaign.mark(), steps: this.steps.length, receipts: this.receipts.length,
+      focus: this.attending.mark(), ...this.last ? { last: this.last } : {},
+      ...this.journeyed ? { journeyed: this.journeyed } : {}, repeats: this.repeats.mark() };
+  }
+  // Taken back to the mark: what the session committed since (a command, a journey's legs) undone whole, its steps
+  // and receipts with it, and the command's receipt saying so.
+  retract(mark: SessionMark, command: string): void {
+    this.campaign.undo(mark.campaign);
+    this.steps.length = mark.steps; this.receipts.length = mark.receipts;
+    this.attending.back(mark.focus); this.last = mark.last; this.journeyed = mark.journeyed;
+    this.repeats.back(mark.repeats);
+    this.receipts.push({ id: command, revision: mark.steps, outcome: 'undone' });
   }
   // A step as a player takes it, for a scripted journey (a spec's, a driver's) and for the terminal, which plays every
   // choice through it (a 1:1 player of the same system: workflow-parity.md): a way into the next hex is set out on

@@ -21,6 +21,9 @@ export class RepeatGuard {
   static now(): number { return performance.now(); }
   // An act answered: the one a hand's next command is weighed against.
   answered(command: string) { this.last = { command, at: this.clock() }; }
+  // The act last answered, to be taken back to where the act since is taken back (PlaySession.retract).
+  mark() { return this.last; }
+  back(last: ReturnType<RepeatGuard['mark']>) { this.last = last; }
   // Whether a hand's command is refused: the act last answered, again, within the window, and not meant.
   refuses(command: string, again = false): boolean {
     return !again && this.last?.command === command && this.clock() - this.last.at < RepeatGuard.window;

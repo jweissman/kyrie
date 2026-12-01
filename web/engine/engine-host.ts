@@ -1,4 +1,4 @@
-import { Portraits } from '../../src/ui/portraits';
+import { Portraits } from '../../src/ui/portraits'; import { ActWhole } from './act-whole';
 import { CompanyPortraits } from '../../src/paintings/company-portraits';
 import { PlaySession, type SessionCheckpoint } from '../../src/session/play-session';
 import { PlayerView } from '../../src/presentation/player-view'; import { PlayerFrame } from '../../src/presentation/player-frame';
@@ -47,8 +47,7 @@ interface Trail { legs: NonNullable<Frame['travel']>['legs']; last?: Frame; pass
 export class EngineHost {
   private session?: PlaySession;
   // A generated world goes on past its edges: the country beyond is drawn when the company first comes to one.
-  private frontier?: Frontier;
-  private log: Entry[] = [];
+  private frontier?: Frontier; private log: Entry[] = [];
   // doing: the act under way, by its label (see begun).
   private opening: string[] = []; private doing?: string;
   // How long the story was when the command under way began: what was told before it did not start its fight.
@@ -102,7 +101,7 @@ export class EngineHost {
       case 'resume': return this.resume(request.saved, { world: request.world, apart: request.apart });
       // A grave move of a fight chosen once (OR-2802), within the battle's turn: armed, and the frame told again.
       case 'perform': return this.turn && EngineAside.arms(this.session!, request.command) ? this.frame()
-        : this.command(() => this.repeats.pressed(request) ?? this.perform(request.command));
+        : this.command(() => this.repeats.pressed(request) ?? this.whole(request.command));
       case 'fight': this.pressing = !!request.through; this.fight(request.choice); return null;
       case 'travel': return this.command(() => this.travel(request.destination));
       case 'plan': return Itineraries.plan(this.session!.campaign, request.destination)?.legs.map(l => l.to) ?? null;
@@ -256,12 +255,10 @@ export class EngineHost {
   // with says each leg (where it came, when, how the way went, what came of it), and why it stopped if it did.
   // Where the company set out for and has not come to: held until it arrives, sets out for somewhere else, or gives
   // it up, and kept with the game, so that every page says where it is going and how far it has still to go (the
-  // owner's interim report: a destination set out for was forgotten as soon as the journey stopped).
-  private bound?: string;
-  // The aim followed when it was set out on: a journey set out on for another aim is not gone on with once the aim
-  // followed has changed (after the father's cart was found, the page led on to Mistshaw "where you set out for").
-  private boundFor?: string;
-  private travelling = false;
+  // owner's interim report: a destination set out for was forgotten as soon as the journey stopped). boundFor: the aim
+  // followed when it was set out on: a journey set out on for another aim is not gone on with once the aim followed has
+  // changed (after the father's cart was found, the page led on to Mistshaw "where you set out for").
+  private bound?: string; private boundFor?: string; private travelling = false;
   private async travel(destination: string): Promise<Frame> {
     const session = this.session;
     if (!session) { throw new Error('No game is under way'); }
@@ -366,6 +363,11 @@ export class EngineHost {
       && (!target || c.target === target)) : Tactics.choose(battle.state, battle.plain(legal));
     if (!chosen) { throw new Error('That is no longer possible.'); }
     this.turn = undefined; this.session?.arm(undefined); turn.resolve(chosen);
+  }
+  // An act and its frame, one (ActWhole): where the frame cannot be built, the act is taken back whole. A journey's
+  // legs are each a command, kept as they are told (MT-31, whether a journey is one unit, is open).
+  private whole(command: string): Promise<Frame> {
+    return ActWhole.of(this, this.session, command, () => this.perform(command));
   }
   // A frame once a command is done, with the game to keep in this browser sent after it.
   protected settled(): Frame {
