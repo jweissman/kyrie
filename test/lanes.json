@@ -4,6 +4,7 @@
   "under": 10000,
   "sentinels": {},
   "away": {
+   "test/save-restore-loop.test.ts": "the reference life on s0 saved five times through its first expedition and back at the board, each save opened by the page's engine and played on to the end, and its record replayed from nothing (about forty seconds): CI's suite and the night's, never the push lane's ten seconds",
    "test/features/world/the-second-expedition.pin.test.ts": "the reference life's two expeditions on s0, each choice the Company stands and the board's own second trip, with the trust contracts read at every turn (about a minute each, a whole drawn life and two trips down): CI's suite and the night's",
    "test/features/world/the-tally-board.pin.test.ts": "a warrior's three jobs off the tally-board on s0, each down in the barrow, the Company joined and a rank risen (about fifteen seconds, a whole drawn life and three trips down): CI's suite and the night's",
    "test/features/world/the-hole-opening.pin.test.ts": "the hole begun on s0 and walked by its gold to the old standard in the strict grounds (about ten seconds, a whole drawn life): CI's suite and the night's",
