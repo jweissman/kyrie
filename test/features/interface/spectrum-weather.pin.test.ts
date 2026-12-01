@@ -10,6 +10,7 @@ import { AyDesk } from '../../../web/reader/spectrum/ay-desk';
 import type { Frame } from '../../../src/creation/protocol';
 import type { PlaySession } from '../../../src/session/play-session';
 import type { Screen } from '../../../src/ui/screen-types';
+import { Scenery } from '../../../src/ui/scenery';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's weather and night (the
 // owner, 29 November, night: "atmospheric effects (pixel value dragging for dripping rain) would be more plausible on
@@ -25,8 +26,10 @@ const land = (weather: string) => `
   Place green "the green" is room within fen at 0, 0 outdoors.
   Place hall "the hall" is room within fen at 2, 0 indoors.
   Place adit "the old adit" is room within fen at 1, 0 underground.
+  Place store "the chandler's store" is room within fen at 3, 0.
   Passage mouth "the adit mouth" is path between green and adit.
   Passage door "the hall door" is door between green and hall.
+  Passage shopdoor "the store's door" is door between green and store.
   Thing sky "the sky" at region is scenery { State weather_sunny "sunny". State weather_${weather} "${weather}". }
   Initially Assert state(sky, weather_${weather}).
   Company party "You" of 1 at green.
@@ -74,7 +77,26 @@ describe('Interface › The Spectrum\'s weather and night', () => {
     const host = new EngineHost(() => undefined);
     (host as unknown as { session: PlaySession }).session = storm.session;
     const frame = await host.handle({ kind: 'earn' }) as Frame;
-    expect(frame.atmosphere).toEqual(Atmospheres.of(frame.screen));
+    expect(frame.atmosphere).toEqual(Atmospheres.of(frame.screen, Scenery.indoor(frame.screen)));
+  });
+  // The owner, 1 December ("close to P0 in terms of immersion break"): the rain had fallen in Levan's store and
+  // Finnan's house, rooms off the market-place painted as rooms but not said to be indoors. The sky is judged as the
+  // painting is (Scenery.indoor), so that a room shown as a room is under its roof: the rain heard, never drawn.
+  it('never draws the rain in a room painted as a room, though it is not said to be indoors', async () => {
+    const t = await Tiny.start(land('rainy'));
+    t.journey.put('party', 't__store');
+    const screen = t.look().screen;
+    expect(screen.place.indoors).toBeFalsy();
+    expect(Scenery.indoor(screen)).toBe(true);
+    const air = Atmospheres.of(screen, Scenery.indoor(screen));
+    expect(air.sky).toBe('roofed');
+    // The frame the engine sends every client says it so.
+    const host = new EngineHost(() => undefined);
+    (host as unknown as { session: PlaySession }).session = t.session;
+    expect((await host.handle({ kind: 'earn' }) as Frame).atmosphere?.sky).toBe('roofed');
+    const levels = Atmospheres.levels(air);
+    expect(levels.rain).toBeGreaterThan(0);
+    expect(ZxSky.drawn(levels, { kind: 'scene', sky: air.sky }).rain).toBe(0);
   });
   it('says the light by the clock and the dark, and what is drawn and heard of it', () => {
     const screen = (over: Partial<Screen>, daylight = 'day') => ({ weather: 'foggy', path: [], expedition: { daylight },

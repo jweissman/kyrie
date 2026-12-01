@@ -38,8 +38,9 @@ export class Atmospheres {
   static readonly windy = /windy|stormy/;
   // The region's terrain is the projection's own (the region's chart, Screen.region), never read from the world here
   // (the knowledge boundary's one door).
-  static of(screen: Pick<Screen, 'weather' | 'dark' | 'place' | 'path' | 'expedition' | 'region'>): Atmosphere {
-    const terrain = screen.region?.terrain, sky = Atmospheres.sky(screen), said = screen.weather ?? '';
+  // indoor: whether the scene is shown from within (Scenery.indoor, the painting's judgement), which the engine gives.
+  static of(screen: Pick<Screen, 'weather' | 'dark' | 'place' | 'path' | 'expedition' | 'region'>, indoor?: boolean): Atmosphere {
+    const terrain = screen.region?.terrain, sky = Atmospheres.sky(screen, indoor), said = screen.weather ?? '';
     const weather = sky === 'under' ? 'clear' : Atmospheres.kinds[said] ?? 'clear';
     const wind = sky !== 'under' && Atmospheres.windy.test(said);
     const hour = screen.expedition?.daylight ?? 'day';
@@ -54,10 +55,13 @@ export class Atmospheres {
     return [...screen.path].reverse().find(p => ['level', 'site', 'settlement', 'wilderness'].includes(p.kind))?.id
       ?? screen.place.id;
   }
-  // Under the ground, under a roof, or in the open (as Scenery.roofed judges a scene's painting).
-  static sky(screen: Pick<Screen, 'place' | 'path'>): Sky {
+  // Under the ground, under a roof, or in the open: as the scene's painting is judged where the engine says so
+  // (indoor: Scenery.indoor), so that a room painted as a room is under its roof, the rain heard on it and never drawn
+  // falling in it; else by the place's own flags.
+  static sky(screen: Pick<Screen, 'place' | 'path'>, indoor?: boolean): Sky {
     const place = screen.place;
     if (place.underground || place.depth) { return 'under'; }
+    if (indoor !== undefined) { return indoor ? 'roofed' : 'open'; }
     const roofed = !!place.indoors || (!place.open && screen.path.some(p => p.kind === 'building' || p.kind === 'level'));
     return roofed ? 'roofed' : 'open';
   }

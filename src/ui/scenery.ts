@@ -149,6 +149,17 @@ export class Scenery {
     const lit = screen.dark ? { ...screen, dark: false } : screen;
     return (screen.dark && !this.roofed(screen) ? this.of(screen) : undefined) ?? this.of(lit) ?? this.inside(lit);
   }
+  // Whether the scene is shown from within, its sky unseen (Atmospheres.sky, so that the weather is drawn only where
+  // the outside is seen): under a roof or the ground; or a place in the open painted as a room, a kind seen from
+  // within (Levan's store and Finnan's house off the market-place, not said to be indoors, had had the rain falling
+  // in them on the Spectrum: the owner, 1 December, "close to P0 in terms of immersion break"), or one no country fits
+  // and a room is shown in its place.
+  static indoor(screen: Screen): boolean {
+    if (this.roofed(screen)) { return true; }
+    const lit = screen.dark ? { ...screen, dark: false } : screen, named = SceneKinds.of(lit);
+    if (named && !named.kind.ground) { return true; }
+    return !this.of(lit) && !!this.inside(lit);
+  }
   // Or said itself to be indoors: the old corn-store, in the town's open, had been shown as the granary from outside.
   static roofed(screen: Screen): boolean {
     return !!screen.place.underground || !!screen.place.indoors

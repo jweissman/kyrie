@@ -30,7 +30,7 @@ export class PaintedSky {
     if (!painting) { return { fault: 'blank', why: 'no painting' }; }
     const p = Fits.looked(painting) ?? {}, light = p.light ?? '';
     if (!light) { return { painting, fault: 'untold', why: 'its light never recorded' }; }
-    const out = !Scenery.roofed(screen), hour = screen.expedition.daylight;
+    const out = !Scenery.indoor(screen), hour = screen.expedition.daylight;
     const against = this.against(out ? screen.weather ?? '' : '', hour, light, p.weather ?? '');
     if (against) { return { painting, fault: against[0], why: against[1] }; }
     const dimmed = out && hour === 'night' && this.grey.test(light) && !this.nightly.test(light);
