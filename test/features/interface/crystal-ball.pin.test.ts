@@ -27,8 +27,10 @@ const page = (act: PageAct, playing: boolean): EnginePage | undefined => act.kin
 const presses = (from: EnginePage, playing: boolean): number => {
   let at = [from];
   for (let n = 1; n <= 3; n++) {
-    if (at.some(p => p.rows.some(r => r.act.kind === 'ball'))) { return n; }
-    at = at.flatMap(p => p.rows.flatMap(r => page(r.act, playing) ?? []));
+    // A page's rail marks are pressed as its rows are (the title's Options and book: OpeningPages.rail).
+    const acts = (p: EnginePage) => [...p.rows, ...p.rail ?? []];
+    if (at.some(p => acts(p).some(r => r.act.kind === 'ball'))) { return n; }
+    at = at.flatMap(p => acts(p).flatMap(r => page(r.act, playing) ?? []));
   }
   return Infinity;
 };
@@ -46,8 +48,8 @@ describe('Interface › The crystal ball', () => {
     expect(presses(OpeningPages.game(true, true), true)).toBe(1);
     expect(presses(OpeningPages.game(false, false), false)).toBe(1);
     expect(presses(OpeningPages.options({ size: 'usual', rolls: 'shown' }, false), false)).toBe(1);
-    // Options from every page too: the title's row, and the game's page reached by the mark.
-    expect(OpeningPages.title().rows.some(r => r.act.kind === 'options')).toBe(true);
+    // Options from every page too: the title's rail mark, and the game's page reached by the mark.
+    expect([...OpeningPages.title().rows, ...OpeningPages.title().rail ?? []].some(r => r.act.kind === 'options')).toBe(true);
     for (const p of [OpeningPages.game(true, true), OpeningPages.game(false, false)]) {
       expect(p.rows.some(r => r.act.kind === 'options')).toBe(true);
     }
