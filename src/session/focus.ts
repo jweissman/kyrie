@@ -17,13 +17,13 @@ import type { Told as Opened } from '../presentation/prologue';
 // whether the meeting has been answered (the page of what came of it); set by the host as it tells it
 // (SessionFocus.open), turned by focus:opening:<page>, left by focus:place. A replay tells no opening: its commands
 // then change nothing.
-// opened (at the place): what a new game's opening told, gone on from into the first place (its beats, and whether it
-// said the first goal on its last page), which the place does not tell again (SceneTold, OR-2413); kept across its
-// pages, let go by anything done.
+// opened (at the place): what a new game's opening told, gone on from into the first place (its beats), which the place
+// does not tell again (SceneTold, OR-2413); kept across its pages, let go by anything done. The first goal is never the
+// opening's (OR-5140), so the place says it.
 export type Focus = { kind: 'place'; page?: number; owed?: Owed; armed?: string; opened?: Opening }
   | { kind: 'talk'; with: string; page: number; trading: boolean; owed?: Owed; armed?: string }
   | { kind: 'opening'; told: Opened; page: number; answered?: boolean; owed?: Owed; armed?: string };
-export interface Opening { beats: string[]; goal: boolean }
+export interface Opening { beats: string[] }
 // The conversation under way while the focus is talk: with whom, since when (the elapsed turn it opened at) and at
 // what turn the last thing was done in it; its lines, the text the player saw (narration is durable); the commands put
 // in it; heard, the commands that could be said before the last thing said (what is new since stands out); turned, the
@@ -66,12 +66,9 @@ export class Focusing {
     if (kind === 'opening' && /^\d+$/.test(arg ?? '')) { return { kind: 'opening', page: Number(arg) }; }
     return undefined;
   }
-  // The first place, gone on to from the opening: what it told, and whether its last page (a beat, or what came of the
-  // answer on the road) was up with the first goal on it (Esc had gone straight on past it, and a1's opening had none).
+  // The first place, gone on to from the opening: what it told.
   private static opened(focus: Extract<Focus, { kind: 'opening' }>): Focus {
-    const { told, page, answered } = focus, n = told.beats.length;
-    const last = !!answered || (page >= n && !(told.meeting && page === n)) || (page === n - 1 && !told.meeting);
-    return { kind: 'place', opened: { beats: told.beats, goal: last && !!told.aim } };
+    return { kind: 'place', opened: { beats: focus.told.beats } };
   }
   // Whether an act offered now is someone's: spoken by them, or done with them (bound to them).
   static theirs(op: Operator | undefined, person: string): boolean {

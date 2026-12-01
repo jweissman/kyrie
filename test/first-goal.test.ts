@@ -1,15 +1,17 @@
 import { describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
-import type { Frame, Member, Setting } from '../src/creation/protocol';
+import type { Entry, Frame, Member, Setting } from '../src/creation/protocol';
+import { Prologue } from '../src/presentation/prologue';
 import { Origins } from '../src/world/origins';
 import { AtlasOrigins } from '../src/world/origin-atlas';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 
-// Every reason for having come that a country holds sets a life going with a first goal, said plainly once at the end
-// of the opening ("Your first goal: …") and held in the notes, that names a place the map shows: the company can set
-// out for it from where it begins, or is there (the owner, 7 November: six to eight origins, each playable from Set
-// out, the opening leading naturally into its first aim). Kite holds all eight: the five there were, and a dead man's
-// map, a sister gone under and a sealed letter, which go to a lesser work of the makers and to the next town on.
+// Every reason for having come that a country holds sets a life going with a first goal, said plainly once at the first
+// place, kept in the log's opening ("Your first goal: …", OR-5140) and held in the notes, that names a place the map
+// shows: the company can set out for it from where it begins, or is there (the owner, 7 November: six to eight origins,
+// each playable from Set out, the opening leading naturally into its first aim). Kite holds all eight: the five there
+// were, and a dead man's map, a sister gone under and a sealed letter, which go to a lesser work of the makers and to
+// the next town on.
 class Begun {
   static readonly party: Member[] = [{ name: 'Aud', raceId: 'human', classId: 'warrior' }];
   static readonly seed = 'kite';
@@ -17,9 +19,11 @@ class Begun {
     const setting = await new EngineHost(() => undefined).handle({ kind: 'world', seed: this.seed }) as Setting;
     return (setting.origins ?? []).map(o => o.id);
   }
-  static async begin(origin: string): Promise<Frame> {
-    return await new EngineHost(() => undefined).handle({ kind: 'begin', campaign: 'world', seed: this.seed,
-      party: this.party, origin, apart: true }) as Frame;
+  static async begin(origin: string): Promise<{ frame: Frame; log: Entry[] }> {
+    const host = new EngineHost(() => undefined);
+    const frame = await host.handle({ kind: 'begin', campaign: 'world', seed: this.seed, party: this.party, origin,
+      apart: true }) as Frame;
+    return { frame, log: await host.handle({ kind: 'story' }) as Entry[] };
   }
   // Where the company could set out for from here, or is.
   static reachable(frame: Frame): Set<string> {
@@ -38,10 +42,12 @@ describe('the first goal of every reason for having come', () => {
     expect((await Begun.origins()).sort()).toEqual([...all].sort());
   }, 120000);
   it.each(['kin', 'order', 'debt', 'herbs', 'wanderer', 'map', 'lost', 'courier'])(
-    'of %s is held from the first, said at the end of the opening, and names a place the map shows', async origin => {
-      const frame = await Begun.begin(origin), aim = frame.screen.aims?.[0];
+    'of %s is held from the first, kept in the log\'s opening, and names a place the map shows', async origin => {
+      const { frame, log } = await Begun.begin(origin), aim = frame.screen.aims?.[0];
       expect(aim?.text.length).toBeGreaterThan(0);
       expect(frame.leaf.prologue?.aim?.length).toBeGreaterThan(0);
+      // The log's opening holds it, before anything is done (OR-5140).
+      expect(log[0]?.notes).toEqual([`${Prologue.goal}${frame.leaf.prologue!.aim}`]);
       const reach = Begun.reachable(frame);
       expect(aim!.places?.some(p => reach.has(p))).toBe(true);
     }, 120000);
@@ -51,7 +57,7 @@ describe('the three new origins', () => {
   // Each begins on the way into the first town, where someone is met on the road, and its aim is the place it names.
   it.each([['map', /dead man.s map marks/], ['lost', /Your sister went into/], ['courier', /Carry the sealed letter to/]])(
     '%s begins on the road in, with its aim', async (origin, said) => {
-      const frame = await Begun.begin(origin as string);
+      const { frame } = await Begun.begin(origin as string);
       expect(frame.screen.place.id).toMatch(/_approach$/);
       expect(frame.leaf.prologue?.meeting).toBeDefined();
       expect(frame.screen.objectives[0]).toMatch(said as RegExp);

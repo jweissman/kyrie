@@ -98,9 +98,10 @@ export class SceneTold {
       ...life && before ? [life] : [],
       { ...this.setting(at, opened?.beats ?? []), ...stayed ? { look: true as const } : {} },
       ...life && !before && !stayed ? [{ ...life, rest: true as const }] : [],
-      // Said here unless the opening said it: an opening with no aim of its own on its last page (a1's) had left the
-      // first goal on no screen at all, only in the book (the second blind playtest, BL-04).
-      ...g.goal && !opened?.goal && !stayed ? [{ kind: 'goal' as const, text: g.goal, rest: true as const }] : [],
+      // Said here, at once, and in the log (an opening with no aim of its own on its last page, a1's, had left the
+      // first goal on no screen at all, only in the book: the second blind playtest, BL-04); never faded in after the
+      // opening's words as a notice (OR-5140).
+      ...g.goal && !stayed ? [{ kind: 'goal' as const, text: g.goal, rest: true as const }] : [],
       ...g.changed.length ? [{ kind: 'changed' as const, lines: g.changed }] : [],
       ...told && !struck ? [this.happened(told, { said: !leaf.moved, ...leaf.moved && leaf.glanced
         ? { unsaid: leaf.glanced.unsaid ?? [] } : {} })] : [],

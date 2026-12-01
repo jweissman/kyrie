@@ -35,10 +35,10 @@ Feature: Acts offered in a scene
     In: what the scene tells
     Test: is asked only at the place: in a talk, none
 
-  Scenario: leaves out what the opening told, and the first goal its last page said
+  Scenario: leaves out what the opening told, never the first goal, which no page of the opening says (OR-5140)
     Spec: test/small/scene-told.test.ts
     In: what the scene tells
-    Test: leaves out what the opening told, and the first goal its last page said
+    Test: leaves out what the opening told, never the first goal, which no page of the opening says (OR-5140)
 
   Scenario: tells what came of an act done where the company stands after the place, the place then only looked about
     Spec: test/small/scene-told.test.ts

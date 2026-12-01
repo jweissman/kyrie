@@ -9,8 +9,9 @@ import { MonoBrowser } from './support/mono-browser';
 import { MonoDriver } from './support/mono-driver';
 
 // The first goal is said on screen once, whatever way the opening is left (the second blind playtest, BL-04: "Your
-// first goal" was in the page's text but drawn on no screen in either run, found only in the book). Read through, the
-// opening's last page says it and the first place does not again; gone straight past (Esc), the first place says it.
+// first goal" was in the page's text but drawn on no screen in either run, found only in the book). No page of the
+// opening says it (OR-5140: it had faded in under the opening's last words, a notice told as narration); read through
+// or gone straight past (Esc), the first place says it, at once.
 class Opening {
   static async play(page: Page, skip: boolean) {
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
@@ -52,7 +53,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the first goal', () => {
       const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, pointer: false,
         query: '?world=b2&opening' });
       const said = await Opening.play(page, skip);
-      expect(said).toEqual(skip ? { onward: false, here: true } : { onward: true, here: false });
+      expect(said).toEqual({ onward: false, here: true });
       expect(errors).toEqual([]);
     }, 300000);
   }

@@ -39,23 +39,23 @@ describe('what the scene tells', () => {
     await t.session.perform(`focus:talk:${t.screen.people[0]!.id}`);
     expect(asked(t).told).toBeUndefined();
   });
-  it('leaves out what the opening told, and the first goal its last page said', async () => {
+  it('leaves out what the opening told, never the first goal, which no page of the opening says (OR-5140)', async () => {
     const t = await Tiny.start(yard, { horizon: ['probing', 'inhabitants'] });
     t.look();
-    const place = part(asked(t).told, 'setting')!.lines[0]!;
+    const place = part(asked(t).told, 'setting')!.lines[0]!, goal = part(asked(t).told, 'goal');
     const told: Told = { title: 'Coming home', beats: ['The letter is in your coat.', place], aim: 'Find the miller.',
       on: Prologue.onward };
     t.session.open(told);
     await t.session.perform('focus:opening:1');
     await t.session.perform('focus:place');
-    expect(t.session.focus).toEqual({ kind: 'place', opened: { beats: told.beats, goal: true } });
+    expect(t.session.focus).toEqual({ kind: 'place', opened: { beats: told.beats } });
     const after = asked(t).told!;
     expect(part(after, 'setting')!.lines).not.toContain(place);
-    expect(part(after, 'goal')).toBeUndefined();
-    // Gone straight on from the first page (Esc), the first goal is still to be said.
+    expect(part(after, 'goal')).toEqual(goal);
+    // Gone straight on from the first page (Esc), the same.
     t.session.open({ ...told, title: 'Again' });
     await t.session.perform('focus:place');
-    expect(t.session.focus).toEqual({ kind: 'place', opened: { beats: told.beats, goal: false } });
+    expect(t.session.focus).toEqual({ kind: 'place', opened: { beats: told.beats } });
   });
   it('tells what came of an act done where the company stands after the place, the place then only looked about', async () => {
     const t = await Tiny.start(yard, { horizon: ['probing', 'inhabitants'] });

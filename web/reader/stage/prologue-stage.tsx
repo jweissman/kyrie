@@ -22,8 +22,10 @@ import { Glyphs } from '../creation/glyphs';
 // who has waited on it a while, not knowing the page goes on). Then whoever is met on the road, their likeness in its
 // ring, what is going on with them, and what can be done about it, each answer the same key that play's choices are
 // (the owner, 7 November: a decision on the road that reveals your character early, and the phases of one design):
-// what is chosen is done by the engine as any choice is, and what came of it told. Last, the first aim said plainly
-// once ("Your first goal: …"), and one Go on, gold, the way on as it is everywhere. No book, no ways, nothing of
+// what is chosen is done by the engine as any choice is, and what came of it told. Last, one Go on, the way on as it
+// is everywhere. The first aim is no line of the opening: it had come up after the words, faded in over 1.4 s, a notice
+// told as if it were narration (the owner's play, 1 December, OR-5140); it is the log's (Prologue.entry) and the
+// first place's, which says it once, at once. No book, no ways, nothing of
 // yourself: the first page of a story, not of a website. The engine says what it tells (see Prologue); the page only
 // draws it, and automation is spared it unless the address asks (?opening), as it is spared the studio's mark.
 export class PrologueStage {
@@ -43,7 +45,7 @@ export class PrologueStage {
       attrs={{ 'data-beat': page.kind === 'beat' ? String(page.at) : page.kind, 'aria-label': 'The opening' }}
       header={page.kind !== 'after' && <p className="kicker chapter kind-opening" data-id="chapter">{Typography.curl(told.title)}</p>}
       narrative={page.kind === 'beat' ? <><p key={page.at} className="beat" data-id="beat" aria-live="polite">
-        {told.beats[page.at]}</p>{page.last && <PrologueStage.Onward app={app} />}</>
+        {told.beats[page.at]}</p></>
         : page.kind === 'meeting' ? <PrologueStage.Met meeting={told.meeting!} /> : <PrologueStage.After app={app} />}
       menu={PrologueStage.menu(app, page)}
       over={credit && <p className="credit" aria-hidden="true">{credit}</p>} />;
@@ -91,7 +93,7 @@ export class PrologueStage {
       </li>)}
     </ol>;
   }
-  // What came of the answer, told as the engine told it, under what was chosen; then the first aim and the way on.
+  // What came of the answer, told as the engine told it, under what was chosen; then the way on.
   private static After({ app }: { app: ReaderApp }) {
     const s = app.state, exchange = s.pending ? undefined : s.frame?.leaf.exchange;
     // One account of what was done (the owner, 17 November, D): the act's own telling, not what was chosen said again
@@ -104,15 +106,7 @@ export class PrologueStage {
       {said.map((l, i) => <p key={i} className={`beat outcome ${l.kind}`}>{l.text}</p>)}
       {rolls.length > 0 && <details className="how"><summary aria-label="How it fell">⚄</summary>
         {rolls.map((l, i) => <p key={i}>{l.text}</p>)}</details>}
-      {!s.pending && <PrologueStage.Onward app={app} />}
     </>);
-  }
-  // The first aim, plainly, once, over the page's one Continue into the place.
-  private static Onward({ app }: { app: ReaderApp }) {
-    const aim = app.state.frame?.screen.objectives[0] ?? PrologueStage.asked(app)?.told.aim;
-    return aim ? <div className="onward" data-id="onward">
-      <p className="first-aim" data-id="aim"><span className="kicker">Your first goal</span>{Typography.curl(aim)}</p>
-    </div> : null;
   }
   // The one way on from a page of the opening, in the engine's words: a row taken at a press (OR-169: no long presses;
   // it had been held), the keys on it from the start, and nothing goes on by itself (the owner, 16 November). Waiting,

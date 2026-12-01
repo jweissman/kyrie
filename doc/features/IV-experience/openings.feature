@@ -164,3 +164,13 @@ Feature: Openings
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was AT-08
       (doc/architecture/register-archive.md)
     When: re-heard, 29 Nov
+
+  Scenario: keeps the first goal as the opening's note in the log, said on no page of the opening
+    Spec: test/features/interface/notices-to-the-log.pin.test.ts
+    In: Interface › Notices go to the log
+    Test: says no first goal on any page of the opening
+
+  Scenario: fades nothing that informs in: the opening's words, a thing seen through and a level gained come at once
+    Spec: test/features/interface/notices-to-the-log.pin.test.ts
+    In: Interface › Notices go to the log
+    Test: fades nothing that informs in: the opening's words, a thing seen through and a level gained come at once

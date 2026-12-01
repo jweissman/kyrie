@@ -1,14 +1,15 @@
 import type { ReaderApp } from '../reader-app';
 import { PrologueStage } from '../stage/prologue-stage';
 import { Shell } from '../shell';
-import type { ZxLine, ZxParts } from './zx-screen';
+import type { ZxParts } from './zx-screen';
 import type { ZxRow } from './zx-rows';
 import { ZxPages } from './zx-pages';
 import { ZxPainting } from './zx-painting';
 
 // A new game's opening in the Spectrum's page template (OR-2222): the way in's painting, filtered; the chapter at the
 // head; one paragraph at a time, the engine's one way on as its one row (Told.on); whoever is met on the road, their
-// likeness filtered, and the answers as rows; what came of the answer, the first goal and the way on. Which page of
+// likeness filtered, and the answers as rows; what came of the answer and the way on (the first goal is the log's and
+// the first place's, never the opening's: OR-5140). Which page of
 // the opening is up, and its rows, are the engine's question (Question.opening, OR-2412), each row sent as its command
 // by the page's own ways (PrologueStage: its hold before a beat is gone on from, its going on into the place).
 export class ZxOpening {
@@ -20,7 +21,7 @@ export class ZxOpening {
     const base = { kind: 'page' as const, head: [ZxPages.plain(told.title)], back: () => PrologueStage.done(app) };
     if (page.kind === 'beat') {
       return { ...base, ...picture, id: `opening:${page.at}`, rows: [on], lit: 0,
-        lines: [{ text: ZxPages.plain(told.beats[page.at] ?? '') }, ...page.last ? ZxOpening.aim(app) : []] };
+        lines: [{ text: ZxPages.plain(told.beats[page.at] ?? '') }] };
     }
     if (page.kind === 'meeting') {
       const met = told.meeting!, face = met.portrait;
@@ -33,11 +34,6 @@ export class ZxOpening {
     const said = lines.filter(l => l.kind !== 'roll' && !(telling && l.kind === 'change'));
     return { ...base, ...picture, id: 'opening:after', rows: s.pending ? [] : [on], lit: 0,
       ...s.pending ? { busy: ZxPages.plain(s.pending.said) } : {},
-      lines: [...said.map(l => ({ text: ZxPages.plain(l.text), kind: l.kind })), ...s.pending ? [] : ZxOpening.aim(app)] };
-  }
-  // The first goal, plainly, once.
-  private static aim(app: ReaderApp): ZxLine[] {
-    const aim = app.state.frame?.screen.objectives[0] ?? PrologueStage.asked(app)?.told.aim;
-    return aim ? [{ text: `Your first goal: ${ZxPages.plain(aim)}`, kind: 'goal' }] : [];
+      lines: said.map(l => ({ text: ZxPages.plain(l.text), kind: l.kind })) };
   }
 }

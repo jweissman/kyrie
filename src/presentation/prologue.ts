@@ -40,6 +40,8 @@ export class Prologue {
   static readonly meetingId = 'origin__meeting';
   // The one row a page read goes on by.
   static readonly onward: Onward = { id: 'go-on', label: 'Go on…' };
+  // How the log notes the first goal.
+  static readonly goal = 'Your first goal: ';
   // The opening's heading: the chapter its origin names ("Coming home"), or the country's name.
   static title(campaign: Campaign, screen: Screen): string {
     return campaign.module.entities.find(e => /(^|__)chapter$/.test(e.type))?.name ?? screen.title.split(' — ')[0]!;
@@ -95,10 +97,12 @@ export class Prologue {
   private static said(text: string): string { return Typography.curl(FictionalTime.prose(text)); }
   // The opening as the story keeps it, before anything done: under the chapter, its beats (the herb-wife's errand had
   // been told in the opening and then nowhere, the Story saying "Nothing has happened yet"). It stands apart from the
-  // place it was told at, which the story heads by its own name when something is done there.
+  // place it was told at, which the story heads by its own name when something is done there. The first goal is its
+  // note, the log's to keep (OR-5140: it had faded in under the opening's last words, a notice told as narration).
   static entry(told: Told, screen: Screen) {
     return { id: 0, at: screen.clock, elapsed: screen.elapsed, place: `${screen.place.id}${this.mark}`,
-      placeName: told.title, lines: told.beats, notes: [], tone: 'note' as const, title: told.title };
+      placeName: told.title, lines: told.beats, notes: told.aim ? [`${this.goal}${told.aim}`] : [], tone: 'note' as const,
+      title: told.title };
   }
   // Whether a story's entry is its opening, and nothing done.
   static kept(entry: { place: string }): boolean { return entry.place.endsWith(this.mark); }
