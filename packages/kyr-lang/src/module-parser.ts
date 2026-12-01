@@ -7,7 +7,7 @@ import { ObjectParser } from './object-parser'; import { InformationParser } fro
 import { VocabularyContext } from './vocabulary'; import { type Parts } from './declaration-parses';
 import { ObjectiveParser } from './objective-parser';
 import { TemplatedPredicates } from './templated-predicates'; import { ModuleReads } from './module-reads';
-import { ReferenceSpans } from './reference-spans';
+import { ReferenceSpans } from './reference-spans'; import { SceneMap } from './scene-map';
 import { Guards } from './guards'; import { ActPlace } from './act-place';
 
 type Node = ohm.Node; type AstNode = ohm.Node & { ast(): unknown }; type Field = { field: string; value: unknown };
@@ -27,17 +27,18 @@ export class ModuleParser {
   // text and what it read of the kinds it was read among (the review's H7; 26 November's review, §1).
   // declared: what a generator declared for the text as values, each declared where its line was (ModuleSource,
   // AX-04), and kept with the text (the same text with other values is another module).
+  // A lowered script's (SceneMap) is said at the script's line where it fails.
   static parse(text: string, declared: readonly Declared[] = []): Module {
-    return ModuleReads.syntax(this, text, declared);
+    return SceneMap.located(text, () => ModuleReads.syntax(this, text, declared));
   }
   static parseWithin(context: VocabularyContext, text: string, declared: readonly Declared[] = []): Module {
-    return ModuleReads.parse(this, context, text, declared);
+    return SceneMap.located(text, () => ModuleReads.parse(this, context, text, declared));
   }
   static whole(text: string, declared: readonly Declared[] = []): Module {
-    return ModuleReads.wholeSyntax(this, text, declared);
+    return SceneMap.located(text, () => ModuleReads.wholeSyntax(this, text, declared));
   }
   static wholeWithin(context: VocabularyContext, text: string, declared: readonly Declared[] = []): Module {
-    return ModuleReads.whole(this, context, text, declared);
+    return SceneMap.located(text, () => ModuleReads.whole(this, context, text, declared));
   }
   // The text's declarations, each its kept field where it was parsed before, the rest matched (DeclarationParses),
   // read as its header and each declaration's field and text.

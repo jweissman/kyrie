@@ -2,6 +2,7 @@ import type { MercyPhrases } from './mercy-phrases';
 import { SceneNames } from './scene-names';
 import { ScenePages, type PageWhere } from './scene-pages';
 import { SceneScript } from './scene-script';
+import { SceneMap, type SceneLine } from './scene-map';
 import type { Beat, Seam, SceneFile } from './scene-types';
 
 // The scene script lowered to World Kyr (OR-5630; doc/design/direction-2026-12-01-authoring.md): every .scene file of
@@ -10,38 +11,52 @@ import type { Beat, Seam, SceneFile } from './scene-types';
 // this writes is what `kyrie scene lower` prints, and what the module compiles. Its seams are every line the engine
 // can only fictionalise, each with the capability it asks for; one that cannot be lowered at all fails the module.
 export interface SceneText { file: string; text: string }
-export interface LoweredScene { file: string; kyr: string }
+// map: for each line of the Kyr, the script's line it came from (0 where none: the module's own head), and whether it
+// is a fenced line written as it stands (so its column is the script's, less the module's indent).
+export interface LoweredScene { file: string; kyr: string; map: SceneLine[] }
 export interface SceneCounts { files: number; lines: number; fences: number; fenceLines: number; inline: number;
   pages: Record<string, number> }
 export interface SceneLowered { modules: LoweredScene[]; seams: Seam[]; counts: SceneCounts;
   origins: Record<string, { file: string; line: number }> }
 export class SceneLowering {
   static lower(texts: readonly SceneText[], phrases: MercyPhrases): SceneLowered {
+    try { return this.lowered(texts, phrases); } catch (error) {
+      if (!(error instanceof Error)) { throw error; }
+      const said = SceneMap.column(error.message, texts);
+      throw said === error.message ? error : new Error(said, { cause: error });
+    }
+  }
+  private static lowered(texts: readonly SceneText[], phrases: MercyPhrases): SceneLowered {
     const files = texts.map(t => SceneScript.read(t.text, t.file)), names = SceneNames.of(files);
     const { open, done } = this.flags(files), seams: Seam[] = [], declared = new Map<string, string>();
     const origins: SceneLowered['origins'] = {};
     const counts: SceneCounts = { files: files.length, lines: texts.reduce((n, t) => n + t.text.trimEnd().split('\n').length, 0),
       fences: 0, fenceLines: 0, inline: 0, pages: {} };
     const modules = files.map((f, i) => {
-      const out: string[] = [], before = new Set(declared.keys());
+      const out: string[] = [], from: PageWhere['from'] = [], before = new Set(declared.keys());
       const at: PageWhere = { file: f.file, names, phrases, seams, declared, who: 'party', page: '', front: f.front, out,
-        open, done, counts, origins };
-      for (const b of f.lead.filter((x): x is Extract<Beat, { kind: 'fence' }> => x.kind === 'fence')) {
-        out.push(b.text.trimEnd()); counts.fences++; counts.fenceLines += b.lines;
-      }
+        from, open, done, counts, origins };
+      f.lead.forEach(b => { this.fenced(b, { ...at, counts }); });
       for (const page of f.pages) {
         counts.pages[page.kind] = (counts.pages[page.kind] ?? 0) + 1;
-        for (const b of page.beats.filter((x): x is Extract<Beat, { kind: 'fence' }> => x.kind === 'fence')) {
-          out.push(b.text.trimEnd()); counts.fences++; counts.fenceLines += b.lines;
-        }
+        page.beats.forEach(b => { this.fenced(b, { ...at, counts }); });
         ScenePages.lower(page, at);
       }
       const own = [...declared].filter(([k]) => !before.has(k)).map(([, v]) => v);
       const flags = i ? [] : [...open].map(p => `Relation ${p}_open(group).`).concat([...done].map(p => `Relation ${p}_done(group).`));
-      return { file: f.file, kyr: this.module(f, [...flags, ...own, ...out]) };
+      const head = [...flags, ...own].map(() => ({ line: 0 }));
+      const lowered = { file: f.file, ...this.module(f, [...flags, ...own, ...out], [...head, ...from]) };
+      SceneMap.keep(lowered.kyr, f.file, lowered.map, texts[i]!.text);
+      return lowered;
     });
     this.linked(files);
     return { modules, seams, counts, origins };
+  }
+  // World Kyr in place, as written, from its line on.
+  private static fenced(b: Beat, at: PageWhere & { counts: SceneCounts }): void {
+    if (b.kind !== 'fence') { return; }
+    at.out.push(b.text.trimEnd()); at.from.push({ line: b.line, fence: true });
+    at.counts.fences++; at.counts.fenceLines += b.lines;
   }
   // The lowered text of each file, failing where a line cannot be lowered (an act no phrase reads).
   static texts(texts: readonly SceneText[], phrases: MercyPhrases): LoweredScene[] {
@@ -51,13 +66,17 @@ export class SceneLowering {
     }
     return lowered.modules;
   }
-  private static module(f: SceneFile, body: string[]): string {
+  private static module(f: SceneFile, body: string[], from: PageWhere['from']): { kyr: string; map: SceneLine[] } {
     // An installation's id is letters and figures: `wayworn-cult` is the module wayworncult.
     const id = (f.front.module ?? f.front.id ?? 'scene').split('.')[0]!.toLowerCase().replace(/[^a-z0-9]/g, '');
     const title = f.front.title ?? f.front.id ?? id;
     const indented = body.flatMap(d => d.split('\n')).map(l => l ? `  ${l}` : l);
-    return [`Module ${id} ${JSON.stringify(title)} {`,
-      ...f.front.description ? [`  Description ${JSON.stringify(f.front.description)}.`] : [], ...indented, '}', ''].join('\n');
+    // Each declaration's lines from its script line; a fence's line by line.
+    const map: SceneLine[] = body.flatMap((d, i) => d.split('\n').map((_l, j) => from[i]?.fence
+      ? { line: from[i]!.line + j, fence: true } : { line: from[i]?.line ?? 0, fence: false }));
+    const description = f.front.description ? [`  Description ${JSON.stringify(f.front.description)}.`] : [];
+    return { kyr: [`Module ${id} ${JSON.stringify(title)} {`, ...description, ...indented, '}', ''].join('\n'),
+      map: [{ line: 0, fence: false }, ...description.map(() => ({ line: 0, fence: false })), ...map] };
   }
   // The pages a link opens, and those another waits on (`after`): each given a flag of its own.
   private static flags(files: readonly SceneFile[]): { open: Set<string>; done: Set<string> } {

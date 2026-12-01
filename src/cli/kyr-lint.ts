@@ -2,8 +2,10 @@
 // Recommended content
 // must be clean; legacy campaigns are reported so the migration can be measured, not hidden.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import { ModuleParser, SymbolTable, type Module, EngineOwned } from 'kyr-lang';
+import { dirname, join, resolve } from 'node:path';
+import { ModuleParser, SceneLowering, SceneModules, SymbolTable, type Module, EngineOwned } from 'kyr-lang';
+import { SceneTexts } from './scene-texts';
+import { SceneLint } from './scene-lint';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { PlaySession } from '../session/play-session';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
@@ -75,10 +77,20 @@ export class KyrLint {
     }
     return findings;
   }
+  // Every world's Kyr: each .kyr as written, and each scene script (OR-5630) as the Kyr it lowers to, a folder's
+  // scripts lowered at once, so that the vocabulary and the coverage read scripts too (OR-5635).
+  static sources(): { file: string; text: string }[] {
+    const scenes = this.walk(join(this.root, 'data'), f => SceneModules.is(f));
+    const dirs = [...new Set(scenes.map(f => dirname(f)))];
+    return [...this.files().map(file => ({ file, text: readFileSync(file, 'utf8') })), ...dirs.flatMap(dir => {
+      const own = scenes.filter(f => dirname(f) === dir).map(file => ({ file, text: readFileSync(file, 'utf8') }));
+      return SceneLowering.lower(own, SceneTexts.phrases(this.root)).modules.map(m => ({ file: m.file, text: m.kyr }));
+    })];
+  }
   static parsed(): { file: string; module: Module }[] {
-    return this.files().flatMap(file => {
+    return this.sources().flatMap(({ file, text }) => {
       try { return [{ file: file.slice(this.root.length + 1),
-        module: ModuleParser.parseWithin(CanonVocabulary.context(), readFileSync(file, 'utf8')) }]; }
+        module: ModuleParser.parseWithin(CanonVocabulary.context(), text) }]; }
       catch { return []; }
     });
   }
@@ -113,9 +125,9 @@ export class KyrLint {
   // The concept inventory: every relation and measure name, how many files declare it and where.
   static inventory(): string[] {
     const where = new Map<string, string[]>();
-    for (const file of this.files()) {
+    for (const { file, text } of this.sources()) {
       let m: Module;
-      try { m = ModuleParser.parseWithin(CanonVocabulary.context(), readFileSync(file, 'utf8')); } catch { continue; }
+      try { m = ModuleParser.parseWithin(CanonVocabulary.context(), text); } catch { continue; }
       for (const r of [...m.relations, ...m.measures]) {
         where.set(r.name, [...(where.get(r.name) ?? []), file.slice(this.root.length + 1)]);
       }
@@ -166,7 +178,11 @@ export class KyrLint {
     // A field of the language no entry of its coverage names, or that nothing executes (Phase 0, §2.5).
     coverage: CoverageLint.run(parsed),
     // Each adventure's own specs against the doctrine (doc/design/direction-2026-12-01-authoring.md).
-    specs: AdventureSpecLint.run(this.root) };
+    specs: AdventureSpecLint.run(this.root),
+    // Every scene script, at its own line and column (OR-5635): what does not lower or read is an error; a turn past
+    // its bounds, a sentence of chained clauses or of two senses, advice (the rules on dialogue are `speech`'s).
+    scripts: SceneLint.findings(this.walk(join(this.root, 'data'), f => SceneModules.is(f))
+      .map(f => f.slice(this.root.length + 1))) };
     for (const path of paths.length ? paths : this.campaigns()) {
       try { results[path] = await this.campaign(path); }
       catch (e) {
@@ -204,7 +220,7 @@ export class KyrLint {
       // A drawn world is told in full, as recommended content is, but held to its errors only.
       const recommended = this.recommended.includes(where), drawn = seeds.length > 0;
       const tag = recommended ? 'recommended' : drawn ? 'drawn'
-        : ['vocabulary', 'sites', 'creatures', 'speech', 'weapons', 'coverage', 'specs'].includes(where) ? 'repository' : 'legacy';
+        : ['vocabulary', 'sites', 'creatures', 'speech', 'weapons', 'coverage', 'specs', 'scripts'].includes(where) ? 'repository' : 'legacy';
       console.log(`${where} [${tag}]: ${errors} errors, ${warnings} warnings${advice ? `, ${advice} to look at` : ''}`);
       for (const f of findings.filter(x => x.level === 'error' || (!only && (verbose || recommended || drawn)))) {
         console.log(`  ${f.level} ${f.check}: ${f.where === where ? '' : `${f.where}: `}${f.message}`);

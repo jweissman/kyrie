@@ -694,11 +694,18 @@ Feature: Authoring forms and their lint
 
   @OR-5635 @P2 @requirement
   Scenario: A script's diagnostics and prose ratchets are said at the script's own line
-    Wanted: what World says of a lowered script (a parse, a lint, the first-hour prose ratchets, the clause and
-      sentence limits) is said at the .scene line the author wrote, through the lowering's origins, and the prose
-      lints read scripts' lines as they read Kyr's strings | the port of 1 December (scene-1201): an error in a lowered
-      script is said at the lowered text's line
-    Status: open (1 Dec)
+    Spec: test/small/scene-diagnostics.test.ts
+    In: a scene script's diagnostics
+    Test: says what does not lower or read at the script's line and column, with the line beneath
+    Sources: the port of 1 December (scene-1201): an error in a lowered script was said at the lowered text's line
+    Status: closed (1 Dec, scene2-1201): SceneMap keeps each lowered module with the script line of each of its lines
+      (a fence's line by line); a parse that fails (ModuleParser), a name the compiler does not know (ModuleCompiler,
+      by the act or guard that wrote it), and the lowering's own refusals are said `file.scene:line:column:` with the
+      script's line beneath. `bin/kyrie scene lint` advises a turn past three things or five lines, a sentence of
+      chained clauses, a sentence of two senses and the rules on dialogue, each at its line and column; `bin/kyrie
+      lint` reads scripts (the vocabulary and coverage parse them lowered; `scripts` lists their faults; LintSource
+      names a finding's declaration at its script line). The speech, clause and prose censuses read a script's lines
+      (SceneProse), so the Mild Intention's dialogue is back in the speech ratchet, within its held counts
     When: M22-beta, Instruments
 
   @OR-5636 @P3 @requirement

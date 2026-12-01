@@ -8,6 +8,7 @@
 //   bun scripts/prose-lint.ts [--watch] [--all]
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
+import { SceneModules, SceneProse } from 'kyr-lang';
 import { ProseLint, type ProseFinding } from '../src/presentation/prose-lint';
 import lint from '../data/editorial/prose-lint.json';
 import watch from '../data/editorial/watchlist.json';
@@ -27,6 +28,7 @@ export class ProseSource {
   // but its author's notes.
   static strings(file: string): string[] {
     const text = readFileSync(file, 'utf8');
+    if (SceneModules.is(file)) { return SceneProse.lines(text, file).map(l => l.text); }
     if (/\.kyrt?$/.test(file)) {
       return text.split('\n').filter(l => !/^\s*(\/\/|#)/.test(l))
         .flatMap(l => [...l.matchAll(/"([^"\n]*[a-z][^"\n]* [^"\n]*)"/g)].map(m => m[1]!));

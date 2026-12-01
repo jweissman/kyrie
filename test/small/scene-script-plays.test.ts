@@ -46,6 +46,6 @@ describe('the owner\'s scene, written as a script and played', () => {
   it('refuses an empty () and names the acts there are', () => {
     const empty = script.replace('(Sonya liked that)', '()');
     expect(() => SceneLowering.texts([{ file: 'empty.scene', text: empty }], phrases))
-      .toThrow(/empty\.scene:\d+: an empty \(\) is no act\. Name one: .*\(\+\{n\} gold\).*\(\{person\} liked that\)/);
+      .toThrow(/empty\.scene:\d+:\d+: an empty \(\) is no act\. Name one: .*\(\+\{n\} gold\).*\(\{person\} liked/);
   });
 });

@@ -15,7 +15,9 @@ import type { Beat, ScenePage } from './scene-types';
 //   ENDING     an Ending (CHAPTER a Chapter): its title after the id, its condition, and what it tells.
 // A `-> id` link opens that page (its `_open` flag); `after <id>` waits on a page played (its `_done` flag).
 export interface PageWhere extends SceneWhere {
-  front: Record<string, string>; out: string[]; open: ReadonlySet<string>; done: ReadonlySet<string>;
+  // What is written, and the script's line each declaration came from (a fence's, line by line): SceneMap.
+  front: Record<string, string>; out: string[]; from: { line: number; fence?: boolean }[];
+  open: ReadonlySet<string>; done: ReadonlySet<string>;
   counts: { inline: number };
   // Where each act lowered was written (its id in the module, the file and line of its choice or turn).
   origins: Record<string, { file: string; line: number }>;
@@ -35,6 +37,12 @@ export class ScenePages {
       case 'ENDING': case 'CHAPTER': return this.ending(page, head, where);
       default: throw new Error(`${at.file}:${page.line}: ${page.kind} pages are not read yet (SCENE, SITUATION, EVENT, PERSON)`);
     }
+  }
+  // A declaration written, with the script's line it came from: the line every diagnostic of it is said at.
+  static emit(at: PageWhere, line: number, kyr: string): void {
+    at.out.push(kyr); at.from.push({ line });
+    const id = /^(?:Relation|Measure|Action|Topic|Observe|Rule|Ending|Chapter|Person)\s+(\w+)/.exec(kyr)?.[1];
+    if (id && !at.origins[id]) { at.origins[id] = { file: at.file, line }; }
   }
   // The page's condition, for the company (party) or whoever acts (actor).
   static conditions(head: Head, at: PageWhere, who: string): string[] {
@@ -100,7 +108,7 @@ export class ScenePages {
     this.observes(page, head, at);
     const actor: PageWhere = { ...at, who: 'actor', here: 'site' }, taken = `${at.page}_taken`;
     // Played once (SITUATION … once), the predicament ends at its first choice; else each stands while it holds.
-    if (head.once) { at.out.push(`Relation ${taken}(group).`); }
+    if (head.once) { this.emit(at, page.line, `Relation ${taken}(group).`); }
     for (const [i, { choice, beats }] of this.choices(page).entries()) {
       const h = SceneHeads.guards(choice.guards, head, at.file, choice.line);
       const o = this.outcome(beats, actor, choice.link);
@@ -110,7 +118,7 @@ export class ScenePages {
       const requires = ['able(actor)', 'company(actor)', 'at(actor, site)',
         ...h.with ? [`at(${h.with}, site)`] : h.at ? [`at(actor, ${h.at})`] : [],
         ...this.conditions(h, actor, 'actor'), ...o.acts.needs, ...head.once ? [`not ${taken}(actor)`] : []];
-      at.out.push([`Action ${id}(actor: group, site: place) ${this.quoted(choice.label)} {`,
+      this.emit(at, choice.line, [`Action ${id}(actor: group, site: place) ${this.quoted(choice.label)} {`,
         ...h.with ? [`  Speaker ${h.with}.`] : [], `  Requires ${requires.join(' and ')}.`,
         ...[...new Set([...o.acts.parts, ...o.worse.parts])].map(p => `  ${p}`),
         `  On success { ${o.success.join(' ')} }`, ...o.failure.length ? [`  On failure { ${o.failure.join(' ')} }`] : [],
@@ -130,7 +138,7 @@ export class ScenePages {
     for (const [i, run] of runs.entries()) {
       const first = run[0]!, h = SceneHeads.guards('guards' in first ? first.guards : [], head, at.file, first.line);
       const told = SceneTold.told(run, { ...at, who: 'party' }), when = this.conditions(h, at, 'party');
-      at.out.push(`Observe ${at.page}${runs.length > 1 ? `_${i + 1}` : ''} at ${head.at}${h.aspect ? ` as ${h.aspect}` : ''}`
+      this.emit(at, first.line, `Observe ${at.page}${runs.length > 1 ? `_${i + 1}` : ''} at ${head.at}${h.aspect ? ` as ${h.aspect}` : ''}`
         + `${h.sense ? ` by ${h.sense}` : ''} when ${when.join(' and ') || 'true'} ${this.quoted(told.text)}.`);
     }
   }
@@ -145,7 +153,7 @@ export class ScenePages {
       const id = h.id ?? `${at.page}_${i + 1}`;
       at.origins[id] = { file: at.file, line: choice.line };
       const resolve = o.acts.parts.filter(p => p.startsWith('Resolve'));
-      at.out.push([`Topic ${id} with ${withWho} ${this.quoted(choice.label)} when ${when.join(' and ') || 'true'}`
+      this.emit(at, choice.line, [`Topic ${id} with ${withWho} ${this.quoted(choice.label)} when ${when.join(' and ') || 'true'}`
         + `${h.once ? ' once' : ''} {`, ...resolve.map(r => `  ${r}`), `  Says ${this.quoted(o.told.text || choice.label)}.`,
         ...o.failed.text ? [`  Otherwise ${this.quoted(o.failed.text)}.`] : [],
         ...o.success.length ? [`  On discuss { ${o.success.join(' ')} }`] : [], '}'].join('\n'));
@@ -166,10 +174,10 @@ export class ScenePages {
     }
     const beat = `${at.page}_beat()`, opening = turns[0]!.some(b => b.kind !== 'slug'), base = opening ? 1 : 0;
     const party: PageWhere = { ...at, who: 'party' }, where = head.at ? [`at(party, ${head.at})`] : [];
-    at.out.push(`Measure ${at.page}_beat().`);
+    this.emit(at, page.line, `Measure ${at.page}_beat().`);
     if (opening) {
       const o = this.outcome(turns[0]!, party);
-      at.out.push(`Rule ${at.page}${head.at ? ` heard at ${head.at}` : head.heard ? ` ${head.heard}` : ''} when `
+      this.emit(at, page.line, `Rule ${at.page}${head.at ? ` heard at ${head.at}` : head.heard ? ` ${head.heard}` : ''} when `
         + `${[...where, ...this.conditions(head, at, 'party'), ...o.acts.needs, `${beat} == 0`].join(' and ')}`
         + `${o.told.text ? ` says ${this.quoted(o.told.text)}` : ''} { Set ${beat} to 1. ${o.success.join(' ')} }`);
     }
@@ -181,7 +189,7 @@ export class ScenePages {
       last = withWho;
       at.origins[`${at.page}_${i + 1}`] = { file: at.file, line: line.line };
       const o = this.outcome(answer, { ...at, who: 'actor' }), silent = line.words === '...' || line.words === '…';
-      at.out.push([`Topic ${at.page}_${i + 1} with ${withWho} ${this.quoted(silent ? 'Wait' : line.words)} when `
+      this.emit(at, line.line, [`Topic ${at.page}_${i + 1} with ${withWho} ${this.quoted(silent ? 'Wait' : line.words)} when `
         + `${[...where, ...this.conditions(head, at, 'party'), ...o.acts.needs, `${beat} == ${base + i}`].join(' and ')} {`,
         `  Says ${this.quoted(o.told.text || `'${line.words}'`)}.`,
         `  On discuss { Set ${beat} to ${base + i + 1}. ${[...o.success, ...line.acts.length ? SceneActs.lower(line.acts,
@@ -191,7 +199,7 @@ export class ScenePages {
   private static event(page: ScenePage, head: Head, at: PageWhere): void {
     const party: PageWhere = { ...at, who: 'party' }, o = this.outcome(page.beats, party);
     const anchor = head.heard ?? (head.at ? `heard at ${head.at}` : '');
-    at.out.push(`Rule ${at.page}${anchor ? ` ${anchor}` : ''} when ${[...this.conditions(head, at, 'party'), ...o.acts.needs]
+    this.emit(at, page.line, `Rule ${at.page}${anchor ? ` ${anchor}` : ''} when ${[...this.conditions(head, at, 'party'), ...o.acts.needs]
       .join(' and ') || 'true'}${head.once ? ' once' : ''}${o.told.text ? ` says ${this.quoted(o.told.text)}` : ''}`
       + ` { ${o.success.join(' ')} }`);
   }
@@ -199,7 +207,7 @@ export class ScenePages {
     const title = /^:\s*(.*?)\s*(?:\bwhen\b.*)?$/.exec(page.head)?.[1];
     if (!title) { throw new Error(`${at.file}:${page.line}: ${page.kind} ${page.id}: Title when <condition>`); }
     const told = SceneTold.told(page.beats, { ...at, who: 'party' }).text;
-    at.out.push(`${page.kind === 'ENDING' ? 'Ending' : 'Chapter'} ${at.page} ${this.quoted(title)} when `
+    this.emit(at, page.line, `${page.kind === 'ENDING' ? 'Ending' : 'Chapter'} ${at.page} ${this.quoted(title)} when `
       + `${this.conditions(head, at, 'party').join(' and ') || 'true'} ${this.quoted(told)}.`);
   }
   private static readonly words: Record<string, string> = { 'GREETS:': 'Greets', 'AGAIN:': 'Greets again',
@@ -217,6 +225,6 @@ export class ScenePages {
     }
     const said = sections.filter(([, beats]) => beats.length).map(([word, beats]) =>
       `  ${word} ${this.quoted(SceneTold.told(beats, { ...at, who: 'party' }).text)}.`);
-    at.out.push([`Person ${page.id} ${this.quoted(m[1]!)} ${m[2] ?? 'nowhere'} {`, ...parts, ...said, '}'].join('\n'));
+    this.emit(at, page.line, [`Person ${page.id} ${this.quoted(m[1]!)} ${m[2] ?? 'nowhere'} {`, ...parts, ...said, '}'].join('\n'));
   }
 }

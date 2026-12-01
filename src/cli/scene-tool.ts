@@ -4,18 +4,26 @@ import { ModuleParser, SceneLowering, SceneModules, type Seam, type SceneLowered
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { ConsequenceCensus } from './consequence-census';
+import { SceneLint } from './scene-lint';
+import { SpeechCorpus } from './speech-corpus';
+import { SpeechLint } from './speech-lint';
 
 // The scene script's tool (OR-5630; doc/design/direction-2026-12-01-authoring.md): `kyrie scene lower <file|dir>…`
 // prints the World Kyr a module's scripts lower to, and their seam report: every line the engine can only fictionalise
 // (an act's words claiming a change it writes nowhere, a camera with no hint, a montage, a line only heard, an act no
 // phrase reads), each with the capability it asks for. A line that cannot be lowered fails it (exit 1).
 export class SceneTool {
-  static readonly usage = 'usage: bin/kyrie scene lower <file.scene | adventure dir>… [--seams] (the Kyr, then the seams)';
+  static readonly usage = ['usage: bin/kyrie scene lower <file.scene | adventure dir>… [--seams] (the Kyr, then the seams)',
+    '       bin/kyrie scene lint <file.scene | adventure dir>…  (each fault at the script\'s line and column)'].join('\n');
+  static files(paths: readonly string[]): string[] {
+    return paths.flatMap(p => statSync(p).isDirectory()
+      ? readdirSync(p).filter(f => SceneModules.is(f)).sort().map(f => join(p, f)) : [p]);
+  }
   static async main(args: string[]): Promise<number> {
     const [mode, ...rest] = args, paths = rest.filter(a => !a.startsWith('--'));
-    if (mode !== 'lower' || !paths.length) { console.error(this.usage); return 1; }
-    const files = paths.flatMap(p => statSync(p).isDirectory()
-      ? readdirSync(p).filter(f => SceneModules.is(f)).sort().map(f => join(p, f)) : [p]);
+    if (!paths.length || !['lower', 'lint'].includes(mode ?? '')) { console.error(this.usage); return 1; }
+    const files = this.files(paths);
+    if (mode === 'lint') { return this.lint(files); }
     let lowered: SceneLowered;
     try {
       lowered = SceneLowering.lower(files.map(f => ({ file: f, text: readFileSync(f, 'utf8') })),
@@ -27,6 +35,15 @@ export class SceneTool {
     const seams = [...lowered.seams, ...this.claims(lowered)];
     console.log(this.report(seams, lowered));
     return seams.some(s => s.error) ? 1 : 0;
+  }
+  // Every fault of the scripts, at its line and column: errors fail it (exit 1), advice is for the author.
+  static lint(files: readonly string[]): number {
+    const lines = SpeechCorpus.lines(), findings = SceneLint.findings(files,
+      { speech: true, overused: SpeechLint.overused(lines) });
+    for (const f of findings) { console.log(`${f.where}: ${f.level} ${f.check}: ${f.message}`); }
+    const errors = findings.filter(f => f.level === 'error').length;
+    console.log(`// ${files.length} scripts: ${errors} errors, ${findings.length - errors} to look at`);
+    return errors ? 1 : 0;
   }
   // Each act whose words claim a change now (ConsequenceCensus) of a kind it writes nowhere: told, not done.
   private static claims(lowered: SceneLowered): Seam[] {

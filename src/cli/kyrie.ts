@@ -79,6 +79,7 @@ export class KyrieCli {
     '           bin/kyrie keep <transcript.json> <name> (a game saved from the browser, kept as a test)',
     '           bin/kyrie countries [--diff [before.json]] [seed ...] (where each authored country lies; what a change moves)',
     '           bin/kyrie scene lower <file.scene | adventure dir>... [--seams] (a scene script\'s World Kyr, and its seams)',
+    '           bin/kyrie scene lint <file.scene | adventure dir>... (each fault at the script\'s own line and column)',
     '           bin/kyrie list [professions|callings|spells|items|portraits|…] [--kind=k] [--count] [--json] (one a line)',
     '           bin/kyrie reach <campaign.json> [--seed s] [--steps n] | --all [--detail] (what a curious player reaches)',
     '           bin/kyrie forecast <campaign.json> [--callings warrior,mage] (each band against novices of each calling)',

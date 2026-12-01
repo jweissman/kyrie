@@ -1,5 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { SceneLowering, SceneMap, SceneModules } from 'kyr-lang';
+import { SceneTexts } from './scene-texts';
 
 // Where in its author's files a lint finding's declaration is ("data/situations/arcology/halls.kyr:105"), so that an
 // advice names the line to change and not only the id the module's namespace gave it: found in the files of the
@@ -26,8 +28,11 @@ export class LintSource {
     // Of two in data, the one in a directory of its module's name (walk's riot_breaks, not Tessary's).
     const mine = hits.length > 1 && module ? hits.filter(f => f.includes(`/${module}/`)) : hits;
     if (mine.length !== 1) { return ''; }
-    const lines = this.text(mine[0]!).split('\n'), line = lines.findIndex(l => declares.test(l)) + 1;
-    return `${mine[0]!.slice(this.root.length + 1)}:${line}: `;
+    const text = this.text(mine[0]!), lines = text.split('\n'), line = lines.findIndex(l => declares.test(l)) + 1;
+    // A scene script's declaration is said at the script's own line and column (OR-5635).
+    const place = SceneModules.is(mine[0]!) ? SceneMap.at(text, line, lines[line - 1]!.search(/\S/) + 1) : undefined;
+    return place ? `${mine[0]!.slice(this.root.length + 1)}:${place.line}:${place.column}: `
+      : `${mine[0]!.slice(this.root.length + 1)}:${line}: `;
   }
   // The directory of the campaign's module of that id, by its bundle.
   private static bundle(path: string, module: string): string | undefined {
@@ -40,11 +45,20 @@ export class LintSource {
     if (!dir || !existsSync(dir)) { return []; }
     return readdirSync(dir).sort().flatMap(f => {
       const p = join(dir, f);
-      return statSync(p).isDirectory() ? this.files(p) : f.endsWith('.kyr') ? [p] : [];
+      return statSync(p).isDirectory() ? this.files(p) : f.endsWith('.kyr') || SceneModules.is(f) ? [p] : [];
     });
   }
+  // A .kyr as written; a scene script as the Kyr it lowers to, its folder's scripts lowered at once.
   private static text(file: string): string {
     let text = this.texts.get(file);
+    if (text === undefined && SceneModules.is(file)) {
+      const dir = dirname(file);
+      const scenes = readdirSync(dir).filter(f => SceneModules.is(f)).sort().map(f => join(dir, f));
+      const lowered = SceneLowering.lower(scenes.map(f => ({ file: f, text: readFileSync(f, 'utf8') })),
+        SceneTexts.phrases(this.root));
+      for (const m of lowered.modules) { this.texts.set(m.file, m.kyr); }
+      text = this.texts.get(file) ?? '';
+    }
     if (text === undefined) { text = readFileSync(file, 'utf8'); this.texts.set(file, text); }
     return text;
   }
