@@ -553,3 +553,17 @@ Feature: Authoring forms and their lint
       facts, no divergence; near a thing stays the host's (the setting's relations). Observation's fields but anchor,
       and Module.observations, move from host-only to reference (87 host-only)
     When: M22-beta, Instruments
+
+  @OR-5292 @P3 @requirement
+  Scenario: An act's time and cost are its transition's, and the host's clock reads them from it
+    Spec: test/small/act-time.test.ts
+    In: an act's time, carried by its transition
+    Test: is the first hour's rite's: its recall takes a minute on its transition, and spends it as it is played
+    Status: closed (1 Dec, lang5-1201): a transition carries its time and cost (Transition.takes: watches, a measure
+      read as it is begun, minutes, or until an hour; its cost), said in Kyr (`Time …`, `Cost …`) and carried both ways
+      (Transitions.ofOperator and operator; specialized binds a measure's arguments); a Riddle says its acts' time on
+      their transitions, not their offers (Offer no longer takes cost or time). The host's clock and planner read an
+      act's time only as its transition carries it (Transitions.takes: ActionTime.of and minutes, the planner's cost,
+      the cast's one-watch acts, the offer's warning): the shrine-keeper's recall in the first hour's woods takes its
+      minute so. Operator.cost, time, duration, minutes and until move from host-only to lowered (82 host-only)
+    When: M22-beta, Instruments

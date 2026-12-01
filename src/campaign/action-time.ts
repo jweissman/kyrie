@@ -1,19 +1,23 @@
-import { type Operator, type World, ModuleWriter } from 'kyr-lang';
+import { type Operator, type World, ModuleWriter, Transitions } from 'kyr-lang';
 import { FictionalTime } from './fictional-time';
 
-// How long an action takes here and now: a fixed number of ticks, or a measure such as a passage's travel time.
+// How long an action takes here and now: a fixed number of ticks, or a measure such as a passage's travel time. Read
+// from its transition's time (Transitions.takes, lang5-1201: said in Kyr and carried by the transition), never from the
+// fields of the Operator it was written in.
 export class ActionTime {
   static of(action: Operator, world: World): number {
-    if (action.until) { return FictionalTime.untilHour(world.number(ModuleWriter.call('watch', 'clock')), action.until); }
-    return action.duration ? Math.max(1, world.number(action.duration)) : action.time;
+    const takes = Transitions.takes(action);
+    if (takes.until) { return FictionalTime.untilHour(world.number(ModuleWriter.call('watch', 'clock')), takes.until); }
+    return takes.duration ? Math.max(1, world.number(takes.duration)) : takes.watches;
   }
   // The same in minutes, for whoever spends minutes as well as watches (the one who plays): an action that says its
   // minutes (Time 2 minutes), a way walked in minutes (taking 3 minutes), or its watches, ten minutes each.
   // A company goes at its slowest member's speed, and at half that when it is laden (see Burden): a way takes it so
   // much longer.
   static minutes(action: Operator, world: World): number {
-    if (action.minutes !== undefined) { return action.minutes; }
-    const d = action.duration, walked = d?.kind === 'call' && d.name === 'travelTime';
+    const takes = Transitions.takes(action);
+    if (takes.minutes !== undefined) { return takes.minutes; }
+    const d = takes.duration, walked = d?.kind === 'call' && d.name === 'travelTime';
     const pace = walked ? (this.laden(action, world) ? 2 : 1) * this.slowest(action, world) : 1;
     if (walked && world.measures('travelMinutes')) {
       const minutes = world.number(ModuleWriter.call('travelMinutes', ...d.args));

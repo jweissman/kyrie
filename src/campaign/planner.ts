@@ -1,4 +1,4 @@
-import type { Operator, Predicate, World } from 'kyr-lang';
+import { Transitions, type Operator, type Predicate, type World } from 'kyr-lang';
 import { ActionTime } from './action-time';
 import { Frontier } from './frontier-heap';
 
@@ -43,7 +43,7 @@ export class Planner {
         if (next.key() === node.world.key()) { continue; }
         seen.set(action.id, action);
         frontier.push({ world: next, actions: [...node.actions, action.id],
-          cost: node.cost + action.cost, time });
+          cost: node.cost + Transitions.takes(action).cost, time });
       }
     }
     if (options.tally) { options.tally.expanded = expanded; }

@@ -1,4 +1,4 @@
-import type { Call, Change, Operator, Predicate, Sense } from './module';
+import type { Call, Change, Operator, Predicate, Sense, Value } from './module';
 import { Senses } from './senses';
 import type { Effect } from './parse';
 import { World } from './world';
@@ -18,8 +18,17 @@ export type Step = { kind: 'write'; change: Change }
   | { kind: 'invoke'; capability: string; args: Record<string, Term> }
   | { kind: 'choice'; means: { label: string; when: Predicate; steps: Step[] }[] };
 type Means = Extract<Step, { kind: 'choice' }>['means'][number];
+// How long an act takes, and what it costs a planner (ground-up-kyr.md §5.4: After { clock, duration }, its clocks the
+// watch, the minute and the hour of the day): its watches, or a measure read as it is begun (duration: Time
+// travelTime(way)); less than a watch, in minutes (Time 2 minutes); or until an hour (Time until hour 6). Said in Kyr
+// (`Time …`, `Cost …`), carried by the act's transition, and read by the host only from it (Transitions.takes).
+export interface Takes {
+  cost: number; watches: number; duration?: Value; minutes?: number; until?: { hour: number; day?: number };
+}
 export interface Transition {
   id: string; name: string; parameters: { name: string; type: string }[]; requires: Predicate; steps: Step[];
+  // Its time and cost (lang5-1201); none said, it takes no time and costs nothing.
+  takes?: Takes;
   // What it was made from: its form (an Operator, an Effect, a Thing's change) and that declaration's id.
   source: { form: string; id: string };
   // The senses its happening reaches whoever is by (the owner's narratology, 1 December: perceptions sensed): a
@@ -28,11 +37,14 @@ export interface Transition {
   perceived?: Sense[];
 }
 // What a player-facing act declares beside its transition (ground-up-kyr.md §16, decision 5: the metadata that is the
-// declaration's, not the plan's): who speaks it and its words, whether it is a topic and what it answers, its cost and
-// time, what is told when it comes off or does not. With a transition it makes the Operator the host runs.
+// declaration's, not the plan's): who speaks it and its words, whether it is a topic and what it answers, what is told
+// when it comes off or does not. With a transition it makes the Operator the host runs. Its time and cost are its
+// transition's (Takes), not its offer's.
 // latched: its transition holds its own latch (Transitions.latched), which its declaration does not add again.
-export type Offer = Omit<Operator, 'id' | 'name' | 'parameters' | 'requires' | 'success' | 'failure' | 'resolve'>
-  & { once?: boolean; latched?: true };
+export type Offer = Omit<Operator, 'id' | 'name' | 'parameters' | 'requires' | 'success' | 'failure' | 'resolve'
+  | keyof Timed> & { once?: boolean; latched?: true };
+// The fields an Operator says its time and cost in, as the host's Operators are written.
+type Timed = Pick<Operator, 'cost' | 'time' | 'duration' | 'minutes' | 'until'>;
 // What a transition happened as, recorded once it is committed: derived from it, never written by its author (the
 // note's early decision 2, as this case decides it). A capability's own events follow it.
 export interface TransitionEvent {
@@ -66,12 +78,30 @@ export interface Plan { binding: Record<string, string>; changes: Change[]; even
 export class Transitions {
   // Each entity's kind, by its id, for a module: what grounds a parameter, made once.
   private static readonly kinds = new WeakMap<object, Map<string, string>>();
+  // Each act's time, read once an act.
+  private static readonly timed = new WeakMap<Timed, Takes>();
   // A World Kyr act: its parameters, its Requires, and its On success writes; one resolved by a check, a choice of
-  // two means, the check's (its success) and otherwise (its failure).
+  // two means, the check's (its success) and otherwise (its failure); its time and cost.
   static ofOperator(op: Operator): Transition {
     return { id: op.id, name: op.name, parameters: op.parameters ?? [], requires: op.requires,
       steps: op.resolve ? [this.resolved(op.resolve, op.success, op.failure)] : this.writes(op.success),
-      source: { form: 'Operator', id: op.id }, ...op.perceived ? { perceived: op.perceived } : {} };
+      takes: this.takes(op), source: { form: 'Operator', id: op.id }, ...op.perceived ? { perceived: op.perceived } : {} };
+  }
+  // An act's time and cost as its transition carries them (the one reading of them: the host's clock reads this, never
+  // the fields it was written in), made once an act.
+  static takes(op: Timed): Takes {
+    let t = this.timed.get(op);
+    if (!t) {
+      t = { cost: op.cost, watches: op.time, ...op.duration ? { duration: op.duration } : {},
+        ...op.minutes !== undefined ? { minutes: op.minutes } : {}, ...op.until ? { until: op.until } : {} };
+      this.timed.set(op, t);
+    }
+    return t;
+  }
+  // The fields an Operator says a transition's time in (the inverse of takes).
+  private static timing(takes: Takes = { cost: 0, watches: 0 }): Timed {
+    return { cost: takes.cost, time: takes.watches, ...takes.duration ? { duration: takes.duration } : {},
+      ...takes.minutes !== undefined ? { minutes: takes.minutes } : {}, ...takes.until ? { until: takes.until } : {} };
   }
   // A topic's latch as its transition's own (OR-4923): put once, it is not offered again once said (said_<id>); an
   // answer to a question put is offered once the question is (said_<q>) and no answer has been given (answered_<q>),
@@ -107,8 +137,8 @@ export class Transitions {
   // writes its success; a choice resolved by a check its resolve, success and failure. A transition of another shape
   // is not yet an act the host runs, and is refused by name.
   static operator(t: Transition, offer: Offer): Operator {
-    const base = { id: t.id, name: t.name, ...offer, parameters: t.parameters, requires: t.requires,
-      ...t.perceived ? { perceived: t.perceived } : {} };
+    const base = { id: t.id, name: t.name, ...offer, ...this.timing(t.takes), parameters: t.parameters,
+      requires: t.requires, ...t.perceived ? { perceived: t.perceived } : {} };
     const written = this.changes(t.steps);
     if (written) { return { ...base, success: written, failure: [] }; }
     const [only] = t.steps;
@@ -128,6 +158,7 @@ export class Transitions {
     Transition {
     const choice: Step[] = means.length ? [{ kind: 'choice', means: means.map(m => ({ ...m, steps: [] })) }] : [];
     return { ...t, id: `${t.id}(${Object.values(given).join(', ')})`,
+      ...t.takes?.duration ? { takes: { ...t.takes, duration: KyrBound.value(t.takes.duration, given) } } : {},
       parameters: t.parameters.filter(p => given[p.name] === undefined),
       requires: KyrBound.predicate(t.requires, given), steps: [...choice, ...this.bound(t.steps, given)] };
   }

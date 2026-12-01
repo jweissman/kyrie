@@ -1,3 +1,4 @@
+import { Transitions } from 'kyr-lang';
 import { Headings } from '../ui/headings';
 import { Promotion, type Candidate, type Kind } from '../ui/promotion';
 import type { Campaign } from '../campaign/campaign';
@@ -180,8 +181,8 @@ export class Offers {
       .map((r, i) => ({ choice: r.choice.id, command: r.choice.id, label: r.choice.name,
         kind: this.kind(r.action.schema), whys: [], order: cands.length + i,
         marks: [...r.action.grave ? [{ kind: 'grave' as const, said: r.action.grave, ask: true }] : [],
-          ...warned && !toward!.test(r.choice.id) && Math.max(r.action.minutes ?? 0, 1) >= warned.left
-            ? [{ kind: 'warned' as const, said: Patience.note(warned.by) }] : []] }));
+          ...warned && !toward!.test(r.choice.id)
+            && Math.max(Transitions.takes(r.action).minutes ?? 0, 1) >= warned.left ? [{ kind: 'warned' as const, said: Patience.note(warned.by) }] : []] }));
   }
   // The rest in an order by what each is, the scene's own order within: talk and ways and what is done here before
   // the company's own gear (setting a thing down, giving it across, packing it), which a town's rest had led with

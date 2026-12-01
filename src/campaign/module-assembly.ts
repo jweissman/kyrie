@@ -1,7 +1,7 @@
 import { LocalKinds } from '../canon/local-catalog';
 import { Spatial, Discovery, type DiscoveryBinding, type DiscoveryDefinition, World, ModuleParser, ModuleCompiler,
   ModuleWriter, type Instance, type Operator, type Module, type Person, type Predicate,
-  EngineOwned, PutQuestions } from 'kyr-lang';
+  EngineOwned, PutQuestions, Transitions } from 'kyr-lang';
 import { Traits } from '../ports/traits';
 import { RuntimeCapabilities } from './runtime-capabilities';
 import { ItemCatalog } from '../item-catalog';
@@ -203,8 +203,8 @@ export class ModuleAssembly {
     for (const actor of actors) {
       if (actor.actions.includes('*')) {
         if (actor.player) { actor.allActions = true; }
-        actor.actions = module.actions.filter(a => actor.player || (!a.resolve && a.time === 1 && !a.speaker))
-          .map(a => a.id);
+        actor.actions = module.actions
+          .filter(a => actor.player || (!a.resolve && Transitions.takes(a).watches === 1 && !a.speaker)).map(a => a.id);
       }
     }
     for (const actor of actors.filter(a => a.player)) {
