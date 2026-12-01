@@ -29,7 +29,7 @@ const world = `
   Company party "You" of 1 at green.
   Entity rumour: fact "Something old is under the beeches".
   Person eamon "Eamon" at green { Role "a woodwright". Ancestry human. Peaceable. Pronouns he. }
-  Topic eamon_news with eamon "Ask Eamon for any news of the beeches beyond the mill-race" when true once {
+  Topic eamon_news with eamon "Ask Eamon for news of the beeches beyond the mill-race" when true once {
     Says "'Rain,' says Eamon.". On discuss { Assert knows(actor, rumour). }
   }
   Goal false.`;
@@ -46,16 +46,14 @@ describe('a row\'s intent', () => {
   it('is worked out from a long title\'s own words, to what it is', () => {
     const cases: [string, string][] = [
       ['Pole Ianto\'s fuel boat down the cut to Porthalen · likely · one try', 'Pole Ianto\'s fuel boat'],
-      ['Call the customs clerk out to the reeve, and say what you found before her', 'Call the customs clerk out'],
+      ['Accuse the customs clerk before the reeve, and show her the count', 'Accuse the customs clerk'],
       ['Look out over the country, as far as the weather lets you', 'Look out over the country'],
       ['Talk to Dai Probert — tell Dai you will get him out', 'Tell Dai you will get him out'],
       ['Feel along the wall in the dark — Wenna goes first', 'Feel along the wall in the dark'],
       ['Gek: the coin on the cord round her neck', 'Ask about the coin on the cord'],
       ['Ask the reeve about the sea-gate at Gatesend', 'Ask about the sea-gate at Gatesend'],
       ['Collect an old miner\'s pinch-bar for Wenna', 'Collect an old miner\'s pinch-bar'],
-      ['Take the fiddle down from over the settle', 'Take the fiddle down'],
-      ['Tell Owain nobody hangs a man for four head of cattle', 'Tell Owain nobody hangs a man'],
-      ['Ask why nobody will take her through the cut', 'Ask why nobody will take her']];
+      ['Take the fiddle down from over the settle', 'Take the fiddle']];
     for (const [title, intent] of cases) { expect([title, RowDepth.intent(title)]).toEqual([title, intent]); }
     for (const [, intent] of cases) { expect(RowDepth.wide(intent)).toBe(false); }
   });
@@ -67,6 +65,37 @@ describe('a row\'s intent', () => {
     }
     const whole = 'Persuade the stubborn old ferryman Ianto Gwyn';
     expect(RowDepth.intent(whole)).toBe(whole);
+  });
+  it('is never cut past meaning: a saying keeps every word, and what is left ends on what the act is done to (the '
+    + 'owner, 30 November, night: "\'Say you have come\' — well, okay?")', () => {
+    const cases: [string, string][] = [
+      ['Say you have come for what grows there', 'Say you have come for what grows there'],
+      ['Tell Owain nobody hangs a man for four head of cattle', 'Tell Owain nobody hangs a man for four head of cattle'],
+      ['Ask why nobody will take her through the cut', 'Ask why nobody will take her through the cut'],
+      ['Kynes: what is out in the country round', 'Ask what is out in the country round'],
+      ['Sit down across from Morwen Ashlock to play', 'Sit down across from Morwen Ashlock to play'],
+      ['Find the jar of day the embalmers kept', 'Find the jar of day the embalmers kept']];
+    for (const [title, intent] of cases) { expect([title, RowDepth.intent(title)]).toEqual([title, intent]); }
+  });
+  it('says under its intent what its title says beyond it, never its words again', () => {
+    const cases: [string, string | undefined][] = [
+      ['Pole Ianto\'s fuel boat down the cut to Porthalen · likely · one try', 'Down the cut to Porthalen · likely · one try'],
+      ['Feel along the wall in the dark — Wenna goes first', 'Wenna goes first'],
+      ['Collect an old miner\'s pinch-bar for Wenna', 'For Wenna'],
+      ['Talk to Dai Probert — tell Dai you will get him out', undefined],
+      ['Ask Dai Probert to join the company', undefined]];
+    for (const [title, says] of cases) {
+      const d = RowDepth.of(title);
+      expect([title, d.says]).toEqual([title, says]);
+      expect(RowDepth.look(d, d.intent).some(l => RowDepth.repeats(d.intent, l))).toBe(false);
+    }
+  });
+  it('counts words under a row as said again where they begin with its words or mostly repeat them', () => {
+    expect(RowDepth.repeats('Say you have come', 'Say you have come for what grows there')).toBe(true);
+    expect(RowDepth.repeats('Collect the dead man\'s box', 'To gain: the dead man\'s box')).toBe(true);
+    expect(RowDepth.repeats('Pole Ianto\'s fuel boat', 'Down the cut to Porthalen · likely · one try')).toBe(false);
+    expect(RowDepth.repeats('Risk the glowing rune', 'Danger: a rune laid in the floor; about 7 harm to whoever goes '
+      + 'first')).toBe(false);
   });
   it('calls one asked or told by the first of their names, tells of what is told how it stands, and ends a question on its '
     + 'verb (OR-2271: the golden walk\'s three wide intents)', () => {
@@ -82,10 +111,11 @@ describe('a row\'s intent', () => {
 describe('a row\'s second look (OR-2270)', () => {
   const knowing = [{ witnesses: [{ aspects: ['knowledge'], grounds: [{ aspect: 'knowledge', said: 'Eamon may tell you',
     source: 'heard', signal: 'speech' }] }] }] as unknown as Leaf[];
-  it('is said to be had only where there is more than the row\'s words: a title wider than its intent, or a why', () => {
+  it('is said to be had only where there is more than the row\'s words: what its title says beyond its intent, or a '
+    + 'why', () => {
     expect(RowDepth.of('Go down').more).toBeUndefined();
     expect(RowDepth.of('Pay the toll', []).more).toBeUndefined();
-    expect(RowDepth.of('Ask Eamon for any news of the beeches beyond the mill-race').more).toBe('beside');
+    expect(RowDepth.of('Ask Eamon for news of the beeches beyond the mill-race').more).toBe('beside');
     expect(RowDepth.of('Talk to Eamon', knowing).more).toBe('beside');
   });
   it('is reached by the row\'s own press where the engine holds the row, beside it where a press takes it', () => {
@@ -100,7 +130,7 @@ describe('a row\'s second look (OR-2270)', () => {
     const talk = MenuTree.question(framed(talked), { kind: 'talk', with: 't__eamon', page: 0, trading: false }).talk!;
     const all = [...Object.values(place.depths ?? {}), ...Object.values(talk.depths ?? {})];
     expect(all.some(d => d.more) && all.some(d => !d.more)).toBe(true);
-    for (const d of all) { expect([d.title, !!d.more]).toEqual([d.title, d.title !== d.intent || !!d.why?.length]); }
+    for (const d of all) { expect([d.title, !!d.more]).toEqual([d.title, !!d.says || !!d.why?.length]); }
   });
   it('is drawn a way to on the page only for a row that has more, and printed by the terminal only for one', async () => {
     const t = await (await start()).play('Talk to Eamon'), frame = framed(t);
@@ -145,7 +175,8 @@ describe('the engine\'s question', () => {
     const said = t.glance.grounds?.[news.command!]?.find(g => g.aspect === 'knowledge')?.said;
     expect(said).toBeTruthy();
     expect(depth.why).toContainEqual(expect.objectContaining({ aspect: 'knowledge', means: 'to learn', said }));
-    expect(RowDepth.look(depth, depth.intent)).toEqual([depth.title, `To learn: ${said}`]);
+    expect(RowDepth.look(depth, depth.intent)).toEqual([depth.says!, `To learn: ${said}`]);
+    expect(RowDepth.look(depth, depth.title)).toEqual([`To learn: ${said}`]);
     // Every client finds it by the command it does too (the terminal lists acts so).
     expect(RowDepths.of({ focus: { kind: 'talk', with: 't__eamon', page: 0, trading: false }, talk })
       .get(news.command!)).toBe(depth);

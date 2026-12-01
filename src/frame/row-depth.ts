@@ -12,14 +12,17 @@ import { Presses, type Press } from '../presentation/press';
 // - title: its full words, as the page draws them where there is room;
 // - why: for a row in an Atlas colour, what each colour means here and how the company knows it: the grounds' entitled
 //   words (Grounds, Glance.grounds, carried by each witness of its leaves), never words made up for it.
-// - more: whether a second look at it says anything (its title wider than its intent, or a why), and how a hand that
+// - says: where the intent is drawn, what the title says beyond it, never its words again (the owner, 30 November,
+//   night: "We should use subtitles to unpack what the action item is, not to mostly repeat its text"): what its cut
+//   phrases say ("Down the cut to Porthalen · likely · one try" under "Pole Ianto's fuel boat"; "Wenna goes first").
+// - more: whether a second look at it says anything (what it says beyond its intent, or a why), and how a hand that
 //   cannot hover reaches it (OR-2270; the owner, 28 November: a tap reads, a long press commits): 'press', the row's
 //   own press, where the engine says the row is held (Press, OR-1975: a press reads it and a hold takes it); 'beside',
 //   a small mark beside the row, where a press takes it, as every row of play is taken (OR-185), so that a tap meant
 //   to read never does the act. A row with nothing more says none, and no client draws a way to it.
 export interface Why { aspect: Aspect; means: string; said: string; source: Source; signal: Signal }
 export type More = 'press' | 'beside';
-export interface Depth { intent: string; title: string; why?: Why[]; more?: More }
+export interface Depth { intent: string; title: string; says?: string; why?: Why[]; more?: More }
 export class RowDepth {
   // How many characters one of the four holds on its first line on a phone: measured on the built page at 390 wide (28
   // November: Source Sans 3 at 15.5 px, the row's words about 270 px; four long titles broke after 28, 34, 34 and 41
@@ -27,19 +30,29 @@ export class RowDepth {
   static readonly width = 34;
   // press: how the row is taken, where the engine says (Press); none, a press takes it.
   static of(title: string, leaves: readonly Leaf[] = [], press?: Press): Depth {
-    const why = this.why(leaves), intent = this.intent(title), more = intent !== title || why.length > 0;
-    return { intent, title, ...why.length ? { why } : {},
+    const why = this.why(leaves), intent = this.intent(title), says = this.beyond(intent, title);
+    const more = !!says || why.length > 0;
+    return { intent, title, ...says ? { says } : {}, ...why.length ? { why } : {},
       ...more ? { more: Presses.held(press) ? 'press' as const : 'beside' as const } : {} };
   }
   static wide(intent: string): boolean { return intent.length > this.width; }
-  // What a second look at a row says beyond the words drawn: its title, where those were its intent, and each colour's
-  // why ("To learn: Holgar told you what the matter is"); for the rail's diamond, its why alone (Rail.why). gilded:
-  // whether the aim's gold is drawn here, without which its why is not said either.
-  static look(depth: { title?: string; why?: readonly Pick<Why, 'aspect' | 'said'>[] }, drawn?: string, gilded = true):
-    string[] {
-    return [...depth.title !== undefined && drawn !== undefined && drawn !== depth.title ? [depth.title] : [],
-      ...(depth.why ?? []).filter(w => gilded || w.aspect !== 'undertaking')
-        .map(w => `${this.upper(Emphasis.word(w.aspect))}: ${w.said}`)];
+  // What a second look at a row says beyond the words drawn, and never those words again: what its title says beyond
+  // its intent, where the intent was drawn, and each colour's why ("To learn: Holgar told you what the matter is"); for
+  // the rail's diamond, its why alone (Rail.why). gilded: whether the aim's gold is drawn here, without which its why
+  // is not said either.
+  static look(depth: { title?: string; says?: string; why?: readonly Pick<Why, 'aspect' | 'said'>[] }, drawn?: string,
+    gilded = true): string[] {
+    const beyond = depth.says && drawn !== undefined && drawn !== depth.title ? [depth.says] : [];
+    return [...beyond, ...(depth.why ?? []).filter(w => gilded || w.aspect !== 'undertaking')
+      .map(w => `${this.upper(Emphasis.word(w.aspect))}: ${w.said}`)
+      .filter(w => drawn === undefined || !this.repeats(drawn, w))];
+  }
+  // What the title says beyond its intent, where the intent is its head: the phrases cut from it ("for Wenna",
+  // "· likely · one try", "Wenna goes first"), and nothing where they would say its words again.
+  static beyond(intent: string, title: string): string | undefined {
+    if (intent === title || !title.startsWith(intent)) { return undefined; }
+    const rest = title.slice(intent.length).replace(/^[\s,;:·—–-]+/, '').trim();
+    return rest && !this.repeats(intent, rest) ? this.upper(rest) : undefined;
   }
   // Each colour the row bears, in the one precedence (Emphasis), with the first ground that entitles it.
   static why(leaves: readonly Leaf[]): Why[] {
@@ -65,10 +78,10 @@ export class RowDepth {
     let t = title.trim();
     for (const step of this.steps) {
       if (!this.wide(t)) { return t; }
-      const next = this.step(step, t);
+      const next = step === 'clause' && this.speech(t) ? undefined : this.step(step, t);
       if (next && this.whole(next)) { t = next; }
     }
-    while (this.wide(t)) {
+    while (this.wide(t) && !this.speech(t)) {
       const next = this.shed(t);
       if (!next) { break; }
       t = next;
@@ -113,17 +126,38 @@ export class RowDepth {
   // The title less its last phrase of place or purpose that leaves it whole, the latest first.
   private static readonly phrase = new RegExp(` (?:${['to', 'down', 'for', 'at', 'in', 'on', 'from', 'over', 'behind',
     'under', 'past', 'above', 'below', 'by', 'round', 'through', 'along', 'across', 'toward', 'towards', 'into',
-    'before', 'beside', 'with', 'of'].join('|')})(?= )`, 'g');
+    'before', 'beside', 'with', 'beyond', 'near', 'of'].join('|')})(?= )`, 'g');
   private static shed(t: string): string | undefined {
     const at = [...t.matchAll(this.phrase)].map(m => m.index).reverse();
     for (const i of at) {
       const head = t.slice(0, i);
       // Never "to" before an act ("Ask Dai to join"): only before a place or a person ("to the reeve", "to Porthalen").
       if (/^ to /.test(t.slice(i)) && !/^ to (the|a|an|[A-Z])/.test(t.slice(i))) { continue; }
-      if (this.whole(head)) { return head; }
+      // Nor "of" within a thing's name ("the jar of day"): only before a place or a person ("of the brothers' house").
+      if (/^ of /.test(t.slice(i)) && !/^ of (the|a|an|[A-Z])/.test(t.slice(i))) { continue; }
+      if (this.whole(head) && this.object(head)) { return head; }
     }
     return undefined;
   }
+  // A saying (the owner, 30 November, night: "'Say you have come' — well, okay?"): what is said is the act, so none of
+  // its words is shed ("Say you have come for the woundwort", "Tell Owain nobody hangs for four cattle").
+  static speech(t: string): boolean {
+    return /^(Tell|Say|Answer|Admit|Promise|Swear|Agree|Insist|Claim|Deny|Confess|Remind|Beg|Plead|Lie)\b/.test(t);
+  }
+  // A head left by shedding ends on what the act is done to, or where it goes: a thing named after its article or its
+  // owner ("Collect the dead man's box", "Take the fiddle"), or a name ("Talk to Finnan"); never on a verb or a
+  // particle that wanted what was shed ("Sit down across", "Your sister went", "Ask what is out").
+  private static object(head: string): boolean {
+    const words = head.split(/\s+/), last = words.at(-1)!;
+    if (this.asking(words)) { return true; }
+    if (this.particles.has(last.toLowerCase())) { return false; }
+    if (words.length > 1 && /^[A-Z]/.test(last)) { return !/^(Ask|Tell)$/.test(words[0]!) || words.length > 2; }
+    return words.slice(1, -1).some((w, i) => this.articles.test(w) && words.length - (i + 1) <= 5);
+  }
+  private static readonly particles = new Set(['down', 'up', 'out', 'in', 'off', 'away', 'back', 'across', 'over',
+    'through', 'about', 'around', 'round', 'along', 'there', 'here', 'it', 'them', 'him', 'her', 'went', 'come',
+    'came', 'go', 'is', 'are']);
+  private static readonly articles = /^(the|a|an|his|her|their|its|your|our|my|some|any|this|that|[\w-]+['’]s)$/i;
   private static readonly hanging = new Set(['the', 'a', 'an', 'of', 'to', 'and', 'or', 'but', 'is', 'are', 'was',
     'were', 'be', 'will', 'would', 'from', 'with', 'for', 'at', 'in', 'on', 'by', 'his', 'their', 'its', 'my',
     'your', 'our', 'that', 'which', 'who', 'what', 'whether', 'how', 'why', 'where', 'if']);
@@ -138,5 +172,23 @@ export class RowDepth {
     return this.copulas.has(words.at(-1)!.toLowerCase()) && words[0] === 'Ask'
       && /^(what|where|who|how|which)$/i.test(words[1] ?? '') && words.length >= 4;
   }
+  // Whether words said under a row repeat its words (the owner, 30 November, night: "we should never repeat ourselves
+  // onscreen … use subtitles to unpack what the action item is, not to mostly repeat its text"): they begin with the
+  // row's words, or hold more than half of the words that carry its meaning and add no more than they repeat.
+  static repeats(label: string, said: string): boolean {
+    const l = this.words(label), s = this.words(said);
+    if (!l.length || !s.length) { return false; }
+    if (l.every((w, i) => s[i] === w)) { return true; }
+    const meant = l.filter(w => !this.slight.has(w)), held = new Set(s), own = new Set(l);
+    const again = meant.filter(w => held.has(w)).length;
+    const added = new Set(s.filter(w => !own.has(w) && !this.slight.has(w))).size;
+    return again * 2 > meant.length && added <= again;
+  }
+  private static words(t: string): string[] {
+    return t.toLowerCase().replace(/[‘’'"“”]/g, '').split(/[^a-z0-9-]+/).filter(Boolean);
+  }
+  // Words that carry no meaning of their own in a row's words.
+  private static readonly slight = new Set(['the', 'a', 'an', 'to', 'of', 'in', 'on', 'at', 'for', 'by', 'with',
+    'and', 'or', 'your', 'you', 'his', 'her', 'their', 'its', 'from', 'into', 'up', 'down', 'out', 'is', 'are']);
   private static upper(t: string): string { return `${t.charAt(0).toUpperCase()}${t.slice(1)}`; }
 }

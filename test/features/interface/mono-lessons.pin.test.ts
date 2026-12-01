@@ -49,7 +49,7 @@ describe('Interface › The Spectrum\'s lessons on the painted page', () => {
     expect(rule('rest.css', '.scene-surface:not(.unlit) .scene-view .scenery::after')).toMatch(/content:\s*none/);
   });
   it('says a considered row\'s second look in one reserved line of fixed height, never under the row', () => {
-    const depth = RowDepth.of('Ask Eamon for any news of the beeches beyond the mill-race');
+    const depth = RowDepth.of('Ask Eamon for news of the beeches beyond the mill-race');
     const seen = SecondLook.parts(undefined, {}, 'row', { depth, drawn: depth.intent });
     expect(Object.keys(seen).sort()).toEqual(['look', 'more']);
     // The line stands whether or not anything is considered, and its height is its own.

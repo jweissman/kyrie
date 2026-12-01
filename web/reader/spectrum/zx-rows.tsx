@@ -5,6 +5,7 @@ import { HeldPress } from '../held-press';
 import type { Figure } from '../../../src/creation/protocol';
 import { FigureMark } from '../../../src/presentation/figure-mark';
 import { ZxSprite } from './zx-sprite';
+import { RowDepth, type Depth } from '../../../src/frame/row-depth';
 
 // A row of the Spectrum's menu: one character cell at its left, a bar in the colour of what it is (the Atlas's tone;
 // a plain row none: the owner, 29 November, "get rid of the numbers and make the indicator/atlas sigil just the simple
@@ -17,8 +18,8 @@ import { ZxSprite } from './zx-sprite';
 export interface ZxRow {
   id: string; label: string; go: () => void;
   tone?: string; press?: Press; read?: () => void; shut?: string; chosen?: boolean; href?: string;
-  // What it is, said in the line under the rows when the keys or the hand are on it (its title where the words were
-  // its intent, a card's sentence).
+  // What it is, said in the line under the rows when the keys or the hand are on it (what its title says beyond its
+  // intent and why it bears its colour, a card's sentence), never its words again.
   say?: string;
   // Under its words, quieter; and its price, at the right (dear: more than the purse holds).
   aside?: string; price?: string; dear?: boolean;
@@ -29,15 +30,17 @@ export interface ZxRow {
 }
 // The question's depths, as the engine carries them where it does (OR-2223: RowDepths, by row id), read where they are
 // and the label where they are not: typed here by what is read of them, so the Spectrum stands with or without them.
-export type Depths = Record<string, { intent: string; title: string }> | undefined;
+export type Depths = Record<string, Pick<Depth, 'intent' | 'title' | 'says' | 'why'>> | undefined;
 export class ZxRows {
   // The keys that take a row: 1 to 9, unseen.
   static readonly most = 9;
-  // A row's words: its intent where the engine gives its depths, else its label; and what more there is to say of it.
+  // A row's words: its intent where the engine gives its depths, else its label; and what more there is to say of it,
+  // as a second look says it (RowDepth.look), never its words again (the owner, 30 November, night).
   static words(id: string, label: string, depths: Depths): { label: string; say?: string } {
     const d = depths?.[id];
     if (!d) { return { label }; }
-    return { label: d.intent, ...d.title !== d.intent ? { say: d.title } : {} };
+    const say = RowDepth.look(d, d.intent).join(' · ');
+    return { label: d.intent, ...say ? { say } : {} };
   }
   // A mark's one colour: the first tone of what it bears (a cell has one ink).
   static tone(mark: Attested | undefined): string | undefined { return mark?.tone ?? undefined; }
