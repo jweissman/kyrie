@@ -18,7 +18,9 @@ const asked: Asked[] = [];
 const all = KeptGroundings.prototype.all;
 KeptGroundings.prototype.all = function (this: KeptGroundings, ...args: Parameters<KeptGroundings['all']>) {
   const out = all.apply(this, args), [world, actor, schemas, ask] = args;
-  asked.push({ world, actor, schemas, ground: ask.ground.bind(ask), out: out.map(o => o.id) });
+  // Some of them only (OR-5412: Asking.only): what those alone ground to afresh.
+  asked.push({ world, actor, schemas: ask.only ? schemas.filter(s => ask.only!.has(s.id)) : schemas,
+    ground: ask.ground.bind(ask), out: out.map(o => o.id) });
   return out;
 };
 // The first difference between the kept answer and the fresh one, if any.

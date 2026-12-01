@@ -19,7 +19,9 @@ describe('the actions offered with what queries propose compiled equal the full 
     let checked = 0;
     KeptGroundings.prototype.all = function (this: KeptGroundings, ...args: Parameters<KeptGroundings['all']>) {
       const out = all.apply(this, args), [world, actor, schemas, ask] = args;
-      asked.push({ world, actor, schemas, ground: ask.ground.bind(ask), out });
+      // Some of them only (OR-5412: Asking.only): what those alone ground to afresh.
+      asked.push({ world, actor, schemas: ask.only ? schemas.filter(s => ask.only!.has(s.id)) : schemas,
+        ground: ask.ground.bind(ask), out });
       return out;
     };
     const check = () => {
