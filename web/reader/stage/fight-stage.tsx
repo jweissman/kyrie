@@ -11,6 +11,7 @@ import { PageFrame } from '../page-frame';
 import { FightMoves, type Aiming } from './fight-moves';
 import { Act } from './act';
 import { ChoiceRow } from './choice-row';
+import { RoundsTold } from '../../../src/ui/rounds-told';
 
 // A fight. The company on one side and what it fights on the other, each with how hurt they are, what they are under
 // and (for a foe) what it means to do; between them what has just happened, large, the latest last, the blows just
@@ -49,9 +50,13 @@ export class FightStage {
     // A fight the page never had to ask about (one foregone, fought through by the company's own tactics: BP-01) is
     // told by its end, in a sentence or two, not shown as a fight page.
     if (combat.outcome && (mark?.first ?? true)) { return <FightStage.Told app={app} log={log} show={show} />; }
+    // The engine's field (CombatScreen.layout, the Spectrum's composition): the company in the head, the foes as rows,
+    // the telling one log, no queue; a heavy blow taken shakes the field once (keyed by the blow, as the Spectrum's).
+    const asField = combat.layout === 'field', shake = asField ? FightStage.shaken(combat) : undefined;
     return (
-      <PageFrame.View kind="fight" className={`fight${aiming ? ' aiming' : ''}${combat.stage ? ` ${combat.stage}` : ''}${combat.theme ? ` theme-${combat.theme}` : ''}`} header={<p className="status"><span>A fight</span><span>Round {Math.max(1, combat.round)}</span>
+      <PageFrame.View kind="fight" className={`fight${aiming ? ' aiming' : ''}${combat.stage ? ` ${combat.stage}` : ''}${combat.theme ? ` theme-${combat.theme}` : ''}${asField ? ' layout-field' : ''}`} header={<p className="status"><span>A fight</span><span>Round {Math.max(1, combat.round)}</span>
           <span data-id="place">{Typography.curl(frame.screen.place.name)}</span>
+          {asField && <FightStage.Company allies={combat.allies} />}
           {/* Said once: in the beat where it is told whole at the start, not again in the head. */}
           {combat.standing && !(first && !recent.length && !frame.opening.some(Boolean)) && <span
             className={`standing ${combat.standing.danger}`} data-region="standing">
@@ -63,14 +68,15 @@ export class FightStage {
           {/* The field of cards, the foes and the company, and what has just passed beside it on a wide screen (the
               field the page's left, the telling over the hand's column: OR-4280); on a narrow one the field is no box
               of its own and the three stand in the sides as they did. */}
-          <div className="field" ref={field}>
-            <ul className="side ours" aria-label="The company">{combat.allies.map(f => <FightStage.Card key={`${f.id}:${f.hp}`} fighter={f}
-              took={mark ? (mark.hp[f.id] ?? f.hp) - f.hp : 0} app={app} target={aiming?.targets.get(f.id)} />)}</ul>
+          <div className={`field${shake ? ' shaken' : ''}`} ref={field} key={shake ?? 'field'}>
+            {!asField && <ul className="side ours" aria-label="The company">{combat.allies.map(f => <FightStage.Card key={`${f.id}:${f.hp}`} fighter={f}
+              took={mark ? (mark.hp[f.id] ?? f.hp) - f.hp : 0} app={app} target={aiming?.targets.get(f.id)} />)}</ul>}
             <ul className="side foes" aria-label="Against you">{combat.foes.map(f => <FightStage.Card key={`${f.id}:${f.hp}`} fighter={f}
               took={mark ? (mark.hp[f.id] ?? f.hp) - f.hp : 0} foe dark={!!frame.screen.dark} app={app}
               target={aiming?.targets.get(f.id)} />)}</ul>
           </div>
-          <div className="beat" aria-live="polite" ref={told}>{log ? <FightLog.Memo exchanges={combat.exchanges} /> : <>
+          <div className="beat" aria-live="polite" ref={told}>{log ? <FightLog.Memo exchanges={combat.exchanges} />
+            : asField ? <FightStage.Field app={app} first={first} /> : <>
             {first && frame.opening.filter(Boolean).map((l, i) => <p key={`o${i}`} className="began">{Typography.curl(l)}</p>)}
             {/* At the start, how the fight stands, in the beat where the eye is: its middle had stood empty, the
                 reckoning in small italics at the corner (Mission 21's critique, finding 5). */}
@@ -84,8 +90,7 @@ export class FightStage {
             {/* What just happened in prose, and how it fell (the rolls) one deliberate, keyboard- and reader-reachable
                 disclosure away, not in a hover and not an act (the owner, 16 November). */}
             {recent.map(e => <div key={e.n} className="what"><FightLog.Line exchange={e} />
-              {e.detail && <details className="how"><summary>How it fell</summary>
-                <p>{Typography.curl(e.detail)}</p></details>}</div>)}
+              <FightStage.How detail={e.detail} /></div>)}
             {/* What is coming, said where the eye is, before the player answers it (see FoeIntents). */}
             {combat.ours && !combat.outcome && (combat.coming ?? []).map(l => <p key={l} className="coming">
               {Typography.curl(l)}</p>)}
@@ -104,7 +109,7 @@ export class FightStage {
               it holds: in the beat it had been under the round's blows, out of view on a desk and on a phone. */}
           {combat.ours && !combat.outcome && combat.grind && <p className="grind" data-region="grind">
             {Typography.curl(combat.grind)}</p>}
-          {!combat.outcome && combat.order.length > 1 && <ol className="order" aria-label="Who acts, in turn">
+          {!asField && !combat.outcome && combat.order.length > 1 && <ol className="order" aria-label="Who acts, in turn">
             {combat.order.map((n, i) => <li key={`${i}:${n}`} className={i ? undefined : 'next'}>
               {Typography.curl(Words.upper(n))}</li>)}</ol>}</div></>}
         menu={<div className="moves" ref={moves}>
@@ -156,6 +161,47 @@ export class FightStage {
       <p><span className="label">What it cost</span>{Typography.curl(cost.join(' · '))}</p>
       {aim && <p><span className="label">Still to do</span>{Typography.curl(aim)}</p>}
     </div>;
+  }
+  // The company in the head's line, as the Spectrum's status line has it: each by name and numbers, the one acting
+  // marked, one down said so.
+  static Company({ allies }: { allies: CombatantRow[] }) {
+    return <span className="company" data-region="company">{allies.map(a => <span key={a.id}
+      className={`member${a.acting ? ' acting' : ''}${a.down || a.hp <= 0 ? ' down' : ''}`} data-fighter={a.id}>
+      {Typography.curl(Words.short(a.name))} {a.down || a.hp <= 0 ? 'down' : `${a.hp}/${a.maxHp}`}</span>)}</span>;
+  }
+  // The telling in the field: how the fight began, the reckoning whole (never a box cut short), what the company's lore
+  // tells, then the rounds as one log in the Spectrum's grammar (RoundsTold: each round said where it begins, what
+  // came since the company last acted bright), what is coming, and how it stands. How a blow fell, its dice, is in the
+  // fight so far (its log), as the Spectrum tells none in the field.
+  static Field({ app, first }: { app: ReaderApp; first: boolean }) {
+    const frame = app.state.frame!, combat = frame.combat!, ours = new Set(combat.allies.map(a => a.id));
+    const lines = RoundsTold.lines(combat.exchanges, ours);
+    return <>
+      {frame.opening.filter(Boolean).map((l, i) => <p key={`o${i}`} className="began">{Typography.curl(l)}</p>)}
+      {first && combat.standing && !combat.exchanges.length && <p className={`began reckoning ${combat.standing.danger}`}
+        data-region="reckoning">{Typography.curl(combat.standing.text)}</p>}
+      {combat.moment && <p className="moment">{Typography.curl([combat.reckoned ?? '', combat.moment === 'seen'
+        ? 'It has not reached you yet.' : 'It is on you, but not yet round you.'].filter(Boolean).join(' '))}</p>}
+      {first && combat.known?.map((l, i) => <p key={`k${i}`} className="known">{Typography.curl(l)}</p>)}
+      {lines.map((l, i) => <p key={`r${i}`} className={`told ${l.kind}`}>{Typography.curl(l.text)}</p>)}
+      <FightStage.How detail={combat.exchanges.at(-1)?.detail} />
+      {combat.ours && !combat.outcome && (combat.coming ?? []).map(l => <p key={l} className="coming">{Typography.curl(l)}</p>)}
+      {combat.halted && combat.halted !== combat.grind && !combat.outcome && <p className="moment halted"
+        data-region="halted">{Typography.curl(combat.halted)}</p>}
+      {(combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
+      {combat.outcome && <FightStage.Aftermath app={app} />}
+    </>;
+  }
+  // What just happened in prose, and how it fell (the rolls) one deliberate, keyboard- and reader-reachable disclosure
+  // away, not in a hover and not an act (the owner, 16 November).
+  static How({ detail }: { detail?: string }) {
+    return detail ? <details className="how"><summary>How it fell</summary><p>{Typography.curl(detail)}</p></details> : null;
+  }
+  // A heavy blow the company took in the last exchange, as the engine says it (struck, heavy): its key, to shake once.
+  static shaken(combat: { exchanges: { n: number; struck?: { id: string; heavy?: boolean }[] }[];
+    allies: { id: string }[]; turn: number }): string | undefined {
+    const last = combat.exchanges.at(-1), ours = new Set(combat.allies.map(a => a.id));
+    return last?.struck?.some(x => x.heavy && ours.has(x.id)) ? `shake:${combat.turn}:${last.n}` : undefined;
   }
   // How many blows before the last are kept on the page, quieter.
   static readonly kept = 4;

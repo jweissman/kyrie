@@ -363,6 +363,13 @@ export interface CombatScreen {
   // November, OR-1493: a parchment treatment for combat): each card a leaf of parchment on the dark of the place,
   // its inks the folio's; a foe's likeness a plate on it, never an oval.
   theme?: 'parchment';
+  // How the fight is laid out, the engine's hint, which every client draws (the owner, 30 November: "Combat is more
+  // satisfying on the zx; we should think about why that is and how to add the same simplifications … to mono"): field,
+  // the Spectrum's composition. The company said in the head's line (each by name and numbers, the one acting marked),
+  // not as cards; each foe one row, its name, its hurt and its bar; the telling one log of the rounds, the newest
+  // bright (RoundsTold), the reckoning whole in it; no queue of who acts next; a heavy blow taken shakes the field
+  // once.
+  layout?: 'field';
   // The round the fight is in: each begins with everyone's order drawn again.
   round: number;
   // That the company's blows barely bite its foes, by the third round, in words (see FightTurn): the way out offered
