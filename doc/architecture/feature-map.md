@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 553 pins (522 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 891 live rows, 295 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 555 pins (524 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 892 live rows, 297 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -236,7 +236,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Undertakings
 
-- **Aims and the gold thread** · represented · 19 met · 10 wanted · 25 defects
+- **Aims and the gold thread** · represented · 19 met · 10 wanted · 26 defects
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -1130,7 +1130,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 31 met · 32 wanted · 30 defects
+- **Rows, lenses and the frame** · represented · 39 met · 32 wanted · 31 defects
   - ✓ holds the page from the take until the engine's next screen, the keys' choosing kept from it
   - ✓ lets go when the control taken is gone, and not for another control gone
   - ✓ is never left held: with no answer it lets go at its time, and says so for a while
@@ -1573,8 +1573,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2285 P3: The strings a world keeps: after OR-2282, 230,000 string cells (22 MB) at an s0 start, 139,000…
   - requirement OR-2560 P2: The engine still writes scenario Kyr as text outside the deep: 38 files of src write 205…
   - direction OR-4006 P3: The review's Stage 0 guardrails, together (Finding L): a dependency-cycle baseline beside the…
-- **Testing instruments** · represented · 1 met · 23 wanted · 9 defects
-  - requirement OR-1151 P1: An oracle in dev builds (the owner: "an oracle ball somewhere in dev builds that shows the world…
+- **Testing instruments** · represented · 2 met · 22 wanted · 9 defects
   - requirement OR-508 P1: Standing rule: every page change lands with a contact sheet at 1280 and 390 that its builder has…
   - direction OR-1080 P2: Cold-testing a fragment alone (the owner): a gauntlet scenario that elides everything but fighting…
   - requirement OR-1442 P2: Not every expedition after the first opens an option and changes the loop: three of four do, the…
@@ -1597,9 +1596,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-389 P3: The runner begins in a world past the title (bin/kyrie run --world …), so its agents never meet…
   - requirement OR-761 P3: The world gate's distances count ways the company cannot yet take: NoviceCountry.distances…
   - requirement WD-15 P2: The lab's aim-followers (autoplay `gold`, `follow`) realize none of Iscoed's invitations: they…
-- **The oracle: what is seen, for a developer** · represented · 2 met · 0 wanted · 0 defects
+- **The oracle: what is seen, for a developer** · represented · 3 met · 0 wanted · 0 defects
+  - ✓ is within two presses of every page, the title, a life's making and play, in the page's two clients
+  - ✓ names the seed, the life, the place and the last acts, saves a record that replays to the same digests, 
   - ✓ is the engine's report: the seed, the commit, the place and the last act's command and timings
-  - ✓ is offered by the page only in a dev build, on this machine, or under ?oracle
+  - ✓ is offered by the page on every build, and to automation only under ?oracle
 - **Documentation and the register** · represented · 2 met · 0 wanted · 1 defects
 - **Identity kept through change of form, name, status and allegiance** · represented · 2 met · 0 wanted · 0 defects
 - **Subsystems that may be absent or swapped without broken assumptions** · represented · 1 met · 0 wanted · 0 defects
