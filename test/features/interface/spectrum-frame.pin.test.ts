@@ -124,8 +124,9 @@ describe('Interface › The Spectrum\'s frame', () => {
     expect(Frame.rule('.zx-canvas')).toContain('left: calc(-1 * var(--zx-cell))');
     expect(Frame.rule('.zx-head')).toContain('left: calc(-1 * var(--zx-sx))');
     expect(Frame.rule('.zx-console')).toContain('bottom: calc(-1 * var(--zx-sy))');
-    // No mood's border: the window's ground black, every page; only the boot's bands are the machine's.
+    // No mood's border: the window's ground black, every page; and no boot of its own (OR-4851).
     expect(Frame.css.match(/\.zx-app\[data-border="\w+"\]/g) ?? []).toEqual([]);
+    expect(Frame.css).not.toMatch(/zx-boot|data-border/);
     expect(renderToStaticMarkup(createElement(ZxScreen.View, { parts: Frame.parts('scene') }))).not.toContain('data-border');
     expect(ZxConsole.rom).not.toMatch(/KYR-1|Sinclair/);
     expect(`${ZxConsole.rom} ${ZxConsole.maker}`).not.toMatch(/sinclair|research ltd|amstrad/i);
