@@ -110,6 +110,25 @@ Feature: Fights that cost
     In: a fight told round by round
     Test: tells the rounds in order, each said once where it begins, and what came since the company acted as new
 
+  Scenario: is the engine's word, and the page draws the company in its head and the rounds as one log
+    Spec: test/small/fight-field.test.ts
+    In: the fight laid out as a field
+    Test: is the engine's word, and the page draws the company in its head and the rounds as one log
+
+  Scenario: shakes the field once for a heavy blow the company took, keyed by that blow, and for nothing else
+    Spec: test/small/fight-field.test.ts
+    In: the fight laid out as a field
+    Test: shakes the field once for a heavy blow the company took, keyed by that blow, and for nothing else
+
+  @OR-4731 @P2 @requirement
+  Scenario: A phone's field holds three foes whole
+    Wanted: A phone's field holds three foes whole: at 390 by 844 the third of three foes is under the field's fold
+      (the Spectrum's too), with the company in the head and the rows below; five faults before the field, three after
+      (scripts/contact-sheets.ts --walks fight).
+    Status: open
+    How: the foe's intent beside its bar on one line at a phone's width, or the hand's rows a size smaller in a fight.
+    When: open-1130's follow-on, Game
+
   Scenario: say the onslaught once where the act that drew it out ends on it
     Spec: test/small/fight-onslaught-once.test.ts
     In: the fight's opening lines
