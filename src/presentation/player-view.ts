@@ -52,7 +52,7 @@ export interface PlayerSnapshot {
   elapsed: number; running: boolean; location?: { id: string; name: string } & SceneMetadata;
   // Minutes past the watch (fewer than ten).
   minutes?: number;
-  observations: { id: string; text: string }[];
+  observations: { id: string; text: string; sure?: true }[];
   present: PresentEntity[]; party: PartyMember[];
   resources?: { id: string; name: string; amount: number }[];
   items?: { id: string; name: string; description: string; owner: string;

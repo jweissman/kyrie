@@ -233,16 +233,49 @@ Feature: Narration
     When: M22-beta, Game
 
   @OR-4912 @P2 @requirement
-  Scenario: A perception is told only where the character's perception reaches it: the engine scans the lines a place offers by the company's perception (a perceptive character is told more), the draw keyed by the line's and the visit's identity, never one sequential stream, so the same character in the same place is told the same
-    Wanted: A perception is told only where the character's perception reaches it: the engine scans the lines a place offers by the company's perception (a perceptive character is told more), the draw keyed by the line's and the visit's identity, never one sequential stream, so the same character in the same place is told the same
-    Status: open (2026-12-01)
-    How: Senses (packages/kyr-lang/src/senses.ts) filters by the senses the company has; add a perception threshold to an observation (beside by <sense>) read against the company's best perception, seeded by identity, proved on the old woods' ride (lang-ir-1201's remainder; the owner's narratology, 1 December)
+  Scenario: A perception is told only where the character's perception reaches it
+    Spec: test/small/perception-scanned.test.ts
+    In: a perception scanned by the character's perception
+    Test: tells a keen character more than a dull one, in the same place, and the same each time
+    Status: closed (1 Dec, lang2-1201): `Observe … against <difficulty>` in Kyr; the company's watch projected as
+      keenness(party) (ten and the Perception of its keenest one who can act, Checks.watch); LocalObservations.noticing
+      tells a line only where the watch meets its difficulty, swung from -2 to 2 by the line's own identity (never a
+      stream, nor the visit: the same character in the same place is told the same, a keener one more). The old woods'
+      wallow: a dull warrior (watch 8) is told its mud and reek; a keen ranger (17) its bristles and its bed besides
+    When: M22-beta, Instruments
 
   @OR-4913 @P2 @requirement
-  Scenario: A sure perception is marked as sure (the owner's 'deep blue', 1 December): a line the character knows for certain (by a sure sense or immediate knowledge, as the setting allows) is drawn so by every client, a perception that may mislead is not
-    Wanted: A sure perception is marked as sure (the owner's 'deep blue', 1 December): a line the character knows for certain (by a sure sense or immediate knowledge, as the setting allows) is drawn so by every client, a perception that may mislead is not
+  Scenario: A sure perception is marked as sure
+    Spec: test/small/perception-scanned.test.ts
+    In: a perception scanned by the character's perception
+    Test: names what the keen character is sure of, for every client to mark beside its words
+    Status: closed (1 Dec, lang2-1201): a line the watch beats by five or more is sure (derived, never declared);
+      the screen's observed row says so, the leaf names it (Leaf.sure), and Sure (src/presentation/sure.ts) is the one
+      reading the page (Told.Sure, beside the setting's, place's and life's lines) and the terminal mark it by: a small
+      still sign in the neutral ink. Its deep blue is OR-4916 (the colour grammar's three marks); the Spectrum's mark
+      OR-4915
+    When: M22-beta, Instruments
+
+  @OR-4915 @P2 @requirement
+  Scenario: The Spectrum marks a sure perception as the page and the terminal do
+    Wanted: The Spectrum marks a sure perception as the page and the terminal do: Sure.of(leaf, line) beside the words
+      it tells, from the leaf's own sure lines (OR-4913), never its own derivation
     Status: open (2026-12-01)
-    How: declared in Kyr beside the sense (a sure line), carried on the observed line the engine hands every client, drawn by the frame's one mark for it; no Atlas colour on narration (AGENTS.md), so the mark is the frame's own, not an indicator
+    How: the Spectrum's told lines (zx client) read Sure.of over the frame's leaf and draw Sure.sign in a cell before
+      the line; left to the Spectrum's own branch (zx-1201) by the lead's brief
+    When: M22-beta, Game
+
+  @OR-4916 @P2 @direction
+  Scenario: A sure perception's mark takes the owner's deep blue
+    Wanted: A sure perception's mark takes the owner's deep blue (the owner's narratology, 1 December: "some things are
+      'deep blue', a sure thing"; "be specific about shades, not only hues"): today it is drawn in the neutral ink,
+      because the colour grammar holds the Atlas's colour to its three marks (place, action, lens: the owner, 26
+      November; test/small/colour-grammar's atlasOff and offRow, held at none)
+    Status: open (2026-12-01)
+    How: the owner sanctions a fourth mark (as the indicator's flowing gradient was the third colour exception, 1
+      December); then Sure's sign takes a deep shade of the Atlas's blue in every client, the census taught the mark's
+      selector (.sure-mark) beside the three
+    When: M22-beta, Game
 
   @OR-4914 @P2 @requirement
   Scenario: Speech is rendered verbatim by every client (the owner's narratology, 1 December): what someone says reaches the page, the terminal and the Spectrum word for word, never summarised, trimmed or recast as narration

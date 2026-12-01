@@ -38,12 +38,18 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // The ring's two: going down and coming up unhurt, on the wire or off a ladder (tumbling); and holding a house
   // with a voice, an instrument or a face (performance).
   Entity tumbling: capability "Tumbling". Entity performance: capability "Performance".
-  // How hard a check is (Resolve check(actor, persuasion, dc_fair)): ten, thirteen, sixteen or nineteen to beat.
+  // How hard a check is (Resolve check(actor, persuasion, dc_fair)): ten, thirteen, sixteen or nineteen to beat, as
+  // the world keeps it (held to Checks.difficulties by test/small/perception-scanned).
   Kind difficulty. Entity dc_easy: difficulty "easy". Entity dc_fair: difficulty "fair".
   Entity dc_hard: difficulty "hard". Entity dc_formidable: difficulty "formidable".
   // Or a difficulty of a module's own, as hard as its rules set it from what they read (a debt's size, a keeper's
   // temper): Set toBeat(owed_ask) to 10 + owed(party).
   Measure toBeat(difficulty).
+  Initially Set toBeat(dc_easy) to 10. Initially Set toBeat(dc_fair) to 13.
+  Initially Set toBeat(dc_hard) to 16. Initially Set toBeat(dc_formidable) to 19.
+  // The company's watch: ten and the perception of its keenest one who can act, the SRD's passive Perception. What is
+  // set against a difficulty is noticed only where it meets it (Observe … against dc_fair: OR-4912).
+  Measure keenness(group).
   // The lie of the land a region is: what a party's perks of place (an elven tribe in a forest) answer to.
   Kind terrainkind. Relation terrain(place, terrainkind).
   Entity forest: terrainkind "forest". Entity marsh: terrainkind "marsh". Entity mountain: terrainkind "mountain".

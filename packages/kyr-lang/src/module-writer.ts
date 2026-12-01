@@ -69,7 +69,7 @@ export class ModuleWriter {
       lines.push('  }');
     }
     for (const o of module.observations ?? []) {
-      const how = `${o.aspect ? ` as ${o.aspect}` : ''}${o.sense ? ` by ${o.sense}` : ''}${o.by ? ` noticed by ${o.by}` : ''}`;
+      const how = `${o.aspect ? ` as ${o.aspect}` : ''}${o.sense ? ` by ${o.sense}` : ''}${o.by ? ` noticed by ${o.by}` : ''}${o.against ? ` against ${o.against}` : ''}`;
       lines.push(`  Observe ${o.id} ${o.anchor ?? 'at'} ${o.place}${o.from ? ` from ${o.from}` : ''}${o.about ? ` of ${o.about}` : ''}${how} when ${ModuleWriter.predicate(o.when)} ${JSON.stringify(o.text)}${o.teaches ? ` teaches ${o.teaches}` : ''}.`);
     }
     for (const o of module.objectives ?? []) {

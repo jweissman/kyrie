@@ -171,10 +171,12 @@ export class World {
   // and the two names: a leg walked on a given day meets the same fate however long the acts before it took (OR-1345).
   private die(of: string): number { return World.hundred(`${this.reading('dice')}:${this.reading('watch')}:${of}`); }
   private fortune(of: string[]): number { return World.hundred([this.reading('dayDice'), this.reading('day'), ...of].join(':')); }
-  private static hundred(key: string): number {
+  private static hundred(key: string): number { return (World.hash(key) % 100) + 1; }
+  // A key's own number (FNV-1a): a draw keyed by identity, never a sequential stream.
+  static hash(key: string): number {
     let hash = 2166136261;
     for (let i = 0; i < key.length; i++) { hash = Math.imul(hash ^ key.charCodeAt(i), 16777619); }
-    return ((hash >>> 0) % 100) + 1;
+    return hash >>> 0;
   }
   private reading(name: string): number { return this.measure({ kind: 'call', name, args: ['clock'] })?.value ?? 0; }
   // A predicate may contain existential variables (?name). Closed predicates keep the direct evaluator.

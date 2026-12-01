@@ -38,7 +38,7 @@ export class CreatureFacts {
   static readonly written = ['capable', 'memberOf', 'companion', 'awake', 'needsCare', 'ownedItem', 'wearing', 'proficient', 'canTrain',
     'treatable', 'relieves', 'canCast', 'able', 'dead', 'quantity', 'swappable', 'company', 'improvable', 'learnable',
     'brings', 'featOpen', 'skillOpen', 'temperament', 'fallen', 'slain', 'craft', 'levelOf', 'hasCalling', 'learned', 'levelDrained',
-    'hasAncestry', 'earned'];
+    'hasAncestry', 'earned', 'keenness'];
   static readonly crafts = ['wild', 'roads', 'mechanisms', 'shadows', 'healing', 'faith', 'learning', 'earth', 'arms',
     'water', 'stage', 'trade', 'court', 'margins'];
   // Every relation or measure a projection writes or reads besides the creatures (see Projection).
@@ -55,7 +55,7 @@ export class CreatureFacts {
   // lit torch (PL-09). A save that differs only in these is brought up to date, not refused.
   // So too what everyone outside the company could wield, which is no longer said (Mission 21).
   // So too the surfaces a company has earned (Earned), which a save from before them never said.
-  static readonly revised: ReadonlySet<string> = new Set(['needsCare', 'proficient', 'earned']);
+  static readonly revised: ReadonlySet<string> = new Set(['needsCare', 'proficient', 'earned', 'keenness']);
   // A saved world's creature facts as the creatures project them: the same, or stale; anything else is refused.
   static saved(world: World, actors: CampaignActor[], store: CreatureStore): 'same' | 'stale' {
     const different = this.changes(world, actors, store);
@@ -205,6 +205,10 @@ export class CreatureFacts {
         changes.push({ kind: PartyCapabilities.has(catalog, capability.id, members, at) || granted.has(capability.id) ? 'assert'
           : 'retract', call: ModuleWriter.call('capable', actor.id, capability.id) });
       }
+    }
+    // The player's company's watch, by which what is set against a difficulty is noticed (OR-4912).
+    if (actor.player && scope.measures.has('keenness')) {
+      changes.push({ kind: 'set', call: ModuleWriter.call('keenness', actor.id), value: ModuleWriter.number(PartyCapabilities.watch(catalog, members)) });
     }
     for (const c of has.has('brings') ? members : []) {
       for (const capability of capabilities) {

@@ -1,4 +1,5 @@
 import { FictionalTime } from '../campaign/fictional-time';
+import { Sure } from '../presentation/sure';
 import { Typography } from '../presentation/typography';
 import { AimSaid } from '../presentation/aim-said';
 import { Signs } from '../presentation/signs';
@@ -75,9 +76,9 @@ export class TerminalScene {
     const happened = lines.map(l => l.kind === 'speech'
       ? TerminalColour.italic(Typography.plain(l.text), this.depth) : Typography.plain(l.text));
     const g = leaf.glance, seen = [g?.came, g?.sight?.text, g?.life?.text, g?.contents?.text, ...g?.changed ?? []]
-      .filter((l): l is string => !!l).map(l => Typography.plain(l));
+      .filter((l): l is string => !!l).map(l => this.sure(leaf, l));
     // After an act, what happened and what changed; arriving, the glance; looked at, the place whole.
-    const placed = [...leaf.situation, ...leaf.presence, ...leaf.changed].map(l => Typography.plain(l));
+    const placed = [...leaf.situation, ...leaf.presence, ...leaf.changed].map(l => this.sure(leaf, l));
     const prose = turned === 'act' ? [...happened, ...leaf.changed.map(l => Typography.plain(l))]
       : whole || !g ? [...placed, ...happened] : [...seen, ...happened];
     // The opening's aim is the aim the place would have said (the glance leaves it to the opening: Glance.of).
@@ -85,6 +86,11 @@ export class TerminalScene {
       ...this.need(leaf, whole), ...this.instruments(leaf, whole)];
     this.told.push({ turned, lines: prose, reference });
     return [...this.prologue(leaf), ...header ? ['', header, ...rule] : [], ...prose, ...reference];
+  }
+  // A line told plain, and marked where the company is sure of it (Sure: its sign beside the words, in the dim ink).
+  private sure(leaf: Leaf, line: string): string {
+    const plain = Typography.plain(line);
+    return Sure.of(leaf, line) ? `${TerminalColour.ink('dim', Sure.sign, this.depth)} ${plain}` : plain;
   }
   // The opening, before the first place: its chapter, its beats, whoever is met on the way in. Its own pages on the
   // page, so not counted with the place's telling (TerminalWalk's budget).

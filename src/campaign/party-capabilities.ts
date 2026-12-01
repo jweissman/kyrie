@@ -14,6 +14,8 @@ import { Searching } from '../rules/searching';
 export class PartyCapabilities {
   // A member with an eye for searching (Orsino's check taken at 10) finds what would otherwise need a skill.
   static readonly keen = 'perception';
+  // How keenly the company watches (Searching.watch).
+  static watch(catalog: ItemCatalog, members: readonly Creature[]): number { return Searching.watch(catalog, members); }
   static has(catalog: ItemCatalog, id: string, creatures: Creature[], at: PerkContext = {}): boolean {
     return this.providers(catalog, id, creatures, at).length > 0;
   }

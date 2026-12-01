@@ -54,7 +54,9 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 260 → 261: an offer whose presenting throws, dropped alone (guard-1130), on the kernel.
 // 261 → 262: a small foe's bow taken, its gear id one Kyr reads (guard-1130, OR-4703), on belongings.
 // 262 → 263: a device claimed by its author (lang2-1201, OR-4910), on the kernel.
-const kept = { horizon: 263, rules: 89 };
+// 263 → 264: a device claimed by its author (lang2-1201, OR-4910), on the kernel.
+// 264 → 265: a perception scanned by the character's (lang2-1201, OR-4912), on probing.
+const kept = { horizon: 265, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
