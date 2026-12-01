@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 import { writeFileSync } from 'node:fs';
-import { ModuleWriter } from 'kyr-lang';
+import { ModuleWriter, type World } from 'kyr-lang';
 import { PlayTool } from '../src/cli/play-tool';
 import type { PlaySession } from '../src/session/play-session';
 import { QuantityExpeditions, type Trip } from './quantity/expeditions';
@@ -38,7 +38,7 @@ export class EconomyLoop {
     return s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'rations'));
   }
   // The session the expeditions play, its every command's coin and rations kept as it goes.
-  static async trips(seed = 's0', most = 5): Promise<{ trips: Trip[]; wares: [string, number][]; returns: Return[] }> {
+  static async trips(seed = 's0', most = 5, rations?: number): Promise<{ trips: Trip[]; wares: [string, number][]; returns: Return[] }> {
     const returns: Return[] = [], trips: Trip[] = [];
     this.ledger = [];
     PlayTool.start = this.started;
@@ -47,6 +47,7 @@ export class EconomyLoop {
         => Promise<Trip>; standing: (s: PlaySession) => boolean };
       await QuantityExpeditions.run(0, { grammar: true }, seed);
       const s = this.session!, seen = new Map<string, Set<string>>();
+      if (rations !== undefined) { this.ration(s, rations); }
       for (let n = 1; n <= most && s.campaign.running && run.standing(s); n++) {
         const trip = await run.trip(s, n, seen);
         trips.push(trip);
@@ -59,6 +60,12 @@ export class EconomyLoop {
   private static readonly legs = new WeakMap<PlaySession, PlaySession['leg']>();
   private static ledger: Ledger[] = [];
   private static session?: PlaySession;
+  // A harness's reach into the life begun (as test/lantern's): the rations it sets out with.
+  private static ration(s: PlaySession, n: number) {
+    const c = s.campaign as unknown as { world: World; commit(w: World): void };
+    c.commit(c.world.apply([{ kind: 'set', call: ModuleWriter.call('quantity', 'party', 'rations'),
+      value: ModuleWriter.number(n) }]));
+  }
   // The life the expeditions begin, kept, and its every command's coin and rations with it.
   private static async started(...a: Parameters<typeof PlayTool.start>) {
     const out = await EconomyLoop.start(...a), s = out.journey.session;

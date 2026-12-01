@@ -72,60 +72,61 @@ These are s0's five expeditions on main, before this branch.
 - a real cost of going down;
 - a find whose worth is realised only by selling or using it.
 
-Food is the one the measures show at zero, the owner asked for it, and it needs no new wares and no new engine: one
-rule of `world_needs`, written in Kyr (data/rules/needs.kyr), for every world and every client.
+Food is the one the measures show at zero, the owner asked for it, and it needs no new wares and no new engine: three
+rules of the generated deep (data/generation/deep/sites.kyrt, the `hungry` group), written in Kyr, for every deep
+site of every generated world and every client.
 
 **The rule:**
 
-- Gone down into an unlit place, the company eats within the hour.
-- It eats again every six hours while it stays below.
-- Come up, no meal comes sooner than one already due.
+- Gone down into a deep site's levels, the company eats within the hour, whenever it last ate.
+- Come up and gone down again, it eats again: each descent costs a ration.
 - A company gone down with nothing to eat goes hungry, and a hungry company fights weary (needs.kyr's hunger,
-  Environment.weary).
-- Each descent therefore costs at least a ration, and a long stay below costs more.
+  Environment.weary), until it eats or sups at the inn.
 
-**The trade-off.** A ration is cheap, 2 coin. The teeth are logistics, not price:
+**The trade-offs, and the calls:**
 
-- the purse must be turned into food before each descent;
-- forgetting it is felt in the next fight;
-- going deeper and staying longer costs more of it.
+- **Price.** A ration is cheap, 2 coin. The teeth are logistics, not price: the purse must be turned into food before
+  each descent, and forgetting it is felt in every fight below. The cost does not drain the piled gold by itself.
+  That is the next row (OR-5443, below).
+- **Scope.** A first version ate every six hours in any unlit place, in the rules of needs. It reached the authored
+  adventures (a road crew's rations under the hill, Mab's food) and a rest in a dark hall, and changed what they
+  meant. The rule now belongs to the generated deep alone, where the reference loop goes down, and a long stay costs
+  no more than a short one.
+- **Cost.** Three rules for each deep site, woken as the company moves: the golden walk's rules asked rose from 4,146
+  to 4,384 (test/reads-census, written as read).
 
-The cost does not drain the piled gold by itself. That is the next row (OR-5443, below).
-
-**The careful player provisions.** It buys up to two rations from the trader's sacks before each descent (QuantityStaging.provision).
+**The careful player provisions.** It buys up to two rations from the trader's sacks before each descent
+(QuantityStaging.provision).
 
 ## After: the numbers
 
 The same five expeditions on s0, once with the rule and the careful player provisioning, and once with the rule and
-no provisioning (`provision = 0`).
+no provisioning (`provision = 0`, `bun scripts/economy-loop.ts --trips --lean`).
 
 | return | coin, provisioned | eaten | acts hungry | coin, unprovisioned | eaten | acts hungry |
 |---|---|---|---|---|---|---|
 | 1 | 37 | 1 | 0 | 37 | 1 | 0 |
-| 2 | 39 | 2 | 0 | 41 | 1 | 10 |
-| 3 | 40 | 2 | 8 | 261 | 0 | 39 |
-| 4 | 331 | 2 | 2 | 634 | 0 | 33 |
-| 5 | 377 | 2 | 0 | 863 | 0 | 41 |
+| 2 | 39 | 1 | 0 | 41 | 1 | 0 |
+| 3 | 42 | 1 | 0 | 261 | 0 | 41 |
+| 4 | 415 | 1 | 0 | 634 | 0 | 42 |
+| 5 | 465 | 2 | 0 | 863 | 0 | 38 |
 
-**Without provisioning:** the company eats its two starting rations on the first two descents. From the second
-descent it goes down hungry, and every trip after that is fought weary. Its fourth trip goes only one level deep,
-where it had gone three.
+**Without provisioning:** the company eats its two starting rations on its first two descents. From the third it goes
+down hungry, and every trip after that is fought weary.
 
-**With provisioning:** the company eats two rations a trip. Its third trip, which ran past twelve hours below, still
-went hungry for eight acts. Two rations are not enough for a long stay, so how long to stay down is now a question
-the purse answers.
+**With provisioning:** the company eats a ration a descent and is never hungry.
 
-**The purses differ widely**, 377 against 863, and before the rule 1203. That is the variance of one seed's life
-whose trips went differently, not the price of food: rations cost the provisioned company 4 coin a trip. Read it as
-"the loop is now path-dependent", not as "food costs 800 coin". Nor is it evidence that rations pay: the provisioned
+**The purses differ widely**, 465 against 863, and before the rule 1203. That is the variance of one seed's life whose
+trips went differently, not the price of food: rations cost the provisioned company 2 to 4 coin a trip. Read it as
+"the loop is now path-dependent", not as "food costs 400 coin". Nor is it evidence that rations pay: the provisioned
 life's third trip went one level deep and the lean one's two, the act sequences having parted at the first purchase.
 What the proof below holds is narrower and sure: the same second descent, fed or hungry, by what was bought.
 
-**The proof** is test/economy-teeth: the reference life's first two expeditions, played twice. The first expeditions
-are identical: one ration eaten and the same coin home. The second differs by what the first's coin was spent on:
-the provisioned company eats below and is never hungry, the other goes hungry in the dark.
+**The proof** is test/economy-teeth: the reference life set out with one ration, its first two expeditions played
+twice. The first expeditions are identical: one ration eaten and the same coin home. The second differs by what the
+first's coin was spent on: the provisioned company eats below and is never hungry, the other goes hungry in the dark.
 
-**The rule's fragment** is test/small/hungry-below.
+**The rule's fragment** is test/small/hungry-below, on the deep's own lines.
 
 ## What is still flat (rows filed)
 
@@ -147,7 +148,7 @@ the provisioned company eats below and is never hungry, the other goes hungry in
   - The speaking door's riddle and its answer were told twenty and seventeen times to the gold-follower on Iscoed.
   - Measured by the repetition census.
 - **OR-5445 (P2, direction): nothing new.**
-  - In 63% of the census's turns (280 of 441) the company learns no fact, gains no thing and stands nowhere new.
+  - In 62% of the census's turns (266 of 427; 280 of 441 before this branch) the company learns no fact, gains no thing and stands nowhere new.
   - The wanderer is the worst: 98 of 120 turns.
 
 ## Boredom: the repetition census (OR-5440, OR-5441)
@@ -176,32 +177,32 @@ scene told, as every client plays it. Its walks:
 - 165 lines told again.
 - 280 of 442 turns with nothing new.
 
-**The fix (OR-5440): a row led and passed over gives its place.**
+**The fix (OR-5440): a way led and passed over gives its place.**
 
-- **The rule:** led in the four before six commands running, none of them its own, a row is held. It is still drawn
+- **The rule:** a way led in the four before six commands running, none of them its own, is held. It is still drawn
   among the rest, never led, and never fills the four. It stays held until it is chosen.
 - **A way is one row,** keyed by where it leads, so a way on the green and a journey from the gatehouse count
-  together.
+  together. A journey's legs after its first are one decision, however many frames are built on the way.
 - **Exempt:**
+  - the page's first lead itself, so every walk that follows the page's lead goes the way it went;
   - what cannot wait (an answer owed, a danger, the way back, a warning, the dark);
-  - the followed aim's own step, so the gold stays continuous to its destination.
+  - the followed aim's own step, so the gold stays continuous to its destination;
+  - talks and acts on someone: a first version held those too, and a talk led for a topic lost the topic from its
+    own question (the golden walk's reeve).
+- **Never leaving the four with nothing:** where holding them all would leave nothing led, the one passed over least
+  is let lead again, one at a time.
 - **The aim to take up** (offered while none is followed) gives its place the same way.
 
 **After:**
 
-- 2 turns past the eighth of a row led unchosen, down from 17.
-- The longest run is 9, down from 16. The remaining long runs are the followed aim's gold, exempt by the trust
-  contract.
-- A row passed over gives its place only to something the page would lead: never leaving the four with nothing (the
-  mage's walk on s0, gone back down to the stair's foot, had been left with nothing led until this was added).
-- Where holding every passed-over row would leave nothing led, the one passed over least is let lead again, one at a
-  time, until something leads.
-- With hunger below as well, the whole census reads: 2 turns past the eighth unchosen, the longest run 9, 160 lines
-  told again and 280 of 441 turns with nothing new, one trip below repeating the last (the wanderer's one-room
-  stretch).
+- 3 turns past the eighth of a row led unchosen, down from 17.
+- The longest run is 10, down from 16. The remaining long runs are the followed aim's gold or the page's first lead,
+  exempt by design.
+- With hunger below as well, the whole census reads 148 lines told again and 266 of 427 turns with nothing new (the
+  wanderer fell at turn 105), one trip below repeating the last (the wanderer's one-room stretch).
 - test/repetition-census holds the counts by a ratchet that only falls (scripts/repetition-census.json). The lines
-  told again and the turns with nothing new are held per hundred turns (36 and 63), so a walk ended early is not
-  read as fewer.
+  told again and the turns with nothing new are held per hundred turns (35 and 62), so a walk ended early is not read
+  as fewer.
 
 ## What was not checked
 

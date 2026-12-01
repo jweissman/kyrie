@@ -185,10 +185,10 @@ Feature: Markets and prices
     In: Choice & Consequence › Nothing offered that cannot be paid for
     Test: leads a trader with Trade only for a trade worth making, draws nothing dearer than the purse
 
-  Scenario: eats a ration within the hour of going down, and every six hours there
+  Scenario: eats a ration within the hour of each descent
     Spec: test/small/hungry-below.test.ts
     In: below, out of the day
-    Test: eats a ration within the hour of going down, and every six hours there
+    Test: eats a ration within the hour of each descent
 
   Scenario: goes hungry down there with nothing to eat
     Spec: test/small/hungry-below.test.ts

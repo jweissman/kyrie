@@ -162,7 +162,7 @@ export class DeepSites {
   private static rest(purpose: DeepPurpose, layout: DeepLayout, content: DeepContent[]): string[] {
     const rooms = layout.levels.flatMap(l => l.rooms);
     const restful = rooms.filter(r => purpose.rest?.includes(r.role) || content.some(c => c.room === r && c.special));
-    const lines = [...this.kyr('levels', {}),
+    const lines = [...this.kyr('levels', {}), ...this.kyr('hungry', { site: layout.site }),
       ...rooms.flatMap(r => this.kyr('levelof', { room: r.id, level: layout.levels[r.level]!.id })),
       ...restful.flatMap(r => this.kyr('restful', { room: r.id }))];
     for (const c of content.filter(x => x.dwellers && !x.dwellers.elite && ['savage', 'territorial'].includes(x.dwellers.group.temperament))) {

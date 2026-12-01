@@ -54,9 +54,9 @@ export class Glance {
       aimed: !!screen.aims?.some(a => a.followed) };
     // What was done here with nothing happened since is held: never led again (OR-417, see LedAgain).
     // And what was led turn after turn and passed over gives its place (OR-5440, see LedUnchosen).
-    // Only to something the page would lead: never leaving the four with nothing (the stair's foot gone back down to).
+    // Never the page's lead itself, and never leaving the four with nothing (the stair's foot gone back down to).
     const cands = LedUnchosen.hold(campaign, LedAgain.hold(campaign, here, Affordances.of(scene, screen, reading)), s,
-      c => Promotion.pick(Charge.acts(c, screen, Charge.stands(arrival, campaign)), s).length > 0);
+      c => Promotion.pick(Charge.acts(c, screen, Charge.stands(arrival, campaign)), s)[0]?.choice);
     // At the opening the four are the charge's (see Charge); the place's lenses and ways hold the rest as ever.
     const helped = !!reading.help && cands.some(x => x.whys.includes('help'));
     const aside = AimAside.of(campaign, screen, helped), out = Threshold.leaving(campaign, screen, reading.named);

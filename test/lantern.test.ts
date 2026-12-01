@@ -89,7 +89,8 @@ describe('a lantern and its oil', () => {
       { kind: 'set', call: ModuleWriter.call('nextMeal', 'party'), value: ModuleWriter.number(watch) }]));
     await Lamp.take(s, /^Rest and recover/);
     for (let i = 0; i < 2; i++) { await Lamp.take(s, /^Wait a while$/); }
-    expect(s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'rations'))).toBe(2);
+    // The day's meal, and the one eaten within the hour of coming down into the deep (OR-5442): the rest's none.
+    expect(s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'rations'))).toBe(1);
   }, 60000);
   it('is sold again once burned: at dawn what the smith sold and was spent is back on the shelf', async () => {
     const s = await Lamp.start();

@@ -45,6 +45,15 @@
   Item {room}_ore{n} {!name} is {kind} at {room}.
 --- levels
   Relation deepLevelOf(place, place).
+--- hungry
+  // Below is hungry work (OR-5442; doc/design/economy-1201.md: in five expeditions to the first dungeon not one ration
+  // was eaten, every meal the inn's supper). Gone down into the deep, the company eats within the hour, whenever it
+  // last ate: each descent costs a ration, and a company gone down with none goes hungry, and fights weary. Come up
+  // and gone down again, it eats again.
+  Relation downBelow(group).
+  Rule {site}_going_down when eats(party) and at(party, ?p) and deepLevelOf(?p, ?l) and not downBelow(party) and nextMeal(party) > watch(clock) + 6 { Assert downBelow(party). Set nextMeal(party) to watch(clock) + 6. }
+  Rule {site}_gone_down when eats(party) and at(party, ?p) and deepLevelOf(?p, ?l) and not downBelow(party) and nextMeal(party) <= watch(clock) + 6 { Assert downBelow(party). }
+  Rule {site}_coming_up when downBelow(party) and not (at(party, ?p) and deepLevelOf(?p, ?l)) { Retract downBelow(party). }
 --- levelof
   Initially Assert deepLevelOf({room}, {level}).
 --- restful

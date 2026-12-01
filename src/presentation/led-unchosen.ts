@@ -34,23 +34,31 @@ export class LedUnchosen {
     const k = c.for ?? c.command ?? c.choice, to = /^(?:go\([^,]+,([^)]+)\)|travel:(.+))$/.exec(k);
     return to ? `to:${to[1] ?? to[2]}` : k;
   }
+  // Only a way (a step, a way about the town, a journey): what was passed over again and again was where to go (the
+  // census's worst were all ways, and the aim to take up, see still); a talk or an act on someone is theirs to weigh,
+  // and its rows are the talk's own question.
+  static readonly ways = new Set<Candidate['kind']>(['way', 'step', 'travel']);
   static subject(c: Candidate, s: Pick<Situation, 'aimed'>): boolean {
-    return !c.barred && !c.whys.some(w => this.kept.has(w) || (s.aimed && this.aimed.has(w)));
+    return !c.barred && this.ways.has(c.kind) && !c.whys.some(w => this.kept.has(w) || (s.aimed && this.aimed.has(w)));
   }
-  // The candidates, those led unchosen too long held, where what is left still leads something (leads): where holding
-  // them all would leave nothing led, the one passed over least (of two alike, the first drawn) is let lead again, and
-  // so on until something leads.
+  // The candidates, those led unchosen too long held. Never the page's lead itself (first): what a player is led by
+  // first is theirs to pass over, and every walk that follows the page's lead goes the way it went; only the rows
+  // beside it give their place. And only where what is left still leads something: where holding them all would leave
+  // nothing led, the one passed over least (of two alike, the first drawn) is let lead again, until something leads.
   static hold(campaign: Campaign, cands: Candidate[], s: Pick<Situation, 'aimed'>,
-    leads: (cands: Candidate[]) => boolean): Candidate[] {
+    first: (cands: Candidate[]) => string | undefined): Candidate[] {
     const log = campaign.history, by = this.logs.get(log);
     if (!by || log.length < this.after) { return cands; }
     const runs = new Map(cands.filter(c => !c.held && this.subject(c, s))
       .map(c => [c.choice, this.run(log, by, this.key(c))]));
-    const held = [...runs].filter(([, n]) => n >= this.after)
+    const long = [...runs].filter(([, n]) => n >= this.after);
+    if (!long.length) { return cands; }
+    const lead = first(cands);
+    const held = long.filter(([c]) => c !== lead)
       .sort((a, b) => a[1] - b[1] || this.order(cands, a[0]) - this.order(cands, b[0])).map(([c]) => c);
     for (; held.length; held.shift()) {
       const out = cands.map(c => held.includes(c.choice) ? { ...c, held: true as const, passed: true as const } : c);
-      if (leads(out)) { return out; }
+      if (first(out)) { return out; }
     }
     return cands;
   }
@@ -76,6 +84,8 @@ export class LedUnchosen {
   static run(log: readonly CampaignEvent[], by: Map<number, Drawn>, key: string): number {
     let n = 0;
     for (let i = log.length - 1; i >= Math.max(0, log.length - this.reach); i--) {
+      // A journey's legs after its first are one decision (test/journey-receipt).
+      if (this.leg(log[i]!)) { continue; }
       if (this.chosen(log[i]!, key)) { return n; }
       const at = by.get(i);
       if (!at?.drawn.has(key)) { continue; }
@@ -83,6 +93,11 @@ export class LedUnchosen {
       n++;
     }
     return n;
+  }
+  // A leg of a journey after its first, as Travel.go marks it: one decision of the player's, however many commands,
+  // and however many frames are built on the way (a journey told leg by leg from its receipts builds none).
+  static leg(event: CampaignEvent): boolean {
+    return !!(event as unknown as Record<symbol, true>)[Symbol.for('kyrie.journey-leg')];
   }
   // Whether a command was this row's: the act itself, or a way taken to where it leads.
   private static chosen(event: CampaignEvent, key: string): boolean {

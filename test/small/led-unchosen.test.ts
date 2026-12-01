@@ -7,7 +7,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // A row led turn after turn and passed over gives its place (OR-5440; the repetition census, scripts/repetition-
 // census.ts: "To Tegwen's eel-weir", a held aim's way, had stood in the mage's four thirteen turns running): led before
 // six commands running, none of them its own, it is held, still drawn among the rest, and no longer one of the four.
-// Never the followed aim's own step: the gold stays continuous to its destination.
+// Never the page's first lead, nor the followed aim's own step: the gold stays continuous to its destination.
 const town = `
   Place town "Lowmouth" is settlement.
   Place green "the landing" is room within town at 1, 0 outdoors.
@@ -37,10 +37,10 @@ describe('a row led and passed over', () => {
     }
     expect(four(t)).not.toContain(way);
     expect(rest(t)).toContain(way);
-    // Gone elsewhere and come back, it is still passed over: only choosing it ends the run.
+    // Never the page's lead itself: the salt-house been in, the chapel is what the page leads with first, and leads.
     await t.perform('go(t__shop_door,t__shop)');
     await t.perform('go(t__shop_door,t__green)');
-    expect(four(t)).not.toContain(way);
+    expect(t.glance.acts[0]?.label).toBe(way);
   });
   it('never takes the followed aim\'s own step out of the four', async () => {
     const t = await start(`

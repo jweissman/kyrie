@@ -58,7 +58,10 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // 601 -> 597: the howe's three weather rules each held one turn fewer (28 -> 27), and the talk ends held once fewer
 // (conversation_ends 1 -> 0, take_leave's grounding gone), the talk opened and asked in one act. Settled unmet
 // 2,439 -> 2,438, the turn fewer; rules 4,146 -> 4,137 and groundings 3,438 -> 3,435 under their ceilings.
-const kept = { rules: 4146, held: 597, groundings: 3438, nothing: 2950, unmet: 2438, attackUnmet: 36 };
+// boredom-1201 (OR-5442): below is hungry work, three rules for each deep site (going down, gone down, coming up),
+// woken as the company moves: rules 4,146 -> 4,384, the rest the same.
+// Both over main (1 December): atlas's held and unmet with boredom's rules.
+const kept = { rules: 4384, held: 597, groundings: 3438, nothing: 2950, unmet: 2438, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
