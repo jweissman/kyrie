@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 552 pins (521 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 882 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 552 pins (521 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 881 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1395,7 +1395,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Kyr and Deem
 
-- **Authoring forms and their lint** · represented · 10 met · 32 wanted · 15 defects
+- **Authoring forms and their lint** · represented · 11 met · 31 wanted · 15 defects
   - requirement OR-1370 P1: A reference in the symbol table has only its containing declaration's position, not the…
   - requirement OR-1371 P1: The symbol table's reference walker does not yet inventory every name-bearing field or bind every…
   - requirement OR-700 P1: Kyr's compiler as binding authority: every declaration and reference has one identity, kind,…
@@ -1427,7 +1427,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement AU-09 P2: Structure, namespaces and diagnostics: state names share the module namespace; a module's kinds…
   - requirement AU-15 P2: About 200 legacy objectives without `toward` still rely on inference from their words
   - direction AU-16 P3: Calling and ancestry data: a dwarf thief refused only after load; halflings not playable; the…
-  - requirement OR-4917 P3: An aim reads a riddle's states by name, not its lowered flags: the old woods' {t}_wood_answer is…
 - **Generation and tables** · represented · 2 met · 28 wanted · 0 defects
   - direction AB-12 P2: A Deem template that invokes Kyr (a drawn fact selecting an authored section)
   - direction AU-04 P2: Kyr time and state forms: State … when / Retract; a die rolled once; Reset; named clocks and table…

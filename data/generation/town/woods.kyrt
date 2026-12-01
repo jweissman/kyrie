@@ -170,7 +170,7 @@
   // all: it tells what is under them (the place's name, which the herb-wife's old sayings and the shrine-keeper's own
   // grief about the king's door are asked by), not the way down, which no one needs telling once they stand there.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie up the old ride, under the beeches. Nobody in {town} goes there.".
-  Objective {t}_wood_answer when {t}_rite_put(party) and not {t}_rite_doubted(party) and not knows(party, {t}_wood_door) and not knows(party, {w}_named) toward {t}_priest "{{t}_priest} asks what the old ones cut on the fallen stones.".
+  Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} asks what the old ones cut on the fallen stones.".
   Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones in the old woods a stair goes down into the dark. Take more light than you think you need.".
   // The woods go on without the company (OR-641), by the world's own clock: woundwort grows back on the ride a few
   // days after it is picked, twice, and not in winter; some nights after the old boar is killed a young one takes its
