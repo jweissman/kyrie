@@ -472,3 +472,17 @@ Feature: Generation and tables
     Status: open (1 Dec)
     How: direction
     When: M22-beta, Instruments
+
+  @OR-5909 @P3 @direction
+  Scenario: Act Three at Lowlight's Kyr proposals
+    Wanted: Act Three at Lowlight's Kyr proposals: a start hour for a campaign or an Occasion that moves the day's hour
+      (its night festival began in the morning); `present(x, place)` covering both `at` and travelling with the company
+      (`willing` retracts `at`, and a query was written beside every `at`); a Draw over a list of states (four masks
+      written out by a script, 150 lines for twenty); a test seam to fix a draw (`deal: { virtue(widow): 3 }`), where
+      a test searched seeds by hand; one list of the reserved names, met one at a time by the compiler; a lint for a
+      `Joins` text with a shared name; and, met at integration, the spec dialect reading `rope` as the catalog's kind
+      before the module's room (`at(party, rope)` failed while the company stood at lowlight__rope) |
+      doc/adventures/lowlight/friction.md (adventure/lowlight), integrated 1 December
+    Status: open (1 Dec)
+    How: direction
+    When: M22-beta, Instruments

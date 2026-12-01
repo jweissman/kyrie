@@ -1,0 +1,136 @@
+{
+ "toSea": [
+  "To the Ebb market",
+  "Ask Elowy about the last Long Ebb",
+  "Ask Elowy whether the sand is safe",
+  "Buy \u203a A lantern",
+  "To the end of the rope",
+  "To the ribbed sand",
+  "To the edge of the sea"
+ ],
+ "morwyHolin": [
+  "Ask Morwy who is under the stage",
+  "Ask Morwy to tell Holin how long it has been, and that his wife keeps the rope",
+  "Ask Morwy for something of Holin's to show his wife",
+  "Ask Morwy to send Holin up to the stage"
+ ],
+ "own": [
+  "To the Ebb market",
+  "Ask Quince what he has come for",
+  "Ask Quince why he will not walk out to it",
+  "Ask Quince what is in all the pockets",
+  "Ask Elowy about the last Long Ebb",
+  "Ask Elowy whether the sand is safe",
+  "To the end of the rope",
+  "To the ribbed sand",
+  "To the edge of the sea",
+  "Ask Morwy who is under the stage",
+  "Ask Morwy to tell Holin how long it has been, and that his wife keeps the rope",
+  "Ask Morwy for something of Holin's to show his wife",
+  "Ask Morwy to send Holin up to the stage",
+  "To the ribbed sand",
+  "To the end of the rope",
+  "To the Ebb market",
+  "Show Marde the long apple-peel",
+  "Ask Marde to come out past the rope",
+  "Ask Marde Pelter to join the company",
+  "To the end of the rope",
+  "To the ribbed sand",
+  "To the Playhouse forecourt",
+  "To the pit",
+  "To the prompter's box",
+  "Set Quince's whetstone to the left blade",
+  "To the pit",
+  "To the stage",
+  "Tell Marde the boards are hers, and so are the words"
+ ],
+ "written": [
+  "Ask Morwy how the play ends"
+ ],
+ "sceneOwn": [
+  "Tell Marde the boards are hers, and so are the words"
+ ],
+ "sceneWritten": [
+  "Let Marde speak the Wife's last lines as the Wardens wrote them"
+ ],
+ "scenePlain": [
+  "Play the Wife yourselves, in the mask that will not let you lie"
+ ],
+ "wait": [
+  "?Wait an hour",
+  "?Wait an hour",
+  "?Wait an hour",
+  "?Wait an hour",
+  "?Wait an hour",
+  "?Wait an hour"
+ ],
+ "ropeOut": [
+  "To the Ebb market",
+  "To the end of the rope",
+  "To the soft sand"
+ ],
+ "fetchMarde": [
+  "To the ribbed sand",
+  "To the end of the rope",
+  "To the Ebb market",
+  "Show Marde the long apple-peel",
+  "Ask Marde to come out past the rope",
+  "Ask Marde Pelter to join the company",
+  "To the end of the rope",
+  "To the ribbed sand",
+  "To the Playhouse forecourt",
+  "To the pit",
+  "To the stage"
+ ],
+ "ownCompany": [
+  "To the Ebb market",
+  "Ask Quince what he has come for",
+  "Ask Quince why he will not walk out to it",
+  "Ask Quince what is in all the pockets",
+  "Ask Elowy about the last Long Ebb",
+  "Ask Elowy whether the sand is safe",
+  "To the end of the rope",
+  "To the ribbed sand",
+  "To the edge of the sea",
+  "Ask Morwy who is under the stage",
+  "Ask Morwy to tell Holin how long it has been, and that his wife keeps the rope",
+  "Ask Morwy for something of Holin's to show his wife",
+  "Ask Morwy to send Holin up to the stage",
+  "To the ribbed sand",
+  "To the end of the rope",
+  "To the Ebb market",
+  "Show Marde the long apple-peel",
+  "Ask Marde to come out past the rope",
+  "Ask Marde Pelter to join the company",
+  "Ask Quince to come and see it",
+  "Ask Odiot Quince to join the company",
+  "Ask Elowy to come with you",
+  "Ask Elowy to join the company",
+  "To the end of the rope",
+  "To the ribbed sand",
+  "To the Playhouse forecourt",
+  "To the pit",
+  "To the prompter's box",
+  "Set Quince's whetstone to the left blade",
+  "To the pit",
+  "To the stage",
+  "Tell Marde the boards are hers, and so are the words"
+ ],
+ "holinBelow": [
+  "Go down through the boards, breathing the sea",
+  "Ask Holin about the apple",
+  "Tell Holin it has been thirty-one years",
+  "Tell Holin that Marde is the Ebb-Reeve, and keeps the rope, and has not crossed it since",
+  "Ask Holin if he would send her the peel",
+  "Ask Holin to come up and finish the play",
+  "Ask Holin Pelter to join the company",
+  "Climb up out of the sea, to the boards"
+ ],
+ "green": [
+  "To the ribbed sand",
+  "To the Playhouse forecourt",
+  "To the pit",
+  "To the stage",
+  "To the green room"
+ ]
+}

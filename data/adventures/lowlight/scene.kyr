@@ -1,0 +1,107 @@
+Module lowlight "Act Three at Lowlight" {
+  Relation playedWritten(group). Relation playedOwn(group). Relation playedUnder(group). Relation playedTrue(group).
+
+  Query wifeHere() means travelsWith(marde, party) and at(party, boards).
+  Query husbandHere() means (travelsWith(holin, party) or at(holin, boards)) and at(party, boards).
+  Query walkers() means travelsWith(marde, party) or travelsWith(quince, party) or travelsWith(elowy, party).
+
+  // ── Under the boards ─────────────────────────────────────────────────────────────────────────────────────────────
+  Action go_under "Go down through the boards, breathing the sea" at boards {
+    Requires bears(4) and not walkers() and not travelsWith(holin, actor).
+    Time 10 minutes.
+    On success { Assert at(actor, kitchen). }
+    Result "A trap you had taken for a knot in the boards lifts under your hand. The sea is on the other side of it, green and level, and you step down into it as into a bath. It holds you up. A stair goes down, and you are on it, and the kitchen is warm.".
+  }
+  Action come_up "Climb up out of the sea, to the boards" at kitchen {
+    Time 10 minutes.
+    On success { Assert at(actor, boards). }
+    Result "The stair rises under you and the trap lets you out, streaming, on to the dry boards.".
+  }
+  Observe holin_here at kitchen when at(holin, kitchen) "A man in a good blue coat sits at the end of the table with an apple in one hand and a small knife in the other. The peel hangs from the apple in one curl, down over his knee and across the floor and round the leg of the table. He has a young man's face, and a long time in it." teaches f_holin_lives.
+  Observe walkers_wait at boards as sign when bears(4) and walkers() "The trap breathes out cold. Whoever is with you could not follow you into it; they would have to be asked to wait here.".
+
+  // ── The Playhouse, lit and dark ──────────────────────────────────────────────────────────────────────────────────
+  Observe lit_boards at boards as sign when cueMended(party) "Cue has trimmed the footlights; they burn along the lip of the boards, level and gold, and the painted sea on the back-cloth has colours again.".
+  Observe dark_boards at boards as sign when not lit() "There is no light on the boards but what you carry in. A scene could not be played in this.".
+  Observe pit_full at pit as sign when sceneDone(party) "The pit is full of grey shapes, standing.".
+
+  // ── Cue's shears ─────────────────────────────────────────────────────────────────────────────────────────────────
+  Action mend_oil "Oil the hinge of Cue's shears with eel oil" at prompt_box {
+    Requires not cueMended(actor) and holding(actor, oil_kind).
+    Time 10 minutes.
+    On success { Spend oil_kind from actor. Assert cueMended(actor). }
+    Result "The oil goes into the hinge in a yellow bead. Cue closes the blades, once, as a man closes his fist after a cramp. 'Oh,' it says. 'Oh, *there* you are.' It trims the first wick before it has finished thanking you.".
+  }
+  Action mend_stone "Set Quince's whetstone to the left blade" at prompt_box {
+    Requires not cueMended(actor) and holding(actor, whet_kind).
+    Time 10 minutes.
+    On success { Assert cueMended(actor). }
+    Result "Three strokes, and the left blade remembers it is a blade. Cue shuts the shears with a click you could have heard in the pit. 'I had forgotten,' it says, 'what that sounds like.' It trims the first wick.".
+  }
+  Action mend_mask "Lay your masked hand on the shears, and let the crack close" at prompt_box {
+    Requires not cueMended(actor) and bears(6).
+    Time 5 minutes.
+    On success { Assert cueMended(actor). }
+    Result "You hold the shears in a hand that is not quite yours. Three hundred years of damp close up in the hinge like a mouth. Cue shuts them, and opens them, and shuts them. 'Well,' it says. 'That is a *remarkable* thing to have in a mask.'".
+  }
+
+  // ── The last scene ───────────────────────────────────────────────────────────────────────────────────────────────
+  Action scene_written "Let Marde speak the Wife's last lines as the Wardens wrote them" at boards {
+    Requires wifeHere() and husbandHere() and lit() and knows(actor, f_written) and not sceneDone(actor).
+    Time 20 minutes.
+    On success { Assert sceneDone(actor). Assert playedWritten(actor). }
+    Result "'Places,' says Cue, or you do. Holin stands on the left, Marde on the right, and the pit fills behind the lamps with a sound like a long wet breath.".
+  }
+  Action scene_own "Tell Marde the boards are hers, and so are the words" at boards {
+    Requires wifeHere() and husbandHere() and lit() and not sceneDone(actor).
+    Time 20 minutes.
+    On success { Assert sceneDone(actor). Assert playedOwn(actor). }
+    Result "'Places,' says Cue, or you do. There is no book. Holin stands on the left, Marde on the right, and behind the lamps something very large settles in the pit and waits.".
+  }
+  Action scene_plain "Play the Wife yourselves, in the mask that will not let you lie" at boards {
+    Requires husbandHere() and not wifeHere() and lit() and plain() and not sceneDone(actor).
+    Time 20 minutes.
+    On success { Assert sceneDone(actor). Assert playedTrue(actor). }
+    Result "You step into the Wife's light with nothing to say and the mask already saying it. Holin stands on the left with his hands at his sides, a drummer without a drum, and the pit rises behind the lamps.".
+  }
+  Action scene_under "Play the Wife yourselves, to Holin" at boards {
+    Requires husbandHere() and not wifeHere() and lit() and not plain() and not sceneDone(actor).
+    Time 20 minutes.
+    On success { Assert sceneDone(actor). Assert playedUnder(actor). }
+    Result "Nobody else is going to. Holin stands on the left of the boards with his hands at his sides, a drummer without a drum, and the pit fills up behind the lamps.".
+  }
+
+  Rule curtain_quince when sceneDone(party) and travelsWith(quince, party) says "In the pit, Odiot Quince has taken out a pen and a notebook, and put them away unused. He is weeping into the handkerchief he has been saving for something. 'Unbearable,' he says thickly. 'Five stars. I shall have to retire.'" { }
+  Rule curtain_cue_tibyl when sceneDone(party) and cueMended(party) and travelsWith(elowy, party) says "In the box, Cue lowers the book. 'Young person,' it says to Elowy, 'have you ever considered a career in the dark?' Elowy has. 'It is the going-quiet part,' she says, 'that I am good at.'" { }
+  Rule curtain_cue when sceneDone(party) and cueMended(party) and not travelsWith(elowy, party) says "From the box, a half-beat ahead of every line, Cue's whisper has never once been wrong. As the last word falls it says, to itself, 'So *that* is how it ends,' and does not move again. The shears close with a small contented click." { }
+
+  // What the scene did is the world's (its endings had said so in their words alone): the Pelters walk home up the
+  // Stair, or go down through the boards together; the drummer goes up alone, or back to his apple, and the Reeve pays
+  // the understudy six crowns at dawn.
+  Rule home_together when playedOwn(party) once {
+    Retract travelsWith(marde, party). Retract travelsWith(holin, party). Retract at(holin, boards).
+    Assert at(marde, market). Assert at(holin, market).
+  }
+  Rule gone_down when playedWritten(party) once {
+    Retract travelsWith(marde, party). Retract travelsWith(holin, party). Retract at(holin, boards).
+  }
+  Rule holin_up when playedTrue(party) once {
+    Retract travelsWith(holin, party). Retract at(holin, boards). Assert at(holin, rope).
+  }
+  Rule holin_back when playedUnder(party) once {
+    Retract travelsWith(holin, party). Retract at(holin, boards). Assert at(holin, kitchen).
+    Increase quantity(party, gold) by 6.
+  }
+
+  Milestone m_under "learned who is alive under the stage" worth 50 when knows(party, f_holin_lives).
+  Milestone m_mended "mended Cue's shears" worth 50 when cueMended(party).
+  Milestone m_rope "brought the Ebb-Reeve past her rope" worth 100 when travelsWith(marde, party).
+  Milestone m_played "finished the play" worth 200 when sceneDone(party).
+
+  Ending thirty_one_years "Thirty-One Years" when playedOwn(party) "On the boards of Lowlight, Marde Pelter does not say *I will come down.* She says, in a voice they hear in the last row of the pit, that he has been a damned fool; that she kept his side of the bed eleven years and then gave it to a dog; that she is fifty and cross and has a rope to see to; and that if he is coming home he can come up the Stair on his own two feet and have his supper like anyone. Holin says, 'Yes.' In the pit something large and grey rises, and for the first time in three hundred years the sea-folk applaud. They have never learned how. It sounds like surf in a cave. They walk up the Stair together, his arm through hers, while behind them the Bore shuts the Playhouse like a book. Every Ebb after, when someone is lost to the Bore, the Reeve rings the bell three nights running. Somebody might be listening.".
+  Ending salt_wife "The Salt Wife" when playedWritten(party) "Marde Pelter says what is written. *I will come down,* she says, and the boards are suddenly warm and wet, and a stair is there where no stair was. She goes down it on Holin's arm without looking back, in her Reeve's apron. The pit rises like a tide. They applaud, and they do not stop, and for once the sound is exactly what they wanted, which is no comfort to anyone who loved her. By morning the Stair has a new Reeve, a cousin, who rings the Bore in by the almanac and is late. Every Long Ebb since, a woman in a good grey coat stands at the sea's last inch and watches the lanterns, and does not wave.".
+  Ending good_understudy "A Good Understudy" when playedUnder(party) "You say the Wife's lines, because there is no one else, and not the written ones: what you would say to a man who has waited this long for a goodbye. Holin listens with his whole face. When you have finished he says, 'She would have said it worse,' and kisses your hand, and goes down through the boards to the table with the apple on it. In the front row Morwy blows her nose on her sleeve. 'An ending,' she says. 'Not a true one. But *meant.*' At dawn on the Stair, Marde Pelter asks what you brought from the Playhouse. 'Nothing,' you say. It is the hardest lie of your life, and she knows it, and pays you six crowns.".
+  Ending true_sentence "A True Sentence" when playedTrue(party) "You open your mouth for the Wife's lines and the mask will not let you. What comes out is only what is so: that the woman he married is fifty and has kept a rope for thirty-one years; that she has not once gone past it; that she is not waiting, because waiting is done for someone who is coming, and she has not let herself think he was. Holin listens with his whole face. 'Well,' he says. 'That is a better speech than the one in the book.' In the pit, one by one, the grey coats stand. Morwy does not clap. She says 'There,' very quietly, as to a pail at last full. At the turn Holin goes up the Stair alone, in his blue coat, ahead of the sea, and stands at the iron post until the Reeve looks round. What she says to him is hers. That night the bell rings once, and stops.".
+  Ending set_down "Set Down by the Sea" when borne(party) "The Bore comes up the Flats with a sound like a cart on a stone bridge, and then it is not a sound. It lifts you off your feet and holds you, quite gently, as one carries something over a threshold, and sets you down in the lantern light at the foot of the Stair, soaked, in front of two hundred people who are carefully not saying anything. Far out on the edge of the water a woman in a grey coat does not meet your eye. Marde Pelter rings the bell three times, because someone should. 'You went past the post,' she says. 'Well.' She wrings out your sleeve. 'What was it like?'".
+  Ending quiet_night "A Quiet Night" when boreAt() > 0 and watch(clock) >= boreAt() and not beyond() and not borne(party) and not sceneDone(party) "The Bore comes up the Flats a little before the almanac says, and the Stair cheers, as it does, because nothing is lost. You stay on the lantern side of the post with a hot eel and a good view. Out in the dark the sea takes the Playhouse back like a lid. 'Next time,' says Marde Pelter, to nobody, as she does every time, and sounds almost relieved. In thirty-one years there will be another Ebb. The third act will not be waiting. It never is.".
+}

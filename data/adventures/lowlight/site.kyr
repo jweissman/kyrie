@@ -1,0 +1,47 @@
+Module lowlight "Act Three at Lowlight" {
+  Description "Once in thirty-one years the sea goes out from the Pellmouth Flats, and a drowned theatre stands open under the stars until the Bore comes back for it.".
+
+  Place country "the Pellmouth country" is region within imbar.
+  Place stair "Samphire Stair" is settlement within country at 0, 0.
+  Place flats "the Pellmouth Flats" is wilderness within country at 1, 0.
+  Place playhouse "Lowlight Playhouse" is site within country at 2, 0.
+  Place under "under the stage" is level within playhouse.
+
+  Place road "the Stair road" is room within stair at 0, 0 outdoors.
+  Place market "the Ebb market" is room within stair at 1, 0 outdoors.
+  Place rope "the end of the rope" is room within stair at 2, 0 outdoors.
+  Place soft "the soft sand" is room within flats at 2, 0 outdoors.
+  Place ribs "the ribbed sand" is room within flats at 0, 0 outdoors.
+  Place tideline "the edge of the sea" is room within flats at 1, 0 outdoors.
+  Place forecourt "the Playhouse forecourt" is room within playhouse at 0, 0 outdoors.
+  Place pit "the pit" is room within playhouse at 1, 0.
+  Place boards "the stage" is room within playhouse at 2, 0.
+  Place green_room "the green room" is room within playhouse at 2, 1.
+  Place prompt_box "the prompter's box" is room within playhouse at 1, 1.
+  Place kitchen "the kitchen under the stage" is room within under at 2, 0.
+
+  Passage lane "the lantern lane" is path between road and market taking 5 minutes.
+  Passage stair_steps "the Stair" is steps between market and rope.
+  Passage soft_in "the straight way over the sand" is path between rope and soft taking 25 minutes.
+  Passage soft_out "the soft sand" is path between soft and ribs taking 25 minutes.
+  Passage firm_line "the firm line over the sand" is path between rope and ribs taking 20 minutes hidden until firm_known.
+  Passage drowned_road "the drowned road" is road between ribs and forecourt taking 30 minutes.
+  Passage to_sea "the sand to the water" is path between ribs and tideline taking 30 minutes.
+  Passage playhouse_arch "the Playhouse doors" is doorway between forecourt and pit.
+  Passage pit_steps "the pit steps" is steps between pit and boards.
+  Passage green_door "the green room door" is door between boards and green_room.
+  Passage box_door "the prompter's door" is doorway between pit and prompt_box.
+
+  Observe road_scene at road when true "The Stair road comes down out of the dunes to a lantern lane. Below the last roofs there is no sea. There is only a dark that goes on.".
+  Observe market_scene at market when true "Lanterns hang from poles all the way down the Stair, and every cousin of Samphire has a stall: eels in tin pails, hot nuts, a man who sells the right to look through his spy-glass. Everyone talks a little too loudly. Nobody looks at the dark.".
+  Observe rope_scene at rope when true "A rope runs out from an iron post across the sand and into the night, hung with a bell every hundred paces. Past the post the Flats begin. Where the sea was, there are stars in the pools.".
+  Observe soft_scene at soft when true "The sand gives under every step, and the ribs here hold their pools too deep to see the bottom of. Elowy's kind of people would not be standing where you are.".
+  Observe ribs_scene at ribs when true "The sand is ribbed like a washboard, and in every rib a hand's depth of sea has been left behind with a star in it. Eels flip in the pools. The sound of the Stair has gone very small.".
+  Observe tideline_scene at tideline when true "The sea has stopped here, ankle-deep and perfectly still, with the whole sky on it. It is not breaking. It is waiting.".
+  Observe forecourt_scene at forecourt when true "A drowned road ends at a bell-roofed portico garlanded with weed, its great doors ajar. Lamps hang over them, out for three hundred years, and dripping.".
+  Observe pit_scene at pit when true "Rows of stone seats in a bowl, each with a wet shine in the hollow of the seat, as if everyone had stood up a moment ago. The air smells of cold fish and old velvet.".
+  Observe stage_scene at boards when true "A bare stage with a painted sea on the back-cloth. The boards are warm underfoot, and from below comes a very faint sound, like someone humming over a task.".
+  Observe green_scene at green_room when true "A long room of hooks and mirrors silvered with salt. Four masks hang in it, each with its name painted on a board.".
+  Observe box_scene at prompt_box when true "A box cut into the stage-lip, its hatch propped open on a candle-stub. A book lies on the ledge, held down by a pair of shears.".
+  Observe kitchen_scene at kitchen when true "A low bright kitchen with a laid table and a fire that has no smoke. The windows are green, and the sea looks in at them.".
+}

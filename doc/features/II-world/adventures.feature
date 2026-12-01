@@ -806,3 +806,49 @@ Feature: Adventures and their endings
     Status: open (1 Dec)
     How: data/situations/<id>, as the Short-Handed Passage (OR-2151), with OR-5906's Contest
     When: M22-beta, World
+
+  Scenario: sends the Pelters home up the Stair together when Marde speaks her own words
+    Spec: data/adventures/lowlight/specs/mended.kyr
+    Test: sends the Pelters home up the Stair together when Marde speaks her own words
+
+  Scenario: opens Marde about the rope when she is told Holin lives
+    Spec: data/adventures/lowlight/specs/mended.kyr
+    Test: opens Marde about the rope when she is told Holin lives
+
+  Scenario: leads a life from the first town into lowlight by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into lowlight by its sign on the green
+
+  @OR-5907 @P3 @requirement
+  Scenario: Act Three at Lowlight's thin parts (doc/adventures/lowlight/friction.md)
+    Wanted: Act Three at Lowlight's thin parts: Marde and Holin never exchange a line in play, their meeting only the
+      ending's; whether a Bore two hours early with Morwy's route and Marde's walk is thrilling or unfair wants play;
+      untested by any walk: Marde plain then at the Stair in time, Morwy on Holin's fear, the eel oil and the mask
+      mending Cue, the walk with Elowy and Quince together under the Bore, and every Bore that comes mid-scene; the
+      clock starts in the morning where the night festival wants dusk; nobody has played it, and no page was looked at
+      | doc/adventures/lowlight/friction.md (adventure/lowlight), integrated 1 December
+    Status: open (1 Dec): mended at integration: it was in no country, and is a province now (south, the Pellmouth
+      country on fen and heath, its marker Marde Pelter), led to from the first town after the first return (the
+      salt-stained playbill, asked of the innkeeper: test/features/world/the-town-leads-on); the scene's endings are
+      the world's (the Pelters walk home up the Stair together, or go down through the boards; the drummer goes up
+      alone or back to his apple; the understudy is paid the six crowns the ending gave); the Reeve's six crowns for
+      anything out of the theatre, promised and never paid, no longer promised; five talks whose words were all they
+      did teach what they tell, and telling Marde that Holin lives opens her about the rope; Maugh and Tibyl renamed
+      Morwy and Elowy (Leaven's Maugh, the Still Hours' Tibyl Sellow); its dialogue cut within every prose rule
+      (test/small/speech-prose; 34 faults to none); two labels that hid a question-word say what they tell; a witness
+      for the Empty Seat (Marde Pelter)
+    How: a staged exchange between Marde and Holin on the boards before the last scene; the Ebb begun at dusk by an
+      Occasion (OR-5909's start hour)
+    When: M22-beta, World
+
+  @OR-5908 @P3 @direction
+  Scenario: A kit from Act Three at Lowlight: the go-between with a deadline
+    Wanted: A kit from Act Three at Lowlight: a wonder with a clock (a night the sea is out, an hour the door is open)
+      that frames a quarrel between two people who cannot meet; the company the go-between, carrying one object of
+      recognition by more than one road; gifts dealt at install that change the route, not the words; a plain mask (a
+      means that will not let its bearer lie) changing what the same act means; the clock's coming a cost, not a death
+      | the integration of Act Three at Lowlight, 1 December
+    Status: open (1 Dec)
+    How: data/situations/<id>, as the Short-Handed Passage (OR-2151)
+    When: M22-beta, World

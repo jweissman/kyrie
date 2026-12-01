@@ -1,0 +1,138 @@
+Module lowlight "Act Three at Lowlight" {
+  Measure virtue(entity).
+  Initially Set virtue(widow) to (1d6).
+  Initially Set virtue(pilot) to (1d6).
+  Initially Set virtue(fool) to (1d6).
+  Initially Set virtue(m_sea) to (1d6).
+  // Four masks, six gifts, dealt anew each tide: the Wardens' list is Cue's, and the sea has re-sorted it.
+  Query worn(v: number) means (state(widow, worn) and virtue(widow) == v) or (state(pilot, worn) and virtue(pilot) == v) or (state(fool, worn) and virtue(fool) == v) or (state(m_sea, worn) and virtue(m_sea) == v).
+  Query bears(v: number) means worn(v).
+  Query plain() means bears(3).
+  Query silenced() means bears(5).
+  Query lit() means bears(2) or cueMended(party) or holding(party, lantern).
+
+  Thing widow "the Widow's mask" at green_room {
+    Marvel.
+    State hung "The Widow's mask hangs on its hook.".
+    State worn "The Widow's mask is on your face.".
+    Tries looking.
+  }
+  Observe widow_look_1 near widow when tried(widow, looking) and virtue(widow) == 1 "Held to the nose, the Widow's mask is damp inside and smells of a kitchen on a Sunday: roast, wet wool, somebody's soap.".
+  Observe widow_look_2 near widow when tried(widow, looking) and virtue(widow) == 2 "A thread of light runs under the paint of the Widow's mask, like a vein in a wrist, and brightens when you turn it.".
+  Observe widow_look_3 near widow when tried(widow, looking) and virtue(widow) == 3 "The mouth of the Widow's mask has been worn smooth by a thumb, as a mouth is worn by being asked something.".
+  Observe widow_look_4 near widow when tried(widow, looking) and virtue(widow) == 4 "the Widow's mask is wet to the touch though the room is dry, and breathes out a thin cold when held to the cheek.".
+  Observe widow_look_5 near widow when tried(widow, looking) and virtue(widow) == 5 "Knocked against its nail, the Widow's mask makes no sound. Nothing makes a sound near it.".
+  Observe widow_look_6 near widow when tried(widow, looking) and virtue(widow) == 6 "Moss has begun in the cracks of the Widow's mask, and the cracks, you would swear, are closing.".
+  Action don_widow "Put on the Widow's mask" at green_room {
+    Requires state(widow, hung).
+    Time 5 minutes.
+    On success { Assert state(widow, worn). }
+    Result "You put on the Widow's mask, and it puts on you. The Playhouse is full of light and the pit is full of grey coats, and in the wings a young man is saying 'Well, here we are' to a girl with a bell-rope. It is the night the sea came in. You have all of it, down to the last line of Act Two and the first of Act Three, which is *I will come down.*" when virtue(widow) == 1.
+    Result "You put on the Widow's mask. Light climbs from under the paint and fills the eyeholes; the mirrors throw you back as a lamp. It does not burn. It is merely very, very visible." when virtue(widow) == 2.
+    Result "You put on the Widow's mask. Your tongue lies down in your mouth like a dog being told. Whatever you say now will be so; you can feel it, impatient, waiting to be asked." when virtue(widow) == 3.
+    Result "You put on the Widow's mask, and the air in the green room goes thick and sweet, then like breathing nothing, then like breathing everything. Your lungs do not mind. Your ears are a little full of sea." when virtue(widow) == 4.
+    Result "You put on the Widow's mask. The room's small noises go out one after another: the drip, the salt ticking in the mirrors, your own pulse. What is left is very large, and a long way down." when virtue(widow) == 5.
+    Result "You put on the Widow's mask. A nick on your thumb you had forgotten closes with a faint itch. Somewhere in the walls a crack that has been spreading for three hundred years draws a breath, and stops." when virtue(widow) == 6.
+  }
+  Action doff_widow "Take off the Widow's mask" at green_room {
+    Requires state(widow, worn).
+    Time 1 minute.
+    On success { Assert state(widow, hung). }
+    Result "You hang the Widow's mask on its hook. The room goes back to being a room.".
+  }
+
+  Thing pilot "the Pilot's mask" at green_room {
+    Marvel.
+    State hung "The Pilot's mask hangs on its hook.".
+    State worn "The Pilot's mask is on your face.".
+    Tries looking.
+  }
+  Observe pilot_look_1 near pilot when tried(pilot, looking) and virtue(pilot) == 1 "Held to the nose, the Pilot's mask is damp inside and smells of a kitchen on a Sunday: roast, wet wool, somebody's soap.".
+  Observe pilot_look_2 near pilot when tried(pilot, looking) and virtue(pilot) == 2 "A thread of light runs under the paint of the Pilot's mask, like a vein in a wrist, and brightens when you turn it.".
+  Observe pilot_look_3 near pilot when tried(pilot, looking) and virtue(pilot) == 3 "The mouth of the Pilot's mask has been worn smooth by a thumb, as a mouth is worn by being asked something.".
+  Observe pilot_look_4 near pilot when tried(pilot, looking) and virtue(pilot) == 4 "the Pilot's mask is wet to the touch though the room is dry, and breathes out a thin cold when held to the cheek.".
+  Observe pilot_look_5 near pilot when tried(pilot, looking) and virtue(pilot) == 5 "Knocked against its nail, the Pilot's mask makes no sound. Nothing makes a sound near it.".
+  Observe pilot_look_6 near pilot when tried(pilot, looking) and virtue(pilot) == 6 "Moss has begun in the cracks of the Pilot's mask, and the cracks, you would swear, are closing.".
+  Action don_pilot "Put on the Pilot's mask" at green_room {
+    Requires state(pilot, hung).
+    Time 5 minutes.
+    On success { Assert state(pilot, worn). }
+    Result "You put on the Pilot's mask, and it puts on you. The Playhouse is full of light and the pit is full of grey coats, and in the wings a young man is saying 'Well, here we are' to a girl with a bell-rope. It is the night the sea came in. You have all of it, down to the last line of Act Two and the first of Act Three, which is *I will come down.*" when virtue(pilot) == 1.
+    Result "You put on the Pilot's mask. Light climbs from under the paint and fills the eyeholes; the mirrors throw you back as a lamp. It does not burn. It is merely very, very visible." when virtue(pilot) == 2.
+    Result "You put on the Pilot's mask. Your tongue lies down in your mouth like a dog being told. Whatever you say now will be so; you can feel it, impatient, waiting to be asked." when virtue(pilot) == 3.
+    Result "You put on the Pilot's mask, and the air in the green room goes thick and sweet, then like breathing nothing, then like breathing everything. Your lungs do not mind. Your ears are a little full of sea." when virtue(pilot) == 4.
+    Result "You put on the Pilot's mask. The room's small noises go out one after another: the drip, the salt ticking in the mirrors, your own pulse. What is left is very large, and a long way down." when virtue(pilot) == 5.
+    Result "You put on the Pilot's mask. A nick on your thumb you had forgotten closes with a faint itch. Somewhere in the walls a crack that has been spreading for three hundred years draws a breath, and stops." when virtue(pilot) == 6.
+  }
+  Action doff_pilot "Take off the Pilot's mask" at green_room {
+    Requires state(pilot, worn).
+    Time 1 minute.
+    On success { Assert state(pilot, hung). }
+    Result "You hang the Pilot's mask on its hook. The room goes back to being a room.".
+  }
+
+  Thing fool "the Fool's mask" at green_room {
+    Marvel.
+    State hung "The Fool's mask hangs on its hook.".
+    State worn "The Fool's mask is on your face.".
+    Tries looking.
+  }
+  Observe fool_look_1 near fool when tried(fool, looking) and virtue(fool) == 1 "Held to the nose, the Fool's mask is damp inside and smells of a kitchen on a Sunday: roast, wet wool, somebody's soap.".
+  Observe fool_look_2 near fool when tried(fool, looking) and virtue(fool) == 2 "A thread of light runs under the paint of the Fool's mask, like a vein in a wrist, and brightens when you turn it.".
+  Observe fool_look_3 near fool when tried(fool, looking) and virtue(fool) == 3 "The mouth of the Fool's mask has been worn smooth by a thumb, as a mouth is worn by being asked something.".
+  Observe fool_look_4 near fool when tried(fool, looking) and virtue(fool) == 4 "the Fool's mask is wet to the touch though the room is dry, and breathes out a thin cold when held to the cheek.".
+  Observe fool_look_5 near fool when tried(fool, looking) and virtue(fool) == 5 "Knocked against its nail, the Fool's mask makes no sound. Nothing makes a sound near it.".
+  Observe fool_look_6 near fool when tried(fool, looking) and virtue(fool) == 6 "Moss has begun in the cracks of the Fool's mask, and the cracks, you would swear, are closing.".
+  Action don_fool "Put on the Fool's mask" at green_room {
+    Requires state(fool, hung).
+    Time 5 minutes.
+    On success { Assert state(fool, worn). }
+    Result "You put on the Fool's mask, and it puts on you. The Playhouse is full of light and the pit is full of grey coats, and in the wings a young man is saying 'Well, here we are' to a girl with a bell-rope. It is the night the sea came in. You have all of it, down to the last line of Act Two and the first of Act Three, which is *I will come down.*" when virtue(fool) == 1.
+    Result "You put on the Fool's mask. Light climbs from under the paint and fills the eyeholes; the mirrors throw you back as a lamp. It does not burn. It is merely very, very visible." when virtue(fool) == 2.
+    Result "You put on the Fool's mask. Your tongue lies down in your mouth like a dog being told. Whatever you say now will be so; you can feel it, impatient, waiting to be asked." when virtue(fool) == 3.
+    Result "You put on the Fool's mask, and the air in the green room goes thick and sweet, then like breathing nothing, then like breathing everything. Your lungs do not mind. Your ears are a little full of sea." when virtue(fool) == 4.
+    Result "You put on the Fool's mask. The room's small noises go out one after another: the drip, the salt ticking in the mirrors, your own pulse. What is left is very large, and a long way down." when virtue(fool) == 5.
+    Result "You put on the Fool's mask. A nick on your thumb you had forgotten closes with a faint itch. Somewhere in the walls a crack that has been spreading for three hundred years draws a breath, and stops." when virtue(fool) == 6.
+  }
+  Action doff_fool "Take off the Fool's mask" at green_room {
+    Requires state(fool, worn).
+    Time 1 minute.
+    On success { Assert state(fool, hung). }
+    Result "You hang the Fool's mask on its hook. The room goes back to being a room.".
+  }
+
+  Thing m_sea "the Sea's mask" at green_room {
+    Marvel.
+    State hung "The Sea's mask hangs on its hook.".
+    State worn "The Sea's mask is on your face.".
+    Tries looking.
+  }
+  Observe m_sea_look_1 near m_sea when tried(m_sea, looking) and virtue(m_sea) == 1 "Held to the nose, the Sea's mask is damp inside and smells of a kitchen on a Sunday: roast, wet wool, somebody's soap.".
+  Observe m_sea_look_2 near m_sea when tried(m_sea, looking) and virtue(m_sea) == 2 "A thread of light runs under the paint of the Sea's mask, like a vein in a wrist, and brightens when you turn it.".
+  Observe m_sea_look_3 near m_sea when tried(m_sea, looking) and virtue(m_sea) == 3 "The mouth of the Sea's mask has been worn smooth by a thumb, as a mouth is worn by being asked something.".
+  Observe m_sea_look_4 near m_sea when tried(m_sea, looking) and virtue(m_sea) == 4 "the Sea's mask is wet to the touch though the room is dry, and breathes out a thin cold when held to the cheek.".
+  Observe m_sea_look_5 near m_sea when tried(m_sea, looking) and virtue(m_sea) == 5 "Knocked against its nail, the Sea's mask makes no sound. Nothing makes a sound near it.".
+  Observe m_sea_look_6 near m_sea when tried(m_sea, looking) and virtue(m_sea) == 6 "Moss has begun in the cracks of the Sea's mask, and the cracks, you would swear, are closing.".
+  Action don_m_sea "Put on the Sea's mask" at green_room {
+    Requires state(m_sea, hung).
+    Time 5 minutes.
+    On success { Assert state(m_sea, worn). }
+    Result "You put on the Sea's mask, and it puts on you. The Playhouse is full of light and the pit is full of grey coats, and in the wings a young man is saying 'Well, here we are' to a girl with a bell-rope. It is the night the sea came in. You have all of it, down to the last line of Act Two and the first of Act Three, which is *I will come down.*" when virtue(m_sea) == 1.
+    Result "You put on the Sea's mask. Light climbs from under the paint and fills the eyeholes; the mirrors throw you back as a lamp. It does not burn. It is merely very, very visible." when virtue(m_sea) == 2.
+    Result "You put on the Sea's mask. Your tongue lies down in your mouth like a dog being told. Whatever you say now will be so; you can feel it, impatient, waiting to be asked." when virtue(m_sea) == 3.
+    Result "You put on the Sea's mask, and the air in the green room goes thick and sweet, then like breathing nothing, then like breathing everything. Your lungs do not mind. Your ears are a little full of sea." when virtue(m_sea) == 4.
+    Result "You put on the Sea's mask. The room's small noises go out one after another: the drip, the salt ticking in the mirrors, your own pulse. What is left is very large, and a long way down." when virtue(m_sea) == 5.
+    Result "You put on the Sea's mask. A nick on your thumb you had forgotten closes with a faint itch. Somewhere in the walls a crack that has been spreading for three hundred years draws a breath, and stops." when virtue(m_sea) == 6.
+  }
+  Action doff_m_sea "Take off the Sea's mask" at green_room {
+    Requires state(m_sea, worn).
+    Time 1 minute.
+    On success { Assert state(m_sea, hung). }
+    Result "You hang the Sea's mask on its hook. The room goes back to being a room.".
+  }
+
+  Observe recall at green_room as sign when bears(1) "You remember Act Three as it was written: the Wife stands on the boards of this Playhouse and says *I will come down*, and goes down." teaches f_written.
+  Observe hush_hears at green_room as sign when silenced() "Under the floor, under the silence, someone is humming over a small task. A voice says, to nobody, 'Not yet. Nearly.'" teaches f_under.
+  Observe hush_hears_boards at boards as sign when silenced() "Under the boards, in the silence, a man's voice says, 'Not yet. Nearly.' It is quite close, and quite unafraid." teaches f_under.
+  Observe lamp_face at green_room as sign when bears(2) "Your face throws long shadows of everything in the room.".
+}

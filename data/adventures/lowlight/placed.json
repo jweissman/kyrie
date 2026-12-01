@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "source": [
+    "site.kyr",
+    "tide.kyr",
+    "folk.kyr",
+    "masks.kyr",
+    "scene.kyr",
+    "placed.kyr"
+  ],
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar"
+  ],
+  "exports": {
+    "party": "party",
+    "region": "country",
+    "road": "road"
+  },
+  "imports": [
+    "party"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    }
+  }
+}

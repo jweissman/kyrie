@@ -1,0 +1,56 @@
+Module lowlight "Act Three at Lowlight" {
+  // ── What is known ───────────────────────────────────────────────────────────────────────────────────────────────
+  Entity f_almanac: fact "The Stair's almanac gives the Bore at the fifth hour after the first lantern. The sea has been early before.".
+  Entity f_bore: fact "When the far pools begin to climb their own ribs, the Bore is an hour off.".
+  Entity firm_known: fact "Elowy knows a firm line over the sand, out to the rope's end and on to the Playhouse.".
+  Entity f_last: fact "At the last Long Ebb, thirty-one years ago, Holin Pelter went out to the Playhouse with a drum, and the Bore took him. Marde Pelter, the Ebb-Reeve, was his wife.".
+  Entity f_rope: fact "Marde Pelter has not crossed the rope since she was nineteen.".
+  Entity f_quince: fact "Odiot Quince has reviewed *The Salt Wife* every autumn for twenty years, and has never seen it.".
+  Entity f_cue: fact "Cue, the Playhouse's prompter, is still in its box. It thinks the audience has come.".
+  Entity f_plan: fact "The Wardens' list gave the Widow remembering, the Pilot lighting, the Fool hush and the Sea breath. The sea has sorted the masks again.".
+  Entity f_shears: fact "Cue's shears will not close, so the footlights cannot be trimmed.".
+  Entity f_audience: fact "The pit is full of the sea-folk on the Ebb, and nobody sees them come or go.".
+  Entity f_written: fact "Act Three, as written, ends with the Wife saying *I will come down*, and going down through the boards to the sea.".
+  Entity f_morwy_wants: fact "Morwy wants to hear one true sentence said on that stage to someone who is there. She does not mind which.".
+  Entity f_under: fact "Someone is alive under the stage.".
+  Entity f_holin_lives: fact "Holin Pelter is alive, in a kitchen under the Playhouse stage, peeling an apple he has not yet broken the peel of.".
+  Entity f_stair_purse: fact "Samphire Stair lives by the Long Ebb: eels, beds and a crown a head for the view. Its salt-pans are cold for want of fuel, and Porthalen wants the Rì's grain money by the month's end.".
+  Entity f_prompter: fact "A prompter is a hidden voice that says the next line, so that the play never has to stop.".
+  Entity f_front_row: fact "Morwy has sat through the first two acts of The Salt Wife nine times, in the front row.".
+  Entity f_no_dark: fact "Under the stage it is never dark, and to Holin Pelter thirty-one years have been less than a week.".
+  Entity f_holin_afraid: fact "Holin is afraid of his wife, not of the sea. Told the truth he will walk. Told a kindness he will stay.".
+
+  // ── What has been done ──────────────────────────────────────────────────────────────────────────────────────────
+  Relation borne(group). Relation cueMended(group). Relation sceneDone(group).
+  Relation mardeTold(group). Relation mardeSoftened(group). Relation mardeAsked(group).
+  Relation quinceOpened(group). Relation holinKnows(group). Relation holinMoved(group). Relation peelGiven(group).
+  Relation holinSent(group). Relation holinAsked(group). Relation morwyMessaged(group). Relation sandAsked(group).
+  Relation morwyWantsKnown(group).
+
+  // ── The sea ─────────────────────────────────────────────────────────────────────────────────────────────────────
+  // The almanac says the fifth hour after the first lantern. The sea is early by none to two hours, and has never read it.
+  Measure slack(). Measure ebbAt(). Measure boreAt().
+  Initially Set slack() to (1d3) - 1.
+  Query beyond() means within(party, flats) or within(party, playhouse).
+
+  Rule ebb_begins when at(party, market) and ebbAt() == 0 once { Set ebbAt() to watch(clock) + 1. Set boreAt() to watch(clock) + 30 - slack() * 6. }
+
+  Rule sea_stills at flats when boreAt() > 0 and watch(clock) >= boreAt() - 6 and watch(clock) < boreAt() - 2 once
+    says "Far out, the sea has stopped going away. A pool at your feet begins, very slightly, to climb its own rib." { }
+  Rule sea_stills_in at playhouse when boreAt() > 0 and watch(clock) >= boreAt() - 6 and watch(clock) < boreAt() - 2 once
+    says "Through the doors, far off over the sand, the line of the sea has stopped going away." { }
+  Rule sea_hums at flats when boreAt() > 0 and watch(clock) >= boreAt() - 2 and watch(clock) < boreAt() once
+    says "A low sound, like a cart a long way off on a stone bridge, coming on without any hurry." { }
+  Rule sea_hums_in at playhouse when boreAt() > 0 and watch(clock) >= boreAt() - 2 and watch(clock) < boreAt() once
+    says "Under the boards, and under the pit, and under your feet: a low sound, like a cart on a stone bridge, coming on." { }
+  Rule bore_takes when beyond() and boreAt() > 0 and watch(clock) >= boreAt() and not sceneDone(party) and not borne(party) once
+    says "The sound is on you before you have finished turning round." { Assert borne(party). Assert at(party, rope). }
+
+  Observe almanac_bell at market as sign when boreAt() > 0 and watch(clock) >= ebbAt() + 30 and not borne(party) "The Reeve's bell is ringing along the Stair: the sixth hour, by the almanac.".
+
+  Thing seabed "the open sea-floor" at ribs {
+    Wonder natural rare for aesthetic, cultural "From the middle of the Flats the Stair is a handful of lanterns, and in every other direction there is nothing but a floor of stars, laid for one night. The ribs of the sand run away from you like the ribs of something very large, asleep.".
+    State open "The sea-floor lies open to the sky.".
+    Tries looking.
+  }
+}
