@@ -51,12 +51,9 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 257 → 258: the transition IR's proving case (lang-ir-1201), the counterweight on probing and belongings.
 // 258 → 259: a line told by its sense (lang-ir-1201), the wallow's reek, on probing.
 // 259 → 260: an engine error thrown mid-act, caught at each client's boundary (guard-1130), on the kernel.
-// 260 → 261: an engine error thrown mid-act, caught at each client's boundary (guard-1130), on the kernel.
-// 261 → 262: an offer whose presenting throws, dropped alone (guard-1130), on the kernel.
-// 262 → 263: an engine error thrown mid-act, caught at each client's boundary (guard-1130), on the kernel.
-// 263 → 264: an offer whose presenting throws, dropped alone (guard-1130), on the kernel.
-// 264 → 265: a fallen goblin's small weapon taken (guard-1130, OR-4703), on the belongings and inhabitants.
-const kept = { horizon: 265, rules: 89 };
+// 260 → 261: an offer whose presenting throws, dropped alone (guard-1130), on the kernel.
+// 261 → 262: a small foe's bow taken, its gear id one Kyr reads (guard-1130, OR-4703), on belongings.
+const kept = { horizon: 262, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
