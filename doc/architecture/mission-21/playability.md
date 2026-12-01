@@ -599,7 +599,7 @@ not worthwhile or recurs across reports; P2 is listed only where it corroborates
     <n>`. Its words are the act's, the aim's or the fact's: no new prose.
   - A cause found on the way: `PlayerView.observe` kept its snapshot across Follow this (the world unchanged), so the
     act after a Follow was told as though nothing had been followed; the aim followed is now part of its key.
-  - Regressions: `test/small/aim-successor.test.ts` (the yoke, both moments; an aim held offered; a lead's place
+  - Regressions: `test/aim-successor-asking.test.ts` (the yoke, both moments; an aim held offered; a lead's place
     offered; nothing while the aim is held; mutation-checked); `test/gold-thread` (kahitude map and lost: the bell's
     aim offered as each is seen through).
   - **Left (later, as ruled):** rank 3 (a person's trouble glimpsed), rank 4 (the notice), and the region-history bias

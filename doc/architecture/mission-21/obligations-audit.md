@@ -62,7 +62,7 @@ all of the above.
    - The page's side, `ef24773f` (`WorldStage.seen` drawn from it), is on `m21-look` only.
    - It misleads on the one thread the game asks a new player to follow.
 3. **T24-18 / PL-06: after two or three notice jobs, nothing pulls (P1).**
-   - Ranks 1 and 2 of the successor are built (`src/presentation/succession.ts`, held by `test/small/aim-successor`).
+   - Ranks 1 and 2 of the successor are built (`src/presentation/succession.ts`, held by `test/aim-successor-asking`).
    - Ranks 3 and 4, and "a larger adventure made the aim", are not.
    - Every cold round since 12 November reports it: round 12's review A, and round 13 ("after the oxen, nothing
      pulls"). It does not break the first fifteen minutes. It does break the claim of a worthwhile first hour

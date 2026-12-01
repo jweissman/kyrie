@@ -25,7 +25,7 @@ export class Features {
       proof: ['test/small/talk-when-asked.test.ts', 'test/small/talk-weight.test.ts'],
       gap: 'topics that are asked once and gated on what is known; no stat or reputation checks in talk, no dialogue history page' },
     { id: 'quest', section: 1, name: 'Quest system', priority: 'P0', claim: 'partial',
-      proof: ['test/small/aim-successor.test.ts', 'test/small/gold-thread.test.ts'],
+      proof: ['test/aim-successor-asking.test.ts', 'test/small/gold-thread.test.ts'],
       gap: 'aims with followed threads and successors; no faction or side-quest kinds, no fail states, rewards only by the world' },
     { id: 'journal', section: 1, name: 'Journal and codex', priority: 'P0', claim: 'present',
       proof: ['test/encyclopedia-browser.test.ts', 'test/handbook-browser.test.ts'] },

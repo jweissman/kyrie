@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
-import { Undertakings } from '../../src/presentation/undertakings';
+import { Tiny } from './support/tiny';
+import { Undertakings } from '../src/presentation/undertakings';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'probing'], ...options });
