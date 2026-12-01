@@ -14,6 +14,7 @@ import { CityResidents } from './city-residents';
 import { Renewal } from './renewal';
 import { Sittings } from '../paintings/sittings';
 import type { DeemValue } from 'deem';
+import { EntityIndex } from 'kyr-lang';
 import { KyrTemplates } from './kyr-template';
 import march from '../../data/generation/wild/march.kyrt' with { type: 'text' };
 
@@ -200,9 +201,13 @@ export class Frontier {
     if (!campaign.installed.includes(id)) { return {}; }
     return Object.fromEntries(country.herald.exports.map(name => [name, `${id}.${name}`]));
   }
+  // The world's entities by id, indexed once for its entity list (each had been scanned whole for every country the
+  // world plans, for every side of every march looked at: still-1201).
+  private byId(campaign: Campaign) { return EntityIndex.of(campaign.module.entities).byId; }
   // The authored country a region already installed is, if it is one.
   private holds(campaign: Campaign, rid: string): Country | undefined {
-    return Countries.list.find(c => campaign.module.entities.some(e => e.id === `${rid}__${c.marker}`));
+    const byId = this.byId(campaign);
+    return Countries.list.find(c => byId.has(`${rid}__${c.marker}`));
   }
   // The authored country beyond this march, if the world's plan puts one there (Countries.plan), entered from here,
   // and it is not in the world already. Only where the folk of the country told of it: a world kept before a country
@@ -210,7 +215,7 @@ export class Frontier {
   // review's E2: a stone that named one country and led into another).
   private fits(campaign: Campaign, here: string, side: Side): Country | undefined {
     const at = WorldGrid.at(here);
-    if (!at || !campaign.module.entities.some(e => e.id === `${here}__edge_${side}_beyond`)) { return undefined; }
+    if (!at || !this.byId(campaign).has(`${here}__edge_${side}_beyond`)) { return undefined; }
     const c = Countries.plan(this.seed, this.first(campaign)).get(WorldGrid.id(...WorldGrid.next(at, side)));
     return c && c.side === side && !campaign.module.entities.some(e => e.id.endsWith(`__${c.marker}`)) ? c : undefined;
   }
@@ -255,11 +260,11 @@ export class Frontier {
     const world = campaign.world, installed = new Set(campaign.installed);
     return Object.fromEntries(Borders.sides.flatMap(side => {
       const rid = WorldGrid.id(...WorldGrid.next(at, side)), entity = `${rid}__region`;
-      const name = campaign.module.entities.find(e => e.id === entity)?.name;
+      const name = this.byId(campaign).get(entity)?.name;
       const terrain = world.one('terrain', entity)?.replace(/^.*__/, ''), held = this.holds(campaign, rid);
       const way = held && `${WorldGrid.id(...WorldGrid.next(WorldGrid.next(at, side), Borders.opposite[held.side]))}__region`;
       if (held) { return [[side, { name: held.name, terrain: held.terrain, closed: true,
-        way: campaign.module.entities.find(e => e.id === way)?.name }]]; }
+        way: way ? this.byId(campaign).get(way)?.name : undefined }]]; }
       return installed.has(rid) && name && terrain ? [[side, { name, terrain }]] : [];
     }));
   }
