@@ -1127,6 +1127,7 @@
     "test/sea-gate-claim.test.ts": 47195,
     "test/semantic-tracing.test.ts": 27777,
     "test/set-out-now.test.ts": 32551,
+    "test/set-out-unnamed.test.ts": 21220,
     "test/set-out-ready.test.ts": 48717,
     "test/shared-validity.test.ts": 895,
     "test/shield-of-faith.test.ts": 481,

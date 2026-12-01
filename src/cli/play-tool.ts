@@ -134,9 +134,9 @@ export class PlayTool {
   // the past named in --as chosen as its kind, and the circumstance it asks for (see CreationFlow.circumstance).
   static async given(seed: string, member: CreatureGenerationContext, made = false): Promise<string | undefined> {
     const setting = await new Creation().generate(seed, undefined, NodeBundleSource.shared);
-    // The terminal's own starting point where the world has it, as its tools and recorded walks assume (the wanderer);
-    // a world without one (iscoed: the drove, the pans, the weir) gives its own. That the page and the terminal can
-    // begin differently on one seed stays open (audit thread 10, AR-23).
+    // The tools' and recorded walks' own starting point where the world has it (the wanderer); a world without one
+    // (iscoed: the drove, the pans, the weir) gives its own. A client with nothing named does not come here: the
+    // terminal's adventure and the runner begin as the page's new life at once does, by creation (SetOut, OB-21).
     if (!made && setting.origins?.some(o => o.id === 'wanderer')) { return 'wanderer'; }
     const catalog = Creation.catalog();
     const you = { ...setting.party[0]!, raceId: member.raceId, classId: member.classId, name: member.name } as Member;

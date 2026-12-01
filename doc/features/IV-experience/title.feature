@@ -24,6 +24,12 @@ Feature: The title and Play
     In: Interface › Ways in
     Test: knows the terminal's kept game, and refuses one it cannot open
 
+  Scenario: A life begun with nothing named begins in every client where the page's new life at once begins, by creation
+    Spec: test/set-out-unnamed.test.ts
+    In: a life begun with nothing named
+    Test: is the page's own new life at once, in the terminal and the runner alike
+    Sources: OB-21 (ar05-1201); a life scripted --as keeps its fixed start (the lead's ruling)
+
   @OR-4850 @P1 @requirement
   Scenario: offers New Game and Continue, in that order, Continue only with a life to continue
     Spec: test/features/interface/title-four.pin.test.ts

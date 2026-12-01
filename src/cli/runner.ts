@@ -19,6 +19,7 @@ import { PlayTool } from './play-tool';
 import { TerminalWalk, type Presented } from './terminal-walk';
 import { RunnerFight } from './runner-fight';
 import { RunnerCreation } from './runner-creation';
+import { SetOut } from './set-out';
 import { RunnerLines } from './runner-lines';
 import { RunnerAmid } from './runner-amid';
 import { RunnerPayoff } from './runner-payoff';
@@ -473,8 +474,10 @@ export class Runner {
     if (!options.world && !options.campaign) { console.error(`${PlayTool.usage} [--create] [--transcript out.jsonl]`); return 1; }
     // --create on a world: the life made from the real entry point, through the engine's own requests (Gate 1).
     const lines = new RunnerLines(), creating = !!options.world && !options.as && args.includes('--create');
+    // Nothing named: the page's own new life at once, creation's who and where (OB-21), not the wanderer.
     const session = creating ? await new RunnerCreation(lines, out => Runner.say(out, kept)).begin(options.world!)
-      : (await PlayTool.start(options)).journey.session;
+      : SetOut.unnamed(options) ? await SetOut.begin(options.world!, options.earned)
+        : (await PlayTool.start(options)).journey.session;
     const runner = new Runner(session);
     await Runner.say(runner.said(), kept);
     for (let line = await lines.next(); line !== null; line = await lines.next()) {

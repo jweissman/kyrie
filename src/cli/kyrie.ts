@@ -7,6 +7,7 @@ import './installed-carried';
 import { TerminalCreation } from './terminal-creation';
 import { TerminalPlay } from './terminal-play';
 import { EngineHost } from '../../web/engine/engine-host';
+import { SetOut } from './set-out';
 import { TerminalMode } from './terminal-mode';
 import { TerminalSlots } from './terminal-slots';
 import { Stopwatch } from '../stopwatch';
@@ -142,7 +143,8 @@ export class KyrieCli {
     '         [--interactive | --headless] [--save-as] [--profile]',
     '       bin/kyrie adventure --people lizardfolk (a new life of a people, begun at its home)',
     '       bin/kyrie resume [save.json]',
-    '  With no --as at a terminal (or with --create), you choose who you are as the page does; through a pipe, give --as.',
+    '  With no --as at a terminal (or with --create), you choose who you are as the page does; through a pipe with',
+    '  nothing named, a new life at once begins, as the page\'s does (creation\'s who and where); --as fixes who.',
     '  --interactive is the picker, --headless plain numbered lines (the default through a pipe).',
     '  save keeps the game in the one slot and resume takes it up; --save-as asks for a path instead.',
     '  e.g. bin/kyrie adventure --world a1 --origin wanderer --as human/ranger/Rowan --headless'].join('\n');
@@ -179,6 +181,12 @@ export class KyrieCli {
     }
     const watch = Stopwatch.forTerminal(options.profile);
     TerminalPlay.waiting();
+    // Nothing named, through a pipe: the page's own new life at once, creation's who and where (OB-21).
+    if (SetOut.unnamed(options)) {
+      const session = await SetOut.begin(options.world!, options.earned);
+      await Terminal.play(session, { input, profile: options.profile, ...played });
+      return 0;
+    }
     // An origin the world has no premise for is not begun: said as the world's, not thrown (creation never offers it).
     const started = await PlayTool.start(options, watch).catch((e: unknown) => {
       if (e instanceof Error && /^no \S+ origin in /.test(e.message)) { return e.message; }
