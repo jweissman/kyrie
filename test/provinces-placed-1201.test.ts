@@ -142,9 +142,10 @@ describe('The Fair on Old Winnard, placed', () => {
 // its way in, where its marker stands in the country installed. Literal tables, read without running (haystack).
 const placed4: Record<string, [string, string]> = {
   latethunder: ['the Brattle Cleugh', 'drice'],
+  ridgerace: ['Thackrow', 'wickes'],
 };
 describe('The provinces of integrate4-1201, placed', () => {
-  it.each([['latethunder']] as const)('stands %s\'s way in clear of the others, and away from the first town',
+  it.each([['latethunder'], ['ridgerace']] as const)('stands %s\'s way in clear of the others, and away from the first town',
     async id => {
       expect(Countries.provinces.map(c => c.id)).toContain(id);
       const w = await WorldAssembler.assemble('kite', NodeBundleSource.shared), all = w.report.region.provinces ?? [];
@@ -158,7 +159,7 @@ describe('The provinces of integrate4-1201, placed', () => {
         expect(gate.road.cells[0]).not.toBe(town.cell);
       }
     }, 120000);
-  it.each([['latethunder']] as const)('is set out for on the map, and %s\'s road comes down to its way in',
+  it.each([['latethunder'], ['ridgerace']] as const)('is set out for on the map, and %s\'s road comes down to its way in',
     async id => {
       const j = await MapPlay.start('kite', 'debt');
       expect(await MapPlay.press(j, `region__gate_${id}`)).toEqual({ to: `region__gate_${id}`, arrived: true });

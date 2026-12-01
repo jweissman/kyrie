@@ -732,3 +732,47 @@ Feature: Adventures and their endings
     Status: open (1 Dec)
     How: data/situations/<id>, as the Short-Handed Passage (OR-2151), with OR-5902's Front
     When: M22-beta, World
+
+  Scenario: tells the Pedestrian over Six, not both
+    Spec: data/adventures/ridgerace/specs/mended.kyr
+    Test: tells the Pedestrian over Six, not both
+
+  Scenario: teaches what its talk tells: the eagle that is a cock
+    Spec: data/adventures/ridgerace/specs/mended.kyr
+    Test: teaches what its talk tells: the eagle that is a cock
+
+  Scenario: leads a life from the first town into ridgerace by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into ridgerace by its sign on the green
+
+  @OR-5904 @P3 @requirement
+  Scenario: The Ridge Race's thin parts (doc/adventures/ridgerace/friction.md)
+    Wanted: The Ridge Race's thin parts: the roof rooms have no paintings (a town seen from its roofs is wanted); no
+      other runners are modelled, only told; Jessamy and Pip have few topics, and Pip is never met again but in the
+      endings; a company not entered is told it is out only by the sign at the gable; Fenn in the taproom does not
+      answer a shutter opened at midday; the Gap and the attic differ by one watch, invisible to a player; the
+      hurdles are four hand-written blocks and the names hand-written; nobody has played it, and no page was looked at
+      | doc/adventures/ridgerace/friction.md (adventure/ridgerace), integrated 1 December
+    Status: open (1 Dec): mended at integration: its own countries.json entry taken in and given a lead (south,
+      Thackrow on meadow and heath, its marker Mother Wickes), led to from the first town after the first return (the
+      race bill on the green, asked of the merchant: test/features/world/the-town-leads-on, past the deserters' toll,
+      OR-5903); the Pedestrian told over Six where both held (the engine's "contested"); five talks whose words were
+      all they did teach what they tell (the eagle, Pip's cellar, Fenn's rule, Abel's boots, the comb); Pip Larkin is
+      Pip Pickett (Rejoinder has a Larkin); Fenn's latch written `once` (test/small/kyr-modern); its dialogue cut
+      within every prose rule (test/small/speech-prose; 15 faults to none); a label that hid a question-word says
+      what it means; a witness for the Empty Seat (Mother Wickes)
+    How: the other runners as people with a pace (OR-5906's Contest); Pip at the gable in a Race she may run; Fenn
+      answering the open shutter in the taproom
+    When: M22-beta, World
+
+  @OR-5905 @P3 @direction
+  Scenario: A kit from the Ridge Race: the contest over a quarrel
+    Wanted: A kit from the Ridge Race: a town's contest (a race, a match, a show) whose course runs past an old quarrel
+      that everyone goes round; a favourite whose pace depends on the quarrel; hurdles drawn at install, each
+      foreshadowed before the start and each with its skill and a slow safe way; the winner's single Wish as the
+      moral choice (a child's right, money, a door, the Wish given away, nothing) | the integration of the Ridge
+      Race, 1 December
+    Status: open (1 Dec)
+    How: data/situations/<id>, as the Short-Handed Passage (OR-2151), with OR-5906's Contest
+    When: M22-beta, World

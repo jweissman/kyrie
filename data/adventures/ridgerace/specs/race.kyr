@@ -1,0 +1,136 @@
+// The Ridge Race, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md, "Specs that belong
+// to their adventure"): the flag falls at watch 168 (noon on the second day); Fenn Peverel touches the cock at 182, or
+// at 174 once Dorcas Hollin has opened her attic to the Ridge. Under the seed ridgerace a wedding stands on the slope
+// (onSlope 1), danced through by `clear`; under r2 the geese. Its walks are specs/walks.json. Ported from the branch's
+// test/ridgerace.test.ts.
+Module ridgerace_race "The Ridge Race, the race" {
+  Spec wedding "draws a wedding onto the slope, which chokes it at the flag" seed ridgerace from arrive {
+    Expect measure onSlope(onSlopeMark) = 1.
+    Play "=168", "To the tithe barn gable", "To the tanners' slope".
+    Expect state(slope_block, choked).
+    Expect choice "Join the wedding's reel".
+  }
+
+  Spec geese "draws the geese under another seed, with an act of their own" seed r2 from arrive {
+    Expect measure onSlope(onSlopeMark) = 3.
+    Play "=168", "To the tithe barn gable", "To the tanners' slope".
+    Expect choice "Walk the geese off the ridge-tiles".
+  }
+
+  Spec running "has the company that enters and stands at the gable at the flag running" seed ridgerace
+    from arrive, enter, scout, prepare, backToGable, flag {
+    Expect running(party) and at(wickes, tithe_gable).
+  }
+
+  Spec unentered "has a company that did not enter on the roof, not in the Race" seed ridgerace
+    from arrive, scout, backToGable, flag {
+    Expect raceOn(party) and not running(party).
+  }
+
+  Spec flue "sells the flue under the slope, by Pip" seed ridgerace from arrive {
+    Play "Pay Pip two coin".
+    Expect knows(party, flue_known).
+  }
+
+  Spec hives "keeps the hives quiet before the flag, and rouses them at it unless smoked" seed ridgerace
+    from arrive, scout {
+    Expect state(hives, calm).
+    Play backToGable, flag, "Wait a while".
+    Expect state(hives, roused).
+  }
+
+  Spec pip "grants the winner's Wish that a cellar-born child may run" seed ridgerace
+    from arrive, enter, scout, prepare, backToGable, flag {
+    Roll pass.
+    Play clear, finish.
+    Expect raceWon(party).
+    Play "Ask that any child of Thackrow".
+    Expect reached(e_pip).
+  }
+
+  Spec purse "pays the winner forty crowns for the purse" seed ridgerace
+    from arrive, enter, scout, prepare, backToGable, flag {
+    Roll pass.
+    Play clear, finish.
+    Mark quantity(party, gold).
+    Play "Take the purse the Race keeps".
+    Expect measure quantity(party, gold) = 40 more.
+    Expect reached(e_purse).
+  }
+
+  Spec cup "lets the Cup go round when the winner asks for nothing" seed ridgerace
+    from arrive, enter, scout, prepare, backToGable, flag {
+    Roll pass.
+    Play clear, finish, "Ask for nothing".
+    Expect reached(e_cup).
+  }
+
+  Spec door "opens the shutter when the winner sends the town to Dorcas Hollin" seed ridgerace
+    from arrive, enter, scout, prepare, backToGable, flag {
+    Roll pass.
+    Play clear, finish, "Ask that the town go to Dorcas".
+    Expect reached(e_door) and state(shutter, open).
+  }
+
+  Spec reconciled "opens the attic and quickens Fenn when he is brought to Dorcas" seed ridgerace
+    from arrive, scout, backToMarket, learnAbel, winFenn {
+    Expect hollinOpen(party) and state(shutter, open) and at(fenn, taproom).
+    Expect measure fennAt(onSlopeMark) = 174.
+  }
+
+  Spec fenn_door "has Fenn go through the attic and win when the company did not enter" seed ridgerace
+    from arrive, scout, backToMarket, learnAbel, winFenn {
+    Play "=180".
+    Expect reached(e_fenn_door).
+  }
+
+  Spec six "has Fenn win round by the stacks when the company does nothing" seed ridgerace from arrive {
+    Play "=190".
+    Expect reached(e_fenn).
+  }
+
+  Spec grounded "forfeits the Wish to a runner who takes the street" seed ridgerace
+    from arrive, enter, scout, prepare, backToGable, flag {
+    Play "To Thackrow market", "To the Minster yard".
+    Expect grounded(party).
+    Play "To the Minster leads", "To the top of the spire", "=190".
+    Expect not raceWon(party) and reached(e_grounded).
+  }
+
+  Spec attic "makes the open attic a way across that spares the Gap" seed ridgerace
+    from arrive, scout, backToMarket, learnAbel, winFenn {
+    Play "Out to Thackrow market", "To the tithe barn gable", "To the tanners' slope", "To the roof-garden".
+    Expect choice "To Mistress Hollin's attic".
+  }
+
+  Spec slack_gone "loses the Race to a reconciled Fenn when the hurdle is gone round the long way" seed ridgerace
+    from arrive, enter, scout, prepare, backToMarket, learnAbel, winFenn {
+    Play "Out to Thackrow market", "To the tithe barn gable", "=168", "To the tanners' slope",
+      "Go round the long way by the gutter-lead".
+    Expect reached(e_fenn_door).
+  }
+
+  Spec helped "wins by a hair after talking Fenn over the Gap" seed ridgerace
+    from arrive, enter, scout, prepare, backToGable, flag {
+    Roll pass.
+    Play clear, "To the roof-garden", "Talk Fenn over the Gap".
+    Expect fennHelped(party).
+    Play "To the Minster leads", "To the top of the spire".
+    Expect raceWon(party).
+  }
+
+  Spec given "lets the winner who helped Fenn give him the Wish, and he asks for the door" seed ridgerace
+    from arrive, enter, scout, prepare, backToGable, flag {
+    Roll pass.
+    Play clear, "To the roof-garden", "Talk Fenn over the Gap", "To the Minster leads", "To the top of the spire",
+      "Give the Wish to Fenn".
+    Expect reached(e_fenn_given) and state(shutter, open).
+  }
+
+  Spec fenn_asked "has a helped Fenn who wins ask for the door himself" seed ridgerace
+    from arrive, enter, scout, prepare, backToGable, flag {
+    Roll pass.
+    Play clear, "To the roof-garden", "Talk Fenn over the Gap", "=190".
+    Expect reached(e_fenn_helped) and state(shutter, open).
+  }
+}
