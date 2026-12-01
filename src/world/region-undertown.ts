@@ -202,9 +202,6 @@ export class RegionUndertown {
     const t = s.id, key = `${RegionKey.of(region)}:${t}:tally`, { layout } = DeepSites.laid(region, at.site, at);
     const lost = this.named(`${key}:lost`, StoryPeople.country(region));
     const party = this.named(`${key}:overdue`, [...StoryPeople.country(region), lost.handhe, lost.handshe]);
-    // The Company's old hand (OR-5443), drawn apart from both.
-    const old = this.named(`${key}:veteran`, [...StoryPeople.country(region), lost.handhe, lost.handshe, party.handhe,
-      party.handshe]), he = new Draw(`${key}:veteranas`).chance(0.5);
     // (Human, as the names drawn for them are.)
     const folk = 'human';
     return TownTally.lines({ t, town: s.name, key, site: at.site.name, wooded: at.wooded, keeper: `${t}_innkeeper`,
@@ -213,8 +210,15 @@ export class RegionUndertown {
       ledge: at.site.id, layout, bands: TownTally.bands(ModuleSource.text(at.deep), layout),
       lost: new Draw(`${key}:lostas`).chance(0.5) ? [lost.handshe, lost.handhe] : [lost.handhe, lost.handshe],
       overdue: { lost: party.handhe, hand: party.handshe, folk, calling: RegionRecruits.fighting(folk),
-        undead: DeepSites.undead.bind(DeepSites), veteran: { name: he ? old.handhe : old.handshe, he } },
+        undead: DeepSites.undead.bind(DeepSites), veteran: { name: this.elder(party.handshe), he: false } },
       leads: ReferenceSettlement.is(region, s) ? RegionGates.leads(region, s) : [] });
+  }
+  // The Company's old hand (OR-5443): the elder of its hand's family, Old and the family's name ("Old Pendle"), so
+  // that no given name is drawn that a story's people, drawn apart from every name the country holds, would then go
+  // without (a drover's son in kite had become another man).
+  private static elder(hand: string): string {
+    const family = hand.split(' ').slice(1).join(' ');
+    return `Old ${family || hand}`;
   }
   // The way down from the vault under the town, past its keeper (the undertown's own: see catacombs).
   // Its Kyr is the author's (data/generation/town/vault.kyrt; OR-2560).
