@@ -588,3 +588,8 @@ Feature: Rows, lenses and the frame
     Spec: test/small/soft-prune.test.ts
     In: an offer whose presenting throws
     Test: is dropped alone when presenting it throws
+
+  Scenario: lays the paper under the whole window, no dark table, no glass and no leaf laid on it
+    Spec: test/features/interface/backstage-owns-the-page.pin.test.ts
+    In: Interface › The backstage owns the page
+    Test: lays the paper under the whole window, no dark table, no glass and no leaf laid on it

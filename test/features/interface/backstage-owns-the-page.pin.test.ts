@@ -1,0 +1,42 @@
+import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { SheetTree } from '../../../src/frame/sheet-tree';
+import type { Screen } from '../../../src/ui/screen-types';
+import { ColourCensus } from '../../support/colour-census';
+
+// Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The backstage owns the page (the owner's
+// play, 1 December, OR-5142 and OR-5143: "the backstage needs to own the page … parchment for the whole viewport if
+// we're going to do it at all — it doesn't make sense on top of the existing dark glass UI"; the character page "needs
+// to be massively condensed; it's busy but also too spacey"). The engine hints the Book's theme (Books.theme), the
+// frame applies it: the paper under the whole window, no dark table and no leaf with a shadow laid on it, the head in
+// the paper's inks; and the character a statblock, its parts in small type in one view.
+const rules = [...ColourCensus.rules(readFileSync('web/reader/folio.css', 'utf8'))];
+const rule = (test: RegExp) => rules.filter(r => test.test(r.selector));
+describe('Interface › The backstage owns the page', () => {
+  it('is hinted by the engine, every page of the Book alike', () => {
+    const screen = { party: [], items: [], purse: { coin: 0, rations: 0, other: [] }, knowledge: [], objectives: [],
+      deadlines: [], done: [], map: [] } as unknown as Screen;
+    expect(SheetTree.books(screen).theme).toBe('folio');
+    expect(readFileSync('web/reader/stage/book-stage.tsx', 'utf8')).toMatch(/question\?\.books\?\.theme/);
+  });
+  it('lays the paper under the whole window, no dark table, no glass and no leaf laid on it', () => {
+    const frame = rule(/^:root \.shell \.frame > \[data-theme="folio"\]/);
+    expect(frame.some(r => /width: var\(--vw\)/.test(r.body) && /height: var\(--vh\)/.test(r.body))).toBe(true);
+    expect(frame.some(r => /background:[^;]*#AE9C7C/.test(r.body))).toBe(true);
+    expect(rules.filter(r => /data-theme="folio"/.test(r.selector) && /#0A0B0E|backdrop-filter: blur/.test(r.body))
+      .map(r => r.selector)).toEqual([]);
+    const sheet = rule(/^:root \[data-theme="folio"\] \.folio-sheet\.folio-sheet$/)[0]!;
+    expect(sheet.body).toMatch(/background: none/);
+    expect(sheet.body).toMatch(/box-shadow: none/);
+    expect(rule(/^\.shell:has\(\[data-theme="folio"\]\)$/)[0]!.body).toMatch(/#AE9C7C/);
+  });
+  it('sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type', () => {
+    const body = (s: string) => rules.filter(r => r.selector.includes(s)).map(r => r.body).join(' ');
+    expect(body('.character .head-of .sat')).toMatch(/width: 56px/);
+    expect(body('.character .head-of .who')).toMatch(/30px/);
+    expect(rules.find(r => r.selector === ':root [data-theme="folio"] .character .values')?.body)
+      .toMatch(/repeat\(6, minmax\(0, 1fr\)\)/);
+    expect(rules.find(r => r.selector === ':root [data-theme="folio"] .character .sheet-grid')?.body)
+      .toMatch(/grid-template-columns: minmax\(0, 1\.2fr\) minmax\(0, 1fr\) minmax\(0, \.9fr\)/);
+  });
+});

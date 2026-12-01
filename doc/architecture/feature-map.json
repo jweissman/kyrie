@@ -2233,6 +2233,7 @@
        "title": "Rows, lenses and the frame",
        "feature": "page-ui",
        "pins": [
+        "Interface › The backstage owns the page",
         "every row a lens draws has words and a target",
         "Interface › Choices with clear feedback",
         "Interface › A long press that commits visibly",

@@ -2,6 +2,7 @@ import { ChoiceList, type Choice, type Section } from '../ui/choice-list';
 import type { CombatScreen, Screen } from '../ui/screen-types';
 import { CharacterSheet } from './character-sheet';
 import { Notebook, type Notes } from './notebook';
+import type { Theme } from '../creation/opening-pages';
 
 // The fight's hand, the pack and each of the company's own page as nodes of the frame (OR-2062; the sixth review's
 // step 1, platform-separation.md): worked out by the engine once a frame, each with its sections, every row and each
@@ -10,8 +11,9 @@ import { Notebook, type Notes } from './notebook';
 // question (Question.fight); the pack's and the character's are the question's too (Question.books), kept with its
 // screen. What can be prepared in place of each spell is drawn under it, open, never folded (CharacterPage.Prepared).
 export interface SheetNode { sections: Section[]; choices: Choice[]; within: string[][] }
-// notes: your notes as your own encyclopedia's pages (Notebook, OR-5141).
-export interface Books { pack: SheetNode; company: Record<string, SheetNode>; notes: Notes }
+// notes: your notes as your own encyclopedia's pages (Notebook, OR-5141); theme: the hint the frame applies to every
+// page of the Book (the backstage's folio, over the whole window: OR-5142), never a client's own choice.
+export interface Books { pack: SheetNode; company: Record<string, SheetNode>; notes: Notes; theme: Extract<Theme, 'folio'> }
 export class SheetTree {
   static of(sections: Section[]): SheetNode {
     const node: SheetNode = { sections, choices: [], within: [] };
@@ -30,7 +32,7 @@ export class SheetTree {
   static books(screen: Screen): Books {
     return { pack: this.of(ChoiceList.pack(screen)),
       company: Object.fromEntries(screen.party.map(m => [m.id, this.of(CharacterSheet.carried(screen, m.id))])),
-      notes: Notebook.of(screen) };
+      notes: Notebook.of(screen), theme: 'folio' };
   }
   // The node as drawn with the folds a client has open: every row whose openers are all open.
   static opened(node: SheetNode | undefined, open: Iterable<string>): { sections: Section[]; choices: Choice[] } {

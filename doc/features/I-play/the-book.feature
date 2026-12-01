@@ -13,3 +13,8 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     Spec: test/small/town-natures.test.ts
     In: the natures of the first town's people
     Test: say a person by one word, their wealth read from their purse, which changes when the coin does
+
+  Scenario: sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type
+    Spec: test/features/interface/backstage-owns-the-page.pin.test.ts
+    In: Interface › The backstage owns the page
+    Test: sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type

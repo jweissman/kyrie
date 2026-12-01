@@ -19,7 +19,6 @@ export class SheetBackstage {
     });
     await cam.step('notes', 'Notes, at the start', () => d.mode('j'));
     await cam.step('character', 'The character, at the start', () => d.mode('c'));
-    await cam.step('carried', 'What is carried', () => d.mode('i'));
     await cam.step('log', 'The log', () => d.mode('h'));
     await page.keyboard.press('Escape'); await d.settle();
     await cam.step('heard', 'Someone here asked what they know', async () => {

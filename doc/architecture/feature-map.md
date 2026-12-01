@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 575 pins (544 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 895 live rows, 300 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 578 pins (547 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 895 live rows, 300 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -415,7 +415,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Perks that make possible what was impossible** · no representative · 0 met · 0 wanted · 0 defects
 - **Charms with identities and properties of their own, fitted or not** · no representative · 0 met · 0 wanted · 0 defects
 - **A charm that gives differently in each slot it fits** · no representative · 0 met · 0 wanted · 0 defects
-- **The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions** · represented · 2 met · 0 wanted · 0 defects
+- **The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions** · represented · 3 met · 0 wanted · 0 defects
 - **Letters, schooling, wealth and standing as different roads to more agency** · no representative · 0 met · 0 wanted · 0 defects
 - **Undertakings done that become Deeds, with their skills, perks, recognition and duties** · represented · 1 met · 0 wanted · 0 defects
 - **Epic growth that brings new kinds of identity or power, not bigger numbers** · no representative · 0 met · 0 wanted · 0 defects
@@ -1136,7 +1136,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 39 met · 32 wanted · 32 defects
+- **Rows, lenses and the frame** · represented · 40 met · 32 wanted · 32 defects
+  - ✓ is hinted by the engine, every page of the Book alike
+  - ✓ lays the paper under the whole window, no dark table, no glass and no leaf laid on it
+  - ✓ sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type
   - ✓ holds the page from the take until the engine's next screen, the keys' choosing kept from it
   - ✓ lets go when the control taken is gone, and not for another control gone
   - ✓ is never left held: with no answer it lets go at its time, and says so for a while

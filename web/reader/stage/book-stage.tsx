@@ -12,7 +12,6 @@ import { Act } from './act';
 import { ChoiceRow } from './choice-row';
 import { PageFrame } from '../page-frame';
 import { PageActs } from '../page-acts';
-import { Folio } from '../../../src/handbook/folio';
 
 // What is read rather than lived: notes, the story so far, what the company carries, the company itself, the map.
 // The book opens over the page: its tabs across its head, the one open marked, and the way back to the page first;
@@ -24,9 +23,10 @@ export class BookStage {
   static View({ app }: { app: ReaderApp }) {
     const frame = app.state.frame!, map = app.state.view === 'map', [country, toCountry] = useState(false);
     const plan = map && !country && PlanView.inside(frame.screen);
-    // Every page of the Book but the map is the backstage's folio (Folio.theme, OR-1073), applied as the frame applies
-    // it to an engine page (PageFrame.leaf): the dark table under it, the head a quiet line on it, one parchment leaf.
-    const folio = map ? undefined : Folio.theme;
+    // Every page of the Book but the map is the backstage's folio, as the engine's question hints it (Books.theme,
+    // OR-5142), applied as the frame applies it to an engine page (PageFrame.leaf): the paper over the whole window,
+    // the head a quiet line on it.
+    const folio = map ? undefined : frame.question?.books?.theme;
     return (
       <div className="book-frame" id="page" {...folio ? { 'data-theme': folio } : {}}>
         <header className="book-head" {...PageFrame.slot('header')}>
