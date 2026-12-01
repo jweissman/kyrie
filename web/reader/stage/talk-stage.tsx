@@ -213,10 +213,8 @@ export class TalkStage {
       // Where what was said begins above what is in view (an aim kept whole under it), the box says so at its head.
       box?.toggleAttribute('data-above', box.scrollTop > 4);
     }, [lines.length, pending]);
-    // What was said before the last three things said is folded away: a conversation had scrolled into an
-    // ever-growing log (round 7, L).
-    // The whole of it, one page (OR-149): nothing folded away above.
-    const cut = 0;
+    // The whole of it, one page (OR-149): nothing folded away above (the fold of what was said before, "Said
+    // before…", had been drawn for none since; it is gone: OR-2081).
     const line = (l: TalkLine, i: number) => {
       // Something seen through, or a level gained, is set apart here as on the place's page; a check's dice, said as
       // what decided it ("Nest makes the persuasion check (d20 17 + charisma 0 = 17 against 13)."), is a disclosure,
@@ -242,9 +240,7 @@ export class TalkStage {
     return (
       <div className="lines" aria-live="polite"
         onScroll={e => e.currentTarget.toggleAttribute('data-above', e.currentTarget.scrollTop > 4)}>
-        {cut > 0 && <details className="said-before"><summary>Said before…</summary>
-          {lines.slice(0, cut).map((l, i) => line(l, i))}</details>}
-        {lines.slice(cut).map((l, k) => line(l, cut + k))}
+        {lines.map((l, i) => line(l, i))}
         {pending && <p className="line you waiting">{Typography.curl(Words.echo(Words.lastSaid(pending)))}</p>}
         <div ref={end} />
       </div>
