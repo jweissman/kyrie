@@ -3,7 +3,7 @@ import { TownLeadWalk } from '../../support/town-lead-walk';
 import type { TwoExpeditions } from '../../support/two-expeditions';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The town leads on: each adventure integrated
-// on 1 December (integrate3-1201) reached from the first town by its lead, as the Lull is by the first
+// on 1 December (integrate3-1201, integrate4-1201) reached from the first town by its lead, as the Lull is by the first
 // (test/features/world/the-town-leads-out). The reference life on s0 down under the stones and back to the board, kept
 // once; for each province, the sign seen on the green, asked of the one it is asked of, and the aim followed by its
 // gold alone to the province's way in, where the province is installed (TownLeadWalk: the ways in the town gives before
@@ -15,12 +15,14 @@ const reached: Record<string, [RegExp, RegExp, string]> = {
   stillhours: [/seedlings in a bread-crock/, /[‘']Sellow seedlings,[’'] says/,
     'Go south to Haywad, on the edge of the Sellow Wood.'],
   winnard: [/pale pearls off a tray/, /[‘']Winnard pearls,[’'] says/, 'Go south to Ebbscar, for the fair on Old Winnard.'],
+  latethunder: [/plugs of tallow-coloured wax/, /[‘']Hush-wax,[’'] says/,
+    'Go north to Brattle, where the thunder is late.'],
 };
 describe('World › The town leads on', () => {
   let home: TwoExpeditions;
   beforeAll(async () => { home = await TownLeadWalk.home(); }, 600000);
   // A literal table, so that the feature file's names are read without running the spec (haystack).
-  it.each([["dryfleet"], ["rejoinder"], ["stillhours"], ["winnard"]] as const)(
+  it.each([["dryfleet"], ["rejoinder"], ["stillhours"], ["winnard"], ["latethunder"]] as const)(
     'leads a life from the first town into %s by its sign on the green', async country => {
       const [seen, told, aim] = reached[country]!;
       const r = await TownLeadWalk.walk(home, country);

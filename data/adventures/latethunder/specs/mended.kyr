@@ -1,0 +1,21 @@
+// What integration mended in the Late Thunder (doc/adventures/latethunder/friction.md).
+Module latethunder_mended "The Late Thunder mended at integration" {
+  // Left to break on the village, it breaks it: the windows and the mill-wheel stay broken (the ending had said so in
+  // its words alone).
+  Spec broke "breaks the green and the mill when nothing is done and the wool is pulled down" seed latethunder
+    from arrive {
+    Play "=day 3 13:00", "To the Long Field", "Haul the wool-wall down", "=day 4 00:00".
+    Expect reached(arrived) and at(bease, green) and broke(party).
+  }
+
+  // Talk whose words were all it did teaches what it tells.
+  Spec belin "teaches what its talk tells: Brattle's signs" seed latethunder from arrive {
+    Play "Into the Dry Ear", "Talk to Belin", "Ask Belin what the village does".
+    Expect knows(party, brattle_signs).
+  }
+
+  Spec drice_ma "teaches what its talk tells: Gert's count" seed latethunder from arrive, field {
+    Play "Talk to Drice", "Ask Drice about his mother".
+    Expect knows(party, gert_counts).
+  }
+}

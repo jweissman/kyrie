@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 450,
+    "kyr": 451,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1049,7 +1049,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 52,
+      "kyr": 53,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -17427,6 +17427,13 @@
   {
    "id": "campaign:hollins",
    "title": "Behind the Wainscot",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "campaigns"
+  },
+  {
+   "id": "campaign:latethunder",
+   "title": "The Late Thunder",
    "status": "kyr",
    "book": "dmg",
    "section": "campaigns"

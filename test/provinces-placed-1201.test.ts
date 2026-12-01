@@ -134,3 +134,39 @@ describe('The Fair on Old Winnard, placed', () => {
     expect(j.campaign.module.entities.some(e => e.id === 'pwinnard__thorne')).toBe(true);
   }, 900000);
 });
+
+// The provinces placed by integrate4-1201, each in a world that goes on as the four above: a province of the first
+// country (test/small/every-adventure-placed), placed after the others so that no way in placed before moves, clear of
+// the others and never in the first town's neighbourhood (found by travel, not at the start; the town's lead after the
+// first return points there: test/features/world/the-town-leads-on). Set out for on the map, its road comes down to
+// its way in, where its marker stands in the country installed. Literal tables, read without running (haystack).
+const placed4: Record<string, [string, string]> = {
+  latethunder: ['the Brattle Cleugh', 'drice'],
+};
+describe('The provinces of integrate4-1201, placed', () => {
+  it.each([['latethunder']] as const)('stands %s\'s way in clear of the others, and away from the first town',
+    async id => {
+      expect(Countries.provinces.map(c => c.id)).toContain(id);
+      const w = await WorldAssembler.assemble('kite', NodeBundleSource.shared), all = w.report.region.provinces ?? [];
+      const province = all.find(p => p.country === id);
+      expect(province?.name).toBe(placed4[id]![0]);
+      expect(all.filter(p => p.gate.cell === province!.gate.cell).map(p => p.country)).toEqual([id]);
+      for (const seed of ['kite', 'a1', 'b2', 'debt']) {
+        const region = WorldAssembler.region(seed, [0, 0]), town = region.settlements[0]!;
+        const gate = Provinces.situate(region).find(p => p.country === id)!.gate;
+        expect(Terrain.distance(RegionGeography.atlas(region).land, town.cell!, gate.cell)).toBeGreaterThanOrEqual(4);
+        expect(gate.road.cells[0]).not.toBe(town.cell);
+      }
+    }, 120000);
+  it.each([['latethunder']] as const)('is set out for on the map, and %s\'s road comes down to its way in',
+    async id => {
+      const j = await MapPlay.start('kite', 'debt');
+      expect(await MapPlay.press(j, `region__gate_${id}`)).toEqual({ to: `region__gate_${id}`, arrived: true });
+      expect(j.campaign.installed).toContain(`p${id}`);
+      const road = PlayerView.choices(j.campaign).find(x => x.choice.id.endsWith(`,p${id}__road)`));
+      expect(road?.choice.id).toBeDefined();
+      await j.session.leg(road!.choice.id);
+      expect(MapPlay.at(j)).toBe(`p${id}__road`);
+      expect(j.campaign.module.entities.some(e => e.id === `p${id}__${placed4[id]![1]}`)).toBe(true);
+    }, 900000);
+});
