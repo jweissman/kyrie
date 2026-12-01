@@ -78,6 +78,8 @@ export * from './scene-told';
 export * from './scene-script';
 export * from './scene-types';
 export * from './scene-voice';
+export * from './scene-map';
+export * from './scene-prose';
 export * from './kyr-bound';
 export * from './kyr-command';
 export * from './kyr-interpreter';

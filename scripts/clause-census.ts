@@ -8,6 +8,7 @@
 //   bun scripts/clause-census.ts [--top=20] [--show=3] [--first-hour]
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
+import { SceneModules, SceneProse } from 'kyr-lang';
 import { ClauseLoad } from '../src/presentation/clause-load';
 import { ScreenEconomy } from '../src/presentation/screen-economy';
 
@@ -16,6 +17,8 @@ export class ClauseCensus {
   static strings(file: string): string[] {
     const text = readFileSync(file, 'utf8');
     if (file.endsWith('.kyr') || file.endsWith('.kyrt')) { return [...text.matchAll(/"([^"\n]{40,})"/g)].map(m => m[1]!); }
+    // A scene script's words told, line by line as its author wrote them (OR-5635).
+    if (SceneModules.is(file)) { return SceneProse.lines(text, file).map(l => l.text).filter(t => t.length >= 40); }
     const out: string[] = [];
     this.walk(JSON.parse(text) as unknown, out);
     return out;
@@ -30,7 +33,7 @@ export class ClauseCensus {
   }
   static readonly firstHour = /^data\/(origins|generation|voice)\//;
   static count(firstHour = false): Counted[] {
-    const files = [...new Glob('data/**/*.{kyr,kyrt}').scanSync('.'),
+    const files = [...new Glob('data/**/*.{kyr,kyrt,scene}').scanSync('.'),
       ...new Glob('data/{voice,generation,origins}/**/*.json').scanSync('.')]
       .filter(f => !firstHour || this.firstHour.test(f));
     return files.map(file => {
@@ -42,7 +45,7 @@ export class ClauseCensus {
   // clauses (the owner, 29 November: "penalize pages not just with long sentences but too many clauses";
   // ScreenCensus.bounds), by file.
   static pages(bound: number): { file: string; page: string; clauses: number }[] {
-    const files = [...new Glob('data/**/*.{kyr,kyrt}').scanSync('.'),
+    const files = [...new Glob('data/**/*.{kyr,kyrt,scene}').scanSync('.'),
       ...new Glob('data/{voice,generation,origins}/**/*.json').scanSync('.')].filter(f => this.firstHour.test(f));
     return files.flatMap(file => this.strings(file)
       .map(page => ({ file, page, clauses: ScreenEconomy.clausesOf([page]) }))).filter(p => p.clauses > bound);

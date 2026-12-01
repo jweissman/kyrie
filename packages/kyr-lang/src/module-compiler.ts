@@ -10,6 +10,7 @@ import { Arithmetic } from './arithmetic';
 import { CheckedActions } from './checked-actions';
 import type { SiteSpan } from './declaration-sites';
 import { ModulePositions } from './module-positions';
+import { SceneMap } from './scene-map';
 import { Guards } from './guards';
 import { Settling } from './settling';
 import { ModuleDiagnosticText } from './module-diagnostic-text';
@@ -44,6 +45,12 @@ export class ModuleCompiler {
     try {
       this.check(module);
       for (const goal of goals) { this.predicate(module, goal); }
+    } catch (error) {
+      // A lowered script's fault said at the script's line (SceneMap).
+      if (!(error instanceof Error)) { throw error; }
+      const ids = [...module.actions.map(a => a.id), ...(module.rules ?? []).map(r => r.id)];
+      const placed = SceneMap.placed(error.message, ids);
+      throw placed === error.message ? error : new Error(placed, { cause: error });
     } finally { this.lookup = undefined; this.signatures = new WeakMap(); this.positions = undefined; }
   }
   private check(module: Module) {

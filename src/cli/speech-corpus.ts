@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
+import { SceneModules, SceneProse } from 'kyr-lang';
 import { SpeechTurns } from '../presentation/speech-turns';
 import { Typography } from '../presentation/typography';
 
@@ -13,7 +14,7 @@ export class SpeechCorpus {
   static readonly firstHour = /^data\/(origins|generation|voice)\//;
   private static readonly tables = 'data/{voice,generation,origins,goings-on,kits,situations,openings}/**/*.json';
   static files(firstHour = false): string[] {
-    return [...new Glob('data/**/*.{kyr,kyrt}').scanSync('.'), ...new Glob(this.tables).scanSync('.')]
+    return [...new Glob('data/**/*.{kyr,kyrt,scene}').scanSync('.'), ...new Glob(this.tables).scanSync('.')]
       .filter(f => !f.startsWith('data/assembly/') && !f.endsWith('.ir.json') && (!firstHour || this.firstHour.test(f)))
       .sort();
   }
@@ -22,6 +23,8 @@ export class SpeechCorpus {
   }
   static read(file: string): SpeechLine[] {
     const text = readFileSync(file, 'utf8'), rows = text.split('\n');
+    // A scene script's words told, each at its own line (OR-5635): a speaker's line is its words between marks.
+    if (SceneModules.is(file)) { return SceneProse.lines(text, file).map(l => ({ file, line: l.line, text: l.text })); }
     if (/\.kyrt?$/.test(file)) {
       return rows.flatMap((row, i) => /^\s*(\/\/|#)/.test(row) ? []
         : [...row.matchAll(/"([^"\n]*[a-z][^"\n]* [^"\n]*)"/g)].map(m => ({ file, line: i + 1, text: m[1]! })));

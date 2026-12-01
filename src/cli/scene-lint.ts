@@ -1,0 +1,77 @@
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { ModuleParser, SceneLowering, SceneProse, type ScriptLine } from 'kyr-lang';
+import { CanonVocabulary } from '../canon/canon-vocabulary';
+import { ClauseLoad } from '../presentation/clause-load';
+import { SpeechMeasure } from '../presentation/speech-measure';
+import { SpeechProse } from '../presentation/speech-prose';
+import { Sentences } from '../presentation/sentences';
+import type { Finding } from './kyr-lint';
+import { SceneTexts } from './scene-texts';
+
+// A scene script read as its author wrote it (OR-5635): each fault said at the script's own line and column
+// (`folk.scene:42:7`), never at the Kyr it lowers to. A folder's scripts are one module, lowered at once: a line that
+// cannot be lowered, or Kyr that does not read, is an error (SceneMap says it at the script's line). The prose rules
+// are advice, each on the line it finds: a turn past three things or five lines (OR-2500), the rules on dialogue
+// (OR-2502), a sentence that chains clause on clause (ClauseLoad), and a sentence of narration perceived by two senses
+// at once (a sense to a sentence: the narratology of 1 December).
+export class SceneLint {
+  static readonly root = resolve(import.meta.dir, '../..');
+  private static readonly senses: Record<string, RegExp> = {
+    sight: /\b(see|sees|saw|seen|look|looks|looked|watch|watches|watched|glimpse|glimpses)\b/i,
+    sound: /\b(hear|hears|heard|listen|listens|listened)\b/i,
+    smell: /\b(smell|smells|smelled|smelt|sniff|sniffs|reek|reeks)\b/i,
+    touch: /\b(feel|feels|felt|touch|touches|touched)\b/i,
+    taste: /\b(taste|tastes|tasted)\b/i,
+  };
+  // prose: the rules on dialogue too (`bin/kyrie lint` has them from the speech corpus already).
+  static findings(files: readonly string[], opts: { speech?: boolean; overused?: ReadonlySet<string> } = {})
+    : Finding[] {
+    const dirs = [...new Set(files.map(f => dirname(f)))];
+    return [...dirs.flatMap(d => this.compiled(files.filter(f => dirname(f) === d))),
+      ...files.flatMap(file => this.prose(file, opts))];
+  }
+  // The folder's scripts lowered and read as Kyr: whatever fails, said at the script's place.
+  static compiled(files: readonly string[]): Finding[] {
+    const texts = files.map(file => ({ file, text: readFileSync(file, 'utf8') }));
+    try {
+      return SceneLowering.lower(texts, SceneTexts.phrases(this.root)).modules.flatMap(m => {
+        try { ModuleParser.parseWithin(CanonVocabulary.context(), m.kyr); return []; } catch (e) {
+          return [this.error('compile', m.file, (e as Error).message)];
+        }
+      });
+    } catch (e) { return [this.error('lower', files[0]!, (e as Error).message)]; }
+  }
+  private static error(check: string, file: string, message: string): Finding {
+    const at = /^(\S+?):(\d+):(\d+): ([\s\S]*)$/.exec(message.replace(/^[^\n]*?Invalid Kyr module: /, ''));
+    return at ? { level: 'error', check: `script ${check}`, where: `${at[1]}:${at[2]}:${at[3]}`, message: at[4]! }
+      : { level: 'error', check: `script ${check}`, where: file, message };
+  }
+  static prose(file: string, opts: { speech?: boolean; overused?: ReadonlySet<string> }): Finding[] {
+    let lines: ScriptLine[];
+    try { lines = SceneProse.lines(readFileSync(file, 'utf8'), file); } catch { return []; }
+    return lines.flatMap(l => this.faults(l, `${file}:${l.line}:${l.column}`, opts));
+  }
+  private static faults(l: ScriptLine, where: string, opts: { speech?: boolean; overused?: ReadonlySet<string> })
+    : Finding[] {
+    const advice = this.advice.bind(this, where);
+    if (l.kind === 'speech') {
+      const words = l.text.replace(/^'|'$/g, ''), things = SpeechProse.said(l.text)
+        .reduce((n, s) => n + SpeechMeasure.said(s), 0);
+      return [...SpeechMeasure.over(things, words) ? [advice('turn', `${things} things said in one turn, `
+        + `${SpeechMeasure.drawn(words)} lines (three things and five lines at most: cut it into two lines)`)] : [],
+      ...opts.speech ? SpeechProse.faults(l.text, opts.overused).map(f => advice(`speech ${f.rule}`,
+        `${f.match}: "${f.sentence.slice(0, 90)}"`)) : []];
+    }
+    return Sentences.split(l.text).flatMap(s => [
+      ...ClauseLoad.heavy(s) ? [advice('clauses', `a sentence that chains clause on clause: "${s.slice(0, 90)}"`)] : [],
+      ...this.sensed(s).length > 1 ? [advice('senses', `${this.sensed(s).join(' and ')} in one sentence (a sense to a `
+        + `sentence): "${s.slice(0, 90)}"`)] : []]);
+  }
+  private static advice(where: string, check: string, message: string): Finding {
+    return { level: 'advice', check: `script ${check}`, where, message };
+  }
+  private static sensed(sentence: string): string[] {
+    return Object.entries(this.senses).filter(([, re]) => re.test(sentence)).map(([sense]) => sense);
+  }
+}
