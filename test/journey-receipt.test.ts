@@ -50,8 +50,14 @@ class Both {
   static shown(frame: Frame): string { return JSON.stringify({ ...frame, timing: undefined }); }
   // Where a journey from here sets out for: the way held, gone on with; else one of the places the map offers (its
   // mapped too, the places the map alone lays a way to since OR-632, as the page's map lists them: MapView).
+  // Every eleventh by id: the map lists its places in the order the world came to hold them, and the company's own
+  // (the home town's outskirts and undertown, its part: OR-4544) are held after the country's other modules since the
+  // country is made apart from who comes, where one module whole had held them among the country's. Picked by that
+  // order, the journeys had encoded the entanglement itself (seam-1130: the same places offered, four listed later,
+  // and the journeys met nothing but arrivals); picked by id, the journeys are those main took, stop for stop.
   static whither(frame: Frame, n: number): string | undefined {
-    const offered = [...frame.screen.roads ?? [], ...frame.screen.destinations ?? [], ...frame.screen.mapped ?? []];
+    const offered = [...frame.screen.roads ?? [], ...frame.screen.destinations ?? [], ...frame.screen.mapped ?? []]
+      .sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
     return frame.bound?.id ?? offered[(n * 11) % Math.max(1, offered.length)]?.id;
   }
 }

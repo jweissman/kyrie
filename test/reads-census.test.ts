@@ -44,6 +44,11 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // and 7 now, the other 36 settled unmet (no opponent reached) without a grounding; listen, look_closely, prod, burn,
 // push and pry with it. Groundings 3,451 -> 3,438 and 2,961 -> 2,950, settled unmet 2,218 -> 2,439; the rules the
 // same.
+// The start's seam (seam-1130, OR-4544): rules 4,134 -> 4,143, the company's part installed after the country's other
+// modules, so that the country can be made once: thirteen rules (the undertown's newcomers, bats and hurt talk, the
+// home's dogs, two of the howe's and one of the adit's) asked once more or less as who comes joins after the country,
+// net nine more; what is woken and asked again only for the part held on falls 8,525 -> 7,379. The groundings and
+// what held unchanged.
 const kept = { rules: 4134, held: 601, groundings: 3438, nothing: 2950, unmet: 2439, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
