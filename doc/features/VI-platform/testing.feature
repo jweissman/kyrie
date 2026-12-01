@@ -266,3 +266,43 @@ Feature: Testing instruments
     Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: an instrument's capability wanted
       (aim-followers that realise the invitations), not a product contract broken
     When: M22, testing
+
+  Scenario: An adventure's own specs are read in Kyr and held to the doctrine
+    Spec: test/small/adventure-specs.test.ts
+    In: an adventure's spec, read
+    Test: reads each statement into its own kind, a measure as a measure
+
+  @OR-5760 @P2 @requirement
+  Scenario: An adventure spec begins from an opening its folder names
+    Wanted: The spec dialect's next statement, from Quittance's port (scripts/spec-port.ts): 46 of the tests left in
+      test/ begin a life through a helper of several statements (Surveyor's begin, Lamplighter's lit, the Annuitant's
+      talked and trusted); an opening declared once in the adventure's specs (a seed, a company, walks and marks) that a
+      Spec names `from`, so that they move
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
+
+  @OR-5761 @P2 @requirement
+  Scenario: An adventure spec claims a count of choices, someone nowhere and the time
+    Wanted: The claims Quittance's port could not say: a count of matching choices (`Expect 2 choices "Hold"`), someone
+      nowhere (`Expect nowhere(bg_girl)` or `not at(bg_girl, ?place)` read with a variable), the minutes and watches
+      passed since a mark, the warning of a grave act (`Expect asked "lent and not given"`), and words told since a step;
+      about twenty tests
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
+
+  @OR-5762 @P3 @direction
+  Scenario: The specs that set the company down by fiat are rewritten as play or kept as fences
+    Wanted: 38 of Quittance's remaining tests and Fair Weather's one set the company down or write the world by fiat
+      (Ds.at, Ds.put, j.put, j.assert): the doctrine's first point refuses them a statement. Each is played to (a walk
+      of its folder) or kept in test/ as a fence named for why, and the seed searches and loops (12) become a seed
+      drawn by a Deem table or a fence
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
+
+  @OR-5763 @P3 @requirement
+  Scenario: An adventure's placement in a drawn world said by its specs
+    Wanted: leaven-placed and skeel-placed, the browser specs and the reach specs play a drawn world, not the
+      adventure's campaign: a spec form begun in a drawn world (seed, origin), a set-out pressed on the map, and claims
+      of a province's place (its way in, its distance from the first town), so that they move too
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
