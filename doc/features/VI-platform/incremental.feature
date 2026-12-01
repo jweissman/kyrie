@@ -178,6 +178,16 @@ Feature: Incremental computation
       only when asked, then measure again
     When: M22-beta, performance
 
+  Scenario: A module joined projects again only those whose projection reads what it declares or writes
+    Spec: test/small/projection-joined.test.ts
+    In: a module joined, projected for what it declares
+    Test: projects the newcomers and the company, not those who were there, as everyone projected again
+    Sources: OR-5060, OR-4970 (dirty-1201, 1 Dec): Projection.dirty had taken a module changed as everything changed,
+      so every install of a crossing projected every actor of the world again (kite's southern march: 4,796 actors,
+      1.6 s). Redeclared reads the two modules' declarations; the oracle (Projection.oracle) holds each install to
+      everyone projected again, fact for fact and in order, over every start and two crossings
+      (test/projection-joined), and the golden walk's digests and checkpoint (test/projection-joined-walk)
+
   @OR-720 @P2 @requirement
   Scenario: Projection.refresh, a candidate for the act's cost (AX-10)
     Wanted: Projection.refresh, a candidate for the act's cost (AX-10): each actor's facts projected again where its
