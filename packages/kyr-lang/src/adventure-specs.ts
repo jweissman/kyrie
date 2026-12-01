@@ -9,7 +9,7 @@ type Node = ohm.Node;
 export type SpecClaim =
   | { kind: 'choice'; label: string; offered: boolean }
   | { kind: 'told'; words: string; told: boolean; once?: boolean }
-  | { kind: 'measure'; name: string; args: string[]; value: number }
+  | { kind: 'measure'; name: string; args: string[]; value: number; change?: 'more' | 'less' }
   | { kind: 'holds'; predicate: Predicate; written: string };
 // One statement of a spec: plays (a label as the page offers it, or a walk of the adventure's fixtures by its name), a
 // fight begun by its label, every check from now on coming out so, the company's coin made so, or a claim.
@@ -18,9 +18,12 @@ export type SpecStep =
   | { kind: 'fight'; step: string }
   | { kind: 'roll'; die: 'pass' | 'fail' | 'free' }
   | { kind: 'coin'; amount: number }
+  | { kind: 'mark'; name: string; args: string[] }
   | { kind: 'expect'; claim: SpecClaim };
+export interface SpecMember { raceId: string; classId: string; level?: number }
 export interface AdventureSpec {
   id: string; words: string; seed: string; from: string[]; campaign?: string; steps: SpecStep[]; line: number;
+  party?: SpecMember[];
 }
 
 // An adventure's own spec (doc/design/direction-2026-12-01-authoring.md, "Specs that belong to their adventure"):
@@ -34,26 +37,37 @@ export interface AdventureSpec {
 export class AdventureSpecs {
   static readonly actions = {
     Spec: AdventureSpecs.parse, SpecSeed: AdventureSpecs.second, SpecFrom: AdventureSpecs.from,
-    SpecIn: AdventureSpecs.second, SpecPlay: AdventureSpecs.play, SpecMove_step: AdventureSpecs.step,
+    SpecIn: AdventureSpecs.second, SpecWith: AdventureSpecs.company, SpecPlay: AdventureSpecs.play,
+    SpecMove_step: AdventureSpecs.step,
     SpecMove_walk: AdventureSpecs.walk, SpecFight: AdventureSpecs.fight, SpecRoll: AdventureSpecs.roll,
-    SpecCoin: AdventureSpecs.coin, SpecExpect: AdventureSpecs.expect, SpecClaim_nochoice: AdventureSpecs.unoffered,
+    SpecCoin: AdventureSpecs.coin, SpecMark: AdventureSpecs.mark, SpecExpect: AdventureSpecs.expect,
+    SpecClaim_nochoice: AdventureSpecs.unoffered, SpecFigured: AdventureSpecs.figured,
     SpecClaim_choice: AdventureSpecs.offered, SpecClaim_untold: AdventureSpecs.untold,
     SpecClaim_once: AdventureSpecs.once, SpecClaim_told: AdventureSpecs.told,
     SpecClaim_measure: AdventureSpecs.measure, SpecClaim_holds: AdventureSpecs.holds,
   };
-  // Spec <id> "<words>" seed <seed> [in "<campaign>"] [from <walk>, …] { … }.
+  // Spec <id> "<words>" seed <seed> [in "<campaign>"] [with <company>] [from <walk>, …] { … }.
   static parse(_spec: Node, head: Node, body: Node) {
     const [id, words, seed, whence] = head.children as [Node, Node, Node, Node];
-    const [campaign, from] = whence.children as [Node, Node];
+    const [campaign, company, from] = whence.children as [Node, Node, Node];
     const value: AdventureSpec = { id: id.sourceString, words: AdventureSpecs.ast(words) as string,
       seed: AdventureSpecs.ast(seed) as string, line: id.source.getLineAndColumn().lineNum,
       from: from.children.length ? AdventureSpecs.ast(from.children[0]!) as string[] : [],
       steps: body.children[1]!.children.map(s => AdventureSpecs.ast(s) as SpecStep),
-      ...campaign.children.length ? { campaign: AdventureSpecs.ast(campaign.children[0]!) as string } : {} };
+      ...campaign.children.length ? { campaign: AdventureSpecs.ast(campaign.children[0]!) as string } : {},
+      ...company.children.length ? { party: AdventureSpecs.ast(company.children[0]!) as SpecMember[] } : {} };
     return { field: 'spec', value };
   }
   static second(_word: Node, value: Node) {
     return value.ctorName === 'ident' ? value.sourceString : AdventureSpecs.ast(value);
+  }
+  // The company's members, each a calling or an ancestry and a calling, at a level if one is said.
+  static company(_with: Node, members: Node, level: Node): SpecMember[] {
+    const at = level.children.length ? Number(level.children[0]!.children[2]!.sourceString) : undefined;
+    return members.asIteration().children.map(m => {
+      const [first, second] = [m.children[0]!.sourceString, m.children[1]!.children[0]?.sourceString];
+      return { raceId: second ? first : 'human', classId: second ?? first, ...at !== undefined ? { level: at } : {} };
+    });
   }
   static from(_from: Node, walks: Node) { return walks.asIteration().children.map(w => w.sourceString); }
   static play(_play: Node, moves: Node, _dot: Node): SpecStep {
@@ -76,11 +90,18 @@ export class AdventureSpecs {
     return { kind: 'told', words: AdventureSpecs.ast(words) as string, told: true, once: true };
   }
   static told(_told: Node, words: Node): SpecClaim { return { kind: 'told', words: AdventureSpecs.ast(words) as string, told: true }; }
-  static measure(_measure: Node, measured: Node, _eq: Node, figure: Node): SpecClaim {
-    const call = measured.children[0]!, named = call.ctorName === 'Call';
-    const { name, args } = named ? AdventureSpecs.ast(call) as { name: string; args: string[] }
-      : { name: call.sourceString, args: [] };
-    return { kind: 'measure', name, args, value: Number(figure.sourceString.replace(/\s+/g, '')) };
+  static measure(_measure: Node, figured: Node): SpecClaim { return AdventureSpecs.ast(figured) as SpecClaim; }
+  static figured(measured: Node, _eq: Node, figure: Node, change: Node): SpecClaim {
+    const by = change.children[0]?.sourceString as 'more' | 'less' | undefined;
+    return { kind: 'measure', ...AdventureSpecs.measured(measured), value: Number(figure.sourceString.replace(/\s+/g, '')),
+      ...by ? { change: by } : {} };
+  }
+  static mark(_mark: Node, measured: Node, _dot: Node): SpecStep { return { kind: 'mark', ...AdventureSpecs.measured(measured) }; }
+  private static measured(measured: Node): { name: string; args: string[] } {
+    const call = measured.children[0]!;
+    if (call.ctorName !== 'Call') { return { name: call.sourceString, args: [] }; }
+    const { name, args } = AdventureSpecs.ast(call) as { name: string; args: string[] };
+    return { name, args };
   }
   static holds(predicate: Node): SpecClaim {
     return { kind: 'holds', predicate: AdventureSpecs.ast(predicate) as Predicate, written: predicate.sourceString };

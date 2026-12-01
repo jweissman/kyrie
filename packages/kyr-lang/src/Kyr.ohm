@@ -93,12 +93,20 @@ Kyr <: KyrEffect {
   // Its claims are Kyr's own predicates, named as the module names them; nothing in it is installed into a world.
   Spec = "Spec" SpecHead SpecBody
   SpecHead = ident string SpecSeed SpecWhence
-  SpecWhence = SpecIn? SpecFrom?
+  SpecWhence = SpecIn? SpecWith? SpecFrom?
+  // The company, where a spec wants callings of its own: `with warrior, cleric, elf ranger at level 4` (human, by
+  // default, and at the campaign's level).
+  SpecWith = "with" NonemptyListOf<SpecMember, ","> SpecLevel?
+  SpecMember = ident ident?
+  SpecLevel = "at" "level" integer
   SpecBody = "{" SpecStep* "}"
   SpecSeed = "seed" (string | ident)
   SpecFrom = "from" NonemptyListOf<ident, ",">
   SpecIn = "in" string
-  SpecStep = SpecPlay | SpecFight | SpecRoll | SpecCoin | SpecExpect
+  SpecStep = SpecPlay | SpecFight | SpecRoll | SpecCoin | SpecMark | SpecExpect
+  // A measure's figure kept, for a claim of how it changes after: `Mark quantity(party, gold).` … `Expect measure
+  // quantity(party, gold) = 20 more.`
+  SpecMark = "Mark" SpecMeasured "."
   SpecPlay = "Play" NonemptyListOf<SpecMove, ","> "."
   SpecMove = string -- step
            | ident -- walk
@@ -112,10 +120,12 @@ Kyr <: KyrEffect {
             | kwNot "told" string -- untold
             | "told" "once" string -- once
             | "told" string -- told
-            | "measure" SpecMeasured "=" SpecFigure -- measure
+            | "measure" SpecFigured -- measure
             | Predicate -- holds
   SpecMeasured = Call | ident
+  SpecFigured = SpecMeasured "=" SpecFigure SpecChange?
   SpecFigure = "-"? integer
+  SpecChange = "more" | "less"
   Ending = "Ending" ident string EndingTail
   EndingTail = EndingOver? EndingWhen
   EndingOver = "over" NonemptyListOf<ident, ",">
