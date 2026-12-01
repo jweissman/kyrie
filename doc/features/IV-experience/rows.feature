@@ -578,3 +578,13 @@ Feature: Rows, lenses and the frame
     Spec: test/small/act-scan.test.ts
     In: the hard scan
     Test: finds a throw in performing an act, and leaves the world as it was
+
+  Scenario: is dropped alone when its wording throws, the rest drawn and the prune counted
+    Spec: test/small/soft-prune.test.ts
+    In: an offer whose presenting throws
+    Test: is dropped alone when its wording throws, the rest drawn and the prune counted
+
+  Scenario: is dropped alone when presenting it throws
+    Spec: test/small/soft-prune.test.ts
+    In: an offer whose presenting throws
+    Test: is dropped alone when presenting it throws

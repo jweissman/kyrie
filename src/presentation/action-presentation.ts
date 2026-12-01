@@ -47,7 +47,11 @@ export class ActionPresentation {
   }
   static choices(available: readonly Operator[],
     schemas: readonly Operator[]): { choice: PublicChoice; action: Operator }[] {
-    const choices = available.map(action => ({ choice: this.present(action, schemas), action }));
+    // One offer whose presenting throws is dropped and counted, the rest drawn (the soft prune: PlayCensus.row).
+    const choices = available.flatMap(action => {
+      const choice = PlayCensus.row(() => this.present(action, schemas), 'present', action.id);
+      return choice ? [{ choice, action }] : [];
+    });
     if (new Set(choices.map(c => c.choice.id)).size === choices.length) { return choices; }
     return this.apart(choices);
   }
