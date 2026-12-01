@@ -63,17 +63,23 @@ export class AimLeading {
     }
     return unshut ?? within ?? this.level(campaign, screen, named, aim) ?? this.ahead(campaign, screen, named, aim)
       ?? this.deeper(campaign, screen, named, aim) ?? AimMeans.lead(campaign, def, named)
-      ?? { aim, source: 'here', next: [screen.place.id] };
+      ?? this.further(campaign, screen, named, aim) ?? { aim, source: 'here', next: [screen.place.id] };
   }
   // In a site a place the aim names is come down to from (the old woods, the stair down between their stones), not at
   // it and not yet been there, with a way known on to it: that way, never the site's rooms not yet seen (OR-2036, the
   // Atlas census: on the old ride, the stones and the stair below them known, the gold had gone into the burners'
   // clearing, and there said the woods were still to be explored).
+  // Gone back in for the aim a second time (the owner's play, 1 December: following the gold, the old ride, the fallen
+  // stones, the landing and the old woods round and round: the debt's second trip down, every place it names already
+  // been, read the aim as here at the woods' edge and lit nothing, and the landing led back out): a place it names that
+  // the company has been to, with a known way on, where none is still unseen.
   private static ahead(campaign: Campaign, screen: Screen, named: Set<string>, aim: string): AimLead | undefined {
     const recall = CompanyRecall.of(campaign), here = screen.place.id;
-    const unbeen = new Set([...named].filter(id => id !== here && !recall.been(id)));
-    return unbeen.size && KnownWays.way(campaign, here, id => unbeen.has(id))
-      ? { aim, source: 'toward', next: [...unbeen] } : undefined;
+    const onward = [...named].filter(id => id !== here), unbeen = new Set(onward.filter(id => !recall.been(id)));
+    for (const ahead of [unbeen, new Set(onward)]) {
+      if (ahead.size && KnownWays.way(campaign, here, id => ahead.has(id))) { return { aim, source: 'toward', next: [...ahead] }; }
+    }
+    return undefined;
   }
   // Inside a site gone into from a place the aim names (Ironkeep's gate-passage, from the room before its gate): on
   // the aim's ground still, never led back out to the mouth (the gold had gone in and straight out again).
@@ -106,6 +112,21 @@ export class AimLeading {
     // gold went on elsewhere).
     if (!into && bar) { return { aim, source: 'barred', next: [bar] }; }
     return into ? { aim, source: 'deeper', next: [into.destination.id] } : undefined;
+  }
+  // Every room beside this one been to, on a later trip down (the owner's play, 1 December: the second trip's gold
+  // lit nothing at the stair and the stones led back down to it, round and round): the first leg of the known way to
+  // the nearest room of the same site not yet been, so that what lies further in is still the step.
+  private static further(campaign: Campaign, screen: Screen, named: Set<string>, aim: string): AimLead | undefined {
+    const byId = EntityIndex.of(campaign.module.entities).byId, recall = CompanyRecall.of(campaign);
+    // The site it stands in, or the one its ways go down into (the stair under the stones is the barrow's door, not
+    // in it).
+    const here = this.siteOf(byId, screen.place.id), sites = new Set([here, ...screen.exits
+      .map(e => this.siteOf(byId, e.destination.id))].filter((x): x is string => !!x)
+      .filter(x => named.has(x) || named.has(screen.place.id) || x === here));
+    if (!sites.size) { return undefined; }
+    const first = KnownWays.way(campaign, screen.place.id, id => sites.has(this.siteOf(byId, id) ?? '') && !recall.been(id))
+      ?.legs[0]?.to;
+    return first ? { aim, source: 'deeper', next: [first] } : undefined;
   }
   // What the aim names lying on another level of the site the company is in, and a room of that level known: the way
   // there, barred ways and all, its first room the step (AT-15: from the barrow's cross-chamber, the back-stone seen
