@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 552 pins (521 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 880 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 552 pins (521 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 882 live rows, 294 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -119,7 +119,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Conflict
 
-- **Engagements and warnings** · represented · 10 met · 7 wanted · 10 defects
+- **Engagements and warnings** · represented · 9 met · 7 wanted · 12 defects
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -265,7 +265,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2131 P2: Nothing is gold until the player takes the aim up: the first frame of every life draws the aim to…
   - requirement OR-650 P2: A shut place with nothing found leads nowhere in its site: at Porthalen Hall's press-door (iscoed,…
   - direction OR-469 P3: The First Aims' other horizons (the direction's §9: find Dun Rìerdan, explore the southern…
-- **Jobs, debts and payoffs** · represented · 22 met · 6 wanted · 0 defects
+- **Jobs, debts and payoffs** · represented · 23 met · 6 wanted · 0 defects
   - ✓ leads to each part in turn under the gold, focus held, the Notes saying which parts are done
   - ✓ recognises what the company did unprompted, offers the undertaking after, and rewards each part once
   - ✓ is led from the proof to the sale, paid, and on to the road west, by the gold alone
@@ -276,7 +276,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ has the shrine-keeper read the brothers' copies for the jar of day
   - ✓ reveals the keep, the Walk and the career only after asking or searching
   - ✓ turns woundwort shown to the herb-wife into the burners' lamp and the answer the shrine-keeper asks
-  - ✓ meets the first return by name and deed, and sends the company down again to a new problem, with ${choice === 'hand' ? 'the Company's hand' : 'the blessing'}
   - ✓ leads by gold that explains itself on the board's own second trip: the search where the stick lies, the next job asked
   - ✓ gives a warrior three jobs in a row down in the deep, a place in the Company and a rank, and the deep below
   - ✓ draws three different kinds of job on the first level, then deeper, and varies them over twenty towns
@@ -287,6 +286,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ gates by station: a commoner the humble jobs and no rank past the first, a house nothing beneath it
   - ✓ meets the first return by name and deed, sets the matter, and chalks the way walked to go down in one act
   - ✓ stands one of two, and the one not taken is closed where it is asked, saying why
+  - ✓ tells the town of whoever came in below since, forewarned the company meets them ready, and blessed they break
   - ✓ brings the overdue delver up: paid, the deed recorded, and owing the company his life
   - requirement OR-310 P1: The starting situations too alike and too dull: across runs similar errands and fetches, hours of…
   - requirement OR-4041 P2: The tally-board's jobs drawn from more kinds than four (a rope fixed at a stair, a cache carried…
@@ -305,7 +305,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The company
 
-- **Companions and hirelings** · represented · 8 met · 9 wanted · 3 defects
+- **Companions and hirelings** · represented · 9 met · 9 wanted · 3 defects
   - ✓ walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
   - ✓ draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
   - ✓ tells where home was, where next and the trade, then comes along for twenty coin, the counter shut
@@ -385,7 +385,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Trade
 
-- **Markets and prices** · represented · 5 met · 14 wanted · 2 defects
+- **Markets and prices** · represented · 6 met · 14 wanted · 2 defects
   - ✓ leads a trader with Trade only for a trade worth making, draws nothing dearer than the purse
   - requirement BO-12 P1: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over…
   - requirement OR-1440 P1: Five expeditions on the reference seed prepare and go about much the same way (the economy…
@@ -1182,7 +1182,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 108 met · 8 wanted · 6 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 109 met · 8 wanted · 6 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -2013,25 +2013,9 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Free-form input** (The page): 2 wanted, 0 defects
 - **Places whose resources, dwellers, building and troubles come from one history** (Generation and coherent worlds): 1 wanted, 0 defects
 
-### Proofs that do not hold (17)
+### Proofs that do not hold (1)
 
-- Engagements and warnings: "reckons the fight on the way down to it, says it is met going in, and does not lead it": no test "reckons the fight on the way down to it, says it is met going in, and does not lead it" in test/features/conflict/heard-below.pin.test.ts
-- Jobs, debts and payoffs: "meets the first return by name and deed, and sends the company down again to a new problem, with the Company's hand": no test "meets the first return by name and deed, and sends the company down again to a new problem, with the Company's hand" in test/features/world/the-second-expedition.pin.test.ts
-- Jobs, debts and payoffs: "meets the first return by name and deed, and sends the company down again to a new problem, with the blessing": no test "meets the first return by name and deed, and sends the company down again to a new problem, with the blessing" in test/features/world/the-second-expedition.pin.test.ts
-- Adventures and their endings: "pays the rest of Hester's purse once there is blue to show for it": no describe "The Blue Hour at Woadsel mended at integration" in test/woadsel.test.ts
-- Adventures and their endings: "tells a company away from the Ridge that the town waits for it there": no describe "The Blue Hour at Woadsel mended at integration" in test/woadsel.test.ts
-- Adventures and their endings: "drowns the lamps and tells Ilsabet, without the gleaning: the drowned lamps": no describe "The Seventh Dark mended at integration" in test/seventhdark.test.ts
-- Adventures and their endings: "has Ilsabet, told what burns, put out the herald's candle herself, as she says she will": no describe "The Seventh Dark mended at integration" in test/seventhdark.test.ts
-- Adventures and their endings: "Tegwen, told her window is dark in the water, comes down to the boat: she would not be at home": no describe "The Looking-Water mended at integration" in test/sennow.test.ts
-- Adventures and their endings: "has the talks that were only words teach what they tell, and Corwen mend only once he has said he can": no describe "When the Moths Are Late mended at integration" in test/ombry.test.ts
-- Adventures and their endings: "has Sister Cuthra tell where the moths come from: Selve, and its night of the dark": no describe "When the Moths Are Late mended at integration" in test/ombry.test.ts
-- The Spectrum: the player descaled, a rendering option: "at 1280 by 800 the foes' region holds two whole cards": no test "at 1280 by 800 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
-- The Spectrum: the player descaled, a rendering option: "at 1024 by 768 the foes' region holds two whole cards": no test "at 1024 by 768 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
-- The Spectrum: the player descaled, a rendering option: "at 820 by 1180 the foes' region holds two whole cards": no test "at 820 by 1180 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
-- The Spectrum: the player descaled, a rendering option: "at 390 by 844 the foes' region holds two whole cards": no test "at 390 by 844 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
-- The Spectrum: the player descaled, a rendering option: "lays out creation's three black cards, the one considered bright": no test "lays out creation's three black cards, the one considered bright" in test/features/interface/spectrum-cards.pin.test.ts
 - Start-up and loading: "keeps the game once, however many legs it goes": failed on its last run
-- Incremental computation: "A band a step on, reckoned while the player reads, is marked as it would be": no test "is marked as it would be, the turn into its room playing no fight (in the dark)" in test/small/danger-ahead.test.ts
 
 ### Pins not yet met (31)
 
