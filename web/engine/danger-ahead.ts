@@ -20,7 +20,8 @@ export class DangerAhead {
   }
   stop(): void { this.turn++; }
   private step(turn: number, session: PlaySession, bands: Ahead, resolve: () => void): void {
-    if (turn !== this.turn || session.acting || !ReckonedAhead.next(session.campaign, bands)) { resolve(); return; }
+    if (turn !== this.turn || session.acting
+      || !session.spend('background', () => ReckonedAhead.next(session.campaign, bands))) { resolve(); return; }
     setTimeout(() => { this.step(turn, session, bands, resolve); }, 0);
   }
 }

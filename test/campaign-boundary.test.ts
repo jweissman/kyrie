@@ -83,7 +83,7 @@ describe('two campaigns in one process', () => {
     await pending;
     expect([gilt.transcript.steps.length - steps, coin(gilt)]).toEqual([1, ['a gilt coin']]);
     // One receipt, at the revision its step moved the game to.
-    expect(gilt.receipts.at(-1)).toEqual({ id: taking, revision: steps + 1, outcome: 'success' });
+    expect(gilt.receipts.at(-1)).toMatchObject({ id: taking, revision: steps + 1, outcome: 'success' });
     const again = PlaySession.resume(gilt.checkpoint());
     expect([again.canonical() === gilt.canonical(), coin(again)]).toEqual([true, ['a gilt coin']]);
   }, 120000);

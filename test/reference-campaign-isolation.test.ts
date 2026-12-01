@@ -11,12 +11,17 @@ async function start(seed: string): Promise<PlaySession> {
   return journey.session;
 }
 
+// Each receipt without its timings, which differ from run to run.
+function untimed(session: PlaySession) {
+  return session.receipts.map(({ id, revision, outcome }) => ({ id, revision, outcome }));
+}
+
 async function alone(seed: string) {
   const session = await start(seed);
   expect(Object.keys(session.campaign.module.catalog?.items ?? {}).length
     + Object.keys(session.campaign.module.catalog?.species ?? {}).length).toBeGreaterThan(0);
   for (const command of commands) { await session.leg(command); }
-  return session.receipts;
+  return untimed(session);
 }
 
 describe('reference campaigns keep their own compilation catalogs', () => {
@@ -34,7 +39,7 @@ describe('reference campaigns keep their own compilation catalogs', () => {
       await first.leg(command);
       await second.leg(command);
     }
-    expect(first.receipts).toEqual(firstAlone);
-    expect(second.receipts).toEqual(secondAlone);
+    expect(untimed(first)).toEqual(firstAlone);
+    expect(untimed(second)).toEqual(secondAlone);
   }, 240000);
 });

@@ -1,4 +1,4 @@
-import { OpenCommand, type Receipt } from './open-command';
+import { OpenCommand, type Receipt, type Spent } from './open-command';
 import type { CreatureGenerationContext } from '../content';
 import { Costs } from '../costs';
 import { Campaign, type CampaignEvent, type CampaignSave } from '../campaign/campaign';
@@ -58,7 +58,7 @@ export interface SessionMark {
   last?: OpenCommand; journeyed?: Journeyed; repeats: ReturnType<RepeatGuard['mark']>;
 }
 export interface Expander { expand(campaign: Campaign): Promise<unknown> }
-export type { Receipt } from './open-command';
+export type { Receipt, Spent, Timings } from './open-command';
 
 // Host-neutral play loop shared by the browser, CLI replay and tests. Kyr remains the sole rules authority:
 // commands are resolved through PlayerView, executed by Campaign, and combat steps through Battle.
@@ -82,6 +82,26 @@ export class PlaySession {
     return at === this.keptAt ? undefined : at;
   }
   kept(at: string): void { this.keptAt = at; }
+  // Work done for the last command after its receipt was written (its frame projected, the game kept, what is reckoned
+  // ahead while the player reads), charged to that receipt (Receipt.timings); before any, to none. Nested, each part is
+  // charged its own time alone: the narrator's leaf within a frame projected is narrated, not projected too.
+  spend<T>(spent: Spent, f: () => T): T {
+    const began = performance.now(), inner = this.within;
+    try { return f(); } finally {
+      const ms = performance.now() - began;
+      this.spent(spent, ms - (this.within - inner)); this.within = inner + ms;
+    }
+  }
+  private within = 0;
+  // Work begun now and ended later, between frames (the country beyond prepared): charged, as it ends, to the receipt
+  // that was last as it began, its time from beginning to end (the host's other work meanwhile within it).
+  charging(spent: Spent): () => void {
+    return OpenCommand.since.bind(undefined, this.receipts.at(-1)?.timings, spent, performance.now());
+  }
+  spent(spent: Spent, ms: number): void {
+    const last = this.receipts.at(-1);
+    if (last) { OpenCommand.charge(last.timings, spent, ms); }
+  }
   // The last journey set out on (travel:), leg by leg, for a client that tells its legs as the page does.
   journeyed?: Journeyed;
   readonly scenario: string;
@@ -179,8 +199,8 @@ export class PlaySession {
   checkpoint(live = false): SessionCheckpoint {
     if (this.busy) { throw new Error('Save only between campaign commands'); }
     const { focus, conversation } = this.attending.kept, said = this.record.kept;
-    return { version: 2, transcript: this.transcript, save: this.campaign.save(true, live), focus,
-      ...conversation ? { conversation } : {}, ...said.length ? { said } : {} };
+    return { version: 2, transcript: this.transcript, save: this.spend('checkpoint', () => this.campaign.save(true, live)),
+      focus, ...conversation ? { conversation } : {}, ...said.length ? { said } : {} };
   }
   // The game as it stands between commands, to be taken back to whole (retract): marked by a host before an act whose
   // frame it builds after the session has ended the command (ActWhole, the page's engine), so that an act whose
@@ -199,7 +219,7 @@ export class PlaySession {
     this.attending.back(mark.focus); this.last = mark.last; this.journeyed = mark.journeyed;
     this.record.trim(this.campaign.history.length);
     this.repeats.back(mark.repeats);
-    this.receipts.push({ id: command, revision: mark.steps, outcome: 'undone' });
+    this.receipts.push({ id: command, revision: mark.steps, outcome: 'undone', timings: { ...OpenCommand.none } });
   }
   // A step as a player takes it, for a scripted journey (a spec's, a driver's) and for the terminal, which plays every
   // choice through it (a 1:1 player of the same system: workflow-parity.md): a way into the next hex is set out on
@@ -245,14 +265,14 @@ export class PlaySession {
   async perform(command: string, controller = PlaySession.auto, id?: string): Promise<CampaignEvent> {
     if (this.busy) { throw new Error('A command is already in progress'); }
     if (command.startsWith('follow:') || Focusing.is(command)) { return this.aside(command); }
-    const { id: act, aims } = Costs.time('resolve', () => this.resolving(command, id));
+    const began = performance.now(), { id: act, aims } = Costs.time('resolve', () => this.resolving(command, id));
     const ahead = this.attending.ahead(this.campaign, act);
     // Open from resolved to committed: no save, no frame meanwhile.
     this.campaign.command = act;
-    const open = this.last = new OpenCommand(command);
+    const open = this.last = new OpenCommand(command, performance.now() - began);
     const combat: Command[] = [], barked: Voiced[] = [], fights: Battle[] = [];
     try {
-      const event = await this.campaign.executeAsync(act, async battle => {
+      const event = await open.timed('execute', () => this.campaign.executeAsync(act, async battle => {
         // What fighters said in the fights before is not said again in this one (see Barks).
         battle.heard(Barks.before([...this.campaign.history.flatMap(e => e.voiced ?? []), ...barked]));
         while (!battle.state.outcome) {
@@ -268,7 +288,7 @@ export class PlaySession {
           battle.step(chosen);
         }
         barked.push(...CombatTelling.barks(battle.events, battle.state)); fights.push(battle);
-      });
+      }));
       open.reach('executed');
       // Everything that comes of the command after the world's own act is one with it: what comes after (the country
       // beyond drawn and installed), what the company is told of it, its undertakings, its step in the transcript and
@@ -278,18 +298,18 @@ export class PlaySession {
       const kept = this.steps.length;
       let voiced: Voiced[], words: ReturnType<typeof RuleWords.tell>;
       try {
-        if (this.expander) { await Costs.timed('expand', () => this.expander!.expand(this.campaign)); }
+        if (this.expander) { await open.timed('expand', () => Costs.timed('expand', () => this.expander!.expand(this.campaign))); }
         this.recorded(event);
         open.reach('expanded');
         // What the company is told of it, in the voice tables' words, kept with the command so it is not said again.
-        ({ words, voiced } = Costs.time('tell', () => {
+        ({ words, voiced } = open.time('narrate', () => Costs.time('tell', () => {
           const words = RuleWords.tell(this.campaign, event);
           return { words, voiced: [...barked, ...words.told, ...Telling.tell(this.campaign, event)] };
-        }));
+        })));
         open.reach('told');
-        Costs.time('aims', () => Undertakings.after(this.campaign, aims));
+        open.time('settle', () => Costs.time('aims', () => Undertakings.after(this.campaign, aims)));
         open.reach('settled');
-        const digest = Costs.time('digest', () => Digest.of(this.campaign));
+        const digest = open.time('checkpoint', () => Costs.time('digest', () => Digest.of(this.campaign)));
         this.steps.push({ command, ...combat.length ? { combat } : {}, digest });
         if (voiced.length || words.unsaid.length) { this.campaign.told(voiced, words.unsaid); }
       } catch (error) { this.steps.length = kept; this.campaign.undo(); throw error; }
@@ -322,7 +342,7 @@ export class PlaySession {
     }
   }
   // An aim set aside, gone back to where it has a step, read from the frame now the command has ended.
-  private resumed() { Costs.time('aims', () => Undertakings.resume(this.campaign)); }
+  private resumed() { this.spend('settle', () => Costs.time('aims', () => Undertakings.resume(this.campaign))); }
   // A fight's turn put to the player's controller: while it waits, the fight's page may be drawn (Campaign.fighting).
   private async asked(controller: CombatController, battle: Battle): Promise<Command> {
     this.campaign.fighting = true;

@@ -146,9 +146,13 @@ export class Runner {
     return done.arrived ? leaf : { ...leaf, glance: Glance.came(leaf.glance, travel) };
   }
   // The turn as it stands: arriving (the first, and after a move), or what came of the last act.
+  // Its frame projected, charged to the last command's receipt (PlaySession.spend), its leaf as narrated.
   said(turned: Turned = !this.told || this.told.moved ? 'arrive' : 'act'): Said {
+    return this.session.spend('project', () => this.saying(turned));
+  }
+  private saying(turned: Turned): Said {
     const c = this.campaign, now = this.standing, screen = now.screen;
-    const leaf = this.journeyed(this.scene.leaf(c, screen, this.told), screen);
+    const leaf = this.session.spend('narrate', () => this.journeyed(this.scene.leaf(c, screen, this.told), screen));
     now.told.glance = { of: leaf.glance }; this.leafed = leaf;
     // The question asked of the turn told (the session's focus: a talk's rows, as every client has them).
     // With the resting scene's menu, so that the place's pages are asked of it as the page's are (OR-1494).
@@ -287,8 +291,10 @@ export class Runner {
   idle(): void {
     const c = this.campaign;
     if (!c.running || this.fight.fighting || c.command) { return; }
-    const ahead = ReckonedAhead.of(c);
-    for (let n = 0; n < 400 && ReckonedAhead.next(c, ahead); n++) { /* one fight at a time */ }
+    this.session.spend('background', () => {
+      const ahead = ReckonedAhead.of(c);
+      for (let n = 0; n < 400 && ReckonedAhead.next(c, ahead); n++) { /* one fight at a time */ }
+    });
   }
   // A line from an agent, answered by what the turn then says, or an error. Never thrown (the owner, 30 November;
   // doc/architecture/rca): an exception from the engine is the act refused in the world's words, counted
