@@ -110,7 +110,7 @@ export class QuantityExpeditions {
       const trips = await this.run(5, { grammar: true }, seed);
       first ??= { trips, takes: this.takes };
       ladders[seed] = this.ladder!; lives[seed] = trips;
-      entered[seed] = await QuantityProvinces.enter(this.session!);
+      entered[seed] = await QuantityProvinces.enter(this.session!, seed);
     }
     return { ...first!, ladder: QuantityLadder.median(ladders), lives, entered };
   }

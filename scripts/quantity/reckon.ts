@@ -289,7 +289,7 @@ export class Reckon {
     const e = r.entered;
     if (!e) { return { value: null, note: 'not read' }; }
     return { value: Object.values(e).reduce((t, n) => t + n, 0), each: e,
-      note: Object.entries(e).map(([k, n]) => `${k} ${n}`).join(', ') };
+      note: Object.entries(e).map(([k, n]) => `${k} ${n}${r.heap?.[k] ? ` (${r.heap[k]} MB kept)` : ''}`).join(', ') };
   }
   static dungeon(r: Readings, f: (d: NonNullable<Read['dungeon']>) => number): Reading {
     const each = this.each(r.countries, c => c.seed, c => c.dungeon ? f(c.dungeon) : Infinity);

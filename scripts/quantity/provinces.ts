@@ -4,25 +4,44 @@ import type { PlaySession } from '../../src/session/play-session';
 import { Countries } from '../../src/world/countries';
 import { Provinces } from '../../src/world/provinces';
 import { TalkWay } from '../../test/support/talk-way';
+import { Journey } from '../../src/session/journey';
 
 // The authored adventures a life enters (the owner, 1 December: all of them are provinces of the first country,
 // reachable on foot, and nothing had led an aim-following life to one; the reference town's leads, RegionGates.leads).
 // A five-expedition life (QuantityExpeditions.lives), come home from its fifth: what is seen on the first town's
 // green (s1) asked of the one it is asked of there, as a player who reads the sign does, then the aim it gives
 // followed by its gold alone (whoever bars the road fought), nothing else chosen for its words, until the way in is
-// reached or nothing leads on. Read: the provinces installed in the life (Frontier.province),
-// whatever brought it there.
+// reached or nothing leads on. Then home by the shortest way to the green, where the next sign stands once the way in
+// before it is reached, and that one followed too: `leads` of them a life (OR-5820). Read: the provinces whose way in
+// the life reached by a lead, not one its road happened to cross (s4's road to Leaven crossed Wrayford's).
+// And the heap the life keeps at its end, after a collection (about 6 MB a module installed), in MB.
 export class QuantityProvinces {
   static readonly most = 16;
-  static async enter(s: PlaySession): Promise<number> {
-    if (s.campaign.running && this.standing(s)) {
-      try { await this.led(s); } catch (e) { console.error(`provinces: ${(e as Error).message}`); }
+  static readonly leads = 3;
+  static heap: Record<string, number> = {};
+  static async enter(s: PlaySession, seed = ''): Promise<number> {
+    const entered = new Set<string>();
+    for (let n = 0; n < this.leads && s.campaign.running && this.standing(s); n++) {
+      let reached: string | undefined;
+      try { reached = await this.led(s); } catch (e) { console.error(`provinces: ${(e as Error).message}`); }
+      if (!reached) { break; }
+      entered.add(reached);
+      if (n + 1 < this.leads && !await this.home(s)) { break; }
     }
-    return this.entered(s);
+    Bun.gc(true);
+    this.heap[seed] = Math.round(process.memoryUsage().heapUsed / 1e6);
+    return entered.size;
   }
-  static entered(s: PlaySession): number {
-    const ours = new Set(Countries.provinces.map(c => Provinces.install(c.id)));
-    return s.campaign.installed.filter(m => ours.has(m)).length;
+  // Home to the first town's green by the shortest way the world joins them, a way at a time, what bars it fought.
+  private static async home(s: PlaySession): Promise<boolean> {
+    const green = 'region__s1_green';
+    try {
+      for (const [passage, to] of Journey.way(s.campaign.world, s.campaign.world.one('at', 'party')!, green)) {
+        await s.leg(`go(${passage},${to})`);
+        if (!this.standing(s) || s.campaign.world.one('at', 'party') !== to) { return false; }
+      }
+    } catch (e) { console.error(`provinces home: ${(e as Error).message}`); return false; }
+    return s.campaign.world.one('at', 'party') === green;
   }
   private static standing(s: PlaySession): boolean {
     return s.campaign.world.test({ kind: 'call', name: 'able', args: ['party'] });
@@ -39,18 +58,19 @@ export class QuantityProvinces {
     }
     return undefined;
   }
-  private static async led(s: PlaySession): Promise<void> {
+  // The lead seen asked and its aim followed: the province whose way in was reached, if it was.
+  private static async led(s: PlaySession): Promise<string | undefined> {
     const r = new Runner(s);
     let said = await this.go(r, r.said('look'), 'region__s1_green');
     // Come home in the dark, nothing on the green is seen until first light.
     const light = this.seen(s) ? undefined : TalkWay.rows(said).find(x => /^Wait until first light/.test(x.label));
     if (light) { said = await this.act(r, said, light); }
     const lead = this.seen(s);
-    if (!lead) { return; }
+    if (!lead) { return undefined; }
     said = await this.go(r, said, s.campaign.world.one('at', lead.who)!);
     const about = Countries.provinces.find(c => c.id === lead.country)!.lead!.about;
     const way = await TalkWay.find(r, said, o => this.plain(o.label).endsWith(`about ${about}`));
-    if (!way.o) { return; }
+    if (!way.o) { return undefined; }
     said = await this.act(r, way.said, way.o);
     const aim = `region__${Provinces.room(lead.country)}_lead_aim`;
     const followed = await r.ask(JSON.stringify({ follow: aim }));
@@ -60,9 +80,10 @@ export class QuantityProvinces {
       // Whoever bars the road is fought, as the five expeditions' company fights what it meets.
       const rows = TalkWay.rows(said), next = rows.find(x => x.aspects.includes('undertaking'))
         ?? rows.find(x => /^Attack /.test(x.label)) ?? rows.find(x => /^Take your leave/.test(x.label));
-      if (!next) { return; }
+      if (!next) { break; }
       said = await this.act(r, said, next);
     }
+    return s.campaign.world.one('at', 'party') === gate ? lead.country : undefined;
   }
   private static plain(text: string): string { return text.replace(/[‘’]/g, "'"); }
   private static async go(r: Runner, said: Said, place: string): Promise<Said> {

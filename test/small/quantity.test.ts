@@ -164,4 +164,8 @@ describe('the quantity gate', () => {
     expect([read('answered').value, read('answered').note.startsWith('s0 1, s4 2, s7 3')]).toEqual([2, true]);
     expect(read('routine').value).toBe(50);
   });
+  it('reads the provinces the town\'s leads take each life into, summed, with the heap each life keeps (OR-5820)', () => {
+    const r = Reckon.entered({ ...fixed, entered: { s0: 1, s4: 3, s7: 2 }, heap: { s0: 360, s4: 345, s7: 367 } });
+    expect([r.value, r.note]).toEqual([6, 's0 1 (360 MB kept), s4 3 (345 MB kept), s7 2 (367 MB kept)']);
+  });
 });

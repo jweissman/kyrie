@@ -14,6 +14,8 @@ export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; 
   lives?: Record<string, Trip[]>;
   // The authored adventures each of those lives enters after its fifth return (QuantityProvinces).
   entered?: Record<string, number>;
+  // And the heap each of those lives keeps at its end, in MB (about 6 MB a module installed).
+  heap?: Record<string, number>;
   // The five expeditions on s0 made as each of the core's callings beside the warrior (QuantityExpeditions.callings).
   callings?: Record<string, Trip[]>;
   takes?: { id: string; take: number }[]; painted?: Painted[] }
@@ -141,7 +143,8 @@ export class QuantityMeasures {
     // nothing had led an aim-following life into one; RegionGates.leads, scripts/quantity/provinces.ts).
     { id: 'entered', label: '10. Authored adventures the five-expedition lives enter, led by the first town', kind: 'up',
       why: 'the first town gives one grounded lead per province once the company is back from the deep, and a life that '
-        + 'follows its aim is led into the province; the lives s0, s4 and s7, summed; may only rise', read: 'entered' },
+        + 'follows its aim is led into the province, then home for the next, three leads a life (a province its road only '
+        + 'crosses not counted); the lives s0, s4 and s7, summed; may only rise', read: 'entered' },
     // Pointless wandering on the reference game (the owner's playtest of 27 November, OR-1500:
     // scripts/quantity/leads.ts), over twenty lives (the core's four callings, warrior, mage, thief and monk, each
     // begun for each of the reference town's five reasons) on s0; fifteen until the monk joined (28 November, OR-2090).

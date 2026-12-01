@@ -22,6 +22,7 @@ import { QuantityMeasures, type Measure, type Reading, type Readings } from './m
 import { QuantityWalks } from './walks';
 import { QuantityDelver } from './delver';
 import { QuantityExpeditions } from './expeditions';
+import { QuantityProvinces } from './provinces';
 import { QuantityCallings } from './callings';
 import { QuantityLeads } from './leads';
 import { QuantityPainted } from './painted';
@@ -59,6 +60,7 @@ export class Quantity {
       r.takes = lives.takes;
       r.lives = lives.lives;
       r.entered = lives.entered;
+      r.heap = { ...QuantityProvinces.heap };
       console.error('expeditions');
     }
     if (groups.includes('callings')) { r.callings = await QuantityCallings.run(); console.error('callings'); }
