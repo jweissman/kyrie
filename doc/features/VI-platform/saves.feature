@@ -10,6 +10,13 @@ Feature: Saving and loading
     Test: keeps where the company stands, the hour and what it has done, across a save
 
   @OR-525 @P1 @requirement
+  Scenario: Saved anywhere in the reference loop and opened again, the life never put down; its record replays to the same digests
+    Spec: test/save-restore-loop.test.ts
+    In: the reference loop saved and opened again
+    Test: is, from every save, the life never put down; and its record replays to the same digests
+    Sources: BRIEF §5C, "save/restore consistency and deterministic replay"; the critical path's sixth gate (save,
+      restore and replay across the prepared start and the first expedition)
+
   Scenario: Restoration, carried as a beta commitment at alpha's close (trust-contracts.md
     Wanted: Restoration, carried as a beta commitment at alpha's close (trust-contracts.md: "to do") and never filed:
       a saved world resumed whole (knowledge, perception, the journey under way, the undertaking, the frame and the
