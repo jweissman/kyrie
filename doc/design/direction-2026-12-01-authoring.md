@@ -94,6 +94,43 @@ SONYA. You are a strange one.
 - **Headers** are `SCENE` (talk in turns), `SITUATION` (a predicament with choices), and later `EVENT` (something
   that happens when its head holds) and `QUEST` (an aim with its steps, each a page id).
 
+### The idioms of script, and the seams (the owner, 1 December, later still)
+
+The surface is required, not optional. It should feel like writing a script, so that authors can think
+cinematographically. Where a script idiom asks for something the engine cannot yet hold, the format shows the seam
+instead of hiding it. Each idiom:
+
+| Idiom | Written | Becomes |
+|---|---|---|
+| **Slugline** (a setting indicator) | `INT. THE STONE HORN, TAPROOM — NIGHT` | the page's place and its when (time of day, weather, inside or out): a guard, and the resting scene's painting hint |
+| **Narration** | a `*…*` paragraph, any length | told once, by its senses. Prose ratchets apply line by line, so a long block must earn its length (composition by contrast) |
+| **Parenthetical** | `SONYA (grinning).` | how the line is said: the portrait's mood where one exists, else told |
+| **Off-screen and voice-over** | `DIEGO (O.S.)`, `SONYA (V.O.)` | heard, not seen: the line's sense is sound (the narratology of 1 December) |
+| **Transition** | `LATER.`, `CUT TO: <slugline>`, `-> id` | time passes (a wait), or the company is moved, or the scene goes on to a page |
+| **Beat** | `PROTAGONIST: ...` | a silence: the player waits and the scene goes on |
+| **Camera** | `CLOSE ON the ledger.` | a painting or focus hint where the engine has one. Otherwise a seam |
+| **Montage, intercut** | `MONTAGE —` … | a seam today: several places and times at once |
+
+**Seams, reported.** Compiling a script also yields its **seam report**: every line the engine can only fictionalise.
+That covers a narration claiming a present change the world doesn't write, a camera move with no hint to carry it, a
+montage, and an interstitial with no act. Each is listed with the engine capability it asks for. A seam is allowed
+(told things may exceed the simulation when framed as told), but it is counted. The report files itself as the
+adventure's friction, so the register learns from every script what authors reach for and the engine lacks.
+
+**Prose first.** A scene file is almost all words, so the prose rules (the first-hour ratchets, at most three
+sentences a turn, no compound clauses, a sense to every sentence) are checked on the line the author wrote, as they
+write it. The format is a quality instrument as much as an authoring one.
+
+**The rubric, measured on 1 December** over `data/adventures` (78,234 lines of Kyr in 740 files):
+- Topics (22% of lines), Actions (26%) and Rules (16%) use only script-simple statements in 93%, 96% and 98% of
+  their blocks. Those statements are say, assert, retract, increase, decrease, set, move and a check; guards stay Kyr,
+  inline.
+- People, places, passages and things (20%) are cast and sets.
+- The ontology (relations, queries, kinds, measures: 8.5%) stays Kyr or Mercy.
+- What needs Kyr: recurring time (`Every`, 271 blocks), nested conditions (80), dice and draws (53), counting (36).
+- **First estimate:** 85–90% of adventure Kyr expressible as script. It is a heuristic over statements, and the port
+  below confirms or refutes it.
+
 ### The real experiment
 
 The owner's question: could 80% of the Kyr and TypeScript that adventures need become short scripts like these? That
