@@ -1332,7 +1332,7 @@ Also kept, without comment: memberOf, awake, slain, itemKind, ownedItem, knows, 
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 29 | 63 | 20 | 5 | 5 | 9 |
+| 29 | 64 | 20 | 5 | 6 | 9 |
 
 #### member, item, itemkind, fact
 
@@ -1423,6 +1423,20 @@ Someone or something in a place of an area, however deep ("within(party, cherret
 *Kyr · relation(group); relation(group)* · `rule:world_core.yields`
 
 A fight with a band its author says yields (Initially Assert yields(lads).) is a bout, not a killing: it is over at the first fall, and whoever fell gets up. Beaten, the band is routed; the company beaten is yielded to it. A band that breaks runs once half of it is down, and is routed. An author whose fight waits on the band's fall reads routed (the band stays able), and gives it a refuge to go to (Fair Weather's FWR-17, the Quiet in the Sky's QIS-04, the cold review's REV-16). Any other band fights to the death.
+
+#### forewarned
+
+*Kyr · relation(group, group)* · `rule:world_core.forewarned`
+
+A company told of a band before it goes to meet it (the deep's newcomers, as a town has it) meets it ready, as one that drew it out and waited for it does (inhabitants.kyr's awaits; Environment), for as long as the band stands.
+
+#### forewarning_over
+
+*Kyr · rule* · `rule:world_core.forewarning_over`
+
+> When: forewarned(?c, ?g); not (able(?g))
+
+> Then: Retract forewarned(?c, ?g).
 
 #### granted, grantedUntil
 

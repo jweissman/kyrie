@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 553 pins (522 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 884 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 553 pins (522 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 889 live rows, 295 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1294,7 +1294,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 6 met · 19 wanted · 18 defects
+- **Narration** · represented · 7 met · 22 wanted · 18 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1316,6 +1316,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-3133 P1: The axe carried on through the corpus, by how often a line is read (the owner, 29 November: "we…
   - direction OR-4001 P3: Show dice rolls, a setting (the owner, 20 November: "I'd prefer 'how it fell' to be a global…
   - requirement OR-4570 P1: Every answer a talk shows held to three sentences, not only the first hour's tables:…
+  - requirement OR-4912 P2: A perception is told only where the character's perception reaches it: the engine scans the lines…
+  - requirement OR-4913 P2: A sure perception is marked as sure (the owner's 'deep blue', 1 December): a line the character…
+  - requirement OR-4914 P2: Speech is rendered verbatim by every client (the owner's narratology, 1 December): what someone…
 - **Voices and dialogue** · represented · 1 met · 4 wanted · 1 defects
   - ○ two people of different callings and peoples answer the same question in distinct registers
   - requirement OR-362 P2: Voices and dialogue: the capability as its pins hold it (two people of different callings and…
@@ -1399,7 +1402,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Kyr and Deem
 
-- **Authoring forms and their lint** · represented · 8 met · 31 wanted · 15 defects
+- **Authoring forms and their lint** · represented · 8 met · 31 wanted · 17 defects
   - requirement OR-1370 P1: A reference in the symbol table has only its containing declaration's position, not the…
   - requirement OR-1371 P1: The symbol table's reference walker does not yet inventory every name-bearing field or bind every…
   - requirement OR-700 P1: Kyr's compiler as binding authority: every declaration and reference has one identity, kind,…
