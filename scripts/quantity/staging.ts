@@ -37,6 +37,18 @@ export class QuantityStaging {
       }
     }
     await d.walk(s, 'region__s1_shop');
+    // And food to go down with (OR-5442: below is hungry work, a ration within the hour of each descent and every six
+    // hours there), bought of the shop's sacks as goods, a ration at a time, up to `provision`.
+    for (let i = 0; i < 6 && this.rations(s) < this.provision; i++) {
+      const buy = d.ids(s).find(id => id.startsWith('buy_goods(rations,'));
+      if (!buy || !await d.act(s, buy)) { break; }
+    }
+  }
+  // How many rations the company goes down with, at most: the careful player's two (none: a company that does not
+  // provision, test/economy-teeth's contrast).
+  static provision = 2;
+  private static rations(s: PlaySession): number {
+    return s.campaign.world.number({ kind: 'call', name: 'quantity', args: ['party', 'rations'] });
   }
   // How many of a kind the company carries; whether the purse holds its price where it is sold in the town.
   private static count(s: PlaySession, kind: string): number {

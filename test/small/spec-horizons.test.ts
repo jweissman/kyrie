@@ -73,7 +73,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 278 → 279: an act's watch carried by its transition (lang6-1201, OR-5381), on the kernel.
 // 279 → 280: who says the words after an act carried by its transition (lang6-1201, OR-5382), on the kernel.
 // 280 → 281: a row led and passed over giving its place (boredom-1201, OR-5440), on the inhabitants.
-const kept = { horizon: 281, rules: 89 };
+// 281 → 282: below is hungry work (boredom-1201, OR-5442), on needs.
+const kept = { horizon: 282, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
