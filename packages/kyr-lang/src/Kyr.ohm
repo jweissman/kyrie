@@ -4,7 +4,7 @@
 // it on KyrCore, whose names, literals, Deem slots and typed parameters it reads with; KyrQuick follows it.
 Kyr <: KyrEffect {
   Module = "Module" ident string "{" Declaration* "}"
-  Declaration = Kind | LocalKind | LocalSpecies | Relation | Measure | Query | Verb | Entity | Initial | Goal | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Situation | Stage | Use | During | Milestone | Company | ItemDecl | HazardDecl
+  Declaration = Kind | LocalKind | LocalSpecies | Relation | Measure | Query | Verb | Entity | Initial | Goal | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Riddle | Situation | Stage | Use | During | Milestone | Company | ItemDecl | HazardDecl
   Place = "Place" ident string "is" ident PlaceParent? PlaceGrid? PlaceShelter? PlaceDepth? PlaceAlias? "."
   PlaceShelter = "outdoors" | "indoors" | "underground" | "elsewhere"
   PlaceDepth = integer "down"
@@ -109,6 +109,27 @@ Kyr <: KyrEffect {
   MatterUntil = MatterCondition? "."
   MatterCondition = "until" Predicate
   OccasionCloses = "Closes" string "."
+  // A riddle put by someone, its answers, one right; its own states the riddle's (see Riddles).
+  Riddle = "Riddle" RiddleHead "{" RiddleBody
+  RiddleHead = ident RiddleWho string RiddleWhen
+  RiddleWho = "with" ident
+  RiddleWhen = "when" Predicate RiddleUntil
+  RiddleUntil = "until" Predicate
+  RiddleBody = RiddleAsks RiddleAnswer+ RiddleRest
+  RiddleRest = RiddleRecall? RiddleAgain? RiddleEnd
+  RiddleEnd = RiddleWrong RiddleSolved "}"
+  RiddleAsks = "Asks" string RiddleTeaches
+  RiddleTeaches = "teaches" ident "."
+  RiddleAnswer = "Answer" ident string RiddleSays
+  RiddleSays = RiddleRight? string "."
+  RiddleRight = "rightly"
+  RiddleRecall = "Recall" ident string RiddleBy
+  RiddleBy = "by" Call string RiddleOtherwise
+  RiddleOtherwise = "otherwise" string "."
+  RiddleAgain = "Again" ident string RiddleGrounds
+  RiddleGrounds = "when" Predicate string "."
+  RiddleWrong = "Wrong" "teaches" ident "."
+  RiddleSolved = "Solved" "{" Consequence* "}"
   // What holds over every declaration within (a phase of an ordered sequence: a scene of a play) said once.
   // A situation of the library staged at a place, its roles bound, its tables drawn by its identity (see Stagings).
   Stage = "Stage" StageHead StageBody
