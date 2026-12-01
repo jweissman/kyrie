@@ -34,6 +34,9 @@ import { ReferenceOrigins } from './reference-origins';
 export interface OriginManifest {
   id: string; title: string; binder: string; source: string; choice: string;
   background?: string; coin?: number; gear?: string[]; kinds?: string[];
+  // The lives it is drawn for where the past is not asked (see CreationFlow.circumstance): by calling, by standing
+  // (unsaid: every one; a hero's is the standing unchosen).
+  fits?: { callings?: string[]; standings?: string[] };
   // What is carried in place of the background's trade when another is chosen, so that what the story says the
   // protagonist can do is so (a scribe reads the old script; one who is not carries the brothers' glossary).
   otherwise?: string[];
@@ -44,7 +47,7 @@ export interface OriginManifest {
 // An origin as the creation page offers it; with the background it makes the protagonist, if it makes one.
 // kinds: the kinds of past whose lives begin so, beyond its own background's (see CreationFlow.circumstance).
 export interface OriginChoice { id: string; title: string; choice: string; background?: string; kinds?: string[];
-  opening?: OriginOpening }
+  fits?: OriginManifest['fits']; opening?: OriginOpening }
 // What an origin is bound to in one world: the words its text is filled with, the entities it imports (with their
 // types), and where the protagonist begins.
 export interface OriginBound { values: Record<string, string>; imports: Record<string, [string, string]>; start: Start }
@@ -78,7 +81,8 @@ export class Origins {
       const opening = bound && OriginOpenings.of(this.fill(o.source, bound.values), o.manifest.title, vocabulary);
       return bound ? [{ id: o.manifest.id, title: o.manifest.title, choice: this.fill(o.manifest.choice, bound.values),
         ...opening ? { opening } : {}, ...o.manifest.background ? { background: o.manifest.background } : {},
-        ...o.manifest.kinds ? { kinds: o.manifest.kinds } : {} }] : [];
+        ...o.manifest.kinds ? { kinds: o.manifest.kinds } : {},
+        ...o.manifest.fits ? { fits: o.manifest.fits } : {} }] : [];
     });
   }
   // Where an origin begins a life in this country, if it can.
@@ -117,14 +121,15 @@ export class Origins {
   }
   // The origin's module, written against this world, for the campaign to install after the region.
   // opening: a stock opening the life begins in first, whose after-template says what the origin tells in place of its
-  // first watches' lines (see StockOpenings).
+  // first watches' lines (see StockOpenings). life: the protagonist as made, whose meeting on the way in is its own
+  // (see meeting).
   static write(o: Loaded, at: { region: Region; placements: Placement[]; protagonist: string; root: string;
-    files: Record<string, string>; opening?: StockOpening })
+    files: Record<string, string>; opening?: StockOpening; life?: CreatureGenerationContext })
     : { request: BundleRequest; start: Start; coin: number } | undefined {
     const bound = this.bind(o.manifest.binder, at.region, at.placements);
     if (!bound) { return undefined; }
     const values = { ...bound.values, protagonist: Origins.said(at.protagonist) };
-    const prologue = this.prologue(bound, at.region);
+    const prologue = this.prologue(bound, at.region, this.meeting(at.region, o.manifest.id, at.life));
     if (prologue) { bound.imports.inn = prologue.inn; }
     const names = Object.keys(bound.imports), dir = `${at.root}/origin`;
     at.files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: 'origin.kyr', rules: ['world'],
@@ -147,11 +152,34 @@ export class Origins {
   }
   // A life that begins on the way into a town meets something going on there first (see OriginPrologue), its people
   // going on to the town's inn.
-  private static prologue(bound: Bound, region: Region): { lines: string[]; inn: [string, string] } | undefined {
-    const s = region.settlements.find(x => x.id === bound.start.approach?.settlement);
-    if (!s || !bound.imports.approach || !SettlementWriter.rooms(region, s).taproom) { return undefined; }
-    const lines = OriginPrologue.lines(RegionKey.of(region), { approach: 'approach', inn: 'inn', home: s.name, folk: region.ancestry });
+  private static prologue(bound: Bound, region: Region, key: string)
+    : { lines: string[]; inn: [string, string] } | undefined {
+    const s = this.wayIn(bound, region);
+    if (!s) { return undefined; }
+    const lines = OriginPrologue.lines(key, { approach: 'approach', inn: 'inn', home: s.name, folk: region.ancestry });
     return lines.length ? { lines, inn: this.inn(s) } : undefined;
+  }
+  // The town a life begun so comes into by a way in with an inn, where someone is met first (see OriginPrologue).
+  private static wayIn(bound: Bound, region: Region): Settlement | undefined {
+    const s = region.settlements.find(x => x.id === bound.start.approach?.settlement);
+    return s && bound.imports.approach && SettlementWriter.rooms(region, s).taproom ? s : undefined;
+  }
+  // Who a life begun by this origin meets first, on its way in (the meeting's option: carter, poacher, pedlar), if it
+  // comes in by one: what its first scene is, beside where it begins.
+  static met(origin: OriginManifest, region: Region, placements: Placement[], life?: CreatureGenerationContext)
+    : string | undefined {
+    const bound = this.bind(origin.binder, region, placements);
+    return bound && this.wayIn(bound, region) ? OriginPrologue.drawn(this.meeting(region, origin.id, life))?.option
+      : undefined;
+  }
+  // What the meeting on the way in is drawn by: for a life made at creation (born under a sign), the country, the
+  // reason for coming and who the life is, so that two lives in one country meet two different things (the owner, 30
+  // November: "we really need to add variation"); for a life scripted without one (a spec's, a recorded walk's), the
+  // country alone, as it always was.
+  static meeting(region: Region, origin: string, life?: CreatureGenerationContext): string {
+    const key = RegionKey.of(region);
+    return life?.sign ? `${key}:${origin}:${[life.name, life.raceId, life.classId, life.standing ?? '', life.sign].join('|')}`
+      : key;
   }
   private static inn(s: Settlement): [string, string] { return [`region.${s.id}_taproom`, 'place']; }
   // A name as it can stand in the module's text: no braces (which would name an entity, or be filled again as a

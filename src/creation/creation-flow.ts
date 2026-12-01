@@ -13,6 +13,7 @@ import { CreationReview, type Reviewed } from './creation-review';
 import { Presses, type Press } from '../presentation/press';
 import { CreationOffers } from './creation-offers';
 import { StandingCallings } from './standing-callings';
+import { Circumstances } from './circumstances';
 
 // One card of a step: what it is, in a few words and a sentence, the group it is shown under (a trade's kind), and why
 // it cannot be taken, where it cannot (a way an elf may not take).
@@ -226,11 +227,12 @@ export class CreationFlow {
     const kind = this.past ? this.kindOf(this.member.backgroundId) : undefined;
     // A life begins so for its own background's kind of past, and for any its manifest names (`kinds`).
     const own = kind ? origins.filter(o => o.kinds?.includes(kind)
-      || (o.background && this.kindOf(o.background) === kind)) : [];
+      || (o.background && this.kindOf(o.background) === kind))
+      : Circumstances.drawing(this.setting) ? Circumstances.fitting(this.setting, this.member) : [];
     if (!own.length) { return origins[0]!.id; }
     const m = this.member, key = `${this.setting.title}|${m.raceId}|${m.classId}|${m.backgroundId ?? ''}|${m.pronouns ?? ''}`;
     const n = [...key].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
-    return own[n % own.length]!.id;
+    return own[kind ? n % own.length : Circumstances.drawn(key, m, own.length)]!.id;
   }
   // A step's cards in the order it leads with them, where it has more than four: of peoples, those of this country
   // (its names are theirs); of kinds of life, those best suited to the calling (as a trade of the kind is chosen);

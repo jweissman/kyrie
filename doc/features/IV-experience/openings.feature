@@ -59,6 +59,32 @@ Feature: Openings
     In: the undercroft, opened in the reference country
     Test: is begun only when asked: the country keeps its own start
 
+  Scenario: begins twenty lives on s0 in many first scenes and first acts, none of them every other life's
+    Spec: test/small/opening-drawn.test.ts
+    In: the opening, drawn
+    Test: begins twenty lives on s0 in many first scenes and first acts, none of them every other life's
+
+  Scenario: begins the same life the same way, and a life scripted without a sign meets what its country meets
+    Spec: test/small/opening-drawn.test.ts
+    In: the opening, drawn
+    Test: begins the same life the same way, and a life scripted without a sign meets what its country meets
+
+  Scenario: makes every answer of every meeting a choice that later play reads
+    Spec: test/small/opening-drawn.test.ts
+    In: the opening, drawn
+    Test: makes every answer of every meeting a choice that later play reads
+
+  @OR-4730 @P2 @requirement
+  Scenario: More meetings on the way in, from the kits and situations
+    Wanted: More meetings on the way in, drawn from the kits and situations (data/kits, data/situations) rather than
+      written for the road: three meetings (the wagoner, the poacher's boy, the pedlar) and five reasons for coming
+      give nine first scenes in twenty lives on s0 (test/small/opening-drawn's ratchet). A debt's and the brothers'
+      lives begin under a roof, with no meeting, and walking on from a meeting changes nothing later play reads.
+    Status: open
+    How: decompose a kit's opening beat (the toll-road's toll, the tinker's cart, the bounty's notice) into a meeting
+      section of data/origins/prologue.kyrt's shape; raise the ratchet as each lands.
+    When: open-1130's follow-on, Game
+
   @OPR-06 @P2 @requirement
   Scenario: Names of the opening from mixed tongues
     Wanted: Names of the opening from mixed tongues
