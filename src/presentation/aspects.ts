@@ -11,7 +11,8 @@ export class Aspects {
     // The aim the player follows: what it names, a way toward it, the journey set out on it, its own people.
     advance: 'undertaking', named: 'undertaking', toward: 'undertaking', about: 'undertaking', bound: 'undertaking', kin: 'undertaking',
     danger: 'danger', warned: 'danger',
-    spoils: 'payoff', owed: 'payoff', means: 'payoff', companion: 'companionship', help: 'companionship',
+    // A telling that moves its hearer to act is what the company gains by what it learned (CL-31: see Telling).
+    spoils: 'payoff', owed: 'payoff', means: 'payoff', sways: 'payoff', companion: 'companionship', help: 'companionship',
     // Something to learn is a question whose answer teaches (asked). A sign seen, or a thing not looked at yet, or the
     // first try at a way barred is worth a look, and something to learn only where the act it is led for teaches (see
     // of): petting the grey dog for its sign, heaving the portcullis up, had been drawn blue (the atlas study: AT-01).

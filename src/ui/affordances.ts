@@ -259,7 +259,7 @@ export class Affordances {
     const next = this.next(s, r, learned, fresh), joining = leaves.find(c => r.schema.get(c.command!) === 'recruit')
       ?? leaves.find(c => r.willing?.has(c.command!) && !r.done.has(c.command!));
     const whys: Why[] = [...answer ? ['answer' as const] : [], ...named ? ['named' as const] : [], ...kin ? ['kin' as const] : [],
-      ...held ? ['held' as const] : [],
+      ...held ? ['held' as const] : [], ...Leaves.swaying(s, fresh).whys,
       // What the aim followed waits on, done here (the dead man's box, found, taken up): the aim's own next step,
       // before what else it is (the box had been led as spoils, and the gold gone on into the cave: the owner, 12
       // November).
@@ -291,7 +291,7 @@ export class Affordances {
       ...looked ? { unlooked: looked.command! } : {}, ...person ? this.owedFor(s, leaves, screen) : {},
       ...Leaves.sign(s, { opener: this.command(opener), looked, leaves, r }),
       // The place's own act within (AT-07: the cart in the ditch lit worth a look, and nothing inside it).
-      ...Leaves.own(leaves, r),
+      ...Leaves.own(leaves, r), ...Leaves.swaying(s, fresh).leaves,
       ...Object.fromEntries(needs.flatMap(n => n.choice?.command ? [[n.why, n.choice.command]] : [])) };
     const base = { subject: s.id, kind: person ? 'talk' as const : 'act' as const, r };
     return [this.candidate(opener, { ...base, whys: [...whys, ...needs.map(n => n.why)], leaves: within, notes: {
@@ -302,7 +302,7 @@ export class Affordances {
     // (the priest led for his job had stood for his care of the wounded, the innkeeper for a bed); else what the
     // company needs of them.
     ...!answer && (kin || named || held) && asked ? { for: asked.command! }
-      : !answer && moving[0] ? { for: moving[0].command! }
+      : !answer && moving[0] ? { for: moving[0].command! } : !answer && within.sways ? { for: within.sways }
         : !answer && needs[0]?.choice?.command ? { for: needs[0].choice.command } : {} })];
   }
   // What pays the company, said to someone with something for it now (see Owed): the act inside their talk's payoff.

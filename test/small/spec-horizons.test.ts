@@ -56,7 +56,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 262 → 263: a device claimed by its author (lang2-1201, OR-4910), on the kernel.
 // 263 → 264: a perception scanned by the character's (lang2-1201, OR-4912), on probing.
 // 264 → 265: speech verbatim in every client (lang2-1201, OR-4914), on the kernel.
-const kept = { horizon: 265, rules: 89 };
+// 265 → 266: a telling that moves someone (cl31-1201, CL-31), on the kernel.
+const kept = { horizon: 266, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

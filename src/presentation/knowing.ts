@@ -1,6 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import { type Call, type Operator, ModuleWriter, ObservationText, type World } from 'kyr-lang';
 import { Outcome } from './outcome';
+import { Telling, type Moved } from './telling';
 import { PlayerView, type PlayerSnapshot } from './player-view';
 import { PlayerRevision } from './player-revision';
 
@@ -98,6 +99,13 @@ export class Knowing {
     return Outcome.foreseen(this.world, action, this);
   }
   teaches(action: Operator): boolean { return this.taught(action).length > 0; }
+  // What a telling would move whoever hears it to do, as the company could foresee it (see Telling: CL-31).
+  moved(action: Operator): Moved | undefined { return Telling.moved(this.world, action, this); }
+  sways(action: Operator): boolean { return !!this.moved(action); }
+  // Both, as the screen's grouping reads them (ChoiceGrouping: Choice.teaches, Choice.sways).
+  get foresight(): { teaches: (a: Operator) => boolean; sways: (a: Operator) => boolean } {
+    return { teaches: this.teaches.bind(this), sways: this.sways.bind(this) };
+  }
   // Whether one who could be fought here lets the company be, as it shows (tolerates the company): no threat to it.
   // Read of the world as it stands, without working out what is perceived (so a leg's reading costs no perception).
   static tolerates(campaign: Campaign, group: string): boolean {

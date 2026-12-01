@@ -115,7 +115,7 @@ export class Attest {
   // flag, which the engine sets), and that it pays the company (Owed, the screen's paying).
   static reply(g: Projected | undefined, c: Choice, paying: readonly string[] = []): Witness[] {
     const id = c.command ?? c.id, pays = !!c.command && paying.includes(c.command.replace(/\(.*$/, ''));
-    const own = [...c.teaches ? ['knowledge' as const] : [], ...pays ? ['payoff' as const] : []];
+    const own = [...c.teaches ? ['knowledge' as const] : [], ...pays || c.sways ? ['payoff' as const] : []];
     // Where the glance grounds its claims (Grounds), what the act itself would teach or pay is drawn only as grounded
     // there (Grounds.replies): an act the grounds name nothing for raises nothing, so that no fold over it claims what
     // the act's own row could not (a search on the old ride had folded blue into Something else… in the strict

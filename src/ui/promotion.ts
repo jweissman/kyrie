@@ -71,7 +71,8 @@ export class Promotion {
     toward: [1, 4], held: [1, 5],
     deeper: [1, 6],
     hungry: [2, 0], hurt: [2, 1], night: [2, 2], exposed: [2, 3],
-    companion: [3, -3], spoils: [3, -2], owed: [3, -2], means: [3, -1], life: [3, 0], own: [3, 1], sign: [3, 2],
+    companion: [3, -3], spoils: [3, -2], owed: [3, -2], sways: [3, -2],
+    means: [3, -1], life: [3, 0], own: [3, 1], sign: [3, 2],
     // Whoever is spoken to leads after one who would come along, a payment, what was won (CL-49).
     talking: [3, -1.5], asked: [3, 3],
     unlooked: [3, 4], wonder: [3, 0],

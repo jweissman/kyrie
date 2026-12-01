@@ -34,6 +34,8 @@ export interface Act {
   // Whether doing it teaches the company something (its action's success is that it knows a fact): what is said to
   // someone that tells, drawn as knowledge where they are marked for it (the owner's player report, 12 November).
   teaches?: boolean;
+  // Whether saying it would move whoever hears it to act on what the company has learned (Telling: CL-31).
+  sways?: boolean;
   // What the action's author says it means, shown before it is chosen.
   about?: string;
   // How the company knows enough to put it, a topic about something in particular (TopicGrounds, OR-1680): "from the

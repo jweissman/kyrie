@@ -51,6 +51,9 @@ export type Why =
   // Someone with something for the company now: thanks that pay, a payment owed (see Owed). The talk with them is a
   // payoff, as the act inside it is (the owner, 18 November: the wagoner's thanks green, and nothing outside said so).
   | 'owed'
+  // Someone who would act on what the company tells them, a thing it can say only because it learned it (the reeve,
+  // told how Mardle counts the droves: CL-31; see Telling).
+  | 'sways'
   // Someone who could join the company: willing now, or with something to be asked that would make them so.
   | 'companion'
   // A way about a settlement or site not yet taken.

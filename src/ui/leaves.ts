@@ -39,6 +39,13 @@ export class Leaves {
   // to the look's and was drawn as the aim's (test/speaking-door-business). Nor a try done already: at Redkeep's
   // speaking door the gold had stayed on "Push and pull at it", pushed, and pushed again (the gold-follower's walk
   // stopped there, 24 November): its safe tries spent, the look at it is the step and nothing inside it is gold.
+  // Something to say to someone that would move them to act, a thing the company can say only because it learned it
+  // (Telling): its reason, green, and the act within it is for. The reeve told how Mardle counts the droves had stood
+  // under her talk with no reason, behind two questions that would teach (cold play 3: CL-31).
+  static swaying(s: SceneSubject, fresh: Choice[]): { whys: Why[]; leaves: Candidate['leaves'] } {
+    const c = s.kind === 'person' ? fresh.find(x => x.sways)?.command : undefined;
+    return c ? { whys: ['sways'], leaves: { sways: c } } : { whys: [], leaves: {} };
+  }
   static tries(c: Choice, whys: Why[], r: Pick<Reading, 'done'>): { leaves?: Candidate['leaves'] } {
     const first = c.command ? undefined : Attending.all(c.children ?? [])
       .find(k => k.command && !k.disabled && !k.grave && !k.risk && !r.done.has(k.command))?.command;

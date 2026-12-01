@@ -70,7 +70,8 @@ export interface GroupingContext {
   worn?: Set<string>;
   // Whether an act would teach the company something it could foresee (Knowing.teaches: the knowledge boundary's
   // door, OR-527): what it would know after it that it does not now.
-  teaches?: (action: Operator) => boolean;
+  // And whether a telling would move whoever hears it to act (Knowing.sways: CL-31).
+  teaches?: (action: Operator) => boolean; sways?: (action: Operator) => boolean;
   // How the company knows enough to put a topic, in a few words (TopicGrounds, OR-1680).
   ground?: (action: Operator) => string | undefined;
 }
@@ -296,21 +297,21 @@ export class ChoiceGrouping {
     return { until: time[0] === today ? time[1]! : `${time[1]!} tomorrow` };
   }
   // The act itself: its command, or why it cannot be done now; and what kind of act it is, either way.
-  private static withheld(row: Row, teaches?: (action: Operator) => boolean) {
+  private static withheld(row: Row, { teaches, sways }: Pick<GroupingContext, 'teaches' | 'sways'>) {
     const does = row.action.schema ?? row.action.id;
     const targets = Object.entries(row.action.bindings ?? {}).filter(([k]) => !['actor', 'site'].includes(k))
       .map(([, v]) => v);
     return { ...row.wanting ? { disabled: row.wanting } : { command: row.choice.id }, does,
       ...targets.length ? { targets } : {},
       ...row.action.movement || ChoiceGrouping.rules[does]?.moves ? { moves: true } : {},
-      ...teaches?.(row.action) ? { teaches: true } : {} };
+      ...teaches?.(row.action) ? { teaches: true } : {}, ...sways?.(row.action) ? { sways: true } : {} };
   }
   private static place(out: Grouped, row: Row, context: GroupingContext) {
     const { choice, action } = row;
     const bound = Object.entries(action.bindings ?? {}).filter(([k]) => !['actor', 'site'].includes(k))
       .map(([, v]) => context.names.get(v) ?? '').filter(Boolean);
     const minutes = context.world ? ActionTime.minutes(action, context.world) : choice.time * 10;
-    const leaf = { ...ChoiceGrouping.withheld(row, context.teaches), minutes,
+    const leaf = { ...ChoiceGrouping.withheld(row, context), minutes,
       ...ChoiceGrouping.until(action, minutes, context.world),
       ...(action.description ? { about: action.description } : {}),
       ...(row.by?.length && !context.solo ? { by: row.by } : {}),

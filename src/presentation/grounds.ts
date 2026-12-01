@@ -103,7 +103,7 @@ export class Grounds {
     for (const sub of scene.subjects) {
       for (const c of GroundWords.all(sub.choices).filter(x => x.command && !x.children?.length)) {
         const aspects: Aspect[] = [...c.teaches ? ['knowledge' as const] : [],
-          ...paying.has(c.command!.replace(/\(.*$/, '')) ? ['payoff' as const] : []];
+          ...paying.has(c.command!.replace(/\(.*$/, '')) || c.sways ? ['payoff' as const] : []];
         if (aspects.length) { this.put(k, { ...this.said(c, sub.id), aspects }); }
       }
     }

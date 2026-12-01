@@ -8,6 +8,7 @@
   "src/ui/known-country.ts": "the projector's knowledge of the country: places told of and seen from afar, ways told, land looked out over, wayfinding, the places aims name (KnownCountry.of; OR-741's first slice, ways and destinations)",
   "src/presentation/company-senses.ts": "the projector's senses: what the company is capable of, where those it could perceive along its ways stand and the ways on as it would find them, whom it knows by name, which of it brings what a sight wants noticing, which things perceived grow, and each observation as written (CompanySenses; OR-741's slice of narration and perception)",
   "src/presentation/outcome.ts": "the projector's prospective reading: what an offered act would teach (Outcome.foreseen, asked through Knowing; Outcome.taught, the whole world's, for the diagnostic tools)",
+  "src/presentation/telling.ts": "the projector's prospective reading of a telling: whom a thing the company learned would move to act, and what rule of the world it wakes (Telling.moved, asked through Knowing.moved and Knowing.sways; CL-31)",
   "src/presentation/player-revision.ts": "the player revision's key: the world compared by identity, never read (PlayerRevision.of)",
   "src/presentation/campaign-reading.ts": "the campaign reading's key (the player revision's campaign part): the world compared by identity, never read (CampaignReading.of)",
   "src/cli/runner-fidelity.ts": "diagnostic: promise fidelity, an act tried in a copy of the world; nothing of it is shown",

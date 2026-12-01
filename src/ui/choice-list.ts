@@ -23,7 +23,8 @@ export interface Choice {
   // What kind of act it is, and what it is done to or with (see Act.does, Act.targets).
   does?: string; targets?: string[];
   // Whether doing it takes the company somewhere, or teaches it something (see Act.moves, Act.teaches).
-  moves?: boolean; teaches?: boolean;
+  // And whether saying it would move whoever hears it to act, by what the company has learned (see Telling: CL-31).
+  moves?: boolean; teaches?: boolean; sways?: boolean;
   // A way about the settlement or site the company is in, however long it takes (see ExitRow).
   local?: boolean;
   // What cannot be undone by it: the page says so, and asks again, before it is done.
@@ -309,7 +310,7 @@ export class ChoiceList {
     return { id, label, tone, ...(a.command ? { command: a.command } : {}), ...(note ? { note } : {}),
       ...(a.minutes ? { minutes: a.minutes } : {}), ...(about ? { about } : {}),
       ...(a.risk ? { risk: true } : {}), ...(a.gutters ? { gutters: a.gutters } : {}),
-      ...(a.roused ? { roused: a.roused } : {}),
+      ...(a.roused ? { roused: a.roused } : {}), ...(a.sways ? { sways: true } : {}),
       ...(a.disabled ? { disabled: a.disabled } : {}),
       ...(a.does ? { does: a.does } : {}), ...(a.targets ? { targets: a.targets } : {}),
       ...(a.moves ? { moves: true } : {}), ...(a.teaches ? { teaches: true } : {}),

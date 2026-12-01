@@ -1151,7 +1151,8 @@
        "pins": [
         "Choice & Consequence › Branching at multiple scales",
         "Choice & Consequence › Visible consequence tracking",
-        "Choice & Consequence › A consequence that turns on the world"
+        "Choice & Consequence › A consequence that turns on the world",
+        "Choice & Consequence › A telling that moves someone"
        ],
        "default": true,
        "rows": [

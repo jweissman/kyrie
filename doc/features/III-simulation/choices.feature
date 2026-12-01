@@ -34,6 +34,31 @@ Feature: Choices that change what follows
     In: Choice & Consequence › A consequence that turns on the world
     Test: does what the world as it stands makes of one act, and says so in its own words
 
+  Scenario: is not offered before the company knows what it would tell, and is once it does
+    Spec: test/features/choice/a-telling-moves.pin.test.ts
+    In: Choice & Consequence › A telling that moves someone
+    Test: is not offered before the company knows what it would tell, and is once it does
+
+  Scenario: finds the reeve's act it would cause, with a witness of the evidence, the telling and the act
+    Spec: test/features/choice/a-telling-moves.pin.test.ts
+    In: Choice & Consequence › A telling that moves someone
+    Test: finds the reeve's act it would cause, with a witness of the evidence, the telling and the act
+
+  Scenario: is led with for that reason, green, grounded on what the company learned, and first in her talk
+    Spec: test/features/choice/a-telling-moves.pin.test.ts
+    In: Choice & Consequence › A telling that moves someone
+    Test: is led with for that reason, green, grounded on what the company learned, and first in her talk
+
+  Scenario: settles its write, and the next frame shows the world changed, the same row and mark in the terminal
+    Spec: test/features/choice/a-telling-moves.pin.test.ts
+    In: Choice & Consequence › A telling that moves someone
+    Test: settles its write, and the next frame shows the world changed, the same row and mark in the terminal
+
+  Scenario: claims no consequence when said again
+    Spec: test/features/choice/a-telling-moves.pin.test.ts
+    In: Choice & Consequence › A telling that moves someone
+    Test: claims no consequence when said again
+
   @OR-355 @P2 @requirement
   Scenario: Choices that change what follows
     Wanted: Choices that change what follows: the capability as its pins hold it (tells a choice's outcome in its own

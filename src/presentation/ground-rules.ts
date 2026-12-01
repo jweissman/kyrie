@@ -5,6 +5,7 @@ import { Knowing } from './knowing';
 import { Undertakings } from './undertakings';
 import { CompanySenses } from './company-senses';
 import { PlayerView, type PlayerSnapshot } from './player-view';
+import { PlayerFrame } from './player-frame';
 import type { Aspect, Ground, Mark, Signal, Source, Why } from './glance-types';
 
 // What one claim of an indicator stands on (the Atlas epistemology census, 28 November): for each aspect an act is
@@ -117,7 +118,11 @@ export class GroundRules {
       ? { source: 'perception', signal: 'inferred', said: 'a closer look would tell you something' } : undefined;
   }
   private static gained(at: GroundsAt, c: Claim, whys: readonly Why[]): Made | undefined {
-    const who = c.subject ?? this.op(at, c.command ?? c.choice)?.speaker, name = who && this.name(at, who);
+    const op = this.op(at, c.command ?? c.choice), who = c.subject ?? op?.speaker, name = who && this.name(at, who);
+    // A thing the company learned, told to someone it would move to act (Telling, CL-31): known by what it learned.
+    const row = c.command ? PlayerFrame.of(at.campaign).row(c.command) : undefined;
+    const moved = row && this.knowing(at).moved(row.action);
+    if (moved) { return { source: 'memory', signal: 'inferred', said: `${name ?? 'they'} would act on what you know` }; }
     if (whys.includes('spoils')) {
       return { source: 'inference', signal: 'inferred', said: `${name ?? 'they'} would buy what you carry` };
     }

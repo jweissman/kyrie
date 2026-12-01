@@ -4,6 +4,7 @@ import { Outcome } from './outcome';
 import { AimAdvances } from './aim-advances';
 import { PlayerFrame, type FrameRows } from './player-frame';
 import { Undertakings } from './undertakings';
+import { Knowing } from './knowing';
 import type { Promoted } from './glance-types';
 
 // What the company has come to say or to settle with someone, by what saying it does, never by its words: what bears
@@ -23,7 +24,9 @@ export class TalkWeight {
       && c.call.name.replace(/^.*__/, '') === 'willing' && c.call.args[0] === r.action.speaker));
     const telling = rows.filter(r => (r.action.success ?? []).some(c => c.kind === 'assert' && c.call.name === 'knows'
       && leads.has(c.call.args[1] ?? '')));
-    return new Set([...bearing, ...[...joining, ...telling].map(r => r.choice.id), ...sought]);
+    // And a thing the company can say only because it learned it, that would move whoever hears it (CL-31: Telling).
+    const knowing = Knowing.of(campaign), swaying = rows.filter(r => knowing.sways(r.action));
+    return new Set([...bearing, ...[...joining, ...telling, ...swaying].map(r => r.choice.id), ...sought]);
   }
   // The questions that make an aim of a lead (see asked), by id: the talk leads with them (TalkFocus).
   static sought(campaign: Campaign, rows: FrameRows = PlayerFrame.of(campaign).spoken): string[] {
