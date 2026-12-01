@@ -133,6 +133,8 @@ export interface Observation {
   by?: string;
   // The sense it reaches the company by, where its author says (by smell): see Senses.
   sense?: Sense;
+  // How hard it is to notice (a difficulty: dc_fair): told only where the company's watch meets it (OR-4912).
+  against?: string;
   // Another observation it is told in place of, while it holds (see Superseded): lowered as the module is joined.
   instead?: string;
 }

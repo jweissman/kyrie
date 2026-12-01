@@ -14,7 +14,7 @@ import { ModuleWriter, type Change, type Module, type ArenaAbility, World, Earne
 import { Burden } from '../rules/burden';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
-import { PartyCapabilities } from './party-capabilities';
+import { CreatureCapabilities } from './creature-capabilities';
 import { Advancement } from '../rules/advancement';
 import { Perks, type PerkContext } from '../rules/perks';
 import { Environment } from './environment';
@@ -29,7 +29,7 @@ export interface Declared {
   callings: Map<string, string[]>; ancestries: Map<string, string[]>;
 }
 // What the module declares, with the world the projection reads what holds now from (see `set`).
-interface Scope extends Declared { world: World; catalog: ItemCatalog; at?: PerkContext }
+export interface Scope extends Declared { world: World; catalog: ItemCatalog; at?: PerkContext }
 // The player's company read again only for where it has come (see project).
 export interface Partly { actor: CampaignActor; moved: boolean; environment: boolean }
 // A materialized planning view. CreatureStore remains authoritative for health and personal currency.
@@ -38,7 +38,7 @@ export class CreatureFacts {
   static readonly written = ['capable', 'memberOf', 'companion', 'awake', 'needsCare', 'ownedItem', 'wearing', 'proficient', 'canTrain',
     'treatable', 'relieves', 'canCast', 'able', 'dead', 'quantity', 'swappable', 'company', 'improvable', 'learnable',
     'brings', 'featOpen', 'skillOpen', 'temperament', 'fallen', 'slain', 'craft', 'levelOf', 'hasCalling', 'learned', 'levelDrained',
-    'hasAncestry', 'earned'];
+    'hasAncestry', 'earned', 'keenness'];
   static readonly crafts = ['wild', 'roads', 'mechanisms', 'shadows', 'healing', 'faith', 'learning', 'earth', 'arms',
     'water', 'stage', 'trade', 'court', 'margins'];
   // Every relation or measure a projection writes or reads besides the creatures (see Projection).
@@ -55,7 +55,7 @@ export class CreatureFacts {
   // lit torch (PL-09). A save that differs only in these is brought up to date, not refused.
   // So too what everyone outside the company could wield, which is no longer said (Mission 21).
   // So too the surfaces a company has earned (Earned), which a save from before them never said.
-  static readonly revised: ReadonlySet<string> = new Set(['needsCare', 'proficient', 'earned']);
+  static readonly revised: ReadonlySet<string> = new Set(['needsCare', 'proficient', 'earned', 'keenness']);
   // A saved world's creature facts as the creatures project them: the same, or stale; anything else is refused.
   static saved(world: World, actors: CampaignActor[], store: CreatureStore): 'same' | 'stale' {
     const different = this.changes(world, actors, store);
@@ -68,8 +68,9 @@ export class CreatureFacts {
     for (const actor of actors) {
       const members = actor.members.map(id => store.peek(id)), environment = Environment.of(world, actor.id);
       const placed: Scope = { ...scope, ...environment ? { at: { environment } } : {} };
-      const part = actor === partly?.actor ? [...partly.environment ? this.capabilities(actor, members, placed) : [],
-        ...partly.moved ? this.earning(actor, members, scope) : []] : undefined;
+      const part = actor === partly?.actor
+        ? [...partly.environment ? CreatureCapabilities.of(actor, members, placed) : [],
+          ...partly.moved ? this.earning(actor, members, scope) : []] : undefined;
       if (part) { changes.push(...part); continue; }
       changes.push(...this.group(actor, members, placed));
       if (scope.has.has('memberOf')) {
@@ -169,7 +170,7 @@ export class CreatureFacts {
     return { ...this.declared(world.module), world, catalog }; }
   // What the company as a whole can do and is: its skills, who brings each, whether it can act, and its coin.
   private static group(actor: CampaignActor, members: Creature[], scope: Scope): Change[] {
-    const changes: Change[] = this.capabilities(actor, members, scope), { has, references } = scope;
+    const changes: Change[] = CreatureCapabilities.of(actor, members, scope), { has, references } = scope;
     for (const c of has.has('improvable') ? members : []) {
       const open = c.state.hp > 0 && (c.state.advances?.qualities ?? 0) > 0;
       changes.push({ kind: open ? 'assert' : 'retract', call: ModuleWriter.call('improvable', references.get(c.id)!) });
@@ -192,28 +193,6 @@ export class CreatureFacts {
     }
     changes.push({ kind: 'set', call: ModuleWriter.call('quantity', actor.id, 'gold'),
       value: ModuleWriter.number(members.reduce((sum, c) => sum + c.state.gold, 0)) });
-    return changes;
-  }
-  // Its skills, and who of it brings each: what it carries and is, on the ground it stands on (at).
-  private static capabilities(actor: CampaignActor, members: Creature[], scope: Scope): Change[] {
-    const changes: Change[] = [], { has, capabilities, references, at, world, catalog } = scope;
-    // What each member brings, read once for all the capabilities (OR-5000), and only where one is asked.
-    const bearings = PartyCapabilities.bearings(catalog, members, !!capabilities.length && (has.has('capable') || has.has('brings')));
-    if (has.has('capable')) {
-      // What it carries, or what it has been granted for a while (see core.kyr's granted).
-      const granted = has.has('granted') ? new Set(world.related('granted').filter(r => r.args[0] === actor.id)
-        .map(r => r.args[1]!)) : new Set<string>();
-      for (const capability of capabilities) {
-        const held = PartyCapabilities.hasBy(catalog, capability.id, bearings, at) || granted.has(capability.id);
-        changes.push({ kind: held ? 'assert' : 'retract', call: ModuleWriter.call('capable', actor.id, capability.id) });
-      }
-    }
-    for (const c of has.has('brings') ? bearings : []) {
-      for (const capability of capabilities) {
-        changes.push({ kind: PartyCapabilities.bringsBy(catalog, capability.id, c, at) ? 'assert' : 'retract',
-          call: ModuleWriter.call('brings', references.get(c[0].id)!, capability.id) });
-      }
-    }
     return changes;
   }
   private static done(members: Creature[]): Set<unknown> {

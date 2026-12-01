@@ -477,7 +477,7 @@ export class GlanceStage {
       <p className="life" data-subject={life.subject} data-id={life.id}>
         {/* Its first sentence, the one the scene's budget counts (SceneBudget: three in all; the owner, 17 November:
             an arrival had told eight and scrolled); the rest is the place's, for a deliberate look. */}
-        <span className="said"><Told.Said text={life.text} /></span>
+        <Told.Sure app={app} text={life.text} /><span className="said"><Told.Said text={life.text} /></span>
       </p>
     );
   }

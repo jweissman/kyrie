@@ -242,7 +242,7 @@ Kyr <: KyrEffect {
   RuleAgain = "again" string RuleThen*
   RuleThen = "then" string
   RuleTeaches = "teaches" ident
-  Observation = "Observe" ident Anchor ObservationInstead? ObservationAbout? ObservationAspect? ObservationSense? ObservationBy? "when" Predicate string ObservationTeaches? "."
+  Observation = "Observe" ident Anchor ObservationInstead? ObservationAbout? ObservationAspect? ObservationSense? ObservationBy? ObservationAgainst? "when" Predicate string ObservationTeaches? "."
   // Told in place of another while it holds (QTC-A25).
   ObservationInstead = "instead" "of" ident
   ObservationAbout = "of" term
@@ -252,6 +252,9 @@ Kyr <: KyrEffect {
   ObservationSense = "by" Sense
   Sense = "sight" | "sound" | "smell" | "touch" | "taste" | "beyond"
   ObservationBy = "noticed" "by" ident
+  // How hard it is to notice (dc_fair): told only where the company's watch, its keenest one's perception, meets it
+  // (OR-4912); met by a wide margin, it is sure (OR-4913).
+  ObservationAgainst = "against" ident
   ObservationTeaches = "teaches" ident
   Kind = "Kind" ident "."
   LocalKind = "Kind" ident string KindBody

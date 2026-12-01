@@ -48,6 +48,9 @@ export interface Exchange { said?: string; lines: ExchangeLine[]; notes: string[
 export interface Leaf {
   heading?: { kind: 'opening' | 'country' | 'chapter'; title: string };
   situation: string[]; presence: string[]; changed: string[]; exchange?: Exchange; shelter?: Shelter; roll?: string;
+  // What the company is sure of, as told (a line its watch beats by a wide margin: OR-4913), for every client to mark
+  // wherever it tells it (see Sure).
+  sure?: string[];
   // The place at a glance (SceneBudget: three sentences, typed by what each observation is; Mission 21): what the
   // page and the terminal tell of situation and presence, and what they hold for a deliberate look, whole sentences in
   // the place's order. situation and presence above stay whole, for what reads the place entire.
@@ -110,7 +113,10 @@ export class Narrator {
       && !echoed.has(Narration.sentence(l.text)) && !toldAs.has(l.id)), defs);
     const lines = known && told?.moved ? this.recalled(campaign, all, defs) ?? all : all;
     const credited = lines.map(l => ({ ...l, text: this.noticed(campaign, Narrator.def(defs, l.id), l.text) }));
-    const paragraphs = this.paragraphs(credited, defs), situation = paragraphs.map(p => p.text);
+    // What the company is sure of (OR-4913) stands alone, and the leaf names it for every client to mark.
+    const certain = new Set(screen.observed.filter(o => o.sure).map(o => o.id)), sure = credited
+      .filter(l => certain.has(l.id)).map(l => FictionalTime.prose(l.text));
+    const paragraphs = this.paragraphs(credited, defs, certain), situation = paragraphs.map(p => p.text);
     // What a thing looks like is not told again with it when the place has just said it (a wonder, told as the place).
     const placed = situation.join(' ');
     // What was seen on coming here and is gone by the time the page is drawn (a word chalked on a gate, whose seeing
@@ -147,7 +153,7 @@ export class Narrator {
     const glanced = Charge.held(SceneBudget.glanced(budget, !!told && !told.moved && !!exchange
       && (exchange.lines.length > 0 || exchange.notes.length > 0)), first);
     const leaf = this.set({ ...chapter ? { heading: { kind: 'chapter' as const, title: chapter.title } } : {},
-      situation: [...situation, ...gone], presence, changed: fresh, glanced,
+      situation: [...situation, ...gone], presence, changed: fresh, glanced, ...sure.length ? { sure } : {},
       ...exchange ? { exchange } : {}, ...shelter ? { shelter } : {}, ...told?.moved ? { moved: true } : {},
       ...journey.length ? { journey } : {}, ...seen.roll && presence.includes(seen.roll) ? { roll: seen.roll } : {},
     });
@@ -242,6 +248,7 @@ export class Narrator {
         ...leaf.glanced.unsaid ? { unsaid: leaf.glanced.unsaid.map(t => Typography.curl(t)) } : {},
         ...leaf.glanced.stayed ? { stayed: true as const } : {} } } : {},
       presence: leaf.presence.map(t => Typography.curl(t)), changed: leaf.changed.map(t => Typography.curl(t)),
+      ...leaf.sure ? { sure: leaf.sure.map(t => Typography.curl(t)) } : {},
       ...e ? { exchange: { ...e, lines: e.lines.map(l => ({ ...l, text: Typography.curl(l.text) })),
         ...e.said ? { said: Typography.curl(e.said) } : {} } } : {} };
   }
@@ -267,12 +274,14 @@ export class Narrator {
   // The lines one installation tells of its own place run on as one paragraph; a feature or a sign stands alone.
   // Paragraphs, each with its observations as parts and what each is (its facets), for the scene's budget (see
   // SceneBudget.typed).
-  private static paragraphs(lines: { id: string; text: string }[], defs: Map<string, Observation>):
-  { text: string; parts: { text: string; teaches?: string; aspect?: string }[] }[] {
+  private static paragraphs(lines: { id: string; text: string }[], defs: Map<string, Observation>,
+    certain: ReadonlySet<string> = new Set()): { text: string; parts: { text: string; teaches?: string;
+    aspect?: string }[] }[] {
     const out: { text: string; from: string; parts: { text: string; teaches?: string; aspect?: string }[] }[] = [];
     for (const line of lines) {
       const def = Narrator.def(defs, line.id), text = FictionalTime.prose(line.text);
-      const runs = !def?.aspect || def.aspect === 'fixture' || def.aspect === 'weather' || def.aspect === 'ambience';
+      const runs = !certain.has(line.id)
+        && (!def?.aspect || def.aspect === 'fixture' || def.aspect === 'weather' || def.aspect === 'ambience');
       const from = runs && line.id.includes('__') ? line.id.split('__')[0]! : '';
       const prior = out.at(-1);
       const part = { text, ...def?.teaches ? { teaches: def.teaches } : {},

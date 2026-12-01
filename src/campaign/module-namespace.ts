@@ -170,7 +170,8 @@ export class ModuleNamespace {
         place: o.place.startsWith('?') ? o.place : this.entities[o.place]!, when: this.predicate(o.when),
         ...o.from ? { from: this.entities[o.from] ?? o.from } : {},
         text: this.text(o.text), ...(o.teaches ? { teaches: this.entities[o.teaches]! } : {}),
-        ...(o.about ? { about: this.entities[o.about] ?? o.about } : {}) })),
+        ...(o.about ? { about: this.entities[o.about] ?? o.about } : {}),
+        ...(o.against ? { against: this.entities[o.against] ?? o.against } : {}) })),
       ...original.semantic ? { semantic: original.semantic.map(r => this.semantic(r)) } : {},
       initial: original.initial.map(c => this.change(c)), goal: this.predicate(original.goal),
       actions: definition.schemas!.map(a => this.action(a)) };

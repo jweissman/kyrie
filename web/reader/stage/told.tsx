@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { AimSaid } from '../../../src/presentation/aim-said';
 import type { Exchange, Frame } from '../../../src/creation/protocol';
 import type { ToldPart } from '../../../src/frame/scene-told';
+import { Sure } from '../../../src/presentation/sure';
 import type { ReaderApp } from '../reader-app';
 import type { Travel } from '../../../src/frame/menu-model';
 import { Typography } from '../../../src/presentation/typography';
@@ -50,8 +51,8 @@ export class Told {
         : <Told.Happened exchange={p.exchange} {...p.said ? { said: true } : {}} ready={ready} app={app} />;
       case 'place': return !p.lines.length ? <>{here}</> : p.recall
         ? <><p className="recall"><Told.Said text={p.lines[0]!} /></p>{here}</>
-        : <div className="establish"><p><Told.Said text={p.lines[0]!} /></p>{here}
-          {p.lines.slice(1).map((l, i) => <p key={i}><Told.Said text={l} /></p>)}</div>;
+        : <div className="establish"><p><Told.Sure app={app} text={p.lines[0]!} /><Told.Said text={p.lines[0]!} /></p>{here}
+          {p.lines.slice(1).map((l, i) => <p key={i}><Told.Sure app={app} text={l} /><Told.Said text={l} /></p>)}</div>;
       case 'presence': return <Told.Presence lines={p.lines} quiet={!!p.quiet} />;
       case 'changed': return <Told.Changed lines={p.lines} />;
       default: return null;
@@ -63,6 +64,11 @@ export class Told {
       <p className="label">Since you were last here</p>
       {lines.map((l, i) => <p key={i}><Told.Said text={l} /></p>)}
     </div>;
+  }
+  // The mark beside a line the company is sure of (Sure, OR-4913: the engine's leaf names it): a small still sign in
+  // the margin, its words as every line's.
+  static Sure({ app, text }: { app: ReaderApp; text: string }) {
+    return Sure.of(app.state.frame?.leaf, text) ? <span className="sure-mark" aria-label="sure">{Sure.sign}</span> : null;
   }
   // Words as the author set them: curled, and a run marked *so* in italics (Typography.spans), its stars gone; a plain
   // client gives the words alone (Typography.plain).
@@ -109,9 +115,10 @@ export class Told {
     const looking = app.state.exploring === 'look';
     return <div className="setting" data-region="setting" data-held={p.held.length || undefined}>
       {(brief && !looking || !looking && Told.room() < ToldLines.sentences ? p.lines.slice(0, 1) : p.lines).map((l, i) =>
-        <p key={i} className={i ? undefined : 'lead'}><Told.Said text={l} /></p>)}
+        <p key={i} className={i ? undefined : 'lead'}><Told.Sure app={app} text={l} /><Told.Said text={l} /></p>)}
       {!brief && <Told.Presence lines={p.presence} quiet={false} />}
-      {looking && p.held.map((h, i) => <p key={`h${i}`} className="held"><Told.Said text={h} /></p>)}
+      {looking && p.held.map((h, i) => <p key={`h${i}`} className="held"><Told.Sure app={app} text={h} />
+        <Told.Said text={h} /></p>)}
     </div>;
   }
   // Who is about, as the engine tells it (what is said beside them, and the roll their likenesses show, left out).

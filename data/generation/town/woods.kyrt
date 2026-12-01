@@ -34,6 +34,9 @@
   Observe {t}_wood_burners_scene at {t}_wood_burners as fixture when true "A round clearing, black underfoot, ringed with old charcoal-hearths, a turf hut at its edge. Nobody has burned here for years.".
   Observe {t}_wood_wallow_scene at {t}_wood_wallow as fixture when true "A sunk place of mud among alders, their trunks rubbed bare and caked chest-high.".
   Observe {t}_wood_wallow_reek at {t}_wood_wallow as ambience by smell when true "It smells rank: boar, and old mud.".
+  // Told only to a keen eye (OR-4912): noticed against a difficulty by the company's watch, and sure where it beats it well.
+  Observe {t}_wood_wallow_bristles at {t}_wood_wallow as sign against dc_fair when true "Black bristles hang in the alder bark at waist height. The boar is big.".
+  Observe {t}_wood_wallow_bed at {t}_wood_wallow as sign against dc_hard when true "Bracken lies pressed flat under the far alders, a bed the boar keeps by day.".
   Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "Under the beeches the ground rises to a long mound. Great mossy stones lie fallen along it, set in a row once by {old}. Between two of them, steps of dressed stone go down into the dark. Cold air comes up them." teaches {t}_wood_door.
   Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "On one fallen stone beside the steps, {old} cut a mark: a door, drawn shut." teaches {t}_wood_mark.
   Entity {t}_wood_mark: fact "On a fallen stone beside the steps, {old} cut a door drawn shut.".
