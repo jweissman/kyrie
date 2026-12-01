@@ -12,6 +12,13 @@ describe('a kept game', () => {
     expect(packed.length).toBeLessThan(text.length / 5);
     expect(await SaveCodec.unpack(packed)).toBe(text);
   });
+  it('writes its base64 a run at a time, a turn of the loop between, as the whole would be written', async () => {
+    const bytes = Uint8Array.from({ length: SaveCodec.run * 9 + 7 }, (_, i) => (i * 7919) % 256);
+    let turns = 0;
+    const written = await SaveCodec.base64(bytes, () => { turns++; return Promise.resolve(); });
+    expect(written).toBe(Buffer.from(bytes).toString('base64'));
+    expect(turns).toBe(4);
+  });
   it('opens a plain save as it is', async () => {
     expect(await SaveCodec.unpack('{"checkpoint":{}}')).toBe('{"checkpoint":{}}');
   });
