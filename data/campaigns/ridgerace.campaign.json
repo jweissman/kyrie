@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Ridge Race",
+  "pitch": {
+    "heading": "The Ridge Race",
+    "text": "Thackrow's roofs touch from the tithe barn to the Minster, and on the second day of the fair the town races along the tops of them to a bronze cock. Whoever touches it may ask the town for one thing. A house on the course has been shut to the Race for nine years."
+  },
+  "modules": [
+    {
+      "id": "ridgerace",
+      "bundle": "../adventures/ridgerace/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

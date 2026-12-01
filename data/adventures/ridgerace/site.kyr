@@ -1,0 +1,74 @@
+Module ridgerace "The Ridge Race" {
+  Description "Thackrow, whose roofs touch from the tithe barn to the Minster, and the Ridgeway along them: a gable, a tanners' slope, a roof-garden of hives, a gap, a widow's attic and a bronze cock.".
+
+  Place country "the Thackrow country" is region within imbar.
+  Place town "Thackrow" is settlement within country at 0, 0.
+  Place ridge "the Ridgeway" is site within country at 1, 0.
+  Place arms_house "the Tilers' Arms" is building within town.
+  Place hollin_house "Mistress Hollin's house" is building within town.
+  Place hollin_upper "the floor above" is level within hollin_house.
+
+  Place road "the Thackrow road" is room within town at 0, 0 outdoors.
+  Place market "Thackrow market" is room within town at 1, 0 outdoors.
+  Place minster_yard "the Minster yard" is room within town at 2, 0 outdoors.
+  Place taproom "the taproom of the Tilers' Arms" is room within arms_house at 1, 1.
+  Place kitchen "Mistress Hollin's kitchen" is room within hollin_house at 0, 1.
+  Place attic "Mistress Hollin's attic" is room within hollin_upper at 0, 1.
+
+  Place tithe_gable "the tithe barn gable" is room within ridge at 0, 0 outdoors.
+  Place tanners_slope "the tanners' slope" is room within ridge at 1, 0 outdoors.
+  Place bee_terrace "the roof-garden" is room within ridge at 2, 0 outdoors.
+  Place minster_leads "the Minster leads" is room within ridge at 3, 0 outdoors.
+  Place cock_top "the top of the spire" is room within ridge at 4, 0 outdoors.
+
+  Passage gate "the town gate" is road between road and market taking 5 minutes.
+  Passage arms_door "the door of the Tilers' Arms" is door between market and taproom.
+  Passage hollin_door "Mistress Hollin's door" is door between market and kitchen.
+  Passage hollin_stair "the stair to the attic" is stair between kitchen and attic.
+  Passage rows "Cooper's Row" is path between market and minster_yard taking 10 minutes.
+  Passage sweeps_ladder "the sweeps' ladder" is ladder between market and tithe_gable.
+  Passage gable_way "along the barn ridge" is path between tithe_gable and tanners_slope taking 10 minutes.
+  Passage slope_way "over the slope" is path between tanners_slope and bee_terrace taking 10 minutes.
+  Passage flue_way "down the Larkins' flue" is crawl between tanners_slope and bee_terrace taking 20 minutes hidden until flue_known.
+  Passage gap_way "across the Gap" is path between bee_terrace and minster_leads taking 10 minutes.
+  Passage attic_window "Mistress Hollin's attic window" is doorway between bee_terrace and attic.
+  Passage attic_out "the attic's far dormer" is doorway between attic and minster_leads.
+  Passage minster_stair "the Minster's tower stair" is stair between minster_yard and minster_leads.
+  Passage spire_ladder "the spire ladder" is ladder between minster_leads and cock_top
+    opening when raceOn(party) "The spire ladder is chained at the foot until the flag falls.".
+
+  Entity ridge_law: fact "The Ridge Race is run from the tithe barn gable to the Minster's bronze cock, on the roofs alone. A runner whose foot touches the street is out of it.".
+  Entity onSlopeMark: fact "What stands on the tanners' slope on Race Day is drawn by the roofs themselves.".
+  Relation raceOn(group). Relation running(group). Relation entered(group). Relation grounded(group).
+  Relation raceWon(group). Relation fennWon(group). Relation hollinOpen(group). Relation hollinWants(group).
+  Relation forced(group). Relation fennStarted(group). Relation fennStalled(group). Relation fennHelped(group). Relation wishFenn(group). Relation fennOpened(group). Relation pipTold(group). Relation cakeTaken(group).
+  Relation wishPip(group). Relation wishPurse(group). Relation wishDoor(group). Relation wishCup(group).
+  Measure onSlope(entity). Measure fennAt(entity).
+  // What stands on the slope this Race Day is drawn when the module is installed: a placed world draws it too.
+  Initially Set onSlope(onSlopeMark) to (1d4).
+  // Fenn Peverel's time to the Cock, in watches from the start of the clock: the flag falls at 168.
+  Initially Set fennAt(onSlopeMark) to 182.
+
+  Discovery window_known "One house on the course has never had the Ridge across it: a grey shutter, a geranium on the sill.".
+  Discovery abel_known "Abel Hollin fell from his own gable nine years ago, going back for a boy who had slipped. Dorcas Hollin has shut her house to the Ridge since.".
+  Discovery fenn_known "Fenn Peverel goes round the Gap by the chimney stacks. He has not crossed it clean since the year Abel Hollin fell.".
+  Discovery flue_known "The Larkins' old flue runs under the tanners' slope from the third stack to the roof-garden.".
+
+  Observe road_scene at road when true "The road comes up between hayricks to a town with no streets to speak of: the roofs run together over the lanes, thatch and tile and turf, and on them, small and far up, people are walking.".
+  Observe market_scene at market when true "A square of cobbles under a sky of roofs. Ladders lean on every second wall. Above the Tilers' Arms a boy is asleep on a chimney with his boots in the air.".
+  Observe market_pre at market when not raceOn(party) "Bunting hangs from gable to gable. Somebody is chalking the course on the cobbles, and somebody else is rubbing it out.".
+  Observe taproom_scene at taproom when true "A low room of black beams. Tilers drink with their hats on, from habit.".
+  Observe yard_scene at minster_yard when true "The Minster's tower stands over a yard of flat graves. Its spire comes to a point against the sky, and on the point, very small, sits a bronze cock.".
+  Observe kitchen_scene at kitchen when true "A scrubbed kitchen with one chair set at the table and one against the wall. A geranium on the sill has been turned to face the room.".
+  Observe attic_scene at attic when true "A long attic under the thatch, swept bare. Two dormers face each other down its length, one shuttered grey, one open on the Minster leads. A man's boots stand side by side on a beam.".
+  Observe gable_scene at tithe_gable when true "The tithe barn's gable, steep as a book on a lectern, with a flagpole at its peak. From here the whole Ridgeway runs away across the roofs of Thackrow to the spire.".
+  Observe slope_pre1 at tanners_slope as sign when onSlope(onSlopeMark) == 1 and not raceOn(party) "Trestles are stacked at the slope's foot, and a bride's sister is pinning ribbons to the chimney: a wedding has booked the ridge-tiles for noon on Race Day, and the Ridge has never refused a wedding.".
+  Observe slope_pre2 at tanners_slope as sign when onSlope(onSlopeMark) == 2 and not raceOn(party) "The tanners' washing is going up chimney to chimney across the slope, on the one day of the year they will hang it in a runner's way. It is a point of honour.".
+  Observe slope_pre3 at tanners_slope as sign when onSlope(onSlopeMark) == 3 and not raceOn(party) "A goose-wife's flock is penned on the barn roof, loud, waiting to be driven home across the slope at about the hour of the Race, as every year it is not told not to be.".
+  Observe slope_pre4 at tanners_slope as sign when onSlope(onSlopeMark) == 4 and not raceOn(party) "A roof-mender's tar-pot steams by the chimney. The upper courses are to be done on Race Day morning, and have never once been done on any other.".
+  Observe slope_scene at tanners_slope when true "A long slope of grey tile above the tanneries, warm underfoot, smelling of bark and old leather.".
+  Observe terrace_scene at bee_terrace when true "Roofs here have been laid with turf, and the turf with thyme. Twelve straw hives stand in a row among the beans, humming to themselves.".
+  Observe leads_scene at minster_leads when true "Sheets of lead, silver with age, round the foot of the spire. The wind is much stronger than it was below.".
+  Observe cock_scene at cock_top when true "The spire's last yard. The bronze cock turns slowly on its spindle, and under it a cup is wired to the rail.".
+  Observe window_sight at bee_terrace as sign when not knows(party, window_known) "At the roof-garden's end a gabled house stands apart from the course, its attic window shuttered grey. The runners' chalk marks go round it." teaches window_known.
+}
