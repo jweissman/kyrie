@@ -118,11 +118,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place at a glance', () => {
   // Two lives, not three (a world begun is most of a case's cost): a desk's by the mouse, which goes on to Thorn Hole;
   // a tablet's and a phone's by touch, one life, the screen turned between them as a tablet is, everything after the
   // first arrival asked at each. On the earned stage (OR-1245): the lenses and who is here on the picture are earned.
+  // Begun as kite's brothers' errand (?origin=kin), at the bridge-foot: a life's reason for coming is its own.
   it.each([[[1440, 900]], [[1024, 1366], [390, 844]]] as [number, number][][])(
     'at %p %p: leads with three at most, keeps the rest a touch away, and is quiet', async (...sizes) => {
       const pointer = sizes[0]![0] !== 1440, [width, height] = sizes[0]!;
       const { page, errors, driver: d } = await MonoBrowser.page(browser, { width, height },
-        { site, pointer, query: '?world=kite' });
+        { site, pointer, query: '?world=kite&origin=kin' });
       const each = <T>(ask: () => Promise<T>) => Turned.each(page, sizes as [number, number][], async () => {
         await d.settle();
         return ask();

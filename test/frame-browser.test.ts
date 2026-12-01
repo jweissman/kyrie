@@ -47,10 +47,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
+  // Each life here begins as kite's brothers' errand (?origin=kin), at the bridge-foot with a brother there: a life's
+  // reason for coming is drawn by who it is (Circumstances), and the quick-started one's is a courier's elsewhere.
   it.each([[1440, 900], [390, 844]])('at %i by %i: never scrolls the page, names each person by their likeness, keeps leave in view',
     async (width, height) => {
       const { page, errors, driver } = await MonoBrowser.page(browser, { width, height },
-        { site, pointer: width < 500, query: '?world=kite' });
+        { site, pointer: width < 500, query: '?world=kite&origin=kin' });
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       await page.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
@@ -89,7 +91,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
   // foot of the page: neither the lower half left empty (M17-44) nor the words said squeezed out by eleven replies.
   it('at 820 by 1180: sits a conversation at the foot of the page, its words and its leave in view', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 820, height: 1180 },
-      { site, pointer: true, query: '?world=kite' });
+      { site, pointer: true, query: '?world=kite&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
