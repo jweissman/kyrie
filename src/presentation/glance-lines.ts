@@ -8,7 +8,7 @@ import type { Screen, TargetRow } from '../ui/screen-types';
 import { Typography } from './typography';
 import { Charge } from './charge';
 import { PlayerView } from './player-view';
-import type { CompanyRecall } from './company-recall';
+import { CompanyRecall } from './company-recall';
 import type { Arrival, Glance } from './glance-types';
 
 type Line = { id: string; text: string };
@@ -101,9 +101,12 @@ export class GlanceLines {
     // Nor what was only read or looked at (a receipt, a body under a cloth: something read in it is a reading of it),
     // which had been read out again on coming back to the landing (cold play 6, CL-55).
     const read = new Set([...defs.values()].filter(d => d.aspect === 'reading' && d.about).map(d => d.about!));
+    // Said on one return, it is not news on the next (OR-5444: the king's door "stands open" at every return to the
+    // antechamber, nine times in a walk).
+    const recall = CompanyRecall.of(campaign);
     return screen.observed.filter(o => changed.has(this.def(defs, o.id)?.about ?? '')
-      && !along.has(this.def(defs, o.id)?.about ?? '') && !read.has(this.def(defs, o.id)?.about ?? ''))
-      .map(o => FictionalTime.prose(o.text));
+      && !along.has(this.def(defs, o.id)?.about ?? '') && !read.has(this.def(defs, o.id)?.about ?? '')
+      && !recall.cameTo(o.text)).map(o => FictionalTime.prose(o.text));
   }
   // The place's lead line: in the dark, the dark, unless something here is heard or felt, which is told alone (the
   // undercroft's first frame had said "It is pitch dark. Without a light…" over the one sentence heard there, three
@@ -120,8 +123,18 @@ export class GlanceLines {
     if (!line) { return undefined; }
     const text = Typography.curl(FictionalTime.prose(line.text));
     const recalled = at.back && !dark && at.recall.saw(line.id);
-    return { id: line.id, text: recalled ? this.sentences(text)[0]! : this.trim(text) };
+    return { id: line.id, text: recalled ? this.recalled(text, at.recall.arrivals(screen.place.id)) : this.trim(text) };
   }
+  // Which of a place's sentences a return recalls (OR-5444: the wanderer on s0 heard "A quay of grey stone, green with
+  // weed…" fifteen times in 120 turns): the first, the first time it is come back to, and after that the next that
+  // stands alone, in turn, as a detail noticed again (one that leans on the sentence before it, "Its pillars…", does
+  // not), by how many times the company has come there; so that every client recalls the same.
+  static recalled(text: string, times: number): string {
+    const alone = this.sentences(text).filter((x, i) => i === 0 || !this.leaning.test(x));
+    return alone[Math.max(0, times - 1) % Math.max(1, alone.length)] ?? text;
+  }
+  private static readonly leaning = new RegExp('^(It|Its|It’s|They|Them|Their|He|She|His|Her|This|That|These|Those|Here'
+    + '|Beyond|Below|Above|Behind|Inside|Under|Over|Past|Then|And|But|Or|Each|One|Both)\\b');
   // In the dark, what its author wrote to be heard or felt in the dark here is told alone, not under "It is pitch
   // dark" (see sight): the place's telling as the narrator keeps it (Narrator.leaf), for every client that draws it
   // whole. A sound heard whatever the light (a deep's dwellers, heard from the next room) leaves the dark said.

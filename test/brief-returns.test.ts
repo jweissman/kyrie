@@ -8,7 +8,8 @@ import { Narrator } from '../src/presentation/narrator';
 import { ModuleWriter } from 'kyr-lang';
 
 // A place is told in full the first time the company comes to it; come back to, it is recalled by its first sentence,
-// and what is new in it is told under it (What Tessary Owes' W2, Low Water's 10: every return told as if for the first
+// the next time by its next (OR-5444: a detail noticed again, never the same line at every return), and what is new in
+// it is told under it (What Tessary Owes' W2, Low Water's 10: every return told as if for the first
 // time). The household: the lane, the yard, and the lane again.
 class Home {
   static async go(s: PlaySession, to: string) {
@@ -20,7 +21,7 @@ class Home {
   }
 }
 describe('a place come back to', () => {
-  it('is recalled by its first sentence, with what is new in it told under it', async () => {
+  it('is recalled by its first sentence, then its next, with what is new in it told under it', async () => {
     const s = await PlaySession.start('test/fixtures/household/household.campaign.json', 'h', NodeBundleSource.shared);
     const lane = 'The lane comes down between thorn hedges to the yard gate. Smoke from the kitchen chimney, and nobody about.';
     expect(Narrator.leaf(s.campaign, ScreenModel.build(s.campaign)).situation.join(' ')).toBe(lane);
@@ -33,7 +34,7 @@ describe('a place come back to', () => {
     const c = s.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('travelsWith', 'h__brother', s.campaign.playerActor!) }]));
     const yard = await Home.go(s, 'h__yard');
-    expect(yard.situation).toEqual(['The yard, swept.']);
+    expect(yard.situation).toEqual(['The cart-shed stands empty.']);
     expect(yard.changed).toEqual(['Wat’s old coat hangs on the cart-shed door, where he left it for Father.']);
   }, 60000);
 });

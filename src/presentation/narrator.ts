@@ -1,5 +1,4 @@
 import { NarratorWords } from './narrator-words';
-import { Sentences } from './sentences';
 import { FightSeen } from './fight-seen';
 import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-words';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
@@ -17,7 +16,7 @@ import { Prologue, type Opening, type Told as Opened } from './prologue';
 import { Succession } from './succession'; import { Readings } from './readings';
 import { Compass } from './compass'; import { Noted, type Note } from './noted';
 import { Likenesses } from './likenesses'; import { LensSubjects } from './lens-subjects';
-import { ToldOnce } from './told-once';
+import { ToldOnce } from './told-once'; import { CompanyRecall } from './company-recall';
 import { Glance } from './glance'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced';
 import { SceneBudget } from './scene-budget'; import { Voice } from '../narrative/voice';
 import { GlanceLines } from './glance-lines';
@@ -111,7 +110,7 @@ export class Narrator {
     const all = this.order(GlanceLines.heard(kept, defs, !!screen.dark)
       .filter(l => !changed.includes(FictionalTime.prose(l.text))
       && !echoed.has(Narration.sentence(l.text)) && !toldAs.has(l.id)), defs);
-    const lines = known && told?.moved ? this.recalled(campaign, all, defs) ?? all : all;
+    const lines = known && told?.moved ? this.recalled(campaign, all, defs, screen.place.id) ?? all : all;
     const credited = lines.map(l => ({ ...l, text: this.noticed(campaign, Narrator.def(defs, l.id), l.text) }));
     // What the company is sure of (OR-4913) stands alone, and the leaf names it for every client to mark.
     const certain = new Set(screen.observed.filter(o => o.sure).map(o => o.id)), sure = credited
@@ -129,7 +128,7 @@ export class Narrator {
       || Narrator.naming.test(p.id)).map(p => FictionalTime.prose(p.text)));
     const gone = told?.moved ? told.feedback.observations.filter(t => !placed.includes(t)
       && !screen.observed.some(o => FictionalTime.prose(o.text) === t) && !renamed.has(t)) : [];
-    const familiar = this.familiar(campaign, screen);
+    const familiar = this.familiar(campaign, screen, known && !!told?.moved);
     const seen = this.presence(screen, this.fought(campaign, told)), presence = seen.lines
       .filter(p => !echoed.has(Narration.sentence(p)) && !placed.includes(p)
       && !familiar.has(p));
@@ -221,12 +220,13 @@ export class Narrator {
   // and Low Water's 10: every return told as if for the first time). Anything else in it not told before, and it is
   // told in full.
   private static recalled<T extends { id: string; text: string }>(campaign: Campaign, lines: T[],
-    defs: Map<string, Observation>): T[] | undefined {
+    defs: Map<string, Observation>, place: string): T[] | undefined {
     const before = new Set(campaign.history.slice(0, -1).flatMap(e => (e.perceptions ?? []).map(p => p.text)));
     const lasting = lines.filter(l => !this.passing(Narrator.def(defs, l.id)));
     if (!lasting.length || lasting.some(l => !before.has(l.text))) { return undefined; }
-    const prose = FictionalTime.prose(lasting[0]!.text);
-    return [{ ...lasting[0]!, text: Sentences.first(prose) },
+    // Each return a sentence of it in turn, as the glance recalls it (GlanceLines.recalled, OR-5444).
+    const times = CompanyRecall.of(campaign).arrivals(place);
+    return [{ ...lasting[0]!, text: GlanceLines.recalled(FictionalTime.prose(lasting[0]!.text), times) },
       ...lines.filter(l => this.passing(Narrator.def(defs, l.id)))];
   }
   private static passing(def?: Observation): boolean { return ['weather', 'ambience'].includes(def?.aspect ?? 'fixture'); }
@@ -302,12 +302,14 @@ export class Narrator {
   }
   // What grows along the way is told where it is first met, not at every riverbank after: the follow-up review read
   // the same willows and meadowsweet again and again. It is still there to be gathered.
-  private static familiar(campaign: Campaign, screen: Screen): Set<string> {
+  // Nor, come back to a place, what a thing in it says of itself that was told before, unchanged (OR-5444: the king's
+  // door "stands open" at every return to the antechamber): a thing changed says so anew, and a look tells it whole.
+  private static familiar(campaign: Campaign, screen: Screen, back = false): Set<string> {
     const grows = CompanySenses.growing(campaign, screen.things.map(t => t.id));
-    if (!grows.size) { return new Set(); }
+    const told = screen.things.filter(t => grows.has(t.id) || back && !['person', 'creature'].includes(t.kind));
+    if (!told.length) { return new Set(); }
     const before = new Set(campaign.history.slice(0, -1).flatMap(e => (e.perceptions ?? []).map(p => p.text)));
-    return new Set(screen.things.filter(t => grows.has(t.id)).flatMap(t => t.says ?? [])
-      .filter(text => before.has(text)));
+    return new Set(told.flatMap(t => t.says ?? []).filter(text => before.has(text)));
   }
   private static seenBefore(campaign: Campaign): Set<string> {
     return new Set(campaign.history.slice(0, -1).flatMap(e => (e.perceptions ?? []).map(p => p.id)));
