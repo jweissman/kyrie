@@ -27,7 +27,7 @@ const fields = (form: string): string[] => {
 const silent: Record<string, string> = {};
 const dropped: Record<string, string> = {};
 // The ratchet on what the host alone executes: lowered as fields move to the reference or are lowered.
-const hostOnly = 82;
+const hostOnly = 80;
 const filed = (row: string) => readFileSync('doc/architecture/bugs.md', 'utf8').includes(`| ${row} |`);
 describe('what executes each field of Kyr', () => {
   it('has an entry for every field of every declaration form, and none for a field that is not', () => {

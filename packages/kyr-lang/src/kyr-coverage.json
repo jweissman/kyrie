@@ -96,8 +96,8 @@
     "against": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/local-observations.ts", "src/campaign/module-namespace.ts"]}
   },
   "Objective": {
-    "id": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
-    "when": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
+    "id": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-objectives.ts", "src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
+    "when": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-objectives.ts", "src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
     "text": {"tier": "projection", "by": ["src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
     "toward": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
     "route": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/ui/objective-target.ts"]}

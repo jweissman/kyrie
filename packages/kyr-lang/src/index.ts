@@ -78,5 +78,6 @@ export * from './kyr-coverage';
 export * from './transition';
 export * from './put-questions';
 export * from './kyr-observations';
+export * from './kyr-objectives';
 export * from './invocations';
 export * from './senses';

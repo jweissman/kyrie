@@ -2,6 +2,8 @@ import { afterAll, describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
 import { HostTransitions } from '../src/campaign/host-transitions';
+import { KyrObjectives } from 'kyr-lang';
+import { Undertakings } from '../src/presentation/undertakings';
 import { AsMeant } from './support/as-meant';
 import { GoldenWalk } from './support/golden-walk';
 
@@ -16,12 +18,21 @@ describe('the host running change_thing through the transition IR, over the gold
     const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
     const r = new Runner(journey.session);
     r.said();
-    const refused: string[] = [];
+    const refused: string[] = [], aims: string[] = [];
+    let held = 0;
     for (const line of GoldenWalk.lines()) {
       const said = await AsMeant.ask(r, line);
       if ('error' in said) { refused.push(`${line}: ${said.error}`); }
+      // The court's aims (lang5-1201 item 4: KyrObjectives) are the host's, at every turn.
+      const c = journey.session.campaign, host = Undertakings.held(c).map(o => o.id);
+      const court = KyrObjectives.held(c.world).map(o => o.id);
+      if (court.join() !== host.join()) { aims.push(`${line}: the host ${host.join(', ')}, the reference ${court.join(', ')}`); }
+      held += court.length;
     }
     expect(refused).toEqual([]);
+    expect(aims).toEqual([]);
+    console.log(`${held} aims held alike`);
+    expect(held).toBeGreaterThan(0);
     // 87 offers and one commit compared, 1 December.
     expect(HostTransitions.checked.offered).toBeGreaterThan(50);
     expect(HostTransitions.checked.committed).toBeGreaterThan(0);

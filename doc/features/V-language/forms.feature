@@ -567,3 +567,15 @@ Feature: Authoring forms and their lint
       the cast's one-watch acts, the offer's warning): the shrine-keeper's recall in the first hour's woods takes its
       minute so. Operator.cost, time, duration, minutes and until move from host-only to lowered (82 host-only)
     When: M22-beta, Instruments
+
+  @OR-5293 @P3 @requirement
+  Scenario: The reference interpreter holds a module's aims, and the host holds them alike
+    Spec: test/small/kyr-observations.test.ts
+    In: the reference interpreter reading observations
+    Test: holds the aims whose condition holds
+    Status: closed (1 Dec, lang5-1201): the reference holds a module's Objectives itself (KyrObjectives;
+      KyrInterpreter.aims): each while its `when` holds, in the module's order, with what it is toward; over every
+      turn of the golden walk the host's held aims (Undertakings.held) are the same (test/host-transitions-golden).
+      Objective.id and when move from host-only to reference (80 host-only); toward and route (the way a page leads
+      to it) stay the host's
+    When: M22-beta, Instruments

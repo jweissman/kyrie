@@ -49,6 +49,21 @@ describe('the reference interpreter reading observations', () => {
     expect(sharp.learn('party').perceived('party').taught).toEqual([]);
     expect(sharp.learn('party').world.test(ModuleWriter.call('knows', 'party', 'tracks_known'))).toBe(true);
   });
+  // And its aims (lang5-1201 item 4: KyrObjectives), each while its condition holds, in the module's order.
+  it('holds the aims whose condition holds', () => {
+    const checked = KyrInterpreter.check(`Module aims "Aims" {
+  Kind fact. Relation knows(group, fact). Entity rumour: fact "a rumour".
+  Place yard "the yard" is room. Place shed "the shed" is room. Company party "You" of 1 at yard.
+  Objective look when not knows(party, rumour) toward shed "Look in the shed.".
+  Objective tell when knows(party, rumour) "Tell someone.".
+  Action learn(actor: group) "Learn" { Requires not knows(actor, rumour). On success { Assert knows(actor, rumour). } }
+  Goal false.
+}`);
+    if ('error' in checked) { throw new Error(checked.error); }
+    const i = KyrInterpreter.start(checked.module);
+    expect(i.aims()).toEqual([{ id: 'look', toward: ['shed'] }]);
+    expect(i.take('learn(party)').next.aims()).toEqual([{ id: 'tell', toward: [] }]);
+  });
   it('is the host\'s reading, within an area, beside a way from one end, and at each of a variable place', async () => {
     const t = await Tiny.start(`
       Place keep "the keep" is site at 0, 0 outdoors.

@@ -74,6 +74,11 @@ learned (`learn`):
 
 Kyrie's runtime reads them alike (test/observations-court, over every place of the reference country).
 
+## An objective
+
+An `Objective` is an aim the world holds while its `when` holds (`aims()`), in the order the module writes them, with
+what it is `toward`. How a page leads to it is a host's.
+
 ## Not yet
 
 - A rule's place and its anchors (`at`, `near`, `within`), what is heard, and an observation `near` a thing (what is

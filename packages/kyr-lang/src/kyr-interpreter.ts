@@ -7,6 +7,7 @@ import { KyrRest, type KyrFiring } from './kyr-rest';
 import { ObservationText } from './observation-text';
 import { KyrCoverage } from './kyr-coverage';
 import { KyrObservations, type KyrSeen } from './kyr-observations';
+import { KyrObjectives, type KyrAim } from './kyr-objectives';
 
 // An act a module offers in a world: its id as the interpreter takes it (`take(party)`), its words, its binding.
 export interface KyrAct { id: string; label: string; action: string; binding: Record<string, string> }
@@ -25,7 +26,8 @@ export type KyrChecked = { module: Module; notes: string[] } | { error: string; 
 //   read before any change), then the rules are fired to rest;
 // - the goal is reached when the module's Goal holds;
 // - a company perceives the module's observations where it stands, and learns what they teach (KyrObservations: by
-//   their senses, against a difficulty, noticed by a capability; lang5-1201).
+//   their senses, against a difficulty, noticed by a capability; lang5-1201), and holds the objectives whose
+//   condition holds (KyrObjectives).
 // What only a host can say is not the reference's: an act resolved by a check (Resolve) is never offered, and time,
 // dice, fighters and what is near a thing (the setting's relations) are a host's. The interpreter's only intrinsic is
 // where a thing is, `at(entity, place)`, which the language's own places and companies are written with, and the kinds
@@ -89,6 +91,8 @@ export class KyrInterpreter {
     const seen = KyrObservations.read(this.world, actor, dark);
     return { seen, taught: KyrObservations.taught(this.world, actor, seen) };
   }
+  // The aims the world holds, in the module's order (KyrObjectives).
+  aims(): KyrAim[] { return KyrObjectives.held(this.world); }
   // The same company having learned what it perceives: the next interpreter, the rules fired to rest after.
   learn(actor: string, dark = false): KyrInterpreter {
     const { taught } = this.perceived(actor, dark);
