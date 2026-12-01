@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 451,
+    "kyr": 452,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1049,7 +1049,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 53,
+      "kyr": 54,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -17518,6 +17518,13 @@
   {
    "id": "campaign:rejoinder",
    "title": "Rejoinder",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "campaigns"
+  },
+  {
+   "id": "campaign:ridgerace",
+   "title": "The Ridge Race",
    "status": "kyr",
    "book": "dmg",
    "section": "campaigns"

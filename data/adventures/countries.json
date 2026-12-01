@@ -1852,6 +1852,40 @@
     "aim": "Go north to Brattle, where the thunder is late."
    },
    "shore": true
+  },
+  {
+   "id": "ridgerace",
+   "province": true,
+   "bundle": "ridgerace/placed.json",
+   "entry": "road",
+   "marker": "wickes",
+   "side": "south",
+   "beside": [
+    "hills",
+    "forest",
+    "marsh",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "meadow",
+    "heath"
+   ],
+   "name": "Thackrow",
+   "topic": "the Ridge Race at Thackrow",
+   "terrain": "hills",
+   "rumour": "'South, where the lanes close over,' says {keeper}, 'there is a town called Thackrow, built so close that its roofs touch from the tithe barn to the Minster. They race along the tops of them at the fair, and whoever touches the bronze cock on the spire may ask the town for one thing. Mother Wickes drops the flag; she has dropped it forty times. There is a house on the course that nobody runs through. Ask a child; they all know why.'",
+   "heard": "South lies Thackrow, a town whose roofs touch from end to end. On the second day of its fair they race along the tops of them to a bronze cock on the Minster spire, and the winner may ask the town for one thing. A house on the course has stood shut to the race for nine years.",
+   "skyline": "a town with no streets to speak of, its roofs run together, and small figures walking on them",
+   "far": "a town races along its own rooftops to touch a bronze cock, and the winner may ask the town for one thing",
+   "lead": {
+    "seen": "A bill is pasted on {heart}: THE RIDGE RACE AT THACKROW. ROOFS ONLY. THE WINNER ASKS THE TOWN FOR ONE THING.",
+    "ask": "merchant",
+    "about": "the Ridge Race bill",
+    "says": "'Thackrow,' says {who}. 'South, where the roofs touch end to end, and they race along the tops of them at the fair. The winner asks the town for one thing, and the town has never said no.'",
+    "aim": "Go south to Thackrow, for the Ridge Race."
+   }
   }
  ]
 }

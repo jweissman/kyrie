@@ -29,7 +29,7 @@ Module ridgerace "The Ridge Race" {
   Passage sweeps_ladder "the sweeps' ladder" is ladder between market and tithe_gable.
   Passage gable_way "along the barn ridge" is path between tithe_gable and tanners_slope taking 10 minutes.
   Passage slope_way "over the slope" is path between tanners_slope and bee_terrace taking 10 minutes.
-  Passage flue_way "down the Larkins' flue" is crawl between tanners_slope and bee_terrace taking 20 minutes hidden until flue_known.
+  Passage flue_way "down the Picketts' flue" is crawl between tanners_slope and bee_terrace taking 20 minutes hidden until flue_known.
   Passage gap_way "across the Gap" is path between bee_terrace and minster_leads taking 10 minutes.
   Passage attic_window "Mistress Hollin's attic window" is doorway between bee_terrace and attic.
   Passage attic_out "the attic's far dormer" is doorway between attic and minster_leads.
@@ -41,7 +41,7 @@ Module ridgerace "The Ridge Race" {
   Entity onSlopeMark: fact "What stands on the tanners' slope on Race Day is drawn by the roofs themselves.".
   Relation raceOn(group). Relation running(group). Relation entered(group). Relation grounded(group).
   Relation raceWon(group). Relation fennWon(group). Relation hollinOpen(group). Relation hollinWants(group).
-  Relation forced(group). Relation fennStarted(group). Relation fennStalled(group). Relation fennHelped(group). Relation wishFenn(group). Relation fennOpened(group). Relation pipTold(group). Relation cakeTaken(group).
+  Relation forced(group). Relation fennStarted(group). Relation fennHelped(group). Relation wishFenn(group). Relation fennOpened(group). Relation pipTold(group). Relation cakeTaken(group).
   Relation wishPip(group). Relation wishPurse(group). Relation wishDoor(group). Relation wishCup(group).
   Measure onSlope(entity). Measure fennAt(entity).
   // What stands on the slope this Race Day is drawn when the module is installed: a placed world draws it too.
@@ -52,7 +52,7 @@ Module ridgerace "The Ridge Race" {
   Discovery window_known "One house on the course has never had the Ridge across it: a grey shutter, a geranium on the sill.".
   Discovery abel_known "Abel Hollin fell from his own gable nine years ago, going back for a boy who had slipped. Dorcas Hollin has shut her house to the Ridge since.".
   Discovery fenn_known "Fenn Peverel goes round the Gap by the chimney stacks. He has not crossed it clean since the year Abel Hollin fell.".
-  Discovery flue_known "The Larkins' old flue runs under the tanners' slope from the third stack to the roof-garden.".
+  Discovery flue_known "The Picketts' old flue runs under the tanners' slope from the third stack to the roof-garden.".
 
   Observe road_scene at road when true "The road comes up between hayricks to a town with no streets to speak of: the roofs run together over the lanes, thatch and tile and turf, and on them, small and far up, people are walking.".
   Observe market_scene at market when true "A square of cobbles under a sky of roofs. Ladders lean on every second wall. Above the Tilers' Arms a boy is asleep on a chimney with his boots in the air.".
@@ -71,4 +71,9 @@ Module ridgerace "The Ridge Race" {
   Observe leads_scene at minster_leads when true "Sheets of lead, silver with age, round the foot of the spire. The wind is much stronger than it was below.".
   Observe cock_scene at cock_top when true "The spire's last yard. The bronze cock turns slowly on its spindle, and under it a cup is wired to the rail.".
   Observe window_sight at bee_terrace as sign when not knows(party, window_known) "At the roof-garden's end a gabled house stands apart from the course, its attic window shuttered grey. The runners' chalk marks go round it." teaches window_known.
+  Discovery eagle_told "The bronze cock on the Minster spire was an eagle once, the standard of a cohort that marched up the Fells to be counted; its sappers bent it into a cock. That is told; the bronze is true.".
+  Discovery pip_cellar "Pip Pickett was born in a cellar, and the Ridge runs only the roof-born: the winner's Wish could change that.".
+  Discovery fenn_rule "Fenn Peverel runs the Ridge without looking down or up, and talks to nobody on the course.".
+  Discovery abel_boots "Dorcas Hollin set Abel's boots side by side on the attic beam the week after he fell, so that he could find them.".
+  Discovery comb_monthly "Jessamy Brisk keeps Abel Hollin's bees now, and takes Dorcas a comb at each new moon; Dorcas thanks the door.".
 }

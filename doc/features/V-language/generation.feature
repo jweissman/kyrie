@@ -459,3 +459,16 @@ Feature: Generation and tables
     Status: open (1 Dec)
     How: direction
     When: M22-beta, Instruments
+
+  @OR-5906 @P3 @direction
+  Scenario: The Ridge Race's Kyr proposals
+    Wanted: The Ridge Race's Kyr proposals: a `Contest` (rivals with a pace, legs, a start flag and an arrival that can
+      be delayed or aided), where a rival's progress was one number set by rules and Route has only fixed legs; `Set x
+      to watch(clock) + N` after a timed act said to read the watch as the act begins; endings that read the world
+      after the tick's rules (a rule's own change was not seen by an ending in its tick); a table for what stands in
+      the way this time, with its foreshadowing and answers in one place; an `Observe … teaches` the room's text is
+      built from (told twice on arrival); `near` and `within` for a site's rooms said in the guide |
+      doc/adventures/ridgerace/friction.md (adventure/ridgerace), integrated 1 December
+    Status: open (1 Dec)
+    How: direction
+    When: M22-beta, Instruments

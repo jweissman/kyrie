@@ -375,6 +375,7 @@ plan. The core city retains a costly fallback for each job, so the siege cannot 
 | Haywad on the Sellow — Edda Wendle | Marshals the doorways of the inner city on the night the Ash comes through: hold, or walk with it, never run. If she never left her own step, she marshals from it, and the gate nearest it is the one that holds. |
 | the Hexam Slakes — Nan Ibb | Asks which way the siege's lamps are hung before the relief comes in the dark: the young follow the light. If the Winnard's lamps went landward, she says what the buckets were for. |
 | the Brattle Cleugh — Hawin Ashgrove | Lays his palm on the north wall's stones and hears the Ash's sappers under it before anyone sees them: a wall that listens needs no bell. If Great Tuesday went south to the Ash, he knows her note when she is rung at the gate, and says whose word is in it. |
+| Thackrow — Mother Wickes | Counts the runners on the wall before the flag, by name, and says who went up and who came down: an eagle went up the Fells to be counted and came home a cock. If the Ridge went through Dorcas Hollin's house again, the roofs of the poor quarter are a road for the wall's messengers. |
 | Ullamar country — Avert Maugh | Brings a crock of the shared Mother to feed the besieged, and tells the claimants that a thing kept for one house dies of the keeping. If the Mother died on the Pan, the crock he brings is the Weatherwife's, and he says so. |
 
 ### The second bell: the offer that almost works

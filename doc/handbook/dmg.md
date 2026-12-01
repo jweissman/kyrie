@@ -3920,6 +3920,15 @@ The worlds that ship with the game.
 
 > Rejoinder stands on the lip of the Reply, a canyon that gives back whatever is shouted into it after a year. Tonight is Return Night: the year's voices come back in the order they were shouted, each to the cairn it left from. A widow wants wool for hers. A Caller has sent a proposal to the wrong cairn. A farmer's son has come home to hear whether he was ever called. Nobody in Rejoinder may tell anybody anything, and you are strangers.
 
+### The Ridge Race
+
+*Kyr* · `campaign:ridgerace`
+
+- Regions and sites: ridgerace
+- Kits placed: —
+
+> Thackrow's roofs touch from the tithe barn to the Minster, and on the second day of the fair the town races along the tops of them to a bronze cock. Whoever touches it may ask the town for one thing. A house on the course has been shut to the Race for nine years.
+
 ### The Rose of Orlane
 
 *Kyr* · `campaign:romance`

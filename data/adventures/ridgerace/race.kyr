@@ -58,8 +58,8 @@ Module ridgerace "The Ridge Race" {
   Observe flag_runners at tithe_gable as sign when running(party) and not raceWon(party) and watch(clock) < 175 "The flag comes down. Down the barn ridge the other runners go like spilled shot; you are among them.".
   Observe flag_late at tithe_gable as sign when raceOn(party) and not running(party) and not raceWon(party) "The flag has fallen. The runners are gone over the ridge, and somebody has left a hat. You are not in the Race: you are only on the roof.".
   Rule fenn_off when raceOn(party) and not fennStarted(party) and at(fenn, ?p) { Retract at(fenn, ?p). Assert fennStarted(party). }
-  Rule fenn_stalls when raceOn(party) and fennStarted(party) and not fennStalled(party) and not hollinOpen(party) and not fennHelped(party)
-    and watch(clock) >= 171 and not fennWon(party) and not raceWon(party) { Assert fennStalled(party). Assert at(fenn, bee_terrace). }
+  Rule fenn_stalls when raceOn(party) and fennStarted(party) and not hollinOpen(party) and not fennHelped(party)
+    and watch(clock) >= 171 and not fennWon(party) and not raceWon(party) once { Assert at(fenn, bee_terrace). }
   Observe fenn_at_gap at bee_terrace as sign when at(fenn, bee_terrace) and not fennHelped(party) "At the Gap's edge a big man in a tiler's apron stands with his toes over the drop and his eyes on the far lead. He is not moving. A pigeon walks across the gap on the plank and looks back at him.".
   Action fenn_over(actor: group, site: place) "Talk Fenn over the Gap, a hand on his belt" {
     Speaker fenn.
@@ -67,7 +67,7 @@ Module ridgerace "The Ridge Race" {
     Time 30 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert fennHelped(actor). Retract at(fenn, site). Set fennAt(onSlopeMark) to watch(clock) + 5. }
-    Result "'Look at me,' you say. 'Not at it.' He looks at you. You count his steps aloud, like a child's, and at the seventh he is across and the eighth he is running, forty feet over a street, with a laugh coming out of him that sounds like something unlocked. He does not say thank you. He says, 'Go on, then,' and he is gone over the lead.".
+    Result "'Eyes on me,' you say. 'Not on it.' He looks at you. You count his steps aloud, like a child's, and at the seventh he is across and the eighth he is running, forty feet over a street, with a laugh coming out of him that sounds like something unlocked. He does not say thank you. He says, 'Go on, then,' and he is gone over the lead.".
     Otherwise "He does not hear you. You say it again, and he does not hear that either, and the minutes go by on the roofs like pigeons.".
   }
 
@@ -92,7 +92,7 @@ Module ridgerace "The Ridge Race" {
 
   Topic wish_pip with wickes "Ask that any child of Thackrow who can climb may run the Ridge" when raceWon(party) and at(wickes, cock_top) once {
     Grave "The Wish is asked once, and the town has never said no.".
-    Says "Mother Wickes spits out an apple pip, and for once she has nothing to say about it. 'The town has been asked,' she says at last. 'I shall tell it. You will want to look down for the answer.'".
+    Says "Mother Wickes spits out an apple pip, and for once she has nothing to say about it. 'The town has been asked,' she says at last. 'I shall tell it. You will want to peer down for the answer.'".
     On discuss { Assert wishPip(actor). }
   }
   Topic wish_purse with wickes "Take the purse the Race keeps: forty crowns" when raceWon(party) and at(wickes, cock_top) once {
@@ -102,10 +102,10 @@ Module ridgerace "The Ridge Race" {
   }
   Topic wish_door with wickes "Ask that the town go to Dorcas Hollin's door, and ask her leave to run the Ridge through her house" when raceWon(party) and at(wickes, cock_top) and not hollinOpen(party) once {
     Grave "The Wish is asked once.".
-    Says "Mother Wickes puts down her apple. 'Forty Races I have waited for somebody to ask that,' she says. 'Fenn will carry the chair.'".
+    Says "Mother Wickes puts down her apple. 'Forty Races I have waited for a runner to ask that,' she says. 'Fenn will carry the chair.'".
     On discuss { Assert wishDoor(actor). Assert state(shutter, open). }
   }
-  Topic wish_fenn with wickes "Give the Wish to Fenn Peverel, who crossed the Gap" when raceWon(party) and at(wickes, cock_top) and fennHelped(party) once {
+  Topic wish_fenn with wickes "Give the Wish to Fenn Peverel, for crossing the Gap" when raceWon(party) and at(wickes, cock_top) and fennHelped(party) once {
     Grave "The Wish is asked once, and not by you.".
     Says "Mother Wickes looks at you for some time. 'It has never been done,' she says. 'It is not forbidden. Nobody thought of it.' She leans over the rail and whistles down the spire, a note like a kettle.".
     On discuss { Assert wishFenn(actor). Assert state(shutter, open). }
@@ -120,15 +120,15 @@ Module ridgerace "The Ridge Race" {
   Ending e_door "The Ridge Goes Through" when wishDoor(party) "The town goes to Dorcas Hollin's door in its hats, and a boy is sent to say the right thing. What she says in reply is not recorded. By evening the dormers are open and the kettle is on, and the Ridge goes through her house again: runners in at the garden, tea in the kitchen, out by the leads. She puts Abel's boots on the sill, side by side, facing the wind.".
   Ending e_cup "The Cup Goes Round" when wishCup(party) "The Cup goes round the roofs that night, passed hand to hand from gable to gable: through the tanners' slope and the bee-wife's thyme, along the leads, and last over the sill of a house with a grey shutter, where it is held for a little and passed on. Somebody is playing a fiddle. Thackrow, for one evening, is entirely roof, and nobody puts a foot in the street.".
   Ending e_purse "Forty Crowns" when wishPurse(party) "You come down the Minster stair with a sock of silver. The town cheers, as it does for a winner, and then rather forgets you. Fenn Peverel buys the drinks. A sooty girl on a ladder watches you go out through the gate, and does not wave, which is worse.".
-  Ending e_grounded "A Pedestrian" when fennWon(party) and grounded(party) "Fenn Peverel touches the cock a little before noon's third hour, and a roar goes up that you hear in the Minster yard, standing on the street. Mother Wickes does not look down at you. She writes a very small boot against the name you gave her, and goes up the spire to meet the winner.".
+  Ending e_grounded "A Pedestrian" over e_fenn when fennWon(party) and grounded(party) "Fenn Peverel touches the cock a little before noon's third hour, and a roar goes up that you hear in the Minster yard, standing on the street. Mother Wickes does not look down at you. She writes a very small boot against the name you gave her, and goes up the spire to meet the winner.".
   Ending e_fenn_given "The Wish Passed On" over e_pip when wishFenn(party) "Fenn Peverel comes up the spire a minute behind you, grey in the face, and is told what he has been given. He says nothing for a very long time. Then he asks the town for a door: Dorcas Hollin's. The town goes in a body to a house with a grey shutter, and Fenn goes in front, with his hat in his hands. You come down last. Somebody has put the Cup in your hand. It is full of the Thackrow honey that bees make from thyme, and nobody explains it.".
-  Ending e_fenn_helped "What Fenn Asked" over e_fenn when fennWon(party) and fennHelped(party) "Fenn Peverel touches the cock a breath before you, and the town roars its sixth. Asked what he wants, he is a long time answering. 'A door,' he says. 'Dorcas Hollin's. I have run round it five times.' The town goes quiet, and then goes in a body to a house with a grey shutter, and Fenn goes in front with his hat in his hands. You are not asked what you wanted. Mother Wickes hands you the Cup anyway, for the last six yards, and says nothing about it.".
+  Ending e_fenn_helped "What Fenn Asked" over e_fenn when fennWon(party) and fennHelped(party) "Fenn Peverel touches the cock a breath before you, and the town roars its sixth. Asked what he wants, he is a long time answering. 'A threshold,' he says. 'Dorcas Hollin's. I have run round it five times.' The town goes quiet, and then goes in a body to a house with a grey shutter, and Fenn goes in front with his hat in his hands. You are not asked what you wanted. Mother Wickes hands you the Cup anyway, for the last six yards, and says nothing about it.".
   Ending e_fenn_door "Fenn Goes Through" over e_fenn when fennWon(party) and hollinOpen(party) "Fenn Peverel comes in through Dorcas Hollin's attic at a run, and out the far dormer without breaking stride, and takes the spire like stairs. His sixth win. Asked what he wants of the town, he says nothing at all: he climbs down and goes back to the house with the geranium, where somebody has set a second chair at the table.".
   Ending e_fenn "Six" when fennWon(party) "Fenn Peverel touches the cock first, round by the stacks and across the Gap that nobody else could stand to watch. His sixth win. He asks the town for a barrel of ale, and does not drink it. By dusk he is back on the Tilers' bench, turning a cup, and the shutter at the end of the roof-garden is still grey.".
 
   Rule picked_catch when state(shutter, open) and not hollinOpen(party) and not wishDoor(party) and not forced(party) { Assert forced(party). }
   Observe attic_below at attic when not hollinOpen(party) and not wishDoor(party) "Somewhere below, a chair scrapes back from a table, and does not move again.".
   Milestone ms_door "Fenn Peverel is brought in at the door" worth 50 when hollinOpen(party).
-  Milestone ms_flue "Pip shows you the Larkins' flue" worth 25 when knows(party, flue_known).
+  Milestone ms_flue "Pip shows you the Picketts' flue" worth 25 when knows(party, flue_known).
   Milestone ms_cock "The cock is touched" worth 50 when raceWon(party).
 }
