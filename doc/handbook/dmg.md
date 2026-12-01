@@ -1802,7 +1802,7 @@ Also kept, without comment: established, reveals, intact, noticeable, destructib
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 1 | 22 | 0 | 0 | 0 | 5 |
+| 1 | 23 | 0 | 0 | 0 | 5 |
 
 #### readIn
 
@@ -1833,6 +1833,12 @@ What a fact tells of where something is (a site named, a country rumoured beyond
 *Kyr · relation(fact, group)* · `rule:discovery_rules.askedOf`
 
 A lead and who to ask of it (a notice on a post, a cold chimney): known, it is a lead in the Notes and not an aim; asked, the one asked gives the aim, and the lead's knowing is let go (HP-01, US-07: see Undertakings.leads).
+
+#### clueOn
+
+*Kyr · relation(fact, fact)* · `rule:discovery_rules.clueOn`
+
+A clue and the thread it is one of (a scene script's `(+1 Clue [The Wayworn Cult])`, OR-5630): the thread is a fact too, and its clues are what is known on it.
 
 #### leadsVia
 

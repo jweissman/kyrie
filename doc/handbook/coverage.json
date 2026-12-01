@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 445,
+    "kyr": 446,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 392,
+      "kyr": 393,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -15985,6 +15985,13 @@
   {
    "id": "rule:discovery_rules.askedOf",
    "title": "askedOf",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-discovery"
+  },
+  {
+   "id": "rule:discovery_rules.clueOn",
+   "title": "clueOn",
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-discovery"
