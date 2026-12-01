@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 555 pins (524 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 893 live rows, 299 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 555 pins (524 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 893 live rows, 298 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1516,7 +1516,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The engine
 
-- **Incremental computation** · represented · 10 met · 16 wanted · 13 defects
+- **Incremental computation** · represented · 12 met · 17 wanted · 12 defects
   - ✓ keeps each record and the revision
   - ✓ replaces only the record that changed, and moves the revision
   - ✓ is not solved again while the clock moves, and fires once the part that failed holds
@@ -1529,6 +1529,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1582 P2: The tiny-world specs still on the whole of the shared rules and the canon (split from OR-407): 234…
   - requirement OR-2000 P2: The experience gate's heap a turn keeps (about 1 MB, 921 KB the local baseline) reads the…
   - requirement OR-521 P2: An ordinary turn's time a quarter unattributed (36 ms, above the whole 30 ms target), and a…
+  - requirement OR-5110 P2: A kind a company's part declares relieves every member of every actor, so its Play projects…
   - requirement OR-720 P2: Projection.refresh, a candidate for the act's cost (AX-10): each actor's facts projected again…
   - direction MT-08 P3: Step 8 (D): qualitative placement constraints realized deterministically, coordinates kept where…
   - direction OR-2284 P3: A world's acts repeat their structure: of an s0 start's 108,520 objects in its actions, 25,537 are…

@@ -135,23 +135,31 @@ export class Frontier {
   // to one (drawing one takes seconds), while the player reads; drawing it then finds it so. Nothing is installed: a
   // country the company never goes to is never in its world, nor are its kinds in the catalogs (ModuleBundle.prepare).
   // And what the world holds back within reach of the company, likewise (see PendingPlacements).
-  async prepare(campaign: Campaign): Promise<void> {
+  // toward: where a journey is bound, or the map has been asked the way to: a march-stone among them is prepared
+  // too, however far off, so that a journey set out for one (one command, no frame between its legs) finds the
+  // country beyond it drawn (OR-5060: the crossing at the end of kite's journey to its southern march-stone had drawn
+  // it then, 0.75 s, with its modules parsed).
+  async prepare(campaign: Campaign, toward: readonly (string | undefined)[] = []): Promise<void> {
     await ModuleBundle.pending.prepare(campaign, this.base);
-    const world = campaign.world, here = world.one('at', 'party'), installed = new Set(campaign.installed);
-    for (const way of here ? world.relatedTo('connects', here) : []) {
-      const at = /^(.+)__edge_(north|east|south|west)$/.exec(way.args[2] ?? ''), from = at && WorldGrid.at(at[1]!);
-      if (!at || !from) { continue; }
-      const side = at[2] as Side, [x, y] = WorldGrid.next(from, side), rid = WorldGrid.id(x, y);
-      if (installed.has(rid) || installed.has(`link${[at[1]!, rid].sort().join('')}`)
-        || this.closed(campaign, rid, side)) { continue; }
-      const country = this.fits(campaign, at[1]!, side);
-      if (country) { await ModuleBundle.prepare(campaign.vocabulary,
-        this.base.resolve(`data/adventures/${country.bundle}`), this.base); continue; }
-      const beyond = await this.drawn(campaign, x, y, true);
-      for (const request of beyond.requests) {
-        await ModuleBundle.prepare(campaign.vocabulary, request.bundle, beyond.source);
-      }
+    const world = campaign.world, here = world.one('at', 'party');
+    const near = here ? world.relatedTo('connects', here).map(w => w.args[2]) : [];
+    for (const edge of new Set([...near, ...toward])) { if (edge) { await this.beyond(campaign, edge); } }
+  }
+  // The country beyond one march-stone, drawn and parsed (see prepare), where it is one and not in the world yet.
+  private async beyond(campaign: Campaign, edge: string): Promise<void> {
+    const at = /^(.+)__edge_(north|east|south|west)$/.exec(edge), from = at && WorldGrid.at(at[1]!);
+    if (!at || !from) { return; }
+    const side = at[2] as Side, [x, y] = WorldGrid.next(from, side), rid = WorldGrid.id(x, y);
+    const installed = new Set(campaign.installed);
+    if (installed.has(rid) || installed.has(`link${[at[1]!, rid].sort().join('')}`)
+      || this.closed(campaign, rid, side)) { return; }
+    const country = this.fits(campaign, at[1]!, side);
+    if (country) {
+      await ModuleBundle.prepare(campaign.vocabulary, this.base.resolve(`data/adventures/${country.bundle}`), this.base);
+      return;
     }
+    const drawn = await this.drawn(campaign, x, y, true);
+    for (const r of drawn.requests) { await ModuleBundle.prepare(campaign.vocabulary, r.bundle, drawn.source); }
   }
   // The country drawn beyond a march, from all it is drawn from now: drawn once, if it was drawn ahead from the same.
   // Kept while it is being drawn, too: a crossing made while the country was still being drawn ahead waits for that
