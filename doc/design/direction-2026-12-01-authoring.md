@@ -58,6 +58,59 @@ A plain-text dialect, `.scene`, compiled through Mercy to World Kyr. A scene is 
   never flavour text: prose belongs in `*…*`.
 - **A scene's head** says where and when it can happen, in Kyr: `Scene settle_debts at street when knows(party, diego_ledger).`
 
+### Trees, ids and choices (the owner, 1 December, later)
+
+A file is a tree of **pages**, separated by `---`. Its first block is **front matter** for the whole file: its id,
+cast, place, when it can happen, tags. Every page begins with a header naming its kind and id. Every link is by id,
+never by filename, so moving or renaming a file breaks nothing:
+
+```
+---
+id: wayworn-cult.street-debts
+cast: sonya (the fixer), diego (the crime boss)
+where: street
+when: after wayworn-cult.ledger-found
+tags: crime, recruitment
+---
+SITUATION the-floral-choice
+You are facing a grave dilemma.
+> Give a flower: she will appreciate it. (Sonya likes you.)
+> Eat the flower: you are hungry. (-1 flower) *You chew. It is bitter.* -> after-the-flower
+> [when knows(party, ledger)] Show her the ledger -> wayworn-cult.ledger-shown
+---
+SCENE after-the-flower
+SONYA. You are a strange one.
+```
+
+- **`>` is a choice.** Its label comes first: the words the player picks, never repeated after. After the `:` come the
+  words told once it is taken. Then its interstitials (acts) and stage directions, and optionally `-> id` to go on to
+  that page (in this file, or another by its full id). A choice without `->` ends the page.
+- **`[when …]` guards a choice** with a Kyr predicate. A guard is how a choice is offered only on grounds the character
+  has (AGENTS: composition by contrast).
+- **An empty `()` is an error.** An author who meant an act and named none is told the act vocabulary.
+- **Kyr in place.** A fenced block, ` ```kyr … ``` `, inside any page is World Kyr, compiled as written. That is the
+  answer to "can people still naturally do Kyr where the script doesn't model it": in the same file, at the line where
+  it's needed.
+- **Headers** are `SCENE` (talk in turns), `SITUATION` (a predicament with choices), and later `EVENT` (something
+  that happens when its head holds) and `QUEST` (an aim with its steps, each a page id).
+
+### The real experiment
+
+The owner's question: could 80% of the Kyr and TypeScript that adventures need become short scripts like these? That
+is what the slices measure, not whether the script parses.
+
+1. **Port one whole adventure** (a mid-sized one with talk, choices and a reward: leaven, or the drove of Iscoed) to
+   `.scene` files.
+2. **Measure:**
+   - its lines of Kyr and of adventure-specific TypeScript, before and after;
+   - the number of ` ```kyr ` fences it still needs, and why each;
+   - whether its specs pass unchanged;
+   - whether its consequence census stays clean.
+3. **Decide by the numbers.**
+   - If most of it becomes script, with Kyr only in the fences, the surface to maintain and guarantee really shrinks.
+     Then port the goings-on and situations next.
+   - If it needs a fence every few lines, the script is the wrong cut, and Mercy macros alone carry the gain.
+
 The owner's example becomes one scene: two beats of talk, a direction that moves Diego, and Sonya's offer. It lowers
 to five topics, two rules and the facts and effects in the table above, with no new semantics in the engine.
 
@@ -119,11 +172,14 @@ own shard. The wedge then shrinks by moving a file per spec into its adventure, 
 
 ## First slices
 
+0. **The format settled** as above: pages, front matter, ids, `>` choices, guards, fences. Its grammar is an Ohm
+   file beside Mercy.ohm.
 1. **The scene compiler on the owner's example.** `.scene` → Mercy macros → World Kyr. A Tiny spec plays it and proves
    each interstitial acts: 5 gold more, Sonya's standing up by one, the clue known, `Ask Sonya to join the company`
    offered after and not before, Diego moved.
-2. **The adventure spec dialect and runner.** Port leaven's spec as the exemplar and two older adventures' specs, and
+2. **The experiment:** one whole adventure ported to scene files, measured as above.
+3. **The adventure spec dialect and runner.** Port leaven's spec as the exemplar and two older adventures' specs, and
    count the files moved out of `test/`.
-3. **`kyrie scene play --watch`** in the terminal.
-4. **The script-space renderer,** from the typewriter renderer's ground (29 November).
-5. **The studio in mono,** once the first four hold.
+4. **`kyrie scene play --watch`** in the terminal.
+5. **The script-space renderer,** from the typewriter renderer's ground (29 November).
+6. **The studio in mono,** once the rest hold.
