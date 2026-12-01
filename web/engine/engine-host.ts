@@ -54,8 +54,7 @@ export class EngineHost {
   private began = 0; private screen?: Screen;
   // The last command, as the narrator tells it until the next; and the country the company was last in, so that
   // coming into another is marked. last: the last act and its timings, for the oracle (OR-1151).
-  protected told?: Told; private last?: OracleAct;
-  private country?: string; private crossed = false;
+  protected told?: Told; private last?: OracleAct; private country?: string; private crossed = false;
   // Whether the page tells the game's opening apart, before the first place (see Prologue); whether the next page is
   // the first of a game taken up again: it opens on what the company was about; and how long the last command took the
   // engine, before the screen was built and told.
@@ -104,7 +103,8 @@ export class EngineHost {
         : this.command(() => this.repeats.pressed(request) ?? this.whole(request.command));
       case 'fight': this.pressing = !!request.through; this.fight(request.choice); return null;
       case 'travel': return this.command(() => this.travel(request.destination));
-      case 'plan': return Itineraries.plan(this.session!.campaign, request.destination)?.legs.map(l => l.to) ?? null;
+      case 'plan': this.sought = request.destination; this.ahead();
+        return Itineraries.plan(this.session!.campaign, request.destination)?.legs.map(l => l.to) ?? null;
       // A journey given up: it is no longer held, nor shown.
       case 'unbind': this.bound = undefined; return this.frame();
       case 'kept': this.acknowledged(request.key, request.ok); return null;
@@ -414,10 +414,11 @@ export class EngineHost {
   // The country beyond a march-stone a step away, drawn and parsed while the player reads (see Frontier.prepare); one
   // at a time, and what goes wrong is left for the crossing itself to say.
   // And what an act here could lead to, its danger reckoned while the player reads (see DangerAhead).
-  private preparing?: Promise<void>; readonly danger = new DangerAhead();
+  // And the one beyond where a journey is bound, or the map was last asked the way to, however far (OR-5060).
+  private preparing?: Promise<void>; readonly danger = new DangerAhead(); private sought?: string;
   private ahead() {
     if (!this.frontier || !this.session || this.preparing) { return; }
-    this.preparing = this.frontier.prepare(this.session.campaign).catch(() => undefined)
+    this.preparing = this.frontier.prepare(this.session.campaign, [this.bound, this.sought]).catch(() => undefined)
       .finally(() => { this.preparing = undefined; });
   }
   private world?: Keyed & { kept: boolean; sent?: boolean; text?: string };

@@ -188,6 +188,28 @@ Feature: Incremental computation
       everyone projected again, fact for fact and in order, over every start and two crossings
       (test/projection-joined), and the golden walk's digests and checkpoint (test/projection-joined-walk)
 
+  Scenario: The country beyond a march-stone a journey is bound for is drawn before the journey comes to it
+    Spec: test/prepared-toward.test.ts
+    In: the country beyond where a journey is bound
+    Test: is drawn as the map is asked the way, and the journey draws nothing, coming to the same world
+    Sources: OR-5060 (dirty-1201, 1 Dec): Frontier.prepare had drawn only the countries a step from the company, so a
+      journey set out for a march-stone three hexes off drew its country as it came there; the map's way asked and a
+      journey bound are prepared toward now (kite's southern march: 4.2 to 2.8 s headless, its drawing ahead 2.3 s)
+
+  @OR-5110 @P2 @requirement
+  Scenario: A kind a company's part declares relieves every member of every actor, so its Play projects everyone
+    Wanted: A kind a company's part declares relieves every member of every actor, so its Play projects everyone:
+      on start2-1201's prepared country (a scratch copy with Redeclared, dirty-1201, 1 Dec), the company's part
+      declares the fireproof salve, a ward everyone lacks, so relieves(member, salve) is written anew for each of the
+      country's 310 (Iscoed) to 399 (kite) actors' members at Play, 100 to 160 ms, genuinely (Redeclared finds it so,
+      the oracle agrees). Wanted, either: the kinds a part may bring that relieve declared with the country, so the
+      part adds none; or relieves said for the company alone, as proficient is (belongings.kyr's four readers are
+      the company's acts; a change of facts, so a digest re-pinned with its reason). Found beside it: the country
+      kept (CountryCache.keep) before its actors are projected, so every life taken up projects them all at its
+      first refresh; projected before it is kept, the copy carries its projection (Projection.forked) | dirty-1201
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
+
   @OR-720 @P2 @requirement
   Scenario: Projection.refresh, a candidate for the act's cost (AX-10)
     Wanted: Projection.refresh, a candidate for the act's cost (AX-10): each actor's facts projected again where its
