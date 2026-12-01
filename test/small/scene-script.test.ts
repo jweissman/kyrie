@@ -16,7 +16,7 @@ cast: ama (the harbourmaster)
 \`\`\`kyr
 Place quay "the quay" is room at 0, 0 outdoors.
 Place loft "the sail-loft" is room at 1, 0 indoors.
-Person ama "Ama Venn" at quay { Role "the harbourmaster". Peaceable. }
+Person ama "Ama Venn" at quay { Role "the harbourmaster". Pronouns she. Peaceable. }
 Relation paid(group).
 \`\`\`
 `;
@@ -96,5 +96,20 @@ describe('the scene script', () => {
     const lowered = SceneLowering.lower(files.map(f => ({ file: f, text: readFileSync(join(dir, f), 'utf8') })), phrases);
     expect(lowered.seams.filter(s => s.error)).toEqual([]);
     expect(lowered.modules.every(m => reads(m.kyr))).toBe(true);
+  });
+  // OR-5634: the corpus tags speech by pronoun where its speaker is in view, mid-sentence, and after a lead-in.
+  it('tags a line by its speaker\'s pronoun where the narration just named them, and by name after another speaker', () => {
+    const said = (lines: string[]) => /Says "(.*)"\.\n/.exec(kyr(['SCENE talk with ama', '```kyr',
+      'Person bo "Bo Teal" at quay { Pronouns he. Peaceable. }', '```', '> Ask Ama', ...lines].join('\n')))![1];
+    expect(said(['*Ama looks at the water.*', 'AMA. It turns at six. Mind the bar.', 'BO. It will not wait.',
+      'AMA. Nor will I.'])).toBe("Ama looks at the water. 'It turns at six,' she says. 'Mind the bar.' 'It will not "
+      + "wait,' says Bo. 'Nor will I,' says Ama.");
+    // Talk that runs on after a direction is untagged; (CONT'D) leaves any line so; a tag written is the tag.
+    expect(said(['AMA. Six.', '*She sniffs.*', 'AMA. Mind the bar.', "BO (CONT'D). Yes.",
+      'AMA (the woman on the quay says). Go.'])).toBe("'Six,' says Ama. She sniffs. 'Mind the bar.' 'Yes.' "
+      + "'Go,' the woman on the quay says.");
+    // A tag in the middle of a sentence is a (beat); narration that leads in with a comma is the line's tag.
+    expect(said(['*Bo sits.*', 'BO. Passengers, (beat) pay.', '*Then Ama says,*', 'AMA. Thank you.']))
+      .toBe("Bo sits. 'Passengers,' he says, 'pay.' Then Ama says, 'Thank you.'");
   });
 });

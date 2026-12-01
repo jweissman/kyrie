@@ -7,7 +7,9 @@ import type { SceneAct, Seam } from './scene-types';
 // World's own statement where the author wrote Kyr in place (`(Assert fateTold(ysmay).)`). An empty `()` is refused,
 // with the vocabulary; one no phrase reads is a seam that fails the module (never told as flavour).
 export interface SceneWhere { file: string; names: SceneNames; phrases: MercyPhrases; seams: Seam[];
-  declared: Map<string, string>; who: string; here?: string; page: string }
+  declared: Map<string, string>; who: string; here?: string; page: string;
+  // Whom the page is with: in view from its first line (SceneVoice).
+  with?: string }
 export interface Lowered { statements: string[]; parts: string[]; needs: string[]; kyr: number }
 const raw = /^(Assert|Retract|Set|Increase|Decrease|Give|Spend|Restore|Slay|Bring|If|Resolve|Time)\b/;
 export class SceneActs {

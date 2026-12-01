@@ -29,7 +29,8 @@ Milestone m_across "carried the Mother across the Pan alive" worth 300 when arri
 (Assert fateTold(ysmay).)
 ---
 EVENT fate_ysmay_yield heard within ullamar when arrived() and ysmayYields(party) and not holinAboard(party) and not fateTold(ysmay)
-*Ysmay Dreel brings the Mild Intention in by your voice, and your voice only. At the quay she sits with her hand on the tiller. 'Tell the boy he may have the left side from Thursday,' she says. 'Tell him he is not to be insufferable.'*
+*Ysmay Dreel brings the Mild Intention in by your voice, and your voice only. At the quay she sits with her hand on the tiller.*
+YSMAY. Tell the boy he may have the left side from Thursday. Tell him he is not to be insufferable.
 (Assert fateTold(ysmay).)
 ---
 EVENT fate_ysmay_none heard within ullamar when arrived() and not ysmayYields(party) and not holinAboard(party) and not fateTold(ysmay)
@@ -53,7 +54,8 @@ EVENT fate_holin_none heard within ullamar when arrived() and not cutGiven(party
 (Assert fateTold(holin).)
 ---
 EVENT fate_avert_paid heard within ullamar when arrived() and not state(mother, spoiled) and not fateTold(avert)
-*Avert Maugh sets the basket down on the Corsey quay, with both hands, as one sets down a sleeping child on a bed that is not its own. Then he takes forty coin out of his good coat and counts them into your palm, twice, and does not look up. 'I said forty,' he says. 'I did not say what else.'*
+*Avert Maugh sets the basket down on the Corsey quay, with both hands, as one sets down a sleeping child on a bed that is not its own. Then he takes forty coin out of his good coat and counts them into your palm, twice, and does not look up.*
+AVERT. I said forty. I did not say what else.
 (Assert fateTold(avert).) (+40 gold) (+1 mi_heel)
 ---
 EVENT fate_avert_dead heard within ullamar when arrived() and state(mother, spoiled) and not fateTold(avert)
@@ -100,7 +102,9 @@ ENDING two_pots: Two Pots when arrived() and fateTold(deck) and cutGiven(party) 
 *In Corsey the ovens are lit that night. In the cold on the south shore of Ullamar, eighty people tell each other that the loaf is bad and eat it. In Maing, Orla Selve hears of both and stops crying into the crock-cloth, and begins, slowly, to cut shares: a cupful for the Reach, a cupful for the Tarn, a cupful for anybody who walks in with a crock. The Corsey guild changes its rule at the next Lady Day. The baker's boy is not burned in effigy. They put his name on the door of the first bakehouse of the year, in flour, and nobody at all objects. The Pan sings at night, and, up and down both shores, the cloths rise to it.*
 ---
 ENDING sister_pot: The Thief's Pot when arrived() and fateTold(deck) and cutGiven(party) and state(mother, spoiled)
-*The Mother of Maing does not outlast the crossing, and Corsey stands on its quay with its bread gone. It is nine days, and an unwise number of cold loaves, before a sled comes out of the glare on the south shore carrying a clay pot with a plate on it, and a pirate's sled-hand who has never in his life been inside a city. The bakers of Corsey look at it for a long time. Then Avert Maugh, Master Baker, takes it out of his hands and says, 'Thank you.' It is the first thing he has said to a thief that was not a sentence. The bread is made. The bakers of Corsey say, in later years, that it was always their bread, and the old men on the south shore say otherwise, and neither is wrong.*
+*The Mother of Maing does not outlast the crossing, and Corsey stands on its quay with its bread gone. It is nine days, and an unwise number of cold loaves, before a sled comes out of the glare on the south shore carrying a clay pot with a plate on it, and a pirate's sled-hand who has never in his life been inside a city. The bakers of Corsey look at it for a long time. Then Avert Maugh, Master Baker, takes it out of his hands and says,*
+AVERT. Thank you.
+*It is the first thing he has said to a thief that was not a sentence. The bread is made. The bakers of Corsey say, in later years, that it was always their bread, and the old men on the south shore say otherwise, and neither is wrong.*
 ---
 ENDING corsey_rises: Corsey Rises when arrived() and fateTold(deck) and not cutGiven(party) and not state(mother, spoiled)
 *The ovens of Corsey are lit by dusk. The bread, the first week, is flat, and sour, and has a faint taste of the Pan about the crust, and the city eats every crumb of it standing up. Avert Maugh does not take his hand off the crock for a month. Ysmay Dreel is seen at the Corsey quay on the third day, leaning on the Mild Intention's rail, with her head turned a little to the right. If anyone says anything to her from the left she says What, and says it is the wind. The guild's rule stands, for the present. A woman with twelve rings in her ears is said to walk the south shore at night, listening to the smoke of the ovens, with her head on one side.*

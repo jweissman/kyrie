@@ -24,7 +24,8 @@ type Choice = Extract<Beat, { kind: 'choice' }>;
 export class ScenePages {
   static lower(page: ScenePage, at: PageWhere): void {
     const head = SceneHeads.read(page, at.front, at), id = SceneNames.ident(page.id);
-    const where: PageWhere = { ...at, page: id, here: head.at };
+    const where: PageWhere = { ...at, page: id, here: head.at,
+      with: page.kind === 'PERSON' ? page.id : head.with };
     switch (page.kind) {
       case 'SITUATION': return this.situation(page, head, where);
       case 'SCENE': return page.beats.some(b => b.kind === 'choice') ? this.talk(page, head, where)

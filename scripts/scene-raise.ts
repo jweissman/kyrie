@@ -10,9 +10,9 @@ import { RaisedPages, type RaisedPage } from './scene-raise/raised-pages';
 // act, what a place shows, a rule, a person, an ending: RaisedPages), every other kept as Kyr in a fence. A passage of
 // prose is raised to speakers' lines only where they lower to it again word for word. It prints what it raised and
 // what stayed Kyr; --write writes the scripts, names them in the module's manifests and removes the .kyr.
-//   bun scripts/scene-raise.ts data/adventures/leaven [--write]
+//   bun scripts/scene-raise.ts data/adventures/leaven [--write | --speech]
 interface Counted { pages: number; raised: number; fenced: number; fenceLines: number; kyr: number; spoken: number;
-  passages: number }
+  passages: number; lines: Record<string, number> }
 export class SceneRaise {
   static main(args: string[]): number {
     const dir = args.find(a => !a.startsWith('--'));
@@ -24,8 +24,10 @@ export class SceneRaise {
     const texts = sources.map(s => readFileSync(join(dir, s), 'utf8'));
     const names = SceneNames.of([{ file: 'all', front: {}, pages: [],
       lead: [{ kind: 'fence', text: texts.join('\n'), line: 0, lines: 0 }] }]);
-    const counted: Counted = { pages: 0, raised: 0, fenced: 0, fenceLines: 0, kyr: 0, spoken: 0, passages: 0 };
-    const kept = this.named(texts.join('\n'), dir);
+    const counted: Counted = { pages: 0, raised: 0, fenced: 0, fenceLines: 0, kyr: 0, spoken: 0, passages: 0,
+      lines: {} };
+    // --speech: the counts alone, without looking for what outside the module names its acts (the corpus's census).
+    const kept = args.includes('--speech') ? new Set<string>() : this.named(texts.join('\n'), dir);
     const scripts = texts.map(t => this.script(t, { names, kept }, counted));
     console.log(JSON.stringify({ sources, kyrLines: texts.reduce((n, t) => n + t.trimEnd().split('\n').length, 0),
       sceneLines: scripts.reduce((n, t) => n + t.trimEnd().split('\n').length, 0), ...counted }, null, 1));
@@ -65,6 +67,7 @@ export class SceneRaise {
       const page = RaisedPages.raise(d, names, kept);
       if (!page) { pending.push(...this.fenced(d)); counted.fenced++; counted.fenceLines += d.text.split('\n').length; continue; }
       counted.raised++; counted.kyr += page.kyr; counted.spoken += page.spoken; counted.passages += page.passages;
+      for (const [k, n] of Object.entries(page.marks)) { counted.lines[k] = (counted.lines[k] ?? 0) + n; }
       const comments = d.comments.map(c => `// ${c}`);
       if (pages.at(-1)?.page.key === page.key && !/^(event|person|ending)/.test(page.key)) {
         pages.at(-1)!.lines.push(...pending, ...comments, ...page.lines); pending = []; continue;

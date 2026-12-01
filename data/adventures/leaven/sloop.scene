@@ -51,7 +51,8 @@ SITUATION mother-hungry at deck
 [when not state(mother, spoiled) and watch(clock) - fedAt(mother) >= 72 and watch(clock) - fedAt(mother) < 96] [as sign] *The cloth over the Mother's crock has begun to settle. It is not a good sign, and Avert Maugh has noticed.*
 ---
 EVENT mother_slows heard within ullamar when state(mother, lively) and watch(clock) - fedAt(mother) > 96
-*The cloth over the Mother has gone flat. Avert Maugh says, very quietly, 'She is considering.'*
+*The cloth over the Mother has gone flat. Avert Maugh says, very quietly,*
+AVERT. She is considering.
 (mother is sluggish)
 ---
 EVENT mother_sulks heard within ullamar when state(mother, sluggish) and watch(clock) - fedAt(mother) > 150

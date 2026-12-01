@@ -9,6 +9,8 @@ export class SceneNames {
   readonly cast: Named[] = [];
   readonly sets: Named[] = [];
   readonly things: Named[] = [];
+  // Each person's pronoun, where their Kyr gives one (`Pronouns she.`): how a line of theirs is tagged in view.
+  readonly pronouns = new Map<string, string>();
   static of(files: readonly SceneFile[]): SceneNames {
     const names = new SceneNames();
     for (const f of files) { names.read(f); }
@@ -31,6 +33,9 @@ export class SceneNames {
         const name = /^:\s*([^,]+)/.exec(page.head)?.[1]?.trim() ?? SceneNames.titled(page.id);
         this.add(this.cast, page.id, name, page.beats.flatMap(b => b.kind === 'plain'
           ? [...b.text.matchAll(/Role "([^"]*)"/g)].map(r => r[1]!) : []));
+        const pronoun = page.beats.map(b => b.kind === 'plain' ? /\bPronouns (\w+)\./.exec(b.text)?.[1] : undefined)
+          .find(Boolean);
+        if (pronoun) { this.pronouns.set(page.id, pronoun); }
       }
       for (const b of page.beats) { if (b.kind === 'fence') { this.declared(b.text); } }
     }
@@ -38,6 +43,10 @@ export class SceneNames {
   private declared(kyr: string): void {
     for (const [, kind, id, name] of kyr.matchAll(/\b(Place|Thing|Person)\s+(\w+)\s+"([^"]*)"/g)) {
       this.add(kind === 'Place' ? this.sets : kind === 'Thing' ? this.things : this.cast, id!, name!, []);
+    }
+    for (const [, id, body] of kyr.matchAll(/\bPerson\s+(\w+)\s+"[^"]*"[^{}\n]*\{([^}]*)\}/g)) {
+      const pronoun = /\bPronouns (\w+)\./.exec(body!)?.[1];
+      if (pronoun) { this.pronouns.set(id!, pronoun); }
     }
   }
   private add(to: Named[], id: string, name: string, also: string[]): void {
@@ -82,6 +91,20 @@ export class SceneNames {
     return { id: who.id, tag: own.every(Boolean) ? own.join(' ')
       : words.map((w, i) => i && ['the', 'of', 'a'].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))
         .join(' ').replace(/^The /, 'the ') };
+  }
+  // The first of the cast a passage names by a part of their name (`Avert is looking at the Weatherwife`: Avert): who
+  // a narration is about, so that their next line is tagged by their pronoun (SceneVoice).
+  named(text: string): string | undefined { return this.mentions(text)[0]; }
+  // Every one of the cast a passage names, in the order it names them.
+  mentions(text: string): string[] {
+    const found: { id: string; at: number }[] = [];
+    for (const n of this.cast) {
+      const at = n.name.split(/\s+/).filter(p => /^[A-Z][a-z'’-]+$/.test(p))
+        .map(part => new RegExp(`\\b${part}\\b`).exec(text)?.index ?? Infinity);
+      const first = Math.min(Infinity, ...at);
+      if (first < Infinity) { found.push({ id: n.id, at: first }); }
+    }
+    return found.sort((a, b) => a.at - b.at).map(f => f.id);
   }
   // A cast member named in capitals at the start of a direction (`DIEGO, the crime boss, lumbers …`).
   introduced(direction: string): string | undefined {

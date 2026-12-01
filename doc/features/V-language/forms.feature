@@ -679,10 +679,17 @@ Feature: Authoring forms and their lint
 
   @OR-5634 @P3 @direction
   Scenario: Speech tagged by a pronoun or mid-sentence is written as a speaker's line
-    Wanted: the script's speech convention covers the corpus's own other tags (`'Rabin,' she says.`, `'I am not,' says
-      Ysmay, and then …`), so that a ported passage is speakers' lines and not narration with its sayings inside: 93 of
-      the Mild Intention's 130 passages stayed whole | the port of 1 December (scene-1201)
-    Status: open (1 Dec)
+    Spec: test/small/scene-script.test.ts
+    In: the scene script
+    Test: tags a line by its speaker's pronoun where the narration just named them, and by name after another speaker
+    Sources: the port of 1 December (scene-1201): 93 of the Mild Intention's 130 passages had stayed whole
+    Status: closed (1 Dec, scene2-1201): SceneVoice, each default the corpus's commonest: a pronoun where the narration
+      just before named the speaker first, their name elsewhere, untagged where they were the last to speak or the
+      narration leads in (`*Then he says,*`); `(beat)` puts the tag mid-sentence; `(CONT'D)` and a tag written in a
+      parenthetical (`(says the man on the bollard)`) are the overrides. The Mild Intention re-raised: 64 of 130
+      passages are speakers' lines (from 37), 7 of the 71 with sayings left whole (a saying inside a sentence); of its
+      100 lines, 88 bare, 4 (CONT'D), 8 a written tag, 5 with a beat. Over the whole corpus (46 adventures, raised dry):
+      4,371 of 12,861 passages, 6,697 of 8,917 lines bare
     When: M22-beta, Instruments
 
   @OR-5635 @P2 @requirement
