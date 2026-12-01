@@ -54,7 +54,12 @@ export class TownLeadWalk {
         const held = await w.r.ask(JSON.stringify({ follow: `${gate}_lead_aim` }));
         if (!('error' in held)) { w.s = held; }
       }
-      const rows = w.rows(), next = rows.find(x => x.aspects.includes('undertaking'))
+      // A toll asked at a bar is paid before the map is opened over it: there the aim's gold goes nowhere (the
+      // deserters at s0's s3–s4 way, on the road south to Thackrow, whom a company fresh from its first descent does
+      // not outfight; OR-5903).
+      const rows = w.rows(), gold = (x: { aspects: string[]; label: string }) => x.aspects.includes('undertaking');
+      const next = rows.find(x => gold(x) && !/^Open the map/.test(x.label))
+        ?? rows.find(x => /^Pay .* toll/.test(x.label)) ?? rows.find(gold)
         ?? rows.find(x => /^Attack /.test(x.label)) ?? rows.find(x => /^Take your leave/.test(x.label));
       if (!next) { throw new Error(`nothing leads on at ${w.at()}: ${rows.map(x => x.label).join(' | ')}`); }
       await w.say(next.id, next.label);
