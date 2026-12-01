@@ -7,6 +7,7 @@ import { Handbooks } from '../src/handbook/handbooks';
 import { Encyclopedia, type Land } from '../src/handbook/encyclopedia';
 import { EncyclopediaHtml } from '../src/handbook/encyclopedia-html';
 import { HandbookPublisher } from '../src/handbook/publish';
+import { SceneTexts } from '../src/cli/scene-texts';
 
 // The Encyclopedia of Imbar (Mission 19, Priority Eight): the reader's book, made from the entries the authors'
 // handbooks are, so that what it says a spell does is what the game does; only what the game plays, nothing of how
@@ -85,9 +86,8 @@ function adventureCastNames(adventure: AdventureCountry): string[] {
   if (!adventure.bundle) { return []; }
   const bundlePath = join('data/adventures', adventure.bundle);
   const bundle = JSON.parse(readFileSync(bundlePath, 'utf8')) as { source?: string[] };
-  return (bundle.source ?? [])
-    .filter(source => source.endsWith('.kyr'))
-    .flatMap(source => [...readFileSync(join(dirname(bundlePath), source), 'utf8')
-      .matchAll(/\bPerson\s+[\w-]+\s+"([^"]+)"/g)].map(match => match[1]!))
+  // Its scene scripts read as the Kyr they lower to (OR-5632), its .kyr as written.
+  return SceneTexts.files((bundle.source ?? []).map(source => join(dirname(bundlePath), source)), '.')
+    .flatMap(text => [...text.matchAll(/\bPerson\s+[\w-]+\s+"([^"]+)"/g)].map(match => match[1]!))
     .filter(name => name[0] === name[0]?.toUpperCase());
 }

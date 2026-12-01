@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { readdirSync, readFileSync } from 'node:fs';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { Countries } from '../src/world/countries';
+import { SceneTexts } from '../src/cli/scene-texts';
 import { WorldGrid } from '../src/world/world-grid';
 import { Borders } from '../src/world/land/borders';
 import { ProvincePlay } from './support/province-play';
@@ -42,8 +42,9 @@ describe('a world of every adventure', () => {
     const by = new Map<string, Set<string>>();
     for (const c of Countries.list) {
       const dir = `data/adventures/${c.bundle.split('/')[0]}`;
-      for (const file of readdirSync(dir).filter(f => f.endsWith('.kyr'))) {
-        for (const m of readFileSync(`${dir}/${file}`, 'utf8').matchAll(declared)) {
+      // Its scene scripts read as the Kyr they lower to (OR-5632), its .kyr as written.
+      for (const text of SceneTexts.read(dir, '.')) {
+        for (const m of text.matchAll(declared)) {
           by.set(m[1]!, new Set([...by.get(m[1]!) ?? [], c.id]));
         }
       }

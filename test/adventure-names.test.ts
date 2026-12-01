@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { AdventureNames } from '../src/cli/adventure-names';
 import { KyrLint } from '../src/cli/kyr-lint';
+import { SceneTexts } from '../src/cli/scene-texts';
 
 describe('the names of the adventures one world holds', () => {
   // One world holds every authored adventure, so no two of them may give one name to different people or places
@@ -30,8 +31,8 @@ describe('the names of the adventures one world holds', () => {
   it('declare each kind of thing as one adventure\'s own', () => {
     const by = new Map<string, Set<string>>();
     for (const adventure of readdirSync('data/adventures', { withFileTypes: true }).filter(d => d.isDirectory())) {
-      for (const file of readdirSync(`data/adventures/${adventure.name}`).filter(f => f.endsWith('.kyr'))) {
-        const text = readFileSync(`data/adventures/${adventure.name}/${file}`, 'utf8');
+      // Its scene scripts read as the Kyr they lower to (OR-5632), its .kyr as written.
+      for (const text of SceneTexts.read(`data/adventures/${adventure.name}`, '.')) {
         for (const m of text.matchAll(/^\s*Kind (\w+) "/gm)) {
           by.set(m[1]!, new Set([...by.get(m[1]!) ?? [], adventure.name]));
         }
