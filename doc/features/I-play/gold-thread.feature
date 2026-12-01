@@ -100,6 +100,26 @@ Feature: Aims and the gold thread
     In: a barred way on, with a chandler down the lane
     Test: leads to the chandler for the rope it needs
 
+  Scenario: is on paying the toll, not on the road on past it
+    Spec: test/small/gold-at-the-bar.test.ts
+    In: the gold at a bar on the road an aim takes
+    Test: is on paying the toll, not on the road on past it
+
+  Scenario: is on talking the sergeant round where the purse cannot pay it
+    Spec: test/small/gold-at-the-bar.test.ts
+    In: the gold at a bar on the road an aim takes
+    Test: is on talking the sergeant round where the purse cannot pay it
+
+  Scenario: says the bar, and leads no way on past it, where nothing here would meet it
+    Spec: test/small/gold-at-the-bar.test.ts
+    In: the gold at a bar on the road an aim takes
+    Test: says the bar, and leads no way on past it, where nothing here would meet it
+
+  Scenario: goes on at every act taken in gold
+    Spec: test/gold-path-census.test.ts
+    In: the gold followed from the first town into every province
+    Test: goes on at every act taken in gold
+
   @CR-01 @P1 @direction @deferred
   Scenario: A hunter's career
     Wanted: A hunter's career: royal posting → dragon venture → knighthood → royal game-warden → continuing bounties
