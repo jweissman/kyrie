@@ -27,8 +27,12 @@ export class AdventureSpecLint {
     const dir = join(this.adventures, id, 'specs'), at = join(root, dir);
     const walksFile = join(at, 'walks.json');
     const walks = existsSync(walksFile) ? JSON.parse(readFileSync(walksFile, 'utf8')) as Record<string, string[]> : {};
-    const files = readdirSync(at).filter(f => f.endsWith('.kyr')).sort().map(f => ({ file: join(dir, f),
-      specs: ModuleParser.parse(readFileSync(join(at, f), 'utf8')).specs ?? [] }));
+    const files = readdirSync(at).filter(f => f.endsWith('.kyr')).sort().map(f => {
+      const text = readFileSync(join(at, f), 'utf8'), lines = text.split('\n');
+      const specs = (ModuleParser.parse(text).specs ?? []).map(s => ({ ...s,
+        line: lines.findIndex(l => new RegExp(`^\\s*Spec\\s+${s.id}\\b`).test(l)) + 1 }));
+      return { file: join(dir, f), specs };
+    });
     return { id, dir, walks, files, ...this.campaignOf(id, root) };
   }
   // The campaign a spec is played in: one its folder holds, named `in`, or else the adventure's own.

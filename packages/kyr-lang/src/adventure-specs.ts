@@ -22,7 +22,9 @@ export type SpecStep =
   | { kind: 'expect'; claim: SpecClaim };
 export interface SpecMember { raceId: string; classId: string; level?: number }
 export interface AdventureSpec {
-  id: string; words: string; seed: string; from: string[]; campaign?: string; steps: SpecStep[]; line: number;
+  id: string; words: string; seed: string; from: string[]; campaign?: string; steps: SpecStep[];
+  // Its line in its file, set by whoever reads the file (a parse a declaration at a time counts from the declaration).
+  line?: number;
   party?: SpecMember[];
 }
 
@@ -51,7 +53,7 @@ export class AdventureSpecs {
     const [id, words, seed, whence] = head.children as [Node, Node, Node, Node];
     const [campaign, company, from] = whence.children as [Node, Node, Node];
     const value: AdventureSpec = { id: id.sourceString, words: AdventureSpecs.ast(words) as string,
-      seed: AdventureSpecs.ast(seed) as string, line: id.source.getLineAndColumn().lineNum,
+      seed: AdventureSpecs.ast(seed) as string,
       from: from.children.length ? AdventureSpecs.ast(from.children[0]!) as string[] : [],
       steps: body.children[1]!.children.map(s => AdventureSpecs.ast(s) as SpecStep),
       ...campaign.children.length ? { campaign: AdventureSpecs.ast(campaign.children[0]!) as string } : {},

@@ -2,9 +2,10 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 // The authored files a campaign reads through its bundle source, for the browser. The catalogs are imported by the
-// engine directly, and the Orsino sources are only for the registry tools, so neither is bundled again.
+// engine directly, and the Orsino sources are only for the registry tools, so neither is bundled again; an adventure's
+// own specs (data/adventures/<id>/specs) are its tests, which no page plays.
 export class AssetCatalog {
-  static readonly skipped = /^(catalog|sources|paintings)\//;
+  static readonly skipped = /^(catalog|sources|paintings)\/|^adventures\/[^/]+\/specs\//;
   // What a campaign's bundle source reads: Kyr and its manifests, and an opening's templates (data/openings/<id>/
   // after.kyrt, read as a life comes out of it: StockOpenings), which the page had not been given (CI, 24 November).
   // A module written as scene scripts (.scene, OR-5630) and the phrases they are lowered by (data/rules/scene.mercy).

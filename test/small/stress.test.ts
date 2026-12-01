@@ -14,7 +14,9 @@ describe('stress, as the author marks it', () => {
     expect(Typography.spans('nothing stressed')).toEqual([{ text: 'nothing stressed' }]);
   });
   it('is paired wherever the shipped prose stresses a word', () => {
-    const files = [...new Glob('data/{adventures,situations,generation,goings-on,sites,origins}/**/*.{kyr,kyrt}').scanSync('.')];
+    // An adventure's own specs (specs/*.kyr) are its tests, not prose it ships: their strings are labels' patterns.
+    const files = [...new Glob('data/{adventures,situations,generation,goings-on,sites,origins}/**/*.{kyr,kyrt}').scanSync('.')]
+      .filter(f => !/\/specs\//.test(f));
     const stray = files.flatMap(f => [...readFileSync(f, 'utf8').matchAll(/"((?:[^"\\]|\\.)*)"/g)]
       .map(m => m[1]!).filter(text => /\*/.test(Typography.plain(text)) && !/\d\s*\*\s*\d|\* *$/.test(text))
       .map(text => `${f}: ${text.slice(0, 80)}`));
