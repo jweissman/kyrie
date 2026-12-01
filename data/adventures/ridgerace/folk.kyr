@@ -1,0 +1,141 @@
+Module ridgerace "The Ridge Race" {
+  Person wickes "Mother Wickes" at market {
+    Role "the Ridge's flag-keeper, who has dropped the flag at forty Races and won three". Ancestry human. Pronouns she. Peaceable. Manner acerbic.
+    Greets "A very small, very old woman sits on the market steps with a flag across her knees, eating an apple with six teeth. 'You are looking at the roofs,' she says. 'Everybody does, the first day. Then they look at the price of a ladder.'".
+    Greets again "'Still here,' says Mother Wickes. 'So are the roofs.'".
+  }
+  Topic wickes_law with wickes "Ask Mother Wickes how the Race is run" when true once {
+    Says "'Noon on the second day of the fair. Gable, slope, gardens, Gap, leads, cock,' says Mother Wickes, counting on the apple. 'Roofs only. Put a foot in the street and you are a pedestrian, and I will say so aloud.' She bites. 'Whoever touches the cock first is the Ridge's guest, and may ask the town for one thing. The town has not yet said no. It has not been asked anything hard.'".
+    On discuss { Assert knows(actor, ridge_law). }
+  }
+  Topic wickes_cock with wickes "Ask Mother Wickes about the cock on the spire" when true once {
+    Says "'It was an eagle,' says Mother Wickes. 'It stood on a pole in front of a cohort that marched up the Fells to be counted, and did not march home. Their sappers came down off the hill after, and roofed a barn with what they had, and did not go back to anybody. They bent the eagle into a cock in the second winter. A cock has to be home by morning.' She shrugs. 'That is told. The bronze is true.'".
+  }
+  Topic wickes_enter with wickes "Give your name for the Race, and two coin for the flag-fund" when not raceOn(party) and not entered(actor) and quantity(actor, gold) >= 2 once {
+    Says "She writes it on the flagstaff with a nail. 'There. Roof-born runners get it free, and nobody is, so it is two coin. Be at the barn gable before noon. I do not wait. I am too old to wait.'".
+    On discuss { Decrease quantity(actor, gold) by 2. Assert entered(actor). }
+  }
+  Topic wickes_abel with wickes "Ask Mother Wickes whose house the shuttered attic is" when knows(party, window_known) once {
+    Says "Mother Wickes stops eating. 'Dorcas Hollin's. Her man was Abel, who kept those hives and ran the Ridge nine times. Nine years back he was a length behind a boy on the slope, and the boy's slate went, and Abel went back for him. Caught him by the collar and put him on the ridge-tile. The slate under Abel's own foot had been waiting.' She looks at the apple. 'The boy won that Race. Dorcas shut the shutter that night. The course has gone round her since, by the Gap, which was never meant for anyone but a goat.'".
+    On discuss { Assert knows(actor, abel_known). }
+  }
+
+  Person pip "Pip Larkin" at market {
+    Role "a chimney-sweep's apprentice of twelve, who is not old enough to run". Ancestry human. Pronouns she. Peaceable. Manner cheerful.
+    Greets "A sooty girl drops off a ladder and lands in front of you. 'You are entering,' she says. 'Nobody comes to Thackrow this week for anything else. I am Pip. I have been up every flue in town, and I am twelve, so I may not run, so I may only tell.'".
+    Greets again "'You are not dead,' says Pip, pleased.".
+  }
+  Topic pip_fenn with pip "Ask Pip who is favoured to win" when true once {
+    Says "'Fenn Peverel. Five times. He is a tiler and as handsome as a roof.' Pip lowers her voice. 'But he goes round the Gap by the stacks now, like a cat round a wet floor. Last year he stopped dead on the edge and a pigeon walked past him. Nobody else has seen it, because nobody else has looked at him instead of the cock.'".
+    On discuss { Assert knows(actor, fenn_known). }
+  }
+  Topic pip_flue with pip "Pay Pip two coin to show you the way under the tanners' slope" when not knows(party, flue_known) and quantity(actor, gold) >= 2 once {
+    Says "'Third stack from the barn,' says Pip, holding out a hand black to the wrist. 'It was my gran's flue. There is a bend where you take your elbows off. It comes out under the bees, which is why nobody does it twice.'".
+    On discuss { Decrease quantity(actor, gold) by 2. Assert knows(actor, flue_known). }
+  }
+  Topic pip_wish with pip "Ask Pip why she minds so much who wins" when true once {
+    Says "'Because the winner may ask the town for one thing,' says Pip, 'and the Ridge only runs roof-born, and I was born in a cellar.' She sits on the ladder foot. 'I am not saying what you should ask. I am saying I have a good head for heights, and a cellar is a very big thing to be born in.'".
+  }
+
+  Person fenn "Fenn Peverel" at taproom {
+    Role "five times winner of the Ridge Race". Ancestry human. Pronouns he. Peaceable. Manner proud.
+    Greets "A big handsome tiler sits with his boots on the bench, turning a cup he has not drunk from. 'Yes,' he says to the room, before you speak, 'I am Fenn. Yes, five. No, I do not sign anything.'".
+    Greets again "'Well?' says Fenn, and turns the cup the other way.".
+  }
+  Topic fenn_race with fenn "Ask Fenn how he means to run the Ridge" when true once {
+    Says "'Fast,' says Fenn. 'Left foot on the slates, right foot in front of the left. Do not look down: it is a roof, you know what is under it. Do not look up: it is the sky, it will keep.' He drinks nothing. 'And do not talk to anybody on the way. It slows you.'".
+  }
+  Topic fenn_gap with fenn "Ask Fenn why he goes round the Gap" when knows(party, fenn_known) once {
+    Says "The cup stops. 'I have never,' says Fenn, 'gone round.' Then he sets it down very carefully. 'Abel Hollin held me by the collar for as long as it takes to say a short prayer, and then he was not holding anything. I do not look at that house. I do not go through it. It is a very long way round the Gap by the stacks.' He looks at you for the first time. 'Who told you?' Nobody, you say: you only looked at him instead of the cock. He nods slowly, as at a fair price.".
+    On discuss { Assert fennOpened(actor). }
+  }
+  Topic fenn_walk with fenn "Tell Fenn that Dorcas Hollin would like to have been asked, and that you will walk him there" when fennOpened(party) and hollinWants(party) and not hollinOpen(party) once {
+    Says "Fenn puts on his hat, and takes it off, and puts it on. 'Five Races,' he says. 'And I have never once said it to her face.' He stands. 'Walk me there before I think.'".
+    On discuss { Assert acceptsEscort(fenn, actor). }
+  }
+  Action fenn_persuade(actor: group, site: place) "Tell Fenn he ought to go to Dorcas Hollin's door" {
+    Speaker fenn.
+    Requires able(actor) and at(actor, site) and at(fenn, site) and hollinWants(actor) and not fennOpened(actor) and not hollinOpen(actor) and not acceptsEscort(fenn, actor).
+    Resolve check(actor, persuasion, dc_hard).
+    On success { Assert acceptsEscort(fenn, actor). }
+    Result "Fenn looks at you a long time. 'Whoever you are,' he says, 'you are the first to say it.' He puts on his hat. 'Walk me there before I think.'".
+    Otherwise "'Who are you, to tell me where to go?' says Fenn, and turns the cup. 'Ask me again when you know what you are talking about.'".
+  }
+
+  Person dorcas "Dorcas Hollin" at kitchen {
+    Role "a widow, who has kept her house shut to the Ridge for nine years". Ancestry human. Pronouns she. Peaceable. Manner grim.
+    Greets "A woman of sixty stands at the table with her sleeves rolled, pulling a fowl. She does not stop. 'If it is about the shutter, no,' says Dorcas Hollin. 'If it is about the bees, they are Jessamy Brisk's now and she has the right of them. If it is about anything else, take the chair by the wall.'".
+    Greets again "'I heard the catch go,' says Dorcas. 'I have a pair of ears, and a house I could have been asked about.'" when forced(party).
+    Greets again "'You again,' says Dorcas, not unkindly. 'The chair is still there.'".
+  }
+  Topic dorcas_shutter with dorcas "Ask Mistress Hollin about the shutter on her attic" when knows(party, abel_known) once {
+    Says "'Two hundred years the Ridge has gone over this roof,' says Dorcas. 'Every Race. Every boy with a cousin. My husband used to leave the dormers open so a runner could go through out of the wind, and sit them down with tea, and send them on. It was a thoroughfare.' She puts down the fowl. 'The boy he caught was the same one that has run past my house five times since without looking up. I do not want the Race. I would like to have been asked.'".
+    On discuss { Assert hollinWants(actor). }
+  }
+  Topic dorcas_boots with dorcas "Ask Mistress Hollin about the boots in the attic" when been(party, attic) once {
+    Says "'Abel's. I put them there the week after, side by side, so that he would be able to find them. It was the only part of that month I did sensibly.'".
+  }
+  Action hollin_open_up(actor: group, site: place) "Bring Fenn Peverel in at Mistress Hollin's door" {
+    Requires able(actor) and at(actor, site) and at(dorcas, site) and hollinWants(actor) and following(fenn, actor) and not hollinOpen(actor).
+    Time 30 minutes.
+    On success {
+      Assert hollinOpen(actor). Assert state(shutter, open). Retract hollinWants(actor).
+      Set fennAt(onSlopeMark) to 174. Retract following(fenn, actor). Assert at(fenn, taproom).
+    }
+    Result "Fenn stands on the mat with his hat in both hands. Dorcas Hollin does not stop what she is doing. 'You are letting in the draught,' she says. 'Shut it or come in.' He comes in. She puts the kettle on the ring. It is a long half hour and nobody says Abel's name until the tea is poured, and then they both say it. At the end she goes up the attic stair ahead of him and throws the grey shutter wide. 'Tomorrow,' she says, 'you may go through.'".
+  }
+
+  Person jessamy "Jessamy Brisk" at bee_terrace {
+    Role "a bee-wife, who keeps the twelve hives on the roof-garden". Ancestry halfling. Pronouns she. Peaceable. Manner jovial.
+    Greets "A round woman in a veil sits in the beans with her feet up on a hive. 'Mind the bees,' she says, 'they mind everybody. Honey-cake? There is a sill of them. Take two, you will be sick on the Gap otherwise.'".
+    Greets again "'Still not stung?' says Jessamy, disappointed.".
+  }
+  Topic jessamy_cake with jessamy "Take a honey-cake" when not cakeTaken(actor) once {
+    Says "It is heavy and dark and tastes of thyme. Jessamy watches you finish it and nods as though you had passed something.".
+    On discuss { Assert cakeTaken(actor). Increase quantity(actor, rations) by 1. }
+  }
+  Topic jessamy_smoke with jessamy "Buy a smoke-pot for two coin" when quantity(actor, gold) >= 2 and not holding(actor, smoke_kind) once {
+    Says "'On Race Day they come up like pepper,' says Jessamy. 'Runners shout, and the bees take it personally. Light this, walk the row slowly, and say nothing rude.' She presses a clay pot of smouldering rag into your hand.".
+    On discuss { Decrease quantity(actor, gold) by 2. Give smoke_kind to actor. }
+  }
+  Topic jessamy_window with jessamy "Ask Jessamy whose grey shutter that is" when knows(party, window_known) once {
+    Says "'Dorcas's. Abel's bees are mine now, and I take her a comb on the first of every month, and she says thank you to the door.' Jessamy fans the smoke from her face. 'Nine years. A house that once had a Ridge through it. It is quiet. I do not like it.'".
+  }
+
+  Kind smoke_kind "a bee-wife's smoke-pot" is gear worth 0 weighing 1 described "A clay pot with a perforated lid, full of smouldering rag and thyme.".
+  Hazard bee_sting "A roused hive" means { Deal (1d4) physical damage to ally unless constitution save against (11). }
+
+  Hazard gap_leap "The Gap, leapt" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
+  Thing gap "the Gap" on gap_way {
+    State wide dangerous "The roofs part for the width of a lane, forty feet above the street. A plank has been left across it by someone who knew it was a joke.".
+    Hurts with gap_leap when wide then wide.
+  }
+  Initially Assert state(gap, wide).
+
+  Thing hives "the hives" at bee_terrace {
+    State calm "Twelve straw hives hum in a row. They are dozing.".
+    State smoked "The hives drone low and sleepy, wreathed in thyme smoke.".
+    State roused "The hives have woken. The air over the row is full of angry brown thread.".
+    Change smoke_early "Walk the row with the smoke-pot, before the flag" from calm to smoked needing smoke_kind.
+    Change smoke_late "Walk the roused row with the smoke-pot" from roused to smoked needing smoke_kind.
+  }
+  Initially Assert state(hives, calm).
+
+  Thing shutter "Mistress Hollin's attic shutter" on attic_window {
+    State shut blocking "A grey shutter is barred across the window of the house at the garden's end.".
+    State open "The grey shutter stands wide, and a long attic runs through the house to a dormer on the far side.".
+    Change pick "Pick the catch of the attic shutter" from shut to open needing lockwork.
+  }
+  Initially Assert state(shutter, shut).
+
+  Thing slope_block "the tanners' slope" on slope_way {
+    State choked blocking "Something stands in the way across the slope.".
+    State clear "The tiles lie bare and warm.".
+  }
+  Initially Assert state(slope_block, clear).
+
+  Thing cock "the bronze cock" at cock_top {
+    State turning "The cock turns on its spindle, bronze gone green, with an eagle's heavy shoulders still showing in its wings.".
+  }
+  Initially Assert state(cock, turning).
+}
