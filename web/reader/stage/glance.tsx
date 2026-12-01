@@ -312,9 +312,11 @@ export class GlanceStage {
       {...a.disabled ? { aside: Typography.curl(a.disabled) } : {}} />;
   }
   // A notice put up here and not yet read, met on the scene itself (M19-86: the notice that sets a town's jobs had been
-  // under Look…, one thing among others): the place's own offer to read it. Read, it is at hand like the rest.
+  // under Look…, one thing among others): the place's own offer to learn something, by what its act does (it teaches
+  // the company what it does not yet know: Act.teaches, the engine's), never by its words (AR-05: it had been found by
+  // "Read " at the head of its label). Read, it teaches nothing more, and is at hand like the rest.
   static posted(app: ReaderApp): Choice | undefined {
-    return (app.menu.scene?.you ?? []).find(c => SceneModel.own(c) && /^Read /.test(c.label) && !c.disabled);
+    return (app.menu.scene?.you ?? []).find(c => SceneModel.own(c) && !!c.teaches && !c.disabled);
   }
   // What the company itself can do that the place leads with first (ring the bell it carries, among the hobs), as a
   // touch of its own, as an unread notice is: led with and drawn nowhere but Look…, the reference tour had stopped at

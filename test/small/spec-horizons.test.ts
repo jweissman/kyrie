@@ -62,7 +62,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 268 → 269: the host running change_thing through the transition IR (lang4-1201, OR-4921), on probing.
 // 269 → 270: one invocation identity for a command (lang4-1201, OR-4922), on probing.
 // 270 → 271: a talk's roles typed (ar05-1201, AR-05), on the inhabitants.
-const kept = { horizon: 271, rules: 89 };
+// 271 → 272: a reading act typed (ar05-1201, AR-05), on the kernel.
+const kept = { horizon: 272, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
