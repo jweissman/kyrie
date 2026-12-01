@@ -5,6 +5,7 @@
 export * from './action-parts';
 export * from './bringing';
 export * from './candidates';
+export * from './query-proposals';
 export * from './chapters';
 export * from './checked-actions';
 export * from './computed-relations';

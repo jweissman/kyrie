@@ -29,6 +29,16 @@ Feature: Incremental computation
     In: a rule held idle by its failing part
     Test: held by the clock where the clock is what fails, is asked as the hour moves
 
+  Scenario: proposes every answer of reaches, through what the actor stands at and carries
+    Spec: test/small/query-proposals.test.ts
+    In: what reaches proposes, compiled, and attack grounded only where an opponent is reached
+    Test: proposes every answer of reaches, through what the actor stands at and carries
+
+  Scenario: offers, kept from world to world, just what grounding every binding afresh offers, for each actor
+    Spec: test/small/query-proposals.test.ts
+    In: what reaches proposes, compiled, and attack grounded only where an opponent is reached
+    Test: offers, kept from world to world, just what grounding every binding afresh offers, for each actor
+
   @AX-03 @P1 @requirement
   Scenario: The shared rules are recomposed and revalidated by each of 39 installs, 15–20 ms each
     Wanted: The shared rules are recomposed and revalidated by each of 39 installs, 15–20 ms each: compile once per

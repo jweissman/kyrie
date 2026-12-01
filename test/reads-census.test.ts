@@ -39,7 +39,12 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // held down by perf4's guards, 4,924 -> 4,126, kept at that.
 // The second descent (descent-1130, OR-4291): rules 4,126 -> 4,134, the gnolls' rumour, the town's warning and the
 // shrine's ward, each woken as the company moves.
-const kept = { rules: 4134, held: 601, groundings: 3451, nothing: 2961 };
+// attack-1201 (OR-1700): what reaches proposes compiled (QueryProposals) and asked first as a need of the schemas
+// that ask it of the actor (SchemaAsks): of attack's groundings asked again, 45 -> 43, every one grounded whole before
+// and 7 now, the other 36 settled unmet (no opponent reached) without a grounding; listen, look_closely, prod, burn,
+// push and pry with it. Groundings 3,451 -> 3,438 and 2,961 -> 2,950, settled unmet 2,218 -> 2,439; the rules the
+// same.
+const kept = { rules: 4134, held: 601, groundings: 3438, nothing: 2950, unmet: 2439, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
@@ -49,5 +54,7 @@ describe('the rules and groundings asked again over the golden walk', () => {
     expect(now.rules).toBeLessThanOrEqual(kept.rules);
     expect(now.groundings).toBeLessThanOrEqual(kept.groundings);
     expect(now.nothing).toBeLessThanOrEqual(kept.nothing);
+    expect(now.unmet).toBeGreaterThanOrEqual(kept.unmet);
+    expect(now.attackUnmet).toBeGreaterThanOrEqual(kept.attackUnmet);
   }, 300000);
 });
