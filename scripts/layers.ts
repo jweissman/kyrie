@@ -30,7 +30,8 @@ export class Layers {
     if (/^src\/(world|canon|paintings|registry)\//.test(path)
       || path.startsWith('data/') || path === 'src/generation-setting.ts') { return 'setting'; }
     // The ports are the runtime's (src/ports): what it asks of an installed domain, declared by the layer that asks.
-    if (/^src\/(campaign|rules|ports)\//.test(path) || /^src\/[^/]+$/.test(path)) { return 'runtime'; }
+    // And what a kept game must be to be read (src/kept: KeptShape), beneath every layer that reads one.
+    if (/^src\/(campaign|rules|ports|kept)\//.test(path) || /^src\/[^/]+$/.test(path)) { return 'runtime'; }
     // The frame's menu and its marks, worked out once a frame for every client (src/frame, OR-1071), are the player's.
     // Creation is the player's (MT-16, S5): the making of a life as a flow of questions (CreationFlow and its entries,
     // spells, defaults, rules and cards, the first choice) and the protocol the engine and the page speak, moved out

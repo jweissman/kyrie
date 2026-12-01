@@ -23,6 +23,7 @@ import { WatchLoop, type WatchHost } from './watch-loop'; import { Environment }
 import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
 import { ActionTime } from './action-time'; import { Engagement } from './engagement';
 
+import { KeptShape } from '../kept/kept-shape';
 export type { ModuleStatus, CampaignState, NpcDecision, CampaignSave, CampaignEvent } from './campaign-types'; import type { CampaignState, CampaignSave, CampaignEvent, Dated, Restored } from './campaign-types';
 import { Crossing, type ExecutionContext } from './crossing';
 import { SavedSchemas } from './saved-schemas'; import { LifeLost } from './life-lost'; import { CampaignCopies } from './campaign-copies';
@@ -183,7 +184,7 @@ export class Campaign implements WatchHost {
     return live ? save : structuredClone(save);
   }
   static restore(saved: CampaignSave, handed: Omit<Restored, 'save'> = {}): Campaign {
-    if (saved.version !== 1) { throw new Error('Unsupported campaign save'); }
+    KeptShape.save(saved);
     return new Campaign(saved.state.seed,
       { module: saved.module, world: saved.state.world, budget: saved.state.deadline }, Content.vocabulary(),
       { restored: { save: saved, ...handed } });

@@ -4,10 +4,9 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { PlaySession, type Transcript } from '../session/play-session';
+import { KeptRecord } from '../session/kept-record';
+import { PlaySession } from '../session/play-session';
 import { Digest } from '../session/digest';
-import { DrawnWorld } from '../world/drawn-world';
-import { NodeBundleSource } from '../campaign/node-bundle-source';
 import type { JourneyShot, SaveShot, StepShot } from './compat-snapshot';
 import { Runner, type Said } from './runner';
 import { RunnerOffer } from './runner-offer';
@@ -73,9 +72,8 @@ export class CompatJourneys {
   // A transcript kept from the browser: its commands, each taken as it was (its own kept digest not held to: the
   // harness says what differs, it does not stop at the first).
   private static async transcript(name: string, file: string, saves?: string): Promise<JourneyShot> {
-    const t = JSON.parse(await readFile(file, 'utf8')) as Transcript;
-    const s = t.drawn ? await DrawnWorld.start(t.seed, t.drawn, NodeBundleSource.shared)
-      : await PlaySession.start(t.scenario, t.seed, NodeBundleSource.shared, t.party);
+    const t = KeptRecord.read(await readFile(file, 'utf8'));
+    const s = await Traces.begun(t);
     const steps: StepShot[] = [];
     for (const step of t.steps) {
       let error: string | undefined;

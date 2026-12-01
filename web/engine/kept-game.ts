@@ -6,6 +6,7 @@ import type { Campaign } from '../../src/campaign/campaign';
 import { FictionalTime } from '../../src/campaign/fictional-time';
 import { BuildStamp } from '../../src/session/build-stamp';
 import { SaveCodec } from './save-codec';
+import { KeptShape } from '../../src/kept/kept-shape';
 
 // A game as the browser keeps it. What the company has done and where it stands changes with every command and is
 // kept after each; the world it does it in (the compiled module, the campaign's definition, and every fact as it stood
@@ -153,6 +154,10 @@ export class KeptGame {
   // Why a game kept by another build cannot be opened by this one, said to the player.
   static unopened(parsed: KeptState | Whole | SessionCheckpoint, error: unknown): Error {
     const made = 'build' in parsed && parsed.build ? ` (edition ${parsed.build})` : '';
+    // Of another shape or version, it says what (KeptShape): the edition that kept it beside it, where it is known.
+    if (KeptShape.is(error)) {
+      return new Error(`${error.message}${made ? ` It was kept by another edition of Kyr${made}.` : ''} A new game can be begun from the title page.`);
+    }
     return new Error(`This game was kept by an earlier edition of Kyr${made}, and this one cannot open it (${
       error instanceof Error ? error.message : String(error)}). A new game can be begun from the title page.`);
   }
