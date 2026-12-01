@@ -64,6 +64,10 @@ export class PartyCapabilities {
   // country's few hundred actors for each of its capabilities: OR-5000, a full projection's largest share): the skills
   // they bring as one who knows how or by a thing worn or to hand, standing; what an ordinary thing to hand aids; what
   // a condition brings though they have fallen. The keen eye (searching) is asked by `has` and `brings` alone.
+  // Each member's bearing beside it, read once for all the capabilities asked of them (OR-5000); none where none is.
+  static bearings(catalog: ItemCatalog, members: Creature[], asked: boolean): [Creature, Bearing][] {
+    return asked ? members.map(c => [c, this.bearing(catalog, c)]) : [];
+  }
   static bearing(catalog: ItemCatalog, c: Creature): Bearing {
     const up = this.up(c), skills = new Set<string>(), aids = new Set<string>(), unheld = new Set<string>();
     for (const s of c.state.conditions) {

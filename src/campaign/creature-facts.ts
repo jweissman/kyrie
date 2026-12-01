@@ -14,7 +14,7 @@ import { ModuleWriter, type Change, type Module, type ArenaAbility, World, Earne
 import { Burden } from '../rules/burden';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
-import { PartyCapabilities, type Bearing } from './party-capabilities';
+import { PartyCapabilities } from './party-capabilities';
 import { Advancement } from '../rules/advancement';
 import { Perks, type PerkContext } from '../rules/perks';
 import { Environment } from './environment';
@@ -104,8 +104,7 @@ export class CreatureFacts {
     const scripted = world.related('state', group).length > 0;
     // Many by number, or by name: one great rat called "the rats under the corn-store" is spoken of as they are named
     // ("the rats … is here … stands its ground": M19-149).
-    const many = members.length > 1
-      || this.plural(EntityIndex.of(world.module.entities).byId.get(group)?.name ?? '');
+    const many = members.length > 1 || this.plural(EntityIndex.of(world.module.entities).byId.get(group)?.name ?? '');
     // One who is of a people is someone, not something: not "it stands its ground" (a robbers' captain).
     const person = !many && members.some(c => !!Canon.ancestries[c.raceId]);
     const said = scripted ? [] : (['warning', 'onslaught', 'flinch', 'withdraw', 'sign'] as const).flatMap(name => {
@@ -199,8 +198,7 @@ export class CreatureFacts {
   private static capabilities(actor: CampaignActor, members: Creature[], scope: Scope): Change[] {
     const changes: Change[] = [], { has, capabilities, references, at, world, catalog } = scope;
     // What each member brings, read once for all the capabilities (OR-5000), and only where one is asked.
-    const bearings: [Creature, Bearing][] = capabilities.length && (has.has('capable') || has.has('brings'))
-      ? members.map(c => [c, PartyCapabilities.bearing(catalog, c)]) : [];
+    const bearings = PartyCapabilities.bearings(catalog, members, !!capabilities.length && (has.has('capable') || has.has('brings')));
     if (has.has('capable')) {
       // What it carries, or what it has been granted for a while (see core.kyr's granted).
       const granted = has.has('granted') ? new Set(world.related('granted').filter(r => r.args[0] === actor.id)
