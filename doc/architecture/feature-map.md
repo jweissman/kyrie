@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 553 pins (522 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 891 live rows, 296 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 555 pins (524 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 893 live rows, 297 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -199,7 +199,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Travel
 
-- **Journeys over known ways** · represented · 4 met · 9 wanted · 12 defects
+- **Journeys over known ways** · represented · 5 met · 9 wanted · 11 defects
   - ○ the land is revealed as a journey crosses it, hex by hex, not after it
   - ○ exploring a region is an act of its own, rolled on the region's table of finds
   - ○ crossing into a new hex draws from what that hex may hold
@@ -236,7 +236,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Undertakings
 
-- **Aims and the gold thread** · represented · 19 met · 10 wanted · 25 defects
+- **Aims and the gold thread** · represented · 19 met · 10 wanted · 26 defects
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -272,7 +272,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is led from the proof to the sale, paid, and on to the road west, by the gold alone
   - ✓ a1: what went into the river is for sale downstream, claimed, and carried home
   - ✓ ash: a load carried for the creditor's trade, and the purse brought back square
-  - ✓ thorn: the salvage, sent to the inn to hear what is out in the country round
+  - ✓ thorn: the salvage, sent to the inn to ask about the country round
   - ✓ turns the ${origin} life's find into the story of the crown and the aim to bring it up
   - ✓ has the shrine-keeper read the brothers' copies for the jar of day
   - ✓ reveals the keep, the Walk and the career only after asking or searching
@@ -1130,7 +1130,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 31 met · 32 wanted · 30 defects
+- **Rows, lenses and the frame** · represented · 39 met · 32 wanted · 31 defects
   - ✓ holds the page from the take until the engine's next screen, the keys' choosing kept from it
   - ✓ lets go when the control taken is gone, and not for another control gone
   - ✓ is never left held: with no answer it lets go at its time, and says so for a while
@@ -1294,7 +1294,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 7 met · 22 wanted · 18 defects
+- **Narration** · represented · 10 met · 24 wanted · 18 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1319,6 +1319,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-4912 P2: A perception is told only where the character's perception reaches it: the engine scans the lines…
   - requirement OR-4913 P2: A sure perception is marked as sure (the owner's 'deep blue', 1 December): a line the character…
   - requirement OR-4914 P2: Speech is rendered verbatim by every client (the owner's narratology, 1 December): what someone…
+  - requirement OR-4790 P2: The rest of the corpus's labels said plainly: 652 labels under data/ (the adventures, the…
+  - requirement OR-4791 P2: A gold or blue row's why says why in a few words, not the whole aim again: a row toward the…
 - **Voices and dialogue** · represented · 1 met · 4 wanted · 1 defects
   - ○ two people of different callings and peoples answer the same question in distinct registers
   - requirement OR-362 P2: Voices and dialogue: the capability as its pins hold it (two people of different callings and…
@@ -1572,8 +1574,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2285 P3: The strings a world keeps: after OR-2282, 230,000 string cells (22 MB) at an s0 start, 139,000…
   - requirement OR-2560 P2: The engine still writes scenario Kyr as text outside the deep: 38 files of src write 205…
   - direction OR-4006 P3: The review's Stage 0 guardrails, together (Finding L): a dependency-cycle baseline beside the…
-- **Testing instruments** · represented · 1 met · 23 wanted · 9 defects
-  - requirement OR-1151 P1: An oracle in dev builds (the owner: "an oracle ball somewhere in dev builds that shows the world…
+- **Testing instruments** · represented · 2 met · 22 wanted · 9 defects
   - requirement OR-508 P1: Standing rule: every page change lands with a contact sheet at 1280 and 390 that its builder has…
   - direction OR-1080 P2: Cold-testing a fragment alone (the owner): a gauntlet scenario that elides everything but fighting…
   - requirement OR-1442 P2: Not every expedition after the first opens an option and changes the loop: three of four do, the…
@@ -1596,9 +1597,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-389 P3: The runner begins in a world past the title (bin/kyrie run --world …), so its agents never meet…
   - requirement OR-761 P3: The world gate's distances count ways the company cannot yet take: NoviceCountry.distances…
   - requirement WD-15 P2: The lab's aim-followers (autoplay `gold`, `follow`) realize none of Iscoed's invitations: they…
-- **The oracle: what is seen, for a developer** · represented · 2 met · 0 wanted · 0 defects
+- **The oracle: what is seen, for a developer** · represented · 3 met · 0 wanted · 0 defects
+  - ✓ is within two presses of every page, the title, a life's making and play, in the page's two clients
+  - ✓ names the seed, the life, the place and the last acts, saves a record that replays to the same digests, 
   - ✓ is the engine's report: the seed, the commit, the place and the last act's command and timings
-  - ✓ is offered by the page only in a dev build, on this machine, or under ?oracle
+  - ✓ is offered by the page on every build, and to automation only under ?oracle
 - **Documentation and the register** · represented · 2 met · 0 wanted · 1 defects
 - **Identity kept through change of form, name, status and allegiance** · represented · 2 met · 0 wanted · 0 defects
 - **Subsystems that may be absent or swapped without broken assumptions** · represented · 1 met · 0 wanted · 0 defects

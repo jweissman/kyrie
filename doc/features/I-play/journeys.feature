@@ -91,3 +91,8 @@ Feature: Journeys over known ways
     How: a direction; acceptance: on a fragment spec, a camp made in a deep room, or a companion met below, secures
       that room (securedBy, secureWhen); and the town gives a reason to carry a rope down
     When: M22-beta, World
+
+  Scenario: never goes round between two places, nor stops without a word
+    Spec: test/gold-rounds.test.ts
+    In: the gold over twenty lives
+    Test: never goes round between two places, nor stops without a word
