@@ -37,7 +37,8 @@
    "test/features/character/standing-aristocrat.pin.test.ts": "an aristocrat's five days on s0, twice, two whole drawn lives (about eleven seconds): CI's suite and the night's",
    "test/features/character/standing-starts.pin.test.ts": "the same warrior set out on s0 in each of the four standings, four whole drawn lives (about twenty-five seconds): CI's suite and the night's",
    "test/thread-census.test.ts": "the Atlas threads at every turn of the golden walk and the three cheap players on s0 (about fifty seconds): the world canary's, CI's suite and the night's, never the push lane's ten seconds; its fragment is test/small/threads",
-   "test/thread-census-wide.test.ts": "the Atlas threads at every turn of the three cheap players on s4 and the five lives creation offers on s0 (about a minute): CI's suite and the night's, never the push lane's ten seconds"
+   "test/thread-census-wide.test.ts": "the Atlas threads at every turn of the three cheap players on s4 and the five lives creation offers on s0 (about a minute): CI's suite and the night's, never the push lane's ten seconds",
+   "test/subtitle-census.test.ts": "the words under every row of the golden walk, the three cheap players on s0 and the lives creation offers on s0, against the row's own (about a minute and a half): CI's suite and the night's, never the push lane's ten seconds; its fragment is test/small/row-depths"
   }
  }
 }

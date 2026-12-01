@@ -24,6 +24,8 @@ export class ThreadWalks {
   static readonly turns = 40;
   // The turns read, over every walk.
   static read$ = 0;
+  // Another census's reading at each turn read, where one walks these walks too (scripts/subtitle-census.ts).
+  static visit: ((r: Runner, walk: string, turn: number) => void) | undefined;
   // A new life on a seed, by origin or none, a warrior alone, every surface earned (the frame whole).
   static async life(seed: string, origin?: string): Promise<Runner> {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', 'human/warrior/Wenna',
@@ -33,6 +35,7 @@ export class ThreadWalks {
   // The breaches where the company now stands, as the page's frame at the place draws them.
   static read(r: Runner, walk: string, turn: number): Found[] {
     ThreadWalks.read$++;
+    ThreadWalks.visit?.(r, walk, turn);
     const g = Glanced.of(r.session), f = g.frame();
     return Threads.of(f).map(b => ({ ...b, walk, turn, at: f.screen.place.name }));
   }
