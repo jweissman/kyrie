@@ -49,7 +49,8 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // home's dogs, two of the howe's and one of the adit's) asked once more or less as who comes joins after the country,
 // net nine more; what is woken and asked again only for the part held on falls 8,525 -> 7,379. The groundings and
 // what held unchanged.
-const kept = { rules: 4134, held: 601, groundings: 3438, nothing: 2950, unmet: 2439, attackUnmet: 36 };
+// Both over main (1 December): rules 4,142, the seam's +8 on OR-1700's 4,134; retested 7,293.
+const kept = { rules: 4142, held: 601, groundings: 3438, nothing: 2950, unmet: 2439, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
