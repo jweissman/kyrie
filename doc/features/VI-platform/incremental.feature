@@ -211,6 +211,46 @@ Feature: Incremental computation
     Sources: OR-5060 (beyond-1201, 1 Dec): Frontier.prepare prepared no province, so the gate of Calamy parsed its
       adventure as the company came (0.6 s); its loading 0.96 to 0.21 s
 
+  Scenario: A crossing's joined whole is checked for what joined it, and a whole check after finds what it found
+    Spec: test/small/joined-check.test.ts
+    In: the joined whole checked for what joined it
+    Test: checks a crossing's modules for what they add, and a whole check after finds nothing more
+    Sources: OR-5320 (join-1201, 1 Dec): ModuleInstallations.check had checked the whole world again with every
+      crossing's road in (0.19 s of the country beyond, growing with the world); JoinedCheck checks what joined since the
+      world was last checked against the whole (the country beyond: 20,591 of 55,907 declarations read), and a module
+      joined unsound is refused as the whole check refuses it (› refuses what joined unsound as the whole check refuses
+      it)
+
+  Scenario: A list's index is kept with the lists joined from it
+    Spec: test/small/keyed-list.test.ts
+    In: a list's index, kept with the lists joined from it
+    Test: joins what the right adds, each once, the left's first kept
+    Sources: OR-5320 (join-1201, 1 Dec): each install's admit, unions and roles had indexed the world's entities,
+      relations, rules and acts afresh (KeyedList: admit 74 to 9 ms, the unions 51 to 16, the roles 43 to 0, the country
+      beyond's eight installs)
+
+  Scenario: What composing a module looks up is looked up once
+    Spec: test/small/compose-scans.test.ts
+    In: what composing a module looks up, looked up once
+    Test: says each kind's traits once, and nothing said already
+    Sources: OR-5320 (join-1201, 1 Dec): a kind's traits, an item kind, the world's elements, a safe ability, a person
+      and a controller's acts had each been looked for among them all, for each (the country beyond's composing, a later
+      life, 0.25 to 0.12 s)
+
+  Scenario: Who has something for the company is found among the topics that could pay alone
+    Spec: test/small/owed-among.test.ts
+    In: who has something for the company
+    Test: is found among the topics that could pay alone, as the whole list finds it
+    Sources: OR-4881 (join-1201, 1 Dec): asked as a leg is told, Owed had grounded every act of the world for the few
+      that pay (5 to 6 ms a leg where someone greets the company); held to the whole list by CampaignGrounding's oracle
+
+  Scenario: An aim's shut place is looked for along the ways only where something barring one can be told of
+    Spec: test/small/shut-told.test.ts
+    In: an aim's shut place, opened
+    Test: is not looked for along the ways where nothing barring one wants what can be told
+    Sources: OR-4881 (join-1201, 1 Dec): AimMeans.opening had searched the known ways twice from where each leg came
+      where something was said (the aim's acts 5.9 to 1.2 ms a leg on the walk)
+
   @OR-5110 @P2 @requirement
   Scenario: A kind a company's part declares relieves every member of every actor, so its Play projects everyone
     Wanted: A kind a company's part declares relieves every member of every actor, so its Play projects everyone:
