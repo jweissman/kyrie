@@ -242,11 +242,15 @@ Kyr <: KyrEffect {
   RuleAgain = "again" string RuleThen*
   RuleThen = "then" string
   RuleTeaches = "teaches" ident
-  Observation = "Observe" ident Anchor ObservationInstead? ObservationAbout? ObservationAspect? ObservationBy? "when" Predicate string ObservationTeaches? "."
+  Observation = "Observe" ident Anchor ObservationInstead? ObservationAbout? ObservationAspect? ObservationSense? ObservationBy? "when" Predicate string ObservationTeaches? "."
   // Told in place of another while it holds (QTC-A25).
   ObservationInstead = "instead" "of" ident
   ObservationAbout = "of" term
   ObservationAspect = "as" ident
+  // The sense it reaches the company by (doc/design/direction-2026-11-29-senses.md, OR-3130): told only where the
+  // company has that sense now (sight is lost to the dark).
+  ObservationSense = "by" Sense
+  Sense = "sight" | "sound" | "smell" | "touch" | "taste" | "beyond"
   ObservationBy = "noticed" "by" ident
   ObservationTeaches = "teaches" ident
   Kind = "Kind" ident "."

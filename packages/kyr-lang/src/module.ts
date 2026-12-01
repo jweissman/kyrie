@@ -119,6 +119,9 @@ export interface WorldRule {
 // heard there, not seen. A sound, or what is felt, is perceived in the dark as well as in the light.
 export type Aspect = 'fixture' | 'feature' | 'sign' | 'weather' | 'ambience' | 'event' | 'revelation' | 'reading'
   | 'hearsay' | 'sound' | 'felt';
+// How a line reaches the company (doc/design/direction-2026-11-29-senses.md): beyond is a sense past the five (a ward
+// felt by the arcane).
+export type Sense = 'sight' | 'sound' | 'smell' | 'touch' | 'taste' | 'beyond';
 export interface Observation {
   id: string; place: string; anchor?: Anchor; when: Predicate; text: string; teaches?: string;
   // Beside a way: the end of it it is told from, if only one (a guard who stands on this side).
@@ -128,6 +131,8 @@ export interface Observation {
   aspect?: Aspect;
   // A capability someone in the company must bring to notice it at all (lore, stonework, woodcraft).
   by?: string;
+  // The sense it reaches the company by, where its author says (by smell): see Senses.
+  sense?: Sense;
   // Another observation it is told in place of, while it holds (see Superseded): lowered as the module is joined.
   instead?: string;
 }

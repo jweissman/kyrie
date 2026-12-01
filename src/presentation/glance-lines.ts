@@ -1,7 +1,8 @@
 import { Words } from './words';
 import { Sentences } from './sentences';
 import type { Campaign } from '../campaign/campaign';
-import { type Module, type Observation, type Predicate, ModuleWriter, EntityIndex, ObservationText } from 'kyr-lang';
+import { type Module, type Observation, type Predicate, ModuleWriter, EntityIndex, ObservationText,
+  Senses } from 'kyr-lang';
 import { FictionalTime } from '../campaign/fictional-time';
 import type { Screen, TargetRow } from '../ui/screen-types';
 import { Typography } from './typography';
@@ -130,7 +131,7 @@ export class GlanceLines {
   }
   private static sensed(defs: Map<string, Observation>, id: string): boolean {
     const def = this.def(defs, id);
-    return ['sound', 'felt'].includes(def?.aspect ?? '') && !!def && this.benighted(def.when);
+    return !!def && Senses.of(def) !== 'sight' && this.benighted(def.when);
   }
   // Whether a condition holds only in the dark: benighted(…), required and not denied.
   private static benighted(p: Predicate): boolean {

@@ -32,7 +32,8 @@
   Observe {t}_wood_ride_tracks at {t}_wood_ride as sign noticed by woodcraft when not knows(party, {t}_wood_tracks) "Where the ride is wet, cloven feet bigger than a pig's have churned the ground. A hip-high run, rubbed with mud and bristle, goes off through the holly." teaches {t}_wood_tracks.
   Entity {t}_wood_tracks: fact "A boar's runs go off the old ride through the holly, to wherever it wallows.".
   Observe {t}_wood_burners_scene at {t}_wood_burners as fixture when true "A round clearing, black underfoot, ringed with old charcoal-hearths, a turf hut at its edge. Nobody has burned here for years.".
-  Observe {t}_wood_wallow_scene at {t}_wood_wallow as fixture when true "A sunk place of mud among alders, their trunks rubbed bare and caked chest-high. It smells rank.".
+  Observe {t}_wood_wallow_scene at {t}_wood_wallow as fixture when true "A sunk place of mud among alders, their trunks rubbed bare and caked chest-high.".
+  Observe {t}_wood_wallow_reek at {t}_wood_wallow as ambience by smell when true "It smells rank: boar, and old mud.".
   Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "Under the beeches the ground rises to a long mound. Great mossy stones lie fallen along it, set in a row once by {old}. Between two of them, steps of dressed stone go down into the dark. Cold air comes up them." teaches {t}_wood_door.
   Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "On one fallen stone beside the steps, {old} cut a mark: a door, drawn shut." teaches {t}_wood_mark.
   Entity {t}_wood_mark: fact "On a fallen stone beside the steps, {old} cut a door drawn shut.".
