@@ -478,7 +478,7 @@ export class Narrator {
     // A chapter opens the telling, of a walk or a wait; one come to by an act that passed the time follows the act (the
     // Grand Tour's "Sennet wakes to the winch-gang's horn" was told before the night's bed and supper: GTR-X05).
     const opened = chapter ? [{ text: chapter.text, kind: 'opening' as const }] : [], first = told.moved || waiting;
-    const rolled = Spoken.rolled(action, fight, feedback);
+    const rolled = Spoken.rolled(event.speaker, fight, feedback);
     const lines: ExchangeLine[] = [
       ...first ? opened : [], ...(feedback.way ?? []).map(text => ({ text, kind: 'event' as const })),
       ...waiting ? seen.filter(l => l.text !== feedback.result) : [], ...feat, ...changing ? events : [],
@@ -518,7 +518,7 @@ export class Narrator {
       ? { ...l, text: SecondPerson.turn(l.text, me) } : l)
       .map(l => revealed.has(NarratorWords.plain(l.text)) ? { ...l, kind: 'revelation' as const } : l);
     // Each speech its own paragraph, a speaker's turn three sentences, the rest owed (OR-2103: SpeechOwed).
-    const { lines: out, owed } = this.spoken(campaign, turned, operator, { informant, fight });
+    const { lines: out, owed } = this.spoken(campaign, turned, operator, { informant, fight, speaker: event.speaker });
     return { ...told.said ? { said: begun ? Narrator.begun(begun) : Spoken.said(operator, told.said) } : {},
       lines: out, ...owed ? { owed } : {}, notes: noted.map(n => Noted.said(n)), ...noted.length ? { noted } : {},
       ...act ? { act } : {},
@@ -539,9 +539,9 @@ export class Narrator {
   // by the storm.
   static begun(name: string): string { return `Begin to ${name.charAt(0).toLowerCase()}${name.slice(1)}`; }
   private static spoken(campaign: Campaign, lines: ExchangeLine[], operator: Operator | undefined,
-    at: { informant?: string; fight: boolean }): ReturnType<typeof SpeechOwed.told> {
-    const id = operator?.speaker ?? at.informant;
-    const told = SpeechOwed.told(LineMoments.typed(Spoken.by(lines, campaign, operator)),
+    at: { informant?: string; fight: boolean; speaker?: string }): ReturnType<typeof SpeechOwed.told> {
+    const id = at.speaker ?? at.informant;
+    const told = SpeechOwed.told(LineMoments.typed(Spoken.by(lines, campaign, operator, at.speaker)),
       id ? { id, name: this.nameOf(campaign, id) } : undefined, at.fight);
     // Each engine update marked as one (ExchangeLine.update), for the flow to leave to the log.
     return { ...told, lines: told.lines.map(l => ScreenEconomy.updated(l) ? { ...l, update: true as const } : l) };

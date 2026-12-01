@@ -148,9 +148,9 @@ export class Riddles {
     // Its latch (asked once; an answer given) is a step of its transition, not added by its declaration after it.
     const plain: Transition = { id: t.id, name: t.label, parameters: Riddles.parameters(),
       requires: Riddles.and(asked, t.when), steps: Transitions.writes(success), takes: { cost: 1, watches: 0 },
-      source: { form: 'Riddle', id: r.id } };
+      speaker: r.speaker, source: { form: 'Riddle', id: r.id } };
     return { transition: Transitions.latched(plain, t.extra ?? {}),
-      offer: { description: '', speaker: r.speaker, topic: true, report: t.says, ...t.extra, latched: true } };
+      offer: { description: '', topic: true, report: t.says, ...t.extra, latched: true } };
   }
   private static call(this: void, name: string, ...args: string[]): Call { return { kind: 'call', name, args }; }
   private static and(this: void, left: Predicate, right: Predicate): Predicate { return { kind: 'and', left, right }; }
@@ -163,8 +163,8 @@ export class Riddles {
       requires: S.all(call('able', 'actor'), call('at', 'actor', 'site'), call('at', r.speaker, 'site'),
         call('asks', r.speaker, 'actor'), put),
       steps: [Transitions.resolved(c.by, r.solved, wrong)], takes: { cost: 1, watches: 1, minutes: 1 },
-      source: { form: 'Riddle', id: r.id } },
-    offer: { description: '', speaker: r.speaker, report: c.result, otherwise: c.otherwise } };
+      speaker: r.speaker, source: { form: 'Riddle', id: r.id } },
+    offer: { description: '', report: c.result, otherwise: c.otherwise } };
   }
   private static parameters() { return [{ name: 'actor', type: 'group' }, { name: 'site', type: 'place' }]; }
   // wrong(actor), within the riddle, is its own state of having been answered wrong.

@@ -71,6 +71,9 @@ export interface CampaignEvent {
   action: string; elapsed: number; changes: string[];
   result: 'success' | 'failure'; combat: CombatEvent[]; npc?: NpcDecision[];
   response?: string;
+  // Who said the words after it: its transition's (Transitions.speaker), kept with what was told so that every
+  // client reads it from the record (OR-2501's durable telling), never from the act looked up again.
+  speaker?: string;
   // An activity broken off before it had run its course (a wait, a rest, a search), by what came: the response says
   // what broke it off.
   cut?: true;

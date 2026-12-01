@@ -71,7 +71,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 277 → 278: an aim's shut place opened, looked for only where something bars a way (join-1201, OR-4881), on the
 // kernel.
 // 278 → 279: an act's watch carried by its transition (lang6-1201, OR-5381), on the kernel.
-const kept = { horizon: 279, rules: 89 };
+// 279 → 280: who says the words after an act carried by its transition (lang6-1201, OR-5382), on the kernel.
+const kept = { horizon: 280, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

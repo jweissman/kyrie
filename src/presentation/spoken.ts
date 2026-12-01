@@ -30,8 +30,8 @@ export class Spoken {
   }
   // A word said to someone that may not come off is told by its roll, then by what they say back (OR-850): the roll
   // had come after their answer, and after the next question they put.
-  static rolled(operator: Operator | undefined, fight: boolean, feedback: ActionFeedback): { text: string; kind: 'roll' }[] {
-    return (operator?.speaker && !fight ? feedback.rolls.filter(t => feedback.immediate.includes(t)) : [])
+  static rolled(speaker: string | undefined, fight: boolean, feedback: ActionFeedback): { text: string; kind: 'roll' }[] {
+    return (speaker && !fight ? feedback.rolls.filter(t => feedback.immediate.includes(t)) : [])
       .map(text => ({ text, kind: 'roll' as const }));
   }
   // A conversation's act: a topic, or turning to someone to talk.
@@ -39,11 +39,10 @@ export class Spoken {
   private static taught(names: string[], t: string): boolean {
     return names.some(n => t === n || t.startsWith(n) || n.startsWith(t));
   }
-  // Who said each of a topic's speeches: its speaker, by the name the company knows them by.
+  // Who said each of a topic's speeches: its speaker (the event's record), by the name the company knows them by.
   static by<L extends { kind: string; by?: string }>(lines: L[], campaign: Campaign,
-    operator: Operator | undefined): L[] {
-    const who = operator?.topic && operator.speaker
-      && campaign.module.entities.find(e => e.id === operator.speaker)?.name.split(', ')[0];
+    operator: Operator | undefined, speaker: string | undefined): L[] {
+    const who = operator?.topic && speaker && campaign.module.entities.find(e => e.id === speaker)?.name.split(', ')[0];
     return who ? lines.map(l => l.kind === 'speech' ? { ...l, by: who } : l) : lines;
   }
   static speech(text: string, speaker: string): string {

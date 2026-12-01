@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'bun:test';
+import { Transitions } from 'kyr-lang';
+import { Tiny } from '../support/tiny';
+
+// The speaker in Kyr (the language lane's brief, lang6-1201 item 3): who says the words after an act is its
+// transition's (Transition.speaker), carried through the IR both ways, kept with the act as it is committed
+// (CampaignEvent.speaker, the telling's record: OR-2501) and read from there by the engine's telling, which every
+// client draws (a speech line `by` its speaker; the answer as theirs; whom the company spoke with).
+const porch = `
+  Place porch "the porch" is room at 0, 0 outdoors.
+  Company party "You" of 1 at porch.
+  Person nell "Nell Arkle" at porch { Role "a herb-wife". Ancestry human. Peaceable. Pronouns she. }
+  Topic weather with nell "Ask Nell about the weather" when true { Says "'Rain by dark,' says Nell.". }
+  Goal false.`;
+describe('who says the words after an act, carried by its transition', () => {
+  it('is the transition\'s, kept with the act committed, and the telling\'s speaker', async () => {
+    const t = await Tiny.start(porch, { party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }], horizon: [] });
+    const topic = t.campaign.module.actions.find(a => a.id === 't__weather')!;
+    const carried = Transitions.ofOperator(topic);
+    expect(carried.speaker).toBe('t__nell');
+    expect(Transitions.operator(carried, { description: '' }).speaker).toBe('t__nell');
+    await t.perform('t__weather(party,t__porch)');
+    expect(t.campaign.events.at(-1)?.speaker).toBe('t__nell');
+    const speech = t.leaf.exchange?.lines.filter(l => l.kind === 'speech') ?? [];
+    expect(speech.length).toBeGreaterThan(0);
+    expect(speech.every(l => l.by === 'Nell Arkle')).toBe(true);
+  }, 30000);
+});

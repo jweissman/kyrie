@@ -35,7 +35,7 @@ export class Telling {
     const talking = Telling.talking(campaign, event.action);
     const happenings = [...this.feat(campaign, event), ...Happenings.read(event, company, petted),
       ...talking ? [] : Telling.deferred(campaign, event, company, petted)]
-      .filter(h => !talking || h.kind !== 'greet' || h.actor === Telling.spokenTo(campaign, event.action))
+      .filter(h => !talking || h.kind !== 'greet' || h.actor === Telling.spokenTo(campaign, event))
       .filter(h => this.priority[h.kind] !== undefined)
       .filter(h => !(h.kind === 'part' && home.has(h.actor)))
       // Taking leave is a farewell; walking off from someone mid-word is not.
@@ -69,9 +69,9 @@ export class Telling {
     const op = campaign.operator(action);
     return !!op?.topic || op?.schema === 'talk_to';
   }
-  private static spokenTo(campaign: Campaign, action: string): string | undefined {
-    const op = campaign.operator(action);
-    return op?.topic ? op.speaker : op?.bindings?.person;
+  private static spokenTo(campaign: Campaign, event: CampaignEvent): string | undefined {
+    const op = campaign.operator(event.action);
+    return op?.topic ? event.speaker : op?.bindings?.person;
   }
   // What greeted the company while it was talking and was held for after: from the conversation's acts just before.
   private static deferred(campaign: Campaign, event: CampaignEvent, company: string, petted: Set<string>): Happening[] {
@@ -80,7 +80,7 @@ export class Telling {
       && !(e.action === event.action && e.elapsed === event.elapsed));
     const held: Happening[] = [];
     for (let i = past.length - 1; i >= 0 && Telling.talking(campaign, past[i]!.action); i--) {
-      const to = Telling.spokenTo(campaign, past[i]!.action);
+      const to = Telling.spokenTo(campaign, past[i]!);
       held.push(...Happenings.read(past[i]!, company, petted).filter(h => h.kind === 'greet' && h.actor !== to
         && campaign.world.one('at', h.actor ?? '') === campaign.world.one('at', company)));
     }
@@ -122,7 +122,7 @@ export class Telling {
     const met = new Set(before.flatMap(e => e.changes.filter(c => ties.has(c))));
     // Or has already answered something put to them: Gek, who gave her job and her key to a question asked before any
     // greeting, had then said "I don't know you" (cold play 5, CL-36).
-    const answered = new Set(before.map(e => campaign.operator(e.action)?.speaker).filter((x): x is string => !!x));
+    const answered = new Set(before.map(e => e.speaker).filter((x): x is string => !!x));
     return actors.filter(a => answered.has(a) || [...met].some(c => c.includes(`(${a}, `)));
   }
   // Whoever has nobody in them still standing (a sergeant cut down, a band all fallen). Not a group gone into the

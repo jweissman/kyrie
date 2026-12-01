@@ -30,7 +30,7 @@
     "searchPlace": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/presentation/action-presentation.ts"]},
     "report": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-interpreter.ts"]},
     "seen": {"tier": "projection", "by": ["src/campaign/action-schemas.ts", "src/campaign/module-namespace.ts"]},
-    "speaker": {"tier": "host-only", "by": ["src/campaign/action-schemas.ts", "packages/kyr-lang/src/put-questions.ts"]},
+    "speaker": {"tier": "lowered", "by": ["packages/kyr-lang/src/transition.ts", "src/campaign/action-schemas.ts"], "note": "carried by the act's transition (Transition.speaker), kept with the act committed (CampaignEvent.speaker) and read by the telling from there; the offering still groups topics by the Operator the transition writes back"},
     "movement": {"tier": "host-only", "by": ["src/campaign/crossing.ts", "src/campaign/module-namespace.ts"]},
     "topic": {"tier": "lowered", "by": ["packages/kyr-lang/src/put-questions.ts", "packages/kyr-lang/src/module-declarations.ts"], "note": "its act run through the transition IR on the host (HostTransitions' talk); the page groups by it"},
     "otherwise": {"tier": "projection", "by": ["src/campaign/action-schemas.ts", "src/campaign/module-namespace.ts"]},

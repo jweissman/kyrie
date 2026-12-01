@@ -78,7 +78,7 @@ export class LedAgain {
     const company = this.company(campaign, actor), leads = this.leads.get(log);
     for (; r.read < log.length; r.read++) {
       const event = log[r.read]!;
-      this.take(r, event, { company, whom: CompanyRecall.whom(campaign, event.action), led: leads?.get(r.read),
+      this.take(r, event, { company, whom: CompanyRecall.whom(campaign, event), led: leads?.get(r.read),
         aim: this.aims.get(log)?.get(r.read) ?? '' });
     }
     r.last = log[r.read - 1];

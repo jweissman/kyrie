@@ -13,7 +13,7 @@ import type { Voiced } from './telling';
 export class Answers {
   static readonly rested = 24 * 60 / FictionalTime.minutesPerTick;
   static tell(campaign: Campaign, event: CampaignEvent, used: Set<string>): Voiced[] {
-    const speaker = campaign.operator(event.action)?.speaker, text = event.response;
+    const speaker = event.speaker, text = event.response;
     if (!speaker || !text || event.result !== 'success' || event.combat.length) { return []; }
     const id = `answer.${speaker}`, before = campaign.history.findLast(e => e !== event && e.elapsed <= event.elapsed
       && e.elapsed > event.elapsed - this.rested && (e.voiced ?? []).some(v => v.id === id && v.text === text));

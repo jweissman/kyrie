@@ -39,6 +39,10 @@ export interface Transition {
   takes?: Takes;
   // The watch it runs under (lang6-1201); none said, nothing breaks it off.
   watch?: Watching;
+  // Who says the words after it (lang6-1201 item 3): the one a topic is put to, who answers a question or tells what
+  // a recall calls up. Kept with the act as it is committed (the host's CampaignEvent.speaker, the telling's record:
+  // OR-2501), and read by every client from there. None said, the words are the company's own.
+  speaker?: string;
   // What it was made from: its form (an Operator, an Effect, a Thing's change) and that declaration's id.
   source: { form: string; id: string };
   // The senses its happening reaches whoever is by (the owner's narratology, 1 December: perceptions sensed): a
@@ -52,7 +56,7 @@ export interface Transition {
 // transition's (Takes), not its offer's.
 // latched: its transition holds its own latch (Transitions.latched), which its declaration does not add again.
 export type Offer = Omit<Operator, 'id' | 'name' | 'parameters' | 'requires' | 'success' | 'failure' | 'resolve'
-  | keyof Timed | keyof Watched> & { once?: boolean; latched?: true };
+  | keyof Timed | keyof Watched | 'speaker'> & { once?: boolean; latched?: true };
 // The fields an Operator says its time and cost in, as the host's Operators are written.
 type Timed = Pick<Operator, 'cost' | 'time' | 'duration' | 'minutes' | 'until'>;
 // The fields an Operator says its watch in.
@@ -104,8 +108,10 @@ export class Transitions {
       steps: op.resolve ? [this.resolved(op.resolve, op.success, op.failure)]
         : op.interrupt ? [this.unbroken(op.success, op.failure)] : this.writes(op.success),
       takes: this.takes(op), ...this.watch(op) ? { watch: this.watch(op) } : {}, source: { form: 'Operator', id: op.id },
-      ...op.perceived ? { perceived: op.perceived } : {} };
+      ...op.speaker ? { speaker: op.speaker } : {}, ...op.perceived ? { perceived: op.perceived } : {} };
   }
+  // Who says the words after an act, as its transition carries it (the one reading of it the host's record takes).
+  static speaker(op: Pick<Operator, 'speaker'>): string | undefined { return op.speaker; }
   // An act's watch as its transition carries it (the one reading of it: the host's watch reads this, never the fields
   // it was written in), made once an act; none where it runs under none.
   static watch(op: Watched): Watching | undefined {
@@ -180,7 +186,8 @@ export class Transitions {
   // is not yet an act the host runs, and is refused by name.
   static operator(t: Transition, offer: Offer): Operator {
     const base = { id: t.id, name: t.name, ...offer, ...this.timing(t.takes), ...this.watching(t.watch),
-      parameters: t.parameters, requires: t.requires, ...t.perceived ? { perceived: t.perceived } : {} };
+      parameters: t.parameters, requires: t.requires, ...t.speaker ? { speaker: t.speaker } : {},
+      ...t.perceived ? { perceived: t.perceived } : {} };
     const written = this.changes(t.steps);
     if (written) { return { ...base, success: written, failure: [] }; }
     const [only] = t.steps;

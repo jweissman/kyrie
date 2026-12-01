@@ -351,7 +351,7 @@ export class Campaign implements WatchHost {
     const event: CampaignEvent = { action: action.id, elapsed: this.current.elapsed, result: success ? 'success' : 'failure',
       changes: CampaignTick.diff(before, after), combat: combat.filter(e => e.visibility !== 'private'),
       ...(response ? { response } : {}), ...(interrupted ? { cut: true as const } : {}),
-      ...(this.definition ? { npc } : {}) };
+      ...(this.definition ? { npc } : {}), ...HostTransitions.spoken(action) };
     if (causal) {
       event.resolution = CommandResolutions.receipt(action,
         { creatures: checkpoint.creatures.live, world: checkpoint.world, elapsed: checkpoint.current.elapsed },

@@ -610,3 +610,18 @@ Feature: Authoring forms and their lint
       (test/host-transitions-golden). Operator.interrupt, watchful and meanwhile move from host-only to lowered (75
       host-only)
     When: M22-beta, Instruments
+
+  @OR-5382 @P3 @requirement
+  Scenario: Who says the words after an act is its transition's, kept with the act and read by the telling from there
+    Spec: test/small/act-speaker.test.ts
+    In: who says the words after an act, carried by its transition
+    Test: is the transition's, kept with the act committed, and the telling's speaker
+    Status: closed (1 Dec, lang6-1201): Transition.speaker, carried through the IR both ways (a Riddle says its acts'
+      speaker on their transitions; Offer no longer takes it); kept with the act as it is committed
+      (CampaignEvent.speaker, the telling's record: OR-2501) and read from there by the engine's telling, which every
+      client draws: a speech line by its speaker (Spoken.by), the roll before their answer (Spoken.rolled), what is
+      owed (Narrator), an answer told as theirs (Answers), whom the company spoke with (Telling, CompanyRecall,
+      LedAgain). The golden walk's every outcome and history the same, eight of its acts now keeping their speaker.
+      Operator.speaker moves from host-only to lowered (74 host-only); grouping and offering topics still read the
+      Operator the transition writes back
+    When: M22-beta, Instruments

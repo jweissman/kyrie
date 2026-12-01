@@ -80,6 +80,11 @@ export class HostTransitions {
     }
     return after;
   }
+  // Who said the words after an act, for its event's record: its transition's.
+  static spoken(action: Operator): { speaker?: string } {
+    const speaker = Transitions.speaker(action);
+    return speaker ? { speaker } : {};
+  }
   // An act under a watch that may break it off, done by no check, committed as the watch ends (lang6-1201 item 2):
   // by its own transition, made from the act as it was begun (its guards read then: Guards.settled), its condition
   // read then too (Transitions.ended), by the means the watch came to: ran its course, or broken off, its failure.

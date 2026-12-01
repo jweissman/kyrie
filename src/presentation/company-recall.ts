@@ -65,7 +65,7 @@ export class CompanyRecall {
     r.last = log[r.read - 1];
     const last = log.at(-1), talked = new Set<string>(), done = new Set<string>(), from = r.at.get(actor);
     if (last) {
-      const whom = this.whom(campaign, last.action);
+      const whom = this.whom(campaign, last);
       if (whom) { talked.add(whom); }
       done.add(last.action);
     }
@@ -78,7 +78,7 @@ export class CompanyRecall {
   }
   // One command: what it was done to, where, and what it showed; and where it left the company.
   private static take(campaign: Campaign, r: Read, event: CampaignEvent) {
-    const here = r.at.get(r.actor), whom = this.whom(campaign, event.action);
+    const here = r.at.get(r.actor), whom = this.whom(campaign, event);
     if (whom) { r.talked.add(whom); }
     if (whom && here) { r.spoke.set(whom, here); r.saw.set(whom, here); }
     if (here && event.result === 'failure') {
@@ -133,9 +133,9 @@ export class CompanyRecall {
     return out;
   }
   // Whom a command spoke with: talking to them, asking them something, or one of the things written to be asked them.
-  static whom(campaign: Campaign, action: string): string | undefined {
-    const op = campaign.operator(action), b = op?.bindings ?? {};
-    if (op?.speaker) { return op.speaker; }
+  static whom(campaign: Campaign, event: CampaignEvent): string | undefined {
+    if (event.speaker) { return event.speaker; }
+    const op = campaign.operator(event.action), b = op?.bindings ?? {};
     return op?.schema === 'talk_to' ? b.person : op?.schema === 'ask' ? b.informant : undefined;
   }
   // Whether a command made the company more than it was: someone come along, a level gained.
