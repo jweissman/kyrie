@@ -9,7 +9,7 @@ import { GoldenWalk } from '../../test/support/golden-walk';
 import { Heard } from '../../test/support/heard';
 import { EngineHost } from '../../web/engine/engine-host';
 import type { Frame, Message } from '../../src/creation/protocol';
-import type { PlaySession } from '../../src/session/play-session';
+import type { PlaySession, Spent, Timings } from '../../src/session/play-session';
 import { RowDepths } from '../row-depths';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -25,7 +25,9 @@ export type Walked = 'start' | 'first' | 'ahead' | 'aheadFirst' | 'turn' | 'stil
 // What one turn of the walk took: whole, its decision (the engine's act and the legal actions after it, Costs' act and
 // legal), and the journey's legs within it (each Travel.step whole, as the page takes a leg).
 type Stepped = Record<'step', (...a: unknown[]) => Promise<unknown>>;
-interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[] }
+// spent: the receipts of its commands (each leg's its own), read as the walk ends: where its time went, as each
+// command's receipt says (PlaySession.receipts' timings), the frame after it and what is reckoned ahead included.
+interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; spent: Timings[]; legSpent: Timings[][] }
 
 // The experience gate's times, read from one replay of the warrior's golden walk through the runner (scripts/quality):
 // the world started and its first frame told, then every turn timed whole and by its parts. One walk serves them all,
@@ -58,6 +60,7 @@ export class WalkTimings {
     const ahead = await this.madeAhead(o, journey.session);
     Earned.grant(journey.session.campaign);
     const r = new Runner(journey.session);
+    this.session = journey.session;
     r.said(); this.reading = 0;
     const begun = performance.now() - t0 - ahead.ms, turns: Turn[] = [], held: number[] = [], depths = new RowDepths();
     this.timing(journey.session.campaign);
@@ -86,11 +89,25 @@ export class WalkTimings {
     r.idle();
     this.reading += performance.now() - t;
   }
+  private static session?: PlaySession;
+  private static legSpent: Timings[][] = [];
   private static async turn(r: Runner, line: string): Promise<Turn> {
-    const t = performance.now(), mark = Costs.mark(), from = this.legs.length;
+    const t = performance.now(), mark = Costs.mark(), from = this.legs.length, receipts = r.session.receipts.length;
     await AsMeant.ask(r, line);
     const ms = performance.now() - t, { act, legal } = Costs.since(mark);
-    return { ms, legs: this.legs.slice(from), ...act ? { act: { n: act.n, ms: act.ms + (legal?.ms ?? 0) } } : {} };
+    return { ms, legs: this.legs.slice(from), spent: r.session.receipts.slice(receipts).map(x => x.timings),
+      legSpent: this.legSpent.slice(from), ...act ? { act: { n: act.n, ms: act.ms + (legal?.ms ?? 0) } } : {} };
+  }
+  // Where the time of some commands went, part by part, as their receipts say: the mean a turn (or a leg), the
+  // largest first ("execute 21.4 · project 9.0 · narrate 3.2"), parts under a tenth of a millisecond left out.
+  static where(spent: Timings[][]): string {
+    const parts = new Map<Spent, number>();
+    for (const t of spent.flat()) {
+      for (const [p, ms] of Object.entries(t) as [Spent, number][]) { parts.set(p, (parts.get(p) ?? 0) + ms); }
+    }
+    const n = Math.max(1, spent.length);
+    return [...parts].map(([p, ms]) => [p, ms / n] as const).filter(([, ms]) => ms >= 0.1).sort((a, b) => b[1] - a[1])
+      .map(([p, ms]) => `${p} ${this.tenth(ms)}`).join(' · ') || 'nothing';
   }
   private static started(begun: number, turns: Turn[]): Pick<Record<Walked, Reading>, 'start' | 'first'> {
     const once = turns[0]!.ms;
@@ -116,18 +133,24 @@ export class WalkTimings {
     const all = this.sorted(turns.map(t => t.ms));
     const still = this.sorted(turns.filter(t => !t.legs.length).map(t => t.ms));
     return { turn: { value: Math.round(this.at(all, 0.5)),
-      note: `p90 ${Math.round(this.at(all, 0.9))} ms over ${all.length} turns` },
-      still: { value: Math.round(this.at(still, 0.5)), note: `over ${still.length} turns setting out on no journey, target 30` },
+      note: `p90 ${Math.round(this.at(all, 0.9))} ms over ${all.length} turns; a turn's mean by its receipts: `
+        + this.where(turns.map(t => t.spent)) },
+      still: { value: Math.round(this.at(still, 0.5)), note: `over ${still.length} turns setting out on no journey, `
+        + `target 30; by its receipts: ${this.where(turns.filter(t => !t.legs.length).map(t => t.spent))}` },
       still95: { value: Math.round(this.at(still, 0.95)), note: `the slowest ${Math.round(still.at(-1)!)} ms; ${Math.round(this.reading)} ms reckoned ahead between turns` } };
   }
   private static decided(turns: Turn[]): Pick<Record<Walked, Reading>, 'decision' | 'decision95'> {
     const acts = this.sorted(turns.filter(t => t.act?.n === 1 && !t.legs.length).map(t => t.act!.ms));
-    return { decision: { value: Math.round(this.at(acts, 0.5)), note: `over ${acts.length} acts, target 15` },
+    const spent = turns.filter(t => t.act?.n === 1 && !t.legs.length).map(t => t.spent);
+    return { decision: { value: Math.round(this.at(acts, 0.5)), note: `over ${acts.length} acts, target 15; `
+      + `by its receipts (the act its execute): ${this.where(spent)}` },
       decision95: { value: Math.round(this.at(acts, 0.95)), note: `p90 ${Math.round(this.at(acts, 0.9))} ms` } };
   }
   private static legged(turns: Turn[]): Pick<Record<Walked, Reading>, 'leg' | 'leg95'> {
     const journeys = turns.filter(t => t.legs.length), legs = this.sorted(journeys.flatMap(t => t.legs));
-    return { leg: { value: this.tenth(this.at(legs, 0.5)), note: `over ${legs.length} legs of ${journeys.length} journeys, target 5` },
+    const spent = journeys.flatMap(t => t.legSpent);
+    return { leg: { value: this.tenth(this.at(legs, 0.5)), note: `over ${legs.length} legs of ${journeys.length} `
+      + `journeys, target 5; a leg's mean by its receipts: ${this.where(spent)}` },
       leg95: { value: this.tenth(this.at(legs, 0.95)), note: `the slowest ${this.tenth(legs.at(-1) ?? 0)} ms` } };
   }
   // The page's legs: a new life on kite told of every town, set out on its first journeys from where the map offers,
@@ -182,13 +205,16 @@ export class WalkTimings {
   // Each leg of a journey timed whole, for the walk alone: Travel's own step, put back after it.
   private static stepping(): { restore: () => void } {
     const t = Travel as unknown as Stepped, step = t.step;
-    this.legs = [];
+    this.legs = []; this.legSpent = [];
     t.step = this.step.bind(this, step.bind(Travel));
     return { restore: this.restore.bind(this, t, step) };
   }
   private static restore(t: Stepped, step: Stepped['step']): void { t.step = step; }
   private static async step(step: (...a: unknown[]) => Promise<unknown>, ...a: unknown[]): Promise<unknown> {
-    return this.into(this.legs, step, ...a);
+    const receipts = this.session?.receipts ?? [], from = receipts.length;
+    try { return await this.into(this.legs, step, ...a); } finally {
+      this.legSpent.push(receipts.slice(from).map(x => x.timings));
+    }
   }
   private static async into(legs: number[], step: (...a: unknown[]) => Promise<unknown>, ...a: unknown[]):
     Promise<unknown> {

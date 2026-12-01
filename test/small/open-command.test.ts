@@ -9,7 +9,7 @@ describe('an open command', () => {
     const c = new OpenCommand('look');
     for (const p of ['executed', 'expanded', 'told', 'settled'] as const) { c.reach(p); }
     expect([c.ended, c.receipt(3, 'success'), c.ended, c.phase])
-      .toEqual([false, { id: 'look', revision: 3, outcome: 'success' }, true, 'committed']);
+      .toEqual([false, { id: 'look', revision: 3, outcome: 'success', timings: OpenCommand.none }, true, 'committed']);
     expect(() => c.receipt(4, 'success')).toThrow(/committed cannot follow committed/);
   });
   it('is committed as it is resolved where it is an aim followed, and told without anything drawn beyond', () => {

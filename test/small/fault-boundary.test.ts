@@ -68,7 +68,7 @@ class Faults {
     expect(seen.failed).toBe(true);
     expect(state(s, host)).toEqual(before);
     expect(s.canonical()).toBe(canonical);
-    expect(s.receipts.at(-1)).toEqual({ id: command, revision: before.steps, outcome: 'undone' });
+    expect(s.receipts.at(-1)).toMatchObject({ id: command, revision: before.steps, outcome: 'undone' });
     const frame = await host.handle({ kind: 'perform', command }) as Frame;
     expect(frame.screen.place.id).toBe(t.journey.at('party')!);
     const plain = await Tiny.start(yard, { party, horizon: ['belongings'] }), other = new EngineHost(() => undefined);

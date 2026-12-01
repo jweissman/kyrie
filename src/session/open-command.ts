@@ -8,7 +8,17 @@
 export type Phase = 'resolved' | 'executed' | 'expanded' | 'told' | 'settled' | 'committed' | 'undone';
 // What a command came to, written once as it is committed: the command as sent, the revision it moved the game to
 // (the steps kept: a transcript replays to it), and its outcome, or undone if it failed.
-export interface Receipt { id: string; revision: number; outcome: 'success' | 'failure' | 'undone' }
+// Where its time went, in milliseconds (the architecture review of 1 December: every request's receipt says it, so
+// that a measure says where its time went): the command resolved; executed (the world's act, a fight's waits on its
+// controller within it); expanded (the country beyond drawn and installed); narrated (what is told of it); settled
+// (its aims, after it and resumed); checkpointed (its step's digest, and the game kept by a host); projected (its
+// frame: the screen, the narrator's leaf, the question and its rows); and background (what is reckoned or prepared
+// ahead while the player reads). What comes after the receipt is written (projected, checkpointed by a host,
+// background) is charged to it by whoever does it (PlaySession.spend), as the work of the request it answers.
+export type Spent = 'resolve' | 'execute' | 'expand' | 'narrate' | 'settle' | 'checkpoint' | 'project'
+  | 'background';
+export type Timings = Record<Spent, number>;
+export interface Receipt { id: string; revision: number; outcome: 'success' | 'failure' | 'undone'; timings: Timings }
 export class OpenCommand {
   // The phases each may follow: expanded only where something is drawn beyond (else told follows executed), and an aim
   // followed (follow:) is committed as it is resolved.
@@ -17,7 +27,25 @@ export class OpenCommand {
     committed: ['settled', 'resolved'], undone: ['resolved', 'executed', 'expanded', 'told', 'settled'],
   };
   readonly phases: Phase[] = ['resolved'];
-  constructor(readonly id: string) {}
+  readonly timings: Timings;
+  // resolved: what resolving it took, before it was open.
+  constructor(readonly id: string, resolved = 0) { this.timings = { ...OpenCommand.none, resolve: resolved }; }
+  static readonly none: Readonly<Timings> = { resolve: 0, execute: 0, expand: 0, narrate: 0, settle: 0, checkpoint: 0,
+    project: 0, background: 0 };
+  // A part of it done and timed: charged to its receipt.
+  time<T>(spent: Spent, f: () => T): T {
+    const began = performance.now();
+    try { return f(); } finally { OpenCommand.charge(this.timings, spent, performance.now() - began); }
+  }
+  async timed<T>(spent: Spent, f: () => Promise<T>): Promise<T> {
+    const began = performance.now();
+    try { return await f(); } finally { OpenCommand.charge(this.timings, spent, performance.now() - began); }
+  }
+  // Charged from when it began to now, if there is a receipt to charge.
+  static since(this: void, timings: Timings | undefined, spent: Spent, began: number): void {
+    if (timings) { OpenCommand.charge(timings, spent, performance.now() - began); }
+  }
+  static charge(timings: Timings, spent: Spent, ms: number): void { timings[spent] += ms; }
   get phase(): Phase { return this.phases.at(-1)!; }
   // Ended, committed or undone: nothing more happens to it.
   get ended(): boolean { return this.phase === 'committed' || this.phase === 'undone'; }
@@ -30,6 +58,6 @@ export class OpenCommand {
   // Its receipt, once, as it ends: the revision its step moves the game to, and what came of it.
   receipt(revision: number, outcome: Receipt['outcome']): Receipt {
     this.reach(outcome === 'undone' ? 'undone' : 'committed');
-    return { id: this.id, revision, outcome };
+    return { id: this.id, revision, outcome, timings: this.timings };
   }
 }

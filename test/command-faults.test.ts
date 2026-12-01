@@ -50,7 +50,7 @@ describe('a command that fails at any phase changes nothing', () => {
       expect(seen.failed).toBe(true);
       expect(s.canonical()).toBe(before);
       expect([s.transcript.steps.length, s.campaign.history.length]).toEqual([0, 0]);
-      expect(s.receipts).toEqual([{ id: command, revision: 0, outcome: 'undone' }]);
+      expect(s.receipts).toMatchObject([{ id: command, revision: 0, outcome: 'undone' }]);
       // Done again, it is the game the failure never happened in.
       await s.leg(command);
       const plain = await PlaySession.start(ordinary, 'faults', source);
@@ -77,7 +77,7 @@ describe('a command that fails within its watches changes nothing', () => {
       await expect(s.leg('wait_hour')).rejects.toThrow(/injected/);
       expect(seen.failed).toBe(true);
       expect(s.canonical()).toBe(before);
-      expect(s.receipts).toEqual([{ id: 'wait_hour', revision: 0, outcome: 'undone' }]);
+      expect(s.receipts).toMatchObject([{ id: 'wait_hour', revision: 0, outcome: 'undone' }]);
       await s.leg('wait_hour');
       const plain = await PlaySession.start(ordinary, 'faults', source);
       await plain.perform('wait_hour');

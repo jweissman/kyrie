@@ -371,7 +371,9 @@ export class EngineHost {
     return ActWhole.of(this, this.session, command, () => this.perform(command));
   }
   // A frame once a command is done, with the game to keep in this browser sent after it.
-  protected settled(): Frame {
+  // Charged to the last command's receipt as projected, its leaf narrated (PlaySession.spend).
+  protected settled(): Frame { return this.session!.spend('project', () => this.framing()); }
+  private framing(): Frame {
     const started = performance.now();
     this.screen = ScreenModel.build(this.session!.campaign);
     const built = performance.now(), frame = this.frame(), told = performance.now();
@@ -403,8 +405,8 @@ export class EngineHost {
       // Marked kept before it is packed: a second keep asked meanwhile (a followed aim's) finds nothing to keep.
       this.session.kept(at);
       const world = this.worlds.of(checkpoint);
-      const save = JSON.stringify({ ...KeptGame.split(checkpoint, world, this.log, this.session.campaign.world),
-        ...this.bound ? { bound: this.bound } : {} });
+      const save = session.spend('checkpoint', () => JSON.stringify({ ...KeptGame.split(checkpoint, world, this.log,
+        session.campaign.world), ...this.bound ? { bound: this.bound } : {} }));
       // The world goes with the state until the page says it has kept it (see WorldKeying.acknowledged).
       const fresh = world.kept || world.sent ? undefined : { key: world.key, text: await SaveCodec.pack(world.text!) };
       this.post({ kind: 'saved', save: await SaveCodec.pack(save), summary: KeptGame.summary(this.session.campaign,
@@ -429,8 +431,9 @@ export class EngineHost {
   private readonly unkept = new KeepFailure(m => this.post(m), () => this.saving());
   private ahead() {
     if (!this.frontier || !this.session || this.preparing) { return; }
+    const charged = this.session.charging('background');
     this.preparing = this.frontier.prepare(this.session.campaign, [this.bound, this.sought]).catch(() => undefined)
-      .finally(() => { this.preparing = undefined; });
+      .finally(() => { this.preparing = undefined; charged(); });
   }
   // The page's telling: the narrator's, with a heading when the game opens and when the company comes into a country
   // it was not in before.
@@ -444,7 +447,8 @@ export class EngineHost {
     const prologue = opening && this.apart ? Prologue.of(campaign, screen, chapter) : undefined;
     // The narrator's leaf is the revision's (read by every client as one: Narrator.leaf); the page's is headed on the
     // copy its travel question is asked on (TravelQuestion.on).
-    const leaf = TravelQuestion.on(Narrator.leaf(campaign, screen, this.told, prologue?.opening), screen, campaign);
+    const leaf = this.session!.spend('narrate', () => TravelQuestion.on(Narrator.leaf(campaign, screen, this.told,
+      prologue?.opening), screen, campaign));
     // A fight held on its own page is told there, not again over the place; one foregone, fought through as one act
     // with no page, is told nowhere else (OP-03).
     if (this.fought && leaf.exchange?.tone === 'fight') { leaf.exchange = { ...leaf.exchange, held: true }; }
