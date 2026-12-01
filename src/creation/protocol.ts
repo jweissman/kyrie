@@ -34,9 +34,8 @@ export interface Setting {
   terrain?: string;
   // In a generated country, the reasons one person might have come into it, as this country holds them.
   // Each with its opening as its own module tells it, before the world is made (OR-23: shown while it is).
-  // fits: the lives it is drawn for where the past is not asked (CreationFlow.circumstance), by calling and standing.
   origins?: { id: string; title: string; choice: string; background?: string; kinds?: string[];
-    fits?: { callings?: string[]; standings?: string[] }; opening?: { title: string; beats: string[] } }[];
+    opening?: { title: string; beats: string[] } }[];
   // In a generated country, the given names a protagonist of each people may have as they present (she, he, they), in
   // the order they are offered: of the people's own names, none a name someone of the country already has (see
   // ProtagonistNames).

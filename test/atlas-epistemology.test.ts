@@ -24,11 +24,4 @@ describe('the Atlas\'s claims in the first act', () => {
     // stair, as far as the stair itself; in a talk, nothing need be.
     expect(w.gold.filter(g => g.step >= 5 && !g.talk && !g.rows.length).map(g => `${g.step} ${g.at}`)).toEqual([]);
   }, 180000);
-  // Every reason a life made on s0 may be drawn to begin by (CreationFlow.circumstance: the owner, 30 November, the
-  // opening varied), set out strictly: its first page claims nothing the life has no grounds for.
-  it.each(['debt', 'wanderer', 'map', 'lost'])('are grounded on the first page of a life begun by %s', async origin => {
-    const w = await AtlasCensus.walk('strict', [], origin);
-    expect(w.traced.filter(t => !t.ground).map(t => `${t.step} ${t.row} ${t.aspect}`)).toEqual([]);
-    expect(w.unjustified).toEqual([]);
-  }, 60000);
 });

@@ -29,8 +29,7 @@ export class WorldStart {
     opening: string | undefined, at: At): Promise<Begun | undefined> {
     const stock = origin && opening ? await StockOpenings.load(base, opening) : undefined;
     const written = origin && Origins.write(origin, { region: at.region, placements: at.placements,
-      protagonist: at.party[0]!.name ?? 'you', root: at.root, files: at.files, life: at.party[0],
-      ...stock ? { opening: stock } : {} });
+      protagonist: at.party[0]!.name ?? 'you', root: at.root, files: at.files, ...stock ? { opening: stock } : {} });
     const opened = stock && written && StockOpenings.write(stock, { region: at.region, start: written.start,
       root: at.root, files: at.files, placements: at.placements });
     const told = opened ? { ...written!, start: opened.start } : written;

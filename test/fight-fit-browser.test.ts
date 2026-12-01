@@ -44,7 +44,7 @@ describe('a fight that fits its window', () => {
     await page.waitForTimeout(400);
     if (!await page.locator('.fight').count()) { await d.pick(c => /:Attack$/.test(c.id) && !c.id.startsWith('exit:'), 'the attack'); }
     await page.waitForSelector('.fight .hand-menu > *', { timeout: 30000 });
-    expect([await page.locator('.fight .status .company .member').count(), await page.locator('.fight .foes .fighter').count()])
+    expect([await page.locator('.fight .ours .fighter').count(), await page.locator('.fight .foes .fighter').count()])
       .toEqual([company, foes]);
     const faults: string[] = [];
     // On the folio (OR-4285): no painting under the fight, no light leaf on a dark scene, the cards' words in its ink.

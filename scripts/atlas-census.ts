@@ -33,8 +33,7 @@ export interface Walked {
 }
 export class AtlasCensus {
   static readonly seed = 's0';
-  // The careful player's first act on s0 in the brothers' errand, asked for by name as a tester's ?origin= asks it (a
-  // rolled life's reason is drawn by who it is: CreationFlow.circumstance): the priestess and the
+  // The careful player's first act on s0 (the brothers' errand: the rolled life's origin there): the priestess and the
   // letter, the landing, the woodwright's house and the soldier there, the store, and up the old ride to the fallen
   // stones and down to the stair
   // under the fallen stones. Each a row's words as the one menu draws them, matched from its start.
@@ -44,7 +43,7 @@ export class AtlasCensus {
     'Ask about the', 'Take your leave', 'Talk to Thea', 'Ask whether she would come along', 'Ask Thea to join',
     'Take your leave', 'To the landing at Oakhythe', "To Levan's store", 'To the edge of the old woods',
     'To the old ride', 'To the fallen stones under the beeches', 'Down to the stair under the fallen stones'];
-  static async walk(mode: GroundsMode, steps = this.steps, origin = 'order'): Promise<Walked> {
+  static async walk(mode: GroundsMode, steps = this.steps): Promise<Walked> {
     const was = Grounds.mode;
     const out: Walked = { traced: [], unjustified: [], diamond: [], steps: 0, earned: [], played: [], gold: [] };
     Grounds.mode = mode;
@@ -52,7 +51,6 @@ export class AtlasCensus {
       const host = new EngineHost(() => undefined);
       await host.handle({ kind: 'ahead', seed: this.seed });
       await host.handle({ kind: 'world', seed: this.seed });
-      await host.handle({ kind: 'creation', step: 'origin', value: origin });
       let frame = await host.handle({ kind: 'set-out', rolled: true }) as Frame;
       this.read(frame, 0, 'set out', out);
       for (const [n, step] of steps.entries()) {

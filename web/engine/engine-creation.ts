@@ -54,15 +54,13 @@ export class EngineCreation {
   // The page of the step asked turned to (More…, a creation choice of its own: page), let go when the step changes.
   private turned = { at: '', n: 0 };
   state(): CreationState {
-    const flow = this.made(), turned = this.turned, origin = flow.circumstance();
+    const flow = this.made(), turned = this.turned;
     // Each step its page and its ways out, so that a client gone on to a step before the engine's answer draws that
     // step's own (ReaderOpening.pressed), never the step it left.
     const steps = flow.steps().map((s, i) => ({ ...s, page: CreationPages.of(s, s.id === turned.at ? turned.n : 0),
       edges: CreationPages.edges(i > 0, true) }));
     return { steps, edges: CreationPages.edges(steps.length > 0, false),
-      // Where the life begins as it stands now (CreationFlow.circumstance, drawn by who the life is), never what a
-      // start made ready at an earlier choice left behind: the page and the terminal had told two origins for a life.
-      member: structuredClone(flow.member), ...origin ? { origin } : {},
+      member: structuredClone(flow.member), ...flow.origin ? { origin: flow.origin } : {},
       country: this.at!.seed, at: flow.current(), on: flow.next(), life: flow.life(), hints: CreationFlow.hints,
       review: flow.review(), made: { press: CreationReview.made, how: CreationReview.hows.made },
       portrait: CreationPortrait.of(flow), stages: CreationPortrait.stages(flow), change: CreationPortrait.change,
@@ -82,12 +80,12 @@ export class EngineCreation {
   starting(): Starting {
     const flow = this.made(), at = this.at!, member = structuredClone(flow.member), catalog = flow.catalog;
     // Where the life begins, as the world gives it (see CreationFlow.circumstance).
-    const origin = flow.circumstance();
+    flow.origin = flow.circumstance();
     const calling = catalog.callings.find(c => c.id === member.classId);
     const weapon = !member.weapon && calling ? CreationRules.best(calling.weapons, member, catalog)?.id : undefined;
     return { campaign: at.campaign, seed: at.seed,
       party: [{ ...member, name: CreationDefaults.named(member, flow.setting), ...weapon ? { weapon } : {} }],
-      ...at.terrain ? { terrain: at.terrain } : {}, ...origin ? { origin } : {} };
+      ...at.terrain ? { terrain: at.terrain } : {}, ...flow.origin ? { origin: flow.origin } : {} };
   }
   // The life drawn whole from the flow's own defaults, to set out with at once (see CreationFlow.rolled).
   rolled(): Starting { this.made().rolled(); return this.starting(); }
