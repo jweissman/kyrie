@@ -23,7 +23,8 @@ interface Answers { taken: { act: string | null; ms: number }[]; turned: number[
 interface Felt { ms?: number; settled: number; act?: string; engine?: number; drawn?: number }
 class Answered {
   static readonly budget = 100;
-  // The ordinary acts read for the feel of play (OR-5001) after the first: how many, and of what rows.
+  // The ordinary acts read for the feel of play (OR-5001) after the first: how many, and of what rows (turned to where
+  // the rows shown hold none: found).
   static readonly ways = { n: 10, of: '[data-act^="exit:"]:visible' };
   // Of a run of gestures: the acknowledgement (the row drawn taken, or what is under way said) and the settling, each
   // at its median and p95 (nearest below), over how many; and each act's own, with the engine's share of its settling
@@ -42,6 +43,19 @@ class Answered {
     const [perform, answered, drawn] = [t.perform[0], t.answered[0], t.drawn[0]];
     return { ...g, act, ...perform !== undefined && answered !== undefined ? { engine: answered - perform } : {},
       ...answered !== undefined && drawn !== undefined ? { drawn: drawn - answered } : {} };
+  }
+  // A way drawn among the rows shown, else turned to as a player turns to it (OR-5261): a busy place's four lead with
+  // its people and its aim, its ways on the pages Something else… turns (PlaceQuestion), each turn a step of the focus
+  // that takes no time, not itself a way read. Whether one was found, within a round of the pages.
+  static async found(page: Page): Promise<boolean> {
+    for (let turn = 0; turn < 8; turn++) {
+      if (await page.locator(this.ways.of).count()) { return true; }
+      const more = page.locator('[data-act="place:more"]:visible');
+      if (!await more.count()) { return false; }
+      await more.first().click();
+      await Answered.idle(page);
+    }
+    return !!await page.locator(this.ways.of).count();
   }
   private static at(xs: number[], q: number): number {
     return Math.round([...xs].sort((a, b) => a - b)[Math.floor(q * (xs.length - 1))]! * 10) / 10;
@@ -238,7 +252,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
   // each its acknowledgement and its settling read, for their median and p95 beside the single gestures'.
   async function feel(width: number, height: number, touch: boolean, first: Felt) {
     const { context, page } = await begin(width, height, touch), feel = [first];
-    for (let n = 0; n < Answered.ways.n && await page.locator(Answered.ways.of).count(); n++) {
+    for (let n = 0; n < Answered.ways.n && await Answered.found(page); n++) {
       feel.push(await Answered.way(page, touch));
     }
     const felt = Answered.felt(feel);
@@ -258,6 +272,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
       // Each row drawn taken within the budget of its press; and over the ways taken after, at their p95.
       expect([act.ms, talk.ms, reply.ms].every(t => t !== undefined && t < Answered.budget)).toBe(true);
       expect(felt.ack.p95).toBeLessThan(Answered.budget);
+      // The feel read over the first way and all ten after it, never fewer (OR-5261: two, its p95 a first way's).
+      expect(felt.acts).toBe(Answered.ways.n + 1);
       // One gesture, one command: the second press and the key while it was answered made none.
       expect([act.receipts, talk.receipts, reply.receipts]).toEqual([1, 1, 1]);
       expect([act.sent, talk.sent, reply.sent]).toEqual([1, 1, 1]);
