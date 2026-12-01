@@ -2713,29 +2713,26 @@
 <span class="n row-label">New Game</span>
 </button>
 </li>
-<li>
-<button type="button" data-control="row" class="choice-row way-in" data-action="options" data-nav="true" data-way="options">
-<i class="prism-bar row-mark neutral" style="--prism:var(--row-neutral)" aria-hidden="true">
-</i>
-<span class="n row-label">Options</span>
-</button>
-</li>
-<li>
-<button type="button" data-control="row" class="choice-row way-in" data-action="quit" data-nav="true" data-way="quit" aria-label="Quit: put the game away, kept as it is">
-<i class="prism-bar row-mark neutral" style="--prism:var(--row-neutral)" aria-hidden="true">
-</i>
-<span class="n row-label">Quit</span>
-</button>
-</li>
 </ul>
-<button type="button" class="title-book" data-control="book-link" data-action="encyclopedia" data-nav="true" data-way="encyclopedia" aria-label="The encyclopedia: where to begin">
-<svg class="title-book-mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-<path d="M8 4.2C6.4 3 4.2 2.6 1.5 2.8v9.4c2.7-.2 4.9.2 6.5 1.4 1.6-1.2 3.8-1.6 6.5-1.4V2.8C11.8 2.6 9.6 3 8 4.2zM8 4.2v9.4">
-</path>
-</svg>The encyclopedia</button>
 </nav>
 </div>
 </main>
+<div class="slot" data-slot="rail" data-rail="true">
+<nav class="title-rail" aria-label="Options and the encyclopedia">
+<button type="button" class="rail-mark title-mark" data-control="title-mark" data-action="options" data-nav="true" data-way="options" aria-label="Options: the letters, the dice, the client, a save file">
+<svg class="rail-glyph" viewBox="0 0 48 48" focusable="false" aria-hidden="true">
+<path d="M12 38l16-16M21.7 15.6l4.9-4.9 12.7 12.7-4.9 4.9z" vector-effect="non-scaling-stroke" pathLength="1">
+</path>
+</svg>
+</button>
+<button type="button" class="rail-mark title-mark" data-control="title-mark" data-action="encyclopedia" data-nav="true" data-way="encyclopedia" aria-label="The encyclopedia: where to begin">
+<svg class="rail-glyph" viewBox="0 0 48 48" focusable="false" aria-hidden="true">
+<path d="M24 13c-5-3-11-4-17-2v27c6-2 12-1 17 2 5-3 11-4 17-2V11c-6-2-12-1-17 2zM24 13v27" vector-effect="non-scaling-stroke" pathLength="1">
+</path>
+</svg>
+</button>
+</nav>
+</div>
 </article>
 </div>
 <aside class="oracle" data-region="oracle">
@@ -2768,26 +2765,10 @@
 <span class="zx-words">New Game</span>
 </button>
 </li>
-<li>
-<button type="button" class="zx-row" data-control="zx-row" data-row="options" data-n="2">
-<i class="row-mark zx-bar" aria-hidden="true">
-</i>
-<span class="zx-words">Options</span>
-</button>
-</li>
-<li>
-<button type="button" class="zx-row" data-control="zx-row" data-row="quit" data-n="3">
-<i class="row-mark zx-bar" aria-hidden="true">
-</i>
-<span class="zx-words">Quit</span>
-</button>
-</li>
 </ol>
-<button type="button" class="zx-quiet" data-control="zx-quiet" data-action="encyclopedia" aria-label="The encyclopedia: where to begin">The encyclopedia</button>
 <p class="zx-said" aria-live="polite">New Game: a new life</p>
 <p class="zx-foot">
-<span class="zx-foot-item">Q A move</span>
-<span class="zx-foot-item">ENTER take</span>
+<span class="zx-foot-item">ENTER takes</span>
 <span class="zx-foot-item">D why</span>
 <span class="zx-foot-item">M sound</span>
 </p>
@@ -2795,6 +2776,18 @@
 </section>
 <p class="zx-console" data-region="console">
 <span class="zx-console-line">READY</span>
+<button type="button" class="zx-mark" data-control="title-mark" data-action="options" aria-label="Options: the letters, the dice, the client, a save file">
+<svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+<path d="M0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1z">
+</path>
+</svg>
+</button>
+<button type="button" class="zx-mark" data-control="title-mark" data-action="encyclopedia" aria-label="The encyclopedia: where to begin">
+<svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+<path d="M1 1h1v1h-1zM2 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1z">
+</path>
+</svg>
+</button>
 </p>
 <button type="button" class="rail-mark zx-diamond dim" data-action="diamond" aria-label="Nothing stands out here" aria-hidden="true" tabindex="-1">
 </button>

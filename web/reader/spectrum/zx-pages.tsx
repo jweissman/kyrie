@@ -10,7 +10,7 @@ import { Build } from '../build';
 import { EndingPage } from '../../../src/presentation/ending-page';
 import { PageActs } from '../page-acts';
 import { ZxConsole } from './zx-console';
-import type { ZxLine, ZxParts } from './zx-screen';
+import type { ZxLine, ZxMark, ZxParts } from './zx-screen';
 import { BookPages, type BookLeaf } from '../../../src/creation/book-pages';
 import type { ZxRow } from './zx-rows';
 
@@ -23,20 +23,21 @@ export class ZxPages {
   static plain(text: string): string {
     return Typography.plain(text).replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
   }
-  // The title: the game's name small over its line, the core four (OR-1072).
+  // The title: the game's name small over its line, its two ways in (OR-4850), and its rail's two marks in the console
+  // line by the diamond: Options and the encyclopedia, each the engine's row sending its act.
   static title(app: ReaderApp): ZxParts {
     const page = OpeningPages.title(app.opening.kept()), named = Identity.named(app.props.query);
     const rows: ZxRow[] = page.rows.map(row => ({ id: row.id, label: row.label, ...row.said ? { say: row.said } : {},
       go: PageActs.take(app, row) }));
     return { kind: 'page', id: 'title', title: named.game, lines: [{ text: page.line ?? '', kind: 'line' },
       ...page.told ? [{ text: page.told, kind: 'told' }] : []], rows, lit: 0,
-      head: [Identity.spoken(named.studio)], ...page.hints.backdrop ? { backdrop: page.hints.backdrop } : {}, ...page.book ? { under: ZxPages.quiet(app, page.book) } : {} };
+      head: [Identity.spoken(named.studio)], ...page.hints.backdrop ? { backdrop: page.hints.backdrop } : {},
+      rail: (page.rail ?? []).map(row => ZxPages.mark(app, row)) };
   }
-  // The title's quiet book link (OpeningPages.book, OR-2514): the engine's row, under the rows and never one of them,
-  // dim in the Spectrum's ink, sending its act.
-  static quiet(app: ReaderApp, row: PageRow) {
-    return <button type="button" className="zx-quiet" data-control="zx-quiet" data-action={row.id} {...row.said ? { 'aria-label': row.said } : {}}
-      onClick={PageActs.take(app, row)}>{ZxPages.plain(row.label)}</button>;
+  // A mark of the title's rail (OpeningPages.rail): the engine's row as the console line draws it, by its emblem.
+  static mark(app: ReaderApp, row: PageRow): ZxMark {
+    return { id: row.id, label: row.label, ...row.said ? { said: row.said } : {}, ...row.glyph ? { glyph: row.glyph } : {},
+      go: PageActs.take(app, row) };
   }
   // A page of the encyclopedia (BookPages, OR-2514): the four as rows, each what it is for when lit; the callings;
   // a calling's page a page deep as lines (its line in play, its six, its statbox, its levels, its account, its ways).

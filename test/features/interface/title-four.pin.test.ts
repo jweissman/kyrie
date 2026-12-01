@@ -4,37 +4,41 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { OpeningPages } from '../../../src/creation/opening-pages';
 import { TitlePage } from '../../../web/reader/title-page';
 
-// Feature pins: see test/features/choice/consequence.pin.test.ts. The title's core four (the owner, 26 November,
-// OR-1072: "I was even a little taken aback by how much complexity is creeping back into the title page. I think we
-// need to keep 'Continue / New Game / Options / Quit' as the core four there"): the engine's title page offers exactly
-// these rows, New Game at the top (the owner's play, 27 November, OR-1683: "'New Game' needs to be at the top"), then
-// Continue only where a life is kept to continue, and the page draws those and nothing else that can be pressed.
-// Anything more the title might want goes inside Options or New Game.
-describe('Interface › The title\'s core four', () => {
+// Feature pins: see test/features/choice/consequence.pin.test.ts. The title's two (the owner's play, 30 November,
+// night, OR-4850: "Title still has too many options … New and Continue should be the stars of the show … Quit … safe
+// to remove it"; the core four of OR-1072 before it): the engine's title page offers the ways in alone, New Game at the
+// top (OR-1683), then Continue only where a life is kept to continue; Options and the encyclopedia are its rail's two
+// marks (a hammer and a book, where a player's book sits in play), never rows; and Quit is gone from the browser, the
+// terminal keeping its own way out. The page draws those and nothing else that can be pressed.
+describe('Interface › The title\'s two', () => {
   const kept = { where: 'The lane', when: 'Morning, the first day', seed: 'bakelo' };
-  it('offers New Game, Continue, Options and Quit, in that order, Continue only with a life to continue', () => {
-    expect(OpeningPages.title(kept).rows.map(r => r.label)).toEqual(['New Game', 'Continue', 'Options', 'Quit']);
+  it('offers New Game and Continue, in that order, Continue only with a life to continue', () => {
+    expect(OpeningPages.title(kept).rows.map(r => r.label)).toEqual(['New Game', 'Continue']);
     // The keys are on the first: New Game.
     expect([OpeningPages.title(kept).chosen, OpeningPages.title().chosen]).toEqual(['begin', 'begin']);
-    expect(OpeningPages.title().rows.map(r => r.label)).toEqual(['New Game', 'Options', 'Quit']);
-    expect(OpeningPages.title({ ...kept, ended: true }).rows.map(r => r.id)).toEqual(['begin', 'options', 'quit']);
-    expect(OpeningPages.title({ ...kept, refused: 'no such world' }).rows.map(r => r.id))
-      .toEqual(['begin', 'options', 'quit']);
+    expect(OpeningPages.title().rows.map(r => r.label)).toEqual(['New Game']);
+    expect(OpeningPages.title({ ...kept, ended: true }).rows.map(r => r.id)).toEqual(['begin']);
+    expect(OpeningPages.title({ ...kept, refused: 'no such world' }).rows.map(r => r.id)).toEqual(['begin']);
+    // Options and the encyclopedia on its rail, by their emblems; no Quit anywhere on it.
+    expect(OpeningPages.title(kept).rail!.map(r => [r.id, r.glyph, r.act.kind])).toEqual([
+      ['options', 'the_tools', 'options'], ['encyclopedia', 'the_book', 'book']]);
+    const all = [...OpeningPages.title(kept).rows, ...OpeningPages.title(kept).rail!];
+    expect(all.filter(r => r.act.kind === 'quit')).toEqual([]);
   });
-  it('is drawn as those rows and nothing else to press, but the encyclopedia\'s quiet book link', () => {
+  it('is drawn as those rows and its rail\'s two marks, and nothing else to press', () => {
     for (const saved of [undefined, kept]) {
       const app = { state: { phase: 'title', options: {} }, props: { query: new URLSearchParams('dev') },
         opening: { way: () => undefined, kept: () => saved, quit: () => undefined } } as never;
       const html = renderToStaticMarkup(createElement(TitlePage.View, { app }));
-      // The studio's mark's Skip, drawn before the title comes up, is the mark's and goes with it.
+      // The studio's stab's Skip, drawn before the title comes up, is the stab's and goes with it.
       const pressed = [...html.matchAll(/<(?:button|a|input|select)\b[^>]*>/g)]
         .map(m => /data-action="([^"]+)"/.exec(m[0])?.[1] ?? '(unnamed)').filter(id => id !== 'skip');
-      // The encyclopedia is the engine's quiet row under them, sending its own act, never one of them (OR-2514).
-      expect(pressed).toEqual([...OpeningPages.title(saved).rows.map(r => r.id), OpeningPages.book.id]);
-      expect(html).toContain('<button type="button" class="title-book" data-control="book-link" data-action="encyclopedia"');
+      expect(pressed).toEqual([...OpeningPages.title(saved).rows.map(r => r.id),
+        ...OpeningPages.rail.map(r => r.id)]);
+      expect([...html.matchAll(/class="rail-mark title-mark" data-control="title-mark"/g)]).toHaveLength(2);
     }
   });
-  it('takes Quit honestly: the game put away, kept, and a way back to the title', () => {
+  it('takes Quit honestly where it is still offered: the game put away, kept, and a way back to the title', () => {
     const closed = OpeningPages.closed(true);
     expect(closed.rows.map(r => r.id)).toEqual(['title']);
     expect(closed.line).toMatch(/kept in this browser/);

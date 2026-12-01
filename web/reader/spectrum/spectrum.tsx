@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import type { ReaderApp } from '../reader-app';
 import { OpeningPages } from '../../../src/creation/opening-pages';
 import { Stage } from '../stage/stage';
@@ -18,6 +18,7 @@ import { ZxSky } from './zx-sky';
 import { ZxColour } from './zx-colour';
 import { ZxJuice } from './zx-juice';
 import { PageActs } from '../page-acts';
+import { TitlePage } from '../title-page';
 import type { Atmosphere } from '../../../src/presentation/atmosphere';
 // Templates of their own, each registering itself (ZxTemplates): imported here.
 import './zx-cards';
@@ -45,13 +46,12 @@ export class Spectrum {
     return !(mode === 'explore' && Stage.overworld(app)) && !Stage.mapped(app);
   }
   static View({ app }: { app: ReaderApp }) {
-    // The studio's mark drawn by the page before the script is the painted title's to put away; here, at once.
-    useEffect(() => { document.getElementById('pre-ident')?.remove(); }, []);
+    // The studio's stab (Ident, OR-4851), drawn by the page before the script, is the one stab of both clients: it plays
+    // out over the Spectrum's title as it does over the painted one, and is put away as it ends or at a key or touch
+    // (Spectrum.useStab); the machine's own boot is gone with the Kyr studio's mark.
+    Spectrum.useStab();
     ZxSound.use(app);
-    const [booted, boot] = useState(ZxConsole.booted), done = useCallback(() => { ZxConsole.booted = true; boot(true); }, []);
-    // Every hook before the boot's early return (React's rule: as many hooks each drawing).
     const pulse = ZxJuice.use(Spectrum.levelled(app), ZxJuice.ms.pulse);
-    if (!booted && app.state.phase === 'title') { return <ZxConsole.Boot done={done} />; }
     const template = Spectrum.template(app);
     const air = ZxSky.of(app), mode = ZxColour.mode(app.state.options);
     const colour = { mode, at: { ...air ? { air } : {}, depth: app.state.frame?.screen.place.depth ?? 0 } };
@@ -63,6 +63,19 @@ export class Spectrum {
           <ZxColour.Asked.Provider value={air ? colour : undefined}><Spectrum.Page app={app} /></ZxColour.Asked.Provider>
         </ZxConsole.Game.Provider>
       </ZxSky.Air.Provider></ZxConsole.Line.Provider><Toast.View app={app} /></div>;
+  }
+  // The stab drawn by the page before its script, put away as it ends (what is left of it by its own clock:
+  // TitlePage.left), at once where it is not being played, or sooner at Escape or a touch on its Skip (as the painted
+  // title's: TitlePage.useBeat).
+  static useStab() {
+    useEffect(() => {
+      const early = TitlePage.early(), gone = () => document.getElementById('pre-ident')?.remove();
+      if (!early) { gone(); return; }
+      const timer = setTimeout(gone, TitlePage.left());
+      const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { gone(); } };
+      addEventListener('keydown', key);
+      return () => { clearTimeout(timer); removeEventListener('keydown', key); };
+    }, []);
   }
   // The way out of play, as the engine marks it (OpeningPages.mark, OR-4480): on every page of play, sending its act.
   static game(app: ReaderApp): { label: string; said?: string; go: () => void } | undefined {

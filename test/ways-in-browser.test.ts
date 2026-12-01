@@ -12,9 +12,8 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 
-// Options and Quit, the title's rows after its ways in (OR-382, OR-1072), and the encyclopedia's quiet book link
-// under them, the engine's row with its own act, never one of them (OR-2514).
-const apart = ['options', 'quit', 'encyclopedia'];
+// The title's menu is its ways in alone (OR-4850): Options and the encyclopedia are its rail's marks, apart from it.
+const apart: string[] = [];
 const ways = (page: Page) => page.$$eval('.title-menu [data-action]', els => els.map(e => e.getAttribute('data-action')));
 describe.skipIf(!process.env.KYRIE_BROWSER)('the ways in, and back to the title from a game', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;

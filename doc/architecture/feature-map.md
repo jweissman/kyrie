@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 552 pins (521 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 881 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 553 pins (522 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 882 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -933,7 +933,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Beginning
 
-- **The title and Play** · represented · 41 met · 16 wanted · 4 defects
+- **The title and Play** · represented · 42 met · 17 wanted · 4 defects
   - ✓ hangs the curtain with no light at all: the embers on a flat dark
   - ✓ lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out
   - ✓ gives the dark depth: the near larger, brighter and quicker, most far; a few sparks thrown up fast
@@ -941,17 +941,20 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ stops while the page is put away and goes on where it was, never leaping
   - ✓ blows by one cycle of breath, gust and lull that crosses the dark from the left
   - ✓ carries the near sparks further than the far, and none at all for less motion
-  - ✓ is a quiet book link on the title, the engine's row with its own act, beside the four and never one of them
+  - ✓ is a book on the title's rail, the engine's row with its own act, beside Options and never one of the rows
   - ✓ opens on four big cards, Wonders, Ancestries, Callings and Perks, the engine's page in both clients
   - ✓ gives each calling its page a page deep in the frame, drawn by both clients
   - ✓ changes nothing in play: the encyclopedia stays unearned there until a library is stood in
-  - ✓ gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading
+  - ✓ gives the title its rows, rail and hints: the ways in, Options and the encyclopedia, over the embers, its name
   - ✓ is drawn by the page as the engine gives it, no row of the page's own
-  - ✓ is asked in the terminal by the same rows, Options said to be the page's
+  - ✓ is asked in the terminal by the same rows, and the terminal's own way out after them
+  - ✓ cuts to the title whole: nothing of its name, rows or rail rises, fades or comes after another
+  - ✓ fades only the embers up from the dark behind it, and hides the page under the stab
+  - ✓ offers nothing it cannot yet use: its two rows at most and the rail's two marks, each a way somewhere
   - ✓ is played only while the engine is starting, once a session, never to less motion
   - ✓ is decided by the page's first words of script by the engine's rule itself, which begin the engine there
-  - ✓ lights Kyr's console at the indicator's tip, facet by facet in the Atlas's tones, under the studio's name
-  - ✓ then draws the mage's figure in the five tones, and the game's name under it
+  - ✓ draws the mage's figure alone, in the five tones, the game's name under it and no studio's mark
+  - ✓ turns its prism slowly, a layer at a time, and goes out to the dark before the title is cut to
   - ✓ moves every part by its opacity and transform alone, which no script beneath it can hold
   - ✓ offers New Game alone with nothing kept; New Game and Continue over a kept game
   - ✓ then asks one thing: create a character, or a new life at once, never which map (OR-1271)
@@ -959,15 +962,13 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ knows the terminal's kept game, and refuses one it cannot open
   - ✓ holds nothing on the title, how a game begins, creation's rows or the opening's Continue
   - ✓ takes every press at once, a quick second tap on the page just drawn among them
-  - ✓ strikes sparks from the indicator's tip as it rises, each out before the mark goes
-  - ✓ draws them in no colour, once, by their light and place alone
   - ✓ asks every page of the beginning with a row, or says that it waits
   - ✓ draws them so on the page: the title's rows, and the wait's row and words
   - ✓ draws each page of the opening with its way on, or the answers to whoever is met
   - ✓ is asked so in the terminal: the title's rows numbered, and the wait said
-  - ✓ offers New Game, Continue, Options and Quit, in that order, Continue only with a life to continue
-  - ✓ is drawn as those rows and nothing else to press, but the encyclopedia's quiet book link
-  - ✓ takes Quit honestly: the game put away, kept, and a way back to the title
+  - ✓ offers New Game and Continue, in that order, Continue only with a life to continue
+  - ✓ is drawn as those rows and its rail's two marks, and nothing else to press
+  - ✓ takes Quit honestly where it is still offered: the game put away, kept, and a way back to the title
   - ✓ is the engine's page: Continue, Options, A new life held over a life in play, Save and quit
   - ✓ asks once: a new life let go of by the hold opens how it begins, which asks nothing of it again
   - ✓ is opened by its quiet mark, the engine's row, drawn in play alone and never among the four
@@ -984,10 +985,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2255 P2: The engine begun at the first paint, measured where it matters: its 20 MB now come in beside the…
   - requirement OR-290 P2: FM-01's remainder: record the way in frame by frame on the deployed build (remounts, opacity…
   - direction TO-05 P2: A vocabulary of exceptional responsive interactions with particular things (a lock's mechanism, an…
-  - direction OR-2254 P3: Kyr's console lit by the start-up's own stages: its four facets are timed (650 ms on, a tenth of a…
+  - direction OR-2254 P3: The stab's prism turned by the start-up's own stages: its turns are timed (from 1.3 s, 0.7 s…
   - direction OR-2442 P3: The embers on the title and in creation stand against a plain light; a volumetric fog behind them…
   - requirement OR-2518 P2: press-1128's ember field (turbulence of a few slow waves, the wind's gusts, sparks thrown up as…
   - direction OR-2901 P3: The encyclopedia's other three cards open pages in the frame, as the callings' does: from the…
+  - requirement OR-4855 P2: The game's page keeps a Save and quit a browser has no use for: the title's Quit went for that…
 - **Character creation** · represented · 47 met · 16 wanted · 3 defects
   - ✓ asks which black card came into the life's hands, each its face, its price and its gift said plainly
   - ✓ is not asked where the setting offers no card
@@ -1126,7 +1128,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 29 met · 32 wanted · 30 defects
+- **Rows, lenses and the frame** · represented · 31 met · 32 wanted · 30 defects
   - ✓ holds the page from the take until the engine's next screen, the keys' choosing kept from it
   - ✓ lets go when the control taken is gone, and not for another control gone
   - ✓ is never left held: with no answer it lets go at its time, and says so for a while
@@ -1253,7 +1255,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is the fight's and the book's too, by the one derivation
   - ✓ says HOLD at the right of a row the engine holds, and fills it a cell at a time while held
   - ✓ draws a calling's figure beside its row, two cells square
-  - ✓ plays the studio's stab a whole step at a time: the indicator, the diamond, the name, then the game's
+  - ✓ plays no stab of its own: the studio's, the prismatic wizard, is both clients' one
   - ✓ holds every mood, of two seeds, to the bounds of harshness, attack, peak and loudness
   - ✓ makes its voices soft: middle levels, swelling in, no tune above E5, a round bass but in a fight
   - ✓ lilts: most moods in triple time, the tune breathing between phrases

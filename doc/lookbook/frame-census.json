@@ -1,12 +1,7 @@
 {
  "about": "What does not go through the one frame (src/cli/frame-census.ts): written by `bin/kyrie lookbook`; its count only falls (test/small/lookbook).",
- "count": 14,
+ "count": 13,
  "divergences": [
-  {
-   "kind": "page",
-   "at": "web/reader/spectrum/zx-console.tsx",
-   "what": "ZxConsole.Boot makes its page itself (<div class=\"zx\">), not by PageFrame.View"
-  },
   {
    "kind": "page",
    "at": "web/reader/spectrum/zx-screen.tsx",

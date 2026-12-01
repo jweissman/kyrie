@@ -33,8 +33,9 @@ describe('a row before play', () => {
   it('carries its act, the engine\'s, on every page before play', () => {
     expect(pages.flatMap(([at, p]) => p.rows.filter(r => !r.act?.kind).map(r => `${at}: ${r.id}`))).toEqual([]);
     const acts = (p: { rows: { act: PageAct }[] }) => p.rows.map(r => r.act);
-    expect(acts(OpeningPages.title(kept))).toEqual([{ kind: 'new' }, { kind: 'continue' }, { kind: 'options' },
-      { kind: 'quit' }]);
+    expect(acts(OpeningPages.title(kept))).toEqual([{ kind: 'new' }, { kind: 'continue' }]);
+    // And its rail's (OR-4850): Options, and the encyclopedia's first page.
+    expect(acts({ rows: [...OpeningPages.title(kept).rail!] })).toEqual([{ kind: 'options' }, { kind: 'book', at: 'four' }]);
     expect(acts(OpeningPages.begin())).toEqual([{ kind: 'begin', how: 'build' }, { kind: 'begin', how: 'set-out-now' },
       { kind: 'title' }]);
     expect(acts(OpeningPages.options({ size: 'usual', rolls: 'shown' }, true, true)).map(a => a.kind))
@@ -47,9 +48,10 @@ describe('a row before play', () => {
   });
   it('is done by its act in both of the page\'s clients alike', () => {
     const painted = app(), zx = app();
-    for (const row of OpeningPages.title(kept).rows) { PageActs.take(painted, row)(); }
-    for (const row of ZxPages.title(zx).rows) { row.go(); }
-    expect(painted.did).toEqual(['anew', 'way continue', 'phase options', 'quit']);
+    const title = OpeningPages.title(kept);
+    for (const row of [...title.rows, ...title.rail!]) { PageActs.take(painted, row)(); }
+    for (const row of [...ZxPages.title(zx).rows, ...ZxPages.title(zx).rail!]) { row.go(); }
+    expect(painted.did).toEqual(['anew', 'way continue', 'phase options', 'phase book']);
     expect(zx.did).toEqual(painted.did);
     const begun = app('begin'), zxBegun = app('begin');
     for (const row of BeginMenu.rows(begun)) { row.go(); }

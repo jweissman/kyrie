@@ -42,20 +42,11 @@ describe('Interface › What the Spectrum says before it is pressed', () => {
     expect(html).toMatch(/<canvas class="zx-figure" width="16" height="16"/);
     expect(html).toContain('data-sprite="paintings/figures/callings.png"');
   });
-  it('plays the studio\'s stab a whole step at a time: the indicator, the diamond, the name, then the game\'s', () => {
-    const steps = Array.from({ length: 80 }, (_, i) => ZxConsole.step(i * 50));
-    expect(steps[0]).toEqual({ bands: 0, facets: 0, letters: 0, game: false, done: false });
-    // Each count only rises, and each begins when the one before it is whole.
-    for (let i = 1; i < steps.length; i++) {
-      const a = steps[i - 1]!, b = steps[i]!;
-      expect(b.bands >= a.bands && b.facets >= a.facets && b.letters >= a.letters).toBe(true);
-      if (b.facets) { expect(b.bands).toBe(ZxConsole.bands.length); }
-      if (b.letters) { expect(b.facets).toBe(4); }
-      if (b.game) { expect(b.letters).toBe(ZxConsole.maker.length); }
-    }
-    const done = steps.findIndex(s => s.done);
-    expect(done * 50).toBeGreaterThan(2000);
-    expect(done * 50).toBeLessThan(4500);
+  it('plays no stab of its own: the studio\'s, the prismatic wizard, is both clients\' one', () => {
+    // The page's own stab before its script (SiteBuild.mark) plays out over the Spectrum's title and is put away as it
+    // ends (Spectrum.useStab); the machine's boot is gone (the owner, 30 November, night; OR-4851).
+    expect('step' in ZxConsole || 'Boot' in ZxConsole).toBe(false);
+    expect(Said.css).not.toMatch(/\.zx-boot|\.zx-stab/);
     expect(Identity.figure.sheet).toBe('callings');
   });
 });

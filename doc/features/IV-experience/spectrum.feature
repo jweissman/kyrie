@@ -269,10 +269,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › What the Spectrum says before it is pressed
     Test: draws a calling's figure beside its row, two cells square
 
-  Scenario: plays the studio's stab a whole step at a time: the indicator, the diamond, the name, then the game's
+  Scenario: plays no stab of its own: the studio's, the prismatic wizard, is both clients' one
     Spec: test/features/interface/spectrum-said.pin.test.ts
     In: Interface › What the Spectrum says before it is pressed
-    Test: plays the studio's stab a whole step at a time: the indicator, the diamond, the name, then the game's
+    Test: plays no stab of its own: the studio's, the prismatic wizard, is both clients' one
 
   Scenario: stands the menu in one place on every page: the right column at a desk, the foot on a phone
     Spec: test/features/interface/spectrum-frame.pin.test.ts

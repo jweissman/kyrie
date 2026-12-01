@@ -73,8 +73,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title page geometry', () => {
       const { page } = await MonoBrowser.page(browser, size, { site, pointer: false, query: '' });
       await Title.ready(page);
       const bare = await Title.boxes(page);
-      // With nothing kept, one way in, New Game, then Options and Quit (OR-1072).
-      Title.check(bare, 3);
+      // With nothing kept, one way in, New Game (OR-4850: Options and the encyclopedia are its rail's).
+      Title.check(bare, 1);
       // A game kept (begun by the address, as the other specs do), then the title again with nothing in the address.
       const base = page.url().split('?')[0]!;
       await page.goto(`${base}?world=a1&render=painted`);
@@ -87,9 +87,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title page geometry', () => {
       await page.waitForSelector('[data-action="continue"]', { timeout: 60000 });
       await Title.ready(page);
       const kept = await Title.boxes(page);
-      // A game kept: New Game, Continue, Options and Quit, alike (OR-1072, OR-1683).
-      Title.check(kept, 4);
-      expect(kept.texts.map(t => t.toLowerCase())).toEqual(['new game', 'continue', 'options', 'quit']);
+      // A game kept: New Game and Continue, alike (OR-1683, OR-4850).
+      Title.check(kept, 2);
+      expect(kept.texts.map(t => t.toLowerCase())).toEqual(['new game', 'continue']);
       await page.screenshot({ path: `/var/tmp/kyrie/title/title-${size.width}.png` });
       // The game it continues is said to a pointer and a reader only, never as a line of its own (the owner, 17
       // November); the rows are the same width and place with or without a save.
