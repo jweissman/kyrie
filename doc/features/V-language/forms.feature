@@ -147,9 +147,19 @@ Feature: Authoring forms and their lint
       like the Atlas census, over the reference country first, classifying each claimed change as represented, shared,
       private, opaque or absent | an external review shared by the owner, 29 November
       (doc/architecture/mission-22-beta/review-2026-11-29-fiction.md)
-    Status: open (29 Nov)
     How: acceptance: the census over the reference country's acts, its counts by class held as a ratchet
     When: M22-beta, World
+    Status: closed (1 Dec, consequence-1201): src/cli/consequence-census.ts reads each act's present-tense claims in
+      the narrator's voice (quoted talk, the past and rumour claim nothing) by kind (custody, passage, capability,
+      promise, bond, harm, freeing) and classes each by what the act writes: shared (the claim's own kind in the
+      shared vocabulary), local (the adventure's own write that something else reads), private (a flag nothing else
+      reads, or the talk's bookkeeping), opaque (resolved by the rules) or absent (words alone). Over s0, 133 claiming
+      acts: 87 shared, 36 local, 9 private, 1 opaque, none absent, the reference loop's listed first
+      (test/consequence-census.baseline.json); test/consequence-census holds each class below shared, by kind and in
+      all, and fails at once on a new absent
+    Spec: test/small/consequence-census.test.ts
+    In: the consequence census
+    Test: classes each act's claimed change by what it writes, and counts nothing told
 
   @OR-1112 @P3 @direction
   Scenario: A vessel that travels, for an author's voyage (Wet Drusilla's sand-ship
