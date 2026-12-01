@@ -1,5 +1,6 @@
 import type { BundleRequest } from '../campaign/module-bundle';
 import type { BundleSource } from '../campaign/bundle-source';
+import type { CountryCache } from '../campaign/country-cache';
 import { TextHash } from 'kyr-lang';
 import { ModuleSource, type VocabularyContext } from 'kyr-lang';
 import { RegionNews } from './region-news';
@@ -224,15 +225,29 @@ export class RegionWriter {
   }
   // The country's own lines, written once for a country as it stands (the same whoever comes into it: OR-4544), each
   // caller its own copy; written again for a country otherwise (a letter home read at a scrivener's, the inn's count).
+  // Kept only by the countries a player's starts keep (kept: CountryCache), never by the process: what a country's
+  // lines read that their key does not hold (public content a spec changes in place) reaches no start but those. Kept
+  // with how they were written (as their Kyr, as values) and by which words, and with the paintings their people
+  // hung, so that whoever is painted after them (the company's part: its scrivener) is painted as after the lines
+  // written (seam-1130's CI).
   private static body(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {
-    const key = TextHash.of(JSON.stringify([region, taken])), kept = this.bodies.get(key);
-    if (kept) { return [...kept]; }
-    const lines = RegionNews.writing(region, () => this.parts(region, taken, vocabulary));
-    this.bodies.set(key, lines);
-    for (const oldest of this.bodies.keys()) { if (this.bodies.size <= 4) { break; } this.bodies.delete(oldest); }
+    const kept = this.keeping;
+    if (!kept) { return this.lines(region, taken, vocabulary); }
+    const bodies = this.bodies.get(kept) ?? this.bodies.set(kept, new Map()).get(kept)!;
+    const key = TextHash.of(JSON.stringify([region, taken, vocabulary.id, ModuleSource.mode])), had = bodies.get(key);
+    if (had) { CommunityWriter.hang(region, had.hung); return [...had.lines]; }
+    const lines = this.lines(region, taken, vocabulary);
+    bodies.set(key, { lines, hung: CommunityWriter.hung(region) });
+    for (const oldest of bodies.keys()) { if (bodies.size <= 4) { break; } bodies.delete(oldest); }
     return [...lines];
   }
-  private static readonly bodies = new Map<string, string[]>();
+  private static lines(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {
+    return RegionNews.writing(region, () => this.parts(region, taken, vocabulary));
+  }
+  // The keeping the files being written are written for (write's `kept`), for as long as they are written.
+  private static keeping?: CountryCache;
+  private static readonly bodies = new WeakMap<CountryCache, Map<string, { lines: string[];
+    hung: ReturnType<typeof CommunityWriter.hung> }>>();
   private static parts(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {
     const q = JSON.stringify, lines: string[] = [];
     lines.push(
@@ -344,8 +359,12 @@ export class RegionWriter {
   // A country with a company of its own writes the company's part apart (company.json): its own module, installed
   // after the country's as a part of it (ModuleExtension, OR-4544), so that the country reads the same whoever comes.
   static write(files: Record<string, string>, root: string, region: Region,
-    at: { company: Company | null; taken: Record<string, string>; beyond?: boolean; vocabulary: VocabularyContext }) {
-    const parts = this.files(region, at.company, at.taken, at.vocabulary), names = Object.keys(parts);
+    at: { company: Company | null; taken: Record<string, string>; beyond?: boolean; vocabulary: VocabularyContext;
+      kept?: CountryCache }) {
+    this.keeping = at.kept;
+    let parts: Record<string, string>;
+    try { parts = this.files(region, at.company, at.taken, at.vocabulary); } finally { this.keeping = undefined; }
+    const names = Object.keys(parts);
     const country = at.company ? names.filter(n => !n.startsWith('company.kyr')) : names;
     const manifest = this.manifest(region, at.taken, at.beyond, country.filter(n => RegionWriter.readsAsKyr(n)));
     files[`${root}/region/module.json`] = JSON.stringify({ ...manifest, ...this.ir(country) });

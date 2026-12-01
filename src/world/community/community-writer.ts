@@ -83,6 +83,13 @@ export class CommunityWriter {
   // Paintings hung afresh: a country written again (its inn's count after the kits are placed: WorldAssembler.held)
   // hangs what it hung the first time, not what was left over from it.
   static afresh(region: Region): void { this.portraits.delete(region); }
+  // The paintings a country's people hang so far, apart (a copy); and a country's hung as those were, for lines kept
+  // and taken up instead of written again (RegionWriter.body): whoever is painted after them is painted as after the
+  // lines written.
+  static hung(region: Region): Portraits | undefined { return this.portraits.get(region)?.copy(); }
+  static hang(region: Region, portraits: Portraits | undefined): void {
+    if (portraits) { this.portraits.set(region, portraits.copy()); } else { this.portraits.delete(region); }
+  }
   static likenessOf(region: Region, who: { pronoun: string; painting: string; id: string }): string {
     const portraits = this.portraits.get(region) ?? this.portraits.set(region, new Portraits(region.held)).get(region)!;
     const station = Likeness.stations[who.painting];

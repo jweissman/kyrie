@@ -10,6 +10,7 @@ import { WorldDrawings } from '../../src/world/world-drawings';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { DrawnWorld } from '../../src/world/drawn-world';
 import type { BundleSource } from '../../src/campaign/bundle-source';
+import type { CountryCache } from '../../src/campaign/country-cache';
 import { ModuleBundle, type CampaignManifest } from '../../src/campaign/module-bundle';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { Scenarios } from '../scenarios';
@@ -277,11 +278,14 @@ export class Creation {
   }
   // Where a company sets out: an authored campaign from the bundled files, or the generated region drawn again for
   // this company (its backgrounds place old friends in the region).
-  async origin(campaign: string, seed: string, party: Member[],
-    at: { terrain?: string; origin?: string; memorial?: Memorial; chain?: string; opening?: string } = {}) {
+  // countries: where its player's starts keep the countries they come into (CountryCache).
+  async origin(campaign: string, seed: string, party: Member[], at: { terrain?: string; origin?: string;
+    memorial?: Memorial; chain?: string; opening?: string; countries?: CountryCache } = {}) {
     if (campaign !== Creation.generated) { return { path: campaign, source: Scenarios.source() }; }
     // Its own world, whatever else is being drawn meanwhile (a start made ready in advance, a new country).
-    const world = await WorldAssembler.assemble(seed, Scenarios.source(), DrawnWorld.options({ party, ...at }));
+    const { countries, ...drawn } = at;
+    const world = await WorldAssembler.assemble(seed, Scenarios.source(),
+      { ...DrawnWorld.options({ party, ...drawn }), ...countries ? { countries } : {} });
     return { path: world.path, source: world.source };
   }
   static preview(party: Member[], generated: boolean): CompanyView {

@@ -4,6 +4,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { StockOpenings } from '../../src/world/stock-openings';
 import type { Message, Request } from '../../src/creation/protocol';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
+import { CountryCache } from '../../src/campaign/country-cache';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { Scenarios } from '../scenarios';
 import { EngineAhead } from './engine-ahead';
@@ -21,6 +22,9 @@ export class EngineStarts {
   private waiting?: string;
   // How long each step of the last start took, kept for its first frame (M19-49: where the wait goes).
   phases: { texts?: number; draw?: number; place?: number } = {};
+  // The countries this player's starts come into, each made once and kept for the lives after it (OR-4544): this
+  // engine's own, never another's nor the process's.
+  readonly countries = new CountryCache();
   constructor(private readonly creation: Creation, private readonly post: (message: Message) => void) {}
   warmRules(): void {
     const vocabulary = CanonVocabulary.context();
@@ -87,7 +91,8 @@ export class EngineStarts {
     if (r.campaign !== Creation.generated || EngineAhead.store && await EngineAhead.has(EngineStarts.key(r))) {
       return;
     }
-    const drawn = this.creation.origin(r.campaign, r.seed, r.party, EngineStarts.at(r));
+    const drawn = this.creation.origin(r.campaign, r.seed, r.party,
+      { ...EngineStarts.at(r), countries: this.countries });
     this.drawnFor = { key: EngineStarts.key(r), world: drawn };
     const world = await drawn;
     await Creation.warm(world.path, world.source);
@@ -99,7 +104,7 @@ export class EngineStarts {
   private origin(r: Starting, at: Parameters<Creation['origin']>[3]): ReturnType<Creation['origin']> {
     const kept = this.drawnFor?.key === EngineStarts.key(r) ? this.drawnFor.world : undefined;
     this.drawnFor = undefined;
-    return kept ?? this.creation.origin(r.campaign, r.seed, r.party, at);
+    return kept ?? this.creation.origin(r.campaign, r.seed, r.party, { ...at, countries: this.countries });
   }
   // Nothing more begun, and what is under way finished (the reading, a start made ready): for whatever must know the
   // engine is idle, as a spec that makes a life and sets out on none (its warming had run on into the next spec and
@@ -173,7 +178,8 @@ export class EngineStarts {
     // A drawn country's far placements are held back until neared or shown, as every client begins (OR-1822).
     const lazy = r.campaign === Creation.generated;
     const session = await PlaySession.start(origin.path, r.seed, origin.source,
-      { ...r.origin ? {} : { party: r.party }, ...lazy ? { lazy } : {}, step: this.step.bind(this, key, asked) });
+      { ...r.origin ? {} : { party: r.party }, ...lazy ? { lazy } : {}, step: this.step.bind(this, key, asked),
+        countries: this.countries });
     this.phases = { draw: Math.round(drawn - began), place: Math.round(performance.now() - drawn) };
     // One made ready looks once at where it begins, as the first page will: the first look at a world is 0.4 s, a
     // second 0.05 s, and looking changes nothing of the game (test/set-out-ready: the checkpoint is a cold start's).

@@ -34,15 +34,17 @@ export class CampaignAssembly {
     const modules = [...manifest.modules], names = await StoryCasts.drawApart(modules, { seed, source,
       among: manifest.names });
     // The country made before for another life, taken up; else made, and kept as who comes is installed into it.
-    const key = CountryCache.key(manifest, modules, { seed, lazy: at.lazy, installation: Installed.current().id });
+    // (Kept by its player's starts, where it is given them: at.countries.)
+    const countries = at.countries, key = countries && CountryCache.key(manifest, modules,
+      { seed, lazy: at.lazy, installation: Installed.current().id });
     const holding = { lazy: at.lazy, manifest, modules, source, path };
-    const kept = key ? await CountryCache.take(key, c => this.hold(c, holding)) : undefined;
+    const kept = key ? await countries!.take(key, c => this.hold(c, holding)) : undefined;
     const made = CountryCache.boundary(modules);
     let campaign = kept?.campaign; const held = kept?.held ?? new Set<string>();
     let last = modules.findLastIndex(r => !held.has(r.id));
     for (const [i, request] of modules.entries()) {
       if (held.has(request.id) || (kept && i < made)) { continue; }
-      if (key && i === made && !kept) { CountryCache.keep(key, campaign!); }
+      if (key && i === made && !kept) { countries!.keep(key, campaign!); }
       await step?.(i, modules.length);
       if (campaign) {
         await campaign.install({ ...request, ...party ? { chosen: party } : {} }, source, false, i === last);

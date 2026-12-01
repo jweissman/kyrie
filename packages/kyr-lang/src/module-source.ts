@@ -52,6 +52,8 @@ export class ModuleSource {
   // How many of a template family's declarations have been made as values (by its generator's first word: what
   // test/generated-ir reads).
   static readonly templated = new Map<string, number>();
+  // How lines are written now (as their Kyr, as values, or as text), for what keeps lines written (RegionWriter.body).
+  static get mode(): string { return ModuleSource.asText ? 'text' : ModuleSource.writing ? 'values' : 'lines'; }
   static written<T>(run: () => T): T {
     ModuleSource.writing++;
     try { return run(); } finally { ModuleSource.writing--; }

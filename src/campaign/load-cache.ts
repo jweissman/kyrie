@@ -1,5 +1,6 @@
 import type { BundleSource } from './bundle-source';
 import type { CreatureGenerationContext } from '../content';
+import type { CountryCache } from './country-cache';
 
 // Who a campaign is loaded for, and what is told as each of its modules is taken in (see Campaign.load): waited on,
 // so that one that yields lets its host hear what has been asked meanwhile.
@@ -7,6 +8,8 @@ export interface Assembly {
   party?: CreatureGenerationContext[]; step?: (done: number, of: number) => void | Promise<void>;
   // The placements its manifest offers held back until first neared (see PendingPlacements): the life's choice.
   lazy?: boolean;
+  // The countries its player's starts are kept in (CountryCache): a start given none is made whole.
+  countries?: CountryCache;
 }
 
 // Memoizes deterministic loads per bundle source. Sources are assumed not to change underneath a running process.
