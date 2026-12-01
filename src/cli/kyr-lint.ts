@@ -24,6 +24,7 @@ import { RestatedWeaponLint } from './restated-weapon-lint';
 import { FateChainLint } from './fate-chain-lint';
 import { WorldAssembler } from '../world/world-assembler';
 import { SpeechLint } from './speech-lint';
+import { CoverageLint } from './coverage-lint';
 
 // An error fails the lint; a warning fails it in recommended content; advice is for the author to look at, and fails
 // nothing (a rule that may be meant: see CampaignLint.anchors).
@@ -148,8 +149,9 @@ export class KyrLint {
     return lint.findings;
   }
   static async run(paths: string[]) {
-    const results: Record<string, Finding[]> = { vocabulary: this.vocabulary(), names: [...AdventureNames.clashes(),
-      ...AdventureNames.twice().map(t => `two adventures of one module id, ${t}`)]
+    const parsed = this.parsed();
+    const results: Record<string, Finding[]> = { vocabulary: this.vocabulary(parsed),
+      names: [...AdventureNames.clashes(), ...AdventureNames.twice().map(t => `two adventures of one module id, ${t}`)]
       .map(message => ({ level: 'error', check: 'names', where: 'data/adventures', message })),
     sites: SiteKindLint.findings(SiteKindLint.read(this.root)),
     // Compound kinds named where generation draws a creature (OR-158), against the baseline that only shrinks.
@@ -159,7 +161,9 @@ export class KyrLint {
     // A weapon of the catalog that restates a base's stats, where it is the base with overlays (OR-2620).
     weapons: RestatedWeaponLint.run(this.root),
     // An act's effect written as a string in a .kyr, not in place (OR-2231).
-    effects: EffectStringLint.run(this.files(), this.root) };
+    effects: EffectStringLint.run(this.files(), this.root),
+    // A field of the language no entry of its coverage names, or that nothing executes (Phase 0, §2.5).
+    coverage: CoverageLint.run(parsed) };
     for (const path of paths.length ? paths : this.campaigns()) {
       try { results[path] = await this.campaign(path); }
       catch (e) {
@@ -197,7 +201,7 @@ export class KyrLint {
       // A drawn world is told in full, as recommended content is, but held to its errors only.
       const recommended = this.recommended.includes(where), drawn = seeds.length > 0;
       const tag = recommended ? 'recommended' : drawn ? 'drawn'
-        : ['vocabulary', 'sites', 'creatures', 'speech', 'weapons'].includes(where) ? 'repository' : 'legacy';
+        : ['vocabulary', 'sites', 'creatures', 'speech', 'weapons', 'coverage'].includes(where) ? 'repository' : 'legacy';
       console.log(`${where} [${tag}]: ${errors} errors, ${warnings} warnings${advice ? `, ${advice} to look at` : ''}`);
       for (const f of findings.filter(x => x.level === 'error' || (!only && (verbose || recommended || drawn)))) {
         console.log(`  ${f.level} ${f.check}: ${f.where === where ? '' : `${f.where}: `}${f.message}`);

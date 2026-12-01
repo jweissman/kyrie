@@ -5,6 +5,7 @@ import { World } from './world';
 import { KyrBound } from './kyr-bound';
 import { KyrRest, type KyrFiring } from './kyr-rest';
 import { ObservationText } from './observation-text';
+import { KyrCoverage } from './kyr-coverage';
 
 // An act a module offers in a world: its id as the interpreter takes it (`take(party)`), its words, its binding.
 export interface KyrAct { id: string; label: string; action: string; binding: Record<string, string> }
@@ -39,7 +40,9 @@ export class KyrInterpreter {
         relations: [...this.intrinsic.filter(s => !parsed.relations.some(r => r.name === s.name)),
           ...parsed.relations] };
       new ModuleCompiler().validate(module);
-      const notes = module.actions.filter(a => a.resolve).map(a => `${a.id} is resolved by a check, a host's: not offered`);
+      // What of it the reference does not execute, by the statement of coverage (KyrCoverage): run says the same.
+      const notes = [...module.actions.filter(a => a.resolve).map(a => `${a.id} is resolved by a check, a host's: not offered`),
+        ...KyrCoverage.notes(module)];
       return { module, notes };
     } catch (e) {
       const error = (e as Error).message, at = /Line (\d+), col (\d+)/.exec(error);

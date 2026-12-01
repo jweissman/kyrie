@@ -23,10 +23,11 @@ export class DocLinks {
       .filter(link => !existsSync(normalize(join(dirname(file), link))) && !this.record(file, link))
       .map(link => ({ file, link })));
   }
-  // Every path into doc/ that the code cites and finds nothing at.
+  // Every path into doc/ that the code cites and finds nothing at: the repository's, or a package's own
+  // (packages/kyr-lang/doc/…), cited from the root.
   static uncited(): Broken[] {
     return this.cited.filter(existsSync).flatMap(d => this.walk(d, /\.(ts|tsx|js|yml|json|kyr|sh)$/))
-      .flatMap(file => [...readFileSync(file, 'utf8').matchAll(/\bdoc\/[\w./-]*[\w/]/g)]
+      .flatMap(file => [...readFileSync(file, 'utf8').matchAll(/(?:\bpackages\/[\w-]+\/|\b)doc\/[\w./-]*[\w/]/g)]
         .map(m => m[0].replace(/[.]$/, ''))
         .filter(link => !link.includes('<') && !existsSync(link) && !this.output(file, link))
         .map(link => ({ file, link })));
