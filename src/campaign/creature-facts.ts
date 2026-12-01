@@ -409,6 +409,8 @@ export class CreatureFacts {
     return this.choices(world, 'skillOpen', members.map(c => [scope.references.get(c.id)!,
       Advancement.teachable(scope.catalog, c).filter(id => named.has(id))]));
   }
+  // The skills a member could take up, as schooling reads them (for Redeclared, which may not read the rules itself).
+  static teachable(catalog: ItemCatalog, c: Creature): string[] { return Advancement.teachable(catalog, c); }
   private static choices(world: World, relation: string, open: [string, string[]][]): Change[] {
     const refs = new Set(open.map(([ref]) => ref));
     const desired = new Set(open.flatMap(([ref, ids]) => ids.map(id => `${ref}|${id}`)));

@@ -124,7 +124,8 @@ export class Projection {
     if (keep) { this.inputs.set(actor.id, { actor, members, environment }); }
     if (at.all || !kept || Projection.replaced(kept.members, members)
       || at.touched.has(actor.id) || actor.members.some(id => at.touched.has(at.references.get(id) ?? id))
-      || (at.joined && Redeclared.reads(at.joined, actor, members))) {
+      || (at.joined && Redeclared.reads(at.joined, actor, members,
+        { world: at.world, catalog: at.store.catalog, environment }))) {
       return true;
     }
     // The player's company come somewhere new may have earned a surface there (a library: see Earned); and what it can

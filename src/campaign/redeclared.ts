@@ -1,8 +1,9 @@
-import type { ArenaAbility, Module } from 'kyr-lang';
+import type { ArenaAbility, Module, World } from 'kyr-lang';
 import { CreatureFacts } from './creature-facts';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
 import type { ItemCatalog } from '../item-catalog';
+import { PartyCapabilities } from './party-capabilities';
 
 // What a module joined to the world's (an installation) changes of what a creature's projection reads of the module
 // (CreatureFacts.declared, and the temperaments' words), and so whose facts it can change (OR-5060, OR-4970): a
@@ -10,47 +11,59 @@ import type { ItemCatalog } from '../item-catalog';
 // some 210 ms each, eight times over), and a created life's Play every actor again at its last, for a module changed
 // had been taken as everything changed. What a projection reads of the facts the installation writes is found as
 // before, by what differs (Projection); this is the rest, read off the two modules' declarations:
-//   - everyone, where it changes a relation or measure the projection writes or reads, an ability or a capability
-//     (which anyone's could turn on), a kind used up that relieves whoever takes it, or the words a temperament is
-//     spoken in;
+//   - everyone, where it changes a relation or measure the projection writes or reads or an ability (which anyone's
+//     could turn on), takes away a capability or a kind, adds a kind used up that relieves whoever takes it, or
+//     changes the words a temperament is spoken in;
 //   - the company, where it adds a kind (what the company could wield);
 //   - one a kind it adds would do good, used up on them (a healing draught, for one who is hurt: see relieves);
+//   - one who has, is granted, brings or could take up a capability it adds (the stars, for one who reads them);
 //   - one whose things, calling, people or binding to the world it declares otherwise.
 // Its own newcomers are projected anyway, never having been.
 export interface Joined {
-  all: boolean; company: boolean; remedies: ArenaAbility[]; items: Set<string>; callings: Set<string>;
-  ancestries: Set<string>; references: Set<string>;
+  all: boolean; company: boolean; remedies: ArenaAbility[]; capabilities: string[]; items: Set<string>;
+  callings: Set<string>; ancestries: Set<string>; references: Set<string>;
 }
+// Where an actor stands, as its projection reads it (see CreatureFacts.capabilities).
+interface Standing { world: World; catalog: ItemCatalog; environment?: string }
 export class Redeclared {
   static between(was: Module, is: Module, catalog: ItemCatalog): Joined {
     const a = CreatureFacts.declared(was), b = CreatureFacts.declared(is);
+    // What is added, and whether anything is gone: in whatever order they are listed, which a fact written as it was
+    // does not change.
     const kinds = this.added(a.kinds.map(k => k.id), b.kinds.map(k => k.id));
+    const capabilities = this.added(a.capabilities.map(c => c.id), b.capabilities.map(c => c.id));
     const relief = (kinds ?? []).flatMap(k => CreatureFacts.relief(catalog, k) ?? []);
     const all = CreatureFacts.reads.some(n => a.has.has(n) !== b.has.has(n) || a.measures.has(n) !== b.measures.has(n))
-      || !this.same(a.abilityIds, b.abilityIds)
-      || !this.sameList(a.capabilities.map(c => c.id), b.capabilities.map(c => c.id))
-      || !kinds || relief.some(r => !CreatureFacts.remedy(r))
+      || !this.same(a.abilityIds, b.abilityIds) || !capabilities || !kinds || relief.some(r => !CreatureFacts.remedy(r))
       || this.changed(CreatureFacts.words(was), CreatureFacts.words(is)).size > 0;
-    return { all, company: !!kinds?.length, remedies: relief, items: this.differ(a.itemIds, b.itemIds),
-      callings: this.changed(a.callings, b.callings), ancestries: this.changed(a.ancestries, b.ancestries),
-      references: this.changed(a.references, b.references) };
+    return { all, company: !!kinds?.length, remedies: relief, capabilities: capabilities ?? [],
+      items: this.differ(a.itemIds, b.itemIds), callings: this.changed(a.callings, b.callings),
+      ancestries: this.changed(a.ancestries, b.ancestries), references: this.changed(a.references, b.references) };
   }
   // Whether an actor's facts read what the installation declares otherwise (see between).
-  static reads(joined: Joined, actor: CampaignActor, members: readonly Creature[]): boolean {
+  static reads(joined: Joined, actor: CampaignActor, members: readonly Creature[], at: Standing): boolean {
     return (joined.company && !!actor.player) || members.some(c => joined.references.has(c.id)
       || (!!c.classId && joined.callings.has(c.classId)) || joined.ancestries.has(c.raceId)
       || (!!joined.items.size && (c.state.inventory ?? []).some(i => joined.items.has(i.id)))
-      || joined.remedies.some(r => CreatureFacts.helps(r, c)));
+      || joined.remedies.some(r => CreatureFacts.helps(r, c)))
+      || (!!joined.capabilities.length && this.capable(joined.capabilities, actor, members, at));
   }
-  // The kinds added after those there were, or undefined where those there were are not all still there in order.
+  // Whether it has, is granted, brings or could take up a capability added: else it is written of it as it was, not
+  // capable (CreatureFacts.capabilities, schooling).
+  private static capable(added: string[], actor: CampaignActor, members: readonly Creature[], at: Standing): boolean {
+    const { world, catalog, environment } = at, placed = environment ? { environment } : {}, all = [...members];
+    const granted = new Set(world.related('granted', actor.id).map(f => f.args[1]));
+    return added.some(id => granted.has(id) || PartyCapabilities.has(catalog, id, all, placed)
+      || members.some(c => PartyCapabilities.brings(catalog, id, c, placed)
+        || CreatureFacts.teachable(catalog, c).includes(id)));
+  }
+  // What is listed now and was not, or undefined where something listed before is not now.
   private static added(was: string[], is: string[]): string[] | undefined {
-    return was.every((k, i) => is[i] === k) ? is.slice(was.length) : undefined;
+    const now = new Set(is), before = new Set(was);
+    return was.every(k => now.has(k)) ? is.filter(k => !before.has(k)) : undefined;
   }
   private static same(a: ReadonlySet<string>, b: ReadonlySet<string>): boolean {
     return a.size === b.size && [...a].every(x => b.has(x));
-  }
-  private static sameList(a: string[], b: string[]): boolean {
-    return a.length === b.length && a.every((x, i) => b[i] === x);
   }
   private static differ(a: ReadonlySet<string>, b: ReadonlySet<string>): Set<string> {
     return new Set([...[...a].filter(x => !b.has(x)), ...[...b].filter(x => !a.has(x))]);
