@@ -1,6 +1,6 @@
 import { Portraits } from '../../src/ui/portraits'; import { ActWhole } from './act-whole';
 import { CompanyPortraits } from '../../src/paintings/company-portraits';
-import { PlaySession, type SessionCheckpoint } from '../../src/session/play-session';
+import { PlaySession } from '../../src/session/play-session';
 import { PlayerView } from '../../src/presentation/player-view'; import { PlayerFrame } from '../../src/presentation/player-frame';
 import { ActionFeedbackView, type ActionFeedback } from '../../src/presentation/action-feedback';
 import { FictionalTime } from '../../src/campaign/fictional-time';
@@ -23,7 +23,7 @@ import { Scenarios } from '../scenarios';
 import { PlayTranscript } from './transcript';
 import type { Entry, Frame, Leaf, Message, Request } from '../../src/creation/protocol';
 import { SaveCodec } from './save-codec';
-import { KeptGame, type Keyed } from './kept-game';
+import { KeptGame } from './kept-game'; import { WorldKeying } from './world-keying';
 import { Narrator, type Told } from '../../src/presentation/narrator';
 import { Prologue } from '../../src/presentation/prologue';
 import { FightBegun } from '../../src/presentation/fight-begun';
@@ -107,7 +107,7 @@ export class EngineHost {
         return Itineraries.plan(this.session!.campaign, request.destination)?.legs.map(l => l.to) ?? null;
       // A journey given up: it is no longer held, nor shown.
       case 'unbind': this.bound = undefined; return this.frame();
-      case 'kept': this.acknowledged(request.key, request.ok); return null;
+      case 'kept': this.worlds.acknowledged(request.key, request.ok); return null;
       // The page's download waits for the command under way (the independent review's A2).
       // With the story so far, so that a game opened from the file has its Story page (the review's A24).
       // A save file says which build made it (COR-06: it had carried no stamp): it is checked as it is opened, as
@@ -141,7 +141,8 @@ export class EngineHost {
   // A game begun: its session played, nothing of the last one's telling kept, and its first page told.
   private took(session: PlaySession, apart: boolean): Frame {
     this.session = session; this.log = []; this.opening = []; this.screen = undefined; this.told = undefined;
-    this.country = undefined; this.crossed = false; this.world = undefined; this.apart = apart; return this.settled();
+    this.country = undefined; this.crossed = false; this.worlds.held = undefined; this.apart = apart;
+    return this.settled();
   }
   // A game kept in this browser (packed), or a save file: a checkpoint, with or without the page's telling of it.
   // A game kept in this browser is its state and the world it names, kept apart (see KeptGame).
@@ -158,7 +159,7 @@ export class EngineHost {
     }
     // The world it came with is kept already: known by the same key, and by the module the campaign now holds.
     const live = this.session.checkpoint(true).save;
-    this.world = KeptGame.state(parsed) && part ? { key: parsed.world, kept: true,
+    this.worlds.held = KeptGame.state(parsed) && part ? { key: parsed.world, kept: true,
       part: { ...part, module: live.module, ...live.definition ? { definition: live.definition } : {} },
       index: KeptGame.index(part.base ?? []) } : undefined;
     const t = saved.checkpoint.transcript, terrain = t.drawn?.terrain;
@@ -390,15 +391,21 @@ export class EngineHost {
   // What changed is kept; the world it happened in, only when it is new.
   private async keep() {
     if (!this.session || this.turn) { return; }
-    const at = this.session.keeping(this.bound);
+    const session = this.session, game = this.game;
+    let at = session.keeping(this.bound);
     try {
       if (!at) { this.ahead(); this.danger.start(this.session); return; }
+      // A world new to keep is keyed first, a part at a time, an act pressed meanwhile answered between (WorldKeying).
+      const checkpoint = await this.worlds.standing(session, () => this.session === session && game === this.game
+        && !this.turn && this.busy !== game);
+      at = session.keeping(this.bound);
+      if (!checkpoint || !at) { return; }
       // Marked kept before it is packed: a second keep asked meanwhile (a followed aim's) finds nothing to keep.
       this.session.kept(at);
-      const checkpoint = this.session.checkpoint(true), world = this.worldOf(checkpoint);
+      const world = this.worlds.of(checkpoint);
       const save = JSON.stringify({ ...KeptGame.split(checkpoint, world, this.log, this.session.campaign.world),
         ...this.bound ? { bound: this.bound } : {} });
-      // The world goes with the state until the page says it has kept it (see acknowledged).
+      // The world goes with the state until the page says it has kept it (see WorldKeying.acknowledged).
       const fresh = world.kept || world.sent ? undefined : { key: world.key, text: await SaveCodec.pack(world.text!) };
       this.post({ kind: 'saved', save: await SaveCodec.pack(save), summary: KeptGame.summary(this.session.campaign,
         this.screen?.place.name ?? '', this.frontier && this.session.seed), key: world.key,
@@ -416,28 +423,11 @@ export class EngineHost {
   // And what an act here could lead to, its danger reckoned while the player reads (see DangerAhead).
   // And the one beyond where a journey is bound, or the map was last asked the way to, however far (OR-5060).
   private preparing?: Promise<void>; readonly danger = new DangerAhead(); private sought?: string;
+  private readonly worlds = new WorldKeying();
   private ahead() {
     if (!this.frontier || !this.session || this.preparing) { return; }
     this.preparing = this.frontier.prepare(this.session.campaign, [this.bound, this.sought]).catch(() => undefined)
       .finally(() => { this.preparing = undefined; });
-  }
-  private world?: Keyed & { kept: boolean; sent?: boolean; text?: string };
-  // What the page did with a world it was sent, or found missing beside a state it was sent: kept, it is not sent
-  // again;
-  // not kept (the browser's storage full), it goes with the next state (the review's A3: a world posted was taken for
-  // kept, and a state of it then kept beside the world before).
-  private acknowledged(key: string, ok: boolean) {
-    const world = this.world;
-    if (world?.key !== key) { return; }
-    world.sent = false;
-    // Not kept, it is drawn up again from the game as it is then (its text was let go once kept).
-    if (ok) { world.kept = true; world.text = undefined; } else { this.world = undefined; }
-  }
-  // The world a checkpoint is played in, keyed by its contents: the same until the country grows, or the module does.
-  private worldOf(checkpoint: SessionCheckpoint) {
-    if (this.world && KeptGame.still(this.world, checkpoint)) { return this.world; }
-    this.world = { ...KeptGame.keyed(checkpoint), kept: false };
-    return this.world;
   }
   // The page's telling: the narrator's, with a heading when the game opens and when the company comes into a country
   // it was not in before.
