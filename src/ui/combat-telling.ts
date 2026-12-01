@@ -17,7 +17,7 @@ import { ItemNames } from 'kyr-lang';
 // struck: each fighter its blows hurt, by how much and how much was left them (OR-3052: a struck foe drawn struck, a
 // heavy blow taken felt, by every client that draws one, from the engine's events and never from the words).
 export interface Telling { text: string; detail: string; round: number; actor?: string; cause?: string; effect?: string;
-  bark?: string; struck?: { id: string; amount: number; hp: number }[] }
+  bark?: string; struck?: { id: string; amount: number; hp: number }[]; missed?: string[] }
 type Of<T extends CombatEvent['type']> = Extract<CombatEvent, { type: T }>;
 type Harm = Extract<CombatEvent, { type: 'damage' | 'heal' }>;
 interface Blow { attack: Extract<CombatEvent, { type: 'attack' }>; damage?: Harm }
@@ -101,7 +101,13 @@ export class CombatTelling {
       detail: group.filter(e => CombatTelling.rolled.has(e.type)).map(e => CombatPresenter.format(e, told.state))
         .filter(Boolean)
         .map(l => `${l.charAt(0).toUpperCase()}${l.slice(1)}`).join(' '),
-      round, ...first?.type === 'action' ? { actor: first.command.actor } : {}, ...CombatTelling.struck(group) };
+      round, ...first?.type === 'action' ? { actor: first.command.actor } : {}, ...CombatTelling.struck(group),
+      ...CombatTelling.missed(group) };
+  }
+  // Whom an exchange's attacks missed (an attack roll failed, evaded or turned), for a client's sound of it.
+  private static missed(group: CombatEvent[]): Pick<Telling, 'missed'> {
+    const missed = group.flatMap(e => e.type === 'attack' && (!e.success || e.evaded || e.concealed) ? [e.target] : []);
+    return missed.length ? { missed: [...new Set(missed)] } : {};
   }
   // Each fighter an exchange's blows hurt, by how much in all and how much was left them.
   private static struck(group: CombatEvent[]): Pick<Telling, 'struck'> {

@@ -5,6 +5,8 @@ import { AyComposer } from './ay-composer';
 import { AyAir } from './ay-air';
 import { AySafety } from './ay-safety';
 import { AyStage } from './ay-stage';
+import { AyFoley } from './ay-foley';
+import type { Bed, Cued } from '../../../src/presentation/sound-cues';
 import type { Mood } from '../../../src/presentation/moods';
 import type { AirLevels, Light, Sky } from '../../../src/presentation/atmosphere';
 
@@ -15,17 +17,20 @@ import type { AirLevels, Light, Sky } from '../../../src/presentation/atmosphere
 //   first faded in over as long (a quiet place's silence is a mood too). Each mood at its own level (the musicLevel
 //   table), so that the moods sit together.
 // - The weather: AyAir on an AY of its own, from the engine's hint.
+// - The foley: AyFoley on a third, the place's bed and the moments' effects (SoundCues), heard with the music off.
 // - The night thins the music: by night the third voice let go, pitch dark the tune softer too (AyTracker.thin).
 // - The guard (AySafety.guard) after every frame's writes, on every chip.
 // - The output stage (AyStage): the master gain eased and capped, a gentle low-pass, the peak held at its ceiling.
 export interface AyPlay { seed: string; mood: Mood }
 export interface AyAirAsk { levels: AirLevels; sky: Sky; light: Light }
-export interface AyAsk { play?: AyPlay | null; gain?: number; air?: AyAirAsk | null }
+export interface AyAsk { play?: AyPlay | null; gain?: number; air?: AyAirAsk | null; bed?: Bed | null; cues?: Cued[] }
 interface Voice { id: string; chip: AyChip; readonly tracker: AyTracker; fade: number; to: number; trim: number }
 export class AyDesk {
   static readonly fade = 1.5;
   private voices: Voice[] = [];
   private readonly air = new AyAir();
+  private readonly foley = new AyFoley();
+  private foleyAsked = false;
   private airAsked = false;
   private thin = 0;
   private gain = AySafety.most;
@@ -33,14 +38,19 @@ export class AyDesk {
   private readonly stage: AyStage;
   private scratch = new Float32Array(0);
   private mixed = new Float32Array(0);
+  private foleyed = new Float32Array(0);
   // How many times the guard had to change a register, for the census.
   guarded = 0;
   // A census's: only the music's voices or only the weather, as they come to the output stage (before it).
-  only?: 'music' | 'air';
+  only?: 'music' | 'air' | 'foley';
   constructor(readonly rate: number) { this.stage = new AyStage(rate); }
   heard(ask: AyAsk) {
     if (ask.gain !== undefined) { this.gain = Math.max(0, Math.min(AySafety.most, ask.gain)); }
     if (ask.play !== undefined) { this.play(ask.play); }
+    if (ask.bed !== undefined || ask.cues) {
+      if (ask.bed !== undefined) { this.foleyAsked = !!ask.bed; }
+      this.foley.ask(ask.bed === undefined ? this.foley.asked : ask.bed ?? undefined, ask.cues ?? []);
+    }
     if (ask.air !== undefined) {
       this.airAsked = !!ask.air;
       this.air.ask(ask.air?.levels ?? { rain: 0, snow: 0, fog: 0, wind: 0, storm: 0, dark: 0 }, ask.air?.sky ?? 'open');
@@ -50,8 +60,11 @@ export class AyDesk {
   }
   // The weather's own, for a census to hear thunder at once.
   get weather(): AyAir { return this.air; }
+  get sounds(): AyFoley { return this.foley; }
   // Whether anything sounds, or is still fading.
-  get sounding(): boolean { return this.voices.length > 0 || this.airAsked || this.stage.gain > 0; }
+  get sounding(): boolean {
+    return this.voices.length > 0 || this.airAsked || !this.foley.silent || this.stage.gain > 0;
+  }
   private play(asked: AyPlay | null) {
     const id = asked ? `${asked.mood}:${asked.seed}` : '';
     if (this.voices.some(v => v.to > 0 && v.id === id)) { return; }
@@ -85,11 +98,16 @@ export class AyDesk {
     }
     this.air.tick();
     this.guarded += AySafety.guard(this.air.chip);
+    this.foley.tick();
+    this.guarded += AySafety.guard(this.foley.chip);
   }
   // A block within a frame: each voice at its fade (moved sample by sample), the weather, the master, the low-pass.
   private block(out: Float32Array) {
     const n = out.length;
-    if (this.scratch.length < n) { this.scratch = new Float32Array(n * 2); this.mixed = new Float32Array(n * 2); }
+    if (this.scratch.length < n) {
+      this.scratch = new Float32Array(n * 2); this.mixed = new Float32Array(n * 2);
+      this.foleyed = new Float32Array(n * 2);
+    }
     const mix = this.mixed.subarray(0, n), buf = this.scratch.subarray(0, n), step = 1 / (AyDesk.fade * this.rate);
     mix.fill(0);
     for (const v of this.only === 'air' ? [] : this.voices) {
@@ -100,8 +118,13 @@ export class AyDesk {
       }
     }
     this.voices = this.voices.filter(v => v.to > 0 || v.fade > 0);
-    if (this.only === 'music' || this.air.silent) { buf.fill(0); } else { this.air.chip.render(buf, this.rate, 1); }
-    if (this.only) { out.set(this.only === 'music' ? mix : buf); return; }
-    this.stage.run([mix, buf], this.voices.length || this.airAsked ? this.gain : 0, out);
+    if (this.only === 'music' || this.only === 'foley' || this.air.silent) { buf.fill(0); }
+    else { this.air.chip.render(buf, this.rate, 1); }
+    const fol = this.foleyed.subarray(0, n);
+    if (this.only === 'music' || this.only === 'air' || this.foley.silent) { fol.fill(0); }
+    else { this.foley.chip.render(fol, this.rate, 1); }
+    if (this.only) { out.set(this.only === 'music' ? mix : this.only === 'air' ? buf : fol); return; }
+    const on = this.voices.length || this.airAsked || this.foleyAsked || !this.foley.silent;
+    this.stage.run([mix, buf, fol], on ? this.gain : 0, out);
   }
 }

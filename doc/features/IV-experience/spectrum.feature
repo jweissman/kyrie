@@ -708,3 +708,18 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-portrait-held.pin.test.ts
     In: Interface › One likeness for one subject
     Test: draws a subject in the likeness it first drew them in, in that life
+
+  Scenario: is two settings of Options in the Spectrum's dress: Music off the first time, Sound on
+    Spec: test/features/interface/spectrum-foley.pin.test.ts
+    In: Interface › The Spectrum's sound apart from its music
+    Test: is two settings of Options in the Spectrum's dress: Music off the first time, Sound on
+
+  Scenario: hears a door, steps, coin and a page by what changed, and a fight's blows by what the engine says of them
+    Spec: test/features/interface/spectrum-foley.pin.test.ts
+    In: Interface › The Spectrum's sound apart from its music
+    Test: hears a door, steps, coin and a page by what changed, and a fight's blows by what the engine says of them
+
+  Scenario: holds every bed and every moment over it, alone and in a storm, to the bounds, the beds well under the music
+    Spec: test/features/interface/spectrum-foley.pin.test.ts
+    In: Interface › The Spectrum's sound apart from its music
+    Test: holds every bed and every moment over it, alone and in a storm, to the bounds, the beds well under the music
