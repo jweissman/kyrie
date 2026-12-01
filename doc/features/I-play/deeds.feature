@@ -8,3 +8,14 @@ Feature: Undertakings done that become Deeds, with their skills, perks, recognit
     Spec: test/small/deeds.test.ts
     In: deeds
     Test: are earned by thresholds of what is done, each said once, none for a fresh company
+
+  @OR-6080 @P2 @requirement
+  Scenario: Deeds as facts of the world, and legends earned by them
+    Wanted: Deeds as facts of the world, and legends earned by them: deeds are read by the presentation
+      (src/presentation/deeds.ts), so no rule can read them; a legend (The Fifth Expedition, Dragonslayer, Kingmaker…)
+      is an ultra-perk held when its deed is done, changing how the world treats its holder | the perk design, 1
+      December (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: acceptance: a deed asserted as a fact when earned; one legend held by a fragment that has done its deed, its
+      change seen in play
+    When: M23, Game

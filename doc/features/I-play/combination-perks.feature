@@ -3,3 +3,24 @@
 # scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Combinations of a life's properties that grant perks of their own
+
+  @OR-6071 @P2 @requirement
+  Scenario: The start terrain held as a fact of the life
+    Wanted: The start terrain held as a fact of the life: creation's terrain (protocol begin.terrain) is the
+      conjunction of every colour by terrain perk (Howdy, Sheriff: desert and a law profession), and must outlast
+      creation as a fact the second list reads | the perk design, 1 December
+      (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: acceptance: a life's terrain readable from the campaign after creation, under a spec
+    When: M22-beta, Game
+
+  @OR-6072 @P2 @requirement
+  Scenario: A second list of perks, unlocked by conjunctions
+    Wanted: A second list of perks, unlocked by conjunctions: shown beneath the first only when the life qualifies,
+      each row naming its conjunction; about one in fifty hidden, shown only when the company knows of it (a book
+      read, a rumour heard); Howdy, Sheriff the first | the perk design, 1 December
+      (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: acceptance: a desert life with a reeve's profession offered Howdy, Sheriff on the second list and another
+      life not; a hidden conjunction shown after its book is read
+    When: M23, Game

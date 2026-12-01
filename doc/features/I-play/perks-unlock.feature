@@ -3,3 +3,81 @@
 # scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Perks that make possible what was impossible
+
+  @OR-6070 @P2 @requirement
+  Scenario: The perk record, and a perk offered at every level
+    Wanted: The perk record, and a perk offered at every level: every perk an entry with its tier (micro, minor,
+      major, legendary, legend), kind (boost, trade-off, rule, grant, lens), the perk map's elements it touches, the
+      engine fields it uses, where it is offered and its glyph; a level-up offering a minor (or three microperks), a
+      major at an act's turn (3, 5, 7, 10, 15), take_feat one source of it | the perk design, 1 December
+      (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: after OR-1083; acceptance: a fragment's level-up offers a perk of its tier and the sheet holds it; the perk-
+      map census reads the records
+    When: M23, Game
+
+  @OR-6073 @P2 @requirement
+  Scenario: Each colour perk shows its colour one place further, in act I
+    Wanted: Each colour perk shows its colour one place further, in act I: a Reach in data/rules/atlas.mercy for each
+      toned aspect, by far_seeing, keen_eyed, tactician, haggler and mathematician, read by perception before
+      compactification's surfaces are earned | the perk design, 1 December (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: acceptance: a fragment where the holder's company sees the aspect one place further than another's
+    When: M22-beta, Game
+
+  @OR-6074 @P2 @requirement
+  Scenario: Perks held by weapon kind and armour worn
+    Wanted: Perks held by weapon kind and armour worn: Perk.weapon holds weight and melee or missile, not kind, and
+      nothing holds by armour; the focus and mastery perks of every weapon kind and armour type (and the arms
+      profession microperk A1) need both, and a grant of an ability while the kind is wielded | the perk design, 1
+      December (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: acceptance: CanonRuntime.holds reads weapon.kind and armour type and weight; a fragment where a blade focus
+      adds to hit with a blade and not an axe
+    When: M23, Game
+
+  @OR-6075 @P3 @direction
+  Scenario: A perk that sets the attribute a skill rests on, or a spell slot
+    Wanted: A perk that sets the attribute a skill rests on, or a spell slot: the rule-change attribute perks (Mule-
+      Stubborn, Theory of Locks, Old Wives' Lore, Warm Read, Big Shadow) and Hollow Frame need a holder's own rests
+      and slots | the perk design, 1 December (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: a direction; the check reads rests from the holder's traits before the skill's catalog entry
+    When: M23, Game
+
+  @OR-6076 @P2 @requirement
+  Scenario: Prices changed by a perk
+    Wanted: Prices changed by a perk: the trade microperks (T1, S3), No Questions Asked, Pelt Price, Water Is Coin and
+      Welcome Guest change a price at a venue; Bonuses has goldMultiplier and nothing for a price | the perk design, 1
+      December (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: acceptance: a bonus a market reads when it prices a ware or a sale, by ware kind and venue; a fragment where
+      the holder pays less
+    When: M23, Game
+
+  @OR-6077 @P3 @direction
+  Scenario: Acts made quicker by a perk
+    Wanted: Acts made quicker by a perk: a journey's leg, a book read, a trap taken, a cave-in dug, a rest (R2, Fleet
+      of Foot, Trap-Taker, the elf's four hours) | the perk design, 1 December
+      (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: a direction; an act's Time read through the actor's perks
+    When: M23, Game
+
+  @OR-6078 @P3 @direction
+  Scenario: Rations kept by a perk
+    Wanted: Rations kept by a perk: Woodland Larder, Wa3 and the rations trade-off change what a camp or a meal eats,
+      or what gathering yields | the perk design, 1 December (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: a direction; needs.kyr and care.kyr reading a capability before they decrease rations
+    When: M23, Game
+
+  @OR-6081 @P2 @requirement
+  Scenario: Perk conditions beyond ground and weapon
+    Wanted: Perk conditions beyond ground and weapon: the first round of a fight, the foe's kind, size or status, the
+      hour, the company alone, a critical's status, an automatic check by ground; many majors of the colour by terrain
+      table and the masteries need one | the perk design, 1 December (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: acceptance: a perk's condition read in CanonRuntime.holds from the fight's moment and the foe; each condition
+      a fragment spec
+    When: M23, Game
