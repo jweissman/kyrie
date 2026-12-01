@@ -92,7 +92,8 @@ describe('the family of one come home', () => {
     const c = s.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', 'party', 'drover__found_cart') }]));
     const told = await s.leg('wait');
-    expect((told.perceptions ?? []).map(p => p.text).join(' ')).toMatch(/has said nothing since the ditch/);
+    expect((told.perceptions ?? []).map(p => p.text).join(' '))
+      .toMatch(/turns the spear in his hands\. .Whatever took the oxen is up at/);
     expect(ScreenModel.build(s.campaign).objectives.some(a => /took the drover.s oxen/.test(a))).toBe(true);
   }, 120000);
 });

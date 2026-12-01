@@ -18,9 +18,10 @@ Module oxen "The thing that took the oxen" {
     On discuss { Assert knows(actor, trail). }
   }
   // With the company, once the cart is behind it, he says it unasked: play 10's thread seemed to end with the burying
-  // and the telling, the trail a question nobody thought to put to him.
+  // and the telling, the trail a question nobody thought to put to him. Never "has said nothing since the ditch": he
+  // may have just told a story, or answered the company (NP-19).
   Rule son_speaks when knows(party, found_cart) and travelsWith(son, party) and not at(party, road)
-    and not knows(party, trail) and not dealt() says "{son} has said nothing since the ditch. Now he says, to nobody in particular, 'Whatever took the oxen is up at {lair}. I saw the marks: two furrows, and prints too big for any dog.' He turns the spear in his hands. 'I want to see it. And I want the yoke back. It was Grandfather's.'" teaches trail { }
+    and not knows(party, trail) and not dealt() says "{son} turns the spear in his hands. 'Whatever took the oxen is up at {lair},' he says, to nobody in particular. 'I saw the marks: two furrows, and prints too big for any dog. I want to see it. And I want the yoke back. It was Grandfather's.'" teaches trail { }
   Objective oxen when knows(party, trail) and not dealt() "Whatever took the drover's oxen dens at {lair}.".
   // The yoke, among the bones once the den is dealt with; carried home, it hangs over the hearth where it always hung.
   Kind ox_yoke "an ox-yoke" is treasure worth 2 weighing 8 described "An old ox-yoke of ash, carved along the bow with oak leaves, and worn smooth where the necks went.".
