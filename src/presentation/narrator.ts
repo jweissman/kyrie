@@ -225,7 +225,7 @@ export class Narrator {
     const lasting = lines.filter(l => !this.passing(Narrator.def(defs, l.id)));
     if (!lasting.length || lasting.some(l => !before.has(l.text))) { return undefined; }
     // Each return a sentence of it in turn, as the glance recalls it (GlanceLines.recalled, OR-5444).
-    const times = CompanyRecall.of(campaign).arrivals(place);
+    const times = CompanyRecall.of(campaign).seenOnArrival(lasting[0]!.id);
     return [{ ...lasting[0]!, text: GlanceLines.recalled(FictionalTime.prose(lasting[0]!.text), times) },
       ...lines.filter(l => this.passing(Narrator.def(defs, l.id)))];
   }
@@ -304,12 +304,15 @@ export class Narrator {
   // the same willows and meadowsweet again and again. It is still there to be gathered.
   // Nor, come back to a place, what a thing in it says of itself that was told before, unchanged (OR-5444: the king's
   // door "stands open" at every return to the antechamber): a thing changed says so anew, and a look tells it whole.
+  // Said on a return once, as what changed, it is not said on the next (CompanyRecall.cameTo, as GlanceLines.left).
   private static familiar(campaign: Campaign, screen: Screen, back = false): Set<string> {
     const grows = CompanySenses.growing(campaign, screen.things.map(t => t.id));
-    const told = screen.things.filter(t => grows.has(t.id) || back && !['person', 'creature'].includes(t.kind));
-    if (!told.length) { return new Set(); }
+    const things = back ? screen.things.filter(t => !grows.has(t.id) && !['person', 'creature'].includes(t.kind)) : [];
+    if (!grows.size && !things.length) { return new Set(); }
     const before = new Set(campaign.history.slice(0, -1).flatMap(e => (e.perceptions ?? []).map(p => p.text)));
-    return new Set(told.flatMap(t => t.says ?? []).filter(text => before.has(text)));
+    const recall = CompanyRecall.of(campaign);
+    return new Set([...screen.things.filter(t => grows.has(t.id)).flatMap(t => t.says ?? [])
+      .filter(text => before.has(text)), ...things.flatMap(t => t.says ?? []).filter(text => recall.cameTo(text))]);
   }
   private static seenBefore(campaign: Campaign): Set<string> {
     return new Set(campaign.history.slice(0, -1).flatMap(e => (e.perceptions ?? []).map(p => p.id)));

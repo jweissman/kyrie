@@ -33,8 +33,8 @@ interface Read {
   failed: Map<string, Map<string, number>>; grown: number;
   // And how many times, at the company's present strength: a fresh try is one (see missed).
   tries: Map<string, number>;
-  // How many times it has come to each place, and the words it saw as it came somewhere (a return's lines: OR-5444).
-  arrivals: Map<string, number>; arrived: Set<string>;
+  // The words it saw as it came somewhere, and how many times each line (a return's lines: OR-5444).
+  arrived: Set<string>; recalled: Map<string, number>;
 }
 export class CompanyRecall {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
@@ -56,7 +56,7 @@ export class CompanyRecall {
     if (!r || r.actor !== actor || log.length - 1 < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
       r = { actor, read: 0, at: new Map(), visited: new Set(), seen: new Set(), texts: new Set(), talked: new Set(),
         done: new Map(), spoke: new Map(), saw: new Map(), acts: 0, stay: 0, idle: new Map(), failed: new Map(),
-        grown: 0, tries: new Map(), arrivals: new Map(), arrived: new Set() };
+        grown: 0, tries: new Map(), arrived: new Set(), recalled: new Map() };
       for (const c of campaign.module.initial) {
         if (c.kind === 'assert' && c.call.name === 'at') { r.at.set(c.call.args[0]!, c.call.args[1]!); }
       }
@@ -95,8 +95,10 @@ export class CompanyRecall {
     if (there) { r.visited.add(there); }
     if (there && there !== here) {
       this.met(r, there);
-      r.arrivals.set(there, (r.arrivals.get(there) ?? 0) + 1);
-      for (const p of event.perceptions ?? []) { r.arrived.add(p.text); }
+      for (const p of event.perceptions ?? []) {
+        r.arrived.add(p.text);
+        r.recalled.set(p.id, (r.recalled.get(p.id) ?? 0) + 1);
+      }
     } else if (there) {
       this.arrived(r, event, there);
       for (const [id, to] of this.went(r, event, there)) { if (to) { r.saw.set(id, to); } else { r.saw.delete(id); } }
@@ -170,9 +172,10 @@ export class CompanyRecall {
   get came(): string | undefined { return this.lastly.came; }
   // Whether this was seen before the last command, by its id or by its words.
   saw(id: string): boolean { return this.r.seen.has(id); }
-  // How many times the company had come to a place before the last command; and whether words were seen as it came
-  // somewhere (said on a return, they are not said again on the next: OR-5444).
-  arrivals(place: string): number { return this.r.arrivals.get(place) ?? 0; }
+  // Whether words were seen as the company came somewhere (said on a return, they are not said again on the next:
+  // OR-5444).
+  // How many times a line was seen as the company came somewhere (which of its sentences a return recalls).
+  seenOnArrival(id: string): number { return this.r.recalled.get(id) ?? 0; }
   cameTo(text: string): boolean { return this.r.arrived.has(text); }
   // Those the company last spoke with at a place, before the last command.
   spokeAt(place: string): string[] { return [...this.r.spoke].filter(([, at]) => at === place).map(([who]) => who); }
