@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { ModuleParser, SemanticRecords, Transitions } from 'kyr-lang';
+import { ModuleParser, SemanticRecords, Transitions, type TransitionTrace } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
 // The transition IR's first authoring proof (BRIEF §6: "replace a hand-built riddle … with a clearer authored form,
@@ -52,10 +52,43 @@ describe('a riddle put by someone', () => {
     expect([r.name, r.participants, r.phases.map(p => p.said)]).toEqual(['rite', [{ role: 'put by', id: 'priest' }],
       ['not yet asked', 'asked, and not yet answered', 'answered wrong, and sent to look', 'solved']]);
   });
-  it('runs as transitions in the reference: its right answer a write of what solving it gives', () => {
-    const m = lowered(riddle), door = Transitions.ofOperator(m.actions.find(a => a.id === 'rite_door')!);
-    expect(door.steps.filter(s => s.kind === 'write').map(s => s.kind === 'write' && `${s.change.call.name}(${
-      s.change.call.args.join(', ')})`)).toEqual(['knows(actor, wood_door)', 'toldBy(actor, priest, wood_door)',
-      'knows(actor, barrow_named)', 'toldBy(actor, priest, barrow_named)', 'answered_rite()']);
+  // Lowered through the IR's own steps (OR-4918): each act a transition of writes, the recall one transition of two
+  // means (by its check, or otherwise), kept on the riddle's record; the Operators the host runs are made from them
+  // (Transitions.operator), and read back (Transitions.ofOperator) they are the same steps.
+  it('lowers its acts to the transition IR\'s own steps, the recall a choice of means', () => {
+    const m = ModuleParser.parse(`Module r "r" {\n${world(riddle)}\n  Goal true.\n}`);
+    const ts = m.semantic!.find(s => s.kind === 'riddle')!.transitions!;
+    expect(ts.map(t => [t.id, t.source.form, t.steps.map(s => s.kind).join(' ')])).toEqual([
+      ['rite', 'Riddle', 'write write write'], ['rite_sun', 'Riddle', 'write write write'],
+      ['rite_door', 'Riddle', 'write write write write'], ['rite_hand', 'Riddle', 'write write write'],
+      ['rite_recall', 'Riddle', 'choice'], ['rite_again', 'Riddle', 'write write write write']]);
+    const recall = ts.find(t => t.id === 'rite_recall')!.steps[0]!;
+    expect(recall.kind === 'choice' && recall.means.map(x => [x.label, x.when.kind === 'call' && x.when.name,
+      x.steps.length])).toEqual([['resolved', 'check', 2], ['otherwise', false, 2]]);
+    // Read back, the same steps; a topic's declaration adds after them only its own latch (asked once, answered).
+    const latched = ts.map(t => {
+      const back = Transitions.ofOperator(m.actions.find(a => a.id === t.id)!).steps;
+      expect(back.slice(0, t.steps.length)).toEqual(t.steps);
+      return back.slice(t.steps.length).map(s => s.kind === 'write' && `${s.change.kind} ${s.change.call.name}`);
+    });
+    expect(latched).toEqual([['assert said_rite'], ['assert answered_rite'], ['assert answered_rite'],
+      ['assert answered_rite'], [], ['assert said_rite_again']]);
   });
+  it('runs as transitions in the reference: its right answer a write, its recall by the host\'s check either way',
+    async () => {
+      const m = lowered(riddle), door = Transitions.ofOperator(m.actions.find(a => a.id === 'rite_door')!);
+      expect(door.steps.filter(s => s.kind === 'write').map(s => s.kind === 'write' && `${s.change.call.name}(${
+        s.change.call.args.join(', ')})`)).toEqual(['knows(actor, wood_door)', 'toldBy(actor, priest, wood_door)',
+        'knows(actor, barrow_named)', 'toldBy(actor, priest, barrow_named)', 'answered_rite()']);
+      const t = await walk(riddle, 'what lies under the fallen stones');
+      const recall = Transitions.ofOperator(t.world.module.actions.find(a => a.id.endsWith('rite_recall'))!);
+      const site = t.where()!, args = { actor: 'party', site };
+      const [right, wrong] = [true, false].map(ok => Transitions.run(t.world, recall, args, { check: () => ok })
+        .trace) as [TransitionTrace, TransitionTrace];
+      expect([right.outcome, right.means, wrong.outcome, wrong.means])
+        .toEqual(['committed', 'resolved', 'committed', 'otherwise']);
+      expect(right.changes.some(c => c.includes('barrow_named'))).toBe(true);
+      expect(wrong.changes.some(c => c.includes('rite_doubted'))).toBe(true);
+      expect(() => Transitions.run(t.world, recall, args)).toThrow("is the host's to make");
+    });
 });
