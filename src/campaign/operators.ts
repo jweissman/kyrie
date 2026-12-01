@@ -5,6 +5,7 @@ import type { CampaignActor } from './definition';
 import { PresenceGate } from './presence-gate';
 import { KeptGroundings } from './kept-groundings';
 import { SchemaAsks } from './schema-asks';
+import { HostTransitions } from './host-transitions';
 
 type Actors = readonly Pick<CampaignActor, 'id' | 'actions' | 'allActions'>[];
 type Binding = Record<string, string>;
@@ -74,9 +75,16 @@ export class Operators {
     const binding = op.bindings ?? {};
     if (actor !== undefined && (binding.actor !== actor || !ActionSchemas.mayAct(schema, actor, this.actors)
       || !PresenceGate.open(world, schema, actor))) { return undefined; }
+    const t = HostTransitions.of(schema);
+    if (t) {
+      return this.bindings(world, schema, binding).some(b => HostTransitions.offered(world, t, b, () => op)) ? op
+        : undefined;
+    }
     return this.bindings(world, schema, binding).some(b => world.test(schema.requires, b))
       && world.admits(op.success) ? op : undefined;
   }
+  // The schema an operator was grounded from (its own, where it has no parameters).
+  schema(op: Operator): Operator | undefined { return this.schemas.get(op.schema ?? op.id); }
   private legal(world: World, actor: string | undefined, schemas: readonly Operator[]): Operator[] {
     const ground = this.grounding.bind(this, world, actor);
     if (actor === undefined) { return this.groundings.all(world, actor, schemas, { ground }); }
@@ -113,6 +121,13 @@ export class Operators {
     return this.grounded(world, schema, actor);
   }
   private grounded(world: World, schema: Operator, actor?: string): Operator[] {
+    // A family the IR runs is offered by its transition's plan (HostTransitions), its Operator made only for what it
+    // offers.
+    const t = HostTransitions.of(schema);
+    if (t) {
+      return this.bindings(world, schema, actor !== undefined ? { actor } : {})
+        .filter(b => HostTransitions.offered(world, t, b, () => this.make(schema, b))).map(b => this.make(schema, b));
+    }
     return this.bindings(world, schema, actor !== undefined ? { actor } : {})
       .filter(b => world.test(schema.requires, b)).map(b => this.make(schema, b))
       .filter(op => world.admits(op.success));

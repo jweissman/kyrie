@@ -20,7 +20,7 @@ import { Beside } from './beside'; import { Checks } from '../rules/checks';
 import type { Operator } from './planner'; import { RuntimeCapabilities } from './runtime-capabilities';
 import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick'; import { Mercy } from './mercy';
 import { WatchLoop, type WatchHost } from './watch-loop'; import { Environment } from './environment';
-import { Interruption } from './interruption';
+import { Interruption } from './interruption'; import { HostTransitions } from './host-transitions';
 import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
 import { ActionTime } from './action-time'; import { Engagement } from './engagement';
 
@@ -429,8 +429,8 @@ export class Campaign implements WatchHost {
       this.observe();
   }); }
   private apply(action: Operator, success: boolean) {
-    const before = this.world, after = Crossing.kept(this, action, before,
-      Journey.along(before, before.apply(success ? action.success : action.failure), this.playerActor));
+    const before = this.world, done = HostTransitions.apply(before, action, this.operators.schema(action), success);
+    const after = Crossing.kept(this, action, before, Journey.along(before, done, this.playerActor));
     if (this.definition) { CreatureFacts.commitMoney(before, after, this.live, this.creatures); }
     this.commit(after);
   }

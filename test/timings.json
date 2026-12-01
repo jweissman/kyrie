@@ -1466,6 +1466,7 @@
     "test/player-revision-oracle.test.ts": 46050,
     "test/screen-oracle.test.ts": 27100,
     "test/golden-told.test.ts": 59241,
+    "test/host-transitions-golden.test.ts": 12150,
     "test/gosses-company-leads.test.ts": 5819,
     "test/windfall.test.ts": 20210,
     "test/windfall-placed.test.ts": 13140,

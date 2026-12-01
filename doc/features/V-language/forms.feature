@@ -472,3 +472,18 @@ Feature: Authoring forms and their lint
       the host's to make (TransitionContext.check), refused by name without one. Replay equality with the hand-written
       oracle held (the module equal, the histories equal); the reference runs the recall by a check either way
     When: M22-beta, Instruments
+
+  @OR-4921 @P3 @requirement
+  Scenario: The host offers and commits a family of its acts by the transition IR's lifecycle, not by an Operator
+    Spec: test/small/host-transitions.test.ts
+    In: the host running a family of its acts through the transition IR
+    Test: commits each by its transition, to the world its Operator made
+    Status: closed (1 Dec, lang4-1201): the change of a thing by one of its own changes (data/rules/passages.kyr's
+      change_thing: the counterweight levered free, a latch lifted) is offered by its transition's plan (ground,
+      require, resolve, plan, admit: Transitions.available) and committed by its commit (Transitions.plan and commit),
+      not by its Operator's Requires tested and its On success applied (HostTransitions, read by Operators.grounded and
+      one and by Campaign.apply). Its Operator is kept for what the act offers (its words, time and cost). The oracle,
+      the Operator's path run beside it at every offer and commit, held over the golden walk
+      (test/host-transitions-golden: 87 offers and one commit compared) and on a tiny world; no slower measured
+      (ground-up-kyr.md §19, step 8; success criteria 1 and 6)
+    When: M22-beta, Instruments
