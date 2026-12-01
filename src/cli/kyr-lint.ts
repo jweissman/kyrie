@@ -181,8 +181,7 @@ export class KyrLint {
     specs: AdventureSpecLint.run(this.root),
     // Every scene script, at its own line and column (OR-5635): what does not lower or read is an error; a turn past
     // its bounds, a sentence of chained clauses or of two senses, advice (the rules on dialogue are `speech`'s).
-    scripts: SceneLint.findings(this.walk(join(this.root, 'data'), f => SceneModules.is(f))
-      .map(f => f.slice(this.root.length + 1))) };
+    scripts: SceneLint.findings(this.walk(join(this.root, 'data'), f => SceneModules.is(f))) };
     for (const path of paths.length ? paths : this.campaigns()) {
       try { results[path] = await this.campaign(path); }
       catch (e) {

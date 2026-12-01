@@ -42,15 +42,20 @@ export class SceneLint {
       });
     } catch (e) { return [this.error('lower', files[0]!, (e as Error).message)]; }
   }
+  // A file of the game's own named from its root, wherever the command is run; any other as given.
+  private static shown(file: string): string {
+    const full = resolve(file);
+    return full.startsWith(`${this.root}/`) ? full.slice(this.root.length + 1) : file;
+  }
   private static error(check: string, file: string, message: string): Finding {
     const at = /^(\S+?):(\d+):(\d+): ([\s\S]*)$/.exec(message.replace(/^[^\n]*?Invalid Kyr module: /, ''));
-    return at ? { level: 'error', check: `script ${check}`, where: `${at[1]}:${at[2]}:${at[3]}`, message: at[4]! }
-      : { level: 'error', check: `script ${check}`, where: file, message };
+    return at ? { level: 'error', check: `script ${check}`, where: `${this.shown(at[1]!)}:${at[2]}:${at[3]}`,
+      message: at[4]! } : { level: 'error', check: `script ${check}`, where: this.shown(file), message };
   }
   static prose(file: string, opts: { speech?: boolean; overused?: ReadonlySet<string> }): Finding[] {
     let lines: ScriptLine[];
     try { lines = SceneProse.lines(readFileSync(file, 'utf8'), file); } catch { return []; }
-    return lines.flatMap(l => this.faults(l, `${file}:${l.line}:${l.column}`, opts));
+    return lines.flatMap(l => this.faults(l, `${this.shown(file)}:${l.line}:${l.column}`, opts));
   }
   private static faults(l: ScriptLine, where: string, opts: { speech?: boolean; overused?: ReadonlySet<string> })
     : Finding[] {
