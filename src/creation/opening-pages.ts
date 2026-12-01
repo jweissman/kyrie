@@ -41,7 +41,9 @@ export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; headi
 export type PageAct = { kind: 'continue' } | { kind: 'new'; letGo?: true } | { kind: 'begin'; how: Beginning } | { kind: 'again' }
   | { kind: 'options' } | { kind: 'quit' } | { kind: 'title' } | { kind: 'play' }
   | { kind: 'set'; key: keyof Settings; value: string } | { kind: 'file' } | { kind: 'read'; href: string }
-  | { kind: 'book'; at: string } | { kind: 'wait' } | { kind: 'game' };
+  | { kind: 'book'; at: string } | { kind: 'wait' } | { kind: 'game' }
+  // The crystal ball (OpeningPages.ball): its page, its report copied, the game's record saved.
+  | { kind: 'ball' } | { kind: 'copy' } | { kind: 'record' };
 // A row: its id, its words, what it does (act), and as needed what it does said to a reader (said), what the row the
 // keys are on means (say), what it is now (aside), the group it stands under, its emblem, and whether its mark holds
 // every tone (the way into a new life, as the title has always drawn it); a calling's figure before its words, and
@@ -52,7 +54,7 @@ export interface PageRow {
   // How it is taken (Press, OR-1975): held where it cannot be undone (a new life at once, over a game kept here).
   press?: Press;
 }
-export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting' | 'book' | 'game';
+export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting' | 'book' | 'game' | 'ball';
 export interface EnginePage {
   id: PageId; ask: string; chosen: string; rows: PageRow[]; hints: PageHints;
   // A line said under the rows, plainly, never a row (a kept game this build could not open).
@@ -67,6 +69,8 @@ export interface EnginePage {
   rail?: readonly PageRow[];
   // A page of the encyclopedia, a page deep (a calling's: BookLeaf); and the row its way back is (Escape's).
   leaf?: BookLeaf; back?: string;
+  // The crystal ball's report (CrystalBall.report), a line each, said as it is under the page's question.
+  report?: string[];
 }
 // How the page is read (the settings Options sets): the size of its letters, whether the dice are told, and how the
 // whole is rendered: painted, as the page is, or in the Spectrum's dress (OR-2222; unset, painted).
@@ -141,17 +145,37 @@ export class OpeningPages {
   // people to do"): the game's own page, one press from anywhere in play (its quiet mark, OpeningPages.mark) and Escape
   // where nothing nearer is open. Continue; Options; A new life, held where a life in play would be let go (a life
   // ended loses nothing); Save and quit, the game kept as it stands (it is kept as each act is done) and put away.
-  static game(alive: boolean): EnginePage {
+  // Before play (a life being made: the owner, 30 November, night, Options reachable from every page), the same page
+  // without a game: Options, the crystal ball, and back to the title.
+  static game(alive: boolean, playing = true): EnginePage {
+    const options: PageRow = { id: 'options', label: 'Options', act: { kind: 'options' },
+      say: 'The size of the letters, the dice, the client, a save file.' };
+    if (!playing) {
+      return { id: 'game', ask: 'The game', chosen: 'options', hints: { backdrop: 'dark' }, rows: [options,
+        OpeningPages.crystal, { id: 'title', label: 'Back to the title', act: { kind: 'title' } }] };
+    }
     return { id: 'game', ask: 'The game', chosen: 'play', hints: { backdrop: 'dark' }, rows: [
-      { id: 'play', label: 'Continue', say: 'Back to the game, as it stands.', act: { kind: 'play' } },
-      { id: 'options', label: 'Options', say: 'The size of the letters, the dice, the client, a save file.',
-        act: { kind: 'options' } },
+      { id: 'play', label: 'Continue', say: 'Back to the game, as it stands.', act: { kind: 'play' } }, options,
       { id: 'anew', label: 'A new life', act: alive ? { kind: 'new', letGo: true } : { kind: 'new' },
         say: alive ? 'Let this life go, and begin another in a country never seen. Hold it to let go.'
           : 'Begin another life, in a country never seen.',
-        ...alive ? { press: Presses.hold('Let this life go, and begin another') } : {} },
+        ...alive ? { press: Presses.hold('Let this life go, and begin another') } : {} }, OpeningPages.crystal,
       { id: 'quit', label: 'Save and quit', said: 'Save and quit: the game kept as it stands, and put away',
         say: 'The game is kept as it stands; Continue on the title takes it up again.', act: { kind: 'quit' } }] };
+  }
+  // The crystal ball's row (the owner, 30 November, night: "enable a crystal ball on every platform"): on the game's
+  // page and Options, never a row among the four.
+  static readonly crystal: PageRow = { id: 'ball', label: 'The crystal ball', act: { kind: 'ball' }, glyph: 'diviner',
+    say: 'What a bug report needs: the build, the world and its seed, the life, the last acts.' };
+  // Its page: the report (CrystalBall.report) under its question, copied as one block of text, the game's record saved
+  // for the replay tools where a game is in play, and back to where it was opened from. Nothing leaves the client.
+  static ball(report: string[], playing: boolean, done?: 'copy' | 'record'): EnginePage {
+    return { id: 'ball', ask: 'The crystal ball', chosen: 'copy', hints: { backdrop: 'dark' }, report,
+      ...done ? { line: done === 'copy' ? 'The report is copied.' : 'The game\'s record is saved.' } : {}, rows: [
+      { id: 'copy', label: 'Copy the report', act: { kind: 'copy' }, say: 'The report, as one block of text.' },
+      ...playing ? [{ id: 'record', label: 'Save the game\'s record', act: { kind: 'record' } as const,
+        say: 'The transcript the replay tools read, to play this turn again.' }] : [],
+      { id: 'back', label: 'Back', glyph: 'back', act: { kind: 'game' } }] };
   }
   // The quiet way to the game's page, always in view in play (OR-4480): the engine's row, drawn apart from the page's
   // rows in a corner of the frame and never one of the four.
@@ -225,11 +249,14 @@ export class OpeningPages {
       ...c.id === 'back' ? { glyph: 'back' } : {} })) : [{ id: 'back', label: 'Back', glyph: 'back', act: { kind: 'title' } }];
     return { id: 'options', ask: 'Options', chosen: set[0]!.id, hints: { backdrop: 'dark',
       theme: OpeningPages.theme(now) ?? 'folio' },
-      rows: [...set, { id: 'load-file', label: 'Open a save file', glyph: 'courier', group: 'Books', act: { kind: 'file' },
+      // The crystal ball first (the owner, 30 November, night): two presses from the title in every client, the
+      // Spectrum's Options paged four rows at a time.
+      rows: [{ ...OpeningPages.crystal, group: 'Reading' }, ...set, { id: 'load-file', label: 'Open a save file', glyph: 'courier', group: 'Books', act: { kind: 'file' },
         aside: 'Downloaded from this browser or another' },
       // The encyclopedia's mark is the knowledge blue, and it has no emblem (the owner, 18 November, OR-86).
       ...read ? [{ id: 'encyclopedia', label: 'The encyclopedia', group: 'Books', said: 'The encyclopedia, opens apart',
-        act: { kind: 'read', href: 'encyclopedia/index.html' } as const }] : [], ...ways] };
+        act: { kind: 'read', href: 'encyclopedia/index.html' } as const }] : [],
+      ...ways] };
   }
   // The setting a row sets, and to what: its act's, never read from its id.
   static setting(row: PageRow): { key: keyof Settings; value: string } | undefined {

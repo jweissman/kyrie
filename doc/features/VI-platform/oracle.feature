@@ -9,7 +9,14 @@ Feature: The oracle: what is seen, for a developer
     In: Interface › The oracle
     Test: is the engine's report: the seed, the commit, the place and the last act's command and timings
 
-  Scenario: is offered by the page only in a dev build, on this machine, or under ?oracle
+  # Changed 30 November (the owner: "enable a crystal ball on every platform … tucked away in a corner"): it had been
+  # offered only in a dev build, on this machine or under ?oracle; it is every build's now (guard-1130).
+  Scenario: is offered by the page on every build, and to automation only under ?oracle
     Spec: test/features/interface/oracle.pin.test.ts
     In: Interface › The oracle
-    Test: is offered by the page only in a dev build, on this machine, or under ?oracle
+    Test: is offered by the page on every build, and to automation only under ?oracle
+
+  Scenario: is within two presses of every page, the title, a life's making and play, in the page's two clients
+    Spec: test/features/interface/crystal-ball.pin.test.ts
+    In: Interface › The crystal ball
+    Test: is within two presses of every page, the title, a life's making and play, in the page's two clients

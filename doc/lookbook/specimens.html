@@ -2253,6 +2253,11 @@
 <button type="button" class="oracle-mark" data-control="oracle" aria-expanded="false" aria-label="The oracle: what is seen, for a developer">
 </button>
 </aside>
+<button type="button" class="game-mark" data-control="game-mark" data-action="game" aria-label="The game: Continue, Options, A new life, Save and quit">
+<svg class="game-mark-lines" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+<path d="M1.5 3h9M1.5 6h9M1.5 9h9">
+</path>
+</svg>Game</button>
 </div>
 </div>
 </section>
@@ -2513,6 +2518,11 @@
 <button type="button" class="oracle-mark" data-control="oracle" aria-expanded="false" aria-label="The oracle: what is seen, for a developer">
 </button>
 </aside>
+<button type="button" class="game-mark" data-control="game-mark" data-action="game" aria-label="The game: Continue, Options, A new life, Save and quit">
+<svg class="game-mark-lines" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+<path d="M1.5 3h9M1.5 6h9M1.5 9h9">
+</path>
+</svg>Game</button>
 </div>
 </div>
 </section>
@@ -2588,6 +2598,7 @@
 </section>
 <p class="zx-console" data-region="console">
 <span class="zx-console-line">A NEW LIFE</span>
+<button type="button" class="zx-game" data-control="game-mark" data-action="game" aria-label="The game: Continue, Options, A new life, Save and quit">ESC GAME</button>
 </p>
 <button type="button" class="rail-mark zx-diamond dim" data-action="diamond" aria-label="Nothing stands out here" aria-hidden="true" tabindex="-1">
 </button>
@@ -2672,6 +2683,7 @@
 </section>
 <p class="zx-console" data-region="console">
 <span class="zx-console-line">A NEW LIFE</span>
+<button type="button" class="zx-game" data-control="game-mark" data-action="game" aria-label="The game: Continue, Options, A new life, Save and quit">ESC GAME</button>
 </p>
 <button type="button" class="rail-mark zx-diamond dim" data-action="diamond" aria-label="Nothing stands out here" aria-hidden="true" tabindex="-1">
 </button>
@@ -2814,6 +2826,17 @@
 <section class="option-set" aria-label="Reading">
 <ul class="rows">
 <li>
+<button type="button" data-control="row" class="choice-row" data-action="ball" data-nav="true">
+<i class="prism-bar row-mark neutral" style="--prism:var(--row-neutral)" aria-hidden="true">
+</i>
+<span class="n row-label">
+<svg class="row-glyph" viewBox="0 0 48 48" focusable="false" aria-hidden="true">
+<path d="M24 8a12 12 0 1 0 .01 0zM18 15a7 7 0 0 1 5-3M15 40h18M18 40l2-6M30 40l-2-6" vector-effect="non-scaling-stroke" pathLength="1">
+</path>
+</svg>The crystal ball</span>
+</button>
+</li>
+<li>
 <button type="button" data-control="row" class="choice-row" data-action="option" data-key="size" data-id="larger" data-nav="true" aria-label="Letters: Usual">
 <i class="prism-bar row-mark neutral" style="--prism:var(--row-neutral)" aria-hidden="true">
 </i>
@@ -2912,31 +2935,31 @@
 </div>
 <ol class="zx-rows" data-slot="menu" data-menu="true" aria-label="What you can do">
 <li>
-<button type="button" class="zx-row lit" data-control="zx-row" data-row="option:size:larger" data-n="1">
+<button type="button" class="zx-row lit" data-control="zx-row" data-row="ball" data-n="1">
+<i class="row-mark zx-bar" aria-hidden="true">
+</i>
+<span class="zx-words">The crystal ball</span>
+</button>
+</li>
+<li>
+<button type="button" class="zx-row" data-control="zx-row" data-row="option:size:larger" data-n="2">
 <i class="row-mark zx-bar" aria-hidden="true">
 </i>
 <span class="zx-words">Letters: Usual</span>
 </button>
 </li>
 <li>
-<button type="button" class="zx-row" data-control="zx-row" data-row="option:rolls:hidden" data-n="2">
+<button type="button" class="zx-row" data-control="zx-row" data-row="option:rolls:hidden" data-n="3">
 <i class="row-mark zx-bar" aria-hidden="true">
 </i>
 <span class="zx-words">Dice: Told</span>
 </button>
 </li>
 <li>
-<button type="button" class="zx-row" data-control="zx-row" data-row="option:render:painted" data-n="3">
+<button type="button" class="zx-row" data-control="zx-row" data-row="option:render:painted" data-n="4">
 <i class="row-mark zx-bar" aria-hidden="true">
 </i>
 <span class="zx-words">Client: Spec</span>
-</button>
-</li>
-<li>
-<button type="button" class="zx-row" data-control="zx-row" data-row="option:sound:on" data-n="4">
-<i class="row-mark zx-bar" aria-hidden="true">
-</i>
-<span class="zx-words">Sound: Off</span>
 </button>
 </li>
 <li>

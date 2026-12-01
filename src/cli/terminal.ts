@@ -43,6 +43,7 @@ import type { ActType } from '../presentation/offer';
 import { Oracle, type OracleAct } from '../presentation/oracle';
 import { BuildStamp } from '../session/build-stamp';
 import { PlayCensus } from '../presentation/play-census';
+import { TerminalGame } from './terminal-game';
 
 const quitPlay = 'The player left the encounter.';
 // A choice as the terminal lists it, and what the page draws on it in words.
@@ -85,7 +86,7 @@ interface Turn {
 // PlayerView decides what is legal, ScreenModel/Narrator what the player knows, and PlaySession performs every act.
 export class Terminal {
   static readonly commands = 'Commands: a number · things · people · places · time · here · all · look · map · character'
-    + ' · aims · follow <n> · about <n> · journeys · save [path] · oracle · q';
+    + ' · aims · follow <n> · about <n> · journeys · save [path] · game · ball · oracle · q';
   static readonly lenses = new Set(['things', 'people', 'places', 'time', 'here']);
   // A fight's turn, as TerminalFight takes it (typed, or picked in the human mode).
   static command(state: BattleState, legal: Command[], input: Asking, onward?: () => void): Promise<Command | null> {
@@ -354,6 +355,7 @@ export class Terminal {
     if (answer === 'map') { TerminalBooks.map(session); return true; }
     // What a developer needs to reproduce what is seen, as the page's oracle says it (the engine's report, OR-1151).
     if (answer === 'oracle') { console.log(Terminal.oracle(session, turn)); return true; }
+    if (TerminalGame.words.has(answer)) { await TerminalGame.asked(session, answer, input, turn.last); return true; }
     if (answer === 'character' || answer === 'dossier') { TerminalBooks.dossier(session); turn.spaced = false; return true; }
     if (answer === 'aims' && TerminalInput.picks(input)) {
       return this.aside(session, await this.aim(session, input), all, { turn, input });

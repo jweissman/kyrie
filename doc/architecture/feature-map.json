@@ -2654,7 +2654,8 @@
        "title": "The oracle: what is seen, for a developer",
        "feature": "testing",
        "pins": [
-        "Interface › The oracle"
+        "Interface › The oracle",
+        "Interface › The crystal ball"
        ]
       },
       {

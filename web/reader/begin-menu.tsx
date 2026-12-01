@@ -20,8 +20,10 @@ export class BeginMenu {
   // The page asked now: New Game's, or the closing page's.
   static page(app: ReaderApp): EnginePage {
     const phase = app.state.phase;
+    const playing = !!app.state.frame;
     return phase === 'closed' ? OpeningPages.closed(!!app.opening.kept())
-      : phase === 'game' ? OpeningPages.game(!!app.state.frame && !app.state.frame.ending)
+      : phase === 'game' ? OpeningPages.game(playing && !app.state.frame!.ending, playing)
+        : phase === 'ball' ? OpeningPages.ball(app.state.ball?.report ?? [], playing, app.state.ball?.done)
         : OpeningPages.begin(app.opening.where());
   }
   // Each row as the engine asks it, and what pressing it does, its act sent (PageActs): the page draws these and
@@ -40,9 +42,11 @@ export class BeginMenu {
       }
     }, [step.chosen]);
     const line = step.line ?? rows.find(r => r.id === lit)?.say ?? '';
-    const cls = `title-menu begin-menu${step.id === 'closed' ? ' closed-menu' : step.id === 'game' ? ' game-menu' : ''}`;
+    const cls = `title-menu begin-menu${step.id === 'closed' ? ' closed-menu' : step.id === 'game' ? ' game-menu' : step.id === 'ball' ? ' ball-menu' : ''}`;
     return <nav className={cls} aria-label={Typography.plain(step.ask)}>
       <p className="begin-ask">{Typography.curl(step.ask)}</p>
+      {step.report && <div className="ball-report" data-id="ball-report">
+        {step.report.map((l, i) => <p key={i}>{l}</p>)}</div>}
       <ul>{rows.map(row => <li key={row.id}><BeginMenu.Row row={row} lit={lit === row.id} consider={consider} /></li>)}</ul>
       <p className="begin-line" aria-live="polite">{Typography.curl(line)}</p>
     </nav>;

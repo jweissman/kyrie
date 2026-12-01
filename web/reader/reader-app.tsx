@@ -44,7 +44,7 @@ import { Folds } from './folds';
 
 // begin: how a new game begins, asked over the title (see FirstChoice); closed: the game put away by Quit
 // (OpeningPages.closed); book: a page of the encyclopedia in the frame (BookPages, OR-2514).
-export type Phase = 'title' | 'begin' | 'closed' | 'game' | 'options' | 'book' | 'campaigns' | 'company' | 'loading' | 'play';
+export type Phase = 'title' | 'begin' | 'closed' | 'game' | 'ball' | 'options' | 'book' | 'campaigns' | 'company' | 'loading' | 'play';
 // Where the company last chose in a fight: how many exchanges had been told, and how each fighter then stood, so the
 // page can show what happened since and what each blow took; and how the company stood as it began, for what the fight
 // cost it (see FightStage.Aftermath).
@@ -68,6 +68,8 @@ export interface AppState {
   entry?: string;
   // Where in the encyclopedia's own pages the book phase stands, as the engine's act said (BookPages.page).
   book?: string;
+  // The crystal ball's report, as the engine read it (CrystalBall), and what was last done with it.
+  ball?: { report: string[]; done?: 'copy' | 'record' };
   // Whether the protagonist's name is one the player wrote: a name drawn for them is drawn again for a new people.
   named?: boolean;
   // Someone who died in this country before, whom it will remember when it is begun again.
@@ -539,7 +541,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const armed = command ? Attending.all(menu.choices).find(c => c.command === command)
       ?? ArmedRow.row(command, frame.question!)
       : undefined;
-    const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', game: 'game', options: 'options', book: 'book',
+    const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', game: 'game', ball: 'ball', options: 'options', book: 'book',
       campaigns: 'campaigns', company: 'create', loading: 'create' }[s.phase]
       : Stage.prologue(this) ? 'prologue' : frame?.combat ? 'combat' : s.view === 'here' && this.attention.kind !== 'place'
         ? { person: 'talk', thing: 'examine' }[this.attention.kind] : { here: 'explore', company: 'party', pack: 'pack',
@@ -574,7 +576,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   }
   private page(): ReactNode {
     switch (this.state.phase) {
-      case 'title': case 'begin': case 'closed': case 'game': return <TitlePage.View app={this} />;
+      case 'title': case 'begin': case 'closed': case 'game': case 'ball': return <TitlePage.View app={this} />;
       case 'options': return <OptionsPage.View app={this} />;
       case 'book': return <BookPage.View app={this} />;
       case 'campaigns': return <CampaignPage.View app={this} />;

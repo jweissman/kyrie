@@ -10,15 +10,18 @@ Feature: Testing instruments
     Test: takes no file over ten seconds
 
   @OR-1151 @P1 @requirement
-  Scenario: An oracle in dev builds (the owner
-    Wanted: An oracle in dev builds (the owner: "an oracle ball somewhere in dev builds that shows the world seed, the
-      played commit, any other metadata that would help with a little copy button"): a quiet mark, under dev or
-      ?oracle only, opening the seed, the commit, the campaign, the life, the place and time, the last act with its
-      command and timings, the save's version and the viewport, with one Copy; the engine's report, every client alike
-      | the owner's playtest, 26 November
-    Status: open (26 Nov)
-    How: the Instruments builder (oracle-1126); acceptance: the engine's about request and its spec, the page's mark
-      under dev or ?oracle only, the terminal's same report, a contact sheet
+  Scenario: The crystal ball: the oracle on every build and every client
+    Spec: test/features/interface/crystal-ball.pin.test.ts
+    In: Interface › The crystal ball
+    Test: names the seed, the life, the place and the last acts, saves a record that replays to the same digests, in the page's host and the terminal
+    Status: closed (30 Nov): the oracle (the owner, 26 November: "an oracle ball somewhere in dev builds … with a little
+      copy button"), widened by the owner, 30 November, night ("enable a crystal ball on every platform, and make sure
+      you can always reach options (it can just be tucked away in a corner) but it could report useful repro
+      information"): on every build (its corner mark; test/features/interface/oracle.pin, whose dev-only scenario
+      changed), a row of the game's own page and of Options (OpeningPages.ball) in the painted page and the Spectrum,
+      and the terminal's `game` and `ball`; the engine's report with the last twenty acts, the census (collided,
+      pruned, caught, the last error caught) and the start's and decisions' times; Copy the report; Save the game's
+      record, which replays to the same digests. Within two presses of every page (crystal-ball.pin's first case)
     When: M22-beta, Instruments
 
   @OR-508 @P1 @requirement

@@ -1,5 +1,6 @@
 import type { PlaySession } from '../session/play-session';
 import type { Screen } from '../ui/screen-types';
+import { PlayCensus } from './play-census';
 
 // The oracle (OR-1151, the owner, 26 November: "an oracle ball somewhere in dev builds that shows the world seed, the
 // played commit, any other metadata … with a little copy button"): what a developer needs to reproduce what the player
@@ -13,7 +14,14 @@ export interface OracleAct {
 export interface OracleReport {
   build: { commit: string; stamp: string };
   world?: { seed: string; scenario: string; installed: string[]; terrain?: string };
-  life?: { name: string; calling?: string; origin?: string; level?: number };
+  life?: { name: string; calling?: string; origin?: string; level?: number; ancestry?: string; standing?: string };
+  // The last twenty acts as commands (the transcript's), and the census of what was caught, pruned and told apart, with
+  // the last error caught (PlayCensus): the crystal ball's (the owner, 30 November, night: "it could report useful
+  // repro information").
+  acts?: string[];
+  census?: { collided: number; pruned: number; caught: number; last?: string };
+  // The start's and the decisions' times, where the host has seen them (EngineGuard).
+  timings?: { start?: number; decisions: number; median?: number; slowest?: number };
   where?: { place: string; name: string; region?: string; hex?: number; clock: string; elapsed: number; turn: number };
   // The surfaces the company has earned (Screen.surfaces), and so what it has not: the developer's, all of them, by the
   // address's ?earned (compactification, OR-1245: "or accessible through oracle").
@@ -28,21 +36,36 @@ export class Oracle {
   static readonly versions = { checkpoint: 1, kept: 2 } as const;
   // build: the commit and the engine's stamp (BuildStamp), or where it runs unbuilt, the checkout's commit.
   static of(build: OracleReport['build'], session?: PlaySession, screen?: Screen, last?: OracleAct): OracleReport {
-    const base = { build, save: { ...Oracle.versions }, ...last ? { last } : {} };
+    const caught = PlayCensus.last.at(-1);
+    const base = { build, save: { ...Oracle.versions }, ...last ? { last } : {}, census: { ...PlayCensus.counts,
+      ...caught ? { last: `${caught.at}${caught.command ? ` (${caught.command})` : ''}: ${caught.error}` } : {} } };
     if (!session) { return base; }
     const campaign = session.campaign, transcript = session.transcript, drawn = transcript.drawn;
     const lead = screen?.party[0], party = drawn?.party[0] ?? transcript.party?.[0];
+    const standing = (party as { standing?: string } | undefined)?.standing;
     const region = screen?.path.find(p => p.kind === 'region');
     return { ...base,
       world: { seed: session.seed, scenario: session.scenario, installed: campaign.installations.map(i => i.id),
         ...drawn?.terrain ? { terrain: drawn.terrain } : {} },
       life: { name: lead?.name ?? party?.name ?? '', ...lead?.calling ?? party?.classId ? { calling: lead?.calling ?? party?.classId } : {},
-        ...drawn?.origin ? { origin: drawn.origin } : {}, ...lead ? { level: lead.level } : {} },
+        ...drawn?.origin ? { origin: drawn.origin } : {}, ...lead ? { level: lead.level } : {},
+        ...party?.raceId ? { ancestry: party.raceId } : {},
+        ...standing ? { standing } : {} },
+      acts: transcript.steps.slice(-Oracle.acts).map(s => s.command),
       ...screen ? { where: { place: screen.place.id, name: screen.place.name, ...region ? { region: region.id } : {},
         ...screen.region?.land?.here !== undefined ? { hex: screen.region.land.here } : {},
         clock: screen.clock, elapsed: screen.elapsed, turn: campaign.history.length } } : {},
       ...screen?.surfaces ? { surfaces: screen.surfaces } : {} };
   }
+  static readonly acts = 20;
+  // The times a host has seen: the start (a life begun or opened) and each decision (an act, a journey).
+  static timings(report: OracleReport, t: { start?: number; decisions: readonly number[] }): OracleReport {
+    const d = [...t.decisions].sort((a, b) => a - b);
+    return { ...report, timings: { ...t.start === undefined ? {} : { start: Math.round(t.start) }, decisions: d.length,
+      ...d.length ? { median: Math.round(d[Math.floor(d.length / 2)]!), slowest: Math.round(d.at(-1)!) } : {} } };
+  }
+  // The game's record: the transcript the replay tools read (Traces, scripts/redigest-trace.ts), as JSON.
+  static record(session: PlaySession): string { return `${JSON.stringify(session.transcript, null, 1)}\n`; }
   // The last act's engine timings, once its frame is built (Frame.timing); kept as they were until another act.
   static timed(last: OracleAct | undefined, timing: OracleAct['timing']): OracleAct | undefined {
     return !last || last.timing || !timing ? last
@@ -57,7 +80,8 @@ export class Oracle {
         `installed ${world.installed.join(', ') || '(none)'}`);
     }
     if (life) {
-      lines.push(`life ${life.name}${life.calling ? `, ${life.calling}` : ''}${life.level ? ` ${life.level}` : ''}`
+      lines.push(`life ${life.name}${life.ancestry ? `, ${life.ancestry}` : ''}${life.calling ? `, ${life.calling}` : ''}`
+        + `${life.level ? ` ${life.level}` : ''}${life.standing ? ` · standing ${life.standing}` : ''}`
         + `${life.origin ? ` · origin ${life.origin}` : ''}`);
     }
     if (where) {
@@ -71,6 +95,15 @@ export class Oracle {
         + `${t ? ` · engine ${t.engine} ms` : ''}${t?.screen !== undefined ? `, screen ${t.screen} ms` : ''}`
         + `${t?.narrative !== undefined ? `, telling ${t.narrative} ms` : ''}`
         + `${page?.draw !== undefined ? ` · page ${page.draw} ms` : ''}${page?.total !== undefined ? ` · total ${page.total} ms` : ''}`);
+    }
+    if (report.acts) { lines.push(`last ${report.acts.length} acts: ${report.acts.join(' | ') || '(none yet)'}`); }
+    const c = report.census, t = report.timings;
+    if (c) {
+      lines.push(`census collided ${c.collided} · pruned ${c.pruned} · caught ${c.caught}${c.last ? ` · last ${c.last}` : ''}`);
+    }
+    if (t) {
+      lines.push(`timings start ${t.start === undefined ? '-' : `${t.start} ms`} · ${t.decisions} decisions`
+        + `${t.median !== undefined ? `, median ${t.median} ms, slowest ${t.slowest} ms` : ''}`);
     }
     if (report.surfaces) { lines.push(`earned ${report.surfaces.join(', ') || '(nothing yet)'} · ?earned earns every one`); }
     lines.push(`save checkpoint v${save.checkpoint} · kept v${save.kept}`);
