@@ -66,7 +66,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 272 → 273: a row's price typed (ar05-1201, AR-05), on the kernel.
 // 273 → 274: the consequence census's yard (consequence-1201, OR-2352), on the kernel.
 // 274 → 275: talk through the transition IR on the host (lang5-1201, OR-5290), on the kernel.
-const kept = { horizon: 275, rules: 89 };
+// 275 → 276: the reference reading observations as the host does (lang5-1201, OR-5291), on the kernel.
+const kept = { horizon: 276, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

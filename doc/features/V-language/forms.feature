@@ -538,3 +538,18 @@ Feature: Authoring forms and their lint
       (packages/kyr-lang/src/put-questions.ts, src/campaign/put-questions.ts deleted). Over the golden walk the
       Operator's path beside it agrees at 245 offers and 6 commits (test/host-transitions-golden)
     When: M22-beta, Instruments
+
+  @OR-5291 @P3 @requirement
+  Scenario: The reference interpreter rules on observations, and the host reads them alike
+    Spec: test/small/kyr-observations.test.ts
+    In: the reference interpreter reading observations
+    Test: reads a line by its sense, its difficulty and its capability, and learns what it teaches
+    Status: closed (1 Dec, lang5-1201): the reference reads a module's Observations itself (KyrObservations;
+      KyrInterpreter.perceived and learn): by its sense by day and in the dark, `against` a difficulty (missed, told
+      or sure by keenness and the line's own swing), `noticed by` a capability, at, within and beside its place (from
+      one end), at a variable place once for each, `when`, what it is `of` noticed, and what it `teaches` learned. A
+      differential over every place of the reference country (749, by day and in the dark, as dealt and again keen and
+      capable of everything: test/observations-court, CI's lane) finds the host's reading the same, 1,951 lines and 155
+      facts, no divergence; near a thing stays the host's (the setting's relations). Observation's fields but anchor,
+      and Module.observations, move from host-only to reference (87 host-only)
+    When: M22-beta, Instruments

@@ -6,6 +6,7 @@ import { Transitions, type Plan, type Transition } from './transition';
 import { KyrRest, type KyrFiring } from './kyr-rest';
 import { ObservationText } from './observation-text';
 import { KyrCoverage } from './kyr-coverage';
+import { KyrObservations, type KyrSeen } from './kyr-observations';
 
 // An act a module offers in a world: its id as the interpreter takes it (`take(party)`), its words, its binding.
 export interface KyrAct { id: string; label: string; action: string; binding: Record<string, string> }
@@ -22,10 +23,13 @@ export type KyrChecked = { module: Module; notes: string[] } | { error: string; 
 //   parameter takes any) for which its Requires holds and whose changes the world admits (no count past nothing);
 // - an act taken is its transition committed (Transitions): its On success changes, bound, made as one moment (each If
 //   read before any change), then the rules are fired to rest;
-// - the goal is reached when the module's Goal holds.
+// - the goal is reached when the module's Goal holds;
+// - a company perceives the module's observations where it stands, and learns what they teach (KyrObservations: by
+//   their senses, against a difficulty, noticed by a capability; lang5-1201).
 // What only a host can say is not the reference's: an act resolved by a check (Resolve) is never offered, and time,
-// dice, fighters and perception are a host's. The interpreter's only intrinsic is where a thing is, `at(entity,
-// place)`, which the language's own places and companies are written with, and the kinds those make.
+// dice, fighters and what is near a thing (the setting's relations) are a host's. The interpreter's only intrinsic is
+// where a thing is, `at(entity, place)`, which the language's own places and companies are written with, and the kinds
+// those make.
 export class KyrInterpreter {
   static readonly intrinsic: Signature[] = [{ name: 'at', types: ['entity', 'place'], exclusive: true }];
   // The kinds the language's own forms make: a Place's, and a Company's.
@@ -77,6 +81,20 @@ export class KyrInterpreter {
       return 'refused' in plan ? [] : [{ t, plan, act: { id: `${t.id}(${t.parameters.map(p => binding[p.name]).join(', ')})`,
         label: ObservationText.render(t.name, this.world, true, binding), action: t.id, binding } }];
     }));
+  }
+  // What a company perceives where it stands, by day or in the dark, and the facts that teaches it that it did not
+  // know (KyrObservations): the court's reading of the module's Observations, which the host's is held to
+  // (test/observations-court).
+  perceived(actor: string, dark = false): { seen: KyrSeen[]; taught: string[] } {
+    const seen = KyrObservations.read(this.world, actor, dark);
+    return { seen, taught: KyrObservations.taught(this.world, actor, seen) };
+  }
+  // The same company having learned what it perceives: the next interpreter, the rules fired to rest after.
+  learn(actor: string, dark = false): KyrInterpreter {
+    const { taught } = this.perceived(actor, dark);
+    if (!taught.length) { return this; }
+    return new KyrInterpreter(this.module, KyrRest.settle(this.world.apply(KyrObservations.learned(actor, taught)),
+      this.module.rules ?? []).world);
   }
   // An act taken, by its id or its words: the next interpreter, and what it did.
   take(act: string): { next: KyrInterpreter; trace: KyrTrace } {
