@@ -6,6 +6,7 @@ import { Illumination } from '../ui/illumination';
 import { Typography } from '../presentation/typography';
 import { ToldLines } from '../presentation/told-lines';
 import { SpeechTurns } from '../presentation/speech-turns';
+import { Sure } from '../presentation/sure';
 
 // What the scene tells, in the order it is told, composed once by the engine for every client (OR-2413: the painted
 // page had ordered it, recalled the place, added the dark's note and left out who is drawn beside it for itself, and
@@ -29,9 +30,10 @@ export type ToldPart =
   | { kind: 'came'; text: string; legs?: string }
   | { kind: 'dark'; text: string }
   | { kind: 'happened'; exchange: Exchange; lines: ExchangeLine[]; said?: true; unsaid?: string[]; struck?: true }
-  | { kind: 'life'; text: string; id?: string; subject?: string; danger?: true; reckoned?: true; rest?: true }
-  | { kind: 'setting'; lines: string[]; presence: string[]; held: string[]; look?: true }
-  | { kind: 'place'; lines: string[]; recall?: true }
+  | { kind: 'life'; text: string; id?: string; subject?: string; danger?: true; reckoned?: true; rest?: true;
+    sure?: string[] }
+  | { kind: 'setting'; lines: string[]; presence: string[]; held: string[]; look?: true; sure?: string[] }
+  | { kind: 'place'; lines: string[]; recall?: true; sure?: string[] }
   | { kind: 'presence'; lines: string[]; quiet?: true }
   | { kind: 'goal'; text: string; rest?: true }
   | { kind: 'changed'; lines: string[] }
@@ -62,6 +64,11 @@ export class SceneTold {
   static of(at: ToldOf, focus?: Focus): ToldPart[] {
     if (!at.leaf.situation) { return []; }
     return at.leaf.glance ? this.glanced(at, focus) : this.placed(at);
+  }
+  // Those of a part's lines the company is sure of (Sure.of over the leaf's), where any is.
+  private static sure(leaf: Leaf, lines: readonly string[]): { sure?: string[] } {
+    const sure = lines.filter(l => Sure.of(leaf, l));
+    return sure.length ? { sure } : {};
   }
   // What someone here is doing is told with them, not again in the telling (an origin's greeting was told twice); so
   // is what a danger is doing, in its own block (its first line).
@@ -120,12 +127,14 @@ export class SceneTold {
     const ids = { ...life.id ? { id: life.id } : {}, ...life.subject ? { subject: life.subject } : {} };
     if (life.danger && subject) {
       const reckoned = g.acts.some(a => a.marks.some(m => m.kind === 'fight'));
-      return { kind: 'life', text: life.text, ...ids, danger: true, ...reckoned ? { reckoned: true } : {} };
+      return { kind: 'life', text: life.text, ...ids, danger: true, ...reckoned ? { reckoned: true } : {},
+        ...this.sure(leaf, [life.text]) };
     }
     // What someone says is said whole, never cut to its first sentence (the owner's narratology, 1 December: speech
     // verbatim in every client; OR-4914): the doing before the words had stood alone, the words dropped.
     const spoken = SpeechTurns.spans(Typography.curl(life.text)).some(s => s.quoted);
-    return { kind: 'life', text: spoken ? life.text : this.first(life.text), ...ids };
+    const text = spoken ? life.text : this.first(life.text);
+    return { kind: 'life', text, ...ids, ...this.sure(leaf, [text]) };
   }
   // The place as it is, whole, wherever the company is at rest in it (the owner, 5 November, late: never folded away),
   // within the scene's budget as the narrator tells it (Leaf.glanced): what is said of it, less what someone here is
@@ -138,7 +147,7 @@ export class SceneTold {
     const life = leaf.glance?.life?.text, about = life && Typography.curl(life);
     const presence = this.presence(at, glanced.presence
       .filter(l => !about || !about.includes(this.first(Typography.curl(l)))));
-    return { kind: 'setting', lines, presence, held: glanced.held };
+    return { kind: 'setting', lines, presence, held: glanced.held, ...this.sure(leaf, [...lines, ...glanced.held]) };
   }
   // Whether a line is one the opening's pages told, by its first sentence.
   private static opened(beats: readonly string[], line: string): boolean {
@@ -168,6 +177,7 @@ export class SceneTold {
     const recap = leaf.recap && { ...leaf.recap, aim: at.bound ? leaf.recap.aim : undefined };
     const dark = screen.dark ? this.dark(screen, leaf.glance?.need) : undefined;
     const presence = this.presence(at, leaf.presence);
+    const placeLines = stayed && situation.length ? [this.first(situation[0]!)] : situation;
     return [
       ...recap && (recap.aim || recap.last) ? [{ kind: 'recap' as const, ...recap.aim ? { aim: recap.aim } : {},
         ...recap.last ? { last: recap.last } : {} }] : [],
@@ -176,8 +186,8 @@ export class SceneTold {
         lines: leaf.moved ? leaf.journey ?? [] : [], ...at.travel ? { travel: true as const } : {} }] : [],
       ...told && (stayed || struck) ? [this.happened(told, { said: stayed, struck })] : [],
       // Always, its lines or none: what is at hand is drawn under its first paragraph, or alone.
-      { kind: 'place' as const, lines: stayed && situation.length ? [this.first(situation[0]!)] : situation,
-        ...stayed && situation.length ? { recall: true as const } : {} },
+      { kind: 'place' as const, lines: placeLines, ...stayed && situation.length ? { recall: true as const } : {},
+        ...this.sure(leaf, placeLines) },
       ...presence.length ? [{ kind: 'presence' as const, lines: presence, ...stayed ? { quiet: true as const } : {} }]
         : [],
       ...leaf.changed.length ? [{ kind: 'changed' as const, lines: leaf.changed }] : [],

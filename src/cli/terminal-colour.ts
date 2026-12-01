@@ -36,6 +36,16 @@ export class TerminalColour {
     if (depth === '256') { return `\x1b[38;5;${this.cube(r, g, b)}m${text}\x1b[0m`; }
     return text;
   }
+  // A mark in the Atlas's shade for it (Emphasis.shades: a sure line's deep blue), as a tone is drawn; where the Atlas
+  // gives none, in the dim ink.
+  static shaded(marks: string, text: string, depth: Depth): string {
+    const shade = Emphasis.shades[marks];
+    if (!shade) { return this.ink('dim', text, depth); }
+    const [r, g, b] = shade.rgb;
+    if (depth === 'true') { return `\x1b[38;2;${r};${g};${b}m${text}\x1b[39m`; }
+    if (depth === '256') { return `\x1b[38;5;${this.cube(r, g, b)}m${text}\x1b[39m`; }
+    return text;
+  }
   // The stage's inks (web/reader/foundations.css): ivory for what is read first (a heading, the row in hand), dim for
   // what is said beside it, faint for rules. Two or three inks and the meaning tones, nothing else.
   static readonly inks = { ivory: [236, 230, 217], dim: [165, 159, 148], faint: [110, 106, 98] } as const;

@@ -75,8 +75,10 @@ export class ZxPlay {
     const error = app.state.error ? [{ text: app.state.error, kind: 'error' }] : [];
     return [...error, ...(frame.question?.told ?? []).flatMap(p => ZxPlay.part(p))];
   }
-  private static lines(this: void, kind: string, ls: readonly string[]): ZxLine[] {
-    return ls.map(t => ({ text: ZxPages.plain(t), kind }));
+  // Each line as said, marked where the engine's telling names it sure (ToldPart's sure: the Atlas's deep blue beside
+  // it, OR-4915), never read from the words here.
+  private static lines(this: void, kind: string, ls: readonly string[], sure?: readonly string[]): ZxLine[] {
+    return ls.map(t => ({ text: ZxPages.plain(t), kind, ...sure?.includes(t) ? { sure: true as const } : {} }));
   }
   static part(p: ToldPart): ZxLine[] {
     const lines = ZxPlay.lines;
@@ -86,9 +88,9 @@ export class ZxPlay {
       case 'came': return lines('journey', [p.text]);
       case 'dark': return lines('dark', [p.text]);
       case 'happened': return p.lines.map(l => ({ text: ZxPages.plain(l.text), kind: l.kind }));
-      case 'life': return lines('presence', [p.text]);
-      case 'setting': return p.look ? [] : [...lines('place', p.lines), ...lines('presence', p.presence)];
-      case 'place': return lines('place', p.lines);
+      case 'life': return lines('presence', [p.text], p.sure);
+      case 'setting': return p.look ? [] : [...lines('place', p.lines, p.sure), ...lines('presence', p.presence)];
+      case 'place': return lines('place', p.lines, p.sure);
       case 'presence': return lines('presence', p.lines);
       case 'goal': return [{ text: `Your first goal: ${ZxPages.plain(p.text)}`, kind: 'goal' }];
       case 'changed': return lines('changed', p.lines);

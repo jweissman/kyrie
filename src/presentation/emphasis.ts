@@ -1,5 +1,5 @@
 import { PresentationResources } from '../ports/presentation-resources';
-import { AtlasRead, type Atlas } from './atlas-read';
+import { AtlasRead, type Atlas, type Shade } from './atlas-read';
 import type { Aspect, Promoted } from './glance-types';
 import type { Choice } from '../ui/choice-list';
 
@@ -17,6 +17,9 @@ export class Emphasis {
   // no stylesheet (the terminal's true colour); coral, given in OKLCH, is its sRGB. Held to the tokens by a spec.
   static get rgb(): Readonly<Record<string, readonly [number, number, number]>> { return this.atlas.rgb; }
   static get words(): Readonly<Record<Aspect, string>> { return this.atlas.words; }
+  // The shades the Atlas gives its marks, by what each marks (Shade: a line known for sure, deep blue), as rgb is
+  // each tone's colour: for a client with no stylesheet.
+  static get shades(): Readonly<Record<string, Shade>> { return this.atlas.shades; }
   // An aspect's words; one the Atlas does not declare is refused by name, so that a name the engine misspells is found
   // where it is first drawn.
   static word(a: Aspect): string {

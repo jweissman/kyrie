@@ -45,7 +45,7 @@ describe('an ontology in Mercy', () => {
     // The aspects with no tone are drawn as icons, a companion first (TP-03); every aspect in one order.
     expect([[...Emphasis.iconed], [...Emphasis.order]]).toEqual([['companionship', 'exploration'],
       ['undertaking', 'danger', 'payoff', 'knowledge', 'wonder', 'companionship', 'exploration']]);
-    expect([atlas.id, atlas.name, Object.keys(atlas.forms)]).toEqual(['atlas', 'the Atlas', ['Tone', 'Aspect', 'Reach']]);
+    expect([atlas.id, atlas.name, Object.keys(atlas.forms)]).toEqual(['atlas', 'the Atlas', ['Tone', 'Aspect', 'Reach', 'Shade']]);
   });
   // An aspect's id is the engine's name for a meaning (Aspects: the aim it gilds is its undertaking); its words, its
   // tone and the tone's colour are the Atlas's alone.

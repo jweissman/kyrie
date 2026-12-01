@@ -87,10 +87,11 @@ export class TerminalScene {
     this.told.push({ turned, lines: prose, reference });
     return [...this.prologue(leaf), ...header ? ['', header, ...rule] : [], ...prose, ...reference];
   }
-  // A line told plain, and marked where the company is sure of it (Sure: its sign beside the words, in the dim ink).
+  // A line told plain, and marked where the company is sure of it (Sure: its sign beside the words, in the Atlas's
+  // deep blue; the words the ink of every line).
   private sure(leaf: Leaf, line: string): string {
     const plain = Typography.plain(line);
-    return Sure.of(leaf, line) ? `${TerminalColour.ink('dim', Sure.sign, this.depth)} ${plain}` : plain;
+    return Sure.of(leaf, line) ? `${TerminalColour.shaded(Sure.marks, Sure.sign, this.depth)} ${plain}` : plain;
   }
   // The opening, before the first place: its chapter, its beats, whoever is met on the way in. Its own pages on the
   // page, so not counted with the place's telling (TerminalWalk's budget).

@@ -6,11 +6,14 @@ import type { Aspect } from './glance-types';
 // far off an aspect is perceived, and by what.
 export interface AspectSigns { sign: string; plain: string; emblem?: string }
 export interface Reach { aspect: Aspect; places: number; by?: string }
+// A shade of a tone for one mark alone (a line known for sure, deep blue: the owner, 1 December), by what it marks.
+export interface Shade { id: string; tone: string; rgb: readonly [number, number, number] }
 export interface Atlas {
   tones: Readonly<Record<Aspect, string>>; words: Readonly<Record<Aspect, string>>;
   rgb: Readonly<Record<string, readonly [number, number, number]>>; precedence: readonly Aspect[];
   iconed: readonly Aspect[]; order: readonly Aspect[];
   signs: Readonly<Record<Aspect, AspectSigns>>; reach: readonly Reach[];
+  shades: Readonly<Record<string, Shade>>;
 }
 export class AtlasRead {
   private static readonly read = new Map<string, Atlas>();
@@ -20,7 +23,7 @@ export class AtlasRead {
     return atlas;
   }
   private static readonly none: Atlas = { tones: {}, words: {}, rgb: {}, precedence: [], iconed: [], order: [],
-    signs: {}, reach: [] };
+    signs: {}, reach: [], shades: {} };
   private static made(o: MercyOntology): Atlas {
     const aspects = o.instances.Aspect, tones = o.instances.Tone;
     if (!aspects || !tones) { throw new Error(`The Atlas ${o.id} declares no form Aspect or Tone`); }
@@ -35,6 +38,9 @@ export class AtlasRead {
         ...a.fields.emblem === undefined ? {} : { emblem: String(a.fields.emblem) } }])),
       reach: (o.instances.Reach ?? []).map(r => ({ aspect: String(r.fields.aspect), places: Number(r.fields.places),
         ...r.fields.by === undefined ? {} : { by: String(r.fields.by) } })),
+      shades: Object.fromEntries((o.instances.Shade ?? []).map(s => [String(s.fields.marks), { id: s.id,
+        tone: String(s.fields.tone), rgb: [s.fields.red, s.fields.green, s.fields.blue].map(Number) as
+          [number, number, number] }])),
     };
   }
 }

@@ -532,5 +532,7 @@
 .story .story-search input { flex: 1 1 auto; max-width: 22em; font: 400 15px/1.3 var(--do); color: var(--ivory); background: var(--choice-ground);
   border: 1px solid var(--choice-edge); border-radius: 8px; padding: 9px 12px; }
 .story .story-search input:focus-visible { outline: none; border-color: var(--accent); }
-/* The mark beside a line the company is sure of (Sure, OR-4913): small and still in the margin, in the neutral ink. */
-.sure-mark { display: inline-block; width: 1.1em; margin-left: -1.1em; color: var(--dim); font-size: .8em; vertical-align: .1em; }
+/* The mark beside a line the company is sure of (Sure, OR-4913): the Atlas's fourth mark (OR-4916), a small still
+   square of knowledge's deep blue in the margin, an indicator and never the words' colour. */
+.sure-mark { display: inline-block; width: .42em; height: .42em; margin: 0 .58em 0 -1em; vertical-align: .14em;
+  border-radius: 1px; background: var(--shade-deep-blue); }

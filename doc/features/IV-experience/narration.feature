@@ -258,23 +258,29 @@ Feature: Narration
 
   @OR-4915 @P2 @requirement
   Scenario: The Spectrum marks a sure perception as the page and the terminal do
-    Wanted: The Spectrum marks a sure perception as the page and the terminal do: Sure.of(leaf, line) beside the words
-      it tells, from the leaf's own sure lines (OR-4913), never its own derivation
-    Status: open (2026-12-01)
-    How: the Spectrum's told lines (zx client) read Sure.of over the frame's leaf and draw Sure.sign in a cell before
-      the line; left to the Spectrum's own branch (zx-1201) by the lead's brief
+    Spec: test/small/perception-scanned.test.ts
+    In: a perception scanned by the character's perception
+    Test: names the sure lines in the engine's telling, which the Spectrum marks, and the terminal in deep blue
+    Status: closed (1 Dec, lang3-1201): the engine's telling names each part's sure lines (ToldPart's sure, read once
+      by Sure in SceneTold, from Leaf.sure), and the Spectrum draws its mark before exactly those lines (ZxLine.sure:
+      a still half-cell of the machine's bright blue, its cyan being knowledge's), as the painted page now does from the
+      same field; neither client reads the words for it. Seen at 1366×650 and 390×844 (scripts/contact-sheet-sure.ts:
+      the keen ranger at s0's wallow)
     When: M22-beta, Game
 
   @OR-4916 @P2 @direction
   Scenario: A sure perception's mark takes the owner's deep blue
-    Wanted: A sure perception's mark takes the owner's deep blue (the owner's narratology, 1 December: "some things are
-      'deep blue', a sure thing"; "be specific about shades, not only hues"): today it is drawn in the neutral ink,
-      because the colour grammar holds the Atlas's colour to its three marks (place, action, lens: the owner, 26
-      November; test/small/colour-grammar's atlasOff and offRow, held at none)
-    Status: open (2026-12-01)
-    How: the owner sanctions a fourth mark (as the indicator's flowing gradient was the third colour exception, 1
-      December); then Sure's sign takes a deep shade of the Atlas's blue in every client, the census taught the mark's
-      selector (.sure-mark) beside the three
+    Spec: test/small/colour-grammar.test.ts
+    In: the colour grammar
+    Test: draws a shade only as the sure mark, beside the line and never on its words
+    Status: closed (1 Dec, lang3-1201), on the owner's sanction (1 December: "some things will be 'deep' blue — a
+      sure thing … we should consider getting specific about color shades as well as hues"): the Atlas's fourth mark.
+      A shade, not a sixth tone: data/rules/atlas.mercy's `Shade deep_blue tone blue marks "sure"` (51, 102, 230), the
+      page's --shade-deep-blue, the terminal's true colour (TerminalColour.shaded; test/small/terminal-colour holds the
+      three equal). The page draws it as a small still square in the margin (.sure-mark), the Spectrum as a half-cell;
+      the words keep every line's ink. The colour grammar admits exactly that mark: a shade drawn by no other rule, the
+      mark's rules a box and a ground and nothing of words. On a phone the painted page tells a place at rest by its
+      first line, so the wallow's sure lines are not told there at all (OR-2820, seen again)
     When: M22-beta, Game
 
   @OR-4914 @P2 @requirement
