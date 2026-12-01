@@ -11,7 +11,7 @@ export class PortClaims {
   // An argument as the world names it: its module's prefix left off ('quittance__x', Q('x'), k('x') are x).
   arg(text: string): string {
     const t = text.trim();
-    const quoted = /^(?:[QkK]\()?\s*['"`]([^'"`]+)['"`]\s*\)?$/.exec(t)?.[1];
+    const quoted = /^(?:[A-Za-z]{1,2}\()?\s*['"`]([^'"`]+)['"`]\s*\)?$/.exec(t)?.[1];
     if (!quoted || /\$\{/.test(t)) { throw new Unsayable(`an argument not written out: ${t}`); }
     return quoted.replace(new RegExp(`^(${this.prefix}__|region__)`), '');
   }
@@ -72,12 +72,19 @@ export class PortClaims {
     const and = PortClaims.split(e, '&&');
     if (and.length > 1) { return and.map(x => this.predicate(x)).join(' and '); }
     if (e.startsWith('!')) { return `not ${this.predicate(e.slice(1))}`; }
+    // The world asked directly (j.campaign.world.test({ kind: 'call', name: 'weary', args: ['party'] })).
+    const asked = /^[\w.]+\.world\.test\(\{\s*kind:\s*'call',\s*name:\s*([^,]+),\s*args:\s*\[([^\]]*)\]\s*\}\)$/
+      .exec(e);
+    if (asked) {
+      return `${this.arg(asked[1]!)}(${PortClaims.split(asked[2]!).map(a => a === "'party'" ? 'party' : this.arg(a)).join(', ')})`;
+    }
     const c = PortClaims.call(e);
     if (!c) { throw new Unsayable(`not a truth of the world: ${e}`); }
     const args = c.args.slice(1);
-    switch (c.callee.replace(/^\w+\./, m => ['City.', 'Ds.'].includes(m) ? m : 'j.')) {
+    switch (PortClaims.supported(c.callee, c.args).replace(/^\w+\./, m => ['City.', 'Ds.'].includes(m) ? m : 'j.')) {
       case 'City.knows': case 'Ds.knows': return `knows(party, ${this.arg(args[0]!)})`;
       case 'j.knows': return `knows(party, ${this.arg(c.args[0]!)})`;
+      case 'j.carries': return `carries(party, ${this.arg(c.args[0]!)})`;
       case 'City.state': return `state(${this.arg(args[0]!)}, ${this.arg(args[1]!)})`;
       case 'Ds.mood': return `state(ds_mood, ${this.arg(args[0]!)})`;
       case 'City.has': return `${this.arg(args[0]!)}(${args.slice(1).map(a => this.arg(a)).join(', ')})`;
@@ -93,6 +100,7 @@ export class PortClaims {
     const e = this.bare(expr), c = PortClaims.call(e);
     if (/^[\w.]+\.campaign\.state\.elapsed$/.test(e)) { return 'watch(clock)'; }
     if (/^\w+\.minutes\(\)$/.test(e)) { return 'minutes'; }
+    if (/^\w+\.gold(\(\))?$/.test(e)) { return 'quantity(party, gold)'; }
     if (!c) { throw new Unsayable(`not a measure: ${e}`); }
     const args = c.args.slice(1), named = c.callee.replace(/^(?!City\.|Ds\.)\w+\.(?=measure$)/, 'j.');
     switch (named) {
@@ -109,13 +117,23 @@ export class PortClaims {
     if (inlined !== undefined) { return this.measure(inlined); }
     throw new Unsayable(`not a measure: ${e}`);
   }
+  // A support's own helper given the journey first (Calamy.knows(j, 'x'), Bowl.state(j, 'gate', 'open')), read as
+  // Quittance's City reads it.
+  static supported(callee: string, args: string[]): string {
+    const m = /^([A-Z]\w*)\.(knows|state|holds|has|said|pages|page)$/.exec(callee);
+    if (!m || ['City', 'Ds'].includes(m[1]!) || !/^\w+$/.test(args[0]?.trim() ?? '')) { return callee; }
+    return `City.${m[2] === 'holds' ? 'has' : m[2]}`;
+  }
   // Words told: what the page or the module said, as one string a page must hold.
   words(matcher: string, value: string): string {
     if (matcher === 'toMatch') {
       const re = /^\/(.*)\/[a-z]*$/.exec(value.trim())?.[1];
       if (re === undefined) { throw new Unsayable(`a pattern not written out: ${value}`); }
       const plain = re.replace(/(\w)\.(\w)/g, '$1\'$2').replace(/\\(.)/g, '$1');
-      if (/[.*+?^${}()|[\]]/.test(plain)) { throw new Unsayable(`a pattern, not words: ${value}`); }
+      // A character the pattern escapes is itself (\. is a full stop); one it does not is a pattern's.
+      if (/[.*+?^${}()|[\]]/.test(re.replace(/(\w)\.(\w)/g, '$1$2').replace(/\\./g, ''))) {
+        throw new Unsayable(`a pattern, not words: ${value}`);
+      }
       return plain;
     }
     const s = /^(['"`])(.*)\1$/.exec(value.trim());
@@ -126,7 +144,7 @@ export class PortClaims {
   text(expr: string): boolean {
     const e = this.bare(expr), c = PortClaims.call(e);
     if (/^\w+\.(page|latest)$/.test(e) || /^\w+\.taken\.at\(-1\)!?\.(told|page)$/.test(e)) { return true; }
-    if (c && ['City.said', 'City.pages', 'City.page', 'j.seen'].includes(c.callee.replace(/^\w+\.seen$/, 'j.seen'))) {
+    if (c && ['City.said', 'City.pages', 'City.page', 'j.seen'].includes(PortClaims.supported(c.callee, c.args).replace(/^\w+\.seen$/, 'j.seen'))) {
       // Since the start (0), or since a mark (a name: read as `told since` where it marks the page).
       if (c.args.length > 1 && !/^(0|\w+)$/.test(c.args[1]!.trim())) { throw new Unsayable(`words told since a step, not over the life: ${e}`); }
       return true;
@@ -136,7 +154,8 @@ export class PortClaims {
     return false;
   }
   private bare(expr: string): string {
-    let e = expr.trim();
+    // A support's journey is the journey (g.j.holds is g.holds).
+    let e = expr.trim().replace(/^(\w+)\.j\.(?=\w+\()/, '$1.');
     while (e.startsWith('(') && e.endsWith(')') && PortClaims.call(`x${e}`)) { e = e.slice(1, -1).trim(); }
     return e.replace(/^await\s+/, '');
   }

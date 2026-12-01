@@ -54,6 +54,10 @@ describe('an adventure\'s opening and its later claims, read', () => {
     expect([own.specs![0]!.party, own.specs![0]!.from]).toEqual([[{ raceId: 'human', classId: 'bard' }, { raceId: 'human', classId: 'thief' }],
       ['honest']]);
   });
+  it('reads a member\'s background', () => {
+    const own = ModuleParser.parse('Module y "y" { Spec s "a labourer" seed b with dwarf warrior (laborer) at level 2 { Expect x(party). } }');
+    expect(own.specs![0]!.party).toEqual([{ raceId: 'dwarf', classId: 'warrior', level: 2, backgroundId: 'laborer' }]);
+  });
   it('reads a count, a warning, words since a mark and a bound', () => {
     expect(spec.steps.slice(0, 2)).toEqual([{ kind: 'page' }, { kind: 'mark', name: 'minutes', args: [] }]);
     expect(spec.steps.slice(3).map(s => s.kind === 'expect' ? s.claim : s)).toEqual([

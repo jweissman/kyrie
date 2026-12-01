@@ -7,8 +7,10 @@
 //   bun scripts/spec-port.ts <adventure> <test file>... [--prefix <module prefix>] [--seed <its helper's seed>]
 //     [--keep <file of test words to keep>] [--write]
 import { existsSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
+import { AdventureSpecLint } from '../src/cli/adventure-spec-lint';
 import { PortClaims, type Helper } from './spec-port/claims';
+import { PortSupport } from './spec-port/support';
 import { Unsayable } from './spec-port/unsayable';
 import { PortLives, type PortScope } from './spec-port/lives';
 
@@ -18,6 +20,10 @@ export class SpecPort {
   // A helper of the file's own, an arrow of one expression: const has = (j, r) => City.has(j, r, 'party').
   private static readonly helper = new RegExp('^const (\\w+)\\s*=\\s*(?:async\\s*)?\\(([^)]*)\\)(?:\\s*:\\s*[^=]+)?\\s*=>\\s*\\n?\\s*([^\\n]+?);?$', 'gm');
   readonly ids = new Set<string>();
+  // The fixture campaigns the moved specs are played in: each its name in the specs' folder, and its source.
+  readonly copies = new Map<string, string>();
+  // Whether a support's play walks to go:<room>: its walks' go:<room> are the page's own >prefix__room.
+  goes = false;
   readonly words = new Set<string>();
   // Tests kept in test/ by hand: each one's words, a line of the --keep file.
   kept = new Set<string>();
@@ -32,6 +38,8 @@ export class SpecPort {
     for (const m of text.matchAll(/^import\s+(?:\{([^}]*)\}|(\w+))\s+from\s+'(\.[^']+)';/gm)) {
       const path = resolve(dirname(file), m[3]!), mod = await import(path.endsWith('.json') ? path : `${path}.ts`) as Record<string, unknown>;
       if (m[2]) { values[m[2]] = mod.default; }
+      // A support's other exports too (its campaign, its prefix), as its start's defaults name them.
+      if (m[3]!.startsWith('./support/')) { for (const [k, v] of Object.entries(mod)) { if (!(k in values)) { values[k] = v; } } }
       for (const name of (m[1] ?? '').split(',').map(n => n.trim().replace(/^type\s+/, '')).filter(Boolean)) { values[name] = mod[name]; }
     }
     // The top-level consts, and a describe's own (const campaign = '…', const lit = async () => { … }), outside its
@@ -162,8 +170,11 @@ export class SpecPort {
     const { values, helpers } = await this.scope(file, text);
     const scope: PortScope = { claims: new PortClaims(helpers, this.prefix), walks: new Map(),
       walkNames: this.named(values, stem), values,
-      campaign: `data/campaigns/${this.adventure}.campaign.json`, prefix: this.prefix, adventure: this.adventure,
-      walkFile: this.walks, seed: this.seed, openings: new Map(), stem };
+      campaign: AdventureSpecLint.campaignOf(this.adventure).campaign ?? `data/campaigns/${this.adventure}.campaign.json`,
+      prefix: this.prefix, adventure: this.adventure,
+      walkFile: this.walks, seed: this.seed, openings: new Map(), stem, support: new PortSupport(file, text),
+      copies: this.copies };
+    this.goes ||= scope.support.goes;
     const tests = SpecPort.tests(text), ported = tests.filter(t => t.words !== 'lints clean').map(t => this.kept.has(t.words)
       ? { words: t.words, specs: [], why: 'kept by hand: its port did not hold (--keep)', dropped: 0 } : this.test(t, scope));
     const moved = tests.filter(t => t.words === 'lints clean' || ported.some(p => p.words === t.words && !p.why));
@@ -210,6 +221,25 @@ export class SpecPort {
     this.ids.add(id);
     return id;
   }
+  // A fixture campaign moved into the specs' folder, each path it names made relative to its new place, and whatever
+  // else read it from test/fixtures pointed at it.
+  static move(from: string, to: string): void {
+    if (existsSync(to) || !existsSync(join(this.root, from))) { return; }
+    const at = dirname(join(this.root, from));
+    writeFileSync(to, readFileSync(join(this.root, from), 'utf8').replace(/"(\.\.?\/[^"]+)"/g, (whole, path: string) => {
+      const target = resolve(at, path);
+      return existsSync(target) ? JSON.stringify(relative(dirname(to), target)) : whole;
+    }));
+    unlinkSync(join(this.root, from));
+    this.repoint(from, relative(this.root, to));
+  }
+  // Every file of test/, src/, scripts/ and doc/ that names the old path names the new one.
+  private static repoint(from: string, to: string): void {
+    for (const f of new Bun.Glob('{test,src,scripts,doc}/**/*.{ts,json,md}').scanSync(this.root)) {
+      const text = readFileSync(join(this.root, f), 'utf8');
+      if (text.includes(from)) { writeFileSync(join(this.root, f), text.split(from).join(to)); }
+    }
+  }
   static async main(args: string[]): Promise<number> {
     const [adventure, ...files] = args.filter((a, i) => !a.startsWith('--') && !['--prefix', '--keep', '--seed'].includes(args[i - 1]!));
     const prefix = args[args.indexOf('--prefix') + 1] && args.includes('--prefix') ? args[args.indexOf('--prefix') + 1]! : adventure!;
@@ -238,7 +268,12 @@ export class SpecPort {
         if (left) { writeFileSync(file, left); } else { unlinkSync(file); }
       }
     }
-    if (args.includes('--write')) { writeFileSync(walksFile, `${JSON.stringify(port.walks, null, 2)}\n`); }
+    if (args.includes('--write')) {
+      const walks = port.goes ? Object.fromEntries(Object.entries(port.walks).map(([k, steps]) =>
+        [k, steps.map(s => s.startsWith('go:') ? `>${prefix}__${s.slice(3)}` : s)])) : port.walks;
+      writeFileSync(walksFile, `${JSON.stringify(walks, null, 2)}\n`);
+      for (const [name, from] of port.copies) { SpecPort.move(from, join(dir, name)); }
+    }
     return 0;
   }
 }

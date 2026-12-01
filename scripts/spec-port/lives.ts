@@ -1,4 +1,6 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { PortClaims } from './claims';
+import type { PortSupport } from './support';
 import { Unsayable } from './unsayable';
 
 // One life of an old spec, read statement by statement into the dialect's: how it began (its seed, its company), and
@@ -11,7 +13,9 @@ export interface PortOpening { party?: string; lines: string[] }
 export interface PortScope {
   claims: PortClaims; walks: Map<string, string[]>; walkNames: Map<string, string>; values: Record<string, unknown>;
   campaign: string; prefix: string; seed: string; adventure: string; walkFile: Record<string, string[]>;
-  openings: Map<string, PortOpening>; stem: string;
+  openings: Map<string, PortOpening>; stem: string; support: PortSupport;
+  // A campaign of the support's fixtures a spec is played in, copied into the specs' folder: its source by its name.
+  copies: Map<string, string>;
 }
 export class PortLives {
   readonly lives = new Map<string, Life>();
@@ -25,11 +29,14 @@ export class PortLives {
     if (!s) { return; }
     const begun = /^(?:const|let)\s+(\w+)\s*=\s*await\s+([\w.]+)\(([\s\S]*)\)$/.exec(s);
     if (begun) { this.begin(begun[1]!, begun[2]!, PortClaims.split(begun[3]!)); return; }
-    const acted = /^(?:await\s+)?(\w+)\.(play|step|fight|fixture|roll|coin)\(([\s\S]*)\)$/.exec(s);
+    const acted = /^(?:await\s+)?(\w+)\.(play|step|fight|fixture|roll|coin|until)\(([\s\S]*)\)$/.exec(s);
     if (acted && this.lives.has(acted[1]!)) {
       this.act(this.lives.get(acted[1]!)!, acted[2]!, PortClaims.split(acted[3]!));
       return;
     }
+    // A support's play given the journey first (await Calamy.play(j, ...steps)).
+    const handed = /^(?:await\s+)?[A-Z]\w*\.play\((\w+),\s*([\s\S]*)\)$/.exec(s);
+    if (handed && this.lives.has(handed[1]!)) { this.act(this.lives.get(handed[1]!)!, 'play', PortClaims.split(handed[2]!)); return; }
     if (s.startsWith('expect(')) { this.expect(s); return; }
     // Several marks in one (const from = j.taken.length, w = j.watch()).
     const several = /^const\s+([\s\S]+)$/.exec(s);
@@ -73,6 +80,14 @@ export class PortLives {
       return;
     }
     if (this.scope.claims.helpers.get(how)?.block) { this.open(name, how, args); return; }
+    // A helper of one call that begins a life (const as = (c, b) => Pellam.start(home, 'lisk', Pellam.one(c, b))).
+    const begun = body && PortClaims.call(body);
+    if (begun && /\.start$/.test(begun.callee) && begun.callee !== how) {
+      this.begin(name, begun.callee, begun.args);
+      return;
+    }
+    const journey = this.scope.support.journey(how, args);
+    if (journey) { this.begin(name, 'Journey.start', journey); return; }
     const life: Life = { seed: this.scope.seed, lines: [], told: 0, dropped: 0 };
     if (how === 'City.start' || how === 'Reach.start' && !args.length) {
       life.seed = (how === 'City.start' ? this.at(args, 0) : undefined) ?? life.seed;
@@ -80,11 +95,21 @@ export class PortLives {
     } else if (how === 'Journey.start' || how === 'Reach.start') {
       life.seed = this.at(args, 1) ?? (how === 'Journey.start' ? 'journey' : life.seed);
       // A campaign of the adventure's fixtures, now in its specs' folder.
-      const own = new RegExp(`^test/fixtures/${this.scope.adventure}/([\\w.-]+\\.campaign\\.json)$`).exec(this.at(args, 0) ?? '')?.[1];
-      if (own) { life.campaign = own; } else if (this.at(args, 0) !== this.scope.campaign) {
+      const dirs = [this.scope.adventure, this.scope.support.fixtures].filter(Boolean).join('|');
+      const own = new RegExp(`^(?:test/fixtures/(?:${dirs})|data/adventures/${this.scope.adventure}/specs)/([\\w.-]+\\.campaign\\.json)$`)
+        .exec(this.at(args, 0) ?? '')?.[1];
+      if (own && /"bundle":\s*"(?!\.\.\/)/.test(readFileSync(this.at(args, 0)!, 'utf8'))) {
+        throw new Unsayable(`a campaign of a module of its own fixtures: ${this.at(args, 0)}`);
+      }
+      if (own) {
+        life.campaign = own;
+        this.scope.copies.set(own, this.at(args, 0)!);
+      } else if (this.at(args, 0) !== this.scope.campaign) {
         throw new Unsayable(`a campaign of its own: ${this.at(args, 0)}`);
       }
-      if (args[2]) { life.party = this.party((this.value(args[2]) as { party?: unknown[] }).party ?? []); }
+      const options = args[2] ? this.value(args[2]) as { party?: unknown[]; source?: unknown } : {};
+      if (options.source) { throw new Unsayable('a stand-in source for the campaign\'s modules'); }
+      if (options.party?.length) { life.party = this.party(options.party); }
     } else if (how === 'Ds.start') {
       if (args[2]) { life.seed = this.at(args, 2)!; }
       if (args[0]) { life.party = `${(this.value(args[0]) as string[]).join(', ')} at level ${this.at(args, 1) ?? 4}`; }
@@ -117,27 +142,48 @@ export class PortLives {
   private at(args: string[], i: number): string | undefined {
     return args[i] !== undefined ? String(this.value(args[i]!)) : undefined;
   }
+  // A company, written as the dialect writes it: each member's ancestry (if not human), calling and background, at
+  // one level; a member with more than these (a name that matters, a kit) is not said.
   private party(members: unknown[]): string {
-    const all = members as { raceId: string; classId: string; level?: number }[];
+    const all = members as { name?: string; raceId: string; classId: string; level?: number; backgroundId?: string }[];
     const levels = new Set(all.map(m => m.level));
     if (levels.size > 1) { throw new Unsayable('a company of several levels'); }
+    const more = all.flatMap(m => Object.keys(m).filter(k => !['name', 'raceId', 'classId', 'level', 'backgroundId'].includes(k)));
+    if (more.length) { throw new Unsayable(`a company member's ${more[0]}`); }
     const level = [...levels][0];
-    return `${all.map(m => m.raceId === 'human' ? m.classId : `${m.raceId} ${m.classId}`).join(', ')}${level ? ` at level ${level}` : ''}`;
+    return `${all.map(m => PortLives.member(m)).join(', ')}${level ? ` at level ${level}` : ''}`;
+  }
+  private static member(m: { raceId: string; classId: string; backgroundId?: string }): string {
+    return `${m.raceId === 'human' ? '' : `${m.raceId} `}${m.classId}${m.backgroundId ? ` (${m.backgroundId})` : ''}`;
   }
   private act(life: Life, verb: string, args: string[]): void {
     switch (verb) {
       case 'roll': life.lines.push(`Roll ${args[0] ? String(this.value(args[0])) : 'free'}.`); return;
       case 'coin': life.lines.push(`Coin ${String(this.value(args[0]!))}.`); return;
       case 'fight': life.lines.push(`Fight ${JSON.stringify(String(this.value(args[0]!)))}.`); return;
+      case 'until': {
+        if (!this.scope.support.waits || args.length !== 1) { throw new Unsayable(`a wait of the support's own: until(${args.join(', ')})`); }
+        life.lines.push(`Play ${JSON.stringify(`=${String(this.value(args[0]!))}`)}.`);
+        return;
+      }
       case 'fixture': {
         const [name, ...phases] = args.map(a => String(this.value(a)));
+        this.fixture(name!);
         const all = Object.keys(this.scope.walkFile).filter(k => k.startsWith(`${name}_`));
-        life.lines.push(`Play ${(phases.length ? phases.map(p => `${name}_${p}`) : all).join(', ')}.`);
+        life.lines.push(`Play ${(phases.length ? phases.map(p => `${name}_${p.replace(/[^\w]/g, '_')}`) : all).join(', ')}.`);
         return;
       }
     }
     const moves = args.flatMap(a => this.moves(a));
     life.lines.push(`Play ${moves.join(', ')}.`);
+  }
+  // A fixture of the support's, its phases taken into the adventure's walks (<name>_<phase>) where they are not yet.
+  private fixture(name: string): void {
+    const walks = this.scope.walkFile, file = `test/fixtures/${this.scope.support.fixtures}/${name}.json`;
+    if (Object.keys(walks).some(k => k.startsWith(`${name}_`)) || !this.scope.support.fixtures || !existsSync(file)) { return; }
+    const phases = JSON.parse(readFileSync(file, 'utf8')) as Record<string, string[]> | string[];
+    if (Array.isArray(phases)) { throw new Unsayable(`a fixture of no phases: ${name}`); }
+    for (const [phase, steps] of Object.entries(phases)) { walks[`${name}_${phase.replace(/[^\w]/g, '_')}`] = steps; }
   }
   // A play's argument: a label, a walk spread whole (named), or steps made by a call (written out).
   private moves(arg: string): string[] {
@@ -146,7 +192,8 @@ export class PortLives {
     const v = arg.startsWith('...') ? this.value(arg.slice(3).replace(/!$/, '')) : this.value(arg);
     const steps = Array.isArray(v) ? v as unknown[] : [v];
     if (!steps.every(x => typeof x === 'string')) { throw new Unsayable(`a play not written out: ${arg}`); }
-    return (steps as string[]).map(x => JSON.stringify(x));
+    const goes = this.scope.support.goes;
+    return (steps as string[]).map(x => JSON.stringify(goes && x.startsWith('go:') ? `>${this.scope.prefix}__${x.slice(3)}` : x));
   }
   private expect(s: string): void {
     let depth = 0, end = -1;
@@ -223,7 +270,7 @@ export class PortLives {
     }
     // Words told since the page was marked (OR-5761), through a helper of the file's (text(j, from)) or not.
     const call = PortClaims.call(inner), via = call && c.inline(call.callee, call.args);
-    const lately = /^City\.(said|pages)\(\w+,\s*(\w+)\)(\.toLowerCase\(\))?$/.exec((via ?? inner).trim());
+    const lately = /^[A-Z]\w*\.(said|pages)\(\w+,\s*(\w+)\)(\.toLowerCase\(\))?$/.exec((via ?? inner).trim());
     if (lately && this.marks.get(lately[2]!) === 'page' && !lately[3] && (matcher === 'toContain' || matcher === 'toMatch')) {
       return `${not ? 'not ' : ''}told since ${JSON.stringify(c.words(matcher, v))}`;
     }

@@ -28,7 +28,7 @@ export type Bound = '>=' | '<=' | '>' | '<' | '!=';
 // How a life begins, declared once in the adventure's specs and named by a spec's `from` (OR-5760): a company, if it
 // says one, and the plays it is begun by.
 export interface SpecOpening { id: string; party?: SpecMember[]; steps: SpecStep[] }
-export interface SpecMember { raceId: string; classId: string; level?: number }
+export interface SpecMember { raceId: string; classId: string; level?: number; backgroundId?: string }
 export interface AdventureSpec {
   id: string; words: string; seed: string; from: string[]; campaign?: string; steps: SpecStep[];
   // Its line in its file, set by whoever reads the file (a parse a declaration at a time counts from the declaration).
@@ -79,7 +79,9 @@ export class AdventureSpecs {
     const at = level.children.length ? Number(level.children[0]!.children[2]!.sourceString) : undefined;
     return members.asIteration().children.map(m => {
       const [first, second] = [m.children[0]!.sourceString, m.children[1]!.children[0]?.sourceString];
-      return { raceId: second ? first : 'human', classId: second ?? first, ...at !== undefined ? { level: at } : {} };
+      const background = m.children[2]!.children[0]?.children[1]?.sourceString;
+      return { raceId: second ? first : 'human', classId: second ?? first, ...at !== undefined ? { level: at } : {},
+        ...background ? { backgroundId: background } : {} };
     });
   }
   static from(_from: Node, walks: Node) { return walks.asIteration().children.map(w => w.sourceString); }
