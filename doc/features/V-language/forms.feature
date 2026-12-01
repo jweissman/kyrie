@@ -487,3 +487,17 @@ Feature: Authoring forms and their lint
       (test/host-transitions-golden: 87 offers and one commit compared) and on a tiny world; no slower measured
       (ground-up-kyr.md §19, step 8; success criteria 1 and 6)
     When: M22-beta, Instruments
+
+  @OR-4922 @P3 @requirement
+  Scenario: A command, an internal command and an authored invocation of an act are one invocation identity
+    Spec: test/small/command-invocation.test.ts
+    In: one invocation identity for a command, an internal command and an authored invocation
+    Test: is the same invocation, and the same act, whoever sends it
+    Status: closed (1 Dec, lang4-1201): for the family the host runs through the IR (change_thing), the page's row, a
+      runner's line and an invocation an author writes (a Mercy act naming the transition and its arguments in its
+      parameters' order, read once at the boundary: Invocations.read) are one Invocation, invoke(transition, args)
+      (Transitions.invoke; ground-up-kyr.md §6.1, decision 7: a command selects and invokes a declared transition,
+      constructing none). The host commits the family by its invocation (HostTransitions.invocation, apply), the act
+      each was done as is the invocation's key (Invocations.key, the act's id), and the world after is the same; a
+      command naming no declared transition, or with the wrong arguments, is refused by name (success criterion 6)
+    When: M22-beta, Instruments

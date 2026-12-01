@@ -76,4 +76,5 @@ export * from './kyr-rest';
 export * from './staging-roles';
 export * from './kyr-coverage';
 export * from './transition';
+export * from './invocations';
 export * from './senses';

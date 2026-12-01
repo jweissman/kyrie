@@ -1,4 +1,4 @@
-import { Transitions, type Operator, type Transition, type World } from 'kyr-lang';
+import { Transitions, type Invocation, type Operator, type Transition, type World } from 'kyr-lang';
 
 // The host's acts run through Kyr's transition IR (packages/kyr-lang/doc/design/ground-up-kyr.md §5 and §19, step 8;
 // success criteria 1 and 6): a family of the kernel's acts is offered by the IR's plan (ground, require, resolve, plan,
@@ -31,15 +31,21 @@ export class HostTransitions {
     }
     return held;
   }
+  // The invocation an act of the family is (Command Kyr's identity, decision 7: invoke(transition, args)), whoever
+  // sent it: the page's row, a runner's line and an engine's own command all come to the same act, and so the same
+  // invocation; an author writes it as the act's id (Invocations.read). None for an act of another family.
+  static invocation(op: Operator): Invocation | undefined {
+    const schema = op.schema ?? op.id;
+    return this.families.has(schema) && op.bindings ? { transition: schema, args: op.bindings } : undefined;
+  }
   // The world after the act: its transition planned and committed, where it is of a family the IR runs; else its
   // Operator's changes applied. Refused at commit, it was offered against another world: an error, as an act the
   // campaign cannot find is.
   static apply(world: World, action: Operator, schema: Operator | undefined, success: boolean): World {
-    const t = success && schema && action.bindings ? this.of(schema) : undefined;
-    if (!t) { return world.apply(success ? action.success : action.failure); }
-    const plan = Transitions.plan(world, t, action.bindings!, {});
-    if ('refused' in plan) { throw new Error(`${action.id}: refused at ${plan.refused} as it is committed`); }
-    const after = Transitions.commit(world, t, plan).world;
+    const t = success && schema ? this.of(schema) : undefined, invocation = t && this.invocation(action);
+    if (!t || !invocation) { return world.apply(success ? action.success : action.failure); }
+    const { world: after, trace } = Transitions.invoke([t], world, invocation);
+    if (trace.outcome === 'refused') { throw new Error(`${action.id}: refused as it is committed (passed: ${trace.phases.join(', ') || 'none'})`); }
     if (this.oracle) {
       this.checked.committed++;
       if (after.key() !== world.apply(action.success).key()) { throw new Error(`${action.id}: committed otherwise than its Operator`); }

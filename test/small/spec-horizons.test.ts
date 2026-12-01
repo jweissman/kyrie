@@ -60,7 +60,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 266 → 267: speech kept with its turn (cl31-1201, OR-2501), on the kernel.
 // 267 → 268: an act perceived by its senses (lang4-1201, OR-4920), on probing.
 // 268 → 269: the host running change_thing through the transition IR (lang4-1201, OR-4921), on probing.
-const kept = { horizon: 269, rules: 89 };
+// 269 → 270: one invocation identity for a command (lang4-1201, OR-4922), on probing.
+const kept = { horizon: 270, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
