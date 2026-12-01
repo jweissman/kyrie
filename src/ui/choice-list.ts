@@ -1,7 +1,7 @@
 import type { Act, CombatScreen, ExitRow, ItemRow, MemberRow, Screen, TargetRow, Transition } from './screen-types';
 import { Patience } from './patience'; import { Tending } from './tending'; import { Marks } from './marks';
 import { Counted } from '../counted'; import { OutOf } from '../presentation/out-of';
-import { SpellSchools } from '../presentation/spell-schools';
+import { SpellSchools } from '../presentation/spell-schools'; import { ChoicePrice } from './choice-price';
 import type { Mark } from '../presentation/glance-types';
 import { ChoiceWords } from './choice-words';
 import { ChoiceTries } from './choice-tries';
@@ -38,7 +38,8 @@ export interface Choice {
   // What it risks, said on it before it is chosen (see Marks).
   marks?: Mark[];
   // The emblem drawn beside its words: a spell's school or domain (see SpellSchools), an icon in ink, never a tone.
-  // And its price as its words say it; in a trade, how many are left, how it compares, dear, a sale's (TradeQuestion).
+  // And its price, the act's (Act.price), never its words'; in a trade, how many are left, how it compares, dear, a
+  // sale's (TradeQuestion).
   emblem?: string; priced?: { coin: number; left?: number; versus?: string; dear?: true; fetches?: true };
 }
 // What the choices are about: a person, a creature, a thing, the ways out, the company itself.
@@ -296,7 +297,8 @@ export class ChoiceList {
     // as a time is, not run into what is done ("A ration", 2 coin).
     // A night's sleep lasts until morning, however long that is from now; taken by day, until the hour it ends.
     // By day it is a sleep in the open, not a night's camp ("Make camp for the night, until 5:40 p.m.": Mission 19).
-    const priced = / — (\d+ coin)$/.exec(a.label), named = priced ? a.label.slice(0, priced.index) : a.label;
+    // Its price apart from its words, which say it last (ChoiceGrouping.price): the engine's number, not the label's.
+    const priced = a.price ? `${a.price} coin` : undefined, named = ChoicePrice.unsaid(a.label, priced);
     const label = a.until && !/^7:00 a\.m\./.test(a.until) && named === 'Make camp for the night'
       ? 'Make camp and sleep' : named;
     const span = a.until ? /^7:00 a\.m\./.test(a.until) ? 'until morning' : `until ${a.until}`
@@ -304,7 +306,7 @@ export class ChoiceList {
     // One that cannot be made now says why beneath it (the coin it costs, the skill it wants), not that no one can.
     // Of a fight only failing would bring on, that it would be one: its odds are the check's, said on the row.
     const odds = a.reckoned ? a.reckoned.failed ? 'a fight if it fails' : this.chances[a.reckoned.danger] : '';
-    const note = a.disabled ? '' : [priced?.[1], span, a.by?.join(', '), odds, a.ground].filter(Boolean).join(' · ');
+    const note = a.disabled ? '' : [priced, span, a.by?.join(', '), odds, a.ground].filter(Boolean).join(' · ');
     const about = [a.about, a.reckoned?.text].filter(Boolean).join(' ');
     return { id, label, tone, ...(a.command ? { command: a.command } : {}), ...(note ? { note } : {}),
       ...(a.minutes ? { minutes: a.minutes } : {}), ...(about ? { about } : {}),
@@ -316,7 +318,7 @@ export class ChoiceList {
       ...(a.grave ? { grave: a.grave } : {}), ...(a.answer ? { answer: true } : {}), ...(a.own ? { own: true } : {}),
       ...(a.deed ? { deed: true } : {}), ...(a.again ? { again: true } : {}), ...(a.alone ? { alone: a.alone } : {}),
       ...(a.folds ? { folds: true } : {}),
-      ...SpellSchools.field(a.targets), ...priced ? { priced: { coin: Number.parseInt(priced[1]!, 10) } } : {} };
+      ...SpellSchools.field(a.targets), ...a.price ? { priced: { coin: a.price } } : {} };
   }
   // Nothing is held (the owner, 23 November, OR-185: "No long presses"; a night's rest, a camp and a journey had been,
   // 16 and 18 November): every act is done at one press, and what one spends is said on its row before it is chosen,

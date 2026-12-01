@@ -1,10 +1,9 @@
 import type { ItemCatalog } from '../item-catalog';
 import { NewsFold } from './news-fold';
-import { type Operator, type Predicate, type World, ModuleWriter } from 'kyr-lang';
+import type { Operator, Predicate, World } from 'kyr-lang';
 import { PurchaseCompare } from './purchase-compare';
 import { PronounWords } from './pronoun-words';
 import { ActionTime } from '../campaign/action-time';
-import { FictionalTime } from '../campaign/fictional-time';
 import { Provocation } from '../campaign/provocation';
 import { ChoiceFight, type Reckoned } from './choice-fight';
 import type { PublicChoice } from '../presentation/action-presentation';
@@ -287,14 +286,12 @@ export class ChoiceGrouping {
     const ground = action.topic ? context.ground?.(action) : undefined;
     return ground ? { ground } : {};
   }
-  // A sleep that lasts until morning says when it will end: at seven, or eight hours on, by day.
-  // The hour only, or with "tomorrow" if it ends on the next day ("3:00 p.m. on day 2" was said of a camp made in the
-  // morning: play 11).
-  private static until(action: Operator, minutes: number, world?: World): { until?: string } {
-    if (action.duration?.kind !== 'call' || action.duration.name !== 'untilMorning' || !world) { return {}; }
-    const now = world.number(ModuleWriter.call('watch', 'clock')), end = now + Math.round(minutes / 10);
-    const [today, time] = [FictionalTime.at(now).split(', ')[0], FictionalTime.at(end).split(', ')];
-    return { until: time[0] === today ? time[1]! : `${time[1]!} tomorrow` };
+  // What a row costs or fetches, where its rule says it in its last words ("Take {service} — {fee} coin", a hire's
+  // fee): the row's own field, as the rule's key gives it (AR-05: it had been read back out of the label's words).
+  private static price(rule: Rule, data: Filling): Pick<Act, 'price'> {
+    const key = / — \{(\w+)\} coin$|\{(hirefee)\}$/.exec(rule.path.at(-1) ?? '');
+    const n = key?.[1] ? Number(this.filled(`{${key[1]}}`, data)) : key ? data.context.fees?.get(`hire:${data.b.recruit}`) ?? 0 : 0;
+    return n > 0 ? { price: n } : {};
   }
   // The act itself: its command, or why it cannot be done now; and what kind of act it is, either way.
   private static withheld(row: Row, { teaches, sways }: Pick<GroupingContext, 'teaches' | 'sways'>) {
@@ -312,7 +309,7 @@ export class ChoiceGrouping {
       .map(([, v]) => context.names.get(v) ?? '').filter(Boolean);
     const minutes = context.world ? ActionTime.minutes(action, context.world) : choice.time * 10;
     const leaf = { ...ChoiceGrouping.withheld(row, context), minutes,
-      ...ChoiceGrouping.until(action, minutes, context.world),
+      ...ActionTime.until(action, minutes, context.world),
       ...(action.description ? { about: action.description } : {}),
       ...(row.by?.length && !context.solo ? { by: row.by } : {}),
       ...(bound.length ? { bound } : {}), ...(action.grave ? { grave: action.grave } : {}),
@@ -344,7 +341,8 @@ export class ChoiceGrouping {
     }
     if (!ChoiceWords.unfolds.has(schema)) { path.splice(0, path.length, ...this.whole(path)); }
     const subject = rule.param ? b[rule.param] : undefined;
-    const risky = { ...leaf, ...(rule.risk ? { risk: true } : {}), ...this.alone(rule, subject, data) };
+    const risky = { ...leaf, ...(rule.risk ? { risk: true } : {}), ...this.alone(rule, subject, data),
+      ...this.price(rule, data) };
     const also = rule.also ? b[rule.also.param] : undefined;
     if (rule.also && also) {
       this.insert(this.slot(out.targets, also), rule.also.path.map(t => this.fill(t, data)), risky);

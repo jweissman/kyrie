@@ -63,7 +63,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 269 → 270: one invocation identity for a command (lang4-1201, OR-4922), on probing.
 // 270 → 271: a talk's roles typed (ar05-1201, AR-05), on the inhabitants.
 // 271 → 272: a reading act typed (ar05-1201, AR-05), on the kernel.
-const kept = { horizon: 272, rules: 89 };
+// 272 → 273: a row's price typed (ar05-1201, AR-05), on the kernel.
+const kept = { horizon: 273, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

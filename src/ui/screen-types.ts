@@ -38,6 +38,9 @@ export interface Act {
   sways?: boolean;
   // What the action's author says it means, shown before it is chosen.
   about?: string;
+  // What it costs, or a sale fetches, in coin, where its words say so ("— 2 coin"): read by every client from here,
+  // never from the words (AR-05).
+  price?: number;
   // A question asked once more (the language's copy of a topic, its `again`: WorldConstructs.recall), which tells only
   // what was told: drawn spent, never led with (AR-05: it had been known by its command's spelling).
   again?: true;
