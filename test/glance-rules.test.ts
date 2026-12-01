@@ -18,12 +18,14 @@ class Made {
 describe('the glance ranks', () => {
   // The aim's step first (the owner, 18 November: "If a golden option exists, it should be first"), then what will not
   // wait, then need, then the place.
-  it('the aim, then urgent, then need, then the place, three at most', () => {
+  // An unmarked need gives its place to a marked act of the place (the owner, 1 December: marked acts preferred for
+  // the four as a general matter): the swing, worth a look, before the bread.
+  it('the aim, then urgent, then the place marked before an unmarked need, three at most', () => {
     const cands = [Made.c('dog', ['sign']), Made.c('bread', ['hungry'], { kind: 'eat' }), Made.c('brother', ['kin']),
       Made.c('answer', ['answer']), Made.c('swing', ['own'])];
     const picked = Promotion.pick(cands, Made.calm);
-    expect(picked.map(p => p.choice)).toEqual(['brother', 'answer', 'bread']);
-    expect(picked.map(p => [p.why, p.tier])).toEqual([['kin', 1], ['answer', 0], ['hungry', 2]]);
+    expect(picked.map(p => p.choice)).toEqual(['brother', 'answer', 'swing']);
+    expect(picked.map(p => [p.why, p.tier])).toEqual([['kin', 1], ['answer', 0], ['own', 3]]);
     expect(picked[0]!.facets).toEqual(['here', 'aimed']);
     expect(picked[1]!.facets).toContain('urgent');
   });
@@ -67,9 +69,10 @@ describe('the glance ranks', () => {
       Made.c('camp', ['own'], { kind: 'camp' }), Made.c('rest', ['life'], { kind: 'rest' }),
       Made.c('shut', ['named'], { barred: true })];
     expect(Made.ids(never)).toEqual([]);
-    // But first light in the dark, a search for a sign, a camp for the night.
+    // But first light in the dark, a search for a sign, a camp for the night (the marked search before the unmarked
+    // camp, the owner's ruling of 1 December).
     expect(Made.ids([Made.c('dawn', ['dark'], { kind: 'wait' }), Made.c('search', ['sign'], { kind: 'search' }),
-      Made.c('camp', ['exposed'], { kind: 'camp' })], { ...Made.calm, dark: true })).toEqual(['dawn', 'camp', 'search']);
+      Made.c('camp', ['exposed'], { kind: 'camp' })], { ...Made.calm, dark: true })).toEqual(['dawn', 'search', 'camp']);
     // And a step across the open country toward the aim, from the edge of the known into the wild (REV-08).
     expect(Made.ids([Made.c('east', ['toward', 'unvisited'], { kind: 'step' }), Made.c('west', ['held'], { kind: 'step' })],
       { ...Made.calm, settled: false })).toEqual(['east']);
