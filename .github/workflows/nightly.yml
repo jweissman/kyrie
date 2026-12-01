@@ -152,6 +152,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     continue-on-error: true
+    # Writes: the health page, committed to main (its last step).
+    permissions: { contents: write }
     env:
       QUALITY_READINGS: "${{ github.workspace }}/readings/quality-readings.json"
       QUANTITY_READINGS: "${{ github.workspace }}/readings/quantity-readings.json,${{ github.workspace }}/readings/quantity-paintings.json"
@@ -212,6 +214,30 @@ jobs:
         run: |
           bun scripts/planning-instruments.ts exit --write
           cat doc/architecture/mission-22-beta/exit.md >> "$GITHUB_STEP_SUMMARY"
+      # The health page (the owner, 1 December: honest, short, human-facing and instant; scripts/health/page-write.ts):
+      # tonight's readings and what the tree holds, a line each, dated and whence, written to doc/architecture/health.md
+      # and health.json, which `scripts/support health` prints without computing anything. A gate that gave no reading
+      # tonight keeps its last line, which ages into "not measured since". On main's nights the two files are committed
+      # to main alone: a push by the run's token starts no workflow (and the message says [skip ci] besides), and one
+      # refused because main moved is rebased and tried again.
+      - name: The health page
+        id: page
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: bun scripts/health/page-write.ts --by "nightly run ${{ github.run_id }}"
+      - name: Commit the health page to main
+        if: ${{ !cancelled() && steps.page.outcome == 'success' && github.ref == 'refs/heads/main' }}
+        continue-on-error: true
+        run: |
+          git add doc/architecture/health.md doc/architecture/health.json
+          if git diff --cached --quiet; then echo "the page is unchanged"; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m "Health page from nightly run ${{ github.run_id }} [skip ci]"
+          for i in 1 2 3 4; do
+            git push -q origin HEAD:main && exit 0
+            git fetch -q origin main && git rebase -q --autostash origin/main || exit 1
+          done
+          exit 1
       - uses: actions/cache/save@v4
         if: ${{ always() && steps.health.outcome == 'success' }}
         continue-on-error: true
