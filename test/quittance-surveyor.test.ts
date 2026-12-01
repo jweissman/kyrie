@@ -20,29 +20,6 @@ const model = ['>quittance__guild_hall', 'Press five coin', '=day 2 11:00'];
 const gallery = ['>quittance__guild_hall', 'Ask Mr Tinniswood to lend', '=day 2 12:00', '>quittance__belvedere', 'Set the Guild', '=day 2 17:30'];
 
 describe("The Surveyor's Daughter", () => {
-  it('is found from the Slate, the Guild board, the study and the clerk', async () => {
-    const j = await begin();
-    expect(City.knows(j, 'sd_claim')).toBe(false);
-    await j.play('=day 2 09:00', '>quittance__slip_room');
-    expect(City.knows(j, 'sd_claim')).toBe(true);
-    const k = await begin();
-    await k.play('>quittance__guild_hall');
-    expect(City.knows(k, 'sd_unwritten')).toBe(true);
-    const m = await begin();
-    await m.play('>quittance__corbett_study');
-    expect(City.knows(m, 'sd_unwritten')).toBe(true);
-    expect(City.knows(m, 'd_ianthe_met')).toBe(true);
-  }, 120000);
-
-  it('keeps hours: the Guild by day, the lantern gallery at dusk, the study by night', async () => {
-    const j = await begin();
-    await j.play('=day 2 10:00');
-    expect(j.at(Q('ianthe'))).toBe(Q('guild_hall'));
-    await j.play('=day 2 17:30');
-    expect(j.at(Q('ianthe'))).toBe(Q('sd_lantern'));
-    await j.play('=day 2 21:00');
-    expect(j.at(Q('ianthe'))).toBe(Q('corbett_study'));
-  }, 120000);
 
   it('honest: the model by coin, the gallery by ladder, the Rider, the flue by brawn; the Roll, the stand and the hearth follow', async () => {
     const j = await begin();
@@ -84,31 +61,6 @@ describe("The Surveyor's Daughter", () => {
     expect(j.at(Q('ianthe'))).toBe(Q('guild_hall'));
   }, 300000);
 
-  it('without the clerk bribed, a fireman is turned away from the model', async () => {
-    const j = await begin();
-    await j.play(...learn, ...invite, '=day 2 11:00', '>quittance__hill_street');
-    expect(j.at(Q('tobias'))).toBe(Q('hill_street'));
-    expect(warmth(j)).toBe(0);
-    await j.play('=day 2 14:00');
-    expect(rel(j, 'sd_beat2')).toBe(false);
-    expect(City.pages(j, 0)).toContain('are not admitted to the model');
-  }, 120000);
-
-  it('a climber does without the ladder, and a licence does without the coin', async () => {
-    const j = await begin('b', 'bard', 'monk', 'thief');
-    await j.play(...City.slip.slice(3), ...learn, ...invite, '>quittance__guild_hall', 'Show Mr Tinniswood your adjuster', '=day 2 11:00');
-    expect(rel(j, 'sd_beat2')).toBe(true);
-    expect(City.gold(j)).toBeGreaterThanOrEqual(12);
-    await j.play('>quittance__belvedere', '=day 2 16:30');
-    expect(j.choices().some(c => /Set the Guild/.test(c.label))).toBe(false);
-    await j.play('Go up the drainpipe', '=day 2 17:30');
-    expect(rel(j, 'sd_beat1')).toBe(true);
-    expect(warmth(j)).toBe(2);
-    // The gallery is only for those who can reach it: the party can follow, and is told of the view.
-    await j.play('^To the lantern gallery');
-    expect(j.at('party')).toBe(Q('sd_lantern'));
-  }, 200000);
-
   it('persuading the clerk is a try, and its failure shuts that door but not the others', async () => {
     let failed = false;
     for (const seed of ['a', 'b', 'c', 'd', 'e', 'f']) {
@@ -137,20 +89,6 @@ describe("The Surveyor's Daughter", () => {
 });
 
 describe("The Surveyor's Daughter, continued", () => {
-  it('an unwritten Decline written by time alone: the lovers apart, the Pargeters uncovered', async () => {
-    const j = await begin();
-    await j.play('=day 5 11:00');
-    expect(City.arc(j, 'ianthe')).toBe(0);
-    await j.play('=day 5 13:00');
-    expect(City.arc(j, 'ianthe')).toBe(1);
-    expect(rel(j, 'sd_end_apart')).toBe(true);
-    expect(rel(j, 'sd_pargeters_uncovered')).toBe(true);
-    expect(rel(j, 'tobiasWilling')).toBe(false);
-    expect(City.state(j, 'sd_survey', 'declined')).toBe(true);
-    expect(rel(j, 'sd_end_honest')).toBe(false);
-    await j.play('>quittance__pargeter_front');
-    expect(City.page(j)).toContain('gilt bird has been taken down');
-  }, 200000);
 
   it('the drill by the pin: Tobias told the truth, a ladder fallen, and a roof on which he says write it', async () => {
     const j = await begin('b', 'thief', 'bard', 'cleric');
@@ -177,31 +115,6 @@ describe("The Surveyor's Daughter, continued", () => {
     await j.play('>quittance__pargeter_front');
     expect(City.page(j)).toContain('gilt bird has been taken down');
   }, 300000);
-
-  it('the drill by the pump: a brawny company, no truth told: the roof is only a roof', async () => {
-    const j = await begin('b', 'warrior', 'cleric', 'bard');
-    await j.play('=day 3 08:00', '>quittance__hill_street', 'Throw your weight on the pump-handle');
-    expect(City.state(j, 'sd_pump', 'burst')).toBe(true);
-    await j.play('=day 3 11:00');
-    expect(rel(j, 'sd_stranded')).toBe(true);
-    expect(rel(j, 'sd_beat3')).toBe(true);
-    expect(warmth(j)).toBe(1);
-    expect(City.arc(j, 'ianthe')).toBe(0);
-    expect(rel(j, 'sd_end_declined')).toBe(false);
-    await j.play('=day 3 13:00');
-    expect(City.state(j, 'sd_pump', 'steady')).toBe(true);
-  }, 200000);
-
-  it('the drill left alone goes right, in public, and nobody is warmed in private', async () => {
-    const j = await begin();
-    await j.play('=day 3 09:30', '>quittance__hill_street');
-    const from = j.taken.length;
-    await j.play('=day 3 11:30');
-    expect(rel(j, 'sd_public')).toBe(true);
-    expect(City.said(j, from)).toContain('perfectly regulation carry');
-    expect(warmth(j)).toBe(0);
-    expect(rel(j, 'sd_stranded')).toBe(false);
-  }, 200000);
 
   it('the Pargeters say plainly what they know of the wall', async () => {
     const j = await begin();

@@ -296,4 +296,67 @@ Module quittance_barge_specs "The Scuttled Barge: the Mere Wharf" {
     Expect choice "Lay the scuttling".
     Expect choice "Ask Mr Orpwood, as a colleague".
   }
+
+  Spec doing_nothing_orpwood_signs "doing nothing: Orpwood signs a Total Loss at noon on the second day, the girl is shipped on the third night, the lamps are sold on the fourth" seed nothing {
+    Play water.
+    Play ">quittance__sluice_room", "Search here", "Tell Cob Jessop that Tam", "Down to the Sluice-tap", "Ask Kitty how she came".
+    Expect bg_girl_met(party).
+    Play "=day 3 11:50".
+    Expect measure bg_ruling(lamprey) = 0.
+    Play "=day 3 12:10".
+    Expect measure bg_ruling(lamprey) = 1.
+    Expect at(bg_girl, bg_cellar).
+    Play "=day 4 22:30".
+    Expect bg_girl_gone(bg_girl).
+    Expect count(at(bg_girl, ?place)) == 0.
+    Expect not witness(bg_girl).
+    Expect not keeper(reach).
+    Play "=day 5 12:30".
+    Expect bg_auctioned(lamprey).
+    Play ">quittance__mere_wharf".
+    Expect told "SOLD".
+    Expect measure regard(lamprey) = 0.
+    Expect no choice "Lay the scuttling".
+  }
+
+  Spec brawn_bell_cranked_down "brawn: the bell cranked down at low water shows the berth and the short count, and the fraud handed in costs the girl" seed brawn {
+    Play honest.
+    Play ">quittance__cradle", lowWater, "Crank the diving-bell".
+    Expect at(party, margaret_hold).
+    Play "crates: Examine", "berth in the straw: Examine", "planking: Examine".
+    Expect knows(party, bg_counted).
+    Expect knows(party, bg_holed).
+    Expect knows(party, bg_berth).
+    Expect not knows(party, d_barge_girl).
+    Expect bg_slighted_dree(party).
+    Play "=20:10".
+    Expect at(party, cradle).
+    Mark quantity(party, gold).
+    Play ">quittance__lamprey_floor", "Lay the scuttling".
+    Expect measure bg_ruling(lamprey) = 4.
+    Expect measure regard(lamprey) = 2.
+    Expect measure quantity(party, gold) = 12 more.
+    Expect bg_gave_up_girl(party).
+    Expect bg_girl_listed(bg_girl).
+    Expect count(at(bg_girl, ?place)) == 0.
+    Expect not witness(bg_girl).
+    Expect not keeper(reach).
+    Play ">quittance__mere_wharf".
+    Expect told "Lamprey officer".
+    Play ">quittance__lamprey_floor".
+    Expect no choice "call her a Salvage".
+  }
+
+  Spec promise_girl_promise_company "a promise to a girl is a promise: the company that promises Kitty and then lays the fraud before the Lamprey has broken it, and the Reach does not forget" seed a with bard, mage, thief {
+    Play water.
+    Play kitty, ">quittance__lamprey_floor", "Lay the scuttling".
+    Expect measure bg_ruling(lamprey) = 4.
+    Expect promiseBroken(bg_kitty).
+    Expect bg_broke_kitty(party).
+    Expect count(at(bg_girl, ?place)) == 0.
+    Play ">quittance__lighter_stairs".
+    Expect told "spits".
+    Play ">quittance__sluice_room".
+    Expect not keeper(reach).
+  }
 }

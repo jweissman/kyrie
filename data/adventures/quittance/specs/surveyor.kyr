@@ -1,0 +1,91 @@
+// Ported from test/quittance-surveyor.test.ts (scripts/spec-port.ts).
+Module quittance_surveyor_specs "The Surveyor's Daughter" {
+  Opening surveyor_begin with bard, warrior, cleric {
+    Play honest.
+  }
+
+  Spec found_from_slate_guild "is found from the Slate, the Guild board, the study and the clerk (the first life)" seed b from surveyor_begin {
+    Expect not knows(party, sd_claim).
+    Play "=day 2 09:00", ">quittance__slip_room".
+    Expect knows(party, sd_claim).
+  }
+
+  Spec found_from_slate_guild_2 "is found from the Slate, the Guild board, the study and the clerk (the second life)" seed b from surveyor_begin {
+    Play ">quittance__guild_hall".
+    Expect knows(party, sd_unwritten).
+  }
+
+  Spec found_from_slate_guild_3 "is found from the Slate, the Guild board, the study and the clerk (the third life)" seed b from surveyor_begin {
+    Play ">quittance__corbett_study".
+    Expect knows(party, sd_unwritten).
+    Expect knows(party, d_ianthe_met).
+  }
+
+  Spec keeps_hours_guild_day "keeps hours: the Guild by day, the lantern gallery at dusk, the study by night" seed b from surveyor_begin {
+    Play "=day 2 10:00".
+    Expect at(ianthe, guild_hall).
+    Play "=day 2 17:30".
+    Expect at(ianthe, sd_lantern).
+    Play "=day 2 21:00".
+    Expect at(ianthe, corbett_study).
+  }
+
+  Spec without_clerk_bribed_fireman "without the clerk bribed, a fireman is turned away from the model" seed b from surveyor_begin {
+    Play surveyor_learn, invite, "=day 2 11:00", ">quittance__hill_street".
+    Expect at(tobias, hill_street).
+    Expect measure sd_warmth(ianthe) = 0.
+    Play "=day 2 14:00".
+    Expect not sd_beat2(party).
+    Expect told "are not admitted to the model".
+  }
+
+  Spec climber_does_without_ladder "a climber does without the ladder, and a licence does without the coin" seed b with bard, monk, thief from surveyor_begin {
+    Play "^To the Brokers", "^To Policy Row", "^Into the Bell & Slip", "?Take out an adjuster", surveyor_learn, invite, ">quittance__guild_hall", "Show Mr Tinniswood your adjuster", "=day 2 11:00".
+    Expect sd_beat2(party).
+    Expect quantity(party, gold) >= 12.
+    Play ">quittance__belvedere", "=day 2 16:30".
+    Expect no choice "Set the Guild".
+    Play "Go up the drainpipe", "=day 2 17:30".
+    Expect sd_beat1(party).
+    Expect measure sd_warmth(ianthe) = 2.
+    Play "^To the lantern gallery".
+    Expect at(party, sd_lantern).
+  }
+
+  Spec unwritten_decline_written_time "an unwritten Decline written by time alone: the lovers apart, the Pargeters uncovered" seed b from surveyor_begin {
+    Play "=day 5 11:00".
+    Expect measure arc(ianthe) = 0.
+    Play "=day 5 13:00".
+    Expect measure arc(ianthe) = 1.
+    Expect sd_end_apart(party).
+    Expect sd_pargeters_uncovered(party).
+    Expect not tobiasWilling(party).
+    Expect state(sd_survey, declined).
+    Expect not sd_end_honest(party).
+    Play ">quittance__pargeter_front".
+    Expect told "gilt bird has been taken down".
+  }
+
+  Spec drill_pump_brawny_company "the drill by the pump: a brawny company, no truth told: the roof is only a roof" seed b with warrior, cleric, bard from surveyor_begin {
+    Play "=day 3 08:00", ">quittance__hill_street", "Throw your weight on the pump-handle".
+    Expect state(sd_pump, burst).
+    Play "=day 3 11:00".
+    Expect sd_stranded(party).
+    Expect sd_beat3(party).
+    Expect measure sd_warmth(ianthe) = 1.
+    Expect measure arc(ianthe) = 0.
+    Expect not sd_end_declined(party).
+    Play "=day 3 13:00".
+    Expect state(sd_pump, steady).
+  }
+
+  Spec drill_left_alone_goes "the drill left alone goes right, in public, and nobody is warmed in private" seed b from surveyor_begin {
+    Play "=day 3 09:30", ">quittance__hill_street".
+    Mark page.
+    Play "=day 3 11:30".
+    Expect sd_public(party).
+    Expect told since "perfectly regulation carry".
+    Expect measure sd_warmth(ianthe) = 0.
+    Expect not sd_stranded(party).
+  }
+}

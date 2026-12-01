@@ -1,0 +1,158 @@
+// Ported from test/quittance-wake.test.ts (scripts/spec-port.ts).
+Module quittance_wake_specs "Mr Teague wake" {
+  Opening wake_start with bard, warrior, cleric {
+    Play honest.
+  }
+
+  Spec found_slate_teagues_door "is found on the Slate, on the Teagues door, and from the undertaker (the first life)" seed b from wake_start {
+    Play "=day 2 09:00", ">quittance__slip_room".
+    Expect knows(party, wk_claim).
+  }
+
+  Spec found_slate_teagues_door_2 "is found on the Slate, on the Teagues door, and from the undertaker (the second life)" seed b from wake_start {
+    Expect not knows(party, wk_claim).
+    Play "=day 2 09:00", ">quittance__hill_street".
+    Expect knows(party, wk_claim).
+  }
+
+  Spec found_slate_teagues_door_3 "is found on the Slate, on the Teagues door, and from the undertaker (the third life)" seed b from wake_start {
+    Play ">quittance__hill_street", "Ask Mr Skillicorn who is waking whom".
+    Expect knows(party, wk_claim).
+  }
+
+  Spec found_slate_teagues_door_4 "is found on the Slate, on the Teagues door, and from the undertaker (the fourth life)" seed b from wake_start {
+    Play house, "Ask Mr Fettiplace what the Providence".
+    Expect knows(party, wk_two).
+  }
+
+  Spec adjuster_takes_wake_eleven "the adjuster takes the wake at eleven on the second day, and goes home at four on the third" seed b from wake_start {
+    Play "=day 2 09:00".
+    Expect at(wk_fettiplace, provid_counter).
+    Play "=day 2 13:00".
+    Expect at(wk_fettiplace, teague_front).
+    Play "=day 3 17:00".
+    Expect at(wk_fettiplace, provid_counter).
+  }
+
+  Spec honest_parrot_coaxed_order "honest parrot: coaxed, in order, with the adjuster by the cage, the lodger is paid" seed b from wake_start {
+    Play house, "Take the cloth off", "Give Fusby a walnut", "Ask Mr Fettiplace to take a chair".
+    Expect measure wk_mood(wk_fusby) = 1.
+    Mark page.
+    Play "Sing to Fusby", "Sing to Fusby".
+    Expect measure wk_pos(wk_fusby) = 2.
+    Expect told since "Admiral on deck".
+    Expect wk_heardL(party).
+    Expect not wk_heardW(party).
+    Play "Ask Mr Fettiplace to write his report now".
+    Expect wk_paid_lodger(party).
+    Expect not wk_paid_wife(party).
+    Expect measure regard(providence) = 1.
+    Expect wk_friend_lodger(party).
+    Expect not wk_fraud(party).
+    Expect wk_settled(party).
+  }
+
+  Spec order_order_heard_tea "the order is the order he heard: the tea (the wife) comes after the line (the lodger) and the adjuster who stays hears both" seed c from wake_start {
+    Play house, "Take the cloth off", "Give Fusby a walnut", "Ask Mr Fettiplace to take a chair".
+    Play "Sing to Fusby", "Sing to Fusby", "Sing to Fusby", "Sing to Fusby".
+    Expect measure wk_pos(wk_fusby) = 4.
+    Expect wk_heardL(party) and wk_heardW(party).
+    Play "Ask Mr Fettiplace to write his report now".
+    Expect wk_paid_lodger(party) and wk_paid_wife(party).
+    Expect measure regard(providence) = 0.
+  }
+
+  Spec private_rehearsal_spends_line "private rehearsal spends the line: told only the tea, the adjuster pays the wife" seed c from wake_start {
+    Play house, "Take the cloth off", "Give Fusby a walnut".
+    Play "Sing to Fusby", "Sing to Fusby", "Sing to Fusby".
+    Expect measure wk_pos(wk_fusby) = 3.
+    Play "Ask Mr Fettiplace to take a chair", "Sing to Fusby".
+    Expect measure wk_pos(wk_fusby) = 4.
+    Expect wk_heardW(party) and not wk_heardL(party).
+    Play "Ask Mr Fettiplace to write his report now".
+    Expect wk_paid_wife(party).
+    Expect not wk_paid_lodger(party).
+    Expect wk_friend_wife(party).
+  }
+
+  Spec night_under_cloth_begins "a night under the cloth and he begins again, or the keeper whistles him back for four coin" seed c from wake_start {
+    Play house, "Take the cloth off", "Give Fusby a walnut", "Sing to Fusby", "Sing to Fusby".
+    Expect measure wk_pos(wk_fusby) = 2.
+    Play "Press three coin on Tabitha".
+    Expect knows(party, wk_order).
+    Play "Put the cloth back over Fusby", "=+40".
+    Play "Take the cloth off".
+    Expect measure wk_pos(wk_fusby) = 0.
+    Expect measure wk_mood(wk_fusby) = 1.
+    Play "Sing to Fusby".
+    Expect measure wk_pos(wk_fusby) = 1.
+    Mark quantity(party, gold).
+    Play "Pay Tabitha four coin to whistle".
+    Expect measure wk_pos(wk_fusby) = 0.
+    Expect measure quantity(party, gold) = 4 less.
+  }
+
+  Spec ham_mistake_walnut_courtesy "the ham is a mistake, the walnut a courtesy, the cloth a refusal" seed c from wake_start {
+    Play house, "Take the cloth off", "Give Fusby a walnut", "Give Fusby a walnut".
+    Expect measure wk_mood(wk_fusby) = 2.
+    Expect no choice "Give Fusby a walnut".
+    Play "Offer Fusby a bit of the cold ham".
+    Expect measure wk_mood(wk_fusby) = 1.
+  }
+
+  Spec insight_tea_trunk_hands "insight: the tea, the trunk and the hands say the lodger, put to the adjuster it pays her" seed c from wake_start {
+    Play "=day 2 11:30", ">quittance__teague_front", "Ask Miss Harbottle what she did", "Ask Miss Harbottle about the trunk", ">quittance__wk_kitchen".
+    Expect knows(party, wk_tea).
+    Expect knows(party, wk_meant).
+    Play ">quittance__teague_front", "Put it to Mr Fettiplace that Mr Teague meant the lodger".
+    Expect wk_heardL(party).
+    Play "Ask Mr Fettiplace to write his report now".
+    Expect wk_paid_lodger(party).
+    Expect measure regard(providence) = 1.
+  }
+
+  Spec argument_that_fails_turns "an argument that fails turns the adjuster suspicious, and the company is left with the parrot" seed a from wake_start {
+    Play "=day 2 11:30", ">quittance__teague_front", "Ask Miss Harbottle what she did", "Ask Miss Harbottle about the trunk", ">quittance__wk_kitchen", ">quittance__teague_front".
+    Play "Put it to Mr Fettiplace that Mr Teague meant the lodger".
+    Expect not wk_heardL(party).
+    Expect wk_argued(party).
+    Expect no choice "Put it to Mr Fettiplace that Mr Teague meant".
+    Play "Ask Mr Fettiplace to write his report now".
+    Expect wk_paid_none(party).
+  }
+
+  Spec settlement_both_rosalinds_put "a settlement: both Rosalinds put their names to a half, and the company pays the Office twelve" seed b from wake_start {
+    Play house, "Ask Mrs Teague what her husband called her", "Put it to Mrs Teague that half", "Put it to Miss Harbottle that half".
+    Expect wk_wifeAgrees(party) and wk_lodgerAgrees(party).
+    Mark quantity(party, gold).
+    Play "Propose to Mr Fettiplace that the four hundred be divided".
+    Expect measure quantity(party, gold) = 12 less.
+    Expect wk_paid_wife(party) and wk_paid_lodger(party).
+    Expect wk_friend_wife(party) and wk_friend_lodger(party).
+    Expect measure regard(providence) = 1.
+  }
+
+  Spec left_alone_clock_runs "left alone, the clock runs out at four on the third day and the money goes to the Residuary" seed b from wake_start {
+    Play "=day 3 15:00".
+    Expect not wk_settled(party).
+    Play "=day 3 17:00".
+    Expect wk_settled(party).
+    Expect wk_paid_none(party).
+    Expect measure regard(providence) = 0.
+  }
+
+  Spec wife_keeps_hearth_she "the wife keeps the hearth if she is paid and the company sat with her (the first life)" seed c from wake_start {
+    Play "=day 1 21:30", ">quittance__teague_front", "Sit the wake through the night".
+    Play "=day 2 11:30", "Take the cloth off", "Give Fusby a walnut".
+    Play "Sing to Fusby", "Sing to Fusby", "Sing to Fusby".
+    Play "Ask Mr Fettiplace to take a chair", "Sing to Fusby", "Ask Mr Fettiplace to write".
+    Expect wk_paid_wife(party).
+    Play "Ask Mrs Teague whether the range".
+    Expect keeper(hill).
+  }
+
+  Spec wife_keeps_hearth_she_2 "the wife keeps the hearth if she is paid and the company sat with her (the second life)" seed c from wake_start {
+    Play house, "Tell Mr Fettiplace that the Providence had better keep it".
+    Expect no choice "whether the range".
+  }
+}

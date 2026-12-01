@@ -421,5 +421,40 @@
     "^To Policy Row",
     "^Into the Bell & Slip",
     "Take out an adjuster"
+  ],
+  "head": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    ">quittance__annuity_row",
+    "^To the head of the catacomb stair"
+  ],
+  "surveyor_learn": [
+    "=day 2 10:00",
+    ">quittance__guild_hall",
+    "Ask Mr Tinniswood about the Pargeters",
+    "Ask whether a surveyor has ever passed",
+    "Ask Mr Tinniswood about the loose brick"
+  ],
+  "invite": [
+    ">quittance__pargeter_front",
+    "Tell Tobias where Ianthe"
+  ],
+  "model": [
+    ">quittance__guild_hall",
+    "Press five coin",
+    "=day 2 11:00"
+  ],
+  "gallery": [
+    ">quittance__guild_hall",
+    "Ask Mr Tinniswood to lend",
+    "=day 2 12:00",
+    ">quittance__belvedere",
+    "Set the Guild",
+    "=day 2 17:30"
+  ],
+  "house": [
+    "=day 2 11:00",
+    ">quittance__teague_front"
   ]
 }

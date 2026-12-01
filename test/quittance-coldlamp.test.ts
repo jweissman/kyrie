@@ -35,14 +35,6 @@ describe('Quittance: the Cold-Lamp Demonstration', () => {
     expect(City.page(j)).toContain('packing');
   }, 240000);
 
-  it('leaving them, once Wynne is met, is an honest sabotage the Gas Company repays', async () => {
-    const j = await City.start();
-    await j.play(...row, ...toWynne, demoAt);
-    expect(has(j, 'cl_gaswon')).toBe(true);
-    expect(City.regard(j, 'gasco')).toBe(1);
-    expect(City.knows(j, 'd_cold_lamp_bound')).toBe(false);
-  }, 240000);
-
   describe('the venting', () => {
     it('is a night of work for the company with Wynne\'s crate, and the sparks notice', async () => {
       const j = await City.start();
@@ -58,15 +50,6 @@ describe('Quittance: the Cold-Lamp Demonstration', () => {
       said(j, 'all stop turning');
       expect(City.pages(j, from)).toContain('hum like a hive');
     }, 240000);
-    it('vented too early, the lamps sicken again before the demonstration', async () => {
-      const j = await City.start();
-      await j.play(...row, '=day 1 14:00', ...toWynne, ...crate, ...vent, ...flatterAndKey);
-      expect(City.state(j, 'cl_rack', 'bright')).toBe(true);
-      await j.play('=day 4 10:00');
-      expect(City.state(j, 'cl_rack', 'sickening')).toBe(true);
-      await j.play(demoAt);
-      expect(has(j, 'cl_gaswon')).toBe(true);
-    }, 300000);
   });
 
   describe('the chairman', () => {
@@ -125,14 +108,6 @@ describe('Quittance: the Cold-Lamp Demonstration', () => {
 
 describe('Quittance: the Cold-Lamp Demonstration, continued', () => {
   describe('the boiler', () => {
-    it('costs the company the goodwill it had with the Gas Company, and the Gas Company knows whose jars these were', async () => {
-      const j = await City.start();
-      await j.play(...row, '>quittance__round_steps', 'Pay the Company for a second bracket');
-      expect(City.regard(j, 'gasco')).toBe(1);
-      await j.play('=day 3 14:00', ...toWynne, ...crate, '=day 3 19:00', ...vent, '=day 4 05:00', '>quittance__retort_house', 'Slip the padlock');
-      expect(has(j, 'cl_boiled')).toBe(true);
-      expect(City.regard(j, 'gasco')).toBe(0);
-    }, 400000);
     it('stood empty at the whistle, the retort-house takes the jars through a picked padlock', async () => {
       const j = await City.start();
       await j.play(...row, '=day 3 14:00', ...toWynne, ...crate, '=day 3 19:00', ...vent);
@@ -146,17 +121,6 @@ describe('Quittance: the Cold-Lamp Demonstration, continued', () => {
       await j.play('=day 4 17:00');
       expect(has(j, 'cl_adopted')).toBe(true);
       expect(has(j, 'cl_noticeUp')).toBe(false);
-    }, 400000);
-    it('can be bribed through with five coin while a stoker is on, and a stoker is always on by day', async () => {
-      const j = await City.start();
-      await j.play(...row, '=day 3 14:00', ...toWynne, ...crate, '=day 3 19:00', ...vent);
-      await j.play('=day 4 09:00', '>quittance__retort_house');
-      expect(j.at('quittance__mallow')).toBe('quittance__retort_house');
-      expect(j.find('Slip the padlock')).toBeUndefined();
-      const gold = City.gold(j);
-      await j.play('Give the stoker on duty five coin');
-      expect(City.gold(j)).toBe(gold - 5);
-      expect(has(j, 'cl_boiled')).toBe(true);
     }, 400000);
     it('sends the stokers where the whistle puts them, six and six', async () => {
       const j = await City.start();
@@ -206,18 +170,6 @@ describe('Quittance: the Cold-Lamp Demonstration, concluded', () => {
       await j.play('>quittance__wynne_lab', 'Ask Wynne how the order stands');
       said(j, 'Three hundred, with doors');
       expect(City.knows(j, 'cl_shed_shown')).toBe(true);
-    }, 500000);
-    it('exposed to the Offices, she is ruined and the Gas Company pays the company in goodwill', async () => {
-      const j = await City.start();
-      await j.play(...row, '=day 1 14:00', '>quittance__gas_yard');
-      await j.play('>quittance__round_steps', 'Pay the Company for a second bracket');
-      await j.play(...ventedBy().slice(row.length), '>quittance__phoenix_floor', 'Talk to Ottoline Prewitt', 'Show Ottoline Prewitt a sickened lamp');
-      expect(has(j, 'cl_exposed')).toBe(true);
-      expect(has(j, 'cl_slighted_wynne', 'party')).toBe(true);
-      expect(has(j, 'cl_slighted_phoenix', 'party')).toBe(true);
-      await j.play('=day 4 17:00');
-      expect(has(j, 'cl_gaswon')).toBe(true);
-      expect(has(j, 'cl_ruined')).toBe(true);
     }, 500000);
   });
 

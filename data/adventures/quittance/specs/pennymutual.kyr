@@ -162,4 +162,31 @@ Module quittance_pennymutual_specs "The Penny Mutual" {
     Expect knows(party, d_appointed_notice).
     Expect knows(party, d_candlewick_next).
   }
+
+  Spec finds_treasurer_her_trail "finds the treasurer by her trail, brings her home, and tells the club what she was paid to hide" seed quittance {
+    Play gap, hall, trail.
+    Expect knows(party, pm_garret_known).
+    Expect knows(party, pm_bribed).
+    Expect not knows(party, d_appointed_notice).
+    Play home.
+    Expect knows(party, d_appointed_notice).
+    Expect knows(party, d_candlewick_next).
+    Expect at(pm_ouseley, penny_hall).
+    Mark page.
+    Play "Tell the club what she was paid".
+    Expect pm_told_club(party).
+    Expect pm_fund_home(party).
+    Expect pm_resolved(party).
+    Expect pm_rent_strike(wardsfolk).
+    Expect told since "WE DO NOT ASK".
+    Play "Tell Mrs Trendle that Candlewick".
+    Expect pm_court_warned(party).
+    Play "Ask the Mutual to keep".
+    Expect keeper(wards).
+    Play "Take your leave", "Talk to Prudence", "whether she will say before the Five".
+    Expect witness(pm_ouseley).
+    Expect measure witnessCount(city) = 1.
+    Expect measure regard(wardsfolk) = 4.
+    Expect measure pm_dying(wardsfolk) = 9.
+  }
 }

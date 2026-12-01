@@ -160,4 +160,45 @@ Module quittance_annuitant_specs "The Annuitant" {
     Expect state(an_grate, open).
     Expect an_lawful(party).
   }
+
+  Spec stays_shut_rite_that "stays shut to a rite that does not take" seed rite-a2 with bard, mage, cleric {
+    Play head, "Say the burial office".
+    Expect state(an_grate, locked).
+    Expect no choice "^To the foot of the catacomb stair$".
+  }
+
+  Spec opens_burial_office_said "opens to the burial office said over the worn sun, and nobody sees you go" seed rite-a1 with bard, mage, cleric {
+    Play head, "Say the burial office".
+    Expect state(an_grate, open).
+    Play ">quittance__catacomb_foot".
+    Expect at(party, catacomb_foot).
+    Expect not an_slighted_sovereign(party).
+  }
+
+  Spec opens_sextons_leave_promise "opens on the sexton's leave, for a promise to carry his register to the clerk below" seed an-sexton with warrior, warrior, warrior {
+    Play head, "Ask the sexton about the stair", "Promise Wragg you will carry".
+    Expect promiseMade(an_wragg_promise).
+    Expect sextonLeave(party).
+    Play "Ask Wragg to unlock the grating".
+    Expect state(an_grate, open).
+    Play ">quittance__catacomb_foot".
+    Expect not an_slighted_sovereign(party).
+  }
+
+  Spec can_wrenched_off_its "can be wrenched off its staples, and the sexton and the Sovereign mind" seed an-force with warrior, warrior, warrior {
+    Play head, "Wrench the grating".
+    Expect state(an_grate, open).
+    Play "=+1".
+    Expect an_grate_forced(party).
+    Expect an_slighted_sovereign(party).
+    Expect not sextonLeave(party).
+    Expect an_wragg_cross(party).
+  }
+
+  Spec can_picked_company_thin "can be picked by a company with a thin wire, at the same cost" seed an-pick with thief, warrior, warrior {
+    Play head, "Pick the padlock".
+    Expect state(an_grate, open).
+    Play "=+1".
+    Expect an_slighted_sovereign(party).
+  }
 }

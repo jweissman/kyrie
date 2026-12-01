@@ -10,12 +10,10 @@ const person = (name: string, classId: string) => ({ name, raceId: 'human', clas
 const plain = {};
 // A company with a tongue, a book and a pair of light fingers.
 const smooth = { party: [person('Lys', 'bard'), person('Orrin', 'mage'), person('Pip', 'thief')] };
-const water = ['^To the river towpath', '^Pay Tam Ridd'];
 
 const start = (seed: string, party: object = plain, way: string[] = City.honest) =>
   City.start(seed, party).then(async j => { await j.play(...way); return j; });
 const has = (j: Journey, relation: string, ...args: string[]) => City.has(j, relation, ...args);
-const ruling = (j: Journey) => j.measure(Q('bg_ruling'), Q('lamprey'));
 // What other authors' rewards would put in the company's hands (a forged writ, the Teague combination): until their
 // files land, a stand-in for the Forger's file (q_forger.kyr is a stub) offers them in a pocket action, and nothing
 // else changes.
@@ -30,73 +28,8 @@ const standIn: BundleSource = { resolve: (r, f) => NodeBundleSource.shared.resol
 const startWith = (seed: string, party: object = plain) =>
   Journey.start(campaign, seed, { source: standIn, ...party })
     .then(async j => { await j.play(...City.honest); return j; });
-// The girl found: Cob Jessop vouches for a company that came by the Water-Stair, Kitty tells it, and is promised.
-const kitty = ['>quittance__sluice_room', 'Search here', 'Tell Cob Jessop that Tam', 'Down to the Sluice-tap', 'Ask Kitty how she came',
-  'Promise Kitty', '>quittance__sluice_room'];
-const lowWater = ['=17:00'];
 // A way that is open, not one the page only shows shut ("... — look at the bell's hatch").
 const goes = (j: Journey, label: string) => j.choices().some(c => c.label === label);
-
-describe('The Scuttled Barge: the Mere Wharf', () => {
-
-  it('doing nothing: Orpwood signs a Total Loss at noon on the second day, the girl is shipped on the third night, the lamps are sold on the fourth', async () => {
-    const j = await start('nothing', plain, water);
-    await j.play(...kitty.slice(0, 5));
-    expect(has(j, 'bg_girl_met', 'party')).toBe(true);
-    await j.play('=day 3 11:50');
-    expect(ruling(j)).toBe(0);
-    await j.play('=day 3 12:10');
-    expect(ruling(j)).toBe(1);
-    expect(j.at(Q('bg_girl'))).toBe(Q('bg_cellar'));
-    await j.play('=day 4 22:30');
-    expect(has(j, 'bg_girl_gone', 'bg_girl')).toBe(true);
-    expect(j.at(Q('bg_girl'))).toBeUndefined();
-    expect(has(j, 'witness', 'bg_girl')).toBe(false);
-    expect(has(j, 'keeper', 'reach')).toBe(false);
-    await j.play('=day 5 12:30');
-    expect(has(j, 'bg_auctioned', 'lamprey')).toBe(true);
-    await j.play('>quittance__mere_wharf');
-    expect(City.page(j)).toContain('SOLD');
-    expect(City.regard(j, 'lamprey')).toBe(0);
-    // Once it is called, a company that comes late can still lay a fraud before the bell, and not after.
-    expect(j.offers('Lay the scuttling')).toBe(false);
-  }, 240000);
-
-});
-
-describe('The Scuttled Barge: ways through', () => {
-  it('brawn: the bell cranked down at low water shows the berth and the short count, and the fraud handed in costs the girl', async () => {
-    const j = await start('brawn');
-    await j.play('>quittance__cradle', ...lowWater, 'Crank the diving-bell');
-    expect(j.at('party')).toBe(Q('margaret_hold'));
-    await j.play('crates: Examine', 'berth in the straw: Examine', 'planking: Examine');
-    expect(City.knows(j, 'bg_counted')).toBe(true);
-    expect(City.knows(j, 'bg_holed')).toBe(true);
-    expect(City.knows(j, 'bg_berth')).toBe(true);
-    expect(City.knows(j, 'd_barge_girl')).toBe(false);
-    // The bell was Lamprey property and the company took it without a chit: remembered by name.
-    expect(has(j, 'bg_slighted_dree', 'party')).toBe(true);
-    // The tide turns while they are down: the lightermen wind them up.
-    await j.play('=20:10');
-    expect(j.at('party')).toBe(Q('cradle'));
-    const gold = City.gold(j);
-    await j.play('>quittance__lamprey_floor', 'Lay the scuttling');
-    expect(ruling(j)).toBe(4);
-    expect(City.regard(j, 'lamprey')).toBe(2);
-    expect(City.gold(j)).toBe(gold + 12);
-    expect(has(j, 'bg_gave_up_girl', 'party')).toBe(true);
-    expect(has(j, 'bg_girl_listed', 'bg_girl')).toBe(true);
-    expect(j.at(Q('bg_girl'))).toBeUndefined();
-    expect(has(j, 'witness', 'bg_girl')).toBe(false);
-    expect(has(j, 'keeper', 'reach')).toBe(false);
-    await j.play('>quittance__mere_wharf');
-    expect(City.page(j)).toContain('Lamprey officer');
-    // The fraud is the call: no salvage or average is offered after it.
-    await j.play('>quittance__lamprey_floor');
-    expect(j.offers('call her a Salvage')).toBe(false);
-  }, 240000);
-
-});
 
 describe('The Scuttled Barge: caught in Skell\'s yard', () => {
   const caught = ['>quittance__skell_yard', '=21:00', 'Slip into Skell'];
@@ -117,23 +50,6 @@ describe('The Scuttled Barge: caught in Skell\'s yard', () => {
     expect(j.offers('Show Skell')).toBe(false);
     expect(j.offers('Pay Skell')).toBe(true);
   }, 240000);
-});
-
-describe('The Scuttled Barge: the girl, the owner and the average', () => {
-
-  it('a promise to a girl is a promise: the company that promises Kitty and then lays the fraud before the Lamprey has broken it, and the Reach does not forget', async () => {
-    const j = await start('a', smooth, water);
-    await j.play(...kitty, '>quittance__lamprey_floor', 'Lay the scuttling');
-    expect(ruling(j)).toBe(4);
-    expect(j.holds('promiseBroken', Q('bg_kitty'))).toBe(true);
-    expect(has(j, 'bg_broke_kitty', 'party')).toBe(true);
-    expect(j.at(Q('bg_girl'))).toBeUndefined();
-    await j.play('>quittance__lighter_stairs');
-    expect(City.page(j)).toContain('spits');
-    await j.play('>quittance__sluice_room');
-    expect(has(j, 'keeper', 'reach')).toBe(false);
-  }, 300000);
-
 });
 
 describe('The Scuttled Barge: the bell\'s hatch', () => {

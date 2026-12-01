@@ -79,4 +79,13 @@ Module quittance_lamplighter_specs "Quittance: the Lamplighter's Round" {
     Play lamplighter_row, ">quittance__round_tinkers", "Buy a gas mantle", "Knot a new mantle".
     Expect no choice "Light the Tinkers".
   }
+
+  Opening lamplighter_lit {
+    Play lamplighter_row, "=day 2 17:00", meet, "?Take your leave", ">quittance__gas_yard", "Talk to Foreman Gudgeon", "pays a lamplighter anything", "?Take your leave", ">quittance__foundry_row", "Offer to walk", "?Take your leave", round, breath.
+  }
+
+  Spec hearth_not_offered_company "the hearth is not offered to a company that told him plainly, nor before the flue is swept" seed quittance from lamplighter_lit {
+    Play ">quittance__lamplighters_hall".
+    Expect no choice "Ask Hob to light the Hall".
+  }
 }
