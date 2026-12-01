@@ -60,3 +60,13 @@ Feature: Accessibility and readability
     Spec: test/features/interface/type-and-affordance.pin.test.ts
     In: Interface › Type and affordance on the paper
     Test: lays a faint grain on the paper, never a glow
+
+  Scenario: changes a companion by the engine's rows, each naming what it changes and to what, and no select
+    Spec: test/features/interface/type-and-affordance.pin.test.ts
+    In: Interface › Type and affordance on the paper
+    Test: changes a companion by the engine's rows, each naming what it changes and to what, and no select
+
+  Scenario: tells the one chosen in creation from the one considered, whether or not the keys are on it
+    Spec: test/features/interface/type-and-affordance.pin.test.ts
+    In: Interface › Type and affordance on the paper
+    Test: tells the one chosen in creation from the one considered, whether or not the keys are on it

@@ -179,3 +179,8 @@ Feature: Markets and prices
       company came for, an aim's want, then the counter), the sales after it, each still a page at a time, held by a
       case of test/small/trade-question for both clients
     When: M22-beta, Game
+
+  Scenario: leads a trader with Trade only for a trade worth making, draws nothing dearer than the purse
+    Spec: test/features/choice/offered-afforded.pin.test.ts
+    In: Choice & Consequence › Nothing offered that cannot be paid for
+    Test: leads a trader with Trade only for a trade worth making, draws nothing dearer than the purse

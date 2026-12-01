@@ -593,3 +593,13 @@ Feature: Rows, lenses and the frame
     Spec: test/features/interface/backstage-owns-the-page.pin.test.ts
     In: Interface › The backstage owns the page
     Test: lays the paper under the whole window, no dark table, no glass and no leaf laid on it
+
+  Scenario: is hinted by the engine, every page of the Book alike
+    Spec: test/features/interface/backstage-owns-the-page.pin.test.ts
+    In: Interface › The backstage owns the page
+    Test: is hinted by the engine, every page of the Book alike
+
+  Scenario: sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type
+    Spec: test/features/interface/backstage-owns-the-page.pin.test.ts
+    In: Interface › The backstage owns the page
+    Test: sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type

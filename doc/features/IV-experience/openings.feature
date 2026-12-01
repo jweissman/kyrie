@@ -174,3 +174,13 @@ Feature: Openings
     Spec: test/features/interface/notices-to-the-log.pin.test.ts
     In: Interface › Notices go to the log
     Test: fades nothing that informs in: the opening's words, a thing seen through and a level gained come at once
+
+  Scenario: keeps the first goal as the opening's note in the log
+    Spec: test/features/interface/notices-to-the-log.pin.test.ts
+    In: Interface › Notices go to the log
+    Test: keeps the first goal as the opening's note in the log
+
+  Scenario: says no first goal on any page of the opening
+    Spec: test/features/interface/notices-to-the-log.pin.test.ts
+    In: Interface › Notices go to the log
+    Test: says no first goal on any page of the opening

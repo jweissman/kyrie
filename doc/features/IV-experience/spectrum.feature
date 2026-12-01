@@ -763,3 +763,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-dress.pin.test.ts
     In: Interface › The Spectrum's dress and its three exceptions
     Test: draws the Atlas's indicator a gradient of its opportunities' colours, flowing slowly, on the bar alone
+
+  Scenario: draws Back past the first step, from the engine's ways out, and none on the first
+    Spec: test/features/interface/spectrum-making.pin.test.ts
+    In: Interface › One More… on a step of the Spectrum's making
+    Test: draws Back past the first step, from the engine's ways out, and none on the first

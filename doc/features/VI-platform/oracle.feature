@@ -20,3 +20,9 @@ Feature: The oracle: what is seen, for a developer
     Spec: test/features/interface/crystal-ball.pin.test.ts
     In: Interface › The crystal ball
     Test: is within two presses of every page, the title, a life's making and play, in the page's two clients
+
+  Scenario: names the seed, the life, the place and the last acts, saves a record that replays to the same digests, in the page's host and the terminal
+    Spec: test/features/interface/crystal-ball.pin.test.ts
+    In: Interface › The crystal ball
+    Test: names the seed, the life, the place and the last acts, saves a record that replays to the same digests, in
+      the page's host and the terminal

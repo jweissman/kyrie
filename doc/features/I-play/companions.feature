@@ -133,3 +133,8 @@ Feature: Companions and hirelings
       can go | play-1130, 30 November
     Status: open (30 Nov)
     When: M22-beta, Game
+
+  Scenario: tells where home was, where next and the trade, then comes along for twenty coin, the counter shut
+    Spec: test/features/character/merchant-along.pin.test.ts
+    In: Character › A town's merchant got to know, and asked along
+    Test: tells where home was, where next and the trade, then comes along for twenty coin, the counter shut
