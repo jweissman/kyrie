@@ -1685,6 +1685,41 @@
     "says": "'For Corsey, over the Pan,' says {who}. 'Their bread died nineteen days ago. Their Master Baker waits at Maing with a crock of new starter, for a land-sloop and a pair of good ears.'",
     "aim": "Go south to Maing, on the Pan."
    }
+  },
+  {
+   "id": "dryfleet",
+   "province": true,
+   "bundle": "dryfleet/placed.json",
+   "entry": "road",
+   "marker": "hesper",
+   "side": "east",
+   "shore": true,
+   "beside": [
+    "hills",
+    "forest",
+    "marsh",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "fen",
+    "heath"
+   ],
+   "name": "the Seaward Flat",
+   "topic": "Landfall, where the sea is nineteen years late",
+   "terrain": "marsh",
+   "rumour": "'East, on the coast,' says {keeper}, 'there is a harbour called Landfall with no sea in it. The sea went out nineteen years ago and never came back. Five ships sit stranded on the mud twelve miles out, and folk live in them. Now the pilot on the Tern Rise says it is coming back.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open and the Ash is advancing. Hesper Aldous, their harbourmistress, says she will believe the sea when she sees it.'",
+   "heard": "East on the coast, the sea left the harbour of Landfall nineteen years ago in one tide, and five stranded ships out on the mud have become a town. The pilot of the Tern Light says the sea comes back at the third dusk. The Rì's succession is open as the Ash advances.",
+   "skyline": "a harbour wall standing in front of a grey plain where the sea should be",
+   "far": "a harbour town chalks OUT on its tide-slate every morning, nineteen years after the sea went away",
+   "lead": {
+    "seen": "A carter on {heart} has a bucket of grey mud. He says it is from the bottom of a harbour.",
+    "ask": "merchant",
+    "about": "the bucket of harbour mud",
+    "says": "'Landfall mud,' says {who}. 'East, on the coast. The sea left that harbour nineteen years ago, and now the mud has gone wet with salt again.'",
+    "aim": "Go east to Landfall, where the sea went out."
+   }
   }
  ]
 }

@@ -392,3 +392,16 @@ Feature: Generation and tables
     Status: open (1 Dec)
     How: direction
     When: M22-beta, Instruments
+
+  @OR-5702 @P3 @direction
+  Scenario: The Sea Is Late's Kyr proposals
+    Wanted: The Sea Is Late's Kyr proposals: the anchor check reading through a Query (`exposed()`, `atLight()`), so
+      that a rule anchored by one is not advised as heard everywhere (seen again: OR-403 and AU-59); a weather or wind
+      state for a module, not only place scenery (the wind as a Relation on the party with a dice rule); a journey
+      assertion for a scalar measure (`masqueLine()` cannot be read from the harness); an ending told over turns
+      (`Ending … after N`); a Deem template for a repeated frame with a varying last line (the masque's five couplets);
+      a slipway or lamp stair in a one-level site linted as needing a level (`incline`, `stair`) |
+      doc/adventures/dryfleet/friction.md (adventure/dryfleet), integrated 1 December
+    Status: open (1 Dec)
+    How: direction
+    When: M22-beta, Instruments

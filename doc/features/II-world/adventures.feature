@@ -511,3 +511,53 @@ Feature: Adventures and their endings
     Status: open (1 Dec)
     How: data/situations/<id>, as the Short-Handed Passage (OR-2151), with a Vessel (OR-4148) for the sloop
     When: M22-beta, World
+
+  Scenario: is the sea's from the Return: one caught is thrown up on the Rise, the Shell Road drowned, a boat to the quay
+    Spec: test/dryfleet.test.ts
+    In: The Sea Is Late mended at integration
+    Test: is the sea's from the Return: one caught is thrown up on the Rise, the Shell Road drowned, a boat to the quay
+
+  Scenario: teaches what its talk tells: Orlo's fixed mark eases the ride, Sloe's crabs are a sign, Skellow's shame opens him
+    Spec: test/dryfleet.test.ts
+    In: The Sea Is Late mended at integration
+    Test: teaches what its talk tells: Orlo's fixed mark eases the ride, Sloe's crabs are a sign, Skellow's shame opens him
+
+  Scenario: leads a life from the first town into dryfleet by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: The Sea Is Late integrated, its lead the bucket of harbour mud
+    Test: leads a life from the first town into dryfleet by its sign on the green
+
+  @OR-5700 @P3 @requirement
+  Scenario: The Sea Is Late's thin parts (doc/adventures/dryfleet/friction.md)
+    Wanted: The Sea Is Late's thin parts: the whole tour takes thirteen hours of a fifty-eight-hour deadline, the rest
+      waiting, with no second pressure; no fight, and Skellow's crew never fights for the Cormorant (its plot only
+      told); the ride's failure, the persuasion's failure and the pearl wade untested by journey; Orlo, Sloe and the
+      Wet Bar's crowd thin, Orlo's fate a joke and not a stake; the Return's fates arrive as one block, where a page
+      might tell them over a few turns; nobody has played it, and no page was looked at |
+      doc/adventures/dryfleet/friction.md (adventure/dryfleet), integrated 1 December
+    Status: open (1 Dec): mended at integration: it was in no country, and is a province now (east, on the coast, the
+      Seaward Flat on fen and heath, its marker Hesper Aldous), led to from the first town after the first return (the
+      bucket of harbour mud, asked of the merchant: test/features/world/the-town-leads-on); its pitch said the
+      template's words and says its own; twenty-one talks whose words were all they did teach what they tell (Hesper's
+      slate names the two signs and shows one mark, Tamsin's stain is an aim, Orlo's fixed mark eases the ride, Sloe's
+      crabs are a third sign, Skellow's shame opens him to the plan, Philomel's masque opens its last line), and
+      Samphire's warning is chalked on her board; the Return is the country's from then (the Shell Road, the causeway
+      and the slipway under the sea, the Fleet's boats and a boat off the Rise to the quay), and a company caught on
+      the flat is thrown up on the Tern Rise, hurt, where the ending had told it dead and left it standing; its hazards
+      written in place; its Rise renamed the Tern Rise (the Seventh Dark has a Rise); its dialogue cut within every prose
+      rule (test/small/speech-prose)
+    How: a second pressure (Skellow's crew moving on the Cormorant on the second night, met and fought or talked down);
+      the fates told over the morning's turns, not one block; Orlo's stake (the Hare on the Rise or on a roof)
+      decided by play
+    When: M22-beta, World
+
+  @OR-5701 @P3 @direction
+  Scenario: A kit from the Sea Is Late: the late return
+    Wanted: A kit from the Sea Is Late: a thing long gone comes back on a known hour (a sea, a river, a migration, a
+      comet), and a settlement must believe it in time; a recorder who writes only what is so and turns for two signs;
+      a prophet wrong every year who is right the once; heavy worthless goods that become the ballast of the right
+      vessel; and the ending read by where each stands when it comes. The crossing of a dry sea is the Mild
+      Intention's ground too (OR-5512) | the integration of the Sea Is Late, 1 December
+    Status: open (1 Dec)
+    How: data/situations/<id>, as the Short-Handed Passage (OR-2151)
+    When: M22-beta, World

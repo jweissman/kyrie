@@ -3722,6 +3722,15 @@ The worlds that ship with the game.
 
 > What is asked, and why it matters.
 
+### The Sea Is Late
+
+*Kyr* · `campaign:dryfleet`
+
+- Regions and sites: dryfleet
+- Kits placed: —
+
+> The sea left Landfall nineteen years ago, in one tide. Now the mud at the foot of the slipway tastes of salt, and a pilot on the Tern Rise says it comes back at the third dusk, at a gallop. Twelve miles out, five stranded ships have become a town, and one of them is lace.
+
 ### The Eel Bell
 
 *Kyr* · `campaign:eelbell`

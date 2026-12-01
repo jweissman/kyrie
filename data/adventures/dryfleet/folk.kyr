@@ -1,0 +1,221 @@
+Module dryfleet "The Sea Is Late" {
+  Relation hesperBelieves(group). Relation samphireMoved(group). Relation samphireWarned(group). Relation philomelWarned(group).
+  Relation philomelOffers(group). Relation skellowOpen(group). Relation skellowCool(group). Relation skellowAgreed(group).
+  Relation pleasanceBallasted(group). Relation orloWarned(group). Relation recordRun(group). Relation windUp(group).
+  Relation returned(group). Relation pearled(group).
+  Measure proofTold(). Measure masqueLine().
+
+  Discovery weep_known "The harbour at Landfall has begun to weep: the mud at the foot of the slipway is wet with brine.".
+  Discovery gulls_known "Gulls have come back to the Tern Light, for the first time in nineteen years.".
+  Discovery clams_known "The clams of the dry sea are opening, a finger's width, in the sun.".
+  Discovery draw_known "Under the Tern Light something is drawing, long and low, like a breath taken a very long way off.".
+  Discovery timing_known "The sea comes back at the third dusk, at a gallop. Anyone on the flat then will be found in the spring.".
+  Discovery ring_known "Skellow has knocked on every hull on the flat. The Cormorant and the Pleasance are sound. The Brightwork is lace.".
+  Discovery ballast_known "The Pleasance is top-heavy as a wedding cake and will roll when she floats, unless she is given weight.".
+  Discovery plot_known "Grist Skellow means to take the Cormorant at the last hour, with his crew and his hoard, and has told no one.".
+  Discovery signs_known "Hesper Aldous writes what is so. Two signs of the sea, brought to her, would turn her slate.".
+  Discovery ketil_known "Ketil Auger, the Tern Light's pilot, has said every spring for nineteen years that the sea is coming back.".
+  Discovery stain_heard "Tamsin says the stain at the foot of the slipway tastes of salt.".
+  Discovery hare_known "Orlo Carrick's land-cutter, the Hare, runs the marl to the Fleet in forty minutes when the wind is up.".
+  Discovery marl_known "The marl holds a cutter at speed and nothing at rest. On the Hare you keep your eye on one fixed mark.".
+  Discovery cormorant_known "The Wet Bar is the Cormorant, a Marchbank brig with one great timber for a keel.".
+  Discovery samphire_angry "Samphire Gannel is still angry at the sea for leaving, and will not go on deck to meet it.".
+  Discovery lightdark_known "The Tern Light has had no oil for eleven years, and nothing will steer by it unless it is lit.".
+
+  Kind sl_pearl "a clam-pearl" is treasure worth 14 weighing 1 described "A pearl the size of a quail's egg, grey as a pigeon, cold in the hand, and slightly damp. It does not dry.".
+
+  Chapter ch_late "The Sea Is Late" when within(party, country) "Landfall has chalked OUT on its slate for nineteen years. There is a stain at the foot of the slipway, and a pilot out on the Rise who says the sea is coming.".
+  Chapter ch_third "The Third Day" when day(clock) == 3 and within(party, country) "The air has changed. It smells of cold stone and rust, and nothing on the flat is quite still.".
+
+  // ── Hesper Aldous, harbourmistress ──────────────────────────────────────────────────────────────────────────────
+  Person hesper "Hesper Aldous" at wall {
+    Role "harbourmistress". Ancestry human. Level 3. Peaceable. Pronouns she. Manner stoic.
+    Likeness "navigator".
+    Greets "A woman in a pilot's coat stands on the harbour wall with a stub of chalk, looking at a slate the size of a door. It says OUT. 'Don't lean on that,' says Hesper Aldous. 'It has never been wrong.'".
+    Greets again "'Still out,' says Hesper, or 'Still drawing,' as the slate has it.".
+    Farewell "'Mind the edge,' says Hesper. 'Thirty feet, these nineteen years.'".
+  }
+  Thing slate "the tide-slate" at wall {
+    State out "The slate leans on the parapet. It says OUT, in a hand worn very square.".
+    State drawing "The slate says DRAWING, in the same square hand, a little larger than OUT.".
+    State in "The slate says IN, and under it the date, and under that a smaller word that has been rubbed out and written again.".
+  }
+  Rule slate_turns when hesperBelieves(party) and state(slate, out) { Assert state(slate, drawing). }
+  Rule slate_in when returnOn() and not state(slate, in) { Assert state(slate, in). }
+
+  Topic hesper_slate with hesper "Ask Hesper about the slate" when true once {
+    Says "'Six thousand nine hundred and forty mornings,' says Hesper. 'I have missed none. I am not waiting. I am recording.' She taps the chalk on the stone. 'Bring me two signs of the sea and I will write them.'".
+    On discuss { Assert knows(actor, signs_known). }
+  }
+  Topic hesper_sea with hesper "Ask Hesper where the sea went" when true once {
+    Says "'Out past the Tern Light, in one tide, with our moorings on its back.' She does not look at the mud. 'At Tolt they say the sea knocks, and you answer. Here it did not knock.' A pause. 'Ketil Auger on the Rise says it is coming back. He has said so every spring.'".
+    On discuss { Assert knows(actor, ketil_known). }
+  }
+  Topic hesper_lamp with hesper "Ask Hesper about the harbour lamp" when true once {
+    Says "'I trim it every dusk,' says Hesper. 'A light is not hope. A light is a habit.' She nods at the tower out on the mud. 'Ketil's has been dark eleven years, for want of oil.'".
+    On discuss { Assert knows(actor, lightdark_known). }
+  }
+  Topic hesper_weep with hesper "Tell Hesper the stain on the slipway tastes of salt" when knows(party, weep_known) once {
+    Says "'It rained in March,' says Hesper. 'It rains on mud.' She looks down the slip all the same. 'It is wider than it was. I will give you that.'".
+    On discuss { Increase proofTold() by 1. }
+  }
+  Topic hesper_gulls with hesper "Tell Hesper the gulls are back at the Tern Light" when knows(party, gulls_known) once {
+    Says "'Gulls go where there is rubbish,' says Hesper. She lowers the chalk. 'There was never rubbish on the Rise. I will give you that too.'".
+    On discuss { Increase proofTold() by 1. }
+  }
+  Topic hesper_clams with hesper "Tell Hesper the clams in the gardens are opening" when knows(party, clams_known) once {
+    Says "'Ketil's clams,' says Hesper flatly. 'They have opened a finger's width every spring since the second year.' She does not say how many were open this time. She does not ask.".
+    On discuss { Increase proofTold() by 1. }
+  }
+  Topic hesper_crabs with hesper "Tell Hesper the crabs have come up out of the mud" when knows(party, crabs_known) once {
+    Says "'Crabs,' says Hesper. She turns the chalk over. 'All at once, the boy says?' She writes a small mark beside the slate.".
+    On discuss { Increase proofTold() by 1. }
+  }
+  Topic hesper_draw with hesper "Tell Hesper you have heard the Draw yourself" when knows(party, draw_known) once {
+    Says "She says nothing for a while. 'Nineteen springs I told him he was wrong,' says Hesper. It is not an answer.".
+    On discuss { Increase proofTold() by 1. }
+  }
+  Rule hesper_turns when at(party, wall) and proofTold() >= 2 and not hesperBelieves(party)
+    says "Hesper puts the chalk down on the parapet. 'Nineteen years I wrote what was so,' she says. 'I will go on.' She wipes the slate with her sleeve, taking a long time over the corners, and writes one word. DRAWING." {
+    Assert hesperBelieves(party).
+  }
+  Observe wall_count at wall when knows(party, signs_known) and proofTold() == 1 and not hesperBelieves(party) "Beside OUT on the slate is one small chalk mark.".
+  Topic hesper_oil with hesper "Ask Hesper for lamp-oil for the Tern Light" when hesperBelieves(party) and knows(party, lightdark_known) once {
+    Says "She goes into the lamp-house behind the wall and comes out with a can, and holds it a moment before she hands it over. 'Eleven years in there for no reason,' she says. 'Do not spill it.'".
+    On discuss { Give lamp_oil to actor. }
+  }
+
+  // ── Tamsin Lundy, who was born the night the sea left ─────────────────────────────────────────────────────────
+  Person tamsin "Tamsin Lundy" at quay {
+    Role "a girl born the night the sea left". Ancestry human. Calling ranger. Level 2. Peaceable. Pronouns she. Manner cheerful.
+    Likeness "beachcomber".
+    Greets "A girl of nineteen sits on the lip of the quay with her boots over thirty feet of nothing and a bucket beside her. She pours a cup of water over the edge and watches it go. 'It goes down,' she says. 'Every time. They say the sea goes down too, only further.'".
+    Greets again "'Down,' says Tamsin, pouring. 'Still down.'".
+    Joins "Tamsin picks up the bucket, looks into it, and puts it down again, carefully, on the quay. 'It will be there when we come back,' she says.".
+    Leaves "'I'll wait here,' says Tamsin. She sits down on a bollard and watches the horizon like a woman with an appointment.".
+  }
+  Topic tam_bucket with tamsin "Ask Tamsin about the bucket" when true once {
+    Says "'Sweet water, for my gran,' says Tamsin. 'Samphire Gannel. She keeps the alehouse out at the Fleet, and there is none out there.' She pours a cupful over the edge. 'I'm learning what water does. It goes down.'".
+    On discuss { Assert knows(actor, tamsin_gran_known). }
+  }
+  Topic tam_gran with tamsin "Ask Tamsin about her grandmother" when true once {
+    Says "'Samphire Gannel keeps an alehouse on a ship,' says Tamsin. 'Out on the flat. She sent me ashore at six, to grow up among believers in tomorrow.' She turns the cup in her fingers. 'I've been out three times. She makes me stay for the soup.'".
+    On discuss { Assert knows(actor, tamsin_gran_known). }
+  }
+  Discovery tamsin_gran_known "Tamsin's grandmother, Samphire Gannel, keeps the alehouse in a ship at the Dry Fleet.".
+  Topic tam_sea with tamsin "Ask Tamsin what she thinks the sea is like" when true once {
+    Says "'Wet and salt, my gran says. It smells like the inside of a pocket.' She grins. 'I would like to be disappointed by it properly. I've been getting ready for nineteen years.'".
+    On discuss { Assert knows(actor, tamsin_gran_known). }
+  }
+  Topic tam_stain with tamsin "Ask Tamsin about the stain on the slipway" when true once {
+    Says "'Taste it,' says Tamsin. 'I did. Salt.' She wipes the finger on her coat. 'Hesper says rain. It hasn't rained *up*.'".
+    On discuss { Assert knows(actor, stain_heard). }
+  }
+  Objective stain_aim when knows(party, stain_heard) and not knows(party, weep_known) toward slip "Taste the stain at the foot of the slipway.".
+  Topic tam_come with tamsin "Tell Tamsin you are going out to the Fleet" when true once {
+    Says "Tamsin is on her feet before you finish. 'Nineteen years I've waited for that,' she says. She looks at the bucket. 'I know the shell way across. Take me.'".
+    On discuss { Assert willing(tamsin, actor). Set hire(tamsin) to 0. }
+  }
+  Rule tam_gardens when at(party, gardens) and travelsWith(tamsin, party) once
+    says "Tamsin has stopped in the middle of the Shell Road with her mouth a little open. Along both sides, as far as there is anything to see, the great shells are breathing. A lip lifts, a finger's width, and settles. Tamsin whispers. 'They're *waking*. Hush. I'm going to have a feeling.'" {
+  }
+
+  // ── Orlo Carrick, who sails the marl ────────────────────────────────────────────────────────────────────────────
+  Person orlo "Orlo Carrick" at shed {
+    Role "master of the land-cutter Hare". Ancestry human. Level 2. Peaceable. Pronouns he. Manner jovial.
+    Likeness "captain".
+    Greets "A young man with salt in his hair, and no sea in the world to have got it from, is polishing a boom. 'Carrick,' he says. 'The Hare is mine. The marl is nobody's.' He looks you over. 'Are you the wind? No? Pity.'".
+    Greets again "'Wind?' says Orlo, hopefully. He holds up a wet finger to the shed door, and finds out for himself.".
+  }
+  Topic orlo_hare with orlo "Ask Orlo about the Hare" when true once {
+    Says "'Three wheels, one sail, one idea,' says Orlo. 'Forty minutes to the Fleet across the marl, when the wind is up.' He pats the boom. 'You do not stop. That is the whole instruction.'".
+    On discuss { Assert knows(actor, hare_known). }
+  }
+  Topic orlo_marl with orlo "Ask Orlo about the marl" when true once {
+    Says "'A skin of dry mud over a bog,' says Orlo. 'It holds a cutter at speed and nothing at rest. The shell way goes round it, four dull hours.' He holds up one finger. 'On the Hare, pick one mast on the skyline and fix your eye on it.'".
+    On discuss { Assert knows(actor, marl_known). }
+  }
+  Observe orlo_wind at shed as sign when not windUp(party) and knows(party, hare_known) and at(orlo, shed) and not returnOn() "Orlo has a wet finger up at the shed door. 'Not yet,' he says. 'It never comes while you stand.'".
+  Topic orlo_warn with orlo "Tell Orlo the sea comes back at the third dusk" when knows(party, timing_known) once {
+    Says "'Ah,' says Orlo, after a while. He looks at the Hare on her three wheels. 'She won't float, you know.' He puts a hand flat on the mast. 'Third dusk. I'll have her on the Rise by noon. I'd like to see it from the *front*.'".
+    On discuss { Assert orloWarned(actor). }
+  }
+  Hazard marl_sink "The marl gives" means { Deal (2d6) physical damage to ally unless dexterity save against (12). }
+  Action ride_out(actor: group, site: place) "Ask Orlo to run you out to the Fleet on the Hare" at shed {
+    Speaker orlo.
+    Description "Forty minutes across the marl, if the wind holds. If it does not, the marl holds nothing.".
+    Requires at(orlo, shed) and windUp(party) and not returnOn() and not knows(actor, marl_known).
+    Time 4.
+    Resolve check(actor, wayfinding, dc_fair).
+    On success { Assert at(actor, landing). Assert at(orlo, landing). Assert recordRun(actor). }
+    On failure { Assert at(actor, landing). Assert at(orlo, landing). Assert strikes(marl_sink, party). }
+    Result "The Hare goes out of the shed like a thought nobody had. The marl is a grey blur, then a grey line, then nothing; the whole sky goes by on its side. Orlo is singing. You are told to hold the rope and look at a fixed point, and you find the fixed point, a mast on the horizon, and keep it there. When you stop it is because you have arrived. 'Thirty-eight minutes,' says Orlo, to the sky. 'My best.'".
+    Otherwise "You pick the wrong fixed point. Halfway out the Hare yaws, and the marl takes a wheel to the hub with a sound like a boot in porridge. Orlo says something about the mud. The two of you drag her clear with a rope and a great deal of language, and the rest is slow, and sorry, and wet to the knee.".
+  }
+  Action ride_out_taught(actor: group, site: place) "Ask Orlo to run you out to the Fleet on the Hare" at shed {
+    Speaker orlo.
+    Description "Forty minutes across the marl, if the wind holds. If it does not, the marl holds nothing.".
+    Requires at(orlo, shed) and windUp(party) and not returnOn() and knows(actor, marl_known).
+    Time 4.
+    Resolve check(actor, wayfinding, dc_easy).
+    On success { Assert at(actor, landing). Assert at(orlo, landing). Assert recordRun(actor). }
+    On failure { Assert at(actor, landing). Assert at(orlo, landing). Assert strikes(marl_sink, party). }
+    Result "The Hare goes out of the shed like a thought nobody had. The marl is a grey blur, then a grey line, then nothing; the whole sky goes by on its side. Orlo is singing. You are told to hold the rope and look at a fixed point, and you find the fixed point, a mast on the horizon, and keep it there. When you stop it is because you have arrived. 'Thirty-eight minutes,' says Orlo, to the sky. 'My best.'".
+    Otherwise "You pick the wrong fixed point. Halfway out the Hare yaws, and the marl takes a wheel to the hub with a sound like a boot in porridge. Orlo says something about the mud. The two of you drag her clear with a rope and a great deal of language, and the rest is slow, and sorry, and wet to the knee.".
+  }
+  Action ride_back(actor: group, site: place) "Ask Orlo to run you back to Landfall on the Hare" at landing {
+    Speaker orlo.
+    Requires at(orlo, landing) and windUp(party) and not returnOn().
+    Time 4.
+    Resolve check(actor, wayfinding, dc_fair).
+    On success { Assert at(actor, slip). Assert at(orlo, shed). }
+    On failure { Assert at(actor, slip). Assert at(orlo, shed). Assert strikes(marl_sink, party). }
+    Result "Orlo runs her home with the wind at her back, and does not stop singing. The slipway comes up out of the mud with its stain on it like a mouth.".
+    Otherwise "Halfway home she yaws, and the marl takes a wheel. By the time the two of you have got her out you are both the colour of the flat.".
+  }
+  Rule wind_rises when not windUp(party) and dice(clock) <= 32 { Assert windUp(party). }
+  Rule wind_falls when windUp(party) and dice(clock) >= 66 { Retract windUp(party). }
+
+  // ── Samphire Gannel, who runs the Wet Bar ───────────────────────────────────────────────────────────────────────
+  Person samphire "Samphire Gannel" at wet_bar {
+    Role "keeper of the Wet Bar". Ancestry human. Level 2. Peaceable. Pronouns she. Manner jovial.
+    Likeness "tavernkeeper".
+    Greets "A small woman with a ladle stands behind a bar made from a hatch-cover, and does not smile. 'Gannel,' she says. 'Samphire. It is called the Wet Bar. It is a joke. It has matured.' She pulls a measure of dark ale. 'You'll be wanting the soup.'".
+    Greets again "'Back,' says Samphire. 'Mind the lean. It's load-bearing.'".
+    Farewell "'Mind the planks,' says Samphire. 'Manners hold the Fleet together.'".
+    Sells rations for 2 coin from 6.
+  }
+  Topic sam_bar with samphire "Ask Samphire about the Wet Bar" when true once {
+    Says "'The Cormorant, a Marchbank brig,' says Samphire. 'Nine years in the Tolleth trade. I cut her an opening myself, with a stolen saw.' She raps the bar. 'One timber for a keel, tarred every spring.'".
+    On discuss { Assert knows(actor, cormorant_known). }
+  }
+  Topic sam_sea with samphire "Ask Samphire about the sea" when true once {
+    Says "'It left,' says Samphire. 'In one tide. I woke up and the window was a wall of mud.' She wipes a clean mug. 'I was *furious*. I still am. It never stayed to be got over.'".
+    On discuss { Assert knows(actor, samphire_angry). }
+  }
+  Topic sam_keel with samphire "Ask Samphire about the Cormorant's keel" when knows(party, cormorant_known) once {
+    Says "'Knock on it,' says Samphire. 'Every salvager on the flat has. It rings.' She nods at the hatch. 'She is the only ship out here I would call sound.'".
+    On discuss { Assert knows(actor, keel_rings). }
+  }
+  Topic sam_warn with samphire "Warn Samphire the sea comes back at the third dusk" when knows(party, timing_known) once {
+    Says "'Warn me,' says Samphire. 'The sea warned me itself, nineteen years ago.' She does not look up. 'If it is coming, it can find the Wet Bar. We'll be open.'".
+    On discuss { Assert samphireWarned(actor). }
+  }
+  Observe sam_board at wet_bar when samphireWarned(party) and not samphireMoved(party) and not returnOn() "A board is chalked behind the bar: OPEN AT DUSK, THIRD DAY.".
+  Observe sam_back at wet_bar when knows(party, samphire_angry) and not samphireMoved(party) and not returnOn() "Samphire keeps her back to the stern windows, where the flat is.".
+  Topic sam_reunion with samphire "Bring Tamsin forward" when travelsWith(tamsin, party) and at(party, wet_bar) once {
+    Says "Tamsin stands in the doorway of the Wet Bar with her bucket. Samphire Gannel puts down the ladle. For a time the only sound in the room is the stove. 'You've got taller,' says Samphire. 'I planned for that.' 'You planned for me to be six,' says Tamsin. 'I planned for you to be *gone*, which is different.' She comes round the bar. She does not hug her. She takes the bucket out of her hand and looks into it, and finds it full of fresh water, carried twelve miles. 'It's coming back,' says Tamsin. 'I tasted it.' 'Ah,' says Samphire, very quietly. 'Then I had better be in a fit mood.'".
+    On discuss { Assert samphireMoved(actor). }
+  }
+  Rule sam_lashes when samphireMoved(party) and at(party, wet_bar) and day(clock) == 3 and hour(clock) >= 12 and not returnOn() once
+    says "Samphire has lashed every cask on the Wet Bar's deck with her own hands, and is going from one to the next, knocking on each with a ladle. 'I won't be ready,' she says. 'I will be *dressed*.'" {
+  }
+
+  // ── A witness for the Empty Seat (data/goings-on/theemptyseat: the returning succession witnesses) ────────────
+  Entity seat_witness: fact "Hesper Aldous will tell Dun Rì that a record of what is so, kept every morning, is how a crown knows the tide has turned.".
+  Initially Assert established(seat_witness).
+  Topic seat_reflection with hesper "Ask Hesper what the slate teaches a king" when hesperBelieves(actor) once {
+    Says "'Write what is so, every morning,' says Hesper. 'Even OUT. Then the morning it changes, folk believe the slate.' She holds up the chalk. 'Tell Dun Rì a harbourmistress said so.'".
+    On discuss { Assert knows(actor, seat_witness). }
+  }
+}
