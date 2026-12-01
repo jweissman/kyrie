@@ -37,7 +37,9 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // questions and the asking along (where home was, where next, the trade, come along), and the purse's gates on a hire,
 // a bed, a lesson and a fee, each asked as the walk meets a merchant or an offer and giving nothing there; the rules
 // held down by perf4's guards, 4,924 -> 4,126, kept at that.
-const kept = { rules: 4126, held: 601, groundings: 3451, nothing: 2961 };
+// The second descent (descent-1130, OR-4291): rules 4,126 -> 4,134, the gnolls' rumour, the town's warning and the
+// shrine's ward, each woken as the company moves.
+const kept = { rules: 4134, held: 601, groundings: 3451, nothing: 2961 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
