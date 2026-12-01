@@ -17,7 +17,8 @@ export class KyrCommand {
     }
     if (verb === 'check') { return { lines: [`${file}: ok`, ...checked.notes.map(n => `  ${n}`)], status: 0 }; }
     let run = KyrInterpreter.start(checked.module);
-    const lines: string[] = [];
+    // What the reference will not execute of it, said before it runs, as check says it.
+    const lines = checked.notes.map(n => `${file}: ${n}`);
     for (const act of acts) {
       try {
         const { next, trace } = run.take(act);

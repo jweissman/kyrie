@@ -73,3 +73,4 @@ export * from './kyr-command';
 export * from './kyr-interpreter';
 export * from './kyr-rest';
 export * from './staging-roles';
+export * from './kyr-coverage';

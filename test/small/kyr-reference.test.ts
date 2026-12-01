@@ -15,6 +15,10 @@ const module = (file: string): Module => {
   return checked.module;
 };
 const door = ['Pick up the key', 'Unlock the door', 'Open the door', 'Go out into the yard'];
+// What the reference does not execute of the door, said by check and run alike (KyrCoverage): an act's watch, the
+// places' kinds and the company's size are the host's.
+const hosts = 'not executed by the reference, the host\'s: Module.budget, Operator.cost, Operator.time, PlaceDefinition.kind, '
+  + 'PlaceDefinition.grid, PlaceDefinition.shelter, CompanyDeclaration.size';
 // A world's facts and measures of the module's own (its relations and measures, and where its entities are), as the
 // reference writes them; a host's ids under its prefix (door__, and door__own_ where its kernel has the name) read so.
 const own = (m: Module, world: World, prefix = '') => {
@@ -31,7 +35,8 @@ const own = (m: Module, world: World, prefix = '') => {
 };
 describe('Kyr\'s reference interpreter', () => {
   it('checks the door and offers what its world allows, by its guards', () => {
-    expect(KyrCommand.main(['check', 'door.kyr'], read)).toEqual({ lines: ['door.kyr: ok'], status: 0 });
+    expect(KyrCommand.main(['check', 'door.kyr'], read)).toEqual({ lines: ['door.kyr: ok', `  ${hosts}`],
+      status: 0 });
     const run = KyrInterpreter.start(module('door.kyr'));
     expect(run.offered().map(a => [a.id, a.label])).toEqual([['take(party)', 'Pick up the key']]);
     expect(run.reached).toBe(false);
@@ -40,7 +45,7 @@ describe('Kyr\'s reference interpreter', () => {
   it('runs the door to its goal, each act\'s changes told and each rule after it with why', () => {
     const { lines, status } = KyrCommand.main(['run', 'door.kyr', ...door], read);
     expect(status).toBe(0);
-    expect(lines).toEqual(['> take(party)', '  The key is cold, and heavier than it looks.', '  - at(key, cell)',
+    expect(lines).toEqual([`door.kyr: ${hosts}`, '> take(party)', '  The key is cold, and heavier than it looks.', '  - at(key, cell)',
       '  + holding(party, key)', '> unlock(party)', '  The lock turns over with a clank.', '  - locked(door)',
       '> open(party)', '  The door swings out onto daylight.', '  - shut(door)', '> leave(party)', '  - at(party, cell)',
       '  + at(party, yard)', '  outside fired, because at(party, yard) and not outside_once()',
