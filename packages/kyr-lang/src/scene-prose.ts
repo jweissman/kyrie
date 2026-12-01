@@ -5,12 +5,18 @@ import { SceneVoice } from './scene-voice';
 // The words a scene script tells, each at the line and column its author wrote it (OR-5635): every speaker's line
 // (its words between marks, as the prose rules on dialogue read them), every narration, and every choice's told
 // words and directions. The prose ratchets and lints read a script by these, as they read a .kyr's strings, so that a
-// fault is said at the script's own line. A person's Kyr parts, guards, acts and fences are not words told.
+// fault is said at the script's own line. A person's or a thing's Kyr parts, guards, acts and fences are not words
+// told; a thing's states are descriptions, read as narration.
 export interface ScriptLine { line: number; column: number; text: string; kind: 'speech' | 'narration' }
 export class SceneProse {
   static lines(text: string, file = 'scene'): ScriptLine[] {
     const rows = text.split('\n'), script = SceneScript.read(text, file);
-    return script.pages.flatMap(page => page.beats.flatMap(b => this.told(b, rows, page.kind === 'PERSON')));
+    // A thing's state is written as a line under its name, but it is a description, not a saying.
+    return script.pages.flatMap(page => {
+      const parts = page.kind === 'PERSON' || page.kind === 'THING';
+      return page.beats.flatMap(b => page.kind === 'THING' && b.kind === 'speech'
+        ? [{ ...this.at(rows, b.line, b.words, 'narration'), text: b.words }] : this.told(b, rows, parts));
+    });
   }
   // Where on its line the words begin (the column of their first words), else where the line does.
   private static at(rows: readonly string[], line: number, words: string, kind: ScriptLine['kind']): ScriptLine {

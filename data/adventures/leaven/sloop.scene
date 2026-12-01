@@ -31,18 +31,18 @@ Discovery odds_known "Hawin Selve gives nine to four against the Mild Intention:
 Discovery famine_known "The Weatherwife's people have eaten gulls and salt-fish for six years, since the north road was built and the sloops stopped running.".
 Hazard mi_crack "the crust going under the wheels" means { Deal (1d6) physical damage to ally unless dexterity save against (11). }
 ```
+---
 // ── The Mother ──────────────────────────────────────────────────────────────────────────────────────────────────
-```kyr
-Thing mother "the Mother" nowhere {
-  State lively "A stoneware crock the size of a ham sits in the basket with a cloth over its mouth. The cloth is domed, and breathes. The sloop smells faintly of apples.".
-  State sluggish "The crock's cloth has sunk flat. When you lift it a sourness comes up, and under the sourness something that is thinking about going on.".
-  State sulking "The crock is cold to the hand and grey inside, and the Mother has pulled down to the bottom of it in a skin. She is not dead. She is making a point.".
-  State spoiled "The crock is full of grey paste that smells of nail-varnish. Nothing in it will rise again.".
-}
-Initially Set fedAt(mother) to 0.
-```
+THING mother: the Mother, nowhere
+LIVELY. A stoneware crock the size of a ham sits in the basket with a cloth over its mouth. The cloth is domed, and breathes. The sloop smells faintly of apples.
+SLUGGISH. The crock's cloth has sunk flat. When you lift it a sourness comes up, and under the sourness something that is thinking about going on.
+SULKING. The crock is cold to the hand and grey inside, and the Mother has pulled down to the bottom of it in a skin. She is not dead. She is making a point.
+SPOILED. The crock is full of grey paste that smells of nail-varnish. Nothing in it will rise again.
 ---
 SITUATION feed-mother
+```kyr
+Initially Set fedAt(mother) to 0.
+```
 > [when at(mother, site) and not state(mother, spoiled) and watch(clock) - fedAt(mother) >= 24] Feed the Mother rye and sweet water
 *You stir a cupful of rye into the crock with a wooden spoon, add water by the thumb, and cover her again. Avert Maugh watches every movement with the face of a man at a christening. The cloth begins, slowly, to rise.*
 (time 2) (-1 mi_flour) (-1 mi_water) (Set fedAt(mother) to watch(clock).) (mother is lively) (learn hunger_known)
@@ -63,41 +63,35 @@ EVENT mother_dies heard within ullamar when state(mother, sulking) and watch(clo
 *At some hour nobody marked, the smell of the crock has changed. Avert lifts the cloth and puts it back, with great care, as one closes a door on a sleeper.*
 (mother is spoiled)
 ---
+THING stove: the deck stove, at deck
+COLD. An iron stove the size of a bucket is bolted to the deck by the basket, cold.
+LIT. The stove glows through its grate. A brick of peat smoulders in it, and the basket beside it is as warm as a hearth-cat.
+Change bank "Bank the stove" from cold to lit consuming mi_peat.
+---
 EVENT chill heard within ullamar when state(song, singing) and state(stove, cold) and state(mother, lively) and not state(mother, spoiled)
-```kyr
-Thing stove "the deck stove" at deck {
-  State cold "An iron stove the size of a bucket is bolted to the deck by the basket, cold.".
-  State lit "The stove glows through its grate. A brick of peat smoulders in it, and the basket beside it is as warm as a hearth-cat.".
-  Change bank "Bank the stove" from cold to lit consuming mi_peat.
-}
-```
 *The Pan's cold comes up through the planks. Under the cloth the Mother draws in on herself, as one does in a draught, and sulks.*
 (mother is sluggish)
 ---
-EVENT gangway_in when mile() >= 1 and state(plank_w, down)
 // ── The sloop ────────────────────────────────────────────────────────────────────────────────────────────────────
-```kyr
-Thing hull "the Mild Intention's hull" at deck {
-  State sound "The planks are tight, black with tar, and sing under the wheels.".
-  State holed "One strake has started over a wheel, and the Pan comes up through it in a fine white spray of salt.".
-  State wrecked "The Mild Intention is down on one wheel in the crust with her axle in two pieces.".
-  Change patch "Patch the hull with canvas and tar" from holed to sound consuming mi_canvas.
-}
-Thing plank_w "the gangway" on west_plank {
-  State down "The gangway lies from the quay to the deck.".
-  State up blocking "The gangway is in. Maing is a long way behind.".
-}
-```
+THING hull: the Mild Intention's hull, at deck
+SOUND. The planks are tight, black with tar, and sing under the wheels.
+HOLED. One strake has started over a wheel, and the Pan comes up through it in a fine white spray of salt.
+WRECKED. The Mild Intention is down on one wheel in the crust with her axle in two pieces.
+Change patch "Patch the hull with canvas and tar" from holed to sound consuming mi_canvas.
+---
+THING plank_w: the gangway, on west_plank
+DOWN. The gangway lies from the quay to the deck.
+UP (blocking). The gangway is in. Maing is a long way behind.
+---
+EVENT gangway_in when mile() >= 1 and state(plank_w, down)
 (plank_w is up)
 ---
-EVENT gangway_out when arrived() and state(plank_e, up)
 // The landing is walked: at Corsey the sloop's other gangway goes down, and the north road leads back round the shore.
-```kyr
-Thing plank_e "the Corsey gangway" on east_plank {
-  State up blocking "The gangway is stowed along the rail.".
-  State down "The gangway lies from the deck to the Corsey quay.".
-}
-```
+THING plank_e: the Corsey gangway, on east_plank
+UP (blocking). The gangway is stowed along the rail.
+DOWN. The gangway lies from the deck to the Corsey quay.
+---
+EVENT gangway_out when arrived() and state(plank_e, up)
 (plank_e is down)
 ---
 SITUATION listen-pan
@@ -171,17 +165,15 @@ EVENT crack_wrecked heard within ullamar when crackedNow(party) and state(hull, 
 EVENT picked_off when state(hull, wrecked) and at(party, deck)
 (Retract at(party, deck).) (party to landing) (Retract at(avert, deck).) (avert to landing) (Retract at(mother, deck).) (mother to landing)
 ---
-EVENT song_rises heard within ullamar when state(song, singing) and state(stove, lit) and state(mother, lively) and not fateTold(song)
 // ── The singing: there whether or not anyone is saved ─────────────────────────────────────────────────────────────
-```kyr
-Thing song "the singing of the Pan" at deck {
-  State waiting "The Pan is only the Pan.".
-  State singing "The note is under the deck, under the wheels, under the whole white floor: low, huge, patient, on one pitch, with a beat in it like a ship's bell a country wide. The ropes hum. The tar hums. Your teeth hum.".
-  State answered "The note has gone down into the crust, and stays there, like something with its head on a pillow.".
-  Change answer "Hum the Pan's note back to it" from singing to answered.
-  Wonder natural unique for aesthetic, spiritual "Forty miles of salt lie flat as a table where the lake was, and tick and ring faintly in the heat, so that you feel it in the soles of your feet. The old pilots say that on some nights, in the dead middle, the whole of it sings, and that it is the lake remembering.".
-}
-```
+THING song: the singing of the Pan, at deck
+WAITING. The Pan is only the Pan.
+SINGING. The note is under the deck, under the wheels, under the whole white floor: low, huge, patient, on one pitch, with a beat in it like a ship's bell a country wide. The ropes hum. The tar hums. Your teeth hum.
+ANSWERED. The note has gone down into the crust, and stays there, like something with its head on a pillow.
+Change answer "Hum the Pan's note back to it" from singing to answered.
+Wonder natural unique for aesthetic, spiritual "Forty miles of salt lie flat as a table where the lake was, and tick and ring faintly in the heat, so that you feel it in the soles of your feet. The old pilots say that on some nights, in the dead middle, the whole of it sings, and that it is the lake remembering.".
+---
+EVENT song_rises heard within ullamar when state(song, singing) and state(stove, lit) and state(mother, lively) and not fateTold(song)
 *Under the cloth the Mother is rising to it. The crock's cloth domes, and domes, and begins to quiver in time with the note, and the whole deck smells of apples and beer. Avert Maugh has put both hands over his mouth.*
 (Assert fateTold(song).)
 ---
