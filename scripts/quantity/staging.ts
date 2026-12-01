@@ -50,6 +50,8 @@ export class QuantityStaging {
   // never takes her on).
   static readonly veteran = 'region__s1_veteran';
   static enlists = true;
+  // What each life has spent on her, kept beside its purse: the ladder reads what it saved and bought dear alike.
+  static readonly invested = new WeakMap<PlaySession, number>();
   static async enlist(s: PlaySession, d: Stager): Promise<void> {
     const w = s.campaign.world, at = w.one('at', this.veteran);
     if (!this.enlists || !at || at.includes('_ud_')) { return; }
@@ -58,7 +60,12 @@ export class QuantityStaging {
     const ask = d.ids(s).find(id => id.startsWith(`${this.veteran}_ask`));
     if (ask) { await d.act(s, ask); }
     const recruit = d.ids(s).find(id => id.startsWith('recruit(') && id.includes(this.veteran));
+    const before = this.gold(s);
     if (recruit) { await d.act(s, recruit); }
+    if (this.gold(s) < before) { this.invested.set(s, (this.invested.get(s) ?? 0) + before - this.gold(s)); }
+  }
+  private static gold(s: PlaySession): number {
+    return s.campaign.world.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] });
   }
   private static affordsHire(s: PlaySession): boolean {
     const w = s.campaign.world;
