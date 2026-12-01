@@ -112,4 +112,13 @@ describe('the scene script', () => {
     expect(said(['*Bo sits.*', 'BO. Passengers, (beat) pay.', '*Then Ama says,*', 'AMA. Thank you.']))
       .toBe("Bo sits. 'Passengers,' he says, 'pay.' Then Ama says, 'Thank you.'");
   });
+  // OR-5633: a thing and its states written as a page, each state a line of prose under its name.
+  it('writes a thing\'s states as lines of prose under their names, and its other parts as its Kyr', () => {
+    const text = kyr(['THING plank: the gangway, at quay', 'DOWN. The gangway lies from the quay to the deck.',
+      'UP (blocking). The gangway is in.', 'Change stow "Stow the gangway" from down to up.', '---',
+      'SITUATION stowing at quay', '> Stow it (plank is up)'].join('\n'));
+    expect(text).toContain(['Thing plank "the gangway" at quay {', '    State down "The gangway lies from the quay to the deck.".',
+      '    State up blocking "The gangway is in.".', '    Change stow "Stow the gangway" from down to up.', '  }'].join('\n'));
+    expect(reads(text)).toBe(true);
+  });
 });

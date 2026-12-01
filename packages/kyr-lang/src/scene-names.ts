@@ -37,6 +37,9 @@ export class SceneNames {
           .find(Boolean);
         if (pronoun) { this.pronouns.set(page.id, pronoun); }
       }
+      if (page.kind === 'THING') {
+        this.add(this.things, page.id, /^:\s*([^,]+)/.exec(page.head)?.[1]?.trim() ?? SceneNames.titled(page.id), []);
+      }
       for (const b of page.beats) { if (b.kind === 'fence') { this.declared(b.text); } }
     }
   }

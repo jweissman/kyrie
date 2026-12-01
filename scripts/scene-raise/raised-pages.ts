@@ -19,6 +19,7 @@ export class RaisedPages {
       case 'Rule': return this.rule(flat, names);
       case 'Observe': return this.observe(flat);
       case 'Person': return this.person(flat, names);
+      case 'Thing': return this.thing(flat);
       case 'Ending': case 'Chapter': return this.ending(flat, names);
       default: return undefined;
     }
@@ -121,6 +122,23 @@ export class RaisedPages {
       } else { parts.push(p); page.kyr++; }
     }
     page.lines.push(...this.wrapped(parts), ...said);
+    return page;
+  }
+  // A thing to its page (OR-5633): each state a line of prose under its name in capitals, its flags in parentheses;
+  // its other parts (a change, a wonder) its Kyr, as written. Kept whole where a state's name or words would not read
+  // back as a state's line (a figure in its name; a parenthesis, a star or a link in its words).
+  private static thing(flat: string): RaisedPage | undefined {
+    const m = K.thing.exec(flat);
+    if (!m) { return undefined; }
+    const page = this.page(`thing:${m[1]}`, `THING ${m[1]}: ${K.unquote(m[2]!)}, ${m[3]}`, m[1]!);
+    for (const p of K.sentences(m[4]!)) {
+      const s = new RegExp(String.raw`^State ([a-z_]+)((?: (?:blocking|dangerous|closed))*) (${K.string})\.$`).exec(p);
+      if (s && /[()*]|->/.test(K.unquote(s[3]!))) { return undefined; }
+      if (s) {
+        page.lines.push(`${s[1]!.toUpperCase().replace(/_/g, '-')}${s[2]!.trim().split(/\s+/).filter(Boolean)
+          .map(f => ` (${f})`).join('')}. ${K.unquote(s[3]!)}`);
+      } else if (/^State\b/.test(p)) { return undefined; } else { page.lines.push(p); page.kyr++; }
+    }
     return page;
   }
   private static wrapped(parts: readonly string[]): string[] {

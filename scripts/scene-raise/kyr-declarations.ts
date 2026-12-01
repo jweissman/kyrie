@@ -72,6 +72,7 @@ export class KyrDeclarations {
   static readonly action = new RegExp(String.raw`^Action (\w+)\(actor: group, site: place\) (${S}) \{(.*)\}$`);
   static readonly rule = new RegExp(String.raw`^Rule (\w+)( heard (?:within|at) \w+)? when ([^{]+?)( once)?(?: says (${S}))? \{(.*)\}$`);
   static readonly observe = new RegExp(String.raw`^Observe (\w+) at (\w+)( as \w+)?( by \w+)? when (.+?) (${S})\.$`);
+  static readonly thing = new RegExp(String.raw`^Thing (\w+) (${S}) ([^{"]+?) \{(.*)\}$`);
   static readonly person = new RegExp(String.raw`^Person (\w+) (${S}) (at \w+|nowhere) \{(.*)\}$`);
   static readonly ending = new RegExp(String.raw`^(Ending|Chapter) (\w+) (${S}) when (.+?) (${S})\.$`);
 }

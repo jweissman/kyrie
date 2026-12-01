@@ -34,6 +34,7 @@ export class ScenePages {
         : this.turns(page, head, where);
       case 'EVENT': return this.event(page, head, where);
       case 'PERSON': return this.person(page, head, where);
+      case 'THING': return this.thing(page, where);
       case 'ENDING': case 'CHAPTER': return this.ending(page, head, where);
       default: throw new Error(`${at.file}:${page.line}: ${page.kind} pages are not read yet (SCENE, SITUATION, EVENT, PERSON)`);
     }
@@ -41,7 +42,7 @@ export class ScenePages {
   // A declaration written, with the script's line it came from: the line every diagnostic of it is said at.
   static emit(at: PageWhere, line: number, kyr: string): void {
     at.out.push(kyr); at.from.push({ line });
-    const id = /^(?:Relation|Measure|Action|Topic|Observe|Rule|Ending|Chapter|Person)\s+(\w+)/.exec(kyr)?.[1];
+    const id = /^(?:Relation|Measure|Action|Topic|Observe|Rule|Ending|Chapter|Person|Thing)\s+(\w+)/.exec(kyr)?.[1];
     if (id && !at.origins[id]) { at.origins[id] = { file: at.file, line }; }
   }
   // The page's condition, for the company (party) or whoever acts (actor).
@@ -213,6 +214,23 @@ export class ScenePages {
   private static readonly words: Record<string, string> = { 'GREETS:': 'Greets', 'AGAIN:': 'Greets again',
     'FAREWELL:': 'Farewell', 'ARRIVES:': 'Arrives', 'COMES:': 'Comes', 'JOINS:': 'Joins', 'LEAVES:': 'Leaves',
     'WARNS:': 'Warns', 'PLEADS:': 'Pleads' };
+  // A thing and its states (OR-5633): `THING stove: the deck stove, at deck`, then each state a line of prose under
+  // its name in capitals (`COLD. An iron stove …`, its flags in parentheses: `UP (blocking). The gangway is in.`),
+  // and any other line the thing's own Kyr (`Change bank "Bank the stove" from cold to lit consuming mi_peat.`).
+  private static thing(page: ScenePage, at: PageWhere): void {
+    const m = /^:\s*([^,]+?)\s*,\s*(.+)$/.exec(page.head);
+    if (!m) { throw new Error(`${at.file}:${page.line}: THING ${page.id}: Name, at <place> (or nowhere, on <way>)`); }
+    const parts = page.beats.flatMap(b => {
+      if (b.kind === 'speech') {
+        const state = b.speaker.toLowerCase().replace(/[- ]/g, '_');
+        return [`  State ${state}${b.parentheticals.map(p => ` ${p}`).join('')} ${this.quoted(b.words)}.`];
+      }
+      if (b.kind === 'plain') { at.counts.inline++; return [`  ${b.text}`]; }
+      if (b.kind === 'fence') { return []; }
+      throw new Error(`${at.file}:${'line' in b ? b.line : page.line}: a THING page holds its states (NAME. words) and its Kyr`);
+    });
+    this.emit(at, page.line, [`Thing ${page.id} ${this.quoted(m[1]!)} ${m[2]!} {`, ...parts, '}'].join('\n'));
+  }
   private static person(page: ScenePage, _head: Head, at: PageWhere): void {
     const m = /^:\s*([^,]+?)\s*(?:,\s*(at\s+\w+|nowhere))?$/.exec(page.head);
     if (!m) { throw new Error(`${at.file}:${page.line}: PERSON ${page.id}: Name, at <place> (or nowhere)`); }

@@ -278,6 +278,34 @@ The 30 acts in place are 22 Asserts (`fateTold(x)` of someone other than whoever
 - OR-5636: `kyrie scene play --watch`.
 - OR-5637: the corpus tools that read .kyr text directly (stats, prose, author lint) read scenes lowered.
 
+### The seams closed, re-measured (scene2-1201)
+
+The Mild Intention re-raised from its Kyr by the same raiser, after each slice; its specs pass unchanged throughout
+(test/leaven 23 of 23, test/leaven-placed 2 of 2) and its compiled module has the same acts, rules and entities.
+
+| | scene-1201 | scene2-1201 |
+|---|---|---|
+| Passages as speakers' lines (OR-5634) | 37 of 130 | 64 of 130; 7 of the 71 with sayings left whole (a saying inside a sentence) |
+| Speakers' lines needing a mark | — | 12 of 100: 4 `(CONT'D)`, 8 a tag written out; 5 with a `(beat)` |
+| Fences | 12, of 88 lines | 8, of 56 lines (its six things are THING pages, 19 states as prose: OR-5633) |
+| Lines of Kyr in place | 42 (30 acts, 12 person parts) | 47 (and 5 thing parts: its changes and wonder) |
+| Script lines | 628 | 682 |
+
+Over the whole corpus (46 adventures, `bun scripts/scene-raise.ts <dir> --speech`, nothing written), the convention
+raises 4,371 of 12,861 passages to speakers' lines, and 6,697 of its 8,917 lines need no mark.
+
+- **Diagnostics at the script's line** (OR-5635): `SceneMap` keeps each lowered module with the script line of each
+  of its lines. A parse that fails, a name the compiler does not know (found at the guard or act that wrote it) and
+  the lowering's own refusals are said `folk.scene:42:7:` with the line beneath. `bin/kyrie scene lint` advises a
+  turn past three things or five lines, a sentence of chained clauses, a sentence of two senses and the rules on
+  dialogue, each at its line and column; `bin/kyrie lint` reads scripts (`scripts`, and the vocabulary and coverage
+  parse them lowered). The speech, clause and prose censuses read a script's lines.
+- **`bin/kyrie scene play <file> [--watch]`** (OR-5636): the studio's first tier. The folder's scripts played in the
+  campaign that installs them, else on their own; the company put at the script's place; played again from its head
+  on every save.
+- **Left:** the SET page (OR-5840: the 16 lines of places, ways and the company); the corpus tools that read .kyr text
+  (OR-5637); the guards (101 lines), whose gain is Mercy queries and macros.
+
 ## Specs that belong to their adventure
 
 **The doctrine,** drawn from the best adventure tests (leaven, the theemptyseat set, town-standing):

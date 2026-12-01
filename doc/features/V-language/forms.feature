@@ -669,11 +669,24 @@ Feature: Authoring forms and their lint
     When: M22-beta, Instruments
 
   @OR-5633 @P2 @requirement
-  Scenario: Sets and things are written as pages, not fenced Kyr
-    Wanted: a SET page (places, ways, the company where it starts) and a THING page (a thing and its states, each a
-      line of prose, its changes as choices), so that what the Mild Intention's port still fences (16 lines of sets,
-      about 35 of things with states) is written as script; the ontology (relations, measures, queries, kinds) stays
-      Kyr or Mercy | the port of 1 December (scene-1201)
+  Scenario: A thing and its states are written as a page, not fenced Kyr
+    Spec: test/small/scene-script.test.ts
+    In: the scene script
+    Test: writes a thing's states as lines of prose under their names, and its other parts as its Kyr
+    Sources: the port of 1 December (scene-1201): about 35 of the Mild Intention's fenced lines were things with states
+    Status: closed (1 Dec, scene2-1201): `THING stove: the deck stove, at deck`, then each state a line of prose under
+      its name in capitals (`COLD. An iron stove …`, its flags in parentheses: `UP (blocking). The gangway is in.`),
+      any other line the thing's Kyr (`Change bank "Bank the stove" from cold to lit consuming mi_peat.`); the raiser
+      raises a Thing so. The Mild Intention re-raised: its six things are pages (19 states as prose); its fences fall
+      from 12 of 88 lines to 8 of 56; test/leaven and test/leaven-placed unchanged, its acts, rules and entities the
+      same. The sets are OR-5840
+    When: M22-beta, Instruments
+
+  @OR-5840 @P3 @requirement
+  Scenario: Sets are written as a page, not fenced Kyr
+    Wanted: a SET page (places, ways, the company where it starts, each a line), so that what the Mild Intention's port
+      still fences for its sets (16 lines: ten Places, five Passages, the Company) is script; split from OR-5633 when
+      its things became pages | the port of 1 December, re-measured (scene2-1201)
     Status: open (1 Dec)
     When: M22-beta, Instruments
 
