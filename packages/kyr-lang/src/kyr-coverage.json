@@ -103,7 +103,7 @@
   "Person": {
     "role": {"tier": "host-only", "by": ["src/campaign/cast.ts", "src/campaign/module-assembly.ts"]},
     "roles": {"tier": "lowered", "by": ["packages/kyr-lang/src/person-parser.ts"]},
-    "device": {"tier": "unimplemented", "by": [], "row": "OR-4910", "note": "written back by the writer alone: a Device is made as a Species is"},
+    "device": {"tier": "host-only", "by": ["src/campaign/cast.ts"], "note": "a claim the catalog checks: a Device is one of its devices, a Species never is"},
     "id": {"tier": "host-only", "by": ["src/campaign/cast.ts", "src/campaign/module-assembly.ts"]},
     "name": {"tier": "projection", "by": ["src/campaign/cast.ts"]},
     "place": {"tier": "host-only", "by": ["src/campaign/cast.ts"]},

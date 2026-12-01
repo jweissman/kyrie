@@ -15,7 +15,8 @@ interface Manner { kind: string; text: string; when?: Predicate; place?: string 
 export class PersonParser {
   // A topic raised once, or only while the speaker travels with the company; an action spoken by someone.
   static TopicOnce(_once: Node) { return true; }
-  static TopicOnly(_once: Node, _only: Node) { return true; }
+  // How a topic is put: once (asked again for the same answer), or once only (never asked again).
+  static TopicPut(_once: Node, only: Node): 'once' | 'only' { return only.children.length ? 'only' : 'once'; }
   static Speaker(_s: Node, id: Node, _dot: Node): Field { return { field: 'speaker', value: id.sourceString }; }
   // What cannot be undone, said before it is done (Grave "Hightown comes down where it is."): the page asks first.
   static Grave(_g: Node, text: Node, _dot: Node): Field {
@@ -30,8 +31,8 @@ export class PersonParser {
     const otherwise = again.children.map(a => ModuleParser.ast(a.children[1]!) as string)[0];
     const grave = graves.flatMap(o => o.children).map(g => (ModuleParser.ast(g) as Field).value as string)[0];
     const answers = answering.children.map(a => ModuleParser.ast(a) as string)[0];
-    const only = /\bonly$/.test(once.sourceString.trim());
-    return { ...once.children.length ? { once: true } : {}, ...only ? { only: true } : {}, ...grave ? { grave } : {},
+    const put = once.children.map(o => ModuleParser.ast(o) as 'once' | 'only')[0];
+    return { ...put ? { once: true } : {}, ...put === 'only' ? { only: true } : {}, ...grave ? { grave } : {},
       ...answers ? { answers } : {}, ...otherwise === undefined ? {} : { again: otherwise } };
   }
   static readonly actions = {

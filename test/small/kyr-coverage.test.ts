@@ -24,8 +24,8 @@ const fields = (form: string): string[] => {
   return [...new Set(out)].sort();
 };
 // The unimplemented fields and dropped words, each with its row: only shrinks.
-const silent = { 'Person.device': 'OR-4910' };
-const dropped = { 'TopicOnce.TopicOnly': 'OR-4911' };
+const silent: Record<string, string> = {};
+const dropped: Record<string, string> = {};
 const filed = (row: string) => readFileSync('doc/architecture/bugs.md', 'utf8').includes(`| ${row} |`);
 describe('what executes each field of Kyr', () => {
   it('has an entry for every field of every declaration form, and none for a field that is not', () => {
@@ -50,7 +50,7 @@ describe('what executes each field of Kyr', () => {
     const none = Object.entries(KyrCoverage.table).flatMap(([form, entries]) => Object.entries(entries)
       .filter(([, c]) => c.tier === 'unimplemented').map(([field, c]) => [`${form}.${field}`, c.row!]));
     expect(Object.fromEntries(none)).toEqual(silent);
-    expect(Object.fromEntries(KyrCoverage.dropped().map(d => [d, dropped[d as keyof typeof dropped] ?? 'no row'])))
+    expect(Object.fromEntries(KyrCoverage.dropped().map(d => [d, dropped[d] ?? 'no row'])))
       .toEqual(dropped);
     expect([...Object.values(silent), ...Object.values(dropped)].filter(r => !filed(r))).toEqual([]);
   });
