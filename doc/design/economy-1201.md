@@ -213,7 +213,7 @@ painting alone with no words beside it; one that told the same first sentence wa
 
 | | before | after |
 |---|---|---|
-| lines told again, per hundred turns | 30 (109 of 360) | 19 (69 of 371) |
+| lines told again, per hundred turns | 30 (109 of 360) | 18 (68 of 371) |
 | turns with nothing new, per hundred | 57 | 56 |
 | turns past the eighth of a row led unchosen | 11 | 10 |
 | longest run | 16 | 16 |
