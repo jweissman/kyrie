@@ -460,12 +460,14 @@ Feature: Authoring forms and their lint
 
   @OR-4918 @P3 @requirement
   Scenario: The Riddle form lowers through the transition IR's own steps, not to Operators beside it
-    Wanted: The Riddle form lowers through the transition IR's own steps, not to Operators beside it: today it lowers
-      to the Topic and Action Operators a hand would write (proved equal), which the reference runs as transitions
-      (Transitions.ofOperator) and the host as it always has; a riddle's answers are not yet first-class transitions
-      with a choice of means (the recall's check one means, the answer another) in one trace
-    Status: open (2026-12-01)
-    How: Transitions gains a lowering of a riddle's acts as one transition per outcome with its means (answered,
-      recalled by a check), the host's topic machinery reading the IR (ground-up-kyr.md Phase 2); replay equality held
-      by test/small/riddle-lowered
+    Spec: test/small/riddle-lowered.test.ts
+    In: a riddle put by someone
+    Test: lowers its acts to the transition IR's own steps, the recall a choice of means
+    Status: closed (1 Dec, lang3-1201): a Riddle's acts are transitions (Riddles.acts): the question, its answers and
+      the again writes, the recall one transition of two means (resolved by its check, or otherwise; Transitions.resolved),
+      each with what its declaration offers (Offer: speaker, words, topic, cost and time; ground-up-kyr.md §16 decision
+      5); the Operators the host runs are made from them (Transitions.operator, the inverse of ofOperator, which now reads
+      a resolved act as the same choice), and the record keeps them (SemanticRecord.transitions). A check in a means is
+      the host's to make (TransitionContext.check), refused by name without one. Replay equality with the hand-written
+      oracle held (the module equal, the histories equal); the reference runs the recall by a check either way
     When: M22-beta, Instruments

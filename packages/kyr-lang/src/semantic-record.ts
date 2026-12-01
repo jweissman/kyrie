@@ -1,3 +1,4 @@
+import type { Transition } from './transition';
 import type * as ohm from 'ohm-js';
 import type { Call, Change, Module, Predicate, Value } from './module';
 import type { Provenance } from './module-source';
@@ -21,6 +22,8 @@ export interface SemanticRecord {
   requires: Predicate[]; effects: Change[];
   // What it became: supporting detail, named only after the author's terms.
   lowered: { rules: string[]; pursuits: string[]; objectives: string[]; entities: string[] };
+  // The core transitions its acts were lowered to, for the tools to read (ground-up-kyr.md §7.3): a Riddle's.
+  transitions?: Transition[];
   // The relations and measures its conditions read and its changes write: what can affect it, and what came of it.
   reads: string[]; writes: string[];
   // The facts a choice serving it makes or asks (a promise made by a topic's promiseMade; a matter open).

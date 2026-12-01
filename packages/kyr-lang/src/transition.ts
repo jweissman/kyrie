@@ -1,4 +1,4 @@
-import type { Change, Operator, Predicate } from './module';
+import type { Call, Change, Operator, Predicate } from './module';
 import type { Effect } from './parse';
 import { World } from './world';
 import { KyrBound } from './kyr-bound';
@@ -16,11 +16,17 @@ export type Term = { ref: string } | { number: number } | { roll: string };
 export type Step = { kind: 'write'; change: Change }
   | { kind: 'invoke'; capability: string; args: Record<string, Term> }
   | { kind: 'choice'; means: { label: string; when: Predicate; steps: Step[] }[] };
+type Means = Extract<Step, { kind: 'choice' }>['means'][number];
 export interface Transition {
   id: string; name: string; parameters: { name: string; type: string }[]; requires: Predicate; steps: Step[];
   // What it was made from: its form (an Operator, an Effect, a Thing's change) and that declaration's id.
   source: { form: string; id: string };
 }
+// What a player-facing act declares beside its transition (ground-up-kyr.md §16, decision 5: the metadata that is the
+// declaration's, not the plan's): who speaks it and its words, whether it is a topic and what it answers, its cost and
+// time, what is told when it comes off or does not. With a transition it makes the Operator the host runs.
+export type Offer = Omit<Operator, 'id' | 'name' | 'parameters' | 'requires' | 'success' | 'failure' | 'resolve'>
+  & { once?: boolean };
 // What a transition happened as, recorded once it is committed: derived from it, never written by its author (the
 // note's early decision 2, as this case decides it). A capability's own events follow it.
 export interface TransitionEvent {
@@ -32,7 +38,9 @@ export interface TransitionEvent {
 export interface CapabilityResult { changes: Change[]; events: Omit<TransitionEvent, 'transition' | 'binding' | 'changes'>[] }
 export type Capability = (world: World, args: Record<string, string | number>) => CapabilityResult;
 // What runs a transition besides the World: the capabilities installed, and the rolls the host makes.
-export interface TransitionContext { capabilities?: Record<string, Capability>; roll?: (expression: string) => number }
+// A check a means is chosen by (check(actor, lore, dc_fair)) is the host's to make, as a roll is.
+export interface TransitionContext { capabilities?: Record<string, Capability>; roll?: (expression: string) => number;
+  check?: (call: Call, binding: Record<string, string>) => boolean }
 export type TransitionPhase = 'ground' | 'require' | 'resolve' | 'plan' | 'admit' | 'commit' | 'emit';
 // One trace for every transition: the phases it passed, the means it took, and, committed, what it changed and the
 // events it emitted; refused, the phase it stopped at.
@@ -50,10 +58,35 @@ export interface Plan { binding: Record<string, string>; changes: Change[]; even
 export class Transitions {
   // Each entity's kind, by its id, for a module: what grounds a parameter, made once.
   private static readonly kinds = new WeakMap<object, Map<string, string>>();
-  // A World Kyr act: its parameters, its Requires, and its On success writes.
+  // A World Kyr act: its parameters, its Requires, and its On success writes; one resolved by a check, a choice of
+  // two means, the check's (its success) and otherwise (its failure).
   static ofOperator(op: Operator): Transition {
     return { id: op.id, name: op.name, parameters: op.parameters ?? [], requires: op.requires,
-      steps: op.success.map(change => ({ kind: 'write' as const, change })), source: { form: 'Operator', id: op.id } };
+      steps: op.resolve ? [this.resolved(op.resolve, op.success, op.failure)] : this.writes(op.success),
+      source: { form: 'Operator', id: op.id } };
+  }
+  static writes(changes: readonly Change[]): Step[] { return changes.map(change => ({ kind: 'write' as const, change })); }
+  // One act done by a check, or otherwise: the means its outcome takes, each its writes.
+  static resolved(check: Call, success: readonly Change[], failure: readonly Change[]): Step {
+    return { kind: 'choice', means: [{ label: 'resolved', when: check, steps: this.writes(success) },
+      { label: 'otherwise', when: { kind: 'boolean', value: true }, steps: this.writes(failure) }] };
+  }
+  // The Operator the host runs for a transition and what its declaration offers (the inverse of ofOperator): its
+  // writes its success; a choice resolved by a check its resolve, success and failure. A transition of another shape
+  // is not yet an act the host runs, and is refused by name.
+  static operator(t: Transition, offer: Offer): Operator {
+    const base = { id: t.id, name: t.name, ...offer, parameters: t.parameters, requires: t.requires };
+    const written = this.changes(t.steps);
+    if (written) { return { ...base, success: written, failure: [] }; }
+    const [only] = t.steps;
+    if (t.steps.length === 1 && only?.kind === 'choice' && only.means.length === 2) {
+      const [by, otherwise] = only.means as [Means, Means];
+      const [success, failure] = [this.changes(by.steps), this.changes(otherwise.steps)];
+      if (by.when.kind === 'call' && otherwise.when.kind === 'boolean' && otherwise.when.value && success && failure) {
+        return { ...base, resolve: by.when, success, failure };
+      }
+    }
+    throw new Error(`${t.id}: not yet an act the host runs (its steps are neither writes nor a check's two means)`);
   }
   // A transition with some of its parameters given (a kernel's act for one thing's change), done by the first of the
   // means that holds: one transition, one id and one label however many means it has, the means it was done by told in
@@ -121,7 +154,7 @@ export class Transitions {
     const binding = this.ground(world, t, args);
     if (!binding) { return Transitions.refused.ground; }
     if (!world.test(t.requires, binding)) { return Transitions.refused.require; }
-    const resolved = this.resolve(world, t.steps, binding);
+    const resolved = this.resolve(world, t.steps, binding, context);
     if (!resolved) { return Transitions.refused.resolve; }
     const changes: Change[] = [], events: CapabilityResult['events'] = [];
     for (const step of resolved.steps) {
@@ -154,20 +187,32 @@ export class Transitions {
       : Object.fromEntries(t.parameters.map(p => [p.name, args[p.name]!]));
   }
   // A choice taken by its first means that holds; a plan with none to take is refused.
-  private static resolve(world: World, steps: readonly Step[], binding: Record<string, string>):
-    { steps: readonly Exclude<Step, { kind: 'choice' }>[]; means?: string } | undefined {
+  private static resolve(world: World, steps: readonly Step[], binding: Record<string, string>,
+    context: TransitionContext = {}): { steps: readonly Exclude<Step, { kind: 'choice' }>[]; means?: string } | undefined {
     if (!steps.some(s => s.kind === 'choice')) { return { steps: steps as Exclude<Step, { kind: 'choice' }>[] }; }
     const out: Exclude<Step, { kind: 'choice' }>[] = [];
     let means: string | undefined;
     for (const step of steps) {
       if (step.kind !== 'choice') { out.push(step); continue; }
-      const taken = step.means.find(m => world.test(m.when, binding));
+      const taken = step.means.find(m => this.holds(world, m.when, binding, context));
       if (!taken) { return undefined; }
-      const inner = this.resolve(world, taken.steps, binding);
+      const inner = this.resolve(world, taken.steps, binding, context);
       if (!inner) { return undefined; }
       means = taken.label; out.push(...inner.steps);
     }
     return { steps: out, ...means ? { means } : {} };
+  }
+  // A plan's steps as the changes they write, where they are writes alone.
+  private static changes(steps: readonly Step[]): Change[] | undefined {
+    return steps.every(s => s.kind === 'write')
+      ? steps.map(s => (s as Extract<Step, { kind: 'write' }>).change) : undefined;
+  }
+  // A means' condition: a check the host makes, anything else the World's to read.
+  private static holds(world: World, when: Predicate, binding: Record<string, string>, context: TransitionContext):
+    boolean {
+    if (when.kind !== 'call' || when.name !== 'check') { return world.test(when, binding); }
+    if (!context.check) { throw new Error(`A check (${when.args.join(', ')}) is the host's to make`); }
+    return context.check(when, binding);
   }
   private static capability(name: string, context: TransitionContext): Capability {
     const found = context.capabilities?.[name];

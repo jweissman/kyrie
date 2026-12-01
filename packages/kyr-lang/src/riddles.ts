@@ -1,5 +1,6 @@
 import type * as ohm from 'ohm-js';
-import type { Call, Change, Module, Operator, Predicate } from './module';
+import type { Call, Change, Module, Predicate } from './module';
+import { Transitions, type Offer, type Transition } from './transition';
 import type { ModuleParser } from './module-parser';
 import { TemplatedPredicates } from './templated-predicates';
 import { PersonParser } from './person-parser';
@@ -16,6 +17,8 @@ export interface RiddleSpec {
   recall?: { id: string; label: string; by: Call; result: string; otherwise: string };
   again?: { id: string; label: string; when: Predicate; says: string };
   wrong: string; solved: Change[]; span?: Span;
+  // What its acts lowered to (Riddles.acts), kept on its record.
+  transitions?: Transition[];
 }
 
 // A riddle put by someone (BRIEF §6, the transition IR's first authoring proof: "an independent author should be
@@ -51,7 +54,9 @@ export class Riddles {
   // Riddle = "Riddle" RiddleHead "{" RiddleBody
   static Riddle(this: void, word: Node, head: Node, _open: Node, body: Node) {
     const spec = { ...Riddles.ast(head) as object, ...Riddles.ast(body) as object, span: S.span(word) } as RiddleSpec;
-    return { field: 'riddle', value: { spec, fields: Riddles.lower(spec, Riddles.M) } };
+    const acts = Riddles.acts(spec, Riddles.M);
+    return { field: 'riddle', value: { spec: { ...spec, transitions: acts.map(a => a.transition) },
+      fields: Riddles.lower(spec, acts) } };
   }
   // RiddleHead = ident RiddleWho string RiddleWhen
   static RiddleHead(this: void, id: Node, who: Node, title: Node, when: Node) {
@@ -104,43 +109,52 @@ export class Riddles {
   static RiddleSolved(this: void, _s: Node, _open: Node, changes: Node, _close: Node) {
     return Riddles.M.consequences(changes);
   }
-  // What a hand would have written: the riddle's two states, the question, its answers, the act of recall and the
-  // again, each the same Operator its Topic or Action would be (proved equal by test/small/riddle-lowered).
-  static lower(r: RiddleSpec, M: typeof ModuleParser): Field[] {
+  // The riddle's two states, declared, and its acts: each a transition of the IR's own steps (its answers, the
+  // question and the again writes; the recall a choice of two means, by its check or otherwise), made the Operator the
+  // host runs with what its declaration offers (Transitions.operator): the same a hand would have written (proved equal
+  // by test/small/riddle-lowered).
+  static lower(r: RiddleSpec, acts: readonly { transition: Transition; offer: Offer }[]): Field[] {
+    const states = [`${r.id}_put`, `${r.id}_doubted`].map(name => ({ field: 'relation',
+      value: { name, types: ['group'], exclusive: false } }));
+    return [...states, ...acts.map(({ transition, offer }) => ({ field: 'action',
+      value: Transitions.operator(transition, offer) }))];
+  }
+  // Its acts as transitions, each with its offer: the question put, its answers, the recall and the again.
+  static acts(r: RiddleSpec, M: typeof ModuleParser): { transition: Transition; offer: Offer }[] {
     const { call, and, assert } = Riddles;
     const put = call(`${r.id}_put`, 'actor'), doubted = call(`${r.id}_doubted`, 'actor');
     const open: Predicate = { kind: 'not', value: r.until };
     const wrong = [assert(doubted), assert(call('knows', 'actor', r.wrong))];
     const asked = TemplatedPredicates.topic(r.speaker, false, M.predicate), yes = M.predicate('true');
-    const topic = Riddles.topic.bind(Riddles, r.speaker, asked);
+    const topic = Riddles.topic.bind(Riddles, r, asked);
     return [
-      { field: 'relation', value: { name: put.name, types: ['group'], exclusive: false } },
-      { field: 'relation', value: { name: doubted.name, types: ['group'], exclusive: false } },
       topic({ id: r.id, label: r.title, says: r.asks.says, when: and(r.when, open), extra: { once: true },
         success: [assert(put), assert(call('knows', 'actor', r.asks.teaches))] }),
       ...r.answers.map(a => topic({ id: a.id, label: a.label, says: a.says, when: yes, extra: { answers: r.id },
         success: a.right ? r.solved : wrong })),
-      ...r.recall ? [{ field: 'action', value: Riddles.recall(r, put, wrong) }] : [],
+      ...r.recall ? [Riddles.recall(r, put, wrong)] : [],
       ...r.again ? [topic({ id: r.again.id, label: r.again.label, says: r.again.says, extra: { once: true },
         when: and(Riddles.wronged(r.again.when, doubted), open), success: r.solved })] : []];
   }
-  private static topic(speaker: string, asked: Predicate, t: Asked): Field {
-    return { field: 'action', value: { id: t.id, name: t.label, description: '', speaker, topic: true,
-      report: t.says, ...t.extra, parameters: Riddles.parameters(), requires: Riddles.and(asked, t.when),
-      success: PersonParser.told(Guards.read(`Topic ${t.id}`, t.success, new Set(['actor', 'site'])), speaker),
-      failure: [], cost: 1, time: 0 } };
+  private static topic(r: RiddleSpec, asked: Predicate, t: Asked): { transition: Transition; offer: Offer } {
+    const success = PersonParser.told(Guards.read(`Topic ${t.id}`, t.success, new Set(['actor', 'site'])), r.speaker);
+    return { transition: { id: t.id, name: t.label, parameters: Riddles.parameters(),
+      requires: Riddles.and(asked, t.when), steps: Transitions.writes(success), source: { form: 'Riddle', id: r.id } },
+    offer: { description: '', speaker: r.speaker, topic: true, report: t.says, ...t.extra, cost: 1, time: 0 } };
   }
   private static call(this: void, name: string, ...args: string[]): Call { return { kind: 'call', name, args }; }
   private static and(this: void, left: Predicate, right: Predicate): Predicate { return { kind: 'and', left, right }; }
   private static assert(this: void, c: Call): Change { return { kind: 'assert', call: c }; }
-  // Calling the answer to mind, at the speaker, once asked: a minute's thought and a check; solved, or as a wrong
-  // answer.
-  private static recall(r: RiddleSpec, put: Call, wrong: Change[]): Operator {
+  // Calling the answer to mind, at the speaker, once asked: a minute's thought, and solved by the check or, otherwise,
+  // as a wrong answer.
+  private static recall(r: RiddleSpec, put: Call, wrong: Change[]): { transition: Transition; offer: Offer } {
     const c = r.recall!, call = Riddles.call;
-    return { id: c.id, name: c.label, description: '', requires: S.all(call('able', 'actor'), call('at', 'actor', 'site'),
-      call('at', r.speaker, 'site'), call('asks', r.speaker, 'actor'), put), success: r.solved, failure: wrong,
-    cost: 1, time: 1, parameters: Riddles.parameters(), speaker: r.speaker, minutes: 1, resolve: c.by, report: c.result,
-    otherwise: c.otherwise } as Operator;
+    return { transition: { id: c.id, name: c.label, parameters: Riddles.parameters(),
+      requires: S.all(call('able', 'actor'), call('at', 'actor', 'site'), call('at', r.speaker, 'site'),
+        call('asks', r.speaker, 'actor'), put),
+      steps: [Transitions.resolved(c.by, r.solved, wrong)], source: { form: 'Riddle', id: r.id } },
+    offer: { description: '', cost: 1, time: 1, speaker: r.speaker, minutes: 1, report: c.result,
+      otherwise: c.otherwise } };
   }
   private static parameters() { return [{ name: 'actor', type: 'group' }, { name: 'site', type: 'place' }]; }
   // wrong(actor), within the riddle, is its own state of having been answered wrong.
@@ -165,6 +179,7 @@ export class Riddles {
         { id: 'solved', said: 'solved', holds: solved }],
       requires: [r.when, r.until, ...r.again ? [r.again.when] : []], effects: r.solved,
       lowered: { rules: [], pursuits: [], objectives: [], entities: [] },
+      ...r.transitions ? { transitions: r.transitions } : {},
       serves: [put, ...r.answers.map(a => S.call(a.id))] });
   }
   private static party(p: Predicate): Predicate {
