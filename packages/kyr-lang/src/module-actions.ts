@@ -36,7 +36,7 @@ export class ModuleActions {
       PersonCalled: PersonParser.PersonCalled, GreetsAgain: PersonParser.GreetsAgain,
       WonderKind: ObjectParser.WonderKind,
       PersonHorizon: PersonParser.PersonHorizon, PersonPeaceable: PersonParser.PersonPeaceable,
-      RuleSays: PersonParser.RuleSays, Seen: M.Seen, TopicOnce: PersonParser.TopicOnly,
+      RuleSays: PersonParser.RuleSays, Seen: M.Seen, TopicOnce: PersonParser.TopicPut,
       TopicTravelling: PersonParser.TopicOnce, RuleOnce: PersonParser.TopicOnce, PersonAgain: PersonParser.PersonAgain,
       Company: M.Company, ItemDecl: M.ItemDecl, PassageKind: M.ThingKind,
       PassagePart_taking: M.Taking, PassagePart_opening: M.Opening,

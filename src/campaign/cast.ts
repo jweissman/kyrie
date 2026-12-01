@@ -20,6 +20,7 @@ export class Cast {
       }
     }
     const authored = new Set(p.authored ?? []);
+    Cast.body(catalog, p, authored);
     const context: Record<string, unknown> = { name: typeof generated.name === 'string' ? generated.name : p.name };
     const provenance: Provenance = { name: typeof generated.name === 'string' ? 'generated' : 'authored' };
     for (const field of this.fields) {
@@ -53,6 +54,14 @@ export class Cast {
       provenance.raceId = p.creature ? 'authored' : 'generated';
     }
     return { id: `${p.id}_person`, context: context as CreatureGenerationContext, gold: 0, provenance };
+  }
+  // What `Device` and `Species` claim (OR-4910): a device is one the catalog keeps (data/catalog/devices.json), set
+  // where it stands and never a creature; a creature is never written as one. A claim the catalog denies is refused.
+  private static body(catalog: ItemCatalog, p: Person, authored: Set<string>) {
+    const device = !!p.raceId && catalog.isBody(p.raceId) && !catalog.isSpecies(p.raceId);
+    if (!authored.has('raceId') || !p.raceId || !!p.device === device) { return; }
+    throw new Error(p.device ? `${p.id}: Device ${p.raceId}, but the catalog keeps no such device; write Species ${p.raceId}`
+      : `${p.id}: Species ${p.raceId}, but a ${p.raceId} is a device, not a creature; write Device ${p.raceId}`);
   }
   // What an author's Creature words mean, on the one way a creature is made (its kind and its variations): a body is
   // the kind; a dragon's lineage and maturity, a golem's material and an adaptation are variations (Deem's creature
