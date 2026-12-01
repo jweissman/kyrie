@@ -41,7 +41,8 @@
    "test/no-throw-s0.test.ts": "the hard scan on s0 (guard-1130: no reachable act throws; every place, every means, each act performed and undone, about three minutes): CI's suite and the night's, its fragment test/small/act-scan",
    "test/no-throw-s4.test.ts": "the hard scan on s4 (guard-1130: no reachable act throws; every place, every means, each act performed and undone, about three minutes): CI's suite and the night's, its fragment test/small/act-scan",
    "test/no-throw-s7.test.ts": "the hard scan on s7 (guard-1130: no reachable act throws; every place, every means, each act performed and undone, about three minutes): CI's suite and the night's, its fragment test/small/act-scan",
-   "test/escape-walks.test.ts": "the escape walkers (guard-1130: each condition escapes.json seeks, made in s0 and s4 installed whole and played on by the gold-follower, the wanderer and the adversary, about two minutes a seed): CI's suite and the night's"
+   "test/escape-walks.test.ts": "the escape walkers (guard-1130: each condition escapes.json seeks, made in s0 and s4 installed whole and played on by the gold-follower, the wanderer and the adversary, about two minutes a seed): CI's suite and the night's",
+   "test/subtitle-census.test.ts": "the words under every row of the golden walk, the three cheap players on s0 and the lives creation offers on s0, against the row's own (about a minute and a half): CI's suite and the night's, never the push lane's ten seconds; its fragment is test/small/row-depths"
   }
  }
 }
