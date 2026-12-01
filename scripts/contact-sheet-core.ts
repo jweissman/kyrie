@@ -61,8 +61,8 @@ export class SheetCore {
       await d.pick(c => /^Ask about the rats in the corn-store/.test(c.label), 'the rats');
       await d.away();
       await d.mode('j');
-      await page.locator('.aim-card .aim-pick').last().click();
-      await page.locator('.journal .keep [data-action="follow"]:not(.shut)').click(); await d.settle();
+      await page.locator('.notes-group[data-kind="matter"] .note-card').last().click();
+      await page.locator('.note-page .keep [data-action="follow"]:not(.shut)').click(); await d.settle();
       for (const place of ['region__s2_u_store', 'region__s2_u_cellar']) { await hour.to(place); }
       await d.pick(c => /light|Light/.test(c.label), 'a light');
       await hour.to('region__s2_u_warren');

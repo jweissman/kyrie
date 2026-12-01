@@ -82,26 +82,26 @@
    and count), ruled in ink on the paper, never a hue; the callings each a row by its figure; a calling's page its leaf,
    a page deep (creation's book's parts: its statbox, its levels, its account and its ways), its rows under it. */
 [data-theme="folio"].book-page .folio-sheet { max-width: 60em; }
-[data-theme="folio"].book-page .book-running { margin: 0 0 6px; font: 500 11px/1.4 var(--do); letter-spacing: .2em;
+[data-theme="folio"]:is(.book-page) .book-running, [data-theme="folio"] .notes-book .book-running { margin: 0 0 6px; font: 500 11px/1.4 var(--do); letter-spacing: .2em;
   text-transform: uppercase; color: var(--dim); }
-[data-theme="folio"].book-page .book-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-[data-theme="folio"].book-page .book-line { margin: 0 0 22px; font: italic 400 16px/1.5 var(--told); color: var(--dim); }
-[data-theme="folio"].book-page .book-sheet { margin: 0 0 26px; max-width: 46em; }
-.book-page .book-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0 0 22px; }
-.book-page .book-card { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px;
+[data-theme="folio"].book-page .book-heading, [data-theme="folio"] .notes-book .book-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+[data-theme="folio"].book-page .book-line, [data-theme="folio"] .notes-book .book-line { margin: 0 0 22px; font: italic 400 16px/1.5 var(--told); color: var(--dim); }
+[data-theme="folio"].book-page .book-sheet, [data-theme="folio"] .notes-book .book-sheet { margin: 0 0 26px; max-width: 46em; }
+:is(.book-page, .notes-book) .book-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0 0 22px; }
+:is(.book-page, .notes-book) .book-card { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px;
   min-height: 150px; padding: 20px 22px 16px; border: 1px solid var(--edge); border-radius: 2px;
   background: var(--choice-ground); color: var(--ink); cursor: pointer; }
-.book-page .book-card:is(:hover, :focus-visible) { background: var(--choice-ground-hot); border-color: var(--edge-strong); }
-.book-page .book-card h2 { margin: 0; font: 300 28px/1.15 var(--do); color: var(--ink); }
-.book-page .book-card p { flex: 1 1 auto; margin: 0; font: 400 15.5px/1.45 var(--told); color: var(--dim); }
-.book-page .book-card-figures { display: flex; flex-wrap: wrap; gap: 8px; color: var(--ink); }
-.book-page .book-card-n { font: 500 11px/1.3 var(--do); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+:is(.book-page, .notes-book) .book-card:is(:hover, :focus-visible) { background: var(--choice-ground-hot); border-color: var(--edge-strong); }
+:is(.book-page, .notes-book) .book-card h2 { margin: 0; font: 300 28px/1.15 var(--do); color: var(--ink); }
+:is(.book-page, .notes-book) .book-card p { flex: 1 1 auto; margin: 0; font: 400 15.5px/1.45 var(--told); color: var(--dim); }
+:is(.book-page, .notes-book) .book-card-figures { display: flex; flex-wrap: wrap; gap: 8px; color: var(--ink); }
+:is(.book-page, .notes-book) .book-card-n { font: 500 11px/1.3 var(--do); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
 [data-theme="folio"].book-page .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--row-gap);
   max-width: var(--menu-rows, 32em); }
 @media (max-width: 640px) {
-  .book-page .book-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .book-page .book-card { min-height: 0; padding: 12px 16px 10px; }
-  .book-page .book-card p { display: none; }
+  :is(.book-page, .notes-book) .book-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  :is(.book-page, .notes-book) .book-card { min-height: 0; padding: 12px 16px 10px; }
+  :is(.book-page, .notes-book) .book-card p { display: none; }
 }
 
 /* Into the Book from the dark world, a quiet ease (OR-1119, the second review: the cut from a dark scene to the lit
@@ -110,3 +110,22 @@
 @keyframes leaf-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 [data-theme="folio"] .folio-leaf { animation: leaf-up 220ms var(--ease) both; }
 @media (prefers-reduced-motion: reduce) { [data-theme="folio"] .folio-leaf { animation: none; } }
+
+/* Your notes as your own encyclopedia (Notebook, OR-5141): the encyclopedia's equipment above (its running head, its
+   heading and line, its cards), a group of cards to a kind, each card a note's kicker, heading and line, smaller than
+   the four's; a note's page its words a reading measure wide, how each was learned a caption under it. */
+[data-theme="folio"] .notes-book .notes-group { margin: 0 0 6px; }
+[data-theme="folio"] .notes-book .notes-group > .book-running { margin: 18px 0 10px; }
+.notes-book .book-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 12px; margin: 0 0 12px; }
+.notes-book .note-card { min-height: 0; gap: 4px; padding: 14px 18px 12px; }
+.notes-book .note-card h2 { font: 400 22px/1.2 var(--do); }
+.notes-book .note-card p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 15px; }
+.notes-book .note-card.followed { border-color: var(--edge-strong); }
+.notes-book .note-facts p { margin: 0 0 14px; font: 400 18px/1.55 var(--told); color: var(--ink); }
+.notes-book .note-facts .how { display: block; margin-top: 2px; font: 400 13px/1.4 var(--do); color: var(--dim); }
+.notes-book .note-parts { list-style: none; margin: 0 0 14px; padding: 0; font: 400 16px/1.5 var(--told); color: var(--dim); }
+.notes-book .note-parts li[data-done] { text-decoration: line-through; text-decoration-color: var(--edge); }
+@media (max-width: 640px) {
+  .notes-book .note-card p { display: -webkit-box; }
+}

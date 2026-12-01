@@ -353,7 +353,8 @@
        "feature": "undertakings",
        "pins": [
         "Interface › Journal and recap",
-        "Interface › The first day's load"
+        "Interface › The first day's load",
+        "Interface › Your notes, your encyclopedia"
        ],
        "words": [
         "notes",
@@ -2169,7 +2170,8 @@
         "the hole, staged",
         "the hole, opened in the reference country",
         "the ravine, staged",
-        "the ravine, opened where the arcology stands"
+        "the ravine, opened where the arcology stands",
+        "Interface › Notices go to the log"
        ],
        "words": [
         "opening",

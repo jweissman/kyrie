@@ -17,8 +17,8 @@ export class ActionCensus {
       + 'conversation (the settled resting scene, M19; OR-38 decided)'],
     ['.book-head .quiet-word', "the Book's way back, the header's one way back (OR-38 decided)"],
     ['input[data-field="name"]', 'writing your own name'],
-    ['.aim-card .aim-pick', 'an aim considered, which the Notes\' one menu acts on (a presentation gesture, as a cell chosen '
-      + 'on the map is)'],
+    ['.note-card', 'a note of your own encyclopedia, opened to its page (Notebook, OR-5141: a presentation gesture, as a '
+      + 'cell chosen on the map is)'],
     ['.fight .status .quiet-word', 'the fight so far, a disclosure (ruling 1)'],
     ['.sky-out', "the sky's way back to the twelve from a sign drawn up, shown only while one is (OR-89, the owner's: a "
       + 'gesture of the instrument, as Escape and a touch on the open sky are; page-controls names it)'],

@@ -1,8 +1,7 @@
-import { News } from './news';
 import type { Entry, Frame } from '../../src/creation/protocol';
 import type { Screen } from '../../src/ui/screen-types';
 import type { ReaderApp } from './reader-app';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChoiceRow } from './stage/choice-row';
 import { Words } from '../../src/presentation/words';
 import { StorySearch } from './story-search';
@@ -10,18 +9,13 @@ import { Told } from './stage/told';
 import { Typography } from '../../src/presentation/typography';
 import { CharacterPage } from './character-page';
 import { BoardField } from './board-field';
-import { Aims } from './aims';
 import { PackGrid } from './pack-grid';
-import { Followed } from './followed';
-import { AimNear } from './aim-near';
 import { PageFrame } from './page-frame';
-import { Surfaces } from '../../src/presentation/surfaces';
+import { Notebook, type Note, type NoteRow } from '../../src/frame/notebook';
 
 // What takes the right-hand side's place when asked for: your notes (what is unfinished, what you know, and how sure
 // you can be of it), the story so far, what you carry, the company. The book's head goes back to what is here (a back
 // of its own under the head made two: play 7); the world stays.
-// An aim as the notes list it: by its id where the company holds it; a deadline is only said.
-interface Held { id?: string; text: string }
 export class Sheet {
   static View({ app }: { app: ReaderApp }) {
     const s = app.state, frame = s.frame!, screen = frame.screen;
@@ -33,45 +27,85 @@ export class Sheet {
       </section>
     );
   }
-  // The notes as a journal, in layers (the cold review's REV-18 and REV-24): what is followed, then everything else the
-  // company could take up, in sight; beside each other, what it has heard of and not yet seen, and what it knows;
-  // under them what it has seen through. Nothing folded (Mission 20: both cold players found aims piled up behind a
-  // fold and what was done lingering among the leads; the owner's M19 notes asked for no stacks of disclosures).
-  // One menu (the owner, 16 November night): the aims are what the page tells, one considered at a time by the hand
-  // or the keys, as a step of a life's choices are; the menu does what can be done with it (follow it, see its place on
-  // the map), then keeps or leaves the game. Each aim had carried a menu of its own.
+  // Your notes as your own encyclopedia (Notebook, OR-5141: the owner's play, 1 December, "Notes is incomprehensible.
+  // The first action is 'Follow this' but — follow what?"): the engine's pages of what the company has learned, held
+  // up as the encyclopedia holds up its four (the folio's book cards: its running head, its heading and line, a card
+  // each), a group to a kind (what it means to do, people, places, what it has heard and seen, what it has seen
+  // through); a card opened is that note's page, a page deep (what is known of it and how, its parts), its rows the
+  // engine's, each naming what it acts on, and its way back. Which card is open is the page's gesture (a presentation
+  // choice, as a cell chosen on the map is); Escape goes back to the cards.
   static Journal({ app, frame }: { app: ReaderApp; frame: Frame }) {
-    const screen = frame.screen, facts = screen.knowledge.filter(k => !screen.objectives.includes(k.text));
-    const leads = facts.filter(k => k.kind === 'reported'), known = facts.filter(k => k.kind !== 'reported');
-    const all = Sheet.listed(app), [picked, pick] = useState<string>();
-    const aim = all.find(a => Sheet.key(a) === picked) ?? all[0];
+    const notes = frame.question?.books?.notes, [open, opened] = useState<string>();
+    const note = Notebook.all(notes).find(n => n.id === open);
+    useEffect(() => {
+      if (!note) { return undefined; }
+      const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); opened(undefined); } };
+      window.addEventListener('keydown', key, true);
+      return () => window.removeEventListener('keydown', key, true);
+    });
+    if (note) { return <Sheet.Note app={app} note={note} back={() => opened(undefined)} />; }
+    const fresh = new Set((app.state.reading ?? []).map(i => i.text));
     return (
-      <article className="journal" data-region="knowledge">
-        <h2>Notes</h2>
-        <News.Read items={app.state.reading ?? []} />
-        <section className="notes-aims">
-          <h3>What you mean to do</h3>
-          {screen.objectives.length || screen.deadlines.length ? <Sheet.Aims app={app} picked={aim && Sheet.key(aim)}
-            pick={pick} /> : <p className="none">
-            {Sheet.idle(screen, facts)}</p>}
-        </section>
-        {(leads.length > 0 || known.length > 0) && <div className="notes-columns">
-          {leads.length > 0 && <section data-region="leads"><h3>Told you, not yet seen for yourself</h3>
-            <Sheet.Facts list={leads} /></section>}
-          {known.length > 0 && <section className="known" data-region="known"><h3>What you know</h3>
-            <Sheet.Facts list={known} /></section>}
-        </div>}
-        {(screen.deeds?.length ?? 0) > 0 && <section className="deeds" data-region="deeds"><h3>Deeds</h3>
-          <ul>{screen.deeds!.map(d => <li key={d.id}><b>{d.title}</b> {Typography.curl(d.text)}</li>)}</ul></section>}
-        {screen.done.length > 0 && <section className="done" data-region="done"><h3>Seen through</h3>
-          <ul>{screen.done.map(d => <li key={d}>{Typography.curl(d)}</li>)}</ul></section>}
-        {!facts.length && <p className="none">You know nothing here yet but what you see.</p>}
-        <ol {...PageFrame.slot('menu')} className="led keep" aria-label="What can be done">
-          {aim && <Sheet.AimActs app={app} aim={aim} />}
-          <Sheet.Kept app={app} />
+      <article className="journal notes-book" data-region="knowledge">
+        <p className="book-running">Your encyclopedia</p>
+        <h1 className="book-heading">{notes?.ask ?? Notebook.ask}</h1>
+        {notes && <p className="book-line">{notes.line}</p>}
+        {/* The cards are the page's menu, as the encyclopedia's four are (BookPage), the book's own rows under them. */}
+        <div {...PageFrame.slot('menu')} className="notes-menu">
+          {notes?.groups.map(g => <section key={g.kind} className="notes-group" data-kind={g.kind}
+            aria-label={g.title}>
+            <h2 className="book-running">{g.title}</h2>
+            <nav className="book-cards">{g.notes.map(n => <Sheet.Card key={n.id} note={n} open={opened}
+              fresh={n.facts.some(f => fresh.has(f.text))} />)}</nav>
+          </section>)}
+          <ol className="led keep" aria-label="What can be done">
+            <Sheet.Kept app={app} />
+          </ol>
+        </div>
+      </article>
+    );
+  }
+  // A note's card: the word it stands under, its heading, its line, and whether it is new since the notes were last
+  // read (a word, never a count or a colour); pressed, its page.
+  static Card({ note: n, open, fresh }: { note: Note; open: (id: string) => void; fresh: boolean }) {
+    return <button type="button" className={`book-card note-card${n.followed ? ' followed' : ''}`} data-nav
+      data-action="note" data-note={n.id} onClick={() => open(n.id)}>
+      <span className="book-card-n">{Typography.curl(n.kicker)}{fresh ? ' · new' : ''}</span>
+      <h2>{Typography.curl(n.title)}</h2>
+      {n.say && <p>{Typography.curl(n.say)}</p>}
+    </button>;
+  }
+  // A note's page: its heading, the word it stands under, what is known of it (each with how), its parts, and its
+  // rows, the engine's: follow it by name, see its place on the map, and back to the notes.
+  static Note({ app, note: n, back }: { app: ReaderApp; note: Note; back: () => void }) {
+    return (
+      <article className="journal notes-book note-page" data-region="note" data-note={n.id}>
+        <p className="book-running">{Typography.curl(`Your encyclopedia · ${Notebook.titles[n.kind]}`)}</p>
+        <h1 className="book-heading">{Typography.curl(n.title)}</h1>
+        <p className="book-line">{Typography.curl(n.kicker)}</p>
+        <div className="book-sheet note-facts">
+          {n.facts.map(f => <p key={f.text}>{Typography.curl(f.text)}
+            {f.how && <span className="how">{Typography.curl(f.how)}</span>}</p>)}
+          {n.parts && <ul className="note-parts">{n.parts.map(p => <li key={p.text} data-done={p.done || undefined}>
+            {Typography.curl(Sheet.part(p))}</li>)}</ul>}
+        </div>
+        <ol {...PageFrame.slot('menu')} className="led keep" aria-label={`What can be done: ${n.title}`}>
+          {n.rows.map(r => <li key={r.id}><Sheet.NoteRow app={app} row={r} back={back} /></li>)}
         </ol>
       </article>
     );
+  }
+  // A row of a note's page as the engine gives it: an act taken as any is, the map opened on a place, or back.
+  // Following is a choice made, not an opportunity: the chosen mark, no Atlas gold (the trust contracts).
+  static NoteRow({ app, row, back }: { app: ReaderApp; row: NoteRow; back: () => void }) {
+    const act = row.act, screen = app.state.frame?.screen;
+    const go = act.kind === 'back' ? back : act.kind === 'follow'
+      ? () => { void Sheet.take(app, act.command); }
+      : () => { if (screen) { app.chart(Sheet.charted(screen, act.place)); } };
+    return <ChoiceRow.Button className={act.kind === 'follow' ? 'follow' : act.kind === 'chart' ? 'on-map' : 'note-back'}
+      data={{ action: act.kind === 'back' ? 'note-back' : act.kind, ...act.kind === 'chart' ? { id: act.place } : {} }}
+      {...act.kind === 'follow' && act.command ? { act: act.command } : {}} shut={!!row.shut}
+      plain={row.chosen ? 'chosen' : 'neutral'} label={Typography.curl(row.label)} onClick={go} />;
   }
   // The book's own rows, on its notes or, with no journal, on the company's one page (CompanyGoals): a save file, and
   // the game paused (OR-300): Options, its settings and Return to title, where this game stays kept for Continue and a
@@ -86,103 +120,18 @@ export class Sheet {
   }
   // Options over the game, paused: the sheet put away beneath it, and back to it as it stood.
   static options(app: ReaderApp) { app.setState({ phase: 'options', view: 'here' }); }
-  // Notes, each with how it is known (seen, heard and since seen, known before).
-  static Facts({ list }: { list: Screen['knowledge'] }) {
-    return <ul>{list.map(k => <li key={k.text}>{k.text}{k.how && <span className="how"> — {k.how}</span>}</li>)}</ul>;
-  }
-  // An aim, and, when it names somewhere the company knows the way to, setting out for it there: the notes had been a
-  // document of bullets (the owner's interim report).
-  // The aim followed first, then the rest as the company took them up.
-  // Each by its id where the company holds it (a deadline is only said), followed by that id.
-  private static ordered(app: ReaderApp, aims: Held[]): Held[] {
-    const followed = app.state.frame && Followed.held(app.state.frame.screen);
-    const first = aims.find(a => a.id !== undefined && a.id === followed);
-    return first ? [first, ...aims.filter(a => a !== first)] : aims;
-  }
-  // The aim followed, large; the rest under it, smaller, each a line with its own touches, so that a company newly come
-  // is not handed ten things at once as equals (the owner, 4 November), and none of them is behind a fold.
-  // The rest under it by where they are, so that what is to hand reads apart from what is only told of further off: a
-  // cold player had about ten aims within minutes of talking to Tuck, as equals (Mission 20's second round). The aims'
-  // places hold what they lie in (see Undertakings.places), so a job in the town names the town.
-  static listed(app: ReaderApp): Held[] {
-    const screen = app.state.frame!.screen, held: Held[] = screen.aims?.map(a => ({ id: a.id, text: a.text }))
-      ?? screen.objectives.map(text => ({ text }));
-    return Sheet.ordered(app, [...screen.deadlines.map(text => ({ text })), ...held]);
-  }
-  static key(aim: Held): string { return aim.id ?? aim.text; }
-  static stories(titles: (string | undefined)[]): string[] { return [...new Set(titles.filter(t => t !== undefined))]; }
-  static Aims({ app, picked, pick }: { app: ReaderApp; picked?: string; pick: (key: string) => void }) {
-    const screen = app.state.frame!.screen, [first, ...rest] = Sheet.listed(app);
-    const card = (aim: Held) => <Sheet.Aim key={Sheet.key(aim)} app={app} aim={aim} picked={picked === Sheet.key(aim)}
-      pick={pick} />;
-    // Each story's aims under its title, then the rest (the owner, 18 November, OR-74: stories apart from simple aims).
-    // The first's own story's other aims go under it, its title said once above it.
-    const story = (aim?: Held) => aim && Sheet.held(app, aim)?.story?.title, own = story(first);
-    const told = Sheet.stories(rest.map(story)).filter(t => t !== own), mine = own ? rest.filter(o => story(o) === own) : [];
-    const loose = rest.filter(o => !story(o)), town = AimNear.town(screen);
-    const here = loose.filter(o => town && AimNear.near(screen, o.id ? { id: o.id } : o.text));
-    const far = loose.filter(o => !here.includes(o));
-    return <>
-      {own && <p className="aims-story kicker">{Typography.curl(own)}</p>}
-      <ul className="aims">{card(first!)}</ul>
-      {mine.length > 0 && <ul className="aims rest">{mine.map(card)}</ul>}
-      {told.map(t => <div key={t} className="aims-more story"><h3>{Typography.curl(t)}</h3>
-        <ul className="aims rest">{rest.filter(o => story(o) === t).map(card)}</ul></div>)}
-      {here.length > 0 && <div className="aims-more"><h3>{Typography.curl(`To hand in ${town!.name}`)}</h3>
-        <ul className="aims rest">{here.map(card)}</ul></div>}
-      {far.length > 0 && <div className="aims-more"><h3>{town ? 'Further off' : 'You could also take up'}</h3>
-        <ul className="aims rest">{far.map(card)}</ul></div>}
-    </>;
-  }
-  // An aim, to follow or not, and where it names a place the company knows, that place on the map: going anywhere is the
-  // map's (the owner, 4 November: no setting out from any page but the world map's).
   // An aim chosen to follow: the action the observation offers for it (Screen.aims[].follow), done as any act is.
   static take(app: ReaderApp, command?: string): Promise<void> {
     return command ? app.take(command) : Promise.resolve();
-  }
-  // An aim as the notes tell it, considered by the hand or the keys (the menu acts on it): a presentation gesture, as a
-  // cell chosen on the map is, never an act.
-  static Aim({ app, aim, picked, pick }: { app: ReaderApp; aim: Held; picked: boolean; pick: (key: string) => void }) {
-    const held = Sheet.held(app, aim), about = held?.about ?? [], key = Sheet.key(aim);
-    return <li className={`aim-card${held?.followed ? ' followed' : ''}`} data-considered={picked || undefined}>
-      <button type="button" className="aim-pick" data-action="consider-aim" aria-pressed={picked} onClick={() => pick(key)}
-        onMouseEnter={() => pick(key)} onFocus={() => pick(key)}>{Typography.curl(aim.text)}
-        {about.map(t => <small key={t} className="aim-about">{Typography.curl(t)}</small>)}
-        {(held?.parts ?? []).map(p => <small key={p.text} className="aim-part" data-done={p.done || undefined}>
-          {Typography.curl(Sheet.part(p))}</small>)}</button></li>;
   }
   // A part of the aim, said done in words, never by colour alone (OR-468).
   static part(p: { text: string; done: boolean }): string {
     const said = p.text.charAt(0).toUpperCase() + p.text.slice(1);
     return p.done ? `${said}: done.` : `${said}.`;
   }
-  private static held(app: ReaderApp, aim: Held) {
-    return aim.id === undefined ? undefined : app.state.frame?.screen.aims?.find(a => a.id === aim.id);
-  }
-  // What can be done with the aim considered: follow it, and where it names a place the company knows, that place on
-  // the map: going anywhere is the map's (the owner, 4 November: no setting out from any page but the world map's).
-  static AimActs({ app, aim }: { app: ReaderApp; aim: Held }) {
-    const screen = app.state.frame?.screen, held = Sheet.held(app, aim), following = !!held?.followed;
-    const place = screen && Aims.named(screen, screen.destinations ?? [], aim.text);
-    return <>
-      <li><ChoiceRow.Button className="follow" data={{ action: 'follow' }} act={held?.follow} shut={following || !held?.follow}
-        // Following is a choice made, not an opportunity: the chosen mark, no Atlas gold (the trust contracts).
-        onClick={() => { void Sheet.take(app, held?.follow); }} plain={following ? 'chosen' : 'neutral'}
-        label={following ? 'Following' : 'Follow this'} /></li>
-      {place && Surfaces.has(screen, 'the_map') && <li><ChoiceRow.Button className="on-map" data={{ action: 'aim-map', id: place.id }} plain="neutral"
-        label={`${place.name}, on the map`}
-        onClick={() => { void Sheet.take(app, held?.follow).then(() => app.chart(Sheet.charted(screen, place.id))); }} /></li>}
-    </>;
-  }
   // A place as the map knows it (its mark, its town, or the hex it lies in: see BoardField.whither).
   static charted(screen: Screen, id: string): string {
     return screen.region?.land ? BoardField.whither(screen.region, id) ?? id : id;
-  }
-  // Nothing asked: yet, or any more, now something has been seen through; and what has been heard of is there to
-  // follow (the follow-up review read "Nothing is asked of you yet" over a family's story finished and a hall heard of).
-  private static idle(screen: Screen, facts: Screen['knowledge']): string {
-    const heard = facts.some(k => k.kind === 'reported') ? ', but what you have heard of is yours to follow' : '';
-    return `${screen.done.length ? 'Nothing more is asked of you' : 'Nothing is asked of you yet'}${heard}.`;
   }
   // The story as asked for, and whatever has happened since it came.
   static whole(story: Entry[] | undefined, recent: Entry[]): Entry[] {

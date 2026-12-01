@@ -17,6 +17,8 @@ class Census {
   static readonly presentation = new Set(['lens', 'lens-page', 'back', 'back-to-place', 'back-to-map', 'book', 'mode',
     'close', 'journey', 'map-nearer', 'map-further', 'map-here', 'map-place', 'map-unchoose', 'dismiss',
     'help', 'sheet', 'tab', 'details', 'unfold', 'explore', 'export', 'title', 'put-away-map', 'consider-aim',
+    // A note of your own encyclopedia opened, its way back, and its place on the map (Notebook, OR-5141).
+    'note', 'note-back', 'chart',
     // A place viewed on the map, and a thing or a riddle's words focused in a lens: attention (OR-62, OR-59); the
     // map's places turned a page (More places…, OR-152), as a lens's are.
     'map-view', 'focus', 'defocus', 'more-places',

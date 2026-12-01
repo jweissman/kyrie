@@ -56,3 +56,18 @@ Feature: Notes, journal and recap
       Why Behind the World): "Human-readable stories out of raw simulation state"
     Note: crosses II lore and VI moment-replayed
     When: M22-beta, feature map
+
+  Scenario: composes a page for each matter, person and word the company has learned, and no more
+    Spec: test/features/interface/your-encyclopedia.pin.test.ts
+    In: Interface › Your notes, your encyclopedia
+    Test: composes a page for each matter, person and word the company has learned, and no more
+
+  Scenario: names what every row acts on: no Follow this, the map only once earned, and each page its way back
+    Spec: test/features/interface/your-encyclopedia.pin.test.ts
+    In: Interface › Your notes, your encyclopedia
+    Test: names what every row acts on: no Follow this, the map only once earned, and each page its way back
+
+  Scenario: draws them as the encyclopedia's cards, with no row of the page's own but the book's
+    Spec: test/features/interface/your-encyclopedia.pin.test.ts
+    In: Interface › Your notes, your encyclopedia
+    Test: draws them as the encyclopedia's cards, with no row of the page's own but the book's

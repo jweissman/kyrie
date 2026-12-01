@@ -10,18 +10,21 @@ import { Sheet } from './sheet';
 // full and the story so far are the journal's, a scholar's or a scribe's (Surfaces).
 export class CompanyGoals {
   static View({ app }: { app: ReaderApp }) {
-    const screen = app.state.frame!.screen, [first, ...rest] = Sheet.listed(app), deeds = screen.deeds ?? [];
+    const frame = app.state.frame!, screen = frame.screen, deeds = screen.deeds ?? [];
+    const matters = frame.question?.books?.notes.groups.find(g => g.kind === 'matter')?.notes ?? [];
+    // The first matter's own rows (following it by its name, its place on the map), never its way back.
+    const rows = matters[0]?.rows.filter(r => r.act.kind !== 'back') ?? [];
     return (
       <section className="company-goals" data-region="goals" aria-label="Goals and deeds">
         <section className="notes-aims"><h3>What you mean to do</h3>
-          {first ? <ul className="aims">{[first, ...rest].map(aim => <li key={Sheet.key(aim)}
-            className={`aim-card${aim === first ? ' followed' : ''}`}>{Typography.curl(aim.text)}</li>)}</ul>
+          {matters.length ? <ul className="aims">{matters.map((n, i) => <li key={n.id}
+            className={`aim-card${i === 0 ? ' followed' : ''}`}>{Typography.curl(n.facts[0]?.text ?? n.title)}</li>)}</ul>
             : <p className="none">{screen.done.length ? 'Nothing more is asked of you.' : 'Nothing is asked of you yet.'}</p>}
         </section>
         {deeds.length > 0 && <section className="deeds" data-region="deeds"><h3>Deeds</h3>
           <ul>{deeds.map(d => <li key={d.id}><b>{d.title}</b> {Typography.curl(d.text)}</li>)}</ul></section>}
         <ol {...PageFrame.slot('menu')} className="led keep" aria-label="What can be done">
-          {first && <Sheet.AimActs app={app} aim={first} />}
+          {rows.map(r => <li key={r.id}><Sheet.NoteRow app={app} row={r} back={() => undefined} /></li>)}
           <Sheet.Kept app={app} />
         </ol>
       </section>

@@ -79,8 +79,8 @@ export class SheetHour {
     await d.away();
     // The job taken up, followed from the notes, as the safe zone's walk follows it.
     await d.mode('j');
-    await page.locator('.aim-card .aim-pick').last().click();
-    await page.locator('.journal .keep [data-action="follow"]:not(.shut)').click(); await d.settle();
+    await page.locator('.notes-group[data-kind="matter"] .note-card').last().click();
+    await page.locator('.note-page .keep [data-action="follow"]:not(.shut)').click(); await d.settle();
   }
   async fight(): Promise<void> {
     const { page, d, cam } = this;

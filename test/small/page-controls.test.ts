@@ -34,7 +34,8 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/route-card.tsx': [['map-unchoose', 'map']],
   'web/reader/map-view.tsx': [['close', 'map']],
   'web/reader/stage/book-stage.tsx': [['back', 'book'], ['country', 'map']],
-  'web/reader/sheet.tsx': [['consider-aim', 'book']],
+  // A note's card of your own encyclopedia, which opens its page (Notebook, OR-5141): the book's own, as an entry is.
+  'web/reader/sheet.tsx': [['note', 'book']],
   'web/reader/pack-grid.tsx': [['consider-item', 'book']],
   'web/reader/character-page.tsx': [['ability', 'book']],
   'web/reader/encyclopedia-overlay.tsx': [['close-entry', 'book']],
@@ -87,7 +88,8 @@ const rows: Record<string, string[]> = {
   // Options: the engine's page, every row by its own id (OpeningPages.options, OR-382).
   'web/reader/options-page.tsx': ['action'],
   // Leaving: a save file, and Options (the game paused, Return to title there: OR-300).
-  'web/reader/sheet.tsx': ['export', 'options', 'follow', 'aim-map'],
+  // And a note's page's rows, the engine's (Notebook, OR-5141), each by its act: follow it, its place on the map, back.
+  'web/reader/sheet.tsx': ['export', 'options', 'action'],
   'web/reader/stage/at-hand.tsx': ['pick'],
   'web/reader/stage/attention.tsx': ['pick', 'lens-page'],
   // The end of a life: the engine's page, every row by its own id (EndingPage, OR-2416).

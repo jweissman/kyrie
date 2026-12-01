@@ -4251,6 +4251,50 @@
         ]
        ]
       }
+     },
+     "notes": {
+      "ask": "Notes",
+      "line": "What you have learned, and what you mean to do. Each a page of your own.",
+      "groups": [
+       {
+        "kind": "matter",
+        "title": "What you mean to do",
+        "notes": [
+         {
+          "id": "t__barrow_seen",
+          "kind": "matter",
+          "title": "Go up to the barrow on the hill",
+          "kicker": "An aim",
+          "facts": [
+           {
+            "text": "Go up to the barrow on the hill."
+           }
+          ],
+          "rows": [
+           {
+            "id": "notes:follow:t__barrow_seen",
+            "label": "Follow Go up to the barrow on the hill",
+            "act": {
+             "kind": "follow",
+             "command": "follow:t__barrow_seen"
+            }
+           },
+           {
+            "id": "notes:back",
+            "label": "Back to your notes",
+            "act": {
+             "kind": "back"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "hints": {
+       "theme": "folio",
+       "present": "cards"
+      }
      }
     }
    }
@@ -8595,6 +8639,53 @@
          "t__party_1__candle"
         ]
        ]
+      }
+     },
+     "notes": {
+      "ask": "Notes",
+      "line": "What you have learned, and what you mean to do. Each a page of your own.",
+      "groups": [
+       {
+        "kind": "matter",
+        "title": "What you mean to do",
+        "notes": [
+         {
+          "id": "t__barrow_seen",
+          "kind": "matter",
+          "title": "Go up to the barrow on the hill",
+          "kicker": "Followed",
+          "facts": [
+           {
+            "text": "Go up to the barrow on the hill."
+           }
+          ],
+          "rows": [
+           {
+            "id": "notes:follow:t__barrow_seen",
+            "label": "Following Go up to the barrow on the hill",
+            "act": {
+             "kind": "follow",
+             "command": ""
+            },
+            "shut": true,
+            "chosen": true
+           },
+           {
+            "id": "notes:back",
+            "label": "Back to your notes",
+            "act": {
+             "kind": "back"
+            }
+           }
+          ],
+          "followed": true
+         }
+        ]
+       }
+      ],
+      "hints": {
+       "theme": "folio",
+       "present": "cards"
       }
      }
     }
@@ -13049,6 +13140,53 @@
          "t__party_1__candle"
         ]
        ]
+      }
+     },
+     "notes": {
+      "ask": "Notes",
+      "line": "What you have learned, and what you mean to do. Each a page of your own.",
+      "groups": [
+       {
+        "kind": "matter",
+        "title": "What you mean to do",
+        "notes": [
+         {
+          "id": "t__barrow_seen",
+          "kind": "matter",
+          "title": "Go up to the barrow on the hill",
+          "kicker": "Followed",
+          "facts": [
+           {
+            "text": "Go up to the barrow on the hill."
+           }
+          ],
+          "rows": [
+           {
+            "id": "notes:follow:t__barrow_seen",
+            "label": "Following Go up to the barrow on the hill",
+            "act": {
+             "kind": "follow",
+             "command": ""
+            },
+            "shut": true,
+            "chosen": true
+           },
+           {
+            "id": "notes:back",
+            "label": "Back to your notes",
+            "act": {
+             "kind": "back"
+            }
+           }
+          ],
+          "followed": true
+         }
+        ]
+       }
+      ],
+      "hints": {
+       "theme": "folio",
+       "present": "cards"
       }
      }
     }
@@ -17545,6 +17683,53 @@
          "t__party_1__candle"
         ]
        ]
+      }
+     },
+     "notes": {
+      "ask": "Notes",
+      "line": "What you have learned, and what you mean to do. Each a page of your own.",
+      "groups": [
+       {
+        "kind": "matter",
+        "title": "What you mean to do",
+        "notes": [
+         {
+          "id": "t__barrow_seen",
+          "kind": "matter",
+          "title": "Go up to the barrow on the hill",
+          "kicker": "Followed",
+          "facts": [
+           {
+            "text": "Go up to the barrow on the hill."
+           }
+          ],
+          "rows": [
+           {
+            "id": "notes:follow:t__barrow_seen",
+            "label": "Following Go up to the barrow on the hill",
+            "act": {
+             "kind": "follow",
+             "command": ""
+            },
+            "shut": true,
+            "chosen": true
+           },
+           {
+            "id": "notes:back",
+            "label": "Back to your notes",
+            "act": {
+             "kind": "back"
+            }
+           }
+          ],
+          "followed": true
+         }
+        ]
+       }
+      ],
+      "hints": {
+       "theme": "folio",
+       "present": "cards"
       }
      }
     }

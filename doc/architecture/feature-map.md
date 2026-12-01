@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 572 pins (541 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 895 live rows, 300 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 575 pins (544 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 895 live rows, 300 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -293,9 +293,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-4041 P2: The tally-board's jobs drawn from more kinds than four (a rope fixed at a stair, a cache carried…
   - requirement OR-4441 P1: The rescued delver's word (the others went on to the king's door) made the third expedition's…
   - direction OR-4442 P2: AimAdvances.match passes over a wait whose arguments are all variables (posted(?j), taken(?j)), so…
-- **Notes, journal and recap** · represented · 1 met · 5 wanted · 0 defects
+- **Notes, journal and recap** · represented · 4 met · 5 wanted · 0 defects
   - ✓ holds the Notes to what still holds, the aims few, and far news to one question a person
   - ○ the notes hold the open threads and the decisions taken, and say what happened since a return
+  - ✓ composes a page for each matter, person and word the company has learned, and no more
+  - ✓ names what every row acts on: no Follow this, the map only once earned, and each page its way back
+  - ✓ draws them as the encyclopedia's cards, with no row of the page's own but the book's
   - requirement OA-10 P2: Review U2, evidence with identity and provenance: an undertaking records what is known, who or…
   - requirement OR-346 P2: Notes, journal and recap: the capability as its pins hold it (holds the Notes to what still holds,…
   - direction US-13 P2: Semantic enrichment: history transitions, structural constructs, notes as evidence, dramatic…
@@ -1068,6 +1071,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-3950 P2: The creation brief's rare draws (catfolk's, Omniscience, the Knight of faith) placed by the…
   - requirement OR-4573 P2: An aristocrat set out by address takes no heroic calling either: creation makes the aristocrat a…
 - **Openings** · represented · 23 met · 5 wanted · 2 defects
+  - ✓ keeps the first goal as the opening's note in the log
+  - ✓ says no first goal on any page of the opening
+  - ✓ fades nothing that informs in: the opening's words, a thing seen through and a level gained come at once
   - ✓ has a drover's lad for the drover, and a bailiff's man for the debtor, each willing to come
   - ✓ holds its beats, by act, in the strict grounds
   - ✓ is begun only when asked: the country keeps its own start

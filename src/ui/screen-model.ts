@@ -27,6 +27,7 @@ import { Services } from './services'; import { Headings } from './headings'; im
 import { Seats } from '../world/seats'; import { TalkWeight } from '../presentation/talk-weight';
 import { Stakes } from './stakes'; import { Quarters } from './quarters'; import { TownPlan } from './town-plan'; import { Undertakings } from '../presentation/undertakings';
 import type { Act, ItemRow, MemberRow, Screen, TargetRow } from './screen-types';
+import { ScreenKnowledge } from './screen-knowledge';
 import { Deeds } from '../presentation/deeds';
 import { BondsShown } from './bonds-shown';
 import { ScreenPrices } from './screen-prices';
@@ -93,7 +94,7 @@ export class ScreenModel {
         rations: view.resources?.find(r => r.id === 'rations')?.amount ?? 0,
         other: (view.resources ?? []).filter(r => !['gold', 'rations'].includes(r.id) && r.amount > 0)
           .map(r => `${r.amount} ${r.name}`), ...CanonInstall.currency(campaign.module) },
-      knowledge: this.knowledge(view), ...Deeds.seen(campaign, view), ...BondsShown.shown(campaign),
+      knowledge: this.knowledge(view, world, names), ...Deeds.seen(campaign, view), ...BondsShown.shown(campaign),
       surfaces: Earned.of(world, campaign.playerActor),
       deadlines: view.deadlines.map(d => `${d.pressure}: ${FictionalTime.at(d.at)}${d.passed ? ' (passed)' : ''}`),
       capabilities: (view.capabilities ?? []).map(c => `${c.name} — ${c.providers.join(', ')}`),
@@ -157,11 +158,10 @@ export class ScreenModel {
         acts, companion: true };
     });
   }
-  // What the company knows, newest first, with how it knows it: seen, found in something, told by someone, or known
-  // before the story began (where the errand is bound: what the letter says).
-  private static knowledge(view: PlayerSnapshot): Screen['knowledge'] {
+  // What the company knows, newest first, with how (seen, found, told, or known before: what the letter says).
+  private static knowledge(view: PlayerSnapshot, world: World, names: KnownNames): Screen['knowledge'] {
     return [...view.knowledge].sort((a, b) => (b.at ?? -1) - (a.at ?? -1)).map(k => ({
-      text: FictionalTime.prose(k.text), how: [k.source === 'seen' ? 'you saw it' : k.source === 'did' ? 'you did it'
+      ...ScreenKnowledge.about(world, names, k.id), text: FictionalTime.prose(k.text), how: [k.source === 'seen' ? 'you saw it' : k.source === 'did' ? 'you did it'
         : k.source === 'found' ? `from ${k.from ?? 'what you found'}`
         : k.source === 'read' ? `as ${k.from ?? 'what is written'} has it`
         : k.source === 'heard' ? `${k.from ?? 'someone'}${k.from?.includes(', ') ? ',' : ''} told you` : '',

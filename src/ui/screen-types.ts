@@ -220,7 +220,9 @@ export interface Screen {
   bonds?: BondRow[];
   // What the company knows, newest first, each with how it came to know it ("Agnes told you", "you saw it") and when.
   // What the company knows, and how sure it can be: seen or found for itself, heard and since borne out, or only heard.
-  knowledge: { text: string; how: string; kind: 'seen' | 'confirmed' | 'reported' | 'known' }[];
+  // about: whom and where it names, by reference (never by searching its words), as the company names them: what the
+  // Notes file it under, a person's or a place's page of your own encyclopedia (Notebook, OR-5141).
+  knowledge: { text: string; how: string; kind: 'seen' | 'confirmed' | 'reported' | 'known'; about?: Named[] }[];
   // What the company has seen through, and when (see SeenThrough).
   done: string[];
   // What the company has done that the game remembers, once each (see Deeds).
@@ -430,3 +432,5 @@ export interface CombatantRow {
   // For a member of the company: their portrait, as on their page (see MemberRow).
   face?: Face;
 }
+// Someone or somewhere the company's knowledge names, as it names them.
+export interface Named { id: string; name: string; kind: 'person' | 'place' }

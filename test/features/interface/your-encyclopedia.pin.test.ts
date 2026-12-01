@@ -1,0 +1,57 @@
+import { describe, expect, it } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Notebook } from '../../../src/frame/notebook';
+import { Sheet } from '../../../web/reader/sheet';
+import type { Screen } from '../../../src/ui/screen-types';
+
+// Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › Your notes, your encyclopedia (the owner's
+// play, 1 December, OR-5141: "Notes is incomprehensible. The first action is 'Follow this' but — follow what? There's
+// multiple items on the page … I just started the game; why do I have so many notes anyway? … really they should 'be'
+// encyclopedia pages, ie queries over the full running world db that are styled with the encyclopedia's equipment").
+// The engine composes the notes (Notebook) from what the company has learned, as the world holds it: a matter for each
+// aim, a person and a place for each whom and where its knowledge names, a word for what names neither; held up as the
+// encyclopedia's cards are, each a page a card deep, whose rows each name what they act on.
+const debt = 'Fifty coin by market day, owed to Mik, salter at Lowmouth.';
+const screen = (over: Partial<Screen> = {}) => ({
+  objectives: [debt], deadlines: [], done: [], deeds: [], surfaces: [], map: [{ id: 'saltings', name: 'Mik’s salt-house',
+    zone: '', visited: true, here: true }],
+  aims: [{ id: 'debt', text: debt, follow: 'follow:debt', places: ['saltings'] },
+    { id: 'rats', text: 'Clear the rats from the corn-store, for Bask.', follow: 'follow:rats' }],
+  knowledge: [{ text: 'Bask sells salt by the green.', how: 'Bask told you', kind: 'reported',
+    about: [{ id: 'bask', name: 'Bask, a corn-factor', kind: 'person' }] },
+  { text: 'At the inn at Lowmouth, Cyril, a pedlar, is looking for work.', how: '', kind: 'known' }],
+  ...over }) as unknown as Screen;
+describe('Interface › Your notes, your encyclopedia', () => {
+  it('composes a page for each matter, person and word the company has learned, and no more', () => {
+    const notes = Notebook.of(screen());
+    expect(notes.hints).toEqual({ theme: 'folio', present: 'cards' });
+    expect(notes.groups.map(g => [g.kind, g.notes.map(n => n.title)])).toEqual([
+      ['matter', ['Fifty coin by market day', 'Clear the rats from the corn-store']], ['person', ['Bask']],
+      ['word', ['At the inn at Lowmouth']]]);
+    expect(Notebook.all(notes).find(n => n.id === 'bask')?.facts).toEqual([{ text: 'Bask sells salt by the green.',
+      how: 'Bask told you' }]);
+    // Nothing learned, nothing set down.
+    expect(Notebook.of(screen({ objectives: [], aims: [], knowledge: [] })).groups).toEqual([]);
+  });
+  it('names what every row acts on: no Follow this, the map only once earned, and each page its way back', () => {
+    const rows = (s: Screen) => Notebook.all(Notebook.of(s)).flatMap(n => n.rows.map(r => r.label));
+    const all = rows(screen());
+    expect(all).not.toContain('Follow this');
+    expect(all).toContain('Follow Fifty coin by market day');
+    expect(all).toContain('Follow Clear the rats from the corn-store');
+    expect(all.some(l => /on the map/.test(l))).toBe(false);
+    expect(rows(screen({ surfaces: ['the_map'] } as never))).toContain('Mik’s salt-house, on the map');
+    const followed = Notebook.of(screen({ aims: [{ id: 'debt', text: debt, followed: true }] } as never));
+    expect(Notebook.all(followed)[0]!.rows[0]).toMatchObject({ label: 'Following Fifty coin by market day', shut: true });
+    expect(Notebook.all(Notebook.of(screen())).every(n => n.rows.at(-1)?.act.kind === 'back')).toBe(true);
+  });
+  it('draws them as the encyclopedia\'s cards, with no row of the page\'s own but the book\'s', () => {
+    const notes = Notebook.of(screen()), frame = { screen: screen(), question: { books: { notes } } };
+    const app = { state: { frame, view: 'journal' }, download: () => undefined };
+    const html = renderToStaticMarkup(createElement(Sheet.Journal, { app: app as never, frame: frame as never }));
+    expect(html).toContain('class="journal notes-book"');
+    expect([...html.matchAll(/class="book-card note-card[^"]*"/g)].length).toBe(4);
+    expect(html).not.toMatch(/Follow this|What you know|Told you, not yet seen/);
+  });
+});
