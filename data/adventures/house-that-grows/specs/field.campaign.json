@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "name": "The Room That Grows, staged below a wood",
+  "modules": [ { "id": "field", "bundle": "field/module.json" } ],
+  "party": [ { "name": "Isa Wennu", "raceId": "human", "classId": "warrior" } ]
+}
