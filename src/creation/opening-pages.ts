@@ -79,7 +79,7 @@ export interface Settings {
   // The Spectrum's sound (OR-2553): its chip's music, off until it is asked for, and only in its dress.
   sound?: 'off' | 'on';
   // The Spectrum's colour (OR-3051): how its paintings' cells answer the moment, in its dress alone (ZxColour).
-  colour?: 'world' | 'plain' | 'light' | 'land' | 'border';
+  colour?: 'world' | 'plain' | 'light' | 'land';
 }
 type Value = { id: string; label: string; note: string };
 // only: shown under that rendering alone.
@@ -224,7 +224,6 @@ export class OpeningPages {
       { id: 'world', label: 'By the world', note: 'the paintings warm at dusk, and fewer colours the deeper' },
       { id: 'light', label: 'By the light', note: 'the paintings warm at dusk' },
       { id: 'land', label: 'By the land', note: 'each land and depth its own few colours' },
-      { id: 'border', label: 'The border', note: 'the border answers the hour, the weather and the hurt' },
       { id: 'plain', label: 'Plain', note: 'the paintings in their own colours' }],
     only: 'spectrum' }];
   // The application's theme, as its settings make it: the Spectrum's dress where Options sets it, which the frame

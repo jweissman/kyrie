@@ -20,14 +20,13 @@ import type { ZxScreen } from './zx-filter';
 //   white; to eight black, blue, magenta and white; deeper still black, blue and cyan): each colour the nearest the
 //   land allows;
 // - world, the default: the light and then the land, both (the sheet's call: each read best where the other is silent,
-//   dusk in the open and depth under the ground);
-// - border: the painting as filtered, and the console's border answering the moment (ZxConsole.border): dusk magenta,
-//   night blue, the dark black, rain and fog cyan, a hurt company red, else the place's.
-export type ZxColourMode = 'world' | 'plain' | 'light' | 'land' | 'border';
+//   dusk in the open and depth under the ground).
+// (The border answering the moment went with the border, 1 December.)
+export type ZxColourMode = 'world' | 'plain' | 'light' | 'land';
 // What a colour table is read from: the moment's air, and how deep the place stands (none above ground).
 export interface ZxColourAt { air?: Pick<Atmosphere, 'light' | 'sky' | 'terrain'>; depth?: number }
 export class ZxColour {
-  static readonly modes: readonly ZxColourMode[] = ['world', 'plain', 'light', 'land', 'border'];
+  static readonly modes: readonly ZxColourMode[] = ['world', 'plain', 'light', 'land'];
   // The moment's colour for the screens under it (Spectrum.View provides it in play): the mode, and what it reads.
   static readonly Asked = createContext<{ mode: ZxColourMode; at: ZxColourAt } | undefined>(undefined);
   // The mode the settings make: the one Options sets, else the first of its values (the one that read best).

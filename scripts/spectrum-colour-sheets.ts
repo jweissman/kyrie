@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 // Contact sheets of the Spectrum's colour experiments (OR-3051; the owner, 29 November: "I wonder if we could
 // experiment with some color effects"; AGENTS.md: every change to the page is looked at, at 1280 and 390): each of
-// Options' Colour modes (ZxColour: plain, by the light, by the land, the border) on the same screens, so that one is
+// Options' Colour modes (ZxColour: plain, by the light, by the land, by the world) on the same screens, so that one is
 // chosen by looking: the reference country's (s0) first scene by day, at dusk, by night and in rain (held by
 // kyrieMono.spectrumSky, a capture's), the store's keeper at dusk, and under the ground at the barrow's stair and a
 // step below it. One PNG a screen a mode, a captioned sheet of each size.
@@ -21,7 +21,7 @@ import type { Atmosphere } from '../src/presentation/atmosphere';
 interface Run { page: Page; size: string; out: string; shots: SheetShot[] }
 class ColourSheets {
   static readonly sizes = ['1280x800', '390x844'];
-  static readonly colours = ['world', 'plain', 'light', 'land', 'border'] as const;
+  static readonly colours = ['world', 'plain', 'light', 'land'] as const;
   static at(a: Partial<Atmosphere>): Atmosphere {
     const out: Atmosphere = { weather: 'clear', wind: false, light: 'day', sky: 'open', words: [], ...a };
     out.words = [...out.weather !== 'clear' ? [out.weather] : [], ...out.light !== 'day' ? [out.light] : []];
