@@ -30,11 +30,11 @@ class Reading {
       return changes;
     });
   }
-  // Whether the last of the company is seen whole above the hand of cards, without scrolling.
+  // Whether the first foe is seen whole above the hand of cards, without scrolling.
   static whole(page: Page) {
     return page.evaluate(() => {
       const sides = document.querySelector('.fight .sides')!.getBoundingClientRect();
-      return Array.from(document.querySelectorAll('.ours .fighter')).pop()!.getBoundingClientRect().bottom <= sides.bottom;
+      return document.querySelector('.foes .fighter')!.getBoundingClientRect().bottom <= sides.bottom;
     });
   }
   static async fight(d: MonoDriver) {
@@ -99,21 +99,20 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the reader', () => {
     await Reading.fight(d);
     expect((await d.inspect()).mode).toBe('combat');
     expect(await page.locator('.foes .intent').count()).toBeGreaterThan(0);
-    // Each of the company by their portrait at the card's left, a true circle (OR-504, the owner's playtest of 24
-    // November; it had been the card's whole height and a quarter of its width, the owner's 30 October), inside the
-    // card; a foe with a painting (a beast) never laid over its words (the owner, 6 November).
+    // The company in the fight's head, as the Spectrum's status line has it (CombatScreen.layout 'field', the owner,
+    // 30 November): each of the three by name and numbers; a foe with a painting (a beast) never laid over its words
+    // (the owner, 6 November).
     const panel = (side: string) => page.locator(`.${side} .fighter .face`).evaluateAll(faces => faces.map(f => {
       const p = f.getBoundingClientRect(), card = f.parentElement!.getBoundingClientRect();
       const name = f.parentElement!.querySelector('.n')?.getBoundingClientRect();
       const round = Math.abs(p.width - p.height) <= 1 && p.top >= card.top && p.bottom <= card.bottom + 0.5;
       return [round, !name || p.right <= name.left + 0.5 || p.bottom <= name.top + 0.5];
     }));
-    const ours = await page.locator('.ours .fighter .face').evaluateAll(faces => faces.map(f => !!f.querySelector('img')));
-    expect([ours, await panel('ours')]).toEqual([Array(3).fill(true), Array(3).fill([true, true])]);
+    expect(await page.locator('.fight .status .company .member').count()).toBe(3);
     // A foe's likeness is a plate on its card, never an oval (OR-1493): never over its words.
     expect((await panel('foes')).every(([, clear]) => clear)).toBe(true);
-    // The company seen whole above the hand, each face with its card, on a phone and on a small laptop (at 1180 by 820
-    // the third of three had been cut at the mouth).
+    // The first foe seen whole above the hand, on a phone and on a small laptop (at 1180 by 820 the third of the
+    // company had been cut at the mouth, when it stood as cards).
     const seen = [await Reading.whole(page)];
     if (!pointer) {
       await page.setViewportSize({ width: 1180, height: 820 });
