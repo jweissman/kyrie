@@ -25,6 +25,7 @@ import { FateChainLint } from './fate-chain-lint';
 import { WorldAssembler } from '../world/world-assembler';
 import { SpeechLint } from './speech-lint';
 import { CoverageLint } from './coverage-lint';
+import { AdventureSpecLint } from './adventure-spec-lint';
 
 // An error fails the lint; a warning fails it in recommended content; advice is for the author to look at, and fails
 // nothing (a rule that may be meant: see CampaignLint.anchors).
@@ -163,7 +164,9 @@ export class KyrLint {
     // An act's effect written as a string in a .kyr, not in place (OR-2231).
     effects: EffectStringLint.run(this.files(), this.root),
     // A field of the language no entry of its coverage names, or that nothing executes (Phase 0, §2.5).
-    coverage: CoverageLint.run(parsed) };
+    coverage: CoverageLint.run(parsed),
+    // Each adventure's own specs against the doctrine (doc/design/direction-2026-12-01-authoring.md).
+    specs: AdventureSpecLint.run(this.root) };
     for (const path of paths.length ? paths : this.campaigns()) {
       try { results[path] = await this.campaign(path); }
       catch (e) {
@@ -201,7 +204,7 @@ export class KyrLint {
       // A drawn world is told in full, as recommended content is, but held to its errors only.
       const recommended = this.recommended.includes(where), drawn = seeds.length > 0;
       const tag = recommended ? 'recommended' : drawn ? 'drawn'
-        : ['vocabulary', 'sites', 'creatures', 'speech', 'weapons', 'coverage'].includes(where) ? 'repository' : 'legacy';
+        : ['vocabulary', 'sites', 'creatures', 'speech', 'weapons', 'coverage', 'specs'].includes(where) ? 'repository' : 'legacy';
       console.log(`${where} [${tag}]: ${errors} errors, ${warnings} warnings${advice ? `, ${advice} to look at` : ''}`);
       for (const f of findings.filter(x => x.level === 'error' || (!only && (verbose || recommended || drawn)))) {
         console.log(`  ${f.level} ${f.check}: ${f.where === where ? '' : `${f.where}: `}${f.message}`);

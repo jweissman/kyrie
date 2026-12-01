@@ -54,14 +54,22 @@ jobs:
           # Quarantined specs (test/quarantine.json) are in neither lane; quarantine.yml runs them, optionally.
           files=$(bun scripts/test-lane.ts all | tr '\n' ' ')
           test -n "$files" || { echo "the whole lane is empty"; exit 1; }
-          bun test --parallel --timeout=30000 --shard=${{ matrix.shard }}/16 --timings=test/timings.json --reporter=junit --reporter-outfile=junit.xml $files
+          status=0
+          bun test --parallel --timeout=30000 --shard=${{ matrix.shard }}/16 --timings=test/timings.json --reporter=junit --reporter-outfile=junit.xml $files || status=$?
+          # Each adventure's own specs, sharded by adventure (test/adventures.test.ts is in no lane: scripts/test-adventures.sh).
+          scripts/test-adventures.sh all ${{ matrix.shard }}/16 || status=$?
+          exit $status
       - name: Test summary
         if: always()
         run: bun scripts/test-summary.ts junit.xml --title "Suite, shard ${{ matrix.shard }} of 16"
+      # The adventures' own specs, in this shard.
+      - name: Adventure specs summary
+        if: always()
+        run: test ! -f junit-adventures.xml || bun scripts/test-summary.ts junit-adventures.xml --title "Adventure specs, shard ${{ matrix.shard }} of 16"
       # Kept, so that the files' times can be read back into test/timings.json (scripts/timings-from-ci.ts).
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: "junit-shard-${{ matrix.shard }}", path: kyrie/junit.xml, retention-days: 14, if-no-files-found: ignore }
+        with: { name: "junit-shard-${{ matrix.shard }}", path: "kyrie/junit*.xml", retention-days: 14, if-no-files-found: ignore }
   # 2. The experience gate (scripts/quality): its numbers held by ratchets, the performance ones among them (the start
   # to the first frame, the turn, the decision and the journey leg, by median and p95, from one replay of the golden
   # walk). Its table is the job's summary, and its readings a line of the log that `bun run quality --update

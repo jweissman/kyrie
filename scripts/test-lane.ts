@@ -5,6 +5,7 @@
 // `images`, the specs that read the image bytes in assets/ (named *-images.test.ts), which CI's images job alone runs,
 // on a full checkout, every other job and a builder's worktree being without assets/ (tools/worktree.sh);
 // `quarantine`, the specs held out of all of them (test/quarantine.json), run only by the optional quarantine workflow.
+// The adventures' own specs (test/adventures.test.ts) are in none of them: scripts/test-adventures.sh shards them.
 //   bun scripts/test-lane.ts push|rest|all|browser|images|quarantine [--sum]
 import { Glob } from 'bun';
 import { readFileSync } from 'node:fs';
@@ -18,7 +19,9 @@ class TestLane {
     const kept = (JSON.parse(readFileSync('test/timings.json', 'utf8')) as { files: Record<string, number> }).files;
     // Browser specs are their own job's (KYRIE_BROWSER), and skip without it.
     const held = Object.keys((JSON.parse(readFileSync('test/quarantine.json', 'utf8')) as Held).files);
-    const every = [...new Glob('test/**/*.test.ts').scanSync('.')].sort();
+    // The adventures' own specs' runner is sharded by adventure, not by file, and is in no lane: each of CI's shards
+    // runs its share (scripts/test-adventures.sh).
+    const every = [...new Glob('test/**/*.test.ts').scanSync('.')].sort().filter(s => s !== this.adventures);
     const gone = held.filter(s => !every.includes(s));
     if (gone.length) { console.error(`test/quarantine.json names specs that are not there: ${gone.join(' ')}`); return 1; }
     if (lane === 'quarantine') { return this.print(held, lane, kept, args); }
@@ -33,6 +36,7 @@ class TestLane {
     const chosen = lane === 'all' ? specs : lane === 'rest' ? specs.filter(s => !pushed.includes(s)) : pushed;
     return this.print(chosen, lane, kept, args);
   }
+  static readonly adventures = 'test/adventures.test.ts';
   private static browser(spec: string): boolean { return /-browser\.test\.ts$/.test(spec); }
   // The paintings' and sheets' own bytes (KYRIE_IMAGES), on the one job that checks assets/ out.
   private static images(spec: string): boolean { return /-images\.test\.ts$/.test(spec); }

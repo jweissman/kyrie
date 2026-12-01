@@ -45,8 +45,11 @@ export class FeatureRunner {
     rmSync(report, { force: true });
     if (!existsSync(join(root, spec))) { return { cases: [], why: `no spec ${spec}` }; }
     const pattern = [...new Set(scenarios.map(s => FeatureFiles.pattern(s)))].join('|');
-    const ran = spawnSync('bun', ['test', `./${spec}`, '-t', pattern, '--reporter=junit', `--reporter-outfile=${report}`],
-      { cwd: root, encoding: 'utf8', timeout: this.timeout, maxBuffer: 1 << 26 });
+    // An adventure's own spec is run by the adventures' runner, for that adventure alone.
+    const adventure = /^data\/adventures\/([^/]+)\/specs\/[^/]+\.kyr$/.exec(spec)?.[1];
+    const ran = spawnSync('bun', ['test', adventure ? './test/adventures.test.ts' : `./${spec}`, '-t', pattern,
+      '--reporter=junit', `--reporter-outfile=${report}`], { cwd: root, encoding: 'utf8', timeout: this.timeout,
+      maxBuffer: 1 << 26, env: adventure ? { ...process.env, KYRIE_ADVENTURE: adventure } : process.env });
     if (!existsSync(report)) {
       return { cases: [], why: `the spec did not run: ${(ran.stderr ?? '').trim().split('\n').slice(-2).join(' ')}` };
     }

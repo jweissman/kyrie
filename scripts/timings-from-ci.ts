@@ -5,7 +5,7 @@
 // reads them all from a run and writes each file's time, its whole time with its setup, in milliseconds.
 //   bun scripts/timings-from-ci.ts <run id>          only files with no time kept
 //   bun scripts/timings-from-ci.ts <run id> --all    every file the run timed
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -19,6 +19,9 @@ export class TimingsFromCi {
       const name = /\bname="([^"]*)"/.exec(m[1]!)?.[1], file = /\bfile="([^"]*)"/.exec(m[1]!)?.[1];
       const time = Number(/\btime="([^"]*)"/.exec(m[1]!)?.[1]);
       if (name && name === file && Number.isFinite(time)) { out.set(file, Math.round(time * 1000)); }
+      // An adventure's own specs, by their folder (test/adventures.test.ts: one describe to an adventure).
+      const adventure = name && /^data\/adventures\/[^/]+$/.test(name) ? `${name}/specs` : undefined;
+      if (adventure && Number.isFinite(time)) { out.set(adventure, Math.round(time * 1000)); }
     }
     return out;
   }
@@ -39,7 +42,9 @@ export class TimingsFromCi {
       if (got.exitCode !== 0) { console.error(got.stderr.toString()); return 1; }
       const times = new Map<string, number>();
       for (const shard of readdirSync(dir)) {
-        for (const [file, ms] of this.times(readFileSync(join(dir, shard, 'junit.xml'), 'utf8'))) { times.set(file, ms); }
+        for (const report of ['junit.xml', 'junit-adventures.xml'].filter(r => existsSync(join(dir, shard, r)))) {
+          for (const [file, ms] of this.times(readFileSync(join(dir, shard, report), 'utf8'))) { times.set(file, ms); }
+        }
       }
       const kept = JSON.parse(readFileSync(this.path, 'utf8')) as Timings;
       const { timings, changed } = this.merge(kept, times, args.includes('--all'));

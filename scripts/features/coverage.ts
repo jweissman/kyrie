@@ -34,6 +34,13 @@ export class FeatureCoverage {
     if (this.seen.has(path)) { return this.seen.get(path)!; }
     if (!existsSync(path)) { this.seen.set(path, null); return null; }
     const out: Declared = { describes: new Set(), tests: new Map() };
+    // An adventure's own spec (data/adventures/<id>/specs/*.kyr), each Spec named by its words, as its runner names
+    // it (test/adventures.test.ts).
+    if (spec.endsWith('.kyr')) {
+      for (const m of readFileSync(path, 'utf8').matchAll(/^\s*Spec\s+\w+\s+"((?:\\.|[^"\\])*)"/gm)) { out.tests.set(m[1]!, 'it'); }
+      this.seen.set(path, out);
+      return out;
+    }
     for (const c of this.calls(readFileSync(path, 'utf8'))) {
       if (c.call.startsWith('describe')) { out.describes.add(c.words); continue; }
       out.tests.set(c.words, c.how);
