@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 553 pins (522 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 879 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 553 pins (522 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 881 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1100,7 +1100,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The page
 
-- **The Atlas: marks and their witnesses** · represented · 5 met · 14 wanted · 6 defects
+- **The Atlas: marks and their witnesses** · represented · 8 met · 16 wanted · 6 defects
   - ✓ draws blue on a likeness exactly where its drawer has a blue question
   - ✓ where ${kind} lies on the green
   - ✓ is broken where an act is drawn for what it does not bring
@@ -1108,6 +1108,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ are kept, every facet drawn on a thirty-turn walk
   - ✓ marked green as having something for you, leads its talk with the reply that pays, marked
   - ✓ tells one search for one place, with what is known of the place under it
+  - requirement OR-4630 P2: A colour borne on a check drawn as a forecast (thread-1130): a row whose colour comes of its act's…
+  - direction OR-4631 P3: The fight's hand held to the threads (thread-1130): Threads reads the place's question and the…
   - requirement AP-18 P1: R9's false-promise corpus: the broken promises of cold plays 2-7 (mission-22/cold) replayed as…
   - direction AT-10 P1: The opportunity architecture's M23 part (AT-07 split, 19 November;…
   - requirement OR-534 P1: Knowledge integrity across walks (split from OR-524, 25 Nov): the noninterference cases are…
