@@ -4,7 +4,8 @@
 // what it cannot read it says why, and the spec stays in test/.
 import { Unsayable } from './unsayable';
 
-export interface Helper { params: { name: string; fallback?: string; rest?: boolean }[]; body: string }
+// A helper's body: one expression, or (block) statements that begin a life and play it, an opening (OR-5760).
+export interface Helper { params: { name: string; fallback?: string; rest?: boolean }[]; body: string; block?: boolean }
 export class PortClaims {
   constructor(readonly helpers: Map<string, Helper>, readonly prefix: string) {}
   // An argument as the world names it: its module's prefix left off ('quittance__x', Q('x'), k('x') are x).
@@ -53,14 +54,15 @@ export class PortClaims {
     return { callee: m[1]!, args: PortClaims.split(m[2]!) };
   }
   // A helper of the file's own, its parameters put in its body.
+  // A block's rest parameter is an array, spread or not, as its statements use it.
   inline(callee: string, args: string[]): string | undefined {
     const h = this.helpers.get(callee);
     if (!h) { return undefined; }
     let body = h.body;
     h.params.forEach((p, i) => {
       const value = p.rest ? args.slice(i).join(', ') : args[i] ?? p.fallback ?? 'undefined';
-      body = body.replace(new RegExp(`(\\.\\.\\.)?\\b${p.name}\\b(?!\\s*:)`, 'g'), (_m, spread: string | undefined) =>
-        p.rest ? value : `${spread ?? ''}${value}`);
+      body = body.replace(new RegExp(`(\\.\\.\\.)?\\b${p.name}\\b(?!\\s*:)|(?<=\\?\\s*)\\b${p.name}\\b`, 'g'), (_m, spread: string | undefined) =>
+        p.rest && h.block ? `${spread ?? ''}[${value}]` : p.rest ? value : `${spread ?? ''}${value}`);
     });
     return body;
   }
@@ -90,6 +92,7 @@ export class PortClaims {
   measure(expr: string): string {
     const e = this.bare(expr), c = PortClaims.call(e);
     if (/^[\w.]+\.campaign\.state\.elapsed$/.test(e)) { return 'watch(clock)'; }
+    if (/^\w+\.minutes\(\)$/.test(e)) { return 'minutes'; }
     if (!c) { throw new Unsayable(`not a measure: ${e}`); }
     const args = c.args.slice(1), named = c.callee.replace(/^(?!City\.|Ds\.)\w+\.(?=measure$)/, 'j.');
     switch (named) {
@@ -124,7 +127,8 @@ export class PortClaims {
     const e = this.bare(expr), c = PortClaims.call(e);
     if (/^\w+\.(page|latest)$/.test(e) || /^\w+\.taken\.at\(-1\)!?\.(told|page)$/.test(e)) { return true; }
     if (c && ['City.said', 'City.pages', 'City.page', 'j.seen'].includes(c.callee.replace(/^\w+\.seen$/, 'j.seen'))) {
-      if (c.args.length > 1) { throw new Unsayable(`words told since a step, not over the life: ${e}`); }
+      // Since the start (0), or since a mark (a name: read as `told since` where it marks the page).
+      if (c.args.length > 1 && !/^(0|\w+)$/.test(c.args[1]!.trim())) { throw new Unsayable(`words told since a step, not over the life: ${e}`); }
       return true;
     }
     const inlined = c && this.inline(c.callee, c.args);

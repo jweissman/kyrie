@@ -4,7 +4,7 @@
 // it on KyrCore, whose names, literals, Deem slots and typed parameters it reads with; KyrQuick follows it.
 Kyr <: KyrEffect {
   Module = "Module" ident string "{" Declaration* "}"
-  Declaration = Kind | LocalKind | LocalSpecies | Relation | Measure | Query | Verb | Entity | Initial | Goal | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Riddle | Situation | Stage | Use | During | Milestone | Company | ItemDecl | HazardDecl | Spec
+  Declaration = Kind | LocalKind | LocalSpecies | Relation | Measure | Query | Verb | Entity | Initial | Goal | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Riddle | Situation | Stage | Use | During | Milestone | Company | ItemDecl | HazardDecl | Spec | Opening
   Place = "Place" ident string "is" ident PlaceParent? PlaceGrid? PlaceShelter? PlaceDepth? PlaceAlias? "."
   PlaceShelter = "outdoors" | "indoors" | "underground" | "elsewhere"
   PlaceDepth = integer "down"
@@ -97,16 +97,25 @@ Kyr <: KyrEffect {
   // The company, where a spec wants callings of its own: `with warrior, cleric, elf ranger at level 4` (human, by
   // default, and at the campaign's level).
   SpecWith = "with" NonemptyListOf<SpecMember, ","> SpecLevel?
-  SpecMember = ident ident?
+  SpecMember = ident (~specHeadWord ident)?
+  specHeadWord = ("from" | "at") ~identPart
   SpecLevel = "at" "level" integer
   SpecBody = "{" SpecStep* "}"
+  // An opening, declared once in the adventure's specs and named by a spec's `from` as a walk is (OR-5760): how a life
+  // begins, a company if it says one (a spec's own `with` stands over it) and the plays it is begun by.
+  //   Opening honest with bard, warrior, cleric { Play "^To the Declarations Hall", truthful. }
+  Opening = "Opening" ident SpecWith? OpeningBody
+  OpeningBody = "{" OpeningStep* "}"
+  OpeningStep = SpecPlay | SpecFight | SpecRoll | SpecCoin
   SpecSeed = "seed" (string | ident)
   SpecFrom = "from" NonemptyListOf<ident, ",">
   SpecIn = "in" string
   SpecStep = SpecPlay | SpecFight | SpecRoll | SpecCoin | SpecMark | SpecExpect
   // A measure's figure kept, for a claim of how it changes after: `Mark quantity(party, gold).` … `Expect measure
   // quantity(party, gold) = 20 more.`
-  SpecMark = "Mark" SpecMeasured "."
+  // `Mark page.` keeps where the page stands, for words told since (Expect told since "…").
+  SpecMark = "Mark" "page" "." -- page
+           | "Mark" SpecMeasured "." -- measure
   SpecPlay = "Play" NonemptyListOf<SpecMove, ","> "."
   SpecMove = string -- step
            | ident -- walk
@@ -118,12 +127,17 @@ Kyr <: KyrEffect {
   SpecClaim = "no" "choice" string -- nochoice
             | "choice" string -- choice
             | kwNot "told" string -- untold
+            | kwNot "told" "since" string -- untoldsince
+            | "told" "since" string -- toldsince
             | "told" "once" string -- once
             | "told" string -- told
             | "measure" SpecFigured -- measure
+            | integer "choices" string -- count
+            | "asked" string -- asked
             | Predicate -- holds
   SpecMeasured = Call | ident
-  SpecFigured = SpecMeasured "=" SpecFigure SpecChange?
+  // A figure, or a bound (`>= 36 more`: at least so much since its mark). `minutes`, alone, is the clock's minutes.
+  SpecFigured = SpecMeasured ("=" | comparator) SpecFigure SpecChange?
   SpecFigure = "-"? integer
   SpecChange = "more" | "less"
   Ending = "Ending" ident string EndingTail

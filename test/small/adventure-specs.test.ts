@@ -30,3 +30,37 @@ describe('an adventure\'s spec, read', () => {
     expect([m.entities.length, m.actions.length, m.rules?.length ?? 0]).toEqual([0, 0, 0]);
   });
 });
+
+// What Quittance's port could not say (OR-5760, OR-5761): an opening its specs begin from, a count of choices, the
+// warning a grave act asked, words told since a mark, and a bound on a measure's change.
+describe('an adventure\'s opening and its later claims, read', () => {
+  const m = ModuleParser.parse(`Module x_specs "x" {
+    Opening honest with bard, warrior, cleric { Play "^To the Hall", out. Roll pass. }
+    Spec counted "Two ways to hold it" seed b from honest {
+      Mark page. Mark minutes. Play "Wait". Expect 2 choices "Hold". Expect asked "lent and not given".
+      Expect told since "hum like a hive". Expect not told since "rising". Expect measure minutes >= 180 more.
+      Expect count(at(bg_girl, ?place)) == 0.
+    }
+  }`);
+  const spec = m.specs![0]!;
+  it('keeps the opening beside the specs, with its company and its plays', () => {
+    expect(m.openings).toEqual([{ id: 'honest', party: [{ raceId: 'human', classId: 'bard' }, { raceId: 'human', classId: 'warrior' },
+      { raceId: 'human', classId: 'cleric' }], steps: [{ kind: 'play', moves: [{ step: '^To the Hall' }, { walk: 'out' }] },
+      { kind: 'roll', die: 'pass' }] }]);
+    expect(spec.from).toEqual(['honest']);
+  });
+  it('reads a company of its own before the opening it is begun from', () => {
+    const own = ModuleParser.parse('Module y "y" { Spec s "a thief begun honestly" seed b with bard, thief from honest { Expect x(party). } }');
+    expect([own.specs![0]!.party, own.specs![0]!.from]).toEqual([[{ raceId: 'human', classId: 'bard' }, { raceId: 'human', classId: 'thief' }],
+      ['honest']]);
+  });
+  it('reads a count, a warning, words since a mark and a bound', () => {
+    expect(spec.steps.slice(0, 2)).toEqual([{ kind: 'page' }, { kind: 'mark', name: 'minutes', args: [] }]);
+    expect(spec.steps.slice(3).map(s => s.kind === 'expect' ? s.claim : s)).toEqual([
+      { kind: 'choices', label: 'Hold', count: 2 }, { kind: 'asked', words: 'lent and not given' },
+      { kind: 'told', words: 'hum like a hive', told: true, since: true },
+      { kind: 'told', words: 'rising', told: false, since: true },
+      { kind: 'measure', name: 'minutes', args: [], value: 180, change: 'more', bound: '>=' },
+      expect.objectContaining({ kind: 'holds', written: 'count(at(bg_girl, ?place)) == 0' })]);
+  });
+});

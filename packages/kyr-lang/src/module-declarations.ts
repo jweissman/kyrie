@@ -79,7 +79,7 @@ export class ModuleDeclarations {
     promise: Promises.lower.bind(Promises), occasion: Occasions.lower.bind(Occasions),
     situation: Situations.lower.bind(Situations), stage: Stagings.lower.bind(Stagings),
     route: Routes.lower.bind(Routes), milestone: Milestones.lower.bind(Milestones),
-    spec: AdventureSpecs.lower.bind(AdventureSpecs) };
+    spec: AdventureSpecs.lower.bind(AdventureSpecs), opening: AdventureSpecs.open.bind(AdventureSpecs) };
   // One declaration, joined to the module it is in.
   static declare(context: VocabularyContext, module: Module, { field, value }: Field,
     into: { information: DiscoveryDefinition[]; singleton: Set<string> }) {

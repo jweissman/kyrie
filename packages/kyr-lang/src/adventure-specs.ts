@@ -8,8 +8,10 @@ type Node = ohm.Node;
 // where its names are the installed module's).
 export type SpecClaim =
   | { kind: 'choice'; label: string; offered: boolean }
-  | { kind: 'told'; words: string; told: boolean; once?: boolean }
-  | { kind: 'measure'; name: string; args: string[]; value: number; change?: 'more' | 'less' }
+  | { kind: 'told'; words: string; told: boolean; once?: boolean; since?: boolean }
+  | { kind: 'measure'; name: string; args: string[]; value: number; change?: 'more' | 'less'; bound?: Bound }
+  | { kind: 'choices'; label: string; count: number }
+  | { kind: 'asked'; words: string }
   | { kind: 'holds'; predicate: Predicate; written: string };
 // One statement of a spec: plays (a label as the page offers it, or a walk of the adventure's fixtures by its name), a
 // fight begun by its label, every check from now on coming out so, the company's coin made so, or a claim.
@@ -19,7 +21,13 @@ export type SpecStep =
   | { kind: 'roll'; die: 'pass' | 'fail' | 'free' }
   | { kind: 'coin'; amount: number }
   | { kind: 'mark'; name: string; args: string[] }
+  | { kind: 'page' }
   | { kind: 'expect'; claim: SpecClaim };
+// A measure's bound, where a claim says one rather than its figure (Expect measure minutes >= 180 more).
+export type Bound = '>=' | '<=' | '>' | '<' | '!=';
+// How a life begins, declared once in the adventure's specs and named by a spec's `from` (OR-5760): a company, if it
+// says one, and the plays it is begun by.
+export interface SpecOpening { id: string; party?: SpecMember[]; steps: SpecStep[] }
 export interface SpecMember { raceId: string; classId: string; level?: number }
 export interface AdventureSpec {
   id: string; words: string; seed: string; from: string[]; campaign?: string; steps: SpecStep[];
@@ -42,7 +50,10 @@ export class AdventureSpecs {
     SpecIn: AdventureSpecs.second, SpecWith: AdventureSpecs.company, SpecPlay: AdventureSpecs.play,
     SpecMove_step: AdventureSpecs.step,
     SpecMove_walk: AdventureSpecs.walk, SpecFight: AdventureSpecs.fight, SpecRoll: AdventureSpecs.roll,
-    SpecCoin: AdventureSpecs.coin, SpecMark: AdventureSpecs.mark, SpecExpect: AdventureSpecs.expect,
+    SpecCoin: AdventureSpecs.coin, SpecMark_measure: AdventureSpecs.mark, SpecMark_page: AdventureSpecs.page,
+    SpecExpect: AdventureSpecs.expect, Opening: AdventureSpecs.opening,
+    SpecClaim_toldsince: AdventureSpecs.toldSince, SpecClaim_untoldsince: AdventureSpecs.untoldSince,
+    SpecClaim_count: AdventureSpecs.count, SpecClaim_asked: AdventureSpecs.asked,
     SpecClaim_nochoice: AdventureSpecs.unoffered, SpecFigured: AdventureSpecs.figured,
     SpecClaim_choice: AdventureSpecs.offered, SpecClaim_untold: AdventureSpecs.untold,
     SpecClaim_once: AdventureSpecs.once, SpecClaim_told: AdventureSpecs.told,
@@ -93,11 +104,29 @@ export class AdventureSpecs {
   }
   static told(_told: Node, words: Node): SpecClaim { return { kind: 'told', words: AdventureSpecs.ast(words) as string, told: true }; }
   static measure(_measure: Node, figured: Node): SpecClaim { return AdventureSpecs.ast(figured) as SpecClaim; }
-  static figured(measured: Node, _eq: Node, figure: Node, change: Node): SpecClaim {
-    const by = change.children[0]?.sourceString as 'more' | 'less' | undefined;
+  static figured(measured: Node, eq: Node, figure: Node, change: Node): SpecClaim {
+    const by = change.children[0]?.sourceString as 'more' | 'less' | undefined, bound = eq.sourceString;
     return { kind: 'measure', ...AdventureSpecs.measured(measured), value: Number(figure.sourceString.replace(/\s+/g, '')),
-      ...by ? { change: by } : {} };
+      ...by ? { change: by } : {}, ...bound !== '=' && bound !== '==' ? { bound: bound as Bound } : {} };
   }
+  // Opening <id> [with <company>] { … }: kept on its module beside the specs, for the specs that name it.
+  static opening(_opening: Node, id: Node, company: Node, body: Node) {
+    const steps = body.children[1]!.children.map(s => AdventureSpecs.ast(s) as SpecStep);
+    const value: SpecOpening = { id: id.sourceString, steps,
+      ...company.children.length ? { party: AdventureSpecs.ast(company.children[0]!) as SpecMember[] } : {} };
+    return { field: 'opening', value };
+  }
+  static page(_mark: Node, _page: Node, _dot: Node): SpecStep { return { kind: 'page' }; }
+  static toldSince(_told: Node, _since: Node, words: Node): SpecClaim {
+    return { kind: 'told', words: AdventureSpecs.ast(words) as string, told: true, since: true };
+  }
+  static untoldSince(_not: Node, _told: Node, _since: Node, words: Node): SpecClaim {
+    return { kind: 'told', words: AdventureSpecs.ast(words) as string, told: false, since: true };
+  }
+  static count(n: Node, _choices: Node, label: Node): SpecClaim {
+    return { kind: 'choices', label: AdventureSpecs.ast(label) as string, count: Number(n.sourceString) };
+  }
+  static asked(_asked: Node, words: Node): SpecClaim { return { kind: 'asked', words: AdventureSpecs.ast(words) as string }; }
   static mark(_mark: Node, measured: Node, _dot: Node): SpecStep { return { kind: 'mark', ...AdventureSpecs.measured(measured) }; }
   private static measured(measured: Node): { name: string; args: string[] } {
     const call = measured.children[0]!;
@@ -109,5 +138,6 @@ export class AdventureSpecs {
     return { kind: 'holds', predicate: AdventureSpecs.ast(predicate) as Predicate, written: predicate.sourceString };
   }
   static lower(module: Module, spec: AdventureSpec) { (module.specs ??= []).push(spec); }
+  static open(module: Module, opening: SpecOpening) { (module.openings ??= []).push(opening); }
   private static ast(node: Node): unknown { return (node as unknown as { ast(): unknown }).ast(); }
 }

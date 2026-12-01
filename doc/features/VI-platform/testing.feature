@@ -274,20 +274,27 @@ Feature: Testing instruments
 
   @OR-5760 @P2 @requirement
   Scenario: An adventure spec begins from an opening its folder names
-    Wanted: The spec dialect's next statement, from Quittance's port (scripts/spec-port.ts): 46 of the tests left in
-      test/ begin a life through a helper of several statements (Surveyor's begin, Lamplighter's lit, the Annuitant's
-      talked and trusted); an opening declared once in the adventure's specs (a seed, a company, walks and marks) that a
-      Spec names `from`, so that they move
-    Status: open (1 Dec)
+    Spec: test/small/spec-play-claims.test.ts
+    In: the spec dialect's later claims, played both ways
+    Test: a life begun from an opening plays its plays, then the spec's
+    Status: closed (1 Dec, specs2-1201): `Opening <id> [with <company>] { Play … Roll … }` declared once in an
+      adventure's specs (module.openings, beside module.specs; any file of its folder), named first in a Spec's `from`
+      as a walk is; the spec's own `with` stands over the opening's company. Held by AdventureSpecLint (one opening,
+      first; its walks among the fixtures; no id twice). scripts/spec-port.ts reads a helper of several statements
+      (a top-level or a describe's, curried or not) as an opening: Quittance's annuitant, pip, surveyor and wake
+      tests begun through begin, start, talked and trusted moved
     When: M22-beta, Instruments
 
   @OR-5761 @P2 @requirement
   Scenario: An adventure spec claims a count of choices, someone nowhere and the time
-    Wanted: The claims Quittance's port could not say: a count of matching choices (`Expect 2 choices "Hold"`), someone
-      nowhere (`Expect nowhere(bg_girl)` or `not at(bg_girl, ?place)` read with a variable), the minutes and watches
-      passed since a mark, the warning of a grave act (`Expect asked "lent and not given"`), and words told since a step;
-      about twenty tests
-    Status: open (1 Dec)
+    Spec: test/small/spec-play-claims.test.ts
+    In: the spec dialect's later claims, played both ways
+    Test: counts the choices that match
+    Status: closed (1 Dec, specs2-1201): `Expect 2 choices "Hold".`, someone nowhere as Kyr already says it
+      (`Expect count(at(bg_girl, ?place)) == 0.`, proved both ways on the Scuttled Barge), `Mark minutes.` and a bound
+      on a change (`Expect measure minutes >= 180 more.`), the warning a grave act asked (`Expect asked "lent and not
+      given".`), and `Mark page.` with `Expect told since "…"`; each held and failed by SpecPlay in
+      test/small/spec-play-claims
     When: M22-beta, Instruments
 
   @OR-5762 @P3 @direction
