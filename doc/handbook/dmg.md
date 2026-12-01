@@ -3848,6 +3848,15 @@ The worlds that ship with the game.
 
 > Ammerlin goes down the inside of an old crater in four terraces, and its life is the water of the Stair. For three years the Mere at the bottom has been falling, and everybody in the city has a reason, and every reason is also a claim on somebody else's water. The Office of Measures has engaged you as Independent Assessor, because nobody who lives there can be neutral. Choose three companions.
 
+### Act Three at Lowlight
+
+*Kyr* · `campaign:lowlight`
+
+- Regions and sites: lowlight
+- Kits placed: —
+
+> Once in thirty-one years the sea goes out from the Pellmouth Flats and a drowned theatre stands open under the stars. The play inside it has never had its third act. The Bore comes back at an hour the almanac gets wrong.
+
 ### The Long Muster's Road
 
 *Kyr* · `campaign:muster`

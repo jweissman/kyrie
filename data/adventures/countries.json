@@ -1886,6 +1886,40 @@
     "says": "'Thackrow,' says {who}. 'South, where the roofs touch end to end, and they race along the tops of them at the fair. The winner asks the town for one thing, and the town has never said no.'",
     "aim": "Go south to Thackrow, for the Ridge Race."
    }
+  },
+  {
+   "id": "lowlight",
+   "province": true,
+   "bundle": "lowlight/placed.json",
+   "entry": "road",
+   "marker": "marde",
+   "side": "south",
+   "beside": [
+    "marsh",
+    "hills",
+    "forest",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "fen",
+    "heath"
+   ],
+   "name": "the Pellmouth country",
+   "topic": "the Long Ebb at Samphire Stair, when the sea leaves the Pellmouth Flats and the drowned Playhouse stands open",
+   "terrain": "marsh",
+   "rumour": "'On the coast,' says {keeper}, 'at Samphire Stair, the sea goes out from the Pellmouth Flats once in thirty-one years, and a drowned theatre stands open under the stars until the Bore comes back. Marde Pelter, their Ebb-Reeve, keeps a rope out over the sand and will not cross it.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open and the Ash is advancing.'",
+   "heard": "On the coast at Samphire Stair the sea leaves the Pellmouth Flats once in thirty-one years, and the drowned Lowlight Playhouse stands open until the Bore returns; its play has never had a third act. The Rì's succession is open as the Ash advances.",
+   "skyline": "a line of lanterns going down a stair to a floor of wet sand, and far out a dark roof standing in it",
+   "far": "the sea goes out once in thirty-one years and a drowned theatre stands open on the sand for one night",
+   "lead": {
+    "seen": "A playbill is pasted on {heart}, salt-stained: THE SALT WIFE, A MASQUE IN THREE ACTS. ONE NIGHT ONLY.",
+    "ask": "innkeeper",
+    "about": "the salt-stained playbill",
+    "says": "'From Samphire Stair, south on the coast,' says {who}. 'The sea goes out there once in thirty-one years, and a drowned theatre stands open on the sand. The play has never had its third act.'",
+    "aim": "Go south to Samphire Stair, for the Long Ebb."
+   }
   }
  ]
 }
