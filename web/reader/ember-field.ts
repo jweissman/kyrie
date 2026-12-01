@@ -7,6 +7,15 @@
 // slow waves), and the wind's breath, gust and lull crosses it from the left (OR-1803). Now and then a spark is thrown
 // up fast and short-lived, a streak. Every colour is within grey's own range (a spark and not a hue), and nothing
 // flashes. No chance in it: drawn from one seed, the same every time.
+// Slow (the owner's play, 30 November, night: "think carefully … explore a few different effects"; OR-4853): five
+// were built and set side by side on the title at a desk's and a phone's size, a still and two seconds' exposure each
+// (scripts/contact-sheet-first.ts's sheets): as they were; slower; fewer and larger; wind-borne; a breathing glow at
+// the edge of sight. The slower field kept: its sparks rise at under half the speed, live nearly twice as long, are
+// stirred and blown about half as hard and are thrown up as streaks less than half as often, so that the dark keeps
+// its depth and its fire below while no track crosses the menu's column in a glance. The fewer and larger were the
+// brightest things on the page, set against New Game's own mark; the wind-borne made the gust the thing watched; the
+// breathing glow was nothing on a phone and its light rose and fell like a slow blink; as they were, their tracks
+// crossed the rows twice a second.
 // Kept apart from the page (no DOM) so that a spec can step it by a clock of its own; EmberLoop draws it.
 export interface Ember {
   x: number; y: number; px: number; py: number; vx: number; vy: number;
@@ -26,7 +35,13 @@ export class EmberField {
   static readonly cycle = 13;
   static readonly crossing = 3;
   // How hard the wind pushes, in px/s, at a gust's height on the nearest, lightest spark.
-  static readonly gust = 46;
+  static readonly gust = 25;
+  // How hard heat lifts a spark (px/s², the nearest and hottest), and how hard the air stirs it, at its nearest.
+  static readonly lift = 30;
+  static readonly stir = 24;
+  // How long a spark's heat lasts, in seconds, at the least and the most; and how often one is thrown up as a streak.
+  static readonly lives: readonly [number, number] = [23, 43];
+  static readonly streaks = 0.014;
   // The wind's breath over its cycle (where, how strong), as the motes' had been (a breath, a gust, a lull).
   private static readonly breath: [number, number][] = [[0, 0], [0.18, 0.2], [0.36, 1], [0.48, 0.65], [0.64, 1.4],
     [0.82, 0.35], [1, 0]];
@@ -71,7 +86,7 @@ export class EmberField {
     e.px = e.x; e.py = e.y; e.age += d;
     e.heat -= d / e.life;
     // Heat rises: the hotter and the nearer, the harder; the air holds it back.
-    const lift = (e.spark ? 260 : 66) * (0.35 + 0.65 * Math.max(e.heat, 0)) * (0.45 + 0.55 * e.z);
+    const lift = (e.spark ? 260 : EmberField.lift) * (0.2 + 0.8 * Math.max(e.heat, 0)) * (0.45 + 0.55 * e.z);
     const [tx, ty] = this.turbulence(e);
     const pull = this.wind(e.x) * (0.3 + 0.7 * e.z) - e.vx;
     e.vx += (pull * 1.4 + tx) * d;
@@ -80,9 +95,9 @@ export class EmberField {
   }
   // The air's own stirring at a spark: a few slow waves across the dark, each spark at its own phase in them.
   private turbulence(e: Ember): [number, number] {
-    const t = this.t, k = 18 + 26 * e.z;
+    const t = this.t, k = EmberField.stir * (0.4 + 0.6 * e.z);
     return [k * Math.sin(e.y * 0.013 + t * 0.9 + e.phase) * Math.cos(e.x * 0.006 - t * 0.35),
-      k * 0.5 * Math.sin(e.x * 0.011 - t * 0.6 + e.phase * 1.7)];
+      k * 0.2 * Math.sin(e.x * 0.011 - t * 0.6 + e.phase * 1.7)];
   }
   // The wind at x now: the breath's cycle, reaching the right a little after the left.
   wind(x: number): number {
@@ -110,12 +125,13 @@ export class EmberField {
   // A new spark at the foot of the dark (anywhere in it, for a field lit already). A few in a hundred are thrown up
   // fast.
   private born(anywhere: boolean): Ember {
-    const spark = !anywhere && this.sparks() < 3 && this.random() < 0.035;
+    const spark = !anywhere && this.sparks() < 3 && this.random() < EmberField.streaks;
     const z = spark ? 0.7 + 0.3 * this.random() : Math.pow(this.random(), 1.6);
     const x = this.w * (0.04 + 0.92 * this.random());
     const y = anywhere ? this.h * this.random() : this.h + 6 + 10 * this.random();
-    const life = spark ? 0.7 + 0.6 * this.random() : 13 + 11 * this.random();
-    return { x, y, px: x, py: y, vx: (this.random() - 0.5) * 12, vy: spark ? -140 - 120 * this.random() : -8 - 22 * z,
+    const [least, most] = EmberField.lives;
+    const life = spark ? 0.7 + 0.6 * this.random() : least + (most - least) * this.random();
+    return { x, y, px: x, py: y, vx: (this.random() - 0.5) * 12, vy: spark ? -140 - 120 * this.random() : -4 - 10 * z,
       z, heat: anywhere ? 0.2 + 0.8 * this.random() : 0.85 + 0.15 * this.random(), life, age: anywhere ? 1 : 0,
       phase: this.random() * Math.PI * 2, spark };
   }

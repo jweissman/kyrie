@@ -39,7 +39,10 @@ describe('Interface › The embers, a field with depth', () => {
       f.step(1 / 30);
       if (s % 30 === 29) { seen.push({ y: e.y, vy: e.vy, heat: e.heat }); }
     }
-    expect(seen.at(-1)!.y).toBeLessThan(790 - 250);
+    // Slowly (OR-4853: the slower field kept): a spark of the middle depth goes up the better part of 150 px in its
+    // eleven seconds, never the 250 and more it had (its tracks had crossed the title's rows twice a second).
+    expect(seen.at(-1)!.y).toBeLessThan(790 - 140);
+    expect(seen.at(-1)!.y).toBeGreaterThan(790 - 220);
     // Slower as it cools: its rise in the last seconds is less than at its height.
     const fastest = Math.min(...seen.map(s => s.vy));
     expect(seen.at(-1)!.vy).toBeGreaterThan(fastest * 0.75);
