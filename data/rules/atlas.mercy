@@ -20,12 +20,18 @@ Ontology atlas "the Atlas" {
   // by a capability the company has (a perk, a calling's gift). The farthest it has is its reach; none, it perceives
   // nothing of that aspect off along a way.
   Form Reach(aspect: Aspect, places: integer, by: string?).
+  // A shade of a tone, for one mark and nothing else (the owner, 1 December: "some things will be 'deep' blue — a sure
+  // thing … we should consider getting specific about color shades as well as hues"): what it marks, and its sRGB
+  // (the page's token --shade-<id>, held to it by test/small/terminal-colour). Never an aspect's colour, never an act's.
+  Form Shade(tone: Tone, marks: string, red: integer, green: integer, blue: integer).
 }
 Tone gold red 242 green 189 blue 76.
 Tone green red 95 green 211 blue 182.
 Tone blue red 121 green 174 blue 247.
 Tone red red 255 green 107 blue 69.
 Tone violet red 180 green 156 blue 255.
+// Knowledge's blue, deep: beside a line the company knows for sure (its watch beat the line by five or more: Sure).
+Shade deep_blue tone blue marks "sure" red 51 green 102 blue 230.
 Aspect undertaking "your aim" tone gold sign "✦" plain "*".
 Aspect danger "danger" tone red sign "⚠" plain "!".
 Aspect payoff "to gain" tone green sign "¤" plain "$".

@@ -14,7 +14,7 @@ export class ColourCensus {
   static readonly indicator =
     /row-mark|\bpip\b|pip-|rail-mark|place-mark|\.led\b|::before|glyph|\.dot\b|lamp|\.star\b|\.ident \.indicator\b/;
   static readonly gold = /--gold|--tone-gold|#F2BD4C/i;
-  static readonly hued = /--(gold|ember|verdigris|azure|violet|tone-|red\b|blue\b|yellow\b|river|danger)/;
+  static readonly hued = /--(gold|ember|verdigris|azure|violet|tone-|shade-|red\b|blue\b|yellow\b|river|danger)/;
   static strip(css: string): string { return css.replace(/\/\*[\s\S]*?\*\//g, ''); }
   // Each innermost rule, as its selector and its declarations.
   static *rules(css: string): Generator<{ selector: string; body: string }> {
@@ -122,15 +122,43 @@ export class ColourCensus {
     }
     return out;
   }
-  // The Atlas's colour in its three marks alone (the owner, 26 November): a place-mark (horizontal: a place's heading
-  // dash, the map's town and sign), an action-mark (vertical: a row's mark, a bar inset or bordered at a row's left)
-  // and a lens-mark (the rail's marks, a pip, a lens's corner key) with the diamond; and the studio's stab, which is
-  // the Atlas's indicator itself, in heroic size (OR-507). Any other rule drawing an Atlas tone (a tone, gold, or a
-  // tone set inline at run time) is a finding.
-  static readonly marks = new RegExp(['row-mark', 'rail-mark', '\\bpip\\b', 'pip-', 'place-mark', 'place-dash',
-    'lenses-mark', '\\.glint\\b', 'prism', '\\.corner\\b', '\\.ident \\.indicator\\b', 'board-town', 'board-sign'].join('|'));
+  // The Atlas's fourth mark (the owner, 1 December: "some things will be 'deep' blue — a sure thing … we should
+  // consider getting specific about color shades as well as hues"; OR-4916): a small still square of knowledge's blue,
+  // deep, beside a line the company knows for sure, in narration, where no other Atlas colour stands. Its own selector
+  // and nothing else's.
+  static readonly sure = /\.sure-mark\b/;
+  // The rules that draw a shade (the Atlas's Shade: a --shade-* token, or the Spectrum's mark), by file and selector.
+  static shaded(): string[] {
+    const out: string[] = [];
+    for (const f of this.files()) {
+      for (const r of this.rules(readFileSync(join(this.dir, f), 'utf8'))) {
+        const draws = [...r.body.matchAll(/(?:^|;)\s*([\w-]+)\s*:([^;]*)/g)]
+          .some(m => !m[1]!.startsWith('--') && /var\(--shade-/.test(m[2]!));
+        if (draws || this.sure.test(r.selector)) { out.push(`${f}: ${r.selector}`); }
+      }
+    }
+    return out;
+  }
+  // What a sure mark's rules declare, by property: an indicator's box and ground, never words nor their colour.
+  static sureDrawn(): string[] {
+    const out = new Set<string>();
+    for (const f of this.files()) {
+      for (const r of this.rules(readFileSync(join(this.dir, f), 'utf8'))) {
+        if (!this.sure.test(r.selector)) { continue; }
+        for (const m of r.body.matchAll(/(?:^|;)\s*([\w-]+)\s*:([^;]*)/g)) { out.add(m[1]!); }
+      }
+    }
+    return [...out].sort();
+  }
+  // The Atlas's colour in its marks alone (the owner, 26 November; and 1 December's fourth, the sure mark): a
+  // place-mark (horizontal: a place's heading dash, the map's town and sign), an action-mark (vertical: a row's mark,
+  // a bar inset or bordered at a row's left) and a lens-mark (the rail's marks, a pip, a lens's corner key) with the
+  // diamond; and the studio's stab, which is the Atlas's indicator itself, in heroic size (OR-507). Any other rule
+  // drawing an Atlas tone (a tone, a shade, gold, or a tone set inline at run time) is a finding.
+  static readonly marks = new RegExp(['sure-mark', 'row-mark', 'rail-mark', '\\bpip\\b', 'pip-', 'place-mark',
+    'place-dash', 'lenses-mark', '\\.glint\\b', 'prism', '\\.corner\\b', '\\.ident \\.indicator\\b', 'board-town', 'board-sign'].join('|'));
   static atlasOff(): string[] {
-    const out: string[] = [], atlas = new RegExp(`var\\(--(tone-|gold\\b|gold\\)|${[...this.inline()].join('|')})`);
+    const out: string[] = [], atlas = new RegExp(`var\\(--(tone-|shade-|gold\\b|gold\\)|${[...this.inline()].join('|')})`);
     for (const f of this.files()) {
       for (const r of this.rules(readFileSync(join(this.dir, f), 'utf8'))) {
         if (/^(from|to|[\d.%, ]+)$/.test(r.selector) || this.marks.test(r.selector)) { continue; }
@@ -151,7 +179,9 @@ export class ColourCensus {
       for (const r of this.rules(readFileSync(join(this.dir, f), 'utf8'))) {
         // A keyframe's frame is no element's (an animation's colours are flashes' to find).
         const frame = /^(from|to|[\d.%, ]+)$/.test(r.selector);
-        if (frame || this.rows.test(r.selector) || this.instruments.test(r.selector)) { continue; }
+        if (frame || this.rows.test(r.selector) || this.instruments.test(r.selector) || this.sure.test(r.selector)) {
+          continue;
+        }
         const decls = [...r.body.matchAll(/(?:^|;)\s*([\w-]+)\s*:([^;]*)/g)].map(m => [m[1]!, m[2]!] as const);
         const hued = decls.some(([p, v]) => /color|background|border|shadow|fill|stroke|outline/.test(p)
           && (this.hued.test(v) || this.greyless(v) || runtime(v)));

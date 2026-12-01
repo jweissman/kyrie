@@ -26,9 +26,21 @@ describe('the colour grammar', () => {
   it('reads the colours components set inline', () => {
     expect([...ColourCensus.inline()]).toEqual(expect.arrayContaining(['prism', 'pip', 'wf-tone']));
   });
-  // The Atlas's colour only in its three marks (the owner, 26 November): place-marks (horizontal), action-marks
-  // (vertical) and lens-marks with the diamond; nothing else, held at none.
-  it('draws the Atlas\'s colour only in its three marks', () => { expect(ColourCensus.atlasOff()).toEqual([]); });
+  // The Atlas's colour only in its marks (the owner, 26 November): place-marks (horizontal), action-marks (vertical)
+  // and lens-marks with the diamond; and, since 1 December, a fourth, the sure mark below; nothing else, held at none.
+  it('draws the Atlas\'s colour only in its four marks', () => { expect(ColourCensus.atlasOff()).toEqual([]); });
+  // The fourth mark, and exactly it (the owner, 1 December: "some things will be 'deep' blue — a sure thing … we
+  // should consider getting specific about color shades as well as hues"; OR-4916). It is the one Atlas colour let
+  // beside narration, against the rule above that text is just text (OR-513), because it says something of the line
+  // and nothing of an opportunity: the company knows it for sure (Leaf.sure). So it is held narrowly: a shade
+  // (knowledge's blue, deep: the Atlas's Shade, not a sixth tone) is drawn by the sure mark and by no other rule, on
+  // the page and in the Spectrum; and the mark is an indicator, a box with a ground beside the line, never a colour
+  // of its words nor words of its own.
+  it('draws a shade only as the sure mark, beside the line and never on its words', () => {
+    expect(ColourCensus.shaded()).toEqual(['spectrum.css: .sure-mark.zx-sure', 'stage.css: .sure-mark']);
+    expect(ColourCensus.sureDrawn()).toEqual(['background', 'border-radius', 'display', 'height', 'margin',
+      'vertical-align', 'width']);
+  });
   it('flashes no colour', () => { expect(ColourCensus.flashes()).toEqual([]); });
   it('lights a row in neutral ink, never its tone', () => {
     expect(css('menu.css')).not.toMatch(/choice-row[^{]*\{\s*--row-tone:\s*var\(--tone-/);

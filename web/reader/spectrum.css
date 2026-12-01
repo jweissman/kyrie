@@ -44,6 +44,10 @@
 .zx-line.zx-k-line, .zx-line.zx-k-how, .zx-line.zx-k-you, .zx-line.zx-k-presence, .zx-line.zx-k-buys,
 .zx-line.zx-k-short { color: var(--zx-dim); }
 .zx-line.zx-k-error::before { content: '! '; }
+/* Beside a line the company knows for sure (OR-4915): the Atlas's fourth mark, knowledge's blue deep (the machine's
+   own bright blue, its cyan being knowledge's), a still half-cell before the words, never their ink. */
+.sure-mark.zx-sure { display: inline-block; width: .5em; height: .5em; margin: 0 .5em 0 0; vertical-align: .1em;
+  background: #0000FF; }
 .zx-busy { margin: 1em 0 0; color: var(--zx-bright); }
 /* Names and bars in columns (the fighters, the character's qualities). */
 .zx-gauges { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 1ch; row-gap: 0.5em;

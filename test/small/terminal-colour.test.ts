@@ -47,6 +47,15 @@ describe('the terminal\'s colour', () => {
     expect(css).not.toContain('--tone-rose');
     expect(css).not.toContain('--tone-silver');
   });
+  // And one shade, for one mark (the owner, 1 December: deep blue, a sure thing; OR-4916): knowledge's blue, deep,
+  // the page's --shade-deep-blue, drawn by the terminal beside a sure line in its true colour.
+  it('has one shade, the sure mark\'s deep blue of knowledge\'s tone, the page\'s token', () => {
+    const shade = Emphasis.shades.sure!;
+    expect([shade.id, shade.tone, ...shade.rgb]).toEqual(['deep_blue', 'blue', ...rgb(hex('shade-deep-blue')!)]);
+    expect([...css.matchAll(/--shade-([a-z-]+):/g)].map(m => m[1])).toEqual(['deep-blue']);
+    expect(TerminalColour.shaded('sure', '▪', 'true')).toBe('\x1b[38;2;51;102;230m▪\x1b[39m');
+    expect(TerminalColour.shaded('sure', '▪', 'none')).toBe('▪');
+  });
   it('draws a tone in its own colour where the terminal has colour, and says it where it has none', () => {
     expect(TerminalColour.depth({ COLORTERM: 'truecolor' }, true)).toBe('true');
     expect([TerminalColour.depth({ NO_COLOR: '', COLORTERM: 'truecolor' }, true), TerminalColour.depth({}, false)])

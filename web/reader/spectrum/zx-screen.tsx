@@ -24,7 +24,8 @@ import type { Backdrop } from '../../../src/creation/opening-pages';
 // Hovering or lighting a row changes no size (OR-2550): the line that says it is reserved, two lines high. A template
 // that divides the screen (the fight: ZxField) gives its regions in place of the one box, the rows and the lines under
 // them drawn in its actions' region, each region fixed by the grid.
-export interface ZxLine { text: string; kind?: string }
+// sure: a line the company knows for sure, its mark beside it (the Atlas's deep blue: OR-4915).
+export interface ZxLine { text: string; kind?: string; sure?: true }
 // Its own six, and a registered template's id (ZxTemplates).
 export type ZxKind = 'scene' | 'talk' | 'trade' | 'fight' | 'page' | 'book' | (string & {});
 // A fighter, or a quality, as a line of its own: a name, a bar of blocks (0 to 1), a value.
@@ -147,7 +148,8 @@ export class ZxScreen {
     const gauges = parts.gauges ?? [];
     return <div className="zx-text" {...parts.field ? {} : PageFrame.slot('narrative')}>
       {parts.title && <h1 className="zx-title">{parts.title}</h1>}
-      {parts.lines.map((l, i) => <p key={i} className={`zx-line${l.kind ? ` zx-k-${l.kind}` : ''}`}>{l.text}</p>)}
+      {parts.lines.map((l, i) => <p key={i} className={`zx-line${l.kind ? ` zx-k-${l.kind}` : ''}`}>
+        {l.sure && <span className="sure-mark zx-sure" role="img" aria-label="sure" />}{l.text}</p>)}
       {gauges.length > 0 && <ZxScreen.Gauges gauges={gauges} phone={grid.phone} />}
       {parts.body}
       {parts.busy && <p className="zx-busy" role="status">{parts.busy}</p>}
