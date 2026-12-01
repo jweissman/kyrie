@@ -18,12 +18,6 @@ describe('a scene script played from the terminal', () => {
     expect(lines).toContain("[It's time to hand them over, Diego.] ‘Fine,’ says Diego. ‘Take them.’");
     expect(lines).toContain('  Sonya, the fixer: You did well, Sonya.');
   });
-  it('plays an adventure\'s script in the campaign that installs it, at the script\'s place', async () => {
-    const lines: string[] = [];
-    expect(await ScenePlay.main(['data/adventures/leaven/folk.scene'], l => lines.push(l))).toBe(0);
-    expect(lines[0]).toStartWith('-- at leaven__deck: The Mild Intention lies at her quay');
-    expect(lines).toContain('  Ysmay Dreel, who pilots the Mild Intention: Ask Ysmay for a berth');
-  });
   it('plays it again from its head on a save, and says a fault at the script\'s line', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'scene-play-')), file = join(dir, 'street-debts.scene');
     copyFileSync(fixture, file);

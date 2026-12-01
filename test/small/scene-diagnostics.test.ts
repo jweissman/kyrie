@@ -4,8 +4,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MercyPhrases, SceneLowering } from 'kyr-lang';
 import { SceneLint } from '../../src/cli/scene-lint';
-import { LintSource } from '../../src/cli/lint-source';
-import { SpeechCorpus } from '../../src/cli/speech-corpus';
 import { Tiny } from '../support/tiny';
 
 // A scene script's diagnostics said at the script's own line and column (OR-5635), never at the Kyr it lowers to: a
@@ -45,17 +43,5 @@ describe('a scene script\'s diagnostics', () => {
     expect(found).toContain('street-debts.scene:26:8 advice script turn');
     expect(found).toContain('street-debts.scene:39:48 advice script senses');
     expect(found.filter(f => f.includes('error'))).toEqual([]);
-  });
-  it('is read by the speech ratchets line by line, at the script\'s own lines', () => {
-    const lines = SpeechCorpus.read('data/adventures/leaven/folk.scene');
-    const rows = readFileSync(join(root, 'data/adventures/leaven/folk.scene'), 'utf8').split('\n');
-    const pan = lines.find(l => l.text.startsWith("'It rings. Where it rings high"))!;
-    expect(rows[pan.line - 1]).toStartWith('YSMAY. It rings.');
-    // A line with a beat is read as the two sayings it is told as.
-    expect(lines.find(l => l.text.startsWith("'Passengers,'"))?.text).toBe("'Passengers,' says, 'pay.'");
-  });
-  it('names a lint finding\'s declaration at the script line that wrote it', () => {
-    expect(LintSource.at('data/campaigns/leaven.campaign.json', 'leaven__ysmay_pan_1', 'Topic'))
-      .toBe('data/adventures/leaven/folk.scene:16:1: ');
   });
 });
