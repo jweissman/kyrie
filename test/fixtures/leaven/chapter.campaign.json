@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "The Mild Intention (a chapter: the world goes on after its ending)",
+  "modules": [
+    {
+      "id": "leaven",
+      "bundle": "../../../data/adventures/leaven/module.json",
+      "chapter": true
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

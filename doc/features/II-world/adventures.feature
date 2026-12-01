@@ -439,3 +439,47 @@ Feature: Adventures and their endings
     How: data/situations/<id>, as the Short-Handed Passage (OR-2151): a shared world fact for the flight, set by
       Selve's ending and read by Ombry's scarp
     When: M22-beta, World
+
+  Scenario: walks the company off at the Corsey quay, and the north road leads back round the shore
+    Spec: test/leaven.test.ts
+    In: The Mild Intention mended at integration
+    Test: walks the company off at the Corsey quay, and the north road leads back round the shore
+
+  Scenario: teaches what its talk tells: the odds open the wager, Ysmay names the baker, a quiet Pan sends you to Rabin
+    Spec: test/leaven.test.ts
+    In: The Mild Intention mended at integration
+    Test: teaches what its talk tells: the odds open the wager, Ysmay names the baker, a quiet Pan sends you to Rabin
+
+  @OR-5510 @P3 @requirement
+  Scenario: The Mild Intention's thin parts (doc/adventures/leaven/friction.md)
+    Wanted: The Mild Intention's thin parts: a first leg sailed as called is holed one time in three with no warning
+      but a topic (the safe and unsafe acts share a label on purpose); the Weatherwife's hand is lethal to a lone
+      novice on some seeds, and a fight begun by Bring shows no odds; one optional fight and no gauntlet; the song is
+      sung at mile twenty whatever the hour; the Mother's hunger (96, 150, 230 watches) tuned by arithmetic, not by
+      play; Rabin has no arc of his own and cannot be the second ear; seven people on one deck, the Dry Mooring thin;
+      the fates kept on borrowed entities; nobody has played it, and no page was looked at |
+      doc/adventures/leaven/friction.md (adventure/leaven), integrated 1 December
+    Status: open (1 Dec): mended at integration: it was in no country, and is a province now (south, the Ullamar
+      country, on heath and fell, its marker Avert Maugh); its pitch said the template's words and says its own; ten
+      talks whose words were all they did teach what they tell (the odds open the wager, Ysmay names the baker, her
+      "quiet" sends the company to Rabin, and knowing how the Pan is read makes the ear's berth an easy check); the
+      landing is walked (a Corsey quay, and the north road round the shore back to Maing), and a wrecked crew is set
+      down there as the ending tells, never left on the deck; its hazard written in place; its dialogue cut within
+      every prose rule (test/small/speech-prose); a witness for the Empty Seat (Avert Maugh). Placed only: reached by the
+      world map, which a life earns by a map found (the deep's treasure), never yet by a lead in the reference loop
+    How: a warning read from the deck (a sound or a sign) before a bad leg, not only a topic; odds shown for a fight
+      begun by Bring; the song keyed to the dead air at night; Rabin's own beat (he hears the hollow once, and is
+      right)
+    When: M22-beta, World
+
+  @OR-5512 @P3 @direction
+  Scenario: A kit from the Mild Intention: the perishable charge and the hungry raider
+    Wanted: A kit from the Mild Intention: a living, perishable charge (a starter, a graft, a hive, a sick child)
+      carried across a hazard in legs, each leg's danger drawn and read by a sense someone aboard has lost; a keeper
+      who cannot put it down; a raider whose price is a share of the charge, not coin; and four ends from the charge's
+      state and whether the share was given. The crossing is the Wet Drusilla's and the Sea Is Late's ground too (a
+      dry sea sailed or walked): the kit draws the charge, the hazard's sense and the raider by the country | the
+      integration of the Mild Intention, 1 December
+    Status: open (1 Dec)
+    How: data/situations/<id>, as the Short-Handed Passage (OR-2151), with a Vessel (OR-4148) for the sloop
+    When: M22-beta, World

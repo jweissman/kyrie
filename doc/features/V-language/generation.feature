@@ -380,3 +380,15 @@ Feature: Generation and tables
     Status: open (29 Nov)
     How: direction
     When: M22-beta, Instruments
+
+  @OR-5511 @P3 @direction
+  Scenario: The Mild Intention's Kyr proposals
+    Wanted: The Mild Intention's Kyr proposals, with OR-4148 (a vessel that travels; endings anchored) and OR-4151
+      (a journey's seed pinning a named Deem draw): a free flag for a fate told, with no entity to borrow
+      (`fateTold(deck)`); a Wonder held back until it holds (`Wonder … when`), so that the singing is not described
+      at the quay; words that vary by an action's outcome without two acts of one label (checked on main, 1 Dec: `If`
+      in an act's effects is written now, its Result still one); odds for a fight begun by `Bring`; a Role's article
+      learned only by running it | doc/adventures/leaven/friction.md (adventure/leaven), integrated 1 December
+    Status: open (1 Dec)
+    How: direction
+    When: M22-beta, Instruments

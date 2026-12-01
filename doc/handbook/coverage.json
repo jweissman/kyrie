@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 444,
+    "kyr": 445,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1049,7 +1049,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 47,
+      "kyr": 48,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -17413,6 +17413,13 @@
   {
    "id": "campaign:hollins",
    "title": "Behind the Wainscot",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "campaigns"
+  },
+  {
+   "id": "campaign:leaven",
+   "title": "The Mild Intention",
    "status": "kyr",
    "book": "dmg",
    "section": "campaigns"

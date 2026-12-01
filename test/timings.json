@@ -1487,6 +1487,8 @@
     "test/pitchpass-placed.test.ts": 20000,
     "test/woadsel.test.ts": 12000,
     "test/woadsel-placed.test.ts": 20000,
+    "test/leaven.test.ts": 14000,
+    "test/leaven-placed.test.ts": 20000,
     "test/seventhdark.test.ts": 20000,
     "test/seventhdark-placed.test.ts": 20000,
     "test/ombry.test.ts": 30000,

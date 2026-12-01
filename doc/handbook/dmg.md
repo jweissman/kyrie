@@ -3788,6 +3788,15 @@ The worlds that ship with the game.
 
 > In the western hills there is a house twelve times the size of a house, shut three hundred years; people of your own size have lived in its walls all that time, having come in by the letterbox. Four days ago the giantess who owns it came home to die. Her companion has put up a notice in the village on the doorstep: WANTED, A RATCATCHER.
 
+### The Mild Intention
+
+*Kyr* · `campaign:leaven`
+
+- Regions and sites: leaven
+- Kits placed: —
+
+> Corsey has baked flat cakes for nineteen days. Its Master Baker waits on the Maing quay with a crock of living sour starter, and a sloop must carry it forty miles over the salt of a drained lake. The pilot is going deaf on one side, and the Weatherwife hunts the Pan.
+
 ### The Leaving Supper
 
 *Kyr* · `campaign:leaving`

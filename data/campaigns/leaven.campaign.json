@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Mild Intention",
+  "pitch": {
+    "heading": "The Mild Intention",
+    "text": "Corsey has baked flat cakes for nineteen days. Its Master Baker waits on the Maing quay with a crock of living sour starter, and a sloop must carry it forty miles over the salt of a drained lake. The pilot is going deaf on one side, and the Weatherwife hunts the Pan."
+  },
+  "modules": [
+    {
+      "id": "leaven",
+      "bundle": "../adventures/leaven/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

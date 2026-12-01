@@ -51,9 +51,9 @@ describe('kyrie suggest', () => {
     // Bank's breathing wall, the Tail-Race's lit loch, Wet Drusilla's jars under the Silver, Over Exall's whale and the
     // Cleave's Cerise, the Mother glowing in her silk under the hub, the Organ Stair's four pipes in the Cut, the
     // airless heart of Woadsel's Candle Ice, Selve's wake-lilies, Sennow's next
-    // year's sky and Ombry's glimmer-thorn, the first).
-    expect(shapes.filter(s => s.counts.wonder > 0).map(s => s.id)).toEqual(['cleave', 'goingbank', 'ombry', 'overexall',
-      'pitchpass', 'sennow', 'seventhdark', 'tailrace', 'wetdrusilla', 'windfall', 'woadsel']);
+    // year's sky, Ombry's glimmer-thorn and the Pan that sings under the Mild Intention, the first).
+    expect(shapes.filter(s => s.counts.wonder > 0).map(s => s.id)).toEqual(['cleave', 'goingbank', 'leaven', 'ombry',
+      'overexall', 'pitchpass', 'sennow', 'seventhdark', 'tailrace', 'wetdrusilla', 'windfall', 'woadsel']);
     expect(SuggestAdventures.report().join('\n')).toContain('a wonder-tranche: 0 of');
   });
   it('counts the owner\'s paintings by terrain and subject, the list of those wanted kept as it reads', () => {

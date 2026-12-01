@@ -1336,6 +1336,33 @@
     "talk": "The talk in the taverns is of Ombry Steps in the west hills, and whether the moths came down. Everyone has an opinion. Nobody has been.",
     "told": "{keeper} hears you out about the scarp, the thorn, and the village's lights going out one window at a time. 'Seven years,' {keeper} says. 'My mother saw the last one from a cart, far off, and cried.' {keeper} sets a cup in front of you and names no price."
    }
+  },
+  {
+   "id": "leaven",
+   "province": true,
+   "bundle": "leaven/placed.json",
+   "entry": "road",
+   "marker": "avert",
+   "side": "south",
+   "beside": [
+    "hills",
+    "forest",
+    "marsh",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "heath",
+    "fell"
+   ],
+   "name": "the Ullamar country",
+   "topic": "Maing on the Pan, where a sloop waits to carry Corsey's bread",
+   "terrain": "desert",
+   "rumour": "'South, where the old lake was,' says {keeper}, 'there is a dry bed forty miles across called the Pan, and land-sloops sail it on wheels. Corsey on the far shore has had no bread for nineteen days. Avert Maugh, its Master Baker, is at Maing with a crock of sour starter, looking for a sloop and a pair of good ears. Word from Dun Rì is that the succession is open and the Ash is advancing.'",
+   "heard": "South lies Ullamar, a drained lake forty miles across, sailed by land-sloops on wheels. Corsey on its east shore has lost the starter its bread rises from, and its Master Baker waits at Maing with a crock of another, for a sloop to carry it over. The Rì's succession is open as the Ash advances; Avert Maugh says a crown kept for one house dies of it.",
+   "skyline": "a white floor to the end of sight, and on it a sail with no sea under it",
+   "far": "a baker waits on a dry quay with a crock of living bread, for a sloop to sail it over the salt"
   }
  ]
 }
