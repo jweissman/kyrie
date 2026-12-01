@@ -525,10 +525,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The cards in the Spectrum
     Test: lays out her leader painted, the hands face down and the company's black card, with the tricks as pips
 
-  Scenario: lays out creation's three black cards, the one considered bright
+  Scenario: lays out creation's five black cards, the one considered bright
     Spec: test/features/interface/spectrum-cards.pin.test.ts
     In: Interface › The cards in the Spectrum
-    Test: lays out creation's three black cards, the one considered bright
+    Test: lays out creation's five black cards, the one considered bright
 
   Scenario: holds every mood, of two seeds, to the bounds of harshness, attack, peak and loudness
     Spec: test/features/interface/spectrum-soft.pin.test.ts

@@ -278,12 +278,14 @@ Feature: Adventures and their endings
 
   Scenario: pays the rest of Hester's purse once there is blue to show for it
     Spec: test/woadsel.test.ts
-    In: The Blue Hour at Woadsel mended at integration
+    In: The Blue Hour at Woadsel
+    In: mended at integration
     Test: pays the rest of Hester's purse once there is blue to show for it
 
   Scenario: tells a company away from the Ridge that the town waits for it there
     Spec: test/woadsel.test.ts
-    In: The Blue Hour at Woadsel mended at integration
+    In: The Blue Hour at Woadsel
+    In: mended at integration
     Test: tells a company away from the Ridge that the town waits for it there
 
   @OR-4140 @P3 @requirement
@@ -318,12 +320,14 @@ Feature: Adventures and their endings
 
   Scenario: drowns the lamps and tells Ilsabet, without the gleaning: the drowned lamps
     Spec: test/seventhdark.test.ts
-    In: The Seventh Dark mended at integration
+    In: The Seventh Dark
+    In: mended at integration
     Test: drowns the lamps and tells Ilsabet, without the gleaning: the drowned lamps
 
   Scenario: has Ilsabet, told what burns, put out the herald's candle herself, as she says she will
     Spec: test/seventhdark.test.ts
-    In: The Seventh Dark mended at integration
+    In: The Seventh Dark
+    In: mended at integration
     Test: has Ilsabet, told what burns, put out the herald's candle herself, as she says she will
 
   @OR-4143 @P3 @requirement
@@ -359,7 +363,8 @@ Feature: Adventures and their endings
 
   Scenario: Tegwen, told her window is dark in the water, comes down to the boat: she would not be at home
     Spec: test/sennow.test.ts
-    In: The Looking-Water mended at integration
+    In: The Looking-Water
+    In: mended at integration
     Test: Tegwen, told her window is dark in the water, comes down to the boat: she would not be at home
 
   @OR-4146 @P3 @requirement
@@ -395,12 +400,14 @@ Feature: Adventures and their endings
 
   Scenario: has the talks that were only words teach what they tell, and Corwen mend only once he has said he can
     Spec: test/ombry.test.ts
-    In: When the Moths Are Late mended at integration
+    In: When the Moths Are Late
+    In: mended at integration
     Test: has the talks that were only words teach what they tell, and Corwen mend only once he has said he can
 
   Scenario: has Sister Cuthra tell where the moths come from: Selve, and its night of the dark
     Spec: test/ombry.test.ts
-    In: When the Moths Are Late mended at integration
+    In: When the Moths Are Late
+    In: mended at integration
     Test: has Sister Cuthra tell where the moths come from: Selve, and its night of the dark
 
   @OR-4150 @P3 @requirement

@@ -12,8 +12,9 @@ import { TwoExpeditions } from '../../support/two-expeditions';
 // no mark without its witness, no gold without its aim, no reward unmarked). About a minute each, CI's suite.
 const P = TwoExpeditions.P;
 describe('World › The second expedition', () => {
-  for (const choice of ['hand', 'bless'] as const) {
-    it(`meets the first return by name and deed, and sends the company down again to a new problem, with ${choice === 'hand' ? 'the Company\'s hand' : 'the blessing'}`, async () => {
+  // A literal table, so that the feature file's names are read without running the spec (haystack).
+  it.each([["the Company's hand", "hand"], ["the blessing", "bless"]] as const)(
+    'meets the first return by name and deed, and sends the company down again to a new problem, with %s', async (_, choice) => {
       const w = await TwoExpeditions.start({ follow: true, census: true });
       await w.first();
       await w.back(choice);
@@ -37,7 +38,6 @@ describe('World › The second expedition', () => {
       expect(w.told.owed).toMatch(/I go down with you, for nothing/);
       expect(w.breaches).toEqual([]);
     }, 600000);
-  }
   it('leads by gold that explains itself on the board\'s own second trip: the search where the stick lies, the next job asked', async () => {
     const w = await TwoExpeditions.start({ follow: true, census: true });
     await w.first(); await w.back('main'); await w.next();

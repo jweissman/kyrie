@@ -40,8 +40,9 @@ const into = async (lit: boolean, ahead: boolean) => {
   return { reckoning: rats?.reckoning, fought: counted.n };
 };
 describe('a band a step on, reckoned while the player reads', () => {
-  for (const lit of [true, false]) {
-    it(`is marked as it would be, the turn into its room playing no fight (${lit ? 'lit' : 'in the dark'})`, async () => {
+  // A literal table, so that the feature file's names are read without running the spec (haystack).
+  it.each([["lit", true], ["in the dark", false]] as const)(
+    'is marked as it would be, the turn into its room playing no fight (%s)', async (_, lit) => {
       const ahead = await into(lit, true);
       const asked = await into(lit, false);
       expect(asked.reckoning).toBeDefined();
@@ -49,5 +50,4 @@ describe('a band a step on, reckoned while the player reads', () => {
       expect(asked.fought).toBeGreaterThan(0);
       expect(ahead.fought).toBe(0);
     });
-  }
 });

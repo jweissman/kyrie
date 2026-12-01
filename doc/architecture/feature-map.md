@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 553 pins (522 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 881 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 552 pins (521 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 881 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -119,7 +119,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Conflict
 
-- **Engagements and warnings** · represented · 10 met · 7 wanted · 12 defects
+- **Engagements and warnings** · represented · 9 met · 7 wanted · 12 defects
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -276,7 +276,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ has the shrine-keeper read the brothers' copies for the jar of day
   - ✓ reveals the keep, the Walk and the career only after asking or searching
   - ✓ turns woundwort shown to the herb-wife into the burners' lamp and the answer the shrine-keeper asks
-  - ✓ meets the first return by name and deed, and sends the company down again to a new problem, with ${choice === 'hand' ? 'the Company's hand' : 'the blessing'}
   - ✓ leads by gold that explains itself on the board's own second trip: the search where the stick lies, the next job asked
   - ✓ gives a warrior three jobs in a row down in the deep, a place in the Company and a rank, and the deep below
   - ✓ draws three different kinds of job on the first level, then deeper, and varies them over twenty towns
@@ -2014,24 +2013,8 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Free-form input** (The page): 2 wanted, 0 defects
 - **Places whose resources, dwellers, building and troubles come from one history** (Generation and coherent worlds): 1 wanted, 0 defects
 
-### Proofs that do not hold (16)
+### Proofs that do not hold (0)
 
-- Engagements and warnings: "reckons the fight on the way down to it, says it is met going in, and does not lead it": no test "reckons the fight on the way down to it, says it is met going in, and does not lead it" in test/features/conflict/heard-below.pin.test.ts
-- Jobs, debts and payoffs: "meets the first return by name and deed, and sends the company down again to a new problem, with the Company's hand": no test "meets the first return by name and deed, and sends the company down again to a new problem, with the Company's hand" in test/features/world/the-second-expedition.pin.test.ts
-- Jobs, debts and payoffs: "meets the first return by name and deed, and sends the company down again to a new problem, with the blessing": no test "meets the first return by name and deed, and sends the company down again to a new problem, with the blessing" in test/features/world/the-second-expedition.pin.test.ts
-- Adventures and their endings: "pays the rest of Hester's purse once there is blue to show for it": no describe "The Blue Hour at Woadsel mended at integration" in test/woadsel.test.ts
-- Adventures and their endings: "tells a company away from the Ridge that the town waits for it there": no describe "The Blue Hour at Woadsel mended at integration" in test/woadsel.test.ts
-- Adventures and their endings: "drowns the lamps and tells Ilsabet, without the gleaning: the drowned lamps": no describe "The Seventh Dark mended at integration" in test/seventhdark.test.ts
-- Adventures and their endings: "has Ilsabet, told what burns, put out the herald's candle herself, as she says she will": no describe "The Seventh Dark mended at integration" in test/seventhdark.test.ts
-- Adventures and their endings: "Tegwen, told her window is dark in the water, comes down to the boat: she would not be at home": no describe "The Looking-Water mended at integration" in test/sennow.test.ts
-- Adventures and their endings: "has the talks that were only words teach what they tell, and Corwen mend only once he has said he can": no describe "When the Moths Are Late mended at integration" in test/ombry.test.ts
-- Adventures and their endings: "has Sister Cuthra tell where the moths come from: Selve, and its night of the dark": no describe "When the Moths Are Late mended at integration" in test/ombry.test.ts
-- The Spectrum: the player descaled, a rendering option: "at 1280 by 800 the foes' region holds two whole cards": no test "at 1280 by 800 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
-- The Spectrum: the player descaled, a rendering option: "at 1024 by 768 the foes' region holds two whole cards": no test "at 1024 by 768 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
-- The Spectrum: the player descaled, a rendering option: "at 820 by 1180 the foes' region holds two whole cards": no test "at 820 by 1180 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
-- The Spectrum: the player descaled, a rendering option: "at 390 by 844 the foes' region holds two whole cards": no test "at 390 by 844 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
-- The Spectrum: the player descaled, a rendering option: "lays out creation's three black cards, the one considered bright": no test "lays out creation's three black cards, the one considered bright" in test/features/interface/spectrum-cards.pin.test.ts
-- Incremental computation: "A band a step on, reckoned while the player reads, is marked as it would be": no test "is marked as it would be, the turn into its room playing no fight (in the dark)" in test/small/danger-ahead.test.ts
 
 ### Pins not yet met (31)
 
