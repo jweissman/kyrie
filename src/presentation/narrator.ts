@@ -136,8 +136,9 @@ export class Narrator {
     const wait = screen.warned && exchange ? this.waits(screen.warned, screen) : undefined;
     if (wait) { exchange!.lines.push({ text: wait, kind: 'event' }); }
     if (wait && presence.includes(wait)) { presence.splice(presence.indexOf(wait), 1); }
-    // What has changed is told once: not again when the exchange told it, nor when it is who is here and doing what.
-    const fresh = changed.filter(c => !echoed.has(Narration.sentence(c)) && !presence.includes(c));
+    // What has changed is told once: not again when the exchange told it, nor when it is who is here and doing what,
+    // nor when it is told with the place as seen on coming and gone since (a sign whose seeing taught what it says).
+    const fresh = changed.filter(c => !echoed.has(Narration.sentence(c)) && !presence.includes(c) && !gone.includes(c));
     const journey = (told?.event.voiced ?? []).filter(v => v.kind.startsWith('journey')).map(v => Typography.curl(v.text));
     const chapter = told && Chapters.opened(campaign.module, told.event.perceptions);
     // At a glance, three sentences (Mission 21): typed by what each observation is; what came of coming here counts;
