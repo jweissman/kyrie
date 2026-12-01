@@ -57,6 +57,20 @@ export class ZxPainting {
       data-air={air ? ZxPainting.said(air) : undefined} data-sitter={held || undefined} data-face={face} data-tint={tinted || undefined}
       aria-hidden="true" />;
   }
+  // One likeness for one subject (the owner, 1 December: "two different portraits flashing in quick succession"): the
+  // painting a subject was first drawn in, in this life (its seed), kept for them whatever a later frame names, so
+  // that a frame drawn before its subject settles never shows another face for a moment. The engine's choice is
+  // itself stable (Sittings; test/features/interface/spectrum-portrait-held.pin walks it); this holds the page to it.
+  private static readonly sat = new Map<string, string>();
+  private static life = '';
+  static sitting(subject: string, src: string, life = ''): string {
+    if (life !== ZxPainting.life) { ZxPainting.sat.clear(); ZxPainting.life = life; }
+    const was = ZxPainting.sat.get(subject);
+    if (was) { return was; }
+    ZxPainting.sat.set(subject, src);
+    if (ZxPainting.sat.size > 200) { ZxPainting.sat.delete(ZxPainting.sat.keys().next().value!); }
+    return src;
+  }
   // A likeness as a screen's picture: held at its face (the engine's: Portrait's focus and across), in the cells its
   // boxes leave (the owner, 29 November: "Portraits definitely need to be centered more in the visible space we have").
   static sitter(src: string, at: { focus: number; across?: number }): { src: string; focus: number; across: number;

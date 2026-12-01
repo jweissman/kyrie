@@ -103,7 +103,7 @@ export class ZxPlay {
       kind: l.kind }));
     return { kind: 'talk', id: `talk:${subject.id}:${frame.screen.elapsed}:${t.page.at}:${t.trading}:${t.lines.length}`,
       ...ZxPlay.head(app, frame), title: ZxPages.plain(subject.name),
-      ...face ? { picture: ZxPainting.sitter(face.large, face) } : ZxPlay.picture(frame),
+      ...face ? { picture: ZxPainting.sitter(ZxPainting.sitting(subject.id, face.large, s.seed), face) } : ZxPlay.picture(frame),
       lines, rows: t.rows.map(c => ZxPlay.row(app, c, { marks: t.marks, depths })), paged: true, lit: 0, back: app.back,
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
