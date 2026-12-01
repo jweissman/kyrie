@@ -14,6 +14,10 @@ export interface TalkLine extends Pick<Typed, 'ended' | 'levelled' | 'roll'> {
   kind: 'you' | 'speech' | 'telling' | 'event' | 'change' | 'fight' | 'roll' | 'opening' | 'revelation' | 'learned' | 'aim'
     | 'tally';
   text: string;
+  // Who said it (a speech), by the name the company knows them by; and the turn whose telling it is, the index of the
+  // committed command in the campaign's history that caused it (OR-2501: the words are the command's, kept with it as
+  // the player saw them, never worked out again by a client).
+  by?: string; turn?: number;
   // An aim taken up: its id, by which it is followed.
   aim?: string;
   // What a note is, said before it ("A new aim", "The aim now", "You know now").
@@ -61,7 +65,8 @@ export class TalkLines {
     const aims = exchange?.aims ?? [], aimed = new Set(aims.map(a => a.text));
     const before = new Set(heard.filter(l => l.kind === 'speech').map(l => l.text));
     const told = (exchange?.lines ?? []).filter(l => !l.update).map(l => l.kind === 'speech' && before.has(l.text)
-      ? { kind: 'telling' as const, text: this.again } : { kind: l.kind, text: l.text, ...this.typed(l) });
+      ? { kind: 'telling' as const, text: this.again }
+      : { kind: l.kind, text: l.text, ...l.by ? { by: l.by } : {}, ...this.typed(l) });
     const notes: TalkLine[] = [...(exchange?.noted ?? []).filter(n => n.kind !== 'tally'
       && (!aims.length || !Noted.aim(n)) && !aimed.has(n.text))
       .map(n => ({ kind: Noted.known(n) ? 'learned' as const : 'aim' as const,

@@ -93,6 +93,7 @@
    "interface/terminal-draws-the-question": "terminal",
    "interface/speech-in-turns": "talk",
    "interface/speech-latch": "talk",
+   "interface/speech-kept": "talk",
    "interface/teaching-outcome": "atlas",
    "pleasure/a-letter-home": "scene",
    "pleasure/evening-at-the-inn": "scene",

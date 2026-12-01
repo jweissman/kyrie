@@ -19,6 +19,7 @@ import { Undertakings } from '../presentation/undertakings'; import { HeldLead }
 import { Digest } from './digest';
 import { RepeatGuard } from './repeat-guard';
 import { KeptRecord } from './kept-record';
+import { SaidRecord, type Said } from './said-record';
 import { SessionFocus, type Focused, type Told } from './session-focus';
 import { Focusing, type Focus, type Conversation } from './focus';
 import type { Told as Opened } from '../presentation/prologue';
@@ -45,9 +46,11 @@ export interface Drawn { party: CreatureGenerationContext[]; terrain?: string; o
 // Chooses the next command for the player's side. Must return one of battle.legalCommands().
 export type CombatController = (battle: Battle) => Promise<Command>;
 // Version 2 carries the focus and the conversation under way (OR-1451), so that a game taken up again mid-talk opens on
-// the same talk, its questions put and its new replies as they were; version 1 resumes at the place.
+// the same talk, its questions put and its new replies as they were; version 1 resumes at the place. said: what the
+// player was told of each command, by its turn (SaidRecord, OR-2501).
 export interface SessionCheckpoint {
-  version: 1 | 2; transcript: Transcript; save: CampaignSave; focus?: Focus; conversation?: Conversation }
+  version: 1 | 2; transcript: Transcript; save: CampaignSave; focus?: Focus; conversation?: Conversation;
+  said?: [number, Said][] }
 
 // The game between commands, as a host marks it before an act it will tell (see PlaySession.mark).
 export interface SessionMark {
@@ -91,8 +94,11 @@ export class PlaySession {
   private expander?: Expander;
   // What the company attends to, and the conversation under way (SessionFocus): the session's, not the world's.
   private attending: SessionFocus;
-  private constructor(readonly campaign: Campaign, history: Omit<Transcript, 'version'>, focused?: Focused) {
-    this.attending = new SessionFocus(focused);
+  // What the player was told of each command (SaidRecord).
+  private record: SaidRecord;
+  private constructor(readonly campaign: Campaign, history: Omit<Transcript, 'version'>, focused?: Focused,
+    said?: [number, Said][]) {
+    this.attending = new SessionFocus(focused); this.record = new SaidRecord(said);
     // The player's revision reads the question and the session's view from here (the sixth review's second step).
     PlayerView.attend(campaign, this.attending);
     this.party = structuredClone(history.party); this.drawn = structuredClone(history.drawn);
@@ -115,7 +121,8 @@ export class PlaySession {
     KeptRecord.checkpoint(checkpoint);
     const { focus, conversation } = checkpoint, focused = checkpoint.version === 2 && focus
       ? { focus, ...conversation ? { conversation } : {} } : undefined;
-    const t = checkpoint.transcript, session = new PlaySession(Campaign.restore(checkpoint.save, handed), t, focused);
+    const t = checkpoint.transcript, campaign = Campaign.restore(checkpoint.save, handed);
+    const session = new PlaySession(campaign, t, focused, checkpoint.version === 2 ? checkpoint.said : undefined);
     // Kept by this build, it is what its own record says it was after its last step (see Digest).
     const last = t.steps.at(-1)?.digest;
     if (handed.trusted && last && last !== Digest.of(session.campaign)) {
@@ -131,7 +138,7 @@ export class PlaySession {
   // its own; as a checkpoint resumed would be, without the round trip (see Campaign.copy).
   copy(): PlaySession {
     if (this.busy) { throw new Error('Copy only between campaign commands'); }
-    return new PlaySession(this.campaign.copy(), this.transcript, this.attending.kept);
+    return new PlaySession(this.campaign.copy(), this.transcript, this.attending.kept, this.record.kept);
   }
   // What the company attends to (Focus), and the conversation under way: the session's own (OR-1451).
   get focus(): Focus { return this.attending.focus; }
@@ -142,7 +149,15 @@ export class PlaySession {
   tell(lines: TalkLine[]): void { this.attending.told(lines); }
   questioned(told: Told): void { this.attending.asked(told); }
   // What the frame told after an act owes of what was said (SessionFocus.owe).
-  owe(owed: Owed | undefined): void { this.attending.owe(owed); }
+  // And what it told of the command it was told after, kept with that command in the history (OR-2501), once.
+  // What the player was told of the command at a turn of the history (SaidRecord), as told.
+  said(turn: number): Said | undefined { return this.record.at(turn); }
+  owe(exchange?: { owed?: Owed; lines: readonly { kind: string; text: string; by?: string; update?: true }[] }):
+    void {
+    if (!this.attending.owe(exchange?.owed, this.campaign.history.length - 1) || !exchange) { return; }
+    this.record.keep(this.campaign.history.length - 1, exchange.lines.filter(l => !l.update)
+      .map(l => ({ kind: l.kind, text: l.text, ...l.by ? { by: l.by } : {} })));
+  }
   // A grave move of a fight chosen once, or let go (OR-2802), within the battle's turn: the focus's alone, no step of
   // the transcript (the command under way holds the session, and the move done lets it go). At rest a grave act is
   // armed by its focus command (focus:arm), a step as every focus command is.
@@ -163,9 +178,9 @@ export class PlaySession {
   // its effects but not its step (the independent review's A2).
   checkpoint(live = false): SessionCheckpoint {
     if (this.busy) { throw new Error('Save only between campaign commands'); }
-    const { focus, conversation } = this.attending.kept;
+    const { focus, conversation } = this.attending.kept, said = this.record.kept;
     return { version: 2, transcript: this.transcript, save: this.campaign.save(true, live), focus,
-      ...conversation ? { conversation } : {} };
+      ...conversation ? { conversation } : {}, ...said.length ? { said } : {} };
   }
   // The game as it stands between commands, to be taken back to whole (retract): marked by a host before an act whose
   // frame it builds after the session has ended the command (ActWhole, the page's engine), so that an act whose
@@ -182,6 +197,7 @@ export class PlaySession {
     this.campaign.undo(mark.campaign);
     this.steps.length = mark.steps; this.receipts.length = mark.receipts;
     this.attending.back(mark.focus); this.last = mark.last; this.journeyed = mark.journeyed;
+    this.record.trim(this.campaign.history.length);
     this.repeats.back(mark.repeats);
     this.receipts.push({ id: command, revision: mark.steps, outcome: 'undone' });
   }
@@ -336,7 +352,10 @@ export class PlaySession {
   }
   // Asked to go on, what is said is its response (SpeechOwed).
   private focusing(command: string): CampaignEvent {
-    const said = this.attending.command(command, this.campaign);
+    const owed = this.attending.owing, said = this.attending.command(command, this.campaign);
+    // A turn asked for is the words of the command that owed it, kept with it (OR-2501).
+    const turn = owed?.turn;
+    if (said && turn !== undefined) { this.record.keep(turn, [{ kind: 'speech', text: said, by: owed!.by }], true); }
     this.steps.push({ command, digest: Digest.of(this.campaign) });
     return { action: 'focus', elapsed: this.campaign.history.at(-1)?.elapsed ?? 0, changes: [], result: 'success',
       combat: [], ...said ? { response: said } : {} };

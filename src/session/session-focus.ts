@@ -58,13 +58,17 @@ export class SessionFocus {
   }
   // What the one who last spoke had yet to say, as the frame told after an act of the world owes it: taken once, by
   // the first frame told after the act (a frame told again for a command of the focus owes nothing new).
-  owe(owed: Owed | undefined): void {
-    if (!this.fresh) { return; }
+  // Whether it was the first frame (and so the one whose telling the command keeps: PlaySession.owe).
+  owe(owed: Owed | undefined, turn: number): boolean {
+    if (!this.fresh) { return false; }
     this.fresh = false;
-    if (owed) { this.now = { ...this.now, focus: { ...this.now.focus, owed } }; }
+    if (owed) { this.now = { ...this.now, focus: { ...this.now.focus, owed: { ...owed, turn } } }; }
+    return true;
   }
   // Asked to go on: their next turn, said (in their talk, among its lines), and what is left owed. Nothing owed (a
   // replay, which tells no frame), nothing is said.
+  // The owed's own (its by and turn) as it was, for the session to keep its words with the command they are of.
+  get owing(): Owed | undefined { return this.now.focus.owed; }
   private on(): string | undefined {
     const { focus, conversation: c } = this.now, owed = focus.owed;
     if (!owed) {
@@ -74,7 +78,10 @@ export class SessionFocus {
     const [said, ...turns] = owed.turns, rest = SessionFocus.bare(Focusing.unarmed(focus));
     if (!said) { this.now = { ...this.now, focus: rest }; return undefined; }
     const theirs = c && focus.kind === 'talk' && focus.with === owed.with;
-    const lines: TalkLine[] = [{ kind: 'you', text: owed.said }, { kind: 'speech', text: said }];
+    // Theirs, and the turn's whose words they are the rest of (OR-2501).
+    const turn = c?.lines.findLast(l => l.kind === 'speech' && l.by === owed.by)?.turn;
+    const lines: TalkLine[] = [{ kind: 'you', text: owed.said }, { kind: 'speech', text: said, by: owed.by,
+      ...turn === undefined ? {} : { turn } }];
     this.now = { focus: turns.length ? { ...rest, owed: { ...owed, turns } } : rest,
       ...c ? { conversation: theirs ? { ...c, lines: [...c.lines, ...lines] } : c } : {} };
     return said;
@@ -102,16 +109,19 @@ export class SessionFocus {
     const next = Focusing.after({ ...this.now, ...op ? { op } : {}, command: act.command, event: act.event, moved,
       fought: act.fought, campaign, before: elapsed, turned: person ? this.turned(person) : [],
       ...row ? { asked: row.id } : {}, ...heard ? { heard } : {} });
-    const kept = { ...next, focus: SessionFocus.bare(next.focus) };
-    this.now = kept.conversation?.untold && said
-      ? { ...kept, conversation: { ...kept.conversation, untold: { ...kept.conversation.untold, said } } } : kept;
+    const kept = { ...next, focus: SessionFocus.bare(next.focus) }, turn = campaign.history.length - 1;
+    // The lines the next frame tells are this command's, the turn in the history that caused them (OR-2501).
+    this.now = kept.conversation?.untold
+      ? { ...kept, conversation: { ...kept.conversation, untold: { ...kept.conversation.untold, ...said ? { said } : {},
+        turn } } } : kept;
     this.fresh = true;
   }
   // The lines a frame told the step untold with, added to the conversation.
   told(lines: TalkLine[]): void {
     const c = this.now.conversation;
     if (!c) { return; }
-    const rest = { ...c, lines: [...c.lines, ...lines] };
+    const turn = c.untold?.turn, rest = { ...c, lines: [...c.lines, ...turn === undefined ? lines
+      : lines.map(l => ({ ...l, turn }))] };
     delete rest.untold;
     this.now = { ...this.now, conversation: rest };
   }

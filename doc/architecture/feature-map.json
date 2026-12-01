@@ -106,6 +106,7 @@
        "pins": [
         "Interface › A conversation held to its focus",
         "Interface › Speech said in turns",
+        "Interface › Speech kept with its turn",
         "Interface › A turn says three things or fills five lines, whichever first",
         "what is said, as attention holds it"
        ],

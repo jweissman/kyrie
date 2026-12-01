@@ -32,7 +32,7 @@ export interface Opening { beats: string[] }
 // act of the world was done, whose exchange is told).
 export interface Conversation {
   with: string; since: number; at: number; lines: TalkLine[]; asked: string[]; heard?: string[]; turned: string[];
-  untold?: { opening: boolean; exchange: boolean; said?: string };
+  untold?: { opening: boolean; exchange: boolean; said?: string; turn?: number };
 }
 // The session's commands of focus, which change no world fact and take no watch, kept as steps of the transcript so
 // that a replay reaches the same focus (as follow: is).

@@ -7,7 +7,8 @@ interface Span { quoted: boolean; from: number; to: number }
 // What a speaker's turn left to say, owed to the company until it asks them to go on: who said it (with: their id;
 // by: the name they are known by), the rest of their words in their turns, and the company's words as it asks for the
 // next (said: "You ask Rudd to go on.").
-export interface Owed { with: string; by: string; turns: string[]; said: string }
+// turn: the committed command in the history whose words these are the rest of (OR-2501).
+export interface Owed { with: string; by: string; turns: string[]; said: string; turn?: number }
 // A speech line put in turns: the first, and the rest, if there is any.
 export interface Cut { said: string; rest?: string }
 

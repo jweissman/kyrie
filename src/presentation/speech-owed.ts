@@ -26,14 +26,20 @@ export class SpeechOwed {
     if (fight) { return { lines }; }
     // Only in a word with someone: a telling come with arriving somewhere keeps its paragraphs as written.
     if (!who) { return { lines }; }
-    const parted = lines.flatMap(l => this.parted(l));
+    const parted = lines.flatMap(l => this.parted(l, who.name));
     const words = parted.some(l => l.kind === 'speech');
     const told = parted.filter(l => !(words && l.kind === 'telling' && this.reported(l.text, who.name)));
     const out: ExchangeLine[] = [], rest: string[] = [];
-    for (const l of told) {
+    for (const [i, l] of told.entries()) {
       // Only what the one spoken with said is theirs to go on with: another's words come in the same telling (a
       // greeting on arriving) are said whole.
       if (l.kind !== 'speech' || l.by !== who.name) { out.push(l); continue; }
+      // Their words after what they did are latched as their own line (OR-2501), never queued behind another's rest,
+      // nor holding a later line of theirs behind their own: cut in turns only where nothing of theirs is owed and
+      // nothing of theirs follows (the dealer's own question after her greeting had been owed while its answers were
+      // offered); else said whole, as they were.
+      if (lines.includes(l) === false && (rest.length || told.slice(i + 1).some(x => x.kind === 'speech'
+        && x.by === who.name))) { out.push(l); continue; }
       if (rest.length) { rest.push(l.text); continue; }
       const cut = SpeechTurns.cut(l.text);
       out.push(cut.rest ? { ...l, text: cut.said } : l);
@@ -44,12 +50,14 @@ export class SpeechOwed {
     return { lines: out, owed: { with: who.id, by: who.name, turns: SpeechTurns.turns(rest.join(' ')),
       said: Words.echo(label) } };
   }
-  // What the narration says someone did, apart from what they then said. (The words after a doing are told whole, not
-  // in turns, where the telling did not say whose they are: OR-2501.)
-  private static parted(l: ExchangeLine): ExchangeLine[] {
+  // What the narration says someone did, apart from what they then said. The words after a doing that names the one
+  // spoken with are theirs ("Aster puts the woundwort down. ‘My father was the last of the burners …’": seven
+  // sentences had been said at once, whose by no one, OR-2501); after anyone else's doing, theirs whose the telling
+  // says, else no one's, and said whole.
+  private static parted(l: ExchangeLine, who: string): ExchangeLine[] {
     if (l.kind !== 'telling' && l.kind !== 'event') { return [l]; }
-    const apart = SpeechTurns.apart(l.text);
-    return apart ? [{ ...l, text: apart.doing }, { kind: 'speech', text: apart.words, ...l.by ? { by: l.by } : {} }]
+    const apart = SpeechTurns.apart(l.text), by = l.by ?? (apart?.doing.startsWith(`${who} `) ? who : undefined);
+    return apart ? [{ ...l, text: apart.doing }, { kind: 'speech', text: apart.words, ...by ? { by } : {} }]
       : [l];
   }
   // Narration of the speaker that only reports what they said, with no words of its own.

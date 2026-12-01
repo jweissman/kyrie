@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Conversation held to its focus
 
+  Scenario: gives the words after Aster's doing to her, three things in her turn and the rest hers to ask for
+    Spec: test/features/interface/speech-kept.pin.test.ts
+    In: Interface › Speech kept with its turn
+    Test: gives the words after Aster's doing to her, three things in her turn and the rest hers to ask for
+
+  Scenario: keeps what was told by the command that caused it, the same after a save, a restore and the world gone on, with nothing told twice
+    Spec: test/features/interface/speech-kept.pin.test.ts
+    In: Interface › Speech kept with its turn
+    Test: keeps what was told by the command that caused it, the same after a save, a restore and the world gone on, with nothing told twice
+
   Scenario: draws her topics alone, every one within reach over its pages, and her leave-taking on each
     Spec: test/features/interface/talk-focus.pin.test.ts
     In: Interface › A conversation held to its focus

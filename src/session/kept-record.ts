@@ -36,5 +36,6 @@ export class KeptRecord {
     KeptRecord.record(c.transcript, `${what}'s record`);
     KeptShape.save(c.save, `${what}'s campaign`);
     if (c.focus !== undefined) { KeptShape.object(c.focus, what, 'what the company attends to is not said'); }
+    if (c.said !== undefined) { KeptShape.list(c.said, what, 'what was told of its commands'); }
   }
 }

@@ -10342,7 +10342,8 @@
      "lines": [
       {
        "kind": "telling",
-       "text": "Wenna lets you speak first, as is plainly her due."
+       "text": "Wenna lets you speak first, as is plainly her due.",
+       "turn": 0
       }
      ],
      "trading": false,
@@ -14797,7 +14798,8 @@
       "turns": [
        "‘My father says the barrow is only a hill. He has never been up it.’"
       ],
-      "said": "You ask Wenna to go on."
+      "said": "You ask Wenna to go on.",
+      "turn": 1
      }
     },
     "talk": {
@@ -14879,15 +14881,19 @@
      "lines": [
       {
        "kind": "telling",
-       "text": "Wenna lets you speak first, as is plainly her due."
+       "text": "Wenna lets you speak first, as is plainly her due.",
+       "turn": 0
       },
       {
        "kind": "you",
-       "text": "You ask Wenna about the road."
+       "text": "You ask Wenna about the road.",
+       "turn": 1
       },
       {
        "kind": "speech",
-       "text": "‘The road north goes up past the barrow,’ says Wenna. ‘Nobody takes it after dark. The carters go round by the ford, and lose a day.’"
+       "text": "‘The road north goes up past the barrow,’ says Wenna. ‘Nobody takes it after dark. The carters go round by the ford, and lose a day.’",
+       "by": "Wenna",
+       "turn": 1
       }
      ],
      "trading": false,

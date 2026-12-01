@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 560 pins (529 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 894 live rows, 299 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 562 pins (531 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 893 live rows, 298 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -70,10 +70,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Conversation
 
-- **Conversation held to its focus** · represented · 17 met · 5 wanted · 4 defects
+- **Conversation held to its focus** · represented · 19 met · 5 wanted · 3 defects
   - ✓ says three things of a long answer in the talk, and the rest as Rudd is asked to go on
   - ✓ offers the asking at the place too, after the four, in the terminal as on the page
   - ✓ tells what he does apart from what he says, a paragraph each
+  - ✓ gives the words after Aster's doing to her, three things in her turn and the rest hers to ask for
+  - ✓ keeps what was told with the command that caused it, the same after a save, a restore and the world gone on, with nothing told twice
   - ✓ has Orym say the old woods in one turn, within both bounds
   - ✓ has Aster tell where the woundwort grows in one turn, within both bounds
   - ✓ breaks a turn of four things into two, and of six lines into two, and restores neither
@@ -674,7 +676,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Consequence
 
-- **Choices that change what follows** · represented · 4 met · 6 wanted · 3 defects
+- **Choices that change what follows** · represented · 9 met · 6 wanted · 3 defects
   - ✓ is not offered before the company knows what it would tell, and is once it does
   - ✓ finds the reeve's act it would cause, with a witness of the evidence, the telling and the act
   - ✓ is led with for that reason, green, grounded on what the company learned, and first in her talk
