@@ -461,14 +461,20 @@ Feature: Adventures and their endings
     When: M22-beta, World
 
   Scenario: walks the company off at the Corsey quay, and the north road leads back round the shore
-    Spec: test/leaven.test.ts
-    In: The Mild Intention mended at integration
-    Test: walks the company off at the Corsey quay, and the north road leads back round the shore
+    Spec: data/adventures/leaven/specs/endings.kyr
+    Test: the company walks off at the Corsey quay, and the north road leads back round the shore
 
-  Scenario: teaches what its talk tells: the odds open the wager, Ysmay names the baker, a quiet Pan sends you to Rabin
-    Spec: test/leaven.test.ts
-    In: The Mild Intention mended at integration
-    Test: teaches what its talk tells: the odds open the wager, Ysmay names the baker, a quiet Pan sends you to Rabin
+  Scenario: teaches what its talk tells: the odds open the wager
+    Spec: data/adventures/leaven/specs/endings.kyr
+    Test: the odds, asked of Hawin, open the wager
+
+  Scenario: teaches what its talk tells: Ysmay names the baker
+    Spec: data/adventures/leaven/specs/endings.kyr
+    Test: Ysmay, asked about the baker, names him
+
+  Scenario: teaches what its talk tells: a quiet Pan sends you to Rabin
+    Spec: data/adventures/leaven/specs/endings.kyr
+    Test: a quiet Pan, heard from Ysmay, sends the company to Rabin, who tells of the ear
 
   @OR-5510 @P3 @requirement
   Scenario: The Mild Intention's thin parts (doc/adventures/leaven/friction.md)

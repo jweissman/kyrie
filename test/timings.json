@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "data/adventures/leaven/specs": 14000,
     "test/inert-acts-corpus.test.ts": 34400,
     "test/label-length-walk.test.ts": 19800,
     "test/ability-rows.test.ts": 167,
@@ -1487,7 +1488,6 @@
     "test/pitchpass-placed.test.ts": 20000,
     "test/woadsel.test.ts": 12000,
     "test/woadsel-placed.test.ts": 20000,
-    "test/leaven.test.ts": 14000,
     "test/leaven-placed.test.ts": 20000,
     "test/seventhdark.test.ts": 20000,
     "test/seventhdark-placed.test.ts": 20000,

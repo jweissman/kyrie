@@ -1,0 +1,117 @@
+// The Mild Intention, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md, "Specs that
+// belong to their adventure"). The company meets a baker and a sloop at the Maing quay, is berthed for fifteen coin or
+// a pair of good ears, and crosses forty miles of the Pan in four legs (miles 0, 10, 20 and 30). Each leg has one thin
+// place in the crust, drawn when the module is installed by a Deem roll (1d3): the seed journey draws 1, 3, 2, c draws
+// 1, 3, 1, k draws 3, 1, 1 (side 1 is port, where Ysmay Dreel is deaf). Its walks are specs/walks.json.
+Module leaven_crossing "The Mild Intention, the crossing" {
+  Spec crust_journey "the seed journey draws the crust 1, 3, 2" seed journey {
+    Expect measure thin1 = 1.
+    Expect measure thin2 = 3.
+    Expect measure thin3 = 2.
+  }
+
+  Spec crust_k "a different seed draws a different crust: k draws 3, 1, 1" seed k {
+    Expect measure thin1 = 3.
+    Expect measure thin2 = 1.
+    Expect measure thin3 = 1.
+  }
+
+  Spec unvouched "Ysmay will not carry anyone the baker has not vouched for, and says so" seed journey from arrive {
+    Play "To the deck of the Mild Intention".
+    Expect no choice "Sail on".
+    Expect no choice "Pay Ysmay".
+    Play "Ask Ysmay for a berth".
+    Expect not berthed(party).
+    Expect told "Ask him".
+  }
+
+  Spec good_ear "a good ear earns the berth, if the dice allow, and a miss costs only the fare" seed journey
+    from arrive, hire {
+    Play "To the deck of the Mild Intention".
+    Roll fail.
+    Play "Lay your ear to the quay".
+    Expect not berthed(party).
+    Roll pass.
+    Play "Lay your ear to the quay".
+    Expect berthed(party).
+    Expect at(avert, deck).
+  }
+
+  Spec ear_from_rabin "the ear is learned from Rabin before the Pan, and Ysmay yields only to someone who knows"
+    seed journey from arrive, hire, board {
+    Expect no choice "Tell Ysmay you will be her left ear".
+    Play "Ask Rabin why Ysmay sits sideways".
+    Expect knows(party, ear_known).
+    Play "Tell Ysmay you will be her left ear".
+    Expect ysmayYields(party).
+  }
+
+  Spec ear_from_gert "the ear is learned from Gert on the quay too" seed journey from arrive {
+    Play "Ask Gert about Ysmay Dreel".
+    Expect knows(party, ear_known).
+  }
+
+  Spec holed "sailing as Ysmay calls it, over thin crust to port, holes the hull, and a patch mends it" seed journey
+    from arrive, hire, supplies, board {
+    Play "Sail on as Ysmay calls it".
+    Expect state(hull, holed).
+    Expect measure mile = 10.
+    Play "Patch the hull".
+    Expect state(hull, sound).
+  }
+
+  Spec quiet_pan "Ysmay says quiet where the crust is thin, and a pilot should know that a quiet Pan lies" seed journey
+    from arrive, hire, board, ear {
+    Play "Ask Ysmay what she hears", "Ask Rabin whether the Pan is ever quiet".
+    Expect told "lying Pan".
+  }
+
+  Spec told_bluntly "told bluntly she is deaf, Ysmay may close up, and will not take an ear" seed journey
+    from arrive, hire, board {
+    Roll fail.
+    Play "Tell Ysmay she is deaf on the port side".
+    Expect ysmayCold(party).
+    Expect no choice "Tell Ysmay you will be her left ear".
+  }
+
+  Spec listening "listening twice at one place tells nothing new, and each leg wants its own listening" seed journey
+    from arrive, hire, board, ear {
+    Play "Lie flat on the deck".
+    Expect no choice "Lie flat".
+    Play "Take the sloop out along the hollow".
+    Expect choice "Lie flat".
+  }
+
+  Spec two_pots "the kind crossing, with ears, a fed Mother, a share and Holin as the second ear, ends in Two Pots"
+    seed journey from arrive, hire, supplies, board, ear, stove, legOne, legTwo, feed, furl, share, ears, hoist, legThree,
+    run {
+    Expect reached(two_pots) and count(reached(?ending)) == 1.
+    Expect holinAboard(party).
+    Expect holding(party, mi_heel).
+    Expect told "You are still in my wind".
+  }
+
+  Spec holin_share "Holin will not take the share until she is told whose bread the Mother is, or pressed if the dice allow"
+    seed journey from arrive, hire, supplies, board, ear, stove, legOne, legTwo, feed, furl {
+    Play "Ask Avert how Corsey", "Ask Holin what she wants", "Ask Avert to cut a share".
+    Expect no choice "Offer the Weatherwife a share".
+    Roll fail.
+    Play "Press the share on Holin".
+    Expect not holinWilling(party).
+    Roll pass.
+    Play "Press the share on Holin", "Offer the Weatherwife a share".
+    Expect cutGiven(party).
+  }
+
+  Spec avert_share "Avert gives a share unasked-for only to someone who knows what Corsey did, and the unknowing must argue"
+    seed journey from arrive, hire, supplies, board, ear, stove, legOne, legTwo, feed, furl {
+    Play "Ask Holin what she wants".
+    Expect choice "Ask Avert to cut a share".
+    Roll fail.
+    Play "Ask Avert to cut a share".
+    Expect not avertYields(party).
+    Roll pass.
+    Play "Ask Avert to cut a share".
+    Expect avertYields(party).
+  }
+}

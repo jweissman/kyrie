@@ -1,0 +1,120 @@
+// The Mild Intention's endings, by what the crossing came to; and what integration mended
+// (doc/adventures/leaven/friction.md), played as the crossing is.
+Module leaven_endings "The Mild Intention, its endings" {
+  Spec toll_road "the toll road, thirty coin and Holin goes, and the Mother reaches Corsey without a pot to follow: Corsey Rises"
+    seed journey from arrive, hire, supplies, board, ear, stove, legOne, legTwo, feed, furl {
+    Coin 60.
+    Play "Pay the Weatherwife thirty coin", hoist, legThree, run.
+    Expect tolled(party).
+    Expect reached(corsey_rises) and count(reached(?ending)) == 1.
+  }
+
+  Spec wager "the wager pays on landing a living Mother, forty from the baker, and the heel of a loaf: Corsey Rises"
+    seed d from arrive, hire {
+    Coin 100.
+    Play "Into the Dry Mooring", "Ask Hawin about the odds", "Lay ten coin on the Mild Intention", "Out to the".
+    Expect wagered(party).
+    Play supplies, board, stove, "Sail on as Ysmay calls it", "Sail on as Ysmay calls it", feed, furl,
+      "Pay the Weatherwife thirty coin", hoist, "Sail on as Ysmay calls it", run.
+    Expect reached(corsey_rises) and count(reached(?ending)) == 1.
+    Expect holding(party, mi_heel).
+    Expect told "forty coin".
+  }
+
+  Spec stove_cold "without the stove, the Pan cools in the dead air and the Mother sulks instead of rising" seed journey
+    from arrive, hire, supplies, board, ear, legOne, legTwo, feed, furl {
+    Expect state(mother, sluggish).
+    Expect not told "rising to it".
+  }
+
+  Spec stove_lit "with the stove lit she rises to the song, and the company may hum it back: the ear is heard too" seed d
+    from arrive, hire, supplies, board, stove {
+    Play "Sail on as Ysmay calls it", "Sail on as Ysmay calls it", feed, furl.
+    Expect told "rising to it".
+    Expect not knows(party, ear_known).
+    Play "Hum the Pan".
+    Expect state(song, answered).
+    Expect knows(party, ear_known).
+  }
+
+  Spec thiefs_pot "an unfed Mother is dead by the crossing, and with a share given the thief's pot is baked: The Thief's Pot"
+    seed journey from arrive, hire, supplies, board, ear, stove {
+    Play "=270".
+    Expect state(mother, spoiled).
+    Play legOne, legTwo, furl, share, hoist, legThree, run.
+    Expect reached(sister_pot) and count(reached(?ending)) == 1.
+    Expect told "It is the first thing he has said to a thief".
+  }
+
+  Spec flat_cakes "an unfed Mother and no share: Flat Cakes" seed journey from arrive, hire, supplies, board, ear, stove {
+    Coin 60.
+    Play "=270", legOne, legTwo, furl, "Pay the Weatherwife thirty coin", hoist, legThree, run.
+    Expect reached(flat_cakes) and count(reached(?ending)) == 1.
+  }
+
+  Spec into_the_eye "two bad legs in a row without a patch wreck her, and the crew is set down at Corsey: Into the Eye"
+    seed k from arrive, hire, supplies, board {
+    Coin 60.
+    Play "Sail on as Ysmay calls it", "Sail on as Ysmay calls it", furl, "Pay the Weatherwife thirty coin", hoist.
+    Expect state(hull, holed).
+    Play "Sail on as Ysmay calls it".
+    Expect reached(into_the_eye) and count(reached(?ending)) == 1.
+    Expect at(party, landing) and at(avert, landing).
+  }
+
+  Spec patched "a patch between two bad legs saves the hull" seed c from arrive, hire, supplies, board {
+    Coin 60.
+    Play "Sail on as Ysmay calls it", "Patch the hull", "Sail on as Ysmay calls it", furl, "Pay the Weatherwife thirty coin",
+      hoist.
+    Expect state(hull, sound).
+    Play "Sail on as Ysmay calls it".
+    Expect state(hull, holed).
+    Expect count(reached(?ending)) == 0.
+  }
+
+  Spec steel "drawing steel on the Weatherwife brings her hand over the rail, and a lone company may win it: Corsey Rises"
+    seed journey from arrive, hire, supplies, board, ear, stove, legOne, legTwo, feed, furl {
+    Fight "Draw steel on the Weatherwife".
+    Expect holinFought(party) and holinSettled(party) and dead(reavers).
+    Play hoist, legThree, run.
+    Expect reached(corsey_rises) and count(reached(?ending)) == 1.
+    Expect told "no smoke on it".
+  }
+
+  // Mended at integration ("the landing is never walked"): the crossing ends at a quay the company can stand on, and
+  // the north road round the old shore leads back to Maing, so that a company in a world that goes on is never left on
+  // the deck. Played as a placed world plays it, a chapter: reaching an ending lets the world go on.
+  Spec walked_off "the company walks off at the Corsey quay, and the north road leads back round the shore" seed d
+    in "chapter.campaign.json" from arrive, hire {
+    Coin 100.
+    Play supplies, board, stove, "Sail on as Ysmay calls it", "Sail on as Ysmay calls it", feed, furl,
+      "Pay the Weatherwife thirty coin", hoist, "Sail on as Ysmay calls it", run.
+    Expect reached(corsey_rises) and count(reached(?ending)) == 1.
+    Play "To the Corsey quay".
+    Expect at(party, landing).
+    Play "To the Maing road".
+    Expect at(party, road).
+  }
+
+  // Each taught by what its talk tells: the odds open the wager, Ysmay names the baker, a quiet Pan sends you to Rabin.
+  Spec odds_taught "the odds, asked of Hawin, open the wager" seed journey from arrive {
+    Play "Into the Dry Mooring".
+    Expect no choice "Lay ten coin".
+    Play "Ask Hawin about the odds".
+    Expect knows(party, odds_known).
+    Expect choice "Lay ten coin".
+  }
+
+  Spec baker_taught "Ysmay, asked about the baker, names him" seed journey from arrive {
+    Play "To the deck of the Mild Intention", "Ask Ysmay about the baker".
+    Expect knows(party, avert_known).
+  }
+
+  Spec quiet_taught "a quiet Pan, heard from Ysmay, sends the company to Rabin, who tells of the ear" seed journey
+    from arrive, hire, board {
+    Play "Ask Ysmay what she hears".
+    Expect knows(party, quiet_heard).
+    Play "Ask Rabin whether the Pan is ever quiet".
+    Expect knows(party, ear_known).
+  }
+}
