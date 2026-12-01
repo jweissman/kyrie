@@ -63,7 +63,7 @@ export class AimLeading {
     }
     return unshut ?? within ?? this.level(campaign, screen, named, aim) ?? this.ahead(campaign, screen, named, aim)
       ?? this.deeper(campaign, screen, named, aim) ?? AimMeans.lead(campaign, def, named)
-      ?? this.further(campaign, screen, named, aim) ?? { aim, source: 'here', next: [screen.place.id] };
+      ?? { aim, source: 'here', next: [screen.place.id] };
   }
   // In a site a place the aim names is come down to from (the old woods, the stair down between their stones), not at
   // it and not yet been there, with a way known on to it: that way, never the site's rooms not yet seen (OR-2036, the
@@ -115,21 +115,6 @@ export class AimLeading {
     // gold went on elsewhere).
     if (!into && bar) { return { aim, source: 'barred', next: [bar] }; }
     return into ? { aim, source: 'deeper', next: [into.destination.id] } : undefined;
-  }
-  // Every room beside this one been to, on a later trip down (the owner's play, 1 December: the second trip's gold
-  // lit nothing at the stair and the stones led back down to it, round and round): the first leg of the known way to
-  // the nearest room of the same site not yet been, so that what lies further in is still the step.
-  private static further(campaign: Campaign, screen: Screen, named: Set<string>, aim: string): AimLead | undefined {
-    const byId = EntityIndex.of(campaign.module.entities).byId, recall = CompanyRecall.of(campaign);
-    // The site it stands in, or the one its ways go down into (the stair under the stones is the barrow's door, not
-    // in it).
-    const here = this.siteOf(byId, screen.place.id), sites = new Set([here, ...screen.exits
-      .map(e => this.siteOf(byId, e.destination.id))].filter((x): x is string => !!x)
-      .filter(x => named.has(x) || named.has(screen.place.id) || x === here));
-    if (!sites.size) { return undefined; }
-    const first = KnownWays.way(campaign, screen.place.id, id => sites.has(this.siteOf(byId, id) ?? '') && !recall.been(id))
-      ?.legs[0]?.to;
-    return first ? { aim, source: 'deeper', next: [first] } : undefined;
   }
   // What the aim names lying on another level of the site the company is in, and a room of that level known: the way
   // there, barred ways and all, its first room the step (AT-15: from the barrow's cross-chamber, the back-stone seen
