@@ -197,6 +197,8 @@ export interface Module {
   // Where each name it declares was declared in the text it was parsed from: a parse's, for the symbol table (see
   // DeclarationSites); a module joined of several files, or installed, has none.
   sites?: import('./declaration-sites').Sites;
+  // The adventure's own specs, as written (Spec …: see AdventureSpecs), for its runner; nothing installs them.
+  specs?: import('./adventure-specs').AdventureSpec[];
 }
 // A region's land for its map: each cell's cover in one string (row by row), the cells of its rivers, of each road
 // (by its way), of each part of its wild country (by room), the cell of each place on it, and what its names mean.

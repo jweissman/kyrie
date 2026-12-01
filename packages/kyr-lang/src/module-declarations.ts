@@ -13,6 +13,7 @@ import { Situations } from './situations';
 import { Stagings } from './stagings';
 import { Routes } from './routes';
 import { Milestones } from './milestones';
+import { AdventureSpecs } from './adventure-specs';
 import { MacroUses } from './macro-uses';
 import { Riddles, type RiddleSpec } from './riddles';
 
@@ -77,7 +78,8 @@ export class ModuleDeclarations {
     ending: Endings.lower.bind(Endings), chapter: Chapters.lower.bind(Chapters),
     promise: Promises.lower.bind(Promises), occasion: Occasions.lower.bind(Occasions),
     situation: Situations.lower.bind(Situations), stage: Stagings.lower.bind(Stagings),
-    route: Routes.lower.bind(Routes), milestone: Milestones.lower.bind(Milestones) };
+    route: Routes.lower.bind(Routes), milestone: Milestones.lower.bind(Milestones),
+    spec: AdventureSpecs.lower.bind(AdventureSpecs) };
   // One declaration, joined to the module it is in.
   static declare(context: VocabularyContext, module: Module, { field, value }: Field,
     into: { information: DiscoveryDefinition[]; singleton: Set<string> }) {

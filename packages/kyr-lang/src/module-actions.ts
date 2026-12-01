@@ -5,6 +5,7 @@ import { CatalogParser } from './catalog-parser';
 import { Endings } from './endings';
 import { InformationParser } from './information-parser';
 import { Milestones } from './milestones';
+import { AdventureSpecs } from './adventure-specs';
 import { ObjectParser } from './object-parser';
 import { PersonParser } from './person-parser';
 import { Routes } from './routes';
@@ -91,7 +92,7 @@ export class ModuleActions {
       Operand_given: StatementParser.Given, Restore: StatementParser.Restore, Slay: StatementParser.Slay,
       Operand_count: StatementParser.Count,
       ...CatalogParser.actions, ...InformationParser.actions, ...Endings.actions, ...Milestones.actions,
-      ...PersonParser.actions, ...Routes.actions,
+      ...AdventureSpecs.actions,      ...PersonParser.actions, ...Routes.actions,
     };
   }
 }

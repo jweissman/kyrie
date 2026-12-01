@@ -4,7 +4,7 @@
 // it on KyrCore, whose names, literals, Deem slots and typed parameters it reads with; KyrQuick follows it.
 Kyr <: KyrEffect {
   Module = "Module" ident string "{" Declaration* "}"
-  Declaration = Kind | LocalKind | LocalSpecies | Relation | Measure | Query | Verb | Entity | Initial | Goal | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Riddle | Situation | Stage | Use | During | Milestone | Company | ItemDecl | HazardDecl
+  Declaration = Kind | LocalKind | LocalSpecies | Relation | Measure | Query | Verb | Entity | Initial | Goal | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Riddle | Situation | Stage | Use | During | Milestone | Company | ItemDecl | HazardDecl | Spec
   Place = "Place" ident string "is" ident PlaceParent? PlaceGrid? PlaceShelter? PlaceDepth? PlaceAlias? "."
   PlaceShelter = "outdoors" | "indoors" | "underground" | "elsewhere"
   PlaceDepth = integer "down"
@@ -85,6 +85,37 @@ Kyr <: KyrEffect {
   Milestone = "Milestone" ident string MilestoneWorth
   MilestoneWorth = "worth" integer MilestoneWhen
   MilestoneWhen = "when" Predicate "."
+  // An adventure's own spec (doc/design/direction-2026-12-01-authoring.md, "Specs that belong to their adventure"),
+  // kept in its folder (data/adventures/<id>/specs/*.kyr) and run by test/adventures.test.ts: a life begun on a named
+  // seed, from a walk of the adventure's fixtures, played by the labels a player sees, then what the world holds.
+  //   Spec unvouched "Ysmay will not carry anyone the baker has not vouched for" seed journey from arrive {
+  //     Play "To the deck of the Mild Intention". Expect no choice "Sail on". Expect not berthed(party). }
+  // Its claims are Kyr's own predicates, named as the module names them; nothing in it is installed into a world.
+  Spec = "Spec" SpecHead SpecBody
+  SpecHead = ident string SpecSeed SpecWhence
+  SpecWhence = SpecIn? SpecFrom?
+  SpecBody = "{" SpecStep* "}"
+  SpecSeed = "seed" (string | ident)
+  SpecFrom = "from" NonemptyListOf<ident, ",">
+  SpecIn = "in" string
+  SpecStep = SpecPlay | SpecFight | SpecRoll | SpecCoin | SpecExpect
+  SpecPlay = "Play" NonemptyListOf<SpecMove, ","> "."
+  SpecMove = string -- step
+           | ident -- walk
+  SpecFight = "Fight" string "."
+  SpecRoll = "Roll" SpecDie "."
+  SpecDie = "pass" | "fail" | "free"
+  SpecCoin = "Coin" integer "."
+  SpecExpect = "Expect" SpecClaim "."
+  SpecClaim = "no" "choice" string -- nochoice
+            | "choice" string -- choice
+            | kwNot "told" string -- untold
+            | "told" "once" string -- once
+            | "told" string -- told
+            | "measure" SpecMeasured "=" SpecFigure -- measure
+            | Predicate -- holds
+  SpecMeasured = Call | ident
+  SpecFigure = "-"? integer
   Ending = "Ending" ident string EndingTail
   EndingTail = EndingOver? EndingWhen
   EndingOver = "over" NonemptyListOf<ident, ",">

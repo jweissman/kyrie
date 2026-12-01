@@ -279,6 +279,9 @@ export class Journey {
   // lowwater__complete), and nothing by a name nothing has: a misnamed one had been simply false (Quittance's 9).
   holds(name: string, ...args: string[]): boolean { return this.campaign.world.test(this.named(name, args)); }
   measure(name: string, ...args: string[]): number { return this.campaign.world.number(this.named(name, args)); }
+  // Whether a condition holds, written as the module writes it and its names read as `=until` reads them: an
+  // adventure's spec's claim (Expect not berthed(party): AdventureSpecs).
+  check(condition: string): boolean { return this.campaign.world.test(this.condition(condition)); }
   private named(name: string, args: string[]) {
     const module = this.campaign.world.module, prefixes = ['region__', ...this.campaign.installed.map(id => `${id}__`)];
     const functions = new Set([...module.relations, ...module.measures, ...module.queries].map(f => f.name));

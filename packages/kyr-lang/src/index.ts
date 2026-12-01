@@ -31,6 +31,7 @@ export * from './kept-predicates';
 export * from './keyed-reads';
 export * from './kept-reading';
 export * from './milestones';
+export * from './adventure-specs';
 export * from './module';
 export * from './module-compiler';
 export * from './module-parser';
