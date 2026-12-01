@@ -72,8 +72,10 @@ export interface EnginePage {
 // whole is rendered: painted, as the page is, or in the Spectrum's dress (OR-2222; unset, painted).
 export interface Settings {
   size: 'smaller' | 'usual' | 'larger'; rolls: 'shown' | 'hidden'; render?: 'painted' | 'spectrum';
-  // The Spectrum's sound (OR-2553): its chip's music, off until it is asked for, and only in its dress.
-  sound?: 'off' | 'on';
+  // The Spectrum's music (OR-2553): its chip's pieces, off until asked for (the owner, 30 November, night: "I
+  // immediately turned it off"); and its sound apart from the music (the owner, 1 December): the place's bed, the
+  // moments' effects and a fight's blows, on unless turned off. Both in its dress alone.
+  music?: 'off' | 'on'; sound?: 'off' | 'on';
   // The Spectrum's colour (OR-3051): how its paintings' cells answer the moment, in its dress alone (ZxColour).
   colour?: 'world' | 'plain' | 'light' | 'land';
 }
@@ -184,10 +186,13 @@ export class OpeningPages {
     { key: 'render', label: 'Client', glyph: 'sight', values: [
       { id: 'spectrum', label: 'Spec', note: 'the paintings in its colours, the words in its type' },
       { id: 'painted', label: 'Mono', note: 'the painted page' }] },
-    // Its sound, in its dress alone (the owner, 29 November: "a tiny tracker and synthbox"), off the first time.
-    { key: 'sound', label: 'Sound', values: [{ id: 'off', label: 'Off', note: '' },
-      { id: 'on', label: 'On', note: 'the AY chip\'s music, in the Spectrum\'s dress' }],
-    only: 'spectrum' },
+    // Its music, in its dress alone (the owner, 29 November: "a tiny tracker and synthbox"), off the first time; and
+    // its sound apart from the music (the owner, 1 December: "a sound bed, sound effects and attack sounds even with
+    // 'music' off, so the toggles are separate"), on the first time.
+    { key: 'music', label: 'Music', values: [{ id: 'off', label: 'Off', note: '' },
+      { id: 'on', label: 'On', note: 'the AY chip\'s music' }], only: 'spectrum' },
+    { key: 'sound', label: 'Sound', values: [{ id: 'on', label: 'On', note: 'the place, its doors and coin, the blows' },
+      { id: 'off', label: 'Off', note: '' }], only: 'spectrum' },
     // Its colour (the owner, 29 November: "I wonder if we could experiment with some color effects"; OR-3051): the
     // experiments, each looked at on a sheet (scripts/spectrum-colour-sheets.ts), the first the one that read best.
     { key: 'colour', label: 'Colour', values: [

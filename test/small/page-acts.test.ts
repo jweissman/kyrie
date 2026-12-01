@@ -38,7 +38,7 @@ describe('a row before play', () => {
     expect(acts(OpeningPages.begin())).toEqual([{ kind: 'begin', how: 'build' }, { kind: 'begin', how: 'set-out-now' },
       { kind: 'title' }]);
     expect(acts(OpeningPages.options({ size: 'usual', rolls: 'shown' }, true, true)).map(a => a.kind))
-      .toEqual(['set', 'set', 'set', 'set', 'set', 'file', 'read', 'play', 'title']);
+      .toEqual(['set', 'set', 'set', 'set', 'set', 'set', 'file', 'read', 'play', 'title']);
     expect(acts(EndingPage.of(ending(true)))).toEqual([{ kind: 'again' }, { kind: 'title' }]);
   });
   it('sets what its act names, never what its id says', () => {

@@ -4,6 +4,7 @@ import { AySafety } from '../../web/reader/spectrum/ay-safety';
 import { AyMeasure, type Measured } from './ay-measure';
 import { Atmospheres, type Atmosphere, type Light, type Sky, type Weather } from '../../src/presentation/atmosphere';
 import type { Mood } from '../../src/presentation/moods';
+import { SoundCues, type Bed, type Cue } from '../../src/presentation/sound-cues';
 
 // The Spectrum's sound rendered headless, every piece the desk can make (the owner, 29 November, night: "validation
 // that nothing in our custom engine produces anything too loud or fast for human hearing"): every mood's music, and
@@ -44,6 +45,35 @@ export class AyCensus {
     desk.heard({ air: layer.air });
     desk.weather.soon();
     desk.render(out);
+    return out;
+  }
+  // The foley alone, as it comes to the stage: a place's bed, and moments sounded over it, each a second apart.
+  static foley(at: { bed?: Bed; cues?: readonly Cue[] }, seconds = AyCensus.seconds): Float32Array {
+    const desk = new AyDesk(AyCensus.rate), out = new Float32Array(Math.round(seconds * AyCensus.rate));
+    desk.only = 'foley';
+    desk.heard({ bed: at.bed ?? null });
+    const second = AyCensus.rate, cues = at.cues ?? [];
+    for (let s = 0; s * second < out.length; s++) {
+      const cue = cues[s % Math.max(1, cues.length)];
+      if (cue && s < cues.length * 2) { desk.heard({ cues: [{ cue, key: `${cue}:${s}` }] }); }
+      desk.render(out.subarray(s * second, Math.min(out.length, (s + 1) * second)));
+    }
+    return out;
+  }
+  // Every bed, each with every moment sounded over it, alone and under a storm, at the most gain: the breaches.
+  static foleyHeld(seconds: number): { breaches: string[]; pieces: number; beds: Record<string, number> } {
+    const storm = AyCensus.layers().find(l => l.id === 'storm')!, air = AyCensus.air(storm, seconds);
+    const out = { breaches: [] as string[], pieces: 0, beds: {} as Record<string, number> };
+    for (const bed of [undefined, ...SoundCues.beds]) {
+      const at = bed ? { bed } : {}, quiet = AyCensus.foley(at, seconds);
+      const busy = AyCensus.foley({ ...at, cues: SoundCues.cues }, seconds);
+      if (bed) { out.beds[bed] = AyMeasure.of(AyCensus.mix([quiet]), AyCensus.rate, false).rms; }
+      for (const [id, parts] of [['alone', [quiet]], ['moments', [busy]], ['moments in a storm', [busy, air]]] as const) {
+        const m = AyMeasure.of(AyCensus.mix([...parts]), AyCensus.rate, false);
+        out.breaches.push(...AyCensus.breaches(`${bed ?? 'no bed'}, ${id}`, m, true));
+        out.pieces++;
+      }
+    }
     return out;
   }
   // The parts through the output stage at the most gain.

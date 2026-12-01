@@ -404,9 +404,11 @@ export interface CombatScreen {
   // Each exchange (someone acts, and what follows) told as the company saw it, with the dice behind it, numbered from
   // the start of the fight, with its round and who acted.
   // struck: each fighter its blows hurt, by how much; heavy where it took a quarter of their health or more, or felled
-  // them (the engine's: a client's juice reads it, never the words: OR-3052).
+  // them (the engine's: a client's juice reads it, never the words: OR-3052), felled where it put them down; missed:
+  // whom its attacks missed (a client's sound of a miss: SoundCues).
   log: string[]; exchanges: { n: number; text: string; detail: string; round: number; actor?: string; cause?: string;
-    effect?: string; bark?: string; struck?: { id: string; amount: number; heavy?: boolean }[] }[];
+    effect?: string; bark?: string; struck?: { id: string; amount: number; heavy?: boolean; felled?: boolean }[];
+    missed?: string[] }[];
   // A fight that has ended: how it ended, and what was gained by it, held on its page until the player goes on.
   after?: string[];
 }
