@@ -91,7 +91,9 @@ describe('Interface › The Spectrum\'s painting filter', () => {
     // Timed against a baseline measured beside it, not against the wall clock alone: a loaded runner slows both
     // alike (lookbook-1129's lane, run 46250254968: the painting's 20.1 ms against a bound of 20, where the nightly had
     // read it in a third of that). The baseline is a fixed pass over the same image (a weighted distance per pixel,
-    // sixteen times), each filter timed between two of its runs, the medians of nine compared.
+    // sixteen times), each filter timed between two of its runs, the least of nine compared: noise on a loaded runner
+    // only ever adds time, so the least run is the work itself (the medians compared read 9.7 on lang4-1201's lane,
+    // run 46640992387, and under 6 on its rerun, nothing changed).
     const baseline = (image: Uint8ClampedArray) => {
       let sum = 0;
       for (let k = 0; k < 16; k++) {
@@ -103,7 +105,6 @@ describe('Interface › The Spectrum\'s painting filter', () => {
       return sum;
     };
     const timed = (f: () => unknown) => { const t = performance.now(); f(); return performance.now() - t; };
-    const mid = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)]!;
     const ratio = (image: Uint8ClampedArray) => {
       for (let i = 0; i < 5; i++) { ZxFilter.screen(image); baseline(image); }
       const filter: number[] = [], base: number[] = [];
@@ -111,7 +112,7 @@ describe('Interface › The Spectrum\'s painting filter', () => {
         base.push(timed(() => baseline(image)));
         filter.push(timed(() => ZxFilter.screen(image)));
       }
-      return mid(filter) / mid(base);
+      return Math.min(...filter) / Math.min(...base);
     };
     // A painting's like: smooth, a few colours a cell. About 2.3 baselines in Bun here (4.2 ms against 1.8); a
     // painting in Chromium about 5 ms (from about 7: the report of OR-2419).
