@@ -39,7 +39,9 @@ export class RaisedConditions {
       return [`${one} is ${neg}here`, `${neg}at ${m[2]}`, `${neg}${one} is at ${m[2]}`];
     }
     if ((m = /^within\((\w+), (\w+)\)$/.exec(atom))) { return [`${neg}within ${m[2]}`]; }
-    if ((m = /^state\((\w+), (\w+)\)$/.exec(atom))) { return [`the ${m[1]} is ${neg}${m[2]}`, `${m[1]} is ${neg}${m[2]}`]; }
+    if ((m = /^state\((\w+), (\w+)\)$/.exec(atom))) {
+      return [...new Set([this.one(n, m[1]!), `the ${m[1]}`, m[1]!])].map(t => `${t} is ${neg}${m![2]}`);
+    }
     if ((m = /^(\w+)\(\) (==|>=|<|>) (\d+)$/.exec(atom))) {
       const word = { '==': 'is', '>=': 'at least', '<': 'under', '>': 'over' }[m[2]!]!;
       return [`${neg}${this.name(n.measures, m[1]!)} ${word} ${m[3]}`];
@@ -49,6 +51,7 @@ export class RaisedConditions {
       const said = { trustsYou: 'trusts you', warmTo: 'is warm to you', knowsYou: 'knows you' }[m[1]!];
       return [`${neg}${this.one(n, m[2]!)} ${said}`];
     }
+    if ((m = /^befell\((\w+)\)$/.exec(atom))) { return [`${neg}${m[1]} befell`]; }
     if ((m = /^dead\((\w+)\)$/.exec(atom))) { return [`${neg}${this.one(n, m[1]!)} is dead`]; }
     if ((m = /^holding\((\w+), (\w+)\)$/.exec(atom))) { return [`${neg}you have ${m[2]}`]; }
     if ((m = /^(\w+)\(\)$/.exec(atom))) { return [`${neg}${this.name(n.queries, m[1]!)}`]; }
@@ -62,11 +65,13 @@ export class RaisedConditions {
   private static name(among: readonly { id: string; name: string }[], id: string): string {
     return among.find(x => x.id === id)?.name ?? id;
   }
-  // A person by the first word of their name ("Ysmay" for Ysmay Dreel), where it finds them again; a thing as "the"
-  // and its id.
+  // A person by the first word of their name ("Ysmay" for Ysmay Dreel), where it finds them again; a thing by its
+  // name where that is short ("the Mother", "Long Margery"), else as "the" and its id.
   private static one(names: SceneNames, id: string): string {
     const first = names.cast.find(p => p.id === id)?.name.split(/\s+/)[0];
     if (first && /^[A-Z]/.test(first) && names.person(first) === id) { return first; }
-    return names.things.some(t => t.id === id) ? `the ${id}` : id;
+    const thing = names.things.find(t => t.id === id)?.name;
+    if (thing && thing.split(/\s+/).length <= 3 && names.thing(thing) === id) { return thing; }
+    return thing ? `the ${id}` : id;
   }
 }

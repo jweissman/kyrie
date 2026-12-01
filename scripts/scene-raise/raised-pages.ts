@@ -61,31 +61,44 @@ export class RaisedPages {
   private static label(text: string): string { return /[:(*]|->/.test(text) ? `"${text}"` : text; }
   private static acts(acts: readonly string[]): string[] { return acts.length ? [acts.join(' ')] : []; }
   private static readonly known = new RegExp(String.raw`^(Speaker \w+\.|Requires .+\.|Resolve check\(actor, \w+, dc_\w+\)\.`
-    + String.raw`|Time \d+\.|On (success|failure) \{.*\}|Result "|Otherwise ")`);
+    + String.raw`|Time \d+( minutes?| hours?)?\.|On (success|failure) \{.*\}|Result "|Otherwise ")`);
   private static get(parts: readonly string[], re: RegExp): RegExpExecArray | undefined {
     return parts.map(p => re.exec(p)).find(Boolean) ?? undefined;
   }
   private static action(flat: string, names: SceneNames, kept: ReadonlySet<string>): RaisedPage | undefined {
     const m = K.action.exec(flat);
     if (!m) { return undefined; }
-    const parts = K.sentences(m[3]!);
-    if (parts.some(p => !this.known.test(p)) || parts.filter(p => p.startsWith('Result')).length > 1) { return undefined; }
+    const [, id, params, label, written, body] = m, parts = K.sentences(body!);
+    // An act not sited (`(actor: group)`, 177 of the corpus's) whose first conditions are able(actor) and at(actor,
+    // <place>) is raised as the act at that place, sited (ActPlace): it gains site and company(actor), which hold
+    // wherever the company acts there.
+    const unsited = params === '(actor: group)' && !written
+      ? /^Requires able\(actor\) and at\(actor, (\w+)\)(?: and (.+))?\.$/.exec(parts.find(p => p.startsWith('Requires')) ?? '')
+      : undefined;
+    if (params === '(actor: group)' && !unsited) { return undefined; }
+    if (unsited) { parts.splice(parts.findIndex(p => p.startsWith('Requires')), 1, ...unsited[2] ? [`Requires ${unsited[2]}.`] : []); }
+    const place = written ?? unsited?.[1];
+    if ((!params && !place) || parts.some(p => !this.known.test(p))
+      || parts.filter(p => p.startsWith('Result')).length > 1) { return undefined; }
     const get = this.get.bind(this, parts);
     const speaker = get(/^Speaker (\w+)\.$/)?.[1], requires = K.conjuncts(get(/^Requires (.+)\.$/)?.[1] ?? '');
-    const prefix = ['able(actor)', 'company(actor)', 'at(actor, site)', ...speaker ? [`at(${speaker}, site)`] : []];
+    // An act at a place (`at weir`) has its guard said by its place (ActPlace); written out, its first conjuncts.
+    if (place && speaker) { return undefined; }
+    const prefix = place ? [] : ['able(actor)', 'company(actor)', 'at(actor, site)', ...speaker ? [`at(${speaker}, site)`] : []];
     if (prefix.some((p, i) => requires[i] !== p)) { return undefined; }
-    const rest = requires.slice(prefix.length);
+    const rest = requires.slice(prefix.length).filter(Boolean);
     const success = RaisedActs.raise(get(/^On success \{(.*)\}$/)?.[1] ?? '', 'actor', rest);
     const failure = RaisedActs.raise(get(/^On failure \{(.*)\}$/)?.[1] ?? '', 'actor', []);
     const guard = rest.filter(r => !success.needs.includes(r));
-    const check = get(/^Resolve check\(actor, (\w+), dc_(\w+)\)\.$/), time = get(/^Time (\d+)\.$/);
-    const header = `SITUATION ${m[1]!.replace(/_/g, '-')}${speaker ? ` with ${speaker}` : ''}`;
-    const page = this.page(`act:${speaker ?? ''}`, header, m[1]!);
+    const check = get(/^Resolve check\(actor, (\w+), dc_(\w+)\)\.$/);
+    const time = get(/^Time (\d+(?: minutes?| hours?)?)\.$/);
+    const header = `SITUATION ${id!.replace(/_/g, '-')}${speaker ? ` with ${speaker}` : place ? ` at ${place}` : ''}`;
+    const page = this.page(`act:${speaker ?? ''}${place ? `@${place}` : ''}`, header, id!);
     page.kyr += success.kyr + failure.kyr;
     const result = get(/^Result ("(?:[^"\\]|\\.)*")\.$/)?.[1];
     const otherwise = get(/^Otherwise ("(?:[^"\\]|\\.)*")\.$/)?.[1];
-    page.lines.push(`>${kept.has(m[1]!) ? ` [id ${m[1]}]` : ''}${guard.length ? ` [when ${guard.join(' and ')}]` : ''}`
-      + ` ${this.label(K.unquote(m[2]!))}`,
+    page.lines.push(`>${kept.has(id!) ? ` [id ${id}]` : ''}${guard.length ? ` [when ${guard.join(' and ')}]` : ''}`
+      + ` ${this.label(K.unquote(label!))}`,
       ...result ? this.prose(K.unquote(result), names, page) : [],
       ...this.acts([...check ? [`(check ${check[1]} ${check[2]})`] : [], ...time ? [`(time ${time[1]})`] : [], ...success.acts]),
       ...otherwise || failure.acts.length ? ['OTHERWISE:', ...otherwise ? this.prose(K.unquote(otherwise), names, page) : [],

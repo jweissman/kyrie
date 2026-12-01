@@ -1,0 +1,8 @@
+---
+id: hexworth
+title: A Voice for Hexworth
+---
+```kyr
+Company party "You" of 1 at approach.
+Initially Set quantity(party, gold) to 12. Initially Set quantity(party, rations) to 2.
+```

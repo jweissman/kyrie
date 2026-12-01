@@ -81,7 +81,7 @@ export class SceneConditions {
       case 'Query': return at.names.among('queries', w);
       case 'measure': return at.names.among('measures', w);
       case 'integer': return /^\d+$/.test(w) ? w : undefined;
-      case 'kind': return /^[a-z]\w*$/.test(w) ? w : undefined;
+      case 'kind': case 'event': return /^[a-z]\w*$/.test(w) ? w : undefined;
       default: return undefined;
     }
   }

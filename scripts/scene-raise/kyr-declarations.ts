@@ -69,7 +69,9 @@ export class KyrDeclarations {
   }
   static unquote(s: string): string { return JSON.parse(s) as string; }
   static readonly topic = new RegExp(String.raw`^Topic (\w+) with (\w+) (${S}) when ([^{]+?)( once)? \{ ?Says (${S})\. ?(?:On discuss \{(.*?)\})? ?\}$`);
-  static readonly action = new RegExp(String.raw`^Action (\w+)\(actor: group, site: place\) (${S}) \{(.*)\}$`);
+  // An act of the company where it stands: its parameters written, or its place said (`at weir`, ActPlace); or an act
+  // of whoever acts, not sited (`(actor: group)`), raised as one at its place where it requires one (RaisedPages).
+  static readonly action = new RegExp(String.raw`^Action (\w+)(\(actor: group(?:, site: place)?\))? (${S})(?: at (\w+))? \{(.*)\}$`);
   static readonly rule = new RegExp(String.raw`^Rule (\w+)( heard (?:within|at) \w+)? when ([^{]+?)( once)?(?: says (${S}))? \{(.*)\}$`);
   static readonly observe = new RegExp(String.raw`^Observe (\w+) at (\w+)( as \w+)?( by \w+)? when (.+?) (${S})\.$`);
   static readonly thing = new RegExp(String.raw`^Thing (\w+) (${S}) ([^{"]+?) \{(.*)\}$`);

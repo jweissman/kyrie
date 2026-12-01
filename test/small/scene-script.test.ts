@@ -97,6 +97,15 @@ describe('the scene script', () => {
     expect(lowered.seams.filter(s => s.error)).toEqual([]);
     expect(lowered.modules.every(m => reads(m.kyr))).toBe(true);
   });
+  // The rubric's second data point (scene3-1201): a town of long talk and a pour, not a crossing.
+  it('lowers A Voice for Hexworth, ported whole, its guards mostly conditions', () => {
+    const dir = join(root, 'data/adventures/hexworth'), files = readdirSync(dir).filter(f => f.endsWith('.scene'));
+    const lowered = SceneLowering.lower(files.map(f => ({ file: f, text: readFileSync(join(dir, f), 'utf8') })), phrases);
+    expect(lowered.seams.filter(s => s.error)).toEqual([]);
+    expect(lowered.modules.every(m => reads(m.kyr))).toBe(true);
+    const guarded = Object.values(lowered.counts.guards);
+    expect(guarded.filter(kyr => !kyr).length).toBeGreaterThan(guarded.length / 2);
+  });
   // OR-5634: the corpus tags speech by pronoun where its speaker is in view, mid-sentence, and after a lead-in.
   it('tags a line by its speaker\'s pronoun where the narration just named them, and by name after another speaker', () => {
     const said = (lines: string[]) => /Says "(.*)"\.\n/.exec(kyr(['SCENE talk with ama', '```kyr',

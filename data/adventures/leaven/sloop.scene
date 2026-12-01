@@ -43,23 +43,23 @@ SITUATION feed-mother
 ```kyr
 Initially Set fedAt(mother) to 0.
 ```
-> [when the mother is here and the mother is not spoiled and watch(clock) - fedAt(mother) >= 24] Feed the Mother rye and sweet water
+> [when the Mother is here and the Mother is not spoiled and watch(clock) - fedAt(mother) >= 24] Feed the Mother rye and sweet water
 *You stir a cupful of rye into the crock with a wooden spoon, add water by the thumb, and cover her again. Avert Maugh watches every movement with the face of a man at a christening. The cloth begins, slowly, to rise.*
 (time 2) (-1 mi_flour) (-1 mi_water) (Set fedAt(mother) to watch(clock).) (mother is lively) (learn hunger_known)
 ---
 SITUATION mother-hungry at deck
-[when the mother is not spoiled and watch(clock) - fedAt(mother) >= 72 and watch(clock) - fedAt(mother) < 96] [as sign] *The cloth over the Mother's crock has begun to settle. It is not a good sign, and Avert Maugh has noticed.*
+[when the Mother is not spoiled and watch(clock) - fedAt(mother) >= 72 and watch(clock) - fedAt(mother) < 96] [as sign] *The cloth over the Mother's crock has begun to settle. It is not a good sign, and Avert Maugh has noticed.*
 ---
-EVENT mother_slows heard within ullamar when the mother is lively and watch(clock) - fedAt(mother) > 96
+EVENT mother_slows heard within ullamar when the Mother is lively and watch(clock) - fedAt(mother) > 96
 *The cloth over the Mother has gone flat. Avert Maugh says, very quietly,*
 AVERT. She is considering.
 (mother is sluggish)
 ---
-EVENT mother_sulks heard within ullamar when the mother is sluggish and watch(clock) - fedAt(mother) > 150
+EVENT mother_sulks heard within ullamar when the Mother is sluggish and watch(clock) - fedAt(mother) > 150
 *When the cloth is lifted the Mother has drawn down into a grey skin. Avert does not say anything at all.*
 (mother is sulking)
 ---
-EVENT mother_dies heard within ullamar when the mother is sulking and watch(clock) - fedAt(mother) > 230
+EVENT mother_dies heard within ullamar when the Mother is sulking and watch(clock) - fedAt(mother) > 230
 *At some hour nobody marked, the smell of the crock has changed. Avert lifts the cloth and puts it back, with great care, as one closes a door on a sleeper.*
 (mother is spoiled)
 ---
@@ -68,7 +68,7 @@ COLD. An iron stove the size of a bucket is bolted to the deck by the basket, co
 LIT. The stove glows through its grate. A brick of peat smoulders in it, and the basket beside it is as warm as a hearth-cat.
 Change bank "Bank the stove" from cold to lit consuming mi_peat.
 ---
-EVENT chill heard within ullamar when the song is singing and the stove is cold and the mother is lively and the mother is not spoiled
+EVENT chill heard within ullamar when the song is singing and the deck stove is cold and the Mother is lively and the Mother is not spoiled
 *The Pan's cold comes up through the planks. Under the cloth the Mother draws in on herself, as one does in a draught, and sulks.*
 (mother is sluggish)
 ---
@@ -83,7 +83,7 @@ THING plank_w: the gangway, on west_plank
 DOWN. The gangway lies from the quay to the deck.
 UP (blocking). The gangway is in. Maing is a long way behind.
 ---
-EVENT gangway_in when mile at least 1 and the plank_w is down
+EVENT gangway_in when mile at least 1 and the gangway is down
 (plank_w is up)
 ---
 // The landing is walked: at Corsey the sloop's other gangway goes down, and the north road leads back round the shore.
@@ -91,7 +91,7 @@ THING plank_e: the Corsey gangway, on east_plank
 UP (blocking). The gangway is stowed along the rail.
 DOWN. The gangway lies from the deck to the Corsey quay.
 ---
-EVENT gangway_out when arrived and the plank_e is up
+EVENT gangway_out when arrived and the Corsey gangway is up
 (plank_e is down)
 ---
 SITUATION listen-pan
@@ -173,11 +173,11 @@ ANSWERED. The note has gone down into the crust, and stays there, like something
 Change answer "Hum the Pan's note back to it" from singing to answered.
 Wonder natural unique for aesthetic, spiritual "Forty miles of salt lie flat as a table where the lake was, and tick and ring faintly in the heat, so that you feel it in the soles of your feet. The old pilots say that on some nights, in the dead middle, the whole of it sings, and that it is the lake remembering.".
 ---
-EVENT song_rises heard within ullamar when the song is singing and the stove is lit and the mother is lively and not fate told for the song
+EVENT song_rises heard within ullamar when the song is singing and the deck stove is lit and the Mother is lively and not fate told for the song
 *Under the cloth the Mother is rising to it. The crock's cloth domes, and domes, and begins to quiver in time with the note, and the whole deck smells of apples and beer. Avert Maugh has put both hands over his mouth.*
 (Assert fateTold(song).)
 ---
-EVENT mother_waked heard within ullamar when the song is answered and the mother is not spoiled and the mother is not lively
+EVENT mother_waked heard within ullamar when the song is answered and the Mother is not spoiled and the Mother is not lively
 ```kyr
 Rule song_answered heard within ullamar when state(song, answered) and not fateTold(stove)
   says "You hum it, low, the note the deck is making, and for a long moment you cannot tell your voice from the planks. The Mother lifts the cloth off the crock with her own dome. Ysmay has put her left hand flat on the deck, and her face has changed." teaches ear_known { Assert fateTold(stove). Set fedAt(mother) to watch(clock). }

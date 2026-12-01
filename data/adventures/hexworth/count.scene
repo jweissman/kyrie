@@ -1,0 +1,102 @@
+---
+id: hexworth
+title: A Voice for Hexworth
+---
+// The long campaign's reach (copilot/meta-campaign-outline-20261127): a counting-coin in the chapel, the town's
+// mood once the Ash begins to count, what Hexworth makes of a company's oath, and the Ash's mystery-cult lieutenant,
+// the Hierophant of the Blank, who comes to the moor town to teach that the twelfth place is owed. Hexworth's own
+// story (a bell for the cutters on the Edge) is untouched: she wants the bell for the Ash's count, and the town
+// decides.
+```kyr
+Relation hxCoinFound(group). Relation hxRegisterFound(group).
+Relation hxHierophantGone(group). Relation hxOathGift(group). Relation hxBoardBurned(group).
+Discovery hx_register_known "The Hierophant keeps a register of the cutters lost on the Edge: each one marked owed, not dead.".
+```
+---
+// ── A coin, under the drowned ──────────────────────────────────────────────────────────────────────────────
+SITUATION hx-coin-hint at nave
+[when not hx coin found] *Under the lowest of the drowned tablets the floor has been patched, a hand's width, with a different mortar.*
+---
+SITUATION hx-coin-dig at nave
+> [when not hx coin found] Pick out the patch of new mortar under the lowest tablet
+*Behind the patch is a hollow the size of an egg, and in it a green bronze disc on a bed of sheep's wool. Eleven strokes round the rim, and a gap. On its face a woman with a sickle, worn almost away. Father Culver, watching over your shoulder, says that someone wanted it kept dry, and was not a mason.*
+(time 15 minutes) (hxCoinFound) (+1 count_coin)
+---
+// ── When the Ash begins to count ───────────────────────────────────────────────────────────────────────────
+SITUATION hx-count-square at square
+[when ash_count_begun befell and not ash_broken befell] *A grey board is nailed to the frame over the iron heap, ruled in twelve columns. Somebody has chalked a bell over it.*
+---
+SITUATION hx-count-taproom at taproom
+[when ash_count_begun befell and not ash_broken befell] *The cutters in the brewhouse talk about the marches in the south the way they talk about weather on the Edge: it is coming or it is not, and nobody here can ring for it.*
+---
+SITUATION hx-ash-broken at square
+[when ash_broken befell] *The grey board has come down off the frame. Dilly is using it as a sledge on the wet cobbles.*
+[when ash_triumphs befell] *A man in grey reads names off a board in the square at noon. Each one answers. Gundred Ludlam does not come out of the shed.*
+---
+// ── The Hierophant of the Blank ────────────────────────────────────────────────────────────────────────────
+PERSON hx_hierophant: Sister Ondine Vasse, nowhere
+Role "the Hierophant of the Blank, the Ash's preacher". Ancestry human. Calling cleric. Level 6. Peaceable.
+Pronouns she. Manner compassionate. Carries dagger.
+Arrives at nave when befell(ash_count_begun) and not befell(hierophant_broken) and not befell(hierophant_served).
+*A woman in undyed wool sits in the front pew with her hands open on her knees. Her voice is very gentle.*
+SISTER (she says). Eleven are counted, (beat) and the twelfth is left. Your priest calls it mercy. I call it a debt the moor has been owed for six hundred years. When the new bell rings, let it ring eleven, and then be still for the ones the Edge took.
+AGAIN:
+SISTER (says Sister Ondine) (as Dilly does, and smiles as if she knew it). Still here.
+---
+PERSON hx_blank_bearers: the Blank-bearers, nowhere
+Role "the Hierophant's congregation: cutters' widows and two of the Ash's soldiers". Ancestry human.
+Calling warrior. Level 3. Numbers 4. Temperament obedient. Uses go, assail. Plans 4 steps.
+Warns "Four in undyed wool stand up from the back pews. Two of them carry short swords under the wool; two carry peat-spades.".
+---
+EVENT hx_congregation_gathers once when Sister is at nave and not hx hierophant gone
+```kyr
+Initially Assert serves(hx_blank_bearers, hx_hierophant).
+```
+(hx_blank_bearers to nave)
+---
+SITUATION hx-pew-box
+> [when Sister is here and at nave and hx register is not known] Lift the seat of the Hierophant's pew
+*Sister Ondine watches you do it and does not stop you. Under the seat, in a box pegged with horn, is a register in a fair hand: every cutter the Edge has taken in forty years, Edric Ludlam among them. Against each name, not DEAD but OWED. The last page is headed HEXWORTH, and is blank.*
+(time 2 minutes) (learn hx_register_known)
+---
+// The quiet way: Father Culver reads her register to the congregation.
+SCENE hx-culver-register with culver
+> [once] [when knows(actor, hx_register_known) and Sister is at nave] Show Father Culver the Hierophant's register
+*Father Culver reads it standing up, all of it, Edric's line twice. Then he walks to the front pew and reads it aloud, every name and every OWED, to the widows in undyed wool. By the end two of them are crying and one has gone out. 'They are not owed,' he says to Sister Ondine, very quietly. 'They are missed. It is a different column.' She looks at him a long time, gathers her wool round her, and goes out onto the road south. The soldiers go after her.*
+(hxHierophantGone) (Retract at(hx_hierophant, nave).) (Retract at(hx_blank_bearers, nave).) (hierophant_broken befalls)
+---
+// The hard way: she will not be moved by force without her people standing up.
+SITUATION hx-drive-out
+> [when Sister is here and able(hx_hierophant) and not hx hierophant gone] Order the Hierophant out of Saint Odwin's
+*'Then you are the Edge's too,' says Sister Ondine, and does not get up. Behind you the back pews empty.*
+(time 1 minute) (Assert assails(hx_blank_bearers, actor).)
+---
+EVENT hx_hierophant_falls when Sister is at nave and not hx hierophant gone and (not able(hx_blank_bearers) or routed(hx_blank_bearers)) and assails(hx_blank_bearers, party)
+*With her people down, Sister Ondine stands at last, and walks past you out of the chapel with her hands open. Nobody stops her. On the road she does not look back.*
+(hxHierophantGone) (Retract at(hx_hierophant, nave).) (hierophant_broken befalls)
+---
+// Serving her: a company sworn to the Ash may give her the bell's last silence.
+SITUATION hx-serve-hierophant
+> [when Sister is here and company_sworn_ash befell and not hx hierophant gone] Promise the Hierophant the new bell will ring eleven and fall silent
+*Sister Ondine takes your hand in both of hers.*
+SISTER (and pays you in old silver from a widow's purse). Then the moor will have its column.
+*She goes south before dusk, to the next town with a bell.*
+(time 10 minutes) (hxHierophantGone) (hierophant_served befalls) (hx_hierophant leaves) (+8 gold)
+---
+// ── What Hexworth makes of an oath ─────────────────────────────────────────────────────────────────────────
+SCENE hx-brome-oath with brome
+> [once] [when company_sworn_ri befell and not hx oath gift for actor] Tell Brome the Rì's host is on the road
+BROME (who has been told the world is ending before). Then they will want charcoal.
+*He loads a sack onto your back without asking for the coin.*
+BROME. For the Rì's smiths. Tell them it is birch.
+(hxOathGift) (+1 charcoal_sack)
+---
+SITUATION hx-sworn-ash at square
+[when company_sworn_ash befell] *Dilly gets down off the iron heap when you come into the square, and takes her soldier indoors.*
+---
+SCENE hx-dilly-board with dilly
+> [once] [when holding(actor, ash_tally) and not hx board burned for actor] Show Dilly the grey board with your company's name on it
+*Dilly looks at the board, and at the name at the head of the twelfth column, and then she takes it out of your hands and walks it to the casting pit and drops it in.*
+DILLY. Margery didn't have names on. Nor should anyone.
+*She climbs back onto the heap.*
+(hxBoardBurned) (Spend ash_tally from actor.)

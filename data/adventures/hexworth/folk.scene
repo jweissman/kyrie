@@ -1,0 +1,316 @@
+---
+id: hexworth
+title: A Voice for Hexworth
+---
+```kyr
+Entity seat_witness: fact "Gundred Ludlam will bring Margery's iron key to Dun Rì; its stamp identifies a royal storehouse where the foundry kept bad metal.".
+```
+---
+SCENE seat-reflection with gundred
+> [id seat_reflection] [once] [when knows(actor, iron_known)] Ask Gundred what Margery's key teaches a king
+GUNDRED. A bell remembers what you put in her. A kingdom might try the same.
+*She turns the iron key over. A royal storehouse number is stamped on its bow.*
+GUNDRED. They ask me to certify the coronation metal. First they must tell me why their key was in Margery's heart.
+*Her voice almost fails.*
+GUNDRED. I shall go to Dun Rì. Say Edric's name if they start calling it an unfortunate defect.
+(learn seat_witness)
+---
+// Gundred Ludlam: founder, hears the hum and not the voice, reads mouths.
+PERSON gundred: Gundred Ludlam, at shed
+// ── Who is in Hexworth ──────────────────────────────────────────────────────────────────────────────────────────
+```kyr
+Relation kettleGot(group). Relation hasketKit(group).
+Kind culver_handbell "the chapel's handbell" is treasure worth 0 weighing 1 described "A brass handbell with a wooden grip, worn pale where fifty years of hands have held it.".
+```
+Role "bell-founder". Ancestry human. Peaceable. Pronouns she. Manner proud.
+*A broad old woman in a leather apron stands by the furnace with her arms folded, looking at nothing, and then at your mouth.*
+GUNDRED LUDLAM. You are the one the town has sent. Say it slowly. I have the hum of a voice, and none of the words, and I read the rest. Do not mumble. Do not turn away to the fire to be tactful.
+*She has hands like two spades, and she keeps them folded, hard, one inside the other.*
+AGAIN:
+*Gundred Ludlam watches your mouth come in at the door.*
+GUNDRED. Well?
+---
+SCENE g-bell with gundred
+> [once] Ask what has to be done
+GUNDRED. A bell is asked for, and then made of what is given. Twelve weights of metal and she will carry to the last stile on a still night. Nine and she will carry a little. Fewer, and she is a cowbell. Margery is six of them. The rest is the town's, and I have asked, and the town has brought me iron.
+*She nods at the square, which you cannot see from here.*
+GUNDRED. Giving is a skill. They have not been told.
+(learn weights_known)
+> [once] Ask what must not go in the pot
+GUNDRED. Nothing that rusts. Not a nail. Not a horseshoe, not a pot, not a hinge. Iron does not melt where copper does, and it sits in the bell like a stone in a loaf, and the bell rings, and rings, and one winter it does not.
+*She is not looking at you.*
+GUNDRED. And no pewter. Pewter is lead with ideas. A bell that has had lead put in her sounds like a pot, and cannot be forgiven.
+(learn nothing_rusts)
+> [once] Ask about tin and copper
+GUNDRED. Four of copper to one of tin. Less tin and she sings like a pot; more and she breaks like a plate. Two weights of tin, I need, at the least. Copper not less than three times the tin, nor more than six.
+*She holds up two fingers, and a spade of a hand.*
+GUNDRED. And I cannot tell you if the tin is good, because tin cries when you bend it, high, and I have not heard a cry in nine years. Bend it. Tell me.
+(learn four_to_one) (learn cry_known)
+> [once] Ask about Long Margery
+GUNDRED. Cast her thirty-eight winters ago, in a week, and she was the best I ever made. She called thirty-eight winters of cutters home off the Edge. She did not crack from age. A bell does not crack from age.
+*Her hands tighten.*
+GUNDRED. She went on Tuesday night with nobody near her, from the lip to the waist, in a sound like a plate. Nobody heard it but Brome, on the hill. I did not hear it at all.
+> [once] Ask when she can pour
+GUNDRED. The third day, by the middle of the afternoon. Not before. I will not pour into damp clay. Piers put the first coat on before Margery was cold, because he is a boy and thinks that is what one does, and it has been four days drying.
+*She seems about to say more.*
+GUNDRED. The furnace wants six hours of bellows, and two sacks of Brome's charcoal, and it wants them together. Let it go grey for three hours and you begin again. Six. Not five and a prayer.
+> [once] Ask what will be written on her
+GUNDRED. Letters are cut in wax and set on the mould before the pour. After, there is no adding to her. The town asks for its name and I put it round her shoulder, and the town is pleased, and the name rings a very little worse than none.
+*She shrugs.*
+GUNDRED. Ebba will ask for hers. Culver will ask for a saint. They always ask. You may choose, and you may be sorry. I have never been asked what I would put.
+> [once] Ask about her hands
+*She looks at you for a long time. Her hands come unfolded, and for a moment you see them as they are, going at nothing in the air like two animals in a sack, and then she puts them behind her.*
+GUNDRED. Nine years. It is a thing hands do. I have poured four hundred and six bells, and I could pour you a fifth tonight.
+*She does not say the whole of it, which is that it would go over the lip.*
+> [when copperIn() + whiteIn() > 0] Ask Gundred what the pot holds
+*She lays a palm flat on the crucible, and closes her eyes.*
+GUNDRED (she says). Heft. By what you have told me: {copperIn()} weights of red metal, and {whiteIn()} of white. My arm cannot tell me what is in the white.
+> [when holding(actor, marlin_tin) and marlin leaded is 0 and not tested tray] Bend a spoon of Marlin's tin by Gundred's face, and tell her
+*You bend the spoon. It cries: a high small crackle, as if a very little frost were breaking. Gundred reads it off your face before you have said it.*
+GUNDRED. Tin. Good. Again.
+*You bend it again. She watches you do it. It is a long time since someone did this for her.*
+(Assert testedTray(party).) (Assert trusted(party).)
+> [when holding(actor, marlin_tin) and marlin leaded is 1 and not tested tray] Bend a spoon of Marlin's tin by Gundred's face, and tell her
+*You bend the spoon. It folds like candle wax, and does not cry at all.*
+GUNDRED (from your face, before you have said it). Lead. He has sold you pewter at the price of tin. Marlin would not know the difference. Nobody in Hafod would.
+*She almost smiles.*
+GUNDRED. Thank you for bending it.
+(Assert testedTray(party).) (Assert trusted(party).)
+> [when holding(actor, culver_pewter) and not tested pewter] Bend one of the chapel's dishes by Gundred's face, and tell her
+*You bend the rim of a dish. It gives like cheese. There is no cry.*
+GUNDRED. Father Culver has been saying his Lent from lead for thirty years, (beat) and not died of it. Do not put it in my pot.
+(Assert testedPewter(party).) (Assert trusted(party).)
+```kyr
+Relation testedTray(group). Relation testedPewter(group).
+```
+> [once] [when knows(actor, iron_known) and not key told] Show Gundred the iron in Margery
+*She takes the piece from you in both hands, and for the first time the hands are still. She turns it to the light until the grey knuckle in its heart is a key.*
+GUNDRED (to the piece, not to you). It was his byre key. It was in his coat. They found him at Easter, and I thought it should be in her, to call him.
+*She turns it over.*
+GUNDRED. It has called thirty-eight winters of cutters home, and not him. I do not know what I expected.
+*She puts the piece in your hands as if it were hot.*
+GUNDRED. You will want to take it out. Take it out. I will not watch.
+(Assert keyTold(party).) (Assert trusted(party).) (learn edric_lost)
+> [when key told] Ask Gundred about Edric
+GUNDRED. Cows. An October dusk. A horn and no bell, and a fog you could have sat on.
+*She is looking at nothing.*
+GUNDRED. Forty winters, and I have not once let a cutter on the Edge without a bell to walk to. Do not tell me what that is.
+---
+// Piers Ansell: the apprentice who has never been let pour.
+PERSON piers: Piers Ansell, at shed
+Role "Gundred's apprentice". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+*A boy of fifteen with a burnt forearm and a bellows-handle in each fist looks round at the door.*
+PIERS (he says). She said the town would send somebody good with their hands, (beat) and it would be a fool. I don't think she meant you. She says that every time.
+*He jerks his head.*
+PIERS. Piers. Don't say I said.
+AGAIN:
+PIERS (and then, with feeling). Hot enough for you? (beat) It isn't. It isn't nearly.
+---
+SCENE p-margery with piers
+> [once] Ask Piers about Margery
+PIERS (low, with a glance at the door). She comes down at night. I sleep in the loft. She comes into the yard in her nightgown and puts her hand flat on the crack. Just her hand. Then she goes back up.
+*He turns a bellows-handle in his fist.*
+PIERS. I thought she was sorry for the bell. I don't know that she is. I don't think she knows what it is she's doing.
+> [once] Ask Piers about Gundred's hands
+PIERS. She poured a cowbell in the spring and it went over the lip. She said the clay was damp. It wasn't damp, I'd baked it myself.
+*He says it very fast.*
+PIERS. She's never said. I've never said. But I hold the other handle, now, on the ladle, when she lifts it, and she lets me, and she thinks it's by accident.
+> [once] Ask Piers if he has ever poured
+PIERS. Cowbells. Sand moulds, for practice, on the yard floor. Never a real one. It's not that she won't. She says when. She hasn't said when in nine years.
+*He shrugs, elaborately.*
+PIERS. I could. I know the colour. I know the count. I've been counting it in my sleep since I was ten.
+> [once] [when knows(actor, four_to_one)] Ask Piers for his tin whistle
+PIERS (after a moment). It's good tin. My mam bought it at Hafod at the fair for a penny. I've never got the first hole right.
+*He takes it out of his shirt and looks at it, and it is a very ordinary thing, and then he puts it in your hand fast, before he can change his mind.*
+PIERS. It's only a whistle. Put it in. I'd like some of me to be in it, if she's going to be asked to do all that.
+(+1 piers_whistle)
+---
+// Dilly Drave, on the heap.
+PERSON dilly: Dilly Drave, at square
+Role "a child on a heap of iron". Ancestry human. Peaceable. Pronouns she. Manner cheerful.
+*A girl of eight sits on the heap of iron under the frame, eating a turnip, with a tin soldier on her knee.*
+DILLY (she says) (before you have asked). It's for the bell. Everybody brought. Mam brought the big pot, and Dad said not that one, and Mam said it's only a pot, and Dad said it's only a bell.
+*She considers it.*
+DILLY. It's a lot of pots.
+AGAIN:
+DILLY (on the heap, and holds up the soldier so you can see he is). Still here.
+---
+SCENE d-soldier with dilly
+> [once] Ask Dilly about the soldier
+DILLY. Sergeant. He's the best one. He got his arm up in the wash and it stuck, so he's always saluting.
+*She makes him do it.*
+DILLY. A man from Hafod gave him me, a pedlar, because I was good about a thing.
+*She looks at him very gravely.*
+DILLY. He was meant to be a lot of soldiers. He's the only one that came.
+> [once] [when knows(actor, four_to_one)] Ask Dilly if Sergeant would go in the bell
+*Dilly's face does something complicated.*
+DILLY. Would I hear him? When it rings. Would he be in it?
+YOU. Somewhere. High up. A small bright bit.
+*She looks at him, and at the frame, and at you, and then at him.*
+DILLY (she says) (in a small, correct voice). He'd like that. He's always wanted to be loud.
+*She puts him in your hand, carefully, arm up.*
+(+1 dilly_soldier)
+---
+// Marlin the tinker.
+PERSON marlin: Marlin, at square
+Role "a tinker". Ancestry human. Peaceable. Pronouns he. Manner cheerful. Sells marlin_tin for 5 coin from 1.
+*A man with a pack the size of a pig and a tray of bright things on a strap round his neck is selling a spoon to a woman who does not want it. 'Tin!' says Marlin, to the square in general. 'Honest tin! Hafod tin! Tin that cries when you bend it!' The woman buys the spoon. 'They love it,' he tells you, aside. 'It's the crying.'*
+AGAIN:
+MARLIN (hopefully). Tin.
+---
+SCENE m-seethe with marlin
+> [once] Ask Marlin where he has come from
+MARLIN. Over the tops from Seethe. Hot-spring place, baths. Sleet. Two women have a bath-house between them, and a wall down the middle of it, and neither has said a word to the other in thirty years. I sold each of them a kettle, and each of them thought I was selling her something the other didn't have.
+*He seems delighted.*
+MARLIN. Then Hafod. Then here. I'd stay. It's the first town I have been in this year where nobody wanted to haggle.
+```kyr
+Rule marlin_leaves at square when day(clock) >= 2 and hour(clock) >= 12 and at(marlin, square)
+  says "Marlin shoulders his pack in the middle of the square, calls 'Tin!' once to the frame, and goes out along the Hafod road with his tray flashing. 'Not a haggler in the place,' he says over his shoulder, as if it were a complaint." { Retract at(marlin, square). }
+```
+> [once] Ask Marlin where the tin comes from
+MARLIN. A man in Hafod. A pedlar's man, who had it of a smith, who had it of his uncle.
+*He looks hurt.*
+MARLIN. Why? Is there something wrong with it?
+*He means it. He has no idea.*
+---
+// Hasket at the stile.
+PERSON hasket: Jonas Hasket, at stile
+Role "foreman of the peat-cutters". Ancestry human. Peaceable. Pronouns he. Manner grim.
+*A big man stands at the stile with his hands behind him and his face to the moor, as a man stands at a window.*
+JONAS (he says) (without turning). Hasket. Foreman of the cutters. Eleven of mine are out on the Edge at the far workings with the last of the peat, and they will be coming in on the fourth evening, as they always do. There is no bell.
+*He turns then, and he is not an angry man. He has just not slept.*
+JONAS. I am told there will be.
+AGAIN:
+*Jonas Hasket does not turn from the moor.*
+JONAS. Well?
+---
+SCENE h-cutters with hasket
+> [once] Ask Hasket about the cutters
+HASKET. Eleven men and a boy. Out at the far workings since Saturday, cutting the last stack before the frost. They cut and stack by day, and sleep in the hut, and walk home on the fourth evening by the bell. They don't use a lamp in fog. A lamp in fog is a bigger fog.
+*His jaw works.*
+JONAS. The Edge takes a cart a year. It took my brother's. It never took a man who had a bell to walk toward.
+> [once] Ask Hasket if he has family out there
+HASKET. Kit. My boy. Sixteen last month. He wanted to go. His mother would have said no.
+*He turns his hat over once.*
+JONAS. She died in March.
+(Assert hasketKit(party).) (learn kit_known)
+```kyr
+Discovery kit_known "Hasket's son Kit, sixteen, is out on the Edge with the cutters, and Hasket's wife died in March.".
+```
+> [once] [when hasket kit] Ask Hasket if there is brass in his house
+*He is quiet.*
+JONAS (he says). Her bedwarmer. It's been on the nail since March. I don't know what it's for, now.
+*He walks to the end of the track and back, and comes back with it under his arm: a brass bedwarmer, a long handle, a rose pierced in the lid.*
+HASKET (says Hasket). Put it in the thing. Put it in Margery's. In whatever she's called.
+(+1 hasket_pan)
+> [once] Ask Hasket for his men to haul the bell
+HASKET. The ones I have left. Four. Old Tam Culp and his sons and the lame lad. They will haul a bell. They have hauled a plough up a church.
+*He nods.*
+JONAS. Send word when she is ready. Not before. I will not have them stood about with their hands out.
+(Assert crewLent(party).)
+> [once] Ask Hasket about the lamp-hooks
+HASKET. We put them in when my father was foreman. Eleven hooks, a man's reach apart, and an oil-can at the stile. A lamp in fog is a smear. They are no good for finding a track, only for keeping to one, if you are already on it.
+*He looks at them.*
+JONAS. They are better than nothing. It is two coin of oil, and a night's trimming, and you must be here for it, because I cannot leave my post.
+---
+// Ebba Orlop, the brewer.
+PERSON orlop: Ebba Orlop, at taproom
+Role "brewer". Ancestry human. Profession innkeeper. Peaceable. Pronouns she. Manner jovial.
+*A woman built like a barrel in a barrel's apron is scouring a cask with a birch broom and singing in a voice with a great deal of beer in it.*
+EBBA ORLOP. In, in! You're the one who's here about the bell. Half the town's been in to say it. I've told them all the same: if you want a thing done properly in Hexworth, ask the brewer, because she'll have heard it first and be right about it.
+AGAIN:
+EBBA ORLOP. Back. Good. Sit. What do you want to know that I do not already know?
+---
+SCENE o-kettle with orlop
+> [once] [when not kettle got] Ask Ebba about her brewing copper
+*'The kettle is my living,' says Ebba. 'Six coin for it, and I shall buy a poorer one in Hafod and curse you for the rest of the winter. Or—' She leans on the broom, and her face is very sly and very serious. 'Or I give it free, and what it's worth in beer, if the bell is called for me. Not a Saint. Not Margery the Second. Big Ebba. On the lip, round the shoulder, in letters you could read from the stile. I shall not ask for more.'*
+> [once] [when not kettle got and quantity(actor, gold) >= 6] Buy the kettle for six coin
+EBBA (sighing). Done.
+*She counts it twice into her apron. Then she lifts down the kettle herself, and sets it in your arms, and rubs the dent in it once with her thumb.*
+EBBA (she says). Mind her. She has never been out of the house.
+(Decrease quantity(actor, gold) by 6.) (+1 orlop_kettle) (Assert kettleGot(party).)
+> [once] [when not kettle got] Promise that the bell will be called for Ebba
+EBBA. Say it. Aloud. So I can hear it in the beer.
+*You say it.*
+EBBA (she says) (with great satisfaction, and lifts down the kettle, and puts it in your arms). Big Ebba. And when you've done that, come back, and we'll see about the mash-copper.
+(Assert orlopDeal(party).) (+1 orlop_kettle) (Assert kettleGot(party).)
+> [once] [when orlop deal] Ask Ebba about the mash-copper
+EBBA. Oh, that. It'll be a nuisance, I'll have to mash in the kettle at the Wake and scorch it.
+*She is already taking it off its brick.*
+EBBA. Take it. Take it, you've a bell to name.
+*She sets it against your hip. It weighs as much as a child.*
+(+1 orlop_tun)
+> [once] Ask Ebba about Edric Ludlam
+EBBA (delighted to be asked and sorry about it). Edric. Went out after his cows one October dusk, when there was no bell, only a horn, and the horn was no use in that. The Edge had him till Easter. Brome found him.
+*She leans on the cask.*
+EBBA. Gundred cast Margery that winter. Nobody saw her do it. I will say she did it very fast.
+(learn edric_lost)
+> [once] Ask Ebba what ails Gundred
+EBBA. Her hands. She's been going at that since before the Michaelmas fair. Nine years. She says it is a cold snap.
+*She snorts into the broom.*
+EBBA. It has been a cold snap for nine years, then.
+---
+// Father Culver, who has his own bell in mind.
+PERSON culver: Father Culver, at nave
+Role "priest of Saint Odwin's". Ancestry human. Peaceable. Pronouns he. Manner compassionate.
+*A thin young priest in a patched surplice is on his knees on the damp floor, scrubbing at a tablet with a toothbrush.*
+FATHER CULVER (getting up). Forgive me. I am cleaning the drowned. It is the only act of mercy I can perform on them in a place where nothing dries.
+*He has a kind, worried, stubborn face.*
+FATHER. You are here about the bell. I am so glad. May I ask you for a thing?
+AGAIN:
+FATHER CULVER (and brushes at his knees, and does not succeed). Welcome.
+---
+SCENE c-hours with culver
+> [once] Ask what Father Culver would ask for
+*'The Hours,' says Father Culver. 'For forty years the chapel has said Prime and Compline by the sun, because Margery was a moor bell and nobody was ever to ring her for anything else. If the new bell could be rung for the Offices, and be called for Saint Odwin, who was lost on a moor himself and found by a bell, I would—' He stops. 'It is not for me. I mean it is for the Offices.'*
+> [once] Promise that the bell will ring the Hours and carry Saint Odwin's name
+*'Oh,' says Father Culver. 'Oh, that is very good of you.' He seems quite undone. 'You will not regret it. I am afraid Ebba Orlop has asked for a different name, but I am sure—' He stops, and looks stricken. 'Or perhaps you have not been to Ebba. I shall not say a word.'*
+(Assert culverDeal(party).)
+> [once] [when culver deal] Ask Father Culver for the chapel's censer
+*He takes it down himself from its hook, a brass censer on three chains, and wipes it on his surplice.*
+FATHER CULVER. It has been blessed a great many times. I do not think it minds.
+*He gives it to you.*
+(+1 culver_censer)
+> [once] Ask whether the chapel has pewter to give
+FATHER CULVER (brightening). The Lenten dishes. Six. We use them for the loaves on Fridays. They came from the old church. They are a very good grey.
+*He goes and brings them out of the vestry, one at a time, and puts them in your arms, wiped.*
+FATHER. It is not much. I have always felt they were for something.
+(+1 culver_pewter)
+> [once] Ask Father Culver for the handbell
+FATHER CULVER. We used it for the Hours, before Margery. It was not much use on the Edge. It is a child's note.
+*He puts it in your hand.*
+FATHER. But in my experience a child's note is sometimes the one a lost person hears.
+(+1 culver_handbell)
+---
+THING tablet: Edric Ludlam's tablet, at nave
+Tries looking.
+PLAIN. One tablet, near the door, is cleaner than the rest, and has been touched.
+---
+// Brome, who burns.
+PERSON brome: Brome, at clamp
+```kyr
+Observe tablet_looked near tablet when tried(tablet, looking) "EDRIC LUDLAM, HUSBAND OF GUNDRED, WHO WENT OUT AFTER THE COWS. FOUND AT EASTER. Under it, in smaller and later letters, as if it had been added at night: THERE WAS NO BELL." teaches edric_lost.
+```
+Role "charcoal-burner". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+Sells charcoal_sack for 1 coin from 4.
+*A man the colour of his own work sits on an upturned bucket by the clamp, smoking nothing.*
+BROME. Sacks. A coin.
+*He nods at four of them, stacked against a birch.*
+BROME. Mind the fire.
+AGAIN:
+BROME (and nods). Sacks.
+---
+SCENE b-crack with brome
+> [once] Ask Brome if he heard the bell crack
+BROME. Tuesday. Past midnight.
+*He draws on the nothing.*
+BROME. Sounded like a plate dropped in the next field. I was sitting up with the clamp. I knew what it was.
+*He looks at the clamp.*
+BROME. Didn't go down. Nobody could have done a thing.
+> [once] Ask Brome about Edric Ludlam
+BROME. I found him. Easter. Under the Stile, face up, quite whole, as though he had been put there.
+*He is quiet.*
+BROME. She came up for the coat. She did not look at him. She asked what was in the pockets, and I told her: a knife, and a byre key by his hand. She took the key.
+*He looks at the smoke.*
+BROME. Next I heard she was casting.
+(learn edric_lost)

@@ -36,6 +36,8 @@ export class RaisedActs {
     if ((m = /^Assert at\((\w+), (\w+)\)$/.exec(s))) { return { act: `(${m[1]} to ${m[2]})` }; }
     if (who === 'actor' && (m = /^Retract at\((\w+), site\)$/.exec(s))) { return { act: `(${m[1]} leaves)` }; }
     if ((m = /^Increase (\w+)\(\) by (\d+)$/.exec(s))) { return { act: `(${m[1]} +${m[2]})` }; }
+    if ((m = /^Set (\w+)\(\) to (\d+)$/.exec(s))) { return { act: `(${m[1]} = ${m[2]})` }; }
+    if ((m = /^Assert befell\((\w+)\)$/.exec(s))) { return { act: `(${m[1]} befalls)` }; }
     if ((m = new RegExp(String.raw`^Retract (\w+)\(${w}\)$`).exec(s))) { return { act: `(no longer ${m[1]})` }; }
     if ((m = new RegExp(String.raw`^Assert (\w+)\(${w}\)$`).exec(s))) { return { act: `(${m[1]})` }; }
     return undefined;

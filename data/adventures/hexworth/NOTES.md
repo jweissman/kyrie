@@ -20,3 +20,5 @@ People or scenes in files of their own, if you like: bin/kyrie new character <id
 Human play is evidence of its own: say who played it, when and how far (`--played`), or verify says none.
 
 The campaign's company is a test company of one, Tester: no line of the adventure names them, as no line names a player's company (a player comes with their own).
+
+Written as scene scripts (*.scene: doc/design/direction-2026-12-01-authoring.md, OR-5981), raised from its Kyr by scripts/scene-raise.ts on 1 December; `bin/kyrie scene lower data/adventures/hexworth` prints the Kyr they lower to, and their seams. Its 28 acts that were written unsited, `(actor: group)` with `at(actor, <place>)`, are now acts at their place (they gain `site` and `company(actor)`).

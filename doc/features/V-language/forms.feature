@@ -775,3 +775,22 @@ Feature: Authoring forms and their lint
       as conditions alone, 7 `[when true]` became `[always]`, 6 still write Kyr (five a feeding's hours, one a
       talk's guard written for the actor)
     When: M22-beta, Instruments
+
+  @OR-5981 @P2 @requirement
+  Scenario: A second adventure of another shape, ported whole to scene scripts, plays as it did
+    Spec: test/small/scene-script.test.ts
+    In: the scene script
+    Test: lowers A Voice for Hexworth, ported whole, its guards mostly conditions
+    Sources: the brief of scene3-1201: the rubric's second data point, an adventure of long talk, not a crossing
+    Status: closed (1 Dec, scene3-1201): A Voice for Hexworth (a town gathering metal for a bell by talk, then a pour)
+      raised by scripts/scene-raise.ts. 781 lines of Kyr in 8 files became 929 of script; 181 of its 247 declarations
+      raised to 105 pages, 66 fenced (102 lines in 19 fences), 58 lines of Kyr in place; 679 of its 781 lines (87%)
+      script. Its acts 80% phrases (162 of 202); of 109 lines carrying a condition, 77 read as conditions alone. Its
+      specs pass unchanged (test/hexworth, library-placed, succession-witnesses, reach-world). Its compiled module is
+      the same, ids aside, but for 28 acts written unsited (`(actor: group)` at a place): the raiser makes each the act
+      at its place, which gains `site`, `company(actor)` and `at(actor, site)`. The raiser learned the at-form act
+      (`Action … at weir`), time in minutes and hours, a measure set (`(heat = 0)`) and an event befalling. What stays
+      Kyr: the ontology (13 Kinds, 10 Relation lines, 8 Queries, 6 Measures, 8 Discoveries), 5 Milestones and 5
+      Initially, 4 acts with a Result for each condition, 3 Observes `near` a thing, 2 Items, 2 Entities, a Rule `at`
+      a place, the Company
+    When: M22-beta, Instruments

@@ -1,13 +1,13 @@
 {
   "version": 1,
   "source": [
-    "site.kyr",
-    "foundry.kyr",
-    "pour.kyr",
-    "folk.kyr",
-    "endings.kyr",
-    "count.kyr",
-    "placed.kyr"
+    "site.scene",
+    "foundry.scene",
+    "pour.scene",
+    "folk.scene",
+    "endings.scene",
+    "count.scene",
+    "placed.scene"
   ],
   "rules": [
     "world"

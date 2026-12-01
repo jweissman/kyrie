@@ -1,0 +1,151 @@
+---
+id: hexworth
+title: A Voice for Hexworth
+---
+// ── Four days ───────────────────────────────────────────────────────────────────────────────────────────────────
+CHAPTER c_crack: The Crack when day(clock) == 1
+*Long Margery cracked on Tuesday night with nobody near her. The cutters come in off the Edge on the fourth evening, and the fog with them.*
+---
+CHAPTER c_heap: The Heap when day(clock) == 2
+*The mould is baking. The town has brought iron.*
+---
+CHAPTER c_pour: The Pour when day(clock) == 3
+*The mould is dry by mid-afternoon. A bell wants twelve hours to cool, and no bell has ever been hurried.*
+---
+CHAPTER c_fog: The Fog when day(clock) == 4
+*Somewhere past the middle of the afternoon the fog comes, as it does every autumn, flat and white at the height of a wall.*
+---
+EVENT fog_comes when fogged and fog at is 0
+```kyr
+Measure tier().
+Relation keyOut(group). Relation fatedPromise(group). Relation lettered(group). Relation lettersEbba(group). Relation lettersOdwin(group). Relation lettersHome(group). Relation lettersEdric(group).
+```
+*The fog comes in off the Edge flat and white at the height of a wall, and the square goes quiet, as a room does when someone has said a name. Somewhere past the last stile, where nobody can see them, eleven men and a boy have stopped walking.*
+(Set fogAt() to watch(clock).)
+---
+// What the first ringing says is in her.
+EVENT heard_soldier once when rings at least 1 and voice at least 5 and pot soldier over 0
+*High up, a small bright note like a pin, a salute. In the square, a child in a grey shawl puts both hands over her mouth.*
+---
+EVENT heard_whistle once when rings at least 1 and voice at least 5 and pot whistle over 0
+*And behind it, so faint that only a founder could say it was there, a little breath with a bad first hole. Piers, in the shed door, has not moved.*
+---
+EVENT heard_kettle once when rings at least 1 and voice at least 5 and pot kettle over 0
+*Under the note, sweet and round, a kettle on a hearth. It is the sound of a house at the end of a day.*
+---
+EVENT heard_margery once when rings at least 1 and voice at least 5 and pot pieces over 0 and key out
+*And low in it, under the hum, so that it is felt and not heard: Margery. Not the whole of her. The memory of the note, as a hand is the memory of a shoulder. Gundred, who cannot hear it, has her forehead against the frame.*
+---
+// ── When the cutters come ──────────────────────────────────────────────────────────────────────────────────────
+EVENT cutters_home when fogged and fog at over 0 and watch(clock) >= fogAt() + 18 and tier is 0 and bellScore() + extraScore() >= 5
+*They come in at the second hour of the dark, out of the white, one and then four and then all of them, walking with their lanterns shut and their heads up, like men listening for a name. Kit Hasket is the fourth. Nobody says anything. Jonas Hasket goes down on one knee at the stile, very quietly, as though he had dropped something, and then gets up again.*
+(tier = 4)
+---
+EVENT cutters_hurt when fogged and fog at over 0 and watch(clock) >= fogAt() + 18 and tier is 0 and bellScore() + extraScore() >= 3
+*They come in near midnight, in twos and threes, hoarse, a long way apart, and one of them leaning on another: old Tam Culp's second son went into the Sour to the thigh at the second stile and was pulled out by a rope of braces. Kit Hasket is last, carrying a shut lantern he does not seem to know he still has.*
+(tier = 3)
+---
+EVENT cutters_late when fogged and fog at over 0 and watch(clock) >= fogAt() + 18 and tier is 0 and bellScore() + extraScore() >= 1
+*By dawn, ten have come in. Kit Hasket is not among them. He walked toward the wrong sound in the dark, they say, a boy of sixteen who heard something in the fog and was sure it was behind him. Hasket goes out along the track with a rope, and finds him on the second day, in the Sour to his ribs and alive. He will lose three toes and a good deal of his idea of the Edge.*
+(tier = 2)
+---
+EVENT cutters_lost when fogged and fog at over 0 and watch(clock) >= fogAt() + 18 and tier is 0
+*In the morning ten have come in, by their own luck and the cold. Kit Hasket is not among them. They find him on the third day at the far edge of the Sour, sitting up, with his lantern shut beside him, quite dead. He must have walked all night toward a sound that never came.*
+(tier = 1)
+---
+// ── What came of each ──────────────────────────────────────────────────────────────────────────────────────────
+EVENT fate_gundred_key when tier over 0 and not fated gundred and key out
+*Gundred Ludlam hangs Edric's key on a nail over the shed door, where it is neither a secret nor a relic, and on winter nights puts her hand on it as you would on a dog's head. She has stopped going down to the yard in her nightgown.*
+(fatedGundred)
+---
+EVENT fate_gundred_cracked when tier over 0 and not fated gundred and iron in at least 1
+*Gundred Ludlam finds the new crack in the dark of the shed, and puts her hand over it. It is in the same place as the old one, to the inch. She does not say a word to anyone, and in the spring she gives the foundry to Piers, who does not yet know how to be given it.*
+(fatedGundred)
+---
+EVENT fate_gundred_plain when tier over 0 and not fated gundred
+*Gundred Ludlam goes on going down to the yard at night in her nightgown, and puts her hand on the place where Margery lay. Nobody has told her it is not necessary. Piers has taken to leaving a lamp on the step.*
+(fatedGundred)
+---
+EVENT fate_piers_piers when tier over 0 and fated gundred and not fated piers and poured piers
+*Piers Ansell cuts his name small on the lip of the next cowbell, and Gundred, who cannot hear it, reads it with her thumb, and says nothing for a quarter of an hour, and then says,*
+PIERS. You have the E backwards.
+*He leaves it.*
+(fatedPiers)
+---
+EVENT fate_piers_shared when tier over 0 and fated gundred and not fated piers and poured shared
+*Piers Ansell goes on holding the other handle of the ladle, and now it is by arrangement. Gundred has not said when, in so many words. She says, now,*
+PIERS. You know the colour.
+(fatedPiers)
+---
+EVENT fate_piers_alone when tier over 0 and fated gundred and not fated piers and poured alone
+*Gundred Ludlam pours no more bells. She says it is the clay. Piers holds the other handle, and will, and nobody in Hexworth says what both of them know.*
+(fatedPiers)
+---
+EVENT fate_piers_none when tier over 0 and fated gundred and not fated piers
+*The ladle hangs on its hooks, and Piers Ansell, who has never been let hold it, looks at it more than at anything. By spring he will have asked. Gundred will say when.*
+(fatedPiers)
+---
+EVENT fate_name_edric when tier over 0 and fated piers and not fated name and letters edric
+*Round the shoulder of the bell, in letters a hand high, it says THERE IS A BELL. Gundred Ludlam reads it from the foot of the frame on Sundays, with her thumb. The tablet in the chapel has not been altered, and has been seen to have somebody standing in front of it.*
+(fatedName)
+---
+EVENT fate_name_ebba when tier over 0 and fated piers and not fated name and letters ebba
+*Round the shoulder of the bell, in letters that can be read from the stile on a clear day, it says BIG EBBA. Ebba Orlop has never in her life been so well looked at, and takes her ale out into the square on Fridays to be looked at some more.*
+(fatedName)
+---
+EVENT fate_name_odwin when tier over 0 and fated piers and not fated name and letters odwin
+*Round the shoulder of the bell it says SAINT ODWIN, and she rings the Hours. On Fridays Father Culver climbs the frame himself to oil her, and the cutters have taken to touching their hats to him, which he finds unbearable.*
+(fatedName)
+---
+EVENT fate_name_home when tier over 0 and fated piers and not fated name and letters home
+*Round the shoulder of the bell it says COME HOME, which is what the old one said, in the only language she had. It is the plainest thing in Hexworth, and the only one nobody has an opinion about.*
+(fatedName)
+---
+EVENT fate_name_plain when tier over 0 and fated piers and not fated name and pot soldier over 0
+*She has no letters on her. Dilly Drave has called her Sergeant, because of the small raised arm of high note in her, and by the second winter the whole town does, and the Bishop's visitor, who asks, is told it is a saint.*
+(fatedName)
+---
+EVENT fate_name_bare when tier over 0 and fated piers and not fated name
+*She has no letters and no name. The town calls her the New Bell for a year, and then, from habit, Margery, and Gundred, who cannot hear the difference, lets it stand.*
+(fatedName)
+---
+EVENT fate_promise_both when tier over 0 and fated name and not fated promise and orlop deal and culver deal and not letters ebba and not letters odwin
+*Ebba Orlop and Father Culver have each been promised the bell, and neither has had her. They have been seen, on the same Friday, standing in the square with their arms folded, on either side of her rope, in perfect agreement.*
+(fatedPromise)
+---
+EVENT fate_promise_both_one when tier over 0 and fated name and not fated promise and orlop deal and culver deal
+*Ebba Orlop and Father Culver were both promised the name, and only one has it. The other has decided to forgive it in public, which is worse. They are, at the time of writing, still at it.*
+(fatedPromise)
+---
+EVENT fate_promise_ebba when tier over 0 and fated name and not fated promise and orlop deal and not letters ebba
+*Ebba Orlop has given her kettle and her mash-copper and has not been called. She says nothing. The Wake ale is a penny dearer, and nobody has been told why.*
+(fatedPromise)
+---
+EVENT fate_promise_odwin when tier over 0 and fated name and not fated promise and culver deal and not letters odwin
+*Father Culver has not got his Offices, and has not complained. The chapel goes on saying Prime by the sun. He cleans the drowned a little harder, on Thursdays.*
+(fatedPromise)
+---
+EVENT fate_promise_none when tier over 0 and fated name and not fated promise
+(fatedPromise)
+---
+EVENT fate_done when tier over 0 and fated promise and not fated dilly
+(fatedDilly)
+---
+ENDING home: Home by the Voice when tier is 4 and fated dilly
+*Hexworth rings the bell at dusk, and the cutters come off the Edge by her. The note is not Margery's. Nobody says it is. Every autumn on the fourth evening the town stands in its doors with whatever it was holding and listens for it, and it does not need to be told for whom.*
+---
+ENDING lamps: By the Lamps and a Rope when tier is 3 and fated dilly
+*She did not carry far enough. What carried was a row of lamps, and a handbell, and a man up to his thigh in the Sour with a rope of braces. The town knows it. At the next Michaelmas, a second bell is subscribed for, in iron, and refused by Gundred in writing.*
+---
+ENDING kit_alive: Kit on the Edge when tier is 2 and fated dilly
+*Kit Hasket walks with a stick, and does not go onto the Edge, and cuts peat in the yard behind his father's house, and is the only man in Hexworth who can say what a bell sounds like from outside it.*
+---
+ENDING nothing_called: Nothing Called when tier is 1 and fated dilly
+*Kit Hasket is buried at Saint Odwin's, near the door, in the cleaner part of the chapel. The new bell is rung for him, once, because it is the custom, and it is Hexworth's bell, and nobody who hears it can say what is wrong with it.*
+```kyr
+Milestone hx_ms_seam "found what was in Margery" worth 40 when knows(party, iron_known).
+Milestone hx_ms_key "heard Gundred out about the key" worth 50 when keyTold(party).
+Milestone hx_ms_pour "got the metal poured" worth 60 when poured().
+Milestone hx_ms_true "broke out a bell that was true" worth 80 when voice() >= 5 and state(mould, empty).
+Milestone hx_ms_home "brought the cutters home" worth 100 when tier() >= 3.
+```
