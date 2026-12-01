@@ -5,6 +5,7 @@ import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { ConsequenceCensus } from './consequence-census';
 import { SceneLint } from './scene-lint';
+import { ScenePlay } from './scene-play';
 import { SpeechCorpus } from './speech-corpus';
 import { SpeechLint } from './speech-lint';
 
@@ -14,13 +15,16 @@ import { SpeechLint } from './speech-lint';
 // phrase reads), each with the capability it asks for. A line that cannot be lowered fails it (exit 1).
 export class SceneTool {
   static readonly usage = ['usage: bin/kyrie scene lower <file.scene | adventure dir>… [--seams] (the Kyr, then the seams)',
-    '       bin/kyrie scene lint <file.scene | adventure dir>…  (each fault at the script\'s line and column)'].join('\n');
+    '       bin/kyrie scene lint <file.scene | adventure dir>…  (each fault at the script\'s line and column)',
+    '       bin/kyrie scene play <file.scene> [--watch] [--seed s] [step …]  (played from its head; again on each save)',
+  ].join('\n');
   static files(paths: readonly string[]): string[] {
     return paths.flatMap(p => statSync(p).isDirectory()
       ? readdirSync(p).filter(f => SceneModules.is(f)).sort().map(f => join(p, f)) : [p]);
   }
   static async main(args: string[]): Promise<number> {
     const [mode, ...rest] = args, paths = rest.filter(a => !a.startsWith('--'));
+    if (mode === 'play') { return ScenePlay.main(rest); }
     if (!paths.length || !['lower', 'lint'].includes(mode ?? '')) { console.error(this.usage); return 1; }
     const files = this.files(paths);
     if (mode === 'lint') { return this.lint(files); }
