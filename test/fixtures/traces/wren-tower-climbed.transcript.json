@@ -15,27 +15,15 @@
  "steps": [
   {
    "command": "go(region__s1_approach_way,region__s1_green)",
-<<<<<<< HEAD
-   "digest": "37836.5251.33jkrq.18tc899.1.7tb9d8"
+   "digest": "37836.5256.11lfm6z.wuy8sh.1.7tb9d8"
   },
   {
    "command": "go(region__s1_shrine_door,region__s1_shrine)",
-   "digest": "37839.5251.5hkxgf.77aqrd.1.7tb9d8"
+   "digest": "37839.5256.13zgyvo.1ua0t9p.1.7tb9d8"
   },
   {
    "command": "change_thing(region__s1_shrine_view_climb)",
-   "digest": "37846.5251.bu2mup.15nkbrk.1.7tb9d8"
-=======
-   "digest": "37836.5256.f3l3vf.w3zo69.1.7tb9d8"
-  },
-  {
-   "command": "go(region__s1_shrine_door,region__s1_shrine)",
-   "digest": "37839.5256.hhmgk4.1tj28nh.1.7tb9d8"
-  },
-  {
-   "command": "change_thing(region__s1_shrine_view_climb)",
-   "digest": "37846.5256.nu45ye.sy7rok.1.7tb9d8"
->>>>>>> 4633a42d7 (The wren trace's digests written again over the perception slice (CI run 46588652112's one red spec, test/traces: every world now holds the four difficulties' toBeat and the company's keenness; bun scripts/redigest-trace.ts wren-tower-climbed: it comes where it came))
+   "digest": "37846.5256.1abyo9y.tp6cas.1.7tb9d8"
   }
  ],
  "complete": true
