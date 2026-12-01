@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 553 pins (522 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 888 live rows, 295 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 553 pins (522 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 889 live rows, 296 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -213,7 +213,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-344 P2: Journeys over known ways: the capability as its pins hold it (the land is revealed as a journey…
   - requirement OR-1540 P3: What is left blank in the reference game's first level, after the way on was marked (OR-1502):…
   - direction OR-1912 P3: In play only the barrow's counterweight makes a place below sure. The ropes (the dead-shaft, the…
-- **Wayfinding and bearings** · represented · 6 met · 10 wanted · 10 defects
+- **Wayfinding and bearings** · represented · 6 met · 10 wanted · 11 defects
   - ○ a strategic map of countries above the hex map, and a hex view of the places within a hex
   - ✓ as a mage: led on from the first level, never twice between two rooms with nothing changed
   - ✓ as a monk: led on from the first level, never twice between two rooms with nothing changed
