@@ -1785,6 +1785,40 @@
     "says": "'Sellow seedlings,' says {who}. 'From Haywad, down the south road, where the wood walks through the village once in thirty-one years. They are hiring anyone who can stand still.'",
     "aim": "Go south to Haywad, on the edge of the Sellow Wood."
    }
+  },
+  {
+   "id": "winnard",
+   "province": true,
+   "bundle": "winnard/placed.json",
+   "entry": "road",
+   "marker": "thorne",
+   "side": "south",
+   "beside": [
+    "hills",
+    "forest",
+    "marsh",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "fen",
+    "meadow"
+   ],
+   "name": "the Hexam Slakes",
+   "topic": "the Landing Fair on Old Winnard, a hill of shell come up out of the Slakes",
+   "terrain": "marsh",
+   "rumour": "'South on the coast,' says {keeper}, 'the Hexam Slakes have gone out further than anyone living has seen, and a hill of shell has come up out of the mud. Old Winnard, they call it. Ebbscar holds a fair on its back, three days, with a wedding.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open and the Ash is advancing. Nan Ibb, who saw the last one, says it is not a hill.'",
+   "heard": "South on the coast, at the lowest ebb in sixty-one years, the hill of shell called Old Winnard has risen out of the Hexam Slakes, and Ebbscar holds its Landing Fair on its back for three days. The Rì's succession is open as the Ash advances.",
+   "skyline": "a ribbed hill standing up out of a plain of grey mud, with flags on it",
+   "far": "a fair is held on the back of a hill of shell that comes up out of the sea once in sixty-one years",
+   "lead": {
+    "seen": "A boy on {heart} is selling pale pearls off a tray. He says they are warm, and one of them ticked.",
+    "ask": "merchant",
+    "about": "the warm pearls",
+    "says": "'Winnard pearls,' says {who}. 'From Ebbscar, south on the coast, where a hill of shell has come up out of the mud for a three-day fair. They call them sleeper-pearls.'",
+    "aim": "Go south to Ebbscar, for the fair on Old Winnard."
+   }
   }
  ]
 }

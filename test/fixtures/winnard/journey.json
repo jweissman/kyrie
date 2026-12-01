@@ -1,0 +1,41 @@
+{
+ "arrive": [
+  "^To the Ebbscar hard",
+  "^To the stake causeway",
+  "^To the Foot",
+  "^To the Fairway"
+ ],
+ "nan": [
+  "^Ask Nan what she meant",
+  "^Ask Nan about weddings",
+  "^Ask Nan where the pearls"
+ ],
+ "thorne_nan": [
+  "^To Thorne's pearl pitch",
+  "^Put Nan Ibb's account to Thorne"
+ ],
+ "home": [
+  "^(Out )?to the Fairway",
+  "^Into the underside",
+  "^Set the tray of pearls"
+ ],
+ "evey": [
+  "^(Out )?to the Fairway",
+  "^To the bandstand",
+  "^To the Hilltop",
+  "^To the Brow",
+  "^Ask Evey about the note",
+  "^Ask Evey to play"
+ ],
+ "merrin": [
+  "^To the Hilltop",
+  "^Tell Merrin about the old weddings",
+  "^Ask Merrin whether a bride"
+ ],
+ "route": [
+  "^To the bandstand",
+  "^(Out )?to the Fairway",
+  "^To Thorne's pearl pitch",
+  "^Ask Thorne whether the wedding procession"
+ ]
+}

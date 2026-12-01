@@ -14,14 +14,14 @@ const reached: Record<string, [RegExp, RegExp, string]> = {
   rejoinder: [/twist of grey wool/, /[‘']Rejoinder wool,[’'] says/, 'Go west to Rejoinder, on the Reply.'],
   stillhours: [/seedlings in a bread-crock/, /[‘']Sellow seedlings,[’'] says/,
     'Go south to Haywad, on the edge of the Sellow Wood.'],
+  winnard: [/pale pearls off a tray/, /[‘']Winnard pearls,[’'] says/, 'Go south to Ebbscar, for the fair on Old Winnard.'],
 };
 describe('World › The town leads on', () => {
   let home: TwoExpeditions;
   beforeAll(async () => { home = await TownLeadWalk.home(); }, 600000);
   // A literal table, so that the feature file's names are read without running the spec (haystack).
-  it.each([["dryfleet"], ["rejoinder"],
-    ["stillhours"]] as const)('leads a life from the first town into %s by its sign on the green',
-    async country => {
+  it.each([["dryfleet"], ["rejoinder"], ["stillhours"], ["winnard"]] as const)(
+    'leads a life from the first town into %s by its sign on the green', async country => {
       const [seen, told, aim] = reached[country]!;
       const r = await TownLeadWalk.walk(home, country);
       expect(r.seen).toMatch(seen);

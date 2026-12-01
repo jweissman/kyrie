@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Fair on Old Winnard",
+  "pitch": {
+    "heading": "The Fair on Old Winnard",
+    "text": "At the lowest ebb in sixty-one years a hill of shell has come up out of the Hexam Slakes, and Ebbscar holds its Landing Fair on its back: three days, a thousand lanterns, a wedding and the Great Brass. The pearls the boys bring up from under it are warm, and one of them ticked."
+  },
+  "modules": [
+    {
+      "id": "winnard",
+      "bundle": "../adventures/winnard/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

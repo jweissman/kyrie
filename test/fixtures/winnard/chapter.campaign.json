@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "The Fair on Old Winnard (a chapter: the world goes on after its ending)",
+  "modules": [
+    {
+      "id": "winnard",
+      "bundle": "../../../data/adventures/winnard/module.json",
+      "chapter": true
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

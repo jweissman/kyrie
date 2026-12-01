@@ -1491,6 +1491,8 @@
     "test/rejoinder-placed.test.ts": 20000,
     "test/stillhours.test.ts": 14000,
     "test/stillhours-placed.test.ts": 20000,
+    "test/winnard.test.ts": 20000,
+    "test/winnard-placed.test.ts": 20000,
     "test/seventhdark.test.ts": 20000,
     "test/seventhdark-placed.test.ts": 20000,
     "test/ombry.test.ts": 30000,

@@ -432,3 +432,16 @@ Feature: Generation and tables
     Status: open (1 Dec)
     How: direction
     When: M22-beta, Instruments
+
+  @OR-5711 @P3 @direction
+  Scenario: The Fair on Old Winnard's Kyr proposals
+    Wanted: The Fair on Old Winnard's Kyr proposals: a journey's wait-until (`j.until('watch >= 396')`) and a `reached`
+      that holds after the final step; a rule heard at a distance by where the company is not ("you hear, from the
+      Foot"); a Deem table keyed by a stable id for vignettes, usable from an act's Result; a lint for a step pattern
+      that matches a topic's label as a substring of a way's; a place's Observe replaced by a state's line without
+      `instead of`; `Give … to actor` in a Rule, and `Resolve drop` taking a kind. Seen again: OR-5708 (a module Table),
+      OR-403 and AU-59 (heard everywhere) | doc/adventures/winnard/friction.md (adventure/winnard-fair), integrated 1
+      December
+    Status: open (1 Dec)
+    How: direction
+    When: M22-beta, Instruments

@@ -4145,6 +4145,15 @@ The worlds that ship with the game.
 
 > The Wardens' orchard on the Saltings has begun to walk inland toward Hythe's churchyard. The Reeve's axes come on the third night.
 
+### The Fair on Old Winnard
+
+*Kyr* · `campaign:winnard`
+
+- Regions and sites: winnard
+- Kits placed: —
+
+> At the lowest ebb in sixty-one years a hill of shell has come up out of the Hexam Slakes, and Ebbscar holds its Landing Fair on its back: three days, a thousand lanterns, a wedding and the Great Brass. The pearls the boys bring up from under it are warm, and one of them ticked.
+
 ### The Blue Hour at Woadsel
 
 *Kyr* · `campaign:woadsel`

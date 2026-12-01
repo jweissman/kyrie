@@ -649,3 +649,49 @@ Feature: Adventures and their endings
     Status: open (1 Dec)
     How: data/situations/<id>, as the Short-Handed Passage (OR-2151), with OR-5708's Vigil form
     When: M22-beta, World
+
+  Scenario: takes a company left on the hill off by boat when it goes down, and the hill is gone from the hard
+    Spec: test/winnard.test.ts
+    In: The Fair on Old Winnard mended at integration
+    Test: takes a company left on the hill off by boat when it goes down, and the hill is gone from the hard
+
+  Scenario: teaches what its talk tells: the Long Pole, the race, the Walk home, the buyer and the boatman
+    Spec: test/winnard.test.ts
+    In: The Fair on Old Winnard mended at integration
+    Test: teaches what its talk tells: the Long Pole, the race, the Walk home, the buyer and the boatman
+
+  Scenario: leads a life from the first town into winnard by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into winnard by its sign on the green
+
+  @OR-5709 @P3 @requirement
+  Scenario: The Fair on Old Winnard's thin parts (doc/adventures/winnard/friction.md)
+    Wanted: The Fair on Old Winnard's thin parts: the middle of the second day thin (a stroll and a wait); the Hilltop
+      wedding's vows told, never played; Folle, Jos and Teasel thin, Teasel's boat only mentioned until the hill goes
+      down; the stroll's ten vignettes drawn by `dice(clock)`, not a Deem table; the hatch told by rules not anchored
+      to the company; untested: the landward procession's talk with Merrin on the Foot, Bywad's sell topic, the lore
+      and woodcraft signs, Evey's duet roll; nobody has played it, and no page was looked at |
+      doc/adventures/winnard/friction.md (adventure/winnard-fair), integrated 1 December
+    Status: open (1 Dec): mended at integration: it was in no country, and is a province now (south, the Hexam Slakes
+      on fen and meadow, its marker Ludo Thorne), led to from the first town after the first return (the warm pearls,
+      asked of the merchant: test/features/world/the-town-leads-on); the hill's going down is the country's from then
+      (whoever is left on the shell, under it, on the flat or on the causeway is taken off by Teasel's boat to the
+      hard, where the hill is seen gone; it had stood on a hill the endings sank, the causeway drowned, with no way
+      off); nine talks and the stroll, whose words were all they did, teach what they tell (the stroll's eels and
+      palm no longer claim a sale); its pitch said the template's words and says its own; its dialogue cut within
+      every prose rule (test/small/speech-prose); a witness for the Empty Seat (Nan Ibb)
+    How: the vows played on the Hilltop; Teasel's boat a way on the third evening (to the Brow, for a price); the
+      stroll's vignettes a module table drawn by seed (OR-5708's Table); the hatch heard at a distance from the hard
+    When: M22-beta, World
+
+  @OR-5710 @P3 @direction
+  Scenario: A kit from the Fair on Old Winnard: the fair on the nest
+    Wanted: A kit from the Fair on Old Winnard: a festival set on a thing it does not know is alive (a hill, a whale, a
+      reef), its custom turned the wrong way generations ago (the lamps landward); levers each with a social, a skilled
+      and a coin way, failure costing a person rather than ending play; a collector who wants the wonder in a jar and can
+      be offered the thing itself; and the ending read by how many levers were pulled. Its kin: the Sea Is Late
+      (OR-5701) and A Whale on Haywad Moor | the integration of the Fair on Old Winnard, 1 December
+    Status: open (1 Dec)
+    How: data/situations/<id>, as the Short-Handed Passage (OR-2151)
+    When: M22-beta, World

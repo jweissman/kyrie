@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 449,
+    "kyr": 450,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1049,7 +1049,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 51,
+      "kyr": 52,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -17693,6 +17693,13 @@
   {
    "id": "campaign:windfall",
    "title": "Windfall",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "campaigns"
+  },
+  {
+   "id": "campaign:winnard",
+   "title": "The Fair on Old Winnard",
    "status": "kyr",
    "book": "dmg",
    "section": "campaigns"

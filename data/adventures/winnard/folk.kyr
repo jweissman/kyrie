@@ -1,0 +1,233 @@
+Module winnard "The Fair on Old Winnard" {
+  Discovery lamps_walked "Nan Ibb says that on the third evening of the last Landing Fair, the lamps walked.".
+  Discovery pole_known "Ludo Thorne has held the Long Pole, and the running of the Landing Fair, for nine weeks; Marcus Pell held it forty years.".
+  Discovery race_known "Wink's pearl-race: a pearl warmed in the hands, the quickest to crack wins. One cracked this morning with something in it.".
+  Discovery walk_home "The wedding walks home to Ebbscar at dusk on the second day, the Brass in front and every lantern lit.".
+  Discovery bywad_buys_known "Lucan Bywad buys for a gentleman's cabinet, and means to buy every pearl at the fair.".
+  Discovery teasel_father "Teasel Rogot's father saw the last Landing Fair, and said it was a sin the way the thing went down.".
+
+  // ── Ludo Thorne, pitch-master ───────────────────────────────────────────────────────────────────────────────────
+  Person thorne "Ludo Thorne" at pitch {
+    Role "who holds the Long Pole of the Landing Fair". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+    Greets "A big man in a striped waistcoat is addressing nobody, across a counter of pale stones, in the voice of someone reading his own handbill. 'Ladies, gentlemen and persons of no fixed opinion! Sleeper-pearls, fresh from the Winnard!' He sees you are no crowd, and drops half an octave. 'Ludo Thorne. Pitch-master. Three coin, or two if you've a face I like.'".
+    Greets again "'Back,' says Thorne. 'Buying, or looking at me sadly?'".
+    Farewell "'Mind the shell,' says Thorne. 'It's warm. It's the only thing on the hill that's not for sale.'".
+  }
+  Topic thorne_pole with thorne "Ask Thorne how he came to run the fair" when true once {
+    Says "'The Long Pole,' says Thorne, and takes it down from the back of the booth: ash, ten feet, banded in brass with sixty-one years' worth of names. 'Whoever holds it runs the Landing. Marcus Pell held it forty years, waiting. Died in July. In his bed, with the bills printed.' He hangs it up again very gently. 'Nine weeks I've held it. A thousand lanterns. A wedding. Fourteen horns. None of them has done this before. Nor have I. I would like it to go well.'".
+    On discuss { Assert knows(actor, pole_known). }
+  }
+  Topic thorne_pearls with thorne "Ask Thorne where the pearls come from" when true once {
+    Says "'The hill!' says Thorne. 'They drop out of the cracks. The boys bring them up by the hatful every dawn, warm as bread. The Pole-book calls them fossils.' He lowers his voice. 'I slept badly over it, I'll admit. One of them ticked. But nobody can run a fair on ticking. Ask Wink. Wink knows where the boys go. Wink knows where everybody goes, for a ha'penny.'".
+    On discuss { Assert knows(actor, gullet_known). }
+  }
+  Topic thorne_nan with thorne "Put Nan Ibb's account to Thorne: the lamps, the river of them, the buckets" when knows(actor, nan_night) and not pitchShut(party) and not bywadBought(party) once {
+    Grave "Thorne will lose the fair's whole profit by it, and he is the one holding the Pole.".
+    Says "Thorne listens to all of it with his hands flat on the velvet. When you have done he says nothing for a long time, and then he sweeps the cloth back from the end of the counter and there is a tray he has kept under it: twelve pearls, in twelve dimples. 'Wink showed me one,' he says. 'I told myself it was a trick of the candle.' He lifts the card that says THREE COIN and turns it to the wall. 'Take them down. I'd drop the tray. I find I should like to see it done, but not do it.'".
+    On discuss { Assert pitchShut(party). Give wn_tray to actor. }
+  }
+  Topic thorne_buy with thorne "Buy the last tray of pearls off Thorne, for thirty coin" when knows(actor, pearls_known) and quantity(actor, gold) >= 30 and not pitchShut(party) and not bywadBought(party) once {
+    Says "'Thirty,' says Thorne, and wets his lips. 'For twelve I've got on the tray, and the dimples? The dimples are extra.' He looks at you for a moment as if he were about to say something, and then does not, and sweeps the tray into your arms. 'Take them to whoever you're taking them to. Don't tell me. I like to be surprised.'".
+    On discuss { Decrease quantity(actor, gold) by 30. Assert pitchShut(party). Give wn_tray to actor. }
+  }
+  Action thorne_persuade(actor: group, site: place) "Tell Thorne the pearls are eggs, and the fair is sitting on a nest" {
+    Speaker thorne.
+    Requires able(actor) and at(actor, site) and at(thorne, site) and knows(actor, pearls_known) and not pitchShut(party) and not bywadBought(party) and not thorneCross(party).
+    Time 20 minutes.
+    Resolve check(actor, persuasion, dc_hard).
+    On success { Assert pitchShut(party). Give wn_tray to actor. }
+    Result "Thorne's mouth opens, and shuts. 'A nest,' he says. 'We have a bishop up there. We have the dancing-bear.' But he has already turned the card to the wall. 'Take the tray. And if this is a joke, it's the best I've heard.'".
+    Otherwise "'Eggs,' says Thorne. 'On the Winnard. In my pitch.' He laughs, a big hurt laugh that is not entirely at you. 'No. Come back with a witness I'd believe.'".
+  }
+  Topic thorne_route with thorne "Ask Thorne whether the wedding procession could go to the Brow instead of the Foot" when merrinAgreed(party) and not routeSeaward(party) once {
+    Says "'It's on four hundred bills,' says Thorne. 'THE WEDDING WALKS HOME. In red.' He puts his thumbnail between his teeth. 'Merrin wants it. Yes. And the custom, you say, before the Brass. The bride's lamp to the hill.' You watch it arrive in him, whole, as an advertisement. 'Lanterns down to the water at a Landing Fair, after a hundred and twenty years. I could sell that. I could sell it to a bishop.' He is already writing a new bill on the back of a hand. 'Done. Done. I will cross it out in person.'".
+    On discuss { Assert routeSeaward(party). }
+  }
+
+  // ── Nan Ibb, who was nine ───────────────────────────────────────────────────────────────────────────────────────
+  Person nan "Nan Ibb" at fairway {
+    Role "an old tide-wife in a kitchen chair". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+    Greets "An old woman sits in a kitchen chair set down on the shell, with a rug over her knees and a grandson standing on each side like a bookend. She is looking not at the fair but at her feet. 'Don't tell me it's warm,' says Nan Ibb. 'I know it's warm. I was here.'".
+    Greets again "'Mm,' says Nan. 'Still here. So is it.'".
+  }
+  Topic nan_last with nan "Ask Nan what she remembers of the last Landing Fair" when true once {
+    Says "'Noise,' says Nan. 'I was nine. They gave me two lamps to hold, and I held them. I was good.' She considers her own hands in her lap, as one considers a pair of old dogs. 'The third evening was different. The lamps walked.' She does not say any more. She is waiting to be asked.".
+    On discuss { Assert knows(actor, lamps_walked). }
+  }
+  Topic nan_lamps with nan "Ask Nan what she meant, about the lamps walking" when true once {
+    Says "'The pearls started to crack,' says Nan. 'All over. You could hear it, like frying. And there were thousands, thumb-sized, wet, the colour of glass. And they all went the same way. Not to the sea: the sea was dark and a mile off. They went to the lamps. Down the Fairway in a river over our boots. To the Foot. Up the causeway to the town, where we had hung the light. The Brass was playing. Nobody could hear a thing.' She smooths the rug. 'There were gulls. In the morning the hill went down, and we went onto the mud with buckets. We got a few hundred, maybe. I carried one. I have been thinking about it for sixty-one years, and it is no better.'".
+    On discuss { Assert knows(actor, nan_night). Assert knows(actor, light_known). Assert knows(actor, pearls_known). }
+  }
+  Topic nan_gullet with nan "Ask Nan where the pearls come from" when knows(actor, pearls_known) once {
+    Says "'From under,' says Nan, 'where it's warm. The boys have a way down behind the tripe stall: a rope ladder and a hole. They believe nobody knows. I went down it at nine, with two lamps.' She almost smiles. 'The lamps. Well. I held them.'".
+    On discuss { Assert knows(actor, gullet_known). }
+  }
+  Topic nan_wedding with nan "Ask Nan about weddings on the Winnard" when true once {
+    Says "'I never saw one,' says Nan. 'There wasn't one my year. My grandmother's mother was married on the Brow, at the hill's end. She walked to it with a lamp. A lamp for the hill. That was the custom: the bride gives the mother a light and says she is leaving. They walked seaward. That is why the Brow has a rail.' She sniffs. 'The Brass is new. A Pole-holder's notion. A hundred and twenty years back. He wanted a march. Marches go the way the town is.'".
+    On discuss { Assert knows(actor, custom_known). }
+  }
+  Topic nan_end with nan "Ask Nan what the hill sounded like, going down" when knows(actor, nan_night) once {
+    Says "'Nobody heard it for the Brass,' says Nan. 'But at last the horns went home. Then I heard it. One note. Down in the ground, a long way off, like a great mother calling her children in. I have had it in my ears for sixty-one years.' She looks, for the first time, at the Brow. 'A girl plays a drone out there after dark. They say she's flat. She is not flat.'".
+    On discuss { Assert knows(actor, note_known). }
+  }
+
+  // ── Merrin Prisk and Jos Sedley, to be married ──────────────────────────────────────────────────────────────────
+  Person merrin "Merrin Prisk" at crown {
+    Role "the bride". Ancestry human. Pronouns she. Manner cheerful. Peaceable.
+    Greets "A young woman in a wedding dress and a man's coat stands at the rail, doing something severe to a list. 'Napkins,' says Merrin Prisk, to nobody. 'Four hundred. Folded as swans, my mother says. I have never in my life folded a swan.' She finds you. 'Are you the help? You've a helpful face.'".
+    Greets again "'Still not folded,' says Merrin.".
+  }
+  Topic merrin_wedding with merrin "Ask Merrin about the wedding" when true once {
+    Says "'Tomorrow at dusk, here under the arch. Then the Walk. Down the Fairway to the Foot, the Brass in front, the fair behind, every lantern lit. Then home to Ebbscar.' She counts on her fingers. 'It's the only part I mind. Eight hundred folk. The horns. Everyone staring at my boots.' She pulls at the coat. 'The Walk goes home. That's what they say. That's the idea of it.'".
+    On discuss { Assert knows(actor, walk_home). }
+  }
+  Person jos "Jos Sedley" at crown {
+    Role "the groom, a cooper". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+    Greets "A broad young man in his shirtsleeves is pacing the Hilltop with a knotted string, stopping, and writing on his cuff. 'Four hundred and eleven,' says Jos Sedley. 'From the arch to the Foot. It wanted counting.' He looks at you hopefully. 'I'll walk anywhere. Is there some question about where?'".
+    Greets again "'Four hundred and eleven,' says Jos, comfortably.".
+  }
+  Topic jos_pulse with jos "Ask Jos what else he has measured" when true once {
+    Says "'The hill,' says Jos at once. 'It has a pulse. A slow one. You feel it through a stave against the shell. Fifty-one to the minute on the opening morning. Fifty-eight this morning. Seventy by the third evening, and harder each beat. It is wound like a barrel-hoop. It means to act.' He goes red. 'Sorry. It's only that it seems rude not to notice.'".
+    On discuss { Assert knows(actor, hatch_known). }
+  }
+  Topic merrin_custom with merrin "Tell Merrin about the old weddings, that walked seaward to the Brow with a lamp for the hill" when knows(actor, custom_known) and not merrinAgreed(party) once {
+    Says "Merrin lets the list fall. 'Seaward,' she says. 'With a lamp for it.' She goes to the rail, and looks out at the Brow, and the long wet flat falling away beyond. 'That's not a march. That's—' She takes a breath, and the severe thing in her face comes undone. 'My mother will say it's not on the bills. Good. I want it. Better a lamp to the water for a living hill than a trombone home to Ebbscar. Tell Thorne I said so. Tell him I said it nicely.'".
+    On discuss { Assert merrinAgreed(party). }
+  }
+  Topic merrin_light with merrin "Tell Merrin about the pearls, and the lamps they follow" when knows(actor, light_known) and not merrinAgreed(party) once {
+    Says "'They go to the lamps,' says Merrin slowly, 'and the lamps are all going to Ebbscar. Down the Fairway, ahead of me.' She looks at the lantern at her feet, the unlit one for the Walk. 'And I am to be at the head of it. Leading them.' She sits down on the rail and puts her face in her hands and says something into them which you do not catch, and takes it out again. 'No. It goes the other way. I do not care what is on the bills. Tell Thorne.'".
+    On discuss { Assert merrinAgreed(party). }
+  }
+  Topic merrin_quiet with merrin "Ask Merrin whether a bride might ask the Brass to keep quiet for her Walk" when merrinAgreed(party) and knows(actor, note_known) and not quietMade(party) once {
+    Says "'A bride may ask for anything at her own wedding,' says Merrin. 'It is her one chance. Folle will go purple, and then he will do it, because Mother would have his teeth.' She puts the napkin list in her pocket. 'I will say I want to hear my own feet. It is true. I've not heard them for a month.'".
+    On discuss { Assert quietMade(party). }
+  }
+
+  // ── Lucan Bywad, who buys for a cabinet ─────────────────────────────────────────────────────────────────────────
+  Person bywad "Lucan Bywad" at tents {
+    Role "a buyer for a gentleman's cabinet". Ancestry human. Pronouns he. Manner proud. Peaceable.
+    Greets "A neat man in a good coat sits on the shaft of a wagon, writing in a notebook bound in green oilcloth. Behind him stand a row of crates with air-holes bored in the sides, and a barrel of brine, and a smaller barrel of something else. 'Lucan Bywad,' he says, without looking up. 'I buy for a cabinet. Not mine: a gentleman's. He is ninety-one, and he wants to be surprised.'".
+    Greets again "'Ah,' says Bywad, and closes the notebook on his finger.".
+  }
+  Topic bywad_buys with bywad "Ask Bywad what he buys" when true once {
+    Says "'Anything that is the only one,' says Bywad. 'Collecting is attention with a cabinet at the end of it. I once bought a mermaid that was a monkey. Also a clock that was, to my enormous pleasure, exactly what it claimed to be.' He taps the oilcloth. 'The pearls are the best thing at the fair. I've bought twelve already. I shall buy the rest.'".
+    On discuss { Assert knows(actor, bywad_buys_known). }
+  }
+  Topic bywad_book with bywad "Ask Bywad why he wants the pearls" when true once {
+    Says "Bywad glances at the tents, and lowers his voice, and is delighted to be asked. 'Because nobody else has opened Quire,' he says. 'The Natural History of the Hesper Shore. Volume four, a footnote, in Latin, that the printer left out in the second edition.' He quotes it with his eyes shut. 'The Winnard is a nest. The pearls are its eggs. The young are born by the thousand, and go toward the light.' He opens them. 'Does this make me a monster? I assure you I intend to hatch them in the best-lit room in Orsett. A cabinet is a great deal safer than a mud flat.' He looks very sincere, and very wrong.".
+    On discuss { Assert knows(actor, pearls_known). Assert knows(actor, light_known). Assert knows(actor, bywad_book). }
+  }
+  Topic bywad_seat with bywad "Offer Bywad a place on the Brow for the hatching, in the open air, if the tray goes back to the Nursery" when bywadBought(party) and knows(actor, bywad_book) and not bywadSold(party) once {
+    Says "Bywad is quiet for a good while. The oilcloth notebook turns over in his hands. 'In the open air,' he says. 'With a pencil. Watching it come out of the stone, and go. Not in a jar.' He swallows, which is unlike him. 'I have spent my life buying the thing after it was over. Nobody has ever offered me the thing itself.' He unlocks the crate and hands you the tray as if it were a baby. 'I shall hold back one. One, for my gentleman, who is ninety-one. You will not argue. I shall be on the Brow at nine.'".
+    On discuss { Assert bywadSeat(party). Assert bywadSold(party). Give wn_tray to actor. }
+  }
+  Topic bywad_sell with bywad "Buy the tray of pearls back from Bywad, for forty coin" when bywadBought(party) and quantity(actor, gold) >= 40 and not bywadSold(party) once {
+    Says "'Forty,' says Bywad, and does not bargain, which is somehow worse. 'I paid thirty-six. It is not about the money, as you will have gathered.' He gives you the tray. 'I wonder at you. I should like an explanation before I go home. I shall be at the Brow, if you want to explain.'".
+    On discuss { Decrease quantity(actor, gold) by 40. Assert bywadSold(party). Give wn_tray to actor. }
+  }
+  Action bywad_steal(actor: group, site: place) "Lift the tray of pearls out of Bywad's crate while he is looking at his notebook" {
+    Requires able(actor) and at(actor, site) and at(bywad, site) and at(actor, tents) and bywadBought(party) and not bywadSold(party) and not trayLost(party).
+    Time 10 minutes.
+    Resolve check(actor, stealth, dc_hard).
+    On success { Assert bywadSold(party). Give wn_tray to actor. }
+    On failure { Assert trayLost(party). Retract at(bywad, tents). }
+    Result "The crate has a latch you could pick with a thought. The tray comes out as light as a loaf. 'Mm?' says Bywad, turning a page. By the time he looks up you are in the lane between the tents, with a hundred small ticks against your ribs.".
+    Otherwise "'Excuse me,' says Bywad pleasantly, and his hand is on your wrist. He does not call anyone. He picks up the crate, and the handcart, and goes up the lane at a steady walk, and does not look back; and by the time you have found anyone to tell, the causeway has him.".
+  }
+
+  // ── Wink, who runs the book ─────────────────────────────────────────────────────────────────────────────────────
+  Person wink "Wink" at tents {
+    Role "a boy who runs the pearl-race". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+    Greets "A boy of eleven with a slate round his neck, a mouth full of something, and the air of a bookmaker at a funeral. 'Pearl-race!' he says, round the something. 'Ha'penny a pearl, the earliest to crack wins the pot. Pot's four shillings. Ha'penny. Come on.'".
+    Greets again "'Placing a bet?' says Wink. 'Or only looking at my children?'".
+  }
+  Topic wink_race with wink "Ask Wink how the pearl-race works" when true once {
+    Says "'You warm one in your hands,' says Wink. 'Quickest to crack wins. Mostly it's a ha'penny and a headache. But this morning'—he glances over his shoulder—'a girl in the third heat had one go off in her fist. I won't say what was in it. Thorne says it's bad for trade. Also you'd not believe me.' He opens his shirt. 'Do you want to see?'".
+    On discuss { Assert knows(actor, race_known). }
+  }
+  Topic wink_show with wink "Ask Wink to show you the one that cracked" when true once {
+    Says "He crouches on the shell, shielding it with his body, and takes a pearl from inside his shirt. There is a split down it like a spilled crust. Inside is something that was wet and is now less so: clear as a boiled sweet, no longer than your thumbnail, with a dark seed of a head and four flippers like the petals of a daisy. It lifts its face to the sky and looks at nothing. Wink lights a stub of candle and holds it out to the left. The thing turns left. He holds it to the right. It turns right. 'It does that,' says Wink, with enormous pride. 'It's why it's the best bet at the fair.'".
+    On discuss { Assert knows(actor, pearls_known). Assert knows(actor, light_known). }
+  }
+  Topic wink_hole with wink "Ask Wink where the pearls come from" when knows(actor, pearls_known) once {
+    Says "'Under the tripe stall,' says Wink, 'there's a hole, and a ladder. Warm as a bakery. I'm not to tell. You're not to go. Thorne says it's the hill's private business. He's never been, I reckon.' He pats the slate. 'It's a lot of them down there. All together. You would not believe it either.'".
+    On discuss { Assert knows(actor, gullet_known). }
+  }
+  Topic wink_sedge with wink "Ask Wink's gang to see to the Great Brass, for four coin" when knows(actor, light_known) and quantity(actor, gold) >= 4 and not quietMade(party) once {
+    Grave "Folle will know whose idea it was, and the Brass will not forgive it.".
+    Says "Wink does not even ask why. He whistles through his fingers, and from between the tents, from under the wagons and out of a barrel, come eleven children and a goat. 'Sedge,' says Wink. 'Out of the Slake, by the armful. Every bell, every mouth, every spit-valve.' He takes the coins and bites one. 'It will sound like a cow in a cushion. They'll play the whole Quickstep and nobody will hear it. Folle will come out of that stand like a pie from an oven. Not till eight. They have to be done by eight.'".
+    On discuss { Decrease quantity(actor, gold) by 4. Assert quietMade(party). Assert brassSedged(party). Assert folleCross(party). }
+  }
+
+  // ── Bandmaster Folle ────────────────────────────────────────────────────────────────────────────────────────────
+  Person folle "Bandmaster Folle" at brass {
+    Role "who leads the Great Brass". Ancestry human. Pronouns he. Manner proud. Peaceable.
+    Greets "A tall man in a frogged coat conducts a trombone with his eyebrows. 'No,' says Bandmaster Folle, without turning, 'not that way, the other way, the way that it goes.' He looks round. 'Yes?'".
+    Greets again "'Make it brief,' says Folle. 'We are rehearsing.'".
+  }
+  Topic folle_brass with folle "Ask Folle about the Great Brass on Lantern Night" when true once {
+    Says "'Fourteen horns, one drum, no rests,' says Folle. 'The Ebbscar Quickstep, four verses with a da capo, from eight till the last lamp is out. It has been played so on this hill since a cornet came up the causeway. The Brass has not been quiet since Candlemas. It is a point of honour.' He puts his baton behind his back like a man who might otherwise draw it. 'There is a woman at the far end of the Brow who plays a flat D under my Quickstep. I have told her. I have written.'".
+    On discuss { Assert knows(actor, brass_known). }
+  }
+  Action folle_quiet(actor: group, site: place) "Ask Folle to hold the Great Brass quiet for an hour of Lantern Night" {
+    Speaker folle.
+    Requires able(actor) and at(actor, site) and at(folle, site) and knows(actor, light_known) and not quietMade(party) and not folleCross(party).
+    Time 20 minutes.
+    Resolve check(actor, persuasion, dc_hard).
+    On success { Assert quietMade(party). }
+    On failure { Assert folleCross(party). }
+    Result "Folle's mouth thins. He looks at the Brass, who are looking at him. 'An hour,' he says. 'Of nothing. Written as a rest. A long rest.' He takes a breath like a man being measured for a coffin. 'From the vows. Until I put up my baton. And if anyone says so, I was never here.'".
+    Otherwise "'Silence,' says Folle, 'is a rest. It is written in the part. It is not written in the part for an hour.' He turns his back on you, which is somehow clearer than a no.".
+  }
+
+  // ── Evey, who plays the note ────────────────────────────────────────────────────────────────────────────────────
+  Person evey "Evey" at brow {
+    Role "a drone-piper the Brass will not have". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+    Greets "A woman sits on the rail at the very point of the Brow with her boots hooked in the rungs and a bag under her arm like a sleeping goose. She does not look round. 'For a cheerful tune,' says Evey, 'the Brass is that way.'".
+    Greets again "'Mm,' says Evey. 'Listening?'".
+  }
+  Topic evey_note with evey "Ask Evey about the note she plays" when true once {
+    Says "'A D,' says Evey. 'Low. D-flat, if you are fussy. She is.' She puts one hand flat on the rail. 'I did not choose it. It was here when I came. The hill has said it every minute since it came up, and nobody answers, so I answer. I thought it was manners.' She turns her head, a little, toward you. 'The Brass says I am flat. I am the only one on the hill in tune.'".
+    On discuss { Assert knows(actor, note_known). }
+  }
+  Topic evey_young with evey "Ask Evey whether the note does anything" when knows(actor, note_known) once {
+    Says "'There's a shifting,' says Evey, 'in the ground, when I play. Down under. I am not saying they listen.' She pauses. 'I am saying they shift. At midnight the drummer dropped a stick, and the Brass went quiet a moment. The note was so clear it could cut a thumb. I'd not mind it going till dawn. I'd not mind a person to play it with.'".
+    On discuss { Assert knows(actor, note_known). }
+  }
+  Topic evey_ask with evey "Ask Evey to play her note when the fair is quiet for it" when knows(actor, note_known) and not noteGiven(party) once {
+    Says "'When it is quiet,' says Evey, firmly. 'I do not play over a band. I have tried. It is like singing in a gale.' She lifts the bag a little, and sets it down. 'Give me a quiet and a note to hold, and I will play till the hill sends me home.'".
+    On discuss { Assert noteGiven(party). }
+  }
+  Action evey_duet(actor: group, site: place) "Take up a tune of your own beneath Evey's drone, and hold it" {
+    Speaker evey.
+    Requires able(actor) and at(actor, site) and at(evey, site) and knows(actor, note_known) and not noteGiven(party).
+    Time 40 minutes.
+    Resolve check(actor, performance, dc_fair).
+    On success { Assert noteGiven(party). }
+    Result "You find the note, and hold to it, and for twenty minutes you do not play a tune: you play what the tune would stand on. Evey does not look round. Then she says, 'Yes,' quite quietly, and the drone grows, and the hill under the Brow moves, and you both know that it has heard you. 'On the third evening,' says Evey, 'when it is quiet. I will not play for the Brass. I will play for you.'".
+    Otherwise "You come in a shade sharp. Evey takes her mouth off the pipe and waits, with great courtesy, until you have finished.".
+  }
+
+  // ── Teasel Rogot, with a boat on the mud ────────────────────────────────────────────────────────────────────────
+  Person rogot "Teasel Rogot" at hard {
+    Role "a boatman with no water". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+    Greets "A man sits on the gunwale of a boat that is lying on its side in the mud, with a pipe, looking out at the place where the sea has been. 'Fourteen years I've been waiting for the tide to come back,' says Teasel Rogot. 'Eleven days I've been told it's not due. You don't say that to a boat.'".
+    Greets again "'Still out,' says Teasel.".
+  }
+  Topic rogot_tide with rogot "Ask Teasel when the ebb will turn" when true once {
+    Says "'The third evening,' says Teasel. 'One of the clock, near enough. It comes in differently. Goes out like a grandfather, a step at a time. Comes in like a crowd, all at once.' He taps the pipe on the gunwale. 'I'll have the boat at the Foot by midnight. I'll not have it a minute longer. Anyone on that causeway at one is on it for good. Tell your company.'".
+    On discuss { Assert knows(actor, sink_known). }
+  }
+  Topic rogot_winnard with rogot "Ask Teasel what his father said about the last Landing Fair" when true once {
+    Says "'He said it was loud,' says Teasel, 'and he said it was a sin the way the thing went down.' He frowns at the pipe. 'I asked what he meant. He said he could not tell me. He said the next to see it might find it quieter, and to watch for that.'".
+    On discuss { Assert knows(actor, teasel_father). }
+  }
+
+  // ── A witness for the Empty Seat (data/goings-on/theemptyseat: the returning succession witnesses) ────────────
+  Entity seat_witness: fact "Nan Ibb will tell Dun Rì that a crown hung landward leads its young away from the water they need.".
+  Initially Assert established(seat_witness).
+  Topic seat_reflection with nan "Ask Nan what the Winnard teaches a king" when knows(actor, nan_night) once {
+    Says "'Mind which way the lamps hang,' says Nan. 'The young go to the light, wherever it is.' She folds her hands. 'Tell Dun Rì a woman with two lamps said so.'".
+    On discuss { Assert knows(actor, seat_witness). }
+  }
+}

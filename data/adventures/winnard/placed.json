@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "source": [
+    "site.kyr","fair.kyr","folk.kyr","nursery.kyr","endings.kyr","placed.kyr"
+  ],
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar"
+  ],
+  "exports": {
+    "party": "party",
+    "region": "slakes",
+    "road": "road"
+  },
+  "imports": [
+    "party"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    }
+  }
+}
