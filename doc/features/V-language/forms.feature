@@ -710,9 +710,15 @@ Feature: Authoring forms and their lint
 
   @OR-5636 @P3 @requirement
   Scenario: A script is played at once from the terminal, and again on every save
-    Wanted: `bin/kyrie scene play <file> [--watch]`: the module's scripts lowered and played in the terminal renderer,
-      replayed from its start on every save (the studio's first tier) | doc/design/direction-2026-12-01-authoring.md
-    Status: open (1 Dec)
+    Spec: test/small/scene-play.test.ts
+    In: a scene script played from the terminal
+    Test: plays it again from its head on a save, and says a fault at the script's line
+    Sources: doc/design/direction-2026-12-01-authoring.md (the studio's first tier)
+    Status: closed (1 Dec, scene2-1201): `bin/kyrie scene play <file.scene> [--watch] [--seed s] [step …]` (ScenePlay):
+      the folder's scripts played in the campaign that installs their module (leaven's own), else on their own on the
+      shared rules; the company put at the script's place (`where:`, or its first page's) and what is there told; each
+      step by the label a player sees; what is offered after listed; --watch plays it again from its head on every save
+      of a script in the folder (a burst of saves once), a fault said at the script's line and column (OR-5635)
     When: M22-beta, Instruments
 
   @OR-5637 @P3 @requirement
