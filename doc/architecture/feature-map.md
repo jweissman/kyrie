@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 589 pins (558 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 919 live rows, 301 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 589 pins (558 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 918 live rows, 301 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -392,7 +392,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Trade
 
-- **Markets and prices** · represented · 9 met · 15 wanted · 2 defects
+- **Markets and prices** · represented · 10 met · 14 wanted · 3 defects
   - ✓ leads a trader with Trade only for a trade worth making, draws nothing dearer than the purse
   - requirement BO-12 P1: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over…
   - requirement OR-1440 P1: Five expeditions on the reference seed prepare and go about much the same way (the economy…
@@ -408,7 +408,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement PV-01 P2: **The Alchemist:** collect three plants, experiment, discover a preparation, reproduce it, use or…
   - direction WD-04 P2: No price follows a country's want: a merchant's stock and prices are by trade, the same wherever…
   - requirement OR-2963 P2: A store's trade leads with what it sells, not with selling what the company wields and wears: at…
-  - requirement OR-5443 P1: Something in the first town worth saving for, that changes the next expedition: over five…
 
 ### Character development, charms and the Book
 
@@ -1339,7 +1338,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 17 met · 21 wanted · 19 defects
+- **Narration** · represented · 17 met · 21 wanted · 18 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
