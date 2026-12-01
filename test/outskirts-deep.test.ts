@@ -46,7 +46,7 @@ describe('the Hall, below stairs and in its papers', () => {
     await key(j);
     await j.play('>s1_manor_hall', 'Ask the steward of the Hall to read the parchment in the press');
     expect(Placed.holds(j, 'knows', 'party', r('s1_roadwood_grant'))).toBe(true);
-    await j.play('>s1_green', 'Ask Aldous Fenn about the chain at the Hall', 'Tell Aldous Fenn what the grant says');
+    await j.play('>s1_green', 'Ask Aldous Fenn about the chain at the Hall', 'Read Aldous Fenn the grant');
     expect(Placed.holds(j, 'region__s1_roadwood_shared', 'party')).toBe(true);
     await j.play('>s1_manor_hall', 'Show the steward of the Hall the grant', '>s1_manor_front');
     expect(j.offers('Ask Wystan Hale to join the company')).toBe(true);
@@ -61,7 +61,7 @@ describe('the Hall, below stairs and in its papers', () => {
       'Give the steward of the Hall the grant, and say nothing to the reeve');
     expect(Placed.holds(j, 'region__s1_roadwood_hall', 'party')).toBe(true);
     await j.play('>s1_green');
-    expect(j.offers('Tell Aldous Fenn what the grant says')).toBe(false);
+    expect(j.offers('Read Aldous Fenn the grant')).toBe(false);
     await j.play('>s1_manor_front');
     expect(j.offers('Ask Wystan Hale to join the company')).toBe(false);
   }, 240000);
