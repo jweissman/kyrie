@@ -66,7 +66,12 @@ Mercy <: Kyr {
   //   Phrase pay(who: group, n: integer) reads "-{n} gold" needs quantity(who, gold) >= n {
   //     Decrease quantity(who, gold) by n.
   //   }
-  PhraseText = PhraseDefinition*
+  // A condition (OR-5980) is a phrase a guard reads (`[when the ear is known]`, `[when Ysmay is here]`): its readings,
+  // and the Kyr predicate they mean, filled as a phrase's body is. A guard's conjunct no condition reads stays Kyr.
+  //   Condition known(who: group, fact: fact) reads "{fact} is known" means knows(who, fact).
+  PhraseText = (PhraseDefinition | ConditionDefinition)*
+  ConditionDefinition = "Condition" ident MacroHoles ConditionRest
+  ConditionRest = PhraseReadings "means" Predicate "."
   PhraseDefinition = "Phrase" ident MacroHoles PhraseRest
   PhraseRest = PhraseReadings PhraseNeeds? macroBody
   PhraseReadings = "reads" NonemptyListOf<string, ",">

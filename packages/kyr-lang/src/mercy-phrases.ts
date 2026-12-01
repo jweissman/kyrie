@@ -13,8 +13,9 @@ import { ModuleParser } from './module-parser';
 //   Phrase gold(who: group, n: integer) reads "+{n} gold" { Increase quantity(who, gold) by n. }
 type Node = ohm.Node;
 export interface PhraseHole { name: string; type: string }
+// A condition (OR-5980) has no body: what its readings mean is its predicate, `means`.
 export interface Phrase { name: string; holes: PhraseHole[]; readings: string[]; needs?: string; body: string;
-  line: number }
+  line: number; means?: string }
 // A phrase matched: the words that filled each hole it reads, as the author wrote them.
 export interface PhraseMatch { phrase: Phrase; words: Record<string, string> }
 // A phrase filled: its statements, the parts it gives its act (Resolve, Time), and what the act needs.
@@ -27,7 +28,8 @@ export class MercyPhrases {
     if (this.made) { return this.made; }
     const grammar = (ohm as unknown as { makeRecipe(recipe: unknown): ohm.Grammar }).makeRecipe(mercy);
     const semantics = grammar.createSemantics().addOperation<unknown>('value', {
-      PhraseText: MercyPhrases.all, PhraseDefinition: MercyPhrases.definition });
+      PhraseText: MercyPhrases.all, PhraseDefinition: MercyPhrases.definition,
+      ConditionDefinition: MercyPhrases.condition });
     return this.made = { grammar, semantics };
   }
   private static all(this: void, d: Node): unknown[] {
@@ -42,6 +44,14 @@ export class MercyPhrases {
       needs: needs.numChildren ? needs.children[0]!.children[1]!.sourceString : undefined,
       body: body.sourceString.slice(1, -1).trim() };
   }
+  private static condition(this: void, word: Node, name: Node, holes: Node, rest: Node): Phrase {
+    const [readings, , means] = rest.children as [Node, Node, Node];
+    return { name: name.sourceString, line: word.source.getLineAndColumn().lineNum, body: '',
+      holes: holes.children[1]!.asIteration().children.map(h => ({ name: h.children[0]!.sourceString,
+        type: h.children[2]!.sourceString })),
+      readings: readings.children[1]!.asIteration().children.map(r => JSON.parse(r.sourceString) as string),
+      means: means.sourceString.trim() };
+  }
   static library(text: string, file: string): MercyPhrases { return new MercyPhrases(text, file); }
   private read?: Phrase[];
   private constructor(private readonly text: string, private readonly file: string) {}
@@ -53,13 +63,16 @@ export class MercyPhrases {
     for (const p of read) { this.check(p); }
     return this.read = read;
   }
-  // Every reading, as an author writes it: the act vocabulary.
-  vocabulary(): string[] { return this.phrases().flatMap(p => p.readings.map(r => `(${r})`)); }
-  // Every phrase whose reading the words are, in the order the library defines them (the first that its words fill
-  // is the one used: SceneActs).
-  matches(words: string): PhraseMatch[] {
+  // Every reading, as an author writes it: the act vocabulary (and a guard's, the conditions': `[when …]`).
+  vocabulary(kind: 'act' | 'condition' = 'act'): string[] {
+    return this.phrases().filter(p => (kind === 'condition') === (p.means !== undefined))
+      .flatMap(p => p.readings.map(r => kind === 'act' ? `(${r})` : `[when ${r}]`));
+  }
+  // Every phrase of the kind whose reading the words are, in the order the library defines them (the first that its
+  // words fill is the one used: SceneActs, SceneConditions).
+  matches(words: string, kind: 'act' | 'condition' = 'act'): PhraseMatch[] {
     const said = words.trim().replace(/\.$/, '').replace(/\s+/g, ' '), found: PhraseMatch[] = [];
-    for (const phrase of this.phrases()) {
+    for (const phrase of this.phrases().filter(p => (kind === 'condition') === (p.means !== undefined))) {
       for (const reading of phrase.readings) {
         const holes: string[] = [];
         const pattern = reading.split(/(\{\w+\})/).map(part => {
@@ -82,8 +95,12 @@ export class MercyPhrases {
       needs: phrase.needs && MercyPhrases.substitute(phrase.needs, values) };
   }
   private static part(this: void, s: string): boolean { return /^(Resolve|Time|Cost)\b/.test(s); }
+  // A condition filled: its predicate, each hole's name replaced by its value.
+  static meant(phrase: Phrase, values: Record<string, string>): string {
+    return MercyPhrases.substitute(phrase.means ?? 'true', values);
+  }
   private check(p: Phrase): void {
-    const at = `${this.file}:${p.line}: phrase ${p.name}`;
+    const at = `${this.file}:${p.line}: ${p.means === undefined ? 'phrase' : 'condition'} ${p.name}`;
     for (const r of p.readings) {
       for (const hole of r.match(/\{(\w+)\}/g) ?? []) {
         if (!p.holes.some(h => `{${h.name}}` === hole)) { throw new Error(`${at} reads ${hole}, not one of its holes`); }
@@ -91,6 +108,13 @@ export class MercyPhrases {
     }
     const sample = Object.fromEntries(p.holes.map(h => [h.name, h.type === 'integer' ? '1'
       : h.type === 'string' ? '"…"' : 'phrase_name']));
+    if (p.means !== undefined) {
+      const predicate = MercyPhrases.meant(p, sample);
+      if (Grammars.kyr.match(predicate, 'Predicate').failed()) {
+        throw new Error(`${at}: what it means is not a Kyr condition: ${Grammars.why(predicate, 'Predicate')}`);
+      }
+      return;
+    }
     const { statements, parts, needs } = MercyPhrases.fill(p, sample);
     const text = `Module phrase_${p.name} "a use of ${p.name}" {\n  Action phrase_act "an act" {\n`
       + `${needs ? `    Requires ${needs}.\n` : ''}${parts.map(s => `    ${s}\n`).join('')}`

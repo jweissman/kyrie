@@ -741,3 +741,20 @@ Feature: Authoring forms and their lint
       now | the port of 1 December (scene-1201)
     Status: open (1 Dec)
     When: M22-beta, Instruments
+
+  @OR-5980 @P2 @requirement
+  Scenario: A guard is written as Mercy's conditions, each lowering to the Kyr it means
+    Spec: test/small/scene-conditions.test.ts
+    In: a guard's conditions
+    Test: reads a choice's guard for whoever acts, at the site
+    Sources: the port of 1 December, re-measured (scene2-1201): 101 of the Mild Intention's script lines carried a Kyr
+      guard, its largest Kyr surface left; "their next gain is Mercy queries and macros, not more script grammar"
+    Status: closed (1 Dec, scene3-1201): `Condition` in Mercy (data/rules/scene.mercy, 26 conditions: a fact known, one
+      here or at a place, within a region, a thing's state, a measure is/at least/under/over, a flag or query of the
+      module by its id or its words, a flag "for" someone, trust, purse, night, dead). A guard is read within its own
+      `or`s, `not`s and parentheses; a part no condition reads stays Kyr, as written; `bin/kyrie scene conditions`
+      lists them and `scene lower` shows each lowered. `scripts/scene-conditions.ts` raised the Mild Intention's
+      guards where they lower to the same Kyr (its lowered module unchanged, byte for byte): of 101 lines, 88 read
+      as conditions alone, 7 `[when true]` became `[always]`, 6 still write Kyr (five a feeding's hours, one a
+      talk's guard written for the actor)
+    When: M22-beta, Instruments

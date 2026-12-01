@@ -40,3 +40,39 @@ Phrase state(thing: thing, now: state) reads "{thing} is {now}", "{thing} now {n
 Phrase raise(measure: measure, n: integer) reads "{measure} +{n}" { Increase measure() by n. }
 Phrase unflag(who: group, flag: Relation) reads "no longer {flag}", "not {flag}" { Retract flag(who). }
 Phrase flag(who: group, flag: Relation) reads "{flag}" { Assert flag(who). }
+// The scene script's conditions (OR-5980): what a guard reads (`[when the ear is known]`, a page's `when Ysmay is
+// here`), each a Kyr predicate. A guard is cut at its `and`s, and each part read by the first condition whose reading it
+// is and whose holes its words fill, or after `not`, its negation; a part no condition reads stays Kyr as written.
+// `who` is the company (whoever acts, in a situation's choice) and `here` the page's place (`site` in a choice). A flag,
+// a query, a measure and a fact are the module's own, named by their id or its words (`holinAboard`: "holin aboard";
+// the Discovery `ear_known`: "the ear"); a state is its thing's. A flag of someone or something other than the company
+// is the flag "for" them (`not fate told for Ysmay`).
+Condition known(who: group, fact: fact) reads "{fact} is known", "you know {fact}" means knows(who, fact).
+Condition unknown(who: group, fact: fact) reads "{fact} is not known", "{fact} is unknown", "you do not know {fact}"
+  means not knows(who, fact).
+Condition here(one: thing, here: place) reads "{one} is here" means at(one, here).
+Condition away(one: thing, here: place) reads "{one} is not here", "{one} is gone" means not at(one, here).
+Condition there(one: thing, place: place) reads "{one} is at {place}" means at(one, place).
+Condition atPlace(who: group, place: place) reads "you are at {place}", "at {place}" means at(who, place).
+Condition within(who: group, region: place) reads "within {region}", "you are within {region}"
+  means within(who, region).
+Condition dead(one: thing) reads "{one} is dead", "{one} are dead" means dead(one).
+Condition trusts(who: group, person: person) reads "{person} trusts you" means trustsYou(person, who).
+Condition warm(who: group, person: person) reads "{person} is warm to you" means warmTo(person, who).
+Condition knowsYou(who: group, person: person) reads "{person} knows you" means knowsYou(person, who).
+Condition holding(who: group, kind: kind) reads "you have {kind}", "you hold {kind}" means holding(who, kind).
+Condition purse(who: group, n: integer) reads "you have {n} gold", "{n} gold or more" means quantity(who, gold) >= n.
+Condition night() reads "night", "it is night" means dark().
+Condition day() reads "day", "it is day" means not dark().
+Condition measureIs(measure: measure, n: integer) reads "{measure} is {n}" means measure() == n.
+Condition measureLeast(measure: measure, n: integer) reads "{measure} at least {n}", "{measure} is at least {n}"
+  means measure() >= n.
+Condition measureUnder(measure: measure, n: integer) reads "{measure} under {n}", "{measure} is under {n}"
+  means measure() < n.
+Condition measureOver(measure: measure, n: integer) reads "{measure} over {n}", "{measure} is over {n}"
+  means measure() > n.
+Condition unlike(thing: thing, now: state) reads "{thing} is not {now}" means not state(thing, now).
+Condition holds(thing: thing, now: state) reads "{thing} is {now}" means state(thing, now).
+Condition query(query: Query) reads "{query}" means query().
+Condition flagFor(flag: Relation, of: entity) reads "{flag} for {of}" means flag(of).
+Condition flag(who: group, flag: Relation) reads "{flag}" means flag(who).

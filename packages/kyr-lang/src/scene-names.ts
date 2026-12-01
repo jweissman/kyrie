@@ -9,6 +9,13 @@ export class SceneNames {
   readonly cast: Named[] = [];
   readonly sets: Named[] = [];
   readonly things: Named[] = [];
+  // What a guard's conditions name (SceneConditions, OR-5980): the module's flags (a Relation of one), its queries and
+  // measures of none, its facts (each Discovery), and each thing's states.
+  readonly flags: Named[] = [];
+  readonly queries: Named[] = [];
+  readonly measures: Named[] = [];
+  readonly facts: Named[] = [];
+  readonly states = new Map<string, Set<string>>();
   // Each person's pronoun, where their Kyr gives one (`Pronouns she.`): how a line of theirs is tagged in view.
   readonly pronouns = new Map<string, string>();
   static of(files: readonly SceneFile[]): SceneNames {
@@ -39,6 +46,8 @@ export class SceneNames {
       }
       if (page.kind === 'THING') {
         this.add(this.things, page.id, /^:\s*([^,]+)/.exec(page.head)?.[1]?.trim() ?? SceneNames.titled(page.id), []);
+        this.states.set(page.id, new Set(page.beats.flatMap(b => b.kind === 'speech'
+          ? [b.speaker.toLowerCase().replace(/[- ]/g, '_')] : [])));
       }
       for (const b of page.beats) { if (b.kind === 'fence') { this.declared(b.text); } }
     }
@@ -47,10 +56,36 @@ export class SceneNames {
     for (const [, kind, id, name] of kyr.matchAll(/\b(Place|Thing|Person)\s+(\w+)\s+"([^"]*)"/g)) {
       this.add(kind === 'Place' ? this.sets : kind === 'Thing' ? this.things : this.cast, id!, name!, []);
     }
+    this.conditionNames(kyr);
     for (const [, id, body] of kyr.matchAll(/\bPerson\s+(\w+)\s+"[^"]*"[^{}\n]*\{([^}]*)\}/g)) {
       const pronoun = /\bPronouns (\w+)\./.exec(body!)?.[1];
       if (pronoun) { this.pronouns.set(id!, pronoun); }
     }
+  }
+  // A flag, a query, a measure and a fact are named by their id, or by its words (`holinAboard`: "holin aboard"; a
+  // Discovery `ear_known`: "the ear").
+  private conditionNames(kyr: string): void {
+    const words = SceneNames.words;
+    for (const [, id] of kyr.matchAll(/\bRelation\s+(\w+)\(\s*\w+\s*\)/g)) {
+      this.add(this.flags, id!, words(id!), []);
+    }
+    for (const [, id] of kyr.matchAll(/\bQuery\s+(\w+)\(\s*\)/g)) { this.add(this.queries, id!, words(id!), []); }
+    for (const [, id] of kyr.matchAll(/\bMeasure\s+(\w+)\(\s*\)/g)) { this.add(this.measures, id!, words(id!), []); }
+    for (const [, id] of kyr.matchAll(/\bDiscovery\s+(\w+)/g)) { this.add(this.facts, id!, words(id!), []); }
+  }
+  private static words(this: void, id: string): string {
+    return id.replace(/_known$/, '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ').toLowerCase();
+  }
+  // Whoever or whatever has these words for its id: a thing, one of the cast, a place.
+  id(words: string): string | undefined {
+    const w = SceneNames.bare(words);
+    return [...this.things, ...this.cast, ...this.sets].find(n => n.id.toLowerCase() === w)?.id;
+  }
+  // A name of the kind a condition's hole asks for, found as any other name is (SceneConditions).
+  among(kind: 'flags' | 'queries' | 'measures' | 'facts', words: string): string | undefined {
+    const found = SceneNames.find(this[kind], words);
+    return found && (found.id === words.trim() || SceneNames.bare(found.name) === SceneNames.bare(words)
+      || found.id.toLowerCase() === SceneNames.bare(words)) ? found.id : undefined;
   }
   private add(to: Named[], id: string, name: string, also: string[]): void {
     const known = to.find(n => n.id === id);
@@ -70,7 +105,7 @@ export class SceneNames {
   private static titled(id: string): string {
     return id.split(/[-_]/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
   }
-  private static bare(words: string): string { return words.trim().toLowerCase().replace(/^the\s+/, ''); }
+  static bare(words: string): string { return words.trim().toLowerCase().replace(/^the\s+/, ''); }
   private static find(among: readonly Named[], words: string): Named | undefined {
     const w = this.bare(words);
     return among.find(n => n.id.toLowerCase() === w || this.ident(w) === n.id.toLowerCase())

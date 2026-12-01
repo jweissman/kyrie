@@ -18,7 +18,7 @@ export interface PageWhere extends SceneWhere {
   // What is written, and the script's line each declaration came from (a fence's, line by line): SceneMap.
   front: Record<string, string>; out: string[]; from: { line: number; fence?: boolean }[];
   open: ReadonlySet<string>; done: ReadonlySet<string>;
-  counts: { inline: number };
+  counts: { inline: number; guards: Record<string, boolean> };
   // Where each act lowered was written (its id in the module, the file and line of its choice or turn).
   origins: Record<string, { file: string; line: number }>;
 }
@@ -111,7 +111,7 @@ export class ScenePages {
     // Played once (SITUATION … once), the predicament ends at its first choice; else each stands while it holds.
     if (head.once) { this.emit(at, page.line, `Relation ${taken}(group).`); }
     for (const [i, { choice, beats }] of this.choices(page).entries()) {
-      const h = SceneHeads.guards(choice.guards, head, at.file, choice.line);
+      const h = SceneHeads.guards(choice.guards, head, { ...actor, line: choice.line });
       const o = this.outcome(beats, actor, choice.link);
       if (head.once) { o.success.push(`Assert ${taken}(actor).`); }
       const id = h.id ?? `${at.page}_${i + 1}`;
@@ -137,7 +137,8 @@ export class ScenePages {
     }
     if (runs.length && !head.at) { throw new Error(`${at.file}:${page.line}: ${page.id} tells what is there, but is at no place`); }
     for (const [i, run] of runs.entries()) {
-      const first = run[0]!, h = SceneHeads.guards('guards' in first ? first.guards : [], head, at.file, first.line);
+      const first = run[0]!, h = SceneHeads.guards('guards' in first ? first.guards : [], head,
+        { ...at, who: 'party', line: first.line });
       const told = SceneTold.told(run, { ...at, who: 'party' }), when = this.conditions(h, at, 'party');
       this.emit(at, first.line, `Observe ${at.page}${runs.length > 1 ? `_${i + 1}` : ''} at ${head.at}${h.aspect ? ` as ${h.aspect}` : ''}`
         + `${h.sense ? ` by ${h.sense}` : ''} when ${when.join(' and ') || 'true'} ${this.quoted(told.text)}.`);
@@ -146,7 +147,7 @@ export class ScenePages {
   private static talk(page: ScenePage, head: Head, at: PageWhere): void {
     const actor: PageWhere = { ...at, who: 'actor' };
     for (const [i, { choice, beats }] of this.choices(page).entries()) {
-      const h = SceneHeads.guards(choice.guards, head, at.file, choice.line);
+      const h = SceneHeads.guards(choice.guards, head, { ...at, who: 'party', line: choice.line });
       const withWho = h.with ?? this.firstSpeaker(beats, at);
       if (!withWho) { throw new Error(`${at.file}:${choice.line}: ${choice.label}: talk with no one (SCENE … with <who>)`); }
       const o = this.outcome(beats, actor, choice.link);

@@ -16,6 +16,7 @@ import { SpeechLint } from './speech-lint';
 export class SceneTool {
   static readonly usage = ['usage: bin/kyrie scene lower <file.scene | adventure dir>… [--seams] (the Kyr, then the seams)',
     '       bin/kyrie scene lint <file.scene | adventure dir>…  (each fault at the script\'s line and column)',
+    '       bin/kyrie scene conditions  (what a guard reads, and the Kyr each means)',
     '       bin/kyrie scene play <file.scene> [--watch] [--seed s] [step …]  (played from its head; again on each save)',
   ].join('\n');
   static files(paths: readonly string[]): string[] {
@@ -25,6 +26,7 @@ export class SceneTool {
   static async main(args: string[]): Promise<number> {
     const [mode, ...rest] = args, paths = rest.filter(a => !a.startsWith('--'));
     if (mode === 'play') { return ScenePlay.main(rest); }
+    if (mode === 'conditions') { return this.conditions(); }
     if (!paths.length || !['lower', 'lint'].includes(mode ?? '')) { console.error(this.usage); return 1; }
     const files = this.files(paths);
     if (mode === 'lint') { return this.lint(files); }
@@ -39,6 +41,14 @@ export class SceneTool {
     const seams = [...lowered.seams, ...this.claims(lowered)];
     console.log(this.report(seams, lowered));
     return seams.some(s => s.error) ? 1 : 0;
+  }
+  // The conditions a guard reads (data/rules/scene.mercy), each reading with the Kyr it means.
+  static async conditions(): Promise<number> {
+    const phrases = await SceneModules.phrases(NodeBundleSource.shared);
+    for (const p of phrases.phrases().filter(x => x.means !== undefined)) {
+      console.log(`${p.readings.map(r => `[when ${r}]`).join(', ')}\n    means ${p.means}`);
+    }
+    return 0;
   }
   // Every fault of the scripts, at its line and column: errors fail it (exit 1), advice is for the author.
   static lint(files: readonly string[]): number {
@@ -64,9 +74,12 @@ export class SceneTool {
   }
   static report(seams: readonly Seam[], lowered: SceneLowered): string {
     const c = lowered.counts, sorted = [...seams].sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
+    const guarded = Object.values(c.guards), kyr = guarded.filter(Boolean).length;
     return [`// Seams: ${seams.length} (${seams.filter(s => s.error).length} that fail it)`,
       ...sorted.map(s => `//   ${s.file}:${s.line} ${s.kind}${s.error ? ' (fails)' : ''}: ${s.text} — wants ${s.wants}`),
       `// ${c.files} files, ${c.lines} lines; pages ${Object.entries(c.pages).map(([k, n]) => `${n} ${k}`).join(', ')};`
-        + ` ${c.fences} kyr fences of ${c.fenceLines} lines; ${c.inline} lines of Kyr in place`].join('\n');
+        + ` ${c.fences} kyr fences of ${c.fenceLines} lines; ${c.inline} lines of Kyr in place`,
+      `// ${guarded.length} lines carry a condition: ${guarded.length - kyr} in Mercy's conditions alone, ${kyr} still `
+        + 'writing Kyr (the conditions: bin/kyrie scene conditions)'].join('\n');
   }
 }

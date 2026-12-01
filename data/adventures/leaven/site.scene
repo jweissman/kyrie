@@ -22,28 +22,28 @@ Passage north_road "the north road round the lake" is road between landing and r
 ```
 ---
 SITUATION road-scene at road
-[when true] *The Maing road comes down a long slope of stubble to a town of tar-sheds and sail-lofts. Past the last roof the world stops, and a white floor begins, level and bright, to the end of sight.*
-[when true] [as ambience] *Everything smells of pitch. A boy is running up the slope with a sail on his shoulders, in the manner of a boy who has been told he is late.*
+[always] *The Maing road comes down a long slope of stubble to a town of tar-sheds and sail-lofts. Past the last roof the world stops, and a white floor begins, level and bright, to the end of sight.*
+[always] [as ambience] *Everything smells of pitch. A boy is running up the slope with a sail on his shoulders, in the manner of a boy who has been told he is late.*
 ---
 SITUATION quay-scene at quay
-[when true] *A quay of black timber, built for a harbour, stands on dry ground with its feet in salt. Sloops lie along it on their wheels, masts bare. The nearest is long, low and very much patched, with MILD INTENTION in tar across her bow.*
-[when not knows(party, avert_known)] *A tall man in a good coat sits on a bollard with a basket in his lap, held in both arms as one holds a sleeping child. He has not looked at the sloops. He is looking at the basket.*
-[when true] [as sound] *The Pan under the quay ticks and pings in the sun, like a very large kettle cooling.*
+[always] *A quay of black timber, built for a harbour, stands on dry ground with its feet in salt. Sloops lie along it on their wheels, masts bare. The nearest is long, low and very much patched, with MILD INTENTION in tar across her bow.*
+[when avert is not known] *A tall man in a good coat sits on a bollard with a basket in his lap, held in both arms as one holds a sleeping child. He has not looked at the sloops. He is looking at the basket.*
+[always] [as sound] *The Pan under the quay ticks and pings in the sun, like a very large kettle cooling.*
 ---
 SITUATION taproom-scene at taproom
-[when true] *A long room with its windows shuttered against the glare. Charts of the Pan are pinned over every table, and every chart is wrong in a different place. Over the hearth hangs a boat's anchor, bone dry.*
-[when true] *On a slate by the door: NAME OF SLOOP, WEATHER, ODDS. Against Mild Intention, in a firm hand, someone has written the number nine and rubbed it out and written it again.*
+[always] *A long room with its windows shuttered against the glare. Charts of the Pan are pinned over every table, and every chart is wrong in a different place. Over the hearth hangs a boat's anchor, bone dry.*
+[always] *On a slate by the door: NAME OF SLOOP, WEATHER, ODDS. Against Mild Intention, in a firm hand, someone has written the number nine and rubbed it out and written it again.*
 ---
 SITUATION deck-moored at deck
-[when mile() == 0] *The Mild Intention lies at her quay with her wheels chocked. Forty feet of tarred ash, one mast, a boom like a gallows, a tiller as long as a man. Aft, a small iron stove is bolted to the deck, and next to it a corner has been padded with sacks to the size of a basket.*
-[when mile() >= 1 and mile() < 10] *The Pan is white to every edge, and the white is not a colour but a noise in the eyes. Behind, Maing is a smudge. Ahead there is nothing, with a line at the end of it.*
-[when mile() >= 10 and mile() < 20] *The crust has come up in blisters, domes as wide as barns, each one cracked at the crown like a loaf. The wheels go over the seams with a sound like knuckles.*
-[when mile() == 20 and not hoisted(party)] *The wind has gone. The sail hangs. The light has gone the colour of pewter, and all round the sloop the Pan lies flat and listening. This is the middle: twenty miles from either shore, and no sound at all.*
-[when mile() >= 20 and hoisted(party) and mile() < 30] *Round black pools lie in the white, each as wide as a pond and steaming faintly, each ringed by a collar of pale crust no thicker than a plate. The sloop goes between them like a thread between beads.*
-[when mile() == 20 and state(song, waiting) and knows(party, song_known)] *This is the middle Gert spoke of, where the Pan sings on still nights.*
+[when mile is 0] *The Mild Intention lies at her quay with her wheels chocked. Forty feet of tarred ash, one mast, a boom like a gallows, a tiller as long as a man. Aft, a small iron stove is bolted to the deck, and next to it a corner has been padded with sacks to the size of a basket.*
+[when mile at least 1 and mile under 10] *The Pan is white to every edge, and the white is not a colour but a noise in the eyes. Behind, Maing is a smudge. Ahead there is nothing, with a line at the end of it.*
+[when mile at least 10 and mile under 20] *The crust has come up in blisters, domes as wide as barns, each one cracked at the crown like a loaf. The wheels go over the seams with a sound like knuckles.*
+[when mile is 20 and not hoisted] *The wind has gone. The sail hangs. The light has gone the colour of pewter, and all round the sloop the Pan lies flat and listening. This is the middle: twenty miles from either shore, and no sound at all.*
+[when mile at least 20 and hoisted and mile under 30] *Round black pools lie in the white, each as wide as a pond and steaming faintly, each ringed by a collar of pale crust no thicker than a plate. The sloop goes between them like a thread between beads.*
+[when mile is 20 and the song is waiting and song is known] *This is the middle Gert spoke of, where the Pan sings on still nights.*
 ---
 SITUATION landing-scene at landing
-[when true] *A stone quay on dry ground, its rings rusted shut. Behind it Corsey climbs a hill of bakehouse chimneys. North, a carters' road goes round the old shore towards Maing: two days by cart, forty miles by sail.*
+[always] *A stone quay on dry ground, its rings rusted shut. Behind it Corsey climbs a hill of bakehouse chimneys. North, a carters' road goes round the old shore towards Maing: two days by cart, forty miles by sail.*
 ---
 SITUATION deck-run at deck
-[when mile() >= 30 and mile() < 40] *A line of yellow lamps has come up out of the glare: Corsey, low on the east shore, lit at midday for want of anything else to do. The wind is behind. The wheels sing.*
+[when mile at least 30 and mile under 40] *A line of yellow lamps has come up out of the glare: Corsey, low on the east shore, lit at midday for want of anything else to do. The wind is behind. The wheels sing.*

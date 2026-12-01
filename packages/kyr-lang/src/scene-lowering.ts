@@ -14,8 +14,9 @@ export interface SceneText { file: string; text: string }
 // map: for each line of the Kyr, the script's line it came from (0 where none: the module's own head), and whether it
 // is a fenced line written as it stands (so its column is the script's, less the module's indent).
 export interface LoweredScene { file: string; kyr: string; map: SceneLine[] }
+// guards: each script line carrying a condition (file:line), and whether Kyr is still written in it (OR-5980).
 export interface SceneCounts { files: number; lines: number; fences: number; fenceLines: number; inline: number;
-  pages: Record<string, number> }
+  pages: Record<string, number>; guards: Record<string, boolean> }
 export interface SceneLowered { modules: LoweredScene[]; seams: Seam[]; counts: SceneCounts;
   origins: Record<string, { file: string; line: number }> }
 export class SceneLowering {
@@ -31,7 +32,7 @@ export class SceneLowering {
     const { open, done } = this.flags(files), seams: Seam[] = [], declared = new Map<string, string>();
     const origins: SceneLowered['origins'] = {};
     const counts: SceneCounts = { files: files.length, lines: texts.reduce((n, t) => n + t.text.trimEnd().split('\n').length, 0),
-      fences: 0, fenceLines: 0, inline: 0, pages: {} };
+      fences: 0, fenceLines: 0, inline: 0, pages: {}, guards: {} };
     const modules = files.map((f, i) => {
       const out: string[] = [], from: PageWhere['from'] = [], before = new Set(declared.keys());
       const at: PageWhere = { file: f.file, names, phrases, seams, declared, who: 'party', page: '', front: f.front, out,

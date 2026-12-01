@@ -71,6 +71,8 @@ export * from './mercy-commands';
 export * from './mercy-macros';
 export * from './mercy-ontology';
 export * from './mercy-phrases';
+export * from './scene-conditions';
+export * from './scene-heads';
 export * from './scene-lowering';
 export * from './scene-modules';
 export * from './scene-names';
