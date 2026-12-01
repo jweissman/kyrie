@@ -155,7 +155,6 @@ export class EscapeWalks {
   static readonly known: { row: string; at: string; found: RegExp }[] = [
     { row: 'OR-4702', at: 'region__w8_beacon', found: /the same lead round: exit:region__w8/ },
     { row: 'OR-4702', at: 'region__w5_wheel_room', found: /the same lead round: exit:region__w5/ },
-    { row: 'OR-4703', at: 'region__w9_grave_guard_room', found: /take_item\([^)]*\/small|Invalid predicate/ },
   ];
   static unknown(walked: readonly Walked[]): string[] {
     return this.said(walked.map(w => ({ ...w, found: w.found.filter(f => !this.known.some(k => k.at === w.condition.at

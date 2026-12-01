@@ -35,7 +35,10 @@ export class Overlays {
     return [c.backgroundId, c.professionId].filter((id): id is string => !!id && this.has(id))
       .map(id => [id, this.get(id)]);
   }
-  static gearId(creatureId: string, kind: string): string { return `${creatureId}__${kind}`; }
+  // Its creature's and its kind's, as a Kyr id: a composed kind keeps its variations after a slash (shortbow/small, a
+  // small foe's), which no id read as Kyr can hold, and a fallen kobold's bow could not be taken ("Invalid predicate":
+  // OR-4703, found by the escape walkers). Each slash is an underscore (test/small/gear-ids holds every kind so).
+  static gearId(creatureId: string, kind: string): string { return `${creatureId}__${kind.replaceAll('/', '_')}`; }
   // A coin for every ten of Orsino's gold pieces (Canon.coins).
   static readonly coinScale = Canon.coinScale;
   static coins(o: Overlay): number { return Canon.coins(o.gold); }
