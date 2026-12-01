@@ -31,3 +31,13 @@ Feature: Levels and growth
     Status: open (24 Nov)
     How: 0 of 1 pins met; open: a level gained opens a way to talk, climb, decipher or slip past that was shut before
     When: M22-beta, feature map
+
+  @OR-6079 @P3 @direction
+  Scenario: Story points: the near-wish at the top of the points ladder
+    Wanted: Story points: the near-wish at the top of the points ladder (story, command, action, fatigue): earned by
+      an undertaking seen through or a legend, spent to replay a battle (never to undo a death), raise an attribute,
+      learn an ability seen, add a sheet slot or write one fact to the world; a story point breaks into three command
+      points, never the reverse | the perk design, 1 December (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: a direction, after OR-1200 and OR-1202 (the same kernel budgets)
+    When: gamma, Game

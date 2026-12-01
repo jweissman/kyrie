@@ -364,3 +364,12 @@ Feature: Narration
     Spec: test/small/opening-meeting-prose.test.ts
     In: the opening's meeting
     Test: is drawn on the painted page as prose and its answers, no portrait or name set over it
+
+  @OR-6082 @P3 @direction
+  Scenario: The story's prism, the one exception to the Atlas's colours
+    Wanted: The story's prism, the one exception to the Atlas's colours: a still, low-chroma hue circle on a legend's
+      glyph, a story-made thing's and a story point held, never on a row's indicator or a word; the colour-grammar
+      spec taught its one token | the perk design, 1 December (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: a direction, with OR-6079
+    When: gamma, Game

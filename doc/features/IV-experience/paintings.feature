@@ -282,3 +282,13 @@ Feature: Paintings and portraits
       portrait corpus)
     Status: open (26 Nov): a list, after OR-1093's census, for the owner to commission from
     When: M22-beta, World
+
+  @OR-6083 @P3 @direction
+  Scenario: Glyphs for the major perks, and spells drawn by sub-school
+    Wanted: Glyphs for the major perks, and spells drawn by sub-school: every major perk a glyph unique among the
+      perks, linked to where it already lives in play; thirty-six new emblems (fourteen arms, three armours, six
+      domains, four perks, nine sub-schools) and two frame rings | the perk design, 1 December
+      (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: a direction; the perk-map census holds glyph uniqueness; SpellKinds reads a sub-school before its school
+    When: M23, Instruments
