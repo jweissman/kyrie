@@ -242,6 +242,13 @@
      "south_road",
      "ring"
     ]
+   },
+   "lead": {
+    "seen": "A clerk with a surveyor's chain over her shoulder is asking at the store for anyone who can count.",
+    "ask": "merchant",
+    "about": "the clerk with the chain",
+    "says": "'She is from the Office of Measures at Ammerlin, in the south,' says {who}. 'The lake in their crater has been going down three years. Nobody there believes anybody else about why, so they pay an outsider to measure it.'",
+    "aim": "Go south to the Bowl of Ammerlin."
    }
   },
   {
@@ -292,6 +299,13 @@
    "after": {
     "talk": "The south road's news of Wrayford has gone to one sentence, which the carters say with their eyes on the table: the captain came, and the rail is bare, and nobody will tell it twice the same.",
     "told": "{keeper} hears you out, the bridge and the rail and the captain's verdict, and refills your cup before you have finished. 'The drovers coming through said it went quiet after,' {keeper} says at last. 'They said a town can go quiet in two ways, and would not tell me which.' {keeper} turns the cup a quarter-turn on the bar. 'Do not tell me which. I shall have to pour for both kinds.'"
+   },
+   "lead": {
+    "seen": "Three empty carts stand on the green with nobody to drive them. Drovers have left a sprig of rowan on each seat.",
+    "ask": "innkeeper",
+    "about": "the empty carts",
+    "says": "'Their carters were hanged at Wrayford, down the south road,' says {who}. 'They rose against the bridge toll, and the lord's riders hanged three off the gatehouse. They hang there yet.'",
+    "aim": "Take the south road to Wrayford, on the Wray."
    }
   },
   {
@@ -452,6 +466,13 @@
    "after": {
     "talk": "The fell road's news of Gaunt has gone quiet since Ash Day. A beadle has come back down the march road after all, without his man, and will not say where he left him.",
     "told": "{keeper} listens to the whole of it, the barefoot man and the Consistory and the Gate of Ash, and does not interrupt even at the penance by the day. 'Ash Day came and went up there,' {keeper} says. 'A beadle came down the road a week after, without his man, and sat where you are sitting, and asked for water, and then asked what Lent it was.' {keeper} sets down the cloth. 'I did not know how to answer him. I am not sure I know how to answer you.'"
+   },
+   "lead": {
+    "seen": "A barefoot man in a penitent's grey kneels on the shrine's step. He says the prayers of a stranger, by the day.",
+    "ask": "priest",
+    "about": "the barefoot penitent",
+    "says": "'He is from Gaunt, on the Levels,' says {who}. 'They sell penance by the day there. On Ash Day they try a heretic who did it for half the Guildhall.'",
+    "aim": "Go north over Carth Fell, to Gaunt."
    }
   },
   {
@@ -476,6 +497,13 @@
    "after": {
     "talk": "Nobody talks of the Gannet Reach this week except to say the Wreck Court has sat on the ship in Skeel, and nobody quite agrees how it went.",
     "told": "{keeper} hears you out about Skeel and the Court and the dog, and shakes their head slowly. 'A town that prays for wrecks,' {keeper} says. 'And it got one, and then it got you.' Whatever {keeper} thinks of that is kept for later."
+   },
+   "lead": {
+    "seen": "A brass ship's bell lies on the store's counter, crusted with sand. The store's keeper has written a price on it in chalk.",
+    "ask": "merchant",
+    "about": "the ship's bell",
+    "says": "'Off a wreck on the Gannet Reach,' says {who}. 'A big ship went onto the sands by Skeel in fair weather, which ships do not. The Wreck Court sits on her soon, and they say a dog came ashore.'",
+    "aim": "Go north up the coast road, to Skeel on the Gannet Reach."
    }
   },
   {
@@ -498,6 +526,13 @@
    "after": {
     "talk": "The word down the drove road is that the bees on the Wold of Hume have swarmed, and half the town under the Brow walked off after them, and nobody yet knows where they have built.",
     "told": "{keeper} hears you out about the Wold, the Comb and the Leaving, and is quiet a while. 'Half of them,' {keeper} says at last. 'Just walked off. And the other half stood and watched them go.' {keeper} leans closer, then, and sniffs, and sits back with an odd look. 'You smell of honey,' {keeper} says. 'Did you know that? Like a summer field. It's in your clothes.'"
+   },
+   "lead": {
+    "seen": "A chandler on the green is selling tall yellow candles, a coin apiece. She says they burn three nights.",
+    "ask": "merchant",
+    "about": "the three-night candles",
+    "says": "'Hume wax,' says {who}. 'They live in a honeycomb under a cliff up on the Wold, with bees as big as hounds. The word is that their old queen will swarm, and half the town will walk off after her.'",
+    "aim": "Go south onto the Wold of Hume."
    }
   },
   {
@@ -973,7 +1008,14 @@
    "rumour": "'North, on the lip of the Sour Edge,' says {keeper}, 'there's a town called Hexworth that rings a bell at dusk to bring the peat-cutters in off the moor. They say it cracked this week with nobody near it. The last haul comes in with the fog. Word from Dun Rì is that the succession is open and the Ash is advancing. Gundred Ludlam says the peat-cutters need their dusk bell before the next Rì can call anyone to arms.'",
    "heard": "North, on the lip of the Sour Edge, Hexworth rings its bell at dusk to bring the peat-cutters home off the moor. The bell has cracked. The Rì's succession is open as the Ash advances. Gundred Ludlam says the peat-cutters need their dusk bell before anyone calls them to arms.",
    "skyline": "a bare timber bell-frame over low roofs at the edge of a brown moor",
-   "far": "a town at the edge of a moor that swallows carts has cracked the bell it rings the cutters home by"
+   "far": "a town at the edge of a moor that swallows carts has cracked the bell it rings the cutters home by",
+   "lead": {
+    "seen": "A peat-cutter's cart stands on the green with a broken bell-rope coiled on its load.",
+    "ask": "innkeeper",
+    "about": "the broken bell-rope",
+    "says": "'From Hexworth, on the lip of the Sour Edge,' says {who}. 'Their dusk bell brings the cutters in off the moor. It cracked this week with nobody near it.'",
+    "aim": "Go north to Hexworth, on the Sour Edge."
+   }
   },
   {
    "id": "warmwall",
@@ -1055,7 +1097,14 @@
    "rumour": "'Out past the point, where the coasters put in,' says {keeper}, 'there's a village called Palla, white houses on stilts round a bay. At the end of the dry they carry a gourd up to the falls and pour it out on a stone, and then it rains. This year the gourd has not gone up. Word from Dun Rì is that the succession is open and the Ash is advancing. Oyelle Marre will not promise a rain the gourd has not brought.'",
    "heard": "Out past the point lies Palla on Lantana Cay, a village on stilts round a bay. At the end of the dry its gourd goes up to the falls to bring the rains, and this year it has not gone. The Rì's succession is open as the Ash advances. Oyelle Marre will not promise a rain the gourd has not brought.",
    "skyline": "white houses on stilts round a green bay, and a coaster at anchor off the point",
-   "far": "a village on stilts waits on its rains, and the gourd that brings them has not gone up to the falls"
+   "far": "a village on stilts waits on its rains, and the gourd that brings them has not gone up to the falls",
+   "lead": {
+    "seen": "A coaster's boy sits on the shrine's step with an empty gourd in his lap, waiting for rain.",
+    "ask": "priest",
+    "about": "the boy with the gourd",
+    "says": "'He is from Palla, out past the point,' says {who}. 'At the end of the dry they carry a gourd up to the falls, and then it rains. This year the gourd has not gone up.'",
+    "aim": "Go out past the point, to Palla."
+   }
   },
   {
    "id": "windfall",
@@ -1083,7 +1132,14 @@
    "rumour": "'East, out on the Saltings,' says {keeper}, 'there's a village called Hythe on the last dry ground before the sea. The Wardens' orchard behind it has begun to walk toward the churchyard, a step a night, and the Reeve has sent a bailiff to fell it. Word from Dun Rì is that the succession is open and the Ash is advancing. Tamsin Soames says an orchard already walking will not stop for a coronation.'",
    "heard": "East on the Saltings lies Hythe, forty houses on the last dry ground before the sea. The Wardens' orchard behind it walks a step a night toward the churchyard. The Rì's succession is open as the Ash advances. Tamsin Soames says an orchard already walking will not stop for a coronation.",
    "skyline": "a squat grey church over flat salt fen, beside an orchard in rows too even for an accident",
-   "far": "an orchard on the salt fen walks a step a night toward a churchyard"
+   "far": "an orchard on the salt fen walks a step a night toward a churchyard",
+   "lead": {
+    "seen": "A bailiff's man is sharpening a felling axe at the trough on the green.",
+    "ask": "innkeeper",
+    "about": "the bailiff's man",
+    "says": "'He is bound for Hythe, out on the Saltings,' says {who}. 'The Wardens' orchard there walks toward the churchyard, a step a night. The Reeve wants it felled before it gets there.'",
+    "aim": "Go east onto the Saltings, to Hythe."
+   }
   },
   {
    "id": "goingbank",

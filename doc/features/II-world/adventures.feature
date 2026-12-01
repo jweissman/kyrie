@@ -65,7 +65,7 @@ Feature: Adventures and their endings
 
   @OR-5600 @P2 @requirement
   Scenario: A lead from the first town for every province
-    Wanted: A lead from the first town for every province: eight of the forty-five have one (countries.json's lead,
+    Wanted: A lead from the first town for every province: sixteen of the forty-five have one (countries.json's lead,
       RegionGates.leads); the rest are reached only by wandering | the owner, 1 December (one grounded lead per province)
     Status: open (1 Dec)
     How: each province's lead written in its own voice from its docs (data/adventures/<id>/, doc/adventures/<id>/):
