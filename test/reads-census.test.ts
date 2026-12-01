@@ -39,7 +39,12 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // held down by perf4's guards, 4,924 -> 4,126, kept at that.
 // The second descent (descent-1130, OR-4291): rules 4,126 -> 4,134, the gnolls' rumour, the town's warning and the
 // shrine's ward, each woken as the company moves.
-const kept = { rules: 4134, held: 601, groundings: 3451, nothing: 2961 };
+// The start's seam (seam-1130, OR-4544): rules 4,134 -> 4,143, the company's part installed after the country's other
+// modules, so that the country can be made once: thirteen rules (the undertown's newcomers, bats and hurt talk, the
+// home's dogs, two of the howe's and one of the adit's) asked once more or less as who comes joins after the country,
+// net nine more; what is woken and asked again only for the part held on falls 8,525 -> 7,379. The groundings and
+// what held unchanged.
+const kept = { rules: 4143, held: 601, groundings: 3451, nothing: 2961 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
