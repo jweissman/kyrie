@@ -151,10 +151,10 @@ export class Promotion {
     return true;
   }
   // What the Atlas marks outweighs what it does not (the owner, 19 November, AT-11: "a matching opportunity beneath a
-  // lens … should outweigh at least non-atlas-indicated items"): of what is here to be done (below the urgent, the aim
-  // and need), a marked act left out takes an unmarked one's place where the four lose nothing for it, never fewer
-  // rows nor fewer marked (a first try ranked marked first, and at kite's road "Help him" shut out both the wagoner's
-  // talk and his cart by the one-a-person and one-own rules).
+  // lens … should outweigh at least non-atlas-indicated items"): of what is here to be done (below the urgent and the
+  // aim; the company's needs among it, see opportunity), a marked act left out takes an unmarked one's place where
+  // the four lose nothing for it, never fewer rows nor fewer marked (a first try ranked marked first, and at kite's
+  // road "Help him" shut out both the wagoner's talk and his cart by the one-a-person and one-own rules).
   private static marked(fit: Fit[], s: Situation, lone: boolean): Fit[] {
     let pool = fit, out = this.fill(pool, s, lone);
     for (const m of fit.filter(x => this.opportunity(x) && this.bears(x))) {
@@ -170,9 +170,13 @@ export class Promotion {
     return out.map((x, i) => ({ x, i })).sort((a, b) => this.weight(a.x) - this.weight(b.x) || a.i - b.i).map(o => o.x);
   }
   private static weight(x: Fit): number { return !this.opportunity(x) ? 0 : this.bears(x) ? 1 : 2; }
-  // What is here to be done: below the urgent, the aim and need, and not whoever the company is speaking with, whose
-  // talk leads while it is had (CL-49; the golden route's Gwil Pryce, his boats, the scratch full run of 20 November).
-  private static opportunity(x: Fit): boolean { return this.tiers[x.best][0] >= 3 && x.best !== 'talking'; }
+  // What is here to be done: below the urgent and the aim, and not whoever the company is speaking with, whose talk
+  // leads while it is had (CL-49; the golden route's Gwil Pryce, his boats, the scratch full run of 20 November). The
+  // company's needs are among it (the owner, 1 December: "atlas-indicated items should be preferred for recommended
+  // action slots as a general matter"): an unmarked need gives its place to a marked act, and stays in reach under
+  // More. The mage's cold walk had led "Tend Gesk" unmarked for its last twenty turns while the Hall's ways deeper
+  // were left out (41 of the census walks' 119 resting pages left a mark out for a bare row, 25 of them a need).
+  private static opportunity(x: Fit): boolean { return this.tiers[x.best][0] >= 2 && x.best !== 'talking'; }
   private static bears(x: Fit): boolean { return this.aspects(x.c, x.best, x.whys).length > 0; }
   private static borne(xs: Fit[]): number { return xs.filter(x => this.bears(x)).length; }
   // In the dark with an aim followed, the light is the aim's next step: nothing else can be done until it is made, and

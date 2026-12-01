@@ -23,7 +23,18 @@ describe('the four, by what the Atlas marks', () => {
     expect(picked.findIndex(p => !p.aspects.length)).toBeGreaterThanOrEqual(marked.length);
     expect(bare.map(p => p.choice)).not.toContain('baker');
   });
-  it('keep the urgent, the aim and need ahead of any mark', () => {
+  // A need is what is here to be done as well (the owner, 1 December: marked acts preferred for the four as a general
+  // matter): an unmarked one gives its place to a marked act when the four are full, as the mage's "Tend Gesk" had led
+  // unmarked for twenty turns while the Hall's ways deeper were left out.
+  it('give an unmarked need\'s place to a marked act when the four are full', () => {
+    const cands = [made('steward#talk', ['talking'], { kind: 'talk', subject: 'steward' }),
+      made('library', ['toward'], { kind: 'way' }), made('weir', ['held'], { kind: 'way' }),
+      made('tend', ['hurt'], { kind: 'tend' }), made('notice', ['own'])];
+    const picked = Promotion.pick(cands, calm).map(p => p.choice);
+    expect(picked).toContain('notice');
+    expect(picked).not.toContain('tend');
+  });
+  it('keep the urgent and the aim ahead of any mark, and a need where there is room', () => {
     const cands = [made('lane', ['unvisited'], { kind: 'way' }), made('bread', ['hungry'], { kind: 'eat' }),
       made('brother', ['kin']), made('answer', ['answer'])];
     expect(Promotion.pick(cands, calm).map(p => p.choice).slice(0, 3).sort()).toEqual(['answer', 'bread', 'brother']);

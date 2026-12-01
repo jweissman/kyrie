@@ -1498,6 +1498,7 @@
     "test/thread-census.test.ts": 51000,
     "test/thread-census-wide.test.ts": 63000,
     "test/country-kept.test.ts": 28500,
-    "test/country-lives.test.ts": 30000
+    "test/country-lives.test.ts": 30000,
+    "test/marked-left.test.ts": 150000
   }
 }
