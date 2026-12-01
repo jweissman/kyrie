@@ -3166,7 +3166,7 @@ Go over and speak to them.
 
 *Kyr · relation(person: group, company: group)* · `rule:world_people.asks`
 
-Someone who has put a question to the company that it has not yet answered (src/campaign/put-questions.ts): a question put once, that is answered (Topic … answering), asks it until an answer is given. A word said to them that reads it (an Action with their Speaker that Requires asks(them, actor)) answers it too, however it goes.
+Someone who has put a question to the company that it has not yet answered (packages/kyr-lang/src/put-questions.ts): a question put once, that is answered (Topic … answering), asks it until an answer is given. A word said to them that reads it (an Action with their Speaker that Requires asks(them, actor)) answers it too, however it goes.
 
 #### conversation_ends
 

@@ -433,7 +433,7 @@ condition is that the company is speaking with them (`addressed(nell, actor)`) i
 in their own words, instead of the tables' greeting, and it is never a row to press. Its label is how it is noted.
 Its answers are offered under "Your answer" while it stands unanswered, wherever the company comes back to them, and
 one is given. A second question of theirs waits until the first is answered, and is put then
-(`test/features/choice/asked-in-turn.pin`; src/campaign/put-questions.ts).
+(`test/features/choice/asked-in-turn.pin`; packages/kyr-lang/src/put-questions.ts).
 
 A word said to them that may not come off answers it too: an action with their `Speaker` that `Requires asks(nell,
 actor)` (someone's question to the company stands unanswered) is offered among the answers, rolls, and answers the

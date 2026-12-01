@@ -87,9 +87,9 @@
     Says "'Go up by the field path and keep to the old ride,' says {{dealer}}. 'Bring back woundwort: there's a price for it here. Keep out of the holly, where a boar has had two dogs this year.'".
     On discuss { Assert knows(actor, {t}_wood_stones_known). }
   }
-  // The one who buys what the woods give asks the company in turn (OR-850; src/campaign/put-questions.ts): what brings it
-  // up to the woods, as soon as it is spoken with, and what it carries, once it has something green in its pack; and
-  // teaches, for coin, how to read the woods, so that the old ride's tracks are seen there (woodcraft).
+  // The one who buys what the woods give asks the company in turn (OR-850; packages/kyr-lang/src/put-questions.ts):
+  // what brings it up to the woods, as soon as it is spoken with, and what it carries, once it has something green in
+  // its pack; and teaches, for coin, how to read the woods, so that the old ride's tracks are seen there (woodcraft).
   Relation {t}_wood_met(group). Relation {t}_wood_shown(group).
   Topic {t}_wood_why with {dealer} "{{dealer}} asks what brings you to the woods" when addressed({dealer}, actor) once {
     Says "{{dealer}} looks at your boots before your face. 'You're not from here. What brings you up to the old woods?'".

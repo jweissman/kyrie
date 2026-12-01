@@ -1,32 +1,56 @@
-import { Transitions, type Invocation, type Operator, type Transition, type World } from 'kyr-lang';
+import { Transitions, type Invocation, type Operator, type Transition, type TransitionContext, type World }
+  from 'kyr-lang';
 
 // The host's acts run through Kyr's transition IR (packages/kyr-lang/doc/design/ground-up-kyr.md §5 and §19, step 8;
 // success criteria 1 and 6): a family of the kernel's acts is offered by the IR's plan (ground, require, resolve, plan,
 // admit) and committed by its commit, not by its Operator's Requires tested and its On success applied. Its Operator
 // stays what the act offers (its words, time and cost: the declaration's metadata, decision 5); its meaning is the
 // transition's. The first family is the change of a thing by one of its own changes (data/rules/passages.kyr's
-// change_thing: the counterweight levered free, a door opened, a latch lifted).
+// change_thing: the counterweight levered free, a door opened, a latch lifted). The second is talk: a topic asked and
+// an answer given to a question put (Operator.topic, Operator.answers, as the language lowers them: PutQuestions,
+// Transitions.latched), a check it is done by (a lie, a thing recalled) its transition's choice of two means.
 export class HostTransitions {
   static readonly families: ReadonlySet<string> = new Set(['change_thing']);
+  // The family a schema (or an act grounded from it) is of, where the IR runs it: change_thing by its schema's id; talk
+  // by what its declaration is.
+  static family(op: Operator): string | undefined {
+    const schema = op.schema ?? op.id;
+    return this.families.has(schema) ? schema : op.topic || op.answers ? 'talk' : undefined;
+  }
   // Each schema's transition, made once (a schema is never changed after it is compiled).
   private static readonly made = new WeakMap<Operator, Transition>();
   // Set by a spec (never by the environment): every offer and commit of the family made both ways and compared, the
   // Operator's path the oracle; what was compared, counted.
   static oracle = false;
   static readonly checked = { offered: 0, committed: 0 };
+  // The same, by family.
+  static readonly checkedBy = new Map<string, { offered: number; committed: number }>();
+  private static count(op: Operator, what: 'offered' | 'committed') {
+    this.checked[what]++;
+    const family = this.family(op)!, by = this.checkedBy.get(family) ?? { offered: 0, committed: 0 };
+    by[what]++;
+    this.checkedBy.set(family, by);
+  }
   static of(schema: Operator): Transition | undefined {
-    if (!this.families.has(schema.id)) { return undefined; }
+    if (!this.family(schema)) { return undefined; }
     let t = this.made.get(schema);
     if (!t) { t = Transitions.ofOperator(schema); this.made.set(schema, t); }
     return t;
   }
+  // An act done by a check is offered as the Operator's path offered it, by what comes of it coming off: the check is
+  // made as it is done, never as it is offered.
+  private static readonly offering: TransitionContext = { check: HostTransitions.came };
+  private static readonly missed: TransitionContext = { check: HostTransitions.failed };
+  private static came(this: void): boolean { return true; }
+  private static failed(this: void): boolean { return false; }
   // Whether the act of this schema under this binding is offered: every phase of the lifecycle but the commit. The
   // oracle beside it, the Operator's path: its Requires under the binding, and its changes admitted.
   static offered(world: World, t: Transition, binding: Record<string, string>, op?: () => Operator): boolean {
-    const held = Transitions.available(world, t, binding);
+    const held = Transitions.available(world, t, binding, this.offering);
     if (this.oracle && op) {
-      this.checked.offered++;
-      const was = world.test(t.requires, binding) && world.admits(op().success);
+      const made = op();
+      this.count(made, 'offered');
+      const was = world.test(t.requires, binding) && world.admits(made.success);
       if (held !== was) { throw new Error(`${t.id}: offered ${held} by its transition, ${was} by its Operator, at ${JSON.stringify(binding)}`); }
     }
     return held;
@@ -35,20 +59,22 @@ export class HostTransitions {
   // sent it: the page's row, a runner's line and an engine's own command all come to the same act, and so the same
   // invocation; an author writes it as the act's id (Invocations.read). None for an act of another family.
   static invocation(op: Operator): Invocation | undefined {
-    const schema = op.schema ?? op.id;
-    return this.families.has(schema) && op.bindings ? { transition: schema, args: op.bindings } : undefined;
+    return this.family(op) && op.bindings ? { transition: op.schema ?? op.id, args: op.bindings } : undefined;
   }
   // The world after the act: its transition planned and committed, where it is of a family the IR runs; else its
-  // Operator's changes applied. Refused at commit, it was offered against another world: an error, as an act the
-  // campaign cannot find is.
+  // Operator's changes applied. One done by a check commits the means its outcome took (the host made the check); one
+  // that did not come off and was done by none (an activity interrupted) is not yet the IR's, and applies its failure.
+  // Refused at commit, it was offered against another world: an error, as an act the campaign cannot find is.
   static apply(world: World, action: Operator, schema: Operator | undefined, success: boolean): World {
-    const t = success && schema ? this.of(schema) : undefined, invocation = t && this.invocation(action);
-    if (!t || !invocation) { return world.apply(success ? action.success : action.failure); }
-    const { world: after, trace } = Transitions.invoke([t], world, invocation);
+    const t = schema && (success || schema.resolve) ? this.of(schema) : undefined;
+    const invocation = t && this.invocation(action);
+    const changes = success ? action.success : action.failure;
+    if (!t || !invocation) { return world.apply(changes); }
+    const { world: after, trace } = Transitions.invoke([t], world, invocation, success ? this.offering : this.missed);
     if (trace.outcome === 'refused') { throw new Error(`${action.id}: refused as it is committed (passed: ${trace.phases.join(', ') || 'none'})`); }
     if (this.oracle) {
-      this.checked.committed++;
-      if (after.key() !== world.apply(action.success).key()) { throw new Error(`${action.id}: committed otherwise than its Operator`); }
+      this.count(action, 'committed');
+      if (after.key() !== world.apply(changes).key()) { throw new Error(`${action.id}: committed otherwise than its Operator`); }
     }
     return after;
   }

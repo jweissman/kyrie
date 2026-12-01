@@ -26,6 +26,8 @@ const fields = (form: string): string[] => {
 // The unimplemented fields and dropped words, each with its row: only shrinks.
 const silent: Record<string, string> = {};
 const dropped: Record<string, string> = {};
+// The ratchet on what the host alone executes: lowered as fields move to the reference or are lowered.
+const hostOnly = 99;
 const filed = (row: string) => readFileSync('doc/architecture/bugs.md', 'utf8').includes(`| ${row} |`);
 describe('what executes each field of Kyr', () => {
   it('has an entry for every field of every declaration form, and none for a field that is not', () => {
@@ -53,6 +55,13 @@ describe('what executes each field of Kyr', () => {
     expect(Object.fromEntries(KyrCoverage.dropped().map(d => [d, dropped[d] ?? 'no row'])))
       .toEqual(dropped);
     expect([...Object.values(silent), ...Object.values(dropped)].filter(r => !filed(r))).toEqual([]);
+  });
+  // The fields the reference does not execute and the host alone does, a ratchet that only falls (the language lane's
+  // briefs): 101 on 1 December, before lang5-1201.
+  it('leaves no more to the host alone than it did', () => {
+    const host = Object.values(KyrCoverage.table).flatMap(entries => Object.values(entries))
+      .filter(c => c.tier === 'host-only').length;
+    expect(host).toBeLessThanOrEqual(hostOnly);
   });
   // Phase 0's proof: a fragment using time, failure, anchors and observations is told what the reference executes of
   // it and what it does not, by check and run alike.

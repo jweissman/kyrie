@@ -524,3 +524,17 @@ Feature: Authoring forms and their lint
       generic recall, the form saying its own again). The module equals the hand-written form's and the histories are
       equal (the riddle-lowered oracle); read back from the host's Operators, a transition's steps are all of them
     When: M22-beta, Instruments
+
+  @OR-5290 @P3 @requirement
+  Scenario: Talk is offered and committed through the transition IR on the host
+    Spec: test/small/host-talk.test.ts
+    In: talk run through the transition IR on the host
+    Test: offers and commits a topic and an answer by their transitions, as their Operators did
+    Status: closed (1 Dec, lang5-1201): the second family the host runs through the IR's lifecycle (HostTransitions'
+      talk: an act whose declaration is a Topic or answers a question put, Operator.topic and Operator.answers) is
+      offered by its transition's plan and committed by its commit, a word done by a check by its transition's choice of
+      two means (the check's outcome as the host made it); the lowering that made talk's meaning (PutQuestions: a
+      question put by its speaker, its answers offered while it is asked) is the language's, no longer the host's
+      (packages/kyr-lang/src/put-questions.ts, src/campaign/put-questions.ts deleted). Over the golden walk the
+      Operator's path beside it agrees at 245 offers and 6 commits (test/host-transitions-golden)
+    When: M22-beta, Instruments

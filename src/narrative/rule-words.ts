@@ -54,8 +54,8 @@ export class RuleWords {
     const unsaid = new Set(event.unsaid ?? []);
     return (event.perceptions ?? []).filter(p => p.kind === 'event' && !unsaid.has(p.id));
   }
-  // A question put by someone (src/campaign/put-questions.ts) is the line of a rule `<question>_put`, said by the
-  // question's speaker: told after their greeting, and in place of the tables'.
+  // A question put by someone (packages/kyr-lang/src/put-questions.ts) is the line of a rule `<question>_put`, said by
+  // the question's speaker: told after their greeting, and in place of the tables'.
   // Who put a question among what was perceived, by the rule that put it: each line's words and the one who said it.
   static askers(module: Module, perceived: readonly { id: string; text: string }[] = []): Map<string, string> {
     const out = new Map<string, string>();

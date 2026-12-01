@@ -25,5 +25,9 @@ describe('the host running change_thing through the transition IR, over the gold
     // 87 offers and one commit compared, 1 December.
     expect(HostTransitions.checked.offered).toBeGreaterThan(50);
     expect(HostTransitions.checked.committed).toBeGreaterThan(0);
+    // Talk (lang5-1201): topics asked and answers given, offered and committed through the IR.
+    console.log(JSON.stringify(Object.fromEntries(HostTransitions.checkedBy)));
+    expect(HostTransitions.checkedBy.get('talk')?.offered).toBeGreaterThan(50);
+    expect(HostTransitions.checkedBy.get('talk')?.committed).toBeGreaterThan(0);
   }, 120000);
 });

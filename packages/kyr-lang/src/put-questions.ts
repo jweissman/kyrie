@@ -1,10 +1,12 @@
-import type { Call, Change, Module, Predicate } from 'kyr-lang';
+import type { Call, Change, Module, Predicate } from './module';
 
 type Action = Module['actions'][number];
 
 // What someone asks of the company, and how it answers (the owner, 26 November: "enabling interlocutors to ask you
-// things, pose puzzles, let you make use of skill checks"; OR-165, OR-850). Read from the forms a module already
-// writes, at assembly, so that every client plays the same rows:
+// things, pose puzzles, let you make use of skill checks"; OR-165, OR-850). The language's lowering of a Topic's
+// `answering` and of a question put by its speaker (it was the host's, src/campaign/put-questions.ts, until lang5-1201:
+// the act's meaning made by the language, the host running it as a transition, HostTransitions' talk), read from the
+// forms a module already writes as its modules are joined, so that every client plays the same rows:
 // - A question put once (`Topic q with p … when addressed(p, actor) … once`), that other topics answer (`answering
 //   q`), and whose condition is that the company is speaking with the one who has it, is theirs to put, not the
 //   company's to ask: as soon as it can be put while they are spoken with (on the greeting, or after the answer that

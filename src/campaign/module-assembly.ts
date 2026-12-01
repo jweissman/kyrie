@@ -1,7 +1,7 @@
 import { LocalKinds } from '../canon/local-catalog';
 import { Spatial, Discovery, type DiscoveryBinding, type DiscoveryDefinition, World, ModuleParser, ModuleCompiler,
   ModuleWriter, type Instance, type Operator, type Module, type Person, type Predicate,
-  EngineOwned } from 'kyr-lang';
+  EngineOwned, PutQuestions } from 'kyr-lang';
 import { Traits } from '../ports/traits';
 import { RuntimeCapabilities } from './runtime-capabilities';
 import { ItemCatalog } from '../item-catalog';
@@ -13,7 +13,6 @@ import { CountedDice } from './counted-dice';
 import { Cast } from './cast';
 import { ItemTraits } from './item-traits';
 import type { CampaignActor, CampaignDefinition, CampaignInstance } from './definition';
-import { PutQuestions } from './put-questions';
 
 interface GoalSource {
   id: string; when: string; target: string; priority: number; urgent?: { when: string; priority: number };
