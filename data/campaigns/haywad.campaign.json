@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "A Whale on Haywad Moor",
+  "pitch": {
+    "heading": "A Whale on Haywad Moor",
+    "text": "What is asked, and why it matters."
+  },
+  "modules": [
+    {
+      "id": "haywad",
+      "bundle": "../adventures/haywad/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}
