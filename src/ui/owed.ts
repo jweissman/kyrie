@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Change, Operator, World } from 'kyr-lang';
+import type { Change, Module, Operator, World } from 'kyr-lang';
 import { Treasure } from './treasure';
 import type { ItemCatalog } from '../item-catalog';
 
@@ -25,7 +25,23 @@ export class Owed {
   private static paying(campaign: Campaign) {
     const actor = campaign.playerActor, world = campaign.world;
     if (!actor) { return []; }
-    return campaign.offered().filter(o => o.topic && o.speaker && Owed.pays(o, actor, world, campaign.catalog));
+    return campaign.offered(Owed.schemas(campaign.module)).filter(o => o.topic && o.speaker
+      && Owed.pays(o, actor, world, campaign.catalog));
+  }
+  // The topics that could pay the company, by what they do (more of something counted, a thing handed over): only
+  // these grounded (OR-4881).
+  private static readonly could = new WeakMap<readonly Operator[], ReadonlySet<string>>();
+  private static schemas(module: Module): ReadonlySet<string> {
+    let could = Owed.could.get(module.actions);
+    if (!could) {
+      could = new Set(module.actions.filter(a => a.topic && a.success.some(c => Owed.paid(c))).map(a => a.id));
+      Owed.could.set(module.actions, could);
+    }
+    return could;
+  }
+  private static paid(c: Change): boolean {
+    const name = c.call.name.replace(/^.*__/, '');
+    return (c.kind === 'increase' && ['quantity', 'gifts'].includes(name)) || (c.kind === 'assert' && name === 'handed');
   }
   // Whether doing it pays the company: more of what it counts (coin, rations), so many of a kind given, or a thing
   // of worth given.

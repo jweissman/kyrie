@@ -100,9 +100,8 @@ export class Campaign implements WatchHost {
   // Compiled records and the immutable world are shared; arrays, mutable state and the campaign's context are copied.
   // The projection is forked so a copy does not rebuild every actor's unchanged facts (OR-91).
   private fork(): Campaign {
-    this.keepFacts();
+    this.keepFacts(); const vocabulary = this.vocabulary.fork();
     const copy = Object.create(Campaign.prototype) as Campaign, arrays = CampaignCopies.arrays, world = this.world;
-    const vocabulary = this.vocabulary.fork();
     const compiled = JoinedCheck.copied(this.compiled, arrays(this.compiled)), current = structuredClone(this.current);
     const creatures = new CreatureStore(this.catalog, this.creatures.snapshot), committed = new CommittedWorld();
     const projection = this.projection.forked(world, this.creatures,
@@ -223,7 +222,9 @@ export class Campaign implements WatchHost {
   operator(id: string): Operator | undefined { return this.operators.get(id); }
   available(): Operator[] { return structuredClone(this.offered()) as Operator[]; }
   // The actions open to the player now, worked out once for this world: to read without copying. Never change them.
-  offered(): readonly Operator[] { return this.asked(o => o.offered(this.world, this.player, this.operators)) ?? []; }
+  // among: only those of these schemas (as all of them would find them), where all are not worked out already.
+  offered(among?: ReadonlySet<string>): readonly Operator[] {
+    return this.asked(o => o.offered(this.world, this.player, this.operators, among)) ?? []; }
   private get player() { return this.definition?.actors.find(a => a.player); }
   // Asked of the grounding only while the campaign runs and no command is under way.
   private asked<T>(ask: (g: CampaignGrounding) => T): T | undefined {

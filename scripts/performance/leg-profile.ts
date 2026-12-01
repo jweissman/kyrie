@@ -20,6 +20,8 @@ import { Projection } from '../../src/campaign/projection';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { ArrivalAttention } from '../../src/presentation/arrival-attention';
 import { Campaign } from '../../src/campaign/campaign';
+import { AimLeads } from '../../src/presentation/aim-leads';
+import { Owed } from '../../src/ui/owed';
 import { AsMeant } from '../../test/support/as-meant';
 import { GoldenWalk } from '../../test/support/golden-walk';
 
@@ -39,7 +41,9 @@ export class LegProfile {
     { on: Projection.prototype as never, method: 'refresh', name: '  the creature facts projected (in either)' },
     { on: PlayerFrame as never, method: 'only', name: 'the way\'s rows and the fights\' grounded' },
     { on: Travel as never, method: 'attention', name: 'the attention where it comes' },
-    { on: ArrivalAttention as never, method: 'asks', name: '  the whole frame asked of it' }];
+    { on: ArrivalAttention as never, method: 'asks', name: '  the whole frame asked of it' },
+    { on: AimLeads as never, method: 'advances', name: '  the aim followed\'s acts here' },
+    { on: Owed as never, method: 'of', name: '  who has something for the company (in the telling)' }];
   static readonly stages = [['expand', 'the country beyond drawn'], ['tell', 'what the company is told']] as const;
   private readonly legs: Leg[] = [];
   private current?: Map<string, number>;

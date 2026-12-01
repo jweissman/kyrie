@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { EntityIndex, ItemNames, ModuleWriter } from 'kyr-lang';
+import { EntityIndex, ItemNames, ModuleWriter, type World } from 'kyr-lang';
 import { Means } from './means';
 import { VisitedPlaces } from './visited-places';
 import { Waits } from './waits';
@@ -86,13 +86,35 @@ export class Shut {
     }
     return undefined;
   }
+  // Whether anything stands on a way in a state that blocks it, anywhere: where nothing does, no way is shut (of,
+  // opens), and the ways need not be searched to find so (OR-4881: two searches of the known ways from where a leg
+  // comes, at every leg where something is said, for an aim's place the company could not be barred from).
+  static barring(campaign: Campaign): boolean { return Shut.blocks(campaign).things.size > 0; }
+  // Whether a thing barring a way now wants what the company has not got, and someone it has met knows where that
+  // lies (what Shut.of finds, telling and all, for whatever place it bars): where none does, no place is shut so,
+  // and the ways need not be searched to find so (AimMeans.opening, at every leg where something is said).
+  static told(campaign: Campaign): boolean {
+    const party = campaign.playerActor;
+    return !!party && [...Shut.blocks(campaign).things].some(t => !!Shut.wanting(campaign, party, t)?.found?.telling);
+  }
+  // The world, and the things in it in a state that blocks a way they are on, once a world.
+  private static readonly blocking = new WeakMap<World, { w: World; things: ReadonlySet<string> }>();
+  private static blocks(campaign: Campaign): { w: World; things: ReadonlySet<string> } {
+    const w = campaign.world, kept = Shut.blocking.get(w);
+    if (kept) { return kept; }
+    const things = new Set(w.relates('blocksWhen') ? w.related('blocksWhen')
+      .filter(b => w.test(ModuleWriter.call('state', b.args[0]!, b.args[1]!))).map(b => b.args[0]!) : []);
+    Shut.blocking.set(w, { w, things });
+    return { w, things };
+  }
   // A thing on a way between two places, in a state that blocks it.
   private static bar(campaign: Campaign, from: string, to: string): string | undefined {
-    const w = campaign.world, ways = new Set(w.related('connects').filter(l => l.args[1] === from && l.args[2] === to)
+    const { w, things } = Shut.blocks(campaign);
+    if (!things.size) { return undefined; }
+    const ways = new Set(w.related('connects').filter(l => l.args[1] === from && l.args[2] === to)
       .map(l => l.args[0]!));
     const on = w.relates('on') ? w.related('on').filter(r => ways.has(r.args[1]!)).map(r => r.args[0]!) : [];
-    const blocks = w.relates('blocksWhen') ? w.related('blocksWhen') : [];
-    return on.find(t => blocks.some(b => b.args[0] === t && w.test(ModuleWriter.call('state', t, b.args[1]!))));
+    return on.find(t => things.has(t));
   }
   // Said as a need: "The muniment-press door bars the way: it wants the old press key, lockwork or a crowbar, and
   // the company has none of them."

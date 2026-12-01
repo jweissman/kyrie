@@ -43,7 +43,7 @@ export class AimMeans {
     // Where the company knows what it names to be (OR-881).
     for (const id of named) {
       const place = CompanyRecall.where(campaign, id), here = screen.place.id;
-      if (!place || place === here) { continue; }
+      if (!place || place === here || !Shut.barring(campaign)) { continue; }
       const ways = this.ways(campaign, here, place), found = Shut.of(campaign, here, ways)?.found;
       if (found) { return { aim: def.id, source: 'means', next: [found.waits ?? found.teller ?? found.item] }; }
       // What opens it in hand: to the place before what bars the way, and there, what bars it.
@@ -58,6 +58,7 @@ export class AimMeans {
   // The acts here that open the aim's shut place (see unshut): the telling of where the thing is, and what that
   // waits on, a step or two back (Waits.acts), as the rows offer them.
   static opening(campaign: Campaign, here: string, def: Objective, named: Set<string>): Set<string> {
+    if (!Shut.told(campaign)) { return new Set(); }
     for (const id of named) {
       const place = CompanyRecall.where(campaign, id);
       const telling = place && this.shutFrom(campaign, here, place)?.found?.telling;
@@ -68,7 +69,7 @@ export class AimMeans {
   }
   // Whether a place is shut to the company from another (Shut), by the ways it knows.
   static shutFrom(campaign: Campaign, from: string, to: string): ReturnType<typeof Shut.of> {
-    return from === to ? undefined : Shut.of(campaign, from, this.ways(campaign, from, to));
+    return from === to || !Shut.barring(campaign) ? undefined : Shut.of(campaign, from, this.ways(campaign, from, to));
   }
   private static ways(campaign: Campaign, from: string, to: string): { able: boolean; legs: string[] } {
     const able = !!KnownWays.way(campaign, from, id => id === to, { able: true });

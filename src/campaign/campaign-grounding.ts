@@ -44,14 +44,27 @@ export class CampaignGrounding {
     const listed = all.find(a => a.id === id);
     if (listed?.id !== found?.id) { this.checked.differ.push(`${id}: listed ${!!listed}, found ${!!found}`); }
   }
-  offered(world: World, player: CampaignActor | undefined, operators: Operators): Operator[] {
+  // among: the player's actions of these schemas alone, each schema grounded as all of them are (kept from world to
+  // world: KeptGroundings), where all of them are not worked out for this world already (OR-4881: who has something
+  // for the company, asked as a leg is told, had grounded every act of the world for the few that pay). Under the
+  // oracle (checking), held to the whole list.
+  offered(world: World, player: CampaignActor | undefined, operators: Operators, among?: ReadonlySet<string>)
+    : Operator[] {
     const memo = this.applicable;
-    if (memo?.world === world && memo.player === player) { return memo.actions; }
+    if (memo?.world === world && memo.player === player) {
+      return among ? memo.actions.filter(a => among.has(a.schema ?? a.id)) : memo.actions;
+    }
     const at = { module: operators.module, world, ...player ? { playerActor: player.id } : {} };
-    const actions = operators.applicable(world, player?.id)
+    const actions = operators.applicable(world, player?.id, among && new Set(among))
       .filter(action => !player || player.allActions || player.actions.includes(action.schema ?? action.id))
       .filter(action => !Crossing.carried(at, action));
-    this.applicable = { world, player, actions };
+    if (!among) { this.applicable = { world, player, actions }; return actions; }
+    if (CampaignGrounding.checking) { CampaignGrounding.among(this.offered(world, player, operators), among, actions); }
     return actions;
+  }
+  private static among(all: readonly Operator[], among: ReadonlySet<string>, found: readonly Operator[]) {
+    this.checked.asked++;
+    const listed = all.filter(a => among.has(a.schema ?? a.id)).map(a => a.id).join(' ');
+    if (listed !== found.map(a => a.id).join(' ')) { this.checked.differ.push(`among: listed ${listed}, found ${found.map(a => a.id).join(' ')}`); }
   }
 }
