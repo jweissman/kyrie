@@ -204,6 +204,8 @@ h3 { font: 600 19px/1.3 var(--told); margin: 0 0 4px; } h4 { font: 500 11.5px/1.
 ${StatBlock.css('var(--ink)')}
 ${CallingPage.css}
 .entry .text { font-style: italic; margin: 8px 0; } .entry .text.part { font-style: normal; }
+/* What is read held to a measure (OR-5145: 45 to 75 characters a line), however wide the leaf. */
+.entry :is(.text, .kind, .see, dl), .rules p { max-width: 66ch; }
 /* A part's head run in to its paragraph, as an encyclopedia sets it (OR-1801). */
 .entry .run-in { font: 600 .74em/1 var(--do); letter-spacing: .12em; text-transform: uppercase; }
 .entry dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px;

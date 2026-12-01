@@ -175,7 +175,8 @@
    "world/the-ravine-opening": "opening",
    "interface/notices-to-the-log": "opening",
    "interface/your-encyclopedia": "undertakings",
-   "interface/backstage-owns-the-page": "page-ui"
+   "interface/backstage-owns-the-page": "page-ui",
+   "interface/type-and-affordance": "page-ui"
   },
   "describes": {
    "Character › Stat checks woven into narrative moments": "talk",
@@ -2408,7 +2409,9 @@
   "OR-5140": "opening",
   "OR-5141": "undertakings",
   "OR-5142": "page-ui",
-  "OR-5143": "creation"
+  "OR-5143": "creation",
+  "OR-5144": "creation",
+  "OR-5146": "creation"
  },
  "aspects": [
   {

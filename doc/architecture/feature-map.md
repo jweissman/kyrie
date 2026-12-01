@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 578 pins (547 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 895 live rows, 300 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 582 pins (551 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 896 live rows, 301 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -994,7 +994,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2518 P2: press-1128's ember field (turbulence of a few slow waves, the wind's gusts, sparks thrown up as…
   - direction OR-2901 P3: The encyclopedia's other three cards open pages in the frame, as the callings' does: from the…
   - requirement OR-4855 P2: The game's page keeps a Save and quit a browser has no use for: the title's Quit went for that…
-- **Character creation** · represented · 47 met · 16 wanted · 3 defects
+- **Character creation** · represented · 49 met · 16 wanted · 4 defects
   - ✓ asks which black card came into the life's hands, each its face, its price and its gift said plainly
   - ✓ is not asked where the setting offers no card
   - ✓ takes a card, or none, and the card taken is carried from the first
@@ -1189,8 +1189,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Free-form input** · no representative · 0 met · 2 wanted · 0 defects
   - ○ an act typed in the player's own words, outside the four, is understood or refused
   - requirement OR-361 P2: Free-form input: the capability as its pins hold it (an act typed in the player's own words,…
-- **Accessibility and readability** · represented · 1 met · 5 wanted · 3 defects
+- **Accessibility and readability** · represented · 3 met · 5 wanted · 3 defects
   - ○ the text can be made larger and higher in contrast, and motion reduced, from the options
+  - ✓ changes a companion by the engine's rows, each naming what it changes and to what, and no select
+  - ✓ sets the paper's words in four sizes, and what is read at a measure of 45 to 75 characters
+  - ✓ lays a faint grain on the paper, never a glow
+  - ✓ tells the one chosen in creation from the one considered, whether or not the keys are on it
   - requirement OB-06 P2: The owner's rulings of 16 Nov, their unverified remainders (owner-rulings-nov16.md's status): #3…
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…

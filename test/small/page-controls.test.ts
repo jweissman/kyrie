@@ -73,6 +73,8 @@ const allowed: Record<string, [string, Why][]> = {
 const rows: Record<string, string[]> = {
   // How a new game begins: the engine's two rows (FirstChoice), each by its own id (OR-120).
   'web/reader/begin-menu.tsx': ['action'],
+  // A companion changed on an authored campaign's company page: the engine's rows (CompanionRows, OR-5144), no select.
+  'web/reader/companion-card.tsx': ['companion'],
   'web/reader/creation/composed-creation.tsx': ['whole-sky'],
   'web/reader/creation/composed-row.tsx': ['option'],
   // The ancestry's page's way back to the cards (OR-1801).

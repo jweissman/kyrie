@@ -2,6 +2,8 @@ import { BackgroundCatalog } from '../../src/rules/background-catalog';
 import type { ChangeEvent, MouseEvent } from 'react';
 import type { CompanyView, Member } from '../../src/creation/protocol';
 import type { ReaderApp } from './reader-app';
+import { CompanionRows } from '../../src/creation/companion-rows';
+import { ChoiceRow } from './stage/choice-row';
 
 type Preview = CompanyView['members'][number];
 
@@ -37,30 +39,19 @@ export class CompanionCard {
     const index = Number(e.currentTarget.dataset.index);
     app.setState({ editing: app.state.editing === index ? -1 : index });
   }
+  // The name written, and the rest changed by the engine's rows (CompanionRows, OR-5144), each a press to the next.
   private static editor(app: ReaderApp, index: number, member: Member) {
-    const catalog = app.state.catalog!, calling = catalog.callings.find(c => c.id === member.classId);
-    const open = catalog.backgrounds.filter(b => b.id === member.backgroundId || !b.calling || b.calling === member.classId);
     const field = CompanionCard.change.bind(null, app, index);
     return (
       <div className="editor">
         <label>Name <input data-field="name" maxLength={40} value={member.name ?? ''} onChange={field} /></label>
-        <label>Ancestry <select data-field="raceId" value={member.raceId ?? ''} onChange={field}>
-          {catalog.ancestries.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
-        <label>Calling <select data-field="classId" value={member.classId ?? ''} onChange={field}>
-          {catalog.callings.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
-        {calling && calling.specializations.length > 0 && <label>Specialization
-          <select data-field="specialization" value={member.traits?.[0] ?? ''} onChange={field}>
-            <option value="">Drawn at random</option>
-            {calling.specializations.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>}
-        <label>Background <select data-field="backgroundId" value={member.backgroundId ?? ''} onChange={field}>
-          <option value="">None</option>
-          {catalog.kinds.filter(k => open.some(b => b.kind === k.id)).map(k => <optgroup key={k.id} label={k.name}>
-            {open.filter(b => b.kind === k.id).map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
-          </optgroup>)}</select></label>
+        <ol className="rows companion-rows">{CompanionRows.of(app.state.catalog!, member).map(r => <li key={r.id}>
+          <ChoiceRow.Button data={{ action: 'companion', field: r.field }} plain="neutral" label={r.label}
+            {...r.aside ? { aside: r.aside } : {}} onClick={() => app.opening.edit(index, r.field, r.next)} /></li>)}</ol>
       </div>
     );
   }
-  private static change(app: ReaderApp, index: number, e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
+  private static change(app: ReaderApp, index: number, e: ChangeEvent<HTMLInputElement>) {
     app.opening.edit(index, e.target.dataset.field!, e.target.value);
   }
 }

@@ -33,7 +33,7 @@ describe('Interface › The backstage owns the page', () => {
   it('sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type', () => {
     const body = (s: string) => rules.filter(r => r.selector.includes(s)).map(r => r.body).join(' ');
     expect(body('.character .head-of .sat')).toMatch(/width: 56px/);
-    expect(body('.character .head-of .who')).toMatch(/30px/);
+    expect(body('.character .head-of .who')).toMatch(/var\(--fs-title\)/);
     expect(rules.find(r => r.selector === ':root [data-theme="folio"] .character .values')?.body)
       .toMatch(/repeat\(6, minmax\(0, 1fr\)\)/);
     expect(rules.find(r => r.selector === ':root [data-theme="folio"] .character .sheet-grid')?.body)

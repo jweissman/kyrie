@@ -5,13 +5,13 @@ import { Notebook } from '../../../src/frame/notebook';
 import { Sheet } from '../../../web/reader/sheet';
 import type { Screen } from '../../../src/ui/screen-types';
 
-// Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › Your notes, your encyclopedia (the owner's
-// play, 1 December, OR-5141: "Notes is incomprehensible. The first action is 'Follow this' but — follow what? There's
-// multiple items on the page … I just started the game; why do I have so many notes anyway? … really they should 'be'
-// encyclopedia pages, ie queries over the full running world db that are styled with the encyclopedia's equipment").
-// The engine composes the notes (Notebook) from what the company has learned, as the world holds it: a matter for each
-// aim, a person and a place for each whom and where its knowledge names, a word for what names neither; held up as the
-// encyclopedia's cards are, each a page a card deep, whose rows each name what they act on.
+// Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › Your notes, your encyclopedia (the
+// owner's play, 1 December, OR-5141: "Notes is incomprehensible. The first action is 'Follow this' but — follow what?
+// There's multiple items on the page … I just started the game; why do I have so many notes anyway? … really they
+// should 'be' encyclopedia pages, ie queries over the full running world db that are styled with the encyclopedia's
+// equipment"). The engine composes the notes (Notebook) from what the company has learned, as the world holds it: a
+// matter for each aim, a person and a place for each whom and where its knowledge names, a word for what names
+// neither; held up as the encyclopedia's cards are, each a page a card deep, whose rows each name what they act on.
 const debt = 'Fifty coin by market day, owed to Mik, salter at Lowmouth.';
 const screen = (over: Partial<Screen> = {}) => ({
   objectives: [debt], deadlines: [], done: [], deeds: [], surfaces: [], map: [{ id: 'saltings', name: 'Mik’s salt-house',

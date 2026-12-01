@@ -31,12 +31,12 @@ export class Folio {
     + 'height=\'220\'%3E%3Cfilter id=\'g\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'.85\' '
     + 'numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3CfeColorMatrix values=\'0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 '
     + '0 0 0 .14 0\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23g)\'/%3E%3C/svg%3E")';
-  // The paper itself, in gradients and that grain: a soft light toward its middle, its edges and corners darkened with
-  // age, the laid lines very faint; nothing glossy. (No binding's shadow at the left since it covers the whole page: a
-  // leaf's binding, drawn on a screen's edge, read as a smudge.)
+  // The paper itself: that grain, faint, and the laid lines very faint, on its one flat tone; never a glow (the
+  // external review weighed by the lead, 1 December, OR-5145: no light pooled toward its middle, no shading at its
+  // edges).
+  // (No binding's shadow at the left since it covers the whole page: a leaf's binding, drawn on a screen's edge, read
+  // as a smudge.)
   static readonly paper = `${Folio.grain}, `
-    + 'radial-gradient(110% 85% at 52% 42%, rgba(255, 246, 222, .14), rgba(255, 246, 222, 0) 58%), '
-    + 'radial-gradient(150% 125% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(78, 54, 24, .32) 100%), '
     + `repeating-linear-gradient(0deg, rgba(92, 66, 32, .025) 0 1px, rgba(0, 0, 0, 0) 1px 3px), ${Folio.ink.paper}`;
   // The table's inks, the game's own on its dark ground (web/reader/foundations.css: --ivory, --dim, --accent, --edge,
   // held equal by test/small/encyclopedia-register): what a book built beside the game writes on the table about its

@@ -401,3 +401,13 @@ Feature: Character creation
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OR-118
       (doc/architecture/register-archive.md)
     When: re-heard, 29 Nov
+
+  Scenario: tells the one chosen in creation from the one considered, whether or not the keys are on it
+    Spec: test/features/interface/type-and-affordance.pin.test.ts
+    In: Interface › Type and affordance on the paper
+    Test: tells the one chosen in creation from the one considered, whether or not the keys are on it
+
+  Scenario: changes a companion by the engine's rows, each naming what it changes and to what, and no select
+    Spec: test/features/interface/type-and-affordance.pin.test.ts
+    In: Interface › Type and affordance on the paper
+    Test: changes a companion by the engine's rows, each naming what it changes and to what, and no select

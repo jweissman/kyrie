@@ -50,3 +50,13 @@ Feature: Accessibility and readability
       passing and motion are against DOCTRINE's quiet page and ruling 3's honest holds
     Sources: user-notes, design-opp 6
     When: later, aesthetic
+
+  Scenario: sets the paper's words in four sizes, and what is read at a measure of 45 to 75 characters
+    Spec: test/features/interface/type-and-affordance.pin.test.ts
+    In: Interface › Type and affordance on the paper
+    Test: sets the paper's words in four sizes, and what is read at a measure of 45 to 75 characters
+
+  Scenario: lays a faint grain on the paper, never a glow
+    Spec: test/features/interface/type-and-affordance.pin.test.ts
+    In: Interface › Type and affordance on the paper
+    Test: lays a faint grain on the paper, never a glow
