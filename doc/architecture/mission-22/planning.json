@@ -313,6 +313,31 @@
     "id": "OR-23",
     "owner": "lead (horizons stage 4, OR-2402: hexes on approach; stages 1 and 2 landed or landing, 28–29 Nov: lazy by default, actors caught up)",
     "accept": "from Play to the opening's first act in 1.5 s; the start's composing and drawing deferred by the horizons plan (doc/architecture/mission-22-beta/horizons-plan.md)"
+   },
+   {
+    "id": "OR-1138",
+    "owner": "p1-1201",
+    "accept": "a new world in the page within twice the headless measure: the press of A new life, at once until the opening's first act, split at the world, creation and set-out replies, measured in the browser lane with its ratchet; 1 Dec: 2.0–2.2 s made ahead against 0.4 s headless, 19.6–20.9 s drawn cold"
+   },
+   {
+    "id": "OR-127",
+    "owner": "p1-1201",
+    "accept": "an ordinary act settled in the browser under 300 ms p95 (test/input-answered-browser's FEEL line at 1280 and 390), acknowledged within 100 ms; 1 Dec: p95 657–850 ms, the crossing's and the first ways'"
+   },
+   {
+    "id": "NP-19",
+    "owner": "p1-1201",
+    "accept": "each told thing left (lit lanterns in sealed rooms, the dead Gaffer, Gosse's hat, a key held and the door still offered to the shoulder) written to the world or framed as told, each held by a fragment spec of what the world keeps"
+   },
+   {
+    "id": "OR-5200",
+    "owner": "lead",
+    "accept": "test/small/text-inference-ratchet's census of word reads and id spellings in web/reader at zero, each meaning read from a typed field of the engine's"
+   },
+   {
+    "id": "OR-2081",
+    "owner": "lead",
+    "accept": "test/small/telling-unfolds at zero: no disclosure left in the telling that the engine's question does not ask"
    }
   ],
   "platform": [
