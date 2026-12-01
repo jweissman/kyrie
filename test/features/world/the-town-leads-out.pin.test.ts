@@ -18,7 +18,7 @@ describe('World › The town leads out', () => {
       expect(w.steps.filter(x => /handcart|Lull/.test(x.told.join(' '))).map(x => x.label)).toEqual([]);
       w.trip = 'lead';
       await w.to('green');
-      expect(w.said()).toMatch(/A pedlar[’']s handcart stands on the green/);
+      expect(w.said()).toMatch(/A pedlar[’']s handcart stands on the landing at Oakhythe/);
       await w.to('taproom');
       await w.act('^Ask Finnan about the unravelled cloth');
       const told = w.steps.at(-1)!.told.join(' ');

@@ -38,7 +38,7 @@
     ]
    },
    "lead": {
-    "seen": "Two dalesmen are loading a cart on the green with lamp-oil, all the store will sell them.",
+    "seen": "Two dalesmen are loading a cart on {heart} with lamp-oil, all the store will sell them.",
     "ask": "merchant",
     "about": "the dalesmen's lamp-oil",
     "says": "'For Merrowdale, up the north road,' says {who}. 'They keep lamps lit all night under the ridge there, against the thing that walks its crest. The steward has posted forty crowns to have it laid.'",
@@ -301,7 +301,7 @@
     "told": "{keeper} hears you out, the bridge and the rail and the captain's verdict, and refills your cup before you have finished. 'The drovers coming through said it went quiet after,' {keeper} says at last. 'They said a town can go quiet in two ways, and would not tell me which.' {keeper} turns the cup a quarter-turn on the bar. 'Do not tell me which. I shall have to pour for both kinds.'"
    },
    "lead": {
-    "seen": "Three empty carts stand on the green with nobody to drive them. Drovers have left a sprig of rowan on each seat.",
+    "seen": "Three empty carts stand on {heart} with nobody to drive them. Drovers have left a sprig of rowan on each seat.",
     "ask": "innkeeper",
     "about": "the empty carts",
     "says": "'Their carters were hanged at Wrayford, down the south road,' says {who}. 'They rose against the bridge toll, and the lord's riders hanged three off the gatehouse. They hang there yet.'",
@@ -528,7 +528,7 @@
     "told": "{keeper} hears you out about the Wold, the Comb and the Leaving, and is quiet a while. 'Half of them,' {keeper} says at last. 'Just walked off. And the other half stood and watched them go.' {keeper} leans closer, then, and sniffs, and sits back with an odd look. 'You smell of honey,' {keeper} says. 'Did you know that? Like a summer field. It's in your clothes.'"
    },
    "lead": {
-    "seen": "A chandler on the green is selling tall yellow candles, a coin apiece. She says they burn three nights.",
+    "seen": "A chandler on {heart} is selling tall yellow candles, a coin apiece. She says they burn three nights.",
     "ask": "merchant",
     "about": "the three-night candles",
     "says": "'Hume wax,' says {who}. 'They live in a honeycomb under a cliff up on the Wold, with bees as big as hounds. The word is that their old queen will swarm, and half the town will walk off after her.'",
@@ -559,7 +559,7 @@
     "told": "{keeper} hears you out about the Lull, the stone and the bridge and the Watching, and is quiet a while. 'One day in seven,' {keeper} says at last. 'I've often thought I could do with that.' Then, after a moment: 'Or maybe not. Maybe I'd mean too little of it.'"
    },
    "lead": {
-    "seen": "A pedlar's handcart stands on the green. On it is a bolt of good cloth, half of it unravelled into loose thread.",
+    "seen": "A pedlar's handcart stands on {heart}. On it is a bolt of good cloth, half of it unravelled into loose thread.",
     "ask": "innkeeper",
     "about": "the unravelled cloth",
     "says": "'Lull cloth,' says {who}. 'It is woven past Sixways, up in the north, in a valley you can walk into one day in seven. Whatever is made there without meaning it comes apart at sunset.'",
@@ -661,7 +661,7 @@
     "heath"
    ],
    "lead": {
-    "seen": "A glazier's cart crosses the green with one pane uncrated, painted with a rose of four petals.",
+    "seen": "A glazier's cart crosses {heart} with one pane uncrated, painted with a rose of four petals.",
     "ask": "merchant",
     "about": "the painted pane",
     "says": "'Sennet glass,' says {who}. 'The Rector there has proclaimed a Grand Tour, the first in two hundred years. Whoever brings her the four petals of the Rose goes first through a door that opens on anywhere.'",
@@ -976,7 +976,7 @@
    "skyline": "a church tower with no bell over flat shining washes, and the sea above them",
    "far": "an eel town under a sea higher than its fields has a bell-founder and no bell",
    "lead": {
-    "seen": "A bell-founder's wagon stands on the green with an empty mould on it. Its driver is asking at every door for old bronze.",
+    "seen": "A bell-founder's wagon stands on {heart} with an empty mould on it. Its driver is asking at every door for old bronze.",
     "ask": "merchant",
     "about": "the bell-founder's wagon",
     "says": "'She is bound for Quillet on the washes,' says {who}. 'Their church tower has lost its bell, and she has no metal to cast another. I sold her two candlesticks.'",
@@ -1010,7 +1010,7 @@
    "skyline": "a bare timber bell-frame over low roofs at the edge of a brown moor",
    "far": "a town at the edge of a moor that swallows carts has cracked the bell it rings the cutters home by",
    "lead": {
-    "seen": "A peat-cutter's cart stands on the green with a broken bell-rope coiled on its load.",
+    "seen": "A peat-cutter's cart stands on {heart} with a broken bell-rope coiled on its load.",
     "ask": "innkeeper",
     "about": "the broken bell-rope",
     "says": "'From Hexworth, on the lip of the Sour Edge,' says {who}. 'Their dusk bell brings the cutters in off the moor. It cracked this week with nobody near it.'",
@@ -1134,7 +1134,7 @@
    "skyline": "a squat grey church over flat salt fen, beside an orchard in rows too even for an accident",
    "far": "an orchard on the salt fen walks a step a night toward a churchyard",
    "lead": {
-    "seen": "A bailiff's man is sharpening a felling axe at the trough on the green.",
+    "seen": "A bailiff's man is sharpening a felling axe at the trough on {heart}.",
     "ask": "innkeeper",
     "about": "the bailiff's man",
     "says": "'He is bound for Hythe, out on the Saltings,' says {who}. 'The Wardens' orchard there walks toward the churchyard, a step a night. The Reeve wants it felled before it gets there.'",
@@ -1195,7 +1195,7 @@
    "skyline": "a long grey sea-loch shut by a bar of pale sand, and a great mill-wheel standing still",
    "far": "a whale calf is wedged in a tide-mill's race at the head of a sea-loch",
    "lead": {
-    "seen": "A dray stands at the trough on the green with a copper on it, big enough to boil a cow in.",
+    "seen": "A dray stands at the trough on {heart} with a copper on it, big enough to boil a cow in.",
     "ask": "innkeeper",
     "about": "the copper on the dray",
     "says": "'The Rì's gauger's, bound for Tolt on the sea-loch,' says {who}. 'A whale calf is wedged in the tide-mill's race there. The gauger means to boil it for lamp-oil, and the miller would sooner see it swim.'",
@@ -1252,7 +1252,7 @@
    "skyline": "a ridge-top town under a long grey shape that is not a cloud, hung from a church spire",
    "far": "a drift-whale hangs by its lip from a church spire on a ridge, and sinks a house-height each dusk",
    "lead": {
-    "seen": "A carter on the green is selling whale-oil by the jug. He says it came off a whale that fell out of the sky.",
+    "seen": "A carter on {heart} is selling whale-oil by the jug. He says it came off a whale that fell out of the sky.",
     "ask": "merchant",
     "about": "the carter's whale-oil",
     "says": "'From Exall, up on the Brackmoor,' says {who}. 'A drift-whale came down out of the cloud there and hangs by its lip from the church steeple. It sinks a house-height every dusk.'",
@@ -1476,7 +1476,7 @@
    "skyline": "a white floor to the end of sight, and on it a sail with no sea under it",
    "far": "a baker waits on a dry quay with a crock of living bread, for a sloop to sail it over the salt",
    "lead": {
-    "seen": "A carter on the green is selling loaves at a price nobody here will pay. He says they are going south, to a town that has no bread.",
+    "seen": "A carter on {heart} is selling loaves at a price nobody here will pay. He says they are going south, to a town that has no bread.",
     "ask": "merchant",
     "about": "the carter's dear loaves",
     "says": "'For Corsey, over the Pan,' says {who}. 'Their bread died nineteen days ago. Their Master Baker waits at Maing with a crock of new starter, for a land-sloop and a pair of good ears.'",

@@ -45,7 +45,7 @@ describe('the town\'s leads', () => {
       const l = c.lead!;
       expect([c.id, l.says.includes('{who}')]).toEqual([c.id, true]);
       for (const text of [l.seen, l.says]) {
-        const load = ClauseLoad.said([text.replaceAll('{who}', 'Finnan')]);
+        const load = ClauseLoad.said([text.replaceAll('{who}', 'Finnan').replaceAll('{heart}', 'the green')]);
         expect([c.id, load.sentences <= 3, load.heavy]).toEqual([c.id, true, []]);
         expect([c.id, /\b(someone|something)\b/i.test(text)]).toEqual([c.id, false]);
       }

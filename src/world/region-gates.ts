@@ -1,6 +1,7 @@
 import type { Region, Settlement } from './region-writer';
 import { KyrTemplates } from './kyr-template';
 import { TownReturn } from './town-return';
+import { Foundings } from './founding';
 import { Provinces, type Province } from './provinces';
 import { RegionGeography } from './region-geography';
 import { RegionRoads } from './region-roads';
@@ -36,17 +37,18 @@ export class RegionGates {
   }
   // What the reference game's town gives of the provinces once the company is back from the deep (the owner, 1
   // December, loosening RegionBorders.rumour's "hears of nothing out in the country but its old woods" for this town
-  // only): one lead for each province that has one (countries.json's lead), seen on the green and asked of one of the
+  // only): one lead for each province that has one (countries.json's lead), seen on its heart and asked of one of the
   // town's three, which tells the province's heard fact and gives the aim of its way in (data/generation/town/
   // notice.kyrt's returnlead). One at a time, the nearest by the road first, each once the way in of the one before has
   // been reached. Set down with the first return (TownReturn), whose meeting it reads.
   static leads(region: Region, s: Settlement): string[] {
-    const q = JSON.stringify, t = s.id, led = this.nearest(region, s).filter(p => Provinces.country(p.country).lead);
+    const q = JSON.stringify, t = s.id, heart = Foundings.of(region, region.settlements.indexOf(s)).heart;
+    const led = this.nearest(region, s).filter(p => Provinces.country(p.country).lead);
     return led.flatMap((p, i) => {
       const lead = Provinces.country(p.country).lead!, room = Provinces.room(p.country), who = `${t}_${lead.ask}`;
       const prev = led[i - 1], after = prev ? ` and been(party, ${Provinces.room(prev.country)})` : '';
       return KyrTemplates.group(TownReturn.template, 'returnlead', { t, id: `${room}_lead`, room, who, beyond: `${room}_beyond`,
-        after, gives: i ? '' : ' Give map to actor.', seen: q(lead.seen), title: q(`Ask {${who}} about ${lead.about}`),
+        after, gives: i ? '' : ' Give map to actor.', seen: q(lead.seen.replaceAll('{heart}', heart)), title: q(`Ask {${who}} about ${lead.about}`),
         says: q(lead.says.replaceAll('{who}', `{${who}}`)), aim: q(lead.aim ?? `Take the road to ${p.name}.`) },
       'town leads');
     });

@@ -325,7 +325,7 @@
 // its way in {room} on the map, and the company's aim is to go there ({!aim}). The first lead is given with a map of
 // the district ({gives}): the way in is across the country, which is the map's to cross (HexBoundary), and the map is
 // earned by a map carried (Earned), so that the aim leads there. {t} the town's id; {id} the lead's;
-// {!seen} what is seen on the green; {!title} what is asked.
+// {!seen} what is seen on its heart (the green, or a landing: its founding's); {!title} what is asked.
 --- returnlead
   Relation {id}_led(group).
   Entity {id}_seen: fact {!seen}.

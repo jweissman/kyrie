@@ -41,8 +41,9 @@ export interface Country {
   // first country's coast toward the Eastern Ocean; see WorldShape).
   shore?: boolean;
   // What the reference game's town gives of a province once the company is back from the deep (see RegionGates.leads):
-  // what is seen on its green (seen), whom it is asked of there (ask: one of its three, innkeeper, merchant or priest),
-  // what is asked about (about), what they say ({who} the one asked), and the aim it gives (aim, else the road there).
+  // what is seen on its heart (seen; {heart} the heart, a green or a landing, as its founding names it), whom it is
+  // asked of there (ask: one of its three, innkeeper, merchant or priest), what is asked about (about), what they say
+  // ({who} the one asked), and the aim it gives (aim, else the road there).
   lead?: { seen: string; ask: 'innkeeper' | 'merchant' | 'priest'; about: string; says: string; aim?: string };
 }
 type Beyond = NonNullable<Region['beyond']>[Side];
