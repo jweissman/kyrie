@@ -36,6 +36,13 @@
     "exports": [
      "factor"
     ]
+   },
+   "lead": {
+    "seen": "Two dalesmen are loading a cart on the green with lamp-oil, all the store will sell them.",
+    "ask": "merchant",
+    "about": "the dalesmen's lamp-oil",
+    "says": "'For Merrowdale, up the north road,' says {who}. 'They keep lamps lit all night under the ridge there, against the thing that walks its crest. The steward has posted forty crowns to have it laid.'",
+    "aim": "Take the north road to Merrowdale."
    }
   },
   {
@@ -256,6 +263,13 @@
    "after": {
     "talk": "The east road's news of Tessary has gone from soldiers walking into the sea to a quarrel about paper. Nobody can say who has the note, only that somebody does.",
     "told": "{keeper} hears you out, the legions and the sea-walkers and the note, and is quiet while the lamp is trimmed. 'They stopped walking into the sea,' {keeper} says. 'That much came up the east road. The rest came as a quarrel about paper, and I never could follow a quarrel about paper.' {keeper} thinks. 'An eel-wife used to put up a notice about her boy. I am told it has come down. Whether because she has her answer, no one would say.'"
+   },
+   "lead": {
+    "seen": "A pair of soldier's boots stands on the shrine's step, set neatly side by side.",
+    "ask": "priest",
+    "about": "the boots on the shrine's step",
+    "says": "'A woman from Tessary left them,' says {who}. 'Her son came home from the war and walked into the sea at the ebb, barefoot, in step with eleven others. She asked the gods where he went.'",
+    "aim": "Take the east road to Tessary on the Ossel."
    }
   },
   {
@@ -306,6 +320,13 @@
       "told": "{keeper} hears you out about the Kindling and the almanacks and the year of ash, and gets up to put another log on, which is not necessary. 'Three thousand,' {keeper} says. 'On a fire. After they had learned to speak.' {keeper} stands with the poker in one hand. 'I burned my father's letters when he died, and I have not stopped being sorry,' {keeper} says. 'It never occurred to me to ask them first.'"
      }
     }
+   },
+   "lead": {
+    "seen": "A broadside is pasted to the shrine's doorpost. Its print has moved since the morning.",
+    "ask": "priest",
+    "about": "the broadside on the doorpost",
+    "says": "'It came up from Calamy in a binder's bale,' says {who}. 'The books there have begun to talk. They burn the old almanacks at the Kindling, and this year nobody knows whether they should.'",
+    "aim": "Go east to Calamy, at the mouth of the Calam."
    }
   },
   {
@@ -501,6 +522,13 @@
    "after": {
     "talk": "The talk from the north of the country is that something has changed in the Lull, and the carters of Sixways cannot agree whether for better.",
     "told": "{keeper} hears you out about the Lull, the stone and the bridge and the Watching, and is quiet a while. 'One day in seven,' {keeper} says at last. 'I've often thought I could do with that.' Then, after a moment: 'Or maybe not. Maybe I'd mean too little of it.'"
+   },
+   "lead": {
+    "seen": "A pedlar's handcart stands on the green. On it is a bolt of good cloth, half of it unravelled into loose thread.",
+    "ask": "innkeeper",
+    "about": "the unravelled cloth",
+    "says": "'Lull cloth,' says {who}. 'It is woven past Sixways, up in the north, in a valley you can walk into one day in seven. Whatever is made there without meaning it comes apart at sunset.'",
+    "aim": "Go north past Sixways, to the way into the Lull."
    }
   },
   {
@@ -596,7 +624,14 @@
     "meadow",
     "fen",
     "heath"
-   ]
+   ],
+   "lead": {
+    "seen": "A glazier's cart crosses the green with one pane uncrated, painted with a rose of four petals.",
+    "ask": "merchant",
+    "about": "the painted pane",
+    "says": "'Sennet glass,' says {who}. 'The Rector there has proclaimed a Grand Tour, the first in two hundred years. Whoever brings her the four petals of the Rose goes first through a door that opens on anywhere.'",
+    "aim": "Go east to Sennet, on the coast."
+   }
   },
   {
    "id": "quittance",
@@ -904,7 +939,14 @@
    "rumour": "'East, along the sea-bank,' says {keeper}, 'there's an eel town called Quillet on the washes, where the sea stands higher than the fields. Their church tower has no bell in it, and the bell-founder they have sent for has no metal to cast another. Word from Dun Rì is that the succession is open and the Ash is advancing. Perpetua Sount says the missing bell matters more than a claimant's seal while the sea stands above the fields.'",
    "heard": "East along the sea-bank lies Quillet on the washes, an eel town under a sea higher than its fields. Its church tower has no bell, and its bell-founder no metal. The Rì's succession is open as the Ash advances. Perpetua Sount says the missing bell matters more than a claimant's seal.",
    "skyline": "a church tower with no bell over flat shining washes, and the sea above them",
-   "far": "an eel town under a sea higher than its fields has a bell-founder and no bell"
+   "far": "an eel town under a sea higher than its fields has a bell-founder and no bell",
+   "lead": {
+    "seen": "A bell-founder's wagon stands on the green with an empty mould on it. Its driver is asking at every door for old bronze.",
+    "ask": "merchant",
+    "about": "the bell-founder's wagon",
+    "says": "'She is bound for Quillet on the washes,' says {who}. 'Their church tower has lost its bell, and she has no metal to cast another. I sold her two candlesticks.'",
+    "aim": "Go east along the sea-bank to Quillet."
+   }
   },
   {
    "id": "hexworth",
@@ -1095,7 +1137,14 @@
    "rumour": "'East, down the loch road,' says {keeper}, 'there's a tide-mill at Tolt with a whale calf wedged in its race. The Rì's gauger is on his way with a copper to boil it. Word from Dun Rì is that the succession is open and the Ash is advancing. Mabet says no gauger may boil the whale calf before the mill has its wheel back.'",
    "heard": "East at the head of a sea-loch lies Tolt, whose tide-mill has stood still eleven days with a whale calf in its race. The Rì's succession is open as the Ash advances. Mabet says no gauger may boil the whale calf before the mill has its wheel back.",
    "skyline": "a long grey sea-loch shut by a bar of pale sand, and a great mill-wheel standing still",
-   "far": "a whale calf is wedged in a tide-mill's race at the head of a sea-loch"
+   "far": "a whale calf is wedged in a tide-mill's race at the head of a sea-loch",
+   "lead": {
+    "seen": "A dray stands at the trough on the green with a copper on it, big enough to boil a cow in.",
+    "ask": "innkeeper",
+    "about": "the copper on the dray",
+    "says": "'The Rì's gauger's, bound for Tolt on the sea-loch,' says {who}. 'A whale calf is wedged in the tide-mill's race there. The gauger means to boil it for lamp-oil, and the miller would sooner see it swim.'",
+    "aim": "Go east to Tolt, on the sea-loch."
+   }
   },
   {
    "id": "wetdrusilla",
@@ -1145,7 +1194,14 @@
    "rumour": "'North, up on the Brackmoor,' says {keeper}, 'there's a ridge town called Exall with a whale hung on its church. A drift-whale, come down out of the high cloud in the night, by the lip on the steeple, and it sinks a house-height every dusk. Word from Dun Rì is that the succession is open and the Ash is advancing. Judith Sowden says the falling whale is no omen any claimant can order away.'",
    "heard": "North on the Brackmoor lies Exall, three hundred people on a ridge, with a drift-whale hung by its lip from the steeple of St Ebba's. It sinks a house-height each dusk. The Rì's succession is open as the Ash advances. Judith Sowden says the falling whale is no omen any claimant can order away.",
    "skyline": "a ridge-top town under a long grey shape that is not a cloud, hung from a church spire",
-   "far": "a drift-whale hangs by its lip from a church spire on a ridge, and sinks a house-height each dusk"
+   "far": "a drift-whale hangs by its lip from a church spire on a ridge, and sinks a house-height each dusk",
+   "lead": {
+    "seen": "A carter on the green is selling whale-oil by the jug. He says it came off a whale that fell out of the sky.",
+    "ask": "merchant",
+    "about": "the carter's whale-oil",
+    "says": "'From Exall, up on the Brackmoor,' says {who}. 'A drift-whale came down out of the cloud there and hangs by its lip from the church steeple. It sinks a house-height every dusk.'",
+    "aim": "Go north onto the Brackmoor, to Exall."
+   }
   },
   {
    "id": "romance",

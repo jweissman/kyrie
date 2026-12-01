@@ -1,4 +1,6 @@
-import type { Region } from './region-writer';
+import type { Region, Settlement } from './region-writer';
+import { KyrTemplates } from './kyr-template';
+import { TownReturn } from './town-return';
 import { Provinces, type Province } from './provinces';
 import { RegionGeography } from './region-geography';
 import { RegionRoads } from './region-roads';
@@ -31,5 +33,43 @@ export class RegionGates {
   private static rumour(region: Region, p: Province): string[] {
     return RegionBorders.rumour({ room: Provinces.room(p.country), way: `the road to ${p.name}`, seat: p.gate.seat },
       Provinces.country(p.country), region);
+  }
+  // What the reference game's town gives of the provinces once the company is back from the deep (the owner, 1
+  // December, loosening RegionBorders.rumour's "hears of nothing out in the country but its old woods" for this town
+  // only): one lead for each province that has one (countries.json's lead), seen on the green and asked of one of the
+  // town's three, which tells the province's heard fact and gives the aim of its way in (data/generation/town/
+  // notice.kyrt's returnlead). One at a time, the nearest by the road first, each once the way in of the one before has
+  // been reached. Set down with the first return (TownReturn), whose meeting it reads.
+  static leads(region: Region, s: Settlement): string[] {
+    const q = JSON.stringify, t = s.id, led = this.nearest(region, s).filter(p => Provinces.country(p.country).lead);
+    return led.flatMap((p, i) => {
+      const lead = Provinces.country(p.country).lead!, room = Provinces.room(p.country), who = `${t}_${lead.ask}`;
+      const prev = led[i - 1], after = prev ? ` and been(party, ${Provinces.room(prev.country)})` : '';
+      return KyrTemplates.group(TownReturn.template, 'returnlead', { t, id: `${room}_lead`, room, who, beyond: `${room}_beyond`,
+        after, gives: i ? '' : ' Give map to actor.', seen: q(lead.seen), title: q(`Ask {${who}} about ${lead.about}`),
+        says: q(lead.says.replaceAll('{who}', `{${who}}`)), aim: q(lead.aim ?? `Take the road to ${p.name}.`) },
+      'town leads');
+    });
+  }
+  // The provinces, the nearest to a town of the country first: by the roads to the town each way in's road leaves
+  // from, and that road.
+  static nearest(region: Region, s: Settlement): Province[] {
+    const atlas = RegionGeography.atlas(region), home = region.settlements.indexOf(s);
+    const hours = new Map<number, number>([[home, 0]]), open = [home];
+    while (open.length) {
+      open.sort((a, b) => hours.get(a)! - hours.get(b)!);
+      const at = open.shift()!;
+      for (const w of atlas.ways.filter(x => x.start === at || x.end === at)) {
+        const to = w.start === at ? w.end : w.start, h = hours.get(at)! + w.hours;
+        if (h < (hours.get(to) ?? Infinity)) { hours.set(to, h); open.push(to); }
+      }
+    }
+    return [...region.provinces ?? []].sort((a, b) => this.far(region, hours, a) - this.far(region, hours, b)
+      || (a.country < b.country ? -1 : 1));
+  }
+  // A way in's hours from the town: to the town its road leaves from, and that road.
+  private static far(region: Region, hours: Map<number, number>, p: Province): number {
+    const from = region.settlements.indexOf(RegionBorders.from(region, p.gate.seat, p.gate.road));
+    return (hours.get(from) ?? Infinity) + p.gate.road.hours;
   }
 }

@@ -5,16 +5,15 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 588 pins (557 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 898 live rows, 301 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 590 pins (559 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 898 live rows, 302 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
 ### Scenes and their acts
 
-- **Acts offered in a scene** · represented · 8 met · 3 wanted · 2 defects
+- **Acts offered in a scene** · represented · 6 met · 2 wanted · 2 defects
   - requirement OR-1102 P2: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target>…
   - requirement OR-2966 P2: In someone's own store or house, they are among the four: standing in Cedric's store (s0) the four…
-  - requirement OR-5446 P2: The aim to take up gives its place when passed over turn after turn: "Ask Finnan" stood first in…
 - **Looking, searching and reading a place** · represented · 1 met · 8 wanted · 4 defects
   - ○ a second look or search at a place gives something its first look did not
   - ○ every layer (world, country, region, hex, building) has its icon, shown where it is named
@@ -216,7 +215,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-344 P2: Journeys over known ways: the capability as its pins hold it (the land is revealed as a journey…
   - requirement OR-1540 P3: What is left blank in the reference game's first level, after the way on was marked (OR-1502):…
   - direction OR-1912 P3: In play only the barrow's counterweight makes a place below sure. The ropes (the dead-shaft, the…
-- **Wayfinding and bearings** · represented · 6 met · 10 wanted · 10 defects
+- **Wayfinding and bearings** · represented · 6 met · 10 wanted · 11 defects
   - ○ a strategic map of countries above the hex map, and a hex view of the places within a hex
   - ✓ as a mage: led on from the first level, never twice between two rooms with nothing changed
   - ✓ as a monk: led on from the first level, never twice between two rooms with nothing changed
@@ -392,7 +391,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Trade
 
-- **Markets and prices** · represented · 9 met · 15 wanted · 2 defects
+- **Markets and prices** · represented · 6 met · 14 wanted · 2 defects
   - ✓ leads a trader with Trade only for a trade worth making, draws nothing dearer than the purse
   - requirement BO-12 P1: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over…
   - requirement OR-1440 P1: Five expeditions on the reference seed prepare and go about much the same way (the economy…
@@ -408,7 +407,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement PV-01 P2: **The Alchemist:** collect three plants, experiment, discover a preparation, reproduce it, use or…
   - direction WD-04 P2: No price follows a country's want: a merchant's stock and prices are by trade, the same wherever…
   - requirement OR-2963 P2: A store's trade leads with what it sells, not with selling what the company wields and wears: at…
-  - requirement OR-5443 P1: Something in the first town worth saving for, that changes the next expedition: over five…
 
 ### Character development, charms and the Book
 
@@ -557,7 +555,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2160 P3: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the…
   - requirement OR-2163 P3: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the…
   - requirement OR-2590 P3: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census)…
-- **Adventures and their endings** · represented · 24 met · 25 wanted · 3 defects
+- **Adventures and their endings** · represented · 26 met · 26 wanted · 3 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -574,6 +572,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is the keeper's to tell, the town's to give, and rung before dark it calls them home
   - ✓ without a bell, a fire brings most of them home; with neither, the dark
   - ✓ draws its bell, its people and its gifts by the country, the same for the same staging
+  - ✓ after the first return, a sign on the green is asked of one person, and its aim leads a life into the province
+  - requirement OR-5600 P2: A lead from the first town for every province: eight of the forty-five have one (countries.json's…
   - requirement AI-07 P1: Cold play on the branch: one of three blind players entered a new module; none played one to an…
   - requirement OR-1783 P2: A returning name is not a returning person (ES-F02): the Empty Seat's Gosse, Tallis, Bet or Agnes…
   - direction OR-2105 P2: The adventures are not yet consequential situations: the owner's study, with the intervention…
@@ -1147,7 +1147,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 42 met · 32 wanted · 32 defects
+- **Rows, lenses and the frame** · represented · 42 met · 32 wanted · 33 defects
   - ✓ is hinted by the engine, every page of the Book alike
   - ✓ lays the paper under the whole window, no dark table, no glass and no leaf laid on it
   - ✓ sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type
@@ -1210,7 +1210,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 122 met · 7 wanted · 7 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 123 met · 8 wanted · 6 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1226,16 +1226,16 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ lays out her leader painted, the hands face down and the company's black card, with the tricks as pips
   - ✓ lays out creation's five black cards, the one considered bright
   - ✓ is a row of Options in the Spectrum's dress alone, its first value the default
-  - ✓ reads the ink from the moment alone: the same moment the same ink, every time
-  - ✓ gives the ink of the light, the weather, a lamp, the land and the danger
-  - ✓ dresses a painting's screen in its ink, the paper black and nothing else
+  - ✓ draws a painting by the moment alone: the same moment the same table, every time
+  - ✓ never makes a colour lighter by the light, and keeps every cell's BRIGHT
+  - ✓ gives each land its few colours, fewer the deeper below
   - ✓ gives the words no hue under any mode: the stylesheet reads none of them
   - ✓ draws the row taken in BRIGHT inverse, its line full at once
   - ✓ draws every other row held in the dim ink, its bar the normal colour, outweighing the painted page's fade
   - ✓ takes a held row by Enter again as a hold takes it, committed first
   - ✓ takes nothing while the screen is held for the engine's answer
-  - ✓ keeps none of a painting's own colours: one ink on black, and only the weather between
-  - ✓ carries the night in 8-bit steps, the ink keeping part of its hue, moody and never one blue
+  - ✓ keeps a painting's own colours for each cell, and only the painting asks for them
+  - ✓ carries the night in 8-bit steps, each colour keeping its hue, moody and never one blue
   - ✓ draws the Atlas's indicator a gradient of its opportunities' colours, flowing slowly, on the bar alone
   - ✓ draws the backdrop it is hinted: the embers where the engine says embers, none elsewhere
   - ✓ rises a whole cell a tick, slowly, between the status line and the console line, never on the words' lines
@@ -1243,12 +1243,13 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ fixes each region by the grid, never by its words: more foes, a longer log and a lit row move no box
   - ✓ draws the foes, the actions and the log each from the engine's rows
   - ✓ lights the foe the lit row is aimed at, as the engine's row names it
-  - ✓ draws one ink on one paper, every pixel the one or the other, whatever the painting's hues
-  - ✓ diffuses a grey to its share of ink, never a grid over the darks
-  - ✓ stretches a dark painting to its own range, its lights reaching the ink and its dark still black
-  - ✓ leaves the screen a likeness does not reach paper, and out of the stretch
-  - ✓ draws a screen far cheaper than the hue filter it replaced
+  - ✓ gives each 8×8 cell its ink and paper, of one brightness, every pixel one of the two
+  - ✓ mixes a cell's two colours by the 2×2 dither, the nearer of them flat
+  - ✓ lets a cool region of a warm painting reach blue, where without the pre-pass it is black and white
+  - ✓ keeps a dark warm painting's dark black, never a field of blue
+  - ✓ filters a screen in a few milliseconds once warm
   - ✓ fills a screen of any whole number of cells, as large as the page, and refuses one of part cells
+  - ✓ is warmed on a small screen of its own and gives the same screen after
   - ✓ is half again as tall as it was, its sprite's canvas the shape of its box
   - ✓ is two settings of Options in the Spectrum's dress: Music off the first time, Sound on
   - ✓ hears a door, steps, coin and a page by what changed, and a fight's blows by what the engine says of them
@@ -1319,9 +1320,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ makes night by the attributes, from the edges in, never by an alpha
   - ✓ flashes nothing: no pixel or cell lighter for the weather than the painting under it
   - ✓ sounds the same hint: rain and wind on the noise, thunder in a storm, the music thinned by night
-  - ✓ rains on a painting's ink in few slow drops that drag the pixels above them down
+  - ✓ rains on a painting's own colours in few slow drops that drag the colours above them down
   - direction OR-2222 P3: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five…
   - requirement OR-2414 P3: The Spectrum leaves an authored campaign's company page and the campaigns for testing (?campaign=,…
+  - requirement OR-2419 P3: The Spectrum's painting filter takes 20 to 36 ms for the first painting of a visit (a cold JIT)…
   - requirement OR-2535 P3: The game is silent: the owner's arcadia tracks (28, untagged, likely their own) are unassigned to…
   - direction OR-2800 P3: The painted page draws trade, a fight and the character in pages of their own; the Spectrum draws…
   - direction OR-2721 P3: The painted page's fight stacks both sides' cards, draws the latest blow large and keeps the whole…
@@ -1330,7 +1332,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 17 met · 21 wanted · 19 defects
+- **Narration** · represented · 17 met · 21 wanted · 18 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1417,9 +1419,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Pace and pressure
 
-- **Pacing that breathes: quiet, preparation and watching that set up tension and payoff** · represented · 2 met · 2 wanted · 0 defects
+- **Pacing that breathes: quiet, preparation and watching that set up tension and payoff** · represented · 1 met · 1 wanted · 0 defects
   - direction OR-3187 P3: Moments of quiet, tension and payoff measured as a rhythm: ordinary travel, preparation and…
-  - direction OR-5445 P2: Fewer turns with nothing new: in 280 of the repetition census's 441 turns the company learns no…
 - **When to press on and when to pull back, plain on the page** · represented · 1 met · 1 wanted · 0 defects
   - requirement OR-3169 P2: Knowing when to press on vs. pull back, outside a fight: the page and the situation make it clear…
 - **What is shifting surfaced when causes collide, without flattening them** · represented · 1 met · 1 wanted · 0 defects
@@ -1547,7 +1548,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-4544 P1: The start's seam: what of the country is written from who comes, moved to the company's own module…
   - requirement OR-4970 P2: A life taken up into a prepared country installs its company in 0.6 to 0.7 s, over the 0.5 s…
 - **Starts that agree: fresh, made ahead or resumed, on the same facts and rules** · represented · 1 met · 0 wanted · 0 defects
-- **State that does not fit refused or mended cleanly: an old save, a stale act, a mismatched module set** · represented · 5 met · 0 wanted · 0 defects
+- **State that does not fit refused or mended cleanly: an old save, a stale act, a mismatched module set** · represented · 5 met · 0 wanted · 1 defects
 
 ### The engine
 

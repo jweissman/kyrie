@@ -85,7 +85,8 @@ export class RegionBorders {
     const lines = [...this.kyr('heard', { id, heard: q(beyond.heard), room: b.room }), ...this.ways(id, beyond),
       ...beyond.notice ? this.notice(b, beyond, region) : []];
     // Not asked of in the reference game's town, which hears of nothing out in the country but its old woods (the
-    // owner, 26 November: no "incredibly specific questions about the world" before anything grounds them).
+    // owner, 26 November: no "incredibly specific questions about the world" before anything grounds them); it gives
+    // one grounded lead to each province once the company is back from the deep, and only so (RegionGates.leads).
     for (const s of ReferenceSettlement.others(region)) {
       const keeper = `${s.id}_innkeeper`, about = beyond.topic ?? b.way;
       const directions = s === seat ? '' : ` '${seat.name} is where ${b.way} goes out from,' {${keeper}} adds.`;

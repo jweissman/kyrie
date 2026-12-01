@@ -53,6 +53,26 @@ Feature: Adventures and their endings
     In: the Short-Handed Passage, staged
     Test: draws the vessel, the trouble and the pay by the country, the same for the same staging
 
+  Scenario: after the first return, a sign on the green is asked of one person, and its aim leads a life into the province
+    Spec: test/features/world/the-town-leads-out.pin.test.ts
+    In: World › The town leads out
+    Test: after the first return, a sign on the green is asked of one person, and its aim leads a life into the province
+
+  Scenario: on s0 writes one for each province that has one, nearest first, each read only after the first return
+    Spec: test/small/town-leads.test.ts
+    In: the town's leads
+    Test: on s0 writes one for each province that has one, nearest first, each read only after the first return
+
+  @OR-5600 @P2 @requirement
+  Scenario: A lead from the first town for every province
+    Wanted: A lead from the first town for every province: eight of the forty-five have one (countries.json's lead,
+      RegionGates.leads); the rest are reached only by wandering | the owner, 1 December (one grounded lead per province)
+    Status: open (1 Dec)
+    How: each province's lead written in its own voice from its docs (data/adventures/<id>/, doc/adventures/<id>/):
+      what is seen on the green, whom of the three it is asked of, three sentences at most; held by
+      test/small/town-leads; Leaven's (The Mild Intention, integrate2-1201) once it lands
+    When: M22-beta, World
+
   @AI-07 @P1 @requirement
   Scenario: Cold play on the branch
     Wanted: Cold play on the branch: one of three blind players entered a new module; none played one to an ending or

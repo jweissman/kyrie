@@ -28,6 +28,8 @@ export interface TallyTown {
   // The second expedition's people (TownReturn): the overdue delver's name, the Company's hand's (she), the town's
   // people and the hand's calling.
   overdue?: { lost: string; hand: string; folk: string; calling: string; undead?: (species: string) => boolean };
+  // What the town gives of the country's provinces once the first return is met (RegionGates.leads).
+  leads?: string[];
 }
 export class TownTally {
   static readonly template = KyrTemplates.parse(text);

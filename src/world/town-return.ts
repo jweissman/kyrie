@@ -11,7 +11,7 @@ import type { TallyBand, TallyTown } from './town-tally';
 // one of two things to go after him (its hand, or the shrine-keeper's blessing against the dead); and the way down
 // walked is chalked on the board, made sure, so that the second expedition goes down to it in one act.
 export interface ReturnTown extends Pick<TallyTown, 't' | 'keeper' | 'keeperName' | 'house' | 'priest' | 'priestName'
-  | 'layout' | 'bands'> {
+  | 'layout' | 'bands' | 'leads'> {
   co: string;
   // The overdue delver's name and the Company's hand's (she), the town's people and the hand's calling; and whether a
   // kind of creature is of the dead, as the catalog has it (DeepSites.undead).
@@ -34,7 +34,9 @@ export class TownReturn {
       ...this.put(values, 'hail'),
       ...at.bands.filter(b => this.dead(at, b)).flatMap(b => this.put(values, 'dead', this.band(at, b))),
       ...this.comers(at).flatMap(b => this.put(values, 'warn', { ...this.band(at, b),
-        beyond: `${at.layout.levels[0]!.id}_beyond` }))];
+        beyond: `${at.layout.levels[0]!.id}_beyond` })),
+      // And from then, what the town gives of the country's provinces (RegionGates.leads), which reads the meeting.
+      ...at.leads ?? []];
   }
   // Who comes in on the first level while the company is up (DeepTime's first newcomers): what the second expedition
   // meets on the way down, told in the town before it goes (OR-4291).

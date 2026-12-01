@@ -20,6 +20,7 @@ import { RegionRecruits } from './region-recruits';
 import { Draw } from './land/draw';
 import { Communities } from './community/community';
 import { ReferenceSettlement } from './reference-settlement';
+import { RegionGates } from './region-gates';
 import { RegionWoods } from './region-woods';
 import { WoodsCounsel } from './deep/woods-counsel';
 import { RegionWeather } from './region-weather';
@@ -209,7 +210,8 @@ export class RegionUndertown {
       ledge: at.site.id, layout, bands: TownTally.bands(ModuleSource.text(at.deep), layout),
       lost: new Draw(`${key}:lostas`).chance(0.5) ? [lost.handshe, lost.handhe] : [lost.handhe, lost.handshe],
       overdue: { lost: party.handhe, hand: party.handshe, folk, calling: RegionRecruits.fighting(folk),
-        undead: DeepSites.undead.bind(DeepSites) } });
+        undead: DeepSites.undead.bind(DeepSites) },
+      leads: ReferenceSettlement.is(region, s) ? RegionGates.leads(region, s) : [] });
   }
   // The way down from the vault under the town, past its keeper (the undertown's own: see catacombs).
   // Its Kyr is the author's (data/generation/town/vault.kyrt; OR-2560).

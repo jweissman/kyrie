@@ -1,0 +1,40 @@
+import { describe, expect, it } from 'bun:test';
+import { TwoExpeditions } from '../../support/two-expeditions';
+
+// Feature pins: see test/features/choice/consequence.pin.test.ts. World › The town leads out (the owner, 1 December:
+// the reference town may give one grounded lead per adventure province, seen in town, asked of one person, only after
+// the company's first return from the deep; data/generation/town/notice.kyrt's returnlead, RegionGates.leads). The
+// reference life on s0 (TwoExpeditions): down under the stones and back, met at the board; then on the green a
+// pedlar's cart of Lull cloth, half of it unravelled, which Finnan is asked about. She tells of the Lull, gives the
+// company a map of the district, and its aim is the way in, which a gold-follower is led to, where the Lull is
+// installed (Frontier.province). Before the first return the green shows nothing of it. The trust contracts hold at
+// every turn (MarkTruth, TrustCensus). About eighteen seconds, CI's suite.
+describe('World › The town leads out', () => {
+  it('after the first return, a sign on the green is asked of one person, and its aim leads a life into the province',
+    async () => {
+      const w = await TwoExpeditions.start({ follow: true, census: true });
+      await w.first(); await w.back('main');
+      // The start stays empty: nothing of the province was seen in the town before the first return.
+      expect(w.steps.filter(x => /handcart|Lull/.test(x.told.join(' '))).map(x => x.label)).toEqual([]);
+      w.trip = 'lead';
+      await w.to('green');
+      expect(w.said()).toMatch(/A pedlar[’']s handcart stands on the green/);
+      await w.to('taproom');
+      await w.act('^Ask Finnan about the unravelled cloth');
+      const told = w.steps.at(-1)!.told.join(' ');
+      expect(told).toMatch(/[‘']Lull cloth,[’'] says Finnan/);
+      expect(w.holds('knows', 'party', 'region__gate_lull_beyond')).toBe(true);
+      expect(w.s.aim).toBe('Go north past Sixways, to the way into the Lull.');
+      // A gold-follower: the one row in the aim's gold, else out of the talk; nothing chosen for its words.
+      for (let i = 0; i < 12 && w.at() !== 'region__gate_lull' && !w.wiped(); i++) {
+        const gold = w.rows().find(x => x.aspects.includes('undertaking'));
+        const leave = w.rows().find(x => /^Take your leave/.test(x.label));
+        const next = gold ?? leave;
+        if (!next) { throw new Error(`nothing leads on at ${w.at()}: ${w.rows().map(x => x.label).join(' | ')}`); }
+        await w.say(next.id, next.label);
+      }
+      expect(w.at()).toBe('region__gate_lull');
+      expect(w.campaign.installed).toContain('plull');
+      expect(w.breaches).toEqual([]);
+    }, 600000);
+});

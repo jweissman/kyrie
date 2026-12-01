@@ -316,3 +316,22 @@
   // Said as a clue where they are met, never held behind the arrival's three sentences (Narrator.revealed).
   Entity {t}_ward_{b}_known: fact "{bandup} will not come at one marked with the shrine's ash, and break once half of them are down.".
   Rule {t}_ward_{b} when {t}_blessed(party) and together(party, {b}) and able({b}) and not {t}_let_by({b}) says "{bandup} catch the ash on your brow and draw back. They will not come at you while it is there." teaches {t}_ward_{b}_known { Assert {t}_let_by({b}). }
+// What the reference game's first town gives of the provinces, written by RegionGates (src/world/region-gates.ts:
+// leads) and set down with the first return (src/world/town-return.ts), for each province of the country that has a lead
+// (data/adventures/countries.json; the owner, 1 December: one grounded lead per province, asked of one person, only
+// after the company's first return from the deep, so the start stays empty). One at a time, the nearest first: each is
+// seen on the green once the company has been to the way in of the one before it ({after}). Seen, it can be asked of
+// {who}, who says what the town knows of it ({!says}): the province's heard fact ({beyond}) is known from then, with
+// its way in {room} on the map, and the company's aim is to go there ({!aim}). The first lead is given with a map of
+// the district ({gives}): the way in is across the country, which is the map's to cross (HexBoundary), and the map is
+// earned by a map carried (Earned), so that the aim leads there. {t} the town's id; {id} the lead's;
+// {!seen} what is seen on the green; {!title} what is asked.
+--- returnlead
+  Relation {id}_led(group).
+  Entity {id}_seen: fact {!seen}.
+  Observe {id}_sign at {t}_green as sign when {t}_hail(party){after} and not been(party, {room}) and not {id}_led(party) {!seen} teaches {id}_seen.
+  Topic {id}_ask with {who} {!title} when knows(actor, {id}_seen) and not {id}_led(actor) and not been(actor, {room}) once {
+    Says {!says}.
+    On discuss { Assert knows(actor, {beyond}). Assert {id}_led(actor).{gives} }
+  }
+  Objective {id}_aim when {id}_led(party) and not been(party, {room}) toward {room} {!aim}.
