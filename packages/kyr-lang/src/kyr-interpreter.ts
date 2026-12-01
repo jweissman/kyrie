@@ -1,8 +1,8 @@
-import type { Module, Operator, Signature, WorldState } from './module';
+import type { Module, Signature, WorldState } from './module';
 import { ModuleParser } from './module-parser';
 import { ModuleCompiler } from './module-compiler';
 import { World } from './world';
-import { KyrBound } from './kyr-bound';
+import { Transitions, type Plan, type Transition } from './transition';
 import { KyrRest, type KyrFiring } from './kyr-rest';
 import { ObservationText } from './observation-text';
 import { KyrCoverage } from './kyr-coverage';
@@ -20,8 +20,8 @@ export type KyrChecked = { module: Module; notes: string[] } | { error: string; 
 // - a module begins in the world its Initially changes make, its rules then fired to rest (KyrRest);
 // - an act is offered for each binding of its parameters to the module's entities of their types (an `entity`
 //   parameter takes any) for which its Requires holds and whose changes the world admits (no count past nothing);
-// - an act taken makes its On success changes, bound, as one moment (each If read before any change), then the rules
-//   are fired to rest;
+// - an act taken is its transition committed (Transitions): its On success changes, bound, made as one moment (each If
+//   read before any change), then the rules are fired to rest;
 // - the goal is reached when the module's Goal holds.
 // What only a host can say is not the reference's: an act resolved by a check (Resolve) is never offered, and time,
 // dice, fighters and perception are a host's. The interpreter's only intrinsic is where a thing is, `at(entity,
@@ -30,7 +30,19 @@ export class KyrInterpreter {
   static readonly intrinsic: Signature[] = [{ name: 'at', types: ['entity', 'place'], exclusive: true }];
   // The kinds the language's own forms make: a Place's, and a Company's.
   static readonly kinds = ['place', 'group'];
+  // Each act of the module the reference offers, as a transition (Transitions.ofOperator), made once a module.
+  private static readonly made = new WeakMap<Module, Transition[]>();
+  // What it offers, each with the plan its transition made to offer it, kept for take to commit: the world is fixed.
+  private offers?: { act: KyrAct; t: Transition; plan: Plan }[];
   private constructor(readonly module: Module, readonly world: World) {}
+  private get transitions(): Transition[] {
+    let made = KyrInterpreter.made.get(this.module);
+    if (!made) {
+      made = this.module.actions.filter(a => !a.resolve).map(a => Transitions.ofOperator(a));
+      KyrInterpreter.made.set(this.module, made);
+    }
+    return made;
+  }
   // A module's text read and checked: parsed, its own declarations and the intrinsic joined, and checked as the
   // compiler checks any module.
   static check(text: string): KyrChecked {
@@ -57,30 +69,34 @@ export class KyrInterpreter {
   }
   get reached(): boolean { return this.world.test(this.module.goal); }
   // The acts the world offers, in the order the module writes them.
-  offered(): KyrAct[] {
-    return this.module.actions.filter(a => !a.resolve).flatMap(action => this.bindings(action)
-      .filter(b => this.world.test(action.requires, b)
-        && this.world.admits(action.success.map(c => KyrBound.change(c, b))))
-      .map(binding => ({ id: `${action.id}(${(action.parameters ?? []).map(p => binding[p.name]).join(', ')})`,
-        label: ObservationText.render(action.name, this.world, true, binding), action: action.id, binding })));
+  // Each is a transition's, available where its lifecycle would commit it (Transitions.available).
+  offered(): KyrAct[] { return this.planned().map(o => o.act); }
+  private planned(): { act: KyrAct; t: Transition; plan: Plan }[] {
+    return this.offers ??= this.transitions.flatMap(t => this.bindings(t).flatMap(binding => {
+      const plan = Transitions.plan(this.world, t, binding, {});
+      return 'refused' in plan ? [] : [{ t, plan, act: { id: `${t.id}(${t.parameters.map(p => binding[p.name]).join(', ')})`,
+        label: ObservationText.render(t.name, this.world, true, binding), action: t.id, binding } }];
+    }));
   }
   // An act taken, by its id or its words: the next interpreter, and what it did.
   take(act: string): { next: KyrInterpreter; trace: KyrTrace } {
-    const offered = this.offered(), chosen = offered.find(a => a.id === act || a.label === act);
-    if (!chosen) {
-      throw new Error(`${act} is not offered here; offered: ${offered.map(a => a.id).join(', ') || 'nothing'}`);
+    const offers = this.planned(), offer = offers.find(o => o.act.id === act || o.act.label === act);
+    if (!offer) {
+      throw new Error(`${act} is not offered here; offered: ${offers.map(o => o.act.id).join(', ') || 'nothing'}`);
     }
+    const chosen = offer.act;
     const action = this.module.actions.find(a => a.id === chosen.action)!;
-    const done = this.world.apply(action.success.map(c => KyrBound.change(c, chosen.binding)));
+    // Its transition run through the one lifecycle, then the rules fired to rest.
+    const { world: done, trace } = Transitions.commit(this.world, offer.t, offer.plan);
     const rest = KyrRest.settle(done, this.module.rules ?? []);
     const next = new KyrInterpreter(this.module, rest.world);
-    return { next, trace: { act: chosen.id, changed: done.changes(this.world), fired: rest.fired, reached: next.reached,
+    return { next, trace: { act: chosen.id, changed: trace.changes, fired: rest.fired, reached: next.reached,
       ...action.report ? { said: ObservationText.render(action.report, done, true, chosen.binding) } : {} } };
   }
   // Every binding of an act's parameters to the entities of their types.
-  private bindings(action: Operator): Record<string, string>[] {
+  private bindings(action: Transition): Record<string, string>[] {
     let all: Record<string, string>[] = [{}];
-    for (const p of action.parameters ?? []) {
+    for (const p of action.parameters) {
       const of = this.module.entities.filter(e => p.type === 'entity' || e.type === p.type).map(e => e.id);
       all = all.flatMap(b => of.map(id => ({ ...b, [p.name]: id })));
     }
