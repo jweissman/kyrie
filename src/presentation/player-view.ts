@@ -1,9 +1,8 @@
 import { Crossing } from '../campaign/crossing';
 import { OwnWords } from './own-words';
-import { Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, Discovery, ObservationText,
-  EntityIndex, QueryIndex, KyrObservations } from 'kyr-lang';
+import { Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText,
+  EntityIndex, KyrObservations } from 'kyr-lang';
 import { PartyCapabilities } from '../campaign/party-capabilities';
-import { Nearby } from '../campaign/nearby';
 import type { Campaign } from '../campaign/campaign';
 import type { Operator } from '../campaign/planner';
 import { ActionPresentation, type PublicChoice } from './action-presentation';
@@ -19,6 +18,7 @@ import { CompanyMap } from './company-map'; import { Undertakings } from './unde
 import { ChoiceIds } from '../ui/choice-ids';
 import { PlayerFrame, type FrameRows } from './player-frame';
 import { PlayerRevision, type SessionHolder } from './player-revision';
+import { Presence } from './presence';
 
 export interface SpatialScene {
   ancestry: { id: string; name: string; kind: string }[];
@@ -83,8 +83,7 @@ interface Observed { snapshot?: PlayerSnapshot }
 // legal commands, its own declared effects and combats, NPC actions at its location, and public deadlines.
 export class PlayerView {
   private static readonly ownHidden = ['at', 'distinct', 'within', 'knows', 'assumesFalse', 'mayExamine', 'operates', 'able', 'unladen', 'capable'];
-  static readonly darkness = { id: 'darkness',
-    text: 'It is pitch dark. Without a light you can see nothing.' };
+  static readonly darkness = Presence.darkness;
   static supported(campaign: Campaign): boolean { return campaign.persistent && !!campaign.playerActor; }
   private static actor(campaign: Campaign): string {
     if (!this.supported(campaign)) { throw new Error('No player view for this campaign'); }
@@ -96,10 +95,6 @@ export class PlayerView {
     let labels = this.named.get(presented);
     if (!labels) { labels = new Map([...presented].map(([id, e]) => [id, e.name])); this.named.set(presented, labels); }
     return labels;
-  }
-  // A topic someone can be asked about is spoken, not a thing lying in the room.
-  private static spoken(world: World, source: string): boolean {
-    return world.relatedTo('testimony', source).length > 0;
   }
   private static test(world: World, name: string, ...args: string[]): boolean {
     return world.relates(name) && world.test(ModuleWriter.call(name, ...args));
@@ -133,6 +128,13 @@ export class PlayerView {
     const at = { module: campaign.module, world, ...actor ? { playerActor: actor } : {} };
     return campaign.within(() => this.list(campaign, campaign.operators.applicable(world, actor, new Set(schemas))
       .filter(action => !Crossing.carried(at, action))));
+  }
+  // The rows of these schemas alone, as the frame holds them, grounded through the line the frame's are
+  // (Campaign.offeredOf), so that the frame asked after shares their grounding (OR-5412). An ask only with every act
+  // its informants speak, which word it (OwnWords.unasked: AttentionReads.worded).
+  static some(campaign: Campaign, schemas: ReadonlySet<string>): ReturnType<typeof PlayerView.list> {
+    if (!campaign.running) { return []; }
+    return campaign.within(() => this.list(campaign, campaign.offeredOf(schemas) ?? []));
   }
   private static list(campaign: Campaign, offered: readonly Operator[]) {
     const world = campaign.world, unnamed = Masked.unnamed(world), actor = campaign.playerActor ?? '';
@@ -200,35 +202,10 @@ export class PlayerView {
   private static about(world: World, relation: string, actor: string, entities: Entity[]): Entity[] {
     return EntityIndex.of(entities).ordered(world.related(relation, actor).map(r => r.args[1]!));
   }
-  // What could be present at a place, to be looked at more closely: whatever is at it or mounted there, any door,
-  // anyone guarding a way, and anything inside something.
-  private static nearby(world: World, place: string): Set<string> {
-    const near = new Set<string>();
-    // Mounted only where a module declares it (MT-25: read in every world, where none had, as an undeclared nothing).
-    for (const name of ['at', ...world.relates('mounted') ? ['mounted'] : []]) {
-      for (const r of world.relatedTo(name, place)) { near.add(r.args[0]!); }
-    }
-    for (const name of ['guards', 'inside']) { for (const r of world.related(name)) { near.add(r.args[0]!); } }
-    for (const e of EntityIndex.of(world.module.entities).typed('door')) { near.add(e.id); }
-    return near;
-  }
-  // Someone who stands across a way out of here, barring it, is met from this side of it.
-  private static guarding(world: Campaign['world'], id: string, here: string): boolean {
-    const ways = world.related('guards', id).map(r => r.args[1]);
-    return ways.length > 0 && this.test(world, 'able', id)
-      && ways.some(w => world.related('connects', w!).some(r => r.args[1] === here))
-      && !!QueryIndex.of(world.module, 'watched')
-      && ways.some(w => world.test(ModuleWriter.call('watched', w!)));
-  }
   private static lasting(statuses: { id: string; remaining: number; clock?: string }[]):
     { lasting?: Record<string, number> } {
     const timed = statuses.filter(s => s.clock === 'world-time' && s.remaining > 0);
     return timed.length ? { lasting: Object.fromEntries(timed.map(s => [s.id, s.remaining])) } : {};
-  }
-  // Unable to see here: an unlit place without a light, or one where light dies, without sunlight.
-  private static benighted(world: World, actor: string, place: string): boolean {
-    return QueryIndex.of(world.module, 'benighted') ? world.test(ModuleWriter.call('benighted', actor))
-      : this.test(world, 'unlit', place) && !this.test(world, 'capable', actor, 'light');
   }
   // What the company perceives turns on the player's revision (PlayerRevision: the world and, beside it, the
   // campaign's clock, creatures, log and the aim followed). A page asks it of one revision several times (before a
@@ -272,9 +249,7 @@ export class PlayerView {
     const actor = this.actor(campaign), world = campaign.world, labels = this.labels(campaign);
     const entities = campaign.module.entities, read = campaign.readout;
     const state = { elapsed: read.elapsed, creatures: read.creatures, partyIds: read.partyIds };
-    const at = world.one('at', actor), place = at === undefined ? undefined : ObservationText.entity(world, at);
-    const location = place?.type === 'place' ? place : undefined;
-    const perceiving = this.test(world, 'able', actor), dark = !!location && this.benighted(world, actor, location.id);
+    const standing = Presence.stand(campaign, actor), { location, perceiving, dark } = standing;
     const situations = campaign.installations.length ?
       campaign.installations.map(m => ({ name: m.name, description: m.description ?? '' })) :
       [{ name: campaign.module.name, description: campaign.module.description }];
@@ -285,9 +260,7 @@ export class PlayerView {
       ...(location ? { location: { id: location.id, name: ObservationText.label(world, location.id),
         ...(location.space ? { kind: location.space.kind } : {}) } } : {}),
       ...(location?.space ? { spatial: this.spatial(campaign, actor, location, publicChoices) } : {}),
-      // In an unlit place without a light, what is said here goes unseen; who is here, and what sounds, is heard.
-      observations: perceiving && location ? [...dark ? [this.darkness] : [],
-        ...KyrObservations.read(world, actor, dark, Nearby)] : [],
+      observations: Presence.sensed(standing),
       // Whoever could be here, in the module's order: not every entity there is.
       present: perceiving && location && !narrow ? this.present(campaign, actor, location.id, dark) : [],
       items: state.creatures.filter(c => state.partyIds.includes(c.id)).flatMap(c =>
@@ -336,16 +309,9 @@ export class PlayerView {
   }
   // Whoever and whatever is here to be looked at more closely, in the module's order: not every entity there is.
   private static present(campaign: Campaign, actor: string, here: string, dark: boolean): PresentEntity[] {
-    const world = campaign.world, discovery = Discovery.supported(campaign.module);
     // Someone whose role turns on what holds is who they are now (see ObservationText.presented).
-    const now = ObservationText.presented(world);
-    return EntityIndex.of(campaign.module.entities).ordered(this.nearby(world, here)).filter(e => e.id !== actor
-      && e.type !== 'place' && (!dark || e.type === 'group') && KyrObservations.noticed(world, e.id, actor)
-      && (this.test(world, 'at', e.id, here) || (world.relates('mounted') && this.test(world, 'mounted', e.id, here))
-        || (e.type === 'door' && this.test(world, 'doorHere', e.id, here))
-        || (e.type === 'group' && this.guarding(world, e.id, here))
-        || Nearby.within(world, e.id, here))
-      && (e.type !== 'source' || !discovery || (this.test(world, 'noticeable', e.id) && !this.spoken(world, e.id))))
+    const world = campaign.world, now = ObservationText.presented(world);
+    return Presence.here(campaign, actor, here, dark)
       .map(e => this.entity(campaign, world, e.roles ? now.get(e.id) ?? e : e));
   }
   private static spatial(campaign: Campaign, actor: string, location: Entity,

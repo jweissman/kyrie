@@ -6,6 +6,7 @@ import { PresenceGate } from './presence-gate';
 import { KeptGroundings } from './kept-groundings';
 import { SchemaAsks } from './schema-asks';
 import { HostTransitions } from './host-transitions';
+import { SchemaFamilies } from './schema-families';
 
 type Actors = readonly Pick<CampaignActor, 'id' | 'actions' | 'allActions'>[];
 type Binding = Record<string, string>;
@@ -26,7 +27,10 @@ export class Operators {
   private readonly made = new Map<string, Operator>();
   private static readonly kept = 4096;
   private readonly atoms = new Map<string, Call[]>();
+  // Its schemas filed by what their acts could be done to (OR-5412: what a reader of a few rows grounds).
+  readonly families: SchemaFamilies;
   constructor(readonly module: Module, private readonly actors?: Actors) {
+    this.families = new SchemaFamilies(module);
     this.labels = ActionSchemas.labels(module);
     this.schemas = new Map(module.actions.map(a => [a.id, a]));
     this.types = new Map(module.entities.map(e => [e.id, e.type]));
@@ -53,6 +57,19 @@ export class Operators {
   // actor performs: schemas whose actor parameter it may bind.
   // Of every schema, only those that read what was written since asked again (see KeptGroundings.all).
   applicable(world: World, actor?: string, only?: Set<string>): Operator[] {
+    if (!only) { return this.legal(world, actor, this.performed(actor)); }
+    return this.performed(actor, only)
+      .flatMap(s => this.groundings.of(world, s, actor, this.schemaOps.bind(this, world, s, actor)));
+  }
+  // Of the world played in, those of these schemas alone that applicable(world, actor) would give, in its order: asked
+  // through the same line as the whole (KeptGroundings.all's only), so that the whole asked after shares what they
+  // grounded, and what a write woke of the rest is asked by it (OR-5412). Never of a world only supposed (a fork with
+  // a fact asserted: the line is the world played in's), which applicable's only asks schema by schema.
+  legalOf(world: World, actor: string | undefined, only: ReadonlySet<string>): Operator[] {
+    return this.legal(world, actor, this.performed(actor), only);
+  }
+  // The schemas an actor performs (all of them, for none): schemas whose actor parameter it may bind; of these alone.
+  private performed(actor: string | undefined, only?: ReadonlySet<string>): Operator[] {
     const schemas: Operator[] = [];
     for (const schema of this.schemas.values()) {
       if (only && !only.has(schema.id)) { continue; }
@@ -61,8 +78,7 @@ export class Operators {
       if (actor !== undefined && !ActionSchemas.mayAct(schema, actor, this.actors)) { continue; }
       schemas.push(schema);
     }
-    if (!only) { return this.legal(world, actor, schemas); }
-    return schemas.flatMap(s => this.groundings.of(world, s, actor, this.schemaOps.bind(this, world, s, actor)));
+    return schemas;
   }
   // The one operator of this id, if it is among what applicable(world, actor) would ground: its own schema alone
   // grounded at its own binding (OR-725: an act had grounded every schema of the world to find the one it was asked).
@@ -85,11 +101,12 @@ export class Operators {
   }
   // The schema an operator was grounded from (its own, where it has no parameters).
   schema(op: Operator): Operator | undefined { return this.schemas.get(op.schema ?? op.id); }
-  private legal(world: World, actor: string | undefined, schemas: readonly Operator[]): Operator[] {
+  private legal(world: World, actor: string | undefined, schemas: readonly Operator[], only?: ReadonlySet<string>):
+    Operator[] {
     const ground = this.grounding.bind(this, world, actor);
-    if (actor === undefined) { return this.groundings.all(world, actor, schemas, { ground }); }
+    if (actor === undefined) { return this.groundings.all(world, actor, schemas, { ground, ...only ? { only } : {} }); }
     const closed = this.shut.bind(this, world, actor, PresenceGate.with(world, actor));
-    return this.groundings.all(world, actor, schemas, { ground, closed });
+    return this.groundings.all(world, actor, schemas, { ground, closed, ...only ? { only } : {} });
   }
   // What one schema grounds to (kept from world to world: see KeptGroundings).
   private readonly groundings = new KeptGroundings();

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Arrivals } from '../support/arrivals';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { Travel } from '../../src/session/travel';
+import { ArrivalAttention } from '../../src/presentation/arrival-attention';
 
 // The engine's one account of attention where a journey's leg comes (ArrivalAttention; platform-separation.md's
 // immediate queue, step 2), read from the frame's rows and the projection, Travel's to stop by and the glance's to
@@ -34,6 +35,8 @@ const cases: [string, string, string[], boolean][] = [
 describe('where a leg comes', () => {
   it('asks the player for what the page would, read from the rows and never from a page', async () => {
     const s = await Arrivals.start(), c = s.campaign, seen: unknown[] = [], expected: unknown[] = [];
+    // And the reasons' own rows (OR-5412: AttentionReads) held to the whole frame's verdict at every leg.
+    ArrivalAttention.checking = true; ArrivalAttention.checked.asked = 0; ArrivalAttention.checked.differ.length = 0;
     for (const [passage, to, reasons, stops] of cases) {
       if (to === 'well' && passage === 'p10') { Undertakings.follow(c, 'arrivals__water'); }
       if (to === 'well' && passage === 'p11') { await s.leg('arrivals__riddle'); Arrivals.returning(s); }
@@ -45,7 +48,10 @@ describe('where a leg comes', () => {
       seen.push([to, asks.length > 0, reasons.filter(r => a.reasons.includes(r as never)), a.requiresDecision]);
       expected.push([to, shown.length > 0, reasons, stops]);
     }
+    ArrivalAttention.checking = false;
     expect(seen).toEqual(expected);
+    expect(ArrivalAttention.checked.differ).toEqual([]);
+    expect(ArrivalAttention.checked.asked).toBeGreaterThan(0);
   });
   it('builds no page on a journey whose legs ask nothing', async () => {
     const s = await Arrivals.start();

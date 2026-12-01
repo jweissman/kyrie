@@ -47,11 +47,22 @@ export class CampaignGrounding {
   offered(world: World, player: CampaignActor | undefined, operators: Operators): Operator[] {
     const memo = this.applicable;
     if (memo?.world === world && memo.player === player) { return memo.actions; }
-    const at = { module: operators.module, world, ...player ? { playerActor: player.id } : {} };
-    const actions = operators.applicable(world, player?.id)
-      .filter(action => !player || player.allActions || player.actions.includes(action.schema ?? action.id))
-      .filter(action => !Crossing.carried(at, action));
+    const actions = this.open(world, player, operators, operators.applicable(world, player?.id));
     this.applicable = { world, player, actions };
     return actions;
+  }
+  // Those of offered's of these schemas alone, in its order, the rest not grounded where offered is not worked out
+  // already: grounded through the line offered asks (Operators.legalOf), so that offered asked after shares it.
+  some(world: World, player: CampaignActor | undefined, operators: Operators, only: ReadonlySet<string>): Operator[] {
+    const memo = this.applicable;
+    if (memo?.world === world && memo.player === player) {
+      return memo.actions.filter(a => only.has(a.schema ?? a.id));
+    }
+    return this.open(world, player, operators, operators.legalOf(world, player?.id, only));
+  }
+  private open(world: World, player: CampaignActor | undefined, operators: Operators, actions: Operator[]): Operator[] {
+    const at = { module: operators.module, world, ...player ? { playerActor: player.id } : {} };
+    return actions.filter(action => !player || player.allActions || player.actions.includes(action.schema ?? action.id))
+      .filter(action => !Crossing.carried(at, action));
   }
 }

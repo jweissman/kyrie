@@ -7,6 +7,10 @@ import { Companions } from './companions';
 import { CompanyRecall } from './company-recall';
 import { Knowing } from './knowing';
 import { GlanceLines } from './glance-lines';
+import { AttentionReads } from './attention-reads';
+import { CampaignReading } from './campaign-reading';
+import { PlayerRevision } from './player-revision';
+import { PlayerView } from './player-view';
 
 // Why the player is needed where a journey's leg has come, or why not: one engine-owned reading of attention (the fifth
 // review, 25 November: "a leg without a frame needs an engine-owned account of attention"; platform-separation.md's
@@ -33,16 +37,61 @@ export type AttentionReason =
 // what came on the leg and asked nothing, in the words a stop would have said.
 export interface Attention { requiresDecision: boolean; reasons: AttentionReason[]; stop?: string; passed?: string }
 
+// What the attention reads of the rows: the frame's whole, or the rows of the schemas its reasons read
+// (AttentionReads); what each is done to (PlayerFrame.bound), and each by its command, the first (PlayerFrame.row).
+interface Rows { readonly rows: readonly FrameRow[]; bound: Map<string, string[]>; byId: Map<string, FrameRow> }
+
 export class ArrivalAttention {
-  // What where the company stands asks of the player, read from the frame's rows and what the company knows and
-  // perceives, never from the page. Worked out once a revision.
+  // What where the company stands asks of the player, read from the rows and what the company knows and perceives,
+  // never from the page. Worked out once a revision. Where the revision is not worked out yet (a journey's leg), of
+  // the rows of the schemas its reasons read alone (OR-5412), grounded through the line the whole frame's are, so that
+  // a frame asked after shares them; the whole where a sign, a marvel or someone to fight is here.
   static asks(campaign: Campaign): AttentionReason[] {
-    const frame = PlayerFrame.of(campaign);
-    return frame.reading('arrival attention', () => this.asked(campaign, frame));
+    if (!PlayerRevision.keeping || CampaignReading.held(campaign)) { return this.whole(campaign); }
+    return CampaignReading.derived(campaign, 'arrival attention', [], () => {
+      const reasons = this.indexed(campaign);
+      if (ArrivalAttention.checking) { ArrivalAttention.check(campaign, reasons); }
+      return reasons;
+    });
   }
-  private static asked(campaign: Campaign, frame: PlayerFrame): AttentionReason[] {
+  // The oracle (a spec's): every verdict of the reasons' rows held to the whole frame's, and any difference kept here.
+  static checking = false;
+  static readonly checked = { asked: 0, differ: [] as string[] };
+  private static check(campaign: Campaign, reasons: AttentionReason[]) {
+    this.checked.asked++;
+    const whole = this.whole(campaign);
+    if (whole.join() !== reasons.join()) { this.checked.differ.push(`${whole.join()} != ${reasons.join()}`); }
+  }
+  private static whole(campaign: Campaign): AttentionReason[] {
+    const frame = PlayerFrame.of(campaign);
+    return frame.reading('arrival attention', () => this.asked(campaign, this.read(frame.rows, frame.bound()),
+      () => this.signs(campaign, frame)));
+  }
+  private static indexed(campaign: Campaign): AttentionReason[] {
+    const signs = AttentionReads.signs(campaign);
+    let schemas = AttentionReads.schemas(campaign, signs), rows = this.some(campaign, schemas);
+    // Someone here who could be fought: and what is done to them.
+    const more = campaign.operators.families.on(campaign, this.threats(campaign, rows));
+    if ([...more].some(s => !schemas.has(s))) {
+      schemas = new Set([...schemas, ...more]); rows = this.some(campaign, schemas);
+    }
+    return this.asked(campaign, this.read(rows), () => signs);
+  }
+  // The rows of these schemas as the frame has them; with an ask, what its informants speak, which words it.
+  private static some(campaign: Campaign, schemas: Set<string>): readonly FrameRow[] {
+    const informants = schemas.has('ask')
+      ? (campaign.offeredOf(new Set(['ask'])) ?? []).map(o => o.bindings?.informant ?? '') : [];
+    return PlayerView.some(campaign, campaign.operators.families.worded(schemas, informants));
+  }
+  // The rows given, read as the frame reads its own (PlayerFrame.bound, row).
+  private static read(rows: readonly FrameRow[], bound?: Map<string, string[]>): Rows {
+    return { rows, bound: bound ?? new Map(rows.map(r => [r.choice.id, Object.entries(r.action.bindings ?? {})
+      .filter(([k]) => !PlayerFrame.doer.includes(k)).map(([, v]) => v)])),
+    byId: new Map([...rows].reverse().map(r => [r.choice.id, r])) };
+  }
+  private static asked(campaign: Campaign, frame: Rows, signs: () => string[]): AttentionReason[] {
     const rows = frame.rows, on = ArrivalAttention.on.bind(ArrivalAttention, frame);
-    const bound = new Set([...frame.bound().values()].flat());
+    const bound = new Set([...frame.bound.values()].flat());
     const threats = this.threats(campaign, rows).filter(g => on(g).length > 0);
     const reasons: [AttentionReason, boolean][] = [
       ['threat', threats.length > 0],
@@ -54,14 +103,14 @@ export class ArrivalAttention {
       ['payoff', rows.some(r => this.payoff(campaign, r, frame))],
       ['companion', this.joins(campaign, frame)],
       ['wonder', [...Knowing.marvels(campaign, bound)].some(id => on(id).some(r => r.action.schema !== 'look_closely'))],
-      ['sign', this.signs(campaign, frame).some(id => id ? on(id).length > 0 : rows.some(r => r.action.searchPlace))],
+      ['sign', signs().some(id => id ? on(id).length > 0 : rows.some(r => r.action.searchPlace))],
       ['unlooked', this.unlooked(campaign, frame)]];
     return reasons.filter(([, holds]) => holds).map(([reason]) => reason);
   }
   // The rows done to someone or something, but the fight with it (the fight is danger's: Travel stops for it) and the
   // ways: those that bind it, are spoken by it, or change its standing (a toll paid at the bar the keepers hold).
-  private static on(frame: PlayerFrame, id: string): FrameRow[] {
-    const bound = frame.bound();
+  private static on(frame: Rows, id: string): FrameRow[] {
+    const bound = frame.bound;
     return frame.rows.filter(r => !/^(attack|go)\(/.test(r.choice.id) && (r.action.speaker === id
       || (bound.get(r.choice.id) ?? []).includes(id)
       || (r.action.success ?? []).some(c => (c.call?.args ?? []).includes(id))));
@@ -72,22 +121,22 @@ export class ArrivalAttention {
       .filter(g => g && !Knowing.tolerates(campaign, g));
   }
   // The aim followed's own act here, not done here yet (AimLeads.advances: what brings about what it waits on).
-  private static aimed(campaign: Campaign, frame: PlayerFrame): boolean {
+  private static aimed(campaign: Campaign, frame: Rows): boolean {
     const here = Knowing.here(campaign) ?? '', recall = CompanyRecall.of(campaign);
-    return [...AimLeads.advances(campaign, frame.rows)].some(c => !!frame.row(c) && !recall.did(here, c));
+    return [...AimLeads.advances(campaign, frame.rows)].some(c => !!frame.byId.get(c) && !recall.did(here, c));
   }
   // A treasure lying here to take up, not someone's; something of the company's to sell; a lesson to be had.
-  private static payoff(campaign: Campaign, r: FrameRow, frame: PlayerFrame): boolean {
+  private static payoff(campaign: Campaign, r: FrameRow, frame: Rows): boolean {
     const schema = r.action.schema ?? r.action.id;
     if (['sell_valuable', 'train_member', 'learn_spell'].includes(schema)) { return true; }
-    const item = /^(take_item|take_out)\(/.test(r.choice.id) ? frame.bound().get(r.choice.id)?.[0] : undefined;
+    const item = /^(take_item|take_out)\(/.test(r.choice.id) ? frame.bound.get(r.choice.id)?.[0] : undefined;
     return !!item && Knowing.spoils(campaign, item);
   }
   // Someone here who would join the company: asked along (recruit), or asked what would have them willing.
-  private static joins(campaign: Campaign, frame: PlayerFrame): boolean {
+  private static joins(campaign: Campaign, frame: Rows): boolean {
     const possible = Companions.possible(campaign), alone = campaign.readout.partyIds.length <= 1;
     return frame.rows.some(r => {
-      const schema = r.action.schema ?? r.action.id, who = r.action.speaker ?? frame.bound().get(r.choice.id)?.[0];
+      const schema = r.action.schema ?? r.action.id, who = r.action.speaker ?? frame.bound.get(r.choice.id)?.[0];
       return (schema === 'recruit' && (alone || (!!who && possible.has(who)))) || (!!r.action.speaker
         && possible.has(r.action.speaker) && (r.action.success ?? []).some(c => c.kind === 'assert'
           && c.call?.name.replace(/^.*__/, '') === 'willing'));
@@ -105,10 +154,10 @@ export class ArrivalAttention {
     });
   }
   // A mechanism or a door here not yet looked at closely.
-  private static unlooked(campaign: Campaign, frame: PlayerFrame): boolean {
+  private static unlooked(campaign: Campaign, frame: Rows): boolean {
     const here = Knowing.here(campaign) ?? '', recall = CompanyRecall.of(campaign);
     const byId = EntityIndex.of(campaign.module.entities).byId;
     return frame.rows.some(r => r.action.schema === 'look_closely' && !recall.did(here, r.choice.id)
-      && (frame.bound().get(r.choice.id) ?? []).some(t => ['mechanism', 'door'].includes(byId.get(t)?.type ?? '')));
+      && (frame.bound.get(r.choice.id) ?? []).some(t => ['mechanism', 'door'].includes(byId.get(t)?.type ?? '')));
   }
 }

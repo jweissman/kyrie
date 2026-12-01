@@ -63,7 +63,13 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // Both over main (1 December): atlas's held and unmet with boredom's rules.
 // boredom2-1201 (OR-5443): the Company's old hand come up to the board's fire on the first return, one rule woken as
 // the walk is met there: rules 4,384 -> 4,385, the rest the same.
-const kept = { rules: 4385, held: 597, groundings: 3438, nothing: 2950, unmet: 2438, attackUnmet: 36 };
+// spine-1201 (OR-5412): the attention where a leg comes and the telling's who is owed ask the schemas their reasons
+// read (AttentionReads; Owed: the topics), through the line the whole frame is asked by (KeptGroundings.all's only),
+// what a write woke of the rest kept pending for the whole: no longer every act on offer grounded where something is
+// said. Groundings 3,435 -> 3,320 and nothing 2,949 -> 2,854 (main's over the same walk, 1 December); settled unmet
+// 2,438 -> 2,363 with them, the 75 schemas a narrated leg's whole frame had asked, unmet, and no longer asks at all.
+// Both over main (1 December): boredom's rules (4,385) with the spine's groundings, nothing and unmet.
+const kept = { rules: 4385, held: 597, groundings: 3320, nothing: 2854, unmet: 2363, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

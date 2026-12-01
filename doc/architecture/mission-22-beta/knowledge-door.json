@@ -3,6 +3,7 @@
  "manifest": {
   "src/presentation/knowing.ts": "the projector: what the company knows and perceives, the one door (OR-527)",
   "src/presentation/player-view.ts": "the projector's perception: what is perceived now (PlayerView.observe, present, the rows' warrant)",
+  "src/presentation/presence.ts": "the projector's perception: who and what is here, and what is sensed here (PlayerView.perceive's, moved out of it: Presence), asked alone where a leg's attention reads a sign (OR-5412)",
   "src/presentation/company-knowledge.ts": "the projector's record of what was learnt, and how (CompanyKnowledge.of)",
   "src/presentation/company-map.ts": "the projector's memory of places: perceived before and remembered (CompanyMap.of)",
   "src/ui/known-country.ts": "the projector's knowledge of the country: places told of and seen from afar, ways told, land looked out over, wayfinding, the places aims name (KnownCountry.of; OR-741's first slice, ways and destinations)",

@@ -10,6 +10,7 @@ import { Undertakings } from './undertakings';
 import type { Screen } from '../ui/screen-types';
 import { AimLeading } from './aim-lead';
 import { CompanyRecall } from './company-recall';
+import { CampaignReading } from './campaign-reading';
 
 // The aim followed is a destination, leads and a route (review-mitigations U1; the lead's ruling, 13 November, PL-13):
 // a place it names, been to already, is the aim's only while something there would now bring about what it waits on,
@@ -21,24 +22,51 @@ export class AimLeads {
   static advances(campaign: Campaign, rows: FrameRows): Set<string> {
     return new Set([...AimAdvances.of(campaign, rows), ...this.of(campaign, rows), ...this.opening(campaign, rows)]);
   }
+  // The schemas whose rows advances could find (OR-5412): AimAdvances'; what teaches something, where the aim's
+  // places lie where something known leads (of); and what opens the aim's place (opening).
+  static schemas(campaign: Campaign): Set<string> {
+    const def = Undertakings.followed(campaign), here = Knowing.here(campaign);
+    if (!def) { return new Set(); }
+    const out = AimAdvances.schemas(campaign, def);
+    if (this.leading(campaign, def).size) {
+      for (const a of campaign.module.actions) {
+        if (a.success.some(c => c.kind === 'assert' && c.call.name === 'knows')) { out.add(a.id); }
+      }
+    }
+    if (here) { for (const s of this.opens(campaign, here, def)) { out.add(s); } }
+    return out;
+  }
+  // What opens the aim's place (AimMeans.opening), kept for the reading of the campaign (CampaignReading.derived: its
+  // world and log), the aim and where the company is, so
+  // that the attention's families and its reading of the rows ask it once (OR-5412).
+  private static opens(campaign: Campaign, here: string, def: NonNullable<ReturnType<typeof Undertakings.followed>>):
+    Set<string> {
+    return CampaignReading.derived(campaign, 'aim opened', [def, here],
+      () => AimMeans.opening(campaign, here, def, Stakes.named(campaign, def)));
+  }
   // The acts that open the aim's place where it is shut to the company (AimMeans.opening: OR-172).
   private static opening(campaign: Campaign, rows: FrameRows): string[] {
     const def = Undertakings.followed(campaign), here = Knowing.here(campaign);
     if (!def || !here) { return []; }
-    const acts = AimMeans.opening(campaign, here, def, Stakes.named(campaign, def));
+    const acts = this.opens(campaign, here, def);
     return rows.filter(r => acts.has(r.action.schema ?? r.action.id)).map(r => r.choice.id);
   }
   // The acts that tell where a place the aim names lies, or where what it waits on someone keeping (the herbs or
   // willow bark the child's mother wants) grows to be gathered: their facts lead there (leadsTo), not yet known.
   static of(campaign: Campaign, rows: FrameRows): Set<string> {
-    const def = Undertakings.followed(campaign), w = campaign.world;
+    const def = Undertakings.followed(campaign), facts = this.leading(campaign, def);
+    if (!facts.size) { return new Set(); }
+    return new Set(rows.filter(r => (r.action.success ?? []).some(c => c.kind === 'assert' && c.call.name === 'knows'
+      && facts.has(c.call.args[1] ?? ''))).map(r => r.choice.id));
+  }
+  // The facts that lead to where the aim followed's places lie, not yet known.
+  private static leading(campaign: Campaign, def = Undertakings.followed(campaign)): Set<string> {
+    const w = campaign.world;
     if (!def || !w.relates('leadsTo')) { return new Set(); }
     const places = new Set([...Stakes.named(campaign, def), ...this.supplies(campaign, def)]);
     const actor = campaign.playerActor ?? 'party';
-    const facts = new Set(w.related('leadsTo').filter(l => places.has(l.args[1]!)).map(l => l.args[0]!)
+    return new Set(w.related('leadsTo').filter(l => places.has(l.args[1]!)).map(l => l.args[0]!)
       .filter(f => !w.test(ModuleWriter.call('knows', actor, f))));
-    return new Set(rows.filter(r => (r.action.success ?? []).some(c => c.kind === 'assert' && c.call.name === 'knows'
-      && facts.has(c.call.args[1] ?? ''))).map(r => r.choice.id));
   }
   // The places the aim followed names, been to, where nothing would now bring it about: nothing new there for now
   // (drawn as idle places are, and never the aim's way).

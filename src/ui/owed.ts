@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Change, Operator, World } from 'kyr-lang';
+import type { Change, Module, Operator, World } from 'kyr-lang';
 import { Treasure } from './treasure';
 import type { ItemCatalog } from '../item-catalog';
 
@@ -25,7 +25,31 @@ export class Owed {
   private static paying(campaign: Campaign) {
     const actor = campaign.playerActor, world = campaign.world;
     if (!actor) { return []; }
-    return campaign.offered().filter(o => o.topic && o.speaker && Owed.pays(o, actor, world, campaign.catalog));
+    const paying = Owed.paid(campaign, campaign.offeredOf(Owed.spoken(campaign.module)) ?? [], actor, world);
+    if (Owed.checking) { Owed.check(paying, Owed.paid(campaign, campaign.offered(), actor, world)); }
+    return paying;
+  }
+  private static paid(campaign: Campaign, offered: readonly Operator[], actor: string, world: World): Operator[] {
+    return offered.filter(o => o.topic && o.speaker && Owed.pays(o, actor, world, campaign.catalog));
+  }
+  // The oracle (a spec's): what pays, of the topics alone, held to what pays of every act on offer.
+  static checking = false;
+  static readonly checked = { asked: 0, differ: [] as string[] };
+  private static check(some: readonly Operator[], whole: readonly Operator[]) {
+    this.checked.asked++;
+    const a = some.map(o => o.id).join(), b = whole.map(o => o.id).join();
+    if (a !== b) { this.checked.differ.push(`${a} != ${b}`); }
+  }
+  // The schemas that could pay: Topics, with someone to speak them. Only those grounded (OR-5412: the telling had
+  // grounded every act the company could take, to read a few), through the line the whole is (Campaign.offeredOf).
+  private static readonly speaking = new WeakMap<Module, ReadonlySet<string>>();
+  private static spoken(module: Module): ReadonlySet<string> {
+    let kept = this.speaking.get(module);
+    if (!kept) {
+      kept = new Set(module.actions.filter(a => a.topic && a.speaker).map(a => a.id));
+      this.speaking.set(module, kept);
+    }
+    return kept;
   }
   // Whether doing it pays the company: more of what it counts (coin, rations), so many of a kind given, or a thing
   // of worth given.

@@ -30,6 +30,28 @@ export class CampaignReading {
     this.kept.set(campaign, now);
     return now;
   }
+  // The reading kept, where it still holds without asking what is on offer (a reading worked out for this world
+  // already), else none.
+  static held(campaign: Campaign): CampaignReading | undefined {
+    const kept = this.kept.get(campaign);
+    return kept && !campaign.command && !campaign.fighting && kept.world === campaign.world
+      && CampaignReading.same(kept.parts, this.parts(campaign)) ? kept : undefined;
+  }
+  // What a reader derives from the campaign as it is now without asking what is on offer (a journey's leg: OR-5412),
+  // the last kept for each name while its world (held weakly: a world kept had kept every memo of it, a turn's heap
+  // more) and the reading's parts (and what else it names) are the same.
+  static derived<T>(campaign: Campaign, name: string, by: readonly unknown[], derive: () => T): T {
+    const world = campaign.world, parts = [...this.parts(campaign), ...by];
+    let at = this.deriving.get(campaign);
+    if (!at) { at = new Map(); this.deriving.set(campaign, at); }
+    const kept = at.get(name);
+    if (kept?.world.deref() === world && CampaignReading.same(kept.parts, parts)) { return kept.value as T; }
+    const value = derive();
+    at.set(name, { world: new WeakRef(world), parts, value });
+    return value;
+  }
+  private static readonly deriving = new WeakMap<Campaign, Map<string, { world: WeakRef<object>;
+    parts: readonly unknown[]; value: unknown }>>();
   private static parts(campaign: Campaign): unknown[] {
     const { current, creatures } = campaign.tickState, log = campaign.history;
     return [campaign.installations.length, current.elapsed, current.minutes ?? 0, campaign.running,

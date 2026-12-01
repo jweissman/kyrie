@@ -3,6 +3,7 @@ import type { Campaign } from '../campaign/campaign';
 import { type Call, type Module, type Objective, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import { AimLeads } from './aim-leads';
+import { CampaignReading } from './campaign-reading';
 
 // Which of the acts offered now advance the aim followed (see Glance): what it waits on, made so or unmade by them.
 export class AimAdvances {
@@ -20,9 +21,7 @@ export class AimAdvances {
     // An assert advances what does not hold yet, a retract what does: the letter given to the priest is the brothers'
     // expecting no longer, and the filter on what holds had lost the order's thread at the shrine (the owner, 12
     // November).
-    const waited = this.waits(campaign.module, def);
-    const calls = [...waited, ...this.hidden(campaign, waited), ...this.taught(campaign, waited)];
-    const coin = this.short(def);
+    const { calls, coin } = this.wanted(campaign, def);
     if (!calls.length && !coin) { return new Set(); }
     // An aim short of coin is advanced by selling (the debtor home with the hold's music box, at Tuck's, who buys such
     // things, had been led to ask him every question he knew: Mission 20), or by an act that itself puts coin in the
@@ -43,6 +42,43 @@ export class AimAdvances {
       && wanted.has(r.action.bindings?.form ?? '')) || (!/^buy_/.test(r.action.schema ?? '')
       && (this.brings(r.action).some(c => calls.some(x => this.match(c, x) && this.held(campaign, x) === (c.kind === 'retract')))
         || (coin && !worn.has(r.action.bindings?.ware ?? '') && this.raises(campaign, r.action, actor)))))).map(r => r.choice.id));
+  }
+  // What the aim waits on, call by call, and whether it is short of coin.
+  // Worked out once for each reading of the campaign (CampaignReading.derived: its world and log) and aim: of and
+  // schemas both ask it.
+  private static wanted(campaign: Campaign, def: Objective): { calls: Call[]; coin: boolean } {
+    return CampaignReading.derived(campaign, 'aim wanted', [def], () => {
+      const waited = this.waits(campaign.module, def);
+      return { calls: [...waited, ...this.hidden(campaign, waited), ...this.taught(campaign, waited)],
+        coin: this.short(def) };
+    });
+  }
+  // The schemas whose rows of could be among of's (OR-5412: what the attention grounds for the aim, not every act):
+  // those whose changes, or what their resolution makes so (brings), touch a relation the aim waits on; and, short of
+  // coin, selling and what puts coin in the purse.
+  static schemas(campaign: Campaign, def = Undertakings.followed(campaign)): Set<string> {
+    if (!def) { return new Set(); }
+    const { calls, coin } = this.wanted(campaign, def);
+    if (!calls.length && !coin) { return new Set(); }
+    const key = `${coin}|${calls.map(c => `${c.name}(${c.args.join(',')})`).sort().join(' ')}`;
+    const kept = this.found.get(campaign.module) ?? this.found.set(campaign.module, new Map()).get(campaign.module)!;
+    const found = kept.get(key) ?? new Set(campaign.module.actions.filter(a => this.could(a, calls)
+      || (coin && (/^sell/.test(a.id) || (a.success ?? []).some(c => c.kind === 'increase' && c.call?.name === 'quantity'))))
+      .map(a => a.id));
+    kept.set(key, found);
+    // Buying, only where of reads it: something someone the aim waits on keeping wants, sold where the company knows.
+    return new Set([...found, ...AimLeads.sellers(campaign, def).length ? ['buy_item'] : []]);
+  }
+  // The schemas found for each set of what an aim waits on (and whether short of coin), for each module: worked out
+  // as first asked, over every schema, and nothing else kept (an index of every schema's changes had been a turn's
+  // heap more).
+  private static readonly found = new WeakMap<Module, Map<string, ReadonlySet<string>>>();
+  // Whether an act of this schema could bring about one of these, as match has it of what it brings: a call of the
+  // same relation whose every argument is one of its parameters (bound to anything) or meets.
+  private static could(schema: Operator, calls: readonly Call[]): boolean {
+    const params = new Set((schema.parameters ?? []).map(p => p.name));
+    return this.brings(schema).some(c => calls.some(x => x.name === c.call.name
+      && this.meets({ ...c.call, args: c.call.args.map(a => params.has(a) ? '?' : a) }, x)));
   }
   // Coin raised for the aim: a sale only of what is worth the selling, as the debt's own Kyr says it (worthSelling:
   // worth five coin or more), else an act that pays. The reference town's debtor had been led to sell the torch, the

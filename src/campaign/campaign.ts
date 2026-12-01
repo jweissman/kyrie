@@ -224,6 +224,10 @@ export class Campaign implements WatchHost {
   available(): Operator[] { return structuredClone(this.offered()) as Operator[]; }
   // The actions open to the player now, worked out once for this world: to read without copying. Never change them.
   offered(): readonly Operator[] { return this.asked(o => o.offered(this.world, this.player, this.operators)) ?? []; }
+  // Those of them of these schemas alone, as offered gives them, the rest not grounded (see CampaignGrounding.some):
+  // none while a command is under way or the game is over, as offered gives none.
+  offeredOf(schemas: ReadonlySet<string>): readonly Operator[] | undefined {
+    return this.asked(o => o.some(this.world, this.player, this.operators, schemas)); }
   private get player() { return this.definition?.actors.find(a => a.player); }
   // Asked of the grounding only while the campaign runs and no command is under way.
   private asked<T>(ask: (g: CampaignGrounding) => T): T | undefined {
@@ -442,13 +446,11 @@ export class Campaign implements WatchHost {
   }
   // Each actor's facts are projected again only when its part of the creatures, actors and world has changed.
   private projection = new Projection();
-  private refresh() {
-    if (!this.definition) { return; }
+  private refresh() { if (!this.definition) { return; }
     const world = this.world, next = this.projection.refresh(world, this.live, this.creatures);
     if (next !== world) { this.commit(next); }
   }
-  private observe() {
-    if (!this.definition) { return; }
+  private observe() { if (!this.definition) { return; }
     for (const [id, active] of Object.entries(Progression.outcomes(this.world, this.definition))) {
       if (active && this.observations[id] === undefined) { this.observations[id] = this.current.elapsed; }
     }

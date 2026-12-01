@@ -236,6 +236,14 @@ export class GlanceLines {
     return !!def && theirs && (!def.anchor || def.anchor === 'at') && !def.about && !this.whose(def, l.id, at.present);
   }
   // Whose a line is, of those here: set near or beside them, about them, naming them, or holding while they are here.
+  // Every id whose could give for a line, whatever is present: the set it chooses among (AttentionReads asks which of
+  // these alone are in view).
+  static whom(def: Observation | undefined, id: string): string[] {
+    if (!def) { return []; }
+    const out = [id.split('@')[1] ?? '', def.place ?? '', def.about ?? '', ...this.named(def.text)];
+    ModuleWriter.conditionCalls(def.when, call => { if (call.name === 'at') { out.push(call.args[0]!); } return call; });
+    return out.filter(x => x);
+  }
   static whose(def: Observation | undefined, id: string, present: Set<string>): string | undefined {
     if (!def) { return undefined; }
     const subject = id.split('@')[1];

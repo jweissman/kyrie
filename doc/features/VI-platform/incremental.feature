@@ -409,3 +409,13 @@ Feature: Incremental computation
     In: a band a step on, reckoned while the player reads
     Test: is marked as it would be, the turn into its room playing no fight (in the dark)
     Sources: OR-4540; perf5, 30 Nov
+
+  Scenario: give what grounding afresh gives, a subset or the whole, over seeded walks
+    Spec: test/small/grounding-subset.test.ts
+    In: some of the schemas asked through the line the whole is
+    Test: give what grounding afresh gives, a subset or the whole, over seeded walks
+
+  Scenario: shares what a subset grounds with the whole asked after it, and asks the rest a write woke
+    Spec: test/small/grounding-subset.test.ts
+    In: some of the schemas asked through the line the whole is
+    Test: shares what a subset grounds with the whole asked after it, and asks the rest a write woke

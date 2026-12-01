@@ -1,0 +1,95 @@
+// Layer: the generic player (presentation). Knows no setting; reads the world as the company stands in it.
+import { type Entity, type World, Discovery, EntityIndex, KyrObservations, ModuleWriter, ObservationText, QueryIndex,
+  Spatial } from 'kyr-lang';
+import type { Campaign } from '../campaign/campaign';
+import { Nearby } from '../campaign/nearby';
+
+type Observations = ReturnType<typeof KyrObservations.read>;
+// Where the company stands, as it perceives it: who it is, the place (none where it is nowhere, or not in a place),
+// whether it perceives anything, and whether it is too dark there to see.
+export interface Standing { actor: string; world: World; location?: Entity; perceiving: boolean; dark: boolean }
+
+// Who and what is here, and what is sensed here, as the company perceives it (PlayerView.perceive's), without the rows
+// on offer nor the rest of what is perceived: the attention where a leg comes asks only whether a sign perceived is
+// new, and whose it is (AttentionReads, OR-5412), and the whole perception had worked out the whole frame to say it.
+export class Presence {
+  static readonly darkness = { id: 'darkness', text: 'It is pitch dark. Without a light you can see nothing.' };
+  static stand(campaign: Campaign, actor: string): Standing {
+    const world = campaign.world, at = world.one('at', actor);
+    const place = at === undefined ? undefined : ObservationText.entity(world, at);
+    const location = place?.type === 'place' ? place : undefined;
+    return { actor, world, ...location ? { location } : {}, perceiving: this.test(world, 'able', actor),
+      dark: !!location && this.benighted(world, actor, location.id) };
+  }
+  // What is sensed where the company is: in an unlit place without a light, what is said here goes unseen; who is
+  // here, and what sounds, is heard. Nothing where the company perceives nothing, or is nowhere.
+  static sensed({ actor, world, location, perceiving, dark }: Standing): Observations {
+    if (!perceiving || !location) { return []; }
+    return [...dark ? [this.darkness] : [], ...KyrObservations.read(world, actor, dark, Nearby)];
+  }
+  // Which of these are in view, as the whole perception has it (Knowing.inView): the company, where it is and what
+  // that is within, whoever is here, its members and what they carry. Each asked alone, not everyone who could be
+  // here worked out.
+  static viewed(campaign: Campaign, ids: readonly string[]): Set<string> {
+    const s = this.stand(campaign, campaign.playerActor!), { actor, location } = s, read = campaign.readout;
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    // Where it is within, by the module's own entities: what the world presents of each is its words, not its space.
+    const ancestry = location?.space ? Spatial.ancestry(byId as Map<string, Entity>, location.id) : [];
+    const own = new Set([actor, ...location ? [location.id] : [], ...ancestry.map(e => e.id),
+      ...campaign.fighters.map(f => f.id), ...read.creatures.filter(c => read.partyIds.includes(c.id))
+        .flatMap(c => (c.state.inventory ?? []).map(i => i.id))]);
+    const near = ids.some(id => !own.has(id)) && location && s.perceiving ? this.nearby(s.world, location.id)
+      : undefined;
+    return new Set(ids.filter(id => own.has(id) || (near?.has(id) && byId.has(id)
+      && this.at(campaign, byId.get(id)!, { actor, here: location!.id, dark: s.dark }))));
+  }
+  // Whoever and whatever is here to be looked at more closely, in the module's order: not every entity there is.
+  static here(campaign: Campaign, actor: string, here: string, dark: boolean): Entity[] {
+    return EntityIndex.of(campaign.module.entities).ordered(this.nearby(campaign.world, here))
+      .filter(e => this.at(campaign, e, { actor, here, dark }));
+  }
+  // Whether one of those who could be here is.
+  private static at(campaign: Campaign, e: Entity, { actor, here, dark }: { actor: string; here: string;
+    dark: boolean }): boolean {
+    const world = campaign.world, discovery = Discovery.supported(campaign.module);
+    return e.id !== actor
+      && e.type !== 'place' && (!dark || e.type === 'group') && KyrObservations.noticed(world, e.id, actor)
+      && (this.test(world, 'at', e.id, here) || (world.relates('mounted') && this.test(world, 'mounted', e.id, here))
+        || (e.type === 'door' && this.test(world, 'doorHere', e.id, here))
+        || (e.type === 'group' && this.guarding(world, e.id, here))
+        || Nearby.within(world, e.id, here))
+      && (e.type !== 'source' || !discovery || (this.test(world, 'noticeable', e.id) && !this.spoken(world, e.id)));
+  }
+  // What could be present at a place, to be looked at more closely: whatever is at it or mounted there, any door,
+  // anyone guarding a way, and anything inside something.
+  private static nearby(world: World, place: string): Set<string> {
+    const near = new Set<string>();
+    // Mounted only where a module declares it (MT-25: read in every world, where none had, as an undeclared nothing).
+    for (const name of ['at', ...world.relates('mounted') ? ['mounted'] : []]) {
+      for (const r of world.relatedTo(name, place)) { near.add(r.args[0]!); }
+    }
+    for (const name of ['guards', 'inside']) { for (const r of world.related(name)) { near.add(r.args[0]!); } }
+    for (const e of EntityIndex.of(world.module.entities).typed('door')) { near.add(e.id); }
+    return near;
+  }
+  // Someone who stands across a way out of here, barring it, is met from this side of it.
+  private static guarding(world: World, id: string, here: string): boolean {
+    const ways = world.related('guards', id).map(r => r.args[1]);
+    return ways.length > 0 && this.test(world, 'able', id)
+      && ways.some(w => world.related('connects', w!).some(r => r.args[1] === here))
+      && !!QueryIndex.of(world.module, 'watched')
+      && ways.some(w => world.test(ModuleWriter.call('watched', w!)));
+  }
+  // Unable to see here: an unlit place without a light, or one where light dies, without sunlight.
+  private static benighted(world: World, actor: string, place: string): boolean {
+    return QueryIndex.of(world.module, 'benighted') ? world.test(ModuleWriter.call('benighted', actor))
+      : this.test(world, 'unlit', place) && !this.test(world, 'capable', actor, 'light');
+  }
+  // A topic someone can be asked about is spoken, not a thing lying in the room.
+  private static spoken(world: World, source: string): boolean {
+    return world.relatedTo('testimony', source).length > 0;
+  }
+  private static test(world: World, name: string, ...args: string[]): boolean {
+    return world.relates(name) && world.test(ModuleWriter.call(name, ...args));
+  }
+}
