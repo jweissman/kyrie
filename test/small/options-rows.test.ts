@@ -16,11 +16,12 @@ describe('the options page', () => {
   const app = { state: { options: { size: 'usual', rolls: 'shown', render: 'painted' } }, props: { query: new URLSearchParams() } } as
     unknown as ReaderApp;
   const html = renderToStaticMarkup(createElement(OptionsPage.View, { app }));
-  it('is five rows, each with its own emblem, and no handbooks', () => {
+  // Six since 30 November: the crystal ball first (OR-1151, the owner: "enable a crystal ball on every platform").
+  it('is six rows, each with its own emblem, and no handbooks', () => {
     const rows = [...html.matchAll(/<(button|a)\b[^>]*class="choice-row[^>]*>([\s\S]*?)<\/\1>/g)];
     expect(rows.map(r => /data-action="(\w[\w-]*)"/.exec(r[0])![1]))
-      .toEqual(['option', 'option', 'option', 'load-file', 'back']);
-    expect(rows.map(r => /class="row-glyph"/.test(r[2]!))).toEqual([true, true, true, true, true]);
+      .toEqual(['ball', 'option', 'option', 'option', 'load-file', 'back']);
+    expect(rows.map(r => /class="row-glyph"/.test(r[2]!))).toEqual([true, true, true, true, true, true]);
     // The encyclopedia's row once it is earned, and only then (OR-1243).
     const now = { size: 'usual', rolls: 'shown' } as const;
     expect(OpeningPages.options(now, true).rows.map(r => r.id)).not.toContain('encyclopedia');
@@ -33,7 +34,7 @@ describe('the options page', () => {
     expect(html).toContain('data-key="size" data-id="larger"');
     expect(html).toContain('data-key="rolls" data-id="hidden"');
     expect(html).toMatch(/Usual/);
-    const next = (size: 'smaller' | 'usual' | 'larger') => OpeningPages.options({ size, rolls: 'shown' }, false).rows[0]!.id;
+    const next = (size: 'smaller' | 'usual' | 'larger') => OpeningPages.options({ size, rolls: 'shown' }, false).rows[1]!.id;
     expect((['smaller', 'usual', 'larger'] as const).map(next))
       .toEqual(['option:size:usual', 'option:size:larger', 'option:size:smaller']);
   });

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import type { ReaderApp } from '../reader-app';
 import { OpeningPages } from '../../../src/creation/opening-pages';
+import { GameMark } from '../game-mark';
 import { Stage } from '../stage/stage';
 import { Toast } from '../toast';
 import { ZxScreen } from './zx-screen';
@@ -79,7 +80,7 @@ export class Spectrum {
   }
   // The way out of play, as the engine marks it (OpeningPages.mark, OR-4480): on every page of play, sending its act.
   static game(app: ReaderApp): { label: string; said?: string; go: () => void } | undefined {
-    if (app.state.phase !== 'play' || !app.state.frame) { return undefined; }
+    if (!GameMark.shown(app)) { return undefined; }
     const row = OpeningPages.mark;
     return { label: row.label, ...row.said ? { said: row.said } : {}, go: PageActs.take(app, row) };
   }
@@ -104,7 +105,7 @@ export class Spectrum {
     const s = app.state;
     switch (s.phase) {
       case 'title': return <ZxScreen.View parts={ZxPages.title(app)} />;
-      case 'begin': case 'closed': case 'game': return <ZxScreen.View parts={ZxPages.begin(app)} />;
+      case 'begin': case 'closed': case 'game': case 'ball': return <ZxScreen.View parts={ZxPages.begin(app)} />;
       case 'options': return <ZxScreen.View parts={ZxPages.options(app)} />;
       case 'book': return <ZxScreen.View parts={ZxPages.book(app)} />;
       case 'company': return <ZxCreation.View app={app} />;

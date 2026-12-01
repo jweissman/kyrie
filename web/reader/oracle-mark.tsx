@@ -7,18 +7,18 @@ import { Oracle, type OraclePage, type OracleReport } from '../../src/presentati
 // Where the page is: the host it is served from, whether it is a dev build, and whether automation drives it.
 interface Where { host: string; dev: boolean; automated: boolean }
 
-// The oracle (OR-1151, the owner, 26 November): a small, quiet mark in the corner the frame leaves, in a dev build or
-// with ?oracle in the address, never in a player's ordinary game. Pressed, it opens what a developer needs to reproduce
+// The oracle (OR-1151, the owner, 26 November; the crystal ball, 30 November): a small, quiet mark in the corner the
+// frame leaves, on every build. Pressed, it opens what a developer needs to reproduce
 // what is seen, as the engine says it ({ kind: 'about' }: the build, the world, the life, where and when, the last act
 // and its timings), with the page's own facts after (its size, its browser, how long it drew the last act), and one
 // Copy, which takes the whole of it as plain text. It is the developer's, not the game's: no row of the engine's, and
 // nothing of it is pressed in play.
 export class OracleMark {
-  // A dev build (the reader built unminified: an author's preview) or a page served from this machine, never under
-  // automation unless asked; or ?oracle anywhere.
+  // On every build (the owner, 30 November, night: "enable a crystal ball on every platform … tucked away in a
+  // corner"), its whole page reached from the game's own page too (OpeningPages.ball); never under automation unless
+  // asked, which sees the page as a player's first sight of it; ?oracle anywhere.
   static shown(query: URLSearchParams, at: Where = OracleMark.here()): boolean {
-    if (query.has('oracle')) { return true; }
-    return !at.automated && (at.dev || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(at.host));
+    return query.has('oracle') || !at.automated;
   }
   private static here(): Where {
     return { host: typeof location === 'undefined' ? '' : location.hostname, dev: Build.dev,

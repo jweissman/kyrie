@@ -247,6 +247,9 @@ export type Request =
   // What is true of this build as it runs (/health: health.html): its stamp and commit, and what the engine caught,
   // pruned and told apart since it began (PlayCensus): an EngineHealth.
   | { kind: 'health' }
+  // The game's record (the crystal ball's, OR-1151): the transcript the replay tools read, as JSON (null where no game
+  // is in play).
+  | { kind: 'record' }
   // Every surface the company could earn, earned at once (Earned.every): the oracle's, and the stage a spec of an
   // earned surface plays on (?earned; compactification, OR-1245). The frame after.
   | { kind: 'earn' };

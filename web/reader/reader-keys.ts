@@ -191,7 +191,8 @@ export class ReaderKeys {
       }
       // Back from the game's page is to the game as it stood; from Options over a game, to the game's page, which it
       // was opened from (OR-4480); else to the title.
-      if (this.app.state.phase === 'game') { this.app.setState({ phase: 'play' }); return true; }
+      if (this.app.state.phase === 'game') { this.app.setState({ phase: this.app.state.frame ? 'play' : 'title' }); return true; }
+      if (this.app.state.phase === 'ball') { this.app.setState({ phase: 'game' }); return true; }
       if (this.app.state.phase === 'options') {
         if (this.app.state.frame) { this.app.pause(); } else { this.app.opening.title(); }
         return true;

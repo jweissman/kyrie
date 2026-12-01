@@ -9,7 +9,8 @@ import type { Frame } from '../../../src/creation/protocol';
 import type { PlaySession } from '../../../src/session/play-session';
 
 // The oracle (OR-1151, the owner, 26 November): what a developer needs to reproduce what is seen, the engine's to say
-// ({ kind: 'about' }), drawn by the page in a dev build or under ?oracle alone, and printed by the terminal's `oracle`.
+// ({ kind: 'about' }), drawn by the page on every build (its corner mark, and the crystal ball's page from the game's
+// own page: test/features/interface/crystal-ball.pin), and printed by the terminal's `oracle`.
 describe('Interface › The oracle', () => {
   it('is the engine\'s report: the seed, the commit, the place and the last act\'s command and timings', async () => {
     const t = await Tiny.start(`
@@ -36,15 +37,16 @@ describe('Interface › The oracle', () => {
     // The terminal's `oracle` is the same report.
     expect(Terminal.oracle(t.session, {})).toContain(`seed ${t.session.seed}`);
   });
-  it('is offered by the page only in a dev build, on this machine, or under ?oracle', () => {
+  // Changed (the owner, 30 November, night: "enable a crystal ball on every platform … it can just be tucked away in a
+  // corner"): it had been a dev build's, this machine's or ?oracle's alone; it is every build's now.
+  it('is offered by the page on every build, and to automation only under ?oracle', () => {
     const none = new URLSearchParams(''), asked = new URLSearchParams('?oracle');
     const played = { host: 'jweissman.github.io', dev: false, automated: false };
-    expect(OracleMark.shown(none, played)).toBe(false);
+    expect(OracleMark.shown(none, played)).toBe(true);
     expect(OracleMark.shown(asked, played)).toBe(true);
     expect(OracleMark.shown(none, { ...played, dev: true })).toBe(true);
-    expect(OracleMark.shown(none, { ...played, host: 'localhost' })).toBe(true);
-    // Automation sees the page as a player does, unless it asks.
-    expect(OracleMark.shown(none, { ...played, host: 'localhost', automated: true })).toBe(false);
+    // Automation sees the page as a player's first sight of it, unless it asks.
+    expect(OracleMark.shown(none, { ...played, automated: true })).toBe(false);
     expect(OracleMark.shown(asked, { ...played, automated: true })).toBe(true);
   });
 });

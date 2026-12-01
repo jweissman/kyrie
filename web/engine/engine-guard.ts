@@ -3,6 +3,7 @@ import { PlayCensus, type Caught } from '../../src/presentation/play-census';
 import { EngineAside } from './engine-aside';
 import { EngineHost } from './engine-host';
 import { BuildStamp } from '../../src/session/build-stamp';
+import { Oracle, type OracleReport } from '../../src/presentation/oracle';
 
 export interface EngineHealth { commit: string; stamp: string; counts: typeof PlayCensus.counts; last: Caught[] }
 
@@ -17,10 +18,21 @@ export class EngineGuard extends EngineHost {
   static readonly protocol = new Set(['A command is already in progress', 'No game is under way',
     'That game is no longer under way.', 'Another game was begun meanwhile.']);
   static readonly acts = new Set<Request['kind']>(['perform', 'travel']);
+  static readonly starts = new Set<Request['kind']>(['begin', 'set-out', 'resume']);
+  // The start's time and each decision's, for the crystal ball (CrystalBall).
+  private readonly timings: { start?: number; decisions: number[] } = { decisions: [] };
   override async handle(request: Request): Promise<unknown> {
     if (request.kind === 'health') { return EngineGuard.health(); }
-    const game = this.game;
-    try { return await super.handle(request); } catch (error) {
+    // The oracle's report with the start's and the decisions' times this host has seen (OR-1151, the crystal ball).
+    if (request.kind === 'about') { return Oracle.timings(await super.handle(request) as OracleReport, this.timings); }
+    if (request.kind === 'record') { return this.played ? Oracle.record(this.played) : null; }
+    const game = this.game, began = performance.now();
+    try {
+      const done = await super.handle(request), took = performance.now() - began;
+      if (EngineGuard.starts.has(request.kind)) { this.timings.start = took; this.timings.decisions.length = 0; }
+      if (EngineGuard.acts.has(request.kind)) { this.timings.decisions.push(took); }
+      return done;
+    } catch (error) {
       const message = error instanceof Error ? error.message : '';
       if (!EngineGuard.acts.has(request.kind) || !this.played || game !== this.game
         || EngineGuard.protocol.has(message)) { throw error; }

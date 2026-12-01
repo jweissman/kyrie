@@ -68,10 +68,15 @@ export class ZxPages {
     const rows: ZxRow[] = BeginMenu.rows(app).map(r => ({ id: r.id, label: r.label, go: r.go,
       ...r.press ? { press: r.press } : {}, ...r.say ? { say: ZxPages.plain(r.say) } : {} }));
     // Back from the game's page is to the game as it stood (OR-4480); from the others, to the title.
-    const back = page.id === 'game' ? () => app.setState({ phase: 'play' }) : app.opening.title;
+    const back = page.id === 'game' && app.state.frame ? () => app.setState({ phase: 'play' })
+      : page.id === 'ball' ? () => app.setState({ phase: 'game' }) : app.opening.title;
+    // The game's own page and the crystal ball's drawn whole, never paged (five rows since the ball joined the way
+    // out: Save and quit had gone behind a More…).
     return { kind: 'page', id: page.id, title: ZxPages.plain(page.ask), rows, lit: 0, back,
+      ...page.id === 'game' || page.id === 'ball' ? { paged: true } : {},
       ...page.hints.backdrop ? { backdrop: page.hints.backdrop } : {},
-      lines: page.line ? [{ text: page.line }] : [] };
+      lines: [...(page.report ?? []).map(t => ({ text: ZxPages.plain(t), kind: 'told' })),
+        ...page.line ? [{ text: page.line }] : []] };
   }
   // Options: each setting a row saying what it is now, taken to go on to the next; a save file opened; the
   // encyclopedia where it is earned; the ways back.

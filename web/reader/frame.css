@@ -352,6 +352,11 @@ html, body { overflow: hidden; }
   color: var(--dim); }
 .begin-menu .begin-line { margin: 14px 0 0; min-height: 3em; font: italic 400 16px/1.5 var(--told); color: var(--dim);
   text-wrap: balance; }
+/* The crystal ball's report (OR-1151): a fact a line, plain, over its rows, scrolling within the column where it runs
+   long, never under anything. */
+.begin-menu .ball-report { margin: 0 0 14px; max-height: 50vh; overflow-y: auto; font: 400 12px/1.5 var(--do);
+  color: var(--dim); text-align: left; overflow-wrap: anywhere; user-select: text; }
+.begin-menu .ball-report p { margin: 0 0 4px; }
 /* The title's ways in, the safe zone's width on a narrow screen (OR-380); on a wide one they stay centred under the name,
    the title's own composition (OR-382). How a life begins asks in the frame's column, where creation's rows then stand:
    its question over its rows and its sentence under them, at the left of the column as every menu's words are. */

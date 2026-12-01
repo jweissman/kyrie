@@ -9,7 +9,13 @@ import { PressGuard } from './press-guard';
 // page (OpeningPages.game: Continue, Options, A new life, Save and quit). Never a row among the four, no colour of the
 // Atlas's (it is no opportunity), its words neutral; Escape opens the same page where nothing nearer is open.
 export class GameMark {
-  static shown(app: ReaderApp): boolean { return app.state.phase === 'play' && !!app.state.frame; }
+  // On every page of play, and on every page before it but the title, whose rows hold Options already (the owner,
+  // 30 November, night: Options, and the crystal ball, reachable from every page, two presses at most): how a life
+  // begins, its making, the wait, the encyclopedia, the game put away.
+  static readonly before = new Set(['begin', 'company', 'loading', 'book', 'closed']);
+  static shown(app: ReaderApp): boolean {
+    return app.state.phase === 'play' && !!app.state.frame || GameMark.before.has(app.state.phase);
+  }
   static View({ app }: { app: ReaderApp }) {
     if (!GameMark.shown(app)) { return null; }
     const row = OpeningPages.mark;
