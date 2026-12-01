@@ -335,3 +335,25 @@ Feature: Narration
     How: acceptance: the why names the aim's next step or its place in a few words ("Your aim: the barrow"), held by
       a census that no why holds more than a line, nor most of the aim's words shown on the same page
     When: M22-beta, Game
+
+  @OR-4919 @P3 @requirement
+  Scenario: A transition names the senses it is perceived by, and what is told of an act is filtered by them
+    Spec: test/small/transition-perceived.test.ts
+    In: a transition perceived by its senses
+    Test: is told by the senses the company has: in the dark the counterweight heard, the silent door not
+    Status: closed (1 Dec, lang3-1201): the transition IR carries perception, its smallest form: a Transition may say
+      the senses its happening reaches whoever is by (perceived; none said, seen, as a line with no sense is), its
+      event names them (TransitionEvent.senses), and Transitions.told keeps the events the company's senses where it
+      stands reach, by the one reading a place's lines are told by (Senses.had: in the dark, all but sight)
+    When: M22-beta, Instruments
+
+  @OR-4920 @P3 @requirement
+  Scenario: What is told after an act is filtered by the senses its transition is perceived by, on the host's path
+    Wanted: What is told after an act is filtered by the senses its transition is perceived by, on the host's path:
+      today Transitions.told filters a trace's events in the IR alone (OR-4919); the host's exchange after an act
+      (its Result, what changed) is told whatever the company can sense, and no authored act says its senses
+    Status: open (2026-12-01)
+    How: an act's senses written in Kyr (an Action's `perceived by sound`, defaulting to sight), carried by its
+      transition, and the exchange's lines after it kept or dropped by Transitions.told in the dark, for every client;
+      proved on a first-hour act done in the dark (the wallow's boar heard, not seen)
+    When: M22-beta, Instruments

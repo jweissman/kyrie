@@ -1,4 +1,5 @@
-import type { Call, Change, Operator, Predicate } from './module';
+import type { Call, Change, Operator, Predicate, Sense } from './module';
+import { Senses } from './senses';
 import type { Effect } from './parse';
 import { World } from './world';
 import { KyrBound } from './kyr-bound';
@@ -21,6 +22,9 @@ export interface Transition {
   id: string; name: string; parameters: { name: string; type: string }[]; requires: Predicate; steps: Step[];
   // What it was made from: its form (an Operator, an Effect, a Thing's change) and that declaration's id.
   source: { form: string; id: string };
+  // The senses its happening reaches whoever is by (the owner's narratology, 1 December: perceptions sensed): a
+  // lever's counterweight dropping is heard and seen. None said, it is seen, as a line with no sense of its own is.
+  perceived?: Sense[];
 }
 // What a player-facing act declares beside its transition (ground-up-kyr.md §16, decision 5: the metadata that is the
 // declaration's, not the plan's): who speaks it and its words, whether it is a topic and what it answers, its cost and
@@ -31,6 +35,8 @@ export type Offer = Omit<Operator, 'id' | 'name' | 'parameters' | 'requires' | '
 // note's early decision 2, as this case decides it). A capability's own events follow it.
 export interface TransitionEvent {
   kind: string; transition: string; binding: Record<string, string>; changes: string[]; means?: string;
+  // The senses it is perceived by (its transition's), where it says.
+  senses?: Sense[];
   capability?: string; detail?: Record<string, number | string>;
 }
 // What a capability gives back: changes to make and events to emit, never a world it has changed (§4.4: decision 1,
@@ -139,10 +145,17 @@ export class Transitions {
   static commit(world: World, t: Transition, plan: Plan): { world: World; trace: TransitionTrace } {
     const binding = plan.binding, next = world.apply(plan.changes), changes = next.changes(world);
     const own: TransitionEvent = { kind: t.source.form, transition: t.id, binding, changes,
-      ...plan.means ? { means: plan.means } : {} };
+      ...plan.means ? { means: plan.means } : {}, ...t.perceived ? { senses: t.perceived } : {} };
     return { world: next, trace: { transition: t.id, binding, phases: [...plan.phases, 'commit', 'emit'],
       outcome: 'committed', ...plan.means ? { means: plan.means } : {}, changes,
       events: [own, ...plan.events.map(e => ({ ...e, transition: t.id, binding, changes }))] } };
+  }
+  // What of a trace's events is told to a company by the senses it has where it stands (Senses.had: in the dark,
+  // everything but sight), as a place's lines are (Senses.told): an event perceived by none of them is not told. One
+  // filter for what is seen of a place and what is seen of an act.
+  static told(events: readonly TransitionEvent[], dark: boolean): TransitionEvent[] {
+    const had = Senses.had(dark);
+    return events.filter(e => (e.senses ?? ['sight']).some(s => had.has(s)));
   }
   // Whether it would commit, without committing it: every phase but the commit.
   static available(world: World, t: Transition, args: Record<string, string>, context: TransitionContext = {}):
