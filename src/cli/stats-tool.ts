@@ -46,7 +46,7 @@ export class StatsTool {
     return [`The corpus: ${works.length} adventures, ${situations} situations, ${kits} kits`
       + `${uncompiled ? ` (${uncompiled} not compiled, not counted)` : ''}`, '',
     this.cols(['adventure', 'words', 'prose', 'dialogue', 'places', 'people', 'acts', 'topics', 'endings', 'inert',
-      'Kyr lines']), ...sorted.map(w => this.cols(this.cells(w))),
+      'Kyr lines', 'script']), ...sorted.map(w => this.cols(this.cells(w))),
     this.cols(['total', ...this.cells({ ...all, id: 'total' }).slice(1)]),
     this.cols(['median', ...this.medians(works)]), '', 'Derived, over the corpus',
     ...this.figures(works).map(f => `  ${f.label.padEnd(56)} ${this.said(f).padStart(10)}`), '',
@@ -54,7 +54,7 @@ export class StatsTool {
   }
   static adventure(w: Work, works: Work[]): string[] {
     const medians = this.medians(works), heads = ['words', 'prose lines', 'dialogue lines', 'places', 'people', 'acts',
-      'topics', 'endings', 'inert', 'Kyr lines'], mine = this.cells(w).slice(1);
+      'topics', 'endings', 'inert', 'Kyr lines', 'script lines'], mine = this.cells(w).slice(1);
     const ours = this.figures([w]), theirs = this.medianFigures(works);
     return [`${w.title} (${w.folder}, played by data/campaigns/${w.campaign}.campaign.json)`, '',
       `  ${''.padEnd(56)}${'this'.padStart(14)}${'corpus median'.padStart(16)}`,
@@ -62,11 +62,13 @@ export class StatsTool {
       `  ${'derived'.padEnd(56)}${'this'.padStart(14)}${'corpus median'.padStart(16)}`,
       ...ours.map((f, i) => `  ${f.label.padEnd(56)}${this.said(f).padStart(14)}${this.said(theirs[i]!).padStart(16)}`)];
   }
-  // A work's row: its words, prose and dialogue lines, its counts, its inert acts and topics, its Kyr.
+  // A work's row: its words, prose and dialogue lines, its counts, its inert acts and topics, its Kyr (what its author
+  // writes, its scene scripts' fences and Kyr in place among it), its scene scripts' lines.
   static cells(w: Pick<Work, 'id' | 'counts' | 'inert' | 'kyr'>): string[] {
     const c = w.counts!;
     return [w.id, ...[c.prose.words + c.dialogue.words, c.prose.lines, c.dialogue.lines, c.places, c.people, c.acts,
-      c.topics, c.endings].map(x => this.n(x)), w.inert ? this.n(w.inert.acts + w.inert.topics) : '—', this.n(w.kyr.lines)];
+      c.topics, c.endings].map(x => this.n(x)), w.inert ? this.n(w.inert.acts + w.inert.topics) : '—', this.n(w.kyr.lines),
+    this.n(w.kyr.script ?? 0)];
   }
   static n(x: number): string { return x.toLocaleString('en-GB'); }
   static r(x: number, d = 1): string { return (Number.isFinite(x) ? x : 0).toFixed(d); }
@@ -80,7 +82,8 @@ export class StatsTool {
         repeated: t.repeated + c.repeated }; }, { places: 0, people: 0, acts: 0, topics: 0, endings: 0, observations: 0,
       prose: z, dialogue: z, repeated: 0 });
     return { counts, kyr: { files: works.reduce((n, w) => n + w.kyr.files, 0), lines: works.reduce((n, w) =>
-      n + w.kyr.lines, 0) }, inert: { acts: works.reduce((n, w) => n + (w.inert?.acts ?? 0), 0),
+      n + w.kyr.lines, 0), script: works.reduce((n, w) => n + (w.kyr.script ?? 0), 0) },
+    inert: { acts: works.reduce((n, w) => n + (w.inert?.acts ?? 0), 0),
       topics: works.reduce((n, w) => n + (w.inert?.topics ?? 0), 0) } };
   }
   static medians(works: Work[]): string[] {

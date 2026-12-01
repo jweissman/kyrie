@@ -27,4 +27,15 @@ describe('kyrie voice repeats', () => {
       expect(lines).toHaveLength(1);
     } finally { await rm(dir, { recursive: true, force: true }); }
   });
+  it('reads a scene script\'s words as written, at the script\'s own lines (OR-5637)', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'kyrie-repeats-'));
+    await writeFile(join(dir, 'site.scene'), ['---', 'id: m', '---', 'SET stairs: the fish stairs, room',
+      '*The ringmaster sits, purring like a millstone, for a long time.*', '---', 'PERSON lion: the Lion, at stairs',
+      'Peaceable.', 'LION. I lie here purring like a millstone.', ''].join('\n'));
+    try {
+      const found = Repeats.find(Repeats.texts([dir], dir));
+      expect(found.map(r => [r.phrase, r.count, r.at])).toEqual([['purring like a millstone', 2,
+        ['site.scene:5', 'site.scene:9']]]);
+    } finally { await rm(dir, { recursive: true, force: true }); }
+  });
 });

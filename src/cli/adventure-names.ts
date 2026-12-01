@@ -1,6 +1,7 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { CanonicalNames } from './canonical-names';
+import { SceneTexts } from './scene-texts';
 
 // One world holds every authored adventure (Mission 16's XIII), so no two of them may give one name to different
 // people or places: a Coyle in the Corrow and another on the Ghessil Uplands read as kin who are not (What Tessary
@@ -10,6 +11,8 @@ import { CanonicalNames } from './canonical-names';
 // 26; A Winter in Carth's 15).
 export class AdventureNames {
   static readonly shared = new Set(['Imbar']);
+  // The repository, whose shared rules give a scene script its phrases (an adventure's scripts are read lowered).
+  static readonly repository = resolve(import.meta.dir, '../..');
   static readonly declared = /^\s*(Person|Place|Kind)\s+(\w+)\s+"([^"]+)"/gm;
   static readonly titles = new Set(['Speaker', 'Precentor', 'Sir', 'Lady', 'Lord', 'Master', 'Mother', 'Father',
     'Brother', 'Sister', 'Old', 'Young', 'Captain', 'Warden', 'Steward', 'Reeve', 'Saint', 'Dame', 'Doctor']);
@@ -34,8 +37,8 @@ export class AdventureNames {
     const adventures = readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory())
       .sort((a, b) => a.name.localeCompare(b.name));
     for (const adventure of adventures) {
-      for (const file of readdirSync(join(root, adventure.name)).filter(f => f.endsWith('.kyr'))) {
-        for (const m of readFileSync(join(root, adventure.name, file), 'utf8').matchAll(this.declared)) {
+      for (const { text } of SceneTexts.each(join(root, adventure.name), this.repository)) {
+        for (const m of text.matchAll(this.declared)) {
           for (const n of this.of(m[1]!, m[3]!, m[2]!).map(n => `${m[1]}: ${n}`)) {
             if (!names.has(n)) { names.set(n, new Map()); }
             names.get(n)!.set(adventure.name, m[3]!);
@@ -71,8 +74,8 @@ export class AdventureNames {
   static modules(root = resolve(import.meta.dir, '../../data/adventures')): Map<string, Set<string>> {
     const ids = new Map<string, Set<string>>();
     for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory())) {
-      for (const file of readdirSync(join(root, dir.name)).filter(f => /\.kyrt?$/.test(f))) {
-        for (const m of readFileSync(join(root, dir.name, file), 'utf8').matchAll(/^\s*Module\s+(\w+)\b/gm)) {
+      for (const { text } of SceneTexts.each(join(root, dir.name), this.repository, /\.kyrt?$/)) {
+        for (const m of text.matchAll(/^\s*Module\s+(\w+)\b/gm)) {
           ids.set(m[1]!, new Set([...ids.get(m[1]!) ?? [], dir.name]));
         }
       }
@@ -91,8 +94,8 @@ export class AdventureNames {
     const dirs = readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory())
       .sort((a, b) => a.name.localeCompare(b.name));
     for (const dir of dirs) {
-      for (const file of readdirSync(join(root, dir.name)).filter(f => f.endsWith('.kyr')).sort()) {
-        for (const m of readFileSync(join(root, dir.name, file), 'utf8').matchAll(this.declared)) {
+      for (const { text } of SceneTexts.each(join(root, dir.name), this.repository)) {
+        for (const m of text.matchAll(this.declared)) {
           const first = m[1] === 'Person' ? this.first(m[3]!) : undefined;
           if (!first) { continue; }
           if (!names.has(first)) { names.set(first, new Map()); }

@@ -14,8 +14,10 @@ export class SceneProse {
     // A thing's state is written as a line under its name, but it is a description, not a saying.
     return script.pages.flatMap(page => {
       const parts = page.kind === 'PERSON' || page.kind === 'THING';
-      return page.beats.flatMap(b => page.kind === 'THING' && b.kind === 'speech'
-        ? [{ ...this.at(rows, b.line, b.words, 'narration'), text: b.words }] : this.told(b, rows, parts));
+      // A set's ways out are its Kyr's (OR-5840), not words told.
+      return page.beats.filter(b => !(page.kind === 'SET' && b.kind === 'plain' && /^EXIT\s/.test(b.text)))
+        .flatMap(b => page.kind === 'THING' && b.kind === 'speech'
+          ? [{ ...this.at(rows, b.line, b.words, 'narration'), text: b.words }] : this.told(b, rows, parts));
     });
   }
   // Where on its line the words begin (the column of their first words), else where the line does.

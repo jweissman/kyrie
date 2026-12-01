@@ -745,10 +745,18 @@ Feature: Authoring forms and their lint
 
   @OR-5637 @P3 @requirement
   Scenario: The corpus tools read an adventure's scripts as the Kyr they lower to
-    Wanted: every tool that reads an adventure's .kyr text from its folder (bin/kyrie stats, prose, voice repeats,
-      the author lints, the corpus counts) reads its .scene files lowered (SceneTexts), as the suggestions' shapes do
-      now | the port of 1 December (scene-1201)
-    Status: open (1 Dec)
+    Spec: test/voice-repeats.test.ts
+    In: kyrie voice repeats
+    Test: reads a scene script's words as written, at the script's own lines (OR-5637)
+    Sources: the port of 1 December (scene-1201): the tools that read an adventure's .kyr text from its folder missed
+      a scripted one
+    Status: closed (1 Dec, scene3-1201): `bin/kyrie stats` counts a work's scripts (CorpusWorks.scripts: its Kyr
+      lines are what its author writes, the scripts' fences and Kyr in place among them, and its script lines a column
+      of their own; its cache keyed by them too: the Mild Intention, 0 Kyr lines before, is 88 and 677 script lines);
+      `voice repeats` reads a script's words told, its choices' labels and its fences' strings at the script's lines;
+      the names lint, `kyrie names` and `verify`'s own names read scripts lowered (SceneTexts.each: the Mild
+      Intention's names had been missed); a SET page's ways out are not prose. The prose, clause and speech censuses
+      and `bin/kyrie lint` already read them (scene2-1201)
     When: M22-beta, Instruments
 
   @OR-5980 @P2 @requirement

@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { CorpusCounts } from '../../src/cli/corpus-counts';
 import { StatsTool } from '../../src/cli/stats-tool';
-import type { Work } from '../../src/cli/corpus-works';
+import { CorpusWorks, type Work } from '../../src/cli/corpus-works';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { Tiny } from '../support/tiny';
 
 // `kyrie stats` counts a work from its compiled module (the owner, 29 November): its places, people, acts, topics and
@@ -41,5 +44,14 @@ describe("an author's corpus counted", () => {
     expect(said['pointless acts and topics (inert: nothing reads them)']).toBe('4');
     expect(said['private flags standing in for world changes']).toBe('no census yet');
     expect(StatsTool.medians([work('a', 100), work('b', 300), work('c', 500)])[0]).toBe('450');
+  });
+  it('counts a work\'s scene scripts: their lines, and the Kyr an author still writes in them (OR-5637)', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'kyrie-stats-'));
+    try {
+      writeFileSync(join(dir, 'site.scene'), ['---', 'id: m', '---', '```kyr', 'Relation swept(group).', '```', '---',
+        'SET kitchen: the kitchen, room at 0, 0 indoors', '*The fire is low.*', '---', 'SITUATION sweep at kitchen',
+        '> Sweep the floor: It is clean. (swept) (Assert swept(party).)', ''].join('\n'));
+      expect(CorpusWorks.scripts(CorpusWorks.files(dir))).toEqual({ files: 1, lines: 12, kyr: 2 });
+    } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 });
