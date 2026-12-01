@@ -59,11 +59,14 @@ export class ActionPresentation {
     const groups = Map.groupBy(choices, c => c.choice.id), out: T[] = [];
     for (const group of groups.values()) {
       const kept = group.filter((c, i) => group.findIndex(d => d.choice.name === c.choice.name) === i);
+      // Counted for the census, but for the same act grounded twice (the same words, the same bindings: what its
+      // requirements ask met two ways, as brawn or a crowbar meets "needing brawn or crowbar"), which is one act.
+      const acts = group.filter((c, i) => group.findIndex(d => ActionPresentation.twins(c, d)) === i);
+      PlayCensus.collided += acts.length - 1;
       if (kept.length === 1) { out.push(kept[0]!); continue; }
       out.push(...kept.map(c => ({ ...c, choice: { ...c.choice, id: `${c.action.schema ?? c.action.id}(${Object.values(
         c.action.bindings ?? {}).join(',')})` } })));
     }
-    PlayCensus.collided += choices.length - groups.size;
     // Told apart by its bindings, an id could meet another's: the later of any two is numbered.
     const seen = new Map<string, number>();
     return out.map(c => {
@@ -71,6 +74,10 @@ export class ActionPresentation {
       seen.set(c.choice.id, n + 1);
       return n ? { ...c, choice: { ...c.choice, id: `${c.choice.id}#${n}` } } : c;
     });
+  }
+  private static twins(a: { choice: PublicChoice; action: Operator }, b: { choice: PublicChoice; action: Operator }) {
+    return a.choice.name === b.choice.name
+      && JSON.stringify(a.action.bindings ?? {}) === JSON.stringify(b.action.bindings ?? {});
   }
   // How many offered acts collided since the process began (the census and /health read it; never the page).
   static get collided(): number { return PlayCensus.collided; }
