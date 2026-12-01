@@ -1691,7 +1691,7 @@
    "province": true,
    "bundle": "dryfleet/placed.json",
    "entry": "road",
-   "marker": "hesper",
+   "marker": "ketil",
    "side": "east",
    "shore": true,
    "beside": [

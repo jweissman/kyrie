@@ -36,6 +36,6 @@ describe('The Sea Is Late, placed', () => {
     expect(road?.choice.id).toBeDefined();
     await j.session.leg(road!.choice.id);
     expect(MapPlay.at(j)).toBe('pdryfleet__road');
-    expect(j.campaign.module.entities.some(e => e.id === 'pdryfleet__hesper')).toBe(true);
+    expect(j.campaign.module.entities.some(e => e.id === 'pdryfleet__ketil')).toBe(true);
   }, 900000);
 });

@@ -536,7 +536,7 @@ Feature: Adventures and their endings
       might tell them over a few turns; nobody has played it, and no page was looked at |
       doc/adventures/dryfleet/friction.md (adventure/dryfleet), integrated 1 December
     Status: open (1 Dec): mended at integration: it was in no country, and is a province now (east, on the coast, the
-      Seaward Flat on fen and heath, its marker Hesper Aldous), led to from the first town after the first return (the
+      Seaward Flat on fen and heath, its marker Ketil Auger), led to from the first town after the first return (the
       bucket of harbour mud, asked of the merchant: test/features/world/the-town-leads-on); its pitch said the
       template's words and says its own; twenty-one talks whose words were all they did teach what they tell (Hesper's
       slate names the two signs and shows one mark, Tamsin's stain is an aim, Orlo's fixed mark eases the ride, Sloe's
