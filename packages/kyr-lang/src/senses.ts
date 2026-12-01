@@ -14,6 +14,13 @@ export class Senses {
     return dark ? Senses.unlit : Senses.lit;
   }
   static told(o: Pick<Observation, 'sense' | 'aspect'>, dark: boolean): boolean { return this.had(dark).has(this.of(o)); }
+  // Whether what comes of an act perceived by these senses reaches the company (OR-4920): by any of them it has where
+  // it stands. An act that says none is told as it always was (the doer knows what it did).
+  static reach(senses: readonly Sense[] | undefined, dark: boolean): boolean {
+    if (!senses) { return true; }
+    const had = this.had(dark);
+    return senses.some(s => had.has(s));
+  }
   private static readonly lit: ReadonlySet<Sense> = new Set(Senses.all);
   private static readonly unlit: ReadonlySet<Sense> = new Set(Senses.all.filter(s => s !== 'sight'));
 }

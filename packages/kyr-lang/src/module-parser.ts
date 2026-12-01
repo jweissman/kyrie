@@ -208,6 +208,9 @@ export class ModuleParser {
     return ObjectiveParser.of(id, when, toward, text);
   }
   static Seen(_s: Node, text: Node, _dot: Node): Field { return { field: 'seen', value: ModuleParser.ast(text) }; }
+  static Perceived(_p: Node, _by: Node, senses: Node, _dot: Node): Field {
+    return { field: 'perceived', value: senses.asIteration().children.map(s => s.sourceString) };
+  }
   static Exit(_e: Node, id: Node, name: Node, _from: Node, origin: Node, _to: Node, destination: Node,
     _by: Node, mode: Node, door: Node, knowledge: Node, _dot: Node): Field {
     return { field: 'exit', value: { id: id.sourceString, name: ModuleParser.ast(name), type: 'passage',

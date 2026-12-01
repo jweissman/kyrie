@@ -55,7 +55,8 @@
     "told": {"tier": "projection", "by": ["src/campaign/module-exports.ts", "src/campaign/action-schemas.ts"]},
     "interrupt": {"tier": "host-only", "by": ["src/campaign/action-schemas.ts", "src/campaign/interruption.ts"]},
     "watchful": {"tier": "host-only", "by": ["src/campaign/interruption.ts", "src/campaign/watch-loop.ts"]},
-    "meanwhile": {"tier": "host-only", "by": ["src/campaign/action-schemas.ts", "src/campaign/watch-loop.ts"]}
+    "meanwhile": {"tier": "host-only", "by": ["src/campaign/action-schemas.ts", "src/campaign/watch-loop.ts"]},
+    "perceived": {"tier": "host-only", "by": ["src/campaign/campaign.ts"], "note": "told by ActionParts.told, carried by the transition IR"}
   },
   "Change": {
     "kind": {"tier": "reference", "by": ["packages/kyr-lang/src/world.ts"]},

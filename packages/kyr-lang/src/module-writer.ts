@@ -116,6 +116,7 @@ export class ModuleWriter {
     }
     if (action.until) { lines.push(`    Time until ${action.until.day ? `day ${action.until.day} ` : ''}hour ${action.until.hour}.`); }
     if (action.seen) { lines.push(`    Seen ${JSON.stringify(action.seen)}.`); }
+    if (action.perceived) { lines.push(`    Perceived by ${action.perceived.join(' and ')}.`); }
     if (action.speaker) { lines.push(`    Speaker ${action.speaker}.`); }
     if (action.grave) { lines.push(`    Grave ${JSON.stringify(action.grave)}.`); }
     if (action.resolve) { lines.push(`    Resolve ${World.format(action.resolve)}.`); }

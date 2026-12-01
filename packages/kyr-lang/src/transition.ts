@@ -23,7 +23,8 @@ export interface Transition {
   // What it was made from: its form (an Operator, an Effect, a Thing's change) and that declaration's id.
   source: { form: string; id: string };
   // The senses its happening reaches whoever is by (the owner's narratology, 1 December: perceptions sensed): a
-  // lever's counterweight dropping is heard and seen. None said, it is seen, as a line with no sense of its own is.
+  // lever's counterweight dropping is heard and seen. None said, it is told whatever the company can sense, as the
+  // host's act that says none is (OR-4920: the doer knows what it did); an Action says them (`Perceived by sound.`).
   perceived?: Sense[];
 }
 // What a player-facing act declares beside its transition (ground-up-kyr.md §16, decision 5: the metadata that is the
@@ -69,7 +70,7 @@ export class Transitions {
   static ofOperator(op: Operator): Transition {
     return { id: op.id, name: op.name, parameters: op.parameters ?? [], requires: op.requires,
       steps: op.resolve ? [this.resolved(op.resolve, op.success, op.failure)] : this.writes(op.success),
-      source: { form: 'Operator', id: op.id } };
+      source: { form: 'Operator', id: op.id }, ...op.perceived ? { perceived: op.perceived } : {} };
   }
   static writes(changes: readonly Change[]): Step[] { return changes.map(change => ({ kind: 'write' as const, change })); }
   // One act done by a check, or otherwise: the means its outcome takes, each its writes.
@@ -81,7 +82,8 @@ export class Transitions {
   // writes its success; a choice resolved by a check its resolve, success and failure. A transition of another shape
   // is not yet an act the host runs, and is refused by name.
   static operator(t: Transition, offer: Offer): Operator {
-    const base = { id: t.id, name: t.name, ...offer, parameters: t.parameters, requires: t.requires };
+    const base = { id: t.id, name: t.name, ...offer, parameters: t.parameters, requires: t.requires,
+      ...t.perceived ? { perceived: t.perceived } : {} };
     const written = this.changes(t.steps);
     if (written) { return { ...base, success: written, failure: [] }; }
     const [only] = t.steps;
@@ -151,11 +153,11 @@ export class Transitions {
       events: [own, ...plan.events.map(e => ({ ...e, transition: t.id, binding, changes }))] } };
   }
   // What of a trace's events is told to a company by the senses it has where it stands (Senses.had: in the dark,
-  // everything but sight), as a place's lines are (Senses.told): an event perceived by none of them is not told. One
-  // filter for what is seen of a place and what is seen of an act.
+  // everything but sight), as a place's lines are (Senses.told): an event perceived by none of them is not told; one
+  // that says no senses is told, as the host tells an act that says none (Senses.reach, ActionParts.told). One filter
+  // for what is seen of a place and what is seen of an act.
   static told(events: readonly TransitionEvent[], dark: boolean): TransitionEvent[] {
-    const had = Senses.had(dark);
-    return events.filter(e => (e.senses ?? ['sight']).some(s => had.has(s)));
+    return events.filter(e => Senses.reach(e.senses, dark));
   }
   // Whether it would commit, without committing it: every phase but the commit.
   static available(world: World, t: Transition, args: Record<string, string>, context: TransitionContext = {}):

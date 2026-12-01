@@ -20,6 +20,7 @@ import { Beside } from './beside'; import { Checks } from '../rules/checks';
 import type { Operator } from './planner'; import { RuntimeCapabilities } from './runtime-capabilities';
 import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick'; import { Mercy } from './mercy';
 import { WatchLoop, type WatchHost } from './watch-loop'; import { Environment } from './environment';
+import { Interruption } from './interruption';
 import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
 import { ActionTime } from './action-time'; import { Engagement } from './engagement';
 
@@ -329,7 +330,8 @@ export class Campaign implements WatchHost {
     if (this.definition) { this.refresh(); }
     this.commit(Aftermath.record(before, this.world, action, combat));
     this.resolutions(combat, true);
-    let response = ActionParts.told(action, success, this.world);
+    // Told where the senses it is perceived by reach the company as it stands after it (dark, nothing seen: OR-4920).
+    let response = ActionParts.told(action, success, this.world, Interruption.dark(this.world, this.playerActor));
     if (!success && action.resolve?.name === 'expose' && !action.otherwise) { response = CommandResolutions.downed(action, this.world); }
     const pass = WatchLoop.pass(this, action,
       { before, combat, ...leg ? { journey: { leg, arrive: Journey.arrive.bind(Journey, this, action, leg) } } : {} });

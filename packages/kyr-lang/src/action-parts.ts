@@ -1,6 +1,7 @@
 import type * as ohm from 'ohm-js';
 import { ModuleParser } from './module-parser';
 import { ObservationText } from './observation-text';
+import { Senses } from './senses';
 import type { Operator, Predicate } from './module';
 import type { World } from './world';
 
@@ -42,10 +43,12 @@ export class ActionParts {
       ...field === 'otherwise' ? { failed: true } : {} } };
   }
   // What an action tells as it comes off or does not: the first of its words for the moment that holds as it is
-  // done, or else its plain Result or Otherwise.
-  static told(action: Operator, success: boolean, world: World): string | undefined {
+  // done, or else its plain Result or Otherwise, where the senses it is perceived by reach the company (OR-4920: in the
+  // dark, a thing seen to happen is not told; its author's words for the dark, `Result "…" when …`, are).
+  static told(action: Operator, success: boolean, world: World, dark = false): string | undefined {
     const fits = action.told?.find(t => !t.failed === success && world.test(t.when));
-    const told = fits?.text ?? (success ? action.report : action.otherwise);
+    const plain = Senses.reach(action.perceived, dark) ? (success ? action.report : action.otherwise) : undefined;
+    const told = fits?.text ?? plain;
     return told ? ObservationText.render(told, world) : undefined;
   }
 }

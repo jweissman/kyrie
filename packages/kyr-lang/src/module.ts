@@ -79,6 +79,10 @@ export interface Operator {
   // What holds while its time passes, and not after: a night's sleep is asleep(actor) while it lasts, so a rule for a
   // company awake at midnight does not fire in it and is not told on waking (The Lull's F2, LUL-02).
   meanwhile?: Call[];
+  // The senses what comes of it reaches the company by (`Perceived by sound and touch.`; OR-4920): its Result is told
+  // only where the company has one of them, as a place's lines are (in the dark, all but sight). None said, it is told
+  // as it always was: the doer knows what it did.
+  perceived?: Sense[];
 }
 export interface Pursuit {
   id: string; actor: string; label?: string; priority: number; when: Predicate; target: Predicate;

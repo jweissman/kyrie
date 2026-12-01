@@ -349,11 +349,13 @@ Feature: Narration
 
   @OR-4920 @P3 @requirement
   Scenario: What is told after an act is filtered by the senses its transition is perceived by, on the host's path
-    Wanted: What is told after an act is filtered by the senses its transition is perceived by, on the host's path:
-      today Transitions.told filters a trace's events in the IR alone (OR-4919); the host's exchange after an act
-      (its Result, what changed) is told whatever the company can sense, and no authored act says its senses
-    Status: open (2026-12-01)
-    How: an act's senses written in Kyr (an Action's `perceived by sound`, defaulting to sight), carried by its
-      transition, and the exchange's lines after it kept or dropped by Transitions.told in the dark, for every client;
-      proved on a first-hour act done in the dark (the wallow's boar heard, not seen)
+    Spec: test/small/act-perceived.test.ts
+    In: an act perceived by its senses
+    Test: in the dark tells the bell heard and not the shutter seen; by a light, both
+    Status: closed (1 Dec, lang4-1201): an Action says the senses what comes of it reaches the company by (`Perceived
+      by sound and touch.`; Operator.perceived), its transition carries them (Transitions.ofOperator, operator), and
+      the host tells its Result only where the company has one of them as it stands after the act (ActionParts.told
+      by Senses.reach, the dark Interruption.dark's benighted), for the page, the terminal and the Spectrum alike. An
+      act that says none is told as it always was (the doer knows what it did), in the IR as on the host. The dark's
+      own act, Listen at, is written heard and felt, and told in the dark in every client
     When: M22-beta, Instruments

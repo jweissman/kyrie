@@ -77,5 +77,7 @@ Module probing "Trying things: looking closely, prodding, prying, burning, pushi
       and not undone(target).
     On success { Assert tried(target, listening). }
     Result "You put an ear to {target}, and hold your breath.".
+    // Heard and felt, never seen: told in the dark as in the light (OR-4920).
+    Perceived by sound and touch.
   }
 }

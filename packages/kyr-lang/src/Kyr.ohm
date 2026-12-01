@@ -314,7 +314,9 @@ Kyr <: KyrEffect {
   ActionParameters = "(" ListOf<Parameter, ","> ")"
   ActionPlace = "at" ident
   ActionPart = Requires | Success | Failure | Cost | Time | Resolve | Description | Result | Otherwise | Speaker | Seen | Grave
-    | Interruption | Watchful | Meanwhile
+    | Interruption | Watchful | Meanwhile | Perceived
+  // The senses what comes of it reaches the company by (OR-4920): "Perceived by sound and touch.".
+  Perceived = "Perceived" "by" NonemptyListOf<Sense, "and"> "."
   Interruption = "Interrupted" "when" Predicate "."
   // What holds while its time passes, and not after (LUL-02): Meanwhile asleep(actor).
   Meanwhile = "Meanwhile" NonemptyListOf<Call, ","> "."

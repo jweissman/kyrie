@@ -40,7 +40,9 @@ export class Interruption {
     if (heard && watch.dark) { return heard; }
     return names.length ? this.arrival(world, player, names, watch.looked) : heard ?? 'Something changes where you are.';
   }
-  private static dark(world: World, player: string): boolean {
+  // Whether the company is in the dark where it stands (benighted): what is seen there, or seen to happen, is not told.
+  static dark(world: World, player: string | undefined): boolean {
+    if (!player) { return false; }
     return world.module.queries.some(q => q.name === 'benighted') && world.test(ModuleWriter.call('benighted', player));
   }
   // Someone has come or gone, or something seen here is new: what it is, as it is seen.
