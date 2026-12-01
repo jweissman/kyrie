@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 589 pins (558 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 903 live rows, 301 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 589 pins (558 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 904 live rows, 301 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -557,7 +557,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2160 P3: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the…
   - requirement OR-2163 P3: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the…
   - requirement OR-2590 P3: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census)…
-- **Adventures and their endings** · represented · 27 met · 25 wanted · 3 defects
+- **Adventures and their endings** · represented · 27 met · 26 wanted · 3 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -575,6 +575,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ without a bell, a fire brings most of them home; with neither, the dark
   - ✓ draws its bell, its people and its gifts by the country, the same for the same staging
   - ✓ after the first return, a sign on the green is asked of one person, and its aim leads a life into the province
+  - requirement OR-5820 P2: The world gate's entered follows the town's leads in turn: QuantityProvinces follows only the…
   - requirement AI-07 P1: Cold play on the branch: one of three blind players entered a new module; none played one to an…
   - requirement OR-1783 P2: A returning name is not a returning person (ES-F02): the Empty Seat's Gosse, Tallis, Bet or Agnes…
   - direction OR-2105 P2: The adventures are not yet consequential situations: the owner's study, with the intervention…

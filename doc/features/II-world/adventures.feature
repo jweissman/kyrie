@@ -69,6 +69,16 @@ Feature: Adventures and their endings
     In: the town's leads
     Test: gives every province of the country a lead
 
+  @OR-5820 @P2 @requirement
+  Scenario: The world gate's entered follows the town's leads in turn
+    Wanted: The world gate's entered follows the town's leads in turn: QuantityProvinces follows only the first lead a
+      life sees, so a province crossed on its road counts and a nearer first lead can lower it (s4's first lead is now
+      the Strewnfield, where Leaven's road had crossed Wrayford's way in: entered 4 -> 3) | leads2-1201, 1 December
+    Status: open (1 Dec)
+    How: after the way in is reached, the walk goes home to the town's heart, sees the next sign, asks and follows it,
+      to a bounded number of leads; the ratchet then reads the provinces the town leads a life into
+    When: M22-beta, World
+
   @AI-07 @P1 @requirement
   Scenario: Cold play on the branch
     Wanted: Cold play on the branch: one of three blind players entered a new module; none played one to an ending or
