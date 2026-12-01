@@ -20,6 +20,7 @@ import { Shut } from './shut';
 import { Unread } from './unread';
 import { AimMeans } from './aim-means';
 import { CompanyRecall } from './company-recall';
+import { AimDemand } from './aim-demand';
 
 // How the aim followed goes on from here (the owner's trust contracts, 18 November, B: "Gold must not vanish silently
 // because the route planner and local opportunity projection interpret an objective differently"). Gold had been an
@@ -48,7 +49,8 @@ export class AimContinuity {
     if (!Undertakings.followed(campaign) || !lead) { return { acts }; }
     // Where the aim's fight would end the one who goes alone (Outmatched's help), the aim's way is no step: someone to
     // take along is led, and said (OR-412: thorn's lone warrior had been led down to the she-bear and the keeper).
-    const early = this.early(campaign, at) ?? this.lightward(campaign, screen, at);
+    const early = this.early(campaign, at) ?? this.lightward(campaign, screen, at)
+      ?? this.demand(campaign, screen, { ...at, lead });
     if (early) { return early; }
     // A way gold by the glance's reading is the step only where it goes on the lead's way, when it goes back to a
     // place already been to (AT-14: from the back-stone the gold had led back to the chamber the lead had come from,
@@ -164,6 +166,21 @@ export class AimContinuity {
     const rest = at.acts.filter(a => a.choice !== way.choice && !a.continues);
     return { acts: Promotion.continued([Promotion.gild(way), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: way.choice } };
+  }
+  // A demand on the aim's way met first (AimDemand, OR-5903: the toll before the road on past it).
+  private static demand(campaign: Campaign, screen: Screen, at: Led & { lead: AimLead }):
+    { acts: Promoted[]; continuance: Continuance } | undefined {
+    const cands = at.cands.filter(c => !c.held);
+    const met = AimDemand.of(campaign, { lead: at.lead, acts: at.acts, cands,
+      acting: this.acting(campaign, screen, at.lead, cands) });
+    if (!met) { return undefined; }
+    const step = 'step' in met ? met.step.choice : met.on;
+    const rest = at.acts.filter(a => a.choice !== step).map(a => this.plain(a));
+    if ('step' in met) {
+      return { acts: Promotion.continued([Promotion.gild(met.step), ...rest].slice(0, Promotion.all)),
+        continuance: { kind: 'gilded', witness: step } };
+    }
+    return { acts: rest, continuance: { kind: 'frontier', said: met.said, need: true } };
   }
   // Help to be had leads first (Outmatched); else, set aside while a keeper met bars its way (AimAside): no step,
   // and the need says why.

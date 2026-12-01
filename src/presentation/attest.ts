@@ -77,7 +77,11 @@ export class Attest {
     // the acts about them.
     for (const [who, l] of Object.entries(g.likenesses ?? {})) { add(make(`subject:${who}`, l.aspects, 'direct')); }
     // The followed aim's ways and journeys: a step toward it, gold, never more than that.
-    for (const id of g.following ?? []) { add(make(id, ['undertaking'], 'directional')); }
+    // Not an act the glance leads with: its own reasons decide it (Promotion.continued: one act in the aim's gold), and
+    // a way toward the aim led for something else had been gilded again by it (OR-5903: at the deserters' bar, the
+    // journey on past them, led beside the toll the gold was on, had opened the map in gold too).
+    const led = new Set((g.acts ?? []).map(a => a.choice));
+    for (const id of g.following ?? []) { if (!led.has(id)) { add(make(id, ['undertaking'], 'directional')); } }
     for (const s of g.sensed ?? []) { add(make(`sensed:${s.to}`, [s.aspect], { kind: 'directional', far: s.far })); }
     this.issued.set(g, out);
     return out;
