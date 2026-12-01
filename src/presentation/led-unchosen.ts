@@ -37,15 +37,25 @@ export class LedUnchosen {
   static subject(c: Candidate, s: Pick<Situation, 'aimed'>): boolean {
     return !c.barred && !c.whys.some(w => this.kept.has(w) || (s.aimed && this.aimed.has(w)));
   }
-  // The candidates, those led unchosen too long held, where what is left still leads something (leads).
+  // The candidates, those led unchosen too long held, where what is left still leads something (leads): where holding
+  // them all would leave nothing led, the one passed over least (of two alike, the first drawn) is let lead again, and
+  // so on until something leads.
   static hold(campaign: Campaign, cands: Candidate[], s: Pick<Situation, 'aimed'>,
     leads: (cands: Candidate[]) => boolean): Candidate[] {
     const log = campaign.history, by = this.logs.get(log);
     if (!by || log.length < this.after) { return cands; }
-    const held = new Set(cands.filter(c => !c.held && this.subject(c, s) && this.long(log, by, c)).map(c => c.choice));
-    if (!held.size) { return cands; }
-    const out = cands.map(c => held.has(c.choice) ? { ...c, held: true as const, passed: true as const } : c);
-    return leads(out) ? out : cands;
+    const runs = new Map(cands.filter(c => !c.held && this.subject(c, s))
+      .map(c => [c.choice, this.run(log, by, this.key(c))]));
+    const held = [...runs].filter(([, n]) => n >= this.after)
+      .sort((a, b) => a[1] - b[1] || this.order(cands, a[0]) - this.order(cands, b[0])).map(([c]) => c);
+    for (; held.length; held.shift()) {
+      const out = cands.map(c => held.includes(c.choice) ? { ...c, held: true as const, passed: true as const } : c);
+      if (leads(out)) { return out; }
+    }
+    return cands;
+  }
+  private static order(cands: Candidate[], choice: string): number {
+    return cands.find(c => c.choice === choice)!.order;
   }
   // One row offered beside the candidates (the aim to take up, offered while none is followed), unless passed over.
   // Never where it is all there is to lead (besides: the other acts led).
@@ -58,9 +68,6 @@ export class LedUnchosen {
     const log = campaign.history, by = this.logs.get(log) ?? this.logs.set(log, new Map()).get(log)!;
     const led = [...four.map(a => this.key(a)), ...cands.filter(c => c.passed).map(c => this.key(c))];
     by.set(log.length, { led: new Set(led), drawn: new Set([...led, ...cands.map(c => this.key(c))]) });
-  }
-  private static long(log: readonly CampaignEvent[], by: Map<number, Drawn>, c: Candidate): boolean {
-    return this.run(log, by, this.key(c)) >= this.after;
   }
   // How many commands running it was led before, and not chosen: a command it was not drawn before at all (the company
   // elsewhere, a journey's later legs, a fight's blows) is passed over, so that a row passed over in the kitchen is

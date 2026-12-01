@@ -194,11 +194,13 @@ scene told, as every client plays it. Its walks:
   contract.
 - A row passed over gives its place only to something the page would lead: never leaving the four with nothing (the
   mage's walk on s0, gone back down to the stair's foot, had been left with nothing led until this was added).
-- With hunger below as well, the whole census reads: 2 turns past the eighth unchosen, the longest run 9, 144 lines
-  told again and 252 of 413 turns with nothing new (the wanderer fell to the gnolls at turn 92), one trip below
-  repeating the last.
+- Where holding every passed-over row would leave nothing led, the one passed over least is let lead again, one at a
+  time, until something leads.
+- With hunger below as well, the whole census reads: 2 turns past the eighth unchosen, the longest run 9, 160 lines
+  told again and 280 of 441 turns with nothing new, one trip below repeating the last (the wanderer's one-room
+  stretch).
 - test/repetition-census holds the counts by a ratchet that only falls (scripts/repetition-census.json). The lines
-  told again and the turns with nothing new are held per hundred turns (35 and 61), so a walk ended early is not
+  told again and the turns with nothing new are held per hundred turns (36 and 63), so a walk ended early is not
   read as fewer.
 
 ## What was not checked
