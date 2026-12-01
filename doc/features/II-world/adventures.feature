@@ -607,3 +607,45 @@ Feature: Adventures and their endings
     Status: open (1 Dec)
     How: data/situations/<id>, as the Short-Handed Passage (OR-2151), with OR-5702's ending told over turns
     When: M22-beta, World
+
+  Scenario: teaches what its talk tells: the Way-fund, the Hollow nobody stands, the boy who will not stand
+    Spec: test/stillhours.test.ts
+    In: The Still Hours mended at integration
+    Test: teaches what its talk tells: the Way-fund, the Hollow nobody stands, the boy who will not stand
+
+  Scenario: leads a life from the first town into stillhours by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into stillhours by its sign on the green
+
+  @OR-5706 @P3 @requirement
+  Scenario: The Still Hours' thin parts (doc/adventures/stillhours/friction.md)
+    Wanted: The Still Hours' thin parts: a wait-heavy middle (from dusk to the Walk a company can only wait); the Hollow
+      stands by itself, its holding earning only crowns; a flinch is a count, and the text never says who flinched;
+      the Mere's scenes short, Orrin met again only in Both; every ending on a clock (day 2, 18:00), never an act of the
+      player's; the Leaner told by a chapter, a sign, a wonder and a state in one step; the Long Way ending has no
+      journey; Orrin's first name shared with Orrin Gadd and Orrin Day; nobody has played it, and no page was looked at
+      | doc/adventures/stillhours/friction.md (adventure/standing-wood), integrated 1 December
+    Status: open (1 Dec): mended at integration: its id was haywad, which A Whale on Haywad Moor also takes, and is
+      stillhours (data/adventures/stillhours, test/stillhours); it was in no country, and is a province now (south,
+      Haywad on the Sellow, on wood and meadow, its marker Edda Wendle), led to from the first town after the first
+      return (the seedlings in a bread-crock, asked of the priest: test/features/world/the-town-leads-on); south, as its
+      author proposed, puts it first among s4's leads (before the Mild Intention), where east would have put its way in
+      two hexes from s0's first town and north first on s0 and s7; sixteen talks whose words were all they did teach what
+      they tell; a row's circumlocution named ("Tell Edda that Rogot Lantry saw Orrin walk with the wood"); its pitch
+      said the template's words and says its own; its acts written at their place; its dialogue cut within every prose
+      rule (test/small/speech-prose); a witness for the Empty Seat (Edda Wendle)
+    How: the endings on an act ("Go home") rather than the clock; the afternoon given work (Rogot's lamps fitted, the
+      Way chalked); the Long Way journeyed; Orrin renamed if the author agrees
+    When: M22-beta, World
+
+  @OR-5707 @P3 @direction
+  Scenario: A kit from the Still Hours: the vigil
+    Wanted: A kit from the Still Hours: a held posture in beats (a doorway stood, a watch kept, a breath held), each beat
+      a check against the vigil's own difficulty, eased by what was prepared (a lamp, a word taught at noon); a passing
+      force that goes round what holds and through what moves; doors that are stood, scarred or lost at dawn; and a
+      person for whom the company holds a post so that they can leave it | the integration of the Still Hours, 1
+      December
+    Status: open (1 Dec)
+    How: data/situations/<id>, as the Short-Handed Passage (OR-2151), with OR-5708's Vigil form
+    When: M22-beta, World

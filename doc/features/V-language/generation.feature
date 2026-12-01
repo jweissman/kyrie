@@ -418,3 +418,17 @@ Feature: Generation and tables
     Status: open (1 Dec)
     How: direction
     When: M22-beta, Instruments
+
+  @OR-5708 @P3 @direction
+  Scenario: The Still Hours' Kyr proposals
+    Wanted: The Still Hours' Kyr proposals: `On interrupted { … }` in an action, and an interruption that never selects
+      On failure (a told rule mid-hold had struck the bough); a Result that reads the state before its act, or the guide
+      saying which it reads (off by one between immediate and deferred acts); `Topic … when addressed(x, actor)` as the
+      guide writes it linting clean, held by a test; a Wonder that may be `nowhere` until it comes; a wait whose words
+      are authored (`Wait until nine`); a module-level Table drawn by seed and keyed by identity, what was drawn said in
+      the journal; a Vigil form (a held posture with beats, a difficulty and an outcome per door); an Ending's telling
+      anchored. Seen again: OR-403 and AU-59 (heard everywhere), OR-5702 (an ending told over turns) |
+      doc/adventures/stillhours/friction.md (adventure/standing-wood), integrated 1 December
+    Status: open (1 Dec)
+    How: direction
+    When: M22-beta, Instruments

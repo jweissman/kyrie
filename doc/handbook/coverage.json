@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 448,
+    "kyr": 449,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1049,7 +1049,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 50,
+      "kyr": 51,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -17553,6 +17553,13 @@
   {
    "id": "campaign:skerrow",
    "title": "The Light on Scarth Holm",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "campaigns"
+  },
+  {
+   "id": "campaign:stillhours",
+   "title": "The Still Hours",
    "status": "kyr",
    "book": "dmg",
    "section": "campaigns"

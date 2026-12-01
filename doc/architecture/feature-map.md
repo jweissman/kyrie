@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 589 pins (558 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 913 live rows, 301 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 589 pins (558 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 916 live rows, 301 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -557,7 +557,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2160 P3: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the…
   - requirement OR-2163 P3: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the…
   - requirement OR-2590 P3: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census)…
-- **Adventures and their endings** · represented · 36 met · 29 wanted · 3 defects
+- **Adventures and their endings** · represented · 38 met · 31 wanted · 3 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -603,6 +603,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-5701 P3: A kit from the Sea Is Late: a thing long gone comes back on a known hour (a sea, a river, a…
   - requirement OR-5703 P3: Rejoinder's thin parts: Orla's stay by persuasion and by a cleric's rite written and never…
   - direction OR-5704 P3: A kit from Rejoinder: words sent now arrive later, on a known night, at a fixed address (an echo,…
+  - requirement OR-5706 P3: The Still Hours' thin parts: a wait-heavy middle (from dusk to the Walk a company can only wait);…
+  - direction OR-5707 P3: A kit from the Still Hours: a held posture in beats (a doorway stood, a watch kept, a breath…
 - **Wonders and traps** · represented · 9 met · 0 wanted · 0 defects
   - ✓ is the thing, whence it comes, how rare and what for, each a fact of its own
   - ✓ is discovered by meeting it in a light, known from then on, and the same on a return and in a replay
@@ -1479,7 +1481,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-5635 P2: what World says of a lowered script (a parse, a lint, the first-hour prose ratchets, the clause…
   - requirement OR-5636 P3: `bin/kyrie scene play <file> [--watch]`: the module's scripts lowered and played in the terminal…
   - requirement OR-5637 P3: every tool that reads an adventure's .kyr text from its folder (bin/kyrie stats, prose, voice…
-- **Generation and tables** · represented · 2 met · 31 wanted · 0 defects
+- **Generation and tables** · represented · 2 met · 32 wanted · 0 defects
   - direction AB-12 P2: A Deem template that invokes Kyr (a drawn fact selecting an authored section)
   - direction AU-04 P2: Kyr time and state forms: State … when / Retract; a die rolled once; Reset; named clocks and table…
   - direction AU-10 P2: Deem: module-local tables, weighted and conditional choice, generated families; draw order…
@@ -1511,6 +1513,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-5511 P3: The Mild Intention's Kyr proposals, with OR-4148 (a vessel that travels; endings anchored) and…
   - direction OR-5702 P3: The Sea Is Late's Kyr proposals: the anchor check reading through a Query (`exposed()`,…
   - direction OR-5705 P3: Rejoinder's Kyr proposals: a Rule's `says` varied by a `when` within one rule, as Greets again is…
+  - direction OR-5708 P3: The Still Hours' Kyr proposals: `On interrupted { … }` in an action, and an interruption that…
 
 ### Generation and coherent worlds
 
@@ -2074,14 +2077,8 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Free-form input** (The page): 2 wanted, 0 defects
 - **Places whose resources, dwellers, building and troubles come from one history** (Generation and coherent worlds): 1 wanted, 0 defects
 
-### Proofs that do not hold (6)
+### Proofs that do not hold (0)
 
-- Adventures and their endings: "is the sea's from the Return: one caught is thrown up on the Rise, the Shell Road drowned, a boat to the quay": no describe "The Sea Is Late mended at integration" in test/dryfleet.test.ts
-- Adventures and their endings: "teaches what its talk tells: Orlo's fixed mark eases the ride, Sloe's crabs are a sign, Skellow's shame opens him": no describe "The Sea Is Late mended at integration" in test/dryfleet.test.ts
-- Adventures and their endings: "leads a life from the first town into dryfleet by its sign on the green": no test "leads a life from the first town into dryfleet by its sign on the green" in test/features/world/the-town-leads-on.pin.test.ts
-- Adventures and their endings: "teaches what its talk tells: Jessamy names the price of the Caller, Thessaly's word brings Dacey to fourteen": no describe "Rejoinder mended at integration" in test/rejoinder.test.ts
-- Adventures and their endings: "lets Wat leave on the road when nobody brings him to the list, and can be called back with its meaning": no describe "Rejoinder mended at integration (called back, he meets his father at fourteen, off the list)" in test/rejoinder.test.ts
-- Adventures and their endings: "leads a life from the first town into rejoinder by its sign on the green": no test "leads a life from the first town into rejoinder by its sign on the green" in test/features/world/the-town-leads-on.pin.test.ts
 
 ### Pins not yet met (31)
 

@@ -1754,6 +1754,37 @@
     "says": "'Rejoinder wool,' says {who}. 'West, on the Reply, a canyon that gives back what is shouted into it a year late. A twist on a cairn means the holder will not hear it.'",
     "aim": "Go west to Rejoinder, on the Reply."
    }
+  },
+  {
+   "id": "stillhours",
+   "province": true,
+   "bundle": "stillhours/placed.json",
+   "entry": "road",
+   "marker": "edda",
+   "side": "south",
+   "beside": [
+    "forest",
+    "hills",
+    "marsh"
+   ],
+   "covers": [
+    "wood",
+    "meadow"
+   ],
+   "name": "Haywad on the Sellow",
+   "topic": "Haywad, where the Sellow Wood walks through on the night of the Rising",
+   "terrain": "forest",
+   "rumour": "'Down the south road there is Haywad,' says {keeper}, 'on the edge of the Sellow Wood. Every thirty-one years the wood gets up and walks through the village. Edda Wendle, their Marshal, is hiring anyone who can stand still.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open and the Ash is advancing.'",
+   "heard": "South lies Haywad, which the Sellow Wood walks through once in thirty-one years, going round whatever stands still and through whatever moves. Its Marshal hires strangers to hold its doorways. The Rì's succession is open as the Ash advances.",
+   "skyline": "a dark wood standing very close behind a village, as if it had come to the door",
+   "far": "a wood gets up and walks through a village once in thirty-one years, and the village stands still to let it by",
+   "lead": {
+    "seen": "A pedlar on {heart} sells seedlings in a bread-crock. Each has four leaves, all facing one way.",
+    "ask": "priest",
+    "about": "the seedlings in the crock",
+    "says": "'Sellow seedlings,' says {who}. 'From Haywad, down the south road, where the wood walks through the village once in thirty-one years. They are hiring anyone who can stand still.'",
+    "aim": "Go south to Haywad, on the edge of the Sellow Wood."
+   }
   }
  ]
 }

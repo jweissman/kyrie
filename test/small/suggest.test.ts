@@ -52,10 +52,10 @@ describe('kyrie suggest', () => {
     // Cleave's Cerise, the Mother glowing in her silk under the hub, the Organ Stair's four pipes in the Cut, the
     // airless heart of Woadsel's Candle Ice, Selve's wake-lilies, Sennow's next
     // year's sky, Ombry's glimmer-thorn, the Pan that sings under the Mild Intention, the clam gardens of the Seaward
-    // Flat and Rejoinder's Reply, the first).
+    // Flat, Rejoinder's Reply and the Sellow's Leaner, the first).
     expect(shapes.filter(s => s.counts.wonder > 0).map(s => s.id)).toEqual(['cleave', 'dryfleet', 'goingbank', 'leaven',
-      'ombry', 'overexall', 'pitchpass', 'rejoinder', 'sennow', 'seventhdark', 'tailrace', 'wetdrusilla', 'windfall',
-      'woadsel']);
+      'ombry', 'overexall', 'pitchpass', 'rejoinder', 'sennow', 'seventhdark', 'stillhours', 'tailrace', 'wetdrusilla',
+      'windfall', 'woadsel']);
     expect(SuggestAdventures.report().join('\n')).toContain('a wonder-tranche: 0 of');
   });
   it('counts the owner\'s paintings by terrain and subject, the list of those wanted kept as it reads', () => {

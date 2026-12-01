@@ -3965,6 +3965,15 @@ The worlds that ship with the game.
 
 > A causeway dries for three hours at noon and a lighthouse stands at the end of it. You are going to cross, because the road you are on goes that way, and because you were told you could be back by two. Choose three companions, and decide what you carry.
 
+### The Still Hours
+
+*Kyr* · `campaign:stillhours`
+
+- Regions and sites: stillhours
+- Kits placed: —
+
+> Every thirty-one years the Sellow Wood gets up at nine at night and walks east through Haywad. It goes round what stands still and through what moves. The Marshal of the Way is hiring strangers to hold the village's doorways, and the girl the wood left on a step thirty-one years ago means to go with it.
+
 ### The Calf in the Tail-Race
 
 *Kyr* · `campaign:tailrace`

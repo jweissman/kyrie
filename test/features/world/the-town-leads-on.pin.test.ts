@@ -12,12 +12,15 @@ import type { TwoExpeditions } from '../../support/two-expeditions';
 const reached: Record<string, [RegExp, RegExp, string]> = {
   dryfleet: [/bucket of grey mud/, /[‘']Landfall mud,[’'] says/, 'Go east to Landfall, where the sea went out.'],
   rejoinder: [/twist of grey wool/, /[‘']Rejoinder wool,[’'] says/, 'Go west to Rejoinder, on the Reply.'],
+  stillhours: [/seedlings in a bread-crock/, /[‘']Sellow seedlings,[’'] says/,
+    'Go south to Haywad, on the edge of the Sellow Wood.'],
 };
 describe('World › The town leads on', () => {
   let home: TwoExpeditions;
   beforeAll(async () => { home = await TownLeadWalk.home(); }, 600000);
   // A literal table, so that the feature file's names are read without running the spec (haystack).
-  it.each([["dryfleet"], ["rejoinder"]] as const)('leads a life from the first town into %s by its sign on the green',
+  it.each([["dryfleet"], ["rejoinder"],
+    ["stillhours"]] as const)('leads a life from the first town into %s by its sign on the green',
     async country => {
       const [seen, told, aim] = reached[country]!;
       const r = await TownLeadWalk.walk(home, country);

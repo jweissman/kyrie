@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Still Hours",
+  "pitch": {
+    "heading": "The Still Hours",
+    "text": "Every thirty-one years the Sellow Wood gets up at nine at night and walks east through Haywad. It goes round what stands still and through what moves. The Marshal of the Way is hiring strangers to hold the village's doorways, and the girl the wood left on a step thirty-one years ago means to go with it."
+  },
+  "modules": [
+    {
+      "id": "stillhours",
+      "bundle": "../adventures/stillhours/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}
