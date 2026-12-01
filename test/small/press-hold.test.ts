@@ -98,7 +98,7 @@ describe('a row\'s second look, at a touch', () => {
     expect(looks.open(screen)).toBeUndefined();
   });
   it('opens beside a row a press takes, kept from the row, and closes at a tap elsewhere or on a new screen', () => {
-    const screen = {}, depth = RowDepth.of('Ask Eamon for any news of the beeches beyond the mill-race');
+    const screen = {}, depth = RowDepth.of('Ask Eamon for news of the beeches beyond the mill-race');
     expect(depth.more).toBe('beside');
     const seen = SecondLook.parts(undefined, screen, 'row', { depth, drawn: depth.intent });
     const mark = seen.more as ReactElement<{ id: string; on: unknown; open: boolean; lines: readonly string[] }>;
@@ -108,10 +108,11 @@ describe('a row\'s second look, at a touch', () => {
     expect(event.stopped).toBe(true);
     expect(SecondLook.looks.open(screen)).toBe('row');
     expect(SecondLook.looks.open({})).toBeUndefined();
-    // Said in the reserved line under the rows (OR-2557), never under the row: the lines it opened with.
-    expect(SecondLook.looks.said(screen)?.[0]).toBe(depth.title);
+    // Said in the reserved line under the rows (OR-2557), never under the row: the lines it opened with, what the
+    // title says beyond the words drawn, never those words again.
+    expect(SecondLook.looks.said(screen)?.[0]).toBe(depth.says!);
     expect(renderToStaticMarkup(createElement(SecondLook.Said, { lines: SecondLook.looks.said(screen)! })))
-      .toContain(depth.title);
+      .toContain(depth.says!);
     SecondLook.looks.elsewhere();
     expect(SecondLook.looks.open(screen)).toBeUndefined();
     expect(SecondLook.parts(undefined, screen, 'row', { depth: RowDepth.of('Go down'), drawn: 'Go down' })).toEqual({});

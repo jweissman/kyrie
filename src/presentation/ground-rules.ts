@@ -59,7 +59,7 @@ export class GroundRules {
   // holds): its next step here, or a way toward it.
   private static aim(at: GroundsAt, c: Claim): Made | undefined {
     const aims = at.screen.aims ?? [], aim = aims.find(a => a.followed) ?? aims.find(a => a.own) ?? aims[0];
-    return aim && { source: 'memory', signal: c.continues ? 'immediate' : 'latent', said: `your aim: ${aim.text}` };
+    return aim && { source: 'memory', signal: c.continues ? 'immediate' : 'latent', said: aim.text };
   }
   private static readonly marked: Partial<Record<Mark['kind'], [Source, Signal]>> = {
     fight: ['perception', 'immediate'], trap: ['perception', 'immediate'], heard: ['perception', 'distant'],

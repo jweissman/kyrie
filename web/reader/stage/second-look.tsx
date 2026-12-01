@@ -9,8 +9,8 @@ import { KeyLabels } from '../key-labels';
 import { Guidance } from '../guidance';
 
 // A row's second look on a touch screen (OR-2270; the owner, 28 November: a tap reads, a long press commits): what a
-// hand hovering reads on its words' title (its title in full where its intent is drawn, and why it bears each colour,
-// the colour named in words: RowDepth.look), opened in place under the row, within the menu's own column, its words
+// hand hovering reads on its words' title (what its title says beyond its intent where that is drawn, and why it bears
+// each colour, the colour named in words: RowDepth.look; never its words again), opened in place under the row, within the menu's own column, its words
 // plain (the colour grammar: the colour is the row's indicator's alone), nothing drawn over other words. Only where the
 // engine says the row has something more (Depth.more) and that is not drawn already. Every row of play is taken at a
 // press (OR-185), so that a tap meant to read never does the act its way to its look is a small mark beside it ('beside':
@@ -32,13 +32,12 @@ export class SecondLook {
     return useSyncExternalStore(SecondLook.looks.subscribe, () => SecondLook.looks.open(on), () => undefined);
   }
   // What a row's second look says, and on a touch screen the way to it and the look itself where it stands open: its
-  // title where what is drawn is not its title, and each colour's why (gilded: the aim's gold drawn here).
+  // title's further words where what is drawn is its intent, and each colour's why (gilded: the aim's gold drawn here).
   static parts(open: string | undefined, on: unknown, id: string, row: { depth?: Depth; drawn: string; gilded?: boolean }):
     Looked {
     const { depth, drawn, gilded = true } = row;
     if (!depth?.more) { return {}; }
-    const title = drawn !== depth.title ? depth.title : undefined;
-    const why = RowDepth.look({ why: depth.why ?? [] }, undefined, gilded), lines = [...title ? [title] : [], ...why];
+    const lines = RowDepth.look(depth, drawn, gilded);
     if (!lines.length) { return {}; }
     const look = lines.join('\n');
     if (depth.more !== 'beside') { return { look }; }
