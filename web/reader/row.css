@@ -1,8 +1,8 @@
 /* ---- The one row's states (M22 step 3; doc/design/GRAMMAR.md, Focus and Choosing): every row the game is played by,
    the scene's acts, a conversation's, the map's menu, a fight's moves and creation's rows, answers the hand and the keys
    in one way. Its layout stays its family's (menu.css, creation.css); what it does in each state is said here once.
-   - at rest: undressed; its mark a short line at the left, quiet;
-   - under the hand: nothing (the owner, 18 November);
+   - at rest: a faint ground; its mark a short line at the left, quiet;
+   - under the hand: its mark at full light, nothing else (the owner, 18 November: restraint; OR-4854);
    - where the keys are (or what is considered): a deeper tint, the words white, and the mark at full light in its own
      fill, never replaced (an Atlas mark had turned dark under the hand: the owner, 18 November);
    - pressed or held: deeper, at once;
@@ -17,7 +17,21 @@
 /* The mark is one height in every state (the owner, 17 November: it had grown under the hand and a press); only its
    light changes. */
 :root :is(.shell, .world-page, .talk, .fight, .field-map, .composed) .choice-row.choice-row > .row-mark {
-  transform: none; opacity: .72; transition: opacity var(--row-out) var(--ease); }
+  transform: none; opacity: .55; transition: opacity var(--row-out) var(--ease); }
+/* Under the hand, its mark at its full light, and nothing else (OR-4854, the menu row's: three refinements were tried
+   on the title and a first place, side by side at rest, under the hand, at the keys and pressed; a hairline edge about
+   the lit row and a pressed row sunk by an inner shadow read as the box the owner had turned away on 14 November;
+   rows taller and further apart gave air the phone's column has not got; the marks quieter at rest and lit by the
+   hand kept). The row's ground and words are the keys' and the press's alone (the owner, 18 November: restraint, a
+   row's colour never replaced as the hand passes): the hand is answered where it is, by the indicator already there. */
+:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
+  .choice-row.choice-row:hover:not(.shut, [disabled], [aria-disabled="true"]) > .row-mark { opacity: 1; }
+/* At rest: a row's faint ground, so that it reads as a thing to press and not as a line of text (OR-1135). Set before
+   the states below, which it must never outweigh: as one rule of the same weight after them, it had held every row at
+   its rest ground lit, pressed and taken alike (OR-4854: the keys' row and a press had shown in the words alone). */
+:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
+  .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"], .quiet-row, .move.quiet) {
+  background-color: color-mix(in oklab, var(--row-tone) 4%, transparent); }
 /* Under the hand: nothing (the owner, 18 November: restraint; a row's colour is never replaced as the hand passes over
    it). */
 /* Where the keys are, or what is considered. */
@@ -101,14 +115,10 @@
   rgba(8, 9, 12, .62) 60%, rgba(8, 9, 12, 0) 100%); }
 
 /* ---- Three states a reader tells apart at once (OR-1135, the third review: "Is that text? Is it selected? Is it
-   disabled?"), by contrast and weight alone, no hue and no glow:
-   - at rest: a row's faint ground (4%), so that it reads as a thing to press and not as a line of text;
-   - focused (the keys, or the one considered): its ground deeper (13%: above) and its words white;
-   - chosen (the one already taken, aria-current): its words in the heavier weight, its mark at full light, and a
-     hairline edge in the row's own ink about it; shut stays at half light (above). ---- */
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
-  .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"], .quiet-row, .move.quiet) {
-  background-color: color-mix(in oklab, var(--row-tone) 4%, transparent); }
+   disabled?"), by contrast and weight alone, no hue and no glow: at rest, a faint ground (above, before the states,
+   which it had stood after and outweighed: OR-4854); focused, deeper and its words white; and chosen (the one already
+   taken, aria-current): its words in the heavier weight, its mark at full light, and a hairline edge in the row's own
+   ink about it; shut stays at half light (above). ---- */
 :root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row[aria-current="true"]:not(.sel, :focus-visible, [data-considered]) {
   font-weight: 600; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--row-tone) 34%, transparent); }

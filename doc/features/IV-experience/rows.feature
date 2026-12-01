@@ -533,3 +533,18 @@ Feature: Rows, lenses and the frame
     Spec: test/fight-fit-browser.test.ts
     In: a fight that fits its window
     Test: a company of 4 against 1, at every size
+
+  @OR-4854 @P1 @defect
+  Scenario: sets the rest ground before the states it must never outweigh
+    Spec: test/small/row-states.test.ts
+    In: the one row's states
+    Test: sets the rest ground before the states it must never outweigh
+    Status: closed (30 Nov, title-1130): found on the title's and a first place's sheets (M22's goal: "make the
+      primary interaction delightful and usable"): the rest ground (OR-1135), one rule of the same weight set after
+      the states, had held every row at 4% lit, pressed and taken alike, the keys' row and a press shown by the words
+      alone; set before them, the three grounds (4%, 13%, 26%) are seen again
+
+  Scenario: answers the hand by the row's mark alone, at its full light
+    Spec: test/small/row-states.test.ts
+    In: the one row's states
+    Test: answers the hand by the row's mark alone, at its full light
