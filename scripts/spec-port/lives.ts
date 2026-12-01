@@ -1,0 +1,168 @@
+import { PortClaims } from './claims';
+import { Unsayable } from './unsayable';
+
+// One life of an old spec, read statement by statement into the dialect's: how it began (its seed, its company), and
+// each play, roll, coin and claim (scripts/spec-port.ts).
+export interface Life {
+  seed: string; campaign?: string; party?: string; lines: string[]; told: number; dropped: number;
+}
+export interface PortScope {
+  claims: PortClaims; walks: Map<string, string[]>; walkNames: Map<string, string>; values: Record<string, unknown>;
+  campaign: string; prefix: string; seed: string;
+}
+export class PortLives {
+  readonly lives = new Map<string, Life>();
+  readonly marks = new Map<string, string>();
+  private static readonly then = new RegExp('^City\\.start\\(([\\s\\S]*?)\\)\\.then\\(async (\\w+) => \\{ await \\2\\.play\\(([\\s\\S]*?)\\); return \\2; \\}\\)$');
+  private static readonly some = new RegExp('^\\w+\\.choices\\(\\)\\.some\\(c => (?:\\/(\\^Pack)\\/\\.test\\(c\\.full\\) && )?\\/(.+?)\\/i?\\.test\\(c\\.(label|full)\\)\\)$');
+  constructor(readonly scope: PortScope) {}
+  statement(text: string): void {
+    const s = text.replace(/^(\s*\/\/[^\n]*(\n|$))+/, '').trim();
+    if (!s) { return; }
+    const begun = /^(?:const|let)\s+(\w+)\s*=\s*await\s+([\w.]+)\(([\s\S]*)\)$/.exec(s);
+    if (begun) { this.begin(begun[1]!, begun[2]!, PortClaims.split(begun[3]!)); return; }
+    const acted = /^(?:await\s+)?(\w+)\.(play|step|fight|fixture|roll|coin)\(([\s\S]*)\)$/.exec(s);
+    if (acted && this.lives.has(acted[1]!)) {
+      this.act(this.lives.get(acted[1]!)!, acted[2]!, PortClaims.split(acted[3]!));
+      return;
+    }
+    if (s.startsWith('expect(')) { this.expect(s); return; }
+    // A measure marked, for a claim of how it changes (const g0 = City.gold(j)).
+    const marked = /^const\s+(\w+)\s*=\s*([\s\S]+)$/.exec(s);
+    const who = marked && [...this.lives.keys()].find(n => new RegExp(`\\b${n}\\b`).test(marked[2]!));
+    if (marked && who && !marked[2]!.includes(',') ) {
+      const measure = this.scope.claims.measure(marked[2]!);
+      this.marks.set(marked[1]!, measure);
+      this.lives.get(who)!.lines.push(`Mark ${measure}.`);
+      return;
+    }
+    throw new Unsayable(`a statement the dialect has no words for: ${s.slice(0, 100)}`);
+  }
+  private value(text: string): unknown {
+    const names = Object.keys(this.scope.values);
+    try {
+      return new Function(...names, `return (${text});`)(...names.map(n => this.scope.values[n])) as unknown;
+    } catch { throw new Unsayable(`a value not written out: ${text}`); }
+  }
+  private begin(name: string, how: string, args: string[]): void {
+    // A helper of the file's that begins a life and plays a way (const start = (seed, party, way) =>
+    // City.start(seed, party).then(async j => { await j.play(...way); return j; })).
+    const body = this.scope.claims.inline(how, args)?.trim();
+    const then = body && PortLives.then.exec(body);
+    if (then) {
+      this.begin(name, 'City.start', PortClaims.split(then[1]!));
+      this.act(this.lives.get(name)!, 'play', PortClaims.split(then[3]!));
+      return;
+    }
+    const life: Life = { seed: this.scope.seed, lines: [], told: 0, dropped: 0 };
+    if (how === 'City.start' || how === 'Reach.start' && !args.length) {
+      life.seed = (how === 'City.start' ? this.at(args, 0) : undefined) ?? life.seed;
+      if (args[1]) { life.party = this.party((this.value(args[1]) as { party?: unknown[] }).party ?? []); }
+    } else if (how === 'Journey.start' || how === 'Reach.start') {
+      life.seed = this.at(args, 1) ?? life.seed;
+      if (this.at(args, 0) !== this.scope.campaign) { throw new Unsayable(`a campaign of its own: ${this.at(args, 0)}`); }
+      if (args[2]) { life.party = this.party((this.value(args[2]) as { party?: unknown[] }).party ?? []); }
+    } else if (how === 'Ds.start') {
+      if (args[2]) { life.seed = this.at(args, 2)!; }
+      if (args[0]) { life.party = `${(this.value(args[0]) as string[]).join(', ')} at level ${this.at(args, 1) ?? 4}`; }
+    } else { throw new Unsayable(`a life begun some other way: ${how}`); }
+    this.lives.set(name, life);
+  }
+  private at(args: string[], i: number): string | undefined {
+    return args[i] !== undefined ? String(this.value(args[i]!)) : undefined;
+  }
+  private party(members: unknown[]): string {
+    const all = members as { raceId: string; classId: string; level?: number }[];
+    const levels = new Set(all.map(m => m.level));
+    if (levels.size > 1) { throw new Unsayable('a company of several levels'); }
+    const level = [...levels][0];
+    return `${all.map(m => m.raceId === 'human' ? m.classId : `${m.raceId} ${m.classId}`).join(', ')}${level ? ` at level ${level}` : ''}`;
+  }
+  private act(life: Life, verb: string, args: string[]): void {
+    switch (verb) {
+      case 'roll': life.lines.push(`Roll ${args[0] ? String(this.value(args[0])) : 'free'}.`); return;
+      case 'coin': life.lines.push(`Coin ${String(this.value(args[0]!))}.`); return;
+      case 'fight': life.lines.push(`Fight ${JSON.stringify(String(this.value(args[0]!)))}.`); return;
+      case 'fixture': {
+        const [name, ...phases] = args.map(a => String(this.value(a)));
+        life.lines.push(`Play ${(phases.length ? phases.map(p => `${name}_${p}`) : [name!]).join(', ')}.`);
+        return;
+      }
+    }
+    const moves = args.flatMap(a => this.moves(a));
+    life.lines.push(`Play ${moves.join(', ')}.`);
+  }
+  // A play's argument: a label, a walk spread whole (named), or steps made by a call (written out).
+  private moves(arg: string): string[] {
+    const spread = /^\.\.\.\s*([\w.]+)!?$/.exec(arg)?.[1];
+    if (spread && this.scope.walkNames.has(spread)) { return [this.scope.walkNames.get(spread)!]; }
+    const v = arg.startsWith('...') ? this.value(arg.slice(3).replace(/!$/, '')) : this.value(arg);
+    const steps = Array.isArray(v) ? v as unknown[] : [v];
+    if (!steps.every(x => typeof x === 'string')) { throw new Unsayable(`a play not written out: ${arg}`); }
+    return (steps as string[]).map(x => JSON.stringify(x));
+  }
+  private expect(s: string): void {
+    let depth = 0, end = -1;
+    for (let i = 'expect'.length; i < s.length; i++) {
+      depth += s[i] === '(' ? 1 : s[i] === ')' ? -1 : 0;
+      if (depth === 0) { end = i; break; }
+    }
+    const inner = s.slice('expect('.length, end), rest = /^\.(not\.)?(\w+)\(([\s\S]*)\)$/.exec(s.slice(end + 1));
+    if (!rest) { throw new Unsayable(`an expectation the dialect has no words for: ${s.slice(0, 100)}`); }
+    const who = [...this.lives.keys()].find(n => new RegExp(`\\b${n}\\b`).test(inner));
+    if (!who) { throw new Unsayable(`an expectation of no life: ${s.slice(0, 100)}`); }
+    const claim = this.claim(inner, !!rest[1], rest[2]!, rest[3]!), life = this.lives.get(who)!;
+    if (claim.startsWith('told') || claim.startsWith('not told')) {
+      if (life.told++) { life.dropped++; return; }
+    }
+    life.lines.push(`Expect ${claim}.`);
+  }
+  private claim(inner: string, not: boolean, matcher: string, value: string): string {
+    const c = this.scope.claims, v = value.trim();
+    const matches = /^\w+\.(matches|find|offers)\(([\s\S]*)\)(\.length)?$/.exec(inner.trim());
+    if (matches) {
+      const label = String(this.value(matches[2]!));
+      return this.choice({ how: matches[1]!, label, length: !!matches[3], not }, matcher, v);
+    }
+    // A choice offered, as a pattern over its label, or over its whole path (a thing carried, in the pack).
+    const some = PortLives.some.exec(inner.trim());
+    if (some && matcher === 'toBe' && (v === 'true' || v === 'false')) {
+      return `${(v === 'true') !== not ? '' : 'no '}choice ${JSON.stringify(some[1] ? `^Pack.*(${some[2]})` : some[2])}`;
+    }
+    const at = /^\w+\.at\(([\s\S]*)\)$/.exec(inner.trim());
+    if (at && matcher === 'toBe' && !not) { return `at(${c.arg(at[1]!)}, ${c.arg(v)})`; }
+    if (/^\w+\.ending\(\)$/.test(inner.trim()) && matcher === 'toEqual') {
+      const ends = /^\[(.*)\]$/.exec(v)?.[1]?.trim();
+      if (ends === '') { return 'count(reached(?ending)) == 0'; }
+      if (ends && PortClaims.split(ends).length === 1) { return `reached(${c.arg(ends)}) and count(reached(?ending)) == 1`; }
+    }
+    if ((matcher === 'toContain' || matcher === 'toMatch') && c.text(inner)) { return `${not ? 'not ' : ''}told ${JSON.stringify(c.words(matcher, v))}`; }
+    if (matcher === 'toBe' && (v === 'true' || v === 'false')) {
+      const p = c.predicate(inner);
+      return (v === 'false') !== not ? (p.includes(' and ') ? `not (${p})` : `not ${p}`) : p;
+    }
+    if (matcher === 'toBe' && /^-?[\d\s+*-]+$/.test(v) && !not) { return `measure ${c.measure(inner)} = ${String(this.value(v))}`; }
+    // A change since a mark (g0 + 20, gold - 6).
+    const since = /^(\w+)\s*([+-])\s*(\d+)$/.exec(v);
+    if (matcher === 'toBe' && since && this.marks.get(since[1]!) === c.measure(inner)) {
+      return `measure ${c.measure(inner)} = ${since[3]} ${since[2] === '+' ? 'more' : 'less'}`;
+    }
+    if (matcher === 'toBe' && this.marks.get(v) === c.measure(inner)) { return `measure ${c.measure(inner)} = 0 more`; }
+    // A measure's bound, as a Kyr comparison.
+    const bound = { toBeGreaterThan: '>', toBeGreaterThanOrEqual: '>=', toBeLessThan: '<', toBeLessThanOrEqual: '<=' }[matcher];
+    if (bound && /^-?\d+$/.test(v) && !not) { return `${c.measure(inner)} ${bound} ${v}`; }
+    throw new Unsayable(`an expectation the dialect has no words for: expect(${inner.slice(0, 60)}).${matcher}(${v.slice(0, 40)})`);
+  }
+  private choice(of: { how: string; label: string; length: boolean; not: boolean }, matcher: string,
+    v: string): string {
+    const { how, label, length, not } = of;
+    let offered: boolean | undefined;
+    if (how === 'offers' && matcher === 'toBe') { offered = v === 'true'; }
+    if (how === 'find') { offered = matcher === 'toBeDefined' ? true : matcher === 'toBeUndefined' ? false : undefined; }
+    if (how === 'matches' && !length && matcher === 'toEqual' && v === '[]') { offered = false; }
+    if (how === 'matches' && length && matcher === 'toBe' && v === '0') { offered = false; }
+    if (how === 'matches' && length && (matcher === 'toBeGreaterThan' && v === '0' || matcher === 'toBe' && v === '1')) { offered = true; }
+    if (offered === undefined) { throw new Unsayable(`a count of choices: ${how}(${label}).${matcher}(${v})`); }
+    return `${offered !== not ? '' : 'no '}choice ${JSON.stringify(label)}`;
+  }
+}

@@ -1,0 +1,175 @@
+#!/usr/bin/env bun
+// An adventure's old specs in test/ read into its own (doc/design/direction-2026-12-01-authoring.md, "Specs that
+// belong to their adventure"): each `it` a Spec of the dialect, each life it plays one (split where it plays several),
+// its walks into the adventure's specs/walks.json. What the dialect has no words for is said, by test and why: those
+// tests stay in test/, and the reasons are the dialect's next statements. A file moves when every test of it does
+// (its lint is the runner's own). The tool for a person porting, not a build step: read what it writes, and run it.
+//   bun scripts/spec-port.ts <adventure> <test file>... [--prefix <module prefix>] [--write]
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
+import { PortClaims, type Helper } from './spec-port/claims';
+import { Unsayable } from './spec-port/unsayable';
+import { PortLives, type PortScope } from './spec-port/lives';
+
+interface Ported { words: string; specs: string[]; why?: string; dropped: number }
+export class SpecPort {
+  static readonly root = resolve(import.meta.dir, '..');
+  // A helper of the file's own, an arrow of one expression: const has = (j, r) => City.has(j, r, 'party').
+  private static readonly helper = new RegExp('^const (\\w+)\\s*=\\s*(?:async\\s*)?\\(([^)]*)\\)(?:\\s*:\\s*[^=]+)?\\s*=>\\s*\\n?\\s*([^\\n]+?);?$', 'gm');
+  readonly ids = new Set<string>();
+  readonly words = new Set<string>();
+  // Tests kept in test/ by hand: each one's words, a line of the --keep file.
+  kept = new Set<string>();
+  constructor(readonly adventure: string, readonly prefix: string, readonly walks: Record<string, string[]>) {}
+  // The file's own names: what it imports from its support, and its top-level consts, evaluated as TypeScript.
+  async scope(file: string, text: string): Promise<{ values: Record<string, unknown>; helpers: Map<string, Helper> }> {
+    const values: Record<string, unknown> = {};
+    for (const m of text.matchAll(/^import\s+(?:\{([^}]*)\}|(\w+))\s+from\s+'(\.[^']+)';/gm)) {
+      const path = resolve(dirname(file), m[3]!), mod = await import(path.endsWith('.json') ? path : `${path}.ts`) as Record<string, unknown>;
+      if (m[2]) { values[m[2]] = mod.default; }
+      for (const name of (m[1] ?? '').split(',').map(n => n.trim().replace(/^type\s+/, '')).filter(Boolean)) { values[name] = mod[name]; }
+    }
+    // The top-level consts, and a describe's own one-line ones (const campaign = '…').
+    const prelude = `${text.slice(0, text.search(/^describe\(/m)).replace(/^import[^\n]*\n/gm, '')}\n${
+      [...text.matchAll(/^ {2}const \w+ = [^\n]+;$/gm)].map(m => m[0].trim()).join('\n')}`;
+    const helpers = new Map<string, Helper>();
+    for (const m of prelude.matchAll(SpecPort.helper)) {
+      helpers.set(m[1]!, { body: m[3]!, params: PortClaims.split(m[2]!).map(p => {
+        const [, rest, name, fallback] = /^(\.\.\.)?(\w+)\??(?:\s*:\s*[^=]+)?(?:=\s*(.+))?$/.exec(p.trim()) ?? [];
+        return { name: name ?? p, rest: !!rest, ...fallback ? { fallback: fallback.trim() } : {} };
+      }) });
+    }
+    const names = [...prelude.matchAll(/^(?:const|let)\s+(\w+)/gm)].map(m => m[1]!);
+    try {
+      const js = new Bun.Transpiler({ loader: 'ts' }).transformSync(`${prelude}\nexport const __all = { ${names.join(', ')} };`)
+        .replace(/^export const __all = /m, 'return ');
+      const keys = Object.keys(values);
+      Object.assign(values, new Function(...keys, js)(...keys.map(k => values[k])) as Record<string, unknown>);
+    } catch (e) { console.error(`${file}: its consts did not evaluate: ${String(e)}`); }
+    return { values, helpers };
+  }
+  // The walks a file plays: imported (City.honest is honest, Paths.toRow toRow, a fixture's keys) and its own arrays.
+  named(values: Record<string, unknown>, stem: string): Map<string, string> {
+    const names = new Map<string, string>();
+    const keep = this.keep.bind(this, names, stem);
+    for (const [name, value] of Object.entries(values)) {
+      keep(name, name, value);
+      if (value && typeof value === 'object' && !Array.isArray(value)) {
+        for (const [k, v] of Object.entries(value as Record<string, unknown>)) { keep(`${name}.${k}`, k, v); }
+      }
+      if (typeof value === 'function') {
+        for (const k of Object.getOwnPropertyNames(value)) {
+          try { keep(`${name}.${k}`, k, (value as unknown as Record<string, unknown>)[k]); } catch { /* not a walk */ }
+        }
+      }
+    }
+    return names;
+  }
+  // Each test of the file: its words and its body.
+  private keep(names: Map<string, string>, stem: string, expr: string, ...[name, steps]: [string, unknown]): void {
+    if (!Array.isArray(steps) || !steps.length || !steps.every(s => typeof s === 'string')) { return; }
+    let id = name.replace(/[^\w]/g, '_');
+    if (this.walks[id] && JSON.stringify(this.walks[id]) !== JSON.stringify(steps)) { id = `${stem}_${id}`; }
+    this.walks[id] = steps as string[];
+    names.set(expr, id);
+  }
+  // Each test of the file: its words, its body, and where it stands in the text (from the comment lines above it to
+  // the end of its line), to be taken out when it has moved.
+  static tests(text: string): { words: string; body: string; from: number; to: number }[] {
+    const out: { words: string; body: string; from: number; to: number }[] = [];
+    for (const m of text.matchAll(/\bit\((['"`])((?:\\.|(?!\1).)*)\1,\s*async\s*\(\)\s*=>\s*\{/g)) {
+      let depth = 1, i = m.index + m[0].length;
+      for (; i < text.length && depth; i++) { depth += text[i] === '{' ? 1 : text[i] === '}' ? -1 : 0; }
+      const end = text.indexOf('\n', i), lineStart = text.lastIndexOf('\n', m.index) + 1;
+      let from = lineStart;
+      while (from > 0) {
+        const prev = text.lastIndexOf('\n', from - 2) + 1;
+        if (!/^\s*\/\//.test(text.slice(prev, from))) { break; }
+        from = prev;
+      }
+      out.push({ words: m[2]!.replace(/\\(.)/g, '$1'), body: text.slice(m.index + m[0].length, i - 1), from, to: end + 1 });
+    }
+    return out;
+  }
+  // The file without the tests that moved, and any describe left with none.
+  static without(text: string, moved: { from: number; to: number }[]): string {
+    let out = text;
+    for (const m of [...moved].sort((a, b) => b.from - a.from)) {
+      out = out.slice(0, m.from) + out.slice(m.to);
+    }
+    let before = '';
+    while (before !== out) {
+      before = out;
+      out = out.replace(/(^[ \t]*\/\/[^\n]*\n)*^[ \t]*describe\((['"`])(?:\\.|(?!\2).)*\2,\s*\(\)\s*=>\s*\{\s*\}\);\n/m, '');
+    }
+    return out.replace(/\n{3,}/g, '\n\n');
+  }
+  async file(file: string): Promise<{ ported: Ported[]; kyr: string; stem: string; left: string }> {
+    const text = readFileSync(file, 'utf8'), stem = basename(file, '.test.ts').replace(new RegExp(`^${this.adventure}-?`), '') || 'city';
+    const { values, helpers } = await this.scope(file, text);
+    const scope: PortScope = { claims: new PortClaims(helpers, this.prefix), walks: new Map(),
+      walkNames: this.named(values, stem), values,
+      campaign: `data/campaigns/${this.adventure}.campaign.json`, prefix: this.prefix, seed: this.adventure === 'skeel' ? 'reach' : this.adventure };
+    const tests = SpecPort.tests(text), ported = tests.filter(t => t.words !== 'lints clean').map(t => this.kept.has(t.words)
+      ? { words: t.words, specs: [], why: 'kept by hand: its port did not hold (--keep)', dropped: 0 } : this.test(t, scope));
+    const moved = tests.filter(t => t.words === 'lints clean' || ported.some(p => p.words === t.words && !p.why));
+    const left = moved.length === tests.length ? '' : SpecPort.without(text, moved);
+    const title = /describe\((['"`])((?:\\.|(?!\1).)*)\1/.exec(text)?.[2]?.replace(/\\(.)/g, '$1') ?? stem;
+    const specs = ported.flatMap(p => p.why ? [] : p.specs);
+    return { ported, stem, left, kyr: `// Ported from ${file} (scripts/spec-port.ts).\nModule ${this.prefix}_${stem.replace(/-/g, '_')}_specs ${JSON.stringify(title)} {\n${specs.join('\n\n')}\n}\n` };
+  }
+  private test(t: { words: string; body: string }, scope: PortScope): Ported {
+    const lives = new PortLives(scope);
+    try {
+      for (const s of PortClaims.split(PortClaims.decomment(t.body), ';')) { lives.statement(s); }
+    } catch (e) {
+      if (e instanceof Unsayable) { return { words: t.words, specs: [], why: e.message, dropped: 0 }; }
+      return { words: t.words, specs: [], why: `unread: ${String(e)}`, dropped: 0 };
+    }
+    const all = [...lives.lives.values()];
+    if (all.some(l => !l.lines.some(x => x.startsWith('Expect')))) { return { words: t.words, specs: [], why: 'a life that claims nothing', dropped: 0 }; }
+    const specs = all.map((l, i) => {
+      const words = this.unique(all.length > 1 ? `${t.words} (${['the first', 'the second', 'the third', 'the fourth'][i] ?? `${i + 1}`} life)` : t.words);
+      const head = `Spec ${this.id(words)} ${JSON.stringify(words)} seed ${/^[A-Za-z][\w-]*$/.test(l.seed) ? l.seed : JSON.stringify(l.seed)}`
+        + `${l.party ? ` with ${l.party}` : ''}`;
+      return `  ${head} {\n${l.lines.map(x => `    ${x}`).join('\n')}\n  }`;
+    });
+    return { words: t.words, specs, dropped: all.reduce((n, l) => n + l.dropped, 0) };
+  }
+  private unique(words: string): string {
+    let w = words.replace(/;/g, ','), n = 2;
+    while (this.words.has(w)) { w = `${words} (${n++})`; }
+    this.words.add(w);
+    return w;
+  }
+  private id(words: string): string {
+    const base = words.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/).filter(w => w.length > 2 && !['the', 'and', 'for', 'with'].includes(w))
+      .slice(0, 4).join('_') || 'spec';
+    let id = /^[a-z]/.test(base) ? base : `s_${base}`, n = 2;
+    while (this.ids.has(id)) { id = `${base}_${n++}`; }
+    this.ids.add(id);
+    return id;
+  }
+  static async main(args: string[]): Promise<number> {
+    const [adventure, ...files] = args.filter((a, i) => !a.startsWith('--') && !['--prefix', '--keep'].includes(args[i - 1]!));
+    const prefix = args[args.indexOf('--prefix') + 1] && args.includes('--prefix') ? args[args.indexOf('--prefix') + 1]! : adventure!;
+    const dir = join(this.root, 'data/adventures', adventure!, 'specs'), walksFile = join(dir, 'walks.json');
+    const port = new SpecPort(adventure!, prefix, existsSync(walksFile) ? JSON.parse(readFileSync(walksFile, 'utf8')) as Record<string, string[]> : {});
+    if (args.includes('--keep')) {
+      port.kept = new Set(readFileSync(args[args.indexOf('--keep') + 1]!, 'utf8').split('\n').filter(Boolean));
+    }
+    for (const file of files) {
+      const { ported, kyr, stem, left } = await port.file(file), moved = ported.filter(p => !p.why);
+      console.log(`${file}: ${moved.length} of ${ported.length} tests said, ${moved.reduce((n, p) => n + p.specs.length, 0)} specs, `
+        + `${ported.reduce((n, p) => n + p.dropped, 0)} second checks of the page held out`);
+      for (const p of ported.filter(x => x.why)) { console.log(`  unsaid: ${p.words.slice(0, 70)}: ${p.why}`); }
+      if (args.includes('--write') && moved.length) {
+        writeFileSync(join(dir, `${stem}.kyr`), kyr);
+        if (left) { writeFileSync(file, left); } else { unlinkSync(file); }
+      }
+    }
+    if (args.includes('--write')) { writeFileSync(walksFile, `${JSON.stringify(port.walks, null, 2)}\n`); }
+    return 0;
+  }
+}
+if (import.meta.main) { process.exit(await SpecPort.main(process.argv.slice(2))); }
