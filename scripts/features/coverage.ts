@@ -45,6 +45,20 @@ export class FeatureCoverage {
   // as bun names it: a string literal, or literals joined by +.
   static calls(text: string): { call: string; how: string; words: string }[] {
     const out: { call: string; how: string; words: string }[] = [];
+    // Bun expands a literal it.each table into one named case a row. Feature files name those concrete cases, so the
+    // quasi-static proof checker must see the same names without executing the spec. This intentionally accepts only
+    // the small, honest form used by pins: a literal numeric table, `as const`, and a literal printf-style name.
+    const each = /it\.each\(\s*(\[\[[\s\S]*?\]\])\s+as const\s*\)\(\s*(['"`])((?:\\.|(?!\2).)*)\2/g;
+    for (const m of text.matchAll(each)) {
+      try {
+        const rows = JSON.parse(m[1]!) as (string | number)[][];
+        for (const row of rows) {
+          let at = 0;
+          const words = m[3]!.replace(/\\(.)/g, '$1').replace(/%[idsf]/g, () => String(row[at++]));
+          out.push({ call: 'it', how: 'it', words });
+        }
+      } catch { /* A dynamic table is not a quasi-static declaration; the ordinary parser leaves it unproved. */ }
+    }
     const re = new RegExp('\\b(describe(?:\\.\\w+)?|it|test)(\\.(?:todo|failing|skip|only|if\\([^)]*\\)))?\\(\\s*'
       + '((?:([\'"`])(?:\\\\.|(?!\\4).)*\\4\\s*\\+?\\s*)+)', 'g');
     for (const m of text.matchAll(re)) {

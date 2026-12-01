@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'bun:test';
+import { Haystack } from '../../scripts/haystack';
+import { FeatureCoverage } from '../../scripts/features/coverage';
+
+describe('haystack', () => {
+  it('selects the same canonical issues and can filter them', () => {
+    const all = Haystack.rows();
+    expect(all.length).toBeGreaterThan(0);
+    const selected = Haystack.selected(Haystack.options(['--kind', 'defect', '--state', 'open']));
+    expect(selected.length).toBeGreaterThan(0);
+    expect(selected.every(r => Haystack.kind(r) === 'defect' && r.state === 'open')).toBe(true);
+  });
+
+  it('inserts a defect in its aspect table without changing the other aspects', () => {
+    const text = '# bugs\n\n## 1. I Play\n\n| id | what | status | pri | capability |\n'
+      + '|---|---|---|---|---|\n| AA-01 | old | open | P1 | one |\n\n## 2. II World\n';
+    const next = Haystack.insertAspect(text, 'I', '| AA-02 | new | open | P2 | one |');
+    expect(next).toContain('| AA-01 | old | open | P1 | one |\n| AA-02 | new | open | P2 | one |');
+    expect(next.endsWith('## 2. II World\n')).toBe(true);
+  });
+
+  it('makes mutations dry runs unless apply is explicit', () => {
+    expect(Haystack.options(['issue', 'remove', '--id', 'AA-01']).flags.has('apply')).toBe(false);
+    expect(Haystack.options(['issue', 'remove', '--id', 'AA-01', '--apply']).flags.has('apply')).toBe(true);
+  });
+
+  it('derives one gold verification from bronze evidence through silver facts', () => {
+    const bronze = Haystack.bronze(), silver = Haystack.silver(bronze), gold = Haystack.gold(silver);
+    expect(bronze.capabilities.length).toBeGreaterThan(0);
+    expect(silver.covered.length).toBe(bronze.capabilities.length);
+    expect(gold.stats.met).toBeGreaterThan(0);
+    expect(gold.stats.ratchetSources).toBe(bronze.ratchets.length);
+    expect(gold.dimensions).toEqual(expect.objectContaining({ planning: expect.any(Number),
+      proofs: expect.any(Number), census: expect.any(Number), ratchets: expect.any(Number) }));
+  });
+
+  it('finds and parses every JSON ratchet source', () => {
+    const sources = Haystack.ratchetSources();
+    expect(sources.some(r => r.path === 'scripts/quality/baseline.json')).toBe(true);
+    expect(sources.some(r => r.path === 'scripts/quantity/baseline.json')).toBe(true);
+    expect(sources.some(r => r.path === 'doc/architecture/feature-census.json')).toBe(true);
+    expect(sources.every(r => r.valid)).toBe(true);
+  });
+
+  it('reads literal parameterized pins as their executable case names', () => {
+    const calls = FeatureCoverage.calls(`it.each([[1280, 800], [390, 844]] as const)(
+      'at %i by %i it holds', (width, height) => width + height);`);
+    expect(calls.map(c => c.words)).toEqual(['at 1280 by 800 it holds', 'at 390 by 844 it holds']);
+  });
+});
