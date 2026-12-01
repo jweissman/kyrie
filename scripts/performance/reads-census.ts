@@ -6,6 +6,7 @@ import { CampaignTick } from '../../src/campaign/campaign-tick';
 import { KeptGroundings } from '../../src/campaign/kept-groundings';
 import { RuleHolds } from '../../src/campaign/rule-holds';
 import { RuleWakes } from '../../src/campaign/rule-wakes';
+import { SchemaAsks } from '../../src/campaign/schema-asks';
 import { KeyedReads, type Operator, type World, type WorldRule } from 'kyr-lang';
 import { AsMeant } from '../../test/support/as-meant';
 import { GoldenWalk } from '../../test/support/golden-walk';
@@ -27,6 +28,8 @@ export class ReadsCensus {
   static readonly ruleWakes = new Map<string, Map<string, number>>();
   static readonly schemaWakes = new Map<string, Map<string, number>>();
   static retested = 0;
+  // Of the groundings asked again, those a need settled unmet (SchemaAsks.met), never grounded: by schema.
+  static readonly unmet = new Map<string, number>();
   private static solving = false;
   private static readonly was: Record<string, Fn> = {};
   static install(): void {
@@ -37,6 +40,14 @@ export class ReadsCensus {
     tick.found = this.solve.bind(this, 'found'); holds.stays = this.solve.bind(this, 'stays');
     holds.still = this.retest.bind(this); tick.instances = this.instances.bind(this) as unknown as Fn;
     kept.take = ReadsCensus.take as unknown as Fn;
+    const asks = SchemaAsks as unknown as Record<string, Fn>;
+    was.met = asks.met!.bind(SchemaAsks);
+    asks.met = this.met.bind(this);
+  }
+  private static met(...a: unknown[]): unknown {
+    const met = this.was.met!(...a), id = (a[1] as Operator).id;
+    if (!met) { this.unmet.set(id, (this.unmet.get(id) ?? 0) + 1); }
+    return met;
   }
   private static solve(which: string, ...a: unknown[]): unknown { this.solving = true; return this.was[which]!(...a); }
   private static retest(...a: unknown[]): unknown { this.retested++; return this.was.still!(...a); }
@@ -87,15 +98,16 @@ export class ReadsCensus {
   // Walked with the country whole (--whole), so that what is held is each turn's own work: walked as a life begins it,
   // lazily, the two placements it takes up are caught up and grounded again within the walk (29 November: rules
   // solved 5,575 -> 7,962, held 600 -> 601, groundings 3,417 -> 3,949, of which nothing 2,899 -> 3,417; OR-2403).
-  static async walk(): Promise<number> {
+  // And after each turn, what a spec checks of it (test/proposals-equal-full).
+  static async walk(after?: () => void): Promise<number> {
     const { journey } = await PlayTool.start(PlayTool.parse([...GoldenWalk.args(), '--whole']));
     const r = new Runner(journey.session);
     r.said();
     // The start's own asking (the prime) is not the walk's.
     this.retested = 0;
-    for (const m of [this.rules, this.schemas, this.ruleWakes, this.schemaWakes]) { m.clear(); }
+    for (const m of [this.rules, this.schemas, this.ruleWakes, this.schemaWakes, this.unmet]) { m.clear(); }
     let turns = 0;
-    for (const line of GoldenWalk.lines()) { await AsMeant.ask(r, line); turns++; }
+    for (const line of GoldenWalk.lines()) { await AsMeant.ask(r, line); turns++; after?.(); }
     return turns;
   }
   static sum(map: Map<string, Tally>, f: (t: Tally) => number): number {
@@ -106,7 +118,8 @@ export class ReadsCensus {
   static counts(): Record<string, number> {
     const r = this.rules, s = this.schemas;
     return { rules: this.sum(r, t => t.asked), held: this.sum(r, t => t.held), retested: this.retested,
-      groundings: this.sum(s, t => t.asked), nothing: this.sum(s, t => t.asked - t.held) };
+      groundings: this.sum(s, t => t.asked), nothing: this.sum(s, t => t.asked - t.held),
+      unmet: [...this.unmet.values()].reduce((a, b) => a + b, 0), attackUnmet: this.unmet.get('attack') ?? 0 };
   }
   static report(turns: number, top: number): void {
     const c = this.counts();
@@ -114,7 +127,8 @@ export class ReadsCensus {
     console.log(`rules solved: ${c.rules}, held: ${c.held}, ${Math.round(this.sum(this.rules, t => t.ms))} ms `
       + `(wrapped); woken and asked again only the part held on: ${c.retested}`);
     console.log(`groundings asked again: ${c.groundings}, gave nothing: ${c.nothing}, `
-      + `${Math.round(this.sum(this.schemas, t => t.ms))} ms (wrapped)`);
+      + `${Math.round(this.sum(this.schemas, t => t.ms))} ms (wrapped); settled unmet, never grounded: ${c.unmet} `
+      + `(attack ${c.attackUnmet})`);
     this.table('Rule', this.rules, this.ruleWakes, top);
     this.table('Schema', this.schemas, this.schemaWakes, top);
     console.log(`READS-CENSUS ${JSON.stringify(c)}`);

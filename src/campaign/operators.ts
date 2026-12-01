@@ -1,6 +1,6 @@
 import { ActionSchemas } from './action-schemas';
 import { ComputedRelations, type Call, type Module, type Operator, type Predicate, type World, Candidates,
-  EntityIndex, WorldMemo } from 'kyr-lang';
+  EntityIndex, QueryIndex, QueryProposals, WorldMemo } from 'kyr-lang';
 import type { CampaignActor } from './definition';
 import { PresenceGate } from './presence-gate';
 import { KeptGroundings } from './kept-groundings';
@@ -209,13 +209,15 @@ export class Operators {
   // the asker's names for what is open: nine ways with things (attack, listen, push, pry, burn…) each asked what the
   // company reaches, at a millisecond each, in every world (OR-183). And carried on to the next world while what it
   // read holds there (WorldMemo's across): the company's reach worked out again only where it, or someone about it,
-  // has moved.
+  // has moved. Compiled where every way of the query's body joins through what is given (QueryProposals: the
+  // company's reach, from where it stands and what it carries, 2.8 ms -> about 0.4 a world after a move, OR-1700),
+  // else Candidates'.
   private static readonly proposals = new WorldMemo<Binding[]>(true);
   private static proposed(world: World, query: Call): Binding[] {
     const open = [...new Set(query.args.filter(a => a.startsWith('?')))];
     const plain = { ...query, args: query.args.map(a => a.startsWith('?') ? `?$${open.indexOf(a)}` : a) };
-    const found = this.proposals.of(world, `${plain.name}(${plain.args.join(',')})`,
-      () => [...Candidates.of(world, plain, {})]);
+    const found = QueryProposals.of(world, QueryIndex.of(world.module, plain.name)!, plain.args)
+      ?? this.proposals.of(world, `${plain.name}(${plain.args.join(',')})`, () => [...Candidates.of(world, plain, {})]);
     return found.map(f => {
       const out: Binding = {};
       open.forEach((name, i) => { const v = f[`?$${i}`]; if (v !== undefined) { out[name] = v; } });
