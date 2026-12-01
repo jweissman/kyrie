@@ -5,7 +5,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { PlayerView } from '../../src/presentation/player-view';
 import { WorldReads, type World, ModuleWriter, type Module } from 'kyr-lang';
 import { Nearby } from '../../src/campaign/nearby';
-import { LocalObservations } from '../../src/campaign/local-observations';
+import { Anchoring } from '../../src/campaign/anchoring';
 
 // Two sessions of one game played alike, one keeping what it may from world to world and the other nothing (see
 // test/projection-equals-full and test/projection-equals-drawn).
@@ -26,10 +26,10 @@ export class Twins {
   // What is near the company, read at once (Nearby), is what each observation's own test finds near it.
   static near(s: PlaySession) {
     const world = s.campaign.world, actor = s.campaign.playerActor!, near = Nearby.of(world, actor);
-    // Of a named thing or way (one of a variable, ?b, is asked of each thing it binds: LocalObservations.each).
+    // Of a named thing or way (one of a variable, ?b, is asked of each thing it binds: KyrObservations.read).
     const anchored = (s.campaign.module.observations ?? []).filter(o => (o.anchor === 'near' || o.anchor === 'beside')
       && !o.place.startsWith('?'));
-    return anchored.filter(o => LocalObservations.perceives(world, actor, o.place, o.anchor)
+    return anchored.filter(o => Anchoring.perceives(world, actor, o.place, o.anchor)
       !== (o.anchor === 'near' ? near.near : near.beside).has(o.place)).map(o => o.id);
   }
   // And so wherever the company might stand to be near each one: where the thing is, where a way it is on or guards
@@ -43,7 +43,7 @@ export class Twins {
         const there = w.apply([...w.related('at', actor).map(f => ({ kind: 'retract' as const, call: f })),
           { kind: 'assert', call: ModuleWriter.call('at', actor, at) }]);
         const near = Nearby.of(there, actor), set = o.anchor === 'near' ? near.near : near.beside;
-        if (LocalObservations.perceives(there, actor, o.place, o.anchor) !== set.has(o.place)) {
+        if (Anchoring.perceives(there, actor, o.place, o.anchor) !== set.has(o.place)) {
           wrong.push(`${o.id}@${at}`);
         }
       }

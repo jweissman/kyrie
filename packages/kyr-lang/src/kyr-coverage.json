@@ -21,7 +21,7 @@
     "budget": {"tier": "host-only", "by": ["src/campaign/module-assembly.ts", "src/campaign/module-symbols.ts"]},
     "charts": {"tier": "host-only", "by": ["src/campaign/crossing.ts", "src/campaign/module-drafts.ts"]},
     "catalog": {"tier": "host-only", "by": ["src/campaign/module-assembly.ts", "src/campaign/compiled-modules.ts"]},
-    "seen": {"tier": "host-only", "by": ["src/campaign/local-observations.ts", "src/campaign/module-assembly.ts"]},
+    "seen": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/module-assembly.ts"]},
     "semantic": {"tier": "tooling", "by": ["packages/kyr-lang/src/semantic-record.ts"]},
     "stagings": {"tier": "host-only", "by": ["src/campaign/staged-situations.ts", "src/campaign/module-bundle.ts"]},
     "sites": {"tier": "tooling", "by": ["packages/kyr-lang/src/symbol-table.ts"]}
@@ -81,19 +81,19 @@
     "heard": {"tier": "host-only", "by": ["src/campaign/campaign-tick.ts"]}
   },
   "Observation": {
-    "id": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/local-observations.ts", "src/campaign/module-namespace.ts"]},
-    "place": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/local-observations.ts", "src/campaign/module-namespace.ts"]},
-    "anchor": {"tier": "host-only", "by": ["src/campaign/local-observations.ts", "src/world/origin-opening.ts"], "note": "at, within and beside the reference's (KyrObservations); near a thing the host's, the setting's relations (Nearby)"},
-    "when": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/module-exports.ts", "src/campaign/local-observations.ts"]},
-    "text": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/local-observations.ts", "src/campaign/module-namespace.ts"]},
+    "id": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/module-namespace.ts"]},
+    "place": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/module-namespace.ts"]},
+    "anchor": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/world/origin-opening.ts"], "note": "near a thing by the relation the setting declares (ObservationSetting; the host's Nearby)"},
+    "when": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/module-exports.ts"]},
+    "text": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/module-namespace.ts"]},
     "teaches": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/module-namespace.ts", "src/campaign/perceptions.ts"]},
-    "from": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/local-observations.ts", "src/campaign/module-namespace.ts"]},
-    "about": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/local-observations.ts", "src/campaign/module-namespace.ts"]},
+    "from": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/module-namespace.ts"]},
+    "about": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/module-namespace.ts"]},
     "aspect": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "packages/kyr-lang/src/senses.ts", "src/campaign/perceptions.ts"]},
-    "by": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/local-observations.ts", "src/presentation/narrator.ts"]},
+    "by": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/presentation/narrator.ts"]},
     "instead": {"tier": "lowered", "by": ["packages/kyr-lang/src/superseded.ts"]},
-    "sense": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "packages/kyr-lang/src/senses.ts", "src/campaign/local-observations.ts"]},
-    "against": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/local-observations.ts", "src/campaign/module-namespace.ts"]}
+    "sense": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "packages/kyr-lang/src/senses.ts"]},
+    "against": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/module-namespace.ts"]}
   },
   "Objective": {
     "id": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-objectives.ts", "src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},

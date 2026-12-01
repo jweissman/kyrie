@@ -1,7 +1,6 @@
 import { Harm } from '../rules/harm';
 import { ModuleWriter, KeptPredicates, ObservationText, ItemNames, type Entity, type Module, type Predicate,
-  WorldReads, KeptReading, type Kept, type World, QueryIndex } from 'kyr-lang';
-import { LocalObservations } from '../campaign/local-observations';
+  WorldReads, KeptReading, type Kept, type World, QueryIndex, KyrObservations } from 'kyr-lang';
 
 // The ways from a place as read, and what they read (nothing where they read everything: see WorldReads).
 type Read = Kept<readonly WayInfo[]>;
@@ -150,7 +149,7 @@ export class PassageModel {
     }
     const hazard = this.first(this.all(`hazard:${passage}`, this.call('on', '?h', passage), this.call('state', '?h', '?s'),
       this.call('harmsWhen', '?h', '?s')));
-    if (hazard && LocalObservations.noticed(this.world, hazard['?h']!, this.actor)) {
+    if (hazard && KyrObservations.noticed(this.world, hazard['?h']!, this.actor)) {
       const h = hazard['?h']!;
       const effect = (this.entities.get(this.world.one('hurtsWith', h) ?? '') as { effect?: string } | undefined)?.effect;
       return { ...base, status: 'hazard', via: this.label(h), reason: this.describe(h) ?? `${this.label(h)} is dangerous.`,

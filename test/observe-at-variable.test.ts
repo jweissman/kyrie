@@ -2,7 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
-import { LocalObservations } from '../src/campaign/local-observations';
+import { KyrObservations } from 'kyr-lang';
+import { Nearby } from '../src/campaign/nearby';
 
 // Text anchored to a place the condition finds (Wapshott's Circus friction 2: written `near` a place, it was accepted
 // and never shown, a place standing nowhere): `Observe o at ?g when pitched(?g) "…"`, told where the circus is pitched.
@@ -19,7 +20,7 @@ describe('an observation at a place its condition finds', () => {
       'oa.campaign.json': JSON.stringify({ version: 1, name: 'oa', modules: [{ id: 'p', bundle: 'oa/module.json' }],
         party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] }) });
     const s = await PlaySession.start(source.resolve('oa.campaign.json'), 'oa', source);
-    const told = () => LocalObservations.read(s.campaign.world, s.campaign.playerActor!).map(o => o.text).join(' ');
+    const told = () => KyrObservations.read(s.campaign.world, s.campaign.playerActor!, false, Nearby).map(o => o.text).join(' ');
     expect(told()).not.toContain('Striped tents');
     await s.leg(`go(p__gap,p__lane)`);
     expect(told()).toContain('Striped tents stand in the lane.');

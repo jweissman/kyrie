@@ -579,3 +579,18 @@ Feature: Authoring forms and their lint
       Objective.id and when move from host-only to reference (80 host-only); toward and route (the way a page leads
       to it) stay the host's
     When: M22-beta, Instruments
+
+  @OR-5380 @P3 @requirement
+  Scenario: The host reads observations by the language's reader alone, declaring what is near
+    Spec: test/small/kyr-observations.test.ts
+    In: the reference interpreter reading observations
+    Test: is the host's reading, within an area, beside a way from one end, at each of a variable place, and near a thing
+    Status: closed (1 Dec, lang6-1201): the host's own reader (LocalObservations.read, its noticing, swing, noticed,
+      brings and inArea) is deleted; every reading of the company's lines (the page, perceptions, the watch, the
+      author lint) is KyrObservations.read, given the one relation the setting has and the language does not, what
+      is near the company (ObservationSetting, declared by the host as Nearby). Before the deletion the two readers
+      read every place of the reference country alike, 2,813 lines, 862 of them near a thing; after it,
+      test/observations-court holds the host's indexed near to the same relation said as a Kyr predicate
+      (Anchoring.nearness). Read over the golden walk, no slower. Observation.anchor and Module.seen move from
+      host-only to reference (78 host-only)
+    When: M22-beta, Instruments

@@ -3,7 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { World, KeptReading, WorldMemo, ModuleWriter } from 'kyr-lang';
 import { Nearby } from '../src/campaign/nearby';
-import { LocalObservations } from '../src/campaign/local-observations';
+import { Anchoring } from '../src/campaign/anchoring';
 import { Tiny } from './support/tiny';
 import { Twins } from './support/twins';
 import { KeptParts } from '../src/ui/kept-parts';
@@ -86,7 +86,7 @@ describe('what is kept from world to world, against working it out afresh', () =
       call: ModuleWriter.call(name!, ...args) })));
     const near = Nearby.of(w, actor), things = ['lamp', 'dog', 'guide', 'coin', 'box', 'gem', 'chest', 'warden',
       'idler', 'trap', 'rock', 'm1'];
-    expect(things.filter(x => near.near.has(x))).toEqual(things.filter(x => LocalObservations.perceives(w, actor, x,
+    expect(things.filter(x => near.near.has(x))).toEqual(things.filter(x => Anchoring.perceives(w, actor, x,
       'near')));
     expect(things.filter(x => near.near.has(x))).toEqual(['lamp', 'dog', 'guide', 'coin', 'box', 'chest', 'warden',
       'trap']);

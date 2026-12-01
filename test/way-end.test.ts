@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
-import { LocalObservations } from '../src/campaign/local-observations';
+import { KyrObservations } from 'kyr-lang';
+import { Nearby } from '../src/campaign/nearby';
 import { PlaySession } from '../src/session/play-session';
 import { Journey } from '../src/session/journey';
 
@@ -20,7 +21,7 @@ describe('one end of a way', () => {
       'we.campaign.json': JSON.stringify({ version: 1, name: 'we', modules: [{ id: 'p', bundle: 'we/module.json' }],
         party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] }) });
     const s = await PlaySession.start(source.resolve('we.campaign.json'), 'we', source);
-    const told = () => LocalObservations.read(s.campaign.world, s.campaign.playerActor!).map(o => o.text).join(' ');
+    const told = () => KyrObservations.read(s.campaign.world, s.campaign.playerActor!, false, Nearby).map(o => o.text).join(' ');
     expect(told()).toContain('FORD');
     expect(told()).not.toContain('deep step');
     await s.leg('go(p__ford,p__far)');

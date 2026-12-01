@@ -1,5 +1,4 @@
-import { LocalObservations } from './local-observations';
-import { ModuleWriter, ObservationText, type World } from 'kyr-lang';
+import { ModuleWriter, ObservationText, type World, KyrObservations } from 'kyr-lang';
 import type { Happening } from './campaign-tick';
 
 // Who is where the company stands, and where that is.
@@ -24,7 +23,7 @@ export class Arrivals {
     for (const r of world.related('arrival')) {
       const [who, words] = r.args as [string, string];
       if (!now.who.has(who) || before.who.has(who) || !world.test(ModuleWriter.call('able', who))
-        || !LocalObservations.noticed(world, who, player!)) { continue; }
+        || !KyrObservations.noticed(world, who, player!)) { continue; }
       happenings.push({ id: `${who}__arrives`, text: ObservationText.render(`{${words}}`, world, true), kind: 'event' });
     }
     return now;

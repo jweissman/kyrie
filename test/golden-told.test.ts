@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
-import { LocalObservations } from '../src/campaign/local-observations';
+import { KyrObservations } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Scenery } from '../src/ui/scenery';
 import { Fits } from '../src/ui/fits';
@@ -40,7 +40,7 @@ async function walk(as: string, play: string, n: number): Promise<Frame[]> {
       under: !!screen.place.underground, weather: screen.weather ?? '', lines: x.scene.lines,
       painted: painting ? `${painting}: ${Fits.words(painting)}` : '',
       talks: offered.flatMap(o => /^(?:talk_to\(|talk:)([^,)]+)/.exec(o.id)?.[1] ?? []), dead,
-      inTown: LocalObservations.inArea(w, 'party', 'region__s1') });
+      inTown: KyrObservations.within(w, 'party', 'region__s1') });
   }
   return frames;
 }

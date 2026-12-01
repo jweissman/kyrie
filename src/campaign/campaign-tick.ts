@@ -8,8 +8,8 @@ import { ActionTime } from './action-time';
 import { CreatureFacts } from './creature-facts';
 import { Planner } from './planner';
 import { ModuleWriter, ObservationText, World, KeyedReads, Reads, EndingOrder, type Call, type Change, type Module,
-  type Operator, type Predicate, type WorldRule, type WorldState } from 'kyr-lang';
-import { LocalObservations } from './local-observations';
+  type Operator, type Predicate, type WorldRule, type WorldState, KyrObservations } from 'kyr-lang';
+import { Anchoring } from './anchoring';
 import { Journey } from './journey';
 import { Consequences } from './consequences';
 import { RuleWakes } from './rule-wakes';
@@ -132,7 +132,7 @@ export class CampaignTick {
     if (!player || !here || (prior.one('at', actor) !== here && world.one('at', actor) !== here)) { return false; }
     const dark = world.module.queries.some(q => q.name === 'benighted')
       && world.test(ModuleWriter.call('benighted', player));
-    return !dark && LocalObservations.noticed(world, actor, player);
+    return !dark && KyrObservations.noticed(world, actor, player);
   }
   // The world's rules, in the order they are declared, but for what follows on from them (late); then a way's opening
   // once more, and what follows on, so that a gate declared
@@ -289,7 +289,7 @@ export class CampaignTick {
     // company comes up from under the sea (What Tessary Owes' W1, the Road's F9). One only heard within it happens
     // regardless: the Sexton goes back up the tower whether or not anyone is under the water (the Grand Tour's 22).
     if (rule.anchor === 'within' && rule.place && !rule.heard
-      && !(host.playerActor && LocalObservations.inArea(host.world, host.playerActor, rule.place))) { return; }
+      && !(host.playerActor && KyrObservations.within(host.world, host.playerActor, rule.place))) { return; }
     // One held as news waits for the company to hear it: a promise's line, until the company is with the one it was
     // made to (the Grand Tour's friction 5, Perrin's 'as he asked' told wherever the company was).
     if (rule.held && !this.heard(host, rule, [host.world])) { return; }
@@ -351,7 +351,7 @@ export class CampaignTick {
     if (rule.anchor === 'near' && place && last.relates('dead') && last.test(ModuleWriter.call('dead', place))
       && !(last.relates('travelsWith') && last.test(ModuleWriter.call('travelsWith', place, player)))
       && !Reads.names(host.module, [rule.when]).includes('dead')) { return false; }
-    return !place || worlds.some(world => LocalObservations.perceives(world, player, place, rule.anchor));
+    return !place || worlds.some(world => Anchoring.perceives(world, player, place, rule.anchor));
   }
   // One who follows the company goes where it goes: a rule that neither asks nor says who follows whom (an hour's
   // routine: Rupert, asked to come and tell his mother, walked off to the King's Bath at two, the Banns at Hessel's

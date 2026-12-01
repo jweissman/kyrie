@@ -1,5 +1,5 @@
-import { type Operator, type Predicate, type World, ModuleWriter } from 'kyr-lang';
-import { LocalObservations } from './local-observations';
+import { type Operator, type Predicate, type World, ModuleWriter, KyrObservations } from 'kyr-lang';
+import { Nearby } from './nearby';
 
 export interface Watch {
   predicate?: Predicate; held: boolean; present: Set<string>; heard: number; started: number;
@@ -19,8 +19,8 @@ export class Interruption {
     if (!(action.interrupt || action.watchful) || !player) { return undefined; }
     return { ...action.interrupt ? { predicate: action.interrupt } : {},
       held: !!action.interrupt && world.test(action.interrupt), present: this.present(world, player), heard: 0,
-      started: elapsed, looked: LocalObservations.read(world, player).map(o => o.id), dark: this.dark(world, player),
-      ...action.watchful ? { seen: LocalObservations.read(world, player).map(o => o.id) } : {} };
+      started: elapsed, looked: this.lines(world, player).map(o => o.id), dark: this.dark(world, player),
+      ...action.watchful ? { seen: this.lines(world, player).map(o => o.id) } : {} };
   }
   // Why the activity stops after this watch, if it does.
   static check(watch: Watch, world: World, player: string, happenings: { text: string }[]): string | undefined {
@@ -36,9 +36,13 @@ export class Interruption {
     }
     // In the dark, what came is what is heard of it, not its name.
     const names = [...this.present(world, player)].filter(id => !watch.present.has(id));
-    const heard = LocalObservations.read(world, player).find(o => !watch.looked.includes(o.id))?.text;
+    const heard = this.lines(world, player).find(o => !watch.looked.includes(o.id))?.text;
     if (heard && watch.dark) { return heard; }
     return names.length ? this.arrival(world, player, names, watch.looked) : heard ?? 'Something changes where you are.';
+  }
+  // The ids and words of what the company perceives where it stands, by the language's reader (KyrObservations).
+  private static lines(world: World, player: string) {
+    return KyrObservations.read(world, player, false, Nearby);
   }
   // Whether the company is in the dark where it stands (benighted): what is seen there, or seen to happen, is not told.
   static dark(world: World, player: string | undefined): boolean {
@@ -52,13 +56,13 @@ export class Interruption {
     const went = [...watch.present].filter(id => !present.has(id));
     if (came.length) { return this.arrival(world, player, came, watch.looked); }
     if (went.length) { return this.moved(world, went, 'goes'); }
-    return LocalObservations.read(world, player).find(o => !watch.seen!.includes(o.id))?.text;
+    return this.lines(world, player).find(o => !watch.seen!.includes(o.id))?.text;
   }
   // Who has come, as they are seen coming (the Mower walking the crest, stooping), where something new here is about
   // them (by the observation's own subject, never by finding their name in its words: the architecture review's P0);
   // else by name without the role: "The Mower comes where you are."
   private static arrival(world: World, player: string, ids: string[], looked: string[]): string {
-    const seen = LocalObservations.read(world, player)
+    const seen = this.lines(world, player)
       .find(o => !looked.includes(o.id) && !!o.about && ids.includes(o.about));
     return seen?.text ?? this.moved(world, ids, 'comes');
   }
@@ -79,6 +83,6 @@ export class Interruption {
     const groups = new Set(world.module.entities.filter(e => e.type === 'group').map(e => e.id));
     // Only those the company notices: Sister Ysolde, unseen, was said to come where it was (the review's A6).
     return new Set(rel.filter(r => r.name === 'at' && r.args[1] === here && r.args[0] !== player
-      && groups.has(r.args[0]!) && LocalObservations.noticed(world, r.args[0]!, player)).map(r => r.args[0]!));
+      && groups.has(r.args[0]!) && KyrObservations.noticed(world, r.args[0]!, player)).map(r => r.args[0]!));
   }
 }

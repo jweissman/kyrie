@@ -1,7 +1,7 @@
 import type { Campaign } from '../src/campaign/campaign';
 import { CampaignTick } from '../src/campaign/campaign-tick';
 import { Engagement } from '../src/campaign/engagement';
-import { LocalObservations } from '../src/campaign/local-observations';
+import { KyrObservations } from 'kyr-lang';
 import { PartyCapabilities } from '../src/campaign/party-capabilities';
 import type { Creature } from '../src/creature';
 import { EntityIndex, type Change, type WorldRule, ModuleWriter, type World } from 'kyr-lang';
@@ -79,7 +79,7 @@ export class NoviceMeeting {
   }
   // One rule, every instance that holds after those before it, as CampaignTick.fire runs it.
   private static fire(world: World, rule: WorldRule, party: string): World {
-    if (rule.anchor === 'within' && rule.place && !LocalObservations.inArea(world, party, rule.place)) { return world; }
+    if (rule.anchor === 'within' && rule.place && !KyrObservations.within(world, party, rule.place)) { return world; }
     let next = world;
     for (const [effects, binding] of CampaignTick.instances(rule, world)) {
       if (Object.keys(binding).length && !next.test(rule.when, binding)) { continue; }

@@ -1,4 +1,5 @@
-import { LocalObservations } from '../campaign/local-observations';
+import { KyrObservations } from 'kyr-lang';
+import { Nearby } from '../campaign/nearby';
 import { ActionSchemas } from '../campaign/action-schemas';
 import { Sentences } from '../presentation/sentences';
 import { CampaignLint } from './campaign-lint';
@@ -293,8 +294,8 @@ export class AuthorLint {
   static opening(lint: CampaignLint) {
     const player = lint.session.campaign.playerActor, at = player && lint.world.one('at', player);
     if (!player || !at) { return; }
-    const own = LocalObservations.read(lint.world, player).filter(o => (lint.module.observations ?? [])
-      .some(d => d.id === o.id.split('@')[0] && d.place === at));
+    const own = KyrObservations.read(lint.world, player, false, Nearby)
+      .filter(o => (lint.module.observations ?? []).some(d => d.id === o.id.split('@')[0] && d.place === at));
     if (!own.length) { lint.add('warning', 'opening', `${at}, where the company begins, has nothing said of it that holds at the start`); }
   }
   // No milestone, so the company grows only by what it kills.

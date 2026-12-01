@@ -1,9 +1,9 @@
 import { Crossing } from '../campaign/crossing';
 import { OwnWords } from './own-words';
 import { Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, Discovery, ObservationText,
-  EntityIndex, QueryIndex } from 'kyr-lang';
+  EntityIndex, QueryIndex, KyrObservations } from 'kyr-lang';
 import { PartyCapabilities } from '../campaign/party-capabilities';
-import { LocalObservations } from '../campaign/local-observations';
+import { Nearby } from '../campaign/nearby';
 import type { Campaign } from '../campaign/campaign';
 import type { Operator } from '../campaign/planner';
 import { ActionPresentation, type PublicChoice } from './action-presentation';
@@ -168,7 +168,7 @@ export class PlayerView {
   private static sees(world: World, actor: string, action: Operator): boolean {
     const seen = world.module.seen ?? {};
     return [...Object.values(action.bindings ?? {}), ...action.speaker ? [action.speaker] : []]
-      .every(id => !seen[id] || LocalObservations.noticed(world, id, actor));
+      .every(id => !seen[id] || KyrObservations.noticed(world, id, actor));
   }
   // The places whose names the company has not learned, by name, with what they are called until it does.
   // Something said in the words the company had for things before it learned what they are called: what it knew
@@ -287,7 +287,7 @@ export class PlayerView {
       ...(location?.space ? { spatial: this.spatial(campaign, actor, location, publicChoices) } : {}),
       // In an unlit place without a light, what is said here goes unseen; who is here, and what sounds, is heard.
       observations: perceiving && location ? [...dark ? [this.darkness] : [],
-        ...LocalObservations.read(world, actor, dark)] : [],
+        ...KyrObservations.read(world, actor, dark, Nearby)] : [],
       // Whoever could be here, in the module's order: not every entity there is.
       present: perceiving && location && !narrow ? this.present(campaign, actor, location.id, dark) : [],
       items: state.creatures.filter(c => state.partyIds.includes(c.id)).flatMap(c =>
@@ -340,11 +340,11 @@ export class PlayerView {
     // Someone whose role turns on what holds is who they are now (see ObservationText.presented).
     const now = ObservationText.presented(world);
     return EntityIndex.of(campaign.module.entities).ordered(this.nearby(world, here)).filter(e => e.id !== actor
-      && e.type !== 'place' && (!dark || e.type === 'group') && LocalObservations.noticed(world, e.id, actor)
+      && e.type !== 'place' && (!dark || e.type === 'group') && KyrObservations.noticed(world, e.id, actor)
       && (this.test(world, 'at', e.id, here) || (world.relates('mounted') && this.test(world, 'mounted', e.id, here))
         || (e.type === 'door' && this.test(world, 'doorHere', e.id, here))
         || (e.type === 'group' && this.guarding(world, e.id, here))
-        || LocalObservations.within(world, e.id, here))
+        || Nearby.within(world, e.id, here))
       && (e.type !== 'source' || !discovery || (this.test(world, 'noticeable', e.id) && !this.spoken(world, e.id))))
       .map(e => this.entity(campaign, world, e.roles ? now.get(e.id) ?? e : e));
   }

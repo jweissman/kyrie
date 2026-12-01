@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'bun:test';
 import { KyrInterpreter, KyrObservations, ModuleWriter, type Change } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
-import { LocalObservations } from '../../src/campaign/local-observations';
+import { Nearby } from '../../src/campaign/nearby';
 
 // The court rules on observations (the language lane's brief, lang5-1201 item 2): the reference interpreter reads a
 // module's Observations itself (KyrObservations; KyrInterpreter.perceived and learn): a line by its sense, by day and
 // in the dark; against a difficulty, missed, told or sure by the company's keenness; noticed by a capability; at,
 // within and beside its place (from one end); at a variable place, once for each entity; and what it teaches,
-// learned. On a tiny world the host's reading (LocalObservations) is the same, line for line; test/observations-court
-// holds the two alike over every place of the reference country.
+// learned. On a tiny world the host's reading (the same reader, given the setting's near: Nearby) is the
+// same, line for line; test/observations-court holds the two alike over every place of the reference country.
 const watch = `Module watch "A watch kept" {
   Kind fact. Kind difficulty. Kind capability.
   Relation knows(group, fact). Relation capable(group, capability).
@@ -64,7 +64,8 @@ describe('the reference interpreter reading observations', () => {
     expect(i.aims()).toEqual([{ id: 'look', toward: ['shed'] }]);
     expect(i.take('learn(party)').next.aims()).toEqual([{ id: 'tell', toward: [] }]);
   });
-  it('is the host\'s reading, within an area, beside a way from one end, and at each of a variable place', async () => {
+  it('is the host\'s reading, within an area, beside a way from one end, at each of a variable place, and near a thing',
+    async () => {
     const t = await Tiny.start(`
       Place keep "the keep" is site at 0, 0 outdoors.
       Place hall "the hall" is room within keep at 0, 0 indoors.
@@ -76,14 +77,25 @@ describe('the reference interpreter reading observations', () => {
       Observe keep_bells within keep as sound when true "Bells somewhere in the keep.".
       Observe arch_draught beside arch from hall as felt when true "A draught through the arch.".
       Observe candles at ?r when candled(?r) "Candles burn in {?r}.".
+      Person keeper "Oda" at yard { Role "the keeper". Ancestry human. Peaceable. Pronouns she. }
+      Observe humming near keeper as sound when true "Someone hums a lamp-trimming song.".
       Goal false.`, { party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }], horizon: [] });
-    const read = (dark: boolean) => [LocalObservations.read(t.world, 'party', dark),
-      KyrObservations.read(t.world, 'party', dark)].map(r => r.map(o => `${o.id}: ${o.text}`));
+    // Near someone by the relation the host declares (Nearby), and by a setting that says only the keeper is near:
+    // given none, the reference leaves the near line unread.
+    const keeper = { near: (_w: unknown, _a: string, thing: string) => thing === 't__keeper' };
+    const read = (dark: boolean, w = t.world) => [KyrObservations.read(w, 'party', dark, Nearby),
+      KyrObservations.read(w, 'party', dark)].map(r => r.map(o => `${o.id}: ${o.text}`));
     const [host, court] = read(false);
-    expect(court).toEqual(host);
+    expect(host).toEqual(court);
     expect(court).toEqual(['t__keep_bells: Bells somewhere in the keep.', 't__arch_draught: A draught through the arch.',
       't__candles@t__hall: Candles burn in the hall.']);
     const [hostDark, courtDark] = read(true);
     expect(courtDark).toEqual(hostDark);
+    const yard = t.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', 't__hall') },
+      { kind: 'assert', call: ModuleWriter.call('at', 'party', 't__yard') }]);
+    const [there, unread] = read(false, yard);
+    expect(there).toContain('t__humming: Someone hums a lamp-trimming song.');
+    expect(unread).not.toContain('t__humming: Someone hums a lamp-trimming song.');
+    expect(KyrObservations.read(yard, 'party', false, keeper).map(o => `${o.id}: ${o.text}`)).toEqual(there!);
   }, 30000);
 });

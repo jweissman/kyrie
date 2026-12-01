@@ -1,43 +1,45 @@
 import { describe, expect, it } from 'bun:test';
 import { KyrObservations, ModuleWriter, type Change, type World } from 'kyr-lang';
 import { FirstHour } from './support/first-hour';
-import { LocalObservations } from '../src/campaign/local-observations';
+import { Anchoring } from '../src/campaign/anchoring';
+import { Nearby } from '../src/campaign/nearby';
 import { Perceptions } from '../src/campaign/perceptions';
 
-// The court rules on observations (the language lane's brief, lang5-1201 item 2; review-little-language-1129: the
-// reference interpreter as the language's court): over every place of the reference country (a warrior's life on s0,
-// made as creation makes it), the company set there by day and in the dark, the reference's reading of its
-// Observations (KyrObservations: when, by its sense, against a difficulty, noticed by a capability, what it teaches)
-// is the host's (LocalObservations, Perceptions.witness), line for line and fact for fact; and again for a company
-// keen past every difficulty and capable of everything a line is noticed by, so that what is missed, told for sure
-// and noticed only by some is read too. A line near a thing is the
-// host's alone (KyrObservations.ruled), and set aside on both sides. A divergence is filed and fixed, never baselined.
-// About 6 s: CI's suite (test/lanes.json); test/small/kyr-observations proves the reference's rules on fragments.
+// One reader of observations (the language lane's brief, lang6-1201 item 1; lang5-1201 item 2 the court): the host
+// reads a company's Observations by the language's reader alone (KyrObservations.read), giving it the one relation
+// the setting has and the language does not, what is near the company (Nearby, read from the world's indexes).
+// Over every place of the reference country (a warrior's life on s0, made as creation makes it), the company set there
+// by day and in the dark, as dealt and again keen past every difficulty and capable of everything a line is noticed
+// by, the host's lines are the reference's with near said as a Kyr predicate (Anchoring.nearness), line for line, near
+// lines too; and the facts they teach the host (Perceptions.witness) are the reference's (KyrObservations.taught).
+// When the host's own reader was deleted (1 December), the two read 2,813 lines alike here, 862 of them near a thing.
+// A divergence is filed and fixed, never baselined. About 15 s: CI's suite (test/lanes.json);
+// test/small/kyr-observations proves the reference's rules on fragments.
+// What is near, said as the Kyr predicate a world rule's words near a thing are anchored by (Anchoring.nearness).
+const predicate = { near: (w: World, actor: string, thing: string) => Anchoring.perceives(w, actor, thing, 'near') };
 const reading = (lines: readonly { id: string; text: string; about?: string; sure?: true }[]) =>
   lines.map(l => `${l.id}${l.sure ? ' (sure)' : ''}${l.about ? ` about ${l.about}` : ''}: ${l.text}`);
-describe('the reference and the host reading the reference country\'s observations alike', () => {
-  it('perceives and learns the same at every place, by day and in the dark', async () => {
+describe('the host reading the reference country\'s observations by the language\'s reader', () => {
+  it('perceives and learns as the reference does at every place, by day and in the dark', async () => {
     const { s } = await FirstHour.made('warrior');
     const c = s.campaign, module = c.module, player = 'party';
-    const near = new Set((module.observations ?? []).filter(o => !KyrObservations.ruled(o)).map(o => o.id));
+    const nearby = new Set((module.observations ?? []).filter(o => o.anchor === 'near').map(o => o.id));
     const places = module.entities.filter(e => e.space).map(e => e.id);
     const keen: Change[] = [{ kind: 'set', call: ModuleWriter.call('keenness', player), value: { kind: 'number', value: 30 } },
       ...[...new Set((module.observations ?? []).flatMap(o => o.by ? [o.by] : []))]
         .map(by => ({ kind: 'assert' as const, call: ModuleWriter.call('capable', player, by) }))];
     const differ: string[] = [];
-    let lines = 0, facts = 0, sure = 0;
+    let lines = 0, facts = 0, sure = 0, near = 0;
     for (const [place, company] of places.flatMap(p => [[p, []], [p, keen]] as [string, Change[]][])) {
       const w: World = c.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', player, place) }, ...company]);
       for (const dark of [false, true]) {
-        const host = LocalObservations.read(w, player, dark);
-        const unruled = new Set(host.filter(o => near.has(o.id.split('@')[0]!)).map(o => o.text));
-        const ruled = host.filter(o => !near.has(o.id.split('@')[0]!));
-        const court = KyrObservations.read(w, player, dark).filter(o => !unruled.has(o.text));
-        if (JSON.stringify(reading(court)) !== JSON.stringify(reading(ruled))) {
-          differ.push(`${place}${dark ? ' (dark)' : ''}: the host ${JSON.stringify(reading(ruled))}, the reference ${
+        const host = KyrObservations.read(w, player, dark, Nearby);
+        const court = KyrObservations.read(w, player, dark, predicate);
+        if (JSON.stringify(reading(court)) !== JSON.stringify(reading(host))) {
+          differ.push(`${place}${dark ? ' (dark)' : ''}: the host ${JSON.stringify(reading(host))}, the reference ${
             JSON.stringify(reading(court))}`);
         }
-        const learned = Perceptions.witness(module, w, player, ruled.map(o => ({ ...o, kind: 'observation' as const })))
+        const learned = Perceptions.witness(module, w, player, host.map(o => ({ ...o, kind: 'observation' as const })))
           .noted.map(n => n.replace(/^\+ knows\(party, (.+)\)$/, '$1'));
         const taught = KyrObservations.taught(w, player, court);
         if (JSON.stringify(taught) !== JSON.stringify(learned)) {
@@ -45,11 +47,13 @@ describe('the reference and the host reading the reference country\'s observatio
             taught.join(', ')}`);
         }
         lines += court.length; facts += taught.length; sure += court.filter(o => o.sure).length;
+        near += court.filter(o => nearby.has(o.id.split('@')[0]!)).length;
       }
     }
     expect(differ.slice(0, 10)).toEqual([]);
-    console.log(`${places.length} places, ${lines} lines (${sure} sure) and ${facts} facts read alike`);
-    expect(lines).toBeGreaterThan(100);
+    console.log(`${places.length} places, ${lines} lines (${sure} sure, ${near} near a thing) and ${facts} facts read alike`);
+    expect(lines).toBeGreaterThan(1000);
+    expect(near).toBeGreaterThan(100);
     expect(sure).toBeGreaterThan(0);
   }, 60000);
 });

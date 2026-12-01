@@ -3,13 +3,16 @@ import { type World, ModuleWriter, WorldReads } from 'kyr-lang';
 interface Near { near: Set<string>; beside: Set<string> }
 
 // What a company is near, and the ways it stands beside, wherever it stands: each read from the indexes of what is
-// where it is (relatedTo), once for a world and a company, where LocalObservations.perceives asks of one thing at a
+// where it is (relatedTo), once for a world and a company, where Anchoring.perceives asks of one thing at a
 // time. A country's observations near a thing or beside a way are a thousand and more, each had been a search of
 // where the company stands and whether the thing is near it (OR-91's profile: twice an act, about 15 ms each). What is
-// near is what LocalObservations.near says is: where it is; travelling with someone where they are; guarding a way
+// near is what Anchoring.nearness says is: where it is; travelling with someone where they are; guarding a way
 // from its far end; carried by one of a company where the company is; set on a way from here; inside an open
 // container here. Beside: a way from here.
 export class Nearby {
+  // The setting's relation the language's reader of observations asks for (KyrObservations.read, given Nearby as its
+  // ObservationSetting): whether a thing is near the company.
+  static near(world: World, actor: string, thing: string): boolean { return this.of(world, actor).near.has(thing); }
   // What it read is noted again where it is used again inside a reading under way (see WorldReads).
   private static readonly kept = new WeakMap<World, Map<string, ReturnType<typeof WorldReads.of<Near>>>>();
   static of(world: World, actor: string): Near {
@@ -59,4 +62,10 @@ export class Nearby {
     return world.relatedTo(name, second).map(r => r.args[0]!);
   }
   private static add(to: Set<string>, ids: readonly string[]) { for (const id of ids) { to.add(id); } }
+  // Inside an open container that stands at the place.
+  static within(world: World, entity: string, place: string): boolean {
+    if (!world.relates('inside')) { return false; }
+    return world.related('inside', entity).some(r => world.test(ModuleWriter.call('at', r.args[1]!, place))
+      && !world.test(ModuleWriter.call('shut', r.args[1]!)));
+  }
 }

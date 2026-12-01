@@ -69,10 +69,14 @@ learned (`learn`):
 - `noticed by` a capability, only by a company `capable` of it;
 - `at` its place (from one end only, where it says `from`), `within` an area anywhere inside it, `beside` a way from
   either end; at a variable place (`at ?r`), once for each place its condition binds that the company is at;
+- `near` a thing, where the thing is near the company, and only while the thing is noticed. What is near is a relation
+  the setting declares and the reader asks for (`ObservationSetting`: carried, guarding a way, inside an open box,
+  travelling with someone); a reading given none leaves a near line unread;
 - while its `when` holds, and what it is `of` is noticed by the company (a module's `noticed` query, where it has one);
 - what two lines say alike is said once; a place's own lines come before the rest.
 
-Kyrie's runtime reads them alike (test/observations-court, over every place of the reference country).
+Kyrie's runtime reads them by this reader alone, declaring its setting's near (test/observations-court holds its
+indexed near to the same relation said as a predicate, over every place of the reference country).
 
 ## An objective
 
@@ -81,8 +85,7 @@ what it is `toward`. How a page leads to it is a host's.
 
 ## Not yet
 
-- A rule's place and its anchors (`at`, `near`, `within`), what is heard, and an observation `near` a thing (what is
-  near is the setting's relations: carried, guarding a way, inside an open box) are a host's.
+- A rule's place and its anchors (`at`, `near`, `within`), and what is heard, are a host's.
 - A refusal from a change names no line (OR-1843).
 - `Kind thing.` is the door's own. A host that has its own `thing` (Kyrie's kernel) installs the door without that
   line.

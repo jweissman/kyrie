@@ -2,8 +2,10 @@ import type { Call, Change, Observation } from './module';
 import { World } from './world';
 import { Senses } from './senses';
 import { ObservationText } from './observation-text';
-import { EntityIndex } from './entity-index';
-import { Spatial } from './spatial';
+import { ObservationStands, type ObservationSetting } from './observation-stands';
+
+export type { ObservationSetting } from './observation-stands';
+import { QueryIndex } from './query-index';
 
 // A line the company perceives where it stands: its id (one near a variable, id@entity), its words, what it describes,
 // and whether its watch was sure of it.
@@ -27,25 +29,42 @@ export type Noticing = 'missed' | 'told' | 'sure';
 //   is seen only by some);
 // - what two lines say alike is said once; a line of the place comes before a line of what is about in it;
 // - perceived, a line that `teaches` a fact the company does not know teaches it: known (knows).
-// A line near a thing is not the reference's: what is near (carried, guarding a way, inside an open box, travelling
-// with someone) is the setting's relations, and the host's to read (ruled).
+// - `near` a thing, it is perceived where the thing is near the company, by the setting's relation (ObservationSetting)
+//   and only while the thing is noticed; a reading given no setting does not rule on it (ruled).
+// The host reads by this reader alone, with its setting's relation (src/campaign/setting.ts).
 export class KyrObservations {
   static readonly sure = 5;
-  // Whether the reference rules on a line: every anchor but near.
-  static ruled(o: Pick<Observation, 'anchor'>): boolean { return o.anchor !== 'near'; }
+  // Whether the reference rules on a line: every anchor, and near only where a setting says what is near.
+  static ruled(o: Pick<Observation, 'anchor'>, setting?: ObservationSetting): boolean {
+    return o.anchor !== 'near' || !!setting;
+  }
   // The lines the company perceives where it stands, of those the reference rules on.
-  static read(world: World, actor: string, dark = false): KyrSeen[] {
-    const here = world.one('at', actor), lines = (world.module.observations ?? []).filter(o => this.ruled(o)
-      && Senses.told(o, dark) && this.noticing(world, actor, o) !== 'missed' && this.capable(world, actor, o.by));
-    const placed = lines.filter(o => !o.place.startsWith('?') && (!o.from || o.from === here)
-      && this.stands(world, actor, o.place, o.anchor) && world.test(o.when)
-      && this.noticed(world, o.about, actor));
+  static read(world: World, actor: string, dark = false, setting?: ObservationSetting): KyrSeen[] {
+    // Where a line is perceived is asked first, of every line (cheaply: most are of another place); what reaches the
+    // company there after, of those few.
+    const here = world.one('at', actor), stands = new ObservationStands(world, actor, here, setting);
+    const noticing = new Map<string, Noticing>(), all = world.module.observations ?? [];
+    const reading = { world, actor, dark, setting, noticing };
+    const placed = all.filter(o => !o.place.startsWith('?') && (!o.from || o.from === here)
+      && stands.at(o.place, o.anchor) && this.reaches(reading, o) && world.test(o.when)
+      && this.noticed(world, o.about ?? (o.anchor === 'near' ? o.place : undefined), actor));
     const told: KyrSeen[] = [...placed.filter(o => (o.anchor ?? 'at') === 'at'),
       ...placed.filter(o => (o.anchor ?? 'at') !== 'at')].map(o => ({ id: o.id,
       text: ObservationText.render(o.text, world, true, this.first(world, o)), ...o.about ? { about: o.about } : {},
-      ...this.noticing(world, actor, o) === 'sure' ? { sure: true as const } : {} }));
-    for (const o of lines.filter(x => x.place.startsWith('?'))) { told.push(...this.each(world, actor, o)); }
+      ...noticing.get(o.id) === 'sure' ? { sure: true as const } : {} }));
+    for (const o of all.filter(x => x.place.startsWith('?') && this.reaches(reading, x))) {
+      told.push(...this.each(world, actor, o, stands));
+    }
     return told.filter((o, i) => told.findIndex(x => x.text === o.text) === i);
+  }
+  // Whether a line reaches the company at all, wherever it is: ruled, by a sense it has now, not missed by its watch
+  // (kept for the line's sureness), and noticed by what it brings.
+  private static reaches(r: { world: World; actor: string; dark: boolean; setting?: ObservationSetting;
+    noticing: Map<string, Noticing> }, o: Observation): boolean {
+    if (!this.ruled(o, r.setting) || !Senses.told(o, r.dark)) { return false; }
+    const noticing = this.noticing(r.world, r.actor, o);
+    r.noticing.set(o.id, noticing);
+    return noticing !== 'missed' && this.capable(r.world, r.actor, o.by);
   }
   // The facts what was perceived teaches the company, that it did not know: each once, in the order perceived.
   static taught(world: World, actor: string, seen: readonly Pick<KyrSeen, 'id'>[]): string[] {
@@ -70,27 +89,21 @@ export class KyrObservations {
   private static measured(world: World, measure: string, of: string): number {
     return world.module.measures.some(m => m.name === measure) ? world.number(this.call(measure, of)) : 0;
   }
-  private static capable(world: World, actor: string, capability: string | undefined): boolean {
+  // Whether the company brings what it takes to notice a line (the old script, an eye for stone).
+  static capable(world: World, actor: string, capability: string | undefined): boolean {
     return !capability || (world.relates('capable') && world.test(this.call('capable', actor, capability)));
   }
-  // Whether the company stands where a line at this place, by this anchor, is perceived.
-  private static stands(world: World, actor: string, place: string, anchor: Observation['anchor'] = 'at'): boolean {
-    if (anchor === 'within') {
-      const here = world.one('at', actor);
-      return !!here && Spatial.ancestry(EntityIndex.of(world.module.entities).byId, here).some(e => e.id === place);
-    }
-    if (anchor === 'beside') {
-      return world.related('at', actor).some(at => world.test(this.call('connects', place, at.args[1]!, '?there')));
-    }
-    return world.test(this.call('at', actor, place));
+  // Whether one stands anywhere inside an area: the city, and not under the sea beneath it.
+  static within(world: World, actor: string, area: string): boolean {
+    return ObservationStands.within(world, actor, area);
   }
-  // Whether what a line is about is noticed by the company: seen only by some, it is by them alone; and the module's
+  // Whether something is noticed by the company at all: seen only by some, it is by them alone; and the module's
   // noticed query, where it has one.
-  private static noticed(world: World, entity: string | undefined, actor: string): boolean {
+  static noticed(world: World, entity: string | undefined, actor: string): boolean {
     if (!entity) { return true; }
     const seen = world.module.seen?.[entity];
     if (seen && !world.test(seen, { '?viewer': actor })) { return false; }
-    return !world.module.queries.some(q => q.name === 'noticed') || world.test(this.call('noticed', entity, actor));
+    return !QueryIndex.of(world.module, 'noticed') || world.test(this.call('noticed', entity, actor));
   }
   // A line whose words name a variable: the first binding its condition finds.
   private static first(world: World, o: Observation): Record<string, string> {
@@ -99,11 +112,12 @@ export class KyrObservations {
     return {};
   }
   // A line at a variable place: one for each entity its condition binds that the company stands at, within or beside.
-  private static each(world: World, actor: string, o: Observation): KyrSeen[] {
+  private static each(world: World, actor: string, o: Observation, stands: ObservationStands): KyrSeen[] {
     const out = new Map<string, string>();
     for (const b of world.solve(o.when, {})) {
       const entity = b[o.place];
-      if (!entity || out.has(entity) || !this.stands(world, actor, entity, o.anchor)) { continue; }
+      if (!entity || out.has(entity) || !stands.at(entity, o.anchor)
+        || (o.anchor === 'near' && !this.noticed(world, entity, actor))) { continue; }
       out.set(entity, ObservationText.render(o.text, world, true, b));
     }
     return [...out].map(([entity, text]) => ({ id: `${o.id}@${entity}`, text }));
