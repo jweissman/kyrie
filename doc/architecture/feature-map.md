@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 582 pins (551 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 891 live rows, 299 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 589 pins (558 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 891 live rows, 298 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -70,10 +70,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Conversation
 
-- **Conversation held to its focus** · represented · 17 met · 5 wanted · 4 defects
+- **Conversation held to its focus** · represented · 19 met · 5 wanted · 3 defects
   - ✓ says three things of a long answer in the talk, and the rest as Rudd is asked to go on
   - ✓ offers the asking at the place too, after the four, in the terminal as on the page
   - ✓ tells what he does apart from what he says, a paragraph each
+  - ✓ gives the words after Aster's doing to her, three things in her turn and the rest hers to ask for
+  - ✓ keeps what was told by the command that caused it, the same after a save, a restore and the world gone on, with nothing told twice
   - ✓ has Orym say the old woods in one turn, within both bounds
   - ✓ has Aster tell where the woundwort grows in one turn, within both bounds
   - ✓ breaks a turn of four things into two, and of six lines into two, and restores neither
@@ -199,7 +201,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Travel
 
-- **Journeys over known ways** · represented · 4 met · 9 wanted · 12 defects
+- **Journeys over known ways** · represented · 5 met · 9 wanted · 11 defects
   - ○ the land is revealed as a journey crosses it, hex by hex, not after it
   - ○ exploring a region is an act of its own, rolled on the region's table of finds
   - ○ crossing into a new hex draws from what that hex may hold
@@ -511,7 +513,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Places to explore
 
-- **Dungeons and sites** · represented · 20 met · 21 wanted · 12 defects
+- **Dungeons and sites** · represented · 20 met · 21 wanted · 11 defects
   - ✓ leads every life creation offers on s0 to the stair under the fallen stones within twelve moves
   - ✓ is noticed from the first town, prepared for, recruited for, explored, fought, searched and returned from
   - ✓ rolls what newcomers carry on Deem by their kind and depth, more deeper
@@ -677,7 +679,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Consequence
 
-- **Choices that change what follows** · represented · 4 met · 6 wanted · 2 defects
+- **Choices that change what follows** · represented · 9 met · 6 wanted · 3 defects
+  - ✓ is not offered before the company knows what it would tell, and is once it does
+  - ✓ finds the reeve's act it would cause, with a witness of the evidence, the telling and the act
+  - ✓ is led with for that reason, green, grounded on what the company learned, and first in her talk
+  - ✓ settles its write, and the next frame shows the world changed, the same row and mark in the terminal
+  - ✓ claims no consequence when said again
   - ✓ tells a choice's outcome in its own words, and the world and a save keep what came of it
   - ○ a spared enemy reappears later, as what being spared made of them
   - ○ a promise broken resurfaces in what someone says or will do
@@ -1516,7 +1523,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ keeps where the company stands, the hour and what it has done, across a save
   - requirement PR-02 P2: R6: durable command aliases and step-scoped digests for kept transcripts
   - direction OR-4005 P3: Saves carry the compiled module rather than chiefly state (Finding F: a 2.8 MB checkpoint, 1.6 MB…
-- **Start-up and loading** · represented · 2 met · 17 wanted · 8 defects
+- **Start-up and loading** · represented · 6 met · 18 wanted · 9 defects
   - ✓ keeps the game once, however many legs it goes
   - requirement OR-126 P1: The first fifteen seconds as four clicks in about 4 s: new game, accept the world, generate a…
   - requirement OR-137 P1: The start itself to about a second, and kept: restored across loads rather than drawn again (9-17…
@@ -1535,6 +1542,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2715 P3: What a drawn start still parses as text, once the default starts are taken up from a world made…
   - requirement OR-4543 P1: A new life not made ahead assembles its whole world for whoever comes: about 4 s headless (perf6,…
   - requirement OR-4544 P1: The start's seam: what of the country is written from who comes, moved to the company's own module…
+  - requirement OR-4970 P2: A life taken up into a prepared country installs its company in 0.6 to 0.7 s, over the 0.5 s…
 - **Starts that agree: fresh, made ahead or resumed, on the same facts and rules** · represented · 1 met · 0 wanted · 0 defects
 - **State that does not fit refused or mended cleanly: an old save, a stale act, a mismatched module set** · represented · 5 met · 0 wanted · 0 defects
 
@@ -1672,10 +1680,10 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
 
 - **OR-743** :  · blocks 9 (1 P0/P1) over 6 capabilities
   - NP-19 (Narration), NP-18 (Narration), PL-29 (Companions and hirelings), T24-09 (Fights that cost), OR-195 (Fights that cost), GR-23 (Aims and the gold thread), CP-15 (The Atlas: marks and their witnesses), GR-21 (Aims and the gold thread), CL-50 (Dungeons and sites)
-- **AP-03** :  · blocks 7 (5 P0/P1) over 7 capabilities
-  - OR-140 (Rows, lenses and the frame), CL-31 (Dungeons and sites), BO-07 (Interlocutors who ask, test and teach), R11-02 (Conversation held to its focus), BO-11 (Days, hours and waiting), PL-31 (Spellcasting), AP-11 (What an act would teach)
 - **OR-741** :  · blocks 6 (0 P0/P1) over 4 capabilities
   - OR-774 (Journeys over known ways), OR-533 (News and rumour), AP-13 (The Atlas: marks and their witnesses), R7-04 (Journeys over known ways), NM-07 (Wayfinding and bearings), OR-920 (The Atlas: marks and their witnesses)
+- **AP-03** :  · blocks 6 (4 P0/P1) over 6 capabilities
+  - OR-140 (Rows, lenses and the frame), BO-07 (Interlocutors who ask, test and teach), R11-02 (Conversation held to its focus), BO-11 (Days, hours and waiting), PL-31 (Spellcasting), AP-11 (What an act would teach)
 - **AX-05** :  · blocks 5 (1 P0/P1) over 4 capabilities
   - OR-1350 (Fights that cost), OR-182 (Accessibility and readability), AR-15 (Architecture and layers), OA-06 (Journeys over known ways), PL-04 (Fights that cost)
 - **OR-310** :  · blocks 4 (2 P0/P1) over 4 capabilities
