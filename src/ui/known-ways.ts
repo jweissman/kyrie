@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { type Entity, ObservationText, EntityIndex, Spatial, WorldMemo } from 'kyr-lang';
+import { type Entity, type Module, ObservationText, EntityIndex, Spatial, WorldMemo } from 'kyr-lang';
 import { VisitedPlaces } from '../presentation/visited-places';
 import { KeptParts } from './kept-parts';
 import { ChartModel } from './chart-model';
@@ -23,6 +23,10 @@ export interface Over {
 export interface Tree { order: string[]; best: Map<string, Way>;
   // The first place settled within each place (see firstWithin).
   within?: { byId: Map<string, Entity>; first: Map<string, string> } }
+// A search as last made from a place: what it was kept by (token), the ways it went over (as known then, or since,
+// where what was added changed nothing of it: see grown), and the tree it found.
+interface Searched { token: string; ways: readonly WayInfo[]; tree: Tree }
+type Flags = { clear: boolean; roam: boolean; barred: boolean };
 
 // The one way-finder over the ways the company knows (AR-21): those it has walked from, been told of, the country's
 // roads (which its folk know), and with wayfinding every road and path of the country (see ChartModel.ways). Every
@@ -38,11 +42,23 @@ export class KnownWays {
   private static readonly read = new WorldMemo<WayInfo[]>();
   // The known ways from each place (see Itineraries.graph).
   static graph(campaign: Campaign, clear = false, roam = false, barred = false): Map<string, WayInfo[]> {
+    const graph = new Map<string, WayInfo[]>();
+    for (const w of this.edges(this.known(campaign, roam), { clear, roam, barred }).values()) {
+      const from = graph.get(w.from);
+      if (from) { from.push(w); } else { graph.set(w.from, [w]); }
+    }
+    return graph;
+  }
+  // Every way the company knows, as the chart reads them (and across the country not yet seen, roaming).
+  private static known(campaign: Campaign, roam: boolean): WayInfo[] {
     const actor = campaign.playerActor!, at = `${actor}:${campaign.history.length}:${roam}`;
-    const ways = this.read.of(campaign.world, at, () => roam ? [...this.chart(campaign)
+    return this.read.of(campaign.world, at, () => roam ? [...this.chart(campaign)
       .ways(VisitedPlaces.of(campaign, actor), true), ...Overland.unseen(campaign)]
       : this.chart(campaign).ways(VisitedPlaces.of(campaign, actor)));
-    const graph = new Map<string, WayInfo[]>(), taken = new Set<string>();
+  }
+  // The ways a search goes by, each by where it is from, its passage and where it comes to, as first listed.
+  private static edges(ways: readonly WayInfo[], { clear, roam, barred }: Flags): Map<string, WayInfo> {
+    const edges = new Map<string, WayInfo>();
     for (const w of ways) {
       if ((w.status === 'blocked' && !barred) || (clear && w.status !== 'open')) { continue; }
       // Not seen nor been to, a place is not struck out toward: a journey goes into no open country for it. But from
@@ -51,12 +67,9 @@ export class KnownWays {
       if (!roam && LandModel.tract.test(w.to) && !LandModel.tract.test(w.from)) { continue; }
       // Each way from a place once (by its passage and where it comes to), as first listed.
       const key = `${w.from}\u0000${w.passage}\u0000${w.to}`;
-      if (taken.has(key)) { continue; }
-      taken.add(key);
-      const from = graph.get(w.from);
-      if (from) { from.push(w); } else { graph.set(w.from, [w]); }
+      if (!edges.has(key)) { edges.set(key, w); }
     }
-    return graph;
+    return edges;
   }
   // Each way by the name the company knows it by, as the page names it.
   private static chart(campaign: Campaign): ChartModel {
@@ -93,10 +106,65 @@ export class KnownWays {
   // Kept from one world to the next while nothing the search read has been written and the company has been where it
   // had been (KeptParts; what it reads of where it has been is its history's, not the world's): a screen after an act
   // that moved no one had searched the whole country's ways again (AX-05: a quarter of the screen's time).
+  // And kept on where the company has been somewhere new since, if what that added to the ways the search goes over
+  // changes nothing it found (see grown): a step into a shop off the green had searched the whole country again, from
+  // every place a journey was planned from, for every frame the page charts (still-1201: most of the map's time).
   static tree(campaign: Campaign, from: string, over: Over = {}): Tree {
     const actor = campaign.playerActor ?? '', been = [...VisitedPlaces.of(campaign, actor)].sort().join('\u0000');
-    return KeptParts.of(campaign.world, `ways:${actor}:${from}:${this.key(over)}`, been,
-      () => this.search(campaign, from, over));
+    const key = `ways:${actor}:${from}:${this.key(over)}`;
+    const token = KeptParts.keeping ? this.grown(campaign, key, been, { from, over }) : been;
+    return KeptParts.of(campaign.world, key, token, () => {
+      const ways = this.known(campaign, !!over.roam), tree = this.search(campaign, from, over);
+      this.searches(campaign.module).set(key, { token, ways, tree });
+      return tree;
+    });
+  }
+  // The searches last made, a module's own, the last `lately` asked for kept (as KeptParts keeps the trees).
+  private static readonly searched = new WeakMap<Module, Map<string, Searched>>();
+  private static searches(m: Module): Map<string, Searched> {
+    const kept = this.searched.get(m) ?? new Map<string, Searched>();
+    this.searched.set(m, kept);
+    if (kept.size > KeptParts.lately) { kept.delete(kept.keys().next().value!); }
+    return kept;
+  }
+  // What a search is kept by: as it was while the ways it goes over are those it went over, or what was added to them
+  // since leaves it as it was (see unchanged), wherever the company has been since; else anew. Asked whenever the
+  // ways differ, not only where the company has been somewhere new: a search kept is held by what it read, and a way
+  // added since was not among that.
+  private static grown(campaign: Campaign, key: string, been: string, at: { from: string; over: Over }): string {
+    const kept = this.searched.get(campaign.module), was = kept?.get(key);
+    if (!was) { return been; }
+    kept!.delete(key); kept!.set(key, was);
+    const ways = this.known(campaign, !!at.over.roam);
+    if (ways !== was.ways) {
+      if (!this.unchanged(campaign, was, ways, at)) { return `${been}\u0001${++this.made}`; }
+      was.ways = ways;
+    }
+    return was.token;
+  }
+  private static made = 0;
+  // Whether the search over these ways finds what it found over the ways it went by: none of those gone or changed,
+  // and each way added leads from a place it settled to one it had settled no later. A way so goes nowhere sooner (the
+  // places are settled soonest first, and a way adds a leg), so it is passed over where it is come to, as if it were
+  // not there: a shop's door back onto the green, the green settled before the shop.
+  private static unchanged(campaign: Campaign, was: Searched, ways: readonly WayInfo[],
+    at: { from: string; over: Over }): boolean {
+    const { from, over } = at, flags = { clear: !!over.clear, roam: !!over.roam, barred: !!over.barred };
+    const old = this.edges(was.ways, flags), now = this.edges(ways, flags);
+    for (const [k, w] of old) {
+      const n = now.get(k);
+      if (!n || n.status !== w.status || n.name !== w.name) { return false; }
+    }
+    const settled = new Map(was.tree.order.map((id, i) => [id, i]));
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    for (const [k, w] of now) {
+      const u = settled.get(w.from);
+      if (old.has(k) || u === undefined || !this.takes(w, { over, at: w.from, from, byId })) { continue; }
+      if (over.legs !== undefined && was.tree.best.get(w.from)!.legs.length >= over.legs) { continue; }
+      const v = settled.get(w.to);
+      if (v === undefined || v > u) { return false; }
+    }
+    return true;
   }
   private static key(o: Over): string {
     return [o.clear, o.roam, o.barred, o.able].map(Number).join('') + `|${o.area ?? ''}|${o.legs ?? ''}|`

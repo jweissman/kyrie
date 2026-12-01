@@ -81,7 +81,18 @@ export class AskedEntities extends Map<string, Entity> {
     try { return read(); } finally { this.lent.splice(this.lent.lastIndexOf(lent), 1); }
   }
   // Whether every name asked is still what it was, asked again of these names (an outer part's, which notes it).
+  // Asked again of names lent an outer part that already found them the same, it is: an outer part's names are fixed
+  // while it is worked out, and what was asked of them is noted already. A journey's plans each hold the same search,
+  // kept with the hundreds of names its ways asked, and each had asked them all again (the map charted for every
+  // frame, a third of its time on kite: still-1201).
   static same(asked: Asked, now: ReadonlyMap<string, Entity>): boolean {
+    if (now instanceof AskedEntities && now.agreed.has(asked)) { return true; }
+    const same = this.alike(asked, now);
+    if (same && now instanceof AskedEntities) { now.agreed.add(asked); }
+    return same;
+  }
+  private readonly agreed = new WeakSet<Asked>();
+  private static alike(asked: Asked, now: ReadonlyMap<string, Entity>): boolean {
     if (asked.every !== undefined) {
       // Through them all again, of an outer part's names, which so goes through them all too.
       if (now instanceof AskedEntities) { now.all = true; }
