@@ -36,7 +36,7 @@ import { Oracle, type OracleAct } from '../../src/presentation/oracle';
 import { ChoiceList } from '../../src/ui/choice-list'; import { EngineAside } from './engine-aside';
 import { Likenesses } from '../../src/presentation/likenesses';
 import { Glance } from '../../src/presentation/glance'; import { DangerAhead } from './danger-ahead'; import { DangerSense } from '../../src/presentation/danger-sense';
-import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere';
+import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere'; import { Scenery } from '../../src/ui/scenery';
 
 // A journey as it goes: each leg as it was told, and the frame the last one left, if it left one. passed: where the
 // last leg was told by its receipt, the host as it was before it (see passed), for the frame built where it ends.
@@ -506,7 +506,7 @@ export class EngineHost {
         : this.fought && this.told
           ? { combat: CombatModel.ended(this.fought, this.told.event.combat,
             { called: BandNames.of(campaign), faces, said }) } : {},
-      opening: this.opening.filter(Boolean), atmosphere: Atmospheres.of(this.screen),
+      opening: this.opening.filter(Boolean), atmosphere: Atmospheres.of(this.screen, Scenery.indoor(this.screen)),
       ...this.screen.running ? {} : { ending: Obituary.ending(campaign) },
       chronicle: PlayerView.chronicle(campaign)
         .map(e => ({ at: FictionalTime.at(e.at), text: e.text, detail: e.detail })),
