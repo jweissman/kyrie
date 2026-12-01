@@ -15,6 +15,7 @@ import { Canon } from '../canon/canon';
 import { Itineraries } from '../ui/itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';
 import { RuleWords } from '../narrative/rule-words';
+type Observed = NonNullable<Campaign['module']['observations']>[number];
 
 export interface ActionFeedback {
   attempt: string; result: string; resources: string[]; time: string; immediate: string[]; discoveries: string[];
@@ -164,24 +165,38 @@ export class ActionFeedbackView {
     return !!member && !member.conditions.includes(status);
   }
   private static taught(campaign: Campaign, event: CampaignEvent): { id: string; text: string }[] {
-    const observations = campaign.module.observations ?? [];
     // Whatever the command taught, a mark with no words included (the brother kneeling by the cart, seen once).
     const learned = new Set(event.changes.flatMap(c => /^\+ knows\([^,]+, ([^)]+)\)$/.exec(c)?.[1] ?? []));
     return (event.perceptions ?? []).filter(p => p.kind === 'observation').flatMap(p => {
-      const o = observations.find(x => x.id === p.id.split('@')[0]);
+      const o = this.observation(campaign, p.id);
       if (!o?.teaches || !learned.has(o.teaches)) { return []; }
       const credit = this.credit(campaign, o.when);
       return [{ id: p.id, text: p.text }, ...credit ? [{ id: `${p.id}:credit`, text: credit }] : []];
     });
   }
+  // An observation by the id a perception of it has (its own, or `id@where`), the module's first of that id: found by
+  // an index made once for the module's list, not by going through every observation of the world for every one
+  // perceived (still-1201: the feedback's largest own time on a still turn).
+  private static observation(campaign: Campaign, perceived: string): Observed | undefined {
+    const all = campaign.module.observations ?? [];
+    let kept = this.observed.get(all);
+    if (kept?.length !== all.length) {
+      const by = new Map<string, Observed>();
+      for (const o of all) { if (!by.has(o.id)) { by.set(o.id, o); } }
+      kept = { length: all.length, by };
+      this.observed.set(all, kept);
+    }
+    return kept.by.get(perceived.split('@')[0]!);
+  }
+  private static readonly observed = new WeakMap<readonly Observed[], { length: number; by: Map<string, Observed> }>();
   // What was seen and taught the company something says it: the cuts in the turf are told, and what they mean is
   // noted in the margin, not said before them as well (see PlayTranscript). Of those, a fact learned in the very words
   // that taught it (a sight from a tower, "To the north, not far off: …") is said once, as it was seen: not noted
   // again by the name it goes by once learned.
   private static shown(campaign: Campaign, taught: { id: string; text: string }[]): Map<string, string | undefined> {
-    const observations = campaign.module.observations ?? [], entities = campaign.module.entities;
+    const entities = campaign.module.entities;
     return new Map(taught.flatMap(t => {
-      const o = observations.find(x => x.id === t.id.split('@')[0]);
+      const o = this.observation(campaign, t.id);
       const fact = o?.teaches ? entities.find(e => e.id === o.teaches) : undefined;
       return o && fact ? [[fact.id, fact.name === o.text ? t.text : undefined] as const] : [];
     }));
@@ -209,7 +224,7 @@ export class ActionFeedbackView {
   // Whether an observation shows because the company has come to know something it knows now: its condition holds
   // that the company knows it (not that it does not).
   private static follows(campaign: Campaign, id: string, known: Set<string>): boolean {
-    const o = (campaign.module.observations ?? []).find(x => x.id === id.split('@')[0]);
+    const o = this.observation(campaign, id);
     return !!o && this.knowing(o.when).some(f => known.has(f));
   }
   private static knowing(p: Predicate): string[] {

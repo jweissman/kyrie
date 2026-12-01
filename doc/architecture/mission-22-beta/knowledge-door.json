@@ -58,7 +58,7 @@
   "src/presentation/action-feedback.ts": {
    "world": 6,
    "facts": 7,
-   "rules": 4
+   "rules": 2
   },
   "src/presentation/aim-advances.ts": {
    "world": 5,
