@@ -201,13 +201,14 @@ Feature: Markets and prices
     Test: goes down fed when rations were bought with the last one's coin, and hungry when not
 
   @OR-5443 @P1 @requirement
-  Scenario: Something in the first town worth saving for, that changes the next expedition
-    Wanted: Something in the first town worth saving for, that changes the next expedition: over five expeditions on
-      s0 the purse grows to several hundred coin with nothing between 50 and 250 that changes a trip below, and after
-      the second return under a tenth of what comes home is spent (doc/design/economy-1201.md) | the boredom-1201
-      builder, 1 December
-    Status: open (1 Dec)
-    How: one access purchase in the 100–250 band (a rope fixed at the crack, a hireling's season, a copied plan of the
-      halls) that survives a save and changes a legal action on the next trip; acceptance: scripts/economy-loop.ts's
-      fifth return spends at least a third of what it earned on something the sixth trip uses
+  Scenario: is saved for, bought, and changes the expedition after
+    Spec: test/worth-saving-for.test.ts
+    In: something in the first town worth saving for
+    Test: is saved for, bought, and changes the expedition after
+    Status: closed (1 Dec, boredom2-1201): the Company's old hand, a cleric of the fourth rank, comes up to the board's
+      fire on the company's first return and says her price, 150 coin; she is taken on only once the purse holds it
+      (data/generation/town/notice.kyrt, returnveteran). On s0 the careful player saves to it by the fourth return,
+      takes her on, and on the sixth trip fights the band it had gone round without her. The economy's flatness, held
+      by scripts/economy-loop.json: 465 coin piled at the fifth return before, 315 after; 12% of the third to fifth
+      trips' earnings spent before, 43% after (doc/design/economy-1201.md)
     When: M22-beta, Game

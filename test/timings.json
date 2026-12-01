@@ -1506,6 +1506,7 @@
     "test/small/led-unchosen.test.ts": 1100,
     "test/small/hungry-below.test.ts": 900,
     "test/repetition-census.test.ts": 65000,
-    "test/economy-teeth.test.ts": 33000
+    "test/economy-teeth.test.ts": 33000,
+    "test/worth-saving-for.test.ts": 95000
   }
 }

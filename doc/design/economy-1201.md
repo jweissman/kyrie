@@ -128,19 +128,56 @@ first's coin was spent on: the provisioned company eats below and is never hungr
 
 **The rule's fragment** is test/small/hungry-below, on the deep's own lines.
 
+## Something worth saving for (OR-5443, boredom2-1201)
+
+**The call:** a hireling for the deep, the Company's old hand. Of the brief's candidates (an access, a hireling, a
+better light, a map of the first level, a key, a share), the measures chose it:
+
+- **A map or a way down** changes little here. By the fourth trip the life has walked every level it reaches, and
+  each level's way through (DeepKnown) and the shortcuts (DeepShortcuts) are already earned by play. A bought map
+  would sell what the deep already gives.
+- **A better light** would save a relighting turn or two; it does not change what a trip meets.
+- **A person** changes what the company can take on. The careful player's own reckoning (QuantityCaution) goes round
+  any band that could kill it, so a stronger company fights what a weaker one went round.
+
+**The rule** (data/generation/town/notice.kyrt, `returnveteran`, for every town with a tally-board over a deep of two
+levels or more):
+
+- On the company's first return, the Company's old hand is at the board's fire: a cleric of the fourth rank, up from
+  the second level's far room. Until then she is away below, in the workings off the first level.
+- Asked, she says her price: 150 coin, "and stay with you as long as you go down".
+- She is taken on by the common recruit, offered only once the purse holds her price (never the unaffordable). What
+  is worth saving for is said before it can be bought.
+
+**The trade-offs, and the calls:**
+
+- **Once, not a wage.** A wage or a share would drain the purse on every trip; it needs a parting rule the engine does
+  not have for a hireling unpaid. Her hire is paid once. The pile is lowered, not stopped (the next row's matter).
+- **A healer.** s0's company is two fighters without a healer; she is a cleric, so she changes what a fight costs, not
+  only who strikes.
+- **Rank.** The fourth: above the company at its fourth return, so she is worth her price, not so far above that she
+  carries it.
+
+**Numbers** (`bun scripts/economy-loop.ts --trips`, six trips on s0, the careful player taking her on when it can,
+against the same life never taking her on):
+
+| | before | after |
+|---|---|---|
+| coin piled at the fifth return | 465 | 315 |
+| share of the third to fifth trips' earnings spent | 12% | 43% |
+| the fifth trip: earned, spent | 73, 23 | 73, 173 |
+| the sixth trip: bands fought, gone round | 0, 1 | 1, 0 |
+| the sixth trip: sold on return | 395 | 545 |
+
+- The first four trips are the same either way. The life saves to her price by the fourth return (415 coin) and takes
+  her on before the fifth. The fifth goes as it did: there is nothing there to go round.
+- The sixth goes otherwise: the band the company went round alone, it fights with her.
+- **Held:** test/worth-saving-for proves it, and holds the flatness by scripts/economy-loop.json (piled only falls,
+  spent only rises).
+
 ## What is still flat (rows filed)
 
-- **OR-5443 (P1, requirement): something worth saving for.**
-  - The gap between 50 and 250 coin holds nothing that changes the next expedition, and gold still piles to several
-    hundred by the fifth return.
-  - Wanted: one purchase in the first town in the 100–250 band that opens access below. The review's third rung, an
-    access purchase (doc/reviews/conflict-economy-boredom-stimulation.md §4.4). Candidates:
-    - a rope fixed at the crack, a route made sure;
-    - a hireling's season;
-    - a copied plan of the halls.
-  - It must survive a save and change a legal action next trip.
-  - Acceptance: the economy loop's fifth return spends at least a third of what it earned, on something the sixth
-    trip uses.
+- **OR-5443:** closed by the section above.
 - **OR-5444 (P2, defect): narration told again on return.**
   - A place's fixture is told whole on each arrival:
     - the wanderer's "A quay of grey stone, green with weed…" fifteen times in 120 turns;
