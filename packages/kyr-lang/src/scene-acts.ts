@@ -1,0 +1,86 @@
+import { MercyPhrases, type PhraseMatch } from './mercy-phrases';
+import { SceneNames } from './scene-names';
+import type { SceneAct, Seam } from './scene-types';
+
+// A scene's acts (the interstitials an author writes in parentheses), each lowered by the first Mercy phrase whose
+// reading it is and whose holes its words fill (SceneNames: a person by the cast, a place by the sets), or written as
+// World's own statement where the author wrote Kyr in place (`(Assert fateTold(ysmay).)`). An empty `()` is refused,
+// with the vocabulary; one no phrase reads is a seam that fails the module (never told as flavour).
+export interface SceneWhere { file: string; names: SceneNames; phrases: MercyPhrases; seams: Seam[];
+  declared: Map<string, string>; who: string; here?: string; page: string }
+export interface Lowered { statements: string[]; parts: string[]; needs: string[]; kyr: number }
+const raw = /^(Assert|Retract|Set|Increase|Decrease|Give|Spend|Restore|Slay|Bring|If|Resolve|Time)\b/;
+export class SceneActs {
+  static lower(acts: readonly SceneAct[], at: SceneWhere, told: string): Lowered {
+    const out: Lowered = { statements: [], parts: [], needs: [], kyr: 0 };
+    for (const act of acts) {
+      if (!act.text.trim()) {
+        throw new Error(`${at.file}:${act.line}: an empty () is no act. Name one: ${at.phrases.vocabulary().join(' ')}`
+          + ', or World Kyr in place: (Assert …)');
+      }
+      if (raw.test(act.text)) {
+        const s = act.text.trim().endsWith('.') || act.text.trim().endsWith('}') ? act.text.trim() : `${act.text.trim()}.`;
+        (/^(Resolve|Time)\b/.test(s) ? out.parts : out.statements).push(s);
+        out.kyr++;
+        continue;
+      }
+      const filled = this.phrase(act, at, told);
+      if (!filled) {
+        at.seams.push({ file: at.file, line: act.line, kind: 'interstitial', text: `(${act.text})`, error: true,
+          wants: 'a phrase that reads it (data/rules/scene.mercy), or Kyr in place' });
+        continue;
+      }
+      out.statements.push(...filled.statements); out.parts.push(...filled.parts);
+      if (filled.needs) { out.needs.push(filled.needs); }
+    }
+    return out;
+  }
+  // The first phrase whose reading the words are and whose holes they fill.
+  private static phrase(act: SceneAct, at: SceneWhere, told: string) {
+    for (const m of at.phrases.matches(act.text)) {
+      const values = this.values(m, at, told);
+      if (values) { return MercyPhrases.fill(m.phrase, values); }
+    }
+    return undefined;
+  }
+  private static values(m: PhraseMatch, at: SceneWhere, told: string): Record<string, string> | undefined {
+    const values: Record<string, string> = {};
+    for (const hole of m.phrase.holes) {
+      const value = hole.name === 'who' ? at.who : hole.name === 'here' ? at.here
+        : this.value(hole.type, m.words[hole.name], { at, told });
+      if (value === undefined) { return undefined; }
+      values[hole.name] = value;
+    }
+    return values;
+  }
+  private static value(type: string, words: string | undefined, by: { at: SceneWhere; told: string }):
+    string | undefined {
+    const { at, told } = by;
+    const one = words !== undefined && /^[A-Za-z]\w*$/.test(words.trim()) ? words.trim() : undefined;
+    switch (type) {
+      case 'person': case 'group': return words === undefined ? undefined : at.names.person(words);
+      case 'place': return words === undefined ? undefined : at.names.place(words);
+      case 'thing': return words === undefined ? undefined : at.names.thing(words) ?? one;
+      case 'integer': return words !== undefined && /^\d+$/.test(words) ? words : undefined;
+      case 'string': return words === undefined ? undefined : JSON.stringify(words);
+      case 'dc': return one && (one.startsWith('dc_') ? one : `dc_${one.toLowerCase()}`);
+      case 'thread': return words === undefined ? undefined : this.thread(words, at);
+      case 'clue': return this.clue(at, told);
+      default: return one;
+    }
+  }
+  // A thread named in brackets: a fact of the module's own, declared once.
+  private static thread(words: string, at: SceneWhere): string {
+    const id = SceneNames.ident(words);
+    if (!at.declared.has(id)) { at.declared.set(id, `Entity ${id}: fact ${JSON.stringify(words.trim())}.`); }
+    return id;
+  }
+  // A clue of the page: what was told where it was found, a fact of its own.
+  private static clue(at: SceneWhere, told: string): string {
+    let n = 1;
+    while (at.declared.has(`${at.page}_clue${n === 1 ? '' : n}`)) { n++; }
+    const id = `${at.page}_clue${n === 1 ? '' : n}`;
+    at.declared.set(id, `Discovery ${id} ${JSON.stringify(told.trim() || 'A clue.')}.`);
+    return id;
+  }
+}

@@ -7,7 +7,8 @@ export class AssetCatalog {
   static readonly skipped = /^(catalog|sources|paintings)\//;
   // What a campaign's bundle source reads: Kyr and its manifests, and an opening's templates (data/openings/<id>/
   // after.kyrt, read as a life comes out of it: StockOpenings), which the page had not been given (CI, 24 November).
-  static readonly read = /\.(json|kyr)$|^openings\/.*\.kyrt$/;
+  // A module written as scene scripts (.scene, OR-5630) and the phrases they are lowered by (data/rules/scene.mercy).
+  static readonly read = /\.(json|kyr|scene)$|^rules\/scene\.mercy$|^openings\/.*\.kyrt$/;
   // The files under each directory, by repository path: data/, and for browser tests the fixtures too.
   static async files(root: string, dirs = ['data']): Promise<Record<string, string>> {
     const files: Record<string, string> = {};

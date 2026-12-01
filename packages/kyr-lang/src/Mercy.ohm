@@ -58,4 +58,17 @@ Mercy <: Kyr {
   MacroHole = ident ":" ident FieldOptional?
   macroBody = "{" macroPart* "}"
   macroPart = macroBody | string | comment | ~("{" | "}" | "\"") any
+  // Phrases (the scene script's acts, OR-5630; doc/design/direction-2026-12-01-authoring.md): a macro of statements,
+  // not declarations, called by the words an author writes in parentheses in a scene (`(+5 gold)`, `(Sonya liked
+  // that)`), each reading a pattern whose `{hole}`s are its holes. `needs` is what the act it is written in requires
+  // (a cost never offered unaffordable). Its body is World's statements (and an act's Resolve or Time), read by World
+  // once filled (MercyPhrases):
+  //   Phrase pay(who: group, n: integer) reads "-{n} gold" needs quantity(who, gold) >= n {
+  //     Decrease quantity(who, gold) by n.
+  //   }
+  PhraseText = PhraseDefinition*
+  PhraseDefinition = "Phrase" ident MacroHoles PhraseRest
+  PhraseRest = PhraseReadings PhraseNeeds? macroBody
+  PhraseReadings = "reads" NonemptyListOf<string, ",">
+  PhraseNeeds = "needs" Predicate
 }

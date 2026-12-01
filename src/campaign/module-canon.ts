@@ -1,4 +1,4 @@
-import { type Entity, type Module, ModuleParser, type VocabularyContext } from 'kyr-lang';
+import { type Entity, type Module, ModuleParser, SceneModules, type VocabularyContext } from 'kyr-lang';
 import type { BundleSource } from './bundle-source';
 
 // What the canon declares: the ids that are the world's (its manifest's globals), and each one's declaration.
@@ -39,7 +39,7 @@ export class ModuleCanon {
     if (text === undefined) { return undefined; }
     const manifest = JSON.parse(text) as { source: string | string[]; globals?: string[] };
     const files = typeof manifest.source === 'string' ? [manifest.source] : manifest.source;
-    const texts = await Promise.all(files.map(f => source.read(source.resolve(f, path))));
+    const texts = await SceneModules.texts(files.map(f => source.resolve(f, path)), source);
     const key = [text, ...texts].join('\u0000');
     let canon = this.parsed.get(key);
     if (!canon) {

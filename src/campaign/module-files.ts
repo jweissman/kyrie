@@ -1,3 +1,4 @@
+import { SceneModules } from 'kyr-lang';
 import type { BundleSource } from './bundle-source';
 import type { BundleManifest } from './module-bundle';
 
@@ -9,9 +10,12 @@ export class ModuleFiles {
     const settled = await Promise.allSettled([...situations, ...rules, manifest.generation?.tables,
       manifest.generation?.templates].map((p, i) => !p ? Promise.resolve('{}')
       : source.read(i < situations.length + rules.length ? p : source.resolve(p, path))));
-    return settled.map(result => {
+    const texts = settled.map(result => {
       if (result.status === 'rejected') { throw result.reason; }
       return result.value;
     });
+    // A module's own scene scripts read as the World Kyr they lower to (SceneSources).
+    const own = await SceneModules.lower(situations, texts.slice(0, situations.length), source);
+    return [...own, ...texts.slice(situations.length)];
   }
 }

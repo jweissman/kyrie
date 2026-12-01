@@ -1,6 +1,6 @@
 import type { BundleSource } from '../../campaign/bundle-source';
 import type { BundleManifest, BundleRequest } from '../../campaign/module-bundle';
-import { type Module, ModuleParser, ModuleSource, KeptParses, type VocabularyContext } from 'kyr-lang';
+import { type Module, ModuleParser, ModuleSource, KeptParses, SceneModules, type VocabularyContext } from 'kyr-lang';
 import { Composer, type Placement } from './composer';
 import { Geography } from './geography';
 import { Kits } from './kit';
@@ -143,7 +143,7 @@ export class Composition {
   private static async files(context: VocabularyContext, manifest: BundleManifest, path: string,
     source: BundleSource): Promise<Module[]> {
     const names = Array.isArray(manifest.source) ? manifest.source : [manifest.source];
-    const texts = await Promise.all(names.map(f => source.read(source.resolve(f, path))));
+    const texts = await SceneModules.texts(names.map(f => source.resolve(f, path)), source);
     const sources = await ModuleSource.sources(manifest, path, source);
     const parse = ModuleParser.parseWithin.bind(ModuleParser, context);
     return texts.map((text, i) => KeptParses.of(context, text, sources[i]?.declared ?? [], parse));

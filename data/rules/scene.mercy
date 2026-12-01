@@ -1,0 +1,42 @@
+// The scene script's acts (Mercy phrases: doc/design/direction-2026-12-01-authoring.md, OR-5630). Each is what an
+// author writes in parentheses in a .scene, and what it does in World Kyr: an interstitial is always an act, never
+// flavour (prose belongs in *…*). The first phrase whose reading the words are is the one used, so a narrower reading
+// stands before a wider one. `who` is whoever acts (the actor of a choice, the company in an event) and `here` where
+// it is done; every other hole is read from the words, a person or a place by its name in the cast or the sets.
+Phrase clue(who: group, clue: clue, thread: thread) reads "+1 Clue [{thread}]", "+1 clue [{thread}]" {
+  Assert knows(who, clue). Assert clueOn(clue, thread).
+}
+Phrase gold(who: group, n: integer) reads "+{n} gold", "{n} gold more" { Increase quantity(who, gold) by n. }
+Phrase pay(who: group, n: integer) reads "-{n} gold", "pay {n} gold" needs quantity(who, gold) >= n {
+  Decrease quantity(who, gold) by n.
+}
+Phrase given(who: group, n: integer, kind: kind) reads "+{n} {kind}" { Give n kind to who. }
+Phrase spent(who: group, kind: kind) reads "-1 {kind}" needs holding(who, kind) { Spend kind from who. }
+Phrase liked(who: group, person: person) reads "{person} liked that", "{person} likes you" {
+  Increase standingWith(person, who) by 1.
+}
+Phrase disliked(who: group, person: person) reads "{person} disliked that", "{person} did not like that" {
+  Decrease standingWith(person, who) by 1 or to nothing.
+}
+Phrase recruit(who: group, person: person) reads "You can recruit {person} now", "you can recruit {person}",
+  "{person} will join you" {
+  Assert willing(person, who).
+}
+Phrase learn(who: group, fact: fact) reads "learn {fact}", "you learn {fact}", "known: {fact}" {
+  Assert knows(who, fact).
+}
+Phrase check(who: group, skill: skill, dc: dc) reads "check {skill} {dc}", "roll {skill} {dc}" {
+  Resolve check(who, skill, dc).
+}
+Phrase time(n: integer) reads "time {n}" { Time n. }
+Phrase fight(who: group, person: person) reads "fight {person}", "{person} attacks" {
+  Assert assails(person, who). Bring person.
+}
+Phrase leaves(here: place, mover: thing) reads "{mover} leaves", "{mover} goes" { Retract at(mover, here). }
+Phrase moves(mover: thing, place: place) reads "{mover} to {place}", "{mover} goes to {place}" {
+  Assert at(mover, place).
+}
+Phrase state(thing: thing, now: state) reads "{thing} is {now}", "{thing} now {now}" { Assert state(thing, now). }
+Phrase raise(measure: measure, n: integer) reads "{measure} +{n}" { Increase measure() by n. }
+Phrase unflag(who: group, flag: Relation) reads "no longer {flag}", "not {flag}" { Retract flag(who). }
+Phrase flag(who: group, flag: Relation) reads "{flag}" { Assert flag(who). }

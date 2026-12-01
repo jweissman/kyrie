@@ -1,4 +1,5 @@
 import type { DeemValue } from 'deem';
+import { SceneModules } from 'kyr-lang';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleManifest } from '../campaign/module-bundle';
 import type { Entry, Placement, ScenarioManifest } from './world-assembler';
@@ -84,7 +85,7 @@ export class StoryPeople {
   private static async module(base: BundleSource, path: string): Promise<{ texts: string[]; cast: Set<string> }> {
     const manifest = JSON.parse(await base.read(path)) as BundleManifest, cast = new Set<string>();
     const files = Array.isArray(manifest.source) ? manifest.source : [manifest.source];
-    const texts = await Promise.all(files.map(f => base.read(base.resolve(f, path))));
+    const texts = await SceneModules.texts(files.map(f => base.resolve(f, path)), base);
     const g = manifest.generation;
     if (g?.templates) {
       const templates = JSON.parse(await base.read(base.resolve(g.templates, path))) as Record<string, unknown>;

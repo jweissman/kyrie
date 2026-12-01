@@ -1,0 +1,38 @@
+import { MercyPhrases } from './mercy-phrases';
+import { SceneLowering } from './scene-lowering';
+
+// A module's own files, a scene script (.scene, OR-5630) read as the World Kyr it lowers to: every .scene of the
+// module lowered at once (its cast and sets are the module's), by the phrases the shared rules give
+// (data/rules/scene.mercy, read through whatever source the module is read from, as the rules are). A .kyr is read as
+// written. Every reader of a module's sources goes through here (its loading, its people's names, its composition,
+// the canon's), so that none reads a script as Kyr.
+export interface SceneReader { read(path: string): Promise<string>; resolve(relative: string): string }
+export class SceneModules {
+  static readonly phrasesPath = 'data/rules/scene.mercy';
+  private static readonly libraries = new Map<string, MercyPhrases>();
+  private static readonly lowered = new Map<string, string[]>();
+  static is(path: string): boolean { return path.endsWith('.scene'); }
+  // The texts of the files named (paths as read), each a scene lowered to Kyr.
+  static async texts(paths: readonly string[], source: SceneReader): Promise<string[]> {
+    return this.lower(paths, await Promise.all(paths.map(p => source.read(p))), source);
+  }
+  static async lower(paths: readonly string[], texts: readonly string[], source: SceneReader): Promise<string[]> {
+    const scenes = paths.flatMap((p, i) => this.is(p) ? [{ file: p, text: texts[i]!, i }] : []);
+    if (!scenes.length) { return [...texts]; }
+    const key = scenes.map(s => `${s.file}\u0000${s.text}`).join('\u0001');
+    let kyr = this.lowered.get(key);
+    if (!kyr) {
+      kyr = SceneLowering.texts(scenes, await this.phrases(source)).map(m => m.kyr);
+      this.lowered.set(key, kyr);
+    }
+    const out = [...texts];
+    scenes.forEach((s, j) => { out[s.i] = kyr[j]!; });
+    return out;
+  }
+  static async phrases(source: SceneReader): Promise<MercyPhrases> {
+    const text = await source.read(source.resolve(this.phrasesPath));
+    let library = this.libraries.get(text);
+    if (!library) { library = MercyPhrases.library(text, this.phrasesPath); this.libraries.set(text, library); }
+    return library;
+  }
+}

@@ -1,0 +1,47 @@
+---
+id: wayworn-cult.street-debts
+title: The Wayworn Cult
+cast: sonya (the fixer), diego (the crime boss)
+where: street
+tags: crime, recruitment
+---
+SCENE street-debts at street
+```kyr
+Place street "the street" is room at 0, 0 outdoors.
+Place alley "the alley" is room at 1, 0 outdoors.
+Passage gap "the gap between the houses" between street and alley.
+Company party "You" of 1 at street.
+Kind flower "a flower" is gear worth 1 weighing 0.
+Initially Give flower to party.
+Discovery ledger "Diego keeps a ledger of what the street owes him.".
+```
+*DIEGO, the crime boss, lumbers down the street.*
+SONYA (low). But those aren't yours.
+PROTAGONIST. It's time to hand them over, Diego.
+DIEGO. Fine. Take them.
+(+5 gold)
+(Sonya liked that)
+(+1 Clue [The Wayworn Cult])
+PROTAGONIST. You did well, Sonya.
+SONYA. I could do better. With you.
+(You can recruit Sonya now.)
+---
+PERSON sonya: Sonya, at street
+Role "the fixer". Ancestry human. Pronouns she. Peaceable.
+*A woman in a long coat leans on the wall, counting on her fingers.*
+---
+PERSON diego: Diego, at alley
+Role "the crime boss". Ancestry human. Pronouns he. Peaceable.
+---
+SITUATION the-floral-choice once
+You are facing a grave dilemma.
+> Give a flower: she will appreciate it. (Sonya likes you.)
+> Eat the flower: you are hungry. (-1 flower) *You chew. It is bitter.* -> after-the-flower
+> [when knows(party, ledger)] Show her the ledger -> wayworn-cult.ledger-shown
+---
+SCENE after-the-flower at street
+SONYA. You are a strange one.
+---
+SCENE ledger-shown with sonya
+> Ask Sonya what the ledger means
+SONYA. That the street pays twice. Once to Diego, and once to someone he pays.

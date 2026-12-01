@@ -13,16 +13,19 @@ export class GrammarRecipes {
   static readonly dir = 'packages/kyr-lang/src';
   // The grammars, base first: each extends the one before it and names none after it.
   static readonly layers = ['KyrCore', 'KyrEffect', 'Kyr', 'KyrQuick', 'Mercy'] as const;
+  // Beside them, a grammar of its own that names none of theirs: the scene script (Scene.ohm), lowered to World Kyr.
+  static readonly beside = ['Scene'] as const;
   // What a whole text of each level is. Ohm gives a grammar its supergrammar's first rule to start from (KyrCore's,
   // a typed parameter), so each recipe says its own, as it was before the grammars stood base first: a module of
   // World, a program of Effect, a command of Mercy.
   static readonly starts: Record<string, string> = { KyrEffect: 'Program', Kyr: 'Module', KyrQuick: 'Module',
-    Mercy: 'command' };
+    Mercy: 'command', Scene: 'script' };
   // Each grammar the parser loads as its recipe, built from the sources; KyrCore is read within KyrEffect's.
   static built(): Record<string, string> {
-    const sources = this.layers.map(n => readFileSync(`${this.dir}/${n}.ohm`, 'utf8'));
+    const all = [...this.layers, ...this.beside];
+    const sources = all.map(n => readFileSync(`${this.dir}/${n}.ohm`, 'utf8'));
     const made = ohm.grammars(sources.join('\n'));
-    return Object.fromEntries(this.layers.slice(1).map(n => [`${n}.recipe.json`, this.recipe(made[n]!)]));
+    return Object.fromEntries(all.slice(1).map(n => [`${n}.recipe.json`, this.recipe(made[n]!)]));
   }
   // ohm writes a grammar's recipe (its typings do not declare it): its kind, what it was made from, its name, its
   // supergrammar's recipe, the rule it starts from and its rules. Each grammar's and its supergrammars' start said.

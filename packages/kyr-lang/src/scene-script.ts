@@ -1,0 +1,107 @@
+import * as ohm from 'ohm-js';
+import scene from './Scene.recipe.json';
+import type { Beat, PageKind, SceneAct, SceneFile, ScenePage } from './scene-types';
+
+// The scene script read (Scene.ohm; doc/design/direction-2026-12-01-authoring.md): front matter and pages, each page a
+// run of beats as written, with its line. What a beat means is SceneLowering's; a text that is not a script is said
+// at the line where it stops being one.
+type Node = ohm.Node;
+interface Tail { acts: SceneAct[]; directions: string[]; link?: string }
+export class SceneScript {
+  private static made?: { grammar: ohm.Grammar; semantics: ohm.Semantics };
+  private static get scene() {
+    if (this.made) { return this.made; }
+    const grammar = (ohm as unknown as { makeRecipe(recipe: unknown): ohm.Grammar }).makeRecipe(scene);
+    const semantics = grammar.createSemantics().addOperation<unknown>('read', {
+      script: SceneScript.script, front: SceneScript.front, frontEntries: SceneScript.entries, page: SceneScript.page,
+      blank: SceneScript.blank, comment: SceneScript.comment, fence: SceneScript.fence, choice: SceneScript.choice,
+      slug: SceneScript.slug, transition: SceneScript.transition, speech: SceneScript.speech,
+      narration: SceneScript.narration, acts: SceneScript.acts, plain: SceneScript.plain, _iter: SceneScript.iter });
+    return this.made = { grammar, semantics };
+  }
+  static get grammar(): ohm.Grammar { return this.scene.grammar; }
+  static read(text: string, file = 'scene'): SceneFile {
+    const { grammar, semantics } = this.scene;
+    const match = grammar.match(text.endsWith('\n') ? text : `${text}\n`, 'script');
+    if (match.failed()) { throw new Error(`${file}: not a scene script: ${match.shortMessage ?? match.message}`); }
+    const read = (semantics(match) as unknown as { read(): Omit<SceneFile, 'file'> }).read();
+    return { file, ...read };
+  }
+  private static value(this: void, n: Node): unknown { return (n as Node & { read(): unknown }).read(); }
+  private static at(this: void, n: Node): number { return n.source.getLineAndColumn().lineNum; }
+  private static iter(this: void, ...children: Node[]): unknown[] { return children.map(SceneScript.value); }
+  private static blank(this: void, _s: Node, _n: Node): undefined { return undefined; }
+  private static comment(this: void, _s: Node, _c: Node, _t: Node, _e: Node): undefined { return undefined; }
+  private static beats(this: void, n: Node): Beat[] {
+    return (SceneScript.value(n) as (Beat | undefined)[]).filter((b): b is Beat => !!b);
+  }
+  private static optional<T>(this: void, n: Node): T | undefined {
+    return n.numChildren ? SceneScript.value(n.children[0]!) as T : undefined;
+  }
+  // A bracketed, parenthesised or starred part's words, without its marks and the space after it.
+  private static between(this: void, n: Node): string { return n.sourceString.trimEnd().slice(1, -1).trim(); }
+  private static guards(this: void, n: Node): string[] { return n.children.map(SceneScript.between); }
+  // The acts and directions after a line's words, and where it goes on to.
+  private static tail(this: void, n: Node): Tail {
+    const [, items, link] = n.children as [Node, Node, Node];
+    const parts = items.children.map(c => ({ text: SceneScript.between(c), act: c.sourceString.startsWith('('),
+      line: SceneScript.at(c) }));
+    return { acts: parts.filter(p => p.act).map(p => ({ text: p.text, line: p.line })),
+      directions: parts.filter(p => !p.act).map(p => p.text),
+      link: link.numChildren ? link.children[0]!.children[2]!.sourceString : undefined };
+  }
+  private static script(this: void, head: Node, pages: Node, _b: Node, _e: Node): Omit<SceneFile, 'file'> {
+    const [, front, lead] = head.children as [Node, Node, Node];
+    const [first, , rest] = pages.children as [Node, Node, Node];
+    const one = SceneScript.optional<ScenePage>(first);
+    return { front: SceneScript.optional<Record<string, string>>(front) ?? {}, lead: SceneScript.beats(lead),
+      pages: [...one ? [one] : [], ...SceneScript.value(rest) as ScenePage[]] };
+  }
+  private static front(this: void, _d: Node, _e: Node, entries: Node): unknown { return SceneScript.value(entries); }
+  private static entries(this: void, entries: Node, _d: Node, _e: Node): Record<string, string> {
+    return Object.fromEntries(entries.children.map(e => {
+      const [, key, value] = e.children as [Node, Node, Node];
+      return [key.sourceString, value.children[2]!.sourceString.trim()];
+    }));
+  }
+  private static page(this: void, _b: Node, header: Node, _e: Node, lines: Node): ScenePage {
+    const [, kind, , id] = header.children as [Node, Node, Node, Node];
+    return { kind: kind.sourceString as PageKind, id: id.children[0]!.sourceString,
+      head: id.children[1]!.sourceString.trim(), line: SceneScript.at(header), beats: SceneScript.beats(lines) };
+  }
+  private static fence(this: void, open: Node, lines: Node, _close: Node): Beat {
+    return { kind: 'fence', text: lines.sourceString, line: SceneScript.at(open) + 1, lines: lines.numChildren };
+  }
+  private static choice(this: void, start: Node, guards: Node, rest: Node): Beat {
+    const [label, told, tail] = rest.children as [Node, Node, Node];
+    return { kind: 'choice', line: SceneScript.at(start), guards: SceneScript.guards(guards),
+      label: label.sourceString.trim().replace(/^"(.*)"$/, '$1'),
+      told: told.numChildren ? told.sourceString.slice(1).trim() : '', ...SceneScript.tail(tail) };
+  }
+  private static slug(this: void, start: Node, word: Node, text: Node, _e: Node): Beat {
+    return { kind: 'slug', text: `${word.sourceString} ${text.sourceString.trim()}`, line: SceneScript.at(start) };
+  }
+  private static transition(this: void, start: Node, word: Node, text: Node, _e: Node): Beat {
+    return { kind: 'transition', word: word.sourceString, text: text.sourceString.trim(), line: SceneScript.at(start) };
+  }
+  private static speech(this: void, start: Node, speaker: Node, parentheticals: Node, rest: Node): Beat {
+    const [words, tail] = rest.children[3]!.children as [Node, Node];
+    return { kind: 'speech', line: SceneScript.at(start), speaker: speaker.sourceString.trim(),
+      parentheticals: parentheticals.children.map(p => p.sourceString.trim().slice(1, -1).trim()),
+      words: words.sourceString.trim(), ...SceneScript.tail(tail) };
+  }
+  private static narration(this: void, start: Node, guards: Node, directions: Node, end: Node): Beat {
+    const { acts, directions: more } = SceneScript.tail(end.children[0]!);
+    return { kind: 'narration', line: SceneScript.at(start), guards: SceneScript.guards(guards),
+      text: [...directions.children.map(SceneScript.between), ...more].map(t => t.replace(/\s*\n\s*/g, ' '))
+        .join(' '), acts };
+  }
+  private static acts(this: void, start: Node, acts: Node, _e: Node): Beat {
+    return { kind: 'acts', line: SceneScript.at(start),
+      acts: acts.children.map(a => ({ text: SceneScript.between(a), line: SceneScript.at(a) })) };
+  }
+  private static plain(this: void, start: Node, guards: Node, text: Node, _e: Node): Beat {
+    return { kind: 'plain', line: SceneScript.at(start), guards: SceneScript.guards(guards),
+      text: text.sourceString.trim() };
+  }
+}

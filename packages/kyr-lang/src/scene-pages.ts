@@ -1,0 +1,221 @@
+import { SceneActs, type SceneWhere } from './scene-acts';
+import { SceneHeads, type Head } from './scene-heads';
+import { SceneNames } from './scene-names';
+import { SceneTold } from './scene-told';
+import type { Beat, ScenePage } from './scene-types';
+
+// Each kind of page lowered to World Kyr (SceneLowering):
+//   SITUATION  a predicament (its prose an Observe where it holds) and its choices, each an Action whose words are
+//              its Result, its acts its success; OTHERWISE: what is told and done on a failed check.
+//   SCENE      talk. With `>` choices, each a Topic with whoever the page is with; without, the script's own turns:
+//              its opening told as a rule, each PROTAGONIST line a Topic offered after the turn before it, in order.
+//   EVENT      a Rule: what is told, and done, when its condition holds.
+//   PERSON     a Person: its Kyr parts as written, its first lines its greeting, AGAIN:, FAREWELL: and the rest each
+//              their own words.
+//   ENDING     an Ending (CHAPTER a Chapter): its title after the id, its condition, and what it tells.
+// A `-> id` link opens that page (its `_open` flag); `after <id>` waits on a page played (its `_done` flag).
+export interface PageWhere extends SceneWhere {
+  front: Record<string, string>; out: string[]; open: ReadonlySet<string>; done: ReadonlySet<string>;
+  counts: { inline: number };
+  // Where each act lowered was written (its id in the module, the file and line of its choice or turn).
+  origins: Record<string, { file: string; line: number }>;
+}
+type Choice = Extract<Beat, { kind: 'choice' }>;
+export class ScenePages {
+  static lower(page: ScenePage, at: PageWhere): void {
+    const head = SceneHeads.read(page, at.front, at), id = SceneNames.ident(page.id);
+    const where: PageWhere = { ...at, page: id, here: head.at };
+    switch (page.kind) {
+      case 'SITUATION': return this.situation(page, head, where);
+      case 'SCENE': return page.beats.some(b => b.kind === 'choice') ? this.talk(page, head, where)
+        : this.turns(page, head, where);
+      case 'EVENT': return this.event(page, head, where);
+      case 'PERSON': return this.person(page, head, where);
+      case 'ENDING': case 'CHAPTER': return this.ending(page, head, where);
+      default: throw new Error(`${at.file}:${page.line}: ${page.kind} pages are not read yet (SCENE, SITUATION, EVENT, PERSON)`);
+    }
+  }
+  // The page's condition, for the company (party) or whoever acts (actor).
+  static conditions(head: Head, at: PageWhere, who: string): string[] {
+    return [...head.when, ...head.after.map(a => `${this.flag(a, at.front)}_done(${who})`),
+      ...at.open.has(at.page) ? [`${at.page}_open(${who})`] : []];
+  }
+  static flag(id: string, front: Record<string, string>): string {
+    const mine = (front.module ?? front.id ?? '').split('.')[0]!;
+    return SceneNames.ident(id.startsWith(`${mine}.`) ? id.slice(mine.length + 1) : id);
+  }
+  private static quoted(text: string): string { return JSON.stringify(text); }
+  // A choice's beats: the line's own (its told words and directions) and those after it, to the next choice.
+  private static choices(page: ScenePage): { choice: Choice; beats: Beat[] }[] {
+    const out: { choice: Choice; beats: Beat[] }[] = [];
+    for (const b of page.beats) {
+      if (b.kind === 'choice') {
+        const told = b.told.charAt(0).toUpperCase() + b.told.slice(1);
+        const own: Beat[] = [...told ? [{ kind: 'plain' as const, text: told, guards: [], line: b.line }] : [],
+          ...b.directions.map(d => ({ kind: 'narration' as const, text: d, guards: [], acts: [], line: b.line })),
+          { kind: 'acts', acts: b.acts, line: b.line }];
+        out.push({ choice: b, beats: own });
+      } else if (out.length) { out.at(-1)!.beats.push(b); }
+    }
+    return out;
+  }
+  private static before(page: ScenePage): Beat[] {
+    const i = page.beats.findIndex(b => b.kind === 'choice');
+    return i < 0 ? page.beats : page.beats.slice(0, i);
+  }
+  // A choice's beats cut at OTHERWISE: (what a failed check tells and does), and what it opens and closes.
+  private static outcome(beats: readonly Beat[], at: PageWhere, link?: string) {
+    const cut = beats.findIndex(b => b.kind === 'transition' && b.word === 'OTHERWISE:');
+    const won = cut < 0 ? beats : beats.slice(0, cut), lost = cut < 0 ? [] : beats.slice(cut + 1);
+    const told = SceneTold.told(won, at), failed = SceneTold.told(lost, at);
+    const acts = SceneActs.lower(told.acts, at, told.text), worse = SceneActs.lower(failed.acts, at, failed.text);
+    this.transitions(won, at, acts.statements, acts.parts);
+    const opens = [...link ? [`Assert ${this.flag(link, at.front)}_open(${at.who}).`] : [],
+      ...at.done.has(at.page) ? [`Assert ${at.page}_done(${at.who}).`] : []];
+    at.counts.inline += acts.kyr + worse.kyr;
+    return { told, failed, acts, worse, success: [...told.moves, ...acts.statements, ...opens],
+      failure: [...failed.moves, ...worse.statements] };
+  }
+  // LATER. and CUT TO: in a choice are time and a move; a camera, a montage or a cut elsewhere is a seam.
+  private static transitions(beats: readonly Beat[], at: PageWhere, statements: string[], parts: string[]): void {
+    for (const b of beats) {
+      if (b.kind === 'transition' && b.word === 'LATER.' && at.who === 'actor') { parts.push('Time 1 hour.'); }
+      else if (b.kind === 'transition' && b.word === 'CUT TO:') {
+        const place = at.names.place(SceneNames.ident(b.text.replace(/^(INT\.\/EXT\.|INT\.|EXT\.)\s*/, '').split(/\s+[—–-]\s+/)[0]!));
+        if (place) { statements.push(`Assert at(${at.who}, ${place}).`); } else { this.seam(b, at, 'cut', 'a place the sets know to cut to'); }
+      } else if (b.kind === 'transition' && /^(CLOSE ON|WIDE ON|PAN TO)$/.test(b.word)) {
+        this.seam(b, at, 'camera', 'a painting or focus hint to carry the camera');
+      } else if (b.kind === 'transition' && /^(MONTAGE|INTERCUT)$/.test(b.word)) {
+        this.seam(b, at, 'montage', 'several places and times at once');
+      } else if (b.kind === 'transition' && b.word === 'LATER.') { this.seam(b, at, 'time', 'time passing in talk'); }
+    }
+  }
+  private static seam(b: Beat & { line: number }, at: PageWhere, kind: 'cut' | 'camera' | 'montage' | 'time',
+    wants: string): void {
+    const text = b.kind === 'transition' ? `${b.word} ${b.text}`.trim() : '';
+    at.seams.push({ file: at.file, line: b.line, kind, text, wants });
+  }
+  private static situation(page: ScenePage, head: Head, at: PageWhere): void {
+    this.observes(page, head, at);
+    const actor: PageWhere = { ...at, who: 'actor', here: 'site' }, taken = `${at.page}_taken`;
+    // Played once (SITUATION … once), the predicament ends at its first choice; else each stands while it holds.
+    if (head.once) { at.out.push(`Relation ${taken}(group).`); }
+    for (const [i, { choice, beats }] of this.choices(page).entries()) {
+      const h = SceneHeads.guards(choice.guards, head, at.file, choice.line);
+      const o = this.outcome(beats, actor, choice.link);
+      if (head.once) { o.success.push(`Assert ${taken}(actor).`); }
+      const id = h.id ?? `${at.page}_${i + 1}`;
+      at.origins[id] = { file: at.file, line: choice.line };
+      const requires = ['able(actor)', 'company(actor)', 'at(actor, site)',
+        ...h.with ? [`at(${h.with}, site)`] : h.at ? [`at(actor, ${h.at})`] : [],
+        ...this.conditions(h, actor, 'actor'), ...o.acts.needs, ...head.once ? [`not ${taken}(actor)`] : []];
+      at.out.push([`Action ${id}(actor: group, site: place) ${this.quoted(choice.label)} {`,
+        ...h.with ? [`  Speaker ${h.with}.`] : [], `  Requires ${requires.join(' and ')}.`,
+        ...[...new Set([...o.acts.parts, ...o.worse.parts])].map(p => `  ${p}`),
+        `  On success { ${o.success.join(' ')} }`, ...o.failure.length ? [`  On failure { ${o.failure.join(' ')} }`] : [],
+        ...o.told.text ? [`  Result ${this.quoted(o.told.text)}.`] : [],
+        ...o.failed.text ? [`  Otherwise ${this.quoted(o.failed.text)}.`] : [], '}'].join('\n'));
+    }
+  }
+  // A page's prose before its choices: told where it holds, a run at a time (a guarded line is a run of its own).
+  private static observes(page: ScenePage, head: Head, at: PageWhere): void {
+    const runs: Beat[][] = [];
+    for (const b of this.before(page)) {
+      if (!['narration', 'plain', 'speech'].includes(b.kind)) { continue; }
+      const guarded = 'guards' in b && b.guards.length > 0, last = runs.at(-1);
+      if (!guarded && last && !(('guards' in last[0]!) && last[0].guards.length)) { last.push(b); } else { runs.push([b]); }
+    }
+    if (runs.length && !head.at) { throw new Error(`${at.file}:${page.line}: ${page.id} tells what is there, but is at no place`); }
+    for (const [i, run] of runs.entries()) {
+      const first = run[0]!, h = SceneHeads.guards('guards' in first ? first.guards : [], head, at.file, first.line);
+      const told = SceneTold.told(run, { ...at, who: 'party' }), when = this.conditions(h, at, 'party');
+      at.out.push(`Observe ${at.page}${runs.length > 1 ? `_${i + 1}` : ''} at ${head.at}${h.aspect ? ` as ${h.aspect}` : ''}`
+        + `${h.sense ? ` by ${h.sense}` : ''} when ${when.join(' and ') || 'true'} ${this.quoted(told.text)}.`);
+    }
+  }
+  private static talk(page: ScenePage, head: Head, at: PageWhere): void {
+    const actor: PageWhere = { ...at, who: 'actor' };
+    for (const [i, { choice, beats }] of this.choices(page).entries()) {
+      const h = SceneHeads.guards(choice.guards, head, at.file, choice.line);
+      const withWho = h.with ?? this.firstSpeaker(beats, at);
+      if (!withWho) { throw new Error(`${at.file}:${choice.line}: ${choice.label}: talk with no one (SCENE … with <who>)`); }
+      const o = this.outcome(beats, actor, choice.link);
+      const when = [...this.conditions(h, actor, 'party'), ...o.acts.needs];
+      const id = h.id ?? `${at.page}_${i + 1}`;
+      at.origins[id] = { file: at.file, line: choice.line };
+      const resolve = o.acts.parts.filter(p => p.startsWith('Resolve'));
+      at.out.push([`Topic ${id} with ${withWho} ${this.quoted(choice.label)} when ${when.join(' and ') || 'true'}`
+        + `${h.once ? ' once' : ''} {`, ...resolve.map(r => `  ${r}`), `  Says ${this.quoted(o.told.text || choice.label)}.`,
+        ...o.failed.text ? [`  Otherwise ${this.quoted(o.failed.text)}.`] : [],
+        ...o.success.length ? [`  On discuss { ${o.success.join(' ')} }`] : [], '}'].join('\n'));
+    }
+  }
+  private static firstSpeaker(beats: readonly Beat[], at: PageWhere): string | undefined {
+    for (const b of beats) {
+      if (b.kind === 'speech' && !/^(PROTAGONIST|YOU)$/.test(b.speaker)) { return at.names.speaker(b.speaker)?.id; }
+    }
+    return undefined;
+  }
+  // The script's own turns: its opening (what comes before the player's first line) told when the page holds, then
+  // each PROTAGONIST line a Topic offered once the turn before it is done (the page's beat, a measure of its own).
+  private static turns(page: ScenePage, head: Head, at: PageWhere): void {
+    const turns: Beat[][] = [[]];
+    for (const b of page.beats) {
+      if (b.kind === 'speech' && /^(PROTAGONIST|YOU)$/.test(b.speaker)) { turns.push([b]); } else { turns.at(-1)!.push(b); }
+    }
+    const beat = `${at.page}_beat()`, opening = turns[0]!.some(b => b.kind !== 'slug'), base = opening ? 1 : 0;
+    const party: PageWhere = { ...at, who: 'party' }, where = head.at ? [`at(party, ${head.at})`] : [];
+    at.out.push(`Measure ${at.page}_beat().`);
+    if (opening) {
+      const o = this.outcome(turns[0]!, party);
+      at.out.push(`Rule ${at.page}${head.at ? ` heard at ${head.at}` : head.heard ? ` ${head.heard}` : ''} when `
+        + `${[...where, ...this.conditions(head, at, 'party'), ...o.acts.needs, `${beat} == 0`].join(' and ')}`
+        + `${o.told.text ? ` says ${this.quoted(o.told.text)}` : ''} { Set ${beat} to 1. ${o.success.join(' ')} }`);
+    }
+    let last = this.firstSpeaker(turns[0]!, at) ?? head.with;
+    for (const [i, turn] of turns.slice(1).entries()) {
+      const line = turn[0] as Extract<Beat, { kind: 'speech' }>, answer = turn.slice(1);
+      const withWho = this.firstSpeaker(answer, at) ?? last;
+      if (!withWho) { throw new Error(`${at.file}:${line.line}: the player speaks to no one (SCENE … with <who>)`); }
+      last = withWho;
+      at.origins[`${at.page}_${i + 1}`] = { file: at.file, line: line.line };
+      const o = this.outcome(answer, { ...at, who: 'actor' }), silent = line.words === '...' || line.words === '…';
+      at.out.push([`Topic ${at.page}_${i + 1} with ${withWho} ${this.quoted(silent ? 'Wait' : line.words)} when `
+        + `${[...where, ...this.conditions(head, at, 'party'), ...o.acts.needs, `${beat} == ${base + i}`].join(' and ')} {`,
+        `  Says ${this.quoted(o.told.text || `'${line.words}'`)}.`,
+        `  On discuss { Set ${beat} to ${base + i + 1}. ${[...o.success, ...line.acts.length ? SceneActs.lower(line.acts,
+          { ...at, who: 'actor' }, '').statements : []].join(' ')} }`, '}'].join('\n'));
+    }
+  }
+  private static event(page: ScenePage, head: Head, at: PageWhere): void {
+    const party: PageWhere = { ...at, who: 'party' }, o = this.outcome(page.beats, party);
+    const anchor = head.heard ?? (head.at ? `heard at ${head.at}` : '');
+    at.out.push(`Rule ${at.page}${anchor ? ` ${anchor}` : ''} when ${[...this.conditions(head, at, 'party'), ...o.acts.needs]
+      .join(' and ') || 'true'}${head.once ? ' once' : ''}${o.told.text ? ` says ${this.quoted(o.told.text)}` : ''}`
+      + ` { ${o.success.join(' ')} }`);
+  }
+  private static ending(page: ScenePage, head: Head, at: PageWhere): void {
+    const title = /^:\s*(.*?)\s*(?:\bwhen\b.*)?$/.exec(page.head)?.[1];
+    if (!title) { throw new Error(`${at.file}:${page.line}: ${page.kind} ${page.id}: Title when <condition>`); }
+    const told = SceneTold.told(page.beats, { ...at, who: 'party' }).text;
+    at.out.push(`${page.kind === 'ENDING' ? 'Ending' : 'Chapter'} ${at.page} ${this.quoted(title)} when `
+      + `${this.conditions(head, at, 'party').join(' and ') || 'true'} ${this.quoted(told)}.`);
+  }
+  private static readonly words: Record<string, string> = { 'GREETS:': 'Greets', 'AGAIN:': 'Greets again',
+    'FAREWELL:': 'Farewell', 'ARRIVES:': 'Arrives', 'COMES:': 'Comes', 'JOINS:': 'Joins', 'LEAVES:': 'Leaves',
+    'WARNS:': 'Warns', 'PLEADS:': 'Pleads' };
+  private static person(page: ScenePage, _head: Head, at: PageWhere): void {
+    const m = /^:\s*([^,]+?)\s*(?:,\s*(at\s+\w+|nowhere))?$/.exec(page.head);
+    if (!m) { throw new Error(`${at.file}:${page.line}: PERSON ${page.id}: Name, at <place> (or nowhere)`); }
+    const parts: string[] = [], sections: [string, Beat[]][] = [['Greets', []]];
+    for (const b of page.beats) {
+      if (b.kind === 'plain') { parts.push(`  ${b.text}`); at.counts.inline++; }
+      else if (b.kind === 'transition' && this.words[b.word]) { sections.push([this.words[b.word]!, []]); }
+      else if (b.kind === 'fence') { continue; }
+      else { sections.at(-1)![1].push(b); }
+    }
+    const said = sections.filter(([, beats]) => beats.length).map(([word, beats]) =>
+      `  ${word} ${this.quoted(SceneTold.told(beats, { ...at, who: 'party' }).text)}.`);
+    at.out.push([`Person ${page.id} ${this.quoted(m[1]!)} ${m[2] ?? 'nowhere'} {`, ...parts, ...said, '}'].join('\n'));
+  }
+}

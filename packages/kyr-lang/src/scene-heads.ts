@@ -1,0 +1,72 @@
+import { Grammars } from './grammars';
+import { SceneNames } from './scene-names';
+import type { Beat, Seam, ScenePage } from './scene-types';
+
+// A page's head, read with its file's front matter: who it is with, where it is (at a place, heard within a region),
+// when it holds (a Kyr predicate, or `after <page>`), whether it is said once; and its sluglines (`INT. THE TAPROOM —
+// NIGHT`: the place, and night as dark()). Every condition is Kyr, checked as a Predicate where it is written.
+export interface Head { with?: string; at?: string; heard?: string; when: string[]; once: boolean;
+  after: string[]; aspect?: string; sense?: string; id?: string }
+export class SceneHeads {
+  static read(page: ScenePage, front: Record<string, string>, at: { file: string; names: SceneNames;
+    seams: Seam[] }): Head {
+    const head: Head = { when: [], once: false, after: [] };
+    let text = page.head;
+    const when = /(?:^|\s)when\s+(.*)$/.exec(text);
+    if (when) { text = text.slice(0, when.index); this.condition(when[1]!, head, at.file, page.line); }
+    if (/\bonce\b/.test(text)) { head.once = true; }
+    const withWho = /\bwith\s+([\w-]+)/.exec(text)?.[1];
+    if (withWho) {
+      head.with = at.names.person(withWho);
+      if (!head.with) { throw new Error(`${at.file}:${page.line}: with ${withWho}: no one the cast names`); }
+    }
+    const heard = /\bheard\s+(at|within)\s+(\w+)/.exec(text);
+    if (heard) { head.heard = `heard ${heard[1]} ${heard[2]}`; }
+    const place = /(?:^|\s)at\s+(\w+)/.exec(text.replace(/\bheard\s+(at|within)\s+\w+/, ''))?.[1];
+    head.at = place ?? (front.where ? at.names.place(front.where) : undefined);
+    if (!head.heard && front.heard) { head.heard = `heard ${front.heard}`; }
+    if (front.when && page.kind !== 'PERSON') { this.condition(front.when, head, at.file, page.line); }
+    for (const b of page.beats.filter(x => x.kind === 'slug')) { this.slug(b, head, at); }
+    return head;
+  }
+  // A condition: Kyr, or `after <page>` (that page played).
+  static condition(text: string, head: Head, file: string, line: number): void {
+    const after = /^after\s+([\w.-]+)$/.exec(text.trim());
+    if (after) { head.after.push(after[1]!); return; }
+    this.checked(text, file, line);
+    head.when.push(text.trim());
+  }
+  static checked(text: string, file: string, line: number): string {
+    if (Grammars.kyr.match(text, 'Predicate').failed()) {
+      throw new Error(`${file}:${line}: [${text}] is not a Kyr condition: ${Grammars.why(text, 'Predicate')}`);
+    }
+    return text;
+  }
+  // A line's guards: `when …`, `once`, `as <aspect>`, `by <sense>`, and `id <name>` (what a choice is called where
+  // something else names it: another module, a spec).
+  static guards(guards: readonly string[], head: Head, file: string, line: number): Head {
+    const out: Head = { ...head, when: [...head.when], after: [...head.after] };
+    for (const g of guards) {
+      const m = /^(when|as|by|id)\s+(.+)$/.exec(g.trim());
+      if (g.trim() === 'once') { out.once = true; } else if (m?.[1] === 'when') { this.condition(m[2]!, out, file, line); }
+      else if (m?.[1] === 'as') { out.aspect = m[2]!.trim(); } else if (m?.[1] === 'by') { out.sense = m[2]!.trim(); }
+      else if (m?.[1] === 'id' && /^\w+$/.test(m[2]!.trim())) { out.id = m[2]!.trim(); }
+      else { throw new Error(`${file}:${line}: [${g}] is no guard: [when <Kyr>], [once], [as <aspect>], [by <sense>], [id <name>]`); }
+    }
+    return out;
+  }
+  private static slug(b: Extract<Beat, { kind: 'slug' }>, head: Head, at: { file: string; names: SceneNames;
+    seams: Seam[] }): void {
+    const [where = '', ...times] = b.text.replace(/^(INT\.\/EXT\.|INT\.|EXT\.)\s*/, '').split(/\s+[—–-]\s+/);
+    const place = at.names.place(where.split(',')[0]!) ?? at.names.place(SceneNames.ident(where));
+    if (!place) { throw new Error(`${at.file}:${b.line}: ${where}: no place the sets name`); }
+    head.at = place;
+    for (const time of times.map(t => t.trim().toUpperCase())) {
+      if (time === 'NIGHT') { head.when.push('dark()'); } else if (time === 'DAY') { head.when.push('not dark()'); }
+      else if (time !== 'CONTINUOUS') {
+        at.seams.push({ file: at.file, line: b.line, kind: 'time', text: b.text,
+          wants: `a time or weather the page can hold (${time}: only DAY and NIGHT are read)` });
+      }
+    }
+  }
+}

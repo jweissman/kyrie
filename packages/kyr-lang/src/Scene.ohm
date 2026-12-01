@@ -1,0 +1,87 @@
+// The scene script (doc/design/direction-2026-12-01-authoring.md, OR-5630): a plain text an author writes like a
+// screenplay, lowered through Mercy's phrases to World Kyr (SceneScript, SceneLowering). It names no Kyr rule: what it
+// reads is lines, and what a line is (a speaker's, a direction, an act, a choice) is told by how it begins. Kyr comes
+// back only where an author writes it: a guard in brackets, a fenced ```kyr block, a person's parts. Read line by
+// line (lexical rules throughout), a file is front matter, then pages, each `---` apart, each headed by its kind and id:
+//   ---
+//   id: wayworn-cult
+//   cast: sonya (the fixer), diego (the crime boss)
+//   ---
+//   SCENE street-debts at street
+//   *DIEGO, the crime boss, lumbers down the street.*
+//   SONYA (low). But those aren't yours.
+//   PROTAGONIST. It's time to hand them over, Diego.
+//   DIEGO. Fine. Take them.
+//   (+5 gold) (Sonya liked that)
+//   ---
+//   SITUATION the-floral-choice
+//   > [when knows(party, ledger)] Show her the ledger: She reads it twice. (+1 Clue [The Wayworn Cult]) -> shown
+Scene {
+  script = head pages blank* end
+  head = blank* front? lead
+  pages = page? (separator page)*
+  // Before any page, World Kyr of the whole file (fences) and comments.
+  lead = (blank | comment | fence)*
+  // The whole file's: its id, cast, place, when, tags (key: value, a line each).
+  front = dashes lineEnd frontEntries
+  frontEntries = frontEntry+ dashes lineEnd
+  frontEntry = ~dashes sp* key frontValue
+  frontValue = sp* ":" text lineEnd
+  key = letter (alnum | "_" | "-")*
+  dashes = "---" sp*
+  separator = dashes lineEnd
+  page = (blank | comment)* header lineEnd pageLine*
+  header = sp* pageKind sp+ headId
+  headId = pageId text
+  pageKind = "SCENE" | "SITUATION" | "EVENT" | "QUEST" | "PERSON" | "ENDING" | "CHAPTER"
+  pageId = idChar+
+  idChar = alnum | "-" | "_" | "."
+  pageLine = ~separator line
+  line = fence | blank | comment | choice | slug | transition | speech | narration | acts | plain
+  // A note to whoever reads the script, never told.
+  comment = sp* "//" text lineEnd
+  // World Kyr in place, compiled as written.
+  fence = fenceOpen fenceLine* fenceClose
+  fenceOpen = sp* "```kyr" lineEnd
+  fenceClose = sp* "```" lineEnd
+  fenceLine = ~(sp* "```") text nl
+  // A choice: its guards, its label, what is told once it is taken, its acts and directions, and where it goes on to.
+  choice = choiceStart guard* choiceRest
+  choiceStart = sp* ">" sp*
+  choiceRest = label told? tail lineEnd
+  guard = "[" (~"]" ~nl any)* "]" sp*
+  // A label in quotes may hold what a bare one cannot (a colon, a bracket).
+  label = "\"" (~("\"" | nl) any)+ "\"" -- quoted
+        | (~(":" | "(" | "*" | "->" | lineEnd) any)+ -- bare
+  told = ":" (~("(" | "*" | "->" | lineEnd) any)*
+  tail = sp* (act | direction)* link?
+  act = "(" actPart* ")" sp*
+  actPart = "(" actPart* ")" -- nested
+          | ~(")" | nl) any -- char
+  direction = "*" (~"*" any)+ "*" sp*
+  link = "->" sp* pageId sp*
+  // A setting indicator: where, and when.
+  slug = sp* ("INT./EXT." | "INT." | "EXT.") text lineEnd
+  // A transition, a camera move, a montage, or a person's part of the talk (Greets, Farewell…).
+  transition = sp* transitionWord text lineEnd
+  transitionWord = "LATER." | "CUT TO:" | "OTHERWISE:" | "MONTAGE" | "INTERCUT" | "CLOSE ON" | "WIDE ON" | "PAN TO"
+    | "GREETS:" | "AGAIN:" | "FAREWELL:" | "ARRIVES:" | "COMES:" | "JOINS:" | "LEAVES:" | "WARNS:" | "PLEADS:"
+  // Who speaks (NAME. or NAME:), how (a parenthetical, O.S., V.O.), and what is said, then any acts.
+  speech = sp* speaker parenthetical* speechRest
+  speechRest = sp* ("." | ":") sp* said
+  said = words tail lineEnd
+  speaker = upper (upper | "'" | "-" | " " ~(sp* ("." | ":" | "(")))*
+  parenthetical = sp* "(" (~")" ~nl any)* ")"
+  words = (~(tail lineEnd) any)*
+  // Narration, of any length (it may run over lines), guarded or not: told by its senses.
+  narration = sp* guard* direction+ narrationEnd
+  narrationEnd = tail lineEnd
+  acts = sp* act+ lineEnd
+  // Any other line: prose of the predicament, or a person's part in Kyr.
+  plain = sp* guard* (~lineEnd any)+ lineEnd
+  text = (~nl any)*
+  blank = sp* nl
+  lineEnd = sp* (nl | end)
+  sp = " " | "\t" | "\r"
+  nl = "\n"
+}
