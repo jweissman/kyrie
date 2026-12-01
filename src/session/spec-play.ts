@@ -18,7 +18,8 @@ export class SpecPlay {
     // A company of its own, where it says one: each member named by calling and place (warrior0, cleric1).
     const opening = spec.from.map(f => ground.openings?.[f]).find(o => o?.party);
     const party = (spec.party ?? opening?.party)?.map((m, i) => ({ name: `${m.classId}${i}`, raceId: m.raceId,
-      classId: m.classId, ...m.level !== undefined ? { level: m.level } : {} }));
+      classId: m.classId, ...m.level !== undefined ? { level: m.level } : {},
+      ...m.backgroundId ? { backgroundId: m.backgroundId } : {} }));
     return SpecPlay.on(spec, ground, await Journey.start(ground.campaign, spec.seed, party ? { party } : {}));
   }
   // A spec's openings, walks and statements played on a journey already begun.

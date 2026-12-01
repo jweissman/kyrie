@@ -42,7 +42,7 @@ export class AdventureSpecLint {
   static campaign(set: AdventureSpecSet, spec: AdventureSpec): string | undefined {
     return spec.campaign ? join(set.dir, spec.campaign) : set.campaign;
   }
-  private static campaignOf(id: string, root: string): { campaign?: string } {
+  static campaignOf(id: string, root = this.root): { campaign?: string } {
     const own = join('data/campaigns', `${id}.campaign.json`);
     if (existsSync(join(root, own))) { return { campaign: own }; }
     const bundle = `../adventures/${id}/module.json`;

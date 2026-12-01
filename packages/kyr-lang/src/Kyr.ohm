@@ -95,9 +95,11 @@ Kyr <: KyrEffect {
   SpecHead = ident string SpecSeed SpecWhence
   SpecWhence = SpecIn? SpecWith? SpecFrom?
   // The company, where a spec wants callings of its own: `with warrior, cleric, elf ranger at level 4` (human, by
-  // default, and at the campaign's level).
+  // default, and at the campaign's level), each with a background if it says one.
   SpecWith = "with" NonemptyListOf<SpecMember, ","> SpecLevel?
-  SpecMember = ident (~specHeadWord ident)?
+  // A member: a calling, an ancestry and a calling, and a background in parentheses (`dwarf warrior (laborer)`).
+  SpecMember = ident (~specHeadWord ident)? SpecBackground?
+  SpecBackground = "(" ident ")"
   specHeadWord = ("from" | "at") ~identPart
   SpecLevel = "at" "level" integer
   SpecBody = "{" SpecStep* "}"
