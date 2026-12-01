@@ -8,6 +8,7 @@ import { TalkWay } from './talk-way';
 import { RunnerFind } from './runner-find';
 import { MarkTruth } from './mark-truth';
 import { TrustCensus } from './trust-census';
+import { GoldPath } from './gold-path';
 
 // The reference life's two expeditions on s0, walked and measured (the owner's focus strike, 29 November, late night:
 // "make the second expedition categorically different from the first"; data/generation/town/notice.kyrt's return
@@ -31,8 +32,10 @@ export class TwoExpeditions {
   private readonly held = new Set<string>();
   trip = 'town';
   scene?: string;
+  // The gold followed, read at every act (GoldPath): a dead end, a loop, a lost fight in the aim's gold.
+  readonly path: GoldPath;
   private constructor(readonly r: Runner, readonly campaign: Campaign, public s: Said,
-    readonly o: { follow?: boolean; census?: boolean; scenes?: string }) {}
+    readonly o: { follow?: boolean; census?: boolean; scenes?: string }) { this.path = new GoldPath(campaign); }
   static async start(o: TwoExpeditions['o'] = {}): Promise<TwoExpeditions> {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
       '--opening', 'none']));
@@ -86,6 +89,7 @@ export class TwoExpeditions {
       this.scene = undefined;
     }
     const before = this.world, t0 = this.n('watch', 'clock');
+    this.path.offered(this.rows(), id, this.at());
     const said = await this.r.ask(JSON.stringify({ act: id }));
     if ('error' in said) { throw new Error(`${label}: ${said.error}`); }
     this.s = await RunnerFind.heard(this.r, said);
@@ -98,6 +102,7 @@ export class TwoExpeditions {
     const wrote = this.world.changesSince(before)
       .filter(c => !/"name":"(at|been|watch|seen|visited)"/.test(JSON.stringify(c))).length;
     await this.followed();
+    this.path.after(this.s, this.rows(), this.wiped());
     if (this.o.census && this.s.moment !== 'fight') {
       const turn = `${this.trip}: ${label}`;
       this.breaches.push(...await MarkTruth.of(this.r.session, turn), ...TrustCensus.of(this.r.session, turn));

@@ -35,5 +35,7 @@ describe('World › The town leads on', () => {
       expect(r.aim).toBe(aim);
       expect(r.at).toBe(`region__gate_${country}`);
       expect(r.w.campaign.installed).toContain(`p${country}`);
+      // The gold went on at every act taken in it (GoldPath, OR-5903).
+      expect([...home.path.breaches, ...r.w.path.breaches]).toEqual([]);
     }, 600000);
 });

@@ -36,5 +36,6 @@ describe('World › The town leads out', () => {
       expect(w.at()).toBe('region__gate_lull');
       expect(w.campaign.installed).toContain('plull');
       expect(w.breaches).toEqual([]);
+      expect(w.path.breaches).toEqual([]);
     }, 600000);
 });
