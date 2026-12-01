@@ -110,7 +110,7 @@ export class Narrator {
     const all = this.order(GlanceLines.heard(kept, defs, !!screen.dark)
       .filter(l => !changed.includes(FictionalTime.prose(l.text))
       && !echoed.has(Narration.sentence(l.text)) && !toldAs.has(l.id)), defs);
-    const lines = known && told?.moved ? this.recalled(campaign, all, defs, screen.place.id) ?? all : all;
+    const lines = known && told?.moved ? this.recalled(campaign, all, defs) ?? all : all;
     const credited = lines.map(l => ({ ...l, text: this.noticed(campaign, Narrator.def(defs, l.id), l.text) }));
     // What the company is sure of (OR-4913) stands alone, and the leaf names it for every client to mark.
     const certain = new Set(screen.observed.filter(o => o.sure).map(o => o.id)), sure = credited
@@ -220,11 +220,10 @@ export class Narrator {
   // and Low Water's 10: every return told as if for the first time). Anything else in it not told before, and it is
   // told in full.
   private static recalled<T extends { id: string; text: string }>(campaign: Campaign, lines: T[],
-    defs: Map<string, Observation>, place: string): T[] | undefined {
+    defs: Map<string, Observation>): T[] | undefined {
     const before = new Set(campaign.history.slice(0, -1).flatMap(e => (e.perceptions ?? []).map(p => p.text)));
     const lasting = lines.filter(l => !this.passing(Narrator.def(defs, l.id)));
     if (!lasting.length || lasting.some(l => !before.has(l.text))) { return undefined; }
-    // Each return a sentence of it in turn, as the glance recalls it (GlanceLines.recalled, OR-5444).
     const times = CompanyRecall.of(campaign).seenOnArrival(lasting[0]!.id);
     return [{ ...lasting[0]!, text: GlanceLines.recalled(FictionalTime.prose(lasting[0]!.text), times) },
       ...lines.filter(l => this.passing(Narrator.def(defs, l.id)))];
@@ -306,13 +305,9 @@ export class Narrator {
   // door "stands open" at every return to the antechamber): a thing changed says so anew, and a look tells it whole.
   // Said on a return once, as what changed, it is not said on the next (CompanyRecall.cameTo, as GlanceLines.left).
   private static familiar(campaign: Campaign, screen: Screen, back = false): Set<string> {
-    const grows = CompanySenses.growing(campaign, screen.things.map(t => t.id));
-    const things = back ? screen.things.filter(t => !grows.has(t.id) && !['person', 'creature'].includes(t.kind)) : [];
-    if (!grows.size && !things.length) { return new Set(); }
-    const before = new Set(campaign.history.slice(0, -1).flatMap(e => (e.perceptions ?? []).map(p => p.text)));
-    const recall = CompanyRecall.of(campaign);
-    return new Set([...screen.things.filter(t => grows.has(t.id)).flatMap(t => t.says ?? [])
-      .filter(text => before.has(text)), ...things.flatMap(t => t.says ?? []).filter(text => recall.cameTo(text))]);
+    const grows = CompanySenses.growing(campaign, screen.things.map(t => t.id)), r = CompanyRecall.of(campaign);
+    return new Set(screen.things.flatMap(t => (t.says ?? []).filter(text => grows.has(t.id) ? r.told(text)
+      : back && !['person', 'creature'].includes(t.kind) && r.cameTo(text))));
   }
   private static seenBefore(campaign: Campaign): Set<string> {
     return new Set(campaign.history.slice(0, -1).flatMap(e => (e.perceptions ?? []).map(p => p.id)));
