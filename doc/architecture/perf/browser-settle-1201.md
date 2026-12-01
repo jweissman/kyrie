@@ -88,6 +88,11 @@ And in the browser, a new life's first way, five lives each:
 What it still waits on, when it waits: the first fight reckoned ahead (`DangerAhead`, its first step 60 ms cold) and
 the state taken after the keying.
 
+test/input-answered-browser's FEEL line on this branch (one local run): settled p50 415 ms, p95 415 ms, acknowledged
+12.9 ms, over two acts only: after the first way no way is drawn as an `exit:` row among the landing's rows (the aim,
+Talk to Hand, the well-post's notice, Gosse, More), so the ten ways after it are never taken and the line's p95 is a
+first way's (OR-5261). Its two acts are both first ways, each 415–421 ms.
+
 ## What remains (OR-5260)
 
 The first watch and the first visit to a place are the engine's, in every client: a first way is ~380–500 ms of
