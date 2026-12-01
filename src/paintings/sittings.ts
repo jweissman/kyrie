@@ -1,3 +1,4 @@
+import { EntityIndex, type Entity } from 'kyr-lang';
 import { Likeness, type Asked } from './likeness';
 import { CompanyPortraits } from './company-portraits';
 import type { Campaign } from '../campaign/campaign';
@@ -147,7 +148,12 @@ export class Sittings {
   }
   private static own(campaign: Campaign, id: string): string | undefined {
     const w = campaign.world, own = w.relates('likeness') ? w.one('likeness', id) : undefined;
-    return own ? campaign.module.entities.find(e => e.id === own)?.name ?? own : undefined;
+    return own ? this.entities(campaign).get(own)?.name ?? own : undefined;
+  }
+  // A world's entities by id (EntityIndex), for the readings above, each of which had gone through all of them for each
+  // person (a world's thousands, for each of its hundreds of people: a third of the first look at a new life's world).
+  private static entities(campaign: Campaign): ReadonlyMap<string, Entity> {
+    return EntityIndex.of(campaign.module.entities).byId;
   }
   // Who of each work with a painting of its own is painted in it (CO-03): one worker in a world, the first in the
   // order the world holds them whom the world's seed favours (a hash of it and their id, one in four), so that it is
@@ -185,10 +191,10 @@ export class Sittings {
     return Likeness.of(masters);
   }
   private static asked(campaign: Campaign, id: string, creatures?: Map<string, Creature>): Asked {
-    const w = campaign.world, entities = campaign.module.entities, member = this.member(campaign, id, creatures);
-    const [name, ...rest] = entities.find(e => e.id === id)?.name.split(', ') ?? [];
+    const w = campaign.world, entities = this.entities(campaign), member = this.member(campaign, id, creatures);
+    const [name, ...rest] = entities.get(id)?.name.split(', ') ?? [];
     const kinship = w.relates('kinship') ? w.one('kinship', id) : undefined;
-    const role = [rest.join(' '), kinship && entities.find(e => e.id === kinship)?.name].filter(Boolean).join(', ');
+    const role = [rest.join(' '), kinship && entities.get(kinship)?.name].filter(Boolean).join(', ');
     const pronoun = w.relates('pronouns') ? w.one('pronouns', id) : undefined;
     const sex = /pron_he$/.test(pronoun ?? '') ? 'man' as const : /pron_she$/.test(pronoun ?? '') ? 'woman' as const
       : undefined;
