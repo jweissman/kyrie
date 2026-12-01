@@ -1,0 +1,905 @@
+{
+  "cleric_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    ">pellam__chapel",
+    "Ask Parson Doody whether",
+    "Ask Parson Doody, as one of the cloth",
+    "Last Frost Fair: Take",
+    "Read the register"
+  ],
+  "ranger_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "=144",
+    ">pellam__black_reach",
+    "Search here",
+    "=+1"
+  ],
+  "ranger_bear": [
+    ">pellam__ox_roast",
+    "Go up to Absolute slowly"
+  ],
+  "commoner_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "=144",
+    ">pellam__patience_hold",
+    "Search here",
+    "Ask Dickon Cobb how",
+    ">pellam__calf_taproom",
+    "Talk to Nab",
+    "Take a bed",
+    "=210",
+    ">pellam__lamb",
+    "Stand on the bench and tell the Reeve, as if it were a tall tale",
+    "?the Silver Tongue: Take"
+  ],
+  "counterpart_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "Ask Sir Lionel why",
+    "Ask Sir Lionel whether he kept",
+    "counterpart of his bond: Take",
+    "Read Sir Lionel's counterpart"
+  ],
+  "counterpart_landing": [
+    ">pellam__calf_taproom",
+    "Talk to Nab",
+    "Take a bed",
+    "=318",
+    ">pellam__freezeland",
+    "=328",
+    "Show the Reeve Sir Lionel"
+  ],
+  "ownHidden": [
+    "at",
+    "distinct",
+    "within",
+    "knows",
+    "assumesFalse",
+    "mayExamine",
+    "operates",
+    "able",
+    "unladen",
+    "capable"
+  ],
+  "bear-honey_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "=144",
+    ">pellam__lamb",
+    "Buy a crock of honey",
+    "honey: Take",
+    ">pellam__ox_roast",
+    "Hold the crock of honey out"
+  ],
+  "bear-fiddle_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    ">pellam__bear_stake",
+    "Ask Hester Mabb about her bear",
+    "=144",
+    ">pellam__ox_roast",
+    "Play Absolute the tune"
+  ],
+  "gant-clink_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "Ask Sir Lionel why",
+    "Ask Sir Lionel what he will do",
+    "=80",
+    "Ask \\w+ to come with you",
+    ">pellam__clink_yard",
+    "coat: Take"
+  ],
+  "gosling_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    ">pellam__gosling_study",
+    "Ask the alderman what he is writing",
+    "Find the alderman a rhyme",
+    ">pellam__lamb",
+    "Ask Bel about the last",
+    ">pellam__chapel",
+    "Ask Parson Doody whether",
+    "Pay Parson Doody",
+    "Last Frost Fair: Take",
+    "Read the register",
+    "=36",
+    ">pellam__court",
+    "=50",
+    "Show the alderman his name",
+    ">pellam__lamb",
+    "=66",
+    "Tell Bel Ashby that Hamnet",
+    "=70"
+  ],
+  "gosling_wedding": [
+    "=318"
+  ],
+  "thessaly_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    ">pellam__printing",
+    "=84",
+    "=+1",
+    "Ask Thessaly Harker whether",
+    "Tell Thessaly you'll not sell",
+    "brass key: Take",
+    "Ask Noll about Thessaly",
+    "Tell Thessaly that the printer",
+    "=+2"
+  ],
+  "thessaly_eleven": [
+    "=310"
+  ],
+  "quarle_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    ">pellam__freezeland_low",
+    "=6",
+    "Ask Mr. Quarle how",
+    "=48",
+    ">pellam__exchange_floor",
+    "Explain to the Exchange",
+    "Tell Mr. Quarle that what his salts"
+  ],
+  "bench_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "=6",
+    ">pellam__court",
+    "Ask the Reeve what makes",
+    "=66",
+    ">pellam__lamb",
+    "Stand on the bench and tell the Reeve the best lie",
+    "?the Silver Tongue: Take"
+  ],
+  "bench_again": [
+    ">pellam__calf_taproom",
+    "Talk to Nab",
+    "Take a bed",
+    "=210",
+    ">pellam__lamb",
+    "?Stand on the bench and tell the Reeve the best lie",
+    "?the Silver Tongue: Take"
+  ],
+  "sledges_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Lift your purse back",
+    ">pellam__watermen_room",
+    "Ask Gaffer Tredgold what",
+    "=140",
+    ">pellam__patience_hold",
+    "Search here",
+    "Ask Dickon Cobb how",
+    "Ask Dickon what he means",
+    ">pellam__watermen_room",
+    "Tell Gaffer Tredgold what Harker",
+    "Ask Tredgold for the Company"
+  ],
+  "sledges_night": [
+    ">pellam__calf_taproom",
+    "Take a bed",
+    "=246",
+    ">pellam__hay_wharf",
+    "Pick the bondhouse lock",
+    "Into the bondhouse",
+    "Tell Tansy Hobb where the farm",
+    "Bring the hired out of the bondhouse by the front door",
+    "Put the hired on Tredgold"
+  ],
+  "callow-slips_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "=48",
+    ">pellam__court",
+    "?Tell the Reeve that Swan",
+    "?Pay the watermen their one",
+    "?Pay the watermen twelve",
+    "=49",
+    "Stand up and shake the Reeve",
+    "?Talk to Magister",
+    "Tell Callow: he is right"
+  ],
+  "callow-slips_night": [
+    ">pellam__calf_taproom",
+    "Talk to Nab",
+    "Take a bed",
+    "=258"
+  ],
+  "callow-slips_landing": [
+    "=318",
+    ">pellam__freezeland",
+    "=330"
+  ],
+  "ursel_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Lift your purse back",
+    "Ask Ursel what her proposition",
+    "Ask Ursel Cobb to join",
+    "=36",
+    ">pellam__flashes",
+    "=48",
+    "Hire two pairs of skates",
+    ">pellam__printing",
+    "Have your name and Ursel",
+    "two names on it: Take"
+  ],
+  "ursel_hulk": [
+    "=150",
+    ">pellam__patience_hold",
+    "Search here",
+    "Ask Dickon Cobb how"
+  ],
+  "ursel_ask": [
+    "=300",
+    ">pellam__freezeland_low",
+    "=+1",
+    "Take Ursel's hand"
+  ],
+  "ursel_landing": [
+    "=318",
+    ">pellam__freezeland",
+    "=336",
+    "Shake Ursel's hand again"
+  ],
+  "leak_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "=140",
+    ">pellam__patience_hold",
+    "Search here",
+    ">pellam__cheaping",
+    "Tell Abel there's a dry berth"
+  ],
+  "leak_night": [
+    "=262"
+  ],
+  "gazette_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    ">pellam__harker_parlour",
+    "=66",
+    "Talk to Thessaly",
+    ">pellam__printing",
+    "=84",
+    "=+1",
+    "Ask Thessaly Harker whether she is Mr",
+    "Tell Thessaly you'll not sell her",
+    "brass key: Take",
+    ">pellam__counting_house",
+    "Open the roll-top desk with Thessaly",
+    "hiring ledger: Take",
+    ">pellam__printing",
+    "Give Thessaly her father's book"
+  ],
+  "gazette_noon": [
+    "=170"
+  ],
+  "kemble_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "=144",
+    ">pellam__patience_hold",
+    "Search here",
+    "Ask Dickon Cobb how",
+    ">pellam__counting_house",
+    "=164",
+    "Tell Kemble, as a secret"
+  ],
+  "kemble_night": [
+    "=230"
+  ],
+  "bear-wedding_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "=144",
+    ">pellam__lamb",
+    "Buy a crock of honey",
+    "Frozen Lamb: Take|crock of honey: Take",
+    ">pellam__ox_roast",
+    "Hold the crock of honey out"
+  ],
+  "bear-wedding_wedding": [
+    "=300",
+    ">pellam__bear_stake",
+    "=306",
+    "Walk Absolute up Freezeland Street",
+    ">pellam__chapel",
+    "=314"
+  ],
+  "beck_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "Ask Ursel what her proposition",
+    "Ask Ursel Cobb to join",
+    "Ask Ursel what the Squire",
+    ">pellam__printing",
+    "Have Noll print a tally",
+    "Rule the tally",
+    "Take",
+    ">pellam__hiring_ring",
+    "=12",
+    "Ask Master Harker about the wool",
+    "Tell Master Harker you are the Squire",
+    "Tell Harker about Hawsfold",
+    "Show Master Harker the printed tally",
+    "Point out to Harker",
+    "Let Ursel",
+    "Ask Tansy"
+  ],
+  "beck_court": [
+    ">pellam__freezeland",
+    "=48",
+    ">pellam__court",
+    "Tell the Reeve that Swan",
+    "?Pay the watermen their one",
+    "?Pay the watermen twelve",
+    "=49",
+    "Stand up and shake the Reeve",
+    ">pellam__cheaping",
+    "Ask Abel about his ewes",
+    "Tell Abel that Harker has bought",
+    ">pellam__harker_parlour",
+    "=66"
+  ],
+  "beck_supper": [
+    "Talk terms",
+    "=72",
+    "Ask Master Harker, late, about the portrait",
+    "=84"
+  ],
+  "beck_day2": [
+    ">pellam__calf_taproom",
+    "Talk to Nab",
+    "Take a bed",
+    "=144",
+    ">pellam__counting_house",
+    "Talk to Master Josias",
+    "Tell him: east"
+  ],
+  "offal_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    ">pellam__watermen_room",
+    "Ask Gaffer Tredgold what he is writing",
+    "Ask Gaffer Tredgold why they hanged",
+    "=66",
+    ">pellam__lamb",
+    "Stand Silas Kemble hot gin",
+    ">pellam__watermen_room",
+    "Tell Gaffer Tredgold what Harker does"
+  ],
+  "offal_night": [
+    "=200",
+    ">pellam__ox_roast",
+    "Buy a bucket of the ox's offal",
+    "a bucket of offal: Take",
+    "=232",
+    ">pellam__sledge_road",
+    "Swing the bucket of offal"
+  ],
+  "statute_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    ">pellam__evenhands",
+    "Ask the verger about the scales",
+    "Ask the verger about the board",
+    "Ask the verger about Master Harker",
+    "=144",
+    ">pellam__patience_hold",
+    "Search here",
+    "Ask Dickon Cobb how",
+    "Ask Dickon what Gallowmoor",
+    ">pellam__gosling_study",
+    "Tell Alderman Gosling that Dickon"
+  ],
+  "statute_end": [
+    "=420"
+  ],
+  "ursel-night_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Lift your purse back",
+    "Ask Ursel what her proposition",
+    "Ask Ursel Cobb to join",
+    ">pellam__hiring_ring",
+    "=13",
+    "Talk to Tansy",
+    "Ask Tansy Hobb where she is going"
+  ],
+  "ursel-night_late": [
+    "=72",
+    ">pellam__lamb",
+    "Ask Ursel, late, why",
+    "Ask Ursel where she learned to lie",
+    "Tell Ursel that one of Harker's hired"
+  ],
+  "ursel-night_note": [
+    "=150",
+    ">pellam__exchange_floor",
+    "Search here",
+    "Tell Ursel what the Exchange's book"
+  ],
+  "fetched_in": [
+    ">pellam__swan_lane",
+    "Step over the plank",
+    "?Shake on a penny a stair",
+    ">pellam__hiring_ring",
+    "=12",
+    "Put a tuft of straw",
+    ">pellam__cheaping",
+    "=40"
+  ],
+  "paid_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "=66",
+    ">pellam__lamb",
+    "Stand Silas Kemble hot gin",
+    "Unhook the bondhouse key",
+    "Kemble's bondhouse key: Take"
+  ],
+  "paid_day": [
+    "=150",
+    ">pellam__hay_wharf",
+    "?Offer the searchers three coin"
+  ],
+  "paid_night": [
+    "=222",
+    ">pellam__hay_wharf",
+    "Sit down by old Fowke",
+    "Light a brand at old Fowke's brazier",
+    "Unlock the bondhouse door with Kemble's key",
+    ">pellam__bond_floor"
+  ],
+  "harker-ursel_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "Ask Ursel what her proposition",
+    "Ask Ursel Cobb to join",
+    "Ask Ursel what the Squire",
+    ">pellam__printing",
+    "Have Noll print a tally",
+    "Rule the tally",
+    "Take",
+    ">pellam__hiring_ring",
+    "=12",
+    "Ask Master Harker about the wool",
+    "Tell Master Harker you are the Squire",
+    "Tell Harker about Hawsfold",
+    "Show Master Harker the printed tally",
+    "Point out to Harker",
+    "Let Ursel",
+    "Ask Tansy"
+  ],
+  "harker-ursel_court": [
+    ">pellam__freezeland",
+    "=48",
+    ">pellam__court",
+    "Tell the Reeve that Swan",
+    "?Pay the watermen their one",
+    "?Pay the watermen twelve",
+    "=49",
+    "Stand up and shake the Reeve",
+    ">pellam__cheaping",
+    "Ask Abel about his ewes",
+    "Tell Abel that Harker has bought",
+    ">pellam__harker_parlour",
+    "=66"
+  ],
+  "harker-ursel_supper": [
+    "Talk terms",
+    "=72",
+    "Ask Master Harker, late, about the portrait",
+    "=84"
+  ],
+  "harker-ursel_day2": [
+    ">pellam__calf_taproom",
+    "Take a bed",
+    "=192",
+    ">pellam__flashes",
+    "Hire two pairs of skates",
+    "=210",
+    ">pellam__lamb",
+    "Ask Ursel, late, why",
+    "Tell Ursel that Harker was a hired child"
+  ],
+  "harker-ursel_landing": [
+    "=320",
+    ">pellam__freezeland",
+    "=325",
+    "Stand back, and let Ursel"
+  ],
+  "recommended": [
+    "data/adventures/leaven/specs/chapter.campaign.json",
+    "data/adventures/skeel/specs/thief.campaign.json",
+    "data/adventures/tallow/long-campaign.campaign.json",
+    "data/adventures/tallow/long-ford.campaign.json",
+    "data/campaigns/a-winter-in-carth.campaign.json",
+    "data/campaigns/cleave.campaign.json",
+    "data/campaigns/eelbell.campaign.json",
+    "data/campaigns/goingbank.campaign.json",
+    "data/campaigns/gosses-company.campaign.json",
+    "data/campaigns/half-the-hive.campaign.json",
+    "data/campaigns/hessel.campaign.json",
+    "data/campaigns/hexworth.campaign.json",
+    "data/campaigns/hold-one-season.campaign.json",
+    "data/campaigns/hollins.campaign.json",
+    "data/campaigns/leaven.campaign.json",
+    "data/campaigns/leaving.campaign.json",
+    "data/campaigns/let-one-remember.campaign.json",
+    "data/campaigns/low-water.campaign.json",
+    "data/campaigns/muster.campaign.json",
+    "data/campaigns/ombry.campaign.json",
+    "data/campaigns/overexall.campaign.json",
+    "data/campaigns/parliament-of-books.campaign.json",
+    "data/campaigns/pitchpass.campaign.json",
+    "data/campaigns/quittance.campaign.json",
+    "data/campaigns/raingourd.campaign.json",
+    "data/campaigns/romance.campaign.json",
+    "data/campaigns/sallowfield.campaign.json",
+    "data/campaigns/sennow.campaign.json",
+    "data/campaigns/seventhdark.campaign.json",
+    "data/campaigns/skeel.campaign.json",
+    "data/campaigns/skerrow.campaign.json",
+    "data/campaigns/tailrace.campaign.json",
+    "data/campaigns/tallow.campaign.json",
+    "data/campaigns/the-book-of-faces.campaign.json",
+    "data/campaigns/the-dorothea.campaign.json",
+    "data/campaigns/the-grand-tour.campaign.json",
+    "data/campaigns/the-house-that-grows.campaign.json",
+    "data/campaigns/the-liberty-of-the-ice.campaign.json",
+    "data/campaigns/the-long-man.campaign.json",
+    "data/campaigns/the-lull.campaign.json",
+    "data/campaigns/the-patient-star.campaign.json",
+    "data/campaigns/the-quiet-in-the-sky.campaign.json",
+    "data/campaigns/the-third-night.campaign.json",
+    "data/campaigns/theemptyseat.campaign.json",
+    "data/campaigns/thrume.campaign.json",
+    "data/campaigns/warmwall.campaign.json",
+    "data/campaigns/weatherdrove.campaign.json",
+    "data/campaigns/wetdrusilla.campaign.json",
+    "data/campaigns/what-tessary-owes.campaign.json",
+    "data/campaigns/windfall.campaign.json",
+    "data/campaigns/woadsel.campaign.json",
+    "data/campaigns/wrongboat.campaign.json"
+  ],
+  "alone_in": [
+    ">pellam__cheaping"
+  ],
+  "alone_end": [
+    "=420"
+  ],
+  "long_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "Ask Ursel what her proposition",
+    "Ask Ursel Cobb to join",
+    "Ask Ursel what the Squire",
+    ">pellam__printing",
+    "Have Noll print a tally",
+    "Rule the tally",
+    "Take",
+    ">pellam__hiring_ring",
+    "=12",
+    "Ask Master Harker about the wool",
+    "Tell Master Harker you are the Squire",
+    "Tell Harker about Hawsfold",
+    "Show Master Harker the printed tally",
+    "Point out to Harker",
+    "Let Ursel",
+    "Ask Tansy"
+  ],
+  "long_court": [
+    ">pellam__freezeland",
+    "=48",
+    ">pellam__court",
+    "Tell the Reeve that Swan",
+    "?Pay the watermen their one",
+    "?Pay the watermen twelve",
+    "=49",
+    "Stand up and shake the Reeve",
+    ">pellam__cheaping",
+    "Ask Abel about his ewes",
+    "Tell Abel that Harker has bought",
+    ">pellam__harker_parlour",
+    "=66"
+  ],
+  "long_supper": [
+    "Talk terms",
+    "Tell Master Harker that Hawsfold",
+    "Ask Master Harker to show you",
+    "Read Kemble",
+    "=84"
+  ],
+  "long_night": [
+    ">pellam__calf_taproom",
+    "Talk to Nab",
+    "Take a bed",
+    "=144"
+  ],
+  "long_shake": [
+    ">pellam__counting_house",
+    "Walk down to the Glove Post with Master Harker and shake on the flock, for the twenty",
+    "indentures: Take",
+    "?Talk to Magister",
+    "Tell Callow: a hand binds the one who shook it, if he knew"
+  ],
+  "long_landing": [
+    "=320",
+    ">pellam__freezeland",
+    "=325",
+    "Stand beside Callow",
+    "=334",
+    "Give the hired their hands back"
+  ],
+  "long_end": [
+    "=420"
+  ],
+  "score_in": [
+    ">pellam__swan_lane",
+    "Step over the plank",
+    "?Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Lift your purse back",
+    "Ask Ursel what her proposition",
+    "Ask Ursel Cobb to join",
+    "Ask Ursel what the Squire",
+    ">pellam__printing",
+    "Have Noll print a tally",
+    "Take",
+    ">pellam__hiring_ring",
+    "=12",
+    "Ask Master Harker about the wool",
+    "Tell Master Harker you are the Squire",
+    "Tell Harker about Hawsfold",
+    "Show Master Harker the printed tally",
+    "Let Ursel"
+  ],
+  "score_fell": [
+    ">pellam__cheaping",
+    "=25",
+    "Ask Abel about his ewes",
+    "Ask Abel for a tuft",
+    "fell wool: Take",
+    "Tell Abel that Harker has bought"
+  ],
+  "score_supper": [
+    ">pellam__counting_house",
+    "?Give Master Harker a tuft",
+    ">pellam__harker_parlour",
+    "=66",
+    "Talk terms",
+    "Walk down to the Glove Post with Master Harker and shake on the flock, for thirty"
+  ],
+  "score_away": [
+    ">pellam__calf_taproom",
+    "Talk to Nab",
+    "Take a bed",
+    "=150",
+    ">pellam__north_bar",
+    "Go out by the North Bar on the far side"
+  ],
+  "score_end": [
+    "=420"
+  ],
+  "unswearing_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "Ask Magister Callow what he teaches",
+    "=48",
+    ">pellam__court",
+    "Tell the Reeve that Swan",
+    "?Pay the watermen their one",
+    "?Pay the watermen twelve",
+    "=49",
+    "Stand up and shake the Reeve"
+  ],
+  "unswearing_house": [
+    ">pellam__harker_parlour",
+    "=66",
+    "Talk to Thessaly",
+    "Ask Thessaly about her wedding",
+    ">pellam__printing",
+    "=84",
+    "=+1",
+    "Talk to Thessaly",
+    "Ask Thessaly Harker whether she is Mr",
+    "Tell Thessaly you'll not sell her",
+    "brass key: Take"
+  ],
+  "unswearing_desk": [
+    ">pellam__counting_house",
+    "Open the roll-top desk with Thessaly",
+    "hiring ledger: Take",
+    "Read Harker's hiring ledger"
+  ],
+  "unswearing_bench": [
+    ">pellam__calf_taproom",
+    "Talk to Nab",
+    "Take a bed",
+    "=210",
+    ">pellam__lamb",
+    "Stand on the bench and tell the Reeve, as if it were a tall tale"
+  ],
+  "unswearing_argue": [
+    "?Talk to Magister",
+    "Tell Callow: a hand binds the one who shook it, if he knew"
+  ],
+  "unswearing_landing": [
+    ">pellam__calf_taproom",
+    "Take a bed",
+    "=318",
+    ">pellam__freezeland",
+    "=325",
+    "Stand beside Callow",
+    "=333",
+    "=334",
+    "Lay Harker's books before the Reeve"
+  ],
+  "unswearing_end": [
+    "=420"
+  ],
+  "pillory_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "Ask Ursel what her proposition",
+    "Ask Ursel Cobb to join",
+    "Ask Ursel what the Squire",
+    ">pellam__printing",
+    "Have Noll print a tally",
+    "Rule the tally",
+    "Take",
+    ">pellam__hiring_ring",
+    "=12",
+    "Ask Master Harker about the wool",
+    "Tell Master Harker you are the Squire",
+    "Tell Harker about Hawsfold",
+    "Show Master Harker the printed tally",
+    "Point out to Harker",
+    "Let Ursel"
+  ],
+  "pillory_shake": [
+    ">pellam__harker_parlour",
+    "=66",
+    "Talk terms",
+    "Walk down to the Glove Post with Master Harker and shake on the flock, for thirty"
+  ],
+  "pillory_wait": [
+    ">pellam__calf_taproom",
+    "Talk to Nab",
+    "Take a bed",
+    "=318",
+    ">pellam__freezeland"
+  ],
+  "pillory_end": [
+    "=420"
+  ],
+  "flock_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "Ask Ursel what her proposition",
+    ">pellam__printing",
+    "Have Noll print a tally",
+    "Rule the tally",
+    "Take",
+    ">pellam__hiring_ring",
+    "=12",
+    "Ask Master Harker about the wool",
+    "Tell Master Harker you are the Squire",
+    "Tell Harker about Hawsfold",
+    "Show Master Harker the printed tally",
+    "Point out to Harker"
+  ],
+  "flock_court": [
+    ">pellam__court",
+    "=48",
+    "Tell the Reeve that Swan",
+    "?Pay the watermen their one",
+    "?Pay the watermen twelve"
+  ],
+  "flock_flock": [
+    ">pellam__harker_parlour",
+    "=66",
+    "Talk terms",
+    "Walk down to the Glove Post with Master Harker and shake on the flock, for thirty",
+    ">pellam__calf_taproom",
+    "Ask Abel about his ewes",
+    "Buy Abel's two hundred ewes",
+    "Talk to Nab",
+    "Take a bed"
+  ],
+  "flock_landing": [
+    "=318",
+    ">pellam__freezeland"
+  ],
+  "flock_end": [
+    "=420"
+  ],
+  "bound_hired": [
+    ">pellam__swan_lane",
+    "Step over the plank",
+    "?Shake on a penny a stair",
+    ">pellam__hiring_ring",
+    "=12",
+    "Put a tuft of straw"
+  ],
+  "bound_end": [
+    "=420"
+  ],
+  "sold_in": [
+    ">pellam__swan_lane",
+    "Shake on a penny a stair",
+    ">pellam__freezeland",
+    "Ask her for your purse back",
+    "=144"
+  ],
+  "sold_hulk": [
+    ">pellam__patience_hold",
+    "Search here",
+    ">pellam__hiring_ring",
+    "Ask Kemble about the drowned",
+    "Tell Kemble where the drowned are hiding"
+  ],
+  "sold_end": [
+    "=420"
+  ]
+}

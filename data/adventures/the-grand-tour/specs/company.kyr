@@ -1,0 +1,9 @@
+// Ported from test/the-grand-tour-company.test.ts (scripts/spec-port.ts).
+Module sennet_company_specs "The Grand Tour, the bard" {
+  Spec does_not_offer_verse "does not offer the verse to a company without a bard" seed thief-bethan with thief (burglar) {
+    Play ">sennet__quay".
+    Expect no choice "Ask Old Bethan for the last verse".
+    Expect not told "Always the same four notes".
+    Expect not knows(party, ysabeau_ballad).
+  }
+}

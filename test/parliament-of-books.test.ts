@@ -3,6 +3,9 @@ import { Calamy, C, Steps } from './support/calamy';
 import type { Journey } from '../src/session/journey';
 import { Narrator } from '../src/presentation/narrator';
 
+// The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
+// the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 5 tests).
+
 // A Parliament of Books, played by the labels a player sees (doc/adventures/parliament-of-books). Calamy, a city of
 // paper; its books waking; nine days to the Kindling. Each journey is one way through it, from the causeway.
 const reached = (j: Journey) => j.campaign.world.related('reached').map(r => r.args[0]);
@@ -27,38 +30,6 @@ describe('A Parliament of Books: the city', () => {
     expect(j.holds('leadsTo', C('jonquil_known'), C('jonquil_garret'))).toBe(true);
   }, 120000);
 
-  it('settles the night sluice and feeds the eel-pie wedding; and finds the heron that takes the fishwife\'s eels', async () => {
-    const j = await Calamy.start('civic');
-    await Calamy.play(j, 'go:quay', 'Talk to Bet', 'against the school', 'Take your leave', '=12', '=13', 'Talk to Bet', 'takes her fish',
-      'Take your leave', 'go:buttery', 'Talk to Mistress Bunce', 'cheese', 'Take your leave', 'Talk to the Almanack', 'who takes the cheese',
-      'Take your leave', 'Talk to Mistress Bunce', 'who has been taking', 'Take your leave', 'go:quad', 'Talk to the students', 'brass ring',
-      'Take your leave');
-    expect(Calamy.knows(j, 'heron_home')).toBe(true);
-    expect(Calamy.holds(j, 'heronSettled', 'bet')).toBe(true);
-    await Calamy.play(j, ...Steps.sluice);
-    expect(Calamy.holds(j, 'sluiceSettled', 'sluice')).toBe(true);
-    expect(Calamy.holds(j, 'coddyExposed', 'coddy')).toBe(false);
-    await Calamy.play(j, 'go:taproom', '=342', '=344');
-    expect(Calamy.said(j)).toContain('forty eel-heads');
-    expect(Calamy.holds(j, 'fedAtWedding', 'party')).toBe(true);
-    // The paper comes in from the mills on the fourth day.
-    await Calamy.play(j, '=460');
-    expect(Calamy.holds(j, 'paperIn', 'doble')).toBe(true);
-  }, 180000);
-
-  it('pleads a treatise\'s cause and wins it; a ballad finds a kinder verse; and the Ordinance fails', async () => {
-    const j = await Calamy.start('law');
-    await Calamy.play(j, 'go:bridge_middle', 'Talk to the Ballad', 'what it wants', 'kinder last verse', 'Take your leave',
-      'go:court_hall', 'Talk to Pask', 'its cause', 'Offer to plead', 'Take your leave', ...Steps.sluice,
-      'go:mudbank', '=198', 'go:saltings', 'Talk to Gil', 'what ails', 'tell the Court', 'Take your leave',
-      'go:quay', '=444', 'go:court_hall', 'Show the Recorder page', 'Call Gil Marrish', 'Argue that a book may plead', '=+9', '=+2');
-    expect(Calamy.holds(j, 'paskRuled', 'court')).toBe(true);
-    expect(Calamy.said(j)).toContain('in Calamy a book may plead');
-    await Calamy.play(j, 'go:guild_chamber', '=600', '=+4');
-    expect(Calamy.holds(j, 'prowseSatisfied', 'prowse')).toBe(true);
-    expect(Calamy.holds(j, 'ordinanceFailed', 'guildhall')).toBe(true);
-    expect(Calamy.said(j)).toContain('The Ordinance fails');
-  }, 180000);
 });
 
 describe('A Parliament of Books: the ways in', () => {

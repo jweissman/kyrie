@@ -1,0 +1,68 @@
+// Ported from test/parliament-of-books-builds.test.ts (scripts/spec-port.ts).
+Module calamy_builds_specs "A Parliament of Books: who you are" {
+  Spec scholar_sees_eyeskip_two "a scholar sees the eye-skip in two scribes' copies, is taught without reading to anyone, and answers the glosses" seed scholar with mage (scholar) at level 1 {
+    Play ">calamy__scriveners", "Talk to Orrin", "no longer does love", "Take your leave".
+    Expect knows(party, ambery_variant).
+    Expect not knows(party, ambery_exemplar).
+    Play "Talk to Orrin", "each copy has half", "Take your leave", builds_pieces, ">calamy__quarles_room", "Talk to Ottoline", "Tell the Archivist what you have found", "teach you the Inward", "Take your leave".
+    Expect readingTaught(party).
+    Expect reconciled(orrin).
+    Play builds_stacks, ">calamy__gloss_wood".
+    Expect choice "Answer the Scholiasts".
+    Play "Answer the Scholiasts", ">calamy__margin_edge".
+    Expect at(party, margin_edge).
+  }
+
+  Spec priest_speaks_housebook_soul "a priest speaks to the Housebook of the soul, and holds the Ashpit on Kindling night as one who has held a crowd" seed priest with cleric (acolyte) at level 1 {
+    Play builds_stacks, ">calamy__hb_kitchen", "Talk to the Annery", "where she stands", "Canon of the Lamp has ruled", "Take your leave".
+    Expect favours(housebook, sew_leave).
+    Play ">calamy__crake_stacks", builds_pieces, ">calamy__quarles_room", "Talk to Ottoline", "Tell the Archivist what you have found", "Take your leave", ">calamy__ashpit", "=1214".
+    Expect choice "as one who has held a crowd".
+    Play "as one who has held a crowd", "=1240".
+    Expect almanacksSpared(ashpit).
+  }
+
+  Spec merchant_prices_licence_toll "a merchant prices a licence as a toll, and the Roll can write that" seed merchant with bard (merchant) at level 1 {
+    Play builds_stacks, ">calamy__chamber", "Talk to the Great Roll", "where it stands".
+    Expect choice "licence is a toll".
+    Play "licence is a toll", "Take your leave".
+    Expect favours(roll, door_licensed).
+  }
+
+  Spec one_courts_moves_divide "one of the courts moves to divide the question, and cites the Sixth Plea for a book's standing" seed court with bard (diplomat) at level 1 {
+    Play ">calamy__court_hall", "Talk to Pask", "its cause", "Offer to plead", "Take your leave", "=444", ">calamy__court_hall".
+    Expect choice "Cite the Pleas on Housebooks".
+    Play "Cite the Pleas on Housebooks", "Show the Recorder page", "=+9", "=+2".
+    Expect paskRuled(court).
+    Play builds_stacks, ">calamy__chamber", "Talk to the Great Roll", "where it stands", "Recall be divided", "Take your leave".
+    Expect favours(roll, sew_leave).
+  }
+
+  Spec one_who_has_been "one who has been held captive tells the Second Canto what a body not chosen is" seed margins with thief (escaped_slave) at level 1 {
+    Play builds_stacks, ">calamy__draft_fields", "Talk to the Second", "where they stand", "held in a body", "Take your leave".
+    Expect favours(canto, sew_leave).
+  }
+
+  Spec thief_picks_crakes_lock "a thief picks Crake's lock at night, lifts the ribbon while he sleeps, and is corrected by the Errata" seed thief with thief (burglar) at level 1 {
+    Play ">calamy__lantern_yard", "=96", "Pick the lock on Crake", ">calamy__crake_parlour", "ribbon: Take", ">calamy__remainder_market".
+    Expect at(party, remainder_market).
+    Expect not ribbonOffered(crake).
+    Expect at(errata, remainder_market).
+    Play "Let the Errata take you".
+    Expect correctedEntry(party).
+    Expect entered(party).
+    Expect at(party, reading_room).
+  }
+
+  Spec soldier_swears_stand_between "a soldier swears to stand between the books and the mob, and the Physick will have judgment" seed soldier with warrior (soldier) at level 3 {
+    Play builds_stacks, ">calamy__orme_garden", "Talk to Mother", "where she stands", "Swear to the Physick", "Take your leave".
+    Expect favours(physick, fire_plea).
+  }
+
+  Spec hunter_knows_sheep_are "a hunter knows the sheep are poisoned at a glance, and goes round the glosses like a wasps' nest" seed hunter with ranger (hunter) at level 1 {
+    Play ">calamy__mudbank", "=48", ">calamy__saltings", "Talk to Gil", "what ails", "Take your leave".
+    Expect knows(party, dose_known).
+    Play builds_stacks, ">calamy__gloss_wood", "Go round the glosses", ">calamy__margin_edge", "Talk to Corday", "Scholiasts will not", "Take your leave".
+    Expect cordayWon(corday).
+  }
+}

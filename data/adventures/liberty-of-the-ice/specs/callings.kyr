@@ -1,0 +1,7 @@
+// Ported from test/liberty-of-the-ice-callings.test.ts (scripts/spec-port.ts).
+Module pellam_callings_specs "The Liberty of the Ice: the calling voices" {
+  Spec company_without_thief_not "a company without a thief is not offered the board" seed lisk with warrior (laborer) {
+    Play "=6", ">pellam__saffery_shop".
+    Expect no choice "lift the loose board".
+  }
+}

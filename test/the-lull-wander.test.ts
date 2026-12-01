@@ -9,7 +9,7 @@ const steps = Number(process.env.WANDER_STEPS ?? 250);
 const seeds = (process.env.WANDER_SEEDS ?? 'w1,w2').split(',');
 const walkers = [
   ['a warrior alone', 'data/campaigns/the-lull.campaign.json'],
-  ['a thief alone', 'test/fixtures/the-lull/thief.campaign.json'],
+  ['a thief alone', 'data/adventures/the-lull/specs/thief.campaign.json'],
   ['a company of three', 'test/fixtures/the-lull/party.campaign.json'],
 ] as const;
 const random = (seed: string) => {

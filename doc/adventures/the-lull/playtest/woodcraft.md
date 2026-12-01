@@ -1,6 +1,6 @@
 # The Lull, played: woodcraft
 
-Played by `bin/kyrie play test/fixtures/the-lull/ranger.campaign.json --steps test/fixtures/the-lull/woodcraft.json`.
+Played by `bin/kyrie play data/adventures/the-lull/specs/ranger.campaign.json --steps test/fixtures/the-lull/woodcraft.json`.
 
 
 **[To Sixways street]** Six days of the week Sixways is a hamlet on the march with too many carts for its size, and the seventh it is a door. Everyone here lives by the Lull: they cart for it, buy its cloth, sell it what it will not make, marry into it, wait for it. They count its days on a board by the pump and a stone on the rise. They say of someone who has gone in and not come out for a long while that they are lingering, and they do not say it unkindly. Sixways street: the pump, the inn, a carter’s yard, a herbwife’s door with bunches hung in the porch, and the lane to a row of three cottages that stand a little apart. Everybody here seems to know what day it is in a way that people elsewhere do not. The board by the pump says, in chalk: LULL IN 2. Here are Quick Nan Fossick, a pedlar with a tray; and Gurney, a big silent man who carries Quick Nan’s baskets.

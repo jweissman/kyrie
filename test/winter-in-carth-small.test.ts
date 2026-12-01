@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Gaunt, build, phases } from './support/gaunt';
 
+// The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
+// the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 9 tests).
+
 // A Winter in Carth's smaller journeys: the ways through the night at Carth, and the city's strands one at a time.
 // Each starts at the Penitent's Cross and plays only what it needs.
 const custody = ['Talk to Beadle', 'Ask the beadle what the commission', 'Take Ninian Hern into your custody'];
@@ -35,19 +38,6 @@ describe('A Winter in Carth: the night at Carth, every way through it', () => {
     expect(g.page).toMatch(/Dowsie Scaife lies in the byre at Carth beside her grandfather/);
   }, 240000);
 
-  it('the letter of the vigil: the hearth lit at dusk, raked and packed with snow before three, and lit again when the Ash-reeve has gone', async () => {
-    const g = await Gaunt.start();
-    await g.play(...phases('letter').road!, ...phases('letter').carth!);
-    expect(g.page).toMatch(/‘Wet,’ he says\. ‘Cold\.’/);
-    expect(g.holds('vigilBroken', 'carth_vigil')).toBe(false);
-    expect(g.holds('dowsieSafe', 'dowsie')).toBe(true);
-    expect(g.holds('hernCoat', 'hern')).toBe(false);
-    expect(g.page).toMatch(/‘Kept,’ he says, as if trying the word for weight/);
-    await g.play(...phases('letter').down!);
-    // The fire was lit, and the vigil was kept, so nobody owes it.
-    expect(g.measure('pains', 'party')).toBe(1);
-  }, 240000);
-
   it('for a thief, a lie to the Ash-reeve about a child\'s fever: told well it holds, told badly it does not', async () => {
     const g = await Gaunt.start(build('thief'), 'g2');
     await g.play(...custody, ...walk('Tell him: it is a trade', 'Tell him: nothing'), '=72', 'Strike a light from the tinderbox', '=114',
@@ -56,25 +46,6 @@ describe('A Winter in Carth: the night at Carth, every way through it', () => {
     const held = g.holds('reeveDeceived', 'raistrick');
     expect(g.holds('vigilBroken', 'carth_vigil')).toBe(!held);
     expect(g.page).toMatch(held ? /I’ve known a fever warm a stone/ : /A child’s fever doesn’t make a fire/);
-  }, 240000);
-
-  it('for a mage, a light with no fire in it: the house sees, the child does not get warm, and the vigil holds', async () => {
-    const g = await Gaunt.start(build('mage'), 'g1');
-    await g.play(...phases('letter').road!, 'Wait until dark', 'Light on Ivo', '=140');
-    expect(g.page).toMatch(/‘Is that a fire\?’ she says\. Nobody can say it is/);
-    expect(g.holds('vigilBroken', 'carth_vigil')).toBe(false);
-    // Light is not warmth: nobody did anything for the child, so Hern gave her his coat.
-    expect(g.holds('hernCoat', 'hern')).toBe(true);
-  }, 240000);
-
-  it('for a monk, the Barefoot soles: a mile for a draper, a night on the Steps, and the Row teaches you to stand in snow', async () => {
-    const g = await Gaunt.start(build('monk'), 'g1');
-    await g.play(...phases('letter').road!, '=139', ...phases('letter').down!, 'To the Row', 'To the Long Shambles', 'To the Stand',
-      'Walk a barefoot mile round the walls for Master Sowerby', '=198', 'To the Long Shambles', 'To the Bearer', 'Kneel the night on the Bearer',
-      'To the Long Shambles', 'To the Row$', 'Into the Barefoot Hall', 'learn from the Row how to stand in snow');
-    expect(g.holds('solesLearned', 'party')).toBe(true);
-    // One pain, and a night on the Steps for six: clean, and no credit.
-    expect(g.measure('pains', 'party')).toBe(0);
   }, 240000);
 
   it('for a ranger, the beasts brought in from the byre: no fire, and enough', async () => {
@@ -87,29 +58,9 @@ describe('A Winter in Carth: the night at Carth, every way through it', () => {
     expect(g.page).toMatch(/You can’t let a fire go out that’s a cow|That’s how it was/);
   }, 240000);
 
-  it('Hern tells the Scaifes what he refused: Annis has Will light the fire for her own child, and the debt is the house\'s, not the company\'s', async () => {
-    const g = await Gaunt.start();
-    await g.play(...custody, 'To the Proxy\'s Stone', 'Tell him: yes. That is what love is', 'Tell him: their names', 'Ask Hern what penance',
-      'To the Drove Fork', 'Call after him: neither', 'To the top of Carth Fell', 'To the yard at Carth', 'Into the house at Carth',
-      'Talk to Annis', 'Ask Annis Scaife why there is no fire', 'Take your leave', 'Ask Hern to tell the Scaifes', '=140');
-    expect(g.page).toMatch(/Let him see what it costs\. Let him sit in it/);
-    expect(g.page).toMatch(/Now we’re nothing\. Now we owe/);
-    expect(g.holds('vigilBroken', 'carth_vigil')).toBe(true);
-    expect(g.holds('brokeVigil', 'party')).toBe(false);
-  }, 240000);
 });
 
 describe('A Winter in Carth: the city\'s strands', () => {
-  it('Thackray keeps one night of his own forty at Carth, and comes back grey, and not sorry any more', async () => {
-    const g = await Gaunt.start();
-    await g.play(...custody, ...reeve, ...walk(), 'Talk to Annis', 'Ask Annis Scaife why there is no fire', 'Ask Annis who paid', 'Take your leave',
-      ...down, ...paid, '=164', 'Into the Wood Exchange', 'Talk to Alderman', 'Ask Alderman Thackray whose forty nights',
-      'Ask Alderman Thackray to keep one night', 'Out to the Long Shambles', 'Into the Fat Lamb', 'Take a bed', '=300', 'Out to the Long Shambles',
-      'Into the Wood Exchange', 'Talk to Alderman', 'Ask Alderman Thackray about his night');
-    expect(g.knows('thackray_vigil')).toBe(true);
-    expect(g.holds('nightAtCarth', 'thackray')).toBe(true);
-    expect(g.page).toMatch(/Sorry was warm/);
-  }, 300000);
 
   it('the widow\'s thoughts: Abel\'s fast taken over, Joan thinks harder, and on Fastens\' Eve at the Fat Lamb she says it', async () => {
     const g = await Gaunt.start(build('warrior'), 'g1');
@@ -122,16 +73,6 @@ describe('A Winter in Carth: the city\'s strands', () => {
     expect(g.page).toMatch(/I’ve been paying you to starve for wanting you/);
     await g.until();
     expect(g.page).toMatch(/The banns of Joan Pickersgill, widow, and Abel Lumb, proxy/);
-  }, 300000);
-
-  it('the Bishop\'s Wood: the woodmen paid, a sledge loaded at the deadfall before the wolves, and the Row\'s stove lit', async () => {
-    const g = await Gaunt.start(build('warrior'), 'g1');
-    await g.play(...custody, ...walk(), '=90', 'Get into the box-bed', '=139', 'Out to the yard', 'To the road across the Levels',
-      'To the edge of the Bishop', 'Pay the Wood-reeve\'s woodmen the price', 'To the deadfall', 'Cut and load a sledge', 'sledge of dead wood: Take',
-      'To the edge of the Bishop', 'To the road across the Levels', 'To the Fell Gate', 'To the Row', 'Into the Barefoot Hall', 'Talk to Bess',
-      'Ask Bess Ackroyd about the Barefoot', 'Give a sledge of dead wood');
-    expect(g.holds('broughtWood', 'party')).toBe(true);
-    expect(g.page).toMatch(/Let them say it at the Consistory/);
   }, 300000);
 
   it('the back ways into the Close, with a tally still notched: over the wall at dusk for a monk, through the masons\' lodge on Joby\'s word for a bard', async () => {
@@ -152,16 +93,6 @@ describe('A Winter in Carth: the city\'s strands', () => {
     expect(bard.at('party')).toBe('close_green');
   }, 300000);
 
-  it('the thirtieth peg: Annis took the vigil for her own sister\'s death; the coin\'s mark is matched over the Exchange door; and Thackray is told', async () => {
-    const g = await Gaunt.start();
-    await g.fixture('peg');
-    expect(g.page).toMatch(/I want him forgiven by somebody who knows what it cost/);
-    expect(g.page).toMatch(/ELLEN WRAY, FROM THE FELL/);
-    expect(g.knows('billet_known')).toBe(true);
-    expect(g.holds('ellenToThackray', 'thackray')).toBe(true);
-    expect(g.page).toMatch(/So that it’s kept by somebody who knows/);
-  }, 300000);
-
   it('the put-outs\' fold: where the Gate of Ash leads; Hern brought to it on his way in, put out, and made room for by the fire; Joby told his son is alive', async () => {
     const g = await Gaunt.start();
     await g.fixture('fold');
@@ -176,17 +107,6 @@ describe('A Winter in Carth: the city\'s strands', () => {
     expect(g.page).toMatch(/sat down by the fire there beside his son/);
   }, 400000);
 
-  it('the Fabric\'s night-men hold the scaffold-yard after nine: they warn a climber off, and going back over the wall is the way round', async () => {
-    const g = await Gaunt.start(build('monk'), 'g1');
-    await g.play(...phases('letter').road!, '=139', ...phases('letter').down!, 'To the Row', 'To the Long Shambles', 'To the Bearer', '=224', 'To Gaol Lane',
-      'To the foot of the north tower');
-    expect(g.at('nightmen')).toBe('tower_foot');
-    expect(g.page).toMatch(/in the morning they’ll find you at the foot of it, and say it was the frost/);
-    await g.play('To Gaol Lane');
-    expect(g.at('party')).toBe('gaol_lane');
-    expect(g.j.holds('able', 'party')).toBe(true);
-  }, 300000);
-
   it('the tower: the unbuilding seen from Gaol Lane, Joby told, and the Master of the Fabric\'s bargain taken for the Scaifes\' rent', async () => {
     const g = await Gaunt.start();
     await g.play(...custody, ...reeve, ...walk(), 'Wait until dark', 'Make a fire of straw and thorn', '=139', 'To the house-place', ...down.slice(1), ...paid, 'To the Bearer',
@@ -196,19 +116,6 @@ describe('A Winter in Carth: the city\'s strands', () => {
     expect(g.holds('arrearsForgiven', 'carth_vigil')).toBe(true);
     await g.until();
     expect(g.page).toMatch(/Master of the Fabric describes as charity|Fabric has forgiven the arrears/);
-  }, 300000);
-
-  it('Prudence paid her mother\'s six shillings: nobody tells the serjeants, and Hern, not wanting out, stays in', async () => {
-    const g = await Gaunt.start(build('thief'), 'g1');
-    await g.play(...custody, ...walk('Tell him: it is a trade', 'Tell him: nothing'), '=90', 'Get into the box-bed', ...down, ...paid, 'To the Bearer',
-      'Bring Ninian Hern up', 'To the Bearer', 'To Gaol Lane', 'Talk to Hal', 'Ask Hal Metcalfe what', 'To the Bearer', 'To the Long Shambles',
-      'To the Row', 'Talk to Prudence', 'Ask Prudence Garth about her mother', 'Give Prudence Garth six shillings', 'To the Long Shambles',
-      'Into the Fat Lamb', 'Take a bed', '=372', 'Out to the Long Shambles', 'To the Bearer', 'To Gaol Lane', '=378', 'Help Hal Metcalfe up the ladder');
-    expect(g.holds('prudenceTurned', 'prudence')).toBe(true);
-    expect(g.holds('informed', 'prudence')).toBe(false);
-    expect(g.holds('barsOut', 'hern')).toBe(true);
-    expect(g.holds('hernRefusedWindow', 'hern')).toBe(true);
-    expect(g.page).toMatch(/I didn’t walk forty miles to go out of a window/);
   }, 300000);
 
   it('the Lady\'s words: under the mask she gives the company what would save him, and a ring; through the bars he takes the words, and recants with the truth', async () => {

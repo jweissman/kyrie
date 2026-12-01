@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { Pellam, home } from './support/pellam';
 
+// The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
+// the spec dialect cannot yet say: 3 the world set by fiat, or a loop (OR-5762), a support's own waits, arguments and
+// claims (OR-5873: 8 tests).
+
 // The Liberty of the Ice, revised against the series bible (doc/imbar/14-bible.md): what each calling makes of the Fair
 // (data/adventures/liberty-of-the-ice/callings.kyr), the two things only a particular calling can do, and the Fair's
 // small foreshadowings paying off in the morning's news (deeper.kyr). Each starts at the North Road and plays only what
@@ -70,11 +74,6 @@ describe('The Liberty of the Ice: the two doors to Widow Saffery\'s cellar', () 
     expect(g.j.offers('Ask Widow Saffery why she walks the Reach')).toBe(false);
   }, 300000);
 
-  it('a company without a thief is not offered the board', async () => {
-    const g = await solo('warrior', 'laborer');
-    await g.play('=6', 'go:saffery_shop');
-    expect(g.j.offers('lift the loose board')).toBe(false);
-  }, 300000);
 });
 
 describe('The Liberty of the Ice: the Lisk Wife\'s office', () => {

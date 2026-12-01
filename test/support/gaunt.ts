@@ -7,7 +7,7 @@ import { Journey } from '../../src/session/journey';
 // evening (watch 330) to the Fast rung in at midnight (watch 360); the Consistory sits at noon on Ash Day (watch 456)
 // and rises at two (468); the Gate of Ash is opened at dusk (480 to 492); the book closes at six (watch 492).
 export const alone = 'data/campaigns/a-winter-in-carth.campaign.json';
-export const build = (name: string) => `test/fixtures/gaunt/${name}.campaign.json`;
+export const build = (name: string) => `data/adventures/winter-in-carth/specs/${name}.campaign.json`;
 export const phases = (name: string): Record<string, string[]> => {
   const read = JSON.parse(readFileSync(`test/fixtures/gaunt/${name}.json`, 'utf8')) as Record<string, string[]> | string[];
   return Array.isArray(read) ? { all: read } : read;

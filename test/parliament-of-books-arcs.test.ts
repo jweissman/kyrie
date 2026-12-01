@@ -2,6 +2,10 @@ import { describe, expect, it } from 'bun:test';
 import { Arcs, Calamy, C, Steps } from './support/calamy';
 import type { Journey } from '../src/session/journey';
 
+// The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
+// the spec dialect cannot yet say: the world set by fiat, or a loop (OR-5762: 1 test), a support's own waits,
+// arguments and claims (OR-5873: 5 tests).
+
 // The arcs of A Parliament of Books: Hester Rhule's three ends, the Recall, the Lexicon unchained, the bestiary in the
 // bond, and the night the Awls come to Doble's yard (doc/adventures/parliament-of-books).
 const reached = (j: Journey) => j.campaign.world.related('reached').map(r => r.args[0]);
@@ -52,24 +56,6 @@ describe('A Parliament of Books: Hester Rhule', () => {
 });
 
 describe('A Parliament of Books: the bond and the yard', () => {
-  it('is turned out of the bond at dusk, goes back in by lantern-light on purpose, reads the beasts home, and is paid', async () => {
-    const j = await Calamy.start('bond');
-    await Calamy.play(j, 'go:customs_yard', 'Talk to Mr. Sallis', 'claw-marks', 'Take your leave', 'go:gallon_shop', 'Buy › A lantern',
-      'Buy › A flask', 'go:bond_loft', 'Talk to the Hithe Bestiary', 'what happened', 'beasts might be called', 'Take your leave',
-      'go:bond_floor', '=78', 'Fill a lantern', 'lift the bar on the bond gate', 'go:bond_floor', 'Read the bonnacon', 'go:bond_loft', 'Read the manticore', 'Read the caladrius', '=+2');
-    expect(Calamy.holds(j, 'bestiaryQuiet', 'bestiary')).toBe(true);
-    expect(Calamy.knows(j, 'bestiary_unsewn')).toBe(true);
-    await Calamy.play(j, 'go:customs_yard', 'Talk to Mr. Sallis', 'bond is quiet', 'Take your leave');
-    expect(Calamy.holds(j, 'paidBySallis', 'sallis')).toBe(true);
-  }, 180000);
-
-  it('fetches Warden Mott to Sew the bestiary, and it goes home', async () => {
-    const j = await Calamy.start('sewn');
-    await Calamy.play(j, 'go:bond_loft', 'Talk to the Hithe Bestiary', 'what happened', 'Take your leave', 'go:hall_floor', 'Talk to Warden',
-      'Sew the bestiary', 'Take your leave', '=+6');
-    expect(Calamy.holds(j, 'bestiaryResewn', 'bestiary')).toBe(true);
-    expect(Calamy.said(j)).toContain('Warden Mott of the Binders has spent the day');
-  }, 180000);
 
   // The Awls are three against one: Binders' lads with mallets, not soldiers (M17-45: as warriors they had beaten a
   // lone warrior of the third level eleven nights in twelve, weary or rested; as the tradesmen they are, he stands on

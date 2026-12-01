@@ -1,0 +1,16 @@
+// Ported from test/parliament-of-books-arcs.test.ts (scripts/spec-port.ts).
+Module calamy_arcs_specs "A Parliament of Books: Hester Rhule" {
+  Spec turned_out_bond_dusk "is turned out of the bond at dusk, goes back in by lantern-light on purpose, reads the beasts home, and is paid" seed bond {
+    Play ">calamy__customs_yard", "Talk to Mr. Sallis", "claw-marks", "Take your leave", ">calamy__gallon_shop", "Buy › A lantern", "Buy › A flask", ">calamy__bond_loft", "Talk to the Hithe Bestiary", "what happened", "beasts might be called", "Take your leave", ">calamy__bond_floor", "=78", "Fill a lantern", "lift the bar on the bond gate", ">calamy__bond_floor", "Read the bonnacon", ">calamy__bond_loft", "Read the manticore", "Read the caladrius", "=+2".
+    Expect bestiaryQuiet(bestiary).
+    Expect knows(party, bestiary_unsewn).
+    Play ">calamy__customs_yard", "Talk to Mr. Sallis", "bond is quiet", "Take your leave".
+    Expect paidBySallis(sallis).
+  }
+
+  Spec fetches_warden_mott_sew "fetches Warden Mott to Sew the bestiary, and it goes home" seed sewn {
+    Play ">calamy__bond_loft", "Talk to the Hithe Bestiary", "what happened", "Take your leave", ">calamy__hall_floor", "Talk to Warden", "Sew the bestiary", "Take your leave", "=+6".
+    Expect bestiaryResewn(bestiary).
+    Expect told "Warden Mott of the Binders has spent the day".
+  }
+}

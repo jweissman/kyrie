@@ -1,0 +1,17 @@
+// Ported from test/the-lull-revised.test.ts (scripts/spec-port.ts).
+Module lull_revised_specs "The Lull: the Account, kept" {
+  Spec shipped_warrior_alone_can "the shipped warrior, alone, can only sit with Hester: she lives the night, is not eased, and says it was not what she asked" seed lull {
+    Play phial_arrive.
+    Play "Into the Lindsells", "Hester Lindsell.s room", "Talk to Hester", "Talk to Hester Lindsell about something else", "^Take your leave".
+    Expect no choice "Office for the Easing".
+    Expect choice "Sit up with Hester Lindsell".
+    Play "Sit up with Hester Lindsell".
+    Expect told "You are not who I asked".
+    Expect hesterSat(hester).
+    Expect not hesterEased(hester).
+    Expect hesterAsksAgain(hester).
+    Play "=23:00".
+    Expect not hesterDead(hester).
+    Expect not diedBy(hester, tobias).
+  }
+}

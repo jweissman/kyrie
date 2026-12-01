@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Sennet } from './support/sennet';
 
+// The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
+// the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 2 tests).
+
 // What a calling or a background opens in Sennet that the bard's Tour does not use (doc/adventures/the-grand-tour/
 // 06-builds.md). The larger differences are whole routes, played in the-grand-tour-outcomes: a labourer-warrior's
 // Undertow, an acolyte's Found Out, a burglar's Letter. These are the smaller doors.
@@ -19,11 +22,4 @@ describe('The Grand Tour, by calling and background', () => {
     await expect(g.play('>sennet__ascent_yard', '>sennet__landing_stage')).rejects.toThrow();
   }, 300000);
 
-  it('a sailor greets the Whelm\'s guards as the fishermen do, and is breathed on, and let in', async () => {
-    const g = await Sennet.start(undefined, 'sennet', Sennet.one('warrior', 'sailor', 'human', 'Ned'));
-    await g.play('>sennet__fish_stairs', 'Talk to Ha\'penny', 'what is up the stairs', 'Lift Ha\'penny', '>sennet__glasshouse',
-      'Let Ha\'penny choose', 'why Mercy needs', 'Take Ha\'penny back', '=day 1 16:00', 'Ask Ha\'penny for some of her breath',
-      '>sennet__drowned_street', 'Touch your forehead');
-    expect(g.holds('admitted', 'party')).toBe(true);
-  }, 300000);
 });

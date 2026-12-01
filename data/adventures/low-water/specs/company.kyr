@@ -1,0 +1,43 @@
+// Ported from test/low-water-company.test.ts (scripts/spec-port.ts).
+Module lowwater_company_specs "Low Water, the cleric's office" {
+  Spec lets_shipped_cleric_still "lets the shipped cleric still the Reflected by name, with no hymn learned and no bell fetched, and takes the approach back by two" seed office {
+    Play toWard, "=375".
+    Expect measure approach(bowl) = 3.
+    Expect not carries(party, ear_bell).
+    Expect not knows(party, remainders_tones).
+    Expect choice "Say the office of the dead over the Reflected".
+    Play "Say the office of the dead over the Reflected".
+    Expect measure approach(bowl) = 1.
+    Expect reflectedStilled(bowl).
+    Expect officeSaid(party).
+    Expect told "own voice, once, very quietly: the name".
+    Expect no choice "Say the office of the dead over the Reflected".
+  }
+
+  Spec lets_truth_send_her "lets the truth send her up to sign the Finding alone, and the kindness keep her beside the company, unsigned (the first life)" seed isaura-truth {
+    Play toWard, "=375".
+    Expect travelsWith(isaura, party).
+    Expect told "Isaura Vant has stopped walking".
+    Play "Ask Isaura what she sees at the water", "Tell her it is what the Office will make of her".
+    Expect isauraToldTruth(isaura).
+    Expect isauraSigns(isaura).
+    Expect not travelsWith(isaura, party).
+    Expect at(isaura, office_hall).
+    Expect no choice "Tell her it is only the water".
+  }
+
+  Spec lets_truth_send_her_2 "lets the truth send her up to sign the Finding alone, and the kindness keep her beside the company, unsigned (the second life)" seed isaura-kind {
+    Play toWard, "=375", "Ask Isaura what she sees at the water", "Tell her it is only the water".
+    Expect isauraToldKindly(isaura).
+    Expect not isauraSigns(isaura).
+    Expect travelsWith(isaura, party).
+    Expect no choice "Tell her it is what the Office will make of her".
+  }
+
+  Spec has_ruan_tell_tell "has Ruan Tell tell the story of the brass line in the pots, once" seed pots {
+    Play arrive, "^To Measures Square", ">taproom".
+    Expect told "THE STANDARD POT IS FILLED TO THE LINE".
+    Play "Ask Ruan Tell about the brass line".
+    Expect no choice "Ask Ruan Tell about the brass line".
+  }
+}

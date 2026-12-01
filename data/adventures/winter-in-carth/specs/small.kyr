@@ -1,0 +1,70 @@
+// Ported from test/winter-in-carth-small.test.ts (scripts/spec-port.ts).
+Module gaunt_small_specs "A Winter in Carth: the night at Carth, every way through it" {
+  Spec letter_vigil_hearth_lit "the letter of the vigil: the hearth lit at dusk, raked and packed with snow before three, and lit again when the Ash-reeve has gone" seed g1 {
+    Play "Talk to Beadle", "Ask the beadle what the commission", "Take Ninian Hern into your custody", "Into the vigil-house", "Talk to Raistrick", "Ask Raistrick what he keeps", "Ask Raistrick whose", "Out to the road", "To the Proxy's Stone", "Tell him: yes. That is what love is", "Tell him: their names", "To the Drove Fork", "Call after him: neither", "To the top of Carth Fell", "To the yard at Carth", "Into the house at Carth", "=72", "Strike a light from the tinderbox", "=108", "Rake the fire off the hearth", "=118", "Rake the wet off the hearth and light it again", "=140".
+    Expect told "‘Wet,’ he says. ‘Cold.’".
+    Expect not vigilBroken(carth_vigil).
+    Expect dowsieSafe(dowsie).
+    Expect not hernCoat(hern).
+    Play "Out to the yard", "To the road across the Levels", "To the Fell Gate".
+    Expect measure pains(party) = 1.
+  }
+
+  Spec mage_light_fire_house "for a mage, a light with no fire in it: the house sees, the child does not get warm, and the vigil holds" seed g1 in "mage.campaign.json" {
+    Play "Talk to Beadle", "Ask the beadle what the commission", "Take Ninian Hern into your custody", "Into the vigil-house", "Talk to Raistrick", "Ask Raistrick what he keeps", "Ask Raistrick whose", "Out to the road", "To the Proxy's Stone", "Tell him: yes. That is what love is", "Tell him: their names", "To the Drove Fork", "Call after him: neither", "To the top of Carth Fell", "To the yard at Carth", "Into the house at Carth", "Wait until dark", "Light on Ivo", "=140".
+    Expect told "‘Is that a fire?’ she says. Nobody can say it is".
+    Expect not vigilBroken(carth_vigil).
+    Expect hernCoat(hern).
+  }
+
+  Spec monk_barefoot_soles_mile "for a monk, the Barefoot soles: a mile for a draper, a night on the Steps, and the Row teaches you to stand in snow" seed g1 in "monk.campaign.json" {
+    Play "Talk to Beadle", "Ask the beadle what the commission", "Take Ninian Hern into your custody", "Into the vigil-house", "Talk to Raistrick", "Ask Raistrick what he keeps", "Ask Raistrick whose", "Out to the road", "To the Proxy's Stone", "Tell him: yes. That is what love is", "Tell him: their names", "To the Drove Fork", "Call after him: neither", "To the top of Carth Fell", "To the yard at Carth", "Into the house at Carth", "=139", "Out to the yard", "To the road across the Levels", "To the Fell Gate", "To the Row", "To the Long Shambles", "To the Stand", "Walk a barefoot mile round the walls for Master Sowerby", "=198", "To the Long Shambles", "To the Bearer", "Kneel the night on the Bearer", "To the Long Shambles", "To the Row$", "Into the Barefoot Hall", "learn from the Row how to stand in snow".
+    Expect solesLearned(party).
+    Expect measure pains(party) = 0.
+  }
+
+  Spec hern_tells_scaifes_what "Hern tells the Scaifes what he refused: Annis has Will light the fire for her own child, and the debt is the house's, not the company's" seed g1 {
+    Play custody, "To the Proxy's Stone", "Tell him: yes. That is what love is", "Tell him: their names", "Ask Hern what penance", "To the Drove Fork", "Call after him: neither", "To the top of Carth Fell", "To the yard at Carth", "Into the house at Carth", "Talk to Annis", "Ask Annis Scaife why there is no fire", "Take your leave", "Ask Hern to tell the Scaifes", "=140".
+    Expect told "Let him see what it costs. Let him sit in it".
+    Expect vigilBroken(carth_vigil).
+    Expect not brokeVigil(party).
+  }
+
+  Spec thackray_keeps_one_night "Thackray keeps one night of his own forty at Carth, and comes back grey, and not sorry any more" seed g1 {
+    Play custody, reeve, "To the Proxy's Stone", "Tell him: yes. That is what love is", "Tell him: their names", "To the Drove Fork", "Call after him: neither", "To the top of Carth Fell", "To the yard at Carth", "Into the house at Carth", "Talk to Annis", "Ask Annis Scaife why there is no fire", "Ask Annis who paid", "Take your leave", down, paid, "=164", "Into the Wood Exchange", "Talk to Alderman", "Ask Alderman Thackray whose forty nights", "Ask Alderman Thackray to keep one night", "Out to the Long Shambles", "Into the Fat Lamb", "Take a bed", "=300", "Out to the Long Shambles", "Into the Wood Exchange", "Talk to Alderman", "Ask Alderman Thackray about his night".
+    Expect knows(party, thackray_vigil).
+    Expect nightAtCarth(thackray).
+    Expect told "Sorry was warm".
+  }
+
+  Spec bishops_wood_woodmen_paid "the Bishop's Wood: the woodmen paid, a sledge loaded at the deadfall before the wolves, and the Row's stove lit" seed g1 in "warrior.campaign.json" {
+    Play custody, "To the Proxy's Stone", "Tell him: yes. That is what love is", "Tell him: their names", "To the Drove Fork", "Call after him: neither", "To the top of Carth Fell", "To the yard at Carth", "Into the house at Carth", "=90", "Get into the box-bed", "=139", "Out to the yard", "To the road across the Levels", "To the edge of the Bishop", "Pay the Wood-reeve's woodmen the price", "To the deadfall", "Cut and load a sledge", "sledge of dead wood: Take", "To the edge of the Bishop", "To the road across the Levels", "To the Fell Gate", "To the Row", "Into the Barefoot Hall", "Talk to Bess", "Ask Bess Ackroyd about the Barefoot", "Give a sledge of dead wood".
+    Expect broughtWood(party).
+    Expect told "Let them say it at the Consistory".
+  }
+
+  Spec thirtieth_peg_annis_took "the thirtieth peg: Annis took the vigil for her own sister's death, the coin's mark is matched over the Exchange door, and Thackray is told" seed g1 {
+    Play peg_road, peg_city.
+    Expect told "I want him forgiven by somebody who knows what it cost".
+    Expect knows(party, billet_known).
+    Expect ellenToThackray(thackray).
+  }
+
+  Spec fabrics_nightmen_hold_scaffoldyard "the Fabric's night-men hold the scaffold-yard after nine: they warn a climber off, and going back over the wall is the way round" seed g1 in "monk.campaign.json" {
+    Play "Talk to Beadle", "Ask the beadle what the commission", "Take Ninian Hern into your custody", "Into the vigil-house", "Talk to Raistrick", "Ask Raistrick what he keeps", "Ask Raistrick whose", "Out to the road", "To the Proxy's Stone", "Tell him: yes. That is what love is", "Tell him: their names", "To the Drove Fork", "Call after him: neither", "To the top of Carth Fell", "To the yard at Carth", "Into the house at Carth", "=139", "Out to the yard", "To the road across the Levels", "To the Fell Gate", "To the Row", "To the Long Shambles", "To the Bearer", "=224", "To Gaol Lane", "To the foot of the north tower".
+    Expect at(nightmen, tower_foot).
+    Expect told "in the morning they’ll find you at the foot of it, and say it was the frost".
+    Play "To Gaol Lane".
+    Expect at(party, gaol_lane).
+    Expect able(party).
+  }
+
+  Spec prudence_paid_her_mothers "Prudence paid her mother's six shillings: nobody tells the serjeants, and Hern, not wanting out, stays in" seed g1 in "thief.campaign.json" {
+    Play custody, "To the Proxy's Stone", "Tell him: it is a trade", "Tell him: nothing", "To the Drove Fork", "Call after him: neither", "To the top of Carth Fell", "To the yard at Carth", "Into the house at Carth", "=90", "Get into the box-bed", down, paid, "To the Bearer", "Bring Ninian Hern up", "To the Bearer", "To Gaol Lane", "Talk to Hal", "Ask Hal Metcalfe what", "To the Bearer", "To the Long Shambles", "To the Row", "Talk to Prudence", "Ask Prudence Garth about her mother", "Give Prudence Garth six shillings", "To the Long Shambles", "Into the Fat Lamb", "Take a bed", "=372", "Out to the Long Shambles", "To the Bearer", "To Gaol Lane", "=378", "Help Hal Metcalfe up the ladder".
+    Expect prudenceTurned(prudence).
+    Expect not informed(prudence).
+    Expect barsOut(hern).
+    Expect hernRefusedWindow(hern).
+    Expect told "I didn’t walk forty miles to go out of a window".
+  }
+}

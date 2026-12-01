@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Lull } from './support/lull';
 
+// The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
+// the spec dialect cannot yet say: a fixture campaign with a module of its own (OR-5870: 3 tests).
+
 // The Lull, revised against doc/imbar/14-bible.md (see doc/imbar/adventures/the-lull.md): a company of five callings,
 // what each sees (data/adventures/the-lull/fellowship.kyr), and the cleric's Office for the Easing.
 const five = 'test/fixtures/the-lull/revised.campaign.json';
@@ -50,20 +53,4 @@ describe('The Lull: the Account, kept', () => {
     expect(w.j.matches('Office for the Easing').length).toBe(0);
   }, 300000);
 
-  it('the shipped warrior, alone, can only sit with Hester: she lives the night, is not eased, and says it was not what she asked', async () => {
-    const w = await Lull.start();
-    await w.fixture('phial', 'arrive');
-    await w.play('Into the Lindsells', 'Hester Lindsell.s room', 'Talk to Hester', 'Talk to Hester Lindsell about something else', '^Take your leave');
-    expect(w.j.matches('Office for the Easing').length).toBe(0);
-    expect(w.j.matches('Sit up with Hester Lindsell').length).toBe(1);
-    await w.play('Sit up with Hester Lindsell');
-    expect(w.page).toMatch(/You are not who I asked/);
-    expect(w.holds('hesterSat', 'hester')).toBe(true);
-    expect(w.holds('hesterEased', 'hester')).toBe(false);
-    expect(w.holds('hesterAsksAgain', 'hester')).toBe(true);
-    // Tobias, who would have done it at ten, did not.
-    await w.play('=23:00');
-    expect(w.holds('hesterDead', 'hester')).toBe(false);
-    expect(w.holds('diedBy', 'hester', 'tobias')).toBe(false);
-  }, 300000);
 });

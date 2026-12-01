@@ -31,7 +31,7 @@ describe('The Quiet in the Sky: the Account, kept', () => {
     await j.play('speak to the bear');
     expect(j.holds('tolerates', k('bear'), 'party')).toBe(true);
     // A lone cleric, for contrast, is given no such choice.
-    const c = await Journey.start('test/fixtures/quiet-in-the-sky/cleric.campaign.json', 'q1');
+    const c = await Journey.start('data/adventures/quiet-in-the-sky/specs/cleric.campaign.json', 'q1');
     await c.play('^To Larum street', "Into the guide's house", '?Buy a sheepskin coat', 'Pay Jory Whitlock six coin', '>larum__ice_stair');
     expect(c.matches('speak to the bear').length).toBe(0);
   }, 300000);
