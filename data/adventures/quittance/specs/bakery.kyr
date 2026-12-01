@@ -160,4 +160,27 @@ Module quittance_bakery_specs "The Bakery Inspection" {
     Expect bk_own_mark(party).
     Expect told "correct to the last feather".
   }
+
+  Spec once_line_known_fix "once the line is known the fix says what it costs, and asks twice" seed quittance with thief, thief, thief {
+    Play bakehouse, "Share a ration with Old Mother Tolliver".
+    Expect choice "though the line says LENT".
+    Expect no choice "bring the flue to the Ordinance.s pattern$".
+    Play "Take out the old damper and bring the flue to the Ordinance.s pattern, though the line says LENT".
+    Expect asked "lent and not given".
+  }
+
+  Spec borrowed_surveyor_ianthe_corbett "a borrowed surveyor (Ianthe Corbett of the Guild) climbs the flue on the day and certifies it" seed quittance with ranger, ranger, ranger {
+    Play honest, "^To Brick Lane", "^Into Tolliver", "^Out to Brick Lane", "^To the fire-house yard", "^To Surety Hill", "^Into the Corbett house", "Ask Ianthe Corbett to look at the flue".
+    Expect bk_ianthe(party).
+    Play "=308".
+    Expect at(ianthe, bakehouse).
+    Expect told "The Guild so certifies".
+    Play "=314".
+    Expect bk_judged(bk_bakery).
+    Expect bk_pass(bk_bakery).
+    Expect bk_by_ianthe(party).
+    Expect not bk_coal_dead(bk_bakery).
+    Play "=330".
+    Expect at(ianthe, guild_hall).
+  }
 }

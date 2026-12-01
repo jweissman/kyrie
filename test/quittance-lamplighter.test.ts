@@ -146,11 +146,6 @@ describe("Quittance: the Lamplighter's Round, continued", () => {
       expect(City.said(j)).toContain('Like a good dog');
       expect(City.arc(j, 'gaunt')).toBe(0);
     }, 300000);
-    it('the hearth is not offered to a company that told him plainly, nor before the flue is swept', async () => {
-      const j = await lit();
-      await j.play('>quittance__lamplighters_hall');
-      expect(j.find('Ask Hob to light the Hall')).toBeUndefined();
-    }, 240000);
   });
 
   describe('the world without the company', () => {

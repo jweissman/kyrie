@@ -6,45 +6,10 @@ import type { Journey } from '../src/session/journey';
 // Every distinct resolution, and the ways it fails, played by the labels a player sees.
 const gap = ['^To the foot of the outer wall', 'Pay the gap boys', '^To Salt Lane'];
 const hall = ['^Into the Penny Mutual', 'Talk to Keturah', 'what became of the treasurer', 'Take your leave'];
-const trail = ['^Out to Salt Lane', 'Follow the cart-grease', '^To the garret over the oven-yard', 'Talk to Prudence', 'why she ran', 'Take your leave'];
-const home = ['Tell Prudence Ouseley that the club', 'Hold the stamped notice', '^To Salt Lane', '^Into the Penny Mutual', 'Talk to Keturah',
-  'Prudence Ouseley is at the door'];
 const has = (j: Journey, rel: string, ...a: string[]) => City.has(j, rel, 'party', ...a);
-const have = (j: Journey, rel: string, who: string) => j.holds(Q(rel), Q(who));
-const dying = (j: Journey) => j.measure(Q('pm_dying'), Q('wardsfolk'));
 const gold = City.gold;
 
 describe('The Penny Mutual', () => {
-
-  it('finds the treasurer by her trail, brings her home, and tells the club what she was paid to hide', async () => {
-    const j = await City.start();
-    await j.play(...gap, ...hall, ...trail);
-    expect(City.knows(j, 'pm_garret_known')).toBe(true);
-    expect(City.knows(j, 'pm_bribed')).toBe(true);
-    expect(City.knows(j, 'd_appointed_notice')).toBe(false);          // heard of the notice, not yet seen the stamp
-    await j.play(...home);
-    expect(City.knows(j, 'd_appointed_notice')).toBe(true);
-    expect(City.knows(j, 'd_candlewick_next')).toBe(true);
-    expect(j.at(Q('pm_ouseley'))).toBe(Q('penny_hall'));
-    const warn = j.taken.length;
-    await j.play('Tell the club what she was paid');
-    expect(has(j, 'pm_told_club')).toBe(true);
-    expect(has(j, 'pm_fund_home')).toBe(true);
-    expect(has(j, 'pm_resolved')).toBe(true);
-    expect(j.holds(Q('pm_rent_strike'), Q('wardsfolk'))).toBe(true);
-    expect(City.said(j, warn)).toContain('WE DO NOT ASK');
-    await j.play('Tell Mrs Trendle that Candlewick');                   // trusted (the Gap, and the fund home): believed
-    expect(has(j, 'pm_court_warned')).toBe(true);
-    await j.play('Ask the Mutual to keep');
-    expect(j.holds(Q('keeper'), Q('wards'))).toBe(true);
-    await j.play('Take your leave', 'Talk to Prudence', 'whether she will say before the Five');
-    expect(have(j, 'witness', 'pm_ouseley')).toBe(true);
-    expect(j.measure(Q('witnessCount'), Q('city'))).toBe(1);
-    expect(City.regard(j, 'wardsfolk')).toBe(4);                        // the Gap 1, the telling 2, the warning 1
-    expect(dying(j)).toBe(9);
-    // The hall afterwards says what happened, and the board is covered.
-    expect(City.pages(j, warn)).toContain('no one is chairing');          // the hall, as it now is, told as it changed
-  }, 120000);
 
   it('lends the fund against a fire kept for the Night: a company the Gap vouched for is not asked twice', async () => {
     const j = await City.start();

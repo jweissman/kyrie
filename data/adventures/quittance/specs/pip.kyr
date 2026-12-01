@@ -79,4 +79,100 @@ Module quittance_pip_specs "Pip's Tin" {
     Expect pt_saved(party).
     Expect not pt_trusted(party).
   }
+
+  Opening pip_talked {
+    Play stair, learn, "Sit down on the boards".
+  }
+
+  Opening pip_trusted {
+    Play stair, learn, "Talk to Pip", "what she does when", "Take your leave", namePip, "=19:00", "Sit up with the coal".
+  }
+
+  Spec sits_all_night_night "sits with it all night: the night is gone, the coal takes, and the child asleep on your arm trusts you" seed quittance {
+    Play stair, learn, nameGran.
+    Expect coalNamedGran(party).
+    Expect not coalNamedPip(party).
+    Expect no choice "Sit up with the coal".
+    Play "=19:00".
+    Mark watch(clock).
+    Play "Sit up with the coal".
+    Expect measure watch(clock) >= 48 more.
+    Expect state(pt_tin, steady).
+    Expect pt_saved(party).
+    Expect pt_trusted(party).
+    Expect measure pt_dies_at(pt_pip) = 9999.
+    Play "=day 5 09:00".
+    Expect state(pt_tin, steady).
+    Expect not pt_lost(party).
+  }
+
+  Spec pip_will_not_let "Pip will not let it go for a company that argues badly" seed quittance from pip_talked {
+    Expect not pt_consent(party).
+    Expect no choice "Take up the tin".
+    Expect choice "Sit down on the boards".
+  }
+
+  Spec carries_penny_mutual_childs "carries it to the Penny Mutual with the child's leave: near, and hers to visit, the Mutual keeps it" seed a from pip_talked {
+    Expect pt_consent(party).
+    Play nameGran.
+    Play "Take up the tin".
+    Expect state(pt_tin, away).
+    Expect pt_carried(party).
+    Play "^Out to Salt Lane", "^Into the Penny Mutual", "Talk to Keturah".
+    Expect no choice "Lay Pip's coal".
+    Play "Offer the Mutual fourteen coin", "Lay Pip's coal".
+    Expect pt_kept_penny(party).
+    Expect not pt_carried(party).
+    Expect pt_saved(party).
+    Expect coalSource(penny_hall).
+    Expect measure regard(wardsfolk) = 4.
+    Expect pt_trusted(party).
+    Play "Take your leave", "^Out to Salt Lane", "Into the tenement".
+    Expect told "pale square".
+  }
+
+  Spec carries_auberon_hearns_hearth "carries it to Auberon Hearn's hearth on the Hill, where an old man says the child is not to worry" seed a from pip_talked {
+    Play namePip, "Take up the tin", ">quittance__hearn_hearth".
+    Expect watch(clock) < 36.
+    Play "Talk to Auberon", "Set Pip's tin in Auberon".
+    Expect pt_kept_hearn(party).
+    Expect coalSource(hearn_hearth).
+    Expect told "not alone".
+    Expect pt_saved(party).
+    Expect coalNamedPip(party).
+  }
+
+  Spec carries_lamphouse_glass_where "carries it to the Lamp-house glass, where it will never go out and never be let be" seed a from pip_talked {
+    Play nameNone, "Take up the tin", ">quittance__lamp_front", "Set Pip's tin among the green glass lamps".
+    Expect pt_kept_glass(party).
+    Expect pt_saved(party).
+    Expect not coalSource(lamp_front).
+    Expect told "not humming in time".
+  }
+
+  Spec coal_carried_too_slowly "a coal carried too slowly is ash in the tin" seed a from pip_talked {
+    Play nameGran, "Take up the tin", "^Out to Salt Lane", "=+37".
+    Expect pt_lost(party).
+    Expect not pt_carried(party).
+    Expect not pt_saved(party).
+  }
+
+  Spec company_says_keep_she "or the company says keep it, and she is the first to have been told so" seed quittance from pip_trusted {
+    Play "=day 7 09:00", "Talk to Pip", "Ask Pip whether she would give her coal", "Tell Pip to keep her coal".
+    Expect pt_gift_refused(party).
+    Expect measure quantity(party, coal) = 0.
+    Expect state(pt_tin, steady).
+    Expect choice "Accept Pip".
+  }
+
+  Spec she_asked_say_before "or she is asked to say before the Five who chalked the pump, at the cost of her coal and her stair" seed quittance from pip_trusted {
+    Play "Talk to Pip", "what she does when".
+    Expect knows(party, pt_pump_seen).
+    Play "Ask Pip whether she would tell the Five", "Ask Pip to say before the Five".
+    Expect witness(pt_pip).
+    Expect pt_witnessing(party).
+    Play "=day 7 09:00".
+    Expect no choice "Ask Pip whether she would give her coal".
+    Expect measure quantity(party, coal) = 0.
+  }
 }

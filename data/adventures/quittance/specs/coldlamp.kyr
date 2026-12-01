@@ -34,4 +34,51 @@ Module quittance_coldlamp_specs "Quittance: the Cold-Lamp Demonstration" {
     Play "=day 4 18:00".
     Expect at(threlfall, nowhere).
   }
+
+  Spec leaving_them_once_wynne "leaving them, once Wynne is met, is an honest sabotage the Gas Company repays" seed quittance {
+    Play coldlamp_row, toWynne, "=day 4 17:00".
+    Expect cl_gaswon(wynne).
+    Expect measure regard(gasco) = 1.
+    Expect not knows(party, d_cold_lamp_bound).
+  }
+
+  Spec vented_too_early_lamps "vented too early, the lamps sicken again before the demonstration" seed quittance {
+    Play coldlamp_row, "=day 1 14:00", toWynne, crate, vent, flatterAndKey.
+    Expect state(cl_rack, bright).
+    Play "=day 4 10:00".
+    Expect state(cl_rack, sickening).
+    Play "=day 4 17:00".
+    Expect cl_gaswon(wynne).
+  }
+
+  Spec costs_company_goodwill_had "costs the company the goodwill it had with the Gas Company, and the Gas Company knows whose jars these were" seed quittance {
+    Play coldlamp_row, ">quittance__round_steps", "Pay the Company for a second bracket".
+    Expect measure regard(gasco) = 1.
+    Play "=day 3 14:00", toWynne, crate, "=day 3 19:00", vent, "=day 4 05:00", ">quittance__retort_house", "Slip the padlock".
+    Expect cl_boiled(wynne).
+    Expect measure regard(gasco) = 0.
+  }
+
+  Spec can_bribed_through_five "can be bribed through with five coin while a stoker is on, and a stoker is always on by day" seed quittance {
+    Play coldlamp_row, "=day 3 14:00", toWynne, crate, "=day 3 19:00", vent.
+    Play "=day 4 09:00", ">quittance__retort_house".
+    Expect at(mallow, retort_house).
+    Expect no choice "Slip the padlock".
+    Mark quantity(party, gold).
+    Play "Give the stoker on duty five coin".
+    Expect measure quantity(party, gold) = 5 less.
+    Expect cl_boiled(wynne).
+  }
+
+  Spec exposed_offices_she_ruined "exposed to the Offices, she is ruined and the Gas Company pays the company in goodwill" seed quittance {
+    Play coldlamp_row, "=day 1 14:00", ">quittance__gas_yard".
+    Play ">quittance__round_steps", "Pay the Company for a second bracket".
+    Play "=day 3 14:00", ">quittance__wynne_lab", "Talk to Perpetua Wynne", "Ask Wynne about the demonstration", "?Take your leave", "Talk to Perpetua Wynne", "Offer to vent the lamps", "?Take your leave", "=day 3 19:00", ">quittance__demo_hall", "Vent the hundred lamps", ">quittance__phoenix_floor", "Talk to Ottoline Prewitt", "Show Ottoline Prewitt a sickened lamp".
+    Expect cl_exposed(wynne).
+    Expect cl_slighted_wynne(party).
+    Expect cl_slighted_phoenix(party).
+    Play "=day 4 17:00".
+    Expect cl_gaswon(wynne).
+    Expect cl_ruined(wynne).
+  }
 }
