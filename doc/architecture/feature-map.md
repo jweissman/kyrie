@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 588 pins (557 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 888 live rows, 297 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 588 pins (557 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 897 live rows, 303 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -555,7 +555,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2160 P3: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the…
   - requirement OR-2163 P3: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the…
   - requirement OR-2590 P3: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census)…
-- **Adventures and their endings** · represented · 22 met · 23 wanted · 3 defects
+- **Adventures and their endings** · represented · 24 met · 25 wanted · 3 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -594,6 +594,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-4149 P3: A kit from the Looking-Water: a public work that saves lives (a lamp, a dam, a road) and will…
   - requirement OR-4150 P3: When the Moths Are Late's thin parts: the day before dusk is asking people one thing each (the…
   - direction OR-4152 P3: A kit from the Seventh Dark and When the Moths Are Late: one creature's life told in two places…
+  - requirement OR-5510 P3: The Mild Intention's thin parts: a first leg sailed as called is holed one time in three with no…
+  - direction OR-5512 P3: A kit from the Mild Intention: a living, perishable charge (a starter, a graft, a hive, a sick…
 - **Wonders and traps** · represented · 9 met · 0 wanted · 0 defects
   - ✓ is the thing, whence it comes, how rare and what for, each a fact of its own
   - ✓ is discovered by meeting it in a light, known from then on, and the same on a return and in a replay
@@ -1143,7 +1145,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 42 met · 32 wanted · 32 defects
+- **Rows, lenses and the frame** · represented · 42 met · 32 wanted · 33 defects
   - ✓ is hinted by the engine, every page of the Book alike
   - ✓ lays the paper under the whole window, no dark table, no glass and no leaf laid on it
   - ✓ sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type
@@ -1206,7 +1208,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 122 met · 7 wanted · 6 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 122 met · 7 wanted · 7 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1433,7 +1435,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Kyr and Deem
 
-- **Authoring forms and their lint** · represented · 19 met · 30 wanted · 15 defects
+- **Authoring forms and their lint** · represented · 22 met · 30 wanted · 15 defects
   - requirement OR-1370 P1: A reference in the symbol table has only its containing declaration's position, not the…
   - requirement OR-1371 P1: The symbol table's reference walker does not yet inventory every name-bearing field or bind every…
   - requirement OR-700 P1: Kyr's compiler as binding authority: every declaration and reference has one identity, kind,…
@@ -1464,7 +1466,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement AU-09 P2: Structure, namespaces and diagnostics: state names share the module namespace; a module's kinds…
   - requirement AU-15 P2: About 200 legacy objectives without `toward` still rely on inference from their words
   - direction AU-16 P3: Calling and ancestry data: a dwarf thief refused only after load; halflings not playable; the…
-- **Generation and tables** · represented · 2 met · 28 wanted · 0 defects
+- **Generation and tables** · represented · 2 met · 29 wanted · 0 defects
   - direction AB-12 P2: A Deem template that invokes Kyr (a drawn fact selecting an authored section)
   - direction AU-04 P2: Kyr time and state forms: State … when / Retract; a die rolled once; Reset; named clocks and table…
   - direction AU-10 P2: Deem: module-local tables, weighted and conditional choice, generated families; draw order…
@@ -1493,6 +1495,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-4144 P3: The Seventh Dark's Kyr, Deem and journey proposals: a Light concept (lit and out states, one query…
   - direction OR-4148 P3: The Looking-Water's Kyr and tool proposals, with OR-1112 (a vessel that travels) and OR-1641 (a…
   - direction OR-4151 P3: When the Moths Are Late's Kyr and journey proposals: a journey's seed pinning a named Deem draw…
+  - direction OR-5511 P3: The Mild Intention's Kyr proposals, with OR-4148 (a vessel that travels; endings anchored) and…
 
 ### Generation and coherent worlds
 
@@ -1541,11 +1544,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-4544 P1: The start's seam: what of the country is written from who comes, moved to the company's own module…
   - requirement OR-4970 P2: A life taken up into a prepared country installs its company in 0.6 to 0.7 s, over the 0.5 s…
 - **Starts that agree: fresh, made ahead or resumed, on the same facts and rules** · represented · 1 met · 0 wanted · 0 defects
-- **State that does not fit refused or mended cleanly: an old save, a stale act, a mismatched module set** · represented · 5 met · 0 wanted · 0 defects
+- **State that does not fit refused or mended cleanly: an old save, a stale act, a mismatched module set** · represented · 5 met · 0 wanted · 1 defects
 
 ### The engine
 
-- **Incremental computation** · represented · 14 met · 17 wanted · 13 defects
+- **Incremental computation** · represented · 18 met · 17 wanted · 16 defects
   - ✓ keeps each record and the revision
   - ✓ replaces only the record that changed, and moves the revision
   - ✓ is not solved again while the clock moves, and fires once the part that failed holds
