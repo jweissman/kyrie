@@ -196,6 +196,21 @@ Feature: Incremental computation
       journey set out for a march-stone three hexes off drew its country as it came there; the map's way asked and a
       journey bound are prepared toward now (kite's southern march: 4.2 to 2.8 s headless, its drawing ahead 2.3 s)
 
+  Scenario: A crossing's modules are joined as one batch, projected and settled once, as one by one
+    Spec: test/small/install-batched.test.ts
+    In: modules joined as one batch
+    Test: project and settle once, coming to the world installed one by one comes to
+    Sources: OR-5060 (beyond-1201, 1 Dec): each of a crossing's eight modules had projected and settled the world as it
+      came; now the road in, last, does it once (kite's southern crossing: settled 0.39 to 0.04 s, projected 0.33 to
+      0.10 s), held by test/crossing-batched (kite's two crossings, one by one and as a batch, the same facts in order)
+
+  Scenario: A province's adventure is parsed as the map is asked the way to its gate
+    Spec: test/prepared-toward.test.ts
+    In: the country beyond where a journey is bound
+    Test: is parsed, a province's adventure, as the map is asked the way to its gate, and the journey parses none of it
+    Sources: OR-5060 (beyond-1201, 1 Dec): Frontier.prepare prepared no province, so the gate of Calamy parsed its
+      adventure as the company came (0.6 s); its loading 0.96 to 0.21 s
+
   @OR-5110 @P2 @requirement
   Scenario: A kind a company's part declares relieves every member of every actor, so its Play projects everyone
     Wanted: A kind a company's part declares relieves every member of every actor, so its Play projects everyone:
