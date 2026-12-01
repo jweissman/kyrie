@@ -1,11 +1,11 @@
 {
  "about": "The repetition census's ratchet (scripts/repetition-census.ts, test/repetition-census): each count only falls; written by --update. told and empty are per hundred turns.",
  "counts": {
-  "unchosen": 4,
-  "longest": 16,
-  "told": 40,
-  "empty": 65,
+  "unchosen": 3,
+  "longest": 9,
+  "told": 27,
+  "empty": 64,
   "same": 0
  },
- "measured": "1 December over main 2b8dbe6b8 with this branch: the warrior's, the mage's, the gold-follower's and s0-gold's walks turn for turn as main's; told and empty above the branch's first reading (30, 57, on the morning's main) because the s0 wanderer now walks 120 turns where main's stops at 99 (103 of them empty, the quay told 18 times), while unchosen fell 10 -> 4 and trips repeating the last 1 -> 0 against main. The wanderer's empty walk is OR-5445's."
+ "measured": "1 December over main 2b8dbe6b8 with this branch: the warrior's, the mage's, the gold-follower's and s0-gold's walks turn for turn as main's; told and empty above the branch's first reading (30, 57, on the morning's main) because the s0 wanderer now walks 120 turns where main's stops at 99 (103 of them empty, the quay told 18 times), while unchosen fell 10 -> 4 and trips repeating the last 1 -> 0 against main. The wanderer's empty walk is OR-5445's. Then boredom2-1201 over main 5477eabbd (OR-5443, OR-5444, OR-5445): unchosen 4 -> 3, longest 16 -> 9 (the wanderer's \"Ask Finnan\"), told again 40 -> 27 and empty 65 -> 64 per hundred (123 and 288 of 452): a return recalls the place's next sentence in turn, what the company left changed is told once, a wrong word on the speaking door stays down, and a talk run dry leads with the leave. The s0 wanderer still walks 120 turns, 103 of them empty."
 }
