@@ -1,0 +1,92 @@
+{
+ "about": "Defects that reached a player, a cold agent, a world gate or main as a thrown error or a hard lock (the owner, 30 November: no user-escaped defects; every sev-0 an RCA and guardrails for its class). Each: its register id, when it was found, by whom, what was seen, its class, and the spec that now holds it. `seek` names the condition the escape walkers make again (test/escape-walks, test/support/escape-walks.ts); an escape without one is held by its spec alone, and says why. The RCA: 2026-11-30-ambiguous-command.md.",
+ "classes": {
+  "ambiguous-command": "two offered acts of one public id; the presentation threw and took every row with it",
+  "engine-throw": "a rule, a telling, an install or a start threw inside the engine",
+  "protocol-throw": "a client's own sequencing sent the session what it could not take",
+  "instrument-blind": "an instrument took a throw for an ending, and nothing failed",
+  "hard-lock": "nothing threw, but no act was left that could be taken or that led anywhere new"
+ },
+ "escapes": [
+  {
+   "id": "OR-4700", "date": "2026-11-30", "found": "the owner's play",
+   "what": "\"Ambiguous public command\" thrown to the page at the portal stone's counterweight in s0's barrow: \"Lever the jammed counterweight free\" needing brawn or crowbar, offered once for each means to a warrior with a crowbar; a hard lock",
+   "class": "ambiguous-command", "spec": "test/small/means-apart.test.ts", "seek": "two-means"
+  },
+  {
+   "id": "OR-1950", "date": "2026-11-28", "found": "the world gate's expeditions",
+   "what": "\"Draw out what is in the haulage, and wait for it here\" offered once for each of two bands in s4's haulage (the deep's newcomers beside the pump's dwellers); the five expeditions stopped at a page no one could go on from",
+   "class": "ambiguous-command", "spec": "test/small/drawn-first.test.ts", "seek": "two-bands"
+  },
+  {
+   "id": "OR-680", "date": "2026-11-25", "found": "cold plays 1 and 4",
+   "what": "an order's errand gave the reference shrine's keeper a free bed beside the one he lets; working for one's keep and singing for one's supper offered once for each bed; the runner died on the first act and the page could not draw the shrine",
+   "class": "ambiguous-command", "spec": "test/small/two-beds.test.ts", "seek": "two-beds"
+  },
+  {
+   "id": "OR-722", "date": "2026-11-25", "found": "main (test/author-path)",
+   "what": "a rule that reads nothing (an Ending `when false`) was filed under an empty line of the wake index, and freeing it threw a TypeError in the first watch's rules: Wellspring stopped at its first step",
+   "class": "engine-throw", "spec": "test/small/idle-for-good.test.ts",
+   "held": "a rule's shape, not a state of play: held by its fragment and by test/rule-wakeups over every campaign's reach walks"
+  },
+  {
+   "id": "OR-723", "date": "2026-11-25", "found": "the lead, mending OR-722",
+   "what": "the curious player caught whatever an act threw and said it as how the walk ended, so verify and reach reported OR-722 as an adventure that ended at its first step",
+   "class": "instrument-blind", "spec": "test/small/walk-error.test.ts",
+   "held": "the walkers' own contract: every walker here fails on a throw"
+  },
+  {
+   "id": "OR-772", "date": "2026-11-25", "found": "the nightly (test/seeds-load, s7)",
+   "what": "a world whose first town was founded as a fortress and drawn as the reference settlement would not load: \"Unknown observation place s1_gate\"; a new life rolled into it never began",
+   "class": "engine-throw", "spec": "test/small/fresh-seeds.test.ts",
+   "held": "a start, not an act: test/seeds-load begins every kept seed"
+  },
+  {
+   "id": "OR-540", "date": "2026-11-25", "found": "the journey-leg builder",
+   "what": "drawing the next country threw mid-journey on kite's eighth journey: \"The kind of item purse_kind is declared differently by two modules (origin, lull)\"",
+   "class": "engine-throw", "spec": "test/small/kinds-two-modules.test.ts",
+   "held": "an install's namespacing: its fragment holds two modules of one kind's name"
+  },
+  {
+   "id": "OR-2413", "date": "2026-11-29", "found": "main's whole lane (766e54840)",
+   "what": "the scene's telling asked of a leaf of no place (the map's card) threw on leaf.situation, and failed every map",
+   "class": "engine-throw", "spec": "test/small/scene-told.test.ts",
+   "held": "the telling of every page kind: the boundary (test/small/never-thrown) keeps such a throw from the page"
+  },
+  {
+   "id": "58a1373cc", "date": "2026-11-27", "found": "main (test/compositions, red after OR-1451)",
+   "what": "a fight reckoned ahead in a timer after its frame had gone threw \"Invalid combatant region__party_1\" (DangerSense.later)",
+   "class": "engine-throw", "spec": "test/small/danger-later.test.ts",
+   "held": "a timer's, not an act's: its fragment"
+  },
+  {
+   "id": "TB-13", "date": "2026-11-19", "found": "the beat map replaying cold play 5",
+   "what": "the runner sent a follow to a session busy with a fight, which threw \"A command is already in progress\" and ended the run",
+   "class": "protocol-throw", "spec": "test/small/runner.test.ts",
+   "held": "the runner's protocol; the boundary now keeps any such throw from ending it"
+  },
+  {
+   "id": "T24-19", "date": "2026-11-12", "found": "round 12 of cold play (B)",
+   "what": "commands piped into the terminal all at once: only the first was played, and the next prompt threw ERR_USE_AFTER_CLOSE",
+   "class": "protocol-throw", "spec": "test/small/terminal-piped.test.ts",
+   "held": "the terminal's input: its fragment"
+  },
+  {
+   "id": "OR-417", "date": "2026-11-24", "found": "the owner's play",
+   "what": "the page's lead went round: \"bouncing between two adjacent hexes endlessly\"; seven of fifteen seeds looped",
+   "class": "hard-lock", "spec": "test/no-lead-round.test.ts", "seek": "lead-round"
+  },
+  {
+   "id": "OR-2550", "date": "2026-11-29", "found": "the owner's play of the Spectrum",
+   "what": "hovering a row of the Spectrum flickered for ever and the row could not be pressed (the line under the rows grew and moved the row from the pointer)",
+   "class": "hard-lock", "spec": "test/spectrum-browser.test.ts",
+   "held": "the page's gestures: a browser spec; no engine walker reaches it"
+  },
+  {
+   "id": "BL-01", "date": "2026-11-15", "found": "the owner's play (M21)",
+   "what": "the Go lens's list of thirty-three ways ran off the bottom of the fixed screen and could not be scrolled; an offered act could not be reached",
+   "class": "hard-lock", "spec": "test/lens-all-browser.test.ts",
+   "held": "the page's layout: a browser spec"
+  }
+ ]
+}
