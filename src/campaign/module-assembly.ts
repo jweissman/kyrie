@@ -140,10 +140,13 @@ export class ModuleAssembly {
     const company = Cast.company(module);
     const actors = people.map((p, i) => ({ id: p.id, members: groups[i]!.map(m => m.id),
       horizon: p.horizon ?? 4, actions: p.actions, goals: [] }));
+    // Each person's place among the entities, found once (OR-5320).
+    const places = new Map<string, number>();
+    module.entities.forEach((e, i) => { if (!places.has(e.id)) { places.set(e.id, i); } });
     for (const p of people) {
       const name = manifest.casting?.[p.id]?.name;
       // Named in a copy of its entity: the module's own entities are shared with the module kept (AX-04).
-      const at = module.entities.findIndex(e => e.id === p.id);
+      const at = places.get(p.id) ?? -1;
       if (name) { module.entities[at] = { ...module.entities[at]!, name: p.role ? `${name}, ${p.role}` : name }; }
     }
     if (company && manifest.actors.order.some(a => a.player)) { throw new Error('Declare the company once: in the module or the party table'); }
@@ -335,19 +338,22 @@ export class ModuleAssembly {
       throw new Error('An outcome may not be called resolved: a module is resolved when it is seen through');
     }
     const ids = definition.creatures.map(c => c.id), members = actors.flatMap(a => a.members);
-    if (new Set(ids).size !== ids.length || new Set(members).size !== members.length
+    const cast = new Set(ids), membered = new Set(members), groups = new Set(entities.filter(e => e.type === 'group')
+      .map(e => e.id)), acts = new Set(schemas.map(s => s.id)), resolved = new Set(schemas.filter(s => s.resolve)
+      .map(s => s.id));
+    if (cast.size !== ids.length || membered.size !== members.length
       || new Set(actors.map(a => a.id)).size !== actors.length || actors.filter(a => a.player).length > 1
-      || members.some(id => !ids.includes(id)) || ids.some(id => !members.includes(id))) {
+      || members.some(id => !cast.has(id)) || ids.some(id => !membered.has(id))) {
       throw new Error('Invalid campaign actor membership');
     }
     for (const actor of actors) {
-      if (!actor.members.length || !entities.some(e => e.id === actor.id && e.type === 'group')
+      if (!actor.members.length || !groups.has(actor.id)
         || !Number.isSafeInteger(actor.horizon) || actor.horizon < 1
-        || actor.actions.some(name => !schemas.some(s => s.id === name))
+        || actor.actions.some(name => !acts.has(name))
         || actor.goals.some(g => !Number.isFinite(g.priority) || (g.urgent && !Number.isFinite(g.urgent.priority)))) {
         throw new Error(`Invalid controller ${actor.id}`);
       }
-      if (!actor.player && schemas.some(s => actor.actions.includes(s.id) && s.resolve)) {
+      if (!actor.player && actor.actions.some(id => resolved.has(id))) {
         throw new Error('NPC controllers cannot use actions with combat or other resolution');
       }
     }

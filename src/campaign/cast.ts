@@ -149,10 +149,11 @@ export class Cast {
   }
   // Catalog item kinds referenced by facts exist as canonical entities without a separate declaration.
   static itemKinds(module: Module, catalog: ItemCatalog) {
+    const declared = new Set(module.entities.map(e => e.id));
     for (const c of module.initial) {
       const kind = c.kind === 'assert' && ['itemKind', 'needs', 'wants'].includes(c.call.name) ? c.call.args[1] : undefined;
-      if (kind && catalog.has(kind) && !module.entities.some(e => e.id === kind)) {
-        module.entities.push({ id: kind, type: 'itemkind', name: catalog.get(kind).name });
+      if (kind && catalog.has(kind) && !declared.has(kind)) {
+        declared.add(kind); module.entities.push({ id: kind, type: 'itemkind', name: catalog.get(kind).name });
       }
     }
   }

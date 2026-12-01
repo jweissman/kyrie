@@ -9,7 +9,8 @@ import { Content } from '../../src/content';
 // The joined whole checked for what joined it since it was last checked (OR-5320): a crossing's modules joined to a
 // world checked already are checked for what they add, against the whole, and the whole check after finds what the
 // incremental check found: nothing, for modules that are sound; the same refusal, for what is not.
-// The fells with the outlaws' hold and folk joined as a crossing joins them (the fragment of test/small/install-batched).
+// The fells with the outlaws' hold and folk joined as a crossing joins them (the fragment of
+// test/small/install-batched).
 const fixture = 'test/fixtures/fells/campaign.json';
 async function crossed() {
   const fells = await PlaySession.start(fixture, 'joined-check', NodeBundleSource.shared);

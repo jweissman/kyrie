@@ -223,8 +223,19 @@ export class FieldUse {
   // A healing, a cleansing, a lasting ward; or a raising of the dead as themselves (Raise Dead, Resurrection: not one
   // that raises them as something else, animate_dead's undead).
   static safe(id: string): boolean {
-    const ability = Content.abilities.find(a => a.id === id);
-    return !!ability && ability.effects.every(e => ((['heal', 'remove'].includes(e.kind)
+    let safe = this.safeOnes.get(Content.abilities);
+    if (!safe) {
+      const first = new Map<string, ArenaAbility>();
+      for (const a of Content.abilities) { if (!first.has(a.id)) { first.set(a.id, a); } }
+      safe = new Set([...first.values()].filter(a => this.safeAbility(a)).map(a => a.id));
+      this.safeOnes.set(Content.abilities, safe);
+    }
+    return safe.has(id);
+  }
+  // Those of the setting's abilities that are, found once (each had been looked for among them all, for each).
+  private static readonly safeOnes = new WeakMap<readonly ArenaAbility[], Set<string>>();
+  private static safeAbility(ability: ArenaAbility): boolean {
+    return ability.effects.every(e => ((['heal', 'remove'].includes(e.kind)
       || (e.kind === 'apply' && Effects.status(e.status).lifetime === 'persistent')) && e.target === 'ally' && !e.save)
       || (e.kind === 'revive' && e.target === 'dead ally' && !e.traits?.length));
   }

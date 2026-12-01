@@ -34,8 +34,9 @@ export class Exposure {
     });
   }
   // The elements an ability's harms let loose, of those the world knows.
-  static elements(ability: ArenaAbility, module: Module): string[] {
-    const known = new Set(module.entities.filter(x => x.type === 'element').map(x => x.id));
+  // known: the elements the world knows, where they are found already.
+  static elements(ability: ArenaAbility, module: Module,
+    known = new Set(module.entities.filter(x => x.type === 'element').map(x => x.id))): string[] {
     return [...new Set(ability.effects.flatMap(e => {
       const element = e.kind === 'damage' ? EffectShadows.element(e.damageType) : undefined;
       return element && known.has(element) ? [element] : [];
@@ -89,7 +90,9 @@ export class Exposure {
       }
     }
     const known = new Set(module.entities.filter(x => x.type === 'verb').map(x => x.id));
-    return Content.abilities.filter(a => !!a.spell).flatMap(a => [...new Set([...this.elements(a, module)
+    // The elements found once, not again for each spell (OR-5320).
+    const elements = new Set(module.entities.filter(x => x.type === 'element').map(x => x.id));
+    return Content.abilities.filter(a => !!a.spell).flatMap(a => [...new Set([...this.elements(a, module, elements)
       .flatMap(e => verbs.get(e) ?? []), ...a.effects.flatMap(e => Exposure.tried(e) ?? [])
       .filter(verb => known.has(verb))])].map(verb => ({ kind: 'assert' as const,
       call: ModuleWriter.call('looses', a.id, verb) })));
