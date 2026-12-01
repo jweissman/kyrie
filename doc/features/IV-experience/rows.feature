@@ -548,3 +548,18 @@ Feature: Rows, lenses and the frame
     Spec: test/small/row-states.test.ts
     In: the one row's states
     Test: answers the hand by the row's mark alone, at its full light
+
+  Scenario: leaves the page a playable frame: refused, committed nothing, said in the world's words, played on
+    Spec: test/small/never-thrown.test.ts
+    In: an engine error thrown mid-act
+    Test: leaves the page a playable frame: refused, committed nothing, said in the world's words, played on
+
+  Scenario: leaves the terminal asking again, the refusal said and not the error
+    Spec: test/small/never-thrown.test.ts
+    In: an engine error thrown mid-act
+    Test: leaves the terminal asking again, the refusal said and not the error
+
+  Scenario: leaves the runner answering, the act refused and the turn offered again
+    Spec: test/small/never-thrown.test.ts
+    In: an engine error thrown mid-act
+    Test: leaves the runner answering, the act refused and the turn offered again

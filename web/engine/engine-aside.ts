@@ -44,6 +44,8 @@ export class EngineAside {
       exchange: { lines: [{ kind: 'speech', text }], notes: [], tone: 'act' } } };
   }
   forget() { this.shown = undefined; }
+  // The frame last told, if any (EngineHost.guarded: an act refused where no frame can be built).
+  get last(): Frame | undefined { return this.shown; }
   // A grave move of a fight chosen once (focus:arm, OR-2802), armed within the battle's turn, where the session's
   // command is under way and takes no other: true where it was one.
   static arms(session: PlaySession, command: string): boolean {

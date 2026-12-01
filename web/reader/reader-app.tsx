@@ -1,3 +1,4 @@
+import { Failure } from './failure';
 import { News, type Item } from './news';
 import { MapView } from './map-view';
 import { Component, type ReactNode } from 'react';
@@ -351,9 +352,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     return { seen: (c.exchanges.at(-1)?.n ?? -1) + 1, first: false,
       hp: Object.fromEntries([...c.foes, ...c.allies].map(f => [f.id, f.hp])), ...began ? { began } : {}, low };
   }
-  private readonly failed = (error: unknown) => {
-    this.setState({ pending: undefined, error: error instanceof Error ? error.message : String(error) });
-  };
+  private readonly failed = (error: unknown) => { this.setState({ pending: undefined, error: Failure.said(error) }); };
   // hand: chosen by the player's hand, which the engine refuses as the act just done, again back to back, unless again.
   private async perform(choice: Choice, said: string, hand?: { again: boolean }) {
     performance.mark('page:perform');

@@ -42,6 +42,7 @@ import type { CampaignEvent } from '../campaign/campaign-types';
 import { Obituary } from '../narrative/obituary';
 import { FightBegun } from '../presentation/fight-begun';
 import { ChoiceIds } from '../ui/choice-ids';
+import { PlayCensus } from '../presentation/play-census';
 
 // One choice as the runner offers it: its id is the command that does it, the real choice id (PlayerView), so that an
 // agent acts on what the page and the terminal would have it act on.
@@ -288,8 +289,16 @@ export class Runner {
     const ahead = ReckonedAhead.of(c);
     for (let n = 0; n < 400 && ReckonedAhead.next(c, ahead); n++) { /* one fight at a time */ }
   }
-  // A line from an agent, answered by what the turn then says, or an error.
+  // A line from an agent, answered by what the turn then says, or an error. Never thrown (the owner, 30 November;
+  // doc/architecture/rca): an exception from the engine is the act refused in the world's words, counted
+  // (PlayCensus), and the runner goes on; it had died on the first act at the reference shrine (OR-680).
   async ask(line: string): Promise<Said | { error: string }> {
+    try { return await this.answer(line); } catch (error) {
+      this.doing = undefined; this.now = undefined;
+      return { error: PlayCensus.refused(error, 'runner', line) };
+    }
+  }
+  private async answer(line: string): Promise<Said | { error: string }> {
     let asked: Asked;
     try { asked = JSON.parse(line) as Asked; } catch { return { error: `not JSON: ${line}` }; }
     if (!this.campaign.running) { return this.ended(asked); }
@@ -375,7 +384,8 @@ export class Runner {
     try { out = await this.fight.next(doing.leg); }
     catch (e) {
       this.doing = undefined;
-      return { error: `could not be done: ${doing.act}: ${e instanceof Error ? e.message : String(e)}` };
+      const said = PlayCensus.counted(e, 'runner', doing.act);
+      return { error: `could not be done: ${doing.act}: ${process.env.KYRIE_DEBUG ? PlayCensus.said(e) : said}` };
     }
     // Each turn of a fight chosen is a turn of the runner's: the number had stood still through a whole fight, so
     // that thirty fight turns were all turn 30 (cold play 2, CL-11).

@@ -50,7 +50,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 256 → 257: one act by either of two means (sev0-1130), on probing and belongings.
 // 257 → 258: the transition IR's proving case (lang-ir-1201), the counterweight on probing and belongings.
 // 258 → 259: a line told by its sense (lang-ir-1201), the wallow's reek, on probing.
-const kept = { horizon: 259, rules: 89 };
+// 259 → 260: an engine error thrown mid-act, caught at each client's boundary (guard-1130), on the kernel.
+const kept = { horizon: 260, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
