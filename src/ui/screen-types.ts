@@ -38,6 +38,9 @@ export interface Act {
   sways?: boolean;
   // What the action's author says it means, shown before it is chosen.
   about?: string;
+  // A question asked once more (the language's copy of a topic, its `again`: WorldConstructs.recall), which tells only
+  // what was told: drawn spent, never led with (AR-05: it had been known by its command's spelling).
+  again?: true;
   // How the company knows enough to put it, a topic about something in particular (TopicGrounds, OR-1680): "from the
   // brothers' letter", "Veyas told you"; said on its row, beside its words.
   ground?: string;
@@ -245,13 +248,14 @@ export interface Screen {
   // Undertakings), whether the player chose it, and the company's own errand.
   objectives: string[];
   // Each with the places it is about, by id, and who it names that might know where (by name).
-  // about: what is known of the place an aim is about, from the place's own aim folded into it (see Undertakings).
+  // about: what is known of the place an aim is about, from the place's own aim folded into it (see Undertakings);
+  // folds: those aims, by id, by which a note of one is known to be of this one (AR-05: never by its words).
   // follow: the action that follows it, where it is not followed (the command the glance and the Notes offer).
   // story: the adventure it is part of (see Stories); none, one of the miscellaneous aims beside the stories.
   // parts: what it is made of, each done or not (see AimParts).
   aims?: { id: string; text: string; followed?: true; follow?: string; chosen?: true; own?: true; places?: string[];
     who?: string[]; story?: { id: string; title: string };
-    about?: string[]; parts?: { text: string; done: boolean }[] }[];
+    about?: string[]; folds?: string[]; parts?: { text: string; done: boolean }[] }[];
   // The leads, apart from the aims (US-07): what the company knows of work to be had and who to ask of it (a notice, a
   // cold chimney), not held until the one named is asked (see Undertakings.leads).
   leads?: { id: string; text: string; ask: string[] }[];

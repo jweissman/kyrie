@@ -93,7 +93,7 @@ export class SceneModel {
   // asking again what was answered; a group of them, if any it holds is.
   static live(c: Choice): boolean {
     if (c.children?.length) { return c.children.some(k => SceneModel.live(k)); }
-    return !c.disabled && !/_again(\(|$)/.test(c.command ?? '') && !/^Ask \S+ again /.test(c.label);
+    return !c.disabled && !c.again;
   }
   // An animal is led and let go, not asked.
   private static led(c: Choice): Choice {

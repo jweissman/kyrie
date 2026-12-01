@@ -55,7 +55,7 @@ export class Likenesses {
   private static replies(choices: Choice[]): Choice[] {
     return choices.filter(c => c.does !== 'talk_to' && c.does !== 'take_leave')
       .flatMap(c => c.children?.length && !c.command ? this.leaves(c.children) : [c])
-      .filter(c => !/_again(\(|$)/.test(c.command ?? ''));
+      .filter(c => !c.again);
   }
   private static leaves(choices: Choice[]): Choice[] {
     return choices.flatMap(c => c.children?.length ? this.leaves(c.children) : [c]);

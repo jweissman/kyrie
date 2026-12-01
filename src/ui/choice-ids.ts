@@ -8,6 +8,11 @@ export class ChoiceIds {
   // place asks the engine whether a row is one (folded), never reading the id itself.
   static readonly fold = 'more:';
   static folded(c: { id: string; command?: string }): boolean { return c.id.startsWith(this.fold) && !c.command; }
+  // A topic asked once more: the copy the language makes of it (WorldConstructs.recall, its action named for the
+  // topic's with "_again"), said once here as the row's own field for every client (AR-05), never read off a command.
+  static again(action: { id: string; schema?: string; topic?: boolean }): { again?: true } {
+    return action.topic && (action.schema ?? action.id).endsWith('_again') ? { again: true } : {};
+  }
   // The key of a new sibling under that label, among those already there.
   static key(siblings: readonly { label: string }[], label: string): string {
     return `${siblings.filter(s => s.label === label).length}:${label}`;

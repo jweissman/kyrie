@@ -186,7 +186,7 @@ export class TalkQuestion {
   }
   // A reply put already, or asked again.
   private static spent(asked: string[], c: Choice): boolean {
-    return asked.includes(c.id) || /_again(\(|$)/.test(c.command ?? '');
+    return asked.includes(c.id) || !!c.again;
   }
   // The ids of what can be said that are one of these (by its id as it was drawn, or the command it did).
   private static ids(all: Choice[], put: string[]): string[] {

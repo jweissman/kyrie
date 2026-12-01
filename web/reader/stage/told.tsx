@@ -191,10 +191,10 @@ export class Told {
     );
   }
   // A place's own aim folded into an aim held for it is something known of where that aim leads, not an aim to follow
-  // beside it (see Undertakings.folded).
+  // beside it (see Undertakings.folded): known by the note's aim, never by its words (AR-05).
   static folded(app: ReaderApp | undefined, notes: Note[]): Note[] {
-    const about = new Set((app?.state.frame?.screen.aims ?? []).flatMap(a => a.about ?? []));
-    return notes.map(n => n.kind === 'aim' && about.has(n.text) ? { ...n, kind: 'learned' } : n);
+    const folds = new Set((app?.state.frame?.screen.aims ?? []).flatMap(a => a.folds ?? []));
+    return notes.map(n => n.kind === 'aim' && !!n.aim && folds.has(n.aim) ? { ...n, kind: 'learned' } : n);
   }
   // Several aims taken up at once (a notice of three jobs) are one note, a line each, not a block each (the
   // product-design review's PD-11: three quest paragraphs in the town's telling).

@@ -211,7 +211,7 @@ export class Affordances {
     // they sell; the page had led with "Talk to Adrik — your aim" for as long as he had an answer to repeat.
     // Nor a ware: a talk led for the debt had been led for a ten-foot pole, and one who followed the page bought the
     // shop out a pole at a time (the gold walker, amendment 6). A sale the aim waits on is serving's (see advances).
-    const fresh = leaves.filter(c => r.speakers.has(c.command!) && !/_again(\(|$)/.test(c.command!)
+    const fresh = leaves.filter(c => r.speakers.has(c.command!) && !c.again
       && !/^(buy|sell)_/.test(r.schema.get(c.command!) ?? ''));
     const talked = r.talked.has(s.id), person = s.kind === 'person', sent = this.sent(fresh, screen, r);
     // Someone the aim followed names leads, and family while the company's own errand is followed; someone another aim

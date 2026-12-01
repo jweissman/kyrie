@@ -32,10 +32,9 @@ export interface Choice {
   // What is read on turning to it, an opener: what bars a way, said whole (the speaking door's riddle), its rows the
   // answers (see Doable.Row.says).
   focus?: string;
-  // An answer to the question just put (see Act).
-  answer?: boolean;
-  // One of the place's own (see Act), and one done, not said (see Act).
-  own?: boolean; deed?: boolean;
+  // An answer to the question just put; one of the place's own, and one done, not said; a question asked once more
+  // (see Act, Act.again).
+  answer?: boolean; own?: boolean; deed?: boolean; again?: true;
   // What it risks, said on it before it is chosen (see Marks).
   marks?: Mark[];
   // The emblem drawn beside its words: a spell's school or domain (see SpellSchools), an icon in ink, never a tone.
@@ -315,7 +314,8 @@ export class ChoiceList {
       ...(a.does ? { does: a.does } : {}), ...(a.targets ? { targets: a.targets } : {}),
       ...(a.moves ? { moves: true } : {}), ...(a.teaches ? { teaches: true } : {}),
       ...(a.grave ? { grave: a.grave } : {}), ...(a.answer ? { answer: true } : {}), ...(a.own ? { own: true } : {}),
-      ...(a.deed ? { deed: true } : {}), ...(a.alone ? { alone: a.alone } : {}), ...(a.folds ? { folds: true } : {}),
+      ...(a.deed ? { deed: true } : {}), ...(a.again ? { again: true } : {}), ...(a.alone ? { alone: a.alone } : {}),
+      ...(a.folds ? { folds: true } : {}),
       ...SpellSchools.field(a.targets), ...priced ? { priced: { coin: Number.parseInt(priced[1]!, 10) } } : {} };
   }
   // Nothing is held (the owner, 23 November, OR-185: "No long presses"; a night's rest, a camp and a journey had been,

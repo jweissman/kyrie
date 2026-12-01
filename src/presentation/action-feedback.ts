@@ -36,6 +36,8 @@ export interface ActionFeedback {
   aims?: string[];
   // Aims that arose and were not taken up: neither the company's own nor now followed (see Noted: OR-248).
   offered?: string[];
+  // The same, each by its id, in their order: what a note of one is known by (AR-05), never its words.
+  offeredIds?: string[];
   // Aims that take up one just gone, told as it stands now: a quarrel heard from its other side (play 9 was told "A new
   // aim" of the brood's when only what Odile said had been added to it).
   amended?: string[];
@@ -60,18 +62,19 @@ export class ActionFeedbackView {
   // One that arose is taken where it is the company's own errand or is now followed (the next part of the one
   // followed); any other is offered, to be taken up by the player's choice (OR-248), and is not among those taken.
   static aims(before: PlayerSnapshot, after: PlayerSnapshot, own: ReadonlySet<string> = new Set()): {
-    aims: string[]; offered: string[]; amended: string[]; taken: { id: string; text: string; now?: true }[];
-    arisen: { id: string }[] } {
+    aims: string[]; offered: string[]; offeredIds: string[]; amended: string[];
+    taken: { id: string; text: string; now?: true }[]; arisen: { id: string }[] } {
     const had = before.objectives ?? [], now = after.objectives ?? [];
     const gone = new Set(had.filter(b => !now.some(o => o.id === b.id)).map(b => this.opening(b.text)));
     const fresh = now.filter(o => !had.some(b => b.id === o.id));
     const arisen = fresh.filter(o => !gone.has(this.opening(o.text)));
     const taken = arisen.filter(o => own.has(o.id) || o.id === after.followed);
     const aims = taken.map(o => this.told(o));
-    const offered = arisen.filter(o => !taken.includes(o)).map(o => this.told(o).text);
+    const untaken = arisen.filter(o => !taken.includes(o)), offered = untaken.map(o => this.told(o).text);
     const amended = [...fresh.filter(o => gone.has(this.opening(o.text))), ...this.resumed(before, after)]
       .map(o => this.told(o));
-    return { aims: aims.map(a => a.text), offered, amended: amended.map(a => a.text),
+    return { aims: aims.map(a => a.text), offered, offeredIds: untaken.map(o => o.id),
+      amended: amended.map(a => a.text),
       taken: [...aims, ...amended.map(a => ({ ...a, now: true as const }))], arisen };
   }
   // The company's own errands, by id (see Undertakings.errand): what arises of them is taken, not offered. And, where
@@ -391,7 +394,7 @@ export class ActionFeedbackView {
     const changed = this.changed(campaign, event, { before, after, taught, known: new Set(learned.map(k => k.id)) });
     const old = new Set(before.choices.map(c => c.id)), now = new Set(after.choices.map(c => c.id));
     const arose = ActionFeedbackView.aims(before, after, ActionFeedbackView.errands(campaign, before, after));
-    const { aims, offered, amended } = arose, taken = ActionFeedbackView.begun(campaign, before, arose.taken);
+    const { aims, offered, offeredIds, amended } = arose, taken = this.begun(campaign, before, arose.taken);
     const battleResult = ActionFeedbackView.ended(event, before, after);
     // A try or a search that turns up nothing says so, rather than leaving the player to wonder.
     const quiet = ActionFeedbackView.probes.includes(action.schema ?? '') && action.schema !== 'search' && !learned.length && !changed.length
@@ -428,7 +431,7 @@ export class ActionFeedbackView {
       rolls, ...this.ran(event, names), discoveries: learned.map(k => shown.get(k.id) ?? k.text),
       ...this.leads(campaign, learned, new Set(before.knowledge.map(k => k.id))),
       ...!response && battleResult ? { ended: true } : {}, ...aims.length ? { aims } : {},
-      ...offered.length ? { offered } : {},
+      ...offered.length ? { offered, offeredIds } : {},
       ...amended.length ? { amended } : {}, ...taken.length ? { taken } : {}, ...this.borne(campaign, before, after),
       // Not the world's words held back as told lately (see RuleWords).
       events: RuleWords.said(event).map(p => p.text), ...this.paid(campaign, event),

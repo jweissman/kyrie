@@ -42,7 +42,7 @@ describe('the Atlas threads', () => {
     const aspects = (c: Choice) => Fold.paid(undefined, c, c.id, []).flatMap(l => l.witnesses.flatMap(w => w.aspects));
     expect(aspects(teaches)).toEqual(['knowledge']);
     expect(aspects({ ...teaches, disabled: 'It costs 50 coin, and you have 21.' })).toEqual([]);
-    expect(aspects({ ...teaches, command: 'osric_ford_again' })).toEqual([]);
+    expect(aspects({ ...teaches, command: 'osric_ford_again', again: true })).toEqual([]);
   });
   it('put what bears a colour among a talk\'s few before what bears none', () => {
     const topic = (n: number): Choice => ({ id: `t${n}`, label: `Ask about ${n}`, tone: 'person', command: `t${n}` });

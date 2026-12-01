@@ -316,7 +316,7 @@ export class ChoiceGrouping {
       ...(action.description ? { about: action.description } : {}),
       ...(row.by?.length && !context.solo ? { by: row.by } : {}),
       ...(bound.length ? { bound } : {}), ...(action.grave ? { grave: action.grave } : {}),
-      ...(action.answers ? { answer: true } : {}), ...ChoiceGrouping.owned(action),
+      ...(action.answers ? { answer: true } : {}), ...ChoiceGrouping.owned(action), ...ChoiceIds.again(action),
       ...ChoiceGrouping.grounded(action, context) };
     const schema = action.schema ?? action.id, b = action.bindings ?? {}, by = action.speaker;
     ChoiceGrouping.warn(leaf, action, context, choice.name);

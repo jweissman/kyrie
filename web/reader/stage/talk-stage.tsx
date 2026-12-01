@@ -34,12 +34,13 @@ import type { Promoted } from '../../../src/presentation/glance-types';
 // investigation's PT-42). Nothing else on the stage: the place is where you left it.
 export class TalkStage {
   // A new aim as said in talk: taken up where it is to hand, noted where it is further off (see AimNear).
-  static aimed(app: ReaderApp | undefined, line: { text: string; aim?: string }): string {
+  // Known by the aim's id, never by its words (AR-05): a line of an aim with none is a new aim.
+  static aimed(app: ReaderApp | undefined, line: { aim?: string }): string {
     const screen = app?.state.frame?.screen;
+    if (!screen || !line.aim) { return 'A new aim'; }
     // A place's own aim folded into an aim held for it is what is known of that place, not an aim of its own.
-    if (line.aim ? screen && !screen.aims?.some(a => a.id === line.aim)
-      : screen?.aims?.some(a => a.about?.includes(line.text))) { return 'Of your aim'; }
-    return !screen || AimNear.near(screen, line.aim ? { id: line.aim } : line.text) ? 'A new aim' : 'Noted, further off';
+    if (!screen.aims?.some(a => a.id === line.aim)) { return 'Of your aim'; }
+    return AimNear.near(screen, { id: line.aim }) ? 'A new aim' : 'Noted, further off';
   }
   // at: the page of its topics to draw where it is not the one the engine's question is on (a census reads each page
   // as the page draws it): the question asked again at that page.
@@ -57,7 +58,7 @@ export class TalkStage {
     // glance's own next step (Emphasis.within), never a reply whose words echo the aim's (M21's PL-15); each reply as
     // what the glance found in it, and only that (the question's marks: Attest.reply), as it stands now.
     const gilded = Guidance.shown(app);
-    const spent = (c: Choice) => q.asked.includes(c.id) || /_again(\(|$)/.test(c.command ?? '');
+    const spent = (c: Choice) => q.asked.includes(c.id) || !!c.again;
     const drawn = (c: Choice) => q.marks[c.id] ?? [], row = (id: string) => q.rows.find(r => r.id === id);
     // Asking them to go on, where their turn left more to say (SpeechOwed), is the first row, before any answer.
     const o = q.owed ? 1 : 0, opened = new Set(q.opened), a = o + q.answers.length, trade = row(TalkQuestion.trade);

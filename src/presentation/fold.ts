@@ -75,7 +75,7 @@ export class Fold {
     const row = c ?? { id, label: '' } as Choice;
     // Nor does an act that cannot be done now (it costs more than the purse holds): the Atlas marks an opportunity
     // here, and "Pay Levan what you owe" had been blue, beyond reach, on the debt's third page (thread-1130).
-    if (/_again(\(|$)/.test(row.command ?? '') || row.disabled) { return Fold.leaf(row, []); }
+    if (row.again || row.disabled) { return Fold.leaf(row, []); }
     const own = Attest.witness(g, id), ws = [own, ...Attest.reply(g, row, paying).filter(w => w.id !== own?.id
       || w.aspects.some(a => !own.aspects.includes(a)))];
     return Fold.leaf(row, gilded ? ws : ws.map(w => Attest.less(w, 'undertaking')));

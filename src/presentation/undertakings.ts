@@ -151,7 +151,7 @@ export class Undertakings {
   // had stood as two quests for one place, neither saying what the other was to it (the owner's play of 10 November).
   // It is told under that aim as what is known of the place; followed, it stands alone.
   private static folded<T extends { id: string; text: string; followed?: true; places?: string[] }>(
-    campaign: Campaign, aims: T[]): (T & { about?: string[] })[] {
+    campaign: Campaign, aims: T[]): (T & { about?: string[]; folds?: string[] })[] {
     const byId = EntityIndex.of(campaign.module.entities).byId, into = new Map<string, string>();
     for (const b of aims.filter(x => /_sought$/.test(x.id) && !x.followed)) {
       // The work itself: the first, most particular place its aim names (its outside, or its site).
@@ -164,8 +164,8 @@ export class Undertakings {
       if (host) { into.set(b.id, host.id); }
     }
     return aims.filter(a => !into.has(a.id)).map(a => {
-      const about = aims.filter(b => into.get(b.id) === a.id).map(b => b.text);
-      return about.length ? { ...a, about } : a;
+      const folded = aims.filter(b => into.get(b.id) === a.id);
+      return folded.length ? { ...a, about: folded.map(b => b.text), folds: folded.map(b => b.id) } : a;
     });
   }
   // Of the acts led, each drawn for an aim held and not followed, with which aim that is: the held aim whose places
