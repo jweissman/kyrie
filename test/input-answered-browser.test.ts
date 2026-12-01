@@ -19,8 +19,33 @@ import { Rail } from './support/rail';
 // taken: each row drawn taken, by its act; turned: the page turned to another mode (a talk opened).
 // sentAt: each journey asked of the engine, by how long after the press.
 interface Answers { taken: { act: string | null; ms: number }[]; turned: number[]; sentAt: number[] }
+// A gesture's acknowledgement (ms) and settling, and where its settling went: the act, the engine's share, the page's.
+interface Felt { ms?: number; settled: number; act?: string; engine?: number; drawn?: number }
 class Answered {
   static readonly budget = 100;
+  // The ordinary acts read for the feel of play (OR-5001) after the first: how many, and of what rows.
+  static readonly ways = { n: 10, of: '[data-act^="exit:"]:visible' };
+  // Of a run of gestures: the acknowledgement (the row drawn taken, or what is under way said) and the settling, each
+  // at its median and p95 (nearest below), over how many; and each act's own, with the engine's share of its settling
+  // (from the page's perform to its answer, the worker's) and the page's (from the answer to the frame drawn).
+  static felt(gestures: Felt[]) {
+    const acks = gestures.map(g => g.ms ?? Infinity), settled = gestures.map(g => g.settled);
+    return { acts: gestures.length, ack: { p50: this.at(acks, 0.5), p95: this.at(acks, 0.95) },
+      settled: { p50: this.at(settled, 0.5), p95: this.at(settled, 0.95) },
+      each: gestures.map(g => ({ act: g.act, ack: g.ms === undefined ? null : Math.round(g.ms), settled: g.settled,
+        engine: g.engine, drawn: g.drawn })) };
+  }
+  // A way taken, read: its gesture's measure, and where its settling went (see felt).
+  static async way(page: Page, touch: boolean): Promise<Felt> {
+    const act = await page.locator(this.ways.of).first().getAttribute('data-act') ?? undefined;
+    const g = await this.gesture(page, () => this.press(page, this.ways.of, touch, false)), t = await this.trace(page);
+    const [perform, answered, drawn] = [t.perform[0], t.answered[0], t.drawn[0]];
+    return { ...g, act, ...perform !== undefined && answered !== undefined ? { engine: answered - perform } : {},
+      ...answered !== undefined && drawn !== undefined ? { drawn: drawn - answered } : {} };
+  }
+  private static at(xs: number[], q: number): number {
+    return Math.round([...xs].sort((a, b) => a - b)[Math.floor(q * (xs.length - 1))]! * 10) / 10;
+  }
   // In the page from its first script: the first press since the last reset, and each row drawn taken since,
   // and each turn of the page's mode, by how long after it (a second press and a key meanwhile do not move it).
   static readonly script = () => {
@@ -32,8 +57,10 @@ class Answered {
       true);
     const seen = (e: Element) => {
       const after = performance.now() - w.__pressed;
-      // A row drawn taken; or, a journey set out on from the map, its On the way card (WorldStage.Going).
-      if (e.hasAttribute('data-taken') || e.getAttribute('data-state') === 'travelling') {
+      // A row drawn taken; or, a journey set out on from the map, its On the way card (WorldStage.Going); or what is
+      // under way said at once where the menu it was chosen from is not drawn while it is (Told.Working: a way taken
+      // into the country beyond, OR-5001).
+      if (e.hasAttribute('data-taken') || e.getAttribute('data-state') === 'travelling' || e.matches('.working')) {
         w.__taken.push({ act: e.getAttribute('data-act'), ms: after });
       }
     };
@@ -43,7 +70,7 @@ class Answered {
         if (m.type === 'attributes') { seen(m.target as Element); continue; }
         for (const n of m.addedNodes) {
           if (n instanceof Element) {
-            [n, ...n.querySelectorAll('[data-taken], [data-state="travelling"]')].forEach(seen);
+            [n, ...n.querySelectorAll('[data-taken], [data-state="travelling"], .working')].forEach(seen);
           }
         }
       }
@@ -204,7 +231,20 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
     console.log(`TRACE ${width}x${height} ${JSON.stringify(await Answered.trace(page))}`);
     console.log(`ANSWERED ${width}x${height} ${JSON.stringify({ act, talk, reply, journey })}`);
     await context.close();
-    return { act, talk, reply, journey, errors };
+    const felt = await feel(width, height, touch, act);
+    return { act, talk, reply, journey, errors, felt };
+  }
+  // The feel of ordinary play (OR-5001), in a life of its own: ten more ways taken about the town after the first act,
+  // each its acknowledgement and its settling read, for their median and p95 beside the single gestures'.
+  async function feel(width: number, height: number, touch: boolean, first: Felt) {
+    const { context, page } = await begin(width, height, touch), feel = [first];
+    for (let n = 0; n < Answered.ways.n && await page.locator(Answered.ways.of).count(); n++) {
+      feel.push(await Answered.way(page, touch));
+    }
+    const felt = Answered.felt(feel);
+    console.log(`FEEL ${width}x${height} ${JSON.stringify(felt)}`);
+    await context.close();
+    return felt;
   }
   async function measured(width: number, height: number, touch: boolean) {
     const key = `${width}x${height}`;
@@ -214,9 +254,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
   const sizes = [[1280, 800, false], [390, 844, true]] as const;
   it.each(sizes)('at %ix%i (touch: %p): an act, a talk and its reply at once, and a journey at one press, once',
     async (width, height, touch) => {
-      const { act, talk, reply, journey, errors } = await measured(width, height, touch);
-      // Each row drawn taken within the budget of its press.
+      const { act, talk, reply, journey, errors, felt } = await measured(width, height, touch);
+      // Each row drawn taken within the budget of its press; and over the ways taken after, at their p95.
       expect([act.ms, talk.ms, reply.ms].every(t => t !== undefined && t < Answered.budget)).toBe(true);
+      expect(felt.ack.p95).toBeLessThan(Answered.budget);
       // One gesture, one command: the second press and the key while it was answered made none.
       expect([act.receipts, talk.receipts, reply.receipts]).toEqual([1, 1, 1]);
       expect([act.sent, talk.sent, reply.sent]).toEqual([1, 1, 1]);
