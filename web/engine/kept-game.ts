@@ -195,17 +195,13 @@ export class KeptGame {
   }
   private static fact(c: Call): string { return `${c.name}(${c.args.join(',')})`; }
   // A key for a world's text: FNV-1a, twice over with different primes, so that two worlds are not taken for one.
-  static key(text: string): string { return this.named(this.fold(text, 0, text.length, this.unfolded(text))); }
-  // The key's two sums before any of the text is folded in, each part of it folded in turn, and the key they make
-  // (folded a part at a time, as a world is keyed between the worker's turns: WorldKeying).
-  static unfolded(text: string): [number, number] { return [0x811c9dc5, 0x01000193 ^ text.length]; }
-  static fold(text: string, from: number, to: number, [a, b]: [number, number]): [number, number] {
-    for (let i = from; i < to; i++) {
+  static key(text: string): string {
+    let a = 0x811c9dc5, b = 0x01000193 ^ text.length;
+    for (let i = 0; i < text.length; i++) {
       const c = text.charCodeAt(i);
       a = Math.imul(a ^ c, 0x01000193) >>> 0;
       b = Math.imul(b ^ c, 0x5bd1e995) >>> 0;
     }
-    return [a, b];
+    return `${a.toString(36)}${b.toString(36)}`;
   }
-  static named([a, b]: [number, number]): string { return `${a.toString(36)}${b.toString(36)}`; }
 }
