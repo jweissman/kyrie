@@ -64,14 +64,10 @@ Feature: Adventures and their endings
     Test: on s0 writes one for each province that has one, nearest first, each read only after the first return
 
   @OR-5600 @P2 @requirement
-  Scenario: A lead from the first town for every province
-    Wanted: A lead from the first town for every province: seventeen of the forty-six have one (countries.json's lead,
-      RegionGates.leads); the rest are reached only by wandering | the owner, 1 December (one grounded lead per province)
-    Status: open (1 Dec)
-    How: each province's lead written in its own voice from its docs (data/adventures/<id>/, doc/adventures/<id>/):
-      what is seen on the green, whom of the three it is asked of, three sentences at most; held by
-      test/small/town-leads
-    When: M22-beta, World
+  Scenario: gives every province of the country a lead
+    Spec: test/small/town-leads.test.ts
+    In: the town's leads
+    Test: gives every province of the country a lead
 
   @AI-07 @P1 @requirement
   Scenario: Cold play on the branch

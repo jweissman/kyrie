@@ -68,6 +68,13 @@
    "after": {
     "talk": "The talk of Saltgrave in the east has changed in the telling: the salt did not come for a week and then it did, and nobody who drinks it will say what is different.",
     "told": "{keeper} listens to all of it, the salt town and the sleeping houses and the giants in their hall, with one hand flat on the bar. 'There was a week the salt did not come up the road,' {keeper} says, 'and then there was salt again. I did not ask what had been done to it.' {keeper} pours a drink and slides it across, and does not pour one for the company's account. 'I'll thank you not to tell me while I'm serving.'"
+   },
+   "lead": {
+    "seen": "A salt-carter on {heart} sleeps sitting up on his load. His mate says he paid for a bed in Saltgrave and came home worse.",
+    "ask": "innkeeper",
+    "about": "the sleeping salt-carter",
+    "says": "'Saltgrave, east under the fells,' says {who}. 'They sell sleep there in dream-houses, and some who buy it do not wake. The giants have come down off the mountain too.'",
+    "aim": "Go east under the fells, to Saltgrave."
    }
   },
   {
@@ -109,7 +116,14 @@
     "meadow",
     "heath",
     "fen"
-   ]
+   ],
+   "lead": {
+    "seen": "A barley farmer on {heart} is buying every stool in the shop. He says his village sits up all night now.",
+    "ask": "merchant",
+    "about": "the farmer's stools",
+    "says": "'For Cobble Ring, south in the Strewnfield,' says {who}. 'A room of glass fell into their barley. It grows wherever nobody is watching it, so they watch it in turns.'",
+    "aim": "Go south into the Strewnfield, to Cobble Ring."
+   }
   },
   {
    "id": "corrow",
@@ -154,6 +168,13 @@
       "told": "{keeper} hears you out about the names read on the rounds though there are no stones, because a girl insists. 'A girl,' {keeper} says. 'From Keld. Who cannot be forgotten.' They pour a cup for no one and set it on the board. 'Then somebody is doing it right.'"
      }
     }
+   },
+   "lead": {
+    "seen": "A length of rusted chain lies on {heart}, each link as long as a forearm. A drover dragged it here on a sledge.",
+    "ask": "innkeeper",
+    "about": "the rusted chain",
+    "says": "'A link off the Corrow chain, out west,' says {who}. 'A mountain hangs over the Corrow on that chain, in the sky. They say the chain is giving and the mountain is drifting.'",
+    "aim": "Go west into the Corrow."
    }
   },
   {
@@ -201,6 +222,13 @@
       "told": "{keeper} hears you out about the Tip, and the jewel, and a plateau forgetting from the newest year back. 'Forgetting,' {keeper} says. 'You might have said before I poured.' {keeper} pushes the cup toward you. 'It is very good. I made it this morning, I think. Eat something.'"
      }
     }
+   },
+   "lead": {
+    "seen": "A shepherd on {heart} holds a lamb that has not grown since autumn. He wants it blessed.",
+    "ask": "priest",
+    "about": "the shepherd's lamb",
+    "says": "'It drank on the Ghessil Uplands, out west,' says {who}. 'A light lies on the glass there that slows whatever drinks it. People walked into it last autumn and stand in it yet, alive.'",
+    "aim": "Go west up onto the Ghessil Uplands, to Quell."
    }
   },
   {
@@ -377,6 +405,13 @@
      "seen_show",
      "lem_kept"
     ]
+   },
+   "lead": {
+    "seen": "Two players on {heart} are rehearsing a quarrel from a handcart. The crowd is enjoying it.",
+    "ask": "innkeeper",
+    "about": "the players on the handcart",
+    "says": "'They are bound for Pentrice, out west where the Ise falls into the Arle,' says {who}. 'Three companies play three nights there for a house of their own. Old Absalom Gosse is going back, forty years after his riot.'",
+    "aim": "Go west to Pentrice, where the Ise falls into the Arle."
    }
   },
   {
@@ -411,6 +446,13 @@
       "told": "{keeper} hears you out about the hired hands who went over the downs in the snow and not onto the sledges. 'Twenty of them,' {keeper} says. 'Walking.' A pause. 'Nobody has ever got away from Pellam on foot in a frost. I shall tell it that way until somebody tells me otherwise.'"
      }
     }
+   },
+   "lead": {
+    "seen": "A wool-carter on {heart} is selling skates. He says the Lisk is frozen bank to bank.",
+    "ask": "merchant",
+    "about": "the wool-carter's skates",
+    "says": "'At Pellam, the wool city up the North Road,' says {who}. 'They hold a Frost Fair on the river while the ice lasts. On the ice a lie is no crime, and a handshake is the Court's.'",
+    "aim": "Go west up the North Road, to Pellam on the Lisk."
    }
   },
   {
@@ -443,6 +485,13 @@
       "told": "{keeper} hears you out about the last dance and laughs, a short laugh, at the part with the coaches. 'On her own feet,' {keeper} says. 'At eighty-odd. Out of the Abbey Yard in a coach with all her family behind, and the shutters in the best street still closed.' They pour you a drink without being asked. 'The valley will take that to its grave. Which is the only place that tells it right.'"
      }
     }
+   },
+   "lead": {
+    "seen": "A girl on {heart} is having her hair dressed in the street for a journey north. Her mother says there are husbands at Hessel.",
+    "ask": "merchant",
+    "about": "the girl bound for Hessel",
+    "says": "'Hessel, down in the Lim valley,' says {who}. 'The water comes up hot out of the hill, and it is the end of their Season. A rich old woman there is buying husbands for all her family.'",
+    "aim": "Go north to Hessel, in the Lim valley."
    }
   },
   {
@@ -593,6 +642,13 @@
       "told": "{keeper} hears you out about Larum and the Pass and the town of shields, and is quiet a while. 'The carters said the sky up there had started again,' {keeper} says at last. 'Like a smithy, all day, on a still day. I thought they were drunk.' {keeper} shakes their head. 'The dead. Making bread, and going up in the morning to be killed again.' Then, after a moment, looking at your hands: 'You're cold. Come to the fire.'"
      }
     }
+   },
+   "lead": {
+    "seen": "A ballad-seller on {heart} cannot sell her ballads of Larum. She says the fight they tell of has stopped.",
+    "ask": "innkeeper",
+    "about": "the ballads of Larum",
+    "says": "'Larum, under the high pass out west,' says {who}. 'For nine hundred years you could hear the dead fighting in the snow up there. Forty days ago it stopped, and Larum cannot sleep for the quiet.'",
+    "aim": "Go west up the long valley, to Larum."
    }
   },
   {
@@ -622,6 +678,13 @@
    "after": {
     "talk": "The notice from Hollins still hangs where travellers will see it, curling at the corners; the carters say the giantess at Bootscrape is dead, and nobody wants a ratcatcher there now.",
     "told": "{keeper} hears you out about Hollins: the Slot, the Wainscot, the Lady and her chart. 'People living in a giant's walls,' {keeper} says at last. 'And she never knew.' A pause. 'Or did she, by the end?' You tell them. {keeper} takes the notice down from the wall, and folds it, and puts it in a drawer instead of the fire."
+   },
+   "lead": {
+    "seen": "A carter on {heart} is buying rat-traps by the dozen. He says they are for a house as big as a hill.",
+    "ask": "merchant",
+    "about": "the carter's rat-traps",
+    "says": "'For Bootscrape, up in the north hills,' says {who}. 'A giantess has come home there to die, and her woman pays two crowns a day for a ratcatcher. The carters say there is more than rats in the walls.'",
+    "aim": "Go north into the hills, to Bootscrape."
    }
   },
   {
@@ -696,6 +759,13 @@
    "after": {
     "talk": "There is a plate over the inn door now, a little crooked, that was not there before, and the landlord will not say what it is for. They say Quittance has come through its Reckoning, one way or another; the travellers who come down the north road have stopped asking after their hats.",
     "told": "{keeper} hears you out with a cloth in one hand and a pot in the other, and the pot does not move for a long time. 'Well,' {keeper} says at last. 'I always said it was a lot to put on one bell.' And sets the pot down, and pours you the first, and will not take your coin."
+   },
+   "lead": {
+    "seen": "A tin plate is nailed over the inn door, stamped with a sun. The innkeeper says it came from Quittance.",
+    "ask": "innkeeper",
+    "about": "the tin plate",
+    "says": "'A fire-plate, from Quittance up the north road,' says {who}. 'Every house there wears one, to say which Office will put out its fire. The Offices take on adjusters, if you can add.'",
+    "aim": "Take the north road to Quittance."
    }
   },
   {
@@ -732,7 +802,14 @@
    "covers": [
     "fen",
     "meadow"
-   ]
+   ],
+   "lead": {
+    "seen": "A masked courier on {heart} is asking after strangers only. She will not give her name.",
+    "ask": "innkeeper",
+    "about": "the masked courier",
+    "says": "'She is from Ombra, in the delta out west,' says {who}. 'Their Registrar is dead, and a stranger must read the Drawing on the ninth night. If nobody does, every Office in the city ends at midnight.'",
+    "aim": "Go west down to Ombra, in the delta."
+   }
   },
   {
    "id": "tolleth",
@@ -781,6 +858,13 @@
       "told": "{keeper} hears you out about the stair and the hall of wheels and the green at the bottom, and puts down the cup. 'It has been showing on the Reach for a week,' {keeper} says. 'Low, and green, on the rim. The pilots call it a star that has lost its way and is steering by them. I had thought that a pretty way to put it.' {keeper} nods. 'Whoever keeps the lamp down on the sands will have felt it. I am told they write each other, those two. I should like to read one of the letters.'"
      }
     }
+   },
+   "lead": {
+    "seen": "A sea-chest stands on {heart} with the name Dorothea burned into its lid. Its owner is looking for hands.",
+    "ask": "innkeeper",
+    "about": "the Dorothea's sea-chest",
+    "says": "'The Dorothea sails from Tolleth, down the coast, for Skerrow,' says {who}. 'It is a night and a morning out, past a reef they call the Combs. There is a lamp on the island older than the roads.'",
+    "aim": "Go down the coast to Tolleth."
    }
   },
   {
@@ -811,6 +895,13 @@
       "told": "{keeper} hears you out about the white ridge and the road under it, and laughs aloud at the end of it, once, in disbelief. 'Two miles of Aenean pavement under the hill the excise never walked,' {keeper} says. 'There's a toll-house on the downs that will want to know about that. Then again, there isn't, is there? Not now.' {keeper} turns the matter over. 'You've been very free,' {keeper} says, 'with other people's secrets.' And then, because you look it: 'Sit down. I only mean it as an observation.'"
      }
     }
+   },
+   "lead": {
+    "seen": "A packman on {heart} has white mud dried to the knee. He came by Swallet and will not say which way.",
+    "ask": "innkeeper",
+    "about": "the packman's white mud",
+    "says": "'Swallet, at the foot of Tallow Edge out west,' says {who}. 'A river goes into the ridge there and comes out the other end. Ask for Lowen Pook at the Chandler's Arms.'",
+    "aim": "Go west to Swallet, under Tallow Edge."
    }
   },
   {
@@ -835,6 +926,13 @@
    "after": {
     "talk": "The talk from the fells this season is of the paved road, and of whether the lamps at the far end are still lit, and of a reeve called Hennick who has had something to say about it to everyone who passes. Nobody has said what.",
     "told": "{keeper} hears you out about the road and the Cohort and what was said in the forum, and for a while does not speak. 'Sixty miles,' {keeper} says, 'and every mile paved by somebody who thought it would be walked.' {keeper} stands, and goes to the window, and looks out at the road that goes east, which is not paved. 'Do you know,' {keeper} says, 'I have never once asked where it went.' And then, without turning: 'I think I will light the lamp tonight. You needn't tell me for whom.'"
+   },
+   "lead": {
+    "seen": "An old soldier on {heart} carries an unlit lamp tied to his pack. He asks the way east.",
+    "ask": "priest",
+    "about": "the soldier's lamp",
+    "says": "'He is walking to Kell Ford, up in the Hesper Fells,' says {who}. 'A soldiers' road begins there that nobody has finished walking. It goes sixty miles over the fells, to a place where the lamps are still lit.'",
+    "aim": "Go east into the Hesper Fells, to Kell Ford."
    }
   },
   {
@@ -860,6 +958,13 @@
    "after": {
     "talk": "The barges are still side by side at the Staithe, they say, and still alike. What has changed is that nobody on the quay will now say which is which, and they say it with some pride.",
     "told": "{keeper} laughs before you have finished, and then stops, and asks you to go back to the part about the box. 'The Maud and the Mary,' {keeper} says, shaking a head. 'A woman off a boat last month swore the Maud had never been so heavy. Another swore it was the Mary that sank.' {keeper} leans across. 'They are both afloat. I have it from a man who has sat on both.'"
+   },
+   "lead": {
+    "seen": "A bargeman on {heart} is painting his barge's name larger. He says he will not be taken for the other one.",
+    "ask": "innkeeper",
+    "about": "the bargeman's paint",
+    "says": "'He works out of Staithe quay, on the Aldwater,' says {who}. 'Two barges lie there that nobody can tell apart, the Maud and the Mary. A man once took the wrong one, and the river has never forgiven him.'",
+    "aim": "Go south to Staithe quay, on the Aldwater."
    }
   },
   {
@@ -890,6 +995,13 @@
       "told": "{keeper} hears you out about the light and the sands and the cistern, and sits for a while with both hands round a cup that has gone cold. 'A keeper gone,' {keeper} says, 'or someone who came for the dead. It is a hard rock.' {keeper} looks at the shutter, the one on the sea side. 'They'll not leave the lamp dark. They never do. Somebody walks out at noon with a can of oil and a face like yours.' Then, getting up: 'I'll find you a bed that faces inland.'"
      }
     }
+   },
+   "lead": {
+    "seen": "A woman on {heart} has wet sand to her knees and a tea-caddy under her arm. She came off the Scarth sands at dawn.",
+    "ask": "innkeeper",
+    "about": "the woman off the sands",
+    "says": "'There is a light at the end of the Scarth sands,' says {who}. 'The causeway dries for three hours at noon. Cross late and you sleep out there with Seddon the keeper.'",
+    "aim": "Go out to the Scarth sands, to the light on Scarth Holm."
    }
   },
   {
@@ -919,6 +1031,13 @@
       "told": "{keeper} hears you out about the ford and the three nights and the green, and goes quiet at the word green. 'Black timbers,' {keeper} says. 'And the chapel standing.' {keeper} looks for a long time at nothing. 'Nan Ashworth had a cellar she said had never in its life been lent to an army,' {keeper} says. 'I hope that is still true. I should like it to be the last true thing.' {keeper} pours, and does not put the price on the slate."
      }
     }
+   },
+   "lead": {
+    "seen": "A coach-guard on {heart} is asking the price of a new axle. His coach lies broken at a ford down the vale.",
+    "ask": "merchant",
+    "about": "the coach-guard's axle",
+    "says": "'At Sallowfield, on the Brimble,' says {who}. 'The smith there says three days for the axle. The Margrave's unpaid soldiers are coming down the east road, and they will be quicker.'",
+    "aim": "Go down the vale of the Brimble, to Sallowfield."
    }
   },
   {
@@ -946,7 +1065,14 @@
    "rumour": "'South, toward the edge of the sand,' says {keeper}, 'there's a salt town called Wickering where they drive the weather. A drover brings a cloud in over the pans every year, and this year it has not come. Word from Dun Rì is that the succession is open and the Ash is advancing. Hannibal Muckle says no crown can order a cloud into the salt pans.'",
    "heard": "South of here, toward the sand, lies Wickering in the Sere country: a salt town that waits every year on a cloud driven in like cattle, and this year it has not come. The Rì's succession is open as the Ash advances. Hannibal Muckle says no crown can order a cloud into the salt pans.",
    "skyline": "a white salt town under a sky with one cloud in it",
-   "far": "a salt town waits on a cloud that a drover drives in like cattle, and this year it is late"
+   "far": "a salt town waits on a cloud that a drover drives in like cattle, and this year it is late",
+   "lead": {
+    "seen": "A drover on {heart} is buying smoke-pots and whistles. She says the Widow has not come to Wickering.",
+    "ask": "merchant",
+    "about": "the drover's smoke-pots",
+    "says": "'Wickering, south at the edge of the sand,' says {who}. 'They drive a cloud in over their salt-pans every year to rain on the town. This year it has not come.'",
+    "aim": "Go south to Wickering, at the edge of the sand."
+   }
   },
   {
    "id": "eelbell",
@@ -1042,7 +1168,14 @@
    "rumour": "'West, up on the fell,' says {keeper}, 'the drove road ends in steam, at a place called Seethe. There's a bath-house there on a hot spring, one long roof with a brick wall through the middle of it and a door at each end, the Hot Side's and the Cold Side's. Word from Dun Rì is that the succession is open and the Ash is advancing. Maud Veale says the bath-house wall is older than every claimant and will outlast their banners.'",
    "heard": "West, up on the fell, the drove road ends at Seethe: a bath-house on a hot spring, one long roof with a brick wall through it and a door to each side. The Rì's succession is open as the Ash advances. Maud Veale says the bath-house wall is older than every claimant.",
    "skyline": "a long roof smoking at both ends, high on a black-walled fell",
-   "far": "a bath-house on a hot spring is one roof with a wall through the middle of it"
+   "far": "a bath-house on a hot spring is one roof with a wall through the middle of it",
+   "lead": {
+    "seen": "A drover on {heart} smells of sulphur and hot stone. He has come down the drove road from Seethe.",
+    "ask": "innkeeper",
+    "about": "the drover from Seethe",
+    "says": "'Seethe is up on the fell west, where the drove road ends in steam,' says {who}. 'Its bath-house is one long roof with a brick wall through it. There is a door at each end, the Hot Side's and the Cold Side's.'",
+    "aim": "Go west up the drove road, to Seethe."
+   }
   },
   {
    "id": "leaving",
@@ -1069,7 +1202,14 @@
    "rumour": "'South, at Haddle Cross,' says {keeper}, 'there's a company of sixty soldiers camped on the glebe that will not march until their captain has eaten a supper she thinks right. She has praised nine and marched after none, and the town is down to four days of grain. Word from Dun Rì is that the succession is open and the Ash is advancing. Captain Hester Gannick will not march sixty soldiers until supper is right, no matter who claims the throne.'",
    "heard": "South, at Haddle Cross, sixty soldiers camped on the glebe will not march until their captain has eaten a supper she thinks right. She has praised nine and marched after none. The Rì's succession is open as the Ash advances. Captain Hester Gannick will not march sixty soldiers until supper is right.",
    "skyline": "the smoke of sixty cooking fires going straight up over a low wall",
-   "far": "soldiers camped on a town will march when their captain has eaten the right supper, and nine were not"
+   "far": "soldiers camped on a town will march when their captain has eaten the right supper, and nine were not",
+   "lead": {
+    "seen": "A reeve's man on {heart} is buying every spice in the shop. He says a captain at Haddle Cross must be fed right.",
+    "ask": "merchant",
+    "about": "the reeve's man's spices",
+    "says": "'For Haddle Cross, down the south road,' says {who}. 'Sixty soldiers camp on their glebe and will not march until the captain eats a supper she thinks right. The town is down to four days of grain.'",
+    "aim": "Go south to Haddle Cross."
+   }
   },
   {
    "id": "raingourd",
@@ -1166,7 +1306,14 @@
    "rumour": "'North, at Tarrow Lip,' says {keeper}, 'there's a gorge they call the Gape, with a bridge of plaited grass across it to Ketter on the far side. This spring it came out nine paces short, and there's a wedding to be held in the middle of it. Word from Dun Rì is that the succession is open and the Ash is advancing. Pipit Anstey says the wedding will not wait for the bridge or the court to decide what may cross.'",
    "heard": "North at Tarrow Lip a bridge of plaited grass crosses the Gape to Ketter. This spring it came out nine paces short of the far bank. The Rì's succession is open as the Ash advances. Pipit Anstey says the wedding will not wait for the court.",
    "skyline": "a long green hill beyond a gorge, and a thread of bridge that stops short of it",
-   "far": "a grass-rope bridge over a gorge came out short of the far bank this spring"
+   "far": "a grass-rope bridge over a gorge came out short of the far bank this spring",
+   "lead": {
+    "seen": "A plait of dry grass hangs on the shrine's door, tied in a wedding knot.",
+    "ask": "priest",
+    "about": "the plait of grass",
+    "says": "'From Tarrow Lip, up north,' says {who}. 'They plait a bridge of grass across the Gape each spring, to Ketter. This year it came out nine paces short, and there is a wedding to be held in the middle of it.'",
+    "aim": "Go north to Tarrow Lip, on the Gape."
+   }
   },
   {
    "id": "tailrace",
@@ -1223,7 +1370,14 @@
    "rumour": "'South, where the road gives out into white sand,' says {keeper}, 'there is a harbour called Dryquay with no sea in it, and a sand-ship called the Contrary Mary that sails at two. She is carrying the ashes of Wet Drusilla Sarsby two days out across the Ebb, to be sung over, and the Captain is short of hands. Word from Dun Rì is that the succession is open and the Ash is advancing. Captain Pomfret sails the ashes before the court settles the succession.'",
    "heard": "South, where the road gives out into white sand, lies Dryquay, a harbour with no sea. A sand-ship called the Contrary Mary sails from it at two, two days out across the Ebb with a dead woman's ashes, to be sung over. The Rì's succession is open as the Ash advances. Captain Pomfret sails the ashes before the court settles the succession.",
    "skyline": "a white wall at the edge of a plain so bright it has no far side",
-   "far": "a harbour with no sea sends a sand-ship out across the dry bed of it, to scatter a dead woman's ashes and sing"
+   "far": "a harbour with no sea sends a sand-ship out across the dry bed of it, to scatter a dead woman's ashes and sing",
+   "lead": {
+    "seen": "A sand-sailor on {heart} is asking for hands. Her ship, the Contrary Mary, sails from Dryquay at two.",
+    "ask": "innkeeper",
+    "about": "the sand-sailor",
+    "says": "'Dryquay is south, where the road gives out into white sand,' says {who}. 'The Mary carries Wet Drusilla's ashes two days out across the Ebb, to be sung over. The Captain is short of hands.'",
+    "aim": "Go south to Dryquay, on the Ebb."
+   }
   },
   {
    "id": "overexall",
@@ -1283,7 +1437,14 @@
    "rumour": "'South, in the Summermark,' says {keeper}, 'there's a valley town called Orlane gone quiet. A red dragon took their abbey bell at midsummer, and three young fools went up the hill after it. Somebody heard them singing. Word from Dun Rì is that the succession is open and the Ash is advancing. Maelin Vale says the abbey bell is no trophy for a new king.'",
    "heard": "South in the Summermark lies Orlane, a valley of wild roses, and above it Saint Arda's ruined abbey, where the red dragon Avarrax keeps the town's stolen bell. The Rì's succession is open as the Ash advances. Maelin Vale says the abbey bell is no trophy for a new king.",
    "skyline": "a green valley with one black hill in it, and a roofless abbey on the hill that glows red even at noon",
-   "far": "a roofless abbey on a black hill holds a red glimmer even at noon, above a valley gone over to wild roses"
+   "far": "a roofless abbey on a black hill holds a red glimmer even at noon, above a valley gone over to wild roses",
+   "lead": {
+    "seen": "A woman on {heart} asks every traveller from the south after her son. He went up a hill after a dragon.",
+    "ask": "priest",
+    "about": "the woman's son",
+    "says": "'Orlane, in the Summermark to the south,' says {who}. 'A red dragon took their abbey bell at midsummer. Three young fools went up the hill after it, and were heard singing.'",
+    "aim": "Go south into the Summermark, to Orlane."
+   }
   },
   {
    "id": "cleave",
@@ -1308,7 +1469,14 @@
    "rumour": "'West, at the Cleave,' says {keeper}, 'the spiders' bridge has gone dead, and nobody can get the old midwife over to the far side, where there's a woman near her time. Word from Dun Rì is that the succession is open and the Ash is advancing. Hesper Lunn says the midwife and her patient cannot wait for the next Rì to mend the bridge.'",
    "heard": "West lies the Cleave, a gorge crossed by a road of spider-silk that nine great spiders keep, and the road is dead: they will not spin it again. The Rì's succession is open as the Ash advances. Hesper Lunn says the midwife and her patient cannot wait for the next Rì.",
    "skyline": "a black gorge in the high country, and a bridge across it of grey silk, hanging slack",
-   "far": "a road of grey silk hangs slack across a black gorge, and great shapes sit still on the hub at its middle"
+   "far": "a road of grey silk hangs slack across a black gorge, and great shapes sit still on the hub at its middle",
+   "lead": {
+    "seen": "A coil of grey silk as thick as a rope hangs from the shrine's door-ring.",
+    "ask": "priest",
+    "about": "the grey silk",
+    "says": "'Spiders' silk, from the Cleave out west,' says {who}. 'Their bridge has gone dead, and the old midwife cannot get over. A woman on the far side is near her time.'",
+    "aim": "Go west to the Cleave."
+   }
   },
   {
    "id": "pitchpass",
@@ -1335,7 +1503,14 @@
    "rumour": "'North, where the carriers' road gives up,' says {keeper}, 'there's a mule-yard at Stairfoot with a crate in it that hums. A mirror for the Star-Readers, they say, and Marta Vellacott wants hands to take it over the Cut. Word from Dun Rì is that the succession is open and the Ash is advancing; Marta says she will carry nothing for a king who counts nine people's work as eight spare.'",
    "heard": "North, where the carriers' road ends, lies Stairfoot under the Organ Stair. A mule train waits there to carry a humming mirror over the Cut to the Star-Readers. The Rì's succession is open as the Ash advances; Marta Vellacott will not carry for a king who spares people as he saves labour.",
    "skyline": "a mountain road in seven pale zigzags, and near the top a crack in the rock that sounds when the wind is up",
-   "far": "a mule train waits to carry a humming mirror over a pass whose rock plays in the wind"
+   "far": "a mule train waits to carry a humming mirror over a pass whose rock plays in the wind",
+   "lead": {
+    "seen": "A mule-driver on {heart} is buying fleeces, sixty of them. She says they are for packing a mirror.",
+    "ask": "merchant",
+    "about": "the mule-driver's fleeces",
+    "says": "'For Stairfoot, up north where the carriers' road gives up,' says {who}. 'Marta Vellacott takes a mirror over the Organ Stair from there, for the Star-Readers. She wants hands, and they say the crate hums.'",
+    "aim": "Go north to Stairfoot, under the Organ Stair."
+   }
   },
   {
    "id": "woadsel",
@@ -1362,7 +1537,14 @@
    "rumour": "'West, up under the Candle Ice,' says {keeper}, 'the dyers at Woadsel live on one hour of blue light at dusk, and for twelve days it has come up grey. Ludo Greaves, their blind vatman, says the hour has not gone, only gone somewhere. Word from Dun Rì is that the succession is open and the Ash is advancing.'",
    "heard": "West, under the Candle Ice, the dyers' town of Woadsel has lost the blue hour that colours its cloth, and its barges come on the fourth morning. The Rì's succession is open as the Ash advances; Ludo Greaves, who has never seen blue, has a word for whoever takes the crown.",
    "skyline": "a town in steaming terraces hung with lemon cloth, and west of it a long glacier shaped like a lens",
-   "far": "a town of dyers hangs its cloth to face a glacier, and waits for a colour that does not come"
+   "far": "a town of dyers hangs its cloth to face a glacier, and waits for a colour that does not come",
+   "lead": {
+    "seen": "A cloth-buyer on {heart} is unrolling a bolt of grey. He says it was paid for as blue.",
+    "ask": "merchant",
+    "about": "the cloth-buyer's grey bolt",
+    "says": "'Woadsel cloth, from under the Candle Ice out west,' says {who}. 'Their dyers live on one hour of blue light at dusk. For twelve days the hour has come up grey.'",
+    "aim": "Go west to Woadsel, under the Candle Ice."
+   }
   },
   {
    "id": "seventhdark",
@@ -1389,7 +1571,14 @@
    "rumour": "'West, beside a black mere,' says {keeper}, 'Selve puts out every light once in seven years, so the moths can rise from its meadow, and the blind lead strangers through it. Word from Dun Rì is that the succession is open and the Ash is advancing; Ilsabet Quard, who keeps the dark, says the Ash counts what is left in it.'",
    "heard": "West, beside a black mere, Selve puts out every light once in seven years so that the moths can rise from its meadow. The Rì's succession is open as the Ash advances; Ilsabet Quard, the Warden of the Dark, says the Ash counts what is left in the dark.",
    "skyline": "thirty chimneys beside a black mere, and behind them a pale green meadow with a bare hump in its middle",
-   "far": "a village beside a mere puts out every light for a night, and the blind lead the sighted through its meadow"
+   "far": "a village beside a mere puts out every light for a night, and the blind lead the sighted through its meadow",
+   "lead": {
+    "seen": "A blind man on {heart} is selling places at what he calls the Dimming. He takes the coin by its weight.",
+    "ask": "priest",
+    "about": "the blind man's Dimming",
+    "says": "'At Selve, beside a black mere out west,' says {who}. 'Once in seven years they put out every light so the moths can rise. The blind lead strangers through the dark, and this is the year.'",
+    "aim": "Go west to Selve, by the black mere."
+   }
   },
   {
    "id": "sennow",
@@ -1416,7 +1605,14 @@
    "rumour": "'Up past the last farm under the pass,' says {keeper}, 'there's a tarn at Sennow that goes flat one night a year and shows the sky a year on. Tegwen Corvane reads it. The Rì is building a lamp over it. Word from Dun Rì is that the succession is open and the Ash is advancing.'",
    "heard": "North, under a pass, the tarn at Sennow stills one night a year and shows next year's sky, and the Rì's lamp at the Gate will drown it. The Rì's succession is open as the Ash advances; Tegwen Corvane, the Reader of the Water, has a word for whoever is crowned.",
    "skyline": "a long dark tarn in a bowl of rock under a pass, and in the pass a stone drum in scaffolding",
-   "far": "a tarn under a pass shows next year's sky one night a year, and a lamp is being built over it"
+   "far": "a tarn under a pass shows next year's sky one night a year, and a lamp is being built over it",
+   "lead": {
+    "seen": "A star-chart is pinned inside the shrine's door, dated a year from now.",
+    "ask": "priest",
+    "about": "the star-chart",
+    "says": "'It was read at Sennow, up under the pass,' says {who}. 'One night a year their tarn goes flat and shows the sky a year on. Tegwen Corvane reads it, and the Rì is building a lamp over it.'",
+    "aim": "Go up past the last farm, to Sennow under the pass."
+   }
   },
   {
    "id": "ombry",
@@ -1447,6 +1643,13 @@
    "after": {
     "talk": "The talk in the taverns is of Ombry Steps in the west hills, and whether the moths came down. Everyone has an opinion. Nobody has been.",
     "told": "{keeper} hears you out about the scarp, the thorn, and the village's lights going out one window at a time. 'Seven years,' {keeper} says. 'My mother saw the last one from a cart, far off, and cried.' {keeper} sets a cup in front of you and names no price."
+   },
+   "lead": {
+    "seen": "A clerk from Dun Rì on {heart} is buying lamp-dust at any price. The merchant has none to sell.",
+    "ask": "merchant",
+    "about": "the clerk's lamp-dust",
+    "says": "'It comes from Ombry Steps, up in the hills,' says {who}. 'Once in seven years the lampmoths come down into their thorn. Their old Caller died at midwinter, and nobody knows how to ask them down.'",
+    "aim": "Go up into the hills, to Ombry Steps."
    }
   },
   {

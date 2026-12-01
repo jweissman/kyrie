@@ -40,6 +40,9 @@ describe('the town\'s leads', () => {
     // Nowhere else, and nothing of it before the first return: every lead line reads the meeting or what it set.
     expect(text.match(/_lead_sign at /g)?.length).toBe(led.length);
   });
+  it('gives every province of the country a lead', () => {
+    expect(Countries.provinces.filter(c => !c.lead).map(c => c.id)).toEqual([]);
+  });
   it('is terse: each says what is seen and what is told in a sentence or three, none chaining clause on clause', () => {
     for (const c of Countries.provinces.filter(x => x.lead)) {
       const l = c.lead!;
