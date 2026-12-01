@@ -65,7 +65,8 @@ for (const set of sets) {
       for (const spec of specs) {
         // Named by its words alone, as a feature file's scenario names it (Spec: its .kyr, Test: its words).
         it(spec.words, async () => {
-          await SpecPlay.run(spec, { campaign: AdventureSpecLint.campaign(set, spec)!, walks: set.walks, file });
+          await SpecPlay.run(spec, { campaign: AdventureSpecLint.campaign(set, spec)!, walks: set.walks, file,
+            openings: set.openings });
         }, 600000);
       }
     }

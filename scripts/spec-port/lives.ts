@@ -4,11 +4,14 @@ import { Unsayable } from './unsayable';
 // One life of an old spec, read statement by statement into the dialect's: how it began (its seed, its company), and
 // each play, roll, coin and claim (scripts/spec-port.ts).
 export interface Life {
-  seed: string; campaign?: string; party?: string; lines: string[]; told: number; dropped: number;
+  seed: string; campaign?: string; party?: string; lines: string[]; told: number; dropped: number; from?: string;
 }
+// An opening a helper of several statements stands for (OR-5760): its company and its plays.
+export interface PortOpening { party?: string; lines: string[] }
 export interface PortScope {
   claims: PortClaims; walks: Map<string, string[]>; walkNames: Map<string, string>; values: Record<string, unknown>;
   campaign: string; prefix: string; seed: string; adventure: string; walkFile: Record<string, string[]>;
+  openings: Map<string, PortOpening>; stem: string;
 }
 export class PortLives {
   readonly lives = new Map<string, Life>();
@@ -17,7 +20,8 @@ export class PortLives {
   private static readonly some = new RegExp('^\\w+\\.choices\\(\\)\\.some\\(c => (?:\\/(\\^Pack)\\/\\.test\\(c\\.full\\) && )?\\/(.+?)\\/i?\\.test\\(c\\.(label|full)\\)\\)$');
   constructor(readonly scope: PortScope) {}
   statement(text: string): void {
-    const s = text.replace(/^(\s*\/\/[^\n]*(\n|$))+/, '').trim();
+    // A curried helper called whole (await talked('a')()) is the helper called.
+    const s = text.replace(/^(\s*\/\/[^\n]*(\n|$))+/, '').trim().replace(/^((?:const|let)\s+\w+\s*=\s*await\s+\w+\([^()]*\))\(\)$/, '$1');
     if (!s) { return; }
     const begun = /^(?:const|let)\s+(\w+)\s*=\s*await\s+([\w.]+)\(([\s\S]*)\)$/.exec(s);
     if (begun) { this.begin(begun[1]!, begun[2]!, PortClaims.split(begun[3]!)); return; }
@@ -27,6 +31,20 @@ export class PortLives {
       return;
     }
     if (s.startsWith('expect(')) { this.expect(s); return; }
+    // Several marks in one (const from = j.taken.length, w = j.watch()).
+    const several = /^const\s+([\s\S]+)$/.exec(s);
+    const declared = several ? PortClaims.split(several[1]!) : [];
+    if (declared.length > 1 && declared.every(d => /^\w+\s*=[^=]/.test(d))) {
+      for (const d of declared) { this.statement(`const ${d}`); }
+      return;
+    }
+    // Where the page stands, for the words told since (const from = j.taken.length: Mark page.).
+    const paged = /^const\s+(\w+)\s*=\s*(\w+)\.taken\.length$/.exec(s);
+    if (paged && this.lives.has(paged[2]!)) {
+      this.marks.set(paged[1]!, 'page');
+      this.lives.get(paged[2]!)!.lines.push('Mark page.');
+      return;
+    }
     // A measure marked, for a claim of how it changes (const g0 = City.gold(j)).
     const marked = /^const\s+(\w+)\s*=\s*([\s\S]+)$/.exec(s);
     const who = marked && [...this.lives.keys()].find(n => new RegExp(`\\b${n}\\b`).test(marked[2]!));
@@ -54,6 +72,7 @@ export class PortLives {
       this.act(this.lives.get(name)!, 'play', PortClaims.split(then[3]!));
       return;
     }
+    if (this.scope.claims.helpers.get(how)?.block) { this.open(name, how, args); return; }
     const life: Life = { seed: this.scope.seed, lines: [], told: 0, dropped: 0 };
     if (how === 'City.start' || how === 'Reach.start' && !args.length) {
       life.seed = (how === 'City.start' ? this.at(args, 0) : undefined) ?? life.seed;
@@ -71,6 +90,29 @@ export class PortLives {
       if (args[0]) { life.party = `${(this.value(args[0]) as string[]).join(', ')} at level ${this.at(args, 1) ?? 4}`; }
     } else { throw new Unsayable(`a life begun some other way: ${how}`); }
     this.lives.set(name, life);
+  }
+  // A life begun by a helper of several statements: the helper played as a life of its own, its plays an opening of
+  // the file's (the same plays, the same opening), and the life begun from it on its seed, with its company where the
+  // opening's is not its own.
+  private open(name: string, how: string, args: string[]): void {
+    const body = PortClaims.split(PortClaims.decomment(this.scope.claims.inline(how, args)!), ';');
+    const first = /^(?:const|let)\s+(\w+)\s*=\s*await\s+([\w.]+)\(([\s\S]*)\)$/.exec(body[0] ?? '');
+    const back = /^return\s+(\w+)$/.exec(body.at(-1) ?? '');
+    if (!first || back?.[1] !== first[1]) { throw new Unsayable(`a helper that does not begin and return a life: ${how}`); }
+    const inner = new PortLives(this.scope), me = first[1]!;
+    inner.begin(me, first[2]!, PortClaims.split(first[3]!));
+    for (const st of body.slice(1, -1)) { inner.statement(st); }
+    const sub = inner.lives.get(me)!;
+    if (sub.from || sub.lines.some(l => !/^(Play|Roll|Coin|Fight) /.test(l))) { throw new Unsayable(`a helper that claims: ${how}`); }
+    const same = [...this.scope.openings].find(([, o]) => o.lines.join() === sub.lines.join()
+      && (o.party === sub.party || !!sub.party));
+    let id = same?.[0] ?? `${this.scope.stem.replace(/-/g, '_')}_${how}`;
+    for (let n = 2; !same && this.scope.openings.has(id); n++) { id = `${this.scope.stem.replace(/-/g, '_')}_${how}_${n}`; }
+    if (!same) { this.scope.openings.set(id, { lines: sub.lines, ...sub.party ? { party: sub.party } : {} }); }
+    const party = this.scope.openings.get(id)!.party;
+    this.lives.set(name, { seed: sub.seed, lines: [], told: 0, dropped: 0, from: id,
+      ...sub.campaign ? { campaign: sub.campaign } : {},
+      ...sub.party && sub.party !== party ? { party: sub.party } : {} });
   }
   private at(args: string[], i: number): string | undefined {
     return args[i] !== undefined ? String(this.value(args[i]!)) : undefined;
@@ -127,6 +169,8 @@ export class PortLives {
     const once = /^[\w.]+\.page\.match\(\/(.+)\/g\)\?\.length$/.exec(inner.trim());
     if (once && matcher === 'toBe' && v === '1' && !not) { return `told once ${JSON.stringify(c.words('toMatch', `/${once[1]}/`))}`; }
     const matches = /^[\w.]+\.(matches|find|offers)\(([\s\S]*)\)(\.length)?$/.exec(inner.trim());
+    const later = this.later(inner.trim(), { not, matcher, v });
+    if (later) { return later; }
     if (matches) {
       const label = String(this.value(matches[2]!));
       return this.choice({ how: matches[1]!, label, length: !!matches[3], not }, matcher, v);
@@ -159,6 +203,40 @@ export class PortLives {
     const bound = { toBeGreaterThan: '>', toBeGreaterThanOrEqual: '>=', toBeLessThan: '<', toBeLessThanOrEqual: '<=' }[matcher];
     if (bound && /^-?\d+$/.test(v) && !not) { return `${c.measure(inner)} ${bound} ${v}`; }
     throw new Unsayable(`an expectation the dialect has no words for: expect(${inner.slice(0, 60)}).${matcher}(${v.slice(0, 40)})`);
+  }
+  // The claims the dialect came to say later (OR-5761): a count of choices, someone nowhere, the warning a grave act
+  // asked, words told since a mark, a bound on a measure's change since its mark.
+  private later(inner: string, { not, matcher, v }: { not: boolean; matcher: string; v: string }): string | undefined {
+    const c = this.scope.claims, matches = /^[\w.]+\.(matches|find|offers)\(([\s\S]*)\)(\.length)?$/.exec(inner);
+    // A count of choices (OR-5761).
+    if (matches?.[1] === 'matches' && matches[3] && matcher === 'toBe' && /^\d+$/.test(v) && Number(v) > 1 && !not) {
+      return `${v} choices ${JSON.stringify(String(this.value(matches[2]!)))}`;
+    }
+    // Someone nowhere (OR-5761): no place holds them.
+    const where = /^\w+\.at\(([\s\S]*)\)$/.exec(inner);
+    if (where && (matcher === 'toBeUndefined' || matcher === 'toBeDefined') && !not) {
+      return `count(at(${c.arg(where[1]!)}, ?place)) ${matcher === 'toBeUndefined' ? '==' : '>'} 0`;
+    }
+    // The warning a grave act asked (OR-5761).
+    if (/^\w+\.taken\.at\(-1\)!?\.grave$/.test(inner) && matcher === 'toContain' && !not) {
+      return `asked ${JSON.stringify(c.words(matcher, v))}`;
+    }
+    // Words told since the page was marked (OR-5761), through a helper of the file's (text(j, from)) or not.
+    const call = PortClaims.call(inner), via = call && c.inline(call.callee, call.args);
+    const lately = /^City\.(said|pages)\(\w+,\s*(\w+)\)(\.toLowerCase\(\))?$/.exec((via ?? inner).trim());
+    if (lately && this.marks.get(lately[2]!) === 'page' && !lately[3] && (matcher === 'toContain' || matcher === 'toMatch')) {
+      return `${not ? 'not ' : ''}told since ${JSON.stringify(c.words(matcher, v))}`;
+    }
+    if (lately && /^[a-z]\w*$/i.test(lately[2]!) && this.marks.get(lately[2]!) !== 'page') {
+      throw new Unsayable(`words told since a step not marked: ${inner.slice(0, 60)}`);
+    }
+    // A bound on a measure's change since its mark (j.minutes() - before >= 180).
+    const change = /^([\s\S]+?)\s*-\s*(\w+)$/.exec(inner);
+    const bounded = { toBeGreaterThan: '>', toBeGreaterThanOrEqual: '>=', toBeLessThan: '<', toBeLessThanOrEqual: '<=' }[matcher];
+    if (change && bounded && /^\d+$/.test(v) && !not && this.marks.get(change[2]!) === c.measure(change[1]!)) {
+      return `measure ${c.measure(change[1]!)} ${bounded} ${v} more`;
+    }
+    return undefined;
   }
   private choice(of: { how: string; label: string; length: boolean; not: boolean }, matcher: string,
     v: string): string {

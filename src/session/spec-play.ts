@@ -1,21 +1,34 @@
-import type { AdventureSpec, SpecClaim, SpecStep } from 'kyr-lang';
+import type { AdventureSpec, Bound, SpecClaim, SpecOpening, SpecStep } from 'kyr-lang';
 import { Journey } from './journey';
 
 // An adventure's spec played (AdventureSpecs; doc/design/direction-2026-12-01-authoring.md, "Specs that belong to their
 // adventure"): its campaign begun on its seed, the walks it comes from played, then each statement in turn. A claim
 // that does not hold throws, naming the spec, its line and what was found instead; a spec passes by coming to its
-// end.
-export interface SpecGround { campaign: string; walks: Record<string, string[]>; file: string }
+// end. A spec begun `from` an opening of its folder (OR-5760) takes its company, unless it says its own, and its plays.
+export interface SpecGround {
+  campaign: string; walks: Record<string, string[]>; file: string; openings?: Record<string, SpecOpening>;
+}
 export class SpecPlay {
   // Each measure's figure as it was marked.
   private readonly marks = new Map<string, number>();
+  // Where the page stood when it was marked (Mark page.), for the words told since.
+  private since = 0;
   private constructor(readonly spec: AdventureSpec, readonly ground: SpecGround, readonly journey: Journey) {}
   static async run(spec: AdventureSpec, ground: SpecGround): Promise<Journey> {
     // A company of its own, where it says one: each member named by calling and place (warrior0, cleric1).
-    const party = spec.party?.map((m, i) => ({ name: `${m.classId}${i}`, raceId: m.raceId, classId: m.classId,
-      ...m.level !== undefined ? { level: m.level } : {} }));
-    const play = new SpecPlay(spec, ground, await Journey.start(ground.campaign, spec.seed, party ? { party } : {}));
-    await play.journey.play(...spec.from.flatMap(w => play.walk(w)));
+    const opening = spec.from.map(f => ground.openings?.[f]).find(o => o?.party);
+    const party = (spec.party ?? opening?.party)?.map((m, i) => ({ name: `${m.classId}${i}`, raceId: m.raceId,
+      classId: m.classId, ...m.level !== undefined ? { level: m.level } : {} }));
+    return SpecPlay.on(spec, ground, await Journey.start(ground.campaign, spec.seed, party ? { party } : {}));
+  }
+  // A spec's openings, walks and statements played on a journey already begun.
+  static async on(spec: AdventureSpec, ground: SpecGround, journey: Journey): Promise<Journey> {
+    const play = new SpecPlay(spec, ground, journey);
+    for (const f of spec.from) {
+      const begun = ground.openings?.[f];
+      if (!begun) { await play.journey.play(...play.walk(f)); continue; }
+      for (const step of begun.steps) { await play.step(step); }
+    }
     for (const step of spec.steps) { await play.step(step); }
     return play.journey;
   }
@@ -31,7 +44,8 @@ export class SpecPlay {
       case 'fight': await j.fight(step.step); return;
       case 'roll': j.roll(step.die === 'free' ? undefined : step.die); return;
       case 'coin': j.coin(step.amount); return;
-      case 'mark': this.marks.set(SpecPlay.key(step), j.measure(step.name, ...step.args)); return;
+      case 'mark': this.marks.set(SpecPlay.key(step), this.measure(step)); return;
+      case 'page': this.since = j.taken.length; return;
       case 'expect': this.claim(step.claim); return;
     }
     // A statement this player does not know is a failure, never a pass.
@@ -50,18 +64,36 @@ export class SpecPlay {
       }
       case 'told': {
         // Told once: on the page just once (the module's words for a step are its page's too).
-        const said = SpecPlay.straight(claim.once ? j.page : this.told());
+        const said = SpecPlay.straight(claim.once ? j.page : this.told(claim.since ? this.since : 0));
         const times = SpecPlay.times(said, SpecPlay.straight(claim.words));
         if (claim.once ? times !== 1 : (times > 0) !== claim.told) {
-          throw this.failure(`"${claim.words}" is told ${times} times; the page told:\n${this.told().slice(-1500)}`);
+          throw this.failure(`"${claim.words}" is told ${times} times${claim.since ? ' since the mark' : ''}; the page told:\n${
+            this.told(claim.since ? this.since : 0).slice(-1500)}`);
         }
         return;
       }
       case 'measure': {
-        const figure = j.measure(claim.name, ...claim.args), mark = this.marks.get(SpecPlay.key(claim));
+        const figure = this.measure(claim), mark = this.marks.get(SpecPlay.key(claim));
         if (claim.change && mark === undefined) { throw this.failure(`${SpecPlay.key(claim)} was never marked`); }
         const want = !claim.change ? claim.value : mark! + (claim.change === 'more' ? claim.value : -claim.value);
-        if (figure !== want) { throw this.failure(`${SpecPlay.key(claim)} is ${figure}, not ${want}`); }
+        if (!SpecPlay.bound(figure, claim.bound, want)) {
+          throw this.failure(`${SpecPlay.key(claim)} is ${figure}, not ${claim.bound ?? ''}${claim.bound ? ' ' : ''}${want}`);
+        }
+        return;
+      }
+      case 'choices': {
+        const n = j.matches(claim.label).length;
+        if (n !== claim.count) {
+          throw this.failure(`${n} choices "${claim.label}", not ${claim.count}; the page offers: ${j.choices().map(c => c.label).join(' | ')}`);
+        }
+        return;
+      }
+      case 'asked': {
+        // The warning a grave act asked before it was done: the last step's.
+        const grave = SpecPlay.straight(j.taken.at(-1)?.grave ?? '');
+        if (!grave.includes(SpecPlay.straight(claim.words))) {
+          throw this.failure(`the last step asked ${grave ? `"${grave}"` : 'nothing'}, not "${claim.words}"`);
+        }
         return;
       }
       case 'holds':
@@ -70,8 +102,22 @@ export class SpecPlay {
     }
     throw this.failure(`no claim ${(claim as { kind: string }).kind}`);
   }
-  // What the player was told: each step's page, and the words the module wrote for it.
-  private told(): string { return this.journey.taken.map(t => `[${t.label}] ${t.page} ${t.told}`).join('\n'); }
+  // What the player was told: each step's page, and the words the module wrote for it (since a step, if one is given).
+  private told(from = 0): string { return this.journey.taken.slice(from).map(t => `[${t.label}] ${t.page} ${t.told}`).join('\n'); }
+  // A measure's figure: `minutes` alone is the clock's, in minutes (the watch's ten and the readout's own).
+  private measure(m: { name: string; args: string[] }): number {
+    return m.name === 'minutes' && !m.args.length ? this.journey.minutes() : this.journey.measure(m.name, ...m.args);
+  }
+  private static bound(figure: number, bound: Bound | undefined, want: number): boolean {
+    switch (bound) {
+      case '>=': return figure >= want;
+      case '<=': return figure <= want;
+      case '>': return figure > want;
+      case '<': return figure < want;
+      case '!=': return figure !== want;
+      default: return figure === want;
+    }
+  }
   private static key(m: { name: string; args: string[] }): string { return `${m.name}(${m.args.join(', ')})`; }
   private static times(text: string, words: string): number { return words ? text.split(words).length - 1 : 0; }
   private failure(message: string): Error {

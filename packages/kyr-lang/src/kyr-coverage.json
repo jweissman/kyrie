@@ -25,7 +25,8 @@
     "semantic": {"tier": "tooling", "by": ["packages/kyr-lang/src/semantic-record.ts"]},
     "stagings": {"tier": "host-only", "by": ["src/campaign/staged-situations.ts", "src/campaign/module-bundle.ts"]},
     "sites": {"tier": "tooling", "by": ["packages/kyr-lang/src/symbol-table.ts"]},
-    "specs": {"tier": "tooling", "by": ["packages/kyr-lang/src/adventure-specs.ts", "src/cli/adventure-spec-lint.ts"], "note": "an adventure's own specs, played by test/adventures.test.ts (SpecPlay); nothing installs them"}
+    "specs": {"tier": "tooling", "by": ["packages/kyr-lang/src/adventure-specs.ts", "src/cli/adventure-spec-lint.ts"], "note": "an adventure's own specs, played by test/adventures.test.ts (SpecPlay); nothing installs them"},
+    "openings": {"tier": "tooling", "by": ["packages/kyr-lang/src/adventure-specs.ts", "src/cli/adventure-spec-lint.ts"], "note": "the openings an adventure's specs begin from (OR-5760), played by SpecPlay; nothing installs them"}
   },
   "Operator": {
     "searchPlace": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/presentation/action-presentation.ts"]},
