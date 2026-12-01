@@ -1,0 +1,85 @@
+// The Late Thunder, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md, "Specs that
+// belong to their adventure"): a thunder eleven years late walks down the Long Field and reaches Brattle green on the
+// third evening. Each ending is a spec of its own. Its walks are specs/walks.json. Ported from the branch's
+// test/latethunder.test.ts.
+Module latethunder_thunder "The Late Thunder, the thunder" {
+  Spec arrival "is played from the road to the green, where a woman sits with her back to the village" seed latethunder
+    from arrive {
+    Expect at(party, green).
+    Expect told "Gert Mirelow".
+  }
+
+  Spec laugh "hears a girl laughing at the edge of the front, and only then does Drice say what he hears"
+    seed latethunder from arrive, field {
+    Expect no choice "Tell Drice you have listened".
+    Play "Listen at it".
+    Expect knows(party, laugh_known).
+    Play "Tell Drice you have listened".
+    Expect knows(party, words_known) and driceSpoke(party).
+  }
+
+  Spec oak "shows the girl in the standing light at the top of the Rise" seed latethunder from arrive, field {
+    Play "To the Hanging Oak".
+    Expect knows(party, bease_held).
+  }
+
+  Spec tea_on "answers the thunder: Drice tells his mother, she calls, and Bease comes down" seed latethunder
+    from arrive, field, drice, gert_drice, evert {
+    Expect gertWilling(party) and evertStopped(party).
+    Play "=day 3 16:00", "Stand with Gert at the edge of the green".
+    Expect reached(tea_on) and at(bease, green).
+    Expect told "Did I miss it?".
+  }
+
+  Spec persuaded "answers the thunder too when the company has stood in the front itself and talks Gert round"
+    seed latethunder from arrive, field {
+    Roll pass.
+    Play "Step a yard into the front".
+    Expect knows(party, words_known) and not driceSpoke(party).
+    Roll pass.
+    Play "To Brattle green", "Talk to Gert", "Tell Gert that you have stood".
+    Expect gertWilling(party).
+    Play "=day 3 16:00", "To the Long Field", "Haul the wool-wall down", "To Brattle green",
+      "Stand with Gert at the edge of the green".
+    Expect reached(tea_on).
+  }
+
+  Spec bell_taken "rings the thunder into a bell the Ash takes away, Tarlow untold" seed latethunder
+    from arrive, field {
+    Play "Listen at it", "To Brattle green".
+    Play hawin, evert.
+    Expect hawinWilling(party).
+    Play "=day 3 16:00", "Into St Merewen's belfry", "Cut the sack from Great Tuesday".
+    Expect reached(bell_taken) and at(bease, green).
+  }
+
+  Spec hawin_waits "refuses to ring until Hawin has been told what is in the thunder" seed latethunder from arrive {
+    Play "Into St Merewen's belfry", "Talk to Hawin", "Ask Hawin about the bell", "Ask Hawin to ring Great Tuesday".
+    Expect not hawinWilling(party) and knows(party, hawin_asks).
+  }
+
+  Spec bell_kept "keeps the bell from the Ash when Tarlow has been told it is a girl" seed latethunder
+    from arrive, field, drice {
+    Play "Tell Tarlow the thunder is".
+    Expect tarlowSatisfied(party).
+    Play hawin, evert.
+    Play "=day 3 16:00", "Into St Merewen's belfry", "Cut the sack from Great Tuesday".
+    Expect reached(bell_kept).
+  }
+
+  Spec walled "raises Evert's wool by the third noon, and the wall holds the thunder with the girl still in the light"
+    seed latethunder from arrive {
+    Play "=day 3 13:00".
+    Expect state(wall, built).
+    Play "=day 3 19:00".
+    Expect reached(walled) and not freed(party).
+  }
+
+  Spec stood_down "leaves the wool in the mill when Evert has his doubts and the thunder is to be answered"
+    seed latethunder from arrive, field, drice, gert_drice {
+    Play "Into Ashgrove's mill", "Talk to Evert", "Tell Evert a girl is laughing".
+    Expect evertStopped(party).
+    Play "=day 3 13:00".
+    Expect not state(wall, built).
+  }
+}

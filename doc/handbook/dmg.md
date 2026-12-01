@@ -3803,6 +3803,15 @@ The worlds that ship with the game.
 
 > In the western hills there is a house twelve times the size of a house, shut three hundred years; people of your own size have lived in its walls all that time, having come in by the letterbox. Four days ago the giantess who owns it came home to die. Her companion has put up a notice in the village on the doorstep: WANTED, A RATCATCHER.
 
+### The Late Thunder
+
+*Kyr* · `campaign:latethunder`
+
+- Regions and sites: latethunder
+- Kits placed: —
+
+> Eleven years ago lightning struck an oak above Brattle and its thunder never came. It has been walking down the Long Field since, a yard a day, and it reaches the green on the third evening. Find out what it is, and decide what the village does when it arrives.
+
 ### The Mild Intention
 
 *Kyr* · `campaign:leaven`

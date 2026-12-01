@@ -374,6 +374,7 @@ plan. The core city retains a costly fallback for each job, so the siege cannot 
 | the Reply country — Ines Larkin | Keeps the Rim's custom in the besieged city: what is said on the walls is answered, never forestalled, so a promise to the city comes back to the one who made it. If her word was never sent, she says it herself, at the gate, to nobody. |
 | Haywad on the Sellow — Edda Wendle | Marshals the doorways of the inner city on the night the Ash comes through: hold, or walk with it, never run. If she never left her own step, she marshals from it, and the gate nearest it is the one that holds. |
 | the Hexam Slakes — Nan Ibb | Asks which way the siege's lamps are hung before the relief comes in the dark: the young follow the light. If the Winnard's lamps went landward, she says what the buckets were for. |
+| the Brattle Cleugh — Hawin Ashgrove | Lays his palm on the north wall's stones and hears the Ash's sappers under it before anyone sees them: a wall that listens needs no bell. If Great Tuesday went south to the Ash, he knows her note when she is rung at the gate, and says whose word is in it. |
 | Ullamar country — Avert Maugh | Brings a crock of the shared Mother to feed the besieged, and tells the claimants that a thing kept for one house dies of the keeping. If the Mother died on the Pan, the crock he brings is the Weatherwife's, and he says so. |
 
 ### The second bell: the offer that almost works

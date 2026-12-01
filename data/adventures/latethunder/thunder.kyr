@@ -1,0 +1,88 @@
+Module latethunder "The Late Thunder" {
+  Relation gertWilling(group). Relation hawinWilling(group). Relation evertDoubts(group). Relation evertStopped(group).
+  Relation driceSpoke(group). Relation answered(group). Relation rungOut(group). Relation tarlowSatisfied(group). Relation freed(group). Relation broke(group).
+
+  Query woolWalled() means state(wall, built).
+  Query dusk3() means day(clock) >= 4 or (day(clock) == 3 and hour(clock) >= 18).
+
+  Kind lt_wax "a plug of hush-wax" is treasure worth 3 weighing 1 described "A plug of tallow-coloured wax, warm from a thumb. It is meant for one ear.".
+
+  // ── The front ───────────────────────────────────────────────────────────────────────────────────────────────────
+  Thing front_edge "the edge of the late thunder" at long_field {
+    Wonder natural unique for aesthetic, spiritual, scientific "A sound that has not arrived: a standing wall of stillness the height of a barn, walking down a field a yard at a time, laying the barley over in front of it and leaving it upright behind.".
+    State standing "The edge of the late thunder stands across the field as a line where the barley stops moving.".
+    Tries listening.
+  }
+  Observe edge_listened near front_edge when tried(front_edge, listening) "You put your ear to the stillness. It is not a roar. Far down inside it, small and bright, held down like something at the bottom of a barrel, a girl is laughing." teaches laugh_known.
+
+  Rule front_arrives when day(clock) == 3 and hour(clock) >= 15 and not woolWalled() and at(front_edge, long_field) {
+    Retract at(front_edge, long_field). Assert at(front_edge, green).
+  }
+
+  Action step_in_waxed(actor: group) "Step a yard into the front, wax in one ear, and listen" {
+    Requires able(actor) and company(actor) and holding(actor, lt_wax) and not knows(actor, words_known) and ((at(actor, long_field) and at(front_edge, long_field)) or (at(actor, green) and at(front_edge, green))).
+    Time 60 minutes.
+    Resolve check(actor, brawn, dc_fair).
+    On success { Spend lt_wax from actor. Assert knows(actor, words_known). }
+    Result "The silence takes you by the whole body, like a river. With one ear stopped the other hears alone, and what it hears is one word, said by a girl in the middle of a laugh. Coming! You come out of the line on your knees, grinning like a fool.".
+    Otherwise "The stillness will not hold you. You come out of it on your own feet, with the wax in your ear and the world humming, and the hour gone. You did not hear a word.".
+  }
+  Action step_in(actor: group) "Step a yard into the front and listen, bare-eared" {
+    Requires able(actor) and company(actor) and not holding(actor, lt_wax) and not knows(actor, words_known) and ((at(actor, long_field) and at(front_edge, long_field)) or (at(actor, green) and at(front_edge, green))).
+    Time 120 minutes.
+    Resolve check(actor, brawn, dc_hard).
+    On success { Assert knows(actor, words_known). }
+    Result "The silence takes you by the whole body, like a river, and for an hour you hear nothing except, once, from the other side of your own head, a girl's voice in a laugh. Coming! You are taken out by Drice, by the collar, and your ears will not be good until morning.".
+    Otherwise "You stand in the stillness until you can no longer tell your own pulse from it, and walk out again with nothing but a headache. The hours are gone. You did not hear a word.".
+  }
+
+  // ── The wool ────────────────────────────────────────────────────────────────────────────────────────────────────
+  Thing wall "the wool-wall across the Neck" at long_field {
+    State staked "Evert's carters have set out stakes and a line across the Neck, forty yards, and left a heap of rope. The wool is in the mill, ready.".
+    State built "A wall of grey wool bales, head-high, bound with rope, bars the Neck.".
+    State pulled "The wool lies in a long tumbled drift across the Neck where the bales were hauled down, and the rope is cut.".
+    Change pull "Haul the wool-wall down, bale by bale" from built to pulled.
+  }
+  Rule wall_raised when day(clock) == 3 and hour(clock) >= 12 and state(wall, staked) and not evertStopped(party) { Assert state(wall, built). }
+  Observe wall_muttering at long_field when state(wall, built) and dusk3() "Behind the wool, from very far in, comes a small sound, as of someone saying a word to the inside of a pillow.".
+  Observe mill_emptied at mill_floor when state(wall, built) "The mill is half empty. The bales are gone from the rafters and the floor is a swept grey space. Evert sits in it with his hands between his knees.".
+
+  // ── The answer ──────────────────────────────────────────────────────────────────────────────────────────────────
+  Action call_tea(actor: group) "Stand with Gert at the edge of the green as she calls" {
+    Speaker gert.
+    Requires able(actor) and company(actor) and at(actor, green) and at(gert, green) and gertWilling(party) and at(front_edge, green) and not answered(party) and not rungOut(party).
+    Time 10 minutes.
+    On success { Assert answered(party). Assert freed(party). Retract at(front_edge, green). Assert at(bease, green). }
+    Result "Gert Mirelow stands up and walks to the place where the grass stops being a lawn. She puts both hands to her mouth. 'Down, you weather-hen,' she calls up the dale, in the voice that once fetched a hill. 'Tea's on.'".
+  }
+  // Left to break on the village, it breaks it: the green's windows and the mill-wheel stay broken (the ending had
+  // said so in its words alone).
+  Rule arrival_frees when dusk3() and not woolWalled() and not freed(party) and at(front_edge, green) {
+    Assert freed(party). Assert broke(party). Retract at(front_edge, green). Assert at(bease, green).
+  }
+  Observe green_broken at green when broke(party) "Every window on the green is out. Glass lies in the grass under the washing-lines, and nobody has swept it, because nobody can hear the broom.".
+  Observe mill_broken at mill_floor when broke(party) "The great wheel hangs cracked on its axle, and the race has gone through the cellar. Evert's wool stands in the wet.".
+
+  // ── Objectives ─────────────────────────────────────────────────────────────────────────────────────────────────
+  Objective what_walks when not knows(party, laugh_known) and not freed(party) toward long_field "A thunder eleven years late is walking down the Long Field to Brattle green. Find out what it is before the third evening.".
+  Objective gert_call when knows(party, words_known) and not gertWilling(party) and not freed(party) toward green "The thunder says Coming. Gert Mirelow, on the green, is the one who has to be told.".
+  Objective ring_her_in when hawinWilling(party) and not freed(party) toward ringing_chamber "Hawin Ashgrove will ring Great Tuesday when the front reaches the green.".
+
+  Milestone lt_ms_laugh "heard what is inside the late thunder" worth 40 when knows(party, laugh_known).
+  Milestone lt_ms_words "learned what the thunder says" worth 60 when knows(party, words_known).
+  Milestone lt_ms_halves "learned why the light still stands" worth 60 when knows(party, twin_halves).
+  Milestone lt_ms_freed "got Bease Mirelow down off the Rise" worth 150 when freed(party) and (answered(party) or rungOut(party)).
+  Milestone lt_ms_answered "answered the thunder" worth 100 when answered(party).
+
+  // ── Endings ────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ending tea_on "Tea's On" when answered(party)
+    "What comes down the field is not loud. The grass leans, the washing leans, the sack on the bell sags and slides off; and out of the still air, a yard above the ground and in no hurry, a girl says Coming! and laughs. It goes through Brattle like a hand through hair. Every cup on every sill rings once. On Cairn Rise the white bar thins as a candle does when somebody finally comes in with the lamp, and a barefoot girl who has been falling out of an oak for eleven years lands on the grass and says, as her first words, 'Did I miss it?' She is down by dusk. Drice has to tell her how long. He does it badly, standing in the road, and is taller than she is, which does not help. Gert Mirelow does not move from the edge of the green until she is there. The dale, which has not heard itself laugh in eleven years, tries it, and finds that it still can. Doors slam up and down the Cleugh for an hour. Nobody minds. By midnight the Dry Ear has put the felt back on the stools, out of habit, and taken it off again.".
+  Ending bell_kept "Great Tuesday" when rungOut(party) and tarlowSatisfied(party)
+    "The bell takes it. For a long minute Great Tuesday sounds a note that every hearer says afterward was their own name, and the sound goes into her like water into a jar, and stays, and she hangs quiet. Bease Mirelow walks down off the Rise, laughing at the inside of her own head, to a mother who has not heard a word of it and who knows her anyway. Hawin Ashgrove lies in the belfry on his back, weeping and grinning, the only man in the Cleugh who heard the whole thing and the only one who was waiting. Cosmo Tarlow writes to the Board that Great Tuesday is a bell, and goes home down the Cleugh road on foot. In windy weather, since, the bell hums a word to herself, quite softly, and Hawin says that is only the beam. Nobody argues. Gert calls her daughter in to tea at the proper hour, and the whole hill answers.".
+  Ending bell_taken "The Bell Goes to Dun Rì" when rungOut(party)
+    "The bell takes it, and Bease Mirelow comes down off the Rise laughing, to a mother who hears nothing, and knows her anyway. Hawin Ashgrove lies on the belfry floor and is the happiest man in the Cleugh until spring, when Cosmo Tarlow's cart comes up the road with the Board's draft and a great deal of straw. Nobody is able to say that it is a theft. The parish takes the money. Great Tuesday goes down the dale on her side, in the straw, humming, and what she is asked to do at a wall in the south nobody in Brattle ever hears. Hawin, who feels the floor, says she was still saying the word, the whole road down.".
+  Ending walled "The Wool" when dusk3() and woolWalled()
+    "At dusk the wall holds. The front comes down the Long Field, leans on forty yards of fleece, and lies down in it. Nothing breaks. In the mill-race the wheel goes round as it has always gone. Over the wool, for a long time, there is the sound of a word being said to the inside of a pillow, over and over, patient, and under it the faint laugh. On Cairn Rise the white bar stands as it stood. Gert Mirelow sits on the bench as before, two cups beside her, and nobody speaks to her of it. Evert Ashgrove brings his wool-carts home after a week, and puts the cart-horse to the empty mill, and does not come into the village. Drice goes up the field every morning with his mallet and sits against the bales. He does not peg them. He says it is only that they are warm.".
+  Ending arrived "The Late Thunder" when dusk3()
+    "At dusk it comes down on Brattle all at once: the end of eleven years of held breath. Windows go from every house on the green. The mill-wheel cracks on its axle and the race goes through the cellar. Everyone hears it; no one is ready for it. Inside the roar, quite small, a girl says Coming! and nobody is there to hear her say it. Up on Cairn Rise the white bar lets go of the oak, and a barefoot girl lands on the grass, deaf as a stone, with her hands over her ears and her mouth still wide in the laugh. She walks down the field in the dusk. Gert Mirelow, deaf as well, sees her halfway, and the two of them stand in the road and say nothing in the only way the whole village has left. The Cleugh will not hear properly for a month. The rooks come back before anyone else does.".
+}

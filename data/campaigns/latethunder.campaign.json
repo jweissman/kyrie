@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Late Thunder",
+  "pitch": {
+    "heading": "The Late Thunder",
+    "text": "Eleven years ago lightning struck an oak above Brattle and its thunder never came. It has been walking down the Long Field since, a yard a day, and it reaches the green on the third evening. Find out what it is, and decide what the village does when it arrives."
+  },
+  "modules": [
+    {
+      "id": "latethunder",
+      "bundle": "../adventures/latethunder/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}
