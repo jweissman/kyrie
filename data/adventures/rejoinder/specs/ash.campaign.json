@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Rejoinder (the Ash's count begun)",
+  "modules": [
+    { "id": "rejoinder", "bundle": "../module.json" },
+    { "id": "rejoinderash", "bundle": "ash/module.json" }
+  ],
+  "party": [
+    { "name": "Tester", "raceId": "elf", "classId": "ranger", "backgroundId": "hunter" }
+  ]
+}

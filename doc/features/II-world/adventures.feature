@@ -513,14 +513,12 @@ Feature: Adventures and their endings
     When: M22-beta, World
 
   Scenario: is the sea's from the Return: one caught is thrown up on the Rise, the Shell Road drowned, a boat to the quay
-    Spec: test/dryfleet.test.ts
-    In: The Sea Is Late mended at integration
+    Spec: data/adventures/dryfleet/specs/mended.kyr
     Test: is the sea's from the Return: one caught is thrown up on the Rise, the Shell Road drowned, a boat to the quay
 
-  Scenario: teaches what its talk tells: Orlo's mark eases the ride, Sloe's crabs are a sign, Skellow's shame opens him
-    Spec: test/dryfleet.test.ts
-    In: The Sea Is Late mended at integration
-    Test: teaches what its talk tells: Orlo's mark eases the ride, Sloe's crabs are a sign, Skellow's shame opens him
+  Scenario: teaches what its talk tells: Sloe's crabs are a sign, Skellow's shame opens him
+    Spec: data/adventures/dryfleet/specs/mended.kyr
+    Test: teaches what its talk tells: Sloe's crabs are a sign, Skellow's shame opens him
 
   Scenario: leads a life from the first town into dryfleet by its sign on the green
     Spec: test/features/world/the-town-leads-on.pin.test.ts
@@ -562,14 +560,12 @@ Feature: Adventures and their endings
     How: data/situations/<id>, as the Short-Handed Passage (OR-2151)
     When: M22-beta, World
 
-  Scenario: teaches what its talk tells: Jessamy names the price of the Caller, Thessaly's word brings Dacey to fourteen
-    Spec: test/rejoinder.test.ts
-    In: Rejoinder mended at integration
-    Test: teaches what its talk tells: Jessamy names the price of the Caller, Thessaly's word brings Dacey to fourteen
+  Scenario: teaches what its talk tells: Thessaly's word brings Dacey to fourteen
+    Spec: data/adventures/rejoinder/specs/mended.kyr
+    Test: teaches what its talk tells: Thessaly's word brings Dacey to fourteen
 
   Scenario: lets Wat leave on the road when nobody brings him to the list, and can be called back with its meaning
-    Spec: test/rejoinder.test.ts
-    In: Rejoinder
+    Spec: data/adventures/rejoinder/specs/night.kyr
     Test: lets Wat leave on the road when nobody brings him to the list, and can be called back with its meaning
 
   Scenario: leads a life from the first town into rejoinder by its sign on the green
@@ -608,10 +604,9 @@ Feature: Adventures and their endings
     How: data/situations/<id>, as the Short-Handed Passage (OR-2151), with OR-5702's ending told over turns
     When: M22-beta, World
 
-  Scenario: teaches what its talk tells: the Way-fund, the Hollow nobody stands, the boy who will not stand
-    Spec: test/stillhours.test.ts
-    In: The Still Hours mended at integration
-    Test: teaches what its talk tells: the Way-fund, the Hollow nobody stands, the boy who will not stand
+  Scenario: teaches what its talk tells: the Hollow nobody stands
+    Spec: data/adventures/stillhours/specs/mended.kyr
+    Test: teaches what its talk tells: the Hollow nobody stands
 
   Scenario: leads a life from the first town into stillhours by its sign on the green
     Spec: test/features/world/the-town-leads-on.pin.test.ts
@@ -651,14 +646,12 @@ Feature: Adventures and their endings
     When: M22-beta, World
 
   Scenario: takes a company left on the hill off by boat when it goes down, and the hill is gone from the hard
-    Spec: test/winnard.test.ts
-    In: The Fair on Old Winnard mended at integration
+    Spec: data/adventures/winnard/specs/mended.kyr
     Test: takes a company left on the hill off by boat when it goes down, and the hill is gone from the hard
 
-  Scenario: teaches what its talk tells: the Long Pole, the race, the Walk home, the buyer and the boatman
-    Spec: test/winnard.test.ts
-    In: The Fair on Old Winnard mended at integration
-    Test: teaches what its talk tells: the Long Pole, the race, the Walk home, the buyer and the boatman
+  Scenario: teaches what its talk tells: the stroll, the Walk home
+    Spec: data/adventures/winnard/specs/mended.kyr
+    Test: teaches what its talk tells: the stroll, the Walk home
 
   Scenario: leads a life from the first town into winnard by its sign on the green
     Spec: test/features/world/the-town-leads-on.pin.test.ts

@@ -1,0 +1,84 @@
+// The Fair on Old Winnard, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md, "Specs
+// that belong to their adventure"): three days on a hill of shell, the hatch at the third night, the hill down at 396.
+// Its walks are specs/walks.json. Ported from test/winnard.test.ts; its waits by the hour are waits to the watch.
+Module winnard_fair "The Fair on Old Winnard, the fair" {
+  Spec arrival "is walked out onto the hill" seed winnard from arrive {
+    Expect at(party, fairway).
+  }
+
+  Spec long_note "the long way round: three levers, the hill answers (The Long Note)" seed winnard
+    from arrive, nan, thorne_nan, home, evey, merrin, route {
+    Expect pitchShut(party) and trayHome(party) and noteGiven(party) and quietMade(party) and routeSeaward(party).
+    Play "=400".
+    Expect measure brood() = 4.
+    Expect reached(long_note).
+  }
+
+  Spec nans_night "left alone, the night is Nan's again (What Nan Remembered)" seed winnard from arrive {
+    Play "=400".
+    Expect measure brood() = 0.
+    Expect reached(nans_night).
+  }
+
+  Spec bywad_seat "Bywad buys the tray at noon on the second day, and is given the Brow for it" seed winnard from arrive {
+    Play "^To the showfolk's tents", "^Ask Bywad why he wants the pearls", "=170".
+    Expect bywadBought(party).
+    Play "^Offer Bywad a place on the Brow".
+    Expect bywadSeat(party) and not pitchShut(party).
+    Play "^To the Fairway", "^Into the underside", "^Set the tray of pearls".
+    Expect trayHome(party).
+  }
+
+  Spec theft "a failed theft loses the tray with the man who has it" seed winnard from arrive {
+    Play "^To the showfolk's tents", "=170".
+    Roll fail.
+    Play "^Lift the tray of pearls".
+    Expect trayLost(party) and not bywadSold(party).
+  }
+
+  Spec wink "Wink shows what is in a pearl, and the hole under the tripe stall" seed winnard from arrive {
+    Play "^To the showfolk's tents", "^Ask Wink how the pearl-race works", "^Ask Wink to show you the one".
+    Expect knows(party, light_known) and knows(party, pearls_known).
+  }
+
+  Spec folle "the Brass can be stilled by Folle" seed winnard from arrive {
+    Play "^Ask Nan what she meant", "^To the bandstand".
+    Roll pass.
+    Play "^Ask Folle to hold".
+    Expect quietMade(party).
+  }
+
+  Spec sedge "the Brass can be stilled by a gang of children with sedge" seed winnard from arrive {
+    Play "^Ask Nan what she meant", "^To the showfolk's tents", "^Ask Wink's gang".
+    Expect quietMade(party) and folleCross(party).
+  }
+
+  Spec lamps_turned "the lamps can be turned in the night" seed winnard from arrive {
+    Play "^Ask Nan what she meant".
+    Roll pass.
+    Play "^Re-hang the Fairway's lanterns".
+    Expect lampsHung(party).
+  }
+
+  Spec lamps_badly "badly turned lamps cost Thorne" seed winnard from arrive {
+    Play "^Ask Nan what she meant".
+    Roll fail.
+    Play "^Re-hang the Fairway's lanterns".
+    Expect thorneCross(party) and not lampsHung(party).
+  }
+
+  Spec lamp_at_water "the company that takes the bride's lamp to the water has its own ending (The Lamp at the Water)"
+    seed winnard from arrive, nan, thorne_nan, home, evey, merrin, route {
+    Play "^To the Fairway", "^To the bandstand", "^To the Hilltop", "^To the Brow", "=367", "^Take Merrin's lamp".
+    Expect lampCarried(party).
+    Play "=400".
+    Expect reached(lamp_at_water).
+  }
+
+  Spec most_of_them "two levers out of three is most of them: pearls home and the Brass in sedge, lamps landward"
+    seed winnard from arrive, nan, thorne_nan, home {
+    Play "^Out to the Fairway", "^To the showfolk's tents", "^Ask Wink's gang", "=400".
+    Expect measure brood() = 2.
+    Expect procession(party) and reached(most_of_them).
+  }
+}

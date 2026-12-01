@@ -1,0 +1,4 @@
+Module rejoinderash "The Ash's count begun" {
+  // For a spec of Rejoinder: a world in which the Ash has begun to count the marches (the long campaign's event).
+  Rule ash_begins when not befell(ash_count_begun) { Assert befell(ash_count_begun). }
+}

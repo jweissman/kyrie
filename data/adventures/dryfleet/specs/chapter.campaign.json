@@ -4,7 +4,7 @@
   "modules": [
     {
       "id": "dryfleet",
-      "bundle": "../../../data/adventures/dryfleet/module.json",
+      "bundle": "../module.json",
       "chapter": true
     }
   ],

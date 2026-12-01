@@ -1,0 +1,13 @@
+// What integration mended in the Still Hours (doc/adventures/stillhours/friction.md): talk whose words were all it did
+// teaches what it tells.
+Module stillhours_mended "The Still Hours mended at integration" {
+  Spec way_fund "teaches what its talk tells: the Way-fund" seed stillhours from arrive {
+    Play "To Wendle", "Ask Edda what is paid".
+    Expect knows(party, pay_known).
+  }
+
+  Spec hollow "teaches what its talk tells: the Hollow nobody stands" seed stillhours from arrive {
+    Play "Into the Stile", "Ask Haber about the Rising".
+    Expect knows(party, hollow_unstood).
+  }
+}

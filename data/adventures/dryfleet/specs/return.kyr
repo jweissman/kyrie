@@ -1,0 +1,73 @@
+// The Sea Is Late, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md, "Specs that belong
+// to their adventure"). The company comes down the Landfall road at eight on the first morning; the sea returns at
+// eighteen hundred on the third day. Where the company stands then, and what it did, is the ending. Its walks are
+// specs/walks.json. Ported from test/dryfleet.test.ts.
+Module dryfleet_return "The Sea Is Late, the Return" {
+  Spec arrival "is played from the road onto the harbour wall" seed dryfleet from arrive {
+    Expect at(party, wall).
+  }
+
+  Spec two_signs "two signs turn Hesper's slate from OUT to DRAWING, and it reads IN once the sea is back" seed dryfleet
+    from arrive, join {
+    Play "To the foot of the slipway", "To the quay", "To the harbour wall", "Tell Hesper the stain".
+    Expect not hesperBelieves(party).
+    Play "Tell Hesper the gulls".
+    Expect hesperBelieves(party).
+    Play "To the quay".
+    Expect state(slate, drawing).
+    Play "To the harbour wall", sea.
+    Expect state(slate, in).
+    Expect reached(town_believed).
+  }
+
+  Spec unbelieved "a company in Landfall that never persuaded Hesper sees the harbour fill anyway" seed dryfleet
+    from arrive, sea {
+    Expect reached(town_unbelieved).
+  }
+
+  Spec ride "the Orlo ride crosses the marl when the wind is up" seed dryfleet from arrive, join {
+    Play "To Carrick", "=until windUp(party)", "Ask Orlo to run you out".
+    Expect at(party, landing) and at(orlo, landing).
+  }
+
+  Spec reunion "Tamsin at the Wet Bar moves Samphire, who is otherwise angry for good" seed dryfleet
+    from arrive, join, cross, reunion {
+    Expect samphireMoved(party).
+    Play sea.
+    Expect reached(bar_moved).
+  }
+
+  Spec bar_alone "the Wet Bar without Tamsin floats all the same" seed dryfleet from arrive, cross {
+    Play "To the Wet Bar", sea.
+    Expect reached(bar_alone).
+  }
+
+  Spec stage_over "the Pleasance without ballast goes over" seed dryfleet from arrive, cross, rise {
+    Play "To the Pleasance", sea.
+    Expect reached(stage_over).
+  }
+
+  Spec stage_up "Skellow gives up the hoard once he is caught out, and the Pleasance rides level with its last couplet"
+    seed dryfleet from arrive, join, cross, rise, skellow, philomel, ballast {
+    Expect skellowAgreed(party) and pleasanceBallasted(party) and knows(party, plot_known).
+    Play "To the Pleasance", sea.
+    Expect reached(stage_up).
+  }
+
+  Spec light_lit "the Tern Light lit, the sea comes to a lamp room with a beam in it" seed dryfleet
+    from arrive, join, hesper, cross, rise, reunion, skellow, philomel, ballast, light {
+    Expect state(tern_lamp, lit).
+    Play sea.
+    Expect reached(light_lit).
+  }
+
+  Spec light_dark "the Tern Light dark: the Fleet goes onto the Teeth" seed dryfleet from arrive, cross, rise {
+    Play "Into the Tern Rise", sea.
+    Expect reached(light_dark).
+  }
+
+  Spec caught "a company caught on the open flat is thrown up on the Tern Rise" seed dryfleet from arrive, cross {
+    Play sea.
+    Expect reached(caught).
+  }
+}

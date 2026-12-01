@@ -1,0 +1,23 @@
+// What integration mended in the Fair on Old Winnard (doc/adventures/winnard/friction.md).
+Module winnard_mended "The Fair on Old Winnard mended at integration" {
+  // As a placed world plays it, a chapter: reaching an ending lets the world go on. The hill goes down with the ebb,
+  // the causeway is drowned, and a company left on the shell is taken off by Teasel's boat to the hard, where the hill
+  // is seen gone (it had stood on a hill the endings said was under the sea, with no way off).
+  Spec hill_down "takes a company left on the hill off by boat when it goes down, and the hill is gone from the hard"
+    seed winnard in "chapter.campaign.json" from arrive {
+    Play "=400".
+    Expect reached(nans_night) and at(party, hard).
+    Expect no choice "To the stake causeway".
+  }
+
+  // Talk whose words were all it did teaches what it tells; the stroll teaches the Walk's custom.
+  Spec stroll "teaches what its talk tells: the stroll, the Walk home" seed winnard from arrive {
+    Play "^Stroll the Fairway".
+    Expect knows(party, walk_home).
+  }
+
+  Spec race "teaches what its talk tells: Wink's race" seed winnard from arrive {
+    Play "^To the showfolk", "^Ask Wink how the pearl-race works".
+    Expect knows(party, race_known).
+  }
+}

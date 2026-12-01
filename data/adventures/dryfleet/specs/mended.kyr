@@ -1,0 +1,28 @@
+// What integration mended in the Sea Is Late (doc/adventures/dryfleet/friction.md; the feature file's met scenarios).
+Module dryfleet_mended "The Sea Is Late mended at integration" {
+  // In a world that goes on (a chapter: reaching an ending lets the world go on), the Return is the country's from
+  // then: a company caught on the flat is thrown up on the Tern Rise, hurt and alive, the Shell Road and the causeway
+  // are under the sea, and a boat off the Rise takes it to the quay.
+  Spec drowned "is the sea's from the Return: one caught is thrown up on the Rise, the Shell Road drowned, a boat to the quay"
+    seed dryfleet in "chapter.campaign.json" from arrive, cross, sea {
+    Expect reached(caught) and count(reached(?ending)) == 1.
+    Expect swept(party) and at(party, light_foot).
+    Expect no choice "Into the Dry Fleet".
+    Play "To the quay".
+    Expect at(party, quay).
+    Expect no choice "To the foot of the slipway".
+  }
+
+  // Talk whose words were all it did teaches what it tells, and later play reads it.
+  Spec orlo_mark "teaches what its talk tells: Orlo's mark is known before the ride" seed dryfleet from arrive, join {
+    Play "To Carrick", "Ask Orlo about the marl".
+    Expect knows(party, marl_known).
+  }
+
+  Spec crabs_shame "teaches what its talk tells: Sloe's crabs are a sign, Skellow's shame opens him" seed dryfleet
+    from arrive, cross, rise {
+    Play "?To Hull Street", "Ask Sloe what the crabs are for", "?To Hull Street", "To the Brightwork",
+      "Ask Skellow which ships", "Ask Skellow why he has not told".
+    Expect skellowOpen(party) and knows(party, crabs_known).
+  }
+}

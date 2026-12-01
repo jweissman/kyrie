@@ -1,0 +1,78 @@
+// Rejoinder, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md, "Specs that belong to
+// their adventure"): the night the Reply gives back the year. Its walks are specs/walks.json. Ported from
+// test/rejoinder.test.ts.
+Module rejoinder_night "Rejoinder, Return Night" {
+  Spec arrival "is played from the road into the square" seed rejoinder from arrive {
+    Expect at(party, square).
+  }
+
+  Spec good_way "goes the whole good way: every voice lands where someone is standing, and the Warden is answered"
+    seed rejoinder from arrive, gossip, courtship, orla, amos, gate, walkWat, toThree {
+    Expect told "good riddance".
+    Play hold, toFourteen.
+    Expect orlaHeard(party) and reunited(party) and answeredAloud(party).
+    Play toForty, dawn, own, "=day 2 08:00".
+    Expect inesSent(party) and reached(sixty_one).
+  }
+
+  Spec wool "hangs the wool when Orla is brought it, and both of her voices are lost in it" seed rejoinder
+    from arrive, orlaWool {
+    Play "=91".
+    Expect woolHung(party) and orlaMuffled(party) and not orlaHeard(party).
+    Play "=day 2 08:00".
+    Expect reached(wool_night).
+  }
+
+  Spec orla_gone "lets Orla walk away from the second voice if nobody is there" seed rejoinder from arrive, wait3 {
+    Expect orlaGone(party) and not orlaHeard(party).
+    Expect no choice "Tell Orla Jory's words".
+  }
+
+  Spec proposal_lost "sends the proposal to a crowd when Thessaly is never told" seed rejoinder from arrive, thessLost {
+    Play "=99".
+    Expect proposalLost(party) and not answeredAloud(party).
+  }
+
+  Spec floor "lets a night on the floor of the Reply teach what Orla missed, and she can be told it at her kitchen"
+    seed rejoinder from arrive, orla, wait3, floor {
+    Play "=93".
+    Expect knows(party, jory_words).
+    Play "=day 2 06:00", "Into the Rim by the Wool Stair", "To the square", "Into the Pendles' house",
+      "Tell Orla Jory's words".
+    Expect orlaToldLate(party) and forestalled(party).
+  }
+
+  Spec tobe_tells "lets Tobe tell Thessaly himself, at the price of his bell" seed rejoinder from arrive {
+    Play "Ask Thessaly what she is waiting for", "Into the Last Word", "Buy Tobe a small beer",
+      "Ask the sleeper what he does", "Ask Tobe to show you his cord", "Put it to Tobe",
+      "Let Tobe go and tell Thessaly himself".
+    Expect tobeTells(party) and thessTold(party).
+  }
+
+  // Mended at integration: called back, Wat goes down to fourteen and meets his father there, off the list (its
+  // friction's one real hole: the dawn had told him gone on the carter's cart).
+  Spec wat_back "lets Wat leave on the road when nobody brings him to the list, and can be called back with its meaning"
+    seed rejoinder from arrive {
+    Play "To the Rim gate", "To cairn three", "To cairn nine", "To cairn fourteen", "=93".
+    Expect listLanded(party) and not reunited(party) and knows(party, amos_list).
+    Play "=105", ">rejoinder__road", "Tell Wat the list's meaning".
+    Expect watTurns(party).
+    Play "=day 2 08:00".
+    Expect reunited(party).
+  }
+
+  Spec ash_wool "turns the Ash away from the Rim with a twist of wool, when the count has begun" seed rejoinder
+    in "ash.campaign.json" from arrive {
+    Play "Into the Last Word", "Buy › A twist of grey wool", "Out to the square", "To the Rim gate", "=60".
+    Expect at(edric, gate).
+    Play "Hang a twist of grey wool on the tally-board".
+    Expect ashTurned(party).
+  }
+
+  Spec ines_word "has Ines say the word herself to a company that missed it" seed rejoinder from arrive {
+    Play "To the Rim gate", "Take cairn twenty from Ines", "To cairn three", "To cairn nine", "To cairn fourteen",
+      "To cairn twenty", "=day 2 05:30", "To cairn forty", "Ask Ines why she is not shouting",
+      "Ask Ines what the word is", "Offer to shout the word for her", "Shout Ines's word".
+    Expect inesSent(party).
+  }
+}

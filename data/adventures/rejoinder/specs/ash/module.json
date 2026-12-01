@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "source": ["ash.kyr"],
+  "rules": ["world"],
+  "canon": ["ash_count_begun"]
+}

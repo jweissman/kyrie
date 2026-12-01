@@ -4,7 +4,7 @@
   "modules": [
     {
       "id": "winnard",
-      "bundle": "../../../data/adventures/winnard/module.json",
+      "bundle": "../module.json",
       "chapter": true
     }
   ],

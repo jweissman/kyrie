@@ -1,0 +1,17 @@
+// What integration mended in Rejoinder (doc/adventures/rejoinder/friction.md; the feature file's met scenarios): talk
+// whose words were all it did teaches what it tells, and later play reads it.
+Module rejoinder_mended "Rejoinder mended at integration" {
+  Spec caller_price "teaches what its talk tells: Jessamy names the price of the Caller" seed rejoinder from arrive {
+    Play "Into the Last Word", "Ask Jessamy about the Caller".
+    Expect knows(party, tobe_beer).
+  }
+
+  Spec dacey_fourteen "teaches what its talk tells: Thessaly's word brings Dacey to fourteen" seed rejoinder
+    from arrive, gossip {
+    Play "Tell Thessaly that something for her", "To the Whitlow ploughland", "Tell Dacey that his message".
+    Expect no choice "Ask Dacey to stand at cairn fourteen".
+    Play "To the square", "Ask Thessaly if she would stand with Dacey", "To the Whitlow ploughland",
+      "Ask Dacey to stand at cairn fourteen".
+    Expect daceyComing(party).
+  }
+}

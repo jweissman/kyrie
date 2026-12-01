@@ -1,0 +1,73 @@
+// The Still Hours, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md, "Specs that
+// belong to their adventure"): a wood that walks through a village once in thirty-one years, three doorways on its Way,
+// and what a stander in one of them can be asked. Its walks are specs/walks.json. Ported from test/stillhours.test.ts.
+Module stillhours_vigil "The Still Hours, the vigil" {
+  Spec arrival "is played from the road to the green" seed stillhours from arrive {
+    Expect at(party, green).
+  }
+
+  Spec nothing_done "is a carried daughter and a lost bakehouse if nothing is done" seed stillhours from arrive {
+    Play "=day 2 18:00".
+    Expect pipetHurt(party) and tibylGone(party).
+    Expect not standsAt(fender_step) and standsAt(notler_step).
+    Expect reached(carried).
+  }
+
+  Spec both "has Edda walk east with the wood and Tibyl, when the company stands her door" seed stillhours {
+    Roll pass.
+    Play arrive, learn, edda, holdAndRelease.
+    Expect eddaGone(party).
+    Expect measure held(notler_step) = 3.
+    Play walkEast, bothEnd, "=day 2 18:00".
+    Expect eddaWent(party) and tibylGone(party) and reached(both).
+  }
+
+  Spec held "has Tibyl stay when she is given Edda's words, and a seedling go home from the Mere" seed stillhours {
+    Roll pass.
+    Play arrive, heldDay, heldNight.
+    Expect tibylStays(party).
+    Play mere, "=day 2 18:00".
+    Expect seedlingPlanted(party) and reached(held).
+  }
+
+  Spec statues "lets Pipet freeze at one word if he was taught it, and keeps the bakehouse" seed stillhours
+    from arrive, statues {
+    Play "=day 2 06:00".
+    Expect pipetStands(party) and pipetSafe(party) and not pipetHurt(party) and standsAt(fender_step).
+  }
+
+  Spec among_trees "has the company go out among the trees for a boy who was not taught" seed stillhours {
+    Roll pass.
+    Play arrive, "To the bakehouse step", "=day 1 23:30", "Go out among the trees and hold Pipet still".
+    Expect pipetSafe(party) and not pipetHurt(party).
+  }
+
+  Spec flinch "hurts a company that flinches in a doorway" seed stillhours {
+    Roll fail.
+    Play arrive, "To Wendle's step", "=day 1 21:00", "Hold still in the doorway".
+    Expect measure flinched(notler_step) = 1.
+    Expect measure held(notler_step) = 0.
+  }
+
+  Spec late "is too late for Edda if she is sent after the Leaner has come" seed stillhours {
+    Roll pass.
+    Play arrive, learn, edda, "=day 1 21:00", "Hold still in the doorway", "=day 1 26:30", "Tell Edda to go",
+      "=day 2 18:00".
+    Expect eddaLate(party) and reached(late).
+  }
+
+  Spec bell "finds a collar-bell in the Bare after the wood has gone, and Sorel is given it" seed stillhours
+    from arrive {
+    Play "To Wendle's step", "=day 2 07:00", "To the Bare", "Search here", "Take", "To Wendle's step", "To the green",
+      "To the bakehouse step", "Into Brank's bakehouse", "Give Sorel the bell from the Bare".
+    Expect sorelBell(party).
+  }
+
+  Spec paid "pays at dawn for the doors held" seed stillhours {
+    Roll pass.
+    Play arrive, "To Wendle's step", "=day 1 21:00", "Hold still in the doorway", "Hold still in the doorway",
+      "=day 2 07:00", "To the green", "Into the Stile", "Ask Haber about the Way-fund".
+    Expect measure owed(party) = 6.
+    Expect paid(party).
+  }
+}
