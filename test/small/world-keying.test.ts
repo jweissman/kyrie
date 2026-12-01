@@ -43,16 +43,17 @@ describe('a world new to keep, keyed a part at a time', () => {
   });
   it('writes no more than a slice and a run of facts between two turns of the loop', async () => {
     WorldKeying.slice = 64 * 1024;
-    const world = Keying.world(20000), stretches: number[] = [];
-    let since = performance.now(), longest = 0;
+    const world = Keying.world(20000);
+    let turns = 0;
     const text = await WorldKeying.written(world, () => {
-      const now = performance.now(); stretches.push(now - since); longest = Math.max(longest, now - since);
-      return new Promise(resolve => { setTimeout(() => { since = performance.now(); resolve(); }, 0); });
+      turns++; return new Promise(resolve => { setTimeout(resolve, 0); });
     });
     expect(text.length).toBeGreaterThan(2_000_000);
-    // Each stretch is a slice's writing: some tens of slices, none of them the whole.
-    expect(stretches.length).toBeGreaterThan(text.length / (64 * 1024) / 2);
-    expect(longest).toBeLessThan(stretches.reduce((a, b) => a + b, 0) / 4);
+    // Each stretch is a slice's writing, counted, not timed (a stretch's time against the whole's read one collection
+    // as a slice too long, settle-1201's gate): as many turns as slices, within twice, so none is much more than one.
+    const slices = text.length / (64 * 1024);
+    expect(turns).toBeGreaterThan(slices / 2);
+    expect(turns).toBeLessThan(slices * 2 + 2);
   });
   it('keys a played world as KeptGame.keyed does whole', async () => {
     const t = await Tiny.start(Keying.kyr, { horizon: [] }), checkpoint = t.session.checkpoint(true);
