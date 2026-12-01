@@ -53,7 +53,12 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // consequence-1201 (OR-5170): rules 4,134 -> 4,138, the Rì's book's custody read where the drove's waterfront and
 // the sea-gate's prowling answer it, and the reeve's rule that has it off Mardle, each woken as the walk writes.
 // Both over main (1 December): 4,142 + the custody's 4 = 4,146.
-const kept = { rules: 4146, held: 601, groundings: 3438, nothing: 2950, unmet: 2439, attackUnmet: 36 };
+// atlas-1201 (marked acts preferred for the four, the owner, 1 December): the reeve's talk is led in the four now, and
+// a led talk asks what it is led for, so the walk's line asking her the sea-gate is gone, 59 turns -> 58. Held
+// 601 -> 597: the howe's three weather rules each held one turn fewer (28 -> 27), and the talk ends held once fewer
+// (conversation_ends 1 -> 0, take_leave's grounding gone), the talk opened and asked in one act. Settled unmet
+// 2,439 -> 2,438, the turn fewer; rules 4,146 -> 4,137 and groundings 3,438 -> 3,435 under their ceilings.
+const kept = { rules: 4146, held: 597, groundings: 3438, nothing: 2950, unmet: 2438, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

@@ -15,14 +15,19 @@ class Route {
   // after: where the world now asks more of the run than it did, the acts it asks, played after the recording's line
   // (by its number, from one), as the run's player would have played them. instead: where the protagonist now sets
   // out otherwise than the run's did, the act the run's player would have played in place of the recording's line.
+  // played: where the game now plays the recording's line itself, the line kept in its place by what the act before it
+  // said (a led talk asks what it is led for: the reeve's talk, led in the four, asks the sea-gate at once).
   static async played(as: string, file: string, upto: number,
-    { after = {}, instead = {} }: { after?: Record<number, string[]>; instead?: Record<number, string> } = {}):
+    { after = {}, instead = {}, played = [] }:
+    { after?: Record<number, string[]>; instead?: Record<number, string>; played?: number[] } = {}):
     Promise<{ at: Said[]; c: Campaign }> {
     const lines = readFileSync(`doc/architecture/mission-22/s3-0/${file}`, 'utf8').split('\n').filter(Boolean)
-      .slice(0, upto).flatMap((line, i) => [instead[i + 1] ?? line, ...after[i + 1] ?? []]);
+      .slice(0, upto)
+      .flatMap((line, i) => [played.includes(i + 1) ? '' : instead[i + 1] ?? line, ...after[i + 1] ?? []]);
     const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'iscoed', '--as', as]));
     const r = new Runner(journey.session), at: Said[] = [];
     for (const line of lines) {
+      if (!line) { at.push(at[at.length - 1]!); continue; }
       let s = await AsMeant.ask(r, line);
       if ('error' in s) { s = await Route.answer(r, line, at) ?? s; }
       if ('error' in s) { throw new Error(`${line}: ${s.error}`); }
@@ -60,10 +65,12 @@ describe('the road home, on the warrior\'s route', () => {
   // company, to the bridge over the Whitewater, where the company was weary. It stops at the green now, for the paper
   // the reeve's levy sit under, a sign newly there of people the company can speak with (ArrivalAttention's sign; the
   // old glance led them for the place's life alone, OR-748); the company sets out home again from there, as the run
-  // had (the same line again), and comes to the bridge weary as before.
+  // had (the same line again), and comes to the bridge weary as before. The reeve's talk is led in the four now (her
+  // telling is marked, the owner's ruling of 1 December), and a led talk asks what it is led for: line 31's sea-gate
+  // question is asked by line 30's talk.
   beforeAll(async () => {
     ({ at } = await Route.played('human/warrior/Wenna', 'warrior-lines.txt', 52,
-      { after: { 50: [JSON.stringify({ act: 'travel:region__s1' })] } }));
+      { after: { 50: [JSON.stringify({ act: 'travel:region__s1' })] }, played: [31] }));
   }, 180000);
   it('leads out of the Wardens\' gatehouse toward the reeve, and to her at the landing', () => {
     // Step 48, the claim followed in the gatehouse: the way out to the sea-bank, gold on the page, is led.

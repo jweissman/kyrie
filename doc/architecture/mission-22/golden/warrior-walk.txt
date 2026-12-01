@@ -42,7 +42,6 @@
 {"act":"buy_item(region__s1_chandler_lantern_1,region__member_party_1)"}
 {"act":"go(region__s1_chandlery_door,region__s1_green)"}
 {"act":"gate__reeve#talk"}
-{"act":"gate__reeve_gate"}
 {"follow":"gate__gate_aim"}
 {"act":"travel:region__s4"}
 {"act":"company/0:Make camp for the night"}

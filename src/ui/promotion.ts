@@ -177,7 +177,10 @@ export class Promotion {
   // More. The mage's cold walk had led "Tend Gesk" unmarked for its last twenty turns while the Hall's ways deeper
   // were left out (41 of the census walks' 119 resting pages left a mark out for a bare row, 25 of them a need).
   private static opportunity(x: Fit): boolean { return this.tiers[x.best][0] >= 2 && x.best !== 'talking'; }
-  private static bears(x: Fit): boolean { return this.aspects(x.c, x.best, x.whys).length > 0; }
+  // Marked as its row will show it: by every reason it is drawn by (all), as promoted draws its aspects, so that a way
+  // to a bed bearing who is perceived along it (kite's taproom at nightfall, companionship on its row) is not weighed
+  // bare and given up for a padlock.
+  private static bears(x: Fit): boolean { return this.aspects(x.c, x.best, x.all).length > 0; }
   private static borne(xs: Fit[]): number { return xs.filter(x => this.bears(x)).length; }
   // In the dark with an aim followed, the light is the aim's next step: nothing else can be done until it is made, and
   // the gold had gone out on every dark threshold the aim led over (the laboratory's blind walks: 89 turns of 2,520
