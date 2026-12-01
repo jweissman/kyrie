@@ -104,7 +104,7 @@ export class PlayTool {
     // kept in its transcript as Drawn.lazy, so that a replay draws it so again, and one kept before draws it whole.
     // --whole: the world installed whole, for an instrument that reads the world's truth rather than plays a life (the
     // world gate's census of every band a country holds; the reads census's per-turn work).
-    const drawn = { party: [made ?? one], origin: o.origin ?? await PlayTool.given(o.world, made ?? one),
+    const drawn = { party: [made ?? one], origin: o.origin ?? await PlayTool.given(o.world, made ?? one, !!made),
       ...o.chain ? { chain: o.chain } : {}, ...opening ? { opening } : {}, ...o.whole ? {} : { lazy: true } };
     const { session, world } = await DrawnWorld.drawn(o.world, drawn, NodeBundleSource.shared, watch);
     // An origin whose premise this world has not placed is not offered (creation leaves its card out: Origins.choices),
@@ -132,16 +132,19 @@ export class PlayTool {
   }
   // Where the world gives a life to begin, by the engine's own creation flow: the country drawn as the page draws it,
   // the past named in --as chosen as its kind, and the circumstance it asks for (see CreationFlow.circumstance).
-  static async given(seed: string, member: CreatureGenerationContext): Promise<string | undefined> {
+  static async given(seed: string, member: CreatureGenerationContext, made = false): Promise<string | undefined> {
     const setting = await new Creation().generate(seed, undefined, NodeBundleSource.shared);
     // The terminal's own starting point where the world has it, as its tools and recorded walks assume (the wanderer);
     // a world without one (iscoed: the drove, the pans, the weir) gives its own. That the page and the terminal can
     // begin differently on one seed stays open (audit thread 10, AR-23).
-    if (setting.origins?.some(o => o.id === 'wanderer')) { return 'wanderer'; }
+    if (!made && setting.origins?.some(o => o.id === 'wanderer')) { return 'wanderer'; }
     const catalog = Creation.catalog();
     const you = { ...setting.party[0]!, raceId: member.raceId, classId: member.classId, name: member.name } as Member;
     const flow = new CreationFlow(setting, catalog, you);
     const kind = catalog.backgrounds.find(b => b.id === member.backgroundId)?.kind;
+    // A life scripted with no past begins as its country's first, as the recorded walks were played; one made at
+    // creation is drawn by who it is (CreationFlow.circumstance).
+    if (!kind && !made) { return setting.origins?.[0]?.id; }
     if (kind) { flow.choose('before', kind); }
     return flow.circumstance();
   }
