@@ -400,15 +400,19 @@ export class CreatureFacts {
       .map(r => ({ kind: 'retract' as const, call: ModuleWriter.call(relation, ...r.args) })),
     ...[...desired].map(key => ({ kind: 'assert' as const, call: ModuleWriter.call(relation, ...key.split('|')) }))];
   }
+  // The gold the world gives each actor taken in by its first member, all of them in one lease and one commit (each
+  // actor's own had checked every record of the world again: a crossing's eight installs, 0.15 s); an actor given
+  // none is left as it was, as its commit left it.
   static initialize(world: World, actors: CampaignActor[], store: CreatureStore) {
-    for (const actor of actors) {
-      const lease = store.acquire(actor.members);
-      try {
-        const amount = world.number(ModuleWriter.call('quantity', actor.id, 'gold'));
-        lease.creatures[0]!.state.gold += amount;
-        lease.commit(lease.creatures);
-      } finally { lease.release(); }
-    }
+    const given = actors.map(a => [a, world.number(ModuleWriter.call('quantity', a.id, 'gold'))] as const)
+      .filter(([, amount]) => amount !== 0);
+    if (!given.length) { return; }
+    const lease = store.acquire(given.flatMap(([a]) => a.members));
+    try {
+      const byId = new Map(lease.creatures.map(c => [c.id, c]));
+      for (const [actor, amount] of given) { byId.get(actor.members[0]!)!.state.gold += amount; }
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
   }
   // Only the actors whose gold the world has written are read (a rule's firing writes none, most often).
   static commitMoney(before: World, after: World, actors: CampaignActor[], store: CreatureStore) {
