@@ -1,5 +1,6 @@
 import { ActionSchemas } from '../campaign/action-schemas';
 import type { Operator, ExitDefinition } from 'kyr-lang';
+import { PlayCensus } from './play-census';
 
 export interface PublicChoice {
   interaction?: 'inventory' | 'training' | 'spell' | 'door' | 'search';
@@ -62,7 +63,7 @@ export class ActionPresentation {
       out.push(...kept.map(c => ({ ...c, choice: { ...c.choice, id: `${c.action.schema ?? c.action.id}(${Object.values(
         c.action.bindings ?? {}).join(',')})` } })));
     }
-    ActionPresentation.collided += choices.length - groups.size;
+    PlayCensus.collided += choices.length - groups.size;
     // Told apart by its bindings, an id could meet another's: the later of any two is numbered.
     const seen = new Map<string, number>();
     return out.map(c => {
@@ -72,5 +73,5 @@ export class ActionPresentation {
     });
   }
   // How many offered acts collided since the process began (the census and /health read it; never the page).
-  static collided = 0;
+  static get collided(): number { return PlayCensus.collided; }
 }

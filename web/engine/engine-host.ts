@@ -55,7 +55,7 @@ export class EngineHost {
   private began = 0; private screen?: Screen;
   // The last command, as the narrator tells it until the next; and the country the company was last in, so that
   // coming into another is marked. last: the last act and its timings, for the oracle (OR-1151).
-  private told?: Told; private last?: OracleAct;
+  protected told?: Told; private last?: OracleAct;
   private country?: string; private crossed = false;
   // Whether the page tells the game's opening apart, before the first place (see Prologue); whether the next page is
   // the first of a game taken up again: it opens on what the company was about; and how long the last command took the
@@ -63,7 +63,7 @@ export class EngineHost {
   private apart = false; private resumed = false; private spent = 0;
   private turn?: { battle: Battle; resolve: (c: Command) => void };
   // The last fight the company chose in, held on its page once it has ended, until the player goes on.
-  private fought?: Battle;
+  protected fought?: Battle;
   private readonly creation = new Creation(); private readonly made = new EngineCreation();
   // A hand's press of the act just answered, again at once, not taken; the act just done held to repeat (OR-2226).
   private readonly repeats = new EngineRepeat(() => this.session, () => this.settled());
@@ -77,7 +77,7 @@ export class EngineHost {
   // Which game the host plays: one begun or opened is the next. A command that ends after another game has begun
   // writes nothing into it, and a fight it is in is fought on by the game's tactics (the architecture review's A2: a
   // new game took the old command's journal entry). The game a command is under way in, while it is.
-  private game = 0; private busy?: number;
+  protected game = 0; private busy?: number;
   constructor(private readonly post: (message: Message) => void) {}
   // The game begun, for a client in the same process (the terminal) that plays it on the same session.
   get played(): PlaySession | undefined { return this.session; }
@@ -368,7 +368,7 @@ export class EngineHost {
     this.turn = undefined; this.session?.arm(undefined); turn.resolve(chosen);
   }
   // A frame once a command is done, with the game to keep in this browser sent after it.
-  private settled(): Frame {
+  protected settled(): Frame {
     const started = performance.now();
     this.screen = ScreenModel.build(this.session!.campaign);
     const built = performance.now(), frame = this.frame(), told = performance.now();
@@ -510,8 +510,8 @@ export class EngineHost {
       ...going, transcript: session.transcript });
   }
   // The frame with the question asked of it from the session's focus (OR-1451), kept as the last frame told.
-  private readonly aside = new EngineAside(); private readonly keeping = () => { this.saving(); };
-  private asked(frame: Frame): Frame { return this.aside.asked(this.session!, frame); }
+  protected readonly aside = new EngineAside(); private readonly keeping = () => { this.saving(); };
+  protected asked(frame: Frame): Frame { return this.aside.asked(this.session!, frame); }
   // The journey held, as the page shows it: where to, the way on from here leg by leg and how long; or, come to it
   // (by whatever way), none.
   private journeying(): Pick<Frame, 'bound'> {

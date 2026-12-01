@@ -1,3 +1,4 @@
+import { Failure } from './failure';
 import { WorldVault } from './world-vault';
 import type { Catalog, CompanyView, Frame, Member, Request, Setting } from '../../src/creation/protocol';
 import type { ReaderApp } from './reader-app';
@@ -303,9 +304,12 @@ export class ReaderOpening {
       await new Promise(done => setTimeout(done, Shell.waited));
     }
   }
+  // Said whole where the address names what is to be played (?campaign=, ?world=, ?dev: an author's link, whose
+  // author must learn what is wrong with it), else as any failure the page meets (Failure).
   private fail(error: unknown, phase?: 'title' | 'campaigns' | 'company') {
-    const message = error instanceof Error ? error.message : String(error);
-    this.app.setState({ error: message, phase: phase ?? this.app.state.phase, leaving: false, approach: undefined });
+    const q = this.app.props.query, authored = ['campaign', 'world', 'dev'].some(k => q.has(k));
+    this.app.setState({ error: Failure.said(error, authored || undefined), phase: phase ?? this.app.state.phase,
+      leaving: false, approach: undefined });
   }
   readonly title = () => {
     this.released = false;

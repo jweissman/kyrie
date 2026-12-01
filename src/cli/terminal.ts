@@ -42,6 +42,7 @@ import type { Glance, Lens, Successor } from '../presentation/glance-types';
 import type { ActType } from '../presentation/offer';
 import { Oracle, type OracleAct } from '../presentation/oracle';
 import { BuildStamp } from '../session/build-stamp';
+import { PlayCensus } from '../presentation/play-census';
 
 const quitPlay = 'The player left the encounter.';
 // A choice as the terminal lists it, and what the page draws on it in words.
@@ -404,7 +405,7 @@ export class Terminal {
       try {
         const said = (await session.leg(choice.id)).response;
         if (said) { console.log(TerminalColour.italic(Typography.plain(said), TerminalColour.depth())); }
-      } catch (error) { console.log(`! ${error instanceof Error ? error.message : String(error)}`); }
+      } catch (error) { console.log(Terminal.refused(error, choice.id)); }
       turn.told = undefined; turn.attended = true; turn.current = undefined;
       return true;
     }
@@ -443,9 +444,16 @@ export class Terminal {
       turn.current = undefined;
     } catch (error) {
       if (error instanceof Error && error.message === quitPlay) { return false; }
-      console.log(`! ${error instanceof Error ? error.message : String(error)}`);
+      console.log(Terminal.refused(error, choice.id));
     }
     return true;
+  }
+  // An act the engine could not carry out, never its error (the owner, 30 November: doc/architecture/rca): the
+  // refusal in the world's words, counted (PlayCensus); the error itself after it, quietly, only where it is asked for
+  // (KYRIE_DEBUG), as an author's terminal wants it.
+  static refused(error: unknown, command: string): string {
+    const said = PlayCensus.counted(error, 'terminal', command);
+    return process.env.KYRIE_DEBUG ? `${said} (${PlayCensus.said(error)})` : said;
   }
   // The oracle's report (Oracle.of, as the page's host answers { kind: 'about' }), the commit the checkout's.
   static oracle(session: PlaySession, turn: { current?: { screen: Screen }; last?: OracleAct }): string {

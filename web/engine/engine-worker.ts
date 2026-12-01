@@ -2,7 +2,7 @@
 // The setting gives the runtime its parts before anything is asked of it (SettingPort, MT-16 S6).
 import '../../src/canon/setting-install';
 import '../../src/paintings/presentation-install';
-import { EngineHost } from './engine-host';
+import { EngineGuard } from './engine-guard';
 import { ParseKeep } from './parse-keep';
 import { EngineAhead } from './engine-ahead';
 import { SiteSnapshots } from './site-snapshots';
@@ -12,7 +12,7 @@ import type { Envelope, Message } from '../../src/creation/protocol';
 // The engine's worker: Kyrie runs here, away from the page, so the page answers at once whatever the engine is doing.
 class EngineWorker {
   static readonly scope = self as unknown as DedicatedWorkerGlobalScope;
-  static readonly host = new EngineHost(EngineWorker.post);
+  static readonly host = new EngineGuard(EngineWorker.post);
   static post(this: void, message: Message) { EngineWorker.scope.postMessage(message); }
   static async receive(this: void, event: MessageEvent<Envelope>) {
     const { id, request } = event.data;
