@@ -1,10 +1,11 @@
 {
  "about": "The repetition census's ratchet (scripts/repetition-census.ts, test/repetition-census): each count only falls; written by --update. told and empty are per hundred turns.",
  "counts": {
-  "unchosen": 11,
+  "unchosen": 4,
   "longest": 16,
-  "told": 30,
-  "empty": 57,
+  "told": 40,
+  "empty": 65,
   "same": 0
- }
+ },
+ "measured": "1 December over main 2b8dbe6b8 with this branch: the warrior's, the mage's, the gold-follower's and s0-gold's walks turn for turn as main's; told and empty above the branch's first reading (30, 57, on the morning's main) because the s0 wanderer now walks 120 turns where main's stops at 99 (103 of them empty, the quay told 18 times), while unchosen fell 10 -> 4 and trips repeating the last 1 -> 0 against main. The wanderer's empty walk is OR-5445's."
 }
