@@ -16,7 +16,7 @@ import type { Act, Screen } from '../ui/screen-types';
 import { Engaged } from './engaged'; import { Stakes } from '../ui/stakes';
 import { Undertakings } from './undertakings'; import { TalkWeight } from './talk-weight';
 import { AimRoute } from './aim-route'; import { AimLeading } from './aim-lead'; import { AimContinuity } from './aim-continuity';
-import { AimAside } from './aim-aside'; import { LedAgain } from './led-again';
+import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { LedUnchosen } from './led-unchosen';
 import { Perception } from './perception'; import { Companions } from './companions';
 import { Alternatives } from './alternatives'; import { CompanyRecall } from './company-recall';
 import { Acquainted } from './acquainted'; import { DecisionFrame } from './decision-frame';
@@ -53,7 +53,10 @@ export class Glance {
       down: screen.party.some(m => m.hp <= 0), dying: screen.party.some(m => m.hp <= 0 && !m.conditions.includes('slain')),
       aimed: !!screen.aims?.some(a => a.followed) };
     // What was done here with nothing happened since is held: never led again (OR-417, see LedAgain).
-    const cands = LedAgain.hold(campaign, here, Affordances.of(scene, screen, reading));
+    // And what was led turn after turn and passed over gives its place (OR-5440, see LedUnchosen).
+    // Only to something the page would lead: never leaving the four with nothing (the stair's foot gone back down to).
+    const cands = LedUnchosen.hold(campaign, LedAgain.hold(campaign, here, Affordances.of(scene, screen, reading)), s,
+      c => Promotion.pick(Charge.acts(c, screen, Charge.stands(arrival, campaign)), s).length > 0);
     // At the opening the four are the charge's (see Charge); the place's lenses and ways hold the rest as ever.
     const helped = !!reading.help && cands.some(x => x.whys.includes('help'));
     const aside = AimAside.of(campaign, screen, helped), out = Threshold.leaving(campaign, screen, reading.named);
@@ -68,7 +71,8 @@ export class Glance {
       : AimContinuity.townward(campaign, { acts: picked, cands: led.filter(c => !c.held), ...out ? { out } : {} });
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led }, HeldActs.follow(screen));
-    const acts = Charge.once(LedWords.with(campaign, HeldActs.with(folded.acts, folded.pull)),
+    const pull = LedUnchosen.still(campaign, folded.pull, folded.acts.length > 0);
+    const acts = Charge.once(LedWords.with(campaign, HeldActs.with(folded.acts, pull)),
       Charge.stands(arrival, campaign) && Charge.of(screen).size > 0);
     const ways = Promotion.ways(cands, acts, s);
     // The aim this place is about, if one is; said on coming somewhere new, at the opening and on resuming, and when
@@ -91,6 +95,7 @@ export class Glance {
     const goal = arrival === 'opening' && !screen.dark ? screen.aims?.find(a => a.own)?.text : undefined;
     LedAgain.led(campaign, acts, cands); const lenses = Promotion.lenses(cands, scene, s, acts);
     const offer = Offers.scene(acts, ways, cands, { campaign, out, screen });
+    LedUnchosen.led(campaign, offer.primary, cands);
     // Each aspect drawn only on the company's grounds for it (Grounds: the Atlas epistemology census).
     return Grounds.apply(campaign, screen, scene, { arrival, ...asks.length ? { asks } : {},
       ...GlanceLines.said(lines), acts, ways, offer,

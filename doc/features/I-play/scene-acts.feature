@@ -55,3 +55,13 @@ Feature: Acts offered in a scene
     How: the place question's four (FourWords, PlaceQuestion) weigh the keeper of the place stood in above its ways out
       where no aim's way is gold; a case of test/small/one-menu at the reference store
     When: M22-beta, Game
+
+  Scenario: gives its place in the four after six commands, and is still drawn among the rest
+    Spec: test/small/led-unchosen.test.ts
+    In: a row led and passed over
+    Test: gives its place in the four after six commands, and is still drawn among the rest
+
+  Scenario: never takes the followed aim's own step out of the four
+    Spec: test/small/led-unchosen.test.ts
+    In: a row led and passed over
+    Test: never takes the followed aim's own step out of the four
