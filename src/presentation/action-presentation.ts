@@ -47,9 +47,30 @@ export class ActionPresentation {
   static choices(available: readonly Operator[],
     schemas: readonly Operator[]): { choice: PublicChoice; action: Operator }[] {
     const choices = available.map(action => ({ choice: this.present(action, schemas), action }));
-    if (new Set(choices.map(c => c.choice.id)).size !== choices.length) {
-      throw new Error('Ambiguous public command: an action label hides a parameter that distinguishes choices');
-    }
-    return choices;
+    if (new Set(choices.map(c => c.choice.id)).size === choices.length) { return choices; }
+    return this.apart(choices);
   }
+  // Two acts the player would see as one, the same public id (the owner, 30 November: "Ambiguous public command",
+  // a sev-0 thrown to the page at the portal stone's counterweight, a hard lock; drawn-first and two-beds before it):
+  // never thrown. The same words are the same act done by other means ("needing brawn or crowbar", lowered once for
+  // each), offered once, the first; other words are other acts, each told apart by every binding it has.
+  static apart<T extends { choice: PublicChoice; action: Operator }>(choices: T[]): T[] {
+    const groups = Map.groupBy(choices, c => c.choice.id), out: T[] = [];
+    for (const group of groups.values()) {
+      const kept = group.filter((c, i) => group.findIndex(d => d.choice.name === c.choice.name) === i);
+      if (kept.length === 1) { out.push(kept[0]!); continue; }
+      out.push(...kept.map(c => ({ ...c, choice: { ...c.choice, id: `${c.action.schema ?? c.action.id}(${Object.values(
+        c.action.bindings ?? {}).join(',')})` } })));
+    }
+    ActionPresentation.collided += choices.length - groups.size;
+    // Told apart by its bindings, an id could meet another's: the later of any two is numbered.
+    const seen = new Map<string, number>();
+    return out.map(c => {
+      const n = seen.get(c.choice.id) ?? 0;
+      seen.set(c.choice.id, n + 1);
+      return n ? { ...c, choice: { ...c.choice, id: `${c.choice.id}#${n}` } } : c;
+    });
+  }
+  // How many offered acts collided since the process began (the census and /health read it; never the page).
+  static collided = 0;
 }
