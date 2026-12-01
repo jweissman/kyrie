@@ -65,12 +65,12 @@ Feature: Adventures and their endings
 
   @OR-5600 @P2 @requirement
   Scenario: A lead from the first town for every province
-    Wanted: A lead from the first town for every province: sixteen of the forty-five have one (countries.json's lead,
+    Wanted: A lead from the first town for every province: seventeen of the forty-six have one (countries.json's lead,
       RegionGates.leads); the rest are reached only by wandering | the owner, 1 December (one grounded lead per province)
     Status: open (1 Dec)
     How: each province's lead written in its own voice from its docs (data/adventures/<id>/, doc/adventures/<id>/):
       what is seen on the green, whom of the three it is asked of, three sentences at most; held by
-      test/small/town-leads; Leaven's (The Mild Intention, integrate2-1201) once it lands
+      test/small/town-leads
     When: M22-beta, World
 
   @AI-07 @P1 @requirement

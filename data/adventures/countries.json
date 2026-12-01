@@ -1474,7 +1474,14 @@
    "rumour": "'South, where the old lake was,' says {keeper}, 'there is a dry bed forty miles across called the Pan, and land-sloops sail it on wheels. Corsey on the far shore has had no bread for nineteen days. Avert Maugh, its Master Baker, is at Maing with a crock of sour starter, looking for a sloop and a pair of good ears. Word from Dun Rì is that the succession is open and the Ash is advancing.'",
    "heard": "South lies Ullamar, a drained lake forty miles across, sailed by land-sloops on wheels. Corsey on its east shore has lost the starter its bread rises from, and its Master Baker waits at Maing with a crock of another, for a sloop to carry it over. The Rì's succession is open as the Ash advances; Avert Maugh says a crown kept for one house dies of it.",
    "skyline": "a white floor to the end of sight, and on it a sail with no sea under it",
-   "far": "a baker waits on a dry quay with a crock of living bread, for a sloop to sail it over the salt"
+   "far": "a baker waits on a dry quay with a crock of living bread, for a sloop to sail it over the salt",
+   "lead": {
+    "seen": "A carter on the green is selling loaves at a price nobody here will pay. He says they are going south, to a town that has no bread.",
+    "ask": "merchant",
+    "about": "the carter's dear loaves",
+    "says": "'For Corsey, over the Pan,' says {who}. 'Their bread died nineteen days ago. Their Master Baker waits at Maing with a crock of new starter, for a land-sloop and a pair of good ears.'",
+    "aim": "Go south to Maing, on the Pan."
+   }
   }
  ]
 }
