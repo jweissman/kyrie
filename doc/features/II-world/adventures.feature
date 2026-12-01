@@ -517,14 +517,14 @@ Feature: Adventures and their endings
     In: The Sea Is Late mended at integration
     Test: is the sea's from the Return: one caught is thrown up on the Rise, the Shell Road drowned, a boat to the quay
 
-  Scenario: teaches what its talk tells: Orlo's fixed mark eases the ride, Sloe's crabs are a sign, Skellow's shame opens him
+  Scenario: teaches what its talk tells: Orlo's mark eases the ride, Sloe's crabs are a sign, Skellow's shame opens him
     Spec: test/dryfleet.test.ts
     In: The Sea Is Late mended at integration
-    Test: teaches what its talk tells: Orlo's fixed mark eases the ride, Sloe's crabs are a sign, Skellow's shame opens him
+    Test: teaches what its talk tells: Orlo's mark eases the ride, Sloe's crabs are a sign, Skellow's shame opens him
 
   Scenario: leads a life from the first town into dryfleet by its sign on the green
     Spec: test/features/world/the-town-leads-on.pin.test.ts
-    In: The Sea Is Late integrated, its lead the bucket of harbour mud
+    In: World › The town leads on
     Test: leads a life from the first town into dryfleet by its sign on the green
 
   @OR-5700 @P3 @requirement
@@ -569,12 +569,12 @@ Feature: Adventures and their endings
 
   Scenario: lets Wat leave on the road when nobody brings him to the list, and can be called back with its meaning
     Spec: test/rejoinder.test.ts
-    In: Rejoinder mended at integration (called back, he meets his father at fourteen, off the list)
+    In: Rejoinder
     Test: lets Wat leave on the road when nobody brings him to the list, and can be called back with its meaning
 
   Scenario: leads a life from the first town into rejoinder by its sign on the green
     Spec: test/features/world/the-town-leads-on.pin.test.ts
-    In: Rejoinder integrated, its lead the twist of grey wool
+    In: World › The town leads on
     Test: leads a life from the first town into rejoinder by its sign on the green
 
   @OR-5703 @P3 @requirement

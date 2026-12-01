@@ -13,10 +13,10 @@ import type { Expander } from '../../src/session/play-session';
 // data/generation/town/notice.kyrt's returnlead). The reference life on s0 (TwoExpeditions) down under the stones and
 // back, kept once and forked for each province (TwoExpeditions.fork, under its own seed). The town gives its leads one
 // at a time, nearest first, each once the way in of the one before has been reached: for a province further down that
-// order, the ways in before its own are marked been (a harness's reach into the world, standing for the journeys a
-// life would have made to them; never play's), so that its own sign is the one on the green. Then the sign is read,
-// asked of the one it is asked of, and the aim followed by its gold alone (whoever bars the road fought), nothing chosen
-// for its words, until the way in is reached.
+// order, the ways in before its own are marked been (a harness's reach into the world, standing for the journeys a life
+// would have made to them; never play's), so that its own sign is the one on the green. Then the sign is read, asked of
+// the one it is asked of, and the aim followed by its gold alone (whoever bars the road fought), nothing chosen for its
+// words, until the way in is reached.
 export class TownLeadWalk {
   static readonly ask = { innkeeper: 'taproom', merchant: 'shop', priest: 'shrine' } as const;
   // The provinces with a lead on s0, nearest first, as the town gives them.
@@ -65,7 +65,8 @@ export class TownLeadWalk {
   private static async ask_(w: TwoExpeditions, country: string): Promise<string> {
     const lead = Countries.provinces.find(c => c.id === country)!.lead!;
     await w.to('green');
-    if (!w.holds('knows', 'party', `region__${Provinces.room(country)}_lead_seen`)) { await w.maybe('^Wait until first light'); }
+    if (!w.holds('knows', 'party',
+      `region__${Provinces.room(country)}_lead_seen`)) { await w.maybe('^Wait until first light'); }
     const seen = w.said();
     await w.to(this.ask[lead.ask]);
     // Asked as the row has it: "Ask … about …", or folded under the one asked ("Finnan: …").

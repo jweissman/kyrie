@@ -4,24 +4,27 @@ import type { TwoExpeditions } from '../../support/two-expeditions';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The town leads on: each adventure integrated
 // on 1 December (integrate3-1201) reached from the first town by its lead, as the Lull is by the first
-// (test/features/world/the-town-leads-out). The reference life on s0 down under the stones and back to the board,
-// kept once; for each province, the sign seen on the green, asked of the one it is asked of, and the aim followed by its
+// (test/features/world/the-town-leads-out). The reference life on s0 down under the stones and back to the board, kept
+// once; for each province, the sign seen on the green, asked of the one it is asked of, and the aim followed by its
 // gold alone to the province's way in, where the province is installed (TownLeadWalk: the ways in the town gives before
 // its own are marked been). A whole drawn life and a trip down, then a walk across the country for each: CI's suite and
 // the night's, never the push lane's ten seconds.
-const reached: [string, RegExp, RegExp, string][] = [
-  ['dryfleet', /bucket of grey mud/, /[‘']Landfall mud,[’'] says/, 'Go east to Landfall, where the sea went out.'],
-  ['rejoinder', /twist of grey wool/, /[‘']Rejoinder wool,[’'] says/, 'Go west to Rejoinder, on the Reply.'],
-];
+const reached: Record<string, [RegExp, RegExp, string]> = {
+  dryfleet: [/bucket of grey mud/, /[‘']Landfall mud,[’'] says/, 'Go east to Landfall, where the sea went out.'],
+  rejoinder: [/twist of grey wool/, /[‘']Rejoinder wool,[’'] says/, 'Go west to Rejoinder, on the Reply.'],
+};
 describe('World › The town leads on', () => {
   let home: TwoExpeditions;
   beforeAll(async () => { home = await TownLeadWalk.home(); }, 600000);
-  it.each(reached)('leads a life from the first town into %s by its sign on the green', async (country, seen, told, aim) => {
-    const r = await TownLeadWalk.walk(home, country);
-    expect(r.seen).toMatch(seen);
-    expect(r.told).toMatch(told);
-    expect(r.aim).toBe(aim);
-    expect(r.at).toBe(`region__gate_${country}`);
-    expect(r.w.campaign.installed).toContain(`p${country}`);
-  }, 600000);
+  // A literal table, so that the feature file's names are read without running the spec (haystack).
+  it.each([["dryfleet"], ["rejoinder"]] as const)('leads a life from the first town into %s by its sign on the green',
+    async country => {
+      const [seen, told, aim] = reached[country]!;
+      const r = await TownLeadWalk.walk(home, country);
+      expect(r.seen).toMatch(seen);
+      expect(r.told).toMatch(told);
+      expect(r.aim).toBe(aim);
+      expect(r.at).toBe(`region__gate_${country}`);
+      expect(r.w.campaign.installed).toContain(`p${country}`);
+    }, 600000);
 });

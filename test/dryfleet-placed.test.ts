@@ -9,10 +9,10 @@ import { RegionGeography } from '../src/world/region-geography';
 import { MapPlay } from './support/map-play';
 
 // The Sea Is Late in a world that goes on: a province of the first country, as every adventure is
-// (test/small/every-adventure-placed), placed after the others so that no way in placed before moves. Its way in
-// stands to the east, on the coast, on fen and heath where the harbour's flat runs out, clear of the others and never in
-// the first town's neighbourhood (what is integrated is found by travel, not at the start; the town's lead after the
-// first return points there: test/features/world/the-town-leads-on); set out for on the map, its road comes down to the
+// (test/small/every-adventure-placed), placed after the others so that no way in placed before moves. Its way in stands
+// to the east, on the coast, on fen and heath where the harbour's flat runs out, clear of the others and never in the
+// first town's neighbourhood (what is integrated is found by travel, not at the start; the town's lead after the first
+// return points there: test/features/world/the-town-leads-on); set out for on the map, its road comes down to the
 // Landfall road, where the harbour wall stands in front of the mud.
 describe('The Sea Is Late, placed', () => {
   it('stands its way in to the east, clear of the others, and away from the first town', async () => {
