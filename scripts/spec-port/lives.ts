@@ -8,7 +8,7 @@ export interface Life {
 }
 export interface PortScope {
   claims: PortClaims; walks: Map<string, string[]>; walkNames: Map<string, string>; values: Record<string, unknown>;
-  campaign: string; prefix: string; seed: string;
+  campaign: string; prefix: string; seed: string; adventure: string; walkFile: Record<string, string[]>;
 }
 export class PortLives {
   readonly lives = new Map<string, Life>();
@@ -59,8 +59,12 @@ export class PortLives {
       life.seed = (how === 'City.start' ? this.at(args, 0) : undefined) ?? life.seed;
       if (args[1]) { life.party = this.party((this.value(args[1]) as { party?: unknown[] }).party ?? []); }
     } else if (how === 'Journey.start' || how === 'Reach.start') {
-      life.seed = this.at(args, 1) ?? life.seed;
-      if (this.at(args, 0) !== this.scope.campaign) { throw new Unsayable(`a campaign of its own: ${this.at(args, 0)}`); }
+      life.seed = this.at(args, 1) ?? (how === 'Journey.start' ? 'journey' : life.seed);
+      // A campaign of the adventure's fixtures, now in its specs' folder.
+      const own = new RegExp(`^test/fixtures/${this.scope.adventure}/([\\w.-]+\\.campaign\\.json)$`).exec(this.at(args, 0) ?? '')?.[1];
+      if (own) { life.campaign = own; } else if (this.at(args, 0) !== this.scope.campaign) {
+        throw new Unsayable(`a campaign of its own: ${this.at(args, 0)}`);
+      }
       if (args[2]) { life.party = this.party((this.value(args[2]) as { party?: unknown[] }).party ?? []); }
     } else if (how === 'Ds.start') {
       if (args[2]) { life.seed = this.at(args, 2)!; }
@@ -85,7 +89,8 @@ export class PortLives {
       case 'fight': life.lines.push(`Fight ${JSON.stringify(String(this.value(args[0]!)))}.`); return;
       case 'fixture': {
         const [name, ...phases] = args.map(a => String(this.value(a)));
-        life.lines.push(`Play ${(phases.length ? phases.map(p => `${name}_${p}`) : [name!]).join(', ')}.`);
+        const all = Object.keys(this.scope.walkFile).filter(k => k.startsWith(`${name}_`));
+        life.lines.push(`Play ${(phases.length ? phases.map(p => `${name}_${p}`) : all).join(', ')}.`);
         return;
       }
     }
@@ -111,15 +116,17 @@ export class PortLives {
     if (!rest) { throw new Unsayable(`an expectation the dialect has no words for: ${s.slice(0, 100)}`); }
     const who = [...this.lives.keys()].find(n => new RegExp(`\\b${n}\\b`).test(inner));
     if (!who) { throw new Unsayable(`an expectation of no life: ${s.slice(0, 100)}`); }
-    const claim = this.claim(inner, !!rest[1], rest[2]!, rest[3]!), life = this.lives.get(who)!;
-    if (claim.startsWith('told') || claim.startsWith('not told')) {
-      if (life.told++) { life.dropped++; return; }
-    }
+    const life = this.lives.get(who)!;
+    // At most one check of the page's words (the doctrine): a second is held out before it is read.
+    if (['toContain', 'toMatch'].includes(rest[2]!) && this.scope.claims.text(inner) && life.told++) { life.dropped++; return; }
+    const claim = this.claim(inner, !!rest[1], rest[2]!, rest[3]!);
     life.lines.push(`Expect ${claim}.`);
   }
   private claim(inner: string, not: boolean, matcher: string, value: string): string {
     const c = this.scope.claims, v = value.trim();
-    const matches = /^\w+\.(matches|find|offers)\(([\s\S]*)\)(\.length)?$/.exec(inner.trim());
+    const once = /^[\w.]+\.page\.match\(\/(.+)\/g\)\?\.length$/.exec(inner.trim());
+    if (once && matcher === 'toBe' && v === '1' && !not) { return `told once ${JSON.stringify(c.words('toMatch', `/${once[1]}/`))}`; }
+    const matches = /^[\w.]+\.(matches|find|offers)\(([\s\S]*)\)(\.length)?$/.exec(inner.trim());
     if (matches) {
       const label = String(this.value(matches[2]!));
       return this.choice({ how: matches[1]!, label, length: !!matches[3], not }, matcher, v);

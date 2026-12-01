@@ -89,6 +89,7 @@ export class PortClaims {
   // A measure and its arguments.
   measure(expr: string): string {
     const e = this.bare(expr), c = PortClaims.call(e);
+    if (/^[\w.]+\.campaign\.state\.elapsed$/.test(e)) { return 'watch(clock)'; }
     if (!c) { throw new Unsayable(`not a measure: ${e}`); }
     const args = c.args.slice(1), named = c.callee.replace(/^(?!City\.|Ds\.)\w+\.(?=measure$)/, 'j.');
     switch (named) {
@@ -98,6 +99,7 @@ export class PortClaims {
       case 'Ds.heat': return 'ds_heat(party)';
       case 'Ds.accord': return 'ds_accord(party)';
       case 'Ds.slight': return 'ds_slight(party)';
+      case 'j.watch': return 'watch(clock)';
       case 'j.measure': return `${this.arg(c.args[0]!)}(${c.args.slice(1).map(a => this.arg(a)).join(', ')})`;
     }
     const inlined = this.inline(c.callee, c.args);

@@ -4,7 +4,8 @@
 // its walks into the adventure's specs/walks.json. What the dialect has no words for is said, by test and why: those
 // tests stay in test/, and the reasons are the dialect's next statements. A file moves when every test of it does
 // (its lint is the runner's own). The tool for a person porting, not a build step: read what it writes, and run it.
-//   bun scripts/spec-port.ts <adventure> <test file>... [--prefix <module prefix>] [--write]
+//   bun scripts/spec-port.ts <adventure> <test file>... [--prefix <module prefix>] [--seed <its helper's seed>]
+//     [--keep <file of test words to keep>] [--write]
 import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { PortClaims, type Helper } from './spec-port/claims';
@@ -20,7 +21,11 @@ export class SpecPort {
   readonly words = new Set<string>();
   // Tests kept in test/ by hand: each one's words, a line of the --keep file.
   kept = new Set<string>();
-  constructor(readonly adventure: string, readonly prefix: string, readonly walks: Record<string, string[]>) {}
+  // The seed a life begun by the adventure's own helper (City.start(), Reach.start()) is on, unless it says one.
+  seed: string;
+  constructor(readonly adventure: string, readonly prefix: string, readonly walks: Record<string, string[]>) {
+    this.seed = adventure;
+  }
   // The file's own names: what it imports from its support, and its top-level consts, evaluated as TypeScript.
   async scope(file: string, text: string): Promise<{ values: Record<string, unknown>; helpers: Map<string, Helper> }> {
     const values: Record<string, unknown> = {};
@@ -109,7 +114,8 @@ export class SpecPort {
     const { values, helpers } = await this.scope(file, text);
     const scope: PortScope = { claims: new PortClaims(helpers, this.prefix), walks: new Map(),
       walkNames: this.named(values, stem), values,
-      campaign: `data/campaigns/${this.adventure}.campaign.json`, prefix: this.prefix, seed: this.adventure === 'skeel' ? 'reach' : this.adventure };
+      campaign: `data/campaigns/${this.adventure}.campaign.json`, prefix: this.prefix, adventure: this.adventure,
+      walkFile: this.walks, seed: this.seed };
     const tests = SpecPort.tests(text), ported = tests.filter(t => t.words !== 'lints clean').map(t => this.kept.has(t.words)
       ? { words: t.words, specs: [], why: 'kept by hand: its port did not hold (--keep)', dropped: 0 } : this.test(t, scope));
     const moved = tests.filter(t => t.words === 'lints clean' || ported.some(p => p.words === t.words && !p.why));
@@ -131,7 +137,7 @@ export class SpecPort {
     const specs = all.map((l, i) => {
       const words = this.unique(all.length > 1 ? `${t.words} (${['the first', 'the second', 'the third', 'the fourth'][i] ?? `${i + 1}`} life)` : t.words);
       const head = `Spec ${this.id(words)} ${JSON.stringify(words)} seed ${/^[A-Za-z][\w-]*$/.test(l.seed) ? l.seed : JSON.stringify(l.seed)}`
-        + `${l.party ? ` with ${l.party}` : ''}`;
+        + `${l.campaign ? ` in ${JSON.stringify(l.campaign)}` : ''}${l.party ? ` with ${l.party}` : ''}`;
       return `  ${head} {\n${l.lines.map(x => `    ${x}`).join('\n')}\n  }`;
     });
     return { words: t.words, specs, dropped: all.reduce((n, l) => n + l.dropped, 0) };
@@ -151,10 +157,11 @@ export class SpecPort {
     return id;
   }
   static async main(args: string[]): Promise<number> {
-    const [adventure, ...files] = args.filter((a, i) => !a.startsWith('--') && !['--prefix', '--keep'].includes(args[i - 1]!));
+    const [adventure, ...files] = args.filter((a, i) => !a.startsWith('--') && !['--prefix', '--keep', '--seed'].includes(args[i - 1]!));
     const prefix = args[args.indexOf('--prefix') + 1] && args.includes('--prefix') ? args[args.indexOf('--prefix') + 1]! : adventure!;
     const dir = join(this.root, 'data/adventures', adventure!, 'specs'), walksFile = join(dir, 'walks.json');
     const port = new SpecPort(adventure!, prefix, existsSync(walksFile) ? JSON.parse(readFileSync(walksFile, 'utf8')) as Record<string, string[]> : {});
+    if (args.includes('--seed')) { port.seed = args[args.indexOf('--seed') + 1]!; }
     if (args.includes('--keep')) {
       port.kept = new Set(readFileSync(args[args.indexOf('--keep') + 1]!, 'utf8').split('\n').filter(Boolean));
     }
