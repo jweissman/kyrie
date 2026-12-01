@@ -1,0 +1,218 @@
+{
+ "growingField": {
+  "about": "The Room That Grows's draws by the country's terrain (#terrain): the ground it fell on, the rooms it grows in their order, and what each grown room holds (its kind is the situation's: a candle, a hand mirror, bandages).",
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "the flattened barley"
+   ],
+   "marsh": [
+    "the flattened reeds"
+   ],
+   "hills": [
+    "the flattened bracken"
+   ],
+   "mountain": [
+    "the scree it fell on"
+   ],
+   "frost": [
+    "the trampled snow"
+   ],
+   "desert": [
+    "the glassed sand"
+   ]
+  }
+ },
+ "growingFirst": {
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "the hall of coats",
+    "the hall of hats",
+    "the room of chairs"
+   ],
+   "marsh": [
+    "the hall of coats",
+    "the hall of hats",
+    "the room of chairs"
+   ],
+   "hills": [
+    "the hall of coats",
+    "the hall of hats",
+    "the room of chairs"
+   ],
+   "mountain": [
+    "the hall of coats",
+    "the hall of hats",
+    "the room of chairs"
+   ],
+   "frost": [
+    "the hall of coats",
+    "the hall of hats",
+    "the room of chairs"
+   ],
+   "desert": [
+    "the hall of coats",
+    "the hall of hats",
+    "the room of chairs"
+   ]
+  }
+ },
+ "growingSecond": {
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "the cup shelf",
+    "the room of clocks",
+    "the stair to the ceiling"
+   ],
+   "marsh": [
+    "the cup shelf",
+    "the room of clocks",
+    "the stair to the ceiling"
+   ],
+   "hills": [
+    "the cup shelf",
+    "the room of clocks",
+    "the stair to the ceiling"
+   ],
+   "mountain": [
+    "the cup shelf",
+    "the room of clocks",
+    "the stair to the ceiling"
+   ],
+   "frost": [
+    "the cup shelf",
+    "the room of clocks",
+    "the stair to the ceiling"
+   ],
+   "desert": [
+    "the cup shelf",
+    "the room of clocks",
+    "the stair to the ceiling"
+   ]
+  }
+ },
+ "growingThird": {
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "the root cellar",
+    "the room under the floor",
+    "the cold larder"
+   ],
+   "marsh": [
+    "the root cellar",
+    "the room under the floor",
+    "the cold larder"
+   ],
+   "hills": [
+    "the root cellar",
+    "the room under the floor",
+    "the cold larder"
+   ],
+   "mountain": [
+    "the root cellar",
+    "the room under the floor",
+    "the cold larder"
+   ],
+   "frost": [
+    "the root cellar",
+    "the room under the floor",
+    "the cold larder"
+   ],
+   "desert": [
+    "the root cellar",
+    "the room under the floor",
+    "the cold larder"
+   ]
+  }
+ },
+ "growingLight": {
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "a candle gone hard as glass",
+    "a candle the colour of pond-ice"
+   ],
+   "marsh": [
+    "a candle gone hard as glass",
+    "a candle the colour of pond-ice"
+   ],
+   "hills": [
+    "a candle gone hard as glass",
+    "a candle the colour of pond-ice"
+   ],
+   "mountain": [
+    "a candle gone hard as glass",
+    "a candle the colour of pond-ice"
+   ],
+   "frost": [
+    "a candle gone hard as glass",
+    "a candle the colour of pond-ice"
+   ],
+   "desert": [
+    "a candle gone hard as glass",
+    "a candle the colour of pond-ice"
+   ]
+  }
+ },
+ "growingKeepsake": {
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "a hand mirror that shows the room behind you",
+    "a hand mirror misted from inside"
+   ],
+   "marsh": [
+    "a hand mirror that shows the room behind you",
+    "a hand mirror misted from inside"
+   ],
+   "hills": [
+    "a hand mirror that shows the room behind you",
+    "a hand mirror misted from inside"
+   ],
+   "mountain": [
+    "a hand mirror that shows the room behind you",
+    "a hand mirror misted from inside"
+   ],
+   "frost": [
+    "a hand mirror that shows the room behind you",
+    "a hand mirror misted from inside"
+   ],
+   "desert": [
+    "a hand mirror that shows the room behind you",
+    "a hand mirror misted from inside"
+   ]
+  }
+ },
+ "growingLinen": {
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "a roll of linen, warm from the glass",
+    "linen folded on a shelf of glass"
+   ],
+   "marsh": [
+    "a roll of linen, warm from the glass",
+    "linen folded on a shelf of glass"
+   ],
+   "hills": [
+    "a roll of linen, warm from the glass",
+    "linen folded on a shelf of glass"
+   ],
+   "mountain": [
+    "a roll of linen, warm from the glass",
+    "linen folded on a shelf of glass"
+   ],
+   "frost": [
+    "a roll of linen, warm from the glass",
+    "linen folded on a shelf of glass"
+   ],
+   "desert": [
+    "a roll of linen, warm from the glass",
+    "linen folded on a shelf of glass"
+   ]
+  }
+ }
+}

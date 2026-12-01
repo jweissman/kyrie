@@ -1,0 +1,24 @@
+{
+  "growing_room": {
+    "__no_id": true,
+    "terrain": "forest",
+    "name": "A room that grows",
+    "creatures": [],
+    "actors": {
+      "order": []
+    },
+    "outcomes": [],
+    "labels": "=gen(growing_room_labels)",
+    "initial": []
+  },
+  "growing_room_labels": {
+    "__no_id": true,
+    "field": "=lookup(growingField, #terrain)",
+    "first": "=lookup(growingFirst, #terrain)",
+    "second": "=lookup(growingSecond, #terrain)",
+    "third": "=lookup(growingThird, #terrain)",
+    "glass_candle": "=lookup(growingLight, #terrain)",
+    "glass_mirror": "=lookup(growingKeepsake, #terrain)",
+    "glass_linen": "=lookup(growingLinen, #terrain)"
+  }
+}

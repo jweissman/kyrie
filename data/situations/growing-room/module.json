@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "about": "The Room That Grows (OR-5950): a room of dream-glass fallen into a field, which grows a room while nobody looks at it, so that a company coming back finds it bigger than it left it, and something new in what it grew; its last growth breaks through to a way down nearby. Someone in the town pays for a true drawing of the inside, which goes stale when it grows. Decomposed from The House That Grows (data/adventures/house-that-grows: the law of attention, Dace's map), which stays whole as its province. Staged at the field's edge (Stage … of growing-room at <place> { wood bound to <site>. deep bound to <place>. buyer bound to <person>. }); its tables draw the grown rooms' names and what each holds by the country's terrain.",
+  "source": "situation.kyr",
+  "rules": ["core", "probing"],
+  "globals": ["party"],
+  "imports": ["party", "edge", "wood", "deep", "buyer"],
+  "at": "edge",
+  "roles": {
+    "party": { "type": "group" },
+    "edge": { "type": "place" },
+    "wood": { "type": "place" },
+    "deep": { "type": "place" },
+    "buyer": { "type": "group" }
+  },
+  "generation": {
+    "type": "growing_room",
+    "context": { "terrain": "forest" },
+    "tables": "tables.json",
+    "templates": "templates.json"
+  },
+  "exports": {
+    "glass_room": "glass_room",
+    "seam": "seam"
+  }
+}

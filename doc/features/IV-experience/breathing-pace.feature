@@ -47,3 +47,14 @@ Feature: Pacing that breathes: quiet, preparation and watching that set up tensi
       empty to 58 and told again to 22 per hundred. The ways class wants a
       measure that does not move with one walker's survival
     When: M22-beta, Game
+
+  @OR-5951 @P2 @requirement
+  Scenario: The repetition census walks a life that comes back
+    Wanted: The repetition census walks a life that comes back: its s0 gold-follower makes one return in 120 turns and
+      its wanderer none, so what changes between visits (the Room That Grows, OR-5950: a new thing at each of five
+      returns of the quantity gate's careful life) moves its empty turns only 65 to 63 a hundred | the variety-1201
+      builder, 1 December
+    Status: open (1 Dec)
+    How: a third s0 walk in the census, the careful player's five expeditions (scripts/quantity/expeditions.ts) read
+      turn by turn as the others are, so that a return's news is counted where it is met
+    When: M22-beta, Instruments

@@ -1,0 +1,18 @@
+// The smallest ground The Room That Grows is staged on (data/situations/growing-room): a green, the edge of a wood
+// above it with a field below, a stair down, and a herb-wife who buys a drawing. What the reference town's woods
+// stage it on (data/generation/town/woods.kyrt), and nothing else.
+Module field "A field below the woods" {
+  Place wood "the old woods" is site at 0, 0.
+  Place green "the green" is room within wood at 0, 0 outdoors.
+  Place edge "the edge of the old woods" is room within wood at 1, 0 outdoors.
+  Place stair "the stair under the stones" is room within wood at 1, 1 underground.
+  Passage up "the field path" is path between green and edge taking 15 minutes.
+  Passage down "the steps under the stones" is stair between edge and stair.
+  Company party "You" of 1 at green.
+  Person nell "Nell" at green { Role "a herb-wife". Peaceable. }
+  Stage grows "the room in the barley" of growing-room at edge {
+    wood bound to wood.
+    deep bound to stair.
+    buyer bound to nell.
+  }
+}

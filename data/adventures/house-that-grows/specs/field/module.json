@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "source": "field.kyr",
+  "rules": ["core", "probing"],
+  "globals": ["party"],
+  "exports": { "party": "party" }
+}

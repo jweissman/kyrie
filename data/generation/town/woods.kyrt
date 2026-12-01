@@ -199,6 +199,15 @@
   Item {t}_wood_windfall_ring "a ring of green bronze from the oak's roots" is grave_rings at elsewhere.
   Rule {t}_wood_windfall when been(party, {w}) and {!windy} and at({t}_wood_windfall_ring, elsewhere) and not at(party, {t}_wood_ride) { Retract at({t}_wood_windfall_ring, elsewhere). Assert at({t}_wood_windfall_ring, {t}_wood_ride). }
   Observe {t}_wood_windfall_seen at {t}_wood_ride as fixture when at({t}_wood_windfall_ring, {t}_wood_ride) "An oak has come down across the ride in the wind. The torn earth under its roots is full of old stones.".
+  // Down the last field below the woods, a room of glass that grows while nobody looks at it (data/situations/
+  // growing-room, OR-5950; decomposed from The House That Grows): a company coming back from below finds it bigger
+  // than it left it, a new room in it and something in that room, and its last growth breaks through to the stair.
+  // {dealer} pays for a true drawing of it.
+  Stage {t}_grows "the room in the barley" of growing-room at {t}_wood_edge {
+    wood bound to {t}_wood.
+    deep bound to {w}.
+    buyer bound to {dealer}.
+  }
 // What the deep place under the woods has from being placed (see RegionSites): that it is named ({!named}), and
 // found ({!found}); a discovery, so that a life can begin knowing it (ReferenceOrigins: a dead man's map, a sister's
 // letter). And the one sight of awe ({!awe}), the first time the company comes out on the stair, with nothing to

@@ -63,6 +63,36 @@ Feature: Adventures and their endings
     In: the town's leads
     Test: on s0 writes one for each province that has one, nearest first, each read only after the first return
 
+  Scenario: the room is not in the field before the company has been below, and is there when it comes up
+    Spec: data/adventures/house-that-grows/specs/growing.kyr
+    Test: the room is not in the field before the company has been below, and is there when it comes up
+
+  Scenario: a room left unlooked at for four hours has grown when the company comes back
+    Spec: data/adventures/house-that-grows/specs/growing.kyr
+    Test: a room left unlooked at for four hours has grown when the company comes back
+
+  Scenario: a room looked at the whole while does not grow
+    Spec: data/adventures/house-that-grows/specs/growing.kyr
+    Test: a room looked at the whole while does not grow
+
+  Scenario: the room it grows is new ground, and holds what it grew
+    Spec: data/adventures/house-that-grows/specs/growing.kyr
+    Test: the room it grows is new ground, and holds what it grew
+
+  Scenario: a true drawing sells once, and the room outgrows it
+    Spec: data/adventures/house-that-grows/specs/growing.kyr
+    Test: a true drawing sells once, and the room outgrows it
+
+  Scenario: left four times, it grows through to the stair below
+    Spec: data/adventures/house-that-grows/specs/growing.kyr
+    Test: left four times, it grows through to the stair below
+
+  @OR-5950 @P2 @requirement
+  Scenario: on s0, the room in the barley grows between the company's visits, and each return sees it grown
+    Spec: test/features/world/the-room-in-the-barley.pin.test.ts
+    In: the room in the barley
+    Test: on s0, grows between the company's visits, and each return sees it grown
+
   @OR-5600 @P2 @requirement
   Scenario: gives every province of the country a lead
     Spec: test/small/town-leads.test.ts

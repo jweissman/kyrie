@@ -1,0 +1,61 @@
+// The Room That Grows (data/situations/growing-room, OR-5950), the kit decomposed from this adventure's law of
+// attention and Dace's map: staged below a wood (field/field.kyr), it falls into the field while the company is first
+// below, then grows a room each time it is left unlooked at for four hours, and holds still while it is looked at.
+// Its rooms' names are drawn by the staging: on seed s1 the hall of hats first.
+Module hhg_growing_specs "The Room That Grows, staged" {
+  Spec falls_while_below "the room is not in the field before the company has been below, and is there when it comes up" seed s1 in "field.campaign.json" {
+    Play "To the edge of the old woods".
+    Expect not knows(party, fieldgrows__glass_seen).
+    Expect no choice "To the flattened barley".
+    Play "Down to the stair under the stones", "Up to the edge of the old woods".
+    Expect knows(party, fieldgrows__glass_seen).
+    Expect choice "To the flattened barley".
+  }
+
+  Spec grows_while_away "a room left unlooked at for four hours has grown when the company comes back" seed s1 in "field.campaign.json" {
+    Play "To the edge of the old woods", "Down to the stair under the stones", "Up to the edge of the old woods".
+    Play "To the green", "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour".
+    Play "To the edge of the old woods".
+    Expect measure fieldgrows__grown(fieldgrows__glass_room) = 1.
+    Expect knows(party, fieldgrows__grew_first).
+    Expect told once "Down the field, the glass room is bigger than it was.".
+  }
+
+  Spec holds_while_watched "a room looked at the whole while does not grow" seed s1 in "field.campaign.json" {
+    Play "To the edge of the old woods", "Down to the stair under the stones", "Up to the edge of the old woods".
+    Play "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour".
+    Expect measure fieldgrows__grown(fieldgrows__glass_room) = 0.
+  }
+
+  Spec grown_room_holds "the room it grows is new ground, and holds what it grew" seed s1 in "field.campaign.json" {
+    Play "To the edge of the old woods", "Down to the stair under the stones", "Up to the edge of the old woods".
+    Play "To the green", "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour".
+    Play "To the edge of the old woods", "To the flattened barley", "Into the glass room by the small door".
+    Play "To the hall of hats".
+    Expect at(party, fieldgrows__first).
+    Expect at(fieldgrows__glass_candle, fieldgrows__first).
+  }
+
+  Spec drawing_outgrown "a true drawing sells once, and the room outgrows it" seed s1 in "field.campaign.json" {
+    Play "To the edge of the old woods", "Down to the stair under the stones", "Up to the edge of the old woods".
+    Play "To the green", "Ask Nell about the glass room in the barley".
+    Play "To the edge of the old woods", "To the flattened barley", "Into the glass room by the small door".
+    Play "Draw the glass room as it stands", "Out to the flattened barley", "To the edge of the old woods", "To the green".
+    Mark quantity(party, gold).
+    Play "Give Nell your drawing of the glass room".
+    Expect measure quantity(party, gold) = 2 more.
+    Play "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour".
+    Expect measure fieldgrows__grown(fieldgrows__glass_room) = 1.
+    Expect choice "Ask Nell if the old drawing will do".
+  }
+
+  Spec breaks_through "left four times, it grows through to the stair below" seed s1 in "field.campaign.json" {
+    Play "To the edge of the old woods", "Down to the stair under the stones", "Up to the edge of the old woods".
+    Play "To the green", "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour", "To the edge of the old woods", "To the green".
+    Play "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour", "To the edge of the old woods", "To the green".
+    Play "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour", "To the edge of the old woods", "To the green".
+    Play "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour", "To the edge of the old woods".
+    Expect measure fieldgrows__grown(fieldgrows__glass_room) = 4.
+    Expect knows(party, fieldgrows__grew_through).
+  }
+}

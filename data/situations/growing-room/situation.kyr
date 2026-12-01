@@ -1,0 +1,108 @@
+Module growing_room "A room that grows" {
+  Description "A room of glass falls into a field out of a city that dreams, while the company is first below. It grows a room while nobody looks at it, and holds still while anyone does.".
+  Entity party: group "Your company".
+  // What the staging binds: the field's edge it is seen from, the country it lies in, the way down its last growth
+  // breaks through to, and the one in the town who buys a drawing of it.
+  Place edge "the field's edge" is room.
+  Place wood "the wood" is site.
+  Place deep "the way down" is room.
+  Entity buyer: group "the buyer".
+
+  // ── The room, and the rooms it grows (the tables name them, and what each holds, by the country) ───────────────
+  Place field "the flattened barley" is room within wood at 2, 2 outdoors.
+  Place glass "the glass room" is building within wood at 2, 3.
+  Place glass_room "the glass room" is room within glass at 0, 0 indoors.
+  Place first "the hall of coats" is room within glass at 1, 0 indoors.
+  Place second "the cup shelf" is room within glass at 1, 1 indoors.
+  Place third "the root cellar" is room within glass at 0, 1 indoors.
+  Passage field_path "the line of flattened barley" is path between edge and field taking 10 minutes hidden until glass_seen.
+  Passage small_door "the small door" is door between field and glass_room.
+  Passage first_door "the new door at the back" is door between glass_room and first hidden until grew_first.
+  Passage second_door "the new door off the hall" is door between first and second hidden until grew_second.
+  Passage third_door "the low door in the floor" is door between second and third hidden until grew_third.
+  // Its last growth breaks through to the way down nearby: a second way in, below, that later expeditions can take.
+  Passage seam "the seam in the cellar floor" is crawl between third and deep hidden until grew_through.
+
+  // What each grown room holds: a light, a keepsake, linen for a wound.
+  Item glass_candle "a candle gone hard as glass" is candle at first.
+  Item glass_mirror "a hand mirror that shows the room behind you" is hand_mirror at second.
+  Item glass_linen "a roll of linen, warm from the glass" is bandages at third.
+
+  Entity glass_seen: fact "A room of glass lies in the flattened barley below the woods.".
+  Entity grew_first: fact "The glass room has grown a room at its back.".
+  Entity grew_second: fact "The glass room has grown a second room.".
+  Entity grew_third: fact "The glass room has grown a cellar under its floor.".
+  Entity grew_through: fact "The glass room's cellar has broken through to the way down.".
+  Entity drawing_wanted: fact "{buyer} pays for a true drawing of the glass room, and none for one it has outgrown.".
+
+  // ── It falls while the company is first below ──────────────────────────────────────────────────────────────────
+  // Not there on the way down, there on the way back: the first return meets it, and nothing is changed for a life
+  // that has not yet been below.
+  Relation landed(entity).
+  Rule falls when been(party, deep) and not landed(glass_room) and not at(party, edge) { Assert landed(glass_room). }
+
+  // ── The law: it grows while nobody looks at it ─────────────────────────────────────────────────────────────────
+  // Looked at from the field's edge, from the barley or from inside, it holds still. Left unlooked at for four hours
+  // or more, it grows one room, once for each time it is left: a company that comes back finds it grown.
+  Measure grown(entity). Measure leftAt(entity). Measure drawn(entity). Measure sold(entity).
+  Relation watching(entity). Relation away(entity).
+  Query looked() means at(party, edge) or at(party, field) or at(party, glass_room) or at(party, first)
+    or at(party, second) or at(party, third).
+  Query unlooked() means away(glass_room) and watch(clock) >= leftAt(glass_room) + 24.
+  Rule looked_at when landed(glass_room) and looked() and not watching(glass_room) { Assert watching(glass_room). Retract away(glass_room). }
+  Rule looked_away when watching(glass_room) and not looked() {
+    Retract watching(glass_room). Assert away(glass_room). Set leftAt(glass_room) to watch(clock).
+  }
+  Rule grows_first when unlooked() and grown(glass_room) == 0 { Retract away(glass_room). Set grown(glass_room) to 1. }
+  Rule grows_second when unlooked() and grown(glass_room) == 1 { Retract away(glass_room). Set grown(glass_room) to 2. }
+  Rule grows_third when unlooked() and grown(glass_room) == 2 { Retract away(glass_room). Set grown(glass_room) to 3. }
+  Rule grows_through when unlooked() and grown(glass_room) == 3 { Retract away(glass_room). Set grown(glass_room) to 4. }
+
+  // ── What is seen of it ────────────────────────────────────────────────────────────────────────────────────────
+  Observe glass_far at edge as fixture when landed(glass_room) and not knows(party, glass_seen) "Down the last field the barley lies flat round a room of green glass. It was not there when you went down." teaches glass_seen.
+  Observe glass_field at field as fixture when true "A room of green glass stands in the barley, warm to the hand. Through its small door are a bed and a chair.".
+  Observe glass_inside at glass_room as fixture when true "The walls are glass, green as a bottle. The barley shows through them, blurred.".
+  Observe first_far at edge as sign when grown(glass_room) >= 1 and not knows(party, grew_first) "Down the field, the glass room is bigger than it was." teaches grew_first.
+  Observe first_near at field as sign when grown(glass_room) >= 1 and not knows(party, grew_first) "The glass room is bigger than it was. A wing of new panes stands at its back." teaches grew_first.
+  Observe first_in at glass_room as sign when grown(glass_room) >= 1 and not knows(party, grew_first) "A door stands in the back wall that was not there before." teaches grew_first.
+  Observe second_far at edge as sign when grown(glass_room) >= 2 and not knows(party, grew_second) "Down the field, the glass room has grown again." teaches grew_second.
+  Observe second_near at field as sign when grown(glass_room) >= 2 and not knows(party, grew_second) "The glass room has grown again. Its roof is higher at the back." teaches grew_second.
+  Observe second_in at first as sign when grown(glass_room) >= 2 and not knows(party, grew_second) "A new door stands at the end of the hall." teaches grew_second.
+  Observe third_far at edge as sign when grown(glass_room) >= 3 and not knows(party, grew_third) "Down the field, the barley has heaved up round the glass room." teaches grew_third.
+  Observe third_near at field as sign when grown(glass_room) >= 3 and not knows(party, grew_third) "The barley round the glass room has heaved up, as if roots were pushing under it." teaches grew_third.
+  Observe third_in at second as sign when grown(glass_room) >= 3 and not knows(party, grew_third) "A trap of green glass lies in the floor, warm underfoot." teaches grew_third.
+  Observe through_far at edge as sign when grown(glass_room) >= 4 and not knows(party, grew_through) "Down the field, the barley round the glass room lies black, as if frost had touched it." teaches grew_through.
+  Observe through_near at field as sign by sound when grown(glass_room) >= 4 and not knows(party, grew_through) "Cold air comes up through the barley round the glass room." teaches grew_through.
+  Observe through_in at third as sign when grown(glass_room) >= 4 and not knows(party, grew_through) "The cellar floor has split along a seam. Cold air comes up it, and steps show below." teaches grew_through.
+  Observe first_room at first as fixture when true "Coats hang in rows on glass pegs. None of them is anyone's size.".
+  Observe second_room at second as fixture when true "Cups stand on glass shelves to the ceiling, every one of them full of light.".
+  Observe third_room at third as fixture when true "The cellar is cool and green. Glass roots run down its walls into the earth.".
+
+  // ── A true drawing of it (Dace's map, in The House That Grows) ───────────────────────────────────────────────
+  // The buyer pays for a drawing of the room as it stands, made from its newest room; a room grown since outdates it.
+  Relation newest(place).
+  Initially Assert newest(glass_room).
+  Rule newest_first when grown(glass_room) >= 1 and newest(glass_room) { Retract newest(glass_room). Assert newest(first). }
+  Rule newest_second when grown(glass_room) >= 2 and newest(first) { Retract newest(first). Assert newest(second). }
+  Rule newest_third when grown(glass_room) >= 3 and newest(second) { Retract newest(second). Assert newest(third). }
+  Query drawnTrue() means drawn(glass_room) == grown(glass_room) + 1.
+  Topic about_glass with buyer "Ask {buyer} about the glass room in the barley" when knows(actor, glass_seen) once {
+    Says "'Came down in the night,' says {buyer}. 'It grows when nobody's looking. Draw me the inside as it stands and I'll give you two coin for it.'".
+    On discuss { Assert knows(actor, drawing_wanted). }
+  }
+  Action draw_glass(actor: group, site: place) "Draw the glass room as it stands" {
+    Requires able(actor) and at(actor, site) and newest(site) and knows(actor, drawing_wanted) and not drawnTrue()
+      and not benighted(actor).
+    Time 20 minutes.
+    On success { Set drawn(glass_room) to grown(glass_room). Increase drawn(glass_room) by 1. }
+    Result "You draw each room as you see it, every door where it stands.".
+  }
+  Action sell_drawing(actor: group, site: place) "Give {buyer} your drawing of the glass room" {
+    Requires able(actor) and at(actor, site) and at(buyer, site) and drawnTrue() and sold(glass_room) < drawn(glass_room).
+    On success { Set sold(glass_room) to drawn(glass_room). Increase quantity(actor, gold) by 2. }
+    Result "{buyer} looks it over and pays. 'Till it grows again,' says {buyer}.".
+  }
+  Topic outgrown with buyer "Ask {buyer} if the old drawing will do" when sold(glass_room) > 0 and grown(glass_room) + 1 > sold(glass_room) and not drawnTrue() {
+    Says "'It's grown since,' says {buyer}. 'Draw it again.'".
+  }
+}
