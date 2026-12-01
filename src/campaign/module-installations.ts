@@ -1,7 +1,6 @@
 import { LocalKinds } from '../canon/local-catalog';
-import { RuntimeCapabilities } from './runtime-capabilities';
 import { RoleRequirements } from './role-requirements';
-import { ModuleCompiler, ModuleWriter, type Instance, type Module, type Signature, World, Discovery,
+import { ModuleWriter, type Instance, type Module, type Signature, World,
   EngineOwned } from 'kyr-lang';
 import { ModuleNamespace, type ModuleDraft } from './module-namespace';
 import type { CampaignActor, CampaignDefinition, CampaignInstance, InstalledModule } from './definition';
@@ -20,6 +19,8 @@ import { CompanyFirst } from './company-first';
 import { CompanyChoices } from './company-choices';
 import { EngineDeclarations } from './engine-declarations';
 import type { CreatureGenerationContext } from '../content';
+import { JoinedCheck } from './joined-check';
+import { KeyedList } from './keyed-list';
 
 export class ModuleInstallations {
   static catalogAmong(...kinds: (Module['catalog'] | undefined)[]) {
@@ -79,30 +80,33 @@ export class ModuleInstallations {
   // this one (M16's free play: a save from before "Examine" was "Read" could not go over the march). The world keeps
   // the rules it was made with. (Only the named rules are shared: a module's own rules file is named for it, so two
   // modules' definitions never meet here; see ModuleBundle.paths.)
-  private static union<T>(left: T[], right: T[], key: (value: T) => string): T[] {
-    const result = [...left], index = new Map(left.map(v => [key(v), v]));
-    for (const value of right) {
-      if (!index.has(key(value))) { result.push(value); index.set(key(value), value); }
-    }
-    return result;
-  }
+  private static readonly keyed = { entities: new KeyedList<Module['entities'][number]>(e => e.id),
+    relations: new KeyedList<Signature>(s => s.name), measures: new KeyedList<Signature>(s => s.name),
+    queries: new KeyedList<Module['queries'][number]>(q => q.name),
+    rules: new KeyedList<NonNullable<Module['rules']>[number]>(r => r.id),
+    schemas: new KeyedList<Module['actions'][number]>(a => a.id) };
+  // The entity of the world (or the module joining it) with an id.
+  static entity(module: Module, id: string) { return this.keyed.entities.index(module.entities).get(id); }
   // An installation brings its own entities (an import must match the type it names; only canonical ones may be
   // declared twice, identically) and may not reset imported or campaign-owned state.
   private static admit(existing: Module['entities'], incoming: Module, draft: ModuleDraft) {
-    const known = new Map(existing.map(e => [e.id, e]));
+    const known = this.keyed.entities.index(existing), imports = new Set(draft.imports);
     for (const entity of incoming.entities) {
       const previous = known.get(entity.id);
       if (ModuleInstallations.completes(draft, previous, entity)) { continue; }
-      if (draft.imports.includes(entity.id)) {
+      if (imports.has(entity.id)) {
         if (!previous || previous.type !== entity.type) { throw new Error(`Invalid typed import ${entity.id}`); }
       } else if (previous && !(ModuleNamespace.canonical.includes(entity.type)
-        && JSON.stringify(previous) === JSON.stringify(entity))) { throw new Error(`Duplicate entity ${entity.id}`); }
+        && (previous === entity || JSON.stringify(previous) === JSON.stringify(entity)))) {
+        throw new Error(`Duplicate entity ${entity.id}`);
+      }
     }
     // What a module says of an imported entity by a name of its own (The Patient Star's breath and memories of the
     // company) resets nothing the campaign had.
+    const relations = new Map(incoming.relations.map(r => [r.name, r]));
     for (const change of incoming.initial) {
-      const imported = draft.imports.includes(change.call.args[0]!), own = change.call.name.startsWith(`${draft.id}__`);
-      const relation = incoming.relations.find(r => r.name === change.call.name);
+      const imported = imports.has(change.call.args[0]!), own = change.call.name.startsWith(`${draft.id}__`);
+      const relation = imported && !own ? relations.get(change.call.name) : undefined;
       if ((imported && !own && (change.kind !== 'assert' || relation?.exclusive || (relation?.types.length ?? 0) < 2))
         || EngineOwned.initial.has(change.call.name)) {
         throw new Error('Module initialization cannot reset imported or campaign-owned state');
@@ -127,9 +131,10 @@ export class ModuleInstallations {
   }
   // A relation or measure imported (KX-03) is declared by the importer as its definer declares it, or refused: the
   // edge is typed, as an entity's import is held to the type its role names.
-  private static agree(left: Signature[], right: Signature[], imports: Set<string>) {
+  private static agree(base: Module | undefined, right: Signature[], imports: Set<string>) {
     for (const r of right.filter(s => imports.has(s.name))) {
-      const l = left.find(s => s.name === r.name);
+      const l = this.keyed.relations.index(base?.relations ?? []).get(r.name)
+        ?? this.keyed.measures.index(base?.measures ?? []).get(r.name);
       if (l && JSON.stringify(l.types) !== JSON.stringify(r.types)) {
         throw new Error(`${r.name} is imported as (${r.types.join(', ')}) but declared (${l.types.join(', ')})`);
       }
@@ -138,23 +143,21 @@ export class ModuleInstallations {
   // The campaign module with an installation joined to it.
   private static joined(base: Module | undefined, incoming: Module, draft: ModuleDraft,
     schemas: Module['actions']): Module {
-    const before = base?.entities ?? [], imports = new Set(draft.imports);
-    const had = draft.part ? new Map(before.map(e => [e.id, e])) : undefined;
+    const before = base?.entities ?? [], imports = new Set(draft.imports), keyed = this.keyed;
+    const had = draft.part ? keyed.entities.index(before) : undefined;
     const completed = new Set(had ? incoming.entities.filter(e => this.completes(draft, had.get(e.id), e))
       .map(e => e.id) : []);
     const existing = completed.size ? before.filter(e => !completed.has(e.id)) : before;
-    const known = new Set(existing.map(e => e.id));
-    this.agree([...base?.relations ?? [], ...base?.measures ?? []], [...incoming.relations, ...incoming.measures],
-      imports);
-    const entities = [...existing, ...incoming.entities.filter(e => !imports.has(e.id) && !known.has(e.id))];
+    this.agree(base, [...incoming.relations, ...incoming.measures], imports);
+    const entities = keyed.entities.union(existing, incoming.entities.filter(e => !imports.has(e.id)));
     return { ...incoming, id: 'campaign', name: base?.name ?? 'Campaign',
       description: base?.description ?? 'Installed situations share this persistent world.',
       entities, kinds: [...new Set([...(base?.kinds ?? []), ...incoming.kinds])],
-      relations: this.union(base?.relations ?? [], incoming.relations, s => s.name),
-      measures: this.union(base?.measures ?? [], incoming.measures, s => s.name),
-      queries: this.union(base?.queries ?? [], incoming.queries, q => q.name),
+      relations: keyed.relations.union(base?.relations ?? [], incoming.relations),
+      measures: keyed.measures.union(base?.measures ?? [], incoming.measures),
+      queries: keyed.queries.union(base?.queries ?? [], incoming.queries),
       pursuits: [...(base?.pursuits ?? []), ...(incoming.pursuits ?? [])],
-      rules: this.union(base?.rules ?? [], incoming.rules ?? [], r => r.id),
+      rules: keyed.rules.union(base?.rules ?? [], incoming.rules ?? []),
       observations: ModuleExtension.superseding(base?.observations ?? [], incoming.observations ?? []),
       objectives: [...(base?.objectives ?? []), ...(incoming.objectives ?? [])],
       ...base?.semantic || incoming.semantic ? { semantic: [...base?.semantic ?? [], ...incoming.semantic ?? []] } : {},
@@ -166,11 +169,9 @@ export class ModuleInstallations {
   }
   // checked: whether to check the joined module now. A campaign assembled from many modules at once checks the whole
   // once, when the last is in (see Campaign.assemble), not again after each.
-  // The joined module checked whole: its declarations, and what can be discovered in its world.
-  static check(module: Instance['module'], world: World) {
-    new ModuleCompiler(RuntimeCapabilities.signatures, true).validate(module);
-    Discovery.validate(module, world);
-  }
+  // The joined module checked: its declarations, and what can be discovered in its world; joined to one checked
+  // already, what joined it since (see JoinedCheck).
+  static check(module: Instance['module'], world: World) { JoinedCheck.check(module, world); }
   // A part's exports are its host's, as if declared by it (another module imports the company's approach as the
   // region's): the host's installation, with them.
   private static joinedTo(installations: InstalledModule[], draft: ModuleDraft): InstalledModule[] {
@@ -191,9 +192,10 @@ export class ModuleInstallations {
       throw new Error('Module already installed');
     }
     this.admit(base?.module.entities ?? [], incoming.module, draft);
-    const schemas = this.union(prior?.schemas ?? [], addition.schemas!, a => a.id);
+    const schemas = this.keyed.schemas.union(prior?.schemas ?? [], addition.schemas!);
     const company = new CompanyFirst(draft, prior?.creatures ?? []);
     const module = company.module(this.joined(base?.module, incoming.module, draft, schemas), incoming.module);
+    JoinedCheck.joined(module, base?.module);
     const conflicts = [...(prior?.conflicts ?? []), ...(addition.conflicts ?? [])];
     const shadows = [...(prior?.shadows ?? []), ...(addition.shadows ?? [])];
     const definition: CampaignDefinition = { schemas: module.actions, ...(conflicts.length ? { conflicts } : {}),
@@ -219,7 +221,7 @@ export class ModuleInstallations {
       throw new Error('A pressure must belong to one installed module');
     }
     const joining = base?.live ? base.live.withModule(module) : new World(module, base?.world);
-    RoleRequirements.validate(draft.roles ?? [], module, joining);
+    RoleRequirements.validate(draft.roles ?? [], module, joining, id => this.entity(module, id));
     if (!module.entities.some(e => e.id === 'gold' && e.type === 'good')
       || !module.entities.some(e => e.id === 'clock' && e.type === 'clock')) {
       throw new Error('Campaign rules require shared gold and clock entities');

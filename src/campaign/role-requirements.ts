@@ -24,11 +24,13 @@ export class RoleRequirements {
     if (p.kind === 'compare') { return { ...p, left: this.value(p.left, imports), right: this.value(p.right, imports) }; }
     return p;
   }
-  static validate(roles: BoundRole[], module: Module, world: World) {
+  // entity: the module's entity of an id (looked up by its index, not by going through the world's every entity).
+  static validate(roles: BoundRole[], module: Module, world: World,
+    entity: (id: string) => Module['entities'][number] | undefined) {
     for (const role of roles) {
       // A relation or a measure bound as a role (a staging's settled: StagedSituations) is the module's vocabulary.
       const word = ['relation', 'measure'].includes(role.type) && ModuleExports.vocabulary(role.entity, module) === role.type;
-      if (!word && !module.entities.some(e => e.id === role.entity && e.type === role.type)) {
+      if (!word && entity(role.entity)?.type !== role.type) {
         throw new Error(`Role ${role.role} requires ${role.type}: ${role.entity}`);
       }
       for (const condition of role.conditions) {

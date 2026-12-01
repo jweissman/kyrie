@@ -25,7 +25,7 @@ import { ActionTime } from './action-time'; import { Engagement } from './engage
 
 export type { ModuleStatus, CampaignState, NpcDecision, CampaignSave, CampaignEvent } from './campaign-types'; import type { CampaignState, CampaignSave, CampaignEvent, Dated, Restored } from './campaign-types';
 import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
-import { SavedSchemas } from './saved-schemas'; import { LifeLost } from './life-lost'; import { CampaignCopies } from './campaign-copies';
+import { SavedSchemas } from './saved-schemas'; import { JoinedCheck } from './joined-check'; import { LifeLost } from './life-lost'; import { CampaignCopies } from './campaign-copies';
 export class Campaign implements WatchHost {
   private compiled: Module;
   // Its kinds of thing, the catalog's and its modules' own (see ItemCatalog), held by its creatures' store.
@@ -103,7 +103,7 @@ export class Campaign implements WatchHost {
     this.keepFacts();
     const copy = Object.create(Campaign.prototype) as Campaign, arrays = CampaignCopies.arrays, world = this.world;
     const vocabulary = this.vocabulary.fork();
-    const compiled = arrays(this.compiled), current = structuredClone(this.current);
+    const compiled = JoinedCheck.copied(this.compiled, arrays(this.compiled)), current = structuredClone(this.current);
     const creatures = new CreatureStore(this.catalog, this.creatures.snapshot), committed = new CommittedWorld();
     const projection = this.projection.forked(world, this.creatures,
       { world: committed.share(current, compiled, world), store: creatures });

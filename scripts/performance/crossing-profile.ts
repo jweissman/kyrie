@@ -23,6 +23,10 @@ import { ModuleInstallations } from '../../src/campaign/module-installations';
 import { ModuleSymbols } from '../../src/campaign/module-symbols';
 import { ModuleNamespace } from '../../src/campaign/module-namespace';
 import { EngineDeclarations } from '../../src/campaign/engine-declarations';
+import { ClockShift } from '../../src/campaign/clock-shift';
+import { RoleRequirements } from '../../src/campaign/role-requirements';
+import { VenturingSurveys } from '../../src/campaign/venturing-surveys';
+import { World, ModuleCompiler, Discovery } from 'kyr-lang';
 import { PendingPlacements } from '../../src/campaign/pending-placements';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { Frontier } from '../../src/world/frontier';
@@ -44,6 +48,17 @@ export class CrossingProfile {
     { on: ModuleSymbols, method: 'prepare', name: '    its symbols' },
     { on: EngineDeclarations, method: 'declare', name: '  the engine\'s declarations' },
     { on: ModuleInstallations, method: 'prepare', name: '  joined to the world' },
+    { on: ClockShift, method: 'apply', name: '    its clock shifted' },
+    { on: ModuleInstallations, method: 'admit', name: '    admitted' },
+    { on: ModuleInstallations, method: 'joined', name: '    joined (the unions)' },
+    { on: World.prototype, method: 'withModule', name: '    the world given the module' },
+    { on: RoleRequirements, method: 'validate', name: '    its roles' },
+    { on: World.prototype, method: 'apply', name: '    a world applied' },
+    { on: VenturingSurveys, method: 'add', name: '    its surveys' },
+    { on: ModuleInstallations, method: 'check', name: '    the joined whole checked' },
+    { on: ModuleCompiler.prototype, method: 'validate', name: '      a module validated' },
+    { on: ModuleCompiler.prototype, method: 'instantiate', name: '      a module instantiated' },
+    { on: Discovery, method: 'validate', name: '      its discoveries validated' },
     { on: ModuleInstallations, method: 'populate', name: '  its people put in' },
     { on: Projection.prototype, method: 'refresh', name: '  the creature facts projected' },
     { on: CreatureFacts, method: 'project', name: '    CreatureFacts.project' },
