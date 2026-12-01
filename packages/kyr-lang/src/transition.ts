@@ -30,8 +30,9 @@ export interface Transition {
 // What a player-facing act declares beside its transition (ground-up-kyr.md §16, decision 5: the metadata that is the
 // declaration's, not the plan's): who speaks it and its words, whether it is a topic and what it answers, its cost and
 // time, what is told when it comes off or does not. With a transition it makes the Operator the host runs.
+// latched: its transition holds its own latch (Transitions.latched), which its declaration does not add again.
 export type Offer = Omit<Operator, 'id' | 'name' | 'parameters' | 'requires' | 'success' | 'failure' | 'resolve'>
-  & { once?: boolean };
+  & { once?: boolean; latched?: true };
 // What a transition happened as, recorded once it is committed: derived from it, never written by its author (the
 // note's early decision 2, as this case decides it). A capability's own events follow it.
 export interface TransitionEvent {
@@ -71,6 +72,30 @@ export class Transitions {
     return { id: op.id, name: op.name, parameters: op.parameters ?? [], requires: op.requires,
       steps: op.resolve ? [this.resolved(op.resolve, op.success, op.failure)] : this.writes(op.success),
       source: { form: 'Operator', id: op.id }, ...op.perceived ? { perceived: op.perceived } : {} };
+  }
+  // A topic's latch as its transition's own (OR-4923): put once, it is not offered again once said (said_<id>); an
+  // answer to a question put is offered once the question is (said_<q>) and no answer has been given (answered_<q>),
+  // and gives one. Its condition and its last write, as the declaration had added them after (WorldConstructs.once
+  // and answer), so that the act the host runs is the same; the relations they name are the latches' (latches).
+  static latched(t: Transition, latch: { once?: boolean; answers?: string }): Transition {
+    let { requires, steps } = t;
+    const call = Transitions.flag;
+    if (latch.once) {
+      requires = { kind: 'and', left: requires, right: { kind: 'not', value: call(`said_${t.id}`) } };
+      steps = [...steps, ...this.writes([{ kind: 'assert', call: call(`said_${t.id}`) }])];
+    }
+    if (latch.answers) {
+      const given = call(`answered_${latch.answers}`);
+      requires = { kind: 'and', left: requires,
+        right: { kind: 'and', left: call(`said_${latch.answers}`), right: { kind: 'not', value: given } } };
+      steps = [...steps, ...this.writes([{ kind: 'assert', call: given }])];
+    }
+    return { ...t, requires, steps };
+  }
+  private static flag(this: void, name: string): Call { return { kind: 'call', name, args: [] }; }
+  // The relations a latch writes: said_<id> where it is put once, answered_<q> where it answers q.
+  static latches(t: Transition, latch: { once?: boolean; answers?: string }): string[] {
+    return [...latch.once ? [`said_${t.id}`] : [], ...latch.answers ? [`answered_${latch.answers}`] : []];
   }
   static writes(changes: readonly Change[]): Step[] { return changes.map(change => ({ kind: 'write' as const, change })); }
   // One act done by a check, or otherwise: the means its outcome takes, each its writes.

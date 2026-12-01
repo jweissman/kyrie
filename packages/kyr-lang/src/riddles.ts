@@ -9,7 +9,10 @@ import { SemanticRecords as S, type Span } from './semantic-record';
 
 type Node = ohm.Node;
 interface Field { field: string; value: unknown }
-interface Asked { id: string; label: string; says: string; when: Predicate; success: Change[]; extra?: object }
+interface Asked {
+  id: string; label: string; says: string; when: Predicate; success: Change[];
+  extra?: { once?: true; answers?: string };
+}
 interface Answer { id: string; label: string; right: boolean; says: string }
 export interface RiddleSpec {
   id: string; speaker: string; title: string; when: Predicate; until: Predicate;
@@ -116,8 +119,12 @@ export class Riddles {
   static lower(r: RiddleSpec, acts: readonly { transition: Transition; offer: Offer }[]): Field[] {
     const states = [`${r.id}_put`, `${r.id}_doubted`].map(name => ({ field: 'relation',
       value: { name, types: ['group'], exclusive: false } }));
-    return [...states, ...acts.map(({ transition, offer }) => ({ field: 'action',
-      value: Transitions.operator(transition, offer) }))];
+    // Each act's latch relations declared before it, each once, as its declaration had declared them (OR-4923).
+    const declared = new Set<string>();
+    return [...states, ...acts.flatMap(({ transition, offer }) => [
+      ...Transitions.latches(transition, offer).filter(name => !declared.has(name) && declared.add(name))
+        .map(name => ({ field: 'relation', value: { name, types: [], exclusive: false } })),
+      { field: 'action', value: Transitions.operator(transition, offer) }])];
   }
   // Its acts as transitions, each with its offer: the question put, its answers, the recall and the again.
   static acts(r: RiddleSpec, M: typeof ModuleParser): { transition: Transition; offer: Offer }[] {
@@ -138,9 +145,12 @@ export class Riddles {
   }
   private static topic(r: RiddleSpec, asked: Predicate, t: Asked): { transition: Transition; offer: Offer } {
     const success = PersonParser.told(Guards.read(`Topic ${t.id}`, t.success, new Set(['actor', 'site'])), r.speaker);
-    return { transition: { id: t.id, name: t.label, parameters: Riddles.parameters(),
-      requires: Riddles.and(asked, t.when), steps: Transitions.writes(success), source: { form: 'Riddle', id: r.id } },
-    offer: { description: '', speaker: r.speaker, topic: true, report: t.says, ...t.extra, cost: 1, time: 0 } };
+    // Its latch (asked once; an answer given) is a step of its transition, not added by its declaration after it.
+    const plain: Transition = { id: t.id, name: t.label, parameters: Riddles.parameters(),
+      requires: Riddles.and(asked, t.when), steps: Transitions.writes(success), source: { form: 'Riddle', id: r.id } };
+    return { transition: Transitions.latched(plain, t.extra ?? {}),
+      offer: { description: '', speaker: r.speaker, topic: true, report: t.says, ...t.extra, latched: true, cost: 1,
+        time: 0 } };
   }
   private static call(this: void, name: string, ...args: string[]): Call { return { kind: 'call', name, args }; }
   private static and(this: void, left: Predicate, right: Predicate): Predicate { return { kind: 'and', left, right }; }

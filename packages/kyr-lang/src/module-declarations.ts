@@ -113,18 +113,20 @@ export class ModuleDeclarations {
       case 'entity': module.entities.push(value as Module['entities'][number]); break;
       case 'initial': module.initial.push(value as Change); break;
       case 'action': {
-        type Latched = Operator & { once?: boolean; only?: boolean; tried?: boolean; again?: string };
-        const { once: put, only, tried, again: answer, ...action } = value as Latched;
+        // latched: its transition holds its own latch (Transitions.latched: a Riddle's acts, OR-4923), which is not
+        // added again here, nor asked again by a recall (the form says its own again).
+        type Latched = Operator & { once?: boolean; only?: boolean; tried?: boolean; again?: string; latched?: true };
+        const { once: put, only, tried, again: answer, latched, ...action } = value as Latched;
         const topic = action.topic, once = put || answer !== undefined;
         // A question put once can be put again, for the same answer and nothing more (M16: topics vanished once asked);
         // one put once only cannot (The Third Night's friction 6). One that says something else again (Says "…" again
         // "…": R60) is put once by that, and its again says that, whatever it taught.
         if (answer !== undefined && only) { throw new Error(`Topic ${action.id} is put once only, and cannot say again`); }
         Milestones.talked(module, action);
-        const again = once && topic && !only ? WorldConstructs.recall(action, answer) : [];
-        if (once) { WorldConstructs.once(module, action); }
+        const again = once && topic && !only && !latched ? WorldConstructs.recall(action, answer) : [];
+        if (once && !latched) { WorldConstructs.once(module, action); }
         if (tried) { WorldConstructs.tried(module, action); }
-        if (action.answers) { WorldConstructs.answer(module, action, action.answers); }
+        if (action.answers && !latched) { WorldConstructs.answer(module, action, action.answers); }
         if (action.speaker && !topic) { ModuleDeclarations.spoken(action, action.speaker); }
         module.actions.push(action, ...again); break;
       }

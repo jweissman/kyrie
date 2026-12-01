@@ -84,20 +84,21 @@ describe('a riddle put by someone', () => {
     const m = ModuleParser.parse(`Module r "r" {\n${world(riddle)}\n  Goal true.\n}`);
     const ts = m.semantic!.find(s => s.kind === 'riddle')!.transitions!;
     expect(ts.map(t => [t.id, t.source.form, t.steps.map(s => s.kind).join(' ')])).toEqual([
-      ['rite', 'Riddle', 'write write write'], ['rite_sun', 'Riddle', 'write write write'],
-      ['rite_door', 'Riddle', 'write write write write'], ['rite_hand', 'Riddle', 'write write write'],
-      ['rite_recall', 'Riddle', 'choice'], ['rite_again', 'Riddle', 'write write write write']]);
+      ['rite', 'Riddle', 'write write write write'], ['rite_sun', 'Riddle', 'write write write write'],
+      ['rite_door', 'Riddle', 'write write write write write'], ['rite_hand', 'Riddle', 'write write write write'],
+      ['rite_recall', 'Riddle', 'choice'], ['rite_again', 'Riddle', 'write write write write write']]);
     const recall = ts.find(t => t.id === 'rite_recall')!.steps[0]!;
     expect(recall.kind === 'choice' && recall.means.map(x => [x.label, x.when.kind === 'call' && x.when.name,
       x.steps.length])).toEqual([['resolved', 'check', 2], ['otherwise', false, 2]]);
-    // Read back, the same steps; a topic's declaration adds after them only its own latch (asked once, answered).
-    const latched = ts.map(t => {
-      const back = Transitions.ofOperator(m.actions.find(a => a.id === t.id)!).steps;
-      expect(back.slice(0, t.steps.length)).toEqual(t.steps);
-      return back.slice(t.steps.length).map(s => s.kind === 'write' && `${s.change.kind} ${s.change.call.name}`);
+    // Read back, the same steps: a topic's latch (asked once, answered) is its transition's own last step (OR-4923),
+    // and its declaration adds nothing after it.
+    const last = ts.map(t => {
+      expect(Transitions.ofOperator(m.actions.find(a => a.id === t.id)!).steps).toEqual(t.steps);
+      const step = t.steps.at(-1)!;
+      return step.kind === 'write' ? `${step.change.kind} ${step.change.call.name}` : step.kind;
     });
-    expect(latched).toEqual([['assert said_rite'], ['assert answered_rite'], ['assert answered_rite'],
-      ['assert answered_rite'], [], ['assert said_rite_again']]);
+    expect(last).toEqual(['assert said_rite', 'assert answered_rite', 'assert answered_rite', 'assert answered_rite',
+      'choice', 'assert said_rite_again']);
   });
   it('runs as transitions in the reference: its right answer a write, its recall by the host\'s check either way',
     async () => {

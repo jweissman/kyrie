@@ -501,3 +501,16 @@ Feature: Authoring forms and their lint
       each was done as is the invocation's key (Invocations.key, the act's id), and the world after is the same; a
       command naming no declared transition, or with the wrong arguments, is refused by name (success criterion 6)
     When: M22-beta, Instruments
+
+  @OR-4923 @P3 @requirement
+  Scenario: A topic's latch is one of its transition's steps, not added by its declaration after it
+    Spec: test/small/riddle-lowered.test.ts
+    In: a riddle put by someone
+    Test: lowers its acts to the transition IR's own steps, the recall a choice of means
+    Status: closed (1 Dec, lang4-1201): a Riddle's topics carry their own latch (Transitions.latched: put once, `not
+      said_<id>` in its condition and said_<id> its last write; an answer, `said_<q> and not answered_<q>` and
+      answered_<q> its last write), their relations declared with them (Transitions.latches, each once), and the
+      declaration adds none after (Offer.latched: ModuleDeclarations skips WorldConstructs.once and answer, and the
+      generic recall, the form saying its own again). The module equals the hand-written form's and the histories are
+      equal (the riddle-lowered oracle); read back from the host's Operators, a transition's steps are all of them
+    When: M22-beta, Instruments
