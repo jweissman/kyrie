@@ -57,14 +57,25 @@ describe('Interface › Routine in one act', () => {
     const r = new Runner(t.session);
     await ask(r, { act: 't__mabel#talk' });
     const rows = (said: Awaited<ReturnType<typeof ask>>) => flat([...said.offer.primary, ...said.offer.rest]);
-    const now = rows(await ask(r, { act: 'focus:trade:on' }));
+    // Her counter on its pages (three a page and Back: TradeQuestion), read whole.
+    const counter = async (first: Awaited<ReturnType<typeof ask>>) => {
+      const out = rows(first);
+      for (let at = first, n = 0; n < 6; n++) {
+        const more = rows(at).find(o => /^focus:page:[1-9]/.test(o.does ?? ''));
+        if (!more) { break; }
+        at = await ask(r, { act: more.does! });
+        out.push(...rows(at).filter(o => !/^focus:/.test(o.does ?? '') && !out.some(x => x.id === o.id)));
+      }
+      return out.filter(o => !/^focus:page:/.test(o.does ?? ''));
+    };
+    const now = await counter(await ask(r, { act: 'focus:trade:on' }));
     const haggles = now.filter(o => /^haggle/.test(o.does ?? ''));
     expect(haggles.map(o => o.label)).toEqual([expect.stringMatching(/^Haggle with Mabel · .* · one try$/)]);
     // What she would buy of the company's, the one haggle, her three wares, Back.
     const buys = now.filter(o => /^buy_item\(/.test(o.does ?? ''));
     expect(buys.length).toBe(3);
     expect(now.length).toBe(now.filter(o => /^sell/.test(o.does ?? '')).length + 1 + buys.length + 1);
-    const after = rows(await ask(r, { act: haggles[0]!.id }));
+    const after = await counter(await ask(r, { act: haggles[0]!.id }));
     expect(after.filter(o => /^haggle/.test(o.does ?? ''))).toEqual([]);
     expect(after.filter(o => /^buy_item\(/.test(o.does ?? '')).length).toBe(3);
   });

@@ -137,7 +137,10 @@ describe('World › The reference loop', () => {
     // company carrying two and the rune wanting one). Thea's battleaxe is asked about first, and kept: she fights the
     // newcomers with it (OR-2660).
     await maybe('^Buy a torch'); await act('^Sell a ten-foot pole');
-    expect(rows(s).find(x => /^Sell a battleaxe/.test(x.label))).toMatchObject({ marks: ['grave'] });
+    // (On whichever page of the counter it stands: three wares a page and Back, TradeQuestion.)
+    const axe = await TalkWay.paged(r, s, x => /^Sell a battleaxe/.test(x.label));
+    expect(axe?.o).toMatchObject({ marks: ['grave'] });
+    s = axe?.said ?? s;
     await act('^Buy .*rope');
     // A night in the town, and down again: the ways found are still known, the bats lie dead where they fell, and
     // something from deeper has moved into the room they held (DeepTime: one band a level, the first dawn after the

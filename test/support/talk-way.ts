@@ -44,7 +44,8 @@ export class TalkWay {
   // A row on a page of what is shown, or of the pages its More… turns to (a trade's, a talk's), as found.
   static async paged(r: Runner, s: Said, match: (o: Offered) => boolean):
     Promise<{ said: Said; o: Offered } | undefined> {
-    for (let at: Said = s, n = 0; n < 12; n++) {
+    // A store's long counter, three wares a page (TradeQuestion.room): turned through to its last.
+    for (let at: Said = s, n = 0; n < 30; n++) {
       const found = TalkWay.rows(at).find(match);
       if (found) { return { said: at, o: found }; }
       const next = TalkWay.rows(at).find(o => o.does?.startsWith('focus:page:'));

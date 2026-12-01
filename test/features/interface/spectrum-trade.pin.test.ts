@@ -71,12 +71,12 @@ describe('Interface › Trade in the Spectrum', () => {
     const html = Store.html();
     expect(html).toContain('data-template="trade"');
     const drawn = (h: string) => [...h.matchAll(/data-row="([^"]+)"/g)].map(m => m[1]!.replace(/&#x27;/g, '\''));
-    // A page: the engine's four rows, its More… and Back; nothing paged by the Spectrum's own count.
+    // A page: the engine's three rows, its More… and Back (four acts); nothing paged by the Spectrum's own count.
     expect(drawn(html)).toEqual(engine);
     expect(engine.slice(-2)).toEqual([TradeQuestion.more, TradeQuestion.back]);
     // Every row reached on the engine's pages, Back last on each.
     const pages = Array.from({ length: Store.rows().of }, (_, page) => drawn(Store.html(page)));
-    expect(pages.length).toBe(4);
+    expect(pages.length).toBe(5);
     for (const page of pages) { expect(page.at(-1)).toBe(TradeQuestion.back); }
     expect(new Set(pages.flat()).size).toBe(Store.trading().sales.length + 1 + 6 + 2 + 1 + 2 + 2);
   });

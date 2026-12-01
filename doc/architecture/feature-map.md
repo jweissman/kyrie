@@ -11,7 +11,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Scenes and their acts
 
-- **Acts offered in a scene** · represented · 5 met · 2 wanted · 2 defects
+- **Acts offered in a scene** · represented · 6 met · 2 wanted · 2 defects
   - requirement OR-1102 P2: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target>…
   - requirement OR-2966 P2: In someone's own store or house, they are among the four: standing in Cedric's store (s0) the four…
 - **Looking, searching and reading a place** · represented · 1 met · 8 wanted · 4 defects

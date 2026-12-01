@@ -1,5 +1,6 @@
 import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
+import { TalkWay } from './support/talk-way';
 import { RunnerOffer } from '../src/cli/runner-offer';
 import { DrawnWorld } from '../src/world/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
@@ -28,10 +29,11 @@ describe('the general store at Porthalen', () => {
     expect(talk).toBeDefined();
     said(await r.ask(act(talk.id)));
     // Under her Trade (the engine's question, OR-1451).
+    // Its long counter a page at a time (three wares and Back: TradeQuestion), turned to the backpack.
     const within = said(await r.ask(act('focus:trade:on')));
-    const buys = [...within.offer.primary, ...within.offer.rest]
-      .filter(o => RunnerOffer.act(o).startsWith('buy_item('));
-    expect(buys.map(o => o.label)).toContainEqual(expect.stringMatching(/^Buy a backpack/));
+    const found = await TalkWay.paged(r, within,
+      o => RunnerOffer.act(o).startsWith('buy_item(') && /^Buy a backpack/.test(o.label));
+    expect(found?.o.label).toMatch(/^Buy a backpack/);
     for (const line of ['go(region__s1_general_door,region__s1_green)', 'go(region__s1_inn_door,region__s1_taproom)',
       'region__s1_traveller_brings', 'recruit(region__s1_traveller)']) { said(await r.ask(act(line))); }
     // Eight small things than the hireling, as from a barrow: counted, they had handed her everything after.

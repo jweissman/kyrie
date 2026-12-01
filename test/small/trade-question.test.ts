@@ -39,28 +39,31 @@ class Counter {
 describe('trade\'s question', () => {
   it('pages a long counter, More… and Back its own rows, every row reached once, Back last on every page', () => {
     const first = Counter.page(0);
-    expect(first.page).toEqual({ at: 0, of: 5 });
+    // Three a page and Back: four acts, More… the page turned apart (the owner, 1 December: four wares and Back had
+    // been five acts on one page).
+    expect(first.page).toEqual({ at: 0, of: 6 });
+    expect(first.rows.filter(r => r.id !== TradeQuestion.more).length).toBe(4);
     expect(first.rows.length).toBe(TradeQuestion.room + 2);
     expect(first.rows.at(-2)).toMatchObject({ id: TradeQuestion.more, command: 'focus:page:1', label: 'More…' });
     expect(first.rows.at(-1)).toMatchObject({ id: TradeQuestion.back, command: 'focus:trade:off' });
-    const pages = [0, 1, 2, 3, 4].map(n => Counter.page(n).rows);
+    const pages = [0, 1, 2, 3, 4, 5].map(n => Counter.page(n).rows);
     for (const rows of pages) { expect(rows.at(-1)!.id).toBe(TradeQuestion.back); }
-    expect(pages[4]!.at(-2)).toMatchObject({ command: 'focus:page:5', label: 'Back to the first' });
+    expect(pages[5]!.at(-2)).toMatchObject({ command: 'focus:page:6', label: 'Back to the first' });
     const ids = pages.flat().map(r => r.id).filter(id => id !== TradeQuestion.more && id !== TradeQuestion.back);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids.length).toBe(1 + 1 + 1 + 1 + 2 + 10 + 1 + 1);
     // Round to the first: no page is lost by turning past the last.
-    expect(Counter.page(5).rows.map(r => r.id)).toEqual(pages[0]!.map(r => r.id));
+    expect(Counter.page(6).rows.map(r => r.id)).toEqual(pages[0]!.map(r => r.id));
   });
   it('keeps a short counter on one page, with no More…', () => {
     const t = Counter.trading(0);
-    const one = TradeQuestion.rows({ ...t, wares: t.wares.slice(0, 2), short: [] }, { page: 0, who: 'Levan', purse: 12 });
-    expect(one.rows.length).toBe(1 + 2 + 1 + 1);
+    const one = TradeQuestion.rows({ ...t, wares: t.wares.slice(0, 1), short: [] }, { page: 0, who: 'Levan', purse: 12 });
+    expect(one.rows.length).toBe(1 + 1 + 1 + 1);
     expect(one.page).toEqual({ at: 0, of: 1 });
     expect(one.rows.some(r => r.id === TradeQuestion.more)).toBe(false);
   });
   it('orders sales, what cannot be paid for, the wares and the services, each price its row\'s own', () => {
-    const rows = [0, 1, 2, 3, 4].flatMap(n => Counter.page(n).rows);
+    const rows = [0, 1, 2, 3, 4, 5].flatMap(n => Counter.page(n).rows);
     const at = (label: string) => rows.find(r => r.label === label)!;
     expect(rows[0]).toMatchObject({ label: 'Sell a battleaxe', priced: { coin: 2, fetches: true } });
     expect(rows[1]).toMatchObject({ id: 'trade:short:A string of rings', label: 'Sell a string of rings',

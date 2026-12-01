@@ -56,4 +56,20 @@ describe('the place at rest', () => {
       .filter(c => !seen.has(c.id) && !four.has(c.id) && !four.has(c.command));
     expect(missing.map(c => c.label)).toEqual([]);
   });
+  // The owner, 1 December, on the Spectrum: "five menu actions on one page, which violates the four". A speaker's rest
+  // asked for (SpeechOwed) had stood after the four, five acts and Something else…: it stands among them, the fourth
+  // going to the head of the next page, every row still on a page.
+  it('holds four acts on a page with a speaker\'s rest asked for, the fourth on the next page', async () => {
+    const t = await Tiny.start(yard);
+    const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+    const owed = { with: 'wat', by: 'Wat', turns: ['And the rest.'], said: 'Wat says.' };
+    const plain = MenuTree.question(framed, { kind: 'place', page: 0 }).place!;
+    const pages = [0, 1, 2].map(n => MenuTree.question(framed, { kind: 'place', page: n, owed }).place!.rows);
+    const acts = (rows: { command?: string }[]) => rows.filter(r => !/^focus:page:/.test(r.command ?? ''));
+    expect(acts(pages[0]!).map(r => r.command)).toEqual([...plain.rows.slice(0, 3).map(r => r.command), 'focus:on']);
+    expect(pages.every(rows => acts(rows).length <= 4)).toBe(true);
+    expect(pages[1]![0]!.command).toBe(plain.rows[3]!.command);
+    const ids = pages.flat().map(r => r.id).filter(id => id !== PlaceQuestion.more);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
 });
