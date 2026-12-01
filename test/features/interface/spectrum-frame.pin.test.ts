@@ -63,8 +63,9 @@ describe('Interface › The Spectrum\'s frame', () => {
   });
   it('fills the screen with the painting, the words on a solid box of whole cells', () => {
     const html = Frame.html('scene');
-    expect(html).toMatch(/<canvas class="zx-canvas" width="312" height="192"/);
-    expect(Frame.rule('.zx-canvas')).toMatch(/left: 0; top: 0; width: 100%; height: 100%/);
+    // The painting a cell past the screen each side (its bleed to the window's edges): 39 by 24 cells and two more.
+    expect(html).toMatch(/<canvas class="zx-canvas" width="328" height="208"/);
+    expect(Frame.rule('.zx-canvas')).toMatch(/width: calc\(100% \+ 2 \* var\(--zx-cell\)\)/);
     expect(Frame.rule('.zx-box')).toContain('background: var(--zx-paper)');
     // A desk's 1280 by 800: thirty-nine cells by twenty-four (a cell's worth of the console's border about it), the box
     // beside the painting at the right, a cell in, over the console's line; a phone's 390 by 844 at three device
@@ -107,23 +108,32 @@ describe('Interface › The Spectrum\'s frame', () => {
       ['transparency', /(?<!tap-highlight-color:\s*)transparent/]];
     expect(banned.filter(([, re]) => re.test(Frame.css)).map(([what]) => what)).toEqual([]);
   });
-  // The KYR console (the owner, 29 November, late: "we start thematizing the virtual console a bit more"): its border
-  // one steady colour by the mood of the page, its status line the screen's bottom row, its ROM's line its own.
-  it('is the KYR console: a steady border by the page\'s mood, its own status line and ROM, never Sinclair\'s', () => {
-    const app = (phase: string, screen?: object) => ({ state: { phase, ...screen ? { frame: { screen } } : {} },
-      props: { query: new URLSearchParams() } }) as unknown as ReaderApp;
-    expect(['title', 'options', 'company', 'loading'].map(p => ZxConsole.border(app(p), 'page')))
-      .toEqual(['blue', 'blue', 'magenta', 'black']);
+  // The KYR console (the owner, 29 November, late: "we start thematizing the virtual console a bit more"): no border
+  // about its screen (the owner, 1 December: "the systemwide 1-cell boundary round the viewport ... thought we were
+  // getting rid of it"): the painting bleeds a cell past the screen each side and the status and console lines reach
+  // across the window; its status line the screen's bottom row, its ROM's line its own.
+  it('is the KYR console: no border about its screen, its own status line and ROM, never Sinclair\'s', () => {
+    for (const [w, h, dpr] of [[1366, 650, 1], [390, 844, 3], [1280, 800, 1]] as const) {
+      const grid = ZxGrids.of(w, h, dpr), bleed = ZxGrids.bleed(grid);
+      // What the cells leave each side is under the bleed's cell, so the painting reaches the window's edges.
+      expect(grid.sx! * 2 + grid.cols * grid.cell).toBeCloseTo(w, 5);
+      expect(grid.sy! * 2 + grid.rows * grid.cell).toBeCloseTo(h, 5);
+      expect(Math.max(grid.sx!, grid.sy!)).toBeLessThanOrEqual(grid.cell);
+      expect([bleed.cols, bleed.rows]).toEqual([grid.cols + 2, grid.rows + 2]);
+    }
+    expect(Frame.rule('.zx-canvas')).toContain('left: calc(-1 * var(--zx-cell))');
+    expect(Frame.rule('.zx-head')).toContain('left: calc(-1 * var(--zx-sx))');
+    expect(Frame.rule('.zx-console')).toContain('bottom: calc(-1 * var(--zx-sy))');
+    // No mood's border: the window's ground black, every page; only the boot's bands are the machine's.
+    expect(Frame.css.match(/\.zx-app\[data-border="\w+"\]/g) ?? []).toEqual([]);
+    expect(renderToStaticMarkup(createElement(ZxScreen.View, { parts: Frame.parts('scene') }))).not.toContain('data-border');
     expect(ZxConsole.rom).not.toMatch(/KYR-1|Sinclair/);
     expect(`${ZxConsole.rom} ${ZxConsole.maker}`).not.toMatch(/sinclair|research ltd|amstrad/i);
-    const borders = Frame.css.match(/\.zx-app\[data-border="\w+"\] \{[^}]*\}/g) ?? [];
-    expect(borders).toHaveLength(8);
-    expect(borders.every(b => /^[^{]+\{ background: #[0-9A-F]{6}; \}$/.test(b))).toBe(true);
     expect(Frame.css).not.toMatch(/@keyframes|animation:/);
     const html = renderToStaticMarkup(createElement(ZxConsole.Line.Provider, { value: 'SCENE  9:40 A.M.' },
       createElement(ZxScreen.View, { parts: Frame.parts('scene') })));
     expect(html).toContain('<p class="zx-console" data-region="console"><span class="zx-console-line">SCENE  9:40 A.M.</span></p>');
-    expect(Frame.rule('.zx-console')).toContain('bottom: 0');
+
   });
   // A template of its own, registered by its file (the tarot's table: the owner, 29 November, "Let's get cards in
   // there"): drawn in play before the Spectrum's own, in the one frame, its kind its id, its body laid out in the box.

@@ -86,14 +86,16 @@ export class ZxScreen {
     // The fighter the lit row is aimed at, as its row says it: lit among the foes.
     const aimed = lit >= 0 ? shown.rows[lit]?.aims : undefined;
     const shaking = ZxJuice.steps(parts.shake, ZxJuice.shake.length, ZxJuice.ms.shake), shaken = ZxJuice.shake[shaking];
-    const vars = { '--zx-font': `${8 * grid.k}px`, '--zx-cell': `${grid.cell}px`,
+    const vars = { '--zx-font': `${8 * grid.k}px`, '--zx-cell': `${grid.cell}px`, '--zx-sx': `${grid.sx ?? 0}px`,
+      '--zx-sy': `${grid.sy ?? 0}px`,
       width: `${grid.cols * grid.cell}px`, height: `${grid.rows * grid.cell}px` } as CSSProperties;
     return <div className={`zx zx-${parts.kind}${parts.picture ? ' pictured' : ''}${grid.phone ? ' phone' : ''}`} id="page"
       data-page={parts.kind} data-template={parts.kind} aria-busy={parts.busy ? true : undefined} style={vars}>
-      {parts.picture && <ZxPainting.View src={parts.picture.src} grid={grid} kind={parts.kind} {...air ? { air } : {}}
+      {parts.picture && <ZxPainting.View src={parts.picture.src} grid={ZxGrids.bleed(grid)} kind={parts.kind} {...air ? { air } : {}}
         {...tint ? { tint } : {}}
         {...parts.picture.focus !== undefined ? { focus: parts.picture.focus } : {}}
-        {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.clear(grid, !!parts.field), grid) } : {}}
+        {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.bled(ZxGrids.clear(grid, !!parts.field)),
+          ZxGrids.bleed(grid)) } : {}}
         {...shaken ? { shaken: [shaken[0] * grid.cell, shaken[1] * grid.cell] as [number, number] } : {}} />}
       {parts.backdrop === 'embers' && <ZxEmbers.View grid={grid} />}
       <header className="zx-head" {...PageFrame.slot('header')}>

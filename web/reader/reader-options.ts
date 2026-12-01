@@ -18,10 +18,10 @@ export class ReaderOptions {
         ...ReaderOptions.coloured(query, kept.colour) };
     } catch { return { ...this.usual, ...render ? { render } : {}, ...ReaderOptions.coloured(query) }; }
   }
-  // The Spectrum's colour kept, or asked by the address for the visit (?colour=light|land|border|plain: a sheet's).
+  // The Spectrum's colour kept, or asked by the address for the visit (?colour=light|land|plain: a sheet's).
   static coloured(query?: URLSearchParams, kept?: string): Pick<Options, 'colour'> {
     const asked = query?.get('colour') ?? kept;
-    return asked === 'world' || asked === 'light' || asked === 'land' || asked === 'border' || asked === 'plain'
+    return asked === 'world' || asked === 'light' || asked === 'land' || asked === 'plain'
       ? { colour: asked } : {};
   }
   // The client the address asks for the visit: by the setting's own values (?render=painted|spectrum) or by the

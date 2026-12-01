@@ -55,8 +55,7 @@ export class Spectrum {
     const template = Spectrum.template(app);
     const air = ZxSky.of(app), mode = ZxColour.mode(app.state.options);
     const colour = { mode, at: { ...air ? { air } : {}, depth: app.state.frame?.screen.place.depth ?? 0 } };
-    return <div className="zx-app" data-render="spectrum" data-border={pulse ? 'white' : ZxConsole.border(app, template, mode)}
-      data-pulse={pulse || undefined}
+    return <div className="zx-app" data-render="spectrum" data-template={template} data-pulse={pulse || undefined}
       data-weather={air?.weather} data-light={air?.light} data-colour={mode}>
       <ZxConsole.Line.Provider value={ZxConsole.status(app, template)}><ZxSky.Air.Provider value={air}>
         <ZxConsole.Game.Provider value={Spectrum.game(app)}>
@@ -70,13 +69,13 @@ export class Spectrum {
     const row = OpeningPages.mark;
     return { label: row.label, ...row.said ? { said: row.said } : {}, go: PageActs.take(app, row) };
   }
-  // A level gained in what was just told, as the engine types the line (Typed's levelled): the border pulses once
-  // (OR-3057), as a Spectrum game's border answered its moment.
+  // A level gained in what was just told, as the engine types the line (Typed's levelled): the console's line pulses
+  // once (OR-3057), as a Spectrum game's border answered its moment.
   static levelled(app: ReaderApp): string | undefined {
     const frame = app.state.phase === 'play' ? app.state.frame : undefined;
     return frame?.leaf.exchange?.lines.some(l => l.levelled) ? `level:${frame.screen.elapsed}` : undefined;
   }
-  // Which template draws the page now (its border and its status line say it).
+  // Which template draws the page now (its status line says it).
   static template(app: ReaderApp): string {
     const s = app.state;
     if (s.phase !== 'play' && s.phase !== 'loading') { return 'page'; }

@@ -8,7 +8,8 @@ import { Atmospheres, type Light } from '../../../src/presentation/atmosphere';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's colour (the owner, 29
 // November: "I wonder if we could experiment with some color effects"; OR-3051): the experiments are Options' Colour
-// (by the light, by the land, the border, plain), the Spectrum's alone, the first of them the default, chosen by
+// (by the world, by the light, by the land, plain; the border's went with the border, 1 December), the Spectrum's
+// alone, the first of them the default, chosen by
 // looking at a sheet of each (doc/design/spectrum-colour-2026-11-29.md); each draws a painting's cells by a table of
 // the eight colours read from the engine's moment (Frame.atmosphere and the place's depth) and nothing else, so that
 // it changes only when the moment does and never flashes or blinks; the light never makes a colour lighter, nor drops
@@ -43,9 +44,8 @@ describe('Interface › The Spectrum\'s colour', () => {
         }
       }
     }
-    // Plain and the border leave the painting as it was filtered.
+    // Plain leaves the painting as it was filtered.
     expect(ZxColour.table('plain', Moment.at('night'))).toBeUndefined();
-    expect(ZxColour.table('border', Moment.at('dusk'))).toBeUndefined();
   });
   it('never makes a colour lighter by the light, and keeps every cell\'s BRIGHT', () => {
     for (const light of Atmospheres.lights) {

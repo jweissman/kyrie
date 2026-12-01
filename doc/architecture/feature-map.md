@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 552 pins (521 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 881 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 553 pins (522 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 881 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1182,7 +1182,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 108 met · 8 wanted · 6 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 109 met · 8 wanted · 6 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1225,7 +1225,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ fills the screen with the painting, the words on a solid box of whole cells
   - ✓ stands the menu in one place on every page: the right column at a desk, the foot on a phone
   - ✓ draws nothing a Spectrum could not: no alpha, gradient, blur, shadow, rounding or opacity
-  - ✓ is the KYR console: a steady border by the page's mood, its own status line and ROM, never Sinclair's
+  - ✓ is the KYR console: no border about its screen, its own status line and ROM, never Sinclair's
   - ✓ lets a template of its own be registered, drawn in the one frame with a body of its own
   - ✓ says whom each exchange struck, by how much, heavily where it took a quarter or felled them
   - ✓ draws a foe by its kind's painting as a sprite, and marks the one the last exchange struck
@@ -1273,6 +1273,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ says what the trader buys in a line, and draws what cannot be had today as the question's shut rows
   - ✓ wraps a row's longest aside inside its words' column, never beside it
   - ✓ takes the weather and the light from the world's own state, in the frame's hint
+  - ✓ never draws the rain in a room painted as a room, though it is not said to be indoors
   - ✓ says the light by the clock and the dark, and what is drawn and heard of it
   - ✓ lets a storm come in over minutes and night fall over seconds, a new place at once
   - ✓ drags the rain down within the attribute grid, and holds it still under reduced motion

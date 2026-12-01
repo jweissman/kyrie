@@ -6,8 +6,12 @@ import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 // face's characters, and every solid box of words stands on whole cells of it, as a Spectrum drew text by attribute
 // cells. k: how many CSS pixels a pixel of the face is (two on a desk; on a phone the most whole device pixels that
 // leave about thirty-two columns, as the Spectrum had); cell: a painting cell in CSS pixels (16k); cols and rows: the
-// whole cells the page holds (what is left over is the border, under a cell wide, black as the Spectrum's).
-export interface ZxGrid { k: number; cell: number; cols: number; rows: number; phone: boolean }
+// whole cells the page holds, a cell less each way than the window; sx and sy: what is left over each side, across
+// and down (CSS pixels), which the painting bleeds into and the status and console lines reach across, so that no
+// border stands about the screen (the owner, 1 December: "thought we were getting rid of it").
+export interface ZxGrid {
+  k: number; cell: number; cols: number; rows: number; phone: boolean; sx?: number; sy?: number;
+}
 // Where the box of words stands, in cells: its left column and width, its top row, and the most rows it may take.
 export interface ZxPlace { left: number; width: number; top: number; most: number }
 // A region of a template that divides the screen (the fight's foes, actions and log), in cells: fixed by the grid.
@@ -16,9 +20,10 @@ export interface ZxField { foes: ZxRect; actions: ZxRect; log: ZxRect }
 export class ZxGrids {
   static of(width: number, height: number, dpr: number): ZxGrid {
     const narrow = width <= 900, k = !narrow ? 2 : dpr >= 3 ? 4 / 3 : 1.5, cell = 16 * k;
-    // A cell less each way than the page holds: the console's border, half a cell or more about the screen.
+    // A cell less each way than the page holds, the rest each side (half a cell or more) the painting's bleed.
     const cols = Math.max(8, Math.floor(width / cell) - 1), rows = Math.max(8, Math.floor(height / cell) - 1);
-    return { k, cell, cols, rows, phone: cols < 30 };
+    const sx = Math.max(0, (width - cols * cell) / 2), sy = Math.max(0, (height - rows * cell) / 2);
+    return { k, cell, cols, rows, phone: cols < 30, sx, sy };
   }
   static use(): ZxGrid {
     const [grid, set] = useState(() => ZxGrids.now());
@@ -38,7 +43,8 @@ export class ZxGrids {
   static unwatch(watch: ResizeObserver, sized: MutationObserver): void { watch.disconnect(); sized.disconnect(); }
   // The grid kept where the page's change leaves it as it was (no new screen for a pixel's resize).
   static same(was: ZxGrid, now: ZxGrid): ZxGrid {
-    return now.cols === was.cols && now.rows === was.rows && now.k === was.k ? was : now;
+    return now.cols === was.cols && now.rows === was.rows && now.k === was.k && now.sx === was.sx && now.sy === was.sy
+      ? was : now;
   }
   // The window as the zoomed page sees it (the owner, 29 November, night: the Spectrum's boxes stood past the window at
   // Options' Larger): the page is zoomed by Options' size (--z, reader.css), so the window is its CSS size divided by
@@ -105,6 +111,10 @@ export class ZxGrids {
       actions: { left: cols - 1 - actions, top: 2, width: actions, height: top },
       log: { left: 1, top: 2 + top + 2, width: cols - 2, height: log } };
   }
+  // The painting's grid: a cell more each side than the screen's, drawn a cell out past its edges, so that it reaches
+  // the window's (the bleed: no border); and a region of the screen's cells as the bleed's.
+  static bleed(grid: ZxGrid): ZxGrid { return { ...grid, cols: grid.cols + 2, rows: grid.rows + 2 }; }
+  static bled(r: ZxRect): ZxRect { return { ...r, left: r.left + 1, top: r.top + 1 }; }
   // How many rows a page of a long list shows: the rest a page at a time (O and P, or More…).
   // The four at a time on every screen (the owner, 29 November: "I'm sometimes seeing more than 4 options").
   static per(_grid: ZxGrid): number { return 4; }

@@ -69,10 +69,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's frame
     Test: draws nothing a Spectrum could not: no alpha, gradient, blur, shadow, rounding or opacity
 
-  Scenario: is the KYR console: a steady border by the page's mood, its own status line and ROM, never Sinclair's
+  Scenario: is the KYR console: no border about its screen, its own status line and ROM, never Sinclair's
     Spec: test/features/interface/spectrum-frame.pin.test.ts
     In: Interface › The Spectrum's frame
-    Test: is the KYR console: a steady border by the page's mood, its own status line and ROM, never Sinclair's
+    Test: is the KYR console: no border about its screen, its own status line and ROM, never Sinclair's
 
   Scenario: lets a template of its own be registered, drawn in the one frame with a body of its own
     Spec: test/features/interface/spectrum-frame.pin.test.ts
@@ -624,6 +624,11 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-weather.pin.test.ts
     In: Interface › The Spectrum's weather and night
     Test: takes the weather and the light from the world's own state, in the frame's hint
+
+  Scenario: never draws the rain in a room painted as a room, though it is not said to be indoors
+    Spec: test/features/interface/spectrum-weather.pin.test.ts
+    In: Interface › The Spectrum's weather and night
+    Test: never draws the rain in a room painted as a room, though it is not said to be indoors
 
   Scenario: says the light by the clock and the dark, and what is drawn and heard of it
     Spec: test/features/interface/spectrum-weather.pin.test.ts
