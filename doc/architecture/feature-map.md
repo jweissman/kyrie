@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 589 pins (558 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 890 live rows, 297 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 589 pins (558 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 889 live rows, 297 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -555,7 +555,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2160 P3: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the…
   - requirement OR-2163 P3: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the…
   - requirement OR-2590 P3: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census)…
-- **Adventures and their endings** · represented · 22 met · 23 wanted · 2 defects
+- **Adventures and their endings** · represented · 22 met · 23 wanted · 3 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -679,7 +679,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Consequence
 
-- **Choices that change what follows** · represented · 9 met · 6 wanted · 3 defects
+- **Choices that change what follows** · represented · 9 met · 6 wanted · 2 defects
   - ✓ is not offered before the company knows what it would tell, and is once it does
   - ✓ finds the reeve's act it would cause, with a witness of the evidence, the telling and the act
   - ✓ is led with for that reason, green, grounded on what the company learned, and first in her talk
@@ -1435,14 +1435,13 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Kyr and Deem
 
-- **Authoring forms and their lint** · represented · 18 met · 31 wanted · 15 defects
+- **Authoring forms and their lint** · represented · 19 met · 30 wanted · 15 defects
   - requirement OR-1370 P1: A reference in the symbol table has only its containing declaration's position, not the…
   - requirement OR-1371 P1: The symbol table's reference walker does not yet inventory every name-bearing field or bind every…
   - requirement OR-700 P1: Kyr's compiler as binding authority: every declaration and reference has one identity, kind,…
   - requirement ST-08 P1: The adventure-structure brief (the owner, 17 November; mission-22/adventure-structure-brief.md): a…
   - direction AU-57 P2: What an author of a craft could not say in Kyr (The Eel Bell, a bell cast, tuned and hung): no…
   - requirement OR-1105 P2: Slice 7: the round trip: the effect language gains its missing modifiers (L4: half on a resisted…
-  - requirement OR-2352 P2: No consequence census: the prose claims of an act are not compared with its settled writes. A…
   - direction OR-1112 P3: A vessel that travels, for an author's voyage (Wet Drusilla's sand-ship; the Dorothea's three…
   - direction OR-1113 P3: A hidden measure's stages told as a quiet note when one is crossed, declared once with the measure…
   - direction OR-1116 P3: A way's own words told as it is crossed, written with the passage as a Thing's state is (Over…
@@ -1548,7 +1547,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The engine
 
-- **Incremental computation** · represented · 12 met · 17 wanted · 13 defects
+- **Incremental computation** · represented · 14 met · 17 wanted · 13 defects
   - ✓ keeps each record and the revision
   - ✓ replaces only the record that changed, and moves the revision
   - ✓ is not solved again while the clock moves, and fires once the part that failed holds
