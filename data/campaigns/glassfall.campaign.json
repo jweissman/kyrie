@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Night of the Glassfall",
+  "pitch": {
+    "heading": "The Night of the Glassfall",
+    "text": "Once in thirty-one years the sky over Cullet lets down every word spoken on its Catchfield last time, as glass. It is tonight. Someone in the town was born in the last one, and wants to know what was said."
+  },
+  "modules": [
+    {
+      "id": "glassfall",
+      "bundle": "../adventures/glassfall/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

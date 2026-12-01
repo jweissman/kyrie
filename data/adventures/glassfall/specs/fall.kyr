@@ -1,0 +1,125 @@
+// The Night of the Glassfall, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md, "Specs
+// that belong to their adventure"): the Fall comes at midnight on the first night (watch 96) and ends at two; dawn is
+// the second morning at eight. Its walks are specs/walks.json. Ported from the branch's test/glassfall.test.ts.
+Module glassfall_fall "The Night of the Glassfall, the Fall" {
+  Spec arrival "is played from the road into the square" seed glassfall from arrive {
+    Expect at(party, square).
+  }
+
+  Spec warden "has the Warden hand over the nets and name the unnamed stones" seed glassfall from arrive, warden, felt {
+    Expect netted(party) and knows(party, nine_known).
+  }
+
+  Spec flayed "flays a company that stands in the open on the Catchfield at midnight" seed glassfall from arrive {
+    Play "To the Catchfield", "Wait until dark".
+    Roll fail.
+    Play "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour".
+    Expect reached(cut).
+  }
+
+  Spec under_felt_safe "lets a company under felt watch the Fall unharmed" seed glassfall from prepared {
+    Expect hooded(party) and not reached(cut).
+    Expect told "arguing about a cow".
+  }
+
+  Spec nine "catches the ninth stone whole in the net, and its voice names the lamp-boy" seed glassfall
+    from prepared, nine {
+    Expect heardVail(party) and knows(party, tenth_known).
+  }
+
+  Spec two_stones "ends in Two Stones when the son, the father and the voice are brought together" seed glassfall
+    from prepared, nine, tenth, haskel, ruel {
+    Play "=day 2 08:00".
+    Expect maughHeard(party) and holinKnows(party) and reached(two_stones).
+  }
+
+  Spec ninth_stone "ends at the Ninth Stone when Ruel has his mother but not whose lamp it was" seed glassfall
+    from prepared, nine {
+    Play "To the square of Cullet", "Into the annealing-house", "Talk to Ruel Kettle",
+      "Give Ruel the bead from the ninth stone", "=day 2 08:00".
+    Expect reached(singer_home) and not reached(two_stones).
+  }
+
+  Spec cabinet "ends at the Cabinet when the bead is sold for three hundred crowns" seed glassfall from prepared, nine {
+    Play "To the square of Cullet", "Talk to Dorrit Merriot".
+    Mark quantity(party, gold).
+    Play "Sell Dorrit the bead from the ninth stone".
+    Expect measure quantity(party, gold) = 300 more.
+    Play "=day 2 08:00".
+    Expect soldVail(party) and reached(cabinet).
+  }
+
+  Spec collector "lets the collector hear it once if Ruel allows" seed glassfall from prepared, nine {
+    Play "To the square of Cullet", "Into the annealing-house", "Talk to Ruel Kettle",
+      "Give Ruel the bead from the ninth stone", "Out to the square of Cullet", "Talk to Dorrit Merriot",
+      "Tell Dorrit Ruel has heard it".
+    Expect dorritHeard(party).
+  }
+
+  Spec gilly "gives Gilly her laugh back from the fourth stone" seed glassfall from prepared, fourth {
+    Play "To the square of Cullet", "Into the Sarks' shed", "Talk to Gilly Sark",
+      "Give Gilly the bead from the fourth stone".
+    Expect tibylHeard(party) and knows(party, sark_song).
+  }
+
+  Spec fragments "leaves only shards of the ninth stone where there is no net" seed glassfall from arrive {
+    Play "To the Catchfield", "Talk to Dame Isaut Pyrrh", "Ask Dame Isaut what the Fall is",
+      "Ask Dame Isaut about the stones", "Take your leave", "To the square of Cullet", "Into the Sarks' shed",
+      "Buy a length of quilted felt", "Out to the square of Cullet", hood, "=day 2 02:10",
+      "Pick over the sand at the ninth stone", "To the square of Cullet", "Into the annealing-house",
+      "Talk to Ruel Kettle", "Give Ruel the shards", "=day 2 08:00".
+    Expect holinShards(party) and reached(fragments).
+  }
+
+  Spec stand_covered "shelters the Stand's visitors when the felt is hung on it" seed glassfall
+    from arrive, warden, felt, coverStand {
+    Play "=day 2 03:00".
+    Expect standSafe(party) and not standCut(party).
+  }
+
+  Spec stand_cut "cuts the visitors when nobody saves the Stand, and Dame Isaut counts them" seed glassfall
+    from prepared {
+    Expect standCut(party).
+    Play "Tell Dame Isaut of the thirty".
+    Expect knows(party, stand_cost).
+  }
+
+  Spec cellar "ends in the cellar for a company that stays below" seed glassfall from arrive {
+    Play "Into the Fall cellars", "=day 2 08:00".
+    Expect reached(cellar).
+  }
+
+  Spec nim_saved "lets a company under felt pull Nim in when she runs onto the field" seed glassfall
+    from arrive, nimAsked, warden, felt, hood {
+    Play "=day 2 00:10", "Pull Nim Sark in under your felt".
+    Expect nimSafe(party).
+    Play "=day 2 02:10", "To the square of Cullet", "Talk to Nim Sark", "Ask Nim what she said to the sky".
+    Expect knows(party, nim_spoke) and not nimHurt(party).
+  }
+
+  Spec nim_cut "leaves Nim cut when nobody goes to her" seed glassfall from arrive, nimAsked, warden, felt, hood {
+    Play "=day 2 02:10".
+    Expect nimHurt(party) and at(nim, square).
+  }
+
+  Spec nim_bench "shows a company in the cellar Nim's empty place on the bench" seed glassfall from arrive, nimAsked {
+    Play "Into the Fall cellars", "=day 2 00:30".
+    Expect told "place on the bench is empty".
+  }
+
+  Spec under_felt "ends Under Felt for a company that watched and gathered nothing" seed glassfall from prepared {
+    Play "=day 2 08:00".
+    Expect reached(under_felt).
+  }
+
+  Spec strangers "ends among strangers' voices for a company that gathered the nets" seed glassfall from prepared {
+    Play "Gather the beads from the nets", "Put one of the beads from the net between your back teeth",
+      "To the square of Cullet", "=day 2 08:00".
+    Expect reached(strangers).
+  }
+
+  Spec kept "ends carrying the voice when the ninth stone's bead is heard and kept" seed glassfall from prepared, nine {
+    Play "=day 2 08:00".
+    Expect reached(kept).
+  }
+}

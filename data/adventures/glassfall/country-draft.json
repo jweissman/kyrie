@@ -1,0 +1,34 @@
+{
+ "id": "glassfall",
+ "province": true,
+ "bundle": "glassfall/placed.json",
+ "entry": "road",
+ "marker": "pyrrh",
+ "side": "east",
+ "beside": [
+  "hills",
+  "forest",
+  "marsh",
+  "mountain",
+  "frost",
+  "desert"
+ ],
+ "covers": [
+  "heath",
+  "meadow"
+ ],
+ "name": "the Lee of the Strewn",
+ "topic": "the Night of the Glassfall at Cullet, when the sky lets down every word said on the Catchfield thirty-one years ago",
+ "terrain": "hills",
+ "rumour": "'Downwind of the Strewnfield,' says {keeper}, 'there is a glass-town called Cullet. Once in thirty-one years the wind off the Room lets down a Fall over their Catchfield: glass thread and beads, and every bead a voice said there the last time. Dame Isaut Pyrrh, their Warden, says it will take your face off in the open.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open and the Ash is advancing.'",
+ "heard": "Downwind of the Strewnfield lies Cullet, a glass-town where once in thirty-one years the sky lets down a Fall of glass over the Catchfield, each bead a voice said there at the last. In the open it flays. The Rì's succession is open as the Ash advances.",
+ "skyline": "a town of glass-houses with smoke going straight up, and beyond it a ring of twelve standing stones on grey sand",
+ "far": "once in thirty-one years the sky lets down every word said on a field, as glass beads that speak between the teeth",
+ "lead": {
+  "seen": "A woman on {heart} is selling bolts of quilted felt. Her sign says: THE FALL. TONIGHT. UNDER SOMETHING.",
+  "ask": "merchant",
+  "about": "the felt for the Fall",
+  "says": "'Cullet felt,' says {who}. 'From the glass-town downwind of the Strewnfield. Once in thirty-one years the sky drops glass there, and every bead in it talks. Out in the open it cuts you to ribbons.'",
+  "aim": "Go to Cullet, for the Night of the Glassfall."
+ }
+}
