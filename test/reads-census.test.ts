@@ -61,7 +61,9 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // boredom-1201 (OR-5442): below is hungry work, three rules for each deep site (going down, gone down, coming up),
 // woken as the company moves: rules 4,146 -> 4,384, the rest the same.
 // Both over main (1 December): atlas's held and unmet with boredom's rules.
-const kept = { rules: 4384, held: 597, groundings: 3438, nothing: 2950, unmet: 2438, attackUnmet: 36 };
+// boredom2-1201 (OR-5443): the Company's old hand come up to the board's fire on the first return, one rule woken as
+// the walk is met there: rules 4,384 -> 4,385, the rest the same.
+const kept = { rules: 4385, held: 597, groundings: 3438, nothing: 2950, unmet: 2438, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
