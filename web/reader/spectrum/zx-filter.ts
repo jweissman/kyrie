@@ -22,10 +22,17 @@ export interface ZxScreen {
   // Each pixel's colour, 0 to 7 (black, blue, red, magenta, green, cyan, yellow, white), row by row; and each cell's
   // attributes, a row of cells at a time; and the screen's size in pixels.
   pixels: Uint8Array; cells: ZxCell[]; width: number; height: number;
+  // The painting's own colours (the owner, 1 December: 24-bit colour allowed for the paintings and the weather alone,
+  // the dress's first exception, spectrum.css): each cell's ink and paper as the painting has them (six bytes a cell:
+  // the ink's red, green and blue, then the paper's), the mean of the pixels drawn in each, softly lifted and held to
+  // five bits a channel. Where it is, a pixel is drawn in its cell's own ink or paper colour, not the palette's; the
+  // structure (two colours a cell, the dither) is the machine's still.
+  tone?: Uint8Array;
 }
 // dither: the 2×2 ordered dither (else each pixel the nearer); lift: the pre-pass (else the pixels as they come);
 // width and height: the screen's, whole cells (the Spectrum's 256×192 if not given).
-export interface ZxOptions { dither?: boolean; lift?: boolean; width?: number; height?: number }
+// tone: the painting's own colours kept for each cell's ink and paper (ZxScreen.tone).
+export interface ZxOptions { dither?: boolean; lift?: boolean; width?: number; height?: number; tone?: boolean }
 export class ZxFilter {
   static readonly width = 256;
   static readonly height = 192;
@@ -64,18 +71,21 @@ export class ZxFilter {
   static screen(rgba: Uint8ClampedArray | Uint8Array, options: ZxOptions = {}): ZxScreen {
     const width = options.width ?? ZxFilter.width, height = options.height ?? ZxFilter.height, n = width * height;
     if (width % 8 || height % 8 || rgba.length < n * 4) { throw new Error(`the filter wants ${width}×${height} pixels, whole cells`); }
-    const px = ZxFilter.work(n);
-    if (options.lift === false) { ZxFilter.plain(rgba, n, px); } else { ZxFilter.lifted(rgba, n, px); }
+    const px = ZxFilter.work(n), soft = options.tone ? ZxFilter.softWork(n) : undefined;
+    if (options.lift === false) { ZxFilter.plain(rgba, n, px); } else { ZxFilter.lifted(rgba, n, px, soft); }
+    if (soft && options.lift === false) { soft.set(px); }
     const pixels = new Uint8Array(n), cells: ZxCell[] = new Array<ZxCell>(n / 64), near = ZxFilter.near;
     const bayer = options.dither === false ? ZxFilter.flat : ZxFilter.bayer;
+    const tone = soft ? new Uint8Array(n / 64 * 6) : undefined;
     for (let cy = 0, k = 0; cy < height; cy += 8) {
       for (let cx = 0; cx < width; cx += 8, k++) {
         const at = cy * width + cx, chosen = ZxFilter.pair(near, ZxFilter.distances(px, at, width, near));
         cells[k] = { ink: chosen & 7, paper: (chosen >> 3) & 7, bright: chosen > 63 };
         ZxFilter.draw(px, at, { width, chosen, bayer }, pixels);
+        if (tone && soft) { ZxFilter.toned(soft, pixels, { at, width, k, cell: cells[k]! }, tone); }
       }
     }
-    return { pixels, cells, width, height };
+    return { pixels, cells, width, height, ...tone ? { tone } : {} };
   }
   // The filter run a few times on a small screen of its own, so that the browser has compiled it before the first
   // painting is asked (cold, the first painting of a visit took 20 to 36 ms, warm 5 to 7): called when the Spectrum
@@ -89,14 +99,52 @@ export class ZxFilter {
     for (let k = 0; k < 12; k++) { ZxFilter.rgba(ZxFilter.screen(data, { width: size, height: size })); }
     ZxFilter.px = new Uint8Array(0);
   }
-  // The screen as RGBA, to put on a canvas.
+  // A cell's own ink and paper colours (ZxScreen.tone): the mean of the softly lifted pixels drawn in each, five bits a
+  // channel; a side no pixel is drawn in takes the other's.
+  private static toned(soft: Uint8Array, pixels: Uint8Array, at: { at: number; width: number; k: number; cell: ZxCell },
+    out: Uint8Array) {
+    const sum = new Float64Array(6), n = new Uint8Array(2);
+    for (let y = 0; y < 8; y++) {
+      for (let x = 0; x < 8; x++) {
+        const i = at.at + y * at.width + x, side = pixels[i] === at.cell.ink ? 0 : 1, o = i * 3;
+        for (let c = 0; c < 3; c++) { sum[side * 3 + c] = sum[side * 3 + c]! + soft[o + c]!; }
+        n[side] = n[side]! + 1;
+      }
+    }
+    for (let side = 0; side < 2; side++) {
+      const from = n[side] ? side : 1 - side, count = Math.max(1, n[from]!);
+      for (let c = 0; c < 3; c++) { out[at.k * 6 + side * 3 + c] = Math.round(sum[from * 3 + c]! / count) & 0xF8; }
+    }
+  }
+  // The softly lifted pixels the tone is read from, kept for screens of one size.
+  private static sx = new Uint8Array(0);
+  private static softWork(n: number): Uint8Array {
+    if (ZxFilter.sx.length !== n * 3) { ZxFilter.sx = new Uint8Array(n * 3); }
+    return ZxFilter.sx;
+  }
+  // The tone's saturation: the painting's own, a little raised (the palette's pre-pass raises it 2.5 times, which had
+  // made the paintings stark).
+  static readonly softly = 1.45;
+  // The screen as RGBA, to put on a canvas: each pixel its cell's own colour where the screen keeps the painting's
+  // (tone), else the palette's.
   static rgba(screen: ZxScreen, out = new Uint8ClampedArray(screen.width * screen.height * 4)): Uint8ClampedArray {
+    if (screen.tone) { return ZxFilter.toneRgba(screen, screen.tone, out); }
     const { width, pixels, cells } = screen, row = width >> 3;
     for (let i = 0, y = 0; y < screen.height; y++) {
       for (let x = 0; x < width; x++, i++) {
         const v = cells[(y >> 3) * row + (x >> 3)]!.bright ? ZxFilter.bright : ZxFilter.normal;
         const c = pixels[i]!, o = i * 4;
         out[o] = c & 2 ? v : 0; out[o + 1] = c & 4 ? v : 0; out[o + 2] = c & 1 ? v : 0; out[o + 3] = 255;
+      }
+    }
+    return out;
+  }
+  private static toneRgba(screen: ZxScreen, tone: Uint8Array, out: Uint8ClampedArray): Uint8ClampedArray {
+    const { width, pixels, cells } = screen, row = width >> 3;
+    for (let i = 0, y = 0; y < screen.height; y++) {
+      for (let x = 0; x < width; x++, i++) {
+        const k = (y >> 3) * row + (x >> 3), t = k * 6 + (pixels[i] === cells[k]!.ink ? 0 : 3), o = i * 4;
+        out[o] = tone[t]!; out[o + 1] = tone[t + 1]!; out[o + 2] = tone[t + 2]!; out[o + 3] = 255;
       }
     }
     return out;
@@ -116,7 +164,7 @@ export class ZxFilter {
   // saturation raised about each pixel's own grey, contrast about the middle, and the darks lifted (a gamma under one).
   private static readonly hist = new Uint32Array(768);
   private static readonly stretch = new Uint8Array(768);
-  private static lifted(rgba: Uint8ClampedArray | Uint8Array, n: number, out: Uint8Array) {
+  private static lifted(rgba: Uint8ClampedArray | Uint8Array, n: number, out: Uint8Array, soft?: Uint8Array) {
     // Its balance read from the painting's own pixels: none left clear by it (alpha 0: the screen a likeness does not
     // reach, ZxPainting.crop), which are black and would hold its darks off the stretch.
     const hist = ZxFilter.hist.fill(0), stretch = ZxFilter.stretch, s = ZxFilter.saturation;
@@ -140,6 +188,12 @@ export class ZxFilter {
       out[i * 3] = curve[ZxFilter.clamp(grey + (r - grey) * s)]!;
       out[i * 3 + 1] = curve[ZxFilter.clamp(grey + (g - grey) * s)]!;
       out[i * 3 + 2] = curve[ZxFilter.clamp(grey + (b - grey) * s)]!;
+      if (soft) {
+        const k = ZxFilter.softly;
+        soft[i * 3] = curve[ZxFilter.clamp(grey + (r - grey) * k)]!;
+        soft[i * 3 + 1] = curve[ZxFilter.clamp(grey + (g - grey) * k)]!;
+        soft[i * 3 + 2] = curve[ZxFilter.clamp(grey + (b - grey) * k)]!;
+      }
     }
   }
   private static clamp(v: number): number { return v <= 0 ? 0 : v >= 255 ? 255 : (v + 0.5) | 0; }

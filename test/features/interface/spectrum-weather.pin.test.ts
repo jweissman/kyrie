@@ -5,6 +5,7 @@ import { Atmospheres, type AirLevels, type Atmosphere } from '../../../src/prese
 import { ZxWeather } from '../../../web/reader/spectrum/zx-weather';
 import { ZxFilter, type ZxScreen } from '../../../web/reader/spectrum/zx-filter';
 import { ZxSky } from '../../../web/reader/spectrum/zx-sky';
+import { ZxTone } from '../../../web/reader/spectrum/zx-tone';
 import { AyAir } from '../../../web/reader/spectrum/ay-air';
 import { AyDesk } from '../../../web/reader/spectrum/ay-desk';
 import type { Frame } from '../../../src/creation/protocol';
@@ -223,5 +224,43 @@ describe('Interface › The Spectrum\'s weather and night', () => {
     expect(desk.sounding).toBe(false);
     desk.heard({ air: { levels: storm, sky: 'open', light: 'night' } });
     expect(desk.sounding).toBe(true);
+  });
+});
+
+describe('Interface › The Spectrum\'s weather and night', () => {
+  // The owner, 1 December: "slower drops that actually drag the colours; noisy rain doesn't help". On a painting that
+  // keeps its own colours (ZxScreen.tone) the rain is few heavy drops, each a streak dragging the colours above it down
+  // its length, falling a pixel or two a tick.
+  it('rains on a painting\'s own colours in few slow drops that drag the colours above them down', () => {
+    const cols = 16, rows = 12, width = cols * 8, height = rows * 8, rgba = new Uint8ClampedArray(width * height * 4);
+    // Bands of colour down the screen, so that a colour dragged down shows where it came from.
+    for (let i = 0; i < width * height; i++) {
+      const band = Math.floor(i / width / 8);
+      rgba.set([(band * 40) % 256, (band * 90) % 256, (band * 150) % 256, 255], i * 4);
+    }
+    const base = ZxFilter.screen(rgba, { width, height, tone: true, lift: false });
+    const clear = ZxFilter.rgba(base), storm = Screens.air({ rain: 1, storm: 1 });
+    const at = (t: number) => {
+      const out = new Uint8ClampedArray(clear.length);
+      ZxTone.paint(base, { ...storm, dark: 0 }, t, { out });
+      return out;
+    };
+    const a = at(40), b = at(41);
+    const changed = (x: Uint8ClampedArray) => Array.from({ length: width * height }, (_, i) => i)
+      .filter(i => [0, 1, 2].some(c => x[i * 4 + c] !== clear[i * 4 + c]));
+    // Few: a small share of the screen, never a speckle over it.
+    const wet = changed(a);
+    expect(wet.length).toBeGreaterThan(0);
+    expect(wet.length / (width * height)).toBeLessThan(0.08);
+    // Dragged: a wet pixel's colour is nearer the colours above it than its own band's.
+    const near = wet.filter(i => {
+      const y = Math.floor(i / width), x = i % width, above = Math.max(0, y - 6) * width + x;
+      const d = (j: number) => [0, 1, 2].reduce((n, c) => n + Math.abs(a[i * 4 + c]! - clear[j * 4 + c]!), 0);
+      return d(above) <= d(i);
+    });
+    expect(near.length / wet.length).toBeGreaterThan(0.5);
+    // Slow: from one tick to the next the drops move little (most wet pixels still wet).
+    const next = new Set(changed(b));
+    expect(wet.filter(i => next.has(i)).length / wet.length).toBeGreaterThan(0.4);
   });
 });

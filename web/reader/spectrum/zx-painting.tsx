@@ -6,6 +6,7 @@ import { ZxSky, type ZxAirAsked } from './zx-sky';
 import { ZxWeather } from './zx-weather';
 import { ZxUnread } from './zx-unread';
 import { ZxColour } from './zx-colour';
+import { ZxTone } from './zx-tone';
 
 // A painting in the Spectrum's colours and resolution (ZxFilter), filling the screen behind its boxes of words (the
 // owner, 29 November: "make the image take up the entire background"): cover-cropped to the grid's whole cells, about
@@ -32,17 +33,19 @@ export class ZxPainting {
   static readonly timings: ZxTiming[] = [];
   private static work?: CanvasRenderingContext2D | null;
   private static warmed = false;
-  static View({ src, focus, grid, air, kind, sitter, tint, shaken }: { src: string; focus?: number; grid: ZxGrid;
-    air?: ZxAirAsked; kind?: string; sitter?: ZxSitter; tint?: number[]; shaken?: [number, number] }) {
+  static View({ src, focus, grid, air, kind, sitter, tint, toning, shaken }: { src: string; focus?: number; grid: ZxGrid;
+    air?: ZxAirAsked; kind?: string; sitter?: ZxSitter; tint?: number[]; toning?: { warm: number; grey: number };
+    shaken?: [number, number] }) {
     const canvas = useRef<HTMLCanvasElement>(null), [drawn, draw] = useState<string>(), [face, place] = useState<string>();
     const width = grid.cols * 8, height = grid.rows * 8, asked = air ? JSON.stringify(air) : '';
-    const held = sitter ? `${sitter.across}:${sitter.down}:${sitter.clear.join()}` : '', tinted = tint?.join('') ?? '';
+    const held = sitter ? `${sitter.across}:${sitter.down}:${sitter.clear.join()}` : '';
+    const tinted = `${tint?.join('') ?? ''}${toning ? `/${toning.warm}:${toning.grey}` : ''}`;
     useEffect(() => {
       let live = true, stop = () => undefined as void;
       void ZxPainting.filtered(src, { focus, width, height, ...sitter ? { sitter } : {} }).then(made => {
         const to = canvas.current?.getContext('2d');
         if (!live || !made || !to) { return; }
-        const base = made instanceof HTMLCanvasElement ? made : ZxPainting.tinted(made, tint);
+        const base = made instanceof HTMLCanvasElement ? made : ZxPainting.tinted(made, { tint, toning });
         if (base instanceof HTMLCanvasElement) { to.drawImage(base, 0, 0); }
         else if (!air) { to.putImageData(base.data, 0, 0); }
         else { stop = ZxPainting.weather(to, base, { air, kind: kind ?? 'scene' }); }
@@ -115,9 +118,13 @@ export class ZxPainting {
   }
   // A filtered painting in the moment's colour (ZxColour): its cells and pixels by the table, drawn afresh (the kept
   // one never changed); as it is where there is no table.
-  static tinted(made: { data: ImageData; screen: ZxScreen }, tint?: number[]): { data: ImageData; screen: ZxScreen } {
-    if (!tint) { return made; }
-    const screen = ZxColour.tint(made.screen, tint), data = new ImageData(made.data.width, made.data.height);
+  // A painting that keeps its own colours (tone) is toned by the moment instead (ZxColour.retone).
+  static tinted(made: { data: ImageData; screen: ZxScreen }, by: { tint?: number[]; toning?: { warm: number; grey: number } }):
+    { data: ImageData; screen: ZxScreen } {
+    const own = !!made.screen.tone;
+    if (own ? !by.toning : !by.tint) { return made; }
+    const screen = own ? ZxColour.retone(made.screen, by.toning!) : ZxColour.tint(made.screen, by.tint!);
+    const data = new ImageData(made.data.width, made.data.height);
     ZxFilter.rgba(screen, data.data);
     return { data, screen };
   }
@@ -137,7 +144,10 @@ export class ZxPainting {
         last = tick;
         const started = performance.now(), shown = ZxSky.drawn(ZxSky.ease(at.air, now, still), { kind: at.kind, sky: at.air.sky });
         if (!ZxWeather.drawn(shown)) { to.putImageData(made.data, 0, 0); }
-        else {
+        else if (made.screen.tone) {
+          work = ZxTone.paint(made.screen, shown, tick, { out: out.data, ...work ? { work } : {} });
+          to.putImageData(out, 0, 0);
+        } else {
           work = ZxWeather.draw(made.screen, shown, tick, work);
           ZxFilter.rgba(work, out.data); to.putImageData(out, 0, 0);
         }
@@ -197,7 +207,7 @@ export class ZxPainting {
     let data: ImageData;
     try { data = ctx.getImageData(0, 0, width, height); } catch { return ZxPainting.unread(ctx, width, height); }
     const filtering = performance.now();
-    const screen = ZxFilter.screen(data.data, { width, height });
+    const screen = ZxFilter.screen(data.data, { width, height, tone: true });
     ZxFilter.rgba(screen, data.data);
     const filter = performance.now() - filtering;
     ZxPainting.timings.push({ src, ms: performance.now() - started, filter });

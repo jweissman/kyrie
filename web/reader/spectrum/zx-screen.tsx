@@ -85,7 +85,9 @@ export class ZxScreen {
     // (CommitHold), that, in the same line.
     const considered = lit >= 0 ? shown.rows[lit]?.say : undefined, late = PageFrame.useUnanswered();
     const air = ZxSky.asked(useContext(ZxSky.Air), parts.kind), colour = useContext(ZxColour.Asked);
-    const tint = colour && ZxColour.tints(colour.mode, parts.kind) ? ZxColour.table(colour.mode, colour.at) : undefined;
+    const tints = !!colour && ZxColour.tints(colour.mode, parts.kind);
+    const tint = tints ? ZxColour.table(colour.mode, colour.at) : undefined;
+    const toning = tints ? ZxColour.toning(colour.mode, colour.at) : undefined;
     const text = <ZxScreen.Words parts={parts} grid={grid} />;
     const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light, pressed, ...taken ? { taken } : {},
       said: late ? CommitHold.said : said ?? considered ?? '' }} />;
@@ -98,7 +100,7 @@ export class ZxScreen {
     return <div className={`zx zx-${parts.kind}${parts.picture ? ' pictured' : ''}${grid.phone ? ' phone' : ''}`} id="page"
       data-page={parts.kind} data-template={parts.kind} aria-busy={parts.busy ? true : undefined} style={vars}>
       {parts.picture && <ZxPainting.View src={parts.picture.src} grid={ZxGrids.bleed(grid)} kind={parts.kind} {...air ? { air } : {}}
-        {...tint ? { tint } : {}}
+        {...tint ? { tint } : {}} {...toning ? { toning } : {}}
         {...parts.picture.focus !== undefined ? { focus: parts.picture.focus } : {}}
         {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.bled(ZxGrids.clear(grid, !!parts.field)),
           ZxGrids.bleed(grid)) } : {}}

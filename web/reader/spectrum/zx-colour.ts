@@ -78,6 +78,26 @@ export class ZxColour {
   static readonly lands: readonly [RegExp, readonly number[]][] = [[/forest|wood|jungle/, [0, 2, 4, 6, 7]],
     [/marsh|swamp|fen|bog|coast|sea/, [0, 1, 4, 5, 7]], [/mountain|hill|height|tundra|ice/, [0, 1, 5, 7]],
     [/desert|waste|plain|steppe/, [0, 2, 6, 7]]];
+  // The moment's colour on a painting that keeps its own colours (ZxScreen.tone, 24-bit): dusk warms it (the light
+  // and world modes), and the ground takes its colour away the deeper it goes, as the palettes take colours away (the
+  // land and world modes; a fifth a level, to most of it): a table of eight cannot say a painting's own colours.
+  static toning(mode: ZxColourMode, at: ZxColourAt): { warm: number; grey: number } | undefined {
+    const warm = (mode === 'light' || mode === 'world') && at.air?.light === 'dusk' ? 1 : 0;
+    const under = at.air?.sky === 'under' || (at.depth ?? 0) > 0;
+    const grey = (mode === 'land' || mode === 'world') && under ? Math.min(0.75, 0.2 * Math.max(1, at.depth ?? 1)) : 0;
+    return warm || grey ? { warm, grey } : undefined;
+  }
+  static retone(screen: ZxScreen, toning: { warm: number; grey: number }): ZxScreen {
+    const from = screen.tone!, tone = new Uint8Array(from.length), w = [1.06, 0.93, 0.8];
+    for (let i = 0; i < from.length; i += 3) {
+      const [r, g, b] = [from[i]!, from[i + 1]!, from[i + 2]!].map((c, j) => c * (toning.warm ? w[j]! : 1));
+      const light = 0.3 * r! + 0.59 * g! + 0.11 * b!;
+      [r, g, b].forEach((c, j) => {
+        tone[i + j] = Math.min(255, Math.round(c! * (1 - toning.grey) + light * toning.grey)) & 0xF8;
+      });
+    }
+    return { ...screen, tone };
+  }
   // A screen with its cells' ink and paper, and so its pixels, drawn by a table (into out where given).
   static tint(screen: ZxScreen, table: readonly number[], out?: ZxScreen): ZxScreen {
     const n = screen.pixels.length;
