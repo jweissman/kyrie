@@ -298,6 +298,6 @@ Feature: Start-up and loading
       (first frame, digest, fifteen gold-follower steps) identical to the whole; about 150 to 250 ms dearer until step
       4. Next: step 3 · 30 Nov, seam2: the country kept by a player's starts, never the process (CountryCache an
       instance, EngineStarts.countries; test/country-kept, test/country-lives), the crossings counted with a ratchet
-      (test/small/start-crossings: six open); Play to the first act measured 2.5 to 3.8 s on a prepared country, unmet
+      (test/small/start-crossings: five open, the letter moved); Play to the first act measured 2.5 to 3.8 s on a prepared country, unmet
       (start-seam.md)
     When: M22-beta, startup

@@ -189,9 +189,10 @@ The order of the joined module (a part's entities after the country's derived on
 not the whole's; making it so needs the world's facts held at their host's place, relation by relation. Not done.
 
 **The crossings counted** (test/small/start-crossings, a ratchet that only falls): of perf7's seven, the letter and
-the origin counted apart, eight; closed, the company's own lines (step 2) and the campaign file (step 4); open, six:
-the letter at a market town's scrivener's, the origin choosing the undertown's sections, a kin origin's household,
-contacts, the inn's count and a kin origin's name.
+the origin counted apart, eight; closed, the company's own lines (step 2), the campaign file (step 4) and the letter
+read at a market town's scrivener's (step 3, the scrivener's letter of seam-letter-1130 brought back with the keeping
+safe: the specs CI had failed on it pass together); open, five: the origin choosing the undertown's sections, a kin
+origin's household, contacts, the inn's count and a kin origin's name.
 
 **Time** (headless through the page's engine, the host idle before each Play, a created character with the wanderer's
 origin; the machine at a load of 5 to 6, two other builders running; ms):

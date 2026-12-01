@@ -7,13 +7,14 @@ import { resolve } from 'node:path';
 // seed and kept for every life (CountryCache), only for lives alike in that crossing. Each crossing still open is held
 // by the line that makes it, found in its file; moved, its line is gone and this fails until the crossing is closed
 // here, with how, and the ratchet lowered by one. (perf7's seven, the family counted with the letter's origin apart:
-// eight; the company's own lines and the campaign file closed by seam-1130's steps 2 and 4, six open.)
-const open = 6;
+// eight; the company's own lines and the campaign file closed by seam-1130's steps 2 and 4, the letter by step 3;
+// five open.)
+const open = 5;
 const crossings: { name: string; at?: [string, RegExp]; closed?: string }[] = [
   { name: 'the company\'s own lines in the region module (company.kyr)',
     closed: 'step 2: a module of its own, installed under the country\'s namespace (company.json, ModuleExtension)' },
   { name: 'the letter from home, read at a market town\'s scrivener\'s in the country\'s lines',
-    at: ['src/world/region-market.ts', /const letter = region\.letter \?\?/] },
+    closed: 'step 3: read with the company\'s own lines (teachers.kyrt\'s scrivenerletter, RegionMarket.letters)' },
   { name: 'the origin, which chooses the undertown\'s sections',
     at: ['src/world/region-undertown.ts', /region\.origin \? \{ \[`from\$\{region\.origin\}`\]/] },
   { name: 'the family: a kin origin\'s household drawn of the protagonist\'s people by the placements',
