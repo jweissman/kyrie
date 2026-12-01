@@ -9,6 +9,12 @@ import { Effects } from '../effects';
 import type { PerkContext } from '../rules/perks';
 import { Searching } from '../rules/searching';
 
+// What one companion brings (see PartyCapabilities.bearing). up: living and acting; skills: brought standing, by
+// training, calling, a condition or a thing worn or to hand; aids: what an ordinary thing to hand helps at; unheld:
+// what a condition brings though its holder has fallen.
+export interface Bearing {
+  up: boolean; skills: ReadonlySet<string>; aids: ReadonlySet<string>; unheld: ReadonlySet<string>;
+}
 // Who in a company can bring a skill to bear: a living, acting member whose background, class or equipped item
 // grants it. Each grant is declared on the granting entry in the catalog.
 export class PartyCapabilities {
@@ -54,6 +60,39 @@ export class PartyCapabilities {
     const hung = holder ? undefined : creatures.find(c => this.unheld(id, c));
     return holder ? [holder] : hung ? [hung] : [];
   }
+  // What one companion brings, read once for every skill asked of them (CreatureFacts' projection asks each of a
+  // country's few hundred actors for each of its capabilities: OR-5000, a full projection's largest share): the skills
+  // they bring as one who knows how or by a thing worn or to hand, standing; what an ordinary thing to hand aids; what
+  // a condition brings though they have fallen. The keen eye (searching) is asked by `has` and `brings` alone.
+  static bearing(catalog: ItemCatalog, c: Creature): Bearing {
+    const up = this.up(c), skills = new Set<string>(), aids = new Set<string>(), unheld = new Set<string>();
+    for (const s of c.state.conditions) {
+      const condition = Conditions.of(s.id);
+      for (const id of condition?.grants ?? []) { skills.add(id); if (condition!.unheld) { unheld.add(id); } }
+    }
+    if (!up) { return { up, skills: new Set(), aids, unheld }; }
+    for (const id of [...Overlays.skills(c), ...c.state.skills ?? [], ...Callings.of(c.classId ?? '')?.skills ?? []]) {
+      skills.add(id);
+    }
+    for (const id of this.gifts(c)) { skills.add(id); }
+    for (const i of this.carried(catalog, c)) {
+      const kind = catalog.get(i.definition);
+      if (kind.capability) { skills.add(kind.capability); }
+      for (const id of kind.aids ?? []) { aids.add(id); }
+    }
+    return { up, skills, aids, unheld };
+  }
+  // As `has` and `brings`, by what each brings (see bearing): the same answers, every one of the company read once.
+  static hasBy(catalog: ItemCatalog, id: string, bearings: readonly [Creature, Bearing][], at: PerkContext = {})
+    : boolean {
+    if (id === this.keen) { return this.has(catalog, id, bearings.map(([c]) => c), at); }
+    return bearings.some(([, b]) => b.up && (b.skills.has(id) || b.aids.has(id)))
+      || bearings.some(([, b]) => b.unheld.has(id));
+  }
+  static bringsBy(catalog: ItemCatalog, id: string, [c, b]: [Creature, Bearing], at: PerkContext = {}): boolean {
+    if (id === this.keen) { return this.brings(catalog, id, c, at); }
+    return b.up ? b.skills.has(id) || b.aids.has(id) : b.unheld.has(id);
+  }
   // An item that brings a skill: worn, or carried if it is not a thing to wear (a feather that keeps whoever carries it
   // from falling, a playbill that grants what it says; one `is gear granting climbing` had brought nothing).
   private static lends(catalog: ItemCatalog, i: { definition: string; equipped?: boolean }, id: string): boolean {
@@ -78,8 +117,10 @@ export class PartyCapabilities {
   private static trained(id: string, c: Creature): boolean {
     return Overlays.skills(c).includes(id) || (c.state.skills ?? []).includes(id) || this.gifted(id, c);
   }
-  static gifted(id: string, c: Pick<Creature, 'traits'>): boolean {
-    return (c.traits ?? []).some(t => Traits.of(Canon.resolve('traits', t))?.skills?.includes(id));
+  static gifted(id: string, c: Pick<Creature, 'traits'>): boolean { return this.gifts(c).includes(id); }
+  // The skills a member's traits bring.
+  private static gifts(c: Pick<Creature, 'traits'>): string[] {
+    return (c.traits ?? []).flatMap(t => Traits.of(Canon.resolve('traits', t))?.skills ?? []);
   }
   // A condition that brings what it grants though its holder has fallen (a conjured light).
   private static unheld(id: string, c: Creature): boolean {
