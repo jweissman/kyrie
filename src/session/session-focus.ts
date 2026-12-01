@@ -30,6 +30,10 @@ export class SessionFocus {
   // the player's revision reads of the session (PlayerRevision.attend), compared by identity. Never to be changed.
   get state(): Focused { return this.now; }
   get before(): Told | undefined { return this.seen; }
+  // As it stands, to be taken back to (PlaySession.mark): its values are replaced when they change, never changed where
+  // they lie, so they are held as they are.
+  mark() { return { now: this.now, seen: this.seen, fresh: this.fresh }; }
+  back(mark: ReturnType<SessionFocus['mark']>) { ({ now: this.now, seen: this.seen, fresh: this.fresh } = mark); }
   // A command of its own (focus:…): no time, no world fact. Asked to go on, the turn said (SpeechOwed).
   command(command: string, campaign: Campaign): string | undefined {
     const parsed = Focusing.parse(command);

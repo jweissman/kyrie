@@ -23,9 +23,8 @@ import { WatchLoop, type WatchHost } from './watch-loop'; import { Environment }
 import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
 import { ActionTime } from './action-time'; import { Engagement } from './engagement';
 
-import { KeptShape } from '../kept/kept-shape';
 export type { ModuleStatus, CampaignState, NpcDecision, CampaignSave, CampaignEvent } from './campaign-types'; import type { CampaignState, CampaignSave, CampaignEvent, Dated, Restored } from './campaign-types';
-import { Crossing, type ExecutionContext } from './crossing';
+import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
 import { SavedSchemas } from './saved-schemas'; import { LifeLost } from './life-lost'; import { CampaignCopies } from './campaign-copies';
 export class Campaign implements WatchHost {
   private compiled: Module;
@@ -290,8 +289,11 @@ export class Campaign implements WatchHost {
   }
   // The last command undone, with all that came of it: a session whose command failed after the campaign had carried
   // it out (drawing the country beyond) keeps nothing of it (Mission 15's independent audit, F3).
+  // Or to a mark taken between commands (mark), after the command since has ended: a host whose frame of it cannot be
+  // built takes it back whole (PlaySession.retract), so an act it cannot tell is no act (BRIEF §5C).
   private begun?: ReturnType<Campaign['checkpoint']>;
-  undo() { if (this.begun) { this.rollback(undefined, this.begun); this.begun = undefined; } }
+  undo(to = this.begun) { if (to) { this.rollback(undefined, to); this.begun = undefined; } }
+  mark() { if (this.executing || this.command) { throw new Error('Mark only between campaign commands'); } return this.checkpoint(); }
   // The command's world made the campaign's for good, at the session's end, its receipt written (MT-24's third step):
   // until then it is undone whole (undo), after it never.
   closeCommand() { this.command = undefined; this.begun = undefined; this.fighting = false; }

@@ -1539,7 +1539,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2791 P2: A schema's groundings asked again for a supposed world kept for two worlds only…
   - requirement OR-4540 P1: A still turn's p95 is the danger reckoned for a foe first met: fifteen fights played out, 60 to…
   - requirement OR-4542 P2: Every person's painting chosen again when a module is joined to the world: 68 to 82 ms (perf5, 30…
-- **Architecture and layers** · represented · 2 met · 33 wanted · 14 defects
+- **Architecture and layers** · represented · 4 met · 33 wanted · 14 defects
   - requirement AX-04 P1: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing the…
   - direction AX-07 P1: Exploring changes what is drawn (a cell drawn first, or after its neighbour, differs): global…
   - requirement MT-16 P1: The layers as logical units, mechanically held (the owner, 19 November, night: "force logical…
@@ -2023,8 +2023,10 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Free-form input** (The page): 2 wanted, 0 defects
 - **Places whose resources, dwellers, building and troubles come from one history** (Generation and coherent worlds): 1 wanted, 0 defects
 
-### Proofs that do not hold (0)
+### Proofs that do not hold (2)
 
+- Architecture and layers: "An act whose frame cannot be told is no act: a throw in its feedback, its screen or its telling, after the session ended the command, commits nothing, and the next command works": no test "commits nothing when the telling of it throws, and the next command works" in test/small/fault-boundary.test.ts
+- Architecture and layers: "A command that throws in a rule of the world or in its own effects commits nothing at the page's engine": no test "commits nothing when the act's own effects throws, and the next command works" in test/small/fault-boundary.test.ts
 
 ### Pins not yet met (31)
 

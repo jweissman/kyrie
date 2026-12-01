@@ -9,6 +9,19 @@ Feature: Architecture and layers
     In: the layers
     Test: gain no import that goes the wrong way
 
+  Scenario: An act whose frame cannot be told is no act: a throw in its feedback, its screen or its telling, after the session ended the command, commits nothing, and the next command works
+    Spec: test/small/fault-boundary.test.ts
+    In: a command that throws partway, at the page's engine
+    Test: commits nothing when the telling of it throws, and the next command works
+    Sources: BRIEF §5C, "a command commits exactly once or fails explicitly without partial mutation of world,
+      creature state, time, inventory, history or view" (OR-5031)
+
+  Scenario: A command that throws in a rule of the world or in its own effects commits nothing at the page's engine
+    Spec: test/small/fault-boundary.test.ts
+    In: a command that throws partway, at the page's engine
+    Test: commits nothing when the act's own effects throws, and the next command works
+    Sources: BRIEF §5C's fault-injection tests (OR-5031)
+
   @OR-2230 @P2 @requirement
   Scenario: Kyr is a package of its own, imported by its one entry
     Wanted: Kyr had no package of its own: src/lang, which imports nothing of Kyrie, was read by deep imports into its
