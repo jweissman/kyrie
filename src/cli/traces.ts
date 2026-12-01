@@ -8,6 +8,7 @@ import { PlaySession, type Transcript } from '../session/play-session';
 import { DrawnWorld } from '../world/drawn-world';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
+import { KeptRecord } from '../session/kept-record';
 
 // Where a play came to.
 export interface Came { at: string; watch: number; told: string }
@@ -28,20 +29,25 @@ export class Traces {
   // from its seed, and is kept with its world's name, not where it was drawn on the machine that drew it.
   static async keepTranscript(file: string, name: string, root = process.cwd()): Promise<string> {
     const came = await this.transcript(file), copy = `${name}.transcript.json`;
-    const t = JSON.parse(await readFile(file, 'utf8')) as Transcript;
+    const t = KeptRecord.read(await readFile(file, 'utf8'));
     await mkdir(join(root, this.dir), { recursive: true });
     await writeFile(join(root, this.dir, copy), `${JSON.stringify(t.drawn ? { ...t, scenario: basename(t.scenario) } : t, null, 1)}\n`);
     return this.keep(name, { transcript: copy, ...came }, root);
   }
   // A transcript's commands played again, as `kyrie replay` plays them, to where they come.
   static async transcript(file: string): Promise<Came> {
-    const t = JSON.parse(await readFile(file, 'utf8')) as Transcript;
-    const s = t.drawn ? await DrawnWorld.start(t.seed, t.drawn, NodeBundleSource.shared)
-      : await PlaySession.start(t.scenario, t.seed, NodeBundleSource.shared, t.party);
+    const t = KeptRecord.read(await readFile(file, 'utf8'));
+    const s = await this.begun(t);
     await s.replay(t.steps);
     const c = s.campaign, last = c.history.at(-1);
     return { at: c.world.one('at', c.playerActor ?? 'party') ?? '', watch: c.world.number(ModuleWriter.call('watch', 'clock')),
       told: [...(last?.perceptions ?? []).map(p => p.text), last?.response ?? ''].join(' ').trim() };
+  }
+  // A record begun again where it began: a generated world drawn again from its seed and what it was drawn for, else
+  // its world started with its company (the one way every replay tool begins a record).
+  static begun(t: Transcript): Promise<PlaySession> {
+    return t.drawn ? DrawnWorld.start(t.seed, t.drawn, NodeBundleSource.shared)
+      : PlaySession.start(t.scenario, t.seed, NodeBundleSource.shared, t.party);
   }
   static named(file: string): string { return basename(file, '.json'); }
 }

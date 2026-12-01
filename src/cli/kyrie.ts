@@ -15,7 +15,7 @@ import { Campaign } from '../campaign/campaign';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { Canon } from '../canon/canon';
 import { batch } from '../arena';
-import { PlaySession, type Transcript } from '../session/play-session';
+import { KeptRecord } from '../session/kept-record';
 import { ModuleParser, KyrCommand } from 'kyr-lang';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { KyrLint } from './kyr-lint';
@@ -41,7 +41,6 @@ import { TranscriptsTool } from './transcripts-tool';
 import { ProseTool } from './prose-tool';
 import { Terminal } from './terminal';
 import { Frontier } from '../world/frontier';
-import { DrawnWorld } from '../world/drawn-world';
 import { AdventureNames } from './adventure-names';
 import { SuggestTool } from './suggest-tool';
 import { CheckpointStore } from '../session/checkpoint-store';
@@ -225,13 +224,12 @@ export class KyrieCli {
   // A transcript played again from its start, and the game it comes to; a generated world is drawn again first, from
   // its seed and what it was drawn for.
   private static async replay(path: string): Promise<number> {
-    const t = JSON.parse(await readFile(path, 'utf8')) as Transcript;
+    const t = KeptRecord.read(await readFile(path, 'utf8'));
     if (Frontier.generated(t.scenario) && !t.drawn) {
       console.error(`${path}: a generated world's transcript from before what it was drawn for was kept`);
       return 1;
     }
-    const session = t.drawn ? await DrawnWorld.start(t.seed, t.drawn, NodeBundleSource.shared)
-      : await PlaySession.start(t.scenario, t.seed, NodeBundleSource.shared, t.party);
+    const session = await Traces.begun(t);
     // The terminal draws it where it stands; the browser named it by itself.
     if (session.scenario !== t.scenario && !session.scenario.endsWith(`/${t.scenario}`)) {
       console.error(`${path}: drawn again, the world is ${session.scenario}, not ${t.scenario}`);

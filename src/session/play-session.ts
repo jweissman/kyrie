@@ -18,6 +18,7 @@ import { HexBoundary } from '../hex-boundary';
 import { Undertakings } from '../presentation/undertakings'; import { HeldLead } from '../presentation/held-lead';
 import { Digest } from './digest';
 import { RepeatGuard } from './repeat-guard';
+import { KeptRecord } from './kept-record';
 import { SessionFocus, type Focused, type Told } from './session-focus';
 import { Focusing, type Focus, type Conversation } from './focus';
 import type { Told as Opened } from '../presentation/prologue';
@@ -106,7 +107,7 @@ export class PlaySession {
   // settled: kept whole by this engine, its facts as it kept them (see Restored).
   static resume(checkpoint: SessionCheckpoint, handed: { owned?: boolean; trusted?: boolean; settled?: boolean } = {})
     : PlaySession {
-    if (checkpoint.version !== 1 && checkpoint.version !== 2) { throw new Error('Unsupported session checkpoint'); }
+    KeptRecord.checkpoint(checkpoint);
     const { focus, conversation } = checkpoint, focused = checkpoint.version === 2 && focus
       ? { focus, ...conversation ? { conversation } : {} } : undefined;
     const t = checkpoint.transcript, session = new PlaySession(Campaign.restore(checkpoint.save, handed), t, focused);

@@ -106,8 +106,8 @@ describe('browser persistence', () => {
     await imported.perform('wait');
     await session.leg('wait');
     expect(imported.campaign.save()).toEqual(session.campaign.save());
-    expect(() => CheckpointStore.parse('{"version":1}')).toThrow(`Not a ${Identity.spoken()} session checkpoint`);
-    expect(() => CheckpointStore.parse(JSON.stringify({ transcript: { version: 1 }, save: {} }))).toThrow('Invalid session');
+    expect(() => CheckpointStore.parse('{"version":1}')).toThrow(`neither a ${Identity.spoken()} saved game nor a campaign save`);
+    expect(() => CheckpointStore.parse(JSON.stringify({ transcript: { version: 1 }, save: {} }))).toThrow('This saved game cannot be opened: it names no version');
   });
   it('loads bundled browser assets exactly as the CLI loads files', async () => {
     for (const scenario of Scenarios.list) {

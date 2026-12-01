@@ -5,18 +5,15 @@
 //   bun scripts/redigest-trace.ts wren-tower-climbed
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { PlaySession, type Transcript } from '../src/session/play-session';
-import { DrawnWorld } from '../src/world/drawn-world';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { KeptRecord } from '../src/session/kept-record';
 import { Traces, type Kept } from '../src/cli/traces';
 
 class Redigest {
   static async run(name: string) {
     const kept = JSON.parse(await readFile(join(Traces.dir, `${name}.json`), 'utf8')) as Kept;
     const file = join(Traces.dir, kept.transcript ?? `${name}.transcript.json`);
-    const t = JSON.parse(await readFile(file, 'utf8')) as Transcript;
-    const s = t.drawn ? await DrawnWorld.start(t.seed, t.drawn, NodeBundleSource.shared)
-      : await PlaySession.start(t.scenario, t.seed, NodeBundleSource.shared, t.party);
+    const t = KeptRecord.read(await readFile(file, 'utf8'));
+    const s = await Traces.begun(t);
     await s.replay(t.steps.map(({ digest: _digest, ...step }) => step));
     const steps = t.steps.map((step, i) => ({ ...step, digest: s.transcript.steps[i]!.digest }));
     await writeFile(file, `${JSON.stringify({ ...t, steps }, null, 1)}\n`);

@@ -28,3 +28,19 @@ Feature: State that does not fit refused or mended cleanly: an old save, a stale
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Operating (The Machine
       in Your Hands): "Clean recovery when something goes sideways"
     Note: crosses VI saves
+
+  Scenario: A saved game or a campaign save of another shape or version refused whole, by every way in, said by what differs
+    Spec: test/small/kept-refused.test.ts
+    In: a saved game of another shape or version
+    Test: is refused whole by every way in, said by what differs, and nothing of it made
+    Sources: BRIEF §5C, "Integrity — one command, one history": clear incompatible-version diagnostics; never half
+      loaded (OR-5030)
+    Note: crosses VI saves
+
+  Scenario: A game's record of another shape or version refused before any world is begun to replay it
+    Spec: test/small/kept-refused.test.ts
+    In: a game's record of another shape or version
+    Test: is refused before any world is begun to replay it, said by what differs
+    Sources: BRIEF §5C, "Integrity — one command, one history": a record replays only where its version is this
+      build's (OR-5030)
+    Note: crosses VI saves
