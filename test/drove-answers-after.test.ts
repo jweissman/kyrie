@@ -64,7 +64,7 @@ describe('the held drove, answering after', () => {
     await After.take(r, /^To the customs-house/);
     await After.take(r, /^Ask Mardle how many head crossed/);
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', 'party', 'drove__altered') }]));
-    await After.take(r, /^Tell Mardle you saw what is under the forty/);
+    await After.take(r, /^Tell Mardle you saw the thirty-six under the forty/);
     expect(await After.act(r, 'go(drove__customs_door,region__s1_green)')).toContain('loading a handcart');
     await After.act(r, 'go(drove__pens_gate,drove__pens)');
     const cart = await After.take(r, /Ask Bran about the handcart on the quay/);

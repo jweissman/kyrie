@@ -81,7 +81,7 @@ describe('the held drove, answering', () => {
     journey.roll('pass');
     told.push(await Drove.take(r, /^Look closely at the ink on Bran's line/));
     journey.roll();
-    const out = await Drove.take(r, /^Tell Mardle you saw what is under the forty/);
+    const out = await Drove.take(r, /^Tell Mardle you saw the thirty-six under the forty/);
     expect(out).toContain("'You read his ink,' says Bran, and looks back at the counter. 'Good.'");
     expect(out).not.toMatch(/Nobody else looked|Twelve crowns of yours|paid him all the same/);
     told.push(out, await Drove.back(r));

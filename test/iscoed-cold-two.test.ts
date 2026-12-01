@@ -38,8 +38,8 @@ describe('the drove road, after the second cold play', () => {
       // Back by the road the cold player took, the customs-house set out for from the rhyne in one go.
       await j.perform('travel:drove__customs');
       expect(j.screen().place.name).toBe('the customs-house');
-      expect(Cold.four(j)).toContain('Tell Mardle where the four bullocks are');
-      await j.play('Tell Mardle where the four bullocks are');
+      expect(Cold.four(j)).toContain('Tell Mardle the four bullocks are in the Rhyne');
+      await j.play('Tell Mardle the four bullocks are in the Rhyne');
       expect(j.latest).toMatch(/Say Bran ap Ifor sent you/);
       await j.play('To the landing', 'Tell the reeve how Mardle counts the droves');
       expect(j.latest).toMatch(/I will have the book off him/);

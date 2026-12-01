@@ -45,7 +45,7 @@ Module origin "The brothers' errand" {
   // way told seem borne out.
   Entity rope_handed: fact "".
   Item shrine_rope "the shrine's coil of rope" is rope at shrine hidden until rope_handed.
-  Topic show_copies with priest "Show {priest} what you copied at {work}" when setDown(actor) and delivered(actor) and not copied(actor) once {
+  Topic show_copies with priest "Show {priest} your copy of the writing at {work}" when setDown(actor) and delivered(actor) and not copied(actor) once {
     Says "{priest} turns the pages slowly. 'So that is who they were. The brothers will want this.' {priest} presses coin into your hand for the road.".
     On discuss { Assert copied(actor). Increase quantity(actor, gold) by 40. }
   }

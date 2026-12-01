@@ -7,7 +7,7 @@ import { TalkWay } from '../../support/talk-way';
 // owner, 26 November: interlocutors that ask you things, pose puzzles, let you make use of skill checks, and ask for
 // payment for their teaching; OR-850 to OR-852). In the reference game's town (s0's Oakhythe), the one who buys what
 // the woods give asks what brings you up to the woods as soon as you speak, and what you answer is what you are told:
-// come for what grows there, and you know where the woundwort is before you search for it. For five coin an hour's
+// come for herbs, and you know where the woundwort is before you search for it. For five coin an hour's
 // lesson teaches woodcraft, and the old ride's tracks show the boar's runs off it, a way nobody showed you. Come back
 // with woundwort in your pack and you are asked whether you know what you carry: a woodcraft check, rolled in the talk,
 // and named right it is worth a poultice. At the shrine, asked what is under the stones, the shrine-keeper wants to
@@ -66,10 +66,10 @@ describe('World › The herb-wife asks, and the shrine tests', () => {
     // Asked from the place by her talk's row, then turned to (talk:, no time): her talk's question is offered.
     if (!TalkWay.talking(s)) { await say(`talk:${P('innkeeper')}`); }
     // Answered from the engine's rows: her answers, and the lie among them, rolled.
-    expect(rows(s).map(x => x.label)).toEqual(expect.arrayContaining(['Say you have come for what grows there',
+    expect(rows(s).map(x => x.label)).toEqual(expect.arrayContaining(['Say you have come for herbs',
       'Say you are going up to the old stones']));
     expect(knows('wood_wort')).toBe(false);
-    await act('^Say you have come for what grows there');
+    await act('^Say you have come for herbs');
     expect(said()).toMatch(/in the gap where an oak came down/);
     expect(knows('wood_wort')).toBe(true);
     // Taught for coin: woodcraft, an hour's lesson.

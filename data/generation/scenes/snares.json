@@ -35,8 +35,8 @@
       "ways": [
         { "id": "spring", "label": "Push the switch in with the pole's end, standing clear", "needing": "pole", "to": "drawn" },
         { "id": "wedge", "label": "Wedge the switch so it cannot go in", "needing": "trapwork", "to": "made_safe" },
-        { "id": "read", "label": "Read which of the carvings is set in, and keep your hands from it", "needing": "lore", "to": "made_safe" },
-        { "id": "worn", "label": "Find where the carving is worn by hands that knew to miss the switch, and miss it too", "needing": "insight", "to": "made_safe" }
+        { "id": "read", "label": "Find the set-in carving, and keep your hands off it", "needing": "lore", "to": "made_safe" },
+        { "id": "worn", "label": "Follow the old hands' wear round the switch", "needing": "insight", "to": "made_safe" }
       ]
     },
     "arcane glyph": {
@@ -46,7 +46,7 @@
       "ways": [
         { "id": "unsay", "label": "Unsay the glyph, letter by letter", "needing": "lore", "to": "made_safe" },
         { "id": "spring", "label": "Hold the pole's end across the glyph, looking away", "needing": "pole", "to": "drawn" },
-        { "id": "rite", "label": "Speak the rite that ends what was begun, and cover the glyph", "needing": "rites", "to": "made_safe" }
+        { "id": "rite", "label": "Speak the closing rite, and cover the glyph", "needing": "rites", "to": "made_safe" }
       ]
     },
     "magical rune": {
@@ -66,7 +66,7 @@
       "seen": "The thing is set exactly where anyone going through must knock against it. Whatever is in it is waiting to be knocked over; a pole would do it as well as a passing hip.",
       "ways": [
         { "id": "spring", "label": "Knock it over with the pole, from well back", "needing": "pole", "to": "drawn" },
-        { "id": "unsay", "label": "Say over it what quiets such things", "needing": "lore", "to": "made_safe" },
+        { "id": "unsay", "label": "Say the quieting words over it", "needing": "lore", "to": "made_safe" },
         { "id": "rite", "label": "Bless it, and carry it aside while the blessing holds", "needing": "rites", "to": "made_safe" },
         { "id": "lift", "label": "Lift it whole, slowly, and set it down out of the way", "needing": "brawn", "to": "made_safe" }
       ]

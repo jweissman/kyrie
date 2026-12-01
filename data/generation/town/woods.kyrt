@@ -92,7 +92,7 @@
     Says "{{dealer}} looks at your boots before your face. 'You're not from here. What brings you up to the old woods?'".
     On discuss { Assert {t}_wood_met(actor). }
   }
-  Topic {t}_wood_why_herbs with {dealer} "Say you have come for what grows there" answering {t}_wood_why when true {
+  Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when true {
     Says "'Woundwort, then,' says {{dealer}}. 'It grows on the old ride, in the gap where an oak came down and the sun gets in. Bring it here for a price.'".
     On discuss { Assert knows(actor, {t}_wood_wort). }
   }
@@ -169,7 +169,7 @@
     Says "'Then you haven't looked,' says {{t}_priest}. 'Go up and look. Come back when you have.'".
     On discuss { Assert {t}_rite_doubted(actor). Assert knows(actor, {t}_rite_look). }
   }
-  Action {t}_rite_recall(actor: group, site: place) "Think back to what the old makers cut on their doors" {
+  Action {t}_rite_recall(actor: group, site: place) "Think back to the carvings on the makers' doors" {
     Speaker {t}_priest.
     Requires able(actor) and at(actor, site) and at({t}_priest, site) and asks({t}_priest, actor) and {t}_rite_put(actor).
     Time 1 minute.

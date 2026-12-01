@@ -31,7 +31,7 @@ describe('World › The burners\' bench', () => {
     // Not asked before she has seen what the company can gather: the question has no grounds yet.
     expect(labels().some(l => /why the burners left/.test(l))).toBe(false);
     // She asks what brings the company up, and what it carries, in turn (OR-850): it does not know.
-    await t.play('^Talk to Sable', '?^Say you have come for what grows there', '^Say you do not know');
+    await t.play('^Talk to Sable', '?^Say you have come for herbs', '^Say you do not know');
     expect(knows('wood_hut')).toBe(false);
     await t.play('^Ask Sable why the burners left the woods');
     expect(told()).toMatch(/a door cut on the stone, he said/);

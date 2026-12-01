@@ -48,10 +48,10 @@ Feature: Jobs, debts and payoffs
     In: the debt, as each country sets it
     Test: ash: a load carried for the creditor's trade, and the purse brought back square
 
-  Scenario: thorn: the salvage, sent to the inn to hear what is out in the country round
+  Scenario: thorn: the salvage, sent to the inn to ask about the country round
     Spec: test/features/world/debt-chains.pin.test.ts
     In: the debt, as each country sets it
-    Test: thorn: the salvage, sent to the inn to hear what is out in the country round
+    Test: thorn: the salvage, sent to the inn to ask about the country round
 
   @OR-310 @P1 @requirement
   Scenario: The starting situations too alike and too dull

@@ -3,7 +3,7 @@
 // tells of; the names in braces are the origin template's own, filled with it.
 // The salvage's first word: ask at the inn what is out in the country round.
 --- work
-  Objective owing_work when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and not knows(party, told) toward keeper "By market day you owe {creditor} {owed(loan)} coin. There is work for one with nothing to lose: ask {keeper} at {inn} what is out in the country round.".
+  Objective owing_work when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and not knows(party, told) toward keeper "By market day you owe {creditor} {owed(loan)} coin. There is work for one with nothing to lose: ask {keeper} at {inn} about the country round.".
 // The debt's aims over the old places the innkeeper told of, each in turn: the nearest; been to and come back to the
 // shop still short, the next; been to and left still short, the last (M21's PL-27). alone: the inn told of one;
 // twice: of two; thrice: of three.

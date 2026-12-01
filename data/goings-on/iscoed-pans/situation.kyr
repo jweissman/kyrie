@@ -56,10 +56,10 @@ Module pans "The cold pans" {
     On discuss { Assert knows(actor, boatman). }
   }
   // Why nobody at the staithe will take her through: they have been told not to (the sheet's opposing claim).
-  Topic ianto_cut with ianto "Ask Ianto why nobody will take her through the cut" when knows(actor, boatman) and not fuelled(party) and not knows(actor, cut_clear) once {
+  Topic ianto_cut with ianto "Ask Ianto why the boatmen shun the cut" when knows(actor, boatman) and not fuelled(party) and not knows(actor, cut_clear) once {
     Says "'Since the sea-gate at Gatesend went, the sea comes up the cut on every tide, and the eel-men with it,' says Ianto. 'They run their boats up it at night, and they don't care for a boat on it by day. Ifan Rhys came up this staithe at the new moon and said so, civil as you like.' He spits into the river. 'Nobody here has crossed Ifan Rhys yet. And the silt's bad where the sea comes in.'".
   }
-  Topic ianto_shut with ianto "Ask Ianto why nobody will take her through the cut" when knows(actor, boatman) and not fuelled(party) and knows(actor, cut_clear) once {
+  Topic ianto_shut with ianto "Ask Ianto why the boatmen shun the cut" when knows(actor, boatman) and not fuelled(party) and knows(actor, cut_clear) once {
     Says "'The eel-men of Gatesend, that run the cut at night,' says Ianto. 'Ifan Rhys said a boat on it by day was a boat that saw things.' He looks down the river. 'But they say the sea-gate's shut again. Then the sea's off the cut, and she'll go down clean at the ebb, with nobody's boats on it to see.'".
   }
   // Poled down, the whole load comes to the pans; carried, two sacks and a day's walk.

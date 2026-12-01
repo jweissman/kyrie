@@ -144,7 +144,7 @@
     Says {!store}.
     On discuss { Assert {t}_store_asked(actor). Increase standingWith({t}_merchant, actor) by 1. If esteemed({t}_merchant, deed_question), Increase standingWith({t}_merchant, actor) by 1. }
   }
-  Topic {t}_below with {t}_merchant "Tell {{t}_merchant} what is down under the fallen stones" when been(actor, {t}_ud) and not {t}_store_told(actor) once {
+  Topic {t}_below with {t}_merchant "Tell {{t}_merchant} of the stair under the fallen stones" when been(actor, {t}_ud) and not {t}_store_told(actor) once {
     Says {!below}.
     On discuss { Assert {t}_store_told(actor). Increase standingWith({t}_merchant, actor) by 1. If esteemed({t}_merchant, deed_honesty), Increase standingWith({t}_merchant, actor) by 1. }
   }

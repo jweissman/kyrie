@@ -54,11 +54,11 @@ describe('talking to Owain on the green', () => {
     expect(asked.filter(l => l.kind === 'learned')).toEqual([]);
     expect(t.frame.leaf.exchange?.noted?.map(n => n.text)).toContain('Owain: thirty-six crossed; four went into the Black Rhyne');
     // His question, answered one way of three, and his answer to it plain.
-    expect(t.replies()).toEqual(expect.arrayContaining(['Tell Owain nobody hangs a man for four head of cattle',
-      'Tell Owain you will find the four', "Tell Owain you don't know"]));
-    const answered = await t.say(/^Tell Owain nobody hangs/);
-    expect(answered[0]!.text).toBe('You tell Owain nobody hangs a man for four head of cattle.');
-    expect(t.replies().filter(r => /^Tell Owain/.test(r))).toEqual([]);
+    expect(t.replies()).toEqual(expect.arrayContaining(['Say nobody hangs for four cattle',
+      'Say you will find the four', "Say you don't know"]));
+    const answered = await t.say(/^Say nobody hangs/);
+    expect(answered[0]!.text).toBe('You say nobody hangs for four cattle.');
+    expect(t.replies().filter(r => /^Say /.test(r))).toEqual([]);
     // Still there, and more to be asked of him.
     expect(t.attention).toEqual({ kind: 'person', id: 'drove__owain' });
     const bran = await t.say(/^Ask Owain about Bran$/);

@@ -78,7 +78,7 @@
   Topic {t}_theft_ask with {t}_innkeeper "Ask {{t}_innkeeper} about the traveller who left in a hurry" when knows(party, {t}_theft_clue) once {
     Says "'Left at dawn, paid in full, for a debt at the coast,' says {{t}_innkeeper}. 'They sold something at the sheds that rang.' A pause: 'The girl at the landing was out late, but she is always about.'".
   }
-  Topic {t}_accuse_right with {t}_anselm "Tell {{t}_anselm} the bronze was taken by the traveller who left at dawn" when knows(party, {t}_theft_clue) and not {t}_theft_solved(party) and not {t}_theft_wrong(party) once {
+  Topic {t}_accuse_right with {t}_anselm "Tell {{t}_anselm} the dawn traveller took the bronze" when knows(party, {t}_theft_clue) and not {t}_theft_solved(party) and not {t}_theft_wrong(party) once {
     Says "{{t}_anselm} lets out a breath. 'Bronze, sold at the sheds: then I can buy it back.' He presses coin into your hand, 'for the walking.'".
     On discuss { Assert {t}_theft_solved(party). Give 8 gold to actor. }
   }
