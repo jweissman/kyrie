@@ -76,10 +76,13 @@ export class AimLeading {
   private static ahead(campaign: Campaign, screen: Screen, named: Set<string>, aim: string): AimLead | undefined {
     const recall = CompanyRecall.of(campaign), here = screen.place.id;
     const onward = [...named].filter(id => id !== here), unbeen = new Set(onward.filter(id => !recall.been(id)));
-    for (const ahead of [unbeen, new Set(onward)]) {
-      if (ahead.size && KnownWays.way(campaign, here, id => ahead.has(id))) { return { aim, source: 'toward', next: [...ahead] }; }
-    }
-    return undefined;
+    if (unbeen.size && KnownWays.way(campaign, here, id => unbeen.has(id))) { return { aim, source: 'toward', next: [...unbeen] }; }
+    // Of those been to, only by a way whose first step stays in the site it stands in: never back out of it to where
+    // it came in from (inside Ironkeep, the town it had set out from is named too).
+    const byId = EntityIndex.of(campaign.module.entities).byId, site = this.siteOf(byId, here), been = new Set(onward);
+    const way = site && been.size ? KnownWays.way(campaign, here, id => been.has(id)) : undefined;
+    const first = way?.legs[0]?.to;
+    return first && this.siteOf(byId, first) === site ? { aim, source: 'toward', next: [...been] } : undefined;
   }
   // Inside a site gone into from a place the aim names (Ironkeep's gate-passage, from the room before its gate): on
   // the aim's ground still, never led back out to the mouth (the gold had gone in and straight out again).
