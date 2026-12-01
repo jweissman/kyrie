@@ -7,6 +7,7 @@ import { LocalObservations } from '../campaign/local-observations';
 import type { Campaign } from '../campaign/campaign';
 import type { Operator } from '../campaign/planner';
 import { ActionPresentation, type PublicChoice } from './action-presentation';
+import { PlayCensus } from './play-census';
 import { AimWords } from './aim-words';
 import { Agency } from '../campaign/agency';
 import { ActionTime } from '../campaign/action-time';
@@ -139,7 +140,8 @@ export class PlayerView {
     // Nothing can be done to someone the company does not see.
     const seen = world.module.seen ? offered.filter(a => this.sees(world, actor, a)) : offered;
     const visible = OwnWords.unasked(world.module, seen);
-    const rows = ActionPresentation.choices(visible, campaign.schemaList).map(row => {
+    // A row whose wording throws is dropped and counted, the rest drawn (the soft prune: PlayCensus.row).
+    const rows = ActionPresentation.choices(visible, campaign.schemaList).flatMap(row => PlayCensus.row(() => {
       row.choice.time = ActionTime.of(row.action, world);
       // A measure its label says ("Ask {healer} for {service}, {fee(service)} coin") is said by what it is bound to.
       if (/\{[^}]*\(/.test(row.choice.name)) {
@@ -149,8 +151,8 @@ export class PlayerView {
       // as something while that holds as that (the Book of Faces' BOF-01: "Talk to Tibb" beside "an old man").
       row.choice.name = Masked.choice(world, row.choice.name, row.action.bindings, unnamed);
       row.choice.name = ChoiceWording.word(campaign, row.action, { name: row.choice.name, ...here ? { here } : {} });
-      return row;
-    });
+      return [row];
+    }, 'word', row.action.id) ?? []);
     // The same thing done with either of two things alike (one torch of three, a candle of the two on the shelf), or by
     // either of two members, is one choice; done to two different things worded alike (a granary plate and a song
     // plate, each drawn with a stylus: The Patient Star's P4, the audit's F7) it is two.
