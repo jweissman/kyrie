@@ -684,10 +684,19 @@ Feature: Authoring forms and their lint
 
   @OR-5840 @P3 @requirement
   Scenario: Sets are written as a page, not fenced Kyr
-    Wanted: a SET page (places, ways, the company where it starts, each a line), so that what the Mild Intention's port
-      still fences for its sets (16 lines: ten Places, five Passages, the Company) is script; split from OR-5633 when
-      its things became pages | the port of 1 December, re-measured (scene2-1201)
-    Status: open (1 Dec)
+    Spec: test/small/scene-script.test.ts
+    In: the scene script
+    Test: writes a set as a page: its place, its ways out and what is seen there
+    Sources: the port of 1 December, re-measured (scene2-1201): the Mild Intention's sets were 16 fenced lines (ten
+      Places, five Passages, the Company); split from OR-5633 when its things became pages
+    Status: closed (1 Dec, scene3-1201): `SET quay: the sloop-quay, room within maing at 1, 0 outdoors` (SceneSets), each
+      way out a line (`EXIT west_plank: the gangway, steps to deck`, a Passage between the set and where it goes, Kyr's
+      own words after), each sight its prose as a SITUATION's is, the place's `<place>_scene`. The raiser raises a
+      Place so, a Passage to an EXIT of its first place's page where the file has it, and every Observe at a set's place
+      to its page. The Mild Intention re-raised: its fences fall from 8 of 56 lines to 7 of 41; its lowered module has
+      the same declarations, its deck's sights' ids aside (deck_scene_1 to 7); test/leaven and leaven-placed unchanged.
+      The Company stays Kyr (two lines: it starts at the road, its purse and rations Initially), since a placed
+      campaign's company is another file's
     When: M22-beta, Instruments
 
   @OR-5634 @P3 @direction

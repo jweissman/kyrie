@@ -3,13 +3,15 @@ import { readFileSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { SceneNames } from 'kyr-lang';
 import { KyrDeclarations as K, type Declaration } from './scene-raise/kyr-declarations';
+import { SceneConditionsRaise } from './scene-conditions';
 import { RaisedPages, type RaisedPage } from './scene-raise/raised-pages';
 
 // An adventure's Kyr raised to scene scripts (OR-5632; doc/design/direction-2026-12-01-authoring.md, the experiment):
 // each .kyr of its module a .scene of the same name, each declaration a page's lines where a page writes it (talk, an
 // act, what a place shows, a rule, a person, an ending: RaisedPages), every other kept as Kyr in a fence. A passage of
 // prose is raised to speakers' lines only where they lower to it again word for word. It prints what it raised and
-// what stayed Kyr; --write writes the scripts, names them in the module's manifests and removes the .kyr.
+// what stayed Kyr; --write writes the scripts, names them in the module's manifests and removes the .kyr, then raises
+// their guards to Mercy's conditions (scripts/scene-conditions.ts).
 //   bun scripts/scene-raise.ts data/adventures/leaven [--write | --speech]
 interface Counted { pages: number; raised: number; fenced: number; fenceLines: number; kyr: number; spoken: number;
   passages: number; lines: Record<string, number> }
@@ -31,7 +33,11 @@ export class SceneRaise {
     const scripts = texts.map(t => this.script(t, { names, kept }, counted));
     console.log(JSON.stringify({ sources, kyrLines: texts.reduce((n, t) => n + t.trimEnd().split('\n').length, 0),
       sceneLines: scripts.reduce((n, t) => n + t.trimEnd().split('\n').length, 0), ...counted }, null, 1));
-    if (args.includes('--write')) { this.write(dir, sources, scripts, manifests); }
+    if (args.includes('--write')) {
+      this.write(dir, sources, scripts, manifests);
+      // Its guards raised to Mercy's conditions where they lower to the same Kyr (OR-5980).
+      SceneConditionsRaise.main([dir, '--write']);
+    }
     return 0;
   }
   private static write(dir: string, sources: string[], scripts: string[], manifests: string[]): void {
@@ -64,7 +70,8 @@ export class SceneRaise {
     // Kyr kept between pages goes with the page after it, where its comments say what it is for.
     let pending: string[] = [];
     for (const d of declarations.filter(x => x !== description)) {
-      const page = RaisedPages.raise(d, names, kept);
+      const page = this.joined(RaisedPages.raise(d, names, kept), pages, { d, counted });
+      if (page === 'joined') { continue; }
       if (!page) { pending.push(...this.fenced(d)); counted.fenced++; counted.fenceLines += d.text.split('\n').length; continue; }
       counted.raised++; counted.kyr += page.kyr; counted.spoken += page.spoken; counted.passages += page.passages;
       for (const [k, n] of Object.entries(page.marks)) { counted.lines[k] = (counted.lines[k] ?? 0) + n; }
@@ -79,6 +86,16 @@ export class SceneRaise {
     (pages.at(-1)?.lines ?? lead).push(...pending);
     return [...front, ...this.merged(lead), ...pages.flatMap((p, i) => [...i || lead.length ? ['---'] : [],
       ...this.merged(p.lines)]), ''].join('\n');
+  }
+  // A way out or a sight joined to its set's page where the file has one; a way with none stays Kyr (undefined).
+  private static joined(page: RaisedPage | undefined, pages: { page: RaisedPage; lines: string[] }[],
+    by: { d: Declaration; counted: Counted }): RaisedPage | 'joined' | undefined {
+    if (!page?.joins) { return page; }
+    const into = pages.find(p => p.page.key === page.joins);
+    if (!into) { return page.alone === false ? undefined : page; }
+    by.counted.raised++; by.counted.passages += page.passages;
+    into.lines.push(...by.d.comments.map(c => `// ${c}`), ...page.lines);
+    return 'joined';
   }
   private static fenced(d: Declaration): string[] {
     return [...d.comments.map(c => `// ${c}`), '```kyr', ...d.text.split('\n').map(l => l.replace(/^ {2}/, '')), '```'];

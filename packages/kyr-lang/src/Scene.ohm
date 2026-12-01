@@ -33,7 +33,7 @@ Scene {
   page = (blank | comment)* header lineEnd pageLine*
   header = sp* pageKind sp+ headId
   headId = pageId text
-  pageKind = "SCENE" | "SITUATION" | "EVENT" | "QUEST" | "PERSON" | "ENDING" | "CHAPTER" | "THING"
+  pageKind = "SCENE" | "SITUATION" | "SET" | "EVENT" | "QUEST" | "PERSON" | "ENDING" | "CHAPTER" | "THING"
   pageId = idChar+
   idChar = alnum | "-" | "_" | "."
   pageLine = ~separator line

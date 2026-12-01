@@ -23,6 +23,12 @@ export class SceneNames {
     for (const f of files) { names.read(f); }
     return names;
   }
+  // A SET page's head (`: the sloop-quay, room within maing at 1, 0 outdoors`): its name (in quotes where it holds a
+  // comma), and what the place is, as Kyr writes it after `is`.
+  static set(head: string): { name: string; is: string } | undefined {
+    const m = /^:\s*("(?:[^"\\]|\\.)*"|[^,]+?)\s*,\s*(.+)$/.exec(head);
+    return m ? { name: m[1]!.startsWith('"') ? JSON.parse(m[1]!) as string : m[1]!, is: m[2]!.trim() } : undefined;
+  }
   // A Kyr name made of words: hyphens and spaces to underscores (`street-debts`, `The Wayworn Cult`).
   static ident(words: string): string {
     const w = words.trim();
@@ -43,6 +49,9 @@ export class SceneNames {
         const pronoun = page.beats.map(b => b.kind === 'plain' ? /\bPronouns (\w+)\./.exec(b.text)?.[1] : undefined)
           .find(Boolean);
         if (pronoun) { this.pronouns.set(page.id, pronoun); }
+      }
+      if (page.kind === 'SET') {
+        this.add(this.sets, page.id, SceneNames.set(page.head)?.name ?? SceneNames.titled(page.id), []);
       }
       if (page.kind === 'THING') {
         this.add(this.things, page.id, /^:\s*([^,]+)/.exec(page.head)?.[1]?.trim() ?? SceneNames.titled(page.id), []);

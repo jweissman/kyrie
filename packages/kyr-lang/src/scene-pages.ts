@@ -128,7 +128,7 @@ export class ScenePages {
     }
   }
   // A page's prose before its choices: told where it holds, a run at a time (a guarded line is a run of its own).
-  private static observes(page: ScenePage, head: Head, at: PageWhere): void {
+  static observes(page: ScenePage, head: Head, at: PageWhere): void {
     const runs: Beat[][] = [];
     for (const b of this.before(page)) {
       if (!['narration', 'plain', 'speech'].includes(b.kind)) { continue; }

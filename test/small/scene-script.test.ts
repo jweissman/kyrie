@@ -121,4 +121,17 @@ describe('the scene script', () => {
       '    State up blocking "The gangway is in.".', '    Change stow "Stow the gangway" from down to up.', '  }'].join('\n'));
     expect(reads(text)).toBe(true);
   });
+  it('writes a set as a page: its place, its ways out and what is seen there', () => {
+    const text = kyr(['SET yard: "the yard, behind", room at 2, 0 outdoors', 'EXIT yard_gate: the yard gate, gate to quay',
+      'EXIT lane: the back lane, path to loft taking 5 minutes', '[always] *Nets dry on poles.*',
+      '[when paid] [as sound] *Gulls.*', '---', 'SITUATION nets at quay', '> Take a net to the yard (net to the yard)'].join('\n'));
+    expect(text).toContain('Place yard "the yard, behind" is room at 2, 0 outdoors.');
+    expect(text).toContain('Passage yard_gate "the yard gate" is gate between yard and quay.');
+    expect(text).toContain('Passage lane "the back lane" is path between yard and loft taking 5 minutes.');
+    expect(text).toContain('Observe yard_scene_1 at yard when true "Nets dry on poles.".');
+    expect(text).toContain('Observe yard_scene_2 at yard as sound when paid(party) "Gulls.".');
+    expect(text).toContain('Assert at(net, yard).');
+    expect(reads(text)).toBe(true);
+    expect(() => kyr('SET yard: the yard, room\nEXIT gate: the gate, gate to nowhere-at-all\n')).toThrow(/EXIT gate to nowhere-at-all/);
+  });
 });

@@ -7,8 +7,10 @@ import { RaisedSpeech } from './raised-speech';
 // with whoever it is with, an act to a SITUATION (with its speaker, if any), what a place shows to a SITUATION at that
 // place, a rule to an EVENT, a person to a PERSON, an ending to an ENDING. Undefined where its shape is not one a page
 // writes: it stays Kyr, fenced.
+// joins: the key of a set's page (`set:quay`) whose lines these are where the file has it (a way out, a sight);
+// alone: whether, with no such page, they stay Kyr (a way) rather than a page of their own (a sight's SITUATION).
 export interface RaisedPage { key: string; header: string; id: string; lines: string[]; kyr: number; spoken: number;
-  passages: number; marks: Record<string, number> }
+  passages: number; marks: Record<string, number>; joins?: string; alone?: boolean }
 export class RaisedPages {
   // kept: the ids of acts something outside the module names (another module, a spec), kept as they were.
   static raise(d: Declaration, names: SceneNames, kept: ReadonlySet<string>): RaisedPage | undefined {
@@ -18,6 +20,8 @@ export class RaisedPages {
       case 'Action': return this.action(flat, names, kept);
       case 'Rule': return this.rule(flat, names);
       case 'Observe': return this.observe(flat);
+      case 'Place': return this.place(flat);
+      case 'Passage': return this.passage(flat);
       case 'Person': return this.person(flat, names);
       case 'Thing': return this.thing(flat);
       case 'Ending': case 'Chapter': return this.ending(flat, names);
@@ -103,9 +107,26 @@ export class RaisedPages {
     if (!m) { return undefined; }
     const [, id, place, as, by, when, text] = m;
     const page = this.page(`seen:${place}`, `SITUATION ${id!.replace(/_/g, '-')} at ${place}`, id!);
+    page.joins = `set:${place}`;
     const guards = [`[when ${when!.trim()}]`, ...as ? [`[as ${as.trim().slice(3)}]`] : [], ...by ? [`[by ${by.trim().slice(3)}]`] : []];
     page.passages++;
     page.lines.push(`${guards.join(' ')} *${K.unquote(text!)}*`);
+    return page;
+  }
+  // A place (OR-5840): a SET page, what it is after its name as Kyr writes it.
+  private static place(flat: string): RaisedPage | undefined {
+    const m = new RegExp(String.raw`^Place (\w+) (${K.string}) is ([^{"]+?)\.$`).exec(flat);
+    if (!m) { return undefined; }
+    const name = K.unquote(m[2]!);
+    return this.page(`set:${m[1]}`, `SET ${m[1]}: ${name.includes(',') ? m[2] : name}, ${m[3]}`, m[1]!);
+  }
+  // A way between two places: an EXIT line on the first's SET page, where the file has one.
+  private static passage(flat: string): RaisedPage | undefined {
+    const m = new RegExp(String.raw`^Passage (\w+) (${K.string}) is (\w+) between (\w+) and (\w+)([^{"]*)\.$`).exec(flat);
+    if (!m) { return undefined; }
+    const name = K.unquote(m[2]!), page = this.page(`exit:${m[1]}`, '', m[1]!);
+    page.lines.push(`EXIT ${m[1]}: ${name.includes(',') ? m[2] : name}, ${m[3]} to ${m[5]}${m[6]!.trimEnd()}`);
+    page.joins = `set:${m[4]}`; page.alone = false;
     return page;
   }
   private static readonly sections: Record<string, string> = { 'Greets again': 'AGAIN:', Greets: 'GREETS:',

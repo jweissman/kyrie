@@ -74,6 +74,7 @@ export * from './mercy-phrases';
 export * from './scene-conditions';
 export * from './scene-heads';
 export * from './scene-lowering';
+export * from './scene-sets';
 export * from './scene-modules';
 export * from './scene-names';
 export * from './scene-told';

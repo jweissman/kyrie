@@ -1,6 +1,7 @@
 import type { MercyPhrases } from './mercy-phrases';
 import { SceneNames } from './scene-names';
 import { ScenePages, type PageWhere } from './scene-pages';
+import { SceneSets } from './scene-sets';
 import { SceneScript } from './scene-script';
 import { SceneMap, type SceneLine } from './scene-map';
 import type { Beat, Seam, SceneFile } from './scene-types';
@@ -41,7 +42,7 @@ export class SceneLowering {
       for (const page of f.pages) {
         counts.pages[page.kind] = (counts.pages[page.kind] ?? 0) + 1;
         page.beats.forEach(b => { this.fenced(b, { ...at, counts }); });
-        ScenePages.lower(page, at);
+        if (page.kind === 'SET') { SceneSets.lower(page, at); } else { ScenePages.lower(page, at); }
       }
       const own = [...declared].filter(([k]) => !before.has(k)).map(([, v]) => v);
       const flags = i ? [] : [...open].map(p => `Relation ${p}_open(group).`).concat([...done].map(p => `Relation ${p}_done(group).`));
