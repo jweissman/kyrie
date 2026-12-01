@@ -9,6 +9,7 @@ import folk from '../../data/generation/scenes/folk.json';
 import text from '../../data/generation/town/teachers.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
 import { RegionLetters } from './region-letters';
+import { ReferenceSettlement } from './reference-settlement';
 import { RegionKey } from './region-key';
 
 interface Teacher { kind: 'arms' | 'arcane'; name: string; pronoun: string; draw: Draw }
@@ -44,8 +45,9 @@ export class RegionMarket {
   // The letter from home read at each market town's scrivener's (lines), which the company's own lines say: what it
   // says is the company's (RegionLetters), and the country the same whoever comes.
   static letters(region: Region): string[] {
+    // (Not the reference game's town, which keeps no scrivener's: SettlementWriter.lines.)
     return region.settlements.flatMap((s, i) => s.size === 'town' && Foundings.of(region, i).kind === 'market'
-      ? this.section('scrivenerletter', this.letter(region, s)) : []);
+      && !ReferenceSettlement.is(region, s) ? this.section('scrivenerletter', this.letter(region, s)) : []);
   }
   private static letter(region: Region, s: Settlement): Record<string, string> {
     const letter = region.letter ?? RegionLetters.table.default[0]!;
