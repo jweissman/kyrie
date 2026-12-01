@@ -133,7 +133,12 @@ export class TalkQuestion {
     const order: (Choice | 'trade')[] = leads && bears
       ? [...salient.filter(bearing), 'trade', ...salient.filter(c => !bearing(c)), ...focused.more]
       : [...salient, ...leads ? ['trade' as const] : [], ...focused.more];
-    const paged = this.paged(order, trades && !leads, room, focus.page);
+    // Everything asked and nothing new to say (OR-5445): the page leads with the leave, and what can be asked again is
+    // a page on (Ask again…). A gold-follower on Iscoed had asked Carlin each thing again twice over, the leave beside
+    // it unchosen for ten turns.
+    const spent = !salient.length && !trades && !focused.answers.length && !on && order.length > 0
+      && order.every(c => c !== 'trade' && this.spent(asked, c));
+    const paged = spent ? this.rested(order, room, focus.page) : this.paged(order, trades && !leads, room, focus.page);
     const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading, ...on ? { owed: on } : {}, asked,
       opened: [...focused.opened],
       answers: focused.answers, shown: paged.shown, page: { at: paged.at, of: paged.pages }, trades, sales, services,
@@ -156,6 +161,11 @@ export class TalkQuestion {
     const all = Paging.of([...order, 'trade' as const], room, page);
     if (all.pages > 1 || !order.length || room <= 0) { return all; }
     return page % 2 ? { shown: ['trade' as const], at: 1, pages: 2 } : { shown: [...order], at: 0, pages: 2 };
+  }
+  // A talk with nothing new in it: its first page the leave alone, what can be asked again on the pages after.
+  private static rested<T>(order: T[], room: number, page: number): { shown: T[]; at: number; pages: number } {
+    const per = Math.max(1, room), pages = 1 + Math.ceil(order.length / per), at = ((page % pages) + pages) % pages;
+    return { shown: at ? order.slice((at - 1) * per, at * per) : [], at, pages };
   }
   // Talking: an answer owed, the page shown (Trade in its place among it), taking leave, and the next page.
   private static talking(q: Omit<TalkAsked, 'rows' | 'marks'>, salient: Choice[], more: Choice[]): Choice[] {
