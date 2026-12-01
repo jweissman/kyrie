@@ -449,13 +449,14 @@ Feature: Authoring forms and their lint
 
   @OR-4917 @P3 @requirement
   Scenario: An aim reads a riddle's states by name, not its lowered flags
-    Wanted: An aim reads a riddle's states by name, not its lowered flags: the old woods' {t}_wood_answer is still
-      written `{t}_rite_put(party) and not {t}_rite_doubted(party)`, the two flags the Riddle form keeps for itself
-      (lang2-1201's remainder)
-    Status: open (2026-12-01)
-    How: the riddle's phases (its semantic record: unasked, put, wrong, solved) callable in a condition outside it
-      (an Objective's `when`), lowered to the same facts; then the woods' aim rewritten and the flags unwritten by any
-      author
+    Spec: test/small/riddle-lowered.test.ts
+    In: a riddle put by someone
+    Test: is read by its phase in an aim, which holds as the aim over its flags held
+    Status: closed (1 Dec, lang3-1201): an Objective's condition may name a declaration's phase, `{t}_rite(put)` (the
+      riddle at its phase put: asked, and not yet answered), lowered as the module is made to that phase's condition as
+      its record says it (RecordPhases, over SemanticRecord.phases). The old woods' {t}_wood_answer is written
+      `{t}_rite(put) and not knows(party, {t}_wood_door)`: no author names {t}_rite_put or {t}_rite_doubted now; it
+      holds as the hand-written aim over those flags held, asked, answered wrong and answered right
     When: M22-beta, Instruments
 
   @OR-4918 @P3 @requirement

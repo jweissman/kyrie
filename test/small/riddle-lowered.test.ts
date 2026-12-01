@@ -13,6 +13,11 @@ const woods = readFileSync('data/generation/town/woods.kyrt', 'utf8').split('\n'
 const from = woods.findIndex(l => l.startsWith('  Entity {t}_rite_asks')), to = woods.findIndex(l => /^ {2}Riddle /.test(l));
 const riddle = woods.slice(from, woods.indexOf('  }', to) + 1).join('\n');
 const hand = readFileSync('test/fixtures/riddle/rite-by-hand.kyrt', 'utf8');
+// The aim the shrine-keeper's question sets: as the woods write it now, by the riddle's phase (OR-4917), and as it was
+// written by hand, by the riddle's own flags.
+const aim = woods.find(l => l.startsWith('  Objective {t}_wood_answer'))!;
+const aimByHand = '  Objective {t}_wood_answer when {t}_rite_put(party) and not {t}_rite_doubted(party) and not knows(party, '
+  + '{t}_wood_door) and not knows(party, {w}_named) toward {t}_priest "x".';
 const filled = (t: string) => t.replaceAll('{{t}_priest}', 'Mother Ash').replaceAll('{t}_', '').replaceAll('{w}_', 'barrow_')
   .replaceAll('{site}', 'the barrow');
 const world = (rite: string) => `Place shrine "the shrine" is room at 0, 0. Company party "You" of 1 at shrine.
@@ -45,6 +50,26 @@ describe('a riddle put by someone', () => {
     expect(b.journey.holds('knows', 'party', 't__barrow_named')).toBe(true);
     const right = ['what lies under the fallen stones', 'Say a door, drawn shut'];
     expect(history(await walk(riddle, ...right))).toEqual(history(await walk(hand, ...right)));
+  });
+  // The aim reads the riddle's phase by name (OR-4917): `{t}_rite(put)`, lowered to the phase its record says (asked,
+  // and not yet answered), so that no author names the flags the form keeps for itself; it holds exactly when the
+  // hand-written aim over those flags held, asked, answered wrong, and answered right.
+  it('is read by its phase in an aim, which holds as the aim over its flags held', async () => {
+    expect(aim).toMatch(/when \{t\}_rite\(put\) and not knows\(party, \{t\}_wood_door\)/);
+    expect(aim).not.toMatch(/_rite_put|_rite_doubted/);
+    const holds = async (rite: string, objective: string, ...steps: string[]) => {
+      const t = await Tiny.start(world(`${rite}\n${filled(objective)}`), { horizon: [] });
+      const o = t.world.module.objectives!.find(x => x.id.endsWith('wood_answer'))!;
+      const before = t.world.test(o.when, {});
+      await t.play('Talk to Mother Ash', ...steps);
+      return [before, t.world.test(o.when, {})];
+    };
+    for (const steps of [['what lies under the fallen stones'],
+      ['what lies under the fallen stones', 'Say a sun, rising'],
+      ['what lies under the fallen stones', 'Say a door, drawn shut']]) {
+      expect(await holds(riddle, aim, ...steps)).toEqual(await holds(hand, aimByHand, ...steps));
+    }
+    expect(await holds(riddle, aim, 'what lies under the fallen stones')).toEqual([false, true]);
   });
   it('keeps its record: who puts it, and its states in the author\'s words', () => {
     const m = ModuleParser.parse(`Module r "r" {\n${world(riddle)}\n  Goal true.\n}`);
