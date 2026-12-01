@@ -47,6 +47,13 @@ export class TownLeadWalk {
     const seen = await this.ask_(w, country), told = w.steps.at(-1)!.told.join(' '), aim = w.s.aim;
     const gate = `region__${Provinces.room(country)}`;
     for (let i = 0; i < 40 && w.at() !== gate && !w.wiped(); i++) {
+      // Its own aim held to, as a player holds to the one asked for: a province passed on the road (its way in on the
+      // way) gives aims of its own, newer, which the gold-follower would otherwise take up.
+      // (Where the scene says its aims: the map open says none.)
+      if (w.s.aims && !w.s.aims.some(a => a.id === `${gate}_lead_aim` && a.followed)) {
+        const held = await w.r.ask(JSON.stringify({ follow: `${gate}_lead_aim` }));
+        if (!('error' in held)) { w.s = held; }
+      }
       const rows = w.rows(), next = rows.find(x => x.aspects.includes('undertaking'))
         ?? rows.find(x => /^Attack /.test(x.label)) ?? rows.find(x => /^Take your leave/.test(x.label));
       if (!next) { throw new Error(`nothing leads on at ${w.at()}: ${rows.map(x => x.label).join(' | ')}`); }
@@ -61,7 +68,8 @@ export class TownLeadWalk {
     if (!w.holds('knows', 'party', `region__${Provinces.room(country)}_lead_seen`)) { await w.maybe('^Wait until first light'); }
     const seen = w.said();
     await w.to(this.ask[lead.ask]);
-    await w.act(`^Ask .* about ${lead.about.replace(/[’']/g, '.')}`);
+    // Asked as the row has it: "Ask … about …", or folded under the one asked ("Finnan: …").
+    await w.act(`(^Ask .* about |: )${lead.about.replace(/[’']/g, '.')}$`);
     return seen;
   }
 }

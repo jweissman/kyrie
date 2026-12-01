@@ -405,3 +405,16 @@ Feature: Generation and tables
     Status: open (1 Dec)
     How: direction
     When: M22-beta, Instruments
+
+  @OR-5705 @P3 @direction
+  Scenario: Rejoinder's Kyr proposals
+    Wanted: Rejoinder's Kyr proposals: a Rule's `says` varied by a `when` within one rule, as Greets again is (four
+      near-identical rules per scene: together and told, together, alone, empty); a first-class Moment at a place and a
+      time, told if the company is there and kept as missed if not, readable later (the floor, a rumour, a person); a
+      module-local Deem table of lines drawn by seed into an Observe (eighteen rules for its stray voices); a lint for a
+      topic reachable only by hearing a rule that repeats; a Route paused while following, built in. Seen again: OR-403
+      and AU-59 (heard everywhere), AU-04's schedules and OR-673's Clock (returns at fixed watches) |
+      doc/adventures/rejoinder/friction.md (adventure/rejoinder), integrated 1 December
+    Status: open (1 Dec)
+    How: direction
+    When: M22-beta, Instruments

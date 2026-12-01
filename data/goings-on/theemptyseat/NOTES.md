@@ -371,6 +371,7 @@ plan. The core city retains a costly fallback for each job, so the siege cannot 
 | Sennow country — Tegwen Corvane | Sends the bearing of the Hart over the Gate, so the wall's signal fires can be hooded from the enemy and still seen by the road. If the lens was smashed, the drovers lost that winter are named; if the siblings never shared a boat, Idris's tables arrive without him. |
 | Ombry country — Sister Cuthra | Brings the Keepers' cords of names to the dead Rì's vigil, and says aloud which lamps were filled from swept thorn. If Old Gammer was rung or the thorn was swept, she names the seven years without moths; only a spared thorn earns the Llys's quiet. |
 | Seaward Flat — Hesper Aldous | Keeps the siege's tide-slate on the wall: what is so, written every morning, so the city believes the morning the relief is truly sighted. If she was never turned, her slate came in late, under a smaller word: Ketil Auger was right. |
+| the Reply country — Ines Larkin | Keeps the Rim's custom in the besieged city: what is said on the walls is answered, never forestalled, so a promise to the city comes back to the one who made it. If her word was never sent, she says it herself, at the gate, to nobody. |
 | Ullamar country — Avert Maugh | Brings a crock of the shared Mother to feed the besieged, and tells the claimants that a thing kept for one house dies of the keeping. If the Mother died on the Pan, the crock he brings is the Weatherwife's, and he says so. |
 
 ### The second bell: the offer that almost works

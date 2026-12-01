@@ -3902,6 +3902,15 @@ The worlds that ship with the game.
 
 > On Lantana Cay it is the end of the dry, and the ship that brought you waits on a wind that comes with the rains. Up the hill above Palla an old woman has carried the rain-gourd to the falls every year for fifty years. This year her hip will not.
 
+### Rejoinder
+
+*Kyr* · `campaign:rejoinder`
+
+- Regions and sites: rejoinder
+- Kits placed: —
+
+> Rejoinder stands on the lip of the Reply, a canyon that gives back whatever is shouted into it after a year. Tonight is Return Night: the year's voices come back in the order they were shouted, each to the cairn it left from. A widow wants wool for hers. A Caller has sent a proposal to the wrong cairn. A farmer's son has come home to hear whether he was ever called. Nobody in Rejoinder may tell anybody anything, and you are strangers.
+
 ### The Rose of Orlane
 
 *Kyr* · `campaign:romance`

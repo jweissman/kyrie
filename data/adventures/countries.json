@@ -1720,6 +1720,40 @@
     "says": "'Landfall mud,' says {who}. 'East, on the coast. The sea left that harbour nineteen years ago, and now the mud has gone wet with salt again.'",
     "aim": "Go east to Landfall, where the sea went out."
    }
+  },
+  {
+   "id": "rejoinder",
+   "province": true,
+   "bundle": "rejoinder/placed.json",
+   "entry": "road",
+   "marker": "ines",
+   "side": "west",
+   "beside": [
+    "hills",
+    "forest",
+    "marsh",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "fell",
+    "heath"
+   ],
+   "name": "the Reply country",
+   "topic": "Rejoinder on the Reply, where a canyon answers after a year",
+   "terrain": "hills",
+   "rumour": "'West,' says {keeper}, 'there is a red canyon called the Reply that gives back what you shout into it, a year late. The village on its lip is Rejoinder. They court by it, two years to a wedding.' {keeper} smiles. 'Word from Dun Rì is that the succession is open and the Ash is advancing. Ines Larkin, their Warden, says she has heard both before.'",
+   "heard": "West, the red canyon called the Reply gives back what is shouted into it after a year, each voice to the cairn it went out from, on one night. The village of Rejoinder on its lip courts and quarrels by it. The Rì's succession is open as the Ash advances.",
+   "skyline": "a red cliff with a row of white cairns along its lip",
+   "far": "a village on a canyon's lip waits for its year's voices to come back, on the one night they do",
+   "lead": {
+    "seen": "A twist of grey wool is tied to a post on {heart}. A carter says it is a refusal, in a village far to the west.",
+    "ask": "priest",
+    "about": "the twist of grey wool",
+    "says": "'Rejoinder wool,' says {who}. 'West, on the Reply, a canyon that gives back what is shouted into it a year late. A twist on a cairn means the holder will not hear it.'",
+    "aim": "Go west to Rejoinder, on the Reply."
+   }
   }
  ]
 }

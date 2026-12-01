@@ -11,6 +11,7 @@ import type { TwoExpeditions } from '../../support/two-expeditions';
 // the night's, never the push lane's ten seconds.
 const reached: [string, RegExp, RegExp, string][] = [
   ['dryfleet', /bucket of grey mud/, /[‘']Landfall mud,[’'] says/, 'Go east to Landfall, where the sea went out.'],
+  ['rejoinder', /twist of grey wool/, /[‘']Rejoinder wool,[’'] says/, 'Go west to Rejoinder, on the Reply.'],
 ];
 describe('World › The town leads on', () => {
   let home: TwoExpeditions;

@@ -561,3 +561,49 @@ Feature: Adventures and their endings
     Status: open (1 Dec)
     How: data/situations/<id>, as the Short-Handed Passage (OR-2151)
     When: M22-beta, World
+
+  Scenario: teaches what its talk tells: Jessamy names the price of the Caller, Thessaly's word brings Dacey to fourteen
+    Spec: test/rejoinder.test.ts
+    In: Rejoinder mended at integration
+    Test: teaches what its talk tells: Jessamy names the price of the Caller, Thessaly's word brings Dacey to fourteen
+
+  Scenario: lets Wat leave on the road when nobody brings him to the list, and can be called back with its meaning
+    Spec: test/rejoinder.test.ts
+    In: Rejoinder mended at integration (called back, he meets his father at fourteen, off the list)
+    Test: lets Wat leave on the road when nobody brings him to the list, and can be called back with its meaning
+
+  Scenario: leads a life from the first town into rejoinder by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: Rejoinder integrated, its lead the twist of grey wool
+    Test: leads a life from the first town into rejoinder by its sign on the green
+
+  @OR-5703 @P3 @requirement
+  Scenario: Rejoinder's thin parts (doc/adventures/rejoinder/friction.md)
+    Wanted: Rejoinder's thin parts: Orla's stay by persuasion and by a cleric's rite written and never journeyed (only
+      the hand is); the Reply's listening by day and the Ash's two Pole topics unjourneyed; of the endings only
+      sixty_one, wool_night and the_sending played; Orla's one-watch window, which an interface that waits by the hour
+      skips; the Rim's cairns painted as a dim ground, with no cairn or cliff painting; the Reply returning its year
+      read by no neighbour (no world event); nobody has played it, and no page was looked at |
+      doc/adventures/rejoinder/friction.md (adventure/rejoinder), integrated 1 December
+    Status: open (1 Dec): mended at integration: it was in no country, and is a province now (west, the Reply country
+      on fell and heath, its marker Ines Larkin), led to from the first town after the first return (the twist of grey
+      wool, asked of the priest: test/features/world/the-town-leads-on); fourteen talks whose words were all they did
+      teach what they tell (the cairn's terms, wool, the Caller's price, Jory's wrong order, the count's purpose and the
+      Warden's wool to the sergeant), and Thessaly's word is what brings Dacey to fourteen; its one real hole is closed:
+      Wat called back by the list's meaning meets his father at fourteen, off the list, where the dawn had told him
+      gone on the carter's cart; its dialogue cut within every prose rule (test/small/speech-prose); a witness for the
+      Empty Seat (Ines Larkin)
+    How: a journey for the rite and the persuasion; Orla's window announced a watch before (a sound on the Rim), so that
+      waiting by the hour stops for it; a cairn painting from the corpus; "the Reply returned its year" as a world event
+    When: M22-beta, World
+
+  @OR-5704 @P3 @direction
+  Scenario: A kit from Rejoinder: the delayed voice
+    Wanted: A kit from Rejoinder: words sent now arrive later, on a known night, at a fixed address (an echo, a letter
+      by a slow post, a message in a bottle, a bell's toll heard a valley over); a custom against telling ahead what
+      will arrive (forestalling), which strangers alone may break; a refusal hung in public (wool); a message sent to
+      the wrong address, and the two it should have reached; the night read by who stands where when each voice lands
+      | the integration of Rejoinder, 1 December
+    Status: open (1 Dec)
+    How: data/situations/<id>, as the Short-Handed Passage (OR-2151), with OR-5702's ending told over turns
+    When: M22-beta, World
