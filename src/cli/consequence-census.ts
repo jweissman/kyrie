@@ -93,6 +93,13 @@ export class ConsequenceCensus {
     }
     return kinds.sort();
   }
+  // The kinds an act's words claim that nothing it writes is of (the scene script's seams, OR-5631): told, not done.
+  static unwritten(a: Operator): Kind[] {
+    const writes = [...a.success, ...a.failure].map(c => this.base(c.call.name));
+    return this.claims(a).filter(k => !writes.some(w => this.writes[k].has(w)));
+  }
+  // What would write a kind, said for an author: the shared vocabulary's words for it.
+  static writing(k: Kind): string { return `${k}: ${[...this.writes[k]].slice(0, 4).join(', ')}…`; }
   // The narrator's words: what is in quotes is someone's talk (single quotes only where they open and close a saying).
   static unquoted(text: string): string {
     return text.replace(/(^|[\s(—])['‘][^]*?(?:[.,!?;:—…]['’]|['’]$)/g, '$1').replace(/["“][^"”]*["”]/g, '');

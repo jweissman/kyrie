@@ -1,0 +1,51 @@
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { ModuleParser, SceneLowering, SceneModules, type Seam, type SceneLowered } from 'kyr-lang';
+import { CanonVocabulary } from '../canon/canon-vocabulary';
+import { NodeBundleSource } from '../campaign/node-bundle-source';
+import { ConsequenceCensus } from './consequence-census';
+
+// The scene script's tool (OR-5630; doc/design/direction-2026-12-01-authoring.md): `kyrie scene lower <file|dir>…`
+// prints the World Kyr a module's scripts lower to, and their seam report: every line the engine can only fictionalise
+// (an act's words claiming a change it writes nowhere, a camera with no hint, a montage, a line only heard, an act no
+// phrase reads), each with the capability it asks for. A line that cannot be lowered fails it (exit 1).
+export class SceneTool {
+  static readonly usage = 'usage: bin/kyrie scene lower <file.scene | adventure dir>… [--seams] (the Kyr, then the seams)';
+  static async main(args: string[]): Promise<number> {
+    const [mode, ...rest] = args, paths = rest.filter(a => !a.startsWith('--'));
+    if (mode !== 'lower' || !paths.length) { console.error(this.usage); return 1; }
+    const files = paths.flatMap(p => statSync(p).isDirectory()
+      ? readdirSync(p).filter(f => SceneModules.is(f)).sort().map(f => join(p, f)) : [p]);
+    let lowered: SceneLowered;
+    try {
+      lowered = SceneLowering.lower(files.map(f => ({ file: f, text: readFileSync(f, 'utf8') })),
+        await SceneModules.phrases(NodeBundleSource.shared));
+    } catch (e) { console.error(e instanceof Error ? e.message : String(e)); return 1; }
+    if (!rest.includes('--seams')) {
+      for (const m of lowered.modules) { console.log(`// ${m.file}, lowered (bin/kyrie scene lower)\n${m.kyr}`); }
+    }
+    const seams = [...lowered.seams, ...this.claims(lowered)];
+    console.log(this.report(seams, lowered));
+    return seams.some(s => s.error) ? 1 : 0;
+  }
+  // Each act whose words claim a change now (ConsequenceCensus) of a kind it writes nowhere: told, not done.
+  private static claims(lowered: SceneLowered): Seam[] {
+    return lowered.modules.flatMap(m => {
+      let module;
+      try { module = ModuleParser.parseWithin(CanonVocabulary.context(), m.kyr); } catch { return []; }
+      return module.actions.flatMap(a => {
+        const unwritten = ConsequenceCensus.unwritten(a), at = lowered.origins[a.id];
+        return unwritten.length && at ? [{ file: at.file, line: at.line, kind: 'narration' as const, text: a.name,
+          wants: `its words claim ${unwritten.join(', ')}: an act that writes it (${unwritten.map(k =>
+            ConsequenceCensus.writing(k)).join('; ')})` }] : [];
+      });
+    });
+  }
+  static report(seams: readonly Seam[], lowered: SceneLowered): string {
+    const c = lowered.counts, sorted = [...seams].sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
+    return [`// Seams: ${seams.length} (${seams.filter(s => s.error).length} that fail it)`,
+      ...sorted.map(s => `//   ${s.file}:${s.line} ${s.kind}${s.error ? ' (fails)' : ''}: ${s.text} — wants ${s.wants}`),
+      `// ${c.files} files, ${c.lines} lines; pages ${Object.entries(c.pages).map(([k, n]) => `${n} ${k}`).join(', ')};`
+        + ` ${c.fences} kyr fences of ${c.fenceLines} lines; ${c.inline} lines of Kyr in place`].join('\n');
+  }
+}
