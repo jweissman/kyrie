@@ -1,10 +1,11 @@
 import type { SceneWhere } from './scene-acts';
 import type { Beat, SceneAct } from './scene-types';
+import { SceneVoice } from './scene-voice';
 
 // What a run of beats tells, as one passage of the engine's (a Says, a Result, a Greets): narration as written, and
-// each line said in the prose's own convention, tagged at its first sentence the first time its speaker speaks in
-// the passage and untagged after (`'It rings,' says Ysmay. 'Where it rings high it will hold you.'`). The player's
-// lines are "you say". A parenthetical is how it is said (`says Rabin, low`). A direction that brings on a cast member
+// each line said in the prose's own convention (SceneVoice, OR-5634): `'It rings,' says Ysmay.`, `'Rabin,' she says.`
+// where she is in view, untagged where the talk runs on. The player's lines are "you say". A parenthetical is how it
+// is said (`says Rabin, low`). A direction that brings on a cast member
 // by name in capitals and moves them to a place the sets know is that move (`*DIEGO … lumbers down the street.*`);
 // what is only heard (O.S., V.O.), a name the engine does not hold, and a direction that moves someone to no place it
 // knows are seams.
@@ -15,34 +16,35 @@ const going = new RegExp(String.raw`\b(lumbers|walks|comes|goes|runs|steps|strid
 const leaving = /\b(leaves|exits|goes out|walks out|walks off|is gone)\b/;
 export class SceneTold {
   static told(beats: readonly Beat[], at: SceneWhere): Told {
-    const parts: string[] = [], acts: SceneAct[] = [], moves: string[] = [], tagged = new Set<string>();
+    const parts: string[] = [], acts: SceneAct[] = [], moves: string[] = [], voice = new SceneVoice(at.names, at.with);
     for (const b of beats) {
       if (b.kind === 'speech') {
-        parts.push(this.said(b.speaker, b.parentheticals, b.words, { at, tagged, line: b.line }));
-        parts.push(...b.directions.map(d => this.direction(d, at, b.line, moves)));
+        parts.push(this.said(b.speaker, b.parentheticals, b.words, { at, voice, line: b.line }));
+        for (const d of b.directions) { parts.push(this.direction(d, at, b.line, moves)); voice.narrated(d); }
         acts.push(...b.acts);
       } else if (b.kind === 'narration') {
-        parts.push(this.direction(b.text, at, b.line, moves)); acts.push(...b.acts);
+        parts.push(this.direction(b.text, at, b.line, moves)); acts.push(...b.acts); voice.narrated(b.text);
       } else if (b.kind === 'plain') {
-        parts.push(this.names(b.text, at, b.line));
+        parts.push(this.names(b.text, at, b.line)); voice.narrated(b.text);
       } else if (b.kind === 'acts') {
         acts.push(...b.acts);
       }
     }
     return { text: parts.filter(Boolean).join(' '), acts, moves };
   }
-  static sentences(words: string): string[] {
-    return words.split(/(?<=[.?!])\s+(?=['"(A-Z])/).map(s => s.trim()).filter(Boolean);
-  }
+  static sentences(words: string): string[] { return SceneVoice.sentences(words); }
   private static said(speaker: string, parentheticals: readonly string[], words: string,
-    by: { at: SceneWhere; tagged: Set<string>; line: number }): string {
-    const { at, tagged, line } = by, you = /^(PROTAGONIST|YOU)$/.test(speaker);
+    by: { at: SceneWhere; voice: SceneVoice; line: number }): string {
+    const { at, voice, line } = by, you = /^(PROTAGONIST|YOU)$/.test(speaker);
     const who = you ? { id: 'you', tag: 'you' } : at.names.speaker(speaker);
     if (!who) {
       const cast = at.names.cast.map(c => c.id).join(', ') || 'none';
       throw new Error(`${at.file}:${line}: ${speaker} is no one the cast names (cast: ${cast})`);
     }
+    let continued = false, written: string | undefined;
     const how = parentheticals.flatMap(p => {
+      if (SceneVoice.continued.test(p)) { continued = true; return []; }
+      if (SceneVoice.tagged.test(p)) { written = p; return []; }
       if (/^(O\.S\.|V\.O\.|O\.C\.)$/.test(p)) {
         at.seams.push({ file: at.file, line, kind: 'heard', text: `${speaker} (${p})`,
           wants: 'a said line\'s sense (heard, not seen): the narratology of 1 December' });
@@ -50,13 +52,9 @@ export class SceneTold {
       }
       return [p];
     });
-    const text = this.names(words, at, line);
-    if (tagged.has(who.id)) { return `'${text}'`; }
-    tagged.add(who.id);
-    const [first = '', ...rest] = this.sentences(text);
-    const verb = you ? 'you say' : `says ${who.tag}`;
-    const head = /[?!]$/.test(first) ? first : `${first.replace(/[.,;:]$/, '')},`;
-    return `'${head}' ${verb}${how.map(h => `, ${h}`).join('')}.${rest.length ? ` '${rest.join(' ')}'` : ''}`;
+    const tag = continued ? undefined : written ?? voice.tag(who);
+    voice.spoke(who.id);
+    return SceneVoice.said(this.names(words, at, line), tag, how);
   }
   // A direction told as written; one that brings on someone by name and moves them is also that move.
   private static direction(text: string, at: SceneWhere, line: number, moves: string[]): string {

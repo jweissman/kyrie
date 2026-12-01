@@ -8,7 +8,7 @@ import { RaisedSpeech } from './raised-speech';
 // place, a rule to an EVENT, a person to a PERSON, an ending to an ENDING. Undefined where its shape is not one a page
 // writes: it stays Kyr, fenced.
 export interface RaisedPage { key: string; header: string; id: string; lines: string[]; kyr: number; spoken: number;
-  passages: number }
+  passages: number; marks: Record<string, number> }
 export class RaisedPages {
   // kept: the ids of acts something outside the module names (another module, a spec), kept as they were.
   static raise(d: Declaration, names: SceneNames, kept: ReadonlySet<string>): RaisedPage | undefined {
@@ -24,12 +24,20 @@ export class RaisedPages {
     }
   }
   private static prose(text: string, names: SceneNames, page: RaisedPage): string[] {
-    const { lines, spoken } = RaisedSpeech.lines(text, names);
+    // Whom the page is with (its key's: talk:ysmay, act:ysmay, person:ysmay) is in view from its first line.
+    const withWho = /^(?:talk|act|person):(\w+)$/.exec(page.key)?.[1];
+    const { lines, spoken } = RaisedSpeech.lines(text, names, withWho);
     page.passages++; if (spoken) { page.spoken++; }
+    // The speech convention's marks (OR-5634): each line it could not tag by itself, counted by what it needed.
+    for (const l of lines.filter(x => /^[A-Z][A-Z' -]*[ (.]/.test(x))) {
+      const mark = /\(CONT'D\)/.test(l) ? 'contd' : /\((?:says [^)]*|\w+ says?)\)/.test(l) ? 'retagged' : 'bare';
+      page.marks[mark] = (page.marks[mark] ?? 0) + 1;
+      if (/\(beat\)/.test(l)) { page.marks.beat = (page.marks.beat ?? 0) + 1; }
+    }
     return lines;
   }
   private static page(key: string, header: string, id: string): RaisedPage {
-    return { key, header, id, lines: [], kyr: 0, spoken: 0, passages: 0 };
+    return { key, header, id, lines: [], kyr: 0, spoken: 0, passages: 0, marks: {} };
   }
   private static topic(flat: string, names: SceneNames, kept: ReadonlySet<string>): RaisedPage | undefined {
     const m = K.topic.exec(flat);

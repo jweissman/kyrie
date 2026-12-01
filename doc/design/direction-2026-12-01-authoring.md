@@ -197,9 +197,16 @@ interstitial vocabulary grows by adding macros, not grammar.
 - **A linear SCENE is the script's own turns.** Each PROTAGONIST line is a Topic offered after the turn before it, in
   order, counted by a measure of the page (`<page>_beat()`). Its opening is a Rule, told when the company is at its
   place, so it waits for the world's next turn (a fresh life plays one act first).
-- **Speech keeps the corpus's own convention.** It is tagged at the first sentence the first time a speaker speaks in a
-  passage (`'It rings,' says Ysmay. 'Where …'`) and untagged after. The lowering is deterministic, and a port can be
-  checked word for word.
+- **Speech keeps the corpus's own convention** (OR-5634, scene2-1201: `SceneVoice`). A line is tagged at the end of
+  its first sentence, or at a `(beat)` written in it (`YSMAY. Passengers, (beat) pay.` is `'Passengers,' she says,
+  'pay.'`). Its tag is the speaker's pronoun where the narration just before named them first (`*Ysmay weighs the
+  coin.*` then her line is "she says"), their name elsewhere (`says Ysmay`). It goes untagged where its speaker was the
+  last to speak in the passage, a direction or not between, and where the narration leads in with a comma
+  (`*Then he says,*`). Two overrides, both a parenthetical: `(CONT'D)`, the screenplay's word for talk that goes on,
+  and a tag written out (`(says the man on the bollard)`). Each default is the commonest in the corpus's own passages
+  (measured on the Mild Intention: at a passage's start a name 34 times in 38; after the speaker's own line and a
+  direction, untagged 20 in 24; after narration naming them, a pronoun 19 in 30). The lowering is deterministic, and a
+  port is checked word for word.
 - **Links and waits are flags.** `-> id` opens a page (`<id>_open`); `after <id>` waits on one played (`<id>_done`).
 - **Module ids drop hyphens** (`wayworn-cult` is the installation `wayworncult`), because an installation's id is
   letters and figures.
