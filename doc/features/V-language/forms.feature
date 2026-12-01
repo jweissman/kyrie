@@ -766,7 +766,7 @@ Feature: Authoring forms and their lint
     Test: reads a choice's guard for whoever acts, at the site
     Sources: the port of 1 December, re-measured (scene2-1201): 101 of the Mild Intention's script lines carried a Kyr
       guard, its largest Kyr surface left; "their next gain is Mercy queries and macros, not more script grammar"
-    Status: closed (1 Dec, scene3-1201): `Condition` in Mercy (data/rules/scene.mercy, 26 conditions: a fact known, one
+    Status: closed (1 Dec, scene3-1201): `Condition` in Mercy (data/rules/scene.mercy, 24 conditions: a fact known, one
       here or at a place, within a region, a thing's state, a measure is/at least/under/over, a flag or query of the
       module by its id or its words, a flag "for" someone, trust, purse, night, dead). A guard is read within its own
       `or`s, `not`s and parentheses; a part no condition reads stays Kyr, as written; `bin/kyrie scene conditions`

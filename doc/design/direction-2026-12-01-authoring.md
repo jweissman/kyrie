@@ -306,6 +306,74 @@ raises 4,371 of 12,861 passages to speakers' lines, and 6,697 of its 8,917 lines
 - **Left:** the SET page (OR-5840: the 16 lines of places, ways and the company); the corpus tools that read .kyr text
   (OR-5637); the guards (101 lines), whose gain is Mercy queries and macros.
 
+### Guards as conditions, sets as pages, and a second adventure (scene3-1201)
+
+- **Conditions** (OR-5980). A guard is Mercy's, not more script grammar: `Condition known(who: group, fact: fact)
+  reads "{fact} is known" means knows(who, fact).` (data/rules/scene.mercy, 25 of them; `bin/kyrie scene conditions`
+  lists each reading and what it means). A guard or a page's `when` is read within its own `or`s, `not`s and
+  parentheses. Each part is read by the first condition whose holes its words fill; a part no condition reads stays
+  Kyr, as written. Nothing is guessed: a name is the module's own (a flag, a query, a measure or a Discovery, by its id
+  or its words: `holinAboard` is "holin aboard", `ear_known` is "the ear"), a thing's own state, the cast, or "she" for
+  whom the talk is with. `[always]` is a line told on its own whenever its page holds (it was `[when true]`).
+  - **Written:** `[when berthed and mile under 30 and not wrong now and not yours]`, `[when Holin is here and the
+    ear is known]`, `EVENT … when arrived and the Mother is lively and not fate told for the Mother`.
+  - **Lowered:** `berthed(actor) and mile() < 30 and not wrongNow() and not yours()`, shown by `scene lower`.
+- **Sets** (OR-5840). `SET quay: the sloop-quay, room within maing at 1, 0 outdoors` is the Place. Each way out is a
+  line, `EXIT west_plank: the gangway, steps to deck`: a Passage between the set and where it goes, Kyr's own words
+  after. What is seen there is its prose, guarded line by line, each the place's sight (`<place>_scene`). The Company
+  stays Kyr: a placed campaign's company is another file's.
+- **The corpus tools** (OR-5637). `kyrie stats` counts a work's scripts (its Kyr lines are what its author writes,
+  fences and Kyr in place among them; its script lines a column of their own). `voice repeats` reads a script's words
+  at its own lines. The names lint, `kyrie names` and `verify` read scripts lowered: the Mild Intention's names had been
+  missed since its port.
+
+**The Mild Intention, re-measured after each slice** (its lowered module the same, but for its deck's sights' ids,
+deck_scene_1 to 7, after the sets; test/leaven 23, leaven-placed 2 and succession-witnesses pass unchanged throughout):
+
+| | scene2-1201 | conditions | sets |
+|---|---|---|---|
+| Fences | 8, of 56 lines | 8, of 56 | 7, of 41 |
+| Lines of Kyr in place | 47 | 47 | 47 |
+| Lines carrying a condition still writing Kyr | 101 | 6 | 6 |
+| Lines carrying a condition in Mercy's conditions alone | 0 | 88 (and 7 `[always]`) | 88 (and 7 `[always]`) |
+| Script lines | 682 | 682 | 677 |
+
+The six lines still writing Kyr are five a feeding's hours (`watch(clock) - fedAt(mother) >= 72`) and one talk guarded
+for the actor where its page reads for the company. The Kyr an author writes falls from 540 lines to 88 (41 fenced, 47
+in place).
+
+**The rubric's second data point: A Voice for Hexworth** (OR-5981). A town where the company gathers metal for a bell
+by talk (Gundred's fourteen topics, and six others'), then a pour: another shape from the Mild Intention's crossing.
+Raised by the same raiser, which learned the shapes it met: the act at a place (`Action … at weir`, 1,223 of the
+corpus's acts), an act written unsited (`(actor: group)` requiring `at(actor, <place>)`, 177 of the corpus's), time in
+minutes and hours, a measure set (`(heat = 0)`), an event befalling (`(ash_broken befalls)`).
+
+| | Before | After |
+|---|---|---|
+| Kyr lines (8 files) | 781 | 102 fenced in 19 fences, 58 in place: **160** |
+| Script lines | 0 | 929 (105 pages) |
+| Declarations | 247 | 181 raised, 66 fenced |
+| Lines raised to script | — | 679 of 781 (87%) |
+| Acts | — | 202, of which 162 phrases (80%) |
+| Lines carrying a condition | — | 109: 77 in conditions alone, 32 still writing Kyr |
+| Its specs | 4 files | pass unchanged (hexworth, library-placed, succession-witnesses, reach-world) |
+
+- **Its compiled module** has the same rules, observations, entities, relations, measures and queries, ids aside.
+  65 of its 93 acts are the same. Its 28 unsited acts became acts at their place, gaining `site`, `company(actor)` and
+  `at(actor, site)`, which hold wherever the company acts there; three of them list a cost's need last.
+- **What stays Kyr:** the ontology (13 Kinds, 10 lines of Relations, 8 Queries, 6 Measures, 8 Discoveries); 5
+  Milestones and 5 Initially; 4 acts with a Result for each condition (`Result "…" when heat() < 3.`); 3 Observes
+  `near` a thing; 2 Items, 2 Entities, a Rule `at` a place, the Company. Its 32 condition lines still in Kyr are sums
+  and comparisons of its measures (`copperIn() + whiteIn() > 0`, `potAtLeast(1)`), the clock (`day(clock) >= 2`), and
+  talk guarded for the actor.
+
+**Judgement.** The second data point agrees with the first: about 85% of an adventure's lines become script (84% and
+87%), and the Kyr an author writes falls to a fifth or less (540 to 88; 781 to 160), in clusters (the ontology at a
+file's head), not every few lines. The conditions took the largest Kyr surface left, as the experiment judged, without
+new grammar: 88 of 101 lines in the Mild Intention, 77 of 109 in Hexworth. What a guard still needs Kyr for is
+arithmetic and the clock, which is Kyr's to say. The next gains are a Result for each condition (a guarded line of a
+choice's told words), an Observe near a thing, and a page for the ontology's facts (Discoveries as lines of prose).
+
 ## Specs that belong to their adventure
 
 **The doctrine,** drawn from the best adventure tests (leaven, the theemptyseat set, town-standing):
