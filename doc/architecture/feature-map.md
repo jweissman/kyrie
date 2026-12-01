@@ -1484,7 +1484,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-525 P1: Restoration, carried as a beta commitment at alpha's close (trust-contracts.md: "to do") and never…
   - requirement PR-02 P2: R6: durable command aliases and step-scoped digests for kept transcripts
   - direction OR-4005 P3: Saves carry the compiled module rather than chiefly state (Finding F: a 2.8 MB checkpoint, 1.6 MB…
-- **Start-up and loading** · represented · 3 met · 17 wanted · 9 defects
+- **Start-up and loading** · represented · 6 met · 17 wanted · 9 defects
   - ✓ keeps the game once, however many legs it goes
   - requirement OR-126 P1: The first fifteen seconds as four clicks in about 4 s: new game, accept the world, generate a…
   - requirement OR-137 P1: The start itself to about a second, and kept: restored across loads rather than drawn again (9-17…
@@ -2013,9 +2013,8 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Free-form input** (The page): 2 wanted, 0 defects
 - **Places whose resources, dwellers, building and troubles come from one history** (Generation and coherent worlds): 1 wanted, 0 defects
 
-### Proofs that do not hold (1)
+### Proofs that do not hold (0)
 
-- Start-up and loading: "keeps the game once, however many legs it goes": failed on its last run
 
 ### Pins not yet met (31)
 

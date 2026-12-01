@@ -149,3 +149,63 @@ Step 2 costs about 150 to 250 ms: the part compiled against its header (the coun
 Next, step 3: the letter, the origin, contacts, the inn's count, a kin origin's name and the campaign file read through
 the company's part, digests equal; and the protagonist's name in `taken` (StoryPeople.folk), held there until step 4's
 cached country, when creation checks a name against the cached country's list.
+
+## The keeping made safe, and the start measured (seam2-1130, 30 November)
+
+CI's whole lane had failed seven specs. Four were the keeping living for the whole process (run together, as CI runs
+them): a country, and the country's own lines (RegionWriter.body), kept by one spec and taken up by the next. The
+lines were kept without the paintings their people hung, so the company's scrivener (wren's Gunnvor, painted after
+them) was painted otherwise on a life whose lines were taken up (a first expedition's replay, a country drawn once,
+Set out now); and kept by a key that could not hold what a spec changes in place (the argument's public content: the
+shrine bell) nor how the lines were written (as their Kyr or as values: the drawn country's declarations, the riot's
+lint).
+
+- **Kept by one player's starts, never by the process.** CountryCache is an instance a page's engine owns
+  (EngineStarts.countries), given to the world's writing (WorldAssembler's `countries`, the lines kept by it) and to the
+  campaign's assembly (Assembly.countries). A start given none is made whole, as every spec, tool and the golden walk
+  makes it. The lines kept are keyed too by the words they are written in and how (ModuleSource.mode), and kept with
+  the paintings hung (CommunityWriter.hung, hang).
+- **Proved** (test/country-kept): wren, then kite, under one keeping, then wren again for another: only who comes
+  installed (no `region`), and its files, digest and checkpoint the very life begun whole; without the paintings kept,
+  it fails on wren's scrivener. test/small/module-extension: a start given no keeping, or another, makes the country
+  again. test/country-lives, through one engine: a second life is a fresh company over the same country, nothing of
+  the first's acts, and the life begun whole; a restart as the first protagonist the same; a game resumed loads
+  nothing and takes nothing kept, and a later life still takes the country up; a game saved and opened elsewhere plays
+  on to the digest of the one never put down.
+
+Two were the order the split holds who comes in, not the keeping (they fail with nothing kept): the company's part is
+installed after the country's other modules, so its places, facts and declarations are held after theirs, where one
+module whole had held them among the region's. The same things, in another order:
+
+- test/journey-receipt picked every eleventh place by the map's listing, which lists places as the world came to hold
+  them: four of the company's own places (the home town's outskirts and undertown) listed after the circus', the
+  fellowship's and the walk's, and the journeys met nothing but arrivals. The sets offered are the same; picked by id,
+  the journeys on main and on the seam are the same, stop for stop. The pin had encoded the entanglement (said in the
+  spec).
+- the reads census: rules 4,134 -> 4,143, thirteen rules asked once more or less as who comes joins after the country,
+  what is woken and asked again only for the part held on 8,525 -> 7,379 (the reason, in the spec).
+
+The order of the joined module (a part's entities after the country's derived ones and the other modules' facts) is
+not the whole's; making it so needs the world's facts held at their host's place, relation by relation. Not done.
+
+**The crossings counted** (test/small/start-crossings, a ratchet that only falls): of perf7's seven, the letter and
+the origin counted apart, eight; closed, the company's own lines (step 2) and the campaign file (step 4); open, six:
+the letter at a market town's scrivener's, the origin choosing the undertown's sections, a kin origin's household,
+contacts, the inn's count and a kin origin's name.
+
+**Time** (headless through the page's engine, the host idle before each Play, a created character with the wanderer's
+origin; the machine at a load of 5 to 6, two other builders running; ms):
+
+| | iscoed | kite |
+|---|---|---|
+| a cold country prepared on its own (a fresh process, the first life) | 8,614 | 11,907 |
+| the world written for who comes (Play's first stage) | 569 · 611 | 1,199 · 1,206 |
+| prepared country → company installed (aim < 500) | 1,443 · 1,215 | 1,440 · 1,618 |
+| company installed → first frame (aim < 300) | 661 · 435 | 496 · 497 |
+| Play → first frame | 2,673 · 2,261 | 3,135 · 3,322 |
+| Play → first act (aim < 1,500) | 2,989 · 2,528 | 3,653 · 3,800 |
+
+(each: the first created life after the prepared country, then a second.) Unmet. What is left after the country is
+taken up: sixteen installs (the company's part 300 to 400, the start's, and the kits, the tinker's master 220), the
+world written again for who comes (its lines taken up, its files hashed and the inn's count read), and the first
+frame's screen.

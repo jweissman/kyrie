@@ -240,6 +240,21 @@ Feature: Start-up and loading
     In: a module installed as a part of another
     Test: is what its lines were as one of the host's files: its ids, its draws, its company
 
+  Scenario: A country kept for the lives after it is taken up only by the starts that kept it, as begun whole
+    Spec: test/country-kept.test.ts
+    In: a country kept for the lives after it
+    Test: is taken up only by the starts that kept it, and the life it begins is the one begun whole
+
+  Scenario: Lives begun into a country kept are each a fresh company, and resumed games take nothing kept
+    Spec: test/country-lives.test.ts
+    In: lives begun into a country kept
+    Test: are each a fresh company, nothing of the life before, as begun whole; resumed games take nothing kept
+
+  Scenario: Where the country depends on who comes is counted, each crossing found where it is made
+    Spec: test/small/start-crossings.test.ts
+    In: where the country depends on who comes
+    Test: is each crossing still open, found where it is made, and no more than the ratchet
+
   @OR-4543 @P1 @requirement
   Scenario: A new life not made ahead assembles its whole world for whoever comes: about 4 s headless
     Wanted: A new life not made ahead assembles its whole world for whoever comes: about 4 s headless (perf6, 30 Nov,
@@ -281,5 +296,8 @@ Feature: Start-up and loading
       first among the country's own, the deep under the reference woods written with the country; the golden walk
       (first frame, 59 answers and digests, 630 rules fired) and every origin on s0 and s4 and a custom build on each
       (first frame, digest, fifteen gold-follower steps) identical to the whole; about 150 to 250 ms dearer until step
-      4. Next: step 3
+      4. Next: step 3 · 30 Nov, seam2: the country kept by a player's starts, never the process (CountryCache an
+      instance, EngineStarts.countries; test/country-kept, test/country-lives), the crossings counted with a ratchet
+      (test/small/start-crossings: six open); Play to the first act measured 2.5 to 3.8 s on a prepared country, unmet
+      (start-seam.md)
     When: M22-beta, startup
