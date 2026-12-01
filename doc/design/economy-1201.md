@@ -178,18 +178,51 @@ against the same life never taking her on):
 ## What is still flat (rows filed)
 
 - **OR-5443:** closed by the section above.
-- **OR-5444 (P2, defect): narration told again on return.**
-  - A place's fixture is told whole on each arrival:
-    - the wanderer's "A quay of grey stone, green with weed…" fifteen times in 120 turns;
-    - the taproom's fire fourteen times.
-  - The speaking door's riddle and its answer were told twenty and seventeen times to the gold-follower on Iscoed.
-  - Measured by the repetition census.
+- **OR-5444:** closed, below ("Retold on return").
 - **OR-5446 (P2, requirement): the aim to take up, offered unchosen turn after turn.** "Ask Finnan" stood first in
   the wanderer's four for sixteen turns. Wanted: it gives its place as a passed-over way does, without changing what
   a walk that takes it finds; acceptance: the census's longest run falls below ten.
 - **OR-5445 (P2, direction): nothing new.**
   - In 62% of the census's turns (266 of 427; 280 of 441 before this branch) the company learns no fact, gains no thing and stands nowhere new.
   - The wanderer is the worst: 98 of 120 turns.
+
+## Retold on return (OR-5444), and a talk run dry (OR-5445), boredom2-1201
+
+**What was told again:** the census's 109 lines told again were mostly three kinds:
+
+- a place's recalled first sentence at every return (the quay, the fire, the antechamber);
+- what the company had left changed, told as news at every return ("The seal-stone lies cracked…", seven times);
+- the speaking door, its riddle and a wrong word's breath, nineteen and sixteen times: the gold-follower pressed one
+  wrong word until the cold killed the company.
+
+**The rules, for every client:**
+
+- A return recalls the place's first sentence the first time, then its next sentence that stands alone, in turn
+  (GlanceLines.recalled; one leaning on the last, "Its pillars…", is skipped). A detail noticed again, by how many
+  times the company has come there.
+- What the company left changed is said on one return, not on every one after (CompanyRecall.cameTo). A thing's
+  unchanged line is not told again on a return.
+- A wrong word on the speaking door stays down in its hollow and is not offered again: a world write, not a flag.
+- A talk with everything asked, no answer owed and nothing to trade leads with the leave alone; what can be asked again
+  is a page on (TalkQuestion.rested). The gold-follower had asked Carlin each thing again, twice, for ten turns.
+
+**The call on recall:** a short line, varied, over silence. A return that told nothing of the place would leave the
+painting alone with no words beside it; one that told the same first sentence was the defect.
+
+**Numbers** (the repetition census, ratchet written as read):
+
+| | before | after |
+|---|---|---|
+| lines told again, per hundred turns | 30 (109 of 360) | 19 (69 of 371) |
+| turns with nothing new, per hundred | 57 | 56 |
+| turns past the eighth of a row led unchosen | 11 | 10 |
+| longest run | 16 | 16 |
+
+**What is left of OR-5445.** By kind, the empty turns are ways to places been (80 of 207), talk (53) and waits (24).
+One change was tried and not kept: a way to an idle place (CompanyRecall.idle: left twice with nothing done and no news
+since) passed over as a row led too long. It brought unchosen to 3 and the longest run to 10. But the wanderer then
+lived 71 turns, not 38, and its wandering raised empty to 58 and told again to 22 per hundred. The per-hundred measure
+moves with one walker's survival, so the ways class wants a measure that does not.
 
 ## Boredom: the repetition census (OR-5440, OR-5441)
 

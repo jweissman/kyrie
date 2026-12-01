@@ -39,4 +39,11 @@ Feature: Pacing that breathes: quiet, preparation and watching that set up tensi
     Status: open (1 Dec)
     How: read the census's empty turns by kind (a way back through rooms been, a wait, a talk said again) and fold the
       largest at its layer; the census's `empty` ratchet falls
+    Progress (1 Dec, boredom2-1201): read by kind over the census, the empty turns are ways to places been (80 of 207),
+      talk (53), waits (24). A talk with nothing new left to say now leads with the leave (TalkQuestion.rested): the
+      gold-follower's ten turns asking Carlin again at Redkeep's gate are gone, empty 57 -> 56 per hundred. Tried and
+      not kept: a way to an idle place (CompanyRecall.idle) passed over as one led too long; unchosen past the eighth
+      10 -> 3 and the longest run 16 -> 10, but the wanderer then lived 71 turns, not 38, and its wandering raised
+      empty to 58 and told again to 22 per hundred. The ways class wants a
+      measure that does not move with one walker's survival
     When: M22-beta, Game
