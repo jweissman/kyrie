@@ -237,13 +237,6 @@ Feature: Incremental computation
       and a controller's acts had each been looked for among them all, for each (the country beyond's composing, a later
       life, 0.25 to 0.12 s)
 
-  Scenario: Who has something for the company is found among the topics that could pay alone
-    Spec: test/small/owed-among.test.ts
-    In: who has something for the company
-    Test: is found among the topics that could pay alone, as the whole list finds it
-    Sources: OR-4881 (join-1201, 1 Dec): asked as a leg is told, Owed had grounded every act of the world for the few
-      that pay (5 to 6 ms a leg where someone greets the company); held to the whole list by CampaignGrounding's oracle
-
   Scenario: An aim's shut place is looked for along the ways only where something barring one can be told of
     Spec: test/small/shut-told.test.ts
     In: an aim's shut place, opened

@@ -69,7 +69,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 275 → 276: the reference reading observations as the host does (lang5-1201, OR-5291), on the kernel.
 // 276 → 277: an act's time carried by its transition (lang5-1201, OR-5292), on the kernel.
 // 277 → 278: who has something for the company, among the topics that could pay (join-1201, OR-4881), on belongings;
-const kept = { horizon: 278, rules: 89 };
+// 278 → 279: an aim's shut place opened, looked for only where something bars a way (join-1201, OR-4881), on the
+const kept = { horizon: 279, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
