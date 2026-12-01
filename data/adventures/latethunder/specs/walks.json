@@ -1,0 +1,30 @@
+{
+ "arrive": [
+  "To Brattle green"
+ ],
+ "field": [
+  "To the Long Field"
+ ],
+ "drice": [
+  "Listen at it",
+  "Tell Drice you have listened",
+  "To Brattle green"
+ ],
+ "gert_drice": [
+  "Talk to Gert",
+  "Tell Gert, with Drice"
+ ],
+ "evert": [
+  "Into Ashgrove's mill",
+  "Talk to Evert",
+  "Tell Evert a girl is laughing",
+  "Out to Brattle green"
+ ],
+ "hawin": [
+  "Into St Merewen's belfry",
+  "Talk to Hawin",
+  "Ask Hawin about the bell",
+  "Ask Hawin to ring Great Tuesday",
+  "Out to Brattle green"
+ ]
+}

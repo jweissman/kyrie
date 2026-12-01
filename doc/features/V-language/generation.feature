@@ -445,3 +445,17 @@ Feature: Generation and tables
     Status: open (1 Dec)
     How: direction
     When: M22-beta, Instruments
+
+  @OR-5902 @P3 @direction
+  Scenario: The Late Thunder's Kyr proposals
+    Wanted: The Late Thunder's Kyr proposals: a `Front` (a presence that advances through named places on a schedule,
+      with a line for each place), where a Thing moved by a rule's Retract and Assert stood in; a check that a rule's
+      blocker cannot deadlock a Thing the same module moves (its own wool-wall blocked its own front); a paired
+      utterance (a call and its answer) as one form, not two rules and two acts; `Initially Assert state(...)` in a
+      Thing refused with no word in the guide that the first State is the default; a `Rule … once says` anchored to a
+      place. Seen again: OR-403 and AU-59 (heard everywhere, endings included), AU-04's schedules and OR-673's Clock;
+      the Wonder drawn on the page, which it asked for, is drawn (violet) | doc/adventures/latethunder/friction.md
+      (adventure/late-thunder), integrated 1 December
+    Status: open (1 Dec)
+    How: direction
+    When: M22-beta, Instruments

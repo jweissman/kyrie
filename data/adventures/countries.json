@@ -1819,6 +1819,39 @@
     "says": "'Winnard pearls,' says {who}. 'From Ebbscar, south on the coast, where a hill of shell has come up out of the mud for a three-day fair. They call them sleeper-pearls.'",
     "aim": "Go south to Ebbscar, for the fair on Old Winnard."
    }
+  },
+  {
+   "id": "latethunder",
+   "province": true,
+   "bundle": "latethunder/placed.json",
+   "entry": "road",
+   "marker": "drice",
+   "side": "north",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "frost"
+   ],
+   "covers": [
+    "fell",
+    "meadow"
+   ],
+   "name": "the Brattle Cleugh",
+   "topic": "Brattle, where a thunder eleven years late is walking down the Long Field to the green",
+   "terrain": "hills",
+   "rumour": "'Up the north road, where a dale runs down to the sea, there is Brattle,' says {keeper}. 'Eleven years ago lightning struck an oak above it, and the thunder never came. It is walking down a field to the village, a yard at a time, and they have tied a sack over the church bell. Hawin Ashgrove, the deaf ringer, says he can hear it through the floor.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open and the Ash is advancing.'",
+   "heard": "Up the north road, in a dale that runs down to the sea, lies Brattle, where a thunder eleven years late walks down the Long Field a yard a day toward the green, and the village whispers. The Rì's succession is open as the Ash advances.",
+   "skyline": "a steep dale of barley under a dark hill with one split oak on it",
+   "far": "a thunder eleven years late is walking down a field toward a dale village, and the village has learned to whisper",
+   "lead": {
+    "seen": "A pedlar on {heart} sells plugs of tallow-coloured wax off a tray. His placard says: STAND IN THE PRESENCE OF NOTHING.",
+    "ask": "innkeeper",
+    "about": "the hush-wax",
+    "says": "'Hush-wax,' says {who}. 'From Brattle, up the north road, where a thunder is eleven years late. It is walking down a field to the green, and the village stops its ears.'",
+    "aim": "Go north to Brattle, where the thunder is late."
+   },
+   "shore": true
   }
  ]
 }

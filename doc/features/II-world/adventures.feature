@@ -718,3 +718,47 @@ Feature: Adventures and their endings
     Status: open (1 Dec)
     How: data/situations/<id>, as the Short-Handed Passage (OR-2151)
     When: M22-beta, World
+
+  Scenario: breaks the green and the mill when nothing is done and the wool is pulled down
+    Spec: data/adventures/latethunder/specs/mended.kyr
+    Test: breaks the green and the mill when nothing is done and the wool is pulled down
+
+  Scenario: teaches what its talk tells: Brattle's signs
+    Spec: data/adventures/latethunder/specs/mended.kyr
+    Test: teaches what its talk tells: Brattle's signs
+
+  Scenario: leads a life from the first town into latethunder by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into latethunder by its sign on the green
+
+  @OR-5900 @P3 @requirement
+  Scenario: The Late Thunder's thin parts (doc/adventures/latethunder/friction.md)
+    Wanted: The Late Thunder's thin parts: nothing to do at the oak but look, and the cap that "has finished falling"
+      told, never given; Tarlow (the author's Maugh Tarlow) one-note, the Ash's link to Dun Rì told only in the endings;
+      the wax the only gear (no use for a bell-lining, rope or a second listener); talk takes no time, so the dread is
+      in the first two days and not the last hour; `reach` alone ends at the wool; nobody has played it, and no page
+      was looked at | doc/adventures/latethunder/friction.md (adventure/late-thunder), integrated 1 December
+    Status: open (1 Dec): mended at integration: it was in no country, and is a province now (north, the Brattle
+      Cleugh on fell and meadow, its way in by the sea, its marker Drice Mirelow), led to from the first town after
+      the first return (the hush-wax, asked of the innkeeper: test/features/world/the-town-leads-on); its placed
+      bundle carried the site alone and carries the folk and the thunder; left to break on the village, the thunder
+      breaks it (the green's windows and the mill-wheel stay broken: the ending had said so in its words alone); nine
+      talks whose words were all they did teach what they tell; Odiot Larkin and Maugh Tarlow renamed Odiot Ambrey and
+      Cosmo Tarlow (Rejoinder's Larkin, Leaven's Maugh); its dialogue cut within every prose rule
+      (test/small/speech-prose; 60 faults to none); three labels that hid a question-word say what they tell
+      (test/small/label-lint); a witness for the Empty Seat (Hawin Ashgrove)
+    How: the cap given at the oak once Bease is down; Tarlow's report written to the Ash's canon; the ring and the
+      call each taking the hour they take, so that the third afternoon is the race
+    When: M22-beta, World
+
+  @OR-5901 @P3 @direction
+  Scenario: A kit from the Late Thunder: the held phenomenon
+    Wanted: A kit from the Late Thunder: a held phenomenon (a sound, a light, a breath) that advances on a place on a
+      schedule, with its harmless-looking default the sad ending; three ways to put it to rest, each a moral shape
+      (smother it, take it into a vessel, answer it), each earned by talk; doing nothing a real ending at a cost, not
+      a fail state; drawn for generated hamlets from a Deem table of held things | the integration of the Late
+      Thunder, 1 December
+    Status: open (1 Dec)
+    How: data/situations/<id>, as the Short-Handed Passage (OR-2151), with OR-5902's Front
+    When: M22-beta, World
