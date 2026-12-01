@@ -1,0 +1,14 @@
+// Ported from test/skeel-keeper.test.ts (scripts/spec-port.ts).
+Module skeel_keeper_specs "Fair Weather, the keeper's bench" {
+  Spec has_parson_read_tally "has the Parson read the tally that the Parson took for a hermit's, and the Court decline to relieve a keeper it did not appoint" seed s1 {
+    Play keeper_cell.
+    Expect knows(party, tally_seen).
+    Play keeper_parson.
+    Expect knows(party, tally_read).
+    Expect told "A hermit does not count ships".
+    Play keeper_court.
+    Expect tallyRead(reach).
+    Expect lovedayKept(reach).
+    Expect not lovedayOff(reach).
+  }
+}

@@ -1,8 +1,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Journey } from '../src/session/journey';
 
-// Writes the play transcripts of Fair Weather (doc/adventures/fair-weather/playtest), one per journey of
-// test/fixtures/skeel, each step as the page told it. Run: bun scripts/skeel-transcripts.ts
+// Writes the play transcripts of Fair Weather (doc/adventures/fair-weather/playtest), one per journey of its walks
+// (data/adventures/skeel/specs/walks.json, <journey>_<phase>), each step as the page told it.
+// Run: bun scripts/skeel-transcripts.ts
 const runs: [string, string, string][] = [
   ['pilots', 's1', 'The Pilots: the long road, by the tide, to the Rutter on the table'],
   ['living', 's1', 'A Living Thing: the dog up the loft'],
@@ -15,9 +16,11 @@ const runs: [string, string, string][] = [
   ['away', 'reach', 'Wreck, While You Were Away: never going down into Skeel'],
 ];
 for (const [name, seed, title] of runs) {
-  const f = JSON.parse(readFileSync(`test/fixtures/skeel/${name}.json`, 'utf8')) as Record<string, string[]>;
+  const walks = JSON.parse(readFileSync('data/adventures/skeel/specs/walks.json', 'utf8')) as Record<string, string[]>;
+  const f = Object.fromEntries(Object.entries(walks).filter(([k]) => k.startsWith(`${name}_`))
+    .map(([k, v]) => [k.slice(name.length + 1), v]));
   const j = await Journey.start('data/campaigns/skeel.campaign.json', seed);
-  const out = [`# ${title}`, '', `*Seed \`${seed}\`; steps \`test/fixtures/skeel/${name}.json\`; the standalone campaign, one protagonist (Tamar, a human ranger). Each step is the choice taken, then what the page said. Waits that told nothing are left out.*`, ''];
+  const out = [`# ${title}`, '', `*Seed \`${seed}\`; walks \`${name}_*\` of data/adventures/skeel/specs/walks.json; the standalone campaign, one protagonist (Tamar, a human ranger). Each step is the choice taken, then what the page said. Waits that told nothing are left out.*`, ''];
   for (const [phase, steps] of Object.entries(f)) {
     out.push(`## ${phase}`, '');
     for (const step of steps) {

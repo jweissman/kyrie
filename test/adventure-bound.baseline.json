@@ -1,6 +1,6 @@
 {
  "about": "Spec files in test/ bound to one adventure (scripts/adventure-bound.ts): a ratchet that only falls, as they move into the adventure's own specs (data/adventures/<id>/specs, run by test/adventures.test.ts)",
- "count": 245,
+ "count": 243,
  "by": {
   "book-of-faces": 20,
   "cleave": 2,
@@ -30,7 +30,7 @@
   "sallowfield": 5,
   "sennow": 2,
   "seventhdark": 2,
-  "skeel": 6,
+  "skeel": 4,
   "skerrow": 3,
   "tailrace": 2,
   "tallow": 9,

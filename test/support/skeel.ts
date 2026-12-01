@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { Journey } from '../../src/session/journey';
 
-// Fair Weather (doc/adventures/fair-weather): each journey plays by the labels a player sees, from the steps in
-// test/fixtures/skeel, and checks what the world did. The company comes down the coast road at eight in the morning
-// of the first day (watch 0); the Wreck Court sits at four on the third (watch 336).
+// Fair Weather (doc/adventures/fair-weather): each journey plays by the labels a player sees, from its walks
+// (data/adventures/skeel/specs/walks.json, <journey>_<phase>), and checks what the world did. The company comes down
+// the coast road at eight in the morning of the first day (watch 0); the Wreck Court sits at four on the third
+// (watch 336).
 export const home = 'data/campaigns/skeel.campaign.json';
-const fixture = (name: string): Record<string, string[]> =>
-  JSON.parse(readFileSync(`test/fixtures/skeel/${name}.json`, 'utf8')) as Record<string, string[]>;
+const walks = JSON.parse(readFileSync('data/adventures/skeel/specs/walks.json', 'utf8')) as Record<string, string[]>;
+const fixture = (name: string): Record<string, string[]> => Object.fromEntries(Object.entries(walks)
+  .filter(([k]) => k.startsWith(`${name}_`)).map(([k, v]) => [k.slice(name.length + 1), v]));
 export const steps = (name: string, ...phases: string[]): string[] => {
   const f = fixture(name);
   return (phases.length ? phases : Object.keys(f)).flatMap(p => f[p]!);

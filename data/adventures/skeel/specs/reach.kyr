@@ -1,0 +1,124 @@
+// Ported from test/skeel.test.ts (scripts/spec-port.ts).
+Module skeel_reach_specs "Fair Weather" {
+  Spec keeps_its_tide_strand "keeps its tide: the Strand dry four hours, the harbour dry with it, an hour later each day" seed reach {
+    Play "^To Fore Street", "^To the quay", "^To the Slip".
+    Expect no choice "^To the open Strand".
+    Play "=until lowWater()".
+    Expect measure watch(clock) = 6.
+    Expect choice "^To the open Strand".
+    Play "^To the open Strand", "=until not lowWater()", "=+1".
+    Expect caughtByFlood(party).
+    Play "^To the Slip".
+    Expect at(party, slip).
+    Play "=day 2 09:30".
+    Expect measure lag(reach) = 1.
+    Expect no choice "^To the open Strand".
+    Play "=until lowWater()".
+    Expect measure watch(clock) = 156.
+  }
+
+  Spec pilots_dog_rutter_loveday "the Pilots: dog, rutter, Loveday asks him, Nye and Ewan at the Court, and Kerensa says what it is for" seed s1 {
+    Play pilots_morning, pilots_inish, pilots_holm, pilots_confession, pilots_day2, pilots_night2, pilots_court, pilots_ebb.
+    Expect henderConfessed(hender).
+    Expect not confessedAlone(hender).
+    Expect rutterWritten(reach).
+    Expect crewNamed(reach).
+    Expect letterTruth(ewan).
+    Expect notWreck(reach).
+    Expect lovedayKept(reach).
+    Expect reached(pilots) and count(reached(?ending)) == 1.
+    Expect told "Did you put the sea in my oil".
+    Expect matthewHome(constance).
+  }
+
+  Spec godson_sent_reeve_told "The Godson, sent: the Reeve told to row out and tell Loveday himself, and refusing to say wreck" seed s1 {
+    Play godson_skerry, godson_holm, godson_send, godson_court.
+    Expect knows(party, hender_did).
+    Expect confessedAlone(hender).
+    Expect notWreck(reach).
+    Expect reached(godson) and count(reached(?ending)) == 1.
+    Expect told "I will not say it".
+  }
+
+  Spec kerensa_asked_loft_though "Kerensa, asked in the loft though she said not to: she stands, and the false light makes the ship no wreck" seed s1 {
+    Play kerensa_day1, kerensa_court.
+    Expect knows(party, kerensa_saw).
+    Expect kerensaSpoke(party).
+    Expect notWreck(reach).
+    Expect reached(exposed) and count(reached(?ending)) == 1.
+  }
+
+  Spec lovedays_eyes_crate_bought "Loveday's eyes: the crate bought at the sale, a pair of spectacles, and the first thing she sees is the sea in her oil" seed s1 {
+    Play eyes_day1, eyes_sale, eyes_ask.
+    Expect crateBought(party).
+    Expect lovedaySees(loveday).
+    Expect knows(party, oil_watered).
+    Expect henderConfessed(hender).
+    Expect told "takes off the spectacles".
+  }
+
+  Spec living_thing_dog_brought "A Living Thing: the dog brought up the loft, and the Court laughs, and stops" seed s1 {
+    Play living_dog, living_court.
+    Expect dogFriend(party).
+    Expect livingShown(reach).
+    Expect lovedayOff(reach).
+    Expect reached(living) and count(reached(?ending)) == 1.
+    Expect told "His name's Admiral".
+  }
+
+  Spec light_pulpit_boy_brought "The Light in the Pulpit: the boy brought from the Skerry points at the Reeve" seed s1 {
+    Play exposed_skerry, exposed_court.
+    Expect henderExposed(hender).
+    Expect reached(exposed) and count(reached(?ending)) == 1.
+    Expect told "He held his lamp up and he saw me".
+  }
+
+  Spec strangers_share_reeves_offer "A Stranger's Share: the Reeve's offer taken, the dog drowned, the ship called wreck" seed s1 {
+    Play share_dog, share_offer, share_court.
+    Expect dogDrowned(admiral).
+    Expect wreckDeclared(reach).
+    Expect portioned(party).
+    Expect reached(share) and count(reached(?ending)) == 1.
+  }
+
+  Spec wreck_while_you_were "Wreck, While You Were Away: a company that never comes to Skeel hears of it on the road" seed reach {
+    Play away_wait.
+    Expect wreckDeclared(reach).
+    Expect lovedayOff(reach).
+    Expect reached(away) and count(reached(?ending)) == 1.
+  }
+
+  Spec craigs_round_cliff_road "the Craigs: round by the cliff road, Piran taken up the edge to the Pulpit, and the Gannet Supper" seed s1 {
+    Play craigs_road, craigs_supper.
+    Expect piranUp(piran).
+    Expect knows(party, hook_found).
+    Expect not piranFell(piran).
+    Expect sang(party).
+  }
+
+  Spec left_alone_piran_climbs "left alone, Piran climbs on the second night and falls, the Cawse lads net the dog and the Reeve pens it" seed s1 {
+    Play "^To the cliff road", "^To the climbers' camp", "Talk to Piran", "what he saw", "what he means to do", "=day 2 21:30".
+    Expect piranFell(piran).
+    Expect at(piran, ledges).
+    Expect dogPenned(admiral).
+    Expect at(admiral, wreck_house).
+  }
+
+  Spec thief_takes_reeves_offer "a thief: takes the Reeve's offer, picks the pen at night, hides the dog with Mother Jago, and brings him up the loft" seed s1 in "thief.campaign.json" {
+    Play thief_day1, thief_offer, thief_night, thief_lie, thief_court.
+    Expect dogDeal(party).
+    Expect tookDog(party).
+    Expect not dogDrowned(admiral).
+    Expect livingShown(reach).
+    Expect told "No, it isn't".
+    Expect reached(living) and count(reached(?ending)) == 1.
+  }
+
+  Spec cawse_lads_strand_warned "the Cawse lads on the Strand: warned, and paid off" seed s1 {
+    Play lads_out.
+    Expect told "Stand off, stranger".
+    Play "Pay the Cawse lads".
+    Expect huntOver(reach).
+    Expect not dogPenned(admiral).
+  }
+}

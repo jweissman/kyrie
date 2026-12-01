@@ -1,0 +1,49 @@
+// Ported from test/skeel-company.test.ts (scripts/spec-port.ts).
+Module skeel_company_specs "Fair Weather, the ranger reads the Pulpit" {
+  Spec names_reeve_from_clay "names the Reeve from the clay and his boot, without the boy on the Skerry, and lets the Reeve be confronted" seed prints {
+    Play toPulpit.
+    Expect no choice "Read the clay in the lee".
+    Play "the iron in the Pulpit wall: .*Look".
+    Expect knows(party, hook_found).
+    Expect choice "Read the clay in the lee".
+    Play "Read the clay in the lee".
+    Expect knows(party, boot_prints).
+    Expect not knows(party, hender_did).
+    Play "^To the climbers", ">reeve_parlour".
+    Expect knows(party, boots_match).
+    Expect knows(party, hender_did).
+    Expect not knows(party, nye_saw).
+    Expect not knows(party, nye_known).
+    Play ">wreck_house", "Tell Hender Brask you know who hung the light", "row out to the Holm and tell Loveday himself".
+    Expect toldToConfess(party).
+  }
+
+  Spec shows_boots_company_that "shows the boots to a company that never read the clay as boots and nothing more" seed noprints {
+    Play ">reeve_parlour".
+    Expect not knows(party, boots_match).
+    Expect not told "third one is gone".
+  }
+
+  Spec does_not_offer_reading "does not offer the reading to a company without a ranger" seed thief-clay in "thief.campaign.json" {
+    Play toPulpit, "the iron in the Pulpit wall: .*Look".
+    Expect knows(party, hook_found).
+    Expect no choice "Read the clay in the lee".
+  }
+
+  Spec has_tamar_read_gannets "has Tamar read the gannets, the sand, the Holm's shingle and the seals, once each" seed ear {
+    Play ">cliff_road", ">clifftop".
+    Expect heardGannets(party).
+    Play ">fore_street", ">quay", ">slip", "=until lowWater()", ">flats".
+    Expect heardSand(party).
+    Play ">holm_shore".
+    Expect heardHolmShore(party).
+    Play ">quay", "=until boatsRun() and hour(clock) >= 13", "Pay Jinny", "^To the Skerry landing", "^To the haul-out".
+    Expect heardHaulout(party).
+    Expect told once "Everything on this sand is a day old".
+  }
+
+  Spec says_none_company_without "says none of it to a company without a ranger" seed ear-thief in "thief.campaign.json" {
+    Play ">cliff_road", ">clifftop".
+    Expect not heardGannets(party).
+  }
+}
