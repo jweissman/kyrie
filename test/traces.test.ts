@@ -6,6 +6,10 @@ import { Traces, type Kept } from '../src/cli/traces';
 
 // Play kept as regression tests (brief X): each trace of test/fixtures/traces, kept by `kyrie play … --keep <name>`
 // or `kyrie keep <transcript.json> <name>`, played again, and held to where it came to when it was kept.
+// Re-pinned: wren-tower-climbed's digests (three steps) by scripts/redigest-trace.ts, 30 November (guard-1130,
+// OR-4703): a creature's gear id holds no slash now (Overlays.gearId: shortbow/small is ..._shortbow_small), which
+// moves the world's key where a small folk's gear is; every event of the replay and of the golden walk, its turns
+// said, rule firings and outcomes, came out the same with only those ids read alike.
 describe('kept traces', () => {
   const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
   for (const file of kept) {

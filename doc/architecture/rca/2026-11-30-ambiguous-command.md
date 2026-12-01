@@ -149,7 +149,9 @@ Each holds the whole class, not this instance. Each is proved by its spec.
    - It fails on any throw, any collision or prune, and any hard lock: nothing left to do, or the gold's lead taken
      three times at one place.
    - A finding that is filed and open is held as known by its row (EscapeWalks.known), and every other fails. The
-     first run found one: OR-4702, the gold going round at w8's beacon on s0.
+     first runs found two: OR-4702, the gold going round at a site's mouth (held as known), and OR-4703, a fallen small
+     foe's bow that could not be taken (its gear id kept the composed kind's slash), mended with its class held by
+     test/small/gear-ids.
 5. **/health on the deployed page** (web/reader/health-main.ts → health.html beside the page; scripts/health-smoke.ts;
    pages.yml's smoke job).
    - The page loads the engine as the game does, begins a seeded life on s0 and plays six acts of it live.
