@@ -164,7 +164,7 @@ export class Sheet {
             {e.said && !Words.restates(Words.echo(Words.lastSaid(e.said)), e.lines[0])
               && <p className="you">{Words.echo(Words.lastSaid(e.said))}</p>}
             {again ? <p className="again">The same as before.</p> : fresh.map((l, i) => <p key={i}><Told.Said text={l} /></p>)}
-            {e.notes.map((n, i) => <p key={`n${i}`} className="logged">{Typography.curl(n.replace(/^◆ In the journal: /, 'Noted: '))}</p>)}</div>;
+            {e.notes.map((n, i) => <p key={`n${i}`} className="logged">{Typography.curl(n)}</p>)}</div>;
         }) : <p className="none">{query ? 'Nothing in the story says that.' : 'Nothing has happened yet.'}</p>}
       </article>
     );

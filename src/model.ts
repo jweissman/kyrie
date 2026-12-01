@@ -118,8 +118,10 @@ export type CombatEvent = (
   | { type: 'windup' | 'interrupt'; turn: number; actor: string; target: string; detail: string }
   // A creature answers what another did (Orsino's reactions), by the key that set it off.
   | { type: 'react'; turn: number; actor: string; target: string; detail: string }
+  // seen: of experience gained for something seen through, what it was, by its name (Progression.resolutions): the
+  // company's record of what it saw through (SeenThrough) reads it, never the detail's words (AR-05).
   | { type: 'status' | 'remove' | 'revive' | 'gain' | 'learn' | 'summon' | 'dismiss' | 'travel' | 'expire';
-    turn: number; actor: string; target: string; detail: string; amount?: number;
+    turn: number; actor: string; target: string; detail: string; amount?: number; seen?: string;
     clock?: 'owner-turn' | 'world-time' | 'until-removed' }
   | { type: 'end'; turn: number; outcome: Outcome; reason: 'elimination' | 'turn-limit' | 'retreat' | 'yielded' | 'routed';
     fled?: { actor: string; team: Team } }) & { visibility?: 'private' };

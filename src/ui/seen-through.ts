@@ -9,7 +9,7 @@ export class SeenThrough {
     const done = new Map<string, number>();
     for (const e of campaign.history) {
       for (const c of e.combat) {
-        const name = c.type === 'gain' ? /^experience: (.+), seen through$/.exec(c.detail ?? '')?.[1] : undefined;
+        const name = c.type === 'gain' ? c.seen : undefined;
         if (name && !done.has(name)) { done.set(name, e.elapsed); }
       }
     }

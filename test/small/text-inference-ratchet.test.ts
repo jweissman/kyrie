@@ -12,7 +12,8 @@ import { join } from 'node:path';
 // census of 21 November, 20 and 32 after it; 17 and 18 once the four's words were the engine's (OR-2223: FourWords);
 // 14 and 17 once a talk's aims were known by their ids (Note.aim, the screen aim's folds) and a question asked again by
 // its own field (Choice.again), not its command's "_again" (AR-05's talk roles); 13 once the notice met on the scene
-// was the place's own act that teaches (Act.teaches), not one whose label begins "Read " (its reading acts).
+// was the place's own act that teaches (Act.teaches), not one whose label begins "Read " (its reading acts); 12 once a
+// led row's note that is only the aim's was the engine's field (Promoted.aimSaid), not "your aim" matched.
 // Lower these as each moves into a field the engine sets; what is left of the words includes a few that only set type
 // (a sentence's first, a stop added), which may stay.
 const field = '(label|text|note|notes|said|name|title|about|alone|aside|says|words|response|line|stage|progress|told'
@@ -40,7 +41,7 @@ class Census {
 describe('the page\'s reads of words', () => {
   it('are no more than they were', () => {
     const { words: w, ids: d } = Census.of();
-    expect(w.length).toBeLessThanOrEqual(13);
+    expect(w.length).toBeLessThanOrEqual(12);
     expect(d.length).toBeLessThanOrEqual(17);
     expect(w.length + d.length).toBeGreaterThan(0);
   });
@@ -51,7 +52,7 @@ describe('the page\'s reads of words', () => {
       .map(f => readFileSync(join(root, 'web/reader', f), 'utf8')).join('\n');
     for (const gone of ['Words.noted', 'Words.aimed', 'Words.label', 'Moments.ending', 'Moments.levelled',
       'Check.read', 'Told.harm', 'Ready for level', ' of [\\d,]+ experience', 'Panorama.sight', '_again',
-      'about?.includes(', 'about.has(', '/^Read /']) {
+      'about?.includes(', 'about.has(', '/^Read /', 'aimWords']) {
       expect(read).not.toContain(gone);
     }
   });

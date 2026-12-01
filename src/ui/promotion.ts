@@ -439,6 +439,8 @@ export class Promotion {
   static eligible(c: Candidate, s: Situation): boolean {
     return this.allowed({ ...c, whys: [...c.whys, 'advance'] }, s).length > 0;
   }
+  // The words of a reason that say only that a row is the aim's (Affordances' notes: named, toward, an aim's kin).
+  static readonly aimWords: ReadonlySet<string> = new Set(['your aim', 'toward your aim', 'where your aim is']);
   private static promoted(c: Candidate, why: Why, whys: Why[]): Promoted {
     const tiers = new Set(whys.map(w => this.tiers[w][0]));
     // Further into a site is not the aim's (see Glance.inward).
@@ -456,6 +458,7 @@ export class Promotion {
       ...c.subject ? { subject: c.subject } : {}, ...c.unmet ? { unmet: true as const } : {},
       ...c.exit ? { exit: c.exit } : {}, label: c.label, why, facets, tier: this.tiers[why][0],
       aspects: this.aspects(c, why, whys), whys: [why, ...whys.filter(w => w !== why)], ...note ? { note } : {},
+      ...note && Promotion.aimWords.has(note) ? { aimSaid: true as const } : {},
       marks: c.marks,
       ...whys.includes('entry') ? { enters: true as const, afar: true as const } : {},
       ...whys.includes('advance') && why !== 'advance' ? { advances: true as const } : {} };

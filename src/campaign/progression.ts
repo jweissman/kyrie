@@ -48,7 +48,7 @@ export class Progression {
           const from = award.events.length;
           FieldUse.grant(award.store, award.party, m.experience, award.events);
           for (const e of award.events.slice(from)) {
-            if (e.type === 'gain') { e.detail = `experience: ${this.called(m.name)}, seen through`; }
+            if (e.type === 'gain') { e.detail = `experience: ${this.called(m.name)}, seen through`; e.seen = this.called(m.name); }
           }
         }
       }

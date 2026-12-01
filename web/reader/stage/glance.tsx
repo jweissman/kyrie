@@ -531,7 +531,7 @@ export class GlanceStage {
         const gilded = !!a.continues && Guidance.shown(app), depth = GlanceStage.depth(app, a.choice);
         // Its intent on a phone, its title where there is room, as the engine's question holds them (OR-2223).
         const label = RowDepths.words(depth, () => GlanceStage.label(app, a, c));
-        const said = GlanceStage.note(a, c, label), aimed = !!said && GlanceStage.aimWords.test(said);
+        const said = GlanceStage.note(a, c, label), aimed = !!said && !!a.aimSaid;
         // Beneath it only what it adds: never what kind of thing it is (its indicator says that), but whom it is done
         // with where its words do not say (the owner, 11 November: "Offer the heel of a loaf": to whom?).
         const note = (aimed && !gilded ? undefined : said) ?? GlanceStage.whom(app, a, label);
@@ -582,8 +582,6 @@ export class GlanceStage {
   static aside(note: string): ReactNode {
     return GlanceStage.kinds.has(note.toLowerCase()) ? <span className="sr-only">{note}</span> : Typography.curl(note);
   }
-  // The words that say a choice is the aim's: said only of the one that carries it on, where the way is shown.
-  static readonly aimWords = /^(your aim|toward your aim|where your aim is)$/;
   // As the player would say it, in the engine's words for one of the four ("Make much of the grey dog").
   static label(app: ReaderApp, a: Promoted, c: Choice): string { return FourWords.title(GlanceStage.at(app), a, c); }
   // Why, unless it is said already ("Talk to your brother" is not "your brother" again, nor a fight's reckoning that its

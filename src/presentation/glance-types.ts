@@ -114,6 +114,9 @@ export interface Promoted {
   afar?: true;
   // What the reason is, in words beside it: "your brother", "your aim", "the way you came", how a fight would go.
   note?: string;
+  // That its note says only that it is the aim's ("your aim", "toward your aim"): said only on the one that carries the
+  // aim on, where the way is shown (Promotion.aimWords; AR-05: the page had matched the note's words).
+  aimSaid?: true;
   marks: Mark[];
 }
 // An attention lens over the one resting scene (CN-01, CN-05; the owner, 14 November): the things at hand, the people
