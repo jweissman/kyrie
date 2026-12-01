@@ -1,0 +1,182 @@
+Module glassfall "The Night of the Glassfall" {
+  Discovery fall_known "At midnight the Fall comes down on the Catchfield for two hours, glass thread and bead; in the open it flays, and under felt, or in the cellars, it is only heard.".
+  Discovery bone_known "A Fall-bead is heard with the bones, not the ear: put it between the back teeth, and it speaks.".
+  Discovery nets_known "Beads that drop from the stones' cups break on bare sand but are kept whole by a Warden's net spread beneath.".
+  Discovery felt_known "The Sarks keep the felt the Wardens use against the Fall.".
+  Discovery nine_known "No name is cut at the ninth stone: a stranger woman sang there for the whole two hours thirty-one years ago and went away on a carter's wagon before light.".
+  Discovery holin_born "Holin Kettle was born in Cullet in the small hours of the last Fall, to a woman who did not stay.".
+  Discovery singer_known "The woman who sang at the ninth stone may have been Hesper Ravel, the Rì's own singer, who vanished on tour thirty-one years ago and has never been heard since.".
+  Discovery tenth_known "The young man who held the lamp at the tenth stone, and answered Hesper Ravel, is Maugh Doveton.".
+
+  // ── Dame Isaut Pyrrh, Warden of the Fall ──────────────────────────────────────────────────────────────────────────
+  Person pyrrh "Dame Isaut Pyrrh" at catch {
+    Role "Warden of the Fall". Ancestry human. Pronouns she. Manner grim. Peaceable.
+    Greets "A tall old woman with a broom in one hand and a hooked pole in the other is sweeping the ruts out of the sand in long strokes, as if combing a very large dog. 'Not on the field after dark,' she says, before you can speak. 'I say it to everyone. I say it to the Rì's own envoy. I will say it to you.'".
+    Greets again "'Still here,' says Dame Isaut, and sweeps.".
+    Farewell "'Under something,' says Dame Isaut. 'Or below.'".
+  }
+  Topic pyrrh_fall with pyrrh "Ask Dame Isaut what the Fall is" when true once {
+    Says "'The sky is a poor listener and a long rememberer,' she says. 'What is said on this field the sky keeps, thirty-one years, and lets back down as glass. It is not our doing. The wind comes off the Strewn, off the Room, and does what it does.' She leans on the broom. 'Midnight to two. Open ground, it will take your face off. Felt, or the cellars. And a bead is not heard with the ear. Between the back teeth. It is the one thing everyone in Cullet knows by the age of six.'".
+    On discuss { Assert knows(actor, fall_known). Assert knows(actor, bone_known). }
+  }
+  Topic pyrrh_stones with pyrrh "Ask Dame Isaut about the stones" when knows(actor, fall_known) once {
+    Says "'Twelve speakers last time, as there are every time. Each stands at a stone and says what they must, and each is caught by their kin.' She nods at the ring. 'The names are cut when they are known. Nine and ten are not. A stranger sang at nine, all the two hours, and at ten a boy held a lamp for her. They did not give their names and I did not make them, it was a bad night, and I had a hundred and ten beds in the cellar.' She goes on sweeping. 'She went on a carter's wagon before light. There was a baby born in Cullet that night. I have never put the two together, and I am not about to.'".
+    On discuss { Assert knows(actor, nine_known). Assert knows(actor, holin_born). }
+  }
+  Topic pyrrh_nets with pyrrh "Ask Dame Isaut how a bead is caught whole" when knows(actor, fall_known) and not gotNets(party) once {
+    Says "'It drops from the cup, as the sky means it, and on bare sand it bursts like a hailstone.' She unhooks a net from the pole and puts it into your hands. 'Black horsehair. Peg them under the stones before dark. I am too old to be useful, and the Wardens are three, and one of us is dead.' She pauses. 'The Sarks keep the felt, if you mean to be near it.'".
+    On discuss { Give gl_net to actor. Assert gotNets(party). Assert knows(actor, nets_known). Assert knows(actor, felt_known). }
+  }
+  Topic pyrrh_stand with pyrrh "Ask Dame Isaut about the Stand" when knows(actor, fall_known) once {
+    Says "Her broom stops. 'Maugh Doveton's Stand. He has sold forty seats to people with coats on, on a field I told him not to put a chair on. It is an alderman's idea of a view.' She looks at the planks as at a lump in a pillow. 'If he will not take it down, it wants felt. I would give the felt myself, but I am short of hands and long on opinions.'".
+  }
+  Topic pyrrh_sold with pyrrh "Tell Dame Isaut about the thirty who took their seats and were cut" when standCut(party) and afterFall() once {
+    Says "She listens. When you have finished, she goes on listening, for a while, as if there were more. 'Eleven,' she says. 'I have counted. The surgeon will come out all right. They will be at the alehouse for a week, telling it.' She puts the broom against the stone. 'It is the telling that will do it. Alderman Doveton will sell the next Stand in thirty-one years to the children of the ones who tell it.'".
+  }
+
+  // ── Alderman Maugh Doveton ───────────────────────────────────────────────────────────────────────────────────────
+  Person maugh "Alderman Maugh Doveton" at square {
+    Role "seller of seats". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+    Greets "A cheerful man of fifty in a waistcoat the colour of a cut plum is counting crowns into a cash-box on the rim of the pump, and counting them again. 'The Fall!' he says, brightening. 'First in thirty-one years, and you are in time for the best seats. A crown. Cullet will give you a cushion.'".
+    Greets again "'Alderman Doveton,' says Maugh, with the manner of a man who has said it a good deal today.".
+  }
+  Topic maugh_stand with maugh "Ask Maugh about the Stand" when true once {
+    Says "'Forty seats! All sold.' He pats the box. 'The Rì's own people have come. Dun Rì, I ask you, the Rì's own people, to our field.' He lowers his voice. 'Isaut says it is unsafe. Isaut has said so in every Fall since she was ten. Nobody has ever been cut who stayed on the benches.' A pause. 'That I could prove.'".
+  }
+  Action argue_stand(actor: group, site: place) "Argue Maugh into striking the Stand" {
+    Speaker maugh.
+    Requires able(actor) and at(actor, site) and at(maugh, site) and not standSafe(party).
+    Resolve check(actor, persuasion, dc_fair).
+    On success { Assert standSafe(party). Assert state(visitors_stand, struck). }
+    Result "He listens with his hand on the cash-box. 'Forty crowns,' he says at last, to the pump. 'I shall have to give it back. Do you know what it is to give money back?' He does not wait. 'Strike the Stand, Isaut!' he shouts, across the square, to nobody. 'Under the cellars, all of them, with cushions!'".
+    Otherwise "'Isaut says unsafe,' says Maugh, shaking his head, smiling, 'and you say unsafe. It is a very safe field. Fifty years I have known it.'".
+  }
+  Topic maugh_lamp with maugh "Ask Maugh whether he stood on the Catchfield last time" when knows(actor, nine_known) once {
+    Says "The cash-box lid comes down a little. 'I was nineteen. I did not speak. I held a lamp for a — for a woman who was cold.' He smiles, a long way off. 'There is nothing at the tenth stone but a lamp-boy's breath. Do not catch it.'".
+  }
+  Topic maugh_told with maugh "Tell Maugh what the bead from the ninth stone says" when heardVail(party) and not maughHeard(party) once {
+    Says "He is silent for so long that the pump drips twice. 'Tomorrow,' he says, to nobody, in a voice you know from a bead. He sits down on the rim of the pump. 'I told myself she was only being kind.' He wipes his hand down his face and finds he is still holding the cash-box. 'There is a bead, is there, at ten. Of course there is. I was nineteen. Bring it to me, if you would. I would rather be alone when I hear what a coward I was at nineteen.'".
+    On discuss { Assert knows(actor, tenth_known). }
+  }
+  Topic maugh_bead with maugh "Give Maugh the bead from the tenth stone" when holding(actor, maugh_bead) and not maughHeard(party) once {
+    Says "He takes it as one takes a coal. He does not put it to his teeth. He walks away across the square, with the cash-box under his arm and forgets it, and goes down the cellar steps alone. You wait. When he comes up, a long time after, his face has been washed. 'Thank you,' he says. 'I was a great deal braver than I thought. I only ran out of time.'".
+    On discuss { Spend maugh_bead from actor. Assert maughHeard(party). }
+  }
+
+  // ── Holin Kettle ──────────────────────────────────────────────────────────────────────────────────────────────────
+  Person holin "Holin Kettle" at floor {
+    Role "a gaffer of the annealing-house". Ancestry human. Pronouns he. Manner acerbic. Peaceable.
+    Greets "A broad man of thirty-one with a burn on every forearm sets down a pipe the length of a spear. 'I know you,' he says, 'you are about to ask me what it is like to be born in a Fall. I shall tell you at the end, when you have bought something.' He grins. 'It is my birthday. The whole sky is going to sing to me, and I am not allowed on the field.'".
+    Greets again "'The birthday boy,' says Holin, and bows over a pipe.".
+  }
+  Topic holin_born_topic with holin "Ask Holin what it is like to be born in a Fall" when true once {
+    Says "'Loud, I am told.' He does not stop turning the pipe. 'The Kettles had me from a basket on the cellar steps. They say my mother was a carter's wife who could not keep me. There was a Fall on, and everyone was below, and the Wardens heard a baby in the dark with nobody, and thought it was the glass.' He shrugs. 'So I was the glass's, a little. I have tried to mind.'".
+    On discuss { Assert knows(actor, holin_born). }
+  }
+  Topic holin_stone with holin "Ask Holin why he is not allowed on the field" when true once {
+    Says "'Wardens' rule: only the one who spoke, or kin who know the stone, stands at a stone.' He tilts the pipe. 'I do not know the stone. Mother Kettle never asked. I've a name cut on none of them. If my mother said anything on that field at all I should have to catch it from the sky with my mouth open.' He laughs. It is not much of a laugh. 'They will bring whatever falls at nine, if anyone does. Nobody will go to nine. Nine is cursed. Nine is unlucky. Nine is where a stranger sang and no one wrote it down.'".
+    On discuss { Assert knows(actor, nine_known). }
+  }
+  Topic holin_promise with holin "Promise Holin to bring what falls at the ninth stone" when knows(actor, nine_known) and not promisedHolin(party) once {
+    Says "He does not answer at once. He wipes his forearm along his apron. 'Don't promise that,' he says. 'Say you'll look. If it is a rhyme about a cow, I shall have to be told, and I shall prefer to be told by a stranger.' He holds out the hand that is not burnt. 'Look, then.'".
+    On discuss { Assert promisedHolin(party). }
+  }
+  Topic holin_gets with holin "Give Holin the bead from the ninth stone" when holding(actor, vail_bead) and not holinHeard(party) once {
+    Says "He takes it in his scarred palm and closes his fingers. 'You've heard it,' he says. 'You can tell me. No, don't.' He goes into the annealing-house's blue back room, where the ends of old pipes are kept, and shuts the door. For the length of a long song there is no sound at all, and then a sound you will not describe to anyone. When he comes out, he is not laughing, and not not. 'She told me my name,' he says. 'She picked it herself. Then she told a boy with a lamp to hold it higher.' He looks at the room as if he had never seen it. 'I have been furious at a carter's wife for thirty-one years, and it was a good deal worse than that, and a good deal better.'".
+    On discuss { Spend vail_bead from actor. Assert holinHeard(party). }
+  }
+  Topic holin_lamp with holin "Tell Holin whose lamp it was at the tenth stone" when holinHeard(party) and knows(actor, tenth_known) and not holinKnows(party) once {
+    Says "'Doveton,' he says, as one says the name of a street one has lived on all one's life. 'Maugh Doveton.' He sits on the bench. 'Who sat up with me the whole of a fever when I was seven, and never said why, and sent a ham at Midwinter with no card.' He rubs his jaw where the burn is. 'I'll not go to him. He knows where I am. He has known where I was for thirty-one years.' He picks up the pipe. 'I'll leave the door open.'".
+    On discuss { Assert holinKnows(party). }
+  }
+  Topic holin_shards with holin "Give Holin the shards of the ninth stone's bead" when holding(actor, vail_shards) and not holinHeard(party) and not holinShards(party) once {
+    Says "He tips them onto his palm, a pinch of grey-pink grit, and puts a splinter between his back teeth with the face of a man tasting a stranger's soup. 'Holin,' he says. He tries another. 'Higher.' Another. 'Tomorrow.' He stands with his mouth working, as a man does who has been given the last third of a letter. 'It is not nothing,' he says. 'I would have liked the middle.' He closes his hand on the rest and does not let go.".
+    On discuss { Spend vail_shards from actor. Assert holinShards(party). }
+  }
+
+  // ── Tibyl and Nim Sark ────────────────────────────────────────────────────────────────────────────────────────────
+  Person tibyl "Tibyl Sark" at shed {
+    Role "lens-grinder, deaf". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+    Greets "A small old woman at a grindstone looks up the moment you come in, as though she had felt the door in her feet. She watches your mouth. 'Speak slow,' she says, in the flat voice of those who cannot hear themselves. 'I'm deaf as a post, and twice as rude.'".
+    Greets again "'You,' says Tibyl, reading you off your face.".
+    Sells gl_felt for 8 coin from 2.
+  }
+  Topic tibyl_felt with tibyl "Ask Tibyl about the felt" when knows(actor, felt_known) once {
+    Says "'Eight coin, for the Fall, and I'll not haggle, I'm not a woman for it.' She nods at the bolts. 'One sits one under. For two you must find a second Sark.' She drums a finger on the wheel. 'The ear's the least of it. I have not heard a thing in thirty years, and I have heard everything since. The jaw takes the rest.'".
+  }
+  Topic tibyl_stone with tibyl "Ask Tibyl about her stone" when knows(actor, stones_seen) once {
+    Says "'Four.' She grins, with the half of her face that works. 'I was thirty and a fool and I said something in front of the sky. I cannot remember what. Cut my name, cut it with my eyes shut, I will not be told what I said.' She taps her jaw. 'And I lost my ears the next spring, and never heard it, and I should like to know what it was before I'm on the other side of the thing. If you are going to be at four with a net, bring me what drops.'".
+  }
+  Topic tibyl_bead with tibyl "Give Tibyl the bead from the fourth stone" when holding(actor, sark_bead) and not tibylHeard(party) once {
+    Says "She puts it into her mouth like a sweet. For a moment her eyes go to the roof. Then she laughs. It is not the flat laugh. It comes up from her chest, and she has to hold the grindstone. 'Oh,' she says. 'Oh, I was a terrible girl.' She wipes her eyes with the back of her wrist. 'I sang the whole of 'The Warden's Hat' to the Warden, which I will not repeat. And at the end I said — I said, 'Who is going to hear it, the sky?' And the sky has, hasn't it. Thirty-one years.' She gives you the bead back, and keeps nothing, and does not need to: 'I have it.' She counts eight coins into your hand, for the felt you paid and for the trouble of laughing.".
+    On discuss { Assert tibylHeard(party). Increase quantity(actor, gold) by 8. }
+  }
+  Person nim "Nim Sark" at square {
+    Role "a child of the Sarks". Ancestry human. Pronouns she. Manner cheerful. Peaceable.
+    Greets "A girl of ten in a hood of felt much too big for her is sitting on the square's edge-set glass, daring it to be warm. 'Grandmother says I am not to speak to the sky,' she says, 'in case it is rude. I shall be forty-one. I should like to be rude in a way I will be proud of.'".
+    Greets again "'Well?' says Nim.".
+  }
+  Topic nim_ask with nim "Ask Nim what she will say at the stone" when true once {
+    Says "'I do not know.' She has been thinking about it for a year. 'It has to be something a person of forty-one would like to have been told by a girl. It cannot be 'be good.' It cannot be 'be happy.' That is what everyone says and they were not helpful.'".
+  }
+  Topic nim_brave with nim "Suggest she tell herself to be brave" when not nimChose(party) once {
+    Says "'Brave,' says Nim, with disgust. 'To what? You do not know what I will be afraid of.' She chews her hood. 'It is not wrong. It is useless. I shall tell her to take the stairs two at a time.'".
+    On discuss { Assert nimChose(party). Assert nimBrave(party). }
+  }
+  Topic nim_rude with nim "Suggest she say something rude about the Wardens" when not nimChose(party) once {
+    Says "'Grandmother did. She says it is a family trade.' Nim thinks. 'Mm. I shall make it a rude one with a question in it, so that I am asking.' She is delighted. 'Dame Isaut will be dead. It is quite safe.'".
+    On discuss { Assert nimChose(party). Assert nimRude(party). }
+  }
+  Topic nim_true with nim "Suggest she say something true, whatever it is" when not nimChose(party) once {
+    Says "She goes very still, for a child. 'That is the worst one,' she says respectfully. 'I will have to be someone, first.' She pulls her hood down over her eyes. 'Go away. I'm busy.'".
+    On discuss { Assert nimChose(party). Assert nimTrue(party). }
+  }
+
+  // Nim, who has said she will speak to the sky, goes out to the Catchfield at midnight to do it.
+  Rule nim_runs when fallHour() and nimChose(party) and not nimSafe(party) and at(nim, square) { Retract at(nim, square). Assert at(nim, catch). }
+  Observe nim_on_field at catch when at(nim, catch) and fallHour() and not nimSafe(party) "Across the open sand, through the falling glass, a felt hood much too big for her is bobbing toward the ring, and under it, very small, a child is running. She has her mouth open already. She has not got a hood on her that will stop a thing.".
+  Observe nim_bench at fall_cellar when fallHour() and nimChose(party) and not nimSafe(party) "Nim Sark's place on the bench is empty. Her grandmother, who cannot hear her not answering, is looking at it with a face like a closed door.".
+  Action shelter_nim(actor: group) "Pull Nim Sark in under your felt" {
+    Requires able(actor) and company(actor) and at(actor, catch) and at(nim, catch) and hooded(party) and fallHour() and not nimSafe(party).
+    Time 0.
+    On success { Assert nimSafe(party). }
+    Result "You haul her in by the hood, felt and child, and the felt takes the Fall across your shoulders like a roof of hail. She does not look at you. She puts her mouth to the one gap in the stone, cups her hands, and says what she came to say. It goes up into the Fall without an echo.".
+  }
+  Rule nim_cut when afterFall() and at(nim, catch) and not nimSafe(party) and not nimHurt(party) says "Dame Isaut carries Nim off the field in her arms, the felt hood in rags and one small hand wrapped in a Warden's apron. 'She will keep every finger,' she says, to nobody. 'Her grandmother will not.' Tibyl's door, when you pass it, is shut." { Assert nimHurt(party). Retract at(nim, catch). Assert at(nim, square). }
+  Rule nim_home when afterFall() and at(nim, catch) and nimSafe(party) { Retract at(nim, catch). Assert at(nim, square). }
+  Topic nim_after with nim "Ask Nim what she said to the sky" when nimSafe(party) and nimBrave(party) once {
+    Says "'Stairs,' says Nim. 'Take them two at a time. It was all I had.' She considers it. 'It is better than it sounds. Thirty-one years of stairs.'".
+  }
+  Topic nim_after_rude with nim "Ask Nim what she said to the sky" when nimSafe(party) and nimRude(party) once {
+    Says "'I asked Dame Isaut,' says Nim, with immense dignity, 'whether she had ever been wrong about anything, and I put in a goat. I shall be forty-one and I shall be very glad.'".
+  }
+  Topic nim_after_true with nim "Ask Nim what she said to the sky" when nimSafe(party) and nimTrue(party) once {
+    Says "'No.' She does not even look at you. Then, to her own feet: 'You were under the felt. You heard it. You can keep it.'".
+  }
+  Topic nim_hurt with nim "Ask Nim about her hand" when nimHurt(party) once {
+    Says "'It is nothing.' She keeps it behind her. 'I got there. I said it. It was the wrong thing, I think, but it is up there now.' She looks at the hand. 'Grandmother says nobody will ever hear it but me. That is what a sky is for.'".
+  }
+
+  // ── Dorrit Calloway ───────────────────────────────────────────────────────────────────────────────────────────────
+  Person dorrit "Dorrit Calloway" at square {
+    Role "a collector for the Rì's Cabinet of Voices". Ancestry human. Pronouns she. Manner compassionate. Peaceable.
+    Buys gl_haul for 25 coin.
+    Greets "A woman in a travelling-coat the colour of dry grass is seated on a folding stool in the middle of the square, with a parasol against the glare off the paving and a leather satchel at her feet, lined with wool. 'Calloway,' she says. 'Dun Rì. I buy beads. I buy anybody's, at honest rates. I should be grateful if you did not look at the satchel as though it were a purse. It is a nest.'".
+    Greets again "'Calloway,' says Dorrit, to be sure you remember.".
+  }
+  Topic dorrit_cabinet with dorrit "Ask Dorrit what the Cabinet does with them" when true once {
+    Says "'We keep them. A voice is a thing that was once, and nobody else remembers it, and I think that is wasteful.' She turns the parasol. 'The Cabinet has four hundred and eleven, from forty Falls and other places, and I have listened to every one. A farmer's wife in the last war who counted her chickens aloud to a house with no one in it. The Rì's third consort, saying the word 'no' a hundred times in a bath.' She smiles. 'They are very well kept. They are not for sale. I only buy.'".
+  }
+  Topic dorrit_vail with dorrit "Ask Dorrit what she has really come for" when knows(actor, nine_known) once {
+    Says "She sets the parasol down. 'Hesper Ravel,' she says. 'Do you know the name? No. Nobody under forty does. She was the Rì's singer, and she vanished on tour thirty-one years ago this month with a wagon and two trunks. She was due at Dun Rì on the second of the month after, and did not come.' She looks at her hands. 'My mother heard her once, in a hall in the south. My mother never said anything about it afterward. She said nothing about anything afterward, which was the thing. I have been trying to make her say it for twenty years. There is a carter's record. There is a wagon that left Cullet at five in the morning on the night of the Fall.' She looks at you directly. 'If a bead from the ninth stone should be found, I should pay three hundred crowns for it. And I should listen to it once, before you decided.'".
+    On discuss { Assert knows(actor, singer_known). }
+  }
+  Topic dorrit_sell with dorrit "Sell Dorrit the bead from the ninth stone" when holding(actor, vail_bead) and not soldVail(party) and not holinHeard(party) once {
+    Says "She does not touch it at once. She takes out of her satchel a square of wool, and spreads it on her knee, and you lay the bead in it. 'Thank you,' she says, quietly. Three hundred crowns go into your hand, in a roll, with a brass band. 'I do not need to hear it here,' she says. 'I shall hear it at home, in the dark, alone.' And you remember, too late, that there was a man in the annealing-house asking for it by name. She does not.".
+    On discuss { Spend vail_bead from actor. Assert soldVail(party). Increase quantity(actor, gold) by 300. }
+  }
+  Topic dorrit_ask_holin with dorrit "Tell Dorrit Holin has heard it, and that he might let her" when holinHeard(party) and not dorritHeard(party) once {
+    Says "You go to the annealing-house, and come back with the bead, and Holin behind you with his arms folded and his chin up. He lets her sit. He puts it into her palm himself. 'Back teeth,' he says. 'Don't bite.' She puts it between them, and shuts her eyes, and the whole square is quiet. Holin watches her listen, and what he sees on her face makes him sit down. When she opens her eyes she says nothing for a long time. 'She was so much better than anyone said,' says Dorrit. She gives the bead back, and does not ask for anything, and walks away across the square very straight, with the parasol shut.".
+    On discuss { Assert dorritHeard(party). Increase quantity(actor, gold) by 40. }
+  }
+}

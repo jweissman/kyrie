@@ -1,0 +1,134 @@
+Module glassfall "The Night of the Glassfall" {
+  Description "Cullet, a glass-town on the lee of the Strewn, on the one night in thirty-one years when the sky lets down every word spoken on its Catchfield last time.".
+
+  // Cullet lies a long day downwind of the Strewnfield, where a room of glass fell into the barley. The town's glass is
+  // old Strewn glass, and every thirty-one years the wind off the Room lets down a Fall: thread and bead, humming, over
+  // the Catchfield. Each bead holds a voice that spoke there the last time, and drops again where its speaker stood.
+
+  Place country "the Lee of the Strewn" is region within imbar.
+  Place cinder "the cinder road" is wilderness within country at 0, 0.
+  Place cullet "Cullet" is settlement within country at 0, 1.
+  Place catchland "the Catchfield" is wilderness within country at 1, 1.
+  Place annealing "the annealing-house" is building within cullet.
+  Place sarks "the Sarks' shed" is building within cullet.
+  Place wardcell "the Fall cellars" is site within cullet.
+
+  Place road "the cinder road" is room within cinder at 0, 0 outdoors.
+  Place square "the square of Cullet" is room within cullet at 1, 1 outdoors.
+  Place floor "the annealing-house floor" is room within annealing at 0, 0.
+  Place shed "the grinding-shed" is room within sarks at 0, 0.
+  Place fall_cellar "the Fall cellars" is room within wardcell at 0, 0 underground.
+  Place catch "the Catchfield" is room within catchland at 0, 0 outdoors.
+
+  Passage coming_in "the last of the cinder road" is road between road and square taking 20 minutes.
+  Passage anneal_door "the annealing-house door" is door between square and floor.
+  Passage shed_door "the Sarks' door" is door between square and shed.
+  Passage cellar_steps "the cellar steps" is steps between square and fall_cellar taking 5 minutes.
+  Passage field_way "the Catchfield path" is path between square and catch taking 20 minutes.
+
+  Query dawn() means watch(clock) >= 144.
+  Query fallHour() means watch(clock) >= 96 and watch(clock) < 108.
+  Query afterFall() means watch(clock) >= 108.
+
+  Relation netted(group). Relation hooded(group). Relation standSafe(group). Relation standCut(group).
+  Relation spoke(group). Relation spokeName(group). Relation spokeSecret(group). Relation spokeListen(group).
+  Relation hauled(group). Relation heardVail(group).
+  Relation holinHeard(group). Relation holinShards(group). Relation maughHeard(group). Relation soldVail(group).
+  Relation tibylHeard(group). Relation dorritHeard(group). Relation nimChose(group). Relation promisedHolin(group).
+  Relation nimBrave(group). Relation nimRude(group). Relation nimTrue(group). Relation nimSafe(group). Relation nimHurt(group). Relation gotNets(group). Relation holinKnows(group). Relation gotFelt(group).
+  Measure beads().
+  Initially Set beads() to (4d6) + 20.
+
+  Kind gl_net "a pair of Warden's catch-nets" is gear worth 1 weighing 3 described "A net of black horsehair on a rope frame, tight as a drum, each cord waxed. Beads that fall into it do not break.".
+  Kind gl_felt "a length of quilted felt" is gear worth 1 weighing 3 described "Four thicknesses of wool felt quilted with waxed thread, long enough to stand under. It smells of sheep and old lamp-oil.".
+  Kind gl_haul "a net-full of Fall beads" is treasure worth 1 weighing 2 described "A hundred small beads in the colours of the inside of a shell, each one faintly warm. Hold any to your teeth and it mutters; none of these is anybody's you know.".
+  Kind vail_bead "the bead from the ninth stone" is treasure worth 1 weighing 1 described "A bead the size of a thumb-joint, the grey-pink of a tongue. Held to the light there is a thread inside it, coiled like a hair in a locket.".
+  Kind vail_shards "the shards of the ninth stone's bead" is treasure worth 1 weighing 1 described "A palmful of grey-pink splinters. Put one to your teeth and it says a syllable, and then another.".
+  Kind maugh_bead "the bead from the tenth stone" is treasure worth 1 weighing 1 described "A bead as clear as water, the size of a pea. It shakes very slightly in the hand, as a held breath does.".
+  Kind sark_bead "the bead from the fourth stone" is treasure worth 1 weighing 1 described "A bead the green of bottle-glass, with a flaw in it like a laugh.".
+
+  // ── The road ──────────────────────────────────────────────────────────────────────────────────────────────────────
+  Observe road_scene at road when true "The cinder road comes down off the Strewn between banks of green glass slag, and every post along it has a bunting of thread: white, for the Fall. Smoke is going straight up from the town. There is no wind at all.".
+  Observe road_still at road when true "Strangers are walking in with their good coats over their arms. Nobody is walking out.".
+
+  // ── The square ────────────────────────────────────────────────────────────────────────────────────────────────────
+  Observe square_scene at square when true "Cullet's square is paved with its own cullet, glass set on edge, so that the light comes up at you. On the north side the annealing-house breathes heat through an open door. A hand-lettered board says THE FALL: TONIGHT, MIDNIGHT. SEATS ON THE STAND, ONE CROWN. FOLK OF CULLET FREE, BELOW.".
+  Observe square_hush at square when fallHour() "Not a soul on the square. Every shutter is closed, and every door has a thread across it. From the Catchfield comes a sound like a thousand wet fingers drawn round a thousand rims.".
+  Observe floor_scene at floor when true "A long floor of sand and glowing mouths. Gaffers turn pipes in the heat and nobody speaks, for the noise, and everyone makes a small gesture of the thumb to the hip when they want a thing handed to them.".
+  Observe shed_scene at shed when true "A cold shed lined with pale discs on wooden pegs, lenses in every state between cast and finished, and a grindstone that has not stopped in the time you have been looking. Felt hangs in bolts from the roof beams, as bats do.".
+  Observe cellar_scene at fall_cellar when true "A vaulted cellar the length of the square, floored with sand and hung with felt, with benches down both sides and a plain brazier at the end. It is built to hold the whole town and has done so twice.".
+  Observe cellar_up at fall_cellar as sound when fallHour() "Overhead the whole world hums on one note, and under the note, very faint, there are people talking. The people on the benches are listening to them with their eyes shut.".
+  Observe catch_scene at catch when not fallHour() "The Catchfield: an acre of swept grey sand ruled by twelve upright stones, each the height of a man and each with a cup worn in its head. Every stone has a name cut in it, in many hands, over and over, a stone's whole life of names, except two. A long board Stand stands at the field's edge, with benches.".
+  Discovery stones_seen "Twelve stones stand in the Catchfield, and the names cut in them are the names of those who spoke there at the last Fall, so that their kin may catch what they said. The ninth and tenth are cut with nothing.".
+  Observe stones_look at catch when not fallHour() "The names are cut in a ring round each stone, the newest on top: THIRTY-ONE YEARS, and then the name. At the ninth there is no ring. At the tenth, a ring begun and given up: a P.".
+  Thing stones "the twelve speaking stones" at catch {
+    Wonder natural rare for cultural, aesthetic "Twelve stones ring the Catchfield, and what is said aloud among them is remembered by the sky for thirty-one years, and then handed back.".
+    State standing "The twelve stones stand in their ring, cups empty, waiting.".
+    Tries looking.
+  }
+  Observe stones_tried at catch when tried(stones, looking) "You go round the ring, reading. Most are names of Cullet: gaffers and wives and a long line of Sarks. Every stone is worn smooth in the cup, as a thumb wears a doorstep. Stone four is cut TIBYL SARK, in her own sure hand, and a smaller stone-cutter's mark beside it: she cut it with her eyes shut, to feel the line." teaches stones_seen.
+
+  // ── The Fall itself ───────────────────────────────────────────────────────────────────────────────────────────────
+  Hazard glass_cut "the glass of the Fall, falling" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
+  Thing fall "the Fall" at catch {
+    State waiting "The sky over the Catchfield is clear and windless and an unremarkable green.".
+    State falling dangerous "The glass is coming down in threads on the open field, humming, and it opens whatever it touches.".
+    State sheltered "The glass is coming down all round the felt in a standing hum.".
+    State over "The Fall is over. The sand of the Catchfield is shin-deep in beads and thread, shining like the inside of a shell.".
+  }
+  Rule glass_flays when state(fall, falling) and at(party, catch) { Assert strikes(glass_cut, party). }
+  Rule fall_comes when fallHour() and state(fall, waiting) and not hooded(party) { Assert state(fall, falling). }
+  Rule fall_comes_hooded when fallHour() and state(fall, waiting) and hooded(party) { Assert state(fall, sheltered). }
+  Rule fall_ends when afterFall() and (state(fall, falling) or state(fall, sheltered) or state(fall, waiting)) { Assert state(fall, over). }
+
+  Observe fall_first at catch when state(fall, sheltered) and fallHour() "At midnight the sky over the field goes the colour of the inside of a shell. Nothing falls for a long moment. Then a thread comes down out of the dark, thin as a hair, humming one low note, and lands in the nearest stone's cup without a sound; and another; and the field is full of them, a slow white rain in no hurry, and every thread sings.".
+  Observe fall_voices at catch when state(fall, sheltered) and fallHour() "Then, among the singing, you hear people. Not loud. A man says, 'Is that it?' A child says, 'It's cold.' Someone is arguing about a cow. A woman says a name twice, quietly, as one tries a key. They are thirty-one years old, and they are falling all round you, and each one comes down at the stone where it was said, and stops.".
+  Observe fall_cut at catch when state(fall, falling) and fallHour() "The Fall comes down on the bare field, and it is beautiful, and it is not weather: it is a thousand small knives. There is nothing to be under. You hear voices in it, and cannot stop to listen.".
+  Observe fall_over at catch when state(fall, over) "A silence like the silence after a bell. The beads lie where they fell, each one's last word still in it. Here and there one is still muttering to itself, and goes quiet as you come near.".
+
+  // ── What the player may say to the sky ────────────────────────────────────────────────────────────────────────────
+  Action say_name(actor: group) "Stand at a stone and say your own name to the sky" {
+    Requires able(actor) and company(actor) and at(actor, catch) and not spoke(party) and not afterFall().
+    Time 10 minutes.
+    On success { Assert spoke(party). Assert spokeName(party). }
+    Result "You say your name to the open field, once, and it goes up without an echo. The sky takes it. It will be thirty-one years. Somebody you have not met will hold it to their teeth.".
+  }
+  Action say_secret(actor: group) "Stand at a stone and say what you have never said aloud" {
+    Requires able(actor) and company(actor) and at(actor, catch) and not spoke(party) and not afterFall().
+    Time 10 minutes.
+    On success { Assert spoke(party). Assert spokeSecret(party). }
+    Result "You say it. It is shorter than you expected and the field is not shocked. It goes up like breath on a cold morning, and the cup of the stone, where it will fall, stays empty and patient.".
+  }
+  Action say_nothing(actor: group) "Stand at a stone and say nothing, and be the one who listens" {
+    Requires able(actor) and company(actor) and at(actor, catch) and not spoke(party) and not afterFall().
+    Time 10 minutes.
+    On success { Assert spoke(party). Assert spokeListen(party). }
+    Result "You stand a long time at the stone with your mouth shut. It is the strangest thing you have said to the sky, and the stone, which has heard a great many words, seems almost relieved.".
+  }
+
+  // ── Nets, felt, the stand ─────────────────────────────────────────────────────────────────────────────────────────
+  Thing visitors_stand "the Stand" at catch {
+    State raised "Forty seats of plank on trestles, with a rail, under no roof: thirty-odd visitors have already taken their places in their good coats, with cushions.".
+    State struck "The Stand is down, plank by plank, and stacked behind the wall. The visitors are in the cellars, complaining, with their cushions.".
+    State covered "The Stand has felt hung along its open side from rail to ground, and the visitors sit under it in the dark smelling of sheep, delighted.".
+  }
+  Action spread_nets(actor: group) "Spread the Warden's nets under the stones" {
+    Requires able(actor) and company(actor) and at(actor, catch) and holding(actor, gl_net) and not netted(party) and not afterFall().
+    Time 2 hours.
+    On success { Spend gl_net from actor. Assert netted(party). }
+    Result "You peg the black nets out under the ninth, the tenth and the fourth, tight as drums, so that whatever drops from the cup will fall into hair and not onto sand. It is the first honest work you have done in a week and your hands are sore from it.".
+  }
+  Action raise_hood(actor: group) "Rig the felt into a hood against a stone, and sit under it" {
+    Requires able(actor) and company(actor) and at(actor, catch) and holding(actor, gl_felt) and not hooded(party) and not afterFall().
+    Time 30 minutes.
+    On success { Spend gl_felt from actor. Assert hooded(party). }
+    Result "You lean the felt against the twelfth stone and peg it down on three sides, a tent for one, with the open side turned to the ring. There is just room to sit and see.".
+  }
+  Action cover_stand(actor: group) "Hang the felt along the Stand's open side" {
+    Requires able(actor) and company(actor) and at(actor, catch) and holding(actor, gl_felt) and state(visitors_stand, raised) and not afterFall().
+    Time 30 minutes.
+    On success { Spend gl_felt from actor. Assert standSafe(party). Assert state(visitors_stand, covered). }
+    Result "The visitors help, after a fashion, passing the pegs, asking whether it will spoil the view. A matron in lilac says she did not pay a crown to look at a blanket. By the time the last peg is in, she has stopped talking.".
+  }
+  Rule fall_cuts_stand when fallHour() and not standSafe(party) and not standCut(party) says "From the Stand there is a shriek like a kettle, and another, and then a great many. The Wardens run with lanterns. You hear the word 'surgeon' a good many times before the Fall is done." { Assert standCut(party). }
+}
