@@ -7,8 +7,8 @@ import { Agency } from './agency';
 import { ActionTime } from './action-time';
 import { CreatureFacts } from './creature-facts';
 import { Planner } from './planner';
-import { ModuleWriter, ObservationText, World, KeyedReads, Reads, EndingOrder, type Call, type Change, type Module,
-  type Operator, type Predicate, type WorldRule, type WorldState, KyrObservations } from 'kyr-lang';
+import { ModuleWriter, ObservationText, World, KeyedReads, Reads, WorldReads, EndingOrder, type Call, type Change,
+  type Module, type Operator, type Predicate, type WorldRule, type WorldState, KyrObservations } from 'kyr-lang';
 import { Anchoring } from './anchoring';
 import { Journey } from './journey';
 import { Consequences } from './consequences';
@@ -408,9 +408,9 @@ export class CampaignTick {
     // does: of the rules a watch woke, four in five had been solved for every binding only for a part asking of no
     // variable, or a fact of which there is none, to fail them all (AX-10). One with none is asked whole.
     const open = World.variables(rule.when), blocked = open ? RuleHolds.stays(rule, world) : undefined;
-    const found = blocked ? [] : this.found(rule, world);
+    const solved = blocked ? undefined : WorldReads.of(() => this.found(rule, world)), found = solved?.value ?? [];
     const held = found.length ? undefined : blocked ?? (open ? undefined : RuleHolds.stays(rule, world))
-      ?? { reads: RuleHolds.keyed(rule, world.module) };
+      ?? { reads: RuleHolds.read(rule, world.module, solved) };
     this.held(rule, idle, world, held);
     return found;
   }

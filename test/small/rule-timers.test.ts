@@ -36,7 +36,8 @@ describe('a rule held to the clock', () => {
     expect(CampaignTick.instances(meal!, w)).toEqual([]);
     const keys = RuleWakes.of(m).why(meal!, w)!.keys.map(k => KeyedReads.said(k));
     expect(keys).not.toContain('watch(clock, ·)');
-    expect(keys).toContain('nextMeal');
+    // Each eater's own meal, as the solve read it (OR-2070: held on what it read, not on every meal of the world).
+    expect(keys).toEqual(expect.arrayContaining(['eats', 'nextMeal(hen, ·)', 'nextMeal(goat, ·)']));
   });
   it('is asked at the watch it may hold at, and not before', () => {
     let w = tick(new World(m).apply(m.initial), 1);

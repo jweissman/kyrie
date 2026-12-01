@@ -69,7 +69,11 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // said. Groundings 3,435 -> 3,320 and nothing 2,949 -> 2,854 (main's over the same walk, 1 December); settled unmet
 // 2,438 -> 2,363 with them, the 75 schemas a narrated leg's whole frame had asked, unmet, and no longer asks at all.
 // Both over main (1 December): boredom's rules (4,385) with the spine's groundings, nothing and unmet.
-const kept = { rules: 4385, held: 597, groundings: 3320, nothing: 2854, unmet: 2363, attackUnmet: 36 };
+// spine-1201 (OR-2070): a rule found idle by its solve, or by a part asking of no variable (a guard through a query:
+// faced(), waylaid()), held on what that solve or test read (KeyedReads.read: its ?variables by what they were bound
+// to), not on all its condition names whole: rules solved 4,375 -> 3,979, the part held on asked again 7,764 -> 6,649,
+// held 597; the rules woken by at read whole 606 -> 0 (been_there, stood_first, temper_shies by at(party, ·) now).
+const kept = { rules: 3979, held: 597, groundings: 3320, nothing: 2854, unmet: 2363, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

@@ -1,5 +1,5 @@
-import { ComputedRelations, KeyedReads, type Call, type Module, type Predicate, type World,
-  type WorldRule } from 'kyr-lang';
+import { ComputedRelations, KeyedReads, WorldReads, type Call, type Module, type Predicate, type World,
+  type WorldRule, type Picks } from 'kyr-lang';
 
 // What a rule found idle is held on (see CampaignTick.instances), in keyed reads (KeyedReads): the part of its
 // condition that keeps it from holding at all, read longest ago, where one does; else all its condition reads, each by
@@ -29,6 +29,13 @@ export class RuleHolds {
   // Kept by module first, weakly: a rule kept with the module it was read in had kept that module, and every index
   // made of it, alive for the rest of the game once a module was joined and the rule not read again (OR-2401).
   private static readonly all = new WeakMap<Module, WeakMap<WorldRule, string[]>>();
+  // Or, where it was solved and found nothing, what the solve read, keyed (OR-2070: KeyedReads.read, the keyed reads a
+  // kept grounding is filed by): the ?variables it bound read by what they were bound to, so that a rule asking where
+  // the company stands (at(?c, ?p) once company(?c) has given ?c, or a query's body through it) is woken by the company
+  // moving, not by anyone anywhere. A solve that read everything, or none, is held on all its condition reads.
+  static read(rule: WorldRule, module: Module, solved?: { reads?: readonly string[]; picks?: Picks }): string[] {
+    return (solved && KeyedReads.read(solved)) ?? this.keyed(rule, module);
+  }
   static keyed(rule: WorldRule, module: Module): string[] {
     return this.once(this.all, module, rule, () => KeyedReads.of(module, rule.when));
   }
@@ -45,12 +52,19 @@ export class RuleHolds {
   // nothing yet granted anyone); an or each branch of which fails so (held on what each branch is held on); an and
   // one part of which does. A fact compared, or computed (distinct), or a query's, is not read so.
   private static blocks(world: World, part: Predicate): string[] | undefined {
-    if (this.isClosed(part)) { return world.test(part) ? undefined : this.keys(world.module, part); }
+    if (this.isClosed(part)) { return this.failed(world, part); }
     if (part.kind === 'call') { return this.none(world, part) ? this.keys(world.module, part) : undefined; }
     if (part.kind === 'and') { return this.blocks(world, part.left) ?? this.blocks(world, part.right); }
     if (part.kind !== 'or') { return undefined; }
     const left = this.blocks(world, part.left), right = left && this.blocks(world, part.right);
     return right && this.either(part, left!, right);
+  }
+  // A part that asks of no variable, where it fails: held on what its test read (KeyedReads.read: a guard asked through
+  // a query, faced()'s at(?g, ?p), read where the company stands, not wherever anyone does: OR-2070), else on all it
+  // reads.
+  private static failed(world: World, part: Predicate): string[] | undefined {
+    const tested = WorldReads.of(() => world.test(part));
+    return tested.value ? undefined : KeyedReads.read(tested) ?? this.keys(world.module, part);
   }
   // A part's keys, made once a part and module (a rule woken every watch asks its part again every watch).
   private static readonly parted = new WeakMap<Module, WeakMap<Predicate, string[]>>();

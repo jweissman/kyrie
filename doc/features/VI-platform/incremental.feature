@@ -419,3 +419,13 @@ Feature: Incremental computation
     Spec: test/small/grounding-subset.test.ts
     In: some of the schemas asked through the line the whole is
     Test: shares what a subset grounds with the whole asked after it, and asks the rest a write woke
+
+  Scenario: is held on what the solve read, by what its variables were bound to
+    Spec: test/small/rule-solve-held.test.ts
+    In: a rule found idle by its solve
+    Test: is held on what the solve read, by what its variables were bound to
+
+  Scenario: sleeps while others walk elsewhere, and wakes when the company or someone where it stands moves
+    Spec: test/small/rule-solve-held.test.ts
+    In: a rule found idle by its solve
+    Test: sleeps while others walk elsewhere, and wakes when the company or someone where it stands moves
