@@ -67,11 +67,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
     await page.close();
   }, 300000);
   // Opened from its files with no flag (OR-2417: a player opening out/site from disk), Chromium counts every
-  // painting another origin and the canvas may not read its pixels: the painting is drawn in the Spectrum's colours
-  // all the same (ZxUnread), every pixel of the screen's canvas a BRIGHT colour (each channel nothing or full), never
-  // as painted (the row had said the fallback stood at 256×192; it stood at the screen's size, as painted, and stands
-  // there now filtered).
-  it('draws the first scene\'s painting in the Spectrum\'s colours when opened from its files with no flag', async () => {
+  // painting another origin and the canvas may not read its pixels: the painting is drawn in black and white all the
+  // same (ZxUnread), every pixel of the screen's canvas the ink or the paper, never as painted (the row had said the
+  // fallback stood at 256×192; it stood at the screen's size, as painted, and stands there now filtered). The first
+  // scene's moment (a clear day in a town) is the machine's white ink.
+  it('draws the first scene\'s painting in black and white when opened from its files with no flag', async () => {
     const plain = await MonoBrowser.launch([]);
     try {
       const { page, errors } = await MonoBrowser.page(plain, { width: 1280, height: 800 },
@@ -100,9 +100,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
         for (let i = 0; i < d.length; i += 4) { seen.add(`${d[i]},${d[i + 1]},${d[i + 2]}`); }
         return [...seen];
       }, shot);
-      const bright = colours.filter(c => c.split(',').every(v => v === '0' || v === '255'));
-      expect(colours.filter(c => !bright.includes(c))).toEqual([]);
-      expect(bright.length).toBeGreaterThan(2);
+      expect(colours.sort()).toEqual(['0,0,0', '215,215,215']);
       expect(errors).toEqual([]);
       await reader.close();
       await page.close();

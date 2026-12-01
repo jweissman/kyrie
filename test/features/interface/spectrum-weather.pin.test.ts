@@ -6,6 +6,7 @@ import { ZxWeather } from '../../../web/reader/spectrum/zx-weather';
 import { ZxFilter, type ZxScreen } from '../../../web/reader/spectrum/zx-filter';
 import { ZxSky } from '../../../web/reader/spectrum/zx-sky';
 import { ZxTone } from '../../../web/reader/spectrum/zx-tone';
+import { ZxColour } from '../../../web/reader/spectrum/zx-colour';
 import { AyAir } from '../../../web/reader/spectrum/ay-air';
 import { AyDesk } from '../../../web/reader/spectrum/ay-desk';
 import type { Frame } from '../../../src/creation/protocol';
@@ -228,17 +229,17 @@ describe('Interface › The Spectrum\'s weather and night', () => {
 });
 
 describe('Interface › The Spectrum\'s weather and night', () => {
-  // The owner, 1 December: "slower drops that actually drag the colours; noisy rain doesn't help". On a painting that
-  // keeps its own colours (ZxScreen.tone) the rain is few heavy drops, each a streak dragging the colours above it down
-  // its length, falling a pixel or two a tick.
-  it('rains on a painting\'s own colours in few slow drops that drag the colours above them down', () => {
+  // The owner, 1 December: "slower drops that actually drag the colours; noisy rain doesn't help". On a painting's
+  // inked screen (ZxColour.dress) the rain is few heavy drops, each a streak dragging the pixels above it down its
+  // length, falling a pixel or two a tick.
+  it('rains on a painting\'s ink in few slow drops that drag the pixels above them down', () => {
     const cols = 16, rows = 12, width = cols * 8, height = rows * 8, rgba = new Uint8ClampedArray(width * height * 4);
     // Bands of colour down the screen, so that a colour dragged down shows where it came from.
     for (let i = 0; i < width * height; i++) {
       const band = Math.floor(i / width / 8);
       rgba.set([(band * 40) % 256, (band * 90) % 256, (band * 150) % 256, 255], i * 4);
     }
-    const base = ZxFilter.screen(rgba, { width, height, tone: true, lift: false });
+    const base = ZxColour.dress(ZxFilter.screen(rgba, { width, height, lift: false }), { ink: 5, bright: true });
     const clear = ZxFilter.rgba(base), storm = Screens.air({ rain: 1, storm: 1 });
     const at = (t: number) => {
       const out = new Uint8ClampedArray(clear.length);

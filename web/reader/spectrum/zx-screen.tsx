@@ -81,14 +81,11 @@ export class ZxScreen {
     const latest = useRef<ZxNow>({ parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page });
     latest.current = { parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page };
     useEffect(() => ZxKeys.listen(latest, { light, arm, say, turn, take }), []);
-    useEffect(() => ZxPainting.warm(), []);
     // What the lit row is, else what a key said; and where a page held for a long press's answer was let go with none
     // (CommitHold), that, in the same line.
     const considered = lit >= 0 ? shown.rows[lit]?.say : undefined, late = PageFrame.useUnanswered();
     const air = ZxSky.asked(useContext(ZxSky.Air), parts.kind), colour = useContext(ZxColour.Asked);
-    const tints = !!colour && ZxColour.tints(colour.mode, parts.kind);
-    const tint = tints ? ZxColour.table(colour.mode, colour.at) : undefined;
-    const toning = tints ? ZxColour.toning(colour.mode, colour.at) : undefined;
+    const ink = colour ? ZxColour.ink(colour.mode, colour.at, parts.kind) : undefined;
     const text = <ZxScreen.Words parts={parts} grid={grid} />;
     const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light, pressed, ...taken ? { taken } : {},
       said: late ? CommitHold.said : said ?? considered ?? '' }} />;
@@ -101,7 +98,7 @@ export class ZxScreen {
     return <div className={`zx zx-${parts.kind}${parts.picture ? ' pictured' : ''}${grid.phone ? ' phone' : ''}`} id="page"
       data-page={parts.kind} data-template={parts.kind} aria-busy={parts.busy ? true : undefined} style={vars}>
       {parts.picture && <ZxPainting.View src={parts.picture.src} grid={ZxGrids.bleed(grid)} kind={parts.kind} {...air ? { air } : {}}
-        {...tint ? { tint } : {}} {...toning ? { toning } : {}}
+        {...ink ? { ink } : {}}
         {...parts.picture.focus !== undefined ? { focus: parts.picture.focus } : {}}
         {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.bled(ZxGrids.clear(grid, !!parts.field)),
           ZxGrids.bleed(grid)) } : {}}

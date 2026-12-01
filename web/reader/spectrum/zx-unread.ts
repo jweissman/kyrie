@@ -1,17 +1,16 @@
-import { ZxFilter } from './zx-filter';
+import { ZxWeather } from './zx-weather';
 
 // A painting the page may not read (OR-2417): opened from its files, with no server, the browser counts every file
 // another origin, so a canvas a painting is drawn on taints and its pixels cannot be read back for the Spectrum's
-// filter (ZxFilter). The painting had then stood as painted, in a screen of the Spectrum's. Here it is drawn in the
-// Spectrum's colours all the same, by what a canvas does without reading a pixel: the painting's colours raised a
-// little and halved, the filter's 2×2 ordered dither added over it (each pixel's threshold where it stands), then
-// every channel driven to nothing or to its full BRIGHT level (a contrast steep enough that no whole value is left
-// between). Each pixel is then one of the Spectrum's eight BRIGHT colours, dithered as the filter dithers. What it
-// cannot do unread is the attribute clash (two colours a cell) and the weather drawn on the filtered cells: both need
-// the pixels (OR-2860).
+// filter (ZxFilter). Here it is drawn in black and white all the same, by what a canvas does without reading a pixel:
+// the painting made grey, its contrast raised a little and halved, a 4×4 ordered dither added over it (each pixel's
+// threshold where it stands), then driven to nothing or to full (a contrast steep enough that no whole value is left
+// between). Each pixel is then black or white, dithered by its place where the filter diffuses (ZxPainting then
+// multiplies it by the moment's ink). What it cannot do unread is the weather drawn on the screen: that needs the
+// pixels (OR-2860).
 export class ZxUnread {
-  // What raises the painting's colours before it is halved, as the filter's pre-pass lifts a cast.
-  static readonly lift = 'saturate(160%) brightness(50%)';
+  // The painting made grey, a little lifted, and halved.
+  static readonly lift = 'grayscale(100%) contrast(115%) brightness(50%)';
   // Every channel to 0 or 255: a whole value under half (127) goes under nothing, one over it (128) past full.
   static readonly steep = 'contrast(100000%)';
   // The painting drawn on a canvas that cannot be read (source), drawn again in the Spectrum's colours.
@@ -32,13 +31,13 @@ export class ZxUnread {
     o.drawImage(work, 0, 0);
     return out;
   }
-  // The 2×2 thresholds as a pattern of greys: each (1 - t) of half the range, so that v / 2 + it passes half where v
+  // The 4×4 thresholds as a pattern of greys: each (1 - t) of half the range, so that v / 2 + it passes half where v
   // passes t of the whole.
   private static dither(): CanvasPattern | undefined {
-    const tile = ZxUnread.canvas(2, 2), ctx = tile.getContext('2d');
+    const tile = ZxUnread.canvas(4, 4), ctx = tile.getContext('2d');
     if (!ctx) { return undefined; }
-    const data = ctx.createImageData(2, 2);
-    ZxFilter.bayer.forEach((t, i) => {
+    const data = ctx.createImageData(4, 4);
+    ZxWeather.bayer.forEach((t, i) => {
       const g = Math.round((1 - t) * 128);
       data.data.set([g, g, g, 255], i * 4);
     });

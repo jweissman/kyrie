@@ -2,21 +2,18 @@ import type { AirLevels } from '../../../src/presentation/atmosphere';
 import { ZxFilter, type ZxScreen } from './zx-filter';
 import { ZxWeather } from './zx-weather';
 
-// The weather and the night on a painting that keeps its own colours (ZxScreen.tone: the dress's first exception,
-// 24-bit for the paintings and the weather alone), and the night's gradient by the second (8-bit, sparingly, for a
-// smooth change alone). The owner, 1 December: "these gradual color dissolves aren't working ... everything goes to
-// blue
-// because it's night ... if we cheated slightly and had 8-bit color sparing just for smooth color interpolation it
-// could be interesting"; and of the rain, "slower drops that actually drag the colours; noisy rain doesn't help".
-// - The night: each cell's two colours carried toward moonlight as the dark comes, continuously (no whole steps), from
-//   the screen's sides inward as before (ZxWeather.step's rank, now a share): their light let down, their hue kept in
-//   part and drawn toward a cool grey-blue, so that night is moody and the painting still reads; the way from day to
-//   night interpolated in 8-bit steps (its share of the night held to 256 levels), which is all the second exception
-//   allows. (A sheet tried the colours on the way held to an 8-bit palette, RGB332, instead: its two bits of blue left
-//   every dark colour olive, the opposite of moonlight; the steps of the change are what is 8-bit now.)
-// - The rain: few drops, slow and heavy, each a short streak that drags the colours above it down (the pixels over its
+// The weather and the night on a painting's inked screen (ZxColour.dress: its cells' colours kept as colours,
+// ZxScreen.tone; the weather keeps its 24-bit exception, the paintings no longer), and the night's gradient by the
+// second (8-bit, sparingly, for a smooth change alone). The owner, 1 December: "these gradual color dissolves aren't
+// working ... if we cheated slightly and had 8-bit color sparing just for smooth color interpolation it could be
+// interesting"; and of the rain, "slower drops that actually drag the colours; noisy rain doesn't help".
+// - The night: each cell's ink carried toward moonlight as the dark comes, continuously (no whole steps), from the
+//   screen's sides inward in even rings (ZxTone.share): its light let down, its hue kept in part and drawn
+//   toward a cool grey-blue, so that night is moody and the painting still reads; the way from day to night
+//   interpolated in 8-bit steps (its share of the night held to 256 levels), which is all the second exception allows.
+// - The rain: few drops, slow and heavy, each a short streak that drags the pixels above it down (the pixels over its
 //   head carried down its length, a little lighter at the head), never a speck of noise; aslant by the wind.
-// - Fog and snow as the palette's (ZxWeather), on the cells' own colours: the fog's mist a pale grey let down by the
+// - Fog and snow as the palette's (ZxWeather), on the cells' colours: the fog's mist a pale grey let down by the
 //   night.
 export class ZxTone {
   // Drops a cell at the fullest rain, and a storm's more; how far a drop falls a tick (pixels).
@@ -52,13 +49,13 @@ export class ZxTone {
     }
     return to;
   }
-  // A cell's share of the night (0 to 1, past it pitch dark), continuous from no dark: by how far in it stands.
+  // A cell's share of the night (0 to 1, past it pitch dark), continuous from no dark: by how far in it stands. (Each
+  // cell's own share of chance went with the paintings' own colours, 1 December: on one ink it mottled a pale sky in
+  // squares; the dark now closes in from the sides in even rings.)
   static share(dark: number, cx: number, cy: number, grid: { cols: number; rows: number }): number {
     if (dark <= 0) { return 0; }
     const side = Math.min(cx, grid.cols - 1 - cx, cy, grid.rows - 1 - cy);
-    const edge = Math.min(1, side / Math.max(1, Math.min(grid.cols, grid.rows) / 2));
-    const own = (ZxWeather.hash(cx * 131 + cy * 7919) % 1000) / 1000;
-    const rank = 0.75 * edge + 0.25 * own;
+    const rank = Math.min(1, side / Math.max(1, Math.min(grid.cols, grid.rows) / 2));
     // Nothing at no dark; the sides a third faster than the dark, the middle a third slower.
     return Math.max(0, Math.min(dark >= 5 ? 1.25 : 1, dark / 4 * (1.3 - 0.6 * rank)));
   }

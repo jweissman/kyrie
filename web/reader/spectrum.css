@@ -1,7 +1,7 @@
 /* ---- The Spectrum (OR-2222; doc/design/direction-2026-11-28-spectrum.md): the whole application in the Spectrum's
    dress where Options sets it (the engine's theme hint, applied by the frame: Spectrum.View). One frame for its
    templates (ZxScreen): the screen a grid of character cells, centred in the window with no border about it (the
-   owner, 1 December): the painting filtered to the grid and a cell past it each side, bleeding to the window's edges,
+   owner, 1 December): the painting in black and white to the grid and a cell past it each side, bleeding to the window's edges,
    shown by whole device pixels, and the status and console lines reaching across the window; a status line in inverse video across its
    top; one solid box of words standing on whole cells of the painting; the rows with a one-cell bar in the colour of
    what each is, a plain row none, and no digits; the diamond in the cell at the bottom right. In an 8×8 face (Unscii,
@@ -11,8 +11,9 @@
    Atlas's colours stand only in a row's bar and the diamond, as the Spectrum's own BRIGHT colours. Hovering or lighting
    a row changes no size (OR-2550).
    Its three exceptions (the owner, 1 December), each held by test/features/interface/spectrum-dress.pin and nowhere
-   wider: (1) 24-bit colour for the paintings and the weather alone, on the canvas: a painting keeps its own colours
-   for each cell's ink and paper (ZxFilter's tone), the weather drawn on them (ZxTone); (2) 8-bit, sparingly, for a
+   wider: (1) 24-bit colour for the weather alone, on the canvas (the paintings' share of it superseded the same day:
+   a painting is one ink on black, its ink the moment's, ZxFilter and ZxColour), the rain dragging the pixels above
+   it and the fog's mist drawn on the ink (ZxTone); (2) 8-bit, sparingly, for a
    smooth change alone: the way from day to night in 256 steps (ZxTone.stepped); (3) the Atlas's indicator a gradient
    of its opportunities' colours, flowing slowly down the bar (ZxRows.gradient, stepped by the client, still under
    reduced motion), on the bar alone and never on words. This sheet itself draws no gradient and animates nothing.

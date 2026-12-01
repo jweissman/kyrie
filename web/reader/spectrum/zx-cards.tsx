@@ -22,8 +22,8 @@ import type { Depths } from './zx-rows';
 // A black card is drawn from its cell of the owner's sheet (the three's strip, or a card's own: data/arcana/faces.json)
 // at half its size (64 by 100), ink on paper, white on black;
 // a painted card (a leader of the major arcana) cropped as its card (data/arcana/faces.json) and put through the
-// Spectrum's filter (ZxFilter), so that both read as the same machine's. Nothing is drawn of the page's own: no
-// control, no alpha, no gradient; colours only the Spectrum's fifteen.
+// Spectrum's filter (ZxFilter: black and white, in the card's ink), so that both read as the same machine's. Nothing
+// is drawn of the page's own: no control, no alpha, no gradient; colours only the Spectrum's fifteen.
 type Face = { kind: 'black'; at: number; sheet: string }
   | { kind: 'painted'; painting: string; crop: { x: number; y: number; w: number; h: number } }
   | { kind: 'back' };
@@ -145,14 +145,14 @@ export class ZxCards {
     }
     const { crop } = card.face, sw = img.naturalWidth, sh = img.naturalHeight;
     ctx.drawImage(img, crop.x * sw, crop.y * sh, crop.w * sw, crop.h * sh, 0, 0, w, h);
-    return ZxCards.filtered(ctx, ink);
+    return ZxCards.filtered(ctx, { ink: card.ink ?? ZxCards.ink.white, bright: !!card.bright });
   }
-  // A painted face through the Spectrum's filter, on whole cells (64 by 104, the last rows trimmed).
-  private static filtered(ctx: CanvasRenderingContext2D, ink: [number, number, number]): ImageData {
+  // A painted face through the Spectrum's filter in the card's ink, on whole cells (64 by 104, the last rows trimmed).
+  private static filtered(ctx: CanvasRenderingContext2D, ink: { ink: number; bright: boolean }): ImageData {
     const { w, h } = ZxCards, tall = 104, raw = ctx.getImageData(0, 0, w, h), padded = new Uint8ClampedArray(w * tall * 4);
     padded.set(raw.data);
-    const screen = ZxFilter.rgba(ZxFilter.screen(padded, { width: w, height: tall }));
-    return ZxCards.border(new ImageData(screen.slice(0, w * h * 4), w, h), ink);
+    const screen = ZxFilter.rgba(ZxFilter.screen(padded, { width: w, height: tall, ...ink }));
+    return ZxCards.border(new ImageData(screen.slice(0, w * h * 4), w, h), ZxFilter.rgb(ink.ink, ink.bright));
   }
   private static back(ctx: CanvasRenderingContext2D, ink: [number, number, number]): ImageData {
     const { w, h } = ZxCards, data = ctx.createImageData(w, h), paper = ZxFilter.rgb(ZxCards.ink.black, false);

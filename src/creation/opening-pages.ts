@@ -80,7 +80,7 @@ export interface Settings {
   // immediately turned it off"); and its sound apart from the music (the owner, 1 December): the place's bed, the
   // moments' effects and a fight's blows, on unless turned off. Both in its dress alone.
   music?: 'off' | 'on'; sound?: 'off' | 'on';
-  // The Spectrum's colour (OR-3051): how its paintings' cells answer the moment, in its dress alone (ZxColour).
+  // The Spectrum's colour (OR-3051): what its paintings' ink is read from, in its dress alone (ZxColour).
   colour?: 'world' | 'plain' | 'light' | 'land';
 }
 type Value = { id: string; label: string; note: string };
@@ -223,13 +223,14 @@ export class OpeningPages {
       { id: 'on', label: 'On', note: 'the AY chip\'s music' }], only: 'spectrum' },
     { key: 'sound', label: 'Sound', values: [{ id: 'on', label: 'On', note: 'the place, its doors and coin, the blows' },
       { id: 'off', label: 'Off', note: '' }], only: 'spectrum' },
-    // Its colour (the owner, 29 November: "I wonder if we could experiment with some color effects"; OR-3051): the
-    // experiments, each looked at on a sheet (scripts/spectrum-colour-sheets.ts), the first the one that read best.
+    // Its colour (the owner, 29 November: "I wonder if we could experiment with some color effects"; OR-3051; and 1
+    // December: the paintings in black and white, "all coloring coming from environment or effects"): what the
+    // paintings' one ink is read from (ZxColour), the first the default.
     { key: 'colour', label: 'Colour', values: [
-      { id: 'world', label: 'By the world', note: 'the paintings warm at dusk, and fewer colours the deeper' },
-      { id: 'light', label: 'By the light', note: 'the paintings warm at dusk' },
-      { id: 'land', label: 'By the land', note: 'each land and depth its own few colours' },
-      { id: 'plain', label: 'Plain', note: 'the paintings in their own colours' }],
+      { id: 'world', label: 'By the world', note: 'a lamp\'s yellow, the rain\'s cyan, the woods\' green' },
+      { id: 'light', label: 'By the sky', note: 'a lamp\'s yellow, the rain\'s cyan' },
+      { id: 'land', label: 'By the land', note: 'the woods green, the marsh cyan' },
+      { id: 'plain', label: 'Plain', note: 'white on black' }],
     only: 'spectrum' }];
   // The application's theme, as its settings make it: the Spectrum's dress where Options sets it, which the frame
   // applies to every page (OR-2222); else none, and each page's own hints stand.

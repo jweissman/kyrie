@@ -1,71 +1,91 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ZxColour, type ZxColourMode } from '../../../web/reader/spectrum/zx-colour';
+import { ZxColour, type ZxColourAt, type ZxColourMode } from '../../../web/reader/spectrum/zx-colour';
 import { ZxFilter } from '../../../web/reader/spectrum/zx-filter';
 import { OpeningPages } from '../../../src/creation/opening-pages';
-import { Atmospheres, type Light } from '../../../src/presentation/atmosphere';
+import { Atmospheres, type Light, type Weather } from '../../../src/presentation/atmosphere';
 
-// Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's colour (the owner, 29
-// November: "I wonder if we could experiment with some color effects"; OR-3051): the experiments are Options' Colour
-// (by the world, by the light, by the land, plain; the border's went with the border, 1 December), the Spectrum's
-// alone, the first of them the default, chosen by
-// looking at a sheet of each (doc/design/spectrum-colour-2026-11-29.md); each draws a painting's cells by a table of
-// the eight colours read from the engine's moment (Frame.atmosphere and the place's depth) and nothing else, so that
-// it changes only when the moment does and never flashes or blinks; the light never makes a colour lighter, nor drops
-// a cell's BRIGHT; and no mode gives the words a hue (the colour grammar): the stylesheet reads no mode at all.
+// Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's colour from the moment
+// (the owner, 1 December: the paintings "just rendered in black and white, with all coloring coming from environment
+// or effects"; OR-3051 had been its colour experiments): a painting is one ink on black paper, and the ink is read from
+// the engine's moment alone (Frame.atmosphere: the light, the sky, the weather, the terrain; the place's depth; a fight
+// the danger), by Options' Colour (by the world, the default; by the sky; by the land; plain): the same moment the same
+// ink every time, so that it changes only when the moment does and never flashes; a lamp's yellow under the ground,
+// the rain's cyan in the open, the woods' green, a fight's red; and no mode gives the words a hue (the colour grammar):
+// the stylesheet reads no mode at all.
 class Moment {
-  static at(light: Light, more: { sky?: 'open' | 'roofed' | 'under'; terrain?: string } = {}) {
-    return { air: { light, sky: more.sky ?? 'open', ...more.terrain ? { terrain: more.terrain } : {} } };
+  static at(light: Light, more: { sky?: 'open' | 'roofed' | 'under'; terrain?: string; weather?: Weather;
+    depth?: number } = {}): ZxColourAt {
+    return { air: { light, sky: more.sky ?? 'open', weather: more.weather ?? 'clear',
+      ...more.terrain ? { terrain: more.terrain } : {} }, ...more.depth ? { depth: more.depth } : {} };
   }
-  // A screen of every colour as ink and paper, BRIGHT and not.
-  static screen() {
-    const width = 64, height = 16, pixels = new Uint8Array(width * height), cells = [];
-    for (let k = 0; k < 16; k++) { cells.push({ ink: k % 8, paper: (k + 3) % 8, bright: k >= 8 }); }
-    for (let i = 0; i < pixels.length; i++) { pixels[i] = (i >> 3) % 8; }
-    return { width, height, pixels, cells };
-  }
+  static ink(mode: ZxColourMode, at: ZxColourAt, kind = 'scene') { return ZxColour.ink(mode, at, kind); }
 }
-describe('Interface › The Spectrum\'s colour', () => {
+describe('Interface › The Spectrum\'s colour from the moment', () => {
   it('is a row of Options in the Spectrum\'s dress alone, its first value the default', () => {
     const spec = OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'spectrum' }, false);
     const mono = OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'painted' }, false);
     expect(spec.rows.some(r => r.id.startsWith('option:colour:'))).toBe(true);
     expect(mono.rows.some(r => r.id.startsWith('option:colour:'))).toBe(false);
     const first = OpeningPages.settings.find(s => s.key === 'colour')!.values[0]!.id;
+    expect(first).toBe('world');
     expect(ZxColour.mode({})).toBe(first as ZxColourMode);
     expect(ZxColour.mode({ colour: 'plain' })).toBe('plain');
   });
-  it('draws a painting by the moment alone: the same moment the same table, every time', () => {
+  it('reads the ink from the moment alone: the same moment the same ink, every time', () => {
     for (const mode of ZxColour.modes) {
       for (const light of Atmospheres.lights) {
-        for (const at of [Moment.at(light), Moment.at(light, { terrain: 'forest' }), { ...Moment.at(light, { sky: 'under' }), depth: 2 }]) {
-          expect(ZxColour.table(mode, at)).toEqual(ZxColour.table(mode, at));
+        for (const weather of Atmospheres.weathers) {
+          for (const at of [Moment.at(light, { weather }), Moment.at(light, { weather, terrain: 'forest' }),
+            Moment.at(light, { sky: 'under', depth: 2 })]) {
+            for (const kind of ['scene', 'fight', 'talk', 'trade', 'page']) {
+              expect(Moment.ink(mode, at, kind)).toEqual(Moment.ink(mode, at, kind));
+              // One of the machine's colours, never black (the paper's).
+              expect(Moment.ink(mode, at, kind).ink).toBeGreaterThan(0);
+            }
+          }
         }
       }
     }
-    // Plain leaves the painting as it was filtered.
-    expect(ZxColour.table('plain', Moment.at('night'))).toBeUndefined();
+    // Plain is white ink on black, whatever the moment; and so is every page outside play's templates.
+    expect(Moment.ink('plain', Moment.at('dusk', { weather: 'rain' }), 'fight')).toEqual(ZxColour.white);
+    expect(Moment.ink('world', Moment.at('dusk'), 'book')).toEqual(ZxColour.white);
   });
-  it('never makes a colour lighter by the light, and keeps every cell\'s BRIGHT', () => {
-    for (const light of Atmospheres.lights) {
-      const table = ZxColour.table('light', Moment.at(light));
-      if (!table) { continue; }
-      table.forEach((to, from) => expect(to).toBeLessThanOrEqual(from));
-      const screen = Moment.screen(), tinted = ZxColour.tint(screen, table);
-      expect(tinted.cells.map(c => c.bright)).toEqual(screen.cells.map(c => c.bright));
-      // Every pixel still its cell's ink or paper, as the filter draws it: no new colour mixed in.
-      expect(ZxFilter.rgba(tinted).length).toBe(screen.width * screen.height * 4);
-      expect([...tinted.pixels].every((p, i) => p === table[screen.pixels[i]!])).toBe(true);
+  it('gives the ink of the light, the weather, a lamp, the land and the danger', () => {
+    // A town by day: white, at the normal level (no ink is BRIGHT).
+    expect(Moment.ink('world', Moment.at('day'))).toEqual({ ink: 7, bright: false });
+    // A dungeon by the company's light, and the dusk: a lamp's yellow.
+    expect(Moment.ink('world', Moment.at('day', { sky: 'under', depth: 1 }))).toEqual({ ink: 6, bright: false });
+    expect(Moment.ink('world', Moment.at('dusk'))).toEqual({ ink: 6, bright: false });
+    // The rain and the storm in the open: cyan; under a roof, not seen.
+    expect(Moment.ink('world', Moment.at('day', { weather: 'rain' }))).toEqual({ ink: 5, bright: false });
+    expect(Moment.ink('world', Moment.at('day', { weather: 'storm' }))).toEqual({ ink: 5, bright: false });
+    expect(Moment.ink('world', Moment.at('day', { weather: 'rain', sky: 'roofed' }))).toEqual(ZxColour.white);
+    // The land: the woods green; by the sky alone, white.
+    expect(Moment.ink('world', Moment.at('day', { terrain: 'forest' })).ink).toBe(4);
+    expect(Moment.ink('land', Moment.at('day', { terrain: 'marsh', weather: 'rain' })).ink).toBe(5);
+    expect(Moment.ink('light', Moment.at('day', { terrain: 'forest' })).ink).toBe(7);
+    // A fight: red, the danger, in every mode but plain.
+    for (const mode of ['world', 'light', 'land'] as const) {
+      expect(Moment.ink(mode, Moment.at('night', { sky: 'under' }), 'fight')).toEqual({ ink: 2, bright: false });
     }
+    // A likeness by its light alone: a lamp's or the dusk's, never the weather's or the land's.
+    expect(Moment.ink('world', Moment.at('dusk'), 'talk').ink).toBe(6);
+    expect(Moment.ink('world', Moment.at('day', { weather: 'rain', terrain: 'forest' }), 'talk')).toEqual(ZxColour.white);
   });
-  it('gives each land its few colours, fewer the deeper below', () => {
-    const below = [1, 5, 9].map(depth => new Set(ZxColour.table('land', { ...Moment.at('day', { sky: 'under' }), depth })));
-    expect(below[0]!.size).toBeGreaterThan(below[1]!.size);
-    expect(below[1]!.size).toBeGreaterThan(below[2]!.size);
-    expect(new Set(ZxColour.table('land', Moment.at('day', { terrain: 'forest' }))).has(4)).toBe(true);
-    // The open country and a town keep every colour.
-    expect(ZxColour.table('land', Moment.at('day'))).toBeUndefined();
+  it('dresses a painting\'s screen in its ink, the paper black and nothing else', () => {
+    const image = new Uint8ClampedArray(64 * 16 * 4);
+    for (let i = 0; i < 64 * 16; i++) { image.set([(i * 7) & 255, (i * 3) & 255, i & 255, 255], i * 4); }
+    const screen = ZxFilter.screen(image, { width: 64, height: 16 });
+    const dressed = ZxColour.dress(screen, { ink: 4, bright: false });
+    expect([...dressed.pixels].every((p, i) => p === (screen.pixels[i] ? 4 : 0))).toBe(true);
+    expect(dressed.cells.every(c => c.ink === 4 && c.paper === 0 && !c.bright)).toBe(true);
+    const rgba = ZxFilter.rgba(dressed), seen = new Set<string>();
+    for (let i = 0; i < rgba.length; i += 4) { seen.add(`${rgba[i]},${rgba[i + 1]},${rgba[i + 2]}`); }
+    expect(seen).toEqual(new Set(['0,0,0', `0,${ZxFilter.normal},0`]));
+    // The screen it was drawn from is not changed (one kept for each painting, dressed again as the moment changes).
+    expect(screen.cells[0]).toEqual({ ink: 7, paper: 0, bright: true });
   });
   it('gives the words no hue under any mode: the stylesheet reads none of them', () => {
     const css = readFileSync(join(import.meta.dir, '../../../web/reader/spectrum.css'), 'utf8');

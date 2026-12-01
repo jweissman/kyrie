@@ -4,40 +4,30 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: The Spectrum: the player descaled, a rendering option
 
-  Scenario: gives each 8×8 cell its ink and paper, of one brightness, every pixel one of the two
+  Scenario: draws one ink on one paper, every pixel the one or the other, whatever the painting's hues
     Spec: test/features/interface/spectrum-filter.pin.test.ts
-    In: Interface › The Spectrum's painting filter
-    Test: gives each 8×8 cell its ink and paper, of one brightness, every pixel one of the two
+    In: Interface › The Spectrum's paintings in black and white
+    Test: draws one ink on one paper, every pixel the one or the other, whatever the painting's hues
 
-  Scenario: mixes a cell's two colours by the 2×2 dither, the nearer of them flat
+  Scenario: diffuses a grey to its share of ink, never a grid over the darks
     Spec: test/features/interface/spectrum-filter.pin.test.ts
-    In: Interface › The Spectrum's painting filter
-    Test: mixes a cell's two colours by the 2×2 dither, the nearer of them flat
+    In: Interface › The Spectrum's paintings in black and white
+    Test: diffuses a grey to its share of ink, never a grid over the darks
 
-  Scenario: lets a cool region of a warm painting reach blue, where without the pre-pass it is black and white
+  Scenario: stretches a dark painting to its own range, its lights reaching the ink and its dark still black
     Spec: test/features/interface/spectrum-filter.pin.test.ts
-    In: Interface › The Spectrum's painting filter
-    Test: lets a cool region of a warm painting reach blue, where without the pre-pass it is black and white
+    In: Interface › The Spectrum's paintings in black and white
+    Test: stretches a dark painting to its own range, its lights reaching the ink and its dark still black
 
-  Scenario: keeps a dark warm painting's dark black, never a field of blue
+  Scenario: leaves the screen a likeness does not reach paper, and out of the stretch
     Spec: test/features/interface/spectrum-filter.pin.test.ts
-    In: Interface › The Spectrum's painting filter
-    Test: keeps a dark warm painting's dark black, never a field of blue
-
-  Scenario: filters a screen in a few milliseconds once warm
-    Spec: test/features/interface/spectrum-filter.pin.test.ts
-    In: Interface › The Spectrum's painting filter
-    Test: filters a screen in a few milliseconds once warm
+    In: Interface › The Spectrum's paintings in black and white
+    Test: leaves the screen a likeness does not reach paper, and out of the stretch
 
   Scenario: fills a screen of any whole number of cells, as large as the page, and refuses one of part cells
     Spec: test/features/interface/spectrum-filter.pin.test.ts
-    In: Interface › The Spectrum's painting filter
+    In: Interface › The Spectrum's paintings in black and white
     Test: fills a screen of any whole number of cells, as large as the page, and refuses one of part cells
-
-  Scenario: is warmed on a small screen of its own and gives the same screen after
-    Spec: test/features/interface/spectrum-filter.pin.test.ts
-    In: Interface › The Spectrum's painting filter
-    Test: is warmed on a small screen of its own and gives the same screen after
 
   Scenario: is a row of Options, the engine's setting, whose taking makes the Spectrum the application's theme
     Spec: test/features/interface/spectrum-option.pin.test.ts
@@ -236,27 +226,27 @@ Feature: The Spectrum: the player descaled, a rendering option
 
   Scenario: is a row of Options in the Spectrum's dress alone, its first value the default
     Spec: test/features/interface/spectrum-colour.pin.test.ts
-    In: Interface › The Spectrum's colour
+    In: Interface › The Spectrum's colour from the moment
     Test: is a row of Options in the Spectrum's dress alone, its first value the default
 
-  Scenario: draws a painting by the moment alone: the same moment the same table, every time
+  Scenario: reads the ink from the moment alone: the same moment the same ink, every time
     Spec: test/features/interface/spectrum-colour.pin.test.ts
-    In: Interface › The Spectrum's colour
-    Test: draws a painting by the moment alone: the same moment the same table, every time
+    In: Interface › The Spectrum's colour from the moment
+    Test: reads the ink from the moment alone: the same moment the same ink, every time
 
-  Scenario: never makes a colour lighter by the light, and keeps every cell's BRIGHT
+  Scenario: gives the ink of the light, the weather, a lamp, the land and the danger
     Spec: test/features/interface/spectrum-colour.pin.test.ts
-    In: Interface › The Spectrum's colour
-    Test: never makes a colour lighter by the light, and keeps every cell's BRIGHT
+    In: Interface › The Spectrum's colour from the moment
+    Test: gives the ink of the light, the weather, a lamp, the land and the danger
 
-  Scenario: gives each land its few colours, fewer the deeper below
+  Scenario: dresses a painting's screen in its ink, the paper black and nothing else
     Spec: test/features/interface/spectrum-colour.pin.test.ts
-    In: Interface › The Spectrum's colour
-    Test: gives each land its few colours, fewer the deeper below
+    In: Interface › The Spectrum's colour from the moment
+    Test: dresses a painting's screen in its ink, the paper black and nothing else
 
   Scenario: gives the words no hue under any mode: the stylesheet reads none of them
     Spec: test/features/interface/spectrum-colour.pin.test.ts
-    In: Interface › The Spectrum's colour
+    In: Interface › The Spectrum's colour from the moment
     Test: gives the words no hue under any mode: the stylesheet reads none of them
 
   Scenario: says HOLD at the right of a row the engine holds, and fills it a cell at a time while held
@@ -387,25 +377,20 @@ Feature: The Spectrum: the player descaled, a rendering option
     When: M22-gamma, Game
 
   @OR-2419 @P3 @requirement
-  Scenario: The Spectrum's painting filter takes 20 to 36 ms for the first painting of a visit (a cold…
-    Wanted: The Spectrum's painting filter takes 20 to 36 ms for the first painting of a visit (a cold JIT) and 6 to
-      13 ms for each after it in Chromium, about 6 ms a screen in Bun, against the target of a few milliseconds: the
-      pre-pass (1.6 ms) and the pair search (1.4 ms) are the most of it. Each painting is filtered once and kept; a
-      worker, or a lookup for the pre-pass, would take it off the act's path | the Spectrum's first run (OR-2222,
-      spectrum-1129, 29 Nov)
-    Status: open (29 Nov) · progress (29 Nov, spectrum2-1129)
-    How: the palette's distances are tables made once (each channel a whole number), the likeliest pair tried first so
-      its bound cuts the rest short, one working canvas reused, the arrays kept between screens, and the filter
-      compiled in the browser's idle time before the first painting (ZxFilter.warm). Measured in Chromium on twelve
-      paintings at 256×192, warm, medians: 6.6 to 7.9 ms before, 4.8 to 5.4 after (5.0 to 6.8 at the page's larger
-      grids, 320×200 and 152×320); the first painting of a visit 22 to 28 ms before, 10 to 12 after the warm (which
-      takes about 37 ms of idle time). In Bun, noise (every pair tried) about 12 ms a screen, the pin's bound 40 → 25
-      ms. What remains: a worker, off the act's path · 29 Nov, later (the lead's spike: the hierophant's and the
-      sphinx's dark brown grounds had come up solid blue, a thin blue channel stretched to its own percentiles): no
-      channel is stretched more than twice, and a cell darker than a fifth of the way up prefers black paper (another
-      paper's error counts 1.75 times), so a dark painting's dark stays black and its figures warm; pale skies
-      unchanged (test/features/interface/spectrum-filter.pin: a dark warm ground, no blue cell in it, nine in ten on
-      black paper, the figure red and yellow; it failed on the filter before)
+  Scenario: draws a screen far cheaper than the hue filter it replaced
+    Spec: test/features/interface/spectrum-filter.pin.test.ts
+    In: Interface › The Spectrum's paintings in black and white
+    Test: draws a screen far cheaper than the hue filter it replaced
+    Sources: the Spectrum's first run (OR-2222, spectrum-1129, 29 Nov): the painting filter took 20 to 36 ms for the
+      first painting of a visit (a cold JIT) and 6 to 13 ms for each after it in Chromium, about 6 ms a screen in Bun,
+      against a target of a few milliseconds
+    Status: closed (1 Dec, mono-1201): the owner's ruling of 1 December ("we do need to fall back to a simpler
+      rendering strategy for paintings … just rendered in black and white, with all coloring coming from environment
+      or effects"): the hue filter (its pre-pass, its pair search, its tables and its warming) is gone, and a painting
+      is one ink on black, its luminance stretched and diffused (Atkinson). In Bun, medians of fifty runs: 0.63 ms a
+      256×192 screen against 4.8 (a painting's like) and 13.9 (noise), 0.87 against 6.6 and 19.3 at the desk's
+      328×208, 0.61 against 4.7 and 13.9 at the phone's 152×320: 7.6 to 21 times cheaper; the pin's bound under one
+      baseline where the old one's were 6 and 16
     When: M22-gamma, Instruments
 
   @OR-2535 @P3 @requirement
@@ -744,20 +729,20 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The places' music, made not miserable
     Test: rings a touch of verb under the music, darkened, and never past the bounds
 
-  Scenario: rains on a painting's own colours in few slow drops that drag the colours above them down
+  Scenario: rains on a painting's ink in few slow drops that drag the pixels above them down
     Spec: test/features/interface/spectrum-weather.pin.test.ts
     In: Interface › The Spectrum's weather and night
-    Test: rains on a painting's own colours in few slow drops that drag the colours above them down
+    Test: rains on a painting's ink in few slow drops that drag the pixels above them down
 
-  Scenario: keeps a painting's own colours for each cell, and only the painting asks for them
+  Scenario: keeps none of a painting's own colours: one ink on black, and only the weather between
     Spec: test/features/interface/spectrum-dress.pin.test.ts
     In: Interface › The Spectrum's dress and its three exceptions
-    Test: keeps a painting's own colours for each cell, and only the painting asks for them
+    Test: keeps none of a painting's own colours: one ink on black, and only the weather between
 
-  Scenario: carries the night in 8-bit steps, each colour keeping its hue, moody and never one blue
+  Scenario: carries the night in 8-bit steps, the ink keeping part of its hue, moody and never one blue
     Spec: test/features/interface/spectrum-dress.pin.test.ts
     In: Interface › The Spectrum's dress and its three exceptions
-    Test: carries the night in 8-bit steps, each colour keeping its hue, moody and never one blue
+    Test: carries the night in 8-bit steps, the ink keeping part of its hue, moody and never one blue
 
   Scenario: draws the Atlas's indicator a gradient of its opportunities' colours, flowing slowly, on the bar alone
     Spec: test/features/interface/spectrum-dress.pin.test.ts

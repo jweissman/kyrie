@@ -5,16 +5,16 @@ import type { Face } from '../../../src/ports/presentation-resources';
 import { ZxSky, type ZxAirAsked } from './zx-sky';
 import { ZxWeather } from './zx-weather';
 import { ZxUnread } from './zx-unread';
-import { ZxColour } from './zx-colour';
+import { ZxColour, type ZxInk } from './zx-colour';
 import { ZxTone } from './zx-tone';
 
-// A painting in the Spectrum's colours and resolution (ZxFilter), filling the screen behind its boxes of words (the
-// owner, 29 November: "make the image take up the entire background"): cover-cropped to the grid's whole cells, about
+// A painting in black and white at the Spectrum's resolution (ZxFilter), its ink the moment's (ZxColour), filling the
+// screen behind its boxes of words (the owner, 29 November: "make the image take up the entire background"): cropped to the grid's whole cells, about
 // its middle across and its focus down (a likeness's face), filtered once for each painting, focus and grid and kept
 // (the last few), and drawn on the screen's one canvas, scaled up by whole device pixels with no smoothing
 // (image-rendering: pixelated). One working canvas is reused for every filtering. How long each took is kept, for the
-// spec and the report (timings). The moment's air (ZxSky: the weather, the night) is drawn on the filtered screen's
-// own cells, tick by tick where it moves (ZxWeather), once where it is still.
+// spec and the report (timings). The moment's air (ZxSky: the weather, the night) is drawn on the inked screen
+// (ZxTone), tick by tick where it moves, once where it is still.
 export interface ZxTiming { src: string; ms: number; filter: number }
 // A likeness held at its face: where the face sits in the painting (across and down, fractions of its width and height)
 // and where on the screen it is to stand (x and y, fractions of the screen's).
@@ -23,41 +23,39 @@ export interface ZxSitter { across: number; down: number; x: number; y: number; 
 // Where a painting is drawn on its screen (its left, top, width and height, in the screen's pixels: a place's covering
 // it, a likeness's its clear cells), and where a likeness's face came to stand (fractions of the screen).
 export interface ZxDrawn { dx: number; dy: number; dw: number; dh: number; face?: [number, number] }
-// What is kept of a painting: its filtered pixels and the screen they were drawn from, or where they could not be
-// read, the painting itself at the size.
+// What is kept of a painting: its screen in black and white, or where its pixels could not be read, the painting drawn
+// in black and white without them (ZxUnread).
 // face: where a likeness's face came to stand on the screen (fractions of its width and height), for automation.
-export type ZxMade = { data: ImageData; screen: ZxScreen; face?: [number, number] } | HTMLCanvasElement;
+export type ZxMade = { screen: ZxScreen; face?: [number, number] } | HTMLCanvasElement;
 export class ZxPainting {
   private static readonly cache = new Map<string, Promise<ZxMade | undefined>>();
   static readonly kept = 12;
   static readonly timings: ZxTiming[] = [];
   private static work?: CanvasRenderingContext2D | null;
-  private static warmed = false;
-  static View({ src, focus, grid, air, kind, sitter, tint, toning, shaken }: { src: string; focus?: number; grid: ZxGrid;
-    air?: ZxAirAsked; kind?: string; sitter?: ZxSitter; tint?: number[]; toning?: { warm: number; grey: number };
-    shaken?: [number, number] }) {
+  static View({ src, focus, grid, air, kind, sitter, ink, shaken }: { src: string; focus?: number; grid: ZxGrid;
+    air?: ZxAirAsked; kind?: string; sitter?: ZxSitter; ink?: ZxInk; shaken?: [number, number] }) {
     const canvas = useRef<HTMLCanvasElement>(null), [drawn, draw] = useState<string>(), [face, place] = useState<string>();
     const width = grid.cols * 8, height = grid.rows * 8, asked = air ? JSON.stringify(air) : '';
     const held = sitter ? `${sitter.across}:${sitter.down}:${sitter.clear.join()}` : '';
-    const tinted = `${tint?.join('') ?? ''}${toning ? `/${toning.warm}:${toning.grey}` : ''}`;
+    const inked = ink ? `${ink.ink}${ink.bright ? 'b' : ''}` : '';
     useEffect(() => {
       let live = true, stop = () => undefined as void;
       void ZxPainting.filtered(src, { focus, width, height, ...sitter ? { sitter } : {} }).then(made => {
         const to = canvas.current?.getContext('2d');
         if (!live || !made || !to) { return; }
-        const base = made instanceof HTMLCanvasElement ? made : ZxPainting.tinted(made, { tint, toning });
-        if (base instanceof HTMLCanvasElement) { to.drawImage(base, 0, 0); }
-        else if (!air) { to.putImageData(base.data, 0, 0); }
-        else { stop = ZxPainting.weather(to, base, { air, kind: kind ?? 'scene' }); }
+        const at = ink ?? ZxColour.white;
+        if (made instanceof HTMLCanvasElement) { ZxPainting.inked(to, made, at); }
+        else if (!air) { to.putImageData(ZxPainting.image(ZxColour.dress(made.screen, at)), 0, 0); }
+        else { stop = ZxPainting.weather(to, ZxColour.dress(made.screen, at), { air, kind: kind ?? 'scene' }); }
         draw(`${src}@${width}x${height}`);
         place(made instanceof HTMLCanvasElement || !made.face ? undefined : made.face.map(v => v.toFixed(3)).join(','));
       });
       return () => { live = false; stop(); };
-    }, [src, focus, width, height, asked, held, tinted]);
+    }, [src, focus, width, height, asked, held, inked]);
     return <canvas ref={canvas} className="zx-canvas" width={width}
       {...shaken ? { style: { transform: `translate(${shaken[0]}px, ${shaken[1]}px)` }, 'data-shaken': true } : {}} height={height} data-region="painting"
       data-painting={src} data-drawn={drawn === `${src}@${width}x${height}` || undefined}
-      data-air={air ? ZxPainting.said(air) : undefined} data-sitter={held || undefined} data-face={face} data-tint={tinted || undefined}
+      data-air={air ? ZxPainting.said(air) : undefined} data-sitter={held || undefined} data-face={face} data-ink={inked || undefined}
       aria-hidden="true" />;
   }
   // One likeness for one subject (the owner, 1 December: "two different portraits flashing in quick succession"): the
@@ -116,17 +114,19 @@ export class ZxPainting {
     const dx = Math.min(cl, Math.max(cl + cw - w, X - a * w)), dy = Math.min(ct, Math.max(ct + ch - h, Y - d * h));
     return { dx, dy, dw: w, dh: h, face: [(dx + a * w) / width, (dy + d * h) / height] };
   }
-  // A filtered painting in the moment's colour (ZxColour): its cells and pixels by the table, drawn afresh (the kept
-  // one never changed); as it is where there is no table.
-  // A painting that keeps its own colours (tone) is toned by the moment instead (ZxColour.retone).
-  static tinted(made: { data: ImageData; screen: ZxScreen }, by: { tint?: number[]; toning?: { warm: number; grey: number } }):
-    { data: ImageData; screen: ZxScreen } {
-    const own = !!made.screen.tone;
-    if (own ? !by.toning : !by.tint) { return made; }
-    const screen = own ? ZxColour.retone(made.screen, by.toning!) : ZxColour.tint(made.screen, by.tint!);
-    const data = new ImageData(made.data.width, made.data.height);
-    ZxFilter.rgba(screen, data.data);
-    return { data, screen };
+  // A screen as an image to put on the canvas.
+  static image(screen: ZxScreen): ImageData {
+    return new ImageData(ZxFilter.rgba(screen) as Uint8ClampedArray<ArrayBuffer>, screen.width, screen.height);
+  }
+  // A painting drawn unread (ZxUnread: white on black) in the moment's ink: multiplied by it, the white taking the ink
+  // and the black staying black.
+  private static inked(to: CanvasRenderingContext2D, made: HTMLCanvasElement, ink: ZxInk) {
+    to.drawImage(made, 0, 0);
+
+    to.globalCompositeOperation = 'multiply';
+    to.fillStyle = `rgb(${ZxFilter.rgb(ink.ink, ink.bright).join(',')})`;
+    to.fillRect(0, 0, to.canvas.width, to.canvas.height);
+    to.globalCompositeOperation = 'source-over';
   }
   // What the painting is asked to show of the air, for automation: the levels, by name.
   static said(air: ZxAirAsked): string {
@@ -134,22 +134,18 @@ export class ZxPainting {
   }
   // The air drawn on a painting: a tick at a time (25 a second) while anything of it moves or eases, once where it is
   // still (reduced motion, or the air come to rest with nothing falling); the loop let go when the screen goes.
-  private static weather(to: CanvasRenderingContext2D, made: { data: ImageData; screen: ZxScreen },
-    at: { air: ZxAirAsked; kind: string }): () => void {
-    const out = new ImageData(made.data.width, made.data.height), still = ZxSky.still();
+  private static weather(to: CanvasRenderingContext2D, made: ZxScreen, at: { air: ZxAirAsked; kind: string }): () => void {
+    const out = new ImageData(made.width, made.height), still = ZxSky.still(), clear = ZxPainting.image(made);
     let work: ZxScreen | undefined, frame = 0, last = -1;
     const paint = (now: number) => {
       const tick = still ? 0 : Math.floor(now / (1000 / ZxWeather.rate));
       if (tick !== last) {
         last = tick;
         const started = performance.now(), shown = ZxSky.drawn(ZxSky.ease(at.air, now, still), { kind: at.kind, sky: at.air.sky });
-        if (!ZxWeather.drawn(shown)) { to.putImageData(made.data, 0, 0); }
-        else if (made.screen.tone) {
-          work = ZxTone.paint(made.screen, shown, tick, { out: out.data, ...work ? { work } : {} });
+        if (!ZxWeather.drawn(shown)) { to.putImageData(clear, 0, 0); }
+        else {
+          work = ZxTone.paint(made, shown, tick, { out: out.data, ...work ? { work } : {} });
           to.putImageData(out, 0, 0);
-        } else {
-          work = ZxWeather.draw(made.screen, shown, tick, work);
-          ZxFilter.rgba(work, out.data); to.putImageData(out, 0, 0);
         }
         ZxSky.timed(performance.now() - started);
         const moving = shown.rain > 0 || shown.snow > 0 || shown.fog > 0;
@@ -159,13 +155,6 @@ export class ZxPainting {
     };
     paint(performance.now());
     return () => cancelAnimationFrame(frame);
-  }
-  // The filter compiled by the browser before the first painting is asked, in its idle time (ZxFilter.warm).
-  static warm() {
-    if (ZxPainting.warmed || typeof window === 'undefined') { return; }
-    ZxPainting.warmed = true;
-    const idle = (window as { requestIdleCallback?: (f: () => void) => number }).requestIdleCallback;
-    if (idle) { idle(() => ZxFilter.warm()); } else { setTimeout(() => ZxFilter.warm(), 50); }
   }
   // The painting filtered, made once for each painting, focus and size; none where it cannot be had.
   static filtered(src: string, at: { focus?: number; width: number; height: number; sitter?: ZxSitter }):
@@ -203,18 +192,17 @@ export class ZxPainting {
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(img, drawn.dx, drawn.dy, drawn.dw, drawn.dh);
     // A page opened from a file reads no painting's pixels (the browser counts every file another origin, OR-2417):
-    // the painting drawn in the Spectrum's colours by what a canvas does unread (ZxUnread), at the screen's size.
+    // the painting drawn in black and white by what a canvas does unread (ZxUnread), at the screen's size.
     let data: ImageData;
     try { data = ctx.getImageData(0, 0, width, height); } catch { return ZxPainting.unread(ctx, width, height); }
     const filtering = performance.now();
-    const screen = ZxFilter.screen(data.data, { width, height, tone: true });
-    ZxFilter.rgba(screen, data.data);
+    const screen = ZxFilter.screen(data.data, { width, height });
     const filter = performance.now() - filtering;
     ZxPainting.timings.push({ src, ms: performance.now() - started, filter });
-    return { data, screen, ...drawn.face ? { face: drawn.face } : {} };
+    return { screen, ...drawn.face ? { face: drawn.face } : {} };
   }
-  // A tainted canvas: its pixels cannot be read back, so the painting is drawn in the Spectrum's colours on a canvas of
-  // its own (ZxUnread), and the working canvas, tainted for good, let go.
+  // A tainted canvas: its pixels cannot be read back, so the painting is drawn in black and white on a canvas of its
+  // own (ZxUnread), and the working canvas, tainted for good, let go.
   private static unread(ctx: CanvasRenderingContext2D, width: number, height: number): HTMLCanvasElement {
     const drawn = ZxUnread.draw(ctx.canvas, width, height), out = drawn ?? document.createElement('canvas');
     if (!drawn) { out.width = width; out.height = height; out.getContext('2d')?.drawImage(ctx.canvas, 0, 0); }
