@@ -9,6 +9,11 @@ Feature: Narration
     In: empty words
     Test: finds narration that names nothing, and passes over what is spoken
 
+  Scenario: An observation says the sense it reaches by, and is told only where the company has it
+    Spec: test/small/senses-told.test.ts
+    In: a line told by its sense
+    Test: tells the reek and not the mud in the dark, and both by a light
+
   Scenario: the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
     Wanted: the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
     Toward: test/features/prose/voice-and-lore.pin.test.ts (Prose › Second-person, present-tense narration: it.todo)
@@ -157,7 +162,8 @@ Feature: Narration
       elements")
     Status: open (29 Nov)
     How: the language lane's (Kyr.ohm, module.ts's Observation gains sense and variants); the barrow's tables then carry
-      their variants room by room in place of today's `dark` words
+      their variants room by room in place of today's `dark` words. Landed (lang-ir-1201): `Observe … by <sense>` on an
+      observation (Senses, test/small/senses-told); remaining: a rule's words, a state, `or by` variants, the codemod
     When: M22-beta, Instruments
 
   @OR-3131 @P2 @requirement
@@ -225,3 +231,21 @@ Feature: Narration
     How: acceptance: the census widened to every answer a talk page can show (the engine's own lines and the
       adventures'), or a walk-based pin that no talk turn of the first minutes over the kept seeds shows past three
     When: M22-beta, Game
+
+  @OR-4912 @P2 @requirement
+  Scenario: A perception is told only where the character's perception reaches it: the engine scans the lines a place offers by the company's perception (a perceptive character is told more), the draw keyed by the line's and the visit's identity, never one sequential stream, so the same character in the same place is told the same
+    Wanted: A perception is told only where the character's perception reaches it: the engine scans the lines a place offers by the company's perception (a perceptive character is told more), the draw keyed by the line's and the visit's identity, never one sequential stream, so the same character in the same place is told the same
+    Status: open (2026-12-01)
+    How: Senses (packages/kyr-lang/src/senses.ts) filters by the senses the company has; add a perception threshold to an observation (beside by <sense>) read against the company's best perception, seeded by identity, proved on the old woods' ride (lang-ir-1201's remainder; the owner's narratology, 1 December)
+
+  @OR-4913 @P2 @requirement
+  Scenario: A sure perception is marked as sure (the owner's 'deep blue', 1 December): a line the character knows for certain (by a sure sense or immediate knowledge, as the setting allows) is drawn so by every client, a perception that may mislead is not
+    Wanted: A sure perception is marked as sure (the owner's 'deep blue', 1 December): a line the character knows for certain (by a sure sense or immediate knowledge, as the setting allows) is drawn so by every client, a perception that may mislead is not
+    Status: open (2026-12-01)
+    How: declared in Kyr beside the sense (a sure line), carried on the observed line the engine hands every client, drawn by the frame's one mark for it; no Atlas colour on narration (AGENTS.md), so the mark is the frame's own, not an indicator
+
+  @OR-4914 @P2 @requirement
+  Scenario: Speech is rendered verbatim by every client (the owner's narratology, 1 December): what someone says reaches the page, the terminal and the Spectrum word for word, never summarised, trimmed or recast as narration
+    Wanted: Speech is rendered verbatim by every client (the owner's narratology, 1 December): what someone says reaches the page, the terminal and the Spectrum word for word, never summarised, trimmed or recast as narration
+    Status: open (2026-12-01)
+    How: a spec over the golden walk's talk: each line spoken (Says, a topic's answer) found whole in mono's, the terminal's and the Spectrum's frames; the cuts that trim narration (GlanceLines.trim) never applied to speech

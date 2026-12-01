@@ -1,5 +1,5 @@
 import { ObservationText, type Anchor, type Predicate, type World, ModuleWriter, KeptPredicates, EntityIndex,
-  Spatial, QueryIndex } from 'kyr-lang';
+  Spatial, QueryIndex, Senses } from 'kyr-lang';
 import { Nearby } from './nearby';
 
 // Explicitly authored local claims. Reading a description does not grant formal knowledge. A claim is anchored at a
@@ -82,13 +82,14 @@ export class LocalObservations {
       && !world.test(ModuleWriter.call('shut', r.args[1]!)));
   }
   // What the place itself is like comes first, then who and what is about in it. An observation near a variable is
-  // one observation for each entity its condition binds that the company is near, known as id@entity. In the dark,
-  // only what is heard or felt (`as sound`, `as felt`: the Patient Star's 4 and the Road's F5, a shore with every light
-  // out told nothing, and a man waking in the same small vault).
+  // one observation for each entity its condition binds that the company is near, known as id@entity. Each is told
+  // only by a sense the company has now (Senses): in the dark, what is heard, felt or smelled (`as sound`, `as felt`,
+  // `by smell`: the Patient Star's 4 and the Road's F5, a shore with every light out told nothing, and a man waking in
+  // the same small vault), never what is seen.
   static read(world: World, actor: string, dark = false): { id: string; text: string; about?: string }[] {
     // Most observations are of a place: only this one's need a closer look.
     const here = world.one('at', actor), all = (world.module.observations ?? [])
-      .filter(o => !dark || ['sound', 'felt'].includes(o.aspect ?? ''));
+      .filter(o => Senses.told(o, dark));
     const seen = all.filter(o => !o.place.startsWith('?') && ((o.anchor ?? 'at') !== 'at' || o.place === here)
       && (!o.from || o.from === here)
       && this.reached(world, actor, o.place, o.anchor)

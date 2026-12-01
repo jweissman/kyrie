@@ -88,9 +88,10 @@
     "teaches": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/campaign/perceptions.ts"]},
     "from": {"tier": "host-only", "by": ["src/campaign/local-observations.ts", "src/campaign/module-namespace.ts"]},
     "about": {"tier": "host-only", "by": ["src/campaign/local-observations.ts", "src/campaign/module-namespace.ts"]},
-    "aspect": {"tier": "host-only", "by": ["src/campaign/local-observations.ts", "src/campaign/perceptions.ts"]},
+    "aspect": {"tier": "host-only", "by": ["packages/kyr-lang/src/senses.ts", "src/campaign/perceptions.ts"]},
     "by": {"tier": "host-only", "by": ["src/campaign/local-observations.ts", "src/presentation/narrator.ts"]},
-    "instead": {"tier": "lowered", "by": ["packages/kyr-lang/src/superseded.ts"]}
+    "instead": {"tier": "lowered", "by": ["packages/kyr-lang/src/superseded.ts"]},
+    "sense": {"tier": "host-only", "by": ["packages/kyr-lang/src/senses.ts", "src/campaign/local-observations.ts"]}
   },
   "Objective": {
     "id": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},

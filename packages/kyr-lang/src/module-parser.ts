@@ -318,13 +318,14 @@ export class ModuleParser {
   }
   // An observation may teach a fact: what the company sees here, it knows from then on. One "of" an entity is not
   // perceived while the company has not noticed that entity.
-  static Observation(_observe: Node, id: Node, anchor: Node, instead: Node, about: Node, aspect: Node, by: Node,
-    _when: Node, predicate: Node, text: Node, teaches: Node, _dot: Node): Field {
+  static Observation(_observe: Node, id: Node, anchor: Node, instead: Node, about: Node, aspect: Node, sense: Node,
+    by: Node, _when: Node, predicate: Node, text: Node, teaches: Node, _dot: Node): Field {
     const where = ModuleParser.ast(anchor) as { kind: string; id: string; from?: string };
     return { field: 'observation', value: { id: id.sourceString, place: where.id, ...where.from ? { from: where.from } : {},
       ...(where.kind === 'at' ? {} : { anchor: where.kind }), when: ModuleParser.ast(predicate), text: ModuleParser.ast(text),
       ...(about.children.length ? { about: about.children[0]!.children[1]!.sourceString } : {}),
       ...(aspect.children.length ? { aspect: ModuleParser.ast(aspect.children[0]!) } : {}),
+      ...(sense.children.length ? { sense: sense.children[0]!.children[1]!.sourceString } : {}),
       ...(by.children.length ? { by: ModuleParser.ast(by.children[0]!) } : {}),
       ...(instead.children.length ? { instead: ModuleParser.ast(instead.children[0]!) } : {}),
       ...(teaches.children.length ? { teaches: teaches.children[0]!.children[1]!.sourceString } : {}) } };
