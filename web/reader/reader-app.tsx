@@ -127,8 +127,9 @@ export interface AppState {
   story?: Entry[];
   // What the Book holds that has not been read there (see News), and what it opened on when last opened.
   news?: Item[]; reading?: Item[];
-  // Whether the last game the engine kept could not be kept in this browser (see ReaderStore.write).
-  unkept?: boolean;
+  // That the last game could not be kept: in the engine's words where the engine could not keep it (KeepFailure),
+  // else this browser's storage refused it (see ReaderStore.write).
+  unkept?: string | true;
   // The thing the last command was done to, from its own page: what came of it is told there, and not under another
   // thing looked at after (leave taken of the steward, told under his hook).
   acted?: string;
@@ -203,7 +204,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     if (message.kind === 'saved') {
       // Kept in order: a world going into the vault is waited on before the states after it (see WorldVault).
       this.keeping = this.keeping.then(() => this.keep(message)).catch(() => undefined);
-    } else if (message.kind === 'unkept') { if (!this.state.unkept) { this.setState({ unkept: true }); } }
+    } else if (message.kind === 'unkept') { if (!this.state.unkept) { this.setState({ unkept: message.said }); } }
     else if (message.kind === 'progress') { this.setState({ stage: message.stage, step: message.step }); }
     else if (message.kind === 'frame' && this.state.frame && FightRefresh.is(this.state.frame, message.frame)) {
       // Only its standing reckoned again: the keyboard's place kept (OR-1351).
@@ -242,7 +243,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     // second time after every answer, as the player began to read it and might press again (OR-91).
     if (saved && this.state.phase === 'play' && !this.state.unkept) {
       this.lastKept = saved; Timings.kept(performance.now() - started, size);
-    } else if (saved) { this.setState({ saved, unkept: false }, () => Timings.kept(performance.now() - started, size)); }
+    } else if (saved) { this.setState({ saved, unkept: undefined }, () => Timings.kept(performance.now() - started, size)); }
     // Not kept (the browser's storage is full, or refused): the player is told, and given the save to take.
     else if (!this.state.unkept) { this.setState({ unkept: true }); }
   }

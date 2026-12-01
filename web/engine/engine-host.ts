@@ -22,7 +22,7 @@ import type { Campaign, CampaignEvent } from '../../src/campaign/campaign';
 import { Scenarios } from '../scenarios';
 import { PlayTranscript } from './transcript';
 import type { Entry, Frame, Leaf, Message, Request } from '../../src/creation/protocol';
-import { SaveCodec } from './save-codec';
+import { SaveCodec } from './save-codec'; import { KeepFailure } from './keep-failure';
 import { KeptGame } from './kept-game'; import { WorldKeying } from './world-keying';
 import { Narrator, type Told } from '../../src/presentation/narrator';
 import { Prologue } from '../../src/presentation/prologue';
@@ -411,10 +411,12 @@ export class EngineHost {
         this.screen?.place.name ?? '', this.frontier && this.session.seed), key: world.key,
         ...fresh ? { world: fresh } : {} });
       if (fresh) { world.sent = true; }
+      this.unkept.kept();
     } catch (error) {
       if (at) { this.session.kept(''); }
-      // A command begun before the game could be kept: it is kept after that one. Anything else is said to the page.
-      if (this.busy !== this.game) { this.post({ kind: 'unkept', reason: error instanceof Error ? error.message : String(error) }); }
+      // A command begun before the game could be kept: it is kept after that one. Anything else is said to the page,
+      // once, and tried again (KeepFailure).
+      if (this.busy !== this.game) { this.unkept.failed(error); }
     }
     this.ahead(); this.danger.start(this.session);
   }
@@ -424,6 +426,7 @@ export class EngineHost {
   // And the one beyond where a journey is bound, or the map was last asked the way to, however far (OR-5060).
   private preparing?: Promise<void>; readonly danger = new DangerAhead(); private sought?: string;
   private readonly worlds = new WorldKeying();
+  private readonly unkept = new KeepFailure(m => this.post(m), () => this.saving());
   private ahead() {
     if (!this.frontier || !this.session || this.preparing) { return; }
     this.preparing = this.frontier.prepare(this.session.campaign, [this.bound, this.sought]).catch(() => undefined)

@@ -272,7 +272,8 @@ export type Message =
   // The game kept after a command: its state, and its world the first time it is kept or after it changes.
   // key: the world the state was kept against, which a state is kept beside and no other.
   | { kind: 'saved'; save: string; summary: SaveSummary; key: string; world?: { key: string; text: string } }
-  // A game the engine could not keep (it was not kept, and nobody was told: the architecture review's M8).
-  | { kind: 'unkept'; reason: string }
+  // A game the engine could not keep (it was not kept, and nobody was told: the architecture review's M8): said once
+  // while it keeps failing, and tried again (KeepFailure). reason: the error, for the oracle; said: the game's words.
+  | { kind: 'unkept'; reason: string; said: string }
   // step: how far through the stage, where it can say (so many of so many parts of the world taken in).
   | { kind: 'progress'; stage: string; step?: [number, number] };

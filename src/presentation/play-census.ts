@@ -10,6 +10,8 @@ export interface Caught { at: string; command?: string; error: string }
 export class PlayCensus {
   // What the player is told of an act the engine could not carry out: the act refused, in the world's words.
   static readonly cannot = 'That can\'t be done just now.';
+  // A game that could not be kept (OR-5262), said once in every client; play goes on, and the keep is tried again.
+  static readonly unkept = 'This game could not be kept just now. Play on: it is kept again as you go.';
   static collided = 0;
   static pruned = 0;
   static caught = 0;

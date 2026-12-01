@@ -6,7 +6,6 @@ import { ScreenModel } from '../ui/screen-model';
 import type { PlaySession } from '../session/play-session';
 import type { Asking } from './terminal-input';
 import { TerminalSlots } from './terminal-slots';
-import { CheckpointStore } from '../session/checkpoint-store';
 
 // The terminal's way out of play (OpeningPages.game, OR-4480) and its crystal ball (OR-1151, OpeningPages.ball): the
 // engine's own pages, as numbered lines, typed `game` (or `ball`, the ball at once). Options are the page's in a
@@ -23,9 +22,11 @@ export class TerminalGame {
       if (!row) { return undefined; }
       switch (row.act.kind) {
         case 'play': return undefined;
-        // Save and quit: kept in the engine's one slot, as `save` keeps it, and the input closed, which ends play.
+        // Save and quit: kept in the engine's one slot, as `save` keeps it, and the input closed, which ends play;
+        // where it could not be kept, said, and play goes on (OR-5262).
         case 'quit':
-          TerminalSlots.store().write(CheckpointStore.autosave, session.checkpoint()); input.close();
+          if (!TerminalSlots.keep(session)) { return undefined; }
+          input.close();
           return 'q';
         case 'new': console.log('A new life: quit (q), and begin it from the title (bin/kyrie adventure).'); return undefined;
         case 'options': console.log(this.options()); break;

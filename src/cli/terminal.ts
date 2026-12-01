@@ -4,7 +4,6 @@ import { TerminalFight } from './terminal-fight';
 import { TerminalBooks } from './terminal-books';
 import { TerminalWidth } from './terminal-width';
 import { TerminalSlots } from './terminal-slots';
-import { CheckpointStore } from '../session/checkpoint-store';
 import { TravelQuestion, type Asked } from '../presentation/travel-question';
 import { Itineraries } from '../ui/itinerary';
 import { TerminalMenus, type Journeyed } from './terminal-menus';
@@ -378,8 +377,7 @@ export class Terminal {
     }
     // Kept in the engine's one slot, as the page keeps its game (TerminalSlots); a path only where one is given.
     if (answer === 'save') {
-      TerminalSlots.store().write(CheckpointStore.autosave, session.checkpoint());
-      console.log('Kept. bin/kyrie resume takes it up again.');
+      if (TerminalSlots.keep(session)) { console.log('Kept. bin/kyrie resume takes it up again.'); }
       return true;
     }
     if (!answer.startsWith('save ')) { return false; }

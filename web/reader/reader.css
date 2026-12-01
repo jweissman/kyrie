@@ -163,9 +163,11 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .fields.trade .what { margin: 0; }
 .set-out { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: baseline; }
 .loading .stage { font: 400 20px var(--do); color: var(--grey); }
+/* A notice takes no tap meant for what it lies over (OR-5262: a game unkept said over the bailey's rows on a phone,
+   and every tap on them taken by it); only its own control is pressed. */
 .toast { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--paper);
-  font: 450 15px var(--do); padding: 10px 16px; max-width: calc(var(--vw) - 32px); z-index: 10; }
-.toast button { all: unset; cursor: pointer; margin-left: 12px; text-decoration: underline; }
+  font: 450 15px var(--do); padding: 10px 16px; max-width: calc(var(--vw) - 32px); z-index: 10; pointer-events: none; }
+.toast button { all: unset; cursor: pointer; margin-left: 12px; text-decoration: underline; pointer-events: auto; }
 .help { position: absolute; right: 20px; bottom: 20px; background: var(--paper); border: 1px solid var(--ink); padding: 16px 20px;
   font: 400 14px var(--do); z-index: 9; }
 .help dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }

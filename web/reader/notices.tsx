@@ -23,12 +23,15 @@ export class Notices {
       <Toast.View app={app} />
     </>;
   }
-  // The game could not be kept in this browser: said plainly, with the save to take instead.
+  // The game could not be kept: by the engine, in its words (it tries again); in this browser, its storage full. Said
+  // plainly, with the save to take instead.
+  static readonly full = 'This game can no longer be kept in this browser: its storage is full. Download a save to keep'
+    + ' it, and open it again from the title page.';
   static Unkept({ app }: { app: ReaderApp }) {
+    const said = app.state.unkept;
     return (
       <div className="toast unkept" role="alert" data-id="unkept">
-        <p>This game can no longer be kept in this browser: its storage is full. Download a save to keep it, and open
-          it again from the title page.</p>
+        <p>{typeof said === 'string' ? said : Notices.full}</p>
         <ChoiceRow.Button data={{ action: 'download' }} label="Download a save" plain="neutral"
           onClick={app.download} />
       </div>
