@@ -1,0 +1,230 @@
+#!/usr/bin/env bun
+import { readFileSync, writeFileSync } from 'node:fs';
+import { PlayTool } from '../src/cli/play-tool';
+import { Runner, type Offered, type Said } from '../src/cli/runner';
+import { RunnerFight } from '../src/cli/runner-fight';
+import { RunnerOffer } from '../src/cli/runner-offer';
+import type { PlaySession } from '../src/session/play-session';
+import { Draw } from '../src/autoplay/draw';
+import { Narrator } from '../src/presentation/narrator';
+import { AsMeant } from '../test/support/as-meant';
+import { GoldenWalk } from '../test/support/golden-walk';
+import { ContinuityCensus } from './continuity-census';
+
+// The repetition census of the reference loop (the owner, 1 December, morning: boredom and the economy first; the
+// question is the fifth expedition: what makes a return the same). Walked as every client plays it, by the runner's
+// own turn (the four it leads with, the rest, the scene told): the continuity census's walks as they are kept, and on
+// the reference world (s0) a gold-follower and a wanderer, each from the first town to the first dungeon and back as
+// often as its turns allow. Counted:
+//   unchosen  a row in the four turn after turn while the player does other things: its longest run, per walk
+//   told      a line of narration told again, word for word, in the same walk
+//   trips     an expedition (a stretch below ground, from the town and back) whose rooms, foes and finds repeat the
+//             last one's: the share of its rooms, foes and finds the last had too
+//   empty     a turn with nothing new: no fact learned, no thing gained, no place first stood in
+// A measure, held by test/repetition-census's ratchet (doc/design/economy-1201.md reads the purse it logs beside).
+//   bun scripts/repetition-census.ts [--steps 120] [--json out.json]
+export type Player = 'lines' | 'gold' | 'wander';
+export interface Turn { n: number; at: string; four: string[]; chose: string; told: string[]; fresh: boolean;
+  coin: number; rations: number; items: number; below: boolean; fight: boolean }
+export interface Trip { from: number; to: number; rooms: string[]; foes: string[]; finds: string[]; same?: number }
+export interface Walked { walk: string; player: Player; turns: Turn[]; trips: Trip[] }
+export type Ratchet = 'unchosen' | 'longest' | 'told' | 'empty' | 'same';
+export interface Offender { walk: string; label: string; run: number }
+export interface Counts { unchosen: number; worst: Offender[]; told: number; empty: number; turns: number;
+  trips: number; same: number; lines: { line: string; times: number }[] }
+interface Walk { name: string; world: string; as: string; player: Player; lines?: string; steps: number; seed?: string }
+export class RepetitionCensus {
+  // A run of the four this long (unchosen, the player doing other things) is boredom; each turn past it is counted.
+  static readonly tolerated = 8;
+  static readonly steps = 120;
+  static walks(steps = this.steps): Walk[] {
+    const kept = ContinuityCensus.walks.map(w => ({ name: w.name, world: 'a1', as: w.as, steps: w.steps ?? 0,
+      player: (w.lines ? 'lines' : 'gold') as Player, ...w.lines ? { lines: w.lines } : {} }));
+    return [...kept, { name: 's0-gold', world: 's0', as: 'human/warrior/Wenna', player: 'gold', steps },
+      { name: 's0-wander', world: 's0', as: 'human/warrior/Wenna', player: 'wander', steps, seed: 'wander' }];
+  }
+  static async start(w: Walk): Promise<Runner> {
+    const args = w.world === 's0' ? ['--world', 's0', '--as', w.as, '--opening', 'none']
+      : GoldenWalk.args(w.as, w.lines ?? GoldenWalk.file);
+    const { journey } = await PlayTool.start(PlayTool.parse(args));
+    return new Runner(journey.session);
+  }
+  static rows(s: Said): Offered[] { return RunnerOffer.flat([...s.offer.primary, ...s.offer.rest]); }
+  // The company's things, by id, and what it knows: what a turn may bring it new.
+  static things(s: PlaySession): string[] {
+    const w = s.campaign.world;
+    return w.related('ownedItem').filter(r => /member_|party/.test(r.args[1]!)).map(r => r.args[0]!);
+  }
+  static known(s: PlaySession): string[] {
+    return s.campaign.world.related('knows', s.campaign.playerActor ?? 'party').map(r => r.args[1]!);
+  }
+  static below(s: PlaySession, at: string): boolean {
+    return !!at && Narrator.shelter(s.campaign, at) === 'underground';
+  }
+  static coin(s: PlaySession): number {
+    return s.campaign.world.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] });
+  }
+  // What the gold-follower takes: the row of the four the aim leads with, else one marked for it, else (no aim
+  // followed) an aim followed, else the first of the four not taken here twice already, else the first of the rest.
+  static gold(s: Said, tried: Map<string, number>, at: string): string | { follow: string } | undefined {
+    const four = s.offer.primary, led = s.led?.[0];
+    if (led) { return led; }
+    const gilt = four.find(o => o.aspects.includes('undertaking'));
+    if (gilt) { return gilt.id; }
+    if (s.aims?.length && !s.aims.some(a => a.followed)) { return { follow: s.aims[0]!.id }; }
+    const fresh = [...four, ...s.offer.rest].find(o => (tried.get(`${at}|${o.id}`) ?? 0) < 2 && !o.opens?.length);
+    return fresh?.id;
+  }
+  static loose(o: Offered): boolean { return !o.opens?.length && !/^(quit|save|options)/.test(o.id); }
+  // What the wanderer takes: of the four three times in four, else of the rest, drawn by its seed.
+  static wander(s: Said, d: Draw): string | undefined {
+    const four = s.offer.primary.filter(o => this.loose(o)), rest = s.offer.rest.filter(o => this.loose(o));
+    return (d.chance(0.75) ? d.pick(four) : d.pick(rest) ?? d.pick(four))?.id;
+  }
+  static async walk(w: Walk): Promise<Walked> {
+    const r = await this.start(w), s = r.session, turns: Turn[] = [], tried = new Map<string, number>();
+    const lines = w.lines ? ContinuityCensus.lines(w.lines) : [], d = new Draw(w.seed ?? w.name);
+    const known = new Set(this.known(s)), held = new Set(this.things(s)), been = new Set<string>();
+    let said: Said = r.said('look');
+    for (let n = 0; n < (w.lines ? lines.length : w.steps) && !said.end; n++) {
+      const at = said.at ?? '', four = said.offer.primary.map(o => o.label);
+      been.add(at);
+      let chose = '', fight = false;
+      let asked: Said | { error: string };
+      if (w.player === 'lines') {
+        const act = (JSON.parse(lines[n]!) as { act?: string }).act ?? '';
+        chose = this.rows(said).find(o => o.id === act || o.does === act)?.label ?? act;
+        asked = await AsMeant.ask(r, lines[n]!);
+      } else {
+        const pick = w.player === 'gold' ? this.gold(said, tried, at) : this.wander(said, d);
+        if (!pick) { break; }
+        if (typeof pick === 'object') { asked = await r.ask(JSON.stringify(pick)); n--; }
+        else {
+          tried.set(`${at}|${pick}`, (tried.get(`${at}|${pick}`) ?? 0) + 1);
+          chose = this.rows(said).find(o => o.id === pick)?.label ?? pick;
+          asked = await r.ask(JSON.stringify({ act: pick }));
+        }
+      }
+      if ('error' in asked) { if (w.player === 'lines') { continue; } break; }
+      said = asked;
+      const told = [...said.scene.prose];
+      for (let i = 0; i < 60 && said.moment === 'fight' && !said.end; i++) {
+        fight = true;
+        const on = await r.ask(JSON.stringify({ act: RunnerFight.through }));
+        if ('error' in on) { break; }
+        said = on; told.push(...said.scene.prose);
+      }
+      if (!chose) { continue; }
+      const now = said.at ?? at, learned = this.known(s).filter(k => !known.has(k)),
+        gained = this.things(s).filter(t => !held.has(t));
+      for (const k of learned) { known.add(k); }
+      for (const t of gained) { held.add(t); }
+      const fresh = learned.length > 0 || gained.length > 0 || !been.has(now) || fight;
+      turns.push({ n, at: now, four, chose, told, fresh, coin: this.coin(s), rations: said.purse?.rations ?? 0,
+        items: held.size, below: this.below(s, now), fight });
+    }
+    return { walk: w.name, player: w.player, turns, trips: this.trips(turns) };
+  }
+  // The stretches below ground, each with its rooms, foes (a fight in a room) and finds (things gained below), and
+  // how much of it the stretch before had.
+  static trips(turns: Turn[]): Trip[] {
+    const out: Trip[] = [];
+    let cur: Trip | undefined, items = 0;
+    for (const t of turns) {
+      if (t.below && !cur) { cur = { from: t.n, to: t.n, rooms: [], foes: [], finds: [] }; }
+      if (!t.below && cur) { out.push(cur); cur = undefined; }
+      if (cur) {
+        cur.to = t.n;
+        if (!cur.rooms.includes(t.at)) { cur.rooms.push(t.at); }
+        if (t.fight) { cur.foes.push(t.at); }
+        if (t.items > items) { cur.finds.push(t.at); }
+      }
+      items = t.items;
+    }
+    if (cur) { out.push(cur); }
+    for (const [i, trip] of out.entries()) {
+      const last = out[i - 1];
+      if (!last) { continue; }
+      const mine = [...trip.rooms, ...trip.foes.map(f => `foe:${f}`), ...trip.finds.map(f => `find:${f}`)];
+      const theirs = new Set([...last.rooms, ...last.foes.map(f => `foe:${f}`), ...last.finds.map(f => `find:${f}`)]);
+      trip.same = mine.length ? mine.filter(x => theirs.has(x)).length / mine.length : 1;
+    }
+    return out;
+  }
+  // The longest run each row of the four stood there unchosen, per walk.
+  static unchosen(w: Walked): Offender[] {
+    const run = new Map<string, number>(), worst = new Map<string, number>();
+    for (const t of w.turns) {
+      for (const label of [...run.keys()]) { if (!t.four.includes(label)) { run.delete(label); } }
+      for (const label of t.four) {
+        const n = label === t.chose ? 0 : (run.get(label) ?? 0) + 1;
+        run.set(label, n);
+        worst.set(label, Math.max(worst.get(label) ?? 0, n));
+      }
+    }
+    return [...worst].map(([label, n]) => ({ walk: w.walk, label, run: n })).sort((a, b) => b.run - a.run);
+  }
+  static count(walked: Walked[]): Counts {
+    const worst = walked.flatMap(w => this.unchosen(w)).sort((a, b) => b.run - a.run);
+    const lines = new Map<string, number>();
+    let told = 0;
+    for (const w of walked) {
+      const seen = new Map<string, number>();
+      for (const line of w.turns.flatMap(t => t.told)) {
+        const n = (seen.get(line) ?? 0) + 1;
+        seen.set(line, n);
+        if (n > 1) { told++; lines.set(`${w.walk}: ${line}`, n); }
+      }
+    }
+    const trips = walked.flatMap(w => w.trips.filter(t => t.same !== undefined));
+    return { unchosen: worst.reduce((n, o) => n + Math.max(0, o.run - this.tolerated), 0), worst: worst.slice(0, 12),
+      told, empty: walked.reduce((n, w) => n + w.turns.filter(t => !t.fresh).length, 0),
+      turns: walked.reduce((n, w) => n + w.turns.length, 0), trips: trips.length,
+      same: trips.filter(t => (t.same ?? 0) >= 0.75).length,
+      lines: [...lines].map(([line, times]) => ({ line, times })).sort((a, b) => b.times - a.times).slice(0, 12) };
+  }
+  static async run(steps = this.steps): Promise<{ walked: Walked[]; counts: Counts }> {
+    const walked: Walked[] = [];
+    for (const w of this.walks(steps)) { walked.push(await this.walk(w)); }
+    return { walked, counts: this.count(walked) };
+  }
+  // The ratchet (test/repetition-census): each count no higher than the baseline; --update writes a count that fell.
+  // Lines told again and turns with nothing new are held per hundred turns: a walk ended early (the wanderer fallen
+  // to the gnolls) is not fewer of them.
+  static readonly baseline = 'scripts/repetition-census.json';
+  static held(counts: Counts): Record<Ratchet, number> {
+    return { unchosen: counts.unchosen, longest: counts.worst[0]?.run ?? 0, told: this.per(counts.told, counts.turns),
+      empty: this.per(counts.empty, counts.turns), same: counts.same };
+  }
+  static per(n: number, turns: number): number { return Math.round(100 * n / Math.max(1, turns)); }
+  static read(): Record<Ratchet, number> { return JSON.parse(readFileSync(this.baseline, 'utf8')).counts; }
+  static update(counts: Counts) {
+    const was = this.read(), now = this.held(counts);
+    const kept = Object.fromEntries(Object.entries(was).map(([k, v]) => [k, Math.min(v, now[k as Ratchet])]));
+    writeFileSync(this.baseline, `${JSON.stringify({ about: 'The repetition census\'s ratchet (scripts/repetition-census.ts'
+      + ', test/repetition-census): each count only falls; written by --update. told and empty are per hundred turns.', counts: kept }, null, 1)}\n`);
+  }
+  static flag(argv: string[], f: string): string | undefined {
+    const i = argv.indexOf(f);
+    return i < 0 ? undefined : argv[i + 1];
+  }
+  static async main(argv: string[]): Promise<number> {
+    const t0 = performance.now(), { walked, counts } = await this.run(Number(this.flag(argv, '--steps') ?? this.steps));
+    for (const w of walked) {
+      const empty = w.turns.filter(t => !t.fresh).length;
+      console.log(`${w.walk} (${w.player}): ${w.turns.length} turns, ${empty} with nothing new, ${w.trips.length} `
+        + `trips below [${w.trips.map(t => `${t.rooms.length}r ${t.foes.length}f ${t.finds.length}x`
+          + `${t.same === undefined ? '' : ` ${Math.round(t.same * 100)}%`}`).join(', ')}]`);
+    }
+    console.log(`unchosen past ${this.tolerated}: ${counts.unchosen}; told again: ${counts.told}; nothing new: `
+      + `${counts.empty} of ${counts.turns}; trips repeating the last: ${counts.same} of ${counts.trips}`);
+    for (const o of counts.worst) { console.log(`  ${o.run}× ${o.walk}: ${o.label}`); }
+    for (const l of counts.lines) { console.log(`  told ${l.times}× ${l.line.slice(0, 140)}`); }
+    console.log(`(${Math.round(performance.now() - t0)} ms)`);
+    if (argv.includes('--update')) { this.update(counts); }
+    const json = this.flag(argv, '--json');
+    if (json) { writeFileSync(json, JSON.stringify({ counts, walked }, null, 1)); }
+    return 0;
+  }
+}
+if (import.meta.main) { process.exit(await RepetitionCensus.main(process.argv.slice(2))); }

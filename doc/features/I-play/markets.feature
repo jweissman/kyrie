@@ -184,3 +184,30 @@ Feature: Markets and prices
     Spec: test/features/choice/offered-afforded.pin.test.ts
     In: Choice & Consequence › Nothing offered that cannot be paid for
     Test: leads a trader with Trade only for a trade worth making, draws nothing dearer than the purse
+
+  Scenario: eats a ration within the hour of going down, and every six hours there
+    Spec: test/small/hungry-below.test.ts
+    In: below, out of the day
+    Test: eats a ration within the hour of going down, and every six hours there
+
+  Scenario: goes hungry down there with nothing to eat
+    Spec: test/small/hungry-below.test.ts
+    In: below, out of the day
+    Test: goes hungry down there with nothing to eat
+
+  Scenario: goes down fed when rations were bought with the last one's coin, and hungry when not
+    Spec: test/economy-teeth.test.ts
+    In: an expedition changed by what the last earned and spent
+    Test: goes down fed when rations were bought with the last one's coin, and hungry when not
+
+  @OR-5443 @P1 @requirement
+  Scenario: Something in the first town worth saving for, that changes the next expedition
+    Wanted: Something in the first town worth saving for, that changes the next expedition: over five expeditions on
+      s0 the purse grows to several hundred coin with nothing between 50 and 250 that changes a trip below, and after
+      the second return under a tenth of what comes home is spent (doc/design/economy-1201.md) | the boredom-1201
+      builder, 1 December
+    Status: open (1 Dec)
+    How: one access purchase in the 100–250 band (a rope fixed at the crack, a hireling's season, a copied plan of the
+      halls) that survives a save and changes a legal action on the next trip; acceptance: scripts/economy-loop.ts's
+      fifth return spends at least a third of what it earned on something the sixth trip uses
+    When: M22-beta, Game

@@ -1,0 +1,126 @@
+#!/usr/bin/env bun
+import { writeFileSync } from 'node:fs';
+import { ModuleWriter } from 'kyr-lang';
+import { PlayTool } from '../src/cli/play-tool';
+import type { PlaySession } from '../src/session/play-session';
+import { QuantityExpeditions, type Trip } from './quantity/expeditions';
+import { QuantityLadder } from './quantity/ladder';
+import { QuantityStaging } from './quantity/staging';
+import { RepetitionCensus, type Walked } from './repetition-census';
+
+// The economy of the reference loop, logged (the owner, 1 December, morning: boredom and the economy first; the
+// question is the fifth expedition: what the economy gives the player to want). Five expeditions on s0 by the
+// quantity gate's careful player (scripts/quantity/expeditions.ts: it buys a light, a ration, bandages, a firebomb and
+// a draught as its purse allows, goes down, delves, comes home and sells), every command's coin and rations kept and
+// classed (earned by a sale, a reward, coin found; spent on gear, lodging, a hand; eaten); at each return the town's
+// wares against the purse: what it could buy, what it could not, the cheapest thing it could not. And beside it, the
+// repetition census's gold-follower and wanderer, their purse turn by turn. doc/design/economy-1201.md reads it.
+//   bun scripts/economy-loop.ts [--trips] [--lean] [--json out.json]
+// --trips: the expeditions alone; --lean: a company that buys no rations (QuantityStaging.provision 0).
+export type Flow = 'sale' | 'reward' | 'found' | 'gear' | 'lodging' | 'hand' | 'eaten' | 'other';
+export interface Ledger { act: string; flow: Flow; coin: number; rations: number; hungry?: true }
+export interface Return { n: number; coin: number; rations: number; afford: number; dear: number;
+  wanted?: [string, number]; dearest: [string, number]; earned: Partial<Record<Flow, number>>;
+  spent: Partial<Record<Flow, number>>; eaten: number; prepared: string[]; items: number; fell: boolean;
+  deepest: number; rooms: number; watches: number; hungry: number; ration: number }
+export class EconomyLoop {
+  static flow(act: string, coin: number, rations: number): Flow {
+    if (/^sell_/.test(act)) { return 'sale'; }
+    if (/_paid\b|_reward|bounty|claim/.test(act)) { return 'reward'; }
+    if (/^(take_item|take_pile|take_out|search)/.test(act) && coin > 0) { return 'found'; }
+    if (/^(buy_item|buy_goods|haggle)/.test(act)) { return 'gear'; }
+    if (/^(take_lodging|work_keep|bed|rest)/.test(act)) { return 'lodging'; }
+    if (/^(recruit|hire|pay_)/.test(act) || /(join|fee)/.test(act)) { return 'hand'; }
+    return rations < 0 && coin === 0 ? 'eaten' : 'other';
+  }
+  static coin(s: PlaySession): number { return s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold')); }
+  static rations(s: PlaySession): number {
+    return s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'rations'));
+  }
+  // The session the expeditions play, its every command's coin and rations kept as it goes.
+  static async trips(seed = 's0', most = 5): Promise<{ trips: Trip[]; wares: [string, number][]; returns: Return[] }> {
+    const returns: Return[] = [], trips: Trip[] = [];
+    this.ledger = [];
+    PlayTool.start = this.started;
+    try {
+      const run = QuantityExpeditions as unknown as { trip: (s: PlaySession, n: number, seen: Map<string, Set<string>>)
+        => Promise<Trip>; standing: (s: PlaySession) => boolean };
+      await QuantityExpeditions.run(0, { grammar: true }, seed);
+      const s = this.session!, seen = new Map<string, Set<string>>();
+      for (let n = 1; n <= most && s.campaign.running && run.standing(s); n++) {
+        const trip = await run.trip(s, n, seen);
+        trips.push(trip);
+        returns.push(this.returned(s, trip, this.ledger.splice(0)));
+      }
+    } finally { PlayTool.start = this.start; }
+    return { trips, wares: QuantityLadder.wares(this.session!.campaign), returns };
+  }
+  private static readonly start = PlayTool.start.bind(PlayTool);
+  private static readonly legs = new WeakMap<PlaySession, PlaySession['leg']>();
+  private static ledger: Ledger[] = [];
+  private static session?: PlaySession;
+  // The life the expeditions begin, kept, and its every command's coin and rations with it.
+  private static async started(...a: Parameters<typeof PlayTool.start>) {
+    const out = await EconomyLoop.start(...a), s = out.journey.session;
+    EconomyLoop.session = s;
+    EconomyLoop.legs.set(s, s.leg.bind(s));
+    s.leg = EconomyLoop.kept;
+    return out;
+  }
+  // A command played as the session plays it (`this` the session), its coin, rations and hunger kept.
+  private static async kept(this: PlaySession, command: string, ...rest: unknown[]) {
+    const s = this, L = EconomyLoop, c0 = L.coin(s), r0 = L.rations(s);
+    const out = await (L.legs.get(s) as (...x: unknown[]) => ReturnType<PlaySession['leg']>)(command, ...rest);
+    const coin = L.coin(s) - c0, rations = L.rations(s) - r0;
+    const hungry = s.campaign.world.test(ModuleWriter.call('hungry', 'party'));
+    if (coin || rations || hungry) {
+      L.ledger.push({ act: command, flow: L.flow(command, coin, rations), coin, rations, ...hungry ? { hungry } : {} });
+    }
+    return out;
+  }
+  static sum(kept: Ledger[], sign: number): Partial<Record<Flow, number>> {
+    const m: Partial<Record<Flow, number>> = {};
+    for (const l of kept.filter(x => x.coin * sign > 0)) { m[l.flow] = (m[l.flow] ?? 0) + Math.abs(l.coin); }
+    return m;
+  }
+  // At a return: the purse against the town's wares (each kind at its dearest), what came in and went out on the way.
+  static returned(s: PlaySession, trip: Trip, kept: Ledger[]): Return {
+    const coin = this.coin(s), wares = QuantityLadder.wares(s.campaign);
+    const dear = wares.filter(([, p]) => p > coin);
+    return { n: trip.n, coin, rations: this.rations(s), afford: wares.length - dear.length, dear: dear.length,
+      ...dear[0] ? { wanted: dear[0] } : {}, dearest: wares.at(-1) ?? ['', 0], earned: this.sum(kept, 1),
+      spent: this.sum(kept, -1), eaten: -kept.filter(l => l.rations < 0).reduce((m, l) => m + l.rations, 0),
+      prepared: trip.prepared, items: trip.items.length, fell: trip.fell, deepest: trip.approach.deepest,
+      rooms: trip.rooms, watches: trip.watches, hungry: kept.filter(l => l.hungry).length,
+      ration: s.campaign.world.number(ModuleWriter.call('goodsPrice', 'region__s1_merchant', 'rations')) };
+  }
+  // The census's own players, their purse turn by turn.
+  static purses(walked: Walked[]): { walk: string; coin: number[]; rations: number[] }[] {
+    return walked.filter(w => w.walk.startsWith('s0')).map(w => ({ walk: w.walk, coin: w.turns.map(t => t.coin),
+      rations: w.turns.map(t => t.rations) }));
+  }
+  static every(xs: number[]): string { return xs.filter((_, i) => i % 10 === 0).join(' '); }
+  static name(k: string): string { return k.replace(/^.*__/, ''); }
+  static async main(argv: string[]): Promise<number> {
+    if (argv.includes('--lean')) { QuantityStaging.provision = 0; }
+    const { returns, wares } = await this.trips();
+    console.log(`wares (${wares.length} kinds): ${wares.map(([k, p]) => `${this.name(k)} ${p}`).join(', ')}`);
+    for (const r of returns) {
+      console.log(`return ${r.n}: coin ${r.coin}, rations ${r.rations}; can buy ${r.afford} of ${r.afford + r.dear} kinds`
+        + `${r.wanted ? `, next out of reach ${this.name(r.wanted[0])} ${r.wanted[1]}` : ''}; earned `
+        + `${JSON.stringify(r.earned)} spent ${JSON.stringify(r.spent)} eaten ${r.eaten}; prepared [${r.prepared
+          .map(p => this.name(p)).join(', ')}]; deepest ${r.deepest}, rooms ${r.rooms}, `
+        + `${r.watches} watches, ${r.hungry} acts hungry, a ration ${r.ration}${r.fell ? ', FELL' : ''}`);
+    }
+    if (argv.includes('--trips')) { return 0; }
+    const { walked } = await RepetitionCensus.run();
+    for (const p of this.purses(walked)) {
+      console.log(`${p.walk}: coin by ten turns ${this.every(p.coin)}; rations ${this.every(p.rations)}`);
+    }
+    const i = argv.indexOf('--json');
+    const out = { returns, wares, purses: this.purses(walked) };
+    if (i >= 0) { writeFileSync(argv[i + 1]!, JSON.stringify(out, null, 1)); }
+    return 0;
+  }
+}
+if (import.meta.main) { process.exit(await EconomyLoop.main(process.argv.slice(2))); }

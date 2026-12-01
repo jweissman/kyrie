@@ -25,3 +25,18 @@ Feature: Pacing that breathes: quiet, preparation and watching that set up tensi
       Can Actually Read): "Moments of quiet, tension, and payoff"
     Note: the loop is met; the rhythm measured is this row
     When: M22-beta, feature map
+
+  Scenario: holds every count at or under its ratchet
+    Spec: test/repetition-census.test.ts
+    In: the repetition census
+    Test: holds every count at or under its ratchet
+
+  @OR-5445 @P2 @direction
+  Scenario: Fewer turns with nothing new
+    Wanted: Fewer turns with nothing new: in 280 of the repetition census's 441 turns the company learns no fact, gains
+      no thing and stands nowhere new; the wanderer on s0 in 98 of 120 (scripts/repetition-census.ts,
+      doc/design/economy-1201.md) | the boredom-1201 builder, 1 December
+    Status: open (1 Dec)
+    How: read the census's empty turns by kind (a way back through rooms been, a wait, a talk said again) and fold the
+      largest at its layer; the census's `empty` ratchet falls
+    When: M22-beta, Game
