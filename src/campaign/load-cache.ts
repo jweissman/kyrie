@@ -18,8 +18,11 @@ export class LoadCache<T> {
   // Loads within one installation can interleave; distinct installations wait for each other because the browser
   // cannot carry Installed.during across awaits independently.
   private active?: { id: string; count: number; done: Promise<void>; finish: () => void };
-  async take<R>(source: BundleSource, at: { key: string; installation: string }, load: () => Promise<T>,
-    use: (loaded: T) => R): Promise<R> {
+  // once: a load no later one will ask for (a player's start, its world drawn for it alone: EngineStarts), not kept,
+  // and handed to use as not kept (where one kept is copied: every new life had been copied whole once, for nothing,
+  // a twentieth of a second).
+  async take<R>(source: BundleSource, at: { key: string; installation: string; once?: boolean },
+    load: () => Promise<T>, use: (loaded: T, kept: boolean) => R): Promise<R> {
     while (this.active && this.active.id !== at.installation) { await this.active.done; }
     if (!this.active) {
       let finish!: () => void;
@@ -28,7 +31,7 @@ export class LoadCache<T> {
     }
     const active = this.active;
     active.count++;
-    try { return use(await this.get(source, at.key, load)); }
+    try { return at.once ? use(await load(), false) : use(await this.get(source, at.key, load), true); }
     finally {
       if (--active.count === 0) { this.active = undefined; active.finish(); }
     }

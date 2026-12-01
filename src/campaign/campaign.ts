@@ -91,10 +91,11 @@ export class Campaign implements WatchHost {
   static load(...a: Parameters<typeof Campaign.loaded>) { return Costs.timed('campaign', () => this.loaded(...a)); }
   static loaded(path: string, seed: string, source: BundleSource, party?: CreatureGenerationContext[] | Assembly) {
     const at: Assembly = Array.isArray(party) ? { party } : party ?? {};
+    // A start into a country its player's starts keep is that start's alone (once: see LoadCache).
     return this.loads.take(source, { key: JSON.stringify([path, seed, at.party, Installed.current().id, at.lazy]),
-      installation: Installed.current().id }, () => CampaignAssembly.assemble({ path, seed, source,
-        at: { ...at, party: at.party && structuredClone(at.party) }, vocabulary: Content.vocabulary() }),
-      l => l.fork());
+      installation: Installed.current().id, once: !!at.countries }, () => CampaignAssembly.assemble({ path, seed,
+        source, at: { ...at, party: at.party && structuredClone(at.party) }, vocabulary: Content.vocabulary() }),
+      (l, kept) => kept ? l.fork() : l);
   }
   // Compiled records and the immutable world are shared; arrays, mutable state and the campaign's context are copied.
   // The projection is forked so a copy does not rebuild every actor's unchanged facts (OR-91).

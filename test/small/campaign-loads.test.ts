@@ -28,4 +28,17 @@ describe('campaign load scheduling', () => {
     expect(await second).toBe('second');
     expect(seen).toEqual(['first', 'second']);
   });
+  // A player's start into a country its starts keep is its own, never asked for again (Campaign.loaded): handed over
+  // as loaded, not copied for a cache no one reads (start2-1201), and not kept.
+  it('hands a load asked once over as loaded, keeping nothing of it', async () => {
+    const cache = new LoadCache<{ n: number }>(), handed: boolean[] = [];
+    let loads = 0;
+    const take = (once: boolean) => cache.take(source, { key: 'k', installation: 'i', once },
+      async () => ({ n: ++loads }), (x, kept) => { handed.push(kept); return x; });
+    expect((await take(true)).n).toBe(1);
+    expect((await take(true)).n).toBe(2);
+    expect((await take(false)).n).toBe(3);
+    expect((await take(false)).n).toBe(3);
+    expect(handed).toEqual([false, false, true, true]);
+  });
 });
