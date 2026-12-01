@@ -1,0 +1,133 @@
+import { PlayTool } from '../../src/cli/play-tool';
+import { PlayCensus } from '../../src/presentation/play-census';
+import { PlayerView } from '../../src/presentation/player-view';
+import { ScreenModel } from '../../src/ui/screen-model';
+import type { Journey } from '../../src/session/journey';
+import type { PlaySession } from '../../src/session/play-session';
+
+// The hard scan: no reachable act throws (the owner, 30 November: "a hard CI scan, in some phase, that no world
+// contains an action that would throw"; doc/architecture/rca/2026-11-30-ambiguous-command.md). In a kept world
+// installed whole, the company is stood in every place, holding one of every thing the world's acts need
+// (`needing a or b`: needs and needsInto) and a warrior's own means (brawn); at each place the acts on offer are
+// presented as the page presents them (the rows, the screen); each distinct act (by its schema) is then performed
+// once, from the first place it is offered, and undone, and the screen after it presented too. Found: any collision
+// (two offers of one public id, ActionPresentation.apart), any offer pruned (PlayCensus.row), any throw in presenting
+// or performing. What it cannot make (another calling's means, a story advanced, a sequence of acts) is the RCA's.
+export interface ScanFound { kind: 'collided' | 'pruned' | 'thrown'; at: string; act?: string; said: string }
+export interface Scanned { found: ScanFound[]; places: number; offered: number; performed: number; means: string[];
+  // The slowest acts performed, for the scan's own time (not a finding).
+  slowest: { at: string; act: string; ms: number }[] }
+interface Undoable { closeCommand(): void; undo(): void; begun?: unknown }
+export class ActScan {
+  // A warrior alone on a kept seed, the world installed whole (every placement, not held back until neared).
+  static async life(seed: string): Promise<Journey> {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', 'human/warrior/Wenna',
+      '--opening', 'none', '--whole']));
+    return journey;
+  }
+  // The things the world's acts need, by kind (an item kind's id): every means of every `needing` the world holds that
+  // is a thing to carry, not a capability.
+  static means(j: Journey): string[] {
+    const world = j.campaign.world, kinds = new Set(world.module.entities.filter(e => e.type === 'itemkind')
+      .map(e => e.id));
+    const named = ['needs', 'needsInto'].filter(n => world.module.relations.some(r => r.name === n))
+      .flatMap(n => world.related(n).map(r => r.args[1]!));
+    return [...new Set(named)].filter(k => kinds.has(k)).sort();
+  }
+  // A light lit and carried, as the owner carried one down the barrow: in the dark nothing is offered that wants sight
+  // (benighted), and the scan would not see what a lit company is offered there.
+  static async lit(j: Journey, found: ScanFound[] = []) {
+    const light = PlayerView.choices(j.campaign).find(r => r.choice.id.startsWith('light_item('));
+    try { if (light) { await j.session.perform(light.choice.id); } } catch (error) {
+      found.push({ kind: 'thrown', at: j.at('party') ?? '', act: light!.choice.id, said: `performing: ${
+        PlayCensus.said(error)}` });
+    }
+  }
+  static places(j: Journey): string[] {
+    return j.campaign.world.module.entities.filter(e => e.type === 'place').map(e => e.id);
+  }
+  // The scan of these places (all, by default): presented at each, then each distinct act performed once.
+  static async scan(j: Journey, places = this.places(j), perform = true): Promise<Scanned> {
+    PlayCensus.strict = false;
+    const found: ScanFound[] = [], first = new Map<string, { at: string; act: string }>(), means = this.means(j);
+    for (const kind of means) { j.give(kind); }
+    await this.lit(j, found);
+    let offered = 0;
+    try {
+      for (const at of places) {
+        j.put('party', at);
+        const rows = this.present(j, at, found);
+        offered += rows.length;
+        for (const row of rows) {
+          const key = row.action.schema ?? row.action.id;
+          if (!first.has(key) && this.performable(row.choice.id)) { first.set(key, { at, act: row.choice.id }); }
+        }
+      }
+      let performed = 0;
+      const slowest: Scanned['slowest'] = [];
+      for (const { at, act } of perform ? first.values() : []) {
+        j.put('party', at);
+        const began = performance.now();
+        await this.tried(j, at, act, found);
+        slowest.push({ at, act, ms: Math.round(performance.now() - began) });
+        performed++;
+      }
+      slowest.sort((a, b) => b.ms - a.ms).splice(8);
+      return { found, places: places.length, offered, performed, means, slowest };
+    } finally { PlayCensus.strict = undefined; }
+  }
+  // What the page would present here: the rows and the screen built of them; the census's counts read around it.
+  static present(j: Journey, at: string, found: ScanFound[], act?: string): ReturnType<typeof PlayerView.choices> {
+    const before = PlayCensus.counts, last = PlayCensus.last.length;
+    let rows: ReturnType<typeof PlayerView.choices> = [];
+    try {
+      rows = PlayerView.choices(j.campaign);
+      if (this.screens || act) { ScreenModel.build(j.campaign); }
+    } catch (error) {
+      found.push({ kind: 'thrown', at, ...act ? { act } : {}, said: `presenting: ${PlayCensus.said(error)}` });
+    }
+    const now = PlayCensus.counts;
+    if (now.collided > before.collided) {
+      const ids = rows.map(r => r.choice.id).filter(id => /#\d+$|\(.*\)$/.test(id));
+      found.push({ kind: 'collided', at, ...act ? { act } : {}, said: `${now.collided - before.collided} offers met `
+        + `another's id: ${ids.slice(0, 6).join(' ')}` });
+    }
+    if (now.pruned > before.pruned) {
+      found.push({ kind: 'pruned', at, ...act ? { act } : {}, said: PlayCensus.last.slice(last)
+        .map(c => `${c.command ?? ''}: ${c.error}`).join('; ') });
+    }
+    return rows;
+  }
+  // Whether the screen is built at every place as well as the rows (else after each act alone).
+  static screens = true;
+  // A journey, an aim followed or a turn of the talk is no act of the world's to perform here.
+  static performable(id: string): boolean { return !/^(travel:|follow:|focus:|view:|map:)/.test(id); }
+  // The act performed and undone: what the command would undo to is kept as the session closes it (Campaign's
+  // begun, the rollback a thrown command takes), and taken back after the screen it leaves is presented.
+  static async tried(j: Journey, at: string, act: string, found: ScanFound[]) {
+    const s = j.session, c = s.campaign as unknown as Undoable, close = c.closeCommand.bind(c);
+    const steps = (s as unknown as { steps: unknown[] }).steps, kept = steps.length;
+    let begun: unknown;
+    c.closeCommand = () => { begun = c.begun; close(); };
+    try {
+      await s.perform(act, undefined);
+      delete (c as Partial<Undoable>).closeCommand;
+      this.present(j, at, found, act);
+    } catch (error) {
+      found.push({ kind: 'thrown', at, act, said: `performing: ${PlayCensus.said(error)}` });
+    } finally {
+      delete (c as Partial<Undoable>).closeCommand;
+      if (begun) { c.begun = begun; c.undo(); }
+      steps.length = kept;
+    }
+  }
+  // Each found once, by kind, act and what was said (the same throw at many places is one, its first place kept).
+  static distinct(found: readonly ScanFound[]): ScanFound[] {
+    const seen = new Set<string>();
+    return found.filter(f => { const k = `${f.kind}|${f.act ?? ''}|${f.said}`; return !seen.has(k) && !!seen.add(k); });
+  }
+  static said(found: readonly ScanFound[]): string[] {
+    return this.distinct(found).map(f => `${f.kind} at ${f.at}${f.act ? ` (${f.act})` : ''}: ${f.said}`);
+  }
+  static session(j: Journey): PlaySession { return j.session; }
+}

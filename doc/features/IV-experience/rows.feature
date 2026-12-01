@@ -563,3 +563,18 @@ Feature: Rows, lenses and the frame
     Spec: test/small/never-thrown.test.ts
     In: an engine error thrown mid-act
     Test: leaves the runner answering, the act refused and the turn offered again
+
+  Scenario: stands the company everywhere with every means, presents and performs each act, and finds nothing here
+    Spec: test/small/act-scan.test.ts
+    In: the hard scan
+    Test: stands the company everywhere with every means, presents and performs each act, and finds nothing here
+
+  Scenario: finds two offers of one public id
+    Spec: test/small/act-scan.test.ts
+    In: the hard scan
+    Test: finds two offers of one public id
+
+  Scenario: finds a throw in performing an act, and leaves the world as it was
+    Spec: test/small/act-scan.test.ts
+    In: the hard scan
+    Test: finds a throw in performing an act, and leaves the world as it was
