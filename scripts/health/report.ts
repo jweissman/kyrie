@@ -1,3 +1,4 @@
+import { MissionExit } from './exit';
 import { HealthPace } from './pace';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -131,7 +132,7 @@ export class HealthReport {
     return out;
   }
   static render(snapshot: Snapshot, previous: Snapshot[]): string[] {
-    const s = snapshot.components, out = [
+    const s = snapshot.components, out = [...MissionExit.said().slice(0, 1),
       `P0 release blockers: ${s.p0.length ? s.p0.join(', ') : 'none'}`,
       `Project health: ${this.headline(snapshot)}`,
       ...this.weighed().map(l => `  ${l}`),

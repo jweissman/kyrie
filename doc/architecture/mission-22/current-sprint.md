@@ -1,5 +1,10 @@
 # Sprint 3 — A second cold player can rely on what Westernesse shows and says
 
+**Retired, 1 December 2026.** Sprint 3 lapsed on 26 November and was never formally closed; its rows live on in the two
+registers. The work is now tracked by the active queue (`bun scripts/planning-views.ts`: at most ten blockers and
+three platform rows), toward the mission's exit conditions (doc/architecture/mission-22-beta/exit.md, first in
+`scripts/support health`), with the week's one-line goal in doc/STATUS.md. This board is kept as the record.
+
 Dates: 19–26 November 2026 (planning-report.md §8). Opened 19 November on the plan audit
 (audit-plan-2026-11-19.md): Sprint 2 is closed, its board kept below. Goal (§8, unchanged): opportunity marks, prose,
 paintings, danger and consequences neither contradict nor over-promise the state beneath them. Beside it, on the

@@ -20,6 +20,9 @@ strike, 29 November). The flagship is the reference game: one small town with it
 woods beside it, and one deep below. Every change is asked whether it will be met, understood and enjoyed in the
 next two expeditions. The supported first fifteen minutes carry the defect gate: `bun scripts/planning-views.ts`.
 
+**This week's goal:** a created character's first act under 1.5 s, and the supported first hour's P1s at zero. The
+active queue (`bun scripts/planning-views.ts`) is what is worked toward it; there is no separate sprint board.
+
 **What is closed and stable infrastructure:**
 - TB-09: one question on the frame, the frame's marks derived, never composed by a client;
 - the Atlas threads: one fold for every view of a row, held at zero breaches by test/thread-census;

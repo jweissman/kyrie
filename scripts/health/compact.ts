@@ -1,3 +1,4 @@
+import { MissionExit, type Condition } from './exit';
 import { HealthPace } from './pace';
 import { FeatureCoverage } from '../features/coverage';
 import { Tui } from '../tui';
@@ -17,7 +18,7 @@ export interface Driver { points: number; what: string; tree: string; note: stri
 export class HealthCompact {
   static render(snapshot: Snapshot, previous: Snapshot[], c: boolean): string[] {
     const s = snapshot.components, trees = s.trees ?? [];
-    return [
+    return [...this.mission(MissionExit.conditions(), c), '',
       `${Tui.bold(Tui.row('Project health', 18, s.verified ? this.n(s.headline) : 'unverified'), c)}  `
         + `${Tui.meter(s.headline, c)}  ${Tui.dim(`P0 blockers: ${s.p0.length ? s.p0.join(', ') : 'none'} · the last `
           + `snapshots ${[...previous.slice(-3), snapshot].map(p => this.n(p.components.headline)).join(' → ')}`, c)}`,
@@ -32,6 +33,18 @@ export class HealthCompact {
         + 'counted before that)', c)] : [],
       '', Tui.dim('The trees in full, every ratchet, the gains and the trend: --full. The evidence: --sources.', c)];
   }
+  // The mission first (the owner, 30 November: "it would be nice to point north … mission pins in project health"):
+  // M22-beta's exit conditions as the instruments read them (MissionExit), each a line: how far it stands, and its
+  // first piece of evidence.
+  static mission(cs: Condition[], c: boolean): string[] {
+    const proved = cs.filter(x => x.proved).length, human = cs.filter(x => x.human).length;
+    return [`${Tui.bold(`M22-beta: ${proved} of ${cs.length} exit conditions structurally proved, ${human} accepted by `
+      + 'a human', c)}`, ...cs.map(x => `  ${x.n}. ${Tui.row(x.name, 24, this.stands(x))}  ${Tui.dim((x.evidence[0] ?? '')
+      .slice(0, 110), c)}`)];
+  }
+  static stands(x: Condition): string {
+    return x.human ? 'accepted' : x.proved ? 'proved' : x.implemented ? 'built' : 'not built';
+  }
   // The map's coverage, aspect by aspect, from the feature files (doc/architecture/registers.md).
   static features(snapshot: Snapshot, c: boolean): string[] {
     const by = snapshot.features ?? [], all = by.reduce((n, a) => n + a.capabilities, 0);
@@ -43,7 +56,10 @@ export class HealthCompact {
   }
   // A tree's parts in a line: each part's reading, then what it pays.
   static parts(t: TreeScore): string {
-    return [...t.cold === null ? [] : [`cold play ${this.v(t.cold)}`], ...t.aspects.map(a => `${a.id} ${this.v(a.value)}`),
+    // What the tree is scored by, not its aspects' coverage, which is no part of it (the Features section has it).
+    return [...t.owner === null || t.owner === undefined ? [] : [`the owner's verdict ${this.v(t.owner)}`],
+      ...t.cold === null ? [] : [`cold play ${this.v(t.cold)}`],
+      ...t.performance === null || t.performance === undefined ? [] : [`performance ${this.v(t.performance)}`],
       `acceptance ${this.v(t.acceptance.value)}`, `costs −${this.n(t.p1 + t.debt + t.start)}`].join(' · ');
   }
   // What each part brings the headline: its weight times its reading, a third of that (the tree's share).
