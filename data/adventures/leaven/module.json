@@ -1,11 +1,11 @@
 {
   "version": 1,
   "source": [
-    "site.kyr",
-    "sloop.kyr",
-    "folk.kyr",
-    "fates.kyr",
-    "company.kyr"
+    "site.scene",
+    "sloop.scene",
+    "folk.scene",
+    "fates.scene",
+    "company.scene"
   ],
   "rules": [
     "world"

@@ -2,16 +2,20 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { Countries } from '../../src/world/countries';
-import { ModuleParser, VocabularyContext } from 'kyr-lang';
+import { MercyPhrases, ModuleParser, SceneLowering, VocabularyContext } from 'kyr-lang';
 import { Knowing } from '../../src/presentation/knowing';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { Tiny } from '../support/tiny';
 
+const phrases = MercyPhrases.library(readFileSync('data/rules/scene.mercy', 'utf8'), 'data/rules/scene.mercy');
 const witnesses = Countries.provinces.map(country => {
   const manifest = join('data/adventures', country.bundle);
   const bundle = JSON.parse(readFileSync(manifest, 'utf8')) as { source: string | string[] };
-  const sources = (typeof bundle.source === 'string' ? [bundle.source] : bundle.source)
-    .filter(source => source.endsWith('.kyr')).map(source => readFileSync(join(dirname(manifest), source), 'utf8'));
+  // A province written as scene scripts is read as the Kyr they lower to (OR-5632: the Mild Intention).
+  const files = (typeof bundle.source === 'string' ? [bundle.source] : bundle.source).map(f => join(dirname(manifest), f));
+  const scenes = files.filter(f => f.endsWith('.scene')).map(file => ({ file, text: readFileSync(file, 'utf8') }));
+  const sources = [...files.filter(f => f.endsWith('.kyr')).map(f => readFileSync(f, 'utf8')),
+    ...scenes.length ? SceneLowering.texts(scenes, phrases).map(m => m.kyr) : []];
   const source = sources.find(text => text.includes('Topic seat_reflection '));
   const fragment = source?.match(/Entity seat_witness:[\s\S]*?\n {2}}/)?.[0];
   if (!fragment) { throw new Error(`No local succession witness in ${country.name}`); }

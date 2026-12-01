@@ -1,4 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { SceneTexts } from './scene-texts';
 import { join, resolve } from 'node:path';
 
 // What kind of adventure to write next (the owner, 24 November: "count adventure genres and favor the least-represented
@@ -28,8 +29,7 @@ export class SuggestAdventures {
     return shapes.map(s => ({ ...s, ...this.genre(s.counts, total) }));
   }
   private static text(id: string): string {
-    return readdirSync(join(this.root, id)).filter(f => /\.kyrt?$/.test(f))
-      .map(f => readFileSync(join(this.root, id, f), 'utf8')).join('\n');
+    return SceneTexts.read(join(this.root, id), join(this.root, '../..'), /\.kyrt?$/).join('\n');
   }
   static count(text: string): Record<Facet, number> {
     const people = [...text.matchAll(/^\s*Person\s+\w+\s+"[^"]*"[^{\n]*\{([\s\S]*?)^\s*\}/gm)].map(m => m[1]!);

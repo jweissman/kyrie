@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Grammars, MercyPhrases, SceneLowering, SceneScript } from 'kyr-lang';
 
@@ -90,5 +90,11 @@ describe('the scene script', () => {
     expect(() => kyr('SITUATION x at quay\n> [when paid(] Pay\n')).toThrow(/\[paid\(\] is not a Kyr condition/);
     expect(() => kyr('SITUATION x at quay\n> [soon] Pay\n')).toThrow(/\[soon\] is no guard/);
     expect(() => kyr('SITUATION x at quay\n> Pay ()\n')).toThrow(/an empty \(\) is no act\. Name one: \(\+1 Clue/);
+  });
+  it('lowers the Mild Intention, ported whole, with no line it cannot lower', () => {
+    const dir = join(root, 'data/adventures/leaven'), files = readdirSync(dir).filter(f => f.endsWith('.scene'));
+    const lowered = SceneLowering.lower(files.map(f => ({ file: f, text: readFileSync(join(dir, f), 'utf8') })), phrases);
+    expect(lowered.seams.filter(s => s.error)).toEqual([]);
+    expect(lowered.modules.every(m => reads(m.kyr))).toBe(true);
   });
 });

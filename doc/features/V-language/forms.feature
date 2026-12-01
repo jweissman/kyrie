@@ -625,3 +625,86 @@ Feature: Authoring forms and their lint
       Operator.speaker moves from host-only to lowered (74 host-only); grouping and offering topics still read the
       Operator the transition writes back
     When: M22-beta, Instruments
+
+  @OR-5630 @P2 @requirement
+  Scenario: A scene written like a screenplay lowers through Mercy's phrases to World Kyr, every interstitial an act
+    Spec: test/small/scene-script-plays.test.ts
+    In: the owner's scene, written as a script and played
+    Test: moves Diego by its stage direction, and pays, warms, tells and recruits by its interstitials
+    Sources: the owner, 1 December (doc/design/direction-2026-12-01-authoring.md: the scene script, its idioms, ids
+      never filenames, "intuitive, not magical")
+    Status: closed (1 Dec, scene-1201): Scene.ohm beside Mercy.ohm, read line by line (front matter, Kyr before any
+      page, pages `---` apart headed SCENE, SITUATION, EVENT, PERSON, ENDING or CHAPTER and an id; sluglines, speaker
+      lines with parentheticals, O.S. and V.O., narration of any length, `>` choices with guards, quoted labels, told
+      words and `-> id`, transitions, fenced ```kyr); its acts are Mercy phrases (data/rules/scene.mercy, MercyPhrases:
+      a macro of statements called by its readings, its needs what the act requires); SceneLowering lowers a module's
+      scripts at once and every reader of its sources reads them lowered (SceneSources); `bin/kyrie scene lower`. An
+      empty () is refused with the vocabulary (test/small/scene-script)
+    When: M22-beta, Instruments
+
+  @OR-5631 @P2 @requirement
+  Scenario: A script's seams are reported: every line the engine can only fictionalise, with what it asks for
+    Spec: test/small/scene-script.test.ts
+    In: the scene script
+    Test: reports every line the engine can only fictionalise, with what it asks for
+    Sources: the owner, 1 December ("expose seams where the engine can only fictionalize")
+    Status: closed (1 Dec, scene-1201): a slugline's time it cannot hold, a line only heard, a camera, a montage, a
+      direction moving someone to no place the sets know, a name the engine does not hold, an act no phrase reads (that
+      one fails the module), and, in `bin/kyrie scene lower`, each act whose words claim a change it writes nowhere
+      (ConsequenceCensus.unwritten). The owner's own example has one: "Give a flower" spends no flower
+    When: M22-beta, Instruments
+
+  @OR-5632 @P2 @requirement
+  Scenario: The Mild Intention, ported whole to scene scripts, plays as it did
+    Spec: test/small/scene-script.test.ts
+    In: the scene script
+    Test: lowers the Mild Intention, ported whole, with no line it cannot lower
+    Sources: the owner, 1 December (the real experiment: could ~80% of an adventure's Kyr and TypeScript become
+      scripts, and can an author still drop to Kyr in place)
+    Status: closed (1 Dec, scene-1201): raised by scripts/scene-raise.ts; 540 lines of Kyr become 628 of script with
+      130 of Kyr left (88 in 12 fences, 30 acts in place, 12 person parts); 120 of 181 declarations raised; 117 of 147
+      acts phrases; the compiled module the same with ids set aside; test/leaven 23 of 23 and test/leaven-placed 2 of 2
+      unchanged; its consequence census unchanged (2 shared, 5 local, none below). The numbers and the judgement:
+      doc/design/direction-2026-12-01-authoring.md
+    When: M22-beta, Instruments
+
+  @OR-5633 @P2 @requirement
+  Scenario: Sets and things are written as pages, not fenced Kyr
+    Wanted: a SET page (places, ways, the company where it starts) and a THING page (a thing and its states, each a
+      line of prose, its changes as choices), so that what the Mild Intention's port still fences (16 lines of sets,
+      about 35 of things with states) is written as script; the ontology (relations, measures, queries, kinds) stays
+      Kyr or Mercy | the port of 1 December (scene-1201)
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
+
+  @OR-5634 @P3 @direction
+  Scenario: Speech tagged by a pronoun or mid-sentence is written as a speaker's line
+    Wanted: the script's speech convention covers the corpus's own other tags (`'Rabin,' she says.`, `'I am not,' says
+      Ysmay, and then …`), so that a ported passage is speakers' lines and not narration with its sayings inside: 93 of
+      the Mild Intention's 130 passages stayed whole | the port of 1 December (scene-1201)
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
+
+  @OR-5635 @P2 @requirement
+  Scenario: A script's diagnostics and prose ratchets are said at the script's own line
+    Wanted: what World says of a lowered script (a parse, a lint, the first-hour prose ratchets, the clause and
+      sentence limits) is said at the .scene line the author wrote, through the lowering's origins, and the prose
+      lints read scripts' lines as they read Kyr's strings | the port of 1 December (scene-1201): an error in a lowered
+      script is said at the lowered text's line
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
+
+  @OR-5636 @P3 @requirement
+  Scenario: A script is played at once from the terminal, and again on every save
+    Wanted: `bin/kyrie scene play <file> [--watch]`: the module's scripts lowered and played in the terminal renderer,
+      replayed from its start on every save (the studio's first tier) | doc/design/direction-2026-12-01-authoring.md
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
+
+  @OR-5637 @P3 @requirement
+  Scenario: The corpus tools read an adventure's scripts as the Kyr they lower to
+    Wanted: every tool that reads an adventure's .kyr text from its folder (bin/kyrie stats, prose, voice repeats,
+      the author lints, the corpus counts) reads its .scene files lowered (SceneTexts), as the suggestions' shapes do
+      now | the port of 1 December (scene-1201)
+    Status: open (1 Dec)
+    When: M22-beta, Instruments

@@ -1,0 +1,132 @@
+import type { SceneNames } from 'kyr-lang';
+import { KyrDeclarations as K, type Declaration } from './kyr-declarations';
+import { RaisedActs } from './raised-acts';
+import { RaisedSpeech } from './raised-speech';
+
+// A declaration raised to a scene page's lines (scripts/scene-raise.ts), and the page it belongs to: talk to a SCENE
+// with whoever it is with, an act to a SITUATION (with its speaker, if any), what a place shows to a SITUATION at that
+// place, a rule to an EVENT, a person to a PERSON, an ending to an ENDING. Undefined where its shape is not one a page
+// writes: it stays Kyr, fenced.
+export interface RaisedPage { key: string; header: string; id: string; lines: string[]; kyr: number; spoken: number;
+  passages: number }
+export class RaisedPages {
+  // kept: the ids of acts something outside the module names (another module, a spec), kept as they were.
+  static raise(d: Declaration, names: SceneNames, kept: ReadonlySet<string>): RaisedPage | undefined {
+    const flat = K.flat(d.text);
+    switch (d.keyword) {
+      case 'Topic': return this.topic(flat, names, kept);
+      case 'Action': return this.action(flat, names, kept);
+      case 'Rule': return this.rule(flat, names);
+      case 'Observe': return this.observe(flat);
+      case 'Person': return this.person(flat, names);
+      case 'Ending': case 'Chapter': return this.ending(flat, names);
+      default: return undefined;
+    }
+  }
+  private static prose(text: string, names: SceneNames, page: RaisedPage): string[] {
+    const { lines, spoken } = RaisedSpeech.lines(text, names);
+    page.passages++; if (spoken) { page.spoken++; }
+    return lines;
+  }
+  private static page(key: string, header: string, id: string): RaisedPage {
+    return { key, header, id, lines: [], kyr: 0, spoken: 0, passages: 0 };
+  }
+  private static topic(flat: string, names: SceneNames, kept: ReadonlySet<string>): RaisedPage | undefined {
+    const m = K.topic.exec(flat);
+    if (!m) { return undefined; }
+    const [, id, who, label, when, once, says, discuss] = m;
+    const page = this.page(`talk:${who}`, `SCENE ${id!.replace(/_/g, '-')} with ${who}`, id!);
+    const acts = RaisedActs.raise(discuss ?? '', 'actor', []);
+    page.kyr += acts.kyr;
+    const guards = [...kept.has(id!) ? [`[id ${id}]`] : [], ...once ? ['[once]'] : [],
+      ...when!.trim() !== 'true' ? [`[when ${when!.trim()}]`] : []];
+    page.lines.push(['>', ...guards, this.label(K.unquote(label!))].join(' '), ...this.prose(K.unquote(says!), names, page),
+      ...this.acts(acts.acts));
+    return page;
+  }
+  // A label written bare, or in quotes where it holds what would end a bare one.
+  private static label(text: string): string { return /[:(*]|->/.test(text) ? `"${text}"` : text; }
+  private static acts(acts: readonly string[]): string[] { return acts.length ? [acts.join(' ')] : []; }
+  private static readonly known = new RegExp(String.raw`^(Speaker \w+\.|Requires .+\.|Resolve check\(actor, \w+, dc_\w+\)\.`
+    + String.raw`|Time \d+\.|On (success|failure) \{.*\}|Result "|Otherwise ")`);
+  private static get(parts: readonly string[], re: RegExp): RegExpExecArray | undefined {
+    return parts.map(p => re.exec(p)).find(Boolean) ?? undefined;
+  }
+  private static action(flat: string, names: SceneNames, kept: ReadonlySet<string>): RaisedPage | undefined {
+    const m = K.action.exec(flat);
+    if (!m) { return undefined; }
+    const parts = K.sentences(m[3]!);
+    if (parts.some(p => !this.known.test(p)) || parts.filter(p => p.startsWith('Result')).length > 1) { return undefined; }
+    const get = this.get.bind(this, parts);
+    const speaker = get(/^Speaker (\w+)\.$/)?.[1], requires = K.conjuncts(get(/^Requires (.+)\.$/)?.[1] ?? '');
+    const prefix = ['able(actor)', 'company(actor)', 'at(actor, site)', ...speaker ? [`at(${speaker}, site)`] : []];
+    if (prefix.some((p, i) => requires[i] !== p)) { return undefined; }
+    const rest = requires.slice(prefix.length);
+    const success = RaisedActs.raise(get(/^On success \{(.*)\}$/)?.[1] ?? '', 'actor', rest);
+    const failure = RaisedActs.raise(get(/^On failure \{(.*)\}$/)?.[1] ?? '', 'actor', []);
+    const guard = rest.filter(r => !success.needs.includes(r));
+    const check = get(/^Resolve check\(actor, (\w+), dc_(\w+)\)\.$/), time = get(/^Time (\d+)\.$/);
+    const header = `SITUATION ${m[1]!.replace(/_/g, '-')}${speaker ? ` with ${speaker}` : ''}`;
+    const page = this.page(`act:${speaker ?? ''}`, header, m[1]!);
+    page.kyr += success.kyr + failure.kyr;
+    const result = get(/^Result ("(?:[^"\\]|\\.)*")\.$/)?.[1];
+    const otherwise = get(/^Otherwise ("(?:[^"\\]|\\.)*")\.$/)?.[1];
+    page.lines.push(`>${kept.has(m[1]!) ? ` [id ${m[1]}]` : ''}${guard.length ? ` [when ${guard.join(' and ')}]` : ''}`
+      + ` ${this.label(K.unquote(m[2]!))}`,
+      ...result ? this.prose(K.unquote(result), names, page) : [],
+      ...this.acts([...check ? [`(check ${check[1]} ${check[2]})`] : [], ...time ? [`(time ${time[1]})`] : [], ...success.acts]),
+      ...otherwise || failure.acts.length ? ['OTHERWISE:', ...otherwise ? this.prose(K.unquote(otherwise), names, page) : [],
+        ...this.acts(failure.acts)] : []);
+    return page;
+  }
+  private static rule(flat: string, names: SceneNames): RaisedPage | undefined {
+    const m = K.rule.exec(flat);
+    if (!m || /\bteaches\b/.test(flat.slice(0, flat.indexOf('{')))) { return undefined; }
+    const [, id, heard, when, once, says, effects] = m;
+    const acts = RaisedActs.raise(effects ?? '', 'party', []);
+    const page = this.page(`event:${id}`, `EVENT ${id}${heard ?? ''}${once ? ' once' : ''} when ${when!.trim()}`, id!);
+    page.kyr += acts.kyr;
+    page.lines.push(...says ? this.prose(K.unquote(says), names, page) : [], ...this.acts(acts.acts));
+    return page;
+  }
+  private static observe(flat: string): RaisedPage | undefined {
+    const m = K.observe.exec(flat);
+    if (!m) { return undefined; }
+    const [, id, place, as, by, when, text] = m;
+    const page = this.page(`seen:${place}`, `SITUATION ${id!.replace(/_/g, '-')} at ${place}`, id!);
+    const guards = [`[when ${when!.trim()}]`, ...as ? [`[as ${as.trim().slice(3)}]`] : [], ...by ? [`[by ${by.trim().slice(3)}]`] : []];
+    page.passages++;
+    page.lines.push(`${guards.join(' ')} *${K.unquote(text!)}*`);
+    return page;
+  }
+  private static readonly sections: Record<string, string> = { 'Greets again': 'AGAIN:', Greets: 'GREETS:',
+    Farewell: 'FAREWELL:', Arrives: 'ARRIVES:', Comes: 'COMES:', Joins: 'JOINS:', Leaves: 'LEAVES:' };
+  private static person(flat: string, names: SceneNames): RaisedPage | undefined {
+    const m = K.person.exec(flat);
+    if (!m) { return undefined; }
+    const page = this.page(`person:${m[1]}`, `PERSON ${m[1]}: ${K.unquote(m[2]!)}, ${m[3]}`, m[1]!);
+    const parts: string[] = [], said: string[] = [];
+    for (const p of K.sentences(m[4]!)) {
+      const w = /^(Greets again|Greets|Farewell|Arrives|Comes|Joins|Leaves) ("(?:[^"\\]|\\.)*")\.$/.exec(p);
+      if (w) {
+        said.push(...w[1] === 'Greets' && !said.length ? [] : [this.sections[w[1]!]!], ...this.prose(K.unquote(w[2]!), names, page));
+      } else { parts.push(p); page.kyr++; }
+    }
+    page.lines.push(...this.wrapped(parts), ...said);
+    return page;
+  }
+  private static wrapped(parts: readonly string[]): string[] {
+    const out: string[] = [];
+    for (const p of parts) {
+      if (out.length && out.at(-1)!.length + p.length < 110) { out[out.length - 1] += ` ${p}`; } else { out.push(p); }
+    }
+    return out;
+  }
+  private static ending(flat: string, names: SceneNames): RaisedPage | undefined {
+    const m = K.ending.exec(flat);
+    if (!m) { return undefined; }
+    const page = this.page(`ending:${m[2]}`, `${m[1]!.toUpperCase()} ${m[2]}: ${K.unquote(m[3]!)} when ${m[4]!.trim()}`, m[2]!);
+    page.lines.push(...this.prose(K.unquote(m[5]!), names, page));
+    return page;
+  }
+}

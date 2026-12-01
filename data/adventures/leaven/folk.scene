@@ -1,0 +1,262 @@
+---
+id: leaven
+title: The Mild Intention
+---
+// ── Ysmay Dreel, pilot ───────────────────────────────────────────────────────────────────────────────────────────
+PERSON ysmay: Ysmay Dreel, at deck
+Role "who pilots the Mild Intention". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+*A woman in a leather cap sits at the tiller of a sloop that is not going anywhere, with her head turned a little to the right, like someone listening to a neighbour's quarrel.*
+YSMAY DREEL. Passengers pay. Crew work. Which are you? Quickly. The wind does not wait for the answer.
+AGAIN:
+YSMAY. Well?
+FAREWELL:
+YSMAY. Mind the gangway. It has opinions.
+---
+SCENE ysmay-pan with ysmay
+> [once] Ask Ysmay how she reads the Pan
+YSMAY. It rings. Where it rings high it will hold you. Where it rings low there is a hole with a lid on it, and the lid is salt. Forty years I have listened to it, and it has not once lied to me.
+*She is quiet for a moment.*
+YSMAY. Nor I to it.
+(learn ring_known)
+> [once] Ask Ysmay about the baker
+*'Avert Maugh, Master Baker of Corsey. He crossed alone on a sled for a cutting of our Mother. He paid me in advance to carry it back.' She sniffs. 'Who pays for a thing he cannot hold is a fool or a baker. He is both.'*
+(learn avert_known)
+> [when not avertHired(party) and not berthed(party)] Ask Ysmay for a berth
+YSMAY. The baker has the say of who rides. Ask him. If he vouches for you it is fifteen in silver, or you can earn it with your ears. I am short of ears.
+*She says it to the sky, and not to you.*
+(learn avert_known)
+> [when berthed(party) and mile() < 30 and wrongNow() and not yours()] Ask Ysmay what she hears
+YSMAY. Quiet. Nothing under us at all. Hold to port and let her run.
+*She holds her head a little to the right, and her face is perfectly calm.*
+(learn quiet_heard)
+> [when berthed(party) and mile() < 30 and not wrongNow() and not yours()] Ask Ysmay what she hears
+YSMAY. Hollow off to starboard, a long way. Low means a lid of salt on brine. Hold her to port of it and she will hold. Do not ask me twice.
+(learn ring_known)
+---
+SITUATION berth-pay with ysmay
+> [when avertHired(actor) and not berthed(actor)] Pay Ysmay fifteen coin for a berth
+*Ysmay weighs the coin in her palm and does not count it. 'There's a hammock under the boom,' she says. 'Rabin sleeps in it when he is not in the scuppers.'*
+(-15 gold) (berthed)
+> [when avertHired(actor) and not berthed(actor) and not knows(actor, ring_known)] Lay your ear to the quay and tell Ysmay what the Pan is saying
+*You lie on the gangway with your cheek to the black timber, and something under it pings, high and small, once to each turn of the sun on the Pan. 'The near hind wheel,' you say. 'A tyre-band, working loose.' Ysmay looks at you until the boy coughs. 'Rabin,' she says. 'The near hind wheel.' 'She said it was fine,' says Rabin. 'Then she was wrong,' says Ysmay. 'You are crew.'*
+(check wayfinding fair) (berthed)
+OTHERWISE:
+*You hear the Pan. It sounds like the Pan.*
+YSMAY (not unkindly). Fifteen, then.
+> [when avertHired(actor) and not berthed(actor) and knows(actor, ring_known)] Lay your ear to the quay and tell Ysmay what the Pan is saying
+*You lie on the gangway with your cheek to the black timber, and something under it pings, high and small, once to each turn of the sun on the Pan. 'The near hind wheel,' you say. 'A tyre-band, working loose.' Ysmay looks at you until the boy coughs. 'Rabin,' she says. 'The near hind wheel.' 'She said it was fine,' says Rabin. 'Then she was wrong,' says Ysmay. 'You are crew.'*
+(check wayfinding easy) (berthed)
+OTHERWISE:
+*You hear the Pan. It sounds like the Pan.*
+YSMAY (not unkindly). Fifteen, then.
+> [when berthed(actor) and knows(actor, ear_known) and not ysmayYields(actor) and not ysmayCold(actor)] Tell Ysmay you will be her left ear, if she will have one
+*Ysmay does not turn her head. For a while she does nothing, and then she lets out the breath of a woman who has been carrying a heavy thing a long way, and put it down in front of a stranger. 'Since April,' she says. 'It came in with a fever and did not go out again.' She moves the tiller a half-inch. 'Say a thing to me from the left twice. Do not tell the boy I asked.'*
+(ysmayYields)
+> [when berthed(actor) and not ysmayYields(actor) and not ysmayCold(actor) and wrongNow()] Tell Ysmay she is deaf on the port side
+*'I am not,' says Ysmay, and then, in a different voice, 'How long have you known?' She has taken her hand off the tiller. 'Tell me what you hear, then,' she says. 'And tell it loud.'*
+(check persuasion hard) (ysmayYields) (learn ear_known)
+OTHERWISE:
+*Ysmay turns her good ear towards you, as a gun is turned. 'Passengers,' she says, 'pay.' She says nothing else for an hour, and she hears nothing from the port side for the rest of the crossing.*
+(ysmayCold)
+---
+// ── Rabin Fende, deckhand ────────────────────────────────────────────────────────────────────────────────────────
+PERSON rabin: Rabin Fende, at deck
+Role "Ysmay's deckhand". Ancestry human. Pronouns he. Manner cheerful. Peaceable.
+*A boy of seventeen lies on his back under the boom, tying a knot he has tied four hundred times, for the sake of the tying. 'Ysmay says you are a passenger,' he says. 'Ysmay is wrong about nearly everything but the Pan. I am Rabin. I am going to be a pilot.'*
+AGAIN:
+RABIN (and ties the knot again). Hullo.
+---
+SCENE rabin-pan with rabin
+> [once] Ask Rabin how a pilot reads the Pan
+RABIN. By ear. You lie on the boards and listen. A good crust rings like a plate. A thin one rings like a barrel with the head knocked out. Ysmay can tell you the thickness of a crust to the width of a finger.
+*He considers.*
+RABIN. I can tell thick from thin. Mostly.
+(learn ring_known)
+> [once] Ask Rabin why Ysmay sits sideways
+*Rabin stops tying. 'She will not say,' he says, low. 'She listened out of both sides last year, I would swear it. Now when I call from the port she says What, and says she was talking to the weather.' He picks at the knot. 'Do not tell her I told you. A pilot who cannot hear the Pan is not a pilot. She knows it. So do I.'*
+(learn ear_known)
+> [once] [when knows(party, ear_known) or knows(party, quiet_heard)] Ask Rabin whether the Pan is ever quiet
+RABIN. Never. A quiet Pan is a lying Pan. There is always a hollow under it. If she says it is quiet she is not hearing it. That is all that means.
+*He looks aft, and then very hard at his knot.*
+(learn ear_known)
+> [once] Ask Rabin about the Weatherwife
+RABIN (and spits over the side, carefully, downwind). Odiot. Ysmay's apprentice for nine years. Best ears on the Pan after Ysmay's, and she got them from her. She comes out of the glare with four sleds and takes what you have.
+*He thinks.*
+RABIN. She has never killed anybody. They say she has. She lets them walk it, mind, forty miles. Some of them never forgave her for the blisters.
+(learn holin_known)
+---
+// ── Avert Maugh, Master Baker of Corsey ─────────────────────────────────────────────────────────────────────────
+PERSON avert: Avert Maugh, at quay
+Role "Corsey's Master Baker". Ancestry human. Pronouns he. Manner proud. Peaceable.
+*'Do not jolt her,' says the man on the bollard. He has not looked up. 'I am Avert Maugh, Master Baker of Corsey. This is the Mother. She has not been fed since the second bell.'*
+AGAIN:
+AVERT (and moves the basket a half-inch). Quietly.
+FAREWELL:
+AVERT (to the basket and to you). Quietly.
+---
+SCENE avert-corsey with avert
+> [once] Ask Avert why he has come
+AVERT. Corsey's Mother died in the frost. Two hundred years in the crock. Nineteen days of flat cakes. A city of sixty thousand sulks without its bread, and loudly.
+*He moves the basket a half-inch.*
+AVERT. Maing's Mother is her sister. Orla Selve gave me this with her own hands, and wept on the crock. I came across the Pan on a sled and did not enjoy it. I shall enjoy the sloop less.
+(learn avert_known)
+> [once] [when knows(party, avert_known) and not avertHired(party)] Offer to guard the Mother on the crossing
+*'Guard her?' Avert looks at you for the first time, and then at your hands, as a man looks who would like to know what they have held. 'Forty on the Corsey landing if she is breathing when you set her down. Ysmay Dreel carries whoever I vouch for. I vouch for you. Do not make me sorry. I have a poor way of being sorry.'*
+(avertHired)
+> [once] [when avertHired(party)] Ask Avert how to keep the Mother
+AVERT. Rye and sweet water, a cupful of each, every twelve hours at the outside. She is sluggish by sixteen hours. She is dead by thirty-six, and so am I. A warm stove when the Pan goes cold. A brick of peat in the stove. She was bred in a cellar. She does not hold with weather.
+(learn hunger_known)
+> [once] [when berthed(party) and knows(party, avert_known)] Ask Avert how Corsey's Mother really died
+AVERT. The frost. I have said the frost.
+*He is quiet while the crock ticks.*
+AVERT. The cellars were warm. It was not the frost. We had a rule in the guild that no cutting left the hill: not to Maing, not to anyone. Pure, they said. Do you know what a Mother is? She is a thing that goes on because she is shared. We kept one pot for two hundred years. When it failed there was nothing left to take a spoon from.
+*He looks at the basket.*
+AVERT. Orla's pot is the grandchild of a cutting a baker's boy stole from us, long ago. We have burned that boy in effigy every Lady Fair since. He is the reason I am here.
+(learn guilt_known) (learn thieves_known)
+---
+EVENT avert_boards heard within ullamar when berthed(party) and at(avert, quay)
+*Avert Maugh comes up the gangway sideways, like a man carrying a full bath, and wedges the basket between the stove and the sacks. 'There,' he says. 'Do not breathe on her.'*
+(Retract at(avert, quay).) (avert to deck) (mother to deck)
+---
+SITUATION cut-ask with avert
+> [when at(holin, site) and knows(actor, guilt_known) and knows(actor, famine_known) and not avertYields(actor)] Ask Avert to cut a share of the Mother for the Weatherwife
+*Avert is looking at the Weatherwife, who is looking at the basket with the face of someone seeing a window lit in a house she was born in. 'Six years,' he says, to nobody. 'Eating gulls.' He lifts the cloth. 'The spoon,' he says. 'A cupful. Not a drop more. And she is to be fed every twelve hours, on rye, and she is to be talked to.' He does not look at you. 'Say it was a thief's bread. I would rather that.'*
+(avertYields)
+> [when at(holin, site) and not avertYields(actor) and not (knows(actor, guilt_known) and knows(actor, famine_known))] Ask Avert to cut a share of the Mother for the Weatherwife
+*Avert Maugh looks at the sky, and the Pan, and the woman on his deck, and finally at the basket. 'It is a great deal to ask,' he says. 'It is a great deal.' He takes the spoon out of his pocket and holds it a long time. 'A cupful,' he says. 'Not a drop more.'*
+(check persuasion hard) (avertYields)
+OTHERWISE:
+AVERT (and holds the basket as one holds a child in a crowd). No. She is Corsey's. She is not for pirates.
+---
+// ── Gert Undery, chandler ────────────────────────────────────────────────────────────────────────────────────────
+PERSON gert: Gert Undery, at quay
+Role "sailmaker and chandler". Ancestry human. Pronouns she. Manner jovial. Peaceable.
+Sells mi_flour for 2 coin from 4. Sells mi_water for 1 coin from 4. Sells mi_peat for 1 coin from 8.
+Sells mi_canvas for 3 coin from 2. Sells rations for 2 coin from 6.
+*A woman with a sailmaker's palm and a mouthful of pins looks you over from a stool among drums of tar. 'Rye, water, peat, canvas,' says Gert Undery, round the pins, 'in that order, if you are going over. A Pan crossing is a matter of what you bring, and what the wind does about it.'*
+AGAIN:
+GERT. Back? What did you forget?
+---
+SCENE gert-pan with gert
+> [once] Ask Gert about the Pan
+GERT. Forty miles, and twenty of them nothing. Ullamar was water when my grandmother was a girl. The quake took it in an afternoon. She said it made a noise like a throat being cleared, and she never again trusted a floor.
+*She bites a pin in half.*
+GERT. The middle sings, mind. Some nights. You will furl and wait it out, if you have any sense.
+(learn song_known)
+> [once] Ask Gert about Ysmay Dreel
+GERT. Three hundred crossings and never lost a hull. Lost a rudder last season. Lost her temper with a customer in the spring.
+*She takes the pins out of her mouth, which she does not do for a customer.*
+GERT. I make sails. I notice a pilot who has begun to stand with one shoulder to the room. She did not use to.
+(learn ear_known)
+---
+// ── Hawin Selve, the Dry Mooring ────────────────────────────────────────────────────────────────────────────────
+PERSON hawin: Hawin Selve, at taproom
+Role "who keeps the Dry Mooring". Ancestry human. Profession innkeeper. Pronouns he. Manner jovial. Peaceable.
+Sells rations for 2 coin from 6.
+Offers lodging "a bunk in the loft, over the boiler, warm all night" for 2 coin.
+*Hawin Selve waves you to a bench. 'There is a slate on the wall. Every crossing of the Pan has its odds on it. I have never lost money on a sloop.'*
+AGAIN:
+HAWIN (with the chalk in his hand). Well?
+---
+SCENE hawin-odds with hawin
+> [once] Ask Hawin about the odds on the Mild Intention
+HAWIN. Nine to four against. It was three to one, until I saw the baker's basket. My mother is the Mother's keeper. I mean the Maing Mother's. She gave a share of it away this morning with her own hands. She has wept into the crock-cloth since. It moves a book.
+*He rubs out the nine and writes it again, exactly as before.*
+HAWIN. Ten pays thirty-two on the Corsey landing.
+(learn odds_known)
+> [once] Ask Hawin about the Weatherwife
+HAWIN. Holin Odiot. She is nobody's idea of a villain, if you ask the ones she has robbed. They tell it as a compliment. Nine years Ysmay Dreel's apprentice.
+*He lowers his voice, which in this room is unnecessary.*
+HAWIN. The carters went round the north end in the year of the Long Rains and the sloops stopped. Her kin were pan-folk. What do you do, when the Pan is the only thing you know and the Pan is not wanted?
+(learn holin_known) (learn famine_known)
+---
+SITUATION lay-wager with hawin
+> [when knows(actor, odds_known) and not wagered(actor)] Lay ten coin on the Mild Intention at nine to four
+*Hawin writes your name under the nine, in small letters, with the air of a man recording a death in advance. 'Thirty-two on the Corsey landing,' he says, 'if you have the baker's face to show me.'*
+(-10 gold) (wagered)
+---
+// ── Holin Odiot, the Weatherwife ─────────────────────────────────────────────────────────────────────────────────
+PERSON holin: Holin Odiot, nowhere
+Role "called the Weatherwife". Ancestry human. Pronouns she. Manner proud. Peaceable.
+Arrives at deck when state(song, singing).
+ARRIVES:
+*Out of the singing, over the side, without a sound, comes a woman in a coat of gull-skins. There is a sled alongside that nobody heard arrive, with a square sail furled on it, and a face at its tiller. She stands on the deck with her weight on her heels, looking down into the basket.*
+HOLIN ODIOT. Is that bread?
+GREETS:
+*She wears twelve small rings in her ears, each of a different note, and she stands with her head tilted to take the sound of the sloop. 'You are not the pilot,' she says. 'I would know her breathing. She has not changed her step in nine years.'*
+AGAIN:
+HOLIN. Well?
+FAREWELL:
+HOLIN. I am in no hurry. It is only that I am hungry.
+---
+PERSON reavers: a hand off the Weatherwife's sled, nowhere
+Role "the Weatherwife's sled-hand". Ancestry human. Calling warrior. Level 1. Temperament savage.
+COMES:
+*The sled-hand comes over the rail with a knife out, thin as a rake, quiet as a cat, and does not stop to ask whether you are the right kind.*
+---
+SCENE holin-want with holin
+> [once] Ask Holin what she wants
+HOLIN. Not the pot. Not you, not the hull.
+*She takes her hand out of the basket.*
+HOLIN. There are eighty of us on the south shore. We have eaten gull and salt-fish since the carters came round the lake. In the spring I took a cargo of flour at the Reach: forty bags. We made cakes of it, with no leaven. They lay in us like cannonballs.
+*She looks at the cloth over the crock, which breathes.*
+HOLIN. When did you last eat bread that rose?
+(learn famine_known)
+> [once] Ask Holin about the pilots she has sunk
+HOLIN. Two. Both walked to Corsey in four days, and I put water on their sleds. Both are drinking at the Cask, and telling it better each year.
+*She tilts her head.*
+HOLIN. I have never sunk a thing I could not feed. Eighty of us eat gull on the south shore.
+(learn famine_known)
+> [once] [when knows(party, holin_known)] Ask Holin about Ysmay
+HOLIN. Nine years on the planks. She would say, What do you hear? And I would tell her. And she would say, Wrong. Until she stopped saying it.
+*She looks aft, where Ysmay is studying the sky with great attention.*
+HOLIN. She never once said so, when I was. In the spring I came up alongside her at the Reach and called from the left. She did not answer. She has never in her life not answered me.
+(learn ear_known)
+> [once] [when knows(party, thieves_known) and avertYields(party) and not holinWilling(party)] Tell Holin whose bread the Mother is
+*'Maing's Mother was stolen,' you say. 'From Corsey, two hundred years ago, by a baker's boy. Every pot on this Pan is a thief's pot. If he had not stolen it there would be nothing for the baker to come back for.' Holin Odiot says nothing. Then she laughs, once, shortly, like a woman who has been hit with something soft. 'A thief's bread,' she says. 'Well. I can eat that. I could not have eaten charity.'*
+(holinWilling)
+---
+SITUATION holin-proud with holin
+> [when avertYields(actor) and not holinWilling(actor) and not holinSettled(actor)] "Press the share on Holin: say it is a gift, and she may give it back"
+HOLIN (slowly, as though turning the words over to find what is under them). Give it back. If I can.
+*She nods.*
+HOLIN. Yes. Then I can take it.
+(check persuasion fair) (holinWilling)
+OTHERWISE:
+HOLIN. I do not take what is given. I take what is put in front of me and cannot be stopped.
+*Her ears are very still. She is not saying no. She is not saying anything.*
+> [when avertYields(actor) and holinWilling(actor) and not holinSettled(actor)] Offer the Weatherwife a share of the Mother
+*Avert Maugh fills a little clay pot with his own spoon, a cupful of grey cream, and puts a plate over it, and gives it into Holin Odiot's hands like a man handing over a child. She holds it for as long as it takes to breathe in twice. 'It is warm,' she says. She sounds like a woman who has been told her mother is alive. 'It is,' says Avert. 'Rye, and sweet water, every twelve hours. She will want talking to.' 'I have eighty mouths,' says Holin, 'who have not been talked to in six years.' Then she says nothing at all.*
+(time 2) (cutGiven) (holinSettled)
+> [id pay_toll] [when not holinSettled(actor)] Pay the Weatherwife thirty coin to let the sloop pass
+*Holin counts it with her thumb, once, and does not look pleased. 'I cannot eat this,' she says. 'But I can buy a cargo of flour for it, if anyone will sell me a cargo.' She goes over the rail the way she came, and the sled goes away across the Pan with no more sound than a cloud.*
+(-30 gold) (tolled) (holinSettled) (holin leaves)
+---
+SITUATION fight-holin
+> [when at(holin, site) and not holinSettled(actor) and not holinFought(actor)] Draw steel on the Weatherwife
+*Holin Odiot does not move her hand to her knife. She looks at your steel as she would at weather. 'Ware,' she says, quite softly, and over the rail comes the sled's one hand, thin as a rake.*
+(holinFought) (Assert assails(reavers, actor).) (Bring reavers.)
+---
+EVENT reavers_down heard within ullamar when holinFought(party) and dead(reavers) and not holinSettled(party)
+*When the hand is down, Holin Odiot has not moved. She looks at him, and at you, and at the basket, and something goes out of her shoulders. 'Well,' she says. 'Eighty,' and walks to the rail, and does not look back at the sled she goes down to.*
+(holinSettled) (Retract at(holin, deck).)
+---
+SITUATION ask-ears with holin
+> [when cutGiven(actor) and knows(actor, ear_known) and not holinAboard(actor)] Ask Holin to be Ysmay's left ear as far as Corsey
+*Holin looks aft. 'She will not have it from me,' she says. 'It would be like being handed a plate by a guest.' She hands the pot to her sled-hand over the rail, and takes off her gull-skin coat, and puts it on the hatch. 'You will tell her I was bored,' she says, and goes aft, and sits down on the deck beside the tiller, a little to Ysmay's left, with her legs crossed and her head on one side. Ysmay does not turn. After a while she says, 'You are sitting in my wind.' 'Yes,' says Holin.*
+(holinAboard) (no longer ysmayCold)
+---
+EVENT holin_goes heard within ullamar when hoisted(party) and at(holin, deck) and not holinAboard(party)
+*Holin steps over the rail to her sled with the sail drawing, and the sled falls away behind, smaller and smaller on the white. She does not wave. At the last she lifts the hand without the pot, flat, and holds it still, as one does to a horse.*
+(Retract at(holin, deck).)
+---
+SCENE seat-reflection with avert
+// A witness for the Empty Seat (data/goings-on/theemptyseat/NOTES.md, the Act III sketch): the baker whose guild kept
+// its Mother to itself until she died.
+```kyr
+Entity seat_witness: fact "Avert Maugh will tell Dun Rì that a thing kept for one house dies of the keeping, as Corsey's Mother did.".
+Initially Assert established(seat_witness).
+```
+> [id seat_reflection] [once] [when knows(actor, guilt_known)] Ask Avert what the Mother teaches a king
+AVERT. Tell Dun Rì that what one guild hoards dies of it. Our Mother did. Say a baker told you.
+(learn seat_witness)

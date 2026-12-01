@@ -29,9 +29,9 @@ rule that an adventure's needs are met within its own place.
   | `PROTAGONIST. It's time to hand them over, Diego.` | a `Topic … with diego`: the player's choice |
   | `(+5 gold)` | `Increase quantity(party, gold) by 5.` |
   | `(Sonya liked that)` | `Increase standingWith(sonya, actor) by 1.` (bonds.kyr) |
-  | `(+1 Clue [The Wayworn Cult])` | a fact asserted on the cult's thread: `Assert knows(party, <clue>)`, counted by the thread |
+  | `(+1 Clue [The Wayworn Cult])` | a fact asserted on the cult's thread: `Assert knows(actor, <clue>). Assert clueOn(<clue>, wayworn_cult).` |
   | `(You can recruit Sonya now.)` | `Assert willing(sonya, actor).`: the rules' own `recruit` act becomes legal |
-  | `*DIEGO, the crime boss, lumbers down the street.*` | a stage direction: `Move diego to street.` where it moves someone; otherwise told |
+  | `*DIEGO, the crime boss, lumbers down the street.*` | a stage direction: `Assert at(diego, street).` where it moves someone; otherwise told |
   | `{{Protagonist.nickname}}` | the text template `{party.nickname}` |
 
 - **Tests.** There are 2,201 spec files. At least 181 are named for an adventure, 61 more read `data/adventures/`
@@ -154,6 +154,122 @@ to five topics, two rules and the facts and effects in the table above, with no 
 **Why a dialect and not a new language:** Kyr stays what runs, explains and is tested. The script is a front end,
 like Mercy's macros, and every line of it maps to Kyr the author can see (`kyrie scene lower`). Over time the
 interstitial vocabulary grows by adding macros, not grammar.
+
+## What was built, and the experiment's numbers (1 December, scene-1201)
+
+### The format and its compiler (slices 0 to 2)
+
+- **The grammar** is `packages/kyr-lang/src/Scene.ohm`, beside Mercy.ohm. It is read line by line and names no Kyr rule.
+  A file has front matter (`id`, `title`, `cast`, `where`, `when`, `heard`, `description`), then Kyr before any page
+  (fences and `//` comments), then pages `---` apart, each headed `SCENE`, `SITUATION`, `EVENT`, `PERSON`, `ENDING` or
+  `CHAPTER` and its id. A page holds sluglines, speaker lines (`NAME.` or `NAME:`, with parentheticals, O.S. and V.O.),
+  `*narration*` of any length, `(acts)`, `>` choices (guards, a label or a "quoted label", `: told`, acts, directions,
+  `-> id`, and `[id name]` where something outside names it), transitions (`LATER.`, `CUT TO:`, `OTHERWISE:`,
+  `CLOSE ON`, `MONTAGE`), a person's sections (`AGAIN:`, `FAREWELL:`…) and fenced ```kyr blocks. QUEST waits.
+- **The acts are Mercy phrases** (`data/rules/scene.mercy`, read by `MercyPhrases`). A phrase is a macro of statements
+  called by its readings (`Phrase gold(who: group, n: integer) reads "+{n} gold" { Increase quantity(who, gold) by n. }`).
+  Its `needs` is what the act requires, so a cost is never offered unaffordable. There are eighteen phrases: gold
+  given and paid, a thing given and spent, liked and disliked, a clue on a thread, a recruit, a lesson, a check, time,
+  a fight, a move and a leaving, a state, a measure raised, and a flag asserted or retracted. A line in parentheses
+  that is World's own statement (`(Assert fateTold(ysmay).)`) is Kyr in place. An empty `()` is refused with the
+  vocabulary; one no phrase reads fails the module.
+- **The lowering** (`SceneLowering`, `ScenePages`): every `.scene` of a module is lowered at once, so its cast and sets
+  are the module's. A module names `.scene` files in its manifest as it names `.kyr`. Every reader of a module's
+  sources lowers them (`SceneSources`: loading, the people a country reserves, composition, the canon). The page
+  bundle carries them.
+- **`bin/kyrie scene lower <file|dir>…`** prints the Kyr, then the seam report: a slugline time it cannot hold, a line
+  only heard, a camera, a montage, a direction moving someone to no place it knows, a name the engine does not hold,
+  an act no phrase reads, and each act whose words claim a change it writes nowhere (the consequence census's claims,
+  `ConsequenceCensus.unwritten`).
+- **The owner's example** (`test/fixtures/scene/street-debts.scene`) plays in a Tiny world
+  (`test/small/scene-script-plays`). Diego is moved by `*DIEGO, the crime boss, lumbers down the street.*`. The
+  company gets +5 gold. Sonya's standing rises by one. The clue is known, and `clueOn` puts it on its thread.
+  "Ask Sonya to join the company" is offered after her line and not before. The flower's three choices are offered,
+  and the one that goes on opens its page. The seam report finds a seam in the owner's own example: "Give a flower"
+  claims a gift and spends no flower.
+
+### Design calls, each a trade-off
+
+- **Choices stand while their guards hold; `once` makes a predicament end at its first choice.** The sketch said a
+  choice without `->` ends its page. Kyr's acts stand while their conditions hold, and the port needed that (Ysmay's
+  berth, the ear, the toll sit in one predicament). So the default stands, and `SITUATION … once` gives the sketch's
+  behaviour.
+- **A linear SCENE is the script's own turns.** Each PROTAGONIST line is a Topic offered after the turn before it, in
+  order, counted by a measure of the page (`<page>_beat()`). Its opening is a Rule, told when the company is at its
+  place, so it waits for the world's next turn (a fresh life plays one act first).
+- **Speech keeps the corpus's own convention.** It is tagged at the first sentence the first time a speaker speaks in a
+  passage (`'It rings,' says Ysmay. 'Where …'`) and untagged after. The lowering is deterministic, and a port can be
+  checked word for word.
+- **Links and waits are flags.** `-> id` opens a page (`<id>_open`); `after <id>` waits on one played (`<id>_done`).
+- **Module ids drop hyphens** (`wayworn-cult` is the installation `wayworncult`), because an installation's id is
+  letters and figures.
+- **Clues need one shared relation,** `clueOn(fact, fact)` in data/rules/discovery.kyr. A thread is a fact of the
+  module. Its clue is a Discovery whose words are what was told where it was found.
+
+### The experiment: the Mild Intention, ported whole
+
+`scripts/scene-raise.ts` raised the module mechanically. Each declaration a page writes was raised to its page's
+lines. A prose passage was raised to speakers' lines only where they lower to it again word for word. Every other
+declaration was kept as Kyr in a fence.
+
+| | Before | After |
+|---|---|---|
+| Kyr lines (6 files) | 540 | 88 in 12 fences, 30 acts in place (on 28 lines), 12 person-part lines: **130** |
+| Scene lines | 0 | 628, of which 171 prose (119 narration, 52 speaker lines), 49 choices, 72 page heads, 82 act lines |
+| Lines carrying a Kyr condition | (all of the above) | 101 (41 heads, 37 choice guards, 23 narration guards) |
+| Adventure-specific TypeScript | 0 | 0 (its two specs, 299 lines of test, unchanged) |
+| Declarations | 181 | 120 raised to pages (72 pages), 61 kept in fences |
+| Acts | — | 147, of which 117 phrases (80%) and 30 Kyr in place |
+| Prose passages | 130 | 37 raised to speakers' lines; 93 kept whole as narration, its sayings inside |
+
+- **Its specs pass unchanged:** test/leaven (23 of 23, its lint among them) and test/leaven-placed (2 of 2). One spec
+  outside it changed: test/small/succession-witnesses. It reads every province's .kyr text for the Empty Seat's
+  witness, and now reads a province's scripts lowered. The witness's topic keeps its id
+  (`[id seat_reflection]`), because the raiser keeps every act id named outside the module (four here).
+- **The compiled module is the same.** It has the same 66 acts, 53 rules, 39 observations, 199 entities and the
+  endings, compared field by field with ids set aside. The differences are the topics' bookkeeping names, made from
+  the new ids (`said_ysmay_pan_1` for `said_ysmay_pan`), and one condition's conjuncts in another order (a cost's need
+  written last).
+- **Its consequence census is unchanged and clean:** 2 shared, 5 local, 0 private, 0 opaque, 0 absent, before and
+  after. The seam report adds five narration seams, all the census's own readings (three are "Take the sloop …",
+  read as custody by the census's naming pattern).
+
+**What still needs the fences, and why:**
+- The ontology, 21 lines: four Relations, a Measure line, four Queries, five Kinds, a Hazard and two Entities. They
+  stay Kyr or Mercy by design.
+- The sets, 16 lines: ten Places, five Passages and the Company. A SET page would carry them.
+- The things with states, about 35 lines: the Mother, the stove, the hull, the gangways and the song. A THING page
+  would carry them, with each state a line of prose.
+- Eleven Discoveries: facts, one sentence each, of prose. A FACT line or front matter would carry them.
+- Six Milestones and four Initially lines (three of them Deem rolls).
+- One Rule that `teaches`.
+
+The 30 acts in place are 22 Asserts (`fateTold(x)` of someone other than whoever acts, `strikes`, `assails`),
+6 Retracts (a place named, `crackedNow`), one `Set fedAt(mother) to watch(clock)` and one `… or to nothing`.
+
+**Judgement.** The cut is right for what scripts are for: talk, choices, events, endings and people.
+- Every Topic, Action, Rule, Observe, Person, Ending and Chapter of the module was raised but one Rule. 80% of
+  the acts are phrases.
+- The Kyr an author must write falls from 540 lines to 130, and those 130 sit in clusters (ontology and sets at a
+  file's head), not every few lines.
+- The rubric's ~80% holds by declarations' lines: 452 of 540 (84%) became script.
+- The total does not shrink: 628 lines against 540. A script is one line a beat, where Kyr ran a passage into one
+  string.
+- The largest Kyr surface left is the conditions: 101 lines carry a guard. The next gain is Mercy queries and macros
+  over them (`yours()`, `wrongNow()` already show the way), not more script grammar.
+- The prose convention covers only 37 of 130 passages: the corpus tags speech with pronouns ("she says") and
+  mid-sentence, which the script's one convention does not lower to. That is a choice of style. Either the
+  convention grows (OR-5634) or ported passages stay narration.
+- Next, as the direction says: port the goings-on and situations (Iscoed's drove first), and give SET and THING pages
+  (OR-5633).
+
+**The seams the experiment filed** (doc/features/V-language/forms.feature):
+- OR-5633: SET and THING pages.
+- OR-5634: a convention for pronoun-tagged speech.
+- OR-5635: the prose ratchets and lint read on the script's own lines, and a diagnostic said at the script's line, not
+  the lowered one.
+- OR-5636: `kyrie scene play --watch`.
+- OR-5637: the corpus tools that read .kyr text directly (stats, prose, author lint) read scenes lowered.
 
 ## Specs that belong to their adventure
 
