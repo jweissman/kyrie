@@ -12,8 +12,10 @@ import type { Trip } from './expeditions';
 //   second after three to six, and none bought out by one.
 // - Expeditions to a price: the first return whose purse holds it; past the last return, the purse's mean gain an
 //   expedition carried on (a purse that gains nothing never affords it: `never`).
-// - The company buys nothing dear on the way (the policy's purchases are a light, a ration, a firebomb and a pallet),
-//   so its purse at each return is what it has saved.
+// - The company buys nothing dear on the way but what is worth saving for (the policy's purchases are a light, a
+//   ration, a firebomb and a pallet; and since OR-5443 the Company's old hand, 150): what it has saved at each return
+//   is its purse and what it has spent on that, so that buying the thing the ladder is for is not read as not affording
+//   it (the hire had read the second rung as fourteen expeditions away, and the fifth expedition's take as -100).
 // Where it is read over several lives, each one's purses (each) beside the median the rungs are read from.
 export interface Ladder { start: number; wares: [string, number][]; coin: number[]; each?: Record<string, number[]> }
 export interface Rung { n: number; name: string; floor: number; ceiling: number }
@@ -36,7 +38,7 @@ export class QuantityLadder {
     return [...seen].sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? -1 : 1));
   }
   static of(start: number, wares: [string, number][], trips: Trip[]): Ladder {
-    return { start, wares, coin: trips.map(t => t.coin) };
+    return { start, wares, coin: trips.map(t => t.coin + (t.invested ?? 0)) };
   }
   // The ladder over several lives (OR-1622): the purse at each return the median of theirs, a life that fell keeping
   // what it last came home with. One life's five expeditions are a lottery: s0's purse after five went 309, 15, 851

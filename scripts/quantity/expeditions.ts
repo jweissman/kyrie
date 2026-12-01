@@ -50,7 +50,8 @@ export interface Trip {
   // moves: the world's events, a journey's every leg one; presses: what was pressed, a journey one (the cold play's
   // count: the review's Wave 2, "record total presses"), and whether it went down by a way made sure (Descents).
   moves: Record<Kind, number>; presses: Record<Kind, number>; descended: boolean; coin: number; items: string[];
-  fell: boolean; changed: { options: number; world: number; learned: number; risk: number; memory: number };
+  invested?: number; fell: boolean;
+  changed: { options: number; world: number; learned: number; risk: number; memory: number };
 }
 export class QuantityExpeditions {
   static readonly seed = 's0';
@@ -150,13 +151,12 @@ export class QuantityExpeditions {
       await this.sell(s);
     }
     for (const e of s.campaign.history.slice(from)) { trip.moves[this.kind(e.action)]++; }
-    trip.coin = this.coin(s);
+    trip.coin = this.coin(s); trip.invested = QuantityStaging.invested.get(s) ?? 0;
     trip.watches = this.watch(s) - began;
     trip.rooms = s.campaign.world.related('been').filter(r => r.args[0] === 'party' && r.args[1]!.startsWith('region__s1_ud_'))
       .length;
     trip.items = this.items(s);
-    trip.fell = !this.standing(s);
-    trip.changed.options = options;
+    trip.fell = !this.standing(s); trip.changed.options = options;
     return trip;
   }
   // The town: hurt, or ready for a level (a night under a roof, as the sheet says: QuantityStaging.rising), a pallet at
