@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 589 pins (558 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 892 live rows, 300 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 589 pins (558 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 894 live rows, 302 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1143,7 +1143,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 42 met · 32 wanted · 32 defects
+- **Rows, lenses and the frame** · represented · 42 met · 32 wanted · 33 defects
   - ✓ is hinted by the engine, every page of the Book alike
   - ✓ lays the paper under the whole window, no dark table, no glass and no leaf laid on it
   - ✓ sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type
@@ -1543,7 +1543,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-4544 P1: The start's seam: what of the country is written from who comes, moved to the company's own module…
   - requirement OR-4970 P2: A life taken up into a prepared country installs its company in 0.6 to 0.7 s, over the 0.5 s…
 - **Starts that agree: fresh, made ahead or resumed, on the same facts and rules** · represented · 1 met · 0 wanted · 0 defects
-- **State that does not fit refused or mended cleanly: an old save, a stale act, a mismatched module set** · represented · 5 met · 0 wanted · 0 defects
+- **State that does not fit refused or mended cleanly: an old save, a stale act, a mismatched module set** · represented · 5 met · 0 wanted · 1 defects
 
 ### The engine
 
