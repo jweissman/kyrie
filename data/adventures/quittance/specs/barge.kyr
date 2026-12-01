@@ -1,0 +1,299 @@
+// Ported from test/quittance-barge.test.ts (scripts/spec-port.ts).
+Module quittance_barge_specs "The Scuttled Barge: the Mere Wharf" {
+  Spec slate_chalks_claim_wharf "the Slate chalks the claim and the wharf has a tide: low water at five and five, and the bell only then" seed tide {
+    Play honest.
+    Expect not knows(party, bg_claim).
+    Play ">quittance__slip_room".
+    Expect knows(party, bg_claim).
+    Play ">quittance__cradle".
+    Expect no choice "Crank the diving-bell".
+    Expect told "dry".
+    Play "=17:00".
+    Expect choice "Crank the diving-bell".
+    Play "=20:00".
+    Expect no choice "Crank the diving-bell".
+  }
+
+  Spec lamprey_brigade_will_not "the Lamprey brigade will not take the sluice trap until it has been searched out: the cellar is a find" seed trap {
+    Play honest.
+    Play ">quittance__sluice_room".
+    Expect no choice "Down to the Sluice-tap".
+    Play "Search here".
+    Expect knows(party, bg_cellar_known).
+    Expect choice "Down to the Sluice-tap".
+  }
+
+  Spec coin_company_without_back "coin: a company without a back pays the lightermen six coin to turn the crank, and takes no cranking check" seed hired with bard, mage, thief {
+    Play honest.
+    Play ">quittance__cradle", lowWater.
+    Expect no choice "Crank the diving-bell".
+    Mark quantity(party, gold).
+    Play "Pay the lightermen six coin".
+    Expect measure quantity(party, gold) = 6 less.
+    Expect at(party, margaret_hold).
+    Play "Rap on the bell".
+    Expect at(party, cradle).
+  }
+
+  Spec stealth_after_dark_tarpaulin "stealth: after dark the tarpaulin gives up eighty-nine wet jars, Skell, shown them, gives up his claim and his sons" seed d with bard, mage, thief {
+    Play honest.
+    Play ">quittance__skell_yard", "=21:00", "Slip into Skell".
+    Expect knows(party, bg_skell_dived).
+    Expect choice "Pack › a wet cold-lamp jar".
+    Play "=day 2 06:00", "Tell Skell you have seen".
+    Expect bg_skell_out(bg_skell).
+    Expect tolerates(bg_sons, party).
+  }
+
+  Spec stealth_then_call_salvage "stealth, and then the call: a salvage, with the Yard paid, the owner ruined and the Lamprey a little obliged" seed d with bard, mage, thief {
+    Play honest.
+    Play ">quittance__skell_yard", "=21:00", "Slip into Skell", "=day 2 06:00".
+    Mark quantity(party, gold).
+    Play ">quittance__lamprey_floor", "call her a Salvage".
+    Expect measure bg_ruling(lamprey) = 2.
+    Expect measure regard(lamprey) = 1.
+    Expect measure quantity(party, gold) = 12 more.
+    Expect bg_veasey_ruined(party).
+    Expect not witness(bg_girl).
+    Play ">quittance__mere_wharf".
+    Expect told "Salvors’ Yard crew".
+    Expect at(ridd, lighter_stairs).
+    Play ">quittance__lighter_stairs", "Ask Tam Ridd how the Stair takes the Margaret".
+  }
+
+  Spec caught_fought_lost_three "caught, and fought, and lost: three men with boat-hooks are not a figure of speech" seed m with warrior, dwarf warrior, thief {
+    Play honest.
+    Play caught.
+    Expect told "private tarpaulin".
+    Expect not knows(party, bg_skell_dived).
+    Play "^Attack".
+  }
+
+  Spec caught_fought_won_sons "caught, and fought, and won: the sons fall, and Skell is a man without a crew" seed a with warrior, dwarf warrior, thief {
+    Play honest.
+    Play caught, "^Attack".
+    Expect told "The fight is won".
+    Expect no choice "Pay Skell".
+    Expect dead(bg_sons).
+    Expect bg_killed_sons(party).
+    Expect bg_slighted_dree(party).
+    Expect bg_skell_out(bg_skell).
+    Play "Wait a while".
+  }
+
+  Spec caught_bought_six_coin "caught, and bought: six coin to have been asleep, and no fight" seed a with warrior, dwarf warrior, thief {
+    Play honest.
+    Play caught.
+    Mark quantity(party, gold).
+    Play "Pay Skell.s sons six coin".
+    Expect measure quantity(party, gold) = 6 less.
+    Expect tolerates(bg_sons, party).
+    Expect no choice "Attack".
+    Expect not told "fight".
+  }
+
+  Spec caught_name_that_frightens "caught, and a name that frightens them: Captain Dree, out-bargained, knows where the company is" seed a with bard, mage, thief {
+    Play honest.
+    Play ">quittance__salvor_yard", "Examine", ">quittance__dree_room", "Bargain Captain Dree down".
+    Expect measure arc(dree) = 1.
+    Play caught.
+    Expect choice "Captain Dree knows where you are".
+    Play "Captain Dree knows where you are".
+    Expect tolerates(bg_sons, party).
+    Expect no choice "Attack".
+    Expect told "Dree".
+  }
+
+  Spec company_that_was_never "a company that was never out-bargained is not frightened of Captain Dree's name" seed a with warrior, dwarf warrior, thief {
+    Play honest.
+    Play caught.
+    Expect measure arc(dree) = 0.
+    Expect no choice "Captain Dree knows where you are".
+  }
+
+  Spec manifest_against_tally_four "the manifest against the tally: four hundred jars entered, three hundred and eleven chalked, the tariff board read as a clerk would, Dree out-bargained and the Margaret called as agreed" seed d with warrior, mage, bard {
+    Play honest.
+    Play ">quittance__salvor_yard", "Examine".
+    Expect knows(party, bg_tariff_known).
+    Play ">quittance__lighter_stairs", "tally-board: Examine".
+    Expect knows(party, bg_tally_read).
+    Play ">quittance__lamprey_floor".
+    Expect no choice "Set the Margaret.s manifest".
+    Play "manifest: Examine", "Set the Margaret.s manifest".
+    Expect knows(party, bg_count_short).
+    Play "Read the Lamprey.s table".
+    Expect knows(party, bg_average_known).
+    Expect no choice "Strike a bargain".
+    Play ">quittance__dree_room".
+    Expect no choice "Strike a bargain".
+    Play "Bargain Captain Dree down".
+    Expect measure arc(dree) = 1.
+    Expect dree_leave(party).
+    Mark quantity(party, gold).
+    Play "Strike a bargain".
+    Expect measure bg_ruling(lamprey) = 3.
+    Expect measure quantity(party, gold) = 8 more.
+    Expect measure regard(lamprey) = 0.
+    Expect bg_staying(bg_girl).
+    Expect not witness(bg_girl).
+    Expect no choice "Strike a bargain".
+    Play "Tell Captain Dree the Slate would name him generous".
+    Expect measure arc(dree) = 1.
+    Play ">quittance__slip_room", "chalk Captain Dree".
+    Expect measure arc(dree) = 2.
+    Play ">quittance__dree_room".
+    Expect told "porthole".
+  }
+
+  Spec bargain_that_does_not "a bargain that does not come off: a company that tries to out-bargain the Captain and fails pays his twelve, or goes without the bell" seed d with warrior, mage, bard {
+    Play honest.
+    Play ">quittance__dree_room", "Bargain Captain Dree down".
+    Expect measure arc(dree) = 0.
+    Expect no choice "Bargain Captain Dree down".
+    Expect not dree_leave(party).
+    Mark quantity(party, gold).
+    Play "Pay Captain Dree the twelve coin".
+    Expect measure quantity(party, gold) = 12 less.
+    Expect measure arc(dree) = 0.
+    Play ">quittance__cradle", "=17:00", "Crank the diving-bell".
+    Expect not bg_slighted_dree(party).
+  }
+
+  Spec misread_table_not_read "a misread table is not read again, and the average is found another way or not at all" seed a with warrior, mage, bard {
+    Play honest.
+    Play ">quittance__lamprey_floor", "Read the Lamprey.s table".
+    Expect not knows(party, bg_average_known).
+    Expect no choice "Read the Lamprey.s table".
+    Expect bg_table_read(party).
+  }
+
+  Spec whole_cob_jessop_lets "the whole of it: Cob Jessop lets a company that carried the Stair down to Kitty, Kitty is promised, Mistress Veasey, told she is dry, signs, Orpwood and Dree sign, the Reach keeps a fire" seed a with bard, mage, thief {
+    Play water.
+    Play ">quittance__sluice_room", "Search here", "Tell Cob Jessop that Tam", "Down to the Sluice-tap".
+    Expect not knows(party, d_barge_girl).
+    Play "Ask Kitty how she came".
+    Expect knows(party, d_barge_girl).
+    Expect knows(party, d_list_exists).
+    Expect knows(party, bg_berth).
+    Play "Promise Kitty", ">quittance__sluice_room", "Ask Cob Jessop to keep Kitty".
+    Expect bg_staying(bg_girl).
+    Play ">quittance__mere_wharf".
+    Expect no choice "Lay the manifest and the count".
+    Play "Tell Mistress Veasey that Kitty".
+    Expect bg_veasey_yielded(party).
+    Expect no choice "Ask Mistress Veasey to let".
+    Play ">quittance__lamprey_floor".
+    Expect no choice "General Average".
+    Play "Ask Mr Orpwood, as a colleague", ">quittance__mere_wharf", "Ask Mistress Veasey to let".
+    Expect bg_veasey_consents(party).
+    Play ">quittance__lamprey_floor".
+    Expect no choice "General Average".
+    Play ">quittance__salvor_yard", "Examine", ">quittance__dree_room", "Bargain Captain Dree down", ">quittance__lamprey_floor".
+    Mark quantity(party, gold).
+    Play "General Average".
+    Expect measure bg_ruling(lamprey) = 5.
+    Expect measure regard(lamprey) = 2.
+    Expect measure quantity(party, gold) = 10 more.
+    Expect witness(bg_girl).
+    Expect at(bg_girl, bg_cellar).
+    Expect promiseKept(bg_kitty).
+    Expect not bg_gave_up_girl(party).
+    Expect not keeper(reach).
+    Play ">quittance__sluice_room", "Ask Cob Jessop whether the Sluice will keep a fire".
+    Expect keeper(reach).
+    Expect told "light".
+    Play "=until true".
+    Play ">quittance__dree_room", "Tell Captain Dree the Slate would name him generous", ">quittance__slip_room", "chalk Captain Dree".
+    Expect measure arc(dree) = 2.
+    Play ">quittance__lighter_stairs".
+    Expect at(ridd, lighter_stairs).
+    Play "Ask Tam Ridd how the Stair takes the Margaret".
+  }
+
+  Spec owner_moved_without_girl "the owner moved without the girl: her hands read, and the child kept out of every book" seed a with cleric, bard, thief {
+    Play honest.
+    Play ">quittance__mere_wharf", "Watch Mistress Veasey.s needles".
+    Expect bg_veasey_read(party).
+    Expect knows(party, bg_owner_afraid).
+    Expect not knows(party, d_barge_girl).
+    Play "Tell Mistress Veasey you know whose child".
+    Expect bg_veasey_yielded(party).
+    Expect knows(party, d_barge_girl).
+    Expect knows(party, d_list_exists).
+    Expect knows(party, bg_bought).
+    Play ">quittance__sluice_room", "Search here", "Show Cob Jessop Mistress Veasey".
+    Expect bg_jessop_vouches(party).
+  }
+
+  Spec owner_not_moved_pressed "the owner not moved: pressed too hard she goes cold, and stays cold" seed b with cleric, bard, thief {
+    Play honest.
+    Play ">quittance__mere_wharf", "Watch Mistress Veasey.s needles", "Tell Mistress Veasey you know whose child".
+    Expect bg_veasey_read(party).
+    Expect bg_veasey_cold(party).
+    Expect not bg_veasey_yielded(party).
+    Expect not knows(party, d_barge_girl).
+    Expect no choice "Tell Mistress Veasey you know whose child".
+  }
+
+  Spec owner_not_read_hand "the owner not read: a hand that misses the stitch is a hand she sees" seed c with cleric, bard, thief {
+    Play honest.
+    Play ">quittance__mere_wharf", "Watch Mistress Veasey.s needles".
+    Expect not bg_veasey_read(party).
+    Expect bg_veasey_cold(party).
+    Expect no choice "Watch Mistress Veasey".
+    Expect no choice "Tell Mistress Veasey you know whose child".
+  }
+
+  Spec lighterman_who_does_not "a lighterman who does not know them can be asked: a company with a tongue is let down to the girl" seed a with bard, mage, thief {
+    Play honest.
+    Play ">quittance__sluice_room", "Search here", "Tell Cob Jessop you mean the child no harm".
+    Expect bg_jessop_vouches(party).
+    Play "Down to the Sluice-tap".
+    Expect at(party, bg_cellar).
+  }
+
+  Spec lighterman_who_does_not_2 "a lighterman who does not know them can say no: and the refusal stays refused, for lack of a better door" seed d with bard, mage, thief {
+    Play honest.
+    Play ">quittance__sluice_room", "Search here", "Tell Cob Jessop you mean the child no harm".
+    Expect not bg_jessop_vouches(party).
+    Expect bg_jessop_cold(party).
+    Expect no choice "Tell Cob Jessop you mean".
+    Expect no choice "Ask Kitty".
+    Play "=day 4 22:30".
+    Expect bg_girl_gone(bg_girl).
+    Expect not knows(party, d_barge_girl).
+  }
+
+  Spec force_hand_burned_chain "force, and a hand burned on the chain: the hatch holds, an hour is lost, and nothing else" seed b with warrior, dwarf warrior, thief {
+    Play honest.
+    Play hatch, "Break the hatch with the bell".
+    Expect at(party, cradle).
+    Expect state(bg_hatch, shut).
+    Expect not bg_slighted_dree(party).
+  }
+
+  Spec honest_salvage_company_that "an honest salvage by a company that knows the child: the saviour is ruined and the Wards hear of it, but Kitty stays under Cob's trap and the Sluice keeps its fire, she will not stand for them" seed a with bard, mage, thief {
+    Play water.
+    Play kitty, "Ask Cob Jessop to keep Kitty", ">quittance__lamprey_floor", "call her a Salvage".
+    Expect measure bg_ruling(lamprey) = 2.
+    Expect measure regard(lamprey) = 1.
+    Expect bg_veasey_ruined(party).
+    Expect bg_pellow_told(party).
+    Expect promiseKept(bg_kitty).
+    Expect bg_staying(bg_girl).
+    Expect not witness(bg_girl).
+    Play ">quittance__sluice_room", "Ask Cob Jessop whether the Sluice will keep a fire".
+    Expect keeper(reach).
+    Play ">quittance__lighter_stairs", "Ask Tam Ridd how the Stair takes the Margaret".
+    Expect told "No handling".
+  }
+
+  Spec honest_salvage_unasked_orpwood "the honest salvage, unasked: Orpwood will not hear figures twice" seed b with bard, mage, thief {
+    Play water.
+    Play kitty, "Ask Cob Jessop to keep Kitty", ">quittance__lamprey_floor", "call her a Salvage".
+    Expect measure bg_ruling(lamprey) = 0.
+    Expect no choice "call her a Salvage".
+    Expect choice "Lay the scuttling".
+    Expect choice "Ask Mr Orpwood, as a colleague".
+  }
+}

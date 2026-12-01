@@ -31,32 +31,6 @@ describe('The Queue', () => {
     expect(City.has(j, 'queueOpen', 'party')).toBe(false);
   }, 120000);
 
-  it('is let by for a penny a head, and Tench is never met', async () => {
-    const j = await City.start('queue-penny', plain);
-    await j.play(...hall);
-    const gold = City.gold(j);
-    await j.play('Lay three coin on the nearest claim');
-    expect(City.gold(j)).toBe(gold - 3);
-    expect(way(j)).toBe(1);
-    expect(City.has(j, 'queueOpen', 'party')).toBe(true);
-    expect(City.state(j, 'qu_line', 'open')).toBe(true);
-    await j.play(to('glass_street'));
-    expect(j.at('party')).toBe(Q('glass_street'));
-    expect(nerve(j)).toBe(0);
-    expect(City.knows(j, 'd_unpaid_ledger')).toBe(false);
-  }, 120000);
-
-  it('can be waited out on a numbered ticket by a company with a day to spare', async () => {
-    const j = await City.start('queue-ticket', plain);
-    await j.play(...hall, 'Take a numbered ticket');
-    await j.play('=+100');
-    expect(City.has(j, 'queueOpen', 'party')).toBe(false);
-    await j.play('=+50');
-    expect(City.has(j, 'queueOpen', 'party')).toBe(true);
-    expect(way(j)).toBe(4);
-    expect(City.state(j, 'qu_line', 'open')).toBe(true);
-  }, 120000);
-
   it('can be pushed through, and the dead and the Fire remember it', async () => {
     const j = await City.start('queue-push', plain);
     await j.play(...hall, 'Put your shoulder to the Queue');
@@ -86,15 +60,6 @@ describe('The Queue', () => {
     expect(offered(j, /Ask Mrs Gorringe/)).toBe(false);
     // The Creditor is not dead, and does not go.
     expect(offered(j, /Take the claim the Creditor holds out/)).toBe(true);
-  }, 120000);
-
-  it('has a blind office that does not take, and the dead hope it was the claim', async () => {
-    const j = await City.start('riteblind-a2', rich);
-    await j.play(...hall, 'not knowing what it is waiting for');
-    expect(City.page(j)).toContain('Is it that?');
-    expect(City.has(j, 'queueOpen', 'party')).toBe(false);
-    await j.play('Lay three coin');
-    expect(way(j)).toBe(1);
   }, 120000);
 
   it('is dealt with claim by claim, with Tench finding his feet, and the best document in the book at the end', async () => {
@@ -164,14 +129,6 @@ describe('The Queue, continued', () => {
     expect(way(j)).toBe(1);
   }, 180000);
 
-  it('has a Fire insulted by a penny, and the dead agree', async () => {
-    const j = await City.start('queue-fire', plain);
-    await j.play(...hall, 'Ask Mrs Gorringe what she is claiming', 'Take the claim the Creditor holds out', 'Offer a penny on the claim');
-    expect(City.knows(j, 'd_tithe_debt')).toBe(true);
-    expect(City.has(j, 'qu_slighted_fire', 'party')).toBe(true);
-    expect(City.has(j, 'qu_fire_receipted', 'party')).toBe(false);
-  }, 120000);
-
   it('shows a living man the stair, and he goes to ask Mr Cray what he is owed', async () => {
     const j = await City.start('queue-crumpe', plain);
     await j.play(...hall, 'Ask Mr Crumpe what he is claiming', 'Tell Mr Crumpe he is not dead');
@@ -200,27 +157,4 @@ describe('The Queue, continued', () => {
     expect(City.knows(j, 'd_unpaid_ledger')).toBe(true);
   }, 120000);
 
-  it('has a Tench who is not told gently enough, and shuts up', async () => {
-    const j = await City.start('tgently-a2', rich);
-    await j.play(...arcade, 'Ask Tench, gently');
-    expect(City.knows(j, 'd_unpaid_ledger')).toBe(false);
-    expect(City.has(j, 'qu_hidden', 'party')).toBe(true);
-  }, 120000);
-
-  it('is reached from Mortmain by the catacomb stair: a descendant, and the sexton\'s register', async () => {
-    const j = await City.start('queue-mortmain', plain);
-    await j.play(...City.honest, to('alms_room'), 'any of her people were in the Burning');
-    expect(City.knows(j, 'qu_descendant')).toBe(true);
-    await j.play(to('catacomb_head'), 'Ask the sexton about the stair', 'Promise Wragg you will carry', 'Ask Wragg to unlock the grating');
-    await j.play(to('catacomb_foot'), to('queue_hall'));
-    expect(j.at('party')).toBe(Q('queue_hall'));
-    await j.play('Tell Mrs Gorringe that her great-granddaughter');
-    expect(fairs(j)).toBe(1);
-    await j.play(to('cellar_arcade'), "Give Tench the sexton's register");
-    expect(City.has(j, 'qu_register_given', 'party')).toBe(true);
-    await j.play('=+1');
-    expect(nerve(j)).toBe(1);
-    expect(j.holds('promiseKept', Q('an_wragg_promise'))).toBe(true);
-    expect(City.regard(j, 'sovereign')).toBe(1);
-  }, 180000);
 });

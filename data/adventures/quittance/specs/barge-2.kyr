@@ -1,0 +1,45 @@
+// Ported from test/quittance-barge-2.test.ts (scripts/spec-port.ts).
+Module quittance_barge_2_specs "The Scuttled Barge: the others on the Reach" {
+  Spec owner_not_moved_evidence "the owner is not moved by evidence: the count and the manifest laid before her change nothing" seed d with warrior, mage, bard {
+    Play honest.
+    Play ">quittance__lighter_stairs", "tally-board: Examine", ">quittance__lamprey_floor", "manifest: Examine", "Set the Margaret.s manifest".
+    Expect knows(party, bg_count_short).
+    Play ">quittance__mere_wharf", "Lay the manifest and the count".
+    Expect told "weather".
+    Expect not bg_veasey_yielded(party).
+    Expect not knows(party, d_barge_girl).
+    Play ">quittance__sluice_room".
+    Expect no choice "Down to the Sluice-tap".
+  }
+
+  Spec nan_grindle_josiah_skell "Nan Grindle and Josiah Skell talk of their claims" seed d {
+    Play honest.
+    Play ">quittance__salvor_yard", "Talk to Nan", "Ask Nan Grindle for the Yard", "Ask Grindle why Skell".
+    Expect told "pump".
+    Expect no choice "how the Yard is faring".
+    Play ">quittance__skell_yard", "Talk to Josiah", "Ask Josiah Skell about his claim", "Ask Skell what is under".
+    Expect no choice "how Skell and Sons are faring".
+  }
+
+  Spec once_margaret_called_agreed "and, once the Margaret is called as agreed, of how they fare, the Stairs, which were not asked, have an opinion" seed d with warrior, mage, bard {
+    Play honest.
+    Play ">quittance__salvor_yard", "Examine", ">quittance__lighter_stairs", "tally-board: Examine", ">quittance__lamprey_floor", "manifest: Examine", "Set the Margaret.s manifest", ">quittance__dree_room", "Bargain Captain Dree down", "Strike a bargain".
+    Expect measure bg_ruling(lamprey) = 3.
+    Play ">quittance__salvor_yard", "Ask Nan Grindle how the Yard is faring".
+    Expect told "lightermen".
+    Play ">quittance__skell_yard", "Ask Skell how Skell and Sons are faring".
+    Play ">quittance__lamprey_floor", "Ask Mr Orpwood how the Margaret stands".
+    Play ">quittance__lighter_stairs".
+  }
+
+  Spec orpwood_asked_what_will "Orpwood, asked what he will call it, says, asked about the Margaret after she is called, he says that too" seed d {
+    Play honest.
+    Play ">quittance__lamprey_floor", "Talk to Mr Orpwood", "Ask Mr Orpwood how he will call".
+    Expect told "second day".
+    Expect no choice "as a colleague".
+    Play "=day 3 12:10".
+    Expect measure bg_ruling(lamprey) = 1.
+    Play ">quittance__lamprey_floor".
+    Expect no choice "Ask Mr Orpwood how the Margaret stands".
+  }
+}

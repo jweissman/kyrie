@@ -1,0 +1,19 @@
+// Ported from test/quittance-descent.test.ts (scripts/spec-port.ts).
+Module quittance_descent_specs "Quittance: the Descent" {
+  Spec carries_occupiers_old_claim "carries the occupier's old claim on the cellars, for any company that reads it" seed quittance {
+    Play slip.
+    Expect knows(party, ds_claim).
+  }
+
+  Spec opened_picks_company_that "is opened with picks by a company that has them, and stays open behind it" seed quittance {
+    Play honest, ">quittance__exchange_court".
+    Expect state(ds_cellar_gate, ds_locked).
+    Expect choice "work the cellar door".
+    Play "work the cellar door", ">quittance__cellar_foot".
+    Expect state(ds_cellar_gate, ds_unlocked).
+    Expect at(party, cellar_foot).
+    Expect not ds_alarm(party).
+    Play "^To the court of the Old Exchange$".
+    Expect at(party, exchange_court).
+  }
+}

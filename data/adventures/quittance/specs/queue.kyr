@@ -1,0 +1,63 @@
+// Ported from test/quittance-queue.test.ts (scripts/spec-port.ts).
+Module quittance_queue_specs "The Queue" {
+  Spec let_penny_head_tench "is let by for a penny a head, and Tench is never met" seed queue-penny with warrior, warrior, warrior {
+    Play queue_hall.
+    Mark quantity(party, gold).
+    Play "Lay three coin on the nearest claim".
+    Expect measure quantity(party, gold) = 3 less.
+    Expect measure qu_way(party) = 1.
+    Expect queueOpen(party).
+    Expect state(qu_line, open).
+    Play ">quittance__glass_street".
+    Expect at(party, glass_street).
+    Expect measure qu_nerve(party) = 0.
+    Expect not knows(party, d_unpaid_ledger).
+  }
+
+  Spec can_waited_out_numbered "can be waited out on a numbered ticket by a company with a day to spare" seed queue-ticket with warrior, warrior, warrior {
+    Play queue_hall, "Take a numbered ticket".
+    Play "=+100".
+    Expect not queueOpen(party).
+    Play "=+50".
+    Expect queueOpen(party).
+    Expect measure qu_way(party) = 4.
+    Expect state(qu_line, open).
+  }
+
+  Spec has_blind_office_that "has a blind office that does not take, and the dead hope it was the claim" seed riteblind-a2 with bard, thief, cleric {
+    Play queue_hall, "not knowing what it is waiting for".
+    Expect told "Is it that?".
+    Expect not queueOpen(party).
+    Play "Lay three coin".
+    Expect measure qu_way(party) = 1.
+  }
+
+  Spec has_fire_insulted_penny "has a Fire insulted by a penny, and the dead agree" seed queue-fire with warrior, warrior, warrior {
+    Play queue_hall, "Ask Mrs Gorringe what she is claiming", "Take the claim the Creditor holds out", "Offer a penny on the claim".
+    Expect knows(party, d_tithe_debt).
+    Expect qu_slighted_fire(party).
+    Expect not qu_fire_receipted(party).
+  }
+
+  Spec has_tench_who_not "has a Tench who is not told gently enough, and shuts up" seed tgently-a2 with bard, thief, cleric {
+    Play arcade, "Ask Tench, gently".
+    Expect not knows(party, d_unpaid_ledger).
+    Expect qu_hidden(party).
+  }
+
+  Spec reached_from_mortmain_catacomb "is reached from Mortmain by the catacomb stair: a descendant, and the sexton's register" seed queue-mortmain with warrior, warrior, warrior {
+    Play honest, ">quittance__alms_room", "any of her people were in the Burning".
+    Expect knows(party, qu_descendant).
+    Play ">quittance__catacomb_head", "Ask the sexton about the stair", "Promise Wragg you will carry", "Ask Wragg to unlock the grating".
+    Play ">quittance__catacomb_foot", ">quittance__queue_hall".
+    Expect at(party, queue_hall).
+    Play "Tell Mrs Gorringe that her great-granddaughter".
+    Expect measure qu_fairs(party) = 1.
+    Play ">quittance__cellar_arcade", "Give Tench the sexton's register".
+    Expect qu_register_given(party).
+    Play "=+1".
+    Expect measure qu_nerve(party) = 1.
+    Expect promiseKept(an_wragg_promise).
+    Expect measure regard(sovereign) = 1.
+  }
+}

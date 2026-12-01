@@ -1,0 +1,82 @@
+// Ported from test/quittance-pip.test.ts (scripts/spec-port.ts).
+Module quittance_pip_specs "Pip's Tin" {
+  Spec found_world_child_will "is found in the world: the child will not let a rude company near it, and the old woman says what lent means" seed quittance {
+    Play stair, "Talk to Pip".
+    Expect told "say please".
+    Expect not knows(party, d_lent_coal).
+    Play "Take your leave", "Talk to Hester".
+    Expect no choice "why she calls it a lent coal".
+  }
+
+  Spec teaches_what_lent_coal "teaches what a Lent coal is only to a company that has looked, and heard what lent means" seed quittance {
+    Play stair, "Talk to Pip", "Say please", "Take your leave", "the tin: Examine", "Talk to Hester", "why she calls it a lent coal".
+    Expect knows(party, d_lent_coal).
+    Expect told "It means there is a lender".
+    Expect state(pt_tin, lit).
+  }
+
+  Spec words_stranger_not_take "the words of a stranger do not take, the old woman says what would" seed g {
+    Play stair, learn, "Say over the tin".
+    Expect not pt_rite_done(party).
+    Expect pt_rite_failed(party).
+    Expect no choice "Say over the tin".
+    Expect told "It wants ours".
+    Play "Talk to Hester", "how the family says it".
+  }
+
+  Spec left_alone_coal_out "left alone, the coal is out at the end of the third day, and the old woman does not blame anyone" seed quittance {
+    Play stair, learn.
+    Play "=day 3 09:00".
+    Expect state(pt_tin, low).
+    Play "=day 4 01:00".
+    Expect state(pt_tin, out).
+    Expect pt_lost(party).
+    Expect not pt_saved(party).
+    Expect no choice "Sit up with the coal".
+    Expect no choice "Say over the tin".
+    Play "Talk to Hester", "Say you are sorry".
+    Expect told "wipe their hands".
+    Play "what the coal wants", "Say that it is not yours to name".
+    Expect coalNamedNone(party).
+    Expect not pt_trusted(party).
+  }
+
+  Spec promise_child_kept_mutual "a promise to a child, kept at the Mutual or broken on the Hill (the first life)" seed quittance {
+    Play stair, learn, "Promise Pip".
+    Expect pt_consent(party).
+    Expect pt_promised(party).
+    Play namePip, "Take up the tin", ">quittance__hearn_hearth", "Talk to Auberon", "Set Pip's tin in Auberon".
+    Expect pt_wronged(party).
+    Expect not pt_trusted(party).
+  }
+
+  Spec promise_child_kept_mutual_2 "a promise to a child, kept at the Mutual or broken on the Hill (the second life)" seed quittance {
+    Play stair, learn, "Promise Pip", nameGran, "Take up the tin", "^Out to Salt Lane", "^Into the Penny Mutual", "Talk to Keturah", "Offer the Mutual fourteen coin", "Lay Pip's coal".
+    Expect not pt_wronged(party).
+    Expect pt_trusted(party).
+  }
+
+  Spec lifts_while_she_pump "lifts it while she is at the pump: the coal is saved and the child is lost" seed quittance {
+    Play stair, "While Pip is at the pump".
+    Expect state(pt_tin, away).
+    Expect pt_wronged(party).
+    Expect pm_slighted_wards(party).
+    Expect measure regard(wardsfolk) = 0.
+    Play ">quittance__hearn_hearth", "Talk to Auberon", "Set Pip's tin in Auberon".
+    Expect pt_saved(party).
+    Expect not pt_trusted(party).
+    Play ">quittance__pip_stair".
+    Expect told "The child is not at home".
+  }
+
+  Spec thief_who_heard_wronged "a thief who is heard is wronged all the same, and the child will not be talked round after" seed a {
+    Play stair, learn, "While Pip is at the pump".
+    Expect not state(pt_tin, away).
+    Expect pt_wronged(party).
+    Expect no choice "Sit down on the boards".
+    Expect no choice "Promise Pip".
+    Play "=19:00", "Sit up with the coal".
+    Expect pt_saved(party).
+    Expect not pt_trusted(party).
+  }
+}

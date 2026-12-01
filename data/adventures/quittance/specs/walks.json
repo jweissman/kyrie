@@ -1,0 +1,425 @@
+{
+  "honest": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza"
+  ],
+  "slip": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    "^To the Brokers",
+    "^To Policy Row",
+    "^Into the Bell & Slip",
+    "?Take out an adjuster"
+  ],
+  "row": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    ">quittance__annuity_row"
+  ],
+  "licensed": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    "^To the Brokers",
+    "^To Policy Row",
+    "^Into the Bell & Slip",
+    "?Take out an adjuster",
+    ">quittance__annuity_row"
+  ],
+  "recommended": [
+    "data/adventures/leaven/specs/chapter.campaign.json",
+    "data/adventures/tallow/long-campaign.campaign.json",
+    "data/adventures/tallow/long-ford.campaign.json",
+    "data/campaigns/a-winter-in-carth.campaign.json",
+    "data/campaigns/cleave.campaign.json",
+    "data/campaigns/eelbell.campaign.json",
+    "data/campaigns/goingbank.campaign.json",
+    "data/campaigns/gosses-company.campaign.json",
+    "data/campaigns/half-the-hive.campaign.json",
+    "data/campaigns/hessel.campaign.json",
+    "data/campaigns/hexworth.campaign.json",
+    "data/campaigns/hold-one-season.campaign.json",
+    "data/campaigns/hollins.campaign.json",
+    "data/campaigns/leaven.campaign.json",
+    "data/campaigns/leaving.campaign.json",
+    "data/campaigns/let-one-remember.campaign.json",
+    "data/campaigns/low-water.campaign.json",
+    "data/campaigns/muster.campaign.json",
+    "data/campaigns/ombry.campaign.json",
+    "data/campaigns/overexall.campaign.json",
+    "data/campaigns/parliament-of-books.campaign.json",
+    "data/campaigns/pitchpass.campaign.json",
+    "data/campaigns/quittance.campaign.json",
+    "data/campaigns/raingourd.campaign.json",
+    "data/campaigns/romance.campaign.json",
+    "data/campaigns/sallowfield.campaign.json",
+    "data/campaigns/sennow.campaign.json",
+    "data/campaigns/seventhdark.campaign.json",
+    "data/campaigns/skeel.campaign.json",
+    "data/campaigns/skerrow.campaign.json",
+    "data/campaigns/tailrace.campaign.json",
+    "data/campaigns/tallow.campaign.json",
+    "data/campaigns/the-book-of-faces.campaign.json",
+    "data/campaigns/the-dorothea.campaign.json",
+    "data/campaigns/the-grand-tour.campaign.json",
+    "data/campaigns/the-house-that-grows.campaign.json",
+    "data/campaigns/the-liberty-of-the-ice.campaign.json",
+    "data/campaigns/the-long-man.campaign.json",
+    "data/campaigns/the-lull.campaign.json",
+    "data/campaigns/the-patient-star.campaign.json",
+    "data/campaigns/the-quiet-in-the-sky.campaign.json",
+    "data/campaigns/the-third-night.campaign.json",
+    "data/campaigns/theemptyseat.campaign.json",
+    "data/campaigns/thrume.campaign.json",
+    "data/campaigns/warmwall.campaign.json",
+    "data/campaigns/weatherdrove.campaign.json",
+    "data/campaigns/wetdrusilla.campaign.json",
+    "data/campaigns/what-tessary-owes.campaign.json",
+    "data/campaigns/windfall.campaign.json",
+    "data/campaigns/woadsel.campaign.json",
+    "data/campaigns/wrongboat.campaign.json"
+  ],
+  "bakehouse": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    "^To Brick Lane",
+    "^Into Tolliver",
+    "^To Tolliver.s bakehouse"
+  ],
+  "water": [
+    "^To the river towpath",
+    "^Pay Tam Ridd"
+  ],
+  "kitty": [
+    ">quittance__sluice_room",
+    "Search here",
+    "Tell Cob Jessop that Tam",
+    "Down to the Sluice-tap",
+    "Ask Kitty how she came",
+    "Promise Kitty",
+    ">quittance__sluice_room"
+  ],
+  "lowWater": [
+    "=17:00"
+  ],
+  "caught": [
+    ">quittance__skell_yard",
+    "=21:00",
+    "Slip into Skell"
+  ],
+  "hatch": [
+    ">quittance__cradle"
+  ],
+  "coldlamp_row": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    ">quittance__foundry_row"
+  ],
+  "toWynne": [
+    ">quittance__wynne_lab",
+    "Talk to Perpetua Wynne",
+    "Ask Wynne about the demonstration",
+    "?Take your leave"
+  ],
+  "crate": [
+    "Talk to Perpetua Wynne",
+    "Offer to vent the lamps",
+    "?Take your leave"
+  ],
+  "vent": [
+    ">quittance__demo_hall",
+    "Vent the hundred lamps"
+  ],
+  "tell": [
+    ">quittance__wynne_lab",
+    "Talk to Perpetua Wynne",
+    "Tell Wynne what the sparks did",
+    "?Take your leave"
+  ],
+  "gaunt": [
+    ">quittance__board_room",
+    "Talk to Lord Gaunt-Halloran"
+  ],
+  "flatter": [
+    ">quittance__board_room",
+    "Talk to Lord Gaunt-Halloran",
+    "Admire the gasometer",
+    "?Take your leave"
+  ],
+  "key": [
+    ">quittance__booths",
+    "Have a gilt first-lamp key struck"
+  ],
+  "flatterAndKey": [
+    ">quittance__board_room",
+    "Talk to Lord Gaunt-Halloran",
+    "Admire the gasometer",
+    "?Take your leave",
+    ">quittance__booths",
+    "Have a gilt first-lamp key struck",
+    ">quittance__board_room",
+    "Talk to Lord Gaunt-Halloran",
+    "Offer Lord Gaunt-Halloran the honour",
+    "?Take your leave"
+  ],
+  "alley": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    "^To Brick Lane",
+    "^To Dyers. Alley"
+  ],
+  "hunt": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    "^To Brick Lane",
+    "^To Dyers. Alley",
+    "Ask Mr Dabney what he is hunting"
+  ],
+  "warned": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    "^To Brick Lane",
+    "^To Dyers. Alley",
+    "Ask Mr Dabney what he is hunting",
+    "^Into the die-works",
+    "Warn Ma Gedge"
+  ],
+  "lamplighter_row": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    ">quittance__foundry_row"
+  ],
+  "meet": [
+    "Talk to Hob Tansy",
+    "what he is doing with that pole",
+    "about the four lamps"
+  ],
+  "walk": [
+    "Talk to Hob Tansy",
+    "what he is doing with that pole",
+    "about the four lamps",
+    "Offer to walk",
+    "?Take your leave"
+  ],
+  "tinkers": [
+    ">quittance__round_tinkers",
+    "Buy a gas mantle",
+    "Knot a new mantle",
+    "Light the Tinkers"
+  ],
+  "steps": [
+    ">quittance__round_steps",
+    "Swing the Steps lamp to light the stair",
+    "Light the Stokers"
+  ],
+  "glaziers": [
+    ">quittance__round_glaziers",
+    "Hold Hob's taper",
+    "Light the Glaziers"
+  ],
+  "wharf": [
+    ">quittance__round_furnace",
+    "Ask Nan why",
+    "Sit by the lamp-house",
+    "Light the Furnace Wharf lamp"
+  ],
+  "round": [
+    ">quittance__round_tinkers",
+    "Buy a gas mantle",
+    "Knot a new mantle",
+    "Light the Tinkers",
+    ">quittance__round_steps",
+    "Swing the Steps lamp to light the stair",
+    "Light the Stokers",
+    ">quittance__round_glaziers",
+    "Hold Hob's taper",
+    "Light the Glaziers",
+    ">quittance__round_furnace",
+    "Ask Nan why",
+    "Sit by the lamp-house",
+    "Light the Furnace Wharf lamp"
+  ],
+  "breath": [
+    "Wait a while",
+    "Wait a while",
+    "Wait a while"
+  ],
+  "lane": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    "^To Brick Lane"
+  ],
+  "fire": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    "^To Brick Lane",
+    "^To Mark Street",
+    "=12"
+  ],
+  "markstreet_licensed": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    "^To the Brokers",
+    "^To Policy Row",
+    "^Into the Bell & Slip",
+    "?Take out an adjuster",
+    "^Out to Policy Row",
+    "^To the Brokers",
+    "^To Gate Plaza",
+    "^To Brick Lane",
+    "^To Mark Street",
+    "=12"
+  ],
+  "yard": [
+    "^To the yard behind"
+  ],
+  "gap": [
+    "^To the foot of the outer wall",
+    "Pay the gap boys",
+    "^To Salt Lane"
+  ],
+  "hall": [
+    "^Into the Penny Mutual",
+    "Talk to Keturah",
+    "what became of the treasurer",
+    "Take your leave"
+  ],
+  "trail": [
+    "^Out to Salt Lane",
+    "Follow the cart-grease",
+    "^To the garret over the oven-yard",
+    "Talk to Prudence",
+    "why she ran",
+    "Take your leave"
+  ],
+  "home": [
+    "Tell Prudence Ouseley that the club",
+    "Hold the stamped notice",
+    "^To Salt Lane",
+    "^Into the Penny Mutual",
+    "Talk to Keturah",
+    "Prudence Ouseley is at the door"
+  ],
+  "garret": [
+    "^To the foot of the outer wall",
+    "Pay the gap boys",
+    "^To Salt Lane",
+    "^Into the Penny Mutual",
+    "Talk to Keturah",
+    "what became of the treasurer",
+    "^Out to Salt Lane",
+    "Press five coin",
+    "^To the garret"
+  ],
+  "stair": [
+    "^To the foot of the outer wall",
+    "Pay the gap boys",
+    "^To Salt Lane",
+    "^Into the tenement"
+  ],
+  "learn": [
+    "Talk to Pip",
+    "Take your leave",
+    "the tin: Examine",
+    "Talk to Hester",
+    "why she calls it a lent coal",
+    "how long the coal has",
+    "where else it could be kept",
+    "Take your leave"
+  ],
+  "nameGran": [
+    "Talk to Hester",
+    "what the coal wants",
+    "Say that it is called for Hester",
+    "Take your leave"
+  ],
+  "namePip": [
+    "Talk to Hester",
+    "what the coal wants",
+    "Say that it is called for Pip",
+    "Take your leave"
+  ],
+  "nameNone": [
+    "Talk to Hester",
+    "what the coal wants",
+    "Say that it is not yours to name",
+    "Take your leave"
+  ],
+  "door": [
+    ">quittance__exchange_court",
+    "?^To the foot of the Exchange stair — (unlock|work|put your)"
+  ],
+  "arcade": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    ">quittance__exchange_court",
+    "?^To the foot of the Exchange stair — (unlock|work|put your)",
+    ">quittance__cellar_arcade"
+  ],
+  "queue_hall": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    ">quittance__exchange_court",
+    "?^To the foot of the Exchange stair — (unlock|work|put your)",
+    ">quittance__queue_hall"
+  ],
+  "toRow": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    "^To the Brokers",
+    "^To Policy Row"
+  ],
+  "toPhoenix": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    "^To the Brokers",
+    "^To Policy Row",
+    "^Into Phoenix House"
+  ],
+  "toTables": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    "^To the Brokers",
+    "^To Policy Row",
+    "^Into Phoenix House",
+    "^To the Tables Room"
+  ],
+  "toHearth": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza",
+    "^To the Brokers",
+    "^To Policy Row",
+    "^To Surety Hill",
+    "^Into Hearn",
+    "^To the hearth-room"
+  ],
+  "arrive": [
+    "^To the Declarations Hall",
+    "Declare yourselves truthfully",
+    "^Out to Gate Plaza"
+  ],
+  "licence": [
+    "^To the Brokers",
+    "^To Policy Row",
+    "^Into the Bell & Slip",
+    "Take out an adjuster"
+  ]
+}

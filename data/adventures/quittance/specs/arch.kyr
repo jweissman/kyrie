@@ -1,0 +1,60 @@
+// Ported from test/quittance-arch.test.ts (scripts/spec-port.ts).
+Module quittance_arch_specs "Quittance: the ways in" {
+  Spec declares_truthfully_policy_passage "declares truthfully: a Policy of Passage, the Roll, a cheaper licence, and the Phoenix knows" seed quittance {
+    Mark quantity(party, gold).
+    Play "^To the Declarations Hall".
+    Expect not inCity(party).
+    Play "Declare yourselves truthfully".
+    Expect entered_honest(party).
+    Expect onTheRoll(party).
+    Expect measure quantity(party, gold) = 3 less.
+    Expect measure regard(phoenix) = 1.
+    Play "^Out to Gate Plaza".
+    Expect at(party, gate_plaza).
+  }
+
+  Spec will_not_let_company "will not let the company through the Arch undeclared" seed quittance {
+    Play "^To the Declarations Hall".
+    Expect no choice "^Out to Gate Plaza".
+  }
+
+  Spec goes_waterstair_paying_handling "goes up the Water-Stair, paying handling, and is in the Reach with no name on any Roll" seed quittance {
+    Mark quantity(party, gold).
+    Play "^To the river towpath".
+    Play "Pay Tam Ridd four coin".
+    Expect entered_water(party).
+    Expect at(party, lighter_stairs).
+    Expect not onTheRoll(party).
+    Expect measure quantity(party, gold) = 4 less.
+  }
+
+  Spec works_winch_instead_friend "works the winch instead, and is a friend of the lightermen" seed quittance {
+    Mark quantity(party, gold).
+    Play "^To the river towpath", "Take a turn on the lighter".
+    Expect entered_water(party).
+    Expect measure regard(lamprey) = 1.
+    Expect measure quantity(party, gold) = 0 more.
+  }
+
+  Spec rides_hearse_mortmain "rides up in the hearse, to Mortmain" seed quittance {
+    Play "^To the Mortmain road", "Ride up in the hearse".
+    Expect entered_hearse(party).
+    Expect at(party, mort_lodge).
+    Expect measure regard(sovereign) = 1.
+  }
+
+  Spec goes_through_gap_cinderwall "goes through the gap in the Cinderwall, remembered by the gap boys" seed quittance {
+    Play "^To the foot of the outer wall", "Pay the gap boys a copper".
+    Expect entered_gap(party).
+    Expect at(party, wards_gate).
+    Expect measure regard(wardsfolk) = 1.
+  }
+
+  Spec may_leave_arch_come "may leave by the Arch and come back without declaring again, once in" seed quittance {
+    Play "^To the Declarations Hall", "Declare yourselves truthfully", "^Out to Gate Plaza", "^Into the Declaration Arch".
+    Expect at(party, arch_hall).
+    Play "^To the Declaration Road".
+    Play "^To the Declarations Hall", "^Out to Gate Plaza".
+    Expect at(party, gate_plaza).
+  }
+}

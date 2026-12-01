@@ -8,27 +8,8 @@ import { Ds } from './support/quittance-descent';
 // in this file: what the lead's spine will assert (cellarLeave, witnessCount, returnSaid, following) is asserted here.
 
 describe('Quittance: the Descent', () => {
-  describe('the Slate', () => {
-    it('carries the occupier\'s old claim on the cellars, for any company that reads it', async () => {
-      const j = await Ds.start();
-      await j.play(...City.slip);
-      expect(Ds.knows(j, 'ds_claim')).toBe(true);
-    }, 120000);
-  });
 
   describe('the cellar stair', () => {
-    it('is opened with picks by a company that has them, and stays open behind it', async () => {
-      const j = await Ds.start();
-      await j.play(...City.honest, '>quittance__exchange_court');
-      expect(City.state(j, 'ds_cellar_gate', 'ds_locked')).toBe(true);
-      expect(j.matches('work the cellar door').length).toBe(1);
-      await j.play('work the cellar door', '>quittance__cellar_foot');
-      expect(City.state(j, 'ds_cellar_gate', 'ds_unlocked')).toBe(true);
-      expect(j.at('party')).toBe(Q('cellar_foot'));
-      expect(Ds.rel(j, 'ds_alarm')).toBe(false);
-      await j.step('^To the court of the Old Exchange$');
-      expect(j.at('party')).toBe(Q('exchange_court'));
-    }, 120000);
     it('is opened by the porter\'s leave, with nothing broken', async () => {
       const j = await Ds.start();
       await j.play(...City.honest, '>quittance__exchange_court');

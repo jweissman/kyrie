@@ -1,0 +1,163 @@
+// Ported from test/quittance-annuitant.test.ts (scripts/spec-port.ts).
+Module quittance_annuitant_specs "The Annuitant" {
+  Spec lets_witnessed_kindness_girl "lets a witnessed kindness, a girl who trusts, and a cup of tea make Cray an ally" seed annuity-tea with warrior, warrior, warrior {
+    Play row, "=296", "^Into the Mortmain almshouse".
+    Expect at(cray, alms_room).
+    Play "Share your rations".
+    Expect measure arc(cray) = 1.
+    Expect told "My mother cut it like that".
+    Play "=+1".
+    Expect measure an_status(party) = 1.
+    Play "who looks after Mrs Oakes".
+    Expect knows(party, an_truth).
+    Play "^Out to Annuitants", "^Into the Oakes cottage", "Tell her you know".
+    Expect an_trust(party).
+    Play "^Out to Annuitants", "^Into the Mortmain almshouse", "take tea with Mrs Oakes".
+    Expect at(cray, oakes_room).
+    Play "^Out to Annuitants", "^Into the Oakes cottage", "put the ear-trumpet down".
+    Expect measure arc(cray) = 2.
+    Expect witness(cray).
+    Expect measure an_status(party) = 2.
+    Expect measure regard(sovereign) = 2.
+    Play "=313", "^Out to Annuitants", "^Into the Sovereign Mutual's life-office".
+    Expect at(cray, sov_floor).
+    Expect not at(cray, oakes_room).
+    Play "what the Life Office".
+    Expect knows(party, an_quill_annuity).
+    Play "^Out to Annuitants", "^Into the Mortmain almshouse", "keep a hearth lit".
+    Expect keeper(mort).
+    Play "=330".
+    Expect measure an_status(party) = 2.
+  }
+
+  Spec lets_cray_asked_where "lets Cray be asked where his mother lies, and sits on the stop until Friday" seed mother-a4 with bard, mage, cleric {
+    Play row, "^Into the Mortmain almshouse", "about the neat man in black".
+    Expect knows(party, an_cray_mother).
+    Play "^Out to Annuitants", "^Into the Sovereign Mutual's life-office", "where his mother is buried".
+    Expect measure arc(cray) = 1.
+    Play "=+1".
+    Expect measure an_status(party) = 1.
+    Play "=330".
+    Expect measure an_status(party) = 1.
+    Play "=745".
+    Expect measure an_status(party) = 4.
+    Expect measure arc(cray) = 1.
+  }
+
+  Spec closes_door_mother_asked "closes the door on a mother asked about badly, and does not let the die be tried again" seed mother-a1 with bard, mage, cleric {
+    Play row, "^Into the Mortmain almshouse", "about the neat man in black".
+    Play "^Out to Annuitants", "^Into the Sovereign Mutual's life-office", "where his mother is buried".
+    Expect measure arc(cray) = 0.
+    Expect an_asked_badly(party).
+    Expect no choice "where his mother is buried".
+  }
+
+  Spec wins_wording_policy_found "wins with the wording: the policy found with a licence, read with lore, laid before him" seed read-a2 with bard, mage, cleric {
+    Play licensed, "^Into the Sovereign Mutual's life-office", "Look for the Oakes policy".
+    Play "^Out to Annuitants", "Read the Oakes policy through".
+    Expect knows(party, an_wording).
+    Expect knows(party, d_wording_style).
+    Play "^Into the Sovereign Mutual's life-office", "Lay the Oakes policy before Cray".
+    Play "=+1".
+    Expect measure an_status(party) = 2.
+    Expect measure arc(cray) = 0.
+    Expect measure regard(sovereign) = 1.
+    Play "=330".
+    Expect measure an_status(party) = 2.
+    Play "^Out to Annuitants", "^To the head of the catacomb stair", "Remind Wragg what you did".
+    Expect sextonLeave(party).
+  }
+
+  Spec sends_reader_who_cannot "sends a reader who cannot make the clause out to Mr Tarbuck, who can" seed read-a1 with warrior, warrior, warrior {
+    Play licensed, "^Into the Sovereign Mutual's life-office", "Look for the Oakes policy".
+    Play "^Out to Annuitants", "Read the Oakes policy through".
+    Expect not knows(party, an_wording).
+    Expect an_read_failed(party).
+    Play "^Into the Mortmain almshouse", "Hand Mr Tarbuck the policy".
+    Expect knows(party, an_wording).
+    Expect knows(party, d_wording_style).
+  }
+
+  Spec puts_forged_certificate_file "puts a forged certificate on the file, and pays for it on the sixth day" seed forge-a1 with bard, mage, cleric {
+    Play row, "^Into the Sovereign Mutual's life-office", "Fill in a spoiled certificate".
+    Expect measure an_status(party) = 3.
+    Expect an_forged(party).
+    Play "=330".
+    Expect measure an_status(party) = 3.
+    Play "=865".
+    Expect measure an_status(party) = 4.
+    Expect an_slighted_sovereign(party).
+  }
+
+  Spec has_forgery_that_cray "has a forgery that Cray sees through bring Monday forward" seed forge-a2 with warrior, warrior, warrior {
+    Play row, "^Into the Sovereign Mutual's life-office", "Fill in a spoiled certificate".
+    Expect measure an_status(party) = 4.
+    Expect an_slighted_cray(party).
+  }
+
+  Spec buys_quarter_bonus_larger "buys a quarter with a bonus larger than the denial, and gets a Cray who cannot be asked to tea" seed an-bonus with warrior, warrior, warrior {
+    Play row.
+    Mark quantity(party, gold).
+    Play "^Into the Sovereign Mutual's life-office", "Offer Cray ten coin".
+    Expect measure quantity(party, gold) = 10 less.
+    Expect measure an_status(party) = 3.
+    Expect measure arc(cray) = 1.
+    Expect an_bought(party).
+    Expect an_slighted_sovereign(party).
+    Expect no choice "take tea with Mrs Oakes".
+    Play "=865".
+    Expect measure an_status(party) = 4.
+  }
+
+  Spec shames_cray_dayroom_has "shames Cray in the day-room, and has an enemy for it" seed shame-a6 with bard, mage, cleric {
+    Play row, "=296", "^Into the Mortmain almshouse", "read the stop aloud".
+    Expect an_shamed(party).
+    Expect measure an_status(party) = 3.
+    Expect an_slighted_cray(party).
+    Play "=313", "^Out to Annuitants", "^Into the Sovereign Mutual's life-office".
+    Expect told "tearing a form into very small pieces".
+    Expect no choice "Offer Cray ten coin".
+  }
+
+  Spec has_shaming_that_fails "has a shaming that fails leave the seven looking at you, and the stop to fall" seed shame-a1 with warrior, warrior, warrior {
+    Play row, "=296", "^Into the Mortmain almshouse", "read the stop aloud".
+    Expect an_shame_failed(party).
+    Expect measure an_status(party) = 0.
+    Play "=313".
+    Expect measure an_status(party) = 4.
+  }
+
+  Spec gives_cray_proof_has "gives Cray the proof he has been waiting for, and the seven lose their stove" seed an-expose with warrior, warrior, warrior {
+    Play row, "^Into the Mortmain almshouse", "Share your rations", "who looks after Mrs Oakes".
+    Play "^Out to Annuitants", "^Into the Sovereign Mutual's life-office", "Give Cray the proof".
+    Expect measure an_status(party) = 6.
+    Expect measure regard(sovereign) = 1.
+    Play "^Out to Annuitants", "^Into the Mortmain almshouse", "keep a hearth lit".
+    Expect not keeper(mort).
+    Expect told "no hearth in this house".
+    Expect an_wragg_cross(party).
+    Play "^Out to Annuitants", "^To the head of the catacomb stair".
+    Expect no choice "Promise Wragg|Remind Wragg".
+  }
+
+  Spec lets_monday_fall_company "lets Monday fall on a company that is elsewhere, and takes the stop off when it comes back with the wording" seed read-a2 with bard, mage, cleric {
+    Play licensed, "=313".
+    Expect measure an_status(party) = 4.
+    Play "^Into the Sovereign Mutual's life-office", "Look for the Oakes policy".
+    Play "^Out to Annuitants", "Read the Oakes policy through".
+    Expect told "ANNUITY CEASED".
+    Play "^Into the Sovereign Mutual's life-office", "Lay the Oakes policy before Cray".
+    Play "=+1".
+    Expect measure an_status(party) = 5.
+    Play "^Out to Annuitants", "^Into the Mortmain almshouse", "keep a hearth lit".
+    Expect keeper(mort).
+  }
+
+  Spec opens_oakes_key_company "opens to the Oakes key, for a company the Oakes women trust" seed an-key with warrior, warrior, warrior {
+    Play row, "^Into the Mortmain almshouse", "Share your rations", "who looks after Mrs Oakes".
+    Play "^Out to Annuitants", "^Into the Oakes cottage", "Tell her you know", "Ask whether the Oakes vault".
+    Play "^Out to Annuitants", "^To the head of the catacomb stair", "Say the sixth Mrs Oakes".
+    Expect state(an_grate, open).
+    Expect an_lawful(party).
+  }
+}

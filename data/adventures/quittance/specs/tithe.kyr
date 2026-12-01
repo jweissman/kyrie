@@ -1,0 +1,30 @@
+// Ported from test/quittance-tithe.test.ts (scripts/spec-port.ts).
+Module quittance_tithe_specs "Quittance: the Receipt, the rhyme, and the Great Tithe" {
+  Spec fades_receipt_day_every "fades the Receipt by the day, on every visit" seed receipt {
+    Play honest, "^To the Brokers", "^To Policy Row", "^To the court of the Old Exchange".
+    Expect knows(party, d_bell_rule).
+    Expect state(receipt, full).
+    Play "=day 5 12:00".
+    Expect state(receipt, fading).
+    Play "=day 8 12:00".
+    Expect state(receipt, faint).
+    Expect told "RECEIVED OF THE CITY".
+  }
+
+  Spec sings_days_line_brick "sings the day's line in Brick Lane" seed rhyme {
+    Play honest, "=10:00", "^To Brick Lane".
+    Expect told "Nine for the Offices".
+  }
+
+  Spec puts_six_men_oil "puts six men with oil in the Cinder Ward on Reckoning night, who can be turned by the people there" seed tithe {
+    Play "^To the foot of the outer wall", "Pay the gap boys", "=day 9 22:50", ">quittance__cinder_ward".
+    Expect tithePrepared(city).
+    Expect at(tithe_burners, cinder_ward).
+    Expect choice "Call the Ward out of its houses".
+    Play "Call the Ward out of its houses".
+    Expect titheEvacuated(party).
+    Play "=day 9 23:58", "=+4".
+    Expect burned(cinder_ward).
+    Expect measure casualties(city) = 50.
+  }
+}

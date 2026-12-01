@@ -1,0 +1,231 @@
+// Ported from test/quittance-markstreet.test.ts (scripts/spec-port.ts).
+Module quittance_markstreet_specs "Mark Street" {
+  Spec opens_ten_front_company "opens at ten, in front of a company that walks up Brick Lane, and the Slate and the street both say so" seed quittance {
+    Play lane.
+    Expect state(ms_house, ms_whole).
+    Play "=12".
+    Expect state(ms_house, ms_alight).
+    Expect knows(party, ms_alarm).
+    Expect at(garrity, mark_street).
+    Expect at(tobias, mark_street).
+    Expect at(ms_mate, mark_street).
+    Expect at(ms_mrs, mark_street).
+  }
+
+  Spec company_policy_row_ten "a company in Policy Row at ten reads the claim on the Slate and the boy in the plaza, and can still come in time" seed quittance {
+    Play slip, "=13".
+    Expect told "Phoenix bell".
+    Expect knows(party, ms_alarm).
+    Play "^Out to Policy Row", "^Into the Bell & Slip".
+    Expect knows(party, ms_claim).
+    Play "^Out to Policy Row", "^To the Brokers", "^To Gate Plaza", "^To Brick Lane", "^To Mark Street".
+    Expect state(ms_house, ms_alight).
+  }
+
+  Spec street_talks_mrs_peascod "the street talks: Mrs Peascod, the children, the surveyor, the Lamprey's mate, and a Captain who will not be argued with (the first life)" seed quittance {
+    Play honest, "^Into the Wayward Hen", "Ask Mrs Pudsey if anything is happening in the Brickfields".
+    Expect told "ask them about the book".
+    Play "^Out to Gate Plaza", "^To Brick Lane", "^To Mark Street", "=12".
+    Play "Ask Mr Tapley about the plate".
+    Expect knows(party, ms_nailed_wrong).
+    Play "Ask Mr Tapley to say so to the captains".
+    Play "Ask Mrs Peascod whose cover".
+    Expect knows(party, ms_lamprey_cover).
+    Play "Ask Mrs Peascod why she is holding the clock", "Ask the children what they have saved".
+    Play "Ask Mate Marchbanks what the Lamprey says about the mark", "Ask Mate Marchbanks what would send the Lamprey home".
+    Play "Put it to Captain Garrity".
+    Expect measure arc(garrity) = 0.
+    Expect state(ms_house, ms_alight).
+  }
+
+  Spec street_talks_mrs_peascod_2 "the street talks: Mrs Peascod, the children, the surveyor, the Lamprey's mate, and a Captain who will not be argued with (the second life)" seed quittance {
+    Play honest, ">quittance__salvor_yard", "Ask Master Voakes what the Salvors take".
+    Expect told "a case you do not ask about".
+  }
+
+  Spec bucketline_brawn_saves_most "the bucket-line (brawn) saves most of the house in the Phoenix's favour, wrongly: the family is paid by nobody" seed quittance with warrior, warrior, warrior {
+    Play fire, yard, "Take the head of the bucket-line".
+    Expect ms_v_buckets(ms_nine).
+    Expect state(ms_house, ms_saved).
+    Expect ms_precedent_mark(party).
+    Expect ms_unpaid(party).
+    Expect not ms_paid(ms_nine).
+    Expect not ms_rule(party).
+    Expect measure regard(phoenix) = 2.
+    Expect measure regard(brigades) = 1.
+    Expect tobiasWilling(party).
+    Expect at(garrity, drill_yard).
+    Expect at(ms_mrs, ms_kitchen).
+    Expect measure arc(garrity) = 0.
+  }
+
+  Spec any_hands_can_pass "any hands can pass buckets: a plain company saves less of the house" seed quittance with ranger, ranger, ranger {
+    Play fire, yard.
+    Expect no choice "Take the head of the bucket-line".
+    Play "Form a bucket-line".
+    Expect ms_v_buckets(ms_nine).
+    Expect ms_tier(ms_nine) >= 2.
+    Expect state(ms_house, ms_saved).
+    Expect state(ms_plate, ms_bird).
+  }
+
+  Spec company_that_absent_finds "a company that is absent finds Mark Street burned, the family at the Pargeters', and Tobias with blankets" seed quittance {
+    Play lane, "=26".
+    Expect state(ms_house, ms_gutted).
+    Expect ms_v_none(ms_nine).
+    Expect ms_burned(party).
+    Expect at(ms_mrs, pargeter_front).
+    Expect at(garrity, drill_yard).
+    Expect not tobiasWilling(party).
+    Play "^To Mark Street".
+    Expect told "blankets".
+  }
+
+  Spec family_carried_out_into "a family carried out into the yard: the contents are saved though the house is lost, and Tobias is grateful" seed quittance {
+    Play fire, yard, "Carry the Peascods".
+    Expect ms_contents(ms_nine).
+    Play "=+14".
+    Expect state(ms_house, ms_gutted).
+    Expect tobiasWilling(party).
+    Play "^To Mark Street", "^To Brick Lane", "^To Dyers. Alley", "^Into the Pargeter", "Ask Tobias Pargeter to come along".
+    Expect willing(tobias, party).
+  }
+
+  Spec third_certification_asked_not "the Third Certification: asked, not argued, the book from the front room, both brigades, the Mark Street Rule" seed quittance {
+    Play markstreet_licensed.
+    Play "Put it to Captain Garrity".
+    Expect measure arc(garrity) = 0.
+    Expect no choice "Certify a third thing".
+    Play "Tell Captain Garrity that you are not here to order her".
+    Expect measure arc(garrity) = 1.
+    Play "Elen goes first", "Take the Peascods. policy-book", "^Out to Mark Street", "Read the Peascods".
+    Expect knows(party, ms_proof).
+    Play "Certify a third thing".
+    Expect ms_v_third(ms_nine).
+    Expect ms_rule(party).
+    Expect ms_paid(ms_nine).
+    Expect measure ms_tier(ms_nine) = 2.
+    Expect state(ms_house, ms_half).
+    Expect measure regard(lamprey) = 1.
+    Expect measure regard(brigades) = 2.
+    Expect tobiasWilling(party).
+    Play "^Into Number Nine", "^To the kitchen of Number Nine", "Ask Mrs Peascod whether she would say", "^To the front room", "^Out to Mark Street".
+    Expect witness(ms_mrs).
+    Play "^To Brick Lane", "^To the fire-house yard".
+    Expect told "two fingers to her helmet".
+    Play "Ask Captain Garrity what the Office makes of the certification".
+  }
+
+  Spec certifying_mark_false_ask "certifying the mark false (no ask): the Lamprey wins, Garrity is shamed, and she cannot be asked after" seed quittance {
+    Play markstreet_licensed, "Elen goes first", "Take the Peascods. policy-book", "^Out to Mark Street", "Read the Peascods".
+    Expect no choice "Certify a third thing".
+    Play "Certify the mark false".
+    Expect ms_v_lamprey(ms_nine).
+    Expect ms_garrity_shamed(party).
+    Expect ms_paid(ms_nine).
+    Expect not ms_rule(party).
+    Expect measure regard(lamprey) = 2.
+    Expect measure regard(phoenix) = 0.
+    Expect measure arc(garrity) = 0.
+  }
+
+  Spec book_can_had_back "the book can be had by the back (brawn at the kitchen door) or from Tobias, who loses his eyebrows for it (the first life)" seed quittance with warrior, warrior, warrior {
+    Play fire, yard, "Put your shoulder to the kitchen door", "^Into Number Nine, Mark Street by the kitchen door", "^To the front room", "Take the Peascods. policy-book".
+    Expect choice "Read the Peascods".
+  }
+
+  Spec book_can_had_back_2 "the book can be had by the back (brawn at the kitchen door) or from Tobias, who loses his eyebrows for it (the second life)" seed quittance with ranger, ranger, ranger {
+    Play fire, "Ask Tobias Pargeter to run in at the front".
+    Expect choice "Read the Peascods".
+    Expect ms_book_taken(ms_nine).
+  }
+
+  Spec pulling_plate_stealth_both "pulling the plate (stealth): both brigades stand down and the Salvors come for a third" seed d with thief, thief, thief {
+    Play fire, "Prise the gilt bird".
+    Expect state(ms_plate, ms_bare).
+    Play "=+4".
+    Expect ms_v_salvors(ms_nine).
+    Expect ms_unpaid(party).
+    Expect ms_slighted_brigades(party).
+    Expect measure regard(brigades) = 0.
+    Expect not tobiasWilling(party).
+    Expect at(ms_quennell, salvor_yard).
+  }
+
+  Spec swapping_plate_neighbours_fish "swapping the plate for the neighbour's fish: the Lamprey saves it, Garrity says a mark is a mark" seed b with thief, thief, thief {
+    Play fire, "Swap Number Ten".
+    Expect state(ms_plate, ms_fish).
+    Expect ms_v_lamprey(ms_nine).
+    Expect ms_swapped(party).
+    Expect not ms_garrity_shamed(party).
+    Expect ms_paid(ms_nine).
+    Expect measure regard(lamprey) = 1.
+  }
+
+  Spec stealth_check_that_fails "a stealth check that fails draws both captains on the company, and costs time and the brigades' regard" seed quittance with thief, thief, thief {
+    Play fire, "Prise the gilt bird".
+    Expect state(ms_plate, ms_bird).
+    Expect ms_caught(party).
+    Expect no choice "Prise the gilt bird".
+    Expect no choice "Swap Number Ten".
+  }
+
+  Spec coin_lampreys_mate_sends "coin to the Lamprey's mate sends the Lamprey home: the Phoenix saves it, the Lamprey are slighted" seed quittance with ranger, ranger, ranger {
+    Play fire, "Ask Mate Marchbanks what would send the Lamprey home", "Press eight coin".
+    Expect ms_v_phoenix(ms_nine).
+    Expect measure quantity(party, gold) = 7.
+    Expect ms_slighted_lamprey(party).
+    Expect ms_precedent_mark(party).
+    Expect not ms_paid(ms_nine).
+    Expect ms_tier(ms_nine) >= 2.
+  }
+
+  Spec offered_coin_captain_garrity "offered coin, Captain Garrity is insulted and cannot be asked until she has been begged pardon, then she can" seed quittance {
+    Play fire, "Slip Captain Garrity ten coin".
+    Expect ms_g_insulted(party).
+    Expect no choice "Tell Captain Garrity that you are not here to order her".
+    Play "Beg Captain Garrity's pardon".
+    Expect choice "Tell Captain Garrity that you are not here to order her".
+    Play "Tell Captain Garrity that you are not here to order her".
+    Expect measure arc(garrity) = 1.
+  }
+
+  Spec intimidating_mate_warrior_moves "intimidating the mate (warrior) moves him, a failure makes the Lamprey an enemy (the first life)" seed c with warrior, warrior, warrior {
+    Play fire, "Tell Mate Marchbanks what the Lamprey's pump".
+    Expect ms_v_phoenix(ms_nine).
+    Expect measure regard(lamprey) = 0.
+    Expect ms_slighted_lamprey(party).
+  }
+
+  Spec intimidating_mate_warrior_moves_2 "intimidating the mate (warrior) moves him, a failure makes the Lamprey an enemy (the second life)" seed quittance with warrior, warrior, warrior {
+    Play fire, "Tell Mate Marchbanks what the Lamprey's pump".
+    Expect not ms_v_phoenix(ms_nine).
+    Expect state(ms_house, ms_alight).
+    Expect ms_slighted_lamprey(party).
+  }
+
+  Spec asked_nothing_done_garrity "asked, and nothing done: Garrity has been moved but the house still burns, and she says so after" seed quittance {
+    Play fire, "Tell Captain Garrity that you are not here to order her", "=+14".
+    Expect measure arc(garrity) = 1.
+    Expect state(ms_house, ms_gutted).
+    Expect ms_v_none(ms_nine).
+    Expect not ms_rule(party).
+    Expect not tobiasWilling(party).
+  }
+
+  Spec arriving_after_has_burned "arriving after it has burned: the claim can still be settled from the ash, with Garrity asked, for the Rule if not the house" seed quittance {
+    Play "^To the Declarations Hall", "Declare yourselves truthfully", "^Out to Gate Plaza", "^To the Brokers", "^To Policy Row", "^Into the Bell & Slip", "?Take out an adjuster", "^Out to Policy Row", "^To the Brokers", "^To Gate Plaza", "^To Brick Lane", "=40".
+    Expect state(ms_house, ms_gutted).
+    Play "^To Mark Street", "^Into Number Nine".
+    Play "Take the Peascods. policy-book", "^Out to Mark Street", "Read the Peascods".
+    Expect knows(party, ms_proof).
+    Play "^To Brick Lane", "^To the fire-house yard".
+    Expect no choice "Certify the dead house after the fact".
+    Play "Ask Captain Garrity, as a favour, to put her name".
+    Expect measure arc(garrity) = 1.
+    Play "Certify the dead house after the fact".
+    Expect ms_rule(party).
+    Expect ms_paid(ms_nine).
+    Expect not ms_unpaid(party).
+  }
+}

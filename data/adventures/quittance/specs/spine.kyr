@@ -1,0 +1,64 @@
+// Ported from test/quittance-spine.test.ts (scripts/spec-port.ts).
+Module quittance_spine_specs "Quittance: the Tables Room" {
+  Spec shows_her_curves_company "shows her curves to a company that brings a good pencil, and she will be stood beside" seed quittance {
+    Play honest, "^Into the Policy Booths", "Buy.*steel pencil", "^Out to Gate Plaza", "^To the Brokers", "^To Policy Row", "^Into Phoenix House", "^To the Tables Room".
+    Expect not knows(party, d_tables_paradox).
+    Play "Give Miss Pettifer a new steel pencil".
+    Expect knows(party, d_tables_paradox).
+    Expect measure pettiferTrust(pettifer) = 2.
+    Play "Promise to stand beside her".
+    Expect measure arc(pettifer) = 1.
+    Expect witness(pettifer).
+    Play "Ask Cornelia Pettifer to join the company".
+    Expect travelsWith(pettifer, party).
+  }
+
+  Spec will_not_tell_company "will not tell a company that did not bring a pencil or the wit to count" seed quittance {
+    Play toTables, "Ask Miss Pettifer what she is drawing".
+    Expect not knows(party, d_tables_paradox).
+    Expect told "one pencil".
+  }
+
+  Spec employs_company_writ_twenty "employs the company, with a writ and twenty coin, and the Wards will notice" seed quittance {
+    Play toPhoenix.
+    Mark quantity(party, gold).
+    Play "Ask Ottoline what the Phoenix wants", "Accept the Phoenix.s commission".
+    Expect employed(party).
+    Expect measure quantity(party, gold) = 20 more.
+    Expect carries(party, writ_item).
+  }
+
+  Spec meets_prewitt_who_not "meets Prewitt, who is not moved by the shawl until he is asked about it" seed quittance {
+    Play toPhoenix, "^To the Chief Underwriter", "Give your names".
+    Expect knows(party, d_prewitt_met).
+    Play "Ask whose shawl it is".
+    Expect shawlAsked(party).
+    Expect measure arc(prewitt) = 0.
+  }
+
+  Spec hardens_him_threatened_list "hardens him if he is threatened with the list" seed quittance {
+    Play toPhoenix, "^To the Chief Underwriter".
+    Expect no choice "Tell Prewitt you will put his list on the Slate".
+  }
+
+  Spec has_coal_that_wants "has a coal that wants kindling, a lintel that wants scrubbing, and an old man who says one line" seed quittance {
+    Play honest, "^Into the Policy Booths", "Buy.*kindling", "^Out to Gate Plaza", "^To the Brokers", "^To Policy Row", "^To Surety Hill", "^Into Hearn", "^To the hearth-room".
+    Play "Ask whom he takes you for".
+    Expect measure lucidUntil(auberon) = 0.
+    Play "Feed the old man.s coal a bundle of kindling".
+    Expect measure arc(auberon) = 1.
+    Play "Ask about Honora".
+    Expect knows(party, d_fire_is_real).
+    Play "Ask him to say the Return".
+    Expect knows(party, d_return_1).
+    Play "Scrub the soot from the lintel".
+    Expect knows(party, d_return_2).
+    Expect not returnLearned(party).
+  }
+
+  Spec keeps_its_coal_from "keeps its coal from a company with nothing to feed it" seed quittance {
+    Play toHearth.
+    Expect no choice "Feed the old man".
+    Expect no choice "Ask about Honora".
+  }
+}

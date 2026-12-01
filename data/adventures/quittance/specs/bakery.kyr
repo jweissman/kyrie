@@ -1,0 +1,163 @@
+// Ported from test/quittance-bakery.test.ts (scripts/spec-port.ts).
+Module quittance_bakery_specs "The Bakery Inspection" {
+  Spec found_lane_its_smell "is found in the lane by its smell, in the shop by its notice, and on the Slate by its claim (the first life)" seed quittance {
+    Play honest, "^To Brick Lane", "^Into Tolliver".
+    Expect told "warm bread smell".
+    Expect knows(party, bk_survey).
+  }
+
+  Spec found_lane_its_smell_2 "is found in the lane by its smell, in the shop by its notice, and on the Slate by its claim (the second life)" seed quittance {
+    Play slip.
+    Expect knows(party, bk_claim).
+  }
+
+  Spec fixing_flue_pattern_trapwork "fixing the flue to the pattern (trapwork) passes the survey and puts the Lent coal out, the cost is felt after" seed e with thief, thief, thief {
+    Play bakehouse, "Take out the old damper and bring the flue to the Ordinance".
+    Expect bk_pass(bk_bakery).
+    Expect bk_coal_dead(bk_bakery).
+    Expect bk_flue_fixed(party).
+    Expect state(bk_oven, bk_cold).
+    Expect told "quiet".
+    Play "=312".
+    Expect bk_judged(bk_bakery).
+    Expect not bk_failed(bk_bakery).
+    Expect not coalSource(bakehouse).
+    Expect not keeper(brick).
+    Play "Share a ration with Old Mother Tolliver".
+    Expect knows(party, d_oven_coal).
+    Play "Tell Gwen Tolliver what the line over her oven says".
+    Expect bk_coal_dead(bk_bakery).
+    Play "=330".
+    Play "Ask Gwen Tolliver how the oven is".
+    Play "^To Tolliver.s shop", "^To Tolliver.s bakehouse".
+    Play "=570".
+    Expect bk_flash_told(bk_bakery).
+  }
+
+  Spec same_fix_brawn_sledge "the same fix by brawn, with a sledge, and a failed fix that wrecks the flue and leaves the other doors open (the first life)" seed quittance with warrior, warrior, warrior {
+    Play bakehouse, "Break out the old throat with a sledge".
+    Expect bk_coal_dead(bk_bakery).
+  }
+
+  Spec same_fix_brawn_sledge_2 "the same fix by brawn, with a sledge, and a failed fix that wrecks the flue and leaves the other doors open (the second life)" seed quittance with thief, thief, thief {
+    Play bakehouse, "Take out the old damper".
+    Expect bk_flue_wrecked(bk_bakery).
+    Expect not bk_pass(bk_bakery).
+    Expect not bk_coal_dead(bk_bakery).
+    Expect no choice "Take out the old damper".
+    Expect choice "Spend the morning at the ovens".
+    Expect told "soot".
+    Play "^To Tolliver.s shop", "^To Tolliver.s bakehouse".
+    Play "=312".
+    Expect bk_failed(bk_bakery).
+  }
+
+  Spec line_can_read_lore "the line can be read by lore, by rites, or had from the old woman for a shared ration (the first life)" seed quittance with mage, mage, mage {
+    Play bakehouse, "Wipe the soot from the line".
+    Expect knows(party, d_oven_coal).
+    Expect knows(party, d_lent_coal).
+  }
+
+  Spec line_can_read_lore_2 "the line can be read by lore, by rites, or had from the old woman for a shared ration (the second life)" seed a with cleric, cleric, cleric {
+    Play bakehouse, "Lay a hand on the stone under the line".
+    Expect knows(party, d_oven_coal).
+  }
+
+  Spec line_can_read_lore_3 "the line can be read by lore, by rites, or had from the old woman for a shared ration (the third life)" seed j with mage, mage, mage {
+    Play bakehouse, "Wipe the soot from the line".
+    Expect not knows(party, d_oven_coal).
+    Expect choice "Wipe the soot".
+  }
+
+  Spec line_can_read_lore_4 "the line can be read by lore, by rites, or had from the old woman for a shared ration (the fourth life)" seed quittance with ranger, ranger, ranger {
+    Play bakehouse.
+    Expect no choice "Wipe the soot".
+    Expect no choice "Lay a hand on the stone".
+    Play "Share a ration with Old Mother Tolliver".
+    Expect knows(party, d_oven_coal).
+    Expect knows(party, d_lent_coal).
+  }
+
+  Spec cooking_gwen_handing_inspector "cooking with Gwen and handing the Inspector a hot loaf passes it with the coal alive, then Gwen is told, and trusts the company with the Night" seed quittance with ranger, ranger, ranger {
+    Play bakehouse, "Ask Gwen Tolliver what the Inspector is like".
+    Expect knows(party, bk_bread_hint).
+    Play "Spend the morning at the ovens".
+    Expect bk_bread(party).
+    Expect measure quantity(party, gold) = 12.
+    Play "=306".
+    Expect at(bk_gudgeon, bakehouse).
+    Play "Hand Mr Gudgeon a hot loaf".
+    Expect bk_pass(bk_bakery).
+    Expect bk_by_bread(party).
+    Play "=312".
+    Expect bk_judged(bk_bakery).
+    Expect not bk_coal_dead(bk_bakery).
+    Expect at(bk_gudgeon, phoenix_floor).
+    Play "Ask Gwen Tolliver where she learned to bank a fire".
+    Expect knows(party, d_lent_coal).
+    Play "Share a ration with Old Mother Tolliver".
+    Play "Tell Gwen Tolliver what the line over her oven says".
+    Expect bk_trusted(party).
+    Expect coalSource(bakehouse).
+    Expect keeper(brick).
+    Play "^To Tolliver.s shop", "^To Tolliver.s bakehouse".
+    Expect told "YOURS".
+  }
+
+  Spec told_without_having_helped "told without having helped, Gwen asks what the company wants for it, and nothing is lit for the Night" seed quittance with mage, mage, mage {
+    Play bakehouse, "Wipe the soot from the line", "Tell Gwen Tolliver what the line over her oven says".
+    Expect told "what is it you".
+    Expect not bk_trusted(party).
+    Expect not coalSource(bakehouse).
+  }
+
+  Spec twelve_coin_margin_passes "twelve coin in the margin passes it too, and Mr Gudgeon writes the sum down" seed quittance with ranger, ranger, ranger {
+    Play honest, "^To Brick Lane", "^To Gate Plaza", "^To the Brokers", "^To Policy Row", "^Into Phoenix House", "Slip Mr Gudgeon twelve coin".
+    Expect bk_pass(bk_bakery).
+    Expect bk_bribed_gudgeon(party).
+    Expect measure quantity(party, gold) = 3.
+    Expect not bk_coal_dead(bk_bakery).
+  }
+
+  Spec left_alone_oven_fails "left alone, the oven fails at noon, the cover lapses at midnight, the Phoenix takes down its bird, and the bakery stands on its coal" seed quittance {
+    Play bakehouse, "=312".
+    Expect bk_failed(bk_bakery).
+    Expect told "The cover lapses".
+    Play "=386".
+    Expect bk_lapsed(bk_bakery).
+    Expect not bk_coal_dead(bk_bakery).
+    Play "^To Tolliver.s shop".
+    Play "=570".
+    Expect not bk_flash_told(bk_bakery).
+    Play "^Out to Brick Lane".
+  }
+
+  Spec lapse_can_answered_after "a lapse can be answered after the fact only until midnight: a reprieve between the survey and the lapse, nothing after (the first life)" seed quittance with ranger, ranger, ranger {
+    Play bakehouse, "Spend the morning at the ovens", "=312".
+    Expect bk_failed(bk_bakery).
+    Play "^To Tolliver.s shop", "^Out to Brick Lane", "^To Gate Plaza", "^To the Brokers", "^To Policy Row", "^Into Phoenix House", "Hand Mr Gudgeon a hot loaf".
+    Expect bk_pass(bk_bakery).
+    Expect bk_reprieved(bk_bakery).
+    Play "=390".
+    Expect not bk_lapsed(bk_bakery).
+    Expect no choice "Hand Mr Gudgeon a hot loaf".
+  }
+
+  Spec lapse_can_answered_after_2 "a lapse can be answered after the fact only until midnight: a reprieve between the survey and the lapse, nothing after (the second life)" seed quittance with ranger, ranger, ranger {
+    Play bakehouse, "Spend the morning at the ovens", "=390".
+    Expect bk_lapsed(bk_bakery).
+    Play "^To Tolliver.s shop", "^Out to Brick Lane", "^To Gate Plaza", "^To the Brokers", "^To Policy Row", "^Into Phoenix House".
+  }
+
+  Spec after_lapse_company_can "after the lapse the company can nail one of Ma Gedge's plates over the door: a mark of one's own" seed quittance with ranger, ranger, ranger {
+    Play honest, "^To Brick Lane", "^To Dyers. Alley", "Ask Mr Dabney what he is hunting", "^Into the die-works", "Warn Ma Gedge".
+    Expect fg_trusted(party).
+    Play "Buy a finished bird".
+    Expect no choice "Nail one of Ma Gedge".
+    Play "=390", "^Out to Dyers. Alley", "^To Brick Lane", "^Into Tolliver".
+    Expect bk_lapsed(bk_bakery).
+    Play "Nail one of Ma Gedge".
+    Expect bk_own_mark(party).
+    Expect told "correct to the last feather".
+  }
+}

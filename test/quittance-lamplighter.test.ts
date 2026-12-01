@@ -16,26 +16,6 @@ const L = (j: any, id: string) => City.state(j, id, 'lit');
 const done = (j: any, ...rels: string[]) => rels.forEach(r => expect(City.has(j, r, 'hob')).toBe(true));
 
 describe('Quittance: the Lamplighter\'s Round', () => {
-  it('finds Hob on Foundry Row at dusk, and not by day', async () => {
-    const j = await City.start();
-    await j.play(...row);
-    expect(j.find('Talk to Hob')).toBeUndefined();
-    await j.play('=day 1 17:00');
-    expect(j.find('Talk to Hob')).toBeDefined();
-    expect(City.pages(j)).toContain('old man');
-    await j.play('=day 1 21:00');
-    expect(j.find('Talk to Hob')).toBeUndefined();
-  }, 120000);
-
-  it('is chalked on the Slate and also met in the street', async () => {
-    const j = await City.start();
-    await j.play(...City.slip, '=day 1 09:00');
-    await j.play('^Wait a while');
-    expect(City.knows(j, 'll_claim')).toBe(true);
-    const k = await City.start();
-    await k.play(...row, '=day 1 17:00', 'Talk to Hob Tansy', 'what he is doing with that pole');
-    expect(City.knows(k, 'll_claim')).toBe(true);
-  }, 120000);
 
   it('walks the round with Hob, lights all four, and the company sees the pilots breathe in step', async () => {
     const j = await City.start();
@@ -52,50 +32,7 @@ describe('Quittance: the Lamplighter\'s Round', () => {
     expect(City.said(j)).toContain('all of them are lit again, together');
   }, 180000);
 
-  it('does not teach the pilots when the company is not there to see the breath', async () => {
-    const j = await City.start();
-    await j.play(...row, '=day 2 17:00', ...walk, ...round);
-    await j.play('>quittance__brick_lane');
-    await j.play('=+12');
-    expect(City.knows(j, 'd_pilots_step')).toBe(false);
-    await j.play('>quittance__foundry_row', ...breath);
-    expect(City.knows(j, 'd_pilots_step')).toBe(true);
-  }, 180000);
-
-  it('puts out the lamps at dawn, so that the Round is a thing done at dusk', async () => {
-    const j = await City.start();
-    await j.play(...row, '=day 2 17:00', ...walk, ...round, ...breath, '=day 3 09:00');
-    expect(City.state(j, 'll_lamp_t', 'ready')).toBe(true);
-    expect(City.state(j, 'll_lamp_s', 'ready')).toBe(true);
-  }, 180000);
-
-  it('lets Hob tell what he knows only after he has been walked two lamps, and teaches the pilots only on sight', async () => {
-    const j = await City.start();
-    await j.play(...row, '=day 2 17:00', ...walk, 'Ask Hob whether the lamps ever do anything odd');
-    expect(City.has(j, 'll_told', 'hob')).toBe(false);
-    expect(City.said(j)).toContain('Lamps do what lamps do');
-    await j.play('?Take your leave', ...tinkers, ...steps, 'Talk to Hob Tansy', 'what it is he hasn.t said');
-    expect(City.has(j, 'll_told', 'hob')).toBe(true);
-    expect(City.knows(j, 'd_pilots_step')).toBe(false);
-  }, 180000);
-
   describe('the lamps, each its own kind of problem', () => {
-    it('Tinkers\' Court: a mantle, bought', async () => {
-      const j = await City.start();
-      await j.play(...row, '=day 2 17:00', ...walk, '>quittance__round_tinkers');
-      expect(City.state(j, 'll_lamp_t', 'dead')).toBe(true);
-      const gold = City.gold(j);
-      await j.play('Buy a gas mantle', 'Knot a new mantle');
-      expect(City.gold(j)).toBe(gold - 2);
-      expect(City.state(j, 'll_lamp_t', 'ready')).toBe(true);
-    }, 120000);
-    it('Tinkers\' Court: a mantle, found in the Hall\'s locked locker by lockwork', async () => {
-      const j = await City.start();
-      await j.play(...row, '>quittance__lamplighters_hall');
-      expect(City.state(j, 'll_locker', 'locked')).toBe(true);
-      await j.play("Pick the stores locker", '^Take', '>quittance__round_tinkers', 'Knot a new mantle');
-      expect(City.state(j, 'll_lamp_t', 'ready')).toBe(true);
-    }, 120000);
     it('Stokers\' Steps: for the widow, for the pawnbroker, or two lamps at five coin', async () => {
       for (const [label, rel] of [['Swing the Steps lamp to light the stair', 'll_sideSteps'], ['Swing the Steps lamp to light the pawnbroker', 'll_sideShop'], ['Pay the Company for a second bracket', 'll_sideBoth']] as [string, string][]) {
         const j = await City.start();
@@ -120,15 +57,6 @@ describe('Quittance: the Lamplighter\'s Round', () => {
       expect(j.find('Talk both of them into sharing')).toBeUndefined();
       expect(j.find('Swing the Steps lamp to light the stair') !== undefined).toBe(!ok);
     }, 120000);
-    it('Glaziers\' Passage: the lamp will not take the tinder; the shed flame will give a taper', async () => {
-      const j = await City.start();
-      await j.play(...row, '=day 2 17:00', ...walk, '>quittance__round_glaziers', 'Light the corner lamp from the tinder-box');
-      expect(City.state(j, 'll_lamp_g', 'out')).toBe(true);
-      expect(City.has(j, 'll_tinderTried', 'hob')).toBe(true);
-      await j.play("Hold Hob's taper");
-      expect(City.state(j, 'll_lamp_g', 'ready')).toBe(true);
-      expect(City.state(j, 'll_shed', 'given')).toBe(true);
-    }, 120000);
     it('Furnace Wharf: the child is found, and four ways bring her down', async () => {
       for (const step of ['Coax Nan down', 'Climb the ladder', 'Sit by the lamp-house', 'Ask Hob to tell Nan']) {
         const j = await City.start();
@@ -144,16 +72,6 @@ describe('Quittance: the Lamplighter\'s Round', () => {
         if (step.startsWith('Ask Hob')) { expect(City.has(j, 'll_moved', 'hob')).toBe(true); }
       }
     }, 300000);
-    it('will not light a lamp with a child in it', async () => {
-      const j = await City.start();
-      await j.play(...row, '=day 2 17:00', ...walk, '>quittance__round_furnace');
-      expect(j.find('Light the Furnace Wharf lamp')).toBeUndefined();
-    }, 120000);
-    it('will not light a lamp by day', async () => {
-      const j = await City.start();
-      await j.play(...row, '>quittance__round_tinkers', 'Buy a gas mantle', 'Knot a new mantle');
-      expect(j.find('Light the Tinkers')).toBeUndefined();
-    }, 120000);
   });
 });
 

@@ -1,0 +1,127 @@
+// Ported from test/quittance-forger.test.ts (scripts/spec-port.ts).
+Module quittance_forger_specs "The Mark-Forger" {
+  Spec found_three_ways_notice "is found three ways: a notice in the lane, a plate in the Wards, the Slate, and the shop by walking into it (the first life)" seed quittance {
+    Play honest, "^To Brick Lane".
+    Expect told "PAY TWELVE COIN".
+    Expect knows(party, fg_plates).
+  }
+
+  Spec found_three_ways_notice_2 "is found three ways: a notice in the lane, a plate in the Wards, the Slate, and the shop by walking into it (the second life)" seed quittance {
+    Play slip.
+    Expect knows(party, fg_claim).
+  }
+
+  Spec found_three_ways_notice_3 "is found three ways: a notice in the lane, a plate in the Wards, the Slate, and the shop by walking into it (the third life)" seed quittance {
+    Play alley, "^Into the die-works".
+    Expect knows(party, fg_forger).
+    Expect told "fire-pot".
+  }
+
+  Spec found_three_ways_notice_4 "is found three ways: a notice in the lane, a plate in the Wards, the Slate, and the shop by walking into it (the fourth life)" seed quittance {
+    Play honest, ">quittance__salt_lane".
+    Expect told "not quite round".
+  }
+
+  Spec web_doors_seen_salt "the web of doors is seen in Salt Lane once it is made (the first life)" seed quittance {
+    Play warned, "Ask Ma Gedge to show you how a plate is cast".
+    Expect fg_network(party).
+    Play ">quittance__salt_lane".
+    Expect told "Over every fourth door in Salt Lane".
+  }
+
+  Spec web_doors_seen_salt_2 "the web of doors is seen in Salt Lane once it is made (the second life)" seed quittance {
+    Play alley, ">quittance__salt_lane".
+    Expect not told "Over every fourth door".
+  }
+
+  Spec improving_her_marks_lore "improving her marks: a lore check against the true bird, or a mender's file, each adds doors, a failure costs only an hour (the first life)" seed a with bard, bard, bard {
+    Play warned, "Show Ma Gedge what is wrong with her feathers".
+    Expect fg_better(party).
+    Play "Ask Ma Gedge to show you how a plate is cast".
+    Expect measure fg_doors(party) = 20.
+  }
+
+  Spec improving_her_marks_lore_2 "improving her marks: a lore check against the true bird, or a mender's file, each adds doors, a failure costs only an hour (the second life)" seed quittance with bard, bard, bard {
+    Play warned, "Show Ma Gedge what is wrong with her feathers".
+    Expect not fg_better(party).
+    Expect fg_trusted(party).
+  }
+
+  Spec improving_her_marks_lore_3 "improving her marks: a lore check against the true bird, or a mender's file, each adds doors, a failure costs only an hour (the third life)" seed c with cleric, cleric, cleric {
+    Play warned, "Take the file from Ma Gedge".
+    Expect fg_better(party).
+  }
+
+  Spec extortion_pays_fifteen_coin "extortion pays fifteen coin and ends any friendship, a bluff called ends it too (the first life)" seed a with warrior, warrior, warrior {
+    Play alley, "^Into the die-works".
+    Mark quantity(party, gold).
+    Play "Tell Ma Gedge that Mr Dabney would pay".
+    Expect measure quantity(party, gold) = 15 more.
+    Expect fg_extorted(party).
+    Expect fg_hostile(party).
+    Expect no choice "Ask Ma Gedge to show you how a plate is cast".
+  }
+
+  Spec extortion_pays_fifteen_coin_2 "extortion pays fifteen coin and ends any friendship, a bluff called ends it too (the second life)" seed quittance with warrior, warrior, warrior {
+    Play alley, "^Into the die-works".
+    Mark quantity(party, gold).
+    Play "Tell Ma Gedge that Mr Dabney would pay".
+    Expect measure quantity(party, gold) = 0 more.
+    Expect not fg_extorted(party).
+    Expect fg_hostile(party).
+    Expect not fg_network(party).
+    Expect no choice "Warn Ma Gedge".
+  }
+
+  Spec turning_hunter_read_his "turning the hunter: read his face, or ask her ledger, then ask about his sister's door, no raid comes, and he will testify (the first life)" seed c with cleric, cleric, cleric {
+    Play hunt, "Watch Mr Dabney's face".
+    Expect knows(party, fg_sister).
+    Play "Ask Mr Dabney whether the door of his sister's house".
+    Expect fg_turned(party).
+    Expect fg_protected(fg_shop).
+    Expect witness(fg_dabney).
+    Play "=340".
+    Expect not fg_raided(fg_shop).
+    Expect at(fg_gedge, gedge_back).
+    Play "Ask Mr Dabney how the hunt is going".
+    Expect told "three new tinsmiths".
+    Expect no choice "Tell Mr Dabney where the plates are cast".
+  }
+
+  Spec turning_hunter_read_his_2 "turning the hunter: read his face, or ask her ledger, then ask about his sister's door, no raid comes, and he will testify (the second life)" seed quittance with cleric, cleric, cleric {
+    Play hunt, "Watch Mr Dabney's face".
+    Expect not knows(party, fg_sister).
+    Expect no choice "Ask Mr Dabney whether the door of his sister's house".
+  }
+
+  Spec ledger_friend_gives_away "or the ledger of a friend gives away the sister: warned, trusted, shown the Ds" seed quittance {
+    Play warned, "Ask Ma Gedge who her best customers are", "^Out to Dyers. Alley", "Ask Mr Dabney whether the door of his sister's house".
+    Expect fg_turned(party).
+    Expect witness(fg_dabney).
+    Expect at(fg_gedge, gedge_back).
+  }
+
+  Spec warned_left_alone_raid "warned and left alone, the raid at four finds door-knockers and Ma Gedge stays where she is" seed quittance {
+    Play warned, "=340".
+    Expect fg_raid_done(fg_shop).
+    Expect not fg_raided(fg_shop).
+    Expect at(fg_gedge, gedge_back).
+    Expect told "door-knocker".
+  }
+
+  Spec left_entirely_alone_hunter "left entirely alone, the hunter has her by five: the shop is sealed, the cell is a room away, and no network is formed" seed quittance {
+    Play alley, "=340".
+    Expect fg_raided(fg_shop).
+    Expect at(fg_gedge, engine_room).
+    Expect not fg_network(party).
+    Expect told "walked up Brick Lane".
+  }
+
+  Spec why_marks_work_tobias "why the marks work: Tobias Pargeter, who has turned out for plates he wondered about" seed quittance {
+    Play alley, "^Into the Pargeter house".
+    Expect not knows(party, d_marks_work).
+    Play "Ask Tobias Pargeter whether he has ever turned out for a plate".
+    Expect knows(party, d_marks_work).
+    Expect told "You'd be surprised how often".
+  }
+}

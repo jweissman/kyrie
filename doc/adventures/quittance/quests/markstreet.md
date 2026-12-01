@@ -1,6 +1,6 @@
 # Mark Street (`q_markstreet.kyr`, prefix `ms_`)
 
-*Test: `bun test test/quittance-markstreet.test.ts` (18 tests).*
+*Specs: `data/adventures/quittance/specs/markstreet.kyr` (`KYRIE_ADVENTURE=quittance bun test test/adventures.test.ts`).*
 
 ## Premise
 

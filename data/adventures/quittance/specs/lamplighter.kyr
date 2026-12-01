@@ -1,0 +1,82 @@
+// Ported from test/quittance-lamplighter.test.ts (scripts/spec-port.ts).
+Module quittance_lamplighter_specs "Quittance: the Lamplighter's Round" {
+  Spec finds_hob_foundry_row "finds Hob on Foundry Row at dusk, and not by day" seed quittance {
+    Play lamplighter_row.
+    Expect no choice "Talk to Hob".
+    Play "=day 1 17:00".
+    Expect choice "Talk to Hob".
+    Expect told "old man".
+    Play "=day 1 21:00".
+    Expect no choice "Talk to Hob".
+  }
+
+  Spec chalked_slate_also_met "is chalked on the Slate and also met in the street (the first life)" seed quittance {
+    Play slip, "=day 1 09:00".
+    Play "^Wait a while".
+    Expect knows(party, ll_claim).
+  }
+
+  Spec chalked_slate_also_met_2 "is chalked on the Slate and also met in the street (the second life)" seed quittance {
+    Play lamplighter_row, "=day 1 17:00", "Talk to Hob Tansy", "what he is doing with that pole".
+    Expect knows(party, ll_claim).
+  }
+
+  Spec does_not_teach_pilots "does not teach the pilots when the company is not there to see the breath" seed quittance {
+    Play lamplighter_row, "=day 2 17:00", walk, round.
+    Play ">quittance__brick_lane".
+    Play "=+12".
+    Expect not knows(party, d_pilots_step).
+    Play ">quittance__foundry_row", breath.
+    Expect knows(party, d_pilots_step).
+  }
+
+  Spec puts_out_lamps_dawn "puts out the lamps at dawn, so that the Round is a thing done at dusk" seed quittance {
+    Play lamplighter_row, "=day 2 17:00", walk, round, breath, "=day 3 09:00".
+    Expect state(ll_lamp_t, ready).
+    Expect state(ll_lamp_s, ready).
+  }
+
+  Spec lets_hob_tell_what "lets Hob tell what he knows only after he has been walked two lamps, and teaches the pilots only on sight" seed quittance {
+    Play lamplighter_row, "=day 2 17:00", walk, "Ask Hob whether the lamps ever do anything odd".
+    Expect not ll_told(hob).
+    Expect told "Lamps do what lamps do".
+    Play "?Take your leave", tinkers, steps, "Talk to Hob Tansy", "what it is he hasn.t said".
+    Expect ll_told(hob).
+    Expect not knows(party, d_pilots_step).
+  }
+
+  Spec tinkers_court_mantle_bought "Tinkers' Court: a mantle, bought" seed quittance {
+    Play lamplighter_row, "=day 2 17:00", walk, ">quittance__round_tinkers".
+    Expect state(ll_lamp_t, dead).
+    Mark quantity(party, gold).
+    Play "Buy a gas mantle", "Knot a new mantle".
+    Expect measure quantity(party, gold) = 2 less.
+    Expect state(ll_lamp_t, ready).
+  }
+
+  Spec tinkers_court_mantle_found "Tinkers' Court: a mantle, found in the Hall's locked locker by lockwork" seed quittance {
+    Play lamplighter_row, ">quittance__lamplighters_hall".
+    Expect state(ll_locker, locked).
+    Play "Pick the stores locker", "^Take", ">quittance__round_tinkers", "Knot a new mantle".
+    Expect state(ll_lamp_t, ready).
+  }
+
+  Spec glaziers_passage_lamp_will "Glaziers' Passage: the lamp will not take the tinder, the shed flame will give a taper" seed quittance {
+    Play lamplighter_row, "=day 2 17:00", walk, ">quittance__round_glaziers", "Light the corner lamp from the tinder-box".
+    Expect state(ll_lamp_g, out).
+    Expect ll_tinderTried(hob).
+    Play "Hold Hob's taper".
+    Expect state(ll_lamp_g, ready).
+    Expect state(ll_shed, given).
+  }
+
+  Spec will_not_light_lamp "will not light a lamp with a child in it" seed quittance {
+    Play lamplighter_row, "=day 2 17:00", walk, ">quittance__round_furnace".
+    Expect no choice "Light the Furnace Wharf lamp".
+  }
+
+  Spec will_not_light_lamp_2 "will not light a lamp by day" seed quittance {
+    Play lamplighter_row, ">quittance__round_tinkers", "Buy a gas mantle", "Knot a new mantle".
+    Expect no choice "Light the Tinkers".
+  }
+}

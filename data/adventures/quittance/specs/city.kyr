@@ -1,0 +1,10 @@
+// Ported from test/quittance.test.ts (scripts/spec-port.ts).
+Module quittance_city_specs "Quittance" {
+  Spec played_from_road_through "is played from the road, through the Arch, to a licence" seed quittance {
+    Play arrive.
+    Expect at(party, gate_plaza).
+    Play licence.
+    Expect at(party, slip_room).
+    Expect carries(party, licence_card).
+  }
+}

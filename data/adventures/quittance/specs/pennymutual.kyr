@@ -1,0 +1,165 @@
+// Ported from test/quittance-pennymutual.test.ts (scripts/spec-port.ts).
+Module quittance_pennymutual_specs "The Penny Mutual" {
+  Spec chalked_slate_well_said "is chalked on the Slate and, as well, said by the chair of the club in her own hall (the first life)" seed quittance {
+    Play slip.
+    Expect knows(party, pm_claim).
+    Expect knows(party, pt_claim).
+  }
+
+  Spec chalked_slate_well_said_2 "is chalked on the Slate and, as well, said by the chair of the club in her own hall (the second life)" seed quittance {
+    Play gap, hall.
+    Expect knows(party, pm_claim).
+  }
+
+  Spec keeps_peace_instead_she "keeps the peace instead: she comes home, the vote stands, nothing is said of the notice" seed quittance {
+    Play gap, hall, trail, home, "Say only that she has come home".
+    Expect pm_fund_home(party).
+    Expect pm_proud(party).
+    Expect not pm_told_club(party).
+    Expect not pm_rent_strike(wardsfolk).
+    Expect knows(party, d_candlewick_next).
+    Play "Ask the Mutual to keep".
+    Expect keeper(wards).
+    Play "Take your leave", "Talk to Prudence".
+    Expect no choice "whether she will say before the Five".
+    Expect not witness(pm_ouseley).
+    Expect measure regard(wardsfolk) = 2.
+  }
+
+  Spec puts_coin_box_says "puts the coin in the box and says nothing: the fund is home and the club is ashamed" seed quittance {
+    Play gap, "^Into the Penny Mutual", "Talk to Keturah", "what became of the treasurer", "Put fourteen coin into the empty box".
+    Expect pm_fund_home(party).
+    Expect pm_ashamed(party).
+    Expect not pm_proud(party).
+    Expect not pm_loan(party).
+    Play "Ask the Mutual to keep".
+    Expect not keeper(wards).
+    Expect told "not in a position".
+    Expect measure regard(wardsfolk) = 2.
+  }
+
+  Spec trail_that_goes_cold "a trail that goes cold leads to the market: a pie, a story, and the garret" seed b {
+    Play gap, hall, "^Out to Salt Lane", "Follow the cart-grease".
+    Expect not knows(party, pm_garret_known).
+    Expect told "someone will know the rest".
+    Play "=17:00", "^To the Night Market".
+    Play "Talk to Mother Gammidge", "Buy an eel-pie".
+    Expect not knows(party, pm_garret_known).
+    Play "about the Penny Mutual".
+    Expect knows(party, pm_garret_known).
+  }
+
+  Spec company_gap_vouched_has "a company the Gap vouched for has the same from the pie-stall for nothing" seed b {
+    Play gap, hall, "^Out to Salt Lane", "=17:00", "^To the Night Market", "Talk to Mother Gammidge", "about the Penny Mutual".
+    Expect knows(party, pm_garret_known).
+    Expect choice "Buy an eel-pie".
+  }
+
+  Spec stands_over_her_until "stands over her until she hands it over: the fund comes home, but the club is told nothing and she is not a witness" seed quittance {
+    Play garret, "Stand over Prudence".
+    Expect pm_purse(party).
+    Expect pm_cowed(party).
+    Play "Hold the stamped notice".
+    Expect knows(party, d_candlewick_next).
+    Play "^To Salt Lane", "^Into the Penny Mutual", "Talk to Keturah", "Lay the recovered purse".
+    Expect pm_fund_home(party).
+    Expect pm_proud(party).
+    Expect not pm_told_club(party).
+    Expect at(pm_ouseley, pm_garret).
+    Expect not witness(pm_ouseley).
+  }
+
+  Spec when_she_not_frightened "when she is not frightened, nothing is lost but the afternoon" seed c {
+    Play garret, "Stand over Prudence".
+    Expect not pm_purse(party).
+    Expect at(pm_ouseley, pm_garret).
+    Expect choice "While she is out on the stair".
+    Play "While she is out on the stair".
+    Expect pm_robbed(party).
+    Expect choice "Hold the stamped notice".
+  }
+
+  Spec nine_die_board_while "the nine die on the board while the fund is out, three then two then two, and stop when it comes home (the first life)" seed quittance {
+    Play gap, "^Into the Penny Mutual", "Talk to Keturah", "what became of the treasurer".
+    Expect measure pm_dying(wardsfolk) = 9.
+    Play "=day 3 09:00".
+    Expect measure pm_dying(wardsfolk) = 8.
+    Play "Put fourteen coin into the empty box".
+    Expect measure pm_dying(wardsfolk) = 8.
+    Play "=day 7 09:00".
+    Expect measure pm_dying(wardsfolk) = 8.
+    Expect not pm_neglected(party).
+  }
+
+  Spec nine_die_board_while_2 "the nine die on the board while the fund is out, three then two then two, and stop when it comes home (the second life)" seed quittance {
+    Play gap, "=day 7 09:00".
+    Expect measure pm_dying(wardsfolk) = 4.
+    Expect pm_neglected(party).
+  }
+
+  Spec stranger_who_knows_date "a stranger who knows the date of a fire is the one who set it, until the fund is home" seed hat {
+    Play honest, ">quittance__night_market", "=17:00".
+    Play "Talk to Hannah Pennifold", "Buy a stolen clerk.s hat", "^To Salt Lane".
+    Play ">quittance__penny_hall", "Talk to Keturah", "what became of the treasurer", "Take your leave", "^Out to Salt Lane", "Put on the stolen clerk", "Hold the stamped notice".
+    Expect measure regard(wardsfolk) = 0.
+    Play "^Into the Penny Mutual", "Talk to Keturah", "Tell Mrs Trendle that Candlewick".
+    Expect not pm_court_warned(party).
+    Expect pm_disbelieved(party).
+    Expect told "the people who set it".
+    Expect no choice "Tell Mrs Trendle that Candlewick".
+    Play "Put fourteen coin into the empty box".
+    Play "Tell Mrs Trendle that Candlewick".
+    Expect pm_court_warned(party).
+  }
+
+  Spec plain_company_lends_fund "a plain company lends the fund with the dying man on its side: a ration and an hour by the fire" seed quittance {
+    Play honest, ">quittance__penny_hall", "Talk to Keturah".
+    Expect no choice "Offer the Mutual fourteen coin".
+    Play "Talk to Josiah Garrowby", "Give Josiah Garrowby a ration".
+    Expect pm_garrowby_for(party).
+    Play "Offer the Mutual fourteen coin".
+    Expect pm_loan(party).
+    Expect measure regard(wardsfolk) = 2.
+    Play "Ask the Mutual to keep".
+    Expect keeper(wards).
+  }
+
+  Spec plain_company_argues_loan "a plain company argues the loan on one die: a refusal is final, the coin left in the box is not (the first life)" seed quittance {
+    Play honest, ">quittance__penny_hall", "Talk to Keturah", "Argue to Mrs Trendle".
+    Expect pm_loan(party).
+    Expect pm_fund_home(party).
+  }
+
+  Spec plain_company_argues_loan_2 "a plain company argues the loan on one die: a refusal is final, the coin left in the box is not (the second life)" seed c {
+    Play honest, ">quittance__penny_hall", "Talk to Keturah", "Argue to Mrs Trendle".
+    Expect pm_refused_loan(party).
+    Expect not pm_fund_home(party).
+    Expect no choice "Argue to Mrs Trendle".
+    Play "Put fourteen coin into the empty box".
+    Expect pm_ashamed(party).
+  }
+
+  Spec licence_one_lever_deputy "a licence is one lever on the deputy, and costs no coin" seed quittance {
+    Play slip.
+    Expect carries(party, licence_card).
+    Play ">quittance__penny_hall", "Talk to Keturah", "what became of the treasurer", "Take your leave", "^Out to Salt Lane".
+    Mark quantity(party, gold).
+    Play "Show Mr Larkworth an adjuster".
+    Expect knows(party, pm_garret_known).
+    Expect measure quantity(party, gold) = 0 more.
+  }
+
+  Spec clerks_hat_gets_sealed "the clerk's hat gets the sealed form out of the deputy: the stamp seen without meeting the treasurer" seed hat {
+    Play honest, ">quittance__night_market", "=17:00".
+    Play "Talk to Hannah Pennifold", "Buy a stolen clerk.s hat", "^To Salt Lane".
+    Play ">quittance__penny_hall", "Talk to Keturah", "what became of the treasurer", "Take your leave", "^Out to Salt Lane".
+    Expect choice "Put on the stolen clerk".
+    Play "Put on the stolen clerk".
+    Expect choice "Hold the stamped notice".
+    Expect knows(party, pm_garret_known).
+    Expect not knows(party, d_candlewick_next).
+    Play "Hold the stamped notice".
+    Expect knows(party, d_appointed_notice).
+    Expect knows(party, d_candlewick_next).
+  }
+}
