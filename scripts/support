@@ -10,7 +10,7 @@
 #   scripts/support guard                                   the reverts guard, after a rebase
 #   scripts/support cache-seed in|out <worktree>            seed a worktree's caches, or keep a warm one's as the seed
 #   scripts/support red                                     is main's last push run red? (exit 0 if it is)
-#   scripts/support health [--full | --sources]             the project health meter, read only (the nightly records it)
+#   scripts/support health [--full | --sources]             the health page the nightly writes (instant; the old meter: flags)
 #   scripts/support stats [--fetch] | metrics               every instrument's last reading and the project's counts
 D=$(cd "$(dirname "$0")" && pwd)
 cmd=${1:-help}; shift
@@ -24,7 +24,10 @@ case "$cmd" in
   rebase) exec "$D/landing/rebase-register.sh" ;;
   guard) exec "$D/landing/reverts-guard.sh" ;;
   cache-seed) exec "$D/machine/cache-seed.sh" "$@" ;;
-  health) exec bun "$D/planning-instruments.ts" health --no-record "$@" ;;
+  # The page (doc/architecture/health.json, scripts/health/page.ts), read without the setting's preload: instant. The
+  # old meter, computed (seconds), behind its flags.
+  health) case " $* " in *" --full "*|*" --sources "*) exec bun "$D/planning-instruments.ts" health --no-record "$@" ;;
+    *) exec bun --config=/dev/null "$D/health/page.ts" ;; esac ;;
   stats|metrics) exec bun "$D/stats/stats.ts" "$@" ;;
   red) c=$(gh run list --workflow ci.yml --branch main --event push --limit 1 --json conclusion -q '.[0].conclusion')
     echo "main: ${c:-pending}"; [ "$c" = failure ] ;;
