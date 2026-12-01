@@ -75,7 +75,7 @@ export class ThreadWalks {
     }
     return out;
   }
-  private static pick(s: Said, player: Player, key: string, tried: Map<string, number>): Offered | undefined {
+  static pick(s: Said, player: Player, key: string, tried: Map<string, number>): Offered | undefined {
     const rows = TalkWay.rows(s).filter(o => !o.opens?.length && !/^(view:|focus:on$)/.test(o.does ?? o.id));
     if (!rows.length) { return undefined; }
     if (s.moment === 'fight') { return rows.find(o => o.id === RunnerFight.through) ?? rows[0]; }

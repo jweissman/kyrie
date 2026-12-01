@@ -16,27 +16,41 @@ Nothing the player did could get the game back.
 
 ## The cause
 
-1. The deep's winch is generated Kyr (src/world/deep/deep-mechanisms.ts, data/generation/deep/barrow.json):
+What is known:
+
+1. The deep's winch is generated Kyr (src/world/deep/deep-mechanisms.ts, data/generation/deep/mechanisms.kyrt), in
+   the barrow's words (data/generation/deep/barrow.json):
    `Change free "Lever the jammed counterweight free" from seized to turning needing brawn or crowbar.`
-2. Kyr's `needing a or b` lowers to one `needs(change, means)` fact per means. The generic change schema is grounded
-   once for each means the company holds.
-3. A warrior has brawn; a crowbar is a second means. So two operators were offered, with the same words and the
-   same public id (`change(…_wheel_free)`): the means is a binding the label does not name.
-4. `ActionPresentation.choices` required every public id to be distinct, and threw when two met.
-5. The throw was in the presentation of the whole menu, so one bad row took every row with it. `PlayerView.choices`
-   is read by the frame, the scene, the resolve of every command and the runner.
-6. The page's host passed the exception to the page as it was (EngineWorker's `reply.error`), and the page showed
+2. Its act is `change_thing` (data/rules/passages.kyr), labelled `"{how}"`. Its public id is
+   `change_thing(<how>)`: the thing, the states and anything that met the need are bindings its words do not name.
+3. Two offers of that act reached the page with one public id. `ActionPresentation.choices` required every public id
+   to be distinct, and threw when two met.
+4. The throw was in presenting the whole menu, so one bad row took every row with it. `PlayerView.choices` is read by
+   the frame, the scene, the resolve of every command and the runner.
+5. The page's worker passed the exception to the page as it was (EngineWorker's `reply.error`), and the page showed
    its message in a toast.
 
-The fix (e8a042ef9, `ActionPresentation.apart`, test/small/means-apart):
-- the same words are the same act done by other means, offered once;
-- other words that share an id are told apart by their bindings, and numbered if they still meet;
-- collisions are counted (`ActionPresentation.collided`), never shown.
+The lead's reading was that `needing a or b` is grounded once for each means the company holds (sev0-1130's commit).
+guard-1130 could not reproduce that on today's main:
+- `change_thing` asks `equippedFor(actor, how)`, which is `needs(x, ?n) and meets(a, ?n)`: the means is an
+  existential, not a binding, and the planner grounds the act once however many means are met.
+- At s0's back stone (`region__s1_ud_barrow_back_stone`), a lit warrior holding a crowbar is offered one operator and
+  one row.
+- The fragment test/small/means-apart's first case passes on the code before the fix, as well as after it. Only its
+  second case, a unit test of `apart`, fails without the fix.
+- The hard scan (below) found no collision on s0, s4 or s7, with every place visited and every means held.
 
-The prologue's wagoner (`data/origins/prologue.kyrt`, "Heave the wheel out with him … needing brawn or crowbar") had
-the same shape at the first scene of a life. A smith's background gives a crowbar (data/catalog/backgrounds.json).
-A smith warrior who took the prologue would have met the same throw on the road in. Eighty-eight `needing a or b`
-lines are in data/ today.
+So the pair the owner met came from a state that none of these makes: their own seed, a companion, a second
+mechanism on that link, or a path that grounds acts beside the menu (the Atlas's skill and coin readings ground
+operators the company does not yet have). It is filed open as OR-4701, which asks for the owner's seed or the
+oracle's report of that turn. The class fix holds whatever made the pair:
+- `ActionPresentation.apart` (e8a042ef9, test/small/means-apart): acts of the same words are offered once, and other
+  words that share an id are told apart by their bindings, then numbered if they still meet;
+- the boundary and the soft prune below keep any throw like it from the page.
+
+The prologue's wagoner (`data/origins/prologue.kyrt`, "Heave the wheel out with him … needing brawn or crowbar") has
+the same shape at the first scene of a life, and a smith's background gives a crowbar (data/catalog/backgrounds.json).
+Eighty-eight `needing a or b` lines are in data/ today.
 
 ## Why every rung missed it
 
@@ -78,7 +92,7 @@ back a third time.
   as OR-1952.
 
 The same message, three times, in five days. The fix after the second should have been the class (no throw, the
-acts told apart), with a scan for the shape: any act with a binding its words do not name.
+acts told apart), with a scan for the shape: any two offers of one public id.
 
 ## The other escapes
 
@@ -96,40 +110,62 @@ class and the spec that now holds it. The classes:
 
 Each holds the whole class, not this instance. Each is proved by its spec.
 
-1. **Never a raw error on the page** (PlayCensus, EngineHost, Terminal, Runner).
-   - An exception from the engine that reaches a client's boundary is caught there. The act is refused, and it
-     commits nothing: Campaign rolls a thrown command back (MT-24).
-   - The frame stays as it was, with a quiet line from the engine: "That can't be done just now."
+1. **Never a raw error on the page** (PlayCensus; EngineGuard, the host the page's worker runs; Terminal; Runner).
+   - An exception from the engine in an act is caught at the client's boundary. The act is refused, and it commits
+     nothing: Campaign rolls a thrown command back (MT-24).
+   - The frame is built again from the world as it was, with a quiet line from the engine: "That can't be done just
+     now." Where the frame itself cannot be built, the frame last told is told again with that line.
+   - The host's own refusals (one command at a time, no game under way) stay the protocol's.
    - Each catch is counted for the census and /health.
-   - The page shows no engine message outside a dev build.
-   - Proved by test/small/never-thrown: an engine error thrown mid-act leaves a playable frame, through the host that
-     the painted page and the Spectrum share, and through the terminal and the runner.
-   - Under `bun test` the boundary rethrows (`PlayCensus.strict`), so a spec still fails on the throw itself. A spec
-     that proves the boundary turns this off.
-2. **The hard scan: no reachable act throws** (test/support/act-scan.ts; test/no-throw-s0, -s4, -s7 in CI's suite;
-   test/small/act-scan for the fragment).
+   - The page shows no engine message outside a dev build or an author's address (`?campaign=`, `?world=`, `?dev`).
+     The terminal says the refusal, and adds the error only under KYRIE_DEBUG.
+   - Proved by test/small/never-thrown: an engine error thrown mid-act leaves a playable frame through the host that
+     the painted page and the Spectrum share, and leaves the terminal and the runner playing on.
+   - Under `bun test` the host and the runner rethrow (`PlayCensus.strict`), so a spec still fails on the throw
+     itself. A spec that proves the boundary turns this off.
+2. **The hard scan: no reachable act throws** (test/support/act-scan.ts; test/no-throw-s0, -s4 and -s7 in CI's suite
+   and the night's; test/small/act-scan for the fragment).
    - Each kept world is installed whole: s0 (the reference), s4 and s7 (the census seeds).
-   - The company stands in every place, holding one of every item the world's `needs` name, with a warrior's
-     brawn.
-   - At each place the frame's acts are presented. Each distinct act is performed once, then undone.
-   - It fails on any collision, any row pruned, and any throw in presenting or performing.
-3. **The soft runtime prune** (PlayerView.list, ActionPresentation.choices).
+   - A light is lit. The company, a warrior with brawn, holds one of every thing the world's `needs` and `needsInto`
+     name, and stands in every place (889 on s0, 911 on s4).
+   - At each place its rows are presented. Each distinct act is then performed once, from the first place it is
+     offered, and undone, and the screen it leaves is presented (about 500 acts on each world).
+   - It fails on any collision, any offer pruned, and any throw in presenting or performing.
+   - s0, s4 and s7 read clean: two to three minutes each for s0 and s4 on this machine. s7 took some 25 minutes
+     under a test:small beside it, its acts in the first town slow (two to three seconds each where s0's take a
+     fifth of a second), which CI's shard will show.
+3. **The soft runtime prune** (ActionPresentation.choices, PlayerView's rows).
    - Where presenting one offer throws, that offer alone is dropped. The rest are drawn, and the prune is counted.
    - Proved by test/small/soft-prune.
-4. **Walkers that regress escapes** (test/escape-walks, CI's suite and the night's).
-   - For each escape that `seek`s a condition in escapes.json, the walker makes that condition in a kept world:
-     two means of one act held at its place, a host with two beds, a second band beside a first.
-   - From there the gold-follower, the wanderer and the adversary play on.
-   - It fails on any throw, any collision or prune, and any hard lock: nothing left to do, or the same lead taken
-     round.
-5. **/health on the deployed page** (web/reader/health-main.ts, out/site/health.html; pages.yml's smoke step).
-   - The page loads the engine and plays a short seeded walk live in the browser.
-   - It reports what is true of the deployed build: its sha and stamp, the start's time, a decision's time, and the
-     census (collided, pruned, caught).
-   - It is red on any census count or any error.
-   - Pages' smoke step opens it after deploy, and the deploy's check fails on red. Nothing leaves the browser.
+4. **Walkers that regress escapes** (test/support/escape-walks.ts; test/escape-walks, CI's suite and the night's).
+   - For each escape that `seek`s a condition in escapes.json, the walker makes that condition in s0 and s4,
+     installed whole:
+     - two means of one act held at its place;
+     - a host with a second bed given for nothing;
+     - a second band moved in beside a first;
+     - a life's start, its gold followed.
+   - From each, the gold-follower, the wanderer and the adversary play twelve turns through the runner. Each walk is
+     in a fresh copy of the life, opened from its checkpoint.
+   - It fails on any throw, any collision or prune, and any hard lock: nothing left to do, or the gold's lead taken
+     three times at one place.
+   - A finding that is filed and open is held as known by its row (EscapeWalks.known), and every other fails. The
+     first run found one: OR-4702, the gold going round at w8's beacon on s0.
+5. **/health on the deployed page** (web/reader/health-main.ts → health.html beside the page; scripts/health-smoke.ts;
+   pages.yml's smoke job).
+   - The page loads the engine as the game does, begins a seeded life on s0 and plays six acts of it live.
+   - It reports what is true of the deployed build:
+     - the page's commit, and the engine's commit and stamp;
+     - the time from the start to the first frame;
+     - a decision's time (the median, the slowest);
+     - the engine's census (collided, pruned, caught, and the last few caught).
+   - It is red on any census count, any error, or nothing left to do.
+   - Pages' smoke job opens it once the deploy is live, and fails the run on red. Nothing leaves the browser.
 
 ## What the guardrails cannot catch
+
+- **This escape's own state.** The hard scan reads clean on s0, s4 and s7, and the walkers' "two means" condition
+  meets no collision there. What made the owner's pair is not reproduced (OR-4701), so neither guardrail would have
+  caught this instance on today's seeds. Only the boundary and the prune would have kept it from the page.
 
 - **States the scan does not make.**
   - The scan holds every needed item and a warrior's capabilities, never another calling's: a means that only a
