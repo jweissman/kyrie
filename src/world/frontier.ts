@@ -150,8 +150,19 @@ export class Frontier {
     const near = here ? world.relatedTo('connects', here).map(w => w.args[2]) : [];
     for (const edge of new Set([...near, ...toward])) { if (edge) { await this.beyond(campaign, edge); } }
   }
-  // The country beyond one march-stone, drawn and parsed (see prepare), where it is one and not in the world yet.
+  // The country beyond one march-stone, drawn and parsed (see prepare), where it is one and not in the world yet; or
+  // the adventure of a province whose way in it is, parsed, where it is not installed yet (OR-5060: the gate of
+  // Calamy, the map asked the way there, had parsed its adventure as the company came, 0.6 s).
   private async beyond(campaign: Campaign, edge: string): Promise<void> {
+    const gate = new RegExp(`^${RegionWriter.id}__${Provinces.room('(\\w+)')}$`).exec(edge);
+    const province = gate && Countries.provinces.find(c => c.id === gate[1]);
+    if (province) {
+      if (!campaign.installed.includes(Provinces.install(province.id))) {
+        await ModuleBundle.prepare(campaign.vocabulary, this.base.resolve(`data/adventures/${province.bundle}`),
+          this.base);
+      }
+      return;
+    }
     const at = /^(.+)__edge_(north|east|south|west)$/.exec(edge), from = at && WorldGrid.at(at[1]!);
     if (!at || !from) { return; }
     const side = at[2] as Side, [x, y] = WorldGrid.next(from, side), rid = WorldGrid.id(x, y);
