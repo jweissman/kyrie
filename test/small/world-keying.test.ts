@@ -1,10 +1,11 @@
-import { afterEach, describe, expect, it } from 'bun:test';
+import { afterEach, describe, expect, it, mock, spyOn } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { EngineHost } from '../../web/engine/engine-host';
 import { KeptGame } from '../../web/engine/kept-game';
 import { WorldKeying } from '../../web/engine/world-keying';
+import { SaveCodec } from '../../web/engine/save-codec';
 import { PlayerFrame } from '../../src/presentation/player-frame';
-import type { Message } from '../../src/creation/protocol';
+import type { Frame, Message } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 
 // A world new to keep is keyed a part at a time (OR-5001; doc/architecture/perf/browser-settle-1201.md): a new life's
@@ -29,7 +30,7 @@ class Keying {
 }
 describe('a world new to keep, keyed a part at a time', () => {
   const slice = WorldKeying.slice;
-  afterEach(() => { WorldKeying.slice = slice; });
+  afterEach(() => { WorldKeying.slice = slice; mock.restore(); });
   it('is written as JSON.stringify writes it, whatever its parts hold', async () => {
     const odd = { a: 1, b: undefined, c: () => 1, d: [1, undefined, () => 2, { e: undefined, f: 'g' }],
       h: { toJSON: () => 'h' }, i: new Date(0), j: null, k: { l: { m: { n: [undefined] } } }, '2': 'two' };
@@ -66,24 +67,42 @@ describe('a world new to keep, keyed a part at a time', () => {
       shape: whole.shape });
     expect(await WorldKeying.key(whole.text)).toBe(KeptGame.key(whole.text));
   });
+  // As a Chromium worker's stack takes it (OR-5351): a spread of over 32,768 arguments throws, as 65,536 did there.
+  // The base64 of a packed world had spread 98,304 bytes at once: every keep of a world threw, the page was told its
+  // game went unkept, and on a phone the act tapped after it was never taken.
   it('answers an act pressed while it is keyed before the world is kept, and keeps the game as it then stands',
     async () => {
+      const fromCharCode = String.fromCharCode.bind(String);
+      spyOn(String, 'fromCharCode').mockImplementation((...codes: number[]) => {
+        if (codes.length > SaveCodec.spread) { throw new RangeError('Maximum call stack size exceeded'); }
+        return fromCharCode(...codes);
+      });
       const t = await Tiny.start(Keying.kyr, { horizon: [] }), saved: Extract<Message, { kind: 'saved' }>[] = [];
-      const host = new EngineHost(m => { if (m.kind === 'saved') { saved.push(m); } });
+      const unkept: Message[] = [];
+      const host = new EngineHost(m => {
+        if (m.kind === 'saved') { saved.push(m); } else if (m.kind === 'unkept') { unkept.push(m); }
+      });
       (host as unknown as { session: PlaySession }).session = t.session;
-      WorldKeying.slice = 256;
+      // A world whose packing is more than one run of bytes, as every drawn country's is: text that does not compress.
+      let seed = 7;
+      (t.campaign.module as unknown as Record<string, unknown>).lore = Array.from({ length: 20000 }, () => {
+        seed = (seed * 48271) % 2147483647; return seed.toString(36);
+      });
+      WorldKeying.slice = 4096;
       const row = (name: RegExp) => PlayerFrame.of(t.campaign).rows.find(r => name.test(r.choice.name))!.choice.id;
       await host.handle({ kind: 'perform', command: row(/hall/i) });
       // The keep begun after the first act's frame, a turn on and keying: the second act is pressed then.
       await new Promise(r => setTimeout(r, 0)); await new Promise(r => setTimeout(r, 0));
       expect(saved).toHaveLength(0);
-      await host.handle({ kind: 'perform', command: row(/lane/i) });
+      const second = await host.handle({ kind: 'perform', command: row(/lane/i) }) as Frame;
+      expect(second.screen.place.id).toMatch(/lane$/);
       expect(saved).toHaveLength(0);
-      for (let i = 0; i < 400 && !saved.length; i++) { await new Promise(r => setTimeout(r, 0)); }
+      for (let i = 0; i < 400 && !saved.length && !unkept.length; i++) { await new Promise(r => setTimeout(r, 0)); }
       for (let i = 0; i < 20; i++) { await new Promise(r => setTimeout(r, 0)); }
-      // Kept once, with its world, as the game stands after both acts.
+      // Kept once, with its world, as the game stands after both acts; never said unkept.
+      expect(unkept).toEqual([]);
       expect(saved).toHaveLength(1);
-      expect(saved[0]!.world).toBeDefined();
+      expect(saved[0]!.world!.text.length).toBeGreaterThan(SaveCodec.run * 4 / 3);
       // The world as it stood when the keying began, and the state as it differs from it now: opened, the game now.
       const { parsed, part } = await KeptGame.opened(saved[0]!.save, saved[0]!.world!.text);
       expect(KeptGame.join(parsed, part).checkpoint.save.state.world)

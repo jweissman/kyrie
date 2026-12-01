@@ -18,12 +18,19 @@ export class SaveCodec {
   }
   // Written a run of bytes at a time, a turn of the loop between every few (OR-5001: a new life's world, 1.7 MB packed,
   // had been one block of 54 ms in the worker as its first act was pressed). A run's length is a multiple of three, so
-  // the runs' base64 joined is the whole's.
-  static readonly run = 3 * 0x8000;
+  // the runs' base64 joined is the whole's. A run's characters are made a spread of at most `spread` bytes at a time:
+  // a worker's stack in Chromium takes no more (65,536 bytes spread was "Maximum call stack size exceeded"; a run of
+  // 98,304 at once had thrown at every keep of a world, and the page was told its game went unkept: OR-5351).
+  static readonly spread = 0x8000;
+  static readonly run = 3 * SaveCodec.spread;
   static async base64(bytes: Uint8Array, turn = SaveCodec.turn): Promise<string> {
     const parts: string[] = [];
     for (let i = 0; i < bytes.length; i += this.run) {
-      parts.push(btoa(String.fromCharCode(...bytes.subarray(i, i + this.run))));
+      let text = '';
+      for (let at = i; at < Math.min(bytes.length, i + this.run); at += this.spread) {
+        text += String.fromCharCode(...bytes.subarray(at, Math.min(at + this.spread, i + this.run)));
+      }
+      parts.push(btoa(text));
       if (parts.length % 2 === 0 && i + this.run < bytes.length) { await turn(); }
     }
     return parts.join('');
