@@ -144,6 +144,16 @@ export class ModuleNamespace {
       ...o.toward ? { toward: o.toward.map(t => this.entities[t] ?? t) } : {},
       ...o.route ? { route: this.entities[o.route] ?? o.route } : {} };
   }
+  // A thing to notice, its place, words and what it teaches in the installation's own names.
+  private observation(o: NonNullable<Module['observations']>[number]): NonNullable<Module['observations']>[number] {
+    return { ...o, id: `${this.bindings.id}__${o.id}`,
+      place: o.place.startsWith('?') ? o.place : this.entities[o.place]!, when: this.predicate(o.when),
+      ...o.from ? { from: this.entities[o.from] ?? o.from } : {},
+      text: this.text(o.text), ...(o.teaches ? { teaches: this.entities[o.teaches]! } : {}),
+      ...(o.about ? { about: this.entities[o.about] ?? o.about } : {}),
+      ...(o.against ? { against: this.entities[o.against] ?? o.against } : {}),
+      ...o.instead ? { instead: `${this.bindings.id}__${o.instead}` } : {} };
+  }
   draft(): ModuleDraft {
     const original = this.instance.module, definition = this.instance.campaign!;
     const actors = definition.actors.map(a => ({ ...structuredClone(a), id: this.entities[a.id]!,
@@ -172,13 +182,7 @@ export class ModuleNamespace {
         ...this.words(r),
         ...(r.teaches ? { teaches: this.entities[r.teaches]! } : {}) })),
       objectives: original.objectives?.map(o => this.objective(o)),
-      observations: original.observations?.map(o => ({ ...o, id: `${this.bindings.id}__${o.id}`,
-        place: o.place.startsWith('?') ? o.place : this.entities[o.place]!, when: this.predicate(o.when),
-        ...o.from ? { from: this.entities[o.from] ?? o.from } : {},
-        text: this.text(o.text), ...(o.teaches ? { teaches: this.entities[o.teaches]! } : {}),
-        ...(o.about ? { about: this.entities[o.about] ?? o.about } : {}),
-        ...(o.against ? { against: this.entities[o.against] ?? o.against } : {}),
-        ...o.instead ? { instead: `${this.bindings.id}__${o.instead}` } : {} })),
+      observations: original.observations?.map(o => this.observation(o)),
       ...original.semantic ? { semantic: original.semantic.map(r => this.semantic(r)) } : {},
       initial: original.initial.map(c => this.change(c)), goal: this.predicate(original.goal),
       actions: definition.schemas!.map(a => this.action(a)) };
