@@ -48,7 +48,7 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     // Where she is sent: to the shrine, or up to the merchant.
     const handed = Store.fork(j);
     s = await Store.walk(r, s, /^Send the girl to Carmine/, /^To the corn-store cellar/, /^Up to the old corn-store/,
-      /herb-shop/, /^Tell Falkor what has been at the grain/);
+      /herb-shop/, /^Tell Falkor a runaway child ate the grain/);
     expect(said(s)).toMatch(/A child\. On my corn, all winter/);
     // Kept, she tells what she saw below: the letters on the drain's keystone, the vault's way.
     s = await Store.walk(r, s, /^To the market/, /^To the shrine/,

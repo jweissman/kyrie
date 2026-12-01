@@ -53,9 +53,9 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     // Two words, two houses: kept, the lad stays and tells of the drain; marched up, he is turned out.
     const marched = Store.fork(j);
     j.roll('pass');
-    s = await Store.walk(r, s, /^Tell the apprentice it ends tonight/);
+    s = await Store.walk(r, s, /^Promise the apprentice your silence, if it ends tonight/);
     expect(j.holds('region__s1_u_apprentice_kept', job)).toBe(true);
-    s = await Store.walk(r, s, /^Up to the old corn-store/, /chandlery/, /^Tell Caw the grain will stop going/);
+    s = await Store.walk(r, s, /^Up to the old corn-store/, /chandlery/, /^Tell Caw the grain is safe now/);
     expect(said(s)).toMatch(/Six, for a thing I.m not to know/);
     s = await Store.walk(r, s, /^To the market/, /^Into the Lucky Pixie/, /Show .*factor.s brass tally/);
     expect(j.holds('knows', 'party', 'region__s1_u_apprentice_factor')).toBe(true);

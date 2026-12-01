@@ -29,7 +29,7 @@ describe('the corn-store\'s rats, by ratsbane', () => {
     await RunnerFind.act(r, r.said(), /^Sell Nest the creel of eels/);
     await RunnerFind.act(r, r.said(), /^Buy a twist of ratsbane/);
     await GeneratedWorld.travel(journey.session, 's4_u_cellar');
-    expect(text(await RunnerFind.act(r, r.said(), /^Lay ratsbane where the rats come up/))).toContain('By morning');
+    expect(text(await RunnerFind.act(r, r.said(), /^Lay ratsbane at the rats' hole/))).toContain('By morning');
     await GeneratedWorld.travel(journey.session, 's4_green');
     await journey.play('==+48');
     expect(c.world.test(ModuleWriter.call('dead', 'region__s4_u_rats'))).toBe(true);

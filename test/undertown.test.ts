@@ -86,7 +86,7 @@ describe('under the town the company begins in', () => {
     expect(aims).toMatch(/Tell \w+ at .* that the dead are laid, and the man who raised them gone/);
     await Town.take(s, /^Take an arch stacked/, /^Take the stone stair/, /^Take the lych-gate/,
       /^Take the shrine porch/);
-    expect(await Town.take(s, /^Tell \w+ the dead under the churchyard are laid, and the man who raised them gone/))
+    expect(await Town.take(s, /^Tell \w+ the dead are laid and their raiser gone/))
       .toContain('a charm of ashwood');
     const kit = c.readout.creatures[0]!.state.inventory!.map(i => i.definition);
     expect([kit.includes('ashwood_charm'), kit.filter(k => k === 'minor_healing_potion').length]).toEqual([true, 2]);

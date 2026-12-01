@@ -36,7 +36,7 @@ describe('the landing, on the way to the inn', () => {
 describe('the hobs’ store, after a parley', () => {
   it('does not lead with what is theirs, and says whose it is', async () => {
     const j = await debtor();
-    await j.play('Tell Tuck', 'To the landing', 'Into the Stormy Horn', 'Ask Aiden what is out', 'map:Silverford',
+    await j.play('Tell Tuck', 'To the landing', 'Into the Stormy Horn', 'Ask Aiden about the country', 'map:Silverford',
       'Call to the hobs', 'Into the cave mouth', 'To the smoky cavern', 'To a dry side-cave', 'light a torch');
     const g = Glanced.of(j.session), rings = g.screen.things.find(t => /rings off the dead/.test(t.name));
     expect(rings?.note).toBe("the Gaffer's");
@@ -48,7 +48,7 @@ describe('the hobs’ store, after a parley', () => {
   // (HexBoundary.door).
   it('lets the company in from the doorstep once the hobs have called it in', async () => {
     const j = await debtor();
-    await j.play('Tell Tuck', 'To the landing', 'Into the Stormy Horn', 'Ask Aiden what is out', 'map:Silverford',
+    await j.play('Tell Tuck', 'To the landing', 'Into the Stormy Horn', 'Ask Aiden about the country', 'map:Silverford',
       'Call to the hobs');
     const ways = Glanced.of(j.session).screen.exits;
     for (const into of ['the cave mouth', 'the toll-hall']) {
@@ -59,7 +59,7 @@ describe('the hobs’ store, after a parley', () => {
   // rung it sends them out of the back way, where they stay (they had been put back by the fire they ran from).
   it('leads to the stolen bell, and rung, the hobs run and do not come back to the fire', async () => {
     const j = await debtor();
-    await j.play('Tell Tuck', 'To the landing', 'Into the Stormy Horn', 'Ask Aiden what is out', 'map:Silverford',
+    await j.play('Tell Tuck', 'To the landing', 'Into the Stormy Horn', 'Ask Aiden about the country', 'map:Silverford',
       'Call to the hobs', 'Into the cave mouth', 'To the smoky cavern', 'To a dry side-cave', 'light a torch');
     expect(Glanced.of(j.session).glance.acts.map(a => a.label)).toContain('a chapel handbell');
     await j.play('handbell: Take', 'Ring the bell', 'To the smoky cavern');
@@ -70,7 +70,7 @@ describe('the hobs’ store, after a parley', () => {
   // A thief's own way past the gate-hobs is led with them, as their gentle way: it had been only under Look…, the page
   // offering Parley and Attack (Mission 20's second round, B 88). A warrior is not offered it.
   it('leads a thief to slip past the hobs on the gate, and not a warrior', async () => {
-    const steps = ['Tell Tuck', 'To the landing', 'Into the Stormy Horn', 'Ask Aiden what is out', 'map:Silverford'];
+    const steps = ['Tell Tuck', 'To the landing', 'Into the Stormy Horn', 'Ask Aiden about the country', 'map:Silverford'];
     const leads = async (raceId: string, classId: string) => {
       const party = [{ name: 'Mialee', raceId, classId }];
       const j = Journey.of(await DrawnWorld.start('kahitude', { origin: 'debt', chain: 'salvage', party }, NodeBundleSource.shared));

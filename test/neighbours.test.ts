@@ -51,8 +51,8 @@ describe('the first town’s neighbours', () => {
     await j.play('Read the page marked with a dead flower', 'Read the note pinned in the lid');
     expect(Placed.holds(j, 'knows', 'party', r('s1_fenn_dismissed'))).toBe(true);
     Placed.at(j, r('s1_green'));
-    expect(j.offers('Tell Aldous Fenn what the papers say of his father')).toBe(true);
-    await j.play('Tell Aldous Fenn what the papers say of his father');
+    expect(j.offers('Tell Aldous Fenn the papers clear his father')).toBe(true);
+    await j.play('Tell Aldous Fenn the papers clear his father');
     expect(Placed.holds(j, 'region__s1_fenn_truth', 'party')).toBe(true);
   }, 180000);
 
@@ -78,7 +78,7 @@ describe('the first town’s neighbours', () => {
     await j.play("to let you see the dead man's tablet");
     expect(Placed.holds(j, 'knows', 'party', r('s1_death_oak_fact'))).toBe(true);
     Placed.at(j, r('s1_green'));
-    await j.play('Tell Aldous Fenn what the dead man');
+    await j.play('Show Aldous Fenn the dead man');
     expect(Placed.holds(j, 'region__s1_death_oak', 'party')).toBe(true);
   }, 180000);
 

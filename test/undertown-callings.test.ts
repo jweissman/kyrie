@@ -29,13 +29,13 @@ describe('a calling\'s own way in the first town', () => {
     const cleric = await start('cleric');
     for (const step of crypt) { await cleric.step(step); }
     expect(cleric.offers('Say the rite of rest')).toBe(true);
-    expect(cleric.offers('what his book left out')).toBe(false);
+    expect(cleric.offers('his ring lacks its warding line')).toBe(false);
     const mage = await start('mage');
     for (const step of crypt.slice(0, -1)) { await mage.step(step); }
     expect(mage.latest).toMatch(/[Tt]he warding line/);
     await mage.step('To the ossuary');
     expect(mage.offers('Say the rite of rest')).toBe(false);
-    expect(await mage.step('what his book left out')).toMatch(/out of Lowmouth before morning/);
+    expect(await mage.step('his ring lacks its warding line')).toMatch(/out of Lowmouth before morning/);
   }, 120000);
   // The spiders in kahitude's quarry (a1's has the she-bear since the pit's second cause).
   it('lets a ranger read in the web at the quarry what is laying at the back', async () => {
