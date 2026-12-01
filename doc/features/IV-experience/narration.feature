@@ -278,10 +278,19 @@ Feature: Narration
     When: M22-beta, Game
 
   @OR-4914 @P2 @requirement
-  Scenario: Speech is rendered verbatim by every client (the owner's narratology, 1 December): what someone says reaches the page, the terminal and the Spectrum word for word, never summarised, trimmed or recast as narration
-    Wanted: Speech is rendered verbatim by every client (the owner's narratology, 1 December): what someone says reaches the page, the terminal and the Spectrum word for word, never summarised, trimmed or recast as narration
-    Status: open (2026-12-01)
-    How: a spec over the golden walk's talk: each line spoken (Says, a topic's answer) found whole in mono's, the terminal's and the Spectrum's frames; the cuts that trim narration (GlanceLines.trim) never applied to speech
+  Scenario: Speech is rendered verbatim by every client
+    Spec: test/small/speech-verbatim.test.ts
+    In: speech, verbatim in every client
+    Test: is told whole where the life of the place is someone's words, by the page, the terminal and the Spectrum
+    Status: closed (1 Dec, lang2-1201): the page and the Spectrum draw the engine's told parts (SceneTold), whose
+      life was cut to its first sentence: where that line was someone's doing and then their words, the words were
+      dropped ("Hale looks up from his nets." of "… ‘Mind the ford. It took my brother.’"), while the terminal, drawing
+      the glance, told it whole. A life that holds quoted words is told whole (SpeechTurns.spans). A talk's answer was
+      already one text in all three (ToldLines keeps speech whole; the Spectrum straightens the curled marks for its
+      8×8 face, the words the same). Kept, and named: a speaker's turn is still cut between sentences past three things
+      and owed (SpeechTurns, OR-2500: nothing said is lost), and an answer asked again is "The same answer as before."
+      (TalkLines.again, BL-09), in every client alike
+    When: M22-beta, Instruments
 
   Scenario: A row's subtitle never repeats its words, over every row of the census walks
     Spec: test/subtitle-census.test.ts

@@ -5,6 +5,7 @@ import type { Focus } from '../session/focus';
 import { Illumination } from '../ui/illumination';
 import { Typography } from '../presentation/typography';
 import { ToldLines } from '../presentation/told-lines';
+import { SpeechTurns } from '../presentation/speech-turns';
 
 // What the scene tells, in the order it is told, composed once by the engine for every client (OR-2413: the painted
 // page had ordered it, recalled the place, added the dark's note and left out who is drawn beside it for itself, and
@@ -120,7 +121,10 @@ export class SceneTold {
       const reckoned = g.acts.some(a => a.marks.some(m => m.kind === 'fight'));
       return { kind: 'life', text: life.text, ...ids, danger: true, ...reckoned ? { reckoned: true } : {} };
     }
-    return { kind: 'life', text: this.first(life.text), ...ids };
+    // What someone says is said whole, never cut to its first sentence (the owner's narratology, 1 December: speech
+    // verbatim in every client; OR-4914): the doing before the words had stood alone, the words dropped.
+    const spoken = SpeechTurns.spans(Typography.curl(life.text)).some(s => s.quoted);
+    return { kind: 'life', text: spoken ? life.text : this.first(life.text), ...ids };
   }
   // The place as it is, whole, wherever the company is at rest in it (the owner, 5 November, late: never folded away),
   // within the scene's budget as the narrator tells it (Leaf.glanced): what is said of it, less what someone here is
