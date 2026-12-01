@@ -85,19 +85,23 @@ describe('a module installed as a part of another', () => {
   });
   it('comes into a country made ahead for another life as into one made whole for it', async () => {
     // Each life from a source of its own: a campaign loaded again from the same is a copy of the first (LoadCache).
-    const installs = spyOn(ModuleBundle, 'load'), life = (name: string) => {
+    // Kept by the starts given the same keeping (CountryCache), never by the process: a start given none, or another
+    // keeping, makes the country again.
+    const installs = spyOn(ModuleBundle, 'load'), life = (name: string, countries?: CountryCache) => {
       const own = new OverlayBundleSource(NodeBundleSource.shared, files);
       return Campaign.loaded(own.resolve('parts/ahead.campaign.json'), 'parts', own,
-        [{ name, raceId: 'human', classId: 'warrior' }]);
+        { party: [{ name, raceId: 'human', classId: 'warrior' }], ...countries ? { countries } : {} });
     };
     try {
-      CountryCache.forget();
       const whole = read(await life('Bea')), made = installs.mock.calls.length;
-      CountryCache.forget(); await life('Ama'); installs.mockClear();
-      const ahead = read(await life('Bea'));
+      const countries = new CountryCache();
+      await life('Ama', countries); installs.mockClear();
+      const ahead = read(await life('Bea', countries)), taken = installs.mock.calls.length;
       expect(ahead).toEqual(whole);
-      expect([made, installs.mock.calls.length]).toEqual([2, 1]);
-    } finally { installs.mockRestore(); CountryCache.forget(); }
+      installs.mockClear(); await life('Bea', new CountryCache()); const other = installs.mock.calls.length;
+      installs.mockClear(); await life('Bea'); const none = installs.mock.calls.length;
+      expect([made, taken, other, none]).toEqual([2, 1, 2, 2]);
+    } finally { installs.mockRestore(); }
   });
   it('is refused where it would settle dice after its host has', async () => {
     const c = await load('split');

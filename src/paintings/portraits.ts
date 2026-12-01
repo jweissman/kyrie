@@ -12,4 +12,10 @@ export class Portraits {
     if (id) { this.taken.add(id); }
     return id;
   }
+  // The same paintings given, to give on from apart (a country's lines kept, and written again: RegionWriter.body).
+  copy(): Portraits {
+    const copy = new Portraits(this.held);
+    for (const id of this.taken) { copy.taken.add(id); }
+    return copy;
+  }
 }
