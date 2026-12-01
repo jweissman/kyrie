@@ -6,6 +6,8 @@ import type { Figure } from '../../../src/creation/protocol';
 import { FigureMark } from '../../../src/presentation/figure-mark';
 import { ZxSprite } from './zx-sprite';
 import { RowDepth, type Depth } from '../../../src/frame/row-depth';
+import { ZxSky } from './zx-sky';
+import { useEffect, useState, type CSSProperties } from 'react';
 
 // A row of the Spectrum's menu: one character cell at its left, a bar in the colour of what it is (the Atlas's tone;
 // a plain row none: the owner, 29 November, "get rid of the numbers and make the indicator/atlas sigil just the simple
@@ -18,6 +20,8 @@ import { RowDepth, type Depth } from '../../../src/frame/row-depth';
 export interface ZxRow {
   id: string; label: string; go: () => void;
   tone?: string; press?: Press; read?: () => void; shut?: string; chosen?: boolean; href?: string;
+  // Several opportunities at once (the mark's tones, the engine's: Indicator.of): its bar a gradient of them, flowing.
+  tones?: readonly string[];
   // What it is, said in the line under the rows when the keys or the hand are on it (what its title says beyond its
   // intent and why it bears its colour, a card's sentence), never its words again.
   say?: string;
@@ -45,6 +49,28 @@ export class ZxRows {
   // A mark's one colour: the first tone of what it bears (a cell has one ink).
   static tone(mark: Attested | undefined): string | undefined { return mark?.tone ?? undefined; }
   static held(row: ZxRow): boolean { return Presses.held(row.press); }
+  // The Atlas's indicator may be a gradient, even a flowing one (the owner, 1 December: "this is allowed to be a
+  // gradient, even a flowing one, on every platform"; the dress's third exception, spectrum.css): a bar of several
+  // opportunities is a gradient of their colours, top to bottom and round again, that flows down it once in `flows`
+  // milliseconds, stepped by the client (a sixtieth of the round a step, never the sheet's animation), so slowly that
+  // nothing is seen to change at once; still under reduced motion. Never on words.
+  static readonly flows = 12_000;
+  static readonly steps = 60;
+  static useFlow(on: boolean): number {
+    const [at, set] = useState(0);
+    useEffect(() => {
+      if (!on || ZxSky.still()) { return; }
+      const tick = setInterval(() => set(n => (n + 1) % ZxRows.steps), ZxRows.flows / ZxRows.steps);
+      return () => clearInterval(tick);
+    }, [on]);
+    return at;
+  }
+  // The bar's gradient for its tones, at a step of its flow: their colours round to the first, the image four times
+  // the bar's height and moved down it a step at a time.
+  static gradient(tones: readonly string[], step: number): CSSProperties {
+    const stops = [...tones, tones[0]!].map(t => `var(--zx-tone-${t})`).join(', ');
+    return { background: `linear-gradient(to bottom, ${stops}) 0 ${Math.round(step / ZxRows.steps * 100)}% / 100% 400%` };
+  }
   // What a row the engine holds says of it before it is pressed (the owner, 29 November: "There's no indication when you
   // need to long press on zx, or progress while you're doing it"; OR-3054), at its right where a price would stand:
   // its fill then crossing it cell by cell while it is held (spectrum.css).
@@ -55,8 +81,10 @@ export class ZxRows {
   static Row({ row, n, lit, armed, taken = 0, pressed = false, onLight }: { row: ZxRow; n: number; lit: boolean;
     armed: boolean; taken?: number; pressed?: boolean; onLight: () => void }) {
     const handlers = HeldPress.use(row.press, { read: () => { onLight(); row.read?.(); }, take: row.go }, taken);
+    const many = (row.tones?.length ?? 0) > 1, step = ZxRows.useFlow(many);
     const f = row.figure, inside = <>
-      <i className={`row-mark zx-bar${row.tone ? ` tone-${row.tone}` : ''}`} aria-hidden="true" />
+      <i className={`row-mark zx-bar${row.tone ? ` tone-${row.tone}` : ''}${many ? ' tones' : ''}`} aria-hidden="true"
+        {...many ? { style: ZxRows.gradient(row.tones!, step), 'data-tones': row.tones!.join(' ') } : {}} />
       {f && <ZxSprite.View src={FigureMark.src(f.sheet)} by="light" size={[16, 16]} className="zx-figure"
         cut={{ x: 0, y: (f.h ?? FigureMark.cell) * f.at, w: f.w ?? FigureMark.cell, h: f.h ?? FigureMark.cell }}
         inverse={lit} down={!!row.shut} />}

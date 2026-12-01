@@ -743,3 +743,23 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-music-cells.pin.test.ts
     In: Interface › The places' music, made not miserable
     Test: rings a touch of verb under the music, darkened, and never past the bounds
+
+  Scenario: rains on a painting's own colours in few slow drops that drag the colours above them down
+    Spec: test/features/interface/spectrum-weather.pin.test.ts
+    In: Interface › The Spectrum's weather and night
+    Test: rains on a painting's own colours in few slow drops that drag the colours above them down
+
+  Scenario: keeps a painting's own colours for each cell, and only the painting asks for them
+    Spec: test/features/interface/spectrum-dress.pin.test.ts
+    In: Interface › The Spectrum's dress and its three exceptions
+    Test: keeps a painting's own colours for each cell, and only the painting asks for them
+
+  Scenario: carries the night in 8-bit steps, each colour keeping its hue, moody and never one blue
+    Spec: test/features/interface/spectrum-dress.pin.test.ts
+    In: Interface › The Spectrum's dress and its three exceptions
+    Test: carries the night in 8-bit steps, each colour keeping its hue, moody and never one blue
+
+  Scenario: draws the Atlas's indicator a gradient of its opportunities' colours, flowing slowly, on the bar alone
+    Spec: test/features/interface/spectrum-dress.pin.test.ts
+    In: Interface › The Spectrum's dress and its three exceptions
+    Test: draws the Atlas's indicator a gradient of its opportunities' colours, flowing slowly, on the bar alone

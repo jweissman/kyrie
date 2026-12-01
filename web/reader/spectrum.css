@@ -9,7 +9,14 @@
    any effects that couldn't be made on ZX spectrum"): no alpha, no blur, no gradient, no shadow, no rounding, no
    opacity, held by test/features/interface/spectrum-frame.pin. Words are never in a hue (the colour grammar): the
    Atlas's colours stand only in a row's bar and the diamond, as the Spectrum's own BRIGHT colours. Hovering or lighting
-   a row changes no size (OR-2550). ---- */
+   a row changes no size (OR-2550).
+   Its three exceptions (the owner, 1 December), each held by test/features/interface/spectrum-dress.pin and nowhere
+   wider: (1) 24-bit colour for the paintings and the weather alone, on the canvas: a painting keeps its own colours
+   for each cell's ink and paper (ZxFilter's tone), the weather drawn on them (ZxTone); (2) 8-bit, sparingly, for a
+   smooth change alone: the way from day to night in 256 steps (ZxTone.stepped); (3) the Atlas's indicator a gradient
+   of its opportunities' colours, flowing slowly down the bar (ZxRows.gradient, stepped by the client, still under
+   reduced motion), on the bar alone and never on words. This sheet itself draws no gradient and animates nothing.
+   ---- */
 @font-face { font-family: 'Unscii'; src: url(fonts/unscii-8-thin.woff) format('woff'); font-display: block; }
 :root[data-render="spectrum"], :root[data-render="spectrum"] body { background: #000000; }
 /* --zx-font (the face's size: eight of its pixels) and --zx-cell (a painting cell, two characters square) are the
@@ -140,6 +147,9 @@
 .zx-row[data-press="hold"][data-holding]::after { width: 100%; transition: width var(--hold, 650ms) steps(20, end); }
 .zx-row.lit[data-press="hold"]::after { background: var(--zx-paper); }
 /* A row's bar: none where it is nothing in particular, else the Spectrum's BRIGHT colour nearest the Atlas's. */
+/* The Atlas's colours as the bar's gradient draws them (ZxRows.gradient: the third exception, below). */
+.zx-app { --zx-tone-gold: #FFFF00; --zx-tone-red: #FF0000; --zx-tone-green: #00FF00; --zx-tone-blue: #00FFFF;
+  --zx-tone-violet: #FF00FF; }
 .row-mark.zx-bar.tone-gold { background: #FFFF00; }
 .row-mark.zx-bar.tone-red { background: #FF0000; }
 .row-mark.zx-bar.tone-green { background: #00FF00; }

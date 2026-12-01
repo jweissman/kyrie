@@ -6,7 +6,10 @@ import type { Aspect } from './glance-types';
 export interface Icon { sign: string; plain: string; said: string }
 // An act's one indicator: its colour (the aspect it is chiefly, by Emphasis.precedence), at most two icons for what it
 // is besides, and whatever else in its detail, in words.
-export interface Indicated { aspect?: Aspect; tone?: string; icons: Icon[]; detail: string[] }
+// tones: where it is several opportunities of the Atlas's colours at once, each one's tone in precedence, its first
+// the tone's (the owner, 1 December: "the atlas indicator -- this is allowed to be a gradient, even a flowing one, on
+// every platform"): a client may draw the indicator a gradient of them; the one colour stays the tone.
+export interface Indicated { aspect?: Aspect; tone?: string; tones?: string[]; icons: Icon[]; detail: string[] }
 // How an opportunity stands, beside what kind it is (M22, doc/architecture/mission-22/indicator-appendix.md): the hue
 // says the kind; the condition is said by value and shape, never by another hue. From what the engine knows and the
 // company perceives, each a field it already gives: here and seen (present); perceived off along a way and not here
@@ -39,7 +42,9 @@ export class Indicator {
     const iconed = this.iconed.filter(a => drawn.includes(a)).map(a => this.icon(a));
     const besides: Icon[] = [...iconed, ...off,
       ...rest.map(a => this.icon(a))];
-    return { ...first ? { aspect: first, tone: Emphasis.tones[first]! } : {}, icons: besides.slice(0, this.icons),
+    const tones = [...new Set([first, ...rest].flatMap(a => a && Emphasis.tones[a] ? [Emphasis.tones[a]] : []))];
+    return { ...first ? { aspect: first, tone: Emphasis.tones[first]! } : {}, ...tones.length > 1 ? { tones } : {},
+      icons: besides.slice(0, this.icons),
       detail: besides.slice(this.icons).map(i => i.said) };
   }
   // Every aspect drawn, in words, its colour's first and a companion's last: what is said where there is no colour,

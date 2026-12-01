@@ -71,6 +71,7 @@
    "interface/spectrum-music-form": "page-ui",
    "interface/spectrum-weather": "page-ui",
    "interface/spectrum-foley": "page-ui",
+   "interface/spectrum-dress": "page-ui",
    "interface/spectrum-music-cells": "page-ui",
    "interface/spectrum-portrait-held": "page-ui",
    "interface/spectrum-making": "page-ui",

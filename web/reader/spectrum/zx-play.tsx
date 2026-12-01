@@ -27,13 +27,14 @@ export class ZxPlay {
   // A row of the engine's question, as the Spectrum draws it.
   static row(app: ReaderApp, c: Choice, at: { marks?: Record<string, Leaf[]>; depths: Depths }): ZxRow {
     const words = ZxRows.words(c.id, ZxPages.plain(c.label), at.depths);
-    const tone = ZxRows.tone(Fold.mark(at.marks?.[c.id] ?? [], Guidance.shown(app)));
+    const mark = Fold.mark(at.marks?.[c.id] ?? [], Guidance.shown(app)), tone = ZxRows.tone(mark);
     const said = Grave.armed(c, app.state.frame?.question);
     // The act just done, offered again: held to be done again, as the engine asks (Frame.repeat, OR-2226), its words
     // under the row's in place of an aside, as the painted page says them; a press of it alone reads it.
     const repeat = Presses.again(app.state.frame?.repeat, c.command);
     return { id: c.id, label: words.label, go: repeat ? () => app.choose(c, true) : () => app.choose(c),
-      ...tone ? { tone } : {}, ...repeat ? { press: repeat.press, aside: ZxPages.plain(repeat.press.take) } : {},
+      ...tone ? { tone } : {}, ...mark?.tones ? { tones: mark.tones } : {},
+      ...repeat ? { press: repeat.press, aside: ZxPages.plain(repeat.press.take) } : {},
       ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {},
       ...said ? { say: ZxPages.plain(said) }
         : words.say ? { say: ZxPages.plain(words.say) } : c.note ? { say: ZxPages.plain(c.note) } : {} };
