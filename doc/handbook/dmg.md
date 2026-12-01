@@ -1332,7 +1332,7 @@ Also kept, without comment: memberOf, awake, slain, itemKind, ownedItem, knows, 
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 29 | 64 | 20 | 5 | 6 | 9 |
+| 29 | 64 | 21 | 5 | 6 | 9 |
 
 #### member, item, itemkind, fact
 
@@ -1380,13 +1380,19 @@ Something done that a company grows by (Milestone … worth … when …): achie
 
 *Kyr · kind* · `rule:world_core.difficulty`
 
-What a keeper of the deep fears that only its makers' own bane brings: the Stone-Singers' bell, the Wardens' oath. The ring's two: going down and coming up unhurt, on the wire or off a ladder (tumbling); and holding a house with a voice, an instrument or a face (performance). How hard a check is (Resolve check(actor, persuasion, dc_fair)): ten, thirteen, sixteen or nineteen to beat.
+What a keeper of the deep fears that only its makers' own bane brings: the Stone-Singers' bell, the Wardens' oath. The ring's two: going down and coming up unhurt, on the wire or off a ladder (tumbling); and holding a house with a voice, an instrument or a face (performance). How hard a check is (Resolve check(actor, persuasion, dc_fair)): ten, thirteen, sixteen or nineteen to beat, as the world keeps it (held to Checks.difficulties by test/small/perception-scanned).
 
 #### toBeat
 
 *Kyr · measure(difficulty)* · `rule:world_core.toBeat`
 
 Or a difficulty of a module's own, as hard as its rules set it from what they read (a debt's size, a keeper's temper): Set toBeat(owed_ask) to 10 + owed(party).
+
+#### keenness
+
+*Kyr · measure(group)* · `rule:world_core.keenness`
+
+The company's watch: ten and the perception of its keenest one who can act, the SRD's passive Perception. What is set against a difficulty is noticed only where it meets it (Observe … against dc_fair: OR-4912).
 
 #### terrainkind, terrain
 
