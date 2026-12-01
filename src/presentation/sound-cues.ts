@@ -16,6 +16,9 @@ import type { Mood } from './moods';
 export type Cue = 'door' | 'steps' | 'coin' | 'page' | 'blow' | 'hurt' | 'fall' | 'miss';
 export type Bed = 'hearth' | 'street' | 'stone' | 'water' | 'leaves' | 'air';
 export interface Cued { cue: Cue; key: string }
+// A scene's line for the music (AyCells.line), where the music plays: coming to a new place (a town, a wild area, a
+// level), a find (the purse risen), a fight won (every foe down, someone of the company standing).
+export type Sung = 'arrival' | 'find' | 'won';
 type Heard = Pick<Frame, 'screen' | 'combat'> & { atmosphere?: Frame['atmosphere']; leaf?: Pick<Frame['leaf'], 'moved'> };
 export class SoundCues {
   static readonly cues: readonly Cue[] = ['door', 'steps', 'coin', 'page', 'blow', 'hurt', 'fall', 'miss'];
@@ -61,4 +64,16 @@ export class SoundCues {
     return out.slice(0, SoundCues.most);
   }
   static readonly most = 4;
+  // The line a frame asks of the music, against the one before, if any; a fight won first, then a find, then an
+  // arrival.
+  static line(before: Heard | undefined, now: Heard): { kind: Sung; key: string } | undefined {
+    if (!before) { return undefined; }
+    const at = now.screen.elapsed, c = now.combat;
+    const won = !!c?.outcome && !before.combat?.outcome && c.foes.every(f => f.down) && c.allies.some(a => !a.down);
+    if (won) { return { kind: 'won', key: `won:${at}:${c.turn}` }; }
+    const coin = now.screen.purse?.coin ?? 0, had = before.screen.purse?.coin ?? coin;
+    if (coin > had) { return { kind: 'find', key: `find:${at}:${had}>${coin}` }; }
+    const where = now.atmosphere?.where, was = before.atmosphere?.where;
+    return where && was && where !== was && !c ? { kind: 'arrival', key: `arrival:${at}:${where}` } : undefined;
+  }
 }

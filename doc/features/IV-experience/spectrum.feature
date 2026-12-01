@@ -723,3 +723,23 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-foley.pin.test.ts
     In: Interface › The Spectrum's sound apart from its music
     Test: holds every bed and every moment over it, alone and in a storm, to the bounds, the beds well under the music
+
+  Scenario: makes a place's piece of a few plucks over a held bed, half of it silence, the fight its own
+    Spec: test/features/interface/spectrum-music-cells.pin.test.ts
+    In: Interface › The places' music, made not miserable
+    Test: makes a place's piece of a few plucks over a held bed, half of it silence, the fight its own
+
+  Scenario: gives way from one place's piece to another's at its phrase's end, slowly; a fight at once
+    Spec: test/features/interface/spectrum-music-cells.pin.test.ts
+    In: Interface › The places' music, made not miserable
+    Test: gives way from one place's piece to another's at its phrase's end, slowly; a fight at once
+
+  Scenario: sounds a scene's line once over the bed, never without a place's piece
+    Spec: test/features/interface/spectrum-music-cells.pin.test.ts
+    In: Interface › The places' music, made not miserable
+    Test: sounds a scene's line once over the bed, never without a place's piece
+
+  Scenario: rings a touch of verb under the music, darkened, and never past the bounds
+    Spec: test/features/interface/spectrum-music-cells.pin.test.ts
+    In: Interface › The places' music, made not miserable
+    Test: rings a touch of verb under the music, darkened, and never past the bounds

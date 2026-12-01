@@ -27,7 +27,7 @@ export class AyAir {
   // Its loudest levels (of the chip's sixteen) for rain, wind and thunder, in the open; under a roof, rain's less.
   static readonly loudest = { rain: 9, wind: 8, thunder: 6, roofed: 3 };
   // The noise's periods: rain's bright, wind's breath, thunder's low.
-  static readonly periods = { rain: 8, roofed: 15, wind: 18, thunder: 27 };
+  static readonly periods = { rain: 10, roofed: 15, wind: 18, thunder: 27 };
   // Seconds between thunder's rolls, at the least and the most.
   static readonly between = [14, 34] as const;
   // What the hint asks now (a new sky heard at once: a door gone through).

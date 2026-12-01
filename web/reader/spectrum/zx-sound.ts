@@ -7,7 +7,7 @@ import type { AyAirAsk, AyAsk, AyPlay } from './ay-desk';
 import { ZxSky } from './zx-sky';
 import { ZxMute } from './zx-mute';
 import { AySafety } from './ay-safety';
-import { SoundCues, type Bed, type Cued } from '../../../src/presentation/sound-cues';
+import { SoundCues, type Bed, type Cued, type Sung } from '../../../src/presentation/sound-cues';
 import type { Frame } from '../../../src/creation/protocol';
 
 // The Spectrum's sound (OR-2553; the owner, 29 November: "a tiny tracker and synthbox could really bring this
@@ -25,7 +25,9 @@ import type { Frame } from '../../../src/creation/protocol';
 // The music and the sound are two settings (the owner, 1 December: "a sound bed, sound effects and attack sounds even
 // with 'music' off, so the toggles are separate"): Music, off the first time, the pieces; Sound, on, the weather, the
 // place's bed and the moments' effects and a fight's blows (SoundCues, the engine's reading of each frame).
-export interface ZxWanted { play: AyPlay | null; air: AyAirAsk | null; bed?: Bed | null; cues?: Cued[] }
+export interface ZxWanted {
+  play: AyPlay | null; air: AyAirAsk | null; bed?: Bed | null; cues?: Cued[]; line?: { kind: Sung; key: string } | null;
+}
 export class ZxSound {
   private static context?: AudioContext;
   private static node?: AudioWorkletNode;
@@ -76,18 +78,23 @@ export class ZxSound {
   }
   // The moments of the frame now against the last one heard (SoundCues.between), each once: computed when the frame
   // changes, and kept until the next.
-  private static seen: { frame?: Frame; book: boolean; cues: Cued[] } = { book: false, cues: [] };
+  private static seen: { frame?: Frame; book: boolean; cues: Cued[]; line?: { kind: Sung; key: string } } =
+    { book: false, cues: [] };
   static cues(app: ReaderApp): Cued[] {
     const s = app.state, frame = s.phase === 'play' && !Stage.prologue(app) ? s.frame : undefined;
     const book = !!frame && Stage.mode(app) === 'book', seen = ZxSound.seen;
     if (frame === seen.frame && book === seen.book) { return seen.cues; }
     const cues = frame && s.options.sound !== 'off' ? SoundCues.between(seen.frame, frame, { was: seen.book, is: book })
       : [];
-    ZxSound.seen = { ...frame ? { frame } : {}, book, cues };
+    const line = frame && s.options.music === 'on' ? SoundCues.line(seen.frame, frame) : undefined;
+    ZxSound.seen = { ...frame ? { frame } : {}, book, cues, ...line ? { line } : {} };
     return cues;
   }
+  // The scene's line for the music, as the frame now asks it (ZxSound.cues reads it with the moments).
+  static line(): { kind: Sung; key: string } | null { return ZxSound.seen.line ?? null; }
   static use(app: ReaderApp) {
-    const wanted = { play: ZxSound.song(app), air: ZxSound.air(app), bed: ZxSound.bed(app), cues: ZxSound.cues(app) };
+    const wanted = { play: ZxSound.song(app), air: ZxSound.air(app), bed: ZxSound.bed(app), cues: ZxSound.cues(app),
+      line: ZxSound.line() };
     const key = JSON.stringify(wanted);
     useEffect(() => { ZxSound.want(wanted); }, [key]);
     useEffect(() => {
@@ -107,7 +114,8 @@ export class ZxSound {
   static any(w: ZxWanted): boolean { return !!w.play || !!w.air || !!w.bed || !!w.cues?.length; }
   static want(wanted: ZxWanted) {
     ZxSound.wanted = wanted;
-    const ask: AyAsk = { play: wanted.play, air: wanted.air, bed: wanted.bed ?? null, cues: wanted.cues ?? [] };
+    const ask: AyAsk = { play: wanted.play, air: wanted.air, bed: wanted.bed ?? null, cues: wanted.cues ?? [],
+      line: wanted.line ?? null };
     ZxSound.node?.port.postMessage(ask);
     // Asked for after a press or a touch already came (Sound turned on in Options): begun now, not at the next one.
     type Activated = { userActivation?: { hasBeenActive: boolean } } | undefined;

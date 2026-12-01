@@ -24,7 +24,10 @@ export interface AyInstrument {
 }
 export interface AyTrack { instrument: string; notes: string }
 // then: the song that follows when this one has played through (else this one again).
-export interface AySong { id: string; speed: number; tracks: [AyTrack, AyTrack, AyTrack]; then?: string }
+// phrase: its rows a phrase, where it may give way to another piece (AyDesk).
+export interface AySong {
+  id: string; speed: number; tracks: [AyTrack, AyTrack, AyTrack]; then?: string; phrase?: number;
+}
 interface Voice { note?: number; at: number; level: number; off: boolean }
 export class AyTracker {
   // Soft (the owner, 29 November: "a bit harsh and painful -- I wonder if it could be softer, more sombre -- lilting"):
@@ -47,6 +50,13 @@ export class AyTracker {
     bell: { levels: [6, 10, 10, 9, 9, 9, 8, 8, 8, 7, 7, 7, 6, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, 1, 1, 1, 0],
       release: 1 },
     drum: { levels: [6, 9, 7, 5, 3, 1, 0], release: 2 },
+    // The places' (AyCells: the owner, 30 November, night, "softened instruments with a little verb and haze"): a
+    // pluck, struck softly and let ring down over half a second; the haze, a held bed swelling in over a second and
+    // let go as slowly; the low ground, soft and slow.
+    pluck: { levels: [5, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 0], release: 0.25 },
+    haze: { levels: [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5],
+      release: 0.08, vibrato: { depth: 0.003, every: 150, after: 50 } },
+    low: { levels: [1, 1, 2, 2, 3, 3, 4, 4, 4, 5], release: 0.1 },
   };
   // A note's MIDI number from its name: A4 is 69.
   static midi(token: string): number | undefined {
@@ -69,6 +79,11 @@ export class AyTracker {
   // The frames the song takes to play through once: its longest track's rows.
   get length(): number { return Math.max(...this.rows.map(r => r.length)) * this.song.speed; }
   get done(): boolean { return this.frame >= this.length; }
+  // Frames until its phrase ends (its whole length where it has no phrases), where another piece may take over.
+  get untilPhrase(): number {
+    const each = (this.song.phrase ?? 0) * this.song.speed;
+    return each > 0 ? each - (this.frame % each) : Math.max(0, this.length - this.frame);
+  }
   // Round again from the top, its voices and its thinning as they are (the piece looped without a seam).
   rewind() { this.frame = 0; }
   // One frame: the register writes it makes, in order (R13 only where a buzz begins, which restarts the envelope).

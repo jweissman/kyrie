@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 556 pins (525 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 889 live rows, 295 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 563 pins (532 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 889 live rows, 295 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1186,7 +1186,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 114 met · 8 wanted · 6 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 118 met · 8 wanted · 6 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1224,6 +1224,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ fills a screen of any whole number of cells, as large as the page, and refuses one of part cells
   - ✓ is warmed on a small screen of its own and gives the same screen after
   - ✓ is half again as tall as it was, its sprite's canvas the shape of its box
+  - ✓ is two settings of Options in the Spectrum's dress: Music off the first time, Sound on
+  - ✓ hears a door, steps, coin and a page by what changed, and a fight's blows by what the engine says of them
+  - ✓ holds every bed and every moment over it, alone and in a storm, to the bounds, the beds well under the music
   - ✓ puts the diamond in the screen's bottom right cell, in every template
   - ✓ draws no digit on a row, only a one-cell bar in its tone's ink, a plain row none
   - ✓ fills the screen with the painting, the words on a solid box of whole cells
@@ -1243,11 +1246,17 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ pages no row an engine question has paged, and four at a time what none has
   - ✓ draws Back past the first step, from the engine's ways out, and none on the first
   - ✓ draws one More… on the screen itself
+  - ✓ makes a place's piece of a few plucks over a held bed, half of it silence, the fight its own
+  - ✓ gives way from one place's piece to another's at its phrase's end, slowly; a fight at once
+  - ✓ sounds a scene's line once over the bed, never without a place's piece
+  - ✓ rings a touch of verb under the music, darkened, and never past the bounds
   - ✓ sounds A, another A, an arpeggio, and A again
   - ✓ keeps a place's piece through a walk round the town, and changes at once for a fight
   - ✓ is a row of Options, the engine's setting, whose taking makes the Spectrum the application's theme
   - ✓ is applied by the frame to every page, the title too, and asked for by the address
   - ✓ names the clients Mono and Spec, and is asked for one by ?client= beside ?render=
+  - ✓ names one likeness for each person met, in the scene and in a talk, frame after frame
+  - ✓ draws a subject in the likeness it first drew them in, in that life
   - ✓ holds a likeness's face in the middle of the cells the box leaves, at a desk and on a phone
   - ✓ holds the face as near as the painting reaches where it sits at an edge, every clear cell still covered
   - ✓ reads where the face sits from the engine: a player character's sheet by pcs.json, an old master's at its middle

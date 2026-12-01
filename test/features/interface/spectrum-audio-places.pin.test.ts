@@ -4,6 +4,7 @@ import { AyMeasure } from '../../support/ay-measure';
 import { AyComposer } from '../../../web/reader/spectrum/ay-composer';
 import { AyTracker } from '../../../web/reader/spectrum/ay-tracker';
 import { AySafety } from '../../../web/reader/spectrum/ay-safety';
+import { AyCells } from '../../../web/reader/spectrum/ay-cells';
 import { Moods } from '../../../src/presentation/moods';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's music by place (the owner,
@@ -18,9 +19,16 @@ describe('Interface › The Spectrum\'s music by place', () => {
     const held = AyCensus.hold(Moods.places, 5);
     expect(held.pieces).toBe(Moods.places.length * AyCensus.layers().length);
     expect(held.breaches).toEqual([]);
-    // The usual gain: the places' music, at it, near the listening level (the census renders at the most).
-    const sorted = [...held.alone].sort((a, b) => a - b), median = sorted[Math.floor(sorted.length / 2)]!;
-    expect(Math.abs(AyMeasure.db(median * AySafety.usual / AySafety.most) - AySafety.listening)).toBeLessThan(2);
+    // The usual gain: the places' music, at it, under the listening level (the census renders at the most): their
+    // pieces are sparse plucks over a held bed and long silences (AyCells; the owner, 30 November, night: "mostly 'no
+    // music'"), the band mustered's the dense one, near it.
+    const db = (rms: number) => AyMeasure.db(rms * AySafety.usual / AySafety.most);
+    Moods.places.forEach((mood, i) => {
+      const at = db(held.alone[i]!);
+      const quiet = at < AySafety.listening - 4 && at > AySafety.listening - 16;
+      if (AyCells.sparse(mood)) { expect([mood, quiet]).toEqual([mood, true]); }
+      else { expect([mood, Math.abs(at - AySafety.listening) < 3]).toEqual([mood, true]); }
+    });
   });
   it('keeps the same piece for the same seed and place, another for another place, diegetic where it belongs', () => {
     const piece = (seed: string, mood: (typeof Moods.all)[number]) => JSON.stringify(AyComposer.compose(seed, mood));
