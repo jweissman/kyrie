@@ -1,7 +1,10 @@
 import type { Frame, Request } from '../../src/creation/protocol';
-import { PlayCensus } from '../../src/presentation/play-census';
+import { PlayCensus, type Caught } from '../../src/presentation/play-census';
 import { EngineAside } from './engine-aside';
 import { EngineHost } from './engine-host';
+import { BuildStamp } from '../../src/session/build-stamp';
+
+export interface EngineHealth { commit: string; stamp: string; counts: typeof PlayCensus.counts; last: Caught[] }
 
 // Never thrown to the page (the owner, 30 November; doc/architecture/rca/2026-11-30-ambiguous-command.md): the host
 // the page's worker runs, for the painted page and the Spectrum alike. An exception from the engine in an act (a
@@ -15,6 +18,7 @@ export class EngineGuard extends EngineHost {
     'That game is no longer under way.', 'Another game was begun meanwhile.']);
   static readonly acts = new Set<Request['kind']>(['perform', 'travel']);
   override async handle(request: Request): Promise<unknown> {
+    if (request.kind === 'health') { return EngineGuard.health(); }
     const game = this.game;
     try { return await super.handle(request); } catch (error) {
       const message = error instanceof Error ? error.message : '';
@@ -23,6 +27,10 @@ export class EngineGuard extends EngineHost {
       return this.refused(error, 'command' in request ? request.command
         : `travel:${(request as { destination?: string }).destination ?? ''}`);
     }
+  }
+  // What is true of this build as it runs, for /health (health.html): nothing of it leaves the browser.
+  static health(): EngineHealth {
+    return { ...BuildStamp.about, counts: PlayCensus.counts, last: [...PlayCensus.last] };
   }
   private refused(error: unknown, command: string): Frame {
     const said = PlayCensus.refused(error, 'host', command);

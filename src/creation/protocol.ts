@@ -244,6 +244,9 @@ export type Request =
   | { kind: 'kept'; key: string; ok: boolean }
   // What a developer needs to reproduce what is seen (the oracle, OR-1151): an OracleReport.
   | { kind: 'about' }
+  // What is true of this build as it runs (/health: health.html): its stamp and commit, and what the engine caught,
+  // pruned and told apart since it began (PlayCensus): an EngineHealth.
+  | { kind: 'health' }
   // Every surface the company could earn, earned at once (Earned.every): the oracle's, and the stage a spec of an
   // earned surface plays on (?earned; compactification, OR-1245). The frame after.
   | { kind: 'earn' };

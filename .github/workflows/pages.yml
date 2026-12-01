@@ -34,9 +34,34 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: '${{ steps.deployment.outputs.page_url }}' }
+    outputs: { page_url: '${{ steps.deployment.outputs.page_url }}' }
     steps:
       # Pages syncs the artifact file by file (some 2,400 now, most of them plates), which took 7 to 10 minutes on 6
       # November against the action's default timeout of 10: a deploy cancelled while still syncing (ca411781).
       - id: deployment
         uses: actions/deploy-pages@v4
         with: { timeout: 1800000 }
+  # The deployed page's smoke (guard-1130; doc/architecture/rca/2026-11-30-ambiguous-command.md): /health (health.html)
+  # opened in Chromium once the deploy is live. It plays a short seeded walk in the browser and says what is true of
+  # the build (its commit and stamp, the start, a decision's time, the engine's census); red on anything the engine
+  # caught, pruned or told apart, an error, or no verdict in four minutes, and this run's check with it. Nothing leaves
+  # the browser: the verdict is read from the page (scripts/health-smoke.ts).
+  smoke:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          ref: "${{ github.event.workflow_run.head_sha || github.sha }}"
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile && bunx playwright-core install --with-deps chromium
+        working-directory: kyrie
+      - run: bun scripts/health-smoke.ts "${{ needs.deploy.outputs.page_url }}health.html"
+        working-directory: kyrie

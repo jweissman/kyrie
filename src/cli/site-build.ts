@@ -88,12 +88,23 @@ export class SiteBuild {
     await mkdir(out, { recursive: true });
     const size = await this.reader(out, true, options.fixtures ? ['test/fixtures'] : []);
     await this.page(out, '');
+    await this.health(out);
     await writeFile(join(out, '.nojekyll'), '');
     await writeFile(join(out, 'version.json'), `${JSON.stringify({ commit: this.commit(), built: new Date().toISOString() })}\n`);
     const handbooks = new Handbooks(this.root, CanonVocabulary.context(), CatalogContext.canon);
     await HandbookPublisher.html(handbooks, join(out, 'handbook'));
     await HandbookPublisher.encyclopedia(handbooks, join(out, 'encyclopedia'));
     return size;
+  }
+  // /health (health.html, web/reader/health-main.ts): the engine's own short walk and its census, beside the page,
+  // opened by the owner or by Pages' smoke step (scripts/health-smoke.ts); nothing of it leaves the browser.
+  static async health(out: string) {
+    const result = await Bun.build({ entrypoints: [join(this.root, 'web/reader/health-main.ts')], target: 'browser',
+      format: 'iife', outdir: out, naming: 'health.js', minify: true,
+      define: { 'process.env.NODE_ENV': '"production"', KYRIE_COMMIT: JSON.stringify(SiteBuild.commit()),
+        KYRIE_DEV: 'false' } });
+    if (!result.success) { throw new AggregateError(result.logs, 'Health build failed'); }
+    await cp(join(this.root, 'web/reader/health.html'), join(out, 'health.html'));
   }
   // An author's preview: the reader unminified, with the campaign's directories, and a page that reloads itself when
   // the preview server says it has built again.
