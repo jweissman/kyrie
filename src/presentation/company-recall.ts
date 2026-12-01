@@ -177,6 +177,8 @@ export class CompanyRecall {
   // How many times a line was seen as the company came somewhere (which of its sentences a return recalls).
   seenOnArrival(id: string): number { return this.r.recalled.get(id) ?? 0; }
   cameTo(text: string): boolean { return this.r.arrived.has(text); }
+  // Whether words were seen before the last command, anywhere.
+  told(text: string): boolean { return this.r.texts.has(text); }
   // Those the company last spoke with at a place, before the last command.
   spokeAt(place: string): string[] { return [...this.r.spoke].filter(([, at]) => at === place).map(([who]) => who); }
   // Where the company last saw someone or something, before the last command: in the place it last stood in with
