@@ -287,6 +287,19 @@
   Topic {t}_owed with {lost} "Ask {{lost}} about {farname}" when {t}_saved(actor) once {
     Says "'The others went on to {farname}, and did not come back,' says {lostname}. 'When my leg mends, I go down with you, for nothing.'".
   }
+// Something worth saving for (OR-5443; doc/design/economy-1201.md): the Company's old hand, up from {farname} on the
+// night the company first comes back, who goes down again only for real money. Her price is said at the fire once the
+// company has been met; she is taken on (people.kyr's recruit) only once the purse holds it, so that what the trips
+// bring home has somewhere to go that changes the next: a third below, and a healer. Until then she is away below, in
+// the workings off the first level ({beyond}). {vet} and {vetname}, {vethe} and {vethis}; {vetfee} her hire.
+--- returnveteran
+  Person {vet} "{vetname}" at {beyond} { Role "the Company's old hand". Ancestry {folk}. Calling cleric. Level 4. Peaceable. Pronouns {vethe}. }
+  Initially Set hire({vet}) to {vetfee}.
+  Rule {vet}_back when {t}_hail(party) and at({vet}, {beyond}) { Retract at({vet}, {beyond}). Assert at({vet}, {house}). }
+  Topic {vet}_ask with {vet} "Ask {{vet}} whether {vethe} would go down with you" when {t}_hail(actor) once {
+    Says "'I have been to {farname} and back,' says {{vet}}. 'I go down again for {vetfee} coin, and stay with you as long as you go down.'".
+    On discuss { Assert willing({vet}, actor). }
+  }
 // The first return met, by name and by deed: the strongest band of the first level the company put down, else where it
 // reached. Each guarded by the one before it, in order, so that one is said.
 --- returndeed

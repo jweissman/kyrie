@@ -28,6 +28,7 @@ export class QuantityStaging {
     ['region__s1_shop', 'torch', 2], ['region__s1_shop', 'rations', 1], ['region__s1_shop', 'bandages', 2],
     ['region__s1_shop', 'oil_firebomb', 1]];
   static async buy(s: PlaySession, d: Stager): Promise<void> {
+    await this.enlist(s, d);
     for (const [room, kind, want] of this.buys) {
       if (this.count(s, kind) >= want || !this.affords(s, kind)) { continue; }
       await d.walk(s, room);
@@ -43,6 +44,26 @@ export class QuantityStaging {
       const buy = d.ids(s).find(id => id.startsWith('buy_goods(rations,'));
       if (!buy || !await d.act(s, buy)) { break; }
     }
+  }
+  // Something worth saving for (OR-5443): the Company's old hand, at the board's house once the company has been met
+  // there, asked her price, and taken on once the purse holds it (off: test/economy-teeth's contrast, a company that
+  // never takes her on).
+  static readonly veteran = 'region__s1_veteran';
+  static enlists = true;
+  static async enlist(s: PlaySession, d: Stager): Promise<void> {
+    const w = s.campaign.world, at = w.one('at', this.veteran);
+    if (!this.enlists || !at || at.includes('_ud_')) { return; }
+    if (w.test({ kind: 'call', name: 'willing', args: [this.veteran, 'party'] }) && !this.affordsHire(s)) { return; }
+    await d.walk(s, at);
+    const ask = d.ids(s).find(id => id.startsWith(`${this.veteran}_ask`));
+    if (ask) { await d.act(s, ask); }
+    const recruit = d.ids(s).find(id => id.startsWith('recruit(') && id.includes(this.veteran));
+    if (recruit) { await d.act(s, recruit); }
+  }
+  private static affordsHire(s: PlaySession): boolean {
+    const w = s.campaign.world;
+    return w.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] })
+      >= w.number({ kind: 'call', name: 'hire', args: [this.veteran] });
   }
   // How many rations the company goes down with, at most: the careful player's two (none: a company that does not
   // provision, test/economy-teeth's contrast).

@@ -27,7 +27,8 @@ export interface TallyTown {
   lost: string[];
   // The second expedition's people (TownReturn): the overdue delver's name, the Company's hand's (she), the town's
   // people and the hand's calling.
-  overdue?: { lost: string; hand: string; folk: string; calling: string; undead?: (species: string) => boolean };
+  overdue?: { lost: string; hand: string; folk: string; calling: string; undead?: (species: string) => boolean;
+    veteran?: { name: string; he: boolean } };
   // What the town gives of the country's provinces once the first return is met (RegionGates.leads).
   leads?: string[];
 }
@@ -134,7 +135,8 @@ export class TownTally {
         fee: String(this.fees[Math.min(b.level, this.fees.length - 1)]) })),
       ...jobs.flatMap((j, i) => this.posted(shared, j, jobs[i - 1], this.said(at, j, { co, levels, rooms }))),
       ...at.overdue ? TownReturn.lines({ ...at, co, overdue: at.overdue.lost, hand: at.overdue.hand,
-        folk: at.overdue.folk, calling: at.overdue.calling, undead: at.overdue.undead }) : []];
+        folk: at.overdue.folk, calling: at.overdue.calling, undead: at.overdue.undead,
+        ...at.overdue.veteran ? { veteran: at.overdue.veteran } : {} }) : []];
   }
   // A job's lines: what it is and who pays it, when it is chalked (the first at once, each other once the one before is
   // paid), and what its kind asks done.

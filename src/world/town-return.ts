@@ -16,6 +16,8 @@ export interface ReturnTown extends Pick<TallyTown, 't' | 'keeper' | 'keeperName
   // The overdue delver's name and the Company's hand's (she), the town's people and the hand's calling; and whether a
   // kind of creature is of the dead, as the catalog has it (DeepSites.undead).
   overdue: string; hand: string; folk: string; calling: string; undead?: (species: string) => boolean;
+  // The Company's old hand, worth saving for (OR-5443): her name, and whether she is a he.
+  veteran?: { name: string; he: boolean };
 }
 export class TownReturn {
   static readonly template = KyrTemplates.parse(text);
@@ -31,12 +33,19 @@ export class TownReturn {
       ...this.put(values, 'reached'),
       ...foot.flatMap(b => [...this.put(values, 'foot', this.band(at, b)),
         ...this.dead(at, b) ? this.put(values, 'footdead', this.band(at, b)) : []]),
-      ...this.put(values, 'hail'),
+      ...this.put(values, 'hail'), ...this.veteran(at, values),
       ...at.bands.filter(b => this.dead(at, b)).flatMap(b => this.put(values, 'dead', this.band(at, b))),
       ...this.comers(at).flatMap(b => this.put(values, 'warn', { ...this.band(at, b),
         beyond: `${at.layout.levels[0]!.id}_beyond` })),
       // And from then, what the town gives of the country's provinces (RegionGates.leads), which reads the meeting.
       ...at.leads ?? []];
+  }
+  // Something worth saving for (OR-5443): the Company's old hand, at the fire from the first return, for her price.
+  static readonly fee = 150;
+  private static veteran(at: ReturnTown, values: Record<string, string>): string[] {
+    const v = at.veteran;
+    return v ? this.put(values, 'veteran', { vet: `${at.t}_veteran`, vetname: v.name, vethe: v.he ? 'he' : 'she',
+      vetfee: String(this.fee), beyond: `${at.layout.levels[0]!.id}_beyond` }) : [];
   }
   // Who comes in on the first level while the company is up (DeepTime's first newcomers): what the second expedition
   // meets on the way down, told in the town before it goes (OR-4291).
