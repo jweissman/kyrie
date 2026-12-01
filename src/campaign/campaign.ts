@@ -323,7 +323,7 @@ export class Campaign implements WatchHost {
     // An activity that can be interrupted takes effect when it has run its course, a journey when the company
     // arrives, anything else at once.
     const before = this.world, leg = success ? Journey.of(before, action, this.playerActor,
-      ActionTime.of(action, before)) : undefined, deferred = !!action.interrupt || !!leg;
+      ActionTime.of(action, before)) : undefined, deferred = Interruption.breaks(action) || !!leg;
     if (!deferred) { this.apply(action, success); }
     if (leg) { this.commit(Journey.depart(this.world, leg)); }
     if (this.definition) { this.refresh(); }
@@ -380,7 +380,7 @@ export class Campaign implements WatchHost {
       this.commit(Membership.resolve({ current: this.current, company: this.playerActor, module: this.module,
         world: this.world, creatures: this.creatures }, action.resolve)); this.refresh(); return;
     }
-    if (action.resolve && !['combat', 'recover', 'rough'].includes(action.resolve.name) && !action.interrupt) {
+    if (Shelter.finds(action) && !Shelter.rest(action) && !Interruption.breaks(action)) {
       const e = this.field(action); combat.push(...e); PlaneLaws.carry(this.world, this.live, e, w => this.commit(w));
     }
   }
@@ -396,8 +396,8 @@ export class Campaign implements WatchHost {
   // What an activity that can be interrupted brings (a search, its finds) comes, like a rest's recovery, when it has
   // run its course and was not interrupted, not before it is known whether it happened (see settle).
   private shelter(action: Operator, combat: CombatEvent[], success: boolean): boolean {
-    const safe = Shelter.safe(action, (r, s) => this.world.test(ModuleWriter.call(r, s))), name = action.resolve?.name;
-    const due = safe && (Shelter.rest(action) || (success && !!action.interrupt && !!name && name !== 'combat'));
+    const safe = Shelter.safe(action, (r, s) => this.world.test(ModuleWriter.call(r, s)));
+    const due = safe && (Shelter.rest(action) || (success && Interruption.breaks(action) && Shelter.finds(action)));
     if (due) { combat.push(...this.field(action)); this.refresh(); }
     return safe;
   }

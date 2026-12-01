@@ -53,9 +53,9 @@
     "minutes": {"tier": "lowered", "by": ["packages/kyr-lang/src/transition.ts", "src/campaign/action-time.ts"], "note": "carried by the act's transition (Takes) and read by the host only from it (Transitions.takes)"},
     "until": {"tier": "lowered", "by": ["packages/kyr-lang/src/transition.ts", "src/campaign/action-time.ts"], "note": "carried by the act's transition (Takes) and read by the host only from it (Transitions.takes)"},
     "told": {"tier": "projection", "by": ["src/campaign/module-exports.ts", "src/campaign/action-schemas.ts"]},
-    "interrupt": {"tier": "host-only", "by": ["src/campaign/action-schemas.ts", "src/campaign/interruption.ts"]},
-    "watchful": {"tier": "host-only", "by": ["src/campaign/interruption.ts", "src/campaign/watch-loop.ts"]},
-    "meanwhile": {"tier": "host-only", "by": ["src/campaign/action-schemas.ts", "src/campaign/watch-loop.ts"]},
+    "interrupt": {"tier": "lowered", "by": ["packages/kyr-lang/src/transition.ts", "src/campaign/action-schemas.ts"], "note": "carried by the act's transition (Watching) and read by the host only from it (Transitions.watch)"},
+    "watchful": {"tier": "lowered", "by": ["packages/kyr-lang/src/transition.ts", "src/campaign/interruption.ts"], "note": "carried by the act's transition (Watching) and read by the host only from it (Transitions.watch)"},
+    "meanwhile": {"tier": "lowered", "by": ["packages/kyr-lang/src/transition.ts", "src/campaign/watch-loop.ts"], "note": "carried by the act's transition (Watching) and read by the host only from it (Transitions.watch)"},
     "perceived": {"tier": "host-only", "by": ["src/campaign/campaign.ts"], "note": "told by ActionParts.told, carried by the transition IR"}
   },
   "Change": {

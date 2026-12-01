@@ -40,5 +40,8 @@ describe('the host running change_thing through the transition IR, over the gold
     console.log(JSON.stringify(Object.fromEntries(HostTransitions.checkedBy)));
     expect(HostTransitions.checkedBy.get('talk')?.offered).toBeGreaterThan(50);
     expect(HostTransitions.checkedBy.get('talk')?.committed).toBeGreaterThan(0);
+    // An act under a watch that may break it off, done by no check (lang6-1201: the walk's wait for dark), committed
+    // through its transition as its watch ends.
+    expect(HostTransitions.checkedBy.get('watch')?.committed).toBeGreaterThan(0);
   }, 120000);
 });

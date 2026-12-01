@@ -1,4 +1,4 @@
-import { type Operator, type Predicate, type World, ModuleWriter, KyrObservations } from 'kyr-lang';
+import { type Operator, type Predicate, type World, ModuleWriter, KyrObservations, Transitions } from 'kyr-lang';
 import { Nearby } from './nearby';
 
 export interface Watch {
@@ -15,12 +15,16 @@ export interface Watch {
 // company perceives where it is; a watchful one also when anyone comes or goes, or what is seen there changes. What
 // stopped it is told.
 export class Interruption {
+  // Whether an act may be broken off as it runs: its transition's watch says what may (Transitions.watch).
+  static breaks(action: Operator): boolean { return !!Transitions.watch(action)?.until; }
   static begin(world: World, action: Operator, player: string | undefined, elapsed: number): Watch | undefined {
-    if (!(action.interrupt || action.watchful) || !player) { return undefined; }
-    return { ...action.interrupt ? { predicate: action.interrupt } : {},
-      held: !!action.interrupt && world.test(action.interrupt), present: this.present(world, player), heard: 0,
+    // The watch is its transition's (Transitions.watch): what may break it off, and whether it is watchful.
+    const kept = Transitions.watch(action), until = kept?.until;
+    if (!(until || kept?.watchful) || !player) { return undefined; }
+    return { ...until ? { predicate: until } : {},
+      held: !!until && world.test(until), present: this.present(world, player), heard: 0,
       started: elapsed, looked: this.lines(world, player).map(o => o.id), dark: this.dark(world, player),
-      ...action.watchful ? { seen: this.lines(world, player).map(o => o.id) } : {} };
+      ...kept?.watchful ? { seen: this.lines(world, player).map(o => o.id) } : {} };
   }
   // Why the activity stops after this watch, if it does.
   static check(watch: Watch, world: World, player: string, happenings: { text: string }[]): string | undefined {

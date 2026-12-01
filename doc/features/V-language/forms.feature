@@ -594,3 +594,19 @@ Feature: Authoring forms and their lint
       (Anchoring.nearness). Read over the golden walk, no slower. Observation.anchor and Module.seen move from
       host-only to reference (78 host-only)
     When: M22-beta, Instruments
+
+  @OR-5381 @P3 @requirement
+  Scenario: An act's watch is its transition's, and one broken off with no check commits its failure through it
+    Spec: test/small/act-watch.test.ts
+    In: an act's watch, carried by its transition
+    Test: is broken off on the kernel by what comes to hold, and commits its failure through its transition
+    Status: closed (1 Dec, lang6-1201): `Interrupted when`, `Watchful` and `Meanwhile` are the act's transition's
+      (Watching: until, watchful, meanwhile), carried through the IR both ways and read by the host only from it
+      (Transitions.watch: the watch loop, the interruption, the campaign). An act that may be broken off and is done
+      by no check comes to its writes by a choice of two means, ran its course while its watch kept (the host's to
+      say, TransitionContext.kept) or broken off; the host commits it through its transition as its watch ends
+      (Transitions.ended, HostTransitions.ended), never by its Operator's failure. The golden walk's events and worlds
+      are byte for byte the same; its wait for dark is committed so, beside the Operator's path
+      (test/host-transitions-golden). Operator.interrupt, watchful and meanwhile move from host-only to lowered (75
+      host-only)
+    When: M22-beta, Instruments

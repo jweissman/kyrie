@@ -25,9 +25,9 @@ export class HostTransitions {
   static readonly checked = { offered: 0, committed: 0 };
   // The same, by family.
   static readonly checkedBy = new Map<string, { offered: number; committed: number }>();
-  private static count(op: Operator, what: 'offered' | 'committed') {
+  private static count(op: Operator, what: 'offered' | 'committed', family = this.family(op)!) {
     this.checked[what]++;
-    const family = this.family(op)!, by = this.checkedBy.get(family) ?? { offered: 0, committed: 0 };
+    const by = this.checkedBy.get(family) ?? { offered: 0, committed: 0 };
     by[what]++;
     this.checkedBy.set(family, by);
   }
@@ -39,8 +39,9 @@ export class HostTransitions {
   }
   // An act done by a check is offered as the Operator's path offered it, by what comes of it coming off: the check is
   // made as it is done, never as it is offered.
-  private static readonly offering: TransitionContext = { check: HostTransitions.came };
-  private static readonly missed: TransitionContext = { check: HostTransitions.failed };
+  // The same of a watch: kept, as it is offered; broken off, an act that did not come off.
+  private static readonly offering: TransitionContext = { check: HostTransitions.came, kept: HostTransitions.came };
+  private static readonly missed: TransitionContext = { check: HostTransitions.failed, kept: HostTransitions.failed };
   private static came(this: void): boolean { return true; }
   private static failed(this: void): boolean { return false; }
   // Whether the act of this schema under this binding is offered: every phase of the lifecycle but the commit. The
@@ -63,9 +64,10 @@ export class HostTransitions {
   }
   // The world after the act: its transition planned and committed, where it is of a family the IR runs; else its
   // Operator's changes applied. One done by a check commits the means its outcome took (the host made the check); one
-  // that did not come off and was done by none (an activity interrupted) is not yet the IR's, and applies its failure.
-  // Refused at commit, it was offered against another world: an error, as an act the campaign cannot find is.
+  // that may be broken off and is done by none commits through its transition as its watch ends (ended). Refused at
+  // commit, it was offered against another world: an error, as an act the campaign cannot find is.
   static apply(world: World, action: Operator, schema: Operator | undefined, success: boolean): World {
+    if (!action.resolve && Transitions.watch(action)?.until) { return this.ended(world, action, success); }
     const t = schema && (success || schema.resolve) ? this.of(schema) : undefined;
     const invocation = t && this.invocation(action);
     const changes = success ? action.success : action.failure;
@@ -75,6 +77,24 @@ export class HostTransitions {
     if (this.oracle) {
       this.count(action, 'committed');
       if (after.key() !== world.apply(changes).key()) { throw new Error(`${action.id}: committed otherwise than its Operator`); }
+    }
+    return after;
+  }
+  // An act under a watch that may break it off, done by no check, committed as the watch ends (lang6-1201 item 2):
+  // by its own transition, made from the act as it was begun (its guards read then: Guards.settled), its condition
+  // read then too (Transitions.ended), by the means the watch came to: ran its course, or broken off, its failure.
+  private static ended(world: World, action: Operator, success: boolean): World {
+    const t = Transitions.ofOperator(action);
+    const context = success ? this.offering : this.missed;
+    const { world: after, trace } = Transitions.ended(world, t, action.bindings ?? {}, context);
+    if (trace.outcome === 'refused') {
+      throw new Error(`${action.id}: refused as its watch ends (passed: ${trace.phases.join(', ') || 'none'})`);
+    }
+    if (this.oracle) {
+      this.count(action, 'committed', 'watch');
+      if (after.key() !== world.apply(success ? action.success : action.failure).key()) {
+        throw new Error(`${action.id}: ended otherwise than its Operator`);
+      }
     }
     return after;
   }

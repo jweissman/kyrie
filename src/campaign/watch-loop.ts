@@ -6,7 +6,7 @@ import { Interruption } from './interruption';
 import { Arrivals } from './arrivals';
 import { Journey, type Leg } from './journey';
 import { QuietWatches } from './quiet-watches';
-import type { Operator, World } from 'kyr-lang';
+import { type Operator, type World, Transitions } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 
 interface Passing { before: World; combat: CombatEvent[]; journey?: { leg: Leg; arrive: () => void } }
@@ -38,10 +38,10 @@ export class WatchLoop {
     QuietWatches.witness?.(host);
     return passed;
   }
+  // What holds meanwhile is its transition's watch's (Transitions.watch).
   private static meanwhile(host: WatchHost, action: Operator, kind: 'assert' | 'retract') {
-    if (action.meanwhile?.length && host.persistent) {
-      host.commitWorld(host.world.apply(action.meanwhile.map(call => ({ kind, call }))));
-    }
+    const meanwhile = Transitions.watch(action)?.meanwhile;
+    if (meanwhile && host.persistent) { host.commitWorld(host.world.apply(meanwhile.map(call => ({ kind, call })))); }
   }
   private static fallen(host: WatchHost): boolean {
     const { definition, creatures } = host.tickState;
@@ -67,7 +67,7 @@ export class WatchLoop {
     }
     // A company asleep puts its lights out (see FieldUse.advance), and so does one sitting out the hours.
     const asleep = ['recover', 'rough'].includes(action.resolve?.name ?? '')
-      || (action.meanwhile ?? []).some(call => WatchLoop.lightless.includes(call.name));
+      || (Transitions.watch(action)?.meanwhile ?? []).some(call => WatchLoop.lightless.includes(call.name));
     for (let tick = 0; tick < watches && !why; tick++) {
       if (journey && tick === watches - 1) { journey.arrive(); }
       host.advanceWatch(combat, asleep);
@@ -95,7 +95,7 @@ export class WatchLoop {
       // What is said in its last watch does not break it off: it has run its course, and what was said is told among
       // what happened (the bell on the east point at first light had been a wait's whole answer, every morning:
       // BO-09). A light given out or someone come still does; and a watchful one waits for just what is said.
-      const said = tick === watches - 1 && !action.watchful ? happenings.slice(0, watch?.heard) : happenings;
+      const said = tick === watches - 1 && !watch?.seen ? happenings.slice(0, watch?.heard) : happenings;
       why = watch && Interruption.check(watch, host.world, player!, said);
     }
     const interrupted = watch && why ? Interruption.told(watch, why, host.tickState.current.elapsed) : undefined;

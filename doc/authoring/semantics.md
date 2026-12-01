@@ -36,6 +36,12 @@ is not lit as the act begins, so the hall gets no five.
 
 An act resolved by a check (`Resolve check(…)`) is a host's: the reference never offers it, and `check` says so.
 
+An act that runs under a watch says what may break it off (`Interrupted when …`), whether it notices more (`Watchful.`)
+and what holds while it runs and not after (`Meanwhile …`). One that may be broken off and has no check is done by one
+of two means: it ran its course while its watch kept, and its `On success` changes are made; or it was broken off, and
+its `On failure` changes are made instead. Its condition is read as it begins, not again as it ends. Whether the watch
+kept is a host's to say, whose clock runs it; the reference keeps no clock, and there nothing breaks an act off.
+
 ## A rule
 
 After an act, the rules are fired to rest. Pass after pass, the rules are read in the order they are written. Each
