@@ -1,0 +1,211 @@
+// Ported from test/the-lull.test.ts (scripts/spec-port.ts).
+Module lull_city_specs "The Lull" {
+  Spec keeps_one_day_seven "keeps one day in seven: the road shut, then open at six, a wait at the stone, a night inside is a week outside" seed lull {
+    Play "Sixways street$", "To the Fold-stone$".
+    Expect no choice "To the Tump's shoulder".
+    Expect told "the Lull is two days off".
+    Play "Sit down by the Fold-stone".
+    Expect measure watch(clock) = 276.
+    Expect choice "To the Tump's shoulder".
+    Play "To the Tump's shoulder".
+    Play "To Linger green", "=20:30", "Lie down Lull-fashion".
+    Expect measure watch(clock) = 1284.
+    Expect not weary(party).
+    Play "=23:50", "To the Tump's shoulder", "=+3".
+    Expect at(party, tump_shoulder).
+    Expect no choice "To the Fold-stone".
+  }
+
+  Spec shows_law_watching_lets "shows the law at the Watching, and lets it be found out: a cairn for a coin falls, a skep for a coin stands, a gift to win comes apart" seed lull {
+    Play law_arrive, law_aldith, law_lettice, law_hob, law_found, law_next.
+    Expect knows(party, wage_ravels).
+    Expect knows(party, loved_wage_holds).
+    Expect knows(party, given_to_win).
+    Expect letticeShamed(lettice).
+    Expect told "the worst thing that has happened to Lettice Pryce in fifty years".
+    Expect knows(party, meaning_law).
+  }
+
+  Spec seventh_day_poppy_hester "the Seventh Day: poppy for Hester, a clock that holds, Tobias comes down for love, and the week comes back with the Lullday kept" seed lull {
+    Play seventh_arrive, seventh_hester, seventh_corin, seventh_poppy, seventh_kezia, seventh_night1, seventh_day2, seventh_day3.
+    Expect hesterEased(hester).
+    Expect not hesterDead(hester).
+    Expect corinClockHeld(corin).
+    Expect tobiasLovePath(tobias).
+    Expect wardensAside(wardens).
+    Expect handsMeaning(lull_country) >= 5.
+    Expect weekReturned(lull_country).
+    Expect not lawGone(lull_country).
+    Expect reached(seventh_day) and count(reached(?ending)) == 1.
+    Expect told "AND THEN MONDAY".
+  }
+
+  Spec monday_tobias_gave_hester "Monday: Tobias gave Hester her Monday himself, and comes down in grief, the Lull ends and its law with it" seed lull {
+    Play monday_arrive, monday_tobias, monday_corin, monday_kezia, monday_night1, monday_day2, monday_day3.
+    Expect diedBy(hester, tobias).
+    Expect knows(party, tobias_killed).
+    Expect tobiasGrief(tobias).
+    Expect lawGone(lull_country).
+    Expect reached(monday) and count(reached(?ending)) == 1.
+    Expect told "where the work is".
+  }
+
+  Spec long_sunday_club_works "the Long Sunday: the Club works, the wardens sit down for Kezia, and the bridge holds without the Lull ending" seed lull {
+    Play sunday_arrive, sunday_corin, sunday_kezia, sunday_night1, sunday_night2, sunday_day3.
+    Expect bridgeBuilt(club).
+    Expect not joins(tobias).
+    Expect not weekReturned(lull_country).
+    Expect reached(long_sunday) and count(reached(?ending)) == 1.
+  }
+
+  Spec bridge_leat_nobody_kept "the Bridge in the Leat: nobody kept the wardens off, and a warden meant it" seed lull {
+    Play broken_arrive, broken_corin, broken_night1, broken_night2, broken_day3.
+    Expect wardensBroke(club).
+    Expect corinHurt(corin).
+    Expect reached(broken_bridge) and count(reached(?ending)) == 1.
+    Expect told "He meant it".
+  }
+
+  Spec sixnight_awake_midnight_hands "the Sixnight: awake at midnight, the Hands set you to the loom for the six days, and you come out with the cloth you wove" seed lull {
+    Play loom_arrive, loom_awake.
+    Expect measure watch(clock) = 1284.
+    Expect at(party, mill_yard).
+    Expect carries(party, shift_bolt).
+    Expect told "you look up for a window, and there is none".
+  }
+
+  Spec sixnight_lain_down_beam "the Sixnight, lain down in: the beam read, the Overseer passed open-handed, and out by the Weaver's Gap into Sixways" seed lull {
+    Play sixnight_arrive, sixnight_hob, sixnight_awake, sixnight_gap.
+    Expect knows(party, beam_names).
+    Expect told "There is no Tobias Lindsell".
+    Expect restingBefore(party).
+    Expect at(party, sx_spring).
+    Expect sixnightLived(party).
+    Expect watch(clock) < 420.
+  }
+
+  Spec ribbons_sale_comes_undone "the ribbons: a sale comes undone whoever loves whom, and the mothers of Linger are set right, Nan is put out" seed lull {
+    Play ribbons_arrive, ribbons_jenet, ribbons_tell, ribbons_next.
+    Expect knows(party, nan_ribbons_ravel).
+    Expect not carries(party, nan_ribbon).
+    Expect jenetHealed(jenet).
+    Expect nanBanned(nan).
+  }
+
+  Spec old_brock_honey_sett "the Old Brock: honey at the sett, a truce, and Hob Linsey will feed him every Lullday" seed lull {
+    Play brock_arrive, brock_hobday, brock_hob, brock_sett.
+    Expect brockTruce(brock).
+    Expect brockFed(brock).
+  }
+
+  Spec bridegift_told_what_each "the Bride-Gift: told what each of them wants, Abel makes a cart-seat, it holds, and they are married at the Watching" seed lull {
+    Play wedding_abel, wedding_wenna, wedding_nights.
+    Expect abelMeans(abel).
+    Expect wedded(wenna).
+    Expect told "Go you, go you".
+  }
+
+  Spec waiting_woman_told_that "the Waiting Woman: told that Dorcas is ill, Piran goes out over the Tump with her that night" seed lull {
+    Play dorcas_sixways, dorcas_piran.
+    Expect piranKnowsIll(piran).
+    Expect at(piran, sx_taproom).
+  }
+
+  Spec simeon_turned_back_wardens "Simeon: turned back by the wardens on the shoulder in the morning, and brought home after eleven" seed lull {
+    Play simeon_arrive, simeon_hester, simeon_out, simeon_back, simeon_again.
+    Expect simeonTurned(simeon).
+    Expect simeonHome(simeon).
+    Expect told "They've painted the Glossary".
+  }
+
+  Spec linnet_carving_made_meaning "Linnet: a carving made meaning it, a tune with a next bit, and a promise to stay" seed lull {
+    Play linnet_arrive, linnet_day1, linnet_day2, linnet_day3.
+    Expect linnetLoves(linnet).
+    Expect keepsakeKept(keepsake).
+    Expect linnetTune(linnet).
+    Expect stayPromised(party).
+  }
+
+  Spec cleric_eases_hester_words "a cleric eases Hester with the words for the dying, and nothing is bought across the Tump" seed lull in "cleric.campaign.json" {
+    Play rites_arrive, rites_hester.
+    Expect hesterEased(hester).
+    Expect hesterBlessed(hester).
+    Expect not tobiasSawPoppy(tobias).
+  }
+
+  Spec thief_takes_simeon_round "a thief takes Simeon round the Tump by the sheep-walk when the wardens have turned him back" seed lull in "thief.campaign.json" {
+    Play sheep_arrive, sheep_hester, sheep_out, sheep_back, sheep_sneak.
+    Expect simeonTurned(simeon).
+    Expect simeonHome(simeon).
+    Expect at(party, strike_post).
+  }
+
+  Spec bard_sings_strikers_hymn "a bard sings the strikers' hymn at the Overseer, and it goes down among the Hands, a monk meets it and must answer (the first life)" seed lull in "bard.campaign.json" {
+    Play overseer_arrive, overseer_hob, overseer_awake.
+    Expect at(overseer, loom_floor).
+    Expect told "Rest and be thankful".
+  }
+
+  Spec bard_sings_strikers_hymn_2 "a bard sings the strikers' hymn at the Overseer, and it goes down among the Hands, a monk meets it and must answer (the second life)" seed lull in "monk.campaign.json" {
+    Play overseer_arrive, overseer_hob, overseer_awake.
+    Expect at(overseer, bell_loft).
+    Expect warned(overseer, party).
+  }
+
+  Spec hesters_monday_from_companys "Hester's Monday from the company's hand: the phial bought of Ruth Coll, Simeon sits with her, and Tobias comes to the Table" seed lull {
+    Play phial_arrive, phial_hester, phial_out, phial_in.
+    Expect diedBy(hester, party).
+    Expect simeonWith(hester).
+    Expect not tobiasCarries(tobias).
+    Expect told "Only yours".
+  }
+
+  Spec corin_told_what_was "Corin told what was Tobias's to tell, and asked to hear it from him: the love path is open by another door" seed lull in "cleric.campaign.json" {
+    Play betrayal_arrive, betrayal_day1, betrayal_day2.
+    Expect tobiasConfessed(tobias).
+    Expect not corinBetrayed(corin).
+    Expect tobiasLovePath(tobias).
+  }
+
+  Spec linnet_asked_come_out "Linnet asked to come out over the Tump, and asked again in the road: she joins the company with her fiddle" seed lull {
+    Play linnet_arrive, linnet_day1, linnet_day2.
+    Play "Talk to Linnet", "Linnet Gale asks whether", "Ask Linnet Gale to come out over the Tump", "Take your leave", "Ask Linnet Gale to join".
+    Expect travelsWith(linnet, party).
+    Expect not stayPromised(party).
+  }
+
+  Spec long_sunday_paid_hasketts "the Long Sunday paid for: Haskett's wages carried in, and what the paid townsfolk built comes apart at the Watching" seed lull {
+    Play wages_arrive, wages_corin, wages_kezia, wages_wages, wages_night1, wages_night2, wages_day3.
+    Expect clubPaid(club).
+    Expect joins(folk).
+    Expect reached(long_sunday) and count(reached(?ending)) == 1.
+    Expect told "The people who were paid stand looking at their hands".
+  }
+
+  Spec watchful_cleric_scholarly_bard "a watchful cleric, a scholarly bard, a ranger, a climbing monk, and a thief who learned the hymn (the first life)" seed lull in "cleric.campaign.json" {
+    Play insight_arrive, insight_insight.
+    Expect knows(party, which_side).
+  }
+
+  Spec watchful_cleric_scholarly_bard_2 "a watchful cleric, a scholarly bard, a ranger, a climbing monk, and a thief who learned the hymn (the second life)" seed lull in "bard.campaign.json" {
+    Play lore_arrive, lore_lore.
+    Expect knows(party, gloss_forty).
+    Expect hesterAsksSimeon(hester).
+  }
+
+  Spec watchful_cleric_scholarly_bard_3 "a watchful cleric, a scholarly bard, a ranger, a climbing monk, and a thief who learned the hymn (the third life)" seed lull in "ranger.campaign.json" {
+    Play woodcraft_arrive, woodcraft_hob.
+    Expect brockTruce(brock).
+  }
+
+  Spec watchful_cleric_scholarly_bard_4 "a watchful cleric, a scholarly bard, a ranger, a climbing monk, and a thief who learned the hymn (the fourth life)" seed lull in "monk.campaign.json" {
+    Play hoist_arrive, hoist_awake.
+    Expect at(party, bell_loft).
+  }
+
+  Spec watchful_cleric_scholarly_bard_5 "a watchful cleric, a scholarly bard, a ranger, a climbing monk, and a thief who learned the hymn (5 life)" seed lull in "thief.campaign.json" {
+    Play chest_arrive, chest_hymn, chest_awake.
+    Expect knows(party, hymn_learned).
+    Expect carries(party, notched_shilling).
+  }
+}

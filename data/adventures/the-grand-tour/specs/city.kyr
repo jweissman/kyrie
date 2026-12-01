@@ -1,0 +1,28 @@
+// Ported from test/the-grand-tour.test.ts (scripts/spec-port.ts).
+Module sennet_city_specs "The Grand Tour" {
+  Spec grand_tour_bard_four "the Grand Tour, for a bard: four petals by four courts' own games, a petal made in Lamp Street, the Door opened" seed sennet {
+    Play tour_fire.
+    Expect everCrowned(party).
+    Expect carries(party, fire_petal).
+    Play tour_fabian_earth.
+    Expect travelsWith(fabian, party).
+    Expect travelsWith(chert, party).
+    Expect carries(party, earth_petal).
+    Play tour_whelm.
+    Expect admittanceLaughed(admittance).
+    Expect carries(party, water_petal).
+    Expect knows(party, perrin_alive).
+    Expect knows(party, keel_petal).
+    Play tour_cloudgate.
+    Expect aubreyFriend(aubrey).
+    Expect knows(party, keel_ladder_known).
+    Play tour_air, tour_made.
+    Expect not furnaceCold(glasshouse).
+    Expect madeReady(prue).
+    Play tour_door.
+    Expect madeSet(sennet_bay).
+    Expect not cloudgateFell(sennet_bay).
+    Expect doorward(party).
+    Expect reached(end_made_petal) and count(reached(?ending)) == 1.
+  }
+}

@@ -1,0 +1,26 @@
+// Ported from test/liberty-of-the-ice-builds.test.ts (scripts/spec-port.ts).
+Module pellam_builds_specs "The Liberty of the Ice: who you are" {
+  Spec ranger_reads_snow_black "a ranger reads the snow by the black hole, sees the drowned walked away, and goes up to the bear as to one in a wood" seed lisk with ranger (hunter) {
+    Play ranger_in.
+    Expect knows(party, tracks_read).
+    Expect knows(party, not_drowned).
+    Play ranger_bear.
+    Expect bearTried(party).
+  }
+
+  Spec plain_farmhand_charm_finds "a plain farmhand with no charm finds the drowned alive, and wins the Silver Tongue with the truth" seed lisk with warrior (farmer) {
+    Play commoner_in.
+    Expect knows(party, hired_sold).
+    Expect benchTruth(party).
+    Expect broomTold(broom).
+    Expect benchWon(party).
+    Expect harkerWary(harker).
+  }
+
+  Spec scholar_reads_debtors_counterpart "a scholar reads the debtor's counterpart, and at the Landing shows the Reeve a three made into thirty" seed lisk with mage (scholar) {
+    Play counterpart_in, counterpart_landing.
+    Expect knows(party, gant_altered).
+    Expect gantVoided(gant).
+    Expect harkerForger(harker).
+  }
+}

@@ -3,20 +3,12 @@ import { Journey } from '../src/session/journey';
 import { Bowl, L } from './support/low-water';
 import { PlaySession } from '../src/session/play-session';
 
+// The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
+// the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 12 tests).
+
 // Low Water, played by the labels a player sees (doc/adventures/low-water). Ammerlin's Mere is falling; the company is
 // the Office's Independent Assessor. Each journey is one way the six days to the Hearing can go, from the Rim.
 describe('Low Water', () => {
-  it('opens on the Rim, with Isaura at the head of the Stair, and learns the Dyers\' Basin by the third bell', async () => {
-    const j = await Bowl.start();
-    await j.play(...Bowl.arrive);
-    expect(j.holds('travelsWith', L('isaura'), 'party')).toBe(true);
-    await j.play(...Bowl.toDyers);
-    expect(j.measure(L('level'), L('dyers'))).toBe(3);
-    await j.play(...Bowl.basin);
-    expect(Bowl.knows(j, 'arch_mouths')).toBe(true);
-    expect(j.holds(L('vatsDrowned'), L('vat_yard'))).toBe(false);
-    expect(Bowl.said(j)).toContain('third bell');
-  }, 120000);
   it('finds the forty ells, the Short Hymn and the keeper\'s book, and puts them together', async () => {
     const j = await Bowl.start();
     await j.play(...Bowl.act1);
@@ -130,29 +122,6 @@ describe('Low Water: the breach, the warrant and the Hearing', () => {
     await j.play('^To the hall of the Office', '^Out to Measures Square', '^To the head of the Stair', '^To the north road', 'Go up out of the Bowl');
     expect(j.holds('reached', L('census_ended'))).toBe(true);
   }, 300000);
-  it('warns Dov off with his sister\'s figures, and the diggers dam the throat and come through alive', async () => {
-    const j = await Bowl.start('dam');
-    await j.play(...Bowl.arrive, '^To Measures Square', "^To the Dyers' Walk", '^To the lock stair', '^To the Ward landing', '^To the new mud',
-      '^To the dig', 'Talk to Dov', 'Quill.s agent', 'Take your leave', ...Bowl.freeze, '=242', '^Into the Listening Hall', 'throat of the Listening Hall',
-      'Gauge the bottom of the throat', 'Listening Hall', '^Out to the dig', '?^To the new mud', '?^To the Ward landing', '?^To Tench Row',
-      "?^To Dov Vant's yard", 'Talk to Dov',
-      'bottom of the throat is under the Mere', 'Take your leave', 'Tell Isaura that Dov listened', '=440');
-    expect(j.holds(L('cofferdam'), L('dig'))).toBe(true);
-    expect(j.holds(L('breached'), L('dig'))).toBe(true);
-    expect(j.holds(L('drowned'), L('diggers'))).toBe(false);
-    expect(Bowl.said(j)).toContain('The dam held');
-  }, 300000);
-  it('stands the bailiffs off at the dig with the Office\'s warrant, and Dov is not taken', async () => {
-    const j = await Bowl.start('warrant');
-    await j.play(...Bowl.act1, 'Ask Isaura what she thinks of Piet', '^To the lock stair', "^To the Dyers' Walk", '^To Measures Square',
-      '^Into the Office of Measures', "Registrar's room", 'Talk to Registrar', 'warrant over the Ninth Lock',
-      'Take your leave', '^To the hall of the Office', '^Out to Measures Square', "^To the Dyers' Walk", '^To the lock stair',
-      '^To the Ward landing', '^To the new mud', '^To the dig', '=331', "Show the bailiffs the Office's warrant");
-    expect(j.holds(L('sentAway'), L('bailiffs'))).toBe(true);
-    await j.play('=+6');
-    expect(j.holds(L('dovHeld'), L('dov'))).toBe(false);
-    expect(Bowl.said(j)).toContain('as if he had never seen her before');
-  }, 300000);
   it('drains the Dyers\' Basin the quick way, by the Sump\'s overflow, and Mag Torrin loses her season', async () => {
     const j = await Bowl.start('vats');
     await j.play(...Bowl.arrive, ...Bowl.toDyers, "Unchain the Sump's overflow", '=+3', 'Wind the sump gate up', '=+3');
@@ -184,33 +153,6 @@ describe('Low Water: the breach, the warrant and the Hearing', () => {
     for (const f of ['engine_seen', 'question_heard', 'count_heard']) { expect(Bowl.knows(back, f)).toBe(Bowl.knows(j, f)); }
     expect(back.taken.map(t => t.told)).toEqual(j.taken.slice(-back.taken.length).map(t => t.told));
     expect(Bowl.mere(back)).toBe(Bowl.mere(j));
-  }, 300000);
-  it('names the Guild at the Hearing, and the Council closes the Channel and the mills go dark', async () => {
-    const j = await Bowl.start('guild');
-    await j.play(...Bowl.act1, '=820', 'Ask Isaura if she will sign', ...Bowl.toMootFromLock, '=889', 'Rise and give your Finding',
-      "the Channel's draw", "Isaura Vant's tally", "Name the cause: the Guild", 'close the Fulling Channel', 'Rest your Finding');
-    expect(j.holds(L('dissented'), L('isaura'))).toBe(true);
-    expect(j.holds(L('verdictGuild'), L('ammerlin'))).toBe(true);
-    expect(j.holds(L('charterLost'), L('ammerlin'))).toBe(true);
-    expect(Bowl.state(j, 'channel_gate', 'to_mere')).toBe(true);
-    await j.play('^To the hall of the Office', '^Out to Measures Square', '^To the head of the Stair', '^To the north road', 'Go up out of the Bowl');
-    expect(j.holds('reached', L('guild'))).toBe(true);
-  }, 300000);
-  it('keeps the count: the Fourth Remainder sung again, and the last door held shut when the census closes', async () => {
-    const j = await Bowl.start('kept-count');
-    await j.play(...Bowl.act1, ...Bowl.trial, ...Bowl.descent, ...Bowl.night, ...Bowl.morning, '^To the new mud', '^To the Ward landing',
-      '^To the lock stair', "^To the Dyers' Walk", '^To Measures Square', '^Into the Sounding', "Cantor's room", 'Talk to Cantor',
-      'the Fifth Remainder was', 'what the Fourth Remainder said', 'sing the Fourth every night', 'Take your leave', "^To the Sounding's nave",
-      '^Out to Measures Square', '^To the head of the Stair', '^To the Rim Gauge', '^To the fulling mills', 'Into the Guild counting',
-      "Quill.s counting-room", 'Talk to Harrow', 'working machine under the Mere', 'what the city would owe him', "Agree to Quill's terms",
-      'Take your leave', '^To the counting-house floor', '^Out to the fulling mills', '^To the Rim Gauge', 'Break out the old third mouth',
-      '=+300');
-    expect(j.holds(L('complete'), L('reckoner'))).toBe(true);
-    expect(j.holds(L('doorHeld'), L('reckoner'))).toBe(true);
-    expect(Bowl.said(j)).toContain('The Fourth holds it.');
-    expect(Bowl.said(j)).toContain('the fountains take it up and hum');
-    await j.play('^To the head of the Stair', '^To the north road', 'Go up out of the Bowl');
-    expect(j.holds('reached', L('census_kept'))).toBe(true);
   }, 300000);
   // What the census of acts that change nothing found meant to matter (OR-232, OR-233): the names of the drowned weigh
   // with the Council as every other thing laid before it does, and a Quill who has conceded his engineers' report to

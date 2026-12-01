@@ -1,0 +1,15 @@
+// Ported from test/liberty-of-the-ice-mariner.test.ts (scripts/spec-port.ts).
+Module pellam_mariner_specs "The Liberty of the Ice: the mariner's wife" {
+  Spec met_head_hay_stairs "is met at the head of Hay Stairs, says what she waits for, and gives a letter for Captain Bascom at Tolleth, once" seed lisk {
+    Play ">pellam__hay_stairs".
+    Expect at(fosdyke, hay_stairs).
+    Expect not holding(party, map).
+    Expect no choice "Ask Jennet Fosdyke whether she has a letter to go south".
+    Play "Ask Jennet Fosdyke what she is looking at".
+    Expect told "Dorothea, Captain Bascom".
+    Expect knows(party, fosdyke_packet).
+    Play "Ask Jennet Fosdyke whether she has a letter to go south".
+    Expect holding(party, map).
+    Expect no choice "Ask Jennet Fosdyke whether she has a letter to go south".
+  }
+}

@@ -1,0 +1,61 @@
+// Ported from test/liberty-of-the-ice.test.ts (scripts/spec-port.ts).
+Module pellam_city_specs "The Liberty of the Ice" {
+  Spec front_door_liar_squire "the Front Door, for a liar: the Squire believed, the bondhouse shown, the flock sold for the hired, and the hired given their hands back" seed lisk {
+    Play long_in, long_court, long_supper.
+    Expect squireBelieved(harker).
+    Expect stockShown(party).
+    Expect knows(party, bondbook_read).
+    Play long_night, long_shake.
+    Expect indenturesTraded(party).
+    Expect saidKnowing(party).
+    Play long_landing.
+    Expect callowAcquitted(callow).
+    Expect landed(flock_bargain).
+    Expect hiredReleased(lisk).
+    Play long_end.
+    Expect reached(long_con) and count(reached(?ending)) == 1.
+  }
+
+  Spec score_thief_purse_lifted "the Score, for a thief: the purse lifted back, the Squire believed on fell wool, the half taken, and out past Harker's man" seed lisk with thief (cutpurse) {
+    Play score_in, score_fell, score_supper, score_away, score_end.
+    Expect earnestTaken(party).
+    Expect not urselTook(party).
+    Expect melted(flock_bargain).
+    Expect reached(score) and count(reached(?ending)) == 1.
+  }
+
+  Spec unswearing_scholar_icicles_key "the Unswearing, for a scholar: Mr. Icicle's key, the ledger, the truth on the Liars' Bench, and the law of the ice said properly" seed lisk with mage (scholar) {
+    Play unswearing_in, unswearing_house, unswearing_desk, unswearing_bench, unswearing_argue, unswearing_landing, unswearing_end.
+    Expect broomTold(broom).
+    Expect knowingDoctrine(lisk).
+    Expect unsworn(lisk).
+    Expect reached(unswearing) and count(reached(?ending)) == 1.
+  }
+
+  Spec pillory_squire_shakes_real "the Pillory: the Squire shakes, the real shepherd of Hawsfold meets Harker at the Ring, and the hand is cried at the Landing" seed lisk {
+    Play pillory_in, pillory_shake, pillory_wait, pillory_end.
+    Expect squireExposed(party).
+    Expect pilloried(party).
+    Expect reached(pillory) and count(reached(?ending)) == 1.
+  }
+
+  Spec flock_that_was_squire "the Flock That Was: the Squire buys Abel Haws's real ewes, and the lie is landed true" seed lisk {
+    Play flock_in, flock_court, flock_flock, flock_landing, flock_end.
+    Expect flockReal(party).
+    Expect flockHonest(lisk).
+    Expect reached(flock_that_was) and count(reached(?ending)) == 1.
+  }
+
+  Spec hired_hand_shaken_ring "Hired: a hand shaken at the Ring and nothing done after it is landed with the rest" seed lisk with warrior (laborer) {
+    Play bound_hired, bound_end.
+    Expect landed(hire_bargain).
+    Expect reached(bound) and count(reached(?ending)) == 1.
+  }
+
+  Spec five_coin_head_drowned "Five Coin a Head: the drowned found in the hulk and sold to Kemble, the searchers take them in the second night" seed lisk {
+    Play sold_in, sold_hulk, sold_end.
+    Expect drownedSold(party).
+    Expect dickonTaken(dickon).
+    Expect reached(sold) and count(reached(?ending)) == 1.
+  }
+}

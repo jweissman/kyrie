@@ -9,9 +9,9 @@ const steps = Number(process.env.WANDER_STEPS ?? 200);
 const seeds = (process.env.WANDER_SEEDS ?? 'w1,w2').split(',');
 const walkers = [
   ['a bard', 'data/campaigns/a-winter-in-carth.campaign.json'],
-  ['a thief', 'test/fixtures/gaunt/thief.campaign.json'],
-  ['a warrior', 'test/fixtures/gaunt/warrior.campaign.json'],
-  ['a cleric', 'test/fixtures/gaunt/cleric.campaign.json'],
+  ['a thief', 'data/adventures/winter-in-carth/specs/thief.campaign.json'],
+  ['a warrior', 'data/adventures/winter-in-carth/specs/warrior.campaign.json'],
+  ['a cleric', 'data/adventures/winter-in-carth/specs/cleric.campaign.json'],
 ] as const;
 const random = (seed: string) => {
   let h = 2166136261;

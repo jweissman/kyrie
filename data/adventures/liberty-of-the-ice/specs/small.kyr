@@ -1,0 +1,140 @@
+// Ported from test/liberty-of-the-ice-small.test.ts (scripts/spec-port.ts).
+Module pellam_small_specs "The Liberty of the Ice: small adventures" {
+  Spec absolute_honey_crock_from "Absolute, by honey: a crock from Bel walked backward up Freezeland Street to the stake" seed lisk {
+    Play bear-honey_in.
+    Expect bearCalmed(absolute).
+    Expect at(absolute, bear_stake).
+  }
+
+  Spec sir_lionel_gant_night "Sir Lionel Gant, by night: led off the ice when the bailiffs have gone home, into the Clink, and his coat given" seed lisk {
+    Play gant-clink_in.
+    Expect gantSafe(gant).
+    Expect gantCoatGiven(gant).
+  }
+
+  Spec aldermans_first_wedding_rhyme "the alderman's first wedding: a rhyme, a register, a name shown and a word told, and Bel at the Ice Chapel at noon" seed lisk {
+    Play gosling_in, gosling_wedding.
+    Expect knows(party, gosling_wed).
+    Expect goslingWedsBel(gosling).
+    Expect witnessFree(gosling).
+    Expect weddingDone(lisk).
+    Expect not goslingHarker(gosling).
+  }
+
+  Spec icicle_seen_press_night "Mr. Icicle: seen at the press at night, kept, told of the printer, and married to him at eleven on the last morning" seed lisk {
+    Play thessaly_in, thessaly_eleven.
+    Expect thessalyAlly(thessaly).
+    Expect thessalyWedsNoll(thessaly).
+    Expect witnessFree(gosling).
+  }
+
+  Spec perpetual_frost_company_scholar "the Perpetual Frost Company: a scholar shows the Exchange why a tub is not a river, Harker is short of coin, and Quarle makes frost-cream" seed lisk with mage (scholar) {
+    Play quarle_in.
+    Expect frostCrashed(lisk).
+    Expect harkerShort(harker).
+    Expect quarleCream(quarle).
+  }
+
+  Spec watermen_told_what_harker "the watermen: told what Harker does on their ice, they bring sledges for nothing, and a thief empties the bondhouse by the front door" seed lisk with thief (smuggler) {
+    Play sledges_in, sledges_night.
+    Expect tredgoldAngry(tredgold).
+    Expect sledgesReady(lisk).
+    Expect hiredFled(lisk).
+    Expect not channelCut(lisk).
+  }
+
+  Spec callows_question_answered_his "Callow's question, answered his way: he slips his hand in the second night, and the hand is broken at the Landing" seed lisk {
+    Play callow-slips_in, callow-slips_night, callow-slips_landing.
+    Expect saidChanges(party).
+    Expect callowSlipped(callow).
+    Expect handBroken(callow_bargain).
+  }
+
+  Spec ursel_purse_lifted_back "Ursel: the purse lifted back, the Flashes at dusk, her brother found in the hulk, her question at the Ice Chapel, and the hand landed" seed lisk with thief (cutpurse) {
+    Play ursel_in, ursel_hulk, ursel_ask, ursel_landing.
+    Expect skated(party).
+    Expect urselMet(dickon).
+    Expect urselAsked(party).
+    Expect handfastLanded(party).
+  }
+
+  Spec careless_word_abel_told "a careless word: Abel told of the dry berth on the hulk tells Harker's people, and the searchers take Dickon in the second night" seed lisk {
+    Play leak_in, leak_night.
+    Expect toldOf(abel, hidden_hulk).
+    Expect harkerKnows(hidden_hulk).
+    Expect dickonTaken(dickon).
+  }
+
+  Spec icicles_column_ledger_given "Mr. Icicle's column: the ledger given to Thessaly at the press, and the Frost Gazette on every booth by noon" seed lisk {
+    Play gazette_in, gazette_noon.
+    Expect gazetteGiven(lisk).
+    Expect gazettePrinted(lisk).
+    Expect told "WHERE THE FARM IN THE HILLS IS".
+  }
+
+  Spec absolute_wedding_calmed_honey "Absolute at the wedding: calmed with honey, walked up Freezeland Street, and the wedding put off until the spring" seed lisk {
+    Play bear-wedding_in, bear-wedding_wedding.
+    Expect bearAtWedding(absolute).
+    Expect weddingBroken(lisk).
+    Expect witnessFree(gosling).
+  }
+
+  Spec harker_tests_squire_second "Harker tests the Squire on the second day, and the answer is the one the real shepherd gave, and late, he tells why he hires" seed lisk {
+    Play beck_in, beck_court, beck_supper, beck_day2.
+    Expect knows(party, harker_hired).
+    Expect harkerTested(party).
+    Expect testAnswered(party).
+    Expect conviction(harker, squire_claim) >= 5.
+  }
+
+  Spec wolves_fed_bucket_oxs "the wolves fed: a bucket of the ox's offal thrown upwind on the sledge road, after the Book of Frosts read at the Watermen's Hall" seed lisk {
+    Play offal_in, offal_night.
+    Expect knows(party, book_of_frosts).
+    Expect knows(party, reeve_hanged).
+    Expect wolvesFed(lisk).
+    Expect at(wolves, limbo).
+  }
+
+  Spec statute_servants_told_verger "the Statute of Servants: told by the verger, laid before Alderman Gosling for Dickon Cobb, and nailed to Harker's door in the thaw" seed lisk {
+    Play statute_in.
+    Expect knows(party, statute_servants).
+    Expect knows(party, harker_candle).
+    Expect knows(party, gallowmoor_known).
+    Expect statuteLaid(lisk).
+    Play statute_end.
+    Expect told "Statute of Servants, for one Dickon Cobb".
+  }
+
+  Spec ursel_night_why_she "Ursel at night: why she never shakes, where she learned to lie, Tansy Hobb from her own parish, and the note to J. H. in the Exchange's book" seed lisk with thief (cutpurse) {
+    Play ursel-night_in, ursel-night_late, ursel-night_note.
+    Expect knows(party, ursel_father).
+    Expect knows(party, ursel_bench).
+    Expect knows(party, ursel_hobbs).
+    Expect urselTrust(ursel) >= 3.
+    Expect knows(party, cobb_note).
+    Expect toldCobbNote(party).
+  }
+
+  Spec hand_shaken_ring_walked "a hand shaken in the Ring and walked away from is fetched to the bondhouse the same afternoon" seed lisk with warrior (laborer) {
+    Play fetched_in.
+    Expect hiredFetched(party).
+    Expect at(party, bond_floor).
+  }
+
+  Spec paid_men_kembles_key "paid men: Kemble's key off his chain at the Lamb, the searchers paid to walk the downs road, and old Fowke sat with till he sleeps" seed lisk {
+    Play paid_in, paid_day, paid_night.
+    Expect searchersDiverted(lisk).
+    Expect sodden(fowke).
+    Expect state(bond_lock, open).
+    Expect at(party, bond_floor).
+  }
+
+  Spec harkers_one_chance_told "Harker's one chance: told at supper of his hiring, told to Ursel at night, and asked by her at the Landing" seed lisk {
+    Play harker-ursel_in, harker-ursel_court, harker-ursel_supper, harker-ursel_day2, harker-ursel_landing.
+    Expect knows(party, harker_hired).
+    Expect knows(party, ursel_father).
+    Expect knows(party, ursel_knows_harker).
+    Expect urselAskedHarker(lisk).
+    Expect told "I remember the hands".
+  }
+}

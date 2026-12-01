@@ -1,0 +1,18 @@
+// Ported from test/parliament-of-books-rewards.test.ts (scripts/spec-port.ts).
+Module calamy_rewards_specs "A Parliament of Books: the Manuals" {
+  Spec will_not_read_beginner "will not be read by a beginner: \"Go and be beaten by a few people first\"" seed corday-young with ranger (hunter) at level 1 {
+    Play rewards_corday.
+    Expect no choice "study Corday.s Grammar".
+    Expect told "Go and be beaten by a few people first".
+  }
+
+  Spec takes_ormes_cut_chapters "takes Orme's cut chapters home from the Imprimatur, by Rhule's leave, the Physick's beds come back, and she gives a leaf" seed physick {
+    Play rewards_rhuleKept, ">calamy__taproom", "Talk to Moll", "about the Kindling", "Take your leave", ">calamy__nance_room", "Talk to Goody Nance", "about the ague", "Take your leave", "=218", ">calamy__imp_kitchen", "Talk to Hester", "pages she reads at night", "Orme.s cut chapter", "Take your leave", ">calamy__excisions", "Orme's cut chapters: Take".
+    Expect knows(party, orme_cut).
+    Play "=294", rewards_stacks, ">calamy__orme_garden", "Talk to Mother", "where she stands", "Take your leave", "Give Orme's cut chapters".
+    Expect ormeRestored(physick).
+    Play "Talk to Mother", "anything in her garden", "Take your leave".
+    Expect ormeGave(physick).
+    Expect told "tangerine and church".
+  }
+}

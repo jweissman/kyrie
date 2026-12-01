@@ -1,0 +1,64 @@
+// Ported from test/the-grand-tour-outcomes.test.ts (scripts/spec-port.ts).
+Module sennet_outcomes_specs "The Grand Tour, other ends" {
+  Spec letter_burglar_picks_dowagers "the Letter: a burglar picks the Dowager's escritoire by night, and the North Wind, given Ysabeau's letter, renews the gift" seed sennet with elf thief (burglar) {
+    Play outcomes_letter.
+    Expect escritoirePicked(party).
+    Expect sealBroken(party).
+    Expect giftRenewed(sennet_bay).
+    Expect carries(party, north_feather).
+    Play "=1015".
+    Expect rectorBalked(quance).
+    Expect not cloudgateFell(sennet_bay).
+    Expect reached(end_letter) and count(reached(?ending)) == 1.
+  }
+
+  Spec kept_above_holding_three "Kept Above: holding three petals of the Rose, the Tourist takes the Dowager's purse to keep the keel's secret" seed sennet {
+    Play tour_fire, tour_fabian_earth, tour_whelm.
+    Play outcomes_kept_above.
+    Expect bribed(party).
+    Expect quantity(party, gold) >= 100.
+    Play "=1015".
+    Expect not keelTried(quance).
+    Expect reached(end_kept_above) and count(reached(?ending)) == 1.
+  }
+
+  Spec first_through_petals_given "First Through: the petals given to the Rector, the Tourist stands aside at the keel on the seventh night" seed sennet {
+    Play tour_fire, tour_fabian_earth, tour_whelm, tour_cloudgate.
+    Play outcomes_accomplice.
+    Expect accomplice(party).
+    Expect firstThrough(party).
+    Expect rectorThrough(quance).
+    Play "=1015".
+    Expect cloudgateFell(sennet_bay).
+    Expect reached(end_accomplice) and count(reached(?ending)) == 1.
+  }
+
+  Spec keepsake_mercy_taken_chain "the Keepsake: Mercy taken up the chain in a water-butt to see the lanterns, the Dowager on her knees, and sorry" seed sennet {
+    Play ">sennet__rector_study", "=6", "Talk to.*Quance", "Rose of the Winds", "about Perrin", "enter you", "Say you will look", ">sennet__murrey_shop", "Talk to Fabian", "about the Handbook", "never been through", "to come with you", ">sennet__glasshouse", "Buy.*hand-mirror", ">sennet__hall_of_doors", "Talk to.*Threlkeld", "fire-cloak out of", ">sennet__ash_market", "Talk to.*hawker", "how a Monarch", "newest thing", ">sennet__hour_court", "Show the Hour Court a hand-mirror", "Decree that the Fire petal", ">sennet__hall_of_doors", ">sennet__murrey_shop", "what it was really like", "Promise Fabian", "Ask Fabian Murrey to join|Ask Fabian.*come along|Take Fabian", ">sennet__earth_threshold", ">sennet__assembly", "Ask Fabian how he is bearing up", "Talk to Chert", "Ask the Speaker", "what he would do", "Ask Chert to", "Pack › .*candle.*› Light", "Ask Chert whether he might fetch", ">sennet__minutes", "about the round stones", "Collect a geode|Take.*geode|geode: Take", ">sennet__earth_threshold", ">sennet__hall_of_doors", ">sennet__quay", "=+6", ">sennet__fish_stairs", "=48", "Talk to Ha'penny", "what is up the stairs", "about the bell in the drowned", "Offer Mr. Pumphrey", "Lift Ha'penny", ">sennet__glasshouse", "Let Ha'penny choose", "why Mercy needs", "Take Ha'penny back", "Pack › .*brine-glass helm.*", ">sennet__drowned_street", "Tell the guards Ha'penny", ">sennet__guildhall", "Talk to No Admittance", "=54", "Sit down at No Admittance", "about the green petal", "what she thinks of the dry", "what the sign over", "Harbourmaster let Ha'penny", "Ask No Admittance again for the Water", "Talk to Mercy", "Ask Mercy how she caught", "Ask Mercy what she would like", ">sennet__air_bell", "Talk to Perrin", "what happened at the Balustrade", "what he found out", "about the Aenean books", "Promise Perrin", ">sennet__fish_stairs", ">sennet__taproom", "Take a bed and supper", "=day 2 05:00", ">sennet__winch_floor", "Carry a hamper", "Carry the Halyards' hamper", "Talk to Jem", "why he keeps away", ">sennet__drawing_room", ">sennet__aubrey_rooms", "=day 2 09:00", "Talk to Aubrey", "Sit down and drink", "what happened on the night", "a man who meant to say sorry", "what family business", ">sennet__wine_cellar", "Search here", ">sennet__keel", "=+1", ">sennet__drawing_room", "=day 2 12:00", "Talk to Lady", "about her son", "about the Lifting", "lady in green", "for leave to go through the Air", ">sennet__landing_stage", "Go down in the basket", ">sennet__outfitter", "Buy › An empty wind-jar", "Ask Mr. Ollerenshaw what a Tourist needs", "=day 3 11:00", ">sennet__winch_floor", "Go up in the basket|Pay five coin", ">sennet__balustrade", "=day 3 13:00", ">sennet__drawing_room", "now that her son is let down", ">sennet__wind_court", ">sennet__air_threshold", ">sennet__gallery", "Talk to the sylphs", "about the Air petal", "how you might be received", "one true thing", ">sennet__eyrie", "Talk to Tramontane", "the hill is still there", "whether he wants", "a breath of himself", ">sennet__wind_court", ">sennet__landing_stage", "Go down in the basket", ">sennet__glasshouse", "Talk to Prue".
+    Play outcomes_lanterns.
+    Expect mercySawLanterns(mercy).
+    Expect imogenSorry(imogen).
+    Expect giftRenewed(sennet_bay).
+    Expect knows(party, rector_came).
+    Expect not perrinDead(party).
+    Expect told "Another night".
+    Play "=1015".
+    Expect reached(end_gift_renewed) and count(reached(?ending)) == 1.
+  }
+
+  Spec same_night_but_company "the same night, but the company stays up in the Air: the Rector comes to the air-bell at two, and nobody is there" seed sennet {
+    Play ">sennet__rector_study", "=6", "Talk to.*Quance", "Rose of the Winds", "about Perrin", "enter you", "Say you will look", ">sennet__murrey_shop", "Talk to Fabian", "about the Handbook", "never been through", "to come with you", ">sennet__glasshouse", "Buy.*hand-mirror", ">sennet__hall_of_doors", "Talk to.*Threlkeld", "fire-cloak out of", ">sennet__ash_market", "Talk to.*hawker", "how a Monarch", "newest thing", ">sennet__hour_court", "Show the Hour Court a hand-mirror", "Decree that the Fire petal", ">sennet__hall_of_doors", ">sennet__murrey_shop", "what it was really like", "Promise Fabian", "Ask Fabian Murrey to join|Ask Fabian.*come along|Take Fabian", ">sennet__earth_threshold", ">sennet__assembly", "Ask Fabian how he is bearing up", "Talk to Chert", "Ask the Speaker", "what he would do", "Ask Chert to", "Pack › .*candle.*› Light", "Ask Chert whether he might fetch", ">sennet__minutes", "about the round stones", "Collect a geode|Take.*geode|geode: Take", ">sennet__earth_threshold", ">sennet__hall_of_doors", ">sennet__quay", "=+6", ">sennet__fish_stairs", "=48", "Talk to Ha'penny", "what is up the stairs", "about the bell in the drowned", "Offer Mr. Pumphrey", "Lift Ha'penny", ">sennet__glasshouse", "Let Ha'penny choose", "why Mercy needs", "Take Ha'penny back", "Pack › .*brine-glass helm.*", ">sennet__drowned_street", "Tell the guards Ha'penny", ">sennet__guildhall", "Talk to No Admittance", "=54", "Sit down at No Admittance", "about the green petal", "what she thinks of the dry", "what the sign over", "Harbourmaster let Ha'penny", "Ask No Admittance again for the Water", "Talk to Mercy", "Ask Mercy how she caught", "Ask Mercy what she would like", ">sennet__air_bell", "Talk to Perrin", "what happened at the Balustrade", "what he found out", "about the Aenean books", "Promise Perrin", ">sennet__fish_stairs", ">sennet__taproom", "Take a bed and supper", "=day 2 05:00", ">sennet__winch_floor", "Carry a hamper", "Carry the Halyards' hamper", "Talk to Jem", "why he keeps away", ">sennet__drawing_room", ">sennet__aubrey_rooms", "=day 2 09:00", "Talk to Aubrey", "Sit down and drink", "what happened on the night", "a man who meant to say sorry", "what family business", ">sennet__wine_cellar", "Search here", ">sennet__keel", "=+1", ">sennet__drawing_room", "=day 2 12:00", "Talk to Lady", "about her son", "about the Lifting", "lady in green", "for leave to go through the Air", ">sennet__landing_stage", "Go down in the basket", ">sennet__outfitter", "Buy › An empty wind-jar", "Ask Mr. Ollerenshaw what a Tourist needs", "=day 3 11:00", ">sennet__winch_floor", "Go up in the basket|Pay five coin", ">sennet__balustrade", "=day 3 13:00", ">sennet__drawing_room", "now that her son is let down", ">sennet__wind_court", ">sennet__air_threshold", ">sennet__gallery", "Talk to the sylphs", "about the Air petal", "how you might be received", "one true thing", ">sennet__eyrie", "Talk to Tramontane", "the hill is still there", "whether he wants", "a breath of himself", ">sennet__wind_court", ">sennet__landing_stage", "Go down in the basket", ">sennet__glasshouse", "Talk to Prue".
+    Play ">sennet__taproom", "Take a bed and supper", "=day 4 08:00", "Ask Peg Arklow to lend you the rain-butt", ">sennet__air_bell", "Tell Mercy you will take her up", ">sennet__fish_stairs", "Bring the water-butt", ">sennet__winch_floor", "=day 4 18:10", "Put your shoulder", "Wheel the barrow", ">sennet__promenade", "=day 4 21:35", "Wait › A while", "Ask Lady Halyard to come up through the Air Door", ">sennet__wind_court", ">sennet__air_threshold", ">sennet__gallery", ">sennet__eyrie", "Wait › A while", "=day 5 07:10", ">sennet__landing_stage", "Go down in the basket", ">sennet__fish_stairs".
+    Expect rectorHunted(quance).
+    Expect perrinDead(party).
+    Expect told "on the bottom now".
+  }
+
+  Spec tour_unfinished_fire_petal "the Tour Unfinished: the Fire petal won and kept, and nothing else done, the Rector never has three" seed sennet {
+    Play tour_fire.
+    Play "=1015".
+    Expect not keelTried(quance).
+    Expect not cloudgateFell(sennet_bay).
+    Expect reached(end_unopened) and count(reached(?ending)) == 1.
+  }
+}

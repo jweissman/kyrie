@@ -1,0 +1,7 @@
+// Ported from test/the-grand-tour-builds.test.ts (scripts/spec-port.ts).
+Module sennet_builds_specs "The Grand Tour, by calling and background" {
+  Spec sailor_greets_whelms_guards "a sailor greets the Whelm's guards as the fishermen do, and is breathed on, and let in" seed sennet with warrior (sailor) {
+    Play ">sennet__fish_stairs", "Talk to Ha'penny", "what is up the stairs", "Lift Ha'penny", ">sennet__glasshouse", "Let Ha'penny choose", "why Mercy needs", "Take Ha'penny back", "=day 1 16:00", "Ask Ha'penny for some of her breath", ">sennet__drowned_street", "Touch your forehead".
+    Expect admitted(party).
+  }
+}

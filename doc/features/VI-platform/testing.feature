@@ -297,6 +297,49 @@ Feature: Testing instruments
       test/small/spec-play-claims
     When: M22-beta, Instruments
 
+  @OR-5870 @P3 @requirement
+  Scenario: A fixture campaign with a module of its own has a place in its adventure's specs
+    Wanted: The Lull's party, strong and revised campaigns and the Quiet in the Sky's revised name a module of their
+      own fixtures (test/fixtures/the-lull/revised/module.json: the adventure's sources and a company.kyr). Moved into
+      data/adventures/<id>/specs, that module would be read by every census of data/**/*.kyr; so their 8 tests stay in
+      test/ (the-lull, the-lull-revised, quiet-in-the-sky-revised). Wanted: a place for a spec's own module (a fixture
+      folder the censuses pass over, or the company written as the spec's `with`), so that they move
+    Status: open (1 Dec, specs2-1201)
+    When: M22-beta, Instruments
+
+  @OR-5871 @P3 @requirement
+  Scenario: An adventure's walks have one home, its specs' walks.json
+    Wanted: The port copied the phases of the fixtures its specs play (test/fixtures/the-lull/law.json and the like)
+      into each adventure's specs/walks.json as <name>_<phase>, and left the files, which the supports (Lull.fixture,
+      Pellam's and Gaunt's steps), the placed and wander specs and the playtest transcripts (doc/adventures/*/playtest,
+      bin/kyrie play --steps) still read. Wanted: as Fair Weather did, each reads its walks from specs/walks.json and
+      the copies in test/fixtures go, for the Lull, the Liberty of the Ice, the Grand Tour, A Winter in Carth and the
+      Quiet in the Sky
+    Status: open (1 Dec, specs2-1201)
+    When: M22-beta, Instruments
+
+  @OR-5872 @P2 @requirement
+  Scenario: A Liberty walk ends the same by the page's way as by the support's router
+    Wanted: Pellam.play walks go:<room> by a router of its own (any way open, visible and unbarred), which the port
+      writes as the page's own >pellam__<room> (Journey.way: dry ways first, nothing watched against the company).
+      Thirty Liberty specs hold either way; two do not reach their ending by >: the Ring for a plain warrior and the
+      second night on foot (both end at the flight under Pellam's router, and at Swan Lane or the Hay Stairs by the
+      page's). Kept in test/ by hand. Wanted: the walks re-recorded by the page's way, or the difference named (a
+      watched way the old router took), and Pellam's router retired for Journey's
+    Status: open (1 Dec, specs2-1201)
+    When: M22-beta, Instruments
+
+  @OR-5873 @P3 @requirement
+  Scenario: An adventure spec says what the seven adventures' supports still say for it
+    Wanted: The spec dialect's next statements, from porting the Parliament of Books, the Liberty of the Ice, the
+      Grand Tour, Low Water, A Winter in Carth, the Lull and the Quiet in the Sky (scripts/spec-port.ts): a support's
+      own waits (Gaunt.until to an ending, Bowl.untilNight and untilComplete, until(g.watch + 150)), a support's verbs
+      given the journey as an argument (Bowl.x(j, …), Calamy.play(j, … go:room)), claims of either of two truths
+      (`||`, .every, .some, a for over a list of facts), words told since a step counted back (said(j, j.taken.length -
+      1)), a pattern of words rather than words, a stall's wares (screen().trade), and a checkpoint resumed. Each a smallest Kyr-shaped form, proved both ways, so that the tests left in those files move
+    Status: open (1 Dec, specs2-1201)
+    When: M22-beta, Instruments
+
   @OR-5762 @P3 @direction
   Scenario: The specs that set the company down by fiat are rewritten as play or kept as fences
     Wanted: 38 of Quittance's remaining tests and Fair Weather's one set the company down or write the world by fiat

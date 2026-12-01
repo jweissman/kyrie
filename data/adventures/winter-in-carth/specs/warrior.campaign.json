@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "name": "A Winter in Carth: monk",
+  "name": "A Winter in Carth: warrior",
   "calendar": {
     "year": 1121,
     "month": 2,
@@ -9,14 +9,14 @@
   "modules": [
     {
       "id": "gaunt",
-      "bundle": "../../../data/adventures/winter-in-carth/module.json"
+      "bundle": "../module.json"
     }
   ],
   "party": [
     {
-      "name": "Brede",
+      "name": "Dick",
       "raceId": "human",
-      "classId": "monk"
+      "classId": "warrior"
     }
   ]
 }

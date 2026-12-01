@@ -1,0 +1,30 @@
+// Ported from test/the-grand-tour-second.test.ts (scripts/spec-port.ts).
+Module sennet_second_specs "The Grand Tour, second pass" {
+  Spec bell_stopped_bethan_lets "the bell stopped for Bethan lets the Sexton down into Chandlers' Row, rung again, it goes back up" seed sennet {
+    Play ">sennet__quay", "Ask Old Bethan about the bell", ">sennet__fish_stairs", "=day 1 16:00", "Talk to Ha'penny", "Ask Ha'penny about the bell", "why the children ring the bell", "Tell Ha'penny about Old Bethan", "Ask Ha'penny to stop ringing", "=day 1 18:20".
+    Expect at(sexton, drowned_street).
+    Expect told "listens to it not ringing".
+    Play "=day 2 07:10", "Ask Ha'penny and the others to ring", "=day 2 18:20".
+    Expect at(sexton, belfry).
+  }
+
+  Spec told_why_merfolk_ring "told why the merfolk ring it, Old Bethan lets the bell ring, and sleeps" seed sennet {
+    Play ">sennet__quay", "Ask Old Bethan about the bell", ">sennet__fish_stairs", "=day 1 16:00", "Talk to Ha'penny", "Ask Ha'penny about the bell", "why the children ring the bell", ">sennet__quay", "why the merfolk ring the bell".
+    Expect bethanAtPeace(bethan).
+    Expect not bellStopped(sennet_bay).
+    Expect at(sexton, belfry).
+  }
+
+  Spec fed_old_bethans_eels "fed Old Bethan's eels, the Sexton lets a company be in its belfry at any hour" seed sennet with warrior (laborer) {
+    Play ">sennet__quay", "Buy › A basket of live eels", ">sennet__fish_stairs", "Talk to Ha'penny", "what is up the stairs", "Lift Ha'penny", ">sennet__glasshouse", "Let Ha'penny choose", "why Mercy needs", "Take Ha'penny back", "=day 1 16:00", "Ask Ha'penny for some of her breath", ">sennet__drowned_street", "Tell the guards Ha'penny", "=day 1 17:55", ">sennet__belfry", "Tip Old Bethan", "=day 1 19:10".
+    Expect sextonFed(party).
+    Expect able(party).
+  }
+
+  Spec courants_chapter_funeral_morning "the Courant's chapter on the funeral morning, set beside the winch-gang's memory, makes the case" seed sennet with cleric (acolyte) {
+    Play ">sennet__glass_market", ">sennet__winch_floor", "Talk to Mother Kittiwake", "how the gang gets on", "Put your shoulder", "who came down the night", "=day 3 08:10", ">sennet__taproom", "Wait a while".
+    Expect knows(party, thresholds_nine).
+    Expect knows(party, quance_pushed).
+    Expect told "One of them is lying in the Courant".
+  }
+}

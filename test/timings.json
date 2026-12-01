@@ -1506,6 +1506,13 @@
     "test/small/led-unchosen.test.ts": 1100,
     "test/small/hungry-below.test.ts": 900,
     "test/repetition-census.test.ts": 65000,
-    "test/economy-teeth.test.ts": 33000
+    "test/economy-teeth.test.ts": 33000,
+    "data/adventures/liberty-of-the-ice/specs": 52300,
+    "data/adventures/low-water/specs": 51300,
+    "data/adventures/parliament-of-books/specs": 45700,
+    "data/adventures/quiet-in-the-sky/specs": 21800,
+    "data/adventures/the-grand-tour/specs": 61500,
+    "data/adventures/the-lull/specs": 43800,
+    "data/adventures/winter-in-carth/specs": 14500
   }
 }

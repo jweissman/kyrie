@@ -1,0 +1,20 @@
+// Ported from test/parliament-of-books-stacks.test.ts (scripts/spec-port.ts).
+Module calamy_stacks_specs "A Parliament of Books: the Stacks" {
+  Spec finds_fenwick_nine_weeks "finds Dr. Fenwick nine weeks lost, tells him it has been eleven years, and walks him home to the quad" seed fenwick {
+    Play stacks_withCrake, "who else has gone through", stacks_guide, ">calamy__hex_mapmaker", "Talk to Dr. Aurelian", "what he is mapping", "how long he has been gone", "binder who came down", "Take your leave", "Talk to Dr. Aurelian", "come with you", "Take your leave", "Ask Dr. Aurelian Fenwick to join".
+    Expect fenwickTold(fenwick).
+    Expect travelsWith(fenwick, party).
+    Play ">calamy__remainder_market", ">calamy__crake_stacks", ">calamy__quad".
+    Expect fenwickHome(fenwick).
+    Expect told "Fenwick's back!".
+  }
+
+  Spec signs_lending_slip_shortest "signs the lending slip for the shortest way to the Rotunda, and comes back under somebody else's name" seed slip {
+    Play stacks_withCrake, stacks_guide, ">calamy__gallery_lamps", "Examine — Look closely", "Sign the lending slip".
+    Expect misnamed(party).
+    Play ">calamy__rotunda".
+    Expect at(party, rotunda).
+    Play ">calamy__reading_room", "Talk to the Catalogue", "enter you again", "Take your leave".
+    Expect not misnamed(party).
+  }
+}

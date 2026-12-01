@@ -9,7 +9,7 @@
   "modules": [
     {
       "id": "gaunt",
-      "bundle": "../../../data/adventures/winter-in-carth/module.json"
+      "bundle": "../module.json"
     }
   ],
   "party": [

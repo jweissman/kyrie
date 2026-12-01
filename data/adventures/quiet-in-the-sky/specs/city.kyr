@@ -1,0 +1,80 @@
+// Ported from test/quiet-in-the-sky.test.ts (scripts/spec-port.ts).
+Module larum_city_specs "The Quiet in the Sky" {
+  Spec opens_larum_quiet_ballad "opens in Larum: the quiet, the ballad, the widow in the loft, the second cup, and Jory up through the White" seed q1 {
+    Play larum_larum.
+    Expect knows(party, quiet_heard).
+    Expect knows(party, ballad_read).
+    Expect knows(party, widow_heard).
+    Expect knows(party, ned_overdue).
+    Expect knows(party, white_known).
+    Expect at(party, snow_gate).
+    Expect told "no column for breathing".
+  }
+
+  Spec boy_who_comes_noon "the boy who comes in at noon is the guide's son, and the Oven takes him" seed q1 {
+    Play larum_larum, larum_up.
+    Expect knows(party, ned_dead).
+    Expect told "Exactly noon".
+    Play "To the southern Field", "To Trophy Row", "Into the Oven", "Ask Grimbold whether Ned".
+    Expect nedHome(ned).
+    Expect at(ned, oven).
+  }
+
+  Spec cold_adds_out_doors "the cold adds up out of doors on the Field, warns, and comes off by the Oven" seed q1 {
+    Play "^To Larum street", "Into the guide's house", "Pay Jory Whitlock six coin", "To the southern Field", "=+18".
+    Expect chill(party) >= 18.
+    Expect told "stupid and white at the tips".
+    Play "To Trophy Row", "Into the Oven", "=+6".
+    Expect measure chill(party) = 0.
+  }
+
+  Spec halt_law_learned_fault "Halt: the law learned by fault, the truth shown at the ring, bread risen, a marriage, and Hild brave" seed q1 {
+    Play halt_larum, halt_up, halt_halt, halt_day2, halt_day3, halt_day4, halt_day5.
+    Expect mabScarred(mab).
+    Expect knows(party, living_kills).
+    Expect truthSpoken(field_country).
+    Expect breadRisen(grimbold).
+    Expect wedded(mab).
+    Expect joryMet(jory).
+    Expect hildResolved(hild).
+    Expect testingOff(field_country).
+    Expect reached(ending_halt) and count(reached(?ending)) == 1.
+    Expect told "It is only chosen".
+  }
+
+  Spec halt_another_way_cleric "Halt another way: a cleric reads the wound, finds Edith by her breath, brings her to the ring, buries Halvard in the Old Ice and takes her home" seed q1 in "cleric.campaign.json" {
+    Play edith_larum, edith_wound, edith_scrapes, edith_ring, edith_night, edith_ice, edith_grave, edith_hild, edith_home.
+    Expect knows(party, wound_read).
+    Expect edithConfessed(edith).
+    Expect edithSpared(edith).
+    Expect sittersDown(aulus).
+    Expect buriedIce(torold).
+    Expect edithHome(edith).
+    Expect not mabScarred(mab).
+    Expect reached(ending_halt) and count(reached(?ending)) == 1.
+  }
+
+  Spec daily_gone_once_left "the Daily: gone up once and left alone, the Testing is fought, everyone gets up, and Larum hears the sky again" seed q1 {
+    Play daily_up, daily_down.
+    Expect testingHeld(field_country).
+    Expect reached(ending_daily_unseen) and count(reached(?ending)) == 1.
+    Expect told "iron on iron, thousands of it".
+  }
+
+  Spec kept_fear_hild_asks "the Kept Fear: Hild asks, the breather promises, and one man of Even does not get up" seed q1 in "thief.campaign.json" {
+    Play fear_up, fear_testing.
+    Expect hildPromised(hild).
+    Expect trueDeathAtTesting(field_country).
+    Expect reached(ending_fear) and count(reached(?ending)) == 1.
+    Expect told "what it is made of".
+  }
+
+  Spec long_quiet_name_tooth "the Long Quiet: the name on the Tooth, a grave in Larum churchyard, the bell rung for him, and the truth never told" seed q1 {
+    Play quiet_larum, quiet_halt, quiet_teeth, quiet_after.
+    Expect knows(party, halvard_cut).
+    Expect buriedLarum(torold).
+    Expect not truthSpoken(field_country).
+    Expect reached(ending_quiet) and count(reached(?ending)) == 1.
+    Expect told "now he knows for whom".
+  }
+}

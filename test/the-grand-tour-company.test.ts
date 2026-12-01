@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Sennet } from './support/sennet';
 
+// The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
+// the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 2 tests).
+
 // The Grand Tour, what the company is for (doc/imbar/adventures/the-grand-tour.md): the shipped bard, Tamsin, alone,
 // played by the labels a player sees, on the same fixture route as test/the-grand-tour.test.ts. Nothing here is given,
 // put or asserted.
@@ -42,11 +45,4 @@ describe('The Grand Tour, the bard', () => {
     expect(g.holds('airHome', 'sennet_bay')).toBe(false);
     expect(g.page).toMatch(/Latched to nothing/);
   }, 600000);
-  it('does not offer the verse to a company without a bard', async () => {
-    const t = await Sennet.start(undefined, 'thief-bethan', Sennet.one('thief', 'burglar'));
-    await t.play('>sennet__quay');
-    expect(t.j.offers('Ask Old Bethan for the last verse')).toBe(false);
-    expect(t.page).not.toMatch(/Always the same four notes/);
-    expect(t.knows('ysabeau_ballad')).toBe(false);
-  }, 300000);
 });

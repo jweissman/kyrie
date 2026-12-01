@@ -9,8 +9,8 @@ const steps = Number(process.env.WANDER_STEPS ?? 250);
 const seeds = (process.env.WANDER_SEEDS ?? 'w1,w2').split(',');
 const walkers = [
   ['a warrior alone', 'data/campaigns/the-quiet-in-the-sky.campaign.json'],
-  ['a thief alone', 'test/fixtures/quiet-in-the-sky/thief.campaign.json'],
-  ['a cleric alone', 'test/fixtures/quiet-in-the-sky/cleric.campaign.json'],
+  ['a thief alone', 'data/adventures/quiet-in-the-sky/specs/thief.campaign.json'],
+  ['a cleric alone', 'data/adventures/quiet-in-the-sky/specs/cleric.campaign.json'],
 ] as const;
 const random = (seed: string) => {
   let h = 2166136261;

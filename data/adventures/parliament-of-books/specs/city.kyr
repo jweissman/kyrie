@@ -1,0 +1,25 @@
+// Ported from test/parliament-of-books.test.ts (scripts/spec-port.ts).
+Module calamy_city_specs "A Parliament of Books: the city" {
+  Spec settles_night_sluice_feeds "settles the night sluice and feeds the eel-pie wedding, and finds the heron that takes the fishwife's eels" seed civic {
+    Play ">calamy__quay", "Talk to Bet", "against the school", "Take your leave", "=12", "=13", "Talk to Bet", "takes her fish", "Take your leave", ">calamy__buttery", "Talk to Mistress Bunce", "cheese", "Take your leave", "Talk to the Almanack", "who takes the cheese", "Take your leave", "Talk to Mistress Bunce", "who has been taking", "Take your leave", ">calamy__quad", "Talk to the students", "brass ring", "Take your leave".
+    Expect knows(party, heron_home).
+    Expect heronSettled(bet).
+    Play city_sluice.
+    Expect sluiceSettled(sluice).
+    Expect not coddyExposed(coddy).
+    Play ">calamy__taproom", "=342", "=344".
+    Expect told "forty eel-heads".
+    Expect fedAtWedding(party).
+    Play "=460".
+    Expect paperIn(doble).
+  }
+
+  Spec pleads_treatises_cause_wins "pleads a treatise's cause and wins it, a ballad finds a kinder verse, and the Ordinance fails" seed law {
+    Play ">calamy__bridge_middle", "Talk to the Ballad", "what it wants", "kinder last verse", "Take your leave", ">calamy__court_hall", "Talk to Pask", "its cause", "Offer to plead", "Take your leave", city_sluice, ">calamy__mudbank", "=198", ">calamy__saltings", "Talk to Gil", "what ails", "tell the Court", "Take your leave", ">calamy__quay", "=444", ">calamy__court_hall", "Show the Recorder page", "Call Gil Marrish", "Argue that a book may plead", "=+9", "=+2".
+    Expect paskRuled(court).
+    Expect told "in Calamy a book may plead".
+    Play ">calamy__guild_chamber", "=600", "=+4".
+    Expect prowseSatisfied(prowse).
+    Expect ordinanceFailed(guildhall).
+  }
+}

@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Calamy, C, Steps } from './support/calamy';
 import type { CreatureGenerationContext } from '../src/content';
 
+// The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
+// the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 3 tests).
+
 // The Stacks (doc/adventures/parliament-of-books/12-the-stacks.md): the Library proper, behind the Reading Room, where
 // what is written does not stay written. Each journey is one thread of it: the books and their law; the lost scholar;
 // the murder of the Concordance; the doors to the realms beyond.
@@ -26,18 +29,6 @@ describe('A Parliament of Books: the Stacks', () => {
       expect(j.at('party')).toBe(C('hex_two_books'));
       expect(j.holds('carries', 'party', C('ys_compass'))).toBe(true);
     }, 600000);
-
-  it('finds Dr. Fenwick nine weeks lost, tells him it has been eleven years, and walks him home to the quad', async () => {
-    const j = await Calamy.start('fenwick');
-    await Calamy.play(j, ...withCrake, 'who else has gone through', ...guide,
-      'go:hex_mapmaker', 'Talk to Dr. Aurelian', 'what he is mapping', 'how long he has been gone', 'binder who came down',
-      'Take your leave', 'Talk to Dr. Aurelian', 'come with you', 'Take your leave', 'Ask Dr. Aurelian Fenwick to join');
-    expect(Calamy.holds(j, 'fenwickTold', 'fenwick')).toBe(true);
-    expect(j.holds('travelsWith', C('fenwick'), 'party')).toBe(true);
-    await Calamy.play(j, 'go:remainder_market', 'go:crake_stacks', 'go:quad');
-    expect(Calamy.holds(j, 'fenwickHome', 'fenwick')).toBe(true);
-    expect(Calamy.said(j)).toMatch(/Fenwick.s back!/);
-  }, 600000);
 
   it('solves the death of the Concordance: the cut at the fold, the binder\'s thread, the lamp, the fence and the surviving '
     + 'quire; tells Hask there is no Author, only nearness; and he Sews it whole', async () => {
@@ -86,17 +77,6 @@ describe('A Parliament of Books: the Stacks', () => {
       const company = j.campaign.readout.creatures.filter(c => j.campaign.state.partyIds.includes(c.id));
       expect(company.flatMap(c => c.state.learnedAbilities)).toEqual(expect.arrayContaining(['doom_spiral', 'anoint']));
     }, 600000);
-
-  it('signs the lending slip for the shortest way to the Rotunda, and comes back under somebody else\'s name', async () => {
-    const j = await Calamy.start('slip');
-    await Calamy.play(j, ...withCrake, ...guide, 'go:gallery_lamps', 'Examine — Look closely', 'Sign the lending slip');
-    expect(Calamy.holds(j, 'misnamed', 'party')).toBe(true);
-    await Calamy.play(j, 'go:rotunda');
-    expect(j.at('party')).toBe(C('rotunda'));
-    // Its name altered, the company has no standing in the Parliament until the Catalogue hears it said aloud.
-    await Calamy.play(j, 'go:reading_room', 'Talk to the Catalogue', 'enter you again', 'Take your leave');
-    expect(Calamy.holds(j, 'misnamed', 'party')).toBe(false);
-  }, 600000);
 
   it('carries a book of its own into the Stacks, and it comes back different: the Effusions, rewritten good, no longer ask to burn',
     async () => {

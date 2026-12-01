@@ -1,0 +1,921 @@
+{
+  "sheets": [
+    "foundations.css",
+    "reader.css",
+    "frame.css",
+    "stage.css",
+    "glance.css",
+    "world.css",
+    "rest.css",
+    "talk.css",
+    "fight.css",
+    "book.css",
+    "light.css",
+    "menu.css",
+    "look.css",
+    "row.css",
+    "creation.css",
+    "folio.css",
+    "scale.css",
+    "spectrum.css"
+  ],
+  "phial_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "phial_hester": [
+    "Into the Lindsells",
+    "Hester Lindsell.s room",
+    "Talk to Hester",
+    "Talk to Hester Lindsell about something else",
+    "Ask Hester Lindsell what she wants",
+    "Take your leave",
+    "Lindsells. kitchen",
+    "Out to Linger green"
+  ],
+  "phial_out": [
+    "To the Tump's shoulder",
+    "To the Fold-stone",
+    "To Sixways street",
+    "Into Ruth",
+    "Talk to Ruth",
+    "Ask Ruth Coll what she would send",
+    "Pay Ruth Coll four coin",
+    "Take your leave",
+    "Out to Sixways street",
+    "To Exiles' Row",
+    "Into Simeon",
+    "Talk to Simeon",
+    "Tell Simeon Eddowes that Hester",
+    "Ask \\w+ to come with you",
+    "Take your leave",
+    "Out to Exiles' Row",
+    "To Sixways street",
+    "To the Fold-stone"
+  ],
+  "phial_in": [
+    "=11:30",
+    "To the Tump's shoulder",
+    "To Linger green",
+    "Into the Lindsells",
+    "Hester Lindsell.s room",
+    "Hester Lindsell: Give .*nightshade",
+    "Lindsells. kitchen",
+    "Out to Linger green",
+    "=20:30"
+  ],
+  "seeds": [
+    "w1",
+    "w2"
+  ],
+  "recommended": [
+    "data/adventures/leaven/specs/chapter.campaign.json",
+    "data/adventures/skeel/specs/thief.campaign.json",
+    "data/adventures/tallow/long-campaign.campaign.json",
+    "data/adventures/tallow/long-ford.campaign.json",
+    "data/adventures/winter-in-carth/specs/cleric.campaign.json",
+    "data/adventures/winter-in-carth/specs/mage.campaign.json",
+    "data/adventures/winter-in-carth/specs/monk.campaign.json",
+    "data/adventures/winter-in-carth/specs/ranger.campaign.json",
+    "data/adventures/winter-in-carth/specs/thief.campaign.json",
+    "data/adventures/winter-in-carth/specs/warrior.campaign.json",
+    "data/campaigns/a-winter-in-carth.campaign.json",
+    "data/campaigns/cleave.campaign.json",
+    "data/campaigns/eelbell.campaign.json",
+    "data/campaigns/goingbank.campaign.json",
+    "data/campaigns/gosses-company.campaign.json",
+    "data/campaigns/half-the-hive.campaign.json",
+    "data/campaigns/hessel.campaign.json",
+    "data/campaigns/hexworth.campaign.json",
+    "data/campaigns/hold-one-season.campaign.json",
+    "data/campaigns/hollins.campaign.json",
+    "data/campaigns/leaven.campaign.json",
+    "data/campaigns/leaving.campaign.json",
+    "data/campaigns/let-one-remember.campaign.json",
+    "data/campaigns/low-water.campaign.json",
+    "data/campaigns/muster.campaign.json",
+    "data/campaigns/ombry.campaign.json",
+    "data/campaigns/overexall.campaign.json",
+    "data/campaigns/parliament-of-books.campaign.json",
+    "data/campaigns/pitchpass.campaign.json",
+    "data/campaigns/quittance.campaign.json",
+    "data/campaigns/raingourd.campaign.json",
+    "data/campaigns/romance.campaign.json",
+    "data/campaigns/sallowfield.campaign.json",
+    "data/campaigns/sennow.campaign.json",
+    "data/campaigns/seventhdark.campaign.json",
+    "data/campaigns/skeel.campaign.json",
+    "data/campaigns/skerrow.campaign.json",
+    "data/campaigns/tailrace.campaign.json",
+    "data/campaigns/tallow.campaign.json",
+    "data/campaigns/the-book-of-faces.campaign.json",
+    "data/campaigns/the-dorothea.campaign.json",
+    "data/campaigns/the-grand-tour.campaign.json",
+    "data/campaigns/the-house-that-grows.campaign.json",
+    "data/campaigns/the-liberty-of-the-ice.campaign.json",
+    "data/campaigns/the-long-man.campaign.json",
+    "data/campaigns/the-lull.campaign.json",
+    "data/campaigns/the-patient-star.campaign.json",
+    "data/campaigns/the-quiet-in-the-sky.campaign.json",
+    "data/campaigns/the-third-night.campaign.json",
+    "data/campaigns/theemptyseat.campaign.json",
+    "data/campaigns/thrume.campaign.json",
+    "data/campaigns/warmwall.campaign.json",
+    "data/campaigns/weatherdrove.campaign.json",
+    "data/campaigns/wetdrusilla.campaign.json",
+    "data/campaigns/what-tessary-owes.campaign.json",
+    "data/campaigns/windfall.campaign.json",
+    "data/campaigns/woadsel.campaign.json",
+    "data/campaigns/wrongboat.campaign.json"
+  ],
+  "law_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "law_aldith": [
+    "Into the Glossary",
+    "Talk to Aldith",
+    "Ask Aldith Mote what the Glossers",
+    "Offer to help Aldith",
+    "Take your leave",
+    "Out to Linger green",
+    "Stack a cairn"
+  ],
+  "law_lettice": [
+    "Into the Pryces",
+    "Talk to Lettice",
+    "Accept what Lettice",
+    "Take your leave",
+    "Out to Linger green"
+  ],
+  "law_hob": [
+    "To the Pleasure Gardens",
+    "To the Mill yard",
+    "To the shore of Lammas",
+    "Talk to Hob",
+    "Ask Hob Linsey to set a skep",
+    "Take your leave",
+    "To the Mill yard",
+    "To the Pleasure Gardens",
+    "To Linger green",
+    "=20:30"
+  ],
+  "law_found": [
+    "Into the Glossary"
+  ],
+  "law_next": [
+    "Out to Linger green",
+    "Lie down Lull-fashion",
+    "Into the Glossary",
+    "Talk to Aldith",
+    "Tell Aldith Mote what you have seen",
+    "Take your leave",
+    "Out to Linger green"
+  ],
+  "seventh_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "seventh_hester": [
+    "Into the Lindsells",
+    "Hester Lindsell.s room",
+    "Talk to Hester",
+    "Talk to Hester Lindsell about something else",
+    "Ask Hester Lindsell what she wants",
+    "Take your leave",
+    "Lindsells. kitchen",
+    "Out to Linger green"
+  ],
+  "seventh_corin": [
+    "To the end of the Shift Bridge",
+    "Talk to Corin",
+    "Ask Corin Lindsell about her clocks",
+    "Ask Corin Lindsell what she wants",
+    "Ask Corin Lindsell whether she has ever made",
+    "Ask Corin Lindsell about the Weekday Club",
+    "Take your leave",
+    "To Linger green"
+  ],
+  "seventh_poppy": [
+    "To the Tump's shoulder",
+    "To the Fold-stone",
+    "To Sixways street",
+    "Into Ruth",
+    "Talk to Ruth",
+    "Ask Ruth Coll what she would send",
+    "Pay Ruth Coll three coin",
+    "Take your leave",
+    "Out to Sixways street",
+    "To the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green",
+    "Into the Lindsells",
+    "Hester Lindsell.s room",
+    "Hester Lindsell: Give .*poppy",
+    "Lindsells. kitchen",
+    "Out to Linger green"
+  ],
+  "seventh_kezia": [
+    "To the Pleasure Gardens",
+    "Talk to Kezia",
+    "Ask Kezia Pryce whether she knows Corin",
+    "Ask Kezia Pryce whether she can keep",
+    "Take your leave",
+    "To Linger green"
+  ],
+  "seventh_night1": [
+    "=19:00",
+    "Sit down at the Long Table",
+    "=20:30",
+    "Lie down Lull-fashion"
+  ],
+  "seventh_day2": [
+    "Into the Lindsells",
+    "Hester Lindsell.s room",
+    "Talk to Tobias",
+    "Ask Tobias Lindsell about the poppy",
+    "Take your leave",
+    "Talk to Hester",
+    "Ask Hester Lindsell whether she would like",
+    "Take your leave",
+    "Lindsells. kitchen",
+    "Out to Linger green",
+    "=19:00",
+    "Sit down at the Long Table",
+    "=20:30",
+    "Talk to Tobias",
+    "Ask Tobias Lindsell to come down",
+    "Take your leave",
+    "Lie down Lull-fashion"
+  ],
+  "seventh_day3": [
+    "To the end of the Shift Bridge",
+    "Talk to Corin",
+    "Ask Corin Lindsell how it is going",
+    "Take your leave",
+    "=10:30",
+    "Talk to Tobias",
+    "Ask Tobias Lindsell what it is like",
+    "Take your leave",
+    "Talk to Hester",
+    "Ask Hester Lindsell how they are doing",
+    "Take your leave",
+    "=12:30",
+    "Take off your coat",
+    "=19:30",
+    "=20:30",
+    "=23:30"
+  ],
+  "monday_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "monday_tobias": [
+    "Into the Lindsells",
+    "Hester Lindsell.s room",
+    "Talk to Tobias",
+    "Ask Tobias Lindsell to tell you the strike",
+    "Take your leave",
+    "Lindsells. kitchen",
+    "Out to Linger green"
+  ],
+  "monday_corin": [
+    "To the end of the Shift Bridge",
+    "Talk to Corin",
+    "Ask Corin Lindsell about her clocks",
+    "Ask Corin Lindsell about the Weekday Club",
+    "Take your leave",
+    "To Linger green"
+  ],
+  "monday_kezia": [
+    "To the Pleasure Gardens",
+    "Talk to Kezia",
+    "Ask Kezia Pryce whether she knows Corin",
+    "Ask Kezia Pryce whether she can keep",
+    "Take your leave",
+    "To Linger green"
+  ],
+  "monday_night1": [
+    "=20:30",
+    "Lie down Lull-fashion"
+  ],
+  "monday_day2": [
+    "Into the Lindsells",
+    "Hester Lindsell.s room",
+    "Talk to Tobias",
+    "Ask Tobias Lindsell how Hester died",
+    "Ask Tobias Lindsell to come down to the Shift Bridge on the Working Day, for Hester",
+    "Take your leave",
+    "Lindsells. kitchen",
+    "Out to Linger green",
+    "=20:30",
+    "Lie down Lull-fashion"
+  ],
+  "monday_day3": [
+    "To the end of the Shift Bridge",
+    "=12:30",
+    "=20:30",
+    "=23:30"
+  ],
+  "sunday_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "sunday_corin": [
+    "To the end of the Shift Bridge",
+    "Talk to Corin",
+    "Ask Corin Lindsell about her clocks",
+    "Ask Corin Lindsell about the Weekday Club",
+    "Take your leave",
+    "To Linger green"
+  ],
+  "sunday_kezia": [
+    "To the Pleasure Gardens",
+    "Talk to Kezia",
+    "Ask Kezia Pryce whether she knows Corin",
+    "Ask Kezia Pryce whether she can keep",
+    "Take your leave",
+    "To Linger green"
+  ],
+  "sunday_night1": [
+    "=20:30",
+    "Lie down Lull-fashion"
+  ],
+  "sunday_night2": [
+    "=20:30",
+    "Lie down Lull-fashion"
+  ],
+  "sunday_day3": [
+    "To the end of the Shift Bridge",
+    "=20:30",
+    "=23:30"
+  ],
+  "broken_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "broken_corin": [
+    "To the end of the Shift Bridge",
+    "Talk to Corin",
+    "Ask Corin Lindsell about her clocks",
+    "Ask Corin Lindsell about the Weekday Club",
+    "Take your leave",
+    "To Linger green"
+  ],
+  "broken_night1": [
+    "=20:30",
+    "Lie down Lull-fashion"
+  ],
+  "broken_night2": [
+    "=20:30",
+    "Lie down Lull-fashion"
+  ],
+  "broken_day3": [
+    "To the end of the Shift Bridge",
+    "=12:30",
+    "=20:30",
+    "=23:30"
+  ],
+  "loom_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "loom_awake": [
+    "=23:30",
+    "Wait › An hour",
+    "To the Pleasure Gardens",
+    "To the Mill yard",
+    "Pack › .*torch.* › Light|a torch: Light",
+    "Into the mill",
+    "Into the loom floor",
+    "=+3",
+    "Work the loom"
+  ],
+  "sixnight_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "sixnight_hob": [
+    "To the Pleasure Gardens",
+    "To the Mill yard",
+    "To the shore of Lammas",
+    "Talk to Hob",
+    "Ask Hob Linsey what the Lull is like",
+    "Take your leave",
+    "To the Mill yard",
+    "To the Pleasure Gardens",
+    "To Linger green"
+  ],
+  "sixnight_awake": [
+    "=23:30",
+    "Wait › An hour",
+    "To the Pleasure Gardens",
+    "To the Mill yard",
+    "Pack › .*torch.* › Light|a torch: Light",
+    "Into the mill",
+    "Examine",
+    "Into the loom floor",
+    "Up the ladder|the bell loft",
+    "Lie down where you are"
+  ],
+  "sixnight_gap": [
+    "To the loom floor",
+    "Out to the mill.s ground floor",
+    "Into the cellars",
+    "To the Weaver's Gap",
+    "To the spring behind"
+  ],
+  "ribbons_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "ribbons_jenet": [
+    "=07:30",
+    "Into the Chapel",
+    "Talk to Jenet",
+    "Ask Jenet Hollis what is the matter",
+    "Ask Jenet Hollis where",
+    "Take your leave",
+    "Out to Linger green",
+    "Buy a ribbon off",
+    "=20:30"
+  ],
+  "ribbons_tell": [
+    "=20:40"
+  ],
+  "ribbons_next": [
+    "Lie down Lull-fashion",
+    "Into the Chapel",
+    "Talk to Jenet",
+    "Tell Jenet Hollis that the ribbon was sold",
+    "Take your leave",
+    "Out to Linger green",
+    "Talk to Hobday",
+    "Tell Hobday Pryce what Quick Nan",
+    "Take your leave"
+  ],
+  "brock_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "brock_hobday": [
+    "Talk to Hobday",
+    "Ask Hobday Pryce about the Old Brock",
+    "Take your leave"
+  ],
+  "brock_hob": [
+    "To the Pleasure Gardens",
+    "To the Mill yard",
+    "To the shore of Lammas",
+    "Talk to Hob",
+    "Ask Hob Linsey about the Old Brock",
+    "Take your leave"
+  ],
+  "brock_sett": [
+    "To the path through the Hangers",
+    "To the Old Brock's sett",
+    "Set Hob Linsey's honeycomb",
+    "To the path through the Hangers",
+    "To the shore of Lammas",
+    "Talk to Hob",
+    "Ask Hob Linsey to leave comb",
+    "Take your leave"
+  ],
+  "wedding_abel": [
+    "Sixways street$",
+    "Rooke's yard$",
+    "Talk to Abel",
+    "Ask Abel Rooke about the chair",
+    "Ask Abel Rooke what he likes",
+    "Take your leave",
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "wedding_wenna": [
+    "Into Spurling",
+    "Talk to Wenna",
+    "Ask Wenna Spurling what she wants",
+    "Tell Wenna Spurling what Abel",
+    "Take your leave",
+    "Out to Linger green"
+  ],
+  "wedding_nights": [
+    "=20:30",
+    "Lie down Lull-fashion",
+    "=20:30"
+  ],
+  "dorcas_sixways": [
+    "Sixways street$",
+    "^Into the Waiting",
+    "Talk to Dorcas",
+    "Ask Dorcas Trewin about the sign",
+    "Ask Dorcas Trewin what a week",
+    "Take your leave",
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "dorcas_piran": [
+    "To Weavers' Row",
+    "Into Piran",
+    "Talk to Piran",
+    "Ask Piran Trewin about the heads",
+    "Tell Piran Trewin that Dorcas is ill",
+    "Take your leave",
+    "Out to Weavers",
+    "=21:30"
+  ],
+  "simeon_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "simeon_hester": [
+    "Into the Lindsells",
+    "Hester Lindsell.s room",
+    "Talk to Hester",
+    "Take your leave",
+    "Lindsells. kitchen",
+    "Out to Linger green"
+  ],
+  "simeon_out": [
+    "To the Tump's shoulder",
+    "To the Fold-stone",
+    "To Sixways street",
+    "To Exiles' Row",
+    "Into Simeon",
+    "Talk to Simeon",
+    "Ask Simeon Eddowes why",
+    "Tell Simeon Eddowes that Hester",
+    "Ask \\w+ to come with you",
+    "Take your leave",
+    "Out to Exiles' Row",
+    "To Sixways street",
+    "To the Fold-stone"
+  ],
+  "simeon_back": [
+    "=10:10",
+    "To the Tump's shoulder"
+  ],
+  "simeon_again": [
+    "To the Fold-stone",
+    "Talk to Simeon",
+    "Ask \\w+ to come with you",
+    "Take your leave",
+    "=11:30",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "linnet_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "linnet_day1": [
+    "Into the Open Hand",
+    "Into the floor above",
+    "Talk to Linnet",
+    "Ask Linnet Gale about her tunes",
+    "Take your leave",
+    "Out to the Open Hand",
+    "Out to Linger green",
+    "=20:30",
+    "Lie down Lull-fashion"
+  ],
+  "linnet_day2": [
+    "Into the Open Hand",
+    "Into the floor above",
+    "Talk to Linnet",
+    "Let Linnet Gale look at you",
+    "Tell Linnet Gale that you came back",
+    "Take your leave",
+    "Out to the Open Hand",
+    "Out to Linger green",
+    "Into the Gift Hall",
+    "Sit at the Gift Hall bench and carve something for Linnet",
+    "Out to Linger green",
+    "Into the Open Hand",
+    "Into the floor above",
+    "Linnet Gale: Give .*limewood",
+    "=20:30",
+    "Lie down Lull-fashion"
+  ],
+  "linnet_day3": [
+    "Talk to Linnet",
+    "Linnet Gale asks whether",
+    "Tell Linnet Gale that you will stay",
+    "Take your leave"
+  ],
+  "rites_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "rites_hester": [
+    "Into the Lindsells",
+    "Hester Lindsell.s room",
+    "Talk to Hester",
+    "Take your leave",
+    "Sit with Hester Lindsell and say the words"
+  ],
+  "sheep_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "sheep_hester": [
+    "Into the Lindsells",
+    "Hester Lindsell.s room",
+    "Talk to Hester",
+    "Take your leave",
+    "Lindsells. kitchen",
+    "Out to Linger green"
+  ],
+  "sheep_out": [
+    "To the Tump's shoulder",
+    "To the Fold-stone",
+    "To Sixways street",
+    "To Exiles' Row",
+    "Into Simeon",
+    "Talk to Simeon",
+    "Ask Simeon Eddowes why",
+    "Tell Simeon Eddowes that Hester",
+    "Ask \\w+ to come with you",
+    "Take your leave",
+    "Out to Exiles' Row",
+    "To Sixways street",
+    "To the Fold-stone"
+  ],
+  "sheep_back": [
+    "=10:10",
+    "To the Tump's shoulder"
+  ],
+  "sheep_sneak": [
+    "To the Fold-stone",
+    "Talk to Simeon",
+    "Ask \\w+ to come with you",
+    "Take your leave",
+    "Take Simeon round the Tump"
+  ],
+  "overseer_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "overseer_hob": [
+    "To the Pleasure Gardens",
+    "To the Mill yard",
+    "To the shore of Lammas",
+    "Talk to Hob",
+    "Ask Hob Linsey what the Lull",
+    "Take your leave",
+    "To the Mill yard",
+    "To the Pleasure Gardens",
+    "To Linger green"
+  ],
+  "overseer_awake": [
+    "=23:30",
+    "Wait › An hour",
+    "To the Pleasure Gardens",
+    "To the Mill yard",
+    "Pack › .*torch.* › Light|a torch: Light|Pack › .*candle.* › Light|a candle: Light",
+    "Into the mill",
+    "Into the loom floor",
+    "To the bell loft"
+  ],
+  "betrayal_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "betrayal_day1": [
+    "Into the Lindsells",
+    "Hester Lindsell.s room",
+    "Talk to Hester",
+    "Ask Hester Lindsell about Tobias",
+    "Talk to Hester Lindsell about something else",
+    "Take your leave",
+    "Sit with Hester Lindsell and say the words",
+    "Talk to Tobias",
+    "Ask Tobias Lindsell to tell you the strike",
+    "Take your leave",
+    "Lindsells. kitchen",
+    "Out to Linger green",
+    "To the end of the Shift Bridge",
+    "Talk to Corin",
+    "Ask Corin Lindsell about her clocks",
+    "Ask Corin Lindsell what she wants",
+    "Ask Corin Lindsell about the Weekday Club",
+    "Take your leave",
+    "To Linger green",
+    "=20:30",
+    "Lie down Lull-fashion"
+  ],
+  "betrayal_day2": [
+    "Into the Lindsells",
+    "Hester Lindsell.s room",
+    "Talk to Tobias",
+    "Ask Tobias Lindsell which side",
+    "Take your leave",
+    "Lindsells. kitchen",
+    "Out to Linger green",
+    "To the end of the Shift Bridge",
+    "Talk to Corin",
+    "Tell Corin Lindsell which side",
+    "Ask Corin Lindsell to hear it",
+    "Take your leave"
+  ],
+  "wages_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "wages_corin": [
+    "To the end of the Shift Bridge",
+    "Talk to Corin",
+    "Ask Corin Lindsell about her clocks",
+    "Ask Corin Lindsell about the Weekday Club",
+    "Take your leave",
+    "To Linger green"
+  ],
+  "wages_kezia": [
+    "To the Pleasure Gardens",
+    "Talk to Kezia",
+    "Ask Kezia Pryce whether she knows Corin",
+    "Ask Kezia Pryce whether she can keep",
+    "Take your leave",
+    "To Linger green"
+  ],
+  "wages_wages": [
+    "To the Tump's shoulder",
+    "To the Fold-stone",
+    "To Sixways street",
+    "Rooke's yard$",
+    "Up the outside stair|Haskett",
+    "Talk to Mercer",
+    "Tell Mercer Haskett that Corin",
+    "Take your leave",
+    "Out to Rooke|Rooke's yard",
+    "Sixways street$",
+    "To the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green",
+    "To the end of the Shift Bridge",
+    "Corin Lindsell: Give .*purse"
+  ],
+  "wages_night1": [
+    "=20:30",
+    "Lie down Lull-fashion"
+  ],
+  "wages_night2": [
+    "=20:30",
+    "Lie down Lull-fashion"
+  ],
+  "wages_day3": [
+    "=20:30",
+    "=23:30"
+  ],
+  "insight_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "insight_insight": [
+    "Into the Lindsells",
+    "Hester Lindsell.s room",
+    "Talk to Tobias",
+    "Ask Tobias Lindsell to tell you the strike",
+    "Take your leave",
+    "Watch Tobias Lindsell's hands"
+  ],
+  "lore_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "lore_lore": [
+    "Into the Glossary",
+    "Read the old boards",
+    "Out to Linger green",
+    "Into the Lindsells",
+    "Hester Lindsell.s room",
+    "Talk to Hester",
+    "Tell Hester Lindsell you found Gloss forty",
+    "Take your leave"
+  ],
+  "woodcraft_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "woodcraft_hob": [
+    "Talk to Hobday",
+    "Ask Hobday Pryce about the Old Brock",
+    "Take your leave",
+    "To the Pleasure Gardens",
+    "To the Mill yard",
+    "To the shore of Lammas",
+    "Talk to Hob",
+    "Ask Hob Linsey about the Old Brock",
+    "Take your leave",
+    "To the path through the Hangers",
+    "Follow the Old Brock's road"
+  ],
+  "hoist_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "hoist_awake": [
+    "=23:30",
+    "Wait › An hour",
+    "To the Pleasure Gardens",
+    "To the Mill yard",
+    "Pack › .*torch.* › Light|a torch: Light|Pack › .*candle.* › Light|a candle: Light",
+    "Into the bell loft"
+  ],
+  "chest_arrive": [
+    "Sixways street$",
+    "To the Fold-stone$",
+    "Sit down by the Fold-stone",
+    "To the Tump's shoulder",
+    "To Linger green"
+  ],
+  "chest_hymn": [
+    "Into the Almshouse",
+    "Talk to the Old Shift",
+    "Ask the Old Shift what was said",
+    "Take your leave",
+    "Ask the Old Shift to teach you"
+  ],
+  "chest_awake": [
+    "Out to Linger green",
+    "=23:30",
+    "Wait › An hour",
+    "To the Pleasure Gardens",
+    "To the Mill yard",
+    "Pack › .*torch.* › Light|a torch: Light|Pack › .*candle.* › Light|a candle: Light",
+    "Into the mill",
+    "Into the loom floor",
+    "To the bell loft",
+    "Pick the lock",
+    "Take .*notched|notched"
+  ]
+}

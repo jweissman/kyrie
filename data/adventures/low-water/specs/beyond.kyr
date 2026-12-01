@@ -1,0 +1,21 @@
+// Ported from test/low-water-beyond.test.ts (scripts/spec-port.ts).
+Module lowwater_beyond_specs "Low Water, the Auditor" {
+  Spec finds_ears_library_floats "finds the Ear's Library, floats its door, and hears the Lector tell the Long Silence" seed library {
+    Play arrive, "^To Measures Square", "^To the Dyers' Walk", "^To the lock stair", "^To the Ward landing", "^To the new mud", "^To the dig", "^Into the Listening Hall", "Search here", "^To the Lector's room|Lector's room", "Fill a lantern", "speaking-stones: Examine › Push", "^To the gallery of jars|gallery of jars", "Turn the archive valve open", "=+3", "Turn the archive valve shut", "^To the Lector's room|Lector's room", "Turn the cistern valve open", "=+2", "gallery of jars", "low archive", "black speaking-stone: Examine › Push", "^Take".
+    Expect knows(party, lector_heard).
+    Expect knows(party, silence_heard).
+    Expect carries(party, ear_bell).
+    Play "gallery of jars", "Lector's room", "Listening Hall", "^Out to the dig", "Talk to Teodor", "what the Lector.s stones sing".
+    Expect knows(party, long_silence).
+  }
+
+  Spec walks_nine_wheelrooms_times "walks the nine wheel-rooms, times the seventh wheel's tide to read its dial, and finds what is set in the ninth" seed wheels {
+    Play act1, trial, "Fill a lantern", "^To the intake culvert", "^To the dry vestibule", "^Take", "^Take", "Hall of the Equals", "Put in › A weight-stone", "Put in › A weight-stone", "Put in › A weight-stone", "Put in › A weight-stone", "^To the counting gallery", "room of the first wheel", "counting gallery", "room of the fourth wheel", "counting gallery", "room of the seventh wheel", "~face of the seventh wheel", "seventh wheel's dial: Examine".
+    Expect knows(party, wheels_counted).
+    Expect knows(party, unborn_read).
+    Play "=+3".
+    Expect at(party, w_unborn).
+    Play "counting gallery", "room of the ninth wheel".
+    Expect knows(party, remainder_seen).
+  }
+}
