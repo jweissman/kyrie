@@ -82,7 +82,10 @@ export class AimLeading {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = this.siteOf(byId, here), been = new Set(onward);
     const way = site && been.size ? KnownWays.way(campaign, here, id => been.has(id)) : undefined;
     const first = way?.legs[0]?.to;
-    return first && this.siteOf(byId, first) === site ? { aim, source: 'toward', next: [...been] } : undefined;
+    // Or down: the stair under the fallen stones is declared within the town, not the woods, yet the way down to it is
+    // no way back out (the first level led on, as a monk, 1 December: at the stones the gold had lit nothing).
+    const down = (byId.get(first ?? '')?.space?.depth ?? 0) > (byId.get(here)?.space?.depth ?? 0);
+    return first && (this.siteOf(byId, first) === site || down) ? { aim, source: 'toward', next: [...been] } : undefined;
   }
   // Inside a site gone into from a place the aim names (Ironkeep's gate-passage, from the room before its gate): on
   // the aim's ground still, never led back out to the mouth (the gold had gone in and straight out again).
