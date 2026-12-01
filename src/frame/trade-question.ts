@@ -10,7 +10,8 @@ import { Paging } from './paging';
 // their counter (a row for each of the company where it is bought for one of them, shut where nothing buys it); the
 // rest of their services (the one haggle over all their wares among them, OR-1852). A long counter is paged as the
 // place's question is, four at a time (the store at s0 has about forty rows: the painted page had scrolled them, the
-// one exception to the four, and the Spectrum had paged them seven at a time in its own frame), More… an engine row
+// one exception to the four, and the Spectrum had paged them seven at a time in its own frame), three a page and Back
+// (four acts), More… an engine row
 // (focus:page:<n>, the talk's page while trading) and Back from trading after it, never paged away.
 // A row's price (Choice.priced): its coin, and in a trade how many are left, how it compares, dear, a sale's.
 export type Priced = NonNullable<Choice['priced']>;
@@ -18,9 +19,10 @@ export interface Trading { sales: Choice[]; services: Choice[]; wares: Ware[]; s
 export class TradeQuestion {
   static readonly more = 'trade:more';
   static readonly back = 'talk:back';
-  // The wares of a page: four, as everywhere (the owner, 29 November: "I'm sometimes seeing more than 4 options"),
-  // More… and Back apart from them, as the place's Something else… is: the long counter's exception to four gone.
-  static readonly room = 4;
+  // The wares of a page: three, so that with Back the page holds four acts, as everywhere (the owner, 29 November:
+  // "I'm sometimes seeing more than 4 options"; 1 December, the Spectrum: "five menu actions on one page, which
+  // violates the four": four wares and Back), More… the page turned apart from them, as the place's Something else… is.
+  static readonly room = 3;
   // The page's rows, the page it is and how many there are, and what is on the other pages (what More… is marked by).
   // who: the trader's name, for what they cannot pay for; purse: the company's coin, against which a ware is dear.
   static rows(q: Trading, at: { page: number; who: string; purse: number }):

@@ -37,35 +37,38 @@ export class PlaceQuestion {
   // owed: what the one who last spoke has yet to say, asked for by the row after the four (SpeechOwed).
   static of(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, page = 0, owed?: Owed):
     PlaceAsked | undefined {
-    const asked = this.asked(frame, page);
+    // The row that asks for the rest stands among the four, not beside them (the owner, 1 December: "five menu
+    // actions on one page, which violates the four"): the fourth of the four goes to the head of the rest for it.
+    const asked = this.asked(frame, page, owed ? 1 : 0);
     if (!asked || !owed || asked.page.at) { return asked; }
     const at = asked.promoted;
     return { ...asked, rows: [...asked.rows.slice(0, at), SpeechOwed.row(owed), ...asked.rows.slice(at)] };
   }
-  private static asked(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, page: number):
-    PlaceAsked | undefined {
+  private static asked(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, page: number,
+    reserved = 0): PlaceAsked | undefined {
     const offer = frame.leaf.glance?.offer, menu = frame.menu;
     if (!offer || !menu || frame.combat) { return undefined; }
     const all = [...Attending.all(menu.choices), ...Attending.all(menu.scene.subjects.flatMap(x => x.choices))];
-    const four = offer.primary.map(o => this.alone(frame, menu, this.chosen(all, o), o));
-    const led = new Set(four.flatMap(c => [c.id, c.command ?? '']));
-    const rest = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu)]
-      .filter(c => !led.has(c.id) && !(c.command && led.has(c.command)));
+    const offered = offer.primary.map(o => this.alone(frame, menu, this.chosen(all, o), o));
+    const led = new Set(offered.flatMap(c => [c.id, c.command ?? '']));
+    const four = offered.slice(0, this.room - reserved), bumped = offered.slice(this.room - reserved);
+    const rest = [...bumped, ...[this.yourself, ...this.top(menu), ...this.lensed(frame, menu)]
+      .filter(c => !led.has(c.id) && !(c.command && led.has(c.command)))];
     // All of it on one page where it fits there.
-    if (four.length + rest.length <= this.room) {
+    if (four.length + rest.length <= this.room - reserved) {
       const rows = [...four, ...rest];
       return { rows, promoted: four.length, page: { at: 0, of: 1, top: 1 }, marks: this.marks(menu, rows) };
     }
-    return this.turned(frame, menu, { four, rest }, page);
+    return this.turned(frame, menu, { four, rest, bumped }, page);
   }
   // The rest chosen by reason (OR-1495: fourteen pages in Iscoed's square had been too many to page through): what is
   // worth doing here leads, each row whose mark bears an opportunity and each way to somewhere not yet seen; the rest
   // folds by what it is, each kind of two rows or more one row that turns to its own pages, named for what it holds
   // (the other ways from here, the others here, the things at hand, yourself). Something else… turns the first pages
   // and comes round; a kind's own pages turn among themselves and come back to the page its row stands on.
-  private static turned(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, at: { four: Choice[]; rest: Choice[] },
+  private static turned(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, at: { four: Choice[]; rest: Choice[]; bumped: Choice[] },
     page: number): PlaceAsked {
-    const { top, folded, starts } = this.folded(frame, menu, at.rest);
+    const { top, folded, starts } = this.folded(frame, menu, at.rest, at.bumped);
     const pages: Page[] = [{ rows: at.four, next: top.length ? 1 : 0, label: 'Something else…' },
       ...top.map((p, i) => ({ rows: p, next: i + 1 < top.length ? i + 2 : 0,
         label: i + 1 < top.length ? 'Something else…' : 'Back to the first' })),
@@ -85,9 +88,10 @@ export class PlaceQuestion {
   }
   // The rest by reason, then by kind: the first pages' rows (each kind of two or more its one row), the kinds folded,
   // and the page each kind's own pages begin at.
-  private static folded(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, rest: Choice[]):
+  // bumped: one of the four put off to the next page (a speaker's rest asked for among them), at its head.
+  private static folded(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, all: Choice[], bumped: Choice[] = []):
     { top: Choice[][]; folded: Kind[]; starts: Record<string, number> } {
-    const marked = this.marks(menu, rest);
+    const rest = all.filter(c => !bumped.includes(c)), marked = this.marks(menu, rest);
     const unseen = new Set(frame.screen.exits.filter(e => !e.visited && !e.crosses).map(e => e.id));
     // What is worth doing, one page of it at most, in the order the glance's offer ranks its rest (by reason).
     const ranked = new Map((frame.leaf.glance?.offer?.rest ?? []).flatMap((o, i) => [[o.choice, i], [o.command ?? '', i]]));
@@ -97,7 +101,7 @@ export class PlaceQuestion {
       .filter(k => k.rows.length);
     const folded = kinds.filter(k => k.rows.length > 1);
     const loose = kinds.filter(k => k.rows.length < 2).flatMap(k => k.rows);
-    const top = this.chunk([...worth, ...loose, ...folded.map(k => this.opener(k, 0))]);
+    const top = this.chunk([...bumped, ...worth, ...loose, ...folded.map(k => this.opener(k, 0))]);
     const starts: Record<string, number> = {};
     let n = 1 + top.length;
     for (const k of folded) { starts[k.id] = n; n += this.chunk(k.rows).length; }

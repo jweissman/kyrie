@@ -9,6 +9,11 @@ Feature: Acts offered in a scene
     In: the place at rest
     Test: is one menu: the engine's four, then the rest a page at a time, every row of the scene on a page
 
+  Scenario: holds four acts on a page with a speaker's rest asked for, the fourth on the next page
+    Spec: test/small/one-menu.test.ts
+    In: the place at rest
+    Test: holds four acts on a page with a speaker's rest asked for, the fourth on the next page
+
   @OR-1102 @P2 @requirement
   Scenario: Slice 4: light a room
     Wanted: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target> (L2); a
