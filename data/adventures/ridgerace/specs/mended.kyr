@@ -1,0 +1,14 @@
+// What integration mended in the Ridge Race (doc/adventures/ridgerace/friction.md).
+Module ridgerace_mended "The Ridge Race mended at integration" {
+  // A runner who took the street and a Fenn who won held at once: the Pedestrian is told over Six.
+  Spec pedestrian "tells the Pedestrian over Six, not both" seed ridgerace from arrive, enter, scout, backToGable, flag {
+    Play "To Thackrow market", "To the Minster yard", "=190".
+    Expect reached(e_grounded) and not reached(e_fenn).
+  }
+
+  // Talk whose words were all it did teaches what it tells.
+  Spec eagle "teaches what its talk tells: the eagle that is a cock" seed ridgerace from arrive {
+    Play "Ask Mother Wickes about the cock".
+    Expect knows(party, eagle_told).
+  }
+}
