@@ -22,6 +22,30 @@ Feature: Architecture and layers
     Test: commits nothing when the act's own effects throws, and the next command works
     Sources: BRIEF §5C's fault-injection tests (OR-5031)
 
+  Scenario: A talk's roles are the engine's fields: an aim's note by its id, a question asked again by its own field
+    Spec: test/small/talk-typed.test.ts
+    In: a talk's roles, typed
+    Test: reads no "again" in a label or a command: the field alone says it (mutation-checked)
+    Sources: AR-05 (ar05-1201)
+
+  Scenario: The notice met on the scene is the place's own act that teaches, never one whose words begin "Read "
+    Spec: test/small/reading-typed.test.ts
+    In: a reading act, typed
+    Test: meets the place's own act that teaches on the scene, whatever its words, and no other
+    Sources: AR-05 (ar05-1201)
+
+  Scenario: A row's price is the act's own number from its rule, read out of no label or note
+    Spec: test/small/price-typed.test.ts
+    In: a row's price, typed
+    Test: is the act's own number where its rule says it, and none where it is free
+    Sources: AR-05 (ar05-1201)
+
+  Scenario: What was seen through is the experience event's own field, and a row only the aim's is marked so by the engine
+    Spec: test/small/seen-typed.test.ts
+    In: what was seen through, typed
+    Test: is said by the gain the engine grants for it, and kept by its name
+    Sources: AR-05 (ar05-1201)
+
   @OR-2230 @P2 @requirement
   Scenario: Kyr is a package of its own, imported by its one entry
     Wanted: Kyr had no package of its own: src/lang, which imports nothing of Kyrie, was read by deep imports into its
