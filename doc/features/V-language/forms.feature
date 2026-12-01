@@ -439,3 +439,33 @@ Feature: Authoring forms and their lint
     Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: the owner's ruling (19 Nov) asks first whether
       halflings' unplayability is deliberate: a direction to settle, not a defect
     When: later, lead
+
+  Scenario: A riddle put by someone is one authored form, lowered to what a hand wrote
+    Spec: test/small/riddle-lowered.test.ts
+    In: a riddle put by someone
+    Test: leaves the same history as the hand-written form, answered wrong and then again, or right
+    Sources: BRIEF §6 (the transition IR's first authoring proof); the shrine-keeper's rite in the first hour's old
+      woods, its hand-written form kept as the oracle (test/fixtures/riddle/rite-by-hand.kyrt)
+
+  @OR-4917 @P3 @requirement
+  Scenario: An aim reads a riddle's states by name, not its lowered flags
+    Wanted: An aim reads a riddle's states by name, not its lowered flags: the old woods' {t}_wood_answer is still
+      written `{t}_rite_put(party) and not {t}_rite_doubted(party)`, the two flags the Riddle form keeps for itself
+      (lang2-1201's remainder)
+    Status: open (2026-12-01)
+    How: the riddle's phases (its semantic record: unasked, put, wrong, solved) callable in a condition outside it
+      (an Objective's `when`), lowered to the same facts; then the woods' aim rewritten and the flags unwritten by any
+      author
+    When: M22-beta, Instruments
+
+  @OR-4918 @P3 @requirement
+  Scenario: The Riddle form lowers through the transition IR's own steps, not to Operators beside it
+    Wanted: The Riddle form lowers through the transition IR's own steps, not to Operators beside it: today it lowers
+      to the Topic and Action Operators a hand would write (proved equal), which the reference runs as transitions
+      (Transitions.ofOperator) and the host as it always has; a riddle's answers are not yet first-class transitions
+      with a choice of means (the recall's check one means, the answer another) in one trace
+    Status: open (2026-12-01)
+    How: Transitions gains a lowering of a riddle's acts as one transition per outcome with its means (answered,
+      recalled by a check), the host's topic machinery reading the IR (ground-up-kyr.md Phase 2); replay equality held
+      by test/small/riddle-lowered
+    When: M22-beta, Instruments

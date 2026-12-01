@@ -14,6 +14,7 @@ import { Stagings } from './stagings';
 import { Routes } from './routes';
 import { Milestones } from './milestones';
 import { MacroUses } from './macro-uses';
+import { Riddles, type RiddleSpec } from './riddles';
 
 type Field = { field: string; value: unknown };
 type During = { when: Predicate; fields: Field[] };
@@ -91,6 +92,11 @@ export class ModuleDeclarations {
       case 'thing': WorldConstructs.thing(context, module, value as ThingSpec); break;
       case 'event': WorldConstructs.event(context, module, value as EventSpec); break;
       case 'during': for (const f of ModuleDeclarations.during(value as During)) { this.declare(context, module, f, into); } break;
+      case 'riddle': {
+        const r = value as { spec: RiddleSpec; fields: Field[] };
+        for (const f of r.fields) { this.declare(context, module, f, into); }
+        Riddles.record(module, r.spec); break;
+      }
       case 'use': MacroUses.declare(context, module, value as never, f => this.declare(context, module, f, into)); break;
       case 'objective': (module.objectives ??= []).push(value as NonNullable<Module['objectives']>[number]); break;
       case 'place': case 'hazard': module.entities.push(value as Module['entities'][number]); break;
