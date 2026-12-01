@@ -11,6 +11,7 @@ import { QuantityDungeon } from './dungeon';
 import { QuantityCaution } from './caution';
 import { QuantityDescents, type Delver } from './descending';
 import { QuantityStaging, type Stager } from './staging';
+import { QuantityProvinces } from './provinces';
 
 // Five expeditions on the reference seed (OR-1390, the economy review's Priority 0: doc/reviews/conflict-economy-
 // boredom-stimulation.md §8, §9): a rung-3 player with an explicit policy, not a search.
@@ -89,26 +90,29 @@ export class QuantityExpeditions {
       out.push(trip);
       last = now;
     }
-    this.ladder = QuantityLadder.of(start, wares, out);
+    this.ladder = QuantityLadder.of(start, wares, out); this.session = s;
     return out;
   }
   // The town's wares and the purse at the start and each return, as the ladder reads them (OR-1125); and what each
   // level of the dungeon held to carry home before the first went down (OR-1129).
-  static ladder?: Ladder;
+  // And the life the last run played, as it stands after its fifth return (QuantityProvinces reads on from it).
+  static ladder?: Ladder; static session?: PlaySession;
   static takes: { id: string; take: number }[] = [];
   // Five expeditions in each life (the first, the seed's own, whose trips and takes are kept as read), the ladder read
   // over all of them.
+  // And, after its fifth return, the authored adventures each life enters, led by the first town (QuantityProvinces).
   static async lives(seeds = this.seeds): Promise<{ trips: Trip[]; ladder: Ladder;
-    takes: { id: string; take: number }[]; lives: Record<string, Trip[]> }> {
+    takes: { id: string; take: number }[]; lives: Record<string, Trip[]>; entered: Record<string, number> }> {
     const ladders: Record<string, Ladder> = {}, lives: Record<string, Trip[]> = {};
+    const entered: Record<string, number> = {};
     let first: { trips: Trip[]; takes: { id: string; take: number }[] } | undefined;
     for (const seed of seeds) {
       const trips = await this.run(5, { grammar: true }, seed);
       first ??= { trips, takes: this.takes };
-      ladders[seed] = this.ladder!;
-      lives[seed] = trips;
+      ladders[seed] = this.ladder!; lives[seed] = trips;
+      entered[seed] = await QuantityProvinces.enter(this.session!);
     }
-    return { ...first!, ladder: QuantityLadder.median(ladders), lives };
+    return { ...first!, ladder: QuantityLadder.median(ladders), lives, entered };
   }
   // One expedition, from the town and back to it.
   private static async trip(s: PlaySession, n: number, seen: Map<string, Set<string>>): Promise<Trip> {

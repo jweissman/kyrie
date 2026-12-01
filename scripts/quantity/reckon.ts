@@ -284,6 +284,13 @@ export class Reckon {
       note: Object.entries(s).map(([k, xs]) => `${k} ${xs.length}${xs.length ? ` (${xs.slice(0, 4).join(', ')})` : ''}`)
         .join('; ') };
   }
+  // The authored adventures each five-expedition life enters, led by the first town (QuantityProvinces), summed.
+  static entered(r: Readings): Reading {
+    const e = r.entered;
+    if (!e) { return { value: null, note: 'not read' }; }
+    return { value: Object.values(e).reduce((t, n) => t + n, 0), each: e,
+      note: Object.entries(e).map(([k, n]) => `${k} ${n}`).join(', ') };
+  }
   static dungeon(r: Readings, f: (d: NonNullable<Read['dungeon']>) => number): Reading {
     const each = this.each(r.countries, c => c.seed, c => c.dungeon ? f(c.dungeon) : Infinity);
     return this.of(each, this.median(Object.values(each)), r.countries.map(c => `${c.seed} ${c.dungeon?.name ?? 'none'} `

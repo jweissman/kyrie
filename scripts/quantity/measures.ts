@@ -12,6 +12,8 @@ export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; 
   delved?: Delved[]; expeditions?: Trip[]; ladder?: Ladder; leads?: Led[]; origins?: Found[];
   // The five expeditions of each reference life (QuantityExpeditions.lives), the first's also as expeditions.
   lives?: Record<string, Trip[]>;
+  // The authored adventures each of those lives enters after its fifth return (QuantityProvinces).
+  entered?: Record<string, number>;
   // The five expeditions on s0 made as each of the core's callings beside the warrior (QuantityExpeditions.callings).
   callings?: Record<string, Trip[]>;
   takes?: { id: string; take: number }[]; painted?: Painted[] }
@@ -27,7 +29,8 @@ export type Reckoned = 'fights' | 'places' | 'roads' | 'returned' | 'again' | 'b
   | 'reach' | 'variety' | 'recurrence' | 'errand' | 'nowhere' | 'minutes' | 'hexes' | 'ready' | 'levels' | 'outfit' | 'handed'
   | 'stranded' | 'bestiary' | 'delved' | 'renewed' | 'prepared' | 'routine' | 'answered' | 'kept'
   | 'identity' | 'mouth' | 'strayed' | 'colours' | 'connected' | 'aimless' | 'rungs' | 'rung1' | 'rung2' | 'bought'
-  | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'callings' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound';
+  | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'callings' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound'
+  | 'entered';
 
 // The measures, each with its kind and why it is held so (doc/architecture/quantity.md says them at length). A band's
 // floor and ceiling here are its first; baseline.json holds them after.
@@ -134,6 +137,11 @@ export class QuantityMeasures {
     { id: 'stranded', label: '10. Authored content no played world reaches', kind: 'down',
       why: 'an executable spell offered by an installed calling’s SpellSelection plan is reachable without an authored '
         + 'text mention; other content no world reaches is cost without return, so this may only fall', read: 'stranded' },
+    // The authored adventures a life enters (the owner, 1 December: all 45 are provinces of the first country, and
+    // nothing had led an aim-following life into one; RegionGates.leads, scripts/quantity/provinces.ts).
+    { id: 'entered', label: '10. Authored adventures the five-expedition lives enter, led by the first town', kind: 'up',
+      why: 'the first town gives one grounded lead per province once the company is back from the deep, and a life that '
+        + 'follows its aim is led into the province; the lives s0, s4 and s7, summed; may only rise', read: 'entered' },
     // Pointless wandering on the reference game (the owner's playtest of 27 November, OR-1500:
     // scripts/quantity/leads.ts), over twenty lives (the core's four callings, warrior, mage, thief and monk, each
     // begun for each of the reference town's five reasons) on s0; fifteen until the monk joined (28 November, OR-2090).

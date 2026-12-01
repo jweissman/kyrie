@@ -58,6 +58,7 @@ export class Quantity {
       r.ladder = lives.ladder;
       r.takes = lives.takes;
       r.lives = lives.lives;
+      r.entered = lives.entered;
       console.error('expeditions');
     }
     if (groups.includes('callings')) { r.callings = await QuantityCallings.run(); console.error('callings'); }
