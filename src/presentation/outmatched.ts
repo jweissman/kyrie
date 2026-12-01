@@ -8,6 +8,8 @@ import { Stakes } from '../ui/stakes';
 import { Companions } from './companions';
 import { DangerSense } from './danger-sense';
 import { CompanyRecall } from './company-recall';
+import { PlayerView } from './player-view';
+import { CharacterSheets } from './character-sheet';
 
 // A fight an aim leads to that is beyond the company, as the company itself reckons it (DangerSense: grave or
 // deadly), for a company going alone (OR-64, the owner, 17 November: "way too easy for a starting mage to die …
@@ -67,10 +69,14 @@ export class Outmatched {
   static help(campaign: Campaign): string | undefined { return [...Companions.possible(campaign)][0]; }
   // And where: of those who could join it, the first the company knows where to find (where it last saw them). The
   // world's truth of where they stood had been read, and the way led to someone never met (OR-881).
+  // Nor one whose hire the company cannot pay (OR-2430: a commoner mage outmatched in the barrow had been led to
+  // Lambert at the stair, willing at a fee she had not got, and from the stair the help was not led, nothing having
+  // changed, and the page led nothing at all).
   static helper(campaign: Campaign): { who: string; at: string } | undefined {
+    const purse = PlayerView.observe(campaign).resources?.find(r => r.id === 'gold')?.amount ?? 0;
     for (const who of Companions.possible(campaign)) {
       const at = CompanyRecall.where(campaign, who);
-      if (at) { return { who, at }; }
+      if (at && CharacterSheets.hire(campaign, who) <= purse) { return { who, at }; }
     }
     return undefined;
   }

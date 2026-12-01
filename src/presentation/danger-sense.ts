@@ -52,6 +52,16 @@ export class DangerSense {
     if (this.foreseen.size > 200) { this.foreseen.delete(this.foreseen.keys().next().value!); }
     return reckoning;
   }
+  // How a fight with a group would go were the company where the group is (its light and ground there, as step
+  // reckons it ahead): the same from wherever the company stands, as a band's own room is (OR-2430: the band come
+  // to the foot of the stair, reckoned grave there in the dark and fair from the lit forecourt, had sent the company
+  // down to it and back up again).
+  static there(campaign: Campaign, group: string): Reckoning | undefined {
+    const set = this.setup(campaign, group, true);
+    if (!set) { return undefined; }
+    const { ours, foes, key, place } = set;
+    return this.kept(key, () => this.judge(this.play(ours, foes, key, place), ours, foes));
+  }
   // Whether a fight is beyond the company (grave or deadly: Outmatched), as reckon would say, by as few of the same
   // fights as settle it (OR-145 (b): a quest given that names a band elsewhere had played up to eighteen fights before
   // its giver's answer, 0.8 s of a1's "Ask Eamon about the king-barrow"). The same fights, keyed as reckon keys them,

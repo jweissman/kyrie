@@ -1,0 +1,64 @@
+import { EngineHost } from '../../web/engine/engine-host';
+import type { CreationChoice } from '../../src/creation/creation-flow';
+import { HonestPlayer } from './honest-player';
+import { LedAgain } from '../../src/presentation/led-again';
+
+// The gold followed over many lives (OR-2430): twenty lives on s0 made as creation makes them (test/small/opening-
+// drawn's sample: presenting, standing and calling by turns), each followed by the page's leads alone (HonestPlayer)
+// for so many moves. What is read is whether the gold ever goes round: two places between which the company is led
+// back and forth more than twice with nothing happened between (LedAgain's mark), or the page leading with nothing and
+// saying nothing of why (a frontier said, "Nothing more of the barrow is open to the company as it stands", is true).
+export interface Rounds { life: string; places: string[]; rounds: string[]; stopped?: string }
+export class GoldRounds {
+  static readonly seed = 's0';
+  static readonly callings = ['warrior', 'mage', 'thief', 'monk', 'ranger', 'mystic'];
+  static readonly standings = ['hero', 'commoner', 'hero', 'aristocrat', 'hero', 'commoner', 'prince'];
+  // The i-th life of the sample, begun.
+  static async begun(i: number): Promise<{ host: EngineHost; life: string }> {
+    const host = new EngineHost(() => undefined), choose = (step: CreationChoice, value: string) =>
+      host.handle({ kind: 'creation', step, value });
+    await host.handle({ kind: 'world', seed: this.seed });
+    await host.handle({ kind: 'creation' });
+    const presenting = ['she', 'he', 'they'][i % 3]!, standing = this.standings[i % this.standings.length]!;
+    await choose('presenting', presenting);
+    if (standing !== 'hero') { await choose('standing', standing); }
+    // A house's heir takes its one calling, not asked.
+    const calling = standing === 'aristocrat' ? '' : this.callings[i % this.callings.length]!;
+    if (calling) { await choose('calling', calling); }
+    await host.handle({ kind: 'set-out' });
+    return { host, life: `${i}: ${standing} ${calling || 'heir'}, ${host.played!.campaign.module.id}` };
+  }
+  // One life followed for so many moves.
+  static async walk(i: number, moves: number): Promise<Rounds> {
+    const { host, life } = await this.begun(i), s = host.played!, c = s.campaign, h = new HonestPlayer(s);
+    const places: string[] = [], marks: number[] = [];
+    let stopped: string | undefined;
+    for (let n = 0; n < moves && c.running; n++) {
+      places.push(c.world.one('at', 'party') ?? ''); marks.push(LedAgain.of(c).mark);
+      try {
+        // Nothing led, with no frontier said (what stands, what is needed): a silent stop, never a truthful one.
+        if (!(await h.step())) {
+          stopped = h.glanced.glance.continuance?.kind === 'frontier' ? undefined : h.log.at(-1);
+          break;
+        }
+      } catch (e) { stopped = (e as Error).message; break; }
+    }
+    return { life, places, rounds: this.rounds(places, marks), ...stopped ? { stopped } : {} };
+  }
+  // Each pair of places the company went back and forth between more than twice running, the story unmoved: led
+  // from one to the other, and back three times over (once round is the page's own allowance: LedAgain, CompanyRecall
+  // .idle; a weary commoner's journey to the barrow stopped at the stones, and the store she earns her living at led
+  // back to, once).
+  static readonly returns = 3;
+  static rounds(places: string[], marks: number[]): string[] {
+    const moves = places.flatMap((p, n) => n && p !== places[n - 1]
+      ? [{ from: places[n - 1]!, to: p, mark: marks[n]! }] : []);
+    const out: string[] = [];
+    for (let n = 0, run = 1; n < moves.length; n++) {
+      const [a, b] = [moves[n - 1], moves[n]!];
+      run = a && a.from === b.to && a.to === b.from && a.mark === b.mark ? run + 1 : 1;
+      if (run === this.returns + 1) { out.push(`${b.from} <> ${b.to}`); }
+    }
+    return out;
+  }
+}

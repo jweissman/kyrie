@@ -5,6 +5,7 @@ import type { Candidate, Situation } from '../ui/promotion';
 import { Promotion } from '../ui/promotion';
 import { PlayerFrame } from './player-frame';
 import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
+import { SiteOutsides } from './site-outsides';
 import { Itineraries } from '../ui/itinerary';
 import { Undertakings } from './undertakings';
 import { Stakes } from '../ui/stakes';
@@ -73,7 +74,10 @@ export class AimContinuity {
     }
     // What shuts the company out of the aim's place, met and with nothing to open it, or a keeper beyond the company
     // at the aim's place itself, from further off than the way in: no step either (see Shut; OR-171).
-    const shut = this.shut(campaign, screen, lead);
+    // Or nothing of the site the aim goes to left open to the company (AimLeading.rest): no way into it, nor further
+    // in, is its step, and what else there is to do leads, or the way out toward the town (OR-2430).
+    const going = !gold || !!back || !!gold.command?.startsWith('travel:');
+    const shut = this.shut(campaign, screen, lead) ?? (going ? this.spent(campaign, screen, lead) : undefined);
     if (shut) {
       return { acts: this.besides(campaign, { acts, cands }), continuance: { kind: 'frontier', said: shut, need: true } };
     }
@@ -142,7 +146,11 @@ export class AimContinuity {
   // town, where the next lead is.
   private static besides(campaign: Campaign, at: Pick<Led, 'acts' | 'cands' | 'out'>): Promoted[] {
     const own = at.acts.filter(a => !a.continues && a.why !== 'way' && !Promotion.continuing.includes(a.why));
-    return own.length ? own : this.townward(campaign, at);
+    if (own.length) { return own; }
+    // Never the aim's ways after all, where the way toward the town is not to be had here (taken already, nothing
+    // since): at the stair, the barrow spent, the way back into it had been led again (OR-2430).
+    const home = this.townward(campaign, at);
+    return home === at.acts ? home.filter(a => !a.continues && !Promotion.continuing.includes(a.why)) : home;
   }
   // In the dark with nothing to see by and nothing to light, no way on into the dark is the aim's step: the way toward
   // the nearest light is (OR-590: on c3 the aim's gold had gone on from room to room under the town, the candle out).
@@ -184,9 +192,14 @@ export class AimContinuity {
     // Where the company has seen it (OR-881).
     const home = post && Spatial.ancestry(byId, CompanyRecall.where(campaign, post) ?? '')
       .find(e => e.space?.kind === 'settlement')?.id;
-    const first = here ? KnownWays.first(campaign, here, id => this.above(byId, id) && Spatial.ancestry(byId, id)
-      .some(e => home ? e.id === home : e.space?.kind === 'settlement'), { able: true }) : undefined;
+    // In the town already, no way of it is the way to it (OR-2430: the green and the store had each led to the other).
+    const first = here && !this.town(byId, here, home) ? KnownWays.first(campaign, here,
+      id => this.town(byId, id, home), { able: true }) : undefined;
     return first ? cands.find(c => !!c.exit && c.exit.endsWith(first)) : undefined;
+  }
+  // A place of the town on the ground: the first town's, where it is known, else any settlement's.
+  private static town(byId: Map<string, Entity>, id: string, home: string | undefined): boolean {
+    return this.above(byId, id) && Spatial.ancestry(byId, id).some(e => home ? e.id === home : e.space?.kind === 'settlement');
   }
   // A place on the ground, not under it.
   private static above(byId: Map<string, Entity>, id: string): boolean {
@@ -217,6 +230,17 @@ export class AimContinuity {
     const keeper = Guarded.beyond(campaign, to);
     const shut = !keeper ? this.shutFrom(campaign, screen.place.id, to) : undefined;
     return keeper ? Guarded.said(byId.get(to)?.name ?? to, keeper) : shut && Shut.said(campaign, shut);
+  }
+  // The site the aim's step goes to, or is in, with nothing of it left open to the company as it stands
+  // (AimLeading.rest): said so. Never where the step is something within it (hidden, to be learned, barred, the
+  // author's route).
+  private static spent(campaign: Campaign, screen: Screen, lead: AimLead): string | undefined {
+    if (!['toward', 'deeper'].includes(lead.source) || !lead.next[0]) { return undefined; }
+    const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, lead.next[0]);
+    if (!site || !AimLeading.goneInto(campaign, site) || AimLeading.rest(campaign, screen.place.id, site)) {
+      return undefined;
+    }
+    return AimLeading.spent(byId.get(site)?.name ?? site);
   }
   // Whether the aim's place is closed to the company from here, for now (a keeper beyond it, a way shut, what it
   // waits on there not to be read): what the first quarter's walker reads as the need says.

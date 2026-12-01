@@ -101,7 +101,7 @@ export class CharacterSheets {
     { recruit?: Recruit } {
     const id = campaign.readout.inhabitants[group]?.[0], c = campaign.readout.creatures.find(x => x.id === id);
     if (!c || !this.asks(acts)) { return {}; }
-    const world = campaign.world, hire = world.relates('willing') ? world.number(ModuleWriter.call('hire', group)) : 0;
+    const hire = this.hire(campaign, group);
     const line = `${Content.race(campaign.catalog, c.raceId)?.name ?? c.raceId} `
       + `${Content.classes[c.classId ?? '']?.name ?? ''}`;
     const techniques = (c.base.abilities ?? []).map(a => Content.abilities.find(x => x.id === a)).filter(a => !!a)
@@ -111,6 +111,11 @@ export class CharacterSheets {
       sheet: this.sheet(campaign.catalog, c), techniques } };
   }
   // Whether among what can be done with someone is asking them to join.
+  // What someone who would join asks to be paid for it (none where no one asks).
+  static hire(campaign: Campaign, group: string): number {
+    const world = campaign.world;
+    return world.relates('willing') ? world.number(ModuleWriter.call('hire', group)) : 0;
+  }
   private static asks(acts: { command?: string; children?: unknown[] }[]): boolean {
     return acts.some(a => a.command?.startsWith('recruit(') || this.asks((a.children ?? []) as typeof acts));
   }

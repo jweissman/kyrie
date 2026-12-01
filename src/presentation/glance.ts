@@ -454,18 +454,13 @@ export class Glance {
     return inward.size || !here ? inward : this.onward(campaign, screen, { byId, site: here });
   }
   // From a room of a site with no way on from it not yet taken (a side recess), the way toward the nearest room of
-  // the site known of and not yet entered, by the known ways: the rest of the site, not the way out of it.
+  // the site known of and not yet entered, by the known ways: the rest of the site, not the way out of it; none it
+  // reckons beyond it, nor past them (AimLeading.rest).
   private static onward(campaign: Campaign, screen: Screen, at: { byId: Map<string, Entity>; site: string }):
     Set<string> {
-    const visited = new Set(screen.map.filter(p => p.visited).map(p => p.id)), graph = Itineraries.able(campaign);
-    const rooms = [...new Set([...graph.values()].flat().map(w => w.to))]
-      .filter(id => !visited.has(id) && this.siteOf(at.byId, id) === at.site);
-    for (const id of rooms) {
-      const first = this.leading(campaign, { here: screen.place.id, id, byId: at.byId, area: at.site, able: true });
-      const exit = first && screen.exits.find(e => e.destination.id === first && !e.blocked);
-      if (exit) { return new Set([`~${exit.id}`]); }
-    }
-    return this.outward(campaign, screen, at);
+    const first = AimLeading.rest(campaign, screen.place.id, at.site);
+    const exit = first && screen.exits.find(e => e.destination.id === first && !e.blocked);
+    return exit ? new Set([`~${exit.id}`]) : this.outward(campaign, screen, at);
   }
   // Nothing in it left to go into: the way back out of it, toward the nearest place outside it (the hobs' hold walked
   // to its last room, and the page had led with nothing at all: Mission 20's honest play).

@@ -1,6 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from '../ui/screen-types';
 import { Threshold } from './threshold';
+import { Guarded } from './guarded';
 import { VisitedPlaces } from './visited-places';
 
 // A visited way that leads on to the unseen (OR-1502): where every way about the place goes somewhere been, the one row
@@ -35,6 +36,11 @@ export class LeadsOn {
     const out = Threshold.leaving(campaign, screen, at.named);
     const first = exits.find(e => e.destination.id === on[0] && !out?.has(e.id));
     const choice = walk ? `travel:${walk}` : first?.id;
-    return choice ? { on: new Map([[choice, said]]) } : {};
+    // In a site, never another way than the one on to the rest of it (Glance.inward), nor on toward a room whose
+    // dwellers the company reckons beyond it: the rest of the barrow lay down past the back-stone, and this had led to
+    // the cross-chamber toward the south recess, whose captain held it, and from there back again (OR-2430).
+    const rest = [...at.inward].filter(id => id.startsWith('~')).map(id => id.slice(1));
+    const held = (rest.length && !rest.includes(choice ?? '')) || Guarded.dreaded(campaign, unseen);
+    return choice && !held ? { on: new Map([[choice, said]]) } : {};
   }
 }

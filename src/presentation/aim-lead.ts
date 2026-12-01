@@ -9,6 +9,9 @@ import { CompanyRecall } from './company-recall';
 import { KnownWays } from '../ui/known-ways';
 import { AimMeans } from './aim-means';
 import { AimPlaced } from './aim-placed';
+import { Guarded } from './guarded';
+import { SiteOutsides } from './site-outsides';
+import { VisitedPlaces } from './visited-places';
 
 // Where the next step of the aim followed was learned (US-07, PD-08): the way its author says it is gone to by, not
 // yet taken (route); what it is toward, not yet come to (toward); at it, where what it waits on is hidden (hidden) or
@@ -77,12 +80,60 @@ export class AimLeading {
     const recall = CompanyRecall.of(campaign), here = screen.place.id;
     const onward = [...named].filter(id => id !== here), unbeen = new Set(onward.filter(id => !recall.been(id)));
     if (unbeen.size && KnownWays.way(campaign, here, id => unbeen.has(id))) { return { aim, source: 'toward', next: [...unbeen] }; }
-    // Of those been to, only by a way whose first step stays in the site it stands in: never back out of it to where
-    // it came in from (inside Ironkeep, the town it had set out from is named too).
+    // Of those been to, only by a way that stays in the site it stands in until it comes there: never back out of it
+    // to where it came in from (inside Ironkeep, the town it had set out from is named too; inside the barrow, the
+    // stair it was gone into from: from the long passage the way out to the stair had been the aim's, and at the
+    // forecourt the way on, round and round: OR-2430).
     const byId = EntityIndex.of(campaign.module.entities).byId, site = this.siteOf(byId, here), been = new Set(onward);
     const way = site && been.size ? KnownWays.way(campaign, here, id => been.has(id)) : undefined;
-    const first = way?.legs[0]?.to;
-    return first && this.siteOf(byId, first) === site ? { aim, source: 'toward', next: [...been] } : undefined;
+    return way && this.stays(campaign, site!, way.legs) ? { aim, source: 'toward', next: [...been] } : undefined;
+  }
+  // Whether a way stays in a site until it comes where it goes, or leaves it going down out of the open air: the stair
+  // under the fallen stones is declared within the town, not the woods, yet the way down to it is no way back out (the
+  // first level led on, as a monk, 1 December: at the stones the gold had lit nothing). Down from the open air into
+  // the ground, never by a storey only some rooms declare: the stair's depth of four against the barrow's forecourt,
+  // which declares none, had read the way back out of the barrow as down, and the gold went round (OR-2430).
+  private static stays(campaign: Campaign, site: string, legs: { from: string; to: string }[]): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId, out = legs.find(l => this.siteOf(byId, l.to) !== site);
+    return !!legs.length && (!out || (!this.under(byId, out.from) && this.under(byId, out.to)));
+  }
+  private static under(byId: Map<string, Entity>, id: string): boolean {
+    return byId.get(id)?.space?.shelter === 'underground';
+  }
+  // The rest of a site still to be gone to (OR-2430): the nearest room of it the company knows of and has not been in,
+  // by the ways it knows and can take, never one whose dwellers it reckons could end it, nor past where such a band
+  // stands (Guarded.dreaded, as it would meet them there: the same from wherever the company stands). One reading for
+  // every lead that goes on into a site or out of it: the forecourt's way on (Glance.onward) and the aim's way in from
+  // outside (AimContinuity). They had read it apart, and the gold went round: from the barrow's forecourt on toward the
+  // halls past the band come to the foot of the stair, from the back-stone out again; from the stair under the fallen
+  // stones into the barrow, from its forecourt out again.
+  // The first place on the known way to that room, from here; none where nothing of the site is left to go to.
+  static rest(campaign: Campaign, here: string, site: string): string | undefined {
+    const byId = EntityIndex.of(campaign.module.entities).byId, inside = SiteOutsides.siteOf(byId, here) === site;
+    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), shunned = new Set<string>();
+    // Past a way something bars too: what bars it is a step of its own (the portal stone's counterweight at the
+    // back-stone), and the rooms beyond are still to be gone to.
+    const over = { able: true, barred: true, ...inside ? { area: site } : {} };
+    for (let tries = 0; tries < 8; tries++) {
+      const way = KnownWays.way(campaign, here, id => !been.has(id) && !shunned.has(id)
+        && SiteOutsides.siteOf(byId, id) === site, over);
+      const room = way?.legs.at(-1)?.to;
+      if (!way || !room) { return undefined; }
+      if (!Guarded.dreaded(campaign, room) && !way.legs.slice(0, -1).some(l => Guarded.dreaded(campaign, l.to))) {
+        return way.legs[0]!.to;
+      }
+      shunned.add(room);
+    }
+    return undefined;
+  }
+  // Whether the company has been within the site: a site never gone into is still all to be gone to, its way in.
+  static goneInto(campaign: Campaign, site: string): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    return [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].some(id => SiteOutsides.siteOf(byId, id) === site);
+  }
+  // Said where nothing of a site the aim goes to is left for the company to go to as it stands.
+  static spent(name: string): string {
+    return `Nothing more of ${name} is open to the company as it stands: more hands, or more seasoning, first.`;
   }
   // Inside a site gone into from a place the aim names (Ironkeep's gate-passage, from the room before its gate): on
   // the aim's ground still, never led back out to the mouth (the gold had gone in and straight out again).

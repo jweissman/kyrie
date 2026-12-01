@@ -452,8 +452,11 @@ export class Affordances {
   private static fresh(exit: ExitRow, whys: Why[]): Why[] { return exit.visited || whys.includes('unvisited') ? [] : ['unvisited']; }
   // Into a site, or further in: the way itself, never a risk taken to get through (a trap's switch); back from a dead
   // end toward the rest of it, after what the room has to do (see Glance.inward).
+  // The way itself is its going, where the way has other acts beside it (a band heard in there to be drawn out): the
+  // way down from the back-stone to the foot of the stair had been no way on at all (OR-2430).
   private static inward(c: Choice, exit: string, r: Reading): Why[] {
-    if (c.id !== exit || c.risk) { return []; }
+    const going = c.id === exit || (c.id.startsWith(`${exit}/`) && /^go\(/.test(c.command ?? ''));
+    if (!going || c.risk) { return []; }
     return r.inward.has(exit) ? ['deeper'] : r.inward.has(`~${exit}`) ? ['onward'] : r.inward.has(`^${exit}`) ? ['out'] : [];
   }
   // Where a light is to be had, with an aim followed, the dark ahead and nothing to see by (see CompanyLight).

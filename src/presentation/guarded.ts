@@ -33,10 +33,25 @@ export class Guarded {
   // Or any band met there whose fights would fell the one who plays as the company stands (OR-412): the page leads
   // into none, and the aim's way back in to it had been led again at once, the weir route's buck rat to and fro.
   private static felling(campaign: Campaign, place: string): string | undefined {
-    const w = campaign.world, party = campaign.playerActor;
-    return Object.keys(campaign.readout.inhabitants).find(g => g !== party && w.one('at', g) === place
-      && w.test(ModuleWriter.call('able', g)) && !(w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', g)))
-      && !!DangerSense.reckon(campaign, g)?.mortal);
+    return Guarded.bands(campaign, place).find(g => !!DangerSense.reckon(campaign, g)?.mortal);
+  }
+  // The bands standing able at a place, none of the company's own, nor peaceable.
+  private static bands(campaign: Campaign, place: string): string[] {
+    const w = campaign.world, ours = new Set([campaign.playerActor, ...campaign.readout.partyIds]);
+    return Object.keys(campaign.readout.inhabitants).filter(g => !ours.has(g) && w.one('at', g) === place
+      && w.test(ModuleWriter.call('able', g)) && !(w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', g))));
+  }
+  // Whether a room's dwellers the company reckons could end it, as it would meet them there (DangerSense.there): the
+  // page leads into none (Marks.dreaded at the door; OR-412, OR-2092), so none is the rest of a site still to be gone
+  // to (Glance.onward). From the barrow's forecourt the way back in had led toward the south recess, whose robbers'
+  // captain held it at the cross-chamber, and from there the way out led back to the forecourt (OR-2430).
+  static dreaded(campaign: Campaign, place: string): boolean {
+    return Guarded.bands(campaign, place).some(g => Guarded.asks(DangerSense.there(campaign, g)));
+  }
+  // A fight asked before it is begun, as Marks.asks reads one at a way's door: one that could be lost, or end the one
+  // who plays.
+  private static asks(r: { danger: string; mortal?: boolean } | undefined): boolean {
+    return !!r && (DangerSense.grave.has(r.danger as never) || !!r.mortal);
   }
   // Whether an act of the author's names it, in what it asks or does (as Engaged knows an act that answers a threat),
   // and the company knows what that act asks it to know: the keeper of the vault's rite of the door, read in the book

@@ -20,9 +20,9 @@ export interface Hour {
   // The one who plays as the walk ends: their hit points of their most, and whether the game still runs.
   hp: [number, number]; running: boolean;
   // Where the company stood before each move; and each way the page led with again from where it had led with it
-  // before, for the same reason, nothing having happened since (LedAgain's mark: OR-2096), as the place and the way's
-  // words. A reason new since is something happened (the dead of the mound come up the passage: the way back from
-  // them).
+  // before, for whatever reason, nothing having happened since (LedAgain's mark: OR-2096, OR-2430), as the place and
+  // the way's words. Something come since moves the mark (the dead of the mound come up the passage: the way back
+  // from them).
   places: string[]; round: string[];
   // Their power points of their most after every move (a mystic's: none for a calling without them).
   points: [number, number][];
@@ -54,7 +54,7 @@ export class FirstHour {
       const here = c.world.one('at', 'party') ?? '', lead = h.glanced.glance.acts[0];
       places.push(here);
       if (lead?.command && LedAgain.way(lead.command)) {
-        const way = `${here}|${lead.command}|${lead.why}|${LedAgain.of(c).mark}`;
+        const way = `${here}|${lead.command}|${LedAgain.of(c).mark}`;
         if (ways.has(way)) { round.push(`${here}: ${lead.label}`); }
         ways.add(way);
       }

@@ -8,7 +8,9 @@ import { FirstHour, type Hour } from '../../support/first-hour';
 // led the mage from the forecourt to the back-stone and back, then out to the stair and in again, then between the
 // stair and the fallen stones four times over, an ear laid to the humming stone on each visit (its listening let go on
 // leaving, so that the story's mark had moved); the monk between the hall of the bones and the foot of the stair.
-// LedAgain now holds a way taken from a place once with nothing happened since, and counts a change once.
+// LedAgain now holds a way taken from a place once with nothing happened since, and counts a change once; and the
+// leads agree, so that no way is led again from where it was led at all, for any reason, nothing changed (OR-2430: the
+// back-stone and the forecourt each led toward the other, and the stair and the forecourt).
 const stair = 'region__s1_ud';
 // Whether a place is of the barrow's first level, of the halls under it, or the town's own ground (neither under the
 // stones nor in the old woods).
