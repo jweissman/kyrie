@@ -1,6 +1,7 @@
 import type { BundleRequest } from '../campaign/module-bundle';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { CountryCache } from '../campaign/country-cache';
+import { CountryWritings } from './country-writings';
 import { TextHash } from 'kyr-lang';
 import { RegionMarket } from './region-market';
 import { ModuleSource, type VocabularyContext } from 'kyr-lang';
@@ -209,6 +210,19 @@ export class RegionWriter {
       ['company.kyr', ModuleSource.written(() => this.company(region, company))] as const];
     return Object.fromEntries(named.flatMap(([name, lines]) => RegionWriter.file(head, name, lines)));
   }
+  // The module's files, kept whole (CountryWritings) as the country's own lines are (body), for a country as it stands
+  // and a company come into it alike (its size, contacts, coin and start, never who they are): the company's part had
+  // been written again for every life, the same text each time (the undertown under a home, its outskirts and room: a
+  // tenth of a second, twice where the inn's count writes the country again). Said by the key they are kept by, which
+  // what is read of them alone may be kept by (RegionHeld).
+  private static written(region: Region, company: Company | null, taken: Record<string, string>,
+    vocabulary: VocabularyContext): { files: Record<string, string>; key?: string } {
+    const kept = this.keeping;
+    if (!kept || !company) { return { files: this.files(region, company, taken, vocabulary) }; }
+    const key = TextHash.of(JSON.stringify([region, company, taken, vocabulary.id, ModuleSource.mode]));
+    return { files: this.wholes.take(kept, key, region, () => this.files(region, company, taken, vocabulary)), key };
+  }
+  private static readonly wholes = new CountryWritings<Record<string, string>>(files => ({ ...files }));
   // One file of the module: its text, and what was declared beside it as values (with their Kyr, for inspection).
   private static file(head: string, name: string, lines: string[]): [string, string][] {
     const { text, source } = ModuleSource.parted(name, lines, head.length + 1);
@@ -226,29 +240,20 @@ export class RegionWriter {
   }
   // The country's own lines, written once for a country as it stands (the same whoever comes into it: OR-4544), each
   // caller its own copy; written again for a country otherwise (a letter home read at a scrivener's, the inn's count).
-  // Kept only by the countries a player's starts keep (kept: CountryCache), never by the process: what a country's
-  // lines read that their key does not hold (public content a spec changes in place) reaches no start but those. Kept
-  // with how they were written (as their Kyr, as values) and by which words, and with the paintings their people
-  // hung, so that whoever is painted after them (the company's part: its scrivener) is painted as after the lines
-  // written (seam-1130's CI).
+  // Kept only by the countries a player's starts keep (CountryWritings), with how they were written (as their Kyr, as
+  // values) and by which words.
   private static body(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {
     const kept = this.keeping;
     if (!kept) { return this.lines(region, taken, vocabulary); }
-    const bodies = this.bodies.get(kept) ?? this.bodies.set(kept, new Map()).get(kept)!;
-    const key = TextHash.of(JSON.stringify([region, taken, vocabulary.id, ModuleSource.mode])), had = bodies.get(key);
-    if (had) { CommunityWriter.hang(region, had.hung); return [...had.lines]; }
-    const lines = this.lines(region, taken, vocabulary);
-    bodies.set(key, { lines, hung: CommunityWriter.hung(region) });
-    for (const oldest of bodies.keys()) { if (bodies.size <= 4) { break; } bodies.delete(oldest); }
-    return [...lines];
+    const key = TextHash.of(JSON.stringify([region, taken, vocabulary.id, ModuleSource.mode]));
+    return this.bodies.take(kept, key, region, () => this.lines(region, taken, vocabulary));
   }
   private static lines(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {
     return RegionNews.writing(region, () => this.parts(region, taken, vocabulary));
   }
   // The keeping the files being written are written for (write's `kept`), for as long as they are written.
   private static keeping?: CountryCache;
-  private static readonly bodies = new WeakMap<CountryCache, Map<string, { lines: string[];
-    hung: ReturnType<typeof CommunityWriter.hung> }>>();
+  private static readonly bodies = new CountryWritings<string[]>(lines => [...lines]);
   private static parts(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {
     const q = JSON.stringify, lines: string[] = [];
     lines.push(
@@ -361,10 +366,11 @@ export class RegionWriter {
   // after the country's as a part of it (ModuleExtension, OR-4544), so that the country reads the same whoever comes.
   static write(files: Record<string, string>, root: string, region: Region,
     at: { company: Company | null; taken: Record<string, string>; beyond?: boolean; vocabulary: VocabularyContext;
-      kept?: CountryCache }) {
+      kept?: CountryCache }): string | undefined {
     this.keeping = at.kept;
-    let parts: Record<string, string>;
-    try { parts = this.files(region, at.company, at.taken, at.vocabulary); } finally { this.keeping = undefined; }
+    let parts: Record<string, string>, key: string | undefined;
+    try { ({ files: parts, key } = this.written(region, at.company, at.taken, at.vocabulary)); }
+    finally { this.keeping = undefined; }
     const names = Object.keys(parts);
     const country = at.company ? names.filter(n => !n.startsWith('company.kyr')) : names;
     const manifest = this.manifest(region, at.taken, at.beyond, country.filter(n => RegionWriter.readsAsKyr(n)));
@@ -374,6 +380,7 @@ export class RegionWriter {
         ...this.ir(names.filter(n => !country.includes(n))) });
     }
     for (const [name, text] of Object.entries(parts)) { files[`${root}/region/${name}`] = text; }
+    return key;
   }
   // What a campaign's manifest says of its country made ahead of who comes (CountryCache): what its country is, and,
   // where it holds placements back, where the company begins as the country names it (the town its start is in).

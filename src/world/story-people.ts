@@ -52,11 +52,19 @@ export class StoryPeople {
   }
   // Every name the country's people have, which a story's generated people are drawn apart from: its settled folk and
   // chandlers, its shopkeepers, the travellers on its roads, who spend their nights at its inns, and its stories'.
+  // Named once for a country as it stands (by its settlements and the names reserved for its stories), each caller its
+  // own copy: a world's assembly had named them again for each placement, a tenth of a second of every start.
   static country(region: Region): string[] {
+    const had = this.named.get(region);
+    if (had?.settlements === region.settlements && had.reserved === region.reserved) { return [...had.names]; }
     const settled = Outfitters.everyone(region), reserved = region.reserved ?? [];
-    return [...new Set([...settled, ...RegionShops.keepers(region), ...RegionMarket.keepers(region),
+    const names = [...new Set([...settled, ...RegionShops.keepers(region), ...RegionMarket.keepers(region),
       ...RegionTraffic.names(region), ...reserved])];
+    this.named.set(region, { settlements: region.settlements, reserved: region.reserved, names });
+    return [...names];
   }
+  private static readonly named = new WeakMap<Region, { settlements: Region['settlements'];
+    reserved: Region['reserved']; names: string[] }>();
   // Every name a country's people have as its module was written (its region's files under dir: the ledge-waiter
   // below the town, whom the folk do not count, among them), and those of country (OR-418: what a story's generated
   // people are drawn apart from is the world's, never who is installed already: see StoryCasts).

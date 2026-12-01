@@ -5,6 +5,7 @@ import { ModuleBundle } from '../src/campaign/module-bundle';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { Digest } from '../src/session/digest';
+import { Composition } from '../src/world/compose/composition';
 import { WorldAssembler } from '../src/world/world-assembler';
 
 // A country made once and kept for the lives after it (CountryCache, OR-4544) is kept by one player's starts, never by
@@ -30,11 +31,11 @@ describe('a country kept for the lives after it', () => {
     await life('wren', 'Wenna', countries);
     await life('kite', 'Wenna', countries);
     expect(countries.size).toBe(2);
-    const installs = spyOn(ModuleBundle, 'load');
+    const installs = spyOn(ModuleBundle, 'load'), placed = spyOn(Composition, 'expand');
     try {
       const ids = () => installs.mock.calls.map(c => (c[0] as { id: string }).id);
-      const kept = await life('wren', 'Mira', countries), taken = ids();
-      installs.mockClear();
+      const kept = await life('wren', 'Mira', countries), taken = ids(), placings = placed.mock.calls.length;
+      installs.mockClear(); placed.mockClear();
       const whole = await life('wren', 'Mira'), made = ids();
       // Only who comes installed into the country kept (its company's part first); the country too, begun whole. The
       // kits, which name nothing of the company's part, are the country's: none installed again (start2-1201).
@@ -44,9 +45,12 @@ describe('a country kept for the lives after it', () => {
       expect([kits.length > 0, taken.filter(id => kits.includes(id))]).toEqual([true, []]);
       expect(kits.every(id => made.includes(id))).toBe(true);
       expect(made.includes('region')).toBe(true);
+      // Its files, and the kits placed against them, taken up as they were kept for Wenna, whose company was the same
+      // (RegionWriter.written, RegionHeld): placed again only for the life begun whole.
+      expect([placings, placed.mock.calls.length > 0]).toEqual([0, true]);
       expect(kept.files).toEqual(whole.files);
       expect(kept.digest).toBe(whole.digest);
       expect(kept.checkpoint === whole.checkpoint).toBe(true);
-    } finally { installs.mockRestore(); }
+    } finally { installs.mockRestore(); placed.mockRestore(); }
   }, 240000);
 });

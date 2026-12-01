@@ -119,11 +119,11 @@ export class WorldAssembler {
     const path = base.resolve(`${root}.campaign.json`);
     const framework = options.framework === null ? [] : await this.framework(base, region, options.framework);
     const company = { size: party.length, contacts, ...WorldStart.started(told, origin && party[0]) };
-    const kept = options.countries; this.write(region, { files, root, placements, company, vocabulary, kept });
+    const kept = options.countries, at = this.write(region, { files, root, placements, company, vocabulary, kept });
     // What the inn's count says of the places the kits make their own, written once they are placed (FH-24).
     const written = new OverlayBundleSource(base, files);
     const listed = [...modules, ...life, ...framework.map(k => ({ ...k, optional: true }))];
-    const held = await RegionHeld.of(region, listed, { seed, path, source: written, vocabulary });
+    const held = await RegionHeld.of(region, listed, { seed, path, source: written, vocabulary, kept, files: at });
     region.told = held.told;
     if (Object.keys(region.told).length) { this.write(region, { files, root, placements, company, vocabulary, kept }); }
     if (options.memorial) { Memorials.remember(options.memorial, files, `${root}/region`); }
@@ -279,8 +279,8 @@ export class WorldAssembler {
   // loads: wild country gives a kit the places off the roads it wants, and one refused all the same is left out of the
   // world (they are optional there), the trace saying why.
   private static write(region: Region, at: { files: Record<string, string>; root: string; placements: Placement[];
-    company: Company; vocabulary: VocabularyContext; kept?: Kept }) {
-    RegionWriter.write(at.files, at.root, region, { company: at.company, taken: this.taken(at.placements),
+    company: Company; vocabulary: VocabularyContext; kept?: Kept }): string | undefined {
+    return RegionWriter.write(at.files, at.root, region, { company: at.company, taken: this.taken(at.placements),
       vocabulary: at.vocabulary, ...at.kept ? { kept: at.kept } : {} });
   }
   // A framework's kits, with their paths made absolute, to be composed into the campaign when it loads.
