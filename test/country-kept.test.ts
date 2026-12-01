@@ -1,4 +1,5 @@
 import { describe, expect, it, spyOn } from 'bun:test';
+import { Content } from '../src/content';
 import { CountryCache } from '../src/campaign/country-cache';
 import { ModuleBundle } from '../src/campaign/module-bundle';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
@@ -20,7 +21,8 @@ async function life(seed: string, name: string, countries?: CountryCache) {
   const s = await PlaySession.start(w.path, seed, w.source, { lazy: true, ...countries ? { countries } : {} });
   const files = Object.fromEntries([...(w.source as unknown as { files: Map<string, string> }).files]
     .sort(([a], [b]) => a.localeCompare(b)));
-  return { files, digest: Digest.of(s.campaign), checkpoint: JSON.stringify(s.checkpoint()) };
+  return { files, digest: Digest.of(s.campaign), checkpoint: JSON.stringify(s.checkpoint()), path: w.path,
+    source: w.source };
 }
 describe('a country kept for the lives after it', () => {
   it('is taken up only by the starts that kept it, and the life it begins is the one begun whole', async () => {
@@ -34,8 +36,13 @@ describe('a country kept for the lives after it', () => {
       const kept = await life('wren', 'Mira', countries), taken = ids();
       installs.mockClear();
       const whole = await life('wren', 'Mira'), made = ids();
-      // Only who comes installed into the country kept (its company's part first); the country too, begun whole.
+      // Only who comes installed into the country kept (its company's part first); the country too, begun whole. The
+      // kits, which name nothing of the company's part, are the country's: none installed again (start2-1201).
       expect([taken.includes('region'), taken[0]]).toEqual([false, 'region-company']);
+      const kits = (await ModuleBundle.campaign(whole.path, whole.source, Content.vocabulary(), 'wren')).composition!
+        .placements.flatMap(p => p.modules.map(m => m.id));
+      expect([kits.length > 0, taken.filter(id => kits.includes(id))]).toEqual([true, []]);
+      expect(kits.every(id => made.includes(id))).toBe(true);
       expect(made.includes('region')).toBe(true);
       expect(kept.files).toEqual(whole.files);
       expect(kept.digest).toBe(whole.digest);

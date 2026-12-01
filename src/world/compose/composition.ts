@@ -75,7 +75,28 @@ export class Composition {
       placements.push(placement);
       modules.push(...placement.modules);
     }
-    return { modules, ledger, trace: composer?.trace ?? new Trace(), placements, refused };
+    return { modules: await this.country(modules, placements, source), ledger, trace: composer?.trace ?? new Trace(),
+      placements, refused };
+  }
+  // The kits that name nothing of a part (the company's, installed into its country at Play: ModuleExtension), nor of
+  // a kit that does, installed with the country, before its first part: a country made ahead holds them, and who comes
+  // is installed after (OR-4544). Placed as before; only where they are installed moves.
+  private static async country(modules: BundleRequest[], placements: Placement[], source: BundleSource):
+    Promise<BundleRequest[]> {
+    if (!placements.length || !modules.some(m => m.under)) { return modules; }
+    const named = new Set<string>();
+    for (const part of modules.filter(m => m.under)) {
+      const { manifest } = await this.manifest(source, part.bundle);
+      for (const name of Object.keys(manifest.exports ?? {})) { named.add(`${part.under}.${name}`); }
+    }
+    const after = new Set<string>(), ahead = new Set<BundleRequest>();
+    for (const p of placements) {
+      const reads = p.modules.flatMap(m => Object.values(m.imports ?? {}));
+      const later = reads.some(r => named.has(r) || after.has(r.slice(0, r.indexOf('.'))));
+      for (const m of p.modules) { if (later) { after.add(m.id); } else { ahead.add(m); } }
+    }
+    const rest = modules.filter(m => !ahead.has(m)), at = rest.findIndex(m => m.under);
+    return [...rest.slice(0, at), ...modules.filter(m => ahead.has(m)), ...rest.slice(at)];
   }
   // Places a kit into a campaign already composed: the campaign's own composition is made again (the same seed gives
   // the same ledger), and the new kit is placed against it, so it can take nothing already taken. The modules it
