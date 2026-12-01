@@ -48,6 +48,26 @@ describe('a module parsed a declaration at a time', () => {
     // Most texts split; those that do not are parsed whole.
     expect(split).toBeGreaterThan(texts.length / 2);
   }, 120000);
+  // A Riddle keeps where it was written (its record's span), as a Situation does: split, where its part begins in the
+  // whole text, not line 1 of its part (lang2-1201's whole lane, test/new-world-warm: the old woods' rite in a drawn
+  // region, line 3 of its part split and line 115 whole).
+  it('keeps where a Riddle was written, split as whole', () => {
+    const text = `Module m "M" {
+  Place shrine "the shrine" is room. Company party "You" of 1 at shrine.
+  Person priest "Mother Ash" at shrine { Role "the keeper". Ancestry human. }
+  Entity named: fact "a name". Entity asks: fact "a question". Entity look: fact "a look".
+    Riddle rite with priest "Ask her" when true until knows(actor, named) {
+    Asks "'Tell me.'" teaches asks.
+    Answer rite_door "Say a door" rightly "'So.'".
+    Wrong teaches look.
+    Solved { Assert knows(actor, named). } }
+  Goal true.
+}`;
+    const split = ModuleParser.chunked(text), whole = ModuleParser.whole(text);
+    expect(split).toBeDefined();
+    expect(split!.semantic!.find(r => r.kind === 'riddle')!.span).toEqual({ line: 5, column: 5 });
+    expect(JSON.stringify(split)).toBe(JSON.stringify(whole));
+  });
   it('parses whole what does not split as one module of declarations', () => {
     expect(DeclarationParses.split('Module m "M" {\n  Route r "R" from a to b.\n}')).toBeUndefined();
     expect(DeclarationParses.split('Module m "M" {\n  Relation r(group).\n} }')).toBeUndefined();
