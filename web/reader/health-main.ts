@@ -42,6 +42,7 @@ export class HealthPage {
     this.draw(ok, rows, errors);
   }
   static readonly census: Record<string, string> = { collided: 'offers that met another\'s id (collided)',
+    twinned: 'one act offered twice over, offered once (twinned)',
     pruned: 'offers dropped because presenting them threw (pruned)',
     caught: 'engine errors caught at the boundary (caught)' };
   // The next act of the walk: a row of the place's question that does something in the world, keyed by the turn.

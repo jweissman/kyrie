@@ -63,10 +63,11 @@ export class ActionPresentation {
     const groups = Map.groupBy(choices, c => c.choice.id), out: T[] = [];
     for (const group of groups.values()) {
       const kept = group.filter((c, i) => group.findIndex(d => d.choice.name === c.choice.name) === i);
-      // Counted for the census, but for the same act grounded twice (the same words, the same bindings: what its
-      // requirements ask met two ways, as brawn or a crowbar meets "needing brawn or crowbar"), which is one act.
+      // Counted for the census: other acts that met one id as collided, and the same act grounded twice (the same
+      // words, the same bindings: what its requirements ask met two ways) as twinned, one act offered once but a
+      // grounding the census must see (OR-4701).
       const acts = group.filter((c, i) => group.findIndex(d => ActionPresentation.twins(c, d)) === i);
-      PlayCensus.collided += acts.length - 1;
+      PlayCensus.collided += acts.length - 1; PlayCensus.twinned += group.length - acts.length;
       if (kept.length === 1) { out.push(kept[0]!); continue; }
       out.push(...kept.map(c => ({ ...c, choice: { ...c.choice, id: `${c.action.schema ?? c.action.id}(${Object.values(
         c.action.bindings ?? {}).join(',')})` } })));

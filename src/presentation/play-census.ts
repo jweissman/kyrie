@@ -2,6 +2,8 @@
 // to the player, or show a literal error in a production build; doc/architecture/rca/2026-11-30-ambiguous-command.md).
 // The counts since the process began, which the census and /health read, never the page:
 //   collided: offered acts that met another's public id, told apart or offered once (ActionPresentation.apart);
+//   twinned:  one act grounded twice, the same words and bindings, offered once (apart: OR-4701, the sev-0's pair
+//             of one act, which the census had not counted and so no scan or walk could have seen);
 //   pruned:   offers dropped because presenting them threw, the rest drawn (the soft prune: PlayCensus.row);
 //   caught:   engine errors caught at a client's boundary, the act refused and the frame kept (PlayCensus.refused).
 // Under `bun test` nothing is caught: the throw is the spec's to see (strict), unless a spec of the boundary itself
@@ -13,6 +15,7 @@ export class PlayCensus {
   // A game that could not be kept (OR-5262), said once in every client; play goes on, and the keep is tried again.
   static readonly unkept = 'This game could not be kept just now. Play on: it is kept again as you go.';
   static collided = 0;
+  static twinned = 0;
   static pruned = 0;
   static caught = 0;
   // The last few caught or pruned, for the census and /health to say what they were.
@@ -20,8 +23,8 @@ export class PlayCensus {
   // undefined: strict under `bun test` alone (read when asked, never as the module loads).
   static strict?: boolean;
   static get strictly(): boolean { return this.strict ?? process.env.NODE_ENV === 'test'; }
-  static get counts(): { collided: number; pruned: number; caught: number } {
-    return { collided: this.collided, pruned: this.pruned, caught: this.caught };
+  static get counts(): { collided: number; twinned: number; pruned: number; caught: number } {
+    return { collided: this.collided, twinned: this.twinned, pruned: this.pruned, caught: this.caught };
   }
   // An engine error at a client's boundary: rethrown where strict, else counted and the refusal's words given.
   static refused(error: unknown, at: string, command?: string): string {

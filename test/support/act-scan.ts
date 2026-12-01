@@ -92,6 +92,10 @@ export class ActScan {
       found.push({ kind: 'collided', at, ...act ? { act } : {}, said: `${now.collided - before.collided} offers met `
         + `another's id: ${ids.slice(0, 6).join(' ')}` });
     }
+    if (now.twinned > before.twinned) {
+      found.push({ kind: 'collided', at, ...act ? { act } : {}, said: `${now.twinned - before.twinned} offers the same `
+        + 'act grounded twice' });
+    }
     if (now.pruned > before.pruned) {
       found.push({ kind: 'pruned', at, ...act ? { act } : {}, said: PlayCensus.last.slice(last)
         .map(c => `${c.command ?? ''}: ${c.error}`).join('; ') });

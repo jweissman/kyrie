@@ -19,7 +19,7 @@ export interface OracleReport {
   // the last error caught (PlayCensus): the crystal ball's (the owner, 30 November, night: "it could report useful
   // repro information").
   acts?: string[];
-  census?: { collided: number; pruned: number; caught: number; last?: string };
+  census?: { collided: number; twinned?: number; pruned: number; caught: number; last?: string };
   // The start's and the decisions' times, where the host has seen them (EngineGuard).
   timings?: { start?: number; decisions: number; median?: number; slowest?: number };
   where?: { place: string; name: string; region?: string; hex?: number; clock: string; elapsed: number; turn: number };
@@ -99,7 +99,7 @@ export class Oracle {
     if (report.acts) { lines.push(`last ${report.acts.length} acts: ${report.acts.join(' | ') || '(none yet)'}`); }
     const c = report.census, t = report.timings;
     if (c) {
-      lines.push(`census collided ${c.collided} · pruned ${c.pruned} · caught ${c.caught}${c.last ? ` · last ${c.last}` : ''}`);
+      lines.push(`census collided ${c.collided} · twinned ${c.twinned ?? 0} · pruned ${c.pruned} · caught ${c.caught}${c.last ? ` · last ${c.last}` : ''}`);
     }
     if (t) {
       lines.push(`timings start ${t.start === undefined ? '-' : `${t.start} ms`} · ${t.decisions} decisions`

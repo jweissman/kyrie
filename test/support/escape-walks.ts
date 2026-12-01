@@ -133,7 +133,7 @@ export class EscapeWalks {
       s = await this.acted(r, pick.id);
     }
     const now = PlayCensus.counts;
-    for (const k of ['collided', 'pruned', 'caught'] as const) {
+    for (const k of ['collided', 'twinned', 'pruned', 'caught'] as const) {
       if (now[k] > before[k]) { found.push(`${k} ${now[k] - before[k]}: ${PlayCensus.last.slice(last).map(c => c.error).join('; ')}`); }
     }
     return { condition, player, turns: n, found };
