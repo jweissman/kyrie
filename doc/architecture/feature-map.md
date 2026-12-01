@@ -5,15 +5,16 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 589 pins (558 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 892 live rows, 298 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 589 pins (558 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 893 live rows, 298 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
 ### Scenes and their acts
 
-- **Acts offered in a scene** · represented · 8 met · 2 wanted · 2 defects
+- **Acts offered in a scene** · represented · 8 met · 3 wanted · 2 defects
   - requirement OR-1102 P2: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target>…
   - requirement OR-2966 P2: In someone's own store or house, they are among the four: standing in Cedric's store (s0) the four…
+  - requirement OR-5446 P2: The aim to take up gives its place when passed over turn after turn: "Ask Finnan" stood first in…
 - **Looking, searching and reading a place** · represented · 1 met · 8 wanted · 4 defects
   - ○ a second look or search at a place gives something its first look did not
   - ○ every layer (world, country, region, hex, building) has its icon, shown where it is named

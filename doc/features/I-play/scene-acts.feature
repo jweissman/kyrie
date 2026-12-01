@@ -65,3 +65,13 @@ Feature: Acts offered in a scene
     Spec: test/small/led-unchosen.test.ts
     In: a row led and passed over
     Test: never takes the followed aim's own step out of the four
+
+  @OR-5446 @P2 @requirement
+  Scenario: The aim to take up gives its place when passed over turn after turn
+    Wanted: The aim to take up gives its place when passed over turn after turn: "Ask Finnan" stood first in the
+      wanderer's four on s0 for sixteen turns (scripts/repetition-census.ts; doc/design/economy-1201.md) | the
+      boredom-1201 builder, 1 December
+    Status: open (1 Dec)
+    How: as LedUnchosen passes over a way, without changing what the first town's walks find (a first try did:
+      test/features/world/lives-between-visits); acceptance: the repetition census's longest run under ten
+    When: M22-beta, Game

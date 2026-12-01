@@ -10,8 +10,8 @@ import { CompanyRecall } from './company-recall';
 // aim's way, in the mage's four for thirteen turns running and most of a sixty-turn walk; the warrior's "To the
 // customs-house" twelve; on the reference world "Down to the foot of the crack" ten.
 // The rule: led (or given way by this rule) before each of the last `after` commands, and none of them its own, it is
-// held: never led, still drawn where it is (Go…, the rest), as LedAgain's are. It stays held until it is chosen or
-// stops being drawn at all (the company gone where it is not), so that it does not flicker back on the next turn.
+// passed over: never led, still drawn where it is (Go…, the rest), and still the aim's way where it is one. It
+// stays passed over until it is chosen, so that it does not flicker back on the next turn.
 // Never what cannot wait (an answer owed, a danger, the way back from it, a warning, the dark, someone who would go
 // along into a fight beyond the company) nor the followed aim's own step (the gold stays continuous to its
 // destination); and never where it would leave the four with nothing to lead.
@@ -35,7 +35,7 @@ export class LedUnchosen {
     return to ? `to:${to[1] ?? to[2]}` : k;
   }
   // Only a way (a step, a way about the town, a journey): what was passed over again and again was where to go (the
-  // census's worst were all ways, and the aim to take up, see still); a talk or an act on someone is theirs to weigh,
+  // census's worst were all ways); a talk, an act on someone or the aim to take up is theirs to weigh,
   // and its rows are the talk's own question.
   static readonly ways = new Set<Candidate['kind']>(['way', 'step', 'travel']);
   static subject(c: Candidate, s: Pick<Situation, 'aimed'>): boolean {
@@ -49,7 +49,7 @@ export class LedUnchosen {
     first: (cands: Candidate[]) => string | undefined): Candidate[] {
     const log = campaign.history, by = this.logs.get(log);
     if (!by || log.length < this.after) { return cands; }
-    const runs = new Map(cands.filter(c => !c.held && this.subject(c, s))
+    const runs = new Map(cands.filter(c => !c.held && !c.passed && this.subject(c, s))
       .map(c => [c.choice, this.run(log, by, this.key(c))]));
     const long = [...runs].filter(([, n]) => n >= this.after);
     if (!long.length) { return cands; }
@@ -57,19 +57,15 @@ export class LedUnchosen {
     const held = long.filter(([c]) => c !== lead)
       .sort((a, b) => a[1] - b[1] || this.order(cands, a[0]) - this.order(cands, b[0])).map(([c]) => c);
     for (; held.length; held.shift()) {
-      const out = cands.map(c => held.includes(c.choice) ? { ...c, held: true as const, passed: true as const } : c);
+      const out = cands.map(c => held.includes(c.choice) ? { ...c, passed: true as const } : c);
       if (first(out)) { return out; }
     }
     return cands;
   }
+  // What may be led: all but what was passed over.
+  static led4(cands: Candidate[]): Candidate[] { return cands.filter(c => !c.passed); }
   private static order(cands: Candidate[], choice: string): number {
     return cands.find(c => c.choice === choice)!.order;
-  }
-  // One row offered beside the candidates (the aim to take up, offered while none is followed), unless passed over.
-  // Never where it is all there is to lead (besides: the other acts led).
-  static still<T extends Row>(campaign: Campaign, row: T | undefined, besides: boolean): T | undefined {
-    const log = campaign.history, by = this.logs.get(log);
-    return row && besides && by && this.run(log, by, this.key(row)) >= this.after ? undefined : row;
   }
   // The four the page offers now, what this rule gave way, and every row drawn, kept against the next command.
   static led(campaign: Campaign, four: readonly Row[], cands: readonly Candidate[]) {

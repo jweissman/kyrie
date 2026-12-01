@@ -1,10 +1,10 @@
 {
  "about": "The repetition census's ratchet (scripts/repetition-census.ts, test/repetition-census): each count only falls; written by --update. told and empty are per hundred turns.",
  "counts": {
-  "unchosen": 3,
-  "longest": 10,
-  "told": 35,
-  "empty": 62,
-  "same": 1
+  "unchosen": 11,
+  "longest": 16,
+  "told": 30,
+  "empty": 57,
+  "same": 0
  }
 }

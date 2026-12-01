@@ -27,7 +27,8 @@ export interface Candidate {
   // Never led, not even bare: a way into a keeper beyond the company, met there, its aim set aside (AimAside); an act
   // done here with nothing happened since (LedAgain, OR-417).
   held?: true;
-  // Led turn after turn and passed over (LedUnchosen, OR-5440): held, and never filling the four either.
+  // Led turn after turn and passed over (LedUnchosen, OR-5440): not led, and never filling the four either; still the
+  // aim's way where it is one.
   passed?: true;
   // Doing it teaches the company something (Choice.teaches): the place's own such act (a notice read) is drawn blue.
   teaches?: boolean;

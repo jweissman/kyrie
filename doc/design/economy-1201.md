@@ -147,6 +147,9 @@ first's coin was spent on: the provisioned company eats below and is never hungr
     - the taproom's fire fourteen times.
   - The speaking door's riddle and its answer were told twenty and seventeen times to the gold-follower on Iscoed.
   - Measured by the repetition census.
+- **OR-5446 (P2, requirement): the aim to take up, offered unchosen turn after turn.** "Ask Finnan" stood first in
+  the wanderer's four for sixteen turns. Wanted: it gives its place as a passed-over way does, without changing what
+  a walk that takes it finds; acceptance: the census's longest run falls below ten.
 - **OR-5445 (P2, direction): nothing new.**
   - In 62% of the census's turns (266 of 427; 280 of 441 before this branch) the company learns no fact, gains no thing and stands nowhere new.
   - The wanderer is the worst: 98 of 120 turns.
@@ -179,29 +182,32 @@ scene told, as every client plays it. Its walks:
 
 **The fix (OR-5440): a way led and passed over gives its place.**
 
-- **The rule:** a way led in the four before six commands running, none of them its own, is held. It is still drawn
-  among the rest, never led, and never fills the four. It stays held until it is chosen.
+- **The rule:** a way led in the four before six commands running, none of them its own, is passed over. It is still
+  drawn among the rest and still the aim's way where it is one, but it is not led and never fills the four. It stays
+  passed over until it is chosen.
 - **A way is one row,** keyed by where it leads, so a way on the green and a journey from the gatehouse count
   together. A journey's legs after its first are one decision, however many frames are built on the way.
 - **Exempt:**
   - the page's first lead itself, so every walk that follows the page's lead goes the way it went;
   - what cannot wait (an answer owed, a danger, the way back, a warning, the dark);
   - the followed aim's own step, so the gold stays continuous to its destination;
-  - talks and acts on someone: a first version held those too, and a talk led for a topic lost the topic from its
-    own question (the golden walk's reeve).
-- **Never leaving the four with nothing:** where holding them all would leave nothing led, the one passed over least
-  is let lead again, one at a time.
-- **The aim to take up** (offered while none is followed) gives its place the same way.
+  - talks, acts on someone and the aim to take up. A first version held those too: a talk led for a topic lost the
+    topic from its own question (the golden walk's reeve), and the aim to take up, passed over, changed what the
+    first town's walks found.
+- **Never leaving the four with nothing:** where passing over them all would leave nothing led, the one passed over
+  least is let lead again, one at a time.
 
-**After:**
+**After (the branch as it stands, hunger below included):**
 
-- 3 turns past the eighth of a row led unchosen, down from 17.
-- The longest run is 10, down from 16. The remaining long runs are the followed aim's gold or the page's first lead,
-  exempt by design.
-- With hunger below as well, the whole census reads 148 lines told again and 266 of 427 turns with nothing new (the
-  wanderer fell at turn 105), one trip below repeating the last (the wanderer's one-room stretch).
+- 11 turns past the eighth of a row led unchosen, down from 17.
+- "To Tegwen's eel-weir" 12 → 6 turns running in the mage's four; the warrior's "To the customs-house" 12 → 9 (the
+  rest the aim's gold).
+- The longest run is still 16: the wanderer's "Ask Finnan", the aim to take up, left out of the rule for the reason
+  above. It is the next thing to fold (OR-5446).
+- 109 lines told again and 204 of 360 turns with nothing new (the wanderer fell at turn 38), no trip below repeating
+  the last.
 - test/repetition-census holds the counts by a ratchet that only falls (scripts/repetition-census.json). The lines
-  told again and the turns with nothing new are held per hundred turns (35 and 62), so a walk ended early is not read
+  told again and the turns with nothing new are held per hundred turns (30 and 57), so a walk ended early is not read
   as fewer.
 
 ## What was not checked

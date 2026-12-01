@@ -37,10 +37,10 @@ describe('a row led and passed over', () => {
     }
     expect(four(t)).not.toContain(way);
     expect(rest(t)).toContain(way);
-    // Never the page's lead itself: the salt-house been in, the chapel is what the page leads with first, and leads.
+    // Never the place's first lead: the salt-house been in, the chapel is what the place leads with, and is led again.
     await t.perform('go(t__shop_door,t__shop)');
     await t.perform('go(t__shop_door,t__green)');
-    expect(t.glance.acts[0]?.label).toBe(way);
+    expect(four(t)).toContain(way);
   });
   it('never takes the followed aim\'s own step out of the four', async () => {
     const t = await start(`

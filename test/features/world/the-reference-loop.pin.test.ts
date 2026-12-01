@@ -88,7 +88,7 @@ describe('World › The reference loop', () => {
     // The settlement: three working places off its heart, and the woods.
     await to('green');
     expect(['shop', 'taproom', 'shrine', 'wood_edge'].every(p => rows(s).some(x => x.id === `exit:${P(p)}`))).toBe(true);
-    // Trader 1: a light and a ration, paid for.
+    // Trader 1: a light and a ration, paid for (eaten going down: OR-5442).
     const purse = coin();
     await store(); await act('^Buy a torch'); await act('^Buy one ration');
     expect(coin()).toBe(purse - 3);
@@ -118,7 +118,8 @@ describe('World › The reference loop', () => {
     // Retreat: out, the whole way, as one act; then the shrine, to rest.
     await act(`^Out to ${c.module.entities.find(e => e.id === P('green'))!.name}`);
     expect(at()).toBe(P('green'));
-    await to('shrine'); await act('^Take a pallet|^Rest six hours');
+    // Home with nothing left to eat (each descent eats a ration: OR-5442), the keep worked for, a night on the house.
+    await to('shrine'); await act('^Work for .* keep|^Rest six hours');
     expect(ScreenModel.build(c).party.every(m => m.hp === m.maxHp)).toBe(true);
     // What the woods gave is sold where the woods' things are bought.
     const before = coin();
@@ -133,6 +134,8 @@ describe('World › The reference loop', () => {
     expect(s.scene.lines.join(' ')).toContain('a club');
     expect(s.scene.lines.join(' ')).toContain('Take fire');
     await to('green'); await store(); await act('^Buy a club'); await act('^Buy an oil firebomb');
+    // And food to go down with (each descent eats a ration: OR-5442), the hooded lantern found at the stair sold.
+    await act('^Sell a hooded lantern'); await act('^Buy one ration');
     // And a coil of rope, for the way down (the club and the bomb spent the purse: a spare pole sold for it, the
     // company carrying two and the rune wanting one). Thea's battleaxe is asked about first, and kept: she fights the
     // newcomers with it (OR-2660).
@@ -164,13 +167,17 @@ describe('World › The reference loop', () => {
     // The delver's way down (the cold play's D1): a rope left hanging in the dead-shaft, from the halls to the way in.
     await act('^Climb the dead-shaft and leave a rope');
     // Out, rested, and asked again: what lies past the second level.
-    await act(`^Out to ${heart}`); await to('shrine'); await act('^Take a pallet|^Rest six hours');
+    await act(`^Out to ${heart}`);
+    // Home with nothing left to eat (each descent eats a ration: OR-5442), the keep worked for, a night on the house.
+    await to('shrine'); await act('^Work for .* keep|^Rest six hours');
     await talk(priest); await act('what lies past the halls');
     expect(s.scene.lines.join(' ')).toMatch(/Take fire/);
     // The third trip: through the halls to the king's door, and down into the third level.
     // The rope first, the purse all but empty (the halls bring nothing home to sell): the other pole pays for it, the
     // rune long sprung, and Thea's scale mail is hers to fight in.
     await to('green'); await store(); await maybe('^Sell a ten-foot pole'); await act('^Buy .*rope');
+    // And a ration to go down with, the club sold for it: a company gone down hungry is stopped on the way home.
+    await act('^Sell a club'); await act('^Buy one ration');
     await maybe('^Buy a torch'); await maybe('^Buy an oil firebomb');
     await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
     // The third trip begins at the depth reached: from the way in, down the rope to the halls in one act, where the

@@ -56,14 +56,16 @@ export class Glance {
     // And what was led turn after turn and passed over gives its place (OR-5440, see LedUnchosen).
     // Never the page's lead itself, and never leaving the four with nothing (the stair's foot gone back down to).
     const cands = LedUnchosen.hold(campaign, LedAgain.hold(campaign, here, Affordances.of(scene, screen, reading)), s,
-      c => Promotion.pick(Charge.acts(c, screen, Charge.stands(arrival, campaign)), s)[0]?.choice);
+      c => Promotion.pick(Charge.acts(LedUnchosen.led4(c), screen, Charge.stands(arrival, campaign)), s)[0]?.choice);
     // At the opening the four are the charge's (see Charge); the place's lenses and ways hold the rest as ever.
     const helped = !!reading.help && cands.some(x => x.whys.includes('help'));
     const aside = AimAside.of(campaign, screen, helped), out = Threshold.leaving(campaign, screen, reading.named);
     const led = Charge.acts(aside ? cands.map(c => AimAside.strip(c, screen, aside.room)) : cands, screen,
       Charge.stands(arrival, campaign));
-    // What is held is no step of the aim's either: never gilded back in (OR-417).
-    const { acts: picked, continuance } = AimContinuity.of(campaign, screen, { acts: Promotion.pick(led, s),
+    // What is held is no step of the aim's either: never gilded back in (OR-417). What is passed over (LedUnchosen) is
+    // not led, but is still the aim's way where it is one.
+    const leadable = LedUnchosen.led4(led);
+    const { acts: picked, continuance } = AimContinuity.of(campaign, screen, { acts: Promotion.pick(leadable, s),
       cands: led.filter(c => !c.held), s, ...helped ? { help: reading.help } : {},
       ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
     // Nothing led at all, everything here gone round (OR-417): the way toward the town, where the next true lead is.
@@ -71,8 +73,7 @@ export class Glance {
       : AimContinuity.townward(campaign, { acts: picked, cands: led.filter(c => !c.held), ...out ? { out } : {} });
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led }, HeldActs.follow(screen));
-    const pull = LedUnchosen.still(campaign, folded.pull, folded.acts.length > 0);
-    const acts = Charge.once(LedWords.with(campaign, HeldActs.with(folded.acts, pull)),
+    const acts = Charge.once(LedWords.with(campaign, HeldActs.with(folded.acts, folded.pull)),
       Charge.stands(arrival, campaign) && Charge.of(screen).size > 0);
     const ways = Promotion.ways(cands, acts, s);
     // The aim this place is about, if one is; said on coming somewhere new, at the opening and on resuming, and when
