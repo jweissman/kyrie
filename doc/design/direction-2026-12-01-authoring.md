@@ -1,0 +1,129 @@
+# Authoring: the scene script, specs that belong to their adventure, and a studio
+
+**1 December, the owner's direction,** with the lead's sketch of it. It extends Mercy
+(direction-2026-11-29-mercy.md), the scene language and stdio authoring of 29 November, and the compactification's
+rule that an adventure's needs are met within its own place.
+
+## The owner's words, in short
+
+- Authorability and the integration motion both need improving. Make space for new adventures gladly.
+- **Test segregation** is part of the value of extracting Kyr: the immovable wedge of tests should move into its
+  adventures, under a test doctrine drawn from the best adventure tests, run by a Kyr dialect (ideally Ability Kyr or
+  raw Deem).
+- An adventure that isolates its tests and defines its own templates and tables reaches outside
+  `data/adventures/<id>/` less. In this phase, adventures extend and combine existing ones and their people, and
+  make things true in the world, not only in the fiction.
+- A sketch of a studio. The ten-star version is a live, mono-derived place to write dialogue, gifts and active
+  interstitials, then characters, events and quests. It is not a generic Kyr editor. Beside it, a pure script-space:
+  words first, light weather, keen resting-scene and rail aesthetics.
+
+## Where we stand
+
+- **Mercy has macros** (`data/rules/voices.mercy`, `MercyMacros`): a repeated shape of World Kyr written once, used by
+  name, expanded before compiling, each piece traced to its use. Kyr stays the one executable language.
+- **Every interstitial the owner wrote already has a Kyr form:**
+
+  | The script says | It lowers to |
+  |---|---|
+  | `SONYA. But those aren't yours.` | the line `Says`, by Sonya, in the scene's turn |
+  | `PROTAGONIST. It's time to hand them over, Diego.` | a `Topic … with diego`: the player's choice |
+  | `(+5 gold)` | `Increase quantity(party, gold) by 5.` |
+  | `(Sonya liked that)` | `Increase standingWith(sonya, actor) by 1.` (bonds.kyr) |
+  | `(+1 Clue [The Wayworn Cult])` | a fact asserted on the cult's thread: `Assert knows(party, <clue>)`, counted by the thread |
+  | `(You can recruit Sonya now.)` | `Assert willing(sonya, actor).`: the rules' own `recruit` act becomes legal |
+  | `*DIEGO, the crime boss, lumbers down the street.*` | a stage direction: `Move diego to street.` where it moves someone; otherwise told |
+  | `{{Protagonist.nickname}}` | the text template `{party.nickname}` |
+
+- **Tests.** There are 2,201 spec files. At least 181 are named for an adventure, 61 more read `data/adventures/`
+  paths, and more hide under place names (theemptyseat-*, iscoed-*). The best of them are already declarative:
+  `test/leaven.test.ts` starts the adventure's campaign on a seed, plays the labels a player sees, then checks a fact,
+  a measure, or one line of the page.
+
+## The scene script
+
+A plain-text dialect, `.scene`, compiled through Mercy to World Kyr. A scene is a run of **beats**:
+
+- **Who speaks.** `NAME.` or `NAME:` (either), then the words. Names are the cast's ids, by name or role
+  (`SONYA`, `the crime boss`). `PROTAGONIST` is the player.
+- **A protagonist's line is a choice.** It becomes an offered act with those words as its label. Two or more
+  protagonist lines in a row, each marked `-`, are alternatives: the scene branches, each branch to its next blank
+  line. `PROTAGONIST: ...` is a silence: the player waits, and the scene goes on.
+- **Everyone else's lines** are said, in order, as the answer to the choice before them (at most three sentences a turn,
+  as the authoring ruling of 29 November asks; the compiler cuts and warns).
+- **Stage directions** are `*…*`. One that names a known verb on a cast member (walks, leaves, hands, draws) lowers to
+  its act. Any other is told as narration, framed so it claims no present state the world does not write ("What the
+  world keeps").
+- **Interstitials** are `(…)`, and **every one is an act**. The compiler knows a small vocabulary (gold, items, liking,
+  clues, recruiting, an aim, a door, a fight), each a Mercy macro. One it cannot lower is an error with a suggestion,
+  never flavour text: prose belongs in `*…*`.
+- **A scene's head** says where and when it can happen, in Kyr: `Scene settle_debts at street when knows(party, diego_ledger).`
+
+The owner's example becomes one scene: two beats of talk, a direction that moves Diego, and Sonya's offer. It lowers
+to five topics, two rules and the facts and effects in the table above, with no new semantics in the engine.
+
+**Why a dialect and not a new language:** Kyr stays what runs, explains and is tested. The script is a front end,
+like Mercy's macros, and every line of it maps to Kyr the author can see (`kyrie scene lower`). Over time the
+interstitial vocabulary grows by adding macros, not grammar.
+
+## Specs that belong to their adventure
+
+**The doctrine,** drawn from the best adventure tests (leaven, the theemptyseat set, town-standing):
+
+1. A spec plays the adventure as a player does: its own campaign, a named seed, labels a player sees.
+2. It asserts what the world holds (a fact, a measure, who has what, where someone is). At most one check of the
+   page's words, for what the player must be told.
+3. One property to a spec, named in the words of the fiction.
+4. Proved both ways where it matters: the property broken by an edit to the adventure's own lines fails the spec
+   (town-standing's discipline).
+5. Its walk fixtures live in the adventure's folder, and it reads nothing outside it but the shared rules it declares.
+6. Lint clean, reach proved (a life led from the first town to its way in), and no consequence written only in prose.
+
+**The dialect.** A spec written in Kyr, in the adventure's folder (`data/adventures/<id>/specs/*.kyr`):
+
+```kyr
+Spec unvouched "Ysmay will not carry anyone the baker has not vouched for" seed journey from arrive {
+  Play "To the deck of the Mild Intention".
+  Expect no choice "Sail on".
+  Play "Ask Ysmay for a berth".
+  Expect not berthed(party).
+  Expect told "Ask him".
+}
+```
+
+`Play`, `Expect`, `from` (a named walk of the adventure's fixtures) and `seed` are all it needs for most adventure
+specs. The predicates are Kyr's own, so the reference interpreter can check them too. A Deem table can draw the seeds.
+**One generic runner** (`test/adventures.test.ts`) finds every adventure's specs and runs them by adventure, each in its
+own shard. The wedge then shrinks by moving a file per spec into its adventure, and an author never edits `test/`.
+
+## The integration motion
+
+- **A self-contained adventure folder:** its Kyr, templates and tables (`.kyrt`, Deem), specs, walk fixtures, docs and
+  friction. Everything outside it is the shared rules it declares.
+- **One command,** `kyrie adventure integrate <branch>`. It brings the folder in, lints it, places it (a province with
+  its town lead, or situations within the first hex), runs its specs and its reach, and files its friction as register
+  rows to triage. What is left to a person is reading it whole and mending its dead ends.
+- **Extend and combine.** A cast registry names people across adventures by id, so a new adventure can bring Sonya
+  back, change what the world holds about her, and be checked against the adventures she came from.
+
+## The studio, in three tiers
+
+1. **stdio,** first: `kyrie scene lower|play|watch <file>`. Write a `.scene`, see its Kyr, and play it at once in the
+   terminal renderer, the file watched and replayed from its start on every save.
+2. **The script-space:** a minimal client of the same engine rows (one projection). The words large and plain, the
+   resting scene's painting soft behind them, light weather, the rails quiet. It is where a scene is read as a player
+   will read it. It invents no controls (AGENTS).
+3. **The ten-star studio,** in mono: a scene played live, any line editable in place, an interstitial palette (gold, a
+   liking, a clue, a recruit) dropped onto a line, then people, events and quests added the same way. It writes
+   `.scene` files, never Kyr text directly: the engine writes no Kyr (the ruling of 28 November). Saves are guarded,
+   and each one is linted and its specs run before it is kept.
+
+## First slices
+
+1. **The scene compiler on the owner's example.** `.scene` → Mercy macros → World Kyr. A Tiny spec plays it and proves
+   each interstitial acts: 5 gold more, Sonya's standing up by one, the clue known, `Ask Sonya to join the company`
+   offered after and not before, Diego moved.
+2. **The adventure spec dialect and runner.** Port leaven's spec as the exemplar and two older adventures' specs, and
+   count the files moved out of `test/`.
+3. **`kyrie scene play --watch`** in the terminal.
+4. **The script-space renderer,** from the typewriter renderer's ground (29 November).
+5. **The studio in mono,** once the first four hold.
