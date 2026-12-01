@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 441,
+    "kyr": 443,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 389,
+      "kyr": 391,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -15642,6 +15642,20 @@
   {
    "id": "rule:world_core.yields",
    "title": "yields, breaks",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-core"
+  },
+  {
+   "id": "rule:world_core.forewarned",
+   "title": "forewarned",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-core"
+  },
+  {
+   "id": "rule:world_core.forewarning_over",
+   "title": "forewarning_over",
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-core"
