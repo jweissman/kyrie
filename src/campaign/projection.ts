@@ -1,13 +1,14 @@
 import { CreatureFacts } from './creature-facts';
 import { Environment } from './environment';
 import { QuietWatches } from './quiet-watches';
+import { Redeclared, type Joined } from './redeclared';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
 import type { CreatureStore } from '../creature-store';
 import type { World } from 'kyr-lang';
 
 interface Scan { world: World; store: CreatureStore; records: boolean; places: boolean; all: boolean;
-  touched: Set<string | undefined>; moved: Set<string | undefined>; references: Map<string, string> }
+  touched: Set<string | undefined>; moved: Set<string | undefined>; references: Map<string, string>; joined?: Joined }
 interface Input { actor: CampaignActor; members: readonly Creature[]; environment?: string }
 // Which actors' facts are projected again (see CreatureFacts.project). An actor's projection turns on its members'
 // records, the environment where it stands, and what the world holds of the relations the projection writes and
@@ -24,9 +25,11 @@ export class Projection {
   private inputs = new Map<string, Input>();
   refresh(world: World, actors: readonly CampaignActor[], store: CreatureStore): World {
     if (world === this.seen && store === this.store && store.version === this.revision) { return world; }
+    const joined = !!this.seen && this.seen.module !== world.module;
     const dirty = this.dirty(world, actors, store), player = dirty.find(a => this.partly.has(a));
     const partly = player && { actor: player, ...this.partly.get(player)! };
     const projected = dirty.length ? CreatureFacts.project(world, dirty, store, partly) : world;
+    if (joined && Projection.oracle) { Projection.whole(world, projected, actors, store); }
     this.partly.clear();
     this.seen = projected; this.store = store; this.revision = store.version;
     return projected;
@@ -68,18 +71,22 @@ export class Projection {
   }
   private dirty(world: World, actors: readonly CampaignActor[], store: CreatureStore): CampaignActor[] {
     const seen = this.seen;
-    const all = !seen || seen.module !== world.module || !seen.sameLine(world);
+    // A module joined (an installation) reads again only those whose projection reads what it declares otherwise
+    // (Redeclared); the facts it writes are found as any others are, by what differs.
+    const joined = seen && seen.module !== world.module && seen.sameLine(world) && !QuietWatches.afresh
+      && !Projection.afresh ? Redeclared.between(seen.module, world.module, store.catalog) : undefined;
+    const all = !seen || !seen.sameLine(world) || (seen.module !== world.module && (!joined || joined.all));
     const touched = new Set((all ? [] : world.differing(seen, CreatureFacts.reads)).flatMap(c => c.args));
     const moves = all ? [] : world.differing(seen, Projection.places), moved = new Set(moves.map(c => c.args[0]));
     // A place gone dark or lit, or its ground said, may be anyone's environment.
     const places = all || moves.some(c => c.name !== 'at');
     const records = store !== this.store || store.version !== this.revision;
     const references = CreatureFacts.declared(world.module).references, dirty: CampaignActor[] = [];
-    const scan = { world, store, records, places, all, touched, moved, references };
+    const scan = { world, store, records, places, all, touched, moved, references, joined };
     // Where only facts were written (the actors, their records and every place's darkness and ground as they were),
     // only the actors those facts name, or who moved, are read again: of the country's hundreds of actors, a watch on
     // a route had read every one again, several times a watch, to find none or one (OR-721).
-    if (!all && !records && !places && !QuietWatches.afresh && this.same(actors)) {
+    if (!all && !joined && !records && !places && !QuietWatches.afresh && this.same(actors)) {
       const named = this.named(actors, references), at = new Set<number>();
       const every = QuietWatches.witness && actors.filter(a => this.stale(a, scan, false));
       for (const id of [...touched, ...moved]) { for (const i of named.get(id!) ?? []) { at.add(i); } }
@@ -90,6 +97,18 @@ export class Projection {
     for (const actor of actors) { if (this.stale(actor, scan)) { dirty.push(actor); } }
     this.scanned = [...actors]; this.index = undefined;
     return dirty;
+  }
+  // Under the oracle (test/projection-joined), a module joined is held to every actor projected again: the same
+  // facts and measures, in the same order. Afresh, everyone is projected again (as before Redeclared), for a game
+  // played so to be compared with one played as the game plays it.
+  static oracle = false;
+  static afresh = false;
+  private static whole(world: World, projected: World, actors: readonly CampaignActor[], store: CreatureStore) {
+    const whole = CreatureFacts.project(world, [...actors], store);
+    if (JSON.stringify(whole.view) !== JSON.stringify(projected.view)) {
+      const was = new Set(projected.describe()), missed = whole.describe().filter(f => !was.has(f));
+      throw new Error(`Projection: a module joined left ${missed.slice(0, 5).join('; ') || 'the order'} otherwise`);
+    }
   }
   // Under the oracle (test/quiet-watches), the actors read again are those a reading of every one finds.
   private static checked(every: CampaignActor[], dirty: CampaignActor[]) {
@@ -104,7 +123,8 @@ export class Projection {
       : kept.environment;
     if (keep) { this.inputs.set(actor.id, { actor, members, environment }); }
     if (at.all || !kept || Projection.replaced(kept.members, members)
-      || at.touched.has(actor.id) || actor.members.some(id => at.touched.has(at.references.get(id) ?? id))) {
+      || at.touched.has(actor.id) || actor.members.some(id => at.touched.has(at.references.get(id) ?? id))
+      || (at.joined && Redeclared.reads(at.joined, actor, members))) {
       return true;
     }
     // The player's company come somewhere new may have earned a surface there (a library: see Earned); and what it can

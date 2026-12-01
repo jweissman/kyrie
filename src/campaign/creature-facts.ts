@@ -22,7 +22,7 @@ import { LevelDrain } from '../rules/level-drain';
 import { Conditions as ConditionSense } from '../ports/conditions';
 
 type Entity = Module['entities'][number];
-interface Declared {
+export interface Declared {
   has: Set<string>; measures: Set<string>; abilityIds: Set<string>; declared: ArenaAbility[]; field: ArenaAbility[];
   hostile: ArenaAbility[];
   capabilities: Entity[]; items: Entity[]; kinds: Entity[]; references: Map<string, string>; itemIds: Set<string>;
@@ -127,7 +127,7 @@ export class CreatureFacts {
   }
   // The temperaments a module declares, and the plain words of each, by their unprefixed ids.
   private static readonly worded = new WeakMap<Module, Map<string, string>>();
-  private static words(module: Module): Map<string, string> {
+  static words(module: Module): Map<string, string> {
     let words = this.worded.get(module);
     if (!words) {
       words = new Map();
@@ -328,7 +328,7 @@ export class CreatureFacts {
   // they have not, or renew it once half of it is spent (a lantern topped up before going down).
   // What would do them good: for the dead, only a raising (a healing does not mend the dead); for the living, a
   // healing where they are hurt, a cleansing of what they carry, a ward they have not got.
-  private static helps(a: ArenaAbility, c: Creature): boolean {
+  static helps(a: ArenaAbility, c: Creature): boolean {
     if (c.state.conditions.some(s => s.id === RuleConstants.combat.ids.slain)) { return a.effects.some(e => e.kind === 'revive'); }
     return a.effects.some(e => (e.kind === 'heal' && c.state.hp < c.base.maxHp)
       || (e.kind === 'remove' && c.state.conditions.some(s => s.id === e.status))
@@ -345,14 +345,18 @@ export class CreatureFacts {
     const kept = this.relieving.get(scope);
     if (kept) { return kept; }
     const found = scope.kinds.flatMap(k => {
-      const ability = scope.catalog.use(k.id);
-      if (!ability || ability.effects.every(e => /enem/.test(e.target))) { return []; }
-      const remedy = ability.effects.some(e => ['heal', 'remove', 'apply'].includes(e.kind));
-      return [{ id: k.id, ...remedy ? { remedy: ability } : {} }];
+      const ability = this.relief(scope.catalog, k.id);
+      if (!ability) { return []; }
+      return [{ id: k.id, ...this.remedy(ability) ? { remedy: ability } : {} }];
     });
     this.relieving.set(scope, found);
     return found;
   }
+  // What a kind of thing does used up on one of the company, where it is for them and not for a foe.
+  static relief(catalog: ItemCatalog, kind: string): ArenaAbility | undefined {
+    const a = catalog.use(kind); return a && !a.effects.every(e => /enem/.test(e.target)) ? a : undefined; }
+  // One that relieves only those it would help (see helps), not whoever takes it.
+  static remedy(a: ArenaAbility): boolean { return a.effects.some(e => ['heal', 'remove', 'apply'].includes(e.kind)); }
   // The relations the projection writes from a member to many things: item first for what a member owns or wears,
   // the member first for the rest.
   static readonly sets: Record<string, 0 | 1> = { ownedItem: 1, wearing: 1, proficient: 0, canTrain: 0, treatable: 0,
