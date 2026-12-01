@@ -174,7 +174,7 @@ describe('every row a lens draws has words and a target', () => {
     expect(says(first.spaced, meant!, landing.common())).toBe(true);
     expect(await walked(j, ['Read the notice on the well-post', 'Ask Owain how many head came down',
       'To the drove pens', 'To the Black Rhyne', 'Search', 'travel:drove__customs',
-      'Tell Mardle where the four bullocks are'])).toEqual([]);
+      'Tell Mardle the four bullocks are in the Rhyne'])).toEqual([]);
   }, 180000);
   // The weir life (cold play 5's elf mage, the alternate character): Gatesend, the lease, the gate and its well, and
   // back to the green to the people there, by cold play 5's own first acts.

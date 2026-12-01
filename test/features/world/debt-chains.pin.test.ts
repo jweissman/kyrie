@@ -42,9 +42,9 @@ describe('the debt, as each country sets it', () => {
     await j.play(`>${creditor}`, 'the purse from');
     expect(j.holds('origin__squared', 'party')).toBe(true);
   }, 300000);
-  it('thorn: the salvage, sent to the inn to hear what is out in the country round', async () => {
+  it('thorn: the salvage, sent to the inn to ask about the country round', async () => {
     const { j } = await Debt.start('thorn');
     await j.play('Tell .* you will have it by market day');
-    expect(Debt.aims(j)).toContain('what is out in the country round');
+    expect(Debt.aims(j)).toContain('about the country round');
   }, 300000);
 });

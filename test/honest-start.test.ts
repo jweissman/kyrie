@@ -29,7 +29,7 @@ describe('the opening, as the page leads it', () => {
   it('takes a debtor from the shop to the inn, and out to the place told of there, kept over a save', async () => {
     const p = await start('debt'), c = p.s.campaign;
     expect(await p.until(() => held(p, 'owing_out'), 10)).toBe(true);
-    expect(p.log.join('\n')).toMatch(/says: Ask what is out in the country round/);
+    expect(p.log.join('\n')).toMatch(/says: Ask about the country round/);
     // Out by the map's journey to the nearest place told of, and there.
     expect(await p.until(() => /journey: arrived/.test(p.log.join('\n')), 4)).toBe(true);
     const restored = PlaySession.resume(JSON.parse(JSON.stringify(p.s.checkpoint())));

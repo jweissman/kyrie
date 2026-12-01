@@ -49,7 +49,7 @@ Module origin "What is owed" {
     Says "'Done,' says {creditor}. The tally says five days on, and five coin more.".
     On discuss { Assert extended(actor). Increase owed(loan) by 5. }
   }
-  Topic pay with creditor "Pay {creditor} what you owe" when owed(loan) > 0 and quantity(actor, gold) >= owed(loan) once {
+  Topic pay with creditor "Pay {creditor} your debt" when owed(loan) > 0 and quantity(actor, gold) >= owed(loan) once {
     Says "{creditor} counts it twice, and sweeps it into the drawer. 'We're square.' For the first time, a smile.{after}".
     On discuss { Decrease quantity(actor, gold) by owed(loan). Set owed(loan) to 0. Retract inDebtTo(actor, creditor). Assert squared(actor).
       Assert knows(actor, named). Assert knows(actor, found). }
@@ -58,7 +58,7 @@ Module origin "What is owed" {
     // "Nor will anyone who wants the custom" (OB-08): the keeper, who deals with the creditor, refuses too.
     Assert called(party). Assert refusesService(creditor, party). Assert refusesService(keeper, party).
   }
-  Topic pay_late with creditor "Pay {creditor} what you owe, late" when called(actor) and owed(loan) > 0 and quantity(actor, gold) >= owed(loan) once {
+  Topic pay_late with creditor "Pay {creditor} your debt, late" when called(actor) and owed(loan) > 0 and quantity(actor, gold) >= owed(loan) once {
     Says "{creditor} takes it without a word, and without looking at you. It is paid. It is not forgotten.".
     On discuss { Decrease quantity(actor, gold) by owed(loan). Set owed(loan) to 0. Retract inDebtTo(actor, creditor). Assert squared(actor). Retract refusesService(creditor, actor). Retract refusesService(keeper, actor). }
   }

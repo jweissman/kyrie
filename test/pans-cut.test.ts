@@ -34,12 +34,12 @@ describe('the cold pans and the sea-gate\'s cut', () => {
   it('names who keeps the cut, and brings the boat down clean once the gate is shut', async () => {
     const open = await Cut.begin();
     await Cut.staithe(open);
-    await open.play('Ask Ianto why nobody will take her through the cut');
+    await open.play('Ask Ianto why the boatmen shun the cut');
     expect(open.latest).toMatch(/Ifan Rhys came up this staithe/);
     const shut = await Cut.begin();
     Cut.knows(shut, 'pans__cut_clear');
     await Cut.staithe(shut);
-    await shut.play('Ask Ianto why nobody will take her through the cut');
+    await shut.play('Ask Ianto why the boatmen shun the cut');
     expect(shut.latest).toMatch(/she.ll go down clean at the ebb/);
     // No check to fail: the sea is off the cut.
     shut.roll('fail');

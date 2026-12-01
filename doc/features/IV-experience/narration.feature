@@ -249,3 +249,41 @@ Feature: Narration
     Wanted: Speech is rendered verbatim by every client (the owner's narratology, 1 December): what someone says reaches the page, the terminal and the Spectrum word for word, never summarised, trimmed or recast as narration
     Status: open (2026-12-01)
     How: a spec over the golden walk's talk: each line spoken (Says, a topic's answer) found whole in mono's, the terminal's and the Spectrum's frames; the cuts that trim narration (GlanceLines.trim) never applied to speech
+
+  Scenario: A row's subtitle never repeats its words, over every row of the census walks
+    Spec: test/subtitle-census.test.ts
+    In: the words under a row across the walks
+    Test: say its words again no more often than the ratchet keeps
+
+  Scenario: A row's intent is never cut past meaning, and what is cut is said beyond it, never its words again
+    Spec: test/small/row-depths.test.ts
+    In: a row's intent
+    Test: is never cut past meaning: a saying keeps every word, and what is left ends on what the act is done to (the owner, 30 November, night: "'Say you have come' — well, okay?")
+
+  Scenario: No question-word outside a literal question in the first hour's labels
+    Spec: test/small/label-lint.test.ts
+    In: a row's words
+    Test: hold no question-word outside a question in what every first hour meets
+
+  @OR-4790 @P2 @requirement
+  Scenario: The rest of the corpus's labels said plainly, without a question-word outside a literal question
+    Wanted: The rest of the corpus's labels said plainly: 652 labels under data/ (the adventures, the goings-on, the
+      situations) still carry a question-word outside a literal question ("Tell Mardle how …", "Show him what you
+      carry"), held by test/small/label-lint's ratchet; the first hour's are none | the owner's play, 30 November,
+      night: "We should avoid this quasi-mysterious circumlocutory style"; prose-1130
+    Status: open (30 Nov)
+    How: acceptance: the ratchet lowered by each adventure's batch, each label rewritten to the specific thing (the
+      plant's name, the place's name), its specs' labels moved with it
+    When: M22-beta, World
+
+  @OR-4791 @P2 @requirement
+  Scenario: A gold or blue row's why says why in a few words, not the whole aim again
+    Wanted: A gold or blue row's why says why in a few words, not the whole aim again: a row toward the followed aim
+      says under it "Your aim: <the aim's whole text>", and a lead "To learn: an aim you hold: <its whole text>"
+      (GroundRules.aim, heldFor, learnt), the aim's words already shown on the page; seen in the subtitle census
+      (45 of its first 116 readings, before RowDepth.repeats weighed meaning) | the owner's play, 30 November,
+      night: "we should never repeat ourselves onscreen"; prose-1130
+    Status: open (30 Nov)
+    How: acceptance: the why names the aim's next step or its place in a few words ("Your aim: the barrow"), held by
+      a census that no why holds more than a line, nor most of the aim's words shown on the same page
+    When: M22-beta, Game

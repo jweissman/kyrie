@@ -173,7 +173,7 @@
   Observe {t}_manor_deed_learned at {t}_manor_muniments of {t}_manor_deed as reading when state({t}_manor_deed, read) "It is not a charter of the Hall's. It is older than the Hall by a long age, and by a kingdom or two. And the chain, and the family's charter, and the reeve's father, all hang from a sentence nobody has read in a thousand years." teaches {t}_roadwood_grant.
   Observe {t}_manor_deed_seen at {t}_manor_muniments when not state({t}_manor_deed, read) "A sheet of cream parchment with a lead seal lies in the fan of papers, and has been lying there since someone put it down and did not pick it up again.".
   // Settling it: shared between the two, on the condition both keep the road; or given to the Hall alone.
-  Topic {t}_reeve_settled with {t}_reeve "Tell {{t}_reeve} what the grant says" when knows(party, {t}_roadwood_grant) and not {t}_roadwood_shared(party) and not {t}_roadwood_hall(party) once {
+  Topic {t}_reeve_settled with {t}_reeve "Read {{t}_reeve} the grant" when knows(party, {t}_roadwood_grant) and not {t}_roadwood_shared(party) and not {t}_roadwood_hall(party) once {
     Says "{{t}_reeve} listens with his hat in his hand. 'The wardens will keep the road to the Hall's gate, and cut nothing there without a licence.' He presses twelve coin on you, and will not take it back.".
     On discuss { Assert {t}_roadwood_shared(party). Increase quantity(actor, gold) by 12. }
   }

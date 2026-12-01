@@ -25,7 +25,7 @@ describe('what is out in the country round', () => {
       GeneratedWorld.put(s, 's1_taproom');
       await s.leg('wait');
       const before = Country.marks(s).length;
-      const ask = PlayerView.choices(s.campaign).find(c => / what is out in the country round$/.test(c.choice.name));
+      const ask = PlayerView.choices(s.campaign).find(c => / about the country round$/.test(c.choice.name));
       expect(ask).toBeDefined();
       const told = await s.leg(ask!.choice.id) as { response?: string };
       expect(told.response).toMatch(/Nobody goes to them that has any sense/);

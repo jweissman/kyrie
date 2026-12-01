@@ -58,7 +58,7 @@ describe('the brothers\' errand', () => {
     expect(ScreenModel.build(s.campaign).objectives.join(' ')).toMatch(/You have read and set down the old writing at .+ should see it\./);
     GeneratedWorld.put(s, shrine.replace(/^region__/, ''));
     const before = s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
-    await Errand.act(s, /^Show .+ what you copied at /);
+    await Errand.act(s, /^Show .+ your copy of the writing at /);
     expect(s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'))).toBe(before + 40);
     expect(ScreenModel.build(s.campaign).objectives.join(' ')).not.toMatch(/old writing/);
   }, 90000);

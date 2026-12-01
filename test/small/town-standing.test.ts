@@ -165,7 +165,7 @@ describe('the path to companionship with the first town', () => {
       '^Ask Levan how the store keeps');
     expect([S.standing(t, 'merchant'), S.holds(t, 'grateful', 't__oak_merchant', 'party')]).toEqual([1, false]);
     await t.play('?^Take your leave', '>t__oak_ud', '>t__oak_green', 'To Levan\'s store', '?^Talk to Levan',
-      '^Tell Levan what is down under the fallen stones');
+      '^Tell Levan of the stair under the fallen stones');
     // An inspector esteems an honest account: three.
     expect(S.standing(t, 'merchant')).toBe(3);
     await t.play('?^Take your leave', 'Wait a while', 'Wait a while');

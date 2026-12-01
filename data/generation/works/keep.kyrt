@@ -89,7 +89,7 @@
   // His question answered (round 7, L 147: "Who comes to the lord's hall?", and nothing to answer him with but a
   // blade or the door): in the lord's name, to see what is owed, he lets the company be; one who knows the old lords'
   // story can tell him they are gone, and he gives the keep up.
-  Action {w}_answered "Answer him: you come in the lord's name, to see what he is owed" at {w}_hall {
+  Action {w}_answered "Answer him: you come in the lord's name, to count his dues" at {w}_hall {
     Requires at({w}_castellan, {w}_hall) and able({w}_castellan) and not tolerates({w}_castellan, actor).
     Time 0.
     Resolve check(actor, persuasion, dc_fair).

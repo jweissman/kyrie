@@ -268,7 +268,7 @@
   Entity {m}_trail: fact "Heavy tracks cross the open country, going {toward}, toward {seen}.".
   Initially Assert leadsTo({m}_trail, {site}).
   Observe {m}_slots at {tract} as sign when not knows(party, {m}_trail) "Tracks cross the ground here, heavy and fresh and all going the one way, {toward}, and the same tracks older under them: something uses this way often." teaches {m}_trail.
-  Action {m}_follow "Follow the tracks a way, and see where they go" at {tract} {
+  Action {m}_follow "Follow the tracks a way" at {tract} {
     Requires knows(actor, {m}_trail) and not knows(actor, {site}_found).
     Time 3.
     Resolve check(actor, woodcraft, dc_fair).

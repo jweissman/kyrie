@@ -70,17 +70,17 @@ describe('the walled stair, argued at the shrine', () => {
     const s = await Shrine.start();
     expect(Shrine.names(s)).toEqual(expect.arrayContaining([
       // Each way of arguing it is tried once, and says so before it is tried (the audit's SLIP-08).
-      'Argue with Baern that what is below should be met, not walled in · unlikely · one try',
-      'Watch Baern for what goes unsaid · an even chance · one try',
+      'Argue with Baern for going down, not walling it in · unlikely · one try',
+      'Watch Baern for a grief left unsaid · an even chance · one try',
       'Tell Baern the stair will be opened whatever is said · an even chance · one try',
-      'Promise Baern to shut the stair again when you come back up']));
+      'Promise Baern to shut the stair again after']));
     // Evidence is offered only to a company that has the makers' words to give.
-    expect(Shrine.names(s).some(n => n.startsWith('Tell Baern what the words cut in the wall say'))).toBe(false);
+    expect(Shrine.names(s).some(n => n.startsWith('Read Baern the words cut in the wall'))).toBe(false);
   }, 90000);
   it('is won by seeing the grief behind the doctrine and speaking to it; won, the priest tells what is below', async () => {
     const s = await Shrine.start();
-    expect(await Shrine.take(s, /^Watch Baern for what goes unsaid/)).toContain('insight check');
-    const c = PlayerView.choices(s.campaign).find(x => /^Speak to Baern of the brother/.test(x.choice.name))!;
+    expect(await Shrine.take(s, /^Watch Baern for a grief left unsaid/)).toContain('insight check');
+    const c = PlayerView.choices(s.campaign).find(x => /^Speak to Baern of the lost brother/.test(x.choice.name))!;
     const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
     const feedback = ActionFeedbackView.read(s.campaign, event, before);
     const told = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign),

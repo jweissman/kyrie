@@ -65,7 +65,7 @@
 --- told
   Entity {t}_country_told: fact "What is out in the country round {name}".
 --- asked
-  Topic {t}_country_asked with {keeper} "Ask {{keeper}} what is out in the country round" when true once {
+  Topic {t}_country_asked with {keeper} "Ask {{keeper}} about the country round" when true once {
     Says "{{keeper}} counts them off on a hand. '{named}. Nobody goes to them that has any sense,' and {{keeper}} tells you how each is come to.".
     On discuss { {!known} Assert knows(actor, {t}_country_told). }
   }

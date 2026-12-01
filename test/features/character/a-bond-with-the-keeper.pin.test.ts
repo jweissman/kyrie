@@ -98,7 +98,7 @@ describe('Character › A bond with the keeper', () => {
     await act('^Collect a bronze hand-bell');
     // Levan told what is below: an inventor esteems an honest account too.
     await to('green'); await to('shop');
-    await act('^Tell Levan what is down under the fallen stones');
+    await act('^Tell Levan of the stair under the fallen stones');
     expect(standing('merchant')).toBe(4);
     // The bell given back: it hangs in its frame, and she trusts the company.
     await to('green'); await to('shrine');

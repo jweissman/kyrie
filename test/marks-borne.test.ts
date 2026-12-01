@@ -101,7 +101,7 @@ describe('a mark bears only what its rows bear', () => {
     const j = Journey.of(await DrawnWorld.start('iscoed', { origin: 'drove',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared));
     const acts = ['Read the notice on the well-post', 'Ask Owain how many head came down', 'To the drove pens',
-      'To the Black Rhyne', 'Search', 'travel:drove__customs', 'Tell Mardle where the four bullocks are'];
+      'To the Black Rhyne', 'Search', 'travel:drove__customs', 'Tell Mardle the four bullocks are in the Rhyne'];
     Page.of(j).check('the start');
     for (const act of acts) {
       await (act.includes(':') ? j.perform(act) : j.play(act));

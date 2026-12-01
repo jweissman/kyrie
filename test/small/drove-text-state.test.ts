@@ -34,7 +34,7 @@ describe('the held drove says what has become of Bran', () => {
     const j = await Drove.start();
     j.assert('knows', 'party', 'altered');
     j.put('party', 'customs');
-    const told = await j.play('Tell Mardle you saw what is under the forty');
+    const told = await j.play('Tell Mardle you saw the thirty-six under the forty');
     expect(told).not.toContain('For the four you found');
     j.put('party', 'pens');
     j.put('bran', 'pens');
@@ -46,7 +46,7 @@ describe('the held drove says what has become of Bran', () => {
     const j = await Drove.start();
     j.assert('knows', 'party', 'found_drowned');
     j.put('party', 'customs');
-    await j.play('Tell Mardle where the four bullocks are');
+    await j.play('Tell Mardle the four bullocks are in the Rhyne');
     j.put('party', 'pens');
     j.put('bran', 'pens');
     expect(await j.play('Help Bran take the drove to the sales')).toContain('For the four you found');

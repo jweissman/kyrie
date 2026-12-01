@@ -241,7 +241,7 @@ describe('an origin', () => {
   it('is seen through when the debt is paid, and is worth experience', async () => {
     const s = await Opening.start('debt');
     await Opening.purse(s, 60);
-    expect(Opening.seen(await Opening.take(s, /^Pay .* what you owe( · \d+ coins?)?$/))).toEqual(['experience: what is owed, seen through']);
+    expect(Opening.seen(await Opening.take(s, /^Pay .* your debt( · \d+ coins?)?$/))).toEqual(['experience: what is owed, seen through']);
   }, 60000);
 });
 // The brothers' errand, seen through only by the copying at the work itself (the cold playtest, CO-01).
@@ -253,9 +253,9 @@ describe('the order\'s errand', () => {
     const copy = s.campaign.module.actions.find(a => a.id === 'origin__set_down')!;
     const history = /"name":"readIn","args":\["actor","([^"]+)"\]/.exec(JSON.stringify(copy.requires))![1]!;
     Opening.grant(s, [{ kind: 'assert', call: ModuleWriter.call('knows', 'party', history) }]);
-    expect([PlayerView.choices(s.campaign).some(c => /^Show .* what you copied at /.test(c.choice.name)),
+    expect([PlayerView.choices(s.campaign).some(c => /^Show .* your copy of the writing at /.test(c.choice.name)),
       Undertakings.held(s.campaign).some(o => o.id === 'origin__errand_known')]).toEqual([false, true]);
     Opening.grant(s, [{ kind: 'assert', call: ModuleWriter.call('origin__setDown', 'party') }]);
-    expect(Opening.seen(await Opening.take(s, /^Show .* what you copied at /))).toEqual(['experience: the brothers\' errand, seen through']);
+    expect(Opening.seen(await Opening.take(s, /^Show .* your copy of the writing at /))).toEqual(['experience: the brothers\' errand, seen through']);
   }, 60000);
 });

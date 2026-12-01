@@ -14,7 +14,7 @@ describe('the clause load', () => {
     expect(ClauseLoad.heavy('Between you and the horse, the cart comes out of the ditch.')).toBe(false);
   });
   it('is no heavier in what every first hour meets than it was', () => {
-    const held = 880;
+    const held = 877;
     const heavy = ClauseCensus.count(true).reduce((n, c) => n + c.heavy.length, 0);
     expect(heavy).toBeLessThanOrEqual(held);
   });
@@ -22,7 +22,7 @@ describe('the clause load', () => {
   // authored string past a screen's ten clauses (ScreenCensus.bounds) is a screen crowded by itself. Lower `held` as
   // they are cut; `bun -e` ClauseCensus.pages(10) lists them.
   it('crowds no more screens by one page than it did', () => {
-    const held = 158;
+    const held = 98;
     expect(ClauseCensus.pages(10).length).toBeLessThanOrEqual(held);
   });
 });

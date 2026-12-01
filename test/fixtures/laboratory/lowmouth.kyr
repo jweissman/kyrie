@@ -169,7 +169,7 @@ Module lab "The undercroft at Lowmouth" {
     Result "The words go out over the run like a breath of cold air. Some rats still move." when able(low_u_rats).
     Result "The words go out over the run like a breath of cold air. The remaining rats lie still." when not able(low_u_rats).
   }
-  Action low_u_rats_done_for "Do for the sleeping rats where they lie" at low_u_warren {
+  Action low_u_rats_done_for "Kill the rats in their sleep" at low_u_warren {
     Requires at(low_u_rats, low_u_warren) and not able(low_u_rats) and not dead(low_u_rats).
     Resolve combat(low_u_rats).
     Result "It is quick after that, and not pleasant. None of them wakes for it.".
@@ -184,7 +184,7 @@ Module lab "The undercroft at Lowmouth" {
   }
   Item low_u_nest_ring "a cord of grave rings" is grave_rings at low_u_nest hidden until low_u_nest_hoard.
   Relation low_u_baited(group). Measure low_u_baited_at(group).
-  Action low_u_rats_baited "Lay ratsbane where the rats come up into the cellar" at low_u_cellar {
+  Action low_u_rats_baited "Lay ratsbane at the rats' hole in the cellar" at low_u_cellar {
     Requires holding(actor, ratsbane) and able(low_u_rats) and not low_u_baited(low_u_rats).
     Time 1.
     On success { Spend ratsbane from actor. Assert low_u_baited(low_u_rats). Set low_u_baited_at(low_u_rats) to watch(clock). }
@@ -273,7 +273,7 @@ Module lab "The undercroft at Lowmouth" {
   }
   Observe low_u_lodger_goes at low_u_yard as sign when dark() and knows(party, low_u_dead_lodger) and able(low_u_raiser) and not low_u_done(low_u_raiser) "Late, a man in good boots crosses the churchyard with a lantern shuttered to a slit. He goes down the crypt stair without looking back. The innkeeper's lodger keeps his hours.".
   Observe low_u_lodger_known at low_u_ossuary when knows(party, low_u_dead_lodger) and at(low_u_raiser, low_u_ossuary) and able(low_u_raiser) "There is grave-dirt to the ankles of his good boots: the man who lodges at the inn and pays in old coin.".
-  Action low_u_raiser_talked "Tell the man with the black candle the town knows what he has done, and that it ends now" at low_u_ossuary {
+  Action low_u_raiser_talked "Tell the man with the black candle the raising ends now" at low_u_ossuary {
     Requires at(low_u_raiser, low_u_ossuary) and able(low_u_raiser) and knows(actor, low_u_dead_raised) and state(low_u_candle, alight).
     Time 0.
     Resolve check(actor, intimidation, dc_fair).
@@ -309,7 +309,7 @@ Module lab "The undercroft at Lowmouth" {
     On discuss { Assert knows(actor, low_u_burial_chapter). }
   }
   Observe low_u_crypt_marks at low_u_crypt as sign when capable(party, lore) and knows(party, low_u_dead_raised) and not knows(party, low_u_dead_read) "You know these marks from the old scripts. The warding line is missing from the marks round the chalk ring, the one that keeps the dead off whoever calls them." teaches low_u_dead_read.
-  Action low_u_raiser_read "Tell the man with the black candle what his book left out of the ring" at low_u_ossuary {
+  Action low_u_raiser_read "Tell the man with the black candle his ring lacks its warding line" at low_u_ossuary {
     Requires at(low_u_raiser, low_u_ossuary) and able(low_u_raiser) and knows(actor, low_u_dead_read) and state(low_u_candle, alight).
     Time 0.
     On success { Assert state(low_u_candle, snuffed). Retract state(low_u_candle, alight). Retract at(low_u_raiser, low_u_ossuary). Assert low_u_done(low_u_raiser). }
@@ -322,11 +322,11 @@ Module lab "The undercroft at Lowmouth" {
   Rule low_u_raiser_ended when not able(low_u_raiser) and not low_u_done(low_u_raiser) { Assert low_u_done(low_u_raiser). }
   Observe low_u_graves_mended at low_u_yard as fixture when low_u_done(low_u_raiser) "The three graves by the wall have been dug again and filled properly, and turfed. A fresh stone stands at the head of each, with no name cut on it yet.".
   Objective low_u_dead_job_aim when low_u_given(low_u_dead_job) and not low_u_done(low_u_dead_job) toward low_u_dead, low_u_raiser by low_u_yard "Lay the dead in {low_u_ossuary} under {low_u_yard} at Lowmouth, and find out who raised them.".
-  Topic low_u_dead_job_paid with low_priest "Tell {low_priest} the dead under the churchyard are laid, and the man who raised them gone" when low_u_done(low_u_dead_job) and low_u_done(low_u_raiser) and not low_u_halved(low_u_dead_job) and not low_u_paid(low_u_dead_job) once {
+  Topic low_u_dead_job_paid with low_priest "Tell {low_priest} the dead are laid and their raiser gone" when low_u_done(low_u_dead_job) and low_u_done(low_u_raiser) and not low_u_halved(low_u_dead_job) and not low_u_paid(low_u_dead_job) once {
     Says "{low_priest} hears it all with eyes shut, then says the names of the three in the opened graves. Then 15 coin, and from the shrine's chest a charm of ashwood and two stoppered bottles. 'The charm is for going among the dead, the bottles for after.'".
     On discuss { Increase quantity(actor, gold) by 15. Give ashwood_charm to actor. Give 2 minor_healing_potion to actor. Assert low_u_paid(low_u_dead_job). Retract knows(actor, low_u_dead_job). }
   }
-  Topic low_u_dead_job_rest with low_priest "Tell {low_priest} the man who raised the dead under the churchyard is gone" when low_u_done(low_u_dead_job) and low_u_done(low_u_raiser) and low_u_halved(low_u_dead_job) and not low_u_paid(low_u_dead_job) once {
+  Topic low_u_dead_job_rest with low_priest "Tell {low_priest} the raiser of the dead is gone" when low_u_done(low_u_dead_job) and low_u_done(low_u_raiser) and low_u_halved(low_u_dead_job) and not low_u_paid(low_u_dead_job) once {
     Says "{low_priest} hears it all with eyes shut, then says the names of the three in the opened graves. Then the rest of the money, and from the shrine's chest a charm of ashwood and two stoppered bottles. 'The charm is for going among the dead, the bottles for after.'".
     On discuss { Increase quantity(actor, gold) by 5. Give ashwood_charm to actor. Give 2 minor_healing_potion to actor. Assert low_u_paid(low_u_dead_job). Retract knows(actor, low_u_dead_job). }
   }
