@@ -24,35 +24,42 @@ Feature: The title and Play
     In: Interface › Ways in
     Test: knows the terminal's kept game, and refuses one it cannot open
 
-  Scenario: offers New Game, Continue, Options and Quit, in that order, Continue only with a life to continue
+  @OR-4850 @P1 @requirement
+  Scenario: offers New Game and Continue, in that order, Continue only with a life to continue
     Spec: test/features/interface/title-four.pin.test.ts
-    In: Interface › The title's core four
-    Test: offers New Game, Continue, Options and Quit, in that order, Continue only with a life to continue
+    In: Interface › The title's two
+    Test: offers New Game and Continue, in that order, Continue only with a life to continue
+    Status: closed (30 Nov, title-1130): the owner's play, 30 November, night ("Title still has too many options …
+      'Encyclopedia' shouldn't be a fake menu action item but just a book icon by itself, down near the Rail … options
+      could become a tool/hammer … New and Continue should be the stars of the show. Quit … safe to remove it"): the
+      title's rows are New Game and Continue, larger than any menu's; Options (a hammer) and the encyclopedia (a book)
+      are the engine's rail (OpeningPages.rail), drawn at the corner by both clients (the Spectrum's as cells of its
+      graphics in the console line); Quit is the terminal's own (TerminalPlay.quit)
 
-  Scenario: is drawn as those rows and nothing else to press, but the encyclopedia's quiet book link
+  Scenario: is drawn as those rows and its rail's two marks, and nothing else to press
     Spec: test/features/interface/title-four.pin.test.ts
-    In: Interface › The title's core four
-    Test: is drawn as those rows and nothing else to press, but the encyclopedia's quiet book link
+    In: Interface › The title's two
+    Test: is drawn as those rows and its rail's two marks, and nothing else to press
 
-  Scenario: takes Quit honestly: the game put away, kept, and a way back to the title
+  Scenario: takes Quit honestly where it is still offered: the game put away, kept, and a way back to the title
     Spec: test/features/interface/title-four.pin.test.ts
-    In: Interface › The title's core four
-    Test: takes Quit honestly: the game put away, kept, and a way back to the title
+    In: Interface › The title's two
+    Test: takes Quit honestly where it is still offered: the game put away, kept, and a way back to the title
 
-  Scenario: gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading
+  Scenario: gives the title its rows, rail and hints: the ways in, Options and the encyclopedia, over the embers, its name
     Spec: test/features/interface/engine-pages.pin.test.ts
     In: Interface › Pages the engine draws
-    Test: gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading
+    Test: gives the title its rows, rail and hints: the ways in, Options and the encyclopedia, over the embers, its name
 
   Scenario: is drawn by the page as the engine gives it, no row of the page's own
     Spec: test/features/interface/engine-pages.pin.test.ts
     In: Interface › Pages the engine draws
     Test: is drawn by the page as the engine gives it, no row of the page's own
 
-  Scenario: is asked in the terminal by the same rows, Options said to be the page's
+  Scenario: is asked in the terminal by the same rows, and the terminal's own way out after them
     Spec: test/features/interface/engine-pages.pin.test.ts
     In: Interface › Pages the engine draws
-    Test: is asked in the terminal by the same rows, Options said to be the page's
+    Test: is asked in the terminal by the same rows, and the terminal's own way out after them
 
   Scenario: carries its act, the engine's, on every page before play
     Spec: test/small/page-acts.test.ts
@@ -109,50 +116,70 @@ Feature: The title and Play
     In: Interface › The title's embers in the wind
     Test: carries the near sparks further than the far, and none at all for less motion
 
-  Scenario: strikes sparks from the indicator's tip as it rises, each out before the mark goes
-    Spec: test/features/interface/studio-struck.pin.test.ts
-    In: Interface › The studio's mark, struck
-    Test: strikes sparks from the indicator's tip as it rises, each out before the mark goes
-
-  Scenario: draws them in no colour, once, by their light and place alone
-    Spec: test/features/interface/studio-struck.pin.test.ts
-    In: Interface › The studio's mark, struck
-    Test: draws them in no colour, once, by their light and place alone
-
   Scenario: is played only while the engine is starting, once a session, never to less motion
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab and the game's
+    In: Interface › The studio's stab, the prismatic wizard
     Test: is played only while the engine is starting, once a session, never to less motion
 
   Scenario: is decided by the page's first words of script by the engine's rule itself, which begin the engine there
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab and the game's
+    In: Interface › The studio's stab, the prismatic wizard
     Test: is decided by the page's first words of script by the engine's rule itself, which begin the engine there
 
-  Scenario: lights Kyr's console at the indicator's tip, facet by facet in the Atlas's tones, under the studio's name
+  @OR-4851 @P1 @requirement
+  Scenario: draws the mage's figure alone, in the five tones, the game's name under it and no studio's mark
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab and the game's
-    Test: lights Kyr's console at the indicator's tip, facet by facet in the Atlas's tones, under the studio's name
+    In: Interface › The studio's stab, the prismatic wizard
+    Test: draws the mage's figure alone, in the five tones, the game's name under it and no studio's mark
+    Status: closed (30 Nov, title-1130): the owner, 30 November ("The wizard is aces; we should make that the entire
+      studio stab (Westernesse guy, maybe some juice around some of it)"): the Kyr studio's indicator, its console and
+      sparks, and the Spectrum's boot are gone; the wizard comes up slowly out of the dark, twice its sheet's pixels,
+      its prism turning by layers crossed by their opacity, and goes out to the dark; one stab for both clients
 
-  Scenario: then draws the mage's figure in the five tones, and the game's name under it
+  Scenario: turns its prism slowly, a layer at a time, and goes out to the dark before the title is cut to
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab and the game's
-    Test: then draws the mage's figure in the five tones, and the game's name under it
+    In: Interface › The studio's stab, the prismatic wizard
+    Test: turns its prism slowly, a layer at a time, and goes out to the dark before the title is cut to
 
   Scenario: moves every part by its opacity and transform alone, which no script beneath it can hold
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab and the game's
+    In: Interface › The studio's stab, the prismatic wizard
     Test: moves every part by its opacity and transform alone, which no script beneath it can hold
+
+  @OR-4852 @P1 @defect
+  Scenario: cuts to the title whole: nothing of its name, rows or rail rises, fades or comes after another
+    Spec: test/features/interface/first-seconds.pin.test.ts
+    In: Interface › The first five seconds
+    Test: cuts to the title whole: nothing of its name, rows or rail rises, fades or comes after another
+    Status: closed (30 Nov, title-1130): the owner's play, 30 November, night ("I saw options before the rest of the
+      UI faded in … fine to fade the painting from black"): the title's reveal had faded the page up (the frame's
+      arrival) and then raised its name, each row and the book one after another over two seconds, the embers over
+      three; now the stab goes out to the dark and the title is cut to whole, the embers alone coming up behind it
+
+  Scenario: fades only the embers up from the dark behind it, and hides the page under the stab
+    Spec: test/features/interface/first-seconds.pin.test.ts
+    In: Interface › The first five seconds
+    Test: fades only the embers up from the dark behind it, and hides the page under the stab
+
+  Scenario: offers nothing it cannot yet use: its two rows at most and the rail's two marks, each a way somewhere
+    Spec: test/features/interface/first-seconds.pin.test.ts
+    In: Interface › The first five seconds
+    Test: offers nothing it cannot yet use: its two rows at most and the rail's two marks, each a way somewhere
 
   Scenario: hangs the curtain with no light at all: the embers on a flat dark
     Spec: test/features/interface/embers-particles.pin.test.ts
     In: Interface › The embers, a field with depth
     Test: hangs the curtain with no light at all: the embers on a flat dark
 
+  @OR-4853 @P2 @direction
   Scenario: lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out
     Spec: test/features/interface/embers-particles.pin.test.ts
     In: Interface › The embers, a field with depth
     Test: lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out
+    Status: closed (30 Nov, title-1130): the owner, 30 November, night ("explore a few different effects"; "do a
+      murderboard yourself"): five fields built and set side by side on the title at 1366×650 and 390×844, a still and
+      two seconds' exposure each (as they were; slower; fewer and larger; wind-borne; a breathing glow at the edge of
+      sight); the slower kept (EmberField's account), the others deleted
 
   Scenario: gives the dark depth: the near larger, brighter and quicker, most far; a few sparks thrown up fast
     Spec: test/features/interface/embers-particles.pin.test.ts
@@ -263,7 +290,8 @@ Feature: The title and Play
     Wanted: The studio's stab passes too quickly to carry weight: drawn out, it would give the opening a moment, and
       could cover the first frame's asynchronous loading, so that it ends when the game is ready rather than by a
       clock | The owner's playtest, 26 November, night
-    Status: open (26 Nov)
+    Status: open (26 Nov); 30 Nov (title-1130): the stab is now the wizard alone (OR-4851), 3.5 s by a clock, the
+      dark held its last 0.6 s
     When: M22-beta, Game
 
   @OR-2255 @P2 @requirement
@@ -299,14 +327,14 @@ Feature: The title and Play
     When: M22, aesthetic
 
   @OR-2254 @P3 @direction
-  Scenario: Kyr's console lit by the start-up's own stages
-    Wanted: Kyr's console lit by the start-up's own stages: its four facets are timed (650 ms on, a tenth of a second
-      apart), not lit as the engine's worker is begun, its parsed texts opened, its rules read and the catalog
-      answered; lit by them, the stab would say what is being done, and a start slower than the stab would show its
-      console half lit | OR-2252's making, 28 November
-    Status: open (28 Nov)
-    How: a direction; acceptance: the worker says each stage as it is done, the page lights a facet for each that is
-      done while the stab plays (never holding the stab for one), and a spec over the order
+  Scenario: The stab's prism turned by the start-up's own stages
+    Wanted: The stab's prism turned by the start-up's own stages: its turns are timed (from 1.3 s, 0.7 s apart), not
+      turned as the engine's worker is begun, its parsed texts opened, its rules read and the catalog answered; turned
+      by them, the stab would say what is being done, and a start slower than the stab would show its prism part
+      turned | OR-2252's making, 28 November (Kyr's console then; the console went with the Kyr studio's mark, OR-4851)
+    Status: open (28 Nov); 30 Nov (title-1130): carried from the console's four facets to the wizard's prism
+    How: a direction; acceptance: the worker says each stage as it is done, the page turns the prism a layer for each
+      that is done while the stab plays (never holding the stab for one), and a spec over the order
     When: M22-beta, Game
 
   @OR-2442 @P3 @direction
@@ -320,10 +348,10 @@ Feature: The title and Play
       looked at on a contact sheet and a short frame sequence
     When: M22-beta, Game
 
-  Scenario: is a quiet book link on the title, the engine's row with its own act, beside the four and never one of them
+  Scenario: is a book on the title's rail, the engine's row with its own act, beside Options and never one of the rows
     Spec: test/features/interface/encyclopedia-four.pin.test.ts
     In: Interface › The encyclopedia, brought back subtly
-    Test: is a quiet book link on the title, the engine's row with its own act, beside the four and never one of them
+    Test: is a book on the title's rail, the engine's row with its own act, beside Options and never one of the rows
 
   Scenario: opens on four big cards, Wonders, Ancestries, Callings and Perks, the engine's page in both clients
     Spec: test/features/interface/encyclopedia-four.pin.test.ts
@@ -380,3 +408,14 @@ Feature: The title and Play
     Spec: test/features/interface/way-out.pin.test.ts
     In: Interface › The way out of play
     Test: lets Escape pass in the Spectrum where its screen has no way back of its own, to the page's (the game's page)
+
+  @OR-4855 @P2 @requirement
+  Scenario: The game's page keeps a Save and quit a browser has no use for
+    Wanted: The game's page keeps a Save and quit a browser has no use for: the title's Quit went for that reason (the
+      owner, 30 November, night: Quit "makes little sense in a browser game … safe to remove it"; OR-4850), and the
+      game's own page (OpeningPages.game, OR-4480) still offers Save and quit, which puts the game away to a page that
+      says it may be closed; the game is kept as each act is done, so the row does nothing a closed tab would not
+    Status: open (30 Nov, title-1130)
+    How: drop it from the game's page in the browser (the terminal keeps its own way out); the closed page with it if
+      nothing else leads there; test/features/interface/way-out.pin holds the page's rows
+    When: M22-beta, Game

@@ -93,18 +93,18 @@ html, body { overflow: hidden; }
 .title-menu { position: relative; width: min(360px, 100%); }
 .title-menu ul { list-style: none; margin: 0; padding: 0; }
 .title-menu ul { display: grid; gap: 6px; }
+.title-menu:not(.begin-menu) { width: min(400px, 100%); }
+.title-menu:not(.begin-menu) ul { gap: 10px; }
 /* A kept game that could not be opened, said plainly under the ways in (OR-300): words, neutral, never a row. */
 .title-menu .title-told { margin: 14px 0 0; font: 400 14px/1.5 var(--told); color: var(--dim); text-wrap: pretty; }
-/* The encyclopedia, a quiet book link under the ways in (OR-2514: the owner, 29 November, "no more than a book link
-   from the title page"): the engine's row (OpeningPages.book), its small open book and its words, dim, the ivory under
-   the hand; never drawn as a row, never a hue. */
-.title-menu .title-book { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 10px 0 0 30px;
-  padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  font: 400 13.5px/1.2 var(--do); letter-spacing: .04em; color: var(--dim); text-decoration: none; }
-.title-menu .title-book:is(:hover, :focus-visible, [data-considered]) { color: var(--ivory); outline: none; }
-.title-menu .title-book-mark { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.2;
-  stroke-linejoin: round; }
-.beat-reveal .title-menu .title-book { animation: rise .8s 2.03s var(--ease) both; }
+/* The title's rail (OpeningPages.rail, OR-4850): Options, a hammer, and the encyclopedia, a book, at the corner where
+   play's rail stands and a player's book sits; play's marks (a line glyph in a quiet round), dim at rest and the ivory
+   where considered, as the title's rows are (the hand on one considers it: TitlePage's item), or at the keys; no ground, no box, no hue (they are no opportunity). */
+.title-rail { position: absolute; z-index: 2; right: var(--safe-x, max(28px, env(safe-area-inset-right)));
+  bottom: max(calc(var(--safe-y, 24px) + 2px), calc(env(safe-area-inset-bottom) + 16px)); display: flex; gap: 8px; }
+.title-rail .rail-mark { width: 44px; height: 44px; color: var(--dim); }
+.title-rail .rail-mark:is(:focus-visible, [data-considered]) { color: var(--ivory);
+  background: rgba(236, 230, 217, .05); outline: none; }
 /* The ways in are the game's own rows (ChoiceRow's grammar: a mark at the left, the words, a quiet line under them),
    centred under the name: a row's ground and edge at rest, so that each reads as a choice and not a link (IG-16). The
    one the hand or the keys are on is lit at once in the row's tint, its words full; pressed, deeper; nothing slides to
@@ -114,11 +114,19 @@ html, body { overflow: hidden; }
 /* Neutral, whatever its mark: New game's line holds every tone, and none of them is the row's. */
 /* Its words at the left, after its mark, as every menu's rows are (the owner, 17 November: the title wanted a rethink;
    a mark at the edge and words centred had read as two grammars); the column itself stands centred under the name. */
+/* The stars of the show (the owner's play, 30 November, night: "New and Continue should be the stars of the show";
+   OR-4850): two rows, larger than any menu's, the tallest in the game and further apart, their words in capitals a
+   size up; nothing else on the title is pressed but the rail's two quiet marks. */
 :root .title-menu .way-in.choice-row.choice-row { justify-content: flex-start; padding: 0 14px 0 30px;
   color: rgba(236, 230, 217, .8);
   --row-tone: rgb(236, 230, 217); }
 :root .title-menu .way-in.choice-row.choice-row > .row-label { font: 500 15px/1.2 var(--do); letter-spacing: .26em;
   text-transform: uppercase; padding-left: .26em; }
+:root .title-menu:not(.begin-menu) .way-in.choice-row.choice-row { padding: 0 18px 0 34px; min-height: 58px;
+  color: rgba(236, 230, 217, .86); }
+:root .title-menu:not(.begin-menu) .way-in.choice-row.choice-row > .row-mark { left: 12px; top: 16px; bottom: 16px; }
+:root .title-menu:not(.begin-menu) .way-in.choice-row.choice-row > .row-label { font-size: 18px; letter-spacing: .24em;
+  padding-left: .24em; }
 :root .title-menu .way-in.choice-row.choice-row:is([data-considered], :focus-visible) { color: var(--ivory); }
 .title-page .credit { position: absolute; left: max(20px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
   margin: 0; font: 400 11.5px var(--do); color: var(--dim); letter-spacing: .04em; }
@@ -138,87 +146,49 @@ html, body { overflow: hidden; }
    nothing panned or zoomed. Neutral throughout. */
 .curtain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; background: #060607; }
 .curtain .motes { z-index: 1; }
-.beat-reveal .motes { animation: fade-in 3s 1s var(--ease) both; }
-.beat-dark .motes { opacity: 0; }
-/* The opening, beat by beat. The studio's mark; black; then the embers come up, the game's small name, and the ways in
-   one after another. The page (TitlePage.reveal) outlasts the last of it. */
-.beat-ident .title-main, .beat-dark .title-main { visibility: hidden; }
-.beat-ident ~ .ambient, .shell:has(.beat-ident) .ambient, .shell:has(.beat-dark) .ambient { opacity: 0; }
-/* In the dark between the ident and the title, nothing yet: the embers and the build's stamp had come up at once as the
-   ident went, and the reveal's own fade then put the embers out and brought them up again, so that the title seemed
-   to begin, go black and begin again (the owner, 11 November). They come up with the reveal, once. */
-.beat-dark .credit { opacity: 0; }
+/* The opening (OR-4852): the stab, going out to the dark; then the title cut to, whole and at once, its name, its rows
+   and its rail never one before another and never faded; only the embers come up out of the dark behind it. Nothing
+   of the page arrives by a fade, back from Options or anywhere else. */
+.beat-reveal .motes { animation: fade-in 2.4s var(--ease) both; }
+.beat-ident :is(.title-main, .title-rail) { visibility: hidden; }
+.beat-ident ~ .ambient, .shell:has(.beat-ident) .ambient { opacity: 0; }
+.frame > .title-page { animation: none; }
 .frame > .opening.loading.sky-page { position: relative; overflow: hidden; height: var(--frame-h); }
 .sky-page > main { position: relative; z-index: 1; }
 /* A passage between screens is a cut, or at most a short fade in place: nothing slides, scrolls or wipes (the owner,
    IG-12: "some weird vertical dissolve that seems to scroll a blank screen out of the way when you start"). */
-/* The studio's mark goes out to the title with no black between them, the sky behind faded in place (IG-12: no wipe). */
-.shell:has(.beat-reveal) .ambient { animation: fade-in .5s ease both; }
-.beat-reveal .title-menu :is(.mark, .title-line) { animation: rise 1s .9s var(--ease) both; }
-.beat-reveal .title-menu li { animation: rise .8s var(--ease) both; }
-.beat-reveal .title-menu li:nth-child(1) { animation-delay: 1.55s; }
-.beat-reveal .title-menu li:nth-child(2) { animation-delay: 1.67s; }
-.beat-reveal .title-menu li:nth-child(3) { animation-delay: 1.79s; }
-.beat-reveal .title-menu li:nth-child(4) { animation-delay: 1.91s; }
-.beat-reveal .credit { animation: fade-in 1.1s 2s var(--ease) both; }
 @keyframes rise { from { opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; } }
-/* The studio's mark, then the game's (Ident): their timings are the page's, set on each part; here only how each part
-   arrives. Every part moves by its opacity and its transform alone, which the compositor plays without the page's
-   thread: the page's script is read beneath the mark, and no frame of it waits on that (OR-2252). */
+/* The studio's stab, the prismatic wizard alone (Ident, OR-4851): its timings are the page's, set on each part; here
+   only how each part arrives. Every part moves by its opacity and its transform alone, which the compositor plays
+   without the page's thread: the page's script is read beneath the stab, and no frame of it waits on that (OR-2252).
+   Its ground holds to the end and is cut away, never faded: the title is cut to from the dark. */
 .ident { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: var(--ground);
-  animation: ident-out 3.9s ease-in-out both; }
-.ident .stab { grid-area: 1 / 1; display: grid; justify-items: center; gap: clamp(10px, 2.2vh, 20px); }
-.ident .stab-studio { animation: stab-gone .3s ease-in both; }
+  animation: ident-out 3.5s linear both; }
+.ident .stab { grid-area: 1 / 1; display: grid; justify-items: center; gap: clamp(14px, 2.6vh, 24px);
+  animation: stab-gone .6s ease-in both; }
 @keyframes stab-gone { to { opacity: 0; } }
 /* The mark in the page itself, before the script (SiteBuild.mark): the whole screen, put away where not to be played. */
 #pre-ident { position: fixed; }
 .no-pre-ident #pre-ident { display: none; }
-/* The Atlas's indicator in heroic size: a tall rounded upright rising from its foot and held; within it the five tones
-   in one OKLab gradient, still. Each tone is the Atlas's own token (glance.css --tone-*), no colour the mark's own. No
-   light about it and nothing flowing through it (the owner, 29 November: "No wavey lights/spotlights/etc"; OR-2510):
-   it rises, and stands. */
-.ident .upright { position: relative; display: block; overflow: hidden; width: clamp(9px, 1vw, 13px);
-  height: min(40vh, 340px); border-radius: 999px; transform-origin: 50% 100%;
-  animation: indicator-rise .8s var(--ease) both; }
-.ident .indicator { --gold-t: var(--tone-gold); --red-t: var(--tone-red); --green-t: var(--tone-green);
-  --blue-t: var(--tone-blue); --violet-t: var(--tone-violet); display: block; height: 100%;
-  background: linear-gradient(in oklab 180deg, var(--gold-t), var(--red-t), var(--green-t), var(--blue-t),
-    var(--violet-t)); }
-/* The indicator stands in its own place, the sparks struck from it set by it (Ident.sparks, OR-1804): each a point of
-   neutral ivory at the height the tip had risen to, thrown up and aside and gone, once; no glow about it (OR-2510). */
-.ident .stand { position: relative; display: block; }
-.ident .spark { position: absolute; left: 50%; bottom: var(--sh); width: var(--ss); height: var(--ss);
-  margin: 0 0 calc(var(--ss) / -2) calc(var(--ss) / -2); border-radius: 50%; background: rgb(236, 234, 230);
-  opacity: 0; animation: spark var(--st) var(--sd) ease-out both; }
-@keyframes spark { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: .95; }
-  100% { opacity: 0; transform: translate(var(--sx), var(--sy)); } }
-@keyframes indicator-rise { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
-/* Kyr's console at the indicator's tip (the owner, 28 November, evening: "kyr console lights up"): the Atlas's diamond,
-   its four facets lit one after another, each in its tone; no glow comes up about it (OR-2510). */
-.ident .indicator-console { --console: clamp(22px, 2.4vw, 30px); position: absolute; left: 50%; bottom: calc(100% + 14px);
-  width: var(--console); height: var(--console); margin-left: calc(var(--console) / -2); isolation: isolate; }
-.ident .indicator-console .facet { position: absolute; inset: 0; background: var(--facet); opacity: 0;
-  animation: facet-lit .38s var(--ease) both; }
-.ident .indicator-console .facet:nth-child(1) { clip-path: polygon(50% 0, 100% 50%, 50% 50%); }
-.ident .indicator-console .facet:nth-child(2) { clip-path: polygon(100% 50%, 50% 100%, 50% 50%); }
-.ident .indicator-console .facet:nth-child(3) { clip-path: polygon(50% 100%, 0 50%, 50% 50%); }
-.ident .indicator-console .facet:nth-child(4) { clip-path: polygon(0 50%, 50% 0, 50% 50%); }
-@keyframes facet-lit { from { opacity: 0; transform: scale(.55); } to { opacity: .95; transform: scale(1); } }
-.ident .studio { margin: 0; font: 300 clamp(11px, 1.15vw, 15px)/1 var(--do); letter-spacing: .5em; padding-left: .5em;
-  color: var(--ivory); white-space: nowrap; opacity: 0; animation: studio .8s var(--ease) both; }
-@keyframes studio { from { opacity: 0; transform: translateY(4px) scaleX(1.06); } to { opacity: .82; transform: none; } }
-/* The game's own stab, tiny, after the studio's (the owner: "the wizard from these icons … in prismatic colors and
-   'Westernesse' below it, plain white"): the mage's figure in the Atlas's five tones (Ident.prism), its name under it
-   in white. */
-.ident .stab-game { gap: clamp(12px, 1.8vh, 16px); }
-.ident .game-figure { display: block; width: 64px; height: 64px; opacity: 0; animation: game-figure .6s var(--ease) both; }
-.ident .game-figure .figure { display: block; }
-@keyframes game-figure { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* The mage's figure (the owner: "the wizard from these icons … in prismatic colors and 'Westernesse' below it, plain
+   white"), large and in whole pixels of its sheet, coming up slowly out of the dark; its layers stacked, each the
+   prism a step further round, the next coming up over the last (the prism's turn: a shimmer of its tones, slow and
+   still at the end, never a flash). No light about it (OR-2510). */
+.ident .game-figure { position: relative; display: block; width: 128px; aspect-ratio: 1;
+  opacity: 0; animation: game-figure 1.1s cubic-bezier(.3, 0, .2, 1) both; }
+.ident .game-figure .prism { position: absolute; inset: 0; }
+.ident .game-figure .prism + .prism { opacity: 0; animation: prism-turn .7s ease-in-out both; }
+.ident .game-figure .figure { display: block; width: 100%; height: 100%; }
+.ident .game-figure image { image-rendering: pixelated; }
+@keyframes game-figure { from { opacity: 0; transform: translateY(5px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes prism-turn { from { opacity: 0; } to { opacity: 1; } }
+/* Whole pixels of its sheet: twice its cell, three times on a tall screen. */
+@media (min-height: 900px) { .ident .game-figure { width: 192px; } }
 .ident .game { margin: 0; font: 400 clamp(11px, 1.05vw, 14px)/1 var(--do); letter-spacing: .5em; padding-left: .5em;
-  color: #fff; white-space: nowrap; opacity: 0; animation: game-name .7s var(--ease) both; }
+  color: #fff; white-space: nowrap; opacity: 0; animation: game-name .9s var(--ease) both; }
 @keyframes game-name { from { opacity: 0; } to { opacity: 1; } }
-@keyframes ident-out { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ident-out { 0%, 99.9% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .title-page *, .sky-page *, .ident, .shell .ambient { animation: none !important; }
   .motes { display: none; }
   .title-page * { transition: none !important; } }

@@ -24,13 +24,13 @@ const actions = (html: string) => [...html.matchAll(/data-action="([\w-]+)"/g)].
 // The title's rows, its menu (the studio's mark before it has its own Skip, which is the mark's, not the page's).
 const menu = (html: string) => actions(/<nav class="title-menu[\s\S]*?<\/nav>/.exec(html)![0]);
 describe('Interface › Pages the engine draws', () => {
-  it('gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading', () => {
-    expect(OpeningPages.title().rows.map(r => r.id)).toEqual(['begin', 'options', 'quit']);
+  it('gives the title its rows, rail and hints: the ways in, Options and the encyclopedia, over the embers, its name', () => {
+    expect(OpeningPages.title().rows.map(r => r.id)).toEqual(['begin']);
     const page = OpeningPages.title(kept);
-    expect(page.rows.map(r => r.id)).toEqual(['begin', 'continue', 'options', 'quit']);
+    expect(page.rows.map(r => r.id)).toEqual(['begin', 'continue']);
     expect(page.hints).toEqual({ backdrop: 'embers', heading: 'name' });
-    // And the encyclopedia, a quiet book link (OR-2514): a row of the engine's with its own act, apart from its rows.
-    expect(page.book).toEqual(OpeningPages.book);
+    // And its rail (OR-4850): Options and the encyclopedia, the engine's rows with their own acts, apart from its rows.
+    expect(page.rail).toEqual([OpeningPages.tools, OpeningPages.book]);
     // Its line under the name, the engine's words (OR-529), drawn under the heading with the studio's emblem beside it.
     expect(page.line).toBe(Identity.line);
     const drawn = renderToStaticMarkup(createElement(TitlePage.View, { app: app('title') }));
@@ -45,7 +45,8 @@ describe('Interface › Pages the engine draws', () => {
   });
   it('is drawn by the page as the engine gives it, no row of the page\'s own', () => {
     const title = renderToStaticMarkup(createElement(TitlePage.View, { app: app('title') }));
-    expect(menu(title)).toEqual([...OpeningPages.title(kept).rows.map(r => r.id), OpeningPages.book.id]);
+    expect(menu(title)).toEqual(OpeningPages.title(kept).rows.map(r => r.id));
+    expect(actions(/<nav class="title-rail[\s\S]*?<\/nav>/.exec(title)![0])).toEqual(OpeningPages.rail.map(r => r.id));
     const begin = renderToStaticMarkup(createElement(TitlePage.View, { app: app('begin') }));
     expect(menu(begin)).toEqual(OpeningPages.begin({ kept: kept.seed }).rows.map(r => r.id));
     const closed = renderToStaticMarkup(createElement(TitlePage.View, { app: app('closed') }));
@@ -57,15 +58,16 @@ describe('Interface › Pages the engine draws', () => {
     const paused = renderToStaticMarkup(createElement(OptionsPage.View, { app: app('options', { frame: {} }) }));
     expect(actions(paused).slice(-2)).toEqual(['back', 'title']);
   });
-  it('is asked in the terminal by the same rows, Options said to be the page\'s', async () => {
-    const said: string[] = [], answers = ['3', '1'];
+  it('is asked in the terminal by the same rows, and the terminal\'s own way out after them', async () => {
+    const said: string[] = [], answers = ['2'];
     const input = { ask: async () => answers.shift() ?? null, close: () => undefined };
-    const page = OpeningPages.title(kept);
+    const page = TerminalPlay.page(OpeningPages.title(kept));
     const say = (line: string) => { said.push(line); };
-    const way = await TerminalPlay.way(page, new TerminalCreation(input, say), say);
-    expect(way).toEqual({ kind: 'new' });
-    expect(said.filter(l => /^ {2}\d\. /.test(l)).slice(0, 4).map(l => l.replace(/^ {2}\d\. | \*$/g, '')))
-      .toEqual(page.rows.map(r => r.label));
-    expect(said.filter(l => l === TerminalPlay.apart.options)).toHaveLength(1);
+    const way = await TerminalPlay.way(page, new TerminalCreation(input, say));
+    expect(way).toEqual({ kind: 'continue' });
+    expect(said.filter(l => /^ {2}\d\. /.test(l)).map(l => l.replace(/^ {2}\d\. | \*$/g, '')))
+      .toEqual([...OpeningPages.title(kept).rows.map(r => r.label), 'Quit']);
+    // The rail is the page's: Options and the encyclopedia are not asked in a terminal.
+    expect(said.join('\n')).not.toMatch(/Options|encyclopedia/);
   });
 });

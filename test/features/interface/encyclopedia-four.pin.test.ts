@@ -18,8 +18,9 @@ import type { ReaderApp } from '../../../web/reader/reader-app';
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The encyclopedia, brought back subtly
 // (the owner, 29 November: "We could bring back the encyclopedia _subtly_ -- no more than a book link from the title
 // page and nice entrypoint into it which gives you clear entrypoints. Four big cards: wonders, ancestries, classes,
-// perks"; OR-2514). The title's quiet book link is a row of the engine's with its own act (OpeningPages.book), never
-// one of its four; what it opens is the engine's pages (BookPages), drawn by both of the page's clients: the four
+// perks"; OR-2514). The title's book is a row of the engine's with its own act (OpeningPages.book), a mark on its rail
+// (the owner, 30 November, night, OR-4850), never one of its rows; what it opens is the engine's pages (BookPages),
+// drawn by both of the page's clients: the four
 // cards, the callings, and each calling's page a page deep. In play nothing changes: it is unearned until a library.
 const catalog = Creation.catalog();
 const settings = (render: 'painted' | 'spectrum') => ({ size: 'usual', rolls: 'shown', render }) as const;
@@ -32,24 +33,23 @@ const app = (book: string, render: 'painted' | 'spectrum' = 'painted') => {
     ReaderApp & { did: string[] };
 };
 describe('Interface › The encyclopedia, brought back subtly', () => {
-  it('is a quiet book link on the title, the engine\'s row with its own act, beside the four and never one of them', () => {
+  it('is a book on the title\'s rail, the engine\'s row with its own act, beside Options and never one of the rows', () => {
     const page = OpeningPages.title();
-    expect(page.book).toEqual({ id: 'encyclopedia', label: 'The encyclopedia', said: 'The encyclopedia: where to begin',
-      act: { kind: 'book', at: 'four' } });
+    expect(page.rail).toContainEqual({ id: 'encyclopedia', label: 'The encyclopedia', glyph: 'the_book',
+      said: 'The encyclopedia: where to begin', act: { kind: 'book', at: 'four' } });
     expect(page.rows.map(r => r.id)).not.toContain('encyclopedia');
     const html = renderToStaticMarkup(createElement(TitlePage.View, { app: app('four') }));
-    const link = new RegExp('<button type="button" class="title-book" data-control="book-link" data-action="encyclopedia"'
-      + '[^>]*>(<svg[^]*?</svg>)(.*?)</button>');
-    expect(link.exec(html)?.slice(2)).toEqual(['The encyclopedia']);
-    // The Spectrum draws the same row under its rows, quietly, and both send its act.
-    const painted = app('four'), zx = app('four', 'spectrum');
-    PageActs.take(painted, page.book!)();
-    expect(renderToStaticMarkup(createElement('div', null, ZxPages.title(zx).under))).toContain(
-      '<button type="button" class="zx-quiet" data-control="zx-quiet" data-action="encyclopedia"');
+    // A mark at the corner (OR-4850: "just a book icon by itself, down near the Rail"): its emblem, its words said.
+    expect(html).toMatch(new RegExp('<button type="button" class="rail-mark title-mark" data-control="title-mark" '
+      + 'data-action="encyclopedia"[^>]*aria-label="The encyclopedia: where to begin"[^>]*><svg class="rail-glyph"'));
+    // The Spectrum draws the same row in its console line, by its emblem, and both send its act.
+    const painted = app('four'), zx = app('four', 'spectrum'), book = page.rail!.find(r => r.id === 'encyclopedia')!;
+    PageActs.take(painted, book)();
+    expect(ZxPages.title(zx).rail!.map(m => m.id)).toContain('encyclopedia');
     expect(painted.did).toEqual(['book four']);
     // Not on how a new game begins, nor on Quit's page.
-    expect(OpeningPages.begin().book).toBeUndefined();
-    expect(OpeningPages.closed(false).book).toBeUndefined();
+    expect(OpeningPages.begin().rail).toBeUndefined();
+    expect(OpeningPages.closed(false).rail).toBeUndefined();
   });
   it('opens on four big cards, Wonders, Ancestries, Callings and Perks, the engine\'s page in both clients', () => {
     const page = BookPages.page('four', catalog, settings('painted'));
@@ -100,6 +100,6 @@ describe('Interface › The encyclopedia, brought back subtly', () => {
     const now = { size: 'usual', rolls: 'shown' } as const;
     expect(OpeningPages.options(now, true).rows.map(r => r.id)).not.toContain('encyclopedia');
     expect(OpeningPages.options(now, true, true).rows.map(r => r.id)).toContain('encyclopedia');
-    expect(OpeningPages.options(now, true).book).toBeUndefined();
+    expect(OpeningPages.options(now, true).rail).toBeUndefined();
   });
 });

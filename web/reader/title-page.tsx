@@ -10,26 +10,30 @@ import { BeginMenu } from './begin-menu';
 import { PressGuard } from './press-guard';
 import { OpeningPages, type PageRow } from '../../src/creation/opening-pages';
 import { Embers } from './embers';
+import { Glyphs } from './creation/glyphs';
 import { PageActs } from './page-acts';
 
-type Beat = 'ident' | 'dark' | 'reveal' | 'ready';
+type Beat = 'ident' | 'reveal' | 'ready';
 
 // The title, the first page of the game's own language (the owner, 14 November, TO-01..03: "a quiet, extremely
-// legible foreground over a deeper, more complex, subtly moving background"; the moving double box about the choices
-// had been where he bounced off). Once a session the studio's mark draws its seven towers; the title comes up out of
-// it with no black between. The title is the engine's page (OpeningPages.title, OR-382), drawn in the one frame as any
-// page is: the embers its backdrop, and in the frame's menu column the game's name, small (OR-501), over its rows, the
-// core four and nothing else (the owner, 26 November, OR-1072): New Game, Continue where a kept game can be taken up,
-// Options and Quit, each a row of the game's own (see ChoiceRow), lit at once by its mark when the hand or the keys
-// are on it; a kept game that could not be opened is said under them in a plain line. Any key or touch skips
-// straight to the way in.
-// One who asks for less motion is shown it at once. Nothing here says how a country is made; a save brought from
-// elsewhere, the encyclopedia and the build are Options'; the campaigns for testing are the address's (?campaign=),
-// no list of the title's. The names shown are the game's and the studio's (src/presentation/identity.ts).
+// legible foreground over a deeper, more complex, subtly moving background"). Once a session the studio's stab, the
+// prismatic wizard (Ident), plays and goes out to the dark; then the title is simply there, whole, at once: its name,
+// its rows and its rail never one before another and never faded up (the owner's play, 30 November, night: "I saw
+// options before the rest of the UI faded in … animation should be sparing and transparency double so — fine to fade
+// the painting from black"; OR-4852), and only the embers come up out of the dark behind it. The title is the engine's
+// page (OpeningPages.title, OR-382), drawn in the one frame as any page is: the embers its backdrop, in the frame's
+// menu column the game's name, small (OR-501), over its two rows, New Game and Continue where a kept game can be
+// taken up (OR-4850: "New and Continue should be the stars of the show"), each a row of the game's own (see ChoiceRow),
+// lit at once by its mark when the hand or the keys are on it; a kept game that could not be opened said under them in
+// a plain line; and on the rail at the corner, where a player's book sits in play, the engine's two quiet marks, Options
+// (a hammer) and the encyclopedia (a book). Any key or touch skips the stab straight to the way in.
+// One who asks for less motion is shown the title at once. Nothing here says how a country is made; a save brought
+// from elsewhere is Options'; the campaigns for testing are the address's (?campaign=), no list of the title's. The
+// names shown are the game's (src/presentation/identity.ts).
 export class TitlePage {
   static View({ app }: { app: ReaderApp }) {
     const s = app.state, query = app.props.query;
-    const named = Identity.named(query), [beat, skip] = TitlePage.useBeat(query.has('ident') || query.has('studio'));
+    const named = Identity.named(query), [beat, skip] = TitlePage.useBeat(query.has('ident'));
     // The title is the engine's page (OpeningPages.title, OR-382): its rows, its heading and its backdrop.
     const page = OpeningPages.title(app.opening.kept()), first = page.chosen, [active, activate] = useState(first);
     // The way the hand or the keys are on, marked at once by the reticule, the one sign of focus; the sky is still.
@@ -45,9 +49,9 @@ export class TitlePage {
     const over = s.phase === 'begin' || s.phase === 'closed' || s.phase === 'game', asked = over ? BeginMenu.page(app) : page;
     return <PageFrame.View kind="title" className={`opening title-page beat-${beat}`}
       attrs={{ 'data-mode': over ? s.phase : 'title' }}
-      body="title-main" hidden={beat === 'ident' || beat === 'dark'}
+      body="title-main" hidden={beat === 'ident'}
       backdrop={beat !== 'ident' ? asked.hints.backdrop : undefined}
-      background={beat === 'ident' && !TitlePage.early() && <Ident.View studio={named.studio} game={named.game} />}
+      background={beat === 'ident' && !TitlePage.early() && <Ident.View game={named.game} />}
       // No hero (OR-501, the owner, 24 November: "it doesn't need a huge 'Westernesse'"): the game's name, the page's
       // heading, small in the frame's own type at the head of the ways in, at the hard right, the studio's emblem
       // beside it and the page's line under it (OR-529); the embers keep the space. How a new game begins asks in its place (BeginMenu), the name not kept over it.
@@ -57,30 +61,27 @@ export class TitlePage {
         {page.line && <p className="title-line">{page.line}</p>}
         <ul>{page.rows.map(row => <li key={row.id}>{TitlePage.row(app, row, item)}</li>)}</ul>
         {page.told && <p className="title-told" data-id="refused" role="status">{page.told}</p>}
-        {/* The encyclopedia, a quiet book link under the rows (OR-2514): the engine's row, sending its act, never a row. */}
-        {page.book && TitlePage.book(app, page.book, item)}
       </nav>}
+      // The engine's rail (OpeningPages.rail): Options and the encyclopedia, marks at the corner, never rows.
+      rail={!over && page.rail?.length ? <nav className="title-rail" aria-label="Options and the encyclopedia">
+        {page.rail.map(row => TitlePage.mark(app, row, item))}</nav> : undefined}
       over={<>{beat === 'ident' && <TitlePage.Skip skip={skip} />}
         <Toast.View app={app} /></>} />;
   }
-  // A row of the title's page as the engine gives it: the ways in, Options and Quit, each sending its act (PageActs);
-  // what each does said to a pointer and a reader only, never a line of its own.
+  // A row of the title's page as the engine gives it, a way in, sending its act (PageActs); what it does said to a
+  // pointer and a reader only, never a line of its own.
   static row(app: ReaderApp, row: PageRow, item: (way: string) => Record<string, unknown>) {
     const own = { ...item(row.id), ...row.said ? { 'aria-label': row.said } : {} };
     return <ChoiceRow.Button className="way-in" data={{ action: row.id }} label={row.label}
       plain={row.every ? 'every' : 'neutral'} own={{ ...PressGuard.once(PageActs.take(app, row)), ...own }} />;
   }
-  // The title's quiet book link (OpeningPages.book): its small open book and its words, dim, the ivory under the hand.
-  static book(app: ReaderApp, row: PageRow, item: (way: string) => Record<string, unknown>) {
-    return <button type="button" className="title-book" data-control="book-link" data-action={row.id} {...item(row.id)}
-      {...row.said ? { 'aria-label': row.said } : {}} {...PressGuard.once(PageActs.take(app, row))}>
-      <TitlePage.Book />{row.label}</button>;
-  }
-  // A small book, open, in the words' ink: the link's mark.
-  static Book() {
-    return <svg className="title-book-mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-      <path d="M8 4.2C6.4 3 4.2 2.6 1.5 2.8v9.4c2.7-.2 4.9.2 6.5 1.4 1.6-1.2 3.8-1.6 6.5-1.4V2.8C11.8 2.6 9.6 3 8 4.2zM8 4.2v9.4" />
-    </svg>;
+  // A mark of the title's rail (OpeningPages.rail): the engine's row drawn as play's rail draws its book, its emblem in
+  // a quiet round, its words said to a pointer and a reader, sending its act. Neutral: it is no opportunity.
+  static mark(app: ReaderApp, row: PageRow, item: (way: string) => Record<string, unknown>) {
+    return <button type="button" key={row.id} className="rail-mark title-mark" data-control="title-mark"
+      data-action={row.id} {...item(row.id)} aria-label={row.said ?? row.label}
+      {...PressGuard.once(PageActs.take(app, row))}>
+      {row.glyph && <Glyphs.View id={row.glyph} className="rail-glyph" />}</button>;
   }
   static focus(way: string) {
     if (!document.activeElement || document.activeElement === document.body) {
@@ -89,12 +90,12 @@ export class TitlePage {
   }
   // The title's embers (see Embers), by its old name: what the specs and the loading page draw.
   static readonly Motes = Embers.View;
-  // How long the title takes to come up.
-  static readonly reveal = 3200;
-  // Where the opening has got to: the ident once a session (and when the address asks, ?ident or ?studio=), then
-  // black, then the title coming up; skipped by any key or touch, and never shown to one who asks for less motion or
-  // to automation. Coming back to the title within the page (from Options) it is simply there. The key or touch that
-  // skips does nothing else: the ways in are under a finger before they are seen (Begin's row is the menu's width,
+  // How long the embers take to come up behind the title (the title itself is there at once).
+  static readonly reveal = 2600;
+  // Where the opening has got to: the stab once a session (and when the address asks, ?ident), going out to the
+  // dark, then the title, there at once, its embers coming up behind it; skipped by any key or touch, and never shown
+  // to one who asks for less motion or to automation. Coming back to the title within the page (from Options) it is
+  // simply there. The key or touch that skips does nothing else: the ways in are under a finger before they are seen (Begin's row is the menu's width,
   // just below the screen's middle, where a thumb falls), and a touch's click comes after its pointerdown whatever
   // that pointerdown's handler does, so the click is swallowed too (TitlePage.swallow).
   static useBeat(asked: boolean): [Beat, () => void] {
@@ -107,8 +108,8 @@ export class TitlePage {
       // what is left of it, by its own animation's clock, not the whole again (and never by the page's age: on a slow
       // or cold load it was painted a second or more after the page began, and the title had cut it short).
       const left = TitlePage.left();
-      const next: Record<Beat, [Beat, number]> = { ident: ['dark', left], dark: ['reveal', 400],
-        reveal: ['ready', TitlePage.reveal], ready: ['ready', 0] };
+      const next: Record<Beat, [Beat, number]> = { ident: ['reveal', left], reveal: ['ready', TitlePage.reveal],
+        ready: ['ready', 0] };
       const [to, after] = next[beat], timer = setTimeout(() => go(to), after);
       // A touch on a way in already coming up (the reveal) is that way, at once (the owner, 6 November: New Game in
       // one click); anything else only brings the ways in.

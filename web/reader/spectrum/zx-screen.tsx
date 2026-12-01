@@ -31,6 +31,10 @@ export type ZxKind = 'scene' | 'talk' | 'trade' | 'fight' | 'page' | 'book' | (s
 // short: the name said short, where a line is too narrow for it whole (a quality's, the engine's: STR).
 export interface ZxGauge { id: string; name: string; value: string; bar?: number; kind?: string; short?: string }
 export interface ZxPicture { src: string; focus?: number; across?: number; sitter?: boolean }
+// A mark of the page's rail (the title's Options and encyclopedia, OR-4850): the engine's row, drawn in the console
+// line by its emblem as the machine would draw it, one cell of eight by eight (ZxScreen.udg), its words said to a
+// pointer and a reader.
+export interface ZxMark { id: string; label: string; said?: string; glyph?: string; go: () => void }
 export interface ZxParts {
   kind: ZxKind;
   // What the screen is: its light, its armed row and its page are let go when this changes.
@@ -54,6 +58,8 @@ export interface ZxParts {
   // drawn as they are and never paged again by the frame (OR-2542, OR-2844: two More… rows on one screen).
   paged?: boolean;
   back?: () => void;
+  // The page's rail (the title's): marks in the console line, by the diamond.
+  rail?: ZxMark[];
   // What the engine hints stands behind the page (PageHints.backdrop): the embers drawn in the Spectrum's dress where
   // it is 'embers' (ZxEmbers, OR-4490); any other, the black paper.
   backdrop?: Backdrop;
@@ -104,6 +110,7 @@ export class ZxScreen {
         ? <ZxField.View grid={grid} field={parts.field} {...aimed ? { aimed } : {}}>{text}{menu}</ZxField.View>
         : <ZxScreen.Box grid={grid} pictured={!!parts.picture}>{text}{menu}</ZxScreen.Box>}
       <p className="zx-console" data-region="console"><span className="zx-console-line">{useContext(ZxConsole.Line)}</span>
+        {parts.rail?.map(m => <ZxScreen.Mark key={m.id} mark={m} />)}
         <ZxScreen.Game phone={grid.phone} /></p>
       <ZxScreen.Diamond parts={parts} say={say} />
     </div>;
@@ -115,6 +122,25 @@ export class ZxScreen {
     return <button type="button" className="zx-game" data-control="game-mark" data-action="game"
       {...mark.said ? { 'aria-label': mark.said } : {}} onClick={mark.go}>
       {phone ? mark.label.toUpperCase() : `ESC ${mark.label.toUpperCase()}`}</button>;
+  }
+  // A mark of the rail: its emblem a cell of the machine's own graphics (a UDG: ZxScreen.udg), in the dim ink, bright
+  // under the hand or the keys; its words said to a pointer and a reader.
+  private static Mark({ mark }: { mark: ZxMark }) {
+    const cell = mark.glyph ? ZxScreen.udg[mark.glyph] : undefined;
+    return <button type="button" className="zx-mark" data-control="title-mark" data-action={mark.id}
+      aria-label={mark.said ?? mark.label} onClick={mark.go}>
+      {cell ? <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
+        <path d={ZxScreen.cells(cell)} /></svg> : mark.label.toUpperCase()}</button>;
+  }
+  // The rail's emblems as the machine draws them, a character cell of eight rows of eight pixels each (# lit): the
+  // book open, its two pages meeting at the spine; the hammer from the side, its face at the left of its head, its
+  // claw split at the right, its handle under it.
+  static readonly udg: Readonly<Record<string, readonly string[]>> = {
+    the_book: ['........', '.##..##.', '###..###', '###..###', '###..###', '###..###', '.######.', '........'],
+    the_tools: ['........', '#####.#.', '######..', '#####.#.', '..##....', '..##....', '..##....', '..##....'] };
+  // A cell's lit pixels as one path of unit squares.
+  static cells(rows: readonly string[]): string {
+    return rows.flatMap((r, y) => [...r].map((c, x) => c === '#' ? `M${x} ${y}h1v1h-1z` : '')).join('');
   }
   // The words: the title, the lines, the gauges and what the template lays out, and what is under way.
   private static Words({ parts, grid }: { parts: ZxParts; grid: ZxGrid }) {

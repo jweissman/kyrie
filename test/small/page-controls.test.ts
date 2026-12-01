@@ -43,9 +43,9 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/toast.tsx': [['dismiss', 'notice']],
   'web/reader/oracle-mark.tsx': [['oracle', 'developer'], ['oracle-copy', 'developer']],
   'web/reader/game-mark.tsx': [['game-mark', 'way out']],
-  // The encyclopedia's quiet book link under the title's four (OpeningPages.book, OR-2514): the engine's row with its
-  // own act, drawn as the owner asked, a link and not a fifth row.
-  'web/reader/title-page.tsx': [['skip', 'before play'], ['book-link', 'before play']],
+  // The title's rail (OpeningPages.rail, OR-4850): Options and the encyclopedia, the engine's rows with their own acts,
+  // drawn as the owner asked, marks at the corner and never rows.
+  'web/reader/title-page.tsx': [['skip', 'before play'], ['title-mark', 'before play']],
   // The encyclopedia's four cards in the frame (BookPages, OR-2514): the engine's rows its hint holds up as cards.
   'web/reader/book-page.tsx': [['book-card', 'before play']],
   'web/reader/campaign-page.tsx': [['back-to-title', 'before play'], ['campaign', 'before play']],
@@ -63,9 +63,8 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/stage/wayfinder.tsx': [['way-row', 'unreached']],
   // The Spectrum's (OR-2222): its one row, every engine row drawn by it, and its diamond, the lens's mark.
   'web/reader/spectrum/zx-rows.tsx': [['zx-row', 'row']],
-  'web/reader/spectrum/zx-screen.tsx': [['diamond', 'lens'], ['game-mark', 'way out']],
-  // The Spectrum's title's quiet book link (OpeningPages.book, OR-2514), under its rows and never one of them.
-  'web/reader/spectrum/zx-pages.tsx': [['zx-quiet', 'before play']],
+  // And the title's rail's marks in its console line (OpeningPages.rail, OR-4850), never rows.
+  'web/reader/spectrum/zx-screen.tsx': [['title-mark', 'before play'], ['diamond', 'lens'], ['game-mark', 'way out']],
 };
 // The rows of the one row that are no engine choice of their own, by kind (data.action, else the data's first key),
 // file by file: the menu's turns (a page, a focus, out of one, a kind of move opened), a talk's Trade, the map's

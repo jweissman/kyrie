@@ -29,15 +29,15 @@ export class SheetWalks {
       await page.keyboard.down('Enter'); await page.waitForTimeout(900); await page.keyboard.up('Enter');
       await page.waitForSelector('[data-mode="begin"]');
     });
-    await cam.step('options', 'Options, on the folio', async () => {
+    await cam.step('options', 'Options, from the title\'s rail, on the folio', async () => {
       await page.keyboard.press('Escape');
-      await page.click('[data-action="options"]');
+      await page.click('.title-rail [data-action="options"]');
       await page.waitForSelector('[data-mode="options"]');
     });
-    await cam.step('quit', 'Quit: the game put away', async () => {
+    await cam.step('encyclopedia', 'The encyclopedia, from the title\'s rail: its four', async () => {
       await page.click('.options-page [data-action="back"]');
-      await page.click('[data-action="quit"]');
-      await page.waitForSelector('[data-mode="closed"]');
+      await page.click('.title-rail [data-action="encyclopedia"]');
+      await page.waitForSelector('[data-action="peoples"]');
     });
     await page.close();
   }

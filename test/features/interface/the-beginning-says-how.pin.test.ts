@@ -80,8 +80,8 @@ describe('Interface › The beginning says how to go on', () => {
     const said: string[] = [], answers = ['1'];
     const input = { ask: async () => answers.shift() ?? null, close: () => undefined };
     const say = (line: string) => { said.push(line); };
-    await TerminalPlay.way(OpeningPages.title(kept), new TerminalCreation(input, say), say);
-    expect(said.filter(l => /^ {2}\d\. /.test(l)).length).toBe(OpeningPages.title(kept).rows.length);
+    await TerminalPlay.way(TerminalPlay.page(OpeningPages.title(kept)), new TerminalCreation(input, say));
+    expect(said.filter(l => /^ {2}\d\. /.test(l)).length).toBe(OpeningPages.title(kept).rows.length + 1);
     const waited: string[] = [];
     TerminalPlay.waiting(l => waited.push(l));
     expect(waited).toEqual([OpeningPages.waits]);

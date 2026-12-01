@@ -174,10 +174,12 @@
 .rail-mark.zx-diamond.tone-blue { color: #00FFFF; }
 .rail-mark.zx-diamond.tone-violet { color: #FF00FF; }
 .rail-mark.zx-diamond:focus-visible { background: var(--zx-ink); }
-/* The title's quiet book link (OpeningPages.book, OR-2514): words in the dim ink under the rows, bright under the hand;
-   no box, no key, never a row. */
-.zx-quiet { all: unset; box-sizing: border-box; display: block; margin: 0.5em 0 0 2ch; color: var(--zx-dim); cursor: pointer; }
-.zx-quiet:is(:hover, :focus-visible) { color: var(--zx-bright); }
+/* The title's rail (OpeningPages.rail, OR-4850): Options and the encyclopedia, each a cell of the machine's graphics in
+   the console line by the diamond, in the dim ink, bright under the hand or the keys; no box, never a row. */
+.zx-mark { all: unset; box-sizing: border-box; flex: none; display: grid; place-items: center; width: var(--zx-cell);
+  height: var(--zx-cell); margin-left: 1ch; color: var(--zx-dim); cursor: pointer; }
+.zx-mark svg { width: var(--zx-font); height: var(--zx-font); fill: currentColor; }
+.zx-mark:is(:hover, :focus-visible) { color: var(--zx-bright); }
 .zx-input { display: flex; gap: 1ch; color: var(--zx-bright); }
 .zx-input input { flex: 1; min-width: 0; font: inherit; color: var(--zx-bright); background: var(--zx-paper); border: 0;
   border-radius: 0; outline: none; caret-color: var(--zx-bright); padding: 0; }
@@ -187,8 +189,7 @@
   border-radius: 0; border: 0; opacity: 1; backdrop-filter: none; filter: none; }
 /* The KYR console (the owner, 29 November, late): its border one steady colour for the mood of the page, set once a
    page, never flashing or striped (ZxConsole.border); its status line the screen's bottom row of cells (the machine,
-   the page, the hour), the diamond at its right end; its boot, once a visit, the screen dark and then lit, the maker's
-   name and the ROM's line. Ours, never Sinclair's. */
+   the page, the hour), the diamond at its right end. Ours, never Sinclair's. */
 .zx-app[data-border="black"] { background: #000000; }
 .zx-app[data-border="blue"] { background: #0000D7; }
 .zx-app[data-border="red"] { background: #D70000; }
@@ -211,22 +212,3 @@
 .zx-game { all: unset; box-sizing: border-box; flex: none; margin-left: 1ch; color: var(--zx-dim); cursor: pointer;
   white-space: nowrap; }
 .zx-game:is(:hover, :focus-visible) { color: var(--zx-bright); }
-.zx-boot .zx { width: calc(100% - 32px); height: calc(100% - 32px); font-size: 16px; display: grid;
-  grid-template-rows: 1fr auto; place-items: center; padding-bottom: 16px; box-sizing: border-box; }
-.zx-boot .zx-maker { margin: 0; color: var(--zx-bright); letter-spacing: 0; font-size: 32px; min-height: 32px; }
-/* The studio's stab (OR-3056), mono's ident in the machine's own (an instrument, as mono's is: its tones are the
-   Atlas's indicator's, never words'): the indicator a column of whole cells, a band of each tone risen a cell at a
-   time, the diamond's four facets a row of cells at its tip lit one after another, the name typed under it; then the
-   game's figure. Steady colours, whole steps. */
-.zx-stab { display: grid; justify-items: center; align-content: center; gap: 16px; }
-.zx-stab-upright { display: grid; grid-auto-rows: 32px; width: 32px; }
-.zx-stab-tip { display: grid; grid-template-columns: repeat(4, 16px); gap: 0 8px; height: 16px; }
-.ident .zx-band { display: block; width: 32px; height: 32px; background: #000000; }
-.ident .zx-facet { display: block; width: 16px; height: 16px; background: #000000; }
-.ident :is(.zx-band, .zx-facet).tone-gold { background: #FFFF00; }
-.ident :is(.zx-band, .zx-facet).tone-red { background: #FF0000; }
-.ident :is(.zx-band, .zx-facet).tone-green { background: #00FF00; }
-.ident :is(.zx-band, .zx-facet).tone-blue { background: #00FFFF; }
-.ident .zx-band.tone-violet { background: #FF00FF; }
-.zx-stab-figure { width: 128px; height: 128px; image-rendering: pixelated; image-rendering: crisp-edges; }
-.zx-boot .zx-rom { margin: 0; color: var(--zx-ink); }

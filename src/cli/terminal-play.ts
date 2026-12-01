@@ -17,18 +17,19 @@ import { Terminal } from './terminal';
 // The terminal's title (bin/kyrie adventure with no world named): the engine's title page (OpeningPages.title,
 // OR-382), its rows asked as numbered lines where there is more than one way in. Continue takes up the game kept in the
 // terminal's slot while it is going; New Game asks how a new life begins and, where a country is kept, in which world
-// (its own, by its seed, or one drawn from a fresh seed), Back there coming to the title again; Quit ends the game
-// here, kept as it is. With nothing kept, a new life begins at once. A kept game that cannot be opened is said plainly,
+// (its own, by its seed, or one drawn from a fresh seed), Back there coming to the title again; Quit, the terminal's
+// own way out (the browser's title has none: OR-4850), ends the game here, kept as it is. With nothing kept, a new life
+// begins at once. A kept game that cannot be opened is said plainly,
 // and not offered.
 export class TerminalPlay {
   static async main(all: string[], say: (line: string) => void = console.log): Promise<number> {
     const { input, ...played } = TerminalMode.play(all), { session, kept } = TerminalPlay.kept();
-    const page = OpeningPages.title(kept), creation = new TerminalCreation(input, say);
+    const page = TerminalPlay.page(OpeningPages.title(kept)), creation = new TerminalCreation(input, say);
     if (page.told) { say(page.told); }
     const host = new EngineHost(() => undefined);
     let begun: { rolled: boolean } | undefined;
     while (!begun) {
-      const way = (await TerminalPlay.way(page, creation, say)).kind;
+      const way = (await TerminalPlay.way(page, creation)).kind;
       if (way === 'quit') { input.close(); return 0; }
       if (way === 'continue' && session) {
         await Terminal.play(session, { input, ...played });
@@ -48,6 +49,11 @@ export class TerminalPlay {
     await Terminal.play(host.played!, { input, ...played });
     return 0;
   }
+  // The engine's title as the terminal asks it: its rows, and the terminal's own way out after them, which a browser's
+  // page has no use for (the owner, 30 November, night: Quit "makes little sense in a browser game").
+  static page(title: EnginePage): EnginePage { return { ...title, rows: [...title.rows, TerminalPlay.quit] }; }
+  static readonly quit: EnginePage['rows'][number] = { id: 'quit', label: 'Quit', said: 'Quit: put the game away, kept as it is',
+    act: { kind: 'quit' } };
   // The seed of a new life of the people asked (--people lizardfolk), begun at its own home; none where none is asked.
   static people(all: string[]): string | undefined {
     const i = all.indexOf('--people'), people = i >= 0 ? all[i + 1] : undefined;
@@ -59,24 +65,17 @@ export class TerminalPlay {
     const page = OpeningPages.waiting();
     if (page.waits) { say(page.waits); }
   }
-  // A way in, asked of the title's rows as the page draws them (OpeningPages.title, OR-382). Options are the page's
-  // (its letters, its dice, the encyclopedia, a book in a browser): taken here, where they are said, and the title
-  // asked again. A title of one way in (nothing kept: New Game, beside Quit) is that way, as the page's first row is.
-  // What is taken is the row's act (PageAct, OR-2410), never its id.
-  static async way(page: EnginePage, creation: TerminalCreation, say: (line: string) => void): Promise<PageAct> {
+  // A way in, asked of the title's rows as the page draws them (OpeningPages.title, OR-382), with the terminal's Quit.
+  // The title's rail (Options, the encyclopedia) is the page's, in a browser, and not asked here. A title of one way in
+  // (nothing kept: New Game, beside Quit) is that way, as the page's first row is. What is taken is the row's act
+  // (PageAct, OR-2410), never its id.
+  static async way(page: EnginePage, creation: TerminalCreation): Promise<PageAct> {
     if (!TerminalPlay.asks(page)) { return page.rows.find(r => r.id === page.chosen)!.act; }
-    for (;;) {
-      const act = (await creation.row(page)).act, apart = TerminalPlay.apart[act.kind];
-      if (!apart) { return act; }
-      say(apart);
-    }
+    return (await creation.row(page)).act;
   }
   static asks(page: EnginePage): boolean {
-    return page.rows.filter(r => !TerminalPlay.apart[r.act.kind] && r.act.kind !== 'quit').length > 1;
+    return page.rows.filter(r => r.act.kind !== 'quit').length > 1;
   }
-  static readonly apart: Partial<Record<PageAct['kind'], string>> = {
-    options: 'Options (the letters\' size, whether the dice are told, the encyclopedia) are the page\'s, in a browser '
-      + '(the encyclopedia at encyclopedia/index.html).' };
   // The game in the terminal's one slot, opened, and as the title knows it; none where there is none; where it cannot
   // be opened, refused, and why said on the title.
   static kept(store = TerminalSlots.store()): { session?: PlaySession; kept?: Kept } {

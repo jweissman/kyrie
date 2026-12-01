@@ -9,7 +9,7 @@ import type { BookLeaf } from './book-pages';
 // the engine telling the presentation layer what to do within a fixed, simple layout with different hints"): the
 // title, how a life begins and Options, each a question, its rows and its hints, for every client alike. The page
 // draws them in the one frame (the rows in its menu column), the terminal as numbered lines, and nothing on these
-// screens is a client's own: the title's Options and Quit are its rows, as the ways in are.
+// screens is a client's own: the title's Options and encyclopedia are its rail's marks, as the ways in are its rows.
 
 // What a client may draw a page with, and may leave: what stands behind it (the embers going up in the dark; the black
 // curtain with the embers before it, creation's; the dark alone; a country's painting), an instrument it is read
@@ -62,9 +62,9 @@ export interface EnginePage {
   // What a page that cannot yet go on says of it, plainly: that it waits, its row standing under it until it can be
   // taken (OR-2104).
   waits?: string;
-  // The title's quiet way into the encyclopedia (OR-2514): a row of the engine's with its own act, drawn apart from
-  // the page's rows and never one of them (its four stay four).
-  book?: PageRow;
+  // The page's rail (the title's: OpeningPages.rail): rows of the engine's, each with its own act and emblem, drawn as
+  // marks apart from the page's rows and never one of them.
+  rail?: readonly PageRow[];
   // A page of the encyclopedia, a page deep (a calling's: BookLeaf); and the row its way back is (Escape's).
   leaf?: BookLeaf; back?: string;
 }
@@ -98,26 +98,32 @@ export class OpeningPages {
   // (SiteBuild.early writes it in), not a copy of it.
   static readonly stabbed = (at: Starting): boolean => at.starting && !at.still
     && (at.asked || (!at.seen && !at.automation));
-  // The title: the core four and nothing else (the owner, 26 November, OR-1072: "I was even a little taken aback by how
-  // much complexity is creeping back into the title page"): New Game, Continue where a game is kept to continue,
-  // Options and Quit, in that order (OR-1683: New Game at the top; test/features/interface/title-four.pin holds it).
-  // What else it had offered has gone inside: the world a new life begins in is New Game's to ask, the encyclopedia
-  // is Options' row, and the campaigns for testing are the address's alone (?campaign=). The game's name its heading
-  // and its line under it, the embers behind it; and the encyclopedia, by a quiet book link under the rows, a row of
-  // its own act and never a fifth of them (OR-2514): in play it stays unearned until a library is stood in.
-  static readonly book: PageRow = { id: 'encyclopedia', label: 'The encyclopedia',
-    said: 'The encyclopedia: where to begin', act: { kind: 'book', at: 'four' } };
+  // The title: the ways in and nothing else (the owner's play, 30 November, night: "Title still has too many
+  // options … New and Continue should be the stars of the show"; OR-4850): New Game, and Continue where a game is kept
+  // to continue (OR-1683: New Game at the top). The core four of OR-1072 are two: Quit is gone, a browser's page
+  // having nothing to put away ("safe to remove it"; the terminal keeps its own way out, TerminalPlay.quit); and the
+  // encyclopedia and Options are no rows at all but the page's rail (OpeningPages.rail), where a player's book sits
+  // in play. What else the title might want goes inside New Game, or is the address's (?campaign=). The game's name
+  // its heading and its line under it, the embers behind it.
   static title(kept?: Kept): EnginePage {
     const step = FirstChoice.title(kept);
     return { id: 'title', ask: step.ask, chosen: step.chosen, hints: { backdrop: 'embers', heading: 'name' },
       line: Identity.line,
-      rows: [...step.cards.map(c => ({ id: c.id, label: c.name, said: c.said,
+      rows: step.cards.map(c => ({ id: c.id, label: c.name, said: c.said,
         act: c.id === 'begin' ? { kind: 'new' } as const : { kind: 'continue' } as const,
         ...c.id === 'begin' ? { every: true as const } : {} })),
-      { id: 'options', label: 'Options', act: { kind: 'options' } },
-      { id: 'quit', label: 'Quit', said: 'Quit: put the game away, kept as it is', act: { kind: 'quit' } }],
-      book: OpeningPages.book, ...step.told ? { told: step.told } : {} };
+      rail: OpeningPages.rail, ...step.told ? { told: step.told } : {} };
   }
+  // The title's rail (the owner, 30 November, night: "'Encyclopedia' shouldn't be a fake menu action item but just a
+  // book icon by itself, down near the Rail where the book normally is for a player … options could become a
+  // tool/hammer and live in the rail next to the book"): two quiet marks, each the engine's row with its own act and
+  // its emblem, drawn where play's rail stands (the book at the corner, the tools beside it) and never among the rows.
+  // In play the encyclopedia stays unearned until a library is stood in (OR-2514); Options there is the game's page's.
+  static readonly book: PageRow = { id: 'encyclopedia', label: 'The encyclopedia', glyph: 'the_book',
+    said: 'The encyclopedia: where to begin', act: { kind: 'book', at: 'four' } };
+  static readonly tools: PageRow = { id: 'options', label: 'Options', glyph: 'the_tools',
+    said: 'Options: the letters, the dice, the client, a save file', act: { kind: 'options' } };
+  static readonly rail: readonly PageRow[] = [OpeningPages.tools, OpeningPages.book];
   // New Game (FirstChoice.step): its question over its rows, over the embers; where a country is kept, which world.
   static begin(where: Where = {}): EnginePage {
     const step = FirstChoice.step(where);
