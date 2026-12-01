@@ -76,6 +76,14 @@
     "reeve_ruled": {
       "entity": "reeve_ruled",
       "role": "outcome"
+    },
+    "clerk": {
+      "entity": "clerk",
+      "role": "participant"
+    },
+    "book": {
+      "entity": "book",
+      "role": "capability"
     }
   },
   "optional": [

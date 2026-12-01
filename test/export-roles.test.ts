@@ -48,7 +48,7 @@ describe('typed exports', () => {
       .map(([name, ref]) => [name, gate.roles![name]!.type, exported[ref.split('.')[1]!]]))
       .toEqual([['forged', 'fact', 'fact'], ['freedword', 'fact', 'outcome'], ['drovedrowned', 'fact', 'fact'],
         ['clerkgone', 'fact', 'outcome'], ['clerkkept', 'fact', 'outcome'],
-        ['ruledword', 'fact', 'outcome']]);
+        ['ruledword', 'fact', 'outcome'], ['clerk', 'group', 'participant'], ['book', 'thing', 'capability']]);
     // And of the cold pans, installed before it (ST-04): the cut clear for the boat, and what came of the boat.
     const pans = ModuleExports.declared(Exporting.json('data/goings-on/iscoed-pans/module.json').exports);
     expect(Object.entries(imports).filter(([, ref]) => ref.startsWith('pans.'))

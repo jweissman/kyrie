@@ -23,7 +23,9 @@
     "saltwhole",
     "saltshared",
     "saltlost",
-    "cutclear"
+    "cutclear",
+    "clerk",
+    "book"
   ],
   "roles": {
     "party": {
@@ -73,6 +75,12 @@
     },
     "cutclear": {
       "type": "fact"
+    },
+    "clerk": {
+      "type": "group"
+    },
+    "book": {
+      "type": "thing"
     }
   },
   "exports": {

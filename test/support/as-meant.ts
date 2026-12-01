@@ -6,7 +6,8 @@ import { RunnerFind } from './runner-find';
 // owner, 19 November). A line is its act's id, as the play sent it; where the world has more in it than when it was
 // played, the same act can stand one step further off:
 // - a question to someone (a Topic) no longer led on its own row is asked by turning to them first ("Ask the agent
-//   about the king-barrow", once the hand on the green was led before it);
+//   about the king-barrow", once the hand on the green was led before it), and talking to someone whose talk is now
+//   led for an act is turning to them;
 // - a way taken that something dangerous now lies on (the culvert's foul air, the cutting's cracked roof) is taken
 //   at its risk, the one who sent the play going first, as the play took that way.
 // - a fight the play's own blows ended that its lines no longer end (the corn-store's buck, the SRD's dire rat since
@@ -45,6 +46,10 @@ export class AsMeant {
   private static ways(r: Runner, act: string): string[][] {
     const c = r.session.campaign, topic = c.module.actions.find(a => a.id === act && a.topic);
     if (topic?.speaker) { return [[`talk:${topic.speaker}`, act], [`talk_to(${topic.speaker})`, act]]; }
+    // Talk to someone whose talk the four now lead for an act of theirs (a telling that moves them: CL-31): turned
+    // to, as the page turns to them, the talk:<person> the runner names for it.
+    const who = /^talk_to\((.+)\)$/.exec(act)?.[1];
+    if (who) { return [[`talk:${who}`]]; }
     const way = /^go\(([^,]+),([^)]+)\)$/.exec(act)?.[1];
     if (!way) { return []; }
     const traps = c.world.relatedTo('on', way).map(x => x.args[0]!);

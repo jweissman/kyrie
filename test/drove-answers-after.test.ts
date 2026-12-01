@@ -39,11 +39,12 @@ describe('the held drove, answering after', () => {
       // Back on the landing in the morning: Owain at his halter, the second return.
       const second = await After.act(r, 'go(drove__pens_gate,region__s1_green)');
       expect(second).toContain('Owain sits on the edge of the trough, mending a halter');
-      const reeve = await After.act(r, 'gate__reeve#talk');
-      expect(reeve).toContain("'Mardle says his count was wrong. He did not say how you knew.'");
-      expect(await After.take(r, /Tell the reeve how Mardle counts the droves/)).toContain('Third drove this year');
+      // Her talk is led with the telling now (CL-31, OR-5170: it moves her to have the book off Mardle), its row the
+      // telling itself, which greets no one (PutQuestions): what she had heard is said in her greeting where her talk
+      // is opened unled, until told.
+      expect(await After.act(r, 'gate__reeve#talk')).toContain('Third drove this year');
       await After.take(r, /^Take your leave/);
-      expect(await After.act(r, 'gate__reeve#talk')).not.toContain('He did not say how you knew');
+      expect(await After.act(r, 'talk:gate__reeve')).not.toContain('He did not say how you knew');
       await After.take(r, /^Take your leave/);
       // Away at the pens until after noon, and until dusk, and back: something else each time.
       const hour = () => journey.session.campaign.world.number(ModuleWriter.call('hour', 'clock'));

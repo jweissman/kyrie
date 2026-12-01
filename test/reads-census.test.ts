@@ -50,7 +50,10 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // net nine more; what is woken and asked again only for the part held on falls 8,525 -> 7,379. The groundings and
 // what held unchanged.
 // Both over main (1 December): rules 4,142, the seam's +8 on OR-1700's 4,134; retested 7,293.
-const kept = { rules: 4142, held: 601, groundings: 3438, nothing: 2950, unmet: 2439, attackUnmet: 36 };
+// consequence-1201 (OR-5170): rules 4,134 -> 4,138, the Rì's book's custody read where the drove's waterfront and
+// the sea-gate's prowling answer it, and the reeve's rule that has it off Mardle, each woken as the walk writes.
+// Both over main (1 December): 4,142 + the custody's 4 = 4,146.
+const kept = { rules: 4146, held: 601, groundings: 3438, nothing: 2950, unmet: 2439, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

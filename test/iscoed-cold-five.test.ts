@@ -161,7 +161,9 @@ describe('the drove road, after the fourth cold play', () => {
     // leads), and under his talk where it is not: talked to first where that is offered.
     await r.ask(JSON.stringify({ act: 'talk_to(drove__owain)' }));
     expect(text(await ask('drove__owain_after'))).toContain('Go home with Bran');
-    await ask('talk_to(gate__reeve)');
+    // Turned to as the page turns to her (talk:): the telling of Mardle's count is what the four lead her talk with
+    // now (CL-31, OR-5170), so the bare talk_to is not an act of its own.
+    await ask('talk:gate__reeve');
     expect(text(await ask('gate__reeve_gate'))).toContain('with the sea running under it like a mill-race');
   }, 180000);
   // CL-35's 16: the cellar's rats dead and how they came up not found, "and find where they get in" had dropped out of

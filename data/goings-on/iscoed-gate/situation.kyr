@@ -31,9 +31,10 @@ Module gate "The last sea-gate" {
   Person reeve "Reeve Annis Talfryn" at green { Role "the reeve of Iscoed, who keeps the march and the sea-gates for the Rì". Pronouns she. Peaceable. Manner grim.
     // Bran let out quietly at the counter, not before her: she has heard, and says so to the one who did it, until told
     // how (the drove-response audit's still-open, CL-32).
-    Greets "The reeve looks up. 'The Brynach man is out,' she says. 'Mardle says his count was wrong. He did not say how you knew.'" when knows(party, freedword) and not knows(party, ruledword) and not knows(party, clerkkept) and not knows(party, clerkgone) and not mardleTold(party).
-    Greets "The reeve looks up. 'Twelve crowns, Mardle tells me,' she says. 'I would sooner have heard it from you.'" when knows(party, clerkkept) and not mardleTold(party).
-    Greets "The reeve looks up. 'Mardle is packing his house,' she says. 'I hear you read his book for him.' She nearly smiles." when knows(party, clerkgone) and not knows(party, ruledword) and not mardleTold(party). }
+    Greets "The reeve looks up. 'The Brynach man is out,' she says. 'Mardle says his count was wrong. He did not say how you knew.'" when knows(party, freedword) and not knows(party, ruledword) and not knows(party, clerkkept) and not knows(party, clerkgone) and keeps(clerk, book).
+    Greets "The reeve looks up. 'Twelve crowns, Mardle tells me,' she says. 'I would sooner have heard it from you.'" when knows(party, clerkkept) and keeps(clerk, book).
+    Greets "The reeve looks up. 'Mardle is packing his house,' she says. 'I hear you read his book for him.' She nearly smiles." when knows(party, clerkgone) and not knows(party, ruledword) and keeps(clerk, book).
+    Greets "The reeve looks up from Mardle's tally-book, open on the table before her. 'Third drove this year,' she says, and turns a page." when keeps(reeve, book). }
   Thing notice "the reeve's notice" at green {
     State posted "A notice in a clerk's hand is nailed to the post by the well: THE SEA-GATE AT GATESEND IS TO BE MENDED BEFORE THE SPRING TIDE. THIRTY CROWNS OF THE REEVE TO WHOEVER MENDS IT. A. TALFRYN, REEVE.".
   }
@@ -139,10 +140,17 @@ Module gate "The last sea-gate" {
   // herself, on the green (ruledword: ST-02's collision).
   Entity drovedrowned: fact "The drowned four". Entity forged: fact "The count written over". Entity freedword: fact "Bran out".
   Entity clerkgone: fact "Mardle shown up". Entity clerkkept: fact "Mardle paid off". Entity ruledword: fact "Ruled before the reeve".
-  Relation mardleTold(group).
-  Topic reeve_mardle with reeve "Tell the reeve how Mardle counts the droves" when knows(actor, freedword) and (knows(actor, drovedrowned) or knows(actor, forged)) and not knows(actor, ruledword) and not mardleTold(actor) once {
-    Says "The reeve hears it out without a word. 'Third drove this year,' she says at last. 'I had wondered why the Brynach men stopped selling here.' She writes something on her tablet and underlines it. 'He keeps the Rì's book, and I keep the Rì's march. I will have the book off him by the quarter-day.'".
-    On discuss { Assert mardleTold(actor). }
+  // Told, she means to have the Rì's book off him (covets: the shared rules' word for a power that wants a thing kept
+  // by another), and her rule has it: its custody (keeps) passes to her, which the drove's Mardle and the waterfront
+  // answer, and Ifan's boat at the gate (OR-5170; CL-31 infers the telling from this, and leads with it). The company's
+  // own flag of having told her (mardleTold) had been all it wrote, and nothing of the world read it.
+  Entity clerk: group "Mardle". Entity book: thing "Mardle's tally-book".
+  Topic reeve_mardle with reeve "Tell the reeve how Mardle counts the droves" when knows(actor, freedword) and (knows(actor, drovedrowned) or knows(actor, forged)) and not knows(actor, ruledword) and keeps(clerk, book) and not covets(reeve, book) once {
+    Says "The reeve hears it out without a word. 'Third drove this year,' she says at last. 'I had wondered why the Brynach men stopped selling here.' She writes something on her tablet and underlines it. 'He keeps the Rì's book, and I keep the Rì's march.' She sends the customs-man at the door down to the counter for it.".
+    On discuss { Assert covets(reeve, book). }
+  }
+  Rule reeve_has_book when covets(reeve, book) and not keeps(reeve, book) says "The customs-man comes back up from the counter with Mardle's tally-book under his arm, and the reeve opens it on the table before her." {
+    Retract covets(reeve, book). Retract keeps(clerk, book). Assert keeps(reeve, book).
   }
   // Shown the sawn pin, she comes out to the gate herself, and is there when Ifan's boat comes (ST-03's collision).
   Relation reeveWarned(group). Relation reeveSaw(group).
@@ -313,9 +321,9 @@ Module gate "The last sea-gate" {
   Rule prowling when not mended(party) and not flooded(party) and not prowled(party) and watch(clock) >= 288 says "Word from {hamlet}: someone was in the Wardens' gatehouse in the night. The ratchet ring is greased, and wet boot-prints go to the well." { Assert prowled(party). }
   // How Bran was got out reaches the gate (ST-04): with Mardle gone the smugglers have lost the one they paid, and are at
   // the gatehouse a day sooner; with Mardle paid, he has sent Ifan word the company is coming.
-  Rule prowling_early when knows(party, clerkgone) and not mended(party) and not flooded(party) and not prowled(party) and watch(clock) >= 144 says "Word from {hamlet}: someone was in the Wardens' gatehouse in the night, and not careful about it. The ratchet ring is greased, the floor is wet to the well, and a pry-bar has been left by the windlass." { Assert prowled(party). }
+  Rule prowling_early when (knows(party, clerkgone) or not keeps(clerk, book)) and not mended(party) and not flooded(party) and not prowled(party) and watch(clock) >= 144 says "Word from {hamlet}: someone was in the Wardens' gatehouse in the night, and not careful about it. The ratchet ring is greased, the floor is wet to the well, and a pry-bar has been left by the windlass." { Assert prowled(party). }
   Rule ifan_warned when knows(party, clerkkept) and ifanAsked(party) and not ifanSaid(party) says "'The clerk at {town} sent word you'd be along,' Ifan adds, still not looking up. 'Said you were the paying kind.'" { Assert ifanSaid(party). }
-  Rule ifan_unpaid when knows(party, clerkgone) and ifanHeard(party) and not ifanSaid(party) says "'And Mardle's gone,' says Ifan. 'There was a man at the customs-house who could be talked to. You saw to that. So now it is the gate, or it is nothing.'" { Assert ifanSaid(party). }
+  Rule ifan_unpaid when (knows(party, clerkgone) or not keeps(clerk, book)) and ifanHeard(party) and not ifanSaid(party) says "'And Mardle's gone,' says Ifan. 'There was a man at the customs-house who could be talked to. You saw to that. So now it is the gate, or it is nothing.'" { Assert ifanSaid(party). }
   Rule cursing when not mended(party) and not flooded(party) and prowled(party) and not cursed(party) and watch(clock) >= 576 says "The eel-men of {hamlet} will not go near the gatehouse now. Someone has told them a drowned warden walks the sea-bank at night, and Ifan Rhys tells it loudest." { Assert cursed(party). }
   // The crisis's two choices are made about the boat under the gate, where the scene's four are chosen (ST-03): as his,
   // beside his talk, they had been had only by talking to him (CL-54's opener).

@@ -33,7 +33,9 @@
         "saltwhole": "pans.salt_whole",
         "saltshared": "pans.salt_shared",
         "saltlost": "pans.salt_lost",
-        "cutclear": "pans.cut_clear"
+        "cutclear": "pans.cut_clear",
+        "clerk": "drove.clerk",
+        "book": "drove.book"
       }
     }
   ],

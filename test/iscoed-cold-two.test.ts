@@ -42,7 +42,7 @@ describe('the drove road, after the second cold play', () => {
       await j.play('Tell Mardle the four bullocks are in the Rhyne');
       expect(j.latest).toMatch(/Say Bran ap Ifor sent you/);
       await j.play('To the landing', 'Tell the reeve how Mardle counts the droves');
-      expect(j.latest).toMatch(/I will have the book off him/);
+      expect(j.latest).toMatch(/sends the customs-man at the door down to the counter for it/);
     }, 180000);
   it('hears of a rival company beaten to its prize coming back with nothing', () => {
     const source = RegionWriter.source(WorldAssembler.region('a1', [0, 0]), null, {}, CanonVocabulary.context());
