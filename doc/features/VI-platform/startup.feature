@@ -299,5 +299,23 @@ Feature: Start-up and loading
       4. Next: step 3 · 30 Nov, seam2: the country kept by a player's starts, never the process (CountryCache an
       instance, EngineStarts.countries; test/country-kept, test/country-lives), the crossings counted with a ratchet
       (test/small/start-crossings: five open, the letter moved); Play to the first act measured 2.5 to 3.8 s on a prepared country, unmet
-      (start-seam.md)
+      (start-seam.md) · 1 Dec, start2-1201: the kits that name nothing of the company's part installed with the
+      country; the region module's files and the kits' composition kept with it for a company like one before; the
+      first look finding people by id; a player's start handed its campaign uncopied. Play to the first act 1,099 to
+      1,460 ms on iscoed and kite (met); the company installed 575 to 737 (OR-4970) and the first frame 308 to 345,
+      unmet (start-seam.md)
+    When: M22-beta, startup
+
+  @OR-4970 @P2 @requirement
+  Scenario: A life taken up into a prepared country installs its company in 0.6 to 0.7 s, over the 0.5 s budget
+    Wanted: A life taken up into a prepared country installs its company in 0.6 to 0.7 s, over the 0.5 s budget
+      (start2-1201, 1 Dec, iscoed and kite, the first and second lives after the country: 575 to 737 ms). What is left
+      (CPU profile, start-seam.md): the company's part compiled and joined again for every life (about 260 ms, its
+      text the same for a company like one before), every actor's facts projected again at the last install because
+      the module grew (Projection.dirty reads a changed module as all changed: 140 to 200 ms), the joined whole
+      checked again (80 to 110 ms), the country copied as it is taken up (40 to 56 ms). Wanted: the part's compiled
+      draft kept with the country for a company like one before, and the projection after an install reading again
+      only the actors the installed modules can change; proved by test/country-kept and the start's play oracle
+      | start2-1201, 1 Dec
+    Status: open (1 Dec)
     When: M22-beta, startup

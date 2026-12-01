@@ -210,3 +210,76 @@ origin; the machine at a load of 5 to 6, two other builders running; ms):
 taken up: sixteen installs (the company's part 300 to 400, the start's, and the kits, the tinker's master 220), the
 world written again for who comes (its lines taken up, its files hashed and the inn's count read), and the first
 frame's screen.
+
+## Who comes, installed after the country taken up (start2-1201, 1 December)
+
+**Measured first.** Headless through the page's engine, a created character with the wanderer's origin, the host idle
+before each Play, CPU-profiled over four lives after the country was prepared (iscoed, at seam2's head). Of a second
+life's Play to its first act (about 2.3 s busy), the three largest costs were:
+
+1. **The installs at Play,** 1.0 to 1.2 s: sixteen, of which thirteen were the frontier's kits (the raiders' four, the
+   toll, the price, the tinkers'), none naming anything of who comes, each a whole `Campaign.install`.
+2. **The world written again for who comes,** 0.5 s (kite 0.95): the company's part written again (the undertown
+   under a home, its outskirts: 127 ms, twice where the inn's count writes the country again), every kit placed again
+   against the country as written (every distance between its places: 164 ms), and the country's names drawn again
+   for each placement's people (91 ms).
+3. **The first frame,** 0.4 s: half of it who hangs in what painting (Sittings, the whole world's people once a world),
+   a third of that finding each person's entity by going through all 7,785.
+
+**Taken, largest first** (each its own commit, under a slice contract):
+
+- **The kits installed with the country** (`Composition.country`). Placed exactly as before, against the country and
+  its parts; installed with the country, before its first part, where their imports name nothing a part exports, nor
+  a kit that does. One kit stays at Play on iscoed: the tinker bound to a home outskirts' own practitioner for a life
+  begun in s1 (the outskirts are written for the home town alone, which the start decides). The CountryCache key holds
+  the kits it keeps (the requests before its boundary).
+- **The world written once for a country and a company like it** (`RegionWriter.written`, `RegionHeld`, through one
+  `CountryWritings` with the country's own lines): the region module's files kept whole by the keeping, by the
+  country as it stands and the company as written into it (size, contacts, coin, start; never who they are, which the
+  part does not hold: two lives of one origin write the same 188 KB part, byte for byte), with the paintings hung after
+  them; the kits' composition kept by those files' key, the seed and the entries (only the region and its part carry
+  an assembly note); the country's names drawn once while its settlements and reserved names stand.
+- **The first look at a world finds people by id** (`Sittings` through the module's `EntityIndex`), and a band's
+  temperament too (`CreatureFacts.temperament`, at every whole projection).
+- **A player's start is handed its campaign as assembled** (`LoadCache`'s `once`): the copy kept for a later load of
+  the same source was never asked for, a page's world being drawn into a source of its own and taken once.
+
+**Proved** against the seam's head (247ffdeeb), through one page engine: every origin on s0 and s4 and a custom build
+on each, an elf mage on iscoed and kite's wanderer, each first frame and fifteen gold-follower steps, and the golden
+walk's 59 lines: every frame, answer, world key and hour identical. What moves is the order the world holds the kits'
+entities, creatures and rules in (after the country's, before who comes), so a digest's creature hash and a
+checkpoint's order differ from the seam's; nothing played differs, and from the first slice on, every later one is
+identical to it, checkpoints included. The one kept trace a replay holds to its digests (test/fixtures/traces'
+wren-tower-climbed, kept from the browser) is kept anew for that order: replayed without them, each step's world key
+and hour is the one kept (the seam's head replays it to the very digests kept). Every world file of every origin on s0, s4, iscoed and kite and a custom build
+on each, written whole, under a keeping, and again under it (all kept): identical to the seam's, byte for byte.
+test/country-kept now asserts that none of wren's kits is installed again and nothing is placed again for a life
+whose company is like one kept.
+
+**Time** (ms; the first created life after the prepared country, then a second; the machine shared with another
+builder):
+
+| Stage | Target | iscoed, seam | iscoed, now | kite, seam | kite, now |
+|---|---|---|---|---|---|
+| a cold country prepared on its own (a fresh process, its first life, to the first frame) | | 7,976 | 6,990 | 10,520 | 8,932 |
+| the world written for who comes | | 584 · 483 | 49 · 50 | 1,026 · 917 | 105 · 124 |
+| prepared country → company installed | < 500 | 1,151 · 1,035 | 654 · 575 | 1,299 · 1,197 | 737 · 682 |
+| company installed → first frame | < 300 | 434 · 440 | 345 · 332 | 391 · 370 | 339 · 308 |
+| Play → first act | < 1,500 | 2,379 · 2,189 | 1,200 · 1,099 | 3,112 · 2,822 | 1,460 · 1,337 |
+
+Play to the first act is met on both. The other two are not:
+
+- **The company installed** (575 to 737): the company's part compiled and joined again for every life (about 260 ms,
+  the same text for a company like one before), every actor's facts projected again at the last install because the
+  module grew (`Projection.dirty`: a module changed is all changed, 140 to 200 ms: incremental execution's, gate 2),
+  the joined whole checked again (80 to 110 ms, the language's), and the country taken up copied once (40 to 56 ms,
+  which keeping it whole requires). Filed as OR-4970.
+- **The first frame** (308 to 345): the map's journeys charted for every frame (`Itineraries.charted`, 80 ms on kite)
+  and the sittings themselves, which are a whole world's with the company's own cast first.
+
+Between the first frame and the first act, the game is kept for the browser (`EngineHost.keep`: the world keyed and
+packed, 130 to 200 ms) and the country beyond made ready to read; both run after the frame is sent, before an act
+given at once. No animation hides them; a player reading the page does not wait on them.
+
+Not moved: the five crossings (test/small/start-crossings) stand as seam2 counted them. The inn's count still reads
+the company's part, now from a composition kept with the country.
