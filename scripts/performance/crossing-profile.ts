@@ -8,8 +8,9 @@
 // with nothing prepared but the march-stones a step away), and asked (the map asked the way first, its preparing
 // awaited, as a player reading the map gives it time to).
 // --lives=N: each crossing made by N lives one after another in the process, the later ones finding what the first
-// parsed and compiled kept.
-//   bun scripts/performance/crossing-profile.ts [--asked|--unasked] [--gate|--beyond] [--lives=N]
+// parsed and compiled kept. --one-by-one: a crossing's modules each projected and settled as it comes
+// (Frontier.oneByOne), as before they were joined as one batch.
+//   bun scripts/performance/crossing-profile.ts [--asked|--unasked] [--gate|--beyond] [--lives=N] [--one-by-one]
 import { EngineHost } from '../../web/engine/engine-host';
 import { Costs, type Stage } from '../../src/costs';
 import { Campaign } from '../../src/campaign/campaign';
@@ -24,6 +25,7 @@ import { ModuleNamespace } from '../../src/campaign/module-namespace';
 import { EngineDeclarations } from '../../src/campaign/engine-declarations';
 import { PendingPlacements } from '../../src/campaign/pending-placements';
 import { WorldAssembler } from '../../src/world/world-assembler';
+import { Frontier } from '../../src/world/frontier';
 import type { PlaySession } from '../../src/session/play-session';
 
 type Fn = (...a: unknown[]) => unknown;
@@ -128,6 +130,7 @@ if (import.meta.main) {
     ['the gate of Calamy (kite)', 'region__gate_calamy']];
   const ways = all.filter(([n]) => !args.includes('--gate') || n.includes('Calamy'))
     .filter(([n]) => !args.includes('--beyond') || n.includes('beyond'));
+  Frontier.oneByOne = args.includes('--one-by-one');
   const lives = Number(args.find(a => a.startsWith('--lives='))?.slice(8) ?? 1);
   for (const [name, to] of ways) {
     for (const asked of modes) {

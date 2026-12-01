@@ -24,6 +24,9 @@ import march from '../../data/generation/wild/march.kyrt' with { type: 'text' };
 // A region reached first from another side has its own march-stone on this side already: only the road is new.
 export class Frontier {
   static readonly march = KyrTemplates.parse(march);
+  // Under the oracle (test/crossing-batched), each of a crossing's modules projected and settled as it comes, as
+  // before they were joined as one batch: the world after either the same.
+  static oneByOne = false;
   // made: what the world was drawn with (its terrain, if one was asked for), to draw what it held back the same way.
   constructor(private readonly seed: string, private readonly base: BundleSource,
     private readonly made: { region?: Record<string, DeemValue> } = {}) {}
@@ -73,20 +76,22 @@ export class Frontier {
         const word = Frontier.word(country, `${at[1]!}.edge_${side}_beyond`);
         await campaign.install({ id: rid, bundle: this.base.resolve(`data/adventures/${country.bundle}`),
           imports: { party: `${RegionWriter.id}.party`, ...word, ...await this.herald(campaign, country) }, chapter: true },
-        this.base, false, true);
+        this.base, false, Frontier.oneByOne);
       } else {
         // Each of its modules is checked as it is compiled; the joined whole is checked once, with the road in, as a
-        // campaign is assembled (Campaign.assemble). Everyone's creature facts are projected with each, as before: the
-        // order they come to be held in is the order rules read them in. What it reads of the first country that the
-        // world holds back is taken up first (see PendingPlacements).
+        // campaign is assembled (Campaign.assemble). What it reads of the first country that the world holds back is
+        // taken up first (see PendingPlacements).
         const beyond = await this.drawn(campaign, x, y);
         for (const request of await this.apart(campaign, beyond, [...beyond.names, ...campaign.names])) {
           await ModuleBundle.pending.before(campaign, request, this.base);
-          await campaign.install(request, beyond.source, false, true);
+          await campaign.install(request, beyond.source, false, Frontier.oneByOne);
         }
         region = beyond.region;
       }
     }
+    // The road in last, as one batch with the country's modules: everyone's creature facts projected, the world's rules
+    // settled and the whole checked once, with it (OR-5060: each of the country's modules had projected and settled
+    // the world as it came, eight times over).
     const files = this.road(link), there = country ? country.entry : `edge_${Borders.opposite[side]}`;
     await campaign.install({ id: link, bundle: `${link}/module.json`, imports: {
       here: `${at[1]!}.edge_${side}`, there: `${rid}.${there}` } },
@@ -109,7 +114,7 @@ export class Frontier {
     const word = Frontier.word(country, `${RegionWriter.id}.${Provinces.room(id)}_beyond`);
     await campaign.install({ id: install, bundle: this.base.resolve(`data/adventures/${country.bundle}`),
       imports: { party: `${RegionWriter.id}.party`, ...word, ...await this.herald(campaign, country) }, chapter: true,
-      within: `${RegionWriter.id}__region` }, this.base, false, true);
+      within: `${RegionWriter.id}__region` }, this.base, false, Frontier.oneByOne);
     const link = `link${install}`;
     await campaign.install({ id: link, bundle: `${link}/module.json`, imports: {
       here: `${RegionWriter.id}.${Provinces.room(id)}`, there: `${install}.${country.entry}` } },
