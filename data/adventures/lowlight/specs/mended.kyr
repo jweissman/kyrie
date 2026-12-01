@@ -1,0 +1,27 @@
+// What integration mended in Act Three at Lowlight (doc/adventures/lowlight/friction.md).
+Module lowlight_mended "Act Three at Lowlight mended at integration" {
+  // Telling Marde that Holin lives had changed nothing but its own row: it opens her about the rope.
+  Spec told "opens Marde about the rope when she is told Holin lives" seed lowlight from toSea, morwyHolin {
+    Play "To the ribbed sand", "To the end of the rope", "To the Ebb market", "Tell Marde that Holin is alive",
+      "Ask Marde why she keeps to the rope".
+    Expect knows(party, f_rope).
+  }
+
+  // Talk whose words were all it did teaches what it tells; the Reeve's six crowns for anything out of the theatre,
+  // promised and never paid, are no longer promised.
+  Spec stair "teaches what its talk tells: what the Stair makes by the Ebb" seed lowlight {
+    Play "To the Ebb market", "Ask Marde what the Stair makes".
+    Expect knows(party, f_stair_purse).
+  }
+
+  // The scene's ending is the world's: the Pelters walk home up the Stair together.
+  Spec home "sends the Pelters home up the Stair together when Marde speaks her own words" seed lowlight from own {
+    Expect at(marde, market) and at(holin, market).
+    Expect not travelsWith(marde, party).
+  }
+
+  Spec gone "takes Marde down through the boards with Holin when the lines are spoken as written" seed lowlight
+    from toSea, written, morwyHolin, fetchMarde, sceneWritten {
+    Expect not travelsWith(marde, party) and not at(marde, market).
+  }
+}

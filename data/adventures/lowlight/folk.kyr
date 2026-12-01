@@ -1,0 +1,196 @@
+Module lowlight "Act Three at Lowlight" {
+  Kind peel_kind "a long apple-peel" is gear worth 0 weighing 1 described "A single ribbon of apple-skin, unbroken, as long as a street and coiled on itself like a sleeping snake. It smells of an orchard in a kitchen.".
+  Kind whet_kind "Quince's whetstone" is gear worth 0 weighing 1 described "A palm of grey stone, hollowed in the middle by a critic's thumb.".
+  Kind oil_kind "a thimble of eel oil" is gear worth 0 weighing 1 described "A thimble of yellow oil with a skin on it. It would free a hinge, or a conscience.".
+
+  Initially Set hire(marde) to 0. Initially Set hire(elowy) to 0. Initially Set hire(quince) to 0. Initially Set hire(holin) to 0.
+
+  // ── The market ──────────────────────────────────────────────────────────────────────────────────────────────────
+  Person marde "Marde Pelter" at market {
+    Role "the Ebb-Reeve of Samphire Stair". Pronouns she. Peaceable. Manner proud.
+    Greets "A square woman with a bell-rope wound round her fist is counting lanterns under her breath. 'Names,' says Marde Pelter. 'Not for any reason. I like to know who is out.'".
+    Greets again "'Still here,' says Marde. 'Good. Mind the rope.'".
+    Joins "Marde Pelter hands the bell to a cousin without looking at which one. 'If anyone asks,' she says, 'I am inspecting the rope.'".
+  }
+  Topic marde_night with marde "Ask Marde how the night is kept" when true once {
+    Says "'The sea goes out at dusk and comes back at the fifth hour after the lighting, by the almanac. The almanac is a book. The sea is no scholar.' She turns the rope on her fist. 'Past the post is the sea's business, not mine. Mine is the Stair.'".
+    On discuss { Assert knows(actor, f_almanac). }
+  }
+  Topic marde_pay with marde "Ask Marde what the Stair makes by the Ebb" when true once {
+    Says "'Eels and beds. A crown a head for the view.' She counts them off. 'The pans are cold for want of fuel. Porthalen wants the grain money by the month's end.' She keeps her back to the dark. 'That is what the Ebb is for.'".
+    On discuss { Assert knows(actor, f_stair_purse). }
+  }
+  Topic marde_rope with marde "Ask Marde why she keeps to the rope" when knows(party, f_last) or mardeTold(party) once {
+    Says "'It is a good rope. Tarred hemp, forty fathom, spliced new every Ebb. Nobody has ever got past it by accident.' She looks at it. 'I was nineteen.' Then she says nothing, with great effort, for as long as it takes you to leave.".
+    On discuss { Assert knows(actor, f_rope). }
+  }
+  Topic marde_alive with marde "Tell Marde that Holin is alive" when knows(party, f_holin_lives) and not mardeTold(party) once {
+    Says "She does not move. 'Who has been telling you about my husband?' Then, quite quietly: 'Go and ring the bell by the post for me. Go and ring it.' It is not about the bell.".
+    On discuss { Assert mardeTold(actor). }
+  }
+  Topic marde_peel with marde "Show Marde the long apple-peel" when holding(party, peel_kind) and not mardeSoftened(party) once {
+    Says "She takes it in both hands and runs it through her fingers to the end, and the end is a long way. 'A week's eels,' she says. 'He bet me a week's eels he could not do it. I said he could not. He said I should have to say so.' It has not broken. 'Oh, you stupid, stupid fellow.' She sits down on a pail without looking to see whether it is a pail.".
+    On discuss { Spend peel_kind from actor. Assert mardeSoftened(actor). }
+  }
+  Topic marde_plain with marde "Tell Marde plainly the fear the mask sees in her" when plain() and knows(party, f_holin_lives) and not mardeSoftened(party) once {
+    Says "'You are not afraid he drowned,' you hear yourself say, and cannot stop, and would not now. 'You watched that. You are afraid he did not. That he is down there, warm, waiting thirty-one years to be told he may come home.' Marde Pelter lets the bell-rope go slack.".
+    On discuss { Assert mardeSoftened(actor). }
+  }
+  Topic marde_come with marde "Ask Marde to come out past the rope" when mardeSoftened(party) and not mardeAsked(party) once {
+    Says "'Past the post.' She looks at the iron post, and the bell, and the dark that is going about its business behind it. 'I shall need a lantern, and you will walk slower than you want to.'".
+    On discuss { Assert mardeAsked(actor). Assert willing(marde, actor). }
+  }
+
+  Person quince "Odiot Quince" at market {
+    Role "critic to the Colleges at Dun Rìerdan". Pronouns he. Peaceable. Manner acerbic.
+    Greets "A plump man in a coat of many pockets stands at the head of the Stair and does not go down it. 'Odiot Quince,' he says. 'Critic. Please do not tell the eel-sellers.'".
+    Greets again "'Ah,' says Quince, who has not moved. 'You live.'".
+    Joins "Quince takes a deep breath, holds it, and comes down the Stair like a man entering cold water. 'If I die,' he says, 'it is to be mentioned in the Quarterly.'".
+  }
+  Topic q_what with quince "Ask Quince what he has come for" when true once {
+    Says "'For twenty years I have reviewed *The Salt Wife* for the Colleges' *Quarterly*, each autumn, on its merits.' He pats a pocket. 'It has had none. Three acts, one lost, and the other two a lecture on tides. The worst play ever conceived.' A pause. 'I have not seen it.'".
+    On discuss { Assert knows(actor, f_quince). }
+  }
+  Topic q_afraid with quince "Ask Quince why he will not walk out to it" when knows(party, f_quince) once {
+    Says "'The shoes,' says Quince. Then, when you wait: 'What if it is good? Twenty years of being *correct*.' He takes out a handkerchief with great care and puts it away unused.".
+    On discuss { Assert quinceOpened(actor). }
+  }
+  Topic q_stone with quince "Ask Quince what is in all the pockets" when quinceOpened(party) once {
+    Says "'Penknives, for a point. And this, for the other edge.' He fishes out a whetstone. 'Take it. I would only be sharp.'".
+    On discuss { Give whet_kind to actor. }
+  }
+  Topic q_come with quince "Ask Quince to come and see it" when quinceOpened(party) and not travelsWith(quince, party) once {
+    Says "'See it.' He says it as if it were a word in another language. 'Yes. Walk close to me. On the side where the sea is.'".
+    On discuss { Assert willing(quince, actor). }
+  }
+
+  Person elowy "Elowy" at market {
+    Role "eel-girl". Pronouns she. Peaceable. Manner cheerful.
+    Sells rations for 1 coin from 6.
+    Sells lantern for 1 coin from 3.
+    Sells oil_kind for 1 coin from 2.
+    Greets "A girl of eleven in an oilskin three sizes too big is selling hot eels out of a tin pail and reading the dark over your shoulder. 'You are going out,' says Elowy. 'You have the face for it. Eel? Lantern? Oil for a hinge?'".
+    Greets again "'Back already?' says Elowy. 'Or not yet?'".
+    Joins "Elowy hands the pail to a smaller girl, who looks as if she has been waiting all her life for it. 'Walk where I walk,' says Elowy. 'Not near. Where.'".
+  }
+  Topic t_sand with elowy "Ask Elowy whether the sand is safe" when true once {
+    Says "'Not the sand. The line.' She draws it up your sleeve in eel grease. 'Soft there, firm there. Never step in a pool with a star in it that goes down. Gran taught me. Gran saw the last one.'".
+    On discuss { Assert knows(actor, firm_known). }
+  }
+  Topic t_last with elowy "Ask Elowy about the last Long Ebb" when true once {
+    Says "'Before me. A drum was wanted at the Playhouse, and Holin Pelter had the only one on the Stair. He went out singing. The Bore got him coming back.' She wipes the pail's rim. 'Marde Pelter is the Reeve now. She was his wife. Don't say so to her face, she will ask you to ring the bell.'".
+    On discuss { Assert knows(actor, f_last). }
+  }
+  Topic t_bore with elowy "Ask Elowy how the Bore comes" when true once {
+    Says "'The almanac says five hours. Mam says four. Gran says the sea never learnt its letters.' She tilts her head. 'When the far pools start climbing their own ribs, you run. You do not turn round.'".
+    On discuss { Assert knows(actor, f_bore). }
+  }
+  Topic t_prompter with elowy "Ask Elowy what a prompter is" when true once {
+    Says "'Gran says it is a hidden voice that says the next line, so the play never has to stop.' She stares out at the Flats. 'I would like to be good at a thing nobody notices.'".
+    On discuss { Assert knows(actor, f_prompter). }
+  }
+  Topic t_come with elowy "Ask Elowy to come with you" when not travelsWith(elowy, party) once {
+    Says "'To the Playhouse?' She is already out of the oilskin. 'I'll show you the line. And I want to see a prompter.'".
+    On discuss { Assert willing(elowy, actor). }
+  }
+
+  // ── Under the sand ─────────────────────────────────────────────────────────────────────────────────────────────
+  Person cue "Cue" at prompt_box {
+    Role "the Prompter of Lowlight". Pronouns it. Peaceable. Manner cheerful.
+    Greets "From the prompter's box a pair of shears rises over the ledge, then a long dark face grained like a table, with whalebone for teeth. 'Visitors,' says Cue. It sounds as though it has been saving the word. 'From the College. Do take a seat. We are a little late beginning.'".
+    Greets again "'You came back,' says Cue. 'Nobody has ever come back.'".
+  }
+  Topic c_play with cue "Ask Cue what the play is" when true once {
+    Says "'*The Salt Wife,* a masque in three acts, by Dame Orsel Wick of the Masque Society.' Cue lays a hand on the book as one steadies a horse. 'We have been through Act Two nine times, owing to the damp. The last leaf is gone. I am sure it ends well.'".
+    On discuss { Assert knows(actor, f_cue). }
+  }
+  Topic c_plan with cue "Ask Cue which mask does what" when true once {
+    Says "'The Widow remembers. The Pilot lights. The Fool is hushed, and hushes. The Sea breathes. That is the Wardens' list.' It considers. 'The sea has had three hundred years to disagree with it. The sea always disagrees.'".
+    On discuss { Assert knows(actor, f_plan). }
+  }
+  Topic c_pit with cue "Ask Cue about the audience" when true once {
+    Says "'The pit is full. They are quiet. They always are.' Cue looks out over the empty bowl with enormous tenderness. 'I never see them come in, or go. They like the third act best, I am told. I would not know.'".
+    On discuss { Assert knows(actor, f_audience). }
+  }
+  Topic c_shears with cue "Ask Cue about its shears" when true once {
+    Says "'The footlights want their wicks trimmed, and the left blade will not close. One cannot play in the dark.' It holds the shears up and they gape, patient as a bird. 'I have not liked to ask the visitors.'".
+    On discuss { Assert knows(actor, f_shears). }
+  }
+
+  Person morwy "Morwy" at tideline {
+    Role "who sits for the sea". Pronouns she. Peaceable. Manner stoic.
+    Greets "A woman stands ankle-deep in the stopped sea with her back to the land, in a coat of grey fur that darkens and shines where it should not. 'You walked,' says Morwy. 'Nobody walks. They send the eel-girl with a lantern.'".
+    Greets again "'Still dry,' says Morwy, with distaste. 'I am told it improves.'".
+  }
+  Topic mg_play with morwy "Ask Morwy what she thinks of the play" when true once {
+    Says "'I have sat through two acts nine times, in the front row, in a coat that is wrong for velvet.' She considers the water. 'It is a good play until the end.'".
+    On discuss { Assert knows(actor, f_front_row). }
+  }
+  Topic mg_written with morwy "Ask Morwy how the play ends" when true once {
+    Says "'The Wife stands on the boards and says *I will come down.* The Husband says she will not repent it. She goes down through the floor to the sea. Nine Ebbs, nine wives. So pleased with themselves.' She spits, tidily, into the sea. 'I have never once believed it.'".
+    On discuss { Assert knows(actor, f_written). }
+  }
+  Topic mg_wants with morwy "Ask Morwy what ending she would believe" when knows(party, f_written) and not morwyWantsKnown(party) once {
+    Says "'One that is *meant.*' She turns at last, and her eyes are far too large. 'I do not care which way it goes. I would like to hear a true sentence said on that stage to a listener who is there. We cannot manage it ourselves. We have no voices for the air.'".
+    On discuss { Assert knows(actor, f_morwy_wants). Assert morwyWantsKnown(actor). }
+  }
+  Topic mg_under with morwy "Ask Morwy who is under the stage" when knows(party, f_last) or knows(party, f_under) once {
+    Says "'Ah.' She is quiet a while. 'The drummer. He came down to us for love of the drum. Then the Bore came, and we kept him. He peels an apple. He is not ours. He is not hers either. I should be glad if he were told which.'".
+    On discuss { Assert knows(actor, f_holin_lives). }
+  }
+  Topic mg_afraid with morwy "Ask Morwy why he does not go up" when knows(party, f_holin_lives) and not knows(party, f_holin_afraid) once {
+    Says "'He is not afraid of me. He is afraid of *her*.' She looks at the Stair's lanterns, small as beads. 'Tell him the truth and he will walk. Tell him a kindness and he will stay.'".
+    On discuss { Assert knows(actor, f_holin_afraid). }
+  }
+  Topic mg_message with morwy "Ask Morwy to tell Holin how long it has been, and that his wife keeps the rope" when knows(party, f_holin_lives) and not morwyMessaged(party) once {
+    Says "'I will tell him the truth. I will not make it kind.' She walks into the sea to the knee, and the waist, and is gone without a ripple. She is back before you have decided whether to wait. 'He put down the knife,' she says. 'He never has before.'".
+    On discuss { Assert morwyMessaged(actor). Assert holinKnows(actor). Assert holinMoved(actor). }
+  }
+  Topic mg_token with morwy "Ask Morwy for something of Holin's to show his wife" when morwyMessaged(party) and not peelGiven(party) once {
+    Says "She goes down again. What comes up is a seal, for the length of a breath, with a long curl of apple-peel in its mouth, which it lays across your hands, whole, and goes under. When you look up she is a woman in the water. 'He says to say it did not break.'".
+    On discuss { Give peel_kind to actor. Assert peelGiven(actor). }
+  }
+  Topic mg_send with morwy "Ask Morwy to send Holin up to the stage" when morwyMessaged(party) and not holinSent(party) once {
+    Says "'He will be on the boards before you are. I would walk quickly. He has been polite for thirty-one years and it will not hold.'".
+    On discuss { Assert holinSent(actor). Assert at(holin, boards). }
+  }
+
+  Person holin "Holin Pelter" at kitchen {
+    Role "a drummer, thirty-one years late". Pronouns he. Peaceable. Manner stoic.
+    Greets "'Mind the peel,' says Holin Pelter, and does not look up. 'It is nearly done.'".
+    Greets again "'Mind the peel,' says Holin, and then, looking up: 'Oh. You.'".
+    Joins "Holin stands; his knees crack, the first sound of age he has made in this room. 'Lead on,' he says. 'I should like to be seen coming.'".
+  }
+  Topic h_apple with holin "Ask Holin about the apple" when true once {
+    Says "'Marde said nobody alive could take an apple round in one piece. Eleven weeks married. I said I would bring her one in a ring, for her wrist.' He turns it a quarter. 'I came out for the drum, mind. But I took an apple.'".
+    On discuss { Assert knows(actor, f_last). }
+  }
+  Topic h_long with holin "Ask Holin how long he has been peeling" when true once {
+    Says "'A week. Not even.' The apple is still almost whole. 'They have been good about the light. It never gets dark here. I mean to go up.'".
+    On discuss { Assert knows(actor, f_no_dark). }
+  }
+  Topic h_tell with holin "Tell Holin it has been thirty-one years" when not holinKnows(party) once {
+    Says "You tell him: thirty-one years. The knife does not stop; then does. The peel, for the first time, trembles, and does not break. 'She would be fifty,' says Holin, as if reading it. 'She would have told them all to go to the devil.'".
+    On discuss { Assert holinKnows(actor). }
+  }
+  Topic h_wife with holin "Tell Holin that Marde is the Ebb-Reeve, and keeps the rope, and has not crossed it since" when holinKnows(party) and knows(party, f_last) and not holinMoved(party) once {
+    Says "He puts the knife down. 'Past the post,' he says. 'For me.' He is quiet. 'I thought she would be angry. Angry I could have gone up to.'".
+    On discuss { Assert holinMoved(actor). Assert knows(actor, f_holin_afraid). }
+  }
+  Topic h_peel with holin "Ask Holin if he would send her the peel" when holinMoved(party) and not peelGiven(party) once {
+    Says "He lifts it in both hands and the rest of the room comes with it, unwinding from the legs of the table. He eases it off the core with a thumbnail, the way one takes a ring from a sleeping hand. 'Tell her it did not break.'".
+    On discuss { Give peel_kind to actor. Assert peelGiven(actor). }
+  }
+  Topic h_come with holin "Ask Holin to come up and finish the play" when holinMoved(party) and not travelsWith(holin, party) once {
+    Says "'The third act.' He almost smiles. 'I always liked the third act. I was going to be in it.'".
+    On discuss { Assert willing(holin, actor). }
+  }
+
+  // ── A witness for the Empty Seat (data/goings-on/theemptyseat: the returning succession witnesses) ────────────
+  Entity seat_witness: fact "Marde Pelter will tell Dun Rì that a rope kept against the sea keeps out the ones who would come home.".
+  Initially Assert established(seat_witness).
+  Topic seat_reflection with marde "Ask Marde what the Ebb teaches a king" when knows(actor, f_rope) once {
+    Says "'Ring the bell for the ones outside,' says Marde. 'A rope keeps the sea off. It keeps the drowned out too.' She winds it tighter on her fist. 'Tell Dun Rì the Ebb-Reeve said so.'".
+    On discuss { Assert knows(actor, seat_witness). }
+  }
+}

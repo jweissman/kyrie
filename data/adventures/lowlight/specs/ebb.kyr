@@ -1,0 +1,52 @@
+// Act Three at Lowlight, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md, "Specs that
+// belong to their adventure"): one night in thirty-one years the sea leaves the Pellmouth Flats and a drowned theatre
+// stands open until the Bore comes back. The masks are dealt from the seed: under the seed lowlight the Sea's mask will
+// not let its wearer lie (virtue 3) and the Fool's breathes water (virtue 4). Its walks are specs/walks.json. Ported
+// from the branch's test/lowlight.test.ts.
+Module lowlight_ebb "Act Three at Lowlight, the ebb" {
+  Spec own "is finished by the Reeve in her own words" seed lowlight from own {
+    Expect reached(thirty_one_years).
+  }
+
+  Spec written "is finished as written, if the Reeve is let" seed lowlight
+    from toSea, written, morwyHolin, fetchMarde, sceneWritten {
+    Expect reached(salt_wife).
+  }
+
+  Spec true_sentence "is played by a stranger in the mask that cannot lie" seed lowlight from toSea, morwyHolin, green {
+    Play "Put on the Sea's mask", "To the stage".
+    Expect measure virtue(m_sea) = 3.
+    Play scenePlain.
+    Expect reached(true_sentence) and not reached(good_understudy).
+  }
+
+  Spec curtain "lets Quince and Elowy see it, and Cue say so to Elowy" seed lowlight from ownCompany {
+    Expect reached(thirty_one_years).
+    Expect told "career in the dark".
+  }
+
+  Spec below "goes down to Holin in the mask that breathes water, and brings him up" seed lowlight {
+    Play "To the Ebb market", "Ask Elowy whether the sand is safe", "Buy › A lantern", "To the end of the rope".
+    Play green, "Put on the Fool's mask", "To the stage", holinBelow.
+    Expect travelsWith(holin, party).
+    Expect choice "Play the Wife yourselves".
+  }
+
+  Spec set_down "sets the company down on the Stair if it is on the Flats when the Bore comes" seed lowlight
+    from ropeOut, wait {
+    Expect reached(set_down).
+    Expect at(party, lowlight__rope).
+  }
+
+  Spec quiet "passes quietly for a company that never leaves the Stair" seed lowlight {
+    Play "To the Ebb market", wait.
+    Expect reached(quiet_night).
+  }
+
+  Spec dark "does not let a scene be played in the dark" seed lowlight {
+    Play "To the Ebb market", "Ask Elowy about the last Long Ebb", "Ask Elowy whether the sand is safe",
+      "To the end of the rope", "To the ribbed sand", "To the edge of the sea", morwyHolin, green,
+      "Put on the Sea's mask", "To the stage".
+    Expect no choice "Play the Wife yourselves".
+  }
+}
