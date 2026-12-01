@@ -698,3 +698,13 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-cards.pin.test.ts
     In: Interface › The cards in the Spectrum
     Test: lays out creation's five black cards, the one considered bright
+
+  Scenario: names one likeness for each person met, in the scene and in a talk, frame after frame
+    Spec: test/features/interface/spectrum-portrait-held.pin.test.ts
+    In: Interface › One likeness for one subject
+    Test: names one likeness for each person met, in the scene and in a talk, frame after frame
+
+  Scenario: draws a subject in the likeness it first drew them in, in that life
+    Spec: test/features/interface/spectrum-portrait-held.pin.test.ts
+    In: Interface › One likeness for one subject
+    Test: draws a subject in the likeness it first drew them in, in that life

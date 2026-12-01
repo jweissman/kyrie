@@ -27,7 +27,8 @@ export class ZxTrade {
     return { kind: 'trade', paged: true, id: `trade:${who.id}:${frame.screen.elapsed}:${t.lines.length}:${t.page.at}`,
       diamond: ZxPlay.head(app, frame).diamond, head: ['TRADE', ZxPages.plain(Words.upper(frame.screen.place.name))],
       status: `${purse.coin} ${(purse.currency ?? 'coin').toUpperCase()}`, title: ZxPages.plain(who.name),
-      ...who.portrait ? { picture: ZxPainting.sitter(who.portrait.large, who.portrait) } : ZxPlay.picture(frame),
+      ...who.portrait ? { picture: ZxPainting.sitter(ZxPainting.sitting(who.id, who.portrait.large, s.seed), who.portrait) }
+        : ZxPlay.picture(frame),
       lines: [...heard, ...ZxTrade.said(t.buys)], rows, lit: 0, back: app.back,
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
