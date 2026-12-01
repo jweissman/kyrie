@@ -9,13 +9,12 @@ import { ModuleInstallations } from './module-installations'; import { CanonInst
 import { CreatureFacts } from './creature-facts'; import { Progression } from './progression';
 import type { InstalledModule, CampaignActor, CampaignDefinition, CampaignInstance } from './definition';
 import { CreatureStore } from '../creature-store'; import { HeldConditions } from './held-conditions';
-import { CommittedWorld } from './committed-world';
 import { Projection } from './projection'; import { CampaignGrounding } from './campaign-grounding';
 import type { Creature } from '../creature'; import { Membership, type LiveCache } from './membership';
 import { CampaignPlan } from './campaign-plan'; import { Battle } from '../arena';
 import { LoadCache, type Assembly } from './load-cache'; import { CombatProjection } from '../combat-projection';
 import { Content, type CreatureGenerationContext } from '../content';
-import type { CombatEvent, Fighter } from '../model';
+import type { CombatEvent, Fighter } from '../model'; import { CommittedWorld } from './committed-world';
 import { Beside } from './beside'; import { Checks } from '../rules/checks';
 import type { Operator } from './planner'; import { RuntimeCapabilities } from './runtime-capabilities';
 import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick'; import { Mercy } from './mercy';
