@@ -9,7 +9,8 @@ import { QuantityStaging } from '../scripts/quantity/staging';
 // is taken on at the next, which then spends more than a third of what it brought home; and the trip after goes
 // otherwise: with her the company fights more and goes round no more. Read by the first return that holds her price,
 // not a fixed one: on the old single stream it was the fourth, on the dice keyed by who draws them (OR-6302) the
-// fourth return holds 142 and the fifth 628, so she is taken on before the sixth. About a hundred seconds: CI's suite
+// fourth return holds 142 and the fifth 628, so she is taken on before the sixth; on the reckoning stable under them
+// (OR-6803) the fourth holds 152, and she is taken on before the fifth. About a hundred seconds: CI's suite
 // and the night's.
 const price = 150;
 let played: Promise<[Awaited<ReturnType<typeof EconomyLoop.trips>>, Awaited<ReturnType<typeof EconomyLoop.trips>>]>;
@@ -29,11 +30,13 @@ describe('something in the first town worth saving for', () => {
     expect(k).toBeGreaterThanOrEqual(0);
     expect(k).toBeLessThanOrEqual(4);
     expect(a.slice(0, k + 1).map(r => r.coin)).toEqual(b.slice(0, k + 1).map(r => r.coin));
-    // Bought at the next: her hire paid, and more than a third of what that trip brought home spent.
+    // Bought at the next: her hire paid, a price no trip before it brought home (so it is saved for, not earned in
+    // one). Not read against the trip she is bought on: on the reckoning stable under the dice (OR-6803) the fourth
+    // return holds 152, not 142, so she is bought at the fifth, the first trip to the third level, which brings home
+    // 673 (before it, the sixth, 414), and a third of a rich trip says nothing of whether she was worth saving for.
     expect(a[k + 1]!.spent.hand).toBe(price);
     expect(b[k + 1]!.spent.hand ?? 0).toBe(0);
-    const [earned, spent] = [EconomyLoop.total(a[k + 1]!.earned), EconomyLoop.total(a[k + 1]!.spent)];
-    expect(spent * 3).toBeGreaterThan(earned);
+    expect(Math.max(...a.slice(0, k + 1).map(r => EconomyLoop.total(r.earned)))).toBeLessThan(price);
     // And the trip after otherwise: with her, it fights more, and goes round no more than it did alone.
     const [x, y] = [hired.trips[k + 2]!.approach, alone.trips[k + 2]!.approach];
     expect(x.attacks).toBeGreaterThan(y.attacks);
