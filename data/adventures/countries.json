@@ -1990,6 +1990,41 @@
     "says": "'Stranding baleen,' says {who}. 'A sky-whale came down on Skelder Moor eleven years ago, and a village built itself against her. They comb their hair with her and burn blue lamps off her.'",
     "aim": "Go to Stranding, on Skelder Moor, where the whale lies."
    }
+  },
+  {
+   "id": "candlewing",
+   "province": true,
+   "late": true,
+   "bundle": "candlewing/placed.json",
+   "entry": "road",
+   "marker": "ennor",
+   "side": "west",
+   "beside": [
+    "forest",
+    "hills",
+    "marsh",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "wood",
+    "meadow"
+   ],
+   "name": "the Candlewood",
+   "topic": "the night the candlewings rise over Wennock, in the Candlewood",
+   "terrain": "forest",
+   "rumour": "'West in the Candlewood,' says {keeper}, 'there is a village called Wennock where moths come out of the oaks one night in the autumn, each the size of your hand and lit like a glow-worm. Ennor Tillet, their Warden, walks in front of them to the mere.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open and the Ash is advancing.'",
+   "heard": "West in the Candlewood lies Wennock, where one night a year the candlewings rise out of the oaks, lit like glow-worms, and go over the green to the Lorn Mere. This year the Reeve has hung a hundred white lanterns for a fete. The Rì's succession is open as the Ash advances.",
+   "skyline": "a dark wood of old oaks, and past it a long black mere with no boat on it",
+   "far": "moths the size of a hand rise out of an oak wood once a year, lit from inside, and nobody has seen where they go",
+   "lead": {
+    "seen": "A dyer on {heart} has hung a skein of silk to dry, yellow as a lit window. His board says: CANDLE-GOLD, FROM WENNOCK.",
+    "ask": "merchant",
+    "about": "the candle-gold silk",
+    "says": "'Candle-gold,' says {who}. 'The dust off a moth's wing, from Wennock in the Candlewood. Once a year the moths rise out of the oaks there, lit like glow-worms, and the dyers go up with jars.'",
+    "aim": "Go west to Wennock, in the Candlewood, before the moths rise."
+   }
   }
  ]
 }

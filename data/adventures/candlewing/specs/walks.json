@@ -1,0 +1,44 @@
+{
+  "arrive": [
+    "To Wennock green"
+  ],
+  "lore": [
+    "To the edge of the wood",
+    "Ask Pennet how the host finds its way",
+    "To Wennock green"
+  ],
+  "ennor": [
+    "To the edge of the wood",
+    "Into the Warden's cottage",
+    "Ask Ennor why the cottage is bare",
+    "Tell Ennor you will read the road for her",
+    "To the edge of the wood",
+    "To Wennock green"
+  ],
+  "pim": [
+    "To the edge of the wood",
+    "Into the Warden's cottage",
+    "Ask Pim how Ennor is",
+    "To the edge of the wood",
+    "To Wennock green"
+  ],
+  "amber": [
+    "Into Glazebrook's glassworks",
+    "Tell Oswin the moths steer by white light",
+    "To Wennock green",
+    "To the mere shore",
+    "Dig a sack of white sand from the mere shore",
+    "To Wennock green",
+    "Into Glazebrook's glassworks",
+    "Give Oswin the mere sand and eight coin",
+    "To Wennock green",
+    "Hang Oswin's amber glass",
+    "Show Dammary the amber lanterns"
+  ],
+  "jar": [
+    "Buy a jar of live candlewings"
+  ],
+  "toShore": [
+    ">shore"
+  ]
+}

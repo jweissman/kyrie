@@ -1,0 +1,95 @@
+---
+id: candlewing
+title: The Candlewing Road
+---
+CHAPTER ch_afternoon: The Fete of Lanterns when begun(wennock) and within(party, wennock)
+*A hundred glass lanterns, a village of a hundred and ten, and one night in the year that Wennock has always spent in the dark.*
+---
+CHAPTER ch_rising: The Rising when risingHour() and not overHour() and within(party, candlewood)
+*The Candlewood begins to shine.*
+---
+CHAPTER ch_shore: The Road on the Water when shoreHour() and at(party, shore)
+*The Walk goes down into the mere, and the host goes out over it.*
+---
+SITUATION shore-work at shore
+> [when knows(actor, amber_recipe) and not holding(actor, mere_sand) and not shadesMade(actor) and not shoreHour()] Dig a sack of white sand from the mere shore
+*The sand is fine, and white, and wet underneath. You fill the sack with your hands. A heron watches you from the reeds and does not approve.*
+(time 6) (+1 mere_sand)
+> [when ennorAccepted(actor) and state(waterroad, dim) and lateCrossHour() and not ennorStays(actor) and at(ennor, shore)] Sit down beside Ennor on the shingle
+*Ennor sits, and you sit. The dark water laps the last stone. 'A dull thing,' says Ennor after a time. 'Dammary's bridge. Forty crowns of oak, and it was in the wrong place.' She laughs, once, and does not go.*
+(ennorStays)
+---
+SITUATION orchard-choice at orchard
+> [when not orchardTold(actor) and not orchardKept(actor)] Say nothing of the far shore, to anyone
+*You do not say it, and Ennor does not say it, and the leaves tick as the moths turn in their sleep. 'The Hush was kept for the wrong reasons,' says Ennor. 'It will do for the true ones.'*
+(orchardKept)
+> [when not orchardTold(actor) and not orchardKept(actor)] Tell Wennock where the moths go
+*You say you will tell the Reeve, and Ennor does not stop you. 'She will put it on a notice,' she says. 'And three hundred lanterns will come up from Dun Rì. But it is hers to put. It is theirs, too.'*
+(orchardTold)
+---
+EVENT ennor_orchard heard within candlewood when at(party, orchard) and at(ennor, orchard) and not fateTold(ennor)
+*Ennor sits down under the nearest tree, and puts her hand flat on the bark. 'Well,' she says. 'It is smaller than I thought.' Then she is laughing, as you have not heard anyone laugh, with her whole back, and the moths on the branch above her lift and settle.*
+(Assert fateTold(ennor).)
+---
+EVENT fate_dammary_amber heard within candlewood when closing() and (state(lamps, lit_amber) or state(lamps, amber)) and not fateTold(dammary)
+*The Fete of Amber is in the Dun Rì news-sheets by the month's end: a village that lit itself the colour of tea for a night and hid from its own wood. The bridge is built by the second spring, in oak, and Dammary Haddock is the first person to cross it. She stops in the middle and looks up the Walk, a long time, as if expecting someone.*
+(Assert fateTold(dammary).)
+---
+EVENT fate_dammary_held heard within candlewood when closing() and state(lamps, held) and not fateTold(dammary)
+*Dammary Haddock lights the Fete lanterns at three in the morning, white, for nobody. She sits under them on a chair from the chapel until the sun comes. 'I wanted one evening,' she tells the dawn. 'I would have taken it dark, if it had been mine.'*
+(Assert fateTold(dammary).)
+---
+EVENT fate_dammary_stripped heard within candlewood when closing() and state(lamps, stripped) and not fateTold(dammary)
+*The Fete is a hundred empty lanterns and a green full of people from the Dun Rì road who wanted to see something. Dammary Haddock gives them bread and cider on her own account, and does not speak to you again, then or later, except once, to say that the Hush has cost her more than she thought. She does not say whether she means the bridge.*
+(Assert fateTold(dammary).)
+---
+EVENT fate_dammary_white heard within candlewood when closing() and state(lamps, lit_white) and not fateTold(dammary)
+*The Fete of Lanterns is called the finest night Wennock ever had. There is gold dust in the cider and in the chapel porch, and the bridge is paid for before Candlemas. The Reeve is not seen at the green the next autumn. The Hush is kept again, by a Warden who is eleven, in the dark, for the thing it is for.*
+(Assert fateTold(dammary).)
+---
+EVENT fate_dammary_last heard within candlewood when closing() and not fateTold(dammary)
+*The Fete goes on, in its way, and nobody remarks on it afterwards.*
+(Assert fateTold(dammary).)
+---
+EVENT fate_sprake_last heard within candlewood when closing() and fateTold(dammary) and not burned(wennock) and not passed(wennock) and not fateTold(sprake)
+*Hobart Sprake goes home along the Dun Rì road with a cart of empty jars.*
+(Assert fateTold(sprake).)
+---
+EVENT fate_sprake_burn heard within candlewood when closing() and burned(wennock) and fateTold(dammary) and not fateTold(sprake)
+*Hobart Sprake leaves Wennock with three hundred full jars on a cart and the best yellow of his life. It is not a bad yellow. It dyes a hundred sails the colour of a lit window, and it fades in a single summer.*
+(Assert fateTold(sprake).)
+---
+EVENT fate_sprake_pass heard within candlewood when closing() and passed(wennock) and fateTold(dammary) and not fateTold(sprake)
+*Hobart Sprake stood on the green all night with the lid off a jar and let them out one at a time. In the morning he drives home empty, in a scarf the colour of milk. He says there is nothing in Imbar like it, and it cannot be dyed, and he is going to try.*
+(Assert fateTold(sprake).)
+---
+EVENT fate_pim_stay heard within candlewood when closing() and ennorStays(party) and fateTold(sprake) and not fateTold(pim)
+*Ennor Tillet teaches Pim to walk in front, and to listen, and to speak to the host if he feels like it, which she had not told him was allowed. By spring she cannot see a lamp. He says left, and right, and she goes where he says.*
+(Assert fateTold(pim).)
+---
+EVENT fate_pim_lost heard within candlewood when ennorLost(party) and fateTold(sprake) and not fateTold(pim)
+*Pim Tillet carries the stick to the shore at dawn, and stands where she stood. 'I did not talk,' he says to the water. 'Aunt. I did not talk at all.'*
+(Assert fateTold(pim).)
+---
+EVENT fate_pim_last heard within candlewood when closing() and not ennorStays(party) and not ennorLost(party) and not ennorCrossed(party) and fateTold(sprake) and not fateTold(pim)
+*Pim Tillet is at the Warden's door at dawn with the stick. The door is open, and nobody has told him what to do.*
+(Assert fateTold(pim).)
+---
+EVENT fate_pim_walk heard within candlewood when closing() and ennorCrossed(party) and not ennorStays(party) and fateTold(sprake) and not fateTold(pim)
+*Pim Tillet finds the cottage empty and the stick on the table, with the felt stitched new. On the step is the shawl. He puts it on, and it is too big, and he walks up to the oaks in it, in the dawn, to see that they are still there.*
+(Assert fateTold(pim).)
+---
+ENDING orchard_kept: The Orchard of Wings when fateTold(pim) and at(party, orchard) and orchardKept(party)
+*You sit under the trees all day, because the water does not show its road by day, and nobody speaks. At dusk the moths wake, one branch at a time, and the road lights, and Ennor takes your arm. Back at the green the Hush goes on, and the next year's Warden carries the stick as she did, and walks the host to the mere, and turns round. It is not a lie. It is only that somewhere, on the far side, a woman sits under a tree. Wennock does not ask where the Warden goes in the autumn. The Candlewood is old, and so is its quiet.*
+---
+ENDING orchard_told: The Notice when fateTold(pim) and at(party, orchard) and orchardTold(party)
+*Dammary Haddock puts it on a notice: THE FAR SHORE OF THE LORN MERE. By October the Dun Rì road is full of lanterns. They are amber, every one. The Reeve is firm about it, with the Warden at her elbow, saying who may stand where, and the host goes over the green in a river of two colours to a shore that is crowded now with people who do not speak. It is not the same. It is a good deal more than nothing. Ennor Tillet says it is the first time anyone has ever said thank you to the moths, and that it was not what she meant by it.*
+---
+ENDING warden_stays: The Warden Stays when fateTold(pim) and ennorStays(party)
+*The host goes out over the Lorn Mere in the dark, and Ennor Tillet sits on the shingle and hears it go. She hears nothing. The lamps of the world are a smell to her, now, and the moths are less. But the road is there, a foot under the water, shining, and it is true, and she did not step on it. 'Fifty-one years,' she says. 'I might have waited one more.' Pim carries the stick, and does not talk, and talks.*
+---
+ENDING gold_rain: Gold Rain when fateTold(pim) and ennorLost(party)
+*Wennock is solvent by Candlemas, and nobody mentions the Warden at the Fete. The Hush is kept the next year, and the year after, as a village keeps a promise to someone who is not there. The host is thin. It is a third of what it was. It still rises. It goes out over the mere, low, and turns back, and nobody has ever seen where it goes.*
+---
+ENDING walks_on: The Warden Walks On when fateTold(pim) and ennorCrossed(party) and not at(party, orchard)
+*Ennor Tillet is not seen in Wennock again. At the Hush the following year a boy of twelve walks in front of the host with a felt stick, and does not talk, and at the shore he stops, and looks out over the water, and says very quietly: 'Aunt, is it small?' A light goes out over the Lorn Mere, a long way off, that might be a moth.*

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Candlewing Road",
+  "pitch": {
+    "heading": "The Candlewing Road",
+    "text": "One night a year the candlewings rise out of the Candlewood and go over Wennock green to the Lorn Mere, steering by cold white light. This year the Reeve has hung a hundred white lanterns for a fete. The blind Warden who walks before the host has given away everything she owns."
+  },
+  "modules": [
+    {
+      "id": "candlewing",
+      "bundle": "../adventures/candlewing/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

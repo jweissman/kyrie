@@ -882,6 +882,31 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into haywad by its sign on the green
 
+  Scenario: teaches what its talk tells: the Warden's eyes
+    Spec: data/adventures/candlewing/specs/mended.kyr
+    Test: teaches what its talk tells: the Warden's eyes
+
+  Scenario: teaches what its talk tells: the Fete lit at seven
+    Spec: data/adventures/candlewing/specs/mended.kyr
+    Test: teaches what its talk tells: the Fete lit at seven
+
+  Scenario: teaches what its talk tells: no time left to blow amber
+    Spec: data/adventures/candlewing/specs/mended.kyr
+    Test: teaches what its talk tells: no time left to blow amber
+
+  Scenario: keeps the mere sand for a company that knows what it is for, and carries it as a sack
+    Spec: data/adventures/candlewing/specs/mended.kyr
+    Test: keeps the mere sand for a company that knows what it is for, and carries it as a sack
+
+  Scenario: sells a jar of live candlewings the company carries
+    Spec: data/adventures/candlewing/specs/mended.kyr
+    Test: sells a jar of live candlewings the company carries
+
+  Scenario: leads a life from the first town into candlewing by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into candlewing by its sign on the green
+
   @OR-6021 @P3 @requirement
   Scenario: The Night of the Glassfall's thin parts (doc/adventures/glassfall/friction.md)
     Wanted: The Night of the Glassfall's thin parts: no approach to the Fall but the clock (everything done in the first
@@ -917,6 +942,27 @@ Feature: Adventures and their endings
       its folder's (data/adventures/haywad/specs: 14, every ending); a witness for the Empty Seat (Father Isbister)
     How: Otty's count given at each stage (OR-6023's pulse); the sieve's finds drawn from a Deem table; a spec of the
       bell and the persuasion
+    When: M22-beta, World
+
+  @OR-7220 @P3 @requirement
+  Scenario: The Candlewing Road's thin parts (doc/adventures/candlewing/friction.md)
+    Wanted: The Candlewing Road's thin parts: the amber route's three payoffs (the Fete of Amber, Pennet's minute,
+      Ennor in the river) seen only by spec; each ending a paragraph, the held and stripped lamps' epilogues thin; the
+      night counted by the hour from the day of coming, so that a company come after five has no amber route and one
+      come after ten meets the lamps, the rising and the passing at once; no companion path for Pim or Ennor;
+      Pennet's payoff one line; the Reeve's two persuasions and Ennor's hard check played in no spec |
+      doc/adventures/candlewing/friction.md (adventure/candlewing), integrated 2 December
+    Status: open (2 Dec): mended at integration: it was in no country, and is a province now, placed after the first
+      country filled (OR-5910): west, the Candlewood on wood and meadow, its marker Ennor Tillet, four hexes or more
+      from the first town, led to after the first return and after the others (the candle-gold silk, asked of the
+      merchant: test/features/world/the-town-leads-on); its dialogue cut within every prose rule
+      (test/small/speech-prose: 41 faults to none); ten talks whose words were all they did teach what they tell, and
+      the time left to blow amber is read before sand is dug (data/adventures/candlewing/specs/mended.kyr); the mere
+      sand and the jar of candlewings are things carried, no longer flags; its two closed changes say the world, where
+      they had said a refusal in the room unasked; its names made free (Oswin Glazebrook, Philippa Pennet); its pitch
+      written; its specs its folder's (15, every ending)
+    How: the night's hours staged from the company's coming (OR-7223's arrival clock); Pim or Ennor who follows; a
+      scene for each amber payoff; specs of the Reeve's persuasions and Ennor's hard check
     When: M22-beta, World
 
   Scenario: on s0, grows between the company's visits, and each return sees it grown

@@ -3961,6 +3961,15 @@ The worlds that ship with the game.
 
 > The march road brings you up out of the snow-fields to a stone cross where the fell road begins: north over Carth Fell, and down across the white Levels to Gaunt, the walled city of the Minster, three days before the Fast. On the step of the Cross a barefoot old man is mending a sandal he does not need, and beside him a beadle sits with his frozen foot in his hat.
 
+### The Candlewing Road
+
+*Kyr* · `campaign:candlewing`
+
+- Regions and sites: candlewing
+- Kits placed: —
+
+> One night a year the candlewings rise out of the Candlewood and go over Wennock green to the Lorn Mere, steering by cold white light. This year the Reeve has hung a hundred white lanterns for a fete. The blind Warden who walks before the host has given away everything she owns.
+
 ### The Cradle Across the Cleave
 
 *Kyr* · `campaign:cleave`

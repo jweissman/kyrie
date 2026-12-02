@@ -3,12 +3,12 @@ import { TownLeadWalk } from '../../support/town-lead-walk';
 import type { TwoExpeditions } from '../../support/two-expeditions';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The town leads on: each adventure integrated
-// on 1 December (integrate3-1201, integrate4-1201, beyond2-1201) reached from the first town by its lead, as the Lull
-// is by the first (test/features/world/the-town-leads-out). The reference life on s0 down under the stones and back to
-// the board, kept once; for each province, the sign seen on the green, asked of the one it is asked of, and the aim
-// followed by its gold alone to the province's way in, where the province is installed (TownLeadWalk: the ways in the
-// town gives before its own are marked been). A whole drawn life and a trip down, then a walk across the country for
-// each: CI's suite and the night's, never the push lane's ten seconds.
+// on 1 and 2 December (integrate3-1201, integrate4-1201, beyond2-1201, integrate-1202) reached from the first town by
+// its lead, as the Lull is by the first (test/features/world/the-town-leads-out). The reference life on s0 down under
+// the stones and back to the board, kept once; for each province, the sign seen on the green, asked of the one it is
+// asked of, and the aim followed by its gold alone to the province's way in, where the province is installed
+// (TownLeadWalk: the ways in the town gives before its own are marked been). A whole drawn life and a trip down, then
+// a walk across the country for each: CI's suite and the night's, never the push lane's ten seconds.
 const reached: Record<string, [RegExp, RegExp, string]> = {
   dryfleet: [/bucket of grey mud/, /[‘']Landfall mud,[’'] says/, 'Go east to Landfall, where the sea went out.'],
   rejoinder: [/twist of grey wool/, /[‘']Rejoinder wool,[’'] says/, 'Go west to Rejoinder, on the Reply.'],
@@ -23,6 +23,8 @@ const reached: Record<string, [RegExp, RegExp, string]> = {
   glassfall: [/bolts of quilted felt/, /[‘']Cullet felt,[’'] says/, 'Go to Cullet, for the Night of the Glassfall.'],
   haywad: [/combs cut from grey baleen/, /[‘']Stranding baleen,[’'] says/,
     'Go to Stranding, on Skelder Moor, where the whale lies.'],
+  candlewing: [/CANDLE-GOLD, FROM WENNOCK/, /[‘']Candle-gold,[’'] says/,
+    'Go west to Wennock, in the Candlewood, before the moths rise.'],
 };
 describe('World › The town leads on', () => {
   let home: TwoExpeditions;
@@ -40,6 +42,6 @@ describe('World › The town leads on', () => {
     expect([...home.path.breaches, ...r.w.path.breaches]).toEqual([]);
   };
   it.each([["dryfleet"], ["rejoinder"], ["stillhours"], ["winnard"], ["latethunder"], ["ridgerace"],
-    ["lowlight"], ["glassfall"], ["haywad"]] as const)(
+    ["lowlight"], ["glassfall"], ["haywad"], ["candlewing"]] as const)(
     'leads a life from the first town into %s by its sign on the green', country => leads(country), 600000);
 });

@@ -1,0 +1,34 @@
+// What integration mended in the Candlewing Road (doc/adventures/candlewing/friction.md).
+Module candlewing_mended "The Candlewing Road mended at integration" {
+  // Talk whose words were all it did teaches what it tells.
+  Spec eyes "teaches what its talk tells: the Warden's eyes" seed journey from arrive {
+    Play "To the edge of the wood", "Into the Warden's cottage", "Ask Ennor about her eyes".
+    Expect knows(party, eyes_known).
+  }
+
+  Spec fete "teaches what its talk tells: the Fete lit at seven" seed journey from arrive {
+    Play "Ask Dammary about the Fete".
+    Expect knows(party, fete_known).
+  }
+
+  Spec too_late "teaches what its talk tells: no time left to blow amber" seed journey from arrive, lore {
+    Play "Into Glazebrook's glassworks", "Tell Oswin the moths steer by white light", "=18:10",
+      "Ask Oswin whether there is still time".
+    Expect knows(party, late_known).
+  }
+
+  // The sand is dug for a reason the company has been told, and carried as a sack; the jar is a jar in hand.
+  Spec sand "keeps the mere sand for a company that knows what it is for, and carries it as a sack" seed journey
+    from arrive, lore {
+    Play "To the mere shore".
+    Expect no choice "Dig a sack of white sand".
+    Play "To Wennock green", "Into Glazebrook's glassworks", "Tell Oswin the moths steer by white light", "To Wennock green",
+      "To the mere shore", "Dig a sack of white sand from the mere shore".
+    Expect holding(party, mere_sand).
+  }
+
+  Spec jar "sells a jar of live candlewings the company carries" seed journey from arrive {
+    Play "Buy a jar of live candlewings".
+    Expect holding(party, moth_jar).
+  }
+}

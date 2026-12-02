@@ -1,0 +1,162 @@
+---
+id: candlewing
+title: The Candlewing Road
+description: Wennock, a village on a green in the Candlewood, on the one night in the year the candlewings rise; and the new glass lanterns the Reeve has hung for them.
+---
+```kyr
+Place candlewood "the Candlewood country" is region within imbar.
+Place wennock "Wennock" is settlement within candlewood at 0, 0.
+Place wood "the Candlewood" is wilderness within candlewood at 1, 0.
+Place mere "the Lorn Mere" is wilderness within candlewood at 2, 0.
+Place glassworks "Glazebrook's glassworks" is building within wennock.
+Place warden_house "the Warden's cottage" is building within wood.
+Place road "the Wennock road" is room within wennock at 0, 1 outdoors.
+Place green "Wennock green" is room within wennock at 1, 1 outdoors.
+Place glasshouse "the glasshouse" is room within glassworks at 1, 0.
+Place edge "the edge of the wood" is room within wood at 0, 0 outdoors.
+Place cottage "the Warden's cottage" is room within warden_house at 0, 1.
+Place shore "the mere shore" is room within mere at 0, 0 outdoors.
+Place orchard "the far shore" is room within mere at 1, 0 outdoors.
+Passage way_in "the Wennock road" is road between road and green taking 10 minutes.
+Passage glass_door "the glasshouse door" is door between green and glasshouse.
+Passage walk_up "the Pale Walk" is path between green and edge taking 20 minutes.
+Passage warden_door "the Warden's door" is doorway between edge and cottage.
+Passage walk_down "the Pale Walk, past the last house" is path between green and shore taking 30 minutes.
+Passage causeway "the water" is causeway between shore and orchard taking 30 minutes.
+
+// The night keeps its own clock, counted in watches (ten minutes each) from the company's coming.
+Relation begun(place). Measure arrDay(place).
+Rule begins when within(party, wennock) and not begun(wennock) { Assert begun(wennock). Set arrDay(wennock) to day(clock). }
+Query lampsHour() means begun(wennock) and (day(clock) - arrDay(wennock)) * 24 + hour(clock) >= 19.
+Query risingHour() means begun(wennock) and (day(clock) - arrDay(wennock)) * 24 + hour(clock) >= 22.
+Query overHour() means begun(wennock) and (day(clock) - arrDay(wennock)) * 24 + hour(clock) >= 23.
+Query shoreHour() means begun(wennock) and (day(clock) - arrDay(wennock)) * 24 + hour(clock) >= 24.
+Query crossHour() means begun(wennock) and (day(clock) - arrDay(wennock)) * 24 + hour(clock) >= 25.
+Query lateCrossHour() means begun(wennock) and (day(clock) - arrDay(wennock)) * 24 + hour(clock) >= 27.
+Query dawnHour() means begun(wennock) and (day(clock) - arrDay(wennock)) * 24 + hour(clock) >= 30.
+Query timeToBlow() means begun(wennock) and (day(clock) - arrDay(wennock)) * 24 + hour(clock) + 2 <= 19.
+Query hushHour() means begun(wennock) and (day(clock) - arrDay(wennock)) * 24 + hour(clock) >= 20.
+Query evenHour() means begun(wennock) and (day(clock) - arrDay(wennock)) * 24 + hour(clock) >= 17.
+
+Relation burned(place). Relation passed(place). Relation hushKept(place).
+Relation shadesMade(group). Relation reeveHolds(group). Relation reeveCross(group).
+Relation reeveGlad(group). Relation ennorAccepted(group). Relation ennorStays(group).
+Relation ennorCrossed(group). Relation ennorLost(group). Relation ennorSet(group).
+Relation orchardTold(group). Relation orchardKept(group). Relation fateTold(entity).
+Query closing() means dawnHour() or orchardTold(party) or orchardKept(party).
+
+Discovery pale_known "The candlewings steer by cold white light. Amber they ignore, as a river ignores a cart-track." { Known by pennet. }
+Discovery amber_known "Amber glass is the Hush's lamp. The moths have gone over amber for two hundred years and never once come down." { Known by ennor. }
+Discovery rising_known "The host rises two hours after the chapel's seventh bell, out of the Candlewood's edge, and is over the green within the hour." { Known by pennet. }
+Discovery line_known "The host goes out over the Lorn Mere in a line as straight as a rule. A line that straight is a road." { Known by pennet. }
+Discovery plan_known "Ennor Tillet has given away her cat, her bed and her good shawl. She means to follow the host over the mere.".
+Discovery pim_known "Pim Tillet is to carry the felt stick next year, and has not slept for dread of it.".
+Discovery bridge_known "Wennock's bridge went in the spring. Half the young have gone to towns that have bridges, and the Fete is the Reeve's one idea.".
+Discovery loan_known "Hobart Sprake lent the Reeve the cost of the lanterns, against a night's moth-dust.".
+Discovery dust_known "Candlewing dust is candle-gold, the best yellow in Imbar. A moth burned in a lamp gives it up in a pinch.".
+Discovery rising_seen "You saw the Candlewood's oaks begin to shine from inside, and the host come out of them like a breath let go.".
+Discovery passing_seen "You saw the host come down the Walk over Wennock green.".
+Discovery eyes_known "Ennor Tillet's eyes are going. By spring she will not see a lamp, and she cannot read the Walk without help.".
+Discovery stick_known "Pim Tillet is to carry the Warden's felt stick next year, and is afraid the host will not follow him.".
+Discovery fete_known "The Reeve lights the Fete lanterns at the chapel's seventh bell, to be seen from the Dun Rì road.".
+Discovery reeve_hush "Dammary Haddock carried the Warden's stick at ten, and was never told why the Hush is kept.".
+Discovery reeve_doubts "The Reeve will not take the moths' white on Pennet's word. A Fete that nobody else has might move her.".
+Discovery glass_known "Oswin Glazebrook's Fete lanterns are a new white glass, clear as ice.".
+Discovery oswin_never "Oswin Glazebrook has never seen a candlewing. Nobody told him what his lanterns are lit for.".
+Discovery amber_recipe "Oswin Glazebrook can blow amber glass in two hours, with a sack of sand from the Lorn Mere and eight coin for the iron.".
+Discovery late_known "There is no time to blow amber before the bell. The Fete lanterns must be held unlit, or their wicks pulled.".
+Discovery count_known "Hobart Sprake reckons a burned host would give him the dust of a hundred thousand moths.".
+Discovery orchard_seen "The far shore of the Lorn Mere is an island of white-barked trees, hung to the ground with sleeping candlewings.".
+
+Milestone m_rising "saw the Candlewood begin to shine" worth 80 when knows(party, rising_seen).
+Milestone m_held "kept the Reeve's lamps from the host" worth 150 when reeveHolds(party) or state(lamps, amber) or state(lamps, lit_amber).
+Milestone m_amber "found Wennock a colour of its own" worth 150 when reeveGlad(party).
+Milestone m_passing "watched the host pass over the green" worth 100 when passed(wennock) and knows(party, passing_seen).
+Milestone m_jar "lit the water with a jar of candlewings" worth 120 when state(waterroad, jarlit).
+Milestone m_orchard "crossed the Lorn Mere and saw where the moths go" worth 300 when knows(party, orchard_seen).
+Milestone m_warden "kept the Warden on the shore" worth 200 when ennorStays(party).
+Kind mere_sand "a sack of white mere sand" is gear worth 0 weighing 3 described "A sack of fine white sand off the Lorn Mere shore, wet at the bottom.".
+Kind moth_jar "a jar of live candlewings" is gear worth 6 weighing 1 described "A glass jar with a dozen candlewings crawling on the inside, each as big as your hand. It glows like milk with a lamp behind it.".
+Hazard sink "A step off the causeway into black water" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
+Thing lamps "the Fete lanterns" at green {
+  State strung "A hundred glass lanterns hang over the green on cords, white as ice, unlit. Men on ladders are still hanging more.".
+  State amber "The Fete lanterns hang over the green in amber glass, the colour of strong tea, unlit.".
+  State held "The Fete lanterns hang over the green unlit. The Reeve has said they stay so until the host is by.".
+  State stripped "The Fete lanterns hang over the green with their wicks pulled, and give back the sky.".
+  State lit_white "A hundred white lanterns burn over the green, cold as moonlight on ice.".
+  State lit_amber "The Fete lanterns burn amber over the green, and the whole of Wennock is the colour of a held breath.".
+  Change hang "Hang Oswin's amber glass on the Fete lanterns" from strung to amber when shadesMade(party) "Every one is Oswin Glazebrook's white glass, from the glasshouse across the green.".
+  Change strip "Pull the wicks from the Fete lanterns" from strung to stripped.
+}
+Thing waterroad "the water" on causeway {
+  State unseen blocking "Past the last stone of the shore there is only black water, and no road in it.".
+  State lit "A road of pale stones lies a foot under the water, each one shining with the wings that have settled on it, and it goes on, straight, into the dark.".
+  State dim dangerous "The water is black, and what is under it is not to be seen. A few moths pass over it, here and there, and give no light to speak of.".
+  State jarlit "The jar in your hand throws a small cold light, and in it, a foot down, there are stones: a road, a stride wide.".
+  Hurts with sink when dim then dim.
+  Change hold_jar "Hold the jar of candlewings out over the water" from dim to jarlit when holding(party, moth_jar) "The water gives back no light of its own.".
+}
+Thing sleepers "the sleeping candlewings" at orchard {
+  State asleep "Every branch is hung with them, wings folded, and the whole island glows like milk with a lamp behind it.".
+  State few "A few hundred moths sleep on the lower branches, and the rest of the trees are bare and white and listening.".
+  Tries listening.
+  Wonder natural unique for aesthetic, spiritual, scientific "Where the Candlewood went when it was cut, it went here, to an island that no map shows, and the moths came after it. They sleep until the leaves come. The light of them in the first dawn is the colour of milk with a lamp behind it.".
+}
+```
+---
+SITUATION road-scene at road
+[when true] *The Wennock road comes down a long stubble field into beech. Ahead, a hundred glass lamps are being hung over a green, by men who keep glancing at the sky.*
+[when true] [as ambience] *A bell rings the hour from a chapel you cannot see. Nobody on the green looks round.*
+---
+SITUATION green-scene at green
+[when true] *A long green with a chapel at the top and a hollow oak at the foot, grey as bone. A road of grey flags crosses it, dead straight, from the wood to the mere: the Pale Walk, older than any house on it.*
+[when true] [as ambience] *Ladders, cord, glass, and a man swearing softly in a rhythm.*
+[when evenHour() and not lampsHour()] [as sign] *Every door on the green is being shut early, one by one, as if each house had been told something.*
+[when risingHour() and not overHour() and not passed(wennock) and not burned(wennock)] [as sign] *Up at the wood's edge the dark is the wrong colour. It is getting lighter.*
+---
+SITUATION glasshouse-scene at glasshouse
+[when true] *A long shed with a furnace the size of a cart, and shelves of white lanterns cooling under straw. The heat is a hand on your face.*
+[when true] [as sound] *The furnace ticks, and breathes, and ticks.*
+---
+SITUATION edge-scene at edge
+[when not risingHour()] *The Candlewood stops at the Walk as if cut with a rule. Beyond it are beech and dead oak, grey in any light, and so still that your own breath is a noise.*
+[when overHour()] *The oaks are dark again, and the air smells of cold milk and dust.*
+---
+SITUATION cottage-scene at cottage
+[when true] *One room. A bed-frame without a bed, a table, two lanterns, one of them shuttered. Everything else has gone: the walls show pale squares where things hung.*
+---
+SITUATION shore-scene at shore
+[when not passed(wennock) and not burned(wennock)] *Reeds, black water, and a shingle of white sand. The Pale Walk goes down into the Lorn Mere and does not come out.*
+[when passed(wennock) and not shoreHour()] *The reeds are shaking, though there is no wind. Something is coming down the Walk behind you.*
+[when passed(wennock) and shoreHour()] *The host goes out over the water in a single line, a hundred wings wide, and does not drop, and does not turn.*
+[when burned(wennock)] *Over the Lorn Mere a few hundred candlewings go out in a ragged string, low, as if they had lost something.*
+---
+SITUATION night-rules
+```kyr
+Rule hold_lamps when reeveHolds(party) and state(lamps, strung) { Assert state(lamps, held). }
+Rule lamps_white when lampsHour() and state(lamps, strung) and within(party, wennock)
+  says "The chapel bell goes seven, and the Reeve walks the green with a taper, and the lanterns come up one after another: white, white, white, until the green is lit like the floor of a shaft of ice." { Assert state(lamps, lit_white). }
+Rule lamps_white_far when lampsHour() and state(lamps, strung) and not within(party, wennock) { Assert state(lamps, lit_white). }
+Rule lamps_amber_far when lampsHour() and state(lamps, amber) and not within(party, wennock) { Assert state(lamps, lit_amber). }
+Rule lamps_amber when lampsHour() and state(lamps, amber) and within(party, wennock)
+  says "The chapel bell goes seven, and the Reeve walks the green with a taper, and the lanterns come up one after another, amber, amber, amber, like a very large fire seen through a very small door." { Assert state(lamps, lit_amber). }
+Rule hush_falls when hushHour() and not hushKept(wennock) and within(party, wennock)
+  says "The doors of Wennock shut. In the houses, hearths are banked and children are told to sleep. The Hush has begun, as it has every year. This year there are a hundred lanterns on the green." { Assert hushKept(wennock). }
+Rule host_burns when overHour() and state(lamps, lit_white) and not burned(wennock) and within(party, green)
+  says "The host comes down the Walk and sees the lanterns. It does not hesitate. It goes in, as a tide goes into a channel, and the green is a snow that falls upward, white and gold, and the lamps hiss, and the dust begins to settle on your shoulders." teaches passing_seen { Assert burned(wennock). }
+Rule host_burns_far when overHour() and state(lamps, lit_white) and not burned(wennock) and not within(party, green) { Assert burned(wennock). }
+Rule host_passes when overHour() and not state(lamps, lit_white) and not passed(wennock) and within(party, green)
+  says "The host comes down the Walk, a river of cold light, and goes over the green and the dark houses without a sound. Under the amber lamps the light on the flags is a floor of two colours. In a doorway a child sleeps with its mouth open, dreaming, you would swear, of some other country." teaches passing_seen { Assert passed(wennock). }
+Rule host_passes_far when overHour() and not state(lamps, lit_white) and not passed(wennock) and not within(party, green) { Assert passed(wennock). }
+Rule road_lights when shoreHour() and passed(wennock) and state(waterroad, unseen) { Assert state(waterroad, lit). }
+Rule road_darkens when shoreHour() and burned(wennock) and state(waterroad, unseen) { Assert state(waterroad, dim). }
+Rule sleepers_few when burned(wennock) and state(sleepers, asleep) { Assert state(sleepers, few). }
+Rule pennet_minute when at(party, edge) and risingHour() and not overHour() and not fateTold(pennet)
+  says "Pennet snaps her watch shut. 'Eleven years,' she whispers, 'and four seconds out. I am vindicated and I am wrong, and I have never been so happy.'" { Assert fateTold(pennet). }
+Observe ennor_walks_green at green as sign when overHour() and not shoreHour() and at(ennor, green) "Ennor Tillet goes down the middle of the Walk in front of the host, small and dark, with her shuttered lantern low. The light goes round her like a river round a post.".
+Rule sprake_kneels when overHour() and state(lamps, lit_white) and within(party, green) and not fateTold(lamps)
+  says "Hobart Sprake is on his knees in the gold dust with a dustpan, weeping. It is not sorrow." { Assert fateTold(lamps). }
+Observe edge_rising at edge as sign when risingHour() and not overHour() "The oaks are shining. Each hollow trunk is lit from inside, cold and white, and the light is moving up the bark and out of every crack." teaches rising_seen.
+Observe orchard_passed at orchard when passed(wennock) "White trees stand ankle-deep in water on a low island, and every branch is hung with candlewings asleep. The dawn comes up behind them the colour of milk with a lamp behind it." teaches orchard_seen.
+Observe orchard_burned at orchard when burned(wennock) and not passed(wennock) "White trees stand ankle-deep in water on a low island. A few hundred candlewings sleep on the lower branches. The rest of the wood is bare, and listening." teaches orchard_seen.
+```

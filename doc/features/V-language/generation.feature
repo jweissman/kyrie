@@ -499,3 +499,17 @@ Feature: Generation and tables
     Status: open (1 Dec)
     How: direction
     When: M22-beta, Instruments
+
+  @OR-7223 @P3 @direction
+  Scenario: The Kyr proposals of the adventures integrated on 2 December
+    Wanted: The Kyr proposals of the adventures integrated on 2 December: a night staged from the company's coming
+      (`AT 22:00 …` in a scene page, the arrival day's arithmetic written once: the Candlewing Road counts eleven
+      queries from `arrDay`); a person on a schedule (`Walks edge 22:00, green 23:00, shore 24:00`, where three rules
+      bind and retract `?p`); a thing carried with a state of its own without a kind declared (the jar); a Deem table
+      of a marvel's light (its colour, its behaviour); the parse's words where an author stalled (a fence after `---`
+      wanting a page header said only as "expected CHAPTER, ENDING…"; a Discovery's closing period; `Observe … teaches`
+      wanting `says`; `Retract at(x, ?p)` with `?p` unbound; a standing phrase without the bonds rule failing deep in
+      a lowering; a Wonder with no act refused) | the integration of the Candlewing Road, 2 December (its friction.md)
+    Status: open (2 Dec)
+    How: direction
+    When: M22-beta, Instruments
