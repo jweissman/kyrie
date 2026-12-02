@@ -25,7 +25,7 @@ class Strongroom {
   static async said(s: PlaySession, command: string) {
     const before = PlayerView.observe(s.campaign), event = await s.leg(command);
     const f = ActionFeedbackView.read(s.campaign, event, before);
-    return [f.result, ...f.observations, ...f.events, ...f.immediate].join(' ');
+    return [f.result, ...f.observations, ...f.events, ...f.immediate.map(l => l.text)].join(' ');
   }
 }
 

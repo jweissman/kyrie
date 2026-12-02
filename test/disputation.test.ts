@@ -45,7 +45,7 @@ class Green {
     if (!c) { throw new Error(`No ${pattern}: ${this.names(s).join(' | ')}`); }
     const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
-    return this.said([f.result, ...f.immediate].join(' '));
+    return this.said([f.result, ...f.immediate.map(l => l.text)].join(' '));
   }
   static holds(s: PlaySession, name: string, ...args: string[]) {
     return s.campaign.world.test(ModuleWriter.call(name, ...args.map(a => `disputation__${a}`)));

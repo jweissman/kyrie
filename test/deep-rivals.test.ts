@@ -49,7 +49,7 @@ class Rivals {
     if (!c) { throw new Error(`No ${pattern}: ${this.names(s).join(' | ')}`); }
     const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
-    return [f.result, ...f.immediate, ...(event.perceptions ?? []).map(p => p.text)].join(' ');
+    return [f.result, ...f.immediate.map(l => l.text), ...(event.perceptions ?? []).map(p => p.text)].join(' ');
   }
   static slay(s: PlaySession, creature: string) {
     const lease = (s.campaign as unknown as { creatures: CreatureStore }).creatures.acquire([creature]);

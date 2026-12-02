@@ -34,7 +34,8 @@ class Delve {
     const feedback = ActionFeedbackView.read(s.campaign, event, before), f = feedback;
     const leaf = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign), { event, feedback, said: choice.choice.name,
       moved: before.location?.id !== s.campaign.world.one('at', 'party') });
-    return [...(leaf.exchange?.lines ?? []).map(l => l.text), f.result, ...f.observations, ...f.events, ...f.immediate,
+    return [...(leaf.exchange?.lines ?? []).map(l => l.text), f.result, ...f.observations, ...f.events,
+      ...f.immediate.map(l => l.text),
       ...f.discoveries].join(' ');
   }
   static async walk(s: PlaySession, patterns: RegExp[]) { for (const p of patterns) { await this.take(s, p); } }
