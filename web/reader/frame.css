@@ -390,9 +390,8 @@ html, body { overflow: hidden; }
   .title-page[data-mode="title"] .title-main { width: 100%; align-items: flex-end; padding-right: var(--menu-edge);
     text-align: left; }
   .title-page[data-mode="title"] .title-menu { width: var(--menu-rows); }
-  /* Its ways in at the column's left edge, as every menu's rows begin there, but narrow (OR-7192): a way in is a few
-     letters, and a row the column's whole width had read as a utilitarian menu. */
-  .title-page[data-mode="title"] .title-menu:not(.begin-menu) ul { max-width: 288px; }
+  /* Its ways in in the frame's own column, as every page's (menu-placement, OR-7130): the title differs by its hints
+     alone (AGENTS.md), its restraint the rows' height and type (OR-7192), not a column of its own. */
 }
 /* The oracle (OR-1151): a developer's, in a dev build or with ?oracle alone. A small neutral ring in the corner the
    frame leaves (its margin, bottom left), never over the stage's words; pressed, what is seen as plain text in an

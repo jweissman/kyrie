@@ -37,8 +37,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title, restrained', () => {
       expect(t.row.h).toBeGreaterThanOrEqual(40);
       expect(t.row.h).toBeLessThanOrEqual(46);
       expect(t.size).toBeLessThanOrEqual(14);
-      // On a wide window the column is narrow; on a phone the rows are the safe zone's width, as every menu's (OR-380).
-      expect(t.row.w).toBeLessThanOrEqual(t.view.w >= 900 ? 300 : t.view.w * 0.8 + 1);
+      // The frame's own column, as every page's (menu-placement holds it shared, OR-7130); on a phone the safe zone's
+      // width (OR-380). The restraint is the rows' height and type above, not a narrower column.
+      expect(t.row.w).toBeLessThanOrEqual(t.view.w >= 900 ? 500 : t.view.w * 0.8 + 1);
       // The sigil at the column's head: over the name, at the rows' left edge, small.
       expect(t.sigil).toBeDefined();
       expect(t.sigil!.y + t.sigil!.h).toBeLessThanOrEqual(t.mark.y);
