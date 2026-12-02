@@ -17,11 +17,10 @@ describe('a moment on the page', () => {
     detail: 'level 2', amount });
   const told = (...said: (string | CombatEvent)[]) => {
     // As the narrator gives them: each line with what the engine says it is (AR-05).
-    const events = said.filter((x): x is CombatEvent => typeof x !== 'string');
-    const moments = LineMoments.told(events, state, e => CombatPresenter.format(e, state));
-    const lines = said.map((x, i) => ({ text: typeof x === 'string' ? x : moments[events.indexOf(x)]!.text,
-      kind: 'event' as const, at: i }));
-    const { plain, levels } = Moments.of(LineMoments.typed(lines, LineMoments.keyed(moments)));
+    // Each line made from its event carries what it is (ActionFeedback.immediate).
+    const lines = said.map((x, i) => typeof x === 'string' ? { text: x, kind: 'event' as const, at: i }
+      : { text: CombatPresenter.format(x, state), kind: 'event' as const, at: i, ...LineMoments.moment(x, state) });
+    const { plain, levels } = Moments.of(LineMoments.typed(lines));
     return { plain: plain.map(l => l.text),
       html: levels.length ? renderToStaticMarkup(createElement(Moments.Levelled, { levels })) : '' };
   };

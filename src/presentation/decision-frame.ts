@@ -27,7 +27,8 @@ export class DecisionFrame {
   // Not said as opened: what is always to hand (talking to someone just left had been "Now open: Talk to Bask").
   static readonly quiet = ['take_leave', 'leave', 'wait', 'talk_to'];
   static after(acted: Acted, acts: Promoted[], standing: Standing): AfterAct {
-    const f = acted.feedback, result = [f.result, ...f.discoveries, ...f.observations, ...f.events, ...f.immediate]
+    const f = acted.feedback;
+    const result = [f.result, ...f.discoveries, ...f.observations, ...f.events, ...f.immediate.map(l => l.text)]
       .find(t => t?.trim());
     const next = this.next(acted, acts, standing);
     return { attempt: f.attempt, ...result ? { result: Sentences.first(result) } : {},

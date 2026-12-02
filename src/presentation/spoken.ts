@@ -1,3 +1,4 @@
+import { LineMoments, type Typed } from './line-moments';
 import { Sentences } from './sentences';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { ObservationText, type Operator } from 'kyr-lang';
@@ -30,9 +31,11 @@ export class Spoken {
   }
   // A word said to someone that may not come off is told by its roll, then by what they say back (OR-850): the roll
   // had come after their answer, and after the next question they put.
-  static rolled(speaker: string | undefined, fight: boolean, feedback: ActionFeedback): { text: string; kind: 'roll' }[] {
-    return (speaker && !fight ? feedback.rolls.filter(t => feedback.immediate.includes(t)) : [])
-      .map(text => ({ text, kind: 'roll' as const }));
+  // Each as it was made, with the roll it was (FeedbackLine).
+  static rolled(speaker: string | undefined, fight: boolean, feedback: ActionFeedback): ({ text: string; kind: 'roll' }
+    & Typed)[] {
+    return (speaker && !fight ? feedback.immediate.filter(l => l.rolled) : [])
+      .map(l => ({ text: l.text, kind: 'roll' as const, ...LineMoments.carried(l) }));
   }
   // A conversation's act: a topic, or turning to someone to talk.
   static talking(operator: Operator | undefined): boolean { return !!operator?.topic || operator?.schema === 'talk_to'; }

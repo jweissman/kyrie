@@ -8,7 +8,9 @@ import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ModuleWriter, World, type Change } from 'kyr-lang';
 import { CreatureFacts } from '../src/campaign/creature-facts';
 import { CreatureStore } from '../src/creature-store';
-import { Narration } from '../src/presentation/narration';
+import { Narration, type Tidied } from '../src/presentation/narration';
+import { CombatPresenter } from '../src/ui/combat-presenter';
+import type { BattleState, CombatEvent } from '../src/model';
 import { ScreenModel } from '../src/ui/screen-model';
 
 // What a place says is what is so. Found by an independent review of the deployed game, in a tin-miners' galleries
@@ -64,8 +66,16 @@ describe('a place says what is so', () => {
     // What it was worth is said as what it was for, not taken for a fight's.
     expect(event.combat.filter(e => e.type === 'gain').map(e => e.type === 'gain' && e.detail))
       .toContain('experience: deserters on the road, seen through');
-    expect(Narration.tidy(['Wenna gains 300 experience: deserters on the road, seen through.',
-      'Cyril gains 300 experience: deserters on the road, seen through.']))
+    // Each gain as it was made, from its event (Narration.gain: OR-5203), merged by what was gained.
+    const state = { combatants: [{ id: 'w', name: 'Wenna' }, { id: 'c', name: 'Cyril' }], turn: 0, actor: '',
+      outcome: null } as unknown as BattleState;
+    const gained = (id: string): Tidied => {
+      const e = { type: 'gain', turn: 0, actor: id, target: id, amount: 300, seen: 'deserters on the road',
+        detail: 'experience: deserters on the road, seen through' } as CombatEvent;
+      const text = CombatPresenter.format(e, state);
+      return { text, ...Narration.gain(e, state, text) };
+    };
+    expect(Narration.tidy([gained('w'), gained('c')]))
       .toEqual(['Wenna and Cyril each gain 300 experience: deserters on the road, seen through.']);
     expect(Galleries.seen(after)).not.toContain('lean on pikes by a fire');
   }, 60000);

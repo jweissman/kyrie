@@ -51,7 +51,7 @@ describe('two fights in one', () => {
       'Rharash hits the first of the pack (rolled 15, needed 9).',
       'The first of the pack takes 1 slashing damage.', 'The first of the pack falls.',
       'The fight is won.'];
-    expect(Narration.tidy(lines, lines.length)).toEqual(['Wenna takes 3 bludgeoning damage (0 HP left).', 'Wenna falls.',
+    expect(Narration.tidy(lines.map(text => ({ text })), lines.length)).toEqual(['Wenna takes 3 bludgeoning damage (0 HP left).', 'Wenna falls.',
       'Rharash hits the first of the pack.', 'The first of the pack takes 1 slashing damage.',
       'The first of the pack falls.', 'The fight is won.']);
   });

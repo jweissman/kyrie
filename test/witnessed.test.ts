@@ -36,7 +36,7 @@ describe('what the company witnesses', () => {
     // Both were done, as the road began; the company saw neither.
     expect((e.npc ?? []).length).toBe(2);
     expect((e.npc ?? []).map(n => [n.actor, n.goal])).toEqual([['m__bede', 'tidy'], ['m__hermit', 'spite']]);
-    expect(ActionFeedbackView.read(c, e, before).immediate.filter(t => t.startsWith('You witness'))).toEqual([]);
+    expect(ActionFeedbackView.read(c, e, before).immediate.filter(l => l.text.startsWith('You witness'))).toEqual([]);
     expect(PlayerView.chronicle(c).filter(x => x.kind === 'npc')).toEqual([]);
   }, 60000);
 });

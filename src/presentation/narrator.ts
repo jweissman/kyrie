@@ -485,8 +485,8 @@ export class Narrator {
       ...waiting ? seen.filter(l => l.text !== feedback.result) : [], ...feat, ...changing ? events : [],
       ...rolled, ...done, ...first ? [] : opened, ...spoken.map(text => ({ text, kind: 'speech' as const, by: speaker! })),
       ...changing || fight ? [] : events, ...voiced, ...put,
-      ...feedback.immediate.filter(t => !rolled.some(r => r.text === t)).map(text => ({ text: text.replace(/^You witness: /, ''), kind: feedback.lapsed?.includes(text)
-        ? 'event' as const : fight ? 'fight' as const : feedback.rolls.includes(text) ? 'roll' as const : 'event' as const })),
+      ...feedback.immediate.filter(l => !rolled.some(r => r.text === l.text)).map(l => ({ ...l, text: l.text.replace(/^You witness: /, ''), kind: feedback.lapsed?.includes(l.text)
+        ? 'event' as const : fight ? 'fight' as const : l.rolled ? 'roll' as const : 'event' as const })),
       ...outcome,
       // What a fight set off is told after the blows that set it off: the Banns at Hessel read a man on his knees
       // saying "You'll live" before the blow that felled the footpad (its friction 3).
@@ -512,14 +512,14 @@ export class Narrator {
     // begin to attack the wheel-keeper" was told of a company that walked into the wheel-room and fled).
     const operator = campaign.operator(event.action), act = operator?.schema;
     const begun = event.cut && !event.prelude && operator?.name, me = SecondPerson.alone(campaign);
-    const revealed = this.revealed(campaign, event), moments = LineMoments.keyed(feedback.moments);
+    const revealed = this.revealed(campaign, event);
     // Condensed only where the one who plays had a turn in it, and so saw it blow by blow: paralysed by the first blow
     // of the keeper of the vault, Wenna never moved, and was told only the last of four rounds (cold play 6, CL-51).
-    const turned = Narration.tidied(unique, fight && FightSeen.acted(campaign, event), moments).map(l => me && ['telling', 'event', 'change'].includes(l.kind)
-      ? { ...l, text: SecondPerson.turn(l.text, me) } : l)
+    const turned = Narration.tidied(unique, fight && FightSeen.acted(campaign, event)).map(l => me && ['telling', 'event', 'change'].includes(l.kind)
+      ? Narration.said(l, SecondPerson.turn(l.text, me)) : Narration.said(l))
       .map(l => revealed.has(NarratorWords.plain(l.text)) ? { ...l, kind: 'revelation' as const } : l);
     // Each speech its own paragraph, a speaker's turn three sentences, the rest owed (OR-2103: SpeechOwed).
-    const { lines: out, owed } = this.spoken(campaign, turned, operator, { ...event, informant, fight, said: moments });
+    const { lines: out, owed } = this.spoken(campaign, turned, operator, { ...event, informant, fight });
     return { ...told.said ? { said: begun ? Narrator.begun(begun) : Spoken.said(operator, told.said) } : {},
       lines: out, ...owed ? { owed } : {}, notes: noted.map(n => Noted.said(n)), ...noted.length ? { noted } : {},
       ...act ? { act } : {},
@@ -540,11 +540,11 @@ export class Narrator {
   // by the storm.
   static begun(name: string): string { return `Begin to ${name.charAt(0).toLowerCase()}${name.slice(1)}`; }
   private static spoken(campaign: Campaign, lines: ExchangeLine[], operator: Operator | undefined,
-    at: { informant?: string; fight: boolean; speaker?: string; said: ReadonlyMap<string, Typed> }):
+    at: { informant?: string; fight: boolean; speaker?: string }):
     ReturnType<typeof SpeechOwed.told> {
-    // (Given the event whole, for its speaker; said: what each line is, as the engine told it.)
+    // (Given the event whole, for its speaker.)
     const id = at.speaker ?? at.informant;
-    const told = SpeechOwed.told(LineMoments.typed(Spoken.by(lines, campaign, operator, at.speaker), at.said),
+    const told = SpeechOwed.told(LineMoments.typed(Spoken.by(lines, campaign, operator, at.speaker)),
       id ? { id, name: this.nameOf(campaign, id) } : undefined, at.fight);
     // Each engine update marked as one (ExchangeLine.update), for the flow to leave to the log, a sentence at a time.
     return { ...told, lines: told.lines.flatMap(l => ScreenEconomy.parted(l)) };

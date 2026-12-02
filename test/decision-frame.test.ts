@@ -10,7 +10,7 @@ import type { Promoted } from '../src/presentation/glance-types';
 // on the well-post read; and on acts made up for it.
 class Made {
   static feedback(extra: Partial<ActionFeedback> = {}): ActionFeedback {
-    return { attempt: 'Pull the lever', result: '', resources: [], time: '', immediate: [], discoveries: [], rolls: [],
+    return { attempt: 'Pull the lever', result: '', resources: [], time: '', immediate: [], discoveries: [],
       observations: [], available: [], unavailable: [], events: [], ...extra };
   }
   static act(choice: string, why: Promoted['why'], extra: Partial<Promoted> = {}): Promoted {

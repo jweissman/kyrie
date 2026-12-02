@@ -18,8 +18,6 @@ export interface Levelled { who: string; level: string; hp: string }
 export type SightPart = { part: 'sight'; bearing: string; distance: string; place: string }
   | { part: 'known'; place: string } | { part: 'credit' } | { part: 'way'; way: string } | { part: 'beyond'; beyond: string };
 export interface Typed { ended?: Ended; levelled?: Levelled; roll?: Throw; sight?: SightPart }
-// A line as the engine told it, with what it is: a roll, something seen through, a level gained.
-export interface Said { text: string; moment: Typed }
 export class LineMoments {
   static readonly sightAt = new RegExp('^To the (north|north-east|east|south-east|south|south-west|west|north-west), '
     + '(not far off|some way off|a long way off|far off, through the glass): (.+)\\.$');
@@ -27,19 +25,19 @@ export class LineMoments {
   static readonly credit = /^It is .+ that makes it out\.$/;
   static readonly way = /^The way to .+?: (.+)\.$/;
   static readonly beyond = /^Beyond it, over the march: (.+)\.$/;
-  // Each line with what it is: what the engine said it was as it told it (moments: each roll, each thing seen through
-  // and each level of the act, with the line that tells it, see told; as tidied, see Narration.tidied), never read
-  // back from its words (OR-5201); and a part of a view from up high, by its words still.
-  static typed<L extends { text: string }>(lines: L[], moments: ReadonlyMap<string, Typed> = new Map()): (L & Typed)[] {
-    return lines.map(l => ({ ...l, ...this.of(l.text), ...moments.get(l.text) }));
+  // Each line with a part of a view from up high, by its words still (OR-5204); what else a line is, it carries from
+  // where it was made (see moment).
+  static typed<L extends { text: string }>(lines: L[]): (L & Typed)[] {
+    return lines.map(l => ({ ...l, ...this.of(l.text) }));
+  }
+  // What a line is said to be, alone (a line made with one carries it on: see Narration.tidied).
+  static carried(l: Typed): Typed {
+    return { ...l.roll ? { roll: l.roll } : {}, ...l.ended ? { ended: l.ended } : {},
+      ...l.levelled ? { levelled: l.levelled } : {} };
   }
   static of(text: string): Typed {
     const sight = this.sight(text);
     return sight ? { sight } : {};
-  }
-  // The moments said, by the line that says each.
-  static keyed(said: readonly Said[] = []): Map<string, Typed> {
-    return new Map(said.map(s => [s.text, s.moment]));
   }
   private static sight(text: string): SightPart | undefined {
     const m = this.sightAt.exec(text), k = this.known.exec(text), w = this.way.exec(text), b = this.beyond.exec(text);
@@ -47,17 +45,13 @@ export class LineMoments {
       : this.credit.test(text) ? { part: 'credit' } : w ? { part: 'way', way: w[1]! }
       : b ? { part: 'beyond', beyond: b[1]! } : undefined;
   }
-  // Each check and save of an act told (CombatPresenter.format), with the roll it was, from the event itself: who made
-  // it, by name as the line says them; what, as the page says it; the face; the least face that would have done it.
-  // And each thing seen through, and each level gained, with what it gave.
-  // told: the line the presenter tells it in (CombatPresenter.format, given by what tells it: the presentation does not
-  // reach back into the screen's presenter).
-  static told(events: readonly CombatEvent[], state: BattleState, told: (e: CombatEvent) => string): Said[] {
-    return events.flatMap(e => {
-      const roll = this.thrown(e, state), gained = roll ? {} : this.gained(e, state);
-      const moment: Typed = roll ? { roll } : gained;
-      return Object.keys(moment).length ? [{ text: told(e), moment }] : [];
-    });
+  // What a check, a save or a gain is as its line tells it (CombatPresenter.format), from the event itself: a roll
+  // (who made it, by name as the line says them; what, as the page says it; the face; the least face that would have
+  // done it), a level gained and what it gave, or experience for something seen through. Set on the line as it is
+  // made (ActionFeedback.immediate), never read back from its words, nor joined to it by them (OR-5201, OR-5203).
+  static moment(e: CombatEvent, state: BattleState): Typed {
+    const roll = this.thrown(e, state);
+    return roll ? { roll } : this.gained(e, state);
   }
   // A level gained (CombatPresenter.gained: "Hild reaches level 3 (+6 HP)."), or experience for something seen through
   // ("Hild gains 300 experience: the fever, seen through.", Progression: its `seen`).
