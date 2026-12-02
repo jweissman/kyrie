@@ -356,12 +356,60 @@ Feature: Countries and regions
     When: M22-beta, World
 
   @OR-6128 @P2 @direction
-  Scenario: The march-stone as the world's end
-    Wanted: Retire the generated countries beyond the march (WorldAssembler.beyond, Frontier.expand's edge branch,
-      the ahead-drawing in Frontier.prepare), the march-stone kept as a place whose road goes no further, as a sea's
-      shore already is; once the career's dragon (Career.dragon) and the warden of Dun Rìerdan have places inside the
-      first country. Deletes the engine's slowest transition (OR-5320) and about a dozen crossing specs. A choice of
-      the world's shape: the owner's call (doc/architecture/perf/country-beyond-1201.md) | the owner, 1 December; the
-      meter-1201 builder
+  Scenario: The world goes on past every march, realised as it is walked, with no wall but sea and mountain
+    Wanted: An infinite hexcrawl with no hard barrier but the organic (seas, mountain ranges with their passes): the
+      world as one lattice of hexes realised on demand at increasing detail (sketch, region, rooms), keyed by stable
+      identity, its countries an emergent layer over the land, not walls (doc/architecture/world-beyond-1201.md). As
+      first filed (the march-stone as the world's end, the generated countries beyond retired) it is rejected by the
+      owner's ruling; what is retired is the vestige of authored countries beyond (OR-6297), and the crossing's cost
+      by realising per level (OR-6292). Compactification still governs play: nothing leads over a march (OR-6127) |
+      the owner, 1 December ("We absolutely want an infinite universe you can hexcrawl through regardless and no hard
+      barriers (other than oceans and mountains, organic in-universe barriers)"); the meter-1201 builder; rewritten by
+      the worldbeyond-1201 builder
+    Status: open (1 Dec)
+    When: M22-beta, World
+
+  @OR-6290 @P2 @requirement
+  Scenario: The land agrees across a march, as it does within a country
+    Wanted: Every generated country's land beyond the first laid on one lattice of heights read from the world's seed
+      and the hex alone (src/world/land/lattice.ts), so the land on either side of a march agrees and a range runs on
+      across it; the first country kept its seed's, the lattice blended to its rim. Today each country's heights are
+      drawn alone from a stream of their own (Heights.make), and on kite the mean height change across a march is
+      0.228 against 0.083 within a country (2.75 times: a cliff at every march); the lattice's is 0.016 against 0.025
+      | the worldbeyond-1201 builder, 1 December (doc/architecture/world-beyond-1201.md)
+    How: Heights.make reads Lattice.height for its block, its terrain's shape applied over it; the biome census holds
+      each terrain reading as itself
+    Status: open (1 Dec)
+    When: M22-beta, World
+
+  @OR-6291 @P2 @requirement
+  Scenario: A country's border is crossed wherever the land allows, not at one march-stone a side
+    Wanted: The land leaves its country's 20 by 14 rectangle on every side: a border crossed by any passable hex, the
+      march-stone a place on the road where a road crosses, not the only door. Today the land is left only at one
+      march-stone a side (Borders.make, RegionBorders), a side whose road cannot be routed has none at all
+      (Borders.make's empty answer after its slack), and the march is a two-hour road with no land under it
+      (data/generation/wild/march.kyrt) | the worldbeyond-1201 builder, 1 December, under the owner's ruling of that
+      day (doc/architecture/world-beyond-1201.md)
+    How: after OR-6290 and OR-6292; the realm a hex falls in is the nearest country's heart (Lattice.realm)
+    Status: open (1 Dec)
+    When: M22-beta, World
+
+  @OR-6294 @P3 @requirement
+  Scenario: What the world finds by rule it finds at any distance
+    Wanted: The searches that end at a fixed ring read the lattice by rule instead, so none is a hidden world's end:
+      Career.dragon gives no dragon where no mountain country lies within four rings, and WorldShape.seat no seat
+      within eight | the worldbeyond-1201 builder, 1 December (doc/architecture/world-beyond-1201.md)
+    Status: open (1 Dec)
+    When: M22-beta, World
+
+  @OR-6297 @P2 @requirement
+  Scenario: The authored countries beyond a march, retired with their specs
+    Wanted: Every authored country is a province (all 50 of data/adventures/countries.json; Countries.marches is
+      empty), so the machinery of an authored country beyond a march is vestige: Countries.plan, fits and held,
+      Frontier.fits, holds and the authored branch of closed, named's closed way, the folk's "no road goes over into it
+      from this side", and the specs that set an authored country beyond (beyond-either-order, countries-seeded-apart,
+      parts of frontier and one-imbar), each retired with its reason; Career.dragon and autoplay's tour read the
+      provinces in place of Countries.plan | the worldbeyond-1201 builder, 1 December
+      (doc/architecture/world-beyond-1201.md)
     Status: open (1 Dec)
     When: M22-beta, World

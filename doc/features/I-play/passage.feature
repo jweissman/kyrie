@@ -34,3 +34,12 @@ Feature: Passage arranged between cities
       reference game's deep and on its marsh ways once the world gate allows (the owner: no more world content until a
       fifth expedition is willingly made), each walk mended to prove what it proved
     When: M23, rules
+
+  @OR-6295 @P3 @direction
+  Scenario: A sea crossed by ship, so no land of the world lies beyond every way there
+    Wanted: The great seas (data/imbar/shape.json) are the world's organic barriers, crossed by ship: today no
+      passage over them exists ("the vessel and the sea passage, to come"), so the Southern Continent, beyond the
+      Southern Sea's row, is reached by no means, and the Eastern Ocean's islands are only named | the worldbeyond-1201
+      builder, 1 December, under the owner's ruling of that day (doc/architecture/world-beyond-1201.md)
+    Status: open (1 Dec)
+    When: M22-beta, World
