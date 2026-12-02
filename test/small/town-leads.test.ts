@@ -19,7 +19,8 @@ describe('the town\'s leads', () => {
     const { region } = await WorldDrawings.of('s0', NodeBundleSource.shared);
     const town = ReferenceSettlement.of(region)!, t = town.id;
     const text = RegionWriter.source(region, { size: 1, contacts: [] }, {}, CanonVocabulary.context());
-    const led = RegionGates.nearest(region, town).filter(p => lead(p.country));
+    // Those placed after the country filled (countries.json's late) after the rest (OR-5910).
+    const led = RegionGates.led(region, town);
     expect(led.length).toBe(Countries.provinces.filter(c => c.lead).length);
     // The nearest by the road first: the Lull, whose road leaves the first town's own green.
     expect(led[0]!.country).toBe('lull');

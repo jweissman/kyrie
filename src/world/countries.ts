@@ -35,6 +35,10 @@ export interface Country {
   // A province: installed as part of the world's first country, its way in a place a little in from its side of that
   // country, not a country of its own beyond a march (Mission 18's Gate B; see Gates, Frontier).
   province?: boolean;
+  // A province placed after the first country filled (OR-5910): its way in four hexes or more from the first town, off
+  // the roads, as far in on the country's interior land as it must be (see Gates' apart); the town leads to it after
+  // the others (see RegionGates.led).
+  late?: boolean;
   // The land a province lies on, the kinds most wanted first (a barley field: meadow).
   covers?: import('./land/land-cover').Cover[];
   // Whether its way in stands beside the sea, where the country has a coast on its side (a harbour: Tolleth, on the

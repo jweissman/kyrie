@@ -43,7 +43,7 @@ export class RegionGates {
   // been reached. Set down with the first return (TownReturn), whose meeting it reads.
   static leads(region: Region, s: Settlement): string[] {
     const q = JSON.stringify, t = s.id, heart = Foundings.of(region, region.settlements.indexOf(s)).heart;
-    const led = this.nearest(region, s).filter(p => Provinces.country(p.country).lead);
+    const led = this.led(region, s);
     return led.flatMap((p, i) => {
       const lead = Provinces.country(p.country).lead!, room = Provinces.room(p.country), who = `${t}_${lead.ask}`;
       const prev = led[i - 1], after = prev ? ` and been(party, ${Provinces.room(prev.country)})` : '';
@@ -53,6 +53,13 @@ export class RegionGates {
       'town leads');
     });
   }
+  // The provinces the town leads to, in the order it gives them: the nearest first, those placed after the country
+  // filled (countries.json's late) after the rest, so that what a life was first led to stays as it was when they came.
+  static led(region: Region, s: Settlement): Province[] {
+    const near = this.nearest(region, s).filter(p => Provinces.country(p.country).lead);
+    return [...near.filter(p => !this.late(p)), ...near.filter(p => this.late(p))];
+  }
+  private static late(p: Province): boolean { return !!Provinces.country(p.country).late; }
   // The provinces, the nearest to a town of the country first: by the roads to the town each way in's road leaves
   // from, and that road.
   static nearest(region: Region, s: Settlement): Province[] {
