@@ -4,13 +4,13 @@
 // data (the qualities, the skills, the saves, the kinds of weapon and armour, the schools and the orders, the
 // professions and their kinds, the callings, the peoples, the standings, the Atlas's colours, the terrains, the rules a
 // perk can raise), and for each the perks whose effects or conditions read or write it (data/rules/perks.mercy, never a
-// tag), counted by kind and tier. Then the gaps: what no perk touches, the perks of a tier that want a glyph and have
-// none, and glyphs that are no emblem. Its coverage (elements with a boost, elements with a trade-off) is held by a
-// ratchet that only rises (doc/architecture/perk-map.json).
+// tag), counted by kind and tier. Then the gaps: what no perk touches, the perks of a tier that want a glyph (a major
+// and above) and have none, and glyphs that are no emblem. Its coverage (elements with a boost, elements with a
+// trade-off) is held by a ratchet that only rises (doc/architecture/perk-map.json).
 //   bun scripts/perk-map.ts            the census and its gaps, printed
 //   bun scripts/perk-map.ts --write    doc/architecture/perk-map.md written, and the ratchet raised where it rose
 import { readFileSync, writeFileSync } from 'node:fs';
-import type { PerkDeclaration } from 'kyr-lang';
+import { MercyPerks, type PerkDeclaration } from 'kyr-lang';
 import { PerkForms } from '../src/canon/perk-forms';
 import skills from '../data/catalog/skills.json';
 import habitats from '../data/catalog/habitats.json';
@@ -22,7 +22,7 @@ import orsinoTraits from '../data/catalog/orsino/traits.json';
 import emblems from '../data/paintings/emblems.json';
 
 type Group = { name: string; elements: string[] };
-export interface Touch { perk: string; kind: string; tier: number }
+export interface Touch { perk: string; kind: string; tier: string }
 export interface Coverage { elements: number; boosted: number; tradedOff: number }
 export class PerkMap {
   static readonly out = 'doc/architecture/perk-map.md';
@@ -36,7 +36,8 @@ export class PerkMap {
       { name: 'Qualities', elements: ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'] },
       { name: 'Skills', elements: Object.entries(skills.skills as Record<string, { means?: boolean }>)
         .filter(([, s]) => !s.means).map(([id]) => id) },
-      { name: 'Saves', elements: ['fortitude', 'reflex', 'will'] },
+      { name: 'Saves', elements: ['fortitude', 'reflex', 'will', 'poison', 'disease', 'charm', 'fear', 'insanity', 'sleep',
+        'paralyze', 'stun', 'bleed'] },
       { name: 'Rules', elements: ['initiative', 'search'] },
       { name: 'Weapon kinds', elements: [...PerkForms.domains.weaponkind!] },
       { name: 'Armour types', elements: [...PerkForms.domains.armourtype!] },
@@ -68,14 +69,14 @@ export class PerkMap {
         .map(x => ({ perk: x.p.id, kind: x.p.kind, tier: x.p.tier })) })));
   }
   static coverage(rows = this.census()): Coverage {
-    return { elements: rows.length, boosted: rows.filter(r => r.touches.some(t => t.kind !== 'tradeoff')).length,
-      tradedOff: rows.filter(r => r.touches.some(t => t.kind === 'tradeoff')).length };
+    return { elements: rows.length, boosted: rows.filter(r => r.touches.some(t => t.kind !== 'trade-off')).length,
+      tradedOff: rows.filter(r => r.touches.some(t => t.kind === 'trade-off')).length };
   }
-  // The perks that want a glyph (a perk past a microperk) and have none, and each glyph that is no emblem.
+  // The perks that want a glyph (a major and above) and have none, and each glyph that is no emblem.
   static glyphs(): { wanting: string[]; unknown: string[] } {
     const known = new Set(Object.values(emblems.sets).flatMap(s => Object.keys(s.paths)));
     const perks = PerkForms.declared();
-    return { wanting: perks.filter(p => p.tier >= 1 && !p.glyph).map(p => p.id),
+    return { wanting: perks.filter(p => MercyPerks.glyphed(p.tier) && !p.glyph).map(p => p.id),
       unknown: perks.filter(p => p.glyph && !known.has(p.glyph)).map(p => `${p.id}: ${p.glyph}`) };
   }
   static markdown(): string {
@@ -92,7 +93,7 @@ export class PerkMap {
       if (touched.length) {
         out.push('| Element | Perks | By kind | By tier |', '| --- | --- | --- | --- |',
           ...touched.map(r => `| ${r.element} | ${r.touches.map(t => t.perk).join(', ')} | `
-            + `${this.count(r.touches, t => t.kind)} | ${this.count(r.touches, t => `tier ${t.tier}`)} |`), '');
+            + `${this.count(r.touches, t => t.kind)} | ${this.count(r.touches, t => t.tier)} |`), '');
       }
       if (gaps.length) { out.push(`Gaps: ${gaps.map(r => r.element).join(', ')}.`, ''); }
     }
@@ -105,6 +106,7 @@ export class PerkMap {
 }
 
 if (import.meta.main) {
+  if (process.argv.includes('--write')) { PerkForms.reread(); }
   const c = PerkMap.coverage(), held = PerkMap.held();
   if (process.argv.includes('--write')) {
     writeFileSync(PerkMap.reading, `${JSON.stringify(PerkForms.read())}\n`);

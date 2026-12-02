@@ -1,4 +1,4 @@
-import type { Area, Effect, PerkCondition, PerkKind } from 'kyr-lang';
+import type { Area, Effect, PerkCondition, PerkKind, PerkTier } from 'kyr-lang';
 import type { Modifiers } from './modifiers';
 import type { Defense } from './defenses';
 export type { Modifiers } from './modifiers';
@@ -103,7 +103,7 @@ export interface Trait {
   // A perk's place among perks, where it is one declared in Mercy (data/rules/perks.mercy, OR-6090): its tier, its
   // kind, its glyph, its Atlas colour read from what its effects touch, and when it is offered (at creation, or at a
   // level gained when each condition holds: Advancement.perks).
-  perk?: { tier: number; kind: PerkKind; glyph?: string; tone?: string; offered?: 'creation' | PerkCondition[] };
+  perk?: { tier: PerkTier; kind: PerkKind; glyph?: string; tone?: string; offered?: 'creation' | PerkCondition[] };
 }
 export type AbilityKind = 'technique' | 'spell' | 'natural';
 export interface Ability {

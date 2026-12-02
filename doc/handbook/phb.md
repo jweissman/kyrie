@@ -2746,53 +2746,53 @@ Skilled in lockwork and mathematics.
 
 > Thinks number and pattern through to proof: +1 intelligence, Lockwork and Mathematics. Mathematical checks succeed by proof; unseen properties and safe operation still require evidence.
 
-#### Mighty
+#### Ox-Shouldered
 
-*Kyr · perk trait* · `trait:mighty`
+*Kyr · perk trait* · `trait:ox_shouldered`
 
 Strength +1.
 
 > Stronger than they look: +1 strength.
 
-#### Light-footed
+#### Light Fingers
 
-*Kyr · perk trait* · `trait:light_footed`
+*Kyr · perk trait* · `trait:light_fingers`
 
 Dexterity +1.
 
-> Quick in the hands and on the feet: +1 dexterity.
+> Quick in the hands: +1 dexterity.
 
-#### Hale
+#### Iron Gut
 
-*Kyr · perk trait* · `trait:hale`
+*Kyr · perk trait* · `trait:iron_gut`
 
-Constitution +1.
++1 against poison, Constitution +1.
 
-> Shrugs off cold, hunger and hurt: +1 constitution.
+> Keeps down what would fell another: +1 constitution, +1 to saves against poison.
 
-#### Studious
+#### Quick Study
 
-*Kyr · perk trait* · `trait:studious`
+*Kyr · perk trait* · `trait:quick_study`
 
 Intelligence +1.
 
 > Learns what is put in front of them: +1 intelligence.
 
-#### Shrewd
+#### Patient
 
-*Kyr · perk trait* · `trait:shrewd`
+*Kyr · perk trait* · `trait:patient_mind`
 
 Wisdom +1.
 
-> Weighs people and chances well: +1 wisdom.
+> Waits, and sees more for it: +1 wisdom.
 
-#### Winning
+#### Bearing
 
-*Kyr · perk trait* · `trait:winning`
+*Kyr · perk trait* · `trait:bearing`
 
 Charisma +1.
 
-> People like them, and listen: +1 charisma.
+> People look up when they come in: +1 charisma.
 
 #### Slight
 
@@ -2818,21 +2818,31 @@ Constitution −1, Intelligence +1.
 
 > Indoors too long: −1 constitution, +1 intelligence, Lore +2.
 
-#### Unlettered
+#### Unlettered Cunning
 
-*Kyr · perk trait* · `trait:unlettered`
+*Kyr · perk trait* · `trait:unlettered_cunning`
 
-+2 to fortitude saves, Intelligence −1, Constitution +1.
+Intelligence −2.
 
-> Never learned their letters, and never needed them: −1 intelligence, +1 constitution, Fortitude +2.
+Skilled in insight.
 
-#### Headstrong
+> The street's learning, not the school's: −2 intelligence, Deception +2, Insight, and a lie told to them is always known.
 
-*Kyr · perk trait* · `trait:headstrong`
+#### Single Mind
 
-+3 initiative, Wisdom −1.
+*Kyr · perk trait* · `trait:single_mind`
 
-> First in, and seldom sorry: −1 wisdom, +3 initiative.
++2 against charms, +2 against madness, Intelligence −1.
+
+> Holds one thought, and holds it hard: −1 intelligence, +2 to saves against charm and madness.
+
+#### Head in the Clouds
+
+*Kyr · perk trait* · `trait:head_in_the_clouds`
+
+Wisdom −1.
+
+> Sees the pattern and misses the step: −1 wisdom, Mathematics +2.
 
 #### Taciturn
 
