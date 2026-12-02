@@ -5,6 +5,8 @@ import { RunnerFight } from '../../../src/cli/runner-fight';
 import { ScreenModel } from '../../../src/ui/screen-model';
 import { TalkWay } from '../../support/talk-way';
 import { RunnerFind } from '../../support/runner-find';
+import { Gauntlet } from '../../support/gauntlet';
+import { Beside } from '../../../src/campaign/beside';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The reference loop (the owner, 25 November:
 // doc/design/direction-2026-11-25-reference-game.md §1, "one tiny settlement → one nearby wilderness → discoverable
@@ -158,6 +160,20 @@ describe('World › The reference loop', () => {
     expect(rows(s).some(x => /^Attack /.test(x.label))).toBe(true);
     // Past the newcomers, and down: the second level, deeper than the first trip, and its bone hounds met.
     // The portal stone across the stair down: its jammed counterweight levered free.
+    // The newcomers a company back rested and prepared mostly beats (OR-6805): fought a hundred times from where it
+    // stands, by the game's own tactics, it wins at least four in five. Two gnoll warriors had beaten Wenna and Thea,
+    // whole, 43 times in 100 on the dice keyed by who draws them (56 on the old stream), so the walk had passed on its
+    // one fight's luck; the barrow's incomers are diggers now (data/generation/deep/barrow.json: 100 of 100).
+    const read = c.readout, here = at(), standing = (g: string) => c.world.one('at', g) === here
+      && c.world.test({ kind: 'call', name: 'able', args: [g] } as never);
+    const foes = Object.keys(read.inhabitants).filter(standing)
+      .flatMap(g => Beside.members(c.world, read.inhabitants, g)).filter(id => !read.partyIds.includes(id))
+      .map(id => read.creatures.find(x => x.id === id)!);
+    const us = read.partyIds.map(id => read.creatures.find(x => x.id === id)!).filter(x => x.state.hp > 0);
+    expect(foes.length).toBeGreaterThan(0);
+    const beaten = Array.from({ length: 100 }, (_, i) => Gauntlet.fought(Gauntlet.between(c.catalog, us, foes,
+      `newcomers-${i}`))).filter(f => f.won).length;
+    expect(beaten).toBeGreaterThanOrEqual(80);
     await act('^Attack '); await lit(); await act('^Lever the jammed counterweight'); await lit(); await act('^Down to');
     await lit();
     expect(at()).toMatch(new RegExp(`^${P('ud_halls')}_`));
