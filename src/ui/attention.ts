@@ -36,11 +36,11 @@ export class Attending {
       // and a blow is done, not said: goblins talked round and talked to had held "Attack the goblins" alone, in a
       // talk drawn as that blow (OR-698, cold plays 1 and 4).
       if (rest.every(c => c.does === 'attack' && !c.children)) { return { ...s, choices: [...deeds, ...rest] }; }
-      return { ...s, choices: [{ id: `${s.id}#talk`, label: `Talk to ${this.called(s)}`, tone: 'person',
+      return { ...s, choices: [{ id: `${s.id}#talk`, label: `Talk to ${this.called(s)}`, tone: 'person', opens: 'talk',
         ...talk?.command ? { command: talk.command, does: 'talk_to' } : {}, children: rest.length ? rest : [] }, ...deeds] };
     }
     if (s.kind === 'thing' && s.choices.length) {
-      return { ...s, choices: [{ id: `${s.id}#look`, label: s.name, tone: 'thing', children: s.choices }] };
+      return { ...s, choices: [{ id: `${s.id}#look`, label: s.name, tone: 'thing', opens: 'look', children: s.choices }] };
     }
     return s;
   }

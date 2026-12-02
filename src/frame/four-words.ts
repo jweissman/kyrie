@@ -76,13 +76,13 @@ export class FourWords {
     // came down", "Pole Ianto's fuel boat …"), not "Talk to your cousin" with the question as an aside (MT-18: the
     // parity measure, made to read what the four draw, found the page's own words here, 20 November).
     const led = a.for ?? a.inside?.[0]?.command;
-    if (g && screen && led && led !== c.command && /#talk$/.test(c.id)) {
+    if (g && screen && led && led !== c.command && c.opens === 'talk') {
       const row = Doable.one(g, screen, a.choice, a.command);
       return row.called ?? row.label;
     }
     if (c.alone) { return c.alone; }
     const subject = a.subject && at.menu.scene?.subjects.find(x => x.id === a.subject);
-    if (subject && /#look$/.test(c.id)) { return `Look at ${subject.name.replace(/^(The|A|An|Some) /, m => m.toLowerCase())}`; }
+    if (subject && c.opens === 'look') { return `Look at ${subject.name.replace(/^(The|A|An|Some) /, m => m.toLowerCase())}`; }
     // Something done to what bars a way, as the act ("Pick the corn-store padlock"), not the way it is on.
     const tried = /^exit:[^/]+\/\d+:/.test(c.id) ? / — (.+)$/.exec(c.label)?.[1] : undefined;
     return tried ? Words.upper(tried) : MenuModel.said(at.menu, c);

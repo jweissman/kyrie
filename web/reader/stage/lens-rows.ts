@@ -1,6 +1,7 @@
 import type { Lens, LensAct, Lensed, Promoted } from '../../../src/presentation/glance-types';
 import type { ReaderApp } from '../reader-app';
 import type { Choice } from '../../../src/ui/choice-list';
+import { ChoiceIds } from '../../../src/ui/choice-ids';
 import type { Screen } from '../../../src/ui/screen-types';
 import type { QuarterRow } from '../../../src/ui/quarters';
 import { LensFocus, type Part } from './lens-focus';
@@ -98,8 +99,8 @@ export class LensRows {
   // And a way out of the town into the country about it, or over into the next stretch of it: one row, beyond.
   private static quarter(screen: Screen, quarters: QuarterRow[], a: LensAct): ReturnType<Part> {
     if ('why' in a) { return undefined; }
-    const exit = screen.exits.find(e => a.choice === e.id || a.choice.startsWith(`${e.id}/`));
-    const dest = exit?.destination.id ?? (a.choice.startsWith('travel:') ? a.choice.slice('travel:'.length) : undefined);
+    const exit = screen.exits.find(e => ChoiceIds.under(a.choice, e.id));
+    const dest = exit?.destination.id ?? ChoiceIds.journey(a.choice);
     const q = dest ? quarters.find(x => x.places.includes(dest)) : undefined;
     if (q) { return { key: `quarter:${q.id}`, name: q.here ? `About ${q.name}` : q.name }; }
     return !exit || exit.crosses || !exit.local ? { key: 'quarter:', name: 'Beyond the town' } : undefined;

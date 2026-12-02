@@ -175,8 +175,8 @@ export class CharacterPage {
     const sheet = m.sheet;
     if (!sheet) { return <section className="fighting" />; }
     const saves = sheet.saves.map(b => {
-      const m2 = /^Against (.+) \((\w+)\)$/.exec(b.label), against = m2?.[1] ?? b.label, quality = m2?.[2] ?? '';
-      return { quality, against: against!.replace(/ and /, ', '), value: b.value };
+      const against = b.against ?? b.label, quality = b.quality ?? '';
+      return { quality, against: against.replace(/ and /, ', '), value: b.value };
     });
     return <section className="fighting"><h3>Fighting</h3>
       <dl className="rows">{sheet.fighting.filter(b => b.label !== 'Hit points').map(b => <div key={b.label}>

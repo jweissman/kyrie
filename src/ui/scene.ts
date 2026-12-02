@@ -1,5 +1,6 @@
 import { ChoiceList, type Choice, type Section } from './choice-list';
 import type { Screen, TargetRow } from './screen-types';
+import { TalkFocus } from './talk-focus';
 
 // One subject on the page: someone or something here, with what can be done with it said beside it.
 export interface SceneSubject {
@@ -64,6 +65,11 @@ export class SceneModel {
   static threat(this: void, s: SceneSubject): boolean { return !!s.danger && s.kind !== 'companion' && !s.state; }
   // One of the place's own acts, by its command (a module's: pellam__ride_swing), not one done anywhere (waiting).
   static own(this: void, c: Choice): boolean { return !!c.own; }
+  // A wait of the company's (a while, an hour, for the light), and a bed had of someone, by the kind of act each is
+  // (Choice.does), for every client (OR-5200: the page had read the kind's spelling).
+  static waiting(this: void, does?: string): boolean { return !!does?.startsWith('wait'); }
+  static waits(this: void, c: Choice): boolean { return SceneModel.waiting(c.does); }
+  static lodges(this: void, c: Choice): boolean { return TalkFocus.lodging.has(c.does ?? ''); }
   // Danger first (a creature, or a band the company would reckon a fight with), then whoever the company has a stake
   // in, then people, animals and things, and whoever is with the company last.
   static readonly ranks: Record<SceneSubject['kind'], number> = { creature: 0, person: 2, animal: 3, thing: 4, companion: 5 };

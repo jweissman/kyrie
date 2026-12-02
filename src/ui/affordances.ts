@@ -1,6 +1,6 @@
 import type { Mark, Why } from '../presentation/glance-types';
 import { Attending } from './attention';
-import type { Choice } from './choice-list';
+import type { Choice } from './choice-list'; import { TalkFocus } from './talk-focus';
 import { AimRoute } from '../presentation/aim-route';
 import { Leaves } from './leaves';
 import type { Candidate, Kind } from './promotion';
@@ -131,7 +131,7 @@ export class Affordances {
     if (s.state) { return this.remains(s, r); }
     if (SceneModel.threat(s)) { return this.threat(s, r, this.asked(s, screen)); }
     // Talking to them, or looking at it, is one choice; what is done about them stands beside it (see Attending).
-    const opener = s.choices.find(c => [`${s.id}#talk`, `${s.id}#look`].includes(c.id));
+    const opener = s.choices.find(c => !!c.opens);
     if (opener) { return [...this.choice(s, opener, screen, r), ...this.deeds(s, opener, r)]; }
     // An animal, or a creature of no danger: its first gentle act, for what is new about it.
     const gentle = this.gentle(s.choices, r);
@@ -334,7 +334,7 @@ export class Affordances {
       && !this.talkish.test(r.schema.get(c.command!) ?? ''))));
   }
   private static served(leaves: Choice[], r: Reading): { why: Why; note: string; choice?: Choice }[] {
-    const bed = r.needs.night && r.needs.settled && this.offered(leaves, r, ['take_lodging', 'take_lodging_guest']);
+    const bed = r.needs.night && r.needs.settled && this.offered(leaves, r, [...TalkFocus.lodging]);
     const cure = r.needs.hurt.size > 0 && this.offered(leaves, r, ['take_healing']);
     // Something to make light by, from one who sells it, for a company that has none (a cleric whose job lay under
     // the ground had walked from the quarry to the chandler's and back without ever being told a torch was a coin).
@@ -566,7 +566,7 @@ export class Affordances {
     if (/^(prepare|advance):/.test(c.id)) { return 'study'; }
     const kinds = (c.command ? [c] : Attending.all(c.children ?? []).filter(k => k.command))
       .map(k => r.schema.get(k.command!) ?? '');
-    if (kinds.length && kinds.every(k => k.startsWith('wait'))) { return 'wait'; }
+    if (kinds.length && kinds.every(k => SceneModel.waiting(k))) { return 'wait'; }
     const kind = kinds[0] ?? '';
     return ({ attack: 'attack', search: 'search', camp: 'camp', rest: 'rest', rest_unfed: 'rest', eat: 'eat',
       talk_to: 'talk' } as Record<string, Kind>)[kind] ?? (c.own ? 'act' : 'other');

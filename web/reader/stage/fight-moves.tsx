@@ -1,5 +1,6 @@
 import { useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import type { Choice, Section } from '../../../src/ui/choice-list';
+import { ChoiceIds } from '../../../src/ui/choice-ids';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
@@ -145,7 +146,7 @@ export class FightMoves {
   }
   // A fold of "other abilities" is opened in the panel, not a list in a list.
   private static flat(choices: Choice[]): Choice[] {
-    return choices.flatMap(c => /^more:/.test(c.id) ? c.children ?? [] : [c]);
+    return choices.flatMap(c => ChoiceIds.folded(c) ? c.children ?? [] : [c]);
   }
   // Something to do: at once when it is done to nobody or to one alone, the kind it was chosen from put away; else
   // aimed on the field, the kind kept open beneath the aim, for Not now to come back to (OR-1561).

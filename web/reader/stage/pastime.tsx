@@ -43,7 +43,7 @@ export class Pastime {
   // The company's waiting, by what its choices do: each length a flat row of its own, in whole words (PB-02: only a
   // fight unfolds; a "Wait" opener had held "A while", "An hour").
   static waits(app: ReaderApp): Choice[] {
-    return (app.menu.scene?.you ?? []).filter(c => !c.children?.length && !!c.does?.startsWith('wait'));
+    return (app.menu.scene?.you ?? []).filter(c => !c.children?.length && SceneModel.waits(c));
   }
   static wait(app: ReaderApp): Choice | undefined { return Pastime.waits(app)[0]; }
   static search(app: ReaderApp): Choice | undefined {
@@ -75,7 +75,7 @@ export class Pastime {
   // Whoever here would give the company a bed (see TalkFocus.services).
   // And, where the bed is withheld, why (too dear for the purse: round 8, M).
   static host(app: ReaderApp): { name: string; wanting?: string } | undefined {
-    const beds = (cs: Choice[]): Choice[] => cs.flatMap(c => [...(/^take_lodging/.test(c.does ?? '') ? [c] : []),
+    const beds = (cs: Choice[]): Choice[] => cs.flatMap(c => [...(SceneModel.lodges(c) ? [c] : []),
       ...beds(c.children ?? [])]);
     const who = app.menu.scene?.subjects.find(x => beds(x.choices).length);
     if (!who) { return undefined; }

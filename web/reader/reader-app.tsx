@@ -281,10 +281,10 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     if (choice.children) { Folds.toggle(this, choice); return; }
     if (!choice.command) { if (this.state.view === 'company') { this.setState({ member: choice.id }); } return; }
     // A pointer to a book (a development to spend is spent in the character).
-    const book = /^view:(\w+)(?::(.+))?$/.exec(choice.command);
+    const book = MenuModel.book(choice.command);
     // The map at a place (a row led with across the country: Row.chart), charted there.
-    if (book?.[1] === 'map' && book[2]) { this.chart(book[2]); return; }
-    if (book) { this.show(book[1] as View, book[2]); return; }
+    if (book?.view === 'map' && book.at) { this.chart(book.at); return; }
+    if (book) { this.show(book.view as View, book.at); return; }
     // Nothing that cannot be undone is done by a slip: it is said first, and done when chosen again. So is a fight the
     // company could lose, as it reckons it (see Marks). Which is chosen once is the session's (Grave.press: armed by
     // its focus, the question saying it, OR-2802), in a fight within the battle's turn.
@@ -359,14 +359,15 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // hand: chosen by the player's hand, which the engine refuses as the act just done, again back to back, unless again.
   private async perform(choice: Choice, said: string, hand?: { again: boolean }) {
     performance.mark('page:perform');
-    const frame = this.state.frame!, travel = MenuModel.travel(choice, frame), going = /^travel:/.test(choice.command!);
+    // What the row asks of the engine (MenuModel.request): a journey set out on, or anything else.
+    const frame = this.state.frame!, travel = MenuModel.travel(choice, frame), asked = MenuModel.request(choice.command!, hand);
+    const going = asked.kind === 'travel';
     // A command of the focus (the talk's page, its wares, turning to someone) is not said: nothing is said by it.
     const focus = Focusing.is(choice.command!);
     this.setState({ pending: { said: focus ? '' : said, taken: choice.id, ...travel ? { travel } : {},
       ...going ? { going } : {} }, error: '' });
     try {
-      const journey = /^travel:(.+)$/.exec(choice.command!)?.[1];
-      const next = await this.engine.request<Frame>(MenuModel.request(choice.command!, hand));
+      const next = await this.engine.request<Frame>(asked);
       // Every crossing of a hex is walked on the map, to the hex it came to, before what came of it is told: a journey
       // wherever it was set out from (the map, or the menu that proposed it), and what the world carried the company
       // over by (a wagon ridden on, a way found out of the lost: see Crossing). Set out on from the scene, the walk is
@@ -390,7 +391,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         open: keeps ? this.state.open : this.kept(next, attention), hovered: keeps ? this.state.hovered : undefined,
         // Set out from the map, the journey is told where it arrives; anything else done from the map or the company
         // leaves it open.
-        view: !journey && ['map', 'company'].includes(this.state.view) ? this.state.view : 'here', stage: '',
+        view: !going && ['map', 'company'].includes(this.state.view) ? this.state.view : 'here', stage: '',
         examined: attention.kind === 'thing' ? attention.id : undefined,
         // A journey across the land (from one hex to another) is told on the map, and come to a town the company is at
         // its gate, not yet in it: entering is the player's. Set out on from the scene, the scene is back once the walk
@@ -400,8 +401,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         // (inside Tessary an act about the Landgate had left the map up: the scratch full run of 20 November).
         // Gone on from the opening, play begins where it left the company (WorldStage.begins).
         outdoors: frame.question?.opening && !next.question?.opening ? WorldStage.begins(next)
-          : Surfaces.has(next.screen, 'the_map') && (walked && journey ? !fromScene && !next.combat
-          : journey && fromScene ? false : ReaderApp.outdoors(frame, next)),
+          : Surfaces.has(next.screen, 'the_map') && (walked && going ? !fromScene && !next.combat
+          : going && fromScene ? false : ReaderApp.outdoors(frame, next)),
         walking: undefined,
         exploring: keeps ? this.state.exploring : undefined, kept: keeps,
         // Talk is a lens on one place: gone on to another, it is put away (the contact sheet, 12 November: the rats

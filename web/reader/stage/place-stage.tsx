@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Glyphs } from '../creation/glyphs';
 import type { Choice } from '../../../src/ui/choice-list';
+import { ChoiceIds } from '../../../src/ui/choice-ids';
 import type { SceneSubject } from '../../../src/ui/scene';
 import type { ExitRow, Screen } from '../../../src/ui/screen-types';
 import type { ReaderApp } from '../reader-app';
@@ -116,7 +117,7 @@ export class PlaceStage {
         {s.state && <span className="r hurt">{s.state === 'dead' ? 'dead' : 'down'}</span>}
         {s.says?.[0] && !brief && <span className="doing">{Typography.curl(s.says.join(' '))}</span>}</span>
       {/* What touching the plate does, as a chip says it: every plate the same (the owner, 4 November). */}
-      {into && /#(talk|look)$/.test(into.id) && <span className="verb">{/#talk$/.test(into.id) ? 'talk' : 'look'}</span>}
+      {into?.opens && <span className="verb">{into.opens}</span>}
     </>;
     return <>
       {into ? <Act.View choice={into} draw={draw} className={`plate${face ? ' faced' : ''}${led ? ' leading' : ''}${first !== undefined ? ' first' : ''}`}>{body}</Act.View>
@@ -131,14 +132,14 @@ export class PlaceStage {
       {s.note && <span className="r">{Typography.curl(s.note)}</span>}
       {s.state && <span className="r hurt">{s.state === 'dead' ? 'dead' : 'down'}</span>}</>;
     return <>
-      {into ? <Act.View choice={into} draw={draw} className="chip">{name}{!into.id.includes('#')
+      {into ? <Act.View choice={into} draw={draw} className="chip">{name}{!into.opens
         && <span className="verb">{Typography.curl(into.label.toLowerCase())}</span>}</Act.View>
         : <span className="chip still">{name}</span>}
       {rest.length > 0 && <Act.List choices={rest} draw={draw} className="small under" marked={marked} />}
     </>;
   }
   static into(s: SceneSubject): Choice | undefined {
-    return s.choices.find(c => /#(talk|look)$/.test(c.id)) ?? (s.choices.length === 1 ? s.choices[0] : undefined);
+    return s.choices.find(c => !!c.opens) ?? (s.choices.length === 1 ? s.choices[0] : undefined);
   }
   // What could be fought: a creature, or anyone the company reckons a fight with (a band of goblins who can also be
   // talked to), but never someone travelling with it, nor what lies dead (the spiders a fight had killed were still
@@ -161,7 +162,7 @@ export class PlaceStage {
   }
   // Each way's choices, in the order the place lists its ways: the way itself, then whatever can be done at it.
   static ways(screen: Screen, choices: Choice[]): Way[] {
-    return screen.exits.map(exit => ({ exit, choices: choices.filter(c => c.id === exit.id || c.id.startsWith(`${exit.id}/`)) }))
+    return screen.exits.map(exit => ({ exit, choices: choices.filter(c => ChoiceIds.under(c.id, exit.id)) }))
       .filter(w => w.choices.length);
   }
   // Every way the company's aims name (where a way goes, a walk about the town, a place to set out for), as the engine
