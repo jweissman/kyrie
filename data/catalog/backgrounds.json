@@ -213,6 +213,7 @@
       },
       "margins": {
         "name": "The margins",
+        "difficult": "life on the margins",
         "asks": "How did you live on the margins?",
         "life": "A life at the edge: cast out, locked up, or barely living through it.",
         "skills": ["stealth"],
@@ -308,7 +309,29 @@
         "skills": ["climbing"]
       },
       "arcanist": {
+        "mystical": true,
         "contact": "{contact} keeps a library {member} was once allowed to use."
+      },
+      "mystic": {
+        "mystical": true
+      },
+      "invoker": {
+        "mystical": true
+      },
+      "witch": {
+        "mystical": true
+      },
+      "fortuneteller": {
+        "mystical": true
+      },
+      "secretkeeper": {
+        "mystical": true
+      },
+      "alchemist": {
+        "mystical": true
+      },
+      "cultist": {
+        "mystical": true
       }
     }
   }

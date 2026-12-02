@@ -9,10 +9,10 @@ import type { Region, Settlement } from './region-writer';
 
 // A standing as its table has it (data/standing/standings.json): its words for creation, the coin it sets out with
 // (unsaid, the origin's), the kit it carries in place of the calling's (unsaid, the calling's), and the reference's
-// facts of it.
+// facts of it; and why it is a difficult choice, where it is one (the commoner's "low birth": CardDraw).
 export interface Standing {
   id: string; name: string; line: string; say: string; coin?: number; kit?: string[]; carries?: string;
-  calling?: string; facts: string[][];
+  calling?: string; facts: string[][]; difficult?: string;
 }
 
 // The lot a life begins in (the owner, 29 November, evening; doc/design/direction-2026-11-29-standing.md), as the

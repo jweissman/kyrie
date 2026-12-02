@@ -421,6 +421,7 @@
   },
   "astrologer": {
    "name": "Astrologer",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -466,6 +467,7 @@
   },
   "augur": {
    "name": "Augur",
+   "mystical": true,
    "kind": "faith",
    "attributes": {
     "wisdom": 3,
@@ -1006,6 +1008,7 @@
   },
   "cartomancer": {
    "name": "Cartomancer",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -1291,6 +1294,7 @@
   },
   "conjuror": {
    "name": "Conjuror",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -1517,6 +1521,7 @@
   },
   "demonologist": {
    "name": "Demonologist",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -1591,6 +1596,7 @@
   },
   "diviner": {
    "name": "Diviner",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -1699,6 +1705,7 @@
   },
   "dream_conductor": {
    "name": "Dream conductor",
+   "mystical": true,
    "kind": "stage",
    "attributes": {
     "charisma": 3,
@@ -1714,6 +1721,7 @@
   },
   "druid": {
    "name": "Druid",
+   "mystical": true,
    "kind": "faith",
    "attributes": {
     "wisdom": 3,
@@ -1848,6 +1856,7 @@
   },
   "enchanter": {
    "name": "Enchanter",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -1862,6 +1871,7 @@
   },
   "enchantress": {
    "name": "Enchantress",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -1981,6 +1991,7 @@
   },
   "esotericist": {
    "name": "Esotericist",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -2251,6 +2262,7 @@
   },
   "fortune_teller": {
    "name": "Fortune teller",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -2701,6 +2713,7 @@
   },
   "hermeticist": {
    "name": "Hermeticist",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -2882,6 +2895,7 @@
   },
   "illusionist": {
    "name": "Illusionist",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -3017,6 +3031,7 @@
   },
   "kabbalist": {
    "name": "Kabbalist",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -3362,6 +3377,7 @@
   },
   "magician": {
    "name": "Magician",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -3376,6 +3392,7 @@
   },
   "magus": {
    "name": "Magus",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -3479,6 +3496,7 @@
   },
   "medium": {
    "name": "Medium",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -3746,6 +3764,8 @@
   },
   "necromancer": {
    "name": "Necromancer",
+   "difficult": "necromancy",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -3877,6 +3897,7 @@
   },
   "oneiromancer": {
    "name": "Oneiromancer",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -3921,6 +3942,7 @@
   },
   "oracle": {
    "name": "Oracle",
+   "mystical": true,
    "kind": "faith",
    "attributes": {
     "wisdom": 3,
@@ -4499,6 +4521,7 @@
   },
   "pythoness": {
    "name": "Pythoness",
+   "mystical": true,
    "kind": "faith",
    "attributes": {
     "wisdom": 3,
@@ -4958,6 +4981,7 @@
   },
   "seer": {
    "name": "Seer",
+   "mystical": true,
    "kind": "faith",
    "attributes": {
     "wisdom": 3,
@@ -5032,6 +5056,7 @@
   },
   "sibyl": {
    "name": "Sibyl",
+   "mystical": true,
    "kind": "faith",
    "attributes": {
     "wisdom": 3,
@@ -5120,6 +5145,7 @@
   },
   "soothsayer": {
    "name": "Soothsayer",
+   "mystical": true,
    "kind": "faith",
    "attributes": {
     "wisdom": 3,
@@ -5134,6 +5160,7 @@
   },
   "sorceress": {
    "name": "Sorceress",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -5194,6 +5221,7 @@
   },
   "spiritualist": {
    "name": "Spiritualist",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -5268,6 +5296,7 @@
   },
   "summoner": {
    "name": "Summoner",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,
@@ -5373,6 +5402,7 @@
   },
   "theurge": {
    "name": "Theurge",
+   "mystical": true,
    "kind": "faith",
    "attributes": {
     "wisdom": 3,
@@ -5637,6 +5667,7 @@
   },
   "wizard": {
    "name": "Wizard",
+   "mystical": true,
    "kind": "learning",
    "attributes": {
     "intelligence": 3,

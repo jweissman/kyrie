@@ -5,6 +5,7 @@
     {
       "id": "commoner",
       "name": "Commoner",
+      "difficult": "low birth",
       "line": "Three coin, a knife, and a living to make.",
       "say": "Nobody knows your name and nobody is waiting on you. You work for your bread, and the heroic work is not offered to you until you have earned a name.",
       "coin": 3,

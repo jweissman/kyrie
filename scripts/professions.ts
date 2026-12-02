@@ -20,12 +20,18 @@ class Professions {
       { backgrounds: Record<string, Row> }).backgrounds;
     const kinds = (JSON.parse(readFileSync('data/catalog/backgrounds.json', 'utf8')) as
       { backgroundKind: { groups: Record<string, string[]> } }).backgroundKind.groups;
+    // The flags written by hand on a profession (the Major Arcana's draw: mystical, and difficult with its why;
+    // the perks' design, perkdesign-1201), kept as they were when the census writes it again.
+    const kept = (JSON.parse(readFileSync('data/catalog/professions.json', 'utf8')) as
+      { professions: Record<string, { mystical?: true; difficult?: string }> }).professions;
     const out: Record<string, unknown> = {};
     for (const p of paintings) {
       const id = p.id.replace(/-/g, '_'), kind = p.concept?.family ?? this.kindless[p.id];
       if (orsino[id] || !kind || !kinds[kind]) { continue; }
       const rows = kinds[kind]!.map(k => orsino[k]!).filter(Boolean);
-      out[id] = { name: this.title(p.id), kind, attributes: this.usual(rows), gold: this.purse(rows, p.seen?.station),
+      const { mystical, difficult } = kept[id] ?? {};
+      out[id] = { name: this.title(p.id), ...mystical ? { mystical } : {}, ...difficult ? { difficult } : {}, kind,
+        attributes: this.usual(rows), gold: this.purse(rows, p.seen?.station),
         painting: p.id, ...p.seen?.station ? { station: p.seen.station } : {},
         source: { kyr: true, notes: `The portrait ${p.id} (${p.title ?? 'untitled'}): a profession of ${kind}, its scores `
           + `those most of its kind's give, its purse its kind's by its station.` } };

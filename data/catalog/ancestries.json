@@ -129,6 +129,7 @@
     },
     "goblin": {
       "name": "Goblin",
+      "difficult": "goblin blood",
       "description": "A small, sharp-fanged person of the dark places, dangerous in numbers.",
       "appearance": "Among the smallest of the humanoids: a flat face, a broad nose, pointed ears and a wide mouth with small, sharp fangs. The forehead slopes back. The eyes are dull and glazed, sometimes red or yellow. Their clothing is drab.",
       "society": "Goblins are more than a nuisance to most, and always underfoot. Their strength is their numbers: they breed fast, and a goblin brood left unchecked can lay waste a settled country in weeks. Small and weak, they are the runts of the monster world, picked on by their own larger kin. They work for anyone at any time, beside hobgoblins, orcs, ogres and even trolls, and evil humans hire them as well. Goblins come cheap, being so many, and a small band led by a clever strategist is lethal. They do not believe in fair fights. They are not above ambushes, overwhelming odds or dirty tricks, nor whatever else they or their leaders can devise. They ride wargs. They make their homes wherever they can: dark caves, dungeons, ruined keeps, sewers. Their god bids them grow in number. They speak Goblin, and the cleverer know Common as well.",
@@ -163,6 +164,7 @@
     },
     "gnoll": {
       "name": "Gnoll",
+      "difficult": "gnoll blood",
       "description": "A hyena-featured person of the plains' edge, strong and enduring, who hunts in packs.",
       "appearance": "A spotted coat, long muzzle, rounded ears and a stiff mane, marked differently in every person.",
       "society": "Gnolls are a laughing people of the plains' edge. They live in clans ruled by their mothers, which hunt as one and eat what others leave. Other peoples fear them and need them: in Menagerie Ecumenon they are the butchers, the guards and the gravediggers. A gnoll's laugh means nothing about joy, and a stranger who hears it should count the pack. Some clans raid under the strongest, taking herds, stores and travellers. A pack that finds old workings or a barrow near a town may make its den there until driven off.",
@@ -200,6 +202,7 @@
     },
     "glimmerkin": {
       "name": "Glimmerkin",
+      "difficult": "glimmerkin blood",
       "description": "A small, soft-footed person of the deep caves, with eyes that shine like a cat's in lamplight and a trader's patience.",
       "appearance": "Pale from a life under the ground, with large dark eyes that catch a lamp's light and throw it back, and long careful fingers.",
       "society": "Glimmerkin live in the deep caves, in clans that trade lamp-oil, crystal and news between the dwarf holds and the surface. A bargain is a sacred thing to them, and a guest under the ground is safe for three days. Few come up into the light, and those who do keep their eyes shaded.",
@@ -436,6 +439,7 @@
     },
     "catfolk": {
       "name": "Catfolk",
+      "difficult": "catfolk blood",
       "description": "An agile, stealthy person with feline traits, often a hunter.",
       "appearance": "Short fur in the colours of a cat's coat, tufted ears, slit eyes, and a long tail that tells more of their mood than their face does.",
       "society": "Catfolk are curious, proud and restless. They are hunters who sleep half the day, and they grow bored of whatever they have already won. Most rove in small bands that hunt the open country and the forest edges, and come into towns to trade furs and hire out as scouts. The rest keep the largest and loudest quarter of Menagerie Ecumenon, the great city of the plains. They gamble on everything and keep their oaths by the moon: a promise made at the full is kept, and one made at the dark is a game.",
@@ -479,6 +483,7 @@
     },
     "sylph": {
       "name": "Sylph",
+      "difficult": "sylph blood",
       "description": "An airy, elusive person of the winds and the high places.",
       "appearance": "Pale skin with a cast of blue or grey, hair that stirs when there is no wind, and a voice like breath over the mouth of a bottle.",
       "society": "Sylphs live in the high places, a few to a peak or a windy ridge, and come down rarely. They have no rulers, only friendships. In the lowlands they are taken for spirits, and many let the mistake stand.",
@@ -514,6 +519,7 @@
     },
     "undine": {
       "name": "Undine",
+      "difficult": "undine blood",
       "description": "A person of the water, deeply bound to it and its mysteries.",
       "appearance": "Skin with a cast of blue or green and cool to the touch, hair the colour of deep water, and a damp look even in summer.",
       "society": "Undines live near springs, lakes and the sea, a few to a shore, often among human fisherfolk. They keep the water's secrets and the old water-rites. They are calm until the water is fouled, and then they are not calm at all.",
@@ -549,6 +555,7 @@
     },
     "birdfolk": {
       "name": "Birdfolk",
+      "difficult": "birdfolk blood",
       "description": "An avian person with keen eyes, who can glide on the wind.",
       "appearance": "A feathered head with a hooked beak and round keen eyes, and wings folded at the back, with hands at the joint of each wing.",
       "society": "Birdfolk are map-makers and messengers of the high places. They keep eyries on the cliffs and high crags, a few families to a flock. They see farther than anyone and stay nowhere long. Their ward in Menagerie Ecumenon is a rookery tower, and its trade is news, sold by the word and dearer if it is true. Ground-dwellers seem slow and heavy to them, and their towns airless.",
@@ -592,6 +599,7 @@
     },
     "fae": {
       "name": "Fae",
+      "difficult": "fae blood",
       "description": "A mystical person bound to the magic of the world, enigmatic and whimsical.",
       "appearance": "Too fair, or too strange, to be taken for anyone else for long. Something about them is always the colour of the season.",
       "society": "The fae keep their courts in the high places and the deepest woods, and they wake with the year. They sleep through the winter and come out at the thaw, hungry for games and bargains. They cannot lie, and they never tell the truth plainly. A bargain with the fae binds both sides absolutely, and they will read its letter. Iron burns them, and a true name gives power over them. They love music, riddles, mortal food and the children of others. They are not evil, but they are not kind. Every gift they give has its cost.",
@@ -638,6 +646,7 @@
     },
     "minotaur": {
       "name": "Minotaur",
+      "difficult": "minotaur blood",
       "description": "A bull-headed person, powerful and patient, a keeper of difficult ways.",
       "appearance": "A bull's head on a broad body taller than a door is made for, with horns that are mended, banded or carved, and never cut.",
       "society": "Minotaurs are keepers of difficult ways. They build mazes as other peoples build temples, and they guard whatever lies at the centre. A keeper lives alone or with one other, keeping a maze, a ford or a mill-race, and takes a toll for keeping the way open. Slow to anger and terrible in it, they keep their oaths past death. Their ward in Menagerie Ecumenon is a labyrinth no one else may map.",
@@ -675,6 +684,7 @@
     },
     "ogre": {
       "name": "Ogre",
+      "difficult": "ogre blood",
       "description": "A huge, idle person of the waste, quick to anger and slow to forget.",
       "appearance": "Half again a man's height, heavy-jawed, with hands too large for a needle or a string.",
       "society": "Ogres are lazier than goblins and keep no craft. Their days are idle until hunger moves them, and they will fight for any reason or none. They fear only adventurers, and a wrong done to one is paid back swiftly. Their hands are too large for art or music, but they talk without end, of food and of stories; their humour is bawdy, their boasts long, their tales crude. An ogre mage is another creature: a master of wit and high culture, at home in most societies, and with polymorph able to pass among humans unnoticed. Every people keeps clear of an ogre, and pays for it later if it does not. Its stories are worth hearing, from a distance.",
@@ -794,6 +804,7 @@
     },
     "kobold": {
       "name": "Kobold",
+      "difficult": "kobold blood",
       "description": "A small, cowardly reptile person of the dark places, cruel and a maker of traps.",
       "appearance": "A scaly hide from brown to black, and a rat's tail that cannot grasp.",
       "society": "Kobolds are cowardly, with a name for unimaginable cruelty. Most peoples count them foul beasts, owed little thought and no respect. Be wary of them all the same, for all their size: they hate every living thing, and they take an exceptional pleasure in hurting and tormenting gnomes and sprites. They revel in spite and trickery. They are excellent trapmakers, and spend much of their time fortifying their homes. Ambushes and long odds are popular among them too. Vindictive and embittered, they have few allies, and have trouble getting along even with one another. Their mines are of surprising scale and shockingly chaotic. A kobold mine suffers collapse after collapse, each patiently mined around.",
@@ -834,6 +845,7 @@
     },
     "troll": {
       "name": "Troll",
+      "difficult": "troll blood",
       "description": "A tall, rubbery person of the cold woods, always hungry and hard to kill.",
       "appearance": "Tall and rubbery, grey-green and long in the arm, with a nose like a root.",
       "society": "Trolls are hunger given a body. A troll lives alone or with one mate under a bridge, in a fen or in the cold woods. It claims a crossing as its own and takes its toll in meat. Trolls heal from almost any wound but fire and acid, and they know it. They are not clever, but they are patient and they keep grudges: a troll will wait at a ford all winter for the one who cheated it. They fear fire above everything and hate the smell of smoke. In frost they are at their strongest, for a frozen river is a troll's road. Old trolls grow stony and slow, and the hill folk say some of them become hills. Travellers pay the toll or go a long way round.",

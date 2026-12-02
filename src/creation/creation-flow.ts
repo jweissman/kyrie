@@ -14,6 +14,7 @@ import { Presses, type Press } from '../presentation/press';
 import { CreationOffers } from './creation-offers';
 import { StandingCallings } from './standing-callings';
 import { Circumstances } from './circumstances';
+import { CardDraw, type DrawnFace } from './card-draw';
 
 // One card of a step: what it is, in a few words and a sentence, the group it is shown under (a trade's kind), and why
 // it cannot be taken, where it cannot (a way an elf may not take).
@@ -23,9 +24,10 @@ import { Circumstances } from './circumstances';
 // entry: what the reference says of it (the handbook's own entry: its facts and rules), for a client to set beside the
 // choice as it is considered (the owner, 17 November: "hovering over Elf shows the details for elves"; PA-05).
 // figure: its small figure (a calling's), where the setting draws one (Figure).
+// face: a card of the draw as it lies (CardDraw: face down, or turned over to its face and its two plain lines).
 export interface CreationCard {
   id: string; name: string; line?: string; text?: string; group?: string; shut?: string; emblem?: string;
-  aside?: string; say?: string; entry?: CreationEntry; figure?: Figure;
+  aside?: string; say?: string; entry?: CreationEntry; figure?: Figure; face?: DrawnFace;
 }
 // play: what it is in play, in a line (a people's qualities as a stat line, a calling's hit die and armour: see
 // CreationEntries), set under its name.
@@ -50,8 +52,10 @@ export interface CreationEntry {
 // question, its options and how they may be shown; no client keeps a page of its own per step): as cards (a people,
 // a calling), as rows, as one dense list (the names of a people, creation's one exception to four in view), or as
 // rows over the sky they are signs of (the observatory), or as figures: borderless cards, each its small figure beside
-// its name, lit when considered and grey otherwise (the callings, where each has one: the owner, 28 November, evening).
-export type CreationPresent = 'cards' | 'rows' | 'list' | 'sky' | 'figures';
+// its name, lit when considered and grey otherwise (the callings, where each has one: the owner, 28 November, evening);
+// or as a draw: the cards dealt, drawn large side by side (one at a time on a phone), each face down until a press
+// turns it over, its face and its two plain lines then as large as its name (CardDraw; the owner, 1 December).
+export type CreationPresent = 'cards' | 'rows' | 'list' | 'sky' | 'figures' | 'draw';
 export type CreationStepId = 'you' | 'sign' | 'standing' | 'calling' | 'specialty' | 'before' | 'trade' | 'perk'
   | 'card' | 'presenting' | 'name' | SpellStepId;
 // What may be chosen besides a step's card, behind Details (the page's own rules once: workflow-parity's first rows):
@@ -63,8 +67,9 @@ export type CreationStepId = 'you' | 'sign' | 'standing' | 'calling' | 'specialt
 // (the names of a people). origin is where the life begins, named outside the making (a tester's ?origin=): no step
 // asks it (OB-16).
 // to: straight to a step by its id, as the review before setting out goes back to one (OR-1975).
+// face: a card of the draw turned over, to be read (CardDraw), by its id.
 export type CreationChoice = CreationStepId | 'trade' | 'weapon' | 'place' | 'reroll' | 'spells' | 'drawn' | 'back'
-  | 'onward' | 'roll' | 'origin' | 'to' | 'page';
+  | 'onward' | 'roll' | 'origin' | 'to' | 'page' | 'face';
 // One step of making the protagonist: its question, its cards, which is chosen, and for the name the names drawn.
 // cards: every card, the four the step leads with first (the owner, 14 November: four promoted on every surface, the
 // rest reachable); a client shows the first four and offers the rest, numbered as they stand, unless all (every card
@@ -126,6 +131,10 @@ export class CreationFlow {
   private traded = false;
   // The sign the life was first drawn under: the signs turn from it, and never from the one chosen since.
   private readonly drawnSign?: string;
+  // Who the life is to the draw (CardDraw): the country and the name it was begun with, whatever is chosen since; and
+  // the cards dealt it that have been turned over.
+  private readonly key: string;
+  private readonly turned = new Set<string>();
   // The step the making stands at ('go': setting out), and the hands of names dealt since the people or the way of
   // presenting last changed.
   private at?: CreationStepId | 'go';
@@ -154,6 +163,7 @@ export class CreationFlow {
     const perks = this.catalog.perks.map(p => p.id);
     if (perks.length && !this.member.perk) { this.member.perk = CreationPerks.drawn(`${setting.title}${member.name ?? ''}`, perks); }
     this.drawnSign = this.member.sign;
+    this.key = `${setting.title}|${member.name ?? ''}`;
   }
   // The life begun as the setting offers it: a people not offered gives way to the first that is, named again as they
   // name their own, and a calling not offered to the first offered, as creation's rules take a calling.
@@ -181,7 +191,7 @@ export class CreationFlow {
     return all.map((step, i) => {
       const press = CreationReview.press(step.id), weight = Presses.weight(press);
       const first = all.findIndex(x => Presses.weight(CreationReview.press(x.id)) === weight) === i;
-      const how = first ? weight ? CreationReview.hows.hold : CreationReview.hows.tap : undefined;
+      const how = step.how ?? (first ? weight ? CreationReview.hows.hold : CreationReview.hows.tap : undefined);
       return { ...step, ...how ? { how } : {}, cards: this.ranked(step),
         place: { at: i + 1, of: all.length + 1 },
         hints: step.present === 'sky' ? { ...CreationFlow.hints, instrument: 'stars', sky: CreationReview.sky(step) }
@@ -269,7 +279,7 @@ export class CreationFlow {
         ...this.owned.has('you') ? { chosen: m.raceId } : {},
         cards: c.ancestries.map(a => ({ id: a.id,
         name: a.name, line: a.line, text: a.text, emblem: a.id, ...CreationFlow.said(a),
-        ...CreationFlow.has(CreationEntries.people(a, c.callings)) })) },
+        ...CreationFlow.has(CardDraw.marked(c, CreationEntries.people(a, c.callings), a.difficult)) })) },
       // How one presents, second, before anything named for who one is (the owner, 19 November: "you can be a male
       // abbess"): a trade's word, an abbot or an abbess, is said for the one choosing it.
       { id: 'presenting', ask: 'How do you present?', present: 'rows', all: true,
@@ -301,7 +311,7 @@ export class CreationFlow {
         ...this.mine('before', open.find(b => b.id === m.backgroundId)?.kind),
         cards: c.kinds.filter(k => open.some(b => b.kind === k.id))
           .map(k => ({ id: k.id, name: k.name, line: k.does, emblem: `life_${k.id}`, ...k.life ? { say: k.life } : {},
-            entry: k.entry })) },
+            ...CreationFlow.has(CardDraw.marked(c, k.entry, k.difficult)) })) },
       ...this.trades(),
       // A perk, the last thing chosen of who one is (OR-153): one of each of the Atlas's five families (CreationPerks),
       // all five at once as one list among the four, as the kinds of life are: as rows, five in the menu had passed the
@@ -329,31 +339,22 @@ export class CreationFlow {
     if (!all.length) { return []; }
     return [{ id: 'standing', ask: 'Choose your standing', present: 'rows', all: true,
       ...this.mine('standing', this.member.standing ?? CreationFlow.unborn), cards: all.map(x => ({ id: x.id,
-        name: x.name, line: x.line, say: x.say, entry: { facts: x.facts, rules: [] } })) }];
+        name: x.name, line: x.line, say: x.say,
+        ...CreationFlow.has(CardDraw.marked(this.catalog, { facts: x.facts, rules: [] }, x.difficult)) })) }];
   }
   static readonly unborn = 'hero';
-  // A black card the life begins with, or none (the arcana: doc/design/arcana-2026-11-29.md; the owner, 29 November:
-  // "Maybe you have to choose one to start and they offer two negatives along with an unusual perk"), where the
-  // setting offers them: each drawn as its face, its gift, its price and its perk said plainly beside it, taken by a
-  // hold. Not choosing is a choice the step offers (None of them), and what a life set out at once is given: a black
-  // card is a debt as well as a gift, and is never pressed on anyone.
+  // A card drawn at the making, or none, where the life is offered one (CardDraw: a mystical life, or one with a
+  // difficult choice in it; the owner, 1 December): the three dealt, each face down until turned over, taken by a hold;
+  // and Set the cards aside, what a life set out at once is given (a card is a debt as well as a gift, and is never
+  // pressed on anyone).
   private card(): CreationStep[] {
-    const cards = this.catalog.cards ?? [], m = this.member;
-    if (!cards.length) { return []; }
-    return [{ id: 'card', ask: 'Before all this, a card came into your hands. Which?', present: 'figures', all: true,
-      ...this.mine('card', m.charm ?? CreationFlow.without), cards: [...cards.map(x => ({ id: x.id,
-        name: Words.upper(x.name), line: x.line, say: CreationFlow.plainly(x),
-        ...x.figure ? { figure: x.figure } : {}, entry: { facts: [['Carried', x.gift],
-          ...x.battle ? [['In a fight', x.battle] as [string, string]] : [], ['Its price', x.price.join(' ')],
-          ['Its gift', x.perk]] as [string, string][], rules: [] } })),
-      { id: CreationFlow.without, name: 'None of them', say: 'You set out with no card, and owe nothing for one.' }] }];
+    return CardDraw.steps(this.drawnCards(), this.turned).map(s => ({ ...s, ...this.mine('card', this.member.charm
+      ?? CreationFlow.without) }));
   }
-  static readonly without = 'none';
-  // A card said plainly beside it: its price and its gift (what it gives carried is the entry's first fact).
-  private static plainly(x: NonNullable<Catalog['cards']>[number]): string {
-    return `Its price: ${CreationFlow.low(x.price.join(' '))} Its gift: ${CreationFlow.low(x.perk)}`;
+  private drawnCards() {
+    return CardDraw.dealt(this.catalog, this.member, this.key, this.setting.offers?.unasked ?? []);
   }
-  private static low(t: string): string { return t.charAt(0).toLowerCase() + t.slice(1); }
+  static readonly without = CardDraw.aside;
   // A caster's school or god's domain, asked as the life knows it (the owner, 18 November, OR-90: "I do feel like
   // we've lost something not putting casters through school/domain selection"): a mage's art, a cleric's god's keeping;
   // a warrior's or a monk's way stays the calling's first until chosen in play. A way the people may not take is shown
@@ -365,7 +366,8 @@ export class CreationFlow {
     return [{ id: 'specialty', ask, present: 'list', all: true, emblems: true, ...this.mine('specialty', m.traits?.[0]), cards: calling.specializations
       .map(t => ({ id: t.id, name: t.name, emblem: t.id, ...t.line ? { line: t.line } : {},
         ...t.text ? { say: t.text } : {}, ...forbids.includes(t.id) ? { shut: 'Not for your people' } : {},
-        entry: { ...CreationFlow.way(t), ...CreationSpells.shown(t, calling.name.toLowerCase(), m) } })) }];
+        ...CreationFlow.has(CardDraw.marked(c, { ...CreationFlow.way(t), ...CreationSpells.shown(t,
+          calling.name.toLowerCase(), m) }, t.difficult)) })) }];
   }
   // The first spells, chosen, where the art is asked (see CreationSpells).
   private spells(): CreationStep[] {
@@ -393,7 +395,7 @@ export class CreationFlow {
     return [{ id: 'trade', ask: kind.asks ?? 'What did you do before this?', present: 'list', all: true, ...this.mine('trade', was!.id),
       ...hand.length < of.length ? { roll: 'other trades', again: 'More…' } : {}, cards: hand.map(b => ({ id: b.id, emblem: `life_${kind.id}`,
         name: BackgroundCatalog.called(b, m.pronouns), say: b.text && `${Words.upper(b.text)}.`,
-        entry: CreationEntries.trade(b) })) }];
+        ...CreationFlow.has(CardDraw.marked(c, CreationEntries.trade(b), b.difficult)) })) }];
   }
   static readonly trades = 8;
   // The life chosen, in a few sentences, its way in its noun, as setting out tells it: "An elf abjurer. Before this,
@@ -434,6 +436,7 @@ export class CreationFlow {
       return;
     }
     if (step === 'roll') { if (here === 'trade') { this.dealt++; } else { this.rolls++; } return; }
+    if (step === 'face') { this.turned.add(value); return; }
     // A card shut is not taken (a way the people may not take, a spell that would leave none of the art).
     if (step === here && this.steps().find(x => x.id === here)?.cards.find(c => c.id === value)?.shut) { return; }
     // At a step of many, a card is taken or let go and the flow stays; its last card goes on (see CreationSpells).
@@ -446,7 +449,13 @@ export class CreationFlow {
     if ((step === here && step !== 'name') || (step === 'drawn' && here === 'name')) { this.settled(step, value); this.onward(); return; }
     this.settled(step, value);
   }
+  // And a card held that the life is no longer dealt (a calling changed from a mage's) is let go.
   private settled(step: CreationChoice, value: string) {
+    this.settle(step, value);
+    if (step === 'card') { this.turned.add(value); }
+    if (!this.drawnCards().cards.some(x => x.id === this.member.charm)) { delete this.member.charm; }
+  }
+  private settle(step: CreationChoice, value: string) {
     const m = this.member, was = m.classId, people = m.raceId;
     this.owned.add(step === 'drawn' ? 'name' : step);
     if (step === 'origin') { this.origin = value; this.asked = true; return; }
