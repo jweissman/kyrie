@@ -8,6 +8,7 @@ import type { DeepGroup, DeepPurpose } from './deep-purposes';
 import type { DeepLayout, DeepLevel, DeepLink, DeepRoom } from './deep-layout';
 import { Stones, type DeepStone } from './stones';
 import { DeepPlacement } from './deep-placement';
+import { Challenge } from '../challenge';
 
 // Who is met in a room: a group of a depth's dwellers, at a level, perhaps with an aspect; an elite is fewer and
 // stronger.
@@ -55,6 +56,7 @@ export class DeepPacing {
     // reference game's town sends a new life down into it, and a level of bats, beetles and robbers who all slink off
     // had given it none); the rest come in their drawn turn.
     let stood = false;
+    const path = level.index === 0 ? this.way(layout, level, order[0]?.room.id) : new Set<string>();
     return DeepPlacement.settled(order.map(({ room, way }, i) => {
       const guide = i === 0 ? 'entrance' : sequence[i % sequence.length]!, odds = this.tables.overlays[guide]!;
       const content: DeepContent = { room, guide };
@@ -62,6 +64,7 @@ export class DeepPacing {
         // Drawn by the room (stable identity), so that a fight placed or not leaves the level's traps, riddles and
         // treasure as they were: more fights are not more coin.
         if (!stood && !odds.challenging) { this.standing(groups); }
+        if (path.has(room.id) && !odds.challenging) { this.secure(groups); }
         content.dwellers = this.dwellers({ room, groups: odds.challenging ? elites : groups, depth: level.index, i },
           !!odds.challenging, new Draw(`${room.id}:dwellers`));
         stood ||= !!odds.challenging || content.dwellers.group.temperament !== 'wary';
@@ -74,6 +77,45 @@ export class DeepPacing {
       if (guide === 'special') { content.special = true; }
       return content;
     }), layout, level);
+  }
+  // A secure entry (AGENTS.md's starting world: the first dungeon has gear to find near a secure entry, its serious
+  // resistance deeper): on the first level, the way from where it is entered to its way down is held by the least of
+  // its bands (by Challenge, as Parties spends a budget), and never by one that falls on whoever comes in (savage);
+  // those keep their turn for the rooms off that way. On s7 the barrow's long passage, the first level's one way on,
+  // had held three of the mound's dead, who felled a first-level warrior 24 fights in 84 beside her companion, and
+  // the grave-robbers drawn there in their place 7 in 30: a company that would not risk her never went past (OR-7113).
+  private static secure(groups: DeepGroup[]): void {
+    const least = groups.reduce((best, g, i) => this.weight(g) < this.weight(groups[best]!) ? i : best, 0);
+    if (least > 0 && this.weight(groups[least]!) < Infinity) { groups.unshift(...groups.splice(least, 1)); }
+  }
+  // How much a band is, as Parties spends a budget (Challenge, by its kind and count); one that falls on whoever
+  // comes in, more than any.
+  private static weight(g: DeepGroup): number {
+    return g.temperament === 'savage' ? Infinity : Challenge.of(g.species ?? g.ancestry ?? '') * g.count;
+  }
+  // The rooms of a level on the way from where it is entered to its way down (the nearest room a connector to a deeper
+  // level leaves from), by the level's own ways.
+  private static way(layout: DeepLayout, level: DeepLevel, arrival?: string): Set<string> {
+    const ids = new Set(level.rooms.map(r => r.id));
+    const down = new Set(layout.links.filter(l => l.between).flatMap(l => [[l.a, l.b], [l.b, l.a]])
+      .filter(([from, to]) => ids.has(from!) && layout.levels.some(v => v.index > level.index
+        && v.rooms.some(r => r.id === to)))
+      .map(([from]) => from!));
+    if (!arrival || !down.size) { return new Set(); }
+    const back = new Map<string, string | undefined>([[arrival, undefined]]);
+    for (const queue = [arrival]; queue.length;) {
+      const here = queue.shift()!;
+      if (down.has(here)) {
+        const out = new Set<string>();
+        for (let at: string | undefined = here; at; at = back.get(at)) { out.add(at); }
+        return out;
+      }
+      for (const l of layout.links.filter(x => !x.between && (x.a === here || x.b === here))) {
+        const there = l.a === here ? l.b : l.a;
+        if (ids.has(there) && !back.has(there)) { back.set(there, here); queue.push(there); }
+      }
+    }
+    return new Set();
   }
   // The first of a level's groups that stands its ground, brought to the head of their turn.
   private static standing(groups: DeepGroup[]): void {
