@@ -7,7 +7,7 @@ test verification
 out of combat, generation stability, authorability, presentation, and migration tooling
 
 No code, catalog data, open-register item, or active M22 plan was changed for this study. The generated
-[SRD fidelity ledger](../mission-21/rules/srd-fidelity.md) remains the authority for current counts. This report
+[SRD fidelity ledger](../../architecture/mission-21/rules/srd-fidelity.md) remains the authority for current counts. This report
 proposes a program for moving from isolated proof slices to broad spell coverage without claiming that approximate
 execution is exact SRD fidelity.
 

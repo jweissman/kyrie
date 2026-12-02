@@ -1,6 +1,6 @@
 # Semantic tracing: a declaration that survives its lowering (MT-30)
 
-The language review of 20 November (doc/architecture/reviews/kyr-language-evolution-2026-11-20.md, §3.1, Phase A,
+The language review of 20 November (doc/history/reviews/kyr-language-evolution-2026-11-20.md, §3.1, Phase A,
 §7.2) asks that a high-level declaration (`Route`, `Promise`, `Occasion`, then the rest) survive compilation as an
 object of its own, so that the tools explain it in the author's terms and not in the rules it lowered into. The
 runtime is not changed: it still runs the lowered pursuits, rules and aims. This note fixes the record, where it

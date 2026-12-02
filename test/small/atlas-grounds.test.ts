@@ -7,7 +7,7 @@ import type { Promoted } from '../../src/presentation/glance-types';
 
 // Each colour the company is shown stands on its grounds (the owner's commission, 28 November: "Can the engine explain,
 // for every colored opportunity the player sees, why this particular character is justified in seeing it?"; the census,
-// doc/architecture/atlas-epistemology-census-2026-11-28.md). A witness says an act is so; Grounds says how the company
+// doc/history/reviews/atlas-epistemology-census-2026-11-28.md). A witness says an act is so; Grounds says how the company
 // knows it: here a blue question, on the kernel. Put on grounds it holds, it is blue and says them; one anyone may put
 // is blue and no more than may, though it be offered only for the company's not knowing what it tells; one whose words
 // name what the company has never met is kept as unjustified (census) or fails the glance (strict); a claim with no

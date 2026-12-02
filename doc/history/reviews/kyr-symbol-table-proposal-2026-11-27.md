@@ -170,7 +170,7 @@ not implement world effects, choose their rules, or prove that text matches exec
 OR-1098–1106 proof slices.
 
 **Form and identity (OR-1205).** Bind an enduring identity separately from its form and currently available
-capabilities, following [the transformation direction](../design/direction-2026-11-26-transformations.md), §2.
+capabilities, following [the transformation direction](../../design/direction-2026-11-26-transformations.md), §2.
 A polymorph keeps identity and changes form; a disguise changes observers' beliefs about form; a clone has a new
 identity and copied form; a hologram presents a form without a substantive entity. References and writes must
 distinguish those targets, and preserve transformation and reversal provenance. The kernel binds the distinction,

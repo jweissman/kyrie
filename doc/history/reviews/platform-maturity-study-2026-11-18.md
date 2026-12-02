@@ -5,7 +5,7 @@
 **Scope:** Kyr, Deem, assembly, the Kyrie runtime, presentation and clients, Westernesse content, and authoring tools
 
 No code, authored data, language, active M22 plan, or register item was changed for this study. The canonical issue
-record remains [the open register](../open-register.md); this report groups existing evidence by architectural cause
+record remains [the open register](../../architecture/open-register.md); this report groups existing evidence by architectural cause
 and does not create a competing register.
 
 ## Executive conclusion
@@ -58,9 +58,9 @@ These improvements extend the current architecture. None requires extracting a u
 | **Westernesse product** | Owns Imbar, Orsino catalogs, calendars, fantasy creation, prose, paintings, generated-country assumptions, and scenarios | Rich, but still coupled into several nominally generic paths |
 | **Authoring tools** | Lint, validation, visible-label play, inspection, assembly traces, audits, replay, censuses, and regression tests | Unusually strong CLI foundation; missing integrated navigation and compatibility views |
 
-The declared four-layer division in [the architecture map](../README.md#the-four-layers) is substantially real rather
+The declared four-layer division in [the architecture map](../../architecture/README.md#the-four-layers) is substantially real rather
 than aspirational. A command enters `PlaySession`, changes `Campaign`, is projected through `PlayerView` and
-`ScreenModel`, and is rendered by multiple clients ([architecture map](../README.md#from-a-command-to-the-page)).
+`ScreenModel`, and is rendered by multiple clients ([architecture map](../../architecture/README.md#from-a-command-to-the-page)).
 
 The boundary is not perfectly enforced. In particular:
 
@@ -73,7 +73,7 @@ The boundary is not perfectly enforced. In particular:
 
 The Tethys boundary probe demonstrates both facts: the core can run a small science-fiction campaign, while creation,
 kits, night, currency, catalog skills, and canon rules still leak Westernesse assumptions
-([boundary report](../../history/missions/22/boundary/report.md#3-verified-leaks)).
+([boundary report](../missions/22/boundary/report.md#3-verified-leaks)).
 
 ### 1.2 What should not be rewritten
 
@@ -102,7 +102,7 @@ authoring APIs should compile into these constructs rather than introduce a seco
 
 Deem should continue to choose compatible authored structure rather than synthesize arbitrary executable semantics.
 The variety study correctly observes that this keeps consequences and player-facing prose under authorial control
-([variety report](../../history/missions/22/variety-study/report.md#4-genuine-architectural-and-authoring-limitations)).
+([variety report](../missions/22/variety-study/report.md#4-genuine-architectural-and-authoring-limitations)).
 
 #### Existing CLI and semantic-test approach — **high confidence**
 
@@ -200,7 +200,7 @@ do not by themselves identify shared causes.
 
 The runner, terminal, autoplay, and browser each read an offered choice differently. The current design note
 identifies five readings, including first-child guesses for openers and custom talk slicing
-([Doable design](../../history/missions/22/doable-design.md#the-problem-five-readings-of-one-offer)). This has caused:
+([Doable design](../missions/22/doable-design.md#the-problem-five-readings-of-one-offer)). This has caused:
 
 - a gold opener to execute a failed exploratory child;
 - a flat runner list of sixty to eighty rows where the page used lenses;
@@ -209,7 +209,7 @@ identifies five readings, including first-child guesses for openers and custom t
 
 The indicator-witness work demonstrates the right preventive form: an Atlas indicator can only be built from a
 branded witness issued by the authoritative glance; no witness means no semantic indicator
-([trust contracts](../../history/missions/22/trust-contracts.md#2-the-architecture-an-indicator-needs-a-witness)).
+([trust contracts](../missions/22/trust-contracts.md#2-the-architecture-an-indicator-needs-a-witness)).
 
 **Candidate mechanism:** complete `Doable` as the canonical row, opener, lens, command, and witness model. Apply the
 same construction pattern to map opportunities, conversations, bodies, and documents where clients currently infer
@@ -223,7 +223,7 @@ should not be credited with unrelated prose, combat, or content defects.
 The assembly ledger can bind places, roads, powers, and some strategic facts. Runtime Kyr already knows ownership,
 kinship, debts, beliefs, wants, homes, and trade. An author cannot ask for “a merchant between two settlements with
 something at risk and a conflict with authority” because the assembler cannot see those facts
-([variety report](../../history/missions/22/variety-study/report.md#4-genuine-architectural-and-authoring-limitations)).
+([variety report](../missions/22/variety-study/report.md#4-genuine-architectural-and-authoring-limitations)).
 
 Assembly also recomposes from manifest and seed rather than a selected projection of play state. A later situation
 cannot ask for a person the company alienated or a town it saved unless that dependency was anticipated and wired by
@@ -240,7 +240,7 @@ organizations, and the R37/R38/R72–R75 family of authoring workarounds.
 Independent authors repeatedly implement movement on a clock, pursuit of a moving target, repeated greetings,
 counted conversations, and staged organizational behaviour. The activation study's highest-ranked request is movement
 and pursuit: multiple modules encode “here on day N, there on day M” as a rule per stage
-([Kyr/Deem requests](../../history/activation/kyr-deem-requests.md#triage-the-ten-that-matter-read-this-first)).
+([Kyr/Deem requests](../activation/kyr-deem-requests.md#triage-the-ten-that-matter-read-this-first)).
 
 **Candidate mechanism:** small libraries or compiler sugar that expand into ordinary Kyr:
 
@@ -261,7 +261,7 @@ scenario meaning.
 
 Generated-site authors have the opposite problem. They can ask for a ruin but cannot require that it be beside an old
 road, four to twelve hours from the start, or carry scenario-specific first impressions
-([Kyr/Deem request R23](../../history/activation/kyr-deem-requests.md#r23-a-scenario-cannot-name-describe-or-place-the-site-it-generates)).
+([Kyr/Deem request R23](../activation/kyr-deem-requests.md#r23-a-scenario-cannot-name-describe-or-place-the-site-it-generates)).
 
 **Candidate mechanism:** separate topology and qualitative constraints from metric realization, while keeping exact
 coordinates available when they are consequential.

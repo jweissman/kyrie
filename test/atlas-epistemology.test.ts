@@ -3,7 +3,7 @@ import { AtlasCensus } from '../scripts/atlas-census';
 
 // The acceptance question of the owner's commission (28 November): can the engine explain, for every coloured
 // opportunity the player sees, why this particular character is justified in seeing it? The census's proving
-// sequence (doc/architecture/atlas-epistemology-census-2026-11-28.md): "A new life, at once" on s0, a careful player's
+// sequence (doc/history/reviews/atlas-epistemology-census-2026-11-28.md): "A new life, at once" on s0, a careful player's
 // first act through Oakhythe and up into the old woods to the fallen stones, every glance in strict mode (Grounds),
 // which fails on any claim the company has no grounds for, or a question more specific than its grounds. Each
 // indicator drawn on a row or a likeness carries its ground; the world map stays unearned throughout. The mends it

@@ -1,6 +1,6 @@
 # Typed vocabulary on Kyr's symbol table
 
-The commissioned design for review is [mission-22-beta/typed-vocabulary.md](mission-22-beta/typed-vocabulary.md);
+The commissioned design for review is [mission-22-beta/typed-vocabulary.md](../../architecture/mission-22-beta/typed-vocabulary.md);
 it supersedes this earlier outline where the migration order differs.
 
 **For review, not an implementation.** OR-744 asks for generated typed access to kinds, relations and measures;
