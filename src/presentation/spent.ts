@@ -56,8 +56,10 @@ export class Spent {
     // Never what cannot wait (a danger, the way back from it, the dark: LedUnchosen.kept), nor the aim's own step.
     if (c.whys.some(w => LedUnchosen.kept.has(w) || (at.aimed && LedUnchosen.aimed.has(w)))) { return false; }
     const to = /^to:(.+)$/.exec(LedUnchosen.key(c))?.[1];
+    // A way to an idle place is spent only where nothing else leads by it (the way on through it to somewhere not yet
+    // seen, out of a site, deeper: those are leads, not what is exhausted).
     return [c.command, c.for].some(x => !!x && spent.has(x))
-      || (!!to && LedUnchosen.ways.has(c.kind) && !!at.idle?.has(to));
+      || (!!to && LedUnchosen.ways.has(c.kind) && !!at.idle?.has(to) && !c.whys.length);
   }
   // Every spent candidate's choice id and command, for the glance to carry (Glance.spent).
   static said(cands: readonly Candidate[]): { spent?: string[] } {
