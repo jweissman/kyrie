@@ -25,6 +25,12 @@ export class Passages {
     const here = HexBoundary.hex(module, from);
     return !!here && stops.some(id => { const at = HexBoundary.hex(module, id); return !!at && at !== here; });
   }
+  // Whether every one of the places that lies in a hex lies in another than this one, and one at least does (an aim
+  // across the hex: Undertakings.across).
+  static apart(module: Module, from: string, places: readonly string[]): boolean {
+    const here = HexBoundary.hex(module, from), hexes = places.map(id => HexBoundary.hex(module, id)).filter(h => !!h);
+    return !!here && hexes.length > 0 && hexes.every(h => h !== here);
+  }
   // A destination marked so, where its way leaves the hex (Destination.crosses).
   static leaving<D extends { stops?: string[] }>(at: { module: Module; from: string }, d: D): D & { crosses?: true } {
     return Passages.leaves(at.module, at.from, d.stops ?? []) ? { ...d, crosses: true as const } : d;
