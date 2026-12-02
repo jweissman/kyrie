@@ -9,10 +9,6 @@ import { KnownWays } from '../ui/known-ways';
 // such a rule would hold, the company moved there, as AimLeads.reckoned asks of an act; here, where only the night
 // stands in its way, the step is to wait for the day.
 export class AimPlaced {
-  // Whether every place an aim is about that lies in a hex lies in another than the company's (KnownWays.apart).
-  static apart(module: Module, from: string, places: readonly string[]): boolean {
-    return KnownWays.apart(module, from, places);
-  }
   private static readonly ruled = new WeakMap<Module, Map<string, WorldRule[]>>();
   // The rules that make so what the aim reads, and want the company standing somewhere.
   static rules(module: Module, def: Objective, actor: string): WorldRule[] {

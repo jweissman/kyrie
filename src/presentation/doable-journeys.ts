@@ -92,6 +92,13 @@ export class DoableJourneys {
     return { ...opening, id: this.id(r.id), does: `view:map:${to}`, chart: to, label: DoableJourneys.open,
       called: DoableJourneys.open };
   }
+  // Whether a journey is one no row can offer while the world map is hidden (compactification; earned by a map
+  // carried): one across a country drawn in hexes, which is the map's alone (the owner, 25 November). The aim's step
+  // that is such a journey is said, not gold (AimContinuity: OR-7112): gold on a row no client draws is dead gold.
+  static unmapped(screen: Screen, command?: string): boolean {
+    const to = /^travel:(.+)$/.exec(command ?? '')?.[1];
+    return !!to && !!screen.region?.land?.tracts && !Surfaces.has(screen, 'the_map') && this.crosses(screen, to);
+  }
   // Whether a journey leaves the hex the company is in: not one into a town a way from here walks into without
   // crossing (Millholm's corn-store from Millholm's own stretch of country, by its gate), nor to a place of the
   // country's own hex; every other journey across a country drawn in hexes does.
