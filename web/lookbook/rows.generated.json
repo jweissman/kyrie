@@ -394,11 +394,19 @@
         },
         {
          "label": "Armour",
-         "value": "Ring Mail"
+         "value": "Ring Mail (armour class 5)"
         },
         {
          "label": "To be struck",
          "value": "a common foe needs 15 or more"
+        },
+        {
+         "label": "To act first",
+         "value": "+1 on the roll"
+        },
+        {
+         "label": "Hurt less by",
+         "value": "every kind of harm"
         },
         {
          "label": "Hit points",
@@ -412,11 +420,11 @@
        "saves": [
         {
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
-         "value": "+5"
+         "value": "+5, +7 against death"
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
-         "value": "+4"
+         "value": "+4, +5 against charms, +5 against fear"
         },
         {
          "label": "Against madness (Intelligence)",
@@ -4694,11 +4702,19 @@
         },
         {
          "label": "Armour",
-         "value": "Ring Mail"
+         "value": "Ring Mail (armour class 5)"
         },
         {
          "label": "To be struck",
          "value": "a common foe needs 15 or more"
+        },
+        {
+         "label": "To act first",
+         "value": "+1 on the roll"
+        },
+        {
+         "label": "Hurt less by",
+         "value": "every kind of harm"
         },
         {
          "label": "Hit points",
@@ -4712,11 +4728,11 @@
        "saves": [
         {
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
-         "value": "+5"
+         "value": "+5, +7 against death"
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
-         "value": "+4"
+         "value": "+4, +5 against charms, +5 against fear"
         },
         {
          "label": "Against madness (Intelligence)",
@@ -9092,11 +9108,19 @@
         },
         {
          "label": "Armour",
-         "value": "Ring Mail"
+         "value": "Ring Mail (armour class 5)"
         },
         {
          "label": "To be struck",
          "value": "a common foe needs 15 or more"
+        },
+        {
+         "label": "To act first",
+         "value": "+1 on the roll"
+        },
+        {
+         "label": "Hurt less by",
+         "value": "every kind of harm"
         },
         {
          "label": "Hit points",
@@ -9110,11 +9134,11 @@
        "saves": [
         {
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
-         "value": "+5"
+         "value": "+5, +7 against death"
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
-         "value": "+4"
+         "value": "+4, +5 against charms, +5 against fear"
         },
         {
          "label": "Against madness (Intelligence)",
@@ -13601,11 +13625,19 @@
         },
         {
          "label": "Armour",
-         "value": "Ring Mail"
+         "value": "Ring Mail (armour class 5)"
         },
         {
          "label": "To be struck",
          "value": "a common foe needs 15 or more"
+        },
+        {
+         "label": "To act first",
+         "value": "+1 on the roll"
+        },
+        {
+         "label": "Hurt less by",
+         "value": "every kind of harm"
         },
         {
          "label": "Hit points",
@@ -13619,11 +13651,11 @@
        "saves": [
         {
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
-         "value": "+5"
+         "value": "+5, +7 against death"
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
-         "value": "+4"
+         "value": "+4, +5 against charms, +5 against fear"
         },
         {
          "label": "Against madness (Intelligence)",
