@@ -38,6 +38,7 @@ import { QuestionAsked } from '../frame/question-asked';
 import type { Question } from '../frame/talk-question';
 import { PackSaid } from '../presentation/pack-said';
 import { RunnerAgain } from './runner-again';
+import { AttentionReads } from '../presentation/attention-reads';
 import { RunnerEnding } from './runner-ending';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { Obituary } from '../narrative/obituary';
@@ -288,13 +289,15 @@ export class Runner {
     const c = this.campaign;
     return this.told && Narrator.leaf(c, this.standing.screen, this.told).exchange;
   }
-  // While the agent reads what was said: the fights an act here could lead to reckoned ahead, as the page's host
+  // While the agent reads what was said: what the attention reads of every act worked out (AttentionReads.ready), and
+  // the fights an act here could lead to reckoned ahead, as the page's host
   // reckons them between frames (DangerAhead, OR-4540), so that a step into a foe's room reads its danger kept. Each
   // fight is the one the turn would play, so nothing said changes; only when it is played.
   idle(): void {
     const c = this.campaign;
     if (!c.running || this.fight.fighting || c.command) { return; }
     this.session.spend('background', () => {
+      AttentionReads.ready(c);
       const ahead = ReckonedAhead.of(c);
       for (let n = 0; n < 400 && ReckonedAhead.next(c, ahead); n++) { /* one fight at a time */ }
     });

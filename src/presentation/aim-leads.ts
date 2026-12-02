@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { Knowing } from './knowing';
-import { type Entity, type Operator, ModuleWriter, EntityIndex, Spatial } from 'kyr-lang';
+import { type Entity, type Module, type Operator, ModuleLine, ModuleWriter, EntityIndex, Spatial } from 'kyr-lang';
 import { Stakes } from '../ui/stakes';
 import { Itineraries } from '../ui/itinerary';
 import { AimAdvances } from './aim-advances';
@@ -29,12 +29,24 @@ export class AimLeads {
     if (!def) { return new Set(); }
     const out = AimAdvances.schemas(campaign, def);
     if (this.leading(campaign, def).size) {
-      for (const a of campaign.module.actions) {
-        if (a.success.some(c => c.kind === 'assert' && c.call.name === 'knows')) { out.add(a.id); }
-      }
+      for (const s of this.teaching(campaign.module)) { out.add(s); }
     }
     if (here) { for (const s of this.opens(campaign, here, def)) { out.add(s); } }
     return out;
+  }
+  // The schemas that teach (assert knows), kept by module and carried to one joined from it, the join's appended read
+  // alone (ModuleLine); worked out while the player reads (AttentionReads.ready), not at a telling leg's every ask.
+  private static readonly taught = new WeakMap<Module, readonly string[]>();
+  static teaching(module: Module): readonly string[] {
+    let kept = this.taught.get(module);
+    if (!kept) {
+      const near = ModuleLine.nearest(module, m => this.taught.get(m));
+      const added = near && ModuleLine.added(near.from.actions, module.actions);
+      kept = [...near && added ? near.was : [], ...(near && added ? added : module.actions)
+        .filter(a => a.success.some(c => c.kind === 'assert' && c.call.name === 'knows')).map(a => a.id)];
+      this.taught.set(module, kept);
+    }
+    return kept;
   }
   // What opens the aim's place (AimMeans.opening), kept for the reading of the campaign (CampaignReading.derived: its
   // world and log), the aim and where the company is, so
