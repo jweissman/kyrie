@@ -26,6 +26,9 @@ describe('a question led with', () => {
         'Ask the castellan about the king-barrow', 'Ffion Wyn: the king-barrow'],
       ['Talk to Oswy Tolley — ask the drover\'s lad where his drove went', 'Talk to Oswy Tolley',
         'Ask the drover\'s lad where his drove went', 'Oswy Tolley: where his drove went'],
+      // Asked by one of their names (a cold play, 2 December, OR-7261: "Absalom Gosse: Gosse what has happened").
+      ['Talk to Absalom Gosse — ask Gosse what has happened', 'Talk to Absalom Gosse',
+        'Ask Gosse what has happened', 'Absalom Gosse: what has happened'],
       // Short enough already, or no question: as it was.
       ['Ask Wat about Father', 'Talk to Wat', 'Ask Wat about Father', 'Ask Wat about Father'],
       ['Talk to the factor — sell the bronze crown', 'Talk to the factor', 'Sell the bronze crown',

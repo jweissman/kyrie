@@ -1,0 +1,5 @@
+revision: 6b71db8b
+world: none
+viewport: 390x844 (touch)
+render: spectrum
+begun: 2026-12-02T22:12:42.390Z

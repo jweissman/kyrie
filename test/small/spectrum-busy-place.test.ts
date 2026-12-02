@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ZxScreen, type ZxParts } from '../../web/reader/spectrum/zx-screen';
+
+// The Spectrum's words while a press is answered, at the cheapest rung (OR-7183; test/press-place-browser holds it
+// frame by frame): the act's words stand in the lines' place, one line, never after them (set after them the box of
+// words had grown a line and the rows moved under the hand); and the status line's place name, longer than its line,
+// ends in an ellipsis rather than mid-word (OR-7268, the blind cold play of 2 December: "The stair under the
+// fallen s").
+class Busy {
+  static readonly css = readFileSync(join(import.meta.dir, '../../web/reader/spectrum.css'), 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '');
+  static html(parts: Partial<ZxParts>): string {
+    return renderToStaticMarkup(createElement(ZxScreen.View, { parts: { kind: 'scene', id: 'p',
+      lines: [{ text: 'The causeway runs on its piles.' }, { text: 'A boy kneels in the bracken.' }], rows: [], lit: 0,
+      ...parts } }));
+  }
+}
+describe('the Spectrum while a press is answered', () => {
+  it('sets the act\'s words in the lines\' place, on one line', () => {
+    const at = Busy.html({}), busy = Busy.html({ busy: 'You search here.…' });
+    expect(at).toContain('The causeway runs on its piles.');
+    expect(busy).not.toContain('The causeway runs on its piles.');
+    expect(busy).toMatch(/<div class="zx-text"[^>]*><p class="zx-busy" role="status">You search here\.…<\/p>/);
+    expect(Busy.css).toMatch(/\.zx-busy \{[^}]*white-space: nowrap[^}]*text-overflow: ellipsis/);
+  });
+  it('keeps the lines where the page is only marked busy (creation\'s wait, a space)', () => {
+    expect(Busy.html({ busy: ' ' })).toContain('The causeway runs on its piles.');
+  });
+  it('ends a place name too long for the status line in an ellipsis', () => {
+    expect(Busy.css).toMatch(/\.zx-where, \.zx-status \{[^}]*text-overflow: ellipsis/);
+  });
+});

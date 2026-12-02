@@ -27,7 +27,9 @@ interface Control { n: number; words: string; mark?: string; shut?: boolean }
 // control's mark by its name; the controls a player could press, outermost, in the order drawn.
 const inPage = `
   const pressable = 'button, a[href], [role="button"], [data-act], [data-action]';
+  // A box drawn as its children (display: contents, the frame's slots) has no size of its own: it is shown as they are.
   const shown = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+    if (s.display === 'contents') { return true; }
     return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0; };
   const words = e => (e.innerText || e.getAttribute('aria-label') || '').split('\\n').map(l => l.trim())
     .filter(Boolean).join(' — ');
@@ -98,9 +100,10 @@ export class BlindPage {
     await this.page.evaluate(`window.blindControl(${n})?.scrollIntoView({ block: 'center' })`);
     const box = await this.box(n);
     if (!box) { return 'That control is no longer there.'; }
-    // Held as a player holds a control that asks it (its words say "hold"): down past the hold's time, then up.
+    // Held as a player holds a control that asks it: down past the longest hold (Presses.long, the one that makes a
+    // life: 4 s), then up.
     await this.page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await this.page.mouse.down(); await this.page.waitForTimeout(held ? 1800 : 40); await this.page.mouse.up();
+    await this.page.mouse.down(); await this.page.waitForTimeout(held ? 4400 : 40); await this.page.mouse.up();
     await this.settle();
     return this.look();
   }
@@ -178,7 +181,8 @@ echo "The game did not answer in three minutes."
     const page = await browser.newPage({ viewport: { width: width!, height: height! },
       ...width! < 600 ? { hasTouch: true } : {} });
     await page.addInitScript(inPage);
-    await page.goto(`${server.url}mono.html?world=${world}&render=${render}`);
+    // --world none: the title as a player first meets it, the world drawn as a new game draws it.
+    await page.goto(`${server.url}mono.html?${world === 'none' ? '' : `world=${world}&`}render=${render}`);
     const blind = new BlindPage(page, dir);
     let done = 0;
     console.log(`Ready: ${dir}/play.sh look`);

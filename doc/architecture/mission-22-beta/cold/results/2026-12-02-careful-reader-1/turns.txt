@@ -1,0 +1,95 @@
+> look
+> look
+> shot
+> press A woman
+> press Dwarf
+> press #4
+> shot
+> press Be born of this people
+> look
+> press Be born of this people
+> look
+> shot
+> press Be born under these stars
+> press Be born under these stars
+> press Hero
+> press Be born to this
+> press Be born to this
+> press Tactician
+> press Take this to heart
+> press Take this to heart
+> press Thora
+> press Be called this
+> press Be called this
+> hold Set out into Marshfen
+> press Set out into
+> shot
+> press Set out into
+> shot
+> press Talk to the pedlar
+> shot
+> press Something else
+> press Stand up to the robbers
+> shot
+> press Attack with the battleaxe
+> press #4
+> press Attack with the battleaxe
+> press #4
+> look
+> shot
+> press Flee
+> press Go on
+> shot
+> press To the landing
+> press Averil Bywater
+> press Ask the tinker
+> press Ask Averil Bywater to join
+> press Take your leave
+> press Read the notice
+> press Absalom Gosse
+> press Ask Gosse
+> press Ask Absalom Gosse to go on
+> press Ask Absalom Gosse to go on
+> press Ask again
+> press Take your leave
+> press Something else
+> press To Aldred
+> press Something else
+> press Something else
+> press To the shrine of Nodens
+> press Others here
+> press Talk to Aldred
+> press Trade
+> press Comfrey
+> press Back
+> press Take your leave
+> press Your character
+> press Comfrey
+> look
+> look
+> press Comfrey
+> press Use on Thora
+> look
+> press Comfrey
+> press Use on Thora
+> press #1
+> press Out to the landing
+> shot
+> press Something else
+> press Something else
+> press Other ways
+> press To the causeway
+> press Attack the two robbers
+> press Attack with the dagger
+> press #4
+> press Attack with the battleaxe
+> press #4
+> press Abilities
+> press Dirty Trick
+> press #4
+> press Attack with the battleaxe
+> press #4
+> press Go on
+> press The compass
+> press Search Ironkeep
+> shot
