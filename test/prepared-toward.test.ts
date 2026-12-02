@@ -13,7 +13,7 @@ import { Costs } from '../src/costs';
 // it.
 const host = () => new EngineHost(() => undefined);
 const session = (h: EngineHost) => (h as unknown as { session: PlaySession }).session;
-const preparing = (h: EngineHost) => (h as unknown as { preparing?: Promise<void> }).preparing;
+const preparing = (h: EngineHost) => (h as unknown as { up: { preparing?: Promise<void> } }).up.preparing;
 async function begun() {
   const h = host();
   await h.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'wanderer',

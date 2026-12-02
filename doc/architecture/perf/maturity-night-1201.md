@@ -167,6 +167,54 @@ families answer for every thing what families made afresh answer; with the carry
 carried), test/small/arrival-attention and test/reads-oracle (the attention's verdict held to the whole frame's at
 every leg).
 
+## maturity3-1202: what the world holds back, taken up between frames (OR-6680, built)
+
+**The design as built.** A step of the session's own, `take-up:<ids>` (PlaySession.takeUp, takingUp), kept in the
+transcript with its digest as `follow:` is, and replayed where it stands; a transcript without it (a runner, a game kept
+before) takes the placements up after the command that nears them, as before (Frontier.expand: nearing). What is due
+(PendingPlacements.due): every placement held back within two hexes of the company, or within a hex of a place one act
+could bring it to (where its offered acts go, Crossing.whither, and the host's walks, journeys, way bound for and way
+asked after): a journey is one command, with no frame between its legs, and a1's way to the tower, a walk of three
+hexes, had taken three placements up as it came. What they say in the watch they are taken up in is told with the
+next command (nearing's heard). In the page's host (EngineTakeUp): once the game is kept after a frame and the player
+has been reading for a moment (400 ms grace), the step is taken in the background, charged to the last receipt, and
+the game kept again; what the company perceives is worked out again behind it (PlayerView.observe), so that the next
+command finds it as it found the frame's. A command pressed meanwhile gives it up at the next module's install
+(yieldTo, PendingPlacements.stopped), the world put back whole (Campaign.undo to the step's mark), and takes up what it
+comes near itself. Frontier.prepare now parses a hex further (ahead 3, taking 2).
+
+**Measured.**
+
+| a1, first-ways (one second's reading between acts) | before (maturity2) | after |
+|---|---|---|
+| the way to the tower, engine | 449–764 ms | 81–116 ms |
+| the way to the tower, handled | 607–1730 ms | 175–236 ms |
+| the way to the green (the world now holding the tower's people: its itinerary 31–55 → 81–137 ms) | 113–233 ms | 127–189 ms |
+| a way into a place first come to, median engine | 64–104 | 59–64 |
+
+FEEL (test/input-answered-browser, a hand pressing on at once, served, interleaved with maturity2 on this machine):
+
+| | 1280×800 settled p50 / p95 | 390×844 settled p50 / p95 | the tower's way settled |
+|---|---|---|---|
+| maturity2 (two runs) | 228–324 / 491–533 | 287–373 / 552–563 | 732–934 ms |
+| taken up at once, no grace, not yielding | 355 / 803 | 391 / 646 | 400 |
+| taken up at once, yielding | 254 / 621 | 263 / 615 | 263–288 |
+| as built (grace, yielding) | 237 / 532 | 292 / 446 | 664–813 |
+
+Without the grace, the rapid hand waited on the taking up where it pressed first (the life's first act 615–1449 ms,
+the green 621–1000): the cost moved, it did not go. With it, the rapid hand is answered as before (its p95 within the
+runs' spread) and the tower's way keeps its cost there (the taking up given up for it); a player who reads for a
+moment finds the tower's way at a journey's cost. All passes in each run.
+
+**Acceptance.** (a) test/lazy-placements: taken up between frames by a step of its own, the world at every step the
+world installed whole (rows, words, the company), its transcript replayed to the same digests, and played without the
+step the same world; given up for a command, put back whole (digest and steps as before). (b) ReadsOracle over a1's
+first ways with the step taken between frames (scratch): 46,868 rules held to the full computation through the tower,
+w6, its gate and bailey, none differing. (c) The tower's way 81–116 ms against a way into a place come to before
+27–51 ms and a journey of its kind (the way to w6) 77–102 ms: within 30 ms of the second, not of the first; the
+remainder is the journey's legs (OR-6681). (d) FEEL read again: the tower's way is no longer its p95 for a player who
+reads; for the hand that presses at once nothing moved (OR-6681).
+
 ## OR-2070
 
 Its status still opened on "open (28 Nov) · closed (29 Nov, perf-1129)", and the 29 November note that read as its

@@ -33,7 +33,9 @@ export interface PendingPlacement {
 export class PendingPlacements {
   static readonly apart = 2;
   static readonly near = 1;
-  static readonly ahead = 2;
+  // Taken up between frames while the company is this near (see due), and parsed ahead from a hex further.
+  static readonly taking = 2;
+  static readonly ahead = 3;
   // The units of the manifest held back from a world being assembled, its first module (the country) installed.
   static async hold(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[],
     at: { source: BundleSource; path: string; start?: string }): Promise<PendingPlacement[]> {
@@ -66,16 +68,52 @@ export class PendingPlacements {
   // what they say in the watch they are taken up in is told with the command (see heard).
   static async nearing(campaign: Campaign, source: BundleSource): Promise<string[]> {
     const near = this.within(campaign, this.near), shown = this.revealed(campaign).filter(p => !near.includes(p));
-    const due = [...near, ...shown], said: Happening[] = [];
+    const due = [...near, ...shown], said: Happening[] = [...this.aheadSaid.get(campaign) ?? []];
+    this.aheadSaid.delete(campaign);
     for (const p of due) { said.push(...await this.take(campaign, p, source)); }
     this.heard(campaign, said);
     return due.map(p => p.id);
   }
+  // Those the company stands within `taking` of, by id in the world's order, to take up between frames (OR-6680): by
+  // the session's own step (PlaySession: take-up:<ids>), which a replay plays where it stands, so that the command
+  // that comes near them finds them in the world, as the world installed whole had them, and pays nothing for them.
+  // A client that takes nothing up between frames (a transcript kept before, a runner) takes them up after the
+  // command that comes near, as before (nearing).
+  // And those near a place one act could bring the company to (toward: a walk about the town, a journey offered, the
+  // way bound for): a journey is one command, with no frame between its legs, and comes near what lies by its end
+  // (a1's way to the tower, a walk of three hexes, had taken three up as it came).
+  static due(campaign: Campaign, toward: readonly string[] = []): string[] {
+    const near = new Set(this.within(campaign, this.taking).map(p => p.id));
+    for (const to of new Set(toward)) {
+      for (const p of this.held(campaign)) {
+        const hexes = near.has(p.id) ? undefined : Crossing.hexes(campaign.module, to, p.places);
+        if (hexes !== undefined && hexes <= this.near) { near.add(p.id); }
+      }
+    }
+    return this.held(campaign).filter(p => near.has(p.id)).map(p => p.id);
+  }
+  // These taken up, as nearing takes them up; what they say in the watch they are taken up in, for the next command to
+  // tell (heard).
+  // stop: asked between one module's install and the next; where it says so, the taking up is given up (Stopped),
+  // for its session to put the world back as it was (a command pressed meanwhile goes first: EngineTakeUp).
+  static async takeUp(campaign: Campaign, ids: readonly string[], source: BundleSource,
+    stop?: () => boolean): Promise<Happening[]> {
+    const want = new Set(ids), said: Happening[] = [];
+    for (const p of this.held(campaign).filter(x => want.has(x.id))) {
+      said.push(...await this.take(campaign, p, source, stop));
+    }
+    // Told with the next command, as it nears (see nearing).
+    this.aheadSaid.set(campaign, [...this.aheadSaid.get(campaign) ?? [], ...said]);
+    return said;
+  }
+  // What was taken up between frames said, until the next command tells it.
+  private static readonly aheadSaid = new WeakMap<Campaign, Happening[]>();
+  static readonly stopped = 'Taking up what the world held back was given up for a command';
   // What the placements taken up after a command said in its watch, kept in the command's record and told with it
   // (PlaySession reads the record again), as the world installed whole told it in that command's own: a story come
   // into by one step from two hexes off, the ringer's nod on his green. After the words of rules the step already had,
   // and before what was seen.
-  private static heard(campaign: Campaign, said: readonly Happening[]) {
+  static heard(campaign: Campaign, said: readonly Happening[]) {
     const event = campaign.history.at(-1);
     if (!said.length || !event) { return; }
     const rules = new Set((campaign.module.rules ?? []).map(r => r.id)), seen = event.perceptions ?? [];
@@ -112,13 +150,15 @@ export class PendingPlacements {
     await this.needed(campaign, Object.values(request.imports ?? {}).map(v => v.split('.')[0]!), source);
   }
   // Its modules installed in the world's order, as at the world's start, and the watch it was taken up at recorded.
-  private static async take(campaign: Campaign, p: PendingPlacement, source: BundleSource): Promise<Happening[]> {
+  private static async take(campaign: Campaign, p: PendingPlacement, source: BundleSource,
+    stop?: () => boolean): Promise<Happening[]> {
     const current = campaign.tickState.current;
     if (!current.held?.some(x => x.id === p.id)) { return []; }
     current.held = current.held.filter(x => x.id !== p.id);
     current.neared = [...current.neared ?? [], { id: p.id, at: current.elapsed }];
     const from = this.source(p, source);
     for (const [i, r] of p.requests.entries()) {
+      if (stop?.()) { throw new Error(PendingPlacements.stopped); }
       await this.before(campaign, r, source);
       await campaign.install({ ...r, bundle: this.found(r.bundle, source), begun: 0 }, from, false,
         i === p.requests.length - 1);
