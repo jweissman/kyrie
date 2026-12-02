@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": [
-    "site.kyr",
-    "folk.kyr",
-    "thunder.kyr",
+    "site.scene",
+    "folk.scene",
+    "thunder.scene",
     "company.kyr"
   ],
   "rules": [

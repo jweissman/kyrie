@@ -29,6 +29,9 @@ Phrase check(who: group, skill: skill, dc: dc) reads "check {skill} {dc}", "roll
   Resolve check(who, skill, dc).
 }
 Phrase time(n: integer) reads "time {n}" { Time n. }
+Phrase hour() reads "an hour" { Time 1 hour. }
+Phrase hours(n: integer) reads "{n} hours" { Time n hours. }
+Phrase minutes(n: integer) reads "{n} minutes" { Time n minutes. }
 Phrase fight(who: group, person: person) reads "fight {person}", "{person} attacks" {
   Assert assails(person, who). Bring person.
 }

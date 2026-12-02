@@ -54,10 +54,16 @@ export class RaisedPages {
     return page;
   }
   // A label written bare, or in quotes where it holds what would end a bare one.
+  // A time written as an author says it: (an hour), (2 hours), (40 minutes); a bare Time n stays (time n).
+  static duration(n: number, unit?: string): string {
+    if (!unit) { return `(time ${n})`; }
+    const minutes = unit.startsWith('hour') ? n * 60 : n;
+    return minutes === 60 ? '(an hour)' : minutes % 60 === 0 ? `(${minutes / 60} hours)` : `(${minutes} minutes)`;
+  }
   private static label(text: string): string { return /[:(*]|->/.test(text) ? `"${text}"` : text; }
   private static acts(acts: readonly string[]): string[] { return acts.length ? [acts.join(' ')] : []; }
   private static readonly known = new RegExp(String.raw`^(Speaker \w+\.|Requires .+\.|Resolve check\(actor, \w+, dc_\w+\)\.`
-    + String.raw`|Time \d+\.|On (success|failure) \{.*\}|Result "|Otherwise ")`);
+    + String.raw`|Time \d+( minutes?| hours?)?\.|On (success|failure) \{.*\}|Result "|Otherwise ")`);
   private static get(parts: readonly string[], re: RegExp): RegExpExecArray | undefined {
     return parts.map(p => re.exec(p)).find(Boolean) ?? undefined;
   }
@@ -68,13 +74,17 @@ export class RaisedPages {
     if (parts.some(p => !this.known.test(p)) || parts.filter(p => p.startsWith('Result')).length > 1) { return undefined; }
     const get = this.get.bind(this, parts);
     const speaker = get(/^Speaker (\w+)\.$/)?.[1], requires = K.conjuncts(get(/^Requires (.+)\.$/)?.[1] ?? '');
-    const prefix = ['able(actor)', 'company(actor)', 'at(actor, site)', ...speaker ? [`at(${speaker}, site)`] : []];
+    // An act of one place (actor and site) or of anywhere the company stands (actor alone): a page's act is the
+    // first, its site where the actor stands, so the second's own places are guards on it.
+    const sited = flat.includes('(actor: group, site: place)');
+    const prefix = ['able(actor)', 'company(actor)', ...sited ? ['at(actor, site)'] : [],
+      ...sited && speaker ? [`at(${speaker}, site)`] : []];
     if (prefix.some((p, i) => requires[i] !== p)) { return undefined; }
     const rest = requires.slice(prefix.length);
     const success = RaisedActs.raise(get(/^On success \{(.*)\}$/)?.[1] ?? '', 'actor', rest);
     const failure = RaisedActs.raise(get(/^On failure \{(.*)\}$/)?.[1] ?? '', 'actor', []);
     const guard = rest.filter(r => !success.needs.includes(r));
-    const check = get(/^Resolve check\(actor, (\w+), dc_(\w+)\)\.$/), time = get(/^Time (\d+)\.$/);
+    const check = get(/^Resolve check\(actor, (\w+), dc_(\w+)\)\.$/), time = get(/^Time (\d+)( minutes?| hours?)?\.$/);
     const header = `SITUATION ${m[1]!.replace(/_/g, '-')}${speaker ? ` with ${speaker}` : ''}`;
     const page = this.page(`act:${speaker ?? ''}`, header, m[1]!);
     page.kyr += success.kyr + failure.kyr;
@@ -83,7 +93,7 @@ export class RaisedPages {
     page.lines.push(`>${kept.has(m[1]!) ? ` [id ${m[1]}]` : ''}${guard.length ? ` [when ${guard.join(' and ')}]` : ''}`
       + ` ${this.label(K.unquote(m[2]!))}`,
       ...result ? this.prose(K.unquote(result), names, page) : [],
-      ...this.acts([...check ? [`(check ${check[1]} ${check[2]})`] : [], ...time ? [`(time ${time[1]})`] : [], ...success.acts]),
+      ...this.acts([...check ? [`(check ${check[1]} ${check[2]})`] : [], ...time ? [RaisedPages.duration(Number(time[1]), time[2]?.trim())] : [], ...success.acts]),
       ...otherwise || failure.acts.length ? ['OTHERWISE:', ...otherwise ? this.prose(K.unquote(otherwise), names, page) : [],
         ...this.acts(failure.acts)] : []);
     return page;

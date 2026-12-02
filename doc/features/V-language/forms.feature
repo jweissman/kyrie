@@ -850,3 +850,14 @@ Feature: Authoring forms and their lint
       (`bun scripts/kyr-corpus/census.ts leftovers`) | kyr-corpus-anatomy-1201.md §4
     Status: open (1 Dec)
     When: M22-beta, Instruments
+
+  @OR-7213 @P2 @requirement
+  Scenario: A measure indexed by a thing, or a sequence, in place of numbered declarations
+    Wanted: A measure indexed by a thing, or a sequence, in place of numbered declarations: authors write families by
+      hand where Kyr has no collection (the Mild Intention's thin1, thin2, thin3, one per leg of the crossing; about 24
+      numbered families in the corpus, ten of them dayN) | the owner, 2 December: "The numbered variables are themselves
+      a smell … something is missing about lists/sequences/collections perhaps"
+    Status: open (2 Dec)
+    How: a measure of a thing (thin of leg) or an ordered sequence a Deem table fills, read and written by index or by
+      every; the numbered families converted by codemod, proved by the corpus digest and their adventures' specs
+    When: the language lane, filed 2 Dec

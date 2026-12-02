@@ -5,7 +5,7 @@
     "sloop.scene",
     "folk.scene",
     "fates.scene",
-    "placed.scene"
+    "placed.kyr"
   ],
   "rules": [
     "world"

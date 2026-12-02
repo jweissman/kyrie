@@ -28,11 +28,28 @@ export class SceneRaise {
       lines: {} };
     // --speech: the counts alone, without looking for what outside the module names its acts (the corpus's census).
     const kept = args.includes('--speech') ? new Set<string>() : this.named(texts.join('\n'), dir);
-    const scripts = texts.map(t => this.script(t, { names, kept }, counted));
-    console.log(JSON.stringify({ sources, kyrLines: texts.reduce((n, t) => n + t.trimEnd().split('\n').length, 0),
-      sceneLines: scripts.reduce((n, t) => n + t.trimEnd().split('\n').length, 0), ...counted }, null, 1));
-    if (args.includes('--write')) { this.write(dir, sources, scripts, manifests); }
+    // A source with no page to raise (all of it Kyr: a company's start, a module's placement) stays Kyr: a script of
+    // fences alone is no script, and is not counted as one.
+    const raised = texts.map(t => {
+      const c = SceneRaise.counted();
+      return { script: this.script(t, { names, kept }, c), c };
+    });
+    const chosen = sources.map((s, i) => ({ s, i })).filter(({ i }) => raised[i]!.c.pages > 0);
+    for (const { i } of chosen) { SceneRaise.add(counted, raised[i]!.c); }
+    console.log(JSON.stringify({ sources: chosen.map(x => x.s), keptKyr: sources.filter((_, i) => !raised[i]!.c.pages),
+      kyrLines: chosen.reduce((n, { i }) => n + texts[i]!.trimEnd().split('\n').length, 0),
+      sceneLines: chosen.reduce((n, { i }) => n + raised[i]!.script.trimEnd().split('\n').length, 0), ...counted }, null, 1));
+    if (args.includes('--write')) {
+      this.write(dir, chosen.map(x => x.s), chosen.map(({ i }) => raised[i]!.script), manifests);
+    }
     return 0;
+  }
+  private static counted(): Counted {
+    return { pages: 0, raised: 0, fenced: 0, fenceLines: 0, kyr: 0, spoken: 0, passages: 0, lines: {} };
+  }
+  private static add(to: Counted, c: Counted): void {
+    for (const k of ['pages', 'raised', 'fenced', 'fenceLines', 'kyr', 'spoken', 'passages'] as const) { to[k] += c[k]; }
+    for (const [k, n] of Object.entries(c.lines)) { to.lines[k] = (to.lines[k] ?? 0) + n; }
   }
   private static write(dir: string, sources: string[], scripts: string[], manifests: string[]): void {
     sources.forEach((s, i) => { writeFileSync(join(dir, s.replace(/\.kyr$/, '.scene')), scripts[i]!); rmSync(join(dir, s)); });

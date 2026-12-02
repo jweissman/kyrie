@@ -410,3 +410,16 @@ Feature: Testing instruments
       presses at a time, the measure the median walk's second hour. A report. First reading, local: 504 (iscoed h1
       1293 h2 507, a1 h1 1055 h2 504, thorn h1 1037 h2 250; the golden walk is under an hour of presses)
     When: M22-beta, Instruments
+
+  @OR-7214 @P2 @requirement
+  Scenario: An adventure's specs claim what matters, over every seed, never one seed's draws
+    Wanted: An adventure's specs claim what matters, over every seed, never one seed's draws: "the seed journey draws the
+      crust 1, 3, 2" pins the dice, not the adventure, and breaks on any change to how rolls are keyed; what matters is
+      a property (every leg one thin place, on one of three sides; worlds draw differently; the pilot hears true but on
+      her deaf side) | the owner, 2 December: "this isn't a spec; it's too magical and coupled to a bunch of specific
+      details … our testing layer can't express what's important"
+    Status: open (2 Dec)
+    How: Kyr's specs gain claims over collections and over a set of seeds (every, some, differ), with OR-7213's
+      sequences; the adventures' pinned draws (29 spec files assert measures) rewritten as properties; the test
+      doctrine for adventures (the owner, 1 Dec) states it
+    When: the language lane, filed 2 Dec

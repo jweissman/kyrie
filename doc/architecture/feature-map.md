@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 614 pins (583 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1048 live rows, 325 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 603 pins (572 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1049 live rows, 324 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1037,15 +1037,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Beginning
 
-- **The title and Play** · represented · 44 met · 17 wanted · 3 defects
+- **The title and Play** · represented · 43 met · 17 wanted · 3 defects
   - ✓ hangs the curtain with no light at all: the embers on a flat dark
   - ✓ lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out
   - ✓ gives the dark depth: the near larger, brighter and quicker, most far; a few sparks thrown up fast
   - ✓ is the same every time, and cheap: a minute of a desk's field stepped in well under a frame a second
   - ✓ stops while the page is put away and goes on where it was, never leaping
-  - ✓ lets the fire's heart wander slowly along the foot of the dark, the sparks born about it
-  - ✓ sends a few sparks up together now and then, from one place, coming up out of the dark
-  - ✓ is the same field from the same seed
   - ✓ blows by one cycle of breath, gust and lull that crosses the dark from the left
   - ✓ carries the near sparks further than the far, and none at all for less motion
   - ✓ is a book on the title's rail, the engine's row with its own act, beside Options and never one of the rows
@@ -1097,7 +1094,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2518 P2: press-1128's ember field (turbulence of a few slow waves, the wind's gusts, sparks thrown up as…
   - direction OR-2901 P3: The encyclopedia's other three cards open pages in the frame, as the callings' does: from the…
   - requirement OR-4855 P2: The game's page keeps a Save and quit a browser has no use for: the title's Quit went for that…
-- **Character creation** · represented · 56 met · 19 wanted · 4 defects
+- **Character creation** · represented · 55 met · 19 wanted · 4 defects
   - ✓ is not offered to a warrior with no mystical life and no difficult choice
   - ✓ deals a mage three of the Major Arcana, face down, and Set the cards aside
   - ✓ deals the same life the same three
@@ -1113,16 +1110,13 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ says first, on every people's page, what it gives in play, read from the rules, and its people after
   - ✓ turns to the next and the last people while open, round again at the ends
   - ✓ has three sizes, each a whole fraction of its cell, and its rules the same on the page and in the book
-  - ✓ stands nowhere on the calling's own step, whose wheel is the owner's emblems
+  - ✓ stands at its icon size in the calling's row of figures, the one come forward whole
   - ✓ stands at its icon size by the calling's name on its page in the book, in the life made and in the review
   - ✓ stands at its icon size by each offered calling's name in the encyclopedia, and in a row on its card
   - ✓ gives each calling offered its cell of the sheet, the mage first, the mystic's its fifth
   - ✓ asks the calling as figures, each card its own, and the hold still takes it
-  - ✓ draws a calling's figure as the design system's, the sheet read as a mask
-  - ✓ hints the emblems as the calling's instrument, on the folio, every calling offered by its picture, all at once
-  - ✓ draws the rows as names alone and the wheel in their order, one card lit in both
-  - ✓ turns the shorter way round
-  - ✓ notes the calling attended to, from the encyclopedia, and keeps the last where none is found
+  - ✓ draws a card as its figure beside its name: no mark, no border, the sheet read as a mask
+  - ✓ stands the figures in a row, the one considered come forward and said in a line
   - ✓ once taken, stands for the life tiny in the rail, and at its icon size in the life made
   - ✓ gives every calling offered its statbox, levels, definition, place among folk and ways
   - ✓ opens in creation's book as its page, read from its figure: statbox, levels, account and ways
@@ -1252,12 +1246,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 46 met · 37 wanted · 36 defects
-  - ✓ keeps the direction's rules over random sequences of events, rapid and interrupted, with an instrument and without
-  - ✓ goes overview, attention, transition, focused inspection, sustained focus and deliberate return, and nothing else returns it
-  - ✓ changes its mind mid-drift: the late arrival of the first focus is not the second's
-  - ✓ takes one commitment at a time, holds its consequence through a narration, and lets the player move on
-  - ✓ catches a page that undoes its own focus (the sky's old return after three seconds over no row)
+- **Rows, lenses and the frame** · represented · 46 met · 37 wanted · 35 defects
   - ✓ is hinted by the engine, every page of the Book alike
   - ✓ lays the paper under the whole window, no dark table, no glass and no leaf laid on it
   - ✓ sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type
@@ -1561,7 +1550,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Kyr and Deem
 
-- **Authoring forms and their lint** · represented · 29 met · 44 wanted · 13 defects
+- **Authoring forms and their lint** · represented · 29 met · 45 wanted · 13 defects
   - requirement OR-1370 P1: A reference in the symbol table has only its containing declaration's position, not the…
   - requirement OR-1371 P1: The symbol table's reference walker does not yet inventory every name-bearing field or bind every…
   - requirement OR-700 P1: Kyr's compiler as binding authority: every declaration and reference has one identity, kind,…
@@ -1606,6 +1595,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-6505 P3: a Measure's bands (`Measure heat(group) at most 6 { Wary at 3 "…". Hunted at 6 "…". }`, read `when…
   - requirement OR-6506 P3: `teaches <fact>` on Topic, as Rule, Observe and Riddle have it, for the 1,612 topics that teach by…
   - requirement OR-6507 P3: the 325 of 8,002 relations and measures that no module, template, Deem table, scene script or…
+  - requirement OR-7213 P2: A measure indexed by a thing, or a sequence, in place of numbered declarations: authors write…
 - **Generation and tables** · represented · 2 met · 37 wanted · 0 defects
   - direction AB-12 P2: A Deem template that invokes Kyr (a drawn fact selecting an authored section)
   - direction AU-04 P2: Kyr time and state forms: State … when / Retract; a die rolled once; Reset; named clocks and table…
@@ -1753,7 +1743,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2560 P2: The engine still writes scenario Kyr as text outside the deep: 38 files of src write 205…
   - direction OR-4006 P3: The review's Stage 0 guardrails, together (Finding L): a dependency-cycle baseline beside the…
   - requirement OR-7212 P2: The rules a pure leaf: they import nothing above them (the src root, the canon, the campaign), so…
-- **Testing instruments** · represented · 9 met · 28 wanted · 11 defects
+- **Testing instruments** · represented · 9 met · 29 wanted · 11 defects
   - requirement OR-508 P1: Standing rule: every page change lands with a contact sheet at 1280 and 390 that its builder has…
   - direction OR-1080 P2: Cold-testing a fragment alone (the owner): a gauntlet scenario that elides everything but fighting…
   - requirement OR-1442 P2: Not every expedition after the first opens an option and changes the loop: three of four do, the…
@@ -1782,6 +1772,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-5873 P3: The spec dialect's next statements, from porting the Parliament of Books, the Liberty of the Ice,…
   - direction OR-5762 P3: 38 of Quittance's remaining tests and Fair Weather's one set the company down or write the world…
   - requirement OR-5763 P3: leaven-placed and skeel-placed, the browser specs and the reach specs play a drawn world, not the…
+  - requirement OR-7214 P2: An adventure's specs claim what matters, over every seed, never one seed's draws: "the seed…
 - **The oracle: what is seen, for a developer** · represented · 4 met · 0 wanted · 0 defects
   - ✓ is within two presses of every page, the title, a life's making and play, in the page's two clients
   - ✓ names the seed, the life, the place and the last acts, saves a record that replays to the same digests, 

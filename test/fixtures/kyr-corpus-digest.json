@@ -781,21 +781,9 @@
    "text": "3m5tefx44vs6y",
    "made": "1vzb9pxre4yf0"
   },
-  "data/adventures/latethunder/folk.kyr": {
-   "text": "b9t68fsnt66h",
-   "made": "2q816buc4211o"
-  },
   "data/adventures/latethunder/placed.kyr": {
    "text": "1r9aqiv9bqc1v",
    "made": "u2r7e65us5tz"
-  },
-  "data/adventures/latethunder/site.kyr": {
-   "text": "m4giljqjr3at",
-   "made": "145f5pxmoas38"
-  },
-  "data/adventures/latethunder/thunder.kyr": {
-   "text": "101jubcep8ieq",
-   "made": "tai6r40ak6ye"
   },
   "data/adventures/latethunder/specs/mended.kyr": {
    "text": "266yqay6wgmj4",
@@ -804,6 +792,14 @@
   "data/adventures/latethunder/specs/thunder.kyr": {
    "text": "2bm50tc93e7g0",
    "made": "sgl691h40m52"
+  },
+  "data/adventures/leaven/company.kyr": {
+   "text": "3i2anqfb5qjhr",
+   "made": "2qno3wi2jvdrl"
+  },
+  "data/adventures/leaven/placed.kyr": {
+   "text": "hmo0skoj8y0p",
+   "made": "1fz4zdwplurv4"
   },
   "data/adventures/leaven/specs/crossing.kyr": {
    "text": "3bl194mx8y4bi",
