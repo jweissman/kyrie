@@ -907,3 +907,8 @@ Feature: Adventures and their endings
     How: Otty's count given at each stage (OR-6023's pulse); the sieve's finds drawn from a Deem table; a spec of the
       bell and the persuasion
     When: M22-beta, World
+
+  Scenario: on s0, grows between the company's visits, and each return sees it grown
+    Spec: test/features/world/the-room-in-the-barley.pin.test.ts
+    In: the room in the barley
+    Test: on s0, grows between the company's visits, and each return sees it grown
