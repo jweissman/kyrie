@@ -76,6 +76,18 @@ export class QuantityCaution {
     return new Set(rooms.filter(room => w.related('drawable').map(r => r.args[0]!).some(g => w.one('at', g) === room
       && w.test({ kind: 'call', name: 'able', args: [g] }) && this.mortal(s, g))));
   }
+  // A trap risked carries the company across it into the room beyond (passages.kyr's risk): a crossing into a room
+  // whose dwellers could end a life and do not let the company be is gone round, as a way into one is (OR-6803:
+  // s0's lone warrior and Lambert, on their fifth expedition, risked the cavern's snare into the pool, whose dwellers
+  // Lambert reckoned more than the company could take, and both fell there).
+  static crossesInto(s: PlaySession, id: string): boolean {
+    const w = s.campaign.world, trap = /^risk\(([^,)]+)/.exec(id)?.[1], here = w.one('at', 'party');
+    const way = trap ? w.one('on', trap) : undefined;
+    const ends = way ? w.related('connects').find(r => r.args[0] === way)?.args.slice(1) ?? [] : [];
+    const to = ends.find(p => p !== here);
+    return !!to && w.related('at').some(r => r.args[1] === to && w.test({ kind: 'call', name: 'able', args: [r.args[0]!] })
+      && !w.test({ kind: 'call', name: 'tolerates', args: [r.args[0]!, 'party'] }) && this.mortal(s, r.args[0]!));
+  }
   // Whether everyone of the company standing is at three quarters or more (or at so much).
   static whole(s: PlaySession, part = 0.75): boolean {
     const c = s.campaign;

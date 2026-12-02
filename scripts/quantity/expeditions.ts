@@ -267,8 +267,9 @@ export class QuantityExpeditions {
       ...listen ? { listen } : {}, ...seek ? { seek } : {} });
     if (away === 'leave') { return on?.startsWith('go(') ? on : back; }
     if (on) { return QuantityCaution.ahead(ids, at.tried, on, QuantityCaution.whole(s)); }
-    // A trap is risked only where the page says it would not kill.
+    // A trap is risked only where the page says it would not kill, and never into a band that could end a life.
     const deadly = new Set(Journey.of(s).choices().filter(x => /could kill/.test(x.label)).map(x => x.command));
+    for (const id of ids.filter(x => x.startsWith('risk(') && QuantityCaution.crossesInto(s, x))) { deadly.add(id); }
     return ['look_closely(', 'prod(', 'hook', 'change_thing(', 'risk(', 'light_item(', ...this.policy.grammar ? ['search('] : []]
       .map(v => ids.find(id => id.startsWith(v) && !at.tried.has(id) && !grave.has(id) && !deadly.has(id)))
       .find(Boolean) ?? QuantityCaution.ahead(ids, at.tried, this.least(ways, at));
