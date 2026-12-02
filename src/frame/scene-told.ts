@@ -143,16 +143,35 @@ export class SceneTold {
   private static setting(at: ToldOf, beats: readonly string[]): Extract<ToldPart, { kind: 'setting' }> {
     const { leaf } = at, glanced = leaf.glanced ?? { situation: leaf.situation, presence: leaf.presence, held: [] };
     const beside = new Set(this.beside(at.subjects));
-    const lines = glanced.situation.filter(p => !beside.has(Typography.curl(p)) && !this.opened(beats, p));
+    const lines = this.untold(glanced.situation.filter(p => !beside.has(Typography.curl(p))), beats, leaf);
     const life = leaf.glance?.life?.text, about = life && Typography.curl(life);
     const presence = this.presence(at, glanced.presence
       .filter(l => !about || !about.includes(this.first(Typography.curl(l)))));
     return { kind: 'setting', lines, presence, held: glanced.held, ...this.sure(leaf, [...lines, ...glanced.held]) };
   }
-  // Whether a line is one the opening's pages told, by its first sentence.
-  private static opened(beats: readonly string[], line: string): boolean {
-    const first = /^.*?[.!?’](?=\s|$)/.exec(Typography.curl(line))?.[0] ?? Typography.curl(line);
-    return beats.some(b => Typography.curl(b).includes(first));
+  // The place's lines less each sentence the opening's pages told, the rest of a line kept (a line had been dropped
+  // whole for its first sentence). A scene is never told empty (the lead's ruling on OR-6602: the resting scene is its
+  // painting and a short description): where every sentence of the place was the opening's, its own distinctive
+  // line's first sentence not told, else the first of its whole telling not told, else its first sentence again.
+  private static untold(lines: readonly string[], beats: readonly string[], leaf: Leaf): string[] {
+    if (!beats.length) { return [...lines]; }
+    const opened = beats.map(b => Typography.curl(b));
+    const kept = lines.map(l => {
+      const all = this.sentences(l), left = all.filter(s => !this.told(opened, s));
+      return left.length === all.length ? l : left.join(' ');
+    }).filter(Boolean);
+    if (kept.length || !lines.length) { return kept; }
+    const own = [leaf.glance?.sight?.text, ...leaf.situation].filter((t): t is string => !!t)
+      .flatMap(t => this.sentences(t));
+    return [own.find(s => !this.told(opened, s)) ?? this.first(Typography.curl(lines[0]!))];
+  }
+  // Whether a sentence is one an opening page told.
+  private static told(opened: readonly string[], sentence: string): boolean {
+    return opened.some(b => b.includes(sentence));
+  }
+  // A line's sentences, curled, each with its closing quote.
+  static sentences(line: string): string[] {
+    return Typography.curl(line).split(/(?<=[.!?][’”]?)\s+/).map(s => s.trim()).filter(Boolean);
   }
   // Who is about, as the narrator says it, less what is said beside them (a danger's first line, someone's doings),
   // and less the roll of who is here, which their likenesses show (AR-05).

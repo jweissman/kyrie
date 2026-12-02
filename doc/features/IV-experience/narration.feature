@@ -374,3 +374,13 @@ Feature: Narration
     How: a direction, with OR-6079
     When: gamma, Game
 
+
+  Scenario: is never told empty: the first scene after the opening tells the rest of a line whose first sentence the opening told (OR-6602)
+    Spec: test/small/scene-never-empty.test.ts
+    In: the first scene after the opening
+    Test: tells the rest of a line whose first sentence the opening told, never that sentence again
+
+  Scenario: is never told empty: its own line where the opening told all of its telling (OR-6602)
+    Spec: test/small/scene-never-empty.test.ts
+    In: the first scene after the opening
+    Test: is never told empty: its own line where the opening told all of its telling

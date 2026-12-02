@@ -8,8 +8,9 @@
 //   (min-height 3em) and the column, centred, lifted every row 12 to 24 px.
 // - The words come before the rows ("Still seeing options show up before the narration (first page in the game)";
 //   OR-6601): on each page of the opening, the first frame a row is seen in is no earlier than the first its words are
-//   seen in. On the painted page the way on's late arrival (stage.css) had been outweighed by the rows' own rule
-//   (row.css), and it stood half a second before the words rose.
+//   seen in; and the place gone on to from it is told, never empty (OR-6602). On the painted page the way on's late
+//   arrival (stage.css) had been outweighed by the rows' own rule (row.css), and it stood half a second before the
+//   words rose.
 // The cheap rung under the first is test/small/hover-holds-layout. Opt in with KYRIE_BROWSER=1.
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -73,6 +74,21 @@ class Holds {
       tick();
     });
   }
+  // The first place, gone on to from the opening: what its scene tells, as words.
+  static async place(page: Page, dress: Dress): Promise<string> {
+    const scene = dress === 'spectrum' ? '.zx[data-template="scene"]' : '[data-mode="explore"]';
+    // Escape goes straight on from a page of the opening; where it cannot yet (the world still drawn, an answer owed),
+    // the page's first row is taken, and Escape tried again.
+    for (let i = 0; i < 20 && !await page.locator(scene).count(); i++) {
+      await page.keyboard.press(i % 2 ? '1' : 'Escape');
+      await page.waitForTimeout(2600);
+    }
+    await page.waitForSelector(scene, { timeout: 60000 });
+    await page.waitForTimeout(2500);
+    // The scene's own words: its narrative slot's, inside the scene drawn (never another page's left in the tree).
+    const told = await page.locator(`${scene} [data-slot="narrative"]`).allInnerTexts();
+    return told.join(' ').trim();
+  }
   static early(page: Page): Promise<string[]> {
     return page.evaluate(() => (window as unknown as { early: string[] }).early);
   }
@@ -114,6 +130,9 @@ describe('the frame holds its rows, and says its words first', () => {
     await page.click(row('set-out-now'));
     await Holds.opening(page, dress);
     const early = await Holds.early(page);
+    // On into the place (by Escape, as a player goes on from any page of the opening): its scene told, never empty
+    // (OR-6602).
+    const said = await Holds.place(page, dress);
     // Again from the title, the game kept: New Game's question, then the first step of a life made.
     await page.reload();
     await page.waitForSelector(dress === 'spectrum' ? row('continue') : '[data-action="continue"]', { timeout: 120000 });
@@ -126,7 +145,7 @@ describe('the frame holds its rows, and says its words first', () => {
       { timeout: 120000 });
     await page.waitForTimeout(800);
     moved.push(...await Holds.still(page, dress, 'the first step of a life'));
-    expect({ early, moved }).toEqual({ early: [], moved: [] });
+    expect({ early, moved, told: said.length > 0 }).toEqual({ early: [], moved: [], told: true });
     expect(errors).toEqual([]);
     await page.close();
   };
