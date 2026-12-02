@@ -216,10 +216,11 @@ jobs:
           cat doc/architecture/mission-22-beta/exit.md >> "$GITHUB_STEP_SUMMARY"
       # The health page (the owner, 1 December: honest, short, human-facing and instant; scripts/health/page-write.ts):
       # tonight's readings and what the tree holds, a line each, dated and whence, written to doc/architecture/health.md
-      # and health.json, which `scripts/support health` prints without computing anything. A gate that gave no reading
-      # tonight keeps its last line, which ages into "not measured since". On main's nights the two files are committed
-      # to main alone: a push by the run's token starts no workflow (and the message says [skip ci] besides), and one
-      # refused because main moved is rebased and tried again.
+      # and health.json, which `scripts/support health` prints without computing anything, and STATUS.md's head from
+      # them (scripts/health/status-block.ts). A gate that gave no reading tonight keeps its last line, which ages into
+      # "not measured since". On main's nights the four files (with exit.md, above) are committed to main alone, so
+      # that all four say one revision: a push by the run's token starts no workflow (and the message says [skip ci]
+      # besides), and one refused because main moved is rebased and tried again.
       - name: The health page
         id: page
         if: ${{ !cancelled() }}
@@ -229,7 +230,8 @@ jobs:
         if: ${{ !cancelled() && steps.page.outcome == 'success' && github.ref == 'refs/heads/main' }}
         continue-on-error: true
         run: |
-          git add doc/architecture/health.md doc/architecture/health.json
+          git add doc/architecture/health.md doc/architecture/health.json doc/STATUS.md \
+            doc/architecture/mission-22-beta/exit.md
           if git diff --cached --quiet; then echo "the page is unchanged"; exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -q -m "Health page from nightly run ${{ github.run_id }} [skip ci]"

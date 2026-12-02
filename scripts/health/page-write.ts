@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { HealthPage, type HealthDoc, type Reading } from './page';
+import { StatusBlock } from './status-block';
 
 // The health page's writer (scripts/health/page.ts reads it): each reading the evidence gives, merged into
 // doc/architecture/health.json, and health.md written from it. What the tree itself holds is read every time (the
@@ -140,6 +141,7 @@ export class HealthPageWriter {
       ...this.world(files, by), ...this.atlas(env.ATLAS_READINGS, by) } };
     writeFileSync(join(root, HealthPage.json), `${JSON.stringify(doc, null, 1)}\n`);
     writeFileSync(join(root, HealthPage.md), HealthPage.markdown(doc));
+    StatusBlock.write(root, doc);
     return doc;
   }
   static option(args: string[], name: string): string | undefined {
