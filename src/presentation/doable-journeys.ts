@@ -97,7 +97,10 @@ export class DoableJourneys {
   // that is such a journey is said, not gold (AimContinuity: OR-7112): gold on a row no client draws is dead gold.
   static unmapped(screen: Screen, command?: string): boolean {
     const to = /^travel:(.+)$/.exec(command ?? '')?.[1];
-    return !!to && !!screen.region?.land?.tracts && !Surfaces.has(screen, 'the_map') && this.crosses(screen, to);
+    if (!to || !screen.region?.land?.tracts || Surfaces.has(screen, 'the_map')) { return false; }
+    // By the journey's own word where the screen lays it (Destination.crosses, by the hexes its stops lie in).
+    const laid = [...screen.around ?? [], ...screen.destinations ?? []].find(d => d.id === to);
+    return laid ? !!laid.crosses : this.crosses(screen, to);
   }
   // Whether a journey leaves the hex the company is in: not one into a town a way from here walks into without
   // crossing (Millholm's corn-store from Millholm's own stretch of country, by its gate), nor to a place of the

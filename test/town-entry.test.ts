@@ -29,7 +29,12 @@ describe('a town at hand', () => {
     expect(entry.command).toMatch(/^go\([^,]+,region__s3_green\)$/);
     expect(entry.aspects).toContain('exploration');
     expect(entry.aspects.every(a => ['exploration', 'companionship', 'undertaking'].includes(a))).toBe(true);
-    expect(elmham.acts.find(a => a.continues)?.aspects).toContain('undertaking');
+    // The aim's own step keeps its gold where a client draws it; a journey across the hex, with no map of the land
+    // carried, is said instead, never gold on a row no client draws (OR-7112).
+    const gold = elmham.acts.find(a => a.continues);
+    if (gold) { expect(gold.aspects).toContain('undertaking'); } else {
+      expect(elmham.continuance).toMatchObject({ kind: 'frontier', said: expect.stringMatching(/no map of the land/) });
+    }
     expect(elmham.acts.indexOf(entry)).toBeLessThan(elmham.acts.findIndex(a => a.why === 'own'));
     // Not where the company is in the town already, nor across a hex.
     expect(at('region__s3_green').acts.some(a => a.enters)).toBe(false);
