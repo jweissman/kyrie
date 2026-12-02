@@ -5,12 +5,14 @@
 // process, the same walk once more (the rules warm, the places new to that life). Per act: the host's handling and the
 // frame's engine, screen and narrative times, and whether its place was come to before in this life.
 //   scripts/machine/heavy.sh bun scripts/performance/first-ways.ts [--world a1] [--ways 10] [--json] [--wait]
+// --rapid: nothing taken up between frames (a hand pressing on at once).
 // --wait: the first act a `wait`, not a way (the first watch alone); --stages: each act's stages (Costs).
 import '../../src/canon/setting-install';
 import '../../src/paintings/presentation-install';
 import { EngineGuard } from '../../web/engine/engine-guard';
 import type { Frame } from '../../src/creation/protocol';
 import { Costs } from '../../src/costs';
+import { EngineTakeUp } from '../../web/engine/engine-take-up';
 
 interface Timed { life: number; act: string; place: string; again: boolean; handled: number; engine: number;
   screen: number; narrative: number; stages: string }
@@ -95,6 +97,8 @@ class FirstWays {
     return { cold: this.parts(ts.filter(t => !t.again)), warm: this.parts(ts.filter(t => t.again)) };
   }
   static async main() {
+    // --rapid: a hand that presses at once, nothing held back taken up between frames (OR-6681).
+    if (process.argv.includes('--rapid')) { EngineTakeUp.grace = 1e9; }
     const world = this.arg('world', 'a1'), n = Number(this.arg('ways', '10')), wait = process.argv.includes('--wait');
     const one = await this.life({ world, n, life: 1, wait });
     // The same ways back and forth again in the same life: each place come to before.

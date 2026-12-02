@@ -7,6 +7,7 @@ import { KeptGroundings } from './kept-groundings';
 import { SchemaAsks } from './schema-asks';
 import { HostTransitions } from './host-transitions';
 import { SchemaFamilies } from './schema-families';
+import { OperatorTables } from './operator-tables';
 
 type Actors = readonly Pick<CampaignActor, 'id' | 'actions' | 'allActions'>[];
 type Binding = Record<string, string>;
@@ -15,6 +16,7 @@ type Binding = Record<string, string>;
 // its precondition requires against the current world, then every candidate is tested exactly as an eagerly
 // grounded action would be: full precondition and admissible effects. Operators are made once per id.
 export class Operators {
+  private readonly tables: OperatorTables;
   private readonly labels: Map<string, string>;
   private readonly schemas: Map<string, Operator>;
   private readonly types: Map<string, string>;
@@ -32,13 +34,11 @@ export class Operators {
   // from: the operators made before these (its families carried: SchemaFamilies.carry).
   constructor(readonly module: Module, private readonly actors?: Actors, from?: Operators) {
     this.families = new SchemaFamilies(module, from?.families);
-    this.labels = ActionSchemas.labels(module);
-    this.schemas = new Map(module.actions.map(a => [a.id, a]));
-    this.types = new Map(module.entities.map(e => [e.id, e.type]));
-    this.order = new Map(module.entities.map((e, i) => [e.id, i]));
+    // Its labels, schemas, types and order, carried from those before where the module was joined from theirs.
+    this.tables = OperatorTables.of(module, from?.tables);
+    ({ labels: this.labels, schemas: this.schemas, types: this.types, order: this.order } = this.tables);
     this.relations = new Set(module.relations.map(r => r.name));
     this.queries = new Set(module.queries.map(q => q.name));
-    for (const action of module.actions) { ActionSchemas.checkLabels(action, this.labels); }
   }
   // The operator with this id, if its schema exists and its arguments have the declared types.
   get(id: string): Operator | undefined {

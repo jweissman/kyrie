@@ -226,3 +226,34 @@ Its status still opened on "open (28 Nov) · closed (29 Nov, perf-1129)", and th
 closing is OR-2071's (the clock's timers, RuleTimers), copied onto it. Its own fix is spine-1201's (55784003d, landed):
 rules held on what their solve read, the rules woken by at read whole 606 → 0 over the golden walk, proved by
 test/small/rule-solve-held (its mutants killed), test/reads-oracle and test/reads-census. Closed on those.
+
+## maturity4-1202, slice 1: the operators' tables carried across a join (OR-6681)
+
+**Where a rapid hand's tower way went.** first-ways with nothing taken up between frames (`--rapid`: a hand that
+presses at once, EngineTakeUp's grace never reached), a1's way to the tower, by layer (a scratch profiler over the
+install, the catch-up and the planner; load 4–5): engine 455–531 ms, of it the three placements taken up as the journey
+comes (PendingPlacements.nearing) 270–370 ms: their seven modules installed 210–290 (the bundle loaded about 100: its
+composing 40, its namespace 30, its symbols 15–20; the join prepared 30, declared 20, populated 15; settled 25), and
+the catch-up 55–70, of it the placements' people planning through the watches they waited 50–63, nearly all of it
+**the operators made again** (CampaignGrounding.operators: 43–45 ms, three times, once for each placement's module):
+Operators' labels, schemas, entities' types and order and the labels' check, each over the world's ten thousand
+entities and every act, made whole for a module that only appended to the one before.
+
+**The change.** OperatorTables (src/campaign/operator-tables.ts): what Operators looks up by id, carried from the
+operators made before where the module's entities, facts and acts begin with those the tables were made over (an
+installation's join appends), what the join appended read alone; made whole where they do not, or where a label read
+before left a `{ref}` unresolved that the join could name. ActionSchemas.labelled is the labels' one derivation.
+
+**Measured.** The operators made in the tower way's catch-up 3 × 15 ms → 3 × 2.7 ms (43.7–45.0 → 8.0–8.6 ms; the
+catch-up 55–57 → 19.5–20.7). first-ways `--rapid --ways 2`, three rounds interleaved with the carry turned off (load
+4–5), the tower way's engine:
+
+| | life 1 | life 2 | handled, life 1 |
+|---|---|---|---|
+| whole (off) | 421, 422, 426 ms | 363, 373, 384 | 641, 630, 598 |
+| carried (on) | 415, 383, 389 ms | 375, 359, 353 | 601, 567, 562 |
+
+**Held by** test/small/operator-tables (the fells, the outlaws' hold and folk joined one by one: each carried, and
+each table equal entry for entry to tables made whole, in order but the labels, which are only looked up; a label
+naming what the join adds made whole; a pronoun and a `{ref}` to what was there resolved), with test/lazy-placements
+and test/reads-oracle.
