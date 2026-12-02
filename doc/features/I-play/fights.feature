@@ -359,3 +359,8 @@ Feature: Fights that cost
       start or the empty road being the whole of it | the meter-1201 builder, 1 December (scripts/quantity/days.ts)
     Status: open (1 Dec)
     When: M22-beta, World
+
+  Scenario: a fight's last blow, told with the harm it did, is said with each fall, its harm alone left to the log
+    Spec: test/small/fight-last-blow-told.test.ts
+    In: a fight's last blow, told with the harm it did
+    Test: is said, with each fall, and only its harm left to the log

@@ -23,6 +23,17 @@ export class ScreenEconomy {
   static updated(line: { text: string; kind: string }): boolean {
     return this.update(line.text) || line.kind === 'fight' && /\btakes? \d+ [a-z]+ damage\b/.test(line.text);
   }
+  // A line parted into what the flow tells and the update it carries, sentence by sentence: a fight's last blow told in
+  // one line with the harm it did ("Aud uses Cleave on Rat 1, and it lands, for 10. Rat 1 falls. Rat 2 takes 8
+  // slashing damage. Rat 2 falls.") had been taken whole for an update, and the blow that ended the fight and both
+  // falls were never said (OR-6306). Only the update's own sentences go to the log.
+  static parted<L extends { text: string; kind: string }>(line: L): (L & { update?: true })[] {
+    if (!this.updated(line)) { return [line]; }
+    const sentences = Sentences.split(line.text), told = sentences.filter(t => !this.updated({ ...line, text: t }));
+    if (!told.length || told.length === sentences.length) { return [{ ...line, update: true as const }]; }
+    return [{ ...line, text: told.join(' ') },
+      { ...line, text: sentences.filter(t => !told.includes(t)).join(' '), update: true as const }];
+  }
   static clauses(sentence: string): number { return 1 + ClauseLoad.of(sentence).joints; }
   static clausesOf(lines: readonly string[]): number {
     return lines.flatMap(l => Sentences.split(l)).reduce((n, s) => n + this.clauses(s), 0);
