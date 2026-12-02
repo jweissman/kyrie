@@ -133,3 +133,13 @@ Feature: Pastimes and pleasures
     Spec: test/features/pleasure/fog-odds.pin.test.ts
     In: Pleasure › Fog's odds, by play
     Test: shifts the share won by each card carried within its band
+
+  @OR-6162 @P2 @requirement
+  Scenario: The cards themselves to hand: a card looked at is turned over, and a card can be turned sideways
+    Wanted: The cards themselves to hand at Morwen Ashlock's table (the owner's play, 1 December: "excited to flip
+      some cards and turn them sideways"): each card of the company's hand an act of its own, looked at and turned
+      over, its face said (the arcana's faces, data/arcana/faces.json) and drawn face up by every client
+      (Screen.engaged.table, ZxCards.table); and turned sideways as a move with a meaning in Fog's rules (the
+      reading's "turned about" already reads a card turned; the hand's has none yet). Written as acts and
+      consequences in neighbours.kyrt's table, never as a client's control; split from OR-6160, which made the
+      hand's moves the four

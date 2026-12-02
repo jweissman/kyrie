@@ -121,3 +121,18 @@ Feature: Engagements and warnings
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Escalation, Leverage,
       and Non-Binary Outcomes: "A situation escalating in stages"
     Note: crosses III other-endings
+
+  Scenario: is played from the four, every row doing something, and left where the way out says (OR-6160)
+    Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
+    In: Pleasure › Fog in the first town
+    Test: is played from the four, every row doing something, and left where the way out says (OR-6160)
+
+  Scenario: reads the question an occasion leaves: its moves the four, no row idle (OR-6160)
+    Spec: test/small/act-scan.test.ts
+    In: the hard scan
+    Test: reads the question an occasion leaves: its moves the four, no row idle (OR-6160)
+
+  Scenario: gives way to a page opened from the table, and comes back under it (OR-6160)
+    Spec: test/features/interface/spectrum-cards.pin.test.ts
+    In: Interface › The cards in the Spectrum
+    Test: gives way to a page opened from the table, and comes back under it (OR-6160)
