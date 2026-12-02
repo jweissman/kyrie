@@ -98,7 +98,7 @@ export class Glance {
     const goal = arrival === 'opening' && !screen.dark ? screen.aims?.find(a => a.own)?.text : undefined;
     LedAgain.led(campaign, acts, cands); const lenses = Promotion.lenses(cands, scene, s, acts);
     const offer = Offers.scene(acts, ways, cands, { campaign, out, screen,
-      beside: HeldActs.beside(folded.acts, folded.pull, screen) });
+      aside: HeldActs.aside(folded.acts, folded.pull, screen) });
     LedUnchosen.led(campaign, offer.primary, cands);
     // Each aspect drawn only on the company's grounds for it (Grounds: the Atlas epistemology census).
     return Grounds.apply(campaign, screen, scene, { arrival, ...asks.length ? { asks } : {},

@@ -1,6 +1,6 @@
 {
  "apart": [
-  "place row page, not terminal: origin__carter_bargain",
+  "place row page, not terminal: go(region__s1_approach_way,region__s1_green)",
   "place row page, not terminal: wait",
   "place row page, not terminal: wait_for_dark",
   "place row page, not terminal: wait_hour",
