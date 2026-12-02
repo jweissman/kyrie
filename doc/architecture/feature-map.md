@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 603 pins (572 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1029 live rows, 326 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 606 pins (571 met, 4 missing, 31 unwritten; 65 experience pins in 6 families); 1033 live rows, 330 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -147,6 +147,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ costs the company something in most fights that stand: hit in most trials, in nearly every band
   - ✓ can kill where the company's reckoning says grave or deadly, and is won where it says fair or slight
   - ✓ keeps a boss on its feet past the first round
+  - ✗ keeps the drinker and the beetles' leader on their feet past the first round (OR-6801)
   - ✓ says a fight a first-level ${as.split('/')[1]} cannot win is grave before it starts, and never says less
   - ✓ says after three rounds that the blows barely bite the banshees, and offers the way out beside the blow
   - ✓ counts a blow missed where it was likelier to miss as one that does not bite (OR-1971: cold round F6)
@@ -206,7 +207,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Travel
 
-- **Journeys over known ways** · represented · 5 met · 9 wanted · 12 defects
+- **Journeys over known ways** · represented · 5 met · 9 wanted · 14 defects
   - ○ the land is revealed as a journey crosses it, hex by hex, not after it
   - ○ exploring a region is an act of its own, rolled on the region's table of finds
   - ○ crossing into a new hex draws from what that hex may hold
@@ -215,14 +216,15 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is on the map alone, its aim leading there in gold, and the map sets out on it
   - ✓ takes a second expedition down to where the first made sure, in one act, by the same legs
   - ✓ tells the frontier from the retreat underground, and sees an aim through
+  - ✗ never draws a retreat as worth a look
   - ✓ never draws a way back as worth a look for another aim, and says which aim
   - requirement NM-01 P1: No road junctions: a road out goes into a town and back out (16–23 ways a seed, at most 2 hexes);…
   - requirement OR-344 P2: Journeys over known ways: the capability as its pins hold it (the land is revealed as a journey…
   - requirement OR-1540 P3: What is left blank in the reference game's first level, after the way on was marked (OR-1502):…
   - direction OR-1912 P3: In play only the barrow's counterweight makes a place below sure. The ropes (the dead-shaft, the…
-- **Wayfinding and bearings** · represented · 6 met · 10 wanted · 17 defects
+- **Wayfinding and bearings** · represented · 5 met · 10 wanted · 17 defects
   - ○ a strategic map of countries above the hex map, and a hex view of the places within a hex
-  - ✓ as a mage: led on from the first level, never twice between two rooms with nothing changed
+  - ✗ as a mage: led on from the first level, never twice between two rooms with nothing changed (OR-6803)
   - ✓ as a monk: led on from the first level, never twice between two rooms with nothing changed
   - ✓ goes down from the stones, up from its head, and out only from the adit mouth
   - ✓ marks the way from the shrine that leads on to the woods not yet seen, the woods' edge walked
@@ -426,7 +428,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Trade
 
-- **Markets and prices** · represented · 10 met · 14 wanted · 3 defects
+- **Markets and prices** · represented · 10 met · 14 wanted · 4 defects
   - ✓ leads a trader with Trade only for a trade worth making, draws nothing dearer than the purse
   - requirement BO-12 P1: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over…
   - requirement OR-1440 P1: Five expeditions on the reference seed prepare and go about much the same way (the economy…
@@ -578,7 +580,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ moves in where the dwellers were put to flight, as where they died, and so lets them lose heart
   - ✓ has someone to take on, and a lantern and food to be found by searching
   - ✓ is walked by the offered rows alone, out and back twice, and the town answers
-  - ✓ fought at the first level, the vault's keeper kills
+  - ✓ fought at the first level, the vault's keeper can kill
   - ✓ gone all three ways with care, grows to the second level, the dead's book opens the way past the keeper, and what 
   - ✓ goes on one level below the grave, from the guard room, and leaves the levels above as they were
   - ✓ holds its depth's dwellers and treasure, its den kept for its warden and the hoard under it
@@ -612,7 +614,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2160 P3: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the…
   - requirement OR-2163 P3: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the…
   - requirement OR-2590 P3: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census)…
-- **Adventures and their endings** · represented · 62 met · 41 wanted · 3 defects
+- **Adventures and their endings** · represented · 62 met · 41 wanted · 4 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -1181,7 +1183,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ holds its beats, by act, in the strict grounds
   - ✓ is begun only when asked: the country keeps its own start
   - ✓ begins in the dark: one sentence heard, nothing drawn it cannot perceive, a light made by touch
-  - ✓ by the light holds five things, one for each promise, each grounded, the way out gold once taken up
+  - ✓ by the light holds five things, one for each promise, each grounded
+  - ✗ by the light, the way out gold once taken up (OR-6802)
   - ✓ climbs out by the service ladder, and closes the chain: a fight that pays and marks, the governor back, the count
   - ✓ draws its water, its purse and what the count runs to by the country, the same for the same staging
   - ✓ holds its beats, by act, in the strict grounds
@@ -2176,7 +2179,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 ### Proofs that do not hold (0)
 
 
-### Pins not yet met (31)
+### Pins not yet met (35)
 
 - ○ a calling, a people and a past each open a way through one problem the others do not (Character › Creation with meaningful differentiation)
 - ○ a level gained opens a way to talk, climb, decipher or slip past that was shut before (Character › Skill and attribute progression)
@@ -2192,6 +2195,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - ○ a spell cast says what it does in the world's terms and does exactly that (casting-fiction) (Conflict › Spells and abilities with mechanics and words)
 - ○ a creature met has an entry with its habits, its weakness and its place in the world (Conflict › Creatures with lore)
 - ○ before a fight the company is told what is at risk, as it reckons it, in words (Conflict › Transparent stakes)
+- ✗ keeps the drinker and the beetles' leader on their feet past the first round (OR-6801) (Conflict › Fights that cost)
 - ○ the notes hold the open threads and the decisions taken, and say what happened since a return (Interface › Journal and recap)
 - ○ every offered act says what it will do or risk before it is taken, in the voice (Interface › Choices with clear feedback)
 - ○ the text can be made larger and higher in contrast, and motion reduced, from the options (Interface › Accessibility and readability)
@@ -2209,4 +2213,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - ○ a Cartographers' guild pays for and honours what the company has mapped (World › Non-linear traversal)
 - ○ a puzzle of reasoning other than a riddle, its solution read from the world (World › Environmental interaction and puzzles)
 - ○ a strategic map of countries above the hex map, and a hex view of the places within a hex (World › Navigation aid)
+- ✗ as a mage: led on from the first level, never twice between two rooms with nothing changed (OR-6803) (World › The first level led on)
+- ✗ by the light, the way out gold once taken up (OR-6802) (the ravine, staged)
+- ✗ never draws a retreat as worth a look (the laboratory walked straight at its aim)
 
