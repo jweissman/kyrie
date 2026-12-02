@@ -1,5 +1,6 @@
 import type { Choice } from './choice-list';
 import type { Scene, SceneSubject } from './scene';
+import type { Screen } from './screen-types';
 
 // What the player's attention is on: the place as a whole, one person being spoken with, or one thing being looked
 // at. The engine says what can be done; this says which of it belongs to the present attention, and in what order.
@@ -42,6 +43,14 @@ export class Attending {
       return { ...s, choices: [{ id: `${s.id}#look`, label: s.name, tone: 'thing', children: s.choices }] };
     }
     return s;
+  }
+  // An occasion the company is engaged in (a hand of cards), not a threat: its own moves, each its own row, never
+  // behind a look at it that a client must open first (OR-6160: at Morwen Ashlock's table the four had been "the cards
+  // on the window table", the way out and the character, and the Spectrum's table drew none of the hand's moves). A
+  // riddle's opener that reads its question out whole (focus) stays the step it is.
+  static moves(s: SceneSubject, opener: Choice, screen: Pick<Screen, 'warned' | 'engaged'>): Choice[] {
+    if (screen.warned || screen.engaged?.id !== s.id || opener.focus || opener.command) { return []; }
+    return this.all(opener.children ?? []).filter(c => c.command && !c.children?.length && !c.disabled);
   }
   // One's own family by what they are to you ("Talk to your mother", not "Talk to Jassin Galanodel": M17-93).
   private static called(s: SceneSubject): string {

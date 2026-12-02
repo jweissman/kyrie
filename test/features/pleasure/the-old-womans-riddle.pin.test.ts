@@ -6,8 +6,7 @@ import { GeneratedWorld } from '../../support/generated';
 import { RunnerFind } from '../../support/runner-find';
 import { RunnerOffer } from '../../../src/cli/runner-offer';
 import { Glanced } from '../../support/glanced';
-import { QuestionMenu } from '../../../src/frame/question-menu';
-import type { Choice } from '../../../src/ui/choice-list';
+import { MenuTree } from '../../../src/frame/menu-tree';
 
 // The old woman's riddle on Porthalen's green as an engagement (the owner's playtest, 21 November: "listening to an
 // old lady's riddle doesn't enter a clear focused engagement. The possible answers are mixed with unrelated world
@@ -46,17 +45,16 @@ describe('the old woman\'s riddle', () => {
     const { r, s: at, session } = await green();
     const s = await RunnerFind.act(r, at, /^Stop for the old woman's riddle/);
     const offered = new Set(RunnerOffer.flat([...s.offer.primary, ...s.offer.rest]).map(o => RunnerOffer.act(o)));
-    const flat = (cs: Choice[]): Choice[] => cs.flatMap(c => [c, ...flat(c.children ?? [])]);
-    // The riddle leads the page, and since a thing's acts are its own page's (one flat level outside a fight,
-    // OR-1295), her answers are drawn on the riddle's page, first, one act from the scene (OR-1463: that an engaged
-    // frame open on its engagement's page is the frame's to say).
-    const frame = Glanced.of(session).frame(), scene = QuestionMenu.drawn(frame, 'here', []).choices;
-    expect(scene[0]!.label).toBe('the old woman\'s riddle');
-    const id = scene[0]!.id.replace(/#.*$/, '');
-    const drawn = flat(QuestionMenu.drawn(frame, 'here', [], { examined: id }).choices)
-      .filter(c => c.command);
+    // Her answers are the page's four, each by its command, as every client asks the place's question (an occasion
+    // engaged in has its moves led as the answer, never behind a look at it a client must open first: OR-6160, where
+    // a thing's acts had been its own page's, OR-1295, and the riddle led as that page); nothing drawn the runner does
+    // not offer, on any page of it.
+    const frame = Glanced.of(session).frame(), first = MenuTree.question(frame, session.focus).place!;
+    expect(first.rows.slice(0, 3).map(c => c.label).every(l => /^(Tell her it is|Say you do not know)/.test(l)))
+      .toBe(true);
+    const drawn = Array.from({ length: first.page.of }, (_, page) => MenuTree.question(frame, { kind: 'place', page })
+      .place!.rows).flat().filter(c => c.command && !/^(focus|view):/.test(c.command));
     expect(drawn.filter(c => !offered.has(c.command!)).map(c => c.label)).toEqual([]);
-    expect(drawn.slice(0, 3).map(c => c.label).every(l => /^(Tell her it is|Say you do not know)/.test(l))).toBe(true);
   }, 120000);
 
   it('is refused by walking off, and remembered', async () => {

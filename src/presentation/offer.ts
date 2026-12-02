@@ -109,7 +109,11 @@ export class Offers {
     }
     // What was led past the four is the rest's, not lost: the Guldríce agent's one question, led fifth on the landing
     // once the hand on the green was led before it, had been offered nowhere, nor the notice on the well-post (MT-15).
-    const primary = [...led, ...fill].slice(0, this.four), kept = new Set(primary.map(o => o.choice));
+    // An occasion engaged in (a hand of cards) is the four itself, its moves first, then whatever else leads; its way
+    // out a deliberate step further (OR-6160).
+    const moves = this.moves(live, screen), moved = new Set(moves.map(o => o.choice));
+    const primary = [...moves, ...[...led, ...fill].filter(o => !moved.has(o.choice))].slice(0, this.four);
+    const kept = new Set(primary.map(o => o.choice));
     const rest = this.once(live.filter(c => !kept.has(c.choice)), [...kept])
       .sort((a, b) => this.rank(a) - this.rank(b) || a.order - b.order).map(c => this.candidate(c));
     // A site, or under the ground (a town's undertown is one too).
@@ -118,6 +122,13 @@ export class Offers {
     const ctx = { twice: this.twice([...primary, ...rest]), byChoice, at,
       ...screen && campaign ? { land: { screen, campaign } } : {} };
     return { primary: primary.map(o => this.told(o, ctx)), rest: rest.map(o => this.told(o, ctx)) };
+  }
+  // The moves of an occasion the company is engaged in, not a threat (Affordances.moves: each its own row, led as the
+  // answer), in the scene's order.
+  private static moves(live: Candidate[], screen?: Screen): Offered[] {
+    const by = !screen?.warned && screen?.engaged?.id;
+    return by ? live.filter(c => c.subject === by && c.kind === 'act' && c.whys.includes('answer') && !!c.command)
+      .map(c => this.candidate(c)) : [];
   }
   // A candidate and the other ways of its choice, all to be had here; or it alone, of none (see Alternatives).
   private static together(c: Candidate, byChoice: Map<string, Candidate>): Candidate[] | undefined {

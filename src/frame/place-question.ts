@@ -53,13 +53,24 @@ export class PlaceQuestion {
     const led = new Set(offered.flatMap(c => [c.id, c.command ?? '']));
     const four = offered.slice(0, this.room - reserved), bumped = offered.slice(this.room - reserved);
     const rest = [...bumped, ...[this.yourself, ...this.top(menu), ...this.lensed(frame, menu)]
-      .filter(c => !led.has(c.id) && !(c.command && led.has(c.command)))];
+      .filter(c => !led.has(c.id) && !(c.command && led.has(c.command)) && !this.idle(frame, menu, c, led))];
     // All of it on one page where it fits there.
     if (four.length + rest.length <= this.room - reserved) {
       const rows = [...four, ...rest];
       return { rows, promoted: four.length, page: { at: 0, of: 1, top: 1 }, marks: this.marks(menu, rows) };
     }
     return this.turned(frame, menu, { four, rest, bumped }, page);
+  }
+  // A row that would do nothing (OR-6160): no command, and no page of its own (a way whose acts an engagement held
+  // back); or the look at what the company is engaged in, every move of which is among the four (the cards on the
+  // window table while the hand is dealt: its page would be the four again).
+  private static idle(frame: Pick<Frame, 'screen'>, menu: MenuNode, c: Choice, led: ReadonlySet<string>): boolean {
+    if (c.command || c.focus) { return false; }
+    const engaged = frame.screen.warned ? undefined : frame.screen.engaged?.id;
+    if (!/#(look|talk)$/.test(c.id)) { return !c.children?.length; }
+    if (c.id !== `${engaged}#look`) { return false; }
+    const kids = Attending.all(menu.scene.subjects.flatMap(s => s.choices)).find(k => k.id === c.id)?.children ?? [];
+    return !Attending.all(kids).some(k => k.command && !led.has(k.id) && !led.has(k.command));
   }
   // The rest chosen by reason (OR-1495: fourteen pages in Iscoed's square had been too many to page through): what is
   // worth doing here leads, each row whose mark bears an opportunity and each way to somewhere not yet seen; the rest
