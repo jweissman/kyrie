@@ -1,4 +1,5 @@
 import type { Mark, Why } from '../presentation/glance-types';
+import { ThreatBearing } from './threat-bearing';
 import { Attending } from './attention';
 import type { Choice } from './choice-list'; import { TalkFocus } from './talk-focus';
 import { AimRoute } from '../presentation/aim-route';
@@ -121,9 +122,9 @@ export class Affordances {
   // standing, and it is led beside talking them round and the fight, not left behind them (a calling's own way had been
   // offered and never led).
   private static ending(s: SceneSubject, r: Reading, threats: Set<string>): Candidate[] {
-    if (!threats.size) { return []; }
-    return Attending.all(s.choices).filter(c => c.command && !c.disabled && (c.own || r.authored.has(c.command))
-      && this.kind(c, r) !== 'attack' && [...r.touches?.get(c.command) ?? []].some(t => threats.has(t)))
+    // Not the threat's own gentle way past, led already as its (see threat): one act, one row.
+    const past = threats.has(s.id) && this.gentle(ThreatBearing.acts(s, r), r, true);
+    return ThreatBearing.ending(s, r, threats).filter(c => c !== past && this.kind(c, r) !== 'attack')
       .map(c => this.candidate(c, { kind: 'act', r, whys: ['danger'] }));
   }
   private static subject(s: SceneSubject, screen: Screen, r: Reading): Candidate[] {
@@ -171,7 +172,7 @@ export class Affordances {
     return Marks.asks(screen.people.find(p => p.id === s.id)?.reckoning ?? { danger: 'grave' });
   }
   private static threat(s: SceneSubject, r: Reading, asked: boolean): Candidate[] {
-    const gentle = this.gentle(s.choices, r, true), attack = s.choices.find(c => this.kind(c, r) === 'attack');
+    const gentle = this.gentle(ThreatBearing.acts(s, r), r, true), attack = s.choices.find(c => this.kind(c, r) === 'attack');
     // At the place the aim followed is about, the gentle way past what holds it (a parley with the hobs at the gate
     // of the old place the debt is to be paid from) is the aim's next step: the gold had gone, and a company led only
     // by it went off and was led back, again and again (the gold walk, 11 November).
