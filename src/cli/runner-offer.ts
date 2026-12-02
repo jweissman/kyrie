@@ -62,9 +62,10 @@ export class RunnerOffer {
     // you a notification?"), and an ordinary turn lays none but the aim's (Itineraries.charted). The pack's are.
     const more = pack.length ? { pack: pack.length } : {};
     // What leaves last of all (Leaving: the engine's one rule): a way out the four led with is the rest's last.
-    const ways = Leaving.ways(screen);
-    return { offer: { primary: primary.filter(o => !Leaving.is(o, ways)), ...grouped,
-      rest: Leaving.last([...grouped.rest, ...primary.filter(o => Leaving.is(o, ways))], o => Leaving.is(o, ways)),
+    const ways = Leaving.ways(screen), gold = Leaving.gold(g);
+    return { offer: { primary: primary.filter(o => !Leaving.is(o, ways, gold)), ...grouped,
+      rest: Leaving.last([...grouped.rest, ...primary.filter(o => Leaving.is(o, ways, gold))],
+        o => Leaving.is(o, ways, gold)),
       ...Object.keys(more).length ? { more } : {} },
       under: [...under, ...folded, ...pack], journeys: [...grouped.lenses.journeys ?? [], ...folded], pack };
   }

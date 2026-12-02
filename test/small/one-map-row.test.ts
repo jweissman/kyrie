@@ -40,7 +40,7 @@ const rows = async (aim?: string, earned = true) => {
 
 describe('the map', () => {
   // Hidden while compactification holds (the owner, 26 November; OR-1242): no row opens it until the map is earned.
-  // Nor is an aim across the hex held till then, to be followed with nothing gold (OR-7110: no aim lies dead).
+  // Nor is an aim across the hex held till then, to be followed with nothing gold (OR-7112: no aim lies dead).
   it('is opened by no row before it is earned, the aim\'s way across included', async () => {
     expect(maps(await rows(undefined, false))).toEqual([]);
     await expect(rows('t__mound', false)).rejects.toThrow('No aim t__mound is held');
