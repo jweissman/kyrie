@@ -69,7 +69,10 @@ describe('the conger in the gate-well, on the warrior\'s route', () => {
     const fight = at[43]!;
     expect([fight.moment, fight.scene.lines[0]]).toEqual(['fight',
       'The conger comes at you out of the silt, its jaws wide.']);
-    expect(fight.offer.primary.map(o => o.id)).toContain('fight:melee:gate__conger_person');
+    // A blow at it is offered first, whoever's turn it is (Wenna's melee; Carlin's ranged where, on the dice keyed by
+    // who draws them, OR-6302, he acts first).
+    expect(fight.offer.primary.map(o => o.id)).toEqual(expect.arrayContaining([
+      expect.stringMatching(/^fight:(melee|ranged):gate__conger_person$/)]));
     expect(KeptReading.read(c.world, () => Guarded.keeper(c, 'gate__well')).kept).toBeUndefined();
     let s = fight;
     for (let n = 0; s.moment === 'fight' && n < 40; n++) {

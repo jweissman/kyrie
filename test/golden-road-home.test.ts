@@ -28,7 +28,17 @@ class Route {
     const r = new Runner(journey.session), at: Said[] = [];
     for (const line of lines) {
       if (!line) { at.push(at[at.length - 1]!); continue; }
+      const blow = line.includes('"fight:');
+      // The recording's fights as the dice now fall (OR-6302: a fight's draws keyed by who draws them): a blow the
+      // fight is over before is passed over; a companion whose turn comes first plays it as the rules would, and the
+      // blow is struck on the protagonist's; a fight still on at a line that is no blow is pressed through.
+      if (blow && r.said().moment !== 'fight') { at.push(at[at.length - 1] ?? r.said()); continue; }
+      if (!blow && r.said().moment === 'fight') { await r.ask(JSON.stringify({ act: 'fight:through' })); }
       let s = await AsMeant.ask(r, line);
+      for (let n = 0; blow && 'error' in s && / acts now\)/.test(s.error) && n < 6; n++) {
+        await r.ask(JSON.stringify({ act: 'fight:auto' }));
+        s = r.said().moment === 'fight' ? await AsMeant.ask(r, line) : r.said();
+      }
       if ('error' in s) { s = await Route.answer(r, line, at) ?? s; }
       if ('error' in s) { throw new Error(`${line}: ${s.error}`); }
       at.push(s);
