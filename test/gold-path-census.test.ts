@@ -29,7 +29,7 @@ describe('the gold followed from the first town into every province', () => {
     }
   }, 900000);
   it('goes on at every act taken in gold', () => {
-    expect(breaches.filter(b => !(b.split(':')[0] in deadKnown))).toEqual([]);
+    expect(breaches.filter(b => !((b.split(':')[0] ?? '') in deadKnown))).toEqual([]);
     // One mended comes off the list.
     expect(Object.keys(deadKnown).filter(c => !breaches.some(b => b.startsWith(`${c}:`)))).toEqual([]);
   });
