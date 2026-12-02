@@ -604,10 +604,10 @@ Feature: Rows, lenses and the frame
     In: Interface › The backstage owns the page
     Test: sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type
 
-  Scenario: moves no row when the hand comes to one: how a new game begins over a game kept, a life's first step, the first scene, in both dresses at 1280 and 390 (OR-6600)
+  Scenario: moves no row when the hand comes to one: how a new game begins over a game kept and a life's first step, in both dresses at 1280 and 390 (OR-6600)
     Spec: test/hover-holds-browser.test.ts
     In: the frame holds its rows, and says its words first
-    Test: painted: the opening's words before its rows; no row moved by the hand, the first scene and how a new game begins over a game kept
+    Test: painted: the opening's words before its rows; no row moved by the hand on how a new game begins over a game kept, nor on a life's first step
 
   Scenario: no stylesheet rule under the hand, the keys or a considered row lays a box out again (OR-6600)
     Spec: test/small/hover-holds-layout.test.ts
