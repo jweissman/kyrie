@@ -26,7 +26,7 @@ describe('the gnolls', () => {
       CanonVocabulary.context());
     const t = region.settlements[0]!.id;
     expect(text).toMatch(new RegExp(`Person ${t}_ud_barrow_newcomers "the gnolls" at ${t}_ud_barrow_beyond \\{.*`
-      + 'Ancestry gnoll\\. Calling warrior\\. Numbers 2\\.'));
+      + 'Ancestry gnoll\\. Calling commoner\\. Numbers 2\\.'));
     expect(text).toMatch(new RegExp(`Rule ${t}_ud_barrow_\\w+_dwellers_succeeded when dead\\(${t}_ud_barrow_\\w+_dwellers\\)`
       + ` and at\\(${t}_ud_barrow_newcomers, ${t}_ud_barrow_beyond\\)`));
   });
