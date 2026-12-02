@@ -776,3 +776,77 @@ Feature: Authoring forms and their lint
       adventure/hexworth, 20 November, unfinished 4)
     Status: open (20 Nov)
     When: M22, authoring
+
+  @OR-6500 @P2 @requirement
+  Scenario: An act remembers that it was done, without a flag declared by hand
+    Wanted: `once` on Action (as Rule and Topic have it) and `done(<act>)` (or `after <act>`) in a condition, the act's
+      own record, lowered to the latch the corpus writes by hand today; the corpus converted by codemod and proved the
+      same by the corpus digest, as `at <place>` was. Absorbs 1,339 pure once-latches (589 acts, 409 rules, 341 topics),
+      2,021 flags that only one unit asserts and others read, and 318 `not knows` latches on a unit that teaches the
+      same: about 9,400 clauses and up to 3,360 Relation declarations | doc/architecture/kyr-corpus-anatomy-1201.md §5.1
+      (`bun scripts/kyr-corpus/census.ts idioms`, once-latch/*)
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
+
+  @OR-6501 @P2 @direction
+  Scenario: Phases are one form, for a thing's, an occasion's and a riddle's stages
+    Wanted: one Phases concept (`Phases of the hearing: called, sitting, ruled.`, `when the hearing is sitting`, `The
+      hearing goes to ruled.`), recorded in the semantic record's phases as Occasion and Riddle are, that Thing's
+      State/Change, Occasion's Matters and Riddle's phases lower through; the corpus's hand phases converted where they
+      are chains. Absorbs 405 ladders of flags, 89 phase counters (`scene(pentrice) == 2`) and 155 hand-stepped
+      `state(…)` machines, against 10 Occasions declared: about 6,800 clauses | kyr-corpus-anatomy-1201.md §5.2
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
+
+  @OR-6502 @P2 @requirement
+  Scenario: A person keeps a day, and hours are named once
+    Wanted: a Person part `Keeps <place> from <hour> to <hour>.` lowered to the rule the corpus writes by hand (`Rule
+      bd_ludd_day when hour(clock) >= 9 and hour(clock) < 20 and not at(ludd, stage_pit) { Assert at(ludd,
+      stage_pit). }`: 637 in 25 owners), and named hours (`Hours public from 9 to 20.`, read `when public hours`) for
+      the 1,074 windows written inline and the 100 named by a Query; a setting's calendar (feast days, a novena's
+      days) a Deem table the setting installs. About 4,300 clauses; a person's whereabouts explainable without
+      simulating rules | kyr-corpus-anatomy-1201.md §5.3
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
+
+  @OR-6503 @P2 @requirement
+  Scenario: An act is done with a person, as a topic is
+    Wanted: `Action <id> "…" at <place> with <person>`, lowered to `at(<person>, site)` and its Speaker, the act's
+      participant in the semantic record; the 1,185 acts in 69 owners that write the person's presence by hand
+      converted by codemod, proved by the corpus digest | kyr-corpus-anatomy-1201.md §5.4
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
+
+  @OR-6504 @P3 @requirement
+  Scenario: An act's price and the gold it hands over are said once
+    Wanted: `for <n> gold` on Action and Topic (paid to the one the act is with, or spent) and `using up <kind>`,
+      lowered to the guard and the changes written by hand today (323 guarded prices in 54 owners, 168 purse-to-purse
+      handings in 34, 88 things used up), so the gold's continuity to its destination is the form's, checked, and the
+      economy's census reads every price from one place | kyr-corpus-anatomy-1201.md §5.5
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
+
+  @OR-6505 @P3 @direction
+  Scenario: A meter declares its bands and what is told at each
+    Wanted: a Measure's bands (`Measure heat(group) at most 6 { Wary at 3 "…". Hunted at 6 "…". }`, read `when heat is
+      wary`), its crossings events the journal can keep; for the 420 meters read against a threshold in 53 owners
+      (413 names, nearly all local to one adventure) | kyr-corpus-anatomy-1201.md §5.6
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
+
+  @OR-6506 @P3 @requirement
+  Scenario: A topic teaches by its own clause
+    Wanted: `teaches <fact>` on Topic, as Rule, Observe and Riddle have it, for the 1,612 topics that teach by `On
+      discuss { Assert knows(actor, X). }`; the engine's dialectic reads who teaches what from the form |
+      kyr-corpus-anatomy-1201.md §5.7
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
+
+  @OR-6507 @P3 @requirement
+  Scenario: No relation or measure is declared that nothing reads
+    Wanted: the 325 of 8,002 relations and measures that no module, template, Deem table, scene script or engine word
+      reads (Quittance 37, the Book of Faces 28, the Grand Tour 24, the Parliament of Books 22 …), each read where the
+      adventure meant to read it or removed, adventure by adventure; then a ratchet on the count
+      (`bun scripts/kyr-corpus/census.ts leftovers`) | kyr-corpus-anatomy-1201.md §4
+    Status: open (1 Dec)
+    When: M22-beta, Instruments
