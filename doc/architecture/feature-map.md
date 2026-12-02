@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 153 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 590 pins (559 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 985 live rows, 316 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 590 pins (559 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 990 live rows, 315 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -138,7 +138,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
-- **Fights that cost** · represented · 24 met · 23 wanted · 24 defects
+- **Fights that cost** · represented · 26 met · 26 wanted · 24 defects
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
@@ -180,6 +180,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-3305 P2: Running is an honest choice: a careful novice who runs at half strength or when warned wins less…
   - requirement OR-3306 P2: The choice-mattered share held by the world gate: whether the hand's best and the plain blow end a…
   - requirement OR-6124 P2: The world gate's band (OR-6121) reads 2.18 combats a game day over the census walks, above the…
+  - requirement OR-6305 P2: The yard's reading (Yard.read, Sparring.words) asked in play, once fights run fast enough (the…
+  - requirement OR-6302 P2: The yard's fights share their seeds across builds, but a fight draws its dice from one sequential…
+  - direction OR-6303 P2: The yard's ladder is a parameter (Yard.read's ladder: a named run of seeded fights); a constrained…
 - **Spellcasting** · represented · 4 met · 14 wanted · 7 defects
   - ○ a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
   - ✓ burns the embalmers' linen by a torch held to it
@@ -415,12 +418,14 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 - **A life from level zero, little trained, to an exceptional figure** · no representative · 0 met · 0 wanted · 0 defects
 - **Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions** · no representative · 0 met · 0 wanted · 0 defects
-- **Skills as competence, abilities as interventions, perks as exceptional openings** · no representative · 0 met · 0 wanted · 0 defects
+- **Skills as competence, abilities as interventions, perks as exceptional openings** · represented · 3 met · 2 wanted · 0 defects
+  - requirement OR-6300 P2: Every difference in the engine that makes a difference also makes one on the character sheet (the…
+  - requirement OR-6301 P3: Everything that makes a difference on the sheet is carried into the stories and the simulation…
 - **Combinations of a life's properties that grant perks of their own** · represented · 1 met · 3 wanted · 0 defects
   - requirement OR-6071 P2: The start terrain held as a fact of the life: creation's terrain (protocol begin.terrain) is the…
   - requirement OR-6072 P2: A second list of perks, unlocked by conjunctions: shown beneath the first only when the life…
   - direction OR-6085 P3: Secret conjunctions with qualitative powers: about one build in fifty, some from apparently…
-- **Perks that make possible what was impossible** · represented · 3 met · 12 wanted · 1 defects
+- **Perks that make possible what was impossible** · represented · 3 met · 12 wanted · 0 defects
   - requirement OR-6070 P2: The perk record, and a perk offered at every level: every perk an entry with its tier (micro,…
   - requirement OR-6073 P2: Each colour perk shows its colour one place further, in act I: a Reach in data/rules/atlas.mercy…
   - requirement OR-6074 P2: Perks held by weapon kind and armour worn: Perk.weapon holds weight and melee or missile, not…
@@ -830,7 +835,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-4011 P3: Books and practices as instruments (the owner, 15 November): a bestiary's catalogue and the…
 - **Observations joined into a justified inference or a proof** · represented · 1 met · 0 wanted · 0 defects
 - **Discoveries that overturn an explanation without changing what happened** · no representative · 0 met · 0 wanted · 0 defects
-- **A page that shows only what the character may know, uncertainty included** · no representative · 0 met · 0 wanted · 0 defects
+- **A page that shows only what the character may know, uncertainty included** · no representative · 0 met · 1 wanted · 0 defects
+  - requirement OR-6304 P2: The page draws the sheet's skills by name only (web/reader/character-page.tsx:…
 
 ### People's motives, memory and bonds
 
@@ -1780,14 +1786,13 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
 - **WM-06** :  · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
 
-### Capabilities without a representative (168)
+### Capabilities without a representative (167)
 
 The first principle of housekeeping: every capability has a met scenario whose spec passes (the census:
 `bun scripts/features.ts census`, its ratchet doc/architecture/feature-census.json).
 
 - A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book) · 0 wanted · 0 defects
 - Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book) · 0 wanted · 0 defects
-- Skills as competence, abilities as interventions, perks as exceptional openings (Character development, charms and the Book) · 0 wanted · 0 defects
 - Charms with identities and properties of their own, fitted or not (Character development, charms and the Book) · 2 wanted · 0 defects
 - A charm that gives differently in each slot it fits (Character development, charms and the Book) · 0 wanted · 0 defects
 - Letters, schooling, wealth and standing as different roads to more agency (Character development, charms and the Book) · 0 wanted · 0 defects
@@ -1860,7 +1865,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Letters, reckoning, craft and scholarship that open different understanding (Perception, evidence and knowledge) · 0 wanted · 0 defects
 - Instruments that extend the senses and observe as they are made to (Perception, evidence and knowledge) · 2 wanted · 0 defects
 - Discoveries that overturn an explanation without changing what happened (Perception, evidence and knowledge) · 0 wanted · 0 defects
-- A page that shows only what the character may know, uncertainty included (Perception, evidence and knowledge) · 0 wanted · 0 defects
+- A page that shows only what the character may know, uncertainty included (Perception, evidence and knowledge) · 1 wanted · 0 defects
 - People with lasting interests, commitments, fears, desires and priorities (People's motives, memory and bonds) · 0 wanted · 0 defects
 - Mood and the moment apart from settled disposition (People's motives, memory and bonds) · 0 wanted · 0 defects
 - Trust, affection, rivalry, loyalty, resentment and fear grown by experience (People's motives, memory and bonds) · 0 wanted · 0 defects
@@ -1954,11 +1959,10 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds) · 0 wanted · 0 defects
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds) · 0 wanted · 0 defects
 
-### Capabilities neither built nor asked for (141)
+### Capabilities neither built nor asked for (139)
 
 - A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book)
 - Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book)
-- Skills as competence, abilities as interventions, perks as exceptional openings (Character development, charms and the Book)
 - A charm that gives differently in each slot it fits (Character development, charms and the Book)
 - Letters, schooling, wealth and standing as different roads to more agency (Character development, charms and the Book)
 - Epic growth that brings new kinds of identity or power, not bigger numbers (Character development, charms and the Book)
@@ -2016,7 +2020,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Knowledge that opens what could not be done before (Perception, evidence and knowledge)
 - Letters, reckoning, craft and scholarship that open different understanding (Perception, evidence and knowledge)
 - Discoveries that overturn an explanation without changing what happened (Perception, evidence and knowledge)
-- A page that shows only what the character may know, uncertainty included (Perception, evidence and knowledge)
 - People with lasting interests, commitments, fears, desires and priorities (People's motives, memory and bonds)
 - Mood and the moment apart from settled disposition (People's motives, memory and bonds)
 - Trust, affection, rivalry, loyalty, resentment and fear grown by experience (People's motives, memory and bonds)
@@ -2098,7 +2101,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds)
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds)
 
-### Capabilities asked for that no scenario proves (27)
+### Capabilities asked for that no scenario proves (28)
 
 - **Charms with identities and properties of their own, fitted or not** (Character development, charms and the Book): 2 wanted, 0 defects
 - **Every power given traced to its source and its terms** (Character development, charms and the Book): 1 wanted, 0 defects
@@ -2115,6 +2118,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Death that leaves a body, belongings, debts, grief and loose ends** (Bodies, health and death): 2 wanted, 0 defects
 - **Senses with their reach, keenness and limits** (Perception, evidence and knowledge): 1 wanted, 0 defects
 - **Instruments that extend the senses and observe as they are made to** (Perception, evidence and knowledge): 2 wanted, 0 defects
+- **A page that shows only what the character may know, uncertainty included** (Perception, evidence and knowledge): 1 wanted, 0 defects
 - **Strangers, friends, enemies, authorities and dependants met differently** (People's motives, memory and bonds): 1 wanted, 0 defects
 - **Lies and concealment that keep what is said, believed and true apart** (Speech and social action): 1 wanted, 0 defects
 - **Gesture, signs, writing and ritual as ways to speak** (Speech and social action): 1 wanted, 0 defects
