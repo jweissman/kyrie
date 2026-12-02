@@ -412,3 +412,15 @@ Feature: Character creation
     Spec: test/features/interface/type-and-affordance.pin.test.ts
     In: Interface › Type and affordance on the paper
     Test: changes a companion by the engine's rows, each naming what it changes and to what, and no select
+
+  @OR-6084 @P3 @direction
+  Scenario: Constrained starts as perks taken at creation
+    Wanted: Constrained starts as perks taken at creation: the Gladiator (the encounter laboratory's first fixture),
+      Condemned, Anchorite, Royal Hostage, Accursed, Dreambound, Last Survivor and Unborn King, each a module in a
+      standing's form with its acts refused or forced, its clock, its exceptional possibility and a way to change the
+      constraint by an act; each paired with a standing as its own story | the perk design, 1 December
+      (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: a direction; the Gladiator first, after the encounter laboratory (the owner's order: content first);
+      acceptance per start: a fragment where its constraint refuses an act and its way out lifts it
+    When: M23, Game
