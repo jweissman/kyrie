@@ -75,8 +75,9 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // held 597; the rules woken by at read whole 606 -> 0 (been_there, stood_first, temper_shies by at(party, ·) now).
 // Over main: boredom2-1201's one new rule (the old hand's), 3,979 -> 3,980.
 // perkmap-1201 (OR-6093): a perk to take at every level (take_perk), a schema more, asked over the walk and giving
-// nothing there once: nothing 2,854 -> 2,855.
-const kept = { rules: 3980, held: 597, groundings: 3320, nothing: 2855, unmet: 2363, attackUnmet: 36 };
+// nothing there: over main's walk it is asked twice, grounded and giving nothing each time (groundings 3,320 -> 3,322,
+// nothing 2,854 -> 2,856, unmet 2,363 -> 2,365).
+const kept = { rules: 3980, held: 597, groundings: 3322, nothing: 2856, unmet: 2365, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
