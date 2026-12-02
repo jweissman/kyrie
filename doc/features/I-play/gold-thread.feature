@@ -233,14 +233,6 @@ Feature: Aims and the gold thread
     Status: open (1 Dec, register-1201, split from US-04): as US-04 said it (19 Nov, audit)
     When: M21, playability
 
-  @OR-469 @P3 @direction
-  Scenario: The First Aims' other horizons (the direction's §9
-    Wanted: The First Aims' other horizons (the direction's §9: find Dun Rìerdan, explore the southern continent,
-      shape the wider world), each nested as this one is, and executable only where the geography and travel that make
-      them real exist (gamma) | OR-443, 24 Nov
-    Status: open (24 Nov)
-    When: M22-gamma, World
-
   @OR-6163 @P2 @direction
   Scenario: A followed aim's row, ignored for a long run, says how the errand stands
     Wanted: A followed aim's row, ignored for a long run, says how the errand stands, so that the repeat carries news:
