@@ -57,7 +57,7 @@ export class EngineHost {
   // Whether the page tells the game's opening apart, before the first place (see Prologue); whether the next page is
   // the first of a game taken up again: it opens on what the company was about; and how long the last command took the
   // engine, before the screen was built and told.
-  private apart = false; private resumed = false; private spent = 0;
+  private apart = false; private resumed = false; private spent = 0; private waited = 0;
   private turn?: { battle: Battle; resolve: (c: Command) => void };
   // The last fight the company chose in, held on its page once it has ended, until the player goes on.
   protected fought?: Battle;
@@ -234,8 +234,8 @@ export class EngineHost {
   private command<T>(run: () => Promise<T>): Promise<T> {
     const busy = this.busy === this.game && this.underway.answer(this.working, this.aside, this.turn && this.frame());
     if (busy) { return busy as Promise<T>; }
-    const game = this.busy = this.game;
-    const done = this.up.yieldTo().then(run)
+    const game = this.busy = this.game, asked = performance.now();
+    const done = this.up.yieldTo().then(() => { this.waited = performance.now() - asked; return run(); })
       .finally(() => { if (this.busy === game) { this.busy = undefined; } });
     this.working = done.catch(() => undefined);
     return done;
@@ -384,9 +384,9 @@ export class EngineHost {
     const built = performance.now(), frame = this.frame(), told = performance.now();
     this.fought = undefined;
     frame.timing = { engine: Math.round(this.spent), screen: Math.round(built - started),
-      narrative: Math.round(told - built), ...this.starts.phases };
+      narrative: Math.round(told - built), waited: Math.round(this.waited), ...this.starts.phases };
     this.last = Oracle.timed(this.last, frame.timing);
-    this.starts.phases = {}; this.spent = 0; this.repeats.hint(frame);
+    this.starts.phases = {}; this.spent = 0; this.waited = 0; this.repeats.hint(frame);
     if (!this.travelling) { this.saving(); }
     return frame;
   }

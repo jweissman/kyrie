@@ -181,7 +181,9 @@ export interface Frame {
   timing?: { engine: number; screen: number; narrative: number;
     // A new game's: the country's texts waited for (read beside the creation pages), drawing its world, and placing
     // its people (reading and starting it).
-    texts?: number; draw?: number; place?: number };
+    texts?: number; draw?: number; place?: number;
+    // An act's wait in the host before it began: what was being taken up between frames, given up (EngineTakeUp).
+    waited?: number };
   // When no one is left standing: how it came to that, said plainly (see Obituary), and where they lie, for a country
   // begun again to remember.
   ending?: { title: string; lines: string[]; memorial?: Memorial };
@@ -279,7 +281,9 @@ export interface SaveSummary {
   title: string; where: string; when: string; company: string; ended?: boolean; seed?: string; refused?: string;
 }
 export type Message =
-  | { kind: 'reply'; id: number; value?: unknown; error?: string }
+  // at: when the worker took the request up and when it replied, on the shared clock (performance.timeOrigin + now),
+  // for whoever measures where an act's settling went (test/input-answered-browser's layers, OR-127); never drawn.
+  | { kind: 'reply'; id: number; value?: unknown; error?: string; at?: [number, number] }
   | { kind: 'frame'; frame: Frame }
   // The game to keep in this browser, once a command is done (sent after its frame, so play does not wait on it):
   // packed small (see SaveCodec), with what the title page says of it.
