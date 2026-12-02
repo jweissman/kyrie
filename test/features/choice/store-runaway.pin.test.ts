@@ -32,13 +32,13 @@ class Store {
 describe('Choice & Consequence › A trouble with more than one cause', () => {
   it('finds a child at the corn-store\'s grain: her prints first, then bread, not a blow, and where she is sent', async () => {
     const { journey: j, r } = await Store.start();
-    let s = await Store.walk(r, r.said() as Said, /^To the market/, /^Read the notice/);
+    let s = await Store.walk(r, r.said() as Said, /^(To|Out to) the market/, /^Read the notice/);
     expect(said(s)).toContain('Something at the grain in the old corn-store, nights, and the bread off the sill.');
     s = await Store.walk(r, s, /herb-shop/, /^Falkor: what is at the grain$/);
     // What she asks, and by when: two days, or poison under the grain (the axe of 29 November cut it to one turn).
     expect(said(s)).toMatch(/Rid me of it in two days, or I lay poison/);
     const given = Store.fork(j);
-    s = await Store.walk(r, s, /^To the market/, /^To the old corn-store/, /^Down to the corn-store cellar/,
+    s = await Store.walk(r, s, /^(To|Out to) the market/, /^To the old corn-store/, /^Down to the corn-store cellar/,
       /light a torch/);
     expect(said(s)).toMatch(/a child.s bare prints/);
     s = await Store.walk(r, s, /^To the crawl behind the cellar wall/);
@@ -51,7 +51,7 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
       /herb-shop/, /^Tell Falkor a runaway child ate the grain/);
     expect(said(s)).toMatch(/A child\. On my corn, all winter/);
     // Kept, she tells what she saw below: the letters on the drain's keystone, the vault's way.
-    s = await Store.walk(r, s, /^To the market/, /^To the shrine/,
+    s = await Store.walk(r, s, /^(To|Out to) the market/, /^To the shrine/,
       /^(Ask the girl|Talk to the girl — ask) what she saw down below/);
     expect(j.holds('knows', 'party', 'region__s1_u_letters')).toBe(true);
     s = await Store.walk(r, s, /^(Ask the girl|Talk to the girl — ask) what the mill called her/);
@@ -61,7 +61,7 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     s = await Store.walk(r, s, /^Take your leave/, /^Ask Carmine about the girl from the corn-store/);
     expect(said(s)).toMatch(/She has asked twice whether you will come back/);
     let h = await Store.walk(handed.r, handed.r.said() as Said, /^Take the girl up to Falkor/,
-      /^To the corn-store cellar/, /^Up to the old corn-store/, /^To the market/, /^To the shrine/,
+      /^To the corn-store cellar/, /^Up to the old corn-store/, /^(To|Out to) the market/, /^To the shrine/,
       /^Ask Carmine about the girl from the corn-store/);
     expect(said(h)).toMatch(/Back at the mill\. You did what you were paid for/);
     // The bounty is asked by its short title, or, too long for one, by Falkor's plain talk, which asks it whole

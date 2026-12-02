@@ -21,7 +21,7 @@ export class HeldActs {
     return { bound };
   }
   // The aim to follow is one more act beside the world's, never in place of one (the terminal leads with them).
-  // Never beside a way it leads by (OR-6901): the way led for that aim, or into the places it is about, is the aim's
+  // Never beside a way it leads by (OR-6901): the way led for that aim, or into the place it is about, is the aim's
   // gold once it is taken up, and two rows of the four had led to the fallen stones on the lost sister's first page
   // ("Your sister went into the fallen stones", "To the fallen stones under the beeches"). The way is still the
   // place's, among its ways.
@@ -36,10 +36,24 @@ export class HeldActs {
   // (Offers.scene), the way led for the aim known only here (Promoted.aim; a candidate has none).
   static beside(acts: readonly Promoted[], pull?: Promoted, screen?: Pick<Screen, 'aims'>): ReadonlySet<string> {
     if (!pull) { return new Set(); }
-    const places = new Set(screen?.aims?.find(a => a.id === pull.aim)?.places ?? []);
+    // Only beside the row that takes the aim up as a decision: folded into an act (HeldLead.fold), the aim is that act
+    // (asking Owain), and a way the aim also leads by (the customs-house) is another act, not the same one twice.
+    if (!pull.choice.startsWith('follow:')) { return new Set(); }
+    const places = HeldActs.own(screen, pull.aim);
     return new Set(acts.filter(a => HeldActs.leadsBy(a, pull, places)).map(a => a.choice));
   }
-  // A way (a journey or a way out of here) led for the aim, or into one of the places it is about.
+  // The place the aim is about itself, its most particular (Undertakings.places: what its words or condition name
+  // first): never what it lies in or passes by, the town round it or a site's outside, which other ways go into.
+  static own(screen: Pick<Screen, 'aims'> | undefined, aim?: string): ReadonlySet<string> {
+    const first = screen?.aims?.find(a => a.id === aim)?.places?.[0];
+    return new Set(first ? [first] : []);
+  }
+  // Those acts themselves, for the offer's rest (Offers.scene).
+  static aside(acts: readonly Promoted[], pull?: Promoted, screen?: Pick<Screen, 'aims'>): Promoted[] {
+    const beside = this.beside(acts, pull, screen);
+    return acts.filter(a => beside.has(a.choice));
+  }
+  // A way (a journey or a way out of here) led for the aim, or into the place it is about.
   static leadsBy(a: Way, pull: Pick<Promoted, 'aim' | 'choice'>, places: ReadonlySet<string>): boolean {
     const to = HeldActs.to(a);
     if (!to || a.choice === pull.choice) { return false; }
@@ -56,7 +70,7 @@ export class HeldActs {
     const row = rows.find(r => r.choice.startsWith('follow:'));
     if (!row) { return undefined; }
     const aim = row.choice.slice('follow:'.length);
-    return { pull: { choice: row.choice, aim }, places: new Set(screen?.aims?.find(a => a.id === aim)?.places ?? []) };
+    return { pull: { choice: row.choice, aim }, places: HeldActs.own(screen, aim) };
   }
   // Which aim is offered to be followed: the company's own errand, else the first held (as the Notes list them).
   // Shut in (every way from here barred), the aim about here first (its places here, or among who and what is here, or

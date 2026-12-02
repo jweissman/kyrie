@@ -12,12 +12,21 @@ describe('the first town\'s people, between visits', () => {
   it('have moved on by the days, keep their hours, and greet the company by what it did with them', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     const r = new Runner(journey.session), look = () => curl(r.said('look').scene.lines.join(' '));
+    // Talked to by her own talk (talk_to), done as the session does it, and what she says as it begins read off the
+    // turn (its voiced greeting): the four no longer leads every one of them by their talk since OR-6901 (the way to
+    // the customs-house not beside the drove's aim), and turning to someone greets no one.
+    const talk = async (who: string) => {
+      const e = await journey.session.leg(`talk_to(${who})`);
+      return curl((e.voiced ?? []).map(v => v.text).join(' '));
+    };
     const act = async (label: RegExp) => curl((await RunnerFind.act(r, r.said(), label)).scene.lines.join(' '));
     // The first visit: a hand at Morwen's table, laid down, and a question put to Isaure.
     await journey.play('>s1_taproom');
     await act(/^Sit down across from Morwen Ashlock/);
     await act(/^Lay your cards down/);
-    await act(/^Talk to Isaure Venn$/);
+    // Isaure talked to by her own talk (talk_to, as the four had led it before OR-6901 took the way to the
+    // customs-house out of the four beside the drove's aim, and her talk went to the rest).
+    await talk('region__s1_iv');
     await act(/^Ask Isaure Venn what she is reading/);
     expect(look()).not.toContain('stiff as boards');
     // Two days off at Wrackham, and back.
@@ -25,8 +34,9 @@ describe('the first town\'s people, between visits', () => {
     const second = look();
     expect(second).toContain('Morwen Ashlock has a new pack of cards, stiff as boards');
     expect(second).toContain('Isaure Venn has drawn the hill three times on one sheet');
-    expect(await act(/^Talk to Morwen Ashlock/)).toContain("'Back for your buttons,' says Morwen Ashlock.");
-    expect(await act(/^Talk to Isaure Venn$/)).toContain("'Still the same page,' says Isaure Venn");
+    // Each talked to by her own talk, as the first visit's were.
+    expect(await talk('region__s1_morwen')).toContain("'Back for your buttons,' says Morwen Ashlock.");
+    expect(await talk('region__s1_iv')).toContain("'Still the same page,' says Isaure Venn");
     // By the hour: Hesper Lowe in the taproom of an evening, drawing bells.
     await journey.play('==day 3 20:00');
     expect(look()).toContain('Hesper Lowe draws bells on the table in spilt beer');

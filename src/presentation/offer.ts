@@ -50,8 +50,9 @@ export class Offers {
   // screen: where the company stands; in a site or under the ground, each way is told by its bearing (frontier,
   // retreat, return).
   static scene(acts: Promoted[], ways: string[], cands: Candidate[],
-    { campaign, out, screen, beside }: { campaign?: Campaign; out?: Set<string>; screen?: Screen;
-      beside?: ReadonlySet<string> } = {}): Offer {
+    { campaign, out, screen, aside = [] }: { campaign?: Campaign; out?: Set<string>; screen?: Screen;
+      aside?: readonly Promoted[] } = {}): Offer {
+    const beside = new Set(aside.map(a => a.choice));
     const live = [...cands.filter(c => !c.barred), ...this.besides(cands, campaign, screen?.warned)];
     const byChoice = new Map(live.map(c => [c.choice, c]));
     // What an opener led with holds (the speaking door's words, read in its focus) is not led loose beside it: two of
@@ -102,7 +103,7 @@ export class Offers {
         // leading way is the glance's own (Glance.ways: the way on, or back in, PL-26).
         const reasonless = !c.whys.length && !waitsOnly && !(bare && type === 'wait') && !ways.includes(c.choice);
         if (shown.has(c.choice) || (distinct && types.has(type)) || upkeep || again || idle || reasonless
-          || crossing.has(c.choice) || c.passed || c.spent || !!beside?.has(c.choice)
+          || crossing.has(c.choice) || c.passed || c.spent || beside.has(c.choice)
           || (!!taking && HeldActs.leadsBy(c, taking.pull, taking.places))
           || held.has(c.command ?? '')) { continue; }
         // The ways of one choice side by side, or none of them (OR-242; see Alternatives).
@@ -119,8 +120,9 @@ export class Offers {
     const moves = this.moves(live, screen);
     const primary = (moves.length ? moves : [...led, ...fill]).slice(0, this.four);
     const kept = new Set(primary.map(o => o.choice));
-    const rest = this.once(live.filter(c => !kept.has(c.choice)), [...kept])
-      .sort((a, b) => this.rank(a) - this.rank(b) || a.order - b.order).map(c => this.candidate(c));
+    const rest = [...this.once(live.filter(c => !kept.has(c.choice)), [...kept])
+      .sort((a, b) => this.rank(a) - this.rank(b) || a.order - b.order).map(c => this.candidate(c)),
+    ...this.besides4(aside, kept, byChoice)];
     // A site, or under the ground (a town's undertown is one too).
     const site = !!screen && (screen.path.some(p => p.kind === 'site') || !!screen.place.underground);
     const at = { site, ...out ? { out } : {} };
@@ -226,6 +228,12 @@ export class Offers {
   static ranked<T>(ranked: T[], offered: (t: T) => Offered): Offer {
     return { primary: ranked.slice(0, this.four).map(t => offered(t)),
       rest: ranked.slice(this.four).map(t => offered(t)) };
+  }
+  // A way the aim to take up leads by, left out of the four beside it (HeldActs.beside), is still the rest's where the
+  // place offers it no other way (a way out the glance led, not among the place's acts: Threshold.leaving).
+  private static besides4(aside: readonly Promoted[], kept: Set<string>, byChoice: Map<string, Candidate>): Offered[] {
+    return aside.filter(a => !kept.has(a.choice) && !byChoice.has(a.choice)).map(a => ({ ...this.promoted(a, undefined),
+      type: a.command?.startsWith('travel:') ? 'journey' as const : 'go' as const }));
   }
   private static promoted(a: Promoted, c: Candidate | undefined): Offered {
     return { choice: a.choice, ...a.command ? { command: a.command } : {}, ...a.for ? { for: a.for } : {},
