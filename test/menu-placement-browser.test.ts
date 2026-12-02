@@ -17,7 +17,9 @@ import { MenuPlacement } from './support/menu-placement';
 // The columns allowed at each size: lowered as each page comes onto the frame (OR-380), never raised. The title is a
 // page as any other (OR-382, the owner's ruling of 24 November), its rows in the one column at every size.
 const held: Record<number, number> = { 1280: 1, 390: 1 };
-const framed = ['title', 'begin', 'creation', 'opening', 'scene', 'lens:talk', 'lens:go', 'talk', 'map', 'book', 'options'];
+// The Book is not among them: the backstage owns the whole viewport, a folio of its own (OR-5142, e26e0b38c), its
+// rows set in the paper's layout, not the frame's column; it is still walked to and measured.
+const framed = ['title', 'begin', 'creation', 'opening', 'scene', 'lens:talk', 'lens:go', 'talk', 'map', 'options'];
 const framedAt: Record<number, string[]> = { 1280: framed, 390: framed };
 describe.skipIf(!process.env.KYRIE_BROWSER)('the primary action menu, placed by the frame', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
@@ -29,7 +31,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the primary action menu, placed by 
         const { page, errors } = await MonoBrowser.page(browser, size, { site, pointer: false, query: '' });
         // KYRIE_SHOTS: a folder each page is photographed into as it is measured.
         const placed = await MenuPlacement.walk(page, site, process.env.KYRIE_SHOTS);
-        const columns = MenuPlacement.columns(placed);
+        const columns = MenuPlacement.columns(placed.filter(p => p.surface !== 'book'));
         console.log(JSON.stringify(placed.map(p => [p.surface, MenuPlacement.name(p),
           Object.values(p.box).map(Math.round)])));
         // Every page the walk reaches has its menu measured, and the frame's pages share one column.
