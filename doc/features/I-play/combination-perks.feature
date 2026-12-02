@@ -34,3 +34,8 @@ Feature: Combinations of a life's properties that grant perks of their own
     Status: open (1 Dec)
     How: a direction, after OR-6072; each hinted by a thing that teaches
     When: gamma, Game
+
+  Scenario: a perk offered only on a conjunction of the sheet and the country: Howdy, Sheriff
+    Spec: test/small/perk-forms.test.ts
+    In: a perk at every level
+    Test: offers "Howdy, Sheriff" only to a life of the law begun in the desert, first among the rest

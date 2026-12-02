@@ -41,3 +41,8 @@ Feature: Levels and growth
     Status: open (1 Dec)
     How: a direction, after OR-1200 and OR-1202 (the same kernel budgets)
     When: gamma, Game
+
+  Scenario: a level gained offers a perk, for every calling, at every level
+    Spec: test/small/perk-forms.test.ts
+    In: a perk at every level
+    Test: offers at least one perk at every level gained, for every calling, and takes it
