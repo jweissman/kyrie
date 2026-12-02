@@ -6,6 +6,7 @@ import { EngineGuard } from './engine-guard';
 import { ParseKeep } from './parse-keep';
 import { EngineAhead } from './engine-ahead';
 import { SiteSnapshots } from './site-snapshots';
+import { ParsePack } from './parse-pack';
 import { ParseCache } from 'kyr-lang';
 import type { Envelope, Message } from '../../src/creation/protocol';
 
@@ -33,6 +34,7 @@ class EngineWorker {
 EngineWorker.scope.onmessage = EngineWorker.receive;
 // The worlds the site was built with ahead, their index read at once (EngineAhead: none from a file).
 EngineAhead.store = SiteSnapshots.open();
-void EngineAhead.index();
+// And the parses every new world asks for, fetched beside them, read only where a world is drawn (ParsePack).
+ParsePack.fetch(EngineAhead.store, EngineAhead.index().then(index => index?.parses));
 // The rules are the same for every game: they are read as soon as the engine starts, while the title is up.
 void EngineWorker.keeping.then(() => EngineWorker.host.warm());

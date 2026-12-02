@@ -9,6 +9,7 @@ import { CountryCache } from '../../src/campaign/country-cache';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { Scenarios } from '../scenarios';
 import { EngineAhead } from './engine-ahead';
+import { ParsePack } from './parse-pack';
 
 // What setting out asks for: the campaign (or the generated region), and who comes, and why.
 export type Starting = Omit<Extract<Request, { kind: 'begin' }>, 'kind'>;
@@ -27,9 +28,12 @@ export class EngineStarts {
   // engine's own, never another's nor the process's.
   readonly countries = new CountryCache();
   constructor(private readonly creation: Creation, private readonly post: (message: Message) => void) {}
+  // The rules read while the title is up: from what the site's build parsed (ParsePack) where it has, and only then,
+  // so that their verbs, parsed afresh, are not a fifth of a second of the engine's start before the title's first
+  // question is answered (OR-1138).
   warmRules(): void {
-    const vocabulary = CanonVocabulary.context();
-    setTimeout(() => void ModuleBundle.warmRules(vocabulary, Scenarios.source()).catch(() => undefined), 0);
+    void ParsePack.ready().then(() => ModuleBundle.warmRules(CanonVocabulary.context(), Scenarios.source()))
+      .catch(() => undefined);
   }
   static key(r: Starting): string {
     return JSON.stringify([r.campaign, r.seed, r.party, r.terrain ?? null, r.origin ?? null, r.memorial ?? null,

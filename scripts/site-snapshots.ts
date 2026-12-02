@@ -3,8 +3,12 @@
 // pool, the country as creation reads it and the start Set out now asks, drawn by the page's own engine (EngineStarts)
 // and kept beside the engine's script under the content hash the build wrote in, with the index the worker reads.
 //   bun scripts/site-snapshots.ts <dir> [--seeds a,b,c]   (each seed in a process of its own)
+// And the parses every new world asks for (ParsePack, OR-1138): what two or more of the seeds' processes parsed alike,
+// each process drawing its world from nothing; with fewer than two seeds, as many census seeds besides.
 // The pool: the first seeds FreshSeeds takes of a fixed draw, so that every build makes the same worlds.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { ParseCache, TextHash } from 'kyr-lang';
+import { ParseRecord } from '../src/cli/parse-record';
 import { join } from 'node:path';
 import '../src/canon/setting-install';
 import '../src/paintings/presentation-install';
@@ -18,6 +22,8 @@ import { EngineStarts } from '../web/engine/engine-starts';
 
 export class SiteSnapshots {
   static readonly pool = 4;
+  // The seeds a pack is drawn from besides the pool's, where it has fewer than two.
+  static readonly census = ['kite', 'thorn'];
   // The seeds made ahead: syllables drawn from a fixed sequence, as the title draws them (FirstChoice.seed), taken by
   // FreshSeeds as a new life's seed is.
   static seeds(n = this.pool): string[] {
@@ -35,33 +41,70 @@ export class SiteSnapshots {
       + 'aeiou'[(c.charCodeAt(0) >> 1) % 5]!).join('');
   }
   // One seed made ahead, in this process: its setting, and its Set out now start; what its index entry is.
-  static async made(seed: string, dir: string): Promise<AheadIndex['seeds'][string]> {
+  // parses: where what this process parsed is written (see ParseRecord); census: only drawn, nothing kept.
+  static async made(seed: string, dir: string, parses?: string, census = false):
+    Promise<AheadIndex['seeds'][string] | undefined> {
+    const record = parses ? new ParseRecord(ParseCache.store) : undefined;
+    if (record) { ParseCache.store = record; }
+    try { return await this.making(seed, dir, census); } finally {
+      if (record && parses) { writeFileSync(parses, JSON.stringify(Object.fromEntries(record.kept))); }
+    }
+  }
+  private static async making(seed: string, dir: string, census: boolean):
+    Promise<AheadIndex['seeds'][string] | undefined> {
     const store = StartSnapshotFiles.plain(dir, StartSnapshotFiles.hash(process.cwd()));
     const creation = new Creation(), made = new EngineCreation(), starts = new EngineStarts(creation, () => undefined);
     const setting = await creation.generate(seed), settingKey = StartSnapshots.key(EngineAhead.settingAsk(seed),
       store.content);
-    await store.write(settingKey, JSON.stringify(setting));
+    if (!census) { await store.write(settingKey, JSON.stringify(setting)); }
     made.begun(setting, { campaign: Creation.generated, seed });
     const r = made.rolled(), session = await starts.made(r);
+    if (census) { return undefined; }
     const key = (await StartSnapshots.keep(EngineAhead.ask(EngineStarts.key(r)), session, store))!;
     return { setting: settingKey, starts: [key] };
   }
   static async main(args: string[]): Promise<number> {
     const dir = args[0];
     if (!dir) { console.log('usage: bun scripts/site-snapshots.ts <dir> [--seeds a,b]'); return 1; }
-    if (args[1] === 'one') { console.log(JSON.stringify(await this.made(args[2]!, dir))); return 0; }
+    if (args[1] === 'one' || args[1] === 'census') {
+      console.log(JSON.stringify(await this.made(args[2]!, dir, args[3], args[1] === 'census') ?? null));
+      return 0;
+    }
     const i = args.indexOf('--seeds'), seeds = i >= 0 ? args[i + 1]!.split(',') : this.seeds();
     const index: AheadIndex = { content: StartSnapshotFiles.hash(process.cwd()), seeds: {} };
-    for (const seed of seeds) {
-      const t = performance.now();
-      const r = Bun.spawnSync(['bun', import.meta.path, dir, 'one', seed], { stderr: 'inherit' });
+    mkdirSync(dir, { recursive: true });
+    const census = this.census.filter(s => !seeds.includes(s)).slice(0, Math.max(0, 2 - seeds.length));
+    const parsed: string[] = [];
+    for (const seed of [...seeds, ...census]) {
+      const t = performance.now(), parses = join(dir, `.parses-${seed}.json`), how = seeds.includes(seed) ? 'one' : 'census';
+      const r = Bun.spawnSync(['bun', import.meta.path, dir, how, seed, parses], { stderr: 'inherit' });
       if (r.exitCode) { return r.exitCode; }
+      parsed.push(parses);
+      if (how === 'census') { console.log(`drawn for the parses ${seed} in ${Math.round(performance.now() - t)} ms`); continue; }
       index.seeds[seed] = JSON.parse(r.stdout.toString().trim().split('\n').at(-1)!) as AheadIndex['seeds'][string];
       console.log(`made ahead ${seed} in ${Math.round(performance.now() - t)} ms`);
     }
-    mkdirSync(dir, { recursive: true });
+    index.parses = await this.pack(parsed, StartSnapshotFiles.plain(dir, index.content));
     writeFileSync(join(dir, `${EngineAhead.indexKey}.json`), JSON.stringify(index));
     return 0;
+  }
+  // The parses two or more of the processes made alike (each by its key's hash, as ParsePack asks), kept beside the
+  // worlds under the content hash; the processes' own let go. None where nothing was alike.
+  private static async pack(parsed: string[], store: StartSnapshotFiles): Promise<string | undefined> {
+    const seen = new Map<string, { n: number; json: string }>();
+    for (const file of parsed) {
+      for (const [key, json] of Object.entries(JSON.parse(readFileSync(file, 'utf8')) as Record<string, string>)) {
+        const was = seen.get(key);
+        seen.set(key, { n: (was?.n ?? 0) + 1, json: was?.json ?? json });
+      }
+      rmSync(file, { force: true });
+    }
+    const alike = [...seen].filter(([, v]) => v.n > 1).sort(([a], [b]) => a.localeCompare(b));
+    if (!alike.length) { return undefined; }
+    const key = StartSnapshots.key(['parses'], store.content);
+    await store.write(key, `{${alike.map(([k, v]) => `${JSON.stringify(TextHash.of(k))}:${v.json}`).join(',')}}`);
+    console.log(`the parses every world asks: ${alike.length} of ${seen.size}`);
+    return key;
   }
 }
 if (import.meta.main) { process.exit(await SiteSnapshots.main(process.argv.slice(2))); }

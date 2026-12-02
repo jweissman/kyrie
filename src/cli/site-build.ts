@@ -45,13 +45,23 @@ export class SiteBuild {
       define: { 'process.env.NODE_ENV': '"production"', KYRIE_BUILD: JSON.stringify(BuildStamp.placeholder),
         KYRIE_ENGINE_COMMIT: JSON.stringify(BuildStamp.committed),
         // The engine's and the data's content hash, which the worlds made ahead are kept by (EngineAhead, OR-2711).
-        KYRIE_CONTENT: JSON.stringify(StartSnapshotFiles.hash(this.root)) } });
+        KYRIE_CONTENT: JSON.stringify(StartSnapshotFiles.hash(this.root)),
+        // What there is to choose from, computed here rather than in the worker as it starts (Creation.catalog); not
+        // for a build with fixtures, whose campaigns are its own.
+        KYRIE_CATALOG: dirs.length ? 'undefined' : JSON.stringify(await SiteBuild.catalog()) } });
     if (!result.success) { throw new AggregateError(result.logs, 'Engine build failed'); }
     // The build is known by the engine it built: code and data hashed together, and written in where it is asked.
     // The commit is written in after (BuildStamp.commit): the stamp is the engine's, not the commit's.
     const text = await result.outputs[0]!.text();
     const stamp = new Bun.CryptoHasher('sha256').update(text).digest('hex').slice(0, 16);
     return text.replaceAll(BuildStamp.placeholder, stamp).replaceAll(BuildStamp.committed, SiteBuild.commit());
+  }
+  // The catalog as the engine's worker would compute it, its setting and presentation installed as the worker's are.
+  static async catalog(): Promise<string> {
+    await import('../canon/setting-install');
+    await import('../paintings/presentation-install');
+    const { Creation } = await import('../../web/engine/creation');
+    return JSON.stringify(Creation.computed());
   }
   static fixtures(files: Record<string, string>, build: PluginBuilder) {
     build.onLoad({ filter: /bundles\.generated\.json$/ }, () => ({ contents: JSON.stringify(files), loader: 'json' }));
@@ -76,7 +86,16 @@ export class SiteBuild {
   // The engine's script: run where it is a worker's (served, the worker loads it by its address); read in as a script
   // by a page from file://, it only names its body, which the page starts a worker from (see EngineClient).
   static worker(engine: string): string {
-    return `self.kyrieEngine=function(){${engine}\n};if(typeof importScripts==="function"){self.kyrieEngine();}\n`;
+    // Its body in parentheses, so that it is compiled once as the script is read, and the bundle's own wrapping
+    // function taken off inside it: a function not in parentheses is only looked over then and parsed whole again when
+    // it is called, and the bundle's own, within, was parsed whole a third time (the 22 MB read three times over: the
+    // worker's start 1.40 s against 1.05 s, OR-1138).
+    const body = SiteBuild.unwrapped(engine);
+    return `self.kyrieEngine=(function(){${body}\n});if(typeof importScripts==="function"){self.kyrieEngine();}\n`;
+  }
+  // The body of a script the bundler wrapped in a function called at once ((() => { ... })();), else the script.
+  static unwrapped(script: string): string {
+    return /^\(\(\)\s*=>\s*\{([\s\S]*)\}\)\(\);?\s*$/.exec(script)?.[1] ?? script;
   }
   // The commit built (CI's, else the checkout's), shown on the title page and in version.json.
   static commit(): string {

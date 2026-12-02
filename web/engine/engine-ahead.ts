@@ -3,7 +3,9 @@ import { StartSnapshots, type SnapshotStore } from '../../src/session/start-snap
 import type { Setting } from '../../src/creation/protocol';
 // What the site was built with ahead (see EngineAhead.index): its content, and for each seed made ahead, its country as
 // creation reads it and the starts kept for it, by key.
-export interface AheadIndex { content: string; seeds: Record<string, { setting: string; starts: string[] }> }
+// parses: the key of the parses every new world asks for, made as the site was built (ParsePack), where it was.
+export interface AheadIndex { content: string; seeds: Record<string, { setting: string; starts: string[] }>;
+  parses?: string }
 
 // The worlds the page's New Game draws first, made ahead as the site is built (OR-2711; StartSnapshots, OR-2710): for
 // each seed of the pool, the country as creation reads it (its Setting) and the start Set out now asks (the life rolled

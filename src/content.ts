@@ -79,7 +79,11 @@ export class Content {
   static readonly playableClasses = Object.entries(Callings.table()).filter(([, c]) => c.playable).map(([id]) => id);
   static readonly playableRaces = Object.entries(Canon.ancestries).filter(([, a]) => a.playable).map(([id]) => id);
   static readonly statuses = CanonRuntime.conditions();
-  static readonly abilities: ArenaAbility[] = CanonRuntime.abilities();
+  // Every ability as the fight resolves it, made when first asked for: made as the module was loaded, it had parsed the
+  // fantasy rules' verbs at the engine's start, 0.2 s of the worker's before the title's first question (OR-1138).
+  // The same list at every asking.
+  static get abilities(): ArenaAbility[] { return Content.made ??= CanonRuntime.abilities(); }
+  private static made?: ArenaAbility[];
   private static readonly setting = buildSetting(
     tables as unknown as Parameters<typeof buildSetting>[0], templates);
   private runtime;

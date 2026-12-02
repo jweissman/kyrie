@@ -201,8 +201,16 @@ export class ModuleBundle {
   // By their hashes (TextHash), as the parse cache keeps them: kept by the text itself, each parse and set of shared
   // rules kept held its sources again as its key, the world's rules three times over (OR-2283).
   private static key(text: string, declared: FileSource['declared'] = []): string {
-    return `${TextHash.of(text)}${declared.length ? `\u0000${TextHash.of(JSON.stringify(declared))}` : ''}`;
+    return `${TextHash.of(text)}${declared.length ? `\u0000${this.declaredKey(declared)}` : ''}`;
   }
+  // What was declared for a file, by its hash, kept for the declarations read once and shared (ModuleSource.sources):
+  // written out and hashed again at every key of the file, it had been a share of a country's reading (OR-1138).
+  private static declaredKey(declared: NonNullable<FileSource['declared']>): string {
+    let hash = this.declaredKeys.get(declared);
+    if (hash === undefined) { hash = TextHash.of(JSON.stringify(declared)); this.declaredKeys.set(declared, hash); }
+    return hash;
+  }
+  private static readonly declaredKeys = new WeakMap<object, string>();
   private static catalogs(contexts: VocabularyContext[], catalogs: readonly Module['catalog'][]): void {
     for (const context of contexts) { for (const catalog of catalogs) { context.install(catalog); } }
   }

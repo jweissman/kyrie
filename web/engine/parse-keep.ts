@@ -47,13 +47,30 @@ export class ParseKeep implements ParseStorage {
     if (found) { this.touch(h); }
     return found;
   }
+  // Written to the database a moment after the last parse, one at a time, each in a turn of the worker's loop of its
+  // own: a put copies its parse as it is called, and a country's parses put as they were made had been a fifth of a
+  // second of its drawing in the page (OR-1138). Kept meanwhile in memory, where they are asked first.
   set(key: string, module: Module) {
     const h = ParseKeep.hash(key);
     this.kept.set(h, module); this.touch(h);
+    if (!this.db) { return; }
+    this.writing.set(h, module);
+    clearTimeout(this.flushing);
+    this.flushing = setTimeout(this.flush, ParseKeep.quiet);
+  }
+  static readonly quiet = 1500;
+  private readonly writing = new Map<string, Module>();
+  private flushing?: ReturnType<typeof setTimeout>;
+  private readonly flush = () => {
+    const next = this.writing.entries().next();
+    if (next.done) { return; }
+    const [h, module] = next.value;
+    this.writing.delete(h);
     try {
       this.db?.transaction('parsed', 'readwrite').objectStore('parsed').put(module, `${BuildStamp.current}\u0002#${h}`);
     } catch { /* Not kept: only slower next time. */ }
-  }
+    this.flushing = setTimeout(this.flush, 0);
+  };
   // When each was last used, written a moment after the last use, once for many.
   private timer?: ReturnType<typeof setTimeout>;
   private touch(h: string) {
