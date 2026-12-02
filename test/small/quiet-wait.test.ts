@@ -34,7 +34,8 @@ describe('a wait told only as it ends', () => {
   it('narrates its last hour, and only the hours between are left untold', async () => {
     const full = await waited('=!60'), quiet = await waited('==60');
     expect(full.t.journey.page).toMatch(/bell is rung/);
-    expect(quiet.t.journey.page).not.toMatch(/bell is rung/);
+    // Its hours between keep what they told as their page, their screens not built.
+    expect(quiet.t.journey.taken.some(x => x.page && x.page === x.told.trim())).toBe(true);
     expect(quiet.told).toMatch(/bell is rung/);
     expect(quiet.t.journey.taken.at(-1)!.page).toBe(full.t.journey.taken.at(-1)!.page);
     expect(quiet.t.journey.latest).toMatch(/wool cart comes in/);

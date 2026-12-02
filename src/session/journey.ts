@@ -389,7 +389,7 @@ export class Journey {
       throw error;
     }
     const told = ' ' + [...(event.perceptions ?? []).map(p => p.text), event.response ?? ''].join(' ');
-    this.taken.push({ label: hour.label, command: hour.command, told, page: '', event });
+    this.taken.push({ label: hour.label, command: hour.command, told, page: told.trim(), event });
     this.contests(event);
     return told;
   }
