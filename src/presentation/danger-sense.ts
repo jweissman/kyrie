@@ -5,6 +5,7 @@ import { Battle } from '../battle';
 import { Beside } from '../campaign/beside';
 import { CombatProjection } from '../combat-projection';
 import { CreatureStore } from '../creature-store';
+import { Equality } from '../equality';
 import { Tactics } from '../tactics';
 import { Effects } from '../effects';
 import { Environment } from '../campaign/environment';
@@ -224,6 +225,10 @@ export class DangerSense {
       }
       if (ReckonSample.settled(played, line)) { break; }
     }
+    return this.sum(played, ours);
+  }
+  // What the fights played say: how often the company won them, and of those won, how it came out of them.
+  private static sum(played: readonly Trial[], ours: Creature[]): Fight {
     const won = played.filter(t => t.won), falls = new Map<string, number>();
     for (const id of won.flatMap(t => t.fell)) { falls.set(id, (falls.get(id) ?? 0) + 1); }
     const frail = [...falls].sort((a, b) => b[1] - a[1])[0]?.[0], held = this.heldBy(won);
@@ -241,7 +246,7 @@ export class DangerSense {
     return Math.max(mean, sorted[Math.floor(sorted.length / 4)] ?? 0);
   }
   // How much of what the company landed the foes shrugged off, over every fight played, and what hurts them more.
-  private static bite(played: Trial[]): Pick<Fight, 'blunted' | 'hurtBy'> {
+  private static bite(played: readonly Trial[]): Pick<Fight, 'blunted' | 'hurtBy'> {
     const blows = played.reduce((n, t) => n + t.blows, 0), blunted = played.reduce((n, t) => n + t.blunted, 0);
     return { blunted: blows ? blunted / blows : 0, hurtBy: played[0]?.hurtBy ?? [] };
   }
@@ -254,7 +259,7 @@ export class DangerSense {
     return [...counts].sort((a, b) => b[1] - a[1])[0]![0];
   }
   // Whether the foes lost more turns than they took in a fight, and to what was laid on them most often.
-  private static held(events: CombatEvent[], foes: Set<string>): Pick<Trial, 'held'> {
+  private static held(events: readonly CombatEvent[], foes: Set<string>): Pick<Trial, 'held'> {
     const lost = events.filter(e => e.type === 'skip' && foes.has(e.actor)).length;
     const taken = events.filter(e => e.type === 'action' && foes.has(e.command.actor)).length;
     if (lost <= taken) { return {}; }
@@ -311,7 +316,7 @@ export class DangerSense {
   // One fight played out: whether the company won it, who of it fell, and how hurt it came out.
   private static fought(ours: Creature[], foes: Creature[], seed: string, place: Place): Trial {
     // (The store copies what it is given.)
-    const { catalog, ...where } = place, store = new CreatureStore(catalog, [...ours, ...foes]);
+    const { catalog, ...where } = place, store = this.store(ours, foes, catalog);
     const battle = Battle.encounter(store, [...ours.map(c => ({ creatureId: c.id, team: 'fighters' as const })),
       ...foes.map(c => ({ creatureId: c.id, team: 'goblins' as const }))], { seed, maxTurns: FightOdds.turns, ...where,
       rehearsed: true });
@@ -323,25 +328,40 @@ export class DangerSense {
     for (let legal = battle.legalCommands(); legal.length; legal = battle.legalCommands()) {
       battle.step(company.has(battle.view.actor) ? Tactics.choose(battle.view, battle.plain(legal)) : battle.chosen());
     }
+    // Read as it ended, uncopied (view, record): each read a copy had been a tenth of a reckoning's fights.
     const bite = this.blows(battle, new Set(ours.map(c => c.id)), new Set(foes.map(f => f.id)));
     // The last foe running off is the company's fight won, not lost (three rats with a flee in them, beaten in play,
     // had been reckoned "more than you can take": a1's corn-store, 3 November).
-    const end = battle.events.findLast(e => e.type === 'end'), routed = battle.state.outcome === 'escaped'
+    const view = battle.view, end = battle.record.findLast(e => e.type === 'end'), routed = view.outcome === 'escaped'
       && end?.type === 'end' && !!end.fled && end.fled.team !== 'fighters';
-    const side = battle.state.combatants.filter(f => f.team === 'fighters');
+    const side = view.combatants.filter(f => f.team === 'fighters');
     const lead = (side.find(f => f.id === ours[0]?.id)?.hp ?? 0) === 0;
-    if (battle.state.outcome !== 'fighters' && !routed) { return { won: false, fell: [], hurt: 1, lead, ...bite }; }
+    if (view.outcome !== 'fighters' && !routed) { return { won: false, fell: [], hurt: 1, lead, ...bite }; }
     return { won: true, fell: side.filter(f => f.hp === 0).map(f => f.id), lead,
       harmed: side.some(f => f.statuses.some(c => ConditionSense.tone(c.id) === 'hurt')),
       hurt: 1 - side.reduce((sum, f) => sum + f.hp, 0) / ours.reduce((sum, c) => sum + c.state.hp, 0),
-      ...this.held(battle.events, new Set(foes.map(f => f.id))), ...bite };
+      ...this.held(battle.record, new Set(foes.map(f => f.id))), ...bite };
+  }
+  // The store a reckoning's fights are fought from, made once for its fighters as they stand: a rehearsal writes
+  // nothing back to it (Battle's rehearsed), so each of up to 192 fights had made the same one again. The same
+  // fighters read afresh (a fight a step, played ahead: step) are the same store's.
+  // (Compared with them as they were when it was made: seen.)
+  private static last?: { seen: Creature[][]; catalog: ItemCatalog; store: CreatureStore };
+  private static store(ours: Creature[], foes: Creature[], catalog: ItemCatalog): CreatureStore {
+    const last = this.last;
+    if (last && last.catalog === catalog && !last.store.hasActiveLeases && Equality.deep([ours, foes], last.seen)) {
+      return last.store;
+    }
+    const store = new CreatureStore(catalog, [...ours, ...foes]);
+    this.last = { seen: structuredClone([ours, foes]), catalog, store };
+    return store;
   }
   // The company's blows that landed on the foes in a fight, those half or more shrugged off, and the kinds of harm
   // any foe is the worse for.
   private static blows(battle: Battle, ours: Set<string>, foes: Set<string>): Pick<Trial, 'blows' | 'blunted' | 'hurtBy'> {
-    const landed = battle.events.flatMap(e => e.type === 'damage' && ours.has(e.actor ?? '') && foes.has(e.target)
+    const landed = battle.record.flatMap(e => e.type === 'damage' && ours.has(e.actor ?? '') && foes.has(e.target)
       ? [e.modifiers?.resistance ?? 0] : []);
-    const hurtBy = new Set(battle.state.combatants.filter(f => foes.has(f.id))
+    const hurtBy = new Set(battle.view.combatants.filter(f => foes.has(f.id))
       .flatMap(f => Object.entries(Effects.modifiers(f).resistances ?? {}).filter(([, v]) => v < 0).map(([k]) => k)));
     return { blows: landed.length, blunted: landed.filter(r => r >= 0.5).length, hurtBy: [...hurtBy].sort() };
   }

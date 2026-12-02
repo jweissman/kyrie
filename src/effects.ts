@@ -220,10 +220,9 @@ export class Effects {
     // Aliases ("stunned" for stun) name the same condition; each triggered condition is saved against once. Outside a
     // fight none that lasts a fight begins: a night's cold chills, and does not encase a kneeling penitent in ice
     // until the next fight ends (A Winter in Carth's friction 4: a bard who knelt a night on the Steps froze, died).
-    for (const [id, status] of Object.entries(Content.statuses)
+    for (const [id, status] of (wounded ? Effects.triggered(type) : [])
       // Only a blow that wounds (Orsino's damage of the kind): a bite for nothing had left its target bleeding (R9-06).
-      .filter(([id, c]) => wounded && c.trigger === type && Canon.resolve('conditions', id) === id && !context.applies?.has(id)
-        && !(context.field && c.lifetime === 'encounter'))) {
+      .filter(([id, c]) => !context.applies?.has(id) && !(context.field && c.lifetime === 'encounter'))) {
       if (target.hp === 0) { continue; }
       const saved = Effects.save(target, status.saveKind ?? 'magic', RuleConstants.combat.triggerSave, context);
       const roll = context.events.at(-1);
@@ -235,6 +234,14 @@ export class Effects {
     }
     const actor = context.actor;
     if (actor && actor.id !== target.id && target.hp > 0) { context.hook?.(target, 'onAttacked', actor, context); }
+  }
+  // The conditions a kind of harm triggers, by their own names, in order: found once a kind, not at every blow.
+  private static readonly triggers = new Map<string, [string, Condition][]>();
+  private static triggered(type: string): [string, Condition][] {
+    let found = Effects.triggers.get(type);
+    if (!found) { found = Object.entries(Content.statuses).filter(([id, c]) => c.trigger === type
+      && Canon.resolve('conditions', id) === id); Effects.triggers.set(type, found); }
+    return found;
   }
   // World-time conditions tick with the clock: their turn-end effects happen and their remaining time runs down,
   // all but those held for now (a lantern that is not wanted).

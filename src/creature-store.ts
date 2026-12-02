@@ -84,9 +84,11 @@ export class CreatureStore {
     return this.listed.live;
   }
   private listed?: { at: number; live: readonly Creature[] };
-  acquire(ids: string[]): CreatureLease {
+  // lent: the live records, uncopied, for a fight that only reads them and commits nothing (a rehearsal: Battle's
+  // rehearsed), whose copies had been a twentieth of a reckoning's every fight.
+  acquire(ids: string[], lent = false): CreatureLease {
     if (new Set(ids).size !== ids.length) { throw new Error('Duplicate encounter creature'); }
-    const creatures = ids.map(id => this.get(id));
+    const creatures = ids.map(id => lent ? this.peek(id) : this.get(id));
     if (ids.some(id => this.occupied.has(id))) { throw new Error('Creature already participates in an encounter'); }
     ids.forEach(id => this.occupied.add(id));
     const lease = new CreatureLease(this, creatures);

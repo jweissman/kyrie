@@ -19,10 +19,21 @@ export class BattleRoll {
   private static teaches(e: ArenaAbility['effects'][number]): boolean {
     return e.kind === 'learn' || ((e.kind === 'random' || e.kind === 'cycle') && e.effects.some(x => BattleRoll.teaches(x)));
   }
+  // A list's ids, made once for the list as long as it is (a list is never changed but by adding to it).
+  private static readonly ids = new WeakMap<ArenaAbility[], { abilityIds: string[]; known: ReadonlySet<string> }>();
+  private static ided(abilities: ArenaAbility[]): { abilityIds: string[]; known: ReadonlySet<string> } {
+    let had = BattleRoll.ids.get(abilities);
+    if (had?.abilityIds.length !== abilities.length) {
+      const abilityIds = abilities.map(a => a.id);
+      had = { abilityIds, known: new Set(abilityIds) };
+      BattleRoll.ids.set(abilities, had);
+    }
+    return had;
+  }
   static validate(fighters: Fighter[], abilities: ArenaAbility[]) {
     const ids = new Set(fighters.map(f => f.id));
     if (ids.size !== fighters.length || !ids.size) { throw new Error('Combatants need unique IDs'); }
-    const abilityIds = abilities.map(a => a.id), known = new Set(abilityIds);
+    const { abilityIds, known } = BattleRoll.ided(abilities);
     if (known.size !== abilityIds.length) { throw new Error('Abilities need unique IDs'); }
     for (const f of fighters) {
       if (![f.hp, f.maxHp, f.speed, f.strength, f.mana, f.maxMana].every(n => Number.isSafeInteger(n) && n >= 0)

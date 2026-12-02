@@ -84,6 +84,18 @@ export class Content {
   // The same list at every asking.
   static get abilities(): ArenaAbility[] { return Content.made ??= CanonRuntime.abilities(); }
   private static made?: ArenaAbility[];
+  // One of them by id, the first of it, as find would give it: indexed once (a fight's tactics had searched the four
+  // hundred for every command they weighed).
+  static ability(id: string): ArenaAbility | undefined {
+    const all = Content.abilities;
+    if (Content.index?.of !== all || Content.index.length !== all.length) {
+      const byId = new Map<string, ArenaAbility>();
+      for (const a of all) { if (!byId.has(a.id)) { byId.set(a.id, a); } }
+      Content.index = { of: all, length: all.length, byId };
+    }
+    return Content.index.byId.get(id);
+  }
+  private static index?: { of: ArenaAbility[]; length: number; byId: Map<string, ArenaAbility> };
   private static readonly setting = buildSetting(
     tables as unknown as Parameters<typeof buildSetting>[0], templates);
   private runtime;
