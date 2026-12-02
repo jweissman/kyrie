@@ -24,3 +24,13 @@ Feature: Combinations of a life's properties that grant perks of their own
     How: acceptance: a desert life with a reeve's profession offered Howdy, Sheriff on the second list and another
       life not; a hidden conjunction shown after its book is read
     When: M23, Game
+
+  @OR-6085 @P3 @direction
+  Scenario: Secret conjunctions with qualitative powers
+    Wanted: Secret conjunctions with qualitative powers: about one build in fifty, some from apparently
+      disadvantageous choices (the Winter Queen, the Sightless Astronomer, the Holy Fool, the Gentle Ogre, the Debtor
+      Saint), each a sovereignty, a sense or a rule bent rather than a number; needs senses held per member, a book as
+      a voice and the weather set by an act | the perk design, 1 December (doc/design/direction-2026-12-01-perks.md)
+    Status: open (1 Dec)
+    How: a direction, after OR-6072; each hinted by a thing that teaches
+    When: gamma, Game

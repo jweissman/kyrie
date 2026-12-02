@@ -286,8 +286,8 @@ Feature: Paintings and portraits
   @OR-6083 @P3 @direction
   Scenario: Glyphs for the major perks, and spells drawn by sub-school
     Wanted: Glyphs for the major perks, and spells drawn by sub-school: every major perk a glyph unique among the
-      perks, linked to where it already lives in play; thirty-six new emblems (fourteen arms, three armours, six
-      domains, four perks, nine sub-schools) and two frame rings | the perk design, 1 December
+      perks, linked to where it already lives in play; forty-seven new emblems (fourteen arms, three armours, six
+      domains, five perks, nine sub-schools, ten of the Major Arcana) and two frame rings | the perk design, 1 December
       (doc/design/direction-2026-12-01-perks.md)
     Status: open (1 Dec)
     How: a direction; the perk-map census holds glyph uniqueness; SpellKinds reads a sub-school before its school
