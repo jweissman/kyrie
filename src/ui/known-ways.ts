@@ -38,6 +38,11 @@ type Flags = { clear: boolean; roam: boolean; barred: boolean };
 // not a real speedup), then the one of fewer legs (OR-35). Never through a place the company does not know: a way
 // leads only from somewhere it has been or has been told of.
 export class KnownWays {
+  // Whether the places an aim is about lie only in other hexes than this (Passages.apart): no way the company knows
+  // could be led there while the map is hidden (Undertakings.across).
+  static apart(module: Module, from: string, places: readonly string[]): boolean {
+    return Passages.apart(module, from, places);
+  }
   // Read once a world (and what they read noted wherever they are asked again: see WorldMemo).
   private static readonly read = new WorldMemo<WayInfo[]>();
   // The known ways from each place (see Itineraries.graph).
