@@ -130,6 +130,21 @@ Feature: Fights that cost
     In: a fight that is over
     Test: is held on the frame that ended it, and not told again by a command of the focus
 
+  Scenario: is drawn by it on its card where the registry gives a face, and lettered where it gives none
+    Spec: test/small/fight-foe-plates.test.ts
+    In: a foe's plate on its card
+    Test: is drawn where the registry gives it a face, and lettered where it gives none
+
+  Scenario: is hidden by no rule of the fight's stylesheet
+    Spec: test/small/fight-foe-plates.test.ts
+    In: a foe's plate on its card
+    Test: is hidden by no rule of the fight's stylesheet
+
+  Scenario: is said of no foe once the fight is over
+    Spec: test/small/fight-over-no-intent.test.ts
+    In: a foe's intent
+    Test: is said of no foe once the fight is over
+
   @CP-19 @P1 @requirement
   Scenario: Split from CP-18
     Wanted: Split from CP-18: the first hour's fights on the representative route (the content thread's 3x to 10x,

@@ -26,7 +26,8 @@ describe('foes in their likenesses', () => {
       Company party "You" of 1 at cellar.`);
     expect(f.combat!.foes.every(x => !!x.face)).toBe(true);
     expect(f.combat!.stage).toBe('portraits');
-    // On parchment, the engine's theme for a fight (OR-1493), as the backstage's folio is the Book's.
-    expect(f.combat!.theme).toBe('parchment');
+    // No theme of its own (the owner, 2 December: "Why are we parchment …?"): the fight is drawn in the app's own dark
+    // glass, as every page of play is, never one light leaf in a dark app (it had been the folio's parchment, OR-1493).
+    expect('theme' in f.combat!).toBe(false);
   });
 });

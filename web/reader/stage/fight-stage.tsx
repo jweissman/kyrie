@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import type { Choice } from '../../../src/ui/choice-list';
 import type { CombatantRow } from '../../../src/ui/screen-types';
 import type { ReaderApp } from '../reader-app';
@@ -34,11 +34,17 @@ export class FightStage {
     // Aiming and an open kind are let go whenever the fight moves on, and with Escape.
     useEffect(() => { aim(undefined); open(undefined); }, [combat.round, combat.actorName, combat.exchanges.length]);
     // A level at a time, as Not now and Back are (OR-1561): out of aiming to the kind it was aimed from, then the hand.
+    // Taken before the page's own keys (capture) and kept from them while there is something to put away: Escape had
+    // put the aiming away and opened the game's own page over the fight as well (OR-4480's app.back, 2 December).
     useEffect(() => {
-      const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { if (aiming) { aim(undefined); } else { open(undefined); } } };
-      window.addEventListener('keydown', key);
-      return () => window.removeEventListener('keydown', key);
-    }, [aiming]);
+      const key = (e: KeyboardEvent) => {
+        if (e.key !== 'Escape' || !(aiming || panel)) { return; }
+        e.stopImmediatePropagation();
+        if (aiming) { aim(undefined); } else { open(undefined); }
+      };
+      window.addEventListener('keydown', key, true);
+      return () => window.removeEventListener('keydown', key, true);
+    }, [aiming, panel]);
     const seen = mark?.seen ?? 0, recent = combat.exchanges.filter(e => e.n >= seen);
     // The blows before, quieter, above the last: the middle of the page had been white under one line (Mission 17).
     const earlier = combat.exchanges.filter(e => e.n < seen).slice(-FightStage.kept);
@@ -46,7 +52,18 @@ export class FightStage {
     // Ended, the fight says how, once, above (the owner, 11 November late: "The fight is won" over "The fight is over").
     const turn = combat.outcome ? '' : combat.ours ? `${combat.actorName}’s turn` : `${combat.actorName} acts`;
     Scrolled.useCue(moves, combat); Scrolled.useCue(sides, combat); Scrolled.useCue(told, combat); Scrolled.useCue(field, combat);
-    Scrolled.useHeld(sides, '.ours', combat);
+    // The log at its newest: where the telling scrolls on its own (the field on a wide screen), each blow told and the
+    // fight's end bring its foot into view (the owner's fight of 2 December, looked at to its end: the log had stayed at
+    // round 1, the last blows and what the fight cost under its fold).
+    useLayoutEffect(() => {
+      const el = told.current as HTMLElement | null;
+      if (el && !log && el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflowY !== 'visible') {
+        el.scrollTop = el.scrollHeight;
+      }
+    }, [combat.exchanges.length, combat.outcome, log]);
+    // The side held in view over the hand: the company's cards, or in the field (where the company is a line in the head)
+    // the foes, so that on a phone the hand never stands under a foe cut at the field's fold (the owner, 2 December).
+    Scrolled.useHeld(sides, combat.layout === 'field' ? '.foes' : '.ours', combat);
     // A fight the page never had to ask about (one foregone, fought through by the company's own tactics: BP-01) is
     // told by its end, in a sentence or two, not shown as a fight page.
     if (combat.outcome && (mark?.first ?? true)) { return <FightStage.Told app={app} log={log} show={show} />; }
@@ -54,7 +71,7 @@ export class FightStage {
     // the telling one log, no queue; a heavy blow taken shakes the field once (keyed by the blow, as the Spectrum's).
     const asField = combat.layout === 'field', shake = asField ? FightStage.shaken(combat) : undefined;
     return (
-      <PageFrame.View kind="fight" className={`fight${aiming ? ' aiming' : ''}${combat.stage ? ` ${combat.stage}` : ''}${combat.theme ? ` theme-${combat.theme}` : ''}${asField ? ' layout-field' : ''}`} header={<p className="status"><span>A fight</span><span>Round {Math.max(1, combat.round)}</span>
+      <PageFrame.View kind="fight" className={`fight${aiming ? ' aiming' : ''}${combat.stage ? ` ${combat.stage}` : ''}${asField ? ' layout-field' : ''}`} header={<p className="status"><span>A fight</span><span>Round {Math.max(1, combat.round)}</span>
           <span data-id="place">{Typography.curl(frame.screen.place.name)}</span>
           {asField && <FightStage.Company allies={combat.allies} />}
           {/* Said once: in the beat where it is told whole at the start, not again in the head. */}

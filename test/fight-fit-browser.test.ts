@@ -15,8 +15,8 @@ import { FightFit } from './support/fight-fit';
 // sizes and the owner's, at the Options' Size larger too, and on a phone: every word, card, bar, tag and row inside the
 // window and inside each box that clips it (words cut by a hiding box are a fault, as the window's edge is), every face
 // inside its card, one card's box for foe and friend, no card under the field's fold from 1366 by 650 up, and the
-// field beside the hand's column by the layout's gap, not an empty track; and the fight on the folio, no painting under
-// its cards (OR-4285; the owner: "The tones (parchment) clashes badly").
+// field beside the hand's column by the layout's gap, not an empty track; and the fight in the app's own dark value,
+// the painting held far down under it (the owner, 2 December, after the folio of OR-4285).
 const wide = [[1366, 650], [1536, 730], [1744, 887], [1920, 960], [1280, 800]] as const;
 
 // Read in a browser only (KYRIE_BROWSER): each case says nothing where there is none.
@@ -47,13 +47,20 @@ describe('a fight that fits its window', () => {
     expect([await page.locator('.fight .status .company .member').count(), await page.locator('.fight .foes .fighter').count()])
       .toEqual([company, foes]);
     const faults: string[] = [];
-    // On the folio (OR-4285): no painting under the fight, no light leaf on a dark scene, the cards' words in its ink.
-    const folio = await page.evaluate(() => {
-      const ambient = document.querySelector('.ambient'), card = document.querySelector('.fight .fighter .n b');
-      return { painted: !!ambient && getComputedStyle(ambient).display !== 'none',
-        ink: card ? getComputedStyle(card).color : '' };
+    // In the app's own value (the owner, 2 December: "Why are we parchment …?"; it had been the folio, OR-4285): the
+    // place's painting held far down under the fight, the cards dark glass and their words light, no light leaf in a
+    // dark app.
+    const value = await page.evaluate(() => {
+      const ambient = document.querySelector('.ambient'), card = document.querySelector('.fight .fighter');
+      const lum = (c: string) => { const [r, g, b] = (c.match(/[\d.]+/g) ?? []).map(Number);
+        return Math.round((0.2126 * r! + 0.7152 * g! + 0.0722 * b!) / 2.55); };
+      const held = !ambient || getComputedStyle(ambient).display === 'none'
+        || /brightness\(0\.[0-4]/.test(getComputedStyle(ambient).filter);
+      return { dimmed: held,
+        ground: card ? lum(getComputedStyle(card).backgroundColor) < 25 : false,
+        ink: card ? lum(getComputedStyle(card.querySelector('.n b')!).color) > 70 : false };
     });
-    expect(folio).toEqual({ painted: false, ink: 'rgb(18, 12, 8)' });
+    expect(value).toEqual({ dimmed: true, ground: true, ink: true });
     const look = async (width: number, height: number, size: string) => {
       await page.setViewportSize({ width, height });
       await page.evaluate(s => { document.documentElement.dataset.size = s; }, size);
