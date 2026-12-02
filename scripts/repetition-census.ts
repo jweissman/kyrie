@@ -25,7 +25,11 @@ import { ContinuityCensus } from './continuity-census';
 //             is read from the same runs, so it leaves the gold out too.
 //   told      a line of narration told again, word for word, in the same walk
 //   trips     an expedition (a stretch below ground, from the town and back) whose rooms, foes and finds repeat the
-//             last one's: the share of its rooms, foes and finds the last had too
+//             last one's, and what the world showed in them: the share of its rooms, foes, finds and the lines told
+//             in each room that the last had too. Not rooms alone: the s0 wanderer's second trip down went into four
+//             rooms, three of them the first trip's, and read the same (OR-6903), though the world had news there
+//             (fresh dwellers come in since, said at the way onto the level; the beetles met at the back-stone, with
+//             a blow offered at them): what was shown is the trip as much as where the dice took it
 //   empty     a turn with nothing new: no fact learned, no thing gained, no place first stood in, no fight, no move
 //             in an occasion the company is engaged in (Engagement: a hand of cards, a riddle put). A fight's turns
 //             were counted as something happening from the first; an occasion's are its like, the activity the engine
@@ -39,7 +43,8 @@ export type Player = 'lines' | 'gold' | 'wander';
 export interface Turn { n: number; at: string; four: string[]; aimed?: string[]; chose: string; told: string[];
   fresh: boolean; engaged?: boolean;
   coin: number; rations: number; items: number; below: boolean; fight: boolean }
-export interface Trip { from: number; to: number; rooms: string[]; foes: string[]; finds: string[]; same?: number }
+export interface Trip { from: number; to: number; rooms: string[]; foes: string[]; finds: string[]; shown?: string[];
+  same?: number }
 export interface Walked { walk: string; player: Player; turns: Turn[]; trips: Trip[] }
 export type Ratchet = 'unchosen' | 'longest' | 'told' | 'empty' | 'same';
 export interface Offender { walk: string; label: string; run: number }
@@ -155,13 +160,14 @@ export class RepetitionCensus {
     const out: Trip[] = [];
     let cur: Trip | undefined, items = 0;
     for (const t of turns) {
-      if (t.below && !cur) { cur = { from: t.n, to: t.n, rooms: [], foes: [], finds: [] }; }
+      if (t.below && !cur) { cur = { from: t.n, to: t.n, rooms: [], foes: [], finds: [], shown: [] }; }
       if (!t.below && cur) { out.push(cur); cur = undefined; }
       if (cur) {
         cur.to = t.n;
         if (!cur.rooms.includes(t.at)) { cur.rooms.push(t.at); }
         if (t.fight) { cur.foes.push(t.at); }
         if (t.items > items) { cur.finds.push(t.at); }
+        for (const line of t.told) { if (!cur.shown!.includes(`${t.at}|${line}`)) { cur.shown!.push(`${t.at}|${line}`); } }
       }
       items = t.items;
     }
@@ -169,11 +175,15 @@ export class RepetitionCensus {
     for (const [i, trip] of out.entries()) {
       const last = out[i - 1];
       if (!last) { continue; }
-      const mine = [...trip.rooms, ...trip.foes.map(f => `foe:${f}`), ...trip.finds.map(f => `find:${f}`)];
-      const theirs = new Set([...last.rooms, ...last.foes.map(f => `foe:${f}`), ...last.finds.map(f => `find:${f}`)]);
+      const mine = this.had(trip), theirs = new Set(this.had(last));
       trip.same = mine.length ? mine.filter(x => theirs.has(x)).length / mine.length : 1;
     }
     return out;
+  }
+  // What a trip had: its rooms, foes and finds, and the lines told in each room.
+  private static had(x: Trip): string[] {
+    return [...x.rooms, ...x.foes.map(f => `foe:${f}`), ...x.finds.map(f => `find:${f}`),
+      ...(x.shown ?? []).map(l => `told:${l}`)];
   }
   // The longest run each row of the four stood there unchosen, per walk; the followed aim's own step is no run (its
   // run ends where it is the aim's, as one not in the four).
