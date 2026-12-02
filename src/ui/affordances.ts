@@ -23,7 +23,7 @@ export interface Reading {
   within?: boolean;
   // The places that hold what the aim followed names (its town, its site): a journey there goes toward it.
   holding?: Set<string>;
-  schema: Map<string, string>; args: Map<string, string[]>; speakers: Set<string>;
+  schema: Map<string, string>; args: Map<string, string[]>; speakers: Set<string>; again?: Set<string>; // recalls
   // What each choice's success changes the standing of: the entities its effects name (the rite of rest, the raiser).
   touches?: Map<string, Set<string>>;
   // What the module's author wrote to be done with something here (Change follow "Follow the ruts"): its own act.
@@ -193,7 +193,7 @@ export class Affordances {
     // round (the owner, 9 November). Nor the same question asked again, which changes nothing (OR-416: the man with the
     // black candle asked who he is six times running).
     const open = choices.filter(c => this.command(c) && !c.disabled && (words || !this.risky(c)) && this.kind(c, r) !== 'attack'
-      && !Attending.leaving(c) && r.schema.get(this.command(c) ?? '') !== 'take_leave' && !/_again$/.test(this.command(c)!));
+      && !Attending.leaving(c) && r.schema.get(this.command(c) ?? '') !== 'take_leave' && !r.again?.has(this.command(c)!));
     return open.find(c => c.own && !this.risky(c)) ?? open.find(c => !this.risky(c)) ?? open[0];
   }
   // Someone is led for the question a lead sent the company to ask them (the notice's job: Holgar had been led for the
@@ -350,7 +350,7 @@ export class Affordances {
       ...hand ? [{ why: 'companion' as const, note: `would join you${ChoicePrice.fee(hand)}`, choice: hand }] : [],
       ...cure ? [{ why: 'hurt' as const, note: ChoicePrice.priced(cure), choice: cure }] : [],
       ...sale ? [{ why: 'spoils' as const, note: ChoicePrice.priced(sale), choice: sale }] : [],
-      ...lesson ? [{ why: 'means' as const, choice: lesson, note: `a lesson in ${ChoicePrice.lesson(lesson)}` }] : []];
+      ...lesson ? [{ why: 'means' as const, choice: lesson, note: `a lesson in ${lesson.lesson ?? ''}` }] : []];
   }
   // Whether a place is, or holds, something the aim names, by the world's nesting (never by its id's spelling: the road
   // between Fearnmaere and Brockminster, region__s2_s5_way, had been "in" Fearnmaere, region__s2).
@@ -632,9 +632,9 @@ export class Affordances {
       order: 0, marks: this.marksOf(c, command), ...c.minutes ? { minutes: c.minutes } : {},
       ...this.risky(c) ? { risk: true } : {}, ...c.own ? { own: true } : {}, ...c.teaches ? { teaches: true } : {},
       ...!at.subject && Leaves.chore(command, at.r) ? { chore: true as const } : {},
-      ...command && at.r.done.has(command) ? { known: true } : {},
+      ...command && at.r.done.has(command) ? { known: true } : {}, ...c.disabled ? { barred: true } : {},
+      ...command && at.r.again?.has(command) ? { again: true as const } : {},
       ...at.visited !== undefined ? { visited: at.visited } : {}, ...at.pointed ? { pointed: true } : {},
-      ...c.disabled ? { barred: true } : {},
       ...c.focus ? { holds: Attending.all(c.children ?? []).flatMap(k => k.command ?? []) } : {} };
   }
 }

@@ -69,5 +69,15 @@ describe('the page\'s reads of words', () => {
       expect(moments).not.toContain(gone);
     }
   });
+  // Nor a question asked again by its command's suffix, nor a lesson out of its row's words (OR-5201): each is the
+  // row's own field (Operator.recalls, Act.lesson).
+  it('in the engine, know no question asked again by "_again" and no lesson by a row\'s words', () => {
+    const root = join(import.meta.dir, '../..');
+    const read = ['src/ui/promotion.ts', 'src/ui/affordances.ts', 'src/ui/choice-ids.ts', 'src/ui/choice-price.ts']
+      .map(f => readFileSync(join(root, f), 'utf8')).join('\n');
+    for (const gone of ["endsWith('_again')", '/_again', 'static lesson(', '^Train ']) {
+      expect(read).not.toContain(gone);
+    }
+  });
 });
 

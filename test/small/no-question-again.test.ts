@@ -19,11 +19,18 @@ const scene = (first: string): Scene => ({ subjects: [{ id: 'raiser', kind: 'per
     { id: 'raiser/talk_round', label: 'Talk him round', command: 'talk_round(raiser)', tone: 'person', own: true },
     { id: 'raiser#attack', label: 'Attack', command: 'attack(party,raiser)', tone: 'person' }] }], near: [], far: [],
   you: [] });
-const gentle = (first: string) => Affordances.of(scene(first), screen, reading)
+// again: the question it is, as the language's copy says it (Operator.recalls, the Reading's again: OR-5201), never
+// its command's "_again".
+const gentle = (first: string, again = false) => Affordances.of(scene(first),
+  screen, { ...reading, again: new Set(again ? [first] : []) } as Reading)
   .filter(c => c.kind === 'act' && c.whys.includes('danger')).map(c => c.command);
 describe('a question asked again', () => {
   it('is not the gentle way led with past a danger; the first asking is', () => {
     expect(gentle('raiser_who')).toEqual(['raiser_who']);
-    expect(gentle('raiser_who_again')).toEqual(['talk_round(raiser)']);
+    expect(gentle('raiser_who_again', true)).toEqual(['talk_round(raiser)']);
+  });
+  it('is known by what the engine says it is, not by its command\'s words', () => {
+    expect(gentle('raiser_who_again')).toEqual(['raiser_who_again']);
+    expect(gentle('raiser_who_once_more', true)).toEqual(['talk_round(raiser)']);
   });
 });

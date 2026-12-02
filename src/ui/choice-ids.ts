@@ -18,8 +18,8 @@ export class ChoiceIds {
   static under(id: string, root: string): boolean { return id === root || id.startsWith(`${root}/`); }
   // A topic asked once more: the copy the language makes of it (WorldConstructs.recall, its action named for the
   // topic's with "_again"), said once here as the row's own field for every client (AR-05), never read off a command.
-  static again(action: { id: string; schema?: string; topic?: boolean }): { again?: true } {
-    return action.topic && (action.schema ?? action.id).endsWith('_again') ? { again: true } : {};
+  static again(action: { recalls?: string }): { again?: true } {
+    return action.recalls ? { again: true } : {};
   }
   // The key of a new sibling under that label, among those already there.
   static key(siblings: readonly { label: string }[], label: string): string {

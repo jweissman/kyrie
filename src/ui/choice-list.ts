@@ -37,7 +37,8 @@ export interface Choice {
   // An answer to the question just put; one of the place's own, and one done, not said; a question asked once more
   // (see Act, Act.again).
   // spent: done here with nothing new to give, for now (Spent, OR-6700): drawn in neutral grey by every client.
-  answer?: boolean; own?: boolean; deed?: boolean; again?: true; spent?: true;
+  // lesson: what a lesson teaches, by name (see Act.lesson).
+  answer?: boolean; own?: boolean; deed?: boolean; again?: true; spent?: true; lesson?: string;
   // What it risks, said on it before it is chosen (see Marks).
   marks?: Mark[];
   // The emblem drawn beside its words: a spell's school or domain (see SpellSchools), an icon in ink, never a tone.
@@ -320,7 +321,7 @@ export class ChoiceList {
       ...(a.moves ? { moves: true } : {}), ...(a.teaches ? { teaches: true } : {}),
       ...(a.grave ? { grave: a.grave } : {}), ...(a.answer ? { answer: true } : {}), ...(a.own ? { own: true } : {}),
       ...(a.deed ? { deed: true } : {}), ...(a.again ? { again: true } : {}), ...(a.alone ? { alone: a.alone } : {}),
-      ...(a.folds ? { folds: true } : {}),
+      ...(a.folds ? { folds: true } : {}), ...(a.lesson ? { lesson: a.lesson } : {}),
       ...SpellSchools.field(a.targets), ...a.price ? { priced: { coin: a.price } } : {} };
   }
   // Nothing is held (the owner, 23 November, OR-185: "No long presses"; a night's rest, a camp and a journey had been,

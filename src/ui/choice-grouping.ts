@@ -1,5 +1,5 @@
 import type { ItemCatalog } from '../item-catalog';
-import { NewsFold } from './news-fold';
+import { NewsFold } from './news-fold'; import { Lessons } from './lessons';
 import type { Operator, Predicate, World } from 'kyr-lang';
 import { PurchaseCompare } from './purchase-compare';
 import { PronounWords } from './pronoun-words';
@@ -315,7 +315,7 @@ export class ChoiceGrouping {
       ...(row.by?.length && !context.solo ? { by: row.by } : {}),
       ...(bound.length ? { bound } : {}), ...(action.grave ? { grave: action.grave } : {}),
       ...(action.answers ? { answer: true } : {}), ...ChoiceGrouping.owned(action), ...ChoiceIds.again(action),
-      ...ChoiceGrouping.grounded(action, context) };
+      ...ChoiceGrouping.grounded(action, context), ...Lessons.of(action, context.names) };
     const schema = action.schema ?? action.id, b = action.bindings ?? {}, by = action.speaker;
     ChoiceGrouping.warn(leaf, action, context, choice.name);
     if (action.movement) {

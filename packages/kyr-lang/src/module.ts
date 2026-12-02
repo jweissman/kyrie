@@ -52,6 +52,9 @@ export interface Operator {
   // spoken by someone (Speaker) does not make them so: a dog run down had become "Talk to Admiral" (Fair Weather's
   // friction 14, FWR-14).
   topic?: boolean;
+  // A topic asked once more (WorldConstructs.recall): the question it asks again, by its id. What a client knows a
+  // question asked again by, never its id's suffix (OR-5201).
+  recalls?: string;
   // What is told when it does not come off (a check failed): Otherwise "The goblins laugh at you.".
   otherwise?: string;
   // What cannot be undone by it, said before it is done: the page asks first (Grave "…").

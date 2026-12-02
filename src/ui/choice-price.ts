@@ -16,8 +16,6 @@ export class ChoicePrice {
     const fee = this.coin(c);
     return fee ? `, ${fee}` : '';
   }
-  // What a lesson teaches, out of its row's words ("Train Wenna in Cleave — 20 coin": Cleave).
-  static lesson(c: Choice): string { return c.label.replace(/^Train (\S+ )?(in )?| — .+$/g, ''); }
   // Its price said after it, unless its own words say it already ("Ask Ebba for healing, 2 coin": CL-24).
   static priced(c: Choice): string {
     const fee = this.coin(c), said = !!fee && c.label.endsWith(fee);

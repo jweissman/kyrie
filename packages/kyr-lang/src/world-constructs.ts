@@ -391,7 +391,7 @@ export class WorldConstructs {
     const taught = action.success.every(c => c.kind === 'assert' && WorldConstructs.learnt.has(c.call.name));
     if (!asked.test(name) || (says === undefined && !taught)) { return []; }
     return [{ ...structuredClone(action), ...says === undefined ? {} : { report: says },
-      id: `${action.id}_again`, name: name.replace(asked, '$1 again $2 '),
+      id: `${action.id}_again`, recalls: action.id, name: name.replace(asked, '$1 again $2 '),
       requires: { kind: 'and', left: WorldConstructs.taught(structuredClone(action.requires), action.success),
         right: { kind: 'call', name: `said_${action.id}`, args: [] } }, success: [], failure: [] }];
   }

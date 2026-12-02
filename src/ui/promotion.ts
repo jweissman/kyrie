@@ -15,8 +15,8 @@ export interface Candidate {
   // The page's own id for it (an opener for what is nested under one: a topic under "Talk to Wat").
   choice: string; label: string; command?: string; for?: string; subject?: string; exit?: string;
   kind: Kind; whys: Why[];
-  // Someone the company has not yet met (spoken with, or answered by).
-  unmet?: true;
+  // Someone the company has not yet met (spoken with, or answered by); a question asked once more (Operator.recalls).
+  unmet?: true; again?: true;
   // The reason's words, by reason ("your brother", "the way you came").
   notes?: Partial<Record<Why, string>>;
   // For an opener, the act within it each reason is for, by reason (the topic that teaches, the asking to come along).
@@ -409,7 +409,7 @@ export class Promotion {
     if (c.kind === 'study') { return []; }
     // A question asked once more ("Ask Bask again about …") tells only what was told: never led with, whatever aim it
     // is about (a player following the page had asked a merchant the same rumour a hundred and sixty times).
-    if (c.command && /_again(\(|$)/.test(c.command)) { return []; }
+    if (c.again) { return []; }
     // Someone down, no way on or further in is led, only back, to a light or to a bed: the gold had led on into the
     // embalmers' room with the bard senseless (round 8, N).
     if (s.down && ['way', 'travel', 'step'].includes(c.kind)) {

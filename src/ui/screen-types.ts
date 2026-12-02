@@ -44,6 +44,8 @@ export interface Act {
   // A question asked once more (the language's copy of a topic, its `again`: WorldConstructs.recall), which tells only
   // what was told: drawn spent, never led with (AR-05: it had been known by its command's spelling).
   again?: true;
+  // What a lesson teaches, by name (train_member's lesson, learn_spell's spell): the act's binding, never its words.
+  lesson?: string;
   // How the company knows enough to put it, a topic about something in particular (TopicGrounds, OR-1680): "from the
   // brothers' letter", "Veyas told you"; said on its row, beside its words.
   ground?: string;
