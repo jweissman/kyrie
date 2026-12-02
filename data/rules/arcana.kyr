@@ -8,6 +8,19 @@ Module world_arcana "The arcana: cards that are charms" {
   Initially Assert arcanum(masked_heart). Initially Assert arcanum(horned_bride). Initially Assert arcanum(bonfire).
   Initially Assert arcanum(aphrodite). Initially Assert arcanum(winter).
   Initially Assert arcanum(the_fool).
+  // The rest of the twenty-two Major Arcana (the perks' design, perkdesign-1201): cards as the Fool is, each its
+  // gift and its binding drawback below where built (the catalog's charm.arcanum names the row a half waits on).
+  Initially Assert arcanum(arcanum_magician). Initially Assert arcanum(arcanum_priestess).
+  Initially Assert arcanum(arcanum_empress). Initially Assert arcanum(arcanum_emperor).
+  Initially Assert arcanum(arcanum_hierophant). Initially Assert arcanum(arcanum_lovers).
+  Initially Assert arcanum(arcanum_chariot). Initially Assert arcanum(arcanum_strength).
+  Initially Assert arcanum(arcanum_hermit). Initially Assert arcanum(arcanum_wheel).
+  Initially Assert arcanum(arcanum_justice). Initially Assert arcanum(arcanum_hanged).
+  Initially Assert arcanum(arcanum_death). Initially Assert arcanum(arcanum_temperance).
+  Initially Assert arcanum(arcanum_devil). Initially Assert arcanum(arcanum_tower).
+  Initially Assert arcanum(arcanum_star). Initially Assert arcanum(arcanum_moon).
+  Initially Assert arcanum(arcanum_sun). Initially Assert arcanum(arcanum_judgment).
+  Initially Assert arcanum(arcanum_world).
   Initially Assert blackCard(masked_heart). Initially Assert blackCard(horned_bride). Initially Assert blackCard(bonfire).
   Initially Assert blackCard(aphrodite). Initially Assert blackCard(winter).
   // A company's leader at any table (doc/design/arcana-2026-11-29.md): the card it wears in the charm slot, in play
@@ -219,5 +232,67 @@ Module world_arcana "The arcana: cards that are charms" {
   Rule winter_wakeful when company(?c) and holding(?c, winter) and weary(?c) {
     Retract weary(?c). Set lastSlept(?c) to watch(clock).
   }
+  // ---- The Major Arcana (the perks' design, perkdesign-1201, the Major Arcana): each card carried gives a gift
+  // that is a new verb or a perception, and binds its holder with a drawback that is a rule of the life while it is
+  // held, never a number. Only the cards whose two halves are both written here are dealt at the making (CardDraw);
+  // the rest wait on the rows the catalog names (charm.arcanum.unbuilt).
+  // What a card held gives the company for as long as it is held (a capability granted), and what it renounces (core's
+  // renounced: no act that asks it is offered); each kept apart from what anything else grants or withholds.
+  Relation cardGrants(itemkind, capability). Relation cardWithholds(itemkind, capability).
+  Relation cardGiven(group, capability). Relation cardWithheld(group, capability).
+  Query cardGranting(c: group, a: capability) means holding(c, ?k) and cardGrants(?k, a).
+  Query cardWithholding(c: group, a: capability) means holding(c, ?k) and cardWithholds(?k, a).
+  Rule card_grants when company(?c) and cardGranting(?c, ?a) and not cardGiven(?c, ?a) {
+    Assert granted(?c, ?a). Assert cardGiven(?c, ?a).
+  }
+  Rule card_grant_ends when cardGiven(?c, ?a) and not cardGranting(?c, ?a) { Retract granted(?c, ?a). Retract cardGiven(?c, ?a). }
+  Rule card_withholds when company(?c) and cardWithholding(?c, ?a) and not cardWithheld(?c, ?a) {
+    Assert renounced(?c, ?a). Assert cardWithheld(?c, ?a).
+  }
+  Rule card_withhold_ends when cardWithheld(?c, ?a) and not cardWithholding(?c, ?a) {
+    Retract renounced(?c, ?a). Retract cardWithheld(?c, ?a).
+  }
+  // One the company is bound not to strike first (core's spares), while it has not fallen on the company: under
+  // Strength, a beast (a creature with no speech); under the Hierophant's vow of peace, anyone.
+  Query beast(b: group) means able(b) and not talks(b) and not company(b).
+  Query strengthSpares(c: group, b: group) means holding(c, arcanum_strength) and beast(b).
+  Query vowSpares(c: group, b: group) means holding(c, arcanum_hierophant) and able(b) and not company(b).
+  Query sparing(c: group, b: group) means company(c) and at(c, ?p) and at(b, ?p) and distinct(b, c)
+    and not assails(b, c) and (strengthSpares(c, b) or vowSpares(c, b)).
+  Rule card_spares when sparing(?c, ?b) and not spares(?c, ?b) { Assert spares(?c, ?b). }
+  Rule card_spares_no_more when spares(?c, ?b) and not sparing(?c, ?b) { Retract spares(?c, ?b). }
+  // ---- 0, the Fool: a place is never learnt (been forgotten once it is left: every return is a first coming); its
+  // gift carried is the catalog's (a quality, and a hand laid down for nothing at a card table).
+  Rule fool_forgets when company(?c) and holding(?c, the_fool) and been(?c, ?p) and not at(?c, ?p) { Retract been(?c, ?p). }
+  // ---- II, the High Priestess: she cannot lie (deception renounced: no lie is told). Her gift waits (OR-6239).
+  Initially Assert cardWithholds(arcanum_priestess, deception).
+  // ---- III, the Empress: the company's rations go further, each meal holding it half a day longer (woken by the
+  // meal, as the Horned Bride's hunger is; empressMeal one past the meal brought in). Her drawback waits (OR-6240).
+  Measure empressMeal(group).
+  Rule empress_plenty when company(?c) and holding(?c, arcanum_empress) and eats(?c) and nextMeal(?c) + 1 != empressMeal(?c)
+    { Set empressMeal(?c) to nextMeal(?c) + 73. Set nextMeal(?c) to nextMeal(?c) + 72. }
+  // ---- V, the Hierophant: received at any shrine as one of its own, the observance kept with no offering (the
+  // shrines' own act: data/rules/devotion.kyr's keep_as_kin); bound by a vow of peace (sparing, above).
+  // ---- VIII, Strength: a beast that meets the holder's eyes lets the company be (it tolerates them), and the holder
+  // never strikes first at one (sparing, above).
+  Rule strength_calms when company(?c) and holding(?c, arcanum_strength) and at(?c, ?p) and at(?b, ?p) and beast(?b)
+    and distinct(?b, ?c) and not assails(?b, ?c) and not tolerates(?b, ?c)
+    says "{?b} meets your eyes, and lets you be." { Assert tolerates(?b, ?c). }
+  // ---- IX, the Hermit: alone (no companion in the company), the holder sees what is hidden (perception: an ambusher
+  // is seen before it springs); and no more than two companions walk with the holder: a third who would join is
+  // turned away. Studying at double speed waits (OR-6244).
+  Relation hermitSees(group).
+  Query accompanied(c: group) means memberOf(?m, c) and companion(?m).
+  Rule hermit_alone when company(?c) and holding(?c, arcanum_hermit) and not accompanied(?c) and not hermitSees(?c) {
+    Assert granted(?c, perception). Assert hermitSees(?c).
+  }
+  Rule hermit_joined when hermitSees(?c) and accompanied(?c) { Retract granted(?c, perception). Retract hermitSees(?c). }
+  Rule hermit_put_down when hermitSees(?c) and not holding(?c, arcanum_hermit) { Retract granted(?c, perception). Retract hermitSees(?c). }
+  Rule hermit_apart when company(?c) and holding(?c, arcanum_hermit) and memberOf(?a, ?c) and companion(?a)
+    and memberOf(?b, ?c) and companion(?b) and distinct(?a, ?b) and willing(?r, ?c)
+    says "{?r} sees the two who already walk beside you, and stays behind." { Retract willing(?r, ?c). }
+  // ---- XIX, the Sun: never benighted (sunlight carried into any dark, and what fears the sun fears its holder); and
+  // never unseen (stealth renounced: no act that goes unseen is offered). Lifting fear waits (OR-6254).
+  Initially Assert cardGrants(arcanum_sun, sunlight). Initially Assert cardWithholds(arcanum_sun, stealth).
   Goal false.
 }

@@ -58,6 +58,308 @@ Feature: Belongings with a history
     In: Character › The black cards
     Test: the Bonfire: a fever, it will not be hidden, and it burns in the dark
 
+  Scenario: the Sun: never benighted, and never unseen
+    Spec: test/features/character/the-major-arcana.pin.test.ts
+    In: Character › The Major Arcana
+    Test: the Sun: never benighted, and never unseen
+
+  Scenario: the Hermit: alone, the hidden is seen; and a third companion is turned away
+    Spec: test/features/character/the-major-arcana.pin.test.ts
+    In: Character › The Major Arcana
+    Test: the Hermit: alone, the hidden is seen; and a third companion is turned away
+
+  Scenario: Strength: a beast lets you be, and you never strike first at one
+    Spec: test/features/character/the-major-arcana.pin.test.ts
+    In: Character › The Major Arcana
+    Test: Strength: a beast lets you be, and you never strike first at one
+
+  Scenario: the Hierophant: a shrine kept as kin, with no offering; and a vow of peace
+    Spec: test/features/character/the-major-arcana.pin.test.ts
+    In: Character › The Major Arcana
+    Test: the Hierophant: a shrine kept as kin, with no offering; and a vow of peace
+
+  Scenario: the Fool: lands on their feet, and never learns a place
+    Spec: test/features/character/the-major-arcana.pin.test.ts
+    In: Character › The Major Arcana
+    Test: the Fool: lands on their feet, and never learns a place
+
+  @OR-6237 @P3 @requirement
+  Scenario: The Fool's card holds the first part of its gift; the design's further part waits
+    Wanted: The Fool's card is dealt on what it does today; the design's gift, Blessed Beginnings (a first visit
+      offers one more chance encounter: an Explore… draw, OR-1200's lottery); the card is dealt on the gift it has
+      today (dexterity carried, a hand laid down at a card table) is not built and not said on the card. Wanted: it
+      built in data/rules/arcana.kyr, then said on the card's Gift line, with a fragment case | the tarot-1201
+      builder, 1 December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: a rule of the card, then its words in charm.arcanum.gift
+    When: M22-beta, Game
+
+  @OR-6238 @P3 @requirement
+  Scenario: The Magician's card waits on its engine work and is not dealt
+    Wanted: The Magician's card (data/catalog/items/arcana.json, arcanum_magician) is in the catalog but not dealt at
+      the making: its gift (Any mundane thing you carry stands in for a spell's component or a device's part) and its
+      drawback (Each casting uses up a thing you carry) is not Kyr's yet. The engine it touches: a component's
+      requirement read through the capability; a casting's cost an item (OR-6087). Wanted: the half written in
+      data/rules/arcana.kyr, its charm.arcanum.unbuilt cleared, and a fragment case in
+      test/features/character/the-major-arcana.pin.test.ts showing it change play | the tarot-1201 builder, 1
+      December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6239 @P3 @requirement
+  Scenario: The High Priestess's card waits on its engine work and is not dealt
+    Wanted: The High Priestess's card (data/catalog/items/arcana.json, arcanum_priestess) is in the catalog but not
+      dealt at the making: its gift (You see what is to be learned from the first, and what is withheld shows as
+      withheld) is not Kyr's yet. The engine it touches: Reach knowledge (OR-6073); the grey shade (OR-6087);
+      deception withheld (withheld(company, deception)), pass_off refused. Wanted: the half written in
+      data/rules/arcana.kyr, its charm.arcanum.unbuilt cleared, and a fragment case in
+      test/features/character/the-major-arcana.pin.test.ts showing it change play | the tarot-1201 builder, 1
+      December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6240 @P3 @requirement
+  Scenario: The Empress's card waits on its engine work and is not dealt
+    Wanted: The Empress's card (data/catalog/items/arcana.json, arcanum_empress) is in the catalog but not dealt at
+      the making: its drawback (What you make flourish withers if you are gone from it more than a few days) is not
+      Kyr's yet. The engine it touches: nextMeal pushed half a day at each meal (needs.kyr); a clock on what she
+      tends (OR-6087). Wanted: the half written in data/rules/arcana.kyr, its charm.arcanum.unbuilt cleared, and a
+      fragment case in test/features/character/the-major-arcana.pin.test.ts showing it change play | the tarot-1201
+      builder, 1 December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6241 @P3 @requirement
+  Scenario: The Emperor's card waits on its engine work and is not dealt
+    Wanted: The Emperor's card (data/catalog/items/arcana.json, arcanum_emperor) is in the catalog but not dealt at
+      the making: its gift (Once a day, one order to anyone of lesser station present, and it is obeyed) and its
+      drawback (You can neither take a commoner's work nor ask a favour) is not Kyr's yet. The engine it touches: an
+      act requiring the capability, compared by station (station.kyr); a command point; work_keep and favours
+      refused. Wanted: the half written in data/rules/arcana.kyr, its charm.arcanum.unbuilt cleared, and a fragment
+      case in test/features/character/the-major-arcana.pin.test.ts showing it change play | the tarot-1201 builder, 1
+      December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6242 @P3 @requirement
+  Scenario: The Lovers's card waits on its engine work and is not dealt
+    Wanted: The Lovers's card (data/catalog/items/arcana.json, arcanum_lovers) is in the catalog but not dealt at the
+      making: its gift (One companion shares your hit points and what you know) and its drawback (That companion's
+      death is yours, unless a deed breaks the bond) is not Kyr's yet. The engine it touches: shared hit points
+      between two members (OR-6087); knows shared; death bound to death. Wanted: the half written in
+      data/rules/arcana.kyr, its charm.arcanum.unbuilt cleared, and a fragment case in
+      test/features/character/the-major-arcana.pin.test.ts showing it change play | the tarot-1201 builder, 1
+      December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6243 @P3 @requirement
+  Scenario: The Chariot's card waits on its engine work and is not dealt
+    Wanted: The Chariot's card (data/catalog/items/arcana.json, arcanum_chariot) is in the catalog but not dealt at
+      the making: its gift (Each day travelled without turning back adds one to every check, up to three) and its
+      drawback (A retreat costs the bonus and a day's fatigue) is not Kyr's yet. The engine it touches: a journey's
+      direction kept as a fact; allRolls by it; fatigue (OR-1200). Wanted: the half written in data/rules/arcana.kyr,
+      its charm.arcanum.unbuilt cleared, and a fragment case in test/features/character/the-major-arcana.pin.test.ts
+      showing it change play | the tarot-1201 builder, 1 December (the perks' design, perkdesign-1201, the
+      Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6244 @P3 @requirement
+  Scenario: The Hermit's card holds the first part of its gift; the design's further part waits
+    Wanted: The Hermit's card is dealt on what it does today; the rest of its gift: study at double speed alone
+      (learn_skill time halved, OR-6077) is not built and not said on the card. Wanted: it built in
+      data/rules/arcana.kyr, then said on the card's Gift line, with a fragment case | the tarot-1201 builder, 1
+      December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: a rule of the card, then its words in charm.arcanum.gift
+    When: M22-beta, Game
+
+  @OR-6245 @P3 @requirement
+  Scenario: The Wheel of Fortune's card waits on its engine work and is not dealt
+    Wanted: The Wheel of Fortune's card (data/catalog/items/arcana.json, arcanum_wheel) is in the catalog but not
+      dealt at the making: its gift (Once a day, throw any roll again) and its drawback (Once a day the world throws
+      one of your rolls again, unasked) is not Kyr's yet. The engine it touches: a reroll (OR-6081, as Foretelling);
+      the world's unasked reroll (OR-6087). Wanted: the half written in data/rules/arcana.kyr, its
+      charm.arcanum.unbuilt cleared, and a fragment case in test/features/character/the-major-arcana.pin.test.ts
+      showing it change play | the tarot-1201 builder, 1 December (the perks' design, perkdesign-1201, the
+      Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6246 @P3 @requirement
+  Scenario: Justice's card waits on its engine work and is not dealt
+    Wanted: Justice's card (data/catalog/items/arcana.json, arcanum_justice) is in the catalog but not dealt at the
+      making: its gift (You know a lie when you are told one, and courts heed you) and its drawback (Each wrong you
+      witness is an obligation, or your standing is lost) is not Kyr's yet. The engine it touches: insight against a
+      lie passes; a court's ruling through the capability; an obligation forced, standing's known lost (OR-6087).
+      Wanted: the half written in data/rules/arcana.kyr, its charm.arcanum.unbuilt cleared, and a fragment case in
+      test/features/character/the-major-arcana.pin.test.ts showing it change play | the tarot-1201 builder, 1
+      December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6247 @P3 @requirement
+  Scenario: The Hanged Man's card waits on its engine work and is not dealt
+    Wanted: The Hanged Man's card (data/catalog/items/arcana.json, arcanum_hanged) is in the catalog but not dealt at
+      the making: its gift (You see the reverse of a situation: the second answer to a question, the hidden way out
+      of a place) and its drawback (Rewards come to you only at your next return) is not Kyr's yet. The engine it
+      touches: a talk's second topic and a site's hidden way through the capability; rewards held until the next
+      return (OR-6087). Wanted: the half written in data/rules/arcana.kyr, its charm.arcanum.unbuilt cleared, and a
+      fragment case in test/features/character/the-major-arcana.pin.test.ts showing it change play | the tarot-1201
+      builder, 1 December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6248 @P3 @requirement
+  Scenario: Death's card waits on its engine work and is not dealt
+    Wanted: Death's card (data/catalog/items/arcana.json, arcanum_death) is in the catalog but not dealt at the
+      making: its gift (You speak with the newly dead, and walk among the dead unmolested) and its drawback (You are
+      healed only at a death, a burial or a rite) is not Kyr's yet. The engine it touches: a talk with the newly dead
+      (Psychopomp's act); the undead's intent toward the holder; healing refused but by bury_companion, rites or a
+      death. Wanted: the half written in data/rules/arcana.kyr, its charm.arcanum.unbuilt cleared, and a fragment
+      case in test/features/character/the-major-arcana.pin.test.ts showing it change play | the tarot-1201 builder, 1
+      December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6249 @P3 @requirement
+  Scenario: Temperance's card waits on its engine work and is not dealt
+    Wanted: Temperance's card (data/catalog/items/arcana.json, arcanum_temperance) is in the catalog but not dealt at
+      the making: its gift (Two potions, spells or plans combined into one act) and its drawback (Never more than one
+      of anything at a time) is not Kyr's yet. The engine it touches: an act composed of two (OR-6087); a carry rule
+      of one per kind. Wanted: the half written in data/rules/arcana.kyr, its charm.arcanum.unbuilt cleared, and a
+      fragment case in test/features/character/the-major-arcana.pin.test.ts showing it change play | the tarot-1201
+      builder, 1 December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6250 @P3 @requirement
+  Scenario: The Devil's card waits on its engine work and is not dealt
+    Wanted: The Devil's card (data/catalog/items/arcana.json, arcanum_devil) is in the catalog but not dealt at the
+      making: its gift (A binding pact with anyone: any wish, for any price) and its drawback (Each pact is a black
+      chain; three unpaid claim your soul) is not Kyr's yet. The engine it touches: a pact as an undertaking with its
+      price (OR-3177's bargains); the chain a mark kept; the third a death the world keeps. Wanted: the half written
+      in data/rules/arcana.kyr, its charm.arcanum.unbuilt cleared, and a fragment case in
+      test/features/character/the-major-arcana.pin.test.ts showing it change play | the tarot-1201 builder, 1
+      December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6251 @P3 @requirement
+  Scenario: The Tower's card waits on its engine work and is not dealt
+    Wanted: The Tower's card (data/catalog/items/arcana.json, arcanum_tower) is in the catalog but not dealt at the
+      making: its gift (You break a structure, an oath or an institution outright) and its drawback (What you found
+      falls within a season) is not Kyr's yet. The engine it touches: a world write that removes (a wall, a bond, a
+      guild); a clock on what is founded. Wanted: the half written in data/rules/arcana.kyr, its
+      charm.arcanum.unbuilt cleared, and a fragment case in test/features/character/the-major-arcana.pin.test.ts
+      showing it change play | the tarot-1201 builder, 1 December (the perks' design, perkdesign-1201, the
+      Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6252 @P3 @requirement
+  Scenario: The Star's card waits on its engine work and is not dealt
+    Wanted: The Star's card (data/catalog/items/arcana.json, arcanum_star) is in the catalog but not dealt at the
+      making: its gift (At night under an open sky, the gold always knows the way) and its drawback (By day, indoors
+      or underground, the gold is dimmed) is not Kyr's yet. The engine it touches: Reach undertaking by the hour and
+      the sky (OR-6081); the dimming a shade of gold (OR-6082's family). Wanted: the half written in
+      data/rules/arcana.kyr, its charm.arcanum.unbuilt cleared, and a fragment case in
+      test/features/character/the-major-arcana.pin.test.ts showing it change play | the tarot-1201 builder, 1
+      December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6253 @P3 @requirement
+  Scenario: The Moon's card waits on its engine work and is not dealt
+    Wanted: The Moon's card (data/catalog/items/arcana.json, arcanum_moon) is in the catalog but not dealt at the
+      making: its gift (Sleep shows one true omen of the next day's danger) and its drawback (A moonlit night brings
+      one false row) is not Kyr's yet. The engine it touches: a danger reckoned at rest, said as a believed fact; a
+      false row offered (OR-6087). Wanted: the half written in data/rules/arcana.kyr, its charm.arcanum.unbuilt
+      cleared, and a fragment case in test/features/character/the-major-arcana.pin.test.ts showing it change play |
+      the tarot-1201 builder, 1 December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6254 @P3 @requirement
+  Scenario: The Sun's card holds the first part of its gift; the design's further part waits
+    Wanted: The Sun's card is dealt on what it does today; the rest of its gift: fear lifted from the company is not
+      built and not said on the card. Wanted: it built in data/rules/arcana.kyr, then said on the card's Gift line,
+      with a fragment case | the tarot-1201 builder, 1 December (the perks' design, perkdesign-1201, the Major
+      Arcana)
+    Status: open (1 Dec)
+    How: a rule of the card, then its words in charm.arcanum.gift
+    When: M22-beta, Game
+
+  @OR-6255 @P3 @requirement
+  Scenario: Judgement's card waits on its engine work and is not dealt
+    Wanted: Judgement's card (data/catalog/items/arcana.json, arcanum_judgment) is in the catalog but not dealt at
+      the making: its gift (Once in a life, call back the dead: a companion, an enemy or a lost truth) and its
+      drawback (Every deed of yours is told aloud at the next settlement) is not Kyr's yet. The engine it touches: a
+      raising by the rules, chosen; a fact restored; deeds told (OR-6080). Wanted: the half written in
+      data/rules/arcana.kyr, its charm.arcanum.unbuilt cleared, and a fragment case in
+      test/features/character/the-major-arcana.pin.test.ts showing it change play | the tarot-1201 builder, 1
+      December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6256 @P3 @requirement
+  Scenario: The World's card waits on its engine work and is not dealt
+    Wanted: The World's card (data/catalog/items/arcana.json, arcanum_world) is in the catalog but not dealt at the
+      making: its gift (Finishing any undertaking teaches you a new verb from it, for good) and its drawback (You can
+      never abandon an undertaking once begun) is not Kyr's yet. The engine it touches: a capability granted on an
+      undertaking seen through; abandoning refused. Wanted: the half written in data/rules/arcana.kyr, its
+      charm.arcanum.unbuilt cleared, and a fragment case in test/features/character/the-major-arcana.pin.test.ts
+      showing it change play | the tarot-1201 builder, 1 December (the perks' design, perkdesign-1201, the
+      Major Arcana)
+    Status: open (1 Dec)
+    How: the forbidden Arcana's machinery at a gentler price (core's renounced and spares, arcana.kyr's cardGrants
+      and cardWithholds) where it reaches; the rest blocked by OR-6087 or the row the engine column names
+    When: M22-beta, Game
+
+  @OR-6236 @P2 @direction
+  Scenario: The Hanged Man has no painting of its own
+    Wanted: The Hanged Man has no painting of its own: the design's table names none (a commission), and
+      data/arcana/faces.json keeps the martyr's portrait in its place, marked placeholder, so the draw and the window
+      table draw a painting chosen for another card. Wanted: a painting commissioned for it (a figure hung by one
+      foot, serene), imported to the corpus, and faces.json's hanged face set to it | the tarot-1201 builder, 1
+      December (the perks' design, perkdesign-1201, the Major Arcana)
+    Status: open (1 Dec)
+    How: a commission, the owner's; the face then one field of faces.json
+    When: M22-beta, World
+
   Scenario: offers each card in each of the five tiers on its bearer's page, one card to a tier
     Spec: test/features/character/the-book-tiers.pin.test.ts
     In: Character › A card in the book

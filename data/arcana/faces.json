@@ -5,58 +5,52 @@
    "n": 0,
    "id": "fool",
    "name": "the Fool",
-   "painting": "fool",
+   "painting": "jester",
    "crop": {
-    "x": 0.043,
+    "x": 0.096,
     "y": 0,
-    "w": 0.914,
+    "w": 0.807,
     "h": 1
    },
    "upright": "a step taken without looking, and the ground there after all",
    "reversed": "a step taken without looking, and no ground",
    "effect": "Carried, dexterity +1 (worn, +2). Leading at a table, a hand laid down costs nothing.",
    "built": true,
-   "elsewhere": [
-    "the fool calling's likeness"
-   ]
+   "elsewhere": []
   },
   {
    "n": 1,
    "id": "magician",
    "name": "the Magician",
-   "painting": "magician",
+   "painting": "alchemist",
    "crop": {
-    "x": 0.203,
+    "x": 0.141,
     "y": 0,
-    "w": 0.594,
+    "w": 0.719,
     "h": 1
    },
    "upright": "everything on the table, and the hand quicker than the eye",
    "reversed": "a trick seen for what it is",
    "effect": "Morwen Ashlock's leader: she cheats until she is caught at it, and then plays straight.",
    "built": true,
-   "elsewhere": [
-    "the magician calling's likeness"
-   ]
+   "elsewhere": []
   },
   {
    "n": 2,
    "id": "priestess",
    "name": "the High Priestess",
-   "painting": "priestess",
+   "painting": "aspirant",
    "crop": {
-    "x": 0.066,
+    "x": 0.094,
     "y": 0,
-    "w": 0.869,
+    "w": 0.812,
     "h": 1
    },
    "upright": "what is known and not said",
    "reversed": "a secret kept past its time",
    "effect": "Leading, the opponent's first card is shown before the first trick.",
    "built": false,
-   "elsewhere": [
-    "the priestess calling's likeness"
-   ]
+   "elsewhere": []
   },
   {
    "n": 3,
@@ -81,20 +75,18 @@
    "n": 4,
    "id": "emperor",
    "name": "the Emperor",
-   "painting": "emperor",
+   "painting": "king",
    "crop": {
-    "x": 0.095,
+    "x": 0.026,
     "y": 0,
-    "w": 0.81,
+    "w": 0.948,
     "h": 1
    },
    "upright": "the rule of the table, kept",
    "reversed": "a rule nobody keeps",
    "effect": "Leading, no one at the table may cheat: neither side's cheat can be tried.",
    "built": false,
-   "elsewhere": [
-    "the emperor calling's likeness"
-   ]
+   "elsewhere": []
   },
   {
    "n": 5,
@@ -119,11 +111,11 @@
    "n": 6,
    "id": "lovers",
    "name": "the Lovers",
-   "painting": "lovers",
+   "painting": "hero",
    "crop": {
-    "x": 0.092,
+    "x": 0.226,
     "y": 0,
-    "w": 0.815,
+    "w": 0.548,
     "h": 1
    },
    "upright": "a choice of two, and both wanted",
@@ -187,11 +179,11 @@
    "n": 10,
    "id": "wheel",
    "name": "the Wheel of Fortune",
-   "painting": "fortuna",
+   "painting": "mystic",
    "crop": {
-    "x": 0.013,
+    "x": 0.105,
     "y": 0,
-    "w": 0.975,
+    "w": 0.789,
     "h": 1
    },
    "upright": "the turn of the wheel",
@@ -234,7 +226,8 @@
    "built": false,
    "elsewhere": [
     "the martyr calling's likeness"
-   ]
+   ],
+   "placeholder": true
   },
   {
    "n": 13,
@@ -259,11 +252,11 @@
    "n": 14,
    "id": "temperance",
    "name": "Temperance",
-   "painting": "art",
+   "painting": "scene-nymphaeum",
    "crop": {
-    "x": 0.136,
+    "x": 0.32,
     "y": 0,
-    "w": 0.729,
+    "w": 0.36,
     "h": 1
    },
    "upright": "two things mixed until they are one",
@@ -293,30 +286,28 @@
    "n": 16,
    "id": "tower",
    "name": "the Tower",
-   "painting": "tower",
+   "painting": "bolt",
    "crop": {
-    "x": 0.302,
+    "x": 0.031,
     "y": 0,
-    "w": 0.397,
+    "w": 0.939,
     "h": 1
    },
    "upright": "what was built wrong, struck down",
    "reversed": "the stroke put off",
    "effect": "Leading, the opponent's leader falls at the first trick won.",
    "built": false,
-   "elsewhere": [
-    "a place's painting (data/paintings/scenery.json)"
-   ]
+   "elsewhere": []
   },
   {
    "n": 17,
    "id": "star",
    "name": "the Star",
-   "painting": "star",
+   "painting": "firmament",
    "crop": {
-    "x": 0.287,
+    "x": 0.261,
     "y": 0,
-    "w": 0.426,
+    "w": 0.478,
     "h": 1
    },
    "upright": "a light to steer by after the storm",
@@ -329,39 +320,35 @@
    "n": 18,
    "id": "moon",
    "name": "the Moon",
-   "painting": "moon",
+   "painting": "coven",
    "crop": {
-    "x": 0.254,
+    "x": 0.053,
     "y": 0,
-    "w": 0.492,
+    "w": 0.893,
     "h": 1
    },
    "upright": "a road by night, and things on it",
    "reversed": "the fog lifting",
    "effect": "Leading, no card is seen: no black card is caught, and no cheat is seen by either side.",
    "built": false,
-   "elsewhere": [
-    "a place's painting (data/paintings/scenery.json)"
-   ]
+   "elsewhere": []
   },
   {
    "n": 19,
    "id": "sun",
    "name": "the Sun",
-   "painting": "scene-harbor-dawn",
+   "painting": "dawn",
    "crop": {
-    "x": 0.32,
-    "y": 0,
-    "w": 0.36,
-    "h": 1
+    "x": 0,
+    "y": 0.108,
+    "w": 1,
+    "h": 0.784
    },
    "upright": "plain day",
    "reversed": "a day overcast",
    "effect": "Leading, every play's odds are shown exactly, and every card is played face up.",
    "built": false,
-   "elsewhere": [
-    "a place's painting (data/paintings/scenery.json)"
-   ]
+   "elsewhere": []
   },
   {
    "n": 20,
@@ -384,11 +371,11 @@
    "n": 21,
    "id": "world",
    "name": "the World",
-   "painting": "world",
+   "painting": "astrolabe",
    "crop": {
-    "x": 0.292,
+    "x": 0.24,
     "y": 0,
-    "w": 0.415,
+    "w": 0.519,
     "h": 1
    },
    "upright": "the journey done, and the dance",

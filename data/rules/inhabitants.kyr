@@ -274,7 +274,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     Time 2 minutes.
     Requires able(actor) and company(actor) and at(actor, site) and at(hearers, site) and able(hearers) and talks(hearers)
       and temperament(hearers, ?t) and hears(?t) and not tolerates(hearers, actor) and not assails(hearers, actor)
-      and not routed(hearers) and not spokenTo(hearers, actor).
+      and not routed(hearers) and not spokenTo(hearers, actor) and not renounced(actor, deception).
     Resolve check(actor, deception, dc_fair).
     On success {
       Assert spokenTo(hearers, actor). Assert tolerates(hearers, actor). Retract warned(hearers, actor).

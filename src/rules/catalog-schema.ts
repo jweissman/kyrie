@@ -131,8 +131,10 @@ export interface Ability {
   world?: true;
   unsupported?: Omissions; source?: Source;
 }
+// difficult: why a life of the people is a difficult choice, in a few words ("goblin blood"), which opens the forbidden
+// Arcana to creation's draw (CardDraw; the perks' design, perkdesign-1201).
 export interface Ancestry {
-  name: string; description: string; nameGroup: string; classes: string[]; playable?: boolean;
+  name: string; description: string; nameGroup: string; classes: string[]; playable?: boolean; difficult?: string;
   // How they look, how they live together, how they are built, and when they are grown and old, in words: the
   // encyclopedia's (OR-83). And where they live, how many and in what settlements (demography), how other peoples see
   // them (regard), and what that means for a life begun as one (life): the owner, 27 November, OR-1802.
@@ -253,6 +255,11 @@ export interface Proficiencies { all?: true; kinds?: string[]; weights?: string[
 export interface CharacterClass {
   // What the calling is in the world: who learns it where, and what folk make of it (the encyclopedia's, OR-83).
   life?: string;
+  // An arcane caster's calling (mystical: a card of the Major Arcana is drawn at its making), and its ways that are a
+  // difficult choice, each by why in a few words (the mage's necromancy, the cleric's dark domains), which opens the
+  // forbidden Arcana to the draw
+  // (CardDraw; the perks' design, perkdesign-1201).
+  mystical?: true; difficult?: Record<string, string>;
   // Its page in the encyclopedia (OR-2513): what it is, defined; who becomes one; how folk see them, what they are
   // trusted and feared for; where they gather; and what they are paid. Each a short paragraph in the setting's voice.
   defined?: string; becomes?: string; regard?: string; gather?: string; paid?: string;
@@ -346,9 +353,14 @@ export interface ItemKind {
 }
 // told: what it is said to do in plain words, where it is offered (creation's card step, the reference): its gift
 // carried, its battle technique, its price and its perk (the rules are Kyr's).
+// arcanum: a card of the Major Arcana (the perks' design, perkdesign-1201): its number, its gift and its binding
+// drawback in plain words, the engine's elements it touches, the row each half not yet built waits on (such a card is
+// never dealt: the draw shows nothing that does not hold), and the rows of the design's further facets of it.
 export interface Charm {
   carried: Modifiers; graft?: number; black?: boolean;
   told?: { gift: string; battle?: string; price: string[]; perk: string };
+  arcanum?: { n: number; gift: string; bound: string; touches: string; unbuilt?: { gift?: string; bound?: string };
+    after?: string[] };
 }
 export interface Domain {
   name: string; alignment: 'good' | 'neutral' | 'evil'; description?: string; spellDomain?: string;
