@@ -80,7 +80,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 284 → 285: a scene never told empty after the opening (firstpage2-1201, OR-6602), on the kernel.
 // 285 → 286: the gold at a standoff and with one of the company down (gold2-1202, OR-6020), on the kernel.
 // 286 → 287: the Major Arcana, five cards' gifts and drawbacks (tarot-1201), on the arcana.
-const kept = { horizon: 287, rules: 89 };
+// 287 → 288: a lit light told only where the world holds it lit (keeps-1201, NP-19), on the kernel.
+const kept = { horizon: 288, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
