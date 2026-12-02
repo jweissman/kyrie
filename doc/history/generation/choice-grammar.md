@@ -71,7 +71,7 @@ Missing dimensions generate choices. `terrain=any` is the explicit neutral conte
 
 ## The two small general Deem capabilities
 
-The dependency changes are applied in the sibling Deem checkout and captured in [deem-select.patch](../../generation/deem-select.patch). They do not add a Kyr-specific evaluator or change the expression grammar:
+The dependency changes are applied in the sibling Deem checkout and captured in [deem-select.patch](deem-select.patch). They do not add a Kyr-specific evaluator or change the expression grammar:
 
 - `select(table, group, predicate)` uses the same groups, frequency weights and seeded stream as lookup. Its predicate runs in the active runtime with the candidate bound as `__it`, so contextual functions and nested lookups work. No matching row throws. Legacy `lookup` retains its permissive fallback. Candidate binding also correctly overrides any outer `__it`.
 - `gen(type, parameters)` optionally overrides inherited child context with an object. Existing one-argument behavior is retained. Runtime/setting/trace bindings remain authoritative.

@@ -7,8 +7,8 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 ## The headline
 
 - 1373 Markdown files, 3536 files in all, 253.5 MB;
-- 4 files at the top of doc/; 271 Markdown files in the reference layer (reference folders and the current mission);
-- 544 in the history, 451 in the adventures' records;
+- 4 files at the top of doc/; 270 Markdown files in the reference layer (reference folders and the current mission);
+- 545 in the history, 451 in the adventures' records;
 - 1084 images, 193.3 MB.
 
 ## Every folder
@@ -83,12 +83,12 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;windfall/ | 2 | 2 | 10 KB | adventure record | 2026-11-25 | 0 | 0 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;winnard/ | 2 | 2 | 8 KB | adventure record | 2026-12-01 | 1 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;woadsel/ | 2 | 2 | 10 KB | adventure record | 2026-11-29 | 0 | 0 | 0 |
-| &nbsp;&nbsp;architecture/ | 163 | 247 | 9.7 MB | reference | 2026-12-02 | 127 | 119 | 28 |
+| &nbsp;&nbsp;architecture/ | 162 | 245 | 9.4 MB | reference | 2026-12-02 | 127 | 119 | 28 |
 | &nbsp;&nbsp;&nbsp;&nbsp;mission-21/ | 19 | 39 | 1016 KB | generated, and the SRD rules notes specs cite (the record is in history) | 2026-12-02 | 12 | 9 | 3 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;laboratory/ | 2 | 10 | 392 KB | generated, and the SRD rules notes specs cite (the record is in history) | 2026-11-13 | 1 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rules/ | 9 | 10 | 336 KB | generated, and the SRD rules notes specs cite (the record is in history) | 2026-11-26 | 6 | 7 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;terminal/ | 4 | 14 | 194 KB | generated, and the SRD rules notes specs cite (the record is in history) | 2026-11-14 | 3 | 0 | 1 |
-| &nbsp;&nbsp;&nbsp;&nbsp;mission-22/ | 54 | 88 | 3.9 MB | baselines and goldens (read by specs) | 2026-12-02 | 40 | 78 | 4 |
+| &nbsp;&nbsp;&nbsp;&nbsp;mission-22/ | 54 | 87 | 3.9 MB | baselines and goldens (read by specs) | 2026-12-02 | 40 | 78 | 4 |
 | &nbsp;&nbsp;&nbsp;&nbsp;mission-22-beta/ | 48 | 64 | 1.4 MB | current mission | 2026-12-02 | 23 | 6 | 9 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cold/ | 12 | 15 | 921 KB | current mission | 2026-11-24 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;workbench/ | 1 | 3 | 61 KB | current mission | 2026-11-24 | 0 | 1 | 0 |
@@ -111,7 +111,7 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;reviews/ | 4 | 4 | 146 KB | reference | 2026-12-02 | 2 | 1 | 0 |
 | &nbsp;&nbsp;authoring/ | 22 | 22 | 330 KB | reference | 2026-12-02 | 19 | 9 | 13 |
 | &nbsp;&nbsp;&nbsp;&nbsp;trail/ | 10 | 10 | 50 KB | reference | 2026-11-20 | 0 | 0 | 4 |
-| &nbsp;&nbsp;cold-play/ | 19 | 49 | 1.6 MB | record (cold-play rounds) | 2026-11-29 | 3 | 2 | 2 |
+| &nbsp;&nbsp;cold-play/ | 19 | 49 | 1.6 MB | record (cold-play rounds) | 2026-12-02 | 3 | 2 | 2 |
 | &nbsp;&nbsp;&nbsp;&nbsp;rounds/ | 16 | 46 | 1.6 MB | record (cold-play rounds) | 2026-11-29 | 1 | 1 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-11-28-aim-follower/ | 2 | 5 | 275 KB | record (cold-play rounds) | 2026-11-28 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-11-28-aim-follower-f6/ | 2 | 5 | 249 KB | record (cold-play rounds) | 2026-11-28 | 0 | 0 | 0 |
@@ -130,9 +130,9 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;IV-experience/ | 0 | 25 | 269 KB | register (features as files) | 2026-12-02 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;V-language/ | 0 | 14 | 105 KB | register (features as files) | 2026-12-02 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;VI-platform/ | 0 | 27 | 176 KB | register (features as files) | 2026-12-02 | 2 | 1 | 0 |
-| &nbsp;&nbsp;generation/ | 1 | 8 | 201 KB | reference | 2026-11-05 | 1 | 0 | 6 |
+| &nbsp;&nbsp;generation/ | 1 | 7 | 196 KB | reference | 2026-11-05 | 1 | 0 | 6 |
 | &nbsp;&nbsp;handbook/ | 4 | 5 | 1.5 MB | generated | 2026-12-02 | 4 | 1 | 1 |
-| &nbsp;&nbsp;history/ | 544 | 2179 | 217.2 MB | history | 2026-12-02 | 34 | 38 | 33 |
+| &nbsp;&nbsp;history/ | 545 | 2182 | 217.4 MB | history | 2026-12-02 | 34 | 38 | 33 |
 | &nbsp;&nbsp;&nbsp;&nbsp;activation/ | 50 | 61 | 721 KB | history | 2026-11-24 | 6 | 4 | 3 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;corpus/ | 32 | 32 | 90 KB | history | 2026-11-13 | 2 | 3 | 3 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;modules/ | 3 | 3 | 78 KB | history | 2026-11-13 | 0 | 0 | 2 |
@@ -140,12 +140,12 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;architecture-2026-10/ | 11 | 11 | 109 KB | history | 2026-11-13 | 1 | 0 | 14 |
 | &nbsp;&nbsp;&nbsp;&nbsp;archive/ | 10 | 10 | 129 KB | history | 2026-11-13 | 0 | 0 | 7 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-10-20-kyr-player-experience/ | 8 | 8 | 123 KB | history | 2026-11-13 | 0 | 0 | 3 |
-| &nbsp;&nbsp;&nbsp;&nbsp;design/ | 20 | 20 | 326 KB | history | 2026-11-29 | 6 | 11 | 3 |
-| &nbsp;&nbsp;&nbsp;&nbsp;directions/ | 4 | 4 | 84 KB | history |  | 6 | 0 | 1 |
+| &nbsp;&nbsp;&nbsp;&nbsp;design/ | 20 | 20 | 326 KB | history | 2026-12-02 | 6 | 11 | 3 |
+| &nbsp;&nbsp;&nbsp;&nbsp;directions/ | 4 | 4 | 84 KB | history | 2026-12-02 | 6 | 0 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;findings/ | 3 | 6 | 231 KB | history | 2026-11-13 | 0 | 0 | 6 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;src/ | 0 | 3 | 100 KB | history | 2026-11-13 | 0 | 0 | 3 |
-| &nbsp;&nbsp;&nbsp;&nbsp;generation/ | 5 | 5 | 25 KB | history | 2026-11-13 | 0 | 0 | 3 |
-| &nbsp;&nbsp;&nbsp;&nbsp;missions/ | 305 | 940 | 123.0 MB | history | 2026-12-02 | 6 | 20 | 24 |
+| &nbsp;&nbsp;&nbsp;&nbsp;generation/ | 5 | 6 | 30 KB | history | 2026-11-13 | 0 | 0 | 3 |
+| &nbsp;&nbsp;&nbsp;&nbsp;missions/ | 305 | 941 | 123.0 MB | history | 2026-12-02 | 6 | 20 | 24 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;06/ | 1 | 1 | 6 KB | history | 2026-11-13 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;07/ | 1 | 1 | 10 KB | history | 2026-11-13 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;08/ | 2 | 2 | 34 KB | history | 2026-11-13 | 0 | 0 | 0 |
@@ -162,7 +162,7 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;19/ | 28 | 115 | 17.5 MB | history | 2026-11-13 | 0 | 3 | 7 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20/ | 63 | 130 | 4.6 MB | history | 2026-11-13 | 1 | 0 | 5 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;21/ | 62 | 202 | 61.5 MB | history | 2026-12-02 | 3 | 13 | 4 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;22/ | 64 | 88 | 4.3 MB | history | 2026-12-02 | 0 | 0 | 7 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;22/ | 64 | 89 | 4.3 MB | history | 2026-12-02 | 0 | 0 | 7 |
 | &nbsp;&nbsp;&nbsp;&nbsp;paintings/ | 5 | 5 | 84 KB | history | 2026-11-29 | 1 | 0 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;playtests/ | 84 | 947 | 87.3 MB | history | 2026-11-21 | 4 | 1 | 25 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blind-2026-11-13/ | 1 | 6 | 3.8 MB | history | 2026-11-13 | 0 | 0 | 1 |
@@ -198,7 +198,7 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;systemic-enjoyment-2026-10-30/ | 1 | 1 | 56 KB | history | 2026-11-13 | 0 | 0 | 2 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;validation-2026-10-21/ | 12 | 13 | 87 KB | history | 2026-11-13 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;varrow-2026-10-21/ | 1 | 14 | 1.9 MB | history | 2026-11-13 | 0 | 0 | 0 |
-| &nbsp;&nbsp;&nbsp;&nbsp;reviews/ | 47 | 165 | 5.1 MB | history | 2026-12-02 | 4 | 2 | 19 |
+| &nbsp;&nbsp;&nbsp;&nbsp;reviews/ | 48 | 166 | 5.3 MB | history | 2026-12-02 | 4 | 2 | 19 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assets/ | 0 | 5 | 3.7 MB | history | 2026-12-02 | 0 | 0 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next-phase-independent-review/ | 3 | 115 | 328 KB | history | 2026-11-13 | 0 | 0 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;opportunity-architecture-probes/ | 0 | 1 | 7 KB | history | 2026-12-02 | 0 | 0 | 0 |
