@@ -132,7 +132,7 @@ export interface Ability {
   unsupported?: Omissions; source?: Source;
 }
 // difficult: why a life of the people is a difficult choice, in a few words ("goblin blood"), which opens the forbidden
-// Arcana to creation's draw (CardDraw; the perks' design, perkdesign-1201).
+// Arcana to creation's draw (CardDraw; doc/design/direction-2026-12-01-perks.md).
 export interface Ancestry {
   name: string; description: string; nameGroup: string; classes: string[]; playable?: boolean; difficult?: string;
   // How they look, how they live together, how they are built, and when they are grown and old, in words: the
@@ -258,7 +258,7 @@ export interface CharacterClass {
   // An arcane caster's calling (mystical: a card of the Major Arcana is drawn at its making), and its ways that are a
   // difficult choice, each by why in a few words (the mage's necromancy, the cleric's dark domains), which opens the
   // forbidden Arcana to the draw
-  // (CardDraw; the perks' design, perkdesign-1201).
+  // (CardDraw; doc/design/direction-2026-12-01-perks.md).
   mystical?: true; difficult?: Record<string, string>;
   // Its page in the encyclopedia (OR-2513): what it is, defined; who becomes one; how folk see them, what they are
   // trusted and feared for; where they gather; and what they are paid. Each a short paragraph in the setting's voice.
@@ -353,7 +353,7 @@ export interface ItemKind {
 }
 // told: what it is said to do in plain words, where it is offered (creation's card step, the reference): its gift
 // carried, its battle technique, its price and its perk (the rules are Kyr's).
-// arcanum: a card of the Major Arcana (the perks' design, perkdesign-1201): its number, its gift and its binding
+// arcanum: a card of the Major Arcana (doc/design/direction-2026-12-01-perks.md): its number, its gift and its binding
 // drawback in plain words, the engine's elements it touches, the row each half not yet built waits on (such a card is
 // never dealt: the draw shows nothing that does not hold), and the rows of the design's further facets of it.
 export interface Charm {

@@ -9,7 +9,7 @@ import making from '../../../data/origins/making.json';
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › A card to begin with (the owner, 29
 // November, late, OR-2580; and 1 December, late: "Tarot cards are not for every character … a mystical background
 // may draw an ordinary Major Arcana card if they want one … a forbidden card only after a 'difficult' choice";
-// the perks' design, perkdesign-1201, the Major Arcana; register OR-6087). Where the setting deals cards (data/
+// doc/design/direction-2026-12-01-perks.md, the Major Arcana; register OR-6087). Where the setting deals cards (data/
 // origins/making.json's cards: every drawn country), a card is drawn at the making only by a life that asks it: a
 // mystical life (an arcane caster's calling, a magical trade, by the catalog's flag) among the Major Arcana, and a
 // life with a difficult choice in it (the catalog's explicit list: necromancy, the dark domains, a people, the
