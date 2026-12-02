@@ -5,13 +5,30 @@ import type { Amount } from 'kyr-lang';
 
 export class Expressions {
   private runtime: Deem;
+  private readonly base: string;
+  // A stream of draws for each key it is asked under (see keyed), made when first asked.
+  private readonly streams = new Map<string, Deem>();
   static seed(seed: string): number {
     let hash = 2166136261;
     for (const char of seed) { hash = Math.imul(hash ^ char.charCodeAt(0), 16777619); }
     return hash >>> 0;
   }
   constructor(seed: string) {
+    this.base = seed;
     this.runtime = new Deem({ seed: Expressions.seed(seed), stdlib: FantasyRules.functions });
+    this.streams.set('', this.runtime);
+  }
+  // Draws from here on from the stream of a key (a fight's round and whose turn it is: Battle), each key its own,
+  // seeded by the seed and the key: random draws keyed by stable identity, not one sequential stream (AGENTS.md), so
+  // that what one drawer does never moves another's dice (OR-6302). The empty key is the seed's own stream.
+  keyed(key: string): this {
+    let stream = this.streams.get(key);
+    if (!stream) {
+      stream = new Deem({ seed: Expressions.seed(`${this.base}|${key}`), stdlib: FantasyRules.functions });
+      this.streams.set(key, stream);
+    }
+    this.runtime = stream;
+    return this;
   }
   integer(expression: string, context: Record<string, number> = {}): number {
     const value = this.runtime.evaluate(CastingLevel.expand(expression), context);

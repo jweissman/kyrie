@@ -6,14 +6,15 @@ import { DangerSense } from '../../src/presentation/danger-sense';
 // CB-02, a reckoning that did not match the fight). A lone level-one mage, thief and warrior against one to four rats,
 // each fight played out on the real kernel by the game's own tactics, and the game's word for it beforehand compared
 // with how often the company wins: a fight called deadly is mostly lost, one called slight or fair mostly won, and
-// more rats never read safer; a fight called merely hard is not mostly lost. Tolerances are wide enough for 24
-// seeded fights (about nine in a hundred of noise).
+// more rats never read safer; a fight called merely hard is not mostly lost. Each cell is 120 seeded fights (about four
+// in a hundred of noise): at 24, once a fight's draws were keyed by who draws them (OR-6302), a mage against two rats
+// read 88% won against its forecast's grave, where two hundred fights put it at 77%, under grave's ceiling of 80%.
 const cells: [string, number][] = [['mage', 1], ['mage', 2], ['mage', 3], ['mage', 4], ['thief', 2], ['thief', 3],
   ['thief', 4], ['warrior', 4]];
 const rank = ['slight', 'fair', 'hard', 'grave', 'deadly'];
 const seen = cells.map(([calling, rats]) => ({ calling, rats,
   danger: DangerSense.of(Gauntlet.encounter({ calling, foe: 'rat', count: rats }, 'reckon')).danger,
-  won: Gauntlet.wins({ calling, foe: 'rat', count: rats }, 24) }));
+  won: Gauntlet.wins({ calling, foe: 'rat', count: rats }, 120) }));
 describe('the fight forecast, against the fights it forecasts', () => {
   it('calls deadly or grave what is mostly lost, slight or fair what is mostly won', () => {
     const wrong = seen.filter(s => Gauntlet.contradicts(s.danger, s.won))

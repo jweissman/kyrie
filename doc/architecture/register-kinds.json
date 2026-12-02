@@ -5340,6 +5340,12 @@
    "was": "defect",
    "pri": "P2",
    "why": "29 Nov: OR-96's remainder, 29 November (map-1129): a measure or enrichment wanted, split so that its row closes; no contract broken"
+  },
+  "OR-6302": {
+   "kind": "defect",
+   "was": "requirement",
+   "pri": "P2",
+   "why": "1 Dec (the lead): an observed violation of a claimed contract, the standing ruling that random draws are keyed by stable identity, not one sequential stream (AGENTS.md); filed first as a wanted scenario of fights, it belongs on the buglist"
   }
  },
  "blockedBy": {
