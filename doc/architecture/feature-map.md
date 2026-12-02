@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 153 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 590 pins (559 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 966 live rows, 315 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 153 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 590 pins (559 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 985 live rows, 316 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -138,7 +138,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
-- **Fights that cost** · represented · 23 met · 23 wanted · 24 defects
+- **Fights that cost** · represented · 24 met · 23 wanted · 24 defects
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
@@ -239,7 +239,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Undertakings
 
-- **Aims and the gold thread** · represented · 19 met · 10 wanted · 27 defects
+- **Aims and the gold thread** · represented · 23 met · 10 wanted · 27 defects
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -352,10 +352,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ leads a seer's ward before the way down into a level not seen, and the way once it is raised
   - ✓ leads no ward where nothing new lies on the way, nor for a calling without one
   - requirement OR-2519 P3: The mage's ways read as the catalog's second-person blurbs on its page ("You are skilled in…
-- **Levels and growth** · represented · 2 met · 3 wanted · 0 defects
+- **Levels and growth** · represented · 2 met · 4 wanted · 0 defects
   - ○ a level gained opens a way to talk, climb, decipher or slip past that was shut before
   - requirement OR-1246 P2: Perks of the Atlas's tones earn lenses (a perception perk the look lens, a trade perk a trade…
   - requirement OR-347 P2: Levels and growth: the capability as its pins hold it (a level gained opens a way to talk, climb,…
+  - direction OR-6079 P3: Story points: the near-wish at the top of the points ladder (story, command, action, fatigue):…
 - **Routine in one act** · represented · 2 met · 3 wanted · 0 defects
   - ✓ gathers up a pile of finds in one act, which leads the place and says who carries it
   - ✓ haggles with a trader once, over everything they sell, their trade no longer than their wares
@@ -415,17 +416,31 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **A life from level zero, little trained, to an exceptional figure** · no representative · 0 met · 0 wanted · 0 defects
 - **Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions** · no representative · 0 met · 0 wanted · 0 defects
 - **Skills as competence, abilities as interventions, perks as exceptional openings** · no representative · 0 met · 0 wanted · 0 defects
-- **Combinations of a life's properties that grant perks of their own** · represented · 1 met · 0 wanted · 0 defects
-- **Perks that make possible what was impossible** · represented · 3 met · 4 wanted · 1 defects
+- **Combinations of a life's properties that grant perks of their own** · represented · 1 met · 3 wanted · 0 defects
+  - requirement OR-6071 P2: The start terrain held as a fact of the life: creation's terrain (protocol begin.terrain) is the…
+  - requirement OR-6072 P2: A second list of perks, unlocked by conjunctions: shown beneath the first only when the life…
+  - direction OR-6085 P3: Secret conjunctions with qualitative powers: about one build in fifty, some from apparently…
+- **Perks that make possible what was impossible** · represented · 3 met · 12 wanted · 1 defects
+  - requirement OR-6070 P2: The perk record, and a perk offered at every level: every perk an entry with its tier (micro,…
+  - requirement OR-6073 P2: Each colour perk shows its colour one place further, in act I: a Reach in data/rules/atlas.mercy…
+  - requirement OR-6074 P2: Perks held by weapon kind and armour worn: Perk.weapon holds weight and melee or missile, not…
+  - direction OR-6075 P3: A perk that sets the attribute a skill rests on, or a spell slot: the rule-change attribute perks…
+  - requirement OR-6076 P2: Prices changed by a perk: the trade microperks (T1, S3), No Questions Asked, Pelt Price, Water Is…
+  - direction OR-6077 P3: Acts made quicker by a perk: a journey's leg, a book read, a trap taken, a cave-in dug, a rest…
+  - direction OR-6078 P3: Rations kept by a perk: Woodland Larder, Wa3 and the rations trade-off change what a camp or a…
+  - requirement OR-6081 P2: Perk conditions beyond ground and weapon: the first round of a fight, the foe's kind, size or…
   - direction OR-6096 P2: A lens perk for each Atlas colour (the owner, 1 December: "see the lens even in act I"): a perk…
   - requirement OR-6097 P2: The perk map's gaps (doc/architecture/perk-map.md): a microperk for each profession kind, several…
   - requirement OR-6098 P3: A spell's glyph read from what its Kyr effects do (a conjuration that travels a teleport glyph,…
   - direction OR-6100 P3: An animal affinity perk for each of the 81 species of data/paintings/animals.json, written as one…
-- **Charms with identities and properties of their own, fitted or not** · no representative · 0 met · 0 wanted · 0 defects
+- **Charms with identities and properties of their own, fitted or not** · no representative · 0 met · 2 wanted · 0 defects
+  - direction OR-6086 P3: Forbidden Arcana whose restriction reshapes the life: the Unsheathed Sword (no parley or flight…
+  - direction OR-6087 P3: The Major Arcana's gifts and drawbacks, and the engine work they need: each card a new verb or…
 - **A charm that gives differently in each slot it fits** · no representative · 0 met · 0 wanted · 0 defects
 - **The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions** · represented · 3 met · 0 wanted · 0 defects
 - **Letters, schooling, wealth and standing as different roads to more agency** · no representative · 0 met · 0 wanted · 0 defects
-- **Undertakings done that become Deeds, with their skills, perks, recognition and duties** · represented · 1 met · 0 wanted · 0 defects
+- **Undertakings done that become Deeds, with their skills, perks, recognition and duties** · represented · 1 met · 1 wanted · 0 defects
+  - requirement OR-6080 P2: Deeds as facts of the world, and legends earned by them: deeds are read by the presentation…
 - **Epic growth that brings new kinds of identity or power, not bigger numbers** · no representative · 0 met · 0 wanted · 0 defects
 - **Every power given traced to its source and its terms** · no representative · 0 met · 1 wanted · 0 defects
   - direction OR-3177 P3: Bargains and costs that are not purely material: strange help, dark favours or uncanny power that…
@@ -1029,7 +1044,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2518 P2: press-1128's ember field (turbulence of a few slow waves, the wind's gusts, sparks thrown up as…
   - direction OR-2901 P3: The encyclopedia's other three cards open pages in the frame, as the callings' does: from the…
   - requirement OR-4855 P2: The game's page keeps a Save and quit a browser has no use for: the title's Quit went for that…
-- **Character creation** · represented · 49 met · 16 wanted · 4 defects
+- **Character creation** · represented · 49 met · 17 wanted · 4 defects
   - ✓ asks which black card came into the life's hands, each its face, its price and its gift said plainly
   - ✓ is not asked where the setting offers no card
   - ✓ takes a card, or none, and the card taken is carried from the first
@@ -1089,6 +1104,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2900 P3: The Spectrum's making reads a calling's page as the painted page's book does: on mono a calling…
   - requirement OR-3193 P2: The sky's drift between constellations measured in a browser for its frames (dropped frames, the…
   - direction OR-4003 P3: One unusual gift per sign, a global effect and not a stat bump (the owner's play, 18 November)
+  - direction OR-6084 P3: Constrained starts as perks taken at creation: the Gladiator (the encounter laboratory's first…
 - **A standing chosen at the start: commoner, hero, aristocrat, prince** · represented · 9 met · 6 wanted · 1 defects
   - ✓ buys plate and wears it into the fights, is above hiring on, and meets the house's debt
   - ✓ loses the house's name when the purse is spent past the debt, and can be taken on after
@@ -1105,7 +1121,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-3949 P1: The town's reliable quest-giver and its institutions (anchors-1129) each ask `not lowly(party)` of…
   - direction OR-3950 P2: The creation brief's rare draws (catfolk's, Omniscience, the Knight of faith) placed by the…
   - requirement OR-4573 P2: An aristocrat set out by address takes no heroic calling either: creation makes the aristocrat a…
-- **Openings** · represented · 26 met · 5 wanted · 2 defects
+- **Openings** · represented · 29 met · 5 wanted · 2 defects
   - ✓ keeps the first goal as the opening's note in the log
   - ✓ says no first goal on any page of the opening
   - ✓ fades nothing that informs in: the opening's words, a thing seen through and a level gained come at once
@@ -1172,7 +1188,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 42 met · 34 wanted · 34 defects
+- **Rows, lenses and the frame** · represented · 44 met · 35 wanted · 34 defects
   - ✓ is hinted by the engine, every page of the Book alike
   - ✓ lays the paper under the whole window, no dark table, no glass and no leaf laid on it
   - ✓ sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type
@@ -1357,7 +1373,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 18 met · 21 wanted · 18 defects
+- **Narration** · represented · 18 met · 22 wanted · 19 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1381,6 +1397,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-4570 P1: Every answer a talk shows held to three sentences, not only the first hour's tables:…
   - requirement OR-4790 P2: The rest of the corpus's labels said plainly: 652 labels under data/ (the adventures, the…
   - requirement OR-4791 P2: A gold or blue row's why says why in a few words, not the whole aim again: a row toward the…
+  - direction OR-6082 P3: The story's prism, the one exception to the Atlas's colours: a still, low-chroma hue circle on a…
 - **Voices and dialogue** · represented · 1 met · 4 wanted · 1 defects
   - ○ two people of different callings and peoples answer the same question in distinct registers
   - requirement OR-362 P2: Voices and dialogue: the capability as its pins hold it (two people of different callings and…
@@ -1389,7 +1406,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Pictures
 
-- **Paintings and portraits** · represented · 14 met · 17 wanted · 6 defects
+- **Paintings and portraits** · represented · 14 met · 18 wanted · 6 defects
   - ✓ is the same for the same name, whatever the order of the paintings, and spread among them
   - ✓ keeps everyone's portrait when one is painted later, but whoever it is drawn for
   - ✓ sets out in the face creation showed
@@ -1419,6 +1436,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1094 P2: Portraits whose calling the world never uses: paintings of professions no person of any setting…
   - requirement OR-1095 P2: Which portraits compose well (a clear subject on a dark field): a first measure finds 115 of the…
   - requirement OR-1096 P3: A commission list of callings the corpus lacks, never of named people (the owner: portraits are…
+  - direction OR-6083 P3: Glyphs for the major perks, and spells drawn by sub-school: every major perk a glyph unique among…
 - **Paintings by terrain, subject, season, weather and light** · represented · 1 met · 2 wanted · 0 defects
   - requirement OR-442 P2: Asset metadata and placement interfaces (the direction's §6 and §11, beta case 6): a painting's…
   - direction OR-454 P3: The visual atlas (gamma G5): assets indexed terrain → subject → place or archetype → season →…
@@ -1770,7 +1788,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book) · 0 wanted · 0 defects
 - Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book) · 0 wanted · 0 defects
 - Skills as competence, abilities as interventions, perks as exceptional openings (Character development, charms and the Book) · 0 wanted · 0 defects
-- Charms with identities and properties of their own, fitted or not (Character development, charms and the Book) · 0 wanted · 0 defects
+- Charms with identities and properties of their own, fitted or not (Character development, charms and the Book) · 2 wanted · 0 defects
 - A charm that gives differently in each slot it fits (Character development, charms and the Book) · 0 wanted · 0 defects
 - Letters, schooling, wealth and standing as different roads to more agency (Character development, charms and the Book) · 0 wanted · 0 defects
 - Epic growth that brings new kinds of identity or power, not bigger numbers (Character development, charms and the Book) · 0 wanted · 0 defects
@@ -1936,12 +1954,11 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds) · 0 wanted · 0 defects
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds) · 0 wanted · 0 defects
 
-### Capabilities neither built nor asked for (142)
+### Capabilities neither built nor asked for (141)
 
 - A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book)
 - Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book)
 - Skills as competence, abilities as interventions, perks as exceptional openings (Character development, charms and the Book)
-- Charms with identities and properties of their own, fitted or not (Character development, charms and the Book)
 - A charm that gives differently in each slot it fits (Character development, charms and the Book)
 - Letters, schooling, wealth and standing as different roads to more agency (Character development, charms and the Book)
 - Epic growth that brings new kinds of identity or power, not bigger numbers (Character development, charms and the Book)
@@ -2081,8 +2098,9 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds)
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds)
 
-### Capabilities asked for that no scenario proves (26)
+### Capabilities asked for that no scenario proves (27)
 
+- **Charms with identities and properties of their own, fitted or not** (Character development, charms and the Book): 2 wanted, 0 defects
 - **Every power given traced to its source and its terms** (Character development, charms and the Book): 1 wanted, 0 defects
 - **Cities of the canon, seated by rule** (Settlements): 1 wanted, 0 defects
 - **Learning: colleges, libraries, scholars** (Institutions): 2 wanted, 0 defects
