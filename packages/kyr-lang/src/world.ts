@@ -4,6 +4,7 @@ import { ComputedRelations } from './computed-relations'; import { RelationViews
 import { Asking } from './asking'; import { QueryModes } from './query-modes'; import { Counts } from './counts';
 import { Displaced } from './displaced'; import { FactLineage } from './fact-lineage'; import { Stamps } from './stamps'; import { WorldReads } from './world-reads'; import { DeclaredReads } from './declared-reads';
 import { WorldDiff } from './world-diff';
+import { ForkedMap } from './forked-map';
 
 // Name lookups for a module's signatures. Modules are assembled before execution; a changed signature list
 // (by identity or length) rebuilds the index.
@@ -18,8 +19,8 @@ type Measure = { call: Call; value: number }; type Measured = Exclude<Change, { 
 // number of names, not the number of facts (Mission 15's profile: a country of 130,000 facts copied whole for every
 // change). Calls held by a world are never mutated.
 export class World {
-  private byName: Map<string, Map<string, Call>>;
-  private measuresByName: Map<string, Map<string, Measure>>;
+  private byName: ForkedMap<string, Map<string, Call>>;
+  private measuresByName: ForkedMap<string, Map<string, Measure>>;
   private owned = new Set<string>();
   private ownedMeasures = new Set<string>();
   private count = 0;
@@ -37,14 +38,14 @@ export class World {
   private memoSnapshot?: WorldState;
   private static readonly signatures = new WeakMap<Module, Signatures>();
   constructor(readonly module: Module, state: WorldState = { relations: [], measures: [] }) {
-    this.byName = new Map(); this.measuresByName = new Map();
+    this.byName = new ForkedMap(); this.measuresByName = new ForkedMap();
     for (const call of state.relations) { this.add(World.key(call), World.copy(call)); }
     for (const m of state.measures) { this.put(World.key(m.call), { call: World.copy(m.call), value: m.value }); }
   }
   private static fork(from: World): World {
     const next = Object.create(World.prototype) as World;
     (next as { module: Module }).module = from.module;
-    next.byName = new Map(from.byName); next.measuresByName = new Map(from.measuresByName);
+    next.byName = from.byName.fork(); next.measuresByName = from.measuresByName.fork();
     next.owned = new Set(); next.ownedMeasures = new Set();
     next.count = from.count; next.measureCount = from.measureCount;
     next.stamps = from.stamps.fork(); next.sums = [...from.sums]; next.lineage = from.lineage;

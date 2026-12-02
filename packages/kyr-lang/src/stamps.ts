@@ -1,3 +1,5 @@
+import { ForkedMap } from './forked-map';
+
 // A world's stamps: for each relation or measure name, the stamp of the last write to it, globally unique (so views
 // derived from some names can tell whether those names changed between two worlds of one line); and for each name and
 // first argument, the stamp of the last write to a fact or measure of that name whose first argument is that one
@@ -14,9 +16,10 @@ export class Stamps {
   static readonly mark = '\u0000';
   static readonly second = '\u0001';
   private static writes = 0;
-  private names = new Map<string, number>();
+  private names = new ForkedMap<string, number>();
   // By first argument, and by second.
-  private by: [Map<string, Map<string, number>>, Map<string, Map<string, number>>] = [new Map(), new Map()];
+  private by: [ForkedMap<string, Map<string, number>>, ForkedMap<string, Map<string, number>>] =
+    [new ForkedMap(), new ForkedMap()];
   private owned: [Set<string>, Set<string>] = [new Set(), new Set()];
   // The names written since an earlier stamps of the line (by its serial), while they are few: what two stamps of the
   // line hold differently is read off those (written), not off every name each holds (a watch's rules had compared
@@ -32,7 +35,7 @@ export class Stamps {
   }
   fork(): Stamps {
     const next = new Stamps();
-    next.names = new Map(this.names); next.by = [new Map(this.by[0]), new Map(this.by[1])];
+    next.names = this.names.fork(); next.by = [this.by[0].fork(), this.by[1].fork()];
     next.since = this.since.names.size < Stamps.few ? { from: this.since.from, names: new Set(this.since.names) }
       : { from: this.serial, names: new Set() };
     return next;
