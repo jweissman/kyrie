@@ -17,20 +17,23 @@ export class JoinedCheck {
   private static readonly lists: readonly Listed[] = ['entities', 'kinds', 'relations', 'measures', 'queries', 'rules',
     'observations', 'objectives', 'pursuits', 'initial', 'actions'];
   private static readonly checked = new WeakSet<Module>();
-  // Each module joined to one checked, or to one so joined, by what it was joined to: dropped once it is checked.
-  private static readonly bases = new WeakMap<Module, Module>();
+  // Each module joined to one checked, or to one so joined, by the nearest checked module it was joined from, held
+  // weakly: dropped once it is checked, and a module whose checked base has gone since is checked whole. Held
+  // strongly, and by the chain of modules joined between, a walk that joins at every step and checks at none had kept
+  // every world it joined to its end (OR-7126: the heap a turn keeps 921 -> 1980 KB, from 70ed7edf1).
+  private static readonly bases = new WeakMap<Module, WeakRef<Module>>();
   // Counted, for the ratchet: how many checks were whole, how many of what joined, and the declarations they read
   // (initial facts, actions, rules and observations).
   static readonly counts = { whole: 0, joined: 0, read: 0 };
   static joined(module: Module, base: Module | undefined) {
-    if (base && (this.checked.has(base) || this.bases.has(base))) { this.bases.set(module, base); }
+    const checked = base && (this.checked.has(base) ? base : this.bases.get(base)?.deref());
+    if (checked) { this.bases.set(module, new WeakRef(checked)); }
   }
   // A copy of a module checked (a campaign forked) is checked: what is checked is what it declares.
   static copied(from: Module, to: Module): Module { if (this.checked.has(from)) { this.checked.add(to); } return to; }
   // index: the module's entities by id, kept with them as they were joined (KeyedList), each id once.
   static check(module: Module, world: World, index?: ReadonlyMap<string, Entity>) {
-    let since = this.bases.get(module);
-    while (since && !this.checked.has(since)) { since = this.bases.get(since); }
+    const since = this.bases.get(module)?.deref();
     const joined = since && !CheckedActions.oracle && this.since(module, since);
     if (!joined) { this.whole(module, world); } else {
       this.joinedOnly(module, since!, joined, { world, index: index ?? new Map(module.entities.map(e => [e.id, e])) });
