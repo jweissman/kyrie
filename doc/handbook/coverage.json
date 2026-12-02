@@ -801,7 +801,7 @@
     "faithful": 716,
     "adapted": 432,
     "represented": 4,
-    "kyr": 720,
+    "kyr": 721,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -879,7 +879,7 @@
       "faithful": 16,
       "adapted": 3,
       "represented": 0,
-      "kyr": 82,
+      "kyr": 83,
       "unsupported": 4,
       "unreachable": 0,
       "data-only": 0
@@ -6435,43 +6435,43 @@
    "section": "traits/traits-perk"
   },
   {
-   "id": "trait:mighty",
-   "title": "Mighty",
+   "id": "trait:ox_shouldered",
+   "title": "Ox-Shouldered",
    "status": "kyr",
    "book": "phb",
    "section": "traits/traits-perk"
   },
   {
-   "id": "trait:light_footed",
-   "title": "Light-footed",
+   "id": "trait:light_fingers",
+   "title": "Light Fingers",
    "status": "kyr",
    "book": "phb",
    "section": "traits/traits-perk"
   },
   {
-   "id": "trait:hale",
-   "title": "Hale",
+   "id": "trait:iron_gut",
+   "title": "Iron Gut",
    "status": "kyr",
    "book": "phb",
    "section": "traits/traits-perk"
   },
   {
-   "id": "trait:studious",
-   "title": "Studious",
+   "id": "trait:quick_study",
+   "title": "Quick Study",
    "status": "kyr",
    "book": "phb",
    "section": "traits/traits-perk"
   },
   {
-   "id": "trait:shrewd",
-   "title": "Shrewd",
+   "id": "trait:patient_mind",
+   "title": "Patient",
    "status": "kyr",
    "book": "phb",
    "section": "traits/traits-perk"
   },
   {
-   "id": "trait:winning",
-   "title": "Winning",
+   "id": "trait:bearing",
+   "title": "Bearing",
    "status": "kyr",
    "book": "phb",
    "section": "traits/traits-perk"
@@ -6498,15 +6498,22 @@
    "section": "traits/traits-perk"
   },
   {
-   "id": "trait:unlettered",
-   "title": "Unlettered",
+   "id": "trait:unlettered_cunning",
+   "title": "Unlettered Cunning",
    "status": "kyr",
    "book": "phb",
    "section": "traits/traits-perk"
   },
   {
-   "id": "trait:headstrong",
-   "title": "Headstrong",
+   "id": "trait:single_mind",
+   "title": "Single Mind",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:head_in_the_clouds",
+   "title": "Head in the Clouds",
    "status": "kyr",
    "book": "phb",
    "section": "traits/traits-perk"

@@ -4,7 +4,7 @@ Kyr's capability audit against Orsino, one family of rules at a time. Each famil
 
 | Family | Entries |
 |---|---|
-| Ancestries, callings, backgrounds and formations | 46 faithful, 257 adapted, 474 kyr, 5 not playable, 4 unreachable, 10 orsino data only |
+| Ancestries, callings, backgrounds and formations | 46 faithful, 257 adapted, 475 kyr, 5 not playable, 4 unreachable, 10 orsino data only |
 | Character creation | 9 faithful, 34 adapted, 9 kyr |
 | Progression, feats and high levels | 210 faithful, 49 adapted, 7 kyr, 33 not playable |
 | Action timing, reactions, conditions, costs and targeting | 173 faithful, 35 adapted, 77 kyr, 21 not playable |
@@ -17,7 +17,7 @@ Kyr's capability audit against Orsino, one family of rules at a time. Each famil
 
 ## Ancestries, callings, backgrounds and formations
 
-Entries: 46 faithful, 257 adapted, 474 kyr, 5 not playable, 4 unreachable, 10 orsino data only.
+Entries: 46 faithful, 257 adapted, 475 kyr, 5 not playable, 4 unreachable, 10 orsino data only.
 
 **What Orsino defines.** 25 ancestries (racialModifier, occupationOptions, traits), 7 classes with classModifier gear, gold and proficiencies, 215 backgrounds, 16 party traits recognised from the company's make-up.
 
