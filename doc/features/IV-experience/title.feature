@@ -152,15 +152,10 @@ Feature: The title and Play
     In: Interface › The studio's stab, the prismatic wizard
     Test: moves every part by its opacity and transform alone, which no script beneath it can hold
 
-  @OR-4852 @P1 @defect
   Scenario: cuts to the title whole: nothing of its name, rows or rail rises, fades or comes after another
     Spec: test/features/interface/first-seconds.pin.test.ts
     In: Interface › The first five seconds
     Test: cuts to the title whole: nothing of its name, rows or rail rises, fades or comes after another
-    Status: closed (30 Nov, title-1130): the owner's play, 30 November, night ("I saw options before the rest of the
-      UI faded in … fine to fade the painting from black"): the title's reveal had faded the page up (the frame's
-      arrival) and then raised its name, each row and the book one after another over two seconds, the embers over
-      three; now the stab goes out to the dark and the title is cut to whole, the embers alone coming up behind it
 
   Scenario: fades only the embers up from the dark behind it, and hides the page under the stab
     Spec: test/features/interface/first-seconds.pin.test.ts
