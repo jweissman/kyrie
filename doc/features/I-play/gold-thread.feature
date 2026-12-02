@@ -205,3 +205,10 @@ Feature: Aims and the gold thread
       (test/press-key now looks into the kitchen first) | the red-spec work, 25 Nov
     Status: open (25 Nov)
     When: M22-beta, Game
+
+  @OR-6204 @P2 @requirement
+  Scenario: Promises with terms, and a way to decline or defer one
+    Wanted: Promises with terms, and a way to decline or defer one: no such act is in data/rules | split from US-04
+      (register-1201, 1 Dec); its sources: E58, R4-E top2, BRF-99
+    Status: open (1 Dec, register-1201, split from US-04): as US-04 said it (19 Nov, audit)
+    When: M21, playability
