@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 153 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 590 pins (559 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 984 live rows, 315 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 153 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 590 pins (559 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 985 live rows, 315 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1728,8 +1728,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### World scale
 
-- **Detail realised on approach, never contradicting what was settled from afar** · represented · 1 met · 1 wanted · 0 defects
+- **Detail realised on approach, never contradicting what was settled from afar** · represented · 1 met · 2 wanted · 0 defects
   - requirement OR-3181 P2: Scale-appropriate representation: what matters at a skirmish, a journey leg, a settlement or a…
+  - requirement OR-6680 P1: The way that first brings the company within a hex of placements held back is not the act that…
 - **Cost kept to what is needed as a world grows, ages and fills** · represented · 1 met · 1 wanted · 1 defects
   - requirement OR-3179 P2: Cost scaling with world history, not just current screen: as worlds grow older, wider and more…
 - **Things that neither vanish nor multiply between scenes, hands, storage and modes** · represented · 1 met · 1 wanted · 0 defects
