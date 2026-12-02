@@ -199,3 +199,8 @@ Feature: Openings
     Spec: test/small/road-fight-told.test.ts
     In: a press while a fight waits on the player
     Test: is answered by the fight's question, not refused, and the fight goes on to its end
+
+  Scenario: says each page's words before its rows, in both dresses (OR-6601)
+    Spec: test/hover-holds-browser.test.ts
+    In: the frame holds its rows, and says its words first
+    Test: spectrum: the opening's words before its rows; no row moved by the hand, the first scene and how a new game begins over a game kept

@@ -6,6 +6,7 @@ import type { Press } from '../../src/presentation/press';
 import { Typography } from '../../src/presentation/typography';
 import { OpeningPages, type EnginePage } from '../../src/creation/opening-pages';
 import { PageActs } from './page-acts';
+import { SaidLine } from './said-line';
 
 // A question the title's own dark asks where its rows stood (OR-120, OR-1072, OR-1072): New Game (OpeningPages.begin:
 // Create a character, A new life at once, where a country is kept the World it begins in, and Back), or the game put
@@ -13,7 +14,7 @@ import { PageActs } from './page-acts';
 // question and its rows, drawn as the title's are (ChoiceRow: a mark at the left and the words, one line each, what it
 // is now beside a row that has one), taken at a press (OR-169), unless the engine says it is held (PageRow.press,
 // OR-1975: a new life at once, over a game kept here, which it replaces): then a press reads it, its sentence said under
-// the rows, and a hold takes it. Reached by the keys at once, the first lit. What the row the hand or the keys are on means is said under them in a sentence, never as a second line of the
+// the rows, and a hold takes it. That sentence's room is the longest of them all (SaidLine: OR-6600), so that no row moves as the hand goes over them. Reached by the keys at once, the first lit. What the row the hand or the keys are on means is said under them in a sentence, never as a second line of the
 // row (the owner, 15 November: no row with a subheader); a page with a line of its own says that instead. Escape goes
 // back to the title.
 export class BeginMenu {
@@ -48,7 +49,8 @@ export class BeginMenu {
       {step.report && <div className="ball-report" data-id="ball-report">
         {step.report.map((l, i) => <p key={i}>{l}</p>)}</div>}
       <ul>{rows.map(row => <li key={row.id}><BeginMenu.Row row={row} lit={lit === row.id} consider={consider} /></li>)}</ul>
-      <p className="begin-line" aria-live="polite">{Typography.curl(line)}</p>
+      <SaidLine.View className="begin-line" said={line} all={step.line ? [step.line] : rows.map(r => r.say)}
+        render={Typography.curl} />
     </nav>;
   }
   static Row({ row, lit, consider }: { row: ReturnType<typeof BeginMenu.rows>[number]; lit: boolean;

@@ -617,3 +617,13 @@ Feature: Rows, lenses and the frame
       denser grid, the folk's names first; for a kin start the family name shown before setting out ("Morgran
       *Strakeln*") with a way to write another (no surname in web/reader/creation)
     When: M22
+
+  Scenario: moves no row when the hand comes to one: how a new game begins over a game kept, a life's first step, the first scene, in both dresses at 1280 and 390 (OR-6600)
+    Spec: test/hover-holds-browser.test.ts
+    In: the frame holds its rows, and says its words first
+    Test: painted: the opening's words before its rows; no row moved by the hand, the first scene and how a new game begins over a game kept
+
+  Scenario: no stylesheet rule under the hand, the keys or a considered row lays a box out again (OR-6600)
+    Spec: test/small/hover-holds-layout.test.ts
+    In: a row under the hand or the keys
+    Test: is drawn by ink and ground alone: no state rule lays a box out again
