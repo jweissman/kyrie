@@ -8,6 +8,7 @@ import { AsMeant } from '../../support/as-meant';
 import type { CreatureStore } from '../../../src/creature-store';
 import { GoldenWalk } from '../../support/golden-walk';
 import { TalkWay } from '../../support/talk-way';
+import { Gauntlet } from '../../support/gauntlet';
 
 // The brief's reference journey (BRIEF §3.2; sprint 3), in the supported fixture: Porthalen, Iscoed's first town, and
 // the dungeon under it, grown from its undertown (three ways down, by the corn-store, the churchyard and the quarry,
@@ -146,12 +147,21 @@ describe('the reference journey under Porthalen', () => {
     await walk.play(['~Up to the undercroft']);
     expect(walk.session.campaign.world.one('at', 'party')).toBe('region__s1_u_undercroft');
   }, 300000);
-  it('fought at the first level, the vault\'s keeper kills', async () => {
+  // Read over a hundred fights from where the company stands at its door, by the game's own tactics (as the gate-well's
+  // conger is), not the one the walk would fight: on the dice keyed by who draws them (OR-6302) the walk's own fight
+  // was won, where on the old stream it had killed.
+  it('fought at the first level, the vault\'s keeper can kill', async () => {
     const walk = await Walk.begun();
     await walk.play([...established, ...churchyard]);
     expect(walk.level()).toBe(1);
-    await walk.play(['~Attack the keeper of the vault', 'through']);
-    expect(walk.s.end).toBe(true);
+    const c = walk.session.campaign, read = c.readout;
+    const us = read.partyIds.map(id => read.creatures.find(x => x.id === id)!).filter(x => x.state.hp > 0);
+    const keeper = read.creatures.find(x => x.id === 'region__s1_u_keeper')!;
+    const lost = Array.from({ length: 100 }, (_, i) => Gauntlet.fought(Gauntlet.between(c.catalog, us, [keeper],
+      `keeper-${i}`))).filter(f => !f.won).length;
+    console.log(`the keeper of the vault: ${us.map(x => x.name).join(', ')} lose ${lost} of 100`);
+    // Grave, as it is told at the door ("Could be lost"): not won more than four times in five (Gauntlet.ceiling).
+    expect(lost).toBeGreaterThanOrEqual(20);
   }, 300000);
   it('gone all three ways with care, grows to the second level, the dead\'s book opens the way past the keeper, and what '
     + 'is brought up out of the workings sends the company down again, another way and deeper',
