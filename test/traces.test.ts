@@ -10,6 +10,8 @@ import { Traces, type Kept } from '../src/cli/traces';
 // OR-4703): a creature's gear id holds no slash now (Overlays.gearId: shortbow/small is ..._shortbow_small), which
 // moves the world's key where a small folk's gear is; every event of the replay and of the golden walk, its turns
 // said, rule firings and outcomes, came out the same with only those ids read alike.
+// Re-pinned again, 2 December (integrate-1202): the three provinces placed late (the Candlewood, Ostrel Mere, the
+// Skirl) move the world's key; the replay comes where it came.
 describe('kept traces', () => {
   const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
   for (const file of kept) {
