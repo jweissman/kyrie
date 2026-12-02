@@ -1,6 +1,6 @@
 import { Foreground } from '../../../src/presentation/foreground';
 import { AimSaid } from '../../../src/presentation/aim-said';
-import { useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react';
+import { useRef, type ReactNode } from 'react';
 import type { Glance, Lens, LensAct, Promoted } from '../../../src/presentation/glance-types';
 import type { Choice } from '../../../src/ui/choice-list';
 import { ChoiceIds } from '../../../src/ui/choice-ids';
@@ -33,6 +33,7 @@ import { CompassStage } from './compass-stage';
 import { Look } from '../look';
 import { Signs } from '../../../src/presentation/signs';
 import { PageFrame } from '../page-frame';
+import { HeldPlace } from '../held-place';
 import { PlaceQuestion } from '../../../src/frame/place-question';
 import { FourWords, type FourAt } from '../../../src/frame/four-words';
 import type { Depth } from '../../../src/frame/row-depth';
@@ -120,18 +121,6 @@ export class GlanceStage {
   // cart, and nothing said that it was something to do).
   // The column says when more of it lies below (see Scrolled), and what was just done here is brought into view in it
   // (see Told.Happened).
-  // While an act is under way the telling keeps the height it had, its echo pushing the words down inside it, so
-  // nothing under it moves (M22's third review: the menu had jumped about 32 px as an act was taken, the row sliding
-  // from under the finger).
-  static useHeld(col: RefObject<HTMLDivElement | null>, pending: boolean) {
-    const was = useRef(0);
-    useLayoutEffect(() => {
-      const el = col.current;
-      if (!el) { return; }
-      if (!pending) { el.style.height = ''; el.style.overflow = ''; was.current = el.offsetHeight; return; }
-      if (was.current) { el.style.height = `${was.current}px`; el.style.overflow = 'hidden'; }
-    });
-  }
   // What came of what was just done is told here, a lens on or not: it had been the explorer's pane's to tell (kept),
   // and with the lenses in the scene it was told nowhere (the grave spec's statue broken, and nothing said). Each
   // part as the engine tells it, in its order (SceneTold): a lens on (Go, Look, Wait) has the room, so what is drawn
@@ -142,11 +131,14 @@ export class GlanceStage {
     const col = useRef<HTMLDivElement>(null);
     Scrolled.useCue(col, s.frame);
     Scrolled.useEnd(col, s.frame);
-    GlanceStage.useHeld(col, !!s.pending);
-    const shown = Told.parts(app).filter(p => !(s.exploring && 'rest' in p && p.rest)
+    HeldPlace.use(col, !!s.pending);
+    // While an act is answered its words stand in the telling's place, held at its height (HeldPlace), as the other
+    // stages draw it (at hand, a thing, a pastime): set over the telling they had pushed it under the rows.
+    const working = !!s.pending && !s.exploring;
+    const shown = working ? [] : Told.parts(app).filter(p => !(s.exploring && 'rest' in p && p.rest)
       && !(p.kind === 'setting' && p.look && s.exploring !== 'look'));
     return <div className="told-col" data-region="told" ref={col} {...PageFrame.slot('narrative')}>
-      {s.pending && !s.exploring && <Told.Working pending={{ ...s.pending, stage: s.stage }} />}
+      {working && <Told.Working pending={{ ...s.pending!, stage: s.stage }} />}
       {shown.map((p, i) => <GlanceStage.Part key={i} app={app} part={p} glance={g} ready={ready} />)}
     </div>;
   }

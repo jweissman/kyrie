@@ -190,7 +190,10 @@ export class TalkStage {
     // What is kept in view whole when it comes: a new aim, or something seen through (the moment had been cut through);
     // but never by scrolling the answer's first words out of view (M22's second review, OR-40: Fox's reply to the
     // letter had been pushed off the top, "You know now" and "A new aim" whole beneath it).
-    const from = Math.max(0, lines.map(l => l.kind).lastIndexOf('you'));
+    // Nothing said yet (the talk's first page), nothing is brought to the head: the page opens at its top, the
+    // speaker's name in view (OR-7183: the first line had been scrolled to the window's top edge as if it were what
+    // you said, and "The boy" stood cut at the top at 1280 by 800).
+    const from = lines.map(l => l.kind).lastIndexOf('you');
     const replied = lines.findIndex((l, i) => i > from && ['speech', 'telling', 'event'].includes(l.kind)), last = lines.map((l, i) => l.kind === 'aim'
       || l.ended ? i : -1).reduce((a, b) => Math.max(a, b), -1);
     useLayoutEffect(() => {

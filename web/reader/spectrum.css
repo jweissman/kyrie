@@ -62,7 +62,10 @@
    own bright blue, its cyan being knowledge's), a still half-cell before the words, never their ink. */
 .sure-mark.zx-sure { display: inline-block; width: .5em; height: .5em; margin: 0 .5em 0 0; vertical-align: .1em;
   background: #0000FF; }
-.zx-busy { margin: 1em 0 0; color: var(--zx-bright); }
+/* The act pressed, in the lines' place while it is answered (OR-7183): where the first line stood. */
+.zx-busy { margin: 0 0 1em; line-height: 1.25; color: var(--zx-bright); white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
+.zx-busy:last-child { margin-bottom: 0; }
 /* Names and bars in columns (the fighters, the character's qualities). */
 .zx-gauges { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 1ch; row-gap: 0.5em;
   margin: 1em 0; }
