@@ -162,11 +162,16 @@ describe('Entries: the Gannet\'s Widow, fought (Port Ness)', () => {
     expect(j.holds(k('raided'), 'party')).toBe(false);
     expect(standing(j)).toBeGreaterThanOrEqual(2);
   }, 600000);
+  // Not safe: of a few seeds, some fight takes the whole company, and the raid is not turned. Read over seeds, not
+  // one ('d' had been one such, and on the dice keyed by who draws them, OR-6302, three stood after it).
   it('is not safe: on a bad seed the same fight takes the company', async () => {
-    const j = await onThePier('d');
-    await j.play('Attack');
-    expect(standing(j)).toBe(0);
-    expect(j.holds(k('raidTurned'), 'party')).toBe(false);
+    const lost: string[] = [];
+    for (const seed of ['d', 'e', 'f', 'g', 'h', 'i', 'j', 'k']) {
+      const j = await onThePier(seed);
+      await j.play('Attack');
+      if (standing(j) === 0) { expect(j.holds(k('raidTurned'), 'party')).toBe(false); lost.push(seed); break; }
+    }
+    expect(lost.length).toBe(1);
   }, 600000);
 });
 
