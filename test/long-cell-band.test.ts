@@ -27,5 +27,7 @@ describe('the west-road band', () => {
       }
     }
     expect(outcomes).toEqual(new Set([true, false]));
-  }, 10000);
+    // Four journeys each with a reckoning (the stable reckoning of reckon-1202 plays its trials to a settled verdict):
+    // 10.6 s on CI's runner against 10, so 30 s for this CI-only spec (it is in no push lane).
+  }, 30000);
 });
