@@ -38,6 +38,17 @@ describe('the scene script', () => {
     expect(text).toContain('On discuss { Assert knows(actor, tide_known). }');
     expect(reads(text)).toBe(true);
   });
+  it('reads a guard said as an author says it, [if …] and [unless …], by the condition phrases', () => {
+    const text = kyr('SITUATION berth with ama\n> [if you know tide_known] [unless paid] Ask Ama for a berth\n'
+      + 'AMA. Tomorrow, then.\n');
+    expect(text).toContain('knows(actor, tide_known) and not (paid(actor))');
+    expect(reads(text)).toBe(true);
+    expect(() => kyr('SITUATION berth with ama\n> [if the moon is blue] Ask Ama\nAMA. No.\n'))
+      .toThrow(/no condition phrase reads it/);
+  });
+  it('never reads a condition phrase as an act', () => {
+    expect(kyr('SITUATION berth with ama\n> Pay Ama: She takes it. (paid)\n')).toContain('Assert paid(actor).');
+  });
   it('lowers a choice\'s cost into what it needs, so that it is never offered unaffordable', () => {
     const text = kyr('SITUATION berth with ama\n> Pay Ama for a berth: She takes it. (-15 gold) (paid)\n');
     expect(text).toContain('Requires able(actor) and company(actor) and at(actor, site) and at(ama, site) and '

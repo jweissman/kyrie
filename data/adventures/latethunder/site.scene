@@ -32,35 +32,35 @@ Passage oak_path "the sheep-track to the Rise" is path between long_field and oa
 ---
 // ── The road and the green ────────────────────────────────────────────────────────────────────────────────────────
 SITUATION road-scene at road
-[when true] *The road comes down a long dale between dry-stone walls. A painted board at the bend: BRATTLE. ALL STRANGERS WELCOME. PLEASE DO NOT SLAM. Every gate along it has been hung with a rag on the latch, so that it cannot clack.*
-[when true] *The rooks are quiet in the elms. Nobody tells you they are not allowed to be. The whole dale has the manner of a house where somebody is ill.*
+ *The road comes down a long dale between dry-stone walls. A painted board at the bend: BRATTLE. ALL STRANGERS WELCOME. PLEASE DO NOT SLAM. Every gate along it has been hung with a rag on the latch, so that it cannot clack.*
+ *The rooks are quiet in the elms. Nobody tells you they are not allowed to be. The whole dale has the manner of a house where somebody is ill.*
 ---
 SITUATION green-scene at green
-[when true] *A sloping green with a pump, a bench, and a mill-race running under a plank at the bottom. Washing hangs out in rows. The doors have felt tacked round their frames, and the church bell has a sack tied over its mouth. Above the roofs the Long Field climbs to a dark knuckle of hill with one tree on it.*
-[when day(clock) == 3 and hour(clock) >= 15 and not woolWalled() and not answered(party) and not rungOut(party)] *The wind has stopped. From the top of the field down comes a wall of stillness, and the grass lies over in front of it like hair under a hand. Nobody on the green is speaking. Nobody is hanging out any more washing.*
+ *A sloping green with a pump, a bench, and a mill-race running under a plank at the bottom. Washing hangs out in rows. The doors have felt tacked round their frames, and the church bell has a sack tied over its mouth. Above the roofs the Long Field climbs to a dark knuckle of hill with one tree on it.*
+[if on day 3] [if from 15 o'clock] [unless answered] [unless rungOut] [when not woolWalled()] *The wind has stopped. From the top of the field down comes a wall of stillness, and the grass lies over in front of it like hair under a hand. Nobody on the green is speaking. Nobody is hanging out any more washing.*
 ---
 SITUATION taproom-scene at taproom
-[when true] *A taproom with the floor strewn with rushes an inch thick and every stool footed in rag. A tankard set down here makes no sound at all. On the beams hang cheeses in grey wool bags, and a hand-lettered card says WHISPER, THEN IF NEEDED SHOUT.*
+ *A taproom with the floor strewn with rushes an inch thick and every stool footed in rag. A tankard set down here makes no sound at all. On the beams hang cheeses in grey wool bags, and a hand-lettered card says WHISPER, THEN IF NEEDED SHOUT.*
 ---
 SITUATION mill-scene at mill_floor
-[when true] *A mill gone to bales. Wool stands in stacks to the rafters, grey, greasy, and smelling of a hundred sheep who have been very recently argued with. The great wheel turns outside the wall with the sound of a heart through a pillow.*
+ *A mill gone to bales. Wool stands in stacks to the rafters, grey, greasy, and smelling of a hundred sheep who have been very recently argued with. The great wheel turns outside the wall with the sound of a heart through a pillow.*
 ---
 SITUATION ringing-scene at ringing_chamber
-[when true] *A bare stone chamber and a rope that goes up through a trap. Overhead, under its sack, the great bell hangs like a held breath. The floor shivers faintly even when nothing moves. Scratched on the wall at hand-height, in tallies of five, are eleven years of days.*
+ *A bare stone chamber and a rope that goes up through a trap. Overhead, under its sack, the great bell hangs like a held breath. The floor shivers faintly even when nothing moves. Scratched on the wall at hand-height, in tallies of five, are eleven years of days.*
 ---
 // ── The Long Field ────────────────────────────────────────────────────────────────────────────────────────────────
 SITUATION field-scene at long_field
-[when true] *A field of barley and stubble that climbs for a mile toward a dark hill. Across it, in a single straight line, run small white pegs a stride apart, each with a date written on it in a child's hand. The last peg is a pace in front of something you cannot see.*
-[when day(clock) <= 2 and not woolWalled()] *Above the last peg the barley is standing quite straight and quite still, as in a picture of barley. Below it, the ears dip and rustle. The line between is as sharp as a ruled mark.*
-[when state(wall, built)] *Across the Neck, where the field is narrowest, a bank of grey wool bales stands head-high and forty yards long, bound with rope. On the far side of it nothing moves.*
-[when day(clock) == 3 and hour(clock) >= 15 and not state(wall, built)] *The pegs run out of the barley and stop. The last has no date. Down the length of the field the ground is flattened in a long tongue, every ear laid in one direction, toward the village.*
+ *A field of barley and stubble that climbs for a mile toward a dark hill. Across it, in a single straight line, run small white pegs a stride apart, each with a date written on it in a child's hand. The last peg is a pace in front of something you cannot see.*
+[if by day 2] [when not woolWalled()] *Above the last peg the barley is standing quite straight and quite still, as in a picture of barley. Below it, the ears dip and rustle. The line between is as sharp as a ruled mark.*
+[if wall is built] *Across the Neck, where the field is narrowest, a bank of grey wool bales stands head-high and forty yards long, bound with rope. On the far side of it nothing moves.*
+[if on day 3] [if from 15 o'clock] [unless wall is built] *The pegs run out of the barley and stop. The last has no date. Down the length of the field the ground is flattened in a long tongue, every ear laid in one direction, toward the village.*
 ---
 SITUATION oak-scene at oak
-[when not freed(party)] *The top of Cairn Rise: grass, cairn-stones, and one huge oak split from crown to root. From the sky into its fork stands a bar of white fire, unwavering and thick as a mill-post, with no heat and no flicker and no noise. You cannot hear your own feet on the turf. You cannot hear your own breath.*
+[unless freed] *The top of Cairn Rise: grass, cairn-stones, and one huge oak split from crown to root. From the sky into its fork stands a bar of white fire, unwavering and thick as a mill-post, with no heat and no flicker and no noise. You cannot hear your own feet on the turf. You cannot hear your own breath.*
 ```kyr
 Observe oak_girl at oak when not freed(party) "In the foot of the light, where the bolt meets the oak, a girl hangs in the climb. Fifteen, barefoot, one arm thrown up to the sky and her head back, mouth open on a word, or on a laugh. Her hair is lifted off her shoulders. A cap has gone out of her hand and has been falling for eleven years." teaches bease_held.
 ```
-[when freed(party)] *The bar of light is gone and the oak stands split and dark with the dusk behind it. In the grass at its foot there is a small cap, which has finished falling.*
+[if freed] *The bar of light is gone and the oak stands split and dark with the dusk behind it. In the grass at its foot there is a small cap, which has finished falling.*
 ```kyr
 Discovery thunder_late "The bolt that struck the Hanging Oak at midsummer eleven years ago never sounded: its thunder has walked down the Long Field at the pace of a slow mourner, and will reach Brattle green on the third evening.".
 Discovery bease_held "Bease Mirelow, fifteen, is held in the white bolt that still stands in the Hanging Oak, mid-laugh, as she was when it struck.".

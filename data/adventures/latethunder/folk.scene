@@ -26,13 +26,13 @@ GERT (CONT'D). Bease. Fifteen. She herded the goats on the Rise.
 *Gert turns the clean cup a quarter turn on the bench.*
 GERT. Every evening I stood at the edge of the green and called her down. Down, you weather-hen, tea's on. The whole hill said it back. Coming! Coming! The dale learned it. The rooks do it.
 (learn tea_call)
-> [once] [when knows(actor, tea_call)] Ask Gert why she has not called since
+> [once] [if you know tea_call] Ask Gert why she has not called since
 *She does not answer for a good while.*
 GERT (she says). I was calling. She'd got to the Com- when it came down.
 *Gert studies her own two palms.*
 GERT. It heard me call her. It came for what it heard. I shall not feed it another.
 (learn gert_afraid)
-> [once] [when driceSpoke(party) and knows(actor, words_known) and not gertWilling(party)] Tell Gert, with Drice beside you, that the thunder says 'Coming'
+> [once] [if you know words_known] [when driceSpoke(party) and not gertWilling(party)] Tell Gert, with Drice beside you, that the thunder says 'Coming'
 *Drice has come down the field behind you and stands at the end of the bench with the mallet hanging from his hand.*
 DRICE. It says Coming, Ma. It's said it every morning. I never told you. You'd have stood in its path.
 *Gert Mirelow does not move at all. Then she takes the clean cup off the bench and holds it in her lap in both hands.*
@@ -40,7 +40,7 @@ GERT. Third dusk. I'll want my good shawl.
 (Assert gertWilling(party).)
 ---
 SITUATION gert-persuade with gert
-> [when at(actor, green) and at(gert, green) and knows(actor, words_known) and not driceSpoke(party) and not gertWilling(party)] Tell Gert that you have stood in the front, and it says 'Coming'
+> [if you are at green] [if gert is at green] [if you know words_known] [when not driceSpoke(party) and not gertWilling(party)] Tell Gert that you have stood in the front, and it says 'Coming'
 *You tell it badly, and she lets you.*
 GERT. Say it again.
 *You say it again. She nods once, as at a sum that has come out.*
@@ -69,7 +69,7 @@ EVERT (CONT'D). Hawin went out to the edge in his twentieth year, to hear what t
 *Evert wipes his palms, which changes nothing.*
 EVERT. He heard it. He's heard nothing since. I will not have the dale go the same way. Call me hard after.
 (learn hawin_deaf)
-> [once] [when knows(actor, laugh_known)] Tell Evert a girl is laughing in the edge of it
+> [once] [if you know laugh_known] Tell Evert a girl is laughing in the edge of it
 *He sits down on a bale, slowly.*
 EVERT (CONT'D). A girl laughing.
 *He says it twice, as one tries a foreign word.*
@@ -77,14 +77,14 @@ EVERT. Gert's girl.
 *His face does what flour does not hide.*
 EVERT. Don't tell Gert it is laughing. She will want to stand in front of it.
 (Assert evertDoubts(party).)
-> [once] [when knows(actor, twin_halves) and knows(actor, bease_held)] Tell Evert the wool will bury a girl alive
+> [once] [if you know twin_halves] [if you know bease_held] Tell Evert the wool will bury a girl alive
 EVERT (CONT'D). Say that plainly.
 *You do. Evert Ashgrove turns to the bales he has sheared and sold and carried for thirty years.*
 EVERT. A sound smothered doesn't stop. It lies down inside the wool and goes on.
 *He turns away.*
 EVERT. Find me another thing to put in front of my dam. Bring me better, and the wool stays where it lies.
 (Assert evertDoubts(party).)
-> [once] [when state(wall, pulled)] Ask Evert about the wool across the Neck
+> [once] [if wall is pulled] Ask Evert about the wool across the Neck
 EVERT. You pulled it down. Forty yards of fleece. I dried that.
 *He does not shout, but the flour comes off his sleeves in a little cloud.*
 EVERT. If you are wrong, I shall say so at the funeral.
@@ -113,10 +113,10 @@ HAWIN (CONT'D). Great Tuesday. Cast for a flood, rung for a funeral, hung for go
 *He lays his palm on the wall.*
 HAWIN. She doesn't stop a sound, mind. She takes it in. A struck bell is a sound asked indoors. If a thunder came to her, she would hold it.
 (learn bell_takes)
-> [once] [when knows(actor, bell_takes) and not knows(actor, laugh_known) and not hawinWilling(party)] Ask Hawin to ring Great Tuesday when the thunder comes
+> [once] [if you know bell_takes] [unless you know laugh_known] [when not hawinWilling(party)] Ask Hawin to ring Great Tuesday when the thunder comes
 HAWIN. I ring no bell at a thing I've not seen the face of. Go and put your ear to it. Then tell me what it is.
 (learn hawin_asks)
-> [once] [when knows(actor, bell_takes) and knows(actor, laugh_known) and not hawinWilling(party)] Ask Hawin to ring Great Tuesday when the thunder comes
+> [once] [if you know bell_takes] [if you know laugh_known] [when not hawinWilling(party)] Ask Hawin to ring Great Tuesday when the thunder comes
 HAWIN (CONT'D). A girl.
 *He watches your mouth a second time.*
 HAWIN. Then I'll take the sack off her myself. I shall have to be quick. The bell that takes a thing knocks the ringer down.
@@ -125,7 +125,7 @@ HAWIN. I should like to hear once more with my whole body.
 (Assert hawinWilling(party).)
 ---
 SITUATION ring-bell with hawin
-> [id ring_bell] [when at(actor, ringing_chamber) and at(hawin, ringing_chamber) and hawinWilling(party) and at(front_edge, green) and not answered(party) and not rungOut(party)] Cut the sack from Great Tuesday and ring her into the Hush
+> [id ring_bell] [if you are at ringing_chamber] [if hawin is at ringing_chamber] [if front_edge is at green] [when hawinWilling(party) and not answered(party) and not rungOut(party)] Cut the sack from Great Tuesday and ring her into the Hush
 *Hawin has the rope in both fists, and the sack drops from Great Tuesday's mouth like a shed skin. The stillness comes in through the trap and the floor. The bell strikes her own note, once, on nothing, and the Hush goes into her like water into a jar. The tower hums to its footings. A word is said, high and glad, from far inside it: Coming! Hawin lies on the floor with his arms spread.*
 HAWIN (loudly). Oh. Oh. It is a girl.
 (10 minutes) (Assert rungOut(party).) (Assert freed(party).) (Retract at(front_edge, green).) (bease to green)
@@ -139,7 +139,7 @@ AGAIN:
 *'Bargains in quiet!' whispers Odiot.*
 ---
 SITUATION buy-wax with odiot
-> [when at(actor, taproom) and at(odiot, taproom) and not holding(actor, lt_wax)] Buy a plug of hush-wax from Odiot for 3 coin
+> [if you are at taproom] [if odiot is at taproom] [unless you hold lt_wax] Buy a plug of hush-wax from Odiot for 3 coin
 *Odiot rolls you a plug between thumb and finger, warm, the colour of a candle-end. 'One ear only,' he whispers. 'In both, you stop the sound and never learn what you were spared. Most do. It is my chief difficulty.'*
 (2 minutes) (-3 gold) (+1 lt_wax)
 ---
@@ -154,7 +154,7 @@ ODIOT (delighted to be asked). A remark. The flash is the speaking and the thund
 *He taps the tray.*
 ODIOT. A girl stands in the foot of that light. I lie awake on it.
 (learn twin_halves)
-> [once] [when knows(actor, twin_halves)] Ask Odiot how a sound is put to rest
+> [once] [if you know twin_halves] Ask Odiot how a sound is put to rest
 ODIOT (CONT'D). Three ways, and I sell one of them.
 *He counts them on his plugs.*
 ODIOT. Smother it with wool or felt. That buries a sound alive. It lies there under the wool, remarking. Or take it in. A large vessel with a note of its own. A bell, if you have a bell. Or answer it.
@@ -181,7 +181,7 @@ COSMO (CONT'D). A bell of eleven hundredweight with a note nobody can tune. The 
 *He hears himself, and adjusts.*
 COSMO. The Board counts what a country holds that a lord might want. A bell that takes in a thunder might be sent to a wall with it. I am not wicked. I was never a soldier. A bell is cheaper than a siege.
 (learn ash_wants)
-> [once] [when knows(actor, words_known) and not tarlowSatisfied(party)] Tell Tarlow the thunder is a girl's word
+> [once] [if you know words_known] [when not tarlowSatisfied(party)] Tell Tarlow the thunder is a girl's word
 COSMO TARLOW. A girl.
 *He does not write it down.*
 COSMO. Saying Coming.
@@ -203,12 +203,12 @@ DRICE (CONT'D). Four yards between dawn and dusk. Four more after, if the wind's
 *He taps the last peg with the mallet.*
 DRICE. I've never been wrong. I should like to be wrong once.
 (learn thunder_late)
-> [once] [when not knows(actor, laugh_known)] Ask Drice what he hears at the edge
+> [once] [unless you know laugh_known] Ask Drice what he hears at the edge
 DRICE (CONT'D). I'm not saying.
 *He has gone red to the ears.*
 DRICE. Everybody says it's a roar. It isn't. Put your ear to the front yourself. Then we'll see if you're any good at telling.
 (learn drice_hears)
-> [once] [when knows(actor, laugh_known) and not driceSpoke(party)] Tell Drice you have listened at the edge
+> [once] [if you know laugh_known] [when not driceSpoke(party)] Tell Drice you have listened at the edge
 *He puts down the mallet.*
 DRICE (he says). It's laughing. Go in, and it's a word. I was three. I remember a hill that said it.
 *He swallows.*
@@ -249,7 +249,7 @@ SCENE seat-reflection with hawin
 Entity seat_witness: fact "Hawin Ashgrove will tell Dun Rì that a wall which hears what comes at it needs no bell sent to it.".
 Initially Assert established(seat_witness).
 ```
-> [id seat_reflection] [once] [when knows(actor, floor_listens)] Ask Hawin what Brattle's thunder teaches a king
+> [id seat_reflection] [once] [if you know floor_listens] Ask Hawin what Brattle's thunder teaches a king
 HAWIN (too loud). Listen before you strike. A struck bell answers. A held one only waits.
 *He lays his palm on the stones.*
 HAWIN. Tell Dun Rì the deaf ringer said so.

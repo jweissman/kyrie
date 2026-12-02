@@ -43,3 +43,16 @@ Phrase state(thing: thing, now: state) reads "{thing} is {now}", "{thing} now {n
 Phrase raise(measure: measure, n: integer) reads "{measure} +{n}" { Increase measure() by n. }
 Phrase unflag(who: group, flag: Relation) reads "no longer {flag}", "not {flag}" { Retract flag(who). }
 Phrase flag(who: group, flag: Relation) reads "{flag}" { Assert flag(who). }
+// Conditions, as an author says them in a guard ([if …], [unless …]): a phrase of no act, only a need. Never read as
+// an act (an act's parentheses skip them), and read only in a guard.
+Phrase knowing(who: group, fact: fact) reads "you know {fact}", "known: {fact}" needs knows(who, fact) {}
+Phrase holding(who: group, kind: kind) reads "you hold {kind}", "you carry {kind}" needs holding(who, kind) {}
+Phrase stateOf(thing: thing, now: state) reads "{thing} is {now}" needs state(thing, now) {}
+Phrase present(person: person, here: place) reads "{person} is here" needs at(person, here) {}
+Phrase placed(mover: thing, place: place) reads "{mover} is at {place}", "{mover} at {place}" needs at(mover, place) {}
+Phrase flagged(who: group, flag: Relation) reads "{flag}" needs flag(who) {}
+Phrase here(who: group, place: place) reads "you are at {place}" needs at(who, place) {}
+Phrase onDay(n: integer) reads "on day {n}" needs day(clock) == n {}
+Phrase byDay(n: integer) reads "by day {n}" needs day(clock) <= n {}
+Phrase fromDay(n: integer) reads "from day {n}" needs day(clock) >= n {}
+Phrase fromHour(n: integer) reads "from {n} o'clock" needs hour(clock) >= n {}

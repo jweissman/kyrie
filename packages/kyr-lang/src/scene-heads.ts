@@ -6,7 +6,9 @@ import type { Beat, Seam, ScenePage } from './scene-types';
 // when it holds (a Kyr predicate, or `after <page>`), whether it is said once; and its sluglines (`INT. THE TAPROOM —
 // NIGHT`: the place, and night as dark()). Every condition is Kyr, checked as a Predicate where it is written.
 export interface Head { with?: string; at?: string; heard?: string; when: string[]; once: boolean;
-  after: string[]; aspect?: string; sense?: string; id?: string }
+  after: string[]; aspect?: string; sense?: string; id?: string;
+  // [if …] and [unless …]: conditions said as an author says them, read by the scene's condition phrases.
+  said?: { text: string; not: boolean; line: number }[] }
 export class SceneHeads {
   static read(page: ScenePage, front: Record<string, string>, at: { file: string; names: SceneNames;
     seams: Seam[] }): Head {
@@ -47,11 +49,14 @@ export class SceneHeads {
   static guards(guards: readonly string[], head: Head, file: string, line: number): Head {
     const out: Head = { ...head, when: [...head.when], after: [...head.after] };
     for (const g of guards) {
-      const m = /^(when|as|by|id)\s+(.+)$/.exec(g.trim());
+      const m = /^(when|as|by|id|if|unless)\s+(.+)$/.exec(g.trim());
       if (g.trim() === 'once') { out.once = true; } else if (m?.[1] === 'when') { this.condition(m[2]!, out, file, line); }
+      else if (m?.[1] === 'if' || m?.[1] === 'unless') {
+        out.said = [...out.said ?? [], { text: m[2]!.trim(), not: m[1] === 'unless', line }];
+      }
       else if (m?.[1] === 'as') { out.aspect = m[2]!.trim(); } else if (m?.[1] === 'by') { out.sense = m[2]!.trim(); }
       else if (m?.[1] === 'id' && /^\w+$/.test(m[2]!.trim())) { out.id = m[2]!.trim(); }
-      else { throw new Error(`${file}:${line}: [${g}] is no guard: [when <Kyr>], [once], [as <aspect>], [by <sense>], [id <name>]`); }
+      else { throw new Error(`${file}:${line}: [${g}] is no guard: [when <Kyr>], [if …], [unless …], [once], [as <aspect>], [by <sense>], [id <name>]`); }
     }
     return out;
   }

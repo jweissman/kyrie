@@ -23,12 +23,12 @@ Observe edge_listened near front_edge when tried(front_edge, listening) "You put
 (Retract at(front_edge, long_field).) (front_edge to green)
 ---
 SITUATION step-in-waxed
-> [when not knows(actor, words_known) and ((at(actor, long_field) and at(front_edge, long_field)) or (at(actor, green) and at(front_edge, green)))] Step a yard into the front, wax in one ear, and listen
+> [unless you know words_known] [when ((at(actor, long_field) and at(front_edge, long_field)) or (at(actor, green) and at(front_edge, green)))] Step a yard into the front, wax in one ear, and listen
 *The silence takes you by the whole body, like a river. With one ear stopped the other hears alone, and what it hears is one word, said by a girl in the middle of a laugh. Coming! You come out of the line on your knees, grinning like a fool.*
 (check brawn fair) (an hour) (-1 lt_wax) (learn words_known)
 OTHERWISE:
 *The stillness will not hold you. You come out of it on your own feet, with the wax in your ear and the world humming, and the hour gone. You did not hear a word.*
-> [when not holding(actor, lt_wax) and not knows(actor, words_known) and ((at(actor, long_field) and at(front_edge, long_field)) or (at(actor, green) and at(front_edge, green)))] Step a yard into the front and listen, bare-eared
+> [unless you hold lt_wax] [unless you know words_known] [when ((at(actor, long_field) and at(front_edge, long_field)) or (at(actor, green) and at(front_edge, green)))] Step a yard into the front and listen, bare-eared
 *The silence takes you by the whole body, like a river, and for an hour you hear nothing except, once, from the other side of your own head, a girl's voice in a laugh. Coming! You are taken out by Drice, by the collar, and your ears will not be good until morning.*
 (check brawn hard) (2 hours) (learn words_known)
 OTHERWISE:
@@ -45,14 +45,14 @@ EVENT wall_raised when day(clock) == 3 and hour(clock) >= 12 and state(wall, sta
 (wall is built)
 ---
 SITUATION wall-muttering at long_field
-[when state(wall, built) and dusk3()] *Behind the wool, from very far in, comes a small sound, as of someone saying a word to the inside of a pillow.*
+[if wall is built] [when dusk3()] *Behind the wool, from very far in, comes a small sound, as of someone saying a word to the inside of a pillow.*
 ---
 SITUATION mill-emptied at mill_floor
-[when state(wall, built)] *The mill is half empty. The bales are gone from the rafters and the floor is a swept grey space. Evert sits in it with his hands between his knees.*
+[if wall is built] *The mill is half empty. The bales are gone from the rafters and the floor is a swept grey space. Evert sits in it with his hands between his knees.*
 ---
 // ── The answer ──────────────────────────────────────────────────────────────────────────────────────────────────
 SITUATION call-tea with gert
-> [when at(actor, green) and at(gert, green) and gertWilling(party) and at(front_edge, green) and not answered(party) and not rungOut(party)] Stand with Gert at the edge of the green as she calls
+> [if you are at green] [if gert is at green] [if front_edge is at green] [when gertWilling(party) and not answered(party) and not rungOut(party)] Stand with Gert at the edge of the green as she calls
 *Gert Mirelow stands up and walks to the place where the grass stops being a lawn. She puts both hands to her mouth. 'Down, you weather-hen,' she calls up the dale, in the voice that once fetched a hill. 'Tea's on.'*
 (10 minutes) (Assert answered(party).) (Assert freed(party).) (Retract at(front_edge, green).) (bease to green)
 ---
@@ -62,10 +62,10 @@ EVENT arrival_frees when dusk3() and not woolWalled() and not freed(party) and a
 (freed) (broke) (Retract at(front_edge, green).) (bease to green)
 ---
 SITUATION green-broken at green
-[when broke(party)] *Every window on the green is out. Glass lies in the grass under the washing-lines, and nobody has swept it, because nobody can hear the broom.*
+[if broke] *Every window on the green is out. Glass lies in the grass under the washing-lines, and nobody has swept it, because nobody can hear the broom.*
 ---
 SITUATION mill-broken at mill_floor
-[when broke(party)] *The great wheel hangs cracked on its axle, and the race has gone through the cellar. Evert's wool stands in the wet.*
+[if broke] *The great wheel hangs cracked on its axle, and the race has gone through the cellar. Evert's wool stands in the wet.*
 ---
 // ── Endings ────────────────────────────────────────────────────────────────────────────────────────────────────
 ENDING tea_on: Tea's On when answered(party)

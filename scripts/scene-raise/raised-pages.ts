@@ -48,10 +48,40 @@ export class RaisedPages {
     const acts = RaisedActs.raise(discuss ?? '', 'actor', []);
     page.kyr += acts.kyr;
     const guards = [...kept.has(id!) ? [`[id ${id}]`] : [], ...once ? ['[once]'] : [],
-      ...when!.trim() !== 'true' ? [`[when ${when!.trim()}]`] : []];
+      ...RaisedPages.guards(K.conjuncts(when!.trim()), 'actor')];
     page.lines.push(['>', ...guards, this.label(K.unquote(label!))].join(' '), ...this.prose(K.unquote(says!), names, page),
       ...this.acts(acts.acts));
     return page;
+  }
+  // A condition's parts said as an author says them where a condition phrase reads each (data/rules/scene.mercy:
+  // you know …, you hold …, … is …, … is at …, a flag of whoever acts), the rest kept as Kyr in one [when …].
+  static guards(conds: readonly string[], who: string): string[] {
+    const said: string[] = [], kyr: string[] = [];
+    for (const c of conds.map(x => x.trim()).filter(x => x && x !== 'true')) {
+      const not = /^not\s+(?!\()(.+)$/.exec(c), inner = not ? not[1]!.trim() : c;
+      const text = RaisedPages.phrase(inner, who);
+      if (text) { said.push(`[${not ? 'unless' : 'if'} ${text}]`); } else { kyr.push(c); }
+    }
+    return [...said, ...kyr.length ? [`[when ${kyr.join(' and ')}]`] : []];
+  }
+  private static phrase(c: string, who: string): string | undefined {
+    const knows = new RegExp(`^knows\\(${who}, (\\w+)\\)$`).exec(c);
+    if (knows) { return `you know ${knows[1]}`; }
+    const holds = new RegExp(`^holding\\(${who}, (\\w+)\\)$`).exec(c);
+    if (holds) { return `you hold ${holds[1]}`; }
+    const state = /^state\((\w+), (\w+)\)$/.exec(c);
+    if (state) { return `${state[1]} is ${state[2]}`; }
+    const time = /^(day|hour)\(clock\) (==|<=|>=) (\d+)$/.exec(c);
+    if (time) {
+      const said: Record<string, string> = { 'day==': 'on day', 'day<=': 'by day', 'day>=': 'from day' };
+      if (time[1] === 'hour') { return time[2] === '>=' ? `from ${time[3]} o'clock` : undefined; }
+      return said[`day${time[2]}`] && `${said[`day${time[2]}`]} ${time[3]}`;
+    }
+    const at = /^at\((\w+), (\w+)\)$/.exec(c);
+    if (at && at[1] === who && at[2] !== 'site') { return `you are at ${at[2]}`; }
+    if (at && at[2] !== 'site' && at[1] !== who) { return `${at[1]} is at ${at[2]}`; }
+    const flag = new RegExp(`^(\\w+)\\(${who}\\)$`).exec(c);
+    return flag && !['able', 'company', 'dark'].includes(flag[1]!) ? flag[1] : undefined;
   }
   // A label written bare, or in quotes where it holds what would end a bare one.
   // A time written as an author says it: (an hour), (2 hours), (40 minutes); a bare Time n stays (time n).
@@ -90,7 +120,7 @@ export class RaisedPages {
     page.kyr += success.kyr + failure.kyr;
     const result = get(/^Result ("(?:[^"\\]|\\.)*")\.$/)?.[1];
     const otherwise = get(/^Otherwise ("(?:[^"\\]|\\.)*")\.$/)?.[1];
-    page.lines.push(`>${kept.has(m[1]!) ? ` [id ${m[1]}]` : ''}${guard.length ? ` [when ${guard.join(' and ')}]` : ''}`
+    page.lines.push(`>${kept.has(m[1]!) ? ` [id ${m[1]}]` : ''}${guard.length ? ` ${RaisedPages.guards(guard, 'actor').join(' ')}` : ''}`
       + ` ${this.label(K.unquote(m[2]!))}`,
       ...result ? this.prose(K.unquote(result), names, page) : [],
       ...this.acts([...check ? [`(check ${check[1]} ${check[2]})`] : [], ...time ? [RaisedPages.duration(Number(time[1]), time[2]?.trim())] : [], ...success.acts]),
@@ -113,7 +143,7 @@ export class RaisedPages {
     if (!m) { return undefined; }
     const [, id, place, as, by, when, text] = m;
     const page = this.page(`seen:${place}`, `SITUATION ${id!.replace(/_/g, '-')} at ${place}`, id!);
-    const guards = [`[when ${when!.trim()}]`, ...as ? [`[as ${as.trim().slice(3)}]`] : [], ...by ? [`[by ${by.trim().slice(3)}]`] : []];
+    const guards = [...RaisedPages.guards(K.conjuncts(when!.trim()), 'party'), ...as ? [`[as ${as.trim().slice(3)}]`] : [], ...by ? [`[by ${by.trim().slice(3)}]`] : []];
     page.passages++;
     page.lines.push(`${guards.join(' ')} *${K.unquote(text!)}*`);
     return page;

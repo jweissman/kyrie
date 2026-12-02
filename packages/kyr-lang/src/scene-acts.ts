@@ -37,9 +37,20 @@ export class SceneActs {
     }
     return out;
   }
+  // A condition as an author says it ([if you know …], [unless the wall is built]): the first phrase of no act, only
+  // a need, whose reading the words are and whose holes they fill; undefined where none reads it.
+  static condition(text: string, at: SceneWhere): string | undefined {
+    for (const m of at.phrases.matches(text)) {
+      if (m.phrase.body.trim() || !m.phrase.needs) { continue; }
+      const values = this.values(m, at, '');
+      if (values) { return MercyPhrases.fill(m.phrase, values).needs; }
+    }
+    return undefined;
+  }
   // The first phrase whose reading the words are and whose holes they fill.
   private static phrase(act: SceneAct, at: SceneWhere, told: string) {
     for (const m of at.phrases.matches(act.text)) {
+      if (!m.phrase.body.trim()) { continue; }
       const values = this.values(m, at, told);
       if (values) { return MercyPhrases.fill(m.phrase, values); }
     }
