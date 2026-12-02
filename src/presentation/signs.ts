@@ -23,6 +23,8 @@ export class Signs {
     roused: 'what goes about' };
   // A way to a place with nothing new to give for now (Glance.idle): drawn dim, and said so where nothing dims.
   static readonly idle = 'nothing new';
+  // An act done here with nothing new to give, for now (Spent, OR-6700): drawn grey, and said so where nothing greys.
+  static readonly spent = 'done';
   // A way's bearing in a site (Offers.borne, EX-02): the frontier, not yet taken, its contents unknown; or back to
   // familiar ground, the retreat the company came by or a return to somewhere been (EX-02 tells the two apart from
   // the frontier, not from each other). Signed by direction (in, out), never by colour, and said in a plain word.

@@ -1,0 +1,102 @@
+import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { Candidate } from '../ui/promotion';
+import type { Screen } from '../ui/screen-types';
+import { LedAgain } from './led-again';
+import { LedUnchosen } from './led-unchosen';
+import { VisitedPlaces } from './visited-places';
+
+// What the company has done here and that has nothing new to give, for now (the owner, 1 December, night: "in general
+// we should always show things that you've done/seen/exhausted as grey text; and those options should never make it
+// into the top four", and "certain things don't come back if you've tried them until 5 world days"). Read from what
+// the engine already keeps, the campaign's own history, never a parallel list: an act tried here (a search, a look, a
+// listen, a word put around, a pastime, an author's act) is spent once done here, until the world changes there (any
+// change of the story made while the company stood there, or naming the place) or five world days have passed, when
+// it is fresh again. Which acts rest so is the rules' kinds of trying (tried), and every author's act: a way, a wait,
+// a talk turned to, a trade, a fight and the company's own gear never rest (a way to a place with nothing new is the
+// place's: Glance.idle). The followed aim's own step is never spent (the gold stays continuous to its destination):
+// the reader of a row says so (Glance, PlaceQuestion).
+// Per place: each command done there, by the turn it was done at and the place's changes then; and the place's
+// changes so far.
+interface Done { at: number; mark: number }
+interface Read { actor: string; read: number; last?: CampaignEvent; at: Map<string, string>;
+  done: Map<string, Map<string, Done>>; marks: Map<string, number> }
+export class Spent {
+  // Five world days, in turns of ten minutes.
+  static readonly days = 5;
+  static readonly turns = Spent.days * 144;
+  // The rules' kinds of trying (data/rules): looking and searching, listening and prodding, a word put about, a
+  // pastime. Every author's act (a region's, an origin's) rests too; the rules' others (ways, waits, talk, trade,
+  // fights, gear) never do.
+  static readonly tried = new Set(['search', 'look_closely', 'examine', 'listen', 'prod', 'push', 'pry', 'look_down',
+    'read_feeling', 'read_item', 'watch_sky', 'pet', 'gather', 'ask', 'tell', 'sing_supper', 'experiment', 'appraise',
+    'appraise_beyond', 'draw_out']);
+  private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
+  // Whether an act of this command rests once tried: one of the rules' kinds of trying, or an author's own.
+  static rests(command: string): boolean {
+    const schema = command.split('(')[0]!;
+    return this.tried.has(schema) || /^[a-z0-9]+__/.test(schema);
+  }
+  // The commands spent where the company stands, now (the turn: Screen.elapsed).
+  static here(campaign: Campaign, now: number): Set<string> {
+    const r = this.of(campaign), here = r.at.get(r.actor);
+    if (!here) { return new Set(); }
+    const mark = r.marks.get(here) ?? 0;
+    return new Set([...r.done.get(here) ?? []].filter(([, d]) => d.mark === mark && now - d.at < this.turns)
+      .map(([command]) => command));
+  }
+  // The candidates, those spent marked: an act done here with nothing new (its command, or what it is led for), and a
+  // way to a place with nothing new for now (Glance.idle); never what cannot wait, nor the followed aim's own step.
+  static mark(campaign: Campaign, screen: Pick<Screen, 'elapsed'>, at: { idle?: ReadonlySet<string>; aimed: boolean },
+    cands: Candidate[]): Candidate[] {
+    const spent = this.here(campaign, screen.elapsed);
+    return cands.map(c => this.is(c, spent, at) ? { ...c, spent: true as const } : c);
+  }
+  private static is(c: Candidate, spent: ReadonlySet<string>, at: { idle?: ReadonlySet<string>; aimed: boolean }):
+    boolean {
+    // Never what cannot wait (a danger, the way back from it, the dark: LedUnchosen.kept), nor the aim's own step.
+    if (c.whys.some(w => LedUnchosen.kept.has(w) || (at.aimed && LedUnchosen.aimed.has(w)))) { return false; }
+    const to = /^to:(.+)$/.exec(LedUnchosen.key(c))?.[1];
+    return [c.command, c.for].some(x => !!x && spent.has(x))
+      || (!!to && LedUnchosen.ways.has(c.kind) && !!at.idle?.has(to));
+  }
+  // Every spent candidate's choice id and command, for the glance to carry (Glance.spent).
+  static said(cands: readonly Candidate[]): { spent?: string[] } {
+    const ids = cands.filter(c => c.spent).flatMap(c => [c.choice, ...c.command ? [c.command] : []]);
+    return ids.length ? { spent: [...new Set(ids)] } : {};
+  }
+  private static of(campaign: Campaign): Read {
+    const actor = campaign.playerActor ?? 'party', log = campaign.history;
+    let r = this.logs.get(log);
+    if (!r || r.actor !== actor || log.length < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
+      r = { actor, read: 0, at: new Map(), done: new Map(), marks: new Map() };
+      for (const c of campaign.module.initial) {
+        if (c.kind === 'assert' && c.call.name === 'at') { r.at.set(c.call.args[0]!, c.call.args[1]!); }
+      }
+      this.logs.set(log, r);
+    }
+    for (; r.read < log.length; r.read++) { this.take(r, log[r.read]!); }
+    r.last = log[r.read - 1];
+    return r;
+  }
+  // One command: the places its changes touched marked, and the act kept where it was done, after its own changes.
+  private static take(r: Read, event: CampaignEvent) {
+    const here = r.at.get(r.actor);
+    VisitedPlaces.moves(event.changes, r.at);
+    const touched = new Set(event.changes.flatMap(c => this.touched(c, here)));
+    for (const p of touched) { r.marks.set(p, (r.marks.get(p) ?? 0) + 1); }
+    if (!here || !this.rests(event.action)) { return; }
+    const done = r.done.get(here) ?? r.done.set(here, new Map()).get(here)!;
+    done.set(event.action, { at: event.elapsed, mark: r.marks.get(here) ?? 0 });
+  }
+  // The places a change of the story touches: where the company stood as it was made, and any place it names; never
+  // where the company stands, the attention paid it in passing, its body's hours (LedAgain.passing), the clock or the
+  // world's own state (the dark).
+  private static touched(change: string, here: string | undefined): string[] {
+    const m = /^[+-~]?\s*(\w+)\(([^)]*)\)/.exec(change);
+    if (!m || LedAgain.passing.has(m[1]!)) { return []; }
+    const args = m[2]!.split(',').map(a => a.trim()).filter(Boolean);
+    // The world's own hours and skies (dark(), the clock) are no change of the place's.
+    if (!args.length || args.includes('clock')) { return []; }
+    return [...here ? [here] : [], ...args];
+  }
+}

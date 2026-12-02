@@ -30,6 +30,8 @@ export interface Candidate {
   // Led turn after turn and passed over (LedUnchosen, OR-5440): not led, and never filling the four either; still the
   // aim's way where it is one.
   passed?: true;
+  // Done here with nothing new to give, for now (Spent, OR-6700): never led and never filling the four; drawn grey.
+  spent?: true;
   // Doing it teaches the company something (Choice.teaches): the place's own such act (a notice read) is drawn blue.
   teaches?: boolean;
   // Done before, nothing new about it; a way to somewhere been; a way the lines told now name.
@@ -87,7 +89,7 @@ export class Promotion {
     // look (the scene's four keep what is here: the notice, the dog's sign); a town entered from its country keeps it.
     // But a way led with for another reason still bears whoever is perceived along it (the owner, 19 November: a way
     // led with in Explore, a companion there, and no companion on its row): all, the reasons it is drawn by.
-    const eligible = cands.filter(c => !c.barred && !c.held).map(c => ({ c, all: this.allowed(c, s) }))
+    const eligible = cands.filter(c => !c.barred && !c.held && !c.spent).map(c => ({ c, all: this.allowed(c, s) }))
       .map(x => ({ ...x, whys: x.all.filter(w => w !== 'companion' || !this.way(x.c) || x.c.whys.includes('entry')) }))
       .filter(x => x.whys.length).map(x => ({ ...x, best: this.best(x.whys) }));
     // A risk of the place's own (skittles) is led with only when there is nothing else.

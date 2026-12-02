@@ -34,7 +34,8 @@ export interface Choice {
   focus?: string;
   // An answer to the question just put; one of the place's own, and one done, not said; a question asked once more
   // (see Act, Act.again).
-  answer?: boolean; own?: boolean; deed?: boolean; again?: true;
+  // spent: done here with nothing new to give, for now (Spent, OR-6700): drawn in neutral grey by every client.
+  answer?: boolean; own?: boolean; deed?: boolean; again?: true; spent?: true;
   // What it risks, said on it before it is chosen (see Marks).
   marks?: Mark[];
   // The emblem drawn beside its words: a spell's school or domain (see SpellSchools), an icon in ink, never a tone.

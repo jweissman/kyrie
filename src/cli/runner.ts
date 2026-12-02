@@ -54,7 +54,9 @@ import { PlayCensus } from '../presentation/play-census';
 // which may be asked for in its place (the cold plays' kept lines ask by command). An opener does nothing: it opens.
 // note: what is said beside it, as the page says it (Row.note): who takes it, its price, its time (OR-687).
 export interface Offered { id: string; label: string; does?: string; aspects: string[]; type: ActType; minutes?: number;
-  marks: string[]; bearing?: Bearing; opens?: Offered[]; says?: string; aside?: string; note?: string }
+  marks: string[]; bearing?: Bearing; opens?: Offered[]; says?: string; aside?: string; note?: string;
+  // Done here with nothing new to give, for now (Spent, OR-6700): what the page draws grey.
+  spent?: true }
 // What the runner says on each turn: how it was come to (arriving somewhere, what came of an act, or looked at on
 // purpose), the scene's lines as the terminal tells them, the four led with and the rest, the aim and what is needed.
 // scene.prose: of its lines, the narration alone (not the heading nor the aim and what is needed), as the scene
@@ -222,7 +224,8 @@ export class Runner {
       rest: [...made.offer.primary, ...made.offer.rest].filter(o => !shown.has(o.id)), ...this.paging(question) } }
       : !asked && question?.place ? { ...made, offer: { ...made.offer, ...this.paging(question) } } : made;
     this.again.keep(RunnerOffer.flat([...out.offer.primary, ...out.offer.rest, ...out.under]));
-    return question?.marks ? RunnerOffer.marked(out, new TerminalMarks(question, g ?? undefined)) : out;
+    const greyed = RunnerOffer.greyed(out, g ?? undefined);
+    return question?.marks ? RunnerOffer.marked(greyed, new TerminalMarks(question, g ?? undefined)) : greyed;
   }
   // The place's page and Something else… (PlaceQuestion.next), where there is more than one.
   private paging(question?: Question): { page?: { at: number; of: number; next: string } } {

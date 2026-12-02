@@ -25,7 +25,7 @@ export class TerminalPlace {
     }
     // Each marked by the leaves the question holds for it, as the page folds them.
     const first = PlaceQuestion.paged(place).map(r => ({ ...byId.get(r.command) ?? { id: r.command, name: r.label,
-      time: 0 }, leaves: place.marks[r.id] ?? [], gilded: true }) as Listed);
+      time: 0 }, leaves: place.marks[r.id] ?? [], gilded: true, ...r.spent ? { spent: true } : {} }) as Listed);
     if (!first.length) { return undefined; }
     const on = new Set(first.map(c => c.id));
     return { all: at.all, first, rest: at.shown.filter(c => !on.has(c.id)), more: at.all.length - first.length,

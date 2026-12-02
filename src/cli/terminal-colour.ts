@@ -79,11 +79,13 @@ export class TerminalColour {
   // and after them its icons and what the page draws beside them in words (Signs): its minutes, what it risks, what is
   // perceived that way, as the frame's way says it. A way with nothing new is dim, or said so. Its mark is the engine's
   // (TerminalMarks): nothing here reckons what an act is from its aspects (TB-09, OR-2061).
-  static choice(n: number, label: string, { signed = {}, mark }: { signed?: Signed; mark?: Attested }, depth: Depth):
-    string {
+  // spent: done here with nothing new to give (Spent, OR-6700): grey, and said so where nothing greys.
+  static choice(n: number, label: string, { signed = {}, mark, spent }: { signed?: Signed; mark?: Attested;
+    spent?: boolean }, depth: Depth): string {
     const after = [...signed.bearing ? [signed.bearing] : [], ...signed.tags ?? [],
       ...signed.perceived?.said ? [signed.perceived.said] : [],
-      ...signed.idle && depth === 'none' ? [Signs.idle] : []].map(t => ` · ${t}`).join('');
+      ...signed.idle && depth === 'none' ? [Signs.idle] : [], ...spent && depth === 'none' ? [Signs.spent] : []]
+      .map(t => ` · ${t}`).join('');
     if (depth === 'none') {
       // What is only perceived along the way is said by the way's own words (after), not again.
       const words = mark && !mark.faint ? mark.said : [];
@@ -91,6 +93,7 @@ export class TerminalColour {
     }
     const icons = (mark?.icons ?? []).map(i => ` ${i.sign}`).join('');
     const line = `${n}. ${label}${icons}${after}`;
-    return `${this.pip(mark, { depth, unicode: true })}   ${signed.idle ? this.dim(line, depth) : line}`;
+    return `${this.pip(mark, { depth, unicode: true })}   ${spent ? this.ink('faint', line, depth)
+      : signed.idle ? this.dim(line, depth) : line}`;
   }
 }

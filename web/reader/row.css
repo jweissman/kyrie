@@ -68,7 +68,8 @@
 :is(.wf-row, .rail-mark, .place-mark, .lens-tile)[data-condition="idle"] { opacity: var(--cond-idle); }
 .wf-row[data-condition="idle"]:is(:hover, :focus-visible), .rail-mark[data-condition="idle"]:focus-visible {
   opacity: var(--cond-idle-lit); }
-:root .talk .replies [data-condition="spent"] .choice-row.choice-row { color: var(--dim); }
+/* Done, seen, exhausted (Spent, OR-6700; a question put already): its words in the neutral dim, never a hue. */
+:root :is(.talk .replies, .asked-page, .led) [data-condition="spent"] .choice-row.choice-row { color: var(--faint); }
 
 /* An emblem beside a row's words (a people's, a calling's, a school's, a spell's school: OR-92), small, in ink: the
    row's own colour, never a tone. */

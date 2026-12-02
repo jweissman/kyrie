@@ -39,10 +39,18 @@ export class PlaceQuestion {
     PlaceAsked | undefined {
     // The row that asks for the rest stands among the four, not beside them (the owner, 1 December: "five menu
     // actions on one page, which violates the four"): the fourth of the four goes to the head of the rest for it.
-    const asked = this.asked(frame, page, owed ? 1 : 0);
+    const asked = this.greyed(frame, this.asked(frame, page, owed ? 1 : 0));
     if (!asked || !owed || asked.page.at) { return asked; }
     const at = asked.promoted;
     return { ...asked, rows: [...asked.rows.slice(0, at), SpeechOwed.row(owed), ...asked.rows.slice(at)] };
+  }
+  // Each row the company has done here with nothing new to give, or a way to a place with nothing new for now, said
+  // spent (Glance.spent, Glance.idle: Spent, OR-6700), for every client to draw grey.
+  private static greyed(frame: Pick<Frame, 'leaf'>, asked: PlaceAsked | undefined): PlaceAsked | undefined {
+    const g = frame.leaf.glance, spent = new Set(g?.spent ?? []), idle = new Set(g?.idle ?? []);
+    if (!asked || (!spent.size && !idle.size)) { return asked; }
+    return { ...asked, rows: asked.rows.map(c => spent.has(c.id) || (!!c.command && spent.has(c.command))
+      || idle.has(/^(?:exit|travel):(.+)$/.exec(c.id)?.[1] ?? '') ? { ...c, spent: true as const } : c) };
   }
   private static asked(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, page: number,
     reserved = 0): PlaceAsked | undefined {
@@ -179,10 +187,11 @@ export class PlaceQuestion {
   // the Atlas aspects its mark bears, Something else… apart (next); a thing's page (opened, not done) and the
   // company's own page (the page's view) are the page's alone to open, the terminal and the runner listing them under
   // all.
-  static paged(place: PlaceAsked): { id: string; label: string; command: string; aspects: string[]; note?: string }[] {
+  static paged(place: PlaceAsked): { id: string; label: string; command: string; aspects: string[]; note?: string;
+    spent?: true }[] {
     return place.rows.flatMap(r => !r.command || r.command.startsWith('view:') || r.id === this.more ? [] : [{
       id: r.id, label: r.label, command: r.command, aspects: this.aspects(place, r.id),
-      ...r.note ? { note: r.note } : {} }]);
+      ...r.note ? { note: r.note } : {}, ...r.spent ? { spent: r.spent } : {} }]);
   }
   // Something else…, the page turned: its command and words, as every client offers it apart from the rows (the
   // terminal's next, the runner's page.next), none where there is one page.

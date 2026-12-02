@@ -35,7 +35,7 @@ export class ZxPlay {
     return { id: c.id, label: words.label, go: repeat ? () => app.choose(c, true) : () => app.choose(c),
       ...tone ? { tone } : {}, ...mark?.tones ? { tones: mark.tones } : {},
       ...repeat ? { press: repeat.press, aside: ZxPages.plain(repeat.press.take) } : {},
-      ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {},
+      ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {}, ...c.spent ? { spent: true } : {},
       ...said ? { say: ZxPages.plain(said) }
         : words.say ? { say: ZxPages.plain(words.say) } : c.note ? { say: ZxPages.plain(c.note) } : {} };
   }
