@@ -10,6 +10,7 @@ import { Effects } from '../effects';
 import { Environment } from '../campaign/environment';
 import { Conditions as ConditionSense } from '../ports/conditions';
 import { FightOdds } from './fight-odds';
+import { ReckonSample } from './reckon-sample';
 import type { Campaign } from '../campaign/campaign';
 import type { Creature } from '../creature';
 import type { CombatEvent, Fighter, Moment } from '../model';
@@ -70,46 +71,42 @@ export class DangerSense {
   static beyond(campaign: Campaign, group: string): boolean {
     for (;;) {
       const said = this.advance(campaign, group);
-      if (said !== undefined) { return said === 'reckon' ? DangerSense.grave.has(this.reckon(campaign, group)!.danger) : said; }
+      if (said !== undefined) { return said; }
     }
   }
   // One fight more toward that verdict, kept by its key, so that it can be reckoned a fight at a time while the player
   // reads (the host's idle: OR-145 (b)) and the act that needs it reads it kept: the verdict once settled; 'reckon'
   // where only the whole reckoning can say (every fight of the first six won); else none yet. The same fights in the
   // same order whenever they are played, so a verdict made ahead is the one made at the act.
-  static advance(campaign: Campaign, group: string): boolean | 'reckon' | undefined {
+  static advance(campaign: Campaign, group: string): boolean | undefined {
     const set = this.setup(campaign, group);
     if (!set) { return false; }
     const { ours, foes, key, place } = set, line = ours.length === 1 ? 0.75 : 0.6;
     const made = this.reckoned.get(key) ?? this.verdicts.get(key);
     if (made !== undefined) { return typeof made === 'boolean' ? made : DangerSense.grave.has(made.danger); }
-    if (this.wholes.has(key)) { return 'reckon'; }
-    const at = this.under.get(key) ?? { played: 0, won: 0, near: false };
-    const t = this.trial(ours, foes, `${key}:${at.played}`, place);
-    const now = { played: at.played + 1, won: at.won + (t.won ? 1 : 0), near: at.near || (t.won && t.hurt > 0.6),
-      ...at.all ? { all: at.all } : {} };
-    if (now.played === this.trials) {
-      const first = now.won / this.trials;
-      if (first === 1 && !now.near) { this.under.delete(key); this.wholes.add(key); return 'reckon'; }
-      now.all = first === 0 ? this.trials : first > 0.3 && first < 0.9 ? this.trials * 3
-        : first < 0.9 || now.near ? this.trials * 2 : this.trials;
+    // The next of the fights reckon would play, in its order, until they settle which side of the grave line the odds
+    // fall (as reckon's own do: ReckonSample.side), or reach reckon's most, where the reckoning itself is made from
+    // them (kept: none is played twice). Settled sooner than the whole reckoning, often: a new life's start reads a
+    // keeper beyond it in a few fights, not the hundred it may take to say how hard it is.
+    const played = this.under.get(key) ?? [];
+    played.push(this.trial(ours, foes, `${key}:${played.length}`, place));
+    const side = played.length % this.trials ? undefined : ReckonSample.side(played, line);
+    if (side !== undefined) {
+      this.under.delete(key);
+      if (this.verdicts.size > 200) { this.verdicts.clear(); }
+      this.verdicts.set(key, side);
+      return side;
     }
-    const all = now.all;
-    if (!all || (now.played < all && now.won / all < line && (now.won + all - now.played) / all >= line)) {
+    if (played.length < ReckonSample.most) {
       if (this.under.size > 200) { this.under.clear(); }
-      this.under.set(key, now);
+      this.under.set(key, played);
       return undefined;
     }
     this.under.delete(key);
-    const verdict = now.won / all < line;
-    if (this.verdicts.size > 200) { this.verdicts.clear(); }
-    this.verdicts.set(key, verdict);
-    return verdict;
+    return DangerSense.grave.has(this.reckon(campaign, group)!.danger);
   }
-  // Those only the whole reckoning can say, known so after their first six fights, not played again to find it out.
-  private static readonly wholes = new Set<string>();
-  private static readonly under = new Map<string, { played: number; won: number; near: boolean; all?: number }>();
   private static readonly verdicts = new Map<string, boolean>();
+  private static readonly under = new Map<string, Trial[]>();
   static readonly grave: ReadonlySet<Danger> = new Set(['grave', 'deadly']);
   // Who would fight, the key their fights are seeded by, and where; none where either side has no one standing.
   // ahead: as it would stand were the company where the group is (step): its light, ground and laws there.
@@ -212,25 +209,20 @@ export class DangerSense {
   // The fight played out: how often the company wins, and in a win, how many of it fall, how hurt it is, and who fell
   // most often.
   private static play(ours: Creature[], foes: Creature[], key: string, place: Place): Fight {
-    const played: Trial[] = [];
-    // Six fights decide most reckonings, all six played: three lost to begin with had been taken to leave no doubt,
-    // and two great rats a warrior beats two times in three were "more than you can take" (a1's corn-store, 3
-    // November). One won some of the time and not nearly always is played six more times before it is said (M16's
-    // free play heard "you would likely beat them" of a fight won less than half the time, from four wins in six).
-    for (let trial = 0; trial < this.trials; trial++) { played.push(this.trial(ours, foes, `${key}:${trial}`, place)); }
-    // And one won every time but only just (a lone cleric left at a hit point by the corn-store's rats, which kill one
-    // in four: told "You should beat them", she died: M19-87) is played six more times too.
-    const first = played.filter(t => t.won).length / this.trials, near = played.some(t => t.won && t.hurt > 0.6);
-    // One whose first six fall between the bands (a third to nine in ten) is played eighteen times in all: twelve had
-    // reckoned an owlbear a novice beats sixteen times in forty as one he would likely beat (M19-122).
-    const more = first > 0.3 && first < 0.9 ? this.trials * 3 : this.trials * 2;
-    for (let trial = this.trials; first > 0 && (first < 0.9 || near) && trial < more; trial++) {
-      played.push(this.trial(ours, foes, `${key}:${trial}`, place));
-    }
-    // One every fight of which went the company's way is played on until it is sure, either way (FightOdds): an easy
-    // win is what a fight is pressed through on, as one act (Foregone), and six of six is no proof of it (BP-01).
-    while (first === 1 && !near && FightOdds.open(played.filter(t => t.won).length, played.length)) {
-      played.push(this.trial(ours, foes, `${key}:${played.length}`, place));
+    const played: Trial[] = [], line = ours.length === 1 ? 0.75 : 0.6;
+    // Played six at a time until what it says is settled, as many as that takes and no more (OR-6803): its odds clear
+    // of every line a word turns on, and whether it could end the one who plays clear of one fight in ten
+    // (ReckonSample). A fight that sits near a line is played to the most; one far from all of them is said after a
+    // few. Its fights are keyed by who fights and how they stand (setup), so a place reads the same each time it is
+    // reckoned.
+    // Six had been all most reckonings played: a spider that fells a lone company one fight in twenty was mortal
+    // when the six saw it and not when they did not, and the gold came and went with the dice (OR-6803, OR-6802), as
+    // did grave and hard about a line (OR-6307).
+    while (played.length < ReckonSample.most) {
+      for (let trial = 0; trial < this.trials; trial++) {
+        played.push(this.trial(ours, foes, `${key}:${played.length}`, place));
+      }
+      if (ReckonSample.settled(played, line)) { break; }
     }
     const won = played.filter(t => t.won), falls = new Map<string, number>();
     for (const id of won.flatMap(t => t.fell)) { falls.set(id, (falls.get(id) ?? 0) + 1); }
@@ -238,7 +230,7 @@ export class DangerSense {
     return { odds: won.length / played.length,
       fallen: won.length ? won.reduce((n, t) => n + t.fell.length, 0) / won.length : ours.length,
       hurt: won.length ? DangerSense.worse(won.map(t => t.hurt)) : 1, ...frail ? { frail } : {},
-      worst: Math.max(0, ...won.map(t => t.hurt)), harmed: won.some(t => t.harmed), mortal: played.some(t => t.lead),
+      worst: Math.max(0, ...won.map(t => t.hurt)), harmed: won.some(t => t.harmed), mortal: ReckonSample.mortal(played),
       sure: FightOdds.easy(won.length, played.length),
       ...held ? { held } : {}, ...this.bite(played) };
   }

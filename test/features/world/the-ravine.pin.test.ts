@@ -62,11 +62,10 @@ ${given}  }
     expect(rows.find(r => r.aspects.includes('wonder'))?.command).toContain(id('wheel'));
     expect(t.glance.acts.find(a => a.choice.startsWith('follow:'))?.choice).toBe(`follow:${id('fallen_out')}`);
   }, 10000);
-  // Failing (OR-6802): the cave spider fells a lone company about one fight in twenty (31 of 600 on the dice keyed by
-  // who draws them, 28 of 600 on the old stream), so the reckoning calls it mortal whenever its trials see it (here,
-  // on the keyed dice; the old stream's fifteen had not), and a band in the room that could end the one who plays
-  // withholds the aim's gold (Guarded): the opening's way out is led nowhere.
-  it.failing('by the light, the way out gold once taken up (OR-6802)', async () => {
+  // The cave spider fells a lone company about one fight in twenty (31 of 600 on the dice keyed by who draws them),
+  // under the one in eight the reckoning calls a fight that could end you (ReckonSample, OR-6803): mortal whenever its
+  // six had seen one, it withheld the opening's gold (Guarded) until they were read for their share.
+  it('by the light, the way out gold once taken up', async () => {
     const t = await lighted();
     take(t);
     expect(t.gold.length).toBe(1);

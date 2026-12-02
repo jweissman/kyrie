@@ -1,6 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import { DeclaredReads, type Operator, ModuleWriter } from 'kyr-lang';
 import { DangerSense } from './danger-sense';
+import { Knowing } from './knowing';
 
 // What stands between the company and where its aim goes, met there already: a keeper that warned it off, still at
 // its post, that the company reckons beyond it (DangerSense: grave or deadly). The World agent's walk of the first
@@ -47,6 +48,12 @@ export class Guarded {
   // captain held it at the cross-chamber, and from there the way out led back to the forecourt (OR-2430).
   static dreaded(campaign: Campaign, place: string): boolean {
     return Guarded.bands(campaign, place).some(g => Guarded.asks(DangerSense.there(campaign, g)));
+  }
+  // As dreaded, of those there who would fall on the company: not a band that lets it be (tolerates it: the hobs
+  // parleyed with at the hold's mouth, whose cavern is the way on to the bell and the captives).
+  static hostile(campaign: Campaign, place: string): boolean {
+    return Guarded.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g)
+      && Guarded.asks(DangerSense.there(campaign, g)));
   }
   // A fight asked before it is begun, as Marks.asks reads one at a way's door: one that could be lost, or end the one
   // who plays.

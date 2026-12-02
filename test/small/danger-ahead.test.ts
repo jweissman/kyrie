@@ -21,7 +21,7 @@ const sense = DangerSense as unknown as Fought, fought = sense.fought;
 afterEach(() => { sense.fought = fought; });
 // Nothing reckoned before kept: another spec's band of the same ids would otherwise be read as this one.
 const forget = () => {
-  for (const k of ['tried', 'reckoned', 'foreseen', 'verdicts', 'under', 'wholes']) {
+  for (const k of ['tried', 'reckoned', 'foreseen', 'verdicts', 'under']) {
     ((DangerSense as unknown as Record<string, { clear(): void }>)[k]!).clear();
   }
 };
