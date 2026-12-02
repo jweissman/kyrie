@@ -34,7 +34,7 @@ const passage = `
 // What each client tells of the act just done.
 const clients = (t: Tiny) => {
   const page = (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
-  const terminal = new TerminalScene().lines(t.screen, t.leaf, 'act', true).join(' ');
+  const terminal = new TerminalScene().lines(t.screen, t.leaf, 'act').join(' ');
   const spectrum = SceneTold.of({ screen: t.screen, leaf: t.leaf, subjects: [] }).flatMap(p => ZxPlay.part(p))
     .map(l => l.text).join(' ');
   return [page, terminal, spectrum];

@@ -18,6 +18,7 @@ import { LintSource } from './lint-source';
 import { OfficeLint } from './office-lint';
 import { CrossingLint } from './crossing-lint';
 import { FictionLint } from './fiction-lint';
+import { LightLint } from './light-lint';
 import { ClaimLint } from './claim-lint';
 import { EffectStringLint } from './effect-string-lint';
 import { SiteKindLint } from './site-kind-lint';
@@ -148,6 +149,8 @@ export class KyrLint {
     lint.roles();
     lint.anchors(); lint.targets(); lint.keeps(); lint.movers(); lint.endings(); lint.writeOnly(); lint.commitments();
     lint.skies(); lint.weathers();
+    // A light told burning where the world holds the dark (NP-19).
+    LightLint.run(lint);
     AuthorLint.run(lint);
     // An act that would put the company in another hex, which the engine never offers (TR-20).
     CrossingLint.run(lint);

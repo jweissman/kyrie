@@ -216,9 +216,9 @@ export class TalkStage {
     // The whole of it, one page (OR-149): nothing folded away above (the fold of what was said before, "Said
     // before…", had been drawn for none since; it is gone: OR-2081).
     const line = (l: TalkLine, i: number) => {
-      // Something seen through, or a level gained, is set apart here as on the place's page; a check's dice, said as
-      // what decided it ("Nest makes the persuasion check (d20 17 + charisma 0 = 17 against 13)."), is a disclosure,
-      // never a line of what was said (the owner's ruling 1): each as the engine says the line is (AR-05).
+      // Something seen through, or a level gained, is set apart here as on the place's page, each as the engine says
+      // the line is (AR-05). A check's dice are never a line of what was said: the engine leaves them to its log
+      // (TalkLines.lines; OR-2081), and the page draws no fold of its own for them.
       const { ended, levelled } = l;
       // Things learned together are one "You know now", a line each: four of them, each under its own label, had
       // filled the room for talk, and only the first label was in view (Mission 20's fourth round, E 34).
@@ -226,9 +226,8 @@ export class TalkStage {
       const prior = lines[i - 1], said = (x: TalkLine) => x.label ?? 'You know now';
       const more = l.kind === 'learned' && prior?.kind === 'learned' && said(l) === said(prior);
       return ended ? <div key={i} ref={i === last && last > from ? aim : undefined}><Moments.SeenThrough ended={ended} ready={ready} /></div>
-        : l.roll ? <details key={i} className="how"><summary>How it fell</summary>
-          <p>{Typography.curl(l.text)}</p></details>
         : levelled ? <Moments.Levelled key={i} levels={[levelled]} />
+        : l.roll || l.kind === 'roll' ? null
         : l.kind === 'learned' || l.kind === 'aim'
           ? <p key={i} ref={i === from ? newest : i === last && last > from ? aim : undefined}
             className={`line learned ${l.kind}${more ? ' more' : ''}`}>

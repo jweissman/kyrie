@@ -55,7 +55,9 @@ Module belongings "What the company carries" {
   }
   // Whose a thing is, and to whom they have lent it. An owner, or one who serves them, who sees the company with it
   // unlent (awake, and there to see it), says so once, in their own words if they have them ("Objects" in a person),
-  // and is not the company's friend after. One asleep sees nothing.
+  // and is not the company's friend after. One asleep sees nothing. One who serves them tells them only while they
+  // live: the hobs had seen the chalice in the company's hands "and gone to tell the Gaffer", the Gaffer lying dead
+  // (NP-19, OR-743's said vs held).
   Relation owns(group, item). Relation lends(group, item, group). Relation objected(group, item).
   Relation objection(group, entity).
   // One who resents it says so in their own words ("Resents" in a person), and is not made the company's enemy by it:
@@ -74,15 +76,15 @@ Module belongings "What the company carries" {
     and objection(?o, ?w) and not resentment(?o, ?r) says "{?w}" { Assert objected(?o, ?i). Assert hostile(?o, ?c). }
   Rule owner_resents when borrowed() and owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and perceives(?o, ?c)
     and resentment(?o, ?w) says "{?w}" { Assert objected(?o, ?i). }
-  Rule servant_objects when borrowed() and owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and serves(?s, ?o) and perceives(?s, ?c)
+  Rule servant_objects when borrowed() and owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and serves(?s, ?o) and able(?o) and perceives(?s, ?c)
     and not objection(?s, ?w) and not resentment(?o, ?r) says "{?s} sees {?i} in your hands, and goes to tell {?o}." {
     Assert objected(?o, ?i). Assert hostile(?o, ?c).
   }
-  Rule servant_objects_aloud when borrowed() and owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and serves(?s, ?o)
+  Rule servant_objects_aloud when borrowed() and owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and serves(?s, ?o) and able(?o)
     and perceives(?s, ?c) and objection(?s, ?w) and not resentment(?o, ?r) says "{?w}" {
     Assert objected(?o, ?i). Assert hostile(?o, ?c).
   }
-  Rule servant_tells when borrowed() and owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and serves(?s, ?o) and perceives(?s, ?c)
+  Rule servant_tells when borrowed() and owns(?o, ?i) and company(?c) and unlent(?o, ?i, ?c) and serves(?s, ?o) and able(?o) and perceives(?s, ?c)
     and resentment(?o, ?r) says "{?s} sees {?i} in your hands, and goes to tell {?o}." { Assert objected(?o, ?i). }
   Measure price(item).
   // How many of a kind a seller has out for sale. What is used up (a torch, a flask of oil) comes back to the shelf:

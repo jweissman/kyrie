@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { AimSaid } from '../../../src/presentation/aim-said';
 import type { Exchange, Frame } from '../../../src/creation/protocol';
 import type { ToldPart } from '../../../src/frame/scene-told';
@@ -145,8 +145,9 @@ export class Told {
   // the Story's.
   // unsaid: on arriving, what came of it that the glance leaves to the place's More (Leaf.glanced: three sentences);
   // then a note of what was learned, the rest said to be in the Book.
-  // looked: the dice shown from the first (a deliberate look already made).
-  static Happened({ exchange, said, ready, app, unsaid, looked: shown = false }: { exchange: Exchange; said?: boolean;
+  // looked: a deliberate look made, the engine's (its Look lens, as the terminal's and the runner's look): the dice told
+  // with it, each as the die it came down on (Check).
+  static Happened({ exchange, said, ready, app, unsaid, looked }: { exchange: Exchange; said?: boolean;
     ready?: string; app?: ReaderApp; unsaid?: string[]; looked?: boolean }) {
     // A fight held on its own page is not told over the place again; a foregone one, fought through with no page, is
     // told here: every line of it had been dropped, and a press on Attack came back to the place with nothing said, as
@@ -158,11 +159,12 @@ export class Told {
     const telling = exchange.lines.some(l => l.kind !== 'roll' && l.kind !== 'fight');
     const echoed = !!echo && !telling && !Words.restates(echo, exchange.lines[0]?.text), room = Told.room() - (echoed ? 1 : 0);
     const left = new Set(unsaid ?? []);
-    // The outcome in prose; the dice behind it kept for a deliberate look (ToldLines, the one rule both clients keep:
-    // the blind playtest's BP-03, "1 on the die, needing 11" beside a success the prose had made plain).
-    // Over the budget (ToldLines: three sentences), the rest is had by the same look as the dice.
-    const [looked, look] = useState(shown), rolled = exchange.lines.some(l => l.kind === 'roll');
-    const lines = ToldLines.said(exchange.lines, looked, room);
+    // The outcome in prose (ToldLines, the one rule every client keeps: the blind playtest's BP-03, "1 on the die,
+    // needing 11" beside a success the prose had made plain). The dice, and what is over the budget (three sentences),
+    // are had by a look, the engine's, and are the engine's log's, the Book's Story, whole: never a fold or a toggle of
+    // the page's own (OR-2081; the owner, 17 November: "a raw unfold details prompt … should be forbidden"; the page
+    // invents no controls).
+    const lines = ToldLines.said(exchange.lines, looked ?? app?.state.exploring === 'look', room);
     const moments = Moments.of(lines.filter(l => !left.has(l.text))), { sights, ended, levels } = moments;
     const [plain, rest] = [moments.plain, moments.rest].map(ls => fought ? ls.filter(l => l.kind !== 'fight') : ls);
     // Its notes by their kind (AR-05), the aims among them said from the aims themselves (one folded into another is
@@ -182,8 +184,6 @@ export class Told {
           onMap={!!app?.state.frame && MenuModel.inside(app.state.frame.screen)} />}
         {rest!.map((l, i) => Check.of(l, `r${i}`)
           ?? <p key={`r${i}`} className={l.kind}><Told.Said text={l.text} /></p>)}
-        {rolled && <button type="button" className="quiet-word dice-look" data-action="dice" aria-expanded={looked}
-          onClick={() => look(!looked)}>{looked ? 'Put the dice away' : 'How it fell'}</button>}
         {ended && <Moments.SeenThrough ended={ended} ready={ready} />}
         {levels.length > 0 && <Moments.Levelled levels={levels} />}
         {/* What is known now and the aims taken up are the Book's news, not told here (see News). */}

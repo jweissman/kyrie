@@ -8,7 +8,8 @@ import { Told } from '../../web/reader/stage/told';
 
 // The page beside the engine's two rules of the blind playtest (foregone-fight, dice-behind): a fight the page never
 // had to ask about is told by its end, a sentence of who fell, what it cost and the way on, with no hand, no cards and
-// no round (BP-01); and an act's outcome is told in prose, its dice behind a deliberate look (BP-03).
+// no round (BP-01); and an act's outcome is told in prose, its dice the engine's log's (BP-03), never a fold or a
+// toggle of the page's own (OR-2081); a fight's dice are its log's, blow by blow.
 const rat = (n: string, hp: number) => ({ id: n, name: `The ${n} rat`, line: 'rat', hp, maxHp: 3, mana: 0, maxMana: 0 });
 const onward: Choice = { id: 'onward', label: 'Go on', tone: 'way', command: 'onward' };
 const fight = (first: boolean) => {
@@ -41,10 +42,21 @@ describe('a foregone fight on the page', () => {
 describe('an act\'s outcome on the page', () => {
   const exchange = { lines: [{ text: 'The keeper looks past you. The boy is gone.', kind: 'telling' },
     { text: 'Haze makes the deception check (d20 14 + 2 = 16 against 11).', kind: 'roll' }], notes: [], tone: 'act' };
-  it('is told in prose, the dice behind a look', () => {
+  it('is told in prose, with no dice and nothing of the page\'s own to open', () => {
     const html = renderToStaticMarkup(createElement(Told.Happened, { exchange } as never));
     expect(html).toContain('The boy is gone');
     expect(html).not.toContain('d20');
-    expect(html).toContain('data-action="dice"');
+    expect(html).not.toMatch(/data-action="dice"|How it fell|<button|<details/);
+  });
+});
+
+describe("a fight's log", () => {
+  it('tells each blow with how it fell, where the telling beside it has none', async () => {
+    const { FightLog } = await import('../../web/reader/fight-log');
+    const exchanges = [{ n: 0, text: 'Wat strikes the first rat.', detail: 'd20 15 against 11', round: 1 }];
+    const html = renderToStaticMarkup(createElement(FightLog.View, { exchanges } as never));
+    expect(html).toContain('Wat strikes the first rat.');
+    expect(html).toContain('<p class="dice">d20 15 against 11</p>');
+    expect(renderToStaticMarkup(createElement(FightLog.Line, { exchange: exchanges[0] } as never))).not.toContain('d20');
   });
 });

@@ -3,7 +3,9 @@ import type { CombatScreen } from '../../src/ui/screen-types';
 import { Typography } from '../../src/presentation/typography';
 
 // The fight so far, round by round, newest last: shown in place of what just happened when asked for. It scrolls on
-// its own, so reading back never moves the foes or the choices.
+// its own, so reading back never moves the foes or the choices. Each blow with how it fell, its dice, as the engine
+// keeps them (the exchange's detail): the fight's log is where they are looked at, never a fold beside the telling
+// (OR-2081).
 export class FightLog {
   static View({ exchanges }: { exchanges: CombatScreen['exchanges'] }) {
     const list = useRef<HTMLDivElement>(null);
@@ -14,7 +16,7 @@ export class FightLog {
         {rounds.map(r => (
           <section key={r} className="round">
             <h2>Round {r}</h2>
-            {exchanges.filter(e => e.round === r).map(e => <FightLog.Line key={e.n} exchange={e} />)}
+            {exchanges.filter(e => e.round === r).map(e => <FightLog.Line key={e.n} exchange={e} dice />)}
           </section>
         ))}
         {!exchanges.length && <p className="none">Nothing has happened yet.</p>}
@@ -25,12 +27,15 @@ export class FightLog {
   // One exchange as one line of its actor's (the combat experiment's legibility, OR-1352): what they did, then what
   // came of it, a breath apart; what anyone said of it a quiet line of its own, never run into the blow. An exchange
   // the engine told as one sentence is that sentence.
-  static Line({ exchange: e }: { exchange: CombatScreen['exchanges'][number] }) {
-    if (!e.cause && !e.effect) { return <p>{Typography.curl(e.text)}</p>; }
+  // dice: how it fell under it, in the fight's log.
+  static Line({ exchange: e, dice }: { exchange: CombatScreen['exchanges'][number]; dice?: boolean }) {
+    const fell = dice && e.detail ? <p className="dice">{Typography.curl(e.detail)}</p> : null;
+    if (!e.cause && !e.effect) { return <><p>{Typography.curl(e.text)}</p>{fell}</>; }
     return <>
       <p className="exchange">{e.cause && <span className="cause">{Typography.curl(e.cause)}</span>}
         {e.cause && e.effect ? ' ' : ''}{e.effect && <span className="effect">{Typography.curl(e.effect)}</span>}</p>
       {e.bark && <p className="bark">{Typography.curl(e.bark)}</p>}
+      {fell}
     </>;
   }
 }

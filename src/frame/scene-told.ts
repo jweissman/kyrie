@@ -13,7 +13,7 @@ import { Sure } from '../presentation/sure';
 // the Spectrum had composed a simpler third). Each part is words to be drawn as they are; a client chooses only how
 // (a paragraph, a block, a line), and how much of a long telling its room holds.
 // recap: where the company left off, taken up again; journey: the way here as it went (no glance); came: how the
-// company came, in a line (the glance), the words of the control opening its legs; dark: the dark's note, where a
+// company came, in a line (the glance), its legs the journey part's; dark: the dark's note, where a
 // light is had and the company has none to hand; happened: what came of what was done (its exchange, and the lines a
 // plain client says of it at the budget's room: ToldLines), said where it was done where the company stands, unsaid
 // what of it the glance leaves to the place; life: a sign of life now (a danger whole, else its first sentence);
@@ -27,7 +27,7 @@ import { Sure } from '../presentation/sure';
 export type ToldPart =
   | { kind: 'recap'; aim?: string; last?: { said: string; told: string; at: string } }
   | { kind: 'journey'; lines: string[]; travel?: true }
-  | { kind: 'came'; text: string; legs?: string }
+  | { kind: 'came'; text: string }
   | { kind: 'dark'; text: string }
   | { kind: 'happened'; exchange: Exchange; lines: ExchangeLine[]; said?: true; unsaid?: string[]; struck?: true }
   | { kind: 'life'; text: string; id?: string; subject?: string; danger?: true; reckoned?: true; rest?: true;
@@ -99,7 +99,7 @@ export class SceneTold {
     const before = !!g.life?.danger;
     return [
       ...struck && told ? [this.happened(told, { struck })] : [],
-      ...g.came ? [{ kind: 'came' as const, text: g.came, ...g.legs ? { legs: g.legs } : {} }] : [],
+      ...g.came ? [{ kind: 'came' as const, text: g.came }] : [],
       ...dark ? [{ kind: 'dark' as const, text: dark }] : [],
       // A danger before the place's telling: under it, its words had been below the fold (round 4, E 61).
       ...life && before ? [life] : [],

@@ -103,7 +103,7 @@
 :root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row:is(.shut, [disabled], [aria-disabled="true"]) > .row-mark { opacity: .3; }
 :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-key { opacity: 1; color: var(--text-meta); }
-:root .fight .beat .what.earlier, :root .fight .beat .what .how > :is(summary, p) { color: var(--text-meta); }
+:root .fight .beat .what.earlier { color: var(--text-meta); }
 :root .options-page .colophon, :root .route-card .rc-facts dt { color: var(--text-meta); }
 /* A row lit or considered stands on a lighter ground: its aside in ink, not dim, so it is not lost on it (OR-506: "Quick
    to any trade" at 3.0:1 on creation's considered row). */
