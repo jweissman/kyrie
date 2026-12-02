@@ -153,8 +153,10 @@ export class PlaceQuestion {
   private static lensed(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode): Choice[] {
     const lenses = frame.leaf.glance?.lenses ?? {}, crossing = new Set(frame.screen.exits.filter(e => e.crosses)
       .map(e => e.id));
+    // A row of the scene that does nothing (PlaceQuestion.idle: a way whose acts are not the scene's) holds nothing:
+    // the lens's act by that way stands in its place (OR-6160).
     const had = new Set([...Attending.all(menu.choices), ...Attending.all(menu.scene.subjects.flatMap(x => x.choices))]
-      .flatMap(c => [c.id, c.command ?? '']));
+      .filter(c => c.command || c.focus || c.children?.length || /#(look|talk)$/.test(c.id)).flatMap(c => [c.id, c.command ?? '']));
     const tones = { places: 'way', people: 'person', things: 'thing', time: 'company' } as const;
     const all = Object.entries(lenses) as [string, Lensed][];
     return all.flatMap(([lens, l]) => [...l.promoted, ...l.rest].map(a => ({ a: a as LensAct, lens })))
