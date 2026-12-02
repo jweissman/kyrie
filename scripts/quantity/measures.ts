@@ -32,7 +32,7 @@ export type Reckoned = 'fights' | 'places' | 'roads' | 'returned' | 'again' | 'b
   | 'stranded' | 'bestiary' | 'delved' | 'renewed' | 'prepared' | 'routine' | 'answered' | 'kept'
   | 'identity' | 'mouth' | 'strayed' | 'colours' | 'connected' | 'aimless' | 'rungs' | 'rung1' | 'rung2' | 'bought'
   | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'callings' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound'
-  | 'entered';
+  | 'entered' | 'daily' | 'exposure' | 'novelty';
 
 // The measures, each with its kind and why it is held so (doc/architecture/quantity.md says them at length). A band's
 // floor and ceiling here are its first; baseline.json holds them after.
@@ -211,6 +211,19 @@ export class QuantityMeasures {
       + 'talk with no portrait (%)', kind: 'band', ceiling: 2, why: 'the painting is the place (the resting scene) and a '
       + 'conversation is its speaker\'s painting: "no more than 2% paintings unresolved in the first 5 steps of 100 '
       + 'random worlds" (the owner, 27 November)', read: 'unpainted' },
+    // A life's days (the owner, 1 December; scripts/quantity/days.ts, OR-6121 to OR-6123).
+    { id: 'daily', label: '1. Combats a game day off the core loop, walked', kind: 'band', floor: 1, ceiling: 2,
+      why: 'even off the Gladiator start and not led along the core loop, one or two combats a day of game time (the '
+        + 'owner, 1 December): the census walks\' fights over their game time, pooled (a fight too rare to read a '
+        + 'rate from one walk\'s hours); each walk\'s, and the five-expedition lives\', said beside it', read: 'daily' },
+    { id: 'exposure', label: '5. Atlas colours both offered and taken, walked (median, of 5)', kind: 'report',
+      why: 'a life meets every kind of opportunity and takes some of each (the owner, 1 December: "exposure to the '
+        + 'different Atlas colours"); each colour\'s rows offered and taken said; a floor where one is clearly too low',
+      read: 'exposure' },
+    { id: 'novelty', label: '5. Words never seen before, an hour of play past the first, walked (median)',
+      kind: 'report', why: 'the interest of choices (the owner, 1 December: "how many new words a player sees as time '
+        + 'goes on"): the rows\' labels and the narration, each press\'s words not shown before, hour by hour (an hour '
+        + 'sixty presses); the curve said, a report first', read: 'novelty' },
     { id: 'identity', label: 'Consequential people with a name (%)', kind: 'report',
       why: 'OR-304, OR-281: unbaselined at first', read: 'identity' }];
 }

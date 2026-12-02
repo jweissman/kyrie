@@ -93,6 +93,10 @@
   },
   "callings": {
    "ceiling": 0
+  },
+  "daily": {
+   "floor": 1,
+   "ceiling": 2
   }
  },
  "ratchets": {
