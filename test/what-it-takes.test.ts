@@ -86,8 +86,9 @@ describe('what it takes, as the page tells it', () => {
   }, 60000);
   it('says the bats are here, as it says the goblins are', async () => {
     const s = await Barrow.start();
-    // a1's bats roost in the light-box now (the deep's draws keyed by room since OR-1234), swift ones.
-    Barrow.put(s, 'w8_barrow_vent');
+    // a1's bats roost in the long passage now, swift ones: the way in is secure (OR-7113), and the mound's dead drawn
+    // there changed rooms with them, into the light-box (DeepPacing.secured).
+    Barrow.put(s, 'w8_barrow_passage');
     // The bats are told of with whatever else is there (the barrow keeps a phylactery among them, some countries).
     const presence = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign)).presence;
     expect(presence.some(l => /\bthe (swift )?bats\b/i.test(l))).toBe(true);
