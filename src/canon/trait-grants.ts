@@ -40,8 +40,9 @@ export class TraitGrants {
       const trait = this.check(creature, id);
       if (trait.category === 'specialization' || choices.includes(id)) {
         if (!choices.includes(id)) { throw new Error(`${creature.id}: ${Creation.a(creature.classId ?? 'creature')} cannot specialize as ${id}`); }
-      } else if (trait.category === 'feat') {
-        // A feat's own requirements (checked above) bound it; Orsino offers feats as level-up choices.
+      } else if (trait.category === 'feat' || trait.category === 'prestige') {
+        // A feat's or a prestige class's own requirements (checked above: its callings, its level) bound it; Orsino
+        // offers feats as level-up choices, and a prestige class is a foe's in its kit or a life's earned.
       } else { throw new Error(`${creature.id}: ${id} is a ${trait.category} trait, which is not chosen`); }
     }
     const ruled = ids.find(id => Canon.traits[id]?.excludes?.some(x => ids.includes(x)));

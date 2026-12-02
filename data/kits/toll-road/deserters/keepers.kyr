@@ -6,7 +6,7 @@ Module toll_deserters "Deserters on the road" {
   Entity provider: group "Who sells them bread on credit".
 
   Person chief "Sergeant Mawr" at post {
-    Role "who keeps the toll". Ancestry human. Calling warrior. Level 2.
+    Role "who keeps the toll". Ancestry human. Calling warrior. Level 3. Trait bandit.
     State watching "A big man in a mended red coat sits on a milestone with a pike across his knees, watching the road both ways.".
   }
   Person keepers "the deserters" at post {
