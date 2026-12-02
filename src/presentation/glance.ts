@@ -75,7 +75,7 @@ export class Glance {
       : AimContinuity.townward(campaign, { acts: picked, cands: led.filter(c => !c.held), ...out ? { out } : {} });
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led }, HeldActs.follow(screen));
-    const acts = Charge.once(LedWords.with(campaign, HeldActs.with(folded.acts, folded.pull)),
+    const acts = Charge.once(LedWords.with(campaign, HeldActs.with(folded.acts, folded.pull, screen)),
       Charge.stands(arrival, campaign) && Charge.of(screen).size > 0);
     const ways = Promotion.ways(cands, acts, s);
     // The aim this place is about, if one is; said on coming somewhere new, at the opening and on resuming, and when
@@ -97,7 +97,8 @@ export class Glance {
     // The first page says the company's own errand as its first goal, once, followed or not (round 13, PL-30).
     const goal = arrival === 'opening' && !screen.dark ? screen.aims?.find(a => a.own)?.text : undefined;
     LedAgain.led(campaign, acts, cands); const lenses = Promotion.lenses(cands, scene, s, acts);
-    const offer = Offers.scene(acts, ways, cands, { campaign, out, screen });
+    const offer = Offers.scene(acts, ways, cands, { campaign, out, screen,
+      beside: HeldActs.beside(folded.acts, folded.pull, screen) });
     LedUnchosen.led(campaign, offer.primary, cands);
     // Each aspect drawn only on the company's grounds for it (Grounds: the Atlas epistemology census).
     return Grounds.apply(campaign, screen, scene, { arrival, ...asks.length ? { asks } : {},

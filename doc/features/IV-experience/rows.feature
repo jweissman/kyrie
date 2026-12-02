@@ -629,3 +629,13 @@ Feature: Rows, lenses and the frame
     Spec: test/small/hover-holds-layout.test.ts
     In: a row under the hand or the keys
     Test: is drawn by ink and ground alone: no state rule lays a box out again
+
+  Scenario: takes an aim up by a row said as its act, never by the aim's statement, and never beside the way it leads by (OR-6900, OR-6901)
+    Spec: test/small/aim-row-act.test.ts
+    In: the row that takes an aim up
+    Test: is said by what the aim bids, its "there" the place, and the way there is not beside it
+
+  Scenario: the first scene of every origin says acts in its four, none said as a statement, no two going one way (OR-6900, OR-6901)
+    Spec: test/first-scene-aims.test.ts
+    In: the first scene of every origin
+    Test: s0, lost: its four say acts, and no two go one way

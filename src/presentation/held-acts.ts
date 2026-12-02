@@ -4,6 +4,8 @@ import { AimSaid } from './aim-said';
 import { Engaged } from './engaged';
 import type { Promoted } from './glance-types';
 
+// A row that may be a way: its command, its exit, its choice, and the aim it is drawn for.
+type Way = { choice: string; command?: string; exit?: string; aim?: string };
 // Where the company is shut in: here (the place, who and what is in it), and where its barred ways go.
 interface Confined { here: ReadonlySet<string>; beyond: ReadonlySet<string> }
 // The journey held by the host (see EngineHost.bound), and whether the game was just taken up again.
@@ -19,10 +21,42 @@ export class HeldActs {
     return { bound };
   }
   // The aim to follow is one more act beside the world's, never in place of one (the terminal leads with them).
-  static with(acts: Promoted[], pull?: Promoted): Promoted[] {
+  // Never beside a way it leads by (OR-6901): the way led for that aim, or into the places it is about, is the aim's
+  // gold once it is taken up, and two rows of the four had led to the fallen stones on the lost sister's first page
+  // ("Your sister went into the fallen stones", "To the fallen stones under the beeches"). The way is still the
+  // place's, among its ways.
+  static with(acts: Promoted[], pull?: Promoted, screen?: Pick<Screen, 'aims'>): Promoted[] {
+    if (!pull) { return acts; }
+    const beside = this.beside(acts, pull, screen), kept = acts.filter(a => !beside.has(a.choice));
     // After what is urgent (tier 0: a danger, an answer), never before it.
-    const at = acts.findIndex(a => a.tier > 0), i = at < 0 ? acts.length : at;
-    return pull ? [...acts.slice(0, i), pull, ...acts.slice(i)] : acts;
+    const at = kept.findIndex(a => a.tier > 0), i = at < 0 ? kept.length : at;
+    return [...kept.slice(0, i), pull, ...kept.slice(i)];
+  }
+  // Of the acts led, the ways the aim to take up leads by (by choice): left out of the four, and never filled back in
+  // (Offers.scene), the way led for the aim known only here (Promoted.aim; a candidate has none).
+  static beside(acts: readonly Promoted[], pull?: Promoted, screen?: Pick<Screen, 'aims'>): ReadonlySet<string> {
+    if (!pull) { return new Set(); }
+    const places = new Set(screen?.aims?.find(a => a.id === pull.aim)?.places ?? []);
+    return new Set(acts.filter(a => HeldActs.leadsBy(a, pull, places)).map(a => a.choice));
+  }
+  // A way (a journey or a way out of here) led for the aim, or into one of the places it is about.
+  static leadsBy(a: Way, pull: Pick<Promoted, 'aim' | 'choice'>, places: ReadonlySet<string>): boolean {
+    const to = HeldActs.to(a);
+    if (!to || a.choice === pull.choice) { return false; }
+    return (!!pull.aim && a.aim === pull.aim) || places.has(to);
+  }
+  // Where a row goes, where it is a way: a journey's end (travel:<place>), or a way out's (exit:<place>).
+  static to(a: Way): string | undefined {
+    if (a.command?.startsWith('travel:')) { return a.command.slice('travel:'.length); }
+    return [a.exit, a.choice].find(x => x?.startsWith('exit:'))?.slice('exit:'.length);
+  }
+  // The places the aim to take up (the follow row among these) is about, and its row: what no way beside it may go to.
+  static taken(rows: readonly { choice: string }[], screen?: Pick<Screen, 'aims'>)
+    : { pull: Pick<Promoted, 'aim' | 'choice'>; places: ReadonlySet<string> } | undefined {
+    const row = rows.find(r => r.choice.startsWith('follow:'));
+    if (!row) { return undefined; }
+    const aim = row.choice.slice('follow:'.length);
+    return { pull: { choice: row.choice, aim }, places: new Set(screen?.aims?.find(a => a.id === aim)?.places ?? []) };
   }
   // Which aim is offered to be followed: the company's own errand, else the first held (as the Notes list them).
   // Shut in (every way from here barred), the aim about here first (its places here, or among who and what is here, or
@@ -53,13 +87,24 @@ export class HeldActs {
   // Nor in the pitch dark: a life begun in the dark is first the senses and a light (the owner, 28 November: "you begin
   // in the dark"); the undercroft's first frame had offered the brothers' errand beside the light and the wall felt
   // for, four acts where the dark keeps three (OR-2321). Its aims are still held, and in the Notes.
-  static follow(screen: Pick<Screen, 'aims' | 'warned' | 'engaged' | 'dark' | 'exits' | 'place' | 'people' | 'things'>): Promoted | undefined {
+  static follow(screen: Pick<Screen, 'aims' | 'warned' | 'engaged' | 'dark' | 'exits' | 'place' | 'people' | 'things' | 'map'>): Promoted | undefined {
     const aims = screen.aims ?? [], pull = this.pull(aims, this.confined(screen));
     if (!pull || aims.some(a => a.followed) || Engaged.holds(screen) || screen.dark) { return undefined; }
     const choice = `follow:${pull.id}`;
     // Said by the aim's own words, no prefix (OR-72: "Follow: Look along the road between Mistshaw" read as following a
-    // road); what it is, a decision and not an act in the world, is its note.
-    return { choice, command: choice, label: AimSaid.short(pull.text), why: 'held', aim: pull.id, facets: ['here'], tier: 1,
-      aspects: [], note: 'take it up as your aim', marks: [] };
+    // road), where they say what to do; what it is, a decision and not an act in the world, is its note. An aim that
+    // says only how things stand is said by taking it up, its words beside it (OR-6900: "Your sister went into the
+    // fallen stones" had been a row).
+    const act = HeldActs.said(screen, pull);
+    return { choice, command: choice, label: act ?? HeldActs.taking, why: 'held', aim: pull.id, facets: ['here'], tier: 1,
+      aspects: [], note: act ? 'take it up as your aim' : AimSaid.short(pull.text), marks: [] };
+  }
+  static readonly taking = 'Take up this aim';
+  // The aim to follow as its row says it, where its words say what to do (AimSaid.act), its "there" the place it is
+  // about, by the name the company knows it by.
+  static said(screen: { map?: readonly { id: string; name: string }[] }, aim: { text: string; places?: string[] })
+    : string | undefined {
+    const there = aim.places?.map(id => screen.map?.find(p => p.id === id)?.name).find(n => !!n);
+    return AimSaid.act(aim.text, there);
   }
 }

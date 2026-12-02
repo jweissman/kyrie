@@ -420,33 +420,23 @@
        "saves": [
         {
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
-         "value": "+5 · death +7",
-         "quality": "Constitution",
-         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels"
+         "value": "+5 · death +7"
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
-         "value": "+4 · charms +5 · fear +5",
-         "quality": "Wisdom",
-         "against": "magic, charms, fear and sleep"
+         "value": "+4 · charms +5 · fear +5"
         },
         {
          "label": "Against madness (Intelligence)",
-         "value": "+3",
-         "quality": "Intelligence",
-         "against": "madness"
+         "value": "+3"
         },
         {
          "label": "Against paralysis (Strength)",
-         "value": "+8",
-         "quality": "Strength",
-         "against": "paralysis"
+         "value": "+8"
         },
         {
          "label": "Against what can be dodged (Dexterity)",
-         "value": "+5",
-         "quality": "Dexterity",
-         "against": "what can be dodged"
+         "value": "+5"
         }
        ],
        "skills": [
@@ -889,27 +879,6 @@
        "marks": []
       },
       {
-       "choice": "exit:t__barrow",
-       "command": "go(t__lane,t__barrow)",
-       "exit": "exit:t__barrow",
-       "label": "To the barrow",
-       "why": "held",
-       "facets": [
-        "here",
-        "aimed"
-       ],
-       "tier": 1,
-       "aspects": [
-        "exploration"
-       ],
-       "whys": [
-        "held"
-       ],
-       "note": "an aim",
-       "marks": [],
-       "aim": "t__barrow_seen"
-      },
-      {
        "choice": "t__well#look",
        "inside": [
         {
@@ -945,6 +914,7 @@
       }
      ],
      "ways": [
+      "exit:t__barrow",
       "exit:t__smithy"
      ],
      "offer": {
@@ -956,20 +926,6 @@
         "type": "act",
         "aspects": [],
         "marks": []
-       },
-       {
-        "choice": "exit:t__barrow",
-        "command": "go(t__lane,t__barrow)",
-        "label": "To the barrow",
-        "type": "go",
-        "aspects": [
-         "exploration"
-        ],
-        "whys": [
-         "held"
-        ],
-        "marks": [],
-        "minutes": 10
        },
        {
         "choice": "t__well#look",
@@ -1004,6 +960,20 @@
         "aspects": [],
         "whys": [],
         "marks": []
+       },
+       {
+        "choice": "exit:t__barrow",
+        "command": "go(t__lane,t__barrow)",
+        "label": "To the barrow",
+        "type": "go",
+        "aspects": [
+         "exploration"
+        ],
+        "whys": [
+         "held"
+        ],
+        "marks": [],
+        "minutes": 10
        },
        {
         "choice": "t__smithy",
@@ -1338,14 +1308,6 @@
      },
      "grounds": {
       "follow:t__barrow_seen": [],
-      "exit:t__barrow": [
-       {
-        "aspect": "exploration",
-        "source": "memory",
-        "signal": "latent",
-        "said": "an aim you hold: Go up to the barrow on the hill."
-       }
-      ],
       "change_thing(t__well_draw)": [
        {
         "aspect": "exploration",
@@ -1363,6 +1325,14 @@
        }
       ],
       "t__wenna#talk": [],
+      "exit:t__barrow": [
+       {
+        "aspect": "exploration",
+        "source": "memory",
+        "signal": "latent",
+        "said": "an aim you hold: Go up to the barrow on the hill."
+       }
+      ],
       "exit:t__smithy": [],
       "company/0:Wait a while": [],
       "company/0:Wait an hour": [],
@@ -1433,25 +1403,9 @@
        "command": "follow:t__barrow_seen"
       },
       {
-       "id": "exit:t__barrow",
-       "label": "To the barrow",
-       "tone": "way",
-       "command": "go(t__lane,t__barrow)",
-       "does": "go",
-       "targets": [
-        "t__lane",
-        "t__green",
-        "t__barrow"
-       ],
-       "moves": true,
-       "about": "The barrow, a few steps away by the north lane.",
-       "minutes": 10
-      },
-      {
        "id": "t__well#look",
        "label": "Draw up the bucket",
        "tone": "thing",
-       "opens": "look",
        "command": "change_thing(t__well_draw)"
       },
       {
@@ -1476,7 +1430,7 @@
        "command": "focus:page:1"
       }
      ],
-     "promoted": 4,
+     "promoted": 3,
      "page": {
       "at": 0,
       "of": 4,
@@ -1491,28 +1445,6 @@
           "id": "follow:t__barrow_seen",
           "aspects": [],
           "kind": "direct"
-         }
-        ]
-       }
-      ],
-      "exit:t__barrow": [
-       {
-        "id": "exit:t__barrow",
-        "witnesses": [
-         {
-          "id": "exit:t__barrow",
-          "aspects": [
-           "exploration"
-          ],
-          "kind": "direct",
-          "grounds": [
-           {
-            "aspect": "exploration",
-            "source": "memory",
-            "signal": "latent",
-            "said": "an aim you hold: Go up to the barrow on the hill."
-           }
-          ]
          }
         ]
        }
@@ -1605,6 +1537,26 @@
       ],
       "place:more": [
        {
+        "id": "exit:t__barrow",
+        "witnesses": [
+         {
+          "id": "exit:t__barrow",
+          "aspects": [
+           "exploration"
+          ],
+          "kind": "direct",
+          "grounds": [
+           {
+            "aspect": "exploration",
+            "source": "memory",
+            "signal": "latent",
+            "said": "an aim you hold: Go up to the barrow on the hill."
+           }
+          ]
+         }
+        ]
+       },
+       {
         "id": "t__wenna#talk",
         "witnesses": [
          {
@@ -1679,10 +1631,6 @@
        "intent": "Go up to the barrow on the hill",
        "title": "Go up to the barrow on the hill"
       },
-      "exit:t__barrow": {
-       "intent": "To the barrow",
-       "title": "To the barrow"
-      },
       "t__well#look": {
        "intent": "Draw up the bucket",
        "title": "Draw up the bucket"
@@ -1722,26 +1670,6 @@
        ]
       },
       {
-       "id": "exit:t__barrow",
-       "witnesses": [
-        {
-         "id": "exit:t__barrow",
-         "aspects": [
-          "exploration"
-         ],
-         "kind": "direct",
-         "grounds": [
-          {
-           "aspect": "exploration",
-           "source": "memory",
-           "signal": "latent",
-           "said": "an aim you hold: Go up to the barrow on the hill."
-          }
-         ]
-        }
-       ]
-      },
-      {
        "id": "t__well/0:Draw up the bucket",
        "witnesses": [
         {
@@ -1770,26 +1698,6 @@
          "id": "follow:t__barrow_seen",
          "aspects": [],
          "kind": "direct"
-        }
-       ]
-      },
-      {
-       "id": "exit:t__barrow",
-       "witnesses": [
-        {
-         "id": "exit:t__barrow",
-         "aspects": [
-          "exploration"
-         ],
-         "kind": "direct",
-         "grounds": [
-          {
-           "aspect": "exploration",
-           "source": "memory",
-           "signal": "latent",
-           "said": "an aim you hold: Go up to the barrow on the hill."
-          }
-         ]
         }
        ]
       },
@@ -1824,28 +1732,6 @@
           "id": "follow:t__barrow_seen",
           "aspects": [],
           "kind": "direct"
-         }
-        ]
-       }
-      ],
-      "exit:t__barrow": [
-       {
-        "id": "exit:t__barrow",
-        "witnesses": [
-         {
-          "id": "exit:t__barrow",
-          "aspects": [
-           "exploration"
-          ],
-          "kind": "direct",
-          "grounds": [
-           {
-            "aspect": "exploration",
-            "source": "memory",
-            "signal": "latent",
-            "said": "an aim you hold: Go up to the barrow on the hill."
-           }
-          ]
          }
         ]
        }
@@ -1890,6 +1776,28 @@
        {
         "id": "t__wenna/0:Talk/0:Ask Wenna about the smithy",
         "witnesses": []
+       }
+      ],
+      "exit:t__barrow": [
+       {
+        "id": "exit:t__barrow",
+        "witnesses": [
+         {
+          "id": "exit:t__barrow",
+          "aspects": [
+           "exploration"
+          ],
+          "kind": "direct",
+          "grounds": [
+           {
+            "aspect": "exploration",
+            "source": "memory",
+            "signal": "latent",
+            "said": "an aim you hold: Go up to the barrow on the hill."
+           }
+          ]
+         }
+        ]
        }
       ],
       "exit:t__smithy": [
@@ -2741,50 +2649,9 @@
         {
          "id": "exit:t__barrow",
          "witnesses": []
-        },
-        {
-         "id": "exit:t__barrow",
-         "witnesses": [
-          {
-           "id": "exit:t__barrow",
-           "aspects": [
-            "exploration"
-           ],
-           "kind": "direct",
-           "grounds": [
-            {
-             "aspect": "exploration",
-             "source": "memory",
-             "signal": "latent",
-             "said": "an aim you hold: Go up to the barrow on the hill."
-            }
-           ]
-          }
-         ]
         }
        ],
-       "led": [
-        {
-         "id": "exit:t__barrow",
-         "witnesses": [
-          {
-           "id": "exit:t__barrow",
-           "aspects": [
-            "exploration"
-           ],
-           "kind": "direct",
-           "grounds": [
-            {
-             "aspect": "exploration",
-             "source": "memory",
-             "signal": "latent",
-             "said": "an aim you hold: Go up to the barrow on the hill."
-            }
-           ]
-          }
-         ]
-        }
-       ],
+       "led": [],
        "perceived": [
         {
          "id": "exit:t__barrow",
@@ -2909,6 +2776,18 @@
        "command": "follow:t__barrow_seen"
       },
       {
+       "id": "t__well#look",
+       "label": "the well",
+       "tone": "thing"
+      },
+      {
+       "id": "t__wenna#talk",
+       "label": "Talk to Wenna",
+       "tone": "person",
+       "command": "talk_to(t__wenna)",
+       "does": "talk_to"
+      },
+      {
        "id": "exit:t__barrow",
        "label": "To the barrow",
        "tone": "way",
@@ -2922,20 +2801,6 @@
        "moves": true,
        "about": "The barrow, a few steps away by the north lane.",
        "minutes": 10
-      },
-      {
-       "id": "t__well#look",
-       "label": "the well",
-       "tone": "thing",
-       "opens": "look"
-      },
-      {
-       "id": "t__wenna#talk",
-       "label": "Talk to Wenna",
-       "tone": "person",
-       "opens": "talk",
-       "command": "talk_to(t__wenna)",
-       "does": "talk_to"
       },
       {
        "id": "exit:t__smithy",
@@ -3011,7 +2876,6 @@
          "id": "t__wenna#talk",
          "label": "Talk to Wenna",
          "tone": "person",
-         "opens": "talk",
          "command": "talk_to(t__wenna)",
          "does": "talk_to",
          "children": [
@@ -3047,7 +2911,6 @@
          "id": "t__well#look",
          "label": "the well",
          "tone": "thing",
-         "opens": "look",
          "children": [
           {
            "id": "t__well/0:Draw up the bucket",
@@ -3183,7 +3046,6 @@
           "id": "t__wenna#talk",
           "label": "Talk to Wenna",
           "tone": "person",
-          "opens": "talk",
           "command": "talk_to(t__wenna)",
           "does": "talk_to",
           "children": [
@@ -3223,7 +3085,6 @@
           "id": "t__well#look",
           "label": "the well",
           "tone": "thing",
-          "opens": "look",
           "children": [
            {
             "id": "t__well/0:Draw up the bucket",
@@ -3348,27 +3209,6 @@
        "marks": []
       },
       {
-       "choice": "exit:t__barrow",
-       "command": "go(t__lane,t__barrow)",
-       "exit": "exit:t__barrow",
-       "label": "To the barrow",
-       "why": "held",
-       "facets": [
-        "here",
-        "aimed"
-       ],
-       "tier": 1,
-       "aspects": [
-        "exploration"
-       ],
-       "whys": [
-        "held"
-       ],
-       "note": "an aim",
-       "marks": [],
-       "aim": "t__barrow_seen"
-      },
-      {
        "choice": "t__well#look",
        "inside": [
         {
@@ -3410,10 +3250,6 @@
        "Go up to the barrow on the hill"
       ],
       [
-       "exit:t__barrow",
-       "To the barrow"
-      ],
-      [
        "t__well#look",
        "the well"
       ],
@@ -3424,6 +3260,10 @@
       [
        "t__wenna#talk",
        "Talk to Wenna"
+      ],
+      [
+       "exit:t__barrow",
+       "To the barrow"
       ],
       [
        "t__smithy",
@@ -4745,33 +4585,23 @@
        "saves": [
         {
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
-         "value": "+5 · death +7",
-         "quality": "Constitution",
-         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels"
+         "value": "+5 · death +7"
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
-         "value": "+4 · charms +5 · fear +5",
-         "quality": "Wisdom",
-         "against": "magic, charms, fear and sleep"
+         "value": "+4 · charms +5 · fear +5"
         },
         {
          "label": "Against madness (Intelligence)",
-         "value": "+3",
-         "quality": "Intelligence",
-         "against": "madness"
+         "value": "+3"
         },
         {
          "label": "Against paralysis (Strength)",
-         "value": "+8",
-         "quality": "Strength",
-         "against": "paralysis"
+         "value": "+8"
         },
         {
          "label": "Against what can be dodged (Dexterity)",
-         "value": "+5",
-         "quality": "Dexterity",
-         "against": "what can be dodged"
+         "value": "+5"
         }
        ],
        "skills": [
@@ -5859,7 +5689,6 @@
        "id": "t__well#look",
        "label": "Draw up the bucket",
        "tone": "thing",
-       "opens": "look",
        "command": "change_thing(t__well_draw)"
       },
       {
@@ -7363,14 +7192,12 @@
       {
        "id": "t__well#look",
        "label": "the well",
-       "tone": "thing",
-       "opens": "look"
+       "tone": "thing"
       },
       {
        "id": "t__wenna#talk",
        "label": "Talk to Wenna",
        "tone": "person",
-       "opens": "talk",
        "command": "talk_to(t__wenna)",
        "does": "talk_to"
       },
@@ -7448,7 +7275,6 @@
          "id": "t__wenna#talk",
          "label": "Talk to Wenna",
          "tone": "person",
-         "opens": "talk",
          "command": "talk_to(t__wenna)",
          "does": "talk_to",
          "children": [
@@ -7484,7 +7310,6 @@
          "id": "t__well#look",
          "label": "the well",
          "tone": "thing",
-         "opens": "look",
          "children": [
           {
            "id": "t__well/0:Draw up the bucket",
@@ -7620,7 +7445,6 @@
           "id": "t__wenna#talk",
           "label": "Talk to Wenna",
           "tone": "person",
-          "opens": "talk",
           "command": "talk_to(t__wenna)",
           "does": "talk_to",
           "children": [
@@ -7660,7 +7484,6 @@
           "id": "t__well#look",
           "label": "the well",
           "tone": "thing",
-          "opens": "look",
           "children": [
            {
             "id": "t__well/0:Draw up the bucket",
@@ -9168,33 +8991,23 @@
        "saves": [
         {
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
-         "value": "+5 · death +7",
-         "quality": "Constitution",
-         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels"
+         "value": "+5 · death +7"
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
-         "value": "+4 · charms +5 · fear +5",
-         "quality": "Wisdom",
-         "against": "magic, charms, fear and sleep"
+         "value": "+4 · charms +5 · fear +5"
         },
         {
          "label": "Against madness (Intelligence)",
-         "value": "+3",
-         "quality": "Intelligence",
-         "against": "madness"
+         "value": "+3"
         },
         {
          "label": "Against paralysis (Strength)",
-         "value": "+8",
-         "quality": "Strength",
-         "against": "paralysis"
+         "value": "+8"
         },
         {
          "label": "Against what can be dodged (Dexterity)",
-         "value": "+5",
-         "quality": "Dexterity",
-         "against": "what can be dodged"
+         "value": "+5"
         }
        ],
        "skills": [
@@ -11865,14 +11678,12 @@
        "id": "t__wenna#talk",
        "label": "Talk to Wenna",
        "tone": "person",
-       "opens": "talk",
        "command": "focus:talk:t__wenna"
       },
       {
        "id": "t__well#look",
        "label": "the well",
-       "tone": "thing",
-       "opens": "look"
+       "tone": "thing"
       },
       {
        "id": "exit:t__smithy",
@@ -11948,7 +11759,6 @@
          "id": "t__wenna#talk",
          "label": "Talk to Wenna",
          "tone": "person",
-         "opens": "talk",
          "children": [
           {
            "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
@@ -11983,7 +11793,6 @@
          "id": "t__well#look",
          "label": "the well",
          "tone": "thing",
-         "opens": "look",
          "children": [
           {
            "id": "t__well/0:Draw up the bucket",
@@ -12119,7 +11928,6 @@
           "id": "t__wenna#talk",
           "label": "Talk to Wenna",
           "tone": "person",
-          "opens": "talk",
           "children": [
            {
             "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
@@ -12158,7 +11966,6 @@
           "id": "t__well#look",
           "label": "the well",
           "tone": "thing",
-          "opens": "look",
           "children": [
            {
             "id": "t__well/0:Draw up the bucket",
@@ -13701,33 +13508,23 @@
        "saves": [
         {
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
-         "value": "+5 · death +7",
-         "quality": "Constitution",
-         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels"
+         "value": "+5 · death +7"
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
-         "value": "+4 · charms +5 · fear +5",
-         "quality": "Wisdom",
-         "against": "magic, charms, fear and sleep"
+         "value": "+4 · charms +5 · fear +5"
         },
         {
          "label": "Against madness (Intelligence)",
-         "value": "+3",
-         "quality": "Intelligence",
-         "against": "madness"
+         "value": "+3"
         },
         {
          "label": "Against paralysis (Strength)",
-         "value": "+8",
-         "quality": "Strength",
-         "against": "paralysis"
+         "value": "+8"
         },
         {
          "label": "Against what can be dodged (Dexterity)",
-         "value": "+5",
-         "quality": "Dexterity",
-         "against": "what can be dodged"
+         "value": "+5"
         }
        ],
        "skills": [
@@ -16447,14 +16244,12 @@
        "id": "t__wenna#talk",
        "label": "Talk to Wenna",
        "tone": "person",
-       "opens": "talk",
        "command": "focus:talk:t__wenna"
       },
       {
        "id": "t__well#look",
        "label": "the well",
-       "tone": "thing",
-       "opens": "look"
+       "tone": "thing"
       },
       {
        "id": "exit:t__smithy",
@@ -16530,7 +16325,6 @@
          "id": "t__wenna#talk",
          "label": "Talk to Wenna",
          "tone": "person",
-         "opens": "talk",
          "children": [
           {
            "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
@@ -16565,7 +16359,6 @@
          "id": "t__well#look",
          "label": "the well",
          "tone": "thing",
-         "opens": "look",
          "children": [
           {
            "id": "t__well/0:Draw up the bucket",
@@ -16701,7 +16494,6 @@
           "id": "t__wenna#talk",
           "label": "Talk to Wenna",
           "tone": "person",
-          "opens": "talk",
           "children": [
            {
             "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
@@ -16740,7 +16532,6 @@
           "id": "t__well#look",
           "label": "the well",
           "tone": "thing",
-          "opens": "look",
           "children": [
            {
             "id": "t__well/0:Draw up the bucket",
