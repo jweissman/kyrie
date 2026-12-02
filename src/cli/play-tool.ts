@@ -22,7 +22,7 @@ import type { CreatureGenerationContext } from '../content';
 import type { Stopwatch } from '../stopwatch';
 import { Journey } from '../session/journey';
 import { SingleModule } from '../campaign/single-module';
-import { DrawnWorld } from '../world/drawn-world';
+import { DrawnWorld } from '../composition/drawn-world';
 import { Frontier } from '../world/frontier';
 import { StartSnapshots } from '../session/start-snapshots';
 import { StockOpenings } from '../world/stock-openings';
