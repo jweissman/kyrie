@@ -10,7 +10,6 @@ import { Focusing } from '../../../src/session/focus';
 import { Scenery } from '../../../src/ui/scenery';
 import { Typography } from '../../../src/presentation/typography';
 import { Likeness } from '../../../src/paintings/likeness';
-import { Glyphs } from '../creation/glyphs';
 
 // Which page of the opening is up, and its rows, are the engine's question (OpeningQuestion, OR-2412): a beat (the
 // last of them, where no one is met, closing it), the meeting on the road with its answers, or what came of the answer.
@@ -71,19 +70,10 @@ export class PrologueStage {
     return app.state.phase === 'play' ? app.state.frame?.question?.opening : undefined;
   }
   static page(app: ReaderApp): OpeningPage { return PrologueStage.asked(app)!.page; }
-  // Whoever is met, in their ring, what is going on, and the answers: the keys' digits are theirs, as in play.
+  // What is going on with whoever is met, as narration: prose, no portrait or name set over it (OR-6401); the answers
+  // under it, the keys' digits theirs, as in play.
   private static Met({ meeting }: { meeting: Meeting }) {
-    const face = meeting.portrait;
-    return (<>
-      <figure className="met" data-id="met">
-        <span className="portrait-ring">{face ? <img src={face.src} alt="" decoding="async"
-          style={{ objectPosition: `50% ${face.focus}%` }} />
-          : <Glyphs.View id={Glyphs.met({ kind: 'person', ...meeting.emblem ? { emblem: meeting.emblem } : {} })} />}
-        </span>
-        <figcaption className="kicker">{Typography.curl(meeting.name)}</figcaption>
-      </figure>
-      <p className="beat meeting" data-id="meeting" aria-live="polite">{meeting.text}</p>
-    </>);
+    return <p className="beat meeting" data-id="meeting" aria-live="polite">{meeting.text}</p>;
   }
   private static Answers({ app, rows }: { app: ReaderApp; rows: Choice[] }) {
     return <ol className="answers acts column" aria-label="What you do">

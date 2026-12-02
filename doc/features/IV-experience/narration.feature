@@ -359,3 +359,8 @@ Feature: Narration
       act that says none is told as it always was (the doer knows what it did), in the IR as on the host. The dark's
       own act, Listen at, is written heard and felt, and told in the dark in every client
     When: M22-beta, Instruments
+
+  Scenario: whoever is met on the opening's road is told as prose, no likeness set in the narration
+    Spec: test/small/opening-meeting-prose.test.ts
+    In: the opening's meeting
+    Test: is drawn on the painted page as prose and its answers, no portrait or name set over it
