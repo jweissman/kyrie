@@ -5,7 +5,6 @@ import { Battle } from '../battle';
 import { Beside } from '../campaign/beside';
 import { CombatProjection } from '../combat-projection';
 import { CreatureStore } from '../creature-store';
-import { Equality } from '../equality';
 import { Tactics } from '../tactics';
 import { Effects } from '../effects';
 import { Environment } from '../campaign/environment';
@@ -346,14 +345,14 @@ export class DangerSense {
   // nothing back to it (Battle's rehearsed), so each of up to 192 fights had made the same one again. The same
   // fighters read afresh (a fight a step, played ahead: step) are the same store's.
   // (Compared with them as they were when it was made: seen.)
-  private static last?: { seen: Creature[][]; catalog: ItemCatalog; store: CreatureStore };
+  private static last?: { seen: string; catalog: ItemCatalog; store: CreatureStore };
   private static store(ours: Creature[], foes: Creature[], catalog: ItemCatalog): CreatureStore {
-    const last = this.last;
-    if (last && last.catalog === catalog && !last.store.hasActiveLeases && Equality.deep([ours, foes], last.seen)) {
+    const last = this.last, seen = JSON.stringify([ours, foes]);
+    if (last && last.catalog === catalog && !last.store.hasActiveLeases && seen === last.seen) {
       return last.store;
     }
     const store = new CreatureStore(catalog, [...ours, ...foes]);
-    this.last = { seen: structuredClone([ours, foes]), catalog, store };
+    this.last = { seen, catalog, store };
     return store;
   }
   // The company's blows that landed on the foes in a fight, those half or more shrugged off, and the kinds of harm
