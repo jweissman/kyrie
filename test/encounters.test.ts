@@ -62,7 +62,10 @@ describe('encounters you can read and answer', () => {
         const lands = intent?.target === 'dori' && (intent.ability !== 'maul' || !!bear.windup);
         if (now.actor === 'bran' && lands && now.order!.includes('bear')) {
           battle.step({ actor: 'bran', ability: 'guard', target: 'dori' });
-          while (battle.state.actor !== 'bear' && !battle.state.outcome) { battle.step(battle.chosen()); }
+          // Dori holds back too until the bear comes (her own spell had frozen it and taken its blow away).
+          while (battle.state.actor !== 'bear' && !battle.state.outcome) {
+            battle.step(battle.legalCommands().find(c => c.ability === 'wait') ?? battle.chosen());
+          }
           const before = battle.events.length;
           battle.step(battle.chosen());
           const blow = battle.events.slice(before);
