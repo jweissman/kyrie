@@ -1,4 +1,5 @@
 import { PlaySession } from '../../src/session/play-session';
+import { FallAwaited } from '../../src/campaign/fall-awaited';
 import { Creation } from './creation';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { StockOpenings } from '../../src/world/stock-openings';
@@ -167,7 +168,7 @@ export class EngineStarts {
     if (kept) {
       this.phases = {};
       if (!asked) { ScreenModel.build(kept.campaign); }
-      return kept;
+      return EngineStarts.read(kept);
     }
     if (asked) { this.said('Drawing the world'); }
     const began = performance.now();
@@ -185,7 +186,13 @@ export class EngineStarts {
     // second 0.05 s, and looking changes nothing of the game (test/set-out-ready: the checkpoint is a cold start's).
     if (!asked) { ScreenModel.build(session.campaign); }
     // A generated world keeps what it was drawn for, so that its transcript can be replayed (see DrawnWorld).
-    return lazy ? session.drawnFor({ party: r.party, ...at, lazy }) : session;
+    return EngineStarts.read(lazy ? session.drawnFor({ party: r.party, ...at, lazy }) : session);
+  }
+  // What the first fight reckoned reads of the module whole, read as the start is made (FallAwaited: 25–45 ms, the
+  // first way to a band a step on had paid it), so that every module joined to it after carries it (OR-127).
+  private static read(session: PlaySession): PlaySession {
+    FallAwaited.of(session.campaign.module, '');
+    return session;
   }
   // Each part of the world taken in: said while it is waited for; given up if made ready for choices since changed.
   // It yields first, a turn of the worker's own loop, so that a Begin asked meanwhile is heard (an await alone does not
