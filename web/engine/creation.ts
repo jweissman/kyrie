@@ -34,13 +34,22 @@ import { CardLines } from '../../src/creation/card-lines';
 import { ReferenceCatalog } from './reference-catalog';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
 import { CreationArcana } from './creation-arcana';
+import { ParsePack } from './parse-pack';
 
+// The catalog as the site's build computed it (SiteBuild.engine), where it was built with one: what there is to choose
+// from is the engine's content alone, and computing it in the browser had been a quarter of a second of the worker's
+// start, before the title's first question could be answered (OR-1138).
+declare const KYRIE_CATALOG: string | undefined;
 
 // The engine's side of forming a company: what there is to choose from, what a campaign asks of the company, a
 // generated region drawn for it, and what a draft company would bring.
 export class Creation {
   static readonly generated = 'world';
+  // What there is to choose from: as the build computed it, else computed (see KYRIE_CATALOG).
   static catalog(): Catalog {
+    return typeof KYRIE_CATALOG === 'string' ? JSON.parse(KYRIE_CATALOG) as Catalog : this.computed();
+  }
+  static computed(): Catalog {
     const companies = (partyExamples as { companies: Catalog['presets'] }).companies;
     const backgrounds = Object.keys(Overlays.catalog).filter(id => Overlays.has(id, 'background'));
     return {
@@ -233,7 +242,8 @@ export class Creation {
   async generate(seed: string, terrain?: string, source: BundleSource = Scenarios.source()): Promise<Setting> {
     // Only the country as drawn, its scenarios placed: what creation says of it needs nothing written for a company
     // (its modules, its start), which the start draws once it is known who comes (the country drawn once: see
-    // WorldDrawings).
+    // WorldDrawings). What the site's build parsed for it is read first (ParsePack).
+    await ParsePack.ready();
     const { region, placements } = await WorldDrawings.of(seed, source, terrain ? { region: { terrain } } : {});
     const title = region.name;
     const origins = Origins.choices(await Origins.load(source), region, placements, Content.vocabulary());
@@ -255,6 +265,7 @@ export class Creation {
     const campaign = JSON.parse(await source.read(path)) as CampaignManifest;
     const bundles = campaign.modules.flatMap(m => 'bundle' in m ? [String(m.bundle)] : [])
       .sort((a, b) => Number(/\/region\//.test(b)) - Number(/\/region\//.test(a)));
+    await ParsePack.ready();
     const vocabulary = CanonVocabulary.context();
     for (const bundle of bundles) { await ModuleBundle.warm(vocabulary, source.resolve(bundle, path), source); }
   }
@@ -285,6 +296,7 @@ export class Creation {
     if (campaign !== Creation.generated) { return { path: campaign, source: Scenarios.source() }; }
     // Its own world, whatever else is being drawn meanwhile (a start made ready in advance, a new country).
     const { countries, ...drawn } = at;
+    await ParsePack.ready();
     const world = await WorldAssembler.assemble(seed, Scenarios.source(),
       { ...DrawnWorld.options({ party, ...drawn }), ...countries ? { countries } : {} });
     return { path: world.path, source: world.source };

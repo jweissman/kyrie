@@ -10,7 +10,10 @@ import type { SnapshotStore } from '../session/start-snapshots';
 // their lock); worked out once for each state of the tree and kept by the files' sizes and times (a stat of each, ten
 // milliseconds, where reading them all is seventy to three hundred).
 export class StartSnapshotFiles implements SnapshotStore {
-  static readonly engine = ['src', 'web/engine', 'web/scenarios.ts', 'data', 'package.json', 'bun.lock'];
+  // The language among them (packages/kyr-lang): the site keeps parses under this hash too (ParsePack), and a grammar
+  // changed alone had kept the parses of the one before.
+  static readonly engine = ['src', 'web/engine', 'web/scenarios.ts', 'data', 'packages/kyr-lang/src', 'package.json',
+    'bun.lock'];
   static readonly dir = 'node_modules/.cache/kyrie-snapshots';
   // zipped: kept gzipped (the terminal's own), or as plain JSON (the site's, which its server compresses).
   private constructor(private readonly dir: string, readonly content: string, private readonly zipped = true) {}

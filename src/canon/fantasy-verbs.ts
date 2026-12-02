@@ -23,13 +23,21 @@ export class FantasyVerbs {
     ['verb', { kind: 'identifier' }], ['damagekind', { kind: 'identifier' }],
     ['member', { kind: 'choice', values: this.targets }],
     ['place', { kind: 'choice', values: ['here'] }], ['resource', { kind: 'choice', values: this.resources }]];
-  private static readonly fight: SymbolSource = { file: 'fantasy-fight.kyr', module: ModuleParser.parse(fight) };
-  private static readonly standard = this.fromSources([
-    ...[core, passages, care, belongings, fantasy].map((text, i) => ({
-      file: ['core.kyr', 'passages.kyr', 'care.kyr', 'belongings.kyr', 'fantasy.kyr'][i]!,
-      module: ModuleParser.parse(text),
-    })),
-  ], VocabularyContext.none.fork());
+  // The fight's rules and the standard verbs, each read when first asked for, not as the module is loaded: six rule
+  // files parsed at the engine's start had been 0.17 s of the worker's before the title's first question (OR-1138).
+  private static read?: SymbolSource;
+  private static get fight(): SymbolSource {
+    return FantasyVerbs.read ??= { file: 'fantasy-fight.kyr', module: ModuleParser.parse(fight) };
+  }
+  private static bound?: BoundVerbs;
+  private static get standard(): BoundVerbs {
+    return FantasyVerbs.bound ??= FantasyVerbs.fromSources([
+      ...[core, passages, care, belongings, fantasy].map((text, i) => ({
+        file: ['core.kyr', 'passages.kyr', 'care.kyr', 'belongings.kyr', 'fantasy.kyr'][i]!,
+        module: ModuleParser.parse(text),
+      })),
+    ], VocabularyContext.none.fork());
+  }
   static forRules(sources: SymbolSource[], context: VocabularyContext): BoundVerbs {
     return FantasyVerbs.fromSources(sources, context);
   }
