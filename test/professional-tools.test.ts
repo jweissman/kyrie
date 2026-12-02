@@ -3,7 +3,7 @@ import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
 import { Items } from '../src/campaign/items';
 import { Checks } from '../src/rules/checks';
-import { PartyCapabilities } from '../src/campaign/party-capabilities';
+import { PartyCapabilities } from '../src/rules/party-capabilities';
 import { LocalKinds } from '../src/canon/local-catalog';
 import { Canon } from '../src/canon/canon';
 import { ItemCatalog } from '../src/item-catalog';

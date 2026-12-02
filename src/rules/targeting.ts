@@ -1,13 +1,13 @@
-import type { Fighter } from './model';
+import type { Fighter } from '../model';
 import type { ArenaAbility, Target } from 'kyr-lang';
-import { Effects } from './effects';
+import { Effecting } from './effecting';
 import { FighterBody } from './fighter-body';
 
 export class Targeting {
   // A creature whose allegiance has changed (Orsino's charm) sees its own side as the enemy and the other as friends;
   // to everyone else it is still on the side it began on.
   static candidates(target: Target, actor: Fighter, fighters: Fighter[]): Fighter[] {
-    const own = Effects.modifiers(actor), turned = !!own.changeAllegiance, sees = !!own.seeInvisible;
+    const own = Effecting.engine.modifiers(actor), turned = !!own.changeAllegiance, sees = !!own.seeInvisible;
     // What the act names and the place (it, here) are no one in a fight: an ability aimed only so is not offered there.
     if (target === 'it' || target === 'here') { return []; }
     return fighters.filter(f => {
@@ -19,7 +19,7 @@ export class Targeting {
       const enemy = ['enemy', 'enemies', 'random enemy', 'random enemies'].includes(target);
       // The one foe gone for is never one unseen (Orsino's invisible), unless the invisible are seen; what falls on
       // every foe falls on them too.
-      if (target === 'enemy' && !friend && !sees && Effects.modifiers(f).invisible) {
+      if (target === 'enemy' && !friend && !sees && Effecting.engine.modifiers(f).invisible) {
         return false;
       }
       return enemy ? !friend && f.id !== actor.id : friend || f.id === actor.id;

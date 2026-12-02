@@ -951,7 +951,7 @@
   },
   "rule.formula": {
    "concept": "rule",
-   "destination": "src/expressions.ts",
+   "destination": "src/rules/expressions.ts",
    "representation": "Deem expressions",
    "generative": "every roll",
    "tests": [

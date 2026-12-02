@@ -7,7 +7,7 @@ import { Effects } from '../effects';
 import { Fighting } from '../rules/fighting';
 import { Checks } from '../rules/checks';
 import { Advancement } from '../rules/advancement';
-import { PartyCapabilities } from '../campaign/party-capabilities';
+import { PartyCapabilities } from '../rules/party-capabilities';
 import { Overlays } from '../overlays';
 import { CreatureSchema, type Attribute, type Creature } from '../creature';
 import type { Campaign } from '../campaign/campaign';
@@ -17,7 +17,7 @@ import { MechanicsText } from './mechanics-text';
 import { SkyGifts } from '../rules/sky-gifts';
 import { PerkText } from './perk-text';
 import { QualityWords } from './quality-words';
-import { SettingPort } from '../setting-port';
+import { SettingPort } from '../ports/setting-port';
 
 export interface QualityRow {
   id: Attribute; name: string; score: number; base: number;

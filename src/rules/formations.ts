@@ -1,4 +1,4 @@
-import { Canon } from '../canon/canon';
+import { Ontology } from './ontology';
 import { Traits } from '../ports/traits';
 import { Callings } from '../ports/callings';
 import type { Trait } from './catalog-schema';
@@ -49,6 +49,6 @@ export class Formations {
   static possible(trait: Trait): boolean {
     const company = trait.requires!.company!;
     return company.classes ? company.classes.every(c => Callings.of(c)?.playable)
-      : (company.ancestries ?? []).every(a => Canon.ancestries[a]?.playable);
+      : (company.ancestries ?? []).every(a => Ontology.given.ancestries()[a]?.playable);
   }
 }

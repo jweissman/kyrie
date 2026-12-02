@@ -2,7 +2,7 @@ import type { DeemValue } from 'deem';
 import type { BundleSource } from '../../campaign/bundle-source';
 import type { BundleRequest } from '../../campaign/module-bundle';
 import { ModuleParser } from 'kyr-lang';
-import { RandomStreams } from '../../random-streams';
+import { RandomStreams } from '../../rules/random-streams';
 import { Binder } from './binder';
 import { Geography } from './geography';
 import type { Ledger } from './ledger';

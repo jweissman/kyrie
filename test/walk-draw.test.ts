@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Content } from '../src/content';
-import { RandomStreams } from '../src/random-streams';
+import { RandomStreams } from '../src/rules/random-streams';
 
 // The Walk of the Milestones, drawn (data/situations/walk): what Deem decides for a country, and that the draws
 // stay coherent.

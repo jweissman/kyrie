@@ -1,7 +1,7 @@
-import { Expressions } from '../expressions';
-import { RandomStreams } from '../random-streams';
-import { PartyCapabilities } from '../campaign/party-capabilities';
-import { Canon } from '../canon/canon';
+import { Expressions } from './expressions';
+import { RandomStreams } from './random-streams';
+import { PartyCapabilities } from './party-capabilities';
+import { Ontology } from './ontology';
 import type { ItemCatalog } from '../item-catalog';
 import type { Attribute, Creature } from '../creature';
 import type { CombatEvent } from '../model';
@@ -24,9 +24,12 @@ export type Odds = 'sure' | 'likely' | 'even' | 'unlikely' | 'beyond';
 export class Checks {
   // The quality each skill rests on, as the catalog says (skills.json's `rests`), and keen eyes, which no one learns,
   // on wisdom. A new skill had been written in four shared places, one of them here (Wapshott's Circus, WPC-X03).
-  private static readonly skills = Canon.skills;
-  static readonly qualities: Record<string, Attribute> = { perception: 'wisdom', ...Object.fromEntries(
-    Object.entries(this.skills).flatMap(([id, s]) => s.rests ? [[id, s.rests]] : [])) };
+  private static get skills() { return Ontology.given.skills(); }
+  static get qualities(): Record<string, Attribute> {
+    return this.rested ??= { perception: 'wisdom', ...Object.fromEntries(
+      Object.entries(this.skills).flatMap(([id, s]) => s.rests ? [[id, s.rests]] : [])) };
+  }
+  private static rested?: Record<string, Attribute>;
   // A skill's name, as the setting has it; none for one it does not have.
   static named(id: string): string | undefined { return this.skills[id]?.name; }
   // How hard, as Kyr names it (Resolve check(actor, persuasion, dc_hard)): the number to meet or beat. Or as the world

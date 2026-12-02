@@ -4,7 +4,7 @@ import { CanonValidation } from '../src/canon/canon-validation';
 import { Content } from '../src/content';
 import { CreatureVariants, type Variation } from '../src/creature-variants';
 import { Effects } from '../src/effects';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import { ItemCatalog } from '../src/item-catalog';
 
 // A stat block's numbers as Deem expressions over context (engine-pressure.md, §2; AB-03's enabler): Hit Dice and a

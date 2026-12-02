@@ -1,6 +1,6 @@
 import { AbilityUse } from './ability-use';
 import { Effects, type EffectContext } from './effects';
-import { Targeting } from './targeting';
+import { Targeting } from './rules/targeting';
 import type { ArenaAbility, Effect } from 'kyr-lang';
 import type { Fighter } from './model';
 

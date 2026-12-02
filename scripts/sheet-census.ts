@@ -25,9 +25,9 @@ import { Searching } from '../src/rules/searching';
 import { Burden } from '../src/rules/burden';
 import { Traits } from '../src/ports/traits';
 import { RuleConstants } from '../src/ports/rule-constants';
-import { PartyCapabilities } from '../src/campaign/party-capabilities';
+import { PartyCapabilities } from '../src/rules/party-capabilities';
 import { CharacterSheets } from '../src/presentation/character-sheet';
-import { SettingPort } from '../src/setting-port';
+import { SettingPort } from '../src/ports/setting-port';
 import { SkyGifts } from '../src/rules/sky-gifts';
 import { CreatureSchema, type Attribute, type Creature } from '../src/creature';
 

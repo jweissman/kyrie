@@ -8,7 +8,7 @@ import { CombatProjection } from '../src/combat-projection';
 import { Items } from '../src/campaign/items';
 import { Effects, type EffectContext } from '../src/effects';
 import { AbilityUse } from '../src/ability-use';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import type { CombatEvent } from '../src/model';
 import { FieldUse } from '../src/campaign/field-use';
 import { Battle } from '../src/battle';

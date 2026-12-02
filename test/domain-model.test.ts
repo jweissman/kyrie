@@ -9,7 +9,7 @@ import { CombatProjection } from '../src/combat-projection';
 import { Content } from '../src/content';
 import { Effects } from '../src/effects';
 import { ItemCatalog } from '../src/item-catalog';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import { ModuleParser, ModuleWriter } from 'kyr-lang';
 import { Overlays } from '../src/overlays';
 import { OrsinoMonsters } from '../src/registry/orsino-monsters';

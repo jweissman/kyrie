@@ -1,4 +1,4 @@
-import { Content } from '../content';
+import { Ontology } from './ontology';
 import type { ConditionInstance } from '../creature';
 
 // A flame in hand is one: a lantern lit puts out the candle that burned, a torch the lantern (cold play 5, CL-38: a
@@ -9,5 +9,5 @@ export class Flames {
   static out(statuses: readonly ConditionInstance[], status: string): ConditionInstance[] {
     return this.is(status) ? statuses.filter(s => s.id !== status && this.is(s.id)) : [];
   }
-  private static is(id: string): boolean { return !!Content.statuses[id]?.grants?.includes('flame'); }
+  private static is(id: string): boolean { return !!Ontology.given.statuses()[id]?.grants?.includes('flame'); }
 }

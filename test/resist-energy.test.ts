@@ -3,7 +3,7 @@ import { Battle } from '../src/arena';
 import { Canon } from '../src/canon/canon';
 import { Content } from '../src/content';
 import { Effects, type EffectContext } from '../src/effects';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import { Defenses } from '../src/rules/defenses';
 import { DefenseTelling } from '../src/ui/defense-telling';
 import { ModifierSet } from '../src/rules/modifiers';

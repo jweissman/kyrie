@@ -1,5 +1,5 @@
 import { Deem } from 'deem';
-import { Expressions } from '../expressions';
+import { Expressions } from './expressions';
 import { Amounts } from './amounts';
 
 // A stat block's numbers as Deem expressions over what the engine binds (engine-pressure.md, §2): its Hit Dice and its

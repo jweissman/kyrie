@@ -11,7 +11,7 @@ import { ScreenModel } from '../ui/screen-model';
 import { ActionFeedbackView } from '../presentation/action-feedback';
 import { Narrator, type Leaf } from '../presentation/narrator';
 import { Narration } from '../presentation/narration';
-import { Expressions } from '../expressions';
+import { Expressions } from '../rules/expressions';
 
 export class Playtext {
   static readonly skip = new RegExp('^(attack|risk|put_item|transfer_item|equip|prepare_spell|raise_quality'

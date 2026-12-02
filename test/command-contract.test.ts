@@ -9,7 +9,7 @@ import { Battle } from '../src/battle';
 import { AbilityUse } from '../src/ability-use';
 import { Content } from '../src/content';
 import { Effects, type EffectContext } from '../src/effects';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import { CombatProjection } from '../src/combat-projection';
 import { CreatureStore } from '../src/creature-store';
 import { FieldUse } from '../src/campaign/field-use';

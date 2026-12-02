@@ -1,6 +1,6 @@
-import { Content } from '../content';
+import { Ontology } from './ontology';
 import { Formations } from './formations';
-import { Targeting } from '../targeting';
+import { Targeting } from './targeting';
 import type { Area, ArenaAbility, Effect } from 'kyr-lang';
 import type { Fighter, Team } from '../model';
 
@@ -35,7 +35,7 @@ export class Positions {
     if (ability.area) { return ability.area; }
     const cast = ability.effects.find(e => e.kind === 'cast');
     const inner = cast?.kind === 'cast' && cast.ability !== ability.id
-      ? Content.abilities.find(a => a.id === cast.ability) : undefined;
+      ? Ontology.given.abilities().find(a => a.id === cast.ability) : undefined;
     return inner ? this.area(inner) : undefined;
   }
   // A place in words, as one who stands on a side sees it.

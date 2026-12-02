@@ -3,7 +3,7 @@ import { AbilityUse } from '../src/ability-use';
 import { Canon } from '../src/canon/canon';
 import { Content } from '../src/content';
 import { Effects, type EffectContext } from '../src/effects';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import type { CombatEvent, Fighter } from '../src/model';
 
 // A venom has one chance (CB-14, the lead's ruling, 13 November): where an act lays a condition on by itself (a

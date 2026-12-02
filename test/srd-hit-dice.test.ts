@@ -5,7 +5,7 @@ import { Content } from '../src/content';
 import { CanonRuntime } from '../src/canon/canon-runtime';
 import { Creation } from '../src/rules/creation';
 import { Effects } from '../src/effects';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import { ModifierSet } from '../src/rules/modifiers';
 import { Canon } from '../src/canon/canon';
 import { Fighting } from '../src/rules/fighting';

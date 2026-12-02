@@ -7,7 +7,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Narrator, type Leaf } from '../src/presentation/narrator';
 import { ObservationText } from 'kyr-lang';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 
 // What the page tells, checked over a seeded walk through fresh countries, as a player would read it: nothing said
 // twice on one page; nobody speaking who is not there; no animal speaking; no id or unfilled blank; no true name of a

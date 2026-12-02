@@ -1,5 +1,5 @@
 import tongues from 'languages';
-import { Expressions } from '../expressions';
+import { Expressions } from '../rules/expressions';
 
 export type Form = 'river' | 'lake' | 'peak' | 'pass' | 'wood';
 // One piece of a region's land: what it is, its name in the folk's tongue, and what the name means.

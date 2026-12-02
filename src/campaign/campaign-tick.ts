@@ -1,8 +1,8 @@
 import type { Operators } from './operators';
 import { FictionalTime, type Night } from './fictional-time';
 import { Calendar, type CalendarStart } from './calendar';
-import { Expressions } from '../expressions';
-import { RandomStreams } from '../random-streams';
+import { Expressions } from '../rules/expressions';
+import { RandomStreams } from '../rules/random-streams';
 import { Agency } from './agency';
 import { ActionTime } from './action-time';
 import { CreatureFacts } from './creature-facts';

@@ -1,6 +1,5 @@
-import { Canon } from '../canon/canon';
+import { Ontology } from './ontology';
 import { Callings } from '../ports/callings';
-import { CanonRuntime } from '../canon/canon-runtime';
 import { CastingLevel } from './casting-level';
 import type { Attribute } from './catalog-schema';
 import type { Fighter } from '../model';
@@ -11,7 +10,11 @@ import type { Fighter } from '../model';
 // casts nothing, or a kind of no calling, Charisma, as the SRD's spell-like abilities read it), and #bonusSpellDC what
 // its gear and conditions add to its spells' difficulty.
 export class ActorValues {
-  static hitDice(actor: Fighter): number { return CanonRuntime.hitDice(actor); }
+  // The six qualities, in the order a creature's record keeps them (CreatureSchema.attributes).
+  static readonly attributes: Attribute[] = [
+    'strength', 'dexterity', 'intelligence', 'wisdom', 'constitution', 'charisma',
+  ];
+  static hitDice(actor: Fighter): number { return Ontology.given.hitDice(actor); }
   static of(actor: Fighter, bonusSpellDC: number): Record<string, number> {
     const hitDice = this.hitDice(actor);
     return { strength: actor.strength, dexterity: actor.dexterity, intelligence: actor.intelligence,
@@ -20,6 +23,6 @@ export class ActorValues {
       castingScore: actor[this.castsWith(actor.classId)], bonusSpellDC };
   }
   static castsWith(classId: string | undefined): Attribute {
-    return (classId ? Callings.of(Canon.resolve('classes', classId))?.spellcasting?.attribute : undefined) ?? 'charisma';
+    return (classId ? Callings.of(Ontology.given.resolve('classes', classId))?.spellcasting?.attribute : undefined) ?? 'charisma';
   }
 }

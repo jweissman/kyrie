@@ -2,7 +2,7 @@ import { RuleConstants } from './ports/rule-constants';
 import { Effects, type EffectContext } from './effects';
 import { Defenses, type Defense, type Mitigated } from './rules/defenses';
 import { Fighting } from './rules/fighting';
-import { FighterBody } from './fighter-body';
+import { FighterBody } from './rules/fighter-body';
 import variations from '../data/catalog/variations.json';
 import type { Fighter } from './model';
 import type { Effect } from 'kyr-lang';
@@ -58,10 +58,7 @@ export class KindDefenses {
     return { ...m.guarded ? { guarded: m.guarded } : {}, ...m.bypassed ? { bypassed: m.bypassed } : {} };
   }
   // Its kind's defenses beside those fractions: immunity, flat resistance, reduction, regeneration.
-  static of(fighter: Fighter): Defense[] {
-    const own = FighterBody.of(fighter)?.defenses ?? [];
-    return own.filter(d => !(d.kind === 'resistance' && d.mode === 'fraction'));
-  }
+  static of(fighter: Fighter): Defense[] { return FighterBody.defenses(fighter); }
   // A blow, after the attacker's bonus, through the defender's defenses: it carries its damage type, the weapon's
   // tags, and a spell's (spell, magic). Harm of a kind its regeneration cannot mend stops it at the turn's end.
   static mitigate(target: Fighter, hit: { amount: number; bonus: number; type: string; tags?: string[] },

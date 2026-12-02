@@ -1,5 +1,6 @@
-import { Effects, type EffectContext } from '../effects';
-import { KindDefenses } from '../kind-defenses';
+import { Effecting } from './effecting';
+import type { EffectContext } from '../effect-context';
+import { FighterBody } from './fighter-body';
 import type { Fighter } from '../model';
 
 // Spell resistance (the SRD's; engine-pressure.md §4's resist stage; the manifest's resist.spell): a spell that allows
@@ -11,7 +12,7 @@ import type { Fighter } from '../model';
 export class SpellResistance {
   // What a creature resists spells by: the best of its kind's (and what varies it) spell resistance, or none.
   static of(fighter: Fighter): number {
-    return Math.max(0, ...KindDefenses.of(fighter).map(d => (d.kind === 'spellResistance' ? d.amount : 0)));
+    return Math.max(0, ...FighterBody.defenses(fighter).map(d => (d.kind === 'spellResistance' ? d.amount : 0)));
   }
   // Whether a spell that allows spell resistance gets past this one's: rolled once a casting for each creature.
   static overcomes(target: Fighter, context: EffectContext): boolean {
@@ -22,7 +23,7 @@ export class SpellResistance {
     const difficulty = SpellResistance.of(target);
     if (difficulty <= 0) { resisting.set(target.id, true); return true; }
     const die = context.expressions.number('1d20'),
-      level = Effects.context(actor, context.castingLevel).castingLevel ?? actor.level;
+      level = Effecting.engine.context(actor, context.castingLevel).castingLevel ?? actor.level;
     const success = die + level >= difficulty;
     context.events.push({ type: 'resist', turn: context.turn, actor: actor.id, target: target.id, die, level,
       rolled: die + level, difficulty, success });

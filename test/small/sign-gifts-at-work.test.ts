@@ -4,7 +4,7 @@ import sky from '../../data/imbar/sky.json';
 import { Canon } from '../../src/canon/canon';
 import { Content } from '../../src/content';
 import { CreatureStore } from '../../src/creature-store';
-import { PartyCapabilities } from '../../src/campaign/party-capabilities';
+import { PartyCapabilities } from '../../src/rules/party-capabilities';
 import { Checks } from '../../src/rules/checks';
 import { Items } from '../../src/campaign/items';
 import { Perks } from '../../src/rules/perks';

@@ -5,7 +5,7 @@ import { Content } from '../src/content';
 import { SpellResistance } from '../src/rules/spell-resistance';
 import { KindDefenses } from '../src/kind-defenses';
 import { Effects } from '../src/effects';
-import { Targeting } from '../src/targeting';
+import { Targeting } from '../src/rules/targeting';
 import { FixedStatBlock } from '../src/rules/fixed-stat-block';
 import { ItemCatalog } from '../src/item-catalog';
 import type { Defense } from '../src/rules/defenses';

@@ -3,7 +3,7 @@ import { Fighting, type Combatant } from '../src/rules/fighting';
 import { Content } from '../src/content';
 import { AbilityUse } from '../src/ability-use';
 import { AttackRoutine } from '../src/attack-routine';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import type { EffectContext } from '../src/effects';
 import { SrdRoutinePrototype as Prototype } from './support/srd-routine-prototype';
 

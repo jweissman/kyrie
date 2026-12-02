@@ -4,7 +4,7 @@ import { Canon } from '../src/canon/canon';
 import { CombatProjection } from '../src/combat-projection';
 import { Content } from '../src/content';
 import { Effects, type EffectContext } from '../src/effects';
-import { Targeting } from '../src/targeting';
+import { Targeting } from '../src/rules/targeting';
 
 // Orsino's reflect, executed (it had been only represented): a share of each blow its holder takes goes back on
 // whoever dealt it, through that one's own defences, and the holder takes the rest; never true damage, nor a blow

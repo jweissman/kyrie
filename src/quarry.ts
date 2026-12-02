@@ -1,8 +1,8 @@
 import { Canon } from './canon/canon';
 import { Effects } from './effects';
 import { Fighting } from './rules/fighting';
-import { Targeting } from './targeting';
-import { FighterBody } from './fighter-body';
+import { Targeting } from './rules/targeting';
+import { FighterBody } from './rules/fighter-body';
 import type { BattleState, CombatEvent, Command, Fighter } from './model';
 
 // Whom a foe goes for, as its kind would, and when one of the company steps in front of another. Every foe had struck

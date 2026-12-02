@@ -4,7 +4,7 @@ import { SingleModule } from '../../src/campaign/single-module';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 import { Binder } from '../../src/world/compose/binder';
-import { RandomStreams } from '../../src/random-streams';
+import { RandomStreams } from '../../src/rules/random-streams';
 import { WhyFact } from '../../src/cli/why-fact';
 import { WhyPlacement } from '../../src/cli/why-placement';
 import { WhySources } from '../../src/cli/why-sources';

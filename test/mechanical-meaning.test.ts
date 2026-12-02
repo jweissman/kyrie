@@ -3,7 +3,7 @@ import { Content } from '../src/content';
 import { Battle } from '../src/battle';
 import { AbilityUse } from '../src/ability-use';
 import { Effects } from '../src/effects';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import type { CombatEvent } from '../src/model';
 
 // What a technique says is what it does (the architecture review's A5 and A15, from its probes): a cure lifts what

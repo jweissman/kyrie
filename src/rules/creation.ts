@@ -1,10 +1,9 @@
-import { Canon } from '../canon/canon';
+import { Ontology } from './ontology';
 import { Callings } from '../ports/callings';
 import { Abilities } from '../ports/abilities';
 import type { Attribute, CharacterClass, Proficiencies } from './catalog-schema';
 import { Fighting } from './fighting';
 import { Amounts } from './amounts';
-import { CanonRuntime } from '../canon/canon-runtime';
 import type { ItemCatalog } from '../item-catalog';
 
 export interface Chassis {
@@ -19,9 +18,9 @@ export class Creation {
   static readonly picks: Record<number, number> = { 1: 3, 2: 2, 3: 1 };
   static a(word: string): string { return `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word}`; }
   static classOf(id: string | undefined): CharacterClass | undefined {
-    return id ? Callings.of(Canon.resolve('classes', id)) : undefined;
+    return id ? Callings.of(Ontology.given.resolve('classes', id)) : undefined;
   }
-  static classId(id: string): string { return Canon.resolve('classes', id); }
+  static classId(id: string): string { return Ontology.given.resolve('classes', id); }
   // What a calling brings at the levels after `from` up to `to`: the techniques it learns and the traits it takes.
   static features(classId: string | undefined, from: number, to: number): { abilities: string[]; traits: string[] } {
     const due = (this.classOf(classId)?.features ?? []).filter(f => f.level > from && f.level <= to);
@@ -41,7 +40,7 @@ export class Creation {
         ...st.hitPoints ? { hitPoints: st.hitPoints } : {}, ...st.growth ? { growth: st.growth } : {},
         ...st.hitDice ? { hitDice: st.hitDice } : {} };
     }
-    const a = Canon.ancestries[raceId], c = this.classOf(classId);
+    const a = Ontology.given.ancestries()[raceId], c = this.classOf(classId);
     if (!a || !c) { throw new Error(`A person needs an ancestry and a class: ${raceId}/${classId ?? '-'}`); }
     const attributes: Partial<Record<Attribute, number>> = { ...a.attributes };
     for (const [k, v] of Object.entries(c.attributes)) {
@@ -51,7 +50,7 @@ export class Creation {
     // And what its people are born able to do (a lizardfolk's Blade and bite: Ancestry.techniques).
     return { hitDie: c.hitDie, attributes, abilities: [...c.abilities, ...features.abilities, ...a.techniques ?? []],
       // A wielder fights with weapons of its own size (an ogre a great club: see Sizes).
-      traits: [...a.traits, ...features.traits], weapons: c.weapons.map(w => CanonRuntime.wielded(raceId, w)),
+      traits: [...a.traits, ...features.traits], weapons: c.weapons.map(w => Ontology.given.wielded(raceId, w)),
       armor: c.armor };
   }
   // A level-1 character has its hit die plus its positive CON modifier (the pc template). A creature made above level 1
@@ -84,7 +83,7 @@ export class Creation {
     return s.base + 2 + level + (s.multiplier ?? 0) * mod;
   }
   // What can be learned, prepared or granted: a playable ability (see CanonRuntime.playable).
-  static executable(id: string): boolean { return !!Abilities.of(id) && CanonRuntime.playable(id); }
+  static executable(id: string): boolean { return !!Abilities.of(id) && Ontology.given.playable(id); }
   // The spells of a tradition at one level that Kyr can execute, optionally within a school or domain.
   static spellbook(tradition: string, level: number, restriction?: string): string[] {
     return Abilities.all().filter(([id, a]) => a.spell?.tradition === tradition

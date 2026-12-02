@@ -9,7 +9,7 @@ import { Fighting } from '../src/rules/fighting';
 import { Canon } from '../src/canon/canon';
 import { AbilityUse } from '../src/ability-use';
 import { AttackRoutine } from '../src/attack-routine';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import { StatBlockCheck } from '../src/canon/stat-block-check';
 import type { EffectContext } from '../src/effects';
 

@@ -1,5 +1,5 @@
 import type { Content } from './content';
-import type { Expressions } from './expressions';
+import type { Expressions } from './rules/expressions';
 import type { Area, Effect } from 'kyr-lang';
 import type { CombatEvent, Fighter } from './model';
 import type { HookKey } from './rules/catalog-schema';

@@ -3,7 +3,7 @@ import { AbilityUse } from '../src/ability-use';
 import { Canon } from '../src/canon/canon';
 import { CanonValidation } from '../src/canon/canon-validation';
 import { Content } from '../src/content';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import type { EffectContext } from '../src/effects';
 import type { CombatEvent, Fighter } from '../src/model';
 

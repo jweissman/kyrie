@@ -1,7 +1,7 @@
-import { SettingPort } from '../setting-port';
+import { SettingPort } from '../ports/setting-port';
 import { PresentationResources } from '../ports/presentation-resources';
 import { Calendar } from '../campaign/calendar';
-import { PartyCapabilities } from '../campaign/party-capabilities';
+import { PartyCapabilities } from '../rules/party-capabilities';
 import type { Campaign } from '../campaign/campaign';
 import { CompanySenses } from './company-senses';
 import type { Screen } from '../ui/screen-types';

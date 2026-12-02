@@ -1,4 +1,4 @@
-import { SettingPort } from '../setting-port';
+import { SettingPort } from '../ports/setting-port';
 import { FictionalTime } from './fictional-time';
 
 // When a campaign begins: a day of a month (1 to 30) of a year of the Sun and Moon.

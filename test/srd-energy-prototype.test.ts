@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Content } from '../src/content';
 import { AbilityUse } from '../src/ability-use';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import { Amounts } from '../src/rules/amounts';
 import { ItemCatalog } from '../src/item-catalog';
 import type { EffectContext } from '../src/effects';

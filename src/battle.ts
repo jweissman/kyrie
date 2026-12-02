@@ -3,15 +3,15 @@ import { Spellcasting } from './rules/spellcasting'; import { Conditions } from 
 import { AttackRoutine } from './attack-routine'; import { AbilityUse } from './ability-use';
 import { CreatureStore, type CreatureLease } from './creature-store'; import type { Creature } from './creature';
 import { CombatProjection } from './combat-projection';
-import { Content } from './content'; import { Expressions } from './expressions';
+import { Content } from './content'; import { Expressions } from './rules/expressions';
 import { Effects, type EffectContext } from './effects';
-import { Targeting } from './targeting'; import { Fighting } from './rules/fighting';
+import { Targeting } from './rules/targeting'; import { Fighting } from './rules/fighting';
 import { Morale } from './rules/morale'; import { ShakingOff } from './rules/shaking-off';
 import { Tactics } from './tactics'; import { Parley } from './parley'; import { BattleRoll } from './battle-roll';
 import { Quarry } from './quarry'; import { Positions } from './rules/positions'; import { HitDicePool } from './rules/hit-dice-pool';
 import { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
 import { BattleAbilities } from './battle-abilities'; import { BattleDraws } from './battle-draws';
-import { Telegraph } from './telegraph'; import { FighterBody } from './fighter-body';
+import { Telegraph } from './telegraph'; import { FighterBody } from './rules/fighter-body';
 import type { BattleState, CombatEvent, Command, EncounterParticipant, Fighter, Moment, Outcome, Scenario, Team } from './model';
 
 // Orsino's combat loop (Combat.round and Combat.turn): each round everyone rolls initiative (d20 + DEX modifier +

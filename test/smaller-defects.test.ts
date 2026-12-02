@@ -2,7 +2,7 @@ import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
 import { Content } from '../src/content';
 import { Summoning } from '../src/summoning';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import type { CombatEvent } from '../src/model';
 import type { EffectContext } from '../src/effects';
 import { PlaySession } from '../src/session/play-session';

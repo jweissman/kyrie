@@ -1,5 +1,5 @@
 import tongues from 'languages';
-import { Expressions } from '../expressions';
+import { Expressions } from '../rules/expressions';
 import { GenerationSetting } from '../generation-setting';
 import { RegionLand, type Landmark } from './region-land';
 import { CommonNames } from './common-names';

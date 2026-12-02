@@ -1,6 +1,6 @@
 import { Binder } from '../world/compose/binder';
 import { Trace, type TraceEntry } from '../world/compose/trace';
-import { RandomStreams } from '../random-streams';
+import { RandomStreams } from '../rules/random-streams';
 import type { WorldReport } from '../world/world-assembler';
 import type { WhySources } from './why-sources';
 import { NodeBundleSource } from '../campaign/node-bundle-source';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { Expressions } from '../src/expressions';
-import { RandomStreams } from '../src/random-streams';
+import { Expressions } from '../src/rules/expressions';
+import { RandomStreams } from '../src/rules/random-streams';
 import { Journey } from '../src/session/journey';
 import { PlaySession } from '../src/session/play-session';
 import { Placed } from './support/placed';

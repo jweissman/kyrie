@@ -355,7 +355,7 @@
    "paths": [
     "src/rules",
     "src/ability-use.ts",
-    "src/targeting.ts",
+    "src/rules/targeting.ts",
     "data/catalog/abilities.json"
    ],
    "specs": [

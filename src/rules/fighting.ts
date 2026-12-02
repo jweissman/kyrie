@@ -1,6 +1,5 @@
 import type { Modifiers } from './modifiers';
 import type { Effect } from 'kyr-lang';
-import { FantasyRules } from '../fantasy-rules';
 import { Defenses, type Defense, type Mitigated } from './defenses';
 
 export interface WeaponProfile {
@@ -38,7 +37,13 @@ export interface AttackRoll {
 
 // Orsino's Fighting rules (src/orsino/rules/Fighting.ts), with Orsino's numbers.
 export class Fighting {
-  static statMod(score: number): number { return FantasyRules.statMod(score); }
+  static statMod(score: unknown): number {
+    if (typeof score !== 'number' || !Number.isSafeInteger(score) || score < 1) {
+      throw new Error('statMod expects a positive integer ability score');
+    }
+    // Orsino's Fighting.statMod: round((score − 10) / 2), with JavaScript's half-up rounding (9 → 0, 11 → +1).
+    return Math.round((score - 10) / 2) || 0;
+  }
   static thac0(level: number): number { return 20 - Math.floor(level / 2); }
   static maxSpellLevel(level: number): number { return Math.ceil(level / 2); }
   // Orsino rolls through Commands.roll, which adds allRolls to the natural die and floors the result at 1.

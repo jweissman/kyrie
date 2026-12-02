@@ -14,8 +14,6 @@ class Layers {
   };
   static readonly debt = [
     'campaign/module-bundle.ts -> world/compose/composition',
-    'rules/advancement.ts -> campaign/party-capabilities',
-    'rules/checks.ts -> campaign/party-capabilities',
     'world/drawn-world.ts -> session/play-session',
   ];
   static crossings(): string[] {

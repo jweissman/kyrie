@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { EntityIndex, type Operator, type Predicate, ModuleWriter, ItemNames } from 'kyr-lang';
-import { PartyCapabilities } from '../campaign/party-capabilities';
+import { PartyCapabilities } from '../rules/party-capabilities';
 import { ActionPresentation, type PublicChoice } from './action-presentation';
 import { SkillSources } from './skill-sources';
 import { PlayerRevision } from './player-revision';

@@ -2,8 +2,8 @@
  "about": "The generic layers' direct Canon reads, by the port each is meant to come through (scripts/canon-ports.ts; doc/architecture/mission-22-beta/canon-ports.md); each may only fall (test/small/canon-ports).",
  "counts": {
   "rule constants": 1,
-  "resolution": 35,
-  "character ontology": 59,
+  "resolution": 30,
+  "character ontology": 56,
   "fantasy rules": 24,
   "unclassified": 0
  }

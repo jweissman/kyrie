@@ -1,7 +1,7 @@
 import source from '../../data/sources/srd35/spells.json';
 import { AbilityUse } from '../../src/ability-use';
 import { Effects, type EffectContext } from '../../src/effects';
-import { Targeting } from '../../src/targeting';
+import { Targeting } from '../../src/rules/targeting';
 import { Spellcasting } from '../../src/rules/spellcasting';
 import { Amounts } from '../../src/rules/amounts';
 import type { ArenaAbility, Effect } from 'kyr-lang';

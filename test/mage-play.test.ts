@@ -5,7 +5,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
-import { PartyCapabilities } from '../src/campaign/party-capabilities';
+import { PartyCapabilities } from '../src/rules/party-capabilities';
 import { Obituary } from '../src/narrative/obituary';
 import { Voice } from '../src/narrative/voice';
 import { GeneratedWorld } from './support/generated';

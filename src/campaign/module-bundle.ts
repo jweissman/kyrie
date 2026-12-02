@@ -5,7 +5,7 @@ import { WorldConstructs, ModuleParser, KeptParses, TextHash, type VocabularyCon
   type Module, Diagnostics, type SourceFile, Superseded, Bringing, ModuleSource, type FileSource, SemanticRecords,
   Routes } from 'kyr-lang';
 import { LocalKinds } from '../canon/local-catalog';
-import { RandomStreams } from '../random-streams';
+import { RandomStreams } from '../rules/random-streams';
 import { ModuleAssembly, type AdventureManifest } from './module-assembly';
 import { ModuleNamespace, type ModuleDraft } from './module-namespace';
 import type { InstalledModule } from './definition';

@@ -7,7 +7,7 @@ import { Fighting } from '../src/rules/fighting';
 import { Canon } from '../src/canon/canon';
 import { Content } from '../src/content';
 import { Effects, type EffectContext } from '../src/effects';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import { ItemCatalog } from '../src/item-catalog';
 import { CombatProjection } from '../src/combat-projection';
 import type { LocalCatalog } from '../src/canon/local-catalog';

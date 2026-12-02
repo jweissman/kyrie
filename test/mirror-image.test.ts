@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Battle } from '../src/arena';
 import { Content } from '../src/content';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import { CombatTelling } from '../src/ui/combat-telling';
 import type { CombatEvent, Fighter, Team } from '../src/model';
 

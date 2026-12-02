@@ -1,4 +1,4 @@
-import type { Expressions } from '../expressions';
+import type { Expressions } from '../rules/expressions';
 
 // Dice that count what they settle (InstalledModule.rolled).
 export class CountedDice {

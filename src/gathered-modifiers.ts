@@ -4,7 +4,7 @@ import { CanonRuntime } from './canon/canon-runtime';
 import { KindDefenses } from './kind-defenses';
 import { Content } from './content';
 import { ConditionAmount } from './rules/condition-amount';
-import { FighterBody } from './fighter-body';
+import { FighterBody } from './rules/fighter-body';
 
 // What a fighter's modifiers were gathered from, and what they came to.
 interface Gathered {

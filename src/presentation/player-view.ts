@@ -2,7 +2,7 @@ import { Crossing } from '../campaign/crossing';
 import { OwnWords } from './own-words';
 import { Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText,
   EntityIndex, KyrObservations } from 'kyr-lang';
-import { PartyCapabilities } from '../campaign/party-capabilities';
+import { PartyCapabilities } from '../rules/party-capabilities';
 import type { Campaign } from '../campaign/campaign';
 import type { Operator } from '../campaign/planner';
 import { ActionPresentation, type PublicChoice } from './action-presentation';

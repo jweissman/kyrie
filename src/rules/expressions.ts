@@ -1,9 +1,15 @@
-import { Deem } from 'deem';
-import { FantasyRules } from './fantasy-rules';
-import { CastingLevel } from './rules/casting-level';
+import { Deem, type DeemFunc } from 'deem';
+import { Fighting } from './fighting';
+import { CastingLevel } from './casting-level';
 import type { Amount } from 'kyr-lang';
 
+// Deem's expressions as the rules throw them, seeded: the kernel's own functions (an ability score's modifier), and
+// those a rules domain gives as it is installed (the fantasy rules' names for a story's people: src/fantasy-rules.ts,
+// given as that domain loads, which src/content.ts does). OR-7212: the rules import no domain.
 export class Expressions {
+  private static functions: Record<string, DeemFunc> = { statMod: Fighting.statMod as DeemFunc };
+  // A domain's functions, beside the kernel's (a name given again, the later stands).
+  static extend(functions: Record<string, DeemFunc>): void { this.functions = { ...this.functions, ...functions }; }
   private runtime: Deem;
   private readonly base: string;
   // A stream of draws for each key it is asked under (see keyed), made when first asked.
@@ -15,7 +21,7 @@ export class Expressions {
   }
   constructor(seed: string) {
     this.base = seed;
-    this.runtime = new Deem({ seed: Expressions.seed(seed), stdlib: FantasyRules.functions });
+    this.runtime = new Deem({ seed: Expressions.seed(seed), stdlib: Expressions.functions });
     this.streams.set('', this.runtime);
   }
   // Draws from here on from the stream of a key (a fight's round and whose turn it is: Battle), each key its own,
@@ -24,7 +30,7 @@ export class Expressions {
   keyed(key: string): this {
     let stream = this.streams.get(key);
     if (!stream) {
-      stream = new Deem({ seed: Expressions.seed(`${this.base}|${key}`), stdlib: FantasyRules.functions });
+      stream = new Deem({ seed: Expressions.seed(`${this.base}|${key}`), stdlib: Expressions.functions });
       this.streams.set(key, stream);
     }
     this.runtime = stream;

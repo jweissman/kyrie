@@ -9,7 +9,7 @@ import { Fighting } from '../../src/rules/fighting';
 import { Checks } from '../../src/rules/checks';
 import { Searching } from '../../src/rules/searching';
 import { Advancement } from '../../src/rules/advancement';
-import { PartyCapabilities } from '../../src/campaign/party-capabilities';
+import { PartyCapabilities } from '../../src/rules/party-capabilities';
 import { Traits } from '../../src/ports/traits';
 import { Callings } from '../../src/ports/callings';
 import type { Creature } from '../../src/creature';

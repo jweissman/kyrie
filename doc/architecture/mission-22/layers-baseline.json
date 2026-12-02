@@ -1,7 +1,7 @@
 {
  "about": "Imports that go the wrong way between the layers (MT-16, scripts/layers.ts), kept so that none is added; each removed is taken off.",
  "kinds": {
-  "runtime -> setting": 39,
+  "runtime -> setting": 30,
   "player -> setting": 23
  },
  "edges": [
@@ -15,7 +15,6 @@
   "src/campaign/module-bundle.ts -> src/canon/local-catalog",
   "src/campaign/module-bundle.ts -> src/world/compose/composition",
   "src/campaign/module-installations.ts -> src/canon/local-catalog",
-  "src/campaign/party-capabilities.ts -> src/canon/canon",
   "src/content.ts -> src/canon/canon",
   "src/content.ts -> src/canon/canon-runtime",
   "src/content.ts -> src/canon/canon-validation",
@@ -46,14 +45,6 @@
   "src/presentation/prose-lint.ts -> data/editorial/prose-lint.json",
   "src/presentation/spell-schools.ts -> src/canon/canon",
   "src/quarry.ts -> src/canon/canon",
-  "src/rules/actor-values.ts -> src/canon/canon",
-  "src/rules/actor-values.ts -> src/canon/canon-runtime",
-  "src/rules/checks.ts -> src/canon/canon",
-  "src/rules/creation.ts -> src/canon/canon",
-  "src/rules/creation.ts -> src/canon/canon-runtime",
-  "src/rules/formations.ts -> src/canon/canon",
-  "src/rules/perks.ts -> src/canon/canon",
-  "src/rules/perks.ts -> src/canon/canon-runtime",
   "src/summoning.ts -> src/canon/canon",
   "src/tactics.ts -> src/canon/canon",
   "src/ui/chart-model.ts -> src/world/authored-land",

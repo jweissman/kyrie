@@ -1,5 +1,5 @@
 import { Canon } from '../canon/canon';
-import { Expressions } from '../expressions';
+import { Expressions } from '../rules/expressions';
 import { GenerationSetting } from '../generation-setting';
 import { RegionGeography } from './region-geography';
 import type { Region, Settlement } from './region-writer';

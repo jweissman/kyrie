@@ -4,7 +4,7 @@ import { Callings } from './ports/callings';
 import { Costs } from './costs';
 import { buildSetting, Generator, Template } from 'deem';
 import type { DeemValue } from 'deem';
-import { Expressions } from './expressions';
+import { Expressions } from './rules/expressions';
 import { Effects } from './effects';
 import { FantasyRules } from './fantasy-rules';
 import type { ArenaAbility, VocabularyContext } from 'kyr-lang';
@@ -17,7 +17,7 @@ import { CreatureSchema, type Attribute, type Creature } from './creature';
 import { CombatProjection } from './combat-projection';
 import { Overlays } from './overlays';
 import { Creation } from './rules/creation';
-import { RandomStreams } from './random-streams';
+import { RandomStreams } from './rules/random-streams';
 import { Fighting } from './rules/fighting';
 import type { Fighter } from './model';
 import { GenerationSetting } from './generation-setting';
@@ -78,12 +78,11 @@ export class Content {
   }
   static readonly playableClasses = Object.entries(Callings.table()).filter(([, c]) => c.playable).map(([id]) => id);
   static readonly playableRaces = Object.entries(Canon.ancestries).filter(([, a]) => a.playable).map(([id]) => id);
-  static readonly statuses = CanonRuntime.conditions();
+  static readonly statuses = CanonRuntime.statusTable();
   // Every ability as the fight resolves it, made when first asked for: made as the module was loaded, it had parsed the
   // fantasy rules' verbs at the engine's start, 0.2 s of the worker's before the title's first question (OR-1138).
   // The same list at every asking.
-  static get abilities(): ArenaAbility[] { return Content.made ??= CanonRuntime.abilities(); }
-  private static made?: ArenaAbility[];
+  static get abilities(): ArenaAbility[] { return CanonRuntime.arena(); }
   // One of them by id, the first of it, as find would give it: indexed once (a fight's tactics had searched the four
   // hundred for every command they weighed).
   static ability(id: string): ArenaAbility | undefined {

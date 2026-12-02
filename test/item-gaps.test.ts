@@ -5,7 +5,7 @@ import { CreatureStore } from '../src/creature-store';
 import { Items } from '../src/campaign/items';
 import { CombatProjection } from '../src/combat-projection';
 import { Effects, type EffectContext } from '../src/effects';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import { Burden } from '../src/rules/burden';
 import { Checks } from '../src/rules/checks';
 

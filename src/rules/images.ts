@@ -1,4 +1,5 @@
-import { Effects, type EffectContext } from '../effects';
+import { Effecting } from './effecting';
+import type { EffectContext } from '../effect-context';
 import { Fighting } from './fighting';
 import type { Fighter } from '../model';
 
@@ -11,7 +12,7 @@ import type { Fighter } from '../model';
 export class Images {
   // How many a condition laid now holds: its modifiers' images, thrown by the caster's values; none if it names none.
   static laid(dice: string | undefined, context: EffectContext, holder: Fighter): number {
-    const values = Effects.context(context.actor ?? holder, context.castingLevel);
+    const values = Effecting.engine.context(context.actor ?? holder, context.castingLevel);
     return dice && context.expressions ? Math.max(0, context.expressions.number(dice, values)) : 0;
   }
   // The share of attacks that reach the holder through its images (a forecast's): one in as many as there are, and it.
@@ -23,7 +24,7 @@ export class Images {
   static intercepted(actor: Fighter, target: Fighter, context: EffectContext, ranged: boolean): boolean {
     const held = Images.held(target), expressions = context.expressions;
     if (!held?.images || !expressions || expressions.number(`1d${held.images + 1}`) === 1) { return false; }
-    const roll = Fighting.touch(Effects.combatant(actor), Effects.combatant(target),
+    const roll = Fighting.touch(Effecting.engine.combatant(actor), Effecting.engine.combatant(target),
       sides => expressions.number(`1d${sides}`), ranged);
     if (roll.success) { held.images--; }
     context.events.push({ type: 'attack', turn: context.turn, actor: actor.id, target: target.id, die: roll.die,
@@ -31,7 +32,7 @@ export class Images {
       critical: false, image: true });
     if (!held.images) {
       held.remaining = 0;
-      Effects.expire(target, s => s === held, context);
+      Effecting.engine.expire(target, s => s === held, context);
     }
     return true;
   }

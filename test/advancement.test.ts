@@ -12,7 +12,7 @@ import { CombatProjection } from '../src/combat-projection';
 import type { World } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 import { Checks } from '../src/rules/checks';
-import { PartyCapabilities } from '../src/campaign/party-capabilities';
+import { PartyCapabilities } from '../src/rules/party-capabilities';
 import { CharacterSheets } from '../src/presentation/character-sheet';
 
 describe('advancement', () => {

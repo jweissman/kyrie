@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Canon } from '../src/canon/canon';
 import { Content } from '../src/content';
 import { Effects, type EffectContext } from '../src/effects';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import { ItemCatalog } from '../src/item-catalog';
 import type { CombatEvent } from '../src/model';
 
