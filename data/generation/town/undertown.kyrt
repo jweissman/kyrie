@@ -527,8 +527,11 @@
   Initially Set encounterXp({t}_u_raiser) to 90.
   Milestone {t}_u_dead_laid "laid the dead under the churchyard down again" worth 150 when {t}_u_done({t}_u_raiser) or not able({t}_u_raiser).
   // Spoken to, he has something to say of himself, not only dice to be rolled against him (cold play 6, CL-54's 15).
+  // And a reader asked about his reading stays his hand while he tells it: his patience runs to the end of the next
+  // watch, so the asking is a gentle way past him, as the page leads it (OR-6902: it had changed nothing of him).
   Topic {t}_u_raiser_who with {t}_u_raiser "Ask the man with the black candle who he is" when able({t}_u_raiser) and at({t}_u_raiser, {t}_u_ossuary) once {
     Says "'A reader,' he says. 'I took a book out of a grave, and it says the dead will answer if they are asked properly. I have been asking.'".
+    On discuss { Set patience({t}_u_raiser) to watch(clock) + 2. }
   }
   // His dead stand with him while the candle burns: a fight with him is with them (the man died to one blow, alone,
   // with his dead looking on: Mission 20's fourth round, F 100–101). Pinching the candle out is still the way past.
