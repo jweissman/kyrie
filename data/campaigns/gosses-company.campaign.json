@@ -13,7 +13,8 @@
         "priest": "wending.priest", "trader": "wending.trader" } },
     { "id": "pentrice", "bundle": "../adventures/gosses-company/placed.json",
       "imports": { "party": "wending.party", "joined": "players.joined", "freed": "players.freed", "seen_show": "players.seen_show",
-        "lem_kept": "players.lem_kept" } },
+        "lem_kept": "players.lem_kept",
+        "hat_gone": "players.hat_gone" } },
     { "id": "westmarch", "bundle": "../adventures/gosses-company/road/link.json",
       "imports": { "here": "wending.road_out", "there": "pentrice.road_end" } }
   ],

@@ -42,14 +42,16 @@
     "joined",
     "freed",
     "seen_show",
-    "lem_kept"
+    "lem_kept",
+    "hat_gone"
   ],
   "optional": [
     "word",
     "joined",
     "freed",
     "seen_show",
-    "lem_kept"
+    "lem_kept",
+    "hat_gone"
   ],
   "roles": {
     "party": {

@@ -14,7 +14,11 @@ Module players "The players on the green" {
   Entity seen_show: fact "You have seen Gosse's Company play The Shepherd's Revenge in {town}.".
   Entity freed: fact "You got the players' wagon off the chain in {town}, on their way west to Pentrice.".
   Entity lem_kept: fact "Lem Coyle, the players' chain-man, was paid what he was owed, and has gone west to see the Trial.".
+  // Gosse gone west without his hat (it stayed with Lem, or in the company's pack), as the company saw him go: what the
+  // country over the march reads of him (Pentrice's rep_wood: his hat over his ear only where he has one).
+  Entity hat_gone: fact "Absalom Gosse went west to Pentrice bareheaded: the players' hat never came back to him.".
   Initially Assert established(joined). Initially Assert established(seen_show). Initially Assert established(lem_kept). Initially Assert established(freed).
+  Initially Assert established(hat_gone).
 
   Relation stuck(group). Relation reckoned(group). Relation gone(group). Relation hatHome(group). Relation lemPaid(group).
   Relation lemSent(group). Relation hatRound(group). Relation showPlayed(group).
@@ -193,8 +197,8 @@ Module players "The players on the green" {
   // Their going is told in the town, and they go then, in sight or not (WM-09: they had left without a line, and
   // waited to be gone until the company was off the green, ruts told while the wagon still stood there).
   Rule players_go heard within town when reckoned(gosse) and hour(clock) == 6 and not gone(gosse) and hatHome(gosse) says "At first light the players' wagon goes out of {town} on the west road, Gosse on the tail-board with his hat raised to the houses, Patience walking behind." { Assert gone(gosse). }
-  Rule players_go_bare heard within town when reckoned(gosse) and hour(clock) == 6 and not gone(gosse) and not hatHome(gosse) says "At first light the players' wagon goes out of {town} on the west road, Gosse bareheaded on the tail-board with a hand raised to the houses, Patience walking behind." { Assert gone(gosse). }
-  Rule players_give_up heard within town when watch(clock) >= 1008 and stuck(gosse) and not gone(gosse) says "Gosse's Company go out of {town} on the west road at last, a week late: the reckoning paid with the king's cloak, and the wagon the lighter for it." { Retract stuck(gosse). Assert reckoned(gosse). Assert gone(gosse). }
+  Rule players_go_bare heard within town when reckoned(gosse) and hour(clock) == 6 and not gone(gosse) and not hatHome(gosse) says "At first light the players' wagon goes out of {town} on the west road, Gosse bareheaded on the tail-board with a hand raised to the houses, Patience walking behind." teaches hat_gone { Assert gone(gosse). }
+  Rule players_give_up heard within town when watch(clock) >= 1008 and stuck(gosse) and not gone(gosse) says "Gosse's Company go out of {town} on the west road at last, a week late: the reckoning paid with the king's cloak, and the wagon the lighter for it." teaches hat_gone { Retract stuck(gosse). Assert reckoned(gosse). Assert gone(gosse). }
   Rule players_leave when gone(gosse) and at(gosse, green) {
     Retract at(gosse, green). Retract at(hepzibah, green). Retract at(pudding, green). Retract at(the_bear, green). Retract at(wagon, green).
     Assert stale(on_green). }
