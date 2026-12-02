@@ -76,9 +76,20 @@ class ArcanaSheets {
     await ArcanaSheets.act(page, /^To Finnan's house/);
     await ArcanaSheets.shoot(page, at, 'at-the-fire', 'At the fire in Finnan\'s house: Morwen Ashlock');
     await ArcanaSheets.table(page, 'sit');
-    await ArcanaSheets.shoot(page, at, 'the-table', 'Fog at the window table, a hand dealt');
-    await ArcanaSheets.table(page, 'plain');
-    await ArcanaSheets.shoot(page, at, 'a-trick', 'Fog, a trick played');
+    await ArcanaSheets.shoot(page, at, 'the-table', 'Fog at the window table, a hand dealt: its moves the four');
+    // From here as a player plays it, by the rows (OR-6160: the sheets had sent the moves' commands, and never saw that
+    // the table's rows were the cards' look, the way out and the character, each doing nothing in the Spectrum).
+    await ArcanaSheets.click(page, /^Play the trick straight/);
+    await ArcanaSheets.shoot(page, at, 'a-trick', 'Fog, a trick played from its row');
+    await ArcanaSheets.click(page, /^Your character/);
+    await ArcanaSheets.shoot(page, at, 'table-character', 'The character\'s page, opened from the table');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(1500);
+    await ArcanaSheets.press(page, /^Back to the scene|^Back$/);
+    await page.waitForTimeout(1500);
+    await ArcanaSheets.shoot(page, at, 'table-again', 'Back at the table, the hand as it was');
+    await ArcanaSheets.click(page, /^To the landing at Oakhythe/);
+    await ArcanaSheets.shoot(page, at, 'walked-out', 'Walked out on the hand: the landing, as the way out said');
     await page.close();
   }
   // Into making a life: the title's New Game, as a player begins one.

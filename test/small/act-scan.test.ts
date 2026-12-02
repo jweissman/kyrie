@@ -3,6 +3,9 @@ import { Tiny } from '../support/tiny';
 import { ActScan } from '../support/act-scan';
 import { ActionPresentation } from '../../src/presentation/action-presentation';
 import { RuleWords } from '../../src/narrative/rule-words';
+import { ScreenModel } from '../../src/ui/screen-model';
+import { EngagedRows } from '../support/engaged-rows';
+import { Glanced } from '../support/glanced';
 
 // The hard scan's own fragment (doc/architecture/rca/2026-11-30-ambiguous-command.md): what the kept worlds' scans
 // (test/no-throw-s0, -s4, -s7, CI's suite and the night's) do to a world, done to a tiny one, and seen to find what
@@ -21,6 +24,37 @@ const stair = `
   Company party "You" of 1 at top.
   Goal false.`;
 const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }];
+// An occasion (OR-6160, the owner's play, 1 December: at Morwen Ashlock's table "Look at the Cards" and "Your
+// Character" did nothing, the hand's moves behind a look at the cards): a game of shells at a stall, sat down to, its
+// moves done at the stall, left by laying the shells down or by walking off.
+const shells = `
+  Place stall "the shell-stall" is room at 0, 0 indoors.
+  Place lane "the lane" is room at 1, 0 indoors.
+  Passage lanegate "the way out" is door between stall and lane taking 1 minutes.
+  Thing game "the shells on the board" at stall {
+    State idle "Three shells lie on the board.".
+    State dealt "The shells go round under the man's hands.".
+  }
+  Initially Assert state(game, idle).
+  Action sit "Sit down at the board for a round of shells" at stall {
+    Requires not state(game, dealt). Time 1.
+    On success { Retract state(game, idle). Assert state(game, dealt). Assert engaged_in(actor, game). }
+  }
+  Action guess_left(actor: group, site: place) "Point at the left shell" {
+    Requires at(actor, site) and engaged_in(actor, game). Time 1.
+    On success { Retract engaged_in(actor, game). Retract state(game, dealt). Assert state(game, idle). }
+  }
+  Action guess_right(actor: group, site: place) "Point at the right shell" {
+    Requires at(actor, site) and engaged_in(actor, game). Time 1.
+    On success { Retract engaged_in(actor, game). Retract state(game, dealt). Assert state(game, idle). }
+  }
+  Action fold(actor: group, site: place) "Lay the shells down, and let him keep the stake" {
+    Requires at(actor, site) and engaged_in(actor, game). Time 1.
+    On success { Retract engaged_in(actor, game). Retract state(game, dealt). Assert state(game, idle). }
+  }
+  Rule walked when engaged_in(party, game) and not at(party, stall) { Retract engaged_in(party, game). Retract state(game, dealt). Assert state(game, idle). }
+  Company party "You" of 1 at stall.
+  Goal false.`;
 const start = () => Tiny.start(stair, { party, horizon: ['probing', 'belongings'] });
 describe('the hard scan', () => {
   it('stands the company everywhere with every means, presents and performs each act, and finds nothing here', async () => {
@@ -30,6 +64,14 @@ describe('the hard scan', () => {
     expect(r.performed).toBeGreaterThan(1);
     expect(ActScan.said(r.found)).toEqual([]);
     expect(t.journey.holds('state', 'gear', 'seized')).toBe(true);
+  });
+  it('reads the question an occasion leaves: its moves the four, no row idle (OR-6160)', async () => {
+    const t = await Tiny.start(shells, { party, horizon: ['inhabitants', 'probing', 'belongings'] }), r = await ActScan.scan(t.journey);
+    expect(r.performed).toBeGreaterThan(1);
+    expect(ActScan.said(r.found)).toEqual([]);
+    await t.journey.step('Sit down at the board for a round of shells');
+    expect(ScreenModel.build(t.journey.campaign).engaged?.id).toBeDefined();
+    expect(EngagedRows.idle(Glanced.of(t.journey.session).frame())).toEqual([]);
   });
   it('finds two offers of one public id', async () => {
     const t = await start(), present = ActionPresentation.present.bind(ActionPresentation);
