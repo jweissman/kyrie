@@ -89,7 +89,7 @@ looser rules. It is the owner's call whether this is the right trade before they
 ## The second blind playtest (Gate 1, tier 3)
 
 A blind agent played the deployed build (2e603c8a) as a first-time player, in two runs in two countries, judging
-only the page ([history/playtests/blind-agent-2026-11-15](../../history/playtests/blind-agent-2026-11-15/README.md)).
+only the page ([history/playtests/blind-agent-2026-11-15](../../playtests/blind-agent-2026-11-15/README.md)).
 There was no crash, hang or console error.
 
 Unlike the 13 November tester, it would play again tomorrow. The map now carries a player to their aim, combat no

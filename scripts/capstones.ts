@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// The capstone map (see doc/architecture/mission-21/capstones-brief.md): every feature of the owner's table, what is
+// The capstone map (see doc/history/missions/21/capstones-brief.md): every feature of the owner's table, what is
 // claimed, what a probe observes, the time it took, and the gaps; written to doc/architecture/mission-21/capstones.md.
 //   bun scripts/capstones.ts [--write]
 import { writeFileSync } from 'node:fs';

@@ -7,7 +7,7 @@ import { TerminalMarks } from '../../src/cli/terminal-marks';
 import { Terminal } from '../../src/cli/terminal';
 
 // How the atlas tells an opportunity by where it lies and who looks (the owner, 15 November: atlas perception,
-// characterized; the whole matrix and its findings in doc/architecture/mission-21/atlas-perception.md). A few cells as
+// characterized; the whole matrix and its findings in doc/history/missions/21/atlas-perception.md). A few cells as
 // regressions, the page's reading and the terminal's agreeing; and, as failing cases, what the engine cannot yet say,
 // each naming the generic capability it wants. A failing case that starts to pass is a capability come: move it up.
 describe('the atlas, perceived', () => {

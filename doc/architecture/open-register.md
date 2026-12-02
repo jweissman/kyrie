@@ -692,7 +692,7 @@ The generated-world walks' 292 unpursuable turns are mostly walkers inside the v
 
 ## 41. Experiential pins, by family (the owner, 15 November)
 
-Recurring complaints become a small, durable suite of cheap behavioural pins, organised by family: promise fidelity, attention economy, continuity of intention, opportunity density, character differentiation, computation locality. Each runs complaint → trace → minimal test → root-cause repair → regression. The family map, its pins, baselines and gaps are in [mission-21/experiential-pins.md](mission-21/experiential-pins.md). Rows here are the defects and gaps the pins found.
+Recurring complaints become a small, durable suite of cheap behavioural pins, organised by family: promise fidelity, attention economy, continuity of intention, opportunity density, character differentiation, computation locality. Each runs complaint → trace → minimal test → root-cause repair → regression. The family map, its pins, baselines and gaps are in [mission-21/experiential-pins.md](../history/missions/21/experiential-pins.md). Rows here are the defects and gaps the pins found.
 
 The rows here carry two of the six families; the rest are carried by DN-01..05 (attention), EX-01..05 and PB-16 (continuity of intention), BO-01..10 (opportunity density), RI-03 and the feature pins (character differentiation) (the audit, 17 November).
 
@@ -739,7 +739,7 @@ From one terminal play (doc/reviews/headless-pull-review-2026-11-14.md, the owne
 Causal legibility: who did this, by what learned capability, at what cost, under what rules, and what happened. A calling
 grants education and vocabulary, an ability produces an effect, an authored action arranges circumstances and invokes
 capabilities and never invents an unnamed power. Written up with the audit in
-doc/architecture/mission-21/casting-fiction.md.
+doc/history/missions/21/casting-fiction.md.
 
 | Id | What | Status | Pri | When |
 |---|---|---|---|---|

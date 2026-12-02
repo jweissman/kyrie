@@ -48,7 +48,7 @@ it tests anything. In order of preference:
 What a start costs is counted at each boundary it crosses (`src/costs.ts`: parses, installs, Deem's creatures and
 countries, world composition, sessions, screens). `Tiny` and `Alone` keep the tally of their start, and a spec can
 hold it (`test/small/tiny-costs`). `bun scripts/load-costs.ts` measures every scale cold, warm and in process, and
-`doc/architecture/mission-21/loading-boundaries.md` is the map it made.
+`doc/history/missions/21/loading-boundaries.md` is the map it made.
 
 `bun scripts/spec-audit.ts` classifies every spec file over fifteen seconds by what it starts and what its cases
 assert, and writes the counts the migration is measured by to `doc/architecture/mission-21/spec-audit.md`.

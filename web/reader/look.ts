@@ -1,4 +1,4 @@
-// Mission 21's composition experiments (doc/architecture/mission-21/aesthetic/proposal.md), one address away and
+// Mission 21's composition experiments (doc/history/missions/21/aesthetic/proposal.md), one address away and
 // never the default: ?look=veil (the painting whole, one floating panel), ?look=attend (lenses that promote, not
 // pages), ?look=plate (the painting as a plate, the words in a band beneath). Each is the root's data-look, which
 // look.css reads; the few components that compose differently ask Look.is. Set again at runtime by captures

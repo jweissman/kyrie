@@ -11,7 +11,7 @@ Verbatim:
 > Begin by reading:
 >
 > - `doc/design/ATLAS.md`, `DOCTRINE.md`, and `GRAMMAR.md`.
-> - `doc/architecture/mission-21/colour-atlas.md`.
+> - `doc/history/missions/21/colour-atlas.md`.
 > - `doc/architecture/mission-21/terminal/human-mode.md`, especially TP-03.
 > - `doc/architecture/mission-22/phases-abc-brief.md`, Phase C.
 > - `src/presentation/aspects.ts`, `emphasis.ts`, and `glance-types.ts`.

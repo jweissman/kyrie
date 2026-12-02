@@ -1,6 +1,6 @@
 # The interaction grammar
 
-*Revised 16 November 2026 to the owner's rulings (`doc/architecture/mission-21/owner-rulings-nov16.md` and its
+*Revised 16 November 2026 to the owner's rulings (`doc/history/missions/21/owner-rulings-nov16.md` and its
 amendment). Where the build does not yet comply, the rule says* Not yet. *This is the one contract; older documents that
 differ are superseded where they differ.*
 

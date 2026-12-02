@@ -30,7 +30,7 @@ export class DocInventory {
     ['doc/architecture/mission-22-beta', 'current mission'],
     ['doc/architecture/mission-22-gamma', 'commission (held)'],
     ['doc/architecture/mission-23', 'next mission (draft)'],
-    ['doc/architecture/mission-21', 'generated (outputs kept where their generator writes)'],
+    ['doc/architecture/mission-21', 'generated, and the SRD rules notes specs cite (the record is in history)'],
     ['doc/architecture/mission-22', 'baselines and goldens (read by specs)'],
     ['doc/architecture/perf', 'measurements (dated)'],
     ['doc/architecture/rca', 'root-cause analyses'],

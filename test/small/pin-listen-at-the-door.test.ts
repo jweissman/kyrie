@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ScreenModel } from '../../src/ui/screen-model';
 
-// A Paragon pin (doc/architecture/mission-21/paragon-pins.md): listening at a door. In a dark passage, with the door
+// A Paragon pin (doc/history/missions/21/paragon-pins.md): listening at a door. In a dark passage, with the door
 // shut, the company puts an ear to it and hears what is behind it: voices where the goblins are, nothing where they
 // are not. Hearing passes a shut door, as sight and the sense of who would join do not (the owner, 15 November), and
 // it wants no light. What is heard here is the author's, said as the world stands; what the pin finds about hearing

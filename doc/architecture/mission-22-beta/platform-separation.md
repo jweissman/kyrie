@@ -39,7 +39,7 @@ given, never reads: today the reckoning of days and the sky's signs. `src/canon/
 composition root (the terminal, the browser's worker and pages, and every `bun` run via bunfig's preload). Canon is
 the same problem at a larger scale, and the same remedy applies.
 
-**TB-09, the workflow half, is partly done** (doc/architecture/mission-21/workflow-parity.md):
+**TB-09, the workflow half, is partly done** (doc/history/missions/21/workflow-parity.md):
 
 - Creation is the engine's on both clients. `EngineHost`'s protocol carries it, and `test/creation-conformance`
   makes a life as the terminal plays and as the page's worker is asked, and requires the same life.

@@ -3,7 +3,7 @@ import { CastingAudit } from '../../scripts/casting-audit';
 
 // The casting-fiction invariant, held at what it is today (the owner, 15 November: every authored action that changes
 // the world by magic resolves through a named ability, item, ritual, environmental mechanism or canonical technique;
-// see doc/architecture/mission-21/casting-fiction.md). The audit begins from the consequence (an action that slays or
+// see doc/history/missions/21/casting-fiction.md). The audit begins from the consequence (an action that slays or
 // restores). Two undertown actions are known debt: a calling alone, free, slaying outright where a sleep or a fire
 // should run the ordinary rules. The debt may shrink and may not grow: a new consequential action gated on a calling
 // alone fails here, and wants a named capability (an ability invoked, or an item held and spent).

@@ -23,7 +23,7 @@ export interface Measures {
   // Turns an aim was followed and nothing it was offered led toward it (no gold, nothing pulling next, none of the
   // four on its next step): a blocker.
   lost: number; lostAt: { turn: number; aim: string; at: string; after: string }[]; stranded: number; ended: boolean;
-  // Gate 1's blockers by class (doc/architecture/mission-21/consolidated.md, "Two gates"), and whether the walk
+  // Gate 1's blockers by class (doc/history/missions/21/consolidated.md, "Two gates"), and whether the walk
   // carried an intention of its own to a consequence (an aim it followed seen through).
   blockers: Record<Blocker, number>; consequence: boolean;
   // What the screens showed that the game did not keep (Promises.broken), each the first turn it was found.

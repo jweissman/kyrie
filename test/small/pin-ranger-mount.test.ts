@@ -4,7 +4,7 @@ import { Tiny } from '../support/tiny';
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
 
-// A Paragon pin (doc/architecture/mission-21/paragon-pins.md): a ranger's mount. A named horse is led along, travels
+// A Paragon pin (doc/history/missions/21/paragon-pins.md): a ranger's mount. A named horse is led along, travels
 // with the company, is left at the far end, and is found there again, the same horse, after the company has been
 // away. What the pin finds about riding itself is in paragon-pins.md.
 const country = `
