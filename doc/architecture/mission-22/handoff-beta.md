@@ -2,7 +2,7 @@
 
 For the builder who starts beta with no memory of alpha. It says what to read, what is loose, and how work is done
 here, in that order. The verdict on alpha is [closeout.md](closeout.md); why it ended there, and what beta should
-change, is [alpha-retrospective.md](alpha-retrospective.md). This page does not repeat them.
+change, is [alpha-retrospective.md](../../history/missions/22/alpha-retrospective.md). This page does not repeat them.
 
 ## Read first, in this order
 
@@ -10,16 +10,16 @@ change, is [alpha-retrospective.md](alpha-retrospective.md). This page does not 
 2. [closeout.md](closeout.md): alpha closed as a proving phase, not accepted as a first-hour product. It covers the
    six outcomes, the gate, the responsiveness ruling, beta's entry conditions and four contracts, and what supersedes
    what.
-3. [alpha-acceptance.md](alpha-acceptance.md): the owner's play findings and the three continuity invariants (focus
+3. [alpha-acceptance.md](../../history/missions/22/alpha-acceptance.md): the owner's play findings and the three continuity invariants (focus
    OR-177, opportunity OR-178, undertaking OR-179). These are beta's first contracts.
-4. [alpha-retrospective.md](alpha-retrospective.md): why passing specs did not become trustworthy play.
+4. [alpha-retrospective.md](../../history/missions/22/alpha-retrospective.md): why passing specs did not become trustworthy play.
 5. The owner's design notes that frame beta's architecture:
    - [kyr-semantic-boundaries.md](../../design/kyr-semantic-boundaries.md): authors declare fiction and causality;
      the engine derives the rest;
    - [derived-knowledge-indications.md](../../design/derived-knowledge-indications.md);
    - [deem-kyr-interop.md](../deem-kyr-interop.md): its steps 1 to 3 are for beta's authoring track;
    - [focus-activity-engagement.md](../../design/focus-activity-engagement.md).
-6. [planning-views.md](planning-views.md) and `bun scripts/planning-views.ts`: the register is the record; the capped
+6. [planning-views.md](../../history/missions/22/planning-views.md) and `bun scripts/planning-views.ts`: the register is the record; the capped
    queue is what is worked on.
 
 ## Where main stands

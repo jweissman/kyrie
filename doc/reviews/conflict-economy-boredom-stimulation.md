@@ -47,7 +47,7 @@ The evidence points to four root causes:
 
 1. **A broad action catalogue is compressed into few recurring situation shapes.** The variety study found that the
    first town's three undertown jobs share the same creature-at-a-locked-place shape and the same payment consequence.
-   See [Story-shape variety](../architecture/mission-22/variety-study/report.md).
+   See [Story-shape variety](../history/missions/22/variety-study/report.md).
 2. **Scarcity is real but conversion is thin.** A player can run short of coin, food and light, but large expedition
    gains have often not opened another place, capability or relationship. `WD-07` remains the clearest expression of
    this gap.
@@ -821,7 +821,7 @@ That is more likely to improve excitement than another content layer, another sh
   causes.
 - [Boredom census](../architecture/mission-22/boredom-census.md): repeated, dead and empty acts before and after line
   fixes.
-- [Story-shape variety](../architecture/mission-22/variety-study/report.md): causal variation, development and approach
+- [Story-shape variety](../history/missions/22/variety-study/report.md): causal variation, development and approach
   consequences.
 - [Experience matrix](../architecture/mission-21/terminal/experience.md): opportunity breadth versus buried choices and
   continuation failures.

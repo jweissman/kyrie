@@ -2,7 +2,7 @@
 
 A timeboxed answer to the owner's commission of 23 November: a defect register, a feature atlas and an architecture
 and maturity roadmap, kept apart by purpose without losing the register's history, its stable IDs or its local
-workflow. The owner's own sketch (doc/architecture/mission-22/planning-instruments-reform-2026-11-23.md, with
+workflow. The owner's own sketch (doc/history/missions/22/planning-instruments-reform-2026-11-23.md, with
 scripts/planning-instruments-demo.ts, left uncommitted in the owner's checkout as it fails lint) was the starting point. This note evaluates it and recommends a smaller
 version, which is built: `bun scripts/planning-instruments.ts [defects|atlas|roadmap|trend|next|exit|health]`.
 
