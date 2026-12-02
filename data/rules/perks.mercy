@@ -1,0 +1,105 @@
+// The perks (OR-6090; the owner, 1 December: "perks are a reverse map of what's implemented"; Mercy's Perk form,
+// packages/kyr-lang/src/Mercy.ohm). Each is what a character may take that changes what they can do: its tier (0 a
+// microperk, 1 a perk, 2 a major one), its kind, its glyph (an emblem of data/paintings/emblems.json, no two perks the
+// same), when it is offered, and its effects. Its Atlas colour is never written here: the rules read it from what its
+// effects touch (src/canon/perk-forms.ts). Each is held as a trait of the perk category, as the creation perks were.
+// The perk map (doc/architecture/perk-map.md, `bun scripts/perk-map.ts`) counts what each touches, and what nothing does.
+
+// A life's first perk, one of each of the Atlas's five families (the owner, 26 November: "perk selection at startup is
+// very important for character differentiation"; OR-153).
+Perk far_seeing "Far-seeing" tier 1 kind grant glyph wise offered at creation
+  says "Reads what is meant behind what is said, and what is coming: Insight, and a steadier will." {
+  Teach insight. Raise will saves by 1.
+}
+Perk keen_eyed "Keen-eyed" tier 1 kind grant glyph sight offered at creation
+  says "Has read and remembers, and sees what is out of its place: Lore." {
+  Teach lore.
+}
+Perk tactician "Tactician" tier 1 kind boost glyph discipline offered at creation
+  says "Sees the shape of a fight before it begins: +2 initiative." {
+  Raise initiative by 2.
+}
+Perk haggler "Haggler" tier 1 kind grant glyph life_trade offered at creation
+  says "Knows what things are worth and how to talk a price down: Persuasion." {
+  Teach persuasion.
+}
+Perk mathematician "Mathematician" tier 1 kind grant glyph craft offered at creation
+  says "Thinks number and pattern through to proof: +1 intelligence, Lockwork and Mathematics. Mathematical checks succeed by proof; unseen properties and safe operation still require evidence." {
+  Teach lockwork. Teach mathematics. Prove mathematics checks. Raise intelligence by 1.
+}
+
+// A boost for each of the six qualities, at any level gained.
+Perk mighty "Mighty" tier 1 kind boost glyph life_arms offered when level >= 2
+  says "Stronger than they look: +1 strength." { Raise strength by 1. }
+Perk light_footed "Light-footed" tier 1 kind boost glyph life_shadows offered when level >= 2
+  says "Quick in the hands and on the feet: +1 dexterity." { Raise dexterity by 1. }
+Perk hale "Hale" tier 1 kind boost glyph toughness offered when level >= 2
+  says "Shrugs off cold, hunger and hurt: +1 constitution." { Raise constitution by 1. }
+Perk studious "Studious" tier 1 kind boost glyph life_learning offered when level >= 2
+  says "Learns what is put in front of them: +1 intelligence." { Raise intelligence by 1. }
+Perk shrewd "Shrewd" tier 1 kind boost glyph seer offered when level >= 2
+  says "Weighs people and chances well: +1 wisdom." { Raise wisdom by 1. }
+Perk winning "Winning" tier 1 kind boost glyph life_court offered when level >= 2
+  says "People like them, and listen: +1 charisma." { Raise charisma by 1. }
+
+// A trade-off for each: a quality lowered for more elsewhere.
+Perk slight "Slight" tier 1 kind tradeoff glyph life_wild offered when level >= 2 and strength >= 9
+  says "Small and light, and hard to see: −1 strength, +1 dexterity, Stealth +2." {
+  Lower strength by 1. Raise dexterity by 1. Raise stealth checks by 2.
+}
+Perk heavy_handed "Heavy-handed" tier 1 kind tradeoff glyph brave offered when level >= 2 and dexterity >= 9
+  says "All weight and no finesse: −1 dexterity, +1 strength, Brawn +2." {
+  Lower dexterity by 1. Raise strength by 1. Raise brawn checks by 2.
+}
+Perk bookish "Bookish" tier 1 kind tradeoff glyph the_book offered when level >= 2 and constitution >= 9
+  says "Indoors too long: −1 constitution, +1 intelligence, Lore +2." {
+  Lower constitution by 1. Raise intelligence by 1. Raise lore checks by 2.
+}
+Perk unlettered "Unlettered" tier 1 kind tradeoff glyph life_earth offered when level >= 2 and intelligence >= 9
+  says "Never learned their letters, and never needed them: −1 intelligence, +1 constitution, Fortitude +2." {
+  Lower intelligence by 1. Raise constitution by 1. Raise fortitude saves by 2.
+}
+Perk headstrong "Headstrong" tier 1 kind tradeoff glyph life_roads offered when level >= 2 and wisdom >= 9
+  says "First in, and seldom sorry: −1 wisdom, +3 initiative." {
+  Lower wisdom by 1. Raise initiative by 3.
+}
+Perk taciturn "Taciturn" tier 1 kind tradeoff glyph life_water offered when level >= 2 and charisma >= 9
+  says "Says little and misses less: −1 charisma, +1 wisdom, Insight +2." {
+  Lower charisma by 1. Raise wisdom by 1. Raise insight checks by 2.
+}
+
+// A perception perk for each of the Atlas's colours: what its family notices, sharper.
+Perk omen_reader "Omen-reader" tier 1 kind boost glyph lightbringer offered when level >= 2
+  says "Reads what is coming in small things: Insight +2, Rites +2." {
+  Raise insight checks by 2. Raise rites checks by 2.
+}
+Perk searcher "Searcher" tier 1 kind boost glyph search offered when level >= 2
+  says "Finds what was put away: +2 to searching, Lore +1." {
+  Raise search by 2. Raise lore checks by 1.
+}
+Perk watchful "Watchful" tier 1 kind boost glyph look_about offered when level >= 2
+  says "Never quite surprised: +1 initiative, Reflex +1." {
+  Raise initiative by 1. Raise reflex saves by 1.
+}
+Perk appraiser "Appraiser" tier 1 kind boost glyph courier offered when level >= 2
+  says "Sees what a bargain hides: Persuasion +2, Deception +1." {
+  Raise persuasion checks by 2. Raise deception checks by 1.
+}
+Perk pattern_seer "Pattern-seer" tier 1 kind boost glyph diviner offered when level >= 2
+  says "Sees the order in a mechanism: Mathematics +2, Lockwork +1." {
+  Raise mathematics checks by 2. Raise lockwork checks by 1.
+}
+
+// A focus for every kind of weapon and every type of armour, written once over the catalog (data/catalog/items).
+Perk focus_?w "?w focus" tier 0 kind boost for each weaponkind ?w offered when level >= 2
+  says "Practised with one kind of weapon: +1 to hit with it." { Raise hits with ?w by 1. }
+Perk guard_?a "?a guard" tier 0 kind boost for each armourtype ?a offered when level >= 2
+  says "Practised in one kind of armour: +1 to armour class in it." { Raise guard in ?a armour by 1. }
+
+// A conjunction, on the second list (the owner, 1 December: "Howdy, Sheriff", desert and blue: a cowboy-investigator):
+// only for a life of the law that began in the desert.
+Perk howdy_sheriff "Howdy, Sheriff" tier 2 kind boost glyph order
+  offered when level >= 2 and terrain desert and profession reeve or advocate or lawyer or game_warden
+  says "The law where there is little of it, and an eye for who broke it: Lore +2, +2 to searching, Intimidation +1." {
+  Raise lore checks by 2. Raise search by 2. Raise intimidation checks by 1.
+}

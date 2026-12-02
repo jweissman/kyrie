@@ -42,7 +42,7 @@ export class AutoPlayer {
     look: /^(examine|read|look|listen|prod|search|study|inspect|watch)\w*\(?/, take: /^(take|collect|pick)\w*\(/,
     care: /^(rest|take_lodging|make_camp|camp|sleep|take_healing|tend|bind|heal|eat)\w*\(?/,
     trade: /^(buy|sell|barter)\w*\(/, gear: /^(equip|unequip|light|douse|put)\w*\(/,
-    grow: /^(learn_skill|raise_quality|learn_spell|take_feat|prepare_spell)\(/,
+    grow: /^(learn_skill|raise_quality|learn_spell|take_feat|take_perk|prepare_spell)\(/,
     join: /^(join|hire|recruit|invite)\w*\(/,
     // Meeting a demand: road-money, a toll, a fine, an empty purse turned out, going quietly (a module's own action
     // is named for its module: raidersFolk__pay_road_money).

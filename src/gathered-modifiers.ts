@@ -49,7 +49,8 @@ export class GatheredModifiers {
     const counted = fighter.statuses.filter(s => s.amount)
       .map(s => ConditionAmount.added(Content.statuses[s.id]?.perAmount, s));
     const at = { ...fighter.environment ? { environment: fighter.environment } : {},
-      ...fighter.equipment?.weapon ? { weapon: fighter.equipment.weapon } : {} };
+      ...fighter.equipment?.weapon ? { weapon: fighter.equipment.weapon } : {},
+      ...fighter.equipment?.armor ? { armor: fighter.equipment.armor } : {} };
     return ModifierSet.sum([...conditions, ...counted, ...CanonRuntime.passives(fighter.traits, at).modifiers,
       fighter.equipment?.modifiers ?? {}, ...KindDefenses.fractions(fighter)]);
   }

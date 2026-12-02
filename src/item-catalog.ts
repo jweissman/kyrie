@@ -23,6 +23,8 @@ export interface BodyStatistics {
 }
 export interface Equipment {
   modifiers: Modifiers; hooks: Hooks; weapon: WeaponProfile; armorAc: number;
+  // The worn armour's type (metal, leather, cloth), for a perk that holds only in it (a guard: data/rules/perks.mercy).
+  armor?: { type?: string };
   // Its body's natural armour, its hide, beside what it wears (see Statistics.hide).
   hide?: number;
   // A person's own natural weapons, beside what they hold (a lizardfolk's bite: Ancestry.natural).
@@ -312,10 +314,16 @@ export class CatalogContext {
         : natural?.strikes ? routine![0]! : this.body(CreatureVariants.weapon(creature, natural?.weapon) ?? 'fist', natural),
       armorAc: worn ? this.get(worn.definition).armor!.ac : natural?.armor ? this.get(natural.armor).armor!.ac
         + StatExpressions.armor(natural.armorBonus, { level: creature.base.level }) : 0,
+      ...this.wornType(worn?.definition),
       ...CatalogContext.hide(creature.raceId, natural) ? { hide: CatalogContext.hide(creature.raceId, natural) } : {},
       ...this.bodied(creature.raceId),
       body: species ? this.bodyStats(species) : null,
       ...routine ? { routine } : {} };
+  }
+  // The type of the armour worn (metal, leather, cloth), for a guard perk (data/rules/perks.mercy).
+  private wornType(definition: string | undefined): { armor?: { type: string } } {
+    const type = definition ? this.get(definition).armor?.type : undefined;
+    return type ? { armor: { type } } : {};
   }
   // A person's own natural weapons, their people's (Ancestry.natural), each at its own damage.
   private bodied(raceId: string): { bodied?: WeaponProfile[] } {

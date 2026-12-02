@@ -6,7 +6,9 @@ import { Amounts } from '../rules/amounts';
 import type { Ability, Condition, Hooks, ItemKind, Modifiers, Perk, Species, WeaponStats } from '../rules/catalog-schema';
 
 // Where a perk is asked about: the holder's environment, and the weapon it wields.
-export interface PerkAt { environment?: string; weapon?: { weight?: string; missile?: boolean } }
+export interface PerkAt {
+  environment?: string; weapon?: { weight?: string; missile?: boolean; kind?: string }; armor?: { type?: string };
+}
 
 export interface RuntimeItem {
   name: string; description: string; value?: number; mass?: number; carries?: number; category?: ItemKind['category']; slot?: string;
@@ -148,7 +150,7 @@ export class CanonRuntime {
       return t;
     });
     const conditional = held.flatMap(t => (t.perks ?? [])
-      .filter(p => (p.environment || p.weapon) && this.holds(p, at)));
+      .filter(p => (p.environment || p.weapon || p.armor) && this.holds(p, at)));
     return { modifiers: [...held.map(t => t.modifiers), ...conditional.map(p => p.modifiers)], hooks: [] };
   }
   // Whether a conditional perk holds: its environment is where the holder is; its weapon is the kind wielded (Orsino
@@ -156,6 +158,8 @@ export class CanonRuntime {
   static holds(perk: Perk, at: PerkAt): boolean {
     if (perk.environment && perk.environment !== at.environment) { return false; }
     if (perk.weapon?.weight && perk.weapon.weight !== at.weapon?.weight) { return false; }
+    if (perk.weapon?.kind && perk.weapon.kind !== at.weapon?.kind) { return false; }
+    if (perk.armor?.type && perk.armor.type !== at.armor?.type) { return false; }
     return !(perk.weapon?.type === 'melee' && at.weapon?.missile);
   }
 }

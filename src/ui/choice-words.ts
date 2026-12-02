@@ -9,7 +9,7 @@ export class ChoiceWords {
   // lessons) and the Book's (spells prepared, a development spent, as creation's long pages are). Every other act is a
   // row of its own, in whole words, wherever it is offered.
   static readonly unfolds: ReadonlySet<string> = new Set(['buy', 'buy_goods', 'buy_item', 'train_member',
-    'prepare_spell', 'raise_quality', 'learn_skill', 'learn_spell', 'take_feat']);
+    'prepare_spell', 'raise_quality', 'learn_skill', 'learn_spell', 'take_feat', 'take_perk']);
   static joined(label: string, rest: string): string {
     const article = /^(A|An|The|Some) /.test(rest);
     const runs = /\b(on|for|to|with|by|at|from|into)$/i.test(label) || !/^[A-Z]/.test(rest) || article;

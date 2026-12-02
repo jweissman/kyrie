@@ -179,6 +179,7 @@ export class ChoiceGrouping {
     learn_skill: { slot: 'member', param: 'member', path: ['Advance', 'Take up a skill', '{skill}'] },
     learn_spell: { slot: 'member', param: 'member', path: ['Advance', 'Learn a spell', '{spell}'], tells: 'spell' },
     take_feat: { slot: 'member', param: 'member', path: ['Advance', 'Take up a feat', '{choice}'], tells: 'choice' },
+    take_perk: { slot: 'member', param: 'member', path: ['Advance', 'Take a perk', '{choice}'], tells: 'choice' },
     // Each wait a flat row in whole words, as the world names it (PB-02, the owner's ruling of 20 November: only a
     // fight unfolds; a "Wait" opener had held "A while", "An hour", "Until dark", fragments of an act).
     wait: { slot: 'camp', path: ['Wait a while'] },

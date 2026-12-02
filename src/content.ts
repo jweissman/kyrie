@@ -55,6 +55,8 @@ export type CreatureGenerationContext = Partial<Record<Attribute, number>> & {
   sign?: string;
   // The perk chosen at creation (see CreationPerks), held as a trait.
   perk?: string;
+  // The country the life begins in, the terrain its region was rolled with, for a perk offered there (OR-6094).
+  terrain?: string;
   // The black card chosen at creation (the arcana: data/catalog/items/arcana.json), carried from the first, worn.
   charm?: string;
   // The standing chosen at creation (data/standing/standings.json): the lot the life begins in, its station
@@ -206,7 +208,7 @@ export class Content {
       base: { ...scores as Record<Attribute, number>, level, abilities: [], maxHp: 1, maxMana: 0, speed: 0 },
       state: { hp: 1, mana: 0, gold: 0, experience: 0, learnedAbilities: [], conditions: [] } };
     if (context.backgroundId) { creature.backgroundId = context.backgroundId; }
-    for (const k of ['likeness', 'sign'] as const) { if (context[k]) { creature[k] = context[k]; } }
+    for (const k of ['likeness', 'sign', 'terrain'] as const) { if (context[k]) { creature[k] = context[k]; } }
     if (context.professionId) { creature.professionId = context.professionId; }
     Overlays.validate({ classId, backgroundId: context.backgroundId, professionId: context.professionId }, id, catalog);
     Overlays.apply(creature);

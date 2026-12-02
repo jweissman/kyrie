@@ -801,7 +801,7 @@
     "faithful": 716,
     "adapted": 432,
     "represented": 4,
-    "kyr": 680,
+    "kyr": 720,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -879,7 +879,7 @@
       "faithful": 16,
       "adapted": 3,
       "represented": 0,
-      "kyr": 42,
+      "kyr": 82,
       "unsupported": 4,
       "unreachable": 0,
       "data-only": 0
@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 450,
+    "kyr": 452,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 393,
+      "kyr": 395,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -6430,6 +6430,286 @@
   {
    "id": "trait:mathematician",
    "title": "Mathematician",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:mighty",
+   "title": "Mighty",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:light_footed",
+   "title": "Light-footed",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:hale",
+   "title": "Hale",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:studious",
+   "title": "Studious",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:shrewd",
+   "title": "Shrewd",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:winning",
+   "title": "Winning",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:slight",
+   "title": "Slight",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:heavy_handed",
+   "title": "Heavy-handed",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:bookish",
+   "title": "Bookish",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:unlettered",
+   "title": "Unlettered",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:headstrong",
+   "title": "Headstrong",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:taciturn",
+   "title": "Taciturn",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:omen_reader",
+   "title": "Omen-reader",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:searcher",
+   "title": "Searcher",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:watchful",
+   "title": "Watchful",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:appraiser",
+   "title": "Appraiser",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:pattern_seer",
+   "title": "Pattern-seer",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_axe",
+   "title": "Axe focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_blade",
+   "title": "Blade focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_bow",
+   "title": "Bow focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_club",
+   "title": "Club focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_crossbow",
+   "title": "Crossbow focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_dart",
+   "title": "Dart focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_flail",
+   "title": "Flail focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_javelin",
+   "title": "Javelin focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_mace",
+   "title": "Mace focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_morningstar",
+   "title": "Morningstar focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_pick",
+   "title": "Pick focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_polearm",
+   "title": "Polearm focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_shuriken",
+   "title": "Shuriken focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_sling",
+   "title": "Sling focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_spear",
+   "title": "Spear focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_staff",
+   "title": "Staff focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_trident",
+   "title": "Trident focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_warhammer",
+   "title": "Warhammer focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:focus_whip",
+   "title": "Whip focus",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:guard_cloth",
+   "title": "Cloth guard",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:guard_leather",
+   "title": "Leather guard",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:guard_metal",
+   "title": "Metal guard",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:howdy_sheriff",
+   "title": "Howdy, Sheriff",
    "status": "kyr",
    "book": "phb",
    "section": "traits/traits-perk"
@@ -15423,6 +15703,13 @@
    "section": "world-rules/rules-care"
   },
   {
+   "id": "rule:care.perk",
+   "title": "perk, perkOpen",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-care"
+  },
+  {
    "id": "rule:care.companion",
    "title": "companion",
    "status": "kyr",
@@ -15488,6 +15775,13 @@
   {
    "id": "rule:care.take_feat",
    "title": "take feat",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-care"
+  },
+  {
+   "id": "rule:care.take_perk",
+   "title": "take perk",
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-care"

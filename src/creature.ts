@@ -32,6 +32,8 @@ export interface Creature {
   likeness?: string;
   // The sign of Imbar's sky they were born under (data/imbar/sky.json), the protagonist's, chosen at creation.
   sign?: string;
+  // The country a life began in (the terrain its region was rolled with), for a perk offered there (OR-6094).
+  terrain?: string;
   // What it is beside its kind (data/catalog/variations.json): old, of iron, of the red lineage; kept as it was made.
   variations?: string[];
   base: Attributes & {
@@ -45,7 +47,7 @@ export interface Creature {
     prepared?: string[][]; ready?: string[][];
     // What levels gained have still to be spent: developments (a point of a quality, or a skill), spells to learn,
     // feats to take. A development is counted as `qualities`, the name it had when a point was all it could be.
-    advances?: { qualities: number; spells: number; feats?: number };
+    advances?: { qualities: number; spells: number; feats?: number; perks?: number };
     // The skills taken up with developments, beyond what background, calling and gear bring (see Advancement).
     skills?: string[];
     learnedAbilities: string[]; conditions: ConditionInstance[]; inventory?: ItemInstance[];
@@ -61,7 +63,7 @@ export class CreatureSchema {
   // What levels have still to give, and the skills taken up with them.
   static validateProgress(creature: Creature, catalog: ItemCatalog) {
     const advances = creature.state.advances;
-    const counts = advances ? [advances.qualities, advances.spells, advances.feats ?? 0] : [];
+    const counts = advances ? [advances.qualities, advances.spells, advances.feats ?? 0, advances.perks ?? 0] : [];
     if (!counts.every(n => Number.isSafeInteger(n) && n >= 0)) {
       throw new Error(`Invalid advances: ${creature.id}`);
     }

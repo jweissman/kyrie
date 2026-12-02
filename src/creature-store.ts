@@ -132,19 +132,23 @@ export class CreatureStore {
     const qualities = Object.fromEntries(CreatureSchema.attributes.map(k => [k, 0]));
     return { ...base, level: 0, maxHp: 0, maxSlots: [], abilities: [], ...qualities };
   }
-  // Qualities only rise, and by no more than the points of advance spent; feats are only added, one for each feat
-  // spent; abilities and traits only by what those feats grant and the calling brings at the levels gained.
+  // Qualities only rise, and by no more than the points of advance spent; feats and perks are only added, one for
+  // each feat or perk spent; abilities and traits only by what those feats grant and the calling brings at the levels
+  // gained.
   private static spent(previous: Creature, next: Creature, endowed = 0): boolean {
     const raised = CreatureSchema.attributes.map(k => next.base[k] - previous.base[k]);
     const points = (previous.state.advances?.qualities ?? 0) - (next.state.advances?.qualities ?? 0);
     const features = Creation.features(next.classId, previous.base.level, next.base.level);
     const taken = (next.traits ?? []).filter(t => !(previous.traits ?? []).includes(t) && !features.traits.includes(t));
     const feats = (previous.state.advances?.feats ?? 0) - (next.state.advances?.feats ?? 0);
+    const perks = (previous.state.advances?.perks ?? 0) - (next.state.advances?.perks ?? 0);
+    const takenFeats = taken.filter(t => Traits.of(t)?.category === 'feat');
     const granted = new Set([...previous.base.abilities, ...features.abilities,
       ...taken.flatMap(t => Traits.of(t)?.grants?.abilities ?? [])]);
     return raised.every(n => n >= 0) && raised.reduce((a, b) => a + b, 0) <= Math.max(0, points) + endowed
-      && (previous.traits ?? []).every(t => next.traits?.includes(t)) && taken.length <= Math.max(0, feats)
-      && taken.every(t => Traits.of(t)?.category === 'feat')
+      && (previous.traits ?? []).every(t => next.traits?.includes(t)) && takenFeats.length <= Math.max(0, feats)
+      && taken.length - takenFeats.length <= Math.max(0, perks)
+      && taken.every(t => ['feat', 'perk'].includes(Traits.of(t)?.category ?? ''))
       && previous.base.abilities.every(a => next.base.abilities.includes(a))
       && next.base.abilities.every(a => granted.has(a));
   }

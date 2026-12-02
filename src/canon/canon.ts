@@ -38,6 +38,7 @@ import professions from '../../data/catalog/professions.json';
 import forms from '../../data/catalog/forms.json';
 import { Defenses } from '../rules/defenses';
 import { ItemOverlays } from './item-overlays';
+import { PerkForms } from './perk-forms';
 import { BackgroundCatalog, type BackgroundTables, type CompiledBackground, type Forms, type KyrProfession } from '../rules/background-catalog';
 import type {
   Ability, Ancestry, CharacterClass, Condition, Deity, Domain, Habitat, ItemKind, Plant, Procedure, Skill,
@@ -105,7 +106,8 @@ export class Canon {
   static readonly abilities = Canon.merge<Ability>('ability', orsinoAbilities.abilities, abilities.abilities);
   static readonly conditions = Canon.merge<Condition>('condition', orsinoConditions.conditions,
     { ...conditions.conditions, ...Canon.favours() });
-  static readonly traits = Canon.merge<Trait>('trait', orsinoTraits.traits, traits.traits);
+  // The perks, declared in Mercy (data/rules/perks.mercy), beside the hand-written traits (OR-6090).
+  static readonly traits = Canon.merge<Trait>('trait', orsinoTraits.traits, { ...traits.traits, ...PerkForms.traits() });
   // A people's size is a trait its members are born with (small, large: see Sizes), beside its own.
   static readonly ancestries = Object.fromEntries(Object.entries(ancestries.ancestries as unknown as
     Record<string, Ancestry>).map(([id, a]) => [id, a.size ? { ...a, traits: [...a.traits, a.size] } : a]));

@@ -86,7 +86,9 @@ export class EngineCreation {
     const calling = catalog.callings.find(c => c.id === member.classId);
     const weapon = !member.weapon && calling ? CreationRules.best(calling.weapons, member, catalog)?.id : undefined;
     return { campaign: at.campaign, seed: at.seed,
-      party: [{ ...member, name: CreationDefaults.named(member, flow.setting), ...weapon ? { weapon } : {} }],
+      // The country it begins in is the life's (Creature.terrain), for a perk offered there.
+      party: [{ ...member, name: CreationDefaults.named(member, flow.setting), ...weapon ? { weapon } : {},
+        ...at.terrain ? { terrain: at.terrain } : {} }],
       ...at.terrain ? { terrain: at.terrain } : {}, ...origin ? { origin } : {} };
   }
   // The life drawn whole from the flow's own defaults, to set out with at once (see CreationFlow.rolled).

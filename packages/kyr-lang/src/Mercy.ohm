@@ -71,4 +71,42 @@ Mercy <: Kyr {
   PhraseRest = PhraseReadings PhraseNeeds? macroBody
   PhraseReadings = "reads" NonemptyListOf<string, ",">
   PhraseNeeds = "needs" Predicate
+  // Perks (OR-6090; the owner, 1 December: "perks are a reverse map of what's implemented"): what a character may
+  // take that changes what they can do. Each is declared once: its tier, its kind (boost, tradeoff, rule, grant,
+  // lens), its glyph (an emblem), the conditions it is offered on, and its effects, each a statement of what its holder
+  // can do that they could not (a skill taught, a check raised or proved, a quality raised or lowered, a save, the
+  // initiative, blows with a kind of weapon, guard in a kind of armour, a search). Its Atlas colour is never written:
+  // it is read from what its effects touch (MercyPerks, PerkForms). `for each` writes one perk for every element of a
+  // catalog domain (a kind of weapon, a type of armour), `?x` the element in its id, its name and its effects.
+  //   Perk keen_eyed "Keen-eyed" tier 1 kind grant glyph sight offered at creation { Teach lore. }
+  //   Perk focus_?w "?w focus" tier 1 kind boost for each weaponkind ?w offered when level >= 2 { Raise hits with ?w by 1. }
+  PerkText = PerkDefinition*
+  PerkDefinition = "Perk" PerkHead PerkRest
+  PerkHead = PerkName string PerkSheet
+  PerkRest = PerkEach? PerkOffer? PerkSays? PerkEffects
+  PerkName = (identPart | "?")+
+  PerkSheet = "tier" integer "kind" ident PerkGlyph?
+  PerkGlyph = "glyph" ident
+  PerkEach = "for" "each" ident variable
+  PerkOffer = "offered" "at" "creation" -- creation
+            | "offered" "when" NonemptyListOf<PerkCondition, kwAnd> -- when
+  PerkSays = "says" string
+  PerkCondition = "level" PerkCompare integer -- level
+                | "calling" NonemptyListOf<ident, kwOr> -- calling
+                | "profession" NonemptyListOf<ident, kwOr> -- profession
+                | "terrain" NonemptyListOf<ident, kwOr> -- terrain
+                | "holding" ident -- holding
+                | ident PerkCompare integer -- quality
+  PerkCompare = ">=" | "<="
+  PerkEffects = "{" PerkEffect* "}"
+  PerkEffect = "Teach" term "." -- teach
+             | "Prove" term "checks" "." -- prove
+             | PerkDirection "initiative" "by" integer "." -- initiative
+             | PerkDirection "search" "by" integer "." -- search
+             | PerkDirection "hits" "with" term "by" integer "." -- hits
+             | PerkDirection "guard" "in" term "armour" "by" integer "." -- guard
+             | PerkDirection term "checks" "by" integer "." -- checks
+             | PerkDirection term "saves" "by" integer "." -- saves
+             | PerkDirection term "by" integer "." -- quality
+  PerkDirection = "Raise" | "Lower"
 }
