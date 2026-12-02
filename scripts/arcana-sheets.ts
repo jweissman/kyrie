@@ -98,8 +98,9 @@ class ArcanaSheets {
       // The console boots once a visit: any key lets it go.
       await page.waitForTimeout(1500);
       await page.keyboard.press('Space');
-      await page.waitForSelector('.zx [data-row="begin"]', { timeout: 120000 });
-      await page.locator('.zx [data-row="begin"]').first().click();
+      // The title's first way in (its rows the engine's: OR-4850), a new life where none is kept.
+      await page.waitForSelector('.zx .zx-row', { timeout: 120000 });
+      await page.locator('.zx .zx-row').first().click();
     } else {
       await page.getByText('New Game', { exact: false }).first().click({ timeout: 120000 });
     }
@@ -121,7 +122,7 @@ class ArcanaSheets {
         if (await ArcanaSheets.press(page, words)) { await page.waitForTimeout(1200); }
         return;
       }
-      if (!await ArcanaSheets.press(page, /^(Yourself|Something else…|More…)/)) { break; }
+      if (!await ArcanaSheets.press(page, /^(Yourself|Something else…|More…|Back to the first)/)) { break; }
       await page.waitForTimeout(800);
     }
     console.log(`no row ${words} to click`);
