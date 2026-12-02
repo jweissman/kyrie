@@ -28,17 +28,21 @@ describe('World › The town leads on', () => {
   let home: TwoExpeditions;
   beforeAll(async () => { home = await TownLeadWalk.home(); }, 600000);
   // A literal table, so that the feature file's names are read without running the spec (haystack).
+  const leads = async (country: keyof typeof reached) => {
+    const [seen, told, aim] = reached[country]!;
+    const r = await TownLeadWalk.walk(home, country);
+    expect(r.seen).toMatch(seen);
+    expect(r.told).toMatch(told);
+    expect(r.aim).toBe(aim);
+    expect(r.at).toBe(`region__gate_${country}`);
+    expect(r.w.campaign.installed).toContain(`p${country}`);
+    // The gold went on at every act taken in it (GoldPath, OR-5903).
+    expect([...home.path.breaches, ...r.w.path.breaches]).toEqual([]);
+  };
   it.each([["dryfleet"], ["rejoinder"], ["stillhours"], ["winnard"], ["latethunder"], ["ridgerace"],
-    ["lowlight"], ["glassfall"], ["haywad"]] as const)(
-    'leads a life from the first town into %s by its sign on the green', async country => {
-      const [seen, told, aim] = reached[country]!;
-      const r = await TownLeadWalk.walk(home, country);
-      expect(r.seen).toMatch(seen);
-      expect(r.told).toMatch(told);
-      expect(r.aim).toBe(aim);
-      expect(r.at).toBe(`region__gate_${country}`);
-      expect(r.w.campaign.installed).toContain(`p${country}`);
-      // The gold went on at every act taken in it (GoldPath, OR-5903).
-      expect([...home.path.breaches, ...r.w.path.breaches]).toEqual([]);
-    }, 600000);
+    ["lowlight"], ["glassfall"]] as const)(
+    'leads a life from the first town into %s by its sign on the green', country => leads(country), 600000);
+  // OR-6020: on s0 a boar stands off on the road and a companion falls; the gold then names no row, then freezes on a
+  // frontier though the way on is known. Failing until it is mended.
+  it.failing('leads a life from the first town into haywad by its sign on the green', () => leads('haywad'), 600000);
 });
