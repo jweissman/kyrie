@@ -75,3 +75,50 @@ Feature: Acts offered in a scene
     How: as LedUnchosen passes over a way, without changing what the first town's walks find (a first try did:
       test/features/world/lives-between-visits); acceptance: the repetition census's longest run under ten
     When: M22-beta, Game
+
+  @OR-6700 @P1 @requirement
+  Scenario: What the company has done here with nothing new to give is spent, read from what the engine keeps
+    Spec: test/small/spent-rows.test.ts
+    In: Spent: done here with nothing new to give
+    Test: is grey and never in the four, fresh again once the place changes or five world days pass
+    Status: closed (1 Dec, spent-1201): the owner, 1 December, night: "in general we should always show things that
+      you've done/seen/exhausted as grey text; and those options should never make it into the top four". Indicator's
+      spent condition (a question put already) generalised: an act tried where the company stands (the rules' kinds of
+      trying: a search, a look, a listen, a word put about, a pastime; and every author's act) is spent while nothing
+      has changed there since and five world days have not passed (Spent, read from the campaign's history, no
+      parallel list); a way to a place with nothing new is spent too (Glance.idle). The glance carries them
+      (Glance.spent); the place's question marks each row spent. A way, a wait, a talk turned to, a trade, a fight and
+      the company's gear never are
+    When: M22-beta, Game
+
+  @OR-6701 @P1 @requirement
+  Scenario: A spent row never makes the four, but the followed aim's gold is never spent
+    Spec: test/small/spent-rows.test.ts
+    In: Spent: done here with nothing new to give
+    Test: is never the followed aim's own step: its gold stays continuous to its destination
+    Status: closed (1 Dec, spent-1201): Promotion and Offers never lead with or fill the four with a spent candidate;
+      the followed aim's own step (advance, bound, kin, about, named, toward: LedUnchosen's aimed) is never marked spent
+    When: M22-beta, Game
+
+  @OR-6702 @P1 @requirement
+  Scenario: Every client draws a spent row's words in neutral grey
+    Spec: test/small/spent-rows.test.ts
+    In: Spent: done here with nothing new to give
+    Test: is drawn grey by every client: the runner says it, the terminal greys it or says so, the page and the Spectrum dim its words in a neutral ink
+    Status: closed (1 Dec, spent-1201): one projection: the painted page's rows of the place's question carry
+      data-condition="spent" (its words the faint ink, never a hue: test/small/colour-grammar holds), the Spectrum's
+      the machine's dim ink, the terminal the faint ink or "· done" where there is no colour, and the runner says
+      spent: true
+    When: M22-beta, Game
+
+  @OR-6703 @P1 @requirement
+  Scenario: What is tried rests five world days, unless the world changes there
+    Spec: test/small/spent-rows.test.ts
+    In: Spent: done here with nothing new to give
+    Test: rests the rules' kinds of trying and every author's act, never a way, a wait, a talk or a trade
+    Status: closed (1 Dec, spent-1201): the owner, 1 December, night: "certain things don't come back if you've tried
+      them until 5 world days". Engine-owned (Spent.days): searching a place already searched, asking around again, a
+      pastime played, and every author's act tried, rest five world days after they were last done, or until the
+      world changes there (a change of the story made there, or naming the place), and come back fresh; they rest in
+      grey, still to be chosen, never in the four
+    When: M22-beta, Game
