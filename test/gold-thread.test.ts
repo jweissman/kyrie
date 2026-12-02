@@ -1,3 +1,4 @@
+import { Earned } from 'kyr-lang';
 import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/world/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
@@ -21,6 +22,9 @@ class Thread {
     const s = await DrawnWorld.start(seed, { origin, ...origin === 'debt' ? { chain: 'salvage' } : {},
       party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] },
       NodeBundleSource.shared);
+    // On the earned stage, a map of the land carried: these threads go across the country, which is the map's to lead,
+    // and with no map carried the step across is said, never gold (OR-7112).
+    Earned.grant(s.campaign);
     const c = s.campaign, trail: string[] = [], seen = new Map<string, number>();
     Undertakings.follow(c, Undertakings.held(c).find(o => Undertakings.errand(c, o))!.id);
     let next: Successor | undefined;
