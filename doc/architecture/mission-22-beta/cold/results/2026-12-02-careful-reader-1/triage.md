@@ -53,3 +53,21 @@ Each finding below was deduplicated against the buglist and given a priority.
   Not checked.
 - **The opening's creation:** CALLING dropped from the steps once the ancestry gave one calling. The summary did not
   name the standing or the trait.
+
+## How long the first screens took (for the pacing of the first screens)
+
+The counts are presses, one screen each, read from the transcripts (turns.txt and out.txt). They are approximate
+where a kind of moment is a judgement.
+
+| | careful reader (painted, a1, a life made step by step) | impatient presser (Spectrum, a new life at once) |
+|---|---|---|
+| creation | presses 1–17 (17 screens) | press 2 (one screen) |
+| first scene | screen 18 | screen 3 |
+| an Atlas indicator | screen 18: the first scene's rows carry coloured marks | not measured: the kit names no colours on the Spectrum |
+| a confrontation | screen 18: robbers robbing a pedlar on the road; stood up to at screen 22 | about screen 24: the barrow's dead below the stair |
+| a fight | screen 23 | about screen 25 |
+| a deep talk | screens 32–41: Averil hired, then Gosse at length | from screen 4 (Gareth, the debt), then Aster |
+
+Neither play saw the opening's pages. The kit drives a browser that says it is automated, and the page spares
+automation the opening unless the address asks for it (`?opening`, ReaderOpening.apart). A player meets those pages
+between creation and the first scene: two to four more screens. The kit now asks for them (`?opening`).
