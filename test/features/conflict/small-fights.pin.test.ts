@@ -29,15 +29,23 @@ const median = (xs: number[]) => xs.toSorted((a, b) => a - b)[Math.floor(xs.leng
 
 describe('Conflict › Small fights said truly and settled quickly', () => {
   it('does not tell five rats as able to bring down a warrior they cannot bite through', () => {
-    const [odile] = company();
-    odile!.hp = 10;
-    odile!.equipment.armorAc = 0;
-    const b = new Battle({ id: 'rats', combatants: [odile!, ...rats(5)], abilities: Content.abilities }, 'said');
-    while (b.state.actor !== 'w' && !b.state.outcome) { b.step(b.chosen()); }
-    expect((b.state.order ?? []).filter(id => id !== 'w').length).toBeGreaterThan(1);
-    const said = FoeIntents.lines(b).join(' ');
-    expect(said).toMatch(/scurry at .+ together, teeth first\./);
-    expect(said).not.toMatch(/could bring/);
+    // The property: wherever more than one rat is still to act after her turn comes, their intent is said as a band's
+    // scurry, never as able to bring her down. Read over every seed of eight where that is so, three at least (the
+    // fight's draws keyed by who draws them, OR-6302, had moved the one seed it was read on).
+    let read = 0;
+    for (let i = 0; i < 8; i++) {
+      const [odile] = company();
+      odile!.hp = 10;
+      odile!.equipment.armorAc = 0;
+      const b = new Battle({ id: 'rats', combatants: [odile!, ...rats(5)], abilities: Content.abilities }, `said${i}`);
+      while (b.state.actor !== 'w' && !b.state.outcome) { b.step(b.chosen()); }
+      if ((b.state.order ?? []).filter(id => id !== 'w').length < 2) { continue; }
+      read++;
+      const said = FoeIntents.lines(b).join(' ');
+      expect({ i, said: /scurry at .+ together, teeth first\./.test(said) && !/could bring/.test(said) })
+        .toEqual({ i, said: true });
+    }
+    expect(read).toBeGreaterThanOrEqual(3);
   });
   it('has a band of rats lose heart, and is over sooner for it', () => {
     const seeds = Array.from({ length: 24 }, (_, i) => `rats${i}`);
