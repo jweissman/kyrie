@@ -5340,6 +5340,24 @@
    "was": "defect",
    "pri": "P2",
    "why": "29 Nov: OR-96's remainder, 29 November (map-1129): a measure or enrichment wanted, split so that its row closes; no contract broken"
+  },
+  "OR-6204": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "1 Dec (register-1201), split from US-04 as a requirement: promises with terms and a way to decline or defer one are an act data/rules does not have, a capability to add, not a contract broken"
+  },
+  "OR-6207": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "1 Dec (register-1201), split from WM-07 as a requirement: the weather is readable by a module through its sky; offering it as a word of a module's rules is an authoring capability to add, not a contract broken"
+  },
+  "OR-6209": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "1 Dec (register-1201), split from OR-1217 as a requirement: `kyrie names` suggesting free surnames is a tool for authors to add, not a contract broken"
   }
  },
  "blockedBy": {

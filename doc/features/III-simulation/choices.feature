@@ -99,3 +99,12 @@ Feature: Choices that change what follows
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Playing (Emergence You
       Can Actually Read): "Consequences that stick and echo"
     Note: crosses III holdings
+
+  @OR-6207 @P3 @requirement
+  Scenario: A module offered the weather as a rule's word
+    Wanted: A module offered the weather as a rule's word: the weather is the state of each country's sky
+      (state(<region>__sky, weather_*), read by Skies.over), so a module that imports that sky can read it, though
+      none is offered it as a word of its rules | split from WM-07 (register-1201, 1 Dec); its sources: M19-256,
+      UNT-215, UNT-241
+    Status: open (1 Dec, register-1201, split from WM-07): as WM-07 said it (checked in code 17 Nov, round 5)
+    When: later, lead

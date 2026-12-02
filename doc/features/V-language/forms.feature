@@ -741,3 +741,11 @@ Feature: Authoring forms and their lint
       now | the port of 1 December (scene-1201)
     Status: open (1 Dec)
     When: M22-beta, Instruments
+
+  @OR-6209 @P2 @requirement
+  Scenario: `kyrie names` offers free surnames
+    Wanted: `kyrie names` offers free surnames for an author | split from OR-1217 (register-1201, 1 Dec); its sources:
+      The Cradle Across the Cleave's friction (adventure/cleave; doc/adventures/cleave/friction.md), integrated 26
+      November
+    Status: open (1 Dec, register-1201, split from OR-1217): acceptance, as OR-1217 said it: names suggests surnames
+    When: M22-beta, Instruments
