@@ -1,3 +1,4 @@
+import { ModuleLine } from 'kyr-lang';
 import { describe, expect, it, spyOn } from 'bun:test';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
@@ -5,7 +6,6 @@ import { PlaySession } from '../../src/session/play-session';
 import { Content } from '../../src/content';
 import { CreatureFacts } from '../../src/campaign/creature-facts';
 import { DeclaredJoined } from '../../src/campaign/declared-joined';
-import { ModuleLine } from '../../src/campaign/module-line';
 import { Redeclared } from '../../src/campaign/redeclared';
 
 // What a creature's projection reads of a module joined from one already read is that one's with what the join added

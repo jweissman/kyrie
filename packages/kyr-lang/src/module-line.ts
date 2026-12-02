@@ -1,4 +1,4 @@
-import type { Module } from 'kyr-lang';
+import type { Module } from './module';
 
 // Which module a module was joined from (ModuleInstallations.prepare: an installation's join, which only adds: its
 // entities, relations, rules and queries appended to the lists it was joined to, what was there kept as it was, its

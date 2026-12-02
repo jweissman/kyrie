@@ -1,4 +1,5 @@
 // Layer: the generic player (presentation). Knows no setting; reads the module's schemas and what is perceived.
+import { ModuleLine } from 'kyr-lang';
 import type { Campaign } from '../campaign/campaign';
 import type { Module, Operator } from 'kyr-lang';
 import { AimLeads } from './aim-leads';
@@ -47,8 +48,12 @@ export class AttentionReads {
   private static fixed(module: Module): ReadonlySet<string> {
     let kept = this.fixing.get(module);
     if (!kept) {
-      kept = new Set(module.actions.filter(a => a.id === 'attack' || a.id === 'recruit' || a.id === 'look_closely'
-        || a.answers || this.payoffs.includes(a.id) || (a.speaker && this.willing(a))).map(a => a.id));
+      // Of a module joined from one whose are found, those with what the join appended (ModuleLine).
+      const near = ModuleLine.nearest(module, m => this.fixing.get(m));
+      const added = near && ModuleLine.added(near.from.actions, module.actions);
+      kept = new Set([...near && added ? near.was : [], ...(near && added ? added : module.actions)
+        .filter(a => a.id === 'attack' || a.id === 'recruit' || a.id === 'look_closely' || a.answers
+          || this.payoffs.includes(a.id) || (a.speaker && this.willing(a))).map(a => a.id)]);
       this.fixing.set(module, kept);
     }
     return kept;

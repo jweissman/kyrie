@@ -1,3 +1,4 @@
+import { ModuleLine } from 'kyr-lang';
 import { Carriers } from '../ui/carriers';
 import type { Campaign } from '../campaign/campaign';
 import { type Call, type Module, type Objective, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
@@ -61,10 +62,15 @@ export class AimAdvances {
     const { calls, coin } = this.wanted(campaign, def);
     if (!calls.length && !coin) { return new Set(); }
     const key = `${coin}|${calls.map(c => `${c.name}(${c.args.join(',')})`).sort().join(' ')}`;
-    const kept = this.found.get(campaign.module) ?? this.found.set(campaign.module, new Map()).get(campaign.module)!;
-    const found = kept.get(key) ?? new Set(campaign.module.actions.filter(a => this.could(a, calls)
-      || (coin && (/^sell/.test(a.id) || (a.success ?? []).some(c => c.kind === 'increase' && c.call?.name === 'quantity'))))
-      .map(a => a.id));
+    const module = campaign.module;
+    const kept = this.found.get(module) ?? this.found.set(module, new Map()).get(module)!;
+    // Found for a module this one was joined from, with the acts the join appended (ModuleLine; OR-4881: the first
+    // telling leg after a join had gone through every act of the world again for it).
+    const near = kept.has(key) ? undefined : ModuleLine.nearest(module, m => this.found.get(m)?.get(key));
+    const added = near && ModuleLine.added(near.from.actions, module.actions);
+    const found = kept.get(key) ?? new Set([...near && added ? near.was : [],
+      ...(near && added ? added : module.actions).filter(a => this.could(a, calls) || (coin && (/^sell/.test(a.id)
+        || (a.success ?? []).some(c => c.kind === 'increase' && c.call?.name === 'quantity')))).map(a => a.id)]);
     kept.set(key, found);
     // Buying, only where of reads it: something someone the aim waits on keeping wants, sold where the company knows.
     return new Set([...found, ...AimLeads.sellers(campaign, def).length ? ['buy_item'] : []]);
