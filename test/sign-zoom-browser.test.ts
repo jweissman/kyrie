@@ -87,10 +87,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the sky drawn up to a sign', () => 
     await page.mouse.click(300, 760);
     await settled(page, '');
     expect(await page.getAttribute('.creation', 'data-page')).toBe('sign');
-    // The sign taken, every gift of it is the life's, and the page goes on to the calling (OR-117: no gift asked).
+    // The sign taken, every gift of it is the life's, and the page goes on to the next step, no gift asked (OR-117):
+    // the standing where the setting offers standings (direction-2026-11-29-standing), else the calling.
     await MonoDriver.enter(page, '.composed-rows [data-option] >> nth=4');
-    await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') === 'calling');
-    expect(await page.locator('h1.ask').textContent()).toBe('Choose your calling');
+    await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') !== 'sign');
+    expect(['standing', 'calling']).toContain(await page.getAttribute('.creation', 'data-page'));
     expect(errors).toEqual([]);
     await page.close();
   }, 200000);
