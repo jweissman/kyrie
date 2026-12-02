@@ -31,7 +31,7 @@ export class DeepPlacement {
     return t !== c && room && !this.misplaced(layout, t.dwellers, c.room) && !t.dwellers?.elite;
   }
   // Two rooms change who lives in them; each band is named for the room it is now in.
-  private static swap(a: DeepContent, b: DeepContent) {
+  static swap(a: DeepContent, b: DeepContent) {
     const [da, db] = [a.dwellers, b.dwellers];
     this.put(a, db);
     this.put(b, da);

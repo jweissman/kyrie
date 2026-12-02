@@ -59,10 +59,12 @@ describe('the golden route, after the fourth cold play', () => {
     const opened = /^You talk it over with two footpads, and get nowhere.*Two footpads come at you\.$/;
     expect(fights[0]?.scene.lines[0]).toMatch(opened);
     expect(fights[0]?.scene.lines.filter(l => l.includes('Two footpads come at you.'))).toHaveLength(1);
-    // The barrow's first now the device set across the long passage (OR-1234's denser deep, iscoed's draw), and what
-    // is in a room said by what it is: the cross-chamber's rats, as the ossuary's snakes were.
+    // The barrow's first now the hall of the bones' lich, what came at the company said as it comes (the long passage
+    // is no fight since its way in is secure, OR-7113: the mound's dead drawn there are in the light-box, and the
+    // device set across the way stands with the beetles that slink off), and what is in a room said by what it is:
+    // the cross-chamber's rats, as the ossuary's snakes were.
     expect(told.slice(barrow).find(s => s.moment === 'fight')?.scene.lines[0])
-      .toBe('A ticking charge stands across the way, set there to keep it.');
+      .toMatch(/^You make a noise at the way into the hall of the bones.*The lich comes at you without a sound\.$/);
     expect(text(at('region__w8_barrow_chamber'))).toContain('The rats are here, each a brown rat of the barns');
   });
   // Defect 19: the torch had gone out in the fight with no word, and the dark come on after it.

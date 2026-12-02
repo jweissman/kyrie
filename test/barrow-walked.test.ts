@@ -96,46 +96,52 @@ class Walk {
     && c.state.hp > 0).length; }
   private get party(): readonly string[] { return this.r.session.campaign.readout.partyIds; }
 }
-// What the company fights on the way down: the long passage's dead, the hall of the bones' keeper and the long
-// gallery's (most rooms of a deep site hold someone since OR-1234).
-const down = ['region__w8_barrow_passage', `${halls}_bone_hall`, `${halls}_gallery`];
+// What the company fights on the way down: the hall of the bones' keeper and the long gallery's last (most rooms of
+// a deep site hold someone since OR-1234), never the long passage, the way in, secure since OR-7113 (its dead had been
+// fought there; they keep the light-box off the way, and what else is fought before the halls is the dice's).
+const down = [`${halls}_bone_hall`, `${halls}_gallery`];
+const wentDown = (fought: string[]) => {
+  expect(fought).not.toContain('region__w8_barrow_passage');
+  expect(fought.slice(-down.length)).toEqual(down);
+  return [...fought];
+};
 const toEmbalmers = (id: string) => id.endsWith(`,${halls}_embalmers)`);
 describe('the king-barrow, walked through its halls', () => {
   it('warned, is led to the jar past the mourners, and the king gives the crown up without a fight', async () => {
     const w = await Walk.begin(true);
     await w.down();
     expect(w.at).toBe(`${halls}_gallery`);
-    expect(w.fought).toEqual(down);
+    const before = wentDown(w.fought);
     expect(w.led.some(toEmbalmers)).toBe(true);
     await w.act(w.led.find(toEmbalmers)!);
     expect(w.at).toBe(`${halls}_embalmers`);
     await w.act('take_item(region__w8_bane_item,region__member_party_1)');
     await w.to(`${halls}_gallery`);
     const hall = await w.on();
-    expect(w.fought).toEqual([...down, `${halls}_kings_door`]);
+    expect(w.fought).toEqual([...before, `${halls}_kings_door`]);
     expect(hall.scene.lines.join(' ')).toContain('The king sits up on his bier');
     const back = await w.act('equip_item(region__w8_bane_item,region__member_party_1)');
     expect(back.scene.lines.join(' ')).toContain('goes back from it, step by step, into the deep grave');
     const crown = await w.act('take_item(region__w8_heart,region__member_party_1)');
     expect(crown.moment).toBe('outcome');
-    expect(w.fought).toHaveLength(down.length + 1);
+    expect(w.fought).toHaveLength(before.length + 1);
     expect(w.holds('ownedItem', 'region__w8_heart', 'region__member_party_1')).toBe(true);
     expect(w.standing).toBe(2);
   }, 120000);
   it('unwarned, is led nowhere near the jar, walks on to the king, and goes down when it lifts his crown', async () => {
     const w = await Walk.begin(false);
     const gallery = await w.down();
-    expect(w.fought).toEqual(down);
+    const before = wentDown(w.fought);
     expect(w.led.some(toEmbalmers)).toBe(false);
     expect(gallery.going?.kind).toBe('frontier');
     const hall = await w.on();
-    expect(w.fought).toEqual([...down, `${halls}_kings_door`]);
+    expect(w.fought).toEqual([...before, `${halls}_kings_door`]);
     expect(w.been).not.toContain(`${halls}_embalmers`);
     expect(hall.scene.lines.join(' ')).toContain('The king sits up on his bier');
     expect(hall.scene.lines.join(' ')).not.toContain('goes back from it');
     expect(offered(hall).some(o => o.id.startsWith('equip_item(region__w8_bane_item'))).toBe(false);
     await w.act('take_item(region__w8_heart,region__member_party_1)');
-    expect(w.fought).toEqual([...down, `${halls}_kings_door`, `${grave}_heart`]);
+    expect(w.fought).toEqual([...before, `${halls}_kings_door`, `${grave}_heart`]);
     expect(w.standing).toBe(0);
   }, 120000);
 });
