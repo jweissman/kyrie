@@ -10,7 +10,7 @@ import { Morale } from './rules/morale'; import { ShakingOff } from './rules/sha
 import { Tactics } from './tactics'; import { Parley } from './parley'; import { BattleRoll } from './battle-roll';
 import { Quarry } from './quarry'; import { Positions } from './rules/positions'; import { HitDicePool } from './rules/hit-dice-pool';
 import { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
-import { BattleAbilities } from './battle-abilities';
+import { BattleAbilities } from './battle-abilities'; import { BattleDraws } from './battle-draws';
 import { Telegraph } from './telegraph'; import { FighterBody } from './fighter-body';
 import type { BattleState, CombatEvent, Command, EncounterParticipant, Fighter, Moment, Outcome, Scenario, Team } from './model';
 
@@ -22,7 +22,7 @@ export class Battle {
   // Foes that fled the fight: gone from it, but still themselves when it is over.
   private departed: Fighter[] = [];
   private abilities: ArenaAbility[]; private expressions: Expressions; private kit: BattleAbilities;
-  private content: Content; private order: string[] = [];
+  private content: Content; private order: string[] = []; private draws: BattleDraws;
   private cursor = 0; private turn = 1;
   private outcome: Outcome | null = null; private history: CombatEvent[] = [];
   // What each creature on the other side means to do this round, decided as the round begins.
@@ -65,7 +65,7 @@ export class Battle {
       this.lease = store.acquire(this.fighters.map(f => f.id));
     }
     this.catalogContext = this.lease.catalog;
-    this.expressions = new Expressions(`${seed}:combat`);
+    this.expressions = new Expressions(`${seed}:combat`); this.draws = new BattleDraws(this.fighters.map(f => f.id));
     this.content = new Content(`${seed}:summons`);
     this.finishIfEliminated();
     // Combat.setUp: whatever the fighters carry into the fight that acts as it begins (Orsino's onCombatStart).
@@ -258,7 +258,7 @@ export class Battle {
       c.actor === command.actor && c.ability === command.ability && c.target === command.target);
     if (!valid) { throw new Error('Illegal combat command'); }
     const actor = this.actor();
-    const ability = this.kit.take(command.ability)!; this.expressions.keyed(`${this.rounds}:${actor.id}`);
+    const ability = this.kit.take(command.ability)!; this.expressions.keyed(`${this.rounds}:${this.draws.of(actor.id)}`);
     const start = this.history.length;
     // A creature on the other side winds up a big blow before it lands: this turn it gathers itself.
     if (ability.windup && actor.team !== 'fighters' && !this.winding(actor, command)) {
@@ -346,7 +346,7 @@ export class Battle {
     this.rounds++;
     const living = this.fighters.filter(f => f.hp > 0);
     const rolls = living.map(f => {
-      const m = Effects.modifiers(f), dice = this.expressions.keyed(`${this.rounds}:${f.id}:initiative`);
+      const m = Effects.modifiers(f), dice = this.expressions.keyed(`${this.rounds}:${this.draws.of(f.id)}:i`);
       return { id: f.id, roll: Fighting.d20(() => dice.number('1d20'), m)
         + Fighting.statMod(Effects.scores(f).dexterity) + (m.initiative ?? 0) };
     });
@@ -414,7 +414,7 @@ export class Battle {
   private startTurn() {
     while (!this.outcome) {
       // Whatever is drawn in a turn is drawn from its drawer's own stream for the round (OR-6302).
-      const actor = this.actor(); this.expressions.keyed(`${this.rounds}:${actor.id}`);
+      const actor = this.actor(); this.expressions.keyed(`${this.rounds}:${this.draws.of(actor.id)}`);
       for (const id of Object.keys(actor.cooldowns)) { actor.cooldowns[id] = Math.max(0, actor.cooldowns[id]! - 1); }
       // Its turn has come: what others laid on it tells on it now, and runs down from here.
       for (const s of actor.statuses) { delete s.waits; }

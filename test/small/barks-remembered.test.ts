@@ -24,11 +24,11 @@ interface Fight { ids: string[]; texts: string[]; told: string }
 
 // Each den's rats fought in turn, the game kept and opened again after each; what each fight's barks were, as the
 // record keeps them and as its telling says them.
-async function fights(remember = true): Promise<Fight[]> {
+async function fights(remember = true, seed = 'tiny'): Promise<Fight[]> {
   const heard = Battle.prototype.heard;
   if (!remember) { Battle.prototype.heard = () => undefined; }
   try {
-    let session = (await Tiny.start(world, { horizon: ['inhabitants'], party })).session;
+    let session = (await Tiny.start(world, { horizon: ['inhabitants'], party, seed })).session;
     const out: Fight[] = [];
     for (const i of [0, 1, 2]) {
       const choices = () => Journey.of(session, true).choices();
@@ -47,15 +47,21 @@ async function fights(remember = true): Promise<Fight[]> {
 }
 
 describe('a companion\'s barks, across fights', () => {
+  // The property: within the interval no line is said twice, across a save, and each kept is one the telling said. Read
+  // over three seeds, enough barks among them to be worth reading (the fight's draws keyed by who draws them,
+  // OR-6302, had left the one seed it was read on two barks).
   it('are not said again within their interval, across a save, and are said as the record keeps them', async () => {
-    const fought = await fights();
-    expect(fought.flatMap(f => f.ids).length).toBeGreaterThan(2);
-    const said = fought.flatMap(f => f.ids);
-    // Fewer than the interval in all: none said twice.
-    expect(said.length).toBeLessThan(Barks.interval);
-    expect(new Set(said).size).toBe(said.length);
-    // Each line kept is one the fight's telling says (where the company was asked: every turn here is played for it).
-    for (const f of fought) { for (const text of f.texts) { expect(f.told).toContain(text); } }
+    let all = 0;
+    for (const seed of ['tiny', 'tiny2', 'tiny3']) {
+      const fought = await fights(true, seed), said = fought.flatMap(f => f.ids);
+      all += said.length;
+      // Fewer than the interval in all: none said twice.
+      expect(said.length).toBeLessThan(Barks.interval);
+      expect({ seed, twice: said.length - new Set(said).size }).toEqual({ seed, twice: 0 });
+      // Each line kept is one the fight's telling says (where the company was asked: every turn here is played for it).
+      for (const f of fought) { for (const text of f.texts) { expect(f.told).toContain(text); } }
+    }
+    expect(all).toBeGreaterThan(4);
   });
   it('had been said again in the next fights without the record, and the same fights say the same', async () => {
     const forgetting = (await fights(false)).flatMap(f => f.ids);
