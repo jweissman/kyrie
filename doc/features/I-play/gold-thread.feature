@@ -10,10 +10,10 @@ Feature: Aims and the gold thread
     Test: goes down by the wheel on the gold alone, never twice in one place under one lead
 
   @OR-7112 @P1 @requirement
-  Scenario: is held, and led, only once a map is carried
+  Scenario: is said while no map is carried, never gold on a row no one draws, and led by the map once one is
     Spec: test/aims-across-the-hex.test.ts
     In: an aim across the hex
-    Test: is held, and led, only once a map is carried
+    Test: is said while no map is carried, never gold on a row no one draws, and led by the map once one is
 
   Scenario: leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
     Spec: test/features/world/gold-to-the-deep.pin.test.ts

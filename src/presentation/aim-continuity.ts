@@ -24,6 +24,7 @@ import { AimDemand } from './aim-demand';
 import { AimCare } from './aim-care';
 import { CompanyBed } from './company-bed';
 import { AimStandoff } from './aim-standoff';
+import { DoableJourneys } from './doable-journeys';
 
 // How the aim followed goes on from here (the owner's trust contracts, 18 November, B: "Gold must not vanish silently
 // because the route planner and local opportunity projection interpret an objective differently"). Gold had been an
@@ -96,7 +97,7 @@ export class AimContinuity {
     }
     const off = this.astray(campaign, screen, { lead, gold, back, eligible })
       || this.aside(campaign, screen, { lead, gold, back, eligible });
-    if (gold && !off) { return { acts, continuance: { kind: 'step', witness: gold.choice } }; }
+    if (gold && !off) { return this.mapless(screen, acts, gold) ?? { acts, continuance: { kind: 'step', witness: gold.choice } }; }
     if (gold) { return this.of(campaign, screen, { ...at, acts: acts.map(a => a === gold ? this.plain(a) : a) }); }
     // Inside a site with nothing known to lie within (AimLeading.deeper): a frontier, named, its rooms exploration.
     if (lead.source === 'deeper') { return { acts, continuance: { kind: 'frontier', said: this.deeper(campaign, screen) } }; }
@@ -191,6 +192,15 @@ export class AimContinuity {
     return at.step ? { acts: Promotion.continued([Promotion.gild(at.step), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: at.step.choice, said: at.said } }
       : { acts: rest, continuance: { kind: 'frontier', said: at.said, need: true } };
+  }
+  // A journey across the hex while no map is carried is no row any client draws (DoableJourneys.unmapped): said,
+  // never gold (OR-7112: the s0 gold-follower, told of the Posts' office at Broadrest, had followed a step no row
+  // offered for twenty turns).
+  private static mapless(screen: Screen, acts: Promoted[], gold: Promoted):
+    { acts: Promoted[]; continuance: Continuance } | undefined {
+    return DoableJourneys.unmapped(screen, gold.command) ? { acts: acts.map(a => a === gold ? this.plain(a) : a),
+      continuance: { kind: 'frontier', need: true,
+        said: 'That lies across the country, and you carry no map of the land to find the way by.' } } : undefined;
   }
   // With no aim followed, one of the company down is cared for all the same, and the care is gold (AimCare:
   // their wounds bound, a rest that rests, else the way to a healer or a bed): the gold never lies with one of the
