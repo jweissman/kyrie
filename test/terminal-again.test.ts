@@ -5,22 +5,31 @@ import { Runner } from '../src/cli/runner';
 import { Terminal } from '../src/cli/terminal';
 import type { Asking } from '../src/cli/terminal-input';
 import { BeforeRooms } from './support/before-rooms';
+import type { CreatureStore } from '../src/creature-store';
 
 // After a death the terminal had printed the ending, "Begun again, the country is as it was…", and left (cold play 6,
 // CL-53): it offers now what the page and the runner do, to begin again in the same country from its first day, and
 // begun, the play goes on there. The sixth cold play's lines to the sealed vault, then its keeper fought at the
-// terminal: Wenna dies of it.
+// terminal, come to it at death's door: Wenna dies of it.
 const lines = readFileSync('doc/architecture/mission-22/cold/cold-6-lines.txt', 'utf8').split('\n').filter(Boolean);
 describe('the terminal, after a death', () => {
   it('offers to begin again in this country, and begins again from its first day', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     const runner = new Runner(BeforeRooms.set(journey.session)), at = runner.said().at, attack = '{"act":"attack(region__s1_u_keeper)"}';
     for (const line of lines.slice(0, lines.indexOf(attack))) { await runner.ask(line); }
+    // Come to the keeper already at death's door, and only holding her guard, so that the fight is a death whatever
+    // its dice (on the dice keyed by who draws them, OR-6302, her first sweep had felled the keeper).
+    const store = (journey.session.campaign as unknown as { creatures: CreatureStore }).creatures;
+    const lease = store.acquire([...journey.session.campaign.state.partyIds]);
+    try {
+      lease.creatures.forEach(c => { c.state.hp = 1; }); lease.commit(lease.creatures);
+    } finally { lease.release(); }
     const answers = ['attack(region__s1_u_keeper)'], said: string[] = [], asked: string[] = [];
     let ended = false;
     const input: Asking = { close() { /* nothing held */ }, async ask(prompt: string) {
       asked.push(prompt);
-      if (!prompt.startsWith('>')) { return 'auto'; }
+      // In the fight she only holds her guard: a death whatever its dice.
+      if (!prompt.startsWith('>')) { return 'Defend'; }
       if (said.some(l => l.includes('The story has ended.')) && !ended) { ended = true; return '1'; }
       return answers.shift() ?? 'q';
     } };

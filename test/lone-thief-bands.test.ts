@@ -15,7 +15,9 @@ import { NoviceViability } from '../scripts/novice-viability';
 // way in, is heard next door, or is shut behind a barred way she must open. Over sixteen drawn countries (s1 to s16),
 // one had not: s2's den, whose leader (a banshee) was left to its kind's temper and fell on whoever came into the den
 // at once, while the pack it leads waited. It waits with them now (data/situations/den/extras.kyr).
-const trials = 10, all = Number.MAX_SAFE_INTEGER;
+// Thirty trials a band, not ten (OR-6302's keyed dice): over ten, a band she wins seven times in ten reads as hers for
+// the taking one time in three, and the fifth's ceiling read 16 of 64; over thirty, 8 of 56 (won 44% both ways).
+const trials = 30, all = Number.MAX_SAFE_INTEGER;
 const kills = (b: Banded) => b.fell * 10 >= b.trials * 3;
 const warned = (b: Banded) => b.meeting !== 'at once' || b.signed || b.heard || b.shut;
 const sum = (xs: Banded[], k: 'won' | 'fled' | 'beaten' | 'fell' | 'trials') => xs.reduce((n, b) => n + b[k], 0);
