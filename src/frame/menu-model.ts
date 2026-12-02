@@ -2,7 +2,7 @@ import type { Choice, Section } from '../ui/choice-list';
 import { ChoiceTree } from '../ui/choice-tree';
 import { SceneModel, type Scene } from '../ui/scene';
 import type { Examined, Talk } from '../ui/attention';
-import type { Frame } from '../creation/protocol';
+import type { Frame, Request } from '../creation/protocol';
 import type { Glance, Promoted } from '../presentation/glance-types';
 import { Words } from '../presentation/words';
 import { Doable } from '../presentation/doable';
@@ -226,6 +226,13 @@ export class MenuModel {
   // A journey held (set out on, and not yet come to the end of): going on with it, by the way known from here, and
   // giving it up.
   static readonly unbind = 'unbind';
+  // What a row's command asks of the engine, for every client that plays the rows (the page, the health walk: OR-7100):
+  // a journey (travel:place) set out on leg by leg, a journey given up, else the act performed. hand: see Request.
+  static request(command: string, hand?: { again: boolean }): Request {
+    const journey = /^travel:(.+)$/.exec(command)?.[1];
+    return journey ? { kind: 'travel', destination: journey } : command === this.unbind ? { kind: 'unbind' }
+      : { kind: 'perform', command, ...hand ? { hand: true, ...hand.again ? { again: true } : {} } : {} };
+  }
   // An aim held and none followed, offered to be followed as any act is (the glance leads with it: Glance.held).
   static following(frame: Told): Choice[] {
     const pull = frame.leaf.glance?.acts.find(a => a.choice.startsWith('follow:'));

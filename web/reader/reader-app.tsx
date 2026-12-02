@@ -365,11 +365,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     this.setState({ pending: { said: focus ? '' : said, taken: choice.id, ...travel ? { travel } : {},
       ...going ? { going } : {} }, error: '' });
     try {
-      const journey = /^travel:(.+)$/.exec(choice.command!)?.[1], unbind = choice.command === MenuModel.unbind;
-      const next = journey ? await this.engine.request<Frame>({ kind: 'travel', destination: journey })
-        : unbind ? await this.engine.request<Frame>({ kind: 'unbind' })
-          : await this.engine.request<Frame>({ kind: 'perform', command: choice.command!,
-            ...hand ? { hand: true, ...hand.again ? { again: true } : {} } : {} });
+      const journey = /^travel:(.+)$/.exec(choice.command!)?.[1];
+      const next = await this.engine.request<Frame>(MenuModel.request(choice.command!, hand));
       // Every crossing of a hex is walked on the map, to the hex it came to, before what came of it is told: a journey
       // wherever it was set out from (the map, or the menu that proposed it), and what the world carried the company
       // over by (a wagon ridden on, a way found out of the lost: see Crossing). Set out on from the scene, the walk is
