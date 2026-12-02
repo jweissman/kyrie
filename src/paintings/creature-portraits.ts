@@ -41,8 +41,11 @@ export class CreaturePortraits {
     // A body's painting, or a people's (see paint): nothing else has one.
     const painting = this.painting(catalog, raceId);
     if (!painting) { return undefined; }
-    // A people's portrait (pcs/<id>) has a larger copy of its own; every other painting is drawn from its one copy.
-    const medium = Likeness.pcs.has(painting) ? Likeness.large(painting) : Likeness.src(painting);
+    // A people's portrait (pcs/<id>) has a larger copy of its own, and so has every beast's and monster's painting
+    // (paintings/large/, 640 px): a foe's card draws its likeness large (the owner, 2 December: the pictures "are very
+    // important"), which the small copy (320 px) is too soft for; any other painting is drawn from its one copy.
+    const large = Likeness.pcs.has(painting) || /^(animals|monsters)\//.test(painting);
+    const medium = large ? Likeness.large(painting) : Likeness.src(painting);
     return { id: painting, src: Likeness.src(painting), medium };
   }
   static of(catalog: ItemCatalog, raceId: string): ReturnType<typeof Likeness.portrait> | undefined {

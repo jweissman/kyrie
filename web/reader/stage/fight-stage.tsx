@@ -54,10 +54,11 @@ export class FightStage {
     Scrolled.useCue(moves, combat); Scrolled.useCue(sides, combat); Scrolled.useCue(told, combat); Scrolled.useCue(field, combat);
     // The log at its newest: where the telling scrolls on its own (the field on a wide screen), each blow told and the
     // fight's end bring its foot into view (the owner's fight of 2 December, looked at to its end: the log had stayed at
-    // round 1, the last blows and what the fight cost under its fold).
+    // round 1, the last blows and what the fight cost under its fold). Before the first blow it stands at its head, where
+    // how the fight began and the reckoning are.
     useLayoutEffect(() => {
       const el = told.current as HTMLElement | null;
-      if (el && !log && el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflowY !== 'visible') {
+      if (el && !log && combat.exchanges.length && el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflowY !== 'visible') {
         el.scrollTop = el.scrollHeight;
       }
     }, [combat.exchanges.length, combat.outcome, log]);
