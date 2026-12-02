@@ -5,6 +5,10 @@ import type { Choice } from './choice-list';
 import type { Reading } from './affordances';
 import type { Candidate, Kind } from './promotion';
 import type { SceneSubject } from './scene';
+import type { Screen } from './screen-types';
+
+// Whether the company is warned off, or engaged in an occasion, where it stands.
+type Engagement = Pick<Screen, 'warned' | 'engaged'>;
 
 // The act within an opener that each of its reasons is for (Candidate.leaves; the opportunity architecture, AT-07
 // §4 I2): a reason that lights an opener names the act inside that bears it, so that what the opener is drawn as is
@@ -54,8 +58,19 @@ export class Leaves {
   // An opener's candidates (its own first), or, where the place's own act within it is one way of a choice (see
   // Alternatives), the ways led side by side, a row each, in place of the opener led for one of them (OR-242); the
   // opener keeps what else it is led for. At most three ways: more is not one choice to be seen at a glance.
-  static choice(cands: Candidate[], at: { s: SceneSubject; opener: Choice; r: Reading },
+  // An occasion engaged in is answered by its own moves (Attending.moves, OR-6160), each led as the answer (the first
+  // is led so by Affordances.warning); none, where the opener is no such occasion's.
+  private static moves(at: { s: SceneSubject; opener: Choice; r: Reading; screen: Engagement },
+    make: (c: Choice, at: { subject: string; kind: Kind; r: Reading; whys: Why[] }) => Candidate):
+    Candidate[] | undefined {
+    const moves = Attending.moves(at.s, at.opener, at.screen);
+    return moves.length ? moves.map((c, i) => make(c, { subject: at.s.id, kind: 'act', r: at.r,
+      whys: i ? ['answer'] : [] })) : undefined;
+  }
+  static choice(cands: Candidate[], at: { s: SceneSubject; opener: Choice; r: Reading; screen: Engagement },
     make: (c: Choice, at: { subject: string; kind: Kind; r: Reading; whys: Why[] }) => Candidate): Candidate[] {
+    const moved = this.moves(at, make);
+    if (moved) { return moved; }
     const { s, opener, r } = at, [first, ...rest] = cands;
     const leaves = Attending.all(opener.children ?? []).filter(c => c.command && !c.disabled);
     const own = this.owned(leaves, r), others = own && r.alternatives?.get(own.command!);

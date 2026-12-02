@@ -140,9 +140,10 @@ export class Affordances {
       ...this.about([gentle], r) ? ['about' as const] : [], ...this.ownWhy([gentle], r)];
     return [this.candidate(gentle, { subject: s.id, kind: 'act', whys, r })];
   }
-  // An opener, or the ways of a choice within it led in its place (see Alternatives).
+  // An opener, or the ways of a choice within it led in its place (see Alternatives); an occasion engaged in, its own
+  // moves (Leaves' moves, OR-6160).
   private static choice(s: SceneSubject, opener: Choice, screen: Screen, r: Reading): Candidate[] {
-    return Leaves.choice(this.opened(s, opener, screen, r), { s, opener, r }, (c, at) => this.candidate(c, at));
+    return Leaves.choice(this.opened(s, opener, screen, r), { s, opener, r, screen }, (c, at) => this.candidate(c, at));
   }
   // What is done about them beside the talk (letting Ifan's boat through the sea-gate, as he asks): each one of the
   // place's own acts, led with as such, never only under `all` (ST-03: their talk's replies had been read alone, and a
