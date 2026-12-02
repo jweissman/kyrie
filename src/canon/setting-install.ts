@@ -26,7 +26,6 @@ import { SettingPort, type SettingTelegraphs } from '../ports/setting-port';
 import { PresentationResources, type EmblemTable, type PaintingFitTable } from '../ports/presentation-resources';
 import { Canon } from './canon';
 import { CanonOntology } from './canon-ontology';
-import { Ontology } from '../rules/ontology';
 import { EffectsRead } from './effects-read';
 
 // Westernesse gives the runtime its parts (MT-16, S6; see SettingPort): Imbar's reckoning of days and its sky's
@@ -44,8 +43,8 @@ export class SettingInstall {
       emblems: emblems as unknown as EmblemTable,
       paintingFit: { rules: fit.rules, paintings: seen.paintings } as PaintingFitTable,
     });
-    // And the rules their ontology (OR-7212).
-    Ontology.provide(CanonOntology.domain);
+    // And the rules what they ask of the setting (OR-7212).
+    CanonOntology.give();
   }
   private static voice<T>(this: void, id: string): T | undefined {
     return SettingInstall.voices.get(id) as T | undefined;

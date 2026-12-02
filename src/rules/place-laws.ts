@@ -7,8 +7,8 @@ import type { Fighter } from '../model';
 // holder at the end of theirs, told as the law's. Between fights the same law does it by the watch (PlaneLaws).
 export class PlaceLaws {
   static tick(actor: Fighter, context: EffectContext) {
-    for (const s of actor.statuses.filter(c => c.clock === 'until-removed' && Effecting.engine.status(c.id).law)) {
-      Effecting.engine.periodic(actor, s.id, s.id, context);
+    for (const s of actor.statuses.filter(c => c.clock === 'until-removed' && Effecting.given.status(c.id).law)) {
+      Effecting.given.periodic(actor, s.id, s.id, context);
     }
   }
 }

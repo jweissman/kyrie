@@ -1,6 +1,6 @@
 import { Creation } from './creation';
 import { Fighting } from './fighting';
-import { Ontology } from './ontology';
+import { Repertoire } from './repertoire';
 import type { Attribute } from '../creature';
 import { DailyUses, type Daily } from './daily-uses';
 
@@ -32,7 +32,7 @@ export class Spellcasting {
     const row = powers.points[Math.min(Math.max(level, 1), powers.points.length) - 1] ?? 0;
     return row + Math.max(0, Fighting.statMod(scores[powers.attribute] ?? 10));
   }
-  static levelOf(id: string): number { return Ontology.given.abilities().find(a => a.id === id)?.spell?.level ?? 0; }
+  static levelOf(id: string): number { return Repertoire.given.abilities().find(a => a.id === id)?.spell?.level ?? 0; }
   // The levelled spells a creature knows, in the order it learned them.
   static known(creature: { base: { abilities: string[] }; state: { learnedAbilities?: string[] } }): string[] {
     return [...new Set([...creature.base.abilities, ...creature.state.learnedAbilities ?? []])]

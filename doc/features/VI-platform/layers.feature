@@ -626,9 +626,12 @@ Feature: Architecture and layers
       re-pointed with the moves), the layers' wrong-way imports 62 → 53, the canon reads by port 35 → 30 (resolution)
       and 59 → 56 (character ontology). Moved down into src/rules: random streams, expressions (its stdlib extensible,
       the fantasy rules adding their names as they load), targeting, the fighter's body, party capabilities, statMod
-      (into Fighting), a perk's holding (Perks.holds); SettingPort into src/ports. Two ports declared in rules: the
-      Ontology (the canon's facts, given by src/canon/setting-install through CanonOntology) and Effecting (the
-      resolver the rules call back into, given by src/effects as it loads). Corpus digest 0 differ; replays held
+      (into Fighting), a perk's holding (Perks.holds); SettingPort into src/ports. Five narrow ports declared in rules,
+      each a Port (src/rules/port.ts): Identities (an id by its old name), CharacterFacts (peoples, backgrounds,
+      skills, Hit Dice, the kind wielded), Repertoire (abilities, conditions, what is played) and Coinage, given by
+      src/canon/setting-install through CanonOntology; and Effecting (the resolver the rules call back into, given by
+      src/effects as it loads). A rule runs as a fragment on a fixture's ports, no campaign
+      (test/small/rules-fragment). Corpus digest 0 differ; replays held
     How: the kernel pieces rules reach up for (effects, expressions, random streams, targeting, the catalog's pure
       parts) moved below rules, the setting's facts given through a port rather than imported (canon.ts,
       canon-runtime.ts); the cycles baseline (doc/architecture/mission-22/cycles-baseline.json) lowered as each falls;
