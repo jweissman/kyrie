@@ -70,7 +70,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('portraits', () => {
     await to('region__s2_green');
     await d.talk();
     faces.push(...await measure('who is here'));
-    await d.key('Escape');
+    // The talk lens put away by its mark, as a player presses it again: Escape with it open is the way out of play
+    // (the game's own page, e45d964d0; OR-7131).
+    await page.click('.rail-mark.opens-talk'); await d.settle();
     await d.mode('c');
     faces.push(...await measure('the character'));
     await page.keyboard.press('e'); await d.settle();
