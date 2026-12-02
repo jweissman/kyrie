@@ -1,6 +1,7 @@
 # Design: what governs, what is asked, what was found
 
-The index of doc/design. Every file is in one of five kinds:
+The index of doc/design. **What is ruled now, by area, is [DIRECTION.md](DIRECTION.md)**: each direction marked
+active, next or held, linked to its dated source. Every file is in one of five kinds:
 
 - **Canon** governs today.
 - **Directions** are the owner's, kept whole.
@@ -88,9 +89,11 @@ in doc/architecture/bugs.md. A direction with no row is a direction not yet hear
 - **Reviews:** [design-review-2026-11-21.md](../history/design/design-review-2026-11-21.md).
 - **Retros:** [retro-2026-11-25.md](../history/design/retro-2026-11-25.md).
 
-## Archived (doc/history/design/)
+## Archived (doc/history/design/, doc/history/directions/)
 
-Files whose work is closed, kept for their reasoning:
+Files whose work is closed, kept for their reasoning. The studies and records linked above from doc/history were
+moved there on their dates' closing; the directions still in this folder follow them once nothing being edited cites
+them (`bun scripts/doc-move.ts`).
 
 - drove-response-audit, hall-response-audit and sea-gate-response-audit: who answers what was done, the passes
   closed on 20 and 21 November.

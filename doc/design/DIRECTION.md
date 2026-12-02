@@ -1,0 +1,159 @@
+# What is ruled now
+
+One page for the owner's current direction, by area. Each item is **active** (worked now; at most two), **next**
+(ruled and queued: the work after the active two) or **held** (kept whole, not commissioned). Each links to the dated
+source that rules it; a dated source is history, kept as it was said, and this page is what is current. Standing rules
+that bind every change are in [AGENTS.md](../../AGENTS.md) and are not repeated here, only named where an area turns on
+them. Where this page and a dated source differ, the newer source governs and this page is corrected.
+
+**No item is marked active yet: the choice of the two is the owner's.** The candidates are marked *candidate*; the
+lead's recommendation is the first two (§1 and §2), the order the owner gave on 1 and 2 December.
+
+| | Candidate for active | Why now |
+|---|---|---|
+| 1 | The baseline experience repaired (§1) | The owner, 2 December: "Do not allow the broader ambitions to delay the immediate repairs." |
+| 2 | Boredom and the economy of the reference loop (§2) | The owner, 1 December: first in the order of priority, ahead of content and aesthetics. |
+| 3 | Kyr's binding authority, the audit's first step (§5) | The language audit, 2 December: the path's first four items, binding first. |
+| 4 | The start seam (§6) | The critical path, 30 November: gate 1 after the instruments. |
+
+The tie-breaker for every choice is the doctrine ([DOCTRINE.md](DOCTRINE.md)): does this help the player forget the
+interface and become interested in what happens next? The question that governs the product is in
+[STATUS.md](../STATUS.md): would a player willingly make a fifth expedition?
+
+## 1. The baseline experience and the grammar of the interface
+
+- **next · candidate** The immediate repairs: the title's ways in smaller and composed; the menu's rhythm from
+  attention to commitment; the sky instrument's zoom, placement and focus; the class page's layout and material; the
+  fight's portraits restored and its rows never over the foes' cards, in the app's own value family. Rows OR-7180 to
+  OR-7192, OR-7163, OR-7164. Sources: [the grammar of the interface, 2 December](direction-2026-12-02-grammar.md) §1
+  and §14; the buglist.
+- **next** One grammar: narration, menu actions, instruments and encyclopedia notes each with one responsibility; a
+  lifecycle of attention, soft commitment, focus and commitment; one convention for back and reconsideration.
+  [Grammar, 2 December](direction-2026-12-02-grammar.md) §2 to §4.
+- **held** Artistic experiments (backgrounds, atmospheric effects, the embers varied), not an infrastructure project
+  until an effect is enjoyed. [Grammar](direction-2026-12-02-grammar.md) §7, §8, §10.
+- **held** Observability of the dice, and "gather your thoughts" as the protagonist's intellectual life.
+  [Grammar](direction-2026-12-02-grammar.md) §5, §6.
+- **held** The mathematical wonders as singular instruments, the orrery's permanent senses.
+  [Grammar](direction-2026-12-02-grammar.md) §11 to §13.
+- **held** The Spectrum and monochrome interpretations of each treatment.
+  [Grammar](direction-2026-12-02-grammar.md) §9; [the Spectrum, 28 November](direction-2026-11-28-spectrum.md).
+
+## 2. The reference loop: boredom, the economy, variety
+
+The flagship is the reference game ([25 November](direction-2026-11-25-reference-game.md)): one small town, the old
+woods, one deep. Its question is the fifth expedition. The order of priority (the owner, 1 December, after play):
+boredom and the economy; then content, depth and variation; then aesthetics and playfeel.
+
+- **next · candidate** The economy of the reference loop: what a return gives the player to want.
+  [The economy, 1 December](economy-1201.md).
+- **next** Spent rows: what is done, seen or exhausted is grey and never among the four; tried things rest about five
+  world days. The owner, 1 December; wanted in [scene-acts.feature](../features/I-play/scene-acts.feature).
+- **next** The four promoted rows prefer the Atlas-indicated ones. The owner, 1 December, after play (no dated note
+  checked in; file one with its row).
+- **next** Combat: chaos named and removed, challenge and variation added, OSR-hard but forewarned.
+  [Combat, 29 November](direction-2026-11-29-combat.md).
+- **next** Anchors: a reliable quest-giver as the town's floor, an institution, the deep as the place to return to.
+  [Anchors, 29 November](direction-2026-11-29-anchors.md).
+- **next** Standing (commoner to prince) as difficulty, the first slice built.
+  [Standing, 29 November](direction-2026-11-29-standing.md).
+- **next** One grounded lead per province from the first town, offered only after the first return from the deep.
+  The owner, 1 December; measured in [adventures in one country](adventures-one-country-1201.md).
+- **held** Perks as the reverse map of the game; a feat or perk at every level stays standing (AGENTS.md).
+  [Perks, 1 December](direction-2026-12-01-perks.md).
+- **held** The arcana: cards worth keeping, one card and one table first.
+  [Arcana, 29 November](direction-2026-11-29-arcana.md).
+- **held** The book, charms and the diamond. [Notes of 27 and 28 November](notes-2026-11-27-book-and-charms.md).
+- **held** Concept algebra: occupations that combine and drive an economy.
+  [Prior art, 29 November](direction-2026-11-29-concept-algebra.md).
+
+## 3. The world and its content
+
+In force (AGENTS.md): compactification, unity of place ([26 November](direction-2026-11-26-compactification.md));
+composition by contrast ([26 November](direction-2026-11-26-composition.md)); the starting world, a combat windmill
+and a few traders; no map in play until a led life finds a dungeon and adventuring is engaging (the owner, 1 December:
+a forcing restriction, not the product's shape).
+
+- **next** Openings: confined beginnings that release onto a world, chosen by cold play.
+  [Openings, 28 November](direction-2026-11-28-openings.md).
+- **next** Authored stories laid into one country, and into the starting town without cluttering its menu.
+  [Adventures in one country, 1 December](adventures-one-country-1201.md).
+- **held** An infinite hexcrawl with no hard barriers but oceans and mountains; the world continues lazily when
+  walked. The owner, 1 December (no dated note checked in).
+- **held** The world generator back through slow creation: an omniscient world page, a strategic view, the hex as the
+  missing middle. The owner, 1 December (no dated note checked in); AGENTS.md keeps a middle scale inside a hex.
+- **held** Sagas, story shapes and the intervention matrix, Gamma's content, each with one proving case in the
+  reference game. [Sagas](direction-2026-11-28-sagas.md), [story shapes](direction-2026-11-28-story-shapes.md),
+  [the intervention matrix](direction-2026-11-28-intervention-matrix.md), 28 November.
+- **held** The civilizational atlas: Gamma's commission; beta builds only its six proving cases.
+  [24 November](direction-2026-11-24-civilization.md);
+  [the commission](../architecture/mission-22-gamma/COMMISSION.md).
+- **held** The peoples' wheel and their homelands (beta plays humans only).
+  [Peoples, 28 November](direction-2026-11-28-peoples.md).
+- **held** Generation that reads true. [Procgen, 27 November](../history/directions/direction-2026-11-27-procgen.md).
+- **held** The long campaign, season by season.
+  [27 November](../history/directions/direction-2026-11-27-the-long-campaign.md).
+- **held** The emblem language beyond the encyclopedia. [Emblems, 29 November](direction-2026-11-29-emblems.md).
+
+## 4. Prose and narration
+
+In force (AGENTS.md): what the world keeps (prose may enrich an event, never be its only home); empty words are an
+obstacle; the narration is plain text.
+
+- **held** Idioms voiced per culture and seed (`'''…'''`), and narration as Mercy expressions voiced last. The owner,
+  2 December (no dated note checked in); its substrate is lines as objects, strings formatted last (OR-5203).
+- **held** The narration's senses, tagged and varied. [Senses, 29 November](direction-2026-11-29-senses.md).
+
+## 5. Kyr, Mercy and authoring
+
+The language audit of 2 December (`packages/kyr-lang/doc/reviews/kyr-lang-consolidated-audit-and-resolutions-2026-12-02.md`,
+arriving on main; it supersedes as an assessment the two reports beside it) judges Kyr a serious language core whose
+remaining weakness is the compiler's and the author's coherence, not execution. Its path, in order:
+
+- **next · candidate** Binding authority: every authored declaration and reference one identity, namespace, type and
+  exact span, in the existing pass (OR-700, OR-1370, OR-1371). No parallel parse.
+- **next** `Action once` and `done(<act>)` (OR-6500); `Action … with <person>` (OR-6503); shared phases on two real
+  machines (OR-6501). Each lift removes private relations and keeps behaviour identical.
+- **next** The scene script: prose apart from code, an adventure's specs in its adventure, a studio sketched.
+  [Authoring, 1 December](direction-2026-12-01-authoring.md).
+- **next** Mercy: commands, an ontology and macros. [Mercy, 29 November](direction-2026-11-29-mercy.md).
+- **held** Then, by the audit: Scene re-measured; one direct silver construction path; `kyr fmt`, a generated
+  reference and `kyr explain`; an incremental author service. No new parser, no competing IR, no package rewrite in
+  beta.
+- **held** Three Kyrs in medallion layers, and Kyr as a product of its own.
+  [Three Kyrs](direction-2026-11-28-two-kyrs.md), [Kyr as a product](direction-2026-11-28-kyr-product.md),
+  28 November; the earlier review, [the little language](../../packages/kyr-lang/doc/reviews/2026-11-29-the-little-language.md).
+- **held** What abilities should do, and modules giving the language its words.
+  [Ability wishlist, 26 November](direction-2026-11-26-ability-wishlist.md).
+- **held** Transformations of resources, forms, spells and professions.
+  [Transformations, 26 November](direction-2026-11-26-transformations.md).
+
+## 6. The platform and performance
+
+In force (AGENTS.md): one projection; the engine owns the question; the layers; beta's performance targets, read in
+[STATUS.md](../STATUS.md). The order of work is the critical path the owner shared on 30 November (an external
+review, not checked in; its gates are kept here): 0 instruments; 1 the start seam; 2 incremental execution; 3 causal
+telling; 4 the consequence census; 5 one changed return; 6 integrity across the prepared start; 7 portability last.
+Every maturity landing deletes something, and no new architecture stream opens until one closes.
+
+- **next · candidate** The start seam: the country built once, the company installed at Play, a created character's
+  first act under one and a half seconds (OR-4543, OR-4544).
+  [The start seam](../architecture/mission-22-beta/start-seam.md).
+- **next** Incremental execution: one dependency vocabulary, incremental equal to full every turn (OR-1700, OR-1436).
+  [One authoritative player model, 28 November](../architecture/mission-22-beta/platform-separation.md).
+- **next** One consequence made durable and one return changed by it: the census, then one typed effect with two
+  consumers. [What the world keeps, 29 November](../architecture/mission-22-beta/review-2026-11-29-fiction.md).
+- **held** Packages and the platform's separation: they never interrupt the streams.
+  [Platform separation](../architecture/mission-22-beta/platform-separation.md).
+- **held** Tethys, the second game, as the platform's proof. [Tethys, 26 November](direction-2026-11-26-tethys.md).
+
+## 7. Earlier directions, kept whole
+
+Superseded where a newer one differs, and read for their reasoning: [the seven programs, 20 November](directions-2026-11-20.md);
+[directions preserved, 19 November](directions-2026-11-19.md); [the golden thread](golden-thread.md) and
+[the first hour's beats](first-hour-beats.md), 20 November; [conversation and combat](conversation-and-combat.md);
+[focus, activity and engagement](focus-activity-engagement.md);
+[identity, 28 November](../history/directions/direction-2026-11-28-identity.md) (built);
+[a causal world composing one next question, 28 November](../history/directions/direction-2026-11-28-causal-world.md)
+(an architecture to aim at); [negative space, 29 November](direction-2026-11-29-negative-space.md) (its ideas are
+wanted scenarios in the feature files).
