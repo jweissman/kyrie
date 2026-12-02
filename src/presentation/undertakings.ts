@@ -1,6 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from '../ui/screen-types';
-import { type Entity, type Objective, type Operator, EntityIndex, Spatial, ObservationText } from 'kyr-lang';
+import { type Entity, type Objective, type Operator, EntityIndex, Spatial, ObservationText, Earned } from 'kyr-lang';
+import { HexBoundary } from '../hex-boundary';
 import { AimAdvances } from './aim-advances';
 import { Stakes } from '../ui/stakes';
 import { FictionalTime } from '../campaign/fictional-time';
@@ -30,9 +31,22 @@ export class Undertakings {
   static held(campaign: Campaign): Objective[] {
     const w = campaign.world, of = campaign.module.objectives ?? [], kept = this.holding.get(w);
     if (kept?.of === of) { return [...kept.held]; }
-    const held = of.filter(o => w.test(o.when));
+    const held = of.filter(o => w.test(o.when) && !this.across(campaign, o));
     this.holding.set(w, { of, held });
     return [...held];
+  }
+  // An aim whose every place lies in another hex, while no map of the land is carried, is not held yet: a way across
+  // the hex is the map's alone (the owner, 25 November), and the map hidden till one is carried (Earned), so nothing
+  // could lead toward it and its gold would lie dead. The s0 gold-follower, told of the Posts' office at Broadrest by
+  // Thea's road-tale, had followed it for twenty turns with nothing gold, its step a journey no row offers (the
+  // repetition census). Held once a map is (the first town lead gives the district's), as the world says it.
+  private static across(campaign: Campaign, o: Objective): boolean {
+    const w = campaign.world, m = campaign.module, actor = campaign.playerActor ?? 'party';
+    if (Earned.has(Earned.of(w, campaign.playerActor), 'the_map')) { return false; }
+    const here = w.one('at', actor), hex = here && HexBoundary.hex(m, here);
+    if (!hex) { return false; }
+    const hexes = this.places(campaign, o).map(p => HexBoundary.hex(m, p)).filter(h => h !== undefined);
+    return hexes.length > 0 && hexes.every(h => h !== hex);
   }
   // Only what the player chose to follow (the owner, 12 November: gold only after Follow this; with none followed, no
   // gold at all). The company's own errand is no longer followed for them: it is held, and offered to be followed.
