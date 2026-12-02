@@ -5,13 +5,13 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 603 pins (572 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1019 live rows, 316 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 603 pins (572 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1028 live rows, 325 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
 ### Scenes and their acts
 
-- **Acts offered in a scene** · represented · 12 met · 3 wanted · 2 defects
+- **Acts offered in a scene** · represented · 12 met · 3 wanted · 3 defects
   - requirement OR-1102 P2: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target>…
   - requirement OR-2966 P2: In someone's own store or house, they are among the four: standing in Cedric's store (s0) the four…
   - requirement OR-5446 P2: The aim to take up gives its place when passed over turn after turn: "Ask Finnan" stood first in…
@@ -140,7 +140,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
-- **Fights that cost** · represented · 26 met · 26 wanted · 24 defects
+- **Fights that cost** · represented · 26 met · 26 wanted · 25 defects
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
@@ -312,7 +312,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-346 P2: Notes, journal and recap: the capability as its pins hold it (holds the Notes to what still holds,…
   - direction US-13 P2: Semantic enrichment: history transitions, structural constructs, notes as evidence, dramatic…
   - direction OR-3190 P3: Human-readable stories out of raw simulation state: complex histories, relationships, disputes and…
-- **First Aims, nested and optional** · represented · 1 met · 2 wanted · 0 defects
+- **First Aims, nested and optional** · represented · 1 met · 2 wanted · 1 defects
   - requirement HP-02 P1: Horizons commissioned before they are imagined: the factor gives Icelake, the company's claim, the…
   - direction OR-457 P3: First Aims across the continent (gamma G8): the nested aims (OR-443) extended to horizons the pins…
 
@@ -718,7 +718,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Sites with purposes, use, abandonment, damage and later dwellers** · no representative · 0 met · 0 wanted · 0 defects
 - **Rooms holding what their history would leave** · no representative · 0 met · 0 wanted · 0 defects
 - **Clues that join places and sources** · represented · 1 met · 0 wanted · 0 defects
-- **Deep places with dwellers, change, renewal and repeated expeditions** · represented · 1 met · 0 wanted · 0 defects
+- **Deep places with dwellers, change, renewal and repeated expeditions** · represented · 1 met · 0 wanted · 1 defects
 - **Preparation, light, supplies, wounds and retreat in how exploring goes** · no representative · 0 met · 0 wanted · 2 defects
 - **New instruments and skills that make known places new** · no representative · 0 met · 0 wanted · 0 defects
 - **Rare ways into older, deeper or other-worldly places** · no representative · 0 met · 0 wanted · 0 defects
@@ -1297,7 +1297,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 122 met · 7 wanted · 7 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 122 met · 7 wanted · 8 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1418,7 +1418,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 20 met · 22 wanted · 16 defects
+- **Narration** · represented · 20 met · 22 wanted · 17 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1666,7 +1666,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The engine
 
-- **Incremental computation** · represented · 26 met · 16 wanted · 14 defects
+- **Incremental computation** · represented · 26 met · 16 wanted · 15 defects
   - ✓ keeps each record and the revision
   - ✓ replaces only the record that changed, and moves the revision
   - ✓ is not solved again while the clock moves, and fires once the part that failed holds
@@ -1722,7 +1722,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2285 P3: The strings a world keeps: after OR-2282, 230,000 string cells (22 MB) at an s0 start, 139,000…
   - requirement OR-2560 P2: The engine still writes scenario Kyr as text outside the deep: 38 files of src write 205…
   - direction OR-4006 P3: The review's Stage 0 guardrails, together (Finding L): a dependency-cycle baseline beside the…
-- **Testing instruments** · represented · 9 met · 28 wanted · 9 defects
+- **Testing instruments** · represented · 9 met · 28 wanted · 11 defects
   - requirement OR-508 P1: Standing rule: every page change lands with a contact sheet at 1280 and 390 that its builder has…
   - direction OR-1080 P2: Cold-testing a fragment alone (the owner): a gauntlet scenario that elides everything but fighting…
   - requirement OR-1442 P2: Not every expedition after the first opens an option and changes the loop: three of four do, the…
