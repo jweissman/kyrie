@@ -63,7 +63,9 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // Both over main (1 December): atlas's held and unmet with boredom's rules.
 // boredom2-1201 (OR-5443): the Company's old hand come up to the board's fire on the first return, one rule woken as
 // the walk is met there: rules 4,384 -> 4,385, the rest the same.
-const kept = { rules: 4385, held: 597, groundings: 3438, nothing: 2950, unmet: 2438, attackUnmet: 36 };
+// perkmap-1201 (OR-6093): a perk to take at every level (take_perk), a schema more, asked over the walk and giving
+// nothing there once: nothing 2,950 -> 2,951 (rules 4,376, groundings 3,437 and unmet 2,440 within their bounds).
+const kept = { rules: 4385, held: 597, groundings: 3438, nothing: 2951, unmet: 2438, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
