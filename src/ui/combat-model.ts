@@ -1,7 +1,7 @@
 import { RuleConstants } from '../ports/rule-constants';
 import { Spellcasting } from '../rules/spellcasting';
 import { MechanicsText } from '../presentation/mechanics-text';
-import { Narration } from '../presentation/narration';
+import { Narration, type Tidied } from '../presentation/narration';
 import { Effects } from '../effects';
 import { Content } from '../content';
 import { Conditions as ConditionSense } from '../ports/conditions';
@@ -126,14 +126,15 @@ export class CombatModel {
   // command told after each of its fights ended, before another began (the end, and the experience gained).
   static ended(battle: Battle, told: CombatEvent[], { called, faces, said }: { called?: ReadonlyMap<string, string>;
     faces?: ReadonlyMap<string, Face>; said?: ReadonlyMap<string, string> } = {}): CombatScreen {
-    const lines: string[] = [], state = this.called(battle.state, called);
+    const lines: Tidied[] = [], state = this.called(battle.state, called);
     let over = false;
     for (const e of told) {
       over = e.type === 'end' || (over && e.type !== 'initiative');
       const line = over && e.type !== 'action' ? CombatPresenter.format(e, state) : '';
-      if (line) { lines.push(line); }
+      // Each with what it gained, so that several who each gain the same are said once (Narration.gain).
+      if (line) { lines.push({ text: line, ...Narration.gain(e, state, line) }); }
     }
-    const after = [...new Set(Narration.tidy(lines.filter(Boolean)))];
+    const after = [...new Set(Narration.tidy(lines))];
     return { ...this.build(battle, called, faces, { said }), after };
   }
   private static row(catalog: ItemCatalog, f: BattleState['combatants'][number],

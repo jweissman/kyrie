@@ -55,15 +55,14 @@ describe('a roll made outside a fight', () => {
     }
   });
   // Looked at: the dice are behind a deliberate look (BP-03), and here the look is made.
-  // Told with the act's rolls as the engine made them (ActionFeedback.thrown).
-  const html = (lines: ExchangeLine[], events: CombatEvent[] = []) => renderToStaticMarkup(createElement(Told.Happened,
-    { exchange: { lines: LineMoments.typed(lines, LineMoments.keyed(LineMoments.told(events, state,
-      e => CombatPresenter.format(e, state)))), notes: [], tone: 'act' },
-      looked: true }));
+  // Told with each roll as the engine made it, carried on its line from its event (ActionFeedback.immediate).
+  const html = (lines: ExchangeLine[]) => renderToStaticMarkup(createElement(Told.Happened,
+    { exchange: { lines: LineMoments.typed(lines), notes: [], tone: 'act' }, looked: true }));
+  const roll = (e: CombatEvent): ExchangeLine => ({ text: CombatPresenter.format(e, state), kind: 'roll',
+    ...LineMoments.moment(e, state) });
   it('is drawn as the twenty faces, those that would do it lit, and the die where it came down', () => {
     const at = checked({ die: 14, stat: 'wisdom', modifier: 2, trained: 3, rolled: 19, success: true });
-    const out = html([{ text: 'You look closely at the grate.', kind: 'event' },
-      { text: CombatPresenter.format(at, state), kind: 'roll' }], [at]);
+    const out = html([{ text: 'You look closely at the grate.', kind: 'event' }, roll(at)]);
     expect(out).toContain('<p class="event">You look closely at the grate.</p>');
     expect(out).toContain('class="roll throw made"');
     expect(out.match(/<i( class="lit")?><\/i>/g)).toHaveLength(20);
@@ -73,7 +72,7 @@ describe('a roll made outside a fight', () => {
     expect(out).toContain('14 on the die, needing 8');
   });
   it('draws what needs no luck all lit, with no die, and a failure in ember', () => {
-    const one = (e: CombatEvent) => html([{ text: CombatPresenter.format(e, state), kind: 'roll' }], [e]);
+    const one = (e: CombatEvent) => html([roll(e)]);
     const sure = one(checked({ unrolled: true, rolled: 15, success: true }));
     expect(sure).toContain('class="roll throw sure"');
     expect(sure.match(/<i class="lit"><\/i>/g)).toHaveLength(20);
@@ -86,7 +85,7 @@ describe('a roll made outside a fight', () => {
   });
   it('tells a roll with no die, and every other line, as it always did', () => {
     const plain = saved({ kind: 'poison', rolled: 9 });
-    expect(html([{ text: CombatPresenter.format(plain, state), kind: 'roll' }], [plain]))
+    expect(html([roll(plain)]))
       .toContain(`<p class="roll">${CombatPresenter.format(plain, state)}</p>`);
     const told = html([{ text: 'Wren makes the perception check (d20 14 + wisdom 2 = 16 against 13).', kind: 'event' }]);
     expect(told).not.toContain('throw');
@@ -95,8 +94,8 @@ describe('a roll made outside a fight', () => {
   // as a roll that the engine did not make is no roll.
   it('knows a roll by what the engine made, however it is worded', () => {
     const at = checked({ die: 14, stat: 'wisdom', modifier: 2, rolled: 16, success: true });
-    const reworded = LineMoments.typed([{ text: 'Wren looks hard, and sees it.', kind: 'roll' as const }],
-      new Map([['Wren looks hard, and sees it.', { roll: rolled(at)! }]]));
+    const reworded = LineMoments.typed([{ text: 'Wren looks hard, and sees it.', kind: 'roll' as const,
+      roll: rolled(at)! }]);
     expect(reworded[0]!.roll).toMatchObject({ who: 'Wren', die: 14, need: 11, made: true });
     expect(LineMoments.typed([{ text: CombatPresenter.format(at, state), kind: 'roll' as const }])[0]!.roll)
       .toBeUndefined();

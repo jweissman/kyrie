@@ -14,8 +14,8 @@ describe('a fight told', () => {
     const event = { action: 'wait', result: 'success', changes: [], elapsed: 0,
       combat: [{ type: 'end', outcome: 'goblins' }] } as unknown as CampaignEvent;
     const feedback: ActionFeedback = { attempt: 'Fight', result: 'The fight is lost.', ended: true, resources: [],
-      time: '', immediate: ['Bettany Slake hits Ivo.', 'Ivo takes 6 bludgeoning damage (0 HP left).', 'Ivo falls.'],
-      discoveries: [], rolls: [], observations: [], available: [], unavailable: [], events: [] };
+      time: '', immediate: ['Bettany Slake hits Ivo.', 'Ivo takes 6 bludgeoning damage (0 HP left).', 'Ivo falls.']
+        .map(text => ({ text })), discoveries: [], observations: [], available: [], unavailable: [], events: [] };
     const lines = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign), { event, feedback, moved: false })
       .exchange!.lines.map(l => l.text);
     expect(lines).toEqual(['Bettany Slake hits Ivo.', 'Ivo takes 6 bludgeoning damage (0 HP left).', 'Ivo falls.',

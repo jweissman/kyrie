@@ -79,5 +79,15 @@ describe('the page\'s reads of words', () => {
       expect(read).not.toContain(gone);
     }
   });
+  // Nor several who each gain the same merged by their words, nor what a line is joined to it by its words: each line
+  // made with what it is and gained (ActionFeedback.immediate, Narration.gain), tidied as such (OR-5203).
+  it('in the engine, merge no gains by their words and join no moment to a line by its words', () => {
+    const root = join(import.meta.dir, '../..');
+    const read = ['src/presentation/narration.ts', 'src/presentation/line-moments.ts']
+      .map(f => readFileSync(join(root, f), 'utf8')).join('\n');
+    for (const gone of ['gains (\\d+) experience', 'each gain|gains', 'static keyed(', 'moments.get(']) {
+      expect(read).not.toContain(gone);
+    }
+  });
 });
 

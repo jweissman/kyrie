@@ -1,4 +1,4 @@
-import { Narration } from '../../src/presentation/narration';
+import { Narration, type Tidied } from '../../src/presentation/narration';
 import { Narrator } from '../../src/presentation/narrator';
 import type { ActionFeedback } from '../../src/presentation/action-feedback';
 import type { CampaignEvent } from '../../src/campaign/campaign';
@@ -15,6 +15,8 @@ export interface Said {
 // thing learned is noted in the margin rather than told twice, coin spent is a note, and a walk from one room to
 // the next is just the arrival.
 export class PlayTranscript {
+  // A line given as words alone (what it gained, its event's: see ActionFeedback.immediate).
+  private static as(this: void, text: string): Tidied { return { text }; }
   static entry(event: CampaignEvent, f: ActionFeedback, c: Said): Entry {
     const fight = event.combat.some(e => e.type === 'end');
     const plain = c.move && c.moved && event.result === 'success' && !event.prelude;
@@ -27,10 +29,12 @@ export class PlayTranscript {
     // How a fight ended is told after its blows, as the fight's page told it: the Story had "The fight is won." before
     // the badger bled and fell (the first blind cold play's P90, OR-259).
     const result = plain ? [] : [f.result], first = f.ended ? [] : result, last = f.ended ? result : [];
-    const lines = [...ambush, ...first, ...voiced,
-      ...f.immediate.map(l => l.replace(/^You witness: /, '')).filter(l => !/^[^:]+: set down /.test(l)), ...last,
-      ...(c.moved ? [] : f.observations), ...f.events];
-    const told = Narration.tidy([...new Set(lines.filter(Boolean))],
+    // Each line as it was made (what it gained goes with it: Narration.gain), the same words once.
+    const lines: Tidied[] = [...[...ambush, ...first, ...voiced].map(PlayTranscript.as),
+      ...f.immediate.map(l => ({ ...l, text: l.text.replace(/^You witness: /, '') }))
+        .filter(l => !/^[^:]+: set down /.test(l.text)), ...last.map(PlayTranscript.as),
+      ...(c.moved ? [] : f.observations).map(PlayTranscript.as), ...f.events.map(PlayTranscript.as)];
+    const told = Narration.tidy(lines.filter((l, i) => l.text && lines.findIndex(o => o.text === l.text) === i),
       fight ? event.combat.filter(e => e.type === 'action').length : 0);
     const said = told.join(' '), echo = c.named || c.said.includes(' › ') ? f.attempt : c.said;
     const notes = [...f.resources.map(r => Narrator.resource(r)),
