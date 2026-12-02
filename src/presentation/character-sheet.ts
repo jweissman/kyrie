@@ -292,14 +292,16 @@ export class CharacterSheets {
   }
   // What differs between two sheets, said as the player would want it: "To land a blow: 9 → 8 or more".
   private static compare(catalog: ItemCatalog, before: Creature, after: Creature): string[] {
-    const [a, b] = [this.sheet(catalog, before), this.sheet(catalog, after)], out: string[] = [];
-    for (const [i, row] of a.fighting.entries()) {
-      if (row.value !== b.fighting[i]!.value) { out.push(`${row.label}: ${row.value} → ${b.fighting[i]!.value}`); }
-    }
-    for (const [i, row] of a.saves.entries()) {
-      if (row.value !== b.saves[i]!.value) { out.push(`${row.label}: ${row.value} → ${b.saves[i]!.value}`); }
-    }
-    return out;
+    const [a, b] = [this.sheet(catalog, before), this.sheet(catalog, after)];
+    return [...this.differing(a.fighting, b.fighting), ...this.differing(a.saves, b.saves)];
+  }
+  // Rows matched by their labels, not their places: a row comes or goes with what it says (To act first, where nothing
+  // is added to the roll, is not said; a quality raised can bring it).
+  private static differing(a: Bearing[], b: Bearing[]): string[] {
+    const was = new Map(a.map(r => [r.label, r.value])), now = new Map(b.map(r => [r.label, r.value]));
+    return [...new Set([...was.keys(), ...now.keys()])].filter(l => was.get(l) !== now.get(l))
+      .map(l => was.has(l) && now.has(l) ? `${l}: ${was.get(l)!} → ${now.get(l)!}` : now.has(l) ? `${l}: ${now.get(l)!}`
+        : `${l}: ${was.get(l)!} → none`);
   }
   static signed(n: number): string { return n >= 0 ? `+${n}` : `−${-n}`; }
   static list(items: string[]): string {
