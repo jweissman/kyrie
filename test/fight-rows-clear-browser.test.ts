@@ -57,7 +57,9 @@ const seen = (page: Page) => page.evaluate(() => {
       && f.right <= c.right + .5 && f.top >= c.top - .5 && f.bottom <= c.bottom + .5;
     return `${say(card.querySelector('.n b')!)}: ${drawn ? img ? 'painted' : 'lettered' : 'not drawn'}`;
   });
-  return { hits, plates };
+  // How large each likeness is drawn, its plate's side in pixels (OR-7165).
+  const sides = [...document.querySelectorAll('.fight .foes .fighter.faced > .face')].map(f => Math.round(f.getBoundingClientRect().width));
+  return { hits, plates, sides };
 });
 
 describe('a fight\'s rows clear of its cards, its foes in their likenesses', () => {
@@ -111,6 +113,9 @@ describe('a fight\'s rows clear of its cards, its foes in their likenesses', () 
         // still drawn, never hidden).
         expect({ state, hidden: s.plates.filter(p => p.endsWith('not drawn')) }).toEqual({ state, hidden: [] });
         expect(s.plates.length).toBe(3);
+        // The likeness the card's first thing (the owner, 2 December: the pictures "are very important"; a 48 px plate
+        // had not carried them: OR-7165): three foes' plates at least 96 px on a desk and 56 on a phone.
+        expect({ state, small: s.sides.filter(w => w < (width >= 900 ? 96 : 56)) }).toEqual({ state, small: [] });
       }
       expect(errors).toEqual([]);
       await page.close();

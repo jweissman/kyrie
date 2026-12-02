@@ -471,7 +471,29 @@
 :root .fight.layout-field .foes .fighter { padding: 8px 12px; min-height: 0; }
 /* A foe with a painting keeps it, a plate at the card's left (the owner, 2 December: the foes' pictures "are very
    important"; the field had hidden them, bcbcc48d9): the card as tall as its plate, its words to the plate's right. */
-:root .fight.layout-field .foes .fighter.faced { padding-left: calc(var(--face) + 22px); min-height: calc(var(--face) + 16px); }
+/* The likeness is the card's first thing, large (the owner, 2 December: "these are very important"; a 48 px plate had not
+   carried them): --plate as large as the field can hold for the band's size, 112 px for one to three foes on a desk,
+   76 for four or five, 56 for six (each smaller on a short stage and on a phone), so that every foe is still in view
+   from 1366 by 650 up and the log keeps its room. The painting fills the plate, held on the creature (its painting is
+   the whole creature on its parchment: a little closer than whole, the margin of paper cut), never shown whole and
+   small with paper round it. */
+.fight.layout-field { --plate: 112px; }
+.fight.layout-field:has(.foes > .fighter:nth-child(4)) { --plate: 76px; }
+.fight.layout-field:has(.foes > .fighter:nth-child(6)) { --plate: 56px; }
+@media (min-width: 900px) and (orientation: landscape) and (max-height: 780px) {
+  .fight.layout-field { --plate: 84px; }
+  .fight.layout-field:has(.foes > .fighter:nth-child(4)) { --plate: 50px; }
+  .fight.layout-field:has(.foes > .fighter:nth-child(6)) { --plate: 36px; }
+}
+@media (max-width: 600px), (max-width: 899px) and (orientation: landscape) {
+  .fight.layout-field { --plate: 64px; }
+  .fight.layout-field:has(.foes > .fighter:nth-child(4)) { --plate: 48px; }
+}
+:root .fight.layout-field .foes .fighter.faced { padding-left: calc(var(--plate) + 24px); min-height: calc(var(--plate) + 12px);
+  align-content: center; }
+:root .fight.layout-field .foes .fighter.faced .face { top: 6px; left: 8px; width: var(--plate); height: var(--plate); }
+:root .fight.layout-field .foes .fighter .face img { object-fit: cover; padding: 0; object-position: 50% 42%;
+  transform: scale(1.15); }
 :root .fight.layout-field .foes .fighter .tags { display: none; }
 :root .fight.layout-field .foes .fighter .hp { margin: 4px 0 2px; }
 .fight.layout-field .beat .told { margin: 0 0 .35em; font-size: 15.5px; line-height: 1.45; color: var(--faint); }
