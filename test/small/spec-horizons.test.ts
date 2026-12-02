@@ -78,7 +78,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 283 → 284: a fight on the road, ended and pressed in (pedlar2-1201, OR-6402, OR-6403), on the inhabitants; the
 // fight begun from the opening's meeting (pedlar-1201, OR-6400) moved onto them from the whole of the rules.
 // 284 → 285: a scene never told empty after the opening (firstpage2-1201, OR-6602), on the kernel.
-const kept = { horizon: 285, rules: 89 };
+// 285 → 286: the gold at a standoff and with one of the company down (gold2-1202, OR-6020), on the kernel.
+const kept = { horizon: 286, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

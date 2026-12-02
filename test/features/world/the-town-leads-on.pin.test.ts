@@ -40,9 +40,6 @@ describe('World › The town leads on', () => {
     expect([...home.path.breaches, ...r.w.path.breaches]).toEqual([]);
   };
   it.each([["dryfleet"], ["rejoinder"], ["stillhours"], ["winnard"], ["latethunder"], ["ridgerace"],
-    ["lowlight"], ["glassfall"]] as const)(
+    ["lowlight"], ["glassfall"], ["haywad"]] as const)(
     'leads a life from the first town into %s by its sign on the green', country => leads(country), 600000);
-  // OR-6020: on s0 a boar stands off on the road and a companion falls; the gold then names no row, then freezes on a
-  // frontier though the way on is known. Failing until it is mended.
-  it.failing('leads a life from the first town into haywad by its sign on the green', () => leads('haywad'), 600000);
 });

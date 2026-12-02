@@ -9,7 +9,7 @@ import type { TwoExpeditions } from './support/two-expeditions';
 // same act a third time, never into a fight the company is wiped in. Held at zero. A walk the gold leaves short of its
 // way in is stranded, each with its row; the list only shrinks. A whole drawn life and some fifty walks across the
 // country (about three minutes): CI's suite and the night's, never the push lane's ten seconds.
-// None now: Sennow (OR-6001) comes off, reached by the walk though its gold breaks on the way (deadKnown below).
+// None now: Sennow (OR-6001) came off when OR-6020 was mended (gold2-1202).
 const stranded: Record<string, string> = {};
 // The provinces whose walk takes a gold act that goes nowhere, each with its row: their breaches are known, and the
 // list only shrinks (a breach mended comes off it). None since gold2-1202 mended OR-6020 (and OR-6001 with it).
