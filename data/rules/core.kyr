@@ -94,6 +94,13 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // 12. It ends when that watch comes; one given no end lasts until it is retracted (the Liberty of the Ice's 23: a
   // brand made in the story could not be what the wolves feared).
   Relation granted(group, capability). Measure grantedUntil(group, capability).
+  // What the company has renounced for a while, whatever it carries or knows (a card that binds its holder: the Sun's
+  // stealth, the High Priestess's deceit; data/rules/arcana.kyr): while it is renounced the company is not capable of
+  // it, and no act that asks it is offered.
+  Relation renounced(group, capability).
+  // One the company is bound not to strike first (a card's vow: data/rules/arcana.kyr): it is not attacked while it
+  // has not fallen on the company.
+  Relation spares(group, group).
   Rule grant_ends when granted(?c, ?k) and grantedUntil(?c, ?k) >= 1 and watch(clock) >= grantedUntil(?c, ?k) {
     Retract granted(?c, ?k).
   }
@@ -254,7 +261,7 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Action attack(actor: group, opponent: group, site: place) "Attack {opponent}" {
     Description "Once it starts it goes on until one side is down or runs, and whoever falls may not get up.".
     Requires able(actor) and able(opponent) and distinct(actor, opponent) and at(actor, site) and reaches(actor, opponent)
-      and not peaceable(opponent).
+      and not peaceable(opponent) and not spares(actor, opponent).
     Resolve combat(opponent).
   }
 }

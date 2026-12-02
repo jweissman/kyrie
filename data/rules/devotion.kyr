@@ -20,6 +20,17 @@ Module world_devotion "Shrines, offerings and the favour of the gods" {
     On success { Decrease quantity(actor, gold) by offering(altar). Assert honored(actor, altar). }
     Result "You leave {offering(altar)} coin at {altar} and keep the observance.".
   }
+  // The Hierophant's card held (data/rules/arcana.kyr, a Major Arcanum): every shrine's observance known, and kept as
+  // kin keep it, with no offering.
+  Action keep_as_kin(actor: group, altar: shrine, devotion: faith, recipient: member, site: place) "Keep the observance at {altar} as one of its own, for {recipient}" {
+    Description "The Hierophant's card: every shrine's observance known, and kept as kin keep it, with no offering. The god's favour goes with the one it was asked for, as an offering's does. Once a day at each shrine.".
+    Requires able(actor) and at(actor, site) and at(altar, site) and shrineOf(altar, devotion) and holding(actor, arcanum_hierophant)
+      and memberOf(recipient, actor) and awake(recipient) and not honored(actor, altar).
+    Time 3.
+    Resolve bless(altar, devotion, recipient).
+    On success { Assert honored(actor, altar). }
+    Result "You keep the observance at {altar} as its own keep it, and leave nothing but the words.".
+  }
   // An observance can be kept again the next day.
   Rule devotion_renewed when untilLight(clock) == 1 and honored(?g, ?a) { Retract honored(?g, ?a). }
 }

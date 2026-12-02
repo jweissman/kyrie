@@ -9,15 +9,17 @@ import type { Scope } from './creature-facts';
 export class CreatureCapabilities {
   // Its skills, and who of it brings each: what it carries and is, on the ground it stands on (at).
   static of(actor: CampaignActor, members: Creature[], scope: Scope): Change[] {
-    const changes: Change[] = [], { has, capabilities, references, at, world, catalog } = scope;
+    const changes: Change[] = [], { has, capabilities, references, at, catalog } = scope;
     // What each member brings, read once for all the capabilities (OR-5000), and only where one is asked.
     const bearings = PartyCapabilities.bearings(catalog, members, !!capabilities.length && (has.has('capable') || has.has('brings')));
     if (has.has('capable')) {
-      // What it carries, or what it has been granted for a while (see core.kyr's granted).
-      const granted = has.has('granted') ? new Set(world.related('granted').filter(r => r.args[0] === actor.id)
-        .map(r => r.args[1]!)) : new Set<string>();
+      // What it carries, or what it has been granted for a while (see core.kyr's granted), unless it is renounced
+      // (core.kyr's renounced: a card that binds its holder).
+      const granted = CreatureCapabilities.related(scope, 'granted', actor.id);
+      const withheld = CreatureCapabilities.related(scope, 'renounced', actor.id);
       for (const capability of capabilities) {
-        const held = PartyCapabilities.hasBy(catalog, capability.id, bearings, at) || granted.has(capability.id);
+        const held = (PartyCapabilities.hasBy(catalog, capability.id, bearings, at) || granted.has(capability.id))
+          && !withheld.has(capability.id);
         changes.push({ kind: held ? 'assert' : 'retract', call: ModuleWriter.call('capable', actor.id, capability.id) });
       }
     }
@@ -33,5 +35,10 @@ export class CreatureCapabilities {
       }
     }
     return changes;
+  }
+  // The capabilities a relation of the world holds for the actor (granted, renounced), where the world has it.
+  private static related(scope: Scope, name: string, actor: string): Set<string> {
+    if (!scope.has.has(name)) { return new Set<string>(); }
+    return new Set(scope.world.related(name).filter(r => r.args[0] === actor).map(r => r.args[1]!));
   }
 }
