@@ -59,6 +59,9 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/creation/creation-cards.tsx': [['card', 'before play'], ['book-page', 'book']],
   // A calling drawn as its figure (CreationPresent 'figures', OR-2251): the engine's card, borderless, before play.
   'web/reader/creation/figure-card.tsx': [['figure', 'before play']],
+  // A card of the draw (CreationPresent 'draw', CardDraw, OR-6087): the engine's card dealt, turned over at a press as
+  // its row is, and taken by a hold where the engine holds the choice, before play.
+  'web/reader/creation/draw-spread.tsx': [['draw-card', 'before play']],
   // The engine's stages of a long act (Stages, OR-2256: creation's), a stage done gone back to from the rail.
   'web/reader/stages-rail.tsx': [['stage', 'before play']],
   'web/reader/stage/wayfinder.tsx': [['way-row', 'unreached']],
@@ -162,10 +165,11 @@ describe('the page\'s own controls', () => {
   // 45 with the Spectrum (OR-2222, 29 November): a second rendering of the same rows, its one row and its diamond.
   // 48 with the encyclopedia brought back subtly (OR-2514): the engine's quiet book link on each client's title, and
   // the four cards its page holds up. 50 with the way out of play (OR-4480, the owner, 29 November, night: "resorted to
-  // hard-refresh"): the engine's quiet mark, one in each client.
-  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 50 now', async () => {
+  // hard-refresh"): the engine's quiet mark, one in each client. 51 with the draw's card (OR-6087, the owner, 1
+  // December: "a clean picker"), the engine's card dealt, face down until a press turns it over.
+  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 51 now', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<button').map(t => Source.button(t)));
-    expect(Object.values(drawn).flat().length).toBe(50);
+    expect(Object.values(drawn).flat().length).toBe(51);
   });
   it('make rows of the one row of no kind not named', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<ChoiceRow.Button').map(t => Source.row(t)));

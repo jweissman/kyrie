@@ -26,9 +26,9 @@ export class ZxCreation {
     const page = step.page, ids = new Set(page?.shown ?? step.cards.map(c => c.id)), n = page?.at ?? 0;
     const shown = step.cards.filter(c => ids.has(c.id));
     const rows: ZxRow[] = shown.map(c => ({ id: c.id, label: ZxPages.plain(c.name),
-      ...c.aside ? { say: ZxPages.plain(`${c.name}: ${c.aside}. ${c.say ?? c.line ?? ''}`) }
+      ...c.aside && !c.face ? { say: ZxPages.plain(`${c.name}: ${c.aside}. ${c.say ?? c.line ?? ''}`) }
         : c.say ?? c.line ? { say: ZxPages.plain(c.say ?? c.line ?? '') } : {},
-      ...c.shut ? { shut: c.shut } : {}, ...step.press ? { press: step.press } : {}, 
+      ...c.shut ? { shut: c.shut } : {}, ...step.press && !c.face?.down ? { press: step.press } : {},
       ...c.figure && FigureMark.square(c.figure) ? { figure: c.figure } : {},
       chosen: step.chosen === c.id || !!step.picked?.includes(c.id), go: () => ZxCreation.choose(app, step, c.id) }));
     if (page?.more) { rows.push({ id: 'more', label: `${page.more.label} (${page.more.aside})`, go: () => app.opening.turn() }); }
@@ -42,8 +42,8 @@ export class ZxCreation {
       back: app.state.creation?.back ? () => app.opening.move('back') : app.opening.title,
       ...step.write !== undefined ? { under: <ZxCreation.Name app={app} placeholder={step.write} />,
         ...ZxCreation.face(app) } : {},
-      // A step of cards with faces (the black cards: the arcana) draws them over the rows (ZxCards.Faces).
-      ...step.id === 'card' ? { body: <ZxCards.Faces step={step} /> } : {} };
+      // The draw (CardDraw) lays the cards dealt over the rows (ZxCards.Faces).
+      ...step.present === 'draw' ? { body: <ZxCards.Faces step={step} /> } : {} };
   }
   // The engine's ways out where the making stands (CreationPages.edges, OR-2411), each a row by its act: setting out at
   // once, and Back, last, past the first step (the owner, 30 November: "Creation has no Back button"; Escape alone
@@ -55,6 +55,8 @@ export class ZxCreation {
   // A card taken: at a step of many, each one taken or let go and the last going on; a name drawn borne as drawn.
   static choose(app: ReaderApp, step: CreationStep, id: string) {
     if (app.state.waiting) { return; }
+    // A card of the draw face down is turned over at a press (CardDraw); turned, it is taken as the step says.
+    if (step.cards.find(c => c.id === id)?.face?.down) { app.opening.face(id); return; }
     if (step.many && id !== step.cards.at(-1)?.id) { app.opening.choose(step.id, id); return; }
     if (step.write !== undefined) { app.opening.drawn(id); } else { app.opening.choose(step.id, id); }
   }

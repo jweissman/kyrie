@@ -14,7 +14,8 @@ import making from '../../../data/origins/making.json';
 // doc/design/arcana-2026-11-29.md). The card table is a Spectrum template of its own (web/reader/spectrum/
 // zx-cards.tsx), registered with the frame and drawn while the engine says the company is at a card table
 // (Screen.engaged.table): her leader face up, two hands face down and the company's leader, a strip of the Spectrum's
-// own pixels; the tricks as pips; the rows the engine's. Creation's card step lays the three black cards out the same.
+// own pixels; the tricks as pips; the rows the engine's. Creation's draw lays the cards dealt out the same (CardDraw,
+// OR-6087): face down until turned over, then a black card's cell or a Major Arcanum's painting as the engine crops it.
 const app = (table?: object, view = 'here') => ({ state: { phase: 'play', view, frame: { screen: { running: true,
   engaged: { id: 'x', ...table ? { table } : {} } } } }, attention: { kind: 'place' }, menu: {} }) as unknown as ReaderApp;
 describe('Interface › The cards in the Spectrum', () => {
@@ -41,13 +42,19 @@ describe('Interface › The cards in the Spectrum', () => {
     expect(html).toContain('data-cards="4"');
     expect(html).toMatch(/image-rendering:\s*pixelated/);
   });
-  it('lays out creation\'s five black cards, the one considered bright', () => {
+  it('lays out creation\'s draw as the engine deals it: face down, then turned over, and the hold only on a face', () => {
     const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' },
-      names: { human: { she: ['Wenna'] } }, party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', pronouns: 'she' }],
+      names: { human: { she: ['Wenna'] } }, party: [{ name: 'Wenna', raceId: 'human', classId: 'mage', pronouns: 'she',
+        traits: ['necromancer'] }],
       offers: { ancestries: making.ancestries, callings: making.callings, perks: making.perks, cards: making.cards } };
-    const step = new CreationFlow(setting, Creation.catalog()).steps().find(s => s.id === 'card')!;
-    const html = renderToStaticMarkup(createElement(ZxCards.Faces, { step, lit: 'bonfire' }));
-    expect(html).toContain('data-cards="5"');
-    expect(html).toContain('aria-label="the black cards"');
+    const flow = new CreationFlow(setting, Creation.catalog()), step = () => flow.steps().find(s => s.id === 'card')!;
+    expect(step().cards.slice(0, 3).map(c => ZxCards.drawn(c.face)?.kind)).toEqual(['back', 'back', 'back']);
+    for (const c of step().cards.slice(0, 3)) { flow.choose('face', c.id); }
+    const kinds = step().cards.slice(0, 3).map(c => ZxCards.drawn(c.face)?.kind);
+    expect(kinds.filter(k => k === 'painted')).toHaveLength(2);
+    expect(kinds.filter(k => k === 'black')).toHaveLength(1);
+    const html = renderToStaticMarkup(createElement(ZxCards.Faces, { step: step() }));
+    expect(html).toContain('data-cards="3"');
+    expect(html).toContain('aria-label="the cards dealt"');
   });
 });

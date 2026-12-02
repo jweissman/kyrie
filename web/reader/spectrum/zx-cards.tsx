@@ -88,13 +88,21 @@ export class ZxCards {
     const m = faces.major.find(x => x.id === id.replace(/^the_/, ''));
     return m ? { kind: 'painted', painting: m.painting, crop: m.crop } : undefined;
   }
-  // Creation's card step: the black cards side by side, the one considered (or chosen) BRIGHT.
+  // Creation's draw (CardDraw): the cards dealt side by side, as the engine lays them: face down, a back; turned over,
+  // a black card's cell or a Major Arcanum's painting cropped as the engine crops it; the one chosen BRIGHT.
   static Faces({ step, lit }: { step: CreationStep; lit?: string }) {
     const cards = step.cards.flatMap(c => {
-      const face = ZxCards.face(c.id);
+      const face = ZxCards.drawn(c.face);
       return face ? [{ face, bright: c.id === (lit ?? step.chosen) }] : [];
     });
-    return <ZxCards.Spread cards={cards} label="the black cards" />;
+    return <ZxCards.Spread cards={cards} label="the cards dealt" />;
+  }
+  static drawn(face: CreationStep['cards'][number]['face']): Face | undefined {
+    if (!face) { return undefined; }
+    if (face.down) { return { kind: 'back' }; }
+    if (face.figure) { return { kind: 'black', at: face.figure.at, sheet: face.figure.sheet }; }
+    return face.painting ? { kind: 'painted', painting: face.painting, crop: face.crop ?? { x: 0, y: 0, w: 1, h: 1 } }
+      : undefined;
   }
   // A spread of cards on one strip of the Spectrum's pixels, scaled up with no smoothing to the box's width at most
   // (a Spectrum pixel to a pixel of the grid, where the box is wide enough).

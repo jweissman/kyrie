@@ -3,6 +3,7 @@ import type { ReaderApp } from '../reader-app';
 import type { CreationStep } from '../../../src/creation/creation-flow';
 import type { StepPage } from '../../../src/creation/creation-pages';
 import { Typography } from '../../../src/presentation/typography';
+import { DrawSpread } from './draw-spread';
 import { PressGuard } from '../press-guard';
 import { ComposedRow } from './composed-row';
 import { Glyphs } from './glyphs';
@@ -114,6 +115,11 @@ export class ComposedCreation {
     const book = CreationCards.useBook(step?.id, consider, step?.present !== 'figures');
     // Read at a press: the people's page opened, the sign drawn up, the entry opened (under the rows, on a phone).
     const read = (id: string) => {
+      // A card of the draw face down is turned over, the engine's to keep (CardDraw); turned, it is read where it lies.
+      if (step?.present === 'draw') {
+        if (step.cards.find(c => c.id === id)?.face?.down) { app.opening.face(id); }
+        consider(id); return;
+      }
       // A people's card, or a calling's figure, opens its page in the book (OR-1801, OR-2513).
       if (step?.present === 'cards' || step?.present === 'figures') { book.open(id); return; }
       consider(id); open(id);
@@ -146,12 +152,15 @@ export class ComposedCreation {
       header={<>{app.state.creation && <StagesRail.View stages={app.state.creation.stages} at={step.id} label="The making's stages"
         go={id => app.opening.to(id as never)} />}
         <h1 className="ask">{Typography.curl(step.ask)}</h1>
-        {sky && narrow && <div className="sky-window" data-region="sky">{instrument(true)}</div>}{step.present === 'cards'
+        {sky && narrow && <div className="sky-window" data-region="sky">{instrument(true)}</div>}{step.present === 'draw'
+          ? <DrawSpread.View step={step} lit={lit} consider={look} turn={id => app.opening.face(id)} choose={choose} />
+          : step.present === 'cards'
           ? <CreationCards.Beside step={step} offer={offer} lit={lit} book={book} look={look} choose={choose} />
           : step.present === 'figures' && book.reading
             ? <CreationCards.Opened step={step} offer={offer} lit={lit} book={book} choose={choose} />
             : !under && !narrow && entry}</>}
-      narrative={<p className="consider" aria-live="polite">{Typography.curl(offer.say(lit))}</p>}
+      narrative={step.present === 'draw' ? undefined
+        : <p className="consider" aria-live="polite">{Typography.curl(offer.say(lit))}</p>}
       menu={<ComposedCreation.Options committed={app.state.waiting} offer={offer} page={step.page} turn={app.opening.turn.bind(app.opening)} chosen={step.chosen} lit={lit}
         {...step.many ? { picked: step.picked ?? [], learn: step.cards.at(-1)?.id } : {}}
         consider={row} choose={choose} read={read} press={step.press} list={step.present === 'list' || (sky && !!step.all)}
