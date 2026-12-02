@@ -866,11 +866,6 @@ Feature: Adventures and their endings
     Spec: data/adventures/haywad/specs/mended.kyr
     Test: teaches what its talk tells: Hesper's husband at the Quay
 
-  Scenario: leads a life from the first town into haywad by its sign on the green
-    Spec: test/features/world/the-town-leads-on.pin.test.ts
-    In: World › The town leads on
-    Test: leads a life from the first town into haywad by its sign on the green
-
   @OR-6021 @P3 @requirement
   Scenario: The Night of the Glassfall's thin parts (doc/adventures/glassfall/friction.md)
     Wanted: The Night of the Glassfall's thin parts: no approach to the Fall but the clock (everything done in the first
