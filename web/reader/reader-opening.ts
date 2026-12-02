@@ -233,9 +233,11 @@ export class ReaderOpening {
   }
   // The stock opening an address asks a new life to begin in (?stock=undercroft: StockOpenings), for a tester and the
   // cold-play experiment's runner (OR-2311); unasked, the country's own.
-  private stock(): { opening?: string } {
-    const asked = this.app.props.query.get('stock');
-    return asked ? { opening: asked } : {};
+  // And the reason for coming it names (?origin=kin), so that a life set out from Play comes as a walk was written
+  // for, as a world named does (pick): the engine takes it where the country holds it (EngineCreation.named).
+  private stock(): { opening?: string; origin?: string } {
+    const asked = this.app.props.query.get('stock'), origin = this.app.props.query.get('origin');
+    return { ...asked ? { opening: asked } : {}, ...origin ? { origin } : {} };
   }
   // Whether the page tells a new game's opening apart, before the first place (see PrologueStage). The engine says
   // whether there is one (an origin's first moment; an authored campaign has none, and opens on its first place).

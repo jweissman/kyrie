@@ -225,7 +225,8 @@ export type Request =
   // rolled: Set out now, the life drawn whole from the flow's own defaults (see EngineCreation.rolled).
   // opening: the stock opening asked for, as begin's (the address's ?stock=, for a tester and the cold-play experiment:
   // OR-2311).
-  | { kind: 'set-out'; apart?: boolean; rolled?: boolean; opening?: string }
+  // origin: the reason for coming an address names (?origin=, a tester's way in), where the country holds it.
+  | { kind: 'set-out'; apart?: boolean; rolled?: boolean; opening?: string; origin?: string }
   | { kind: 'preview'; party: Member[]; generated: boolean }
   // apart: the page tells the opening apart, before the first place (see Prologue), and its frame says so.
   // opening: the stock opening asked for ("none" for none); unsaid, a new life's country's own (StockOpenings.chosen).
