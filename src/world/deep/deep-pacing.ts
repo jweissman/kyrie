@@ -80,8 +80,10 @@ export class DeepPacing {
   // A secure entry (AGENTS.md's starting world: the first dungeon has gear to find near a secure entry, its serious
   // resistance deeper): on the first level, the way from where it is entered to its way down holds no band that falls
   // on whoever comes in (savage), and the first band met on it is within the top's challenge of one (Orsino's, as
-  // Parties spends a budget). One drawn there otherwise changes rooms with a band off that way that is neither, one
-  // that stands before one that slinks off, else the least of them; nothing is weakened or taken away, and every other
+  // Parties spends a budget). One drawn there otherwise changes rooms with a band off that way that is neither, the
+  // furthest in of them, one that stands before one that slinks off, else the least of them (what falls on whoever
+  // comes in and wanders goes deepest from the way in: iscoed's and a1's barrow dead to the recess, not beside the
+  // passage, where their wandering was asked after more); nothing is weakened or taken away, and every other
   // room keeps what it drew (as DeepPlacement settles a level). On s7 the barrow's long passage, the first level's one
   // way on, had held three of the mound's dead, who felled a first-level warrior 24 fights in 84 beside her
   // companion: a company that would not risk her never went past (OR-7113). The wren adit's goblins keep their room.
@@ -93,7 +95,7 @@ export class DeepPacing {
       const off = contents.filter(t => !path.has(t.room.id) && t.dwellers && !t.dwellers.elite && !t.dwellers.beside
         && this.weight(t.dwellers.group) < this.weight(g));
       const fit = off.filter(t => this.fits(t.dwellers!.group));
-      const target = fit.find(t => t.dwellers!.group.temperament !== 'wary') ?? fit[0]
+      const target = fit.findLast(t => t.dwellers!.group.temperament !== 'wary') ?? fit.at(-1)
         ?? off.sort((x, y) => this.weight(x.dwellers!.group) - this.weight(y.dwellers!.group))[0];
       if (target) { DeepPlacement.swap(c, target); }
     }
