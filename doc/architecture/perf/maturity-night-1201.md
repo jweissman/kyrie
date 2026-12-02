@@ -349,3 +349,27 @@ read-heavy legs gain what the forks lose). Not 5 ms: the watches' rules remain m
 equal entry for entry and in order to a map copied at every fork, past the few and the reads), the whole of
 test:small, test/reads-oracle, test/reads-census (the walk's counts unchanged), test/lazy-placements and the
 first-hour pins.
+
+## OR-5411: kept checks asked as a whole (compose-1202, 2 December)
+
+A pass of the compiler (one validation) now keeps its checks as a pack: every lookup any of them made, each once
+(CheckedActions.pack, sealed as the pass ends). Met again in a later pass (a module composed again, or its copies at
+the join, renamed for the installation), a pack is asked as a whole once its members' own notes asked in that pass
+would come to as many as the whole's; where every lookup answers as it did, each member is passed without its own
+notes asked, and where one answers otherwise each is asked on its own as before. Never more than twice the fewer.
+Exact: a member's notes are a subset of its pack's (test/small/check-packs: the same held, the same refusals in the
+full check's words under CheckedActions.oracle, mutation-checked; a crossing of the fells to the same digest).
+
+Measured (crossing-profile --asked --beyond --lives=3, kite's southern crossing, life 3; interleaved against main,
+four rounds each at load 3 to 6):
+
+- the lookups asked again to pass kept checks, the joined whole: 114,835 -> 20,157 (deterministic; the fells'
+  crossing 5,190 -> 3,918);
+- the joined whole checked: 45 / 156 / 90 / 46 ms on main against 33 / 35 / 38 / 183 here (medians 68 -> 37);
+- a module validated (×9): 57 / 101 / 113 / 68 against 50 / 53 / 58 / 195 (medians 85 -> 56);
+- composed (instantiated, ×8): 92 / 102 / 105 / 107 against 90 / 97 / 100 / 124: not moved.
+
+The quality gate's heap, same machine and load: begun 210.7 -> 207.4 MB, plateau 315.8 -> 317.4 MB (no composed world
+kept; a pack holds only references to the interned notes). Composing itself is not moved: what is left of it is each
+declaration's own pass through the check (a few WeakMap reads, 8,000 of them at the join), the initial facts checked
+(27,442 at the join, 15–21 ms), and the lowering. OR-5411 stays open on those.
