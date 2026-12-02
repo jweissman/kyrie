@@ -95,7 +95,9 @@ Module pentrice "Gosse's Company" {
   }
 
   Observe gosse_beside_obs near gosse when gosseBeside(rierdan) and not gosseCalm(rierdan) "Gosse is walking in a small circle with the prompt book held out in front of him like a dead bird.".
-  Observe gosse_rested_obs at wd_lawn when e4Rested(rierdan) and e4Hunt(rierdan) and not e4Dawn(rierdan) "The prompt book is open on a hamper and Gosse is asleep face-down on it, with his hat over his ear, snoring in iambics.".
+  // His hat only where he has it: gone west bareheaded from the green (the players' going-on, hat_gone), he has none.
+  Observe gosse_rested_obs at wd_lawn when e4Rested(rierdan) and e4Hunt(rierdan) and not e4Dawn(rierdan) and not knows(party, hat_gone) "The prompt book is open on a hamper and Gosse is asleep face-down on it, with his hat over his ear, snoring in iambics.".
+  Observe gosse_rested_bare at wd_lawn when e4Rested(rierdan) and e4Hunt(rierdan) and not e4Dawn(rierdan) and knows(party, hat_gone) "The prompt book is open on a hamper and Gosse is asleep face-down on it, his bare head on his arms, snoring in iambics.".
 
   // What the troupe carried into the wood from the road: each earlier answer is read here.
   Topic kit_wood_a with kit "Ask Kit how he is, here, among the lovers" when e4On(rierdan) and kitSaysSo(party) once {

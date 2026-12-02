@@ -12,6 +12,6 @@
     "priest": { "type": "group" },
     "trader": { "type": "group" }
   },
-  "exports": { "on_green": "on_green", "joined": "joined", "freed": "freed", "seen_show": "seen_show", "lem_kept": "lem_kept" },
+  "exports": { "on_green": "on_green", "joined": "joined", "freed": "freed", "seen_show": "seen_show", "lem_kept": "lem_kept", "hat_gone": "hat_gone" },
   "experience": 100
 }

@@ -5,7 +5,9 @@
    cards. The acting fighter is ringed in gold; one struck starts once, its colour unchanged (nothing flashes a colour,
    OR-189), and says what it took. Nothing moves that is not news, and nothing moves at all for one who asks for less
    motion. ---- */
-.fight { height: var(--frame-h); display: flex; flex-direction: column; padding: 0;
+/* The fight page's own rules are the page's (:where(.page-frame), no weight added): a narration line of a fight's kind
+   (<p class="fight">) had taken the page's height and, wide, its grid, a word to a line (test/small/line-kinds-apart). */
+.fight:where(.page-frame) { height: var(--frame-h); display: flex; flex-direction: column; padding: 0;
   background: radial-gradient(ellipse 80% 50% at 50% 40%, rgba(255, 107, 69, .05), transparent 70%); }
 .fight > .slot > .status { flex: none; display: flex; gap: 10px 18px; flex-wrap: wrap; align-items: center; margin: 0;
   padding: var(--safe-t) var(--safe-r) 14px var(--safe-l); font: 500 11px var(--do);
@@ -361,13 +363,13 @@
      each card is the same box; the telling, whose turn it is, what the move under the hand does and the hand's rows
      are the frame's menu column, hard right, as on every page. Six foes and four of the company fit a laptop's 1366 by
      650 without the field scrolling. ---- */
-.fight { --face: 56px; }
+.fight:where(.page-frame) { --face: 56px; }
 .fight .fighter.faced.faced { --panel: calc(var(--face) + 16px); padding-left: calc(var(--face) + 22px);
   min-height: calc(var(--face) + 18px); }
 :root .fight .fighter.faced .face { top: 8px; left: 8px; bottom: auto; width: var(--face); height: var(--face); }
 :root .fight.theme-parchment .foes .fighter.faced .face { height: var(--face); }
 .fight .fighter :is(.of, .tags, .intent, .intent-held) { min-height: 1.3em; }
-@media (max-width: 560px) { .fight { --face: 40px; } .fight .fighter.faced { padding-left: calc(var(--face) + 16px); } }
+@media (max-width: 560px) { .fight:where(.page-frame) { --face: 40px; } .fight .fighter.faced { padding-left: calc(var(--face) + 16px); } }
 /* On a narrow or upright screen the field is no box of its own: the company, the foes and the telling stand in the
    sides as they did, which scroll together. */
 @media (max-width: 899px), (orientation: portrait) { .fight .sides > .field { display: contents; } }
@@ -377,9 +379,9 @@
   /* The field is as wide as its cards, a column of them or two (two where either side has two or more), each card at
      most --card-w; the column beside it takes the rest, the telling from the field's edge and the hand's rows in the
      frame's menu column at its right. */
-  .fight { --face: 48px; --card-w: 18.5rem; --cols: 1; }
-  .fight:has(.side > .fighter:nth-child(2)) { --cols: 2; }
-  .fight.fight { display: grid; grid-template-columns: minmax(0, calc(var(--safe-l) + var(--cols) * var(--card-w)
+  .fight:where(.page-frame) { --face: 48px; --card-w: 18.5rem; --cols: 1; }
+  .fight:where(.page-frame):has(.side > .fighter:nth-child(2)) { --cols: 2; }
+  .fight.fight:where(.page-frame) { display: grid; grid-template-columns: minmax(0, calc(var(--safe-l) + var(--cols) * var(--card-w)
     + (var(--cols) - 1) * 8px + 12px)) minmax(calc(var(--menu-rows) + var(--menu-edge)), 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) auto auto; column-gap: 0; }
   .fight > .slot > .status { grid-column: 1 / -1; grid-row: 1; }
@@ -438,7 +440,7 @@
    at once. The company's numbers go (the bar and the word say how they stand), and a foe's kind (its name says it);
    what either is under stays. */
 @media (min-width: 900px) and (orientation: landscape) and (max-height: 780px) {
-  .fight { --face: 42px; }
+  .fight:where(.page-frame) { --face: 42px; }
   .fight .ours .fighter p.of { display: none; }
   .fight .foes .fighter .tags .part[data-part="line"] { display: none; }
   .fight .foes .fighter .tags:not(:has(.part:not([data-part="line"]))) { display: none; }

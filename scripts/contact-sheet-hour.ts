@@ -1,39 +1,52 @@
 /// <reference lib="dom" />
 import type { Page } from 'playwright-core';
 import { MonoBrowser } from '../test/support/mono-browser';
-import { MonoDriver } from '../test/support/mono-driver';
+import { MonoDriver, type ChoiceShape } from '../test/support/mono-driver';
 import { LensPages } from '../test/support/lens-pages';
 import type { SheetCamera } from './contact-sheet-camera';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 import { PlacePages } from '../test/support/place-pages';
 import { Rail } from '../test/support/rail';
 
-// The first hour in a1, as test/safe-zone-browser walks it (the walk every nightly run proves): set out with the life
-// creation offers, Millholm's green, the lenses opened, the book's pages, a talk with Bask the salter and her stall,
-// the corn-store's cellar by a light, the rats fought and after, the map, a hex chosen, the journey made, a town's own
-// country and the town entered by its way in.
+// The first hour in a1, played by the engine's question, never by a scene expected of it (the walk had gone to
+// Millholm's green and asked Bask the salter what the matter is, and broke on its first page once a1's life began
+// elsewhere): set out with the life creation offers, the first way the place offers taken, the lenses where they are
+// earned, the book's pages, the first person on offer talked with and a check among what can be said to them (else a
+// check offered where the company stands), its outcome told; a stall's goods where there is trade; the first fight
+// the ways lead to, its end and after; and the map where it is earned.
 export class SheetHour {
+  // A check's row, by the odds the engine words it with (ChoiceWording.chances): what a talk check is pictured by.
+  static readonly check = /· (likely|an even chance|unlikely)\b/;
+  private readonly visited = new Set<string>();
+  private readonly talked = new Set<string>();
   constructor(readonly page: Page, readonly d: MonoDriver, readonly cam: SheetCamera) {}
   static async walk(run: SheetRun): Promise<void> {
     const { page, driver } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: '?world=a1', reduced: run.reduced });
     page.setDefaultTimeout(30000);
     const hour = new SheetHour(page, driver, SheetWalks.camera(run, page, 'hour', driver));
+    // Talked where the life begins, and again in the first place the way leads to where no check was found there.
+    await hour.opening();
+    const checked = await hour.talk();
     await hour.town();
     await hour.book();
-    await hour.talk();
+    if (!checked) { await hour.talk(); }
     await hour.fight();
     await hour.map();
     await page.close();
   }
-  async town(): Promise<void> {
-    const { page, d, cam } = this;
+  async opening(): Promise<void> {
+    const { page, cam } = this;
     await cam.step('opening', 'The first place, at rest (Set out now)', async () => {
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       await page.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     });
-    await cam.step('town', "Millholm's green, at rest", () => this.to('region__s2_green'));
-    // The lenses folded at rest into their diamond (OR-1084), taken up.
+  }
+  async town(): Promise<void> {
+    const { page, d, cam } = this;
+    await cam.step('town', 'The first way the place offers, taken', () => this.onward());
+    // The lenses folded at rest into their diamond (OR-1084), taken up, where they are earned.
+    if (cam.broken || !await page.locator('[data-action="lenses"]').count()) { return; }
     await cam.step('lenses', 'The lenses unfolded from their diamond', () => Rail.click(page, '[data-action="lenses"]'));
     await page.click('[data-action="lenses"]').catch(SheetHour.none);
     for (const [part, said] of [['go', 'Go… opened'], ['look', 'Look… opened'], ['wait', 'Wait… opened']] as const) {
@@ -45,8 +58,7 @@ export class SheetHour {
   }
   async book(): Promise<void> {
     const { page, d, cam } = this;
-    for (const [key, name, said] of [['i', 'pack', 'The book: pack'], ['c', 'character', 'The book: character'],
-      ['j', 'notes', 'The book: notes'], ['h', 'story', 'The book: story']] as const) {
+    for (const [key, name, said] of [['i', 'pack', 'The book: pack'], ['c', 'character', 'The book: character']] as const) {
       await cam.step(name, said, () => d.mode(key));
       // From the pack, a thing's entry in the encyclopedia, opened over the game (EncyclopediaOverlay), then put away.
       if (key === 'i' && !cam.broken && await page.locator('.pack-entry').count()) {
@@ -59,52 +71,93 @@ export class SheetHour {
       if (!cam.broken) { await page.keyboard.press('e'); await d.settle(); }
     }
   }
-  async talk(): Promise<void> {
+  // Someone on offer talked with, and a check among what can be said to them, its outcome told: each person on offer
+  // in turn (three at most, none twice), each of their pages read, until one holds a check; else the first person's
+  // first reply.
+  // Whether a check was pictured.
+  async talk(): Promise<boolean> {
     const { page, d, cam } = this;
-    await cam.step('talk-lens', 'Talk: the likenesses of who is here', () => d.talk());
-    // Turned to by the engine (OR-1451: the talk is the session's), its frame waited for.
-    await cam.step('talk', 'A conversation: Bask the salter', async () => {
-      await page.click('.surface .portraits [data-subject="region__s2_merchant"] .portrait'); await d.settle();
-    });
-    await d.pick(c => /what the matter is/.test(c.label), 'what the matter is');
-    await cam.step('talk-reply', 'A conversation: her answer about the rats', () =>
-      d.pick(c => /^Ask about the rats in the corn-store/.test(c.label), 'the rats'));
-    await cam.step('store', "A stall's goods: trading with Bask", async () => {
-      for (let n = 0; n < 6 && !await page.locator('[data-action="trade"]').count()
-        && await page.locator('[data-action="more-talk"]').count(); n++) { await d.click('[data-action="more-talk"]'); }
-      await d.click('[data-action="trade"]');
-    });
-    if (cam.broken) { return; }
-    if (await page.locator('[data-action="trade-back"]').count()) { await d.click('[data-action="trade-back"]'); }
-    await d.away();
-    // The job taken up, followed from the notes, as the safe zone's walk follows it.
-    await d.mode('j');
-    await page.locator('.notes-group[data-kind="matter"] .note-card').last().click();
-    await page.locator('.note-page .keep [data-action="follow"]:not(.shut)').click(); await d.settle();
+    const people = (await d.offered()).filter(c => /#talk$/.test(c.id) && !this.talked.has(c.id)).slice(0, 3);
+    let first = !this.talked.size;
+    for (const who of people) {
+      if (cam.broken) { return false; }
+      this.talked.add(who.id);
+      if (!await cam.step(first ? 'talk' : `talk-${who.id.split('#')[0]!.replace(/\W+/g, '-')}`,
+        `A conversation: ${who.label}`, () => d.pick(c => c.id === who.id, who.label))) { return false; }
+      const asked = await this.seek(c => SheetHour.check.test(c.label));
+      if (asked) {
+        await cam.step('talk-check', `A check in a conversation: ${asked.label}`, () => d.pick(c => c.id === asked.id, asked.label));
+        if (!cam.broken && await page.locator('[data-action="trade"]').count()) {
+          await cam.step('store', "A stall's goods", () => d.click('[data-action="trade"]'));
+          if (!cam.broken && await page.locator('[data-action="trade-back"]').count()) { await d.click('[data-action="trade-back"]'); }
+        }
+        if (!cam.broken) { await d.away().catch(SheetHour.none); }
+        return true;
+      }
+      if (first) {
+        const reply = (await d.offered()).find(c => !/#(leave|back)$/.test(c.id) && !c.disabled);
+        if (reply) { await cam.step('talk-reply', `A conversation: ${reply.label}`, () => d.pick(c => c.id === reply.id, reply.label)); }
+      }
+      first = false;
+      if (!cam.broken) { await d.away().catch(SheetHour.none); }
+    }
+    return false;
   }
+  // A row on offer, the talk's pages turned (Something else…) until one holds it.
+  private async seek(test: (c: ChoiceShape) => boolean): Promise<ChoiceShape | undefined> {
+    for (let n = 0; n < 6; n++) {
+      const found = (await this.d.offered()).find(test);
+      if (found || !await this.page.locator('[data-action="more-talk"]').count()) { return found; }
+      await this.d.click('[data-action="more-talk"]');
+    }
+    return undefined;
+  }
+  // The first fight the engine's leads go to: the aim taken up where one is offered, then at each place a fight row
+  // on offer taken, else the row the place leads with toward the aim or deeper in, else a way not yet gone by; a
+  // score of steps at most.
   async fight(): Promise<void> {
     const { page, d, cam } = this;
-    await cam.step('cellar', "The corn-store's cellar, by a light", async () => {
-      await this.to('region__s2_u_store');
-      await this.to('region__s2_u_cellar');
-      await d.pick(c => /light|Light/.test(c.label), 'a light');
+    const found = await cam.step('fight', 'A fight: the company to act', async () => {
+      const aim = (await d.offered()).find(c => c.id.startsWith('follow:'));
+      if (aim) { await d.pick(c => c.id === aim.id, aim.label); }
+      for (let n = 0; n < 20; n++) {
+        const offered = await d.offered(), attack = offered.find(c => /\/0:Attack$/.test(c.id) && !c.disabled);
+        if (attack) {
+          await d.pick(c => c.id === attack.id, attack.label);
+          await page.waitForFunction(SheetHour.ours, null, { timeout: 30000 });
+          return;
+        }
+        const led = (await d.inspect()).glance?.acts.find(a => SheetHour.leads.includes(a.why)
+          && !this.visited.has(a.choice) && offered.some(c => c.id === a.choice));
+        if (led) { this.visited.add(led.choice); await d.pick(c => c.id === led.choice, led.choice); continue; }
+        await this.onward();
+      }
+      throw new Error('no fight within a score of steps');
     });
-    await cam.step('fight', 'A fight: the rats, the company to act', async () => {
-      await this.to('region__s2_u_warren');
-      await d.pick(c => c.id === 'region__s2_u_rats/0:Attack', 'the rats');
-      await page.waitForFunction(SheetHour.ours, null, { timeout: 30000 });
-    });
-    if (!cam.broken && await page.locator('.moves .act.opens').count()) {
+    if (!found) { return; }
+    if (await page.locator('.moves .act.opens').count()) {
       await cam.step('fight-moves', 'A fight: a kind of move opened', () => page.locator('.moves .act.opens').first().click());
       await d.key('Escape').catch(SheetHour.none);
     }
     await cam.step('fight-end', "A fight's end", () => this.fought());
     await cam.step('after-fight', 'After the fight', () => d.pick(c => c.id === 'onward', 'go on'));
   }
+  // What the place leads with that goes on: the aim's next step, a way toward it, deeper into a site, on to somewhere
+  // not yet been (glance-types' Why).
+  static readonly leads = ['danger', 'advance', 'bound', 'named', 'toward', 'deeper', 'onward', 'leads'];
+  // The next way the engine offers, not yet gone by (the first if all have been).
+  private async onward(): Promise<void> {
+    const ways = (await this.d.offered()).filter(c => /^(exit|travel):/.test(c.id) && !c.disabled);
+    const way = ways.find(c => !this.visited.has(c.id)) ?? ways[0];
+    if (!way) { throw new Error('no way offered'); }
+    this.visited.add(way.id);
+    await this.d.pick(c => c.id === way.id, way.label);
+  }
+  // The map, where it is earned (compactification hides it until a map is found).
   async map(): Promise<void> {
     const { page, d, cam } = this;
+    if (cam.broken || !await page.locator('[data-control="map-mark"]').count()) { return; }
     await cam.step('map', 'The map', async () => {
-      await this.to('region__s2_u_cellar'); await this.to('region__s2_u_store'); await this.to('region__s2_green');
       await d.mode('m');
       await page.waitForSelector('.field-land.board[data-board="ready"]', { timeout: 180000 });
     });
@@ -115,15 +168,6 @@ export class SheetHour {
     });
     await cam.step('journey', 'A journey made: the next hex', async () => {
       await MonoDriver.press(page, '.plan [data-action="set-out"]');
-      await d.settle();
-    });
-    await cam.step('town-hex', "A town's own country, its way in among the acts", async () => {
-      await page.evaluate(() => (window as unknown as { kyrieMono: { act(c: string, s: string): void } }).kyrieMono
-        .act('travel:region__t89', 'Go to the country about Millholm'));
-      await page.waitForSelector('ol.led li', { timeout: 60000 });
-    });
-    await cam.step('entered', 'The town entered by its way in', async () => {
-      await page.locator('ol.led li', { hasText: 'Millholm' }).locator('button').first().click();
       await d.settle();
     });
   }

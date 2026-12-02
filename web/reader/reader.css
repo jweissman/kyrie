@@ -130,7 +130,7 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .fight-log p { font-size: 16px; color: var(--grey); }
 
 /* ---- Before play: the title, who you are, and why you have come. ---- */
-.opening { max-width: 62rem; margin: 0 auto; padding: clamp(28px, 7vw, 96px) clamp(16px, 5vw, 64px) 64px; min-height: var(--frame-h); }
+.opening:where(:not(p)) { max-width: 62rem; margin: 0 auto; padding: clamp(28px, 7vw, 96px) clamp(16px, 5vw, 64px) 64px; min-height: var(--frame-h); }
 .small-ways .link { font: inherit; }
 .loading h1 { font: 400 clamp(36px, 4.6vw, 56px)/1.05 var(--told); margin: 0 0 22px; }
 /* Options and the encyclopedia's own pages: the whole screen, as the title is, for the backstage's folio to lie on

@@ -301,13 +301,13 @@
 .place-foot { grid-area: foot; display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap;
   padding: 12px clamp(22px, 3.4vw, 48px) max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--edge);
   background: rgba(10, 11, 14, .5); }
-.aim { flex: 1 1 18rem; min-width: 0; margin: 0; display: flex; align-items: baseline; gap: 12px;
+.aim:where([data-id="aim"]) { flex: 1 1 18rem; min-width: 0; margin: 0; display: flex; align-items: baseline; gap: 12px;
   font: italic 400 16px/1.4 var(--told); color: var(--ivory); }
 /* Its label's words neutral, as every label's, and its diamond: told, not an act, so no Atlas gold (OR-513). */
 .aim .label { flex: none; margin: 0; color: var(--dim); }
 .aim .label::before { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 8px 1px 0; background: var(--dim);
   transform: rotate(45deg); }
-.you { margin: 0 0 0 auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
+.you:where(.place-foot *) { margin: 0 0 0 auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
 .you .me { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; font: 400 13.5px/1.4 var(--do); color: var(--dim); }
 .you .me > * + *::before { content: '·'; margin: 0 8px; color: var(--faint); }
 .you .me b { color: var(--ivory); font-weight: 600; }
@@ -368,7 +368,7 @@
   .ways-all.raised .sheet-head { display: flex; }
   .scene-page.raised::after { content: ''; position: absolute; inset: 0; z-index: 5; background: rgba(0, 0, 0, .5); }
   .place-foot { gap: 8px 16px; }
-  .you { margin-left: 0; }
+  .you:where(.place-foot *) { margin-left: 0; }
 }
 @media (max-width: 699px) {
   .place-head { min-height: 96px; padding-top: max(58px, env(safe-area-inset-top)); }

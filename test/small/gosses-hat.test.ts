@@ -6,7 +6,8 @@ import type { Journey } from '../../src/session/journey';
 // (GOSSE inside the band), gone off with Lem to the lime-kiln. Until it comes home Gosse has none to take off when the
 // reckoning is paid, and the wagon leaves with him bareheaded; brought home after the reckoning is paid, it is only his
 // hat again, and the chain, off already, does not come off a second time. The players' going-on alone on a host of a
-// few lines (see Alone; test/small/players-leave).
+// few lines (see Alone; test/small/players-leave). Gone west without it, the country over the march knows it
+// (hat_gone, which Pentrice's rep_wood reads: his hat over his ear in the wood only where he has one).
 const host = `
   Place town "Hythe" is settlement.
   Place green "the green" is room within town at 0, 0 outdoors.
@@ -35,6 +36,8 @@ describe("Gosse's hat", () => {
     const went = await j.play('Wait › Until dark', 'Wait › Until first light');
     expect(went).toContain('Gosse bareheaded on the tail-board');
     expect(went).not.toContain('his hat raised');
+    // And the country over the march reads it (Pentrice's rep_wood: no hat over his ear in the wood).
+    expect(j.holds('knows', 'party', 'hat_gone')).toBe(true);
   });
   it('brought home after the reckoning is paid, is his hat again, and the chain is not taken off twice', async () => {
     const j = await start();
@@ -45,6 +48,7 @@ describe("Gosse's hat", () => {
     expect(home).not.toContain('the chain comes off');
     expect(j.holds('hatHome', 'gosse')).toBe(true);
     expect(await j.play('Wait › Until dark', 'Wait › Until first light')).toContain('his hat raised to the houses');
+    expect(j.holds('knows', 'party', 'hat_gone')).toBe(false);
   });
   it('brought home before it is paid, pays the reckoning with what is in it', async () => {
     const j = await start();
