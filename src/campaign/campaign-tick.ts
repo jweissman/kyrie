@@ -395,7 +395,11 @@ export class CampaignTick {
     if (this.afresh) { return this.found(rule, world); }
     let idle = this.idle.get(rule);
     if (!idle) { idle = { reads: Reads.names(world.module, [rule.when]) }; this.idle.set(rule, idle); }
-    const same = idle.module?.deref() === world.module;
+    let same = idle.module?.deref() === world.module;
+    // Held in a module this one was joined from: held here, on what it was held on (see RuleWakes.joined).
+    if (!same && RuleWakes.descends(world.module, idle.module?.deref())) {
+      this.carried(rule, idle, world); same = true;
+    }
     if (same && world.agrees(idle.held ?? idle.reads, idle.stamped) && !RuleTimers.due(idle.timer, world)) {
       this.oracle?.(rule, world, 'unwritten'); return [];
     }
@@ -413,6 +417,13 @@ export class CampaignTick {
       ?? { reads: RuleHolds.read(rule, world.module, solved) };
     this.held(rule, idle, world, held);
     return found;
+  }
+  // A rule held idle in a module this world's was joined from, filed again in this one at the stamps it was held at:
+  // asleep where none of its keys has been written since, woken where one has.
+  private static carried(rule: WorldRule, idle: Idle, world: World) {
+    idle.module = new WeakRef(world.module);
+    if (idle.held) { RuleWakes.of(world.module).file(rule, idle.held, idle.stamped!, world); }
+    if (idle.timer) { this.timers(world.module).add(rule); }
   }
   // A rule asked, held idle on these keys (or none: it held), and filed by them where it is (RuleWakes).
   private static held(rule: WorldRule, idle: Idle, world: World, held: Partial<Held> | undefined) {
