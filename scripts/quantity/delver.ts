@@ -21,7 +21,11 @@ import type { CombatEvent } from '../../src/model';
 // nearest site of two levels or more with a boss and a cache: QuantityDungeon) with a torch lit, goes on into it room
 // by room: a room it has not been in first, the way down before the way back, a working part it has not tried (a
 // wheel, a seal) once, and fights whatever meets it through by the company's own tactics, for so many steps. What it
-// reads: the minutes it spent there and the fights begun, and how far down it came.
+// reads: the minutes it spent there and the fights begun, and how far down it came. In the dark it lights a light
+// before anything else, and with none left to light it turns back for light, as a player would: a delver pacing its
+// last steps in the dark is not reading the dungeon's fights an hour, so that reading was unsound (thorn's, its candle
+// out at three hours, had walked the halls past the way down to the grave for its last sixty steps: OR-7113's branch).
+// The fights an hour are read over the lit delve alone.
 // rounds: each fight's, one initiative a round; beasts: those of the fights with a swarm of beasts (see beasts).
 export interface Delved { name: string; seed: string; site: string; minutes: number; fights: number; levels: number;
   rooms: number; fell: boolean; rounds?: number[]; beasts?: number[] }
@@ -45,7 +49,11 @@ export class QuantityDelver {
       been.set(here, (been.get(here) ?? 0) + 1);
       const level = this.level(s, here);
       if (level) { levels.add(level); }
-      const next = this.next(r.said(), { s, place, been, tried });
+      // In the dark, a light lit first; with none left to light, the delve turns back for light, as a player would.
+      const dark = c.world.test({ kind: 'call', name: 'benighted', args: ['party'] });
+      const light = dark ? this.offers(r.said()).find(id => id.startsWith('light_item(')) : undefined;
+      if (dark && !light) { break; }
+      const next = light ?? this.next(r.said(), { s, place, been, tried });
       if (!next) { break; }
       tried.add(next);
       if (QuantityDelver.trace) { console.error(here, '->', next); }
