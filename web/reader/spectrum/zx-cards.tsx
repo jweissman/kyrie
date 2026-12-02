@@ -4,6 +4,7 @@ import type { CreationStep } from '../../../src/creation/creation-flow';
 import type { CardTable } from '../../../src/ui/screen-types';
 import faces from '../../../data/arcana/faces.json';
 import { Shell } from '../shell';
+import { Stage } from '../stage/stage';
 import { Figures } from '../creation/figures';
 import { ZxScreen, type ZxLine } from './zx-screen';
 import { ZxTemplates } from './zx-templates';
@@ -17,7 +18,8 @@ import type { Depths } from './zx-rows';
 // drawn here, each a spread of cards on a strip of the Spectrum's own pixels under the words:
 // - the card table (Fog at the window table), a template of its own: while the engine says the company is engaged at
 //   a card table (Screen.engaged.table), her leader face up, the two hands face down, the tricks taken as pips, and the
-//   company's leader face up; the rows the engine's own, as the scene's are built (ZxPlay.row);
+//   company's leader face up; the rows the engine's own, the hand's moves its four, as the scene's are built
+//   (ZxPlay.row); drawn only over the place, never over a page opened from it (OR-6160);
 // - creation's card step (Faces): the black cards side by side, the one considered BRIGHT.
 // A black card is drawn from its cell of the owner's sheet (the three's strip, or a card's own: data/arcana/faces.json)
 // at half its size (64 by 100), ink on paper, white on black;
@@ -34,22 +36,28 @@ export class ZxCards {
   static readonly h = 100;
   // Its colours by the Spectrum's attribute bits: white ink, black paper; a black card's border magenta.
   static readonly ink = { white: 7, magenta: 3, black: 0, cyan: 5, yellow: 6 };
-  static draws(app: ReaderApp): boolean { return !!app.state.frame?.screen.engaged?.table; }
+  // Only over the place itself: a page the player opened from the table (their character, someone talked to, a thing
+  // looked at) or a fight cutting in is drawn as it is, and the table comes back under it (OR-6160: "Your character"
+  // taken at the table had drawn the table again, and the book it had opened came up only once the hand was walked out
+  // on, in place of the landing gone to).
+  static draws(app: ReaderApp): boolean {
+    return !!app.state.frame?.screen.engaged?.table && Stage.mode(app) === 'explore';
+  }
   // The table drawn over the whole screen, the spread its picture: what was said last, the tricks and the leaders, the
   // spread; and the rows the engine's, the hand's moves among them (under the cards it is played at), and the rest it
   // offers while the hand is dealt (the way out, which walks out on it).
   static View({ app }: { app: ReaderApp }) {
     const frame = app.state.frame!, engaged = frame.screen.engaged!, table = engaged.table!, scene = ZxPlay.scene(app);
     const asked = frame.question?.place, depths = (asked as { depths?: Depths } | undefined)?.depths;
-    // Unfolded: the hand's moves are the engine's rows under the cards it is played at, drawn flat, a fold's own rows.
-    const rows = (asked?.rows ?? app.menu.choices).flatMap(c => c.children?.length ? c.children : [c])
-      .map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {}, depths }));
+    // The hand's moves are the engine's four while it is dealt (Offers.moves, OR-6160), drawn as the place's question.
+    const rows = (asked?.rows ?? app.menu.choices).map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {},
+      depths }));
     const lines: ZxLine[] = [...scene.lines.slice(-1), { text: ZxCards.tricks(table), kind: 'tricks' },
       { text: ZxCards.leaders(table), kind: 'leaders' }];
     const unpictured = { ...scene };
     delete unpictured.picture;
-    // The hand's moves unfolded here, by the Spectrum: paged by the frame, as they are no page of the engine's.
-    return <ZxScreen.View parts={{ ...unpictured, paged: false, kind: 'cards', id: `cards:${frame.screen.elapsed}:${table.mine}:${table.hers}`,
+    // The engine's pages, drawn as they are, never paged again.
+    return <ZxScreen.View parts={{ ...unpictured, paged: !!asked, kind: 'cards', id: `cards:${frame.screen.elapsed}:${table.mine}:${table.hers}`,
       head: ['FOG', ...scene.head ?? []], rows, lit: 0,
       status: `${frame.screen.purse.coin} ${(frame.screen.purse.currency ?? 'coin').toUpperCase()}`,
       title: 'The window table', lines, body: <ZxCards.Spread cards={ZxCards.table(table)} label="the table" /> }} />;

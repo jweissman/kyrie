@@ -15,13 +15,18 @@ import making from '../../../data/origins/making.json';
 // zx-cards.tsx), registered with the frame and drawn while the engine says the company is at a card table
 // (Screen.engaged.table): her leader face up, two hands face down and the company's leader, a strip of the Spectrum's
 // own pixels; the tricks as pips; the rows the engine's. Creation's card step lays the three black cards out the same.
-const app = (table?: object) => ({ state: { phase: 'play', frame: { screen: { engaged: { id: 'x', ...table
-  ? { table } : {} } } } } }) as unknown as ReaderApp;
+const app = (table?: object, view = 'here') => ({ state: { phase: 'play', view, frame: { screen: { running: true,
+  engaged: { id: 'x', ...table ? { table } : {} } } } }, attention: { kind: 'place' }, menu: {} }) as unknown as ReaderApp;
 describe('Interface › The cards in the Spectrum', () => {
   it('is a template of its own, drawn while the engine says the company sits at a card table', () => {
     expect(ZxTemplates.ids()).toContain('cards');
     expect(ZxTemplates.for(app({ mine: 0, hers: 0, carried: [] }))?.id).toBe('cards');
     expect(ZxTemplates.for(app())).toBeUndefined();
+  });
+  it('gives way to a page opened from the table, and comes back under it (OR-6160)', () => {
+    // "Your character" taken at the table had drawn the table again, and the book came up once the hand was walked
+    // out on, in place of the landing gone to.
+    expect(ZxTemplates.for(app({ mine: 0, hers: 0, carried: [] }, 'company'))).toBeUndefined();
   });
   it('lays out her leader painted, the hands face down and the company\'s black card, with the tricks as pips', () => {
     const table = { mine: 1, hers: 0, theirs: 'magician', yours: 'masked_heart', carried: ['masked_heart'] };
