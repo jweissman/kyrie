@@ -12,13 +12,13 @@ import { PageFrame, type PageParts } from '../page-frame';
 
 // What every step's page shares: the page's own classes and marks, its rail (back, another country, set out now) and
 // what stands over it (the life so far, signed).
-type Frame = Pick<PageParts, 'className' | 'attrs' | 'rail' | 'over' | 'backdrop'>;
+type Frame = Pick<PageParts, 'className' | 'attrs' | 'rail' | 'over' | 'backdrop' | 'theme'>;
 import { ComposedOptions, type Offer } from './composed-options';
 import { Observatory } from './observatory';
 import { Signature } from './signature';
 import { CreationCards } from './creation-cards';
+import { CallingStep } from './calling-step';
 import { TakeRow } from './take-row';
-import { FigureCard } from './figure-card';
 import { ComposedGo } from './composed-go';
 import { StagesRail } from '../stages-rail';
 import { Presses, type Press } from '../../../src/presentation/press';
@@ -46,8 +46,10 @@ export class ComposedCreation {
     const step = steps.find(x => x.id === at), next = () => app.opening.move('onward');
     // The page's backdrop is the engine's hint, the step's or the making's (the curtain: OR-1800), drawn by the frame.
     const hints = step?.hints ?? s.creation?.hints;
-    const frame = { className: 'creation composed', attrs: { 'data-mode': 'create', 'data-page': step?.id ?? 'go' },
-      backdrop: hints?.backdrop,
+    // And its theme, where the engine lays the step on the folio (the callings' emblems: CreationFlow.hinted).
+    const frame = { className: 'creation composed', attrs: { 'data-mode': 'create', 'data-page': step?.id ?? 'go',
+      'data-instrument': hints?.instrument }, backdrop: hints?.backdrop,
+      ...hints?.theme === 'folio' ? { theme: 'folio' as const } : {},
       // The rail is marks (the owner, M21; M22's second review, OR-42: Back, Set out now and Another country had read
       // as loose links beside the menu), each named on asking; but setting out is said in its words, as the first
       // choice of a new game says it (the owner, 19 November: "the existing 'set out now' is just an explore icon with
@@ -138,6 +140,13 @@ export class ComposedCreation {
     }
     // Setting out drawn in this same frame, the page the node it was (FM-01).
     if (!step) { return <PageFrame.View {...ComposedGo.parts({ app, frame, changing, change, narrow })} />; }
+    // The callings' emblems, the step's instrument (CallingStep): its rows the same rows, read and taken the same way.
+    if (step.hints?.instrument === 'emblems') {
+      return <CallingStep.View app={app} step={step} lit={lit} consider={consider} choose={choose} frame={frame}
+        narrow={narrow} rows={told => <ComposedCreation.Options committed={app.state.waiting} offer={offer}
+          page={step.page} turn={app.opening.turn.bind(app.opening)} chosen={step.chosen} lit={lit} list
+          consider={told.consider} choose={choose} read={told.read} press={step.press} after={told.after} />} />;
+    }
     const held = Presses.held(step.press) ? step.press : undefined, card = step.cards.find(c => c.id === lit);
     // At a step of many, only the row that goes on with them is held: a spell is taken or let go at a press.
     const takes = card && !card.shut && (!step.many || card.id === step.cards.at(-1)?.id);
@@ -261,8 +270,7 @@ export class ComposedCreation {
     const shown = !more ? all : all.filter(o => ids.has(o.id));
     const rest = !more ? [] : [<ComposedRow.View key="more" option={{ id: 'more', name: more.label,
       aside: more.aside }} onConsider={() => undefined} onChoose={turn} />];
-    const Drawn = offer.figures ? FigureCard.View : ComposedRow.View;
-    const rows = shown.map((o, k) => <Drawn key={o.id} option={o} n={k < 9 ? k + 1 : undefined}
+    const rows = shown.map((o, k) => <ComposedRow.View key={o.id} option={o} n={k < 9 ? k + 1 : undefined}
       chosen={chosen === o.id || !!picked?.includes(o.id)} lit={lit === o.id} taken={committed === o.id}
       onConsider={consider} {...read ? { onRead: read } : {}} {...press && (!learn || o.id === learn) ? { press } : {}}
       onChoose={id => choose(id)} />);
@@ -272,8 +280,7 @@ export class ComposedCreation {
       <div className={`composed-rows${shown.length > 7 && !list ? ' many' : ''}`} role="menu"
         {...committed ? { 'aria-busy': true, 'data-committed': committed } : {}} {...picked ? { 'data-many': true } : {}}>
         {list ? <div className="composed-list" data-list>{learn ? rows.slice(0, -1) : rows}</div>
-          : offer.figures ? <><div className="composed-figures" data-figures>{rows}</div>
-            <FigureCard.Said option={all.find(o => o.id === lit)} /></> : rows}
+          : rows}
         {list && learn && rows.at(-1)}
         {rest}
         {after}

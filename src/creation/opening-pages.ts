@@ -13,10 +13,10 @@ import type { BookLeaf } from './book-pages';
 
 // What a client may draw a page with, and may leave: what stands behind it (the embers going up in the dark; the black
 // curtain with the embers before it, creation's; the dark alone; a country's painting), an instrument it is read
-// through (the stars), and a heading (the game's own name).
+// through (the stars; the callings' emblems), and a heading (the game's own name).
 // There is no placement hint: every page's rows stand in the frame's one column (the call on OR-382).
 export type Backdrop = 'embers' | 'curtain' | 'dark' | 'country';
-export type Instrument = 'stars';
+export type Instrument = 'stars' | 'emblems';
 // theme: the backstage's one folio (Folio.theme, OR-1073), which the frame applies to a page read rather than lived:
 // the dark table, its head a quiet line on it, and one parchment leaf of one size; a page without it is the title's.
 // Or the Spectrum (OR-2222), the whole application's dress where Options sets it (OpeningPages.theme): the frame then

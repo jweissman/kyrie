@@ -56,8 +56,9 @@ export class TitlePage {
       // heading, small in the frame's own type at the head of the ways in, at the hard right, the studio's emblem
       // beside it and the page's line under it (OR-529); the embers keep the space. How a new game begins asks in its place (BeginMenu), the name not kept over it.
       menu={over ? <BeginMenu.View app={app} /> : <nav className="title-menu" aria-label={page.ask}>
+        {page.hints.heading === 'name' && <TitlePage.Sigil studio={named.studio} />}
         {page.hints.heading === 'name' && <h1 className="mark" aria-label={Identity.spoken(named.game)}>
-          <Ident.Glyph studio={named.studio} /><span>{named.game}</span></h1>}
+          <span>{named.game}</span></h1>}
         {page.line && <p className="title-line">{page.line}</p>}
         <ul>{page.rows.map(row => <li key={row.id}>{TitlePage.row(app, row, item)}</li>)}</ul>
         {page.told && <p className="title-told" data-id="refused" role="status">{page.told}</p>}
@@ -67,6 +68,13 @@ export class TitlePage {
         {page.rail.map(row => TitlePage.mark(app, row, item))}</nav> : undefined}
       over={<>{beat === 'ident' && <TitlePage.Skip skip={skip} />}
         <Toast.View app={app} /></>} />;
+  }
+  // The title's sigil (the owner, 2 December: "a purely graphic emblem or sigil at the top … I don't want us to
+  // introduce meaningless ornamentation"): the game's own mark, the tallest tower and its light (Ident.Glyph, OR-529),
+  // which had stood small beside the name, given the column's head alone, a hairline drawing in the name's ink. It is
+  // no new device: the identity the stab and the name already bear, set where the eye begins.
+  static Sigil({ studio }: { studio: string }) {
+    return <span className="title-sigil" aria-hidden="true"><Ident.Glyph studio={studio} /></span>;
   }
   // A row of the title's page as the engine gives it, a way in, sending its act (PageActs); what it does said to a
   // pointer and a reader only, never a line of its own.

@@ -34,6 +34,21 @@
       "ranger"
     ]
   },
+  "emblems": {
+    "about": "The callings' emblems (the owner's art, 2 December: assets/emblems/classes.png, nine sepia emblems on parchment, three to a row). From the top left: the warrior's shield and sword, the mage's staff and orb, the cleric's cross; the thief's hood and daggers, the bard's lyre, the ranger's bow; the monk's beads and lotus, the mystic's staff, pack and lantern (the hermit's), the noble's crown. Each is cut from its cell to its ink on nothing, 256 pixels square, so that it lies on any paper (web/reader/paintings/emblems, by the calling's id). The page that asks the calling draws them as its instrument, on the folio (the owner, 2 December: \"a rotating arrangement of class emblems can be an instrument\").",
+    "path": "emblems",
+    "cells": [
+      "warrior",
+      "mage",
+      "cleric",
+      "thief",
+      "bard",
+      "ranger",
+      "monk",
+      "mystic",
+      "noble"
+    ]
+  },
   "cards": [
     "masked_heart",
     "horned_bride",

@@ -18375,7 +18375,8 @@
       "sheet": "callings",
       "at": 2,
       "of": 6
-     }
+     },
+     "art": "emblems/warrior.webp"
     },
     {
      "id": "mage",
@@ -19384,6 +19385,7 @@
       "at": 0,
       "of": 6
      },
+     "art": "emblems/mage.webp",
      "braces": []
     },
     {
@@ -19410,6 +19412,7 @@
       "at": 1,
       "of": 6
      },
+     "art": "emblems/thief.webp",
      "braces": []
     },
     {
@@ -20774,6 +20777,7 @@
      "skills": [],
      "casts": "wisdom",
      "weapons": [],
+     "art": "emblems/cleric.webp",
      "braces": []
     },
     {
@@ -20795,6 +20799,7 @@
      "skills": [],
      "casts": "charisma",
      "weapons": [],
+     "art": "emblems/bard.webp",
      "braces": []
     },
     {
@@ -20820,7 +20825,8 @@
       "sheet": "callings",
       "at": 5,
       "of": 6
-     }
+     },
+     "art": "emblems/ranger.webp"
     },
     {
      "id": "monk",
@@ -20886,6 +20892,7 @@
       "at": 3,
       "of": 6
      },
+     "art": "emblems/monk.webp",
      "braces": []
     },
     {
@@ -20938,6 +20945,7 @@
       "at": 4,
       "of": 6
      },
+     "art": "emblems/mystic.webp",
      "braces": []
     },
     {
@@ -20952,6 +20960,7 @@
      "armour": "clothing, hide armor, leather armor, fine hide armor, fine leather armor",
      "skills": [],
      "weapons": [],
+     "art": "emblems/noble.webp",
      "braces": []
     }
    ],
@@ -27432,6 +27441,7 @@
          "at": 2,
          "of": 6
         },
+        "art": "emblems/warrior.webp",
         "aside": "Arms and any armour",
         "say": "Takes and deals the most harm and wears any armour.",
         "entry": {
@@ -27657,6 +27667,7 @@
          "at": 0,
          "of": 6
         },
+        "art": "emblems/mage.webp",
         "aside": "Spells by study; frail alone",
         "say": "Few hit points and no armour, but prepared spells that can turn a fight.",
         "entry": {
@@ -27874,6 +27885,7 @@
          "at": 1,
          "of": 6
         },
+        "art": "emblems/thief.webp",
         "aside": "Locks, traps, a quick blade",
         "say": "Light armour and a quick blade.",
         "entry": {
@@ -28067,6 +28079,7 @@
          "at": 5,
          "of": 6
         },
+        "art": "emblems/ranger.webp",
         "aside": "Bow, spear and woodcraft",
         "say": "Bow and spear, and woodcraft: reads beasts and wild country, and knows the safe way past them.",
         "entry": {
@@ -28249,6 +28262,7 @@
          "at": 3,
          "of": 6
         },
+        "art": "emblems/monk.webp",
         "aside": "Bare hands, a quick step",
         "say": "Unarmoured and quick.",
         "entry": {
@@ -28452,6 +28466,7 @@
          "at": 4,
          "of": 6
         },
+        "art": "emblems/mystic.webp",
         "aside": "The mind’s arts; no armour",
         "say": "A thrust of the will, and a few points of it a day; no armour, but a ward of its own.",
         "entry": {
@@ -28628,7 +28643,8 @@
        "of": 5
       },
       "hints": {
-       "backdrop": "curtain"
+       "instrument": "emblems",
+       "theme": "folio"
       },
       "press": {
        "kind": "hold",
@@ -29361,6 +29377,7 @@
          "at": 2,
          "of": 6
         },
+        "art": "emblems/warrior.webp",
         "aside": "Arms and any armour",
         "say": "Takes and deals the most harm and wears any armour.",
         "entry": {
@@ -29586,6 +29603,7 @@
          "at": 0,
          "of": 6
         },
+        "art": "emblems/mage.webp",
         "aside": "Spells by study; frail alone",
         "say": "Few hit points and no armour, but prepared spells that can turn a fight.",
         "entry": {
@@ -29803,6 +29821,7 @@
          "at": 1,
          "of": 6
         },
+        "art": "emblems/thief.webp",
         "aside": "Locks, traps, a quick blade",
         "say": "Light armour and a quick blade.",
         "entry": {
@@ -29996,6 +30015,7 @@
          "at": 5,
          "of": 6
         },
+        "art": "emblems/ranger.webp",
         "aside": "Bow, spear and woodcraft",
         "say": "Bow and spear, and woodcraft: reads beasts and wild country, and knows the safe way past them.",
         "entry": {
@@ -30178,6 +30198,7 @@
          "at": 3,
          "of": 6
         },
+        "art": "emblems/monk.webp",
         "aside": "Bare hands, a quick step",
         "say": "Unarmoured and quick.",
         "entry": {
@@ -30381,6 +30402,7 @@
          "at": 4,
          "of": 6
         },
+        "art": "emblems/mystic.webp",
         "aside": "The mind’s arts; no armour",
         "say": "A thrust of the will, and a few points of it a day; no armour, but a ward of its own.",
         "entry": {
@@ -30557,7 +30579,8 @@
        "of": 5
       },
       "hints": {
-       "backdrop": "curtain"
+       "instrument": "emblems",
+       "theme": "folio"
       },
       "press": {
        "kind": "hold",

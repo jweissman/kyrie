@@ -1209,7 +1209,7 @@
 <div class="ambient unpainted" aria-hidden="true">
 </div>
 <div class="frame">
-<article class="page-frame creation composed" id="page" data-page="sign" data-mode="create">
+<article class="page-frame creation composed" id="page" data-page="sign" data-mode="create" data-instrument="stars">
 <div class="slot" data-slot="background">
 <div class="curtain" data-backdrop="curtain" aria-hidden="true">
 <div class="motes" aria-hidden="true">
@@ -2252,20 +2252,18 @@
 </div>
 </section>
 <section data-specimen="making/mono/calling">
+<link rel="preload" as="image" href="paintings/emblems/warrior.webp"/>
+<link rel="preload" as="image" href="paintings/emblems/mage.webp"/>
+<link rel="preload" as="image" href="paintings/emblems/thief.webp"/>
+<link rel="preload" as="image" href="paintings/emblems/ranger.webp"/>
+<link rel="preload" as="image" href="paintings/emblems/monk.webp"/>
+<link rel="preload" as="image" href="paintings/emblems/mystic.webp"/>
 <div>
 <div class="shell phase-company hour-none creating scene-full" style="--plate:none">
 <div class="ambient unpainted" aria-hidden="true">
 </div>
 <div class="frame">
-<article class="page-frame creation composed" id="page" data-page="calling" data-mode="create">
-<div class="slot" data-slot="background">
-<div class="curtain" data-backdrop="curtain" aria-hidden="true">
-<div class="motes" aria-hidden="true">
-<canvas>
-</canvas>
-</div>
-</div>
-</div>
+<article class="page-frame creation composed" id="page" data-page="calling" data-theme="folio" data-mode="create" data-instrument="emblems">
 <main class="composed-step">
 <div class="slot" data-slot="header">
 <nav class="stages-rail" aria-label="The making&#x27;s stages" data-region="stages">
@@ -2319,172 +2317,203 @@
 </ol>
 </nav>
 <h1 class="ask">Choose your calling</h1>
-<aside class="creation-entry" data-region="entry" data-entry="warrior" aria-live="polite">
-<h2>Warrior</h2>
-<dl>
-<div class="entry-play">
-<dt>In play</dt>
-<dd>d12 hit die · any armour</dd>
+<div class="calling-wheel" data-region="instrument" data-facing="warrior" role="group" aria-label="The callings" style="--wheel-turn:0turn">
+<div class="wheel-ring">
+<button type="button" class="wheel-emblem" data-control="emblem" data-emblem="warrior" tabindex="-1" data-front="true" data-considered="true" aria-label="Warrior: what it is" data-press="hold" style="--hold:650ms;--at:0turn;z-index:20">
+<img src="paintings/emblems/warrior.webp" alt="" draggable="false"/>
+</button>
+<button type="button" class="wheel-emblem" data-control="emblem" data-emblem="mage" tabindex="-1" aria-label="Mage: what it is" data-press="hold" style="--hold:650ms;--at:0.167turn;z-index:15">
+<img src="paintings/emblems/mage.webp" alt="" draggable="false"/>
+</button>
+<button type="button" class="wheel-emblem" data-control="emblem" data-emblem="thief" tabindex="-1" aria-label="Thief: what it is" data-press="hold" style="--hold:650ms;--at:0.333turn;z-index:5">
+<img src="paintings/emblems/thief.webp" alt="" draggable="false"/>
+</button>
+<button type="button" class="wheel-emblem" data-control="emblem" data-emblem="ranger" tabindex="-1" aria-label="Ranger: what it is" data-press="hold" style="--hold:650ms;--at:0.5turn;z-index:0">
+<img src="paintings/emblems/ranger.webp" alt="" draggable="false"/>
+</button>
+<button type="button" class="wheel-emblem" data-control="emblem" data-emblem="monk" tabindex="-1" aria-label="Monk: what it is" data-press="hold" style="--hold:650ms;--at:0.667turn;z-index:5">
+<img src="paintings/emblems/monk.webp" alt="" draggable="false"/>
+</button>
+<button type="button" class="wheel-emblem" data-control="emblem" data-emblem="mystic" tabindex="-1" aria-label="Mystic: what it is" data-press="hold" style="--hold:650ms;--at:0.833turn;z-index:15">
+<img src="paintings/emblems/mystic.webp" alt="" draggable="false"/>
+</button>
 </div>
-<div>
-<dt>Qualities</dt>
-<dd>Str +2 · Dex +1 · Con +2 · Int −1 · Wis −1</dd>
+<p class="wheel-name" aria-hidden="true">Warrior</p>
 </div>
-<div>
-<dt>Weapons</dt>
-<dd>Any; sets out with a longsword or battleaxe</dd>
 </div>
-<div>
-<dt>Skills</dt>
-<dd>Brawn, Intimidation</dd>
+<div class="folio-leaf">
+<div class="folio-sheet">
+<div class="composed-col">
+<div class="slot" data-slot="menu" data-menu="true">
+<div class="composed-rows" role="menu">
+<div class="composed-list" data-list="true">
+<button type="button" data-control="row" class="choice-row composed-row" data-option="warrior" data-nav="true" data-considered="true" data-press="hold" style="--hold:650ms">
+<i class="prism-bar row-mark neutral" style="--prism:var(--row-neutral)" aria-hidden="true">
+</i>
+<span class="n row-label">Warrior</span>
+<span class="why-said row-aside">Arms and any armour</span>
+</button>
+<button type="button" data-control="row" class="choice-row composed-row" data-option="mage" data-nav="true" data-press="hold" style="--hold:650ms">
+<i class="prism-bar row-mark neutral" style="--prism:var(--row-neutral)" aria-hidden="true">
+</i>
+<span class="n row-label">Mage</span>
+<span class="why-said row-aside">Spells by study; frail alone</span>
+</button>
+<button type="button" data-control="row" class="choice-row composed-row" data-option="thief" data-nav="true" data-press="hold" style="--hold:650ms">
+<i class="prism-bar row-mark neutral" style="--prism:var(--row-neutral)" aria-hidden="true">
+</i>
+<span class="n row-label">Thief</span>
+<span class="why-said row-aside">Locks, traps, a quick blade</span>
+</button>
+<button type="button" data-control="row" class="choice-row composed-row" data-option="ranger" data-nav="true" data-press="hold" style="--hold:650ms">
+<i class="prism-bar row-mark neutral" style="--prism:var(--row-neutral)" aria-hidden="true">
+</i>
+<span class="n row-label">Ranger</span>
+<span class="why-said row-aside">Bow, spear and woodcraft</span>
+</button>
+<button type="button" data-control="row" class="choice-row composed-row" data-option="monk" data-nav="true" data-press="hold" style="--hold:650ms">
+<i class="prism-bar row-mark neutral" style="--prism:var(--row-neutral)" aria-hidden="true">
+</i>
+<span class="n row-label">Monk</span>
+<span class="why-said row-aside">Bare hands, a quick step</span>
+</button>
+<button type="button" data-control="row" class="choice-row composed-row" data-option="mystic" data-nav="true" data-press="hold" style="--hold:650ms">
+<i class="prism-bar row-mark neutral" style="--prism:var(--row-neutral)" aria-hidden="true">
+</i>
+<span class="n row-label">Mystic</span>
+<span class="why-said row-aside">The mind’s arts; no armour</span>
+</button>
 </div>
-<div>
-<dt>Carries</dt>
-<dd>Torch, ten-foot pole</dd>
-</div>
-</dl>
-<section class="entry-group" aria-label="Begins knowing">
-<h3>Begins knowing</h3>
-<ul>
-<li data-entry-row="guard">
-<b>Guard</b> <span>Stand in front of a companion</span>
-</li>
-<li data-entry-row="taunt">
-<b>Taunt</b> <span>Taunt an enemy</span>
-</li>
-<li data-entry-row="vigor_up">
-<b>Steel Yourself</b> <span>Boost your vitality</span>
-</li>
-<li data-entry-row="cleave">
-<b>Cleave</b> <span>Sweeping attack strikes an adjacent enemy if lethal damage is dealt</span>
-</li>
-<li data-entry-row="prepare_charge">
-<b>Prepare Charge</b> <span>Prepare to charge on your next turn</span>
-</li>
-<li data-entry-row="charge">
-<b>Charge</b> <span>Charge at an enemy</span>
-</li>
-<li data-entry-row="set_spear">
-<b>Set Spear</b> <span>Brace your spear to intercept a charging enemy</span>
-</li>
-<li data-entry-row="second_wind">
-<b>Second Wind</b> <span>Regain 1d10 + level hit points</span>
-</li>
-<li data-entry-row="sweep">
-<b>Sweeping Strike</b> <span>Attempt to knock an enemy prone with a wide swing of your weapon</span>
-</li>
-</ul>
-</section>
-<p class="entry-after">And Defend, as every calling. Later, by level: Dig In (3) and a feat (Savage Attacker, or another) (5).</p>
-<div class="entry-take">
 <button type="button" data-control="row" class="choice-row take-row" data-action="take" data-take="warrior" data-nav="true" data-press="hold" style="--hold:650ms">
 <i class="prism-bar row-mark neutral" style="--prism:var(--row-neutral)" aria-hidden="true">
 </i>
 <span class="n row-label">Take up this calling</span>
 <span class="why-said row-aside">Warrior</span>
 </button>
+<aside class="calling-note" data-region="note" data-note="warrior" aria-live="polite" aria-label="Warrior, from the encyclopedia">
+<header class="note-running">
+<span>The Encyclopedia of Imbar</span>
+<span>Callings</span>
+</header>
+<div class="note-body">
+<h2 class="note-title">Warrior</h2>
+<section class="book-gives book-statbox" aria-label="Statbox" data-region="statbox">
+<h3>In play</h3>
+<table class="book-scores">
+<tbody>
+<tr>
+<th scope="col">Str</th>
+<th scope="col">Dex</th>
+<th scope="col">Con</th>
+<th scope="col">Int</th>
+<th scope="col">Wis</th>
+<th scope="col">Cha</th>
+</tr>
+<tr>
+<td>+2</td>
+<td>+1</td>
+<td>+2</td>
+<td>−1</td>
+<td>−1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<dl class="book-facts book-lines">
+<div>
+<dt>Hit die</dt>
+<dd>d12</dd>
+</div>
+<div>
+<dt>Leans on</dt>
+<dd>Strength and Constitution</dd>
+</div>
+<div>
+<dt>Saves</dt>
+<dd>Fortitude best, Will worst</dd>
+</div>
+<div>
+<dt>Armour</dt>
+<dd>Any; sets out in the best of ring mail, scale mail or chain mail</dd>
+</div>
+<div>
+<dt>Weapons</dt>
+<dd>Any; sets out with a longsword or battleaxe</dd>
+</div>
+<div>
+<dt>Carries</dt>
+<dd>Torch, ten-foot pole</dd>
+</div>
+<div>
+<dt>Coin</dt>
+<dd>None: a life’s purse is the life’s, not the calling’s</dd>
+</div>
+<div>
+<dt>Skills</dt>
+<dd>Brawn, Intimidation</dd>
+</div>
+<div>
+<dt>Can learn</dt>
+<dd>Climbing, mending, woodcraft, digging, insight, persuasion</dd>
+</div>
+</dl>
+<table class="book-levels" data-region="levels">
+<thead>
+<tr>
+<th scope="col">Level</th>
+<th scope="col">Brings</th>
+</tr>
+</thead>
+<tbody>
+<tr data-level="1">
+<td>1</td>
+<td>Begins knowing Guard, Taunt, Steel Yourself, Cleave, Prepare Charge, Charge, Set Spear, Second Wind, Sweeping Strike</td>
+</tr>
+<tr data-level="2">
+<td>2</td>
+<td>—</td>
+</tr>
+<tr data-level="3">
+<td>3</td>
+<td>Dig In</td>
+</tr>
+<tr data-level="4">
+<td>4</td>
+<td>—</td>
+</tr>
+<tr data-level="5">
+<td>5</td>
+<td>a feat (Savage Attacker, or another)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="book-people" aria-label="The calling">
+<p class="book-lede">A warrior fights for a living. Any farmhand can swing an axe; a warrior has been paid to swing it at folk who swung back, and has lived.</p>
+<p class="book-para">
+<b class="run-in">Who becomes one. </b>Most are younger sons and daughters of farms with more children than land. They go to a lord’s levy or a town’s watch and learn the trade there. The ones who come home whole tend to keep at it, since little else pays as well for a strong back.</p>
+<p class="book-para">
+<b class="run-in">How they are seen. </b>Folk are glad of a warrior at the gate and uneasy with one at the table. A sworn warrior is trusted to stand where the danger comes; a hired one is trusted as far as the next purse. In a village the old soldier is sent for before the reeve when a brawl wants settling.</p>
+<p class="book-para">
+<b class="run-in">Where they gather. </b>Warriors gather where wages are paid: a garrison’s yard, or the inn at the head of a caravan road. Between seasons they drink together and compare scars. An old sergeant’s word on a stranger counts for more there than any letter.</p>
+<p class="book-para">
+<b class="run-in">What they are paid. </b>A warrior is paid by the day on the road and by the season in a garrison, a few coin a week and board. A company that clears a barrow takes a share of what it carries out, and argues over the shares.</p>
+</section>
+<section class="book-ways" aria-label="Its ways" data-region="ways">
+<h3>Its ways</h3>
+<ul>
+<li data-way="toughness">
+<b>Toughness.</b> 1 harder to hit, +2 against death, resists 10% of all.</li>
+<li data-way="brave">
+<b>Bravery.</b> +2 evasion, +3 against fear, +2 against charms.</li>
+<li data-way="strong_willed">
+<b>Strong Willed.</b> +1 to hit, +3 against magic, +2 against madness.</li>
+</ul>
+</section>
 </div>
 </aside>
 </div>
-<div class="composed-col">
-<div class="slot" data-slot="narrative">
-<p class="consider" aria-live="polite">Takes and deals the most harm and wears any armour.</p>
 </div>
-<div class="slot" data-slot="menu" data-menu="true">
-<div class="composed-rows" role="menu">
-<div class="composed-figures" data-figures="true">
-<button type="button" class="figure-card" data-control="figure" data-option="warrior" data-n="1" data-nav="true" data-considered="true" data-press="hold" style="--hold:650ms">
-<span class="figure-stand">
-<svg class="calling-figure figure-whole figure" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
-<defs>
-<mask id="figure-callings-2" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-<image href="paintings/figures/callings.png" x="0" y="-128" width="64" height="384">
-</image>
-</mask>
-</defs>
-<rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-2)">
-</rect>
-</svg>
-</span>
-<span class="figure-name">Warrior</span>
-</button>
-<button type="button" class="figure-card" data-control="figure" data-option="mage" data-n="2" data-nav="true" data-press="hold" style="--hold:650ms">
-<span class="figure-stand">
-<svg class="calling-figure figure-icon figure" width="32" height="32" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
-<defs>
-<mask id="figure-callings-0" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-<image href="paintings/figures/callings.png" x="0" y="0" width="64" height="384">
-</image>
-</mask>
-</defs>
-<rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-0)">
-</rect>
-</svg>
-</span>
-<span class="figure-name">Mage</span>
-</button>
-<button type="button" class="figure-card" data-control="figure" data-option="thief" data-n="3" data-nav="true" data-press="hold" style="--hold:650ms">
-<span class="figure-stand">
-<svg class="calling-figure figure-icon figure" width="32" height="32" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
-<defs>
-<mask id="figure-callings-1" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-<image href="paintings/figures/callings.png" x="0" y="-64" width="64" height="384">
-</image>
-</mask>
-</defs>
-<rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-1)">
-</rect>
-</svg>
-</span>
-<span class="figure-name">Thief</span>
-</button>
-<button type="button" class="figure-card" data-control="figure" data-option="ranger" data-n="4" data-nav="true" data-press="hold" style="--hold:650ms">
-<span class="figure-stand">
-<svg class="calling-figure figure-icon figure" width="32" height="32" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
-<defs>
-<mask id="figure-callings-5" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-<image href="paintings/figures/callings.png" x="0" y="-320" width="64" height="384">
-</image>
-</mask>
-</defs>
-<rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-5)">
-</rect>
-</svg>
-</span>
-<span class="figure-name">Ranger</span>
-</button>
-<button type="button" class="figure-card" data-control="figure" data-option="monk" data-n="5" data-nav="true" data-press="hold" style="--hold:650ms">
-<span class="figure-stand">
-<svg class="calling-figure figure-icon figure" width="32" height="32" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
-<defs>
-<mask id="figure-callings-3" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-<image href="paintings/figures/callings.png" x="0" y="-192" width="64" height="384">
-</image>
-</mask>
-</defs>
-<rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-3)">
-</rect>
-</svg>
-</span>
-<span class="figure-name">Monk</span>
-</button>
-<button type="button" class="figure-card" data-control="figure" data-option="mystic" data-n="6" data-nav="true" data-press="hold" style="--hold:650ms">
-<span class="figure-stand">
-<svg class="calling-figure figure-icon figure" width="32" height="32" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
-<defs>
-<mask id="figure-callings-4" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-<image href="paintings/figures/callings.png" x="0" y="-256" width="64" height="384">
-</image>
-</mask>
-</defs>
-<rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-4)">
-</rect>
-</svg>
-</span>
-<span class="figure-name">Mystic</span>
-</button>
-</div>
-<p class="figure-said" data-figure-said="warrior" aria-live="polite">Arms and any armour</p>
 </div>
 </div>
 </div>
@@ -2697,13 +2726,15 @@
 <main class="title-main">
 <div class="slot" data-slot="menu" data-menu="true">
 <nav class="title-menu" aria-label="Ways in">
-<h1 class="mark" aria-label="Westernesse">
+<span class="title-sigil" aria-hidden="true">
 <svg class="mark-glyph" viewBox="0 0 14 28" aria-hidden="true" focusable="false">
 <line x1="7" x2="7" y1="27" y2="14">
 </line>
 <path d="M7 0 l1.5 4.5 l4.5 1.5 l-4.5 1.5 l-1.5 4.5 l-1.5 -4.5 l-4.5 -1.5 l4.5 -1.5 z">
 </path>
 </svg>
+</span>
+<h1 class="mark" aria-label="Westernesse">
 <span>WESTERNESSE</span>
 </h1>
 <p class="title-line">A History of Emprise</p>

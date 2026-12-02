@@ -28,6 +28,7 @@ import { SheetFight } from './contact-sheet-fight';
 import { SheetUndercroft } from './contact-sheet-undercroft';
 import { SheetOpenings } from './contact-sheet-openings';
 import { SheetCallings } from './contact-sheet-callings';
+import { SheetClasses } from './contact-sheet-classes';
 import { SheetStandings } from './contact-sheet-standings';
 import { SheetWayOut } from './contact-sheet-wayout';
 import { SheetBackstage } from './contact-sheet-backstage';
@@ -44,12 +45,12 @@ export class ContactSheets {
   // (OR-1971), its layout (OR-4280), the undercroft's first minutes (OR-2320), the hole's and the ravine's (OR-2310),
   // the callings' pages and figures (OR-2512, OR-2513, OR-2514); the way out of play and the Spectrum's embers
   // (OR-4480, OR-4490); the backstage as a new life first sees it (OR-5140); a line known for sure, its deep blue mark
-  // (OR-4916).
+  // (OR-4916); the title and the class page in both renderings, attention moving across the callings (OR-7190..7192).
   static readonly asked: [string, (run: SheetRun) => Promise<void>][] = [['rail', SheetRail.walk],
     ['turn', SheetTurn.walk], ['fight', SheetFight.walk], ['undercroft', SheetUndercroft.walk],
     ['hole', SheetOpenings.walkHole], ['ravine', SheetOpenings.walkRavine], ['callings', SheetCallings.walk],
     ['standings', SheetStandings.walk], ['wayout', SheetWayOut.walk], ['backstage', SheetBackstage.walk],
-    ['sure', SheetSure.walk]];
+    ['sure', SheetSure.walk], ['classes', SheetClasses.walk]];
   // --core: the core pages alone, each at its full resolution, at a desk's, an upright tablet's and a phone's size, for
   // a design review (OR-1091: SheetCore); held to no ratchet, the whole run's to hold.
   static readonly core = '1280x800,820x1180,390x844';

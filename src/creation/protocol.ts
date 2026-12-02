@@ -113,8 +113,9 @@ export interface Catalog {
     // Its hit die, the armour it may wear and the skills it brings, in words; the quality its spells rest on, if it
     // casts; and whether it can brace a weapon against a charge (Set Spear).
     hitDie: number; armour: string; skills: string[]; casts?: string; braces?: boolean; entry?: CatalogEntry;
-    // Its small figure, where the setting draws one (Figure).
-    figure?: Figure;
+    // Its small figure, where the setting draws one (Figure); and its emblem, the owner's picture of it (a path among
+    // the paintings), where there is one.
+    figure?: Figure; art?: string;
     // The weapons a protagonist of the calling may set out with, one of them chosen, each as the rules have it: its
     // die, the harm it does, its kind and weight, whether it is shot (struck with by quickness) or wielded (by
     // strength), whether it is set against a charge, and whether it is one the calling sets out with of its own.

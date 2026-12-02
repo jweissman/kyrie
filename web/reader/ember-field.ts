@@ -16,11 +16,19 @@
 // brightest things on the page, set against New Game's own mark; the wind-borne made the gust the thing watched; the
 // breathing glow was nothing on a phone and its light rose and fell like a slow blink; as they were, their tracks
 // crossed the rows twice a second.
+// Varied (the owner, 2 December: "The embers are promising … We should consider enhancing and varying that
+// treatment"): the fire below is not one even line of heat. Its heart wanders slowly along the foot of the dark (the
+// hearth: most sparks are born about it, the rest anywhere), so that the field leans and thickens now here, now there,
+// over a minute or two; and now and then a log settles and a few sparks go up together from one place, a loose
+// plume of five to seven that drifts apart as it rises (the dimmest sparks in the air let go for them, none seen to go
+// out). Neither is a light: no glow, no band, no flash; the plume's sparks come up out of the dark as any spark does.
 // Kept apart from the page (no DOM) so that a spec can step it by a clock of its own; EmberLoop draws it.
 export interface Ember {
   x: number; y: number; px: number; py: number; vx: number; vy: number;
   // depth: 0 far to 1 near; heat: 1 new to 0 gone out; life: how long its heat lasts, in seconds.
   z: number; heat: number; life: number; age: number; phase: number; spark: boolean;
+  // One of a plume's, gone up with others from one place (EmberField.settle).
+  plume?: boolean;
 }
 export type Rgb = readonly [number, number, number];
 export class EmberField {
@@ -42,15 +50,25 @@ export class EmberField {
   // How long a spark's heat lasts, in seconds, at the least and the most; and how often one is thrown up as a streak.
   static readonly lives: readonly [number, number] = [23, 43];
   static readonly streaks = 0.014;
+  // How many of a hundred sparks are born about the hearth, and how far about it (a share of the width); how slowly
+  // the hearth wanders (its two waves' periods, in seconds).
+  static readonly hearthed = 0.55;
+  static readonly spread = 0.14;
+  static readonly wander: readonly [number, number] = [71, 113];
+  // How long between plumes, at the least and the most, in seconds; and how many go up in one.
+  static readonly plumes: readonly [number, number] = [16, 34];
+  static readonly plumed: readonly [number, number] = [5, 7];
   // The wind's breath over its cycle (where, how strong), as the motes' had been (a breath, a gust, a lull).
   private static readonly breath: [number, number][] = [[0, 0], [0.18, 0.2], [0.36, 1], [0.48, 0.65], [0.64, 1.4],
     [0.82, 0.35], [1, 0]];
   readonly embers: Ember[] = [];
   private seed: number;
+  // When the next plume goes up, by the field's clock.
+  private plume = 0;
   // Seconds since the field was lit: the field's one clock, carried on wherever it is drawn.
   t = 0;
   w = 0; h = 0;
-  constructor(seed = 7919) { this.seed = seed >>> 0 || 1; }
+  constructor(seed = 7919) { this.seed = seed >>> 0 || 1; this.plume = this.between(EmberField.plumes); }
   // How many sparks a page of this size holds.
   static count(w: number, h: number): number {
     return Math.max(EmberField.fewest, Math.min(EmberField.most, Math.round(w * h / EmberField.per)));
@@ -76,6 +94,7 @@ export class EmberField {
   step(dt: number) {
     const d = Math.min(Math.max(dt, 0), 1 / 20);
     this.t += d;
+    if (this.t >= this.plume && this.w) { this.settle(); }
     for (let i = 0; i < this.embers.length; i++) {
       const e = this.embers[i]!;
       this.move(e, d);
@@ -106,6 +125,28 @@ export class EmberField {
     const f = x1 > x0 ? (at - x0) / (x1 - x0) : 0, s = f * f * (3 - 2 * f);
     return EmberField.gust * (y0 + (y1 - y0) * s);
   }
+  // Where the fire's heart is now along the foot of the dark, as a share of the width: two slow waves.
+  hearth(): number {
+    const [a, b] = EmberField.wander;
+    return 0.5 + 0.3 * Math.sin(2 * Math.PI * this.t / a) * Math.cos(2 * Math.PI * this.t / b + 0.7);
+  }
+  // A log settles: a few sparks go up together from one place by the hearth, the dimmest in the air given for them.
+  private settle() {
+    const [least, most] = EmberField.plumed, n = least + Math.floor(this.random() * (most - least + 1));
+    const x = this.w * Math.min(0.94, Math.max(0.06, this.hearth() + (this.random() - 0.5) * EmberField.spread));
+    const dim = this.embers.map((e, i) => ({ i, light: e.spark ? 1 : this.light(e) }))
+      .sort((a, b) => a.light - b.light);
+    for (const { i } of dim.slice(0, n)) {
+      const e = this.born(false);
+      Object.assign(e, { x: x + (this.random() - 0.5) * 18, y: this.h + 4 + 14 * this.random(),
+        z: 0.45 + 0.4 * this.random(),
+        vy: -12 - 10 * this.random(), heat: 0.9 + 0.1 * this.random(), spark: false, plume: true });
+      e.px = e.x; e.py = e.y;
+      this.embers[i] = e;
+    }
+    this.plume = this.t + this.between(EmberField.plumes);
+  }
+  private between([least, most]: readonly [number, number]): number { return least + (most - least) * this.random(); }
   // A spark's colour at its heat: hot pale warm white, cooling to the night's blue-white.
   static colour(heat: number): Rgb {
     const h = Math.min(Math.max(heat, 0), 1), c = EmberField.cool, w = EmberField.hot;
@@ -127,7 +168,9 @@ export class EmberField {
   private born(anywhere: boolean): Ember {
     const spark = !anywhere && this.sparks() < 3 && this.random() < EmberField.streaks;
     const z = spark ? 0.7 + 0.3 * this.random() : Math.pow(this.random(), 1.6);
-    const x = this.w * (0.04 + 0.92 * this.random());
+    const about = this.random() < EmberField.hearthed;
+    const x = this.w * (about ? Math.min(0.96, Math.max(0.04, this.hearth() + (this.random() + this.random() - 1)
+      * EmberField.spread)) : 0.04 + 0.92 * this.random());
     const y = anywhere ? this.h * this.random() : this.h + 6 + 10 * this.random();
     const [least, most] = EmberField.lives;
     const life = spark ? 0.7 + 0.6 * this.random() : least + (most - least) * this.random();

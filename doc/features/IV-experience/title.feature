@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: The title and Play
 
+  Scenario: the embers varied: the fire's heart wanders, a few sparks go up together now and then
+    Spec: test/features/interface/embers-varied.pin.test.ts
+    In: Interface › The embers varied
+    Test: sends a few sparks up together now and then, from one place, coming up out of the dark
+
   Scenario: offers New Game alone with nothing kept; New Game and Continue over a kept game
     Spec: test/features/interface/play.pin.test.ts
     In: Interface › Ways in

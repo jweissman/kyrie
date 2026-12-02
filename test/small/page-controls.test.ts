@@ -56,8 +56,9 @@ const allowed: Record<string, [string, Why][]> = {
   // An ancestry's card, which turns over to its page (OR-1801), and taken by a hold where the engine holds the choice
   // (OR-1975); and the page's two leaves, the pages either side, turned to while it is open (OR-1974): the book's own.
   'web/reader/creation/creation-cards.tsx': [['card', 'before play'], ['book-page', 'book']],
-  // A calling drawn as its figure (CreationPresent 'figures', OR-2251): the engine's card, borderless, before play.
-  'web/reader/creation/figure-card.tsx': [['figure', 'before play']],
+  // A calling's emblem on the wheel (CallingWheel, OR-7190): the engine's card, attended to, read and taken as its row
+  // is, before play (it took the place of the calling's figure, OR-2251).
+  'web/reader/creation/calling-wheel.tsx': [['emblem', 'before play']],
   // A card of the draw (CreationPresent 'draw', CardDraw, OR-6087): the engine's card dealt, turned over at a press as
   // its row is, and taken by a hold where the engine holds the choice, before play.
   'web/reader/creation/draw-spread.tsx': [['draw-card', 'before play']],
