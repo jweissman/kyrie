@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 603 pins (572 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1052 live rows, 326 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 603 pins (572 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1054 live rows, 327 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -613,7 +613,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2160 P3: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the…
   - requirement OR-2163 P3: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the…
   - requirement OR-2590 P3: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census)…
-- **Adventures and their endings** · represented · 73 met · 43 wanted · 3 defects
+- **Adventures and their endings** · represented · 78 met · 44 wanted · 3 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -674,6 +674,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-6022 P3: A Whale on Skelder Moor's thin parts: the heart's quickening told only by the Row's signs and…
   - requirement OR-7220 P3: The Candlewing Road's thin parts: the amber route's three payoffs (the Fete of Amber, Pennet's…
   - requirement OR-7221 P3: A Face for the Whale's thin parts: nothing in the world remembers what came of the whale (freed,…
+  - requirement OR-7222 P3: The Skirl's thin parts: the company never stands on the far side, every ending told at the east…
 - **Wonders and traps** · represented · 9 met · 2 wanted · 0 defects
   - ✓ is the thing, whence it comes, how rare and what for, each a fact of its own
   - ✓ is discovered by meeting it in a light, known from then on, and the same on a return and in a replay
@@ -1437,7 +1438,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 20 met · 22 wanted · 17 defects
+- **Narration** · represented · 20 met · 22 wanted · 18 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)

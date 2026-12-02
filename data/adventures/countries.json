@@ -2061,6 +2061,41 @@
     "says": "'Ostrel moonlight,' says {who}. 'The netters on Ostrel Mere cast for it at the full, and our lamps burn it. This month one of them netted a whale by its face in the water, and the whale hangs over the village and will not go.'",
     "aim": "Go east to Ostrel, on the mere, where the whale hangs."
    }
+  },
+  {
+   "id": "skirl",
+   "province": true,
+   "late": true,
+   "bundle": "skirl/placed.json",
+   "entry": "road",
+   "marker": "hesper",
+   "side": "south",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "heath",
+    "fell"
+   ],
+   "name": "the Skirl",
+   "topic": "the Span at Gorsedown, a bridge over the Skirl that stands only while it is sung",
+   "terrain": "hills",
+   "rumour": "'South at Gorsedown,' says {keeper}, 'there is a gorge called the Skirl with a wind in it that never stops. The bridge over it is only there while their cantor sings it. Gwenllian Rennick sang it thin at midsummer, and the carters felt it sag.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open and the Ash is advancing.'",
+   "heard": "South lies Gorsedown, on the lip of the Skirl, a gorge whose wind never stops. Its bridge, the Span, stands only while the cantor sings it, and at midsummer it came up thin. The Rì's succession is open as the Ash advances.",
+   "skyline": "a long crack across the downs, and at its lip a grey village and a standing stone",
+   "far": "a bridge over a gorge stands only while somebody sings it",
+   "lead": {
+    "seen": "A carter on {heart} is selling a cask of perry cheap. Chalked on it: FOR THE PAUNCEFOOT WEDDING, IF THE SPAN HOLDS.",
+    "ask": "innkeeper",
+    "about": "the wedding perry",
+    "says": "'Gorsedown perry,' says {who}. 'There is a wedding over the Skirl, and the only way across is a bridge the cantor sings up out of the wind. This year it came up thin, and the carter would not wait to see it.'",
+    "aim": "Go south to Gorsedown, on the lip of the Skirl."
+   }
   }
  ]
 }

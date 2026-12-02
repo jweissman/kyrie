@@ -26,6 +26,7 @@ const reached: Record<string, [RegExp, RegExp, string]> = {
   candlewing: [/CANDLE-GOLD, FROM WENNOCK/, /[‘']Candle-gold,[’'] says/,
     'Go west to Wennock, in the Candlewood, before the moths rise.'],
   whaleface: [/OSTREL MOONLIGHT, UNSOLD/, /[‘']Ostrel moonlight,[’'] says/, 'Go east to Ostrel, on the mere, where the whale hangs.'],
+  skirl: [/IF THE SPAN HOLDS/, /[‘']Gorsedown perry,[’'] says/, 'Go south to Gorsedown, on the lip of the Skirl.'],
 };
 describe('World › The town leads on', () => {
   let home: TwoExpeditions;
@@ -43,6 +44,7 @@ describe('World › The town leads on', () => {
     expect([...home.path.breaches, ...r.w.path.breaches]).toEqual([]);
   };
   it.each([["dryfleet"], ["rejoinder"], ["stillhours"], ["winnard"], ["latethunder"], ["ridgerace"],
-    ["lowlight"], ["glassfall"], ["haywad"], ["candlewing"], ["whaleface"]] as const)(
+    ["lowlight"], ["glassfall"], ["haywad"], ["candlewing"], ["whaleface"],
+    ["skirl"]] as const)(
     'leads a life from the first town into %s by its sign on the green', country => leads(country), 600000);
 });

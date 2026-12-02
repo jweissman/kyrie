@@ -4267,6 +4267,15 @@ The worlds that ship with the game.
 
 > A causeway dries for three hours at noon and a lighthouse stands at the end of it. You are going to cross, because the road you are on goes that way, and because you were told you could be back by two. Choose three companions, and decide what you carry.
 
+### The Skirl
+
+*Kyr* · `campaign:skirl`
+
+- Regions and sites: skirl
+- Kits placed: —
+
+> The Skirl is a gorge with a wind in it that never stops, and a bridge that stands only while it is sung. A wedding waits at the lip. The cantor who raises the Span is sure her voice is not the trouble, and she is right.
+
 ### The Still Hours
 
 *Kyr* · `campaign:stillhours`

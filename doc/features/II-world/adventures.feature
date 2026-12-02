@@ -928,6 +928,27 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into whaleface by its sign on the green
 
+  Scenario: keeps the wedding waiting through the first dusk
+    Spec: data/adventures/skirl/specs/mended.kyr
+    Test: keeps the wedding waiting through the first dusk
+
+  Scenario: teaches what its talk tells: the wedding at dusk tomorrow, and aims at the cantor
+    Spec: data/adventures/skirl/specs/mended.kyr
+    Test: teaches what its talk tells: the wedding at dusk tomorrow, and aims at the cantor
+
+  Scenario: teaches what its talk tells: Haldo's fare
+    Spec: data/adventures/skirl/specs/mended.kyr
+    Test: teaches what its talk tells: Haldo's fare
+
+  Scenario: teaches what its talk tells: the Span at midsummer
+    Spec: data/adventures/skirl/specs/mended.kyr
+    Test: teaches what its talk tells: the Span at midsummer
+
+  Scenario: leads a life from the first town into skirl by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into skirl by its sign on the green
+
   @OR-6021 @P3 @requirement
   Scenario: The Night of the Glassfall's thin parts (doc/adventures/glassfall/friction.md)
     Wanted: The Night of the Glassfall's thin parts: no approach to the Fall but the clock (everything done in the first
@@ -1006,6 +1027,28 @@ Feature: Adventures and their endings
     How: an `after` for Ostrel Mere (a notice, and the province marking its word stale at its endings) so the first
       town and the Grand Tour's sylphs hear what came of it; talk that takes time where the clock presses; the crew
       named
+    When: M22-beta, World
+
+  @OR-7222 @P3 @requirement
+  Scenario: The Skirl's thin parts (doc/adventures/skirl/friction.md)
+    Wanted: The Skirl's thin parts: the company never stands on the far side, every ending told at the east lip, the
+      wedding's crossing one act and not a walk; the Stone-Singers' bell (the cantors' knell that stills what they
+      sang) not written; the thin Span's hazard (3d6, dexterity 12 a crossing) untuned; the Span's fading said only at
+      the lip; the carved stone (lore) and the ear at the lip (performance) played in no spec; the Span, its marvel,
+      declares no Wonder | doc/adventures/skirl/friction.md (adventure/singing-span), integrated 2 December
+    Status: open (2 Dec): mended at integration: it was in no country, and is a province now, placed after the first
+      country filled (OR-5910): south, the Skirl on heath and fell, its marker the cantor, four hexes or more from the
+      first town, led to after the first return and after the others (the wedding perry, asked of the innkeeper:
+      test/features/world/the-town-leads-on); the wedding went down the Steps at dusk on the first day while saying
+      "the second", closing the book on a company come at noon, and goes on the second as it says; its dialogue cut
+      within every prose rule (test/small/speech-prose: 14 faults to none); six talks whose words were all they did
+      teach what they tell, and what Philomena says of the wedding is an aim toward the cantor and, the Span up, toward
+      the wedding at the lip (it had none); Corrie's broken-off lines said without a dash before a closing mark
+      (OR-7226); its given names made free (Gwenllian Rennick, Philomena Pauncefoot, Cantor Ursula: Hesper, Odile and
+      Ambrose were given five, three and four times elsewhere); its pitch written; its specs its folder's
+      (data/adventures/skirl/specs: 13, every ending, its test/skirl.test.ts ported)
+    How: an ending's epilogue set where the company stands (OR-7223), and the crossing a walk; the bell; the hazard
+      tuned against a novice company; specs of the stone and the ear
     When: M22-beta, World
 
   Scenario: on s0, grows between the company's visits, and each return sees it grown

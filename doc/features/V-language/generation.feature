@@ -515,7 +515,11 @@ Feature: Generation and tables
       (the wish-boats at Lenn Cross) so that towns downstream vary; an ending's paragraph keyed on facts, without a
       rule for each vignette; `noticed by` taking a skill (astronomy, performance), or a lint naming the capabilities
       it takes (the act bound to a room without a site parameter is OR-6023's; a state named as a place or a shared
-      word, OR-402's) | the integration of the Candlewing Road and A Face for the Whale, 2 December (their friction.md)
+      word, OR-402's); a way that stands only in a thing's state, said as a way (`opening when state(span, …)`) without a
+      Thing on the way, one construct for both; an ending's epilogue that names where the company stands (the far
+      bank); the order of `teaches` after an observation's words said by the parse; a journey able to say which of two
+      acts of one label it meant (goose_thin, goose_good) | the integration of the Candlewing Road, A Face for the Whale
+      and the Skirl, 2 December (their friction.md)
     Status: open (2 Dec)
     How: direction
     When: M22-beta, Instruments

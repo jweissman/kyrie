@@ -1,0 +1,28 @@
+// What integration mended in the Skirl (doc/adventures/skirl/friction.md).
+Module skirl_mended "The Skirl mended at integration" {
+  // The wedding goes at dusk on the second day, as it says, not on the first.
+  Spec first_dusk "keeps the wedding waiting through the first dusk" seed skirl from arrive {
+    Play "=day 1 18:30".
+    Expect not wedGone(party).
+    Play "=day 2 18:30".
+    Expect wedGone(party).
+  }
+
+  // Talk whose words were all it did teaches what it tells, and what Philomena says is an aim.
+  Spec deadline "teaches what its talk tells: the wedding at dusk tomorrow, and aims at the cantor" seed skirl
+    from arrive {
+    Play "Ask Philomena when the wedding is".
+    Expect knows(party, deadline_known).
+    Expect choice "Into the cantor's house".
+  }
+
+  Spec ferry "teaches what its talk tells: Haldo's fare" seed skirl from arrive {
+    Play "To the east lip of the Skirl", "To the ferry stage", "Ask Haldo about the ferry".
+    Expect knows(party, ferry_known).
+  }
+
+  Spec midsummer "teaches what its talk tells: the Span at midsummer" seed skirl from arrive {
+    Play "Into the cantor's house", "Ask Gwenllian why the Span sagged at midsummer".
+    Expect knows(party, midsummer_known).
+  }
+}

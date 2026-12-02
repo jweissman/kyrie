@@ -1,0 +1,35 @@
+// The Skirl, played by the labels a player sees: one walk to each of its endings (specs/walks.json). Ported at
+// integration from the branch's test/skirl.test.ts, a spec for each of its tests.
+Module skirl_span "The Skirl, the Span" {
+  Spec whole "Both Voices: the old tuning learned, Gwenllian brought round, the Span sung whole" seed skirl from whole {
+    Expect reached(e_whole) and not reached(e_haldo).
+    Expect state(span, whole).
+    Expect told "a third voice comes up the gorge".
+  }
+
+  Spec haldo "Both Voices, and a Ferryman: Haldo is told what Gwenllian said of Wat" seed skirl from haldo {
+    Expect reached(e_haldo).
+    Expect told "Haldo Ebbet comes up the Four Hundred Steps".
+  }
+
+  Spec flat "The Flat Way: Corrie alone, in the old tuning, with the wedding single file" seed skirl from flat {
+    Expect reached(e_flat).
+    Expect told "a flat, comfortable note".
+  }
+
+  Spec thin "What the Span Gave: the wedding led out on a thin Span" seed skirl from thin {
+    Expect reached(e_gave).
+    Expect knows(party, span_thin).
+    Expect told "goose walks to the sag".
+  }
+
+  Spec rope "By the Rope: the wedding goes down the Steps and over the ferry" seed skirl from rope {
+    Expect reached(e_rope).
+    Expect told "Forty geese arrive unharmed and angry".
+  }
+
+  Spec without "The Wedding Goes Without You: the second dusk comes" seed skirl from without {
+    Expect reached(e_without).
+    Expect told "Philomena Pauncefoot is married off at dusk".
+  }
+}
