@@ -232,3 +232,22 @@ Feature: Aims and the gold thread
       (register-1201, 1 Dec); its sources: E58, R4-E top2, BRF-99
     Status: open (1 Dec, register-1201, split from US-04): as US-04 said it (19 Nov, audit)
     When: M21, playability
+
+  @OR-469 @P3 @direction
+  Scenario: The First Aims' other horizons (the direction's §9
+    Wanted: The First Aims' other horizons (the direction's §9: find Dun Rìerdan, explore the southern continent,
+      shape the wider world), each nested as this one is, and executable only where the geography and travel that make
+      them real exist (gamma) | OR-443, 24 Nov
+    Status: open (24 Nov)
+    When: M22-gamma, World
+
+  @OR-6163 @P2 @direction
+  Scenario: A followed aim's row, ignored for a long run, says how the errand stands
+    Wanted: A followed aim's row, ignored for a long run, says how the errand stands, so that the repeat carries news:
+      the gold stays continuous to its destination by contract (LedUnchosen.aims), so the way toward the followed aim
+      stays in the four however long it is passed over ("To the landing at Oakhythe" from every place in the reference
+      town, thirteen turns to the s0 wanderer); after such a run its row (or the line beside it) tells something true
+      and new of the errand (how far, what has changed, who asks after it), written to the world, never the same words
+      again | cards-1201, 1 December (the repetition census's unchosen measure, which no longer counts the gold)
+    Status: open (1 Dec)
+    When: M22-beta, Game

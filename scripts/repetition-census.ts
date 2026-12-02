@@ -7,6 +7,7 @@ import { RunnerOffer } from '../src/cli/runner-offer';
 import type { PlaySession } from '../src/session/play-session';
 import { Draw } from '../src/autoplay/draw';
 import { Narrator } from '../src/presentation/narrator';
+import { LedUnchosen } from '../src/presentation/led-unchosen';
 import { AsMeant } from '../test/support/as-meant';
 import { GoldenWalk } from '../test/support/golden-walk';
 import { ContinuityCensus } from './continuity-census';
@@ -16,7 +17,11 @@ import { ContinuityCensus } from './continuity-census';
 // own turn (the four it leads with, the rest, the scene told): the continuity census's walks as they are kept, and on
 // the reference world (s0) a gold-follower and a wanderer, each from the first town to the first dungeon and back as
 // often as its turns allow. Counted:
-//   unchosen  a row in the four turn after turn while the player does other things: its longest run, per walk
+//   unchosen  a row in the four turn after turn while the player does other things: its longest run, per walk; never
+//             the followed aim's own step (LedUnchosen.aims): its gold stays continuous to its destination by contract,
+//             so its staying is the aim's, not repetition (the s0 wanderer's "To the landing at Oakhythe", the way to
+//             the woods' errand from everywhere in town, had run 13 turns while it did other things). The longest run
+//             is read from the same runs, so it leaves the gold out too.
 //   told      a line of narration told again, word for word, in the same walk
 //   trips     an expedition (a stretch below ground, from the town and back) whose rooms, foes and finds repeat the
 //             last one's: the share of its rooms, foes and finds the last had too
@@ -24,7 +29,9 @@ import { ContinuityCensus } from './continuity-census';
 // A measure, held by test/repetition-census's ratchet (doc/design/economy-1201.md reads the purse it logs beside).
 //   bun scripts/repetition-census.ts [--steps 120] [--json out.json]
 export type Player = 'lines' | 'gold' | 'wander';
-export interface Turn { n: number; at: string; four: string[]; chose: string; told: string[]; fresh: boolean;
+// aimed: those of the four offered as the followed aim's own step (LedUnchosen.aims).
+export interface Turn { n: number; at: string; four: string[]; aimed?: string[]; chose: string; told: string[];
+  fresh: boolean;
   coin: number; rations: number; items: number; below: boolean; fight: boolean }
 export interface Trip { from: number; to: number; rooms: string[]; foes: string[]; finds: string[]; same?: number }
 export interface Walked { walk: string; player: Player; turns: Turn[]; trips: Trip[] }
@@ -87,7 +94,7 @@ export class RepetitionCensus {
     const known = new Set(this.known(s)), held = new Set(this.things(s)), been = new Set<string>();
     let said: Said = r.said('look');
     for (let n = 0; n < (w.lines ? lines.length : w.steps) && !said.end; n++) {
-      const at = said.at ?? '', four = said.offer.primary.map(o => o.label);
+      const at = said.at ?? '', four = said.offer.primary.map(o => o.label), aimed = this.aimed(r, said);
       been.add(at);
       let chose = '', fight = false;
       let asked: Said | { error: string };
@@ -120,10 +127,16 @@ export class RepetitionCensus {
       for (const k of learned) { known.add(k); }
       for (const t of gained) { held.add(t); }
       const fresh = learned.length > 0 || gained.length > 0 || !been.has(now) || fight;
-      turns.push({ n, at: now, four, chose, told, fresh, coin: this.coin(s), rations: said.purse?.rations ?? 0,
+      turns.push({ n, at: now, four, ...aimed.length ? { aimed } : {}, chose, told, fresh, coin: this.coin(s),
+        rations: said.purse?.rations ?? 0,
         items: held.size, below: this.below(s, now), fight });
     }
     return { walk: w.name, player: w.player, turns, trips: this.trips(turns) };
+  }
+  // Of the four, the followed aim's own steps, as the glance led them (by its reasons: LedUnchosen.aims).
+  static aimed(r: Runner, said: Said): string[] {
+    const offer = r.leaf?.glance?.offer?.primary ?? [], s = { aimed: !!said.aims?.some(a => a.followed) };
+    return offer.filter(o => LedUnchosen.aims(o.whys ?? [], s)).map(o => o.label);
   }
   // The stretches below ground, each with its rooms, foes (a fight in a room) and finds (things gained below), and
   // how much of it the stretch before had.
@@ -151,12 +164,14 @@ export class RepetitionCensus {
     }
     return out;
   }
-  // The longest run each row of the four stood there unchosen, per walk.
+  // The longest run each row of the four stood there unchosen, per walk; the followed aim's own step is no run (its
+  // run ends where it is the aim's, as one not in the four).
   static unchosen(w: Walked): Offender[] {
     const run = new Map<string, number>(), worst = new Map<string, number>();
     for (const t of w.turns) {
-      for (const label of [...run.keys()]) { if (!t.four.includes(label)) { run.delete(label); } }
-      for (const label of t.four) {
+      const four = t.four.filter(l => !t.aimed?.includes(l));
+      for (const label of [...run.keys()]) { if (!four.includes(label)) { run.delete(label); } }
+      for (const label of four) {
         const n = label === t.chose ? 0 : (run.get(label) ?? 0) + 1;
         run.set(label, n);
         worst.set(label, Math.max(worst.get(label) ?? 0, n));

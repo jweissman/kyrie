@@ -39,7 +39,12 @@ export class LedUnchosen {
   // and its rows are the talk's own question.
   static readonly ways = new Set<Candidate['kind']>(['way', 'step', 'travel']);
   static subject(c: Candidate, s: Pick<Situation, 'aimed'>): boolean {
-    return !c.barred && this.ways.has(c.kind) && !c.whys.some(w => this.kept.has(w) || (s.aimed && this.aimed.has(w)));
+    return !c.barred && this.ways.has(c.kind) && !c.whys.some(w => this.kept.has(w)) && !this.aims(c.whys, s);
+  }
+  // Whether a row is offered as the followed aim's own step (its gold stays continuous to its destination: never
+  // passed over here, and never counted as repetition by the census: scripts/repetition-census.ts).
+  static aims(whys: readonly Why[], s: Pick<Situation, 'aimed'>): boolean {
+    return !!s.aimed && whys.some(w => this.aimed.has(w));
   }
   // The candidates, those led unchosen too long held. Never the page's lead itself (first): what a player is led by
   // first is theirs to pass over, and every walk that follows the page's lead goes the way it went; only the rows
