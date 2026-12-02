@@ -258,7 +258,7 @@ export class Battle {
       c.actor === command.actor && c.ability === command.ability && c.target === command.target);
     if (!valid) { throw new Error('Illegal combat command'); }
     const actor = this.actor();
-    const ability = this.kit.take(command.ability)!;
+    const ability = this.kit.take(command.ability)!; this.expressions.keyed(`${this.rounds}:${actor.id}`);
     const start = this.history.length;
     // A creature on the other side winds up a big blow before it lands: this turn it gathers itself.
     if (ability.windup && actor.team !== 'fighters' && !this.winding(actor, command)) {
@@ -342,12 +342,12 @@ export class Battle {
   }
   // Combat.round: initiative for every living creature, then every untimed condition ticks down and expires at zero.
   private round() {
-    this.rout();
+    this.expressions.keyed(`${this.rounds + 1}:morale`); this.rout();
     this.rounds++;
     const living = this.fighters.filter(f => f.hp > 0);
     const rolls = living.map(f => {
-      const m = Effects.modifiers(f);
-      return { id: f.id, roll: Fighting.d20(() => this.expressions.number('1d20'), m)
+      const m = Effects.modifiers(f), dice = this.expressions.keyed(`${this.rounds}:${f.id}:initiative`);
+      return { id: f.id, roll: Fighting.d20(() => dice.number('1d20'), m)
         + Fighting.statMod(Effects.scores(f).dexterity) + (m.initiative ?? 0) };
     });
     rolls.sort((a, b) => b.roll - a.roll);
@@ -358,7 +358,7 @@ export class Battle {
     }
     this.order = rolls.map(r => r.id);
     this.cursor = 0;
-    this.history.push({ type: 'initiative', turn: this.turn, order: rolls });
+    this.history.push({ type: 'initiative', turn: this.turn, order: rolls }); this.expressions.keyed(`${this.rounds}:round`);
     for (const f of living) {
       for (const s of f.statuses.filter(c => !c.clock && !c.waits)) { s.remaining--; }
       Effects.expire(f, s => !s.clock, this.context());
@@ -413,7 +413,8 @@ export class Battle {
   }
   private startTurn() {
     while (!this.outcome) {
-      const actor = this.actor();
+      // Whatever is drawn in a turn is drawn from its drawer's own stream for the round (OR-6302).
+      const actor = this.actor(); this.expressions.keyed(`${this.rounds}:${actor.id}`);
       for (const id of Object.keys(actor.cooldowns)) { actor.cooldowns[id] = Math.max(0, actor.cooldowns[id]! - 1); }
       // Its turn has come: what others laid on it tells on it now, and runs down from here.
       for (const s of actor.statuses) { delete s.waits; }

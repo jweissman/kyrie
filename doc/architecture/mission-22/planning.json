@@ -290,7 +290,38 @@
    "OR-7120": "the browser lane's own walks, mended against the rulings that moved them (nightly-1202): the lane's health, not the slice's play",
    "OR-7122": "the browser lane's own walks, mended against the rulings that moved them (nightly-1202): the lane's health, not the slice's play",
    "OR-7123": "the browser lane's own walks, mended against the rulings that moved them (nightly-1202): the lane's health, not the slice's play",
-   "OR-7129": "the browser lane's own walks, mended against the rulings that moved them (nightly-1202): the lane's health, not the slice's play"
+   "OR-7129": "the browser lane's own walks, mended against the rulings that moved them (nightly-1202): the lane's health, not the slice's play",
+   "OR-1361": "the platform's performance and architecture (the review of 27 November): the Instruments stream, not the supported slice's routes",
+   "OR-1436": "the platform's performance (the world's act within a leg, after OR-1361): the Instruments stream, not the supported slice's routes",
+   "OR-1600": "the platform's performance (the decision's grounding after a move): the Instruments stream, not the supported slice's routes",
+   "OR-1700": "the platform's performance (the schemas a move still grounds again, needing what is reached: OR-1600's remainder): the Instruments stream, not the supported slice's routes",
+   "OR-1362": "the platform's performance and architecture (the review of 27 November): the Instruments stream, not the supported slice's routes",
+   "OR-1450": "engine-owned focus, OR-1364's steps (engine-focus.md): the Instruments stream, not the supported slice's routes",
+   "OR-1451": "engine-owned focus, OR-1364's steps (engine-focus.md): the Instruments stream, not the supported slice's routes",
+   "OR-1455": "engine-owned focus, OR-1364's steps (engine-focus.md): the Instruments stream, not the supported slice's routes",
+   "OR-1333": "the effect language's reach (OR-1097's maturity track): the Instruments stream, not the supported slice's routes",
+   "OR-420": "the adventures as provinces of the first country: the world beyond the first hour, not the supported slice's routes",
+   "OR-198": "sprint 3's town-and-dungeon loop, past the first hour's two routes: the vault under Porthalen is a second expedition's",
+   "TB-09": "the runner is not the supported client (the page is); what a terminal walk finds on the page's first hour is filed apart, and MT-18 holds the clients to one projection",
+   "CL-53": "a death in the runner's terminal game; the page's ending is its own row",
+   "MT-18": "platform: one projection; its player-facing symptoms are rows in the set (OR-152, AR-05)",
+   "MT-24": "platform: command atomicity; a lost or half state met in play would be a row in the set",
+   "MT-25": "platform: string reads; symptoms met in play are rows in the set",
+   "OR-740": "platform: the complete player revision, an architecture step; what a player meets of a second derivation is a row in the set",
+   "OR-726": "platform: the player revision's session and question (OR-740's remainder), an architecture step; what a player meets of a second derivation is a row in the set",
+   "OR-2060": "platform: the screen, glance, leaf and menu tree as readings of the player revision (OR-726's remainder), an architecture step; what a player meets of a second derivation is a row in the set",
+   "AU-19": "an authoring tool's defect (the scaffold over an existing module's id): no player meets it in the supported first hour; on the authoring path's work",
+   "BX-02": "platform: the shared rules as separable packages (the separation proof); no first-hour play meets it",
+   "OR-326": "seen on thorn's generated country (the gold-follower from its first town); the slice is Iscoed's two routes",
+   "OR-407": "the platform's: the cost of the specs, not of the first hour a player meets",
+   "OR-1124": "the economy's ladder: past the first hour, its first rung the start the slice already holds",
+   "OR-1151": "an instrument of the developer's, in dev builds only; no player meets it",
+   "OR-2054": "the instruments' freshness, not the reference experience: it governs which work is chosen, not what a player meets",
+   "OR-5060": "the platform's performance (the way into the country beyond settled in seconds, against OR-127's 300 ms): the Instruments stream, not the supported slice's routes",
+   "OR-5001": "the platform's performance (an act settled in the browser against 300 ms p95, the worker's engine): the Instruments stream, not the supported slice's routes",
+   "OR-5260": "the platform's performance (a new life's first way against 300 ms p95, the engine's own work, split from OR-5001): the Instruments stream, not the supported slice's routes",
+   "OR-5412": "the platform's performance (a leg's attention grounding every act where something is said: OR-4881's remainder): the Instruments stream, not the supported slice's routes",
+   "OR-6306": "found on the runner's pressed-on telling of a test world's fight (Atlas 'danger', green); whether the supported first fifteen minutes' press-on drops a fight's last act is not yet seen (the lead to place it on reading: yard-1201, 1 Dec)"
   }
  },
  "active": {
@@ -343,6 +374,41 @@
     "id": "OR-5203",
     "owner": "lead (tidy-1202 landed: lines as objects)",
     "accept": "Narration's remaining word-based tidying (the fight's end, who is down, a thing said already, condensing, rewording) done over the act's events"
+   },
+   {
+    "id": "OR-23",
+    "owner": "lead (horizons stage 4, OR-2402: hexes on approach; stages 1 and 2 landed or landing, 28–29 Nov: lazy by default, actors caught up)",
+    "accept": "from Play to the opening's first act in 1.5 s; the start's composing and drawing deferred by the horizons plan (doc/architecture/mission-22-beta/horizons-plan.md)"
+   },
+   {
+    "id": "OR-1138",
+    "owner": "p1-1201",
+    "accept": "a new world in the page within twice the headless measure: the press of A new life, at once until the opening's first act, split at the world, creation and set-out replies, measured in the browser lane with its ratchet; 1 Dec: 2.0–2.2 s made ahead against 0.4 s headless, 19.6–20.9 s drawn cold"
+   },
+   {
+    "id": "OR-127",
+    "owner": "p1-1201",
+    "accept": "an ordinary act settled in the browser under 300 ms p95 (test/input-answered-browser's FEEL line at 1280 and 390), acknowledged within 100 ms; 1 Dec: p95 657–850 ms, the crossing's and the first ways'"
+   },
+   {
+    "id": "OR-5201",
+    "owner": "lead",
+    "accept": "test/small/text-inference-ratchet's census of word reads and id spellings in web/reader at zero, each meaning read from a typed field of the engine's"
+   },
+   {
+    "id": "NP-19",
+    "owner": "p1-1201",
+    "accept": "each told thing left (lit lanterns in sealed rooms, the dead Gaffer, Gosse's hat, a key held and the door still offered to the shoulder) written to the world or framed as told, each held by a fragment spec of what the world keeps"
+   },
+   {
+    "id": "OR-5200",
+    "owner": "lead",
+    "accept": "test/small/text-inference-ratchet's census of word reads and id spellings in web/reader at zero, each meaning read from a typed field of the engine's"
+   },
+   {
+    "id": "OR-2081",
+    "owner": "lead",
+    "accept": "test/small/telling-unfolds at zero: no disclosure left in the telling that the engine's question does not ask"
    }
   ],
   "platform": [

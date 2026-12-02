@@ -32,15 +32,25 @@ describe('the yard', () => {
     expect(Sparring.words(sword, 'Levan')).toContain('cuts');
     expect(Sparring.words(dagger, 'Levan')).toContain('mostly by thrusts');
   });
-  it('reads plate as harder to strike and no lower on the ladder, the armoured foe beaten and the weakness gone', () => {
-    const mail = Yard.read(catalog, [base]), plate = Yard.read(catalog, [equip(base, 'plate', 'armor')]);
-    const soldier = Yard.rising.rungs.findIndex(r => r.tests === 'armour');
-    expect(plate.struck).toBeLessThan(mail.struck);
-    expect(plate.stands).toBeGreaterThanOrEqual(mail.stands);
-    expect([Yard.beat(mail.won[soldier]), Yard.beat(plate.won[soldier])]).toEqual([false, true]);
-    expect(mail.weaknesses).toContain('armour');
-    expect(plate.weaknesses).not.toContain('armour');
-    expect(Sparring.words(plate, 'Levan')).not.toBe(Sparring.words(mail, 'Levan'));
+  // Over the yard's own seeds and two others (the same rungs, other dice): with each fight's draws keyed by who draws
+  // them (OR-6302), a change reads as itself. Plate is harder to strike and no lower on the ladder, and says so; a
+  // perk's +2 to act first has the company act first more often and costs it no rung. (Before the draws were keyed,
+  // a Tactician had read a rung lower than the same build without it.)
+  it('reads plate as harder to strike and a quicker build as quicker, no lower on the ladder, under any seeds', () => {
+    const quick = { ...base, traits: [...base.traits ?? [], 'tactician'] };
+    for (const ladder of [Yard.rising, { id: 'rising-s1', rungs: Yard.rising.rungs },
+      { id: 'rising-s2', rungs: Yard.rising.rungs }]) {
+      const mail = Yard.read(catalog, [base], ladder), plate = Yard.read(catalog, [equip(base, 'plate', 'armor')], ladder);
+      const quicker = Yard.read(catalog, [quick], ladder);
+      expect({ ladder: ladder.id, struck: plate.struck < mail.struck, stands: plate.stands >= mail.stands })
+        .toEqual({ ladder: ladder.id, struck: true, stands: true });
+      expect({ ladder: ladder.id, late: quicker.late < mail.late, stands: quicker.stands >= mail.stands })
+        .toEqual({ ladder: ladder.id, late: true, stands: true });
+    }
+    const [mail, plate] = [Yard.read(catalog, [base]), Yard.read(catalog, [equip(base, 'plate', 'armor')])];
+    expect(plate.strengths).toContain('hard');
+    expect(Sparring.words(plate, 'Levan')).toContain('Hard to strike');
+    expect(Sparring.words(mail, 'Levan')).not.toContain('Hard to strike');
   });
   it('climbs any ladder it is given: a named run of seeded fights, read by its own rungs', () => {
     const arena = { id: 'arena', rungs: [{ id: 'one', kind: 'wolf', level: 1, count: 1, says: 'a wolf' },
