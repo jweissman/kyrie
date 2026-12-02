@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 153 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 601 pins (570 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1008 live rows, 316 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 604 pins (572 met, 1 missing, 31 unwritten; 64 experience pins in 6 families); 1018 live rows, 315 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -41,7 +41,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ finds no rat under the corn-store: a swept path first, then a night's watch and a word decide it
   - ✓ finds a child at the corn-store's grain: her prints first, then bread, not a blow, and where she is sent
   - requirement RI-01 P1: One existing place worth returning to: repeatable, time-consuming investigation with…
-- **Pastimes and pleasures** · represented · 26 met · 0 wanted · 0 defects
+- **Pastimes and pleasures** · represented · 26 met · 1 wanted · 0 defects
   - ✓ is answered by the character's own people: the drover's and the weir's heir's differ
   - ✓ is written for a penny, and its answer is under the stone a day later, read for nothing
   - ✓ has someone invite the company to sit before it asks anything
@@ -49,6 +49,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ lets the company join in, stand a round, and be thanked for it, and the room warms
   - ✓ is remembered: Gwenllian knows the singer, and Hywel talks of his songs
   - ✓ is dealt at the fire in the house where the woods' finds are sold, through the four
+  - ✓ is played from the four, every row doing something, and left where the way out says (OR-6160)
   - ✓ shifts the share won by each card carried within its band
   - ✓ is dealt for a penny and played through the four to its stake, won or lost
   - ✓ says shorter odds on its rows for every card of the arcana carried, to two
@@ -68,6 +69,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is sat down to for a penny, is the whole frame while dealt, and ends in two tricks, told and kept
   - ✓ is laid down for the penny, or walked out on and remembered
   - ✓ may be cheated at, hand after hand, and a cheat caught is never dealt in again
+  - requirement OR-6162 P2: The cards themselves to hand at Morwen Ashlock's table (the owner's play, 1 December: "excited to…
 
 ### Conversation
 
@@ -122,7 +124,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Conflict
 
-- **Engagements and warnings** · represented · 9 met · 7 wanted · 12 defects
+- **Engagements and warnings** · represented · 12 met · 7 wanted · 12 defects
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -138,7 +140,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
-- **Fights that cost** · represented · 24 met · 23 wanted · 24 defects
+- **Fights that cost** · represented · 26 met · 26 wanted · 24 defects
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
@@ -180,6 +182,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-3305 P2: Running is an honest choice: a careful novice who runs at half strength or when warned wins less…
   - requirement OR-3306 P2: The choice-mattered share held by the world gate: whether the hand's best and the plain blow end a…
   - requirement OR-6124 P2: The world gate's band (OR-6121) reads 2.18 combats a game day over the census walks, above the…
+  - requirement OR-6305 P2: The yard's reading (Yard.read, Sparring.words) asked in play, once fights run fast enough (the…
+  - requirement OR-6302 P2: The yard's fights share their seeds across builds, but a fight draws its dice from one sequential…
+  - direction OR-6303 P2: The yard's ladder is a parameter (Yard.read's ladder: a named run of seeded fights); a constrained…
 - **Spellcasting** · represented · 4 met · 14 wanted · 7 defects
   - ○ a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
   - ✓ burns the embalmers' linen by a torch held to it
@@ -239,7 +244,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Undertakings
 
-- **Aims and the gold thread** · represented · 23 met · 10 wanted · 27 defects
+- **Aims and the gold thread** · represented · 23 met · 11 wanted · 28 defects
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -269,6 +274,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2131 P2: Nothing is gold until the player takes the aim up: the first frame of every life draws the aim to…
   - requirement OR-650 P2: A shut place with nothing found leads nowhere in its site: at Porthalen Hall's press-door (iscoed,…
   - requirement OR-6204 P2: Promises with terms, and a way to decline or defer one: no such act is in data/rules | split from…
+  - direction OR-6163 P2: A followed aim's row, ignored for a long run, says how the errand stands, so that the repeat…
 - **Jobs, debts and payoffs** · represented · 23 met · 6 wanted · 0 defects
   - ✓ leads to each part in turn under the gold, focus held, the Notes saying which parts are done
   - ✓ recognises what the company did unprompted, offers the undertaking after, and rewards each part once
@@ -441,12 +447,14 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 - **A life from level zero, little trained, to an exceptional figure** · no representative · 0 met · 0 wanted · 0 defects
 - **Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions** · no representative · 0 met · 0 wanted · 0 defects
-- **Skills as competence, abilities as interventions, perks as exceptional openings** · no representative · 0 met · 0 wanted · 0 defects
+- **Skills as competence, abilities as interventions, perks as exceptional openings** · represented · 3 met · 2 wanted · 0 defects
+  - requirement OR-6300 P2: Every difference in the engine that makes a difference also makes one on the character sheet (the…
+  - requirement OR-6301 P3: Everything that makes a difference on the sheet is carried into the stories and the simulation…
 - **Combinations of a life's properties that grant perks of their own** · represented · 1 met · 3 wanted · 0 defects
   - requirement OR-6071 P2: The start terrain held as a fact of the life: creation's terrain (protocol begin.terrain) is the…
   - requirement OR-6072 P2: A second list of perks, unlocked by conjunctions: shown beneath the first only when the life…
   - direction OR-6085 P3: Secret conjunctions with qualitative powers: about one build in fifty, some from apparently…
-- **Perks that make possible what was impossible** · represented · 3 met · 12 wanted · 1 defects
+- **Perks that make possible what was impossible** · represented · 3 met · 12 wanted · 0 defects
   - requirement OR-6070 P2: The perk record, and a perk offered at every level: every perk an entry with its tier (micro,…
   - requirement OR-6073 P2: Each colour perk shows its colour one place further, in act I: a Reach in data/rules/atlas.mercy…
   - requirement OR-6074 P2: Perks held by weapon kind and armour worn: Perk.weapon holds weight and melee or missile, not…
@@ -475,7 +483,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The land
 
-- **Countries and regions** · represented · 1 met · 33 wanted · 6 defects
+- **Countries and regions** · represented · 2 met · 32 wanted · 6 defects
   - requirement OR-173 P1: Activities fictionalized without participation: the Fun Friday pins say what is done and remember…
   - requirement WD-02 P1: The first country is composed by accretion: its own seed's land, then 27 authored provinces and 13…
   - requirement WD-09 P1: A country inherits one word from above, its terrain: nothing says what polity, livelihoods, roads,…
@@ -508,7 +516,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-4012 P3: The middle scale inside a hex (the owner, 15 November): a gallery of existing hexes at local scale…
   - requirement OR-6127 P2: The country beyond kept off-stage (doc/architecture/perf/country-beyond-1201.md): of 47 lives the…
   - direction OR-6128 P2: Retire the generated countries beyond the march (WorldAssembler.beyond, Frontier.expand's edge…
-  - requirement OR-5910 P2: Room in the first country for the provinces still to come: placed in order, each province takes…
 - **Weather, sky and season** · represented · 1 met · 0 wanted · 1 defects
 - **The planes** · represented · 1 met · 2 wanted · 0 defects
   - requirement GT-01 P1: Every plane differs in play: an inner plane's law has an ambient effect by its element, per round…
@@ -605,7 +612,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2160 P3: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the…
   - requirement OR-2163 P3: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the…
   - requirement OR-2590 P3: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census)…
-- **Adventures and their endings** · represented · 57 met · 39 wanted · 3 defects
+- **Adventures and their endings** · represented · 60 met · 41 wanted · 3 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -623,6 +630,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ without a bell, a fire brings most of them home; with neither, the dark
   - ✓ draws its bell, its people and its gifts by the country, the same for the same staging
   - ✓ on s0, grows between the company's visits, and each return sees it grown
+  - ✗ leads a life from the first town into haywad by its sign on the green
   - ✓ after the first return, a sign on the green is asked of one person, and its aim leads a life into the province
   - requirement AI-07 P1: Cold play on the branch: one of three blind players entered a new module; none played one to an…
   - requirement OR-1783 P2: A returning name is not a returning person (ES-F02): the Empty Seat's Gosse, Tallis, Bet or Agnes…
@@ -662,6 +670,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-5905 P3: A kit from the Ridge Race: a town's contest (a race, a match, a show) whose course runs past an…
   - requirement OR-5907 P3: Act Three at Lowlight's thin parts: Marde and Holin never exchange a line in play, their meeting…
   - direction OR-5908 P3: A kit from Act Three at Lowlight: a wonder with a clock (a night the sea is out, an hour the door…
+  - requirement OR-6021 P3: The Night of the Glassfall's thin parts: no approach to the Fall but the clock (everything done in…
+  - requirement OR-6022 P3: A Whale on Skelder Moor's thin parts: the heart's quickening told only by the Row's signs and…
 - **Wonders and traps** · represented · 9 met · 0 wanted · 0 defects
   - ✓ is the thing, whence it comes, how rare and what for, each a fact of its own
   - ✓ is discovered by meeting it in a light, known from then on, and the same on a return and in a replay
@@ -856,7 +866,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-4011 P3: Books and practices as instruments (the owner, 15 November): a bestiary's catalogue and the…
 - **Observations joined into a justified inference or a proof** · represented · 1 met · 0 wanted · 0 defects
 - **Discoveries that overturn an explanation without changing what happened** · no representative · 0 met · 0 wanted · 0 defects
-- **A page that shows only what the character may know, uncertainty included** · no representative · 0 met · 0 wanted · 0 defects
+- **A page that shows only what the character may know, uncertainty included** · no representative · 0 met · 1 wanted · 0 defects
+  - requirement OR-6304 P2: The page draws the sheet's skills by name only (web/reader/character-page.tsx:…
 
 ### People's motives, memory and bonds
 
@@ -1194,7 +1205,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The page
 
-- **The Atlas: marks and their witnesses** · represented · 8 met · 17 wanted · 10 defects
+- **The Atlas: marks and their witnesses** · represented · 8 met · 17 wanted · 11 defects
   - ✓ draws blue on a likeness exactly where its drawer has a blue question
   - ✓ where ${kind} lies on the green
   - ✓ is broken where an act is drawn for what it does not bring
@@ -1300,6 +1311,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ lets a storm come in over minutes, its thunder rolling, and never swells too fast
   - ✓ thins the music by night and fills it again by day, over seconds
   - ✓ is a template of its own, drawn while the engine says the company sits at a card table
+  - ✓ gives way to a page opened from the table, and comes back under it (OR-6160)
   - ✓ lays out her leader painted, the hands face down and the company's black card, with the tricks as pips
   - ✓ lays out creation's draw as the engine deals it: face down, then turned over, and the hold only on a face
   - ✓ is a row of Options in the Spectrum's dress alone, its first value the default
@@ -1407,7 +1419,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 18 met · 22 wanted · 19 defects
+- **Narration** · represented · 20 met · 22 wanted · 18 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1565,7 +1577,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-6505 P3: a Measure's bands (`Measure heat(group) at most 6 { Wary at 3 "…". Hunted at 6 "…". }`, read `when…
   - requirement OR-6506 P3: `teaches <fact>` on Topic, as Rule, Observe and Riddle have it, for the 1,612 topics that teach by…
   - requirement OR-6507 P3: the 325 of 8,002 relations and measures that no module, template, Deem table, scene script or…
-- **Generation and tables** · represented · 2 met · 36 wanted · 0 defects
+- **Generation and tables** · represented · 2 met · 37 wanted · 0 defects
   - direction AB-12 P2: A Deem template that invokes Kyr (a drawn fact selecting an authored section)
   - direction AU-04 P2: Kyr time and state forms: State … when / Retract; a die rolled once; Reset; named clocks and table…
   - direction AU-10 P2: Deem: module-local tables, weighted and conditional choice, generated families; draw order…
@@ -1602,6 +1614,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-5902 P3: The Late Thunder's Kyr proposals: a `Front` (a presence that advances through named places on a…
   - direction OR-5906 P3: The Ridge Race's Kyr proposals: a `Contest` (rivals with a pace, legs, a start flag and an arrival…
   - direction OR-5909 P3: Act Three at Lowlight's Kyr proposals: a start hour for a campaign or an Occasion that moves the…
+  - direction OR-6023 P3: The Kyr proposals of the Night of the Glassfall and A Whale on Skelder Moor: a room in a dangerous…
 
 ### Generation and coherent worlds
 
@@ -1676,7 +1689,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2791 P2: A schema's groundings asked again for a supposed world kept for two worlds only…
   - requirement OR-4540 P1: A still turn's p95 is the danger reckoned for a foe first met: fifteen fights played out, 60 to…
   - requirement OR-4542 P2: Every person's painting chosen again when a module is joined to the world: 68 to 82 ms (perf5, 30…
-- **Architecture and layers** · represented · 8 met · 33 wanted · 13 defects
+- **Architecture and layers** · represented · 8 met · 33 wanted · 12 defects
   - requirement AX-04 P1: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing the…
   - direction AX-07 P1: Exploring changes what is drawn (a cell drawn first, or after its neighbour, differs): global…
   - requirement MT-16 P1: The layers as logical units, mechanically held (the owner, 19 November, night: "force logical…
@@ -1762,8 +1775,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### World scale
 
-- **Detail realised on approach, never contradicting what was settled from afar** · represented · 1 met · 1 wanted · 0 defects
+- **Detail realised on approach, never contradicting what was settled from afar** · represented · 1 met · 2 wanted · 0 defects
   - requirement OR-3181 P2: Scale-appropriate representation: what matters at a skirmish, a journey leg, a settlement or a…
+  - requirement OR-6680 P1: The way that first brings the company within a hex of placements held back is not the act that…
 - **Cost kept to what is needed as a world grows, ages and fills** · represented · 1 met · 1 wanted · 1 defects
   - requirement OR-3179 P2: Cost scaling with world history, not just current screen: as worlds grow older, wider and more…
 - **Things that neither vanish nor multiply between scenes, hands, storage and modes** · represented · 1 met · 1 wanted · 0 defects
@@ -1814,14 +1828,13 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
 - **WM-06** :  · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
 
-### Capabilities without a representative (168)
+### Capabilities without a representative (167)
 
 The first principle of housekeeping: every capability has a met scenario whose spec passes (the census:
 `bun scripts/features.ts census`, its ratchet doc/architecture/feature-census.json).
 
 - A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book) · 0 wanted · 0 defects
 - Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book) · 0 wanted · 0 defects
-- Skills as competence, abilities as interventions, perks as exceptional openings (Character development, charms and the Book) · 0 wanted · 0 defects
 - Charms with identities and properties of their own, fitted or not (Character development, charms and the Book) · 2 wanted · 0 defects
 - A charm that gives differently in each slot it fits (Character development, charms and the Book) · 0 wanted · 0 defects
 - Letters, schooling, wealth and standing as different roads to more agency (Character development, charms and the Book) · 0 wanted · 0 defects
@@ -1894,7 +1907,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Letters, reckoning, craft and scholarship that open different understanding (Perception, evidence and knowledge) · 0 wanted · 0 defects
 - Instruments that extend the senses and observe as they are made to (Perception, evidence and knowledge) · 2 wanted · 0 defects
 - Discoveries that overturn an explanation without changing what happened (Perception, evidence and knowledge) · 0 wanted · 0 defects
-- A page that shows only what the character may know, uncertainty included (Perception, evidence and knowledge) · 0 wanted · 0 defects
+- A page that shows only what the character may know, uncertainty included (Perception, evidence and knowledge) · 1 wanted · 0 defects
 - People with lasting interests, commitments, fears, desires and priorities (People's motives, memory and bonds) · 0 wanted · 0 defects
 - Mood and the moment apart from settled disposition (People's motives, memory and bonds) · 0 wanted · 0 defects
 - Trust, affection, rivalry, loyalty, resentment and fear grown by experience (People's motives, memory and bonds) · 0 wanted · 0 defects
@@ -1988,11 +2001,10 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds) · 0 wanted · 0 defects
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds) · 0 wanted · 0 defects
 
-### Capabilities neither built nor asked for (141)
+### Capabilities neither built nor asked for (139)
 
 - A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book)
 - Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book)
-- Skills as competence, abilities as interventions, perks as exceptional openings (Character development, charms and the Book)
 - A charm that gives differently in each slot it fits (Character development, charms and the Book)
 - Letters, schooling, wealth and standing as different roads to more agency (Character development, charms and the Book)
 - Epic growth that brings new kinds of identity or power, not bigger numbers (Character development, charms and the Book)
@@ -2050,7 +2062,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Knowledge that opens what could not be done before (Perception, evidence and knowledge)
 - Letters, reckoning, craft and scholarship that open different understanding (Perception, evidence and knowledge)
 - Discoveries that overturn an explanation without changing what happened (Perception, evidence and knowledge)
-- A page that shows only what the character may know, uncertainty included (Perception, evidence and knowledge)
 - People with lasting interests, commitments, fears, desires and priorities (People's motives, memory and bonds)
 - Mood and the moment apart from settled disposition (People's motives, memory and bonds)
 - Trust, affection, rivalry, loyalty, resentment and fear grown by experience (People's motives, memory and bonds)
@@ -2132,7 +2143,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds)
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds)
 
-### Capabilities asked for that no scenario proves (27)
+### Capabilities asked for that no scenario proves (28)
 
 - **Charms with identities and properties of their own, fitted or not** (Character development, charms and the Book): 2 wanted, 0 defects
 - **Every power given traced to its source and its terms** (Character development, charms and the Book): 1 wanted, 0 defects
@@ -2149,6 +2160,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Death that leaves a body, belongings, debts, grief and loose ends** (Bodies, health and death): 2 wanted, 0 defects
 - **Senses with their reach, keenness and limits** (Perception, evidence and knowledge): 1 wanted, 0 defects
 - **Instruments that extend the senses and observe as they are made to** (Perception, evidence and knowledge): 2 wanted, 0 defects
+- **A page that shows only what the character may know, uncertainty included** (Perception, evidence and knowledge): 1 wanted, 0 defects
 - **Strangers, friends, enemies, authorities and dependants met differently** (People's motives, memory and bonds): 1 wanted, 0 defects
 - **Lies and concealment that keep what is said, believed and true apart** (Speech and social action): 1 wanted, 0 defects
 - **Gesture, signs, writing and ritual as ways to speak** (Speech and social action): 1 wanted, 0 defects
@@ -2165,7 +2177,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 ### Proofs that do not hold (0)
 
 
-### Pins not yet met (31)
+### Pins not yet met (32)
 
 - ○ a calling, a people and a past each open a way through one problem the others do not (Character › Creation with meaningful differentiation)
 - ○ a level gained opens a way to talk, climb, decipher or slip past that was shut before (Character › Skill and attribute progression)
@@ -2198,4 +2210,5 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - ○ a Cartographers' guild pays for and honours what the company has mapped (World › Non-linear traversal)
 - ○ a puzzle of reasoning other than a riddle, its solution read from the world (World › Environmental interaction and puzzles)
 - ○ a strategic map of countries above the hex map, and a hex view of the places within a hex (World › Navigation aid)
+- ✗ leads a life from the first town into haywad by its sign on the green (World › The town leads on)
 

@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 475,
+    "kyr": 477,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1049,7 +1049,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 55,
+      "kyr": 57,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -17971,6 +17971,13 @@
    "section": "campaigns"
   },
   {
+   "id": "campaign:glassfall",
+   "title": "The Night of the Glassfall",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "campaigns"
+  },
+  {
    "id": "campaign:goingbank",
    "title": "The Going Bank",
    "status": "kyr",
@@ -17987,6 +17994,13 @@
   {
    "id": "campaign:half-the-hive",
    "title": "Half the Hive",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "campaigns"
+  },
+  {
+   "id": "campaign:haywad",
+   "title": "A Whale on Skelder Moor",
    "status": "kyr",
    "book": "dmg",
    "section": "campaigns"
