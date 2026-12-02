@@ -1,3 +1,5 @@
+import { ModuleLine, type Module } from 'kyr-lang';
+
 // The parts of a module that can wait on something (a module, as the language makes it: read for its shape alone).
 interface Parts { goal?: unknown; rules?: unknown; actions?: unknown; queries?: unknown; objectives?: unknown;
   pursuits?: unknown; observations?: unknown }
@@ -11,17 +13,49 @@ interface Parts { goal?: unknown; rules?: unknown; actions?: unknown; queries?: 
 // that the first bands of every level fought to the last).
 // How far into a module's parts, and whether under a not.
 interface Walk { depth: number; not?: boolean }
+// The bands a module names in their fall, and in their rout.
+interface Read { named: Set<string>; routed: Set<string> }
 export class FallAwaited {
   private static readonly read = ['dead', 'able'];
-  private static readonly kept = new WeakMap<Parts, { named: Set<string>; routed: Set<string> }>();
+  private static readonly kept = new WeakMap<Parts, Read>();
   static of(module: Parts, band: string): boolean {
     let read = this.kept.get(module);
     if (!read) {
-      read = { named: new Set(), routed: new Set() };
-      this.walk(this.parts(module), read, { depth: 0 });
+      read = this.carried(module) ?? this.whole(module);
       this.kept.set(module, read);
     }
     return read.named.has(band) && !read.routed.has(band);
+  }
+  // Read whole: every part a module can wait in.
+  static whole(module: Parts): Read {
+    const read = { named: new Set<string>(), routed: new Set<string>() };
+    this.walk(this.parts(module), read, { depth: 0 });
+    return read;
+  }
+  // A module joined from one already read (ModuleLine: an installation's join appends to its lists, its goal the
+  // join's own): that one's with what the join appended to each part, read alone (OR-127: each module a placement
+  // joined had walked the whole module again, 25–37 ms, as the first fight after it was reckoned). Sets, so the same
+  // as read whole (test/small/fall-awaited-joined).
+  private static carried(module: Parts): Read | undefined {
+    const near = ModuleLine.nearest(module as Module, m => this.kept.get(m as Parts));
+    const from = near?.from as Parts | undefined;
+    // A join's goal is its own (a plain false): carried only where the goal joined from named no band either.
+    const goal = { named: new Set<string>(), routed: new Set<string>() };
+    if (from && from.goal !== module.goal) { this.walk(from.goal, goal, { depth: 1 }); }
+    if (!near || !from || goal.named.size || goal.routed.size) { return undefined; }
+    const added = this.lists.map(k => {
+      const [was, is] = [this.list(from[k]), this.list(module[k])];
+      return was && is ? ModuleLine.added(was, is) : undefined;
+    });
+    if (added.some(a => a === undefined)) { return undefined; }
+    const read = { named: new Set(near.was.named), routed: new Set(near.was.routed) };
+    // Each part as read whole: a part at depth one, a list's entries at two.
+    for (const part of [module.goal, ...added]) { this.walk(part, read, { depth: 1 }); }
+    return read;
+  }
+  private static readonly lists = ['rules', 'actions', 'queries', 'objectives', 'pursuits', 'observations'] as const;
+  private static list(part: unknown): readonly unknown[] | undefined {
+    return Array.isArray(part) ? part : part === undefined ? [] : undefined;
   }
   // What can wait on a band: never what the world begins with (its facts, its people and places).
   private static parts(module: Parts): unknown[] {
@@ -31,7 +65,7 @@ export class FallAwaited {
   // Its fall is waited on where something holds once it has fallen (not able, dead, felled). What holds while it is
   // there and able (the deep's sounds and spoor, "when able(rats) and at(rats, crossing)", a band's wandering) says
   // only that it is there, and had kept every band of the deep from ever losing heart (OR-1855).
-  private static walk(value: unknown, read: { named: Set<string>; routed: Set<string> }, at: Walk) {
+  private static walk(value: unknown, read: Read, at: Walk) {
     if (!value || typeof value !== 'object' || at.depth > 64) { return; }
     const deeper = { ...at, depth: at.depth + 1 };
     if (Array.isArray(value)) { for (const v of value) { this.walk(v, read, deeper); } return; }
