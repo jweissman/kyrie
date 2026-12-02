@@ -136,3 +136,8 @@ Feature: Engagements and warnings
     Spec: test/features/interface/spectrum-cards.pin.test.ts
     In: Interface › The cards in the Spectrum
     Test: gives way to a page opened from the table, and comes back under it (OR-6160)
+
+  Scenario: leads a threat's gentle way past only by an act that bears on it, never a talk that does not (OR-6902)
+    Spec: test/small/threat-bearing.test.ts
+    In: a threat's gentle way past
+    Test: is never a question whose answer changes nothing of him, nor the talk that only begins

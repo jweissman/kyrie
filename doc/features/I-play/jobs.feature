@@ -155,6 +155,18 @@ Feature: Jobs, debts and payoffs
     Status: open (29 Nov)
     When: M22-beta, Game
 
+  @OR-6903 @P2 @requirement
+  Scenario: A second trip below that is not the first again
+    Wanted: The repetition census's s0 wanderer (scripts/repetition-census.ts, 120 turns) went down a second time
+      into four rooms it had been in, met nothing and found nothing new: 75% of its rooms, foes and finds the first
+      trip's ("trips repeating the last: 1 of 5"; its ratchet holds 0). The deep is the same place each time, but what
+      is below should have changed between trips (who came in since, what was moved, a way opened), or the second trip
+      should be led past what is spent to what is not; read through the census's trips as they come, not by widening
+      its band | aimrow-1202's lane, 2 December (seen once OR-6901 moved the wanderer's route; main's own reading is
+      "empty 64 > 63")
+    Status: open (2 Dec)
+    When: M22-beta, World
+
   @OR-4442 @P2 @direction
   Scenario: An aim's waits read whole where they are written over every job
     Wanted: AimAdvances.match passes over a wait whose arguments are all variables (posted(?j), taken(?j)), so that an
