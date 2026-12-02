@@ -423,3 +423,18 @@ Feature: Fights that cost
   Scenario: keeps the drinker and the beetles' leader on their feet past the first round (OR-6801)
     Wanted: keeps the drinker and the beetles' leader on their feet past the first round (OR-6801)
     Toward: test/features/conflict/fights-cost.pin.test.ts (Conflict › Fights that cost: it.failing)
+
+  @OR-7114 @P2 @direction
+  Scenario: A swarm of beasts' fight on a1 read as the dice or a defect
+    Wanted: To settle whether a1's long swarm fights are the dice or a defect. The world gate's delver (a lone
+      first-level warrior who fights whatever meets it, the reckoning never asked) fought three swarms of beasts in a1's
+      first dungeon, the old workings under Lowmouth, of 3, 11 and 10 rounds (median 10, the band three or fewer;
+      iscoed 2 2 7, thorn 2), and one other fight there ran 60 rounds, after a fight's draws were keyed by who draws
+      them (OR-6302: 1,200 mixed fights kept their distribution). Each of those fights replayed from where it began over
+      many fight seeds (a hundred or more) on the keyed dice: if its rounds' median is three or fewer and 10 and 11
+      are its tail, the delve's reading is the dice and the band reads a median of too few fights (read it over more);
+      if the median is long, a swarm is not losing heart at the first of it to fall as OR-1855 and OR-1864 say (the
+      morale draw, the rout), and that is a defect to file with its fight | the world gate over reckon-1202, 2
+      December (scripts/quantity/delver.ts a1 --trace)
+    Status: open (2 Dec)
+    When: M22-beta, Game
