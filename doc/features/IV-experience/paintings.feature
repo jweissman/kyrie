@@ -292,3 +292,16 @@ Feature: Paintings and portraits
     Status: open (1 Dec)
     How: a direction; the perk-map census holds glyph uniqueness; SpellKinds reads a sub-school before its school
     When: M23, Instruments
+
+  @OR-7207 @P2 @direction
+  Scenario: The surface between world and interface as an artistic canvas: a repertoire of backgrounds and effects
+    Wanted: The surface between world and interface as an artistic canvas: a repertoire of backgrounds and effects:
+      about ten animated background treatments and ten overlay or distortion effects (embers, firelight, fog, rain,
+      condensation, rivulets, dust, caustics, celestial field, mineral textures, shadows, heat refraction, chromatic
+      displacement, exposure changes, colour dragging), as artistic experiments with a small previewer varying colour,
+      intensity, movement, density and pacing over different images; used with restraint; beautiful ones found before
+      any framework | the owner, 2 December (doc/design/direction-2026-12-02-grammar.md)
+    Status: open (2 Dec)
+    How: a previewer page and a handful of treatments, judged on contact sheets; then their places (title,
+      exploration, combat, sleep, planes, magic, weather, wonders, transitions)
+    When: the grammar of the interface, filed 2 Dec

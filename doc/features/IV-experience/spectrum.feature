@@ -758,3 +758,14 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-cards.pin.test.ts
     In: Interface › The cards in the Spectrum
     Test: gives way to a page opened from the table, and comes back under it (OR-6160)
+
+  @OR-7208 @P3 @direction
+  Scenario: Each renderer interprets a phenomenon in its own language
+    Wanted: Each renderer interprets a phenomenon in its own language: the Spectrum renders fire, fog, rain, heat,
+      magic, darkness and dancing lights as alterations of its own vocabulary (attribute shifts, dithering, lines,
+      pixel displacement, palette drag, vanishing outlines), never a low-resolution copy; mono keeps firelight,
+      embers, droplets and illumination through luminance, contrast, density, texture, movement and persistence | the
+      owner, 2 December (doc/design/direction-2026-12-02-grammar.md)
+    Status: open (2 Dec)
+    How: after OR-7207 finds treatments worth keeping
+    When: the grammar of the interface, filed 2 Dec

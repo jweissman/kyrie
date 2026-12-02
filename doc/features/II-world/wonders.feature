@@ -48,3 +48,29 @@ Feature: Wonders and traps
     Spec: test/marvels.test.ts
     In: wonders and traps
     Test: says what hurt whoever risks a trap: what it did, and the wound
+
+  @OR-7210 @P2 @direction
+  Scenario: The Mathematical Age's great instruments as singularities that exist in the world
+    Wanted: The Mathematical Age's great instruments as singularities that exist in the world: one of each per
+      world, with a history, a location, an identity and an extraordinary relationship to an aspect of existence;
+      distribution to investigate (a core set, a held-back set, standing-plausible discovery, exceptional
+      undertakings); existing whether or not the protagonist finds them, a commoner and a prince learning of them
+      differently; five by Atlas affinity (red force, gold correspondence of events, green matter and transformation,
+      blue the orrery, violet possibility and planes), each a permanent way of perceiving or intervening, not a bonus,
+      some still operating, some intelligences | the owner, 2 December (doc/design/direction-2026-12-02-grammar.md)
+    Status: open (2 Dec)
+    How: design documents first, then one proving instrument
+    When: the grammar of the interface, filed 2 Dec
+
+  @OR-7211 @P2 @direction
+  Scenario: The orrery and a progression of permanent astronomical senses
+    Wanted: The orrery and a progression of permanent astronomical senses: a bronze orrery under the heavens,
+      reusing the sky instrument; senses earned in order (daylight and weather, the calendar, the zodiac and
+      constellations, eclipse prediction, an exceptional orrery's configurations, the singular observatory's
+      extraordinary perception), coherent with the real calendar and sky, each lasting and changing what the
+      protagonist can do (timing a ritual, anticipating a creature); the greatest observatory an ancient intelligence
+      still scanning the heavens, its purpose not answered quickly | the owner, 2 December
+      (doc/design/direction-2026-12-02-grammar.md)
+    Status: open (2 Dec)
+    How: the first proving instrument for OR-7210
+    When: the grammar of the interface, filed 2 Dec

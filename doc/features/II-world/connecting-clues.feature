@@ -11,3 +11,14 @@ Feature: Clues that join places and sources
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Myth & World
       Structure Colliding With Ground Truth: "Mysteries that stay partial until investigated"
     Note: crosses I investigation and III inference
+
+  @OR-7205 @P2 @direction
+  Scenario: Gather your thoughts as the protagonist's intellectual life
+    Wanted: Gather your thoughts as the protagonist's intellectual life: clues that unlock questions and
+      conversations, change the reading of what was found, allow deductions (which may be wrong), reveal undertakings,
+      companions, significance, practical actions, experiments and dangers; clues from far places meaningful together;
+      a learned character perceives a more articulated world (the blue line as a genre); evidence kept apart from
+      certainty | the owner, 2 December (doc/design/direction-2026-12-02-grammar.md)
+    Status: open (2 Dec)
+    How: knowledge as typed facts the engine combines; deductions as acts with grounds; a census of what clues open
+    When: the grammar of the interface, filed 2 Dec

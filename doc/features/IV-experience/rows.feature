@@ -639,3 +639,29 @@ Feature: Rows, lenses and the frame
     Spec: test/first-scene-aims.test.ts
     In: the first scene of every origin
     Test: s0, lost: its four say acts, and no two go one way
+
+  @OR-7201 @P1 @requirement
+  Scenario: One lifecycle of attention and commitment across every instrument and the rows
+    Wanted: One lifecycle of attention and commitment across every instrument and the rows: available, attended,
+      soft-committed, transitioning to focus, focus sustained, committed, consequence presented, next situation
+      available; an animation ending never changes what the engine holds attended, a note appearing never resets an
+      instrument, a recomposition keeps a valid focus, narration never cuts off the previous consequence; rapid acts,
+      changed minds, resizes and interrupted animations held | the owner, 2 December
+      (doc/design/direction-2026-12-02-grammar.md)
+    Status: open (2 Dec)
+    How: a state machine the engine and the page share, held by a model-based spec over random event sequences
+      (sky-1202 begins it)
+    When: the grammar of the interface, filed 2 Dec
+
+  @OR-7204 @P2 @requirement
+  Scenario: A return or reconsider action from the engine's understanding of what the protagonist just did
+    Wanted: A return or reconsider action from the engine's understanding of what the protagonist just did: the
+      fourth foreground action may return: to the previous room, speak to that person again, back to the surrounding
+      situation, buy back what was just sold at its price within a grace period, back outside, back to an instrument's
+      overview, back to the previous creation step, or Gather your thoughts where nothing can be undone; returning,
+      compensating, withdrawing, reconsidering and reversing kept distinct; an impossible return acknowledged, never
+      offered falsely; never a place with no intelligible way on | the owner, 2 December
+      (doc/design/direction-2026-12-02-grammar.md)
+    Status: open (2 Dec)
+    How: the engine keeps the protagonist's recent continuity and offers its return as an ordinary row
+    When: the grammar of the interface, filed 2 Dec

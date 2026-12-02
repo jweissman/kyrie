@@ -33,3 +33,16 @@ Feature: Paintings by terrain, subject, season, weather and light
     Status: deferred (24 Nov)
     How: M22-gamma (doc/architecture/mission-22-gamma/COMMISSION.md); beta prepares only its proving cases
     When: M22-gamma, World
+
+  @OR-7203 @P1 @requirement
+  Scenario: Each page has one coherent material: parchment where it surfaces the encyclopedia, near-black over
+    painting in combat
+    Wanted: Each page has one coherent material: parchment where it surfaces the encyclopedia, near-black over
+      painting in combat: a page that prominently surfaces encyclopedia entries is parchment throughout; never a
+      parchment slab on dark glass; combat is the painted environment with near-black surfaces, legible figures,
+      strong contrast, the Spectrum's combat the reference | the owner, 2 December
+      (doc/design/direction-2026-12-02-grammar.md)
+    Status: open (2 Dec)
+    How: the material an engine hint for the whole page (AGENTS: themes are set globally); a material check spec at
+      1280 and 390
+    When: the grammar of the interface, filed 2 Dec

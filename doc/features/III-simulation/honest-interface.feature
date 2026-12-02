@@ -14,3 +14,15 @@ Feature: A page that shows only what the character may know, uncertainty include
     How: the frame carries the reading as a page hint (an instrument, as the stars are for astronomy), the page drawing
       it in its fixed frame with the emblems it already has; a contact sheet at 1280 and 390
     When: M22-beta, Game
+
+  @OR-7206 @P2 @direction
+  Scenario: Anything that makes a meaningful difference in the engine is observable somewhere
+    Wanted: Anything that makes a meaningful difference in the engine is observable somewhere: dice at five levels
+      of visibility (implicit, acknowledged, revealed, participatory, diagnostic) over the same authoritative check, a
+      participatory roll never rerolled nor its odds changed; the protagonist's entitlement kept apart from privileged
+      knowledge (a secret perception check); relationships, time, knowledge, conditions, abilities and effects each
+      given an intelligible manifestation in narration, an instrument, the Book, a small notification or diagnostics;
+      meaningful, not maximal | the owner, 2 December (doc/design/direction-2026-12-02-grammar.md)
+    Status: open (2 Dec)
+    How: a census of consequential engine operations and where each is observable
+    When: the grammar of the interface, filed 2 Dec

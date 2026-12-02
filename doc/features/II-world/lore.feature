@@ -86,3 +86,14 @@ Feature: Lore, history and the codex
     Status: open (2 Dec)
     How: decided on contact sheets once OR-7170 cuts the sheets
     When: the encyclopedia's emblems, filed 2 Dec
+
+  @OR-7202 @P1 @requirement
+  Scenario: The encyclopedia note stays with the object of attention until attention moves
+    Wanted: The encyclopedia note stays with the object of attention until attention moves: soft committing to
+      something may show its note, which stays until the player directs attention elsewhere; it never flickers with
+      the pointer, an animation or a recomposition, and retains the last meaningful object of attention | the owner, 2
+      December (doc/design/direction-2026-12-02-grammar.md)
+    Status: open (2 Dec)
+    How: the note keyed to the engine's attended object, not to hover; a browser spec through pointer-leave,
+      animation end and recomposition
+    When: the grammar of the interface, filed 2 Dec
