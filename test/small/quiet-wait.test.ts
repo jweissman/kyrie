@@ -25,14 +25,14 @@ const waited = async (step: string) => {
 
 describe('a wait told only as it ends', () => {
   it('leaves the world as the wait told hour by hour does, every hour, and tells the same', async () => {
-    const full = await waited('=60'), quiet = await waited('==60');
+    const full = await waited('=!60'), quiet = await waited('==60');
     expect(quiet.t.journey.watch()).toBe(60);
     expect(quiet.digests).toEqual(full.digests);
     expect(quiet.told).toBe(full.told);
     expect(quiet.t.journey.holds('dead', 't__gaffer')).toBe(true);
   });
   it('narrates its last hour, and only the hours between are left untold', async () => {
-    const full = await waited('=60'), quiet = await waited('==60');
+    const full = await waited('=!60'), quiet = await waited('==60');
     expect(full.t.journey.page).toMatch(/bell is rung/);
     expect(quiet.t.journey.page).not.toMatch(/bell is rung/);
     expect(quiet.told).toMatch(/bell is rung/);
