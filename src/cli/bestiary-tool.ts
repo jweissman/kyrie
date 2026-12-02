@@ -15,6 +15,10 @@ import type { Fighter } from '../model';
 // unmeasured.
 export class BestiaryTool {
   static readonly trials = 12;
+  // The fights a spec reads a kind's share over (test/wild-boar, test/srd-challenge). Over 400, a lone warrior of the
+  // first level beats the wild boar 40% of the time and one of the second 68%, the old boar 94%, the barrow ghoul 57%
+  // and a pair of them 8%; over the measure's twelve the keyed dice (OR-6302) read the boar's 67% and the ghoul's 42%.
+  static readonly measured = 200;
   static readonly levels = [1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20];
   static readonly packs = [2, 3, 4, 6, 8];
   static async main(args: string[]): Promise<number> {
@@ -59,10 +63,11 @@ export class BestiaryTool {
     }
     return this.levels.find(l => this.won(kind, level, { warrior: l, foes: 1 }) >= 0.5) ?? 24;
   }
-  // How often a warrior of a level beats so many of the kind.
-  static won(kind: string, level: number, at: { warrior: number; foes: number }): number {
+  // How often a warrior of a level beats so many of the kind, over so many fights (the measure's twelve; a spec that
+  // reads a share near its line reads more: twelve fall on the wrong side of a half too often to hold a claim).
+  static won(kind: string, level: number, at: { warrior: number; foes: number }, trials = this.trials): number {
     let wins = 0;
-    for (let t = 0; t < this.trials; t++) {
+    for (let t = 0; t < trials; t++) {
       const seed = `${kind}:${level}:${at.warrior}:${at.foes}:${t}`;
       const hero = this.made('hero', { classId: 'warrior', raceId: 'human', level: at.warrior }, 'fighters', seed);
       const foes = Array.from({ length: at.foes }, (_, i) => this.made(`foe${i}`, { raceId: kind, level }, 'goblins', seed));
@@ -73,7 +78,7 @@ export class BestiaryTool {
       const fled = battle.events.findLast(e => e.type === 'end');
       if (battle.state.outcome === 'fighters' || (fled?.type === 'end' && fled.fled?.team === 'goblins')) { wins++; }
     }
-    return wins / this.trials;
+    return wins / trials;
   }
   private static made(id: string, context: Record<string, unknown>, team: Fighter['team'], seed: string): Fighter {
     return CombatProjection.fighter(ItemCatalog.canon,
