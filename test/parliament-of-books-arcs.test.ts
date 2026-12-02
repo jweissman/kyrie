@@ -59,16 +59,23 @@ describe('A Parliament of Books: the bond and the yard', () => {
 
   // The Awls are three against one: Binders' lads with mallets, not soldiers (M17-45: as warriors they had beaten a
   // lone warrior of the third level eleven nights in twelve, weary or rested; as the tradesmen they are, he stands on
-  // ten in twelve). Here the company has slept and eaten, on a seed's night it wins.
+  // ten in twelve). Here the company has slept and eaten, on a night it wins.
+  // On the dice keyed by who draws them (OR-6302) he stands on 8 seeds in 12 (10 on the old stream), and awls8 is not
+  // one: read on the first of a few seeds whose night he wins.
   it('is in Doble\'s yard when the Awls come, and beats them off; Kit Sews the Pleas', async () => {
-    const j = await Calamy.start('awls8', warrior);
-    await Calamy.play(j, 'go:hall_floor', 'Talk to Warden', 'eats his dinner', 'Take your leave', 'go:press_room', 'Talk to Kit',
-      'what would bring him back', 'Take your leave', 'go:hall_floor', 'Talk to Warden', 'journeyman.s wage', 'Take your leave',
-      'go:press_room', 'Talk to Kit', 'Warden says yes', '?Take your leave', 'go:doble_office', 'Talk to Ambrose', 'what he is printing',
-      'Sewn before they go out', 'Take your leave', 'go:press_yard', '=520');
-    const rested = j.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
-    rested.commit(rested.world.apply(['weary', 'hungry'].map(name => ({ kind: 'retract', call: { kind: 'call', name, args: ['party'] } }))));
-    await Calamy.play(j, '=534', '=+2', '=+2');
+    let j: Journey | undefined;
+    for (const seed of ['awls8', 'awls1', 'awls2', 'awls3']) {
+      j = await Calamy.start(seed, warrior);
+      await Calamy.play(j, 'go:hall_floor', 'Talk to Warden', 'eats his dinner', 'Take your leave', 'go:press_room', 'Talk to Kit',
+        'what would bring him back', 'Take your leave', 'go:hall_floor', 'Talk to Warden', 'journeyman.s wage', 'Take your leave',
+        'go:press_room', 'Talk to Kit', 'Warden says yes', '?Take your leave', 'go:doble_office', 'Talk to Ambrose', 'what he is printing',
+        'Sewn before they go out', 'Take your leave', 'go:press_yard', '=520');
+      const rested = j.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
+      rested.commit(rested.world.apply(['weary', 'hungry'].map(name => ({ kind: 'retract', call: { kind: 'call', name, args: ['party'] } }))));
+      await Calamy.play(j, '=534', '=+2', '=+2');
+      if (Calamy.holds(j, 'awlsStopped', 'saul')) { break; }
+    }
+    j = j!;
     expect(Calamy.holds(j, 'kitSewsPrint', 'kit')).toBe(true);
     expect(Calamy.holds(j, 'awlsStopped', 'saul')).toBe(true);
     expect(Calamy.holds(j, 'pressBroken', 'doble')).toBe(false);

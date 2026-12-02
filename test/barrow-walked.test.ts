@@ -3,6 +3,7 @@ import { RunnerOffer } from '../src/cli/runner-offer';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { ModuleWriter } from 'kyr-lang';
+import type { CreatureStore } from '../src/creature-store';
 
 // The forewarning, played (Sprint 3, S3-R3; the audit of 19 November found S2-4's pin carried the company past the
 // halls, and its unwarned company passed the king with the jar too, so what the forewarning changed was never
@@ -73,6 +74,14 @@ class Walk {
   }
   // From the gallery through the king's door, its seal-stone broken, to the king's hall.
   async on(): Promise<Said> {
+    // Whole at the king's door: what the forewarning changes is the subject, not the fights on the way, which on the
+    // old stream left Wenna at 3 hit points and Carlin at 1 after it, and on the dice keyed by who draws them
+    // (OR-6302) left both down there.
+    const store = (this.r.session.campaign as unknown as { creatures: CreatureStore }).creatures;
+    const lease = store.acquire([...this.party]);
+    try {
+      lease.creatures.forEach(c => { c.state.hp = c.base.maxHp; }); lease.commit(lease.creatures);
+    } finally { lease.release(); }
     await this.to(`${halls}_kings_door`);
     // The torch burns out on the longer way down (the gallery's fight as well as the hall's, since OR-1234): what else
     // the company carries is lit.

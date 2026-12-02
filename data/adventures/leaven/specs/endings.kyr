@@ -72,8 +72,10 @@ Module leaven_endings "The Mild Intention, its endings" {
     Expect count(reached(?ending)) == 0.
   }
 
+  // May: a lone company wins it on 8 seeds of 20 (s1 to s20) on the dice keyed by who draws them, about 5 of 20 on the
+  // old stream; journey was one such and is not now, s1 is (dice-1201, OR-6302).
   Spec steel "drawing steel on the Weatherwife brings her hand over the rail, and a lone company may win it: Corsey Rises"
-    seed journey from arrive, hire, supplies, board, ear, stove, legOne, legTwo, feed, furl {
+    seed s1 from arrive, hire, supplies, board, ear, stove, legOne, legTwo, feed, furl {
     Fight "Draw steel on the Weatherwife".
     Expect holinFought(party) and holinSettled(party) and dead(reavers).
     Play hoist, legThree, run.

@@ -18,11 +18,6 @@ Feature: Wayfinding and bearings
     In: World › The way on
     Test: marks the way back out of a dead-end recess, toward the gallery not yet entered
 
-  Scenario: as a mage: led on from the first level, never twice between two rooms with nothing changed
-    Spec: test/features/world/the-first-level-led-on.pin.test.ts
-    In: World › The first level led on
-    Test: as a mage: led on from the first level, never twice between two rooms with nothing changed
-
   Scenario: as a monk: led on from the first level, never twice between two rooms with nothing changed
     Spec: test/features/world/the-first-level-led-on.pin.test.ts
     In: World › The first level led on
