@@ -20,7 +20,7 @@ const fields = {
     'ends', 'unheld', 'perAmount'],
   trait: ['name', 'category', 'description', 'modifiers', 'requires', 'perks', 'excludes', 'spellAccess', 'grants',
     'omits', 'unsupported', 'source', 'skills', 'automaticChecks', 'discipline', 'checks', 'reach',
-    'tongue'],
+    'tongue', 'perk'],
   item: ['name', 'category', 'description', 'value', 'slot', 'use', 'casterLevel', 'modifiers', 'weapon', 'armor',
     'hooks', 'fuel', 'charges', 'grants', 'unsupported', 'source', 'tool', 'aids', 'omits', 'rank', 'portrait', 'points',
     'tier', 'drops', 'charm',

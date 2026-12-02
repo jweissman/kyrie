@@ -98,11 +98,11 @@ describe('a level gained', () => {
     const back = CombatProjection.creature(CombatProjection.fighter(ItemCatalog.canon, elen, 'fighters'), elen);
     expect(back.state.advances).toEqual(elen.state.advances);
   });
-  it('gives a point of any quality, and a specialist caster a spell of its tradition it can cast', () => {
+  it('gives a point of any quality, a perk, and a specialist caster a spell of its tradition it can cast', () => {
     const ivo = new Content('levels').createCreature(ItemCatalog.canon, 'ivo', { raceId: 'human', classId: 'mage', traits: ['evoker'] });
     ivo.state.experience = 1000;
     Advancement.train(ivo, 'seed');
-    expect([ivo.base.level, ivo.state.advances]).toEqual([2, { qualities: 1, spells: 1 }]);
+    expect([ivo.base.level, ivo.state.advances]).toEqual([2, { qualities: 1, spells: 1, perks: 1 }]);
     // At level 2 a mage casts first-level spells: those are what it may learn, less what it knows.
     const offered = Advancement.learnable(ivo);
     expect(offered.length).toBeGreaterThan(0);
@@ -112,13 +112,13 @@ describe('a level gained', () => {
     Advancement.improve(ivo, 'intelligence');
     Advancement.learn(ivo, offered[0]!);
     expect([ivo.base.intelligence, ivo.state.learnedAbilities, ivo.state.advances]).toEqual([before + 1, [offered[0]!],
-      { qualities: 0, spells: 0 }]);
+      { qualities: 0, spells: 0, perks: 1 }]);
     expect(() => Advancement.improve(ivo, 'strength')).toThrow();
     // A warrior takes the point, and no spell.
     const bran = new Content('levels').createCreature(ItemCatalog.canon, 'bran', { raceId: 'human', classId: 'warrior' });
     bran.state.experience = 1000;
     Advancement.train(bran, 'seed');
-    expect(bran.state.advances).toEqual({ qualities: 1, spells: 0 });
+    expect(bran.state.advances).toEqual({ qualities: 1, spells: 0, perks: 1 });
   });
   it('is spent from the company: after a night at the Oar, the mage raises Intelligence and learns a spell', async () => {
     const companies = (await import('../data/campaigns/companies.json')).default;

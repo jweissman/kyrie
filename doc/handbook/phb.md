@@ -2746,6 +2746,314 @@ Skilled in lockwork and mathematics.
 
 > Thinks number and pattern through to proof: +1 intelligence, Lockwork and Mathematics. Mathematical checks succeed by proof; unseen properties and safe operation still require evidence.
 
+#### Mighty
+
+*Kyr · perk trait* · `trait:mighty`
+
+Strength +1.
+
+> Stronger than they look: +1 strength.
+
+#### Light-footed
+
+*Kyr · perk trait* · `trait:light_footed`
+
+Dexterity +1.
+
+> Quick in the hands and on the feet: +1 dexterity.
+
+#### Hale
+
+*Kyr · perk trait* · `trait:hale`
+
+Constitution +1.
+
+> Shrugs off cold, hunger and hurt: +1 constitution.
+
+#### Studious
+
+*Kyr · perk trait* · `trait:studious`
+
+Intelligence +1.
+
+> Learns what is put in front of them: +1 intelligence.
+
+#### Shrewd
+
+*Kyr · perk trait* · `trait:shrewd`
+
+Wisdom +1.
+
+> Weighs people and chances well: +1 wisdom.
+
+#### Winning
+
+*Kyr · perk trait* · `trait:winning`
+
+Charisma +1.
+
+> People like them, and listen: +1 charisma.
+
+#### Slight
+
+*Kyr · perk trait* · `trait:slight`
+
+Strength −1, Dexterity +1.
+
+> Small and light, and hard to see: −1 strength, +1 dexterity, Stealth +2.
+
+#### Heavy-handed
+
+*Kyr · perk trait* · `trait:heavy_handed`
+
+Dexterity −1, Strength +1.
+
+> All weight and no finesse: −1 dexterity, +1 strength, Brawn +2.
+
+#### Bookish
+
+*Kyr · perk trait* · `trait:bookish`
+
+Constitution −1, Intelligence +1.
+
+> Indoors too long: −1 constitution, +1 intelligence, Lore +2.
+
+#### Unlettered
+
+*Kyr · perk trait* · `trait:unlettered`
+
++2 to fortitude saves, Intelligence −1, Constitution +1.
+
+> Never learned their letters, and never needed them: −1 intelligence, +1 constitution, Fortitude +2.
+
+#### Headstrong
+
+*Kyr · perk trait* · `trait:headstrong`
+
++3 initiative, Wisdom −1.
+
+> First in, and seldom sorry: −1 wisdom, +3 initiative.
+
+#### Taciturn
+
+*Kyr · perk trait* · `trait:taciturn`
+
+Charisma −1, Wisdom +1.
+
+> Says little and misses less: −1 charisma, +1 wisdom, Insight +2.
+
+#### Omen-reader
+
+*Kyr · perk trait* · `trait:omen_reader`
+
+> Reads what is coming in small things: Insight +2, Rites +2.
+
+#### Searcher
+
+*Kyr · perk trait* · `trait:searcher`
+
+Searcher: +2 to searching.
+
+> Finds what was put away: +2 to searching, Lore +1.
+
+#### Watchful
+
+*Kyr · perk trait* · `trait:watchful`
+
++1 initiative, +1 against what can be dodged.
+
+> Never quite surprised: +1 initiative, Reflex +1.
+
+#### Appraiser
+
+*Kyr · perk trait* · `trait:appraiser`
+
+> Sees what a bargain hides: Persuasion +2, Deception +1.
+
+#### Pattern-seer
+
+*Kyr · perk trait* · `trait:pattern_seer`
+
+> Sees the order in a mechanism: Mathematics +2, Lockwork +1.
+
+#### Axe focus
+
+*Kyr · perk trait* · `trait:focus_axe`
+
+Axe focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Blade focus
+
+*Kyr · perk trait* · `trait:focus_blade`
+
+Blade focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Bow focus
+
+*Kyr · perk trait* · `trait:focus_bow`
+
+Bow focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Club focus
+
+*Kyr · perk trait* · `trait:focus_club`
+
+Club focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Crossbow focus
+
+*Kyr · perk trait* · `trait:focus_crossbow`
+
+Crossbow focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Dart focus
+
+*Kyr · perk trait* · `trait:focus_dart`
+
+Dart focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Flail focus
+
+*Kyr · perk trait* · `trait:focus_flail`
+
+Flail focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Javelin focus
+
+*Kyr · perk trait* · `trait:focus_javelin`
+
+Javelin focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Mace focus
+
+*Kyr · perk trait* · `trait:focus_mace`
+
+Mace focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Morningstar focus
+
+*Kyr · perk trait* · `trait:focus_morningstar`
+
+Morningstar focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Pick focus
+
+*Kyr · perk trait* · `trait:focus_pick`
+
+Pick focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Polearm focus
+
+*Kyr · perk trait* · `trait:focus_polearm`
+
+Polearm focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Shuriken focus
+
+*Kyr · perk trait* · `trait:focus_shuriken`
+
+Shuriken focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Sling focus
+
+*Kyr · perk trait* · `trait:focus_sling`
+
+Sling focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Spear focus
+
+*Kyr · perk trait* · `trait:focus_spear`
+
+Spear focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Staff focus
+
+*Kyr · perk trait* · `trait:focus_staff`
+
+Staff focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Trident focus
+
+*Kyr · perk trait* · `trait:focus_trident`
+
+Trident focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Warhammer focus
+
+*Kyr · perk trait* · `trait:focus_warhammer`
+
+Warhammer focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Whip focus
+
+*Kyr · perk trait* · `trait:focus_whip`
+
+Whip focus: +1 to hit, with a  weapon.
+
+> Practised with one kind of weapon: +1 to hit with it.
+
+#### Cloth guard
+
+*Kyr · perk trait* · `trait:guard_cloth`
+
+> Practised in one kind of armour: +1 to armour class in it.
+
+#### Leather guard
+
+*Kyr · perk trait* · `trait:guard_leather`
+
+> Practised in one kind of armour: +1 to armour class in it.
+
+#### Metal guard
+
+*Kyr · perk trait* · `trait:guard_metal`
+
+> Practised in one kind of armour: +1 to armour class in it.
+
+#### Howdy, Sheriff
+
+*Kyr · perk trait* · `trait:howdy_sheriff`
+
+Howdy, Sheriff: +2 to searching.
+
+> The law where there is little of it, and an eye for who broke it: Lore +2, +2 to searching, Intimidation +1.
+
 ## Company formations
 
 A company whose three members are of the named callings, or the named ancestries, is recognised as a formation when it sets out. Every member holds it for good. Each named calling or ancestry is needed as many times as it is named.

@@ -180,7 +180,7 @@ export class FieldUse {
       const c = lease.creatures[0]!;
       if (name === 'improve') { Advancement.improve(c, choice as Attribute); } else if (name === 'feat') {
         Advancement.feat(c, choice);
-      } else if (name === 'school') { Advancement.school(store.catalog, c, choice); } else if (name === 'tutor') {
+      } else if (name === 'perk') { Advancement.perk(c, choice); } else if (name === 'school') { Advancement.school(store.catalog, c, choice); } else if (name === 'tutor') {
         if (!Advancement.tutor(store.catalog, c, choice)) { return []; }
       } else if (name === 'teach') {
         if (!Advancement.teach(c, choice)) { return []; }
@@ -189,7 +189,7 @@ export class FieldUse {
       // A skill taken up is said by the command's own result ("Tamsin takes up Climbing."), not again as a gain.
       if (name === 'school' || name === 'tutor') { return []; }
       const what = name === 'improve' ? `${choice.charAt(0).toUpperCase()}${choice.slice(1)} is now ${c.base[choice as Attribute]}`
-        : name === 'feat' ? `${Traits.of(choice)?.name ?? choice} taken up`
+        : name === 'feat' || name === 'perk' ? `${Traits.of(choice)?.name ?? choice} taken up`
           : `${Content.abilities.find(a => a.id === choice)?.name ?? choice} learned`;
       return [{ type: 'gain', turn: 0, actor: member, target: member, detail: what }];
     } finally { lease.release(); }
