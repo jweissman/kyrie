@@ -15,7 +15,7 @@ export interface DrawnFace {
 }
 // Who is offered a card at the making, and how it is drawn (the owner, 1 December: "Tarot cards are not for every
 // character … a mystical background may draw an ordinary Major Arcana card if they want one … a forbidden card only
-// after a 'difficult' choice … in a clean picker"; the perks' design, perkdesign-1201, the Major Arcana):
+// after a 'difficult' choice … in a clean picker"; doc/design/direction-2026-12-01-perks.md, the Major Arcana):
 // - a life is mystical when its calling is an arcane caster's or its trade is magical, by the catalog's flag
 //   (`mystical`), never inferred from a name: it draws among the Major Arcana, and may set the cards aside;
 // - a life holds a difficult choice when an entry it chose says so (`difficult`: a people, a standing, a way, a kind

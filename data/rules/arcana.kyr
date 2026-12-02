@@ -8,7 +8,7 @@ Module world_arcana "The arcana: cards that are charms" {
   Initially Assert arcanum(masked_heart). Initially Assert arcanum(horned_bride). Initially Assert arcanum(bonfire).
   Initially Assert arcanum(aphrodite). Initially Assert arcanum(winter).
   Initially Assert arcanum(the_fool).
-  // The rest of the twenty-two Major Arcana (the perks' design, perkdesign-1201): cards as the Fool is, each its
+  // The rest of the twenty-two Major Arcana (doc/design/direction-2026-12-01-perks.md): cards as the Fool is, each its
   // gift and its binding drawback below where built (the catalog's charm.arcanum names the row a half waits on).
   Initially Assert arcanum(arcanum_magician). Initially Assert arcanum(arcanum_priestess).
   Initially Assert arcanum(arcanum_empress). Initially Assert arcanum(arcanum_emperor).
@@ -232,7 +232,7 @@ Module world_arcana "The arcana: cards that are charms" {
   Rule winter_wakeful when company(?c) and holding(?c, winter) and weary(?c) {
     Retract weary(?c). Set lastSlept(?c) to watch(clock).
   }
-  // ---- The Major Arcana (the perks' design, perkdesign-1201, the Major Arcana): each card carried gives a gift
+  // ---- The Major Arcana (doc/design/direction-2026-12-01-perks.md, the Major Arcana): each card carried gives a gift
   // that is a new verb or a perception, and binds its holder with a drawback that is a rule of the life while it is
   // held, never a number. Only the cards whose two halves are both written here are dealt at the making (CardDraw);
   // the rest wait on the rows the catalog names (charm.arcanum.unbuilt).

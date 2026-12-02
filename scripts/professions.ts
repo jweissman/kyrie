@@ -21,7 +21,7 @@ class Professions {
     const kinds = (JSON.parse(readFileSync('data/catalog/backgrounds.json', 'utf8')) as
       { backgroundKind: { groups: Record<string, string[]> } }).backgroundKind.groups;
     // The flags written by hand on a profession (the Major Arcana's draw: mystical, and difficult with its why;
-    // the perks' design, perkdesign-1201), kept as they were when the census writes it again.
+    // doc/design/direction-2026-12-01-perks.md), kept as they were when the census writes it again.
     const kept = (JSON.parse(readFileSync('data/catalog/professions.json', 'utf8')) as
       { professions: Record<string, { mystical?: true; difficult?: string }> }).professions;
     const out: Record<string, unknown> = {};

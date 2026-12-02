@@ -3,7 +3,7 @@ import { Tiny } from '../../support/tiny';
 import type { Creature } from '../../../src/creature';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › The Major Arcana (the owner and the
-// lead, 1 December; the perks' design, perkdesign-1201, the Major Arcana; register OR-6087). Each card carried
+// lead, 1 December; doc/design/direction-2026-12-01-perks.md, the Major Arcana; register OR-6087). Each card carried
 // gives a gift that is a new verb or a perception, and binds its holder with a drawback that is a rule of the life
 // while it is held, never a number: both are Kyr's (data/rules/arcana.kyr), and only a card whose two halves hold is
 // dealt at the making (CardDraw). Five of them proved here, each against the same fragment without it, on the arcana's

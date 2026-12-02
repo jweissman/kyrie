@@ -1,5 +1,5 @@
 // The perks (OR-6090; the owner, 1 December: "perks are a reverse map of what's implemented"; Mercy's Perk form,
-// packages/kyr-lang/src/Mercy.ohm; the perk design, perkdesign-1201). Each is what a character may
+// packages/kyr-lang/src/Mercy.ohm; doc/design/direction-2026-12-01-perks.md). Each is what a character may
 // take that changes what they can do: its tier (micro, minor, major, legendary, legend: a budget, not a strength), its
 // kind (boost, trade-off, rule, grant, lens), its glyph (a major's and above: an emblem of data/paintings/emblems.json,
 // no two perks the same), when it is offered, and its effects. Its Atlas colour is never written here: the rules read it

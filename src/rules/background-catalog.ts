@@ -10,7 +10,7 @@ export interface KindMeaning {
   // of the kind is, in a sentence: creation and the handbook say the same (OR-88, OR-90).
   asks?: string; life?: string;
   // Whether a life of the kind is a difficult choice, and why in a few words (the margins: "life on the margins"),
-  // which opens the forbidden Arcana to creation's draw (CardDraw; the perks' design, perkdesign-1201).
+  // which opens the forbidden Arcana to creation's draw (CardDraw; doc/design/direction-2026-12-01-perks.md).
   difficult?: string;
 }
 // Where one background differs from its kind. A list given here replaces the kind's.
