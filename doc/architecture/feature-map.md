@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 603 pins (572 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1016 live rows, 313 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 603 pins (572 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1017 live rows, 314 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1641,7 +1641,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ keeps where the company stands, the hour and what it has done, across a save
   - requirement PR-02 P2: R6: durable command aliases and step-scoped digests for kept transcripts
   - direction OR-4005 P3: Saves carry the compiled module rather than chiefly state (Finding F: a 2.8 MB checkpoint, 1.6 MB…
-- **Start-up and loading** · represented · 6 met · 18 wanted · 8 defects
+- **Start-up and loading** · represented · 6 met · 18 wanted · 9 defects
   - ✓ keeps the game once, however many legs it goes
   - requirement OR-126 P1: The first fifteen seconds as four clicks in about 4 s: new game, accept the world, generate a…
   - requirement OR-137 P1: The start itself to about a second, and kept: restored across loads rather than drawn again (9-17…
