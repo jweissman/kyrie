@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 477,
+    "kyr": 479,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 415,
+      "kyr": 417,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -16013,6 +16013,20 @@
   {
    "id": "rule:care.field_spell",
    "title": "field spell",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-care"
+  },
+  {
+   "id": "rule:care.woundsBound",
+   "title": "woundsBound, bindingTried",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-care"
+  },
+  {
+   "id": "rule:care.bind_wounds",
+   "title": "bind wounds",
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-care"
