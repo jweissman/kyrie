@@ -27,7 +27,11 @@ export interface Reach {
 // what was written). It goes by what the page offers, as a player does: talks to everyone it meets and asks them
 // everything it can, takes every way, tries everything the adventure offers to do but a fight, goes round again when
 // nothing is new, and waits an hour when there is nowhere it has not been lately. It does not buy, fight or pick a
-// quarrel; what it reaches is a floor, not a ceiling, of what play can reach.
+// quarrel; what it reaches is a floor, not a ceiling, of what play can reach. Bounded (Bounds), it keeps to one
+// installation's rooms and acts, as a company come into a placed adventure by its way in plays it, and stops once
+// what it was sent for holds (an ending reached: test/support/adventure-census).
+// idle: the hours it may wait with nothing new before it stops (a day, where its steps would be spent waiting).
+export interface Bounds { within: string; until: () => boolean; idle?: number }
 export class Curious {
   static readonly refusing = /^(attack|engage|ambush|assail|drop|set_down|prepare|unequip|equip|douse|steal|threaten)/;
   private readonly talked = new Map<string, number>();
@@ -38,7 +42,8 @@ export class Curious {
     actsOffered: new Set(), actsTaken: new Set(), observed: new Set(), trade: new Map(), buyers: new Map(),
     mute: new Set(), spoken: new Set(), crowd: new Map(), idle: 0, steps: 0, closed: [] };
   // avoid: the choices that closed the book on an earlier try, not taken again; reach: an earlier try's, added to.
-  constructor(private readonly j: Journey, private readonly avoid = new Set<string>(), reach?: Reach) {
+  constructor(private readonly j: Journey, private readonly avoid = new Set<string>(), reach?: Reach,
+    private readonly bounds?: Bounds) {
     if (reach) { this.reach = reach; }
     this.ops = new Map(j.campaign.world.module.actions.map(a => [a.id, a]));
   }
@@ -48,6 +53,8 @@ export class Curious {
   async play(steps: number): Promise<Reach> {
     for (let i = 0; i < steps && this.j.campaign.running; i++) {
       this.record();
+      if (this.bounds?.until()) { this.reach.ended = 'what it was sent for holds'; break; }
+      if (this.reach.idle >= (this.bounds?.idle ?? Infinity)) { this.reach.ended = `nothing new in ${this.reach.idle} hours`; break; }
       const pick = this.choose();
       if (!pick) { this.reach.ended = 'nothing to do'; break; }
       this.reach.steps++;
@@ -89,9 +96,17 @@ export class Curious {
   // The last choice taken, which closed the book: not to be taken on the next try.
   get closer(): string | undefined { return this.j.campaign.running ? undefined : this.j.taken.at(-1)?.command; }
   private choose(): Offered | undefined {
-    const all = this.j.choices().filter(c => !this.avoid.has(c.command));
+    const all = this.j.choices().filter(c => !this.avoid.has(c.command) && this.inside(c));
     return this.converse(all) ?? this.greet(all) ?? this.attempt(all) ?? this.wander(all)
       ?? (this.reach.idle++, all.find(c => c.command === 'wait_hour'));
+  }
+  // Within its bounds: a way only to a room of the installation, an act only of it (talk and waiting anywhere).
+  private inside(c: Offered): boolean {
+    if (!this.bounds) { return true; }
+    const within = this.bounds.within;
+    if (/^(go|travel)\(/.test(c.command)) { return c.command.replace(/\)$/, '').split(',').at(-1)!.startsWith(within); }
+    const op = this.op(c);
+    return !op || op.speaker !== undefined || !op.id.includes('__') || op.id.startsWith(within);
   }
   // In talk: the next thing not yet asked, else leave.
   private converse(all: Offered[]): Offered | undefined {
@@ -126,7 +141,7 @@ export class Curious {
     if (fresh) { return fresh; }
     const w = this.j.campaign.world, here = w.one('at', this.j.campaign.playerActor ?? 'party')!;
     const unseen = w.module.entities.filter(e => e.type === 'place' && e.space?.kind === 'room'
-      && !this.reach.rooms.has(e.id)).map(e => e.id);
+      && !this.reach.rooms.has(e.id) && (!this.bounds || e.id.startsWith(this.bounds.within))).map(e => e.id);
     const again = [...this.been.entries()].filter(([p]) => p !== here).sort((a, b) => a[1] - b[1]).map(([p]) => p);
     for (const list of [unseen, this.reach.idle % 2 ? again.slice(0, 6) : []]) {
       const first = this.toward(all, here, list);

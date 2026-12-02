@@ -949,6 +949,31 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into skirl by its sign on the green
 
+  Scenario: enters and ends every adventure the census does not name, and still finds each it names as it was
+    Spec: test/adventures-played-census-1.test.ts
+    In: every adventure played from its lead (1 of 4)
+    Test: enters and ends every adventure the census does not name, and still finds each it names as it was
+
+  Scenario: enters and ends every adventure the census does not name, and still finds each it names as it was
+    Spec: test/adventures-played-census-2.test.ts
+    In: every adventure played from its lead (2 of 4)
+    Test: enters and ends every adventure the census does not name, and still finds each it names as it was
+
+  Scenario: enters and ends every adventure the census does not name, and still finds each it names as it was
+    Spec: test/adventures-played-census-3.test.ts
+    In: every adventure played from its lead (3 of 4)
+    Test: enters and ends every adventure the census does not name, and still finds each it names as it was
+
+  Scenario: enters and ends every adventure the census does not name, and still finds each it names as it was
+    Spec: test/adventures-played-census-4.test.ts
+    In: every adventure played from its lead (4 of 4)
+    Test: enters and ends every adventure the census does not name, and still finds each it names as it was
+
+  Scenario: counts every led province, and its counts are what its stalls leave
+    Spec: test/small/adventures-played-held.test.ts
+    In: the adventures played census, held
+    Test: counts every led province, and its counts are what its stalls leave
+
   @OR-6021 @P3 @requirement
   Scenario: The Night of the Glassfall's thin parts (doc/adventures/glassfall/friction.md)
     Wanted: The Night of the Glassfall's thin parts: no approach to the Fall but the clock (everything done in the first

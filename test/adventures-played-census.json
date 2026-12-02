@@ -1,0 +1,183 @@
+{
+ "about": "The adventures played census's ratchet (test/support/adventure-census; test/adventures-played-census-1…4 play it, test/small/adventures-played-held reads it whole): of every province the first town leads to, how many a life led by its lead enters and how many it plays from the way in to one of its endings; each it does not end named with its row in doc/architecture/bugs.md and its stall as last read. The counts only rise: one mended comes off the list, and its count goes up.",
+ "adventures": 58,
+ "entered": 58,
+ "ended": 23,
+ "stalls": {
+  "calamy": {
+   "row": "OR-7250",
+   "entered": true,
+   "stall": "steps at coddy_hut (Take your leave | Make much of Coddy's dog | Attack | To the mudbank under the mills | a longsword: Set down here)"
+  },
+  "corrow": {
+   "row": "OR-7240",
+   "entered": true,
+   "stall": "steps at lowest_gallery (To the Fourth Gate | Down to the third Forge gallery | Wenna: light a torch | Wenna: light a candle | a longsword: Set down here)"
+  },
+  "gaunt": {
+   "row": "OR-7236",
+   "entered": true,
+   "stall": "steps at house_place (Let him make his own way | Talk to Ninian Hern | Ask Hern again what a borrowed sentence teaches a king | Ask Hern again why he is walking to his own trial | Ask Hern again what penance it was that he)"
+  },
+  "ghessil": {
+   "row": "OR-7258",
+   "entered": true,
+   "stall": "steps at no_gate (To the House of the Waiting | To the market road | To the Shift Market | To the Weirs | a longsword: Set down here)"
+  },
+  "goingbank": {
+   "row": "OR-7255",
+   "entered": true,
+   "stall": "nothing new in 72 hours at road (To the windlass and toll-board | To the way into the Gape country | Lie back and watch the sky | a longsword: Set down here | chain mail: Set down here)"
+  },
+  "hessel": {
+   "row": "OR-7230",
+   "entered": true,
+   "stall": "steps at twiss_parlour (Let her make her own way | Talk to Mopsa Gedge | Ask Mopsa again how one apologises to Mr Twiss | Ask Mopsa again about the Delve Cut and the three canals | Talk to Mr Septimus Twiss)"
+  },
+  "hexworth": {
+   "row": "OR-7229",
+   "entered": true,
+   "stall": "nothing new in 72 hours at approach (To the square | To the way into the Hexworth country | a longsword: Set down here | chain mail: Set down here | a torch: Light)"
+  },
+  "hollins": {
+   "row": "OR-7238",
+   "entered": true,
+   "stall": "steps at skirting (To the Bell Walk | To the Button Market | To the Hall floor | To the Hearth | To the keyboard of the piano)"
+  },
+  "hume": {
+   "row": "OR-7243",
+   "entered": true,
+   "stall": "steps at drove_end (To the lane to Larkhill | To Smoke End | To the way into the Wold of Hume | a longsword: Set down here | chain mail: Set down here)"
+  },
+  "larum": {
+   "row": "OR-7239",
+   "entered": true,
+   "stall": "steps at march_road (To Larum street | To the way into Larum and the Pass | Make camp for the night | a longsword: Set down here | chain mail: Set down here)"
+  },
+  "leaven": {
+   "row": "OR-7247",
+   "entered": true,
+   "stall": "nothing new in 72 hours at road (To the sloop-quay | To the Corsey quay | To the way into the Ullamar country | Lie back and watch the sky | a longsword: Set down here)"
+  },
+  "longman": {
+   "row": "OR-7248",
+   "entered": true,
+   "stall": "nothing new in 72 hours at road_end (To Merrow green | To the way into Merrowdale | Lie back and watch the sky | a longsword: Set down here | chain mail: Set down here)"
+  },
+  "lowwater": {
+   "row": "OR-7235",
+   "entered": true,
+   "stall": "steps at rim_road (To the head of the Stair | To the way into the Bowl of Ammerlin | a longsword: Set down here | chain mail: Set down here | a torch: Light)"
+  },
+  "lull": {
+   "row": "OR-7249",
+   "entered": true,
+   "stall": "steps at green (Take your leave | Ask Quick Nan again how she can sell in the Lull | Carry Quick Nan's tray through the morning on the Green, for a third of the take | Talk to Gurney | Talk to the people of Linger)"
+  },
+  "muster": {
+   "row": "OR-7227",
+   "entered": true,
+   "stall": "the book closed at Day 6, 1:46 p.m. at octavius_hall"
+  },
+  "overexall": {
+   "row": "OR-7233",
+   "entered": true,
+   "stall": "steps at bell_chamber (To the jaw-ledge | Out to the foot of the steeple | Search here | a longsword: Set down here | chain mail: Set down here)"
+  },
+  "pellam": {
+   "row": "OR-7246",
+   "entered": true,
+   "stall": "steps at north_road (To the North Bar | To the way into Pellam on the Lisk | Make camp and sleep | a longsword: Set down here | chain mail: Set down here)"
+  },
+  "pentrice": {
+   "row": "OR-7259",
+   "entered": true,
+   "stall": "steps at moon_loft (Talk to Absalom Gosse | Give a parcel in oilcloth | Ask Gosse again what the Trial has taught the next king | Ask Gosse again about the Patent | Ask Gosse again about the last time he played in Pentri)"
+  },
+  "pitchpass": {
+   "row": "OR-7231",
+   "entered": true,
+   "stall": "nothing new in 72 hours at road (To the yard of the Mule and Mirror | To the way into the Organ Stair | Lie back and watch the sky | a longsword: Set down here | chain mail: Set down here)"
+  },
+  "quittance": {
+   "row": "OR-7237",
+   "entered": true,
+   "stall": "steps at guild_hall (Take your leave | Ask Ianthe about the roofs | Ask Ianthe about the Pargeters' flue | Talk to Mr Tinniswood | Ask Mr Tinniswood about the Pargeters' survey)"
+  },
+  "raingourd": {
+   "row": "OR-7241",
+   "entered": true,
+   "stall": "nothing new in 72 hours at headland (To the waterfront at Palla | To the way into Lantana Cay | a longsword: Set down here | chain mail: Set down here | a torch: Light)"
+  },
+  "romance": {
+   "row": "OR-7256",
+   "entered": true,
+   "stall": "nothing new in 72 hours at rose_road (Talk to Maelin Vale | Talk to the three prisoners | To the bridge of swords | To the way into the Summermark | Lie back and watch the sky)"
+  },
+  "sennet": {
+   "row": "OR-7227",
+   "entered": true,
+   "stall": "the book closed at Day 2, 8:58 a.m. at lists"
+  },
+  "skeel": {
+   "row": "OR-7254",
+   "entered": true,
+   "stall": "steps at clifftop (Talk to Ebrel Penhallow | Ask Ebrel Penhallow again about the egg-climbing | Ask Ebrel Penhallow again about the light on the Craigs | Work a shift on the ropes with Ebrel's crew, for eggs · an even c)"
+  },
+  "skerrow": {
+   "row": "OR-7252",
+   "entered": true,
+   "stall": "steps at kitchen (Talk to Hettie Marram | Take your leave | Ask Gaff again what he is doing on a causeway with forty-two cheeses | Make much of Sprat | Talk to Piers Tolland)"
+  },
+  "strewnfield": {
+   "row": "OR-7245",
+   "entered": true,
+   "stall": "nothing new in 72 hours at bunk_room (Take | Take | Out to the open edge — risk the wind at the edge — Wenna goes first | To the Long Hall — push and pull at a door with cold air under it | To the Long Hall — listen at a door with cold ai)"
+  },
+  "tallow": {
+   "row": "OR-7232",
+   "entered": true,
+   "stall": "nothing new in 72 hours at road (To Swallet lane | To the way into Tallow Edge | a longsword: Set down here | chain mail: Set down here | a torch: Light)"
+  },
+  "tessary": {
+   "row": "OR-7227",
+   "entered": true,
+   "stall": "the book closed at Day 2, 1:22 a.m. at plunge"
+  },
+  "thrume": {
+   "row": "OR-7234",
+   "entered": true,
+   "stall": "nothing new in 72 hours at salt_road (To the market square | To the way into Thrume | Make camp and sleep | a longsword: Set down here | chain mail: Set down here)"
+  },
+  "tolleth": {
+   "row": "OR-7228",
+   "entered": true,
+   "stall": "nothing new in 72 hours at road_end (To the way into Tolleth and the Skerrow passage | To Tolleth quay | a longsword: Set down here | chain mail: Set down here | a torch: Light)"
+  },
+  "weatherdrove": {
+   "row": "OR-7253",
+   "entered": true,
+   "stall": "nothing new in 72 hours at road (To the cistern square | To the way into the Sere country | Lie back and watch the sky | a longsword: Set down here | chain mail: Set down here)"
+  },
+  "windfall": {
+   "row": "OR-7251",
+   "entered": true,
+   "stall": "nothing new in 72 hours at road (To Hythe commons | To the way into the Saltings | a longsword: Set down here | chain mail: Set down here | a torch: Light)"
+  },
+  "winnard": {
+   "row": "OR-7242",
+   "entered": true,
+   "stall": "nothing new in 72 hours at road (To the Ebbscar hard | To the way into the Hexam Slakes | a longsword: Set down here | chain mail: Set down here | a torch: Light)"
+  },
+  "woadsel": {
+   "row": "OR-7257",
+   "entered": true,
+   "stall": "nothing new in 72 hours at road (To the Dyers' Stair | To the way into the Woadsel vale | Lie back and watch the sky | a longsword: Set down here | chain mail: Set down here)"
+  },
+  "wrayford": {
+   "row": "OR-7244",
+   "entered": true,
+   "stall": "steps at pawnshop (Take your leave | Ask Mistress Pratt about Joss Wilder's betrothal ring | Pay Mistress Pratt three coin for Dunstan Fenner's chisels (Wenna) · 3 coin · Dorothea Pratt's, not yours | Take | Out to Cutl)"
+  }
+ }
+}
