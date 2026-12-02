@@ -143,3 +143,8 @@ Feature: Pastimes and pleasures
       reading's "turned about" already reads a card turned; the hand's has none yet). Written as acts and
       consequences in neighbours.kyrt's table, never as a client's control; split from OR-6160, which made the
       hand's moves the four
+
+  Scenario: is played from the four, every row doing something, and left where the way out says (OR-6160)
+    Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
+    In: Pleasure › Fog in the first town
+    Test: is played from the four, every row doing something, and left where the way out says (OR-6160)

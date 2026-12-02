@@ -753,3 +753,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-making.pin.test.ts
     In: Interface › One More… on a step of the Spectrum's making
     Test: draws Back past the first step, from the engine's ways out, and none on the first
+
+  Scenario: gives way to a page opened from the table, and comes back under it (OR-6160)
+    Spec: test/features/interface/spectrum-cards.pin.test.ts
+    In: Interface › The cards in the Spectrum
+    Test: gives way to a page opened from the table, and comes back under it (OR-6160)

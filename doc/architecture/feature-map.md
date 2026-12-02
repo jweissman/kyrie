@@ -41,7 +41,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ finds no rat under the corn-store: a swept path first, then a night's watch and a word decide it
   - ✓ finds a child at the corn-store's grain: her prints first, then bread, not a blow, and where she is sent
   - requirement RI-01 P1: One existing place worth returning to: repeatable, time-consuming investigation with…
-- **Pastimes and pleasures** · represented · 26 met · 1 wanted · 0 defects
+- **Pastimes and pleasures** · represented · 27 met · 1 wanted · 0 defects
   - ✓ is answered by the character's own people: the drover's and the weir's heir's differ
   - ✓ is written for a penny, and its answer is under the stone a day later, read for nothing
   - ✓ has someone invite the company to sit before it asks anything
@@ -1298,7 +1298,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 122 met · 7 wanted · 8 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 123 met · 7 wanted · 8 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
