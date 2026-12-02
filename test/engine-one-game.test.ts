@@ -35,7 +35,7 @@ class Host {
   }
 }
 describe('the engine, while a fight waits on the player', () => {
-  it('refuses another command and leaves the fight to be answered', async () => {
+  it('answers another command with the fight still asked, and leaves the fight to be answered', async () => {
     const { host, held, frames } = await Host.fight();
     const attack = PlayerView.choices(held.session.campaign).find(c => /^Attack/.test(c.choice.name))!.choice.id;
     let settled = false;
@@ -43,7 +43,10 @@ describe('the engine, while a fight waits on the player', () => {
       Promise<Frame>).finally(() => { settled = true; });
     await new Promise(r => setTimeout(r, 50));
     expect(frames()).toBeGreaterThan(0);
-    expect(host.handle({ kind: 'perform', command: attack })).rejects.toThrow('already in progress');
+    // Not refused (OR-6403: refused, the page said "That can't be done just now" with no way on): the fight's question
+    // again, the turn still waiting.
+    const again = await host.handle({ kind: 'perform', command: attack }) as Frame;
+    expect([!!again.combat, !!again.question?.fight]).toEqual([true, true]);
     expect(!!held.turn).toBe(true);
     // Answered turn after turn, the fight ends, and the game goes on.
     for (let i = 0; i < 400 && !settled; i++) { await host.handle({ kind: 'fight' }); await new Promise(r => setTimeout(r, 1)); }

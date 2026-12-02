@@ -189,3 +189,13 @@ Feature: Openings
     Spec: test/small/fight-takes-the-question.test.ts
     In: a fight begun from the opening's meeting
     Test: asks the fight, never the opening's page over it, and the act settles when it ends
+
+  Scenario: a fight on the road, ended, tells what the world says as it ends on the outcome's frame
+    Spec: test/small/road-fight-told.test.ts
+    In: a fight on the road, ended
+    Test: on the opening's road tells what the world says as it ends, on the outcome's frame, and keeps it
+
+  Scenario: a press while a fight waits on the player is answered by the fight's question, not refused
+    Spec: test/small/road-fight-told.test.ts
+    In: a press while a fight waits on the player
+    Test: is answered by the fight's question, not refused, and the fight goes on to its end
