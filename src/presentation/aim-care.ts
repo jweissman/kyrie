@@ -31,7 +31,11 @@ export class AimCare {
     const open = at.cands.filter(c => !c.barred && !c.held);
     const tend = open.find(c => c.kind === 'tend' && down.some(d => !d.bound && c.choice === `mend:${d.m.id}`));
     if (tend) { return { step: tend, said: `${who} ${is} down: the wounds bound before anything else.` }; }
-    const rest = down.every(d => d.bound) && open.find(c => c.kind === 'rest' || c.kind === 'camp');
+    // A rest that rests: not one with nothing to eat (care.kyr's rest_unfed), which only says that it cannot be had,
+    // and had been the gold 28 times running at Lugh's shrine (the repetition census's s0 gold-follower, Wenna bound
+    // and the rations gone): then the way to a bed or a healer, where a ration is to be had.
+    const rest = down.every(d => d.bound) && open.find(c => (c.kind === 'rest' || c.kind === 'camp')
+      && !/^rest_unfed\(/.test(c.command ?? ''));
     if (rest) { return { step: rest, said: `${who}: wounds bound. At a rest, ${who} will come round.` }; }
     if (at.bed) {
       return { step: at.bed, said: `${who} ${is} down, and nothing here mends them: carried to a healer, first.` };
