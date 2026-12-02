@@ -139,7 +139,8 @@ export class CharacterSheets {
     return {
       qualities: CreatureSchema.attributes.map(id => ({ id, name: this.names[id], short: this.shorts[id],
         score: scores[id], base: c.base[id], word: QualityWords.of(id, scores[id]),
-        fight: Fighting.statMod(scores[id]), check: Math.floor((c.base[id] - 10) / 2), rests: this.rests[id] })),
+        fight: Fighting.statMod(scores[id]), check: Math.floor((catalog.quality(c, id) - 10) / 2),
+        rests: this.rests[id] })),
       fighting: this.fighting(catalog, c), saves: this.saves(catalog, c), skills: this.skills(catalog, c),
         ...this.specialty(c), ...this.born(c) };
   }
@@ -177,20 +178,42 @@ export class CharacterSheets {
     const toHit = Fighting.toHit(combatant);
     const bonus = weapon.damageBonus ?? (weapon.lesser ? 0 : Math.max(0, Fighting.statMod(stat)));
     const unarmoured = Fighting.thac0(f.level) - 10 - toHit, ac = Fighting.armorClass(combatant);
+    // And what a blow adds besides (a rage's, a blessing's, a perk's: Effects.dealt), each as it is rolled.
+    const m = Effects.modifiers(f), added = [m.bonusDamage, missile ? undefined : m.bonusMeleeDamage]
+      .filter(x => x !== undefined && x !== 0 && x !== '').map(x => typeof x === 'number' ? this.signed(x).replace(/^([+−])/, ' $1 ')
+        : ` + ${x}`).join('');
     const worn = (c.state.inventory ?? []).find(i => i.equipped && catalog.find(i.definition)?.armor);
     return [
       { label: 'Strikes with', value: `${weapon.name.toLowerCase()}: ${weapon.damage}`
         + `${bonus > 0 ? ` + ${bonus}` : bonus < 0 ? ` - ${-bonus}` : ''} ${weapon.type}`
-        + `${weapon.damageBonus !== undefined && bonus < 0 ? ' (minimum 1)' : ''}` },
+        + `${added}${weapon.damageBonus !== undefined && bonus < 0 ? ' (minimum 1)' : ''}` },
       { label: 'To land a blow', value: `${Math.max(2, unarmoured)} or more on the die against someone unarmoured` },
-      { label: 'Armour', value: worn ? catalog.get(worn.definition).name : 'none' },
+      { label: 'Armour', value: `${worn ? catalog.get(worn.definition).name : 'none'} (armour class ${ac})` },
       { label: 'To be struck', value: `a common foe needs ${Math.min(20, Math.max(2, Fighting.thac0(1) - ac))} or more` },
+      ...this.quick(f), ...this.proof(f),
       { label: 'Hit points', value: `${c.state.hp} of ${f.maxHp}` }, ...this.drained(catalog, c, f.level),
       { label: 'Each level adds', value: `1d${Canon.classes[c.classId ?? '']?.hitDie ?? 6}`
         + `${Fighting.statMod(c.base.constitution) ? ` ${this.signed(Fighting.statMod(c.base.constitution))}` : ''}`
         + ' hit points' }];
   }
-  // The saves, by the quality each rests on: the die, and the quality's modifier and the member's level added.
+  // Who goes first in a fight: what is added to the roll for it, where anything is (the quality, a perk: Tactician).
+  private static quick(f: ReturnType<typeof CombatProjection.fighter>): Bearing[] {
+    const n = Fighting.statMod(Effects.scores(f).dexterity) + (Effects.modifiers(f).initiative ?? 0);
+    return n ? [{ label: 'To act first', value: `${this.signed(n)} on the roll` }] : [];
+  }
+  // What harms them less, or not at all, and what harms them more: their kind's, their traits', what they wear and
+  // what they are under (the sheet census: a cold-proof ring had been nowhere on the sheet).
+  private static proof(f: ReturnType<typeof CombatProjection.fighter>): Bearing[] {
+    const m = Effects.modifiers(f), r = Object.entries(m.resistances ?? {});
+    const less = r.filter(([, v]) => v > 0).map(([k]) => this.harm(k));
+    const more = r.filter(([, v]) => v < 0).map(([k]) => this.harm(k));
+    return [...less.length ? [{ label: 'Hurt less by', value: this.list(less.sort()) }] : [],
+      ...m.immune?.length ? [{ label: 'Not hurt by', value: this.list([...m.immune].sort()) }] : [],
+      ...more.length ? [{ label: 'Hurt more by', value: this.list(more.sort()) }] : []];
+  }
+  private static harm(kind: string): string { return kind === 'all' ? 'every kind of harm' : kind; }
+  // The saves, by the quality each rests on: the die, and the quality's modifier and the member's level added; and
+  // where a kind of save among them has more (a perk's +2 against charms), that kind's said beside it.
   static saves(catalog: ItemCatalog, c: Creature): Bearing[] {
     const f = CombatProjection.fighter(catalog, c, 'fighters'), scores = Effects.scores(f);
     const kinds = RuleConstants.saveKinds as Record<string, Attribute>, by = new Map<Attribute, string[]>();
@@ -198,8 +221,14 @@ export class CharacterSheets {
       const word = this.harms[kind];
       if (word) { by.set(quality, [...by.get(quality) ?? [], word]); }
     }
-    return [...by].map(([quality, list]) => ({ label: `Against ${this.list(list)} (${this.names[quality]})`,
-      value: this.signed(Fighting.statMod(scores[quality]) + f.level + Effects.saveModifier(f)) }));
+    const all = Effects.saveModifier(f);
+    return [...by].map(([quality, list]) => {
+      const n = Fighting.statMod(scores[quality]) + f.level + all;
+      const more = Object.entries(kinds).filter(([k, q]) => q === quality && this.harms[k])
+        .map(([k]) => ({ word: this.harms[k]!, more: Effects.saveModifier(f, k) - all })).filter(x => x.more)
+        .map(x => `, ${this.signed(n + x.more)} against ${x.word}`).join('');
+      return { label: `Against ${this.list(list)} (${this.names[quality]})`, value: `${this.signed(n)}${more}` };
+    });
   }
   // Levels taken by the dead, said plainly: what they stand at now, and what gives the rest back (see LevelDrain).
   static drained(catalog: ItemCatalog, c: Creature, level: number): Bearing[] {

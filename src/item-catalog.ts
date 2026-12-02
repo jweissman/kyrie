@@ -264,9 +264,13 @@ export class CatalogContext {
   // item audit's G9: a field check and what one can carry had read the bare quality).
   // And with a charm it carries unworn: the charm's carried bonus, the smaller (the arcana: doc/design/
   // arcana-2026-11-29.md).
+  // And with what its traits give it (a perk's +1 intelligence: OR-6099), as a fight has it (Effects.scores): a field
+  // check of a Studious mage had read the bare quality.
   quality(creature: Creature, stat: Attribute): number {
     const worn = this.held(creature).reduce((n, m) => n + (m.attributes?.[stat] ?? 0), 0);
-    return creature.base[stat] + worn;
+    const traits = CanonRuntime.passives(creature.traits).modifiers
+      .reduce((n, m) => n + (m.attributes?.[stat] ?? 0), 0);
+    return creature.base[stat] + worn + traits;
   }
   // The modifiers of everything a creature has about it: what it wears, and what a charm gives carried in the pack.
   held(creature: Creature): Modifiers[] {
