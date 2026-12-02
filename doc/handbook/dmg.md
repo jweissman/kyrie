@@ -30,11 +30,11 @@ A power pursues an ambition in stages, the next due so many watches after the la
 
 ### The arcana: cards that are charms
 
-Also kept, without comment: arcanum, blackCard, cardTable, dealerLeads, learntFrom, legendHeard, bonfireLit, tricksMine, tricksHers, heldSince.
+Also kept, without comment: arcanum, blackCard, cardTable, dealerLeads, learntFrom, legendHeard, bonfireLit, cardGiven, cardWithheld, tricksMine, tricksHers, heldSince.
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 2 | 14 | 8 | 8 | 29 | 3 |
+| 2 | 19 | 9 | 15 | 42 | 3 |
 
 #### booktier
 
@@ -46,7 +46,7 @@ The arcana (the owner, 29 November; doc/design/arcana-2026-11-29.md). A card is 
 
 *Kyr · query(c: group, k: itemkind)* · `rule:world_arcana.leads`
 
-A company's leader at any table (doc/design/arcana-2026-11-29.md): the card it wears in the charm slot, in play from the first card dealt, shaping the whole game; what the others carry only shortens the odds.
+The rest of the twenty-two Major Arcana (doc/design/direction-2026-12-01-perks.md): cards as the Fool is, each its gift and its binding drawback below where built (the catalog's charm.arcanum names the row a half waits on). A company's leader at any table (doc/design/arcana-2026-11-29.md): the card it wears in the charm slot, in play from the first card dealt, shaping the whole game; what the others carry only shortens the odds.
 
 #### arcanumface, faceNumber, faceMeans, faceTurned
 
@@ -407,6 +407,142 @@ Says: "{?r} feels the cold on you, and keeps their distance."
 > When: company(?c); holding(?c, winter); weary(?c)
 
 > Then: Retract weary(?c). Set lastSlept(?c) to watch(clock).
+
+#### cardGrants, cardWithholds
+
+*Kyr · relation(itemkind, capability); relation(itemkind, capability)* · `rule:world_arcana.cardGrants`
+
+---- The Major Arcana (doc/design/direction-2026-12-01-perks.md, the Major Arcana): each card carried gives a gift that is a new verb or a perception, and binds its holder with a drawback that is a rule of the life while it is held, never a number. Only the cards whose two halves are both written here are dealt at the making (CardDraw); the rest wait on the rows the catalog names (charm.arcanum.unbuilt). What a card held gives the company for as long as it is held (a capability granted), and what it renounces (core's renounced: no act that asks it is offered); each kept apart from what anything else grants or withholds.
+
+#### card_grants
+
+*Kyr · rule* · `rule:world_arcana.card_grants`
+
+> When: company(?c); cardGranting(?c, ?a); not (cardGiven(?c, ?a))
+
+> Then: Assert granted(?c, ?a). Assert cardGiven(?c, ?a).
+
+#### card_grant_ends
+
+*Kyr · rule* · `rule:world_arcana.card_grant_ends`
+
+> When: cardGiven(?c, ?a); not (cardGranting(?c, ?a))
+
+> Then: Retract granted(?c, ?a). Retract cardGiven(?c, ?a).
+
+#### card_withholds
+
+*Kyr · rule* · `rule:world_arcana.card_withholds`
+
+> When: company(?c); cardWithholding(?c, ?a); not (cardWithheld(?c, ?a))
+
+> Then: Assert renounced(?c, ?a). Assert cardWithheld(?c, ?a).
+
+#### card_withhold_ends
+
+*Kyr · rule* · `rule:world_arcana.card_withhold_ends`
+
+> When: cardWithheld(?c, ?a); not (cardWithholding(?c, ?a))
+
+> Then: Retract renounced(?c, ?a). Retract cardWithheld(?c, ?a).
+
+#### beast
+
+*Kyr · query(b: group)* · `rule:world_arcana.beast`
+
+One the company is bound not to strike first (core's spares), while it has not fallen on the company: under Strength, a beast (a creature with no speech); under the Hierophant's vow of peace, anyone.
+
+#### card_spares
+
+*Kyr · rule* · `rule:world_arcana.card_spares`
+
+> When: sparing(?c, ?b); not (spares(?c, ?b))
+
+> Then: Assert spares(?c, ?b).
+
+#### card_spares_no_more
+
+*Kyr · rule* · `rule:world_arcana.card_spares_no_more`
+
+> When: spares(?c, ?b); not (sparing(?c, ?b))
+
+> Then: Retract spares(?c, ?b).
+
+#### fool_forgets
+
+*Kyr · rule* · `rule:world_arcana.fool_forgets`
+
+---- 0, the Fool: a place is never learnt (been forgotten once it is left: every return is a first coming); its gift carried is the catalog's (a quality, and a hand laid down for nothing at a card table).
+
+> When: company(?c); holding(?c, the_fool); been(?c, ?p); not (at(?c, ?p))
+
+> Then: Retract been(?c, ?p).
+
+#### empressMeal
+
+*Kyr · measure(group)* · `rule:world_arcana.empressMeal`
+
+---- II, the High Priestess: she cannot lie (deception renounced: no lie is told). Her gift waits (OR-6239). ---- III, the Empress: the company's rations go further, each meal holding it half a day longer (woken by the meal, as the Horned Bride's hunger is; empressMeal one past the meal brought in). Her drawback waits (OR-6240).
+
+#### empress_plenty
+
+*Kyr · rule* · `rule:world_arcana.empress_plenty`
+
+> When: company(?c); holding(?c, arcanum_empress); eats(?c); nextMeal(?c) + 1) != empressMeal(?c
+
+> Then: Set empressMeal(?c) to (nextMeal(?c) + 73). Set nextMeal(?c) to (nextMeal(?c) + 72).
+
+#### strength_calms
+
+*Kyr · rule* · `rule:world_arcana.strength_calms`
+
+---- V, the Hierophant: received at any shrine as one of its own, the observance kept with no offering (the shrines' own act: data/rules/devotion.kyr's keep_as_kin); bound by a vow of peace (sparing, above). ---- VIII, Strength: a beast that meets the holder's eyes lets the company be (it tolerates them), and the holder never strikes first at one (sparing, above).
+
+Says: "{?b} meets your eyes, and lets you be."
+
+> When: company(?c); holding(?c, arcanum_strength); at(?c, ?p); at(?b, ?p); beast(?b); distinct(?b, ?c); not (assails(?b, ?c)); not (tolerates(?b, ?c))
+
+> Then: Assert tolerates(?b, ?c).
+
+#### hermitSees
+
+*Kyr · relation(group)* · `rule:world_arcana.hermitSees`
+
+---- IX, the Hermit: alone (no companion in the company), the holder sees what is hidden (perception: an ambusher is seen before it springs); and no more than two companions walk with the holder: a third who would join is turned away. Studying at double speed waits (OR-6244).
+
+#### hermit_alone
+
+*Kyr · rule* · `rule:world_arcana.hermit_alone`
+
+> When: company(?c); holding(?c, arcanum_hermit); not (accompanied(?c)); not (hermitSees(?c))
+
+> Then: Assert granted(?c, perception). Assert hermitSees(?c).
+
+#### hermit_joined
+
+*Kyr · rule* · `rule:world_arcana.hermit_joined`
+
+> When: hermitSees(?c); accompanied(?c)
+
+> Then: Retract granted(?c, perception). Retract hermitSees(?c).
+
+#### hermit_put_down
+
+*Kyr · rule* · `rule:world_arcana.hermit_put_down`
+
+> When: hermitSees(?c); not (holding(?c, arcanum_hermit))
+
+> Then: Retract granted(?c, perception). Retract hermitSees(?c).
+
+#### hermit_apart
+
+*Kyr · rule* · `rule:world_arcana.hermit_apart`
+
+Says: "{?r} sees the two who already walk beside you, and stays behind."
+
+> When: company(?c); holding(?c, arcanum_hermit); memberOf(?a, ?c); companion(?a); memberOf(?b, ?c); companion(?b); distinct(?a, ?b); willing(?r, ?c)
+
+> Then: Retract willing(?r, ?c).
 
 ### What people hold true, and how they come to let it go
 
@@ -1372,7 +1508,7 @@ Also kept, without comment: memberOf, awake, slain, itemKind, ownedItem, knows, 
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 29 | 64 | 21 | 5 | 6 | 9 |
+| 29 | 66 | 21 | 5 | 6 | 9 |
 
 #### member, item, itemkind, fact
 
@@ -1489,6 +1625,18 @@ A company told of a band before it goes to meet it (the deep's newcomers, as a t
 *Kyr · relation(group, capability); measure(group, capability)* · `rule:world_core.granted`
 
 What the company can do for a while by what it has done, not by what it carries (a brand lit at the ox fire and held up high: flame, for two hours): Assert granted(party, flame). Set grantedUntil(party, flame) to watch(clock) + 12. It ends when that watch comes; one given no end lasts until it is retracted (the Liberty of the Ice's 23: a brand made in the story could not be what the wolves feared).
+
+#### renounced
+
+*Kyr · relation(group, capability)* · `rule:world_core.renounced`
+
+What the company has renounced for a while, whatever it carries or knows (a card that binds its holder: the Sun's stealth, the High Priestess's deceit; data/rules/arcana.kyr): while it is renounced the company is not capable of it, and no act that asks it is offered.
+
+#### spares
+
+*Kyr · relation(group, group)* · `rule:world_core.spares`
+
+One the company is bound not to strike first (a card's vow: data/rules/arcana.kyr): it is not attacked while it has not fallen on the company.
 
 #### grant_ends
 
@@ -1794,7 +1942,7 @@ Someone who means harm closes and attacks.
 
 Once it starts it goes on until one side is down or runs, and whoever falls may not get up.
 
-> Needs: able(actor); able(opponent); distinct(actor, opponent); at(actor, site); reaches(actor, opponent); not (peaceable(opponent))
+> Needs: able(actor); able(opponent); distinct(actor, opponent); at(actor, site); reaches(actor, opponent); not (peaceable(opponent)); not (spares(actor, opponent))
 
 > Then: nothing changes
 
@@ -1804,7 +1952,7 @@ Also kept, without comment: shrineOf, honored, offering.
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 2 | 2 | 1 | 0 | 1 | 1 |
+| 2 | 2 | 1 | 0 | 1 | 2 |
 
 #### shrine, faith
 
@@ -1825,6 +1973,22 @@ Coin left at a shrine and its observance kept, as Orsino's shrines ask. A good g
 > Needs: able(actor); at(actor, site); at(altar, site); shrineOf(altar, devotion); memberOf(recipient, actor); awake(recipient); quantity(actor, gold) >= offering(altar); not (honored(actor, altar))
 
 > Then: Decrease quantity(actor, gold) by offering(altar). Assert honored(actor, altar).
+
+#### keep as kin
+
+*Kyr · action (group, shrine, faith, member, place)* · `rule:world_devotion.keep_as_kin`
+
+- Shown as: Keep the observance at {altar} as one of its own, for {recipient}
+- Takes: 30 minutes
+- Costs: 1
+
+The Hierophant's card held (data/rules/arcana.kyr, a Major Arcanum): every shrine's observance known, and kept as kin keep it, with no offering.
+
+The Hierophant's card: every shrine's observance known, and kept as kin keep it, with no offering. The god's favour goes with the one it was asked for, as an offering's does. Once a day at each shrine.
+
+> Needs: able(actor); at(actor, site); at(altar, site); shrineOf(altar, devotion); holding(actor, arcanum_hierophant); memberOf(recipient, actor); awake(recipient); not (honored(actor, altar))
+
+> Then: Assert honored(actor, altar).
 
 #### devotion_renewed
 
@@ -2544,7 +2708,7 @@ A lie instead of either (OR-1392, the thinking inhabitants' grammar): told you a
 - Takes: 10 minutes
 - Costs: 1
 
-> Needs: able(actor); company(actor); at(actor, site); at(hearers, site); able(hearers); talks(hearers); temperament(hearers, ?t); hears(?t); not (tolerates(hearers, actor)); not (assails(hearers, actor)); not (routed(hearers)); not (spokenTo(hearers, actor))
+> Needs: able(actor); company(actor); at(actor, site); at(hearers, site); able(hearers); talks(hearers); temperament(hearers, ?t); hears(?t); not (tolerates(hearers, actor)); not (assails(hearers, actor)); not (routed(hearers)); not (spokenTo(hearers, actor)); not (renounced(actor, deception))
 
 > Then: Assert spokenTo(hearers, actor). Assert tolerates(hearers, actor). Retract warned(hearers, actor). Assert deceived(hearers, actor).
 

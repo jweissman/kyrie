@@ -801,7 +801,7 @@
     "faithful": 716,
     "adapted": 432,
     "represented": 4,
-    "kyr": 721,
+    "kyr": 742,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -905,7 +905,7 @@
       "faithful": 240,
       "adapted": 84,
       "represented": 0,
-      "kyr": 128,
+      "kyr": 149,
       "unsupported": 7,
       "unreachable": 0,
       "data-only": 0
@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 459,
+    "kyr": 475,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 397,
+      "kyr": 415,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -1049,7 +1049,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 57,
+      "kyr": 55,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -9431,6 +9431,153 @@
    "section": "equipment/gear"
   },
   {
+   "id": "item:arcanum_magician",
+   "title": "the Magician",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_priestess",
+   "title": "the High Priestess",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_empress",
+   "title": "the Empress",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_emperor",
+   "title": "the Emperor",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_hierophant",
+   "title": "the Hierophant",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_lovers",
+   "title": "the Lovers",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_chariot",
+   "title": "the Chariot",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_strength",
+   "title": "Strength",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_hermit",
+   "title": "the Hermit",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_wheel",
+   "title": "the Wheel of Fortune",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_justice",
+   "title": "Justice",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_hanged",
+   "title": "the Hanged Man",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_death",
+   "title": "Death",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_temperance",
+   "title": "Temperance",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_devil",
+   "title": "the Devil",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_tower",
+   "title": "the Tower",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_star",
+   "title": "the Star",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_moon",
+   "title": "the Moon",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_sun",
+   "title": "the Sun",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_judgment",
+   "title": "Judgement",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:arcanum_world",
+   "title": "the World",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
    "id": "item:amaranth_gathered",
    "title": "Amaranth",
    "status": "kyr",
@@ -15178,6 +15325,125 @@
    "section": "world-rules/rules-arcana"
   },
   {
+   "id": "rule:world_arcana.cardGrants",
+   "title": "cardGrants, cardWithholds",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.card_grants",
+   "title": "card_grants",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.card_grant_ends",
+   "title": "card_grant_ends",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.card_withholds",
+   "title": "card_withholds",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.card_withhold_ends",
+   "title": "card_withhold_ends",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.beast",
+   "title": "beast",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.card_spares",
+   "title": "card_spares",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.card_spares_no_more",
+   "title": "card_spares_no_more",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.fool_forgets",
+   "title": "fool_forgets",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.empressMeal",
+   "title": "empressMeal",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.empress_plenty",
+   "title": "empress_plenty",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.strength_calms",
+   "title": "strength_calms",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.hermitSees",
+   "title": "hermitSees",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.hermit_alone",
+   "title": "hermit_alone",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.hermit_joined",
+   "title": "hermit_joined",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.hermit_put_down",
+   "title": "hermit_put_down",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.hermit_apart",
+   "title": "hermit_apart",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
    "id": "rule:world_belief.believes",
    "title": "believes, conviction, disputant",
    "status": "kyr",
@@ -15752,20 +16018,6 @@
    "section": "world-rules/rules-care"
   },
   {
-   "id": "rule:care.woundsBound",
-   "title": "woundsBound, bindingTried",
-   "status": "kyr",
-   "book": "dmg",
-   "section": "world-rules/rules-care"
-  },
-  {
-   "id": "rule:care.bind_wounds",
-   "title": "bind wounds",
-   "status": "kyr",
-   "book": "dmg",
-   "section": "world-rules/rules-care"
-  },
-  {
    "id": "rule:care.prepare_spell",
    "title": "prepare spell",
    "status": "kyr",
@@ -15985,6 +16237,20 @@
   {
    "id": "rule:world_core.granted",
    "title": "granted, grantedUntil",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-core"
+  },
+  {
+   "id": "rule:world_core.renounced",
+   "title": "renounced",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-core"
+  },
+  {
+   "id": "rule:world_core.spares",
+   "title": "spares",
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-core"
@@ -16258,6 +16524,13 @@
   {
    "id": "rule:world_devotion.make_offering",
    "title": "make offering",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-devotion"
+  },
+  {
+   "id": "rule:world_devotion.keep_as_kin",
+   "title": "keep as kin",
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-devotion"
@@ -17698,13 +17971,6 @@
    "section": "campaigns"
   },
   {
-   "id": "campaign:glassfall",
-   "title": "The Night of the Glassfall",
-   "status": "kyr",
-   "book": "dmg",
-   "section": "campaigns"
-  },
-  {
    "id": "campaign:goingbank",
    "title": "The Going Bank",
    "status": "kyr",
@@ -17721,13 +17987,6 @@
   {
    "id": "campaign:half-the-hive",
    "title": "Half the Hive",
-   "status": "kyr",
-   "book": "dmg",
-   "section": "campaigns"
-  },
-  {
-   "id": "campaign:haywad",
-   "title": "A Whale on Skelder Moor",
    "status": "kyr",
    "book": "dmg",
    "section": "campaigns"

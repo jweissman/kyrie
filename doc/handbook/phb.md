@@ -6100,6 +6100,195 @@ Dexterity +2.
 
 > A card of the major arcana, soft at the corners: a traveller with a bundle on a stick, one foot over the edge of a cliff, looking at the sky. Whoever carries it lands on their feet.
 
+#### the Magician
+
+*Kyr · equipment* · `item:arcanum_magician`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered I: a man at a table of jars and coils, one hand raised.
+
+#### the High Priestess
+
+*Kyr · equipment* · `item:arcanum_priestess`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered II: a young woman at a lectern, a closed book under her hand.
+
+#### the Empress
+
+*Kyr · equipment* · `item:arcanum_empress`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered III: a crowned woman among sheaves.
+
+#### the Emperor
+
+*Kyr · equipment* · `item:arcanum_emperor`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered IV: a king enthroned, the orb and sceptre in his hands.
+
+#### the Hierophant
+
+*Kyr · equipment* · `item:arcanum_hierophant`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered V: a priest before an idol, the people bowed.
+
+#### the Lovers
+
+*Kyr · equipment* · `item:arcanum_lovers`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered VI: a youth taking leave of a woman on a shore.
+
+#### the Chariot
+
+*Kyr · equipment* · `item:arcanum_chariot`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered VII: a prophet running before a king's chariot.
+
+#### Strength
+
+*Kyr · equipment* · `item:arcanum_strength`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered VIII: a lion at rest, its head turned.
+
+#### the Hermit
+
+*Kyr · equipment* · `item:arcanum_hermit`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered IX: an old man alone with a lamp.
+
+#### the Wheel of Fortune
+
+*Kyr · equipment* · `item:arcanum_wheel`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered X: a seer enthroned before a great wheel.
+
+#### Justice
+
+*Kyr · equipment* · `item:arcanum_justice`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered XI: a woman with the sword and the scales.
+
+#### the Hanged Man
+
+*Kyr · equipment* · `item:arcanum_hanged`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered XII: a figure hung by one foot (its painting to come).
+
+#### Death
+
+*Kyr · equipment* · `item:arcanum_death`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered XIII: a pale rider among the fallen.
+
+#### Temperance
+
+*Kyr · equipment* · `item:arcanum_temperance`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered XIV: water led between basins in a nymphaeum.
+
+#### the Devil
+
+*Kyr · equipment* · `item:arcanum_devil`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered XV: a horned figure, smiling.
+
+#### the Tower
+
+*Kyr · equipment* · `item:arcanum_tower`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered XVI: a bolt striking a tower.
+
+#### the Star
+
+*Kyr · equipment* · `item:arcanum_star`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered XVII: a vault of stars over a moon, a stage's sky.
+
+#### the Moon
+
+*Kyr · equipment* · `item:arcanum_moon`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered XVIII: women gathered at night under the moon.
+
+#### the Sun
+
+*Kyr · equipment* · `item:arcanum_sun`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered XIX: a figure lifted into the dawn.
+
+#### Judgement
+
+*Kyr · equipment* · `item:arcanum_judgment`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered XX: the dead rising to a trumpet.
+
+#### the World
+
+*Kyr · equipment* · `item:arcanum_world`
+
+- Worth: 6
+- Worn: charm
+
+> A card of the major arcana, numbered XXI: an astrolabe, the heavens in brass.
+
 #### Amaranth
 
 *Kyr · consumable* · `item:amaranth_gathered`
