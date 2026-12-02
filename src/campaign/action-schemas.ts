@@ -11,16 +11,25 @@ export class ActionSchemas {
     return [...template.matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g)].map(match => match[1]!);
   }
   // Entity names for action labels: a person's name without their role, with {references} resolved.
-  static labels(module: Module): Map<string, string> {
-    const labels = new Map(module.entities.map(e => [e.id, e.type === 'group' ? e.name.split(', ')[0]! : e.name]));
-    for (const [id, name] of labels) {
-      labels.set(id, name.replace(/\{([A-Za-z][A-Za-z0-9_-]*)\}/g, (whole, ref: string) => labels.get(ref) ?? whole));
+  static labels(module: Module): Map<string, string> { return this.labelled(module.entities, module.initial).labels; }
+  // The same of these entities and facts, into labels made before (OperatorTables: a join's appended alone), and
+  // whether any {ref} was left unresolved (something a later join could name).
+  static labelled(entities: readonly Module['entities'][number][], initial: readonly Module['initial'][number][], into = new Map<string, string>()):
+    { labels: Map<string, string>; unresolved: boolean } {
+    let unresolved = false;
+    for (const e of entities) { into.set(e.id, e.type === 'group' ? e.name.split(', ')[0]! : e.name); }
+    for (const id of new Set(entities.map(e => e.id))) {
+      into.set(id, into.get(id)!.replace(/\{([A-Za-z][A-Za-z0-9_-]*)\}/g, (whole, ref: string) => {
+        const named = into.get(ref);
+        if (named === undefined) { unresolved = true; }
+        return named ?? whole;
+      }));
     }
     // Someone's pronouns, as they are first asserted (Pronouns she), for "{their merchant}" in a label (OR-253).
-    for (const c of module.initial) {
-      if (c.kind === 'assert' && c.call.name === 'pronouns') { labels.set(`pronouns ${c.call.args[0]}`, c.call.args[1]!); }
+    for (const c of initial) {
+      if (c.kind === 'assert' && c.call.name === 'pronouns') { into.set(`pronouns ${c.call.args[0]}`, c.call.args[1]!); }
     }
-    return labels;
+    return { labels: into, unresolved };
   }
   // A label's pronoun words ("round {their merchant} neck"), by the pronouns of whom they name.
   private static pronouns(name: string, bindings: Record<string, string>, labels: Map<string, string>): string {
