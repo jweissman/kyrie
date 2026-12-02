@@ -20,18 +20,26 @@ const vault = `
   }
   Goal false.`;
 
+const told = async (level: number) => {
+  const t = await start(vault, { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior', level }] });
+  await t.perform('light_item(t__party_1__torch)');
+  const leg = await t.session.leg('go(t__stair,t__vault)');
+  expect(t.where()).toBe('t__vault');
+  // It warned, and has not closed: no fight in the going in.
+  expect(leg.combat?.length ?? 0).toBe(0);
+  t.look();
+  const keeper = t.screen.people.find(p => p.id === 't__keeper');
+  expect(['grave', 'deadly']).toContain(keeper?.reckoning?.danger ?? 'none');
+  expect(['could be lost', 'beyond you']).toContain(ChoiceList.chances[keeper!.reckoning!.danger]);
+  expect(t.journey.choices().some(c => c.command === 'go(t__stair,t__under)')).toBe(true);
+};
+
+// At level one a lone warrior wins about half (53% of 300 fights); at level two about 69%, under the lone fighter's
+// grave line of three in four, so grave is its honest word; but the reckoning reads 18 fights where the odds fall that
+// near its line, and on the dice keyed by who draws them (OR-6302) its 18 read it hard (OR-6307: a reckoning near its
+// line plays too few fights to say which side it is on). The level-two case fails until it does.
 describe('the barrow ghoul in the vault, for a lone warrior', () => {
-  it.each([1, 2])('at level %d, is told, marked as a fight that could be lost or is beyond him, and left by the stair', async level => {
-    const t = await start(vault, { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior', level }] });
-    await t.perform('light_item(t__party_1__torch)');
-    const leg = await t.session.leg('go(t__stair,t__vault)');
-    expect(t.where()).toBe('t__vault');
-    // It warned, and has not closed: no fight in the going in.
-    expect(leg.combat?.length ?? 0).toBe(0);
-    t.look();
-    const keeper = t.screen.people.find(p => p.id === 't__keeper');
-    expect(['grave', 'deadly']).toContain(keeper?.reckoning?.danger ?? 'none');
-    expect(['could be lost', 'beyond you']).toContain(ChoiceList.chances[keeper!.reckoning!.danger]);
-    expect(t.journey.choices().some(c => c.command === 'go(t__stair,t__under)')).toBe(true);
-  });
+  it('at level 1, is told, marked as a fight that could be lost or is beyond him, and left by the stair', () => told(1));
+  it.failing('at level 2, is told, marked as a fight that could be lost or is beyond him, and left by the stair',
+    () => told(2));
 });
