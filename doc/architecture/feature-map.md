@@ -592,6 +592,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ without a bell, a fire brings most of them home; with neither, the dark
   - ✓ draws its bell, its people and its gifts by the country, the same for the same staging
   - ✓ on s0, grows between the company's visits, and each return sees it grown
+  - ✗ leads a life from the first town into haywad by its sign on the green
   - ✓ after the first return, a sign on the green is asked of one person, and its aim leads a life into the province
   - requirement AI-07 P1: Cold play on the branch: one of three blind players entered a new module; none played one to an…
   - requirement OR-1783 P2: A returning name is not a returning person (ES-F02): the Empty Seat's Gosse, Tallis, Bet or Agnes…
