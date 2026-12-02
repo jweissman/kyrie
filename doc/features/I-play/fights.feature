@@ -419,3 +419,7 @@ Feature: Fights that cost
     How: a Ladder in data beside the start; a census script over creation's builds (callings × perks × gear), its
       share a ratchet
     When: M22-beta, Game
+
+  Scenario: keeps the drinker and the beetles' leader on their feet past the first round (OR-6801)
+    Wanted: keeps the drinker and the beetles' leader on their feet past the first round (OR-6801)
+    Toward: test/features/conflict/fights-cost.pin.test.ts (Conflict › Fights that cost: it.failing)

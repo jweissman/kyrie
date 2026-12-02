@@ -96,3 +96,7 @@ Feature: Journeys over known ways
     Spec: test/gold-rounds.test.ts
     In: the gold over twenty lives
     Test: never goes round between two places, nor stops without a word
+
+  Scenario: never draws a retreat as worth a look
+    Wanted: never draws a retreat as worth a look
+    Toward: test/small/frontier.test.ts (the laboratory walked straight at its aim: it.failing)

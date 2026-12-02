@@ -204,3 +204,13 @@ Feature: Openings
     Spec: test/hover-holds-browser.test.ts
     In: the frame holds its rows, and says its words first
     Test: spectrum: the opening's words before its rows; no row moved by the hand on how a new game begins over a game kept, nor on a life's first step
+
+  Scenario: by the light holds five things, one for each promise, each grounded
+    Spec: test/features/world/the-ravine.pin.test.ts
+    In: the ravine, staged
+    Test: by the light holds five things, one for each promise, each grounded
+
+  Scenario: by the light, the way out gold once taken up
+    Spec: test/features/world/the-ravine.pin.test.ts
+    In: the ravine, staged
+    Test: by the light, the way out gold once taken up
