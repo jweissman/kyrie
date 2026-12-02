@@ -91,6 +91,13 @@ export class EngineCreation {
         ...at.terrain ? { terrain: at.terrain } : {} }],
       ...at.terrain ? { terrain: at.terrain } : {}, ...origin ? { origin } : {} };
   }
+  // What a set-out begins: the life drawn whole (rolled) or as it stands, coming for the reason an address names
+  // (a tester's, ?origin=) where the country holds it, as if chosen.
+  setting(origin: string | undefined, rolled?: boolean): Starting {
+    const flow = this.made();
+    if (origin && flow.setting.origins?.some(o => o.id === origin)) { flow.choose('origin', origin); }
+    return rolled ? this.rolled() : this.starting();
+  }
   // The life drawn whole from the flow's own defaults, to set out with at once (see CreationFlow.rolled).
   rolled(): Starting { this.made().rolled(); return this.starting(); }
   private made(): CreationFlow {
