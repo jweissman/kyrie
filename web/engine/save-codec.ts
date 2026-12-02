@@ -5,11 +5,27 @@ export class SaveCodec {
   static readonly mark = 'gz1:';
   static async pack(text: string): Promise<string> {
     if (typeof CompressionStream === 'undefined') { return text; }
-    // A world's text is read into the stream in a turn of its own, not after what asked for it (see base64).
-    if (text.length > this.run * 8) { await this.turn(); }
-    const stream = new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'));
+    const stream = this.read(text).pipeThrough(new CompressionStream('gzip'));
     return this.mark + await this.base64(new Uint8Array(await new Response(stream).arrayBuffer()));
   }
+  // The text read into the compression a slice at a time, each in a turn of the loop of its own where there is more
+  // than one (OR-127): a new life's world, sixteen megabytes of text, had been read in at once (a Blob of it), one
+  // block of 70–80 ms in the worker after a new life's first act, and the next act pressed waited behind it. A slice
+  // ends short of a pair of surrogates rather than between them, so the bytes are the whole text's UTF-8.
+  static read(text: string, turn = SaveCodec.turn): ReadableStream<BufferSource> {
+    const reading = { text, at: 0, many: text.length > this.chars, turn, encoder: new TextEncoder() };
+    return new ReadableStream<BufferSource>({ pull: SaveCodec.slice.bind(SaveCodec, reading) });
+  }
+  private static async slice(r: { text: string; at: number; many: boolean; turn: () => Promise<void>;
+    encoder: TextEncoder }, into: ReadableStreamDefaultController<BufferSource>): Promise<void> {
+    if (r.at >= r.text.length) { into.close(); return; }
+    if (r.many) { await r.turn(); }
+    let end = Math.min(r.text.length, r.at + this.chars);
+    if (end < r.text.length && /[\uD800-\uDBFF]/.test(r.text[end - 1]!)) { end--; }
+    into.enqueue(r.encoder.encode(r.text.slice(r.at, end))); r.at = end;
+  }
+  // How many characters a slice of the text read in is: a few milliseconds of encoding.
+  static readonly chars = 1 << 18;
   static async unpack(text: string): Promise<string> {
     if (!text.startsWith(this.mark)) { return text; }
     const stream = new Blob([this.bytes(text.slice(this.mark.length))]).stream()
