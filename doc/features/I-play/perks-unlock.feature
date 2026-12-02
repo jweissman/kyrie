@@ -90,7 +90,7 @@ Feature: Perks that make possible what was impossible
   Scenario: a perk's glyph is its own among perks, and an emblem
     Spec: test/small/perk-forms.test.ts
     In: the perk form
-    Test: gives every perk past a microperk a glyph of the emblems, and no two perks the same one
+    Test: gives every major perk a glyph of the emblems, and no two perks the same one
 
   Scenario: the perk map counts what each perk touches, and its coverage only rises
     Spec: test/small/perk-map.test.ts
@@ -126,3 +126,21 @@ Feature: Perks that make possible what was impossible
     How: SpellSchools.emblem (src/presentation/spell-schools.ts) asks the spell's effects first; test/small/
       spell-school-glyphs extended
     When: M22-beta, Game
+
+  @OR-6100 @P3 @direction
+  Scenario: An animal affinity for each species with a portrait, offered by contact
+    Wanted: An animal affinity perk for each of the 81 species of data/paintings/animals.json, written as one Mercy
+      table over the species, each row its effect in Kyr: a verb or a sense suited to the animal (the owl sees in the
+      dark, the bat senses a dark room by sound, the otter swims as it walks, the mole digs through earth walls and
+      rubble, the spider climbs sheer walls, the crow finds small valuables in a room searched, the fox a way out of a
+      room it entered, the hedgehog's ambushed first blow does nothing, the salt ox carries double, the lantern-neck
+      its own light); its glyph the species' portrait; offered at the next level once the life has befriended,
+      studied or defeated one (a condition that reads the world), rangers and druids beginning with one | the owner,
+      1 December, "just for fun" (via the lead)
+    Status: open (1 Dec)
+    How: the Perk form takes a `for each species` row table (MercyPerks.expand) and a condition read from the world
+      (a contact fact: befriended, studied, slain), which Advancement cannot read today (it is given the creature
+      alone); the glyph rule widened to a portrait; the effects today's engine holds (digging, climbing, light, the
+      search) written first, the rest each a seam of its own (darkness unseen, swimming, carrying, the ambush), never
+      a fake bonus; a fragment spec for owl, otter, mole, crow and hedgehog; the perk map counting the family
+    When: M22-beta, World

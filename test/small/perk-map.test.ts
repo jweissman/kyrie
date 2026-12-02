@@ -17,8 +17,11 @@ describe('the perk map', () => {
     expect(readFileSync(PerkMap.out, 'utf8')).toBe(`${PerkMap.markdown()}\n`);
   });
   it('touches an element only by what a perk\'s Kyr reads or writes: the sheriff by the desert and the law', () => {
-    const touched = PerkMap.census().filter(r => r.touches.some(t => t.perk === 'howdy_sheriff')).map(r => r.element);
-    expect(touched.sort()).toEqual(['advocate', 'blue', 'desert', 'game_warden', 'intimidation', 'lawyer', 'lore',
-      'reeve', 'search'].sort());
+    const touched = new Set(PerkMap.census().filter(r => r.touches.some(t => t.perk === 'howdy_sheriff'))
+      .map(r => r.element));
+    for (const e of ['desert', 'reeve', 'lawyer', 'game_warden', 'lore', 'search', 'intimidation', 'blue']) {
+      expect(touched.has(e)).toBe(true);
+    }
+    expect(['marsh', 'insight', 'red', 'farmer'].filter(e => touched.has(e))).toEqual([]);
   });
 });

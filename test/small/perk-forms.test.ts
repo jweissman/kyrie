@@ -13,7 +13,7 @@ import { PartyCapabilities } from '../../src/campaign/party-capabilities';
 import { Traits } from '../../src/ports/traits';
 import { Callings } from '../../src/ports/callings';
 import type { Creature } from '../../src/creature';
-import type { PerkEffect } from 'kyr-lang';
+import { MercyPerks, type PerkEffect } from 'kyr-lang';
 
 // The perks declared in Mercy (data/rules/perks.mercy; OR-6090–OR-6095): each held as a trait, its colour read from
 // what its effects touch, its glyph its own, and each effect proved, in a fragment, to change what its holder can do.
@@ -54,10 +54,10 @@ describe('the perk form', () => {
     expect(declared.filter(p => p.offered === 'creation').map(p => [p.id, PerkForms.tone(p)])).toEqual([
       ['far_seeing', 'gold'], ['keen_eyed', 'blue'], ['tactician', 'red'], ['haggler', 'green'], ['mathematician', 'violet']]);
   });
-  it('gives every perk past a microperk a glyph of the emblems, and no two perks the same one', () => {
+  it('gives every major perk a glyph of the emblems, and no two perks the same one', () => {
     const known = new Set(Object.values(emblems.sets).flatMap(s => Object.keys(s.paths)));
     const glyphs = declared.flatMap(p => p.glyph ? [p.glyph] : []);
-    expect(declared.filter(p => p.tier >= 1 && !p.glyph).map(p => p.id)).toEqual([]);
+    expect(declared.filter(p => MercyPerks.glyphed(p.tier) && !p.glyph).map(p => p.id)).toEqual([]);
     expect(glyphs.filter(g => !known.has(g))).toEqual([]);
     expect(glyphs.filter((g, i) => glyphs.indexOf(g) !== i)).toEqual([]);
   });
@@ -69,9 +69,9 @@ describe('the perk form', () => {
     for (const q of ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma']) {
       const touching = declared.filter(p => p.effects.some(e => e.verb === 'quality' && e.target === q));
       expect(touching.some(p => p.kind === 'boost' && p.effects.every(e => (e.by ?? 1) > 0))).toBe(true);
-      expect(touching.some(p => p.kind === 'tradeoff' && p.effects.some(e => e.target === q && e.by! < 0))).toBe(true);
+      expect(touching.some(p => p.kind === 'trade-off' && p.effects.some(e => e.target === q && e.by! < 0))).toBe(true);
     }
-    const perception = declared.filter(p => p.kind === 'boost' && p.tier === 1 && Array.isArray(p.offered)
+    const perception = declared.filter(p => p.kind === 'boost' && p.tier === 'minor' && Array.isArray(p.offered)
       && !p.effects.some(e => e.verb === 'quality')).map(p => PerkForms.tone(p));
     expect(new Set(perception)).toEqual(new Set(['gold', 'blue', 'red', 'green', 'violet']));
   });

@@ -23,10 +23,10 @@ export class PerkForms {
   // a perk's colour is the family its effects touch most, the first touched on a tie; of a trade-off, what it gains
   // (what it lowers is its price, not its colour).
   static readonly families: Readonly<Record<Tone, readonly string[]>> = {
-    gold: ['insight', 'rites', 'wisdom', 'will'],
-    blue: ['lore', 'astronomy', 'wayfinding', 'woodcraft', 'reading_the_dead', 'search'],
+    gold: ['insight', 'rites', 'wisdom', 'will', 'charm', 'fear'],
+    blue: ['lore', 'astronomy', 'wayfinding', 'woodcraft', 'reading_the_dead', 'search', 'insanity'],
     red: ['initiative', 'hits', 'guard', 'strength', 'constitution', 'dexterity', 'fortitude', 'reflex', 'brawn',
-      'climbing', 'tumbling', 'intimidation', 'stealth', 'digging'],
+      'climbing', 'tumbling', 'intimidation', 'stealth', 'digging', 'poison'],
     green: ['persuasion', 'deception', 'performance', 'charisma'],
     violet: ['mathematics', 'lockwork', 'trapwork', 'mending', 'intelligence'] };
   private static expanded?: PerkDeclaration[];
@@ -38,6 +38,8 @@ export class PerkForms {
   }
   // The perks the text declares, read by Mercy now (for the kept reading, and the spec that holds it to the text).
   static read(): PerkDeclaration[] { return MercyPerks.read(perksText, 'data/rules/perks.mercy'); }
+  // The perks as the text reads now, the kept reading set aside (for the script that writes it).
+  static reread(): PerkDeclaration[] { return this.expanded = MercyPerks.expand(this.read(), this.domains); }
   // Every perk as the trait it is held as.
   static traits(): Record<string, Trait> {
     return Object.fromEntries(this.declared().map(p => [p.id, this.trait(p)]));
