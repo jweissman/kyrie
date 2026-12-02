@@ -28,7 +28,8 @@ describe('mathematical proof', () => {
     expect(check).toMatchObject({ actor: 't__party_1', difficulty: 40, die: 20, success: true, proof: true });
     const line = CombatPresenter.format(check, { combatants: [], turn: 0, actor: '', outcome: null });
     expect(line).toContain('by proof against 40');
-    expect(LineMoments.roll(line)).toMatchObject({ made: true, sure: true, need: 1 });
+    expect(LineMoments.thrown(check, { combatants: [], turn: 0, actor: '', outcome: null }))
+      .toMatchObject({ made: true, sure: true, need: 1 });
     const down = structuredClone(t.campaign.readout.creatures);
     down[0]!.state.hp = 0;
     expect(Checks.maker(t.campaign.catalog, down, 'mathematics')?.id).toBe('t__party_2');
@@ -45,8 +46,8 @@ describe('mathematical proof', () => {
     expect(draws.every(e => e.type === 'check' && e.difficulty === 35 && e.die && !e.unrolled)).toBe(true);
     const twenty = draws.find(e => e.type === 'check' && e.die === 20)!;
     expect(twenty).toMatchObject({ success: true });
-    expect(LineMoments.roll(CombatPresenter.format(twenty,
-      { combatants: [], turn: 0, actor: '', outcome: null }))).toMatchObject({ made: true, need: 20 });
+    expect(LineMoments.thrown(twenty, { combatants: [], turn: 0, actor: '', outcome: null }))
+      .toMatchObject({ made: true, need: 20 });
     expect(draws.some(e => e.type === 'check' && !e.success)).toBe(true);
     expect(Checks.make(catalog, creatures, { skill: 'lockwork', difficulty: 40, seed: 'ordinary' })[0])
       .toMatchObject({ success: false, unrolled: true });

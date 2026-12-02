@@ -1,3 +1,4 @@
+import { LineMoments, type Said } from './line-moments';
 import { Undertakings } from './undertakings';
 import { Sentences } from './sentences';
 import { BandNames } from '../narrative/band-names';
@@ -21,6 +22,9 @@ export interface ActionFeedback {
   attempt: string; result: string; resources: string[]; time: string; immediate: string[]; discoveries: string[];
   // Of the immediate, those that tell a roll made outside a fight (a check): what was rolled, against what.
   rolls: string[];
+  // Every check and save of the act, each thing seen through and each level gained, the line that tells it and what it
+  // is (LineMoments.told): said by the engine as it wrote it, never read back from its words (OR-5201).
+  moments?: Said[];
   observations: string[]; available: string[]; unavailable: string[]; events: string[];
   // Of the events, what came with the purse changing (RuleWords.paying): told as a change, never held for room.
   paid?: string[];
@@ -321,9 +325,11 @@ export class ActionFeedbackView {
       .filter(p => paying.has(p.id.split('@')[0]!)).map(p => p.text);
     return paid.length ? { paid } : {};
   }
+  // And what each roll, each thing seen through and each level gained is, as it is told (LineMoments.told).
   private static ran(event: CampaignEvent, names: Parameters<typeof CombatPresenter.format>[1]): Pick<ActionFeedback,
-    'lapsed' | 'way'> {
-    return { ...this.lapsed(event, names), ...event.way?.length ? { way: [...event.way] } : {} };
+    'lapsed' | 'way' | 'moments'> {
+    return { ...this.lapsed(event, names), ...event.way?.length ? { way: [...event.way] } : {},
+      moments: LineMoments.told(event.combat, names, e => CombatPresenter.format(e, names)) };
   }
   // What lasting conditions ran out (a light, a ward): by the event, and the condition's lifetime.
   private static lapsed(event: CampaignEvent, names: Parameters<typeof CombatPresenter.format>[1]):

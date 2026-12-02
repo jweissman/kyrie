@@ -1,3 +1,5 @@
+import type { BattleState, CombatEvent } from '../model';
+
 // What a line of the telling is, said by the engine that wrote it, so that no client reads it back from its words
 // (AR-05, MT-18's remainder: the page had read "seen through", "reaches level", a roll's sum and a panorama's bearings
 // out of the sentences, each a regex over prose that a rewording would have silently broken).
@@ -16,30 +18,28 @@ export interface Levelled { who: string; level: string; hp: string }
 export type SightPart = { part: 'sight'; bearing: string; distance: string; place: string }
   | { part: 'known'; place: string } | { part: 'credit' } | { part: 'way'; way: string } | { part: 'beyond'; beyond: string };
 export interface Typed { ended?: Ended; levelled?: Levelled; roll?: Throw; sight?: SightPart }
+// A line as the engine told it, with what it is: a roll, something seen through, a level gained.
+export interface Said { text: string; moment: Typed }
 export class LineMoments {
-  static readonly ending = /^(.+?) (each gain|gains) (\d+) experience: (.+), seen through\.$/;
-  static readonly levelling = /^(.+) reaches level (\d+) \(\+(\d+) HP\)\.$/;
   static readonly sightAt = new RegExp('^To the (north|north-east|east|south-east|south|south-west|west|north-west), '
     + '(not far off|some way off|a long way off|far off, through the glass): (.+)\\.$');
   static readonly known = /^You know it by its look: that is (.+)\.$/;
   static readonly credit = /^It is .+ that makes it out\.$/;
   static readonly way = /^The way to .+?: (.+)\.$/;
   static readonly beyond = /^Beyond it, over the march: (.+)\.$/;
-  static readonly rolled = new RegExp(String.raw`^(.+?) (makes|fails) the (.+?) check \(d20 (\d+) \+ .+ = (-?\d+)`
-    + String.raw` against (\d+)(?:; natural twenty resolves mathematics)?\)\.$`);
-  static readonly unrolled = new RegExp(String.raw`^(.+?) (needs no luck for it|has no chance of it) \((.+?): `
-    + String.raw`(?:at (?:worst|best) (-?\d+)|by proof) against (\d+)\)\.$`);
-  static readonly saved =
-    /^(.+?) (passes|fails) the (.*?) save \(d20 (\d+) \+ .+ = (-?\d+) against (\d+)(?:; [^)]+)?\)\.$/;
-  // Each line with what it is, where it is one of these; the rest as they were.
-  static typed<L extends { text: string }>(lines: L[]): (L & Typed)[] {
-    return lines.map(l => ({ ...l, ...this.of(l.text) }));
+  // Each line with what it is: what the engine said it was as it told it (moments: each roll, each thing seen through
+  // and each level of the act, with the line that tells it, see told; as tidied, see Narration.tidied), never read
+  // back from its words (OR-5201); and a part of a view from up high, by its words still.
+  static typed<L extends { text: string }>(lines: L[], moments: ReadonlyMap<string, Typed> = new Map()): (L & Typed)[] {
+    return lines.map(l => ({ ...l, ...this.of(l.text), ...moments.get(l.text) }));
   }
   static of(text: string): Typed {
-    const e = this.ending.exec(text), v = this.levelling.exec(text), roll = this.roll(text), sight = this.sight(text);
-    return { ...e ? { ended: { who: e[1]!, gain: e[2]!, amount: e[3]!, what: e[4]! } } : {},
-      ...v ? { levelled: { who: v[1]!, level: v[2]!, hp: v[3]! } } : {}, ...roll ? { roll } : {},
-      ...sight ? { sight } : {} };
+    const sight = this.sight(text);
+    return sight ? { sight } : {};
+  }
+  // The moments said, by the line that says each.
+  static keyed(said: readonly Said[] = []): Map<string, Typed> {
+    return new Map(said.map(s => [s.text, s.moment]));
   }
   private static sight(text: string): SightPart | undefined {
     const m = this.sightAt.exec(text), k = this.known.exec(text), w = this.way.exec(text), b = this.beyond.exec(text);
@@ -47,18 +47,53 @@ export class LineMoments {
       : this.credit.test(text) ? { part: 'credit' } : w ? { part: 'way', way: w[1]! }
       : b ? { part: 'beyond', beyond: b[1]! } : undefined;
   }
-  static roll(text: string): Throw | undefined {
-    const plain = this.unrolled.exec(text);
-    if (plain) {
-      const [, who, said, what] = plain, sure = said === 'needs no luck for it';
-      return { who: who!, what: this.named(what!), kind: 'check', need: sure ? 1 : 21, made: sure, sure };
+  // Each check and save of an act told (CombatPresenter.format), with the roll it was, from the event itself: who made
+  // it, by name as the line says them; what, as the page says it; the face; the least face that would have done it.
+  // And each thing seen through, and each level gained, with what it gave.
+  // told: the line the presenter tells it in (CombatPresenter.format, given by what tells it: the presentation does not
+  // reach back into the screen's presenter).
+  static told(events: readonly CombatEvent[], state: BattleState, told: (e: CombatEvent) => string): Said[] {
+    return events.flatMap(e => {
+      const roll = this.thrown(e, state), gained = roll ? {} : this.gained(e, state);
+      const moment: Typed = roll ? { roll } : gained;
+      return Object.keys(moment).length ? [{ text: told(e), moment }] : [];
+    });
+  }
+  // A level gained (CombatPresenter.gained: "Hild reaches level 3 (+6 HP)."), or experience for something seen through
+  // ("Hild gains 300 experience: the fever, seen through.", Progression: its `seen`).
+  private static gained(e: CombatEvent, state: BattleState): Typed {
+    if (e.type !== 'gain' || e.amount === undefined) { return {}; }
+    const who = [...state.combatants, ...state.departed ?? []].find(f => f.id === e.target)?.name ?? e.target;
+    if (!who) { return {}; }
+    if (e.detail.startsWith('level ')) { return { levelled: { who, level: e.detail.slice(6), hp: String(e.amount) } }; }
+    return e.seen && e.detail === `experience: ${e.seen}, seen through`
+      ? { ended: { who, gain: 'gains', amount: String(e.amount), what: e.seen } } : {};
+  }
+  static thrown(e: CombatEvent, state: BattleState): Throw | undefined {
+    if (e.type !== 'check' && e.type !== 'save') { return undefined; }
+    const known = [...state.combatants, ...state.departed ?? []];
+    const who = known.find(f => f.id === (e.type === 'check' ? e.actor : e.target))?.name
+      ?? (e.type === 'check' ? e.actor : e.target);
+    if (e.type === 'check') {
+      if (!e.actor) { return undefined; }
+      const what = this.named(e.skill);
+      if (e.unrolled) {
+        const sure = e.success || !!e.proof;
+        return { who, what, kind: 'check', need: sure ? 1 : 21, made: sure, sure };
+      }
+      return e.die === undefined ? undefined : { who, what, kind: 'check', die: e.die, need: this.need(e), made: e.success };
     }
-    const check = this.rolled.exec(text), save = check ? undefined : this.saved.exec(text), m = check ?? save;
-    if (!m) { return undefined; }
-    const [, who, said, what, die, total, against] = m, face = Number(die);
-    const need = Math.min(20, Math.max(2, Number(against) - (Number(total) - face)));
-    return { who: who!, what: this.named(what!), kind: check ? 'check' : 'save', die: face, need,
-      made: said === 'makes' || said === 'passes' };
+    // A foe's death save is never told (CombatPresenter.format).
+    const foe = state.combatants.find(f => f.id === e.target)?.team === 'goblins';
+    if (!who || e.immune || e.die === undefined || (e.kind === 'death' && foe)) {
+      return undefined;
+    }
+    return { who, what: this.named(e.kind ?? e.stat ?? ''), kind: 'save', die: e.die, need: this.need(e),
+      made: e.success };
+  }
+  // The least face that would have done it: what was needed less all that was added to the die, on its twenty faces.
+  private static need(e: { difficulty: number; rolled: number; die?: number }): number {
+    return Math.min(20, Math.max(2, e.difficulty - (e.rolled - e.die!)));
   }
   // A skill as the page says it ("sleight_of_hand" is "sleight of hand").
   private static named(skill: string): string { return skill.replace(/_/g, ' ').trim(); }

@@ -60,4 +60,14 @@ describe('the page\'s reads of words', () => {
       expect(read).not.toContain(gone);
     }
   });
+  // And the engine reads none of its own sentences back for what a line is (OR-5201): a roll, something seen through
+  // and a level gained are said as they are told (LineMoments.told, ActionFeedback.moments), never parsed out of them.
+  it('in the engine, read no roll, level or thing seen through out of a line\'s words', () => {
+    const moments = readFileSync(join(import.meta.dir, '../../src/presentation/line-moments.ts'), 'utf8');
+    for (const gone of ['(makes|fails) the', '(passes|fails) the', 'reaches level (', 'seen through\\.$',
+      'needs no luck for it|']) {
+      expect(moments).not.toContain(gone);
+    }
+  });
 });
+
