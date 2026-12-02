@@ -3,7 +3,7 @@ import { Tiny } from '../support/tiny';
 import { PlaySession } from '../../src/session/play-session';
 import { Journey } from '../../src/session/journey';
 
-// A Paragon pin (doc/architecture/mission-21/paragon-pins.md): a deep dwarven mine. A company goes down a shaft into
+// A Paragon pin (doc/history/missions/21/paragon-pins.md): a deep dwarven mine. A company goes down a shaft into
 // the dark, finds a vein by searching, takes its ore, climbs out, is saved and restored, and goes back down to find the
 // place as it left it: the vein worked, the ore gone, what was learned still known. Through the player's own acts.
 const mine = `

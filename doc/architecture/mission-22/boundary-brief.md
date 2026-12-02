@@ -4,7 +4,7 @@ Verbatim, as the owner gave it.
 
 So just a thought but it might be to interesting to apply some design pressure and testing of the setting/framework boundary? If you like you could commission an independent investigation into the architectural boundary between Kyrie's setting-independent platform and the Westernesse/Orsino realization.
 
-Begin by reading `doc/architecture/mission-21/abstraction-tower.md`, `doc/history/reviews/headless-rpg-investigation.md`, `doc/history/architecture-2026-10/composition.md`, `doc/architecture/domain-model.md`, the Living Design Atlas, and the earlier discussions of formally diverse adventures.
+Begin by reading `doc/history/missions/21/abstraction-tower.md`, `doc/history/reviews/headless-rpg-investigation.md`, `doc/history/architecture-2026-10/composition.md`, `doc/architecture/domain-model.md`, the Living Design Atlas, and the earlier discussions of formally diverse adventures.
 
 **The question is not whether Kyrie can narrate science fiction. It is whether another setting can define and execute its own game without inheriting Westernesse's ontology or gameplay assumptions.**
 

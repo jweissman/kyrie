@@ -8,14 +8,14 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 
 - 1374 Markdown files, 3537 files in all, 253.5 MB;
 - 4 files at the top of doc/; 315 Markdown files in the reference layer (reference folders and the current mission);
-- 375 in the history, 451 in the adventures' records;
+- 437 in the history, 451 in the adventures' records;
 - 1084 images, 193.3 MB.
 
 ## Every folder
 
 | Folder | .md | Files | Size | Kind | Last touched | Cited by code | by specs | by docs |
 |---|--:|--:|--:|---|---|--:|--:|--:|
-| doc/ | 1374 | 3537 | 253.5 MB | reference | 2026-12-02 | 313 | 323 | 4 |
+| doc/ | 1374 | 3537 | 253.5 MB | reference | 2026-12-02 | 314 | 323 | 4 |
 | &nbsp;&nbsp;adventures/ | 451 | 518 | 17.3 MB | adventure record | 2026-12-02 | 28 | 61 | 7 |
 | &nbsp;&nbsp;&nbsp;&nbsp;a-winter-in-carth/ | 26 | 26 | 503 KB | adventure record | 2026-10-28 | 1 | 1 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;playtest/ | 10 | 10 | 342 KB | adventure record | 2026-10-28 | 1 | 0 | 2 |
@@ -83,17 +83,11 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;windfall/ | 2 | 2 | 10 KB | adventure record | 2026-11-25 | 0 | 0 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;winnard/ | 2 | 2 | 8 KB | adventure record | 2026-12-01 | 1 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;woadsel/ | 2 | 2 | 10 KB | adventure record | 2026-11-29 | 0 | 0 | 0 |
-| &nbsp;&nbsp;architecture/ | 312 | 566 | 79.7 MB | reference | 2026-12-02 | 131 | 133 | 23 |
-| &nbsp;&nbsp;&nbsp;&nbsp;mission-21/ | 81 | 241 | 62.5 MB | generated (outputs kept where their generator writes) | 2026-12-01 | 14 | 21 | 5 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aesthetic/ | 6 | 99 | 40.8 MB | generated (outputs kept where their generator writes) | 2026-11-13 | 1 | 1 | 0 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;first-minute/ | 1 | 2 | 452 KB | generated (outputs kept where their generator writes) | 2026-11-16 | 0 | 0 | 0 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;first-touch/ | 0 | 23 | 19.3 MB | generated (outputs kept where their generator writes) | 2026-11-14 | 0 | 0 | 0 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;interaction/ | 4 | 10 | 387 KB | generated (outputs kept where their generator writes) | 2026-11-16 | 0 | 0 | 1 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;laboratory/ | 2 | 10 | 392 KB | generated (outputs kept where their generator writes) | 2026-11-13 | 1 | 0 | 0 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;play-tools/ | 0 | 8 | 10 KB | generated (outputs kept where their generator writes) | 2026-11-13 | 0 | 0 | 0 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rules/ | 9 | 10 | 336 KB | generated (outputs kept where their generator writes) | 2026-11-26 | 6 | 7 | 1 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;terminal/ | 4 | 14 | 194 KB | generated (outputs kept where their generator writes) | 2026-11-14 | 3 | 0 | 1 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;world/ | 1 | 10 | 53 KB | generated (outputs kept where their generator writes) | 2026-11-12 | 0 | 1 | 1 |
+| &nbsp;&nbsp;architecture/ | 250 | 364 | 18.2 MB | reference | 2026-12-02 | 130 | 121 | 24 |
+| &nbsp;&nbsp;&nbsp;&nbsp;mission-21/ | 19 | 39 | 1016 KB | generated, and the SRD rules notes specs cite (the record is in history) | 2026-12-01 | 12 | 9 | 3 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;laboratory/ | 2 | 10 | 392 KB | generated, and the SRD rules notes specs cite (the record is in history) | 2026-11-13 | 1 | 0 | 0 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rules/ | 9 | 10 | 336 KB | generated, and the SRD rules notes specs cite (the record is in history) | 2026-11-26 | 6 | 7 | 1 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;terminal/ | 4 | 14 | 194 KB | generated, and the SRD rules notes specs cite (the record is in history) | 2026-11-14 | 3 | 0 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;mission-22/ | 118 | 176 | 8.2 MB | baselines and goldens (read by specs) | 2026-12-02 | 40 | 78 | 6 |
 | &nbsp;&nbsp;&nbsp;&nbsp;mission-22-beta/ | 48 | 64 | 1.4 MB | current mission | 2026-12-02 | 23 | 6 | 9 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cold/ | 12 | 15 | 921 KB | current mission | 2026-11-24 | 0 | 0 | 0 |
@@ -137,7 +131,7 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-11-29-careful-reader/ | 2 | 5 | 198 KB | record (cold-play rounds) | 2026-11-29 | 0 | 0 | 0 |
 | &nbsp;&nbsp;design/ | 81 | 90 | 3.8 MB | reference | 2026-12-02 | 117 | 66 | 23 |
 | &nbsp;&nbsp;&nbsp;&nbsp;cold-play-2026-11-25/ | 4 | 10 | 78 KB | reference | 2026-11-25 | 0 | 0 | 1 |
-| &nbsp;&nbsp;features/ | 0 | 321 | 1.1 MB | register (features as files) | 2026-12-02 | 10 | 4 | 0 |
+| &nbsp;&nbsp;features/ | 0 | 321 | 1.1 MB | register (features as files) | 2026-12-02 | 11 | 4 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;I-play/ | 0 | 39 | 242 KB | register (features as files) | 2026-12-02 | 0 | 2 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;II-world/ | 0 | 53 | 184 KB | register (features as files) | 2026-12-02 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;III-simulation/ | 0 | 163 | 112 KB | register (features as files) | 2026-12-02 | 0 | 0 | 0 |
@@ -146,7 +140,7 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;VI-platform/ | 0 | 27 | 176 KB | register (features as files) | 2026-12-02 | 2 | 1 | 0 |
 | &nbsp;&nbsp;generation/ | 1 | 8 | 201 KB | reference | 2026-11-05 | 1 | 0 | 6 |
 | &nbsp;&nbsp;handbook/ | 4 | 5 | 1.5 MB | generated | 2026-12-02 | 4 | 1 | 1 |
-| &nbsp;&nbsp;history/ | 375 | 1840 | 146.8 MB | history | 2026-11-29 | 19 | 18 | 29 |
+| &nbsp;&nbsp;history/ | 437 | 2042 | 208.3 MB | history | 2026-11-29 | 23 | 31 | 29 |
 | &nbsp;&nbsp;&nbsp;&nbsp;activation/ | 50 | 61 | 721 KB | history | 2026-11-24 | 6 | 4 | 3 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;corpus/ | 32 | 32 | 90 KB | history | 2026-11-13 | 2 | 3 | 3 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;modules/ | 3 | 3 | 78 KB | history | 2026-11-13 | 0 | 0 | 2 |
@@ -158,7 +152,7 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;findings/ | 3 | 6 | 231 KB | history | 2026-11-13 | 0 | 0 | 6 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;src/ | 0 | 3 | 100 KB | history | 2026-11-13 | 0 | 0 | 3 |
 | &nbsp;&nbsp;&nbsp;&nbsp;generation/ | 5 | 5 | 25 KB | history | 2026-11-13 | 0 | 0 | 3 |
-| &nbsp;&nbsp;&nbsp;&nbsp;missions/ | 179 | 650 | 57.3 MB | history | 2026-11-13 | 3 | 7 | 14 |
+| &nbsp;&nbsp;&nbsp;&nbsp;missions/ | 241 | 852 | 118.8 MB | history | 2026-11-13 | 6 | 20 | 17 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;06/ | 1 | 1 | 6 KB | history | 2026-11-13 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;07/ | 1 | 1 | 10 KB | history | 2026-11-13 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;08/ | 2 | 2 | 34 KB | history | 2026-11-13 | 0 | 0 | 0 |
@@ -174,6 +168,7 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;18/ | 25 | 40 | 4.7 MB | history | 2026-11-13 | 2 | 1 | 6 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;19/ | 28 | 115 | 17.5 MB | history | 2026-11-13 | 0 | 3 | 7 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20/ | 63 | 130 | 4.6 MB | history | 2026-11-13 | 1 | 0 | 5 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;21/ | 62 | 202 | 61.5 MB | history |  | 3 | 13 | 4 |
 | &nbsp;&nbsp;&nbsp;&nbsp;paintings/ | 5 | 5 | 84 KB | history | 2026-11-29 | 1 | 0 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;playtests/ | 84 | 947 | 87.3 MB | history | 2026-11-21 | 4 | 1 | 25 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blind-2026-11-13/ | 1 | 6 | 3.8 MB | history | 2026-11-13 | 0 | 0 | 1 |
@@ -233,19 +228,19 @@ replaces each image under the same name.
 | doc/history/missions/19/evidence | 47 | 15.7 MB | link to a CI artifact (keep a contact index) |
 | doc/history/missions/14/independent-review-follow-up-2026-10-24/evidence | 82 | 15.1 MB | link to a CI artifact (keep a contact index) |
 | doc/history/playtests/cold-2026-10-19/evidence | 98 | 13.0 MB | link to a CI artifact (keep a contact index) |
-| doc/architecture/mission-21/aesthetic/continuity | 18 | 12.6 MB | thumbnail (cited: keep the names) |
+| doc/history/missions/21/aesthetic/continuity | 18 | 12.6 MB | link to a CI artifact (keep a contact index) |
 | doc/history/playtests/product-2026-10-19/evidence | 97 | 11.5 MB | link to a CI artifact (keep a contact index) |
-| doc/architecture/mission-21/aesthetic/hold | 8 | 6.2 MB | thumbnail (cited: keep the names) |
+| doc/history/missions/21/aesthetic/hold | 8 | 6.2 MB | link to a CI artifact (keep a contact index) |
 | doc/architecture/reviews/assets | 5 | 3.7 MB | thumbnail, or link to a CI artifact |
 | doc/history/playtests/blind-2026-11-13/assets | 5 | 3.7 MB | keep |
 | doc/history/missions/18/map | 10 | 3.6 MB | keep |
 | doc/history/playtests/mission-9-2026-10-22 | 32 | 3.5 MB | keep |
 | doc/history/playtests/long-man-2026-10-22 | 46 | 3.5 MB | keep |
 | doc/history/missions/15/priority-iii/compositions | 39 | 3.4 MB | keep |
-| doc/architecture/mission-21/aesthetic/scenes/combat | 4 | 3.2 MB | thumbnail (cited: keep the names) |
+| doc/history/missions/21/aesthetic/scenes/combat | 4 | 3.2 MB | keep |
 | doc/history/playtests/mission-10-2026-10-22 | 29 | 3.0 MB | keep |
 | doc/history/playtests/ordinary-expedition-2026-10-30 | 47 | 2.6 MB | keep |
 | doc/history/playtests/rededge-2026-10-20 | 22 | 2.6 MB | keep |
 | doc/design | 3 | 2.6 MB | thumbnail (cited: keep the names) |
-| doc/architecture/mission-21/aesthetic/scenes/dialogue | 4 | 2.4 MB | thumbnail (cited: keep the names) |
+| doc/history/missions/21/aesthetic/scenes/dialogue | 4 | 2.4 MB | keep |
 | doc/history/missions/14/independent-review-2026-10-24/evidence | 25 | 2.4 MB | keep |

@@ -9,7 +9,7 @@ This note answers from the code as it stands in the `m21` worktree (15386e37). I
 working tree, which held another agent's uncommitted timing instrumentation (`Costs`) in `content.ts`,
 `module-bundle.ts`, `world-assembler.ts` and `campaign.ts`. Against the commit, those files' lines may be one to
 three lower. It builds on Experiment B
-([world/construction.md](world/construction.md)), which measured world construction and showed by a long spec
+([world/construction.md](../../history/missions/21/world/construction.md)), which measured world construction and showed by a long spec
 (`test/crossing-order.test.ts:101`, an `it.failing`) that a country beyond a march depends on the order of crossings.
 Nothing was run for this note: no tests, benchmarks or world draws. Every file:line was read. A claim marked
 *inferred* follows from reading the code but was not observed in a run. Measured figures are quoted from Experiment B.
@@ -320,7 +320,7 @@ random identity, and the long spec that checks it exists already as an inverted 
 ## 5. A staged path
 
 Within Mission 21's scope, the brief rules out "comprehensive lazy world generation"
-(`doc/architecture/mission-21/brief.md:205`). The steps below are small, and each is checkable without the long
+(`doc/history/missions/21/brief.md:205`). The steps below are small, and each is checkable without the long
 lane.
 
 1. **A cheap parity check first.** Call `WorldAssembler.beyond` for one cell twice, with different `exclude`,

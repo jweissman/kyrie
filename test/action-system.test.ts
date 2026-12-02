@@ -9,7 +9,7 @@ import type { ReaderApp } from '../web/reader/reader-app';
 import { Act, type Draw } from '../web/reader/stage/act';
 
 // One action system for every act in the world (the owner, 14 November: "fictional actions should not look like links
-// in a web document"; register CN-04, census in doc/architecture/mission-21/aesthetic/census.md). Two halves, both
+// in a web document"; register CN-04, census in doc/history/missions/21/aesthetic/census.md). Two halves, both
 // fast: the act atom as rendered carries the system's marks (data-act, its id; drawn as a row, or as a glyph that keeps
 // its own picture); and nowhere in the reader's pages does an element do a world act without that mark, nor is any act
 // a bare link. Application navigation (the encyclopedia, the title, the options) may stay a link: it does no act.

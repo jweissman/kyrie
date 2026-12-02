@@ -8,7 +8,7 @@ import { ModuleWriter } from 'kyr-lang';
 import type { Campaign } from '../src/campaign/campaign';
 import { GeneratedWorld } from './support/generated';
 
-// The long half of Mission 21's progressive-commitment demonstration (doc/architecture/mission-21/world/
+// The long half of Mission 21's progressive-commitment demonstration (doc/history/missions/21/world/
 // construction.md §4; the short half is test/small/lazy-neighbours). a1's first country and the two countries beyond
 // its western and northern march-stones, realised as the company first stands at each: west then north, north then
 // west, and west, the game kept and opened again, then north; a purchase made at home before any crossing. A long spec

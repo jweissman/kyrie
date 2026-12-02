@@ -2,7 +2,7 @@
 
 The owner: convert the groundwork into a substantially better game; the decisive evidence is sitting down to play. The
 first genuinely blind playtest of the deployed build (2ea49419;
-[history/playtests/blind-2026-11-13](../../history/playtests/blind-2026-11-13/README.md)) would not play again
+[history/playtests/blind-2026-11-13](../../playtests/blind-2026-11-13/README.md)) would not play again
 tomorrow. "I would want to return to Westernesse's world, but not yet to the act of playing Westernesse." This page
 says what the lead has decided from it and where each part went. Register rows: BP-01 to BP-09 (§33).
 

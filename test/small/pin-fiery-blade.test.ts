@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
-// A Paragon pin (doc/architecture/mission-21/paragon-pins.md): a knight takes up a magical blade and swings it at
+// A Paragon pin (doc/history/missions/21/paragon-pins.md): a knight takes up a magical blade and swings it at
 // foes that answer fire differently. The blade is Westernesse's own wonder, the longsword of flames, whose every
 // landed blow carries a second, fire harm; the foes take the catalog's fire affinity (half) and vulnerability
 // (double), as their variations of the elemental give them. What is proved is the kernel's and the content's: the

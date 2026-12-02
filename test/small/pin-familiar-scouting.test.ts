@@ -4,7 +4,7 @@ import { Tiny } from '../support/tiny';
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
 
-// A Paragon pin (doc/architecture/mission-21/paragon-pins.md), kept failing: familiar scouting. A mage's owl is sent
+// A Paragon pin (doc/history/missions/21/paragon-pins.md), kept failing: familiar scouting. A mage's owl is sent
 // over the wall into the yard the company cannot see into, and comes back knowing who stands there; the company
 // then knows it too. Today nothing sends a companion apart from the company, nor lets one perceive or learn alone,
 // nor passes what it learned to the company: perception and knowledge belong to the company whole (`noticed`,

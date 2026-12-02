@@ -2,7 +2,7 @@
 // Discovery for the action button (the owner, 17 November): how soon the first page is ready, whether layouts hold
 // still, what each family of control looks like in each of its states, and whether touch, keyboard and pointer each
 // commit it. Measures, never judges: the findings are written from it by hand
-// (doc/architecture/mission-21/button-discovery.md).
+// (doc/history/missions/21/button-discovery.md).
 //   KYRIE_BROWSER=1 bun test/support/ui-discovery.ts [--runs 2] [--out doc/architecture/mission-21/button-data.json]
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

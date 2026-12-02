@@ -3,7 +3,7 @@ import { Laboratory } from '../../scripts/laboratory';
 import { PlayTool } from '../../src/cli/play-tool';
 import { VoiceContext } from '../../src/narrative/voice-context';
 
-// A paragon pin (doc/architecture/mission-21/paragon-pins.md), the remembered favour, in the laboratory: help someone,
+// A paragon pin (doc/history/missions/21/paragon-pins.md), the remembered favour, in the laboratory: help someone,
 // leave, come back later, and find the relationship and the opportunity changed. The rats seen to, Mik is grateful
 // (bond: friend, so he is greeted as one); a day on, asked how the store keeps, he has a friend's price on what lights
 // the way down. Before, he had stayed a stranger however much was done for him.

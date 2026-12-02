@@ -149,7 +149,7 @@ Also landed, for observability:
 4. **A smaller rules environment:** the canon optional for a world that needs no planes, and the shared rules split
    into a prelude and Westernesse's own (below).
 5. **Lazy materialization and order independence** (SP-02): see
-   [order-independent-generation.md](order-independent-generation.md). Its inferred finding, that every generated
+   [order-independent-generation.md](../../../architecture/mission-21/order-independent-generation.md). Its inferred finding, that every generated
    country's module is seeded alike, so `s2_priest` may be rolled alike in every country, wants checking first; it is
    given to the performance investigation ([perf-investigation-brief.md](perf-investigation-brief.md)).
 

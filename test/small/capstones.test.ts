@@ -11,7 +11,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // The capstone map (the owner, 15 November): the table of features a mature platform has, held as a ratchet. The
 // table is the owner's whole (51 features, six sections); every proof named is a spec that exists; every probe
 // observes what the claim says (a present claim is executable, and an absent one fails when the feature arrives, to
-// be promoted); each probe is cheap. Not a verdict on quality: see doc/architecture/mission-21/capstones-brief.md.
+// be promoted); each probe is cheap. Not a verdict on quality: see doc/history/missions/21/capstones-brief.md.
 describe('the capstone map', () => {
   const root = join(import.meta.dir, '..', '..');
   it('holds the whole table, by section', () => {

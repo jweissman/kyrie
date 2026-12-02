@@ -44,13 +44,13 @@ The recurring standard is that the world must reward attention, the chosen thing
 
 Read:
 
-- `doc/architecture/mission-21/brief.md`
-- `doc/architecture/mission-21/retrospective.md`
-- `doc/architecture/mission-21/handoff-to-m22.md`
-- `doc/architecture/mission-21/obligations-review-15-nov-late.md`
-- `doc/architecture/mission-21/owner-rulings-nov16.md`
-- `doc/architecture/mission-21/interaction-contract.md`
-- `doc/architecture/mission-21/colour-atlas.md`
+- `doc/history/missions/21/brief.md`
+- `doc/history/missions/21/retrospective.md`
+- `doc/history/missions/21/handoff-to-m22.md`
+- `doc/history/missions/21/obligations-review-15-nov-late.md`
+- `doc/history/missions/21/owner-rulings-nov16.md`
+- `doc/history/missions/21/interaction-contract.md`
+- `doc/history/missions/21/colour-atlas.md`
 
 The most recent explicit owner rulings take precedence over incompatible older suggestions. Identify stale design documentation and reconcile it rather than maintaining two competing contracts.
 
@@ -58,13 +58,13 @@ The most recent explicit owner rulings take precedence over incompatible older s
 
 Read:
 
-- `doc/architecture/mission-21/owner-first-minute.md`
-- `doc/architecture/mission-21/first-touch.md`
-- `doc/architecture/mission-21/first-minute/critique.md`
-- `doc/architecture/mission-21/interaction/`
-- `doc/architecture/mission-21/loading-boundaries.md`
-- `doc/architecture/mission-21/performance-report.md`
-- `doc/architecture/mission-21/owner-title-onboarding.md`
+- `doc/history/missions/21/owner-first-minute.md`
+- `doc/history/missions/21/first-touch.md`
+- `doc/history/missions/21/first-minute/critique.md`
+- `doc/history/missions/21/interaction/`
+- `doc/history/missions/21/loading-boundaries.md`
+- `doc/history/missions/21/performance-report.md`
+- `doc/history/missions/21/owner-title-onboarding.md`
 
 Understand what was tested, what was actually deployed, which alternatives were rejected, and which remain promising.
 
@@ -78,7 +78,7 @@ Read:
 - `doc/architecture/mission-21/capstones.md`
 - `doc/architecture/mission-21/verb-pins.md`
 - `doc/architecture/mission-21/rules/srd-fidelity.md`
-- `doc/architecture/mission-21/casting-fiction.md`
+- `doc/history/missions/21/casting-fiction.md`
 - `doc/architecture/capability-audit.md`
 - `doc/history/findings/`
 - The preceding mission briefs, closures, audits, and inherited registers

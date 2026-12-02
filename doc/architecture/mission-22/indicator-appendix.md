@@ -1,7 +1,7 @@
 # The opportunity indicator: a normative appendix to the colour atlas (M22 Phase 2)
 
 Written for authors, generation, the page, the terminal and the specs. It extends
-[../mission-21/colour-atlas.md](../mission-21/colour-atlas.md) (the owner, 15 November); it does not replace it.
+[../mission-21/colour-atlas.md](../../history/missions/21/colour-atlas.md) (the owner, 15 November); it does not replace it.
 
 **The rule.** An indicator has two dimensions:
 - **Kind** is drawn by hue: what sort of opportunity the character perceives.

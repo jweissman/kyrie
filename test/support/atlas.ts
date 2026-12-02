@@ -12,7 +12,7 @@ import type { Frame } from '../../src/creation/protocol';
 import type { Aspect } from '../../src/presentation/glance-types';
 
 // How the atlas tells one opportunity, by where it lies and who is looking (the owner, 15 November: atlas perception,
-// characterized; doc/architecture/mission-21/atlas-perception.md). A hamlet of four places in a line: the green where
+// characterized; doc/history/missions/21/atlas-perception.md). A hamlet of four places in a line: the green where
 // the company stands, the lane a step off, the yard two, and the shed beyond the yard's padlocked door. One kind of
 // opportunity is put at one of them, as the shared rules write it (nothing is invented for the table), and the place is
 // read as both clients read it: the page from the glance's acts, likenesses, sensed and idle ways; the terminal from
