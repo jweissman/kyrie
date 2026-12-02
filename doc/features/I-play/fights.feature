@@ -358,3 +358,13 @@ Feature: Fights that cost
     How: acceptance: two quantity measures (combat's choice-mattered share and lost-by-encounter quartiles) with
       bands read from CI, the measure's soundness argued in doc/design/direction-2026-11-29-combat.md
     When: M22-beta, Instruments
+
+  @OR-6124 @P2 @requirement
+  Scenario: One or two combats a game day off the core loop
+    Wanted: The world gate's band (OR-6121) reads 2.18 combats a game day over the census walks, above the owner's one
+      or two (1 December): the first hours are dense (a1's gold-follower meets 3 in its first 6.6 hours, iscoed's 3 in
+      16), the long walks thin (thorn's 4 in 72 hours). Read what each walk's fights are (a road band, a place's, a
+      story's) and even the first days out, so that the pooled rate comes within the band without either the dense
+      start or the empty road being the whole of it | the meter-1201 builder, 1 December (scripts/quantity/days.ts)
+    Status: open (1 Dec)
+    When: M22-beta, World

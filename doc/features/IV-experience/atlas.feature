@@ -191,3 +191,12 @@ Feature: The Atlas: marks and their witnesses
     Status: open (29 Nov)
     Sources: the owner, 19 Nov (doc/design/directions-2026-11-19.md), §2 (kept whole; filed by the asks audit of 29 Nov)
     When: a direction kept whole
+
+  @OR-6125 @P2 @requirement
+  Scenario: Every Atlas colour offered often enough in a life's first days to be taken
+    Wanted: The world gate's colour exposure (OR-6122) finds violet offered six times in four census walks (about 260
+      presses) and taken twice, red 46 / 5 and green 54 / 8 against blue's 545 offers; thorn's gold-follower takes only
+      two colours. A floor on each colour's offers in a walk where it is clearly too low (violet first), held once the
+      world gives it | the meter-1201 builder, 1 December (scripts/quantity/days.ts)
+    Status: open (1 Dec)
+    When: M22-beta, World

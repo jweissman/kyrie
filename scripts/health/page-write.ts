@@ -49,9 +49,9 @@ export class HealthPageWriter {
   }
   static said(id: string, r: Row): string {
     const held = r.kind === 'report' ? 'reported, not held' : r.ok ? 'within its band' : 'out of its band';
-    return id === 'daily' ? `${r.value} a game day off the core loop, the median walk (${held})`
-      : id === 'exposure' ? `${r.value} of the five Atlas colours both offered and taken in a life's first days, the `
-        + `median life (${held})` : `${r.value} words not seen before, an hour of play past the first, the median life `
+    return id === 'daily' ? `${r.value} a game day off the core loop, the census walks pooled (${held})`
+      : id === 'exposure' ? `${r.value} of the five Atlas colours both offered and taken, the median walk `
+        + `(${held})` : `${r.value} words not seen before in the second hour of play, the median walk `
           + `(${held})`;
   }
   static async quality(path: string | undefined, root: string, by: string, env: Env):

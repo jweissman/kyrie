@@ -12,6 +12,8 @@ import { QuantityCaution } from './caution';
 import { QuantityDescents, type Delver } from './descending';
 import { QuantityStaging, type Stager } from './staging';
 import { QuantityProvinces } from './provinces';
+import { QuantityDays } from './days';
+import { QuantityReturns } from './returns';
 
 // Five expeditions on the reference seed (OR-1390, the economy review's Priority 0: doc/reviews/conflict-economy-
 // boredom-stimulation.md §8, §9): a rung-3 player with an explicit policy, not a search.
@@ -51,6 +53,8 @@ export interface Trip {
   // count: the review's Wave 2, "record total presses"), and whether it went down by a way made sure (Descents).
   moves: Record<Kind, number>; presses: Record<Kind, number>; descended: boolean; coin: number; items: string[];
   invested?: number; fell: boolean;
+  // The fights it began and the game minutes it took, town to town (QuantityDays: combats a game day).
+  fights?: number; minutes?: number;
   changed: { options: number; world: number; learned: number; risk: number; memory: number };
 }
 export class QuantityExpeditions {
@@ -83,11 +87,11 @@ export class QuantityExpeditions {
       '--opening', 'none', '--origin', 'wanderer']));
     const s = journey.session, out: Trip[] = [], start = this.coin(s), wares = QuantityLadder.wares(s.campaign);
     this.takes = QuantityDungeon.takes(s.campaign, 'region__s1_ud_site');
-    let last = this.snapshot(s);
+    let last = QuantityReturns.snapshot(s);
     const seen = new Map<string, Set<string>>();
     for (let n = 1; n <= trips && s.campaign.running && this.standing(s); n++) {
-      const trip = await this.trip(s, n, seen), now = this.snapshot(s);
-      trip.changed = { ...trip.changed, ...this.compare(last, now) };
+      const trip = await this.trip(s, n, seen), now = QuantityReturns.snapshot(s);
+      trip.changed = { ...trip.changed, ...QuantityReturns.compare(last, now) };
       out.push(trip);
       last = now;
     }
@@ -121,7 +125,7 @@ export class QuantityExpeditions {
       { attacks: 0, traps: 0, risked: 0, avoided: 0, deepest: 0, turned: '' }, answers: [], routine: { below: 0, above: 0 }, watches: 0, rooms: 0, moves: this.zero(), presses: this.zero(), descended: false, coin: 0, items: [], fell: false,
       changed: { options: 0, world: 0, learned: 0, risk: 0, memory: 0 } };
     let options = 0;
-    const began = this.watch(s);
+    const began = this.watch(s), clock = QuantityDays.clock(s);
     this.tally = trip.routine; this.pressed = trip.presses;
     if (n === 1) {
       const h = new HonestPlayer(s), at = s.campaign.history.length;
@@ -151,6 +155,7 @@ export class QuantityExpeditions {
       await this.sell(s);
     }
     for (const e of s.campaign.history.slice(from)) { trip.moves[this.kind(e.action)]++; }
+    Object.assign(trip, QuantityDays.spent(s, from, clock));
     trip.coin = this.coin(s); trip.invested = QuantityStaging.invested.get(s) ?? 0;
     trip.watches = this.watch(s) - began;
     trip.rooms = s.campaign.world.related('been').filter(r => r.args[0] === 'party' && r.args[1]!.startsWith('region__s1_ud_'))
@@ -388,30 +393,6 @@ export class QuantityExpeditions {
     if (flee && QuantityCaution.flees(b.state.combatants, b.events)) { this.fled.n++; return flee; }
     return Tactics.choose(b.state, b.plain(legal));
   }
-  // What the company knows, holds and has done, and the world round it, at a return.
-  static snapshot(s: PlaySession) {
-    const w = s.campaign.world, facts = new Set<string>();
-    for (const name of w.module.relations.map(r => r.name)) {
-      for (const r of w.related(name)) { facts.add(`${name}(${r.args.join(',')})`); }
-    }
-    return { facts, bands: this.bands(s) };
-  }
-  // What changed between two returns, each by a stated list: the world (who is dead, a thing's state, where a thing
-  // or a band is, what is for sale, what is opened or searched, what is stale), facts learned, the risk below (bands
-  // able in the deep place), and what people remember of the company (gratitude, tolerance, help, a word said or told).
-  static readonly world = /^(dead|state|at|forSale|unopened|searched|stale|peaceable)\(/;
-  static readonly memory =
-    /^(grateful|tolerates|helpedBy|toldBy|witnessed|hostile|betrayed|paidUp|[\w]+__said_[\w]+|[\w]+__told)\(/;
-  static compare(a: ReturnType<typeof QuantityExpeditions.snapshot>, b: typeof a) {
-    const changed = [...b.facts].filter(f => !a.facts.has(f)).concat([...a.facts].filter(f => !b.facts.has(f)));
-    const company = /\(party\b|region__member_|region__party_|_person\b/;
-    // The world of the loop: the reference town and the dead place under its woods (region__s1_), not the country's
-    // comings and goings elsewhere.
-    return { world: changed.filter(f => this.world.test(f) && !company.test(f) && f.includes('region__s1_')).length,
-      learned: [...b.facts].filter(f => f.startsWith('knows(party,') && !a.facts.has(f)).length,
-      risk: Math.abs(b.bands - a.bands),
-      memory: [...b.facts].filter(f => !a.facts.has(f) && this.memory.test(f)).length };
-  }
   // The options newly legal at a place since the company was last there (its commands, item ids aside).
   private static offered(s: PlaySession, seen: Map<string, Set<string>>, place: string): number {
     if (this.here(s) !== place) { return 0; }
@@ -424,11 +405,6 @@ export class QuantityExpeditions {
     const was = seen.get(place);
     seen.set(place, new Set([...was ?? [], ...now]));
     return was ? [...now].filter(id => !was.has(id)).length : 0;
-  }
-  private static bands(s: PlaySession): number {
-    const c = s.campaign;
-    return c.module.entities.filter(e => e.type === 'group' && e.id.startsWith('region__s1_ud_')
-      && c.world.test({ kind: 'call', name: 'able', args: [e.id] })).length;
   }
   // The rows the page offers, as the page's journey reads them from its screen (never asked for outside the frame).
   private static ids(s: PlaySession): string[] { return Journey.of(s).choices().map(c => c.command); }

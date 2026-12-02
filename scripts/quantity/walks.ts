@@ -16,6 +16,7 @@ import { BoredomCensus } from '../boredom-census';
 import { DifferenceCensus } from '../difference-census';
 import { NoviceCountry } from '../novice-country';
 import { QuantityPlaces, type Grounds } from './places';
+import { QuantityDays, type Lived } from './days';
 import type { CampaignEvent } from '../../src/campaign/campaign';
 
 // A turn as the Atlas drew it: its rows' colours by tone (the runner's rows, each by the one indicator its aspects
@@ -38,9 +39,11 @@ export interface Walked {
   name: string; seed: string; minutes: number; turns: Turned[]; fights: number; aims: AimRead[]; people: Mattered[];
   // Its time and fights at combat places and on the roads, and its expeditions (QuantityPlaces).
   grounds?: Grounds;
+  // Its presses as a life's days are read (QuantityDays): the colours offered and taken, the words new at each.
+  days?: Lived;
 }
 interface State { s: PlaySession; w: Walked; aims: Map<string, AimRead>; from: number; start: Set<string>;
-  town?: string }
+  town?: string; seen: Set<string>; shown?: Said }
 
 // The walked runs scripts/quantity reads (see quantity.md): the warrior's golden walk (its kept lines through the
 // runner, as the quality gate plays it), and the gold-follower (HonestPlayer: the page's lead, every step) on each
@@ -71,10 +74,10 @@ export class QuantityWalks {
   }
   private static state(s: PlaySession, name: string, seed: string): State {
     const c = s.campaign, w: Walked = { name, seed, minutes: 0, turns: [], fights: 0, aims: [], people: [],
-      grounds: QuantityPlaces.empty() };
+      grounds: QuantityPlaces.empty(), days: QuantityDays.empty() };
     const here = c.world.one('at', c.playerActor ?? 'party') ?? '';
     const town = NoviceCountry.containing(c, here, 'settlement')?.id;
-    return { s, w, aims: new Map(), from: c.history.length, start: new Set(c.readout.partyIds),
+    return { s, w, aims: new Map(), from: c.history.length, start: new Set(c.readout.partyIds), seen: new Set(),
       ...town ? { town } : {} };
   }
   private static before(st: State) {
@@ -96,6 +99,8 @@ export class QuantityWalks {
     QuantityPlaces.turn(c, st.w.grounds!, { from: b.at, to: BoredomCensus.here(st.s), minutes: took, events,
       gold: this.coin(st) - b.gold });
     st.w.turns.push(this.turned(r, said));
+    QuantityDays.press(st.w.days!, st.seen, { ...st.shown ? { prev: st.shown } : {}, events, now: said });
+    st.shown = said;
   }
   private static coin(st: State): number {
     const c = st.s.campaign;

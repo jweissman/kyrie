@@ -5,6 +5,7 @@ import { QuantityBestiary } from './bestiary';
 import { QuantityLadder } from './ladder';
 import type { Trip } from './expeditions';
 import { QuantityPainted } from './painted';
+import { QuantityDays } from './days';
 
 // How each quantity is worked out from what was read (see QuantityMeasures for what each is held to).
 export class Reckon {
@@ -320,6 +321,10 @@ export class Reckon {
     return { value: r.leads.filter(l => l.wandered === null).length, note: `of ${r.leads.length}; wandered to it in `
       + r.leads.map(l => `${l.name} ${l.wandered ?? '—'}`).join(', ') };
   }
+  // A life's days (QuantityDays): combats a game day, the Atlas's colours offered and taken, new words an hour.
+  static daily(r: Readings): Reading { return QuantityDays.daily(r); }
+  static exposure(r: Readings): Reading { return QuantityDays.exposure(r); }
+  static novelty(r: Readings): Reading { return QuantityDays.novelty(r); }
   static colours(r: Readings): Reading {
     if (!r.leads) { return { value: null, note: 'not read' }; }
     return { value: this.median(r.leads.map(l => l.above.length)), note: r.leads.map(l => `${l.name} `

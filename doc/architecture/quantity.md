@@ -264,6 +264,29 @@ lethal, the place itself foreboding it. Three measures read it.
   fifths) or not at all. It reads 50%: the second turned back hurt, and the fourth fell. It is the same on main
   (OR-1860), and the fifth never goes, so the ladder's rung measures read 99. It becomes a band once it is understood.
 
+## A life's days (1 December, OR-6121 to OR-6123)
+
+The owner, 1 December: one or two combats a game day even off the core loop, exposure to the different Atlas
+colours, and the interest of choices (how many new words a player sees as time goes on). `scripts/quantity/days.ts`
+reads all three on each press of the census walks (the golden walk and the gold-follower on iscoed, a1 and thorn,
+none of them led along the reference game's core loop):
+
+- **Combats a game day** (`daily`, band 1 to 2). The walks' fights over their game time, pooled: a fight is too rare
+  an event to read a rate from one walk's few hours. Each walk's own rate is said beside it, and so is each
+  five-expedition life's (the core loop), whose trips now keep their fights and game minutes. First reading, local:
+  2.18, out (OR-6124); the core loop 4.4 a day on s0 and s4.
+- **Atlas colours** (`exposure`, a report). The rows of each press by colour, and the colour of the row taken: the act
+  done is matched to the row that does it (its name, the row's arguments among the act's, a journey by any of its
+  legs). The measure is the median walk's colours both offered and taken, of five; each colour's offers and takes
+  are said. First reading: 4; violet six offers in four walks (OR-6125, the floor wanted).
+- **New words** (`novelty`, a report). The words of each press's rows, its scene's lines and what its acts told (a
+  reply, a perception, a voiced line) that the walk never showed before, summed an hour of sixty presses at a time
+  (a part hour of fifteen presses or more scaled to the hour). The measure is the median walk's second hour; the
+  curve is said. First reading: 504 (the first hours 1,000 to 1,500).
+
+The five-expedition lives act by the engine's commands, not through the runner's frames, so they give only their
+fights and game time; their colours and words are not read.
+
 ## What it does not read yet
 
 - The day's coin is the best one outing and one job within reach: the most a day can bring, not what a player is

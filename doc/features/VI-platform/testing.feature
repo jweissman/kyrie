@@ -372,3 +372,41 @@ Feature: Testing instruments
       than its freshness said "not measured since …"; no headline and no tree scores. The old meter stays behind
       --full and --sources
     When: M22-beta, Instruments
+
+  @OR-6121 @P2 @requirement
+  Scenario: The world gate reads combats a game day off the core loop
+    Spec: test/small/quantity-days.test.ts
+    In: a life's days, read by the world gate
+    Test: reads combats a game day pooled over the census walks, the five-expedition lives said beside them
+    Status: closed (1 Dec, meter-1201): the owner, 1 December ("even off the Gladiator start and not led along the
+      core loop, aim for 1–2 combats per day"). scripts/quantity/days.ts: the census walks' fights over their game
+      time, pooled (a fight is too rare to read a rate from one walk's hours), held in the band 1 to 2; each walk's,
+      and the five-expedition lives' (their trips now keep fights and game minutes), said beside it. First reading,
+      local: 2.18 a day, out (12 fights in 5.5 days: golden walk 1.27, iscoed 4.47, a1 10.96, thorn 1.34); on the
+      core loop, s0 4.39, s4 4.37, s7 2.77. The band out is OR-6124
+    When: M22-beta, Instruments
+
+  @OR-6122 @P2 @requirement
+  Scenario: The world gate reports the Atlas colours a life is offered and takes
+    Spec: test/small/quantity-days.test.ts
+    In: a life's days, read by the world gate
+    Test: reads the Atlas's colours each walk was both offered and took, and each colour's offers and takes
+    Status: closed (1 Dec, meter-1201): the owner, 1 December ("exposure to the different Atlas colours"). Each press
+      of the census walks: the rows shown by colour, and the colour of the row taken (the act done matched to the
+      row that does it: its name, its arguments among the act's, a journey by its legs). A report: the median walk's
+      colours both offered and taken, of five, and each colour's offers and takes. First reading, local: 4 (golden
+      walk 4, iscoed 5, a1 4, thorn 2); blue 545 / 26, gold 183 / 114, green 54 / 8, red 46 / 5, violet 6 / 2. The
+      floor wanted is OR-6125
+    When: M22-beta, Instruments
+
+  @OR-6123 @P2 @requirement
+  Scenario: The world gate reports the words a player has never seen, hour by hour
+    Spec: test/small/quantity-days.test.ts
+    In: a life's days, read by the world gate
+    Test: reads new words hour by hour, the measure the walks' second hours, a part hour under fifteen presses dropped
+    Status: closed (1 Dec, meter-1201): the owner, 1 December ("interest of choices … how many new words a player
+      sees as time goes on"). Each press of the census walks: the words of its rows, its scene's lines and what its
+      acts told (each event's response, perceptions and voiced lines) never shown before; the curve an hour of sixty
+      presses at a time, the measure the median walk's second hour. A report. First reading, local: 504 (iscoed h1
+      1293 h2 507, a1 h1 1055 h2 504, thorn h1 1037 h2 250; the golden walk is under an hour of presses)
+    When: M22-beta, Instruments
