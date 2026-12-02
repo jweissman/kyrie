@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Character creation
 
+  Scenario: hints the emblems as the calling's instrument, on the folio, every calling by its picture, all at once
+    Spec: test/features/character/calling-instrument.pin.test.ts
+    In: Character › The calling as an instrument
+    Test: hints the emblems as the calling's instrument, on the folio, every calling offered by its picture, all at once
+
   Scenario: makes a mage with a school and spells, and a warrior with neither, from the same flow
     Spec: test/features/character/creation-and-checks.pin.test.ts
     In: Character › Creation with meaningful differentiation
@@ -96,10 +101,10 @@ Feature: Character creation
     In: Character › The callings' figures
     Test: asks the calling as figures, each card its own, and the hold still takes it
 
-  Scenario: draws a card as its figure beside its name: no mark, no border, the sheet read as a mask
+  Scenario: draws a calling's figure as the design system's, the sheet read as a mask
     Spec: test/features/character/calling-figures.pin.test.ts
     In: Character › The callings' figures
-    Test: draws a card as its figure beside its name: no mark, no border, the sheet read as a mask
+    Test: draws a calling's figure as the design system's, the sheet read as a mask
 
   Scenario: asks a press first, then holds, then the long hold that makes the life, never going back to a lighter
     Spec: test/features/interface/commit-grammar.pin.test.ts
@@ -136,10 +141,10 @@ Feature: Character creation
     In: Interface › The phases of creation
     Test: sets the calling's figure beside its phase once it is taken, and the rail draws it tiny
 
-  Scenario: stands the figures in a row, the one considered come forward and said in a line
+  Scenario: draws the rows as names alone and the wheel in their order, one card lit in both
     Spec: test/features/character/calling-instrument.pin.test.ts
     In: Character › The calling as an instrument
-    Test: stands the figures in a row, the one considered come forward and said in a line
+    Test: draws the rows as names alone and the wheel in their order, one card lit in both
 
   Scenario: once taken, stands for the life tiny in the rail, and at its icon size in the life made
     Spec: test/features/character/calling-instrument.pin.test.ts
@@ -395,10 +400,10 @@ Feature: Character creation
     In: Character › A calling's figure, the design system's
     Test: has three sizes, each a whole fraction of its cell, and its rules the same on the page and in the book
 
-  Scenario: stands at its icon size in the calling's row of figures, the one come forward whole
+  Scenario: stands nowhere on the calling's own step, whose wheel is the owner's emblems
     Spec: test/features/character/calling-figure-mark.pin.test.ts
     In: Character › A calling's figure, the design system's
-    Test: stands at its icon size in the calling's row of figures, the one come forward whole
+    Test: stands nowhere on the calling's own step, whose wheel is the owner's emblems
 
   Scenario: stands at its icon size by the calling's name on its page in the book, in the life made and in the review
     Spec: test/features/character/calling-figure-mark.pin.test.ts

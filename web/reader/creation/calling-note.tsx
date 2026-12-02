@@ -1,0 +1,36 @@
+import { useRef } from 'react';
+import type { CreationCard } from '../../../src/creation/creation-flow';
+import { Typography } from '../../../src/presentation/typography';
+import { CreationCards } from './creation-cards';
+
+// The encyclopedia's note on what is attended to (the owner, 2 December: "an editorial and intellectual accompaniment
+// to the player's attention … That content should remain stable until the player directs their attention elsewhere.
+// It should not flicker in and out because the pointer briefly leaves an element, an animation occurs or the
+// underlying action list recomposes. The system should retain the last meaningful object of attention"): the entry of
+// the card attended to, read from the engine's catalog as the book's page reads it (its statbox, its account, its
+// ways), on the page's own paper: no leaf laid on it, no ground of its own. It follows attention alone: the card lit
+// (the menu's lit row, the emblem the hand is on); a card the step no longer holds for a moment (the rows recomposed)
+// leaves the last one shown, never nothing. Its running head says whose encyclopedia it is.
+export class CallingNote {
+  static View({ cards, lit, section }: { cards: CreationCard[]; lit: string; section: string }) {
+    const card = CallingNote.useKept(cards.find(c => c.id === lit));
+    if (!card) { return null; }
+    const entry = card.entry;
+    return <aside className="calling-note" data-region="note" data-note={card.id} aria-live="polite"
+      aria-label={`${card.name}, from the encyclopedia`}>
+      <header className="note-running"><span>The Encyclopedia of Imbar</span><span>{section}</span></header>
+      <div className="note-body" key={card.id}>
+        <h2 className="note-title">{Typography.curl(card.name)}</h2>
+        {entry?.statbox ? <CreationCards.Statbox entry={entry} /> : entry && <CreationCards.Gives entry={entry} />}
+        <CreationCards.Words entry={entry} text={card.text} />
+        <CreationCards.Ways entry={entry} />
+      </div>
+    </aside>;
+  }
+  // The last card attended to that the step held: kept while none is found.
+  static useKept(card?: CreationCard): CreationCard | undefined {
+    const kept = useRef(card);
+    if (card) { kept.current = card; }
+    return kept.current;
+  }
+}

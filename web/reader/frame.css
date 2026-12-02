@@ -94,7 +94,12 @@ html, body { overflow: hidden; }
 .title-menu ul { list-style: none; margin: 0; padding: 0; }
 .title-menu ul { display: grid; gap: 6px; }
 .title-menu:not(.begin-menu) { width: min(400px, 100%); }
-.title-menu:not(.begin-menu) ul { gap: 10px; }
+.title-menu:not(.begin-menu) ul { gap: 8px; }
+/* The sigil at the column's head, alone (TitlePage.Sigil): the tower and its light drawn in a hairline of the name's
+   ink, a little taller than the name is set, at the column's left edge with everything under it; no light about it. */
+.title-menu .title-sigil { display: block; margin: 0 0 18px; color: var(--dim); }
+.title-menu .title-sigil .mark-glyph { display: block; width: 18px; height: 36px; margin: 0; }
+.title-menu .title-sigil .mark-glyph line { stroke-width: 1.1; vector-effect: non-scaling-stroke; }
 /* A kept game that could not be opened, said plainly under the ways in (OR-300): words, neutral, never a row. */
 .title-menu .title-told { margin: 14px 0 0; font: 400 14px/1.5 var(--told); color: var(--dim); text-wrap: pretty; }
 /* The title's rail (OpeningPages.rail, OR-4850): Options, a hammer, and the encyclopedia, a book, at the corner where
@@ -122,11 +127,14 @@ html, body { overflow: hidden; }
   --row-tone: rgb(236, 230, 217); }
 :root .title-menu .way-in.choice-row.choice-row > .row-label { font: 500 15px/1.2 var(--do); letter-spacing: .26em;
   text-transform: uppercase; padding-left: .26em; }
-:root .title-menu:not(.begin-menu) .way-in.choice-row.choice-row { padding: 0 18px 0 34px; min-height: 58px;
+/* Restrained (the owner, 2 December: "The buttons are too large. The title page needs greater restraint, elegance and
+   compositional balance"): the ways in the size of the name's own type and a little more, in a narrow column, the
+   height of a touch and no more, their ground the faintest; still the only rows on the page, their mark at the left. */
+:root .title-menu:not(.begin-menu) .way-in.choice-row.choice-row { padding: 0 14px 0 28px; min-height: 44px;
   color: rgba(236, 230, 217, .86); }
-:root .title-menu:not(.begin-menu) .way-in.choice-row.choice-row > .row-mark { left: 12px; top: 16px; bottom: 16px; }
-:root .title-menu:not(.begin-menu) .way-in.choice-row.choice-row > .row-label { font-size: 18px; letter-spacing: .24em;
-  padding-left: .24em; }
+:root .title-menu:not(.begin-menu) .way-in.choice-row.choice-row > .row-mark { left: 10px; top: 13px; bottom: 13px; }
+:root .title-menu:not(.begin-menu) .way-in.choice-row.choice-row > .row-label { font-size: 13px; letter-spacing: .3em;
+  padding-left: .3em; }
 :root .title-menu .way-in.choice-row.choice-row:is([data-considered], :focus-visible) { color: var(--ivory); }
 .title-page .credit { position: absolute; left: max(20px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
   margin: 0; font: 400 11.5px var(--do); color: var(--dim); letter-spacing: .04em; }
@@ -367,7 +375,7 @@ html, body { overflow: hidden; }
 /* The title's ways in, the safe zone's width on a narrow screen (OR-380); on a wide one they stay centred under the name,
    the title's own composition (OR-382). How a life begins asks in the frame's column, where creation's rows then stand:
    its question over its rows and its sentence under them, at the left of the column as every menu's words are. */
-@media (max-width: 899px), (orientation: portrait) { .title-menu { width: var(--menu-rows); } }
+@media (max-width: 899px), (orientation: portrait) { .title-menu, .title-menu:not(.begin-menu) { width: var(--menu-rows); } }
 .title-page:is([data-mode="begin"], [data-mode="closed"]) { padding: 0; }
 .title-page:is([data-mode="begin"], [data-mode="closed"]) .title-main { width: 100%; align-items: flex-end;
   padding-right: var(--menu-edge); text-align: left; }
@@ -380,6 +388,9 @@ html, body { overflow: hidden; }
   .title-page[data-mode="title"] .title-main { width: 100%; align-items: flex-end; padding-right: var(--menu-edge);
     text-align: left; }
   .title-page[data-mode="title"] .title-menu { width: var(--menu-rows); }
+  /* Its ways in at the column's left edge, as every menu's rows begin there, but narrow (OR-7192): a way in is a few
+     letters, and a row the column's whole width had read as a utilitarian menu. */
+  .title-page[data-mode="title"] .title-menu:not(.begin-menu) ul { max-width: 288px; }
 }
 /* The oracle (OR-1151): a developer's, in a dev build or with ?oracle alone. A small neutral ring in the corner the
    frame leaves (its margin, bottom left), never over the stage's words; pressed, what is seen as plain text in an

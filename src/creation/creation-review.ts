@@ -61,4 +61,15 @@ export class CreationReview {
     const turn = 360 / Math.max(1, step.cards.length), over = step.chosen ?? step.drawn;
     return { signs: step.cards.map((c, i) => ({ id: c.id, at: i * turn })), ...over ? { zenith: over } : {} };
   }
+  // A step's own hints over the making's (curtain: CreationFlow.hints): the sky's stars where it asks the sky; and
+  // where the step is one set of figures, all at once, and every card has its emblem (the callings', the owner's
+  // pictures), the emblems as its instrument, on the folio, the encyclopedia's paper, whole (the owner, 2 December:
+  // "If a page is going to prominently surface encyclopedia illustrations and entries, the entire page should
+  // generally belong to the parchment aesthetic. Do not flicker a large piece of parchment onto an otherwise dark
+  // glass composition"): no curtain behind it, the paper under the whole window.
+  static hinted(step: CreationStep, curtain: PageHints): PageHints {
+    if (step.present === 'sky') { return { ...curtain, instrument: 'stars', sky: CreationReview.sky(step) }; }
+    if (step.present === 'figures' && step.cards.every(c => c.art)) { return { instrument: 'emblems', theme: 'folio' }; }
+    return curtain;
+  }
 }

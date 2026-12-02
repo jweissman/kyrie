@@ -51,16 +51,13 @@ describe('Character › A calling\'s figure, the design system\'s', () => {
     const page = renderToStaticMarkup(createElement(Figures.View, { figure: f, size: 'icon' }));
     expect(page).toBe(FigureMark.svg(f, { size: 'icon' }));
   });
-  it('stands at its icon size in the calling\'s row of figures, the one come forward whole', () => {
+  // The calling's own step draws no figure (OR-7190): its instrument the owner's emblems, its rows their names alone.
+  it('stands nowhere on the calling\'s own step, whose wheel is the owner\'s emblems', () => {
     const step = made().state().steps.find(s => s.id === 'calling')!;
     const html = renderToStaticMarkup(createElement(ComposedCreation.Options, { offer: ComposedOptions.of(step),
       turn: () => undefined, lit: 'monk', consider: () => undefined, choose: () => undefined, read: () => undefined,
       press: step.press }));
-    const sizes = drawn(html);
-    expect(sizes.length).toBe(making.callings.length);
-    expect(sizes.filter(([s]) => s === 'whole')).toEqual([['whole', 64, 64]]);
-    expect(sizes.filter(([s]) => s === 'icon').length).toBe(making.callings.length - 1);
-    expect(sizes.every(([s, w, h]) => w === h && w === FigureMark.px[s as keyof typeof FigureMark.px])).toBe(true);
+    expect(drawn(html)).toEqual([]);
   });
   it('stands at its icon size by the calling\'s name on its page in the book, in the life made and in the review', () => {
     const e = made(), step = e.state().steps.find(s => s.id === 'calling')!, card = step.cards.find(c => c.id === 'thief')!;

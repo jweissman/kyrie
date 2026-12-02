@@ -31,11 +31,13 @@ describe('Interface › Pages the engine draws', () => {
     expect(page.hints).toEqual({ backdrop: 'embers', heading: 'name' });
     // And its rail (OR-4850): Options and the encyclopedia, the engine's rows with their own acts, apart from its rows.
     expect(page.rail).toEqual([OpeningPages.tools, OpeningPages.book]);
-    // Its line under the name, the engine's words (OR-529), drawn under the heading with the studio's emblem beside it.
+    // Its line under the name, the engine's words (OR-529), drawn under the heading; the studio's emblem the column's
+    // sigil over the name (OR-7192: the owner, 2 December, "a purely graphic emblem or sigil at the top").
     expect(page.line).toBe(Identity.line);
     const drawn = renderToStaticMarkup(createElement(TitlePage.View, { app: app('title') }));
     expect(drawn).toContain(`<p class="title-line">${Identity.line}</p>`);
-    expect(drawn).toMatch(/<h1 class="mark"[^>]*><svg class="mark-glyph"/);
+    expect(drawn).toMatch(/<span class="title-sigil" aria-hidden="true"><svg class="mark-glyph"[^]*<\/span>/);
+    expect(drawn).toMatch(/<\/svg><\/span><h1 class="mark"/);
     expect(OpeningPages.begin().rows.map(r => r.id)).toEqual(['build', 'set-out-now', 'back']);
     expect(OpeningPages.begin({ kept: 'bakelo' }).rows.map(r => r.id)).toEqual(['build', 'set-out-now', 'back']);
     // No map asked (OR-1271): the acts that set out say the saved game is replaced then.

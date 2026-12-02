@@ -22,11 +22,16 @@ const setting: Setting = { title: 'Marshfen', generated: true, terrain: 'forest'
 const frame = readFileSync('web/reader/frame.css', 'utf8');
 
 describe('Interface › Creation behind its curtain', () => {
+  // But the callings' figures, drawn by the owner's emblems, on the folio's paper whole (OR-7190: no parchment on the
+  // dark).
   it('hints the curtain for every page of the making, and the stars where the sky is asked', () => {
     const flow = new CreationFlow(setting, Creation.catalog());
     for (const step of flow.steps()) {
-      expect([step.id, step.hints?.backdrop]).toEqual([step.id, 'curtain']);
-      expect([step.id, step.hints?.instrument]).toEqual([step.id, step.present === 'sky' ? 'stars' : undefined]);
+      const folio = step.present === 'figures';
+      expect([step.id, step.hints?.backdrop, step.hints?.theme]).toEqual([step.id, folio ? undefined : 'curtain',
+        folio ? 'folio' : undefined]);
+      expect([step.id, step.hints?.instrument]).toEqual([step.id, step.present === 'sky' ? 'stars'
+        : folio ? 'emblems' : undefined]);
     }
     const engine = new EngineCreation();
     engine.begun(setting, { campaign: 'world', seed: 'curtain' });

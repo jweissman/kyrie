@@ -4,7 +4,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Creation } from '../../../web/engine/creation';
 import { CreationFlow } from '../../../src/creation/creation-flow';
 import { ComposedOptions } from '../../../web/reader/creation/composed-options';
-import { FigureCard } from '../../../web/reader/creation/figure-card';
 import { Figures } from '../../../web/reader/creation/figures';
 import type { Setting } from '../../../src/creation/protocol';
 import making from '../../../data/origins/making.json';
@@ -28,23 +27,19 @@ describe('Character › The callings\' figures', () => {
     // The callings not offered to a new life have no figure.
     expect([figures.cleric, figures.bard]).toEqual([undefined, undefined]);
   });
+  // The step is still the figures' (every calling its figure, all at once), its instrument now the owner's emblems
+  // (OR-7190): the rows its names alone, the figure kept for the rail and the life made (calling-instrument.pin).
   it('asks the calling as figures, each card its own, and the hold still takes it', () => {
     const step = new CreationFlow(core, Creation.catalog()).steps().find(s => s.id === 'calling')!;
-    expect([step.present, step.all]).toEqual(['figures', true]);
+    expect([step.present, step.all, step.hints?.instrument]).toEqual(['figures', true, 'emblems']);
     expect(step.cards.every(c => c.figure?.sheet === 'callings')).toBe(true);
     expect(step.press).toEqual({ kind: 'hold', take: 'Take up this calling', ms: expect.any(Number) });
     const offer = ComposedOptions.of(step);
-    expect([offer.figures, offer.options.every(o => o.figure && !o.glyph)]).toEqual([true, true]);
+    expect(offer.options.every(o => !o.figure && !o.glyph)).toBe(true);
   });
-  it('draws a card as its figure beside its name: no mark, no border, the sheet read as a mask', () => {
-    const step = new CreationFlow(core, Creation.catalog()).steps().find(s => s.id === 'calling')!;
-    const option = ComposedOptions.of(step).options.find(o => o.id === 'mage')!;
-    const html = renderToStaticMarkup(createElement(FigureCard.View, { option, lit: true, onConsider: () => undefined,
-      onChoose: () => undefined, press: step.press }));
-    expect(html).toContain('data-option="mage"');
-    expect(html).toContain('data-considered="true"');
+  it('draws a calling\'s figure as the design system\'s, the sheet read as a mask', () => {
+    const figure = Creation.catalog().callings.find(c => c.id === 'mage')!.figure!;
+    const html = renderToStaticMarkup(createElement(Figures.View, { figure, size: 'icon' }));
     expect(html).toContain(`<image href="${Figures.src('callings')}" x="0" y="0" width="64" height="384">`);
-    expect(html).toContain('<span class="figure-name">Mage</span>');
-    expect(html).not.toMatch(/row-mark|prism-bar/);
   });
 });

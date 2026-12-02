@@ -7,7 +7,7 @@ import type { SheetCamera } from './contact-sheet-camera';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 
 // The callings as the owner asked for them on 29 November (OR-2512, OR-2513, OR-2514): the making on the reference
-// country, every step pictured; at the calling's step its figures, and each calling read, its page in the book; the
+// country, every step pictured; at the calling's step its wheel, and each calling read, its note (OR-7190); the
 // life made, and Change something, its review; then the encyclopedia: its four cards, each calling's page in the
 // Callings chapter, the Wonders and the Perks.
 //   bun scripts/contact-sheets.ts --walks title,callings --sizes 1280x800,390x844
@@ -43,17 +43,17 @@ export class SheetCallings {
     await cam.step('review', 'Creation: Change something, the review of what was taken', () =>
       page.click('[data-option="change"]'));
   }
-  // Each calling read at a press: its page in the book, then back to the figures.
+  // Each calling read at a press on its row: the wheel turned to it, its note under the rows (OR-7190), and the note
+  // read to its foot.
   private static async read(cam: SheetCamera, page: Page): Promise<void> {
     for (const id of SheetCallings.six) {
       if (!await page.locator(`[data-option="${id}"]`).count()) { continue; }
       await page.click(`[data-option="${id}"]`);
-      await page.waitForSelector('.creation-book');
-      await cam.shot(`calling-${id}`, `Creation: the ${id}'s page, read from its figure`);
-      await page.evaluate(() => { const b = document.querySelector('.creation-book .book-body')!; b.scrollTop = b.scrollHeight; });
-      await cam.shot(`calling-${id}-end`, `Creation: the ${id}'s page, read to its foot`);
-      await page.keyboard.press('Escape');
-      await page.waitForSelector('.creation-book', { state: 'detached' });
+      await page.waitForSelector(`.calling-note[data-note="${id}"]`);
+      await page.waitForTimeout(1000);
+      await cam.shot(`calling-${id}`, `Creation: the ${id} read from its row, the wheel turned to it, its note`);
+      await page.evaluate(() => { const b = document.querySelector('.calling-note')!; b.scrollTop = b.scrollHeight; });
+      await cam.shot(`calling-${id}-end`, `Creation: the ${id}'s note, read to its foot`);
     }
   }
   private static at(site: string, file: string): string { return `file://${join(site, 'encyclopedia', file)}`; }

@@ -23,11 +23,12 @@ import { CardDraw, type DrawnFace } from './card-draw';
 // is considered by, where that is not its line (a people's first sentence).
 // entry: what the reference says of it (the handbook's own entry: its facts and rules), for a client to set beside the
 // choice as it is considered (the owner, 17 November: "hovering over Elf shows the details for elves"; PA-05).
-// figure: its small figure (a calling's), where the setting draws one (Figure).
+// figure: its small figure (a calling's), where the setting draws one (Figure); art: its emblem, a picture (a path
+// among the paintings: a calling's), for an instrument that draws the step.
 // face: a card of the draw as it lies (CardDraw: face down, or turned over to its face and its two plain lines).
 export interface CreationCard {
   id: string; name: string; line?: string; text?: string; group?: string; shut?: string; emblem?: string;
-  aside?: string; say?: string; entry?: CreationEntry; figure?: Figure; face?: DrawnFace;
+  aside?: string; say?: string; entry?: CreationEntry; figure?: Figure; face?: DrawnFace; art?: string;
 }
 // play: what it is in play, in a line (a people's qualities as a stat line, a calling's hit die and armour: see
 // CreationEntries), set under its name.
@@ -194,8 +195,7 @@ export class CreationFlow {
       const how = step.how ?? (first ? weight ? CreationReview.hows.hold : CreationReview.hows.tap : undefined);
       return { ...step, ...how ? { how } : {}, cards: this.ranked(step),
         place: { at: i + 1, of: all.length + 1 },
-        hints: step.present === 'sky' ? { ...CreationFlow.hints, instrument: 'stars', sky: CreationReview.sky(step) }
-          : CreationFlow.hints,
+        hints: CreationReview.hinted(step, CreationFlow.hints),
         ...press ? { press } : {}, ...CreationFlow.leading.includes(step.id) ? { leads: true } : {} };
     });
   }
@@ -300,8 +300,8 @@ export class CreationFlow {
       CreationFlow.figured({ id: 'calling', ask: 'Choose your calling', present: 'rows', emblems: true,
         ...this.mine('calling', m.classId), cards: c.callings.filter(x => StandingCallings.offered(c, m.standing, x.id)
           && (!people || people.callings.includes(x.id) || StandingCallings.own(c, m.standing) === x.id))
-          .map(x => ({ id: x.id, name: x.name, line: x.line,
-          text: x.text, emblem: x.id, ...x.figure ? { figure: x.figure } : {}, ...CreationFlow.said(x),
+          .map(x => ({ id: x.id, name: x.name, line: x.line, text: x.text, emblem: x.id,
+          ...x.figure ? { figure: x.figure } : {}, ...x.art ? { art: x.art } : {}, ...CreationFlow.said(x),
           ...CreationFlow.has(CreationEntries.calling(x)) })) }),
       ...this.specialty(), ...this.spells(),
       // Every kind of life at once, each said by what it is and beside it the reference's entry (the owner, 18

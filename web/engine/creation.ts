@@ -118,10 +118,11 @@ export class Creation {
       ...c?.abilities.includes('set_spear') ? { braces: true } : {},
       entry: ReferenceCatalog.entry(`class:${id}`), weapons: this.arms(id), ...this.figure(id) };
   }
-  // A calling's small figure, where the setting draws one (data/origins/making.json's figures).
-  private static figure(id: string): Pick<Catalog['callings'][number], 'figure'> {
-    const figure = ReferenceSettlement.figure(id);
-    return figure ? { figure } : {};
+  // A calling's small figure and its emblem, where the setting draws them (data/origins/making.json's figures and
+  // emblems).
+  private static figure(id: string): Pick<Catalog['callings'][number], 'figure' | 'art'> {
+    const figure = ReferenceSettlement.figure(id), art = ReferenceSettlement.emblem(id);
+    return { ...figure ? { figure } : {}, ...art ? { art } : {} };
   }
   // A school, a god's domain or a way: a school by its name without "Specialist" and its specialist ("Abjurer"), a
   // domain by its own name ("Life", not "Vitalist", which is its clerics' title), a way by its name, with a sentence

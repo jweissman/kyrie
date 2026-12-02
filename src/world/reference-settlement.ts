@@ -75,6 +75,12 @@ export class ReferenceSettlement {
     const { sheet, cells } = making.figures, at = cells.indexOf(id);
     return at < 0 ? undefined : { sheet, at, of: cells.length };
   }
+  // A calling's emblem, the owner's picture of it, where there is one (making.json's emblems): its path among the
+  // paintings, for the instrument that asks the calling.
+  static emblem(id: string): string | undefined {
+    const { path, cells } = making.emblems;
+    return cells.includes(id) ? `${path}/${id}.webp` : undefined;
+  }
   static others(region: Region): Settlement[] { return region.settlements.filter(s => !this.is(region, s)); }
   static of(region: Region): Settlement | undefined {
     const s = region.settlements[0];
