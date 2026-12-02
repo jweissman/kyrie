@@ -25,37 +25,29 @@ Feature: Detail realised on approach, never contradicting what was settled from 
       and Unvisited Edges: "Incremental detail as you close in"
     Note: crosses V lazy-history and order-free-identity
 
-  @OR-6680 @P1 @requirement
-  Scenario: A placement held back is taken up between frames, while the player reads, at a step the game records
-    Wanted: The way that first brings the company within a hex of placements held back is not the act that installs
-      them: a1's first way to the tower took up three (seven modules: installed, settled, caught up through the
-      watches they waited, every creature's facts projected again), 300–400 ms of the act's 460–610 ms of engine
-      headless (doc/architecture/perf/maturity-night-1201.md), the FEEL line's p95. What a command finds within reach
-      (PendingPlacements.within, ahead) is taken up after the frame is drawn, between commands, as Frontier.prepare
-      parses it ahead now; a command that comes first waits for it, as a crossing waits for a country drawn ahead.
-    Status: open (1 Dec, maturity2-1201: design written, not built)
-    How: the take-up becomes a step of the game's own, not an effect of the next command. (1) After a command's frame,
-      the host asks the session for what is due (`PendingPlacements.due(campaign)`: those `near`, and those revealed),
-      and runs `PlaySession.takeUp(ids)` in the background slot (EngineHost's idle work, as DangerAhead's), which
-      installs each as `nearing` does now and records a transcript step `take-up:<ids>` with its digest (as
-      `follow:` and `focus:` are steps of the session's own); its words, what the placements said in their watch,
-      are kept on that step and told with the next frame (RuleWords: the record's perceptions, as `heard` does now).
-      (2) Replay plays the step where it stands (`replay` meets `take-up:` and takes them up), so a transcript
-      reaches the same digests whether or not the host had idled; a transcript without the step (an old one, a
-      runner without idle) takes them up where the step would have been, after the command that neared them, as now.
-      (3) The command that neared them no longer takes anything up (Frontier.expand skips `nearing` when the session
-      takes up between frames); one issued before the background step ends waits for it (the host's preparing
-      promise), so the world it acts on is the one with them. (4) A game kept between holds them as held, with
-      `neared` as now. Nothing else of the world moves: the watch is the command's (`neared.at` the elapsed after
-      it), the catch-up the same.
-    Acceptance: (a) test/lazy-placements' walk with the step: each placement taken up by the step after the command
-      that nears it, the world, rows and words at every step what the world installed whole has, and its transcript
-      replayed (with and without the step) to the same digests; (b) ReadsOracle over a1's first ways holding every rule
-      passed over; (c) first-ways: a1's way to the tower's engine time within 30 ms of a way into a place come to
-      before (from 460–610 ms), the take-up timed in the background slot; (d) FEEL's settled p95 read again, the
-      tower's way no longer its p95.
-    Sources: maturity-1201's night (the lead, 1 Dec: "write up the design for taking held-back placements up between
-      frames with a recorded step for replays")
-    Note: crosses OR-127 (the act settled in the page), OR-5000 (the country beyond drawn ahead); the country beyond's
-      crossing is the same shape (a road's march-stone neared), and once this is built the crossing can take it
+  Scenario: A placement held back is taken up between frames, at a step the game records, the world as installed whole
+    Spec: test/lazy-placements.test.ts
+    In: a placement held back until it is neared
+    Test: taken up between frames by a step of its own, is what the world whole holds, and replays so
+    Status: closed (2 Dec, maturity3-1202, OR-6680): the session's step take-up:<ids> (PlaySession.takeUp), taken by
+      the page's host while the player reads (EngineTakeUp: a moment's grace after the game is kept, given up for a
+      command pressed meanwhile and the world put back), of what lies within two hexes or a hex of where one act goes
+      (PendingPlacements.due); replayed where it stands, and a transcript without it taking them up after the command
+      that nears them, as before. a1's way to the tower, headless with the player's moment: engine 449–764 → 81–116 ms
+      (doc/architecture/perf/maturity-night-1201.md). Also: test/lazy-placements "is put back whole where its taking up
+      between frames is given up for a command"
+    Sources: maturity-1201's night (the lead, 1 Dec); built on the lead's word of 2 Dec
+    Note: crosses OR-127
+
+  @OR-6681 @P2 @requirement
+  Scenario: The way after a placement taken up as cheap as any journey of its length, and a hand pressing at once spared
+    Wanted: OR-6680's remainder. With the placements taken up between frames, a1's way to the tower is a journey's
+      cost (81–116 ms of engine headless, like the way to w6, 77–102) against a way into a place come to before
+      (27–51): the legs, not the taking up. And a hand pressing on at once (the FEEL line) is answered as before, the
+      taking up given up for it (its p95 532/446 ms against 491–533/552–563), so the tower's way there still settles
+      in 664–813 ms: what the world holds back cannot be taken up in the moments a rapid hand leaves.
+    Status: open (2 Dec)
+    How: a journey's legs read as one (a leg's watches and frame where nothing is told); and the taking up made
+      cheaper where it cannot be moved (the creature facts, the catch-up's planner), measured by first-ways and FEEL
+    Sources: maturity3-1202
     When: M22-beta, Instruments

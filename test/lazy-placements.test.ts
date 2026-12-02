@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { KyrLint } from '../src/cli/kyr-lint';
 import { LazyProof } from './support/lazy-proof';
+import { Digest } from '../src/session/digest';
 import { ReadsOracle } from '../src/campaign/reads-oracle';
 import { RuleWakes } from '../src/campaign/rule-wakes';
 
@@ -37,7 +38,9 @@ class Lazily {
     return this.extended(s);
   }
   static extended(s: PlaySession): PlaySession {
-    return s.extend({ expand: c => PendingPlacements.nearing(c, source) });
+    return s.extend({ expand: c => PendingPlacements.nearing(c, source),
+      due: (c, toward) => PendingPlacements.due(c, toward),
+      takeUp: (c, ids, stop) => PendingPlacements.takeUp(c, ids, source, stop) });
   }
 }
 describe('a placement held back until it is neared', () => {
@@ -77,6 +80,51 @@ describe('a placement held back until it is neared', () => {
       expect(descends.mock.results.filter(r => r.value === true).length).toBeGreaterThan(50);
       expect(ReadsOracle.checked.rules).toBeGreaterThan(1000);
     } finally { descends.mockRestore(); }
+  }, 30000);
+  // Taken up between frames (OR-6680): the session's own step, take-up:<ids>, taken where the company comes within two
+  // hexes of it (as a page's host takes it while the player reads), so that the command that comes near finds it in
+  // the world. At every step what the world installed whole has; its transcript holds the step, and replays to the
+  // same digests; and played without the step (a transcript kept before, a runner), the same world comes of it.
+  it('taken up between frames by a step of its own, is what the world whole holds, and replays so', async () => {
+    const eager = await Lazily.start(false), lazy = await Lazily.start(true);
+    const taken: string[] = [];
+    for (const command of walk) {
+      if (await lazy.takeUp()) { taken.push(lazy.transcript.steps.at(-1)!.command); }
+      const a = await eager.perform(command), b = await lazy.perform(command);
+      expect([command, LazyProof.seen(lazy, b)]).toEqual([command, LazyProof.seen(eager, a)]);
+    }
+    expect(taken.length).toBeGreaterThan(0);
+    expect(taken.every(t => t.startsWith('take-up:'))).toBe(true);
+    expect(LazyProof.pending(lazy.campaign)).toEqual([]);
+    expect(LazyProof.owned(lazy.campaign, held)).toEqual(LazyProof.owned(eager.campaign, held));
+    // Replayed where the step stands, the same digests at every step.
+    const again = await Lazily.start(true);
+    await again.replay(lazy.transcript.steps);
+    expect(again.transcript.steps.map(s => s.digest)).toEqual(lazy.transcript.steps.map(s => s.digest));
+    // Without the step: what the command that comes near takes up after it, the same world at the end.
+    const without = await Lazily.start(true);
+    for (const command of walk) { await without.perform(command); }
+    expect(LazyProof.owned(without.campaign, held)).toEqual(LazyProof.owned(lazy.campaign, held));
+    expect(without.transcript.steps.some(s => s.command.startsWith('take-up:'))).toBe(false);
+  }, 30000);
+  // Given up for a command pressed meanwhile (EngineTakeUp.yieldTo): the step stopped at its next module, the world put
+  // back as it was, no step kept; the command that comes near takes it up as before, the same world.
+  it('is put back whole where its taking up between frames is given up for a command', async () => {
+    const lazy = await Lazily.start(true), eager = await Lazily.start(false);
+    let given = 0;
+    for (const command of walk) {
+      const before = Digest.of(lazy.campaign), steps = lazy.transcript.steps.length;
+      const stopped = await lazy.takeUp([], () => true)
+        .then(() => false, (e: Error) => e.message === PendingPlacements.stopped);
+      if (stopped) {
+        given++;
+        expect([Digest.of(lazy.campaign), lazy.transcript.steps.length]).toEqual([before, steps]);
+      }
+      const a = await eager.perform(command), b = await lazy.perform(command);
+      expect([command, LazyProof.seen(lazy, b)]).toEqual([command, LazyProof.seen(eager, a)]);
+    }
+    expect(given).toBeGreaterThan(0);
+    expect(LazyProof.owned(lazy.campaign, held)).toEqual(LazyProof.owned(eager.campaign, held));
   }, 30000);
   it('is taken up when an earned instrument shows its place, a lookout climbed, as the world installed whole has it', async () => {
     const eager = await Lazily.start(false), lazy = await Lazily.start(true);

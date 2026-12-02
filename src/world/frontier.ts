@@ -98,6 +98,14 @@ export class Frontier {
     new OverlayBundleSource(this.base, files));
     return { rid, ...region ? { region } : {} };
   }
+  // What the world holds back that the company now stands within reach of, to take up between frames (see
+  // PendingPlacements.due), and those taken up.
+  due(campaign: Campaign, toward: readonly string[] = []): string[] {
+    return ModuleBundle.pending.due(campaign, toward);
+  }
+  takeUp(campaign: Campaign, ids: readonly string[], stop?: () => boolean) {
+    return ModuleBundle.pending.takeUp(campaign, ids, this.base, stop);
+  }
   // A province of the first country (see Provinces), the first time a company stands at its way in: the adventure
   // installed within the country, not as a country of its own, and the road on from the way in to where its own
   // places begin.

@@ -16,6 +16,7 @@ import { EngineCreation, type CreationState } from './engine-creation';
 import type { CreationChoice } from '../../src/creation/creation-flow'; import { Foregone } from '../../src/ui/foregone';
 import { EngineStarts, type Starting } from './engine-starts';
 import { EngineForesight } from './engine-foresight';
+import { EngineTakeUp } from './engine-take-up';
 import { FirstChoice } from '../../src/creation/first-choice';
 import { Frontier } from '../../src/world/frontier';
 import type { Campaign, CampaignEvent } from '../../src/campaign/campaign';
@@ -67,7 +68,7 @@ export class EngineHost {
   private readonly foresight = new EngineForesight(this.creation, this.made, this.starts);
   // Idle at last: nothing more begun, and what was under way finished (a country drawn ahead, and the start it asks:
   // see EngineForesight.settled, EngineStarts.settled).
-  async idle(): Promise<void> { await this.foresight.settled(); await this.starts.settled(); }
+  async idle(): Promise<void> { for (const s of [this.up, this.foresight, this.starts]) { await s.settled(); } }
   // The command under way, if any, which a checkpoint waits for.
   private working: Promise<unknown> = Promise.resolve(); private readonly underway = new EngineUnderway();
   // Which game the host plays: one begun or opened is the next. A command that ends after another game has begun
@@ -130,7 +131,7 @@ export class EngineHost {
     if (game !== this.game) { throw new Error('Another game was begun meanwhile.'); }
     this.frontier = r.campaign === Creation.generated
       ? new Frontier(r.seed, Scenarios.source(), r.terrain ? { region: { terrain: r.terrain } } : {}) : undefined;
-    if (this.frontier) { session.extend({ expand: this.widening(game) }); }
+    if (this.frontier) { session.extend(this.widening(game)); }
     return this.took(session, !!r.apart);
   }
   // A session begun elsewhere, told as one begun here, its opening apart: the lookbook's fixed fragment (OR-543), whose
@@ -163,7 +164,7 @@ export class EngineHost {
     const t = saved.checkpoint.transcript, terrain = t.drawn?.terrain;
     this.frontier = Frontier.generated(t.scenario)
       ? new Frontier(t.seed, Scenarios.source(), terrain ? { region: { terrain } } : {}) : undefined;
-    if (this.frontier) { this.session.extend({ expand: this.widening(game) }); }
+    if (this.frontier) { this.session.extend(this.widening(game)); }
     this.log = (saved.log ?? []).map((e, i) => ({ ...e, id: e.id ?? i, notes: e.notes ?? [] }));
     this.bound = saved.bound;
     this.opening = []; this.screen = undefined; this.told = undefined; this.country = undefined;
@@ -234,7 +235,8 @@ export class EngineHost {
     const busy = this.busy === this.game && this.underway.answer(this.working, this.aside, this.turn && this.frame());
     if (busy) { return busy as Promise<T>; }
     const game = this.busy = this.game;
-    const done = run().finally(() => { if (this.busy === game) { this.busy = undefined; } });
+    const done = this.up.yieldTo().then(run)
+      .finally(() => { if (this.busy === game) { this.busy = undefined; } });
     this.working = done.catch(() => undefined);
     return done;
   }
@@ -328,7 +330,8 @@ export class EngineHost {
   private next(): number { return this.log.reduce((n, e) => Math.max(n, e.id + 1), 0); }
   // Coming to a march-stone draws the country beyond it, the first time: some seconds, once, said while it lasts. It
   // is drawn as part of the command (see PlaySession.extend), so a replay of the game draws it too.
-  private widening(game: number) { return this.widen.bind(this, game, this.frontier); }
+  // And what the world holds back within reach, taken up between frames (see EngineTakeUp).
+  private widening(game: number) { return EngineTakeUp.of(this.frontier!, this.widen.bind(this, game, this.frontier)); }
   private async widen(game: number, frontier: Frontier | undefined, campaign: Campaign) {
     if (game === this.game && frontier?.drawing(campaign)) {
       this.post({ kind: 'progress', stage: 'The country beyond is being drawn' });
@@ -398,7 +401,7 @@ export class EngineHost {
     const session = this.session, game = this.game;
     let at = session.keeping(this.bound);
     try {
-      if (!at) { this.ahead(); this.danger.start(this.session); return; }
+      if (!at) { this.rest(); return; }
       // A world new to keep is keyed first, a part at a time, an act pressed meanwhile answered between (WorldKeying).
       const checkpoint = await this.worlds.standing(session, () => this.session === session && game === this.game
         && !this.turn && this.busy !== game);
@@ -422,21 +425,19 @@ export class EngineHost {
       // once, and tried again (KeepFailure).
       if (this.busy !== this.game) { this.unkept.failed(error); }
     }
-    this.ahead(); this.danger.start(this.session);
+    this.rest();
   }
   // The country beyond a march-stone a step away, drawn and parsed while the player reads (see Frontier.prepare); one
   // at a time, and what goes wrong is left for the crossing itself to say.
   // And what an act here could lead to, its danger reckoned while the player reads (see DangerAhead).
   // And the one beyond where a journey is bound, or the map was last asked the way to, however far (OR-5060).
-  private preparing?: Promise<void>; readonly danger = new DangerAhead(); private sought?: string;
+  readonly danger = new DangerAhead(); private sought?: string;
+  private readonly up = new EngineTakeUp(() => ({ toward: [this.bound, this.sought], screen: this.screen }),
+    () => this.saving());
+  private rest() { const s = this.session; if (s && !this.busy) { this.ahead(); this.danger.start(s); this.up.at(s); } }
   private readonly worlds = new WorldKeying();
   private readonly unkept = new KeepFailure(m => this.post(m), () => this.saving());
-  private ahead() {
-    if (!this.frontier || !this.session || this.preparing) { return; }
-    const charged = this.session.charging('background');
-    this.preparing = this.frontier.prepare(this.session.campaign, [this.bound, this.sought]).catch(() => undefined)
-      .finally(() => { this.preparing = undefined; charged(); });
-  }
+  private ahead() { this.up.prepare(this.frontier, this.session, [this.bound, this.sought]); }
   // The page's telling: the narrator's, with a heading when the game opens and when the company comes into a country
   // it was not in before.
   private leaf(): Leaf {

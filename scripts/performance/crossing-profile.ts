@@ -111,7 +111,7 @@ export class CrossingProfile {
     return h;
   }
   static prepared(h: EngineHost): Promise<void> | undefined {
-    return (h as unknown as { preparing?: Promise<void> }).preparing;
+    return (h as unknown as { up: { preparing?: Promise<void> } }).up.preparing;
   }
   static session(h: EngineHost): PlaySession { return (h as unknown as { session: PlaySession }).session; }
   // One journey to a destination, timed by layer; asked: the map asked the way first, its preparing awaited.

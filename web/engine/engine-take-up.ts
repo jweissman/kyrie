@@ -1,0 +1,56 @@
+import type { Expander, PlaySession } from '../../src/session/play-session';
+import type { Frontier } from '../../src/world/frontier';
+import type { Campaign } from '../../src/campaign/campaign';
+import type { Screen } from '../../src/ui/screen-types';
+
+// What the world held back that the company has come within reach of, taken up between frames (OR-6680), while the
+// player reads: once the game is kept after a frame, and the player has been reading for a moment (grace: a hand
+// pressing on at once is answered as it was, the world not grown under it), the session's own step (PlaySession.takeUp:
+// take-up:<ids>) is taken, charged to the last command's receipt as the country beyond prepared is, and the game kept
+// again (again). A command pressed meanwhile gives it up at its next module, the world put back (yieldTo), and takes up
+// what it comes near itself, as before.
+export class EngineTakeUp {
+  private taking?: Promise<boolean>; private yielding = false;
+  // reach: the way bound for or asked after, and the frame (where its walks and journeys go: a journey is one command).
+  // again: the game kept again, once something is taken up.
+  constructor(private readonly reach: () => { toward: (string | undefined)[]; screen?: Screen },
+    private readonly again: () => void) {}
+  // A frontier's expansion, with what it holds back within reach and its taking up (PlaySession's Expander).
+  static of(f: Frontier, expand: (campaign: Campaign) => Promise<unknown>): Expander {
+    return { expand, due: f.due.bind(f), takeUp: f.takeUp.bind(f) };
+  }
+  static grace = 400;
+  private asked = 0;
+  at(session: PlaySession): void {
+    const asked = ++this.asked;
+    setTimeout(() => {
+      if (asked !== this.asked || this.taking) { return; }
+      void this.run(session).then(took => { if (took) { this.again(); } });
+    }, EngineTakeUp.grace);
+  }
+  run(session: PlaySession): Promise<boolean> {
+    if (this.taking) { return this.taking; }
+    const charged = session.charging('background'), { toward, screen } = this.reach();
+    const ids = [...toward,
+      ...[...screen?.around ?? [], ...screen?.destinations ?? [], ...screen?.roads ?? []].map(d => d.id)];
+    this.yielding = false;
+    const taking = this.taking = session.takeUp(ids.filter((x): x is string => !!x), () => this.yielding)
+      .catch(() => false).finally(() => { if (this.taking === taking) { this.taking = undefined; } charged(); });
+    return taking;
+  }
+  // The country beyond a march-stone a step away, drawn and parsed while the player reads (see Frontier.prepare); one
+  // at a time, and what goes wrong is left for the crossing itself to say. And the one beyond where a journey is bound,
+  // or the map was last asked the way to, however far (OR-5060: toward).
+  preparing?: Promise<void>;
+  prepare(frontier: Frontier | undefined, session: PlaySession | undefined, toward: (string | undefined)[]): void {
+    if (!frontier || !session || this.preparing) { return; }
+    const charged = session.charging('background');
+    this.preparing = frontier.prepare(session.campaign, toward).catch(() => undefined)
+      .finally(() => { this.preparing = undefined; charged(); });
+  }
+  // Settled: whatever is being taken up, taken up.
+  settled(): Promise<unknown> { return this.taking ?? Promise.resolve(); }
+  // A command pressed: what is being taken up is given up at its next module and put back (the command that then
+  // comes near takes it up as before), so that no press waits on more than one module's install.
+  yieldTo(): Promise<unknown> { this.asked++; this.yielding = !!this.taking; return this.settled(); }
+}
