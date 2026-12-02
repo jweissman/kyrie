@@ -47,9 +47,9 @@ describe('the wild boar by the SRD\'s numbers', () => {
     }
   });
   it('is a fight a lone warrior of the first level mostly loses, and one of the second mostly wins', () => {
-    expect(BestiaryTool.won('boar/wild', 1, { warrior: 1, foes: 1 })).toBeLessThan(0.5);
-    expect(BestiaryTool.won('boar/wild', 1, { warrior: 2, foes: 1 })).toBeGreaterThanOrEqual(0.5);
-    expect(BestiaryTool.won('boar', 1, { warrior: 1, foes: 1 })).toBeGreaterThanOrEqual(0.9);
+    expect(BestiaryTool.won('boar/wild', 1, { warrior: 1, foes: 1 }, BestiaryTool.measured)).toBeLessThan(0.5);
+    expect(BestiaryTool.won('boar/wild', 1, { warrior: 2, foes: 1 }, BestiaryTool.measured)).toBeGreaterThanOrEqual(0.5);
+    expect(BestiaryTool.won('boar', 1, { warrior: 1, foes: 1 }, BestiaryTool.measured)).toBeGreaterThanOrEqual(0.9);
   }, 60000);
   it('passes the census in structure and resolution; ferocity is the one special it lacks', () => {
     const row = CreatureFidelity.row('boar/wild');
