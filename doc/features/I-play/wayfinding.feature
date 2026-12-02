@@ -121,3 +121,64 @@ Feature: Wayfinding and bearings
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OB-20
       (doc/architecture/register-archive.md)
     When: re-heard, 29 Nov
+
+  Scenario: is never among the four with no map carried, and a walker that takes it fails
+    Spec: test/small/undrawn-never-offered.test.ts
+    In: a row no client draws
+    Test: is never among the four with no map carried, and a walker that takes it fails
+
+  @OR-7282 @P1 @requirement
+  Scenario: leads, in its stead, to the map where it is earned, and the map bought there
+    Spec: test/small/undrawn-never-offered.test.ts
+    In: a row no client draws
+    Test: leads, in its stead, to the map where it is earned, and the map bought there
+
+  @OR-7283 @P1 @requirement
+  Scenario: leads in gold to the map once the map is carried
+    Spec: test/small/undrawn-never-offered.test.ts
+    In: a row no client draws
+    Test: leads in gold to the map once the map is carried
+
+  Scenario: leads a son come home to a map within the hex he began in, by drawn rows alone, then across it
+    Spec: test/features/world/openings-in-the-hex.pin.test.ts
+    In: World › Openings in the hex
+    Test: leads a son come home to a map within the hex he began in, by drawn rows alone, then across it
+
+  Scenario: leads a courier to a map within the hex the letter began in, by drawn rows alone, then across it
+    Spec: test/features/world/openings-in-the-hex.pin.test.ts
+    In: World › Openings in the hex
+    Test: leads a courier to a map within the hex the letter began in, by drawn rows alone, then across it
+
+  @OR-7281 @P1 @requirement
+  Scenario: is bought of one who draws them, for five coin, once
+    Spec: test/small/map-earned.test.ts
+    In: the map of the land
+    Test: is bought of one who draws them, for five coin, once
+
+  Scenario: is copied out where books are kept, once
+    Spec: test/small/map-earned.test.ts
+    In: the map of the land
+    Test: is copied out where books are kept, once
+
+  Scenario: is drawn by the company's own hand at the third level, and not before
+    Spec: test/small/map-earned.test.ts
+    In: the map of the land
+    Test: is drawn by the company's own hand at the third level, and not before
+
+  @OR-7284 @P2 @requirement
+  Scenario: The first town's surveyor found by play, and the map bought, on the reference seed
+    Wanted: In the reference game's first town (s0), the surveyor is found by investigation alone (the map pinned up
+      in Trader 2's house seen, asked after) and the map bought, played by the page's rows; no reference life's reason
+      crosses the hex, so nothing yet leads there in gold. A walk-based pin over s0: look about Trader 2's house, ask
+      after the map, climb to the loft, buy it; and a cold play reading whether a player finds it unprompted
+    How: a pin beside test/small/undrawn-never-offered, on s0 through HonestPlayer's talk rows
+    When: M22-beta, Game
+
+  @OR-7285 @P2 @requirement
+  Scenario: Libraries where a map is copied, placed in the first hex of a country
+    Wanted: Only two places are libraries yet (the unquiet tower's library, the Silent Library of Thrume), neither near
+      a first town, so the library's way to the map is rarely met in a life's first hour. Place a library (an order's
+      book-room, a reeve's archive) by template within the hex of a country's first town, found by investigation, its
+      copy_map the map; the encyclopedia is earned there too, so the owner's rule on earned surfaces is asked first
+    How: a town template group and a placement within the first hex; a pin that a life copies the map there
+    When: M22-beta, World
