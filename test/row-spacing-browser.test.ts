@@ -76,7 +76,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the rows of a menu', () => {
     await t.click('[data-action="options"]'); await t.waitForSelector('[data-mode="options"]');
     uneven.push(...await Rows.uneven(t, 'options'));
     await t.close();
-    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1' });
+    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     uneven.push(...await Rows.uneven(page, 'creation'));
     await page.click('[data-action="start"]');

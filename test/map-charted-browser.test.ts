@@ -21,7 +21,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('an aim\'s place, on the map from th
 
   it('is chosen, said on the card and brought clear of it', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
-      { site, pointer: false, query: '?world=kite' });
+      { site, pointer: false, query: '?world=kite&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     // Play begins in the town (Mission 20's amendment 1).

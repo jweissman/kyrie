@@ -65,7 +65,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the scenes', () => {
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
   it.each([[1280, 800], [820, 1180]] as const)('at %ix%i each holds still and on the screen', async (width, height) => {
-    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1' });
+    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&origin=kin' });
     const s = new Scenes(page, d, `${width}x${height}`), faults: string[] = [];
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await d.click('[data-action="start"]');

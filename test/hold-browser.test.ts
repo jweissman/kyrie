@@ -30,7 +30,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('nothing held in play', () => {
 
   it('does a wait at one press, nothing on the page held', async () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
-      { site, pointer: false, query: '?world=kite' });
+      { site, pointer: false, query: '?world=kite&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
@@ -46,7 +46,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('nothing held in play', () => {
 
   it('makes camp in the open at one click, its row saying until when', async () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
-      { site, pointer: false, query: '?world=kite' });
+      { site, pointer: false, query: '?world=kite&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
@@ -64,7 +64,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('nothing held in play', () => {
 
   it('makes camp at its key, pressed once', async () => {
     const { page, driver: d } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
-      { site, pointer: false, query: '?world=kite' });
+      { site, pointer: false, query: '?world=kite&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });

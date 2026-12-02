@@ -59,7 +59,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('portraits', () => {
   const sizes = [[1280, 800], [390, 844]] as const;
   it('at 1280x800 and 390x844 are square and round wherever a face is drawn', async () => {
     const [width, height] = sizes[0];
-    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1' });
+    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&origin=kin' });
     const faces: Face[] = [], to = (place: string) => Faces.to(page, d, place);
     const measure = async (where: string) => (await Turned.each(page, sizes, size => Faces.measure(page, `${where} at ${size}`)))
       .flat();

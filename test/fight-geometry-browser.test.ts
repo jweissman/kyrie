@@ -115,7 +115,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
   // aiming put away; a technique chosen and the blow it struck (damage); an act that cannot be done, chosen; then the
   // way out of it (a retreat where one is offered, else the fight let go on to its end) and the place again.
   it.each([[1280, 800], [820, 1180]] as const)('at %ix%i: no state of the fight moves a card, the hand or a row', async (width, height) => {
-    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&earned' });
+    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&origin=kin&earned' });
     // On the earned stage (OR-1245): the walk to the rats goes by the lenses and the map.
     await new Walk(page, d).rats();
     const before = (await d.inspect()).place?.id;
