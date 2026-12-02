@@ -1101,7 +1101,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-3949 P1: The town's reliable quest-giver and its institutions (anchors-1129) each ask `not lowly(party)` of…
   - direction OR-3950 P2: The creation brief's rare draws (catfolk's, Omniscience, the Knight of faith) placed by the…
   - requirement OR-4573 P2: An aristocrat set out by address takes no heroic calling either: creation makes the aristocrat a…
-- **Openings** · represented · 25 met · 5 wanted · 2 defects
+- **Openings** · represented · 26 met · 5 wanted · 2 defects
   - ✓ keeps the first goal as the opening's note in the log
   - ✓ says no first goal on any page of the opening
   - ✓ fades nothing that informs in: the opening's words, a thing seen through and a level gained come at once
@@ -1353,7 +1353,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 17 met · 21 wanted · 18 defects
+- **Narration** · represented · 18 met · 21 wanted · 18 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
