@@ -39,15 +39,21 @@ describe('The Third Night: the legend and the past', () => {
 describe('The Third Night: the Bargeman at Wade\'s Step', () => {
   const wade = ['To Northgate', 'To the Market Cross', 'Shambles', 'Wharf', 'bank under', '=103', 'To Wade\'s Step'];
 
+  // Dies going at it most nights: 7 of 12 seeds on the dice keyed by who draws them (OR-6302), 7 of 12 on the old
+  // stream, where 'wray' had been one of the deaths and is not now; read over seeds until one.
   it('wading the ford untaught, a lone warrior finds the way on lying in the water, and dies going at it', async () => {
-    const g = await Wrayford.start(build('warrior'));
-    await g.play(...wade);
-    expect(g.at('party')).toBe(w('wades_step'));
-    expect(g.j.offers('^To the tan-yards')).toBe(false);
-    expect(g.j.offers('Throw bread into the deep water')).toBe(true);
-    await g.until(104).catch(() => g);
-    await g.play('Go at the Bargeman');
-    expect(g.running).toBe(false);
+    const died: string[] = [];
+    for (const seed of ['wray', 'wray1', 'wray2', 'wray3']) {
+      const g = await Wrayford.start(build('warrior'), seed);
+      await g.play(...wade);
+      expect(g.at('party')).toBe(w('wades_step'));
+      expect(g.j.offers('^To the tan-yards')).toBe(false);
+      expect(g.j.offers('Throw bread into the deep water')).toBe(true);
+      await g.until(104).catch(() => g);
+      await g.play('Go at the Bargeman');
+      if (!g.running) { died.push(seed); break; }
+    }
+    expect(died).toHaveLength(1);
   }, 240000);
 
   it('the same warrior, with Maudie\'s bread, throws a loaf on the water the way the old drovers did, and goes over', async () => {

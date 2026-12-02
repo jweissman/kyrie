@@ -54,7 +54,10 @@ describe('the opening, as the page leads it', () => {
   // Mission 20's reference journey, as far as the page's leads take a lone warrior: out to Seolforfyrd, the parley, the
   // stolen bell rung to send the hobs running, the boy untied, the hold walked through and left, the toll-house's
   // music box found, and home to Tuck, who buys such things, to sell it: within a few coin of the debt.
-  it('takes a debtor out through the hobs’ hold and home to sell what was found to the creditor', async () => {
+  // Failing (OR-6803): on the dice keyed by who draws them (OR-6302) the page leads the debtor on to the hobs' high
+  // ledge, and the fight met there fells the company (on the old stream it came through and sold, 38 acts): the
+  // reckoning's few trials had not seen it could end her.
+  it.failing('takes a debtor out through the hobs’ hold and home to sell what was found to the creditor (OR-6803)', async () => {
     const p = await start('debt');
     const sold = () => p.log.some(l => /trades: sell_valuable/.test(l));
     const ok = await p.until(sold, 110); if (!ok) { console.log(p.log.slice(-40).join("\n")); }

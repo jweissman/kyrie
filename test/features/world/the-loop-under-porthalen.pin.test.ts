@@ -9,6 +9,7 @@ import type { CreatureStore } from '../../../src/creature-store';
 import { GoldenWalk } from '../../support/golden-walk';
 import { TalkWay } from '../../support/talk-way';
 import { Gauntlet } from '../../support/gauntlet';
+import { Beside } from '../../../src/campaign/beside';
 
 // The brief's reference journey (BRIEF §3.2; sprint 3), in the supported fixture: Porthalen, Iscoed's first town, and
 // the dungeon under it, grown from its undertown (three ways down, by the corn-store, the churchyard and the quarry,
@@ -156,8 +157,10 @@ describe('the reference journey under Porthalen', () => {
     expect(walk.level()).toBe(1);
     const c = walk.session.campaign, read = c.readout;
     const us = read.partyIds.map(id => read.creatures.find(x => x.id === id)!).filter(x => x.state.hp > 0);
-    const keeper = read.creatures.find(x => x.id === 'region__s1_u_keeper')!;
-    const lost = Array.from({ length: 100 }, (_, i) => Gauntlet.fought(Gauntlet.between(c.catalog, us, [keeper],
+    const keeper = Beside.members(c.world, read.inhabitants, 'region__s1_u_keeper')
+      .map(id => read.creatures.find(x => x.id === id)!);
+    expect(keeper.length).toBeGreaterThan(0);
+    const lost = Array.from({ length: 100 }, (_, i) => Gauntlet.fought(Gauntlet.between(c.catalog, us, keeper,
       `keeper-${i}`))).filter(f => !f.won).length;
     console.log(`the keeper of the vault: ${us.map(x => x.name).join(', ')} lose ${lost} of 100`);
     // Grave, as it is told at the door ("Could be lost"): not won more than four times in five (Gauntlet.ceiling).
