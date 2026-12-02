@@ -64,7 +64,10 @@ export class TalkLines {
     // under "You know now" and again under "Noted, further off").
     const aims = exchange?.aims ?? [], aimed = new Set(aims.map(a => a.text));
     const before = new Set(heard.filter(l => l.kind === 'speech').map(l => l.text));
-    const told = (exchange?.lines ?? []).filter(l => !l.update).map(l => l.kind === 'speech' && before.has(l.text)
+    // A check's dice are never a line of what was said, in any client: told by what came of it, its numbers the
+    // engine's log's, the Book's Story (OR-2081; the owner, 17 November: a fold to open them "should be forbidden").
+    const told = (exchange?.lines ?? []).filter(l => !l.update && l.kind !== 'roll' && !l.roll)
+      .map(l => l.kind === 'speech' && before.has(l.text)
       ? { kind: 'telling' as const, text: this.again }
       : { kind: l.kind, text: l.text, ...l.by ? { by: l.by } : {}, ...this.typed(l) });
     const notes: TalkLine[] = [...(exchange?.noted ?? []).filter(n => n.kind !== 'tally'

@@ -26,4 +26,28 @@ describe('one who is dead', () => {
     expect(dead).not.toContain('The Gaffer comes off his fleeces and stretches.');
     expect(dead).toContain('Flies have found the Gaffer.');
   });
+  // Nor is one who is dead told anything: the hobs had seen the chalice in the company's hands "and gone to tell the
+  // Gaffer", the Gaffer lying dead before them (NP-19, OR-743's said vs held). Alive, he sees it himself, and says so.
+  it('is not gone to and told of a thing of theirs taken', async () => {
+    const den = (dies: boolean) => `
+      Place den "the den" is room at 0, 0.
+      Company party "You" of 1 at den.
+      Person hobs "the hobs" at den { Role "hob sentries". Ancestry goblin. Calling thief. Level 1. Numbers 2. }
+      Person gaffer "the Gaffer" at den { Role "chief of the hobs". Ancestry goblin. Calling thief. Level 3. }
+      Initially Assert serves(hobs, gaffer).
+      Item chalice "a stolen chalice" is jeweled_box at den.
+      Initially Assert owns(gaffer, chalice).
+      ${dies ? 'Rule gaffer_dies when not dead(gaffer) { Slay gaffer. }' : ''}
+      Goal false.`;
+    const taken = async (dies: boolean) => {
+      const t = await Tiny.start(den(dies), { horizon: ['belongings'] });
+      await t.perform('wait');
+      await t.perform('take_item(t__chalice,t__member_party_1)');
+      return (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
+    };
+    expect(await taken(false)).toContain('in your hands');
+    const dead = await taken(true);
+    expect(dead).toContain('You take a stolen chalice.');
+    expect(dead).not.toContain('the Gaffer');
+  });
 });

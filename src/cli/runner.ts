@@ -159,7 +159,7 @@ export class Runner {
     // The question asked of the turn told (the session's focus: a talk's rows, as every client has them).
     // With the resting scene's menu, so that the place's pages are asked of it as the page's are (OR-1494).
     const question = c.running ? QuestionAsked.settle(this.session, { screen, leaf }) : undefined;
-    const lines = this.scene.lines(screen, leaf, turned, turned === 'act' && !!this.with).filter(l => l.trim());
+    const lines = this.scene.lines(screen, leaf, turned).filter(l => l.trim());
     const g = leaf.glance, aim = AimSaid.of(screen, g?.aim);
     const { offer } = c.running ? this.offer(screen, g, question) : { offer: RunnerEnding.offer(this.session) };
     const led = RunnerLed.of(now.frame, screen, offer.primary, { lead: g?.lead, rest: offer.rest, gilt: (g?.acts ?? [])
@@ -366,7 +366,7 @@ export class Runner {
     // An aim chosen to follow: the session's own command, no event of the world to be told.
     if (act.startsWith('follow:')) { this.now = undefined; await this.session.leg(act); return this.said('look'); }
     // Whether the company goes on talking after it is the session's (Focusing.after: a plea to Wat, made in his talk,
-    // is said in it with its dice: test/small/talk-roll-said).
+    // is said in it by what came of it, its dice the log's: test/small/talk-roll-said).
     this.doing = { act, before: PlayerView.observe(this.campaign), since: this.campaign.history.length,
       label: this.names().get(act), leg: this.lead(act) };
     return this.went();

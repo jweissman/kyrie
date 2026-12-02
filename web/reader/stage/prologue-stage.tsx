@@ -88,14 +88,13 @@ export class PrologueStage {
     const s = app.state, exchange = s.pending ? undefined : s.frame?.leaf.exchange;
     // One account of what was done (the owner, 17 November, D): the act's own telling, not what was chosen said again
     // over it, nor the state it left told after it (the cart square on the road, after the telling of its coming out of
-    // the ditch); its dice a small die to look at; what is known now the Book's news (News), not a line here.
+    // the ditch); its dice the engine's log's, never a die of the page's own to open (OR-2081); what is known now the
+    // Book's news (News), not a line here.
     const lines = exchange?.lines ?? [], told = lines.some(l => l.kind === 'telling' || l.kind === 'speech');
-    const said = lines.filter(l => l.kind !== 'roll' && !(told && l.kind === 'change')), rolls = lines.filter(l => l.kind === 'roll');
+    const said = lines.filter(l => l.kind !== 'roll' && !(told && l.kind === 'change'));
     return (<>
       {s.pending && <p className="said waiting">{Typography.curl(s.pending.said)}</p>}
       {said.map((l, i) => <p key={i} className={`beat outcome ${l.kind}`}>{l.text}</p>)}
-      {rolls.length > 0 && <details className="how"><summary aria-label="How it fell">⚄</summary>
-        {rolls.map((l, i) => <p key={i}>{l.text}</p>)}</details>}
     </>);
   }
   // The one way on from a page of the opening, in the engine's words: a row taken at a press (OR-169: no long presses;

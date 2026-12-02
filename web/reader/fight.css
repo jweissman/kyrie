@@ -110,19 +110,14 @@
 /* One line of its actor's: what they did, then what came of it, a breath apart; what anyone said of it, quieter, on
    its own line (OR-1352). */
 .fight .beat .what .bark, .fight-log .bark { font-style: italic; font-size: .82em; color: var(--dim); margin-top: 2px; }
-.fight .beat .what .how { margin-top: 2px; }
-.fight .beat .what .how > summary { cursor: pointer; list-style: none; font: 400 12px/1.4 var(--do); color: var(--faint);
-  width: max-content; }
-.fight .beat .what .how > summary::-webkit-details-marker { display: none; }
-.fight .beat .what .how > summary:hover, .fight .beat .what .how > summary:focus-visible, .fight .beat .what .how[open] > summary {
-  color: var(--dim); outline: none; }
-.fight .beat .what .how > p { font: 400 12.5px/1.45 var(--do); color: var(--faint); margin: 2px 0 0; }
 .fight .beat .what.earlier { font-size: 15px; color: var(--faint); animation: none; }
 .fight .beat .after { font: 500 14.5px/1.5 var(--do); color: var(--dim); }
 /* What the other side means to do next, under what has just happened: the telling's face, quieter. */
 .fight .beat .coming { font: italic 400 17px/1.5 var(--told); color: var(--dim); margin: 0 0 .4em; }
 .fight .beat .quiet { color: var(--faint); font-style: italic; }
 .fight-log p { font-size: 15px; color: var(--dim); }
+/* How a blow fell, its dice, under it in the log: small and quiet, the engine's numbers, never a hue (OR-2081). */
+.fight-log p.dice { margin: 0 0 4px; font: 400 12.5px/1.45 var(--do); color: var(--text-meta); }
 /* Whose turn, and who follows. */
 .fight > .slot > .turn { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
   padding: 12px var(--safe-r) 0 var(--safe-l); }
@@ -511,8 +506,6 @@
   text-transform: uppercase; color: var(--text-meta); }
 .fight.layout-field .beat .told.latest { font-size: 18px; color: var(--ivory); animation: arrive var(--settle) var(--ease) both; }
 .fight.layout-field .beat .began { font-size: 17px; }
-.fight.layout-field .beat .how > summary { cursor: pointer; list-style: none; font: 400 12px/1.4 var(--do); color: var(--faint); }
-.fight.layout-field .beat .how > p { font: 400 12.5px/1.45 var(--do); color: var(--faint); margin: 2px 0 0; }
 /* On a wide screen the Spectrum's regions: the foes at the top left, the log under them in the same column (it had been
    squeezed over the rows, the reckoning cut at its second line), whose turn and the rows at the right. */
 @media (min-width: 900px) and (orientation: landscape) {

@@ -38,7 +38,7 @@ describe('speech, verbatim in every client', () => {
     await t.perform(t.journey.find('about the ford')!.command);
     const said = "'It runs fast after rain,' says Hale. 'Cross at noon, never at dusk. The stones roll.'";
     const lines = t.leaf.exchange?.lines.filter(l => l.kind === 'speech').map(l => l.text) ?? [];
-    const terminal = new TerminalScene().lines(t.screen, t.leaf, 'act', true).join(' ');
+    const terminal = new TerminalScene().lines(t.screen, t.leaf, 'act').join(' ');
     const spectrum = SceneTold.of({ screen: t.screen, leaf: t.leaf, subjects: [] }).flatMap(p => ZxPlay.part(p))
       .map(l => l.text).join(' ');
     expect(plain(lines.join(' '))).toBe(plain(said));

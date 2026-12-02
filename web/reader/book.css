@@ -419,13 +419,7 @@
   color: var(--ivory); }
 .route-card .rc-how { margin: 14px 0 0; font: 400 14.5px/1.5 var(--do); color: var(--dim); }
 .route-card .rc-route { margin: 14px 0 0; font: 400 14px/1.5 var(--do); color: var(--dim); }
-.route-card .rc-route summary { cursor: pointer; width: max-content; font: 500 11px/1.9 var(--do); letter-spacing: .16em;
-  text-transform: uppercase; color: var(--dim); list-style: none; }
-.route-card .rc-route summary::-webkit-details-marker { display: none; }
-.route-card .rc-route summary::after { content: ' +'; }
-.route-card .rc-route[open] summary::after { content: ' −'; }
-.route-card .rc-route summary:hover, .route-card .rc-route summary:focus-visible { color: var(--ivory); outline: none; }
-.route-card .rc-route ol { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.route-card .rc-route ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .route-card .rc-route li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; color: var(--ivory); }
 .route-card .rc-span { color: var(--dim); white-space: nowrap; font-size: 13.5px; }
 .route-card .rc-formal { margin: 8px 0 0; font: italic 400 14px/1.45 var(--told); }

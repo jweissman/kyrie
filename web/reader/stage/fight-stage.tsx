@@ -87,10 +87,9 @@ export class FightStage {
             {/* What the company's skills tell of the kinds it faces, at the fight's start (OR-1432). */}
             {first && combat.known?.map((l, i) => <p key={`k${i}`} className="known">{Typography.curl(l)}</p>)}
             {earlier.map(e => <div key={e.n} className="what earlier"><FightLog.Line exchange={e} /></div>)}
-            {/* What just happened in prose, and how it fell (the rolls) one deliberate, keyboard- and reader-reachable
-                disclosure away, not in a hover and not an act (the owner, 16 November). */}
-            {recent.map(e => <div key={e.n} className="what"><FightLog.Line exchange={e} />
-              <FightStage.How detail={e.detail} /></div>)}
+            {/* What just happened in prose; how it fell (the rolls) is the fight's log's, blow by blow, never a fold of
+                the page's own (OR-2081). */}
+            {recent.map(e => <div key={e.n} className="what"><FightLog.Line exchange={e} /></div>)}
             {/* What is coming, said where the eye is, before the player answers it (see FoeIntents). */}
             {combat.ours && !combat.outcome && (combat.coming ?? []).map(l => <p key={l} className="coming">
               {Typography.curl(l)}</p>)}
@@ -172,7 +171,7 @@ export class FightStage {
   // The telling in the field: how the fight began, the reckoning whole (never a box cut short), what the company's lore
   // tells, then the rounds as one log in the Spectrum's grammar (RoundsTold: each round said where it begins, what
   // came since the company last acted bright), what is coming, and how it stands. How a blow fell, its dice, is in the
-  // fight so far (its log), as the Spectrum tells none in the field.
+  // fight so far (its log, blow by blow), as the Spectrum tells none in the field.
   static Field({ app, first }: { app: ReaderApp; first: boolean }) {
     const frame = app.state.frame!, combat = frame.combat!, ours = new Set(combat.allies.map(a => a.id));
     const lines = RoundsTold.lines(combat.exchanges, ours);
@@ -184,18 +183,12 @@ export class FightStage {
         ? 'It has not reached you yet.' : 'It is on you, but not yet round you.'].filter(Boolean).join(' '))}</p>}
       {first && combat.known?.map((l, i) => <p key={`k${i}`} className="known">{Typography.curl(l)}</p>)}
       {lines.map((l, i) => <p key={`r${i}`} className={`told ${l.kind}`}>{Typography.curl(l.text)}</p>)}
-      <FightStage.How detail={combat.exchanges.at(-1)?.detail} />
       {combat.ours && !combat.outcome && (combat.coming ?? []).map(l => <p key={l} className="coming">{Typography.curl(l)}</p>)}
       {combat.halted && combat.halted !== combat.grind && !combat.outcome && <p className="moment halted"
         data-region="halted">{Typography.curl(combat.halted)}</p>}
       {(combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
       {combat.outcome && <FightStage.Aftermath app={app} />}
     </>;
-  }
-  // What just happened in prose, and how it fell (the rolls) one deliberate, keyboard- and reader-reachable disclosure
-  // away, not in a hover and not an act (the owner, 16 November).
-  static How({ detail }: { detail?: string }) {
-    return detail ? <details className="how"><summary>How it fell</summary><p>{Typography.curl(detail)}</p></details> : null;
   }
   // A heavy blow the company took in the last exchange, as the engine says it (struck, heavy): its key, to shake once.
   static shaken(combat: { exchanges: { n: number; struck?: { id: string; heavy?: boolean }[] }[];

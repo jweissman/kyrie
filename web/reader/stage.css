@@ -63,8 +63,8 @@
 .happened .notes, .lines .notes { list-style: none; padding: 0; margin: 10px 0 0; font: 400 14px/1.5 var(--do); color: var(--dim); }
 .happened .notes li.learned { padding: 2px 0; color: var(--ivory); margin: 6px 0; }
 .happened .notes .label { margin: 0 8px 0 0; display: inline; color: var(--dim); }
-/* What was learned and how a roll fell read over mist as over dark (OR-28: grey dice and teal Noted over mist). */
-.happened :is(.notes, .how > summary, .dice-look) { text-shadow: 0 1px 2px rgba(0, 0, 0, .75); }
+/* What was learned reads over mist as over dark (OR-28: teal Noted over mist). */
+.happened .notes { text-shadow: 0 1px 2px rgba(0, 0, 0, .75); }
 /* Several of a kind under one label: the first beside it, the rest each a line beneath. */
 .happened .notes .learned-line + .learned-line { display: block; margin-top: 2px; }
 .happened .notes .more-in-book { color: var(--dim); font-style: italic; }
@@ -78,11 +78,6 @@
 :is(.happened, .lines) .seen-through { margin: 28px 0 10px; padding: 22px 22px 20px; text-align: center;
   border: 0; }
 /* A check's dice in a conversation: a quiet disclosure under what came of it, as a fight's How it fell (ruling 1). */
-.lines .how { margin: 4px 0 0; font: 400 12.5px/1.45 var(--do); color: var(--faint); }
-.lines .how > summary { cursor: pointer; list-style: none; }
-.lines .how > summary::-webkit-details-marker { display: none; }
-.lines .how > summary:is(:hover, :focus-visible), .lines .how[open] > summary { color: var(--dim); outline: none; }
-.lines .how > p { margin: 2px 0 0; color: var(--dim); }
 :is(.happened, .lines) .seen-through .kicker { font: 500 11px var(--do); letter-spacing: .26em; text-transform: uppercase;
   color: var(--accent); margin: 0 0 10px; }
 :is(.happened, .lines) .seen-through .what { font: 300 30px/1.15 var(--do); margin: 0 0 12px; }
@@ -154,13 +149,6 @@
 .prologue-page .beat.outcome { margin-bottom: 18px; }
 /* A roll is told as play tells it, small, beside the words it decided. */
 .prologue-page .beat.outcome.roll { font: var(--type-note); color: var(--dim); text-shadow: none; }
-.prologue-page .how { margin: -8px 0 16px; font: 400 12.5px/1.45 var(--do); color: var(--faint); }
-/* The dice behind what was told, a small die to look at, not a line that reads as something to do. */
-.prologue-page .how > summary { display: inline-block; font-size: 18px; line-height: 1; padding: 4px; }
-.prologue-page .how > summary { cursor: pointer; list-style: none; }
-.prologue-page .how > summary::-webkit-details-marker { display: none; }
-.prologue-page .how > summary:is(:hover, :focus-visible), .prologue-page .how[open] > summary { color: var(--dim); outline: none; }
-.prologue-page .how > p { margin: 2px 0 0; color: var(--dim); }
 .prologue-page .answers .choice-row > .n { flex: 1; }
 .prologue-page .notes { list-style: none; margin: 0 0 26px; padding: 0; font: var(--type-note); color: var(--dim); }
 .prologue-page .notes li { margin: 2px 0; }
