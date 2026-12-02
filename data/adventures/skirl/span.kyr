@@ -1,0 +1,129 @@
+Module skirl "The Skirl" {
+  Measure singAt(entity).
+  Relation ferryRuns(group). Relation partyGathered(group).
+  Relation ledThin(group). Relation ledOld(group). Relation ledWhole(group). Relation ledRope(group). Relation wedGone(group).
+  Relation haldoTold(group). Relation hesperOpen(group). Relation hesperWilling(group). Relation corrieSure(group). Relation hesperConfessed(group).
+
+  Discovery wind_note "Under the wind in the Skirl there is a second note, low and steady. It is not the wind. It is sung.".
+  Discovery old_tuning "The Span was made as a duet. The cantors sing one voice; the gorge sings the other, a hair flat of it, and the bridge stands on the beat between them. The guild's hymn has the answering note taught out of it.".
+  Discovery span_thin "The Span as Hesper sings it sags in the middle and will not hold a crowd.".
+  Discovery wat_hum "Wat Ebbet was out on the Span when it gave, humming the wrong tune.".
+  Discovery corrie_flat "Corrie Plover has been told she sings flat. She hums it at the washing-up.".
+
+  Hazard span_gives "the Span giving way" means { Deal (3d6) physical damage to ally unless dexterity save against (12). }
+  Thing span "the Span" on the_span {
+    State down blocking "Nothing spans the gorge. The wind goes through the place where a bridge would be.".
+    State thin dangerous "The Span is up: a grey ribbon the width of two hands, cold as frost on glass. It sags in the middle and hums an unsteady note.".
+    State old "The Span is up, narrow as a plank and straight as a plumb-line. It does not sag. It shivers with a beat you feel in your teeth.".
+    State whole "The Span is up, wide as a cart-road, and it is not stone. It is a held beat between two notes, and the whole gorge is holding it.".
+    Hurts with span_gives when thin then thin.
+  }
+  Initially Assert state(span, down).
+
+  Rule thin_fades at east_lip when state(span, thin) and watch(clock) >= singAt(span) + 12
+    says "Hesper's breath runs out. The note thins, and the Span goes down out of the air, grey end first." {
+    Assert state(span, down). }
+  Rule old_fades at east_lip when state(span, old) and watch(clock) >= singAt(span) + 9
+    says "Corrie's voice cracks on a high note and the Span folds up into nothing, plank by plank." {
+    Assert state(span, down). }
+  Rule party_gathers when not state(span, down) and not partyGathered(party) and not wedGone(party)
+    says "At the first note the wedding gets up off its trunks and comes down the lane to the lip, carrying everything." {
+    Assert partyGathered(party).
+    Retract at(odile, green). Assert at(odile, east_lip).
+    Retract at(maudie, green). Assert at(maudie, east_lip).
+    Retract at(tobin, green). Assert at(tobin, east_lip). }
+  Rule wedding_goes when day(clock) >= 1 and hour(clock) >= 18 and not wedGone(party) and not ledThin(party) and not ledOld(party) and not ledWhole(party) and not ledRope(party)
+    says "At dusk on the second day Odile Pauncefoot picks up the cask herself and starts down the Four Hundred Steps. Thirty people follow her. Haldo Ebbet makes the crossing six times." {
+    Assert wedGone(party).
+    Retract at(odile, green). Assert at(odile, hall_green).
+    Retract at(odile, east_lip). Retract at(maudie, green). Retract at(maudie, east_lip). Assert at(maudie, hall_green).
+    Retract at(tobin, green). Retract at(tobin, east_lip). Assert at(tobin, hall_green). }
+
+  // Seeing and hearing the Span.
+  Observe lip_ear at east_lip noticed by performance when state(span, down)
+    "Your ear catches what the wind is hiding: under its climbing note, a second one, low and sung. It comes up from below the cliff." teaches wind_note.
+  Observe lip_thin at east_lip when state(span, thin) "The Span sags in the middle. The wedding stands at the end of it and no one has put a foot on.".
+  Observe lip_old at east_lip when state(span, old) "Corrie stands at the stone with her hands over her mouth and her eyes shut. The Span quivers.".
+  Observe lip_whole at east_lip when state(span, whole) and not wedGone(party) "Hesper and Corrie stand side by side at the stone, and neither looks at the other. A third voice comes up from far down, and under it the Span stands like a held breath.".
+
+  Thing pier_stone "the standing stone" at east_lip {
+    Tries looking.
+    State carved "The stone is cut on all four faces in a script of long strokes.".
+  }
+  Action read_stone(actor: group, site: place) "Read the carving on the standing stone" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(pier_stone, site) and capable(actor, lore) and not knows(actor, old_tuning).
+    Time 20 minutes.
+    On success { Assert knows(actor, old_tuning). }
+    Result "The strokes are Stone-Singer cut: they are a musical staff. Two lines, one above the other, a hair apart. The lower is marked UNDER, THE GORGE'S. It is not what the cantors sing. It is the note the gorge sings back.".
+  }
+
+  Action listen_hole(actor: group, site: place) "Stand in the sounding-hole and listen" {
+    Requires able(actor) and company(actor) and at(actor, sounding) and at(actor, site) and not knows(actor, wind_note).
+    Time 1 hour.
+    On success { Assert knows(actor, wind_note). }
+    Result "The wind goes in and out of the rock, and you wait. After a long time you hear that it is not the wind. Something under it holds one low note and does not change it. It is sung, or was. You can hum it.".
+  }
+
+  // The goose test.
+  Action goose_thin(actor: group, site: place) "Have Tobin send a goose out onto the Span" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(tobin, site) and state(span, thin).
+    Time 10 minutes.
+    On success { Assert knows(actor, span_thin). }
+    Result "The goose walks to the sag, stops, and honks once. It will not go further. It comes back at a trot and glares at Tobin. 'It never did that before,' says Tobin, and looks at the sky.".
+  }
+  Action goose_good(actor: group, site: place) "Have Tobin send a goose out onto the Span" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(tobin, site) and (state(span, old) or state(span, whole)).
+    Time 10 minutes.
+    On success { Assert knows(actor, wind_note). }
+    Result "The goose goes out at once and does not look down. Halfway it honks, a flat, comfortable note, and the Span answers it from underneath. 'There,' says Tobin. 'That's what I told you.'".
+  }
+
+  // Raising it.
+  Action hesper_sings(actor: group, site: place) "Ask Hesper to sing the Crossing" {
+    Speaker hesper.
+    Requires able(actor) and company(actor) and at(actor, site) and at(hesper, site) and state(span, down) and not wedGone(actor).
+    Time 1 hour.
+    On success { Assert state(span, thin). Set singAt(span) to watch(clock). Retract at(hesper, kitchen). Assert at(hesper, east_lip). Retract at(corrie, kitchen). Assert at(corrie, east_lip). }
+    Result "Hesper puts down her cup and walks to the lip with her cloak over her arm. She sings the Crossing: three clean phrases in a high, true voice, every note where the guild put it. The Span comes up under it, and sags.".
+  }
+  Action corrie_sings(actor: group, site: place) "Ask Corrie to sing the gorge's note, and nothing else" {
+    Speaker corrie.
+    Requires able(actor) and company(actor) and at(actor, site) and at(corrie, site) and state(span, down) and corrieSure(actor) and not hesperWilling(actor) and not wedGone(actor).
+    Time 30 minutes.
+    On success { Assert state(span, old). Set singAt(span) to watch(clock). Retract at(corrie, kitchen). Assert at(corrie, east_lip). }
+    Result "Corrie walks to the lip with her fists shut. She sings the washing-up song, loud and flat and frightened, and the gorge answers it from far below. The Span comes up under her, narrow and level.".
+  }
+  Action duet(actor: group, site: place) "Ask Hesper and Corrie to sing the Crossing together, the old way" {
+    Speaker hesper.
+    Requires able(actor) and company(actor) and at(actor, site) and at(hesper, site) and at(corrie, site) and hesperWilling(actor) and not state(span, whole) and not wedGone(actor).
+    Time 30 minutes.
+    On success { Assert state(span, whole). Retract at(hesper, kitchen). Assert at(hesper, east_lip). Retract at(corrie, kitchen). Assert at(corrie, east_lip). Assert knows(actor, old_tuning). }
+    Result "Hesper takes her old place at the stone, and Corrie takes the place beside her. Hesper gives the first note, the guild's. Corrie gives the second, the flat one. For a breath nothing happens. Then, from four hundred feet down, a third voice comes up the gorge and takes the note under the other two. The Span stands up out of the air in one motion, as wide as a cart-road, and does not sag at all. It will not come down when they stop.".
+  }
+
+  // The wedding crosses.
+  Action lead_thin(actor: group, site: place) "Lead the wedding out onto the Span as it is" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(odile, site) and state(span, thin).
+    Time 20 minutes.
+    On success { Assert ledThin(actor). }
+    Result "You go first. Thirty people come after you in their good shoes. The Span holds until the harp is halfway.".
+  }
+  Action lead_old(actor: group, site: place) "Lead the wedding out single file along the narrow Span" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(odile, site) and state(span, old).
+    Time 2 hours.
+    On success { Assert ledOld(actor). Retract at(odile, east_lip). Assert at(odile, west_lip). Retract at(maudie, east_lip). Assert at(maudie, west_lip). Retract at(tobin, east_lip). Assert at(tobin, west_lip). }
+    Result "They cross one at a time. Corrie sings until she has no voice left, and then Hesper stands behind her and holds her up, and the last of the geese goes over.".
+  }
+  Action lead_whole(actor: group, site: place) "Lead the wedding over the Span" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(odile, site) and state(span, whole).
+    Time 1 hour.
+    On success { Assert ledWhole(actor). Retract at(odile, east_lip). Assert at(odile, west_lip). Retract at(maudie, east_lip). Assert at(maudie, west_lip). Retract at(tobin, east_lip). Assert at(tobin, west_lip). }
+    Result "They cross four abreast. The harp goes over in the cart. Odile walks the whole way with her eyes shut and the cask in her arms, and the Span hums under her feet.".
+  }
+  Action lead_rope(actor: group, site: place) "Take the wedding down the Four Hundred Steps to Haldo's ferry" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(odile, site) and ferryRuns(actor) and not state(span, whole).
+    Time 6 hours.
+    On success { Assert ledRope(actor). Retract at(odile, east_lip). Assert at(odile, hall_green). Retract at(maudie, east_lip). Assert at(maudie, hall_green). Retract at(tobin, east_lip). Assert at(tobin, hall_green). }
+    Result "Thirty people go down four hundred steps in their good shoes. The ferry takes eight at a time. Forty geese go into the river and are not consulted.".
+  }
+}

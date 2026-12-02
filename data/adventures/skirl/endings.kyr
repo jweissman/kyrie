@@ -1,0 +1,20 @@
+Module skirl "The Skirl" {
+  Ending e_gave "What the Span Gave" over e_whole when ledThin(party)
+    "The Span gives under the harp. Haldo Ebbet takes eleven people out of the river by dark and the rest the next day. Hesper does not sing the Crossing again. Corrie sings it every night at the lip, flat, to nobody, and the gorge answers.".
+  Ending e_haldo "Both Voices, and a Ferryman" over e_whole when ledWhole(party) and haldoTold(party)
+    "Edmer reads his speech to a bride who has walked in over the Skirl on a bridge that was not there at breakfast. He has cut the part about bridges. Hesper and Corrie sing the Crossing at every wedding after, in two voices, and the guild writes a letter. At noon, when the last cart is over, Haldo Ebbet comes up the Four Hundred Steps with his tin under his arm and walks out to the middle of the Span, alone. He stands there a long time, humming. It holds.".
+  Ending e_whole "Both Voices" when ledWhole(party)
+    "Edmer reads his speech to a bride who has walked in over the Skirl on a bridge that was not there at breakfast. He has cut the part about bridges. Hesper and Corrie sing the Crossing at every wedding after, in two voices, and the guild writes a letter. The Span does not go down at night any more. In the small hours someone crosses it alone, in boots, humming.".
+  Ending e_flat "The Flat Way" when ledOld(party)
+    "The wedding is four hours late and has crossed single file, and Edmer has given his speech three times, once to each stage of the arrival. Corrie has no voice for a week. The geese are at the feast, honking in her key.".
+  Ending e_rope "By the Rope" when ledRope(party)
+    "The wedding is held in dry clothes borrowed from Hallamsey. Forty geese arrive unharmed and angry. Hesper Rennick has not said a word to anyone. The Span stays up for nobody, thin, until the first frost.".
+  Ending e_without "The Wedding Goes Without You" when wedGone(party)
+    "Odile Pauncefoot is married off at dusk on the far side, wet to the knees, by a vicar who has been told to hurry. Nobody mentions the Span. Hesper sits in her kitchen with her hands flat on the table. The gorge goes on singing both parts, to no one.".
+
+  Milestone m_tuning "learned what the gorge sings under the wind" worth 40 when knows(party, old_tuning).
+  Milestone m_confessed "heard what Hesper Rennick has carried for nine years" worth 60 when hesperConfessed(party).
+  Milestone m_whole "had the Span sung whole" worth 150 when state(span, whole).
+  Milestone m_flat "had Corrie raise the Span in the old tuning" worth 80 when ledOld(party).
+  Milestone m_rope "brought a wedding over by the ferry" worth 50 when ledRope(party).
+}

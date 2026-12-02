@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Skirl",
+  "pitch": {
+    "heading": "The Skirl",
+    "text": "What is asked, and why it matters."
+  },
+  "modules": [
+    {
+      "id": "skirl",
+      "bundle": "../adventures/skirl/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}
