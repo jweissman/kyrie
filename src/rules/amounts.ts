@@ -29,10 +29,22 @@ export class Amounts {
   // refused rather than guessed at. Deem reads a bare "d6" as a word, so a catalog writes 1d6.
   static mean(amount: Amount | string, context: Context = {}): number {
     const text = CastingLevel.expand(typeof amount === 'string' ? amount : Amounts.text(amount));
-    const match = Deem.parse(text);
+    const match = Amounts.parse(text);
     if (match.failed()) { throw new Error(`Not a number or dice: ${text}`); }
     return (Amounts.semantics()(match) as unknown as MeanNode).mean(context);
   }
+  // An expression read once (the catalog's are few): a fight had read a condition's duration through the grammar
+  // twice for every act that laid one, a tenth of a fight's time (yard-1201).
+  private static parse(text: string): ohm.MatchResult {
+    let match = Amounts.parsed.get(text);
+    if (!match) {
+      match = Deem.parse(text);
+      if (Amounts.parsed.size > 2000) { Amounts.parsed.clear(); }
+      Amounts.parsed.set(text, match);
+    }
+    return match;
+  }
+  private static readonly parsed = new Map<string, ohm.MatchResult>();
   // The listed average, as the SRD prints it: the mean rounded down, and never below one.
   static listed(amount: Amount | string, context: Context = {}): number {
     return Math.max(1, Math.floor(Amounts.mean(amount, context)));
@@ -40,7 +52,7 @@ export class Amounts {
   // The dice an expression throws, in order (2d12+3 throws two twelves): what an effect reading hit dice counts.
   static dice(amount: Amount | string): Die[] {
     const text = typeof amount === 'string' ? amount : Amounts.text(amount);
-    const match = Deem.parse(text);
+    const match = Amounts.parse(text);
     return match.failed() ? [] : (Amounts.semantics()(match) as unknown as DiceNode).dice();
   }
   private static built?: ohm.Semantics;

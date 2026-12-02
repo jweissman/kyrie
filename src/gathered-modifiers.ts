@@ -8,7 +8,7 @@ import { FighterBody } from './fighter-body';
 
 // What a fighter's modifiers were gathered from, and what they came to.
 interface Gathered {
-  statuses: string; environment: Fighter['environment']; equipment: Fighter['equipment'];
+  statuses: string[]; environment: Fighter['environment']; equipment: Fighter['equipment'];
   weapon: Fighter['equipment']['weapon'] | undefined; worn: Fighter['equipment']['modifiers'] | undefined;
   body: Fighter['equipment']['body'];
   traits: Fighter['traits']; raceId: string; variations: Fighter['variations']; modifiers: Modifiers;
@@ -24,20 +24,29 @@ export class GatheredModifiers {
   private static readonly kept = new WeakMap<Fighter, Gathered>();
   static of(fighter: Fighter): Modifiers {
     const body = FighterBody.of(fighter);
-    const statuses = fighter.statuses.map(s => s.amount ? `${s.id}:${s.amount}` : s.id).join(' ');
     const kept = GatheredModifiers.kept.get(fighter);
     const equipment = fighter.equipment as Fighter['equipment'] | undefined;
-    if (kept && kept.statuses === statuses && kept.environment === fighter.environment
+    if (kept && GatheredModifiers.same(kept.statuses, fighter.statuses) && kept.environment === fighter.environment
       && kept.equipment === fighter.equipment && kept.weapon === equipment?.weapon && kept.worn === equipment?.modifiers
       && kept.body === body && kept.traits === fighter.traits && kept.raceId === fighter.raceId
       && kept.variations === fighter.variations) {
       return kept.modifiers;
     }
     const modifiers = GatheredModifiers.frozen(GatheredModifiers.gather(fighter));
+    const statuses = fighter.statuses.map(s => GatheredModifiers.held(s));
     GatheredModifiers.kept.set(fighter, { statuses, environment: fighter.environment, equipment: fighter.equipment,
       weapon: equipment?.weapon, worn: equipment?.modifiers, body, traits: fighter.traits, raceId: fighter.raceId,
       variations: fighter.variations, modifiers });
     return modifiers;
+  }
+  // A condition held as its modifiers read it: by name, and by its amount where it has one.
+  private static held(s: Fighter['statuses'][number]): string { return s.amount ? `${s.id}:${s.amount}` : s.id; }
+  // Whether the conditions held are those gathered from, compared without making their names again (the string of them
+  // had been made for every reading of every fighter's modifiers, a tenth of a fight's time: yard-1201).
+  private static same(kept: readonly string[], now: Fighter['statuses']): boolean {
+    if (kept.length !== now.length) { return false; }
+    for (let i = 0; i < now.length; i++) { if (kept[i] !== GatheredModifiers.held(now[i]!)) { return false; } }
+    return true;
   }
   private static gather(fighter: Fighter): Modifiers {
     const conditions = [...new Set(fighter.statuses.map(s => s.id))].map(id => {
