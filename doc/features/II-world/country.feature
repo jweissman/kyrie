@@ -367,16 +367,16 @@ Feature: Countries and regions
 
   @OR-5910 @P2 @requirement
   Scenario: Room in the first country for the provinces still to come
-    Wanted: Room in the first country for the provinces still to come: placed in order, each province takes the cell
-      nearest its side on its land that is clear of the others (Gates.make), so the ways in close on the first town as
-      they fill. After the Late Thunder, the Ridge Race and Act Three at Lowlight (integrate4-1201) no side holds
-      another four hexes from the first town in kite, a1, b2 and debt without moving a reference life's first leads
-      (s0, s4, s7): east and south stand three hexes from kite's town (two from s0's), north is s0's first lead, west
-      goes unplaced in a1 and debt. The Night of the Glassfall (integrate4-glassfall-wip, studied, cut, mended and its
-      specs ported) and A Whale on Haywad Moor wait on it | integrate4-1201, 1 December
-    Status: open (1 Dec)
-    How: a way in kept four hexes or more from the first town by placement itself (Gates.one skips nearer cells), or
-      a second ring of ways in beyond the first country's own land, or provinces placed as situations within a hex
-      (doc/design/direction-2026-12-01-authoring.md, the integration motion); weighed against the reference lives'
-      leads and the world gate's entered
+    Spec: test/provinces-placed-1201.test.ts
+    In: The provinces placed after the first country filled (OR-5910)
+    Test: places each within the first country, four hexes or more from its town and off the roads
+    Status: closed (1 Dec, beyond2-1201): a province placed after the first country filled (countries.json's late)
+      takes a way in four hexes or more from the first town (Provinces.apart) and on no road, looked for at any depth
+      in from its side, on the country's interior land, where the edge has no room left (Gates' apart); nothing
+      moves beyond the one country (the owner, 1 December: the country beyond a march is an earlier era's; authored
+      stories are laid into one country). The town leads to those placed late after the rest, so the reference
+      lives' first leads stand. bin/kyrie countries --diff moves no province placed before (s0, s1, s4, s7 and its
+      nine seeds: only the two new placings each); the Night of the Glassfall and A Whale on Skelder Moor stand within
+      in all fourteen. Walked from the town by their leads: test/features/world/the-town-leads-on. The starting town
+      as a home for adventures, measured: doc/design/adventures-one-country-1201.md
     When: M22-beta, World

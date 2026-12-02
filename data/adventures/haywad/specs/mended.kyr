@@ -1,0 +1,18 @@
+// What integration mended in A Whale on Skelder Moor (doc/adventures/haywad/friction.md).
+Module haywad_mended "A Whale on Skelder Moor mended at integration" {
+  // Talk whose words were all it did teaches what it tells.
+  Spec oswin "teaches what its talk tells: Hesper's husband at the Quay" seed haywad from arrive {
+    Play "Into the Blowhole", "Talk to Hesper Mullion", "Ask Hesper about the hat on the peg".
+    Expect knows(party, oswin_known).
+  }
+
+  Spec seep "teaches what its talk tells: the seep under the fin" seed haywad from arrive {
+    Play "Into the Trying-Works", "Talk to Marit Oldroyd", "Ask Marit what the blue lamps burn".
+    Expect knows(party, seep_known).
+  }
+
+  Spec sermon "teaches what its talk tells: the sermon under the ribs" seed haywad from arrive {
+    Play "Into Jonah's Rest", "Talk to Father Cormac Isbister", "Ask Father Isbister about his sermon".
+    Expect knows(party, sermon_known).
+  }
+}

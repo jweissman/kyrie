@@ -9,6 +9,8 @@
     "data/adventures/latethunder/specs": 14000,
     "data/adventures/ridgerace/specs": 20000,
     "data/adventures/lowlight/specs": 20000,
+    "data/adventures/glassfall/specs": 20000,
+    "data/adventures/haywad/specs": 14000,
     "data/adventures/quittance/specs": 400000,
     "data/adventures/skeel/specs": 60000,
     "test/inert-acts-corpus.test.ts": 34400,

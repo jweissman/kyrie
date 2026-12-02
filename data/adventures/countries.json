@@ -1920,6 +1920,75 @@
     "says": "'From Samphire Stair, south on the coast,' says {who}. 'The sea goes out there once in thirty-one years, and a drowned theatre stands open on the sand. The play has never had its third act.'",
     "aim": "Go south to Samphire Stair, for the Long Ebb."
    }
+  },
+  {
+   "id": "glassfall",
+   "province": true,
+   "late": true,
+   "bundle": "glassfall/placed.json",
+   "entry": "road",
+   "marker": "pyrrh",
+   "side": "east",
+   "beside": [
+    "hills",
+    "forest",
+    "marsh",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "heath",
+    "meadow"
+   ],
+   "name": "the Lee of the Strewn",
+   "topic": "the Night of the Glassfall at Cullet, when the sky lets down every word said on the Catchfield thirty-one years ago",
+   "terrain": "hills",
+   "rumour": "'Downwind of the Strewnfield,' says {keeper}, 'there is a glass-town called Cullet. Once in thirty-one years the wind off the Room lets down a Fall over their Catchfield: glass thread and beads, and every bead a voice said there the last time. Dame Isaut Pyrrh, their Warden, says it will take your face off in the open.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open and the Ash is advancing.'",
+   "heard": "Downwind of the Strewnfield lies Cullet, a glass-town where once in thirty-one years the sky lets down a Fall of glass over the Catchfield, each bead a voice said there at the last. In the open it flays. The Rì's succession is open as the Ash advances.",
+   "skyline": "a town of glass-houses with smoke going straight up, and beyond it a ring of twelve standing stones on grey sand",
+   "far": "once in thirty-one years the sky lets down every word said on a field, as glass beads that speak between the teeth",
+   "lead": {
+    "seen": "A woman on {heart} is selling bolts of quilted felt. Her sign says: THE FALL IS TONIGHT, GET UNDER COVER.",
+    "ask": "merchant",
+    "about": "the felt for the Fall",
+    "says": "'Cullet felt,' says {who}. 'From the glass-town downwind of the Strewnfield, where once in thirty-one years the sky drops glass that talks. Out in the open it cuts you to ribbons.'",
+    "aim": "Go to Cullet, for the Night of the Glassfall."
+   }
+  },
+  {
+   "id": "haywad",
+   "province": true,
+   "late": true,
+   "bundle": "haywad/placed.json",
+   "entry": "road",
+   "marker": "otty",
+   "side": "north",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "frost",
+    "marsh"
+   ],
+   "covers": [
+    "heath",
+    "fell"
+   ],
+   "name": "Skelder Moor",
+   "topic": "Stranding on Skelder Moor, a village built against a sky-whale that came down eleven years ago",
+   "terrain": "hills",
+   "rumour": "'Up on Skelder Moor,' says {keeper}, 'there is a village built against a whale. She came down out of the sky eleven years ago, and they made an inn of her mouth and a chapel of her ribs. Father Cormac Isbister preaches that she will rise.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open and the Ash is advancing.'",
+   "heard": "On Skelder Moor lies Stranding, a village built against a sky-whale that came down eleven years ago, its lamps burning blue with no wick. The Rì's succession is open as the Ash advances.",
+   "skyline": "a long grey hill on the moor with a ribcage, and blue lights along its foot in broad day",
+   "far": "a village has built itself against a whale that fell out of the sky, and lights its lamps from her",
+   "lead": {
+    "seen": "A pedlar on {heart} sells combs cut from grey baleen. His tray says: FROM THE DOWAGER'S MOUTH, STRANDING.",
+    "ask": "innkeeper",
+    "about": "the baleen combs",
+    "says": "'Stranding baleen,' says {who}. 'A sky-whale came down on Skelder Moor eleven years ago, and a village built itself against her. They comb their hair with her and burn blue lamps off her.'",
+    "aim": "Go to Stranding, on Skelder Moor, where the whale lies."
+   }
   }
  ]
 }

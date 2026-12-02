@@ -1,0 +1,90 @@
+{
+ "arrive": [
+  "To the square of Cullet"
+ ],
+ "warden": [
+  "To the Catchfield",
+  "Talk to Dame Isaut Pyrrh",
+  "Ask Dame Isaut what the Fall is",
+  "Ask Dame Isaut about the stones",
+  "Ask Dame Isaut how a bead is caught whole",
+  "Ask Dame Isaut about the Stand",
+  "Take your leave",
+  "Spread the Warden's nets under the stones",
+  "Look closely"
+ ],
+ "felt": [
+  "To the square of Cullet",
+  "Into the Sarks' shed",
+  "Talk to Gilly Sark",
+  "Ask Gilly about the felt",
+  "Ask Gilly about her stone",
+  "Take your leave",
+  "Buy a length of quilted felt",
+  "Out to the square of Cullet"
+ ],
+ "hood": [
+  "To the Catchfield",
+  "Rig the felt into a hood against a stone, and sit under it",
+  "Stand at a stone and say your own name to the sky"
+ ],
+ "coverStand": [
+  "To the Catchfield",
+  "Hang the felt along the Stand's open side"
+ ],
+ "nine": [
+  "Lift the bead from the net at the ninth stone",
+  "Put the bead from the ninth stone between your back teeth"
+ ],
+ "fourth": [
+  "Lift the bead from the net at the fourth stone",
+  "Put the bead from the fourth stone between your back teeth"
+ ],
+ "tenth": [
+  "Lift the bead from the net at the tenth stone",
+  "Gather the beads from the nets"
+ ],
+ "haskel": [
+  "To the square of Cullet",
+  "Talk to Alderman Haskel Doveton",
+  "Tell Haskel the ninth stone's bead says his name",
+  "Give Haskel the bead from the tenth stone",
+  "Take your leave"
+ ],
+ "ruel": [
+  "Into the annealing-house",
+  "Talk to Ruel Kettle",
+  "Ask Ruel what it is like to be born in a Fall",
+  "Give Ruel the bead from the ninth stone",
+  "Tell Ruel whose lamp it was at the tenth stone"
+ ],
+ "prepared": [
+  "To the square of Cullet",
+  "To the Catchfield",
+  "Talk to Dame Isaut Pyrrh",
+  "Ask Dame Isaut what the Fall is",
+  "Ask Dame Isaut about the stones",
+  "Ask Dame Isaut how a bead is caught whole",
+  "Ask Dame Isaut about the Stand",
+  "Take your leave",
+  "Spread the Warden's nets under the stones",
+  "Look closely",
+  "To the square of Cullet",
+  "Into the Sarks' shed",
+  "Talk to Gilly Sark",
+  "Ask Gilly about the felt",
+  "Ask Gilly about her stone",
+  "Take your leave",
+  "Buy a length of quilted felt",
+  "Out to the square of Cullet",
+  "To the Catchfield",
+  "Rig the felt into a hood against a stone, and sit under it",
+  "Stand at a stone and say your own name to the sky",
+  "=day 2 02:10"
+ ],
+ "nimAsked": [
+  "Talk to Nim Sark",
+  "Suggest she say a rude word about the Wardens",
+  "Take your leave"
+ ]
+}

@@ -1,0 +1,297 @@
+Module haywad "A Whale on Skelder Moor" {
+  Relation isbTold(group). Relation otScared(group).
+
+  // What is told here, learned as it is told (integration: talk whose words were all it did teaches what it tells).
+  Discovery marit_talks "Marit Oldroyd talks to the Dowager through the vat-room wall in the evenings. This week she has stopped.".
+  Discovery works_known "The Trying-Works renders the Dowager's fat to oil, and its pipes feed the lamps of forty-one houses.".
+  Discovery seep_known "The blue lamps burn a seep that comes up under the Dowager's left fin. Marit does not ask where it comes from.".
+  Discovery moult_unmoved "Bartle Moult will not leave off his hawsers for an argument. He might for what the Dowager is.".
+  Discovery sermon_known "Father Isbister has preached for eleven years, inside the Dowager's ribs, that she shall rise.".
+  Discovery chapel_tilts "The floor of Jonah's Rest tilted under Father Isbister last Sunday.".
+  Discovery oswin_known "Hesper Mullion's husband Oswin went to Skerry Quay twelve years ago. After her answer he never wrote again.".
+  Discovery hesper_goes "Hesper Mullion means to go to Skerry Quay and look for Oswin.".
+  Discovery ledbetter_shy "Cyprian Ledbetter comes to Stranding each autumn for the lamps, and will not look at them.".
+
+  // ── Otty Oldroyd, who counts ───────────────────────────────────────────────────────────────────────────────────
+  Person otty "Otty Oldroyd" at back {
+    Role "a girl of eleven, with a sandglass". Ancestry human. Pronouns she. Manner cheerful. Peaceable.
+    Greets "A girl sits cross-legged among the sheep with a sandglass on its side and a stick of chalk. 'Don't talk,' she says. 'I'm at eleven.'".
+    Greets again "'Boots off or stay off,' says Otty. 'Those are the rules.'".
+    Farewell "'Mind the crease,' says Otty.".
+  }
+  Topic otty_count with otty "Ask Otty what she is counting" when true once {
+    Says "'Her heart.' Otty turns the glass. 'Nine to the glass at the start of the month. Fourteen now. Take your boots off and you can feel it.'".
+    On discuss { Assert knows(actor, heart_known). }
+  }
+  Topic otty_rise with otty "Ask Otty what the heart is counting down to" when knows(actor, alive_known) once {
+    Says "'To when she stands up.' She shows you her palm, with a sum chalked on it. 'Gran says the wind is wrong till the third morning. Then she goes.'".
+    On discuss { Assert knows(actor, rises_known). }
+  }
+  Topic otty_hole with otty "Ask Otty how she gets inside the Dowager" when knows(actor, rises_known) once {
+    Says "'The crease goes down.' She points. 'Bring a rope, and hold your breath till you're through. It comes out in the Airs.'".
+    On discuss { Assert knows(actor, blowhole_known). }
+  }
+  Topic otty_gran with otty "Ask Otty about her gran" when true once {
+    Says "'Gran talks to the Dowager through the vat-room wall when I'm meant to be asleep.' She frowns at the glass. 'She's stopped, this week. She only stares at it.'".
+    On discuss { Assert knows(actor, marit_talks). }
+  }
+  Topic otty_want with otty "Ask Otty what she hopes will happen" when knows(actor, rises_known) once {
+    Says "The chalk stops. 'I want her to go.' She does not look up. 'Don't tell Gran. She'd stop it.'".
+    On discuss { Assert knows(actor, otty_wants). }
+  }
+
+  // ── Marit Oldroyd, who tends the lamps ─────────────────────────────────────────────────────────────────────────
+  Person marit "Marit Oldroyd" at vats {
+    Role "warden of the Trying-Works". Ancestry human. Pronouns she. Manner grim. Peaceable.
+    Sells handaxe for 6 coin from 2.
+    Greets "A short wide woman sits on an upturned vat with her back to the north wall. 'A bad evening for the Works,' says Marit Oldroyd. 'I sell axes and oil.'".
+    Greets again "'Well,' says Marit.".
+    Farewell "'Mind the pipes,' says Marit.".
+  }
+  Topic marit_works with marit "Ask Marit about the Works" when true once {
+    Says "'Fat, rendered. Oil, sold. Lamps, lit.' She does not turn her head. 'My father laid the pipes in the second winter. Forty-one homes burn them now.'".
+    On discuss { Assert knows(actor, works_known). }
+  }
+  Topic marit_lamps with marit "Ask Marit what the blue lamps burn" when true once {
+    Says "'Seep-gas,' she says, as if it were a lesson. 'It comes up under the left fin. A mercy is not asked where it comes from.'".
+    On discuss { Assert knows(actor, seep_known). }
+  }
+  Topic marit_wall with marit "Ask Marit what she says to the wall" when knows(actor, alive_known) once {
+    Says "The furnace ticks for a long while. 'Eleven years I've wished her goodnight. I took it for manners.'".
+    On discuss { Assert knows(actor, marit_talks). }
+  }
+  Topic marit_taps with marit "Ask Marit about the brass taps in the Airs" when knows(actor, taps_known) once {
+    Says "Marit looks at her palms. 'Eleven taps, two weeks Tuesday. Forty-one homes, and she was going to stand up.'".
+    On discuss { Assert knows(actor, marit_secret). }
+  }
+  Topic marit_pain with marit "Tell Marit what the lamps burn" when knows(actor, wound_gas) and knows(actor, alive_known) and not maritAgrees(actor) once {
+    Grave "Marit will hear it once, and what she does with it will not be undone.".
+    Says "Marit does not move. 'Eleven years I lit them at dusk.' She lays her palm flat on the bare hide. 'Shut the taps. I won't touch them again.'".
+    On discuss { Assert maritAgrees(actor). }
+  }
+  Action marit_persuade(actor: group, site: place) "Ask Marit to leave the taps shut" {
+    Speaker marit.
+    Requires able(actor) and at(actor, site) and at(marit, site) and knows(actor, marit_secret) and not maritAgrees(actor).
+    Resolve check(actor, persuasion, dc_hard).
+    On success { Assert maritAgrees(actor). }
+    Result "'If she stands and the Row falls, it falls on me,' says Marit. 'Shut them. I haven't slept a fortnight.'".
+    Otherwise "'Forty-one homes,' says Marit. It is all she says.".
+  }
+
+  // Marit opens them again unless she has agreed.
+  Rule marit_reopens when racing() and state(taps, shut) and not maritAgrees(party) and not closing()
+    says "Somebody has been in the Airs: when you next look, all eleven brass taps are open again, and warm from a hand." { Assert state(taps, open). }
+
+  Rule marit_comes_up at back when racing() and maritAgrees(party) and at(marit, vats)
+    says "Marit Oldroyd comes up the ladder at dusk with a lantern, sits down on the hide beside her granddaughter, and takes her boots off without being asked." { Retract at(marit, vats). Assert at(marit, back). }
+  Observe marit_on_back at back when at(marit, back) and not closing() "Marit has her palm on the hide. 'Goodnight, as always,' she tells the Dowager. 'And then, for once, good morning.'".
+
+  // ── Bartle Moult, who lays the hawsers ─────────────────────────────────────────────────────────────────────────
+  Person moult "Bartle Moult" at walk {
+    Role "master ropewalker, of Skerry Quay". Ancestry human. Pronouns he. Manner proud. Peaceable.
+    Sells rope for 1 coin from 6.
+    Sells crowbar for 4 coin from 2.
+    Greets "A ropewalker is walking backwards down the rope-walk with a fistful of hemp, and does not stop. 'Rope for sale,' says Bartle Moult. 'I talk walking, or not at all.'".
+    Greets again "'Still here,' says Moult, walking.".
+    Farewell "'Check your knots,' says Moult.".
+  }
+  Topic moult_rope with moult "Ask Moult what the rope is for" when true once {
+    Says "'Two hundred fathoms of three-strand to forty stakes, by dusk tomorrow.' He walks on. 'A village that lives on a beast should hold it. Skerry Quay moors three in its roads.'".
+    On discuss { Assert knows(actor, moult_plan). }
+  }
+  Topic moult_splice with moult "Ask Moult about his splices" when true once {
+    Says "He stops, the only time he does. 'A scarf-splice is weak by design. It holds four tons and no more. Nobody asks for one.'".
+    On discuss { Assert knows(actor, splice_known). }
+  }
+  Topic moult_wrong with moult "Tell Moult he is wrong to tether her" when knows(actor, moult_plan) once {
+    Says "'I've laid a hawser round an iceberg that wanted to be elsewhere,' says Moult. 'She is a cliff on a moor.'".
+    On discuss { Assert knows(actor, moult_unmoved). }
+  }
+  Topic moult_alive with moult "Tell Moult the Dowager is alive" when knows(actor, alive_known) and knows(actor, moult_plan) once {
+    Says "He sets the strand down on the ground, which in thirty years he has not done. He goes up the moor to the tail in his stockings and is gone a quarter of an hour. 'Rope is for what does not stare back,' he says when he returns.".
+    On discuss { Assert knows(actor, moult_shaken). }
+  }
+  Topic moult_weak with moult "Ask Moult whether a rope could hold a cloud and let go of a whale" when knows(actor, moult_shaken) and knows(actor, splice_known) and state(hawsers, coiled) once {
+    Says "'A scarf-splice in every hawser,' says Moult, and his face changes. 'She can lean on them till dawn and they hold. If she means it, they part. Clean.' He picks up the strand. 'I'll make them tomorrow and tell nobody.'".
+    On discuss { Assert moultWeak(actor). }
+  }
+  Action moult_lesson(actor: group, pupil: member, site: place) "Pay Moult 5 coin to teach {pupil} to go up a rope" {
+    Speaker moult.
+    Requires able(actor) and at(actor, site) and at(moult, site) and memberOf(pupil, actor) and awake(pupil) and not brings(pupil, climbing) and quantity(actor, gold) >= 5.
+    Time 6.
+    Resolve tutor(pupil, climbing).
+    On success { Decrease quantity(actor, gold) by 5. Assert taught(actor). }
+    Result "Moult walks {pupil} up the first stake's hawser on a safety-line, down, and up again. 'Grip. Then feet. Then weight. Never the other way.'".
+    Otherwise "'Not today,' says Moult. 'I have a strand.'".
+  }
+
+  // ── Father Cormac Isbister, who preached it ────────────────────────────────────────────────────────────────────
+  Person isbister "Father Cormac Isbister" at nave {
+    Role "chaplain of Jonah's Rest". Ancestry human. Pronouns he. Manner cheerful. Peaceable.
+    Greets "A priest stands at a lectern made of a shoulder-blade, mid-sentence. 'And she shall rise, brethren,' says Father Isbister, 'though the mountain stay.' He stops. 'Forgive me. A rehearsal.'".
+    Greets again "'Ah,' says Father Isbister, 'the congregation.'".
+    Farewell "'Peace,' says Father Isbister, a little late.".
+  }
+  Topic isb_sermon with isbister "Ask Father Isbister about his sermon" when true once {
+    Says "'The Resurrection. Whales included, as a figure of speech.' He lowers his voice. 'I've preached it eleven years. Please don't ask if I believe it.'".
+    On discuss { Assert knows(actor, sermon_known). }
+  }
+  Topic isb_rise with isbister "Ask Father Isbister if the Dowager will rise" when true once {
+    Says "He laughs, rather high. 'Figuratively!' He glances up at the ribs. 'The floor tilted under me last Sunday. You didn't feel it.'".
+    On discuss { Assert knows(actor, chapel_tilts). }
+  }
+  Topic isb_alive with isbister "Tell Father Isbister the Dowager is alive" when knows(actor, alive_known) once {
+    Says "He sinks into the nearest pew, which is a rib. 'Eleven years I've preached to her, under her,' he says softly. 'I called her *the mountain*.' Then he laughs until he coughs.".
+    On discuss { Assert isbTold(actor). }
+  }
+  Topic isb_bell with isbister "Ask Father Isbister to ring the sleeping-bell out of hours" when isbTold(actor) and knows(actor, rises_known) and not bellAgreed(actor) once {
+    Says "'To wake Stranding past midnight and send it out to stand on the moor.' He stands. 'It is what the bell is for. You pull, and I'll say the words.'".
+    On discuss { Assert bellAgreed(actor). }
+  }
+  Action isb_lesson(actor: group, pupil: member, site: place) "Ask Father Isbister to teach {pupil} the rite of leave-taking" {
+    Speaker isbister.
+    Requires able(actor) and at(actor, site) and at(isbister, site) and memberOf(pupil, actor) and awake(pupil) and not brings(pupil, rites) and isbTold(actor).
+    Time 6.
+    Resolve tutor(pupil, rites).
+    On success { Assert taught(actor). }
+    Result "'It is said to the face of what is leaving.' Father Isbister teaches {pupil} four lines, and the pause between the third and the fourth.".
+    Otherwise "'Come back when I've stopped being surprised,' says Father Isbister.".
+  }
+
+  // ── Hesper Mullion, who runs the Blowhole ──────────────────────────────────────────────────────────────────────
+  Person hesper "Hesper Mullion" at taproom {
+    Role "landlady of the Blowhole". Ancestry human. Profession innkeeper. Pronouns she. Manner acerbic. Peaceable.
+    Sells rations for 2 coin from 6.
+    Greets "A woman behind the bar is wiping a pot. 'Pie's honest. The ale tastes of the cellar,' she says. 'Mind the floor. It slopes.'".
+    Greets again "'Well,' says Hesper Mullion. 'What now?'".
+    Farewell "'Mind the step,' says Hesper.".
+  }
+  Topic hesper_hat with hesper "Ask Hesper about the hat on the peg" when true once {
+    Says "'Oswin's. He went to Skerry Quay twelve years ago to see about lighters. He wrote for me to sell up and come.' She sets the pot down. 'Mother was dying, and I wrote so. He never wrote again.'".
+    On discuss { Assert knows(actor, oswin_known). }
+  }
+  Topic hesper_cellar with hesper "Ask Hesper what is behind the cellar door" when true once {
+    Says "'The Throat. Cold and damp, and the nearest I have to a larder.' She eyes the cellar. 'It goes up toward the Airs. I stop at the sieve.'".
+    On discuss { Assert knows(actor, swallow_known). }
+  }
+  Topic hesper_lodger with hesper "Ask Hesper about the old lodger in the corner" when true once {
+    Says "'Ledbetter. Comes each autumn with a cough and pays ahead.' She wipes the bar. 'In his sleep he says Susannah. Nobody is that sorry about a wife.'".
+    On discuss { Assert knows(actor, susannah_known). }
+  }
+  Topic hesper_letter with hesper "Give Hesper the postal-kite letter" when holding(actor, hw_letter) once {
+    Grave "Hesper will open it in front of you, and cannot unread it.".
+    Says "She wipes her palms on the apron twice before she takes it, and studies it at the bar a long while. 'Fever on the quay. *Don't come, I'll write when it clears.*' She folds it. 'Twelve years I thought him a coward.' She goes into the back, and comes out with the hat off the peg.".
+    On discuss { Spend hw_letter from actor. Assert letterGiven(actor). Increase quantity(actor, rations) by 3. }
+  }
+  Topic hesper_after with hesper "Ask Hesper what she will do now" when letterGiven(actor) once {
+    Says "'Go and find out.' She brushes the hat. 'If he's on the quay, I want his face. If not, I want the quay.'".
+    On discuss { Assert knows(actor, hesper_goes). }
+  }
+
+  // ── Cyprian Ledbetter, who threw the iron ──────────────────────────────────────────────────────────────────────
+  Person ledbetter "Cyprian Ledbetter" at taproom {
+    Role "a lodger, once harpooner of a sky-whaler". Ancestry human. Pronouns he. Manner grim. Peaceable.
+    Known as "an old lodger in a greatcoat" when not acquainted(ledbetter, party).
+    Greets "An old lodger sits in the corner in a greatcoat, with a cough like a rusty hinge. He glances at you once, then at the window.".
+    Greets again "'Ah,' says Ledbetter.".
+    Farewell "'Wrap up,' says Ledbetter.".
+  }
+  Topic led_lamps with ledbetter "Ask {ledbetter} why he comes to see the lamps" when true once {
+    Says "He glances at the lamps through the window, and quickly away. 'Handsome, aren't they. At my age a fellow wants a fixed point.'".
+    On discuss { Assert knows(actor, ledbetter_shy). }
+  }
+  Topic led_susannah with ledbetter "Tell {ledbetter} you know the name Susannah" when knows(actor, susannah_known) once {
+    Says "He is quiet so long that Hesper stops drying the pot. 'Sky-whaler, of Skerry Quay. Eleven years back, in a hailstorm, I put the iron in her. The line parted, and we left her.' He glances at the lamps. 'They burn what leaks from the hole I made. I've known it ten years and said nothing.'".
+    On discuss { Assert knows(actor, wound_gas). Assert knows(actor, wound_known). Assert knows(actor, iron_method). }
+  }
+  Topic led_way with ledbetter "Ask {ledbetter} how to reach the Wound" when knows(actor, wound_known) once {
+    Says "'Down the Throat, up the windpipe to the Airs. A seam weeps low in the left wall.' He coughs. 'Bring a crowbar, and draw it slow.'".
+    On discuss { Assert knows(actor, iron_method). }
+  }
+  Topic led_come with ledbetter "Ask {ledbetter} to come down with you" when knows(actor, wound_known) and not ledbetterComes(actor) once {
+    Says "He studies his greatcoat, and his knuckles. 'Yes. Say when.' Getting up takes him a moment he does not seem to notice.".
+    On discuss { Assert ledbetterComes(actor). }
+  }
+  Topic led_compass with ledbetter "Give {ledbetter} Hannick's compass" when holding(actor, hw_compass) once {
+    Says "He takes it in both palms and does not open it. 'Hannick's. He had it on the line when it parted.' He puts it inside his coat, against the cough, and gives you the Susannah's log out of the bag at his feet.".
+    On discuss { Spend hw_compass from actor. Assert compassGiven(actor). Give hw_log to actor. }
+  }
+  Observe led_at_wound at wound when at(ledbetter, wound) and state(iron, lodged) "Ledbetter has a palm on the wall beside the iron. 'Like watching a sleeper I wronged,' he says. 'Go on. I'll hold the lamp.'".
+  Observe led_at_drawn at wound when at(ledbetter, wound) and state(iron, drawn) "Ledbetter's palm is flat on the wall. 'She's not afraid,' he says, and stands straighter than he has in years. 'She never was.'".
+  Rule ledbetter_comes at wound when at(party, wound) and ledbetterComes(party) and at(ledbetter, taproom)
+    says "Ledbetter comes down the windpipe after you, one hand on the wall and one on the lamp, an old man in a greatcoat in a very large animal." { Retract at(ledbetter, taproom). Assert at(ledbetter, wound). }
+
+  // ── The sieve, the rope, and the iron ──────────────────────────────────────────────────────────────────────────
+  Action rake(actor: group) "Rake through what the baleen has caught" {
+    Requires able(actor) and company(actor) and at(actor, throat) and not raked(actor).
+    Time 4.
+    On success { Assert raked(actor). Give hw_letter to actor. Give hw_compass to actor. }
+    Result "In eleven years the Dowager has strained the sky: kite-strings, a goose, a woman's shoe, a bishop's hat, three barometers, a washing-line with the washing still on it. In the third curtain, wrapped in waxed cloth, is a letter, and in the fifth a brass sky-compass, scratched on the lid.".
+  }
+  Action draw_iron(actor: group) "Work the crowbar under the iron and draw it" {
+    Requires able(actor) and company(actor) and at(actor, wound) and state(iron, lodged) and holding(actor, crowbar).
+    Time 6.
+    Resolve check(actor, brawn, dc_fair).
+    On success { Assert state(iron, drawn). Give hw_iron to actor. }
+    Result "You take the weight on the bar and ease it, a finger at a time, and the Dowager's whole flank shudders round you, and the iron comes.".
+    Otherwise "The bar slips. The wall clenches round the iron, and a long tremor goes down the Dowager and out of her tail. You will have to wait for her to calm.".
+  }
+  Action slash_bladder(actor: group) "Open the great bladder with a hand-axe" {
+    Grave "This is the Dowager's lift. Let out, it does not come back, and neither does she.".
+    Requires able(actor) and company(actor) and at(actor, airs) and state(bladder, full) and holding(actor, handaxe).
+    Time 2.
+    On success { Assert state(bladder, slashed). }
+    Result "The axe goes in with a sound like a wet sail tearing, and a long cold breath goes past you, and does not stop.".
+  }
+  Action ride(actor: group) "Make yourselves fast to the Dowager's back with a rope, and stay" {
+    Grave "Once she rises nothing will bring you down but her.".
+    Requires able(actor) and company(actor) and at(actor, back) and holding(actor, rope) and not aboard(actor).
+    On success { Assert aboard(actor). }
+    Result "You pass the rope round a rib of the Back's crease and make it fast, and Otty, who is watching, ties a bowline on your belt and double-checks it.".
+  }
+
+  // ── What each of them did, when she rose ───────────────────────────────────────────────────────────────────────
+  Rule fate_marit_moored within country when closing() and moored() and not fateTold(marit)
+    says "Marit Oldroyd lights the tap-room lamp again that evening, and sits in front of it while it burns, and lets her granddaughter chalk on the wall." { Assert fateTold(marit). }
+  Rule fate_marit_whole within country when closing() and not moored() and state(iron, drawn) and maritAgrees(party) and not fateTold(marit)
+    says "Marit Oldroyd stands on the moor in a blanket, and says to Otty, in a very ordinary voice, 'Well. That's her.' The lamps in the Works go out at ten past six. She does not light another." { Assert fateTold(marit). }
+  Rule fate_marit_betrayed within country when closing() and not moored() and state(taps, shut) and not maritAgrees(party) and not fateTold(marit)
+    says "Marit Oldroyd finds the taps shut when she goes to open them, and stands a while with her hand on the brass. She does not speak to you again." { Assert fateTold(marit). }
+  Rule fate_marit_open within country when closing() and not moored() and state(taps, open) and not fateTold(marit)
+    says "Marit Oldroyd goes to the Airs at dawn to see what the whale has done. She comes out and sits in the Works for an hour without a lamp." { Assert fateTold(marit). }
+  Rule fate_moult_weak within country when closing() and state(hawsers, weak) and not fateTold(moult)
+    says "Bartle Moult stands at the first stake with his hand on the line. It sings, and goes taut, and at the third fathom the splice he made parts like thread. 'Clean,' he says, and walks about the moor for a while, touching things." { Assert fateTold(moult). }
+  Rule fate_moult_laid within country when closing() and state(hawsers, laid) and not fateTold(moult)
+    says "Bartle Moult walks the line the evening after, feeling every stake. He is paid at the Quay in the spring, and does not take it." { Assert fateTold(moult). }
+  Rule fate_moult_cut within country when closing() and state(hawsers, cut) and not fateTold(moult)
+    says "Bartle Moult gathers the cut hawser into a heap, sits on it, and says nothing for the rest of the day." { Assert fateTold(moult). }
+  Rule fate_hesper_letter within country when closing() and letterGiven(party) and not moored() and not fateTold(hesper)
+    says "Hesper Mullion stands on the moor with Oswin's hat on her head and a bag at her feet, facing the Quay." { Assert fateTold(hesper). }
+  Rule fate_hesper_none within country when closing() and not letterGiven(party) and not fateTold(hesper)
+    says "Hesper Mullion keeps the door of the Blowhole open all day for the sheep, and the hat stays on its peg." { Assert fateTold(hesper). }
+  Rule fate_isb_told within country when closing() and isbTold(party) and not fateTold(isbister)
+    says "Father Isbister rides in the nave of Jonah's Rest, or stands on the moor, according to which bell was rung; either way he preaches it, and it is the best sermon he has ever given." { Assert fateTold(isbister). }
+  Rule fate_isb_not within country when closing() and not isbTold(party) and not fateTold(isbister)
+    says "Father Isbister watches her go from the doorway of Jonah's Rest, and does not say anything about the mountain." { Assert fateTold(isbister). }
+  Rule fate_ledbetter_given within country when closing() and compassGiven(party) and not fateTold(ledbetter)
+    says "Cyprian Ledbetter sits on the Back all the last night, in his greatcoat, with Hannick's compass in his hand and his face to the east." { Assert fateTold(ledbetter). }
+  Rule fate_ledbetter_plain within country when closing() and not compassGiven(party) and not fateTold(ledbetter)
+    says "Cyprian Ledbetter is on the Back at the end, as he is every year, and this year he does not cough." { Assert fateTold(ledbetter). }
+  Rule fate_otty within country when closing() and not fateTold(otty)
+    says "Otty Oldroyd stands at the front of the village with a sandglass in one hand and a stick of chalk in the other, and does not count anything." { Assert fateTold(otty). }
+
+  Rule wind_east within country when closing() and (whole() or lame()) and wind() == 1 and not fateTold(hide)
+    says "She goes east, toward the coast and Skerry Quay, on the morning wind." { Assert fateTold(hide). }
+  Rule wind_north within country when closing() and (whole() or lame()) and wind() == 2 and not fateTold(hide)
+    says "She goes north, over the marshes, into a bank of cloud the colour of herself." { Assert fateTold(hide). }
+  Rule wind_west within country when closing() and (whole() or lame()) and wind() == 3 and not fateTold(hide)
+    says "She goes west, toward the hills, with the sun on her flank." { Assert fateTold(hide). }
+
+  // ── A witness for the Empty Seat (data/goings-on/theemptyseat: the returning succession witnesses) ────────────
+  Entity seat_witness: fact "Father Cormac Isbister will tell Dun Rì that what lies down to heal is not dead, and stands up under whoever built on it.".
+  Initially Assert established(seat_witness).
+  Topic seat_reflection with isbister "Ask Father Isbister what the Dowager teaches a king" when isbTold(actor) once {
+    Says "'What lies down to heal is not dead,' says Father Isbister. 'Tell Dun Rì the throne may stand up under whoever built on it.'".
+    On discuss { Assert knows(actor, seat_witness). }
+  }
+}

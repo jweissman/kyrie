@@ -486,3 +486,16 @@ Feature: Generation and tables
     Status: open (1 Dec)
     How: direction
     When: M22-beta, Instruments
+
+  @OR-6023 @P3 @direction
+  Scenario: The Kyr proposals of the Night of the Glassfall and A Whale on Skelder Moor
+    Wanted: The Kyr proposals of the Night of the Glassfall and A Whale on Skelder Moor: a room in a dangerous state
+      that hurts whoever stands in it each watch (`Hurts with` for a room; a rule striking per watch stood in); a
+      `Moment` (a clocked set-piece: the states, rules and lines of one hour as one declaration); a pulse (a measure a
+      clock steps through stages, with a sign for each); a thing lent and returned (`Lend`); a Deem table for what a
+      container gives (the sieve's finds, the net's voices); `Change` accepting `Grave`; an act bound to a room
+      without a site parameter; `Follows` for a person who comes after the company (Ledbetter, Marit) | the
+      integration of the Night of the Glassfall and A Whale on Skelder Moor, 1 December (their friction.md)
+    Status: open (1 Dec)
+    How: direction
+    When: M22-beta, Instruments

@@ -852,3 +852,58 @@ Feature: Adventures and their endings
     Status: open (1 Dec)
     How: data/situations/<id>, as the Short-Handed Passage (OR-2151)
     When: M22-beta, World
+
+  Scenario: teaches what its talk tells: the Stand on the open field
+    Spec: data/adventures/glassfall/specs/mended.kyr
+    Test: teaches what its talk tells: the Stand on the open field
+
+  Scenario: leads a life from the first town into glassfall by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into glassfall by its sign on the green
+
+  Scenario: teaches what its talk tells: Hesper's husband at the Quay
+    Spec: data/adventures/haywad/specs/mended.kyr
+    Test: teaches what its talk tells: Hesper's husband at the Quay
+
+  Scenario: leads a life from the first town into haywad by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into haywad by its sign on the green
+
+  @OR-6021 @P3 @requirement
+  Scenario: The Night of the Glassfall's thin parts (doc/adventures/glassfall/friction.md)
+    Wanted: The Night of the Glassfall's thin parts: no approach to the Fall but the clock (everything done in the first
+      hour, then Wait nine times); Dorrit's compromise told, the bead never moved; dying on the field easy to avoid
+      and abrupt; the felt cheap against the starting purse; Fragments and Strangers' Voices endings with no scene;
+      two set-piece acts that only tell (hear_sark, hear_haul); the Stand a crowd with no one in it | doc/adventures/
+      glassfall/friction.md (integrate4-glassfall-wip), integrated 1 December
+    Status: open (1 Dec): mended at integration: it was in no country, and is a province now, placed after the first
+      country filled (OR-5910): east, the Lee of the Strewn on heath and meadow, its marker Dame Isaut Pyrrh, four
+      hexes or more from the first town (on s0, in on the interior land), led to after the first return and after
+      the others (the quilted felt, asked of the merchant: test/features/world/the-town-leads-on); studied,
+      its dialogue cut within every prose rule, its talk mended (every topic and act teaches or gives what it tells;
+      the promise to Ruel an Objective), its names made free (Haskel Doveton, Ruel Kettle, Gilly Sark, Dorrit
+      Merriot), its specs its folder's (26); a witness for the Empty Seat (Dame Isaut Pyrrh)
+    How: the Fall staged as an hour (OR-6023's Moment); the bead lent and returned; the felt priced against the purse
+    When: M22-beta, World
+
+  @OR-6022 @P3 @requirement
+  Scenario: A Whale on Skelder Moor's thin parts (doc/adventures/haywad/friction.md)
+    Wanted: A Whale on Skelder Moor's thin parts: the heart's quickening told only by the Row's signs and chapters;
+      the sieve gives the same two things every time (no Deem); Marit's persuasion check, the bell and the chapel's
+      lesson played in no spec; the endings aboard do not say who else rides; a company that talks only to Hesper has
+      no way to Moult; mostly authored, its wind (1d3) the only draw | doc/adventures/haywad/friction.md
+      (adventure/haywad-whale), integrated 1 December
+    Status: open (1 Dec): mended at integration: it was in no country, and is a province now, placed after the first
+      country filled (OR-5910): north, Skelder Moor on heath and fell, its marker Otty Oldroyd, four hexes or more
+      from the first town, led to after the first return and after the others (the baleen combs, asked of the
+      innkeeper: test/features/world/the-town-leads-on); Haywad Moor is Skelder Moor (the Still Hours'
+      Haywad); its dialogue cut within every prose rule (test/small/speech-prose: 42 faults to none); thirteen talks
+      whose words were all they did teach what they tell, or are seen where they stand (Ledbetter at the wound, Marit
+      on the Back); Ledbetter's fourteen years made eleven, Otty's count said in numbers (nine to fourteen); Hesper's
+      fate goes with her letter; its two endings reached by asserting Marit's word played to it instead; its specs
+      its folder's (data/adventures/haywad/specs: 14, every ending); a witness for the Empty Seat (Father Isbister)
+    How: Otty's count given at each stage (OR-6023's pulse); the sieve's finds drawn from a Deem table; a spec of the
+      bell and the persuasion
+    When: M22-beta, World
