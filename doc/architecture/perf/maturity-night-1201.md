@@ -200,11 +200,16 @@ FEEL (test/input-answered-browser, a hand pressing on at once, served, interleav
 | taken up at once, no grace, not yielding | 355 / 803 | 391 / 646 | 400 |
 | taken up at once, yielding | 254 / 621 | 263 / 615 | 263–288 |
 | as built (grace, yielding) | 237 / 532 | 292 / 446 | 664–813 |
+| as built, the head (words told by nearing), read again | 237 / 457 | 395 / 470 | |
 
 Without the grace, the rapid hand waited on the taking up where it pressed first (the life's first act 615–1449 ms,
 the green 621–1000): the cost moved, it did not go. With it, the rapid hand is answered as before (its p95 within the
 runs' spread) and the tower's way keeps its cost there (the taking up given up for it); a player who reads for a
 moment finds the tower's way at a journey's cost. All passes in each run.
+
+**Lane.** test/kept-at-receipt counted every receipt as a command's: a take-up is a step committed and kept of its
+own, so the spec puts it off (EngineTakeUp.grace) and counts the commands' keeps alone (CI run 46830531776 had failed
+there; fixed in fd626f3f9, whose lane, run 46832543126, is green).
 
 **Acceptance.** (a) test/lazy-placements: taken up between frames by a step of its own, the world at every step the
 world installed whole (rows, words, the company), its transcript replayed to the same digests, and played without the
