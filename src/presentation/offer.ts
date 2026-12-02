@@ -109,10 +109,10 @@ export class Offers {
     }
     // What was led past the four is the rest's, not lost: the Guldríce agent's one question, led fifth on the landing
     // once the hand on the green was led before it, had been offered nowhere, nor the notice on the well-post (MT-15).
-    // An occasion engaged in (a hand of cards) is the four itself, its moves first, then whatever else leads; its way
-    // out a deliberate step further (OR-6160).
-    const moves = this.moves(live, screen), moved = new Set(moves.map(o => o.choice));
-    const primary = [...moves, ...[...led, ...fill].filter(o => !moved.has(o.choice))].slice(0, this.four);
+    // An occasion engaged in (a hand of cards) is the four itself, its moves and nothing else; its way out a
+    // deliberate step further (OR-6160).
+    const moves = this.moves(live, screen);
+    const primary = (moves.length ? moves : [...led, ...fill]).slice(0, this.four);
     const kept = new Set(primary.map(o => o.choice));
     const rest = this.once(live.filter(c => !kept.has(c.choice)), [...kept])
       .sort((a, b) => this.rank(a) - this.rank(b) || a.order - b.order).map(c => this.candidate(c));
