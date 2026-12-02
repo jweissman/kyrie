@@ -545,3 +545,16 @@
   70% { transform: translateX(-2px); }
 }
 @media (prefers-reduced-motion: reduce) { .fight .field.shaken { animation: none; } }
+
+/* What just happened, on a phone and an upright screen (OR-7160: FightStage.Fresh): the newest two lines of the telling
+   between the foes and whose turn, the latest in the log's bright ink; at the fight's end how it ended and what it cost,
+   over the way on. Nothing over anything: a line of the column's own, in its flow. On a wide screen the log is in view
+   in its own column, and this is not drawn. */
+.fight .turn .fresh { display: none; }
+@media (max-width: 899px), (orientation: portrait) {
+  .fight .turn .fresh { display: block; order: -1; flex: 1 1 100%; margin: 0 0 2px; padding: 8px 0 0;
+    border-top: 1px solid var(--edge); }
+  .fight .turn .fresh p { margin: 0 0 4px; font: 400 15px/1.4 var(--told); color: var(--ivory); }
+  .fight .turn .fresh .after { font: 500 13.5px/1.45 var(--do); color: var(--dim); }
+  .fight .turn .fresh .aftermath { margin: 6px 0 0; padding: 6px 0 0; font-size: 13.5px; }
+}

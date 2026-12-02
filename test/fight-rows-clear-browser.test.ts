@@ -37,7 +37,7 @@ const seen = (page: Page) => page.evaluate(() => {
   const say = (e: Element) => (e.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 36);
   const menu = [...document.querySelectorAll('.fight [data-slot="menu"] :is(.choice-row, button, .hand-say, .hand-note)')]
     .filter(e => shown(e) && !e.closest('.fighter'));
-  const content = [...document.querySelectorAll('.fight :is(.fighter, .turn .now, .beat > *, .status)')].filter(shown);
+  const content = [...document.querySelectorAll('.fight :is(.fighter, .turn .now, .turn .fresh, .beat > *, .status)')].filter(shown);
   const hits: string[] = [];
   for (const m of menu) {
     const a = view(m);
@@ -61,6 +61,21 @@ const seen = (page: Page) => page.evaluate(() => {
   const sides = [...document.querySelectorAll('.fight .foes .fighter.faced > .face')].map(f => Math.round(f.getBoundingClientRect().width));
   return { hits, plates, sides };
 });
+
+// Whether the last of what a selector names is wholly in view: inside the window and every box that clips it.
+const inView = (page: Page, selector: string) => page.evaluate(sel => {
+  const e = [...document.querySelectorAll(sel)].at(-1);
+  if (!e) { return false; }
+  const r = e.getBoundingClientRect();
+  if (r.height < 1 || r.top < -1 || r.bottom > innerHeight + 1) { return false; }
+  for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) {
+    const st = getComputedStyle(a);
+    if (st.overflowY === 'visible' && st.overflowX === 'visible') { continue; }
+    const c = a.getBoundingClientRect();
+    if (r.top < c.top - 1 || r.bottom > c.bottom + 1) { return false; }
+  }
+  return true;
+}, selector);
 
 describe('a fight\'s rows clear of its cards, its foes in their likenesses', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
@@ -98,14 +113,19 @@ describe('a fight\'s rows clear of its cards, its foes in their likenesses', () 
       await page.locator('.fight .hand-menu .choice-row').first().click();
       await page.waitForSelector('.fight .beat .told.latest', { timeout: 30000 });
       await d.settle(); await page.waitForTimeout(600);
-      if (width >= 900) {
-        const newest = await page.evaluate(() => {
-          const beat = document.querySelector('.fight .beat')!.getBoundingClientRect();
-          const last = [...document.querySelectorAll('.fight .beat .told.latest')].at(-1)!.getBoundingClientRect();
-          return last.top >= beat.top - 1 && last.bottom <= beat.bottom + 1;
-        });
-        expect(newest).toBe(true);
+      // On a phone the log is under the foes, a scroll away: the newest lines stand between the foes and whose turn
+      // instead (FightStage.Fresh, OR-7160). Either way the latest line is read without scrolling.
+      expect(await inView(page, width >= 900 ? '.fight .beat .told.latest' : '.fight .turn .fresh .told.latest'))
+        .toBe(true);
+      states.blow = await seen(page);
+      // Let the fight go on to its end: how it ended and what it cost in view before the way on (OR-7160 at 390,
+      // OR-7161 at 1280).
+      for (let i = 0; i < 80 && !await page.locator('.fight [data-region="aftermath"]').count(); i++) {
+        if (await page.locator('.fight .hand-menu .choice-row').count()) { await d.key('t'); } else { await page.waitForTimeout(200); }
       }
+      await d.settle(); await page.waitForTimeout(600);
+      expect(await inView(page, width >= 900 ? '.fight .beat .aftermath' : '.fight .turn .fresh .aftermath')).toBe(true);
+      states.ended = await seen(page);
       for (const [state, s] of Object.entries(states)) {
         expect({ state, hits: s.hits }).toEqual({ state, hits: [] });
         // The banshees of the long gallery each have a painting: each drawn, none hidden.

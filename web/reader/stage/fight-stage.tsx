@@ -120,7 +120,7 @@ export class FightStage {
             {!recent.length && !first && !after.length && <p className="quiet">Nothing has changed.</p>}
           </>}</div>
         </div>
-        <div className="turn"><p className="now">{turn}
+        <div className="turn">{asField && <FightStage.Fresh app={app} />}<p className="now">{turn}
           {s.pending && <span className="working"> · {Typography.curl(Words.lastSaid(s.pending.said))}…</span>}</p>
           {/* The fight's turn (see FightTurn: OR-1971), over the rows that answer it, the way out beside the blow, while
               it holds: in the beat it had been under the round's blows, out of view on a desk and on a phone. */}
@@ -207,6 +207,23 @@ export class FightStage {
       {(combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
       {combat.outcome && <FightStage.Aftermath app={app} />}
     </>;
+  }
+  // What just happened, where a phone's eye is (OR-7160; the owner's sheet of 2 December: on a phone the telling stood
+  // under the foes in the one scrolling field, so the bars moved and the blows that moved them were never read, the end
+  // included): between the foes and whose turn, the newest two lines of the engine's own telling (RoundsTold's latest:
+  // what came since the company last acted), and once the fight is over, how it ended and what it cost, before the way
+  // on. Not a control and nothing new said: the same lines as the log's, which stays whole a scroll away, so it is
+  // hidden from a reader (the log says them) and drawn only where the log is out of view (fight.css: not on a wide
+  // screen, where the log stands in its own column at its newest).
+  static Fresh({ app }: { app: ReaderApp }) {
+    const combat = app.state.frame!.combat!, ours = new Set(combat.allies.map(a => a.id));
+    const latest = RoundsTold.lines(combat.exchanges, ours).filter(l => l.kind === 'latest').slice(-2);
+    if (!latest.length && !combat.outcome) { return null; }
+    return <div className="fresh" aria-hidden="true" data-region="fresh">
+      {latest.map((l, i) => <p key={`f${i}`} className="told latest">{Typography.curl(l.text)}</p>)}
+      {combat.outcome && (combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
+      {combat.outcome && <FightStage.Aftermath app={app} />}
+    </div>;
   }
   // A heavy blow the company took in the last exchange, as the engine says it (struck, heavy): its key, to shake once.
   static shaken(combat: { exchanges: { n: number; struck?: { id: string; heavy?: boolean }[] }[];
