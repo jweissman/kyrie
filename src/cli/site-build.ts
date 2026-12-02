@@ -24,11 +24,20 @@ export class SiteBuild {
     const ohm = Bun.resolveSync('ohm-js', SiteBuild.root);
     build.onResolve({ filter: /^ohm-js$/ }, () => ({ path: ohm }));
   }
+  // node:crypto as the browser has it (web/node-crypto.ts): the bundler's own stand-in, crypto-browserify, was begun
+  // whole as each script ran, 0.57 s of the engine's worker before its first answer (OR-7110).
+  static webCrypto(this: void, build: PluginBuilder) {
+    const shim = resolve(SiteBuild.root, 'web/node-crypto.ts');
+    build.onResolve({ filter: /^(node:)?crypto$/ }, () => ({ path: shim }));
+  }
+  // What every script for the browser is built with.
+  static readonly browser = [{ name: 'single-ohm', setup: SiteBuild.singleOhm },
+    { name: 'web-crypto', setup: SiteBuild.webCrypto }];
   static async bundle(entry: string, out: string, naming: string, minify = true) {
     await AssetCatalog.write(this.root);
     const result = await Bun.build({
       entrypoints: [join(this.root, entry)], target: 'browser', format: 'iife', outdir: out,
-      naming, minify, sourcemap: minify ? 'linked' : 'none', plugins: [{ name: 'single-ohm', setup: SiteBuild.singleOhm }],
+      naming, minify, sourcemap: minify ? 'linked' : 'none', plugins: SiteBuild.browser,
     });
     if (!result.success) { throw new AggregateError(result.logs, `Browser build failed for ${entry}`); }
     return result.outputs.reduce((sum, o) => sum + o.size, 0);
@@ -40,7 +49,7 @@ export class SiteBuild {
     await AssetCatalog.write(this.root);
     const files = dirs.length ? await AssetCatalog.files(this.root, ['data', ...dirs]) : undefined;
     const result = await Bun.build({ entrypoints: [join(this.root, 'web/engine/engine-worker.ts')], target: 'browser',
-      format: 'iife', minify, plugins: [{ name: 'single-ohm', setup: SiteBuild.singleOhm },
+      format: 'iife', minify, plugins: [...SiteBuild.browser,
         ...files ? [{ name: 'fixtures', setup: SiteBuild.fixtures.bind(SiteBuild, files) }] : []],
       define: { 'process.env.NODE_ENV': '"production"', KYRIE_BUILD: JSON.stringify(BuildStamp.placeholder),
         KYRIE_ENGINE_COMMIT: JSON.stringify(BuildStamp.committed),
@@ -71,11 +80,12 @@ export class SiteBuild {
     await writeFile(join(out, 'engine.js'), engine);
     const result = await Bun.build({ entrypoints: [join(this.root, 'web/reader/reader-main.tsx')], target: 'browser',
       format: 'iife', outdir: out, naming: 'mono.js', minify, sourcemap: minify ? 'linked' : 'none',
+      plugins: SiteBuild.browser,
       define: { 'process.env.NODE_ENV': '"production"', KYRIE_COMMIT: JSON.stringify(SiteBuild.commit()),
         KYRIE_DEV: JSON.stringify(!minify) } });
     if (!result.success) { throw new AggregateError(result.logs, 'Reader build failed'); }
     const board = await Bun.build({ entrypoints: [join(this.root, 'web/reader/board/board-main.ts')], target: 'browser',
-      format: 'iife', outdir: out, naming: 'board.js', minify });
+      format: 'iife', outdir: out, naming: 'board.js', minify, plugins: SiteBuild.browser });
     if (!board.success) { throw new AggregateError(board.logs, 'Board build failed'); }
     // The Spectrum's sound chip and tracker, run in an audio worklet (OR-2553): a module of its own the page adds.
     const ay = await Bun.build({ entrypoints: [join(this.root, 'web/reader/spectrum/ay-worklet.ts')], target: 'browser',
@@ -119,7 +129,7 @@ export class SiteBuild {
   // opened by the owner or by Pages' smoke step (scripts/health-smoke.ts); nothing of it leaves the browser.
   static async health(out: string) {
     const result = await Bun.build({ entrypoints: [join(this.root, 'web/reader/health-main.ts')], target: 'browser',
-      format: 'iife', outdir: out, naming: 'health.js', minify: true,
+      format: 'iife', outdir: out, naming: 'health.js', minify: true, plugins: SiteBuild.browser,
       define: { 'process.env.NODE_ENV': '"production"', KYRIE_COMMIT: JSON.stringify(SiteBuild.commit()),
         KYRIE_DEV: 'false' } });
     if (!result.success) { throw new AggregateError(result.logs, 'Health build failed'); }

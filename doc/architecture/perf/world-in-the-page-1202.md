@@ -83,3 +83,42 @@ median 8 497 ms (world 1 205, creation 4 088, set-out 8 428).
 - Made ahead: 1.2–1.6 s against 0.84 s. What is left: the worker's start (its body done 0.3 s after the title is shown,
   so a press at once waits for it), and the set-out's first look at the world (0.29 s cold) and its telling (0.15 s).
   Split as OR-7110.
+
+## start2-1202: the made-ahead remainder (OR-7110)
+
+**Where the worker's body went.** A marker before each module of the unminified engine (a scratch build, timed in the
+worker) found the body's 0.5–0.6 s not spread over the modules' top level but in one place: whichever came first of
+an error made as a module was loaded (DangerSense's `pending`) and the first fetch (the index of the worlds made
+ahead), each made on the script's own stack. Where a debugger is attached to the worker, as Playwright attaches one in
+the browser lane, Chromium takes the stack of either for the inspector, and the places of a frame of the engine's one
+22 MB function are worked out by parsing it again: 0.45–0.5 s, once (the traces' CollectSourcePositions, 285 + 220 ms).
+Without a debugger nothing is taken: the same builds' worker, timed in a headless Chromium run with no driver, answered
+its first question 0.70–0.88 s after it was begun, before and after alike. So this share was the lane's alone: the
+browser lane had over-read the made-ahead start by about 0.45 s, and the earlier tables' "worker's first answer" with
+it.
+
+**Changes.**
+1. `node:crypto` given to the browser's scripts as the browser has it (web/node-crypto.ts, SiteBuild.webCrypto): Deem's
+   command line names `randomUUID`, and the bundler's stand-in was the whole of crypto-browserify (0.53 MB in each of
+   the engine and the page), begun as each script ran. The page's title 0.78–0.82 → 0.66–0.72 s under the probe, the worker's
+   first answer 1.12–1.17 → 0.99–1.05 s under it; without a debugger within the noise (medians 0.82 → 0.80 s).
+2. The worker's first fetches asked from a turn of their own (queueMicrotask), and DangerSense's error made when first
+   thrown: nothing of the start is done on the script's own stack. Under the probe's driver, the worker's first answer
+   0.99–1.10 → 0.55–0.69 s and Play to the first act 1.14–1.20 → 0.70–0.77 s (interleaved, three rounds); for a player
+   with no debugger, nothing (see above): the lane had over-read their start, and now reads it.
+
+Contact sheet (title → creation → the first place, 1280×800 and 390×844, painted, reduced motion) against main at
+aeff09a8a: 37 of 42 pages byte-identical; the Options page differs by its build stamp; three pages by antialiasing of
+one or two levels in 255 (7 to 21 749 pixels), no row or word moved. The hour's town walk was not reached on either.
+
+**The lane's spec** (test/world-in-the-page-browser, this machine, after both): made ahead median 1 227 ms (from 1 597 on
+start-1202's first run; world 361, creation 424, set-out 1 158, the page 69), drawn 8 429 ms (from 8 497). The ratchet's
+local baselines lowered to 1 230 and 8 430. The scratch probe, a Playwright driver of the same kind, reads the made-ahead
+start lower, 0.70–0.80 s from Play (its title 0.65–0.76 s, the spec's 0.49 s): the two harnesses differ by about 0.4 s
+on the same build for a reason not found tonight, both moving alike (start-1202 → start2: −0.37 s in the spec, −0.45 to
+−0.8 s in the probe). The target is read in the spec: 1.23 s against 0.84 s, not met.
+
+Gates: check:fast, test:small, the browser specs changed and FEEL (p95 463/430 ms against 471/465). The nightly's
+browser lane on start-1202 (run 46871393096) was red on specs red on main too (folio, menu-still, rest, hold: run
+locally on main at aeff09a8a, the same eight failures); test/world-in-the-page-browser fell in a shard cancelled, so
+CI's baselines stay unset.
