@@ -11,6 +11,13 @@ describe('the folders\' cycles', () => {
   const now = Cycles.edges();
   it('gain no import within a cycle', () => { expect(now.filter(e => !kept.edges.includes(e))).toEqual([]); });
   it('keep no edge in the baseline that is gone', () => { expect(kept.edges.filter(e => !now.includes(e))).toEqual([]); });
+  // OR-7212: the rules a pure leaf. They import by value only from themselves and the ports beneath them (the
+  // setting's facts come through src/rules/ontology.ts, the resolver's through src/rules/effecting.ts), so that no
+  // cycle passes through them.
+  it('let the rules import nothing above them', () => {
+    expect(Cycles.imports().filter(e => e.startsWith('src/rules/') && !/ -> src\/(rules|ports)\//.test(e))).toEqual([]);
+    expect(now.filter(e => e.startsWith('src/rules/') || / -> src\/rules\//.test(e))).toEqual([]);
+  });
   it('join folders by value imports only, and count an edge only where the folders reach each other', () => {
     const imports = ['src/a/x.ts -> src/b/y', 'src/b/y.ts -> src/a/z', 'src/c/w.ts -> src/a/x'];
     expect(Cycles.edges(imports)).toEqual(imports.slice(0, 2));

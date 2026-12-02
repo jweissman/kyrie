@@ -622,9 +622,35 @@ Feature: Architecture and layers
     Wanted: The rules a pure leaf: they import nothing above them (the src root, the canon, the campaign), so that the
       147 of the folders' 546 cycle edges that pass through src/rules fall at once | the owner, 2 December: "make rules
       as abstract and pure and towards the top of the dependency tree as possible"
-    Status: open (2 Dec)
+    Status: closed (2 Dec): the cycle edges 546 → 356 (190 gone: every edge through src/rules, and the importers
+      re-pointed with the moves), the layers' wrong-way imports 62 → 53, the canon reads by port 35 → 30 (resolution)
+      and 59 → 56 (character ontology). Moved down into src/rules: random streams, expressions (its stdlib extensible,
+      the fantasy rules adding their names as they load), targeting, the fighter's body, party capabilities, statMod
+      (into Fighting), a perk's holding (Perks.holds); SettingPort into src/ports. Two ports declared in rules: the
+      Ontology (the canon's facts, given by src/canon/setting-install through CanonOntology) and Effecting (the
+      resolver the rules call back into, given by src/effects as it loads). Corpus digest 0 differ; replays held
     How: the kernel pieces rules reach up for (effects, expressions, random streams, targeting, the catalog's pure
       parts) moved below rules, the setting's facts given through a port rather than imported (canon.ts,
       canon-runtime.ts); the cycles baseline (doc/architecture/mission-22/cycles-baseline.json) lowered as each falls;
       replays and digests unchanged. Then ui and presentation's 234 the same way
+    When: the platform's cycles, filed 2 Dec
+    Spec: test/small/cycles.test.ts
+    In: the folders' cycles
+    Test: let the rules import nothing above them
+
+  @OR-7213 @P2 @requirement
+  Scenario: The player layer out of the runtime's cycle, then ui and presentation apart
+    Wanted: The player layer (session, ui, presentation, narrative) out of the runtime's cycle, and then ui and
+      presentation no longer reaching each other, so that the folders' cycle edges fall from 356 toward 181 | OR-7212's
+      remainder, measured 2 Dec (scripts/cycles.ts with edges dropped by hand)
+    Status: open (2 Dec)
+    How: (1) one import ties the player into the runtime's cycle: src/world/drawn-world.ts → src/session/play-session
+      (drawn-world is already a client by scripts/layers.ts, imported only by src/cli, web/engine/creation.ts and
+      scripts). Moved out of src/world into a client folder (a composition folder beside src/cli), 127 edges fall
+      (356 → 229) and session leaves the cycle. (2) What then remains of the player's is ui ↔ presentation (48
+      presentation → ui from 25 files, to 19 ui modules, itinerary 7, stakes 7, known-ways 6, scene 4 the most; 35 ui →
+      presentation from 14 files, to mechanics-text, spell-schools, visited-places 3 each and 12 others) and narrative
+      (7 + 4 + 1 + 1). Breaking presentation → ui (the ui models presentation reads moved down beneath both, or
+      presentation's readers moved up into ui) takes 229 → 181; breaking ui → presentation instead takes 229 → 194.
+      The rest (181) is the runtime's own: src ↔ canon ↔ world ↔ campaign ↔ paintings, canon behind the Ontology next
     When: the platform's cycles, filed 2 Dec
