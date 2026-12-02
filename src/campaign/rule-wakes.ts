@@ -1,5 +1,5 @@
+import { ModuleLine } from 'kyr-lang';
 import { ReadDependents, type Module, type WorldRule } from 'kyr-lang';
-import { ModuleLine } from './module-line';
 
 // The world's rules held idle (see CampaignTick.instances), filed by what would wake them: each by the world line it
 // was found idle in and, for every key it is held on (KeyedReads), that key's stamp then. A watch asks only the rules

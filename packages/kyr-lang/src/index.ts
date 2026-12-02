@@ -59,6 +59,7 @@ export * from './verb-index';
 export * from './vocabulary';
 export * from './voice-words';
 export * from './world';
+export * from './module-line';
 export * from './world-constructs';
 export * from './world-memo';
 export * from './world-reads';

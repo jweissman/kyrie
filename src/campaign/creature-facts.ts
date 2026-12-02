@@ -1,3 +1,4 @@
+import { ModuleLine } from 'kyr-lang';
 import { RuleConstants } from '../ports/rule-constants';
 import { Lasting } from '../rules/lasting';
 import { Tended } from '../rules/tended';
@@ -20,7 +21,6 @@ import { LevelDrain } from '../rules/level-drain';
 import { Conditions as ConditionSense } from '../ports/conditions';
 import { DeclaredJoined } from './declared-joined';
 import { Content } from '../content';
-import { ModuleLine } from './module-line';
 
 type Entity = Module['entities'][number];
 export interface Declared {

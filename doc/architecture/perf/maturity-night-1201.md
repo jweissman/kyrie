@@ -142,6 +142,31 @@ install-batched, test/lazy-placements' oracle.
   carrying across a join (what was found of the module joined from, with the acts the join appended) is what would
   cut it: the next slice, if the lead wants it before the frame's.
 
+## maturity2-1201, slice 2: the attention's schemas carried across a join (OR-4881's lead (c))
+
+**Where.** On the golden walk's telling legs, AttentionReads.schemas 4–35 ms by leg, its parts each kept by module:
+the families' naming and typing of the world's every act (SchemaFamilies, made again with the operators whenever the
+module is joined to more or grows by a thing given), AimAdvances' scan of every act for what the aim waits on, and
+AttentionReads.fixed. Two kinds of telling leg pay them: the first of the life (nothing found yet), and the first
+after the operators are made again.
+
+**The change.** The families are made from the operators made before (CampaignGrounding passes them): where the module's
+acts begin with those the families were made over (ModuleLine.added), what they named, typed, found searching, spoken
+and required is carried, the appended acts read alone. AimAdvances' found schemas and AttentionReads.fixed are carried
+the same way from the nearest module joined from that has them.
+
+**Measured** (leg-profile with the attention's parts wrapped, interleaved A/B, two rounds, load 5–6): the first
+telling leg of the life is unchanged (20.5–32.5 against 20.6–21.4 ms: nothing is found before it); the telling leg
+after the country beyond's join 10.1–11.1 against 16.9–18.4 ms (families.on 1.4 against 6.4–9.7, AimAdvances 4.5
+against 6.7). The leg's median within the load's noise (34.0–59.4 against 42.2–46.0 ms). A small cut, kept because it
+is exact and removes work; the first telling leg's cold scans (some 20 ms once a life) would be paid while the player
+reads (the host's idle work) if the lead wants that next.
+
+**Held by** test/small/families-carried (the fells, every entity asked of, the outlaws' modules joined: the carried
+families answer for every thing what families made afresh answer; with the carry turned off, it fails on what was
+carried), test/small/arrival-attention and test/reads-oracle (the attention's verdict held to the whole frame's at
+every leg).
+
 ## OR-2070
 
 Its status still opened on "open (28 Nov) · closed (29 Nov, perf-1129)", and the 29 November note that read as its

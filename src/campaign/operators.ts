@@ -29,8 +29,9 @@ export class Operators {
   private readonly atoms = new Map<string, Call[]>();
   // Its schemas filed by what their acts could be done to (OR-5412: what a reader of a few rows grounds).
   readonly families: SchemaFamilies;
-  constructor(readonly module: Module, private readonly actors?: Actors) {
-    this.families = new SchemaFamilies(module);
+  // from: the operators made before these (its families carried: SchemaFamilies.carry).
+  constructor(readonly module: Module, private readonly actors?: Actors, from?: Operators) {
+    this.families = new SchemaFamilies(module, from?.families);
     this.labels = ActionSchemas.labels(module);
     this.schemas = new Map(module.actions.map(a => [a.id, a]));
     this.types = new Map(module.entities.map(e => [e.id, e.type]));

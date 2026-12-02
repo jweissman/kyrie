@@ -1,3 +1,4 @@
+import { ModuleLine } from 'kyr-lang';
 import { type Call, type Module, type Operator, type Predicate, EntityIndex } from 'kyr-lang';
 import type { Campaign } from './campaign';
 
@@ -18,7 +19,28 @@ export class SchemaFamilies {
   private readonly naming = new Map<string, readonly string[]>();
   private readonly speaking = new Map<string, readonly string[]>();
   private readonly requiring = new Map<string, readonly Call[]>();
-  constructor(private readonly module: Module) {}
+  // The acts it was made over, to carry what it found to the families of a module joined from its own (see carry).
+  private readonly acts: readonly Operator[];
+  constructor(private readonly module: Module, from?: SchemaFamilies) {
+    this.acts = module.actions.slice();
+    const added = from && ModuleLine.added(from.acts, module.actions);
+    if (from && added) { this.carry(from, added); }
+  }
+  // What the families of the module this one's was made from (the same module grown by a thing given, or one joined
+  // to more: ModuleLine) found, with the acts it appended (OR-4881: the first telling leg after either had named and
+  // typed every act of the world again, the attention's 7 to 11 ms of the leg).
+  private carry(from: SchemaFamilies, added: readonly Operator[]) {
+    if (from.typing) {
+      this.typing = new Map([...from.typing].map(([t, acts]) => [t, [...acts]]));
+      for (const a of added) { this.type(this.typing, a); }
+    }
+    if (from.search) { this.search = new Set([...from.search, ...added.filter(a => a.searchPlace).map(a => a.id)]); }
+    for (const [id, kept] of from.naming) { this.naming.set(id, [...kept, ...this.namedIn(added, id)]); }
+    for (const [who, said] of from.speaking) {
+      this.speaking.set(who, [...said, ...added.filter(a => a.speaker === who).map(a => a.id)]);
+    }
+    for (const [id, atoms] of from.requiring) { this.requiring.set(id, atoms); }
+  }
   // The schemas whose acts could be done to these (ArrivalAttention.on: bound to one but as the doer or the site, said
   // by one, or changing something of one): said by one, or changing something of one by name; or bound to one through
   // a parameter its type admits, where what the schema requires of that parameter alone (each positive fact of its
@@ -60,20 +82,24 @@ export class SchemaFamilies {
   private named(id: string): readonly string[] {
     let kept = this.naming.get(id);
     if (!kept) {
-      kept = this.module.actions.filter(a => a.speaker === id || (a.success ?? []).some(c => c.call?.args.includes(id)))
-        .map(a => a.id);
+      kept = this.namedIn(this.module.actions, id);
       this.naming.set(id, kept);
     }
     return kept;
   }
+  // Those of these acts said by one, or changing something of one by name.
+  private namedIn(acts: readonly Operator[], id: string): string[] {
+    return acts.filter(a => a.speaker === id || (a.success ?? []).some(c => c.call?.args.includes(id))).map(a => a.id);
+  }
+  private type(typed: Map<string, Operator[]>, a: Operator) {
+    for (const t of new Set((a.parameters ?? []).filter(p => p.name !== 'actor').map(p => p.type))) {
+      (typed.get(t) ?? typed.set(t, []).get(t)!).push(a);
+    }
+  }
   private typed(): Map<string, Operator[]> {
     if (this.typing) { return this.typing; }
     const typed = new Map<string, Operator[]>();
-    for (const a of this.module.actions) {
-      for (const t of new Set((a.parameters ?? []).filter(p => p.name !== 'actor').map(p => p.type))) {
-        (typed.get(t) ?? typed.set(t, []).get(t)!).push(a);
-      }
-    }
+    for (const a of this.module.actions) { this.type(typed, a); }
     return this.typing = typed;
   }
   private bindable(campaign: Campaign, schema: Operator, { id, type }: { id: string; type: string }): boolean {

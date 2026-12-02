@@ -1,7 +1,7 @@
+import { ModuleLine } from 'kyr-lang';
 import type { ArenaAbility, Module } from 'kyr-lang';
 import { FieldUse } from './field-use';
 import type { Declared } from './creature-facts';
-import { ModuleLine } from './module-line';
 
 type Entity = Module['entities'][number];
 // What a module declares that a creature's projection reads (CreatureFacts.declared), made of its lists; and, for a

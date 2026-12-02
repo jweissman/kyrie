@@ -15,7 +15,7 @@ export class CampaignGrounding {
     const g = this.grounded;
     if (g?.module === module && g.length === module.actions.length && g.entities === module.entities.length
       && g.actors === actors) { return g.operators; }
-    const operators = new Operators(module, actors);
+    const operators = new Operators(module, actors, g?.operators);
     this.grounded = { module, length: module.actions.length, entities: module.entities.length, actors, operators };
     return operators;
   }
