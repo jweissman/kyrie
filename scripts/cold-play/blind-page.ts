@@ -182,7 +182,8 @@ echo "The game did not answer in three minutes."
       ...width! < 600 ? { hasTouch: true } : {} });
     await page.addInitScript(inPage);
     // --world none: the title as a player first meets it, the world drawn as a new game draws it.
-    await page.goto(`${server.url}mono.html?${world === 'none' ? '' : `world=${world}&`}render=${render}`);
+    // The opening asked for (?opening): the page spares automation its pages, and a player meets them.
+    await page.goto(`${server.url}mono.html?${world === 'none' ? '' : `world=${world}&`}opening&render=${render}`);
     const blind = new BlindPage(page, dir);
     let done = 0;
     console.log(`Ready: ${dir}/play.sh look`);

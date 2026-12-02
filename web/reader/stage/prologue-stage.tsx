@@ -63,11 +63,30 @@ export class PrologueStage {
         then={() => PrologueStage.next(app)} />;
     }
     return <PrologueStage.Continue action={on.id} label={on.label} waiting={!!app.state.pending}
-      then={() => PrologueStage.done(app)} />;
+      then={() => PrologueStage.done(app, true)} />;
   }
   // The opening as the engine asks it, while it is told (Question.opening).
   static asked(app: ReaderApp): OpeningAsked | undefined {
-    return app.state.phase === 'play' ? app.state.frame?.question?.opening : undefined;
+    const asked = app.state.phase === 'play' ? app.state.frame?.question?.opening : undefined;
+    if (asked) { PrologueStage.seen(asked.page, !!app.state.pending); }
+    return asked;
+  }
+  // When each page of the opening was first drawn ready to be gone on from, so that it is read before it is gone on
+  // from (OR-7269; the owner's play, 2 December: the opening's last page "says something but I completely miss it; it's
+  // way too quick"): the hold was counted from the press that asked for the page, never from its coming, and what came
+  // of the answer on the road had no hold at all, so that a second click of the hand that answered took its Go on as
+  // soon as the answer came.
+  private static shown = { page: '', at: 0 };
+  private static seen(page: OpeningPage, pending: boolean) {
+    const key = page.kind === 'beat' ? `beat:${page.at}` : pending ? '' : page.kind;
+    if (key && key !== PrologueStage.shown.page) { PrologueStage.shown = { page: key, at: performance.now() }; }
+  }
+  // Whether the page up has been shown long enough to have been read (its first page, already seen waiting while the
+  // world was made, has been).
+  static read(app: ReaderApp): boolean {
+    const page = PrologueStage.asked(app)?.page;
+    if (PrologueStage.waited && page?.kind === 'beat' && page.at === 0) { return true; }
+    return performance.now() - PrologueStage.shown.at >= PrologueStage.held();
   }
   static page(app: ReaderApp): OpeningPage { return PrologueStage.asked(app)!.page; }
   // What is going on with whoever is met, as narration: prose, no portrait or name set over it (OR-6401); the answers
@@ -125,21 +144,23 @@ export class PrologueStage {
   // touch (Esc still goes on).
   static next(app: ReaderApp) {
     const s = app.state, asked = PrologueStage.asked(app), page = asked?.page;
-    if (!asked || performance.now() - (s.beat ?? 0) < PrologueStage.held() || page?.kind === 'meeting' || s.pending) {
+    if (!asked || performance.now() - (s.beat ?? 0) < PrologueStage.held() || !PrologueStage.read(app)
+      || page?.kind === 'meeting' || s.pending) {
       return;
     }
     PrologueStage.waited = false;
     if (page?.kind === 'beat' && !page.last) {
       app.setState({ beat: performance.now() });
       app.act(asked.rows[0]!.command!, asked.rows[0]!.label);
-    } else { PrologueStage.done(app); }
+    } else { PrologueStage.done(app, true); }
   }
   // Straight on into play, whatever page it is at (Esc): the engine's focus:place, which tells the place without what
   // came of the answer on the road (told on the opening's last page).
-  static done(app: ReaderApp) {
-    PrologueStage.waited = false;
+  // pressed: by its way on, which waits until the page is read (Esc goes on at once: it is meant).
+  static done(app: ReaderApp, pressed = false) {
     const asked = PrologueStage.asked(app);
-    if (!asked || app.state.pending) { return; }
+    if (!asked || app.state.pending || (pressed && !PrologueStage.read(app))) { return; }
+    PrologueStage.waited = false;
     // What it told, and whether its last page said the first goal, the session keeps as it goes on (Focus.opened), the
     // first place telling neither again (SceneTold, OR-2413).
     app.act(`${Focusing.prefix}place`, asked.told.on.label);

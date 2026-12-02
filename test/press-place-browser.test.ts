@@ -20,8 +20,8 @@ import { MonoBrowser } from './support/mono-browser';
 //   if it were what was said, and "The boy" stood cut at the top).
 interface Seen { busy: boolean; rows: string[]; box: string; cut: string[] }
 class Rhythm {
-  // Every frame from now for ms: whether the page is answering, the rows' boxes, the box of words', and what is told
-  // but cut by the foot of its column.
+  // Every frame from now, for ms at most: whether the page is answering, the rows' boxes, the box of words', and what
+  // is told but cut by the foot of its column.
   static frames(page: Page, rows: string, ms: number) {
     return page.evaluate(([sel, long]) => new Promise<Seen[]>(done => {
       const out: Seen[] = [], t0 = performance.now();
@@ -35,7 +35,10 @@ class Rhythm {
         const box = document.querySelector('[data-region="box"]');
         out.push({ busy: !!document.querySelector('.stage[aria-busy], .zx[aria-busy]'),
           rows: [...document.querySelectorAll(sel as string)].map(at), box: box ? at(box) : '', cut });
-        if (t - t0 < (long as number)) { requestAnimationFrame(read); } else { done(out); }
+        // On until the answer has come and stood a while (or a long while has passed): a slow answer had left no
+        // frame after it to read.
+        const busyAt = out.map(f => f.busy).lastIndexOf(true), settled = busyAt >= 0 && out.length - busyAt > 40;
+        if (t - t0 < (long as number) && !settled) { requestAnimationFrame(read); } else { done(out); }
       };
       requestAnimationFrame(read);
     }), [rows, ms] as const);
@@ -51,7 +54,7 @@ class Rhythm {
     const row = page.locator(rows).nth(n), box = (await row.boundingBox())!;
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 4 });
     await page.waitForTimeout(300);
-    const watched = Rhythm.frames(page, rows, 1800);
+    const watched = Rhythm.frames(page, rows, 8000);
     await page.mouse.down(); await page.mouse.up();
     return watched;
   }

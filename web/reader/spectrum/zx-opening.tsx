@@ -16,7 +16,7 @@ export class ZxOpening {
     const s = app.state, { told, page, rows } = PrologueStage.asked(app)!, plate = Shell.plate(app);
     const picture = plate ? { picture: { src: Shell.url(plate) } } : {};
     const on: ZxRow = { id: 'on', label: ZxPages.plain(told.on.label), go: () => page.kind === 'beat' && !page.last
-      ? PrologueStage.next(app) : PrologueStage.done(app) };
+      ? PrologueStage.next(app) : PrologueStage.done(app, true) };
     const base = { kind: 'page' as const, head: [ZxPages.plain(told.title)], back: () => PrologueStage.done(app) };
     if (page.kind === 'beat') {
       return { ...base, ...picture, id: `opening:${page.at}`, rows: [on], lit: 0,

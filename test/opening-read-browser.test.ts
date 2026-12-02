@@ -1,0 +1,100 @@
+/// <reference lib="dom" />
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import type { Page } from 'playwright-core';
+import { SiteBuild } from '../src/cli/site-build';
+import { MonoBrowser } from './support/mono-browser';
+
+// The opening's pages are read before they go (OR-7269; the owner's play, 2 December: the opening's last page "says
+// something but I completely miss it; it's way too quick but clearly different screen/options"). In a1, painted, at a
+// desk's size: a click off the way on goes nowhere (the player is shown the button); and what came of the answer on
+// the road stands at least a reading time however the hand goes on clicking where it answered (its Go on had taken the
+// second click of the hand that answered as soon as the answer came: its hold was counted from the press that asked
+// for it, and that page had none).
+class Opening {
+  static beat(page: Page) { return page.locator('[data-beat]').first().getAttribute('data-beat'); }
+  // From now, each page of the opening as it comes and how long it stood, until the place comes or ms pass.
+  static stood(page: Page, ms: number) {
+    return page.evaluate(long => new Promise<{ beat: string; ms: number }[]>(done => {
+      const out: { beat: string; ms: number; at: number }[] = [], t0 = performance.now();
+      const read = (t: number) => {
+        const beat = document.querySelector('[data-beat]')?.getAttribute('data-beat') ?? 'place';
+        if (out.at(-1)?.beat !== beat) { out.push({ beat, ms: 0, at: t }); }
+        out.at(-1)!.ms = t - out.at(-1)!.at;
+        if (t - t0 < long && beat !== 'place') { requestAnimationFrame(read); } else { done(out.map(({ beat: b, ms: m }) => ({ beat: b, ms: Math.round(m) }))); }
+      };
+      requestAnimationFrame(read);
+    }), ms);
+  }
+}
+
+describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before they go', () => {
+  let site = '', built = false, browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
+  beforeAll(async () => {
+    site = process.env.KYRIE_SPEC_SITE ?? '';
+    if (!site) { site = await mkdtemp(join(tmpdir(), 'kyrie-opening-read-')); await SiteBuild.site(site, {}); built = true; }
+    browser = await MonoBrowser.launch();
+  }, 300000);
+  afterAll(async () => { await browser?.close(); if (built) { await rm(site, { recursive: true, force: true }); } });
+
+  it('goes on only by its way on, and holds what came of the answer a reading time under a clicking hand', async () => {
+    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
+      { site, query: '?world=a1&opening' });
+    await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
+    await page.click('[data-action="start"]');
+    await page.waitForSelector('[data-beat="0"] .go-on:not([disabled])', { timeout: 120000 });
+    await page.waitForTimeout(1600);
+    // Clicks off the way on: on the words, the painting, the corners.
+    for (const [x, y] of [[300, 600], [640, 300], [1000, 700], [100, 100]] as const) {
+      await page.mouse.click(x, y); await page.waitForTimeout(300);
+    }
+    expect(await Opening.beat(page)).toBe('0');
+    // On through the beats by the way on, to the meeting on the road.
+    for (let i = 0; i < 8 && await Opening.beat(page) !== 'meeting'; i++) {
+      await page.waitForTimeout(1600);
+      await page.locator('.prologue-page .go-on').first().click();
+    }
+    expect(await Opening.beat(page)).toBe('meeting');
+    await page.waitForTimeout(800);
+    // Answered, and the hand goes on clicking where it answered, every 120 ms for two seconds.
+    const answer = (await page.locator('.prologue-page [data-action="answer"]').first().boundingBox())!;
+    const at = { x: answer.x + answer.width / 2, y: answer.y + answer.height / 2 };
+    const watched = Opening.stood(page, 6000);
+    for (let i = 0; i < 17; i++) { await page.mouse.click(at.x, at.y); await page.waitForTimeout(120); }
+    const pages = await watched, after = pages.find(p => p.beat === 'after');
+    if (process.env.KYRIE_SPEC_LOG) { console.log(JSON.stringify(pages)); }
+    expect(after).toBeTruthy();
+    expect(after!.ms).toBeGreaterThanOrEqual(1300);
+    expect(errors).toEqual([]);
+    await page.close();
+  }, 300000);
+
+  // The first page shown while the world is made is the opening's own first page, or none: the wanderer's had been its
+  // arrival, and the opening's real first page (why you came) came over it once the world was made.
+  it('shows, while the world is made, the opening\'s own first page or none', async () => {
+    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
+      { site, query: '?opening&origin=wanderer' });
+    // A new game from the title, as a player begins one: its country drawn, the life made at once.
+    await page.locator('button', { hasText: /New Game/ }).first().click();
+    const told = page.evaluate(() => new Promise<string[]>(done => {
+      const seen: string[] = [], t0 = performance.now();
+      const read = (t: number) => {
+        const beat = document.querySelector('[data-beat="0"] [data-id="beat"]')?.textContent ?? '';
+        if (beat && seen.at(-1) !== beat) { seen.push(beat); }
+        if (t - t0 < 150000 && !document.querySelector('[data-mode="prologue"] [data-beat="0"] .go-on, [data-beat="0"].prologue-page:not([data-mode="loading"])')) {
+          requestAnimationFrame(read);
+        } else { done(seen); }
+      };
+      requestAnimationFrame(read);
+    }));
+    await page.locator('button', { hasText: /at once/ }).first().click();
+    const seen = await told;
+    if (process.env.KYRIE_SPEC_LOG) { console.log(JSON.stringify(seen)); }
+    expect(seen.length).toBeGreaterThan(0);
+    expect(seen.map(t => t.slice(0, 50))).toEqual([seen[0]!.slice(0, 50)]);
+    expect(errors).toEqual([]);
+    await page.close();
+  }, 300000);
+});

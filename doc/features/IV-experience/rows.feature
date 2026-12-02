@@ -665,3 +665,16 @@ Feature: Rows, lenses and the frame
     Status: open (2 Dec)
     How: the engine keeps the protagonist's recent continuity and offers its return as an ordinary row
     When: the grammar of the interface, filed 2 Dec
+
+  @OR-7270 @P2 @requirement
+  Scenario: A row's commit speed as its expressive character, from the engine's one press hint
+    Wanted: A row's commit speed as its expressive character: contested or ultraslow, and conditional; slow and
+      deliberate (generally something economically valuable); quick; very fast; no wait, a single tap committing. The
+      engine's press hint (src/presentation/press.ts, Press: a tap, a hold of Presses.ms, the long hold of
+      Presses.long) is already the one source every client reads; these five are its kinds, said by the engine from
+      what the act is, never chosen by a client | the owner, 2 December, relayed by the lead
+    Status: open (2 Dec, rhythm-1202): the source is one already (Press, ChoiceList's press, the Spectrum's HOLD and
+      fill); two of the five exist (a tap, a hold) and the long one for a life made
+    How: Press grows its kinds (contested, deliberate, quick, very fast, tap) and the act's reckoning chooses among
+      them (a check contested, a sale of worth); each client draws its fill by the engine's ms
+    When: filed 2 Dec

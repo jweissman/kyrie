@@ -218,6 +218,15 @@ export class ReaderOpening {
       ...s.setting?.generated && s.origin ? { origin: s.origin } : {}, ...s.memorial ? { memorial: s.memorial } : {},
       ...this.stock() };
   }
+  // The reason for coming the life sets out with, as the engine will take it (OR-7269): the address's, where the
+  // country holds it; else the life the engine holds, made through creation; else the page's. The page's own had been
+  // read while the world was made, and one origin's first page shown, then another's once the world was made (the
+  // owner's play, 2 December: "says something but I completely miss it ... clearly different screen").
+  origin(): string | undefined {
+    const s = this.app.state, asked = this.app.props.query.get('origin');
+    if (asked && s.setting?.origins?.some(o => o.id === asked)) { return asked; }
+    return s.creation?.origin ?? s.origin;
+  }
   // In a generated region a company may set out as one, and find the rest on the road.
   readonly alone = () => { this.preset(this.app.state.party.slice(0, 1)); };
   readonly begin = () => { void this.setOut(); };
@@ -289,7 +298,8 @@ export class ReaderOpening {
   // (React takes a setState up later), and read from it, Set out now's rise had found no origin and no country, so
   // that the opening's words stood on the dark and its painting came up under them afterwards (OR-1123).
   private async rising(now: { setting?: Setting; origin?: string; seed: string } = this.app.state) {
-    const told = now.setting?.origins?.find(o => o.id === now.origin)?.opening;
+    const origin = now === this.app.state ? this.origin() : now.origin;
+    const told = now.setting?.origins?.find(o => o.id === origin)?.opening;
     if (!told || !this.apart()) { return; }
     const plate = Scenery.country(now.setting?.terrain, now.seed);
     if (!plate) { return; }

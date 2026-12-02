@@ -56,7 +56,7 @@ export class LoadingPage {
   static opening(app: ReaderApp): { title: string; beats: string[] } | undefined {
     const s = app.state;
     if (s.phase !== 'loading' || !s.leaving || !s.approach || !app.opening.apart()) { return undefined; }
-    const opening = s.setting?.origins?.find(o => o.id === s.origin)?.opening;
+    const opening = s.setting?.origins?.find(o => o.id === app.opening.origin())?.opening;
     return opening?.beats.length ? opening : undefined;
   }
   // What the engine is doing while the company sets out, step by step as it reports each beginning (M19-49): no
