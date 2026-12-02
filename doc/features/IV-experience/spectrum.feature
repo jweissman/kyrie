@@ -510,10 +510,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The cards in the Spectrum
     Test: lays out her leader painted, the hands face down and the company's black card, with the tricks as pips
 
-  Scenario: lays out creation's five black cards, the one considered bright
+  Scenario: lays out creation's draw as the engine deals it: face down, then turned over, and the hold only on a face
     Spec: test/features/interface/spectrum-cards.pin.test.ts
     In: Interface › The cards in the Spectrum
-    Test: lays out creation's five black cards, the one considered bright
+    Test: lays out creation's draw as the engine deals it: face down, then turned over, and the hold only on a face
 
   Scenario: holds every mood, of two seeds, to the bounds of harshness, attack, peak and loudness
     Spec: test/features/interface/spectrum-soft.pin.test.ts
@@ -679,10 +679,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's embers
     Test: rises a whole cell a tick, slowly, between the status line and the console line, never on the words' lines
 
-  Scenario: lays out creation's five black cards, the one considered bright
+  Scenario: lays out creation's draw as the engine deals it: face down, then turned over, and the hold only on a face
     Spec: test/features/interface/spectrum-cards.pin.test.ts
     In: Interface › The cards in the Spectrum
-    Test: lays out creation's five black cards, the one considered bright
+    Test: lays out creation's draw as the engine deals it: face down, then turned over, and the hold only on a face
 
   Scenario: names one likeness for each person met, in the scene and in a talk, frame after frame
     Spec: test/features/interface/spectrum-portrait-held.pin.test.ts

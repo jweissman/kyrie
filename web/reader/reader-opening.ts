@@ -176,6 +176,8 @@ export class ReaderOpening {
   // Straight back to a step, from the review before setting out (OR-1975).
   to(step: CreationStepId) { void this.chosen('to', step); }
   roll() { void this.chosen('roll', ''); }
+  // A card of the draw turned over, to be read (CardDraw): the engine keeps which are face up.
+  face(id: string) { void this.chosen('face', id); }
   // The step's next page of cards (More…), the engine's to hold (CreationPages, OR-2411).
   turn() { void this.chosen('page', ''); }
   // A way out of the making, by its act (CreationEdge, OR-2411): back a step, another country, or setting out now.
@@ -184,7 +186,7 @@ export class ReaderOpening {
   }
   // Each field the page changes, as the engine's making names the choice.
   // What leaves the life as it was made: a name (shown as written), and moving about the steps.
-  static readonly unmade: CreationChoice[] = ['name', 'drawn', 'back', 'onward', 'roll', 'to', 'page'];
+  static readonly unmade: CreationChoice[] = ['name', 'drawn', 'back', 'onward', 'roll', 'to', 'page', 'face'];
   static readonly choices: Record<string, CreationChoice> = { raceId: 'you', classId: 'calling', pronouns: 'presenting',
     name: 'name', specialization: 'specialty', backgroundId: 'trade', weapon: 'weapon' };
   // While the player reads the page, the start is made ready for the choices as they stand, a moment after the last

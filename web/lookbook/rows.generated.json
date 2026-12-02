@@ -18294,7 +18294,8 @@
         "text": "Catfolk are the quickest of the peoples, hard to hit and lucky in a fall, and every calling is open to them. A catfolk life begun in a town is begun as an outsider: welcome for a story or a hunt, watched at the market."
        }
       ]
-     }
+     },
+     "difficult": "catfolk blood"
     },
     {
      "id": "birdfolk",
@@ -18380,7 +18381,8 @@
         "text": "A birdfolk life is short and quick: grown at ten, old at forty. Weak in the arm and quick of wit, they see far and are hard to hit, and every calling is open to them. Few begin a life on the ground who were not curious about it."
        }
       ]
-     }
+     },
+     "difficult": "birdfolk blood"
     }
    ],
    "callings": [
@@ -18457,6 +18459,7 @@
      "name": "Mage",
      "text": "Few hit points and no armour, but prepared spells that can turn a fight. Lore: reads old scripts and the workings of magic.",
      "line": "Spells by study; frail alone",
+     "mystical": true,
      "trade": "apprentice",
      "specializations": [
       {
@@ -19215,6 +19218,7 @@
         ],
         "rules": []
        },
+       "difficult": "necromancy",
        "picks": [
         "siphon_life",
         "weakness",
@@ -19616,6 +19620,7 @@
         ],
         "rules": []
        },
+       "difficult": "service of death",
        "picks": [
         "darkbolt",
         "mass_curse",
@@ -19845,6 +19850,7 @@
         ],
         "rules": []
        },
+       "difficult": "service of darkness",
        "picks": [
         "heat_drain",
         "shadow_cloak",
@@ -20169,6 +20175,7 @@
         ],
         "rules": []
        },
+       "difficult": "service of chaos",
        "picks": [
         "confuse",
         "smite",
@@ -20741,6 +20748,7 @@
         ],
         "rules": []
        },
+       "difficult": "service of poison",
        "picks": [
         "venomous_bite",
         "cure",
@@ -20850,6 +20858,7 @@
      "name": "Bard",
      "text": "A few spells, a steady voice and lore: songs and histories that remember what others forget.",
      "line": "Songs, lore, a few spells",
+     "mystical": true,
      "trade": "minstrel",
      "specializations": [],
      "qualities": {
@@ -20961,6 +20970,7 @@
      "name": "Mystic",
      "text": "A thrust of the will, and a few points of it a day; no armour, but a ward of its own. Reads what others feel, or sees a blow before it falls.",
      "line": "The mind’s arts; no armour",
+     "mystical": true,
      "trade": "hermit",
      "specializations": [
       {
@@ -24435,7 +24445,8 @@
       "rules": [
        "Stealth: Moving unseen and unheard: slipping past a watcher, a guardian or a beast without a fight."
       ]
-     }
+     },
+     "difficult": "life on the margins"
     }
    ],
    "presets": [
@@ -26405,6 +26416,491 @@
       "w": 128,
       "h": 200
      }
+    },
+    {
+     "id": "the_fool",
+     "name": "the Fool",
+     "line": "A card of the major arcana, soft at the corners: a traveller with a bundle on a stick, one foot over the edge of a cliff, looking at the sky. Whoever carries it lands on their feet.",
+     "gift": "Dexterity one higher carried, two worn; leading at a card table, a hand laid down costs nothing.",
+     "price": [
+      "You never learn a place: every return to it is a first coming."
+     ],
+     "perk": "Dexterity one higher carried, two worn; leading at a card table, a hand laid down costs nothing.",
+     "arcanum": {
+      "numeral": "0",
+      "painting": "jester",
+      "crop": {
+       "x": 0.096,
+       "y": 0,
+       "w": 0.807,
+       "h": 1
+      },
+      "bound": "You never learn a place: every return to it is a first coming.",
+      "dealt": true
+     }
+    },
+    {
+     "id": "arcanum_magician",
+     "name": "the Magician",
+     "line": "A card of the major arcana, numbered I: a man at a table of jars and coils, one hand raised.",
+     "gift": "Any mundane thing you carry stands in for a spell's component or a device's part.",
+     "price": [
+      "Each casting uses up a thing you carry."
+     ],
+     "perk": "Any mundane thing you carry stands in for a spell's component or a device's part.",
+     "arcanum": {
+      "numeral": "I",
+      "painting": "alchemist",
+      "crop": {
+       "x": 0.141,
+       "y": 0,
+       "w": 0.719,
+       "h": 1
+      },
+      "bound": "Each casting uses up a thing you carry.",
+      "dealt": false
+     }
+    },
+    {
+     "id": "arcanum_priestess",
+     "name": "the High Priestess",
+     "line": "A card of the major arcana, numbered II: a young woman at a lectern, a closed book under her hand.",
+     "gift": "You see what is to be learned from the first, and what is withheld shows as withheld.",
+     "price": [
+      "You cannot lie: deceit and bluff are never yours to try."
+     ],
+     "perk": "You see what is to be learned from the first, and what is withheld shows as withheld.",
+     "arcanum": {
+      "numeral": "II",
+      "painting": "aspirant",
+      "crop": {
+       "x": 0.094,
+       "y": 0,
+       "w": 0.812,
+       "h": 1
+      },
+      "bound": "You cannot lie: deceit and bluff are never yours to try.",
+      "dealt": false
+     }
+    },
+    {
+     "id": "arcanum_empress",
+     "name": "the Empress",
+     "line": "A card of the major arcana, numbered III: a crowned woman among sheaves.",
+     "gift": "The company's rations go further: each meal holds you half a day longer.",
+     "price": [
+      "What you make flourish withers if you are gone from it more than a few days."
+     ],
+     "perk": "The company's rations go further: each meal holds you half a day longer.",
+     "arcanum": {
+      "numeral": "III",
+      "painting": "empress",
+      "crop": {
+       "x": 0.07,
+       "y": 0,
+       "w": 0.861,
+       "h": 1
+      },
+      "bound": "What you make flourish withers if you are gone from it more than a few days.",
+      "dealt": false
+     }
+    },
+    {
+     "id": "arcanum_emperor",
+     "name": "the Emperor",
+     "line": "A card of the major arcana, numbered IV: a king enthroned, the orb and sceptre in his hands.",
+     "gift": "Once a day, one order to anyone of lesser station present, and it is obeyed.",
+     "price": [
+      "You can neither take a commoner's work nor ask a favour."
+     ],
+     "perk": "Once a day, one order to anyone of lesser station present, and it is obeyed.",
+     "arcanum": {
+      "numeral": "IV",
+      "painting": "king",
+      "crop": {
+       "x": 0.026,
+       "y": 0,
+       "w": 0.948,
+       "h": 1
+      },
+      "bound": "You can neither take a commoner's work nor ask a favour.",
+      "dealt": false
+     }
+    },
+    {
+     "id": "arcanum_hierophant",
+     "name": "the Hierophant",
+     "line": "A card of the major arcana, numbered V: a priest before an idol, the people bowed.",
+     "gift": "Every shrine's observance is yours to keep as one of its own, without an offering.",
+     "price": [
+      "Bound by a vow of peace: you never strike first."
+     ],
+     "perk": "Every shrine's observance is yours to keep as one of its own, without an offering.",
+     "arcanum": {
+      "numeral": "V",
+      "painting": "hierophant",
+      "crop": {
+       "x": 0.255,
+       "y": 0,
+       "w": 0.489,
+       "h": 1
+      },
+      "bound": "Bound by a vow of peace: you never strike first.",
+      "dealt": true
+     }
+    },
+    {
+     "id": "arcanum_lovers",
+     "name": "the Lovers",
+     "line": "A card of the major arcana, numbered VI: a youth taking leave of a woman on a shore.",
+     "gift": "One companion shares your hit points and what you know.",
+     "price": [
+      "That companion's death is yours, unless a deed breaks the bond."
+     ],
+     "perk": "One companion shares your hit points and what you know.",
+     "arcanum": {
+      "numeral": "VI",
+      "painting": "hero",
+      "crop": {
+       "x": 0.226,
+       "y": 0,
+       "w": 0.548,
+       "h": 1
+      },
+      "bound": "That companion's death is yours, unless a deed breaks the bond.",
+      "dealt": false
+     }
+    },
+    {
+     "id": "arcanum_chariot",
+     "name": "the Chariot",
+     "line": "A card of the major arcana, numbered VII: a prophet running before a king's chariot.",
+     "gift": "Each day travelled without turning back adds one to every check, up to three.",
+     "price": [
+      "A retreat costs the bonus and a day's fatigue."
+     ],
+     "perk": "Each day travelled without turning back adds one to every check, up to three.",
+     "arcanum": {
+      "numeral": "VII",
+      "painting": "chariot",
+      "crop": {
+       "x": 0.221,
+       "y": 0,
+       "w": 0.559,
+       "h": 1
+      },
+      "bound": "A retreat costs the bonus and a day's fatigue.",
+      "dealt": false
+     }
+    },
+    {
+     "id": "arcanum_strength",
+     "name": "Strength",
+     "line": "A card of the major arcana, numbered VIII: a lion at rest, its head turned.",
+     "gift": "A beast meets your eyes and lets you be.",
+     "price": [
+      "You may never strike first at a beast."
+     ],
+     "perk": "A beast meets your eyes and lets you be.",
+     "arcanum": {
+      "numeral": "VIII",
+      "painting": "lion",
+      "crop": {
+       "x": 0.081,
+       "y": 0,
+       "w": 0.838,
+       "h": 1
+      },
+      "bound": "You may never strike first at a beast.",
+      "dealt": true
+     }
+    },
+    {
+     "id": "arcanum_hermit",
+     "name": "the Hermit",
+     "line": "A card of the major arcana, numbered IX: an old man alone with a lamp.",
+     "gift": "Alone, you see what is hidden: no ambush takes you unawares.",
+     "price": [
+      "No more than two companions will walk with you."
+     ],
+     "perk": "Alone, you see what is hidden: no ambush takes you unawares.",
+     "arcanum": {
+      "numeral": "IX",
+      "painting": "hermit",
+      "crop": {
+       "x": 0.091,
+       "y": 0,
+       "w": 0.819,
+       "h": 1
+      },
+      "bound": "No more than two companions will walk with you.",
+      "dealt": true
+     }
+    },
+    {
+     "id": "arcanum_wheel",
+     "name": "the Wheel of Fortune",
+     "line": "A card of the major arcana, numbered X: a seer enthroned before a great wheel.",
+     "gift": "Once a day, throw any roll again.",
+     "price": [
+      "Once a day the world throws one of your rolls again, unasked."
+     ],
+     "perk": "Once a day, throw any roll again.",
+     "arcanum": {
+      "numeral": "X",
+      "painting": "mystic",
+      "crop": {
+       "x": 0.105,
+       "y": 0,
+       "w": 0.789,
+       "h": 1
+      },
+      "bound": "Once a day the world throws one of your rolls again, unasked.",
+      "dealt": false
+     }
+    },
+    {
+     "id": "arcanum_justice",
+     "name": "Justice",
+     "line": "A card of the major arcana, numbered XI: a woman with the sword and the scales.",
+     "gift": "You know a lie when you are told one, and courts heed you.",
+     "price": [
+      "Each wrong you witness is an obligation, or your standing is lost."
+     ],
+     "perk": "You know a lie when you are told one, and courts heed you.",
+     "arcanum": {
+      "numeral": "XI",
+      "painting": "justice",
+      "crop": {
+       "x": 0,
+       "y": 0.146,
+       "w": 1,
+       "h": 0.854
+      },
+      "bound": "Each wrong you witness is an obligation, or your standing is lost.",
+      "dealt": false
+     }
+    },
+    {
+     "id": "arcanum_hanged",
+     "name": "the Hanged Man",
+     "line": "A card of the major arcana, numbered XII: a figure hung by one foot (its painting to come).",
+     "gift": "You see the reverse of a situation: the second answer to a question, the hidden way out of a place.",
+     "price": [
+      "Rewards come to you only at your next return."
+     ],
+     "perk": "You see the reverse of a situation: the second answer to a question, the hidden way out of a place.",
+     "arcanum": {
+      "numeral": "XII",
+      "painting": "martyr",
+      "crop": {
+       "x": 0.106,
+       "y": 0,
+       "w": 0.789,
+       "h": 1
+      },
+      "bound": "Rewards come to you only at your next return.",
+      "dealt": false,
+      "placeholder": true
+     }
+    },
+    {
+     "id": "arcanum_death",
+     "name": "Death",
+     "line": "A card of the major arcana, numbered XIII: a pale rider among the fallen.",
+     "gift": "You speak with the newly dead, and walk among the dead unmolested.",
+     "price": [
+      "You are healed only at a death, a burial or a rite."
+     ],
+     "perk": "You speak with the newly dead, and walk among the dead unmolested.",
+     "arcanum": {
+      "numeral": "XIII",
+      "painting": "death",
+      "crop": {
+       "x": 0.23,
+       "y": 0,
+       "w": 0.541,
+       "h": 1
+      },
+      "bound": "You are healed only at a death, a burial or a rite.",
+      "dealt": false
+     }
+    },
+    {
+     "id": "arcanum_temperance",
+     "name": "Temperance",
+     "line": "A card of the major arcana, numbered XIV: water led between basins in a nymphaeum.",
+     "gift": "Two potions, spells or plans combined into one act.",
+     "price": [
+      "Never more than one of anything at a time."
+     ],
+     "perk": "Two potions, spells or plans combined into one act.",
+     "arcanum": {
+      "numeral": "XIV",
+      "painting": "scene-nymphaeum",
+      "crop": {
+       "x": 0.32,
+       "y": 0,
+       "w": 0.36,
+       "h": 1
+      },
+      "bound": "Never more than one of anything at a time.",
+      "dealt": false
+     }
+    },
+    {
+     "id": "arcanum_devil",
+     "name": "the Devil",
+     "line": "A card of the major arcana, numbered XV: a horned figure, smiling.",
+     "gift": "A binding pact with anyone: any wish, for any price.",
+     "price": [
+      "Each pact is a black chain; three unpaid claim your soul."
+     ],
+     "perk": "A binding pact with anyone: any wish, for any price.",
+     "arcanum": {
+      "numeral": "XV",
+      "painting": "demon",
+      "crop": {
+       "x": 0.077,
+       "y": 0,
+       "w": 0.846,
+       "h": 1
+      },
+      "bound": "Each pact is a black chain; three unpaid claim your soul.",
+      "dealt": false
+     }
+    },
+    {
+     "id": "arcanum_tower",
+     "name": "the Tower",
+     "line": "A card of the major arcana, numbered XVI: a bolt striking a tower.",
+     "gift": "You break a structure, an oath or an institution outright.",
+     "price": [
+      "What you found falls within a season."
+     ],
+     "perk": "You break a structure, an oath or an institution outright.",
+     "arcanum": {
+      "numeral": "XVI",
+      "painting": "bolt",
+      "crop": {
+       "x": 0.031,
+       "y": 0,
+       "w": 0.939,
+       "h": 1
+      },
+      "bound": "What you found falls within a season.",
+      "dealt": false
+     }
+    },
+    {
+     "id": "arcanum_star",
+     "name": "the Star",
+     "line": "A card of the major arcana, numbered XVII: a vault of stars over a moon, a stage's sky.",
+     "gift": "At night under an open sky, the gold always knows the way.",
+     "price": [
+      "By day, indoors or underground, the gold is dimmed."
+     ],
+     "perk": "At night under an open sky, the gold always knows the way.",
+     "arcanum": {
+      "numeral": "XVII",
+      "painting": "firmament",
+      "crop": {
+       "x": 0.261,
+       "y": 0,
+       "w": 0.478,
+       "h": 1
+      },
+      "bound": "By day, indoors or underground, the gold is dimmed.",
+      "dealt": false
+     }
+    },
+    {
+     "id": "arcanum_moon",
+     "name": "the Moon",
+     "line": "A card of the major arcana, numbered XVIII: women gathered at night under the moon.",
+     "gift": "Sleep shows one true omen of the next day's danger.",
+     "price": [
+      "A moonlit night brings one false row."
+     ],
+     "perk": "Sleep shows one true omen of the next day's danger.",
+     "arcanum": {
+      "numeral": "XVIII",
+      "painting": "coven",
+      "crop": {
+       "x": 0.053,
+       "y": 0,
+       "w": 0.893,
+       "h": 1
+      },
+      "bound": "A moonlit night brings one false row.",
+      "dealt": false
+     }
+    },
+    {
+     "id": "arcanum_sun",
+     "name": "the Sun",
+     "line": "A card of the major arcana, numbered XIX: a figure lifted into the dawn.",
+     "gift": "Never benighted: you carry the day into any dark.",
+     "price": [
+      "You cannot go unseen: stealth is never yours to try."
+     ],
+     "perk": "Never benighted: you carry the day into any dark.",
+     "arcanum": {
+      "numeral": "XIX",
+      "painting": "dawn",
+      "crop": {
+       "x": 0,
+       "y": 0.108,
+       "w": 1,
+       "h": 0.784
+      },
+      "bound": "You cannot go unseen: stealth is never yours to try.",
+      "dealt": true
+     }
+    },
+    {
+     "id": "arcanum_judgment",
+     "name": "Judgement",
+     "line": "A card of the major arcana, numbered XX: the dead rising to a trumpet.",
+     "gift": "Once in a life, call back the dead: a companion, an enemy or a lost truth.",
+     "price": [
+      "Every deed of yours is told aloud at the next settlement."
+     ],
+     "perk": "Once in a life, call back the dead: a companion, an enemy or a lost truth.",
+     "arcanum": {
+      "numeral": "XX",
+      "painting": "judgment",
+      "crop": {
+       "x": 0.075,
+       "y": 0,
+       "w": 0.85,
+       "h": 1
+      },
+      "bound": "Every deed of yours is told aloud at the next settlement.",
+      "dealt": false
+     }
+    },
+    {
+     "id": "arcanum_world",
+     "name": "the World",
+     "line": "A card of the major arcana, numbered XXI: an astrolabe, the heavens in brass.",
+     "gift": "Finishing any undertaking teaches you a new verb from it, for good.",
+     "price": [
+      "You can never abandon an undertaking once begun."
+     ],
+     "perk": "Finishing any undertaking teaches you a new verb from it, for good.",
+     "arcanum": {
+      "numeral": "XXI",
+      "painting": "astrolabe",
+      "crop": {
+       "x": 0.24,
+       "y": 0,
+       "w": 0.519,
+       "h": 1
+      },
+      "bound": "You can never abandon an undertaking once begun.",
+      "dealt": false
+     }
     }
    ],
    "standings": [
@@ -26439,7 +26935,8 @@
        "On twenty coin earned by your own work, the store-keeper vouches for you"
       ]
      ],
-     "carries": "a knife"
+     "carries": "a knife",
+     "difficult": "low birth"
     },
     {
      "id": "hero",

@@ -38,6 +38,9 @@ class ReaderMain {
       begin: (r: Parameters<ReaderApp['opening']['setOutWith']>[0]) => app()?.opening.setOutWith(r),
       // Straight to a step of making a life, as the review before setting out goes back to one (contact sheets).
       step: (id: Parameters<ReaderApp['opening']['to']>[0]) => app()?.opening.to(id),
+      // A choice of the making at a step, as its row's hold takes it, and a card of the draw turned over (contact sheets).
+      make: (step: Parameters<ReaderApp['opening']['choose']>[0], id: string) => app()?.opening.choose(step, id),
+      face: (id: string) => app()?.opening.face(id),
       act: (command: string, said: string) => app()?.act(command, said), auto: () => app()?.auto(),
       back: () => app()?.back(),
       // A save file opened as the title page opens one (the journey reader's scene view: scripts/journey-scene.ts).
