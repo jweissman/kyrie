@@ -3,17 +3,18 @@ import type { ItemCatalog } from '../item-catalog';
 import { Traits } from '../ports/traits';
 import { Callings } from '../ports/callings';
 import { Abilities } from '../ports/abilities';
-import { Expressions } from '../expressions';
+import { Expressions } from './expressions';
 import { Fighting } from './fighting';
 import { Spellcasting } from './spellcasting';
-import { RandomStreams } from '../random-streams';
-import { CreatureSchema, type Attribute, type Creature } from '../creature';
+import { RandomStreams } from './random-streams';
+import { ActorValues } from './actor-values';
+import type { Attribute, Creature } from '../creature';
 import type { Trait } from './catalog-schema';
 import type { PerkCondition } from 'kyr-lang';
 import { Creation } from './creation';
 import { Perks } from './perks';
 import type { CombatEvent } from '../model';
-import { PartyCapabilities } from '../campaign/party-capabilities';
+import { PartyCapabilities } from './party-capabilities';
 
 // Old-school advancement: experience from defeated creatures and resolved situations; a level is gained at the
 // next sheltered rest once its threshold is reached. Each level rolls the class hit die (plus Constitution, at
@@ -193,7 +194,7 @@ export class Advancement {
   }
   static improve(creature: Creature, quality: Attribute) {
     const advances = creature.state.advances;
-    if (!advances?.qualities || !CreatureSchema.attributes.includes(quality) || creature.state.hp === 0) {
+    if (!advances?.qualities || !ActorValues.attributes.includes(quality) || creature.state.hp === 0) {
       throw new Error(`${creature.id} has no quality to raise`);
     }
     creature.base[quality]++; advances.qualities--;
@@ -207,7 +208,7 @@ export class Advancement {
     return n;
   }
   static endow(creature: Creature, quality: Attribute, by: number): number {
-    if (!CreatureSchema.attributes.includes(quality) || creature.state.hp === 0) {
+    if (!ActorValues.attributes.includes(quality) || creature.state.hp === 0) {
       throw new Error(`${creature.id} cannot be endowed with ${quality}`);
     }
     const before = creature.base[quality];

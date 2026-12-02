@@ -7,7 +7,7 @@ import { Canon } from '../src/canon/canon';
 import { Advancement } from '../src/rules/advancement';
 import type { Fighter } from '../src/model';
 import type { EffectContext } from '../src/effects';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import { Summoning } from '../src/summoning';
 import { CanonRuntime } from '../src/canon/canon-runtime';
 import orsino from '../data/catalog/orsino/abilities.json';

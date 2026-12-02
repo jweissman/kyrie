@@ -1,6 +1,6 @@
 import { RuleConstants } from '../ports/rule-constants';
-import { Expressions } from '../expressions';
-import { RandomStreams } from '../random-streams';
+import { Expressions } from '../rules/expressions';
+import { RandomStreams } from '../rules/random-streams';
 import { ModuleWriter, ItemNames, ObservationText, type Call, type Change, type World } from 'kyr-lang';
 import { Items } from './items';
 import { Effects } from '../effects';

@@ -1,6 +1,6 @@
 import type { ArenaAbility } from 'kyr-lang';
 import type { Command } from '../model';
-import { Targeting } from '../targeting';
+import { Targeting } from '../rules/targeting';
 import { Positions } from '../rules/positions';
 
 export interface ActionChoice { ability: ArenaAbility; commands: Command[]; requiresTarget: boolean; scope: string }

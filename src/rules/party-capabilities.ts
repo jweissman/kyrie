@@ -1,13 +1,11 @@
-import { Canon } from '../canon/canon';
+import { Ontology } from './ontology';
 import { Traits } from '../ports/traits';
 import { Callings } from '../ports/callings';
 import { Conditions } from '../ports/conditions';
 import type { ItemCatalog } from '../item-catalog';
 import type { Creature } from '../creature';
-import { Overlays } from '../overlays';
-import { Effects } from '../effects';
-import type { PerkContext } from '../rules/perks';
-import { Searching } from '../rules/searching';
+import type { PerkContext } from './perks';
+import { Searching } from './searching';
 
 // What one companion brings (see PartyCapabilities.bearing). up: living and acting; skills: brought standing, by
 // training, calling, a condition or a thing worn or to hand; aids: what an ordinary thing to hand helps at; unheld:
@@ -51,7 +49,7 @@ export class PartyCapabilities {
       const searcher = Searching.searcher(creatures, at);
       return searcher && this.brings(catalog, id, searcher, at) ? [searcher] : [];
     }
-    const alive = creatures.filter(c => c.state.hp > 0 && !c.state.conditions.some(s => Effects.skips(s.id)));
+    const alive = creatures.filter(c => c.state.hp > 0 && !c.state.conditions.some(s => Conditions.skips(s.id)));
     const trained = alive.find(c => this.trained(id, c));
     if (trained) { return [trained]; }
     const specialist = alive.find(c => (c.state.inventory ?? []).some(i => this.lends(catalog, i, id))
@@ -77,7 +75,7 @@ export class PartyCapabilities {
       for (const id of condition?.grants ?? []) { skills.add(id); if (condition!.unheld) { unheld.add(id); } }
     }
     if (!up) { return { up, skills: new Set(), aids, unheld }; }
-    for (const id of [...Overlays.skills(c), ...c.state.skills ?? [], ...Callings.of(c.classId ?? '')?.skills ?? []]) {
+    for (const id of [...this.taught(c), ...c.state.skills ?? [], ...Callings.of(c.classId ?? '')?.skills ?? []]) {
       skills.add(id);
     }
     for (const id of this.gifts(c)) { skills.add(id); }
@@ -116,17 +114,21 @@ export class PartyCapabilities {
     return !!i.equipped || !catalog.get(i.definition).slot;
   }
   private static up(c: Creature): boolean {
-    return c.state.hp > 0 && !c.state.conditions.some(s => Effects.skips(s.id));
+    return c.state.hp > 0 && !c.state.conditions.some(s => Conditions.skips(s.id));
   }
   // Trained in a skill: by background or profession, by having taken it up with a level's development, or by a trait
   // held that brings it (a sign's gift: one born under the Fox goes unseen).
   private static trained(id: string, c: Creature): boolean {
-    return Overlays.skills(c).includes(id) || (c.state.skills ?? []).includes(id) || this.gifted(id, c);
+    return this.taught(c).includes(id) || (c.state.skills ?? []).includes(id) || this.gifted(id, c);
+  }
+  // The skills a member's background and profession teach (Overlays.skills): each the setting has, its skills.
+  static taught(c: { backgroundId?: string; professionId?: string }): string[] {
+    return [c.backgroundId, c.professionId].flatMap(id => (id && Ontology.given.background(id)?.skills) || []);
   }
   static gifted(id: string, c: Pick<Creature, 'traits'>): boolean { return this.gifts(c).includes(id); }
   // The skills a member's traits bring.
   private static gifts(c: Pick<Creature, 'traits'>): string[] {
-    return (c.traits ?? []).flatMap(t => Traits.of(Canon.resolve('traits', t))?.skills ?? []);
+    return (c.traits ?? []).flatMap(t => Traits.of(Ontology.given.resolve('traits', t))?.skills ?? []);
   }
   // A condition that brings what it grants though its holder has fallen (a conjured light).
   private static unheld(id: string, c: Creature): boolean {

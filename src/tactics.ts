@@ -7,7 +7,7 @@ import { ItemCatalog } from './item-catalog';
 import type { BattleState, CombatEvent, Command, Fighter } from './model';
 import { FightTurn } from './fight-turn';
 import { Quarry } from './quarry';
-import { Expressions } from './expressions';
+import { Expressions } from './rules/expressions';
 import type { Amount, ArenaAbility } from 'kyr-lang';
 import { Positions } from './rules/positions';
 

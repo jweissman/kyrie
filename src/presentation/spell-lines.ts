@@ -1,7 +1,7 @@
 import type { Amount, ArenaAbility, Effect } from 'kyr-lang';
 import { MechanicsText } from './mechanics-text';
 import { Volley } from '../rules/volley';
-import { Expressions } from '../expressions';
+import { Expressions } from '../rules/expressions';
 
 type Laid = Extract<Effect, { kind: 'apply' }>;
 

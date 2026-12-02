@@ -5,14 +5,14 @@ import { Campaign } from '../src/campaign/campaign';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Battle } from '../src/battle';
 import { Tactics } from '../src/tactics';
-import { PartyCapabilities } from '../src/campaign/party-capabilities';
+import { PartyCapabilities } from '../src/rules/party-capabilities';
 import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
 import { Items } from '../src/campaign/items';
 import { CombatProjection } from '../src/combat-projection';
 import { AbilityUse } from '../src/ability-use';
 import { parseAbility } from 'kyr-lang';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import type { EffectContext } from '../src/effects';
 
 class ItemFixture {

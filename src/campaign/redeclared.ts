@@ -3,7 +3,7 @@ import { CreatureFacts } from './creature-facts';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
 import type { ItemCatalog } from '../item-catalog';
-import { PartyCapabilities } from './party-capabilities';
+import { PartyCapabilities } from '../rules/party-capabilities';
 import { DeclaredJoined } from './declared-joined';
 type Entity = Module['entities'][number];
 

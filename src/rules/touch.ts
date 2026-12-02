@@ -1,4 +1,5 @@
-import { Effects, type EffectContext } from '../effects';
+import { Effecting } from './effecting';
+import type { EffectContext } from '../effect-context';
 import { Fighting } from './fighting';
 import { Images } from './images';
 import type { Effect } from 'kyr-lang';
@@ -14,7 +15,7 @@ export class Touch {
     if (!effect.touch || !actor || !context.expressions) { return true; }
     if (Images.intercepted(actor, target, context, effect.touch === 'ranged')) { return false; }
     const expressions = context.expressions;
-    const roll = Fighting.touch(Effects.combatant(actor), Effects.combatant(target),
+    const roll = Fighting.touch(Effecting.engine.combatant(actor), Effecting.engine.combatant(target),
       sides => expressions.number(`1d${sides}`), effect.touch === 'ranged');
     context.events.push({ type: 'attack', turn: context.turn, actor: actor.id, target: target.id, die: roll.die,
       need: roll.need, toHit: roll.toHit, armorClass: roll.armorClass, weapon: '', touch: effect.touch,
@@ -25,6 +26,6 @@ export class Touch {
   // The chance one of an ability's touches lands on a target, before the die (the aim's odds); none if it has none.
   static chance(effects: readonly Effect[], actor: Fighter, target: Fighter): number | undefined {
     const touch = effects.find(e => e.touch)?.touch;
-    return touch && Fighting.touchChance(Effects.combatant(actor), Effects.combatant(target), touch === 'ranged');
+    return touch && Fighting.touchChance(Effecting.engine.combatant(actor), Effecting.engine.combatant(target), touch === 'ranged');
   }
 }

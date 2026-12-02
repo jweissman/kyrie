@@ -1,5 +1,5 @@
 import type { Operator } from 'kyr-lang';
-import type { InstalledModule } from './campaign/definition';
+import type { InstalledModule } from '../campaign/definition';
 
 export class RandomStreams {
   static key(seed: string, domain: string, ...identity: (string | number)[]): string {

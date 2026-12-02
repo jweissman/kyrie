@@ -3,10 +3,10 @@ import { CombatProjection } from '../combat-projection';
 import { Content } from '../content';
 import type { CreatureStore } from '../creature-store';
 import { Effects } from '../effects';
-import { Expressions } from '../expressions';
+import { Expressions } from '../rules/expressions';
 import { ModuleWriter, type World } from 'kyr-lang';
 import type { CombatEvent } from '../model';
-import { RandomStreams } from '../random-streams';
+import { RandomStreams } from '../rules/random-streams';
 import type { CampaignActor } from './definition';
 import { Environment } from './environment';
 

@@ -1,7 +1,7 @@
 import type { Amount } from 'kyr-lang';
 import type { ConditionInstance } from '../creature';
 import type { Modifiers } from './modifiers';
-import type { Expressions } from '../expressions';
+import type { Expressions } from './expressions';
 
 // A condition laid with an amount its caster throws (srd-proving-cases.md case 58: the SRD's Ray of Enfeeblement,
 // 1d6 and a point each two casting levels, to five, off Strength): the apply effect's `amount`, thrown by the caster's

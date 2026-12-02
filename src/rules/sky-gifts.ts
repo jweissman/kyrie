@@ -1,4 +1,4 @@
-import { SettingPort } from '../setting-port';
+import { SettingPort } from '../ports/setting-port';
 import { Traits } from '../ports/traits';
 
 // What the sky one is born under gives (the owner, 18 November, OR-89: "there should probably be perk selection

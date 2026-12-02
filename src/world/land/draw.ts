@@ -1,4 +1,4 @@
-import { Expressions } from '../../expressions';
+import { Expressions } from '../../rules/expressions';
 
 // A fast seeded stream of draws for generating land, where Deem's dice would be too slow for thousands of draws:
 // Chris Doty-Humphrey's sfc32, seeded from the key's hashes. The same key always gives the same stream.

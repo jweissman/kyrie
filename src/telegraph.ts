@@ -1,7 +1,7 @@
 import type { Battle } from './battle';
 import type { Fighter } from './model';
 import type { ItemCatalog } from './item-catalog';
-import { SettingPort, type SettingTelegraphs } from './setting-port';
+import { SettingPort, type SettingTelegraphs } from './ports/setting-port';
 
 type ArenaAbility = Battle['repertoire'][number];
 // Where a line came from, the most particular first; generic is the fallback no foe of the catalog should read.

@@ -10,7 +10,7 @@ Feature: Many hands on work beyond one
       charmed (SRD Charm Person/Monster: the caster a friend, ends on harm, remembered after), dominated (SRD Dominate:
       commanded, a save against its nature), turned or compelled, each a world fact with a source and a duration that
       talk, travel, companionship and the card's side all read. Today charm and domination exist only inside a fight
-      (src/battle.ts's turned and dominated control, src/targeting.ts's sides) and lapse with it; Charm Person and
+      (src/battle.ts's turned and dominated control, src/rules/targeting.ts's sides) and lapse with it; Charm Person and
       Dominate Person are E1. Wants: an allegiance relation (grade, source, toward), what each grade permits (follow,
       fight beside, obey, tell what it knows), how it ends (duration, harm, save, distance). CB-11 and RI-03 are faces
       of it; CB-11's ruling until then: drawn on the company's side only if it joins

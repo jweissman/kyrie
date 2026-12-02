@@ -1,5 +1,5 @@
 import { RuleConstants } from '../ports/rule-constants';
-import { FantasyRules } from '../fantasy-rules';
+import { Fighting } from './fighting';
 import type { Fighter } from '../model';
 
 // A fixed stat block's saves and the bonus its blows are struck at (Statistics.saves, attackBonus: proof-slices.md,
@@ -35,7 +35,7 @@ export class FixedStatBlock {
   static save(f: Pick<Fighter, 'classId' | 'equipment' | 'level'>, kind: string, scores: Record<string, number>) {
     const block = this.fixed(f)?.saves, attribute = RuleConstants.saveKinds[kind];
     if (!block || !attribute) { return 0; }
-    return block[this.families[attribute]!] - FantasyRules.statMod(scores[attribute]!) - f.level;
+    return block[this.families[attribute]!] - Fighting.statMod(scores[attribute]!) - f.level;
   }
   // A blow's to-hit from the block's bonus, in place of its score's modifier; undefined for any other creature.
   static toHit(f: Pick<Fighter, 'classId' | 'equipment' | 'level'>): number | undefined {

@@ -1,6 +1,6 @@
 import { Canon } from '../canon/canon';
 import { Counted } from '../counted';
-import { Expressions } from '../expressions';
+import { Expressions } from '../rules/expressions';
 import { GenerationSetting } from '../generation-setting';
 import type { Region, Site } from './region-writer';
 import type { Species } from '../rules/catalog-schema';

@@ -1,16 +1,13 @@
 import folk from '../data/generation/scenes/folk.json';
 import { FamilyNames } from './world/family-names';
+import { Fighting } from './rules/fighting';
+import { Expressions } from './rules/expressions';
 
 export class FantasyRules {
   private static readonly families = (folk as unknown as { family: Record<string, string[]> }).family;
   private static readonly given = (folk as unknown as { given: Record<string, Record<string, string[]>> }).given;
-  static statMod(score: unknown): number {
-    if (typeof score !== 'number' || !Number.isSafeInteger(score) || score < 1) {
-      throw new Error('statMod expects a positive integer ability score');
-    }
-    // Orsino's Fighting.statMod: round((score − 10) / 2), with JavaScript's half-up rounding (9 → 0, 11 → +1).
-    return Math.round((score - 10) / 2) || 0;
-  }
+  // An ability score's modifier (the rules' own: Fighting.statMod).
+  static statMod(score: unknown): number { return Fighting.statMod(score); }
   // The name of one of a story's people, apart from the names the country's folk have (two Caelynns on one quay:
   // PT-28): the name drawn, or, when one of the folk has it already, that name with a family's to it, as a town names
   // its own once its people's names have all been given (Communities.distinct). The family is chosen by who they are
@@ -52,3 +49,7 @@ export class FantasyRules {
   static readonly functions = { statMod: FantasyRules.statMod, apart: FantasyRules.apart,
     another: FantasyRules.another, kindred: FantasyRules.kindred };
 }
+
+// The fantasy rules give the expressions their functions as they load (OR-7212: the rules import no domain); the
+// runtime's Content loads them.
+Expressions.extend(FantasyRules.functions);

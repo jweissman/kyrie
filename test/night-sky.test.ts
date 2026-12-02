@@ -5,7 +5,7 @@ import { RunnerOffer } from '../src/cli/runner-offer';
 import { ModuleWriter } from 'kyr-lang';
 import { Instruments } from '../src/presentation/instruments';
 import { ScreenModel } from '../src/ui/screen-model';
-import { SettingPort } from '../src/setting-port';
+import { SettingPort } from '../src/ports/setting-port';
 
 // Fun Friday (20 November; doc/design/fun-fridays.md): the night sky watched for its own sake (#266, #114, #97). Out of
 // doors after dark, anywhere; told by the sky as it is that night: the weather, the sign riding this month, and whether

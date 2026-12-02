@@ -1,6 +1,7 @@
-import { Effects, type EffectContext } from '../effects';
-import { Targeting } from '../targeting';
-import type { Expressions } from '../expressions';
+import { Effecting } from './effecting';
+import type { EffectContext } from '../effect-context';
+import { Targeting } from './targeting';
+import type { Expressions } from './expressions';
 import type { Effect } from 'kyr-lang';
 import type { Fighter } from '../model';
 
@@ -16,7 +17,8 @@ export class Chain {
     by: { actor: Fighter; context: EffectContext; expressions: Expressions }): Fighter[] {
     if (!effect.chain || !aimed.length) { return aimed; }
     const { actor, context, expressions } = by;
-    const leaps = Math.max(0, expressions.amount(effect.chain.count, Effects.context(actor, context.castingLevel)));
+    const values = Effecting.engine.context(actor, context.castingLevel);
+    const leaps = Math.max(0, expressions.amount(effect.chain.count, values));
     const others = Targeting.candidates('enemies', actor, context.fighters)
       .filter(f => f.hp > 0 && f.id !== aimed[0]!.id);
     Chain.first.set(context, { at: aimed[0]!.id });

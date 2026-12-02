@@ -1,5 +1,5 @@
 import { Content } from '../content';
-import { RandomStreams } from '../random-streams';
+import { RandomStreams } from '../rules/random-streams';
 import { GenerationSetting } from '../generation-setting';
 import type { Atlas } from './land/atlas';
 import type { Seat as Seated } from './land/settling';

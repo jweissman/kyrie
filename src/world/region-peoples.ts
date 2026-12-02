@@ -1,4 +1,4 @@
-import { Expressions } from '../expressions';
+import { Expressions } from '../rules/expressions';
 import { GenerationSetting } from '../generation-setting';
 import folk from '../../data/generation/scenes/folk.json';
 import type { Region, Settlement } from './region-writer';

@@ -1,7 +1,7 @@
 import { Content, type CreatureGenerationContext } from '../content';
 import { Callings } from '../ports/callings';
 import { Traits } from '../ports/traits';
-import { SettingPort } from '../setting-port';
+import { SettingPort } from '../ports/setting-port';
 import { PresentationResources } from '../ports/presentation-resources';
 import { Creation } from '../rules/creation';
 import type { ModuleDraft } from './module-namespace';

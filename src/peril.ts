@@ -1,6 +1,6 @@
 import { Battle } from './battle';
 import { Effects } from './effects';
-import { Expressions } from './expressions';
+import { Expressions } from './rules/expressions';
 import { AbilityUse } from './ability-use';
 import { Tactics } from './tactics';
 import type { Fighter } from './model';

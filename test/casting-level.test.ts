@@ -5,7 +5,7 @@ import { CanonValidation } from '../src/canon/canon-validation';
 import { CombatProjection } from '../src/combat-projection';
 import { Content } from '../src/content';
 import { Effects } from '../src/effects';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import { MechanicsText } from '../src/presentation/mechanics-text';
 import { Amounts } from '../src/rules/amounts';
 import { CastingLevel } from '../src/rules/casting-level';

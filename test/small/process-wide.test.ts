@@ -7,7 +7,7 @@ import { join, relative } from 'node:path';
 // (src/ports/installed.ts); these remain, each to be scoped or kept as parse-time, and the list may only shrink.
 const root = join(import.meta.dir, '../..');
 const kept = [
-  'src/setting-port.ts SettingPort.install',
+  'src/ports/setting-port.ts SettingPort.install',
 ];
 class ProcessWide {
   // A static install, activate or reset, over lines or on one; and a body that sets or calls into its own state.

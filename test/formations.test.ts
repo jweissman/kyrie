@@ -8,7 +8,7 @@ import { Formations } from '../src/rules/formations';
 import { Perks } from '../src/rules/perks';
 import { Canon } from '../src/canon/canon';
 import { Advancement } from '../src/rules/advancement';
-import { PartyCapabilities } from '../src/campaign/party-capabilities';
+import { PartyCapabilities } from '../src/rules/party-capabilities';
 import { Searching } from '../src/rules/searching';
 import { Fighting } from '../src/rules/fighting';
 import { PlaySession } from '../src/session/play-session';

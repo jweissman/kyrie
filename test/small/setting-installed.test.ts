@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { SettingPort } from '../../src/setting-port';
+import { SettingPort } from '../../src/ports/setting-port';
 import { Calendar } from '../../src/campaign/calendar';
 
 // The setting port (MT-16, S6): the runtime asks its setting for the reckoning of days and the sky, and the setting

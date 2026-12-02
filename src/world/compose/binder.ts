@@ -1,5 +1,5 @@
 import { ModuleParser, type Predicate } from 'kyr-lang';
-import { RandomStreams } from '../../random-streams';
+import { RandomStreams } from '../../rules/random-streams';
 import type { Ledger } from './ledger';
 import type { SlotSpec } from './kit';
 import type { Trace } from './trace';

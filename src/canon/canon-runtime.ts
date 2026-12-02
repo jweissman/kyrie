@@ -3,6 +3,7 @@ import { Canon, type Family } from './canon';
 import { ItemOverlays } from './item-overlays';
 import { FantasyVerbs } from './fantasy-verbs';
 import { Amounts } from '../rules/amounts';
+import { Perks } from '../rules/perks';
 import type { Ability, Condition, Hooks, ItemKind, Modifiers, Perk, Species, WeaponStats } from '../rules/catalog-schema';
 
 // Where a perk is asked about: the holder's environment, and the weapon it wields.
@@ -115,6 +116,11 @@ export class CanonRuntime {
     }
     return Object.entries(all).map(([id, a]) => ({ ...a, id }));
   }
+  // The conditions and the abilities as the fight reads them, lowered once (Content's and the rules' Ontology alike).
+  static statusTable(): Record<string, Condition> { return this.lowConditions ??= this.conditions(); }
+  static arena(): ArenaAbility[] { return this.lowAbilities ??= this.abilities(); }
+  private static lowConditions?: Record<string, Condition>;
+  private static lowAbilities?: ArenaAbility[];
   static conditions(): Record<string, Condition> {
     return this.withAliases('conditions', Object.fromEntries(Object.entries(Canon.conditions)
       .filter(([, c]) => !c.unsupported)));
@@ -153,13 +159,6 @@ export class CanonRuntime {
       .filter(p => (p.environment || p.weapon || p.armor) && this.holds(p, at)));
     return { modifiers: [...held.map(t => t.modifiers), ...conditional.map(p => p.modifiers)], hooks: [] };
   }
-  // Whether a conditional perk holds: its environment is where the holder is; its weapon is the kind wielded (Orsino
-  // declares a melee condition but checks only weight; Kyr checks both).
-  static holds(perk: Perk, at: PerkAt): boolean {
-    if (perk.environment && perk.environment !== at.environment) { return false; }
-    if (perk.weapon?.weight && perk.weapon.weight !== at.weapon?.weight) { return false; }
-    if (perk.weapon?.kind && perk.weapon.kind !== at.weapon?.kind) { return false; }
-    if (perk.armor?.type && perk.armor.type !== at.armor?.type) { return false; }
-    return !(perk.weapon?.type === 'melee' && at.weapon?.missile);
-  }
+  // Whether a conditional perk holds (see Perks.holds).
+  static holds(perk: Perk, at: PerkAt): boolean { return Perks.holds(perk, at); }
 }

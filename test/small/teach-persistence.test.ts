@@ -5,7 +5,7 @@ import { FantasyVerbs } from '../../src/canon/fantasy-verbs';
 import { CombatProjection } from '../../src/combat-projection';
 import { Content } from '../../src/content';
 import { CreatureStore } from '../../src/creature-store';
-import { Expressions } from '../../src/expressions';
+import { Expressions } from '../../src/rules/expressions';
 import { ItemCatalog } from '../../src/item-catalog';
 import { Canon } from '../../src/canon/canon';
 import { Lesson, ModuleParser, ModuleWriter, parseAbility, World, type Operator } from 'kyr-lang';

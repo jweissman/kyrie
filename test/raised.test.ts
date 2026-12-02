@@ -4,7 +4,7 @@ import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
 import { Battle } from '../src/battle';
 import { AbilityUse } from '../src/ability-use';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import { FieldUse } from '../src/campaign/field-use';
 import type { Fighter } from '../src/model';
 

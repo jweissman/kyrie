@@ -1,4 +1,5 @@
-import { Effects } from '../effects';
+import { Effecting } from './effecting';
+import { ActorValues } from './actor-values';
 import { Positions } from './positions';
 import type { ArenaAbility, Effect } from 'kyr-lang';
 import type { Fighter } from '../model';
@@ -13,7 +14,7 @@ export class HitDicePool {
     if (effect.hitDice === undefined) { return [...fighters]; }
     const proof = new Set(fighters.filter(f => HitDicePool.proof(effect, f)).map(f => f.id)), held = new Set(proof);
     let left = effect.hitDice;
-    const candidates = fighters.filter(f => !proof.has(f.id)).map(f => ({ f, dice: Effects.hitDice(f) }))
+    const candidates = fighters.filter(f => !proof.has(f.id)).map(f => ({ f, dice: ActorValues.hitDice(f) }))
       .sort((a, b) => a.dice - b.dice);
     for (const { f, dice } of candidates) {
       if (dice > left) { break; }
@@ -30,6 +31,6 @@ export class HitDicePool {
       .length);
   }
   private static proof(effect: Pick<Effect, 'save'>, f: Fighter): boolean {
-    return !!effect.save?.kind && Effects.immune(f, effect.save.kind);
+    return !!effect.save?.kind && Effecting.engine.immune(f, effect.save.kind);
   }
 }

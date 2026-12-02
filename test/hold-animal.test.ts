@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Battle } from '../src/arena';
 import { Content } from '../src/content';
-import { Targeting } from '../src/targeting';
+import { Targeting } from '../src/rules/targeting';
 import type { CombatEvent, Fighter } from '../src/model';
 
 // Hold Animal by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md, case 48), and an effect's kind

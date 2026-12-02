@@ -8,7 +8,7 @@ import { CombatProjection } from '../src/combat-projection';
 import { Content } from '../src/content';
 import { CreatureFidelity } from '../src/cli/srd-creature-fidelity';
 import { Effects, type EffectContext } from '../src/effects';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import { Fighting } from '../src/rules/fighting';
 import type { Creature } from '../src/creature';
 import type { Fighter } from '../src/model';

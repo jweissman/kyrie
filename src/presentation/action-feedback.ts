@@ -12,7 +12,7 @@ import { Outmatched } from './outmatched';
 import { Stories } from './stories';
 import { FictionalTime } from '../campaign/fictional-time';
 import { type Operator, type Predicate, ObservationText } from 'kyr-lang';
-import { PartyCapabilities } from '../campaign/party-capabilities';
+import { PartyCapabilities } from '../rules/party-capabilities';
 import { Canon } from '../canon/canon';
 import { Itineraries } from '../ui/itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';

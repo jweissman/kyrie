@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'bun:test';
-import { SettingPort, type SettingParts } from '../../src/setting-port';
+import { SettingPort, type SettingParts } from '../../src/ports/setting-port';
 import { Calendar } from '../../src/campaign/calendar';
 import { SkyGifts } from '../../src/rules/sky-gifts';
 import { SettingInstall } from '../../src/canon/setting-install';

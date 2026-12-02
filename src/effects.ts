@@ -23,6 +23,7 @@ import { SaveOutcome } from './rules/save-outcome';
 import { Lasting } from './rules/lasting';
 import { Images } from './rules/images';
 import { ConditionAmount } from './rules/condition-amount';
+import { Effecting } from './rules/effecting';
 import type { Attribute } from './creature';
 
 const ATTRIBUTES: Attribute[] = ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'];
@@ -437,3 +438,6 @@ export class Effects {
       ...effect.clock ? { clock: effect.clock } : {} });
   }
 }
+
+// The rules that take part in an effect's resolution call back into it through their port (OR-7212).
+Effecting.provide(Effects);

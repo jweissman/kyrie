@@ -1,7 +1,7 @@
 import { ModuleWriter, type Change } from 'kyr-lang';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
-import { PartyCapabilities } from './party-capabilities';
+import { PartyCapabilities } from '../rules/party-capabilities';
 import type { Scope } from './creature-facts';
 
 // A company's capabilities as the projection writes them (from CreatureFacts, apart so that both may grow): what it

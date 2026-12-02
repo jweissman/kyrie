@@ -3,6 +3,7 @@ import { Callings } from './ports/callings';
 import { Canon } from './canon/canon';
 import { ItemCatalog, type ItemDefinition } from './item-catalog';
 import { ItemTraits } from './campaign/item-traits';
+import { PartyCapabilities } from './rules/party-capabilities';
 import type { Attribute, Creature } from './creature';
 import type { CampaignInstance } from './campaign/definition';
 
@@ -114,9 +115,7 @@ export class Overlays {
       ...Object.entries(o.attributes).map(([k, v]) => ({ kind: 'attribute' as const, value: `${k} ${v > 0 ? '+' : ''}${v}`, source: id })),
       { kind: 'gold' as const, value: String(this.coins(o)), source: id }]);
   }
-  static skills(c: { backgroundId?: string; professionId?: string }): string[] {
-    return this.contributions(c).filter(x => x.kind === 'skill').map(x => x.value);
-  }
+  static skills(c: { backgroundId?: string; professionId?: string }): string[] { return PartyCapabilities.taught(c); }
   // Gear exists in the world as item entities so that rules can see who holds what.
   // What each kind of thing a module knows of is worth (its catalog value), so that whoever deals in it will pay:
   // set once, by the module that first names the kind. A treasure is any dealer's in valuables; anything else is

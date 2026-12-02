@@ -1,6 +1,6 @@
 import type { DeemValue } from 'deem';
 import { Content } from '../content';
-import { RandomStreams } from '../random-streams';
+import { RandomStreams } from '../rules/random-streams';
 import { Borders, type Side } from './land/borders';
 import { PlaceNames } from './place-names';
 import type { Region } from './region-writer';

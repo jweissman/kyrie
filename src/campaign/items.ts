@@ -5,7 +5,7 @@ import { Creation } from '../rules/creation';
 import { AbilityUse } from '../ability-use';
 import { CombatProjection } from '../combat-projection';
 import { Content } from '../content';
-import { Expressions } from '../expressions';
+import { Expressions } from '../rules/expressions';
 import { Perks, type PerkContext } from '../rules/perks';
 import { Searching } from '../rules/searching';
 import { Effects, type EffectContext } from '../effects';

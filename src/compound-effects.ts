@@ -1,10 +1,10 @@
 import { AbilityUse } from './ability-use';
 import { Content } from './content';
-import { Targeting } from './targeting';
+import { Targeting } from './rules/targeting';
 import { Positions } from './rules/positions';
 import type { Effect } from 'kyr-lang';
 import type { EffectContext } from './effects';
-import type { Expressions } from './expressions';
+import type { Expressions } from './rules/expressions';
 import type { Fighter } from './model';
 
 interface Options { expressions: Expressions; context: EffectContext; resisted?: boolean; ability?: string }

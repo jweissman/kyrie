@@ -1,4 +1,4 @@
-import { Expressions } from '../expressions';
+import { Expressions } from '../rules/expressions';
 import { Terrain } from './land/terrain';
 import { RegionGeography } from './region-geography';
 import { RegionGrowth } from './region-growth';

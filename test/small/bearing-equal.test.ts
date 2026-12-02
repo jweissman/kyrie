@@ -3,7 +3,7 @@ import { Canon } from '../../src/canon/canon';
 import { CanonRuntime } from '../../src/canon/canon-runtime';
 import { Content } from '../../src/content';
 import { ItemCatalog } from '../../src/item-catalog';
-import { PartyCapabilities, type Bearing } from '../../src/campaign/party-capabilities';
+import { PartyCapabilities, type Bearing } from '../../src/rules/party-capabilities';
 import { Callings } from '../../src/ports/callings';
 import type { Creature } from '../../src/creature';
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 
 // A die and a weak creature's own modifier can come out below nothing (a bear mauling with its strength drained). That
 // is no harm, as a weapon's blow adds only a positive modifier; it had thrown mid-fight, once a warrior in mail rather

@@ -1,6 +1,5 @@
-import { Canon } from '../canon/canon';
+import { Ontology } from './ontology';
 import { Traits } from '../ports/traits';
-import { CanonRuntime } from '../canon/canon-runtime';
 import type { Bonuses, Perk, Triggers } from './catalog-schema';
 
 // Where and with what a perk is asked about: the holder's environment and wielded weapon.
@@ -11,8 +10,17 @@ export interface PerkContext {
 // they give beyond modifiers: triggers (on a kill, on a level) and standing bonuses (longer statuses, more gold).
 export class Perks {
   static of(traits: string[] | undefined, at: PerkContext = {}): Perk[] {
-    return [...new Set(traits ?? [])].flatMap(id => Traits.of(Canon.resolve('traits', id))?.perks ?? [])
-      .filter(p => !(p.environment || p.weapon || p.armor) || CanonRuntime.holds(p, at));
+    return [...new Set(traits ?? [])].flatMap(id => Traits.of(Ontology.given.resolve('traits', id))?.perks ?? [])
+      .filter(p => !(p.environment || p.weapon || p.armor) || Perks.holds(p, at));
+  }
+  // Whether a conditional perk holds: its environment is where the holder is; its weapon is the kind wielded (Orsino
+  // declares a melee condition but checks only weight; Kyr checks both).
+  static holds(perk: Perk, at: PerkContext): boolean {
+    if (perk.environment && perk.environment !== at.environment) { return false; }
+    if (perk.weapon?.weight && perk.weapon.weight !== at.weapon?.weight) { return false; }
+    if (perk.weapon?.kind && perk.weapon.kind !== at.weapon?.kind) { return false; }
+    if (perk.armor?.type && perk.armor.type !== at.armor?.type) { return false; }
+    return !(perk.weapon?.type === 'melee' && at.weapon?.missile);
   }
   // A bonus summed over the perks that hold; a multiplier is the largest one (one source of more gold, not several).
   static bonus(traits: string[] | undefined, key: keyof Omit<Bonuses, 'abilityDamage'>, at: PerkContext = {}): number {

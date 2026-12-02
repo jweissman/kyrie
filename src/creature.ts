@@ -1,8 +1,9 @@
-import { SettingPort } from './setting-port';
+import { SettingPort } from './ports/setting-port';
 import { Callings } from './ports/callings';
 import { ItemCatalog } from './item-catalog';
 import { Canon } from './canon/canon';
 import { DailyUses, type Daily } from './rules/daily-uses';
+import { ActorValues } from './rules/actor-values';
 export type Attribute = 'strength' | 'dexterity' | 'intelligence' | 'wisdom' | 'constitution' | 'charisma';
 export type Attributes = Record<Attribute, number>;
 // by: the creature that applied it (Orsino's `by`, read by forceTarget). tempHp: what remains of its temporary hit
@@ -78,9 +79,7 @@ export class CreatureSchema {
       throw new Error(`Invalid companion: ${creature.id}`);
     }
   }
-  static readonly attributes: Attribute[] = [
-    'strength', 'dexterity', 'intelligence', 'wisdom', 'constitution', 'charisma',
-  ];
+  static readonly attributes: Attribute[] = ActorValues.attributes;
   // What was chosen to be them: a likeness, a painting's id; a sign, one of Imbar's sky's.
   private static marks(creature: Creature) {
     if (creature.likeness !== undefined && (typeof creature.likeness !== 'string' || !creature.likeness)) {

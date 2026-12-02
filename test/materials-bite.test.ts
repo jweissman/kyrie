@@ -7,7 +7,7 @@ import type { LocalCatalog } from '../src/canon/local-catalog';
 import { CombatProjection } from '../src/combat-projection';
 import { Content } from '../src/content';
 import { CreatureSchema } from '../src/creature';
-import { Expressions } from '../src/expressions';
+import { Expressions } from '../src/rules/expressions';
 import type { EffectContext } from '../src/effects';
 import type { CombatEvent, Fighter } from '../src/model';
 

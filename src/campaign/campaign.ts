@@ -1,4 +1,4 @@
-import { RandomStreams } from '../random-streams'; import { Installed, type InstalledDomain } from '../ports/installed';
+import { RandomStreams } from '../rules/random-streams'; import { Installed, type InstalledDomain } from '../ports/installed';
 import { CampaignAssembly } from './campaign-assembly'; import { CommandResolutions } from './command-resolution';
 import { Aftermath } from './aftermath'; import { FieldUse } from './field-use'; import { PlaneLaws } from './plane-laws';
 import { ActionParts, Guards, KeptReading, ModuleCompiler, WorldReads, ModuleWriter, Endings, type Module, World,

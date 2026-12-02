@@ -8,7 +8,7 @@ import { ItemCatalog } from '../item-catalog';
 import { FieldUse } from './field-use';
 import { Exposure } from './exposure';
 import { Content, type CreatureGenerationContext } from '../content';
-import { Expressions } from '../expressions';
+import { Expressions } from '../rules/expressions';
 import { CountedDice } from './counted-dice';
 import { Cast } from './cast';
 import { ItemTraits } from './item-traits';

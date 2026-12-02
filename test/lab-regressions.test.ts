@@ -3,7 +3,7 @@ import { AutoplayRun } from '../src/autoplay/run';
 import { Frontier } from '../src/world/frontier';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Atlases } from '../src/world/land/atlas';
-import { RandomStreams } from '../src/random-streams';
+import { RandomStreams } from '../src/rules/random-streams';
 import { WorldGrid } from '../src/world/world-grid';
 import type { Region } from '../src/world/region-writer';
 import { ModuleWriter } from 'kyr-lang';

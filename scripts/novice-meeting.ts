@@ -2,7 +2,7 @@ import type { Campaign } from '../src/campaign/campaign';
 import { CampaignTick } from '../src/campaign/campaign-tick';
 import { Engagement } from '../src/campaign/engagement';
 import { KyrObservations } from 'kyr-lang';
-import { PartyCapabilities } from '../src/campaign/party-capabilities';
+import { PartyCapabilities } from '../src/rules/party-capabilities';
 import type { Creature } from '../src/creature';
 import { EntityIndex, type Change, type WorldRule, ModuleWriter, type World } from 'kyr-lang';
 import type { Moment } from '../src/model';
