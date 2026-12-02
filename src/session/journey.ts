@@ -41,7 +41,9 @@ export interface Taken {
 //   =+N        wait N watches more
 //   ==…        any of these waits told only as it ends: its hours between played by the wait the page last offered,
 //              their pages not built (half a long wait's cost in a drawn country), for a spec that reads the world
-//              after days, not what each hour said (LC-04); the world and what it told are the same, step for step
+//              after days, not what each hour said (LC-04); the world and what it told are the same, step for step.
+//              Every long wait is now waited so (Journey.untoldHours, 2 Dec); == still marks it in a spec
+//   =!…        any of these waits with every hour's page built and kept, for a spec that reads a page from within it
 //   =21:00     wait until that time comes, or =day 3 21:00 until that time of that day (the first is day 1); and
 //              =sennet day 3 21:00 by the days of a module installed as the company went (see moduleDay)
 //   ~N         wait until watch N by dark and first light (an hour when neither is offered)
@@ -173,7 +175,8 @@ export class Journey {
   }
   async step(step: string): Promise<string> {
     if (step.startsWith('?')) { return this.optional(step.slice(1)); }
-    if (step.startsWith('==')) { return this.quietly(step.slice(1)); }
+    if (step.startsWith('==')) { return this.waitedAs('quiet', step.slice(1)); }
+    if (step.startsWith('=!')) { return this.waitedAs('paged', '=' + step.slice(2)); }
     if (step.startsWith('=until ')) { return this.untilHolds(step.slice(7)); }
     const named = /^=(?:day (\d+) )?(\d{1,2}):(\d{2})$/.exec(step);
     if (named) { return this.until(Journey.watchAt(this.watch(), named.slice(1)), false); }
@@ -350,7 +353,8 @@ export class Journey {
     let told = '', hour: Offered | undefined;
     while (this.campaign.running && this.watch() < watch) {
       const here = this.at(this.campaign.playerActor ?? 'party');
-      const between = hour && this.quiet && watch - this.watch() >= 12 ? await this.untold(hour) : undefined;
+      const untold = this.waiting === 'quiet' || (Journey.untoldHours && this.waiting !== 'paged');
+      const between = hour && untold && watch - this.watch() >= 12 ? await this.untold(hour) : undefined;
       if (between !== undefined) {
         told += between;
         if (this.at(this.campaign.playerActor ?? 'party') !== here) { hour = undefined; }
@@ -367,11 +371,13 @@ export class Journey {
     }
     return told;
   }
-  // A wait told only as it ends (==): the flag held while it is waited.
-  private quiet = false;
-  private async quietly(step: string): Promise<string> {
-    this.quiet = true;
-    try { return await this.step(step); } finally { this.quiet = false; }
+  // A wait told only as it ends (==), or with every hour's page built (=!, for a spec that reads one from within it):
+  // the flag held while it is waited. Every long wait's hours between are untold unless paged (untoldHours: a two
+  // days' wait had built its page 55 times, three fifths of its time).
+  static untoldHours = true;
+  private waiting: 'quiet' | 'paged' | undefined;
+  private async waitedAs(how: 'quiet' | 'paged', step: string): Promise<string> {
+    this.waiting = how; try { return await this.step(step); } finally { this.waiting = undefined; }
   }
   // An hour between, waited by the choice the page last offered for it while the company stands where it was: what it
   // told kept, its page not built. The rules still take or refuse the command (PlayerView.resolve); an hour that
