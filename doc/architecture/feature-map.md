@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 606 pins (571 met, 4 missing, 31 unwritten; 65 experience pins in 6 families); 1033 live rows, 330 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 606 pins (573 met, 2 missing, 31 unwritten; 65 experience pins in 6 families); 1032 live rows, 329 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -207,7 +207,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Travel
 
-- **Journeys over known ways** · represented · 5 met · 9 wanted · 14 defects
+- **Journeys over known ways** · represented · 5 met · 9 wanted · 13 defects
   - ○ the land is revealed as a journey crosses it, hex by hex, not after it
   - ○ exploring a region is an act of its own, rolled on the region's table of finds
   - ○ crossing into a new hex draws from what that hex may hold
@@ -222,9 +222,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-344 P2: Journeys over known ways: the capability as its pins hold it (the land is revealed as a journey…
   - requirement OR-1540 P3: What is left blank in the reference game's first level, after the way on was marked (OR-1502):…
   - direction OR-1912 P3: In play only the barrow's counterweight makes a place below sure. The ropes (the dead-shaft, the…
-- **Wayfinding and bearings** · represented · 5 met · 10 wanted · 17 defects
+- **Wayfinding and bearings** · represented · 6 met · 10 wanted · 17 defects
   - ○ a strategic map of countries above the hex map, and a hex view of the places within a hex
-  - ✗ as a mage: led on from the first level, never twice between two rooms with nothing changed (OR-6803)
+  - ✓ as a mage: led on from the first level, never twice between two rooms with nothing changed
   - ✓ as a monk: led on from the first level, never twice between two rooms with nothing changed
   - ✓ goes down from the stones, up from its head, and out only from the adit mouth
   - ✓ marks the way from the shrine that leads on to the woods not yet seen, the woods' edge walked
@@ -1184,7 +1184,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is begun only when asked: the country keeps its own start
   - ✓ begins in the dark: one sentence heard, nothing drawn it cannot perceive, a light made by touch
   - ✓ by the light holds five things, one for each promise, each grounded
-  - ✗ by the light, the way out gold once taken up (OR-6802)
+  - ✓ by the light, the way out gold once taken up
   - ✓ climbs out by the service ladder, and closes the chain: a fight that pays and marks, the governor back, the count
   - ✓ draws its water, its purse and what the count runs to by the country, the same for the same staging
   - ✓ holds its beats, by act, in the strict grounds
@@ -2179,7 +2179,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 ### Proofs that do not hold (0)
 
 
-### Pins not yet met (35)
+### Pins not yet met (33)
 
 - ○ a calling, a people and a past each open a way through one problem the others do not (Character › Creation with meaningful differentiation)
 - ○ a level gained opens a way to talk, climb, decipher or slip past that was shut before (Character › Skill and attribute progression)
@@ -2213,7 +2213,5 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - ○ a Cartographers' guild pays for and honours what the company has mapped (World › Non-linear traversal)
 - ○ a puzzle of reasoning other than a riddle, its solution read from the world (World › Environmental interaction and puzzles)
 - ○ a strategic map of countries above the hex map, and a hex view of the places within a hex (World › Navigation aid)
-- ✗ as a mage: led on from the first level, never twice between two rooms with nothing changed (OR-6803) (World › The first level led on)
-- ✗ by the light, the way out gold once taken up (OR-6802) (the ravine, staged)
 - ✗ never draws a retreat as worth a look (the laboratory walked straight at its aim)
 
