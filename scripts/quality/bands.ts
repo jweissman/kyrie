@@ -29,7 +29,9 @@ export class QualityBands {
     leg95: 'p95 journey leg (headless ms)', page: 'Median journey leg, the page\'s host (headless ms)',
     page95: 'p95 journey leg, the page\'s host (headless ms)', heap: 'Heap kept a turn, warrior walk (KB)',
     wide: 'Intents wider than one of the four on a phone, warrior walk',
-    case: 'Corpus case, six steps of Ombra (headless ms)', case80: 'Corpus case, eighty watches waited (headless ms)',
+    case: 'Corpus case, six steps of Ombra (headless ms)',
+    fight: 'Rehearsed fight, three against three gnolls (headless ms)',
+    duel: 'Rehearsed fight, a warrior against a rat (headless ms)', case80: 'Corpus case, eighty watches waited (headless ms)',
     begun: 'Heap after the start and first act, warrior walk (MB)',
     plateau: 'Heap after the last turn, warrior walk (MB)',
     words: 'Words a first hour reads, warrior on the reference seed',
@@ -42,7 +44,7 @@ export class QualityBands {
     breaches: 'Continuity census breaches', ci: 'Main CI on a push (minutes)' } as const;
   // Of the walk's readings, the one count: the four's intents wider than a phone's line (OR-2223), which may not rise.
   static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked.filter(m => m !== 'wide'), 'case',
-    'case80', 'ci']);
+    'case80', 'fight', 'duel', 'ci']);
   static holds(m: string, value: number | null, base: number | undefined): boolean {
     if (value === null || base === undefined) { return true; }
     return value <= this.band(m, base);

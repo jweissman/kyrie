@@ -40,12 +40,17 @@ export class AbilityUse {
       difficulty, success });
     return success;
   }
+  private static readonly checked = new WeakMap<ArenaAbility, readonly string[]>();
   private static validate(ability: ArenaAbility, context: EffectContext) {
     const actor = context.actor;
     if (![ability.cost ?? 0, ability.cooldown ?? 0].every(n => Number.isSafeInteger(n) && n >= 0)) {
       throw new Error('Invalid ability cost or cooldown');
     }
-    ability.effects.forEach(e => Effects.validate(e, context.abilities));
+    // Its effects as written are checked once for the fight's repertoire (they never change).
+    if (AbilityUse.checked.get(ability) !== context.abilities) {
+      ability.effects.forEach(e => Effects.validate(e, context.abilities));
+      AbilityUse.checked.set(ability, context.abilities);
+    }
     if (!actor && (!context.source || !context.recipients)) { throw new Error('A non-creature source needs bound recipients'); }
     if (!actor && (ability.cost || ability.effects.some(e => ['defend', 'flee', 'drain', 'summon', 'travel', 'attack']
       .includes(e.kind) || e.target === 'self'))) { throw new Error('This ability requires a creature actor'); }
