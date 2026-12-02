@@ -107,7 +107,10 @@ export class FightMoves {
     room: number; said: ReactNode; page: number; turn: (page: number) => void }) {
     const paged = Paging.of(FightMoves.flat(section.choices), Math.min(4, room), page, true);
     return <>
-      <div className="hand-menu" role="toolbar" aria-label={section.title}>
+      {/* A row's room for each of the hand's rows, as whom's (a kind of four moves had lifted the field and the rows under
+          it by the fifth row's height as it opened: test/fight-geometry-browser). */}
+      <div className="hand-menu kind-menu" role="toolbar" aria-label={section.title}
+        style={{ gridTemplateRows: `repeat(${room}, var(--choice-h))` }}>
         {paged.shown.map(c => <ChoiceRow.Button key={c.id} className={`move${c.disabled ? ' unusable' : ''}`}
           data={{ action: 'move', choice: c.id, disabled: c.disabled ? 'true' : undefined }} act={c.disabled ? undefined : c.id}
           onClick={() => take(c)} label={Typography.curl(Words.shown(c.label))} glyph={c.emblem}

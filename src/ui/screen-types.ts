@@ -373,10 +373,6 @@ export interface CombatScreen {
   // every foe has a likeness, and they take most of the stage's left side, large, what is faced seen before it is read;
   // none, the cards as they stand.
   stage?: 'portraits';
-  // The page's theme for the fight, the engine's hint, as the backstage's folio is (the owner's playtest of 27
-  // November, OR-1493: a parchment treatment for combat): each card a leaf of parchment on the dark of the place,
-  // its inks the folio's; a foe's likeness a plate on it, never an oval.
-  theme?: 'parchment';
   // How the fight is laid out, the engine's hint, which every client draws (the owner, 30 November: "Combat is more
   // satisfying on the zx; we should think about why that is and how to add the same simplifications … to mono"): field,
   // the Spectrum's composition. The company said in the head's line (each by name and numbers, the one acting marked),

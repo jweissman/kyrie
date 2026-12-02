@@ -207,6 +207,8 @@
 :root .fight .moves .move.quiet.choice-row.choice-row > .row-mark { display: none; }
 :root .fight .moves .move.quiet.choice-row.choice-row:is(:hover, :focus-visible) { color: var(--ivory); outline: none; }
 .fight .fighter .pick { position: absolute; inset: 0; z-index: 2; background: transparent; border: 0; cursor: pointer; }
+/* The reticle is the card's own outline and tint (below): no row's diamond drawn over the card's words. */
+.fight .fighter .pick::before, .fight .fighter .pick::after { display: none; }
 
 
 /* ---- Mission 21, step 5: the fight's own composition. ---- */
@@ -237,7 +239,7 @@
 /* Whom, in the menu's place (OR-1563): the hand's height kept, one row's room for each of the hand's rows (its tracks,
    set by FightMoves.Whom), the targets in the first of them, so that nothing beside the hand moves while it is asked.
    On a phone the question stands under the rows, which take only their own room. */
-@media (max-width: 600px) { .fight .hand-menu.whom { grid-template-rows: none !important; } }
+@media (max-width: 600px) { .fight .hand-menu:is(.whom, .kind-menu) { grid-template-rows: none !important; } }
 /* The quieter rows at the menu's foot: letting the fight go on, pressing on to its end; quieter in colour, not smaller
    (one height in a list: the owner, 15 November). */
 :root .fight .hand-menu .quiet-row.choice-row.choice-row { color: var(--dim); background: none; }
@@ -367,7 +369,6 @@
 .fight .fighter.faced.faced { --panel: calc(var(--face) + 16px); padding-left: calc(var(--face) + 22px);
   min-height: calc(var(--face) + 18px); }
 :root .fight .fighter.faced .face { top: 8px; left: 8px; bottom: auto; width: var(--face); height: var(--face); }
-:root .fight.theme-parchment .foes .fighter.faced .face { height: var(--face); }
 .fight .fighter :is(.of, .tags, .intent, .intent-held) { min-height: 1.3em; }
 @media (max-width: 560px) { .fight:where(.page-frame) { --face: 40px; } .fight .fighter.faced { padding-left: calc(var(--face) + 16px); } }
 /* On a narrow or upright screen the field is no box of its own: the company, the foes and the telling stand in the
@@ -446,46 +447,15 @@
   .fight .foes .fighter .tags:not(:has(.part:not([data-part="line"]))) { display: none; }
 }
 
-/* ---- The fight on the folio (the engine's hint, CombatScreen.theme 'parchment'; the owner, 29 November, night: the
-   fight "just looks goofy … They should not be so gigantic … The tones (parchment) clashes badly. Maybe we need to
-   conceptualize fights as happening backstage as well so we can harmonize the whole screen with the necessary
-   parchment color"). Three compositions were built and weighed (the folio, a spread of two pages, the painting dimmed
-   under dark cards: fightlayout-1129's sheets); the folio is the one kept. The whole screen one dusk parchment, the
-   Encyclopedia's and the backstage's (Folio.ink: paper #AE9C7C, ink #120C08), no painting under it, so no light leaf
-   lies on a dark painting; the cards small and ruled in ink on the paper, a beast's likeness a plate of its own paper
-   (its figure is drawn on parchment), a person's a round; the telling, whose turn and the rows in the folio's inks, the
-   rows where every page's stand. ---- */
-.shell:has(.fight.theme-parchment) .ambient { display: none; }
-.shell:has(.fight.theme-parchment) {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-    radial-gradient(110% 85% at 50% 40%, rgba(255, 246, 222, .12), rgba(255, 246, 222, 0) 60%),
-    radial-gradient(150% 125% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(78, 54, 24, .32) 100%), #AE9C7C; }
-:root .fight.theme-parchment {
-  --ivory: #120C08; --ink: #120C08; --grey: #2E241A; --dim: #2E241A; --faint: #33291F; --accent: #120C08;
-  --text-meta: #2E241A; --row-neutral: rgba(30, 22, 14, .36); --hair: rgba(30, 22, 14, .16); --edge: rgba(30, 22, 14, .3);
-  --edge-strong: rgba(30, 22, 14, .46); --accent-line: rgba(30, 22, 14, .34); --surface: #AE9C7C; --raised: #A39173;
-  --lift: #98876A; --paper: rgba(255, 246, 222, .14); --wash: #A39173; --deep: #A39173; --life: #3F5A2E;
-  --ember: #8A3320; --choice-ground: rgba(42, 33, 25, .05); --choice-edge: rgba(42, 33, 25, .15);
-  --choice-ground-hot: rgba(42, 33, 25, .1); --choice-edge-hot: rgba(42, 33, 25, .34); --accent-glow: rgba(42, 33, 25, .06);
-  color: #120C08; color-scheme: light; background: none; }
-:root .fight.theme-parchment :is(h1, h2, h3, p, li, span, b, button, summary) { text-shadow: none; }
-:root .fight.theme-parchment :is(.beat, .hand) { background: none; }
-:root .fight.theme-parchment .fighter { background: rgba(255, 246, 222, .1); border: 1px solid rgba(30, 22, 14, .42);
-  box-shadow: none; }
-:root .fight.theme-parchment .foes .fighter { border-color: rgba(110, 36, 18, .55); }
-:root .fight.theme-parchment .fighter .hp { background: rgba(30, 22, 14, .14); }
-:root .fight.theme-parchment .fighter .hp::after {
-  background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #AE9C7C calc(25% - 1px) 25%); }
-:root .fight.theme-parchment .fighter.acting { border-color: #120C08; box-shadow: inset 0 0 0 1px #120C08; }
-:root .fight.theme-parchment .fighter.acting::before { background: #120C08; color: #AE9C7C; }
-:root .fight.theme-parchment .fighter.down { background: rgba(30, 22, 14, .06); }
-/* A beast's likeness a plate of its own paper, square-cornered and whole; a person's a round (OR-504). */
-:root .fight.theme-parchment .fighter .face { border-radius: 2px; aspect-ratio: auto; background: #C9B78F;
-  border: 1px solid rgba(30, 22, 14, .35); }
-:root .fight.theme-parchment .fighter .face.whole img { padding: 4%; }
-:root .fight.theme-parchment .ours .fighter .face { aspect-ratio: 1; border-radius: 50%; }
-:root .fight.theme-parchment .beat .moment { color: #120C08; background: none; border-color: rgba(30, 22, 14, .34); }
-:root .fight.theme-parchment > .slot > .status span:first-child::before { background: #8A3320; box-shadow: none; }
+/* ---- The fight in the app's own value (the owner, 2 December: "Why are we parchment if there are no portraits?"; the
+   fight had been one light leaf of parchment in a dark app since be4157ec0, the jump in value between it and every page
+   either side of it sharp). The engine hints no theme for a fight now: it is drawn as every page of play is, the dark
+   glass over the place's painting, which stays under it held far down (so that a beast's plate is a small framed
+   likeness on a dark card, never a light square on a bright painting), and the words on it in the app's own inks. A
+   foe's plate square-cornered, never an oval (the owner, 27 November). ---- */
+.shell:has(.fight:where(.page-frame)) .ambient { filter: blur(2px) saturate(.7) brightness(.34); }
+:root .fight .foes .fighter .face { border-radius: 2px; }
+:root .fight .foes .fighter .face.whole { background: #D9C394; }
 
 /* ---- The field (the engine's hint, CombatScreen.layout 'field'; the owner, 30 November: "Combat is more satisfying
    on the zx"): the Spectrum's composition drawn by the page. The company is a line in the head, not a column of cards;
@@ -499,8 +469,9 @@
 .fight .status .company .member.down { color: var(--faint); }
 :root .fight.layout-field .foes { display: flex; flex-direction: column; gap: 6px; }
 :root .fight.layout-field .foes .fighter { padding: 8px 12px; min-height: 0; }
-:root .fight.layout-field .foes .fighter.faced { padding-left: 12px; }
-:root .fight.layout-field .foes .fighter .face { display: none; }
+/* A foe with a painting keeps it, a plate at the card's left (the owner, 2 December: the foes' pictures "are very
+   important"; the field had hidden them, bcbcc48d9): the card as tall as its plate, its words to the plate's right. */
+:root .fight.layout-field .foes .fighter.faced { padding-left: calc(var(--face) + 22px); min-height: calc(var(--face) + 16px); }
 :root .fight.layout-field .foes .fighter .tags { display: none; }
 :root .fight.layout-field .foes .fighter .hp { margin: 4px 0 2px; }
 .fight.layout-field .beat .told { margin: 0 0 .35em; font-size: 15.5px; line-height: 1.45; color: var(--faint); }
@@ -511,10 +482,17 @@
 /* On a wide screen the Spectrum's regions: the foes at the top left, the log under them in the same column (it had been
    squeezed over the rows, the reckoning cut at its second line), whose turn and the rows at the right. */
 @media (min-width: 900px) and (orientation: landscape) {
-  :root .fight.layout-field.fight { --cols: 2; grid-template-rows: auto auto auto minmax(0, 1fr) auto; }
-  :root .fight.layout-field .sides > .field { grid-row: 3; padding-bottom: 8px; max-height: 64vh; }
-  :root .fight.layout-field > .slot > .sides > .beat { grid-column: 1; grid-row: 4 / span 2; align-self: stretch;
-    min-height: 0; overflow-y: auto; padding: 4px 12px var(--safe-b) var(--safe-l); }
+  /* Four rows: the head, the law, whose turn (sized by that line alone: the left column spans the flexible row, so it
+     never stretches it), and the rest. The left column is one box, the foes over the log, each scrolling on its own; the
+     right is the frame's menu column, whose turn over the rows, which take their own row and never share one with
+     anything (the owner, 2 December: the rows had been drawn over what was beside them, "More abilities" over whose
+     turn, and the reticle's mark over the cards' words). */
+  :root .fight.layout-field.fight { --cols: 2; grid-template-rows: auto auto auto minmax(0, 1fr); }
+  :root .fight.layout-field > .slot > .sides { display: flex; flex-direction: column; grid-column: 1; grid-row: 3 / span 2;
+    min-height: 0; overflow: hidden; padding: 0; }
+  :root .fight.layout-field .sides > .field { flex: 0 1 auto; min-height: 0; max-height: 64vh; padding-bottom: 8px; }
+  :root .fight.layout-field > .slot > .sides > .beat { flex: 1 1 0; min-height: 6rem; overflow-y: auto;
+    padding: 4px 12px var(--safe-b) var(--safe-l); }
   /* A foe one line: its name, its bar and its hurt across, what it means to do under (a row, as the Spectrum's). */
   :root .fight.layout-field .foes .fighter { grid-template-columns: minmax(7rem, 13rem) minmax(0, 1fr) auto;
     column-gap: 12px; padding-top: 6px; padding-bottom: 6px; }
@@ -522,14 +500,20 @@
   :root .fight.layout-field .foes .fighter > .hp { grid-column: 2; grid-row: 1; margin: 0; }
   :root .fight.layout-field .foes .fighter > .n > .hurt { grid-column: 3; grid-row: 1; }
   :root .fight.layout-field .foes .fighter > :is(.intent, .intent-held) { grid-row: 2; margin-top: 2px; }
-  :root .fight.layout-field > .slot > .turn { grid-column: 2; grid-row: 3; align-self: start; padding-top: 14px; }
-  :root .fight.layout-field > .slot > .moves { grid-column: 2; grid-row: 3 / span 3; align-self: start;
-    padding-top: 0; }
+  /* Its chance at the card's right foot, under how hurt it is, where no words are: never over its plate or its intent. */
+  :root .fight.layout-field .foes .fighter.faced .chance { left: auto; right: 8px; bottom: 5px; max-width: none; }
+  :root .fight.layout-field > .slot > .turn { grid-column: 2; grid-row: 3; align-self: end; padding-top: 14px; }
+  :root .fight.layout-field > .slot > .moves { grid-column: 2; grid-row: 4; align-self: stretch; min-height: 0;
+    overflow-y: auto; padding-top: 0; }
 }
 @media (max-width: 600px) {
   .fight.layout-field .beat .reckoning { display: block; font-size: 15px; }
+  /* The foes held in view over the hand up to a little over a third of the stage (three of them whole), the rest under
+     the field's fade; the hand under it keeps its room, and scrolls with its own fade where a long one (whom to strike
+     among six) would run under the window's foot. */
   :root .fight.layout-field > .slot > .sides {
-    min-height: max(calc(var(--frame-h) * .2), min(var(--held, 0px), calc(var(--frame-h) * .5))); }
+    min-height: max(calc(var(--frame-h) * .2), min(var(--held, 0px), calc(var(--frame-h) * .38))); }
+  :root .fight.layout-field > .slot > .moves { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
   .fight .status .company { margin-left: 0; flex-basis: 100%; }
   :root .fight.layout-field > .slot > .sides { grid-template-columns: minmax(0, 1fr); }
 }

@@ -7,15 +7,14 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
-import { LensPages } from './support/lens-pages';
-import { Rail } from './support/rail';
-import { PlacePages } from './support/place-pages';
+import { FightSave } from './support/fight-save';
 
 // The fight holds still (CN-06, the owner, 14 November: "Selecting an enemy currently causes its card to expand
 // vertically … switching targets must not reflow the scene"; "the highlighted menu unexpectedly becomes a horizontal
-// row"). The rats under Millholm's corn-store, three of them, at a laptop's 1280 by 800 and an iPad upright: every
-// card, the hand and each row of its menu keep their boxes from choosing, through a kind opened and put away, aiming
-// and moving the reticle from rat to rat, to after the blow; the menu is a column; nothing is outside the safe zone.
+// row"). Three banshees in the hall of the bones (it had been the rats under Millholm's corn-store), at a laptop's 1280
+// by 800 and an iPad upright: every card, the hand and each row of its menu keep their boxes from choosing, through a
+// kind opened and put away, aiming and moving the reticle from foe to foe, to after the blow; the menu is a column;
+// nothing is outside the safe zone.
 type Box = [number, number, number, number];
 class Walk {
   static async boxes(page: Page): Promise<Record<string, Box>> {
@@ -65,39 +64,16 @@ class Walk {
   }
 
   constructor(readonly page: Page, readonly d: MonoDriver) {}
-  // Gone to by the places lens (CN-01): the way there or the walk there, among its four or the rest unfolded.
-  async to(place: string) {
-    const { page } = this;
-    if (await page.locator('.act.opens-go').count()) { await Rail.click(page, '.opens-go'); await this.d.settle(); return; }
-    await Rail.click(page, '.opens-go');
-    const row = `.glance .lens :is([data-act="travel:${place}"], [data-act^="exit:${place}"]) >> nth=0`;
-    await LensPages.seek(page, row);
-    // A journey is held to set out on (OR-111); the driver holds what is held.
-    await this.d.click(row);
-  }
-
-  // Into the rats' fight: the salter's job, the corn-store, its cellar lit, the rat-runs.
-  async rats() {
+  // Into a fight of three as the page is given it (FightSave: the long gallery's banshees in the hall of the bones, a
+  // candle lit). It had been walked to the rats under Millholm's corn-store by the places lens and the salter's job,
+  // a walk the one menu (OR-1492) and the earned stage no longer offer: the walk, not the fight, had gone red.
+  async banshees() {
     const { page, d } = this;
-    await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
-    await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-    await this.to('region__s2_green');
-    // Talked to by her row, on whichever of the place's pages holds it (OR-1490: one menu; OR-1564: her portrait had
-    // been pressed, which no longer opens a talk there, and the walk stopped before the fight).
-    const bask = '.glance ol.led [data-act="region__s2_merchant#talk"]';
-    if (await PlacePages.seek(page, bask, () => d.settle())) { await d.click(bask); } else {
-      await d.talk(); await page.click('.surface .portraits [data-subject="region__s2_merchant"] .portrait');
-    }
+    await page.waitForFunction(() => 'kyrieMono' in window);
+    await page.evaluate(`window.kyrieMono.resume(${JSON.stringify(await FightSave.text(2, 3))})`);
+    await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     await d.settle();
-    // The job is asked after once told what the matter is (OR-423, OR-370).
-    await d.pick(c => /what the matter is/.test(c.label), 'what the matter is');
-    await d.pick(c => /^Ask about the rats in the corn-store/.test(c.label), 'the rats');
-    await d.away();
-    await this.to('region__s2_u_store'); await this.to('region__s2_u_cellar');
-    await d.pick(c => /light|Light/.test(c.label), 'a light');
-    await this.to('region__s2_u_warren');
-    await d.pick(c => c.id === 'region__s2_u_rats/0:Attack', 'the rats');
+    await d.pick(c => /^light:.*candle/.test(c.id), 'a candle');
     for (let i = 0; i < 100 && !((await d.inspect()).combat?.ours); i++) { await page.waitForTimeout(30); }
   }
 }
@@ -111,13 +87,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
-  // States, each against the fight as first drawn: a kind opened and put away; aiming, the reticle on each rat in turn;
+  // States, each against the fight as first drawn: a kind opened and put away; aiming, the reticle on each foe in turn;
   // aiming put away; a technique chosen and the blow it struck (damage); an act that cannot be done, chosen; then the
   // way out of it (a retreat where one is offered, else the fight let go on to its end) and the place again.
   it.each([[1280, 800], [820, 1180]] as const)('at %ix%i: no state of the fight moves a card, the hand or a row', async (width, height) => {
-    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&origin=kin&earned' });
-    // On the earned stage (OR-1245): the walk to the rats goes by the lenses and the map.
-    await new Walk(page, d).rats();
+    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '' });
+    await new Walk(page, d).banshees();
     const before = (await d.inspect()).place?.id;
     expect((await d.inspect()).mode).toBe('combat');
     const still = async () => { await d.settle(); await page.waitForTimeout(900); return Walk.boxes(page); };
@@ -146,7 +121,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
       await page.locator('.fight .hand-detail [data-act]').count()]).toEqual([true, 0]);
     seen('a kind opened', await still());
     await page.click('.fight [data-action="panel-back"]'); seen('put away', await still());
-    // Aiming: Attack, three rats to choose from; the reticle on each (changing target); then not now.
+    // Aiming: Attack, three foes to choose from; the reticle on each (changing target); then not now.
     await page.click('.fight .hand-menu [data-action="attack"]');
     expect(await page.locator('.fight.aiming').count()).toBe(1);
     // Whom is asked in place of the hand's rows (OR-1296): the cards hold still; the hand's rows are its question's,
@@ -175,7 +150,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
       expect([Math.abs(off.x) < 2, Math.abs(off.width) < 2]).toEqual([true, true]);
     }
     for (let i = 0; i < await targets.count(); i++) {
-      await targets.nth(i).hover(); seen(`the reticle on rat ${i + 1}`, await still(), true);
+      await targets.nth(i).hover(); seen(`the reticle on foe ${i + 1}`, await still(), true);
     }
     await d.key('Escape'); seen('not now', await still());
     expect(await Walk.column(page)).toBe(true);
@@ -205,6 +180,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
     expect(await page.locator('.world-page .scene-surface').count()).toBe(1);
     expect((await d.inspect()).place?.id).toBe(before);
     console.log(`FIGHT ${width}x${height} states: ${states.join(' | ')}`);
+    if (moved.length) { console.log(`MOVED ${width}x${height}\n${moved.join('\n')}`); }
     expect(moved).toEqual([]);
     expect(errors).toEqual([]);
     await page.close();

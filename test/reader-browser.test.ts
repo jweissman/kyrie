@@ -104,7 +104,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the reader', () => {
     // (the owner, 6 November).
     const panel = (side: string) => page.locator(`.${side} .fighter .face`).evaluateAll(faces => faces.map(f => {
       const p = f.getBoundingClientRect(), card = f.parentElement!.getBoundingClientRect();
-      const name = f.parentElement!.querySelector('.n')?.getBoundingClientRect();
+      const name = f.parentElement!.querySelector('.n b')?.getBoundingClientRect();
       const round = Math.abs(p.width - p.height) <= 1 && p.top >= card.top && p.bottom <= card.bottom + 0.5;
       return [round, !name || p.right <= name.left + 0.5 || p.bottom <= name.top + 0.5];
     }));

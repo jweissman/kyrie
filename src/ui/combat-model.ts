@@ -44,7 +44,7 @@ export class CombatModel {
       .map(f => this.row(battle.catalog, f, state, portraits.face(battle.catalog, f.raceId)));
     return {
       turn: state.turn, actor: state.actor, actorName: actor?.name ?? '', ours, outcome: state.outcome,
-      ...foes.length && foes.every(f => f.face) ? { stage: 'portraits' as const } : {}, theme: 'parchment' as const, layout: 'field' as const,
+      ...foes.length && foes.every(f => f.face) ? { stage: 'portraits' as const } : {}, layout: 'field' as const,
       // A creature by its kind's painting (a summoned hawk, a den's wolves), as one of the company by their portrait.
       foes,
       allies: state.combatants.filter(f => f.team === 'fighters')
@@ -158,7 +158,9 @@ export class CombatModel {
   // that has acted this round shows only a blow it is still winding up.
   private static intent(f: Fighter, state: BattleState): string | undefined {
     const pending = (state.order ?? []).includes(f.id), shown = pending ? state.intents?.[f.id] : f.windup;
-    if (!shown || f.hp === 0) { return undefined; }
+    // Over, no foe means anything more: the losing company's three banshees had each said "wait" under their names on
+    // the frame that ended the fight (the contact sheet of 2 December, fight-1202).
+    if (!shown || f.hp === 0 || state.outcome) { return undefined; }
     const ability = Content.abilities.find(a => a.id === shown.ability);
     const name = ability ? this.named(ability, f) : shown.ability;
     const target = shown.target && shown.target !== f.id ? ` → ${this.name(state, shown.target)}` : '';
