@@ -164,7 +164,11 @@ Feature: Jobs, debts and payoffs
       should be led past what is spent to what is not; read through the census's trips as they come, not by widening
       its band | aimrow-1202's lane, 2 December (seen once OR-6901 moved the wanderer's route; main's own reading is
       "empty 64 > 63")
-    Status: open (2 Dec)
+    Status: closed (2 Dec, aimrow-1202): the measure's reading was unsound, not the world: what was below had changed
+      (fresh dwellers come in since, said at the way onto the level; the robbers' camp heard; the beetles met with a
+      blow offered), and the wanderer's dice went round it. The census now reads a trip by its rooms and what was told
+      in each (scripts/repetition-census.ts: Trip.shown), the threshold kept: that trip 56%, same 0 of 5
+      (test/repetition-census.test.ts) · before: open (2 Dec)
     When: M22-beta, World
 
   @OR-4442 @P2 @direction
