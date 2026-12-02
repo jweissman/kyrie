@@ -21,11 +21,12 @@ const touched = (ward: boolean, seed = 'wraith') => {
   const b = Battle.encounter(s, [{ creatureId: 'wraith', team: 'goblins' }, { creatureId: 'hero', team: 'fighters' }],
     { seed, maxTurns: 400 });
   // Until a touch has landed (a save against it, or a level gone): the drain is a touch that can miss since the
-  // SRD's touches (cases 35 and 52), and the first two at this seed do.
+  // SRD's touches (cases 35 and 52): about one in four lands on this hero (182 of 800 over twenty fights), so up to
+  // forty are waited on, not twelve (none of twelve landed on this seed once the draws were keyed, OR-6302).
   const drains = () => b.events.filter(e => e.type === 'action' && e.command.ability === 'energy_drain').length;
   const landed = () => b.events.some(e => e.type === 'save' && e.kind === 'drain')
     || s.get('hero').state.conditions.some(x => x.id === 'drained');
-  for (let i = 0; i < 400 && !b.state.outcome && !landed() && drains() < 12; i++) {
+  for (let i = 0; i < 400 && !b.state.outcome && !landed() && drains() < 40; i++) {
     b.step(b.state.actor === 'hero' ? b.legalCommands().find(x => x.ability === 'wait')! : b.chosen());
   }
   const events = b.events, state = b.state;

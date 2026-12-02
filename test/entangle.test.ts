@@ -40,10 +40,14 @@ describe('Entangle, by the SRD\'s numbers', () => {
   it('holds whoever fails for a minute a level (thirty rounds at the third), two worse to hit, and not whoever saves', () => {
     const seen = new Set<boolean>();
     for (const seed of ['a', 'b', 'c', 'd', 'e', 'f']) {
-      const b = battle(seed), rolls = saves(b.step({ actor: 'cleric', ability: 'entangle', target: 'g1' }));
+      // Held as laid, for thirty rounds (the status's event): the step may run on into the next round, which ticks
+      // down whoever has had its turn, so the state is read for who is held, the event for how long.
+      const b = battle(seed), events = b.step({ actor: 'cleric', ability: 'entangle', target: 'g1' }), rolls = saves(events);
       const failed = rolls.flatMap(r => r.type === 'save' && !r.success ? [r.target] : []);
       rolls.forEach(r => seen.add(r.type === 'save' && !!r.success));
-      expect(held(b)).toEqual(failed.map(id => [id, 30]));
+      expect(events.flatMap(e => e.type === 'status' && e.detail === 'entangled' ? [[e.target, e.amount]] : []))
+        .toEqual(failed.map(id => [id, 30]));
+      expect(held(b).map(([id]) => id)).toEqual(failed);
       for (const id of failed) {
         const f = b.state.combatants.find(x => x.id === id)!, mark = Effects.combatant(b.state.combatants[0]!);
         expect(Fighting.chance(Effects.combatant(f), mark))

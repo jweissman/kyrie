@@ -104,8 +104,10 @@ describe('a deep site, from the inn', () => {
   it('fills again while the company is away: something moves into a room it cleared, and the room shows it', async () => {
     // A warrior of the second rank: the crossing's goblins, put to flight as their dead would be (OR-1864), now try
     // their morale, and a warrior of the first, alone against three, fell to the dice it drew after; this is the
-    // renewal's case, not the fight's.
-    const { s } = await Delve.start('warrior', 2);
+    // renewal's case, not the fight's. On the dice keyed by who draws them (OR-6302) the crossing's three beat a lone
+    // warrior of the second about one fight in four (29 of 40 won over other seeds), and this world's draws are one of
+    // those, for one of the third and for two of the second too: a warrior of the fourth clears it.
+    const { s } = await Delve.start('warrior', 4);
     // A second torch from the smith, for the second day.
     await Delve.walk(s, [...Delve.inn, /^Ask Fargrim about the old workings$/, /^Take the door of the Wooden Wolf/,
       /^Take Ulfgar's door/, /^Buy a torch for Wenna/, /^Take Ulfgar's door/, ...Delve.road.slice(1), /^Light a torch$/,
@@ -115,7 +117,9 @@ describe('a deep site, from the inn', () => {
       /^Take the gallery to the crossing$/]);
     // The torch did not burn in the night, out under the sky: it shows what is here now.
     expect(Delve.names(s)).not.toContain('Light a torch');
-    expect(Delve.page(s)).toContain('The dead you left here have been dragged into a corner');
+    // What the company left (its dead dragged aside, or those it put to flight gone), and who came after.
+    const left = /The dead you left here have been dragged into a corner|Those you put to flight from here have not/;
+    expect(Delve.page(s)).toMatch(left);
     const newcomers = s.campaign.module.entities.find(e => e.id.endsWith('_adit_newcomers'))!.id;
     expect(s.campaign.world.one('at', newcomers)).toBe(s.campaign.world.one('at', 'party'));
   }, 120000);

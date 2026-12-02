@@ -27,7 +27,10 @@ class Scene {
   static until(battle: Battle, id: string) {
     for (let i = 0; i < 40 && battle.state.actor !== id && !battle.state.outcome; i++) {
       const legal = battle.legalCommands();
-      battle.step(legal.find(c => c.ability === 'defend') ?? legal.find(c => c.target === c.actor) ?? legal[0]!);
+      // Holding still until it comes: defend or wait, never flee (a self-targeted row first had been flight, which
+      // ended the fight whenever the company came before the foe in the order).
+      battle.step(legal.find(c => c.ability === 'defend') ?? legal.find(c => c.ability === 'wait')
+        ?? legal.find(c => c.target === c.actor && c.ability !== 'flee') ?? legal[0]!);
     }
     expect(battle.state.actor).toBe(id);
   }
