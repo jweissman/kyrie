@@ -184,3 +184,8 @@ Feature: Openings
     Spec: test/features/interface/notices-to-the-log.pin.test.ts
     In: Interface › Notices go to the log
     Test: says no first goal on any page of the opening
+
+  Scenario: a fight begun from the opening's meeting asks the fight, never the opening's page over it, and settles
+    Spec: test/small/fight-takes-the-question.test.ts
+    In: a fight begun from the opening's meeting
+    Test: asks the fight, never the opening's page over it, and the act settles when it ends

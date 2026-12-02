@@ -141,14 +141,8 @@
 :root .prologue-page .go-on.choice-row.choice-row { width: min(32rem, 100%); margin: 26px auto 0; text-align: left; }
 /* A page with nothing to decide goes on by itself once read (CN-09): a timer, with nothing drawn to say so. */
 .prologue-page .reading { display: block; height: 1px; opacity: 0; }
-/* Whoever is met on the road: their likeness in its ring over what is going on, and the answers beneath, play's own
-   choices (reader.css .act), numbered as play numbers them. */
-.prologue-page .met { margin: 0 0 14px; display: flex; flex-direction: column; align-items: center; gap: 10px;
-  animation: rise 1s .2s var(--ease) both; }
-.prologue-page .met .portrait-ring { width: clamp(84px, 9vw, 112px); aspect-ratio: 1; display: grid; place-items: center;
-  background: var(--raised); }
-.prologue-page .met .glyph { width: 56%; height: 56%; fill: none; stroke: var(--accent); stroke-width: 1.5; }
-.prologue-page .met .kicker { margin: 0; }
+/* Whoever is met on the road: what is going on, told as prose (OR-6401: no likeness in the narration), and the
+   answers beneath, play's own choices (reader.css .act), numbered as play numbers them. */
 .prologue-page .beat.meeting { margin-bottom: 22px; }
 .prologue-page .answers { width: min(32rem, 100%); margin: 0 auto; text-align: left; gap: 6px;
   animation: appear .8s 1.2s var(--ease) both; }
@@ -181,7 +175,6 @@
    on the page after it: the painting has the rest of the screen, and the words do not move when the place comes. */
 .prologue-page { justify-items: end; padding-left: 0; padding-right: var(--menu-edge); }
 .prologue-body { width: var(--menu-rows); text-align: left; }
-.prologue-page .met { align-items: flex-start; }
 .prologue-page .answers { width: 100%; margin: 0; }
 :root .prologue-page .go-on.choice-row.choice-row { width: 100%; margin: 26px 0 0; }
 @media (prefers-reduced-motion: reduce) { .prologue-page * { animation: none !important; } }

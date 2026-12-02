@@ -1,14 +1,16 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Act, Screen, TargetRow } from '../ui/screen-types';
+import type { Act, Screen } from '../ui/screen-types';
 import { FictionalTime } from '../campaign/fictional-time';
 import { Typography } from './typography';
 
 // What an opening told before the first place, by id: the place's telling then leaves it out (see Narrator.leaf).
 export interface Opening { apart: ReadonlySet<string> }
-// Whoever is met on the way in, as the opening sets them before the first place: who, their likeness, what is going on
-// with them, and what can be done about it, each by the command that does it (see Prologue.meeting).
-export interface Meeting { who: string; name: string; portrait?: TargetRow['portrait']; emblem?: string; text: string;
-  choices: { label: string; command: string }[] }
+// Whoever is met on the way in, as the opening sets them before the first place: who, what is going on with them, and
+// what can be done about it, each by the command that does it (see Prologue.meeting). No likeness: the opening's page
+// is narration, prose of what is perceived, and a portrait in it is a picture floated in the text (the owner's play, 1
+// December, OR-6401: the pedlar drawn in a ring in the narration, his name under it off centre); whoever is present
+// has their likeness among the scene's portraits of those present, once the place is come to.
+export interface Meeting { who: string; name: string; text: string; choices: { label: string; command: string }[] }
 // The opening as the page tells it: the chapter, and its beats in order; whoever is met on the road, if anyone; and
 // what the company means to do first, said once, plainly.
 // pages: what each page of it is (CN-09): a beat, and the first aim said after, are no act (the browser moves on by
@@ -80,8 +82,7 @@ export class Prologue {
     // In the order their author wrote them.
     const order = campaign.module.actions.map(a => a.id);
     choices.sort((a, b) => order.indexOf(this.id(a.command)) - order.indexOf(this.id(b.command)));
-    return { who: who.id, name: who.name.split(', ')[0]!, text: this.said(seen.get(this.meetingId)!), choices,
-      ...who.portrait ? { portrait: who.portrait } : {}, ...who.emblem ? { emblem: who.emblem } : {} };
+    return { who: who.id, name: who.name.split(', ')[0]!, text: this.said(seen.get(this.meetingId)!), choices };
   }
   // Of these acts (and those folded under them), each that answers the meeting: its author's, by the prefix of the
   // one met, and open now.
