@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 592 pins (561 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 993 live rows, 313 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 592 pins (561 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 995 live rows, 315 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -117,7 +117,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ offers the mill only once it is heard of, and says who told it
   - ✓ writes the reference game's questions with their grounds in their conditions
   - ✓ says where what was known from the first came from
-- **News and rumour** · represented · 2 met · 3 wanted · 1 defects
+- **News and rumour** · represented · 2 met · 3 wanted · 2 defects
   - requirement OR-2505 P3: The talk page's measure on a phone (forty characters a line, SpeechMeasure.perLine) is worked out…
   - direction OR-365 P3: News and rumour: people tell what they have heard of places and people far off, and the company…
   - requirement OR-3170 P3: Word traveling faster than you: news of what happened in one place already waiting at the next…
@@ -318,7 +318,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The company
 
-- **Companions and hirelings** · represented · 9 met · 10 wanted · 2 defects
+- **Companions and hirelings** · represented · 9 met · 10 wanted · 3 defects
   - ✓ walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
   - ✓ draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
   - ✓ tells where home was, where next and the trade, then comes along for twenty coin, the counter shut
