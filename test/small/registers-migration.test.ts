@@ -21,7 +21,8 @@ describe('the registers\' migration', () => {
     expect(moved.length).toBeGreaterThan(900);
     expect(moved.filter(([id]) => !all.has(id)).map(([id]) => id)).toEqual([]);
     const wanted = moved.filter(([, to]) => to.startsWith('doc/features/'));
-    expect(wanted.filter(([id]) => all.get(id)!.state !== 'closed' && !all.get(id)!.wanted)
+    // Live, it is a wanted scenario still; met, or closed in the record as a duplicate, it may have left its file.
+    expect(wanted.filter(([id]) => RegisterTickets.live.includes(all.get(id)!.state) && !all.get(id)!.wanted)
       .map(([id, to]) => `${id}: ${to}`)).toEqual([]);
   });
   it('moved every live defect the record held to the buglist, which holds defects only', () => {
@@ -55,8 +56,12 @@ describe('the registers\' migration, against its base', () => {
     const first = Object.keys(manifest.moved).slice(0, manifest.runs[0]!.defects + manifest.runs[0]!.wanted
       + manifest.runs[0]!.bankrupt);
     expect(was.map(r => r.id).sort()).toEqual([...first].sort());
+    // A defect the buglist took and register-kinds.json has since reclassified (was: defect, with why) has moved on
+    // from where the migration put it, to its feature file.
     const kinds = RegisterKinds.read();
-    expect(was.filter(r => (RegisterKinds.kind(r.id, kinds) === 'defect') !== (manifest.moved[r.id] === 'bugs'))
+    const since = (id: string) => manifest.moved[id] === 'bugs' && kinds.rows[id]?.was === 'defect';
+    expect(was.filter(r => !since(r.id))
+      .filter(r => (RegisterKinds.kind(r.id, kinds) === 'defect') !== (manifest.moved[r.id] === 'bugs'))
       .map(r => r.id)).toEqual([]);
   });
 });
