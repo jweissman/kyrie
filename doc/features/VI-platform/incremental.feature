@@ -92,31 +92,6 @@ Feature: Incremental computation
       host; each leg still builds its screen and leaf for what the page tells of it
     When: M21, lead
 
-  @AX-10 @P1 @requirement
-  Scenario: An uninterrupted journey leg in under 5 ms (BRIEF §4)
-    Wanted: An uninterrupted journey leg in under 5 ms (BRIEF §4): every watch of a leg is simulated whole, about 7 ms
-      a watch (the golden walk, 24 Nov, after the store fix in OR-145): the world's 1,047 rules asked each watch (3.4
-      ms: the idle check of every rule, 0.7; those that read the clock or `at` solved again every watch, 1.3,
-      temper_warns the dearest; about 2.5 firings a watch), the projection's pass over 279 actors (1.2), settling
-      (0.9), lasting conditions (0.9); a leg of a dozen watches, 81 ms at the median against 5
-    Status: open (24 Nov, the lead)
-    How: measured, not begun. The lever is not a cheaper watch but fewer asked: rules indexed by the names they read,
-      so that a watch asks only those whose reads were written (the idle check per rule is most of what a quiet watch
-      does), and a rule on the clock asked at the watch its threshold comes; then an uneventful leg advanced to the
-      next watch in which anything could happen. Every way an attack or interruption can reach a traveller must still
-      reach them (the brief: no shortcut may break simulation truth): proven by the incremental watch equal to the
-      full one on seeded journeys · 30 Nov, perf4: **fewer solved, not fewer asked.** Of the rules solved on the golden
-      walk (227 ms in all), the temperaments' family was most (temper_warns and temper_bars 108 ms, 72 solves each, every
-      watch a creature walked): each began from every creature with a temper. Each now asks first a guard of nothing
-      from the company's place (faced, waylaid; an owner's things carried, borrowed; a company laden, burdened), proved
-      within its rule by test/small/rule-guards (conjunctive containment over the shared rules' text, mutation-checked)
-      and played identically (the walk's 72 step digests, 630 rules fired, 59 turns said). Rules solved 227 -> 90 ms; a
-      leg's median 43.8 -> 36.3 ms over three alternated runs, the decision 25 -> 23. Left: what a woken rule costs to put
-      back to sleep (some 15,000 wakes a walk at about 13 us, the dwellers' wanderings woken by every watch's dice), and
-      a leg's own work beside its watches (the ways and the fights asked twice a leg, 1 to 5 ms; a greeting's telling
-      grounding every act to ask what is owed, 18 to 53 ms on a leg; the arrival's attention, 23 to 91)
-    When: M22, lead
-
   @OR-183 @P1 @requirement
   Scenario: The decision is checked whole after every act
     Wanted: The decision is checked whole after every act: of the 1,211 action schemas grounded for the company each
