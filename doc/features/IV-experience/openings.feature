@@ -184,3 +184,8 @@ Feature: Openings
     Spec: test/features/interface/notices-to-the-log.pin.test.ts
     In: Interface › Notices go to the log
     Test: says no first goal on any page of the opening
+
+  Scenario: says each page's words before its rows, in both dresses (OR-6601)
+    Spec: test/hover-holds-browser.test.ts
+    In: the frame holds its rows, and says its words first
+    Test: spectrum: the opening's words before its rows; no row moved by the hand, the first scene and how a new game begins over a game kept

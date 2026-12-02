@@ -119,9 +119,13 @@
    which it had stood after and outweighed: OR-4854); focused, deeper and its words white; and chosen (the one already
    taken, aria-current): its words in the heavier weight, its mark at full light, and a hairline edge in the row's own
    ink about it; shut stays at half light (above). ---- */
+/* Its weight held whether or not the hand or the keys are on it: let go as they came, a chosen row's words had narrowed
+   and could take a line fewer, moving every row under it (OR-6600: a state is drawn by ink and ground alone). */
+:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed) .choice-row.choice-row[aria-current="true"] {
+  font-weight: 600; }
 :root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row[aria-current="true"]:not(.sel, :focus-visible, [data-considered]) {
-  font-weight: 600; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--row-tone) 34%, transparent); }
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--row-tone) 34%, transparent); }
 :root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row[aria-current="true"] > .row-mark { opacity: 1; }
 /* In creation the one chosen stays told apart from the one considered (the external review weighed by the lead,

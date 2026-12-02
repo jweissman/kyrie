@@ -310,7 +310,9 @@ html, body { overflow: hidden; }
 /* Under the opening's first page, the words and the row waiting come after the page's words, as its way on does; that
    row, seen, stands as it is when the page can go on. */
 .prologue-page.loading .waits { animation: appear .8s 1.4s var(--ease) both; }
-.prologue-page.waited [data-slot="menu"] > .go-on { animation: none; }
+/* Its words already read there, the opening's first page taken up from the wait stands as it was: its chapter, words and
+   way on, none of them gone out and risen again (the row had stood half a second before the words came back: OR-6601). */
+:root .prologue-page.waited :is([data-slot="menu"] > .go-on.choice-row.choice-row, .chapter, .beat) { animation: none; }
 
 .creation .trade { all: unset; box-sizing: border-box; cursor: pointer; padding: 5px 10px; border-radius: 2px;
   font: 400 13px/1.3 var(--do); color: var(--dim); border: 1px solid var(--hair); transition: color var(--quick); }
@@ -350,6 +352,11 @@ html, body { overflow: hidden; }
    the hand or the keys are on means in a sentence under them, in the told voice (OR-120). */
 .begin-menu .begin-ask { margin: 0 0 12px; font: 500 12px/1.4 var(--do); letter-spacing: .2em; text-transform: uppercase;
   color: var(--dim); }
+/* A line that says the row considered (SaidLine, OR-6600): its room the longest of what it can say, every sentence laid
+   in one cell, the others unseen, so that coming to another row moves nothing. */
+.said-line { display: grid; }
+.said-line > span { grid-area: 1 / 1; min-width: 0; }
+.said-line > .said-room { visibility: hidden; }
 .begin-menu .begin-line { margin: 14px 0 0; min-height: 3em; font: italic 400 16px/1.5 var(--told); color: var(--dim);
   text-wrap: balance; }
 /* The crystal ball's report (OR-1151): a fact a line, plain, over its rows, scrolling within the column where it runs
