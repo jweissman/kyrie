@@ -245,7 +245,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Undertakings
 
-- **Aims and the gold thread** · represented · 30 met · 11 wanted · 26 defects
+- **Aims and the gold thread** · represented · 31 met · 11 wanted · 26 defects
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -614,7 +614,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2160 P3: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the…
   - requirement OR-2163 P3: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the…
   - requirement OR-2590 P3: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census)…
-- **Adventures and their endings** · represented · 62 met · 41 wanted · 4 defects
+- **Adventures and their endings** · represented · 62 met · 42 wanted · 4 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -633,6 +633,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ draws its bell, its people and its gifts by the country, the same for the same staging
   - ✓ on s0, grows between the company's visits, and each return sees it grown
   - ✓ after the first return, a sign on the green is asked of one person, and its aim leads a life into the province
+  - direction OR-7111 P2: An aim across the hex walked on foot while the map is hidden: today a way across the hex is the…
   - requirement AI-07 P1: Cold play on the branch: one of three blind players entered a new module; none played one to an…
   - requirement OR-1783 P2: A returning name is not a returning person (ES-F02): the Empty Seat's Gosse, Tallis, Bet or Agnes…
   - direction OR-2105 P2: The adventures are not yet consequential situations: the owner's study, with the intervention…
