@@ -4,11 +4,10 @@ import { Shell } from '../shell';
 import type { ZxParts } from './zx-screen';
 import type { ZxRow } from './zx-rows';
 import { ZxPages } from './zx-pages';
-import { ZxPainting } from './zx-painting';
 
 // A new game's opening in the Spectrum's page template (OR-2222): the way in's painting, filtered; the chapter at the
-// head; one paragraph at a time, the engine's one way on as its one row (Told.on); whoever is met on the road, their
-// likeness filtered, and the answers as rows; what came of the answer and the way on (the first goal is the log's and
+// head; one paragraph at a time, the engine's one way on as its one row (Told.on); whoever is met on the road, told
+// as prose, and the answers as rows; what came of the answer and the way on (the first goal is the log's and
 // the first place's, never the opening's: OR-5140). Which page of
 // the opening is up, and its rows, are the engine's question (Question.opening, OR-2412), each row sent as its command
 // by the page's own ways (PrologueStage: its hold before a beat is gone on from, its going on into the place).
@@ -24,9 +23,9 @@ export class ZxOpening {
         lines: [{ text: ZxPages.plain(told.beats[page.at] ?? '') }] };
     }
     if (page.kind === 'meeting') {
-      const met = told.meeting!, face = met.portrait;
-      return { ...base, id: 'opening:meeting', title: ZxPages.plain(met.name), lines: [{ text: ZxPages.plain(met.text) }],
-        ...face ? { picture: ZxPainting.sitter(face.src, face) } : picture,
+      // Narration, prose of what is perceived (OR-6401): the way in's painting, no likeness or name set over it.
+      const met = told.meeting!;
+      return { ...base, ...picture, id: 'opening:meeting', lines: [{ text: ZxPages.plain(met.text) }],
         rows: rows.map(c => ({ id: c.command!, label: ZxPages.plain(c.label), go: () => PrologueStage.answer(app, c) })) };
     }
     const exchange = s.pending ? undefined : s.frame?.leaf.exchange, lines = exchange?.lines ?? [];

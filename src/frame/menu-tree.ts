@@ -88,12 +88,16 @@ export class MenuTree {
   // the frame for every client (TalkQuestion). Its rows come from the player's immutable kept rows, never a fresh
   // PlayerFrame rebuild for this question.
   // At the place, its own question, the four and the rest a page at a time (PlaceQuestion, OR-1490).
-  // In a fight, its hand (SheetTree.fight, OR-2062), whatever the focus.
+  // In a fight, its hand (SheetTree.fight, OR-2062), whatever the focus, and nothing of the focus's own pages over it
+  // (OR-6400: a fight begun by an answer on the opening's road had still asked the opening, every client drew its page
+  // and never the fight, and the act hung on the fight's controller, every press after it refused). The focus is kept,
+  // and asked again once the fight is over (its last frame, the outcome told, asks it: the page goes on from there).
   // rest: false, the question asked without the resting scene's menu (the runner's talk: Runner.asking).
   static question(frame: Told & { rest?: false }, focus: Focus, conversation?: Conversation, campaign?: Campaign):
     Question {
     const menu = frame.rest === false ? undefined : this.kept(frame);
-    const focused = this.ofFocus(frame, menu, { focus, conversation, campaign });
+    const fighting = frame.combat && !frame.combat.outcome;
+    const focused = fighting ? { focus } : this.ofFocus(frame, menu, { focus, conversation, campaign });
     // The resting scene's menu, its marks, its ways and its books, whatever the focus (OR-2803): read from the
     // question by every client.
     const question = menu ? { ...focused, ...this.rested(menu) } : focused;
