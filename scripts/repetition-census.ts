@@ -8,6 +8,7 @@ import type { PlaySession } from '../src/session/play-session';
 import { Draw } from '../src/autoplay/draw';
 import { Narrator } from '../src/presentation/narrator';
 import { LedUnchosen } from '../src/presentation/led-unchosen';
+import { Engagement } from '../src/ui/engagement';
 import { AsMeant } from '../test/support/as-meant';
 import { GoldenWalk } from '../test/support/golden-walk';
 import { ContinuityCensus } from './continuity-census';
@@ -25,13 +26,18 @@ import { ContinuityCensus } from './continuity-census';
 //   told      a line of narration told again, word for word, in the same walk
 //   trips     an expedition (a stretch below ground, from the town and back) whose rooms, foes and finds repeat the
 //             last one's: the share of its rooms, foes and finds the last had too
-//   empty     a turn with nothing new: no fact learned, no thing gained, no place first stood in
+//   empty     a turn with nothing new: no fact learned, no thing gained, no place first stood in, no fight, no move
+//             in an occasion the company is engaged in (Engagement: a hand of cards, a riddle put). A fight's turns
+//             were counted as something happening from the first; an occasion's are its like, the activity the engine
+//             begins by the act and holds the company in (OR-173). Since OR-6160 a hand of cards is played from the
+//             four, its moves led, and the gold-follower plays it out at Morwen Ashlock's table: three turns of a game
+//             that were read as nothing new, as the turns of a fight never were (OR-7000).
 // A measure, held by test/repetition-census's ratchet (doc/design/economy-1201.md reads the purse it logs beside).
 //   bun scripts/repetition-census.ts [--steps 120] [--json out.json]
 export type Player = 'lines' | 'gold' | 'wander';
 // aimed: those of the four offered as the followed aim's own step (LedUnchosen.aims).
 export interface Turn { n: number; at: string; four: string[]; aimed?: string[]; chose: string; told: string[];
-  fresh: boolean;
+  fresh: boolean; engaged?: boolean;
   coin: number; rations: number; items: number; below: boolean; fight: boolean }
 export interface Trip { from: number; to: number; rooms: string[]; foes: string[]; finds: string[]; same?: number }
 export interface Walked { walk: string; player: Player; turns: Turn[]; trips: Trip[] }
@@ -68,6 +74,8 @@ export class RepetitionCensus {
   static below(s: PlaySession, at: string): boolean {
     return !!at && Narrator.shelter(s.campaign, at) === 'underground';
   }
+  // Whether the company is engaged in an occasion, not a threat (a hand of cards, a riddle put), as the engine has it.
+  static engaged(s: PlaySession): boolean { return !!Engagement.of(s.campaign).engaged; }
   static coin(s: PlaySession): number {
     return s.campaign.world.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] });
   }
@@ -97,6 +105,7 @@ export class RepetitionCensus {
       const at = said.at ?? '', four = said.offer.primary.map(o => o.label), aimed = this.aimed(r, said);
       been.add(at);
       let chose = '', fight = false;
+      const engaged = this.engaged(s);
       let asked: Said | { error: string };
       if (w.player === 'lines') {
         const act = (JSON.parse(lines[n]!) as { act?: string }).act ?? '';
@@ -126,8 +135,10 @@ export class RepetitionCensus {
         gained = this.things(s).filter(t => !held.has(t));
       for (const k of learned) { known.add(k); }
       for (const t of gained) { held.add(t); }
-      const fresh = learned.length > 0 || gained.length > 0 || !been.has(now) || fight;
-      turns.push({ n, at: now, four, ...aimed.length ? { aimed } : {}, chose, told, fresh, coin: this.coin(s),
+      const played = engaged || this.engaged(s);
+      const fresh = learned.length > 0 || gained.length > 0 || !been.has(now) || fight || played;
+      turns.push({ n, at: now, four, ...aimed.length ? { aimed } : {}, chose, told, fresh,
+        ...played ? { engaged: true } : {}, coin: this.coin(s),
         rations: said.purse?.rations ?? 0,
         items: held.size, below: this.below(s, now), fight });
     }

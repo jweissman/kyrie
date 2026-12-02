@@ -242,7 +242,15 @@ scene told, as every client plays it. Its walks:
   ignored aim's row should carry news is OR-6163;
 - a line told again;
 - a trip below whose rooms, foes and finds repeat the last;
-- a turn with nothing new.
+- a turn with nothing new: no fact learned, no thing gained, no place first stood in, no fight, and (2 December,
+  OR-7000) no move in an occasion the company is engaged in (Engagement: a hand of cards, a riddle put). A fight's
+  turns were read as something happening from the first, and an occasion is its like: the activity the engine begins
+  by the act and holds the company in (OR-173). Once OR-6160 led a hand's moves in the four, both s0 walkers sat down
+  at Morwen Ashlock's table and played it out, three turns each read as nothing new. With the s0 gold-follower now
+  living past the mouther at the foot of the crack (it had fallen at turn 101, and the census stopped there), main read
+  64 a hundred (288 of 452) against the ratchet's 63. Read with the occasion's turns as play, it reads 62 (282 of 452).
+  The walk's last fifteen turns still show the measure moving with one walker's survival: once the treasury is taken,
+  the follower has no aim and waits in the guard-chamber, seven waits, while the way home is last in the rest.
 
 **Before the fix:**
 
