@@ -78,11 +78,19 @@ export class Stamps {
   // read off the names written since it; else off every name.
   written(from: Stamps, both = false): string[] {
     const a = this.since, b = from.since;
-    const names = a.from === from.serial ? a.names : b.from === this.serial ? b.names
-      : a.from === b.from ? new Set([...a.names, ...b.names]) : undefined;
+    const names = a.from === from.serial ? [a.names] : b.from === this.serial ? [b.names]
+      : a.from === b.from ? [a.names, b.names] : undefined;
     if (names) {
-      return [...names].filter(n => this.names.has(n) ? from.names.get(n) !== this.names.get(n)
-        : both && from.names.has(n));
+      // Read off the sets as they are, each name once (no union of both made first).
+      const out: string[] = [];
+      for (const [k, set] of names.entries()) {
+        for (const n of set) {
+          if (k && names[0]!.has(n)) { continue; }
+          const mine = this.names.get(n);
+          if (mine !== undefined ? from.names.get(n) !== mine : both && from.names.has(n)) { out.push(n); }
+        }
+      }
+      return out;
     }
     const out = [...this.names].filter(([n, s]) => from.names.get(n) !== s).map(([n]) => n);
     return both ? [...new Set([...out, ...[...from.names.keys()].filter(n => !this.names.has(n))])] : out;

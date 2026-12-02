@@ -2,7 +2,10 @@ import { KeyedReads } from './keyed-reads';
 import type { World } from './world';
 
 // Of a world: its line, and the dependents filed in it that a key stamped since has woken.
-export interface Asleep<T> { line: number; woken: Set<T>; world: World }
+// fresh: those it woke in the world it was read of that were not woken in the one it was last read of (where this is a
+// later world of the same line), for a reader that keeps what it found then (CampaignTick's pass); n numbers each
+// reading, and after is the one fresh is counted from.
+export interface Asleep<T> { line: number; woken: Set<T>; world: World; n: number; fresh?: { after: number; of: T[] } }
 interface Filed { line: number; keys: readonly string[]; stamps: number[] }
 // The dependents filed on one relation or measure: under its name alone (''), or under one thing it is asked of at
 // its first or second place (the key's mark and the thing), each by the stamp it was filed at; and the least and
@@ -23,6 +26,14 @@ export class ReadDependents<T> {
   // line → name → (mark and thing, or '' for the whole name) → stamp → the dependents filed under it.
   private readonly lines = new Map<number, Map<string, Group<T>>>();
   private readonly filed = new Map<T, Filed>();
+  // Kept where its owner asks (tracked): the dependents it was told of that are filed nowhere (freed, or known and
+  // never filed), and how many are filed in each line, so that those not asleep in a world are read off these and the
+  // woken, not off every dependent (see awake). A rule's pass had asked two hundred rules asleep for each it solved.
+  private readonly loose?: Set<T>;
+  private readonly counted?: Map<number, number>;
+  constructor(tracked = false) {
+    if (tracked) { this.loose = new Set(); this.counted = new Map(); }
+  }
   // A dependent worked out on these keys, at these stamps (World.stamped: the line first), in this world.
   // One that reads nothing (an Ending when false) is asleep for good: filed, and under no key, so no line is kept for
   // it alone (a line left empty by every other one freed had been deleted under it, and freeing it then threw: the
@@ -35,6 +46,7 @@ export class ReadDependents<T> {
     this.free(dependent);
     const filed = { line, keys, stamps: stamped.slice(1) };
     this.filed.set(dependent, filed); this.noted(dependent, world);
+    if (this.counted) { this.loose!.delete(dependent); this.counted.set(line, (this.counted.get(line) ?? 0) + 1); }
     if (!keys.length) { return; }
     let byName = this.lines.get(line);
     if (!byName) { byName = new Map(); this.lines.set(line, byName); }
@@ -76,9 +88,11 @@ export class ReadDependents<T> {
   }
   // A dependent no longer asleep here: worked out again and found to need asking always, or filed elsewhere.
   free(dependent: T) {
+    this.loose?.add(dependent);
     const filed = this.filed.get(dependent);
     if (!filed) { return; }
     this.filed.delete(dependent);
+    if (this.counted) { this.counted.set(filed.line, this.counted.get(filed.line)! - 1); }
     if (!filed.keys.length) { return; }
     const byName = this.lines.get(filed.line)!;
     for (const [i, key] of filed.keys.entries()) {
@@ -94,6 +108,7 @@ export class ReadDependents<T> {
   // What it last said, kept as dependents are filed since: one filed in that world is asleep in it again; one filed
   // in another is counted woken, to be asked again, as it may be.
   private last?: Asleep<T>;
+  private read = 0;
   // The dependents asleep still in this world: filed in its line, and no key they are filed on stamped since. A name
   // all of whose dependents were filed at the write this world holds of it is passed over whole; and where it last
   // said what is asleep in a world of this line, only the names that world and this one hold differently are read
@@ -102,18 +117,32 @@ export class ReadDependents<T> {
   asleep(world: World): Asleep<T> {
     const line = world.stamped([])[0]!, byName = this.lines.get(line), last = this.last;
     const since = last?.line === line ? world.stamping.written(last.world.stamping, true) : undefined;
-    const woken = since ? last!.woken : new Set<T>();
+    const woken = since ? last!.woken : new Set<T>(), fresh: T[] | undefined = since ? [] : undefined;
     for (const name of since ?? byName?.keys() ?? []) {
       const group = byName?.get(name);
       const now = world.stamping.of(name);
       if (!group || (now === group.since && now === group.until)) { continue; }
       for (const [arg, byStamp] of group.byArg) {
         const now = arg ? world.stamping.of(name, arg.slice(1), arg.charCodeAt(0) as 0 | 1) : world.stamping.of(name);
-        for (const [stamp, at] of byStamp) { if (stamp !== now) { for (const d of at) { woken.add(d); } } }
+        for (const [stamp, at] of byStamp) {
+          if (stamp === now) { continue; }
+          for (const d of at) { if (!woken.has(d)) { woken.add(d); fresh?.push(d); } }
+        }
       }
     }
-    this.last = { line, woken, world };
+    this.last = { line, woken, world, n: ++this.read, ...fresh && last ? { fresh: { after: last.n, of: fresh } } : {} };
     return this.last;
+  }
+  // Dependents its owner will ask of: those filed nowhere counted loose (tracked only), so that awake reads them.
+  know(dependents: Iterable<T>) {
+    if (!this.loose) { return; }
+    for (const d of dependents) { if (!this.filed.has(d)) { this.loose.add(d); } }
+  }
+  // Of the dependents it knows (know, file, free), a superset of those not asleep in a world: those filed nowhere and
+  // those woken; none (ask each) where it is not tracked or some are filed in another line than the world's.
+  awake(asleep: Asleep<T>): [ReadonlySet<T>, ReadonlySet<T>] | undefined {
+    if (!this.counted || (this.counted.get(asleep.line) ?? 0) !== this.filed.size) { return undefined; }
+    return [this.loose!, asleep.woken];
   }
   sleeps(asleep: Asleep<T>, dependent: T): boolean {
     return this.filed.get(dependent)?.line === asleep.line && !asleep.woken.has(dependent);

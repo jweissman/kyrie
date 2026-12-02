@@ -1,4 +1,5 @@
-import { KeyedReads, Stamps, World, type Call, type Predicate, type Value, type WorldRule } from 'kyr-lang';
+import { KeyedReads, Stamps, World, type Call, type Predicate, type Value, type WorldRule,
+  type Module } from 'kyr-lang';
 import type { Held } from './rule-holds';
 
 type Compare = Extract<Predicate, { kind: 'compare' }>;
@@ -17,6 +18,10 @@ type Operator = Compare['operator'];
 // The reading (its measure's name and key) and what it waits for: the reading op one of these values.
 export interface Timer { name: string; key: string; op: Operator; values: readonly number[] }
 type Held2 = Partial<Held> | undefined;
+interface Reading {
+  part: Predicate; at: { call: Call; operator: Operator; other: Value }; key: string; rest: Predicate[];
+  rereads: boolean;
+}
 export class RuleTimers {
   private static readonly flipped: Record<Operator, Operator> = { '>=': '<=', '<=': '>=', '>': '<', '<': '>',
     '==': '==', '!=': '!=' };
@@ -24,19 +29,37 @@ export class RuleTimers {
   // held on a reading of the clock it reads only in one part (as compared there), or compares it as != .
   static of(rule: WorldRule, world: World, held: Held2): { reads: string[]; timer: Timer } | undefined {
     if (!held?.reads) { return undefined; }
-    const parts = this.conjuncts(rule.when);
-    for (const part of parts) {
-      const at = this.read(world, part), key = at && Stamps.key(at.call.name, 'clock');
-      if (!at || !held.reads.includes(key!) || at.operator === '!=') { continue; }
-      const rest = parts.filter(p => p !== part), other = at.other;
-      if (held.part !== part && (held.part || !World.variables(rule.when)
-        || this.reads(world, [...rest, other]).includes(key!))) { return undefined; }
+    for (const { part, at, key, rest, rereads } of this.readings(rule, world)) {
+      if (!held.reads.includes(key)) { continue; }
+      const other = at.other;
+      if (held.part !== part && (held.part || !World.variables(rule.when) || rereads)) { return undefined; }
       const values = held.part === part ? [world.number(other, {})]
         : [...world.solve(this.joined(rule, part, rest), {})].map(b => world.number(other, b));
       const timer = { name: at.call.name, key: World.key(at.call), op: at.operator, values };
       return { reads: held.reads.filter(k => k !== key), timer };
     }
     return undefined;
+  }
+  // A rule's parts that read the clock as compared (not as !=), each with its key, the rest of the condition and
+  // whether the rest (or the other side) reads that reading too: of the rule's shape and its module alone, so made once
+  // a rule and module (OR-4881: every rule held again had been taken apart, and each comparison written out to be
+  // searched, as it was held).
+  private static readonly clocked = new WeakMap<Module, WeakMap<WorldRule, Reading[]>>();
+  private static readings(rule: WorldRule, world: World): Reading[] {
+    let by = this.clocked.get(world.module);
+    if (!by) { by = new WeakMap(); this.clocked.set(world.module, by); }
+    let readings = by.get(rule);
+    if (!readings) {
+      const parts = this.conjuncts(rule.when);
+      readings = parts.flatMap(part => {
+        const at = this.read(world, part);
+        if (!at || at.operator === '!=') { return []; }
+        const key = Stamps.key(at.call.name, 'clock'), rest = parts.filter(p => p !== part);
+        return [{ part, at, key, rest, rereads: this.reads(world, [...rest, at.other]).includes(key) }];
+      });
+      by.set(rule, readings);
+    }
+    return readings;
   }
   // Whether a rule held to the clock may hold now: its reading come to where it waits for one of its values.
   static due(timer: Timer | undefined, world: World): boolean {
