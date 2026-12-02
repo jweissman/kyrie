@@ -133,6 +133,9 @@ Feature: Paintings and portraits
     How: a commission (the corpus lacks the people, not a named person): a lizardfolk sheet of the callings, as the
       birdfolk's
     When: M23, art
+    Spec: test/features/character/a-portrait-of-ones-own-people.pin.test.ts
+    In: a portrait of one's own people
+    Test: paints whoever is met as one of their own people, of their calling and as they present
 
   Scenario: is the same for the same name, whatever the order of the paintings, and spread among them
     Spec: test/features/character/a-portrait-drawn-by-who-you-are.pin.test.ts
