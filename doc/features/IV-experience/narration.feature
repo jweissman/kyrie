@@ -373,3 +373,4 @@ Feature: Narration
     Status: open (1 Dec)
     How: a direction, with OR-6079
     When: gamma, Game
+
