@@ -8,10 +8,12 @@
 //   play.sh look            the page as it stands
 //   play.sh press <words>   press the control whose visible words these are (or begin, or contain, if only one does);
 //                           or #n, its mark in the last look (a plain digit is the page's own key: use key)
+//   play.sh hold <words>    press and hold it, as a control that asks to be held
 //   play.sh key <key>       press a key (Enter, Escape, m, 1…)
 //   play.sh shot            a screenshot; its path is said
 // Started by the lead, not the agent:
 //   bun scripts/cold-play/blind-page.ts <session folder> [--world iscoed] [--size 1280x800|390x844] [--brief <file>]
+//     [--render painted|spectrum]   (the painted page unasked; the Spectrum is the page's own default)
 // The folder gets about.txt (revision, world, viewport, when), the brief (as brief.md, with common.md beside it),
 // play.sh, and the turns the
 // session made (turns.txt). The runner waits for commands appended to in.txt and answers each in out.txt.
@@ -78,7 +80,7 @@ export class BlindPage {
     }).filter((l, i, all) => l !== all[i - 1]).join('\n');
   }
   // A control pressed by its visible words (exactly, else the one they begin, else the one they are in), or its number.
-  async press(what: string): Promise<string> {
+  async press(what: string, held = false): Promise<string> {
     // Matched against what is pressable now, not what the last look saw.
     await this.settle(); await this.look();
     const want = what.trim().toLowerCase(), byNumber = /^#\d+$/.test(want) ? Number(want.slice(1)) : undefined;
@@ -96,7 +98,9 @@ export class BlindPage {
     await this.page.evaluate(`window.blindControl(${n})?.scrollIntoView({ block: 'center' })`);
     const box = await this.box(n);
     if (!box) { return 'That control is no longer there.'; }
-    await this.page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    // Held as a player holds a control that asks it (its words say "hold"): down past the hold's time, then up.
+    await this.page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await this.page.mouse.down(); await this.page.waitForTimeout(held ? 1800 : 40); await this.page.mouse.up();
     await this.settle();
     return this.look();
   }
@@ -128,13 +132,14 @@ export class BlindPage {
     const [verb, ...rest] = line.trim().split(/\s+/), arg = rest.join(' ');
     if (verb === 'look') { return this.look(); }
     if (verb === 'press') { return this.press(arg); }
+    if (verb === 'hold') { return this.press(arg, true); }
     if (verb === 'key') { return this.key(arg); }
     if (verb === 'shot') { return this.shot(); }
-    return 'Say look, press <words>, key <key> or shot.';
+    return 'Say look, press <words>, hold <words>, key <key> or shot.';
   }
   static script(dir: string): string {
     return `#!/usr/bin/env bash
-# One command to the game; prints what the page shows after it. Commands: look | press <words> | key <key> | shot
+# One command to the game; prints what the page shows after it. Commands: look | press <words> | hold <words> | key <key> | shot
 dir="${dir}"
 count() { local c; c=$(grep -c '^@@ end' "$dir/out.txt" 2>/dev/null); echo "\${c:-0}"; }
 n=$(count)
@@ -153,6 +158,7 @@ echo "The game did not answer in three minutes."
   static async main(args: string[]): Promise<void> {
     const dir = resolve(args[0] ?? '/var/tmp/kyrie-cold/session'), opt = BlindPage.option.bind(null, args);
     const world = opt('world', 'iscoed'), [width, height] = opt('size', '1280x800').split('x').map(Number);
+    const render = opt('render', 'painted');
     mkdirSync(join(dir, 'shots'), { recursive: true });
     const site = join(dir, '.site');
     await SiteBuild.site(site, {});
@@ -164,7 +170,7 @@ echo "The game did not answer in three minutes."
       if (existsSync(common)) { copyFileSync(common, join(dir, 'common.md')); }
     }
     writeFileSync(join(dir, 'about.txt'), [`revision: ${SiteBuild.commit()}`, `world: ${world}`,
-      `viewport: ${width}x${height}${width! < 600 ? ' (touch)' : ''}`, `begun: ${new Date().toISOString()}`].join('\n') + '\n');
+      `viewport: ${width}x${height}${width! < 600 ? ' (touch)' : ''}`, `render: ${render}`, `begun: ${new Date().toISOString()}`].join('\n') + '\n');
     writeFileSync(join(dir, 'play.sh'), BlindPage.script(dir)); chmodSync(join(dir, 'play.sh'), 0o755);
     writeFileSync(join(dir, 'in.txt'), ''); writeFileSync(join(dir, 'out.txt'), '');
     const path = process.env.KYRIE_CHROMIUM;
@@ -172,7 +178,7 @@ echo "The game did not answer in three minutes."
     const page = await browser.newPage({ viewport: { width: width!, height: height! },
       ...width! < 600 ? { hasTouch: true } : {} });
     await page.addInitScript(inPage);
-    await page.goto(`${server.url}mono.html?world=${world}&render=painted`);
+    await page.goto(`${server.url}mono.html?world=${world}&render=${render}`);
     const blind = new BlindPage(page, dir);
     let done = 0;
     console.log(`Ready: ${dir}/play.sh look`);

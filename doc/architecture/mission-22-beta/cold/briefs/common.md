@@ -11,6 +11,7 @@ the folder you were given, and in it only:
   "(not now)" on one you cannot press yet. A digit drawn at a row's end is the page's own key for it.
 - `./play.sh press <words>`: press the control with those words (its whole words, or how they begin, or a part
   only it has), or press it by its `#n` from the last look (`press #3`).
+- `./play.sh hold <words>`: press a control and hold it down, as one that asks to be held.
 - `./play.sh key <key>`: press a key, as on a keyboard (Enter, Escape, a letter, a digit).
 - `./play.sh shot`: take a picture of the page; its path is said, and you may look at it.
 

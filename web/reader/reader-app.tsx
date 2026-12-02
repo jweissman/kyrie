@@ -313,10 +313,13 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     catch (error) { this.failed(error); } finally { this.arming = false; }
   }
   // Attention turned to a thing, or back from it to the place.
+  // Turned to by an act of the engine's (a thing collected by its row: "Collect the dead man's box"), the page turns
+  // once the act is answered, if the thing is still there (OR-7183): turned at the press, the thing's own page and its
+  // rows (Take, Back) had stood a moment under the hand while the act took it away, and then the place came back.
   private attend(choice: Choice, attention: Attention) {
-    this.setState({ examined: attention.kind === 'thing' ? attention.id : undefined, open: [], cursor: 0,
-      hovered: undefined, keyed: false });
-    if (choice.command) { void this.perform(choice, choice.label); }
+    const toward = attention.kind === 'thing' ? attention.id : undefined, later = !!toward && !!choice.command;
+    this.setState({ ...later ? {} : { examined: toward }, open: [], cursor: 0, hovered: undefined, keyed: false });
+    if (choice.command) { void this.perform(choice, choice.label, undefined, later ? toward : undefined); }
   }
   // What the page attends to: whom the engine's focus talks with (Frame.question), else the thing looked at, else the
   // place.
@@ -357,7 +360,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   }
   private readonly failed = (error: unknown) => { this.setState({ pending: undefined, error: Failure.said(error) }); };
   // hand: chosen by the player's hand, which the engine refuses as the act just done, again back to back, unless again.
-  private async perform(choice: Choice, said: string, hand?: { again: boolean }) {
+  // toward: the thing the act turns the page to, once answered (see attend).
+  private async perform(choice: Choice, said: string, hand?: { again: boolean }, toward?: string) {
     performance.mark('page:perform');
     // What the row asks of the engine (MenuModel.request): a journey set out on, or anything else.
     const frame = this.state.frame!, travel = MenuModel.travel(choice, frame), asked = MenuModel.request(choice.command!, hand);
@@ -382,7 +386,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       // Whom the company is talking with, and what was said, is the engine's (Frame.question): what is done from the
       // pack or the company page in the middle of a conversation is the session's to put aside (Focusing.after).
       // A thing looked at stays looked at while it is there and the company has not gone, nor done it from the pack.
-      const aside = this.state.view === 'pack' || this.state.view === 'company', thing = this.state.examined;
+      const aside = this.state.view === 'pack' || this.state.view === 'company', thing = toward ?? this.state.examined;
       const held = thing && !aside ? TalkLines.holds({ kind: 'thing', id: thing }, frame, next) : TalkLines.place;
       const attention = ReaderApp.attending({ frame: next, examined: held.kind === 'thing' ? held.id : undefined });
       const keeps = ReaderApp.keeps(this.state.exploring, frame, next);

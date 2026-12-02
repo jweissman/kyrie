@@ -1,5 +1,6 @@
 import { useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { PageFrame } from '../page-frame';
+import { HeldPlace } from '../held-place';
 import { CommitHold } from '../commit-hold';
 import { ZxPainting } from './zx-painting';
 import { ZxRows, type ZxRow } from './zx-rows';
@@ -145,15 +146,18 @@ export class ZxScreen {
     return rows.flatMap((r, y) => [...r].map((c, x) => c === '#' ? `M${x} ${y}h1v1h-1z` : '')).join('');
   }
   // The words: the title, the lines, the gauges and what the template lays out, and what is under way.
+  // While an act is answered its words stand in the lines' place, held at the height the words had (HeldPlace,
+  // OR-7183): set after them, the box had grown a line and the rows had moved under the still hand.
   private static Words({ parts, grid }: { parts: ZxParts; grid: ZxGrid }) {
-    const gauges = parts.gauges ?? [];
-    return <div className="zx-text" {...parts.field ? {} : PageFrame.slot('narrative')}>
+    const gauges = parts.gauges ?? [], at = useRef<HTMLDivElement>(null), busy = !!parts.busy?.trim();
+    HeldPlace.use(at, busy);
+    return <div className="zx-text" ref={at} {...parts.field ? {} : PageFrame.slot('narrative')}>
       {parts.title && <h1 className="zx-title">{parts.title}</h1>}
-      {parts.lines.map((l, i) => <p key={i} className={`zx-line${l.kind ? ` zx-k-${l.kind}` : ''}`}>
-        {l.sure && <span className="sure-mark zx-sure" role="img" aria-label="sure" />}{l.text}</p>)}
+      {busy ? <p className="zx-busy" role="status">{parts.busy}</p> : parts.lines.map((l, i) =>
+        <p key={i} className={`zx-line${l.kind ? ` zx-k-${l.kind}` : ''}`}>
+          {l.sure && <span className="sure-mark zx-sure" role="img" aria-label="sure" />}{l.text}</p>)}
       {gauges.length > 0 && <ZxScreen.Gauges gauges={gauges} phone={grid.phone} />}
       {parts.body}
-      {parts.busy && <p className="zx-busy" role="status">{parts.busy}</p>}
     </div>;
   }
   // The rows of the page shown, what stands under them, the line that says the lit row, and the keys. A row pressed
@@ -189,6 +193,12 @@ export class ZxScreen {
       watch.observe(el);
       return () => watch.disconnect();
     }, [grid.cell]);
+    // Measured again as each screen's words are laid out, before they are painted (OR-7183): left to the watch alone,
+    // a new screen's first frame stood on the last one's height, and its rows came a line or two off and jumped back.
+    useLayoutEffect(() => {
+      const el = inner.current;
+      if (el) { size(Math.max(3, Math.ceil((el.getBoundingClientRect().height - 0.5) / grid.cell))); }
+    });
     const h = Math.min(cells, place.most);
     return <section className="zx-box" data-region="box" style={{ left: `${place.left * grid.cell}px`,
       top: `${place.top * grid.cell}px`, width: `${place.width * grid.cell}px`, height: `${h * grid.cell}px` }}>
