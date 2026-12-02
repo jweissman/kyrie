@@ -56,4 +56,26 @@ describe('a lock whose key is in hand', () => {
     expect(held.some(l => /^Unlock the cellar door with the black key/.test(l))).toBe(true);
     expect(held.some(l => /^Put your shoulder|^Work the cellar door's lock/.test(l))).toBe(false);
   });
+  // Only a means that opens it is a key: a thing held for some other change of it (a pole to bring a cutting down on a
+  // wall it leaves barring still) hides nothing (the howe's face: test/bound-howe-week).
+  it('is offered to be forced where what is held only changes it without opening it', async () => {
+    const face = `
+      Place cut "the cutting" is room at 0, 0 outdoors.
+      Place hall "the hall" is room at 1, 0 underground 1 down.
+      Passage gap "the way through the face" is passage between cut and hall.
+      Thing wall "the face" on gap {
+        State thin blocking "The face rings when struck.".
+        State broken "The face is open.".
+        State buried blocking "The cutting has come down on the face.".
+        Change hurry "Break the last course of the face" from thin to broken needing brawn.
+        Change bury "Pull down the props across the face" from thin to buried needing cell_key.
+      }
+      Initially Assert state(wall, thin). Initially Give cell_key to party.
+      Company party "You" of 1 at cut.
+      Goal false.`;
+    const held = acts(await Tiny.start(face, { party, horizon: ['probing', 'belongings'] })).filter(a => !a.disabled)
+      .map(a => a.label);
+    expect(held.some(l => /^Break the last course/.test(l))).toBe(true);
+    expect(held.some(l => /^Pull down the props/.test(l))).toBe(true);
+  });
 });

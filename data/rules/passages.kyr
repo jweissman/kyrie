@@ -149,7 +149,10 @@ Module world_passages "Passages, obstacles and the condition of things" {
   // Exchange's cellar door was offered to the shoulder beside "Unlock the cellar door with the black key", the key in
   // hand (NP-19). What the company has in hand that is the thing's own way (byHand) is its unlocking, never forcing.
   Query byHand(a: group, c: change) means needs(c, ?k) and (holding(a, ?k) or carries(a, ?k)).
-  Query keyed(a: group, t: entity, o: condition) means changeOf(?u, t) and changeFrom(?u, o) and byHand(a, ?u).
+  // Only a means that opens it (its change leaves the thing barring nothing) is a key: a pole held to bring the
+  // cutting down on the howe's face had hidden the picks to break it (bound-howe-week).
+  Query keyed(a: group, t: entity, o: condition) means changeOf(?u, t) and changeFrom(?u, o) and byHand(a, ?u)
+    and changeTo(?u, ?r) and not blocksWhen(t, ?r).
   Query forcing(a: group, c: change, t: entity, o: condition) means needs(c, ?n) and blocksWhen(t, o)
     and not byHand(a, c) and (opens(a, t) or keyed(a, t, o)).
   Action change_thing(actor: group, how: change, thing: entity, origin: condition, result: condition) "{how}" {
