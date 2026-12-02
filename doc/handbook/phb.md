@@ -6647,6 +6647,224 @@ Used: Heal one ally for 1d4 (1–4).
 
 > A small plant with delicate blue flowers and thin stems. Gathered where it grows.
 
+#### Adder's Tongue
+
+*Kyr · consumable* · `item:adders_tongue_gathered`
+
+- Worth: 1
+
+Used: Heal one ally for 1d4 (1–4).
+
+> A small plant with a single, tongue-shaped leaf and a slender flower spike. Gathered where it grows.
+
+#### Agrimony
+
+*Kyr · gear* · `item:agrimony_gathered`
+
+- Worth: 1
+
+> A tall plant with serrated leaves and spikes of small yellow flowers. Gathered where it grows.
+
+#### Alkanet
+
+*Kyr · gear* · `item:alkanet_gathered`
+
+- Worth: 1
+
+> A plant with rough leaves and clusters of small blue flowers. Gathered where it grows.
+
+#### Aloe
+
+*Kyr · consumable* · `item:aloe_gathered`
+
+- Worth: 1
+
+Used: Heal one ally for 1d4 (1–4).
+
+> A succulent plant with thick, fleshy leaves and a tall flower spike. Gathered where it grows.
+
+#### Althea
+
+*Kyr · gear* · `item:althea_gathered`
+
+- Worth: 1
+
+> A plant with large, showy flowers, often in shades of pink or purple. Gathered where it grows.
+
+#### Alyssum
+
+*Kyr · gear* · `item:alyssum_gathered`
+
+- Worth: 1
+
+> A low-growing plant with small, fragrant flowers, often white or purple. Gathered where it grows.
+
+#### Banana
+
+*Kyr · gear* · `item:banana_gathered`
+
+- Worth: 1
+
+> A tall plant with large, elongated leaves and clusters of yellow fruit. Gathered where it grows.
+
+#### Barley
+
+*Kyr · consumable* · `item:barley_gathered`
+
+- Worth: 1
+
+Used: Heal one ally for 1d4 (1–4).
+
+> A cereal plant with long, slender stalks and golden grain heads. Gathered where it grows.
+
+#### Bedstraw
+
+*Kyr · gear* · `item:bedstraw_gathered`
+
+- Worth: 1
+
+> A low-growing plant with small, star-shaped flowers and slender stems. Gathered where it grows.
+
+#### Beech
+
+*Kyr · gear* · `item:beech_gathered`
+
+- Worth: 1
+
+> A large deciduous tree with smooth gray bark and broad, spreading branches. Gathered where it grows.
+
+#### Bergamot
+
+*Kyr · gear* · `item:bergamot_gathered`
+
+- Worth: 1
+
+> A fragrant herb with clusters of purple flowers and aromatic leaves. Gathered where it grows.
+
+#### Bishopwort
+
+*Kyr · gear* · `item:bishopwort_gathered`
+
+- Worth: 1
+
+> A tall herb with clusters of small, bell-shaped flowers and broad leaves. Gathered where it grows.
+
+#### Birch
+
+*Kyr · gear* · `item:birch_gathered`
+
+- Worth: 1
+
+> A slender deciduous tree with white bark and delicate leaves. Gathered where it grows.
+
+#### Bistort
+
+*Kyr · gear* · `item:bistort_gathered`
+
+- Worth: 1
+
+> A perennial herb with spikes of pink flowers and lance-shaped leaves. Gathered where it grows.
+
+#### Blackberry
+
+*Kyr · consumable* · `item:blackberry_gathered`
+
+- Worth: 1
+
+Used: Heal one ally for 1d4 (1–4).
+
+> A thorny shrub with dark green leaves and clusters of black berries. Gathered where it grows.
+
+#### Bleeding Heart
+
+*Kyr · gear* · `item:bleeding_heart_gathered`
+
+- Worth: 1
+
+> A perennial plant with heart-shaped pink flowers that dangle from arching stems. Gathered where it grows.
+
+#### Vervain
+
+*Kyr · gear* · `item:vervain_gathered`
+
+- Worth: 1
+
+> A wiry, branching stem with sparse lobed leaves and thin spikes of tiny lilac flowers. Gathered where it grows.
+
+#### Mugwort
+
+*Kyr · gear* · `item:mugwort_gathered`
+
+- Worth: 1
+
+> A tall, grey-backed plant with deeply cut leaves, silver beneath, and dull reddish flower heads. Gathered where it grows.
+
+#### Rowan
+
+*Kyr · gear* · `item:rowan_berries`
+
+- Worth: 1
+
+> A slender mountain tree with feathered leaves and heavy clusters of scarlet berries. Gathered where it grows.
+
+#### Angelica
+
+*Kyr · consumable* · `item:angelica_root`
+
+- Worth: 1
+
+Used: Heal one ally for 1d4 (1–4).
+
+> A towering hollow-stemmed plant with broad leaves and great round heads of green-white flowers. Gathered where it grows.
+
+#### Eryngo
+
+*Kyr · gear* · `item:eryngo_root`
+
+- Worth: 1
+
+> A spiny blue-grey sea holly with thistle-like flower heads the colour of steel. Gathered where it grows.
+
+#### Moneywort
+
+*Kyr · gear* · `item:moneywort_gathered`
+
+- Worth: 1
+
+> A creeping plant of round, coin-sized leaves and small cupped yellow flowers. Gathered where it grows.
+
+#### Poke
+
+*Kyr · gear* · `item:poke_berries`
+
+- Worth: 1
+
+> A tall plant with large leaves and clusters of dark purple berries. Gathered where it grows.
+
+#### Pomegranate
+
+*Kyr · gear* · `item:pomegranate_fruit`
+
+- Worth: 1
+
+> A small tree with glossy leaves and large, round red fruits. Gathered where it grows.
+
+#### Poplar
+
+*Kyr · gear* · `item:poplar_bark`
+
+- Worth: 1
+
+> A tall tree with triangular leaves that tremble in the wind. Gathered where it grows.
+
+#### Pimpernel
+
+*Kyr · gear* · `item:pimpernel_gathered`
+
+- Worth: 1
+
+> A low-growing plant with small, star-shaped red or blue flowers. Gathered where it grows.
+
 #### Minor Potion of Healing
 
 *Faithful · consumable* · `item:healingdraught`
