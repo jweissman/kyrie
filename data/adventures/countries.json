@@ -2058,7 +2058,7 @@
     "seen": "A carter on {heart} has a crate of grey glass jars, each with a cold glow at the bottom. The crate is stencilled: OSTREL MOONLIGHT, UNSOLD.",
     "ask": "priest",
     "about": "the moonlight jars",
-    "says": "'Ostrel moonlight,' says {who}. 'The netters on Ostrel Mere cast for it at the full, and our lamps burn it. This month one of them netted a whale by its face in the water, and the whale hangs over the village and will not go.'",
+    "says": "'Ostrel moonlight,' says {who}. 'One of the netters on Ostrel Mere has caught a whale by its face in the water. It hangs over the village and will not go.'",
     "aim": "Go east to Ostrel, on the mere, where the whale hangs."
    }
   },
@@ -2093,7 +2093,7 @@
     "seen": "A carter on {heart} is selling a cask of perry cheap. Chalked on it: FOR THE PAUNCEFOOT WEDDING, IF THE SPAN HOLDS.",
     "ask": "innkeeper",
     "about": "the wedding perry",
-    "says": "'Gorsedown perry,' says {who}. 'There is a wedding over the Skirl, and the only way across is a bridge the cantor sings up out of the wind. This year it came up thin, and the carter would not wait to see it.'",
+    "says": "'Gorsedown perry,' says {who}. 'There is a wedding over the Skirl. The only bridge is one the cantor sings up out of the wind, and this year it came up thin.'",
     "aim": "Go south to Gorsedown, on the lip of the Skirl."
    }
   }

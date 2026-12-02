@@ -101,7 +101,7 @@ Module whaleface "A Face for the Whale" {
     Result "You stand up in the boat and say it plainly: it steers by its own face, and the face is on the water, and every wish will ripple it. A silence goes along the bank, and then a woman puts her candle out in the water-jar, and then everyone does. They stand and look up with their lights dark.".
     Otherwise "They cheer you. It is a very warm cheer, and they have not understood.".
   }
-  Action carys_calls(actor: group) "Let Carys tell the landing what a ripple would do" {
+  Action carys_calls(actor: group) "Let Carys tell the landing to keep the water still" {
     Requires able(actor) and company(actor) and at(actor, lenn_cross) and towing(actor) and not crowdHeld(actor) and following(carys, actor) and carysResolved(actor).
     Time 0.
     On success { Assert crowdHeld(actor). }

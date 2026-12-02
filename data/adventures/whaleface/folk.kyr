@@ -70,7 +70,7 @@ Module whaleface "A Face for the Whale" {
     Says "'Pearl,' says Mererid, after a moment. 'Wet pearl. My mother said the calf was the colour of a candle with the lamp behind it.' She is smiling at the window. 'You are the first to say it like a thing one would put on a table.'".
     On discuss { Assert descColour(actor). Increase described() by 1. }
   }
-  Topic mer_face with mererid "Tell her it hangs with its head down, looking at the water, like someone who has dropped something" answering mer_asks when true {
+  Topic mer_face with mererid "Tell her it hangs head down over the water, as if it had dropped a ring" answering mer_asks when true {
     Says "Mererid laughs, once, a short dry sound. 'Dropped. Yes.' She stops laughing. 'Yes. It has, hasn't it.' Her hands move on the table, as if finding a mesh. 'Carys looks at that face. Did you know? She thinks it is the only one that isn't sorry.' She had not meant to say it aloud.".
     On discuss { Assert descFace(actor). Increase described() by 1. Assert knows(actor, carys_fear_known). }
   }
@@ -78,19 +78,19 @@ Module whaleface "A Face for the Whale" {
     Says "'Eleven breaths,' says Mererid at once. 'And a gap. Yes. I have that in the table, but not the gap. What is the gap?' When you say you think it is the length of an answer, she does not move at all. 'Then nobody has answered,' she says. 'Poor thing. It is calling a long way off, and there has been nobody to say here.'".
     On discuss { Assert descSong(actor). Increase described() by 1. Assert knows(actor, gap_known). }
   }
-  Topic mer_big with mererid "Tell her how big it is" answering mer_asks when true {
+  Topic mer_big with mererid "Tell her it is two hundred paces long" answering mer_asks when true {
     Says "'Two hundred paces,' says Mererid, in your voice, quite accurately. 'Yes. I have been told. I asked what it was.' She does not seem angry. She seems to be giving you another chance, which is worse.".
     On discuss { Assert descBig(actor). }
   }
-  Topic mer_more_colour with mererid "Tell Mererid what colour it is" when wantsPicture(party) and not descColour(party) and described() >= 1 once {
+  Topic mer_more_colour with mererid "Tell Mererid it is the colour of the inside of a shell" when wantsPicture(party) and not descColour(party) and described() >= 1 once {
     Says "'Pearl,' says Mererid. 'Wet pearl.' She tries it again, as one tries a stair. 'Yes. I will have that.'".
     On discuss { Assert descColour(actor). Increase described() by 1. }
   }
-  Topic mer_more_face with mererid "Tell Mererid how it hangs" when wantsPicture(party) and not descFace(party) and described() >= 1 once {
+  Topic mer_more_face with mererid "Tell Mererid it hangs head down over the water" when wantsPicture(party) and not descFace(party) and described() >= 1 once {
     Says "'Head down, looking at the water,' says Mererid. 'Like a woman who has dropped her ring.' She is quiet. 'Say that again. I would like to say it to Carys.'".
     On discuss { Assert descFace(actor). Increase described() by 1. Assert knows(actor, carys_fear_known). }
   }
-  Topic mer_more_song with mererid "Tell Mererid what it sings" when wantsPicture(party) and knows(party, song_known) and not descSong(party) and described() >= 1 once {
+  Topic mer_more_song with mererid "Tell Mererid of its eleven breaths and the silence after" when wantsPicture(party) and knows(party, song_known) and not descSong(party) and described() >= 1 once {
     Says "'Eleven breaths and a gap,' says Mererid. 'I knew it was a call. It has been calling since the night, and there has been no one to answer it.'".
     On discuss { Assert descSong(actor). Increase described() by 1. Assert knows(actor, gap_known). }
   }
@@ -98,7 +98,7 @@ Module whaleface "A Face for the Whale" {
     Says "'I have not been out on the mere since my eyes went,' says Mererid. 'The one who says where the net stands on the sands must not be looking at it.' She gets up. It takes some time, and nobody helps, which is how she wants it. 'Eight o'clock, and a shawl. Do not let them put me in the middle.'".
     On discuss { Assert following(mererid, actor). }
   }
-  Topic mer_nudge with mererid "Tell Mererid what Carys sees when she looks into the water" when knows(party, carys_fear_known) and not mererWillSpeak(party) once {
+  Topic mer_nudge with mererid "Tell Mererid that Carys will not look at her own face" when knows(party, carys_fear_known) and not mererWillSpeak(party) once {
     Says "Mererid says nothing for a long while. 'Ah,' she says. 'Well.' She picks up a needle she is not using. 'Put us in a boat together, when it is dark. I will say what I have to say where nobody can leave.'".
     On discuss { Assert mererWillSpeak(actor). }
   }
@@ -119,7 +119,7 @@ Module whaleface "A Face for the Whale" {
     On discuss { Assert knows(actor, winter_known). }
   }
   Discovery winter_known "Ostrel has forty households to feed from a store for ten, and the wholesaler takes no more of its moon-jars.".
-  Topic rhodri_mer with rhodri "Tell Rhodri what Mererid says would happen on the green" when knows(party, haul_known) and not rhodriYields(party) and not rhodriHeard(party) once {
+  Topic rhodri_mer with rhodri "Tell Rhodri a whale hauled to the green will never rise" when knows(party, haul_known) and not rhodriYields(party) and not rhodriHeard(party) once {
     Says "The crew look at their boots. 'A month,' says Rhodri slowly. 'She has been right about everything but the weather.' He wipes his face. 'And what would you have me do? Eat the moon?'".
     On discuss { Assert rhodriHeard(actor). }
   }
@@ -176,7 +176,7 @@ Module whaleface "A Face for the Whale" {
     Says "'Everything!' Tippet spins on her spindle. 'The Prince's cattle! The Prince blows cold, you know: it is his weather. He has blown cold two hundred years over a girl. The cattle are his, and one of them is *in Ostrel*, with a *net on*. Behind it comes a front out of the north, the cattle's own weather. It comes down the mere at ten tonight and lays it on its side till four.' She stops for breath she does not have. 'That is the news. I am sorry it is not better.'".
     On discuss { Assert knows(actor, squall_known). }
   }
-  Topic tip_plan with tippet "Tell Tippet what you mean to do" when knows(party, walk_known) and not wordNorth(party) once {
+  Topic tip_plan with tippet "Tell Tippet you mean to walk the whale to the Sheen" when knows(party, walk_known) and not wordNorth(party) once {
     Says "'You are going to *walk* it?' Tippet goes round three times and has to be stopped by the wind. 'With boats! Down the Lenn! Oh, that is the best news I have ever had! I will tell it to everyone. The north wind will have it from me, and the Prince from the wind. If there are any more of the cattle, they will hear.'".
     On discuss { Assert wordNorth(actor). }
   }
@@ -211,7 +211,7 @@ Module whaleface "A Face for the Whale" {
     On success { Assert olwenSaw(actor). Assert state(sluice, raised). }
     Result "The boats ease the line over the weir-pool, and the whale comes with it, level, silent, until its belly is a roof over the yard. Olwen Tarbolt stands in her own gate. She puts her head back. She does not say anything for so long that the wheel seems to stop. Then she unfolds her arms, and walks, as quickly as she has ever walked, not out of the yard but to the sluice-windlass, and turns it with both hands, crying, and does not once look away.".
   }
-  Rule smash_costs when state(sluice, raised) and not olwenSaw(party) and not olwenCrossed(party) once says "The sluice goes up with a bang and the run below it boils for a minute. Across the weir-pool something moves in the face of the whale, and it flinches. From the mill door, without turning her head, Olwen says, 'That was a chain I had since I was nine.'" {
+  Rule smash_costs when state(sluice, raised) and not olwenSaw(party) once says "The sluice goes up with a bang and the run below it boils for a minute. Across the weir-pool something moves in the face of the whale, and it flinches. From the mill door, without turning her head, Olwen says, 'That was a chain I had since I was nine.'" {
     Assert olwenCrossed(party). Increase sag() by 1.
   }
 }

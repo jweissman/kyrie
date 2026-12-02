@@ -101,7 +101,7 @@ Module skirl "The Skirl" {
     Says "'Wat.' Haldo does not look up. 'He was a good hand with a rope. He would go in under the cliff where the wind goes in. He would listen there, and hum what he heard. The Cantor said it was a flat and wanted it stopped. Nine years ago at midsummer he paid his penny for the crossing. He was in the middle of it, humming, when the Span gave. Why does a man pay a penny for a bridge and stop in the middle to hum?' He winds the rope. 'The cliff foot is that way. He is not there. But it is where he went.'".
     On discuss { Assert knows(actor, wat_hum). }
   }
-  Topic ha_hesper with haldo "Tell Haldo what Gwenllian said of the day Wat fell" when hesperConfessed(actor) once {
+  Topic ha_hesper with haldo "Tell Haldo that Wat's humming held the Span" when hesperConfessed(actor) once {
     Says "Haldo does not say anything for a long time. The river does it for him. 'He was humming it,' he says finally. 'And it held.' He gets up and goes to the edge of the stage, and stands with his back to you. 'Go and sing it, then. I'll not come to hear.'".
     On discuss { Assert haldoTold(actor). }
   }

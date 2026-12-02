@@ -9,7 +9,7 @@
     "Ask Mererid what else can be done",
     "Ask Mererid about the last time",
     "Tell her it is the colour of the inside of a shell",
-    "Tell Mererid how it hangs",
+    "Tell Mererid it hangs head down over the water",
     "Ask Mererid to take the lead boat",
     "Out to the Ostrel quay"
   ],
@@ -20,12 +20,12 @@
     "To the Ostrel quay"
   ],
   "rhodri": [
-    "Tell Rhodri what Mererid says would happen on the green",
+    "Tell Rhodri a whale hauled to the green will never rise",
     "Tell Rhodri a whale walked home leaves a jar"
   ],
   "tippet": [
     "Ask Tippet what the sky is saying",
-    "Tell Tippet what you mean to do",
+    "Tell Tippet you mean to walk the whale to the Sheen",
     "Ask Tippet to sit on the tail of the front"
   ],
   "carys": [
@@ -34,7 +34,7 @@
     "Ask Carys what she sees when she looks into the water",
     "Tell her it was her cast, and hers to undo",
     "Ask Carys to take the line in the lead boat",
-    "Tell Mererid what Carys sees when she looks into the water"
+    "Tell Mererid that Carys will not look at her own face"
   ],
   "walk": [
     "Wait until dark",
