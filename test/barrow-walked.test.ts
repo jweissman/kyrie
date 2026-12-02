@@ -98,7 +98,7 @@ class Walk {
 }
 // What the company fights on the way down: the hall of the bones' keeper and the long gallery's last (most rooms of
 // a deep site hold someone since OR-1234), never the long passage, the way in, secure since OR-7113 (its dead had been
-// fought there; they keep the light-box off the way, and what else is fought before the halls is the dice's).
+// fought there; they keep the recess off the way, and what else is fought before the halls is the dice's).
 const down = [`${halls}_bone_hall`, `${halls}_gallery`];
 const wentDown = (fought: string[]) => {
   expect(fought).not.toContain('region__w8_barrow_passage');
