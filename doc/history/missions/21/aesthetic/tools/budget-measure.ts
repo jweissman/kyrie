@@ -2,7 +2,7 @@
 // place and every room of the first town, in a1 and kahitude): sentences before and after, what is held, and how many
 // held lines carry a clue (an observation that teaches, or is about someone or something, or has an aspect), which the
 // budget must never hide. Run from the repository: bun doc/architecture/mission-21/aesthetic/tools/budget-measure.ts
-import { DrawnWorld } from '../../../../../src/world/drawn-world';
+import { DrawnWorld } from '../../../../../src/composition/drawn-world';
 import { NodeBundleSource } from '../../../../../src/campaign/node-bundle-source';
 import { ScreenModel } from '../../../../../src/ui/screen-model';
 import { Narrator } from '../../../../../src/presentation/narrator';

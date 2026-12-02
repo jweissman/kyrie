@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PendingPlacements } from '../src/campaign/pending-placements';
 import { Creation } from '../web/engine/creation';
-import { DrawnWorld } from '../src/world/drawn-world';
+import { DrawnWorld } from '../src/composition/drawn-world';
 import { PlaySession } from '../src/session/play-session';
 import { LazyProof } from './support/lazy-proof';
 

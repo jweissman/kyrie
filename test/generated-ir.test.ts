@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/world/drawn-world';
+import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleSource, ModuleParser, ModuleCompiler, ModuleWriter, type Module } from 'kyr-lang';
 import { RuntimeCapabilities } from '../src/campaign/runtime-capabilities';

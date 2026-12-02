@@ -23,8 +23,9 @@ export class Layers {
   static of(path: string): Layer | undefined {
     if (path.startsWith('packages/kyr-lang/src/')) { return 'lang'; }
     // The handbooks are a client of the installed catalogs: static reference and audit pages, not setting data. A drawn
-    // world's assembly is likewise a composition helper: it owns the hand-off from a setting to a play session.
-    if (path.startsWith('src/handbook/') || path === 'src/world/drawn-world.ts') { return 'client'; }
+    // world's assembly is likewise a composition helper (src/composition): it owns the hand-off from a setting to a
+    // play session, and only the clients import it.
+    if (/^src\/(handbook|composition)\//.test(path)) { return 'client'; }
     // The registry is the setting's too: the pipeline that makes Orsino's corpus into the setting's catalog, read by
     // the handbook, the world and the clients, the runtime reading only the files it writes (MT-16).
     if (/^src\/(world|canon|paintings|registry)\//.test(path)

@@ -14,7 +14,6 @@ class Layers {
   };
   static readonly debt = [
     'campaign/module-bundle.ts -> world/compose/composition',
-    'world/drawn-world.ts -> session/play-session',
   ];
   static crossings(): string[] {
     const out: string[] = [], imports = /^import\s+(?!type\b)[^;]*?from\s+'(\.[^']+)'/gm;

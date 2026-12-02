@@ -5,7 +5,7 @@ import type { CampaignSave } from '../campaign/campaign';
 import { Frontier } from '../world/frontier';
 import { FreshSeeds } from '../world/fresh-seeds';
 import { FirstChoice } from '../creation/first-choice';
-import { DrawnWorld } from '../world/drawn-world';
+import { DrawnWorld } from '../composition/drawn-world';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import type { Kept } from '../creation/first-choice';
 import { OpeningPages, type EnginePage, type PageAct } from '../creation/opening-pages';

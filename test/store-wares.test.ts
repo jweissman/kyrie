@@ -2,7 +2,7 @@ import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
 import { TalkWay } from './support/talk-way';
 import { RunnerOffer } from '../src/cli/runner-offer';
-import { DrawnWorld } from '../src/world/drawn-world';
+import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { Carriers } from '../src/ui/carriers';
