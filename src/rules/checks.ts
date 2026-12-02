@@ -1,7 +1,7 @@
 import { Expressions } from './expressions';
 import { RandomStreams } from './random-streams';
 import { PartyCapabilities } from './party-capabilities';
-import { Ontology } from './ontology';
+import { CharacterFacts } from './character-facts';
 import type { ItemCatalog } from '../item-catalog';
 import type { Attribute, Creature } from '../creature';
 import type { CombatEvent } from '../model';
@@ -24,7 +24,7 @@ export type Odds = 'sure' | 'likely' | 'even' | 'unlikely' | 'beyond';
 export class Checks {
   // The quality each skill rests on, as the catalog says (skills.json's `rests`), and keen eyes, which no one learns,
   // on wisdom. A new skill had been written in four shared places, one of them here (Wapshott's Circus, WPC-X03).
-  private static get skills() { return Ontology.given.skills(); }
+  private static get skills() { return CharacterFacts.given.skills(); }
   static get qualities(): Record<string, Attribute> {
     return this.rested ??= { perception: 'wisdom', ...Object.fromEntries(
       Object.entries(this.skills).flatMap(([id, s]) => s.rests ? [[id, s.rests]] : [])) };

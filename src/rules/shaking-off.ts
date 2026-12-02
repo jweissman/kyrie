@@ -15,12 +15,12 @@ export class ShakingOff {
     if (!held) { return; }
     held.again = { kind: effect.save.kind,
       difficulty: context.expressions.amount(effect.save.difficulty,
-        actor ? Effecting.engine.context(actor, context.castingLevel) : {}) };
+        actor ? Effecting.given.context(actor, context.castingLevel) : {}) };
   }
   static tick(holder: Fighter, context: EffectContext) {
     for (const s of holder.statuses.filter(s => s.again && holder.hp > 0)) {
-      if (Effecting.engine.save(holder, s.again!.kind, s.again!.difficulty, context)) { s.remaining = 0; }
+      if (Effecting.given.save(holder, s.again!.kind, s.again!.difficulty, context)) { s.remaining = 0; }
     }
-    Effecting.engine.expire(holder, s => !!s.again && s.remaining <= 0, context);
+    Effecting.given.expire(holder, s => !!s.again && s.remaining <= 0, context);
   }
 }

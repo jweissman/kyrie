@@ -1,4 +1,4 @@
-import { Ontology } from './ontology';
+import { Identities } from './identities';
 import { Traits } from '../ports/traits';
 import type { Bonuses, Perk, Triggers } from './catalog-schema';
 
@@ -10,7 +10,7 @@ export interface PerkContext {
 // they give beyond modifiers: triggers (on a kill, on a level) and standing bonuses (longer statuses, more gold).
 export class Perks {
   static of(traits: string[] | undefined, at: PerkContext = {}): Perk[] {
-    return [...new Set(traits ?? [])].flatMap(id => Traits.of(Ontology.given.resolve('traits', id))?.perks ?? [])
+    return [...new Set(traits ?? [])].flatMap(id => Traits.of(Identities.given.resolve('traits', id))?.perks ?? [])
       .filter(p => !(p.environment || p.weapon || p.armor) || Perks.holds(p, at));
   }
   // Whether a conditional perk holds: its environment is where the holder is; its weapon is the kind wielded (Orsino

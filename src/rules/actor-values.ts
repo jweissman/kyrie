@@ -1,4 +1,5 @@
-import { Ontology } from './ontology';
+import { CharacterFacts } from './character-facts';
+import { Identities } from './identities';
 import { Callings } from '../ports/callings';
 import { CastingLevel } from './casting-level';
 import type { Attribute } from './catalog-schema';
@@ -14,7 +15,7 @@ export class ActorValues {
   static readonly attributes: Attribute[] = [
     'strength', 'dexterity', 'intelligence', 'wisdom', 'constitution', 'charisma',
   ];
-  static hitDice(actor: Fighter): number { return Ontology.given.hitDice(actor); }
+  static hitDice(actor: Fighter): number { return CharacterFacts.given.hitDice(actor); }
   static of(actor: Fighter, bonusSpellDC: number): Record<string, number> {
     const hitDice = this.hitDice(actor);
     return { strength: actor.strength, dexterity: actor.dexterity, intelligence: actor.intelligence,
@@ -23,6 +24,6 @@ export class ActorValues {
       castingScore: actor[this.castsWith(actor.classId)], bonusSpellDC };
   }
   static castsWith(classId: string | undefined): Attribute {
-    return (classId ? Callings.of(Ontology.given.resolve('classes', classId))?.spellcasting?.attribute : undefined) ?? 'charisma';
+    return (classId ? Callings.of(Identities.given.resolve('classes', classId))?.spellcasting?.attribute : undefined) ?? 'charisma';
   }
 }

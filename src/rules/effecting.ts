@@ -1,4 +1,5 @@
 import type { Effect } from 'kyr-lang';
+import { Port } from './port';
 import type { EffectContext } from '../effect-context';
 import type { Fighter } from '../model';
 import type { Condition } from './catalog-schema';
@@ -23,13 +24,5 @@ export interface EffectEngine {
   // A condition by its id (unknown, it throws).
   status(id: string): Condition;
 }
-export class Effecting {
-  private static given?: EffectEngine;
-  static provide(engine: EffectEngine): void { this.given = engine; }
-  static get engine(): EffectEngine {
-    if (!this.given) {
-      throw new Error('The rules were asked to resolve an effect before the resolver gave itself: import src/effects');
-    }
-    return this.given;
-  }
-}
+export const Effecting = new Port<EffectEngine>('the effect resolver', 'import src/effects, which gives itself as it '
+  + 'loads');

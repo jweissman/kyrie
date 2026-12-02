@@ -1,4 +1,5 @@
-import { Ontology } from './ontology';
+import { CharacterFacts } from './character-facts';
+import { Identities } from './identities';
 import { Traits } from '../ports/traits';
 import { Callings } from '../ports/callings';
 import { Conditions } from '../ports/conditions';
@@ -123,12 +124,12 @@ export class PartyCapabilities {
   }
   // The skills a member's background and profession teach (Overlays.skills): each the setting has, its skills.
   static taught(c: { backgroundId?: string; professionId?: string }): string[] {
-    return [c.backgroundId, c.professionId].flatMap(id => (id && Ontology.given.background(id)?.skills) || []);
+    return [c.backgroundId, c.professionId].flatMap(id => (id && CharacterFacts.given.background(id)?.skills) || []);
   }
   static gifted(id: string, c: Pick<Creature, 'traits'>): boolean { return this.gifts(c).includes(id); }
   // The skills a member's traits bring.
   private static gifts(c: Pick<Creature, 'traits'>): string[] {
-    return (c.traits ?? []).flatMap(t => Traits.of(Ontology.given.resolve('traits', t))?.skills ?? []);
+    return (c.traits ?? []).flatMap(t => Traits.of(Identities.given.resolve('traits', t))?.skills ?? []);
   }
   // A condition that brings what it grants though its holder has fallen (a conjured light).
   private static unheld(id: string, c: Creature): boolean {

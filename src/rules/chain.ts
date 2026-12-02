@@ -17,7 +17,7 @@ export class Chain {
     by: { actor: Fighter; context: EffectContext; expressions: Expressions }): Fighter[] {
     if (!effect.chain || !aimed.length) { return aimed; }
     const { actor, context, expressions } = by;
-    const values = Effecting.engine.context(actor, context.castingLevel);
+    const values = Effecting.given.context(actor, context.castingLevel);
     const leaps = Math.max(0, expressions.amount(effect.chain.count, values));
     const others = Targeting.candidates('enemies', actor, context.fighters)
       .filter(f => f.hp > 0 && f.id !== aimed[0]!.id);

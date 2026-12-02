@@ -31,6 +31,6 @@ export class HitDicePool {
       .length);
   }
   private static proof(effect: Pick<Effect, 'save'>, f: Fighter): boolean {
-    return !!effect.save?.kind && Effecting.engine.immune(f, effect.save.kind);
+    return !!effect.save?.kind && Effecting.given.immune(f, effect.save.kind);
   }
 }
