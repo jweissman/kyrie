@@ -9,7 +9,8 @@
 // awaited, as a player reading the map gives it time to).
 // --lives=N: each crossing made by N lives one after another in the process, the later ones finding what the first
 // parsed and compiled kept. --one-by-one: a crossing's modules each projected and settled as it comes
-// (Frontier.oneByOne), as before they were joined as one batch.
+// (Frontier.oneByOne), as before they were joined as one batch. Each crossing says the heap after it, collected, with
+// its life still held (what a crossing keeps: no composed world cached, the 40 MB lesson of OR-5320).
 //   bun scripts/performance/crossing-profile.ts [--asked|--unasked] [--gate|--beyond] [--lives=N] [--one-by-one]
 import { EngineHost } from '../../web/engine/engine-host';
 import { Costs, type Stage } from '../../src/costs';
@@ -31,10 +32,12 @@ import { PendingPlacements } from '../../src/campaign/pending-placements';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { Frontier } from '../../src/world/frontier';
 import type { PlaySession } from '../../src/session/play-session';
+import { heapStats } from 'bun:jsc';
 
 type Fn = (...a: unknown[]) => unknown;
 interface Layer { on: object; method: string; name: string }
-export interface Crossing { name: string; ms: number; parts: Map<string, number>; counts: Map<string, number>;
+export interface Crossing { name: string; ms: number; heap?: number; parts: Map<string, number>;
+  counts: Map<string, number>;
   installs: [string, number][];
   stages: Partial<Record<Stage, { n: number; ms: number }>> }
 
@@ -125,12 +128,13 @@ export class CrossingProfile {
     } finally { this.current = undefined; }
     c.ms = performance.now() - began;
     CrossingProfile.crossingMarker(20);
+    Bun.gc(true); c.heap = heapStats().heapSize;
     const since = Costs.since(mark);
     for (const s of CrossingProfile.stages) { if (since[s]) { c.stages[s] = { n: since[s].n, ms: since[s].ms }; } }
     return c;
   }
   static report(c: Crossing): string[] {
-    return [`${c.name}: ${c.ms.toFixed(0)} ms`,
+    return [`${c.name}: ${c.ms.toFixed(0)} ms${c.heap ? `, the heap after ${(c.heap / 1048576).toFixed(1)} MB` : ''}`,
       ...this.layers.map(l => [l.name, c.parts.get(l.name), c.counts.get(l.name)] as const)
         .filter(([, ms]) => ms !== undefined)
         .map(([n, ms, k]) => `  ${n.padEnd(46)} ${ms!.toFixed(0).padStart(6)} ms  ×${k}`),

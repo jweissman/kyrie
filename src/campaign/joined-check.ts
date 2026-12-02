@@ -1,4 +1,4 @@
-import { ModuleCompiler, Discovery, type Module, type World } from 'kyr-lang';
+import { ModuleCompiler, Discovery, CheckedActions, type Entity, type Module, type World } from 'kyr-lang';
 import { RuntimeCapabilities } from './runtime-capabilities';
 
 type Listed = 'entities' | 'kinds' | 'relations' | 'measures' | 'queries' | 'rules' | 'observations' | 'objectives'
@@ -27,17 +27,26 @@ export class JoinedCheck {
   }
   // A copy of a module checked (a campaign forked) is checked: what is checked is what it declares.
   static copied(from: Module, to: Module): Module { if (this.checked.has(from)) { this.checked.add(to); } return to; }
-  static check(module: Module, world: World) {
+  // index: the module's entities by id, kept with them as they were joined (KeyedList), each id once.
+  static check(module: Module, world: World, index?: ReadonlyMap<string, Entity>) {
     let since = this.bases.get(module);
     while (since && !this.checked.has(since)) { since = this.bases.get(since); }
-    const joined = since && this.since(module, since);
-    if (joined) { this.joinedOnly(module, since!, joined, world); } else { this.whole(module, world); }
+    const joined = since && !CheckedActions.oracle && this.since(module, since);
+    if (!joined) { this.whole(module, world); } else {
+      this.joinedOnly(module, since!, joined, { world, index: index ?? new Map(module.entities.map(e => [e.id, e])) });
+    }
     this.checked.add(module); this.bases.delete(module);
   }
   static whole(module: Module, world: World) {
     this.counts.whole++; this.counts.read += this.size(module);
     new ModuleCompiler(RuntimeCapabilities.signatures, true).validate(module);
     Discovery.validate(module, world);
+    this.settled(module);
+  }
+  // Its copies' originals let go, checked (CheckedActions.derived).
+  private static settled(m: Module) {
+    CheckedActions.settled(m.actions); CheckedActions.settled(m.rules ?? []);
+    CheckedActions.settled(m.observations ?? []);
   }
   // What each list of the module adds to the one checked: undefined where the one checked is not where it begins.
   private static since(module: Module, base: Module): Partial<Record<Listed, unknown[]>> | undefined {
@@ -50,7 +59,8 @@ export class JoinedCheck {
     }
     return out;
   }
-  private static joinedOnly(module: Module, base: Module, added: Partial<Record<Listed, unknown[]>>, world: World) {
+  private static joinedOnly(module: Module, base: Module, added: Partial<Record<Listed, unknown[]>>,
+    { world, index }: { world: World; index: ReadonlyMap<string, Entity> }) {
     const seen = Object.fromEntries(Object.entries(module.seen ?? {}).filter(([id, p]) => base.seen?.[id] !== p));
     const part = { ...module, initial: added.initial, actions: added.actions, rules: added.rules,
       observations: added.observations, objectives: added.objectives, pursuits: added.pursuits,
@@ -64,17 +74,23 @@ export class JoinedCheck {
     const pursued = new Set((base.pursuits ?? []).map(p => `${p.actor}:${p.id}`));
     const again = (part.pursuits ?? []).find(p => pursued.has(`${p.actor}:${p.id}`));
     if (again) { throw new Error(`Duplicate pursuit: ${again.actor}:${again.id}`); }
-    new ModuleCompiler(RuntimeCapabilities.signatures, true).validate(part);
-    this.discoveries(module, part, added, world);
+    new ModuleCompiler(RuntimeCapabilities.signatures, true).validate(part, [], {
+      entities: added.entities as Module['entities'], relations: added.relations as Module['relations'],
+      measures: added.measures as Module['measures'], queries: added.queries as Module['queries'], index });
+    this.discoveries(module, part, { added, world, index });
+    this.settled(part);
   }
   // The sources it declares or says something of, each with every fact the world says of where it is; and what it
   // gives the company to know, and does.
-  private static discoveries(module: Module, part: Module, added: Partial<Record<Listed, unknown[]>>, world: World) {
-    const sources = new Set(module.entities.filter(e => e.type === 'source').map(e => e.id));
+  // Each source looked up in the joined index, and the world's lists read only where one is named (OR-5410).
+  private static discoveries(module: Module, part: Module,
+    { added, world, index }: { added: Partial<Record<Listed, unknown[]>>; world: World;
+      index: ReadonlyMap<string, Entity> }) {
     const named = new Set([...(added.entities as Module['entities']).filter(e => e.type === 'source').map(e => e.id),
-      ...part.initial.flatMap(c => sources.has(c.call.args[0]!) ? [c.call.args[0]!] : [])]);
-    Discovery.validate({ ...part, entities: module.entities.filter(e => named.has(e.id)),
-      initial: [...module.initial.filter(c => c.call.name === 'at' && named.has(c.call.args[0]!)),
+      ...part.initial.flatMap(c => index.get(c.call.args[0]!)?.type === 'source' ? [c.call.args[0]!] : [])]);
+    const sources = named.size ? module.entities.filter(e => named.has(e.id)) : [];
+    Discovery.validate({ ...part, entities: sources,
+      initial: [...named.size ? module.initial.filter(c => c.call.name === 'at' && named.has(c.call.args[0]!)) : [],
         ...part.initial.filter(c => c.call.name !== 'at')] }, world);
   }
   private static size(m: Module) {

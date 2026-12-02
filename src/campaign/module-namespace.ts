@@ -1,5 +1,5 @@
 import { Spatial, ObservationText, type Call, type Change, type Module, type Operator, type Predicate, type Value,
-  type WorldRule, ModuleWriter, type SemanticRecord } from 'kyr-lang';
+  type WorldRule, ModuleWriter, type SemanticRecord, CheckedActions, type Rename } from 'kyr-lang';
 import type { BoundRole } from './role-requirements';
 import type { CampaignDefinition, CampaignInstance, InstalledModule } from './definition';
 import type { ExportRole } from './module-exports';
@@ -56,7 +56,11 @@ export class ModuleNamespace {
         ?? (shared.includes(f.name) ? f.name : scope + f.name)]));
     this.kinds = Object.fromEntries(instance.module.kinds.map(k => [k, rules.kinds.includes(k) ? k : scope + k]));
     for (const id of this.renamed()) { this.entities[id] = scope + id; }
+    this.names = { entities: this.entities, functions: this.functions, kinds: this.kinds };
   }
+  // Every name as the installation names it: the act, rule or observation named into it is its original's copy, its
+  // check the original's lookups so renamed (CheckedActions.derived, OR-5410).
+  private readonly names: Rename;
   // A kind of item of the module's own keeps its name, as the same id means the same thing in every installation,
   // unless another module of the campaign has given that name to something else: then it is the installation's own,
   // under its name, as its places are (OR-540: the debt's purse_kind, a purse for the creditor, and the Lull's,
@@ -116,7 +120,7 @@ export class ModuleNamespace {
     // the compiled schema, which no one changes after: ClockShift sets an action's parts on the action, copying
     // what it moves, and the campaign never changes an operator (see Campaign.fork). A deep copy here had been the
     // largest copy of an install (compile-once-plan.md step 3).
-    return { ...action, id: shared ? action.id : `${this.bindings.id}__${action.id}`,
+    return CheckedActions.derived({ ...action, id: shared ? action.id : `${this.bindings.id}__${action.id}`,
       name: this.text(action.name, bound),
       ...(action.report ? { report: this.text(action.report, bound) } : {}),
       ...(action.otherwise ? { otherwise: this.text(action.otherwise, bound) } : {}),
@@ -132,11 +136,19 @@ export class ModuleNamespace {
       ...(action.meanwhile ? { meanwhile: action.meanwhile.map(c => this.call(c, bound)) } : {}),
       success: action.success.map(c => this.change(c, bound)), failure: action.failure.map(c => this.change(c, bound)),
       ...(action.resolve ? { resolve: this.call(action.resolve, bound) } : {}),
-      ...(action.duration ? { duration: this.value(action.duration, bound) } : {}) };
+      ...(action.duration ? { duration: this.value(action.duration, bound) } : {}) }, action, this.names);
   }
   private text(text: string, bound: string[] = []): string {
     return ObservationText.scope(text, call => this.call(call, bound),
       id => bound.includes(id) ? id : this.entities[id] ?? id);
+  }
+  // A rule of the shared rules modules is the world's, not the installation's: it keeps its id and is joined once.
+  private rule(r: WorldRule): WorldRule {
+    return CheckedActions.derived({ ...r,
+      id: this.rules.rules?.some(s => s.id === r.id) ? r.id : `${this.bindings.id}__${r.id}`,
+      when: this.predicate(r.when), effects: r.effects.map(c => this.change(c)),
+      ...(r.place ? { place: this.entities[r.place] ?? r.place } : {}), ...this.words(r),
+      ...(r.teaches ? { teaches: this.entities[r.teaches]! } : {}) }, r, this.names);
   }
   // An aim, its condition, words and target in the installation's own names.
   private objective(o: NonNullable<Module['objectives']>[number]): NonNullable<Module['objectives']>[number] {
@@ -146,13 +158,13 @@ export class ModuleNamespace {
   }
   // A thing to notice, its place, words and what it teaches in the installation's own names.
   private observation(o: NonNullable<Module['observations']>[number]): NonNullable<Module['observations']>[number] {
-    return { ...o, id: `${this.bindings.id}__${o.id}`,
+    return CheckedActions.derived({ ...o, id: `${this.bindings.id}__${o.id}`,
       place: o.place.startsWith('?') ? o.place : this.entities[o.place]!, when: this.predicate(o.when),
       ...o.from ? { from: this.entities[o.from] ?? o.from } : {},
       text: this.text(o.text), ...(o.teaches ? { teaches: this.entities[o.teaches]! } : {}),
       ...(o.about ? { about: this.entities[o.about] ?? o.about } : {}),
       ...(o.against ? { against: this.entities[o.against] ?? o.against } : {}),
-      ...o.instead ? { instead: `${this.bindings.id}__${o.instead}` } : {} };
+      ...o.instead ? { instead: `${this.bindings.id}__${o.instead}` } : {} }, o, this.names);
   }
   draft(): ModuleDraft {
     const original = this.instance.module, definition = this.instance.campaign!;
@@ -175,12 +187,7 @@ export class ModuleNamespace {
       pursuits: original.pursuits?.map(p => ({ ...p, actor: this.entities[p.actor]!,
         ...(p.label ? { label: this.text(p.label) } : {}),
         when: this.predicate(p.when), target: this.predicate(p.target) })),
-      // A rule of the shared rules modules is the world's, not the installation's: it keeps its id and is joined once.
-      rules: original.rules?.map(r => ({ ...r, id: this.rules.rules?.some(s => s.id === r.id) ? r.id : `${this.bindings.id}__${r.id}`,
-        when: this.predicate(r.when), effects: r.effects.map(c => this.change(c)),
-        ...(r.place ? { place: this.entities[r.place] ?? r.place } : {}),
-        ...this.words(r),
-        ...(r.teaches ? { teaches: this.entities[r.teaches]! } : {}) })),
+      rules: original.rules?.map(r => this.rule(r)),
       objectives: original.objectives?.map(o => this.objective(o)),
       observations: original.observations?.map(o => this.observation(o)),
       ...original.semantic ? { semantic: original.semantic.map(r => this.semantic(r)) } : {},

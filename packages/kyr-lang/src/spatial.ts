@@ -104,9 +104,11 @@ export class Spatial {
       if (above.includes('settlement')) { module.initial.push({ kind: 'assert', call: { kind: 'call', name: 'settled', args: [place.id] } }); }
     }
   }
-  static validate(module: Module): void {
-    const entities = new Map(module.entities.map(e => [e.id, e]));
-    for (const entity of module.entities) {
+  // only: the entities to check (what joined a world checked already: OR-5410), each in the whole; else every one.
+  // index: the whole's entities by id, where the one who asks has them.
+  static validate(module: Module, only?: readonly Entity[], index?: ReadonlyMap<string, Entity>): void {
+    const entities = index ?? new Map(module.entities.map(e => [e.id, e]));
+    for (const entity of only ?? module.entities) {
       if (entity.space) {
         if (entity.type !== 'place' || !this.kinds.includes(entity.space.kind)) {
           throw new Error(`Invalid place kind for ${entity.id}`);
@@ -139,11 +141,11 @@ export class Spatial {
   }
   // A level of a town or of the hills, not of a building or a site: a terrace, open to the sky, walked onto rather than
   // entered (Low Water's 16: Ammerlin's terraces had to be written as steps, a level sitting only in a site).
-  static terrace(level: Entity, entities: Map<string, Entity>): boolean {
+  static terrace(level: Entity, entities: ReadonlyMap<string, Entity>): boolean {
     const parent = level.space?.parent ? entities.get(level.space.parent) : undefined;
     return level.space?.kind === 'level' && ['settlement', 'wilderness'].includes(parent?.space?.kind ?? '');
   }
-  private static validateParent(entity: Entity, entities: Map<string, Entity>): void {
+  private static validateParent(entity: Entity, entities: ReadonlyMap<string, Entity>): void {
     const space = entity.space!;
     const allowed: Record<string, string[]> = {
       plane: [], region: ['plane', 'region'], settlement: ['region'], wilderness: ['region'],
@@ -155,7 +157,7 @@ export class Spatial {
       throw new Error(`Invalid ${space.kind} containment for ${entity.id}`);
     }
   }
-  private static validateMode(entity: Entity, entities: Map<string, Entity>): void {
+  private static validateMode(entity: Entity, entities: ReadonlyMap<string, Entity>): void {
     const exit = entity.exit!;
     const origin = this.ancestry(entities, exit.origin), destination = this.ancestry(entities, exit.destination);
     const changedLevel = this.within(origin, 'level') !== this.within(destination, 'level');
@@ -176,7 +178,7 @@ export class Spatial {
       throw new Error(`Exit ${entity.id} does not leave a building or site`);
     }
   }
-  static ancestry(entities: Map<string, Entity>, id: string): Entity[] {
+  static ancestry(entities: ReadonlyMap<string, Entity>, id: string): Entity[] {
     const rows: Entity[] = [], seen = new Set<string>(); let e = entities.get(id);
     while (e?.space && !seen.has(e.id)) {
       rows.push(e); seen.add(e.id); e = e.space.parent ? entities.get(e.space.parent) : undefined;
