@@ -907,6 +907,27 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into candlewing by its sign on the green
 
+  Scenario: lends Pellick's tyre-iron when it is asked for
+    Spec: data/adventures/whaleface/specs/mended.kyr
+    Test: lends Pellick's tyre-iron when it is asked for
+
+  Scenario: teaches what its talk tells: Ostrel's winter
+    Spec: data/adventures/whaleface/specs/mended.kyr
+    Test: teaches what its talk tells: Ostrel's winter
+
+  Scenario: teaches what its talk tells: why Olwen keeps to her yard
+    Spec: data/adventures/whaleface/specs/mended.kyr
+    Test: teaches what its talk tells: why Olwen keeps to her yard
+
+  Scenario: remembers who wedged the capstan when the whale goes up
+    Spec: data/adventures/whaleface/specs/mended.kyr
+    Test: remembers who wedged the capstan when the whale goes up
+
+  Scenario: leads a life from the first town into whaleface by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into whaleface by its sign on the green
+
   @OR-6021 @P3 @requirement
   Scenario: The Night of the Glassfall's thin parts (doc/adventures/glassfall/friction.md)
     Wanted: The Night of the Glassfall's thin parts: no approach to the Fall but the clock (everything done in the first
@@ -963,6 +984,28 @@ Feature: Adventures and their endings
       written; its specs its folder's (15, every ending)
     How: the night's hours staged from the company's coming (OR-7223's arrival clock); Pim or Ennor who follows; a
       scene for each amber payoff; specs of the Reeve's persuasions and Ennor's hard check
+    When: M22-beta, World
+
+  @OR-7221 @P3 @requirement
+  Scenario: A Face for the Whale's thin parts (doc/adventures/whaleface/friction.md)
+    Wanted: A Face for the Whale's thin parts: nothing in the world remembers what came of the whale (freed, grounded
+      or kept by the mere), where the Grand Tour's sylphs and the first town might; the whale's lower stages, the Lenn's
+      and the Sheen's lines seen by no curious walk; the whale at every place by rule, not by sight; Rhodri's haul at
+      two felt only by a company that lingers, talk taking no time; the crew a number (oars), not people | doc/adventures/
+      whaleface/friction.md (adventure/a-face-for-the-whale), integrated 2 December
+    Status: open (2 Dec): mended at integration: it was in no country, and is a province now, placed after the first
+      country filled (OR-5910): east, Ostrel Mere on lake, fen and meadow, its marker Mererid Hoyle, four hexes or
+      more from the first town, led to after the first return and after the others (the moonlight jars, asked of the
+      priest: test/features/world/the-town-leads-on); its dialogue cut within every prose rule (test/small/
+      speech-prose: 37 faults to none, the "dropped" of Mererid's picture kept without a word that names nothing);
+      five talks whose words were all they did teach or give what they tell (Rhodri's winter, Pellick's plan, the
+      tyre-iron lent where it had lain on the green for the taking, Tippet's reading of the song, Olwen's reason), the
+      wait at the dunes teaches the ebb; two facts written and never read are read (a whale told only by its size,
+      Mererid at the release says she never heard what it was; Rhodri, whose capstan was wedged, keeps the pin); its
+      specs its folder's (data/adventures/whaleface/specs: 16, every ending, its test/whaleface.test.ts ported)
+    How: an `after` for Ostrel Mere (a notice, and the province marking its word stale at its endings) so the first
+      town and the Grand Tour's sylphs hear what came of it; talk that takes time where the clock presses; the crew
+      named
     When: M22-beta, World
 
   Scenario: on s0, grows between the company's visits, and each return sees it grown

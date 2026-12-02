@@ -2025,6 +2025,42 @@
     "says": "'Candle-gold,' says {who}. 'The dust off a moth's wing, from Wennock in the Candlewood. Once a year the moths rise out of the oaks there, lit like glow-worms, and the dyers go up with jars.'",
     "aim": "Go west to Wennock, in the Candlewood, before the moths rise."
    }
+  },
+  {
+   "id": "whaleface",
+   "province": true,
+   "late": true,
+   "bundle": "whaleface/placed.json",
+   "entry": "road",
+   "marker": "mererid",
+   "side": "east",
+   "beside": [
+    "marsh",
+    "hills",
+    "forest",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "lake",
+    "fen",
+    "meadow"
+   ],
+   "name": "Ostrel Mere",
+   "topic": "Ostrel Mere, where a netter has caught a whale by its face in the water",
+   "terrain": "marsh",
+   "rumour": "'East on Ostrel Mere,' says {keeper}, 'the netters cast for moonlight at the full and sell it in jars. One of their girls has netted a whale out of the sky by its face in the water, they say, and it will not go. Mererid Hoyle, their Master Netter, says it will be on the roofs by dawn.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open and the Ash is advancing.'",
+   "heard": "East lies Ostrel Mere, so still at night that it holds the sky, where the netters cast for moonlight. A girl has netted the reflection of a drift-whale, and the whale hangs over the village and will not leave without its face. The Rì's succession is open as the Ash advances.",
+   "skyline": "a long flat mere holding the sky, and over it a pale shape that is not a cloud",
+   "far": "a village has netted the reflection of a whale out of the sky, and the whale will not leave without its face",
+   "lead": {
+    "seen": "A carter on {heart} has a crate of grey glass jars, each with a cold glow at the bottom. The crate is stencilled: OSTREL MOONLIGHT, UNSOLD.",
+    "ask": "priest",
+    "about": "the moonlight jars",
+    "says": "'Ostrel moonlight,' says {who}. 'The netters on Ostrel Mere cast for it at the full, and our lamps burn it. This month one of them netted a whale by its face in the water, and the whale hangs over the village and will not go.'",
+    "aim": "Go east to Ostrel, on the mere, where the whale hangs."
+   }
   }
  ]
 }

@@ -1,0 +1,64 @@
+// A Face for the Whale, played by the labels a player sees: the clock starts at eight on the first morning (watch 0);
+// the mere holds a face only from six in the evening; the sea sands only from four to ten at the ebb. Its walks are
+// specs/walks.json. Ported at integration from the branch's test/whaleface.test.ts, a spec for each of its tests.
+Module whaleface_walk "A Face for the Whale, the walk" {
+  Spec mererid "Mererid names the walk, and the jar that a walked whale leaves" seed whaleface from arrive, mererid {
+    Expect knows(party, walk_known).
+    Expect knows(party, jar_known).
+  }
+
+  Spec answered "the whole walk, with the north told: the whale is answered (A Face for the Whale)" seed whaleface
+    from arrive, mererid, pellick, rhodri, tippet, carys, walk, weir, landing, sands {
+    Expect reached(answered).
+    Expect olwenSaw(party).
+    Expect mererSpoke(party).
+  }
+
+  Spec alone "the walk without the north told, and the squall met with oil: the whale goes alone (Eleven Breaths)"
+    seed whaleface from arrive, mererid, pellick, rhodri, carys, walkSquall {
+    Expect not squallHit(party).
+    Play weir, landing, sands.
+    Expect reached(alone).
+  }
+
+  Spec squall "a squall on the open mere with nothing done about it costs the whale height" seed whaleface
+    from arrive, mererid, pellick, rhodri, carys, walkLate {
+    Expect squallHit(party).
+  }
+
+  Spec ring "a ring of boats and Pellick's lanterns carry the whale through a squall" seed whaleface
+    from arrive, mererid, pellick, rhodri, carys {
+    Roll pass.
+    Play walkRing.
+    Expect stilled(party).
+    Expect not squallHit(party).
+    Expect lamplit(party).
+  }
+
+  Spec lamp "the hauling goes on if nobody stops Rhodri (The Lamp of Sennet)" seed whaleface from arrive {
+    Play "=until hauls() >= 3".
+    Expect reached(lamp).
+  }
+
+  Spec meres_keep "cutting the net lets the mere keep the whale (The Mere Keeps It)" seed whaleface from arrive, toWater {
+    Play "Cut the net-line".
+    Expect reached(meres_keep).
+  }
+
+  Spec meadows "a whale left hanging comes down in the water-meadows (Down on the Water-Meadows)" seed whaleface
+    from arrive {
+    Roll pass.
+    Play "Wedge the capstan's pawl".
+    Expect rhodriCrossed(party).
+    Play "=until sag() >= 6".
+    Expect reached(meadows).
+  }
+
+  Spec olwen "Olwen opens the sluice only for the sight of the whale" seed whaleface
+    from arrive, mererid, pellick, rhodri, tippet, carys, walk {
+    Play "To Tarbolt".
+    Expect no choice "Bring the whale over the mill yard".
+    Play "Ask Olwen to open the sluice".
+    Expect choice "Bring the whale over the mill yard".
+  }
+}

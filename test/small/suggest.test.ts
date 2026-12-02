@@ -53,10 +53,11 @@ describe('kyrie suggest', () => {
     // airless heart of Woadsel's Candle Ice, Selve's wake-lilies, Sennow's next
     // year's sky, Ombry's glimmer-thorn, the Pan that sings under the Mild Intention, the clam gardens of the Seaward
     // Flat, Rejoinder's Reply, the Sellow's Leaner, Old Winnard, Brattle's late thunder, the Pellmouth's open
-    // sea-floor, Cullet's Fall, the Dowager on Skelder Moor and the candlewings' orchard, the first).
+    // sea-floor, Cullet's Fall, the Dowager on Skelder Moor, the candlewings' orchard and
+    // Ostrel's drift-whale, the first).
     expect(shapes.filter(s => s.counts.wonder > 0).map(s => s.id)).toEqual(['candlewing', 'cleave', 'dryfleet', 'glassfall',
       'goingbank', 'haywad', 'latethunder', 'leaven', 'lowlight', 'ombry', 'overexall', 'pitchpass', 'rejoinder', 'sennow', 'seventhdark', 'stillhours',
-      'tailrace', 'wetdrusilla', 'windfall', 'winnard', 'woadsel']);
+      'tailrace', 'wetdrusilla', 'whaleface', 'windfall', 'winnard', 'woadsel']);
     expect(SuggestAdventures.report().join('\n')).toContain('a wonder-tranche: 0 of');
   });
   it('counts the owner\'s paintings by terrain and subject, the list of those wanted kept as it reads', () => {

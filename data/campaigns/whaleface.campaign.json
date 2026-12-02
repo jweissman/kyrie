@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "A Face for the Whale",
+  "pitch": {
+    "heading": "A Face for the Whale",
+    "text": "A girl has netted a whale's reflection, and the whale will not leave without its face. By dawn it will be on the roofs of Ostrel. There is one place on the coast where it can be given its face back, and one night to walk it there."
+  },
+  "modules": [
+    {
+      "id": "whaleface",
+      "bundle": "../adventures/whaleface/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

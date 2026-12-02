@@ -1,0 +1,29 @@
+// What integration mended in A Face for the Whale (doc/adventures/whaleface/friction.md).
+Module whaleface_mended "A Face for the Whale mended at integration" {
+  // Talk whose words were all it did teaches or gives what it tells.
+  Spec tyre_iron "lends Pellick's tyre-iron when it is asked for" seed whaleface from arrive {
+    Play "To the Ostrel green", "Ask Pellick whether you might borrow his tyre-iron".
+    Expect holding(party, crowbar).
+  }
+
+  Spec winter "teaches what its talk tells: Ostrel's winter" seed whaleface from arrive {
+    Play "Ask Rhodri about the winter".
+    Expect knows(party, winter_known).
+  }
+
+  Spec mill "teaches what its talk tells: why Olwen keeps to her yard" seed whaleface
+    from arrive, mererid, pellick, rhodri, tippet, carys, walk {
+    Play "To Tarbolt", "Ask Olwen to open the sluice", "Ask Olwen why she does not go out of the yard".
+    Expect knows(party, olwen_why).
+  }
+
+  // Rhodri knows who wedged his capstan, and the morning the whale goes up, he keeps the pin.
+  Spec pin "remembers who wedged the capstan when the whale goes up" seed whaleface from arrive, mererid, pellick, carys {
+    Roll pass.
+    Play "To the Ostrel quay", "Wedge the capstan's pawl", "To the still water off the quay", "Wait until dark", "Hang Pellick's lanterns",
+      "Take the net-line off the capstan", "To the open mere", "To the reed narrows", "Let Carys ease the line",
+      "To the pool above Cullis Weir", weir, landing, sands.
+    Expect rhodriCrossed(party).
+    Expect told "puts it in his pocket, and keeps it".
+  }
+}

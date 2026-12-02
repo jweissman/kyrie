@@ -4429,6 +4429,15 @@ The worlds that ship with the game.
 
 > Dryquay is a harbour with no sea. The Contrary Mary sails at two, two days out across the Ebb with Wet Drusilla Sarsby's ashes, to be sung over with all nine verses of her song.
 
+### A Face for the Whale
+
+*Kyr* · `campaign:whaleface`
+
+- Regions and sites: whaleface
+- Kits placed: —
+
+> A girl has netted a whale's reflection, and the whale will not leave without its face. By dawn it will be on the roofs of Ostrel. There is one place on the coast where it can be given its face back, and one night to walk it there.
+
 ### What Tessary Owes
 
 *Kyr* · `campaign:what-tessary-owes`

@@ -509,7 +509,13 @@ Feature: Generation and tables
       of a marvel's light (its colour, its behaviour); the parse's words where an author stalled (a fence after `---`
       wanting a page header said only as "expected CHAPTER, ENDING…"; a Discovery's closing period; `Observe … teaches`
       wanting `says`; `Retract at(x, ?p)` with `?p` unbound; a standing phrase without the bonds rule failing deep in
-      a lowering; a Wonder with no act refused) | the integration of the Candlewing Road, 2 December (its friction.md)
+      a lowering; a Wonder with no act refused); a thing that follows the company told once a stage, not in every
+      room it follows into (OR-6023's `Follows` and pulse, asked again by the drift-whale); a passage kind for a boat,
+      with a travel voice of its own (OR-7225), and a flotilla as a stated group; a Deem table of a crowd's obstacles
+      (the wish-boats at Lenn Cross) so that towns downstream vary; an ending's paragraph keyed on facts, without a
+      rule for each vignette; `noticed by` taking a skill (astronomy, performance), or a lint naming the capabilities
+      it takes (the act bound to a room without a site parameter is OR-6023's; a state named as a place or a shared
+      word, OR-402's) | the integration of the Candlewing Road and A Face for the Whale, 2 December (their friction.md)
     Status: open (2 Dec)
     How: direction
     When: M22-beta, Instruments
