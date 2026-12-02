@@ -91,7 +91,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the sky drawn up to a sign', () => 
     // the standing where the setting offers standings (direction-2026-11-29-standing), else the calling.
     await MonoDriver.enter(page, '.composed-rows [data-option] >> nth=4');
     await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') !== 'sign');
-    expect(['standing', 'calling']).toContain(await page.getAttribute('.creation', 'data-page'));
+    expect(['standing', 'calling']).toContain(await page.getAttribute('.creation', 'data-page') ?? '');
     expect(errors).toEqual([]);
     await page.close();
   }, 200000);
