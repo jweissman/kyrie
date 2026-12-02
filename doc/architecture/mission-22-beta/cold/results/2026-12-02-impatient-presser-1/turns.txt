@@ -1,0 +1,65 @@
+> look
+> look
+> shot
+> press New Game
+> look
+> press A new life, at once
+> look
+> press Take up this aim
+> shot
+> press Tell Gareth
+> press Tell Gareth
+> press Ask what the matter
+> press Ask where
+> press Ask for five days more
+> press Take your leave
+> shot
+> press To Aster
+> press Ask Aster about the old woods
+> press Say you have come for herbs
+> press Ask about the old woods
+> press Ask about the old woods
+> press Take your leave
+> press Take up this aim
+> press To the fallen stones
+> press 1
+> press Down to the stair
+> shot
+> press Talk to Edith
+> press Ask whether she would come
+> press Ask Edith to join
+> press Take your leave
+> press Maud: light a torch
+> press Draw out what is in there
+> shot
+> press Let Maud fight
+> press Let
+> press Let
+> press Let
+> press Let
+> press Let
+> press Let
+> press Let
+> look
+> shot
+> press Go on
+> shot
+> press More
+> press Up to the fallen stones
+> press To the market-place
+> shot
+> press Take up this aim
+> press Something else
+> press To Aster
+> press Talk to Aster
+> press Claim the bounty
+> shot
+> press Claim the bounty
+> press Ask what the old folk say
+> press Take your leave
+> shot
+> press To Gareth
+> press 1
+> shot
+> press Something else
+> press Something else

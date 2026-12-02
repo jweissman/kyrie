@@ -39,7 +39,9 @@
   height: calc(var(--zx-cell) + var(--zx-sy)); display: flex; align-items: center; justify-content: space-between;
   gap: 2ch; padding: var(--zx-sy) calc(1ch + var(--zx-sx)) 0; box-sizing: border-box; background: var(--zx-ink);
   color: var(--zx-paper); }
-.zx-where, .zx-status { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+/* A place's name longer than the line ends in an ellipsis, never cut mid-word (OR-7268: "The stair under the fallen s"
+   on a phone). */
+.zx-where, .zx-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .zx-where { min-width: 0; flex: 1 1 auto; }
 .zx-status { flex: none; max-width: 60%; }
 /* The box of words: solid paper on whole cells (its place and height the frame's, ZxGrids.place). */

@@ -20,7 +20,9 @@ export class QuestionTitle {
     if (full.length <= this.room || !/^Ask /.test(question)) { return full; }
     const who = talk && /^Talk to (.+)$/.exec(talk)?.[1];
     if (!who) { return full; }
-    const names = [who, Words.bare(who), `the ${Words.bare(who)}`];
+    // Asked by one of their names ("Ask Gosse what has happened", in the talk to Absalom Gosse: titled "Absalom Gosse:
+    // Gosse what has happened" in a cold play, 2 December, OR-7261).
+    const names = [who, Words.bare(who), `the ${Words.bare(who)}`, ...who.split(' ').filter(w => /^[A-Z]/.test(w))];
     const named = names.find(n => question.startsWith(`Ask ${n} `));
     const matter = (named ? question.slice(`Ask ${named} `.length)
       : question.replace(QuestionTitle.role, '').replace(/^Ask /, '')).replace(QuestionTitle.leading, '');
