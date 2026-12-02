@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Message } from '../src/creation/protocol';
 import { Undertakings } from '../src/presentation/undertakings';
+import { EngineTakeUp } from '../web/engine/engine-take-up';
 
 // The game kept at a receipt (MT-24, command-receipt.md's second step): the page's host keeps a game once for each
 // command committed (its receipt written), and once as it begins, never again for a message that commits nothing (a
@@ -20,6 +21,11 @@ class Kept {
   }
 }
 describe('a game kept by the page\'s host', () => {
+  // What the world holds back taken up between frames is a step committed and kept of its own (EngineTakeUp): put off
+  // here, so that the commands' keeps are counted alone, whenever the background would take one.
+  const grace = EngineTakeUp.grace;
+  beforeAll(() => { EngineTakeUp.grace = 1e9; });
+  afterAll(() => { EngineTakeUp.grace = grace; });
   it('is kept once as it begins and once for each command committed, and not for what commits nothing', async () => {
     const host = Kept.host;
     await host.handle({ kind: 'world', seed: 'a1' });
