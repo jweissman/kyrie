@@ -292,3 +292,26 @@ leg grounds the same; the teaching acts carried are those the joined module's ac
 test/reads-oracle and test/reads-census (unchanged), FEEL (test/input-answered-browser, served): 1280 settled p50/p95
 222/482, 390 237/465, all passes (a first run had a reply settle in 819 ms with a take-up's receipt counted in it,
 `[1, 1, 2]`; not seen again, nor on slice 1).
+
+## maturity4-1202: the stable reckoning's cost, measured (reckon-1202, OR-6803)
+
+reckon-1202's note had the median turn 98 → 109 ms and what is reckoned ahead between turns 836 → 2262 ms against
+dice-1201, on a loaded machine. Read again over the golden walk, reckon-1202 (282276028) interleaved with the main it
+is made on (64e2337a8), two rounds each, every fight played counted by where it was played (a scratch count over
+DangerSense's fights, the runner's idle as the page's host reads ahead):
+
+| | turns, all (ms) | median turn | p95 | fights in turns | fights between turns (ms) |
+|---|---|---|---|---|---|
+| main | 7736, 6220 | 97, 79 | 447, 333 | 21 (114–147 ms) | 186 (550–661 ms) |
+| reckon-1202 | 6695, 6504 | 84, 80 | 334, 340 | 60 (266–273 ms) | 492 (1228–1391 ms) |
+
+- **Nothing is reckoned twice.** Over the walk no fight was played again (every fight's seed and place recorded: none
+  seen twice), and neither cache was ever cleared (DangerSense.tried at 2,000, reckoned at 200): a place reads the
+  same each visit from what is kept.
+- **The read-ahead is the host's idle work already** (Runner.idle and the page's DangerAhead, one fight at a time):
+  its 2.6 times the fights (186 → 492) are played while the player reads.
+- **The fights in turns** are two acts that change the key the read-ahead had reckoned under: the way down to the
+  staithe (Outmatched.beyond of the Rooke men, 30 fights) and the blow at the conger after the candle is lit (30), the
+  company's light part of who fights as they stand. Reckoning them ahead would mean guessing the act's outcome; the
+  key is the seed of the trials (the dice), so it is not narrowed here.
+- **The median turn** is within the machine's noise in the interleaved runs (97/79 against 84/80 ms). Nothing changed.
