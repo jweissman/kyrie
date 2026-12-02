@@ -176,17 +176,18 @@ export class CharacterSheets {
     const f = CombatProjection.fighter(catalog, c, 'fighters'), combatant = Effects.combatant(f), weapon = combatant.weapon;
     const missile = weapon.missile === true, stat = missile ? combatant.dexterity : combatant.strength;
     const toHit = Fighting.toHit(combatant);
-    const bonus = weapon.damageBonus ?? (weapon.lesser ? 0 : Math.max(0, Fighting.statMod(stat)));
+    const own = weapon.damageBonus ?? (weapon.lesser ? 0 : Math.max(0, Fighting.statMod(stat)));
     const unarmoured = Fighting.thac0(f.level) - 10 - toHit, ac = Fighting.armorClass(combatant);
-    // And what a blow adds besides (a rage's, a blessing's, a perk's: Effects.dealt), each as it is rolled.
-    const m = Effects.modifiers(f), added = [m.bonusDamage, missile ? undefined : m.bonusMeleeDamage]
-      .filter(x => x !== undefined && x !== 0 && x !== '').map(x => typeof x === 'number' ? this.signed(x).replace(/^([+−])/, ' $1 ')
-        : ` + ${x}`).join('');
+    // And what a blow adds besides (a rage's, a blessing's, a perk's: Effects.dealt): a number into the blow's own, a
+    // die beside it ("1d8 + 3 slashing", "1d8 + 2 + 1d4 slashing").
+    const m = Effects.modifiers(f), extra = [m.bonusDamage, missile ? undefined : m.bonusMeleeDamage];
+    const bonus = own + extra.reduce<number>((n, x) => n + (typeof x === 'number' ? x : 0), 0);
+    const added = extra.filter(x => typeof x === 'string' && x.trim()).map(x => ` + ${String(x)}`).join('');
     const worn = (c.state.inventory ?? []).find(i => i.equipped && catalog.find(i.definition)?.armor);
     return [
       { label: 'Strikes with', value: `${weapon.name.toLowerCase()}: ${weapon.damage}`
-        + `${bonus > 0 ? ` + ${bonus}` : bonus < 0 ? ` - ${-bonus}` : ''} ${weapon.type}`
-        + `${added}${weapon.damageBonus !== undefined && bonus < 0 ? ' (minimum 1)' : ''}` },
+        + `${bonus > 0 ? ` + ${bonus}` : bonus < 0 ? ` - ${-bonus}` : ''}${added} ${weapon.type}`
+        + `${weapon.damageBonus !== undefined && bonus < 0 ? ' (minimum 1)' : ''}` },
       { label: 'To land a blow', value: `${Math.max(2, unarmoured)} or more on the die against someone unarmoured` },
       { label: 'Armour', value: `${worn ? catalog.get(worn.definition).name : 'none'} (armour class ${ac})` },
       { label: 'To be struck', value: `a common foe needs ${Math.min(20, Math.max(2, Fighting.thac0(1) - ac))} or more` },
@@ -226,7 +227,7 @@ export class CharacterSheets {
       const n = Fighting.statMod(scores[quality]) + f.level + all;
       const more = Object.entries(kinds).filter(([k, q]) => q === quality && this.harms[k])
         .map(([k]) => ({ word: this.harms[k]!, more: Effects.saveModifier(f, k) - all })).filter(x => x.more)
-        .map(x => `, ${this.signed(n + x.more)} against ${x.word}`).join('');
+        .map(x => ` · ${x.word} ${this.signed(n + x.more)}`).join('');
       return { label: `Against ${this.list(list)} (${this.names[quality]})`, value: `${this.signed(n)}${more}` };
     });
   }
