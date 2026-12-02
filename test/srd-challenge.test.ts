@@ -25,13 +25,13 @@ describe('the challenge of the SRD kinds', () => {
     expect(Challenge.of('ghoul/barrow', 5)).toBe(1);
   }, 60000);
   it('measures the ghoul as a first-level match, but not a pair as one', () => {
-    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 1, foes: 1 })).toBeGreaterThanOrEqual(0.5);
-    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 1, foes: 2 })).toBeLessThan(0.5);
+    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 1, foes: 1 }, BestiaryTool.measured)).toBeGreaterThanOrEqual(0.5);
+    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 1, foes: 2 }, BestiaryTool.measured)).toBeLessThan(0.5);
   }, 60000);
   it('feels a level apart: the wild boar beats a first-level warrior, not a second-level one', () => {
     expect(Challenge.of('boar/wild')).toBe(2);
-    expect(BestiaryTool.won('boar/wild', 1, { warrior: 1, foes: 1 })).toBeLessThan(0.5);
-    expect(BestiaryTool.won('boar/wild', 1, { warrior: 2, foes: 1 })).toBeGreaterThanOrEqual(0.5);
+    expect(BestiaryTool.won('boar/wild', 1, { warrior: 1, foes: 1 }, BestiaryTool.measured)).toBeLessThan(0.5);
+    expect(BestiaryTool.won('boar/wild', 1, { warrior: 2, foes: 1 }, BestiaryTool.measured)).toBeGreaterThanOrEqual(0.5);
   }, 60000);
   // Their 10/magic and 5/adamantine: no blade of the catalog's passes either. A warrior of the twentieth level gets
   // enough past ten to beat the unicorn; the flesh golem no one beats.
