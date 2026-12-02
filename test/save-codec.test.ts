@@ -30,6 +30,21 @@ describe('a kept game', () => {
     const bytes = Uint8Array.from({ length: SaveCodec.run * 3 + 11 }, (_, i) => (i * 104729) % 256);
     expect(await SaveCodec.base64(bytes, () => Promise.resolve())).toBe(Buffer.from(bytes).toString('base64'));
   });
+  // A world's text read into the compression a slice at a time, a turn between (OR-127), its bytes the whole's UTF-8:
+  // a pair of surrogates is never split at a slice's end.
+  it('reads a long text in a slice at a time, a turn of the loop before each, as the whole would be read', async () => {
+    const text = `${'x'.repeat(SaveCodec.chars - 1)}\u{1F409}${'é'.repeat(SaveCodec.chars * 2)}ok`;
+    let turns = 0;
+    const read = await new Response(SaveCodec.read(text, () => { turns++; return Promise.resolve(); })).arrayBuffer();
+    expect(Buffer.from(read).equals(Buffer.from(text, 'utf8'))).toBe(true);
+    expect(turns).toBe(Math.ceil(text.length / SaveCodec.chars));
+    expect(await SaveCodec.unpack(await SaveCodec.pack(text))).toBe(text);
+  });
+  it('reads a short text in at once, with no turn', async () => {
+    let turns = 0;
+    const read = await new Response(SaveCodec.read('{"a":1}', () => { turns++; return Promise.resolve(); })).text();
+    expect([read, turns]).toEqual(['{"a":1}', 0]);
+  });
   it('opens a plain save as it is', async () => {
     expect(await SaveCodec.unpack('{"checkpoint":{}}')).toBe('{"checkpoint":{}}');
   });
