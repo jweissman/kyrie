@@ -78,3 +78,27 @@ under 100 ms), beside the acknowledgement itself.
 The p95 is a first way's host time, ~300 ms of engine in the worker, flat across the frame's parts: under 300 ms
 settled needs that cheaper where it is computed (the busiest place's cold readings), or the take-up's work done before
 the rapid hand's press (OR-6681). The page and the passage have nothing left to give.
+
+## The first way's engine, part by part (feel2-1202, on main with maturity4)
+
+FEEL on main with maturity4 and the cuts above: settled p95 450 / 436 ms, the green's first way host 155 + 73 + 88
+(act, screen, telling) at 1280. The worker profiled in Chromium with the engine built unminified (V8's names), the
+green come to first (cold) and again by way of the herb-seller's (warm):
+
+| part (V8, profiled) | cold | warm | what it is |
+|---|---|---|---|
+| the act's watch (rules fired, perceptions settled) | 43 | 10 | the world's own: the first watch fires what has held since the start; a step about the green passes no time |
+| the narrator's leaf (glance) | 45 | 20 | hundreds of readings of 1–4 ms, none above 4 |
+| Campaign.offered (legal) | 35 | 26 | SchemaAsks and KeptGroundings, already incremental (OR-1600); Owed's topics share its groundings |
+| what the company perceives (perceive) | 28 | 14 | its rows, presences, labels |
+| the map's journeys (charted) | 26 | 1 | one cold search of the known ways (KnownWays.tree), every plan after it kept |
+| the question (MenuTree) | 19 | 10 | |
+| the screen's rows, exits, grouping, plan | 15 / 15 / 10 / 7 | 7 / 4 / 5 / 3 | |
+
+Nothing is computed twice in an act (counted headless: one screen, one leaf, one question, one perceive; 101 plans
+on one tree). The page's own share is 12–28 ms from the answer to the frame drawn and 7–14 ms to idle, with no long
+task. So the remaining ~300 ms is a flat sum of cold first readings, the largest single part under 45 ms: no one cut
+brings it under 300 ms, and none of the widest parts is a recomputation an incremental read could carry from the
+previous frame (each is cold because the place or the watch is new). What would: the first watch's firings moved out
+of the first act (the start's, OR-1138/OR-23's builder), the take-up's modules taken before the rapid hand's press
+(OR-6681), or the incremental execution spine of the architecture review (OR-5412 → 2070 → 5410 → 5411).
