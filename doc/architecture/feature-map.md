@@ -5,13 +5,13 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 153 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 590 pins (559 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 985 live rows, 315 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 153 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 592 pins (561 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 989 live rows, 317 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
 ### Scenes and their acts
 
-- **Acts offered in a scene** · represented · 12 met · 3 wanted · 2 defects
+- **Acts offered in a scene** · represented · 8 met · 3 wanted · 2 defects
   - requirement OR-1102 P2: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target>…
   - requirement OR-2966 P2: In someone's own store or house, they are among the four: standing in Cedric's store (s0) the four…
   - requirement OR-5446 P2: The aim to take up gives its place when passed over turn after turn: "Ask Finnan" stood first in…
@@ -41,7 +41,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ finds no rat under the corn-store: a swept path first, then a night's watch and a word decide it
   - ✓ finds a child at the corn-store's grain: her prints first, then bread, not a blow, and where she is sent
   - requirement RI-01 P1: One existing place worth returning to: repeatable, time-consuming investigation with…
-- **Pastimes and pleasures** · represented · 26 met · 0 wanted · 0 defects
+- **Pastimes and pleasures** · represented · 26 met · 1 wanted · 0 defects
   - ✓ is answered by the character's own people: the drover's and the weir's heir's differ
   - ✓ is written for a penny, and its answer is under the stone a day later, read for nothing
   - ✓ has someone invite the company to sit before it asks anything
@@ -49,6 +49,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ lets the company join in, stand a round, and be thanked for it, and the room warms
   - ✓ is remembered: Gwenllian knows the singer, and Hywel talks of his songs
   - ✓ is dealt at the fire in the house where the woods' finds are sold, through the four
+  - ✓ is played from the four, every row doing something, and left where the way out says (OR-6160)
   - ✓ shifts the share won by each card carried within its band
   - ✓ is dealt for a penny and played through the four to its stake, won or lost
   - ✓ says shorter odds on its rows for every card of the arcana carried, to two
@@ -68,6 +69,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is sat down to for a penny, is the whole frame while dealt, and ends in two tricks, told and kept
   - ✓ is laid down for the penny, or walked out on and remembered
   - ✓ may be cheated at, hand after hand, and a cheat caught is never dealt in again
+  - requirement OR-6162 P2: The cards themselves to hand at Morwen Ashlock's table (the owner's play, 1 December: "excited to…
 
 ### Conversation
 
@@ -122,7 +124,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Conflict
 
-- **Engagements and warnings** · represented · 9 met · 7 wanted · 12 defects
+- **Engagements and warnings** · represented · 12 met · 7 wanted · 12 defects
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -239,7 +241,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Undertakings
 
-- **Aims and the gold thread** · represented · 23 met · 10 wanted · 27 defects
+- **Aims and the gold thread** · represented · 23 met · 12 wanted · 27 defects
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -269,6 +271,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2131 P2: Nothing is gold until the player takes the aim up: the first frame of every life draws the aim to…
   - requirement OR-650 P2: A shut place with nothing found leads nowhere in its site: at Porthalen Hall's press-door (iscoed,…
   - requirement OR-6204 P2: Promises with terms, and a way to decline or defer one: no such act is in data/rules | split from…
+  - direction OR-469 P3: The First Aims' other horizons (the direction's §9: find Dun Rìerdan, explore the southern…
+  - direction OR-6163 P2: A followed aim's row, ignored for a long run, says how the errand stands, so that the repeat…
 - **Jobs, debts and payoffs** · represented · 23 met · 6 wanted · 0 defects
   - ✓ leads to each part in turn under the gold, focus held, the Notes saying which parts are done
   - ✓ recognises what the company did unprompted, offers the undertaking after, and rewards each part once
@@ -1160,7 +1164,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The page
 
-- **The Atlas: marks and their witnesses** · represented · 8 met · 17 wanted · 10 defects
+- **The Atlas: marks and their witnesses** · represented · 8 met · 17 wanted · 11 defects
   - ✓ draws blue on a likeness exactly where its drawer has a blue question
   - ✓ where ${kind} lies on the green
   - ✓ is broken where an act is drawn for what it does not bring
@@ -1266,6 +1270,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ lets a storm come in over minutes, its thunder rolling, and never swells too fast
   - ✓ thins the music by night and fills it again by day, over seconds
   - ✓ is a template of its own, drawn while the engine says the company sits at a card table
+  - ✓ gives way to a page opened from the table, and comes back under it (OR-6160)
   - ✓ lays out her leader painted, the hands face down and the company's black card, with the tricks as pips
   - ✓ lays out creation's five black cards, the one considered bright
   - ✓ is a row of Options in the Spectrum's dress alone, its first value the default
@@ -1642,7 +1647,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2791 P2: A schema's groundings asked again for a supposed world kept for two worlds only…
   - requirement OR-4540 P1: A still turn's p95 is the danger reckoned for a foe first met: fifteen fights played out, 60 to…
   - requirement OR-4542 P2: Every person's painting chosen again when a module is joined to the world: 68 to 82 ms (perf5, 30…
-- **Architecture and layers** · represented · 8 met · 33 wanted · 12 defects
+- **Architecture and layers** · represented · 8 met · 33 wanted · 13 defects
   - requirement AX-04 P1: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing the…
   - direction AX-07 P1: Exploring changes what is drawn (a cell drawn first, or after its neighbour, differs): global…
   - requirement MT-16 P1: The layers as logical units, mechanically held (the owner, 19 November, night: "force logical…
@@ -1728,9 +1733,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### World scale
 
-- **Detail realised on approach, never contradicting what was settled from afar** · represented · 1 met · 2 wanted · 0 defects
+- **Detail realised on approach, never contradicting what was settled from afar** · represented · 1 met · 1 wanted · 0 defects
   - requirement OR-3181 P2: Scale-appropriate representation: what matters at a skirmish, a journey leg, a settlement or a…
-  - requirement OR-6680 P1: The way that first brings the company within a hex of placements held back is not the act that…
 - **Cost kept to what is needed as a world grows, ages and fills** · represented · 1 met · 1 wanted · 1 defects
   - requirement OR-3179 P2: Cost scaling with world history, not just current screen: as worlds grow older, wider and more…
 - **Things that neither vanish nor multiply between scenes, hands, storage and modes** · represented · 1 met · 1 wanted · 0 defects
