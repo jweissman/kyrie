@@ -343,3 +343,25 @@ Feature: Countries and regions
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OB-19
       (doc/architecture/register-archive.md)
     When: re-heard, 29 Nov
+
+  @OR-6127 @P2 @requirement
+  Scenario: Nothing leads a life of the first country over a march
+    Wanted: The country beyond kept off-stage (doc/architecture/perf/country-beyond-1201.md): of 47 lives the world
+      gate walks (the census walks, the leads' forty first hours, the five-expedition lives), one crosses a march,
+      thorn's gold-follower, led by the page's gold to the northern march-stone after about 50 hours. No lead and no
+      aim's gold toward a march-stone in the first country; and a world gate ratchet, lives that cross a march, held
+      at its reading and allowed only to fall (scripts/performance/country-beyond.ts reads it) | the owner, 1 December
+      ("understand whether the country beyond is needed at all versus kept off-stage"); the meter-1201 builder
+    Status: open (1 Dec)
+    When: M22-beta, World
+
+  @OR-6128 @P2 @direction
+  Scenario: The march-stone as the world's end
+    Wanted: Retire the generated countries beyond the march (WorldAssembler.beyond, Frontier.expand's edge branch,
+      the ahead-drawing in Frontier.prepare), the march-stone kept as a place whose road goes no further, as a sea's
+      shore already is; once the career's dragon (Career.dragon) and the warden of Dun Rìerdan have places inside the
+      first country. Deletes the engine's slowest transition (OR-5320) and about a dozen crossing specs. A choice of
+      the world's shape: the owner's call (doc/architecture/perf/country-beyond-1201.md) | the owner, 1 December; the
+      meter-1201 builder
+    Status: open (1 Dec)
+    When: M22-beta, World
