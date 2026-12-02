@@ -1,7 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from '../ui/screen-types';
 import { type Entity, type Objective, type Operator, EntityIndex, Spatial, ObservationText, Earned } from 'kyr-lang';
-import { Passages } from '../ui/passages';
+import { AimPlaced } from './aim-placed';
 import { AimAdvances } from './aim-advances';
 import { Stakes } from '../ui/stakes';
 import { FictionalTime } from '../campaign/fictional-time';
@@ -44,7 +44,7 @@ export class Undertakings {
     const w = campaign.world, m = campaign.module, actor = campaign.playerActor ?? 'party';
     if (Earned.has(Earned.of(w, campaign.playerActor), 'the_map')) { return false; }
     const here = w.one('at', actor);
-    return !!here && Passages.apart(m, here, this.places(campaign, o));
+    return !!here && AimPlaced.apart(m, here, this.places(campaign, o));
   }
   // Only what the player chose to follow (the owner, 12 November: gold only after Follow this; with none followed, no
   // gold at all). The company's own errand is no longer followed for them: it is held, and offered to be followed.
