@@ -7,7 +7,7 @@ The owner, 1 December (evening):
 
 This document designs the perks of Westernesse from what the game has today. Every perk names the engine element it
 touches, so the perk-map builder (perkmap-1201) can count it, and a builder can make it. A perk the engine cannot hold
-today is marked **seam**, and the seams worth filing are rows OR-6070 to OR-6083 (§10).
+today is marked **seam**, and the seams worth filing are rows OR-6070 to OR-6087 (§11).
 
 It joins and does not replace:
 
@@ -76,7 +76,7 @@ strongest kind, and the one the doctrine likes best.
 
 | tier | what it changes | offered | at once on the sheet | glyph |
 |---|---|---|---|---|
-| **microperk** | one number in one place: +1 on one skill's checks somewhere, a tenth off a price, an hour more light | by profession, by charm, a few at a level | many (the owner's ten-by-ten of tiny badges) | none: a tally (§9) |
+| **microperk** | one number in one place: +1 on one skill's checks somewhere, a tenth off a price, an hour more light | by profession, by charm, a few at a level | many (the owner's ten-by-ten of tiny badges) | none: a tally (§10) |
 | **minor** | one element intensified everywhere: a skill's checks +2, an attribute +1, a weapon kind's focus | at every level, at creation | a column | none: a tally |
 | **major** | a rule changed or a capability granted: an act only its holder has, an aspect seen sooner, a trade-off | at creation's last page; at the levels of an act's turn (3, 5, 7, 10…); by the second list | a handful | its own, unique |
 | **legendary** | the end of a path: what nowhere else in the game gives | once, at a path's end (fully trained, paid or quested) | one or two in a life | its path's, in the legendary ring |
@@ -90,13 +90,62 @@ perk is a spec where the perk's holder sees a row, a mark or an outcome that a l
 | kind | shape | engine | example |
 |---|---|---|---|
 | **boost** | more of what is already there | modifiers, checks, bonuses | *Strong Back*: strength +1 |
-| **trade-off** | less of one thing for a larger change elsewhere | modifiers negative and a rule or a grant | *Lean Years*: strength −2, a third more initiative and a free first move |
+| **trade-off** | less of one thing for a larger change elsewhere | modifiers negative and a rule or a grant | *Lean Years*: strength −2; a gap too narrow for others (bars, a window, a crawl) is a way |
 | **rule change** | a rule reads differently for its holder | a Kyr act's `Requires` with `capable`, automaticChecks, a trigger | *Howdy, Sheriff*: every townsperson in a desert town can be asked about strangers |
 | **capability grant** | a skill, an ability, a spell, a slot | skills, grants.abilities, spellAccess, a sheet slot | *Second Satchel*: a charm slot |
 | **lens or perception** | an aspect seen that was hidden, or seen sooner | Reach by the perk; a sense; a lens earned | *Far-seeing*: the aim's gold one place further, in act I |
 
 A perk has exactly one kind, the one its acceptance proves. A trade-off is a kind of its own because its cost must be
 shown before it is chosen (the row says both halves).
+
+### The perk test
+
+The owner's product brief (1 December) gives the acceptance for every major perk, and for every legend:
+
+> What can this protagonist now perceive, attempt, produce or accomplish that they could not before?
+
+A perk that answers only "the odds are better" is a microperk at most. A major is a **new verb, not better odds**: with
+dexterity, catch a falling thing or slip under a closing gate; with a mace, break what bars a way. Where a major in this
+document carries a number, the number is its lesser half and the verb is what it is offered for. The acceptance spec of
+a major checks the verb: the holder is offered an act, sees a mark or reaches an outcome that a life without it is not.
+
+### Depth of change
+
+A major or a legend is graded by how deep its change goes (the brief's substrate and depth), so a level's offer and a
+legend's place can be weighed:
+
+| depth | what changes | examples here |
+|---|---|---|
+| **reveal** | the holder perceives what was there | the five colour majors; Leaf-Reader; Old Masons' Marks; Ear to the Wall; Omniscience |
+| **enable** | the holder can attempt an act no one else can | Howdy, Sheriff; Lean Years; Reckless; Bone-Breaker; Fairy Ring; Ariadne's Thread |
+| **transform** | the holder's act changes a thing or a place for a time | Stone to Mud; Call the Storm; Eclipse; Wild Shape; Thrall |
+| **establish** | the holder's act writes a lasting fact to the world | The Law Is Written; Spring of Life; Sanctuary; Unbreakable Seal; Kingmaker (legend) |
+| **transfigure** | the holder becomes another kind of being, or the world's rule for them changes for good | The Lich's Bargain; the Winter Queen; Thrice Raised; the Unborn King crowned |
+
+A level's major offers are mostly reveal and enable; transform from the act-two levels; establish at a path's
+legendary; transfigure only by a legend, a secret conjunction or a forbidden Arcanum. The census counts the depths, so
+the map shows where the game is all reveal and no establish.
+
+### One capability, many origins
+
+A capability given by a teacher, a charm, a calling or a deed is **one thing in the engine**, not four
+implementations. The engine already has the form: a capability is an id the world relates, `capable(company,
+capability)` and `brings(member, capability)` (data/rules/core.kyr), written from what each member has
+(CreatureFacts: skills from a calling, a background, an item worn), and read by every act's `Requires` and by Reach's
+`by`. So:
+
+- **A perk grants capabilities; it does not implement them.** The perk record's `grants` names capability ids
+  (`beast_speech`, `lean`, `vault`, `howdy_sheriff`). The act the capability opens is written once, in the module that
+  owns the place, requiring `capable(actor, beast_speech)`.
+- **Every origin is a source of the same id:** a calling's `skills`; a background's; a charm's (an item's skills, so a
+  carried card or trinket); a teacher (`learn_skill`, `train_member`); a perk (a trait's `skills`); a deed (a legend:
+  OR-6080). The sheet says where each came from (capability-sources.feature), and losing one source (a charm put away)
+  loses the capability only if no other source gives it.
+- **Capabilities are catalog entries:** data/catalog/skills.json already holds capabilities that are not checks
+  (`light`, `sunlight`, `knell`, `oath`, `reading_the_dead`: `rests` none). A new verb is a new entry there, with its
+  description; a perk adds no new kind of thing.
+- *Beast Speech* is the worked example: the nature domain's start, the druid's teaching, a fox charm and the deed of
+  sparing a beast all assert `brings(member, beast_speech)`; the one act "Ask the {animal}" requires it.
 
 ### When perks are offered
 
@@ -122,6 +171,7 @@ Every perk, of every tier, is one entry with these fields (the perk-map builder'
 
 ```
 id, name, tier (micro|minor|major|legendary|legend), kind (boost|trade-off|rule|grant|lens),
+depth (reveal|enable|transform|establish|transfigure: majors and above), grants: [capability ids],
 elements: [the perk map's axes it touches, §2], engine: [the vocabulary above it uses],
 offered: creation|level|profession|found|second-list|deed, requires: the conjunction, glyph (major and above),
 line: what it changes in play, in one sentence
@@ -133,7 +183,7 @@ uses is unexplored.
 ## 2. The perk map's axes: every perkable element today
 
 Each element below exists in the code or the data. For each: what a **boost** is, what a **trade-off** is (what is
-given up, what is gained), and what a **rule change** is. The named perks are those of §3 to §8 where one is designed;
+given up, what is gained), and what a **rule change** is. The named perks are those of §3 to §9 where one is designed;
 the rest are the shapes a later wave fills. Each cell names its engine element.
 
 ### 2.1 The six heroic attributes
@@ -144,12 +194,12 @@ lowers the attribute and pays in a rule; a rule change makes the attribute stand
 
 | attribute | boost | trade-off | rule change |
 |---|---|---|---|
-| strength | +1, carries the harvest home | −2 for a free first move (*Lean Years*) | brawn rests on constitution (*Mule-stubborn*) |
-| dexterity | +1, light fingers | −2 for damageReduction 2 and no fall (*Heavy-Footed*) | lockwork rests on intelligence (*Theory of Locks*) |
+| strength | +1, carries the harvest home | −2 for narrow ways (*Lean Years*) | brawn rests on constitution (*Mule-stubborn*) |
+| dexterity | +1, light fingers | −2 for holding a doorway no foe passes (*Heavy-Footed*) | lockwork rests on intelligence (*Theory of Locks*) |
 | constitution | +1, iron gut | −2 for a fatigue point a day (*Burning Bright*) | death saves roll twice, keep the better (*Hard to Kill*) |
 | intelligence | +1, quick study | −2 for deception +2 and insight that cannot be lied to (*Unlettered Cunning*) | lore rests on wisdom (*Old Wives' Lore*) |
-| wisdom | +1, patient | −2 for initiative +3 and a charge's crit range +1 (*Reckless*) | insight rests on charisma (*Warm Read*) |
-| charisma | +1, bearing | −2 for saves +2 and an extra act while alone (*Lone Wolf*) | intimidation rests on strength (*Big Shadow*) |
+| wisdom | +1, patient | −2 for striking first out of any talk (*Reckless*) | insight rests on charisma (*Warm Read*) |
+| charisma | +1, bearing | −2 for going unseen alone (*Lone Wolf*) | intimidation rests on strength (*Big Shadow*) |
 
 ### 2.2 Skills (24)
 
@@ -360,9 +410,9 @@ a fact earned (a descent made: the deed OR-6080 holds).
 | forest | the ambusher | **Greenwood Ambush** | forest, and a bow focus or a ranger | a fight in forest the company saw coming: it acts first, and its first round's blows +2 to hit (the fight's `moment`; first-round modifiers: seam OR-6081) |
 | marsh | the reed-stalker | **Sunk in the Reeds** | marsh, and stealth | concealment 20 in marsh (`modifiers.concealment`, `environment` marsh: today's vocabulary), and once a day `slip_past` a band there without a roll |
 | mountain | the pass-holder | **Hold the Pass** | mountain, and a warrior or arms profession | at a narrow way (Environment.heights: stair, ladder, shaft, climb), damageReduction +2 and the holder's taunt draws every foe |
-| frost | the winter wolf | **Winter's Teeth** | frost, and any weapon focus | cold resist 0.5 (`resistances`), and never weary in frost (Environment.weary reads the perk: seam OR-6081) |
-| desert | the sand-raider | **Sandstorm Rider** | desert, and a mounted profession (spahi, charioteer, broncobuster, forerider, equestrian) | in desert, initiative +4 and a charge's blow ×1.5 (`abilityDamage.charge`) |
-| town | the watch-captain | **Know the Alleys** | an arms or shadows profession | a fight in a settlement: initiative +2 and ac −1 (`environment` urban), and the way back is certain (the moment's retreat, PT-10) |
+| frost | the winter wolf | **Winter's Teeth** | frost, and any weapon focus | hunts the snow by night: in frost at night, a band seen is the holder's to fight or to let pass (`slip_past` without a roll); cold resist 0.5; never weary in frost (Environment.weary reads the perk: seam OR-6081) |
+| desert | the sand-raider | **Sandstorm Rider** | desert, and a mounted profession (spahi, charioteer, broncobuster, forerider, equestrian) | rides through a sandstorm: in desert weather the company would shelter from, a journey goes on, and a band met in it is charged before it forms (initiative +4, `abilityDamage.charge` 1.5; the weather's hold on travel read through the perk: seam OR-6077) |
+| town | the watch-captain | **Know the Alleys** | an arms or shadows profession | loses a pursuer in the streets: a fight in a settlement can always be left by the alleys (the moment's retreat, PT-10, never held); initiative +2 there (`environment` urban) |
 | below | the corridor sergeant | **Corridor Drill** | a warrior or arms profession, and a descent made | below, the guard covers two companions, and a retreat to the last room is never held (`held` stays 0) |
 
 #### Green: what is to be gained (trade, barter, economics)
@@ -398,10 +448,10 @@ hidden in a detail.
 | attribute | perk | tier, kind | cost | gain | engine |
 |---|---|---|---|---|---|
 | strength | **Ox-Shouldered** | minor, boost | — | strength +1 | `modifiers.attributes` |
-| | **Lean Years** | major, trade-off | strength −2 | initiative +3, and the first act of every fight is free (it spends no action) | attributes; initiative; first-round actions (seam OR-6081) |
+| | **Lean Years** | major, trade-off | strength −2 | a way too narrow for others (bars, a window, a crawl, a gap under a gate) is a way for the holder alone, and initiative +3 | attributes; a passage's requirement read as `capable(lean)` |
 | | *Bookish Frame* | minor, trade-off | strength −1 | one more skill learnt at each level (`learn_skill`) | attributes; a skill slot |
 | dexterity | **Light Fingers** | minor, boost | — | dexterity +1 | attributes |
-| | **Heavy-Footed** | major, trade-off | dexterity −2 | damageReduction 2, and never knocked down (`immune` prone) | attributes; damageReduction; immune |
+| | **Heavy-Footed** | major, trade-off | dexterity −2 | holds a doorway: while the holder stands in a narrow way, no foe passes to the back rank; never knocked down (`immune` prone) | attributes; immune; a guard that holds the way (seam OR-6081) |
 | | *Steady Rest* | minor, trade-off | dexterity −1 | +1 to hit with a heavy weapon | attributes; `perks[].weapon.weight` heavy |
 | constitution | **Iron Gut** | minor, boost | — | constitution +1; saves against poison +1 | attributes; saves |
 | | **Burning Bright** | major, trade-off | constitution −2 | a fatigue point more each day (§6) | attributes; the day's budget (OR-1200) |
@@ -410,15 +460,32 @@ hidden in a detail.
 | | **Unlettered Cunning** | major, trade-off | intelligence −2 | deception +2, and a lie told to you is always known for one (`automaticChecks` insight against a lie) | attributes; checks; automaticChecks |
 | | *Single Mind* | minor, trade-off | intelligence −1 | saves against magic and madness +2 | attributes; saves |
 | wisdom | **Patient** (the sign's gift, now chosen) | minor, boost | — | wisdom +1 | attributes |
-| | **Reckless** | major, trade-off | wisdom −2 | initiative +3, and a charge's critical on 19–20 (`criticalRangeIncrease` with `charge`) | attributes; initiative; abilityDamage or crit by ability (seam OR-6081) |
+| | **Reckless** | major, trade-off | wisdom −2 | "Strike first": an act in any talk with someone hostile that begins the fight with the holder's blow, before the other side acts | attributes; a talk act requiring the perk; the fight's moment |
 | | *Head in the Clouds* | minor, trade-off | wisdom −1 | violet reach +1, mathematics +2 | attributes; Reach wonder; checks |
 | charisma | **Bearing** (the sign's gift, now chosen) | minor, boost | — | charisma +1 | attributes |
-| | **Lone Wolf** | major, trade-off | charisma −2, and no one recruited while it is held | every save +2, and a second act each turn while the company is one (`extraAttacksPerTurn` when alone: seam OR-6081) | attributes; saveVersusAll; recruit refused |
+| | **Lone Wolf** | major, trade-off | charisma −2, and no one recruited while it is held | alone, `slip_past` needs no roll and a road's wandering bands do not find the holder; every save +2 | attributes; saveVersusAll; a check passed when the company is one (seam OR-6081); recruit refused |
 | | *Ugly Truth* | minor, trade-off | charisma −1 | `face_down` passes against a band weaker than the company (the reckoning's slight or fair) | attributes; automaticChecks by danger |
 
 The rule changes in §2.1 (an attribute standing for another in one skill: *Mule-Stubborn*, *Theory of Locks*, *Hard to
 Kill*, *Old Wives' Lore*, *Warm Read*, *Big Shadow*) are minors of a later wave; they need a skill's `rests` read from
 the holder (OR-6075).
+
+### New verbs (the brief's examples, made capabilities)
+
+The brief names verbs a perk should give. Each is a capability (one id, many origins: §1), so each is offered as a
+major by its first origin listed and reachable by the others.
+
+| perk (capability) | the verb: what the holder can now do | origins | engine | depth |
+|---|---|---|---|---|
+| **Surefooted** (`surefooted`) | slip under a closing gate; cross a ledge, a beam or ice where others need a rope (dexterity's verb) | dexterity 15 at a level; the tumbler's teaching; the Fool card carried | a passage's or a trap's requirement read as `capable`; the closing gate a timed way (seam OR-6081) | enable |
+| **Quick Hands** (`quick_hands`) | catch what falls (a thrown flask, a dropped key, a companion at a ledge's edge); take a thing off a table mid-talk | dexterity 15; the thief's calling at level 3; the juggler's background | an act on a falling or offered thing requiring the capability; a fall's harm averted for a companion | enable |
+| **Beast Speech** (`beast_speech`) | ask an animal one question, and be answered | the nature domain's start; a druid's teaching; a fox charm; the deed of a beast spared | an act "Ask the {animal}" requiring the capability; the answer a fact known (`knows`) | enable |
+| **Celestial Navigation** (`celestial_navigation`) | find the way by the stars: a journey by night loses no way, and `watch_sky` gives a bearing to a place known | astronomy at a level; a navigator's background; the Star-Pilot's build (Night Caravan) | Reach undertaking by night (seam OR-6081); `watch_sky`'s result | reveal |
+| **Architectural Insight** (`architectural_insight`) | read a building: its hidden room, its weak wall, the way its builders meant it to be entered | an architect's or mason's path; the Old Masons' Marks build; a book of the builders read | a hidden passage revealed by `examine` requiring the capability; Reach exploration +1 within a site | reveal |
+| **Ritual Literacy** (`ritual_literacy`) | read and perform a rite found written: a ward, a burial, a summoning in an old hand | rites at a level; a faith profession's path; a liturgy read (`read_item`) | a rite written in the world (an item that teaches) performed as an act requiring the capability | enable |
+| **Inspired Leadership** (`inspired_leadership`) | rally a breaking company: a companion who would flee stands; a hireling follows into the dark | charisma 15; the bard's `inspire`; a captain's background; the deed *Fellowship* | morale (`flee`) refused while the leader stands; a command point a day (§6) | enable |
+| **Master Artificer** (`master_artificer`) | make a thing that was not: a lock, a lamp that never gutters, a device of the Mathematical Age repaired | a mechanisms profession's legendary; the Clockwork Sympathy build | an act of making (`making.kyr`, `raise_quality`) requiring the capability; a new item kind written | establish |
+| **Dream Walker** (`dream_walker`) | at a rest, walk into a sleeper's dream nearby and ask one thing they would not say awake | the oneiromancer's path; the Dreambound start (§8); the mystic's telepath way | an act at `rest` requiring the capability; the answer a fact known | reveal |
 
 ## 5. Professions, arms and armour, schools and domains
 
@@ -617,15 +684,15 @@ is wielded needs a grant held by weapon (the same seam).
 | bow | *Bow Focus* | **Marked Quarry** | the ranger's `hunters_mark` is known with a bow | grants |
 | dart | *Dart Focus* | **Rain of Darts** | a second throw each turn while darts are wielded | `extraAttacksPerTurn` by weapon |
 | whip | *Whip Focus* | **Disarm** | `dirty_trick` is known with a whip; the foe struck is −2 to hit for the fight | grants; a status laid |
-| crossbow | *Crossbow Focus* | **Braced Shot** | a crossbow's critical on 19–20, and its first shot comes before any blow | criticalRangeIncrease by weapon; initiative |
-| flail | *Flail Focus* | **Around the Guard** | +2 to hit against a foe that defends or guards | toHit by the foe's status (seam OR-6081) |
-| mace | *Mace Focus* | **Bone-Breaker** | +2 damage against the undead and constructs | bonusDamage by foe kind (seam OR-6081) |
+| crossbow | *Crossbow Focus* | **Braced Shot** | shoots through a gap: a foe behind the front rank or behind cover can be the target | the fight's targeting (seam OR-6081) |
+| flail | *Flail Focus* | **Around the Guard** | strikes past a guard: a foe guarding another cannot shield it from the flail's blow | the guard's interception (seam OR-6081) |
+| mace | *Mace Focus* | **Bone-Breaker** | breaks what bars: a barred door, a coffin's lid, a construct's joint broken with the mace, without brawn | a passage's or a thing's requirement read as `capable(bone_breaker)` |
 | pick | *Pick Focus* | **Armour-Splitter** | a hit lays *sundered* on the foe: its ac 1 worse for the fight | a status laid on hit |
 | warhammer | *Hammer Focus* | **Ringing Blow** | a critical stuns for a turn (`stun`) | a status on a critical (seam OR-6081) |
 | morningstar | *Morningstar Focus* | **Spiked Momentum** | a critical lays `bleed` | a status on a critical |
-| staff | *Staff Focus* | **Staff of the Road** | evasion +1, and a spell cast with a staff in hand has its DC +1 | evasion; bonusSpellDC by weapon |
+| staff | *Staff Focus* | **Staff of the Road** | vaults with the staff: a gap or a low wall is a way; a spell cast with a staff in hand has its DC +1 | a passage's requirement read as `capable(vault)`; bonusSpellDC by weapon |
 | shuriken | *Shuriken Focus* | **Three Stars** | one throw strikes three foes, each at half | an attack of three targets (seam OR-6081) |
-| sling | *Sling Focus* | **The Shepherd's Stone** | +2 damage against a Large foe | bonusDamage by foe size (seam OR-6081) |
+| sling | *Sling Focus* | **The Shepherd's Stone** | brings down a flier: a foe in the air struck by the sling falls to the ground (`prone`) | a status laid by foe kind (seam OR-6081) |
 | spear | *Spear Focus* | **Set Against the Charge** | `set_spear` known; a foe closing on the holder is struck first | grants |
 | trident | *Trident Focus* | **Netman** | the ranger's `ensnare` known with a trident | grants |
 | javelin | *Javelin Focus* | **Opening Throw** | the first round's throw spends no action | first-round actions (seam OR-6081) |
@@ -677,7 +744,7 @@ the choice of path.
 | magic | *Spell-Sense*: violet reach +1 | *Siphon*: a spell countered returns a slot | **Unravel**: any status laid is lifted | things identified for coin | **The Weave Answers**: one spell of any list known |
 | nature | *Beast-Speech*: an animal answers one question | *Thornwall*: `ensnare` known | **Wild Shape**: the shape of a beast met taken (`polymorphed`) | herds and crops blessed | **Green Man**: in forest, a grove's guardian fights beside the company |
 | oceans | *Sea-Born*: holds breath; cold resist 0.25 | *Calm Waters*: a water way is safe | **Tide-Call**: a coastal way opened by the tide for a day | the fishing fleet blessed | **Lir's Road**: water walked as ground |
-| order | *Oath-Bound*: saves against charm +2 | *Witness*: a lie told in a town with a law is known | **Judgement**: a foe who broke an oath to the company takes double harm | disputes settled for a fee | **The Law Is Written**: a law made in a town (a toll lifted, a ban laid), written to the world |
+| order | *Oath-Bound*: saves against charm +2 | *Witness*: a lie told in a town with a law is known | **Judgement**: an oath-breaker can neither flee the holder nor lie to them | disputes settled for a fee | **The Law Is Written**: a law made in a town (a toll lifted, a ban laid), written to the world |
 | poison | *Antivenom*: immune to poison | *Venomed Edge*: `poison_weapon` known | **Plague-Ward**: the company immune to disease and poison | remedies sold | **Airmid's Garden**: every herb known; any draught brewed |
 | storms | *Weather-Sense*: `watch_sky` tells tomorrow's weather | *Thunder Voice*: intimidation +2 in a storm | **Call the Storm**: the weather changed for a day, written to the world | rain made for farms | **Taranis's Wheel**: a lightning stroke once a fight, at no cost |
 | trickery | *Light Touch*: `steal_by` +2 | *Two Faces*: once a day, a lie passes without a roll | **Switcheroo**: places swapped with a companion in a fight | cons run | **Gwydion's Mask**: for a day, the town takes the holder for another (seam OR-6081) |
@@ -790,7 +857,193 @@ at the next level's offer). Knowing is never enough to *hold* the perk; it shows
 The intelligent books, refugees of the Mathematical Age (review-1201-product), are the natural keepers of the hidden
 conjunctions: a book that speaks knows which lives it was written for.
 
-## 8. The first wave: 59 perks where play is
+## 8. Constrained starts, secret conjunctions, the Tarot, standings
+
+### Constrained starts
+
+A constrained start is a **major perk taken at creation** that binds the whole life to one constraint, and pays for it
+with one exceptional possibility (the owner, 1 December: the Gladiator is an optional constrained start and the
+encounter laboratory's first fixture; the reference game stays the default). Each is built as a standing is
+(data/standing/*: a module of its own, with its clocks and its work in Kyr), installed at creation beside the standing
+(seam OR-6084). Its constraint is a set of acts refused or forced and a clock; agency grows until the constraint itself
+can be changed by an act, never by waiting. Each also exposes a part of the engine to a test no ordinary life gives it.
+
+| start | the governing constraint | the exceptional possibility | what it exposes about the engine | how agency grows to change the constraint |
+|---|---|---|---|---|
+| **Gladiator** | a fight in the arena each day, compulsory (a scheduled fight); the town's other doors shut while the contract stands | rapid levels (experience doubled in the arena); the crowd's favour, a resource spent on a reprieve or a patron | the encounter laboratory: combat grammar, a fight's cost, death in a fixture, a hundred battles headless | the crowd's favour buys a patron who buys the contract; ten wins earn the thumb; at the end, the arena itself bought (establish) |
+| **Condemned** | a sentence: the gallows in seven days (a clock); the watch knows the face | nothing to lose: fear immune; a law broken adds nothing to the sentence | clocks and deadlines; the death edifice; investigation as a race | the true culprit established as a fact (the sentence overturned); a pardon bought from a lord; or flight, and life as an outlaw |
+| **Anchorite** | walled in a cell at a shrine: no `go`, the world seen through one window | the town comes to the cell: every visitor asks counsel; Dream Walker and Ritual Literacy from the start | conversation as encounter (people who ask); knowledge without movement; facts reported against facts observed | counsel given that changes the town (establish); released by the bishop's word, or the vow broken (a mark the world keeps) |
+| **Royal Hostage** | held at a foreign court as surety: the city is the whole map, a guard at the gate | the court's doors open as an aristocrat's (known +2 there); its secrets within reach | bonds, law and allegiance; a city as one hex of depth | the court's trust earned to the freedom of the city; ransomed by the house; or escape, which writes a war between the two |
+| **Accursed** | a named curse: coin held rots, or a light never stays lit, or beasts flee the holder | the cursed see the uncanny: violet reach +2, and a curse's maker can be traced | conditions as world facts; bargains with a price (OR-3177) | the curse's origin found and lifted, turned on its maker, or embraced (transfigure) |
+| **Dreambound** | sleeps twelve hours, and half lives in dreams: a rest is longer, a night watch never kept | Dream Walker from the start; dreams tell true things, held as believed until seen | rest, time and the provenance of knowledge (believed, observed) | the binder found: woken for good (the dreams lost), or made the dream's master |
+| **Last Survivor** | no kin, no contacts, no standing: the home is ash | the last of a people's lore (a skill no one else has, as the knell or the oath); the killers' trail known | history and the world that lives where unvisited | vengeance; the home refounded as a settlement (establish); or the lore carried to a new people |
+| **Unborn King** | a prophecy names the life heir to a crown that does not yet exist; those who fear it hunt the holder | the signs answer: the sky's signs speak at `watch_sky`, and the golden path is glimpsed | sagas, the long campaign, the central drama made personal | the kingdom founded (establish), the crown refused, or the prophecy fulfilled (transfigure) |
+
+**Standings as relationships to the central drama.** The brief reads the four standings (commoner, adventurer, the
+game's `hero`; aristocrat; prince) not as difficulty alone but as where the life stands to what the world is about:
+the commoner beneath it (the drama happens to them), the adventurer hired into it, the aristocrat invested in it (a
+stake and a debt), the prince at its centre (the claim). A constrained start combines with a standing, and the pair is
+its own story:
+
+| start | as a commoner | as a prince |
+|---|---|---|
+| Gladiator | sold to the arena for a debt: wins buy freedom, the crowd is the only friend | a hostage made a spectacle: each win shifts the court; the rival bets against the holder |
+| Condemned | hanged for a lord's crime: no one will hear it | condemned by the usurper: the claim is the crime |
+| Anchorite | a village's holy fool, walled in for their own good | a prince walled in to keep them from the throne, counselling the kingdom from a cell |
+| Royal Hostage | a servant taken with the house's child, forgotten in the exchange | the house's heir, the treaty's whole surety |
+| Accursed | cursed by a witch for a debt | cursed in the cradle by the rival's mother |
+| Dreambound | dreams of a palace never seen | dreams the reign the prince would have had |
+| Last Survivor | the last of a burnt village | the last of a fallen house, its claim alone |
+| Unborn King | the prophecy's heir born in a ditch | the prophecy is the rival's |
+
+A constrained start is a difficult choice (the Major Arcana, below): taking one opens the forbidden cards to the
+creation draw, so the Condemned may begin with the Unsheathed Sword and the Accursed with the Closed Eye, each a
+deeper bind. A constrained start is offered at creation the same way, as an engine question on its own step (after
+the standing, since the pair is the story): each start shown large with its painting, its constraint and its
+possibility said plainly, and "No such start" first among the options, the reference game being the default.
+
+Each combination is a creation fact, so it can be a conjunction (§1): the commoner Gladiator's second list holds
+*Crowd's Darling*; the prince Anchorite's, *The Voice in the Wall*.
+
+### Secret conjunctions
+
+About one valid build in fifty holds a secret conjunction. They follow three rules from the brief:
+
+- **Some arise from apparently disadvantageous choices.** The trade-off taken, the weak ancestry, the poor standing:
+  the player who chose badly by the numbers is the one the world surprises.
+- **Qualitative powers, not bigger numbers.** Each is transfigure or establish in depth: a sovereignty, a sense, a rule
+  of the world bent.
+- **Hinted by the world's literature and its intelligent books** (§7): never offered unknown, never explained in the
+  interface.
+
+| secret | the conjunction | the power | engine | glyph |
+|---|---|---|---|---|
+| **The Winter Queen** | frost start; Lone Wolf (charisma given up); Winter, the black card, carried at creation's end | sovereignty over winter: in frost the weather is hers to set (snow called or stilled, written to the world); creatures of cold parley before they fight; cold never harms the company | the weather as a world fact set by an act; a talk opened with cold kinds; immune cold | **new: winter_crown** |
+| **The Sightless Astronomer** | *Sightless* (a trade-off: no sight; sound perceived a place further) and astronomy | hears the stars: Celestial Navigation; by night, the hex's wonders heard wherever they are; illusions and blindness have no hold | the senses (screen-economy's Sense) read per member (seam OR-6085); Reach wonder by night; immune to sight effects | spells.spark |
+| **The Holy Fool** | Unlettered Cunning and Reckless (wisdom and intelligence given up) and a faith profession | the fool's truth: no talk ever closes against the holder, no one strikes first at them in a settlement, and the golden path is glimpsed in dreams | talk's refusals read through the capability; a town's bands' intent; Reach undertaking at rest | signs.sign_sower |
+| **The Gentle Ogre** | an ogre (intelligence −2) with Bookish Frame (strength given up) and a learning profession | the intelligent books speak to the holder first: a book read becomes a companion that answers one question a day | a book as a member-like voice (seam OR-6085); `knows` | peoples.half_orc |
+| **The Debtor Saint** | an aristocrat who leaves the creditor's hundred unpaid, with the hospitality domain | every debt owed in the town is forgiven at the holder's word, and returned as loyalty: a command point a day per house forgiven | debts as world facts (the standing's creditor); command points (§6) | reasons.courier |
+
+The jackpot (the owner's catfolk path to *Omniscience*) is the sixth, and the deepest hidden.
+
+### The Tarot
+
+The arcana are cards that are charms (data/rules/arcana.kyr; data/catalog/items/arcana.json): learnt, a small lasting
+gift; carried, a larger one; set in a tier of the character's book, what that tier is for (a skill, a knack, a price
+held off, a name in legend, a pledge). In the perk map:
+
+- **An ordinary Major Arcanum** (the Fool, the Magician, the High Priestess… the faces arcana.kyr numbers) is a charm:
+  its learnt gift a microperk, and carried or set in the book, a major: a gift that is a new verb and a drawback that
+  binds the life (the Major Arcana, below). Each grants capabilities by the one machinery (§1).
+- **A forbidden Arcanum** is a black card (today's five: the Masked Heart, the Horned Bride, the Bonfire, Aphrodite,
+  Winter, each an attribute +2 with a price) taken further: its **restriction reshapes the whole life**, and its gift is
+  transfigure in depth. While it is slotted the restriction holds; it is taken by theft or gift only, and putting it
+  down has a price the world keeps.
+
+| forbidden Arcanum | the restriction | the gift | what it makes precious |
+|---|---|---|---|
+| **The Unsheathed Sword** | a foe seen is a fight: no parley, no flight, no `slip_past` once a band is in sight | the holder's blow is never turned (no guard, no concealment, no images) | scouting and divination: seeing the band before it sees you (red reach, Augury) |
+| **The Closed Eye** | no sight: the Look lens closed, the painting dimmed to what is heard | what is hidden from eyes is not hidden from the holder: illusions fail, the invisible is sensed | the companions' eyes, the other senses, a guide |
+| **The Empty Purse** | never more than ten coin held: the rest is given where the holder stands | gratitude: every gift returns as a command point (§6) and a name known | barter, favours and the company's own purse |
+| **The Burnt Bridge** | a place left is never re-entered | every first entry finds the place's best (`loot` +2, a cache shown) | maps, wayfinding, choosing the way |
+| **The Silent Tongue** | no speech: talk only by gesture or by writing | what is written by the holder is believed (deception passes in writing) | the book, a scribe in the company, a companion who speaks |
+
+Each restriction is a set of acts refused while the card is slotted, and each gift a capability: seam OR-6086.
+
+### The Major Arcana
+
+The ordinary Major Arcana, each matched to an old master's painting the corpus already holds (data/paintings/
+registry.json ids), from the owner's and the lead's draft (1 December). Each card is a charm (above): carried or set in
+the book, it gives a **gift that is a new verb or a perception** and binds its holder with a **drawback that is a
+constitutional constraint**, a rule of the life while the card is held, never a number. The gift and the drawback come
+together: no card is all gift. Each gift is a capability (one machinery, §1); each drawback is acts refused, forced or
+changed while the card is held (the forbidden Arcana's machinery, seam OR-6086, at a gentler price).
+
+| | card | painting | gift | drawback | engine | glyph |
+|---|---|---|---|---|---|---|
+| 0 | the Fool | `jester` | *Blessed Beginnings*: a first visit to a place offers one more chance-encounter row | can never learn a place's map: every return is told as new, and the gold is seen one step ahead only | an Explore… draw on a first visit (OR-1200's lottery); `visited` not kept for the map; Reach undertaking held to 1 | peoples.sylph |
+| I | the Magician | `alchemist` | any mundane thing carried stands in for a spell's component or a device's part | each casting consumes a carried thing | a component's requirement read through the capability; a casting's cost an item (seam OR-6087) | spells.summon |
+| II | the High Priestess | `aspirant` | the blue lens from act I; a secret withheld is shown greyed, "something is withheld here" | cannot lie: rows of deceit and bluff are never offered | Reach knowledge (OR-6073); the grey shade (an Atlas Shade, as deep blue: seam OR-6087); `pass_off` and deception refused | callings.mystic |
+| III | the Empress | `empress` | gardens, herds and stores she tends yield double; the company's rations last a day longer | what she makes flourish withers if she is gone more than a few days | `gather` and a holding's yield doubled; rations (OR-6078); a clock on what she tends (seam OR-6087) | signs.sign_sheaf |
+| IV | the Emperor | `king` | one order a day to anyone of lesser station present, obeyed | can neither take a commoner's work nor ask a favour | an act requiring the capability, compared by station (data/rules/station.kyr); a command point (§6); `work_keep` and the asks of favour refused | **new: orb_sceptre** |
+| V | the Hierophant | `hierophant` | knows every shrine's observance, and is received at any temple as kin | bound by one order's vows: the acts its vows forbid are shown black | `make_offering` and a shrine's welcome through the capability; the black shade for an act forbidden (the brief's shades: seam OR-6082's family) | callings.cleric |
+| VI | the Lovers | `hero` (Telemachus and Eucharis) | one companion shares hit points and knowledge with the holder | that companion's death is the holder's, unless a deed breaks the bond | shared hit points between two members (**seam OR-6087**); `knows` shared; death bound to death | spells.charm |
+| VII | the Chariot | `chariot` | each day travelled without turning back adds 1 to every check, up to 3 | a retreat costs the bonus and a day's fatigue | a journey's direction kept as a fact; `allRolls` by it; fatigue (OR-1200) | spells.move |
+| VIII | Strength | `lion` | calms a beast and bargains with it instead of fighting | may never strike first at a beast | a talk opened with beasts (Beast Speech's act); the first blow refused against a beast | **new: lion** |
+| IX | the Hermit | `hermit` | alone, sees the hidden, and studies at double speed | companions leave past two | Reach exploration and knowledge +1 when the company is one (OR-6081); `learn_skill` time halved (OR-6077); a third companion refused | **new: hermit_lamp** |
+| X | the Wheel of Fortune | `mystic` (enthroned before a great wheel) | reroll any roll once a day | the world rerolls one of the holder's rolls once a day, unasked | a reroll (seam OR-6081, as Foretelling); the **world's unasked reroll** a seam of its own (OR-6087) | **new: wheel** |
+| XI | Justice | `justice` | knows a lie when told one, and courts heed her | each wrong witnessed is an obligation, or standing is lost | insight against a lie passes (`automaticChecks`); a court's ruling through the capability; an obligation as an undertaking forced, standing's `known` lost (seam OR-6087) | **new: sword_scales** |
+| XII | the Hanged Man | none: **a commission** | sees the reverse of a situation: the second answer to a question, the hidden way out of a place | rewards are delayed to the next return | a talk's second topic and a site's hidden way through the capability; **rewards held until the next return** (seam OR-6087) | **new: hanged_man** |
+| XIII | Death | `death` | speaks with the newly dead, and walks among the dead unmolested | healed only at a death, a burial or a rite | a talk with the newly dead (Psychopomp's act); the undead's intent toward the holder; healing refused but by `bury_companion`, rites or a death | signs.sign_scythe |
+| XIV | Temperance | `scene-nymphaeum` | combines two potions, spells or plans into one act | never more than one of anything at a time | an act composed of two (seam OR-6087); a carry rule of one per kind | lives.life_healing |
+| XV | the Devil | `demon` | a binding pact with anyone: any wish, for any price | each pact a black chain; three unpaid claim the soul | a pact as an undertaking with its price (OR-3177's bargains); the chain a mark kept; the third a death the world keeps | spells.fear |
+| XVI | the Tower | `bolt` | breaks a structure, an oath or an institution outright | what the holder founds falls within a season | a world write that removes (a wall, a bond, a guild); a clock on what is founded | spells.thunder |
+| XVII | the Star | `firmament` (Schinkel's vault for the Magic Flute) | at night under an open sky, the gold always knows the way | by day, indoors or underground, the gold is dimmed | Reach undertaking by the hour and the sky (OR-6081); the dimming a shade of gold (OR-6082's family) | **new: star_water** |
+| XVIII | the Moon | `coven` | sleep shows one true omen of the next day's danger | a moonlit night brings one false row | a danger reckoned at rest, said as a believed fact; a false row offered (seam OR-6087) | **new: moon_towers** |
+| XIX | the Sun | `dawn` | never benighted; lights a room and lifts fear | stealth is never offered | `capable(sunlight)`; fear lifted from the company; `slip_past` and stealth refused | **new: sun_rays** |
+| XX | Judgement | `judgment` | once a life, calls back the dead: a companion, an enemy or a lost truth | every deed is told aloud at the next settlement | a raising by the rules (never a death unmade unasked: it is the card's one call, chosen); a fact restored; deeds told (OR-6080) | **new: trumpet** |
+| XXI | the World | `astrolabe` | finishing any undertaking grants a new verb from it, for good | can never abandon an undertaking once begun | a capability granted on an undertaking seen through; abandoning refused | reasons.map |
+
+**Who is offered a card, and how it is drawn** (the owner, 1 December):
+
+- **The ordinary Major Arcana are offered only to a mystical life, and may be declined.** A life is mystical when its
+  calling is an arcane caster (mage, bard, mystic) or its profession or background is magical. "Magical" is an explicit
+  flag on the catalog entry (`mystical: true` in professions.json and backgrounds.json), never inferred from a name:
+  - professions: astrologer, cartomancer, conjuror, demonologist, diviner, enchanter, enchantress, esotericist,
+    fortune_teller, hermeticist, illusionist, kabbalist, magician, magus, medium, necromancer, oneiromancer, sorceress,
+    spiritualist, summoner, wizard (learning); augur, druid, oracle, pythoness, seer, sibyl, soothsayer, theurge
+    (faith); dream_conductor (stage);
+  - backgrounds: arcanist, mystic, invoker, witch, fortuneteller, secretkeeper (learning); alchemist (healing); cultist
+    (faith).
+
+  Any other life is not offered the step at all: no row, no shut card. A mystical life may answer "Set the cards
+  aside", and begins with none.
+- **A forbidden card is offered only after a difficult choice**, by an explicit, predictable list, never a hidden
+  score. A choice is **difficult** when the catalog entry says so (`difficult: "<why>"`, shown on the entry so the
+  player knows before choosing):
+  1. necromancy: the necromancy school, the death domain, or the necromancer's profession;
+  2. the dark domains: darkness, chaos, poison;
+  3. a trade-off major taken at creation (§4: Lean Years, Heavy-Footed, Burning Bright, Unlettered Cunning, Reckless,
+     Lone Wolf);
+  4. a constrained start (above);
+  5. the commoner's standing;
+  6. a people with two or more scores lowered in the catalog: goblin, gnoll, glimmerkin, catfolk, sylph, undine,
+     birdfolk, fae, minotaur, ogre, kobold, troll (listed by id, so the list changes only when the flag is set, not
+     when a number moves; catfolk's place here is the jackpot's door);
+  7. the margins' kind of life (any profession or background of it).
+
+  One difficult choice opens the forbidden cards to the draw; it is said on the step ("Your necromancy has drawn a darker
+  card"), so the player knows why. A forbidden card is never offered to a life with none of them, and it can always be
+  declined.
+- **How the creation step knows.** The card step comes after the perk, so every fact it reads is already chosen:
+  the calling, the school or domain, the ancestry, the standing, the background and its kind, the profession, the perk
+  and the constrained start (CreationFlow's member). The step is built only when the life is mystical or difficult, by
+  the catalog flags above; nothing is computed in a client.
+- **The picker is a draw, unmistakable.** Today's step (CreationFlow.card(): "Before all this, a card came into your
+  hands. Which?") offers the three black cards to everyone, the gift and the price muted as small facts beneath. The
+  owner wants instead that the player is plainly drawing a card. As an engine question:
+  - `ask`: "You draw a card." (or, after a difficult choice, the step says which choice drew the darker one);
+  - `cards`: three dealt from the deck the life may draw from (the Major Arcana for a mystical life, the forbidden
+    Arcana besides after a difficult choice), dealt by a draw keyed by the life's stable identity, so the same life
+    is dealt the same three; and "Set the cards aside";
+  - each card's own `painting` (the registry id above), its numeral and name, and two plain lines labelled by the
+    engine, **Gift** and **Bound** (or **Price**, for a forbidden card), the same weight as the name: never muted
+    facts beneath;
+  - `present: 'draw'`, a new presentation hint (seam OR-6087): the frame draws the dealt cards large, side by side
+    at 1280 and one at a time at 390, as it draws any hinted step. The page invents nothing: no flip animation, no
+    deck widget beyond what the hint says; a held press takes the card, as every consequential creation choice is
+    taken (CreationReview.press).
+
+**What needs new engine work** (filed as OR-6087): the Lovers' shared hit points; the Hanged Man's rewards delayed to
+the next return; the Wheel's unasked reroll by the world; the Magician's casting cost in things; Temperance's composed
+act; the Moon's false row; Justice's forced obligation; the grey "withheld" shade and the Empress's withering clock.
+
+**Paintings:** every card but one has its painting. **The Hanged Man has none and needs a commission.** And a data
+defect found on the way: the `docent` painting's registry entry carries a raw XMP blob in its `artist` and `credit`
+fields (`</rdf:Seq> </dc:creator> <dc:rights>…`), not a name; the registry's reader should take the creator and
+rights values, not the markup.
+
+## 9. The first wave: 59 perks where play is
 
 Play today is the reference game: the first town, the old woods beside it, the first dungeon below; creation; fights;
 talk and trade. The first wave moves the perk map's coverage most there, and it is ordered so that what today's
@@ -812,6 +1065,10 @@ after creation; the other two each open a dozen perks.
 | H | armour focus | cloth, leather, metal | 3 | OR-6074 |
 | I | profession microperks: each kind's first shape | W1, R1, M1, S1, H1, F1, L1, E1, A1, Wa1, St1, T1, C1, Mg1 | 14 | today's `checks` (A1: OR-6074) |
 
+The new verbs (§4) follow the wave by origin: *Beast Speech* and *Surefooted* are its first capabilities given by more
+than one source, and prove the one machinery (§1) once OR-6070 lands. The constrained starts wait on the encounter
+laboratory and the content push (the owner's order), the Gladiator first.
+
 Group I alone gives every one of the 598 professions and backgrounds a held microperk, since a profession whose shape
 is not yet built takes its kind's first until it is. That is the cheapest coverage on the map.
 
@@ -820,7 +1077,7 @@ sees the row, the mark or the outcome another does not. Howdy, Sheriff is the wa
 begun with a reeve's profession is offered the perk on the second list, and in the first town every townsperson's talk
 has "Seen any strangers?" with an answer the journal keeps.
 
-## 9. Glyphs
+## 10. Glyphs
 
 The owner, through the lead (1 December): every major perk has a glyph, unique among the perks. It need not be unique in
 the interface; better if it already appears in play as a small element, so that the player who attends to it is
@@ -945,7 +1202,50 @@ Existing emblems are named `set.id`; a new one is **new: id** (listed after).
 | Hoard | reasons.debt | the reason for coming "a debt" (a coin) | the debt become a hoard |
 | The Library | acts.the_book | the book | every page read |
 | Breaker of Seals | spells.curse | a curse's effect | the forbidden price |
-| Gladiator (the constrained start) | **new: laurel** | the arena's victor (to be drawn on the encounter laboratory's fixture) | the victor's wreath |
+| Surefooted | peoples.halfling | the halfling's card (an acorn) | the nimble, lucky people |
+| Quick Hands | callings.thief | the thief's calling (a key) | the thief's hands |
+| Beast Speech | figures.animal | the paw drawn for an animal with no likeness | the animal answers |
+| Celestial Navigation | acts.journey | the journey's way on the rail | the way found by the stars |
+| Architectural Insight | places.place_ruin | the ruin's place-mark (a tower) | the building read |
+| Ritual Literacy | lives.life_faith | the faith's life (a candle) | the rite read and kept |
+| Inspired Leadership | ways.strong_willed | the warrior's way of the strong will | the will that holds the company |
+| Master Artificer | peoples.gnome | the gnome's card (a pointed cap), the inventive people | the maker |
+| Dream Walker | ways.telepath | the mystic's telepath way (two minds met) | two minds meeting in a dream |
+| Gladiator (constrained start) | **new: laurel** | the arena's victor (to be drawn on the encounter laboratory's fixture) | the victor's wreath |
+| Condemned | acts.wait | Wait (an hourglass) | the sand running out |
+| Anchorite | ways.seer | the seer's eye | the one who sees from the cell |
+| Royal Hostage | callings.noble | the noble's signet ring | the house's ring, held as surety |
+| Accursed | spells.drain | a draining spell's effect | what the curse takes |
+| Dreambound | spells.sleep | a sleep spell's effect (a moon) | bound in sleep |
+| Last Survivor | reasons.kin | the reason for coming "kin" (a house) | the kin and the house lost |
+| Unborn King | spells.light | a light spell's effect (a sun) | the sun not yet risen |
+| 0 the Fool (Arcanum) | peoples.sylph | the sylph's card (the wind) | the traveller blown on, one foot over the edge |
+| I the Magician (Arcanum) | spells.summon | a summoning spell's effect | the hand that conjures from what is carried |
+| II the High Priestess (Arcanum) | callings.mystic | the mystic's calling (an open eye) | the eye that sees what is withheld |
+| III the Empress (Arcanum) | signs.sign_sheaf | the Sheaf in the sky | plenty |
+| IV the Emperor (Arcanum) | **new: orb_sceptre** | the card's face | the rule kept |
+| V the Hierophant (Arcanum) | callings.cleric | the cleric's calling (the sun) | the old way, taught |
+| VI the Lovers (Arcanum) | spells.charm | a charm's effect (a heart) | two hearts |
+| VII the Chariot (Arcanum) | spells.move | a moving spell's effect | going on |
+| VIII Strength (Arcanum) | **new: lion** | the card's face | the lion held gently |
+| IX the Hermit (Arcanum) | **new: hermit_lamp** | the card's face | a lamp carried alone |
+| X the Wheel of Fortune (Arcanum) | **new: wheel** | the card's face | the turn of the wheel |
+| XI Justice (Arcanum) | **new: sword_scales** | the card's face | the scales level |
+| XII the Hanged Man (Arcanum) | **new: hanged_man** | the card's face, when commissioned | the world seen upside down |
+| XIII Death (Arcanum) | signs.sign_scythe | the Scythe in the sky | the reaper's scythe |
+| XIV Temperance (Arcanum) | lives.life_healing | the healing's life (a mortar) | two things mixed into one |
+| XV the Devil (Arcanum) | spells.fear | a fear spell's effect | the dread of the price |
+| XVI the Tower (Arcanum) | spells.thunder | a thunder spell's effect | the bolt that breaks the tower |
+| XVII the Star (Arcanum) | **new: star_water** | the card's face | the star over the water |
+| XVIII the Moon (Arcanum) | **new: moon_towers** | the card's face | the moon between two towers |
+| XIX the Sun (Arcanum) | **new: sun_rays** | the card's face | the sun |
+| XX Judgement (Arcanum) | **new: trumpet** | the card's face | the call that wakes the dead |
+| XXI the World (Arcanum) | reasons.map | the reason for coming "a map" | the world as a map completed |
+| The Winter Queen (secret) | **new: winter_crown** | the corner of Winter, the black card (to be drawn there) | the crown of frost |
+| The Sightless Astronomer (secret) | spells.spark | a lightning spell's effect (a four-pointed star) | the star heard, not seen |
+| The Holy Fool (secret) | signs.sign_sower | the Sower in the sky | the fool sows without looking |
+| The Gentle Ogre (secret) | peoples.half_orc | the half-orc's card (tusks) | the tusked reader |
+| The Debtor Saint (secret) | reasons.courier | the reason for coming "a courier" (a letter) | the creditor's letter, answered |
 
 The table is checked for uniqueness (each `set.id` once), and the perk-map census should hold it so (OR-6083).
 
@@ -1008,15 +1308,17 @@ enchantment's compulsion; illusion's glamer and images; necromancy's animation; 
 | perks | rider | a rider bent forward over a horse's neck |
 | | gold_pan | a shallow pan with flecks |
 | | laurel | a victor's wreath |
+| | winter_crown | a crown of frost points |
+| the Major Arcana | orb_sceptre, lion, hermit_lamp, wheel, sword_scales, hanged_man, star_water, moon_towers, sun_rays, trumpet | an orb and a sceptre; a lion's head; a lamp on a staff; an eight-spoked wheel; a sword upright through scales; a figure hung by one foot; an eight-pointed star over water; a crescent between two towers; a sun of straight and wavy rays; a trumpet with its banner |
 | | dragon | the Dragon order's head (the monster orders made a set) |
 | spells (sub-schools) | unbind, banish, beckon, blink, strings, fade, twin, risen, change | as in the sub-school table |
 | frame (not assets) | the legendary ring; the prismatic ring | a neutral double ring; a still, low-chroma hue circle (§6) |
 
-Thirty-six new glyphs, and two rings the frame draws. A glyph made for a perk should also be drawn where its link says
+Forty-seven new glyphs, and two rings the frame draws. A glyph made for a perk should also be drawn where its link says
 (the rider beside the mounted professions, the axe beside the axe's rows), so that the link exists before the perk is
 offered.
 
-## 10. Seams, filed
+## 11. Seams, filed
 
 Each is a wanted scenario in its capability's file, tagged with its id.
 
@@ -1035,9 +1337,13 @@ Each is a wanted scenario in its capability's file, tagged with its id.
 | OR-6080 | deeds as world facts; legends | every legend | I-play/deeds |
 | OR-6081 | perk conditions beyond ground and weapon (first round, foe kind, size or status, hour, alone, a critical's status) | Lean Years, Reckless, Lone Wolf, Greenwood Ambush, Night Caravan, a third of the masteries | I-play/perks-unlock |
 | OR-6082 | the story's prism, the colour grammar's one exception | legends, story-made things | IV-experience/narration |
-| OR-6083 | glyphs for the majors (36 new) and spells by sub-school | every major's glyph | IV-experience/paintings |
+| OR-6083 | glyphs for the majors (47 new) and spells by sub-school | every major's glyph | IV-experience/paintings |
+| OR-6084 | constrained starts as creation modules (a standing's form: acts refused or forced, a clock, a way out by an act) | the eight constrained starts, and their pairings with the standings | IV-experience/creation |
+| OR-6085 | the secret conjunctions' qualitative powers: senses per member (Sightless), a book as a voice, weather set by an act | the five secrets | I-play/combination-perks |
+| OR-6086 | forbidden Arcana: acts refused while a card is slotted, and its gift a capability | the five forbidden Arcana; the Major Arcana's drawbacks | I-play/charms |
+| OR-6087 | the Major Arcana's new engine work (and the creation draw: the `mystical` and `difficult` catalog flags, the `draw` presentation): shared hit points, rewards delayed to the next return, the world's unasked reroll, a casting paid in things, a composed act, a false row, a forced obligation, the withheld shade, a withering clock | the Lovers, the Hanged Man, the Wheel, the Magician, Temperance, the Moon, Justice, the High Priestess, the Empress | I-play/charms |
 
-Rows OR-6084 to OR-6089 are left for the perk-map builder's findings.
+Rows OR-6088 and OR-6089 are left for the perk-map builder's findings.
 
 Perks that use Kyr acts requiring the perk (`capable`) need no seam: an act's `Requires` can name a capability today.
 They want only their act written, in the module that owns the place (the first town's, the dungeon's).
