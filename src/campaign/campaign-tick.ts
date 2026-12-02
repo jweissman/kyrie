@@ -13,6 +13,7 @@ import { Anchoring } from './anchoring';
 import { Journey } from './journey';
 import { Consequences } from './consequences';
 import { RuleWakes } from './rule-wakes';
+import { RulePass, type Wakes, type Asleep } from './rule-pass';
 import { RuleHolds, type Held } from './rule-holds';
 import { RuleTimers, type Timer } from './rule-timers';
 import type { CampaignDefinition } from './definition';
@@ -211,14 +212,53 @@ export class CampaignTick {
   private static pass(host: TickHost, rules: readonly WorldRule[], again: boolean,
     { happenings, began }: { happenings: Happening[]; began: World }) {
     let world = host.world, wakes = RuleWakes.of(world.module), asleep = wakes.asleep(world);
-    for (const rule of this.passed(rules, again)) {
+    // Those not asleep read off the rules filed nowhere, the woken and the timed (RuleWakes' awake), in their order:
+    // the rest are passed over unasked, as asking each would pass them (OR-4881: 206,712 rules asked asleep over the
+    // golden walk's legs, for 5,026 awake).
+    const awake = this.afresh ? undefined
+      : RulePass.ahead(rules, again, { wakes, asleep, timed: this.timed.get(world.module) }, -1);
+    if (!awake) { this.each(host, this.passed(rules, again), { happenings, began }); return; }
+    let next = awake, last = -1;
+    for (let i = next.shift(); ; i = next.shift()) {
+      if (this.oracle) { this.passedOver(rules, again, { wakes, asleep, world }, [last, i ?? rules.length]); }
+      if (i === undefined) { break; }
+      const rule = rules[last = i]!;
+      if (wakes.sleeps(asleep, rule) && !this.due(rule, world)) { this.oracle?.(rule, world, 'asleep'); continue; }
+      this.fire(host, rule, happenings, { began });
+      if (host.world === world) { continue; }
+      const was = { wakes, n: asleep.n };
+      world = host.world; wakes = RuleWakes.of(world.module); asleep = wakes.asleep(world);
+      next = wakes === was.wakes && asleep.fresh?.after === was.n && wakes.awake(asleep)
+        ? RulePass.woke(rules, again, next, { fresh: asleep.fresh.of, after: i })
+        : RulePass.ahead(rules, again, { wakes, asleep, timed: this.timed.get(world.module) }, i)
+          ?? RulePass.rest(rules, again, i);
+    }
+  }
+  // Every rule of a pass asked as it comes (the oracle's afresh, or where the wakes cannot say what is awake).
+  private static each(host: TickHost, passed: readonly WorldRule[], at: { happenings: Happening[]; began: World }) {
+    let world = host.world, wakes = RuleWakes.of(world.module), asleep = wakes.asleep(world);
+    for (const rule of passed) {
       if (!this.afresh && wakes.sleeps(asleep, rule) && !this.due(rule, world)) {
         this.oracle?.(rule, world, 'asleep'); continue;
       }
-      this.fire(host, rule, happenings, { began });
+      this.fire(host, rule, at.happenings, { began: at.began });
       if (host.world === world) { continue; }
       world = host.world; wakes = RuleWakes.of(world.module); asleep = wakes.asleep(world);
     }
+  }
+  // Where the oracle watches: the rules of the pass between two asked, told to it as passed over.
+  private static passedOver(rules: readonly WorldRule[], again: boolean,
+    { wakes, asleep, world }: { wakes: Wakes; asleep: Asleep; world: World }, [from, to]: [number, number]) {
+    for (let j = from + 1; j < to; j++) {
+      if (RulePass.of(rules[j]!, again)) { this.skipped(rules[j]!, wakes, asleep, world); }
+    }
+  }
+  // A rule passed over unasked, told to the oracle as asleep; one that was not asleep is a fault of the wakes.
+  private static skipped(rule: WorldRule, wakes: Wakes, asleep: Asleep, world: World) {
+    if (!wakes.sleeps(asleep, rule) || this.due(rule, world)) {
+      throw new Error(`CampaignTick: ${rule.id} passed over awake`);
+    }
+    this.oracle?.(rule, world, 'asleep');
   }
   // The rules a pass asks, in their order: the upkeep and the late again, else all but the late; picked out once a
   // list of rules (a watch had gone through the country's 1,190 rules twice to find the few dozen of its second pass).

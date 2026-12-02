@@ -10,7 +10,7 @@ export class RuleWakes {
   private static readonly modules = new WeakMap<Module, ReadDependents<WorldRule>>();
   static of(module: Module): ReadDependents<WorldRule> {
     let wakes = this.modules.get(module);
-    if (!wakes) { wakes = new ReadDependents(); this.modules.set(module, wakes); }
+    if (!wakes) { wakes = new ReadDependents(true); this.modules.set(module, wakes); }
     return wakes;
   }
   // A module joined from another (see ModuleLine): a rule held idle in the module it was joined from is held in it

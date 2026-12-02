@@ -373,3 +373,55 @@ The quality gate's heap, same machine and load: begun 210.7 -> 207.4 MB, plateau
 kept; a pack holds only references to the interned notes). Composing itself is not moved: what is left of it is each
 declaration's own pass through the check (a few WeakMap reads, 8,000 of them at the join), the initial facts checked
 (27,442 at the join, 15–21 ms), and the lowering. OR-5411 stays open on those.
+
+## leg2-1202: the rules pass reads what is awake, and what a leg takes up (OR-4881)
+
+**Where, read again.** A CPU profile of the golden walk's legs, windowed to the legs (leg-profile `--windows`, load 5–7):
+the rules pass's own bookkeeping besides solving and firing was about 15% of the in-leg time: the pass going through
+every rule to find it asleep (`sleeps` and the clock's `due`, 206,712 rules passed over asleep over the 17 legs, for
+5,026 asked), the asleep rules read again after each write (`asleep`, 1,110 readings, half of it `Stamps.written`
+making a union of two sets to read a few names), and each rule held again (`held`, 5,120: `file` 7,403 times, and
+RuleTimers.of taking the rule's condition apart and writing each comparison out as JSON to search it). The placements
+taken up in legs (`loading`, `caughtUp`) were two legs, not the median: den2 at leg 4 and the unquiet tower at leg 16,
+about 100 and 130 ms of `nearing` each, the walk's leg p95.
+
+**The change.**
+- RulePass (src/campaign/rule-pass.ts) and ReadDependents' `awake`: a pass reads the rules that may be awake off those
+  filed nowhere (`loose`, kept by RuleWakes' wakes as rules are freed and filed, and the rules it is told of: `know`),
+  those woken, and those held to the clock, in their order (each rule's place by a weak map validated as it is read),
+  and asks each, as before, whether it is asleep as it comes to it. After a write, only what the write woke (the
+  asleep reading's `fresh`, numbered against the reading before it) is merged into what is still to come; where the
+  wakes cannot say (some rule filed in another line, a list with a rule twice), every rule is asked as it comes. Under
+  the oracle every rule passed over is still told to it, and one passed over that was not asleep throws.
+- Stamps.written reads the names written off the sets as they are, each once, with no union made first.
+- RuleTimers.of: a rule's clock readings (the part, its key, the rest, whether the rest reads the reading) made once
+  a rule and module.
+
+**Counts** (deterministic, the walk's legs): rules passed over asleep 206,712 → 16,299 (those left are the rules held
+to the clock, each read for its timer as the pass meets it, as before); rules asked 5,026, fired 5,640, instances
+8,289, stays 1,319, still 4,232, files 7,403, asleep readings 1,110: each unchanged.
+
+**Times.** On a machine at load 4–8 the walk's leg median does not move beyond the noise. Interleaved, the pieces
+(wrapped, three rounds each): the pass's own time beside firing 80.0 / 73.3 / 140.5 ms over the walk's legs before,
+58.6 / 72.3 / 118.0 after; the asleep readings 32.8 / 29.5 / 64.1 → 22.7 / 29.9 / 49.0 ms. The gate's walk (WalkTimings,
+the page's legs left out), three interleaved rounds: leg median 47.6 / 40.2 / 40.0 before, 48.7 / 53.7 / 63.6 after;
+p95 157.5 / 142.8 / 166.9 → 174.5 / 167.2 / 151.5: the load's noise is ten times what moved. Not 5 ms: the pass's
+bookkeeping was a few milliseconds of a 35–60 ms leg.
+
+**Heap.** The heap a turn keeps 1,844 / 1,857 / 1,742 KB before, 1,846 / 1,848 / 1,856 after; plateau 287.6–288.4 →
+288.1–288.9 MB. A first version kept each list's places in a map by list, which held some 10 KB a turn more (1,849–1,862
+against 1,841–1,848): taken out (the places now one weak map by rule).
+
+**The placements a leg takes up.** den2 was due between frames (PendingPlacements.due from the walk's first turn):
+the page's host takes it up while the player reads (EngineTakeUp), and only the runner, which takes nothing up between
+turns (Runner.idle), pays it in a leg. The unquiet tower was due before no turn of the walk (beyond `taking` and a hex
+of where an offered act goes): it would need the journey's route, not its end, to be due. Neither taken here: making
+the runner take up as the page does moves the gate's leg p95 into its untimed idle and adds take-up steps to every
+runner transcript, the lead's call; widening `due` along a journey's route is its own row.
+
+**Held by** test/small/rule-pass-awake (new: over forty seeded walks of writes, every rule not asleep is among those
+`awake` says; write by write, those found before with those a write woke hold every rule still to come that is not
+asleep, a bell rung by an earlier rule waking a later one; mutants dropping the freed rules or the freshly woken fail
+it), test/reads-oracle (every rule passed over solved afresh, and held to be asleep), test/rule-wakes-watches,
+test/rule-wakeups, test/reads-census (unchanged), test/lazy-placements and the small rule specs (idle-held,
+rule-timers, rule-wakes, rule-joined, keyed-reads).
