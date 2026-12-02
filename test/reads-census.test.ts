@@ -82,7 +82,9 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // tarot-1201 (OR-6087): core.kyr's two general rules for the Arcana (renounced: a capability its holder cannot use;
 // spares: someone its holder may not strike first) asked over the golden walk: rules 3,980 -> 4,111, and 11 more
 // groundings, nothing and unmet. A cost to win back: they are read where no card is held.
-const kept = { rules: 4111, held: 597, groundings: 3336, nothing: 2870, unmet: 2379, attackUnmet: 36 };
+// entry-1202 (OR-7113): the king-barrow's long passage secure, its dead in the recess, their wandering asked after 14
+// times, not 15 in the passage: rules 4,111 -> 4,109.
+const kept = { rules: 4109, held: 597, groundings: 3336, nothing: 2870, unmet: 2379, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

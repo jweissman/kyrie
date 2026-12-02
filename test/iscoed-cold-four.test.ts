@@ -60,8 +60,8 @@ describe('the golden route, after the fourth cold play', () => {
     expect(fights[0]?.scene.lines[0]).toMatch(opened);
     expect(fights[0]?.scene.lines.filter(l => l.includes('Two footpads come at you.'))).toHaveLength(1);
     // The barrow's first now the hall of the bones' lich, what came at the company said as it comes (the long passage
-    // is no fight since its way in is secure, OR-7113: the mound's dead drawn there are in the light-box, and the
-    // device set across the way stands with the beetles that slink off), and what is in a room said by what it is:
+    // is no fight since its way in is secure, OR-7113: the mound's dead drawn there are in the recess, and the
+    // device set across the way stands with the bats that slink off), and what is in a room said by what it is:
     // the cross-chamber's rats, as the ossuary's snakes were.
     expect(told.slice(barrow).find(s => s.moment === 'fight')?.scene.lines[0])
       .toMatch(/^You make a noise at the way into the hall of the bones.*The lich comes at you without a sound\.$/);
