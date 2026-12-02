@@ -38,7 +38,9 @@ export class FightMoves {
     // And the way out where the fight is reckoned grave or deadly (OR-1391), a row of the hand's own beside the blow.
     const words = ['away', 'words'].flatMap(id => sections.find(s => s.id === id)?.choices ?? []);
     const take = (c: Choice) => FightMoves.take(app, c, aim, open);
-    const note = (c: Choice) => ({ onMouseEnter: () => hover(c), onFocus: () => hover(c), onMouseLeave: () => hover(undefined) });
+    // The move under the hand said until the hand goes to another (the owner, 2 December, OR-7182: the note "should
+    // not flicker in and out because the pointer briefly leaves an element"; src/presentation/attention's leave).
+    const note = (c: Choice) => ({ onMouseEnter: () => hover(c), onFocus: () => hover(c) });
     const kinds = FightMoves.kinds.filter(([id]) => FightMoves.section(sections, strike, id)?.choices.length);
     const said = <p className="hand-note">{under?.note ? Typography.curl(`${Words.shown(under.label)}: ${under.note}`) : ''}</p>;
     // Whom, asked in place of the hand's rows (the owner's playtest, 26 November, OR-1296: the targets had extended a

@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 603 pins (572 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1029 live rows, 325 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 608 pins (577 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1030 live rows, 326 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1233,7 +1233,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 46 met · 35 wanted · 34 defects
+- **Rows, lenses and the frame** · represented · 46 met · 35 wanted · 35 defects
+  - ✓ keeps the direction's rules over random sequences of events, rapid and interrupted, with an instrument and without
+  - ✓ goes overview, attention, transition, focused inspection, sustained focus and deliberate return, and nothing else returns it
+  - ✓ changes its mind mid-drift: the late arrival of the first focus is not the second's
+  - ✓ takes one commitment at a time, holds its consequence through a narration, and lets the player move on
+  - ✓ catches a page that undoes its own focus (the sky's old return after three seconds over no row)
   - ✓ is hinted by the engine, every page of the Book alike
   - ✓ lays the paper under the whole window, no dark table, no glass and no leaf laid on it
   - ✓ sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type

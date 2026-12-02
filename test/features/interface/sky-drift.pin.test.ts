@@ -45,7 +45,12 @@ describe('Interface › The sky floats', () => {
     for (const x of k) { expect(Math.abs(bezier(SkyDrift.curve, x) - SkyDrift.at(x))).toBeLessThan(0.02); }
   });
   it('takes the one drift for every move of the sky: the lens, the ring\'s layers, the signs falling back', () => {
-    const moving = ['.obs-lens', '.obs-mid, .obs-ring, .obs-band', '.obs-far', '.observatory.zoomed .obs-sign:not(.lit)'];
+    // The lens is the one camera the script drifts by the same time and ease, on the straight path (SkyLens, OR-7181):
+    // no stylesheet transition of its own, which had eased its three transforms apart and swung the sign out of view.
+    const moving = ['.obs-mid, .obs-ring, .obs-band', '.obs-far', '.observatory.zoomed .obs-sign:not(.lit)'];
+    expect(rule('.obs-lens')).not.toMatch(/transition/);
+    const lens = readFileSync('web/reader/creation/sky-lens.ts', 'utf8');
+    expect([lens.includes('SkyDrift.ms'), lens.includes('SkyDrift.at(k)')]).toEqual([true, true]);
     // The stylesheet's time and curve are SkyDrift's own.
     const drift = new RegExp(`transition: (transform|opacity) ${SkyDrift.ms}ms ${SkyDrift.curve.replace(/[().]/g, '\\$&')}`);
     for (const selector of moving) {
@@ -94,7 +99,7 @@ describe('Interface › The sky floats', () => {
   });
   it('cross-fades one who asks for less motion, the view going out and coming back changed, nothing sliding', () => {
     const still = css.slice(css.lastIndexOf('@media (prefers-reduced-motion: reduce) {\n  .obs-ring'));
-    expect(still).toMatch(/\.obs-lens, \.observatory\.zoomed \.obs-sign \{ transition: none; \}/);
+    expect(still).toMatch(/\.obs-lens, \.observatory\.zoomed \.obs-sign, [^{]*\{ transition: none; \}/);
     expect(still).toMatch(
       /\.observatory > :is\(\.obs-canvas, svg\) \{ transition: opacity 220ms linear; \}/);
     expect(still).toMatch(/\.observatory\.dipping > :is\(\.obs-canvas, svg\) \{ opacity: 0; \}/);
