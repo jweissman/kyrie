@@ -212,7 +212,8 @@
    "OR-4701",
    "OR-4703",
    "OR-6160",
-   "OR-5201"
+   "OR-5201",
+   "OR-7126"
   ],
   "outside": {
    "OR-6020": "the gold on the roads to the late provinces (Sennow, Skelder Moor), met after the first return: not a first-hour route",
@@ -278,7 +279,10 @@
    "OR-6180": "hidden while compactification holds (the world map and travel across hexes are not in the reference experience; doc/design/direction-2026-11-26-compactification.md §3) (split from TR-21, 1 December)",
    "OR-6181": "hidden while compactification holds (the world map and travel across hexes are not in the reference experience; doc/design/direction-2026-11-26-compactification.md §3) (split from TR-21, 1 December)",
    "OR-6182": "hidden while compactification holds (the world map and travel across hexes are not in the reference experience; doc/design/direction-2026-11-26-compactification.md §3) (split from TR-21, 1 December)",
-   "OR-6183": "hidden while compactification holds (the world map and travel across hexes are not in the reference experience; doc/design/direction-2026-11-26-compactification.md §3) (split from TR-21, 1 December)"
+   "OR-6183": "hidden while compactification holds (the world map and travel across hexes are not in the reference experience; doc/design/direction-2026-11-26-compactification.md §3) (split from TR-21, 1 December)",
+   "OR-7120": "the browser lane's own walks, mended against the rulings that moved them (nightly-1202): the lane's health, not the slice's play",
+   "OR-7122": "the browser lane's own walks, mended against the rulings that moved them (nightly-1202): the lane's health, not the slice's play",
+   "OR-7123": "the browser lane's own walks, mended against the rulings that moved them (nightly-1202): the lane's health, not the slice's play"
   }
  },
  "active": {
