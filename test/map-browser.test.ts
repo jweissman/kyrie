@@ -31,7 +31,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the map and the notes, to plan with
   // test/board-browser's; a march-stone's road and the country drawn beyond it, test/map-set-out's, headless.
   it('at 390 by 844 fills the stage with the map, you on it, its card at its foot; at a desk sets out for a hex on a second touch', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 390, height: 844 },
-      { site, pointer: true, query: '?world=kite' });
+      { site, pointer: true, query: '?world=kite&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });

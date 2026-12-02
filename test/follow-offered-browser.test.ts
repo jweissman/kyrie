@@ -38,7 +38,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('following an aim', () => {
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
   it('is an act among the four, and its next step stays gold once chosen', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, pointer: false,
-      query: '?world=a1&opening' });
+      query: '?world=a1&origin=kin&opening' });
     await Journey.open(page);
     const follow = page.locator('[data-choice^="follow:"]');
     expect(await page.locator('.follow-aim').count()).toBe(0);
@@ -89,7 +89,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('following an aim', () => {
   // to a scene with acts to take (the owner, 15 November: gold is never required for ordinary travel).
   it('travels from the map with no aim followed, the set-out not gold', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, pointer: false,
-      query: '?world=a1&opening' });
+      query: '?world=a1&origin=kin&opening' });
     await Journey.open(page);
     expect(await page.locator('[data-choice^="follow:"]').count()).toBe(1);
     await Rail.earn(page);

@@ -66,7 +66,7 @@ export class MenuPlacement {
     await at('opening');
     // The game the opening began let go of, so that the next country is made afresh (a kept game is taken up).
     await page.evaluate(() => localStorage.clear());
-    await page.goto(`file://${site}/mono.html?world=a1&render=painted`); await page.waitForSelector('[data-mode="create"]');
+    await page.goto(`file://${site}/mono.html?world=a1&origin=kin&render=painted`); await page.waitForSelector('[data-mode="create"]');
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 }); await d.settle();
     await at('scene');

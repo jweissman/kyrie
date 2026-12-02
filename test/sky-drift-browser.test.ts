@@ -62,7 +62,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Interface › The sky floats, frame
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
   it('drifts from one constellation to the next, eased in and out, never past it', async () => {
-    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=kite' });
+    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=kite&origin=kin' });
     await Drift.sign(page);
     await Drift.to(page, 2, SkyDrift.ms + 800);
     const frames = await Drift.to(page, 6, SkyDrift.ms + 800), moved = Drift.moved(frames);
@@ -82,7 +82,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Interface › The sky floats, frame
 
   it('for less motion, never stands between the two: the view goes out, and comes back drawn up to the next', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
-      { site, query: '?world=kite', reduced: true });
+      { site, query: '?world=kite&origin=kin', reduced: true });
     await Drift.sign(page);
     await Drift.to(page, 2, 800);
     const frames = await Drift.to(page, 6, 1000), from = frames[0]!.x, to = frames.at(-1)!.x;

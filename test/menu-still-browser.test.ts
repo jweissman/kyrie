@@ -30,7 +30,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the menu while an act is taken', ()
 
   for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     it(`stands still at ${size.width}×${size.height}`, async () => {
-      const { page, errors, driver: d } = await MonoBrowser.page(browser, size, { site, query: '?world=a1' });
+      const { page, errors, driver: d } = await MonoBrowser.page(browser, size, { site, query: '?world=a1&origin=kin' });
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       await page.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 }); await d.settle(); await d.enter();

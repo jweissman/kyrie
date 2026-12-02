@@ -59,7 +59,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way out of play', () => {
   for (const render of ['painted', 'spectrum'] as const) {
     for (const size of [{ width: 1366, height: 650 }, { width: 390, height: 844 }]) {
       it(`is reached by Escape and its mark, and begins a new life with no reload, ${render} at ${size.width}`, async () => {
-        const { page, errors } = await MonoBrowser.page(browser, size, { site, query: `?world=a1&render=${render}` });
+        const { page, errors } = await MonoBrowser.page(browser, size, { site, query: `?world=a1&origin=kin&render=${render}` });
         page.setDefaultTimeout(60000);
         await WayOut.begun(page, render === 'spectrum');
         // A mark of this page's life: gone if the page is ever loaded again.

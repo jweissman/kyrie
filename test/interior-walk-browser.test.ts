@@ -74,7 +74,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
 
   it('at 1280x800, its rail and column at 820x1180 too', async () => {
     const [width, height] = Interior.sizes[0];
-    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1' });
+    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&origin=kin' });
     const w = new Interior(page, d, `${width}x${height}`), steps: string[] = [];
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await d.click('[data-action="start"]');

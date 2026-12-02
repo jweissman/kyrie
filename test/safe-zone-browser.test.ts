@@ -62,7 +62,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the safe zone', () => {
     const [width, height] = sizes[0]!;
     it(`holds everything that can be touched at ${sizes.map(s => s.join('×')).join(' and ')}`, async () => {
       const { page, driver } = await MonoBrowser.page(browser, { width, height },
-        { site, pointer: false, query: '?world=a1&safe' });
+        { site, pointer: false, query: '?world=a1&origin=kin&safe' });
       const p = new Pages(page, driver);
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       await p.check('creation');

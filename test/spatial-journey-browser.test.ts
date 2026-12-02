@@ -48,7 +48,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a journey through the world, laid o
 
   it('goes into the rooms under the town and back, and out onto the map and in again', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
-      { site, pointer: false, query: '?world=a1' });
+      { site, pointer: false, query: '?world=a1&origin=kin' });
     const w = new Walk(page, driver);
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');

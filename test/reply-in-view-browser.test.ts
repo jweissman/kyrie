@@ -21,7 +21,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('an answer that brings an aim', () =
 
   it('is read from its first words on a phone', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 390, height: 844 },
-      { site, pointer: false, query: '?world=a1' });
+      { site, pointer: false, query: '?world=a1&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });

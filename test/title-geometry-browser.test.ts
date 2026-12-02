@@ -77,7 +77,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title page geometry', () => {
       Title.check(bare, 1);
       // A game kept (begun by the address, as the other specs do), then the title again with nothing in the address.
       const base = page.url().split('?')[0]!;
-      await page.goto(`${base}?world=a1&render=painted`);
+      await page.goto(`${base}?world=a1&origin=kin&render=painted`);
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       await page.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
