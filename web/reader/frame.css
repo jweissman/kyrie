@@ -367,7 +367,9 @@ html, body { overflow: hidden; }
 /* The title's ways in, the safe zone's width on a narrow screen (OR-380); on a wide one they stay centred under the name,
    the title's own composition (OR-382). How a life begins asks in the frame's column, where creation's rows then stand:
    its question over its rows and its sentence under them, at the left of the column as every menu's words are. */
-@media (max-width: 899px), (orientation: portrait) { .title-menu { width: var(--menu-rows); } }
+@media (max-width: 899px), (orientation: portrait) { .title-menu, .title-menu:not(.begin-menu) { width: var(--menu-rows); } }
+/* (The title's own rows had been 400 px wide or the page's, the rule for a wide screen outranking this one: at 390 they
+   stood in a column of their own, wider than every other page's, OR-7130.) */
 .title-page:is([data-mode="begin"], [data-mode="closed"]) { padding: 0; }
 .title-page:is([data-mode="begin"], [data-mode="closed"]) .title-main { width: 100%; align-items: flex-end;
   padding-right: var(--menu-edge); text-align: left; }
