@@ -608,7 +608,7 @@ Also kept, without comment: wearing, forSale, soldBy, wearable, consumable, canT
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 1 | 32 | 12 | 9 | 11 | 24 |
+| 1 | 34 | 12 | 9 | 12 | 26 |
 
 #### relieves
 
@@ -1155,6 +1155,54 @@ A lesson, for the proof of what the student has done (experience) and, where the
 > Needs: able(actor); able(mentor); distinct(actor, mentor); at(actor, site); at(mentor, site); memberOf(student, actor); awake(student); teaches(mentor, lesson); canTrain(student, lesson); quantity(actor, gold) >= lessonFee(mentor)
 
 > Then: Decrease quantity(actor, gold) by lessonFee(mentor). Increase quantity(mentor, gold) by lessonFee(mentor).
+
+#### mapHad, drawsMaps
+
+*Kyr · relation(group); relation(group)* · `rule:belongings.mapHad`
+
+The map of the land, earned by an ordinary act (the owner, 2 December: "you could earn a map quickly hopefully: l. 3 should probably just come with one, or you could visit a surveyor, or a library"). Each puts a map of the land in the company's hands, and a map carried is what earns the world map (Earned; CreatureFacts): a way across the hex is the map's alone. mapHad: the company has had one so, and is not given another.
+
+#### buy survey
+
+*Kyr · action (group, group, place)* · `rule:belongings.buy_survey`
+
+- Shown as: Buy a map of the country from {maker}
+- Takes: 10 minutes
+- Costs: 1
+
+Bought of one who draws them (the first town's surveyor: src/world/surveyors.ts).
+
+A map of the land round about, its roads and landmarks, drawn by one who walks them: five coin.
+
+> Needs: able(actor); company(actor); at(actor, site); able(maker); at(maker, site); drawsMaps(maker); distinct(actor, maker); quantity(actor, gold) >= 5; not (mapHad(actor))
+
+> Then: Decrease quantity(actor, gold) by 5. Increase quantity(maker, gold) by 5. Assert handed(map, actor). Assert mapHad(actor).
+
+#### copy map
+
+*Kyr · action (group, place)* · `rule:belongings.copy_map`
+
+- Shown as: Copy out the map of the country kept here
+- Takes: 60 minutes
+- Costs: 1
+
+Copied out where books are kept (a library: what has stood in one has the encyclopedia too).
+
+The country's roads and landmarks, traced from the map kept among the books.
+
+> Needs: able(actor); company(actor); at(actor, site); library(site); not (benighted(actor)); not (mapHad(actor))
+
+> Then: Assert handed(map, actor). Assert mapHad(actor).
+
+#### drawn_map
+
+*Kyr · rule* · `rule:belongings.drawn_map`
+
+Drawn by one's own hand, once any of the company has come to the third level: by then they have walked and been told enough of the country round about to set it down (knowledge is the character's: the reference game's ruling). Said by the map coming into the company's hands (Consequences.hand), not by words of its own, so that it breaks off no wait or rest it falls in.
+
+> When: company(?c); memberOf(?m, ?c); levelOf(?m) >= 3; not (mapHad(?c)); not (holding(?c, map))
+
+> Then: Assert handed(map, ?c). Assert mapHad(?c).
 
 ### Standing with people, and what each of them values
 

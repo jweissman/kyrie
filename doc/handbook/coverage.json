@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 480,
+    "kyr": 484,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 418,
+      "kyr": 422,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -16055,6 +16055,34 @@
   {
    "id": "rule:belongings.train_member",
    "title": "train member",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-belongings"
+  },
+  {
+   "id": "rule:belongings.mapHad",
+   "title": "mapHad, drawsMaps",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-belongings"
+  },
+  {
+   "id": "rule:belongings.buy_survey",
+   "title": "buy survey",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-belongings"
+  },
+  {
+   "id": "rule:belongings.copy_map",
+   "title": "copy map",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-belongings"
+  },
+  {
+   "id": "rule:belongings.drawn_map",
+   "title": "drawn_map",
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-belongings"
