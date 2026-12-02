@@ -616,3 +616,15 @@ Feature: Architecture and layers
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was MT-29
       (doc/architecture/register-archive.md)
     When: re-heard, 29 Nov
+
+  @OR-7212 @P2 @requirement
+  Scenario: The rules a pure leaf: they import nothing above them
+    Wanted: The rules a pure leaf: they import nothing above them (the src root, the canon, the campaign), so that the
+      147 of the folders' 546 cycle edges that pass through src/rules fall at once | the owner, 2 December: "make rules
+      as abstract and pure and towards the top of the dependency tree as possible"
+    Status: open (2 Dec)
+    How: the kernel pieces rules reach up for (effects, expressions, random streams, targeting, the catalog's pure
+      parts) moved below rules, the setting's facts given through a port rather than imported (canon.ts,
+      canon-runtime.ts); the cycles baseline (doc/architecture/mission-22/cycles-baseline.json) lowered as each falls;
+      replays and digests unchanged. Then ui and presentation's 234 the same way
+    When: the platform's cycles, filed 2 Dec
