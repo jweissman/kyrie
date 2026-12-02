@@ -29,10 +29,13 @@ describe('Divine Favor, by the SRD\'s resolution', () => {
     expect(favor.spell).toEqual({ tradition: 'divine', level: 0, domain: 'war', school: 'evocation' });
   });
   it('blesses the caster for ten rounds, and lays nothing keen', () => {
+    // Laid for ten rounds, as its event says: the step may run on into the next round, which ticks it down (the
+    // caster last in the order), so the length is read as laid, and the blessing as held after.
     const b = battle(), favor = b.legalCommands().find(x => x.ability === 'divine_favor')!;
-    b.step(favor);
+    const laid = b.step(favor).flatMap(e => e.type === 'status' && e.detail === 'blessed' ? [[e.target, e.amount]] : []);
+    expect(laid).toEqual([['cleric', 10]]);
     const statuses = b.state.combatants.find(f => f.id === 'cleric')!.statuses;
-    expect(statuses.find(s => s.id === 'blessed')?.remaining).toBe(10);
+    expect(statuses.find(s => s.id === 'blessed')?.remaining).toBeGreaterThanOrEqual(9);
     expect(statuses.some(s => s.id === 'keen')).toBe(false);
   });
   it('strikes a point truer and harder at the sixth casting level, and two at the ninth', () => {

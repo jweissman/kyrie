@@ -18,6 +18,9 @@ const store = (kind: string, level: number) => new CreatureStore(ItemCatalog.can
   tough(c.createCreature(ItemCatalog.canon, 'hero', { raceId: 'human', classId: 'warrior', level: 5 }, 'hero'))]);
 // A fight of a few rounds, the hero only waiting; whether the foe could use the ability on its turns, and what it did.
 const fight = (s: CreatureStore, ability: string, seed: string, turns = 12) => {
+  // The hero is not under test: whole for every fight, so that no fight ends before the foe has had its turns.
+  const lease = s.acquire(['hero']), hero = s.get('hero');
+  s.commit(lease, [{ ...hero, state: { ...hero.state, hp: 900 } }]); s.release(lease);
   const b = Battle.encounter(s, [{ creatureId: 'foe', team: 'goblins' }, { creatureId: 'hero', team: 'fighters' }],
     { seed, maxTurns: 200 });
   let offered = false;

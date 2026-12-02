@@ -51,7 +51,9 @@ class Lifecycle {
     battle.step({ actor: hero.id, ability: 'wound', target: goblin.id });
     const injured = store.get(goblin.id);
     expect(injured.state.hp).toBe(goblin.state.hp - 2);
-    expect(injured.state.conditions).toEqual([{ id: 'bleeding', remaining: 2, by: hero.id }]);
+    // The wound as laid; whether it still waits on the goblin's turn (ConditionInstance.waits) is the order's, and
+    // is kept with it, true across the fight's end as within it.
+    expect(injured.state.conditions).toEqual([expect.objectContaining({ id: 'bleeding', remaining: 2, by: hero.id })]);
     battle.close();
     return { hero, goblin, store, injured, events: battle.events };
   }
