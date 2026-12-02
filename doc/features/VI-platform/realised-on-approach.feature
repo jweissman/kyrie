@@ -46,7 +46,11 @@ Feature: Detail realised on approach, never contradicting what was settled from 
       (27–51): the legs, not the taking up. And a hand pressing on at once (the FEEL line) is answered as before, the
       taking up given up for it (its p95 532/446 ms against 491–533/552–563), so the tower's way there still settles
       in 664–813 ms: what the world holds back cannot be taken up in the moments a rapid hand leaves.
-    Status: open (2 Dec)
+    Status: open (2 Dec) · **2 Dec (maturity4-1202):** the catch-up's planner no longer makes the operators whole for
+      each placement's module (OperatorTables carried across a join: 43.7–45.0 → 8.0–8.6 ms; the rapid tower way's
+      engine 421–426 → 383–415 ms, life 1, interleaved). What remains of a rapid hand's taking up is diffuse, each module
+      joined some 25–30 ms (its bundle loaded 13–15: composing 4–5, its namespace 3, its symbols 2; the join prepared
+      3.5, declared 2.5, populated 2; settled 7 a placement), no part a factor (maturity-night-1201.md)
     How: a journey's legs read as one (a leg's watches and frame where nothing is told); and the taking up made
       cheaper where it cannot be moved (the creature facts, the catch-up's planner), measured by first-ways and FEEL
     Sources: maturity3-1202
