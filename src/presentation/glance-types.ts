@@ -175,6 +175,9 @@ export interface Glance {
   // Places left twice having done nothing there, with nothing new since (see CompanyRecall.idle): a way to one has
   // nothing new to give for now, and is drawn dim, though it can be taken (and is lit again when anything changes).
   idle?: string[];
+  // What the company has done here with nothing new to give, for now (Spent, OR-6700): each such row's choice id and
+  // command, drawn grey by every client and never in the four; a way to an idle place among them.
+  spent?: string[];
   // What the company perceives beyond here, by the way it lies along (see Perception): never a thing to do from here.
   sensed?: Sensed[];
   // Every choice id (an exit, a travel:) the company's aims name: the page's "your aim", decided here.

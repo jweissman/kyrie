@@ -134,6 +134,8 @@
 .zx-price { white-space: nowrap; color: var(--zx-bright); text-align: right; }
 .zx-price.dear { color: var(--zx-dim); }
 .zx-row.shut { cursor: default; color: var(--zx-dim); }
+/* Done here with nothing new to give (Spent, OR-6700): the dim ink, still taken. */
+.zx-row.spent:not(.lit) { color: var(--zx-dim); }
 /* Lit (the keys or the hand on it): the row in inverse video, as a Spectrum's menus were; nothing moves. Armed: a held
    row read once, its bar's cell outlined. */
 .zx-row.lit, .zx-row:focus-visible { background: var(--zx-ink); color: var(--zx-paper); }

@@ -21,6 +21,16 @@ type Glance = NonNullable<Leaf['glance']>;
 // opener with its rows under it, never done by its first (the speaking door's gold opener had been done as "Push and
 // pull": cold play 5, CL-34). The rest an opener's rows each its own, by lens, every row by the command that does it.
 export class RunnerOffer {
+  // Each row done here with nothing new to give said spent, as the page draws it grey (Glance.spent, OR-6700).
+  static greyed<T extends { offer: { primary: Offered[]; rest: Offered[] } }>(out: T, g?: Leaf['glance']): T {
+    const spent = new Set(g?.spent ?? []);
+    if (!spent.size) { return out; }
+    return { ...out, offer: { ...out.offer, primary: out.offer.primary.map(o => RunnerOffer.grey(o, spent)),
+      rest: out.offer.rest.map(o => RunnerOffer.grey(o, spent)) } };
+  }
+  private static grey(o: Offered, spent: ReadonlySet<string>): Offered {
+    return spent.has(o.id) || (!!o.does && spent.has(o.does)) ? { ...o, spent: true } : o;
+  }
   static readonly order: Kept[] = ['things', 'people', 'places', 'time', 'gear', 'journeys'];
   // The offer, and every row it holds before the talks are folded (what can be asked for by its id).
   // journeys: every journey, those kept in the rest first; folded ones are under too (offered, as the page's map

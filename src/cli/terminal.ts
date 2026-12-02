@@ -53,7 +53,7 @@ const quitPlay = 'The player left the encounter.';
 export interface Listed {
   id: string; name: string; time: number; targets?: string[]; leaves?: Leaf[]; gilded?: boolean; signed?: Signed;
   journey?: Journeyed; type?: ActType; told?: string[]; opens?: string[]; says?: string; intent?: string;
-  look?: string[] }
+  look?: string[]; spent?: boolean }
 // What a turn offers: every act, the few led with (or said to whoever is spoken with), and the lens they come through.
 // rest: where the few are a surface's own (a lens, a talk), the rest of its own, as the page's All or Something
 // else… has them.
@@ -233,7 +233,8 @@ export class Terminal {
     const depth = TerminalColour.depth();
     rows.forEach((c, i) => console.log(TerminalColour.choice(i + 1,
       `${Typography.plain(c.intent ?? c.name)}${c.time ? ` · ${c.time} min` : ''}`,
-      { ...c.signed ? { signed: c.signed } : {}, mark: TerminalMarks.mark(c) }, depth)));
+      { ...c.signed ? { signed: c.signed } : {}, mark: TerminalMarks.mark(c), ...c.spent ? { spent: true } : {} },
+      depth)));
   }
   // A walk passes its own input and scene, to answer as a player would and read what was told (TerminalWalk); with
   // profile, each act says what it took: the world's turn and the telling of it. Ended, begun again (TerminalEnding).

@@ -194,7 +194,9 @@ export class GlanceStage {
     const leaves = app.state.frame?.question?.place?.marks[row.id] ?? [], depth = GlanceStage.depth(app, row.id);
     const words = RowDepths.words(depth, () => row.label);
     const seen = SecondLook.parts(open, app.state.frame, row.id, { depth, drawn: words, gilded: Guidance.shown(app) });
-    return <li data-question={row.id === PlaceQuestion.more ? 'more' : 'row'}>
+    // Done here with nothing new to give (Spent, OR-6700): its words grey, as every client draws it.
+    return <li data-question={row.id === PlaceQuestion.more ? 'more' : 'row'}
+      data-condition={Pip.condition({ spent: !!row.spent })}>
       <ChoiceRow.Act choice={row} draw={draw} {...row.id === PlaceQuestion.more ? {} : { shown: n }} className="led-act asked"
         {...ChoiceRow.mark(Fold.mark(leaves, Guidance.shown(app)))} {...seen.look ? { look: seen.look } : {}}
         more={seen.more} label={Typography.curl(words)} {...row.note ? { aside: Typography.curl(row.note) } : {}} /></li>;

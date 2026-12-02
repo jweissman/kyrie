@@ -20,6 +20,8 @@ import { useEffect, useState, type CSSProperties } from 'react';
 export interface ZxRow {
   id: string; label: string; go: () => void;
   tone?: string; press?: Press; read?: () => void; shut?: string; chosen?: boolean; href?: string;
+  // Done here with nothing new to give (Spent, OR-6700): its words in the machine's dim ink, still taken.
+  spent?: boolean;
   // Several opportunities at once (the mark's tones, the engine's: Indicator.of): its bar a gradient of them, flowing.
   tones?: readonly string[];
   // What it is, said in the line under the rows when the keys or the hand are on it (what its title says beyond its
@@ -93,7 +95,8 @@ export class ZxRows {
       {row.price ? <span className={`zx-price${row.dear ? ' dear' : ''}`}>{row.price}</span>
         : ZxRows.held(row) && !row.shut ? <span className="zx-hold">{ZxRows.hold}</span> : null}
     </>;
-    const cls = `zx-row${lit ? ' lit' : ''}${armed ? ' armed' : ''}${row.shut ? ' shut' : ''}${f ? ' figured' : ''}${pressed ? ' pressed' : ''}`;
+    const cls = `zx-row${lit ? ' lit' : ''}${armed ? ' armed' : ''}${row.shut ? ' shut' : ''}${row.spent ? ' spent' : ''}`
+      + `${f ? ' figured' : ''}${pressed ? ' pressed' : ''}`;
     if (row.href) {
       return <a className={cls} href={row.href} target="_blank" rel="noopener" data-row={row.id} data-n={n}
         onMouseEnter={onLight} onFocus={onLight}>{inside}</a>;

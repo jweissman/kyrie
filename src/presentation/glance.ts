@@ -16,7 +16,7 @@ import type { Act, Screen } from '../ui/screen-types';
 import { Engaged } from './engaged'; import { Stakes } from '../ui/stakes';
 import { Undertakings } from './undertakings'; import { TalkWeight } from './talk-weight';
 import { AimRoute } from './aim-route'; import { AimLeading } from './aim-lead'; import { AimContinuity } from './aim-continuity';
-import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { LedUnchosen } from './led-unchosen';
+import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
 import { Perception } from './perception'; import { Companions } from './companions';
 import { Alternatives } from './alternatives'; import { CompanyRecall } from './company-recall';
 import { Acquainted } from './acquainted'; import { DecisionFrame } from './decision-frame';
@@ -55,8 +55,10 @@ export class Glance {
     // What was done here with nothing happened since is held: never led again (OR-417, see LedAgain).
     // And what was led turn after turn and passed over gives its place (OR-5440, see LedUnchosen).
     // Never the page's lead itself, and never leaving the four with nothing (the stair's foot gone back down to).
-    const cands = LedUnchosen.hold(campaign, LedAgain.hold(campaign, here, Affordances.of(scene, screen, reading)), s,
-      c => Promotion.pick(Charge.acts(LedUnchosen.led4(c), screen, Charge.stands(arrival, campaign)), s)[0]?.choice);
+    // And what was done here with nothing new to give is spent: drawn grey, never in the four (Spent, OR-6700).
+    const cands = Spent.mark(campaign, screen, { idle: reading.idle, aimed: !!s.aimed }, LedUnchosen.hold(campaign,
+      LedAgain.hold(campaign, here, Affordances.of(scene, screen, reading)), s,
+      c => Promotion.pick(Charge.acts(LedUnchosen.led4(c), screen, Charge.stands(arrival, campaign)), s)[0]?.choice));
     // At the opening the four are the charge's (see Charge); the place's lenses and ways hold the rest as ever.
     const helped = !!reading.help && cands.some(x => x.whys.includes('help'));
     const aside = AimAside.of(campaign, screen, helped), out = Threshold.leaving(campaign, screen, reading.named);
@@ -102,7 +104,8 @@ export class Glance {
       ...GlanceLines.said(lines), acts, ways, offer,
       ...this.aimed(campaign, screen, reading, continuance), ...Threshold.leads(campaign, screen, reading.named),
       ...recall.back(screen, Itineraries.enclosed(campaign, here)), lenses,
-      ...reading.idle?.size ? { idle: [...reading.idle] } : {}, ...sensed.length ? { sensed } : {},
+      ...reading.idle?.size ? { idle: [...reading.idle] } : {}, ...Spent.said(cands),
+      ...sensed.length ? { sensed } : {},
       ...said ? { aim } : {}, ...goal ? { goal } : {}, ...need.length ? { need } : {}, ...after ? { after } : {},
       rail: Surfaces.rail(screen, lenses, offer) });
   }
