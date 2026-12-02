@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 590 pins (559 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 961 live rows, 314 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 153 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 590 pins (559 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 966 live rows, 315 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -352,7 +352,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ leads a seer's ward before the way down into a level not seen, and the way once it is raised
   - ✓ leads no ward where nothing new lies on the way, nor for a calling without one
   - requirement OR-2519 P3: The mage's ways read as the catalog's second-person blurbs on its page ("You are skilled in…
-- **Levels and growth** · represented · 1 met · 3 wanted · 0 defects
+- **Levels and growth** · represented · 2 met · 3 wanted · 0 defects
   - ○ a level gained opens a way to talk, climb, decipher or slip past that was shut before
   - requirement OR-1246 P2: Perks of the Atlas's tones earn lenses (a perception perk the look lens, a trade perk a trade…
   - requirement OR-347 P2: Levels and growth: the capability as its pins hold it (a level gained opens a way to talk, climb,…
@@ -415,8 +415,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **A life from level zero, little trained, to an exceptional figure** · no representative · 0 met · 0 wanted · 0 defects
 - **Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions** · no representative · 0 met · 0 wanted · 0 defects
 - **Skills as competence, abilities as interventions, perks as exceptional openings** · no representative · 0 met · 0 wanted · 0 defects
-- **Combinations of a life's properties that grant perks of their own** · no representative · 0 met · 0 wanted · 0 defects
-- **Perks that make possible what was impossible** · no representative · 0 met · 0 wanted · 0 defects
+- **Combinations of a life's properties that grant perks of their own** · represented · 1 met · 0 wanted · 0 defects
+- **Perks that make possible what was impossible** · represented · 3 met · 4 wanted · 1 defects
+  - direction OR-6096 P2: A lens perk for each Atlas colour (the owner, 1 December: "see the lens even in act I"): a perk…
+  - requirement OR-6097 P2: The perk map's gaps (doc/architecture/perk-map.md): a microperk for each profession kind, several…
+  - requirement OR-6098 P3: A spell's glyph read from what its Kyr effects do (a conjuration that travels a teleport glyph,…
+  - direction OR-6100 P3: An animal affinity perk for each of the 81 species of data/paintings/animals.json, written as one…
 - **Charms with identities and properties of their own, fitted or not** · no representative · 0 met · 0 wanted · 0 defects
 - **A charm that gives differently in each slot it fits** · no representative · 0 met · 0 wanted · 0 defects
 - **The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions** · represented · 3 met · 0 wanted · 0 defects
@@ -1758,7 +1762,7 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
 - **WM-06** :  · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
 
-### Capabilities without a representative (170)
+### Capabilities without a representative (168)
 
 The first principle of housekeeping: every capability has a met scenario whose spec passes (the census:
 `bun scripts/features.ts census`, its ratchet doc/architecture/feature-census.json).
@@ -1766,8 +1770,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book) · 0 wanted · 0 defects
 - Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book) · 0 wanted · 0 defects
 - Skills as competence, abilities as interventions, perks as exceptional openings (Character development, charms and the Book) · 0 wanted · 0 defects
-- Combinations of a life's properties that grant perks of their own (Character development, charms and the Book) · 0 wanted · 0 defects
-- Perks that make possible what was impossible (Character development, charms and the Book) · 0 wanted · 0 defects
 - Charms with identities and properties of their own, fitted or not (Character development, charms and the Book) · 0 wanted · 0 defects
 - A charm that gives differently in each slot it fits (Character development, charms and the Book) · 0 wanted · 0 defects
 - Letters, schooling, wealth and standing as different roads to more agency (Character development, charms and the Book) · 0 wanted · 0 defects
@@ -1934,13 +1936,11 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds) · 0 wanted · 0 defects
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds) · 0 wanted · 0 defects
 
-### Capabilities neither built nor asked for (144)
+### Capabilities neither built nor asked for (142)
 
 - A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book)
 - Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book)
 - Skills as competence, abilities as interventions, perks as exceptional openings (Character development, charms and the Book)
-- Combinations of a life's properties that grant perks of their own (Character development, charms and the Book)
-- Perks that make possible what was impossible (Character development, charms and the Book)
 - Charms with identities and properties of their own, fitted or not (Character development, charms and the Book)
 - A charm that gives differently in each slot it fits (Character development, charms and the Book)
 - Letters, schooling, wealth and standing as different roads to more agency (Character development, charms and the Book)
