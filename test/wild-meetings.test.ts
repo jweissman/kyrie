@@ -37,7 +37,7 @@ class Wild {
     if (!c) { throw new Error(`Nothing to do like ${name}`); }
     const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
-    return [f.result, ...f.observations, ...f.events, ...f.immediate].join(' ');
+    return [f.result, ...f.observations, ...f.events, ...f.immediate.map(l => l.text)].join(' ');
   }
   // What the page leads with here, and why.
   static led(s: PlaySession): [string, string][] {

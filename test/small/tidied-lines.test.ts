@@ -35,6 +35,15 @@ describe('an act\'s lines, tidied', () => {
       { text: 'Hild is rewarded.', kind: 'event', gained: { who: 'Hild', ...gained } }];
     expect(Narration.tidied(said, false).map(l => l.text)).toEqual(['Wenna and Hild each gain 10 experience.']);
   });
+  // A check made in a talk (a topic that asks a skill, the shrine's insight) told in the very words it always was,
+  // with the roll it was (test/deep-argument read it in the words of the act's lines).
+  it('tell a talk\'s check in its own words, with its roll', () => {
+    const check = { type: 'check', turn: 0, actor: 'w', skill: 'insight', rolled: 15, difficulty: 13, success: true,
+      die: 12, stat: 'wisdom', modifier: 3 } as CombatEvent;
+    const [roll] = Narration.tidied([{ ...made(check), kind: 'roll' }], false);
+    expect(roll!.text).toBe('Wenna makes the insight check (d20 12 + wisdom 3 = 15 against 13).');
+    expect(roll!.roll).toMatchObject({ who: 'Wenna', what: 'insight', die: 12, need: 10, made: true });
+  });
   it('tell nothing of what a line gained, and nothing of what it was once turned into other words', () => {
     const said = Narration.said({ ...made(seen('w')), kind: 'event' }), turned = Narration.said(made(seen('w')), 'You gain it.');
     expect(['gained' in said, !!said.ended, 'gained' in turned, !!turned.ended]).toEqual([false, true, false, false]);

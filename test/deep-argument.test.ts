@@ -41,7 +41,7 @@ class Shrine {
     if (!c) { throw new Error(`No ${pattern}: ${this.names(s).join(' | ')}`); }
     const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
-    return [f.result, ...f.observations, ...f.events, ...f.immediate, ...f.discoveries].join(' ');
+    return [f.result, ...f.observations, ...f.events, ...f.immediate.map(l => l.text), ...f.discoveries].join(' ');
   }
   static async walk(s: PlaySession, patterns: RegExp[]) { for (const p of patterns) { await this.take(s, p); } }
   static set(s: PlaySession, changes: Change[]) {
