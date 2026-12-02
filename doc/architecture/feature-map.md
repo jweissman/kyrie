@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 603 pins (572 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1029 live rows, 326 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 603 pins (572 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1029 live rows, 325 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -124,7 +124,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Conflict
 
-- **Engagements and warnings** · represented · 12 met · 7 wanted · 13 defects
+- **Engagements and warnings** · represented · 13 met · 7 wanted · 12 defects
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -275,7 +275,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-650 P2: A shut place with nothing found leads nowhere in its site: at Porthalen Hall's press-door (iscoed,…
   - requirement OR-6204 P2: Promises with terms, and a way to decline or defer one: no such act is in data/rules | split from…
   - direction OR-6163 P2: A followed aim's row, ignored for a long run, says how the errand stands, so that the repeat…
-- **Jobs, debts and payoffs** · represented · 23 met · 6 wanted · 0 defects
+- **Jobs, debts and payoffs** · represented · 23 met · 7 wanted · 0 defects
   - ✓ leads to each part in turn under the gold, focus held, the Notes saying which parts are done
   - ✓ recognises what the company did unprompted, offers the undertaking after, and rewards each part once
   - ✓ is led from the proof to the sale, paid, and on to the road west, by the gold alone
@@ -301,6 +301,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-310 P1: The starting situations too alike and too dull: across runs similar errands and fetches, hours of…
   - requirement OR-4041 P2: The tally-board's jobs drawn from more kinds than four (a rope fixed at a stair, a cache carried…
   - requirement OR-4441 P1: The rescued delver's word (the others went on to the king's door) made the third expedition's…
+  - requirement OR-6903 P2: The repetition census's s0 wanderer (scripts/repetition-census.ts, 120 turns) went down a second…
   - direction OR-4442 P2: AimAdvances.match passes over a wait whose arguments are all variables (posted(?j), taken(?j)), so…
 - **Notes, journal and recap** · represented · 4 met · 5 wanted · 0 defects
   - ✓ holds the Notes to what still holds, the aims few, and far news to one question a person
