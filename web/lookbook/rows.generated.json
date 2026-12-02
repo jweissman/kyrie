@@ -420,23 +420,33 @@
        "saves": [
         {
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
-         "value": "+5 · death +7"
+         "value": "+5 · death +7",
+         "quality": "Constitution",
+         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels"
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
-         "value": "+4 · charms +5 · fear +5"
+         "value": "+4 · charms +5 · fear +5",
+         "quality": "Wisdom",
+         "against": "magic, charms, fear and sleep"
         },
         {
          "label": "Against madness (Intelligence)",
-         "value": "+3"
+         "value": "+3",
+         "quality": "Intelligence",
+         "against": "madness"
         },
         {
          "label": "Against paralysis (Strength)",
-         "value": "+8"
+         "value": "+8",
+         "quality": "Strength",
+         "against": "paralysis"
         },
         {
          "label": "Against what can be dodged (Dexterity)",
-         "value": "+5"
+         "value": "+5",
+         "quality": "Dexterity",
+         "against": "what can be dodged"
         }
        ],
        "skills": [
@@ -1441,6 +1451,7 @@
        "id": "t__well#look",
        "label": "Draw up the bucket",
        "tone": "thing",
+       "opens": "look",
        "command": "change_thing(t__well_draw)"
       },
       {
@@ -2915,12 +2926,14 @@
       {
        "id": "t__well#look",
        "label": "the well",
-       "tone": "thing"
+       "tone": "thing",
+       "opens": "look"
       },
       {
        "id": "t__wenna#talk",
        "label": "Talk to Wenna",
        "tone": "person",
+       "opens": "talk",
        "command": "talk_to(t__wenna)",
        "does": "talk_to"
       },
@@ -2998,6 +3011,7 @@
          "id": "t__wenna#talk",
          "label": "Talk to Wenna",
          "tone": "person",
+         "opens": "talk",
          "command": "talk_to(t__wenna)",
          "does": "talk_to",
          "children": [
@@ -3033,6 +3047,7 @@
          "id": "t__well#look",
          "label": "the well",
          "tone": "thing",
+         "opens": "look",
          "children": [
           {
            "id": "t__well/0:Draw up the bucket",
@@ -3168,6 +3183,7 @@
           "id": "t__wenna#talk",
           "label": "Talk to Wenna",
           "tone": "person",
+          "opens": "talk",
           "command": "talk_to(t__wenna)",
           "does": "talk_to",
           "children": [
@@ -3207,6 +3223,7 @@
           "id": "t__well#look",
           "label": "the well",
           "tone": "thing",
+          "opens": "look",
           "children": [
            {
             "id": "t__well/0:Draw up the bucket",
@@ -4728,23 +4745,33 @@
        "saves": [
         {
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
-         "value": "+5 · death +7"
+         "value": "+5 · death +7",
+         "quality": "Constitution",
+         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels"
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
-         "value": "+4 · charms +5 · fear +5"
+         "value": "+4 · charms +5 · fear +5",
+         "quality": "Wisdom",
+         "against": "magic, charms, fear and sleep"
         },
         {
          "label": "Against madness (Intelligence)",
-         "value": "+3"
+         "value": "+3",
+         "quality": "Intelligence",
+         "against": "madness"
         },
         {
          "label": "Against paralysis (Strength)",
-         "value": "+8"
+         "value": "+8",
+         "quality": "Strength",
+         "against": "paralysis"
         },
         {
          "label": "Against what can be dodged (Dexterity)",
-         "value": "+5"
+         "value": "+5",
+         "quality": "Dexterity",
+         "against": "what can be dodged"
         }
        ],
        "skills": [
@@ -5832,6 +5859,7 @@
        "id": "t__well#look",
        "label": "Draw up the bucket",
        "tone": "thing",
+       "opens": "look",
        "command": "change_thing(t__well_draw)"
       },
       {
@@ -7335,12 +7363,14 @@
       {
        "id": "t__well#look",
        "label": "the well",
-       "tone": "thing"
+       "tone": "thing",
+       "opens": "look"
       },
       {
        "id": "t__wenna#talk",
        "label": "Talk to Wenna",
        "tone": "person",
+       "opens": "talk",
        "command": "talk_to(t__wenna)",
        "does": "talk_to"
       },
@@ -7418,6 +7448,7 @@
          "id": "t__wenna#talk",
          "label": "Talk to Wenna",
          "tone": "person",
+         "opens": "talk",
          "command": "talk_to(t__wenna)",
          "does": "talk_to",
          "children": [
@@ -7453,6 +7484,7 @@
          "id": "t__well#look",
          "label": "the well",
          "tone": "thing",
+         "opens": "look",
          "children": [
           {
            "id": "t__well/0:Draw up the bucket",
@@ -7588,6 +7620,7 @@
           "id": "t__wenna#talk",
           "label": "Talk to Wenna",
           "tone": "person",
+          "opens": "talk",
           "command": "talk_to(t__wenna)",
           "does": "talk_to",
           "children": [
@@ -7627,6 +7660,7 @@
           "id": "t__well#look",
           "label": "the well",
           "tone": "thing",
+          "opens": "look",
           "children": [
            {
             "id": "t__well/0:Draw up the bucket",
@@ -9134,23 +9168,33 @@
        "saves": [
         {
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
-         "value": "+5 · death +7"
+         "value": "+5 · death +7",
+         "quality": "Constitution",
+         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels"
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
-         "value": "+4 · charms +5 · fear +5"
+         "value": "+4 · charms +5 · fear +5",
+         "quality": "Wisdom",
+         "against": "magic, charms, fear and sleep"
         },
         {
          "label": "Against madness (Intelligence)",
-         "value": "+3"
+         "value": "+3",
+         "quality": "Intelligence",
+         "against": "madness"
         },
         {
          "label": "Against paralysis (Strength)",
-         "value": "+8"
+         "value": "+8",
+         "quality": "Strength",
+         "against": "paralysis"
         },
         {
          "label": "Against what can be dodged (Dexterity)",
-         "value": "+5"
+         "value": "+5",
+         "quality": "Dexterity",
+         "against": "what can be dodged"
         }
        ],
        "skills": [
@@ -11821,12 +11865,14 @@
        "id": "t__wenna#talk",
        "label": "Talk to Wenna",
        "tone": "person",
+       "opens": "talk",
        "command": "focus:talk:t__wenna"
       },
       {
        "id": "t__well#look",
        "label": "the well",
-       "tone": "thing"
+       "tone": "thing",
+       "opens": "look"
       },
       {
        "id": "exit:t__smithy",
@@ -11902,6 +11948,7 @@
          "id": "t__wenna#talk",
          "label": "Talk to Wenna",
          "tone": "person",
+         "opens": "talk",
          "children": [
           {
            "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
@@ -11936,6 +11983,7 @@
          "id": "t__well#look",
          "label": "the well",
          "tone": "thing",
+         "opens": "look",
          "children": [
           {
            "id": "t__well/0:Draw up the bucket",
@@ -12071,6 +12119,7 @@
           "id": "t__wenna#talk",
           "label": "Talk to Wenna",
           "tone": "person",
+          "opens": "talk",
           "children": [
            {
             "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
@@ -12109,6 +12158,7 @@
           "id": "t__well#look",
           "label": "the well",
           "tone": "thing",
+          "opens": "look",
           "children": [
            {
             "id": "t__well/0:Draw up the bucket",
@@ -13651,23 +13701,33 @@
        "saves": [
         {
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
-         "value": "+5 · death +7"
+         "value": "+5 · death +7",
+         "quality": "Constitution",
+         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels"
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
-         "value": "+4 · charms +5 · fear +5"
+         "value": "+4 · charms +5 · fear +5",
+         "quality": "Wisdom",
+         "against": "magic, charms, fear and sleep"
         },
         {
          "label": "Against madness (Intelligence)",
-         "value": "+3"
+         "value": "+3",
+         "quality": "Intelligence",
+         "against": "madness"
         },
         {
          "label": "Against paralysis (Strength)",
-         "value": "+8"
+         "value": "+8",
+         "quality": "Strength",
+         "against": "paralysis"
         },
         {
          "label": "Against what can be dodged (Dexterity)",
-         "value": "+5"
+         "value": "+5",
+         "quality": "Dexterity",
+         "against": "what can be dodged"
         }
        ],
        "skills": [
@@ -16387,12 +16447,14 @@
        "id": "t__wenna#talk",
        "label": "Talk to Wenna",
        "tone": "person",
+       "opens": "talk",
        "command": "focus:talk:t__wenna"
       },
       {
        "id": "t__well#look",
        "label": "the well",
-       "tone": "thing"
+       "tone": "thing",
+       "opens": "look"
       },
       {
        "id": "exit:t__smithy",
@@ -16468,6 +16530,7 @@
          "id": "t__wenna#talk",
          "label": "Talk to Wenna",
          "tone": "person",
+         "opens": "talk",
          "children": [
           {
            "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
@@ -16502,6 +16565,7 @@
          "id": "t__well#look",
          "label": "the well",
          "tone": "thing",
+         "opens": "look",
          "children": [
           {
            "id": "t__well/0:Draw up the bucket",
@@ -16637,6 +16701,7 @@
           "id": "t__wenna#talk",
           "label": "Talk to Wenna",
           "tone": "person",
+          "opens": "talk",
           "children": [
            {
             "id": "t__wenna/0:Talk/0:Ask Wenna about the road",
@@ -16675,6 +16740,7 @@
           "id": "t__well#look",
           "label": "the well",
           "tone": "thing",
+          "opens": "look",
           "children": [
            {
             "id": "t__well/0:Draw up the bucket",

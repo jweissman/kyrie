@@ -3,6 +3,8 @@ import { AimSaid } from '../../../src/presentation/aim-said';
 import { useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react';
 import type { Glance, Lens, LensAct, Promoted } from '../../../src/presentation/glance-types';
 import type { Choice } from '../../../src/ui/choice-list';
+import { ChoiceIds } from '../../../src/ui/choice-ids';
+import { Wares } from '../../../src/frame/wares';
 import type { SceneSubject } from '../../../src/ui/scene';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
@@ -329,7 +331,7 @@ export class GlanceStage {
     return ChoiceRow.mark(Fold.mark(app.state.frame?.question?.marks?.led[choice] ?? [], gilded && Guidance.shown(app)));
   }
   static yours(app: ReaderApp, acts: Promoted[], drawn: (Choice | undefined)[]): Choice | undefined {
-    const lead = acts.find(a => a.tier > 0 && !a.exit && !a.choice.startsWith('travel:') && !a.subject);
+    const lead = acts.find(a => a.tier > 0 && !a.exit && !ChoiceIds.journey(a.choice) && !a.subject);
     const c = lead && (app.menu.scene?.you ?? []).find(x => x.id === lead.choice);
     return c && !c.disabled && !drawn.some(d => d?.id === c.id) ? c : undefined;
   }
@@ -356,7 +358,7 @@ export class GlanceStage {
   // In the dark, a light the company can light comes first and is never one too many: two dangers had left it off the
   // page under "No light", and a player with a candle in the pack met the bats blind (round 5).
   static pressing(acts: Promoted[]): Promoted[] {
-    const urgent = acts.filter(a => a.tier === 0 && !a.exit && !a.choice.startsWith('travel:'));
+    const urgent = acts.filter(a => a.tier === 0 && !a.exit && !ChoiceIds.journey(a.choice));
     const light = urgent.find(a => a.why === 'dark');
     return [...light ? [light] : [], ...urgent.filter(a => a !== light).slice(0, 2)];
   }
@@ -383,7 +385,7 @@ export class GlanceStage {
     // A walk about the town is a way like any other here; a journey out over the country is the map's, unless it is
     // the aim's next step (the chapel had led to the churchyard by a walk, and the foreground had been empty).
     const walks = new Set((app.state.frame?.screen.around ?? []).map(d => `travel:${d.id}`));
-    const rest = acts.filter(a => !pressing.includes(a) && (!a.choice.startsWith('travel:') || walks.has(a.choice)
+    const rest = acts.filter(a => !pressing.includes(a) && (!ChoiceIds.journey(a.choice) || walks.has(a.choice)
       || a.continues));
     return [...pressing, ...rest].flatMap(a => GlanceStage.flat(app, a)).slice(0, 4);
   }
@@ -393,7 +395,7 @@ export class GlanceStage {
   // A thing led by its name alone ("the tower of the shrine") is so too: what is done with it, said in its own words.
   // Someone talked to is not: a conversation is theirs, and its questions speak of them ("Ask about his work").
   static flat(app: ReaderApp, a: Promoted): Promoted[] {
-    const kids = a.choice.endsWith('#talk') ? [] : GlanceStage.choice(app, a.choice)?.children ?? [];
+    const c = GlanceStage.choice(app, a.choice), kids = c?.opens === 'talk' ? [] : c?.children ?? [];
     const alone = (k: Choice) => k.alone || (/\b(it|its|him|his|her|them|their)\b/i.test(k.label) ? undefined : k.label);
     if (!kids.length || kids.length > 3 || !kids.every(k => k.command && !k.disabled && !k.children && alone(k))) { return [a]; }
     return kids.map(k => {
@@ -430,7 +432,7 @@ export class GlanceStage {
   }
   private static sells(choices: Choice[]): boolean {
     // By what is done (buy_item, buy_goods), not by the words (the headless investigation: meaning from typed data).
-    return choices.some(c => !!c.does?.startsWith('buy_') || GlanceStage.sells(c.children ?? []));
+    return choices.some(c => Wares.buying(c) || GlanceStage.sells(c.children ?? []));
   }
   // The aim followed, on every page, with the way to it where the way is known (the owner, 3 November: a clearer
   // quest followed); with none followed, the aim this place is about, when it wants saying.

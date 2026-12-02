@@ -1,5 +1,6 @@
 import type { Choice, Section } from '../ui/choice-list';
 import { ChoiceTree } from '../ui/choice-tree';
+import { ChoiceIds } from '../ui/choice-ids';
 import { SceneModel, type Scene } from '../ui/scene';
 import type { Examined, Talk } from '../ui/attention';
 import type { Frame, Request } from '../creation/protocol';
@@ -72,7 +73,7 @@ export class MenuModel {
     const shown = (glance?.acts ?? []).filter(a => mapped || !far.has(a.choice));
     const leads = MenuModel.placed(shown);
     const talked = new Set(scene.subjects.filter(x => x.kind === 'person' && !x.danger)
-      .flatMap(x => x.choices.filter(c => /#talk$/.test(c.id)).map(c => c.id)));
+      .flatMap(x => x.choices.filter(c => c.opens === 'talk').map(c => c.id)));
     const leading = new Set(shown.filter(a => talked.has(a.choice)).map(a => a.choice));
     // Underground, the world map is not a way out (a cellar under a corn-store had offered it beside the rat-runs).
     // The map's own row where the engine offers one (Doable: DoableJourneys.mapped, MT-18), the page's own rule only
@@ -134,8 +135,9 @@ export class MenuModel {
   private static stays(c: Choice, screen: Frame['screen']): boolean {
     // A journey set out on (travel:) stays only where it is a walk about the town the company is in.
     // Not one whose way leaves the hex (Destination.crosses, the engine's: the owner, 25 November).
-    if (c.id.startsWith('travel:')) { return (screen.around ?? []).some(d => `travel:${d.id}` === c.id && !d.crosses); }
-    const exit = screen.exits.find(e => e.id === c.id || c.id.startsWith(`${e.id}/`));
+    const to = ChoiceIds.journey(c.id);
+    if (to) { return (screen.around ?? []).some(d => d.id === to && !d.crosses); }
+    const exit = screen.exits.find(e => ChoiceIds.under(c.id, e.id));
     return !exit || !exit.crosses;
   }
   // Going out of a town or a site into the country: the map, where the country is crossed.
@@ -226,10 +228,15 @@ export class MenuModel {
   // A journey held (set out on, and not yet come to the end of): going on with it, by the way known from here, and
   // giving it up.
   static readonly unbind = 'unbind';
+  // A pointer to one of the books (view:<book>[:<at>]): which, and where in it; none for any other command.
+  static book(command?: string): { view: string; at?: string } | undefined {
+    const m = /^view:(\w+)(?::(.+))?$/.exec(command ?? '');
+    return m ? { view: m[1]!, ...m[2] ? { at: m[2] } : {} } : undefined;
+  }
   // What a row's command asks of the engine, for every client that plays the rows (the page, the health walk: OR-7100):
   // a journey (travel:place) set out on leg by leg, a journey given up, else the act performed. hand: see Request.
   static request(command: string, hand?: { again: boolean }): Request {
-    const journey = /^travel:(.+)$/.exec(command)?.[1];
+    const journey = ChoiceIds.journey(command);
     return journey ? { kind: 'travel', destination: journey } : command === this.unbind ? { kind: 'unbind' }
       : { kind: 'perform', command, ...hand ? { hand: true, ...hand.again ? { again: true } : {} } : {} };
   }
@@ -291,12 +298,12 @@ export class MenuModel {
   private static inline(name: string): string { return name.replace(/^(The|A|An|Some) /, m => m.toLowerCase()); }
   // A way that takes a while across the country is a journey: said while it is worked out.
   static travel(choice: Choice, frame: Frame): Travel | undefined {
-    const known = /^travel:(.+)$/.exec(choice.command ?? '')?.[1];
+    const known = ChoiceIds.journey(choice.command);
     const to = known && [...frame.screen.destinations ?? [], ...frame.screen.roads ?? []].find(d => d.id === known);
     if (to) {
       return { from: frame.screen.place.id, to: to.id, way: to.legs.map(l => l.way).join(', then '), minutes: to.minutes };
     }
-    const exit = frame.screen.exits.find(e => choice.id === e.id || choice.id.startsWith(`${e.id}/`));
+    const exit = frame.screen.exits.find(e => ChoiceIds.under(choice.id, e.id));
     if (choice.tone !== 'way' || !exit || (choice.minutes ?? 0) < 20) { return undefined; }
     return { from: frame.screen.place.id, to: exit.destination.id, way: exit.way ?? exit.name,
       minutes: choice.minutes ?? 0 };

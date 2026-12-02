@@ -30,7 +30,9 @@ export interface QualityRow {
   rests: string;
 }
 export interface SkillRow { id: string; name: string; text: string; from: string; check?: number; means?: boolean }
-export interface Bearing { label: string; value: string }
+// A save says, as fields, the quality it rests on and what it holds out against (OR-5200: the page had read them back
+// out of its label, "Against poison and disease (Constitution)").
+export interface Bearing { label: string; value: string; quality?: string; against?: string }
 // What a member is, worked out by the rules the game plays by, never written beside them: their qualities as they
 // stand (equipment, wounds and conditions counted), how they fight and are fought, their saves, and their skills.
 export interface CharacterSheet {
@@ -228,7 +230,8 @@ export class CharacterSheets {
       const more = Object.entries(kinds).filter(([k, q]) => q === quality && this.harms[k])
         .map(([k]) => ({ word: this.harms[k]!, more: Effects.saveModifier(f, k) - all })).filter(x => x.more)
         .map(x => ` · ${x.word} ${this.signed(n + x.more)}`).join('');
-      return { label: `Against ${this.list(list)} (${this.names[quality]})`, value: `${this.signed(n)}${more}` };
+      return { label: `Against ${this.list(list)} (${this.names[quality]})`, value: `${this.signed(n)}${more}`,
+        quality: this.names[quality], against: this.list(list) };
     });
   }
   // Levels taken by the dead, said plainly: what they stand at now, and what gives the rest back (see LevelDrain).

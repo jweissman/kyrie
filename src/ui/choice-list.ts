@@ -19,7 +19,9 @@ export interface Choice {
   // What it is called standing alone, out of its group (see Act.alone).
   alone?: string;
   // One question standing for many it folds (see Act.folds).
-  folds?: true;
+  // opens: turning to talk to someone, or to look at a thing, the opener of it (Attending.opener), never its id's
+  // spelling (OR-5200).
+  folds?: true; opens?: 'talk' | 'look';
   // What kind of act it is, and what it is done to or with (see Act.does, Act.targets).
   does?: string; targets?: string[];
   // Whether doing it takes the company somewhere, or teaches it something (see Act.moves, Act.teaches).

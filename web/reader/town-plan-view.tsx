@@ -1,5 +1,6 @@
 import type { KeyboardEvent } from 'react';
 import type { Choice } from '../../src/ui/choice-list';
+import { ChoiceIds } from '../../src/ui/choice-ids';
 import type { Plan, Screen } from '../../src/ui/screen-types';
 import { Typography } from '../../src/presentation/typography';
 import type { ReaderApp } from './reader-app';
@@ -44,7 +45,7 @@ export class TownPlanView {
   // The choice that takes the company to a cell: the way there from here, else the walk to it across the town.
   static way(screen: Screen, choices: Choice[], c: Cell): Choice | undefined {
     const exit = screen.exits.find(e => e.destination.id === c.id);
-    return (exit && choices.find(ch => ch.id === exit.id || ch.id.startsWith(`${exit.id}/`)))
+    return (exit && choices.find(ch => ChoiceIds.under(ch.id, exit.id)))
       ?? choices.find(ch => ch.id === `travel:${c.id}`);
   }
   private static lane(plan: Plan, l: Plan['lanes'][number], at: (c: Cell) => { x: number; y: number }) {

@@ -8,6 +8,14 @@ export class ChoiceIds {
   // place asks the engine whether a row is one (folded), never reading the id itself.
   static readonly fold = 'more:';
   static folded(c: { id: string; command?: string }): boolean { return c.id.startsWith(this.fold) && !c.command; }
+  // A journey set out on (travel:<place>): where it goes, else none. Asked of the engine by every client, never
+  // read off the id by a page (OR-5200).
+  static readonly travel = 'travel:';
+  static journey(id?: string): string | undefined {
+    return id?.startsWith(this.travel) && id.length > this.travel.length ? id.slice(this.travel.length) : undefined;
+  }
+  // Whether a row is a way's own (its id) or one of what is done at it (<way>/…), by the engine's grammar.
+  static under(id: string, root: string): boolean { return id === root || id.startsWith(`${root}/`); }
   // A topic asked once more: the copy the language makes of it (WorldConstructs.recall, its action named for the
   // topic's with "_again"), said once here as the row's own field for every client (AR-05), never read off a command.
   static again(action: { id: string; schema?: string; topic?: boolean }): { again?: true } {

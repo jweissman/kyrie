@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { ChoiceGrouping } from '../../src/ui/choice-grouping';
 import { ChoiceIds } from '../../src/ui/choice-ids';
 import type { Act } from '../../src/ui/screen-types';
+import { MenuModel } from '../../src/frame/menu-model';
 
 // A row's id is its own, not its place among its siblings (the integration's CI, 20 November: the notice on the
 // well-post had been company/1, then company/4 once the four waits were rows of their own, and a capture replayed by
@@ -40,5 +41,14 @@ describe('a row\'s id', () => {
     expect(ChoiceIds.resolve('company/0:Wait a while', now)).toBe('company/0:Wait a while');
     expect(ChoiceIds.resolve('region__x/3:Look', now)).toBeUndefined();
     expect(ChoiceIds.resolve('company/2:Sing', now)).toBeUndefined();
+  });
+  it('says what an id or a command is, so that no client reads its spelling (OR-5200)', () => {
+    expect([ChoiceIds.journey('travel:elmham'), ChoiceIds.journey('travel:'), ChoiceIds.journey('exit:a')])
+      .toEqual(['elmham', undefined, undefined]);
+    expect([ChoiceIds.under('exit:a', 'exit:a'), ChoiceIds.under('exit:a/0:Pick', 'exit:a'),
+      ChoiceIds.under('exit:ab', 'exit:a')]).toEqual([true, true, false]);
+    expect([MenuModel.book('view:map:elmham'), MenuModel.book('view:company'), MenuModel.book('travel:x')])
+      .toEqual([{ view: 'map', at: 'elmham' }, { view: 'company' }, undefined]);
+    expect([MenuModel.request('travel:elmham').kind, MenuModel.request('wait()').kind]).toEqual(['travel', 'perform']);
   });
 });

@@ -13,7 +13,10 @@ import { join } from 'node:path';
 // 14 and 17 once a talk's aims were known by their ids (Note.aim, the screen aim's folds) and a question asked again by
 // its own field (Choice.again), not its command's "_again" (AR-05's talk roles); 13 once the notice met on the scene
 // was the place's own act that teaches (Act.teaches), not one whose label begins "Read " (its reading acts); 12 once a
-// led row's note that is only the aim's was the engine's field (Promoted.aimSaid), not "your aim" matched.
+// led row's note that is only the aim's was the engine's field (Promoted.aimSaid), not "your aim" matched. 11 and 1
+// once the ids were the engine's to read (OR-5200): a journey and a way's rows by ChoiceIds (journey, under), a fold
+// by ChoiceIds.folded, a book by MenuModel.book, a row's request by MenuModel.request, an opener by Choice.opens, a
+// sale by Wares.buying, a wait and a bed by SceneModel (waits, lodges); and a save's quality by Bearing's fields.
 // Lower these as each moves into a field the engine sets; what is left of the words includes a few that only set type
 // (a sentence's first, a stop added), which may stay.
 const field = '(label|text|note|notes|said|name|title|about|alone|aside|says|words|response|line|stage|progress|told'
@@ -41,8 +44,8 @@ class Census {
 describe('the page\'s reads of words', () => {
   it('are no more than they were', () => {
     const { words: w, ids: d } = Census.of();
-    expect(w.length).toBeLessThanOrEqual(12);
-    expect(d.length).toBeLessThanOrEqual(17);
+    expect(w.length).toBeLessThanOrEqual(11);
+    expect(d.length).toBeLessThanOrEqual(1);
     expect(w.length + d.length).toBeGreaterThan(0);
   });
   it('read no note, moment, roll, panorama or level from its words', () => {
@@ -52,7 +55,8 @@ describe('the page\'s reads of words', () => {
       .map(f => readFileSync(join(root, 'web/reader', f), 'utf8')).join('\n');
     for (const gone of ['Words.noted', 'Words.aimed', 'Words.label', 'Moments.ending', 'Moments.levelled',
       'Check.read', 'Told.harm', 'Ready for level', ' of [\\d,]+ experience', 'Panorama.sight', '_again',
-      'about?.includes(', 'about.has(', '/^Read /', 'aimWords']) {
+      'about?.includes(', 'about.has(', '/^Read /', 'aimWords',
+      '/^Against ', "startsWith('travel:')", "endsWith('#talk')"]) {
       expect(read).not.toContain(gone);
     }
   });
