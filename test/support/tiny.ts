@@ -12,7 +12,8 @@ import type { Glance } from '../../src/presentation/glance-types';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Itineraries } from '../../src/ui/itinerary';
-import { Costs, type Tally } from '../../src/costs';
+import type { Tally } from '../../src/costs';
+import { CostScope } from './cost-scope';
 import type { Screen } from '../../src/ui/screen-types';
 import { Horizon } from './horizon';
 import { KyrOracle } from './kyr-oracle';
@@ -53,12 +54,15 @@ export class Tiny {
   }
   private static async started(kyr: string, options: Parameters<typeof SingleModule.source>[1] & { seed?: string;
     earned?: boolean }): Promise<Tiny> {
-    const mark = Costs.mark(), { source, campaign } = SingleModule.source(kyr, options);
-    const session = await PlaySession.start(campaign, options.seed ?? 'tiny', source);
+    // What its start alone cost (CostScope), never what other work in the process did meanwhile.
+    const { value: session, costs } = await CostScope.of(() => {
+      const { source, campaign } = SingleModule.source(kyr, options);
+      return PlaySession.start(campaign, options.seed ?? 'tiny', source);
+    });
     // The earned stage (OR-1245): every surface earned at once, for a rule of the map or the lenses proved here.
     if (options.earned) { Earned.grant(session.campaign); }
     const tiny = new Tiny(Journey.of(session, true));
-    tiny.costs = Costs.since(mark);
+    tiny.costs = costs;
     // Beside the reference interpreter, where KYR_ORACLE asks (OR-2561).
     tiny.oracle = KyrOracle.begin(kyr, tiny.world);
     return tiny;
