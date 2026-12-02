@@ -76,7 +76,10 @@ export class MenuPlacement {
     for (const part of ['talk', 'go']) {
       const mark = page.locator(`.rail-mark.opens-${part}`);
       if (!await mark.count() || !await mark.isEnabled()) { continue; }
-      await Rail.click(page, `.rail-mark.opens-${part}`); await d.settle(); await at(`lens:${part}`); await page.keyboard.press('Escape'); await d.settle();
+      // Put away by a second press on its mark: Escape with nothing nearer to go back to is the way out of play now
+      // (the game's own page, e45d964d0), and had ended the walk there.
+      await Rail.click(page, `.rail-mark.opens-${part}`); await d.settle(); await at(`lens:${part}`);
+      await page.click(`.rail-mark.opens-${part}`); await d.settle();
     }
     const talk = page.locator('[data-act$="#talk"]').first();
     if (await talk.count()) { await talk.click(); await d.settle(); await at('talk'); await d.away(); }
