@@ -1,6 +1,6 @@
 {
- "written": "2026-12-01T23:53:31.361Z",
- "by": "nightly run 46604181108",
+ "written": "2026-12-02T08:31:43.840Z",
+ "by": "nightly run 46838421554",
  "readings": {
   "verdict": {
    "said": "the owner's last verdict of play is 2 of 10, and no fifth expedition made willingly",
@@ -16,50 +16,74 @@
   },
   "defects": {
    "said": "0 P0 and 6 P1 open in the supported slice",
-   "at": "2026-12-01T23:53:31.361Z",
-   "from": "the tree at 1c6f0622d",
+   "at": "2026-12-02T08:31:43.840Z",
+   "from": "the tree at 64e2337a8",
    "fresh": 2
   },
   "features": {
-   "said": "151 of 321 capabilities have a met scenario whose proof holds, which says they can be tested, not that they are good",
-   "at": "2026-12-01T23:53:31.361Z",
-   "from": "the tree at 1c6f0622d",
+   "said": "154 of 321 capabilities have a met scenario whose proof holds, which says they can be tested, not that they are good",
+   "at": "2026-12-02T08:31:43.840Z",
+   "from": "the tree at 64e2337a8",
    "fresh": 2
   },
   "parity": {
    "said": "the clients diverge 0 times on what they offer and 7 on focus and questions, of zero allowed",
-   "at": "2026-12-01T23:53:31.361Z",
-   "from": "the tree at 1c6f0622d",
+   "at": "2026-12-02T08:31:43.840Z",
+   "from": "the tree at 64e2337a8",
    "fresh": 2
   },
   "debt": {
    "said": "wrong-way layer edges 62, edges in folder cycles 546, closure-lint findings 417, stranded authored content 17, moves without a worthwhile lead 1",
-   "at": "2026-12-01T23:53:31.361Z",
-   "from": "the tree at 1c6f0622d",
+   "at": "2026-12-02T08:31:43.840Z",
+   "from": "the tree at 64e2337a8",
    "fresh": 2
   },
   "exit": {
    "said": "3 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human",
-   "at": "2026-12-01T23:53:31.361Z",
-   "from": "the tree at 1c6f0622d",
+   "at": "2026-12-02T08:31:43.840Z",
+   "from": "the tree at 64e2337a8",
    "fresh": 2
   },
   "quality": {
-   "said": "27 of 31 measures within their bands; out: p95 journey leg 258.9 against ≤ 235; most clauses on one screen, four first hours 30 against ≤ 26; aims narrated that the menu offers, four first hours 1 against ≤ 0; and 1 more",
-   "at": "2026-12-01T08:19:00Z",
-   "from": "experience gate, nightly run 46604181108",
+   "said": "30 of 33 measures within their bands; out: heap kept a turn, warrior walk (KB) 1976 against ≤ 1381.5; most clauses on one screen, four first hours 28 against ≤ 26; aims narrated that the menu offers, four first hours 4 against ≤ 0",
+   "at": "2026-12-02T08:31:43.839Z",
+   "from": "experience gate, nightly run 46838421554",
    "fresh": 2
   },
   "performance": {
-   "said": "0 of 5 of BRIEF.md §4's targets met; new life to first frame 6.38 s against 1 s; new life to first act answered 6.5 s against 1.5 s; median decision, act and legal actions 20 ms against 15 ms; and 2 more",
-   "at": "2026-12-01T08:19:00Z",
-   "from": "experience gate, nightly run 46604181108",
+   "said": "0 of 5 of BRIEF.md §4's targets met; new life to first frame 6.87 s against 1 s; new life to first act answered 7.03 s against 1.5 s; median decision, act and legal actions 22 ms against 15 ms; and 2 more",
+   "at": "2026-12-02T08:31:43.839Z",
+   "from": "experience gate, nightly run 46838421554",
    "fresh": 2
   },
   "world": {
-   "said": "39 of 44 world-gate measures hold; out: first-hour aims met in every seed (%) at 6; aims seen through by arriving alone (%) at 23; first-town aims handed out, not uncovered (%) at 31; and 2 more",
-   "at": "2026-12-01T08:15:39.253Z",
-   "from": "world gate, nightly run 46604181108",
+   "said": "40 of 46 world-gate measures hold; out: kinds of answer to what is met below, over five expeditions at 5; first-hour aims met in every seed (%) at 6; aims seen through by arriving alone (%) at 23; and 3 more",
+   "at": "2026-12-02T08:15:16.722Z",
+   "from": "world gate, nightly run 46838421554",
+   "fresh": 2
+  },
+  "daily": {
+   "said": "2.36 a game day off the core loop, the census walks pooled (out of its band)",
+   "at": "2026-12-02T08:15:16.722Z",
+   "from": "world gate, nightly run 46838421554",
+   "fresh": 2
+  },
+  "exposure": {
+   "said": "4 of the five Atlas colours both offered and taken, the median walk (reported, not held)",
+   "at": "2026-12-02T08:15:16.722Z",
+   "from": "world gate, nightly run 46838421554",
+   "fresh": 2
+  },
+  "novelty": {
+   "said": "504 words not seen before in the second hour of play, the median walk (reported, not held)",
+   "at": "2026-12-02T08:15:16.722Z",
+   "from": "world gate, nightly run 46838421554",
+   "fresh": 2
+  },
+  "atlas": {
+   "said": "the strict pass holds: 0 coloured claims of the first act without a ground, 0 unjustified",
+   "at": "2026-12-02T08:31:43.839Z",
+   "from": "Atlas census, nightly run 46838421554",
    "fresh": 2
   }
  }
