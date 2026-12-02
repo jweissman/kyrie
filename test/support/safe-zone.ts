@@ -14,6 +14,14 @@ export class SafeZone {
       if (!zone) { return ['no safe zone drawn: open the page with ?safe']; }
       const out: string[] = [];
       for (const e of document.querySelectorAll<HTMLElement>(touched)) {
+        // The game's mark, Options and the crystal ball behind it, is the one control the owner asked tucked into the
+        // corner, outside the frame (0be6b9dfc, 30 November: "make sure you can always reach options (it can just be
+        // tucked away in a corner)"): held to the screen, not to the zone.
+        if (e.matches('.game-mark')) {
+          const b = e.getBoundingClientRect();
+          if (b.left < 0 || b.top < 0 || b.right > innerWidth || b.bottom > innerHeight) { out.push('the game\'s mark off the screen'); }
+          continue;
+        }
         const st = getComputedStyle(e);
         if (st.visibility === 'hidden' || st.display === 'none' || +st.opacity === 0 || e.closest('[aria-hidden="true"], [inert]')) {
           continue;
