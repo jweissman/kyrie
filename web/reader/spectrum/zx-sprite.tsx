@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 // (CreaturePortraits: its kind's plate from the natural-history bestiary, a figure on its parchment, carried as the
 // foe's face), cut to a silhouette of four character cells by four and a half (OR-3301: four by three had cropped
 // them), two colours and no more: the figure in the ink, the parchment the paper, as a Spectrum game's sprite was.
-// Chosen by looking at a sheet of silhouettes of six plates at three sizes (doc/design/spectrum-colour-2026-11-29.md):
+// Chosen by looking at a sheet of silhouettes of six plates at three sizes (doc/history/design/spectrum-colour-2026-11-29.md):
 // at four cells by three each still read as its creature
 // (rat, zombie, ghoul, bat, owlbear, wolf), where the filtered painting at that size is a smudge of clashing cells and
 // a glyph by kind would need a glyph authored for every kind. The parchment is told from the figure by its colour: the

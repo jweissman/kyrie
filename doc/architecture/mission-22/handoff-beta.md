@@ -14,9 +14,9 @@ change, is [alpha-retrospective.md](../../history/missions/22/alpha-retrospectiv
    OR-177, opportunity OR-178, undertaking OR-179). These are beta's first contracts.
 4. [alpha-retrospective.md](../../history/missions/22/alpha-retrospective.md): why passing specs did not become trustworthy play.
 5. The owner's design notes that frame beta's architecture:
-   - [kyr-semantic-boundaries.md](../../design/kyr-semantic-boundaries.md): authors declare fiction and causality;
+   - [kyr-semantic-boundaries.md](../../history/design/kyr-semantic-boundaries.md): authors declare fiction and causality;
      the engine derives the rest;
-   - [derived-knowledge-indications.md](../../design/derived-knowledge-indications.md);
+   - [derived-knowledge-indications.md](../../history/design/derived-knowledge-indications.md);
    - [deem-kyr-interop.md](../deem-kyr-interop.md): its steps 1 to 3 are for beta's authoring track;
    - [focus-activity-engagement.md](../../design/focus-activity-engagement.md).
 6. [planning-views.md](../../history/missions/22/planning-views.md) and `bun scripts/planning-views.ts`: the register is the record; the capped
@@ -48,7 +48,7 @@ alpha documents.
   refused on fair days. Until decided, rooms are painted with no weather (paintings-needed.md).
 - **The awaiting-judgment portfolio:** OR-75, FM-03 and IG-20 close only on the owner's reading. Their engineering
   half, OR-180, is separate.
-- **The design review** of the portrait tablet, surfaces and the fight (doc/design/design-review-2026-11-21.md): seven
+- **The design review** of the portrait tablet, surfaces and the fight (doc/history/design/design-review-2026-11-21.md): seven
   questions. Question 5, the fight's reach, is OR-181. Question 4 (unreachable routes) is real: the contact sheets
   could not reach the handbooks from Options in any of four walks (mission-22/reduced-motion/).
 

@@ -1,5 +1,5 @@
 Module raingourd "The Rain-Gourd" {
-  // Under the long campaign's count (doc/design/direction-2026-11-27-the-long-campaign.md, "The war's reach"): the
+  // Under the long campaign's count (doc/history/directions/direction-2026-11-27-the-long-campaign.md, "The war's reach"): the
   // coaster waiting on the wind is the Ash's, and its factor sells Palla water out of casks while the dry lasts. The
   // rains end his trade; the gourd brings them, or comes with them. A First Count coin sits where the fall comes over.
   Relation rgCoinFound(group). Relation rgSeized(group). Relation rgFactorGone(group).

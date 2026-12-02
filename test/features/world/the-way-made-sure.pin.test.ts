@@ -6,7 +6,7 @@ import { DeepMechanisms } from '../../../src/world/deep/deep-mechanisms';
 import type { MechanismWords } from '../../../src/world/deep/deep-purposes';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The way made sure (the cold-play review's
-// Wave 2, "compress the secured descent": doc/design/cold-play-8-to-8-5-2026-11-27.md; Descents). The first
+// Wave 2, "compress the secured descent": doc/history/design/cold-play-8-to-8-5-2026-11-27.md; Descents). The first
 // expedition finds the way down through the old woods and under the stones, and levers the barrow's counterweight free;
 // on the second, the green offers the way down that work made sure, and one act takes the company there, by the same
 // legs and the same time, leg by leg; and from the foot of that stair the way out is the same way up (OR-1862). The

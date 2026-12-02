@@ -3054,7 +3054,7 @@ Who holds the key to what bars a way, and those who serve them, go through it as
 
 *Kyr · relation(entity, place); relation(entity, condition)* · `rule:world_passages.securedBy`
 
-A place below made sure by the company, a staging point to go down to from above in one act (Descents): a rope left hanging in a shaft, a winding-gear set working (the cold-play review's Wave 2, doc/design/cold-play-8-to-8-5-2026-11-27.md). It is sure while the thing that made it so stands as it was left.
+A place below made sure by the company, a staging point to go down to from above in one act (Descents): a rope left hanging in a shaft, a winding-gear set working (the cold-play review's Wave 2, doc/history/design/cold-play-8-to-8-5-2026-11-27.md). It is sure while the thing that made it so stands as it was left.
 
 #### harmless
 

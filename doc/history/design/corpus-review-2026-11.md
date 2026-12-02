@@ -8,7 +8,7 @@ defect list. No broken contract was observed; one promise not kept is named at t
 **How it was read.**
 
 - **The earlier survey.** It starts from *After the inheritance*
-  ([repertoire-2026-11-03.md](../adventures/repertoire-2026-11-03.md)), which read 21 of these works closely on 3
+  ([repertoire-2026-11-03.md](../../adventures/repertoire-2026-11-03.md)), which read 21 of these works closely on 3
   November. That survey's judgments are not repeated, only tested and extended.
 - **The new works.** Seven works have been written since: The Book of Faces, The Dorothea, Tallow Deep, The Long
   Muster's Road, The Wrong Boat, The Light on Scarth Holm and Three Nights at Sallowfield. These, and The Eel Bell, are

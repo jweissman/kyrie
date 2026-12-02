@@ -95,7 +95,7 @@ Technically complete; each closes only on the owner's reading or feel:
 | alpha-retrospective.md | report.md's "What should shape the next mission" |
 | alpha-acceptance.md | the trust and acceptance remarks scattered through the sprint and planning reports |
 | doc/design/focus-activity-engagement.md | earlier pleasure and Fun Friday design notes, on how an activity is built |
-| doc/design/kyr-semantic-boundaries.md | flag-by-flag advice on `teaches`, aspects and objective routes |
+| doc/history/design/kyr-semantic-boundaries.md | flag-by-flag advice on `teaches`, aspects and objective routes |
 | planning-views.md and planning.json | register zero as the mission's measure |
 
 report.md stays as the record of how M22 went; it is no longer the current account.
