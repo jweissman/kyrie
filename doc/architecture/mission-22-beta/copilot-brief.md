@@ -19,7 +19,7 @@ The fight's reckoning (`DangerSense`, src/presentation/danger-sense.ts) is the s
 - (b) move the state into world facts;
 - (c) declare such computations unkeepable, with a lint. Say which you'd choose and why, with costs.
 5. **If the fix for the conger case is small and obviously right,** include it, with its spec failing before and passing after. Otherwise leave the code and write the document.
-Write `doc/architecture/hidden-reads-2026-11-27.md` with the findings, the evidence (file:line), the survey table and the recommendation. Open a pull request.
+Write `doc/history/reviews/hidden-reads-2026-11-27.md` with the findings, the evidence (file:line), the survey table and the recommendation. Open a pull request.
 
 - Run `bun run check:fast`, `bun run test:small`, and the specs you add or touch. Use `bun test --timeout=30000` for walks, as CI does.
 - File register rows from OR-700 up, after checking for duplicate ids.

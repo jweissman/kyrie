@@ -2,7 +2,7 @@ import type { Module } from './module';
 
 // Where each of a module's names was declared, recorded as the module is made of its declarations (ModuleMade), by
 // the lowering itself and never by a second reading of its text: the symbol table's ground (SymbolTable; OR-700,
-// doc/architecture/kyr-symbol-table-proposal-2026-11-27.md, increment 2). Kept with the parse, and so with a parse
+// doc/history/reviews/kyr-symbol-table-proposal-2026-11-27.md, increment 2). Kept with the parse, and so with a parse
 // kept and copied (ParseCache), whole or a declaration at a time (DeclarationParses) alike; a module of several files
 // joined, or installed, keeps none (ModuleBundle.joined; a save keeps none: SemanticRecords.unwritten).
 export type SymbolNamespace = 'entity' | 'person' | 'relation' | 'measure' | 'query' | 'kind' | 'act' | 'rule'

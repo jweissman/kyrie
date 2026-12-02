@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // The Atlas provenance and epistemology census (the owner's commission, 28 November;
-// doc/architecture/atlas-epistemology-census-2026-11-28.md): a life begun as "A new life, at once" begins one on s0
+// doc/history/reviews/atlas-epistemology-census-2026-11-28.md): a life begun as "A new life, at once" begins one on s0
 // (the reference game's first town, Oakhythe, and the old woods above it), played by a fixed sequence a careful player
 // makes, the page's own host driving it as the page does. At every step, every row of the one menu drawn with an
 // Atlas indicator, every likeness and the folded lenses' diamond, each traced through its claim and aspect, its
