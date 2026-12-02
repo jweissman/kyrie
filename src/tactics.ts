@@ -75,7 +75,7 @@ export class Tactics {
     const target = state.combatants.find(f => f.id === command.target)!;
     // A thing carried to use up is scored as what using it does, as it was carried in (see ItemCatalog.fought).
     // Words (Parley) are no blow, and score nothing.
-    const ability = Content.abilities.find(a => a.id === command.ability) ?? ItemCatalog.fought(actor, command.ability);
+    const ability = Content.ability(command.ability) ?? ItemCatalog.fought(actor, command.ability);
     if (!ability) { return 0; }
     const area = Positions.area(ability);
     const caught = area ? Positions.caught(actor, command.target, area, state.combatants) : undefined;
@@ -158,7 +158,7 @@ export class Tactics {
   // A creature's own power is used before a plain blow when it hurts or holds (a drain, a paralysing touch), not one
   // that only hinders (a curse, a fear), which would have the barrow-dead cursing instead of striking.
   private static own(actor: Fighter, c: Command): number {
-    const power = actor.innate?.includes(c.ability) ? Content.abilities.find(a => a.id === c.ability) : undefined;
+    const power = actor.innate?.includes(c.ability) ? Content.ability(c.ability) : undefined;
     return power?.spell && power.effects.some(e => ['damage', 'drain'].includes(e.kind)
       || (e.kind === 'apply' && Effects.skips(e.status))) ? 12 : 0;
   }

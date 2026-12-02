@@ -87,7 +87,7 @@ export class Battle {
     options: { seed: string; abilities?: ArenaAbility[]; maxTurns?: number; environment?: string; laws?: string[];
       weary?: string[]; ready?: string[]; dark?: string[]; moment?: Moment; terms?: Scenario['terms']; ground?: string;
       rehearsed?: boolean }): Battle {
-    const lease = store.acquire(participants.map(p => p.creatureId));
+    const lease = store.acquire(participants.map(p => p.creatureId), !!options.rehearsed);
     try {
       // The laws of the place hold for everyone in the fight, for as long as it lasts.
       const laws = (options.laws ?? []).filter(id => Conditions.exact(id)).map(id => Battle.holding(id));
@@ -118,7 +118,8 @@ export class Battle {
       f.statuses.filter(s => Effects.status(s.id).lifetime === 'encounter')));
   }
   private commit() {
-    if (!this.lease || (this.rehearsed && !this.outcome)) { return; }
+    // A rehearsal writes nothing back, let go of as it ends: its store serves the next (DangerSense.fought).
+    if (!this.lease || this.rehearsed) { if (this.outcome) { this.lease?.release(); this.lease = undefined; } return; }
     const creatures = this.lease.creatures.map(original => {
       const fighter = [...this.fighters, ...this.departed].find(f => f.id === original.id)!;
       const creature = CombatProjection.creature(fighter, original);
@@ -140,11 +141,12 @@ export class Battle {
       actor: this.outcome ? '' : this.order[this.cursor]!, outcome: this.outcome,
       ...(this.intents.size ? { intents: Object.fromEntries([...this.intents].map(([id, c]) => [id, { ...c }])) } : {}),
       order: this.order.slice(this.cursor), ...this.barked.length ? { barked: [...this.barked] } : {},
-      ...this.departed.length ? { departed: this.departed.map(f => ({ id: f.id, name: f.name })) } : {} };
-  }
+      ...this.departed.length ? { departed: this.departed.map(f => ({ id: f.id, name: f.name })) } : {} }; }
   // The lines said in the fights before, as the campaign's record has them (see Barks.before).
   heard(lines: readonly string[]) { this.barked = [...lines]; }
   get events(): CombatEvent[] { return structuredClone(this.history); }
+  // What happened, uncopied, to be read only (three copies of a rehearsal's events had been a tenth of its cost).
+  get record(): readonly CombatEvent[] { return this.history; }
   private actor(): Fighter { return this.fighters.find(f => f.id === this.order[this.cursor])!; }
   // What a creature may do: the abilities it knows plus melee or ranged from its weapon (Orsino's validActions),
   // except a spell or levelled skill above ⌈level / 2⌉, a spell without a slot or under noSpellcasting, an ability on

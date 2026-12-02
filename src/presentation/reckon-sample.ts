@@ -13,7 +13,10 @@ export class ReckonSample {
   static settled(played: readonly { won: boolean; lead: boolean }[], line: number): boolean {
     const n = played.length, won = played.filter(t => t.won).length, fell = played.filter(t => t.lead).length;
     const [lo, hi] = [this.bound(won, n, -1), this.bound(won, n, 1)];
-    if ([...this.lines, line].some(l => lo < l && l <= hi)) { return false; }
+    // One who plays sure to fall one fight in ten or more is told it could (hard at best): nine in ten, which only
+    // parts hard from fair, is no line of theirs, and is not played out (a tenth of a reckoning's fights).
+    const mortal = this.bound(fell, n, -1) >= this.mortality;
+    if ([...mortal ? [this.lines[0]!] : this.lines, line].some(l => lo < l && l <= hi)) { return false; }
     return !(this.bound(fell, n, -1) < this.mortality && this.mortality <= this.bound(fell, n, 1));
   }
   // Which side of a line the odds fall, once the bounds settle it: under it (true) or not (false); else undefined.
