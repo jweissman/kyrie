@@ -45,7 +45,7 @@ class Crossed {
   }
   // What the joined check says of a module joined as `joined` was, and what the full check says of it.
   static said(joined: Module, module: Module, world: World): { joined: string; full: string } {
-    const base = (JoinedCheck as unknown as { bases: WeakMap<Module, Module> }).bases.get(joined)!;
+    const base = (JoinedCheck as unknown as { bases: WeakMap<Module, WeakRef<Module>> }).bases.get(joined)!.deref()!;
     const say = (f: () => void) => { try { f(); return 'passed'; } catch (e) { return (e as Error).message; } };
     JoinedCheck.joined(module, base);
     const incremental = say(() => JoinedCheck.check(module, world));
@@ -99,8 +99,9 @@ describe('what a module\'s check found, carried to its join', () => {
   it('checks whole a copy whose lookup answers otherwise in the world, refusing as the full check refuses', async () => {
     let at: Captured | undefined;
     await Crossed.of(c => { at = c; });
-    const { module, world } = at!, base = (JoinedCheck as unknown as { bases: WeakMap<Module, Module> }).bases
-      .get(module)!, had = new Set(base.entities.map(e => e.id));
+    // The checked module it was joined from, held weakly (OR-7126).
+    const { module, world } = at!, base = (JoinedCheck as unknown as { bases: WeakMap<Module, WeakRef<Module>> }).bases
+      .get(module)!.deref()!, had = new Set(base.entities.map(e => e.id));
     // An entity the folk brought that a rule of theirs names, made a fact: what names it refused alike.
     const added = new Set(module.entities.filter(e => !had.has(e.id)).map(e => e.id));
     const named = (module.rules ?? []).filter(r => !base.rules?.includes(r))
