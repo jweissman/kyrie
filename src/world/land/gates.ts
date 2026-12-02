@@ -12,8 +12,10 @@ import { Firth } from './firth';
 // the other provinces' ways in. A harbour's stands beside the sea; where the country has no coast on its side, at the
 // head of a firth cut in from that side over open land (firth: its cells, let in as sea once the ways in are found).
 export interface Gate { id: string; side: Side; seat: number; cell: number; road: Road; firth?: number[] }
-// shore: a harbour's way in, which stands beside the sea (Tolleth, M19-101).
-export interface Wanted { id: string; side: Side; covers: Cover[]; shore?: boolean }
+// shore: a harbour's way in, which stands beside the sea (Tolleth, M19-101). apart: a province placed after the first
+// country filled (OR-5910), whose way in stands this many hexes or more from the first town, off every road, and may
+// lie anywhere in from its side, on the country's interior land, where the edge has no room left.
+export interface Wanted { id: string; side: Side; covers: Cover[]; shore?: boolean; apart?: number }
 // keep: the cells no firth may be cut over (whatever stands or runs there: towns, sites, roads, rivers, marches).
 interface Around { seats: Seat[]; built: Set<number>; taken: number[]; keep?: number[] }
 export class Gates {
@@ -37,7 +39,8 @@ export class Gates {
       [w.covers, false], [any, false]];
     for (const [covers, shore] of tries) {
       const clear = [...at.seats.map(s => s.cell), ...at.taken];
-      for (const cell of this.cells(land, w.side, { covers, shore, keep }, clear)) {
+      const apart = w.apart && at.seats[0] ? { from: at.seats[0].cell, hexes: w.apart, built: at.built } : undefined;
+      for (const cell of this.cells(land, w.side, { covers, shore, keep, ...apart ? { apart } : {} }, clear)) {
         const firth = shore ? this.firth(land, cell, w.side, keep) : undefined;
         const to = { w, cell, firth, order }, gate = this.road(land, at, to, false) ?? this.road(land, at, to, true);
         if (gate) { return gate; }
@@ -70,11 +73,14 @@ export class Gates {
   // Cells of the kinds wanted, a few in from the side, clear of what is there: the shallowest first, then the kind
   // most wanted, then nearest the middle of the side. One wanted beside the sea may be on any cell but the edge that
   // is beside it, or that a firth can be cut to cleanly from the side (the shallowest, the shortest firth).
-  private static cells(land: Land, side: Side, { covers, shore, keep }: { covers: Cover[]; shore: boolean;
-    keep: Set<number> }, clear: number[]): number[] {
+  // One placed apart (see Wanted) stands its hexes or more from the first town, on no road, at any depth in.
+  private static cells(land: Land, side: Side, { covers, shore, keep, apart }: { covers: Cover[]; shore: boolean;
+    keep: Set<number>; apart?: { from: number; hexes: number; built: Set<number> } }, clear: number[]): number[] {
     const middle = side === 'north' || side === 'south' ? (land.width - 1) / 2 : (land.height - 1) / 2;
     return land.cover.map((cover, c) => ({ c, rank: covers.indexOf(cover), depth: Borders.depth(land, side, c) }))
-      .filter(x => x.rank >= 0 && (shore ? x.depth >= 1 : this.depths.includes(x.depth))
+      .filter(x => x.rank >= 0
+        && (shore ? x.depth >= 1 : apart ? x.depth >= this.depths[0]! : this.depths.includes(x.depth))
+        && (!apart || (Terrain.distance(land, apart.from, x.c) >= apart.hexes && !apart.built.has(x.c)))
         && clear.every(o => Terrain.distance(land, o, x.c) >= 2)
         && (!shore || this.shore(land, x.c) || !!Firth.clear(land, x.c, side, keep)))
       .sort((a, b) => a.depth - b.depth || a.rank - b.rank

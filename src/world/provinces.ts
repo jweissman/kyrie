@@ -27,10 +27,15 @@ export class Provinces {
     const taken = [...atlas.borders.map(b => b.cell),
       ...region.sites.flatMap(w => w.cell === undefined ? [] : [w.cell])];
     const wanted = provinces.map(c => ({ id: c.id, side: c.side, covers: c.covers ?? this.lands[c.terrain] ?? [],
-      ...c.shore ? { shore: true } : {} }));
+      ...c.shore ? { shore: true } : {}, ...c.late ? { apart: this.apart } : {} }));
     return Gates.make(atlas.land, { seats: atlas.seats, built, taken, keep: this.kept(region) }, wanted)
       .map(gate => ({ country: gate.id, name: provinces.find(c => c.id === gate.id)!.name, gate }));
   }
+  // How far from the first town, in hexes, the way in of a province placed after the first country filled stands at
+  // least (countries.json's late, OR-5910): the ways in had closed on the first town as they filled, two and three
+  // hexes from it, and the next had no room at the edge four hexes out. It is looked for further in, on the
+  // country's interior land, off the roads, where the edge has none.
+  static readonly apart = 4;
   // Whatever stands or runs on the country's land, which no firth is cut over: its towns, sites, roads (and the old
   // roads out to its march-stones), rivers and lakes, and the landmarks of its wild country.
   private static kept(region: Region): number[] {
