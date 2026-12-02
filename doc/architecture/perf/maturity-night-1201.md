@@ -53,6 +53,45 @@ The settles fall 150–190 → 23–32 ms; the act's engine time by about 100–
 - The golden walk carries nothing (its start is assembled whole, and it takes up no placement): test/reads-oracle and
   test/reads-census are unchanged by it.
 
+**Lane:** CI dispatched on the branch at f308393e7, run 46798667599: green.
+
+## OR-5411: composing a module, tried and not taken
+
+Measured on main after spine2-1201 (OR-5410's check carried to the join): kite's crossing into the country beyond,
+lives 2 and 3 of a process (crossing-profile, `--lives=3`), its eight modules composed in 87–158 ms, of it the module
+instantiated 57–119 ms, nearly all its validation (52–118 ms over nine). Two changes were written and measured
+against it, interleaved, two rounds each at load 5–6:
+
+- **The lowering keeping identity** (Settling copying a part only where a roll changes it; `instantiate` giving a
+  declaration that rolls nothing back as itself; ModuleNamespace passing the shared rules' acts through as themselves
+  where it names everything they name as they do), so that nothing of the shared rules is copied at an install.
+- **What a module sets at the start checked once** while its lookups hold (CheckedActions, as its acts are), with its
+  pursuits and aims. Counted, deterministic: the changes checked whole in a crossing's composing 38,494 → 3,913.
+
+Times: composed 143/145 and 113/87 ms before against 152/152 and 105/92 after (lives 2, 3); validated 102/118 and
+56/52 against 130/137 and 89/80; the first life's validation slower (94–110 → 174–197 ms: notes kept for each of the
+thousands of facts) and the heap after three lives 820 → 851 MB. A fact's check is about as cheap as re-answering its
+lookups, so keeping it buys nothing; the copies were not where the time is. Both deleted. What would cut validation is
+not asking the shared rules' kept checks again at every compose (about seven thousand acts, rules and observations
+held, each re-answering its notes): a check kept by the answers it depends on as a whole (the composing's entities,
+kinds and functions the shared rules name, which no situation can redefine) rather than note by note. Left open on
+OR-5411.
+
+## OR-4881: the leg, reprofiled on this branch
+
+scripts/performance/leg-profile.ts --legs over the golden walk's 17 legs (load 5): median 35.4 ms, p95 172.5 ms, the
+middle half 42.7 ms a leg. Of the middle half: the watches 24.2 ms (the rules woken, solved and fired 14.8, the
+people's plans 2.5, a watch begun 2.4 and settled 2.3, the creature facts 2.3), the attention where a leg comes 4.1,
+what is told 3.4, the way's rows 3.0, and 7.6 ms no layer names (the session's: the command's bookkeeping about the
+leg). The floor, a quiet leg: 15–19 ms (rules 5.6–6.4, the watches' rest about 1, the rows 2–4, the attention 1–2, the
+session's 7–8). The heavy legs: the country beyond drawn (109, 140 ms: the p95), and four legs where something is said
+whose attention asks 13–39 ms (ArrivalAttention.asks: the rows of the schemas its reasons read, grounded). Nothing
+was cut: no layer alone is a factor of seven, and of what a profile proves only these remain open, each its own
+measure: the session's unnamed 7–8 ms a leg (now read by its receipts, spine2-1201's parts), the attention's asks
+where something is said, and a watch's rules where one fires every watch (lingers: `lingered(party)` is read by two
+rules in the whole of data/, bound-howe's bells and undertown's crypt bats, and written every watch the company
+stands).
+
 ## OR-2070
 
 Its status still opened on "open (28 Nov) · closed (29 Nov, perf-1129)", and the 29 November note that read as its
