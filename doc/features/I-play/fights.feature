@@ -385,10 +385,10 @@ Feature: Fights that cost
     In: the yard
     Test: reads the same build the same way every time, and the whole ladder fast
 
-  Scenario: reads plate as harder to strike, the armoured foe beaten and the weakness gone
+  Scenario: reads plate as harder to strike and a quicker build as quicker, no lower on the ladder, under any seeds
     Spec: test/small/yard.test.ts
     In: the yard
-    Test: reads plate as harder to strike and no lower on the ladder, the armoured foe beaten and the weakness gone
+    Test: reads plate as harder to strike and a quicker build as quicker, no lower on the ladder, under any seeds
 
   @OR-6305 @P2 @requirement
   Scenario: The yard as an act: try your arms against the storekeeper, and the company read as it is set up
@@ -405,17 +405,10 @@ Feature: Fights that cost
       in plate ("Hard to strike"); the ladder about 100 ms headless after the fight work (scripts/quality/fight-timings)
     When: M22-beta, Game
 
-  @OR-6302 @P2 @requirement
-  Scenario: A build's change reads as that change: a fight's draws keyed by who draws them, not one stream
-    Wanted: The yard's fights share their seeds across builds, but a fight draws its dice from one sequential stream,
-      so a change as small as +2 initiative reorders every roll after it and can move the reading a rung by chance
-      (a Tactician read a rung lower than the same build without it, under other seeds): each actor's draws keyed by
-      the actor and its turn (the standing ruling: random draws keyed by stable identity), so two builds differ only
-      where they differ | yard-1201, 1 Dec
-    Status: open (1 Dec)
-    How: Battle's dice from a stream per combatant and turn (src/battle.ts); then the yard's three trials per rung
-      may hold, and a spec that +2 initiative changes only who acts first
-    When: M22-beta, Instruments
+  Scenario: leaves one creature's dice as they were when another is quicker to act, whoever goes first
+    Spec: test/small/fight-draws.test.ts
+    In: a fight's draws
+    Test: leaves the ogre's dice as they were when the warrior is quicker to act, whoever goes first
 
   @OR-6303 @P2 @direction
   Scenario: A constrained start is a build puzzle: its arena a ladder most builds cannot climb, its share counted

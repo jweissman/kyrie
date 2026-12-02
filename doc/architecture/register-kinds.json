@@ -5412,6 +5412,12 @@
    "was": "defect",
    "pri": "P2",
    "why": "1 Dec (register-1201): the identity work's design for the name page not yet built (denser lists a screenful at a time, the folk's names first, a kin start's family name and another surname): a requirement, no contract the page claims broken"
+  },
+  "OR-6302": {
+   "kind": "defect",
+   "was": "requirement",
+   "pri": "P2",
+   "why": "1 Dec (the lead): an observed violation of a claimed contract, the standing ruling that random draws are keyed by stable identity, not one sequential stream (AGENTS.md); filed first as a wanted scenario of fights, it belongs on the buglist"
   }
  },
  "blockedBy": {
