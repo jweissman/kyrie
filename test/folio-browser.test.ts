@@ -24,14 +24,19 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the character as a folio', () => {
       await d.mode('c');
       await page.waitForSelector('.character .values');
       const sheet = await page.evaluate(() => {
-        const ground = getComputedStyle(document.querySelector('.book-page')!).backgroundColor;
+        // The paper is laid under the whole window by the frame (OR-5142: the backstage owns the viewport), the page
+        // itself clear on it: its ground the first of it and what holds it that is painted.
+        let ground = 'rgba(0, 0, 0, 0)';
+        for (let e: Element | null = document.querySelector('.book-page'); e && /rgba\(0, 0, 0, 0\)|transparent/.test(ground);
+          e = e.parentElement) { ground = getComputedStyle(e).backgroundColor; }
         const [r, g, b] = (ground.match(/\d+/g) ?? []).map(Number);
         const ink = getComputedStyle(document.querySelector('.character .who')!).color.match(/\d+/g)!.map(Number);
         const values = [...document.querySelectorAll('.character .values > div')].map(v => ({
           name: v.querySelector('dt')!.textContent!, word: v.querySelector('dd .quality-word')?.textContent ?? '',
           score: v.querySelector('dd .quality-score')?.textContent ?? v.querySelector('dd')!.textContent! }));
-        // A light paper still, though toned to an aged vellum (OR-1090: its mean channel 191, from 220).
-        return { light: (r! + g! + b!) / 3 > 180, dark: ink.slice(0, 3).reduce((a, x) => a + x, 0) / 3 < 80, values,
+        // A light paper still, though toned to an aged vellum (OR-1090: its mean channel 191, from 220; the external
+        // design review of 1 December, 65e7636c6: one flat tone, #AE9C7C, its mean 151, under ink of 13).
+        return { light: (r! + g! + b!) / 3 > 140, dark: ink.slice(0, 3).reduce((a, x) => a + x, 0) / 3 < 80, values,
           boxes: document.querySelectorAll('.character .stat-row, .character .mod').length,
           signs: document.querySelectorAll('.character .line-of svg, .character .spell-glyph').length,
           skillSigns: [...document.querySelectorAll('.character .skill-line')].some(l => /[+−-]\d/.test(l.textContent ?? '')) };
