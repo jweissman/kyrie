@@ -290,7 +290,13 @@ export class DangerSense {
     this.tried.set(at, made);
     return made;
   }
-  private static readonly pending = new Error('one fight played; the reckoning goes on at the next step');
+  // Made when first thrown, not as the module is loaded: an error made at the engine's start captures the stack it is
+  // made on, the whole engine's script, and where a debugger is attached (the browser lane's) that stack's places were
+  // worked out by parsing the 22 MB again (OR-7110).
+  private static made?: Error;
+  private static get pending(): Error {
+    return DangerSense.made ??= new Error('one fight played; the reckoning goes on at the next step');
+  }
   // One fight more toward the whole reckoning of a group as reckon would make it were the company in its room (the same
   // fights, in its order), played while the player reads (DangerAhead, OR-4540): whether all are played now. Only the
   // fights are kept, each by where it is fought: the reckoning is made at the act from them, as it would be (fifteen

@@ -7,6 +7,7 @@ import fantasy from '../../data/rules/fantasy.kyr' with { type: 'text' };
 import { SiteBuild } from '../../src/cli/site-build';
 import { Creation } from '../../web/engine/creation';
 import { ParsePack } from '../../web/engine/parse-pack';
+import { randomUUID } from '../../web/node-crypto';
 
 // What the site's build makes ahead for the engine's worker (OR-1138): its script compiled once (the bundle's own
 // wrapping taken off inside the page's), the catalog as the worker would compute it, and the parses every world asks,
@@ -18,6 +19,15 @@ describe('the engine as the site builds it', () => {
     expect(SiteBuild.unwrapped('var a=1;(()=>{})();')).toBe('var a=1;(()=>{})();');
     const body = SiteBuild.worker('(()=>{self.ran=(self.ran||0)+1})();');
     expect(body.startsWith('self.kyrieEngine=(function(){self.ran=')).toBe(true);
+  });
+  it('gives the browser\'s scripts node:crypto as the browser has it, not the bundler\'s stand-in', async () => {
+    expect(SiteBuild.browser.map(p => p.name)).toContain('web-crypto');
+    expect(randomUUID()).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    const built = await Bun.build({ entrypoints: [`${SiteBuild.root}/test/fixtures/uses-crypto.ts`], target: 'browser',
+      plugins: SiteBuild.browser });
+    const text = await built.outputs[0]!.text();
+    expect(text).not.toContain('browserify');
+    expect(text).toContain('randomUUID');
   });
   it('carries the catalog as the worker computes it, whole through its writing out', () => {
     const computed = Creation.computed();
