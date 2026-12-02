@@ -380,6 +380,9 @@ plan. The core city retains a costly fallback for each job, so the siege cannot 
 | Ullamar country — Avert Maugh | Brings a crock of the shared Mother to feed the besieged, and tells the claimants that a thing kept for one house dies of the keeping. If the Mother died on the Pan, the crock he brings is the Weatherwife's, and he says so. |
 | the Lee of the Strewn — Dame Isaut Pyrrh | Spreads the Warden's nets under the council hall's windows, so that what the claimants say in the open is caught and kept: every word said in the open comes down again. If the ninth stone's voice was never heard, she says the name it would have named. |
 | Skelder Moor — Father Cormac Isbister | Preaches to the besieged from the gate that what lies down to heal is not dead, and stands up under whoever built on it. If the Dowager rose whole, he says so from her back, the city under her shadow; if she was kept down, he says nothing about mountains. |
+| the Candlewood — Ennor Tillet | Walks before the relief column through the dark streets with a shuttered lantern and a felt-wrapped stick, and says where the road goes when no one can see it. If she crossed the mere and was not seen again, Pim walks in front, and does not talk. |
+| Ostrel Mere — Mererid Hoyle | Says what a held thing costs the city: a face held is a face lost, and what was taken is walked home, by night, at the pace of an oar. If the whale came down, she sits by the gate and says she can feel it in the table. |
+| the Skirl — Gwenllian Rennick | Sings the wall's gate shut and open in two voices with her apprentice, so that it stands on the beat between them. If the Span gave under the wedding, she does not sing at all, and Corrie sings both parts flat. |
 
 ### The second bell: the offer that almost works
 

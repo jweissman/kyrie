@@ -111,4 +111,12 @@ Module skirl "The Skirl" {
     Says "'Since the lamp was lit. I have a speech,' says Edmer. 'It is good. It has a part about bridges.' He looks at the Skirl. 'I'll cut that part.'".
     On discuss { Assert knows(actor, edmer_known). }
   }
+
+  // ── A witness for the Empty Seat (data/goings-on/theemptyseat: the returning succession witnesses) ────────────
+  Entity seat_witness: fact "Gwenllian Rennick will tell Dun Rì that a bridge sung by one voice is half a bridge, and the answering note is no lie.".
+  Initially Assert established(seat_witness).
+  Topic seat_reflection with hesper "Ask Gwenllian what the Span teaches a king" when hesperOpen(actor) once {
+    Says "'One voice is half a bridge,' says Gwenllian. 'Tell Dun Rì to let the answering note be sung. I slapped no one for it, but I was taught to.'".
+    On discuss { Assert knows(actor, seat_witness). }
+  }
 }

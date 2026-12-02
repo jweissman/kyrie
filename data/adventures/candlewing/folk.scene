@@ -214,3 +214,14 @@ SITUATION sprake-jar with sprake
 > [when not holding(actor, moth_jar) and quantity(actor, gold) >= 6] Buy a jar of live candlewings from Sprake for six coin
 *Sprake lifts a jar from the cart and holds it up. A dozen candlewings crawl on the glass, each as big as your hand, and the jar glows like milk with a lamp behind it. 'Caught them at noon in the oaks, sleeping,' he says. 'They give light till dawn. I never charge more than six. It seems indecent.'*
 (-6 gold) (+1 moth_jar)
+---
+SCENE seat-reflection with ennor
+// A witness for the Empty Seat (data/goings-on/theemptyseat/NOTES.md, the Act III sketch): the Warden who has watched
+// fifty-one years of the host go out over the water and turned round at the shore.
+```kyr
+Entity seat_witness: fact "Ennor Tillet will tell Dun Rì that a road is there whether anyone walks it or not, and a Warden should look where the host goes.".
+Initially Assert established(seat_witness).
+```
+> [id seat_reflection] [once] [when knows(actor, plan_known)] Ask Ennor what the host teaches a king
+ENNOR. Tell Dun Rì that a way is there whether anyone walks it or not. I turned round at the shore for fifty-one years. Say a Warden told you.
+(learn seat_witness)

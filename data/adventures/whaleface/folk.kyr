@@ -214,4 +214,12 @@ Module whaleface "A Face for the Whale" {
   Rule smash_costs when state(sluice, raised) and not olwenSaw(party) once says "The sluice goes up with a bang and the run below it boils for a minute. Across the weir-pool something moves in the face of the whale, and it flinches. From the mill door, without turning her head, Olwen says, 'That was a chain I had since I was nine.'" {
     Assert olwenCrossed(party). Increase sag() by 1.
   }
+
+  // ── A witness for the Empty Seat (data/goings-on/theemptyseat: the returning succession witnesses) ────────────
+  Entity seat_witness: fact "Mererid Hoyle will tell Dun Rì that a face held is a face lost, and that a thing taken must be walked home.".
+  Initially Assert established(seat_witness).
+  Topic seat_reflection with mererid "Ask Mererid what the whale teaches a king" when knows(actor, mererid_secret) once {
+    Says "'A face held is a face lost,' says Mererid. 'Tell Dun Rì that what is taken must be walked home in the dark, at the pace of an oar.'".
+    On discuss { Assert knows(actor, seat_witness). }
+  }
 }
