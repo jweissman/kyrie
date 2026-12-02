@@ -3,7 +3,7 @@ import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner } from '../../../src/cli/runner';
 
 // Something going on in every generated town that moves on by the days, whether or not the company acts (the owner's
-// first-hour beat sheet, checkpoint 10; data/generation/town/afoot.kyrt; doc/design/situations-census.md). Iscoed's
+// first-hour beat sheet, checkpoint 10; data/generation/town/afoot.kyrt; doc/history/design/situations-census.md). Iscoed's
 // Wrackham has two neighbours at odds over a garden wall: seen on three returns days apart, shouting, then silent and
 // building the wall higher, and at the last, because the company carried a word over it, sharing a jug on it.
 // Porthalen's barn, left alone, goes up all the same.

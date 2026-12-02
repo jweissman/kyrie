@@ -121,7 +121,7 @@ parts:
 - "Register zero" as the mission measure, replaced by the planning views (21 November).
 - The 2 ms / 20 ms engine targets as a gate, replaced by the perceptual budget in closeout.md.
 - The static transition summary, per the above.
-- Flag-by-flag `teaches` advice, superseded by doc/design/kyr-semantic-boundaries.md.
+- Flag-by-flag `teaches` advice, superseded by doc/history/design/kyr-semantic-boundaries.md.
 
 **Landed** [F]:
 - keyed draws (MT-14);
@@ -282,7 +282,7 @@ can run in a separate process; the performance occasion.
 - **Read**:
   - doc/architecture/mission-22/handoff-beta.md, for the working practice;
   - this report;
-  - doc/design/kyr-semantic-boundaries.md and doc/design/focus-activity-engagement.md.
+  - doc/history/design/kyr-semantic-boundaries.md and doc/design/focus-activity-engagement.md.
 - **Critical files**:
   - the offer: src/presentation/doable.ts, attest.ts, engaged.ts, glance.ts;
   - Attention: src/ui/attention.ts;

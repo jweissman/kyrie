@@ -5,7 +5,7 @@ import type { KnownCountry } from './known-country';
 
 type Plan = (campaign: Campaign, place: string) => Itinerary | undefined;
 // The way down a company has made sure, gone in one act (the cold-play review's Wave 2, "compress the secured descent":
-// doc/design/cold-play-8-to-8-5-2026-11-27.md). Five expeditions on the reference seed spent most of their routine
+// doc/history/design/cold-play-8-to-8-5-2026-11-27.md). Five expeditions on the reference seed spent most of their routine
 // walking the same woods and the same rooms down to where they had been before. Once the company has made a place
 // below sure (a rope left hanging in a shaft, a winding-gear set working: the world's secured(p), data/rules/
 // passages.kyr), it may go down to it from above ground in one act, a journey (travel:) like any walk about the town:

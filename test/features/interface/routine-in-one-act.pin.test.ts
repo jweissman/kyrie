@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
 import { Runner, type Offered } from '../../../src/cli/runner';
 
-// Routine in one act (the cold-play review's Wave 2, doc/design/cold-play-8-to-8-5-2026-11-27.md: "compress
+// Routine in one act (the cold-play review's Wave 2, doc/history/design/cold-play-8-to-8-5-2026-11-27.md: "compress
 // administration at its actual sources"; OR-1440's traversal-and-administration share). A pile of finds is gathered
 // up in one act that leads the place where its finds would each have led, and says who carries it (OR-1870); and a
 // trader is haggled with once, over everything they sell, so that their trade is no longer than what they buy of the

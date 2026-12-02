@@ -13,7 +13,7 @@ next? Where a newer direction differs from an older one, the newer governs, and 
 
 A direction's asks live in the register: a wanted scenario in its capability's feature file (doc/features), or a defect
 in doc/architecture/bugs.md. A direction with no row is a direction not yet heard. The asks audit
-(doc/design/asks-audit-2026-11-29.md) holds that count.
+(doc/history/design/asks-audit-2026-11-29.md) holds that count.
 
 ## Canon
 
@@ -40,11 +40,11 @@ in doc/architecture/bugs.md. A direction with no row is a direction not yet hear
 - [direction-2026-11-28-openings.md](direction-2026-11-28-openings.md): confined beginnings that release onto a world.
 - [direction-2026-11-28-kyr-product.md](direction-2026-11-28-kyr-product.md): Kyr as a language in its own right.
 - [direction-2026-11-28-intervention-matrix.md](direction-2026-11-28-intervention-matrix.md): adventures as consequential situations.
-- [direction-2026-11-28-identity.md](direction-2026-11-28-identity.md): the callings' figures, Kyr's stab and the game's.
-- [direction-2026-11-28-causal-world.md](direction-2026-11-28-causal-world.md): a causal world composing one next question.
+- [direction-2026-11-28-identity.md](../history/directions/direction-2026-11-28-identity.md): the callings' figures, Kyr's stab and the game's.
+- [direction-2026-11-28-causal-world.md](../history/directions/direction-2026-11-28-causal-world.md): a causal world composing one next question.
 - [notes-2026-11-27-book-and-charms.md](notes-2026-11-27-book-and-charms.md): the book, charms and the diamond.
-- [direction-2026-11-27-the-long-campaign.md](direction-2026-11-27-the-long-campaign.md): the long campaign, season by season.
-- [direction-2026-11-27-procgen.md](direction-2026-11-27-procgen.md): generation that reads true.
+- [direction-2026-11-27-the-long-campaign.md](../history/directions/direction-2026-11-27-the-long-campaign.md): the long campaign, season by season.
+- [direction-2026-11-27-procgen.md](../history/directions/direction-2026-11-27-procgen.md): generation that reads true.
 - [direction-2026-11-26-transformations.md](direction-2026-11-26-transformations.md): transformations of resources, forms, spells and professions.
 - [direction-2026-11-26-tethys.md](direction-2026-11-26-tethys.md): Tethys, and the proof of the platform.
 - [direction-2026-11-26-composition.md](direction-2026-11-26-composition.md): composition by contrast.
@@ -64,29 +64,29 @@ in doc/architecture/bugs.md. A direction with no row is a direction not yet hear
 ## Studies (dated evidence, read for what they found)
 
 - [spectrum-lessons-2026-11-29.md](spectrum-lessons-2026-11-29.md),
-  [spectrum-colour-2026-11-29.md](spectrum-colour-2026-11-29.md),
+  [spectrum-colour-2026-11-29.md](../history/design/spectrum-colour-2026-11-29.md),
   [spectrum-atmosphere-2026-11-29.md](spectrum-atmosphere-2026-11-29.md): the Spectrum's calls.
 - [arcana-2026-11-29.md](arcana-2026-11-29.md): the arcana's first proof.
-- [institutions-careers-and-war-2026-11-29.md](institutions-careers-and-war-2026-11-29.md): institutions,
+- [institutions-careers-and-war-2026-11-29.md](../history/design/institutions-careers-and-war-2026-11-29.md): institutions,
   careers, arcana, signs and a strategic war, with the first Kyr/Deem proof slices.
 - [note-2026-11-29-world-names.md](note-2026-11-29-world-names.md): what a world's names come out as.
 - [study-2026-11-29-procgen-lineage.md](study-2026-11-29-procgen-lineage.md): procgen's lineage (Verdigris, Orsino).
-- [study-2026-11-28-situations.md](study-2026-11-28-situations.md): the compact start as situations.
+- [study-2026-11-28-situations.md](../history/design/study-2026-11-28-situations.md): the compact start as situations.
 - [research-abilities-and-the-world-2026-11-26.md](research-abilities-and-the-world-2026-11-26.md): abilities and the world.
-- [adventure-kits-2026-11-26.md](adventure-kits-2026-11-26.md): what the authored adventures share.
-- [corpus-review-2026-11.md](corpus-review-2026-11.md): the corpus, read for what to prune and enrich.
-- [kyr-semantic-boundaries.md](kyr-semantic-boundaries.md): Kyr beyond magical flags.
-- [derived-knowledge-indications.md](derived-knowledge-indications.md): deriving knowledge indications from behaviour.
-- [difference-census.md](difference-census.md) and [situations-census.md](situations-census.md): censuses of 21 November.
-- [or-150-provenance-study.md](or-150-provenance-study.md): narration by perception, questions as things.
+- [adventure-kits-2026-11-26.md](../history/design/adventure-kits-2026-11-26.md): what the authored adventures share.
+- [corpus-review-2026-11.md](../history/design/corpus-review-2026-11.md): the corpus, read for what to prune and enrich.
+- [kyr-semantic-boundaries.md](../history/design/kyr-semantic-boundaries.md): Kyr beyond magical flags.
+- [derived-knowledge-indications.md](../history/design/derived-knowledge-indications.md): deriving knowledge indications from behaviour.
+- [difference-census.md](../history/design/difference-census.md) and [situations-census.md](../history/design/situations-census.md): censuses of 21 November.
+- [or-150-provenance-study.md](../history/design/or-150-provenance-study.md): narration by perception, questions as things.
 - [paintings-needed.md](paintings-needed.md): the paintings asked for (a live list).
 
 ## Records
 
-- **Playtests:** [playtest-2026-11-24.md](playtest-2026-11-24.md), [playtest-2026-11-25.md](playtest-2026-11-25.md), [playtest-2026-11-26.md](playtest-2026-11-26.md).
-- **Cold play:** [cold-play-2026-11-25.md](cold-play-2026-11-25.md), [cold-play-8-to-8-5-2026-11-27.md](cold-play-8-to-8-5-2026-11-27.md).
-- **Reviews:** [design-review-2026-11-21.md](design-review-2026-11-21.md).
-- **Retros:** [retro-2026-11-25.md](retro-2026-11-25.md).
+- **Playtests:** [playtest-2026-11-24.md](playtest-2026-11-24.md), [playtest-2026-11-25.md](playtest-2026-11-25.md), [playtest-2026-11-26.md](../history/design/playtest-2026-11-26.md).
+- **Cold play:** [cold-play-2026-11-25.md](cold-play-2026-11-25.md), [cold-play-8-to-8-5-2026-11-27.md](../history/design/cold-play-8-to-8-5-2026-11-27.md).
+- **Reviews:** [design-review-2026-11-21.md](../history/design/design-review-2026-11-21.md).
+- **Retros:** [retro-2026-11-25.md](../history/design/retro-2026-11-25.md).
 
 ## Archived (doc/history/design/)
 

@@ -7,8 +7,8 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 ## The headline
 
 - 1373 Markdown files, 3536 files in all, 253.5 MB;
-- 4 files at the top of doc/; 291 Markdown files in the reference layer (reference folders and the current mission);
-- 524 in the history, 451 in the adventures' records;
+- 4 files at the top of doc/; 271 Markdown files in the reference layer (reference folders and the current mission);
+- 544 in the history, 451 in the adventures' records;
 - 1084 images, 193.3 MB.
 
 ## Every folder
@@ -121,7 +121,7 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-11-28-wanderer/ | 2 | 5 | 243 KB | record (cold-play rounds) | 2026-11-28 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-11-29-aim-follower/ | 2 | 5 | 101 KB | record (cold-play rounds) | 2026-11-29 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-11-29-careful-reader/ | 2 | 5 | 198 KB | record (cold-play rounds) | 2026-11-29 | 0 | 0 | 0 |
-| &nbsp;&nbsp;design/ | 81 | 90 | 3.8 MB | reference | 2026-12-02 | 117 | 66 | 23 |
+| &nbsp;&nbsp;design/ | 61 | 70 | 3.5 MB | reference | 2026-12-02 | 109 | 61 | 24 |
 | &nbsp;&nbsp;&nbsp;&nbsp;cold-play-2026-11-25/ | 4 | 10 | 78 KB | reference | 2026-11-25 | 0 | 0 | 1 |
 | &nbsp;&nbsp;features/ | 0 | 321 | 1.1 MB | register (features as files) | 2026-12-02 | 11 | 4 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;I-play/ | 0 | 39 | 242 KB | register (features as files) | 2026-12-02 | 0 | 2 | 0 |
@@ -132,7 +132,7 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;VI-platform/ | 0 | 27 | 176 KB | register (features as files) | 2026-12-02 | 2 | 1 | 0 |
 | &nbsp;&nbsp;generation/ | 1 | 8 | 201 KB | reference | 2026-11-05 | 1 | 0 | 6 |
 | &nbsp;&nbsp;handbook/ | 4 | 5 | 1.5 MB | generated | 2026-12-02 | 4 | 1 | 1 |
-| &nbsp;&nbsp;history/ | 524 | 2159 | 216.8 MB | history | 2026-12-02 | 26 | 33 | 32 |
+| &nbsp;&nbsp;history/ | 544 | 2179 | 217.2 MB | history | 2026-12-02 | 34 | 38 | 33 |
 | &nbsp;&nbsp;&nbsp;&nbsp;activation/ | 50 | 61 | 721 KB | history | 2026-11-24 | 6 | 4 | 3 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;corpus/ | 32 | 32 | 90 KB | history | 2026-11-13 | 2 | 3 | 3 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;modules/ | 3 | 3 | 78 KB | history | 2026-11-13 | 0 | 0 | 2 |
@@ -140,7 +140,8 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;architecture-2026-10/ | 11 | 11 | 109 KB | history | 2026-11-13 | 1 | 0 | 14 |
 | &nbsp;&nbsp;&nbsp;&nbsp;archive/ | 10 | 10 | 129 KB | history | 2026-11-13 | 0 | 0 | 7 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-10-20-kyr-player-experience/ | 8 | 8 | 123 KB | history | 2026-11-13 | 0 | 0 | 3 |
-| &nbsp;&nbsp;&nbsp;&nbsp;design/ | 4 | 4 | 27 KB | history | 2026-11-29 | 3 | 6 | 0 |
+| &nbsp;&nbsp;&nbsp;&nbsp;design/ | 20 | 20 | 326 KB | history | 2026-11-29 | 6 | 11 | 3 |
+| &nbsp;&nbsp;&nbsp;&nbsp;directions/ | 4 | 4 | 84 KB | history |  | 6 | 0 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;findings/ | 3 | 6 | 231 KB | history | 2026-11-13 | 0 | 0 | 6 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;src/ | 0 | 3 | 100 KB | history | 2026-11-13 | 0 | 0 | 3 |
 | &nbsp;&nbsp;&nbsp;&nbsp;generation/ | 5 | 5 | 25 KB | history | 2026-11-13 | 0 | 0 | 3 |
@@ -197,10 +198,10 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;systemic-enjoyment-2026-10-30/ | 1 | 1 | 56 KB | history | 2026-11-13 | 0 | 0 | 2 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;validation-2026-10-21/ | 12 | 13 | 87 KB | history | 2026-11-13 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;varrow-2026-10-21/ | 1 | 14 | 1.9 MB | history | 2026-11-13 | 0 | 0 | 0 |
-| &nbsp;&nbsp;&nbsp;&nbsp;reviews/ | 47 | 165 | 5.1 MB | history | 2026-11-13 | 4 | 2 | 19 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assets/ | 0 | 5 | 3.7 MB | history |  | 0 | 0 | 1 |
+| &nbsp;&nbsp;&nbsp;&nbsp;reviews/ | 47 | 165 | 5.1 MB | history | 2026-12-02 | 4 | 2 | 19 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assets/ | 0 | 5 | 3.7 MB | history | 2026-12-02 | 0 | 0 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next-phase-independent-review/ | 3 | 115 | 328 KB | history | 2026-11-13 | 0 | 0 | 1 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;opportunity-architecture-probes/ | 0 | 1 | 7 KB | history |  | 0 | 0 | 0 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;opportunity-architecture-probes/ | 0 | 1 | 7 KB | history | 2026-12-02 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;walk-gen/ | 0 | 5 | 82 KB | history | 2026-11-24 | 0 | 0 | 0 |
 | &nbsp;&nbsp;imbar/ | 101 | 105 | 853 KB | reference | 2026-11-28 | 6 | 34 | 2 |
 | &nbsp;&nbsp;&nbsp;&nbsp;adventures/ | 68 | 68 | 361 KB | reference | 2026-11-28 | 2 | 17 | 0 |

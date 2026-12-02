@@ -83,7 +83,7 @@ variants are not installed in the generated reference game. This is not yet the 
 strategic plans and the interlocked finale remain to be built and proven. Raiders follow timed authored rules, not an
 autonomous strategic simulation.
 Authoring findings and the unbuilt experimental requests are recorded in
-[the campaign's friction](../adventures/long-campaign/friction.md).
+[the campaign's friction](../../adventures/long-campaign/friction.md).
 
 ## A war seen from a doorway
 
@@ -103,21 +103,21 @@ what kind of authority to help build or resist. The ending belongs as much to th
 
 ### What the corpus gives us
 
-The [history](../imbar/02-history.md) describes the Aeneans as keepers and administrators of older works, not their
-makers; whether restoring their empire is desirable is a political question. The [series bible](../imbar/14-bible.md)
+The [history](../../imbar/02-history.md) describes the Aeneans as keepers and administrators of older works, not their
+makers; whether restoring their empire is desirable is a political question. The [series bible](../../imbar/14-bible.md)
 keeps the causes of the falls contested. Neither side here gets a final explanation of the empire's disappearance.
 The Rì of Dun Rìerdan already keeps the Star-Readers' lamps at a cost that can be seen in
-[The Calf in the Tail-Race](../adventures/tailrace/story.md). A proposed restorationist claimant might speak in the
+[The Calf in the Tail-Race](../../adventures/tailrace/story.md). A proposed restorationist claimant might speak in the
 Rì's name; the Rì's actual aims and the extent of that authority remain to be authored, not assumed.
 
-[The Eel Bell](../adventures/the-eel-bell/story.md) and [Windfall](../adventures/windfall/story.md) give the campaign
-Water-Wardens, failed gates and people who know how to live with them. [The Leaving Supper](../adventures/leaving/story.md)
+[The Eel Bell](../../adventures/the-eel-bell/story.md) and [Windfall](../../adventures/windfall/story.md) give the campaign
+Water-Wardens, failed gates and people who know how to live with them. [The Leaving Supper](../../adventures/leaving/story.md)
 gives it Hester Gannick's masterless company and a meal whose value has nothing to do with strategy. What Tessary Owes
 gives it soldiers home from a long war with their oaths pledged; Three Nights at Sallowfield gives it a defense
 prepared on the ground. These are starting points, not proof that their characters would accept the roles proposed
 below.
 
-The [repertoire survey](../adventures/repertoire-2026-11-03.md) identifies a particular absence: epic experienced
+The [repertoire survey](../../adventures/repertoire-2026-11-03.md) identifies a particular absence: epic experienced
 through duration, a camp or a family, rather than a summary of armies. It also asks for mutual dependence, practice,
 productive failure, made joy and a rival who need not become an ally. This outline puts those experiences before its
 strategic explanation.
@@ -486,8 +486,8 @@ the coin's twelfth face still contested.
 ## What would have to be proved
 
 This outline is not a claim that today's runtime can play the whole campaign. The
-[strategy direction](directions-2026-11-19.md) already proposes a bounded deterministic multi-actor spike, with
-factions using ordinary world actions and persisted history. The [kits study](adventure-kits-2026-11-26.md) distinguishes
+[strategy direction](../../design/directions-2026-11-19.md) already proposes a bounded deterministic multi-actor spike, with
+factions using ordinary world actions and persisted history. The [kits study](../design/adventure-kits-2026-11-26.md) distinguishes
 portable roles and causes from each author's prose. Before commissioning a season, prove:
 
 1. **The fifth return:** the compact reference dungeon supports several dangerous expeditions, durable changes,
@@ -512,7 +512,7 @@ as everyone else.
 ## Reading and limits
 
 This sketch draws on the history and bible, the repertoire and corpus review, the reference-game and
-[compactification](direction-2026-11-26-compactification.md) directions, the adventure-kits study, and the cited
+[compactification](../../design/direction-2026-11-26-compactification.md) directions, the adventure-kits study, and the cited
 adventures' story drafts. The corpus review itself reports thinner readings of several works, including Sallowfield;
 this is an outline based on texts and prior research, not a fresh playthrough or a balance assessment. Geography,
 character availability after every ending, combat feasibility and the proposed clocks need verification before
