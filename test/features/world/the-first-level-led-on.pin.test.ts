@@ -27,8 +27,7 @@ const led = (h: Hour) => {
   expect(after.some(p => halls(p) || town(p))).toBe(true);
 };
 describe('World › The first level led on', () => {
-  // Failing (OR-6803): on the dice keyed by who draws them (OR-6302) nothing is led at the hall of the bones.
-  it.failing('as a mage: led on from the first level, never twice between two rooms with nothing changed (OR-6803)', async () => {
+  it('as a mage: led on from the first level, never twice between two rooms with nothing changed', async () => {
     led(await FirstHour.walk('mage', 80));
   }, 120000);
   it('as a monk: led on from the first level, never twice between two rooms with nothing changed', async () => {

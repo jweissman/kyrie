@@ -38,9 +38,7 @@ class Barrow {
 describe('a mage in the king-barrow', () => {
   // In a1's barrow, at its end: cov7's beetles, since foes choose as their kind would and not always the frailest,
   // no longer go for the mage, and are told as no match.
-  // Failing on the dice keyed by who draws them (OR-6302): its six trials see no one fall and call it fair, where sixty
-  // call it hard and mortal, as the old stream's six did (OR-6307: a reckoning reads too few fights near its line).
-  it.failing('is told who could fall in a fight the company would win, and by whom (OR-6307)', async () => {
+  it('is told who could fall in a fight the company would win, and by whom', async () => {
     // A warrior beside her: the barrow's dead are mummies, whom a blade bites only by half (their resistances, the
     // fresh playtest of 7 November), so with his sword the fight is one they would likely win and she could fall in
     // (a thief's knife had made it that before; now, with a thief, it could be lost). She is the one who plays, so it

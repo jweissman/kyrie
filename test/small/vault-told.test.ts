@@ -35,11 +35,9 @@ const told = async (level: number) => {
 };
 
 // At level one a lone warrior wins about half (53% of 300 fights); at level two about 69%, under the lone fighter's
-// grave line of three in four, so grave is its honest word; but the reckoning reads 18 fights where the odds fall that
-// near its line, and on the dice keyed by who draws them (OR-6302) its 18 read it hard (OR-6307: a reckoning near its
-// line plays too few fights to say which side it is on). The level-two case fails until it does.
+// grave line of three in four, so grave is its honest word. It sits near that line, so the reckoning plays on until
+// the line is settled or to its most (OR-6803, ReckonSample: 96 fights, 72% won): its first 18, or 48, had read hard.
 describe('the barrow ghoul in the vault, for a lone warrior', () => {
   it('at level 1, is told, marked as a fight that could be lost or is beyond him, and left by the stair', () => told(1));
-  it.failing('at level 2, is told, marked as a fight that could be lost or is beyond him, and left by the stair',
-    () => told(2));
+  it('at level 2, is told, marked as a fight that could be lost or is beyond him, and left by the stair', () => told(2));
 });

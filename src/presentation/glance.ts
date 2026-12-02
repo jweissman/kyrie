@@ -21,7 +21,7 @@ import { Perception } from './perception'; import { Companions } from './compani
 import { Alternatives } from './alternatives'; import { CompanyRecall } from './company-recall';
 import { Acquainted } from './acquainted'; import { DecisionFrame } from './decision-frame';
 import { Charge } from './charge'; import { Surfaces } from './surfaces'; import { Grounds } from './grounds';
-import { GlanceLines } from './glance-lines'; import { SiteOutsides } from './site-outsides'; import { LeadsOn } from './leads-on';
+import { GlanceLines } from './glance-lines'; import { Guarded } from './guarded'; import { SiteOutsides } from './site-outsides'; import { LeadsOn } from './leads-on';
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
@@ -459,7 +459,11 @@ export class Glance {
     const inward = new Set(screen.exits.filter(e => {
       const there = !e.visited && !e.blocked && (!town || here || e.destination.underground)
         && (this.siteOf(byId, e.destination.id) ?? (town ? undefined : outsides.get(e.destination.id)));
-      return there && (!here || there === here) && e.destination.id !== screen.place.id;
+      // Nor into a room whose dwellers would fall on the company and could end it, as onward leads past none (Guarded,
+      // OR-412): further in, the debt's lone warrior had been led up to the hobs' high ledge, its Gaffer grave and able
+      // to end her, and died there when the dice went against her (OR-6803).
+      return there && (!here || there === here) && e.destination.id !== screen.place.id
+        && !Guarded.hostile(campaign, e.destination.id);
     }).map(e => e.id));
     return inward.size || !here ? inward : this.onward(campaign, screen, { byId, site: here });
   }

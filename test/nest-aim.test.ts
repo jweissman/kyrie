@@ -17,12 +17,10 @@ describe('the rats\' nest', () => {
     if (c) { await s.perform(c.choice.id); }
   };
   const glance = (s: PlaySession) => Narrator.leaf(s.campaign, ScreenModel.build(s.campaign)).glance!;
-  // Failing (OR-6803): on the dice keyed by who draws them (OR-6302) the reckoning's trials see the old buck rat fell
-  // Ralf, so it is mortal (hard either way), and a fight that could end the one who plays is never led: the aim's own
-  // target is not led at, and nothing else is.
-  it.failing('leads at the buck rat for the aim, and then back up toward the one owed word of it (OR-6803)', async () => {
+  // To the nest, its aim followed, as both players chose it: a lone warrior of the level given.
+  const nest = async (level: number) => {
     const s = await DrawnWorld.start('kahitude', { origin: 'debt', party: [{ name: 'Ralf', raceId: 'human',
-      classId: 'warrior' }] }, NodeBundleSource.shared);
+      classId: 'warrior', level }] }, NodeBundleSource.shared);
     const walk = async (to: string) => {
       for (const [passage, next] of Journey.way(s.campaign.world, s.campaign.world.one('at', 'party')!, to)) {
         if (!PlayerView.choices(s.campaign).some(x => x.choice.id === `go(${passage},${next})`)) {
@@ -40,14 +38,27 @@ describe('the rats\' nest', () => {
     await choose(s, /rats_job_ask/);
     await walk('region__s1_u_warren');
     await s.perform('attack(region__s1_u_rats)');
-    // The nest's aim followed, as both players chose it.
     Undertakings.follow(s.campaign, 'region__s1_u_rats_job_run');
     await choose(s, /nest_way/);
     await choose(s, /^light_item\(/);
+    return s;
+  };
+  // At the second level the old buck rat cannot end him, and is led at.
+  it('leads at the buck rat for the aim, and then back up toward the one owed word of it', async () => {
+    const s = await nest(2);
     const before = glance(s), gold = before.acts.find(a => a.continues);
     expect(gold?.command).toBe('attack(region__s1_u_buck)');
     expect(before.acts.filter(a => a.why === 'toward')).toEqual([]);
     await s.perform('attack(region__s1_u_buck)');
     expect(glance(s).acts.find(a => a.continues)?.exit).toBe('exit:region__s1_u_warren');
+  }, 120000);
+  // At the first it fells him one fight in seven (60 of 402, read for its share: ReckonSample, OR-6803): a fight that
+  // could end the one who plays, said so and never led into (OR-2091), the attack there to choose. On the old
+  // stream's six fights it had read as one that could not, and was led; this story was told at the first level then.
+  it('tells a lone warrior of the first level the buck rat could end him, and leads him nowhere into it', async () => {
+    const s = await nest(1), buck = ScreenModel.build(s.campaign).people.find(p => p.id === 'region__s1_u_buck');
+    expect(buck?.reckoning?.mortal).toBe(true);
+    expect(glance(s).acts.map(a => a.command)).not.toContain('attack(region__s1_u_buck)');
+    expect(PlayerView.choices(s.campaign).some(c => c.choice.id === 'attack(region__s1_u_buck)')).toBe(true);
   }, 120000);
 });
