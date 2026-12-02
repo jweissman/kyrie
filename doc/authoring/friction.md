@@ -8,7 +8,7 @@ out? The examples are patterns, not accusations against their authors. The best 
 standard to keep.
 
 The related reviews are the [fiction/state review](../architecture/mission-22-beta/review-2026-11-29-fiction.md), the
-[story-shape variety study](../architecture/mission-22/variety-study/report.md), and the
+[story-shape variety study](../history/missions/22/variety-study/report.md), and the
 [Eel Bell's own friction note](../../data/adventures/eelbell/friction.md).
 
 ## Findings

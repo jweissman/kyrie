@@ -7,7 +7,7 @@ or specs. It was read at `wt-m21` 7e92d1e5a. The probes, reviews and outputs are
 
 - **The adventure.** The held drove (`data/goings-on/iscoed-drove/situation.kyr`) is the first scenario on iscoed's
   golden route. It has the clearest authored structure of any scenario on the route: it has a story sheet
-  (`doc/architecture/mission-22/story-sheets.md:8-42`), and ST-02's prescriptions are now in its source.
+  (`doc/history/missions/22/story-sheets.md:8-42`), and ST-02's prescriptions are now in its source.
 - **Profiles can be built today, but not automatically.**
   - `kyrie review` is the best instrument for side (b), what the engine can demonstrate. Along one played line it
     records every offer with its aspects, every change with the rule that made it, the facts learned and the aims taken

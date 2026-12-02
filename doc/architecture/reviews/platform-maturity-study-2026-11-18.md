@@ -73,7 +73,7 @@ The boundary is not perfectly enforced. In particular:
 
 The Tethys boundary probe demonstrates both facts: the core can run a small science-fiction campaign, while creation,
 kits, night, currency, catalog skills, and canon rules still leak Westernesse assumptions
-([boundary report](../mission-22/boundary/report.md#3-verified-leaks)).
+([boundary report](../../history/missions/22/boundary/report.md#3-verified-leaks)).
 
 ### 1.2 What should not be rewritten
 
@@ -102,7 +102,7 @@ authoring APIs should compile into these constructs rather than introduce a seco
 
 Deem should continue to choose compatible authored structure rather than synthesize arbitrary executable semantics.
 The variety study correctly observes that this keeps consequences and player-facing prose under authorial control
-([variety report](../mission-22/variety-study/report.md#4-genuine-architectural-and-authoring-limitations)).
+([variety report](../../history/missions/22/variety-study/report.md#4-genuine-architectural-and-authoring-limitations)).
 
 #### Existing CLI and semantic-test approach — **high confidence**
 
@@ -200,7 +200,7 @@ do not by themselves identify shared causes.
 
 The runner, terminal, autoplay, and browser each read an offered choice differently. The current design note
 identifies five readings, including first-child guesses for openers and custom talk slicing
-([Doable design](../mission-22/doable-design.md#the-problem-five-readings-of-one-offer)). This has caused:
+([Doable design](../../history/missions/22/doable-design.md#the-problem-five-readings-of-one-offer)). This has caused:
 
 - a gold opener to execute a failed exploratory child;
 - a flat runner list of sixty to eighty rows where the page used lenses;
@@ -209,7 +209,7 @@ identifies five readings, including first-child guesses for openers and custom t
 
 The indicator-witness work demonstrates the right preventive form: an Atlas indicator can only be built from a
 branded witness issued by the authoritative glance; no witness means no semantic indicator
-([trust contracts](../mission-22/trust-contracts.md#2-the-architecture-an-indicator-needs-a-witness)).
+([trust contracts](../../history/missions/22/trust-contracts.md#2-the-architecture-an-indicator-needs-a-witness)).
 
 **Candidate mechanism:** complete `Doable` as the canonical row, opener, lens, command, and witness model. Apply the
 same construction pattern to map opportunities, conversations, bodies, and documents where clients currently infer
@@ -223,7 +223,7 @@ should not be credited with unrelated prose, combat, or content defects.
 The assembly ledger can bind places, roads, powers, and some strategic facts. Runtime Kyr already knows ownership,
 kinship, debts, beliefs, wants, homes, and trade. An author cannot ask for “a merchant between two settlements with
 something at risk and a conflict with authority” because the assembler cannot see those facts
-([variety report](../mission-22/variety-study/report.md#4-genuine-architectural-and-authoring-limitations)).
+([variety report](../../history/missions/22/variety-study/report.md#4-genuine-architectural-and-authoring-limitations)).
 
 Assembly also recomposes from manifest and seed rather than a selected projection of play state. A later situation
 cannot ask for a person the company alienated or a town it saved unless that dependency was anticipated and wired by

@@ -29,4 +29,4 @@ rules) lands by `scripts/landing/full.sh <sha>`: the whole suite on a check bran
   scripts/srd-fidelity.ts` and `bun scripts/srd-manifest.ts` first for a current reading).
 - `bun scripts/register-state.ts`: the register's counts and hygiene.
 - `bun scripts/first-quarter.ts [--origins …] [--timeline] [--lead N]`: the first quarter hour played by the gold, act by
-  act (fights, places, aims taken and ended), per origin; `doc/architecture/mission-22/content-thread.md`.
+  act (fights, places, aims taken and ended), per origin; `doc/history/missions/22/content-thread.md`.

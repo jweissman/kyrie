@@ -772,7 +772,7 @@ The most responsive improvements are those that turn an author's repeated workar
 
 ## Commission comparison
 
-The [alpha commission](mission-22/brief.md) asked for an exceptional first act of choosing: one authoritative row, a press that means what it appears to mean, indicators grounded in real opportunity and small experiments that establish genuine authoring limitations before abstraction. The [alpha closeout](mission-22/closeout.md) says the structural half landed, but experiential acceptance did not: engine-owned offer and engagement existed, while focus and opportunity continuity remained false.
+The [alpha commission](../history/missions/22/brief.md) asked for an exceptional first act of choosing: one authoritative row, a press that means what it appears to mean, indicators grounded in real opportunity and small experiments that establish genuine authoring limitations before abstraction. The [alpha closeout](mission-22/closeout.md) says the structural half landed, but experiential acceptance did not: engine-owned offer and engagement existed, while focus and opportunity continuity remained false.
 
 The [beta commission](mission-22-beta/BRIEF.md) narrows the next proof to trust and maturity. It asks for authoritative `Outcome`, one coherent situation, one command/history transaction, setting independence, retained semantic meaning and one substantial language lift. The [execution plan](mission-22-beta/execution-plan.md) records that several prerequisites have since closed or materially advanced: engine-owned `Outcome`, atomic command handling, focus/opportunity/undertaking continuity, and same-command teaching.
 

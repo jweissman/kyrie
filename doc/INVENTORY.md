@@ -8,7 +8,7 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 
 - 1374 Markdown files, 3537 files in all, 253.5 MB;
 - 4 files at the top of doc/; 315 Markdown files in the reference layer (reference folders and the current mission);
-- 437 in the history, 451 in the adventures' records;
+- 501 in the history, 451 in the adventures' records;
 - 1084 images, 193.3 MB.
 
 ## Every folder
@@ -83,34 +83,28 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;windfall/ | 2 | 2 | 10 KB | adventure record | 2026-11-25 | 0 | 0 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;winnard/ | 2 | 2 | 8 KB | adventure record | 2026-12-01 | 1 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;woadsel/ | 2 | 2 | 10 KB | adventure record | 2026-11-29 | 0 | 0 | 0 |
-| &nbsp;&nbsp;architecture/ | 250 | 364 | 18.2 MB | reference | 2026-12-02 | 130 | 121 | 24 |
-| &nbsp;&nbsp;&nbsp;&nbsp;mission-21/ | 19 | 39 | 1016 KB | generated, and the SRD rules notes specs cite (the record is in history) | 2026-12-01 | 12 | 9 | 3 |
+| &nbsp;&nbsp;architecture/ | 186 | 276 | 13.9 MB | reference | 2026-12-02 | 130 | 121 | 24 |
+| &nbsp;&nbsp;&nbsp;&nbsp;mission-21/ | 19 | 39 | 1016 KB | generated, and the SRD rules notes specs cite (the record is in history) | 2026-12-02 | 12 | 9 | 3 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;laboratory/ | 2 | 10 | 392 KB | generated, and the SRD rules notes specs cite (the record is in history) | 2026-11-13 | 1 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rules/ | 9 | 10 | 336 KB | generated, and the SRD rules notes specs cite (the record is in history) | 2026-11-26 | 6 | 7 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;terminal/ | 4 | 14 | 194 KB | generated, and the SRD rules notes specs cite (the record is in history) | 2026-11-14 | 3 | 0 | 1 |
-| &nbsp;&nbsp;&nbsp;&nbsp;mission-22/ | 118 | 176 | 8.2 MB | baselines and goldens (read by specs) | 2026-12-02 | 40 | 78 | 6 |
+| &nbsp;&nbsp;&nbsp;&nbsp;mission-22/ | 54 | 88 | 3.9 MB | baselines and goldens (read by specs) | 2026-12-02 | 40 | 78 | 4 |
 | &nbsp;&nbsp;&nbsp;&nbsp;mission-22-beta/ | 48 | 64 | 1.4 MB | current mission | 2026-12-02 | 23 | 6 | 9 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cold/ | 12 | 15 | 921 KB | current mission | 2026-11-24 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;workbench/ | 1 | 3 | 61 KB | current mission | 2026-11-24 | 0 | 1 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;mission-22-gamma/ | 1 | 1 | 13 KB | commission (held) | 2026-11-24 | 1 | 0 | 2 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atlas-study/ | 4 | 4 | 81 KB | baselines and goldens (read by specs) | 2026-11-17 | 0 | 0 | 0 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;audit/ | 3 | 3 | 61 KB | baselines and goldens (read by specs) | 2026-11-20 | 0 | 0 | 0 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;baseline/ | 0 | 12 | 852 KB | baselines and goldens (read by specs) | 2026-11-16 | 0 | 0 | 2 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;boundary/ | 1 | 1 | 7 KB | baselines and goldens (read by specs) | 2026-11-17 | 0 | 0 | 2 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;census/ | 2 | 2 | 25 KB | baselines and goldens (read by specs) | 2026-11-17 | 0 | 0 | 1 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;audit/ | 2 | 2 | 32 KB | baselines and goldens (read by specs) | 2026-11-20 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cold/ | 16 | 24 | 150 KB | baselines and goldens (read by specs) | 2026-11-20 | 3 | 22 | 1 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;golden/ | 1 | 5 | 7 KB | baselines and goldens (read by specs) | 2026-12-02 | 5 | 7 | 0 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;golden/ | 0 | 4 | 5 KB | baselines and goldens (read by specs) | 2026-12-02 | 5 | 7 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;identity/ | 1 | 1 | 11 KB | baselines and goldens (read by specs) | 2026-11-17 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;journey-reader/ | 3 | 9 | 995 KB | baselines and goldens (read by specs) | 2026-11-17 | 2 | 2 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perf/ | 1 | 1 | 1 KB | baselines and goldens (read by specs) | 2026-11-19 | 0 | 1 | 0 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;recordings/ | 1 | 2 | 345 KB | baselines and goldens (read by specs) | 2026-11-18 | 0 | 0 | 0 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reduced-motion/ | 1 | 5 | 2.0 MB | baselines and goldens (read by specs) | 2026-11-22 | 0 | 0 | 0 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;recordings/ | 1 | 1 | 2 KB | baselines and goldens (read by specs) | 2026-11-18 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;review/ | 3 | 4 | 436 KB | baselines and goldens (read by specs) | 2026-11-19 | 1 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s3-0/ | 4 | 8 | 1.7 MB | baselines and goldens (read by specs) | 2026-11-20 | 0 | 1 | 0 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sites/ | 3 | 6 | 204 KB | baselines and goldens (read by specs) | 2026-11-16 | 0 | 0 | 1 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;srd-catalog/ | 1 | 1 | 52 KB | baselines and goldens (read by specs) | 2026-11-26 | 0 | 0 | 0 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;variety-study/ | 4 | 4 | 71 KB | baselines and goldens (read by specs) | 2026-11-18 | 0 | 2 | 3 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;world/ | 9 | 13 | 213 KB | baselines and goldens (read by specs) | 2026-11-17 | 2 | 0 | 1 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sites/ | 2 | 2 | 10 KB | baselines and goldens (read by specs) | 2026-11-16 | 0 | 0 | 1 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;variety-study/ | 1 | 1 | 12 KB | baselines and goldens (read by specs) | 2026-11-18 | 0 | 2 | 0 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;world/ | 2 | 2 | 35 KB | baselines and goldens (read by specs) | 2026-11-17 | 2 | 0 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;mission-23/ | 2 | 2 | 10 KB | next mission (draft) | 2026-11-18 | 1 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;perf/ | 6 | 6 | 68 KB | measurements (dated) | 2026-12-02 | 3 | 1 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;rca/ | 1 | 2 | 20 KB | root-cause analyses | 2026-12-01 | 9 | 10 | 0 |
@@ -140,7 +134,7 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;VI-platform/ | 0 | 27 | 176 KB | register (features as files) | 2026-12-02 | 2 | 1 | 0 |
 | &nbsp;&nbsp;generation/ | 1 | 8 | 201 KB | reference | 2026-11-05 | 1 | 0 | 6 |
 | &nbsp;&nbsp;handbook/ | 4 | 5 | 1.5 MB | generated | 2026-12-02 | 4 | 1 | 1 |
-| &nbsp;&nbsp;history/ | 437 | 2042 | 208.3 MB | history | 2026-11-29 | 23 | 31 | 29 |
+| &nbsp;&nbsp;history/ | 501 | 2130 | 212.6 MB | history | 2026-12-02 | 23 | 31 | 34 |
 | &nbsp;&nbsp;&nbsp;&nbsp;activation/ | 50 | 61 | 721 KB | history | 2026-11-24 | 6 | 4 | 3 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;corpus/ | 32 | 32 | 90 KB | history | 2026-11-13 | 2 | 3 | 3 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;modules/ | 3 | 3 | 78 KB | history | 2026-11-13 | 0 | 0 | 2 |
@@ -152,7 +146,7 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;findings/ | 3 | 6 | 231 KB | history | 2026-11-13 | 0 | 0 | 6 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;src/ | 0 | 3 | 100 KB | history | 2026-11-13 | 0 | 0 | 3 |
 | &nbsp;&nbsp;&nbsp;&nbsp;generation/ | 5 | 5 | 25 KB | history | 2026-11-13 | 0 | 0 | 3 |
-| &nbsp;&nbsp;&nbsp;&nbsp;missions/ | 241 | 852 | 118.8 MB | history | 2026-11-13 | 6 | 20 | 17 |
+| &nbsp;&nbsp;&nbsp;&nbsp;missions/ | 305 | 940 | 123.0 MB | history | 2026-12-02 | 6 | 20 | 24 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;06/ | 1 | 1 | 6 KB | history | 2026-11-13 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;07/ | 1 | 1 | 10 KB | history | 2026-11-13 | 0 | 0 | 0 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;08/ | 2 | 2 | 34 KB | history | 2026-11-13 | 0 | 0 | 0 |
@@ -168,7 +162,8 @@ code and scripts, specs, and documents linking in. [README.md](README.md) says w
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;18/ | 25 | 40 | 4.7 MB | history | 2026-11-13 | 2 | 1 | 6 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;19/ | 28 | 115 | 17.5 MB | history | 2026-11-13 | 0 | 3 | 7 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20/ | 63 | 130 | 4.6 MB | history | 2026-11-13 | 1 | 0 | 5 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;21/ | 62 | 202 | 61.5 MB | history |  | 3 | 13 | 4 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;21/ | 62 | 202 | 61.5 MB | history | 2026-12-02 | 3 | 13 | 4 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;22/ | 64 | 88 | 4.3 MB | history |  | 0 | 0 | 7 |
 | &nbsp;&nbsp;&nbsp;&nbsp;paintings/ | 5 | 5 | 84 KB | history | 2026-11-29 | 1 | 0 | 1 |
 | &nbsp;&nbsp;&nbsp;&nbsp;playtests/ | 84 | 947 | 87.3 MB | history | 2026-11-21 | 4 | 1 | 25 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blind-2026-11-13/ | 1 | 6 | 3.8 MB | history | 2026-11-13 | 0 | 0 | 1 |

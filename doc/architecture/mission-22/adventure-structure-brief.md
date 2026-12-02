@@ -3,8 +3,8 @@
 **Date:** 17 November 2026  
 **Status:** proposed bounded proof for the Mission 22 first-hour slice  
 **Audience:** builder of the authoring declaration, journey review artifact and structural checks  
-**Related direction:** [planning-report.md](planning-report.md), the owner's first-minute brief, the owner's plain-prose
-and journey-review brief, [prospectus.md](prospectus.md), `doc/history/activation/dramatic-assessment.md`
+**Related direction:** [planning-report.md](../../history/missions/22/planning-report.md), the owner's first-minute brief, the owner's plain-prose
+and journey-review brief, [prospectus.md](../../history/missions/22/prospectus.md), `doc/history/activation/dramatic-assessment.md`
 
 This brief does not advance the prospectus's Priority 4 “dramatic topology” program. The journey-review artifact serves
 the immediate first-hour and prose work and may proceed on that basis. `Incident` is a bounded language experiment

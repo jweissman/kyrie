@@ -69,7 +69,7 @@ The investigation began with the maintained architecture map and historical desi
 - [the Kyr/Deem authoring requests](../../history/activation/kyr-deem-requests.md);
 - [the capability audit](../capability-audit.md);
 - [the M22 world orientation](../mission-22/world/orientation.md);
-- [the M22 boundary probe](../mission-22/boundary/report.md);
+- [the M22 boundary probe](../../history/missions/22/boundary/report.md);
 - [the platform maturity study](platform-maturity-study-2026-11-18.md);
 - the language grammar, parser, compiler, query solver, runtime, module assembly, composition ledger and binder;
 - current rule modules, authored examples, and focused semantic tests.
@@ -136,7 +136,7 @@ facilities should compile into these constructs rather than add a second executi
 The Tethys boundary probe demonstrates both portability and leakage. A canonless science-fiction world uses ordinary
 Kyr places, passages, checks, knowledge, actions, travel, reporting, and trade. Its test proves that it runs without
 Imbar (`test/small/boundary-tethys.test.ts`). It nevertheless uses catalog character assumptions, a catalog skill, and
-the measure called `gold` ([boundary report](../mission-22/boundary/report.md#3-verified-leaks)).
+the measure called `gold` ([boundary report](../../history/missions/22/boundary/report.md#3-verified-leaks)).
 
 **Finding: a reusable platform already exists inside the repository, but its dependency boundary is not yet explicit
 enough to move safely. Confidence: high.**

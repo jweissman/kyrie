@@ -2,7 +2,7 @@
 
 **23 November 2026 · Westernesse / Kyrie / Kyr / Deem**
 
-**Status:** Canonical mission brief for M22-beta. Place at `doc/architecture/mission-22-beta/BRIEF.md`. Preserve the original alpha commission at `doc/architecture/mission-22/brief.md` as history. Where prior beta proposals conflict with this commission, this brief governs. Technical findings in earlier reports remain evidence, not binding implementation prescriptions.
+**Status:** Canonical mission brief for M22-beta. Place at `doc/architecture/mission-22-beta/BRIEF.md`. Preserve the original alpha commission at `doc/history/missions/22/brief.md` as history. Where prior beta proposals conflict with this commission, this brief governs. Technical findings in earlier reports remain evidence, not binding implementation prescriptions.
 
 ## 1. The purpose
 

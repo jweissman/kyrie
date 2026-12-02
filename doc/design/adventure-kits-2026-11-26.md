@@ -111,7 +111,7 @@ The pieces exist, but nothing joins them to the authored adventures.
   - `Situation`, `Incident`, `Core` and `Turn` (src/lang/situations.ts), used in raingourd/gourd.kyr:5-11 and
     data/openings/adit.
   - `Occasion`, `Promise` and `Route` also survive compilation as objects.
-- **The variety study already drew the boundary** (doc/architecture/mission-22/variety-study/report.md §6). A reusable
+- **The variety study already drew the boundary** (doc/history/missions/22/variety-study/report.md §6). A reusable
   shape owns its roles, causes, clock and outcome facts. The adventure owns every sentence that carries tone, and a shape
   is never installed on its own. Its §4 names the missing capability: the assembler cannot see people, so a kit cannot ask
   a generated world for "a town with a bell-ringer and a grieving widower".
