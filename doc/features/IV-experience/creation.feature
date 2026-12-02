@@ -187,7 +187,8 @@ Feature: Character creation
   Scenario: No Back in creation
     Wanted: No Back in creation: optional choices feel like an irreversible funnel (the owner, 19 November; OR-05's
       'creation's Back / Set out now words' was about their idiom, this about the way back itself)
-    Status: open (19 Nov)
+    Status: met (30 Nov, play-1130): the engine's ways out (CreationPages.edges) drawn as rows, Back on every step past
+      the first and on setting out's page, in every client; before: open (19 Nov)
     When: M22, lead
     Spec: test/features/interface/spectrum-making.pin.test.ts
     In: Interface › One More… on a step of the Spectrum's making
