@@ -33,7 +33,7 @@ import { FirstSpells } from '../../src/creation/first-spells';
 import { CardLines } from '../../src/creation/card-lines';
 import { ReferenceCatalog } from './reference-catalog';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
-import making from '../../data/origins/making.json';
+import { CreationArcana } from './creation-arcana';
 
 
 // The engine's side of forming a company: what there is to choose from, what a campaign asks of the company, a
@@ -44,42 +44,31 @@ export class Creation {
     const companies = (partyExamples as { companies: Catalog['presets'] }).companies;
     const backgrounds = Object.keys(Overlays.catalog).filter(id => Overlays.has(id, 'background'));
     return {
-      ancestries: (Content.playableRaces as string[]).map(id => ({ id, name: Canon.ancestries[id]?.name ?? id,
-        text: Canon.ancestries[id]?.description ?? '', line: CardLines.line(id),
-        callings: (Content.playableClasses as string[])
-          .filter(c => Canon.ancestries[id]?.classes.includes(c) ?? true),
-        forbids: [...Canon.ancestries[id]?.forbiddenTraits ?? []],
-        qualities: { ...Canon.ancestries[id]?.attributes ?? {} } as Record<string, number>, gifts: this.gifts(id),
-        entry: ReferenceCatalog.entry(`ancestry:${id}`) })),
+      ancestries: (Content.playableRaces as string[]).map(id => this.ancestry(id)),
       // And the callings a standing takes in place of the heroic ones (the aristocrat's noble), asked only of it.
       callings: [...new Set([...Content.playableClasses as string[], ...Standings.all.flatMap(x => x.calling ?? [])])]
         .map(id => this.calling(id)),
       qualities: CreatureSchema.attributes.map(id => ({ id, name: CharacterSheets.names[id],
         rests: CharacterSheets.rests[id] })),
       worth: Array.from({ length: 31 }, (_, score) => score ? Fighting.statMod(score) : 0),
-      backgrounds: backgrounds.map(id => ({ id, name: Overlays.get(id).name, kind: Canon.backgrounds[id]?.kind ?? '',
-        text: this.brings(id), qualities: { ...Canon.backgrounds[id]?.attributes ?? {} } as Record<string, number>,
-        // What the trade puts in the purse, in the purse's coin (OR-257): its gold pieces had been said (70 gold).
-        coin: Overlays.coins(Overlays.get(id)),
-        gear: (Canon.backgrounds[id]?.gear ?? []).map(g => ItemCatalog.canon.definition(g)?.name.toLowerCase() ?? g),
-        ...Canon.backgrounds[id]?.requiredClass ? { calling: Canon.backgrounds[id].requiredClass } : {},
-        ...Canon.backgrounds[id]?.forms ? { forms: Canon.backgrounds[id].forms } : {} }))
+      backgrounds: backgrounds.map(id => this.trade(id))
         .sort((a, b) => a.name.localeCompare(b.name)),
       // Each kind of background, and what the skill its people know is for.
       kinds: Object.entries(Canon.backgroundKinds).map(([id, k]) => ({ id, name: k.name,
         ...k.asks ? { asks: k.asks } : {}, ...k.life ? { life: k.life } : {},
         does: (k.skills ?? []).map(s => Creation.does(s)).join(' '),
-        entry: ReferenceCatalog.kind(id) })),
+        entry: ReferenceCatalog.kind(id), ...Creation.difficult(k.difficult) })),
       presets: companies.map(c => ({ ...c, members: structuredClone(c.members) })),
       signs: sky.signs.map(s => ({ ...structuredClone(s), gifts: s.gifts.map(g => Creation.skyGift(g)),
         entry: ReferenceCatalog.entry(`sign:${s.id}`) })),
       perks: CreationPerks.offered.map(([id, family]) => ({ id, name: Traits.of(id)?.name ?? id,
-        line: Traits.of(id)?.description ?? '', family, buys: Creation.buys(Traits.of(id)) })),
-      cards: this.cards(),
+        line: Traits.of(id)?.description ?? '', family, buys: Creation.buys(Traits.of(id)),
+        ...Creation.difficult((Traits.of(id) as { difficult?: string } | undefined)?.difficult) })),
+      cards: CreationArcana.cards(),
       // The standings a life may begin in (Standings), as the setting offers them.
       standings: Standings.all.map(x => ({ id: x.id, name: x.name, line: x.line, say: x.say,
         facts: x.facts.map(([h, v]) => [h, v] as [string, string]), ...x.carries ? { carries: x.carries } : {},
-        ...x.calling ? { calling: x.calling } : {} })),
+        ...x.calling ? { calling: x.calling } : {}, ...Creation.difficult(x.difficult) })),
       campaigns: [...Scenarios.list.map(s => ({ id: s.manifest, title: s.title, note: s.note, detail: s.detail,
         seed: s.seed, ...s.recommended ? { recommended: true } : {} })),
       { id: this.generated, title: 'A generated region', seed: 'thorn',
@@ -87,9 +76,30 @@ export class Creation {
         detail: 'Three settlements and three adventures' }],
     };
   }
+  // A people as creation offers it: its words, the callings it follows and the ways shut to it, its qualities and its
+  // gifts by birth, and why it is a difficult choice where it is one.
+  private static ancestry(id: string): Catalog['ancestries'][number] {
+    const a = Canon.ancestries[id];
+    return { id, name: a?.name ?? id, text: a?.description ?? '', line: CardLines.line(id),
+      callings: (Content.playableClasses as string[]).filter(c => a?.classes.includes(c) ?? true),
+      forbids: [...a?.forbiddenTraits ?? []], qualities: { ...a?.attributes ?? {} } as Record<string, number>,
+      gifts: this.gifts(id), entry: ReferenceCatalog.entry(`ancestry:${id}`), ...Creation.difficult(a?.difficult) };
+  }
+  // A trade as creation offers it: what it brings, its qualities, what it puts in the purse (in the purse's coin,
+  // OR-257: its gold pieces had been said, 70 gold) and carries, the calling it is kept for, its words by who one is;
+  // and whether it is magical, and why it is a difficult choice, where it is either.
+  private static trade(id: string): Catalog['backgrounds'][number] {
+    const b = Canon.backgrounds[id];
+    return { id, name: Overlays.get(id).name, kind: b?.kind ?? '', text: this.brings(id),
+      qualities: { ...b?.attributes ?? {} } as Record<string, number>, coin: Overlays.coins(Overlays.get(id)),
+      gear: (b?.gear ?? []).map(g => ItemCatalog.canon.definition(g)?.name.toLowerCase() ?? g),
+      ...b?.requiredClass ? { calling: b.requiredClass } : {}, ...b?.forms ? { forms: b.forms } : {},
+      ...b?.mystical ? { mystical: true as const } : {}, ...Creation.difficult(b?.difficult) };
+  }
   private static calling(id: string): Catalog['callings'][number] {
     const c = Canon.classes[Canon.resolve('classes', id)];
     return { id, name: c?.name ?? id, text: c?.practice ?? c?.description ?? '', line: CardLines.line(id),
+      ...c?.mystical ? { mystical: true as const } : {},
       ...CardLines.trades[id] ? { trade: CardLines.trades[id] } : {},
       specializations: (c?.specializations ?? []).map(t => this.specialization(id, t)),
       qualities: { ...c?.attributes ?? {} } as Record<string, number>,
@@ -98,18 +108,6 @@ export class Creation {
       ...c?.spellcasting ? { casts: c.spellcasting.attribute } : {},
       ...c?.abilities.includes('set_spear') ? { braces: true } : {},
       entry: ReferenceCatalog.entry(`class:${id}`), weapons: this.arms(id), ...this.figure(id) };
-  }
-  // The black cards, each said plainly as the catalog tells it (Charm.told), its face a cell of the cards' sheet, or a
-  // sheet of its own (Aphrodite's and Winter's: the owner's strip of three kept as drawn).
-  private static cards(): NonNullable<Catalog['cards']> {
-    const { sheet, cells, w, h, own } = making['card figures'], sheets: Record<string, string> = own;
-    return making.cards.map(id => {
-      const item = ItemCatalog.canon.definition(id)!, told = item.charm!.told!, alone = sheets[id];
-      return { id, name: item.name, line: item.description, gift: told.gift,
-        ...told.battle ? { battle: told.battle } : {}, price: [...told.price], perk: told.perk,
-        figure: alone ? { sheet: alone, at: 0, of: 1, w, h }
-          : { sheet, at: cells.indexOf(id), of: cells.length, w, h } };
-    });
   }
   // A calling's small figure, where the setting draws one (data/origins/making.json's figures).
   private static figure(id: string): Pick<Catalog['callings'][number], 'figure'> {
@@ -123,7 +121,7 @@ export class Creation {
   private static specialization(calling: string, id: string): Catalog['callings'][number]['specializations'][number] {
     const t = Canon.traits[id], own = FirstSpells.own(calling), access = t?.spellAccess;
     const named = (t?.name ?? id).replace(/ Specialist$/, ''), domain = access?.domain && Creation.upper(access.domain);
-    const callingName = (Canon.classes[Canon.resolve('classes', calling)]?.name ?? calling).toLowerCase();
+    const of = Canon.classes[Canon.resolve('classes', calling)], callingName = (of?.name ?? calling).toLowerCase();
     const picks = access ? FirstSpells.picks(id, own) : [];
     const way = { name: domain || named, text: CardLines.sentences[id] ?? t?.description ?? '',
       line: CardLines.line(id), of: access?.domain ?? access?.school ?? t?.discipline ?? '',
@@ -131,7 +129,8 @@ export class Creation {
     const who = domain ? { title: named, who: `${callingName} of ${domain}` }
       : access || t?.discipline ? { title: Creation.upper(id), who: id }
         : { who: `${callingName}, ${CardLines.manners[id] ?? named.toLowerCase()}` };
-    return { id, ...way, ...who, entry: ReferenceCatalog.entry(`trait:${id}`),
+    // A way that is a difficult choice, by its calling's word for it (the mage's necromancy, the cleric's darkness).
+    return { id, ...way, ...who, entry: ReferenceCatalog.entry(`trait:${id}`), ...Creation.difficult(of?.difficult?.[id]),
       ...access ? { picks, spells: FirstSpells.shown(id, own, picks), first: FirstSpells.first(id, own) } : {} };
   }
   // A mind's art's power known, as the rules say it ("Empathy: The feeling under what someone says … Costs 1 power
@@ -148,6 +147,8 @@ export class Creation {
       does: ReferenceCatalog.gift(id).slice((t?.name ?? id).length + 2) };
   }
   private static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
+  // Why an entry is a difficult choice, where the catalog says it is one (CardDraw).
+  private static difficult(why?: string): { difficult?: string } { return why ? { difficult: why } : {}; }
   // The weapons a protagonist of a calling may set out with: its own, and every ordinary weapon of the kinds and
   // weights it is trained to (a warrior, any), each with what it is by the rules. Not a treasure or a thing of one
   // adventure (the Wardens' blade, the longsword of flames): those are found.

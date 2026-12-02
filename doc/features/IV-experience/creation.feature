@@ -285,25 +285,77 @@ Feature: Character creation
     Status: open (24 Nov)
     When: M23, creation
 
-  Scenario: asks which black card came into the life's hands, each its face, its price and its gift said plainly
+  Scenario: is not offered to a warrior with no mystical life and no difficult choice
     Spec: test/features/character/a-card-to-begin.pin.test.ts
     In: Character › A card to begin with
-    Test: asks which black card came into the life's hands, each its face, its price and its gift said plainly
+    Test: is not offered to a warrior with no mystical life and no difficult choice
 
-  Scenario: is not asked where the setting offers no card
+  Scenario: deals a mage three of the Major Arcana, face down, and Set the cards aside
     Spec: test/features/character/a-card-to-begin.pin.test.ts
     In: Character › A card to begin with
-    Test: is not asked where the setting offers no card
+    Test: deals a mage three of the Major Arcana, face down, and Set the cards aside
 
-  Scenario: takes a card, or none, and the card taken is carried from the first
+  Scenario: deals the same life the same three
     Spec: test/features/character/a-card-to-begin.pin.test.ts
     In: Character › A card to begin with
-    Test: takes a card, or none, and the card taken is carried from the first
+    Test: deals the same life the same three
+
+  Scenario: turns a card over at a press: its numeral, its painting and its gift and drawback, plainly
+    Spec: test/features/character/a-card-to-begin.pin.test.ts
+    In: Character › A card to begin with
+    Test: turns a card over at a press: its numeral, its painting and its gift and drawback, plainly
+
+  Scenario: deals a necromancer a darker card besides, and says which choice drew it
+    Spec: test/features/character/a-card-to-begin.pin.test.ts
+    In: Character › A card to begin with
+    Test: deals a necromancer a darker card besides, and says which choice drew it
+
+  Scenario: says a difficult choice on its entry before it is chosen
+    Spec: test/features/character/a-card-to-begin.pin.test.ts
+    In: Character › A card to begin with
+    Test: says a difficult choice on its entry before it is chosen
+
+  Scenario: takes a card by its hold, or sets them aside; and a card no longer dealt is let go
+    Spec: test/features/character/a-card-to-begin.pin.test.ts
+    In: Character › A card to begin with
+    Test: takes a card by its hold, or sets them aside; and a card no longer dealt is let go
+
+  Scenario: reads a magical trade where the life before is asked
+    Spec: test/features/character/a-card-to-begin.pin.test.ts
+    In: Character › A card to begin with
+    Test: reads a magical trade where the life before is asked
+
+  Scenario: is not asked where the setting deals no card
+    Spec: test/features/character/a-card-to-begin.pin.test.ts
+    In: Character › A card to begin with
+    Test: is not asked where the setting deals no card
 
   Scenario: sets out carrying the card chosen, worn
     Spec: test/features/character/a-card-to-begin.pin.test.ts
     In: Character › A card to begin with
     Test: sets out carrying the card chosen, worn
+
+  @OR-6233 @P2 @requirement
+  Scenario: A constrained start is not yet a difficult choice at the making
+    Wanted: A constrained start is not yet a difficult choice at the making: the design's fourth difficult choice
+      (the perks' design, perkdesign-1201, the Major Arcana: the Condemned, the Accursed and the rest) has no
+      catalog entry for CardDraw to read, as no constrained start is built (OR-6084). Wanted: each constrained
+      start's entry carries `difficult`, read by CardDraw.difficult beside the people, the standing, the way, the
+      kind of life, the trade and the perk | the tarot-1201 builder, 1 December
+    Status: open (1 Dec)
+    How: blocked by OR-6084; a field on the start's entry and one line of CardDraw.difficult
+    When: M22-beta, Game
+
+  @OR-6234 @P2 @requirement
+  Scenario: The trade-off majors taken at creation are not yet difficult choices
+    Wanted: The trade-off majors taken at creation are not yet difficult choices: the design's third (Lean Years,
+      Heavy-Footed, Burning Bright, Unlettered Cunning, Reckless, Lone Wolf) are perkmap-1201's, not on main, and no
+      creation perk on main is a trade-off. CardDraw reads a perk's `difficult` already (Creation.catalog's perks,
+      from the trait). Wanted: once the trade-off majors land, each carries `difficult` and is offered at the making,
+      and a spec proves its life is dealt a darker card | the tarot-1201 builder, 1 December
+    Status: open (1 Dec)
+    How: after perkmap-1201 lands: the field on each trade-off trait, and a case in test/features/character/a-card-to-begin
+    When: M22-beta, Game
 
   @OR-2586 @P3 @direction
   Scenario: The book does not grow

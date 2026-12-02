@@ -121,6 +121,8 @@
     },
     "mage": {
       "name": "Mage",
+      "mystical": true,
+      "difficult": { "necromancer": "necromancy" },
       "description": "Mages are masters of arcane magic, wielding powerful spells to manipulate the forces of the world.",
       "life": "A mage learns from a master, or from the books a master left, over years of copying, reading and failing. Most villages have none; a city has a few, each of a school. People ask them for small things, and fear them for large ones.",
       "defined": "A mage works magic by learning it. Spells are copied out and fixed in the memory each morning, then cast by the reasoning mind. The art is old and narrow, and each school of it keeps its own books.",
@@ -489,6 +491,7 @@
     },
     "cleric": {
       "name": "Cleric",
+      "difficult": { "deathspeaker": "service of death", "shadowmancer": "service of darkness", "chaotician": "service of chaos", "veneficium": "service of poison" },
       "description": "Clerics are divine spellcasters who draw power from their faith to heal allies and smite foes.",
       "life": "A cleric serves a god at a shrine or a temple, trained by its priests to pray, to heal and to keep the rites. The folk of a village bring them their sick, their dead and their quarrels.",
       "hitDie": 8,
@@ -746,6 +749,7 @@
     },
     "bard": {
       "name": "Bard",
+      "mystical": true,
       "description": "Bards are charismatic performers who inspire allies and confound enemies through music and magic.",
       "life": "A bard learns songs, stories and instruments on the road, from other bards and from the rooms that listen. They carry the news from town to town. A good one is welcome at any inn, and is paid in supper.",
       "hitDie": 6,
@@ -1216,6 +1220,7 @@
     },
     "mystic": {
       "name": "Mystic",
+      "mystical": true,
       "description": "Mystics are psions: their arts are of the mind alone, a thrust of the will that wounds, a feeling read under the words, a blow seen before it falls.",
       "life": "A mystic is taught by another, one to one, over years of stillness, in a hermitage or a back room or on the road. There are few of them, and they do not say much of what they do. People take them for diviners, or for mad, and are not wholly wrong either way.",
       "defined": "A mystic works the arts of the mind alone, and nothing of it is learned from a book. A mystic has been taught to turn the will outward, so that it strikes like a hand or reads what another feels under their words.",

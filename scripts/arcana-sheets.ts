@@ -56,6 +56,9 @@ class ArcanaSheets {
     await page.goto(`file://${join(at.site, 'mono.html')}?render=${at.dress}&opening&world=s0`);
     await page.waitForFunction(() => 'kyrieMono' in window, null, { timeout: 120000 });
     await ArcanaSheets.making(page, at.dress);
+    // A card is drawn only by a mystical life (CardDraw): a mage's.
+    await page.evaluate('window.kyrieMono.make("calling", "mage")');
+    await page.waitForTimeout(700);
     await page.evaluate('window.kyrieMono.step("card")');
     await ArcanaSheets.shoot(page, at, 'card-step', 'A card to begin with');
     await ArcanaSheets.play(page);

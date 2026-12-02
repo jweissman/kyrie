@@ -9,11 +9,16 @@ export interface KindMeaning {
   // The question a trade of the kind is asked by, in its own words ("What did you do on the water?"), and what a life
   // of the kind is, in a sentence: creation and the handbook say the same (OR-88, OR-90).
   asks?: string; life?: string;
+  // Whether a life of the kind is a difficult choice, and why in a few words (the margins: "life on the margins"),
+  // which opens the forbidden Arcana to creation's draw (CardDraw; the perks' design, perkdesign-1201).
+  difficult?: string;
 }
 // Where one background differs from its kind. A list given here replaces the kind's.
 export interface BackgroundChange {
   name?: string; use?: Background['use']; skills?: string[]; gear?: string[]; channel?: Channel; contact?: string;
   offers?: Background['offers']; routine?: string;
+  // A magical trade, whose life may draw a card of the Major Arcana at its making (CardDraw).
+  mystical?: true;
 }
 // What one of the trade is called, by who they are: an abbot or an abbess, a priest or a priestess, one word or the
 // other for one who is neither (the owner's play of 10 November: a man could be made an abbess).
@@ -25,12 +30,15 @@ export interface BackgroundTables {
 export interface OrsinoBackground {
   attributes: Record<string, number>; gold: number; requiredClass?: string; gear?: string[]; source: { orsino: string };
 }
-export type CompiledBackground = Background & { kind: string; omits?: Omissions; painting?: string; forms?: Forms };
+// mystical: a magical trade (a card of the Major Arcana is drawn at its making); difficult: why it is a difficult
+// choice, which opens the forbidden Arcana to the draw (CardDraw).
+export type CompiledBackground = Background & { kind: string; omits?: Omissions; painting?: string; forms?: Forms;
+  mystical?: true; difficult?: string };
 // A profession the portraits show that Orsino's backgrounds do not (data/catalog/professions.json, written by
 // scripts/professions.ts): of a kind, with scores and purse derived from its kind's Orsino rows.
 export interface KyrProfession {
   name: string; kind: string; attributes: Record<string, number>; gold: number; painting: string;
-  source: { kyr: true; notes: string };
+  source: { kyr: true; notes: string }; mystical?: true; difficult?: string;
 }
 
 // Backgrounds and professions, compiled from two sources: Orsino's backgroundModifier rows (scores, gold, class,
@@ -72,7 +80,8 @@ export class BackgroundCatalog {
       at.set(p.kind, (at.get(p.kind) ?? 0) + 1);
       const one = this.one(id, { attributes: p.attributes, gold: p.gold, source: { orsino: '' } },
         { kind: p.kind, index, meaning, change: { name: p.name } }, has);
-      return [id, { ...one, painting: p.painting, source: { kyr: true as const, notes: p.source.notes } }];
+      return [id, { ...one, painting: p.painting, ...p.mystical ? { mystical: p.mystical } : {},
+        ...p.difficult ? { difficult: p.difficult } : {}, source: { kyr: true as const, notes: p.source.notes } }];
     }));
   }
   // Every Orsino background in exactly one kind, with its place in the kind's list.
@@ -111,6 +120,7 @@ export class BackgroundCatalog {
       ...row.requiredClass ? { requiredClass: row.requiredClass } : {}, ...skills.length ? { skills } : {},
       ...gear.length ? { gear } : {}, ...change.offers ? { offers: change.offers } : {},
       ...change.routine ? { routine: change.routine } : {}, ...contact ? { contact } : {},
+      ...change.mystical ? { mystical: change.mystical } : {},
       ...lacking.length ? { omits: Object.fromEntries(lacking.map(g => [`gear:${g}`, 'Kyr has no such item.'])) } : {},
       source: { orsino: row.source.orsino, fidelity: added.length || halved ? 'adapted' : 'faithful',
         notes: `Orsino gives scores and gold${scores}`

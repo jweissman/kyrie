@@ -65,6 +65,13 @@ export interface Offers {
 // the sheet holds. Every client may draw it or leave it; the page draws it in the ink of the name beside it.
 // w, h: a cell's size where it is not 64 square (a card's, 128 by 200).
 export interface Figure { sheet: string; at: number; of: number; w?: number; h?: number }
+// A card of the Major Arcana as the draw shows it (CardDraw): its numeral (0 to XXI), its painting and the card's crop
+// of it (fractions of the painting's width and height), its drawback in plain words, and whether both halves hold
+// (dealt: only such a card is dealt).
+export interface CardFace {
+  numeral: string; painting: string; crop: { x: number; y: number; w: number; h: number }; bound: string;
+  dealt: boolean; placeholder?: true;
+}
 // A spell a protagonist sets out knowing, as creation shows it: its name, what it does in a short line and in whole
 // (see SpellLines), what the conditions it lays do and the save that resists it, its level (0 a cantrip), its emblem
 // (what it is for: see SpellKinds), and whether the calling teaches it.
@@ -86,17 +93,20 @@ export interface Catalog {
   // A people: what it is, in a sentence and in a few words (its card's line), the callings it follows (an elf is no
   // cleric) and the ways it may not take (an elf is no necromancer), what it adds to the qualities, and its gifts by
   // birth ("Keen Senses: +4 to search checks").
+  // difficult: why a life of it is a difficult choice, in a few words, which opens the forbidden Arcana to the draw
+  // (CardDraw), on every entry that may be one (a people, a way, a trade, a kind of life, a perk, a standing).
   ancestries: { id: string; name: string; text: string; line: string; callings: string[]; forbids: string[];
-    qualities: Record<string, number>; gifts: string[]; entry?: CatalogEntry }[];
+    qualities: Record<string, number>; gifts: string[]; entry?: CatalogEntry; difficult?: string }[];
   // A calling, in a sentence and in a few words; and its specializations (a cleric's domains, a mage's schools, a
   // warrior's ways): each by name (a domain's, not its clerics' title), what one who takes it is called and what one
   // is in the line of their life ("abjurer"; "cleric of Life"; "warrior, tough as old boots"), what it is in a sentence
   // and in a few words, what its spells are of, a way's rules in plain words, and, for one that casts, the spells it
   // sets out knowing (shown) and the picks among them that the protagonist is given as chosen (see FirstSpells). The
   // trade one who comes with only their trade has, until they choose another.
-  callings: { id: string; name: string; text: string; line: string; trade?: string;
+  // mystical: an arcane caster's calling, whose life may draw a card of the Major Arcana (CardDraw).
+  callings: { id: string; name: string; text: string; line: string; trade?: string; mystical?: true;
     specializations: { id: string; name: string; title?: string; who?: string; text?: string; line?: string;
-      of?: string; rules?: string[]; spells?: FirstSpell[]; picks?: string[];
+      of?: string; rules?: string[]; spells?: FirstSpell[]; picks?: string[]; difficult?: string;
       // The first-level spells chosen among: how many, those of the way one must be, and all that are open.
       first?: { count: number; school: string[]; open: FirstSpell[] }; entry?: CatalogEntry }[];
     qualities: Record<string, number>;
@@ -115,9 +125,11 @@ export interface Catalog {
   // Each background: what it knows and carries, in a phrase; what it adds to the qualities; the coin it starts with;
   // and the calling it is kept for, if any. Each kind, and what its skill is for.
   backgrounds: { id: string; name: string; kind: string; text: string; qualities: Record<string, number>; coin: number;
-    gear: string[]; calling?: string; forms?: { man?: string; woman?: string; neither?: string } }[];
+    gear: string[]; calling?: string; forms?: { man?: string; woman?: string; neither?: string }; mystical?: true;
+    difficult?: string }[];
   // A kind's question for its trades and its life in a sentence (OR-88, OR-90).
-  kinds: { id: string; name: string; does: string; asks?: string; life?: string; entry: CatalogEntry }[];
+  kinds: { id: string; name: string; does: string; asks?: string; life?: string; entry: CatalogEntry;
+    difficult?: string }[];
   presets: { id: string; label: string; note: string; members: Member[] }[];
   // Imbar's sky (data/imbar/sky.json): each sign, its month, what is said of those born under it, its stars (x, y,
   // magnitude, colour), the lines between them and the figure it is named for (an SVG path on a field of 100).
@@ -126,17 +138,19 @@ export interface Catalog {
   // The perks a life may begin with, one of each of the Atlas's five families (see CreationPerks), each as the
   // reference says it.
   // buys: what it buys in play, in the rule's own terms (Creation.buys).
-  perks: { id: string; name: string; line: string; family: string; buys?: string }[];
+  perks: { id: string; name: string; line: string; family: string; buys?: string; difficult?: string }[];
   // The black cards a life may begin with (the arcana), each by its name, what it is in a line, its gift, its battle
   // technique, its price and its perk in plain words (Charm.told), and its face, a cell of the cards' sheet.
+  // A card of the Major Arcana besides (arcanum): its numeral, its face (a painting of the corpus and the card's crop
+  // of it: data/arcana/faces.json) and what binds its holder; dealt only where both its halves hold (CardDraw).
   cards?: { id: string; name: string; line: string; gift: string; battle?: string; price: string[]; perk: string;
-    figure?: Figure }[];
+    figure?: Figure; arcanum?: CardFace }[];
   // The standings a life may begin in (data/standing/standings.json), where the setting offers them: each by
   // name, what it holds and owes in a line and a sentence, the reference's facts of it, and what it carries in hand
   // where that is not the calling's weapon (a commoner's knife); and the calling it takes in place of the heroic ones,
   // where it names one (the aristocrat's: StandingCallings).
   standings?: { id: string; name: string; line: string; say: string; facts: [string, string][]; carries?: string;
-    calling?: string }[];
+    calling?: string; difficult?: string }[];
   signs: { id: string; name: string; month: string; line: string; stars: number[][]; lines: number[][];
     figure?: string; gifts: { id: string; name: string; text: string; does: string }[]; entry?: CatalogEntry }[];
   campaigns: CampaignChoice[];
