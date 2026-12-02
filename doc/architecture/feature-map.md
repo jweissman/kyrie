@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 603 pins (572 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1049 live rows, 324 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 614 pins (583 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 1050 live rows, 325 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1037,12 +1037,15 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Beginning
 
-- **The title and Play** · represented · 43 met · 17 wanted · 3 defects
+- **The title and Play** · represented · 44 met · 17 wanted · 3 defects
   - ✓ hangs the curtain with no light at all: the embers on a flat dark
   - ✓ lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out
   - ✓ gives the dark depth: the near larger, brighter and quicker, most far; a few sparks thrown up fast
   - ✓ is the same every time, and cheap: a minute of a desk's field stepped in well under a frame a second
   - ✓ stops while the page is put away and goes on where it was, never leaping
+  - ✓ lets the fire's heart wander slowly along the foot of the dark, the sparks born about it
+  - ✓ sends a few sparks up together now and then, from one place, coming up out of the dark
+  - ✓ is the same field from the same seed
   - ✓ blows by one cycle of breath, gust and lull that crosses the dark from the left
   - ✓ carries the near sparks further than the far, and none at all for less motion
   - ✓ is a book on the title's rail, the engine's row with its own act, beside Options and never one of the rows
@@ -1094,7 +1097,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2518 P2: press-1128's ember field (turbulence of a few slow waves, the wind's gusts, sparks thrown up as…
   - direction OR-2901 P3: The encyclopedia's other three cards open pages in the frame, as the callings' does: from the…
   - requirement OR-4855 P2: The game's page keeps a Save and quit a browser has no use for: the title's Quit went for that…
-- **Character creation** · represented · 55 met · 19 wanted · 4 defects
+- **Character creation** · represented · 56 met · 19 wanted · 4 defects
   - ✓ is not offered to a warrior with no mystical life and no difficult choice
   - ✓ deals a mage three of the Major Arcana, face down, and Set the cards aside
   - ✓ deals the same life the same three
@@ -1110,13 +1113,16 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ says first, on every people's page, what it gives in play, read from the rules, and its people after
   - ✓ turns to the next and the last people while open, round again at the ends
   - ✓ has three sizes, each a whole fraction of its cell, and its rules the same on the page and in the book
-  - ✓ stands at its icon size in the calling's row of figures, the one come forward whole
+  - ✓ stands nowhere on the calling's own step, whose wheel is the owner's emblems
   - ✓ stands at its icon size by the calling's name on its page in the book, in the life made and in the review
   - ✓ stands at its icon size by each offered calling's name in the encyclopedia, and in a row on its card
   - ✓ gives each calling offered its cell of the sheet, the mage first, the mystic's its fifth
   - ✓ asks the calling as figures, each card its own, and the hold still takes it
-  - ✓ draws a card as its figure beside its name: no mark, no border, the sheet read as a mask
-  - ✓ stands the figures in a row, the one considered come forward and said in a line
+  - ✓ draws a calling's figure as the design system's, the sheet read as a mask
+  - ✓ hints the emblems as the calling's instrument, on the folio, every calling offered by its picture, all at once
+  - ✓ draws the rows as names alone and the wheel in their order, one card lit in both
+  - ✓ turns the shorter way round
+  - ✓ notes the calling attended to, from the encyclopedia, and keeps the last where none is found
   - ✓ once taken, stands for the life tiny in the rail, and at its icon size in the life made
   - ✓ gives every calling offered its statbox, levels, definition, place among folk and ways
   - ✓ opens in creation's book as its page, read from its figure: statbox, levels, account and ways
@@ -1246,7 +1252,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 46 met · 37 wanted · 35 defects
+- **Rows, lenses and the frame** · represented · 46 met · 37 wanted · 36 defects
+  - ✓ keeps the direction's rules over random sequences of events, rapid and interrupted, with an instrument and without
+  - ✓ goes overview, attention, transition, focused inspection, sustained focus and deliberate return, and nothing else returns it
+  - ✓ changes its mind mid-drift: the late arrival of the first focus is not the second's
+  - ✓ takes one commitment at a time, holds its consequence through a narration, and lets the player move on
+  - ✓ catches a page that undoes its own focus (the sky's old return after three seconds over no row)
   - ✓ is hinted by the engine, every page of the Book alike
   - ✓ lays the paper under the whole window, no dark table, no glass and no leaf laid on it
   - ✓ sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type
