@@ -53,7 +53,7 @@
    "SP-02",
    "SP-05",
    "AR-05",
-   "OR-5200",
+   "OR-5201",
    "OR-5262",
    "R11-02",
    "TO-03",
@@ -306,7 +306,7 @@
     "accept": "each told thing left (lit lanterns in sealed rooms, the dead Gaffer, Gosse's hat, a key held and the door still offered to the shoulder) written to the world or framed as told, each held by a fragment spec of what the world keeps"
    },
    {
-    "id": "OR-5200",
+    "id": "OR-5201",
     "owner": "lead",
     "accept": "test/small/text-inference-ratchet's census of word reads and id spellings in web/reader at zero, each meaning read from a typed field of the engine's"
    },
