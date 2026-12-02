@@ -107,7 +107,7 @@ export class ZxHour {
     await this.look('how a new game begins');
     // The life made in a known country (the reference town of s0), so that the walk meets the same town, the same
     // store and the same first fight each time: the address names the world, as a tester's does.
-    await p.goto(`${p.url().split('?')[0]!}?render=spectrum&opening&world=${ZxHour.world}`);
+    await p.goto(`${p.url().split('?')[0]!}?render=spectrum&opening&origin=kin&world=${ZxHour.world}`);
     for (let i = 0; i < 14; i++) {
       await p.waitForSelector('.zx .zx-row', { timeout: 120000 });
       if (await p.locator('.zx-row[data-row="set-out"]').count()) { await this.look('the life made'); break; }
