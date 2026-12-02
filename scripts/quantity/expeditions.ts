@@ -167,8 +167,14 @@ export class QuantityExpeditions {
   // The town: hurt, or ready for a level (a night under a roof, as the sheet says: QuantityStaging.rising), a pallet at
   // the shrine; then lights, a ration, bandages, a firebomb and a draught, as the purse allows (QuantityStaging.buys).
   private static async prepare(s: PlaySession) {
-    if (this.hurt(s) || QuantityStaging.rising(s)) {
+    if (this.hurt(s) || QuantityStaging.rising(s) || this.senseless(s)) {
       await this.walk(s, 'region__s1_shrine');
+      // One lying senseless is tended first, the shrine's healing else their wounds bound, never laid down to rest as
+      // they are: a rest may end them (OR-683; s4's Wenna, felled in the adit's vent and carried home, had died on the
+      // shrine's pallet and ended the life at its second return).
+      for (const v of ['take_healing(', 'bind_wounds(']) {
+        if (this.senseless(s)) { await this.act(s, this.ids(s).find(id => id.startsWith(v))); }
+      }
       // Without the coin for a pallet, the keep worked for, else a night slept rough (OR-1392's measure: a company
       // come home poor and hurt had turned back at the mouth three times running).
       // The keep worked for is a bed on the house, taken as offered (OR-1890: s7's company, its keep worked and its
@@ -442,6 +448,12 @@ export class QuantityExpeditions {
   private static standing(s: PlaySession): boolean {
     const c = s.campaign;
     return c.readout.creatures.some(k => c.readout.partyIds.includes(k.id) && k.state.hp > 0);
+  }
+  // Whether any of the company lies senseless (no hit points), and not dead.
+  private static senseless(s: PlaySession): boolean {
+    const c = s.campaign;
+    return c.readout.creatures.some(k => c.readout.partyIds.includes(k.id) && k.state.hp <= 0
+      && !k.state.conditions.some(x => x.id === 'slain'));
   }
   // Whether any of the company still standing is hurt: one fallen below is not hurt, and had held the company at the
   // mouth on every expedition after (s1, the mine's crossing).
