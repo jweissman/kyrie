@@ -363,7 +363,7 @@
     "accept": "the leg reprofiled by layer (scripts/performance/map.ts), each cost it names cut where the profile proves it, the full evaluator as oracle (ReadsOracle); the leg's median measured against 5 ms on CI's baseline, falling at every landing"
    },
    {
-    "id": "OR-7213",
+    "id": "OR-7215",
     "owner": "the next platform builder",
     "accept": "src/world/drawn-world.ts moved to a client folder (the cycles baseline 356 → about 229), then presentation → ui broken (about 181)"
    }

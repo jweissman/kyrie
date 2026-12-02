@@ -638,7 +638,7 @@ Feature: Architecture and layers
     In: the folders' cycles
     Test: let the rules import nothing above them
 
-  @OR-7213 @P2 @requirement
+  @OR-7215 @P2 @requirement
   Scenario: The player layer out of the runtime's cycle, then ui and presentation apart
     Wanted: The player layer (session, ui, presentation, narrative) out of the runtime's cycle, and then ui and
       presentation no longer reaching each other, so that the folders' cycle edges fall from 356 toward 181 | OR-7212's
