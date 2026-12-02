@@ -16,7 +16,7 @@ bash test/smoke-deem.sh > /tmp/creature-proof.json
 
 `creature` dispatches through ordinary context/family tables. The four public categories initialize their own kind/dimension selections and return complete definitions. Explicitly internal body patterns compose their selected overlays; one `_creature_complete` helper owns defaults, shared adaptation and finalization. Adding a family-specific dimension does not change the dispatcher.
 
-Deem's general `select` addition provides strict contextual weighted selection; optional `gen(type, parameters)` provides scoped object overrides without numeric caller/output merging. The [dependency patch](../../generation/deem-select.patch) captures the changes applied to the sibling Deem checkout. No expression-grammar change, Kyr-specific selector or runtime table projection is used.
+Deem's general `select` addition provides strict contextual weighted selection; optional `gen(type, parameters)` provides scoped object overrides without numeric caller/output merging. The [dependency patch](deem-select.patch) captures the changes applied to the sibling Deem checkout. No expression-grammar change, Kyr-specific selector or runtime table projection is used.
 
 Native `*` overlays add numbers, concatenate arrays, replace strings, OR booleans and shallow-merge objects with existing keys winning. `>` forces final explicit/derived values. Internal fields disappear through Deem's normal cleanup. These existing rules are tested. The former `_choice*`/`eval` selection interpreter is removed.
 

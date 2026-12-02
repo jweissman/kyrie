@@ -45,4 +45,4 @@ bun run typecheck
 
 **100 tests passed, 0 failed**, across 13 files (387 assertions); typecheck passed. The new tests cover strict contextual selection, nested lookup, candidate binding, native frequency weights, no-match errors, inherited context and scoped object parameters. Existing one-argument generation and permissive lookup tests pass.
 
-The changes are already applied to that dependency here and are captured in [deem-select.patch](../../generation/deem-select.patch) for review/reproduction in another checkout. Kyr's existing `file:../deem` dependency uses this implementation. No Kyr-only injected functions or table adapter are required.
+The changes are already applied to that dependency here and are captured in [deem-select.patch](deem-select.patch) for review/reproduction in another checkout. Kyr's existing `file:../deem` dependency uses this implementation. No Kyr-only injected functions or table adapter are required.
