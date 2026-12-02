@@ -210,12 +210,14 @@ export class CampaignTick {
   // and what it wrote may wake a rule after it in the pass, so the rules asleep are read again from the world it left.
   private static pass(host: TickHost, rules: readonly WorldRule[], again: boolean,
     { happenings, began }: { happenings: Happening[]; began: World }) {
-    let world = host.world, wakes = RuleWakes.of(world.module), asleep = wakes.asleep(world), due = this.due(world);
+    let world = host.world, wakes = RuleWakes.of(world.module), asleep = wakes.asleep(world);
     for (const rule of this.passed(rules, again)) {
-      if (!this.afresh && wakes.sleeps(asleep, rule) && !due.has(rule)) { this.oracle?.(rule, world, 'asleep'); continue; }
+      if (!this.afresh && wakes.sleeps(asleep, rule) && !this.due(rule, world)) {
+        this.oracle?.(rule, world, 'asleep'); continue;
+      }
       this.fire(host, rule, happenings, { began });
       if (host.world === world) { continue; }
-      world = host.world; wakes = RuleWakes.of(world.module); asleep = wakes.asleep(world); due = this.due(world);
+      world = host.world; wakes = RuleWakes.of(world.module); asleep = wakes.asleep(world);
     }
   }
   // The rules a pass asks, in their order: the upkeep and the late again, else all but the late; picked out once a
@@ -447,12 +449,12 @@ export class CampaignTick {
     if (!timers) { timers = new Set(); this.timed.set(module, timers); }
     return timers;
   }
-  private static due(world: World): Set<WorldRule> {
-    const due = new Set<WorldRule>();
-    for (const rule of this.timed.get(world.module) ?? []) {
-      if (RuleTimers.due(this.idle.get(rule)?.timer, world)) { due.add(rule); }
-    }
-    return due;
+  // Whether a rule asleep is come to its reading of the clock, asked of it alone as the pass meets it (OR-4881: the
+  // module's every rule held to the clock had been read again after every write a watch made, 1,565 times over the
+  // golden walk's legs, a hundred readings each, to answer for the few rules asleep there).
+  private static due(rule: WorldRule, world: World): boolean {
+    const timed = this.timed.get(world.module);
+    return !!timed?.has(rule) && RuleTimers.due(this.idle.get(rule)?.timer, world);
   }
   private static found(rule: WorldRule, world: World): [Change[], Record<string, string>][] {
     if (!World.variables(rule.when)) { return world.test(rule.when) ? [[rule.effects, {}]] : []; }
