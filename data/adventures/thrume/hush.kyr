@@ -13,6 +13,7 @@ Module thrume "Thrume" {
   Place lull_hall "the hall of House Lull" is room within lull_house at 2, 2.
   Place pallor_hall "the hall of House Pallor" is room within pallor_house at 0, 2.
   Place library_hall "the Silent Library" is room within grey_library at 0, 0.
+  Initially Assert library(library_hall).
   Place choir "the Choir" is room within hushc at 2, 1.
   Place spire_foot "the foot of the spire" is room within spire at 1, 0.
   Place spire_top "the Abbess's room" is room within spire at 2, 0.

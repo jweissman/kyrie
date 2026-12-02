@@ -21,7 +21,8 @@ const world = (start: string, extra = '') => `
   ${extra}`;
 const inner = ['fire', 'air', 'earth', 'water', 'positive', 'negative'];
 const canon = ['imbar', ...inner.map(p => `inner_${p}_threshold`)];
-const ama: CreatureGenerationContext = { name: 'Ama', raceId: 'human', classId: 'warrior', level: 3 };
+// Her map of the land carried, so that none is drawn at her level in the hour a law is told over (OR-7281).
+const ama: CreatureGenerationContext = { name: 'Ama', raceId: 'human', classId: 'warrior', level: 3, gear: ['map'] };
 // A conjurer of the thirteenth level, who can cast a seventh-level spell and knows Plane Shift.
 const ysabel: CreatureGenerationContext = { name: 'Ysabel', raceId: 'human', classId: 'mage', level: 13,
   traits: ['conjurer'] };

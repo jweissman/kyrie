@@ -24,6 +24,8 @@ Module unquiet_tower "The unquiet tower" {
   Place stable "the old stable" is room within ward at 2, 0.
   Place hall "the tower hall" is room within inside at 1, 0.
   Place library "the library" is room within upper at 1, 0.
+  // Books kept to be read: the encyclopedia earned, and the country's map to be copied out (belongings.kyr's copy_map).
+  Initially Assert library(library).
   Place study "the study at the top" is room within top at 1, 0.
   Place roof "the tower roof" is room within leads at 1, 0.
   Place ossuary "the bone store" is room within under at 0, 0.

@@ -340,4 +340,33 @@ Module belongings "What the company carries" {
     Time 6.
     Result "{mentor} spends an hour drilling {student} in {lesson}.".
   }
+  // The map of the land, earned by an ordinary act (the owner, 2 December: "you could earn a map quickly hopefully: l. 3
+  // should probably just come with one, or you could visit a surveyor, or a library"). Each puts a map of the land in
+  // the company's hands, and a map carried is what earns the world map (Earned; CreatureFacts): a way across the hex is
+  // the map's alone. mapHad: the company has had one so, and is not given another.
+  Relation mapHad(group). Relation drawsMaps(group).
+  // Bought of one who draws them (the first town's surveyor: src/world/surveyors.ts).
+  Action buy_survey(actor: group, maker: group, site: place) "Buy a map of the country from {maker}" {
+    Time 2 minutes.
+    Description "A map of the land round about, its roads and landmarks, drawn by one who walks them: five coin.".
+    Requires able(actor) and company(actor) and at(actor, site) and able(maker) and at(maker, site)
+      and drawsMaps(maker) and distinct(actor, maker) and quantity(actor, gold) >= 5 and not mapHad(actor).
+    On success { Decrease quantity(actor, gold) by 5. Increase quantity(maker, gold) by 5. Give map to actor. Assert mapHad(actor). }
+    Result "{maker} unrolls a sheet across the table and inks in the roads and the landmarks while you watch, then rolls it up and ties it for you.".
+  }
+  // Copied out where books are kept (a library: what has stood in one has the encyclopedia too).
+  Action copy_map(actor: group, site: place) "Copy out the map of the country kept here" {
+    Time 6.
+    Description "The country's roads and landmarks, traced from the map kept among the books.".
+    Requires able(actor) and company(actor) and at(actor, site) and library(site) and not benighted(actor) and not mapHad(actor).
+    On success { Give map to actor. Assert mapHad(actor). }
+    Result "You spend an hour over the map kept among the books, and trace its roads and landmarks onto a sheet of your own.".
+  }
+  // Drawn by one's own hand, once any of the company has come to the third level: by then they have walked and been
+  // told enough of the country round about to set it down (knowledge is the character's: the reference game's ruling).
+  // Said by the map coming into the company's hands (Consequences.hand), not by words of its own, so that it breaks
+  // off no wait or rest it falls in.
+  Rule drawn_map when company(?c) and memberOf(?m, ?c) and levelOf(?m) >= 3 and not mapHad(?c) and not holding(?c, map) {
+    Give map to ?c. Assert mapHad(?c).
+  }
 }

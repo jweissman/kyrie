@@ -18,7 +18,7 @@
       "needs": "lastSlept, weary, nextMeal, hungry: a rest eats and sleeps"
     },
     "belongings": {
-      "care": "ability: a lesson bought (canTrain, teaches, learned)",
+      "care": "ability: a lesson bought (canTrain, teaches, learned); levelOf: a map drawn at the third level",
       "needs": "nextMeal, hungry: food eaten",
       "dominion": "keeps: whose a thing given, sold or bought is"
     },
