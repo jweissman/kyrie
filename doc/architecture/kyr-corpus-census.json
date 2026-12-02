@@ -1,0 +1,1573 @@
+{
+ "modules": 982,
+ "refused": [
+  "data/adventures/gosses-company/voices.kyr",
+  "data/adventures/low-water/halm.kyr",
+  "data/adventures/skeel/keeper.kyr",
+  "data/adventures/the-dorothea/night.kyr",
+  "data/adventures/the-dorothea/skerrow.kyr",
+  "data/adventures/the-grand-tour/remainder.kyr",
+  "data/adventures/the-long-man/charter.kyr",
+  "data/adventures/the-long-man/dale.kyr",
+  "data/adventures/what-tessary-owes/people.kyr",
+  "data/origins/debt/origin.kyr",
+  "data/origins/lost/origin.kyr",
+  "data/origins/map/origin.kyr",
+  "data/origins/order/origin.kyr",
+  "data/origins/wanderer/origin.kyr"
+ ],
+ "forms": {
+  "all": {
+   "decls": 50382,
+   "lines": 118452,
+   "prose": 7490690,
+   "machinery": 4381878
+  },
+  "byForm": {
+   "Action": {
+    "decls": 3178,
+    "lines": 25365,
+    "prose": 1362037,
+    "machinery": 956192
+   },
+   "Topic": {
+    "decls": 4993,
+    "lines": 20321,
+    "prose": 2061969,
+    "machinery": 599981
+   },
+   "Rule": {
+    "decls": 7204,
+    "lines": 14628,
+    "prose": 816414,
+    "machinery": 1068262
+   },
+   "Person": {
+    "decls": 1550,
+    "lines": 8215,
+    "prose": 523732,
+    "machinery": 178261
+   },
+   "Observe": {
+    "decls": 6163,
+    "lines": 8209,
+    "prose": 1238238,
+    "machinery": 396255
+   },
+   "Relation": {
+    "decls": 6949,
+    "lines": 7819,
+    "prose": 0,
+    "machinery": 186258
+   },
+   "Spec": {
+    "decls": 429,
+    "lines": 3570,
+    "prose": 91011,
+    "machinery": 77785
+   },
+   "Place": {
+    "decls": 3242,
+    "lines": 3484,
+    "prose": 58110,
+    "machinery": 135658
+   },
+   "Thing": {
+    "decls": 698,
+    "lines": 3423,
+    "prose": 193870,
+    "machinery": 61789
+   },
+   "Initially": {
+    "decls": 2906,
+    "lines": 3274,
+    "prose": 0,
+    "machinery": 111666
+   },
+   "Discovery": {
+    "decls": 2187,
+    "lines": 3005,
+    "prose": 351385,
+    "machinery": 55124
+   },
+   "Module": {
+    "decls": 968,
+    "lines": 2957,
+    "prose": 17477,
+    "machinery": 14299
+   },
+   "Passage": {
+    "decls": 2162,
+    "lines": 2620,
+    "prose": 63252,
+    "machinery": 141950
+   },
+   "Entity": {
+    "decls": 1886,
+    "lines": 2294,
+    "prose": 73961,
+    "machinery": 44574
+   },
+   "Measure": {
+    "decls": 1053,
+    "lines": 1201,
+    "prose": 0,
+    "machinery": 24729
+   },
+   "Query": {
+    "decls": 780,
+    "lines": 1115,
+    "prose": 0,
+    "machinery": 61310
+   },
+   "Milestone": {
+    "decls": 806,
+    "lines": 972,
+    "prose": 28427,
+    "machinery": 45594
+   },
+   "Kind": {
+    "decls": 666,
+    "lines": 841,
+    "prose": 96195,
+    "machinery": 28006
+   },
+   "Description": {
+    "decls": 257,
+    "lines": 774,
+    "prose": 49994,
+    "machinery": 3084
+   },
+   "Item": {
+    "decls": 581,
+    "lines": 706,
+    "prose": 14053,
+    "machinery": 25823
+   },
+   "During": {
+    "decls": 16,
+    "lines": 534,
+    "prose": 38930,
+    "machinery": 21125
+   },
+   "Event": {
+    "decls": 243,
+    "lines": 511,
+    "prose": 76538,
+    "machinery": 32493
+   },
+   "Ending": {
+    "decls": 396,
+    "lines": 504,
+    "prose": 187920,
+    "machinery": 28556
+   },
+   "Objective": {
+    "decls": 283,
+    "lines": 401,
+    "prose": 27000,
+    "machinery": 27050
+   },
+   "Use": {
+    "decls": 134,
+    "lines": 376,
+    "prose": 44372,
+    "machinery": 8131
+   },
+   "Stage": {
+    "decls": 17,
+    "lines": 299,
+    "prose": 15127,
+    "machinery": 5194
+   },
+   "Chapter": {
+    "decls": 166,
+    "lines": 218,
+    "prose": 29689,
+    "machinery": 9687
+   },
+   "Hazard": {
+    "decls": 179,
+    "lines": 216,
+    "prose": 3870,
+    "machinery": 14250
+   },
+   "Goal": {
+    "decls": 86,
+    "lines": 163,
+    "prose": 0,
+    "machinery": 1657
+   },
+   "Species": {
+    "decls": 63,
+    "lines": 74,
+    "prose": 11339,
+    "machinery": 3447
+   },
+   "Occasion": {
+    "decls": 10,
+    "lines": 67,
+    "prose": 8422,
+    "machinery": 2221
+   },
+   "Promise": {
+    "decls": 17,
+    "lines": 56,
+    "prose": 3735,
+    "machinery": 2357
+   },
+   "Situation": {
+    "decls": 5,
+    "lines": 56,
+    "prose": 1543,
+    "machinery": 2092
+   },
+   "Route": {
+    "decls": 14,
+    "lines": 55,
+    "prose": 579,
+    "machinery": 1570
+   },
+   "Company": {
+    "decls": 52,
+    "lines": 53,
+    "prose": 300,
+    "machinery": 1351
+   },
+   "Pursuit": {
+    "decls": 31,
+    "lines": 45,
+    "prose": 764,
+    "machinery": 3302
+   },
+   "Verb": {
+    "decls": 7,
+    "lines": 16,
+    "prose": 179,
+    "machinery": 529
+   },
+   "Opening": {
+    "decls": 5,
+    "lines": 15,
+    "prose": 258,
+    "machinery": 266
+   }
+  },
+  "byFamily": {
+   "adventures": {
+    "decls": 40903,
+    "lines": 97578,
+    "prose": 6471901,
+    "machinery": 3603979
+   },
+   "goings-on": {
+    "decls": 3933,
+    "lines": 9011,
+    "prose": 525159,
+    "machinery": 364122
+   },
+   "situations": {
+    "decls": 3163,
+    "lines": 6945,
+    "prose": 405840,
+    "machinery": 259461
+   },
+   "rules": {
+    "decls": 1283,
+    "lines": 2825,
+    "prose": 22175,
+    "machinery": 91230
+   },
+   "kits": {
+    "decls": 480,
+    "lines": 1137,
+    "prose": 34918,
+    "machinery": 35186
+   },
+   "imbar": {
+    "decls": 278,
+    "lines": 360,
+    "prose": 13060,
+    "machinery": 12024
+   },
+   "openings": {
+    "decls": 75,
+    "lines": 206,
+    "prose": 7261,
+    "machinery": 5252
+   },
+   "origins": {
+    "decls": 130,
+    "lines": 188,
+    "prose": 7272,
+    "machinery": 4675
+   },
+   "standing": {
+    "decls": 66,
+    "lines": 113,
+    "prose": 1984,
+    "machinery": 4007
+   },
+   "assembly": {
+    "decls": 48,
+    "lines": 65,
+    "prose": 246,
+    "machinery": 1203
+   },
+   "sites": {
+    "decls": 23,
+    "lines": 24,
+    "prose": 874,
+    "machinery": 739
+   }
+  },
+  "topOwners": {
+   "adventures/book-of-faces": {
+    "decls": 4674,
+    "lines": 12713,
+    "prose": 1011815,
+    "machinery": 507986
+   },
+   "adventures/quittance": {
+    "decls": 2650,
+    "lines": 8479,
+    "prose": 474249,
+    "machinery": 282589
+   },
+   "adventures/gosses-company": {
+    "decls": 2843,
+    "lines": 6801,
+    "prose": 434300,
+    "machinery": 274482
+   },
+   "goings-on/circus": {
+    "decls": 2464,
+    "lines": 5669,
+    "prose": 379485,
+    "machinery": 241519
+   },
+   "adventures/tallow": {
+    "decls": 1754,
+    "lines": 4615,
+    "prose": 132979,
+    "machinery": 185948
+   },
+   "adventures/parliament-of-books": {
+    "decls": 1962,
+    "lines": 4142,
+    "prose": 368212,
+    "machinery": 150195
+   },
+   "adventures/liberty-of-the-ice": {
+    "decls": 1467,
+    "lines": 3605,
+    "prose": 230054,
+    "machinery": 141273
+   },
+   "adventures/the-grand-tour": {
+    "decls": 1477,
+    "lines": 3428,
+    "prose": 265273,
+    "machinery": 133433
+   },
+   "adventures/low-water": {
+    "decls": 1429,
+    "lines": 3183,
+    "prose": 261237,
+    "machinery": 116150
+   },
+   "adventures/wrayford": {
+    "decls": 1317,
+    "lines": 3056,
+    "prose": 199774,
+    "machinery": 119078
+   },
+   "adventures/patient-star": {
+    "decls": 1588,
+    "lines": 3011,
+    "prose": 134826,
+    "machinery": 104385
+   },
+   "rules": {
+    "decls": 1283,
+    "lines": 2825,
+    "prose": 22175,
+    "machinery": 91230
+   },
+   "adventures/hessel": {
+    "decls": 1321,
+    "lines": 2742,
+    "prose": 180875,
+    "machinery": 120401
+   },
+   "adventures/winter-in-carth": {
+    "decls": 1201,
+    "lines": 2702,
+    "prose": 215869,
+    "machinery": 105493
+   },
+   "adventures/the-lull": {
+    "decls": 1172,
+    "lines": 2525,
+    "prose": 179165,
+    "machinery": 100112
+   },
+   "adventures/let-one-remember": {
+    "decls": 1202,
+    "lines": 2458,
+    "prose": 166001,
+    "machinery": 83756
+   },
+   "adventures/the-dorothea": {
+    "decls": 905,
+    "lines": 2382,
+    "prose": 159884,
+    "machinery": 78153
+   },
+   "adventures/hollins": {
+    "decls": 1065,
+    "lines": 2337,
+    "prose": 198726,
+    "machinery": 87343
+   },
+   "adventures/what-tessary-owes": {
+    "decls": 1034,
+    "lines": 2167,
+    "prose": 152344,
+    "machinery": 86383
+   },
+   "adventures/quiet-in-the-sky": {
+    "decls": 972,
+    "lines": 2154,
+    "prose": 176165,
+    "machinery": 81491
+   },
+   "adventures/half-the-hive": {
+    "decls": 1008,
+    "lines": 2141,
+    "prose": 174841,
+    "machinery": 82798
+   },
+   "adventures/muster": {
+    "decls": 978,
+    "lines": 2103,
+    "prose": 128017,
+    "machinery": 71650
+   },
+   "adventures/skeel": {
+    "decls": 867,
+    "lines": 2040,
+    "prose": 148017,
+    "machinery": 74893
+   },
+   "adventures/thrume": {
+    "decls": 746,
+    "lines": 1510,
+    "prose": 94974,
+    "machinery": 47802
+   },
+   "situations/silent-lord": {
+    "decls": 616,
+    "lines": 1398,
+    "prose": 83591,
+    "machinery": 49980
+   }
+  },
+  "owners": 105
+ },
+ "idioms": {
+  "consume/guarded-quantity": {
+   "count": 76,
+   "owners": 14,
+   "lines": 617,
+   "clauses": 152,
+   "examples": [
+    "data/adventures/book-of-faces/cisterns.kyr:348",
+    "data/adventures/book-of-faces/drip.kyr:489",
+    "data/adventures/book-of-faces/monk.kyr:303"
+   ]
+  },
+  "consume/unguarded-quantity": {
+   "count": 12,
+   "owners": 5,
+   "lines": 75,
+   "clauses": 12,
+   "examples": [
+    "data/adventures/gosses-company/town.kyr:185",
+    "data/adventures/muster/quests.kyr:108",
+    "data/adventures/muster/road.kyr:139"
+   ]
+  },
+  "knowledge/gated-action": {
+   "count": 647,
+   "owners": 58,
+   "lines": 5548,
+   "clauses": 723,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:133",
+    "data/adventures/book-of-faces/chapel.kyr:128",
+    "data/adventures/book-of-faces/cleric.kyr:136"
+   ]
+  },
+  "knowledge/gated-objective": {
+   "count": 155,
+   "owners": 44,
+   "lines": 233,
+   "clauses": 171,
+   "examples": [
+    "data/adventures/cleave/birth.kyr:35",
+    "data/adventures/dryfleet/folk.kyr:114",
+    "data/adventures/gosses-company/verdict.kyr:232"
+   ]
+  },
+  "knowledge/gated-observation": {
+   "count": 117,
+   "owners": 39,
+   "lines": 229,
+   "clauses": 133,
+   "examples": [
+    "data/adventures/book-of-faces/chapel.kyr:25",
+    "data/adventures/book-of-faces/cisterns.kyr:73",
+    "data/adventures/book-of-faces/maskers.kyr:31"
+   ]
+  },
+  "knowledge/gated-rule": {
+   "count": 167,
+   "owners": 34,
+   "lines": 356,
+   "clauses": 241,
+   "examples": [
+    "data/adventures/book-of-faces/aftermath.kyr:6",
+    "data/adventures/book-of-faces/bard.kyr:622",
+    "data/adventures/book-of-faces/chapel.kyr:233"
+   ]
+  },
+  "knowledge/gated-topic": {
+   "count": 1344,
+   "owners": 69,
+   "lines": 5774,
+   "clauses": 1528,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:184",
+    "data/adventures/book-of-faces/chapel.kyr:90",
+    "data/adventures/book-of-faces/cisterns.kyr:372"
+   ]
+  },
+  "knowledge/not-yet-known-action": {
+   "count": 222,
+   "owners": 38,
+   "lines": 1823,
+   "clauses": 228,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:146",
+    "data/adventures/book-of-faces/body.kyr:21",
+    "data/adventures/book-of-faces/chapel.kyr:177"
+   ]
+  },
+  "knowledge/not-yet-known-objective": {
+   "count": 47,
+   "owners": 29,
+   "lines": 62,
+   "clauses": 52,
+   "examples": [
+    "data/adventures/cleave/birth.kyr:35",
+    "data/adventures/dryfleet/folk.kyr:114",
+    "data/adventures/gosses-company/verdict.kyr:237"
+   ]
+  },
+  "knowledge/not-yet-known-observation": {
+   "count": 258,
+   "owners": 50,
+   "lines": 344,
+   "clauses": 263,
+   "examples": [
+    "data/adventures/book-of-faces/chapel.kyr:167",
+    "data/adventures/book-of-faces/cisterns.kyr:249",
+    "data/adventures/book-of-faces/maskers.kyr:23"
+   ]
+  },
+  "knowledge/not-yet-known-rule": {
+   "count": 168,
+   "owners": 35,
+   "lines": 381,
+   "clauses": 169,
+   "examples": [
+    "data/adventures/book-of-faces/aftermath.kyr:8",
+    "data/adventures/book-of-faces/chapel.kyr:233",
+    "data/adventures/book-of-faces/cisterns.kyr:99"
+   ]
+  },
+  "knowledge/not-yet-known-topic": {
+   "count": 182,
+   "owners": 46,
+   "lines": 755,
+   "clauses": 187,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:188",
+    "data/adventures/book-of-faces/chapel.kyr:240",
+    "data/adventures/book-of-faces/cisterns.kyr:394"
+   ]
+  },
+  "knowledge/taught-by-assert-action": {
+   "count": 418,
+   "owners": 49,
+   "lines": 3458,
+   "clauses": 519,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:146",
+    "data/adventures/book-of-faces/body.kyr:21",
+    "data/adventures/book-of-faces/chapel.kyr:128"
+   ]
+  },
+  "knowledge/taught-by-assert-topic": {
+   "count": 1612,
+   "owners": 74,
+   "lines": 6878,
+   "clauses": 1779,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:180",
+    "data/adventures/book-of-faces/chapel.kyr:85",
+    "data/adventures/book-of-faces/cisterns.kyr:372"
+   ]
+  },
+  "meter/phase-counter": {
+   "count": 89,
+   "owners": 26,
+   "lines": 677,
+   "clauses": 1384,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:793",
+    "data/adventures/book-of-faces/chapel.kyr:290",
+    "data/adventures/book-of-faces/cleric.kyr:94"
+   ]
+  },
+  "meter/threshold": {
+   "count": 420,
+   "owners": 53,
+   "lines": 2254,
+   "clauses": 3462,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:171",
+    "data/adventures/book-of-faces/cisterns.kyr:348",
+    "data/adventures/book-of-faces/cleric.kyr:79"
+   ]
+  },
+  "once-latch/action/language-once": {
+   "count": 1,
+   "owners": 1,
+   "lines": 18,
+   "clauses": 0,
+   "examples": [
+    "data/rules/inhabitants.kyr:171"
+   ]
+  },
+  "once-latch/action/pure": {
+   "count": 589,
+   "owners": 55,
+   "lines": 5407,
+   "clauses": 1178,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:171",
+    "data/adventures/book-of-faces/body.kyr:46",
+    "data/adventures/book-of-faces/chapel.kyr:245"
+   ]
+  },
+  "once-latch/action/read-elsewhere": {
+   "count": 1783,
+   "owners": 70,
+   "lines": 15094,
+   "clauses": 3566,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:223",
+    "data/adventures/book-of-faces/chapel.kyr:128",
+    "data/adventures/book-of-faces/cisterns.kyr:336"
+   ]
+  },
+  "once-latch/action/until-known": {
+   "count": 199,
+   "owners": 33,
+   "lines": 1625,
+   "clauses": 398,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:146",
+    "data/adventures/book-of-faces/body.kyr:21",
+    "data/adventures/book-of-faces/chapel.kyr:177"
+   ]
+  },
+  "once-latch/its-own-memory": {
+   "count": 2021,
+   "owners": 83,
+   "lines": 9740,
+   "clauses": 6063,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:223",
+    "data/adventures/book-of-faces/body.kyr:16",
+    "data/adventures/book-of-faces/chapel.kyr:128"
+   ]
+  },
+  "once-latch/rule/language-once": {
+   "count": 1548,
+   "owners": 73,
+   "lines": 2606,
+   "clauses": 0,
+   "examples": [
+    "data/adventures/book-of-faces/aftermath.kyr:6",
+    "data/adventures/book-of-faces/bard.kyr:123",
+    "data/adventures/book-of-faces/chapel.kyr:349"
+   ]
+  },
+  "once-latch/rule/pure": {
+   "count": 409,
+   "owners": 58,
+   "lines": 996,
+   "clauses": 818,
+   "examples": [
+    "data/adventures/book-of-faces/cisterns.kyr:99",
+    "data/adventures/book-of-faces/cleric.kyr:347",
+    "data/adventures/book-of-faces/clock.kyr:41"
+   ]
+  },
+  "once-latch/rule/read-elsewhere": {
+   "count": 3227,
+   "owners": 77,
+   "lines": 7604,
+   "clauses": 6454,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:123",
+    "data/adventures/book-of-faces/body.kyr:16",
+    "data/adventures/book-of-faces/chapel.kyr:273"
+   ]
+  },
+  "once-latch/told-words": {
+   "count": 945,
+   "owners": 47,
+   "lines": 2485,
+   "clauses": 1890,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:337",
+    "data/adventures/book-of-faces/cisterns.kyr:431",
+    "data/adventures/book-of-faces/cleric.kyr:331"
+   ]
+  },
+  "once-latch/topic/language-once": {
+   "count": 4630,
+   "owners": 81,
+   "lines": 18983,
+   "clauses": 0,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:166",
+    "data/adventures/book-of-faces/chapel.kyr:99",
+    "data/adventures/book-of-faces/cisterns.kyr:372"
+   ]
+  },
+  "once-latch/topic/pure": {
+   "count": 341,
+   "owners": 51,
+   "lines": 1583,
+   "clauses": 682,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:404",
+    "data/adventures/book-of-faces/cisterns.kyr:477",
+    "data/adventures/book-of-faces/commoner.kyr:304"
+   ]
+  },
+  "once-latch/topic/read-elsewhere": {
+   "count": 839,
+   "owners": 62,
+   "lines": 3673,
+   "clauses": 1678,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:231",
+    "data/adventures/book-of-faces/chapel.kyr:285",
+    "data/adventures/book-of-faces/cisterns.kyr:372"
+   ]
+  },
+  "once-latch/topic/until-known": {
+   "count": 119,
+   "owners": 33,
+   "lines": 526,
+   "clauses": 238,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:188",
+    "data/adventures/book-of-faces/chapel.kyr:240",
+    "data/adventures/book-of-faces/cisterns.kyr:394"
+   ]
+  },
+  "phase-ladder/3": {
+   "count": 253,
+   "owners": 36,
+   "lines": 1283,
+   "clauses": 2277,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:419",
+    "data/adventures/book-of-faces/counting.kyr:591",
+    "data/adventures/book-of-faces/drip.kyr:225"
+   ]
+  },
+  "phase-ladder/4-or-more": {
+   "count": 152,
+   "owners": 32,
+   "lines": 724,
+   "clauses": 2184,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:341",
+    "data/adventures/book-of-faces/cisterns.kyr:435",
+    "data/adventures/book-of-faces/drip.kyr:569"
+   ]
+  },
+  "presence/person-here-action": {
+   "count": 1185,
+   "owners": 69,
+   "lines": 9799,
+   "clauses": 1821,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:133",
+    "data/adventures/book-of-faces/chapel.kyr:128",
+    "data/adventures/book-of-faces/cisterns.kyr:156"
+   ]
+  },
+  "presence/person-here-objective": {
+   "count": 1,
+   "owners": 1,
+   "lines": 2,
+   "clauses": 1,
+   "examples": [
+    "data/adventures/quittance/q_forger.kyr:178"
+   ]
+  },
+  "presence/person-here-observation": {
+   "count": 285,
+   "owners": 43,
+   "lines": 465,
+   "clauses": 288,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:318",
+    "data/adventures/book-of-faces/chapel.kyr:66",
+    "data/adventures/book-of-faces/commoner.kyr:109"
+   ]
+  },
+  "presence/person-here-rule": {
+   "count": 550,
+   "owners": 56,
+   "lines": 1416,
+   "clauses": 597,
+   "examples": [
+    "data/adventures/book-of-faces/cisterns.kyr:377",
+    "data/adventures/book-of-faces/cleric.kyr:70",
+    "data/adventures/book-of-faces/counting.kyr:627"
+   ]
+  },
+  "presence/rule-place-in-condition": {
+   "count": 405,
+   "owners": 54,
+   "lines": 994,
+   "clauses": 405,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:966",
+    "data/adventures/book-of-faces/cisterns.kyr:96",
+    "data/adventures/book-of-faces/counting.kyr:627"
+   ]
+  },
+  "price/gold-from-one-purse-to-another": {
+   "count": 168,
+   "owners": 34,
+   "lines": 1260,
+   "clauses": 336,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:133",
+    "data/adventures/book-of-faces/cisterns.kyr:520",
+    "data/adventures/book-of-faces/drip.kyr:337"
+   ]
+  },
+  "price/guarded-gold": {
+   "count": 323,
+   "owners": 54,
+   "lines": 2381,
+   "clauses": 646,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:133",
+    "data/adventures/book-of-faces/chapel.kyr:375",
+    "data/adventures/book-of-faces/cisterns.kyr:362"
+   ]
+  },
+  "price/unguarded-gold": {
+   "count": 54,
+   "owners": 23,
+   "lines": 276,
+   "clauses": 54,
+   "examples": [
+    "data/adventures/book-of-faces/drip.kyr:352",
+    "data/adventures/book-of-faces/warrior.kyr:560",
+    "data/adventures/eelbell/foundry.kyr:74"
+   ]
+  },
+  "schedule/clock-and-state-query": {
+   "count": 109,
+   "owners": 21,
+   "lines": 158,
+   "clauses": 411,
+   "examples": [
+    "data/adventures/book-of-faces/cleric.kyr:46",
+    "data/adventures/book-of-faces/clock.kyr:26",
+    "data/adventures/book-of-faces/hill.kyr:273"
+   ]
+  },
+  "schedule/gated-action": {
+   "count": 249,
+   "owners": 29,
+   "lines": 2032,
+   "clauses": 357,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:793",
+    "data/adventures/book-of-faces/cleric.kyr:79",
+    "data/adventures/book-of-faces/commoner.kyr:154"
+   ]
+  },
+  "schedule/gated-objective": {
+   "count": 1,
+   "owners": 1,
+   "lines": 1,
+   "clauses": 1,
+   "examples": [
+    "data/situations/bound-howe/situation.kyr:645"
+   ]
+  },
+  "schedule/gated-observation": {
+   "count": 393,
+   "owners": 33,
+   "lines": 547,
+   "clauses": 576,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:25",
+    "data/adventures/book-of-faces/chapel.kyr:22",
+    "data/adventures/book-of-faces/cisterns.kyr:69"
+   ]
+  },
+  "schedule/gated-rule": {
+   "count": 2095,
+   "owners": 45,
+   "lines": 3517,
+   "clauses": 3115,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:71",
+    "data/adventures/book-of-faces/chapel.kyr:58",
+    "data/adventures/book-of-faces/cisterns.kyr:43"
+   ]
+  },
+  "schedule/gated-topic": {
+   "count": 64,
+   "owners": 14,
+   "lines": 248,
+   "clauses": 79,
+   "examples": [
+    "data/adventures/book-of-faces/cleric.kyr:36",
+    "data/adventures/book-of-faces/drip.kyr:549",
+    "data/adventures/book-of-faces/heronry.kyr:97"
+   ]
+  },
+  "schedule/inline-window": {
+   "count": 1074,
+   "owners": 42,
+   "lines": 2345,
+   "clauses": 2278,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:71",
+    "data/adventures/book-of-faces/chapel.kyr:58",
+    "data/adventures/book-of-faces/cisterns.kyr:43"
+   ]
+  },
+  "schedule/person-moved-by-the-clock": {
+   "count": 637,
+   "owners": 25,
+   "lines": 948,
+   "clauses": 1765,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:71",
+    "data/adventures/book-of-faces/chapel.kyr:58",
+    "data/adventures/book-of-faces/cleric.kyr:67"
+   ]
+  },
+  "schedule/window-query": {
+   "count": 100,
+   "owners": 24,
+   "lines": 156,
+   "clauses": 227,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:22",
+    "data/adventures/book-of-faces/cleric.kyr:45",
+    "data/adventures/book-of-faces/clock.kyr:8"
+   ]
+  },
+  "state-machine/own-relation/hand": {
+   "count": 2,
+   "owners": 2,
+   "lines": 5,
+   "clauses": 12,
+   "examples": [
+    "data/adventures/muster/companions.kyr:171",
+    "data/adventures/the-lull/linger.kyr:143"
+   ]
+  },
+  "state-machine/own-relation/values-set-without-steps": {
+   "count": 489,
+   "owners": 66,
+   "lines": 2315,
+   "clauses": 489,
+   "examples": [
+    "data/adventures/book-of-faces/bard.kyr:0",
+    "data/adventures/book-of-faces/chapel.kyr:85",
+    "data/adventures/book-of-faces/cisterns.kyr:228"
+   ]
+  },
+  "state-machine/state/hand": {
+   "count": 155,
+   "owners": 46,
+   "lines": 696,
+   "clauses": 967,
+   "examples": [
+    "data/adventures/book-of-faces/cisterns.kyr:43",
+    "data/adventures/book-of-faces/heronry.kyr:90",
+    "data/adventures/book-of-faces/registry.kyr:39"
+   ]
+  },
+  "state-machine/state/values-set-without-steps": {
+   "count": 25,
+   "owners": 10,
+   "lines": 152,
+   "clauses": 25,
+   "examples": [
+    "data/adventures/gosses-company/act3.kyr:21",
+    "data/adventures/low-water/rim.kyr:34",
+    "data/adventures/low-water/undercroft.kyr:202"
+   ]
+  }
+ },
+ "machines": {
+  "meters": {
+   "regard": {
+    "modules": 12,
+    "owners": 2,
+    "writes": 97,
+    "thresholds": 36,
+    "example": "data/adventures/quittance/q_pennymutual.kyr:87"
+   },
+   "phases:scene": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 11,
+    "thresholds": 113,
+    "example": "data/adventures/gosses-company/night.kyr:136"
+   },
+   "shelf": {
+    "modules": 24,
+    "owners": 19,
+    "writes": 45,
+    "thresholds": 45,
+    "example": "data/adventures/book-of-faces/hill.kyr:450"
+   },
+   "temper": {
+    "modules": 4,
+    "owners": 3,
+    "writes": 59,
+    "thresholds": 25,
+    "example": "data/adventures/eelbell/foundry.kyr:56"
+   },
+   "phases:at_leg": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 40,
+    "thresholds": 41,
+    "example": "data/situations/walk/people.kyr:47"
+   },
+   "arc": {
+    "modules": 6,
+    "owners": 1,
+    "writes": 17,
+    "thresholds": 54,
+    "example": "data/adventures/quittance/hearing.kyr:50"
+   },
+   "phases:cl_stage": {
+    "modules": 2,
+    "owners": 2,
+    "writes": 25,
+    "thresholds": 43,
+    "example": "data/adventures/book-of-faces/cleric.kyr:94"
+   },
+   "phases:supperBeat": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 8,
+    "thresholds": 52,
+    "example": "data/adventures/gosses-company/supper.kyr:26"
+   },
+   "rival_step": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 13,
+    "thresholds": 43,
+    "example": "data/situations/bound-howe/rival.kyr:166"
+   },
+   "phases:flight": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 7,
+    "thresholds": 46,
+    "example": "data/adventures/ombry/moths.kyr:77"
+   },
+   "phases:an_status": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 13,
+    "thresholds": 40,
+    "example": "data/adventures/quittance/q_annuitant.kyr:97"
+   },
+   "secondTone": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 22,
+    "thresholds": 25,
+    "example": "data/adventures/low-water/undercroft.kyr:123"
+   },
+   "phases:firstTone": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 22,
+    "thresholds": 23,
+    "example": "data/adventures/low-water/undercroft.kyr:121"
+   },
+   "phases:sceneV": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 1,
+    "thresholds": 43,
+    "example": "data/adventures/gosses-company/act5.kyr:52"
+   },
+   "rivalStage": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 8,
+    "thresholds": 36,
+    "example": "data/situations/arcology/rivals.kyr:40"
+   },
+   "phases:leg": {
+    "modules": 2,
+    "owners": 2,
+    "writes": 9,
+    "thresholds": 31,
+    "example": "data/adventures/let-one-remember/act4_voyage.kyr:32"
+   },
+   "credence": {
+    "modules": 3,
+    "owners": 2,
+    "writes": 29,
+    "thresholds": 9,
+    "example": "data/adventures/low-water/council.kyr:15"
+   },
+   "level": {
+    "modules": 2,
+    "owners": 1,
+    "writes": 20,
+    "thresholds": 18,
+    "example": "data/adventures/low-water/dyers.kyr:84"
+   },
+   "phases:act": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 2,
+    "thresholds": 36,
+    "example": "data/goings-on/circus/show.kyr:39"
+   },
+   "hum": {
+    "modules": 3,
+    "owners": 2,
+    "writes": 20,
+    "thresholds": 15,
+    "example": "data/adventures/eelbell/foundry.kyr:217"
+   },
+   "approach": {
+    "modules": 4,
+    "owners": 1,
+    "writes": 11,
+    "thresholds": 22,
+    "example": "data/adventures/low-water/auditor.kyr:7"
+   },
+   "ds_accord": {
+    "modules": 2,
+    "owners": 1,
+    "writes": 18,
+    "thresholds": 15,
+    "example": "data/adventures/quittance/depth.kyr:76"
+   },
+   "phases:ct_lacke_end": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 6,
+    "thresholds": 26,
+    "example": "data/adventures/book-of-faces/counting.kyr:166"
+   },
+   "tier": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 4,
+    "thresholds": 28,
+    "example": "data/adventures/hexworth/endings.kyr:27"
+   },
+   "phases:wk_pos": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 11,
+    "thresholds": 19,
+    "example": "data/adventures/quittance/q_wake.kyr:174"
+   },
+   "phases:bg_ruling": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 5,
+    "thresholds": 23,
+    "example": "data/adventures/quittance/q_barge.kyr:266"
+   },
+   "wk_cue": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 15,
+    "thresholds": 13,
+    "example": "data/adventures/quittance/q_wake.kyr:156"
+   },
+   "phases:given": {
+    "modules": 2,
+    "owners": 1,
+    "writes": 18,
+    "thresholds": 9,
+    "example": "data/adventures/ombry/moths.kyr:31"
+   },
+   "phases:masque": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 2,
+    "thresholds": 24,
+    "example": "data/goings-on/circus/revels.kyr:35"
+   },
+   "quality": {
+    "modules": 1,
+    "owners": 1,
+    "writes": 23,
+    "thresholds": 3,
+    "example": "data/goings-on/circus/show.kyr:39"
+   }
+  },
+  "meterNames": 413,
+  "disguise": {
+   "maskLifted": [
+    "adventures/book-of-faces"
+   ],
+   "unmaskTeaches": [
+    "adventures/book-of-faces"
+   ],
+   "said_hl_tarn_masked": [
+    "adventures/book-of-faces"
+   ],
+   "said_hl_tarn_night_masked": [
+    "adventures/book-of-faces"
+   ],
+   "said_mk_peck_mask": [
+    "adventures/book-of-faces"
+   ],
+   "mk_fate_mask_burned_once": [
+    "adventures/book-of-faces"
+   ],
+   "mk_fate_mask_buried_once": [
+    "adventures/book-of-faces"
+   ],
+   "mk_fate_mask_peck_once": [
+    "adventures/book-of-faces"
+   ],
+   "mk_fate_mask_pavane_once": [
+    "adventures/book-of-faces"
+   ],
+   "rv_thole_masked": [
+    "adventures/book-of-faces"
+   ],
+   "rv_news_thole_masked_once": [
+    "adventures/book-of-faces"
+   ],
+   "hobbGaveMask": [
+    "adventures/book-of-faces"
+   ],
+   "said_hobb_masked": [
+    "adventures/book-of-faces"
+   ],
+   "masked": [
+    "adventures/book-of-faces",
+    "adventures/winter-in-carth"
+   ],
+   "clemAsked": [
+    "adventures/gosses-company"
+   ],
+   "disguiseHad": [
+    "adventures/gosses-company"
+   ],
+   "maskersSeen": [
+    "adventures/gosses-company"
+   ],
+   "said_lore_brenna_mask": [
+    "adventures/half-the-hive"
+   ],
+   "jemAsked": [
+    "adventures/hessel"
+   ],
+   "aliasAmended": [
+    "adventures/quittance"
+   ],
+   "aliased": [
+    "adventures/quittance"
+   ],
+   "said_lore_hosken_mask": [
+    "adventures/skeel"
+   ],
+   "orrinTamAsked": [
+    "adventures/skerrow"
+   ],
+   "metMasked": [
+    "adventures/winter-in-carth"
+   ],
+   "said_masked_who": [
+    "adventures/winter-in-carth"
+   ],
+   "said_masked_carth": [
+    "adventures/winter-in-carth"
+   ],
+   "said_masked_hern_word": [
+    "adventures/winter-in-carth"
+   ],
+   "said_masked_verse": [
+    "adventures/winter-in-carth"
+   ],
+   "said_masked_save": [
+    "adventures/winter-in-carth"
+   ],
+   "said_masked_ring": [
+    "adventures/winter-in-carth"
+   ],
+   "disguised": [
+    "adventures/wrongboat"
+   ],
+   "unmasked": [
+    "situations/silent-lord"
+   ]
+  }
+ },
+ "leftovers": {
+  "declared": 8002,
+  "unread": 325,
+  "unreadOwners": [
+   [
+    "adventures/quittance",
+    37
+   ],
+   [
+    "adventures/book-of-faces",
+    28
+   ],
+   [
+    "adventures/the-grand-tour",
+    24
+   ],
+   [
+    "adventures/parliament-of-books",
+    22
+   ],
+   [
+    "adventures/hessel",
+    20
+   ],
+   [
+    "adventures/the-dorothea",
+    19
+   ],
+   [
+    "adventures/what-tessary-owes",
+    14
+   ],
+   [
+    "adventures/liberty-of-the-ice",
+    13
+   ],
+   [
+    "adventures/low-water",
+    12
+   ],
+   [
+    "adventures/wrayford",
+    12
+   ],
+   [
+    "goings-on/circus",
+    11
+   ],
+   [
+    "adventures/gosses-company",
+    8
+   ]
+  ],
+  "unreadExamples": [
+   "bd_flagged data/adventures/book-of-faces/bard.kyr:782",
+   "bfProvoked data/adventures/book-of-faces/count.kyr:2",
+   "dr_ferry_free data/adventures/book-of-faces/drip.kyr:53",
+   "dr_hal_will data/adventures/book-of-faces/drip.kyr:678",
+   "gt_peck_candle data/adventures/book-of-faces/gate.kyr:132",
+   "gt_peck_sealed data/adventures/book-of-faces/gate.kyr:135",
+   "gt_cast_asked data/adventures/book-of-faces/gate.kyr:293",
+   "hearingCalled data/adventures/book-of-faces/hearing.kyr:12",
+   "lackeSparedAtHearing data/adventures/book-of-faces/hearing.kyr:12",
+   "lcCosUmbrella data/adventures/book-of-faces/local.kyr:23",
+   "lcStrokesSaid data/adventures/book-of-faces/local.kyr:23",
+   "lcDemand data/adventures/book-of-faces/local.kyr:26"
+  ],
+  "rules": 8077,
+  "deadRules": 0,
+  "deadRuleLines": 0,
+  "deadRuleOwners": [],
+  "deadRuleExamples": []
+ },
+ "twins": {
+  "shapes": 13712,
+  "sharedByThreeOrMore": 19,
+  "unitsInShared": 193,
+  "linesInShared": 546,
+  "top": [
+   {
+    "shape": "topic when (((able($0) and (distinct($0,$1) and (at($0,$2) and ((able($1) and (not asleep($1) and (at($1,$2) and not unseen($1,$0)))) or (travelsWith($1,$0) and not (joinedAs($3,$1) and not awake($3))))))) and knows($0,$4)) and not said_seat_reflection()) do assert knows($0,$5); assert toldBy($0,$1,",
+    "count": 37,
+    "owners": 37,
+    "size": 7,
+    "example": "data/adventures/eelbell/people.kyr:3"
+   },
+   {
+    "shape": "action when (able($0) and (company($0) and (at($0,$1) and (at($0,$2) and (able($3) and (quantity($0,gold) >= n and not befell($4))))))) do decrease quantity($0,gold) n; assert befell($4); retract at($3,$2); retract at($5,$2)",
+    "count": 6,
+    "owners": 6,
+    "size": 6,
+    "example": "data/adventures/goingbank/count.kyr:52"
+   },
+   {
+    "shape": "action when (able($0) and (company($0) and (at($0,$1) and (at($0,$2) and (able($3) and (befell($4) and not befell($5))))))) do assert befell($5); retract at($3,$2); retract at($6,$2); increase quantity($0,gold) n",
+    "count": 6,
+    "owners": 6,
+    "size": 6,
+    "example": "data/adventures/goingbank/count.kyr:62"
+   },
+   {
+    "shape": "topic when ((able($0) and (distinct($0,$1) and (at($0,$2) and ((able($1) and (not asleep($1) and (at($1,$2) and not unseen($1,$0)))) or (travelsWith($1,$0) and not (joinedAs($3,$1) and not awake($3))))))) and true) do assert knows($0,$4); assert toldBy($0,$1,$4)",
+    "count": 14,
+    "owners": 7,
+    "size": 5,
+    "example": "data/adventures/half-the-hive/ivo.kyr:37"
+   },
+   {
+    "shape": "rule when (at($0,$1) and (not able($0) and ((not able($2) or routed($2)) and assails($2,party)))) do assert befell($3)",
+    "count": 6,
+    "owners": 6,
+    "size": 5,
+    "example": "data/adventures/goingbank/count.kyr:58"
+   },
+   {
+    "shape": "rule when (visitedNow($0) and not at(party,$0)) do retract visitedNow($0); assert visitedBefore($0)",
+    "count": 7,
+    "owners": 7,
+    "size": 4,
+    "example": "data/adventures/hessel/clock.kyr:51"
+   },
+   {
+    "shape": "rule when (hour(clock) == n and (not dawned($0) and watch(clock) >= n)) do increase dayN($0) n; assert dawned($0)",
+    "count": 5,
+    "owners": 5,
+    "size": 5,
+    "example": "data/adventures/hessel/clock.kyr:8"
+   },
+   {
+    "shape": "rule when ((day(clock) == n and hour(clock) >= n) and not chapterOpened($0)) do assert chapterOpened($0)",
+    "count": 23,
+    "owners": 6,
+    "size": 4,
+    "example": "data/adventures/book-of-faces/clock.kyr:30"
+   },
+   {
+    "shape": "rule when (hour(clock) >= n and (hour(clock) < n and not at($0,$1))) do assert at($0,$1)",
+    "count": 43,
+    "owners": 5,
+    "size": 4,
+    "example": "data/adventures/book-of-faces/bard.kyr:71"
+   },
+   {
+    "shape": "rule when (knows(party,$0) and (knows(party,$1) and (knows(party,$2) and not knows(party,$3)))) do ",
+    "count": 5,
+    "owners": 5,
+    "size": 4,
+    "example": "data/adventures/book-of-faces/local.kyr:765"
+   },
+   {
+    "shape": "rule when (hour(clock) >= n and (hour(clock) < n and at($0,$1))) do assert at($0,$2)",
+    "count": 5,
+    "owners": 4,
+    "size": 4,
+    "example": "data/adventures/half-the-hive/lark.kyr:46"
+   },
+   {
+    "shape": "rule when (day(clock) >= n and (hour(clock) >= n and state($0,$1))) do assert state($0,$2)",
+    "count": 4,
+    "owners": 3,
+    "size": 4,
+    "example": "data/adventures/book-of-faces/cisterns.kyr:53"
+   },
+   {
+    "shape": "rule when (following($0,party) and (at(party,$1) and not at($0,$1))) do assert at($0,$1)",
+    "count": 3,
+    "owners": 3,
+    "size": 4,
+    "example": "data/adventures/book-of-faces/clock.kyr:42"
+   },
+   {
+    "shape": "rule when (at($0,$1) and at($2,$3)) do retract at($2,$3); assert at($2,$1)",
+    "count": 3,
+    "owners": 3,
+    "size": 4,
+    "example": "data/adventures/goingbank/count.kyr:33"
+   },
+   {
+    "shape": "rule when ((hour(clock) >= n or hour(clock) < n) and at($0,$1)) do retract at($0,$1); assert at($0,$2)",
+    "count": 9,
+    "owners": 3,
+    "size": 4,
+    "example": "data/adventures/gosses-company/office.kyr:161"
+   },
+   {
+    "shape": "rule when (state($0,$1) and not concluded()) do assert reached($2); assert concluded()",
+    "count": 4,
+    "owners": 3,
+    "size": 4,
+    "example": "data/adventures/pitchpass/pass.kyr:85"
+   },
+   {
+    "shape": "rule when ((watch(clock) >= n and within(party,$0)) and not chapterOpened($1)) do assert chapterOpened($1)",
+    "count": 6,
+    "owners": 3,
+    "size": 4,
+    "example": "data/adventures/rejoinder/night.kyr:6"
+   },
+   {
+    "shape": "rule when (bringing($0,$1) and at($1,$2)) do retract bringing($0,$1); assert at($0,$2)",
+    "count": 4,
+    "owners": 3,
+    "size": 4,
+    "example": "data/situations/arcology/halls.kyr:0"
+   },
+   {
+    "shape": "rule when (at(party,$0) and (not benighted(party) and unlit($0))) do retract unlit($0)",
+    "count": 3,
+    "owners": 3,
+    "size": 4,
+    "example": "data/situations/hole/situation.kyr:40"
+   }
+  ]
+ }
+}

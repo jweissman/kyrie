@@ -1,0 +1,26 @@
+Module idioms "Each idiom of the corpus census once" {
+  Place yard "the yard" is room at 0, 0 outdoors.
+  Person mott "Mott" at yard { }
+  Relation rang(group). Relation opened(group). Relation sealed(group). Relation idle(group).
+  Measure warmth(group).
+  Query fairHours() means hour(clock) >= 9 and hour(clock) < 17.
+  Rule mott_day when hour(clock) >= 9 and hour(clock) < 17 and not at(mott, yard) { Assert at(mott, yard). }
+  Rule bell when at(party, yard) and not rang(party) says "A bell." { Assert rang(party). }
+  Action open_gate "Open the gate" at yard {
+    Requires at(mott, site) and rang(actor) and not opened(actor) and quantity(actor, gold) >= 2.
+    On success { Assert opened(actor). Decrease quantity(actor, gold) by 2. Increase warmth(actor) by 1. }
+  }
+  Action seal_gate "Seal it" at yard {
+    Requires opened(actor) and not sealed(actor).
+    On success { Assert sealed(actor). }
+  }
+  Rule warm when warmth(party) >= 1 and sealed(party) and fairHours() once says "Warm." { }
+  Thing sluice "the sluice" at yard {
+    State shut "It is shut.". State open "It is open.". State broken "It is broken.".
+  }
+  Initially Assert state(sluice, shut).
+  Rule sluice_opens when state(sluice, shut) and opened(party) { Assert state(sluice, open). }
+  Rule sluice_breaks when state(sluice, open) and hour(clock) >= 20 { Assert state(sluice, broken). }
+  Relation never_read(group).
+  Goal false.
+}
