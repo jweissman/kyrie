@@ -28,7 +28,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum\'s first hour', () => 
     // A laptop's windows, where a conversation's rows had stood under the painted page's foot (the owner, 29 November).
     { width: 1366, height: 650, touch: false }, { width: 1536, height: 730, touch: false }]) {
     it(`draws every page of it, none blank or left to the painted page, at ${size.width} by ${size.height}`, async () => {
-      const { page, errors } = await MonoBrowser.page(browser, size, { site, query: '?render=spectrum&opening',
+      const { page, errors } = await MonoBrowser.page(browser, size, { site, query: '?render=spectrum&opening&origin=kin',
         pointer: size.touch });
       const hour = new ZxHour(page, size.touch);
       await hour.begin();

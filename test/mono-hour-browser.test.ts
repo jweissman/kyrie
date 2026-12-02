@@ -30,7 +30,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the painted page\'s first minutes, 
   for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }, { width: 1366, height: 650 },
     { width: 1536, height: 730 }]) {
     it(`holds the four, moves nothing at a hover, numbers no row and keeps the words on solid ground, at ${size.width} by ${size.height}`, async () => {
-      const { page, errors } = await MonoBrowser.page(browser, size, { site, query: '?client=mono&opening' });
+      const { page, errors } = await MonoBrowser.page(browser, size, { site, query: '?client=mono&opening&origin=kin' });
       const hour = new MonoHour(page);
       await hour.begin();
       await hour.play(18);
