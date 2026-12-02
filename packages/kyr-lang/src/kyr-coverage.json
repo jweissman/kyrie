@@ -145,7 +145,7 @@
     "planning": {"tier": "host-only", "by": ["src/campaign/module-assembly.ts"]}
   },
   "Entity": {
-    "creatureId": {"tier": "host-only", "by": ["src/campaign/creature-facts.ts", "src/campaign/consequences.ts"]},
+    "creatureId": {"tier": "host-only", "by": ["src/campaign/declared-joined.ts", "src/campaign/consequences.ts"]},
     "id": {"tier": "reference", "by": ["packages/kyr-lang/src/asking.ts", "packages/kyr-lang/src/observation-text.ts"]},
     "type": {"tier": "reference", "by": ["packages/kyr-lang/src/computed-relations.ts", "packages/kyr-lang/src/observation-text.ts"]},
     "name": {"tier": "reference", "by": ["packages/kyr-lang/src/observation-text.ts"]},
