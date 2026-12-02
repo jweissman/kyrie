@@ -12,8 +12,8 @@ import type { TwoExpeditions } from './support/two-expeditions';
 // None now: Sennow (OR-6001) comes off, reached by the walk though its gold breaks on the way (deadKnown below).
 const stranded: Record<string, string> = {};
 // The provinces whose walk takes a gold act that goes nowhere, each with its row: their breaches are known, and the
-// list only shrinks (a breach mended comes off it). Sennow is OR-6001's, the same failure, folded into OR-6020.
-const deadKnown: Record<string, string> = { sennow: 'OR-6020 (OR-6001)', haywad: 'OR-6020' };
+// list only shrinks (a breach mended comes off it). None since gold2-1202 mended OR-6020 (and OR-6001 with it).
+const deadKnown: Record<string, string> = {};
 describe('the gold followed from the first town into every province', () => {
   let home: TwoExpeditions;
   const reached: string[] = [], short: string[] = [], breaches: string[] = [];

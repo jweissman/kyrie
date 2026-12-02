@@ -13,7 +13,7 @@ import { KnownWays } from '../ui/known-ways'; import { LandModel } from '../ui/l
 import { Promotion, type Situation } from '../ui/promotion';
 import { SceneModel, type Scene } from '../ui/scene';
 import type { Act, Screen } from '../ui/screen-types';
-import { Engaged } from './engaged'; import { Stakes } from '../ui/stakes';
+import { Engaged } from './engaged'; import { AimCare } from './aim-care'; import { Stakes } from '../ui/stakes';
 import { Undertakings } from './undertakings'; import { TalkWeight } from './talk-weight';
 import { AimRoute } from './aim-route'; import { AimLeading } from './aim-lead'; import { AimContinuity } from './aim-continuity';
 import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
@@ -50,7 +50,7 @@ export class Glance {
     const reading = this.reading(campaign, screen, { recall, life, pointed: lines.pointed, sensed, told });
     const s: Situation = { threat: scene.subjects.some(x => SceneModel.threat(x)), warned: !!screen.warned,
       dark: !!screen.dark, settled: reading.needs.settled, open: reading.needs.open,
-      down: screen.party.some(m => m.hp <= 0), dying: screen.party.some(m => m.hp <= 0 && !m.conditions.includes('slain')),
+      down: screen.party.some(m => m.hp <= 0), dying: AimCare.dying(campaign, screen),
       aimed: !!screen.aims?.some(a => a.followed) };
     // What was done here with nothing happened since is held: never led again (OR-417, see LedAgain).
     // And what was led turn after turn and passed over gives its place (OR-5440, see LedUnchosen).

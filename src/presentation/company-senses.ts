@@ -72,6 +72,19 @@ export class CompanySenses {
       && w.test(ModuleWriter.call('memberOf', r.args[0]!, company)) && w.test(ModuleWriter.call('awake', r.args[0]!)))
       ?.args[0];
   }
+  // Whether one of the company has their wounds bound where they lie (care.kyr's woundsBound; OR-6020).
+  static bound(campaign: Campaign, member: string): boolean {
+    const w = campaign.world;
+    return w.relates('woundsBound') && w.test(ModuleWriter.call('woundsBound', member));
+  }
+  // Where someone offers healing (services.kyr's offers, serviceOf … healing), whose dressing binds the wounds of
+  // whoever lies senseless (FieldResolver): where they stand.
+  static healers(campaign: Campaign): Set<string> {
+    const w = campaign.world, call = ModuleWriter.call;
+    if (!w.relates('offers') || !w.relates('serviceOf')) { return new Set(); }
+    return new Set(w.related('offers').filter(f => w.test(call('serviceOf', f.args[1]!, 'healing')))
+      .flatMap(f => w.one('at', f.args[0]!) ?? []));
+  }
   // Those of these things that grow (a stand of willow, meadowsweet), where anything does.
   static growing(campaign: Campaign, things: Iterable<string>): Set<string> {
     const w = campaign.world;

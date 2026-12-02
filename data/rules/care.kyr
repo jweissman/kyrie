@@ -45,6 +45,22 @@ Module care "Rest, mending and lessons" {
     Resolve invoke(technique, caster, recipient).
     Result "{caster} uses {technique} on {recipient}.".
   }
+  // One of the company fallen and not dead has their wounds bound where they lie: the SRD's stabilizing, a Wisdom
+  // (Medicine) check against ten, no cure (Standing.senseless). Bound, they come round at the next rest and do not die of
+  // it (FieldUse.shock); a try that does not come off is not made again while they lie there, and they need a bed or a
+  // healer (OR-6020: Thea down after the boar, and nothing on the page to do for her).
+  Relation woundsBound(member). Relation bindingTried(member).
+  Action bind_wounds(actor: group, fallen_one: member) "Bind {fallen_one}'s wounds" {
+    Time 1.
+    Description "Stop the bleeding and keep them warm. Bound, they come round at the next rest instead of perhaps dying where they fell; no cure reaches them yet.".
+    Requires able(actor) and memberOf(fallen_one, actor) and fallen(fallen_one) and not slain(fallen_one)
+      and not woundsBound(fallen_one) and not bindingTried(fallen_one) and not benighted(actor).
+    Resolve check(actor, mending, dc_easy).
+    On success { Assert woundsBound(fallen_one). }
+    On failure { Assert bindingTried(fallen_one). }
+    Result "{fallen_one}'s wounds are bound. At the next rest {fallen_one} will come round.".
+    Otherwise "The bleeding will not stop for long. {fallen_one} needs a bed, or a healer.".
+  }
   Action prepare_spell(actor: group, caster: member, tier: circle, outgoing: ability, incoming: ability) "Have {caster} prepare {incoming} in place of {outgoing}, in a {tier}" {
     Description "An hour of study or prayer. A spell prepared in a slot still ready can be cast at once; in a slot already spent, after the next rest.".
     Requires able(actor) and memberOf(caster, actor) and awake(caster) and swappable(caster, tier, outgoing, incoming).

@@ -54,11 +54,7 @@ export class TownLeadWalk {
         if (!('error' in held)) { w.s = held; }
       }
       const rows = w.rows(), next = rows.find(x => x.aspects.includes('undertaking'))
-        ?? rows.find(x => /^Attack /.test(x.label)) ?? rows.find(x => /^Take your leave/.test(x.label))
-        // Where a fight stopped a journey across country, the aim's gold is not taken up again though its way is
-        // known (OR-6020): the map opened, and the journey to the way in set out on, by its id.
-        ?? rows.find(x => x.id === `travel:${gate}` || x.does === `travel:${gate}`)
-        ?? rows.find(x => /^Open the map$/.test(x.label));
+        ?? rows.find(x => /^Attack /.test(x.label)) ?? rows.find(x => /^Take your leave/.test(x.label));
       if (!next) { throw new Error(`nothing leads on at ${w.at()}: ${rows.map(x => x.label).join(' | ')}`); }
       await w.say(next.id, next.label);
     }

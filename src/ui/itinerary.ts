@@ -295,10 +295,20 @@ export class Itineraries {
   // names a work's rooms, not the place it is set out for by (OWN-56); laid only to the places it names, nothing had
   // led toward the cisterns at all (OR-871).
   private static aimed(campaign: Campaign, at: string): Laying {
-    const followed = Undertakings.aimed(campaign).followed, byId = this.byId(campaign);
+    // And the first town, where a healer and a bed are, while one of the company lies senseless (OR-6020).
+    const bed = this.bed(campaign), followed = [...Undertakings.aimed(campaign).followed, ...bed ? [bed] : []];
+    const byId = this.byId(campaign);
     const ways = new Set((this.graph(campaign).get(at) ?? []).map(w => w.to));
     return { only: this.aimsAt.bind(this, { byId, ways, followed, entities: campaign.module.entities }),
       lay: this.layAimed.bind(this, campaign, at) };
+  }
+  // The first town the company has been in, while someone of it lies senseless with their wounds not bound (care.kyr's
+  // fallen, slain, woundsBound): the journey there is laid beside the aim's (see AimCare).
+  static bed(campaign: Campaign): string | undefined {
+    const party = campaign.playerActor ?? 'party', byId = this.byId(campaign);
+    if (!this.country(campaign).senseless) { return undefined; }
+    return [...VisitedPlaces.of(campaign, party)].map(id => Spatial.ancestry(byId, id)
+      .find(e => e.space?.kind === 'settlement')?.id).find(Boolean);
   }
   private static aimsAt(on: { byId: Map<string, Entity>; ways: Set<string>; followed: string[];
     entities: readonly Entity[] }, id: string, connects?: readonly Call[]): boolean {

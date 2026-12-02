@@ -21,6 +21,9 @@ import { Unread } from './unread';
 import { AimMeans } from './aim-means';
 import { CompanyRecall } from './company-recall';
 import { AimDemand } from './aim-demand';
+import { AimCare } from './aim-care';
+import { CompanyBed } from './company-bed';
+import { AimStandoff } from './aim-standoff';
 
 // How the aim followed goes on from here (the owner's trust contracts, 18 November, B: "Gold must not vanish silently
 // because the route planner and local opportunity projection interpret an objective differently"). Gold had been an
@@ -51,8 +54,8 @@ export class AimContinuity {
     // take along is led, and said (OR-412: thorn's lone warrior had been led down to the she-bear and the keeper).
     // A demand met is the step; one nothing here meets is said only where no keeper beyond nor shut place says more
     // (the weir route's drain: the centipede there, the old buck rat beyond it, is Guarded's to say).
-    const demand = this.demand(campaign, screen, { ...at, lead }), early = this.first(campaign, screen, at, demand);
-    if (early) { return early; }
+    const led = { ...at, lead }, demand = this.demand(campaign, screen, led);
+    const early = this.first(campaign, screen, led, demand); if (early) { return early; }
     // A way gold by the glance's reading is the step only where it goes on the lead's way, when it goes back to a
     // place already been to (AT-14: from the back-stone the gold had led back to the chamber the lead had come from,
     // and the two pointed at each other) or where another way offered here does go on it (AT-15: from the chamber,
@@ -169,11 +172,30 @@ export class AimContinuity {
     return { acts: Promotion.continued([Promotion.gild(way), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: way.choice } };
   }
-  // Help, the way toward a light, or a demand met, before all else.
-  private static first(campaign: Campaign, screen: Screen, at: Led, demand: ReturnType<typeof AimContinuity.demand>):
-    { acts: Promoted[]; continuance: Continuance } | undefined {
-    return this.early(campaign, at) ?? this.lightward(campaign, screen, at)
+  // Before all else: a threat standing the company off (AimStandoff), one of it down (AimCare), help, the way toward
+  // a light, or a demand met.
+  private static first(campaign: Campaign, screen: Screen, at: Led & { lead: AimLead },
+    demand: ReturnType<typeof AimContinuity.demand>): { acts: Promoted[]; continuance: Continuance } | undefined {
+    const cands = at.cands.filter(c => !c.held);
+    const stand = AimStandoff.of(screen, { acts: at.acts, cands, grave: this.grave,
+      acting: this.acting(campaign, screen, at.lead, cands) });
+    const bed = at.s.down ? this.bed(campaign, screen, cands) : undefined;
+    const care = stand ?? AimCare.of(campaign, screen, { cands, ...bed ? { bed } : {} });
+    return (care && this.interim(at.acts, care)) ?? this.early(campaign, at) ?? this.lightward(campaign, screen, at)
       ?? (demand?.continuance.kind === 'gilded' ? demand : undefined);
+  }
+  // An interim step of the aim's, gold, the rest plain; or, with none, what stands said (AimStandoff, AimCare).
+  private static interim(acts: Promoted[], at: { step?: Candidate; said: string }):
+    { acts: Promoted[]; continuance: Continuance } {
+    const rest = acts.filter(a => a.choice !== at.step?.choice).map(a => this.plain(a));
+    return at.step ? { acts: Promotion.continued([Promotion.gild(at.step), ...rest].slice(0, Promotion.all)),
+      continuance: { kind: 'gilded', witness: at.step.choice, said: at.said } }
+      : { acts: rest, continuance: { kind: 'frontier', said: at.said, need: true } };
+  }
+  // The way toward a healer or a bed, for one of the company down (AimCare; see CompanyBed.way), else the first way
+  // toward the town (as townward).
+  private static bed(campaign: Campaign, screen: Screen, cands: Candidate[]): Candidate | undefined {
+    return CompanyBed.way(campaign, screen, cands) ?? this.homeward(campaign, cands);
   }
   // A demand on the aim's way met first (AimDemand, OR-5903: the toll before the road on past it).
   private static demand(campaign: Campaign, screen: Screen, at: Led & { lead: AimLead }):
@@ -212,15 +234,16 @@ export class AimContinuity {
   }
   private static homeward(campaign: Campaign, cands: Candidate[]): Candidate | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, here = Knowing.here(campaign);
-    // The first town, where the notice on the well-post is, before any other (else the nearest).
-    const post = campaign.module.entities.find(e => /_u_notice_post$/.test(e.id))?.id;
-    // Where the company has seen it (OR-881).
-    const home = post && Spatial.ancestry(byId, CompanyRecall.where(campaign, post) ?? '')
-      .find(e => e.space?.kind === 'settlement')?.id;
+    const home = this.home(campaign, byId);
     // In the town already, no way of it is the way to it (OR-2430: the green and the store had each led to the other).
     const first = here && !this.town(byId, here, home) ? KnownWays.first(campaign, here,
       id => this.town(byId, id, home), { able: true }) : undefined;
     return first ? cands.find(c => !!c.exit && c.exit.endsWith(first)) : undefined;
+  }
+  // The first town, where the notice on the well-post is, before any other (else the nearest), where the company has
+  // seen it (OR-881).
+  private static home(campaign: Campaign, byId: Map<string, Entity>): string | undefined {
+    return CompanyBed.home(campaign, byId, false);
   }
   // A place of the town on the ground: the first town's, where it is known, else any settlement's.
   private static town(byId: Map<string, Entity>, id: string, home: string | undefined): boolean {
@@ -311,7 +334,10 @@ export class AimContinuity {
     if (lead.source === 'barred') {
       return `${this.upper(name)} bars the way, and ${tried ? 'what opens it is still to be worked out' : 'nothing here opens it yet'}.`;
     }
-    return 'Nothing here bears on your aim now: what it waits on is still to be found.';
+    // Never where the way there is known (OR-6020: said with Thea down, the way to Skelder Moor's gate planned).
+    const known = lead.source === 'toward' && !!Itineraries.plan(campaign, bar);
+    return known ? `The way toward ${name} is known, but nothing here goes on along it now.`
+      : 'Nothing here bears on your aim now: what it waits on is still to be found.';
   }
   private static deeper(campaign: Campaign, screen: Screen): string {
     const byId = EntityIndex.of(campaign.module.entities).byId;

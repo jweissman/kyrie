@@ -81,13 +81,20 @@ export class FieldUse {
   // Who makes it comes round with 1 HP; who does not has died where they fell, and only a raising brings them back.
   // It needs someone still on their feet to tend them: a company that has fallen to the last is lost. (Orsino's code
   // adds the Constitution to the difficulty; its own message, as here, adds it to the roll.)
-  static shock(store: CreatureStore, members: string[], seed: string): CombatEvent[] {
+  // steadied: whoever had their wounds bound where they lay (care.kyr's bind_wounds): they come round, unrolled.
+  static shock(store: CreatureStore, members: string[], seed: string,
+    steadied: ReadonlySet<string> = new Set()): CombatEvent[] {
     const events: CombatEvent[] = [];
     if (!members.some(id => store.get(id).state.hp > 0)) { return events; }
     const lease = store.acquire(members.filter(id => store.get(id).state.hp === 0
       && !store.get(id).state.conditions.some(s => s.id === RuleConstants.combat.ids.slain)));
     try {
       for (const c of lease.creatures) {
+        if (steadied.has(c.id)) {
+          c.state.hp = 1;
+          events.push({ type: 'revive', turn: 0, actor: c.id, target: c.id, detail: 'comes round', amount: 1 });
+          continue;
+        }
         const die = new Expressions(RandomStreams.key(seed, 'shock', c.id)).number('1d20');
         const modifier = Fighting.statMod(c.base.constitution);
         const success = die + modifier >= RuleConstants.combat.systemShock;

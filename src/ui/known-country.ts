@@ -33,6 +33,16 @@ export class KnownCountry {
     const w = this.world;
     return w.relates('knows') && w.test(ModuleWriter.call('knows', this.actor, fact));
   }
+  // Whether one of the company lies senseless, not dead and their wounds not bound (care.kyr's fallen, slain,
+  // woundsBound): its journeys then lay the way back to where a healer is (Itineraries.bed; OR-6020).
+  get senseless(): boolean {
+    const w = this.world;
+    return w.relates('fallen') && w.related('fallen').some(f => w.test(ModuleWriter.call('memberOf', f.args[0]!,
+      this.actor)) && !this.holds('slain', f.args[0]!) && !this.holds('woundsBound', f.args[0]!));
+  }
+  private holds(relation: string, who: string): boolean {
+    return this.world.relates(relation) && this.world.test(ModuleWriter.call(relation, who));
+  }
   // Whether it knows the lie of the land as from a map: every road and path of the country.
   get wayfinding(): boolean {
     return this.kept.wayfinding ??= this.world.test(ModuleWriter.call('capable', this.actor, 'wayfinding'));

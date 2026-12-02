@@ -1,0 +1,42 @@
+import { describe, expect, it } from 'bun:test';
+import { AimStandoff } from '../../src/presentation/aim-standoff';
+import { AimContinuity } from '../../src/presentation/aim-continuity';
+import type { Candidate } from '../../src/ui/promotion';
+import type { Screen } from '../../src/ui/screen-types';
+import type { Promoted } from '../../src/presentation/glance-types';
+
+// The aim's gold while a threat stands the company off (OR-6020; the lead's ruling, 2 December: the gold never lies).
+// On s0 a boar warned the company off in the woods of Bearhurst on the road to Skelder Moor; engaged, the page offered
+// only "Attack a boar" and "Stand your ground" (Engaged.rows: no step across the country, no journey, no map), and the
+// continuance still named the way on past it, a way not among the rows, so nothing was gold. AimStandoff reads the
+// candidates as the glance has them: the aim's step that is no answer to the threat gives way to one that meets it
+// safely; a fight the company could lose is never gold (PB-16b), and then what bars the way is said.
+const screen = { warned: { by: 'a boar', left: 1, id: 'boar' } } as unknown as Screen;
+const cand = (choice: string, kind: string, o: Partial<Candidate> = {}): Candidate =>
+  ({ choice, label: choice, kind, whys: [], order: 0, marks: [], ...o }) as Candidate;
+const gilt = (c: Candidate): Promoted => ({ choice: c.choice, label: c.label, why: 'toward', tier: 1, facets: ['here'],
+  aspects: ['undertaking'], whys: ['toward'], marks: [], continues: true });
+const on = cand('exit:t67', 'step', { whys: ['toward'], exit: 'exit:t67' });
+const attack = cand('boar/0:Attack', 'attack', { marks: [{ kind: 'fight', said: 'a hard fight', danger: 'hard', ask: true }] as never });
+const stand = cand('company/0:Wait a while', 'wait');
+const of = (cands: Candidate[], acts = [gilt(on)], s: Screen = screen) =>
+  AimStandoff.of(s, { acts, cands, acting: cands.filter(c => c === on), grave: AimContinuity.grave });
+
+describe('the gold while a threat stands the company off', () => {
+  it('is never on the way on past it, which the page does not offer, and says what bars the way', () => {
+    expect(of([on, attack, stand])).toEqual({ said: 'A boar stands in your aim\'s way, and will not let you by.' });
+  });
+  it('is on an answer that meets it safely, where there is one: done to it, or a way round, never the way back', () => {
+    const word = cand('boar/0:Calm', 'act', { subject: 'boar' });
+    expect(of([on, attack, word, stand])?.step?.choice).toBe('boar/0:Calm');
+    const round = cand('exit:round', 'way', { whys: ['toward'], exit: 'exit:round' });
+    expect(of([on, attack, round, stand])).toEqual({ step: round, said: 'A boar stands in your aim\'s way.' });
+    const back = cand('exit:back', 'way', { whys: ['retreat'], exit: 'exit:back' });
+    expect(of([on, attack, back, stand])?.step).toBeUndefined();
+  });
+  it('leaves the gold where the aim\'s step is itself an answer, and where nothing stands the company off', () => {
+    const way = cand('exit:on', 'way', { whys: ['toward'], exit: 'exit:on' });
+    expect(of([way, attack, stand], [gilt(way)])).toBeUndefined();
+    expect(of([on, attack, stand], [gilt(on)], {} as Screen)).toBeUndefined();
+  });
+});

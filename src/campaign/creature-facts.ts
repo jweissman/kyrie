@@ -237,6 +237,9 @@ export class CreatureFacts {
     const ailing = c.state.hp < c.base.maxHp || c.state.conditions.some(k => !ConditionSense.helps(k.id));
     if (has.has('needsCare')) { changes.push({ kind: ailing ? 'assert' : 'retract', call: ModuleWriter.call('needsCare', reference) }); }
     if (has.has('fallen')) { changes.push({ kind: c.state.hp === 0 ? 'assert' : 'retract', call: ModuleWriter.call('fallen', reference) }); }
+    // Wounds bound, or a try at binding them, hold only while they lie there (care.kyr's bind_wounds).
+    changes.push(...['woundsBound', 'bindingTried'].filter(r => c.state.hp > 0 && has.has(r))
+      .map(r => ({ kind: 'retract' as const, call: ModuleWriter.call(r, reference) })));
     if (has.has('levelDrained')) {
       changes.push({ kind: LevelDrain.levels(c.state.conditions) ? 'assert' : 'retract',
         call: ModuleWriter.call('levelDrained', reference) });

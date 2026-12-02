@@ -115,6 +115,41 @@ Feature: Aims and the gold thread
     In: the gold at a bar on the road an aim takes
     Test: says the bar, and leads no way on past it, where nothing here would meet it
 
+  Scenario: is never on the way on past it, which the page does not offer, and says what bars the way
+    Spec: test/small/gold-standoff.test.ts
+    In: the gold while a threat stands the company off
+    Test: is never on the way on past it, which the page does not offer, and says what bars the way
+
+  Scenario: is on an answer that meets it safely, where there is one: done to it, or a way round, never the way back
+    Spec: test/small/gold-standoff.test.ts
+    In: the gold while a threat stands the company off
+    Test: is on an answer that meets it safely, where there is one: done to it, or a way round, never the way back
+
+  Scenario: leaves the gold where the aim's step is itself an answer, and where nothing stands the company off
+    Spec: test/small/gold-standoff.test.ts
+    In: the gold while a threat stands the company off
+    Test: leaves the gold where the aim's step is itself an answer, and where nothing stands the company off
+
+  Scenario: offers to tend whoever is down, beside whoever is hurt, and leads with it
+    Spec: test/small/gold-care.test.ts
+    In: the gold with one of the company down
+    Test: offers to tend whoever is down, beside whoever is hurt, and leads with it
+
+  Scenario: leads to a rest once the wounds are bound, where she comes round whatever the roll
+    Spec: test/small/gold-care.test.ts
+    In: the gold with one of the company down
+    Test: leads to a rest once the wounds are bound, where she comes round whatever the roll
+
+  Scenario: leads to a bed where the binding did not come off, and never to a rest that might kill her
+    Spec: test/small/gold-care.test.ts
+    In: the gold with one of the company down
+    Test: leads to a bed where the binding did not come off, and never to a rest that might kill her
+
+  Scenario: says the care, never that nothing bears on the aim, where no bed is known
+    Spec: test/small/gold-care.test.ts
+    In: the gold with one of the company down
+    Test: says the care, never that nothing bears on the aim, where no bed is known
+
   Scenario: goes on at every act taken in gold
     Spec: test/gold-path-census.test.ts
     In: the gold followed from the first town into every province

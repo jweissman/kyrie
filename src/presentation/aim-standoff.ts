@@ -1,0 +1,43 @@
+import type { Screen } from '../ui/screen-types';
+import type { Candidate } from '../ui/promotion';
+import { Engaged } from './engaged';
+import type { Promoted } from './glance-types';
+
+// The aim's step while a threat warns the company off where it stands (OR-6020; the lead's ruling, 2 December: the
+// gold never lies). Engaged, the page offers only what answers the threat (Engaged.screen, Engaged.rows): no step
+// across the country, no journey, no map. On s0 a boar stood off the company in the woods of Bearhurst on the road to
+// Skelder Moor, and the aim's step stayed the way on past it, which was not among the rows, so nothing was gold and
+// the continuance named a way the page did not offer. Now, where the aim's step is not one of the answers, the gold
+// goes to an answer that meets the threat safely (done to it, or a way round within the hex); where the only answer
+// is a fight the company could lose, which the gold never leads into (PB-16b, GoldPath's grave), what bars the way is
+// said.
+// What leads: the answer made the aim's step, gold, and what is said; or, with none, only what bars the way (a need).
+export type Standoff = { step?: Candidate; said: string };
+export class AimStandoff {
+  // acting: the offered acts that act on the aim's step (AimContinuity.acting); grave: the marks never led in gold.
+  static of(screen: Screen,
+    at: { acts: Promoted[]; cands: Candidate[]; acting: Candidate[]; grave: readonly string[] }): Standoff | undefined {
+    const threat = Engaged.threat(screen);
+    if (!threat || !screen.warned) { return undefined; }
+    const gold = at.acts.find(a => a.continues), own = gold && at.cands.find(c => c.choice === gold.choice);
+    if (own ? this.answers(own) : at.acting.some(c => this.answers(c))) { return undefined; }
+    const by = screen.warned.by, said = `${by.charAt(0).toUpperCase()}${by.slice(1)} stands in your aim's way`;
+    const subjects = new Set(Engaged.subjects(screen));
+    const safe = at.cands.find(c => this.answers(c) && c.kind !== 'wait' && (this.round(c) || this.at(c, subjects))
+      && !c.marks.some(m => at.grave.includes(m.kind)));
+    return safe ? { step: safe, said: `${said}.` } : { said: `${said}, and will not let you by.` };
+  }
+  // Offered while engaged: neither a step across the country nor a journey (Engaged.rows).
+  private static answers(c: Candidate): boolean {
+    return !c.barred && !c.held && !['step', 'travel'].includes(c.kind);
+  }
+  // A way within the hex round toward the aim, which the threat allows. Never the way back, plain where it is led: in
+  // gold it would turn round at the threat and come back to it, turn after turn.
+  private static round(c: Candidate): boolean {
+    return c.kind === 'way' && c.whys.includes('toward') && !c.whys.includes('retreat');
+  }
+  // Done to the threat itself.
+  private static at(c: Candidate, subjects: ReadonlySet<string>): boolean {
+    return [c.subject, c.for, c.choice.split('/')[0], c.choice.split('#')[0]].some(x => !!x && subjects.has(x));
+  }
+}

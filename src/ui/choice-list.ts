@@ -69,9 +69,10 @@ export class ChoiceList {
   // What the company can do by itself: light a light in the dark, tend whoever is hurt (see Tending), camp, rest and
   // the rest, and prepare spells.
   private static company(screen: Screen): Section[] {
-    const lighting = this.lighting(screen), lit = new Set(lighting.map(c => c.command));
-    const choices = [...lighting, ...Wards.choices(screen), ...Tending.choices(screen), ...this.flatten([...screen.camp,
-      ...screen.unplaced], 'company', 'company').filter(c => !lit.has(c.command)), ...this.preparing(screen)];
+    const lit = this.lighting(screen), tend = Tending.choices(screen);
+    const done = new Set([...lit, ...tend].map(c => c.command));
+    const choices = [...lit, ...Wards.choices(screen), ...tend, ...this.flatten([...screen.camp,
+      ...screen.unplaced], 'company', 'company').filter(c => !done.has(c.command)), ...this.preparing(screen)];
     return choices.length ? [{ id: 'company', title: 'The company', tone: 'company', glyph: '○', choices }] : [];
   }
   // Warned off, whatever would take the company past the minutes they will wait says so (see Patience).
@@ -165,8 +166,7 @@ export class ChoiceList {
       ? this.lead(labels[i]!, this.inline(e.destination.name)) : labels[i]!);
     // Ways that read alike still, to places of one name (from a road, its ways off into the stretches of one wood it
     // crosses, each "among the trees of Beorquudu": NAV-04), are each told by their own way.
-    const still = this.alike(told);
-    const choices = exits.flatMap((e, i) => {
+    const still = this.alike(told), choices = exits.flatMap((e, i) => {
       const label = still.has(told[i]!) && e.way ? `${told[i]!} by ${this.inline(e.way)}`
         : twice.has(labels[i]!) ? told[i]!
           : (e.several && e.transition === 'enter' || e.oneWay) && e.way && !WayNames.named(e.way, e.scope ?? e.destination.name)

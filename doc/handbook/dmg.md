@@ -1118,7 +1118,7 @@ Also kept, without comment: swappable, improvable, learnable, skillOpen, featOpe
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 7 | 22 | 2 | 0 | 2 | 11 |
+| 7 | 24 | 2 | 0 | 2 | 12 |
 
 #### restsOn
 
@@ -1181,6 +1181,26 @@ A healing, a cleansing or a ward, or a raising of one of the company who has die
 > Needs: able(actor); at(actor, site); memberOf(caster, actor); memberOf(recipient, actor); fieldUsable(technique); awake(caster); awake(recipient)) or (slain(recipient); canCast(caster, technique); treatable(recipient, technique)
 
 > Then: nothing changes
+
+#### woundsBound, bindingTried
+
+*Kyr · relation(member); relation(member)* · `rule:care.woundsBound`
+
+One of the company fallen and not dead has their wounds bound where they lie: the SRD's stabilizing, a Wisdom (Medicine) check against ten, no cure (Standing.senseless). Bound, they come round at the next rest and do not die of it (FieldUse.shock); a try that does not come off is not made again while they lie there, and they need a bed or a healer (OR-6020: Thea down after the boar, and nothing on the page to do for her).
+
+#### bind wounds
+
+*Kyr · action (group, member)* · `rule:care.bind_wounds`
+
+- Shown as: Bind {fallen_one}'s wounds
+- Takes: 10 minutes
+- Costs: 1
+
+Stop the bleeding and keep them warm. Bound, they come round at the next rest instead of perhaps dying where they fell; no cure reaches them yet.
+
+> Needs: able(actor); memberOf(fallen_one, actor); fallen(fallen_one); not (slain(fallen_one)); not (woundsBound(fallen_one)); not (bindingTried(fallen_one)); not (benighted(actor))
+
+> Then: Assert woundsBound(fallen_one).
 
 #### prepare spell
 

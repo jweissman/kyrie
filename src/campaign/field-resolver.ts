@@ -39,7 +39,9 @@ export class FieldResolver {
         : shelteredRest, caster, target: caster, seed, service: 'recover', recovery: FieldResolver.recovery(action, host) });
       // Whoever has fallen comes round, or does not; a night under a roof is also when a companion takes in what
       // they have learned.
-      const shocked = [...rested, ...FieldUse.shock(creatures, actor.members, seed)];
+      // A healer's dressing binds the wounds of whoever lies senseless too (services.kyr's take_healing; OR-6020).
+      const bound = action.schema === 'take_healing' ? new Set(actor.members) : this.woundsBound(host);
+      const shocked = [...rested, ...FieldUse.shock(creatures, actor.members, seed, bound)];
       return call.name === 'recover' ? [...shocked, ...FieldUse.train(creatures, actor.members, seed)] : shocked;
     }
     if (call.name === 'raise') { return FieldUse.raise(creatures, call.args[0]!); }
@@ -78,6 +80,12 @@ export class FieldResolver {
       return actor ? Items.rummage(creatures, actor.members, { seed: `${seed}:rummage`, ...environment ? { at: { environment } } : {} }) : [];
     }
     return this.items(action, call, host);
+  }
+  // The creatures of whoever had their wounds bound where they lay (care.kyr's woundsBound): they come round.
+  private static woundsBound(host: FieldHost): Set<string> {
+    if (!host.world.relates('woundsBound')) { return new Set(); }
+    const refs = new Set(host.world.related('woundsBound').map(f => f.args[0]!));
+    return new Set(host.module.entities.filter(e => refs.has(e.id) && e.creatureId).map(e => e.creatureId!));
   }
   private static items(action: Operator, call: Call, host: FieldHost): CombatEvent[] {
     const { creatures, seed } = host, label = ObservationText.label(host.world, call.args[0]!);

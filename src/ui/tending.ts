@@ -11,7 +11,9 @@ import type { Act, Screen } from './screen-types';
 export class Tending {
   static choices(screen: Screen): Choice[] {
     const means = new Map<string, Choice[]>();
-    for (const leaf of this.leaves([...screen.party.flatMap(m => m.acts), ...screen.items.flatMap(i => i.acts)])) {
+    // And the company's own (a binding of wounds, done by the company: care.kyr's bind_wounds).
+    for (const leaf of this.leaves([...screen.party.flatMap(m => m.acts), ...screen.items.flatMap(i => i.acts),
+      ...screen.camp.filter(a => this.binds(a)), ...screen.unplaced.filter(a => this.binds(a))])) {
       const mend = this.mend(leaf, screen);
       if (mend && !means.get(mend.recipient)?.some(c => c.label === mend.choice.label)) {
         means.set(mend.recipient, [...means.get(mend.recipient) ?? [], mend.choice]);
@@ -26,7 +28,7 @@ export class Tending {
     const open = ways.filter(c => !c.disabled), shut = open.length ? {} : { disabled: ways[0]!.disabled! };
     const [one] = ways;
     if (ways.length === 1 && one) {
-      const [who, what] = one.label.split(/: (.*)/s);
+      const [who, what] = one.label.includes(': ') ? one.label.split(/: (.*)/s) : [undefined, one.label.toLowerCase()];
       return { ...one, id: `mend:${m.id}`, label: `Tend ${m.name}: ${what}${who && who !== m.name ? `, by ${who}` : ''}`,
         note: this.state(m) };
     }
@@ -44,6 +46,8 @@ export class Tending {
   // A spell cast on them (field_spell(caster, technique, recipient)), or a thing used on them (use_item(dose,
   // recipient)), that heals or lifts something.
   private static mend(act: Act, screen: Screen): { recipient: string; choice: Choice } | undefined {
+    const bound = this.bind(act);
+    if (bound) { return bound; }
     const [, kind, args = ''] = /^(field_spell|use_item)\((.*)\)$/.exec(act.command!) ?? [];
     const parts = args.split(','), recipient = parts.at(-1), spell = kind === 'field_spell';
     const item = spell ? undefined : screen.items.find(i => i.id === parts[0]);
@@ -56,6 +60,19 @@ export class Tending {
       command: act.command!, ...act.minutes ? { minutes: act.minutes } : {}, ...act.about ? { about: act.about } : {},
       ...act.disabled ? { disabled: act.disabled } : {} } };
   }
+  // One fallen and not dead has their wounds bound (care.kyr's bind_wounds(actor, fallen_one)): no cure reaches the
+  // senseless, but this does, and it is the one tending they can have (OR-6020: "Tend Wenna" offered, and nothing for
+  // Thea, down beside her).
+  private static bind(act: Act): { recipient: string; choice: Choice } | undefined {
+    const recipient = /^bind_wounds\((?:[^,)]*,)?([^,)]*)\)$/.exec(act.command!)?.[1];
+    if (!recipient) { return undefined; }
+    return { recipient, choice: { id: `mend:${act.command!}`, label: this.binding, tone: 'company',
+      command: act.command!, ...act.minutes ? { minutes: act.minutes } : {}, ...act.about ? { about: act.about } : {},
+      ...act.disabled ? { disabled: act.disabled } : {} } };
+  }
+  static readonly binding = 'Bind the wounds';
+  // Whether an act binds a fallen one's wounds: under their name in "Tend …", never loose beside it too.
+  static binds(a: Act): boolean { return /^bind_wounds\(/.test(a.command ?? ''); }
   // A lasting ward (see Wards), by its name: a technique whose every effect lays on an ally, unsaved, a condition that
   // lasts beyond a fight (as FieldUse.safe has it) and makes its bearer harder to hit.
   static ward(id: string): string | undefined {
