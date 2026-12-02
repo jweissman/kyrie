@@ -2,6 +2,7 @@ import type { Expander, PlaySession } from '../../src/session/play-session';
 import type { Frontier } from '../../src/world/frontier';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { Screen } from '../../src/ui/screen-types';
+import { AttentionReads } from '../../src/presentation/attention-reads';
 
 // What the world held back that the company has come within reach of, taken up between frames (OR-6680), while the
 // player reads: once the game is kept after a frame, and the player has been reading for a moment (grace: a hand
@@ -25,8 +26,17 @@ export class EngineTakeUp {
     const asked = ++this.asked;
     setTimeout(() => {
       if (asked !== this.asked || this.taking) { return; }
+      this.ready(session);
       void this.run(session).then(took => { if (took) { this.again(); } });
     }, EngineTakeUp.grace);
+  }
+  // And what the attention reads of every act of the module, worked out in the same slot (AttentionReads.ready: the
+  // first telling leg's cold scans), carried to what the taking up joins.
+  ready(session: PlaySession): void {
+    const charged = session.charging('background');
+    try { AttentionReads.ready(session.campaign); } catch { /* left for the leg that needs it to say */ } finally {
+      charged();
+    }
   }
   run(session: PlaySession): Promise<boolean> {
     if (this.taking) { return this.taking; }

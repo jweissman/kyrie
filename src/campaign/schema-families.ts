@@ -63,6 +63,12 @@ export class SchemaFamilies {
     const w = campaign.world;
     return w.relates('marvel') ? w.related('marvel').map(r => r.args[0]!) : [];
   }
+  // What it files of every act, and what names these (the world's marvels, asked at every telling leg), filed while
+  // the player reads (AttentionReads.ready), not at the first telling leg.
+  ready(ids: readonly string[] = []): void {
+    this.typed(); void this.searching;
+    for (const id of ids) { this.named(id); }
+  }
   // Those that search a place (Operator.searchPlace).
   get searching(): ReadonlySet<string> {
     return this.search ??= new Set(this.module.actions.filter(a => a.searchPlace).map(a => a.id));

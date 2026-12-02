@@ -257,3 +257,38 @@ catch-up 55–57 → 19.5–20.7). first-ways `--rapid --ways 2`, three rounds i
 each table equal entry for entry to tables made whole, in order but the labels, which are only looked up; a label
 naming what the join adds made whole; a pronoun and a `{ref}` to what was there resolved), with test/lazy-placements
 and test/reads-oracle.
+
+## maturity4-1202, slice 2: the first telling leg's cold scans read while the player reads
+
+**Where.** The golden walk's first telling leg (leg-profile with the attention's parts wrapped): AttentionReads.schemas
+20.0–23.7 ms, of it the families' answer for the marvels and signs 9.5–11.3 (what names each, a scan of every act for
+each: 3.9–6.1; their typing 1.2–1.5), the aim's schemas 6.4–8.7 (AimAdvances' scan for what the aim waits on),
+AimLeads' teaching acts (every act scanned for `knows`, at every telling leg) and the schemas' fixed shape 1.3–1.8.
+
+**The change.** AttentionReads.ready: what is fixed by the schemas' shape, the acts that teach (AimLeads.teaching, now
+kept by module and carried across a join as `fixed` is), the families' typing, searching and what names the world's
+marvels, worked out in the host's idle slot (EngineTakeUp.at, before the take-up, after the grace; charged to the
+background) and in the runner's idle, as the danger ahead is. Each is kept by module and carried to what a join makes.
+
+**Tried and not taken.** (a) The module's schemas filed by the relations they bring, the coin they raise and what they
+teach (an index read for every aim's key): the first telling leg's aim schemas 6.4–6.9 → 3.9–4.2 ms, but a later
+telling leg's 4.0–4.4 → 5.5–5.6 (a common relation's candidates sorted and matched, where the found schemas had been
+carried across the join), and a whole index of the schemas' changes is the heap a turn keeps (AimAdvances.found's
+note). (b) The aim's schemas found while the player reads (AimAdvances.schemas in the slot): 6.8 → 5.2 ms at the
+first telling leg (what the aim waits on is read again after the leg's watches). Both deleted.
+
+**Measured** (leg-profile, interleaved A/B against slice 1, two rounds, load 4–5), the first telling leg:
+
+| | AttentionReads.schemas | families.on | the whole frame asked of it | the leg |
+|---|---|---|---|---|
+| before | 23.0, 23.7 ms | 11.3, 10.4 | 32.7, 35.0 | 78.6, 93.1 |
+| after | 12.0, 12.0 ms | 2.9, 3.0 | 21.7, 22.5 | 73.6, 67.8 |
+
+The other telling legs unchanged (their parts are of the world as the leg left it: what the aim waits on, who sells
+it, what is bindable); the leg's median within the load's noise.
+
+**Held by** test/small/attention-ready (the fells, readied and not, before and after the outlaws' joins: the schemas a
+leg grounds the same; the teaching acts carried are those the joined module's acts say), test/small/arrival-attention,
+test/reads-oracle and test/reads-census (unchanged), FEEL (test/input-answered-browser, served): 1280 settled p50/p95
+222/482, 390 237/465, all passes (a first run had a reply settle in 819 ms with a take-up's receipt counted in it,
+`[1, 1, 2]`; not seen again, nor on slice 1).
