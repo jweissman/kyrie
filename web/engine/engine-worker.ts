@@ -15,15 +15,18 @@ class EngineWorker {
   static readonly host = new EngineGuard(EngineWorker.post);
   static post(this: void, message: Message) { EngineWorker.scope.postMessage(message); }
   static async receive(this: void, event: MessageEvent<Envelope>) {
-    const { id, request } = event.data;
+    const { id, request } = event.data, received = EngineWorker.now();
     try {
       await EngineWorker.keeping;
       const value = await EngineWorker.host.handle(request);
-      EngineWorker.post({ kind: 'reply', id, value });
+      EngineWorker.post({ kind: 'reply', id, value, at: [received, EngineWorker.now()] });
     } catch (error) {
-      EngineWorker.post({ kind: 'reply', id, error: error instanceof Error ? error.message : String(error) });
+      EngineWorker.post({ kind: 'reply', id, error: error instanceof Error ? error.message : String(error),
+        at: [received, EngineWorker.now()] });
     }
   }
+  // The shared clock's time (the page's performance.now() plus its own timeOrigin is the same instant).
+  static now(this: void): number { return performance.timeOrigin + performance.now(); }
   // What this browser parsed before, read in before anything is asked of the engine (see ParseKeep).
   static readonly keeping = ParseKeep.open().then(keep => { ParseCache.store = keep; });
 }

@@ -20,7 +20,13 @@ import { Rail } from './support/rail';
 // sentAt: each journey asked of the engine, by how long after the press.
 interface Answers { taken: { act: string | null; ms: number }[]; turned: number[]; sentAt: number[] }
 // A gesture's acknowledgement (ms) and settling, and where its settling went: the act, the engine's share, the page's.
-interface Felt { ms?: number; settled: number; act?: string; engine?: number; drawn?: number }
+interface Felt { ms?: number; settled: number; act?: string; engine?: number; drawn?: number; layers?: Layers }
+// Where a way's settling went, layer by layer (OR-127), in ms: the press to its request sent (the page's handling of
+// the hand); the request waiting for the worker's thread (what it was doing between frames); the host's wait for what
+// it was taking up (waited), the act itself (act), its screen and its telling, and the host's own besides (host); the
+// reply's passage back (back) and its reading (decode); the page from the answer to the frame drawn (drawn).
+interface Layers { press: number; queued: number; waited: number; act: number; screen: number; narrative: number;
+  host: number; back: number; decode: number }
 class Answered {
   static readonly budget = 100;
   // The ordinary acts read for the feel of play (OR-5001) after the first: how many, and of what rows (turned to where
@@ -34,14 +40,40 @@ class Answered {
     return { acts: gestures.length, ack: { p50: this.at(acks, 0.5), p95: this.at(acks, 0.95) },
       settled: { p50: this.at(settled, 0.5), p95: this.at(settled, 0.95) },
       each: gestures.map(g => ({ act: g.act, ack: g.ms === undefined ? null : Math.round(g.ms), settled: g.settled,
-        engine: g.engine, drawn: g.drawn })) };
+        engine: g.engine, drawn: g.drawn, ...g.layers ? { layers: g.layers } : {} })) };
+  }
+  // The layers of a run of gestures, each at its median and p95, as felt reads the whole.
+  static layered(gestures: Felt[]): Record<string, { p50: number; p95: number }> {
+    const named = gestures.flatMap(g => g.layers ? [g.layers] : []);
+    if (!named.length) { return {}; }
+    return Object.fromEntries(Object.keys(named[0]!).map(k => {
+      const xs = named.map(l => l[k as keyof Layers]);
+      return [k, { p50: this.at(xs, 0.5), p95: this.at(xs, 0.95) }];
+    }));
+  }
+  // The request a way sent (its first perform or travel since the press), read by layer from the worker's stamps.
+  static async layers(page: Page): Promise<Layers | undefined> {
+    return page.evaluate(() => {
+      type Asked = { id: number; sent: number; arrived?: number; decoded?: number; at?: [number, number];
+        timing?: Record<string, number> };
+      const w = window as unknown as { __pressed: number; __asked: Asked[] };
+      const a = w.__asked.find(r => r.sent >= w.__pressed && r.at), o = performance.timeOrigin;
+      if (!a?.at || a.arrived === undefined || a.decoded === undefined) { return undefined; }
+      const t = a.timing ?? {}, handled = a.at[1] - a.at[0];
+      const [act, screen, narrative, waited] = [t.engine ?? 0, t.screen ?? 0, t.narrative ?? 0, t.waited ?? 0];
+      const r = (x: number) => Math.round(x * 10) / 10;
+      return { press: r(a.sent - w.__pressed), queued: r(a.at[0] - o - a.sent), waited, act, screen, narrative,
+        host: r(handled - waited - act - screen - narrative), back: r(a.arrived - (a.at[1] - o)),
+        decode: r(a.decoded - a.arrived) };
+    });
   }
   // A way taken, read: its gesture's measure, and where its settling went (see felt).
   static async way(page: Page, touch: boolean): Promise<Felt> {
     const act = await page.locator(this.ways.of).first().getAttribute('data-act') ?? undefined;
     const g = await this.gesture(page, () => this.press(page, this.ways.of, touch, false)), t = await this.trace(page);
-    const [perform, answered, drawn] = [t.perform[0], t.answered[0], t.drawn[0]];
-    return { ...g, act, ...perform !== undefined && answered !== undefined ? { engine: answered - perform } : {},
+    const [perform, answered, drawn] = [t.perform[0], t.answered[0], t.drawn[0]], layers = await this.layers(page);
+    return { ...g, act, ...layers ? { layers } : {},
+      ...perform !== undefined && answered !== undefined ? { engine: answered - perform } : {},
       ...answered !== undefined && drawn !== undefined ? { drawn: drawn - answered } : {} };
   }
   // A way drawn among the rows shown, else turned to as a player turns to it (OR-5261): a busy place's four lead with
@@ -94,9 +126,30 @@ class Answered {
     (w as unknown as { __long: number[][] }).__long = [];
     new PerformanceObserver(l => (w as unknown as { __long: number[][] }).__long.push(...l.getEntries()
       .map(e => [Math.round(e.startTime), Math.round(e.duration)]))).observe({ type: 'longtask', buffered: true });
+    // Each act asked of the engine, by its envelope's id: when it was sent, and its reply's arrival, reading and
+    // stamps (the worker's own, on the shared clock, and the frame's timing), for its layers (OR-127).
+    type Asked = { id: number; sent: number; arrived?: number; decoded?: number; at?: [number, number];
+      timing?: Record<string, number> };
+    const asked: Asked[] = (w as unknown as { __asked: Asked[] }).__asked = [];
+    const Base = window.Worker, heard = (e: MessageEvent) => {
+      const arrived = performance.now(), m = e.data as { kind: string; id: number; at?: [number, number];
+        value?: { timing?: Record<string, number> } };
+      const a = m?.kind === 'reply' ? asked.find(x => x.id === m.id) : undefined;
+      if (a) { Object.assign(a, { arrived, decoded: performance.now(), at: m.at, timing: m.value?.timing }); }
+    };
+    const Heard = function (url: string | URL, options?: WorkerOptions) {
+      const worker = new Base(url, options);
+      worker.addEventListener('message', heard);
+      return worker;
+    } as unknown as typeof Worker;
+    Heard.prototype = Base.prototype; window.Worker = Heard;
     const post = Worker.prototype.postMessage;
-    Worker.prototype.postMessage = function (this: Worker, m: { request?: { kind: string } }, ...rest: never[]) {
-      if (m?.request && ['perform', 'travel'].includes(m.request.kind)) { w.__sent.push(m.request.kind); }
+    Worker.prototype.postMessage = function (this: Worker, m: { id?: number; request?: { kind: string } },
+      ...rest: never[]) {
+      if (m?.request && ['perform', 'travel'].includes(m.request.kind)) {
+        w.__sent.push(m.request.kind); asked.push({ id: m.id!, sent: performance.now() });
+        if (asked.length > 200) { asked.shift(); }
+      }
       if (m?.request?.kind === 'travel') { w.__sentAt.push(performance.now() - w.__pressed); }
       return post.call(this, m, ...rest);
     } as typeof post;
@@ -218,7 +271,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
   async function play(width: number, height: number, touch: boolean) {
     const { context, page, errors } = await begin(width, height, touch);
     // An ordinary act: the way into the town.
-    const act = await Answered.gesture(page, () => Answered.press(page, '[data-act^="exit:"]', touch));
+    const pressed = await Answered.gesture(page, () => Answered.press(page, '[data-act^="exit:"]', touch));
+    const layers = await Answered.layers(page), act = { ...pressed, ...layers ? { layers } : {} };
     // A talk opened, and a reply in it (not its leave-taking).
     const talk = await Answered.gesture(page, () => Answered.press(page, '[data-act$="#talk"]', touch));
     const reply = await Answered.gesture(page, () => Answered.press(page,
@@ -257,8 +311,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
     }
     const felt = Answered.felt(feel);
     console.log(`FEEL ${width}x${height} ${JSON.stringify(felt)}`);
+    const layered = Answered.layered(feel);
+    console.log(`LAYERS ${width}x${height} ${JSON.stringify(layered)}`);
     await context.close();
-    return felt;
+    return { ...felt, layered };
   }
   async function measured(width: number, height: number, touch: boolean) {
     const key = `${width}x${height}`;
@@ -272,6 +328,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
       // Each row drawn taken within the budget of its press; and over the ways taken after, at their p95.
       expect([act.ms, talk.ms, reply.ms].every(t => t !== undefined && t < Answered.budget)).toBe(true);
       expect(felt.ack.p95).toBeLessThan(Answered.budget);
+      // And no way pressed waits for the worker's thread behind what it does between frames longer than that (OR-127:
+      // a new life's world read into its packing at once had held the next way 70–110 ms; 12–26 ms at p95 since).
+      expect(felt.layered.queued?.p95).toBeLessThan(Answered.budget);
       // The feel read over the first way and all ten after it, never fewer (OR-5261: two, its p95 a first way's).
       expect(felt.acts).toBe(Answered.ways.n + 1);
       // One gesture, one command: the second press and the key while it was answered made none.
