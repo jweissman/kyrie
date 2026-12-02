@@ -10,6 +10,7 @@ import { Morale } from './rules/morale'; import { ShakingOff } from './rules/sha
 import { Tactics } from './tactics'; import { Parley } from './parley'; import { BattleRoll } from './battle-roll';
 import { Quarry } from './quarry'; import { Positions } from './rules/positions'; import { HitDicePool } from './rules/hit-dice-pool';
 import { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
+import { BattleAbilities } from './battle-abilities';
 import { Telegraph } from './telegraph'; import { FighterBody } from './fighter-body';
 import type { BattleState, CombatEvent, Command, EncounterParticipant, Fighter, Moment, Outcome, Scenario, Team } from './model';
 
@@ -20,18 +21,15 @@ export class Battle {
   private fighters: Fighter[]; private readonly catalogContext: ItemCatalog;
   // Foes that fled the fight: gone from it, but still themselves when it is over.
   private departed: Fighter[] = [];
-  private abilities: ArenaAbility[]; private expressions: Expressions;
+  private abilities: ArenaAbility[]; private expressions: Expressions; private kit: BattleAbilities;
   private content: Content; private order: string[] = [];
-  private cursor = 0;
-  private turn = 1;
-  private outcome: Outcome | null = null;
-  private history: CombatEvent[] = [];
+  private cursor = 0; private turn = 1;
+  private outcome: Outcome | null = null; private history: CombatEvent[] = [];
   // What each creature on the other side means to do this round, decided as the round begins.
   private intents = new Map<string, Command>();
   // Actions left in the current turn (Orsino's attacksPerTurn with extraAttacksPerTurn), and the one thing a creature
   // acting at random has fallen on doing.
-  private actions = 1;
-  private impulse?: Command;
+  private actions = 1; private impulse?: Command;
   // A fight that came at the company, seen as it began: the company acts first in the first round, and can get back
   // the way it came for certain (PT-10). Rounds begun, and how often the company has tried to run and been held.
   // A fight played out only to be reckoned (DangerSense's trials) keeps nothing of itself until it ends: the battle
@@ -58,7 +56,7 @@ export class Battle {
     const carried = [...new Map(this.fighters.flatMap(f => Object.keys(f.stock ?? {})
       .map(id => [id, f] as const)))].filter(([id]) => !base.some(a => a.id === id))
       .map(([id, f]) => structuredClone(ItemCatalog.fought(f, id)!));
-    this.abilities = carried.length ? [...base, ...carried] : base;
+    this.abilities = carried.length ? [...base, ...carried] : base; this.kit = new BattleAbilities(this.abilities);
     try { BattleRoll.validate(this.fighters, this.abilities); } catch (error) { this.lease?.release(); throw error; }
     // One of no campaign's (an arena's) is of the catalog's kinds alone; a campaign's is leased from its store.
     if (!this.lease) {
@@ -156,12 +154,10 @@ export class Battle {
   usable(actor: Fighter): ArenaAbility[] {
     // Orsino's pcTurn also offers every player-side combatant Wait and Flee.
     const known = [...actor.abilities, actor.equipment?.weapon?.missile ? 'ranged' : 'melee',
-      ...actor.team === 'fighters' ? ['wait', 'flee',
-        ...Parley.heard(
-          this.catalog, this.fighters, this.departed.length, !!this.terms.yields,
-        ) ? [Parley.id] : []] : []];
+      ...actor.team === 'fighters' ? ['wait', 'flee', ...Parley.heard(this.catalog, this.fighters, this.departed.length,
+        !!this.terms.yields) ? [Parley.id] : []] : []];
     const m = Effects.modifiers(actor);
-    const usable = this.abilities.filter(a => known.includes(a.id) && !a.world && Spellcasting.affordable(actor, a)
+    const usable = this.kit.listed(known).filter(a => !a.world && Spellcasting.affordable(actor, a)
       && !(actor.cooldowns[a.id] ?? 0)
       && (a.spell?.level ?? a.level ?? 0) <= Fighting.maxSpellLevel(actor.level)
       && !(a.spell && m.noSpellcasting)
@@ -236,6 +232,10 @@ export class Battle {
     return !!actor.windup && actor.windup.ability === command.ability && actor.windup.target === command.target;
   }
   private commandsFor(actor: Fighter): Command[] {
+    return this.kit.commands(actor.id, `${this.history.length}:${this.cursor}:${this.rounds}:${this.actions}:`
+      + `${actor.hp}:${actor.mana}`, () => this.worked(actor));
+  }
+  private worked(actor: Fighter): Command[] {
     const taunters = actor.statuses.filter(s => Effects.status(s.id).forceTarget && s.by)
       .map(s => s.by!).filter(id => this.fighters.some(f => f.id === id && f.hp > 0));
     const commands = this.usable(actor).flatMap(ability => {
@@ -258,7 +258,7 @@ export class Battle {
       c.actor === command.actor && c.ability === command.ability && c.target === command.target);
     if (!valid) { throw new Error('Illegal combat command'); }
     const actor = this.actor();
-    const ability = this.abilities.find(a => a.id === command.ability)!;
+    const ability = this.kit.take(command.ability)!;
     const start = this.history.length;
     // A creature on the other side winds up a big blow before it lands: this turn it gathers itself.
     if (ability.windup && actor.team !== 'fighters' && !this.winding(actor, command)) {
@@ -308,7 +308,8 @@ export class Battle {
     Quarry.record(this.fighters, this.history.slice(start));
     this.redeclare();
     this.commit();
-    return structuredClone(this.history.slice(start));
+    // A rehearsal's events are read, never kept: not copied (yard-1201).
+    return this.rehearsed ? this.history.slice(start) : structuredClone(this.history.slice(start));
   }
   // An intent made impossible since the round began (its creature taunted onto another, its target fallen) is
   // declared again, as its turn would choose, so that what the company sees coming is what comes (play 8: a revenant
@@ -330,7 +331,7 @@ export class Battle {
   private context(actor?: Fighter): EffectContext {
     return { ...actor ? { actor } : {}, ...actor?.team === 'fighters' ? { sure: !!this.opening, tries: this.held } : {},
       fighters: this.fighters, turn: this.turn, events: this.history,
-      content: this.content, abilities: this.abilities.map(a => a.id), retreat: false, location: null,
+      content: this.content, abilities: this.kit.ids, retreat: false, location: null,
       expressions: this.expressions, hook: AbilityUse.hooks.bind(AbilityUse),
       lapse: AbilityUse.lapse.bind(AbilityUse) };
   }

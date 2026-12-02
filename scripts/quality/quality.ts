@@ -27,6 +27,8 @@
 //              November: "a screen shouldn't give you that much at once"): crowded, the screens past four lines or ten
 //              clauses; lines and clauses, the most on one; doubled, an aim narrated that the menu offers; updates, an
 //              engine update in the flow; unsensed and mixed, sentences of no sense and of more than one. Counts.
+//   fight:     a rehearsed fight whole, a company of three against three gnolls, and duel, a warrior against a rat, in
+//              ms a fight (scripts/quality/fight-timings.ts: what the yard's ladder and every reckoning pay a fight)
 //   breaches:  the continuity census's opportunity and undertaking breaches over its three walks
 //   ci:        main's last successful CI run on a push, wall-clock minutes (from GitHub; skipped without gh)
 // Each is compared with scripts/quality/baseline.json, kept apart for CI and for a local machine (times differ): a
@@ -49,8 +51,9 @@ import { type Reading, type Walked, WalkTimings } from './walk-timings';
 import { type Cased, CaseTimings } from './case-timings';
 import { WordsRead } from './words-read';
 import { ScreenCensus } from './screen-census';
+import { type Fought, FightTimings } from './fight-timings';
 
-type Measure = 'slice' | Walked | Cased | Worded | Screened | 'breaches' | 'ci';
+type Measure = 'slice' | Walked | Cased | Fought | Worded | Screened | 'breaches' | 'ci';
 type Worded = 'words' | 'answer';
 type Screened = typeof ScreenCensus.measures[number];
 type Baseline = Record<'ci' | 'local', Partial<Record<Measure, number>>>;
@@ -62,6 +65,7 @@ export class Quality {
   static readonly walked: Walked[] = [...QualityBands.walked];
   static readonly cased: Cased[] = ['case', 'case80'];
   static readonly worded: Worded[] = ['words', 'answer'];
+  static readonly fought: Fought[] = ['fight', 'duel'];
   static readonly screened: Screened[] = [...ScreenCensus.measures];
   // What a run prints its readings after, for --from to find in its log.
   static readonly said = 'quality readings: ';
@@ -107,6 +111,10 @@ export class Quality {
     if (this.cased.some(m => this.want(only, m))) {
       const cased = await CaseTimings.played();
       for (const m of this.cased.filter(c => this.want(only, c))) { read[m] = cased[m]; }
+    }
+    if (this.fought.some(m => this.want(only, m))) {
+      const fought = await FightTimings.played();
+      for (const m of this.fought.filter(f => this.want(only, f))) { read[m] = fought[m]; }
     }
     if (this.worded.some(m => this.want(only, m))) {
       const worded = await WordsRead.played();
