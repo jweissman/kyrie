@@ -19,35 +19,81 @@ export interface Rename {
   readonly entities: Readonly<Record<string, string>>; readonly functions: Readonly<Record<string, string>>;
   readonly kinds: Readonly<Record<string, string>>;
 }
+// What a check is asked under: the compiler's rule (joined or not, its capabilities), and the pass it is asked in (its
+// pack: see packed), where it is asked in one.
+export interface At { joined: boolean; capabilities: Signature[]; pass?: Pack }
+// The checks one pass kept, and the lookups they made, each once; and what they answered as a whole, by pass and
+// renaming.
+export interface Pack {
+  notes: Set<string>; sealed: boolean;
+  verdicts: WeakMap<Pack, { renamed: WeakMap<Rename, { asked: number; held?: boolean }> }>;
+}
 export class CheckedActions {
   private static readonly kept = new WeakMap<object,
     { joined: boolean; capabilities: Signature[]; noted: string[] }>();
   // Whether the action was checked before by this rule, and every lookup it made answers as it did (answer: the
   // lookup's note as the module now answers it).
-  static holds(action: object, at: { joined: boolean; capabilities: Signature[] }, answer: (note: string) => string)
-    : boolean {
+  static holds(action: object, at: At, answer: (note: string) => string): boolean {
     if (this.oracle) { return false; }
     const was = this.kept.get(action);
     if (was) {
       return (at.joined || !was.joined) && was.capabilities === at.capabilities
-        && was.noted.every(n => answer(n) === n);
+        && (this.packed(action, at, answer) || was.noted.every(n => this.asked(answer, n) === n));
     }
     return at.joined && this.copied(action, at, answer);
   }
+  // The checks kept in one pass, as a whole (OR-5411): every lookup any of them made, each once. Where each answers as
+  // it did (renamed, for copies named into an installation alike), every check of the pass holds, and none is asked
+  // note by note: a crossing's composing had re-answered the shared rules' 115,000 notes, about 7,700 of them
+  // different, one declaration at a time. Where one answers otherwise, each is asked on its own notes, as before.
+  // Its verdict asked once in a pass, for each renaming (a pass: the compiler's validation under way, see At).
+  private static packed(root: object, at: At, answer: (note: string) => string, rename?: Rename): boolean {
+    const pack = this.packs.get(root), own = this.kept.get(root)?.noted.length ?? 0;
+    if (!pack?.sealed || !at.pass || !this.packing) { return false; }
+    let verdicts = pack.verdicts.get(at.pass);
+    if (!verdicts) { verdicts = { renamed: new WeakMap() }; pack.verdicts.set(at.pass, verdicts); }
+    const key = rename ?? this.plain, had = verdicts.renamed.get(key) ?? { asked: 0 };
+    verdicts.renamed.set(key, had);
+    if (had.held !== undefined) { return had.held; }
+    // Asked as a whole only once its members' own notes asked in the pass would come to as many as the whole's: a
+    // small pass, or a few of a large one, asks each on its own as before (never more than twice the fewer).
+    if (had.asked + own < pack.notes.size) { had.asked += own; return false; }
+    let held = true;
+    for (const n of pack.notes) {
+      const asked = rename ? this.renamed(n, [rename]) : n;
+      if (this.asked(answer, asked) !== asked) { held = false; break; }
+    }
+    had.held = held;
+    return held;
+  }
+  // The verdict of a pack asked without renaming (see packed).
+  private static readonly plain: Rename = { entities: {}, functions: {}, kinds: {} };
+  // A pass's pack: the checks it keeps, and their lookups; sealed as the pass ends, asked as a whole only after.
+  static pack(): Pack { return { notes: new Set(), sealed: false, verdicts: new WeakMap() }; }
+  static seal(pack: Pack): void { pack.sealed = true; }
+  private static readonly packs = new WeakMap<object, Pack>();
   // A copy of a declaration checked (see derived): every lookup its original's check made, renamed as it was, answers
   // as it did.
-  private static copied(action: object, at: { capabilities: Signature[] }, answer: (note: string) => string): boolean {
+  private static copied(action: object, at: At, answer: (note: string) => string): boolean {
     const from = this.origins.get(action), was = from && this.kept.get(from.root);
     if (!was || was.capabilities !== at.capabilities) { return false; }
-    const held = was.noted.every(n => {
+    const whole = from.renames.length === 1 && this.packed(from.root, at, answer, from.renames[0]);
+    const held = whole || was.noted.every(n => {
       const renamed = this.renamed(n, from.renames);
-      return answer(renamed) === renamed;
+      return this.asked(answer, renamed) === renamed;
     });
     this.counts[held ? 'held' : 'checked']++;
     return held;
   }
   // Copies passed on their originals' lookups, and copies whose lookups answered otherwise, checked whole.
-  static readonly counts = { held: 0, checked: 0 };
+  // And how many lookups were asked again of the module to pass a kept check (OR-5411's measure).
+  static readonly counts = { held: 0, checked: 0, answered: 0 };
+  private static asked(answer: (note: string) => string, note: string): string {
+    this.counts.answered++;
+    return answer(note);
+  }
+  // Kept checks asked as a whole (packed); off, each on its own notes alone, as before (the measure's baseline).
+  static packing = true;
   // Every check made whole, nothing passed on one before: the full computation the kept checks are held equal to.
   static oracle = false;
   // Copies of declarations, each to the one checked it was made from and the renamings between (see derived): held
@@ -81,9 +127,14 @@ export class CheckedActions {
     if (q !== 's' || a === 'c') { return note; }
     return `s ${a} ${r.functions[b] ?? b} ${types && types.split(',').map(t => r.kinds[t] ?? t).join(',')}`;
   }
-  static keep(action: object, at: { joined: boolean; capabilities: Signature[] }, noted: string[]) {
+  static keep(action: object, at: At, noted: string[]) {
     if (noted.includes(CheckedActions.unknown)) { return; }
-    this.kept.set(action, { ...at, noted: noted.map(n => this.note(n)) });
+    const kept = noted.map(n => this.note(n));
+    this.kept.set(action, { joined: at.joined, capabilities: at.capabilities, noted: kept });
+    if (at.pass && !at.pass.sealed) {
+      for (const n of kept) { at.pass.notes.add(n); }
+      this.packs.set(action, at.pass);
+    }
   }
   // Each note kept once among every check's: a world's thousands of acts look up the same few things (an s0 start's
   // 100,699 notes are 7,751), and each had been kept as it was made, a string of its parts joined (a rope, its parts

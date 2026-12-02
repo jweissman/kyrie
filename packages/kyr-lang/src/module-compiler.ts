@@ -7,7 +7,7 @@ import { World } from './world';
 import { VocabularyContext } from './vocabulary';
 import { EngineOwned } from './engine-owned';
 import { Arithmetic } from './arithmetic';
-import { CheckedActions } from './checked-actions';
+import { CheckedActions, type At, type Pack } from './checked-actions';
 import type { SiteSpan } from './declaration-sites';
 import { ModulePositions } from './module-positions';
 import { SceneMap } from './scene-map';
@@ -48,7 +48,7 @@ export class ModuleCompiler {
       predicates: [...module.relations, ...module.queries.map(q => ({ name: q.name,
         types: q.parameters.map(p => p.type), exclusive: false }))] };
     this.positions = new ModulePositions(module);
-    this.added = added;
+    this.added = added; this.pass = CheckedActions.pack();
     try {
       this.check(module);
       for (const goal of goals) { this.predicate(module, goal); }
@@ -60,10 +60,13 @@ export class ModuleCompiler {
       throw placed === error.message ? error : new Error(placed, { cause: error });
     } finally {
       this.lookup = undefined; this.signatures = new WeakMap(); this.positions = undefined; this.answers = new Map();
-      this.added = undefined;
+      this.added = undefined; if (this.pass) { CheckedActions.seal(this.pass); } this.pass = undefined;
+      this.at = undefined;
     }
   }
   private added?: Added;
+  // The checks this pass keeps, as a whole (CheckedActions.packed).
+  private pass?: Pack; private at?: At;
   private check(module: Module) {
     // What joined is checked in the whole (its places' parents and ways' ends looked up there); an id it shares with
     // the whole is the whole's, kept once as it is joined, so the whole's are unique as they were.
@@ -182,7 +185,8 @@ export class ModuleCompiler {
   // action, a rule, an observation.
   private action(module: Module, action: Module['actions'][number]) { this.once(module, action, () => this.whole(module, action)); }
   private once(module: Module, element: object, check: () => void) {
-    const at = { joined: this.joined, capabilities: this.capabilities };
+    const at = this.at ??= { joined: this.joined, capabilities: this.capabilities,
+      ...this.pass ? { pass: this.pass } : {} };
     if (CheckedActions.holds(element, at, n => this.answered(module, n))) { return; }
     const noted: string[] = [];
     this.noted = noted;
