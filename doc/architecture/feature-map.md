@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 153 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 590 pins (559 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 985 live rows, 315 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 153 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 590 pins (559 met, 0 missing, 31 unwritten; 64 experience pins in 6 families); 984 live rows, 314 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1373,7 +1373,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 18 met · 22 wanted · 19 defects
+- **Narration** · represented · 20 met · 22 wanted · 18 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
