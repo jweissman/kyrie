@@ -36,6 +36,32 @@ export class AimSaid {
     return joints.length ? title.slice(0, joints.at(-1)) : title;
   }
   static readonly room = 40;
+  // The aim as an act, for the row that takes it up (HeldActs.follow): an aim's row is said by what to do, never by
+  // how things stand. "Your sister went into the fallen stones" had stood as a row beside the way there, a statement
+  // where an act belongs (OR-6900). Its first sentence where that leads with what to do; else a later one that does,
+  // its "there" said as the place the aim is about (there: that place's name, where the company knows it), and none
+  // that leans on the sentence before ("it", "them"); else none, and the row is said by taking it up (HeldActs).
+  static act(aim: string, there?: string): string | undefined {
+    const sentences = aim.split(/(?<=[.!?])\s+/).map(x => x.trim()).filter(Boolean);
+    if (sentences[0] && this.doing(sentences[0])) { return this.short(aim); }
+    const placed = sentences.slice(1).filter(x => this.doing(x))
+      .map(x => there ? x.replace(/\bthere\b/, there) : x)
+      .find(x => !/\b(?:there|it|them)\b/i.test(x));
+    return placed ? this.short(placed) : undefined;
+  }
+  // Whether a sentence leads with what to do: its first word one of the verbs an aim bids by. A closed list, as the
+  // articles are: a name leads as a verb does ("Linnet Pennard is in labour", "Slay Avarrax"), and an aim whose verb
+  // is not known is said by taking it up, never by its words as a statement.
+  static doing(sentence: string): boolean {
+    return AimSaid.verbs.has(sentence.split(/\s+/)[0]!.toLowerCase());
+  }
+  static readonly verbs = new Set(['answer', 'ask', 'be', 'bring', 'buy', 'carry', 'catch', 'clear', 'climb', 'come',
+    'cross', 'decide', 'defend', 'deliver', 'draw', 'drive', 'earn', 'escape', 'fetch', 'find', 'follow', 'free',
+    'get', 'give', 'go', 'guard', 'hear', 'help', 'hire', 'hunt', 'keep', 'kill', 'learn', 'leave', 'lift', 'light',
+    'listen', 'look', 'make', 'meet', 'mend', 'open', 'pay', 'plead', 'protect', 'put', 'quiet', 'reach', 'read',
+    'recover', 'rescue', 'return', 'ride', 'ring', 'save', 'search', 'see', 'seek', 'sell', 'send', 'set', 'settle',
+    'show', 'slay', 'speak', 'spring', 'stop', 'take', 'talk', 'taste', 'tell', 'track', 'visit', 'wait', 'wake',
+    'walk', 'warn', 'watch', 'win', 'write']);
   static readonly stating = /^(?:the|a|an|your|his|her|their|our|my|this|that|these|those|someone|something)$/i;
   // Where a clause joins: a preposition, or a question's word ("Ask at the customs-house how many head …").
   static readonly joints =

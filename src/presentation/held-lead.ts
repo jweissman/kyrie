@@ -6,7 +6,6 @@ import type { Candidate } from '../ui/promotion';
 import { HeldActs } from './held-acts';
 import { PlayerView } from './player-view'; import { PlayerFrame } from './player-frame';
 import { Undertakings } from './undertakings';
-import { AimSaid } from './aim-said';
 
 type Stepping = Pick<Candidate, 'command' | 'for' | 'subject'> & { inside?: { command: string }[] };
 // The aim to follow (HeldActs.follow), held and nothing followed, whose next step is an act offered here: that act
@@ -34,7 +33,8 @@ export class HeldLead {
     if (!held.some(o => AimAdvances.of(campaign, this.own(campaign, command), o).has(command))) { return undefined; }
     const view = PlayerView.observe(campaign);
     const pull = HeldActs.pull(Undertakings.shown(campaign, view.objectives ?? [], view.location?.id ?? '').aims ?? []);
-    return pull && this.of(campaign, pull.id, AimSaid.short(pull.text)) === command ? pull.id : undefined;
+    const said = pull && (HeldActs.said({ map: view.map.places }, pull) ?? HeldActs.taking);
+    return pull && said && this.of(campaign, pull.id, said) === command ? pull.id : undefined;
   }
   // The command's own row, where its schema says which (a journey's leg, its way: PlayerView.only), else every row:
   // whether a row moves an aim on is read of that row alone (AimAdvances.of), so the frame is not built to ask it of

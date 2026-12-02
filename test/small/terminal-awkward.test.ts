@@ -57,14 +57,16 @@ describe('the terminal\'s human mode, in the awkward world', () => {
   it('leads with the engine\'s four, the rest a step away, and back folds them again on the same row', async () => {
     // The four by the commands that do them, as the terminal leads with them (Terminal.led: an opener by its act).
     const t = await Awkward.start(), four = TerminalDoable.led(t.glance, t.screen);
-    const k = await Keyed.play(t.session, ['down', 'down', 'down', 'down', 'return', 'down', 'left']);
+    // Three led: the aim to take up, Wenna, Osric; the way to the inn, which the aim leads by, is not beside it
+    // (OR-6901), so More is three rows down.
+    const k = await Keyed.play(t.session, ['down', 'down', 'down', 'return', 'down', 'left']);
     expect(k.frames[0]!.menu.rows.map(r => r.id)).toEqual(four);
     expect(k.frames[0]!.lines).toContain(`   ${k.frames[0]!.menu.rest!.length} more`);
     expect(k.frames[0]!.menu.rest!.length).toBeGreaterThan(10);
     // Unfolded on More, the focus on the first of the rest; folded, on More again.
-    expect(k.frames[4]!.focused).toBe(TerminalPicker.more);
+    expect(k.frames[3]!.focused).toBe(TerminalPicker.more);
     // The rest by kind of act, each kind folded: the focus on the first kind's own row.
-    expect(k.frames[5]!.focused).toBe(`${TerminalPicker.head}${k.frames[0]!.menu.rest![0]!.group}`);
+    expect(k.frames[4]!.focused).toBe(`${TerminalPicker.head}${k.frames[0]!.menu.rest![0]!.group}`);
     expect(k.frames.at(-1)!.focused).toBe(TerminalPicker.more);
     // The list never reflows: folded again, the picker is as tall as it was.
     expect(k.frames.at(-1)!.lines.length).toBe(k.frames[0]!.lines.length);
@@ -101,8 +103,9 @@ describe('the terminal\'s human mode, in the awkward world', () => {
   it('offers what has changed once an act is done, the focus on the first again', async () => {
     const t = await Awkward.start();
     const before = labels(await Keyed.play(t.session, []));
-    // The aim to follow leads the four (HeldActs.follow); Wenna's asking is the next.
-    const k = await Keyed.play(t.session, ['down', 'down', 'return']);
+    // The aim to follow leads the four (HeldActs.follow); Wenna's asking is the next (the way to the inn the aim leads
+    // by is not beside it: OR-6901).
+    const k = await Keyed.play(t.session, ['down', 'return']);
     expect(k.picked[0]).toEqual({ choice: 't__wenna_come' });
     const after = labels(k);
     expect(before).toContain('Ask Wenna whether she would come along');
@@ -191,12 +194,13 @@ describe('the terminal\'s human mode, in the awkward world, its rest and its dra
   // a time, and back shuts the group the focus is in before it folds the rest.
   it('folds the rest by kind of act, each group opened on Enter and shut again on back', async () => {
     const t = await Awkward.start();
-    const k = await Keyed.play(t.session, ['down', 'down', 'down', 'down', 'return', 'return', 'down', 'left']);
-    const heads = k.frames[5]!.menu.fold ? k.frames[5]!.lines.filter(l => /^[▸ ] \+ /.test(l)) : [];
+    // More three rows down (OR-6901: the aim to take up, Wenna, Osric).
+    const k = await Keyed.play(t.session, ['down', 'down', 'down', 'return', 'return', 'down', 'left']);
+    const heads = k.frames[4]!.menu.fold ? k.frames[4]!.lines.filter(l => /^[▸ ] \+ /.test(l)) : [];
     expect(heads.length).toBeGreaterThan(2);
     expect(heads.join(' ')).toMatch(/Speak · \d+/);
-    expect(k.frames[6]!.lines.some(l => /^[▸ ] − /.test(l))).toBe(true);
-    expect(k.frames[7]!.focused).not.toMatch(/^…group:/);
+    expect(k.frames[5]!.lines.some(l => /^[▸ ] − /.test(l))).toBe(true);
+    expect(k.frames[6]!.focused).not.toMatch(/^…group:/);
     expect(k.last.focused).toMatch(/^…group:/);
     expect(k.last.lines.some(l => /^[▸ ] − /.test(l))).toBe(false);
   });

@@ -7,6 +7,7 @@ import { Patience } from '../ui/patience';
 import { PlayerFrame } from './player-frame';
 import { Aspects } from './aspects';
 import { PileLead } from './pile-lead';
+import { HeldActs } from './held-acts';
 import type { Aspect, Mark, Promoted, Why } from './glance-types';
 
 // The kinds of act a player is offered, few enough to read at a glance (the owner, 14 November: a taxonomy of ten or
@@ -49,7 +50,8 @@ export class Offers {
   // screen: where the company stands; in a site or under the ground, each way is told by its bearing (frontier,
   // retreat, return).
   static scene(acts: Promoted[], ways: string[], cands: Candidate[],
-    { campaign, out, screen }: { campaign?: Campaign; out?: Set<string>; screen?: Screen } = {}): Offer {
+    { campaign, out, screen, beside }: { campaign?: Campaign; out?: Set<string>; screen?: Screen;
+      beside?: ReadonlySet<string> } = {}): Offer {
     const live = [...cands.filter(c => !c.barred), ...this.besides(cands, campaign, screen?.warned)];
     const byChoice = new Map(live.map(c => [c.choice, c]));
     // What an opener led with holds (the speaking door's words, read in its focus) is not led loose beside it: two of
@@ -74,6 +76,8 @@ export class Offers {
     // A way into another hex is the map's (the owner, 25 November): never a filler of the four, which would open the
     // map beside the map's own row ("Open the map" and "Open the world map" on one landing); only what leads there.
     const crossing = new Set(screen?.exits.filter(e => e.crosses).map(e => e.id) ?? []);
+    // Nor a way the aim to take up leads by, beside it (OR-6901: HeldActs.with).
+    const taking = HeldActs.taken(led, screen);
     // Of a kind not yet shown first; and where the scene has fewer than four kinds, the next of any (four waits in a
     // bare loft are four choices, not one).
     for (const distinct of [true, false]) {
@@ -98,7 +102,8 @@ export class Offers {
         // leading way is the glance's own (Glance.ways: the way on, or back in, PL-26).
         const reasonless = !c.whys.length && !waitsOnly && !(bare && type === 'wait') && !ways.includes(c.choice);
         if (shown.has(c.choice) || (distinct && types.has(type)) || upkeep || again || idle || reasonless
-          || crossing.has(c.choice) || c.passed || c.spent
+          || crossing.has(c.choice) || c.passed || c.spent || !!beside?.has(c.choice)
+          || (!!taking && HeldActs.leadsBy(c, taking.pull, taking.places))
           || held.has(c.command ?? '')) { continue; }
         // The ways of one choice side by side, or none of them (OR-242; see Alternatives).
         const choice = this.together(c, byChoice);
