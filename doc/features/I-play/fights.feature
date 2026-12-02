@@ -120,15 +120,6 @@ Feature: Fights that cost
     In: the fight laid out as a field
     Test: shakes the field once for a heavy blow the company took, keyed by that blow, and for nothing else
 
-  @OR-4731 @P2 @requirement
-  Scenario: A phone's field holds three foes whole
-    Wanted: A phone's field holds three foes whole: at 390 by 844 the third of three foes is under the field's fold
-      (the Spectrum's too), with the company in the head and the rows below; five faults before the field, three after
-      (scripts/contact-sheets.ts --walks fight).
-    Status: open
-    How: the foe's intent beside its bar on one line at a phone's width, or the hand's rows a size smaller in a fight.
-    When: open-1130's follow-on, Game
-
   Scenario: say the onslaught once where the act that drew it out ends on it
     Spec: test/small/fight-onslaught-once.test.ts
     In: the fight's opening lines
