@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'bun:test';
+import { RepetitionCensus, type Turn } from '../../scripts/repetition-census';
+
+// The repetition census's trips (OR-6903): a trip below reads the same as the last by its rooms, foes and finds and
+// what the world presented in each room, as the world's facts (the bands standing there, what was perceived, by id),
+// never by the words told, which vary with the dice and the wording. A trip that truly repeats, told otherwise, is
+// still the same; one where the world had news is not, whatever rooms the dice took.
+const turn = (n: number, at: string, o: { told?: string[]; shown?: string[]; fight?: boolean; below?: boolean } = {}):
+  Turn => ({ n, at, four: [], chose: 'go', told: o.told ?? [], fresh: false, ...o.shown ? { shown: o.shown } : {},
+  coin: 0, rations: 0, items: 0, below: o.below ?? true, fight: o.fight ?? false });
+const first = [turn(0, 'mouth', { told: ['Stones stand in the dark.'], shown: ['seen:mouth_scene', 'band:bats'] }),
+  turn(1, 'passage', { told: ['A passage of slabs.'], shown: ['seen:passage_scene'] }),
+  turn(2, 'chamber', { told: ['The bats come at you.'], shown: ['band:rats'], fight: true }),
+  turn(3, 'green', { below: false })];
+// Down again by the same two rooms, told as the dice and the wording fall, and with whatever news the world has.
+const again = (o: { told: string[]; news?: string[] }) => RepetitionCensus.trips([...first,
+  turn(4, 'mouth', { told: [o.told[0]!], shown: ['seen:mouth_scene', 'band:bats', ...o.news ?? []] }),
+  turn(5, 'passage', { told: [o.told[1]!], shown: ['seen:passage_scene'] })])[1]!.same!;
+describe('a trip below', () => {
+  it('that repeats the last is the same, told in other words', () => {
+    expect(again({ told: ['Standing stones make a court in the dark.', 'Slabs roof the way, low.'] }))
+      .toBeGreaterThanOrEqual(0.75);
+  });
+  it('where the world had news is not the same, in the same rooms', () => {
+    expect(again({ told: ['Stones stand in the dark.', 'A passage of slabs.'],
+      news: ['seen:newcomers_sign', 'band:gnolls'] })).toBeLessThan(0.75);
+  });
+});
