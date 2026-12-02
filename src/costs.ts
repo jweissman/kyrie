@@ -44,11 +44,19 @@ export interface Cost { n: number; ms: number; bytes: number; ids: string[] }
 export type Tally = Partial<Record<Stage, Cost>>;
 export class Costs {
   private static readonly tally = new Map<Stage, Cost>();
+  // The tally of the work under way, where something can tell one piece of work from another (test/support/cost-scope:
+  // a spec's own, apart from what an earlier spec left running in the process; a probe's world had been charged a
+  // whole world composed beside it, feat-told in a shard of CI). Not set in the browser: there every note is the
+  // process's alone.
+  static scope?: () => Map<Stage, Cost> | undefined;
   static note(stage: Stage, ms: number, o: { bytes?: number; id?: string } = {}): void {
-    const c = this.tally.get(stage) ?? { n: 0, ms: 0, bytes: 0, ids: [] };
-    c.n++; c.ms += ms; c.bytes += o.bytes ?? 0;
-    if (o.id && c.ids.length < 200) { c.ids.push(o.id); }
-    this.tally.set(stage, c);
+    for (const tally of [this.tally, this.scope?.()]) {
+      if (!tally) { continue; }
+      const c = tally.get(stage) ?? { n: 0, ms: 0, bytes: 0, ids: [] };
+      c.n++; c.ms += ms; c.bytes += o.bytes ?? 0;
+      if (o.id && c.ids.length < 200) { c.ids.push(o.id); }
+      tally.set(stage, c);
+    }
   }
   static time<T>(stage: Stage, f: () => T, o: { bytes?: number; id?: string } = {}): T {
     const began = performance.now();
