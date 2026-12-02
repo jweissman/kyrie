@@ -364,3 +364,50 @@ Feature: Fights that cost
     Spec: test/small/fight-last-blow-told.test.ts
     In: a fight's last blow, told with the harm it did
     Test: is said, with each fall, and only its harm left to the log
+
+  Scenario: reads a build up a ladder of fights the same way every time, and the whole ladder fast
+    Spec: test/small/yard.test.ts
+    In: the yard
+    Test: reads the same build the same way every time, and the whole ladder fast
+
+  Scenario: reads plate as harder to strike, the armoured foe beaten and the weakness gone
+    Spec: test/small/yard.test.ts
+    In: the yard
+    Test: reads plate as harder to strike and no lower on the ladder, the armoured foe beaten and the weakness gone
+
+  @OR-6305 @P2 @requirement
+  Scenario: The yard as an act: try your arms against the storekeeper, and the company read as it is set up
+    Wanted: The yard's reading (Yard.read, Sparring.words) asked in play, once fights run fast enough (the owner, 1
+      December: the analysis "demands that we run fights extremely quickly to be efficient"): one place's row under
+      compactification, the reference town's storekeeper who keeps arms on pegs ("Try your arms against Levan") and a
+      town's master-at-arms in its drill-yard; nothing changes but the hour, and asked again in plate it reads the
+      company in plate | yard-1201, 1 Dec
+    Status: open (1 Dec)
+    How: built and proved on yard-1201 then held back: a core action spar(actor, master, site) on a relation
+      spars(group), asserted for the reference merchant (src/world/reference-settlement.ts) and every drill master
+      (data/generation/town/teachers.kyrt), told by a teller in src/narrative/telling.ts (no Result line, so the
+      reading is the told line kept whole); its pin read Levan's reading at s0, unchanged on asking again and changed
+      in plate ("Hard to strike"); the ladder about 100 ms headless after the fight work (scripts/quality/fight-timings)
+    When: M22-beta, Game
+
+  @OR-6302 @P2 @requirement
+  Scenario: A build's change reads as that change: a fight's draws keyed by who draws them, not one stream
+    Wanted: The yard's fights share their seeds across builds, but a fight draws its dice from one sequential stream,
+      so a change as small as +2 initiative reorders every roll after it and can move the reading a rung by chance
+      (a Tactician read a rung lower than the same build without it, under other seeds): each actor's draws keyed by
+      the actor and its turn (the standing ruling: random draws keyed by stable identity), so two builds differ only
+      where they differ | yard-1201, 1 Dec
+    Status: open (1 Dec)
+    How: Battle's dice from a stream per combatant and turn (src/battle.ts); then the yard's three trials per rung
+      may hold, and a spec that +2 initiative changes only who acts first
+    When: M22-beta, Instruments
+
+  @OR-6303 @P2 @direction
+  Scenario: A constrained start is a build puzzle: its arena a ladder most builds cannot climb, its share counted
+    Wanted: The yard's ladder is a parameter (Yard.read's ladder: a named run of seeded fights); a constrained start
+      (the Gladiator first) gets its arena's ladder, scored by the same reading, and a census over the builds creation
+      can make shows the share that climb it, held low ("most builds shouldn't be able to solve it": the owner, 1 Dec)
+    Status: open (1 Dec)
+    How: a Ladder in data beside the start; a census script over creation's builds (callings × perks × gear), its
+      share a ratchet
+    When: M22-beta, Game
