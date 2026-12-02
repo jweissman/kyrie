@@ -119,6 +119,12 @@ export class DocMove {
     }
     return out;
   }
+  // The code lines a repair takes past the lint's 120 columns (a longer path in a comment): to be wrapped by hand.
+  static long(edits: Map<string, string>): string[] {
+    return [...edits].filter(([f]) => /\.(ts|tsx|js)$/.test(f)).flatMap(([f, t]) => t.split('\n')
+      .map((l, i) => l.length > 120 && !readFileSync(f, 'utf8').split('\n').includes(l) ? `${f}:${i + 1}` : '')
+      .filter(Boolean));
+  }
   static main(args: string[]): number {
     const [file] = args.filter(a => !a.startsWith('--'));
     const allowHeld = args.includes('--allow-held'), self = new DocMove();
@@ -128,6 +134,7 @@ export class DocMove {
     console.log(`${self.moves.length} files move; ${kept.length} stay; ${edits.size} files repaired`);
     for (const f of kept) { console.log(`  stays ${f}`); }
     for (const f of [...edits.keys()].sort()) { console.log(`  repairs ${f}`); }
+    for (const l of DocMove.long(edits)) { console.log(`  wrap past 120 columns: ${l}`); }
     if (touched.length && !allowHeld) { console.log(`held files would change: ${touched.join(', ')}`); return 3; }
     if (!args.includes('--apply')) { return 0; }
     for (const [f, t] of edits) { writeFileSync(f, t); }

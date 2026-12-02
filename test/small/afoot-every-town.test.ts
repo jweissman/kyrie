@@ -3,9 +3,9 @@ import { WorldAssembler } from '../../src/world/world-assembler';
 import { RegionAfoot } from '../../src/world/region-afoot';
 
 // Something going on in every generated town that moves on by the days (data/generation/town/afoot.kyrt; the census,
-// doc/history/design/situations-census.md): in a1, iscoed, thorn and ash, every settlement draws one, no two of a country the
-// same while the pool has others, each told in three stages by the clock with a point to step in, and a boat only
-// where there is water.
+// doc/history/design/situations-census.md): in a1, iscoed, thorn and ash, every settlement draws one, no two of a
+// country the same while the pool has others, each told in three stages by the clock with a point to step in, and a
+// boat only where there is water.
 describe('what is afoot in every generated town', () => {
   it('is one of the pool in each, three stages and a way in, none twice in a country', () => {
     for (const seed of ['a1', 'iscoed', 'thorn', 'ash']) {

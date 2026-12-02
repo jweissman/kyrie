@@ -3,10 +3,10 @@ import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner } from '../../../src/cli/runner';
 
 // Something going on in every generated town that moves on by the days, whether or not the company acts (the owner's
-// first-hour beat sheet, checkpoint 10; data/generation/town/afoot.kyrt; doc/history/design/situations-census.md). Iscoed's
-// Wrackham has two neighbours at odds over a garden wall: seen on three returns days apart, shouting, then silent and
-// building the wall higher, and at the last, because the company carried a word over it, sharing a jug on it.
-// Porthalen's barn, left alone, goes up all the same.
+// first-hour beat sheet, checkpoint 10; data/generation/town/afoot.kyrt; doc/history/design/situations-census.md).
+// Iscoed's Wrackham has two neighbours at odds over a garden wall: seen on three returns days apart, shouting, then
+// silent and building the wall higher, and at the last, because the company carried a word over it, sharing a jug on
+// it. Porthalen's barn, left alone, goes up all the same.
 const text = (r: Runner) => r.said('look').scene.lines.join(' ').replace(/[‘’]/g, "'");
 describe('a town\'s own goings-on, moved on by the days', () => {
   it('is seen at three stages on three returns to Wrackham, and remembers the word carried over the wall', async () => {

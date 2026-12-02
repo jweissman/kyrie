@@ -5,16 +5,16 @@ import type { KnownCountry } from './known-country';
 
 type Plan = (campaign: Campaign, place: string) => Itinerary | undefined;
 // The way down a company has made sure, gone in one act (the cold-play review's Wave 2, "compress the secured descent":
-// doc/history/design/cold-play-8-to-8-5-2026-11-27.md). Five expeditions on the reference seed spent most of their routine
-// walking the same woods and the same rooms down to where they had been before. Once the company has made a place
-// below sure (a rope left hanging in a shaft, a winding-gear set working: the world's secured(p), data/rules/
+// doc/history/design/cold-play-8-to-8-5-2026-11-27.md). Five expeditions on the reference seed spent most of their
+// routine walking the same woods and the same rooms down to where they had been before. Once the company has made a
+// place below sure (a rope left hanging in a shaft, a winding-gear set working: the world's secured(p), data/rules/
 // passages.kyr), it may go down to it from above ground in one act, a journey (travel:) like any walk about the town:
 // leg by leg, each the ordinary way (Travel.go), so that it takes the time, burns the light and eats the food that the
 // legs do, and stops where anything on the way asks for the player (a band come in, a sign at a way's mouth, a way
 // barred, a fight, a hurt, nightfall, the dark with no light burning). It is offered only where every room on the way
-// is one the company has been in, so that going down never passes a room it has not seen; and only while the thing
-// that made the place sure stands as the company left it. The telling of a journey names where it went by
-// (Glance.came), so the place is kept. What the company knows of it is read through the knowledge door (KnownCountry).
+// is one the company has been in, so that going down never passes a room it has not seen; and only while the thing that
+// made the place sure stands as the company left it. The telling of a journey names where it went by (Glance.came), so
+// the place is kept. What the company knows of it is read through the knowledge door (KnownCountry).
 export class Descents {
   // plan: the one planner (Itineraries.plan), which the walks about the town are laid by too.
   static of(campaign: Campaign, plan: Plan, country: KnownCountry): Itinerary[] {

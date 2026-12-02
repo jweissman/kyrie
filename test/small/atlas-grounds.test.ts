@@ -7,13 +7,13 @@ import type { Promoted } from '../../src/presentation/glance-types';
 
 // Each colour the company is shown stands on its grounds (the owner's commission, 28 November: "Can the engine explain,
 // for every colored opportunity the player sees, why this particular character is justified in seeing it?"; the census,
-// doc/history/reviews/atlas-epistemology-census-2026-11-28.md). A witness says an act is so; Grounds says how the company
-// knows it: here a blue question, on the kernel. Put on grounds it holds, it is blue and says them; one anyone may put
-// is blue and no more than may, though it be offered only for the company's not knowing what it tells; one whose words
-// name what the company has never met is kept as unjustified (census) or fails the glance (strict); a claim with no
-// ground at all is drawn plain (production). Someone who might join,
-// perceived a place off and unknown, is perhaps that and no more, and so is the way to them (the owner's declared
-// reach, Perception: a possible companion a place off, for anyone).
+// doc/history/reviews/atlas-epistemology-census-2026-11-28.md). A witness says an act is so; Grounds says how the
+// company knows it: here a blue question, on the kernel. Put on grounds it holds, it is blue and says them; one anyone
+// may put is blue and no more than may, though it be offered only for the company's not knowing what it tells; one
+// whose words name what the company has never met is kept as unjustified (census) or fails the glance (strict); a claim
+// with no ground at all is drawn plain (production). Someone who might join, perceived a place off and unknown, is
+// perhaps that and no more, and so is the way to them (the owner's declared reach, Perception: a possible companion a
+// place off, for anyone).
 const world = (ground: string) => `
   Place green "the green" is room at 0, 0 outdoors.
   Place taproom "the taproom" is room at 1, 0.
