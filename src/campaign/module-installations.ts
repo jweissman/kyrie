@@ -171,7 +171,9 @@ export class ModuleInstallations {
   // once, when the last is in (see Campaign.assemble), not again after each.
   // The joined module checked: its declarations, and what can be discovered in its world; joined to one checked
   // already, what joined it since (see JoinedCheck).
-  static check(module: Instance['module'], world: World) { JoinedCheck.check(module, world); }
+  static check(module: Instance['module'], world: World) {
+    JoinedCheck.check(module, world, this.keyed.entities.index(module.entities));
+  }
   // A part's exports are its host's, as if declared by it (another module imports the company's approach as the
   // region's): the host's installation, with them.
   private static joinedTo(installations: InstalledModule[], draft: ModuleDraft): InstalledModule[] {

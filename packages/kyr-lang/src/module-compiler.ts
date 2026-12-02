@@ -2,7 +2,7 @@ import { Spatial } from './spatial';
 import { ComputedRelations } from './computed-relations';
 import { ObservationText } from './observation-text';
 import { Deem } from 'deem';
-import type { Aspect, Call, Change, Instance, Module, NumberValue, Predicate, Signature, Value } from './module';
+import type { Aspect, Call, Change, Entity, Instance, Module, NumberValue, Predicate, Signature, Value } from './module';
 import { World } from './world';
 import { VocabularyContext } from './vocabulary';
 import { EngineOwned } from './engine-owned';
@@ -17,9 +17,14 @@ import { ModuleDiagnosticText } from './module-diagnostic-text';
 import { VerbDeclarations } from './verb-declarations';
 
 // Name lookups for one validation pass; validation reads every action, so linear scans make it quadratic.
-interface Lookup { types: Map<string, string>; relations: Signature[]; predicates: Signature[] }
+interface Lookup { entities: ReadonlyMap<string, Entity>; relations: Signature[]; predicates: Signature[] }
 // What rolls a module's dice once as it is instantiated, made for its seed: the runtime's, by its rules (Expressions).
 export interface Dice { number(expression: string): number }
+// What joined a module checked already (JoinedCheck, OR-5410): its spatial and entity integrity, its functions' kinds
+// and its queries checked for these alone, each looked up in the whole; what was there is as it was checked. index: the
+// whole's entities by id, kept with it (each id once, as joined), not made again.
+export type Added = Pick<Module, 'entities' | 'relations' | 'measures' | 'queries'>
+  & { index?: ReadonlyMap<string, Entity> };
 export class ModuleCompiler {
   static readonly aspects: readonly Aspect[] = ['fixture', 'feature', 'sign', 'weather', 'ambience', 'event', 'revelation',
     'reading', 'hearsay', 'sound', 'felt'];
@@ -37,11 +42,13 @@ export class ModuleCompiler {
   // goals: predicates over the module (a pressure's measure, outcomes, people's goals), each checked in the one pass
   // with it, rather than the whole module checked again as each one's goal: a scenario of a hundred people had been
   // checked whole hundreds of times, a second of a generated start (Mission 21, world/construction.md §6).
-  validate(module: Module, goals: readonly Predicate[] = []) {
-    this.lookup = { types: new Map(module.entities.map(e => [e.id, e.type])), relations: module.relations,
+  // added: what joined the module since it was checked (see Added); the rest is checked as given.
+  validate(module: Module, goals: readonly Predicate[] = [], added?: Added) {
+    this.lookup = { entities: added?.index ?? new Map(module.entities.map(e => [e.id, e])), relations: module.relations,
       predicates: [...module.relations, ...module.queries.map(q => ({ name: q.name,
         types: q.parameters.map(p => p.type), exclusive: false }))] };
     this.positions = new ModulePositions(module);
+    this.added = added;
     try {
       this.check(module);
       for (const goal of goals) { this.predicate(module, goal); }
@@ -51,15 +58,22 @@ export class ModuleCompiler {
       const ids = [...module.actions.map(a => a.id), ...(module.rules ?? []).map(r => r.id)];
       const placed = SceneMap.placed(error.message, ids);
       throw placed === error.message ? error : new Error(placed, { cause: error });
-    } finally { this.lookup = undefined; this.signatures = new WeakMap(); this.positions = undefined; }
+    } finally {
+      this.lookup = undefined; this.signatures = new WeakMap(); this.positions = undefined; this.answers = new Map();
+      this.added = undefined;
+    }
   }
+  private added?: Added;
   private check(module: Module) {
-    Spatial.validate(module);
+    // What joined is checked in the whole (its places' parents and ways' ends looked up there); an id it shares with
+    // the whole is the whole's, kept once as it is joined, so the whole's are unique as they were.
+    const entities = this.added?.entities ?? module.entities;
+    Spatial.validate(module, this.added?.entities, this.lookup?.entities);
     ModuleCompiler.unique(module.kinds, 'kind');
-    ModuleCompiler.unique(module.entities.map(e => e.id), 'entity');
+    ModuleCompiler.unique(entities.map(e => e.id), 'entity');
     ModuleCompiler.unique(module.actions.map(a => a.id), 'action');
     ModuleCompiler.unique([...module.relations, ...module.measures, ...module.queries].map(s => s.name), 'function');
-    for (const entity of module.entities) {
+    for (const entity of entities) {
       this.kind(module, entity.type);
       if ((entity.type === 'member') !== !!entity.creatureId) {
         throw new Error(`Member reference ${entity.id} needs an explicit canonical creature binding`);
@@ -69,7 +83,7 @@ export class ModuleCompiler {
         throw new Error(`${entity.id} is seen as "${entity.alias.name}" until ${entity.alias.until}, which is not a fact`);
       }
     }
-    ModuleCompiler.unique(module.entities.filter(e => e.creatureId).map(e => e.creatureId!), 'creature binding');
+    ModuleCompiler.unique(entities.filter(e => e.creatureId).map(e => e.creatureId!), 'creature binding');
     this.signaturesOf(module);
     this.behaviours(module);
     this.number(module.budget);
@@ -79,12 +93,13 @@ export class ModuleCompiler {
   }
   // Relations, measures and queries: well-typed, and no query defined in terms of itself.
   private signaturesOf(module: Module) {
-    for (const [index, signature] of [...module.relations, ...module.measures].entries()) {
+    const { relations, measures, queries } = this.added ?? module;
+    for (const [index, signature] of [...relations, ...measures].entries()) {
       signature.types.forEach((type, i) => this.kind(module, type,
-        index < module.relations.length ? this.positions?.type(index, i) : undefined));
+        index < relations.length && !this.added ? this.positions?.type(index, i) : undefined));
       if (signature.exclusive && signature.types.length < 1) { throw new Error('Exclusive relation needs an argument'); }
     }
-    for (const query of module.queries) {
+    for (const query of queries) {
       ModuleCompiler.unique(query.parameters.map(p => p.name), 'query parameter');
       const bindings = Object.fromEntries(query.parameters.map(p => [p.name, p.type]));
       query.parameters.forEach(p => p.type === 'number' || this.kind(module, p.type));
@@ -168,13 +183,20 @@ export class ModuleCompiler {
   private action(module: Module, action: Module['actions'][number]) { this.once(module, action, () => this.whole(module, action)); }
   private once(module: Module, element: object, check: () => void) {
     const at = { joined: this.joined, capabilities: this.capabilities };
-    if (CheckedActions.holds(element, at, n => this.answer(module, n))) { return; }
+    if (CheckedActions.holds(element, at, n => this.answered(module, n))) { return; }
     const noted: string[] = [];
     this.noted = noted;
     try { check(); } finally { this.noted = undefined; }
     CheckedActions.keep(element, at, noted);
   }
   private noted?: string[];
+  // Each lookup answered once in a check: a world's declarations make the same few (see CheckedActions.note).
+  private answers = new Map<string, string>();
+  private answered(module: Module, note: string): string {
+    let out = this.answers.get(note);
+    if (out === undefined) { out = this.answer(module, note); this.answers.set(note, out); }
+    return out;
+  }
   // A lookup's note as the module answers it now: `t <id> <type>`, `k <kind>`, `s <list> <name> <types>`.
   private answer(module: Module, note: string): string {
     const [q, a, b] = note.split(' ');
@@ -226,16 +248,17 @@ export class ModuleCompiler {
     const module: Module = { ...definition, budget: Settling.number(expressions, definition.budget),
       initial: definition.initial.map(change), goal: when(definition.goal),
       queries: definition.queries.map(q => ({ ...q, body: when(q.body) })),
-      actions: definition.actions.map(a => ({ ...a, requires: when(a.requires), success: a.success.map(change),
-        failure: a.failure.map(change), ...a.interrupt ? { interrupt: when(a.interrupt) } : {},
+      actions: definition.actions.map(a => CheckedActions.derived({ ...a, requires: when(a.requires),
+        success: a.success.map(change), failure: a.failure.map(change),
+        ...a.interrupt ? { interrupt: when(a.interrupt) } : {},
         ...a.told ? { told: a.told.map(t => ({ ...t, when: when(t.when) })) } : {},
-        ...a.duration ? { duration: Settling.value(expressions, a.duration) } : {} })),
-      ...definition.rules ? { rules: definition.rules.map(r => ({ ...r, when: when(r.when),
-        effects: r.effects.map(change) })) } : {},
+        ...a.duration ? { duration: Settling.value(expressions, a.duration) } : {} }, a)),
+      ...definition.rules ? { rules: definition.rules.map(r => CheckedActions.derived({ ...r, when: when(r.when),
+        effects: r.effects.map(change) }, r)) } : {},
       ...definition.pursuits ? { pursuits: definition.pursuits.map(p => ({ ...p, when: when(p.when),
         target: when(p.target) })) } : {},
-      ...definition.observations ? { observations: definition.observations.map(o => ({ ...o, when: when(o.when) })) }
-        : {},
+      ...definition.observations ? { observations: definition.observations.map(o => CheckedActions.derived({ ...o,
+        when: when(o.when) }, o)) } : {},
       ...definition.objectives ? { objectives: definition.objectives.map(o => ({ ...o, when: when(o.when) })) } : {} };
     const world = new World(module).apply(module.initial);
     return { module, world: world.snapshot, budget: World.literal(module.budget) };
@@ -264,7 +287,7 @@ export class ModuleCompiler {
     if (repeated.length) { throw new Error(`Duplicate ${label} ${[...new Set(repeated)].join(', ')}`); }
   }
   private type(module: Module, id: string): string | undefined {
-    const type = this.lookup ? this.lookup.types.get(id) : module.entities.find(e => e.id === id)?.type;
+    const type = this.lookup ? this.lookup.entities.get(id)?.type : module.entities.find(e => e.id === id)?.type;
     this.noted?.push(`t ${id} ${type ?? ''}`);
     return type;
   }

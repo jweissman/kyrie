@@ -429,3 +429,27 @@ Feature: Incremental computation
     Spec: test/small/rule-solve-held.test.ts
     In: a rule found idle by its solve
     Test: sleeps while others walk elsewhere, and wakes when the company or someone where it stands moves
+
+  Scenario: joins the world the full check joins, its declarations in their order and its digest, checking little
+    Spec: test/small/check-evidence.test.ts
+    In: what a module's check found, carried to its join
+    Test: joins the world the full check joins, its declarations in their order and its digest, checking little
+    Sources: OR-5410
+
+  Scenario: checks whole a copy whose lookup answers otherwise in the world, refusing as the full check refuses
+    Spec: test/small/check-evidence.test.ts
+    In: what a module's check found, carried to its join
+    Test: checks whole a copy whose lookup answers otherwise in the world, refusing as the full check refuses
+    Sources: OR-5410
+
+  Scenario: passes a copy on its original's lookups, renamed, and checks whole one whose answers changed
+    Spec: test/small/check-evidence.test.ts
+    In: what a module's check found, carried to its join
+    Test: passes a copy on its original's lookups, renamed, and checks whole one whose answers changed
+    Sources: OR-5410
+
+  Scenario: say where a page's request went, its frame and the game kept charged to it, and add up to no more
+    Spec: test/small/receipt-timings.test.ts
+    In: a receipt's timings
+    Test: say where a page's request went, its frame and the game kept charged to it, and add up to no more
+    Sources: the architecture review of 1 December (timings on the receipt)
