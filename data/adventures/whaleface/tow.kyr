@@ -1,0 +1,171 @@
+Module whaleface "A Face for the Whale" {
+  Relation exposed(place).
+  Initially Assert exposed(still). Initially Assert exposed(broad).
+
+  Rule sag_drift when watch(clock) >= nextSag() and not state(whale, freed) { Increase sag() by 1. Increase nextSag() by 36. }
+  Rule whale_hangs near whale when sag() >= 2 and state(whale, high) once says "The whale has come down a little in the night. You can tell by the village: the shadow has a new edge." { Assert state(whale, hanging). }
+  Rule whale_low near whale when sag() >= 4 and state(whale, hanging) once says "The whale is low now. People have stopped talking in the street, and the dogs have gone indoors." { Assert state(whale, low). }
+  Rule whale_roofs near whale when sag() >= 5 and state(whale, low) once says "The whale's belly touches the chimney-pots of Ostrel, and the tiles begin to sing." { Assert state(whale, roofs). }
+  Rule whale_down when sag() >= 6 and state(whale, roofs) { Assert state(whale, grounded). }
+
+  Rule whale_follows when towing(party) and at(party, ?p) and at(whale, ?q) and distinct(?p, ?q) {
+    Retract at(whale, ?q). Assert at(whale, ?p).
+    Retract at(netline, ?q). Assert at(netline, ?p).
+  }
+
+  Rule haul_one near whale when hauling() == 1 and hauls() == 0 and watch(clock) >= nextHaul() says "At two the capstan begins to clack. Eight men take the first turn, and a hand's length of line comes in, and over the mere the whale settles a little, as a man sits down in a chair he cannot see." { Increase hauls() by 1. Increase sag() by 1. Increase nextHaul() by 12. }
+  Rule haul_two near whale when hauling() == 1 and hauls() == 1 and watch(clock) >= nextHaul() says "The capstan clacks again. The shadow of the whale comes down the street by a house, and the people on the quay move back from it without being asked." { Increase hauls() by 1. Increase sag() by 1. Increase nextHaul() by 12. }
+  Rule haul_three near whale when hauling() == 1 and hauls() == 2 and watch(clock) >= nextHaul() says "At the third turn there is a sound from the mere that is not a song. The whale has found the ground it was looking for." { Increase hauls() by 1. Increase sag() by 1. }
+
+  Rule wind_rises near whale when state(wind, fair) and watch(clock) >= squallAt() - 6 says "The weathercock swings, and stops, and swings. Out on the north of the mere the water has gone the colour of slate." { Assert state(wind, rising). }
+  Rule wind_blows near whale when state(wind, rising) and watch(clock) >= squallAt() says "The front comes down the mere like a hand wiping a table. The reeds go flat, and the water stands up in ridges, and every lamp on the quay gutters." { Assert state(wind, blowing). }
+  Rule wind_passes near whale when state(wind, blowing) and watch(clock) >= squallEnds() says "The wind drops, as it began, all at once. The mere settles. There are stars in it again." { Assert state(wind, passed). }
+  Observe wind_sign at still as sign when state(wind, rising) "The cold has a smell of snow on it. Tippet said so. Out on the water, nothing is quite still.".
+
+  Rule squall_hits when state(wind, blowing) and towing(party) and at(party, ?p) and exposed(?p) and not stilled(party) and not squallHit(party) once says "The gust takes the open water in the middle of the boats. The face in the net shatters into a thousand pieces and mends, and the whole whale lurches, and the song cracks, and comes down a hundred feet." { Assert squallHit(party). Increase sag() by 2. }
+
+  Action pour_oil(actor: group, site: place) "Pour lamp-oil on the water round the net, to flatten the gusts" {
+    Requires able(actor) and company(actor) and at(actor, site) and exposed(site) and holding(actor, lamp_oil) and not stilled(actor) and (state(wind, rising) or state(wind, blowing)).
+    Time 10 minutes.
+    On success { Spend lamp_oil from actor. Assert stilled(actor). }
+    Result "Pellick's barge-hands pour the oil down the boats' sides, a flask to a boat, and a skin spreads over the black water with a rainbow in it. The gusts walk across it like men on ice, and slide, and do no harm. The face of the whale lies in the oil, calm and slightly iridescent, and for the first time it looks a little amused.".
+  }
+  Action ring_boats(actor: group, site: place) "Ring the net with the netters' boats, hull to hull, as a windbreak" {
+    Requires able(actor) and company(actor) and at(actor, site) and exposed(site) and oars() >= 8 and not stilled(actor) and (state(wind, rising) or state(wind, blowing)).
+    Time 10 minutes.
+    On success { Assert stilled(actor). }
+    Result "Eight boats come in round the net, bow to stern, and the netters sit low with their oars shipped. The gusts hit the ring and go over. Inside it the water lies flat, with a whale in it. Nobody speaks. It is a thing the Ostrel netters have never done, and they do it like a figure they have all been taught.".
+  }
+  Action light_jars(actor: group, site: place) "Light the moon-jars and hang them on the boats" {
+    Requires able(actor) and company(actor) and at(actor, site) and holding(actor, jars_crate) and not lamplit(actor).
+    Time 10 minutes.
+    On success { Spend jars_crate from actor. Assert lamplit(actor). }
+    Result "Twelve jars come out of the straw, grey as dishwater. Carys takes the lid off the first, and the glow in it wakes and climbs the glass, slow and cold and milky, and the water takes it: a lit face for the boats to carry, three Nettings of it, which nobody wanted.".
+  }
+  Action light_lanterns(actor: group, site: place) "Hang Pellick's lanterns on the boats" {
+    Requires able(actor) and company(actor) and at(actor, site) and holding(actor, lantern) and not lamplit(actor).
+    Time 10 minutes.
+    On success { Assert lamplit(actor). }
+    Result "Four lanterns go up on four poles. They are yellow, and wrong, and they will do: the mere shows what it is given.".
+  }
+  Rule moonset when watch(clock) >= 114 and towing(party) and not lamplit(party) once says "The moon goes down behind the Lenn hills. The mere shows the whale's belly for a breath longer, grey, and then forgets it. The whale cries out, one note, and drops." { Increase sag() by 2. }
+
+  Action begin_walk(actor: group, site: place) "Take the net-line off the capstan and begin the walk" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(netline, site) and state(netline, fast) and following(carys, actor) and following(mererid, actor) and hauling() == 0 and hour(clock) >= 18.
+    Time 10 minutes.
+    On success { Assert towing(actor). Assert state(netline, towed). }
+    Result "Carys lifts the line. It takes her weight, and then the whole mere's, and she says nothing, and does not breathe. Over the water, very slowly, the whale lifts its head. Then it follows. It comes after the lead boat down the mere at the pace of an oar, level, enormous, hung over the water on its own face, and behind it come all the boats, with their lamps, in a line.".
+  }
+  Observe at_dusk at still as sign when state(netline, fast) and hour(clock) < 18 "The afternoon breeze is still ruffling the open mere. A face would not hold on it: the netters cast at night, and so must you.".
+
+  Rule reeds_foul when towing(party) and at(party, narrows) and state(reeds, clear) says "The line drags across the reed-heads, and catches." { Assert state(reeds, fouled). }
+  Action ease_line(actor: group) "Let Carys ease the line out of the reeds, as she would a cast" {
+    Requires able(actor) and company(actor) and at(actor, narrows) and state(reeds, fouled) and following(carys, actor) and carysResolved(actor).
+    Time 10 minutes.
+    On success { Assert state(reeds, freed). }
+    Result "Carys stands in the boat and lets the line run through her hands. She does not look at the water; she looks at the whale. 'Slack, and slack,' she says, and the reeds give, one at a time, like a held breath going out. The whale swings free. It has not been hurt. She sits down, abruptly, and laughs in her hands.".
+  }
+  Action ease_line_shaky(actor: group) "Ask Carys to ease the line out of the reeds" {
+    Requires able(actor) and company(actor) and at(actor, narrows) and state(reeds, fouled) and following(carys, actor) and not carysResolved(actor).
+    Resolve check(actor, insight, dc_fair).
+    Time 10 minutes.
+    On success { Assert state(reeds, freed). }
+    On failure { Increase sag() by 1. }
+    Result "You say the quiet word, and Carys takes a breath, and the line runs through her hands, and the reeds give. She has done it before, and it shows.".
+    Otherwise "Her hands shake. The line runs wrong, and tightens, and the whale shudders, and comes down a rung before she can get it back. 'I'm sorry,' she says. 'I'm sorry.'".
+  }
+  Action boathook_line(actor: group) "Work the line out of the reeds with a boathook" {
+    Requires able(actor) and company(actor) and at(actor, narrows) and state(reeds, fouled).
+    Resolve check(actor, mending, dc_fair).
+    Time 10 minutes.
+    On success { Assert state(reeds, freed). }
+    On failure { Increase sag() by 1. }
+    Result "You reach, and lift, and ease, and the line comes up out of the reed-heads in a long wet arc. The whale swings free.".
+    Otherwise "The hook finds the line and the reeds at once, and pulls. The whale lurches. The whole sky seems to tilt.".
+  }
+  Action reap_line(actor: group) "Send the netters into the reeds with sickles" {
+    Requires able(actor) and company(actor) and at(actor, narrows) and state(reeds, fouled) and oars() >= 8.
+    Time 20 minutes.
+    On success { Assert state(reeds, freed). }
+    Result "Four boats go in among the reeds with sickles and take them down a stalk at a time, working in a rhythm that has been in Ostrel for two hundred years. The line comes free, and nothing else moves.".
+  }
+  Rule reeds_slip when state(reeds, fouled) and lingered(party) >= 5 once says "The reeds give at last, all at once, and the line flies. The whale lurches, and drops." { Assert state(reeds, freed). Increase sag() by 1. }
+
+  Rule wish_boats when towing(party) and at(party, lenn_cross) and not crowdHeld(party) and lingered(party) >= 1 once says "All down the bank at Lenn Cross, torches. And then, from every landing, from the bridge and the pub steps and the washing-stones, little paper boats go out on the water, each with a candle and a wish. Hundreds. Not one of them is looking down. Every one makes a ring on the face of the whale, and the whale shivers, and sags." { Assert crowdHeld(party). Increase sag() by 1. }
+  Observe crowd_sign at lenn_reach as sign when towing(party) "Downstream, round the bend, there are torches along both banks, and a noise, and the glint of a great many small flames at the water's edge.".
+  Action hold_landing(actor: group) "Ask the landing to keep its wish-boats ashore" {
+    Requires able(actor) and company(actor) and at(actor, lenn_cross) and towing(actor) and not crowdHeld(actor).
+    Time 0.
+    Resolve check(actor, persuasion, dc_fair).
+    On success { Assert crowdHeld(actor). }
+    Result "You stand up in the boat and say it plainly: it steers by its own face, and the face is on the water, and every wish will ripple it. A silence goes along the bank, and then a woman puts her candle out in the water-jar, and then everyone does. They stand and look up with their lights dark.".
+    Otherwise "They cheer you. It is a very warm cheer, and they have not understood.".
+  }
+  Action carys_calls(actor: group) "Let Carys tell the landing what a ripple would do" {
+    Requires able(actor) and company(actor) and at(actor, lenn_cross) and towing(actor) and not crowdHeld(actor) and following(carys, actor) and carysResolved(actor).
+    Time 0.
+    On success { Assert crowdHeld(actor). }
+    Result "'I am the girl who cast for it!' calls Carys across the water, in a voice that is not hers, a netter's voice, made for distance. 'It steers by its face! Hold the water still!' She is not asked who she is. The whole landing knows. A hush falls from the bridge outward, and the candles go out one by one, and the whale goes by overhead in a perfectly lit silence.".
+  }
+  Action mererid_calls(actor: group) "Let Mererid speak to the landing" {
+    Requires able(actor) and company(actor) and at(actor, lenn_cross) and towing(actor) and not crowdHeld(actor) and following(mererid, actor).
+    Time 0.
+    On success { Assert crowdHeld(actor). }
+    Result "'Lenn Cross,' says Mererid Hoyle, not loudly, from the lead boat, to a village that last heard her seventy years ago. 'I held the lamp in the ninth boat. Take your lights off the water.' There is a pause long enough for a heart to beat in. Then somebody at the bridge says, 'Old Mother Hoyle,' in the voice of a child, and the water goes dark, light by light.".
+  }
+
+  Rule answer_comes when at(party, dunes) and towing(party) and hour(clock) >= 3 and hour(clock) < 10 and wordNorth(party) once says "Just before four, the whale's phrase ends, and the silence comes after it. And the silence is answered. From a long way north, across the sea, small, and slow, and very deep, something sings back. Then something else. The whale goes quite still on the sky. It sings its phrase again, and it is not the same phrase: it is higher, and shaken, and it is glad." { }
+  Rule no_answer when at(party, dunes) and towing(party) and hour(clock) >= 3 and hour(clock) < 10 and not wordNorth(party) once says "Just before four, the whale's phrase ends, and the silence comes after it, and nothing fills it. The north is quiet. The whale sings it again, patiently, a little lower, and waits." { }
+  Action wait_ebb(actor: group) "Wait at the dunes for the ebb" {
+    Requires able(actor) and company(actor) and at(actor, dunes) and towing(actor) and not (hour(clock) >= 4 and hour(clock) < 10).
+    Time until hour 4.
+    Result "You wait. The boats lie against the sand with their lamps lit, and the whale hangs overhead, singing its phrase and its silence, and the sea draws back off the Sheen a hand's breadth at a time.".
+  }
+
+  Action release(actor: group) "Spread the net on the sands and give the whale its face" {
+    Grave "A face that is given back cannot be taken again. The whale will go where it goes.".
+    Requires able(actor) and company(actor) and at(actor, flats) and towing(actor) and following(mererid, actor) and following(carys, actor) and hour(clock) >= 4 and hour(clock) < 10.
+    Time 30 minutes.
+    On success { Assert state(whale, freed). Assert state(netline, loosed). Retract towing(actor). Give whalelight to actor. }
+    Result "Mererid puts her hand flat on the wet net, and says, 'Now.' Carys opens it. The sky is laid out on the Sheen from edge to edge, and for the length of a breath there are two whales, one on the sand, one over it, both with their heads down, both looking. Then the one above lifts its head, and sees itself whole, and goes up.".
+  }
+  Rule release_mererid when state(whale, freed) and descFace(party) once says "'It dropped something,' Mererid says, to nobody, with her face turned up to a sky she cannot see. 'It has found it.'" { }
+  Rule release_mererid_song when state(whale, freed) and descSong(party) and not descFace(party) once says "'Eleven breaths,' Mererid says, to nobody. 'And somebody said there.'" { }
+  Rule release_mererid_colour when state(whale, freed) and descColour(party) and not descFace(party) and not descSong(party) once says "'Pearl,' Mererid says, to nobody. 'Wet pearl.' She is smiling." { }
+  Rule release_olwen when state(whale, freed) and olwenSaw(party) once says "A long way inland, on the road above the Lenn, a woman in a floury apron, who has never been further than her gate, stands in the road and does not turn round." { }
+  Rule release_pellick when state(whale, freed) and pellickWith(party) once says "Pellick has taken his hat off. He is writing something on the back of his cuff, and has stopped, and has not started again." { }
+  Rule release_rhodri when state(whale, freed) and rhodriYields(party) once says "Far behind you, on the quay at Ostrel, Rhodri Fowle has come out of the shed with the key in his hand, and stands looking up at an empty sky, and does not once think of the winter." { }
+
+  Action cut_line(actor: group, site: place) "Cut the net-line" {
+    Grave "The face will break. The whale will come down to look for it.".
+    Requires able(actor) and company(actor) and at(actor, site) and at(netline, site) and (state(netline, fast) or state(netline, towed)).
+    Time 1 minute.
+    On success { Assert state(netline, cut). Retract towing(actor). }
+    Result "The knife goes through the line with no more trouble than a thread. Then the mere shakes itself, from the quay to the reeds, and lets go of the sky.".
+  }
+
+  Rule mer_confesses when towing(party) and at(party, broad) and following(mererid, party) and following(carys, party) and mererWillSpeak(party) and not mererSpoke(party) { Assert mererSpoke(party). Assert carysResolved(party). }
+  Observe mer_speaks at broad as sign when mererSpoke(party) "In the lead boat Mererid speaks without turning her head. 'Carys. I was fourteen. A second moon came up in the north, and I cast for it.' The oars do not stop. 'My mother walked it home. I held a lamp in the ninth boat, and for seventy years I have told every netter on this mere never to cast under a passing sky, as if it were a rule, and not a thing I did.' A long pause. 'It is not a rule. You are not the first.' Carys says nothing. Then she shifts the line to her other hand, and takes her great-grandmother's, and overhead the whale sings its phrase." teaches mererid_secret.
+
+  Objective find_mererid when not knows(party, walk_known) and hauls() < 3 toward mererid by hearth "The whale will be on the roofs of Ostrel by the next dawn. Carys's great-grandmother is the Master Netter, and she was in a boat the last time.".
+  Objective stop_the_haul when knows(party, walk_known) and hauling() == 1 and hauls() < 3 toward rhodri by strand "Rhodri Fowle begins to haul the whale down to the green at two.".
+  Objective prepare_walk when knows(party, walk_known) and hauling() == 0 and not towing(party) and not state(netline, cut) toward carys by still "Dusk is the earliest the mere is still. The walk wants Carys at the line, Mererid in the lead boat, lamps, and a plan for the wind.".
+  Objective take_it_home when towing(party) and not state(whale, freed) toward flats by flats "Walk the whale to the Sheen: over Cullis Weir and down the Lenn, to be there at the ebb.".
+
+  Milestone m_mererid "learned what a drift-whale steers by" worth 40 when knows(party, faces_known).
+  Milestone m_walk "learned that it can be walked home" worth 60 when knows(party, walk_known).
+  Milestone m_carys "stood by Carys, and was believed" worth 50 when carysResolved(party) or carysEased(party).
+  Milestone m_rhodri "found Rhodri Fowle a winter that did not need a whale" worth 100 when rhodriYields(party).
+  Milestone m_pellick "turned a lamp-maker to a lamp-bearer" worth 60 when pellickWith(party).
+  Milestone m_north "told the north wind" worth 40 when wordNorth(party).
+  Milestone m_olwen "showed a miller the sky" worth 100 when olwenSaw(party).
+  Milestone m_crowd "kept the candles off the water at Lenn Cross" worth 60 when crowdHeld(party) and not squallHit(party).
+  Milestone m_confession "was in the boat when Mererid said what she had never said" worth 80 when mererSpoke(party).
+  Milestone m_home "gave a whale its face" worth 250 when state(whale, freed).
+
+  Ending answered "A Face for the Whale" when state(whale, freed) and wordNorth(party) "The ebb has taken the sea off the Sheen, and the sky is on the sand. Over it, going up, the whale turns, slowly, and sings. This time the silence after is not empty. From the north, over the sea, there is a line of long pale shapes, coming down on the wind, and the whale from Ostrel goes up the sky to them as a man goes up a road to a house. In the shallows at Lenn Cross they stand to their knees in the water, as they did once before. Ostrel's winter is paid by one jar. It is on the sill of a kitchen where it hums the same eleven breaths, with a silence after it, and an old blind woman puts her head on one side to hear it, and says it is a thing she did not think she would be given: to have been, once, in the ninth boat, and then in the first.".
+  Ending alone "Eleven Breaths" when state(whale, freed) "The ebb has taken the sea off the Sheen, and the sky is on the sand. Over it, going up, the whale turns, slowly, and sings its phrase, and waits through the silence. Nothing answers. It sings the phrase again, a little higher, and goes north, alone, dwindling, a pale thing the size of a village that goes down to a hand, and a thumb, and a seed, still calling. The boats go home up the Lenn in the morning with their lamps burnt out. In the winter Ostrel eats, and has its jar, and the moon comes in thin. On clear still nights, in the north, the netters swear they hear something that might have been an answer, a very long way off, and they do not cast.".
+  Ending meres_keep "The Mere Keeps It" when state(netline, cut) "The face breaks. It goes into the mere like glass into water, and the mere shakes for an hour. The whale, which has no face, does what everything does that has lost its face. It looks for it. It comes down, gently, through the whole of that grey morning, as a tent comes down, and Ostrel Mere rises to meet it, and by noon there is a whale lying on a lake. It does not rise. It breathes. People come from Sennet, and from further, and Pellick sells them lamps. It sings its phrase through the winter, and the gap after it fills, in time, with the sound of people standing on the shore and not knowing what to say. Mererid Hoyle sits at her window and says that she can feel it in the table, and in spring the table is quiet.".
+  Ending lamp "The Lamp of Sennet" when hauls() >= 3 "The whale comes down on the straw as softly as a man sits, and Rhodri's men take off their caps. For three weeks Ostrel is the richest village in the north. Sennet comes by cart and barge, and pays a crown a head, and goes home with its mouth open, and Pellick fills nine hundred jars with a cold pearl light, and they are in every window on the Mayoral Mile by the spring. The whale does not sing again. It lies on the green with its face in the mere, and then in the jars, and is a very large thing that was once a whale, as Mererid said. In the autumn nobody has the heart to go on charging, and in the winter it is quiet.".
+  Ending meadows "Down on the Water-Meadows" when sag() >= 6 "It comes down in the last of the dark, not in Ostrel but in the water-meadows beyond, as softly as a sheet on a line, because the face it was following was never going to be on the Sheen in time. The people of the Lenn come out with lanterns. They stand around it in the wet grass for a long time. It is not dead yet. It sings, a little, for the length of a morning, and the song gets slower, and at noon it stops. Carys Hoyle sits down by its head, and no one tells her to get up.".
+}

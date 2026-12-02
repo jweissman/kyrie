@@ -1,0 +1,93 @@
+{
+  "arrive": [
+    "^To the Ostrel quay"
+  ],
+  "mererid": [
+    "Into Mererid Hoyle's cottage",
+    "Ask Mererid what the whale is",
+    "Ask Mererid about hauling it down to the green",
+    "Ask Mererid what else can be done",
+    "Ask Mererid about the last time",
+    "Tell her it is the colour of the inside of a shell",
+    "Tell Mererid how it hangs",
+    "Ask Mererid to take the lead boat",
+    "Out to the Ostrel quay"
+  ],
+  "pellick": [
+    "To the Ostrel green",
+    "Ask Pellick what one jar of a whale's light would be worth",
+    "Tell Pellick the whale's one jar is worth more",
+    "To the Ostrel quay"
+  ],
+  "rhodri": [
+    "Tell Rhodri what Mererid says would happen on the green",
+    "Tell Rhodri a whale walked home leaves a jar"
+  ],
+  "tippet": [
+    "Ask Tippet what the sky is saying",
+    "Tell Tippet what you mean to do",
+    "Ask Tippet to sit on the tail of the front"
+  ],
+  "carys": [
+    "To the still water off the quay",
+    "Ask Carys what she cast for",
+    "Ask Carys what she sees when she looks into the water",
+    "Tell her it was her cast, and hers to undo",
+    "Ask Carys to take the line in the lead boat",
+    "Tell Mererid what Carys sees when she looks into the water"
+  ],
+  "walk": [
+    "Wait until dark",
+    "Light the moon-jars",
+    "Take the net-line off the capstan",
+    "To the open mere",
+    "To the reed narrows",
+    "Let Carys ease the line",
+    "To the pool above Cullis Weir"
+  ],
+  "walkSquall": [
+    "=21:10",
+    "Light the moon-jars",
+    "Take the net-line off the capstan",
+    "Pour lamp-oil on the water",
+    "To the open mere",
+    "To the reed narrows",
+    "Let Carys ease the line",
+    "To the pool above Cullis Weir"
+  ],
+  "walkLate": [
+    "=23:00",
+    "Light the moon-jars",
+    "Take the net-line off the capstan"
+  ],
+  "weir": [
+    "To Tarbolt's mill yard",
+    "Ask Olwen to open the sluice",
+    "Bring the whale over the mill yard",
+    "To the pool above Cullis Weir"
+  ],
+  "landing": [
+    "To the Lenn below the weir",
+    "To the landing at Lenn Cross",
+    "Let Mererid speak to the landing",
+    "To the dunes at the Lenn's mouth",
+    "Wait at the dunes for the ebb"
+  ],
+  "sands": [
+    "To the Sheen",
+    "Spread the net on the sands"
+  ],
+  "toWater": [
+    "To the still water off the quay"
+  ],
+  "toQuay": [],
+  "walkRing": [
+    "=23:00",
+    "Hang Pellick's lanterns",
+    "Ring the net with the netters' boats",
+    "Take the net-line off the capstan",
+    "To the open mere",
+    "To the reed narrows",
+    "Work the line out of the reeds with a boathook"
+  ]
+}

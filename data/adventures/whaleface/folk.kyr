@@ -1,0 +1,208 @@
+Module whaleface "A Face for the Whale" {
+  Kind jars_crate "a crate of moon-jars" is gear worth 0 weighing 4 described "A slatted crate, straw-packed: a dozen jars of grey glass, each with a pale cold glow at the bottom, like milk with the light behind it. Three Nettings' worth, unsold.".
+  Kind whalelight "a jar of whale-light" is gear worth 300 weighing 1 described "A jar of plain glass, and in it, at the bottom, a light the colour of the inside of a shell. Hold it to your ear and it hums one phrase, with a silence after.".
+
+  Person carys "Carys Hoyle" at still {
+    Role "the youngest netter on the mere". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+    Greets "A girl of sixteen sits in a skiff with the net-line wound twice round her wrist. She does not look round. 'Don't touch the line,' says Carys Hoyle. 'It's holding. I don't know what it's holding. Please don't touch it.'".
+    Greets again "'Still here,' says Carys. It is not clear which of you she means.".
+    Farewell "'I'll be here,' says Carys. 'I can't get the line off my arm.'".
+  }
+  Topic carys_cast with carys "Ask Carys what she cast for" when true once {
+    Says "'The moon,' says Carys. 'It was the third Netting running that it came in thin, and Rhodri has been looking at the winter stores like a man doing a sum he doesn't like. I was out alone. And a second moon came up, low, in the north, much too large, and I thought: there. Nobody's cast for that.' She tightens her wrist. 'It was the only thing up there that was lit.'".
+    On discuss { Assert knows(actor, carys_cast_known). }
+  }
+  Topic carys_face with carys "Ask Carys what she sees when she looks into the water" when knows(party, carys_cast_known) once {
+    Says "Carys is quiet for as long as the whale takes to sing its phrase through. 'Not me,' she says. 'I don't look at me. Nan says a netter who looks at her own face too long casts for it by accident.' She nods at the water under the skiff. 'I look at that. It's the only face on the mere that doesn't look sorry.'".
+    On discuss { Assert knows(actor, carys_fear_known). }
+  }
+  Topic carys_asks with carys "Carys asks whether this is her fault" when addressed(carys, actor) and knows(party, carys_cast_known) once {
+    Says "'Was it me?' Carys asks. 'Say it straight. Everybody on the quay is being kind, and it's worse.'".
+  }
+  Topic carys_yes with carys "Tell her it was her cast, and hers to undo" answering carys_asks when true {
+    Says "Carys takes it like a blow, and straightens. 'Yes,' she says. 'Good. Yes.' Something goes out of her shoulders that was not weight. 'Then I'll want to be at the line when it goes.'".
+    On discuss { Assert carysResolved(actor). }
+  }
+  Topic carys_no with carys "Tell her nobody could have known" answering carys_asks when true {
+    Says "'That's what Rhodri said,' says Carys, and tries to smile, and does not manage it. 'Thank you.' She looks at the water. 'I wish I believed you. I'll hold the line. I'll do what I'm told.'".
+    On discuss { Assert carysEased(actor). }
+  }
+  Topic carys_lead with carys "Ask Carys to take the line in the lead boat, when the walk begins" when knows(party, walk_known) and (carysResolved(party) or carysEased(party)) and not following(carys, party) once {
+    Says "'It's mine,' says Carys. 'It was always going to be mine to carry.' She unwinds the line from her wrist for the first time in a day, and winds it again, round the post of the skiff. 'Tell me when.'".
+    On discuss { Assert following(carys, actor). }
+  }
+
+  Person mererid "Mererid Hoyle" at hearth {
+    Role "the Master Netter of Ostrel". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+    Greets "A very old woman sits at a scrubbed table with her face turned to a window she cannot see. Her hands lie on the wood as if there were a net between them. 'It's lower,' says Mererid Hoyle. 'It was higher at breakfast. I can feel it in the table. You are the ones who have been asking. Sit.'".
+    Greets again "'Well?' says Mererid. 'Is it lower?'".
+    Farewell "'Mind the step,' says Mererid. 'It's the one thing in this village that has never moved.'".
+  }
+  Topic mer_whale with mererid "Ask Mererid what the whale is" when true once {
+    Says "'Tramontane's cattle,' says Mererid. 'The Prince's own. They come south on his weather, once in a life or two, and they steer by their faces: they look down into still water and know where they are. Carys has taken its face.' She turns her palms up. 'It will not leave without it. And the thing that is holding its face is a net, and the net is a net, and every hour the whale pulls it a little lower.'".
+    On discuss { Assert knows(actor, faces_known). }
+  }
+  Topic mer_haul with mererid "Ask Mererid about hauling it down to the green" when knows(party, faces_known) once {
+    Says "'It would come,' says Mererid. 'Of course it would. It would follow its face like a dog follows a lamp, and lie down on Rhodri's straw, and in a month it would be a very large thing that had once flown.' She says it without cruelty. 'Rhodri is not a fool. He has never seen one go down.'".
+    On discuss { Assert knows(actor, haul_known). }
+  }
+  Topic mer_cut with mererid "Ask Mererid about cutting the net" when knows(party, faces_known) once {
+    Says "'Cut it and the face breaks, and the mere shakes, and for an hour the whale has no face at all,' says Mererid. 'A creature that has lost its face goes down to look for it. It will lie on the mere, and the mere will have to bear it.' Her hands close on nothing. 'I would not cut it. I would not like to know what it is like, to be the water.'".
+    On discuss { Assert knows(actor, cut_known). }
+  }
+  Topic mer_walk with mererid "Ask Mererid what else can be done" when knows(party, faces_known) once {
+    Says "'Give it back,' says Mererid. 'Not here: this is a plate, and it wants a sea. The Sheen, at the ebb, for four hours before the sun is high, is the whole sky laid on the sand. You walk it there.' She says it as if it were a distance of a mile. 'By night, because the mere is only still by night. In boats, down the mere, through the narrows, over Cullis Weir, which is Tarbolt's and will want asking, and down the Lenn, and not a ripple on the face, not one. And lamps when the moon goes down, or it forgets what it is looking at.' She considers. 'And a wind is coming. Ask the weathercock.'".
+    On discuss { Assert knows(actor, walk_known). }
+  }
+  Topic mer_last with mererid "Ask Mererid about the last time" when knows(party, walk_known) once {
+    Says "'My mother walked a calf of them to the Sheen, in nine boats,' says Mererid, 'when I was fourteen. I was in the ninth. We sang it down the Lenn, because it seemed to like singing. At the ebb it saw itself and went up, and the whole of Lenn Cross stood in the water to their knees.' She stops. 'There was a glimmer in the net after. One jar of it. We sold it to a lampman from Sennet and it paid three winters.' She nods at the sill. 'That is the last of the other one. I kept it.'".
+    On discuss { Assert knows(actor, jar_known). }
+  }
+  Topic mer_jar with mererid "Ask Mererid about the jar on the sill" when true once {
+    Says "'What is left of a face when it has been taken off a thing and given back,' says Mererid. 'It is not much. It hums.' She turns her head toward it, and the sill, and a window she has not seen out of in eleven years. 'It is the only thing in the house that is still the colour it was.'".
+    On discuss { Assert knows(actor, jar_known). }
+  }
+  Topic mer_asks with mererid "Mererid asks you to tell her what it is like" when addressed(mererid, actor) and knows(party, walk_known) once {
+    Says "'Tell me what it is,' says Mererid. 'Not how big. Everybody says how big. I have been told how big since breakfast.'".
+    On discuss { Assert wantsPicture(actor). }
+  }
+  Topic mer_colour with mererid "Tell her it is the colour of the inside of a shell" answering mer_asks when true {
+    Says "'Pearl,' says Mererid, after a moment. 'Wet pearl. My mother said the calf was the colour of a candle with the lamp behind it.' She is smiling at the window. 'You are the first to say it like a thing one would put on a table.'".
+    On discuss { Assert descColour(actor). Increase described() by 1. }
+  }
+  Topic mer_face with mererid "Tell her it hangs with its head down, looking at the water, like someone who has dropped something" answering mer_asks when true {
+    Says "Mererid laughs, once, a short dry sound. 'Dropped something. Yes.' She stops laughing. 'Yes. It has, hasn't it.' Her hands move on the table, as if finding a mesh. 'Carys looks at that face. Did you know? She thinks it is the only one that isn't sorry.' She had not meant to say it aloud.".
+    On discuss { Assert descFace(actor). Increase described() by 1. Assert knows(actor, carys_fear_known). }
+  }
+  Topic mer_song with mererid "Tell her it sings the same phrase, over and over, with a silence after it" answering mer_asks when knows(party, song_known) {
+    Says "'Eleven breaths,' says Mererid at once. 'And a gap. Yes. I have that in the table, but not the gap. What is the gap?' When you say you think it is the length of an answer, she does not move at all. 'Then nobody has answered,' she says. 'Poor thing. It is calling a long way off, and there has been nobody to say here.'".
+    On discuss { Assert descSong(actor). Increase described() by 1. Assert knows(actor, gap_known). }
+  }
+  Topic mer_big with mererid "Tell her how big it is" answering mer_asks when true {
+    Says "'Two hundred paces,' says Mererid, in your voice, quite accurately. 'Yes. I have been told. I asked what it was.' She does not seem angry. She seems to be giving you another chance, which is worse.".
+    On discuss { Assert descBig(actor). }
+  }
+  Topic mer_more_colour with mererid "Tell Mererid what colour it is" when wantsPicture(party) and not descColour(party) and described() >= 1 once {
+    Says "'Pearl,' says Mererid. 'Wet pearl.' She tries it again, as one tries a stair. 'Yes. I will have that.'".
+    On discuss { Assert descColour(actor). Increase described() by 1. }
+  }
+  Topic mer_more_face with mererid "Tell Mererid how it hangs" when wantsPicture(party) and not descFace(party) and described() >= 1 once {
+    Says "'Head down, looking at the water,' says Mererid. 'As if it had dropped something.' She is quiet. 'Say that again. I would like to be able to say it to someone else.'".
+    On discuss { Assert descFace(actor). Increase described() by 1. Assert knows(actor, carys_fear_known). }
+  }
+  Topic mer_more_song with mererid "Tell Mererid what it sings" when wantsPicture(party) and knows(party, song_known) and not descSong(party) and described() >= 1 once {
+    Says "'Eleven breaths and a gap,' says Mererid. 'I knew it was a call. It has been calling since the night, and there has been no one to answer it.'".
+    On discuss { Assert descSong(actor). Increase described() by 1. Assert knows(actor, gap_known). }
+  }
+  Topic mer_come with mererid "Ask Mererid to take the lead boat" when knows(party, walk_known) and described() >= 1 and not following(mererid, party) once {
+    Says "'I have not been out on the mere since my eyes went,' says Mererid. 'Somebody must say where the net stands on the sands, and it will not be a person who is looking.' She gets up. It takes some time, and nobody helps, which is how she wants it. 'Eight o'clock, and a shawl. Do not let them put me in the middle.'".
+    On discuss { Assert following(mererid, actor). }
+  }
+  Topic mer_nudge with mererid "Tell Mererid what Carys sees when she looks into the water" when knows(party, carys_fear_known) and not mererWillSpeak(party) once {
+    Says "Mererid says nothing for a long while. 'Ah,' she says. 'Well.' She picks up a needle she is not using. 'Put us in a boat together, when it is dark. I will say what I have to say where nobody can leave.'".
+    On discuss { Assert mererWillSpeak(actor). }
+  }
+
+  Person rhodri "Rhodri Fowle" at strand {
+    Role "the Netting-reeve". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+    Greets "A broad man in oilskins stands at the capstan with eight others, all looking at the sky and none at the line. 'Not a hand on it,' says Rhodri Fowle. 'Not yet. We begin at two, when the dew's off, and we begin slow.'".
+    Greets again "'Two o'clock,' says Rhodri. 'I am not hiding it.'".
+    Farewell "'Mind the line,' says Rhodri.".
+  }
+  Topic rhodri_plan with rhodri "Ask Rhodri what he means to do" when true once {
+    Says "'Bring it down,' says Rhodri. 'A turn at a time, from two, as slow as a man sits down. Onto the green. I have laid the straw.' He is looking at the whale, as everyone is. 'Pellick says Sennet will pay a crown a head to see it. Forty families, and a crown a head. I am not ashamed of it.'".
+    On discuss { Assert knows(actor, rhodri_plan_known). }
+  }
+  Discovery rhodri_plan_known "Rhodri Fowle will haul the whale down to the green by the capstan, a turn at a time from two, and Pellick will sell tickets.".
+  Topic rhodri_winter with rhodri "Ask Rhodri about the winter" when true once {
+    Says "'Three Nettings,' says Rhodri. 'The moon has come in thin three Nettings running, and the wholesaler has stopped taking what we have, and I have forty households and a store for ten.' He says it to the whale. 'I did not ask for a whale. I would not have asked for one. But it has come, and I will not have it fall on us, and I will not have it go.'".
+  }
+  Topic rhodri_mer with rhodri "Tell Rhodri what Mererid says would happen on the green" when knows(party, haul_known) and not rhodriYields(party) and not rhodriHeard(party) once {
+    Says "The crew look at their boots. 'A month,' says Rhodri slowly. 'She has been right about everything but the weather.' He wipes his face. 'And what would you have me do? Eat the moon?'".
+    On discuss { Assert rhodriHeard(actor). }
+  }
+  Topic rhodri_jar with rhodri "Tell Rhodri a whale walked home leaves a jar of its light, and Pellick will pay three hundred for it" when knows(party, jar_known) and knows(party, price_known) and rhodriHeard(party) and not rhodriYields(party) once {
+    Says "Rhodri hears it out. 'Three hundred,' he says. 'In the street.' He does a sum on the capstan with one finger, and it comes out. 'One jar pays the winter. One jar, and nobody has to be sold.' He turns to the crew. 'Stand away from it,' he says. 'Eight oars. Mererid has the first say on the mere, and always had.' To you, quietly, 'The key is in the lock of the shed. Take the crate. It is no use to anyone, and I hate to see it.'".
+    On discuss { Assert rhodriYields(actor). Set hauling() to 0. Increase oars() by 8. Give jars_crate to actor. }
+  }
+  Action rhodri_jam(actor: group, site: place) "Wedge the capstan's pawl while the crew are looking at the sky" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(capstan, site) and hauling() == 1 and not rhodriYields(actor).
+    Resolve check(actor, deception, dc_hard).
+    On success { Assert state(capstan, jammed). Set hauling() to 0. Assert rhodriCrossed(actor). }
+    Result "A belaying-pin goes into the pawl, and nobody sees it go. When the first turn is called the capstan clacks once and stops dead, and eight men stand looking at it. Rhodri looks at it longest. He does not look at you. He knows, as a man knows who has had a line stolen, and he does not say.".
+    Otherwise "Rhodri's hand comes down on yours and the pin. 'No,' he says, quite gently. 'Not that. Go and find something else to do with your hands.'".
+  }
+  Action rhodri_haul(actor: group, site: place) "Put your shoulder to the capstan with the crew" {
+    Grave "It is gently done, and it cannot be undone: a whale that has followed its face to the ground does not rise.".
+    Requires able(actor) and company(actor) and at(actor, site) and at(capstan, site) and hauling() == 1 and state(netline, fast).
+    Time 30 minutes.
+    On success { Set hauls() to 3. }
+    Result "Rhodri says nothing; he moves over on the bar. The capstan clacks and clacks. Over the mere the shadow comes down the street like a tide.".
+  }
+
+  Person pellick "Augustin Pellick" at green {
+    Role "of Pellick's Lamp-works, Sennet". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+    Greets "A man in a mustard waistcoat is standing up in a gig with a folding rule, measuring the sky. 'Forty paces, wing-tip to church. No, I have that wrong, I must begin again. Do come up,' says Augustin Pellick. 'Pellick's, of Sennet. Lamps. You will have seen it. One does not need to be told what it is. One needs to be told what it weighs.'".
+    Greets again "'Ah,' says Pellick. 'Have you thought of a jar?'".
+    Farewell "'Do bring me anything lit,' says Pellick.".
+  }
+  Topic pell_offer with pellick "Ask Pellick what he wants with it" when true once {
+    Says "'The reflection! In jars! Nine hundred of them, if the net will give it up, and I think it will.' Pellick spreads his arms. 'The Mayoral Mile in Sennet lit by a whale. People will weep in the street. Nobody is hurt, my dear: it is only a reflection.' He stops. 'It is, isn't it? I did ask the reeve. He said that was the idea.'".
+  }
+  Topic pell_price with pellick "Ask Pellick what one jar of a whale's light would be worth, if there were only the one in the world" when true once {
+    Says "'Only the one.' Pellick sits down in the gig, which sags. 'Oh. Oh, that is a different question. Do you know, I have not been asked that? For a whale's light I would pay three hundred, in the street, and four if the net were wet. One jar. A *lamp* one cannot buy twice.' He looks at you as at a customer. 'Is there one?'".
+    On discuss { Assert knows(actor, price_known). }
+  }
+  Topic pell_turn with pellick "Tell Pellick the whale's one jar is worth more than the whale, if it is walked home" when knows(party, jar_known) and knows(party, price_known) and not pellickWith(party) once {
+    Says "Pellick is silent for the first time since you met him. 'The lamp that was walked home,' he says slowly. 'A thing that is sold once, and told for ever.' He gets down from the gig. 'My barge-hands will row. I have four lanterns, a barrel of oil and a very good coat. If there is a night in the whole of a lamp-maker's life, it is this. Let me carry the lamps.'".
+    On discuss { Assert pellickWith(actor). Assert following(pellick, actor). Increase oars() by 3. Give 4 lantern to actor. Give 2 lamp_oil to actor. }
+  }
+  Topic pell_bar with pellick "Ask Pellick whether you might borrow his tyre-iron" when true once {
+    Says "'The one in the gig? By all means. I have never been able to think what it is for.'".
+  }
+
+  Person tippet "Tippet" at strand {
+    Role "a sylph in the netters' weathercock". Species sylph. Pronouns she. Manner jovial. Peaceable.
+    Greets "From the weathercock on the netters' hall a voice like a flute with a crack in it says, 'Oh, finally. A *person*. Everyone is standing and looking up. I have told the whole north, and they will not stop asking me what it is doing, and I do not know what it is doing. Do you?'".
+    Greets again "'Anything?' says the weathercock. 'I am running out of things to say about it.'".
+    Farewell "'I will tell everyone you were here,' says the weathercock.".
+  }
+  Topic tip_news with tippet "Ask Tippet what the sky is saying" when true once {
+    Says "'Everything!' Tippet spins on her spindle. 'The Prince's cattle! The Prince, you know, blows cold, it is the Prince's weather, he has been blowing cold two hundred years over a girl, and the cattle are his, and one of them is *in Ostrel*, with a *net on*. And there is a front behind it, which is the cattle's own weather, down out of the north, coming down the mere at ten tonight and laying it on its side till four.' She stops for breath she does not have. 'That is the news. I am sorry it is not better.'".
+    On discuss { Assert knows(actor, squall_known). }
+  }
+  Topic tip_plan with tippet "Tell Tippet what you mean to do" when knows(party, walk_known) and not wordNorth(party) once {
+    Says "'You are going to *walk* it?' Tippet goes round three times and has to be stopped by the wind. 'With boats! Down the Lenn! Oh, that is the best thing I have ever heard! I will tell it to everyone, I will say it to the north wind, who tells it to the Prince, who tells it to the cattle, and if there are any more of them, they will hear.'".
+    On discuss { Assert wordNorth(actor). }
+  }
+  Topic tip_hold with tippet "Ask Tippet to sit on the tail of the front" when wordNorth(party) and knows(party, squall_known) once {
+    Says "'I can hold it for two hours,' says Tippet. 'Then it throws me. It has done it before.' She is already rising off the spindle. 'Ten tonight is midnight, if I can do it, and I will do it as long as I like the story. Do be good in it.'".
+    On discuss { Set squallAt() to 108. }
+  }
+  Topic tip_song with tippet "Ask Tippet what the whale is singing" when knows(party, song_known) once {
+    Says "'It is saying here,' says Tippet. 'That is the first part. And the second part is something like *where*, but it is very old *where*, it is where the way it is when you are the size of a street.' She tips her vane. 'Eleven breaths, and then a pause, so that the others can say there. I have been saying there. It does not hear me. I am much too small a there.'".
+  }
+
+  Person olwen "Olwen Tarbolt" at mill_yard {
+    Role "the miller at Cullis Weir". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+    Greets "A tall woman in a floury apron stands in the mill door with her arms folded. The yard gate has a dent in its top rail. 'You will be about the sluice,' says Olwen Tarbolt. 'Everyone is. Nobody has asked about the mill.'".
+    Greets again "'Well?' says Olwen. 'It is still my sluice.'".
+    Farewell "'Mind the wheel,' says Olwen. 'It does not mind you.'".
+  }
+  Topic olw_sluice with olwen "Ask Olwen to open the sluice" when true once {
+    Says "'Lower the pool and my wheel stands dry three days,' says Olwen. 'The whole valley eats from this mill.' She looks at the sky over your shoulder, and at once away, as at a fire. 'I have heard about it. I have been told. A thing a mile long, hanging over the mere.' She grips her elbows. 'If it were over the yard, I would not say no. I am not saying I would step out and look.'".
+    On discuss { Assert olwenWants(actor). Assert knows(actor, olwen_known). }
+  }
+  Topic olw_why with olwen "Ask Olwen why she does not go out of the yard" when knows(party, olwen_known) once {
+    Says "'It is not a vow,' says Olwen. 'My father said the world comes to the mill, and it does: flour, news, weather, people who want to buy it. I never needed to go.' She looks at the dent in the gate. 'If I go out and look at it and it is grand, I have wasted thirty years being sensible. And if it is not grand, I have wasted the walk.' She does not smile. 'I do not like how those two come out.'".
+  }
+  Action olw_see(actor: group, site: place) "Bring the whale over the mill yard, so that Olwen can look up without leaving it" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(olwen, site) and towing(actor) and olwenWants(actor) and state(sluice, down).
+    Time 10 minutes.
+    On success { Assert olwenSaw(actor). Assert state(sluice, raised). }
+    Result "The boats ease the line over the weir-pool, and the whale comes with it, level, silent, until its belly is a roof over the yard. Olwen Tarbolt stands in her own gate. She puts her head back. She does not say anything for so long that the wheel seems to stop. Then she unfolds her arms, and walks, as quickly as she has ever walked, not out of the yard but to the sluice-windlass, and turns it with both hands, crying, and does not once look away.".
+  }
+  Rule smash_costs when state(sluice, raised) and not olwenSaw(party) and not olwenCrossed(party) once says "The sluice goes up with a bang and the run below it boils for a minute. Across the weir-pool something moves in the face of the whale, and it flinches. From the mill door, without turning her head, Olwen says, 'That was a chain I had since I was nine.'" {
+    Assert olwenCrossed(party). Increase sag() by 1.
+  }
+}
