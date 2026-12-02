@@ -57,14 +57,13 @@ export class DeepPacing {
     // had given it none); the rest come in their drawn turn.
     let stood = false;
     const path = level.index === 0 ? this.way(layout, level, order[0]?.room.id) : new Set<string>();
-    return DeepPlacement.settled(order.map(({ room, way }, i) => {
+    return this.secured(DeepPlacement.settled(order.map(({ room, way }, i) => {
       const guide = i === 0 ? 'entrance' : sequence[i % sequence.length]!, odds = this.tables.overlays[guide]!;
       const content: DeepContent = { room, guide };
       if (draw.next() < Math.max(odds.encounter, this.fights[guide] ?? 0) && groups.length && !kept.has(room.role)) {
         // Drawn by the room (stable identity), so that a fight placed or not leaves the level's traps, riddles and
         // treasure as they were: more fights are not more coin.
         if (!stood && !odds.challenging) { this.standing(groups); }
-        if (path.has(room.id) && !odds.challenging) { this.secure(groups); }
         content.dwellers = this.dwellers({ room, groups: odds.challenging ? elites : groups, depth: level.index, i },
           !!odds.challenging, new Draw(`${room.id}:dwellers`));
         stood ||= !!odds.challenging || content.dwellers.group.temperament !== 'wary';
@@ -76,18 +75,31 @@ export class DeepPacing {
       content.treasure = this.treasure({ purpose, depth: level.index, key: room.id }, odds.treasure, draw);
       if (guide === 'special') { content.special = true; }
       return content;
-    }), layout, level);
+    }), layout, level), path);
   }
   // A secure entry (AGENTS.md's starting world: the first dungeon has gear to find near a secure entry, its serious
-  // resistance deeper): on the first level, the way from where it is entered to its way down is held by the least of
-  // its bands (by Challenge, as Parties spends a budget), and never by one that falls on whoever comes in (savage);
-  // those keep their turn for the rooms off that way. On s7 the barrow's long passage, the first level's one way on,
-  // had held three of the mound's dead, who felled a first-level warrior 24 fights in 84 beside her companion, and
-  // the grave-robbers drawn there in their place 7 in 30: a company that would not risk her never went past (OR-7113).
-  private static secure(groups: DeepGroup[]): void {
-    const least = groups.reduce((best, g, i) => this.weight(g) < this.weight(groups[best]!) ? i : best, 0);
-    if (least > 0 && this.weight(groups[least]!) < Infinity) { groups.unshift(...groups.splice(least, 1)); }
+  // resistance deeper): on the first level, the way from where it is entered to its way down holds no band that falls
+  // on whoever comes in (savage), and the first band met on it is within the top's challenge of one (Orsino's, as
+  // Parties spends a budget). One drawn there otherwise changes rooms with a band off that way that is neither, one
+  // that stands before one that slinks off, else the least of them; nothing is weakened or taken away, and every other
+  // room keeps what it drew (as DeepPlacement settles a level). On s7 the barrow's long passage, the first level's one
+  // way on, had held three of the mound's dead, who felled a first-level warrior 24 fights in 84 beside her
+  // companion: a company that would not risk her never went past (OR-7113). The wren adit's goblins keep their room.
+  private static secured(contents: DeepContent[], path: Set<string>): DeepContent[] {
+    const on = contents.filter(x => path.has(x.room.id) && x.dwellers && !x.dwellers.elite);
+    for (const [i, c] of on.entries()) {
+      const g = c.dwellers!.group;
+      if (i === 0 ? this.fits(g) : g.temperament !== 'savage') { continue; }
+      const off = contents.filter(t => !path.has(t.room.id) && t.dwellers && !t.dwellers.elite && !t.dwellers.beside
+        && this.weight(t.dwellers.group) < this.weight(g));
+      const fit = off.filter(t => this.fits(t.dwellers!.group));
+      const target = fit.find(t => t.dwellers!.group.temperament !== 'wary') ?? fit[0]
+        ?? off.sort((x, y) => this.weight(x.dwellers!.group) - this.weight(y.dwellers!.group))[0];
+      if (target) { DeepPlacement.swap(c, target); }
+    }
+    return contents;
   }
+  private static fits(g: DeepGroup): boolean { return this.weight(g) <= 1; }
   // How much a band is, as Parties spends a budget (Challenge, by its kind and count); one that falls on whoever
   // comes in, more than any.
   private static weight(g: DeepGroup): number {
