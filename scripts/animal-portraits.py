@@ -82,6 +82,27 @@ def gutters(image, axis):
     return [0, *cuts, n]
 
 
+# Sets whose sheets may be ruled into thirds and bordered (the owner's botany vii to ix, 2 December): a plate is cut
+# between its rules, a little in from them (the blankest line beside a rule had left the rule in the plate, and a
+# strip of the next plate with it), where every rule runs nearly the whole sheet; how much of a line's length is dark
+# for it to be a rule, and how far in from it a plate is cut, as a part of the plate's shorter side. A sheet without
+# rules is cut between its gutters as before.
+RULED, RULE_COVER, RULE_INSET = {'plants'}, 0.9, 0.02
+
+
+def rules(image, axis):
+    """The four rules along one axis (the border, the rule at each third, the border), or None if the sheet is not
+    ruled: in each place, the line most of whose length is darker than the parchment."""
+    grey = image.convert('L')
+    px, n, m = grey.load(), image.size[axis], image.size[1 - axis]
+    def at(i, j): return px[i, j] if axis == 0 else px[j, i]
+    paper = sorted(at(i, m // 2) for i in range(0, n, 3))[len(range(0, n, 3)) * 3 // 4]
+    def cover(i): return sum(1 for j in range(0, m, 2) if at(i, j) < paper - 25) / len(range(0, m, 2))
+    found = [max(range(int(n * lo), min(n, int(n * hi))), key=cover)
+             for lo, hi in ((0, 0.04), (1 / 3 - 0.06, 1 / 3 + 0.06), (2 / 3 - 0.06, 2 / 3 + 0.06), (0.96, 1))]
+    return found if all(cover(i) > RULE_COVER for i in found) else None
+
+
 def whole(cut):
     """A painting kept whole in a square (the owner, 7 November: a square cut of a wide cell had taken off heads,
     horns and tails): the cell entire in the middle, on its own parchment, the colour its border mostly is, and
@@ -211,8 +232,8 @@ def main():
     for p in manifest['portraits']:
         if p['source'] not in sheets:
             image = pc.sheet(os.path.join(ROOT, 'assets', SHEETS.get(SET, SET), p['source']))
-            sheets[p['source']] = (image, None if SET in PLATES else pc.openings(image.load(), *image.size))
-        image, cells = sheets[p['source']]
+            sheets[p['source']] = (image, None if SET in PLATES else pc.openings(image.load(), *image.size), {})
+        image, cells, _ = sheets[p['source']]
         if SET in GRID:
             # A sheet ruled into equal thirds and painted to its edges (the owner's natural-history animals of 7
             # November): each cell between its rules, where the sheet's rules are, a little in from them, kept whole.
@@ -225,11 +246,18 @@ def main():
             write(p, whole(image.crop((x0, y0, x1, y1))))
             continue
         if SET in PLATES:
-            # A plate on parchment, no frame: between the blank gutters either side of it, whole, made square with the
-            # parchment's own colour (a plant is tall, and its root and flower are both of it).
-            cols, rows = gutters(image, 0), gutters(image, 1)
+            # A plate on parchment, no frame: between the blank gutters (or the rules) either side of it, whole, made
+            # square with the parchment's own colour (a plant is tall, and its root and flower are both of it).
+            if 'grid' not in sheets[p['source']][2]:
+                ruled = (rules(image, 0), rules(image, 1)) if SET in RULED else (None, None)
+                sheets[p['source']][2]['grid'] = (*ruled, True) if all(ruled) else \
+                    (gutters(image, 0), gutters(image, 1), False)
+            cols, rows, ruled = sheets[p['source']][2]['grid']
             r, c = p['cell']
             x0, x1, y0, y1 = cols[c], cols[c + 1], rows[r], rows[r + 1]
+            if ruled:
+                m = int(min(x1 - x0, y1 - y0) * RULE_INSET)
+                x0, x1, y0, y1 = x0 + m, x1 - m, y0 + m, y1 - m
             # A plate whose neighbour reaches over the gutter says how much of its cell to leave off (trim: of the
             # cell's height, from the bottom: the chain's, by the hem of the cloak below it).
             y1 -= int((y1 - y0) * p.get('trim', 0))

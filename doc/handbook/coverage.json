@@ -801,7 +801,7 @@
     "faithful": 716,
     "adapted": 432,
     "represented": 4,
-    "kyr": 742,
+    "kyr": 768,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -905,7 +905,7 @@
       "faithful": 240,
       "adapted": 84,
       "represented": 0,
-      "kyr": 149,
+      "kyr": 175,
       "unsupported": 7,
       "unreachable": 0,
       "data-only": 0
@@ -1076,7 +1076,7 @@
     "faithful": 126,
     "adapted": 143,
     "represented": 10,
-    "kyr": 122,
+    "kyr": 148,
     "unsupported": 4,
     "unreachable": 0,
     "data-only": 104
@@ -1154,7 +1154,7 @@
       "faithful": 0,
       "adapted": 7,
       "represented": 0,
-      "kyr": 48,
+      "kyr": 74,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -9860,6 +9860,188 @@
   {
    "id": "item:ofbit_gathered",
    "title": "Ofbit",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:adders_tongue_gathered",
+   "title": "Adder's Tongue",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:agrimony_gathered",
+   "title": "Agrimony",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:alkanet_gathered",
+   "title": "Alkanet",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:aloe_gathered",
+   "title": "Aloe",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:althea_gathered",
+   "title": "Althea",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:alyssum_gathered",
+   "title": "Alyssum",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:banana_gathered",
+   "title": "Banana",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:barley_gathered",
+   "title": "Barley",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:bedstraw_gathered",
+   "title": "Bedstraw",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:beech_gathered",
+   "title": "Beech",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:bergamot_gathered",
+   "title": "Bergamot",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:bishopwort_gathered",
+   "title": "Bishopwort",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:birch_gathered",
+   "title": "Birch",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:bistort_gathered",
+   "title": "Bistort",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:blackberry_gathered",
+   "title": "Blackberry",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:bleeding_heart_gathered",
+   "title": "Bleeding Heart",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:vervain_gathered",
+   "title": "Vervain",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:mugwort_gathered",
+   "title": "Mugwort",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:rowan_berries",
+   "title": "Rowan",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:angelica_root",
+   "title": "Angelica",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:eryngo_root",
+   "title": "Eryngo",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:moneywort_gathered",
+   "title": "Moneywort",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:poke_berries",
+   "title": "Poke",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:pomegranate_fruit",
+   "title": "Pomegranate",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:poplar_bark",
+   "title": "Poplar",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:pimpernel_gathered",
+   "title": "Pimpernel",
    "status": "kyr",
    "book": "phb",
    "section": "equipment/gear"
@@ -23179,6 +23361,20 @@
    "section": "plants"
   },
   {
+   "id": "plant:adders_tongue",
+   "title": "Adder's Tongue",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:agrimony",
+   "title": "Agrimony",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
    "id": "plant:alder",
    "title": "Alder",
    "status": "kyr",
@@ -23193,8 +23389,43 @@
    "section": "plants"
   },
   {
+   "id": "plant:alkanet",
+   "title": "Alkanet",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:aloe",
+   "title": "Aloe",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:althea",
+   "title": "Althea",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:alyssum",
+   "title": "Alyssum",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
    "id": "plant:amaranth",
    "title": "Amaranth",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:angelica",
+   "title": "Angelica",
    "status": "kyr",
    "book": "mm",
    "section": "plants"
@@ -23214,8 +23445,22 @@
    "section": "plants"
   },
   {
+   "id": "plant:banana",
+   "title": "Banana",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
    "id": "plant:banewort",
    "title": "Banewort",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:barley",
+   "title": "Barley",
    "status": "kyr",
    "book": "mm",
    "section": "plants"
@@ -23228,8 +23473,64 @@
    "section": "plants"
   },
   {
+   "id": "plant:bedstraw",
+   "title": "Bedstraw",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:beech",
+   "title": "Beech",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:bergamot",
+   "title": "Bergamot",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
    "id": "plant:betony_plant",
    "title": "Betony",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:birch",
+   "title": "Birch",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:bishopwort",
+   "title": "Bishopwort",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:bistort",
+   "title": "Bistort",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:blackberry",
+   "title": "Blackberry",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:bleeding_heart",
+   "title": "Bleeding Heart",
    "status": "kyr",
    "book": "mm",
    "section": "plants"
@@ -23340,6 +23641,13 @@
    "section": "plants"
   },
   {
+   "id": "plant:eryngo",
+   "title": "Eryngo",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
    "id": "plant:euphrosyne",
    "title": "Euphrosyne",
    "status": "kyr",
@@ -23431,6 +23739,20 @@
    "section": "plants"
   },
   {
+   "id": "plant:moneywort",
+   "title": "Moneywort",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:mugwort",
+   "title": "Mugwort",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
    "id": "plant:ofbit",
    "title": "Ofbit",
    "status": "kyr",
@@ -23440,6 +23762,34 @@
   {
    "id": "plant:pennyroyal",
    "title": "Pennyroyal",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:pimpernel",
+   "title": "Pimpernel",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:poke",
+   "title": "Poke",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:pomegranate",
+   "title": "Pomegranate",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:poplar",
+   "title": "Poplar",
    "status": "kyr",
    "book": "mm",
    "section": "plants"
@@ -23468,6 +23818,13 @@
   {
    "id": "plant:rosenoble",
    "title": "Rosenoble",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:rowan",
+   "title": "Rowan",
    "status": "kyr",
    "book": "mm",
    "section": "plants"
@@ -23531,6 +23888,13 @@
   {
    "id": "plant:thyme",
    "title": "Thyme",
+   "status": "kyr",
+   "book": "mm",
+   "section": "plants"
+  },
+  {
+   "id": "plant:vervain",
+   "title": "Vervain",
    "status": "kyr",
    "book": "mm",
    "section": "plants"

@@ -1302,6 +1302,7 @@
     "betony_plant": {
       "name": "Betony",
       "looks": "A hairy square stem a foot high, a rosette of scalloped leaves at its foot, and a short dense spike of purple-red flowers.",
+      "portrait": "plants/betony",
       "habitats": [
         "wood",
         "meadow"
@@ -1319,6 +1320,428 @@
         "kyr": true,
         "notes": "Demonstration content (Mission 19, journey 5, 7 November): a plant added by its record alone, with the item it yields (items/consumables.json, betony), met in a generated wood and in the honey-hunter's meeting (data/generation/wild/meetings.kyrt)."
       }
-    }
+    },
+    "adders_tongue": {
+      "name": "Adder's Tongue",
+      "looks": "A small plant with a single, tongue-shaped leaf and a slender flower spike.",
+      "portrait": "plants/adders_tongue",
+      "habitats": [
+        "meadow",
+        "wood"
+      ],
+      "grounds": ["loam", "clay_vale"],
+      "abundance": 2,
+      "yields": "adders_tongue",
+      "gathered": "a sprig of dogtooth violet",
+      "count": 1,
+      "stand": "Adder's Tongue grows here, its single leaf and slender spike visible among the grass.",
+      "uses": [
+        "medicine",
+        "protection",
+        "healing"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, adders_tongue)."
+      }
+    },
+    "agrimony": {
+      "name": "Agrimony",
+      "looks": "A tall plant with serrated leaves and spikes of small yellow flowers.",
+      "portrait": "plants/agrimony",
+      "habitats": [
+        "meadow",
+        "wood"
+      ],
+      "grounds": ["loam", "clay_vale"],
+      "abundance": 2,
+      "yields": "agrimony",
+      "gathered": "a sprig of stickwort",
+      "count": 1,
+      "stand": "Agrimony grows here, its yellow spikes standing out among the grass.",
+      "uses": [
+        "medicine",
+        "protection",
+        "sleep"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, agrimony)."
+      }
+    },
+    "alkanet": {
+      "name": "Alkanet",
+      "looks": "A plant with rough leaves and clusters of small blue flowers.",
+      "portrait": "plants/alkanet",
+      "habitats": [
+        "meadow",
+        "wood"
+      ],
+      "grounds": ["loam", "clay_vale"],
+      "abundance": 2,
+      "yields": "alkanet",
+      "gathered": "a sprig of alkanet",
+      "count": 1,
+      "stand": "Alkanet grows here, its blue flowers adding color to the grass.",
+      "uses": [
+        "medicine",
+        "dye",
+        "purification",
+        "prosperity"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, alkanet)."
+      }
+    },
+    "aloe": {
+      "name": "Aloe",
+      "looks": "A succulent plant with thick, fleshy leaves and a tall flower spike.",
+      "portrait": "plants/aloe",
+      "habitats": [
+        "desert",
+        "meadow"
+      ],
+      "grounds": ["sand", "loam"],
+      "abundance": 2,
+      "yields": "aloe",
+      "gathered": "a sprig of burn plant",
+      "count": 1,
+      "stand": "Burn plant grows here, its thick leaves and tall flower spike visible among the other plants.",
+      "uses": [
+        "medicine",
+        "healing",
+        "protection"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, aloe)."
+      }
+    },
+    "althea": {
+      "name": "Althea",
+      "looks": "A plant with large, showy flowers, often in shades of pink or purple.",
+      "portrait": "plants/althea",
+      "habitats": [
+        "meadow",
+        "wood"
+      ],
+      "grounds": ["loam", "clay_vale"],
+      "abundance": 2,
+      "yields": "althea",
+      "gathered": "a sprig of marshmallow",
+      "count": 1,
+      "stand": "Althea grows here, its colorful flowers standing out among the grass.",
+      "uses": [
+        "medicine",
+        "protection",
+        "beauty",
+        "divination",
+        "magic"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, althea)."
+      }
+    },
+    "alyssum": {
+      "name": "Alyssum",
+      "looks": "A low-growing plant with small, fragrant flowers, often white or purple.",
+      "portrait": "plants/alyssum",
+      "habitats": [
+        "meadow",
+        "garden"
+      ],
+      "grounds": ["loam", "clay_vale"],
+      "abundance": 2,
+      "yields": "alyssum",
+      "gathered": "a sprig of madwort",
+      "count": 1,
+      "stand": "Madwort grows here, its small flowers adding fragrance to the surroundings.",
+      "uses": [
+        "medicine",
+        "protection",
+        "beauty"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, alyssum)."
+      }
+    },
+    "banana": {
+      "name": "Banana",
+      "looks": "A tall plant with large, elongated leaves and clusters of yellow fruit.",
+      "portrait": "plants/banana",
+      "habitats": [
+        "garden"
+      ],
+      "climates": ["tropical"],
+      "grounds": ["loam", "clay_vale"],
+      "abundance": 2,
+      "yields": "banana",
+      "gathered": "a bunch of bananas",
+      "count": 1,
+      "stand": "Banana plants grow here, their large leaves and yellow fruit easily noticeable.",
+      "uses": [
+        "beauty",
+        "fertility",
+        "potency",
+        "prophecy"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, banana)."
+      }
+    },
+    "barley": {
+      "name": "Barley",
+      "looks": "A cereal plant with long, slender stalks and golden grain heads.",
+      "portrait": "plants/barley",
+      "habitats": [
+        "field",
+        "garden"
+      ],
+      "grounds": ["loam", "clay_vale"],
+      "abundance": 2,
+      "yields": "barley",
+      "gathered": "a sheaf of barley",
+      "count": 1,
+      "stand": "Barley grows here, its golden heads swaying in the breeze.",
+      "uses": [
+        "medicine",
+        "love",
+        "healing",
+        "protection"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, barley)."
+      }
+    },
+    "bedstraw": {
+      "name": "Bedstraw",
+      "looks": "A low-growing plant with small, star-shaped flowers and slender stems.",
+      "portrait": "plants/bedstraw",
+      "habitats": [
+        "meadow",
+        "garden"
+      ],
+      "grounds": ["loam", "clay_vale"],
+      "abundance": 2,
+      "yields": "bedstraw",
+      "gathered": "a handful of cleavers",
+      "count": 1,
+      "stand": "Cleavers grow here, their delicate flowers adding charm to the area.",
+      "uses": [
+        "love"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, bedstraw)."
+      }
+    },
+    "beech": {
+      "name": "Beech",
+      "looks": "A large deciduous tree with smooth gray bark and broad, spreading branches.",
+      "portrait": "plants/beech",
+      "habitats": [
+        "forest",
+        "garden"
+      ],
+      "grounds": ["loam", "clay_vale"],
+      "abundance": 2,
+      "yields": "beech",
+      "gathered": "a handful of beech nuts",
+      "count": 1,
+      "stand": "Beech trees grow here, their broad branches providing shade.",
+      "uses": [
+        "wishes"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, beech)."
+      }
+    },
+    "bergamot": {
+      "name": "Bergamot",
+      "looks": "A fragrant herb with clusters of purple flowers and aromatic leaves.",
+      "portrait": "plants/bergamot",
+      "habitats": [
+        "meadow",
+        "garden"
+      ],
+      "grounds": ["loam", "clay_vale"],
+      "abundance": 2,
+      "yields": "bergamot",
+      "gathered": "a handful of bergamot leaves",
+      "count": 1,
+      "stand": "Bergamot grows here, its purple flowers adding color to the area.",
+      "uses": [
+        "prosperity", "clarity"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, bergamot)."
+      }
+    },
+    "bishopwort": {
+      "name": "Bishopwort",
+      "looks": "A tall herb with clusters of small, bell-shaped flowers and broad leaves.",
+      "portrait": "plants/bishopwort",
+      "habitats": [
+        "forest",
+        "garden"
+      ],
+      "grounds": ["loam", "clay_vale"],
+      "abundance": 2,
+      "yields": "bishopwort",
+      "gathered": "a handful of bishopwort flowers",
+      "count": 1,
+      "stand": "Bishopwort grows here, its bell-shaped flowers adding charm to the area.",
+      "uses": [
+        "protection",
+        "purification",
+        "love"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, bishopwort)."
+      }
+    },
+    "birch": {
+      "name": "Birch",
+      "looks": "A slender deciduous tree with white bark and delicate leaves.",
+      "portrait": "plants/birch",
+      "habitats": [
+        "forest",
+        "garden"
+      ],
+      "grounds": ["loam", "clay_vale"],
+      "abundance": 2,
+      "yields": "birch",
+      "gathered": "a handful of birch leaves",
+      "count": 1,
+      "stand": "Birch trees grow here, their white bark standing out among the greenery.",
+      "uses": [
+        "protection",
+        "exorcism",
+        "purification"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, birch)."
+      }
+    },
+    "bistort": {
+      "name": "Bistort",
+      "looks": "A perennial herb with spikes of pink flowers and lance-shaped leaves.",
+      "portrait": "plants/bistort",
+      "habitats": [
+        "meadow",
+        "garden"
+      ],
+      "grounds": ["loam", "clay_vale"],
+      "abundance": 2,
+      "yields": "bistort",
+      "gathered": "a handful of bistort flowers",
+      "count": 1,
+      "stand": "Bistort grows here, its pink flower spikes adding color to the area.",
+      "uses": [
+        "magic", "fertility"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, bistort)."
+      }
+    },
+    "blackberry": {
+      "name": "Blackberry",
+      "looks": "A thorny shrub with dark green leaves and clusters of black berries.",
+      "portrait": "plants/blackberry",
+      "habitats": [
+        "forest",
+        "garden"
+      ],
+      "grounds": ["loam", "clay_vale"],
+      "abundance": 2,
+      "yields": "blackberry",
+      "gathered": "a handful of blackberries",
+      "count": 1,
+      "stand": "Blackberry bushes grow here, their dark berries ripening in the sun.",
+      "uses": [
+        "healing",
+        "prosperity",
+        "protection"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, blackberry)."
+      }
+    },
+    "bleeding_heart": {
+      "name": "Bleeding Heart",
+      "looks": "A perennial plant with heart-shaped pink flowers that dangle from arching stems.",
+      "portrait": "plants/bleeding_heart",
+      "habitats": [
+        "garden",
+        "forest"
+      ],
+      "grounds": ["loam", "clay_vale"],
+      "abundance": 2,
+      "yields": "bleeding_heart",
+      "gathered": "a handful of bleeding heart flowers",
+      "count": 1,
+      "stand": "Bleeding Heart plants grow here, their distinctive pink flowers adding charm to the area.",
+      "uses": [
+        "love"
+      ],
+      "source": {
+        "kyr": true,
+        "notes": "An author's own plant, added by its record alone (the owner, 6 November: the authoring experiment), with the item it gives (items.json, bleeding_heart)."
+      }
+    },
+    "vervain": { "name": "Vervain", "looks": "A wiry, branching stem with sparse lobed leaves and thin spikes of tiny lilac flowers.",
+  "portrait": "plants/vervain", "habitats": ["meadow", "settlement"], "abundance": 2, "yields": "vervain",
+  "gathered": "a bundle of vervain", "count": 2, "stand": "Vervain grows thin and stiff along the verge, its lilac spikes barely there.",
+  "uses": ["exorcism", "purification", "protection"], "source": { "kyr": true, "notes": "The owner's plant of 2 December, added by its record alone." } },
+"mugwort": { "name": "Mugwort", "looks": "A tall, grey-backed plant with deeply cut leaves, silver beneath, and dull reddish flower heads.",
+  "portrait": "plants/mugwort", "habitats": ["heath", "meadow"], "abundance": 3, "yields": "mugwort",
+  "gathered": "a handful of mugwort", "count": 3, "stand": "Mugwort stands grey along the path, its leaves turning silver when the wind lifts them.",
+  "uses": ["prophecy", "protection", "wishes"], "source": { "kyr": true, "notes": "The owner's plant of 2 December, added by its record alone." } },
+"rowan": { "name": "Rowan", "looks": "A slender mountain tree with feathered leaves and heavy clusters of scarlet berries.",
+  "portrait": "plants/rowan", "habitats": ["mountain", "fells"], "abundance": 1, "yields": "rowan_berries",
+  "gathered": "a cluster of rowan berries", "count": 2, "stand": "A rowan grows alone from the rock, its berries red against the grey.",
+  "uses": ["hex-breaking", "protection"], "source": { "kyr": true, "notes": "The owner's plant of 2 December, added by its record alone." } },
+"angelica": { "name": "Angelica", "looks": "A towering hollow-stemmed plant with broad leaves and great round heads of green-white flowers.",
+  "portrait": "plants/angelica", "habitats": ["fen", "river"], "abundance": 2, "yields": "angelica_root",
+  "gathered": "a length of angelica root", "count": 1, "stand": "Angelica rises taller than a man at the water's edge, its flower heads like green moons.",
+  "uses": ["exorcism", "healing", "health"], "source": { "kyr": true, "notes": "The owner's plant of 2 December, added by its record alone." } },
+"eryngo": { "name": "Eryngo", "looks": "A spiny blue-grey sea holly with thistle-like flower heads the colour of steel.",
+  "portrait": "plants/eryngo", "habitats": ["coast", "rocky_shore"], "abundance": 2, "yields": "eryngo_root",
+  "gathered": "a candied-sweet eryngo root", "count": 1, "stand": "Sea holly grows blue among the dunes, every leaf a small blade.",
+  "uses": ["lust", "love", "fidelity"], "source": { "kyr": true, "notes": "The owner's plant of 2 December, added by its record alone." } },
+"moneywort": { "name": "Moneywort", "looks": "A creeping plant of round, coin-sized leaves and small cupped yellow flowers.",
+  "portrait": "plants/moneywort", "habitats": ["fen", "river"], "abundance": 3, "yields": "moneywort",
+  "gathered": "a trailing strand of moneywort", "count": 3, "stand": "Moneywort spreads over the wet ground like a scatter of green coins.",
+  "uses": ["money", "luck", "manifestation"], "source": { "kyr": true, "notes": "The owner's plant of 2 December, added by its record alone." } },
+  "poke": { "name": "Poke", "looks": "A tall plant with large leaves and clusters of dark purple berries.",
+  "portrait": "plants/poke", "habitats": ["meadow", "forest"], "abundance": 2, "yields": "poke_berries",
+  "gathered": "a cluster of poke berries", "count": 2, "stand": "Poke grows among the greenery, its berries dark and glossy.",
+  "uses": ["protection", "hex-breaking"], "source": { "kyr": true, "notes": "The owner's plant of 2 December, added by its record alone." } },
+  "pomegranate": { "name": "Pomegranate", "looks": "A small tree with glossy leaves and large, round red fruits.",
+  "portrait": "plants/pomegranate", "habitats": ["garden", "orchard"], "abundance": 2, "yields": "pomegranate_fruit",
+  "gathered": "a pomegranate", "count": 1, "stand": "The pomegranate tree stands with its red fruits gleaming among the leaves.",
+  "uses": ["divination", "luck", "wishes", "fertility", "prosperity"], "source": { "kyr": true, "notes": "The owner's plant of 2 December, added by its record alone." } },
+  "poplar": { "name": "Poplar", "looks": "A tall tree with triangular leaves that tremble in the wind.",
+  "portrait": "plants/poplar", "habitats": ["river", "forest"], "abundance": 2, "yields": "poplar_bark",
+  "gathered": "a strip of poplar bark", "count": 1, "stand": "Poplar trees line the riverbanks, their leaves quivering with every breeze.",
+  "uses": ["flight", "prosperity"], "source": { "kyr": true, "notes": "The owner's plant of 2 December, added by its record alone." } },
+  "pimpernel": { "name": "Pimpernel", "looks": "A low-growing plant with small, star-shaped red or blue flowers.",
+  "portrait": "plants/pimpernel", "habitats": ["meadow", "forest"], "abundance": 3, "yields": "pimpernel",
+  "gathered": "a sprig of pimpernel", "count": 2, "stand": "Pimpernel carpets the ground with its tiny, vibrant flowers.",
+  "uses": ["health", "protection"], "source": { "kyr": true, "notes": "The owner's plant of 2 December, added by its record alone." } }
+
+
+
   }
 }

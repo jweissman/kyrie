@@ -70,7 +70,9 @@
     "garden": "settlement",
     "farm": "settlement",
     "town": "settlement",
-    "village": "settlement"
+    "village": "settlement",
+    "field": "settlement",
+    "orchard": "settlement"
   },
   "grounds": {
     "rocky_vale": "rocky",

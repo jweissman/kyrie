@@ -3892,6 +3892,36 @@ What grows wild in Imbar, and where: each is met where its country is, and more 
 
 > A perennial plant with clusters of small white flowers and dark berries.
 
+### Adder's Tongue
+
+*Kyr · plant* · `plant:adders_tongue`
+
+<img src="../../web/reader/paintings/plants/adders_tongue.webp" alt="" width="128">
+
+- Grows in: meadow, wood
+- Does best on: loam, clay vale
+- Gathered: a sprig of dogtooth violet
+- Good for: medicine, protection, healing
+- Found: seldom
+
+Adder's Tongue: Heal (1d4) health to ally.
+
+> A small plant with a single, tongue-shaped leaf and a slender flower spike.
+
+### Agrimony
+
+*Kyr · plant* · `plant:agrimony`
+
+<img src="../../web/reader/paintings/plants/agrimony.webp" alt="" width="128">
+
+- Grows in: meadow, wood
+- Does best on: loam, clay vale
+- Gathered: a sprig of stickwort
+- Good for: medicine, protection, sleep
+- Found: seldom
+
+> A tall plant with serrated leaves and spikes of small yellow flowers.
+
 ### Alder
 
 *Kyr · plant* · `plant:alder`
@@ -3918,6 +3948,64 @@ What grows wild in Imbar, and where: each is met where its country is, and more 
 
 > A mystical plant with silver leaves and glowing blue flowers.
 
+### Alkanet
+
+*Kyr · plant* · `plant:alkanet`
+
+<img src="../../web/reader/paintings/plants/alkanet.webp" alt="" width="128">
+
+- Grows in: meadow, wood
+- Does best on: loam, clay vale
+- Gathered: a sprig of alkanet
+- Good for: medicine, dye, purification, prosperity
+- Found: seldom
+
+> A plant with rough leaves and clusters of small blue flowers.
+
+### Aloe
+
+*Kyr · plant* · `plant:aloe`
+
+<img src="../../web/reader/paintings/plants/aloe.webp" alt="" width="128">
+
+- Grows in: waste and dunes, meadow
+- Does best on: sand, loam
+- Gathered: a sprig of burn plant
+- Good for: medicine, healing, protection
+- Found: seldom
+
+Aloe: Heal (1d4) health to ally.
+
+> A succulent plant with thick, fleshy leaves and a tall flower spike.
+
+### Althea
+
+*Kyr · plant* · `plant:althea`
+
+<img src="../../web/reader/paintings/plants/althea.webp" alt="" width="128">
+
+- Grows in: meadow, wood
+- Does best on: loam, clay vale
+- Gathered: a sprig of marshmallow
+- Good for: medicine, protection, beauty, divination, magic
+- Found: seldom
+
+> A plant with large, showy flowers, often in shades of pink or purple.
+
+### Alyssum
+
+*Kyr · plant* · `plant:alyssum`
+
+<img src="../../web/reader/paintings/plants/alyssum.webp" alt="" width="128">
+
+- Grows in: meadow, farm and settlement
+- Does best on: loam, clay vale
+- Gathered: a sprig of madwort
+- Good for: medicine, protection, beauty
+- Found: seldom
+
+> A low-growing plant with small, fragrant flowers, often white or purple.
+
 ### Amaranth
 
 *Kyr · plant* · `plant:amaranth`
@@ -3933,6 +4021,21 @@ What grows wild in Imbar, and where: each is met where its country is, and more 
 Amaranth: Heal (1) health to ally.
 
 > A tall plant with broad leaves and clusters of small, colorful flowers.
+
+### Angelica
+
+*Kyr · plant* · `plant:angelica`
+
+<img src="../../web/reader/paintings/plants/angelica.webp" alt="" width="128">
+
+- Grows in: fen, river and bank
+- Gathered: a length of angelica root
+- Good for: exorcism, healing, health
+- Found: seldom
+
+Angelica: Heal (1d4) health to ally.
+
+> A towering hollow-stemmed plant with broad leaves and great round heads of green-white flowers.
 
 ### Aster
 
@@ -3962,6 +4065,20 @@ Amaranth: Heal (1) health to ally.
 
 > A tall, woody grass with jointed stems.
 
+### Banana
+
+*Kyr · plant* · `plant:banana`
+
+<img src="../../web/reader/paintings/plants/banana.webp" alt="" width="128">
+
+- Grows in: farm and settlement
+- Does best on: loam, clay vale
+- Gathered: a bunch of bananas
+- Good for: beauty, fertility, potency, prophecy
+- Found: seldom
+
+> A tall plant with large, elongated leaves and clusters of yellow fruit.
+
 ### Banewort
 
 *Kyr · plant* · `plant:banewort`
@@ -3975,6 +4092,22 @@ Amaranth: Heal (1) health to ally.
 - Found: seldom
 
 > A low-growing plant with dark green leaves and small, inconspicuous flowers.
+
+### Barley
+
+*Kyr · plant* · `plant:barley`
+
+<img src="../../web/reader/paintings/plants/barley.webp" alt="" width="128">
+
+- Grows in: farm and settlement
+- Does best on: loam, clay vale
+- Gathered: a sheaf of barley
+- Good for: medicine, love, healing, protection
+- Found: seldom
+
+Barley: Heal (1d4) health to ally.
+
+> A cereal plant with long, slender stalks and golden grain heads.
 
 ### Bay
 
@@ -3992,9 +4125,53 @@ Bay: Heal (1d4) health to ally.
 
 > A shrub with aromatic leaves and small yellow flowers.
 
+### Bedstraw
+
+*Kyr · plant* · `plant:bedstraw`
+
+<img src="../../web/reader/paintings/plants/bedstraw.webp" alt="" width="128">
+
+- Grows in: meadow, farm and settlement
+- Does best on: loam, clay vale
+- Gathered: a handful of cleavers
+- Good for: love
+- Found: seldom
+
+> A low-growing plant with small, star-shaped flowers and slender stems.
+
+### Beech
+
+*Kyr · plant* · `plant:beech`
+
+<img src="../../web/reader/paintings/plants/beech.webp" alt="" width="128">
+
+- Grows in: wood, farm and settlement
+- Does best on: loam, clay vale
+- Gathered: a handful of beech nuts
+- Good for: wishes
+- Found: seldom
+
+> A large deciduous tree with smooth gray bark and broad, spreading branches.
+
+### Bergamot
+
+*Kyr · plant* · `plant:bergamot`
+
+<img src="../../web/reader/paintings/plants/bergamot.webp" alt="" width="128">
+
+- Grows in: meadow, farm and settlement
+- Does best on: loam, clay vale
+- Gathered: a handful of bergamot leaves
+- Good for: prosperity, clarity
+- Found: seldom
+
+> A fragrant herb with clusters of purple flowers and aromatic leaves.
+
 ### Betony
 
 *Kyr · plant* · `plant:betony_plant`
+
+<img src="../../web/reader/paintings/plants/betony.webp" alt="" width="128">
 
 - Grows in: wood, meadow
 - Does best on: clay vale, limestone
@@ -4005,6 +4182,78 @@ Bay: Heal (1d4) health to ally.
 Betony: Heal (1d4+1) health to ally. Remove bleed from ally.
 
 > A hairy square stem a foot high, a rosette of scalloped leaves at its foot, and a short dense spike of purple-red flowers.
+
+### Birch
+
+*Kyr · plant* · `plant:birch`
+
+<img src="../../web/reader/paintings/plants/birch.webp" alt="" width="128">
+
+- Grows in: wood, farm and settlement
+- Does best on: loam, clay vale
+- Gathered: a handful of birch leaves
+- Good for: protection, exorcism, purification
+- Found: seldom
+
+> A slender deciduous tree with white bark and delicate leaves.
+
+### Bishopwort
+
+*Kyr · plant* · `plant:bishopwort`
+
+<img src="../../web/reader/paintings/plants/bishopwort.webp" alt="" width="128">
+
+- Grows in: wood, farm and settlement
+- Does best on: loam, clay vale
+- Gathered: a handful of bishopwort flowers
+- Good for: protection, purification, love
+- Found: seldom
+
+> A tall herb with clusters of small, bell-shaped flowers and broad leaves.
+
+### Bistort
+
+*Kyr · plant* · `plant:bistort`
+
+<img src="../../web/reader/paintings/plants/bistort.webp" alt="" width="128">
+
+- Grows in: meadow, farm and settlement
+- Does best on: loam, clay vale
+- Gathered: a handful of bistort flowers
+- Good for: magic, fertility
+- Found: seldom
+
+> A perennial herb with spikes of pink flowers and lance-shaped leaves.
+
+### Blackberry
+
+*Kyr · plant* · `plant:blackberry`
+
+<img src="../../web/reader/paintings/plants/blackberry.webp" alt="" width="128">
+
+- Grows in: wood, farm and settlement
+- Does best on: loam, clay vale
+- Gathered: a handful of blackberries
+- Good for: healing, prosperity, protection
+- Found: seldom
+
+Blackberry: Heal (1d4) health to ally.
+
+> A thorny shrub with dark green leaves and clusters of black berries.
+
+### Bleeding Heart
+
+*Kyr · plant* · `plant:bleeding_heart`
+
+<img src="../../web/reader/paintings/plants/bleeding_heart.webp" alt="" width="128">
+
+- Grows in: farm and settlement, wood
+- Does best on: loam, clay vale
+- Gathered: a handful of bleeding heart flowers
+- Good for: love
+- Found: seldom
+
+> A perennial plant with heart-shaped pink flowers that dangle from arching stems.
 
 ### Bloodroot
 
@@ -4234,6 +4483,19 @@ Dulse: Heal (1) health to ally.
 
 > A red seaweed with a leathery texture, commonly found along rocky shores.
 
+### Eryngo
+
+*Kyr · plant* · `plant:eryngo`
+
+<img src="../../web/reader/paintings/plants/eryngo.webp" alt="" width="128">
+
+- Grows in: sea and shore
+- Gathered: a candied-sweet eryngo root
+- Good for: lust, love, fidelity
+- Found: seldom
+
+> A spiny blue-grey sea holly with thistle-like flower heads the colour of steel.
+
 ### Euphrosyne
 
 *Kyr · plant* · `plant:euphrosyne`
@@ -4428,6 +4690,32 @@ Healing herbs: Heal (1d6) health to ally.
 
 > Froth of cream flowers, smelling of almonds.
 
+### Moneywort
+
+*Kyr · plant* · `plant:moneywort`
+
+<img src="../../web/reader/paintings/plants/moneywort.webp" alt="" width="128">
+
+- Grows in: fen, river and bank
+- Gathered: a trailing strand of moneywort
+- Good for: money, luck, manifestation
+- Found: here and there
+
+> A creeping plant of round, coin-sized leaves and small cupped yellow flowers.
+
+### Mugwort
+
+*Kyr · plant* · `plant:mugwort`
+
+<img src="../../web/reader/paintings/plants/mugwort.webp" alt="" width="128">
+
+- Grows in: heath and moor, meadow
+- Gathered: a handful of mugwort
+- Good for: prophecy, protection, wishes
+- Found: here and there
+
+> A tall, grey-backed plant with deeply cut leaves, silver beneath, and dull reddish flower heads.
+
 ### Ofbit
 
 *Kyr · plant* · `plant:ofbit`
@@ -4455,6 +4743,58 @@ Healing herbs: Heal (1d6) health to ally.
 - Found: seldom
 
 > A low-growing herb with small, purple flowers.
+
+### Pimpernel
+
+*Kyr · plant* · `plant:pimpernel`
+
+<img src="../../web/reader/paintings/plants/pimpernel.webp" alt="" width="128">
+
+- Grows in: meadow, wood
+- Gathered: a sprig of pimpernel
+- Good for: health, protection
+- Found: here and there
+
+> A low-growing plant with small, star-shaped red or blue flowers.
+
+### Poke
+
+*Kyr · plant* · `plant:poke`
+
+<img src="../../web/reader/paintings/plants/poke.webp" alt="" width="128">
+
+- Grows in: meadow, wood
+- Gathered: a cluster of poke berries
+- Good for: protection, hex-breaking
+- Found: seldom
+
+> A tall plant with large leaves and clusters of dark purple berries.
+
+### Pomegranate
+
+*Kyr · plant* · `plant:pomegranate`
+
+<img src="../../web/reader/paintings/plants/pomegranate.webp" alt="" width="128">
+
+- Grows in: farm and settlement
+- Gathered: a pomegranate
+- Good for: divination, luck, wishes, fertility, prosperity
+- Found: seldom
+
+> A small tree with glossy leaves and large, round red fruits.
+
+### Poplar
+
+*Kyr · plant* · `plant:poplar`
+
+<img src="../../web/reader/paintings/plants/poplar.webp" alt="" width="128">
+
+- Grows in: river and bank, wood
+- Gathered: a strip of poplar bark
+- Good for: flight, prosperity
+- Found: seldom
+
+> A tall tree with triangular leaves that tremble in the wind.
 
 ### Poppy
 
@@ -4513,6 +4853,19 @@ Rosemary: Heal (1d4) health to ally.
 - Found: seldom
 
 > A striking plant with deep red roses and thorny stems.
+
+### Rowan
+
+*Kyr · plant* · `plant:rowan`
+
+<img src="../../web/reader/paintings/plants/rowan.webp" alt="" width="128">
+
+- Grows in: fells
+- Gathered: a cluster of rowan berries
+- Good for: hex-breaking, protection
+- Found: seldom
+
+> A slender mountain tree with feathered leaves and heavy clusters of scarlet berries.
 
 ### Rue
 
@@ -4650,6 +5003,19 @@ Thistle: Heal (1d4) health to ally.
 Thyme: Heal (1d4) health to ally.
 
 > A low-growing herb with small green leaves and tiny purple flowers.
+
+### Vervain
+
+*Kyr · plant* · `plant:vervain`
+
+<img src="../../web/reader/paintings/plants/vervain.webp" alt="" width="128">
+
+- Grows in: meadow, farm and settlement
+- Gathered: a bundle of vervain
+- Good for: exorcism, purification, protection
+- Found: seldom
+
+> A wiry, branching stem with sparse lobed leaves and thin spikes of tiny lilac flowers.
 
 ### Willow
 
