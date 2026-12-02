@@ -16,14 +16,26 @@ export class Leaving {
     return new Set(screen.exits.filter(e => e.transition === 'leave'
       || (roofed && !e.destination.indoors && !e.destination.underground && e.transition === 'walk')).map(e => e.id));
   }
-  static is(row: Leavable, ways: Set<string> = new Set()): boolean {
+  // gold: the gold's own step (Leaving.gold): a way out led as the gold is no row to put last, and the four take it
+  // (the lead's ruling, 2 December: out of the barrow toward a healer with Wenna down, the way up had stood last of
+  // the rest, and the gold-follower's page never offered it).
+  static is(row: Leavable, ways: Set<string> = new Set(), gold?: ReadonlySet<string>): boolean {
     const does = row.does ?? row.command ?? '';
     if (does === 'take_leave' || does.startsWith('take_leave(') || /#(leave|back)$/.test(row.id)
       || row.id === 'trade-back') { return true; }
+    if (gold?.has(row.id) || (!!does && gold?.has(does))) { return false; }
     if (/^(Back|Put away the map|Take your leave)\b/.test(row.label) || /^Out (to|of|into|onto)\b/.test(row.label)) {
       return true;
     }
     return [...ways].some(w => row.id === w || row.id.startsWith(`${w}/`));
+  }
+  // The gold's own step, by its choice and its command: what the glance's continuance witnesses as gilded or the step.
+  static gold(glance?: { continuance?: { kind: string; witness?: string };
+    acts?: readonly { choice: string; command?: string }[] }): ReadonlySet<string> {
+    const c = glance?.continuance;
+    if (!c?.witness || !['gilded', 'step'].includes(c.kind)) { return new Set(); }
+    const act = glance?.acts?.find(a => a.choice === c.witness);
+    return new Set([c.witness, ...act?.command ? [act.command] : []]);
   }
   // The rows in their order, what leaves after the rest.
   static last<T>(rows: readonly T[], leaves: (row: T) => boolean): T[] {

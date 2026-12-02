@@ -83,7 +83,7 @@ export class MenuModel {
       : undefined;
     const about = [...this.around(screen), ...country ? [country] : []];
     const subjects = scene.subjects.flatMap(s => s.choices);
-    const ways = this.leaving([...scene.near, ...about, ...scene.far, ...going], screen);
+    const ways = this.leaving([...scene.near, ...about, ...scene.far, ...going], screen, glance);
     const own = scene.you.filter(SceneModel.own), yours = scene.you.filter(c => !SceneModel.own(c));
     const sheets = { look: this.ids([...subjects, ...own], opened), ways: this.ids(ways, opened),
       more: this.ids(yours, opened) };
@@ -91,7 +91,7 @@ export class MenuModel {
       ? [{ id: 'destinations', title: 'Set out for', tone: 'way' as const, glyph: '⇢', choices: going }] : []],
     choices: this.leaving(this.led(this.unfolded([...subjects, ...ways, ...scene.you, ...this.following(frame)],
       opened), glance && { ...glance, acts: leads },
-    { aimed, overland: mapped ? far : new Set() }), screen), destinations: going,
+    { aimed, overland: mapped ? far : new Set() }), screen, glance), destinations: going,
     around: about, ...glance ? { sheets, leads, leading, said: new Map([...glance.acts,
       ...glance.offer?.primary ?? [], ...glance.offer?.rest ?? []].map(a => [a.choice, a.label])) } : {},
     ...country ? { overland: new Set([...overland, ...journeys].map(c => c.id)) } : {} };
@@ -104,9 +104,9 @@ export class MenuModel {
     return next ? [next, ...acts.filter(a => a !== next)] : acts;
   }
   // What leaves last, by the engine's one rule (Leaving).
-  private static leaving(choices: Choice[], screen: Frame['screen']): Choice[] {
-    const ways = Leaving.ways(screen);
-    return Leaving.last(choices, c => Leaving.is(c, ways));
+  private static leaving(choices: Choice[], screen: Frame['screen'], glance?: Glance): Choice[] {
+    const ways = Leaving.ways(screen), gold = Leaving.gold(glance);
+    return Leaving.last(choices, c => Leaving.is(c, ways, gold));
   }
   // The choice a lead of the glance is drawn as and done by: its own, or, for a way out into the country, going out
   // to it (the keys had counted a lead on the road as none, and every digit at Millholm's camp did nothing).

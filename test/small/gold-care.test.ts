@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
 import type { CreatureStore } from '../../src/creature-store';
+import { RunnerOffer } from '../../src/cli/runner-offer';
 
 // The aim's gold with one of the company down (OR-6020, OR-6001; the lead's ruling, 2 December). On s0 a boar put Thea
 // down on the road to Skelder Moor: no way on is led while someone lies senseless, a rest might kill her, nothing
@@ -95,5 +96,38 @@ describe('the gold with one of the company down', () => {
     expect(gold(t)).toEqual([]);
     expect(t.glance.continuance).toEqual({ kind: 'frontier', need: true,
       said: 'Thea is down, and no way to a bed or a healer is known from here.' });
+  });
+});
+
+// With no aim followed, the care is gold all the same (the lead's ruling, 2 December: the gold never lies with one of
+// the company down); and where its step is the way out of a site, it is among the four, not last of the rest (Leaving:
+// out of the barrow with Wenna down, the way up had never been offered the gold-follower).
+const mound = `
+  Place town "Hythe" is settlement. Place green "the green" is room within town at 0, 0 outdoors.
+  Place moor "the moor" is wilderness. Place heath "the heath" is room within moor at 1, 0 outdoors.
+  Place mound "the mound" is site within moor. Place hall "the long hall" is room within mound at 2, 0.
+  Place crypt "the crypt" is room within mound at 3, 0.
+  Passage home_road "the road to the green" is road between green and heath taking 10 minutes.
+  Passage mound_door "the mound's door" is path between heath and hall taking 5 minutes.
+  Passage crypt_way "the crypt way" is path between hall and crypt.
+  Company party "You" of 2 at hall.
+  Initially Set quantity(party, rations) to 0.`;
+describe('one of the company down, with no aim followed', () => {
+  it('leads the care, and its way out of the site is among the four', async () => {
+    const t = await Tiny.start(mound, { party, horizon: ['care', 'needs', 'services', 'belongings'], seed: 'shock0' });
+    const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;
+    const lease = store.acquire([...t.campaign.readout.partyIds]);
+    try { lease.creatures[1]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
+    t.campaign.refreshProjection();
+    t.look();
+    expect(gold(t)).toEqual(['Tend Thea: bind the wounds']);
+    t.campaign.forced = 'fail';
+    await t.play(t.gold[0]!.label);
+    t.campaign.forced = undefined;
+    t.look();
+    const out = t.gold[0]!;
+    expect(out.label).toMatch(/heath/);
+    const four = RunnerOffer.of(t.screen, t.glance, new Map()).offer.primary.map(o => o.id);
+    expect(four).toContain(out.choice);
   });
 });

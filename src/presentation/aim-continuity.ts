@@ -49,7 +49,7 @@ export class AimContinuity {
   static readonly dark = 'Your aim\'s way goes into the dark, and you have nothing to see by.';
   static of(campaign: Campaign, screen: Screen, at: Led): { acts: Promoted[]; continuance?: Continuance } {
     const { acts, cands } = at, lead = AimLeading.of(campaign, screen);
-    if (!Undertakings.followed(campaign) || !lead) { return { acts }; }
+    if (!Undertakings.followed(campaign) || !lead) { return this.unaimed(campaign, screen, at) ?? { acts }; }
     // Where the aim's fight would end the one who goes alone (Outmatched's help), the aim's way is no step: someone to
     // take along is led, and said (OR-412: thorn's lone warrior had been led down to the she-bear and the keeper).
     // A demand met is the step; one nothing here meets is said only where no keeper beyond nor shut place says more
@@ -191,6 +191,18 @@ export class AimContinuity {
     return at.step ? { acts: Promotion.continued([Promotion.gild(at.step), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: at.step.choice, said: at.said } }
       : { acts: rest, continuance: { kind: 'frontier', said: at.said, need: true } };
+  }
+  // With no aim followed, one of the company down is cared for all the same, and the care is gold (AimCare:
+  // their wounds bound, a rest that rests, else the way to a healer or a bed): the gold never lies with one of the
+  // company down, aim or none (the lead's ruling, 2 December). With no aim, Wenna bound and senseless in the
+  // barrow's recess, no way was led while she was down (Promotion.allowed) and none back, and a company that
+  // followed the page waited in the dark for twenty turns (the repetition census's s0 gold-follower).
+  private static unaimed(campaign: Campaign, screen: Screen, at: Led):
+    { acts: Promoted[]; continuance: Continuance } | undefined {
+    if (!at.s.down) { return undefined; }
+    const cands = at.cands.filter(c => !c.held), bed = this.bed(campaign, screen, cands);
+    const care = AimCare.of(campaign, screen, { cands, ...bed ? { bed } : {} });
+    return care?.step ? this.interim(at.acts, care) : undefined;
   }
   // The way toward a healer or a bed, for one of the company down (AimCare; see CompanyBed.way), else the first way
   // toward the town (as townward).

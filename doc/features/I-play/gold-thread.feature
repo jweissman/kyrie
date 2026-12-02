@@ -9,7 +9,7 @@ Feature: Aims and the gold thread
     In: World › The gold never goes round
     Test: goes down by the wheel on the gold alone, never twice in one place under one lead
 
-  @OR-7110 @P1 @requirement
+  @OR-7112 @P1 @requirement
   Scenario: is held, and led, only once a map is carried
     Spec: test/aims-across-the-hex.test.ts
     In: an aim across the hex
@@ -135,6 +135,11 @@ Feature: Aims and the gold thread
     Spec: test/small/gold-standoff.test.ts
     In: the gold while a threat stands the company off
     Test: leaves the gold where the aim's step is itself an answer, and where nothing stands the company off
+
+  Scenario: leads the care, and its way out of the site is among the four
+    Spec: test/small/gold-care.test.ts
+    In: one of the company down, with no aim followed
+    Test: leads the care, and its way out of the site is among the four
 
   Scenario: offers to tend whoever is down, beside whoever is hurt, and leads with it
     Spec: test/small/gold-care.test.ts
