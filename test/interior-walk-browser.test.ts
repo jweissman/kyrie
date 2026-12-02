@@ -150,7 +150,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
           picked.push(id ?? '');
           continue;
         }
-        await d.key('Escape');
+        // No foe to aim at: the hand closed by its own Attack again, not by Escape, which is the way out of play now
+        // (the game's own page, e45d964d0) and had left the fight for it.
+        await d.click('.fight .hand-menu [data-action="attack"]');
       }
       await d.key('t');
     }
