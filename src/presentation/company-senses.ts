@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { ModuleWriter, ObservationText, type Entity, type Objective, type Observation, type World } from 'kyr-lang';
+import { Earned, ModuleWriter, ObservationText, type Entity, type Objective, type Observation, type World } from 'kyr-lang';
 import type { PassageModel } from '../ui/passage-model';
 import { AimWords } from './aim-words';
 import type { CardTable } from '../ui/screen-types';
@@ -14,6 +14,11 @@ import type { CardTable } from '../ui/screen-types';
 // - which things perceived are growing things;
 // - what each observation is, as its author wrote it (its aspect, anchor, what it teaches and who would notice it).
 export class CompanySenses {
+  // Whether the company carries a map of the land (Earned: the world map earned), so that a way across the hex can be
+  // led (Undertakings.across).
+  static mapped(campaign: Campaign): boolean {
+    return Earned.has(Earned.of(campaign.world, campaign.playerActor), 'the_map');
+  }
   // The hand at a card table the company sits at, as it sees it (the arcana's rules keep it: data/rules/arcana.kyr):
   // the tricks each side has taken, the dealer's leader face up, the company's own, and the cards it carries.
   static table(campaign: Campaign, id: string): CardTable | undefined {
