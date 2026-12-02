@@ -255,6 +255,7 @@ Module lab "The undercroft at Lowmouth" {
   Milestone low_u_dead_laid "laid the dead under the churchyard down again" worth 150 when low_u_done(low_u_raiser) or not able(low_u_raiser).
   Topic low_u_raiser_who with low_u_raiser "Ask the man with the black candle who he is" when able(low_u_raiser) and at(low_u_raiser, low_u_ossuary) once {
     Says "'A reader,' he says. 'I took a book out of a grave, and it says the dead will answer if they are asked properly. I have been asking.'".
+    On discuss { Set patience(low_u_raiser) to watch(clock) + 2. }
   }
   Initially Assert beside(low_u_dead, low_u_raiser).
   Thing low_u_candle "the black candle" at low_u_ossuary {

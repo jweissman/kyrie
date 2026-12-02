@@ -22,8 +22,9 @@ export class RunnerFidelity {
     knowledge: /^\+ (knows|tried|toldBy)\(/,
     // (Joining spends the willingness it was asked on, and leaves where they stood: PB-24, Gimgen at the taproom.)
     companionship: /^(\+ (willing|companion|memberOf)\(|- willing\()/,
-    // (Or its standing toward the company: let be, warned off, coming at it: a band talked round or not.)
-    danger: /^[+-] (able|awake|hostile|fighting|engaged|tolerates|warned|assails)\(/,
+    // (Or its standing toward the company: let be, warned off, coming at it: a band talked round or not; or how long
+    // it waits before it comes, its patience: whether and when it assails is the danger, OR-6902.)
+    danger: /^[+-] (able|awake|hostile|fighting|engaged|tolerates|warned|assails|patience)\(/,
     // (Or what lives there coming at the company as it arrives: the cellar's rats, met at the foot of the trapdoor, are
     // what going down brought, the arrival told with the fight: 19 November.)
     exploration: /^(\+ (been|knows)\(party, |[+-] assails\()/,
