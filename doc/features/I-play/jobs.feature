@@ -166,9 +166,11 @@ Feature: Jobs, debts and payoffs
       "empty 64 > 63")
     Status: closed (2 Dec, aimrow-1202): the measure's reading was unsound, not the world: what was below had changed
       (fresh dwellers come in since, said at the way onto the level; the robbers' camp heard; the beetles met with a
-      blow offered), and the wanderer's dice went round it. The census now reads a trip by its rooms and what was told
-      in each (scripts/repetition-census.ts: Trip.shown), the threshold kept: that trip 56%, same 0 of 5
-      (test/repetition-census.test.ts) · before: open (2 Dec)
+      blow offered), and the wanderer's dice went round it. The census now reads a trip by its rooms and what the
+      world presented in each, as its facts: the bands standing there and what was perceived, by id, never the words
+      told (scripts/repetition-census.ts: Trip.shown, RepetitionCensus.shown), the threshold kept: that trip 33%,
+      same 0 of 5 (test/repetition-census.test.ts); a trip that truly repeats, told in other words, still reads the
+      same (test/small/repetition-trips.test.ts, failing were the words counted) · before: open (2 Dec)
     When: M22-beta, World
 
   @OR-4442 @P2 @direction

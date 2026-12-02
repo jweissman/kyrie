@@ -25,11 +25,14 @@ import { ContinuityCensus } from './continuity-census';
 //             is read from the same runs, so it leaves the gold out too.
 //   told      a line of narration told again, word for word, in the same walk
 //   trips     an expedition (a stretch below ground, from the town and back) whose rooms, foes and finds repeat the
-//             last one's, and what the world showed in them: the share of its rooms, foes, finds and the lines told
-//             in each room that the last had too. Not rooms alone: the s0 wanderer's second trip down went into four
-//             rooms, three of them the first trip's, and read the same (OR-6903), though the world had news there
-//             (fresh dwellers come in since, said at the way onto the level; the beetles met at the back-stone, with
-//             a blow offered at them): what was shown is the trip as much as where the dice took it
+//             last one's, and what the world showed in them: the share of its rooms, foes, finds and, in each room,
+//             what the world presented there (the bands standing in it, what the company perceived: an observation, a
+//             discovery, by id) that the last had too. Not rooms alone: the s0 wanderer's second trip down went into
+//             four rooms, three of them the first trip's, and read the same (OR-6903), though the world had news
+//             there (fresh dwellers come in since, said at the way onto the level; the beetles met at the back-stone,
+//             a blow offered at them): what was shown is the trip as much as where the dice took it. Read as the
+//             world's facts, never the words told, which vary with the dice and the wording: a trip that truly
+//             repeats reads the same however it was told (test/small/repetition-trips)
 //   empty     a turn with nothing new: no fact learned, no thing gained, no place first stood in, no fight, no move
 //             in an occasion the company is engaged in (Engagement: a hand of cards, a riddle put). A fight's turns
 //             were counted as something happening from the first; an occasion's are its like, the activity the engine
@@ -40,8 +43,9 @@ import { ContinuityCensus } from './continuity-census';
 //   bun scripts/repetition-census.ts [--steps 120] [--json out.json]
 export type Player = 'lines' | 'gold' | 'wander';
 // aimed: those of the four offered as the followed aim's own step (LedUnchosen.aims).
+// shown: what the world presented where it ended (Trip.shown): the bands standing there, what was perceived, by id.
 export interface Turn { n: number; at: string; four: string[]; aimed?: string[]; chose: string; told: string[];
-  fresh: boolean; engaged?: boolean;
+  fresh: boolean; engaged?: boolean; shown?: string[];
   coin: number; rations: number; items: number; below: boolean; fight: boolean }
 export interface Trip { from: number; to: number; rooms: string[]; foes: string[]; finds: string[]; shown?: string[];
   same?: number }
@@ -76,6 +80,16 @@ export class RepetitionCensus {
   static known(s: PlaySession): string[] {
     return s.campaign.world.related('knows', s.campaign.playerActor ?? 'party').map(r => r.args[1]!);
   }
+  // What the world presented at a place over a turn, as its facts: the bands standing there (able), and what the
+  // company perceived (observations and discoveries, by id) in the turn's events.
+  static shown(s: PlaySession, at: string, since: number): string[] {
+    const w = s.campaign.world, party = new Set([...s.campaign.readout.partyIds, 'party']);
+    const groups = new Set(w.related('memberOf').map(r => r.args[1]!));
+    const bands = w.related('at').filter(r => r.args[1] === at && groups.has(r.args[0]!) && !party.has(r.args[0]!)
+      && w.test({ kind: 'call', name: 'able', args: [r.args[0]!] })).map(r => `band:${r.args[0]}`);
+    const seen = s.campaign.history.slice(since).flatMap(e => (e.perceptions ?? []).map(p => `seen:${p.id}`));
+    return [...new Set([...bands, ...seen])];
+  }
   static below(s: PlaySession, at: string): boolean {
     return !!at && Narrator.shelter(s.campaign, at) === 'underground';
   }
@@ -107,6 +121,7 @@ export class RepetitionCensus {
     const known = new Set(this.known(s)), held = new Set(this.things(s)), been = new Set<string>();
     let said: Said = r.said('look');
     for (let n = 0; n < (w.lines ? lines.length : w.steps) && !said.end; n++) {
+      const since = s.campaign.history.length;
       const at = said.at ?? '', four = said.offer.primary.map(o => o.label), aimed = this.aimed(r, said);
       been.add(at);
       let chose = '', fight = false;
@@ -142,7 +157,9 @@ export class RepetitionCensus {
       for (const t of gained) { held.add(t); }
       const played = engaged || this.engaged(s);
       const fresh = learned.length > 0 || gained.length > 0 || !been.has(now) || fight || played;
+      const shown = this.shown(s, now, since);
       turns.push({ n, at: now, four, ...aimed.length ? { aimed } : {}, chose, told, fresh,
+        ...shown.length ? { shown } : {},
         ...played ? { engaged: true } : {}, coin: this.coin(s),
         rations: said.purse?.rations ?? 0,
         items: held.size, below: this.below(s, now), fight });
@@ -167,7 +184,7 @@ export class RepetitionCensus {
         if (!cur.rooms.includes(t.at)) { cur.rooms.push(t.at); }
         if (t.fight) { cur.foes.push(t.at); }
         if (t.items > items) { cur.finds.push(t.at); }
-        for (const line of t.told) { if (!cur.shown!.includes(`${t.at}|${line}`)) { cur.shown!.push(`${t.at}|${line}`); } }
+        for (const x of t.shown ?? []) { if (!cur.shown!.includes(`${t.at}|${x}`)) { cur.shown!.push(`${t.at}|${x}`); } }
       }
       items = t.items;
     }
@@ -180,10 +197,10 @@ export class RepetitionCensus {
     }
     return out;
   }
-  // What a trip had: its rooms, foes and finds, and the lines told in each room.
+  // What a trip had: its rooms, foes and finds, and what the world presented in each room.
   private static had(x: Trip): string[] {
     return [...x.rooms, ...x.foes.map(f => `foe:${f}`), ...x.finds.map(f => `find:${f}`),
-      ...(x.shown ?? []).map(l => `told:${l}`)];
+      ...(x.shown ?? []).map(l => `shown:${l}`)];
   }
   // The longest run each row of the four stood there unchosen, per walk; the followed aim's own step is no run (its
   // run ends where it is the aim's, as one not in the four).
