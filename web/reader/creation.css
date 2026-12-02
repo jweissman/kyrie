@@ -94,9 +94,18 @@
    too fast": 2.4 s, OR-2517). It had been 480 ms eased out
    (OR-96, 18 November: 1200 ms had been jagged, every frame the whole sky drawn again; the lens is one transform on the
    compositor now). */
-.obs-lens { transform-box: view-box; transform-origin: 0 0; will-change: transform;
-  transition: transform 2400ms cubic-bezier(.37, 0, .63, 1); }
-.observatory.zoomed .obs-sign:not(.lit) { opacity: .1; transition: opacity 2400ms cubic-bezier(.37, 0, .63, 1); }
+/* The lens is a camera the script drifts frame by frame on the straight path (SkyLens, OR-7181): no transition of the
+   stylesheet's, which had eased translate, scale and translate apart and swung the sign out of the window on the way. */
+.obs-lens { transform-box: view-box; transform-origin: 0 0; will-change: transform; }
+/* The others fall back to their stars while one is drawn up: no line, figure or name of theirs over the question or the
+   rows, and none takes the hand, so that looking about the sign drawn up never lights another (OR-7181). */
+.observatory.zoomed .obs-sign:not(.lit) { opacity: .1; pointer-events: none;
+  transition: opacity 2400ms cubic-bezier(.37, 0, .63, 1); }
+/* Their lines, figures and names go out as the sky is drawn up past its wheel's scale, and come back only as it nears
+   the wheel again (data-drawn, SkyLens: the camera's own progress, the page's alone), so that coming and going they
+   never stand huge over the question or the rows, nor vanish at a stroke. */
+.observatory .obs-sign :is(line, .obs-figure, .obs-name) { opacity: 1; transition: opacity 500ms var(--ease); }
+.observatory[data-drawn] .obs-sign:not(.lit) :is(line, .obs-figure, .obs-name) { opacity: 0; }
 .observatory.zoomed .obs-sign.lit line { stroke-width: 3; }
 .observatory.zoomed .obs-sign.lit .obs-core { transform: scale(1.5); }
 .observatory.zoomed .obs-sign.lit .obs-name { font-size: 30px; }
@@ -148,7 +157,7 @@
 @media (prefers-reduced-motion: reduce) {
   .obs-ring, .obs-far, .obs-mid, .obs-band { transition: opacity 300ms; } .obs-drift { animation: none; }
   .obs-sign line, .obs-sign .obs-star, .obs-figure, .obs-sign .obs-core { transition: none; }
-  .obs-lens, .observatory.zoomed .obs-sign { transition: none; }
+  .obs-lens, .observatory.zoomed .obs-sign, .observatory .obs-sign :is(line, .obs-figure, .obs-name) { transition: none; }
   /* Nothing slides: the view goes out and comes back where it was going (SkyDrift.useShown), a cross-fade through the
      sky's dark (OR-2511). */
   .observatory > :is(.obs-canvas, svg) { transition: opacity 220ms linear; }
@@ -427,6 +436,18 @@
   margin: 2px var(--safe-r) 12px var(--safe-l); border-radius: 10px; overflow: hidden;
   box-shadow: inset 0 0 0 1px rgba(236, 230, 217, .14); }
 .composed .sky-window .observatory.inset { position: absolute; inset: 0; }
+/* And it stays in view while the rows are read (OR-7181: a row tapped low on the list scrolled its entry into view, and
+   the window with the sign the rows had turned it to went above the screen, 200 to 570 px): held at the top of the
+   step as the rows scroll, on the night's own ground, so that the rows go out of sight under it, never through it. */
+@media (max-width: 760px) {
+  /* Held under the step's own top margin (64 px, where the game's mark stands): the ground the window's shadow lays
+     there covers the rows gone up under it, so that none shows cut above the window. */
+  .composed .sky-window { position: sticky; top: 0; box-shadow: inset 0 0 0 1px rgba(236, 230, 217, .14),
+    0 0 0 12px #07080c, 0 -52px 0 12px #07080c; }
+  .composed:has(.sky-window) .composed-step { scroll-padding-top: calc(clamp(150px, 22vh, 200px) + 24px); }
+  /* The question over that ground while it stands above the window (it scrolls away; the rows go under). */
+  .composed:has(.sky-window) .ask { z-index: 2; }
+}
 @media (max-width: 760px) {
   /* Under the sky's window the sign's sentence is a line or two, the rows close under it. */
   .composed[data-page="sign"] .consider { height: auto; min-height: 3em; }

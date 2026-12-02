@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type MouseEvent } from 'react';
+import { useEffect, useReducer, useRef, type CSSProperties, type MouseEvent } from 'react';
 import type { Catalog } from '../../../src/creation/protocol';
 import type { PageHints } from '../../../src/creation/opening-pages';
 import type { Press } from '../../../src/presentation/press';
@@ -7,6 +7,7 @@ import { SkyCanvas } from './sky-canvas';
 import { SkyTexture } from './sky-texture';
 import { SkyTurn } from './sky-turn';
 import { SkyDrift } from './sky-drift';
+import { SkyLens } from './sky-lens';
 
 type Sign = Catalog['signs'][number];
 type Sky = PageHints['sky'];
@@ -56,11 +57,18 @@ export class Observatory {
   // the hand's turn brings overhead (read, not drawn up: the wheel stays in the hand).
   // inset: on a phone, the instrument set in the page under the question, a window on the top of the turning ring, which
   // turns to the sign the rows are on as the hand turns it to another (Observatory.window).
-  static View({ signs, focus, chosen, flare, onFocus, onRead, onTurn, onChoose, press, whole, zoom, onOut, at, inset }: {
+  // onArrived: the sky come to the sign drawn up (SkyLens), told to the page's attention (src/presentation/attention),
+  // which alone says what is attended; attention: its phase, marked on the instrument (data-attention) for a reader of
+  // the page and its specs.
+  static View({ signs, focus, chosen, flare, onFocus, onRead, onTurn, onChoose, press, whole, zoom, onOut, at, inset,
+    onArrived, attention }: {
     signs: Sign[]; focus?: string; chosen?: string; flare?: string; onFocus: (id: string) => void;
     onRead?: (id: string) => void; onTurn?: (id: string) => void; inset?: boolean;
-    onChoose: (id: string) => void; press?: Press; whole?: boolean; zoom?: string; onOut?: () => void; at?: Sky }) {
-    const turned = useRef(0), i = Math.max(0, signs.findIndex(s => s.id === focus));
+    onChoose: (id: string) => void; press?: Press; whole?: boolean; zoom?: string; onOut?: () => void; at?: Sky;
+    onArrived?: (id: string) => void; attention?: string }) {
+    const turned = useRef(0), i = Math.max(0, signs.findIndex(s => s.id === focus)), svg = useRef<SVGSVGElement>(null);
+    const lensed = useRef<SVGGElement>(null);
+    Observatory.useResized();
     const place = (s: Sign, k: number) => Observatory.place(at, s, k, signs.length);
     const hand = SkyTurn.use({ whole: !!whole, at, signs, read: onTurn ?? onFocus, ring: [Observatory.cx, Observatory.cy],
       ...inset && focus ? { follow: focus } : {} });
@@ -72,19 +80,25 @@ export class Observatory {
     const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const view = inset ? Observatory.window() : whole ? Observatory.wheel() : Observatory.view();
     const asked = whole && zoom ? signs.findIndex(s => s.id === zoom) : -1;
-    // What is in view drifts to what is asked (SkyDrift, OR-2511); for less motion it goes out and comes back changed,
-    // unless the hand is turning it.
+    // What is in view drifts to what is asked (SkyLens, OR-2511, OR-7181); for less motion it goes out and comes back
+    // changed (SkyDrift.useShown), unless the hand is turning it.
     const asks = { near: asked, turn: hand.turn, turned: turned.current };
     const [shown, dipping] = SkyDrift.useShown(asks, `${asked}:${Math.round(hand.turn * 10)}:${Math.round(turned.current)}`,
       still && !hand.dragging);
-    const near = shown.near, lens = near >= 0 ? Observatory.lens(signs[near]!, place(signs[near]!, near) + shown.turn) : 'none';
+    const near = shown.near, drawn = near >= 0 ? signs[near] : undefined;
+    const aim = drawn && svg.current ? SkyLens.aim(svg.current, Observatory.middle(place(drawn, near) + shown.turn),
+      Observatory.field, 2 * Observatory.r * .66) : undefined;
+    SkyLens.use(lensed, drawn && aim ? { id: drawn.id, camera: aim.camera } : undefined, still,
+      id => onArrived?.(id));
     return (
       <div className={`observatory${whole ? ' whole' : ''}${inset ? ' inset' : ''}${near >= 0 ? ' zoomed' : ''}${hand.dragging ? ' turning' : ''}${dipping ? ' dipping' : ''}`}
-        aria-hidden="true" data-zoom={near >= 0 ? signs[near]!.id : ''} data-turn={Math.round(shown.turn)}
+        aria-hidden="true" data-zoom={drawn?.id ?? ''} data-turn={Math.round(shown.turn)}
+        {...attention ? { 'data-attention': attention } : {}}
+        {...aim ? { 'data-anchor': `${Math.round(aim.anchor.x)} ${Math.round(aim.anchor.y)} ${Math.round(aim.anchor.size)}` } : {}}
         onClick={near >= 0 && onOut ? Observatory.open.bind(null, onOut) : undefined} {...hand.handlers}>
         <SkyCanvas.View pan={shown.turned * Observatory.pan} follow={shown.turn * Observatory.pan} still={still} />
-        <svg viewBox={view.box} preserveAspectRatio={view.align} focusable="false">
-          <g className="obs-lens" style={{ transform: lens }}>
+        <svg ref={svg} viewBox={view.box} preserveAspectRatio={view.align} focusable="false">
+          <g className="obs-lens" ref={lensed}>
           <g className="obs-turned" style={{ '--turn': `${shown.turned}deg` } as CSSProperties}>
           <g className="obs-ring" style={{ transformOrigin: `${cx}px ${cy}px` }}>
             <circle className="obs-arc" cx={cx} cy={cy} r={Observatory.r} />
@@ -98,6 +112,20 @@ export class Observatory {
       </div>
     );
   }
+  // Drawn again when the window changes size, so that a sign drawn up is measured where it now goes (SkyLens.aim): the
+  // drift goes on from where it stands to there, and what is attended is not touched.
+  static useResized() {
+    const [, again] = useReducer((n: number) => n + 1, 0);
+    useEffect(() => {
+      window.addEventListener('resize', again);
+      return () => window.removeEventListener('resize', again);
+    }, []);
+  }
+  // A sign's middle on the ring at an angle, in the sky's units: its field's, round which its stars are drawn.
+  static middle(angle: number): [number, number] {
+    const { cx, cy, r } = Observatory, a = angle * Math.PI / 180;
+    return [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+  }
   // Where a sign stands round the ring, in degrees from overhead: the engine's (PageHints.sky), else a month apart.
   static place(at: Sky, sign: Sign, k: number, n: number): number {
     return at?.signs.find(s => s.id === sign.id)?.at ?? k * 360 / Math.max(1, n);
@@ -105,28 +133,6 @@ export class Observatory {
   // A touch on the sky that is not on a sign.
   private static open(out: () => void, e: MouseEvent) {
     if (!(e.target instanceof Element && e.target.closest('.obs-sign'))) { out(); }
-  }
-  // The still wheel drawn up to one sign (the owner, 18 November, OR-78: "just zoom in the sky to the constellation if
-  // we hover over the menu action item for that sign"): the sky's units moved and scaled so that the sign stands where
-  // the wheel's middle is, about two thirds of the wheel across, its stars and lines plain; on a narrow screen, where the
-  // rows cover the wheel, in the band between the rows and the foot, as large as that band allows. A transform of the
-  // sky's units, as the ring is turned, drifted to by creation.css (SkyDrift) and cross-faded for one who asks for less
-  // motion.
-  static lens(sign: Sign, angle: number): string {
-    const { cx, cy, r, field } = Observatory, [bx, by, bw, bh] = Observatory.wheel().box.split(' ').map(Number) as
-      [number, number, number, number];
-    const w = innerWidth, h = innerHeight, unit = Math.min(w / bw, h / bh), top = (h - bh * unit) / 2;
-    const a = angle * Math.PI / 180, sx = cx + r * Math.sin(a), sy = cy - r * Math.cos(a) + field * .06;
-    let tx = cx, ty = cy, size = Math.min(2 * r * unit * .66, h * .55);
-    if (w <= 760) {
-      const below = document.querySelector('.composed-rows')?.getBoundingClientRect().bottom ?? h * .7;
-      const band = Math.max(80, h - 96 - below);
-      size = Math.min(w * .62, band * .95);
-      tx = bx + w / 2 / unit;
-      ty = by + (below + band / 2 - top) / unit;
-    }
-    const k = size / (field * unit);
-    return `translate(${tx}px, ${ty}px) scale(${k}) translate(${-sx}px, ${-sy}px)`;
   }
   // One constellation at its place on the ring, upright at the top of it, as a star atlas draws one (OR-17): the figure
   // it is named for engraved faintly about its stars, the lines that join them, then its stars by magnitude and colour.

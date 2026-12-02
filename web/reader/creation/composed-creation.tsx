@@ -22,6 +22,8 @@ import { FigureCard } from './figure-card';
 import { ComposedGo } from './composed-go';
 import { StagesRail } from '../stages-rail';
 import { Presses, type Press } from '../../../src/presentation/press';
+import { Attention, type AttentionEvent } from '../../../src/presentation/attention';
+import { Attending } from '../attending';
 
 // Creation as one composition in the game's own grammar (the owner, 15 November): every step
 // is the engine's (CreationFlow: its question, its options in its order, which is chosen), and every step is answered
@@ -93,9 +95,13 @@ export class ComposedCreation {
     // Over the sky, the sign overhead as the page comes (PageHints.sky: the one chosen, else the one drawn).
     const over = step?.hints?.sky?.zenith, known = (id?: string) => offer.options.some(o => o.id === id);
     const first = (known(step?.chosen) ? step?.chosen : known(over) ? over : offer.options[0]?.id) ?? '';
-    const [lit, consider] = useState(first), [flare, flared] = useState<string>(), leaving = useRef(false);
+    const [flare, flared] = useState<string>(), leaving = useRef(false);
     const [shown, show] = useState(step?.id), [opened, open] = useState<string>(), narrow = ComposedCreation.useNarrow();
-    const [changing, change] = useState(false);
+    const [changing, change] = useState(false), sky = step?.hints?.instrument === 'stars', drawing = sky && !!step?.all && !narrow;
+    // What is attended, read, drawn up and taken: the one machine's (src/presentation/attention, OR-7180), the rows'
+    // and the sky's alike; the step's page begins it again.
+    const [att, send] = Attending.use(step?.id, offer.options.map(o => o.id), first, { instrument: drawing });
+    const lit = att.attended ?? first, consider = (id: string) => send({ kind: 'attend', id });
     useEffect(() => { ComposedCreation.focus(); }, [step?.id]);
     const choose = (id: string) => {
       if (!step) { return; }
@@ -103,15 +109,16 @@ export class ComposedCreation {
       if (step.many && id !== step.cards.at(-1)?.id) { app.opening.choose(step.id, id); return; }
       if (leaving.current) { return; }
       leaving.current = true;
+      send({ kind: 'commit', id });
       // A card chosen goes on, as the engine has it (a name of the list is drawn, and borne as the list's).
-      const send = () => { if (step.write !== undefined) { app.opening.drawn(id); } else { app.opening.choose(step.id, id); } };
+      const go = () => { if (step.write !== undefined) { app.opening.drawn(id); } else { app.opening.choose(step.id, id); } };
       // The sky lights the sign taken for a moment before the page goes on; nothing else waits.
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (step.present === 'sky' && !still) { flared(id); window.setTimeout(send, ComposedCreation.flare); } else { send(); }
+      if (step.present === 'sky' && !still) { flared(id); window.setTimeout(go, ComposedCreation.flare); } else { go(); }
     };
     const look = (id: string) => { if (ComposedRow.moved()) { consider(id); } };
-    const sky = step?.hints?.instrument === 'stars';
-    const [zoom, row, out, draw] = ComposedCreation.useZoom(sky && !!step?.all, consider);
+    const zoom = drawing ? Attention.shown(att) : undefined;
+    const [row, out, draw] = ComposedCreation.useZoom(drawing, send, zoom);
     const book = CreationCards.useBook(step?.id, consider, step?.present !== 'figures');
     // Read at a press: the people's page opened, the sign drawn up, the entry opened (under the rows, on a phone).
     const read = (id: string) => {
@@ -122,12 +129,12 @@ export class ComposedCreation {
       }
       // A people's card, or a calling's figure, opens its page in the book (OR-1801, OR-2513).
       if (step?.present === 'cards' || step?.present === 'figures') { book.open(id); return; }
-      consider(id); open(id);
-      if (sky && !narrow) { draw(id); }
+      if (drawing) { draw(id); } else { consider(id); }
+      open(id);
       if (narrow) { ComposedCreation.reveal(); }
     };
     if (shown !== step?.id) {
-      show(step?.id); consider(first); flared(undefined); open(undefined); change(false); leaving.current = false; out();
+      show(step?.id); flared(undefined); open(undefined); change(false); leaving.current = false;
     }
     // Setting out drawn in this same frame, the page the node it was (FM-01).
     if (!step) { return <PageFrame.View {...ComposedGo.parts({ app, frame, changing, change, narrow })} />; }
@@ -137,7 +144,8 @@ export class ComposedCreation {
     const take = held && takes ? <TakeRow.View press={held} id={card.id} name={card.name} take={choose} /> : undefined;
     const entry = <ComposedCreation.Entry card={card} take={take} />;
     // The sky the signs are read in (OR-1976): behind the page on a wide screen, set in it under the question on a phone.
-    const instrument = (inset: boolean) => <Observatory.View signs={app.state.catalog!.signs} focus={lit}
+    const instrument = (inset: boolean) => <Observatory.View signs={app.state.catalog!.signs} focus={zoom ?? lit}
+      attention={att.phase} onArrived={id => ComposedCreation.arrived(send, id)}
       at={step.hints?.sky} chosen={step.chosen} flare={flare} onFocus={look} onRead={read} inset={inset}
       onTurn={id => { consider(id); open(id); }} onChoose={choose} press={step.press} whole={!!step.all}
       zoom={inset ? undefined : zoom} onOut={out} />;
@@ -184,66 +192,62 @@ export class ComposedCreation {
     return narrow;
   }
   static readonly flare = 340;
-  // The sky drawn up to the sign whose row the hand or the keys are on, and let go back to the whole wheel when no row
-  // has been under the hand, or reached by the keys, for a few seconds (the owner, 18 November, OR-78: "we can zoom back
-  // out if we spend a few seconds not hovering over any option"). A touch considers a row as a hover does. Only the rows
-  // draw it up: the hand over the sky itself lights a sign where it stands. And back out at once, on asking (the owner,
-  // 18 November, OR-89: "it's not obvious how to zoom back out to the cycle"): All twelve, beside the sign drawn up; a
-  // touch on the open sky; or Escape, which goes back a step only once the wheel is whole.
-  // draw: drawn up at once, as a press reading a sign does (OR-1975), not after the rest a hand's coming waits.
-  static useZoom(sky: boolean, consider: (id: string) => void): [string | undefined, (id: string) => void, () => void,
-    (id: string) => void] {
-    const [zoom, zoomed] = useState<string>(), timer = useRef(0), keys = useRef(false), moved = useRef(false);
-    const over = useRef(false), drawn = useRef<string | undefined>(undefined), rest = useRef(0);
+  // How long a focus is held before it is sustained (the lifecycle's last phase before a deliberate return).
+  static readonly sustain = 1200;
+  // The sky come to the sign drawn up: focused, and after a while sustained; neither changes what is attended.
+  static arrived(send: (e: AttentionEvent) => void, id: string) {
+    send({ kind: 'arrived', id });
+    window.setTimeout(() => send({ kind: 'held', id }), ComposedCreation.sustain);
+  }
+  // The sky drawn up to the sign whose row the hand or the keys rest on (the owner, 18 November, OR-78), and let go
+  // only on asking (the owner, 2 December: "It should not automatically undo its own focus state", OR-7180): All
+  // twelve, beside the sign drawn up; a touch on the open sky; Escape, which goes back a step only once the wheel is
+  // whole (OR-89). It had been let go, too, after three seconds with no row under a mouse: the drift grown to 2.4 s
+  // (7e5a82764), that came 0.6 s after the sign arrived, as the hand went to the sky to look at it. A touch considers a
+  // row as a hover does. Only the rows draw it up by resting: the hand over the sky lights a sign where it stands.
+  // Every one of these is an event of the page's one attention (src/presentation/attention): attend, dwell (the rest
+  // the hand's coming waits, so that passing over the rows does not lurch the sky from one to the next: OR-96),
+  // soft-commit (a press reading a sign: drawn up at once, OR-1975) and return.
+  static useZoom(sky: boolean, send: (e: AttentionEvent) => void, zoom: string | undefined):
+  [(id: string) => void, () => void, (id: string) => void] {
+    const rest = useRef(0), moved = useRef(false), drawn = useRef(zoom), keys = useRef(false);
     drawn.current = zoom;
-    const out = () => { window.clearTimeout(timer.current); zoomed(undefined); };
+    const out = () => { window.clearTimeout(rest.current); send({ kind: 'return' }); };
     // Escape while a sign is drawn up lets the wheel go, and only that (see ComposedCreation.escape).
-    const escape = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || !drawn.current) { return; }
-      e.preventDefault(); e.stopImmediatePropagation(); out();
-    };
-    // Whether the keys moved last (a row they are on holds the sky), or the hand (only a row under it does); and whether
-    // either has moved at all since the page came: the row lit as it comes is not a row gone to, and the wheel stays whole.
     useEffect(() => {
-      const key = () => { keys.current = true; moved.current = true; };
-      const hand = (e: PointerEvent) => { keys.current = false; moved.current = true;
-        // A mouse over the rows holds the sky; a touch, which has no hover, never does.
-        over.current = e.pointerType === 'mouse' && e.target instanceof Element && !!e.target.closest('.composed-rows'); };
-      window.addEventListener('keydown', key, true);
-      window.addEventListener('keydown', escape, true);
-      window.addEventListener('pointermove', hand, true);
-      window.addEventListener('pointerdown', hand, true);
-      return () => { window.clearTimeout(timer.current); window.removeEventListener('keydown', key, true);
+      const escape = (e: KeyboardEvent) => {
+        if (e.key !== 'Escape' || !drawn.current) { return; }
+        e.preventDefault(); e.stopImmediatePropagation(); out();
+      };
+      const key = () => { moved.current = true; keys.current = true; };
+      const went = () => { moved.current = true; keys.current = false; };
+      window.addEventListener('keydown', key, true); window.addEventListener('keydown', escape, true);
+      window.addEventListener('pointermove', went, true); window.addEventListener('pointerdown', went, true);
+      return () => { window.clearTimeout(rest.current); window.removeEventListener('keydown', key, true);
         window.removeEventListener('keydown', escape, true);
-        window.removeEventListener('pointermove', hand, true); window.removeEventListener('pointerdown', hand, true); };
-    }, []);
-    // Come to the sky or gone from it, the wheel is whole and nothing has moved yet: the keys that brought the page
-    // (Escape back from the calling, Enter on from how you present) are no row gone to, and a sign drawn up as the
-    // page went on (its rest's timer still running) is not kept for coming back. Either had left the sign drawn up on
-    // coming back, and the next Escape only let it go (OR-874: test/naming-browser's back, one run in three).
-    useEffect(() => {
-      moved.current = false; keys.current = false;
-      window.clearTimeout(rest.current); window.clearTimeout(timer.current); zoomed(undefined);
-    }, [sky]);
-    const idle = () => {
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => {
-        const rows = document.querySelector('.composed-rows');
-        const held = over.current || (keys.current && !!rows?.contains(document.activeElement));
-        if (held) { idle(); } else { zoomed(undefined); }
-      }, ComposedCreation.idle);
-    };
-    // Drawn up only once the hand or the keys rest on a row a moment: passing over the rows had begun a zoom at each,
-    // the sky lurching from one to the next (OR-96).
-    const drawUp = (id: string) => {
+        window.removeEventListener('pointermove', went, true); window.removeEventListener('pointerdown', went, true); };
+    }, [send]);
+    // Come to the sky or gone from it, nothing has moved yet: the keys that brought the page (Escape back from the
+    // calling, Enter on from how you present) are no row gone to, and a rest still waiting is not kept (OR-874).
+    useEffect(() => { moved.current = false; window.clearTimeout(rest.current); }, [sky]);
+    const row = (id: string) => {
+      send({ kind: 'attend', id });
       window.clearTimeout(rest.current);
-      rest.current = window.setTimeout(() => { zoomed(id); idle(); }, ComposedCreation.rest);
+      if (!sky || !moved.current) { return; }
+      // Rested: still on the row when the moment is up (a hand passing over it on its way to the sky is not resting).
+      rest.current = window.setTimeout(() => {
+        if (ComposedCreation.resting(id, keys.current)) { send({ kind: 'dwell', id }); }
+      }, ComposedCreation.rest);
     };
-    const draw = (id: string) => { window.clearTimeout(rest.current); if (sky) { moved.current = true; zoomed(id); idle(); } };
-    return [zoom, (id: string) => { consider(id); if (sky && moved.current) { drawUp(id); } }, out, draw];
+    const draw = (id: string) => { window.clearTimeout(rest.current); moved.current = true; send({ kind: 'soft-commit', id }); };
+    return [row, out, draw];
   }
   static readonly rest = 140;
-  static readonly idle = 3000;
+  // Whether the hand (or the keys, where they moved last) is on an option's row now.
+  static resting(id: string, keys: boolean): boolean {
+    const row = document.querySelector(`.composed-rows [data-option="${CSS.escape(id)}"]`);
+    return !!row && (keys ? row === document.activeElement : row.matches(':hover'));
+  }
   // picked: at a step of many, those taken: each a press that takes or lets go, its last card (learn) going on.
   // press: how the step's rows are taken (CreationStep.press), read: what a press does where a hold takes them.
   static Options({ offer, page, turn, chosen, lit, consider, choose, read, press, after, list, committed, picked,

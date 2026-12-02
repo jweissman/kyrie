@@ -156,7 +156,10 @@ export class ZxScreen {
       {parts.busy && <p className="zx-busy" role="status">{parts.busy}</p>}
     </div>;
   }
-  // The rows of the page shown, what stands under them, the line that says the lit row, and the keys.
+  // The rows of the page shown, what stands under them, the line that says the lit row, and the keys. A row pressed
+  // holds the light while the engine answers (src/presentation/attention: committed, nothing else attended until the
+  // next screen; OR-7182): the line of what is under way set over the rows had moved them down a line under the still
+  // pointer, and the row above the one pressed had taken the light.
   private static Menu({ parts, grid, shown, at }: { parts: ZxParts; grid: ZxGrid; shown: { rows: ZxRow[]; pages: number };
     at: { lit: number; armed?: string; said: string; light: (n: number) => void; taken?: { id: string; n: number };
       pressed?: string } }) {
@@ -164,7 +167,7 @@ export class ZxScreen {
       <ol className="zx-rows" {...PageFrame.slot('menu')} aria-label="What you can do">
         {shown.rows.map((row, i) => <li key={row.id}><ZxRows.Row row={row} n={i + 1} lit={at.lit === i}
           armed={at.armed === row.id} taken={at.taken?.id === row.id ? at.taken.n : 0} pressed={at.pressed === row.id}
-          onLight={() => at.light(i)} /></li>)}
+          onLight={() => { if (!at.pressed && !parts.busy) { at.light(i); } }} /></li>)}
       </ol>
       {parts.under}
       <p className="zx-said" aria-live="polite">{at.said}</p>

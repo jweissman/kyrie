@@ -64,20 +64,36 @@ export class SecondLook {
         {Typography.curl(SecondLook.sentence(lines))}</p>}</li>;
   }
   // The rows' own events that say which row is considered (spread on the list that holds them): the pointer over a
-  // row, or the keys' focus on it; the pointer gone from the list, none. On the screen drawn, which a new one clears.
+  // row, or the keys' focus on it. While a press is answered the stage takes no pointer (row.css), so nothing else is
+  // attended until the next screen. The pointer gone from the list leaves the line as it
+  // was (Considering: attention is kept until it goes elsewhere, OR-7182), and a hand that has not moved since the
+  // screen changed considers nothing it rests on (PressGuard: the browser tells of the row that came under it).
+  // On the screen drawn, which a new one clears.
   static considering(app: ReaderApp) {
     const on = app.state.frame;
     return {
-      onPointerOver: (e: PointerEvent<HTMLElement>) => { SecondLook.consider(e.target, e.currentTarget, on); },
+      onPointerOver: (e: PointerEvent<HTMLElement>) => {
+        if (document.documentElement.dataset.still === undefined) { SecondLook.consider(e.target, e.currentTarget, on); }
+      },
       onFocus: (e: FocusEvent<HTMLElement>) => { SecondLook.consider(e.target, e.currentTarget, on); },
       onPointerLeave: () => { SecondLook.considered.set(undefined, on); } };
   }
   // A row's look as its words' title holds it (ChoiceRow.Parts); a pointer between rows leaves the line as it was.
   private static consider(target: EventTarget, list: HTMLElement, on: unknown) {
-    const row = (target as Element).closest?.('.choice-row');
-    if (!row || !list.contains(row)) { return; }
-    SecondLook.considered.set(row.querySelector('.row-label')?.getAttribute('title') ?? undefined, on);
+    const row = SecondLook.row(target, list);
+    if (!row) { return; }
+    SecondLook.considered.set(row.querySelector('.row-label')?.getAttribute('title') ?? '', on, SecondLook.id(row),
+      SecondLook.offered(list));
   }
+  private static row(target: EventTarget, list: HTMLElement): Element | undefined {
+    const row = (target as Element).closest?.('.choice-row');
+    return row && list.contains(row) ? row : undefined;
+  }
+  // A row's identity, the engine's act where it has one, else its words.
+  private static id(row: Element): string {
+    return row.getAttribute('data-act') ?? row.querySelector('.row-label')?.textContent ?? '';
+  }
+  private static offered(list: HTMLElement): string[] { return [...list.querySelectorAll('.choice-row')].map(SecondLook.id); }
   // The lines said as one passage, each a sentence.
   static sentence(lines: readonly string[]): string {
     return lines.map(l => (/[.!?…:]$/.test(l) ? l : `${l}.`)).join(' ');
