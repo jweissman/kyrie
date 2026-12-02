@@ -749,3 +749,30 @@ Feature: Authoring forms and their lint
       November
     Status: open (1 Dec, register-1201, split from OR-1217): acceptance, as OR-1217 said it: names suggests surnames
     When: M22-beta, Instruments
+
+  @MT-21 @P3 @requirement
+  Scenario: Offices declared as facts, not read from words
+    Wanted: Offices declared as facts, not read from words (split from MT-10): the office lint reads who holds an
+      office from a title, a role's first words or an id; canon's `holdsOffice(group, identity)`
+      (data/rules/canon.kyr:16) is a relation nothing writes, so an office is no fact a rule, a talk or the lint can
+      read
+    Status: open (20 Nov)
+    When: M22, lead
+
+  @AU-47 @P3 @requirement
+  Scenario: A kind cannot say whose it is for display
+    Wanted: A kind cannot say whose it is for display: "a tin whistle" is any whistle, and a possessive kind name
+      reads "A piers's tin whistle" because the page adds the article, so the author stripped them (Piers's whistle,
+      Dilly's soldier) (A Voice for Hexworth's friction, adventure/hexworth, 20 November, difficulty 4; proposal: a
+      kind's owner for display)
+    Status: open (20 Nov)
+    When: M23, language
+
+  @AU-52 @P2 @requirement
+  Scenario: A scene's authored lines may be cut by the told budget unseen
+    Wanted: A scene's authored lines may be cut by the told budget unseen: the first ringing shows up to four "what is
+      in her" lines and a command's telling is limited to three, and the author could not check which is cut. verify
+      or lint should say where a step's authored lines exceed what a command tells (A Voice for Hexworth's friction,
+      adventure/hexworth, 20 November, unfinished 4)
+    Status: open (20 Nov)
+    When: M22, authoring
