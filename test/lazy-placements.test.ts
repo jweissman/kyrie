@@ -1,10 +1,12 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PendingPlacements } from '../src/campaign/pending-placements';
 import { PlaySession } from '../src/session/play-session';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { KyrLint } from '../src/cli/kyr-lint';
 import { LazyProof } from './support/lazy-proof';
+import { ReadsOracle } from '../src/campaign/reads-oracle';
+import { RuleWakes } from '../src/campaign/rule-wakes';
 
 // A placement held back until the company nears it reaches, as it is first neared, the state the same world installed
 // whole has there (PendingPlacements; lazy-provinces.md's proof, on its cheapest rung). Lowmouth and Farholm, ten hexes
@@ -63,6 +65,18 @@ describe('a placement held back until it is neared', () => {
     expect(lazy.campaign.world.one('at', 'fold__shepherd')).toBe('home__far_green');
     const at = lazy.campaign.history.at(-2)!.elapsed;
     expect(PendingPlacements.neared(lazy.campaign)).toEqual(held.map(id => ({ id, at })));
+  }, 30000);
+  // Taken up, its modules joined to the world: the world's rules held idle before are held across the join where
+  // nothing they read was written (RuleWakes.joined, OR-127), not asked afresh as each settles; the full computation
+  // the oracle, every rule passed over solved afresh behind (ReadsOracle), from the walk's first step to its last.
+  it('holds the rules idle before it across its join, each held to the full computation', async () => {
+    const lazy = await Lazily.start(true), descends = spyOn(RuleWakes, 'descends');
+    try {
+      await ReadsOracle.during(async () => { for (const command of walk) { await lazy.perform(command); } });
+      expect(LazyProof.pending(lazy.campaign)).toEqual([]);
+      expect(descends.mock.results.filter(r => r.value === true).length).toBeGreaterThan(50);
+      expect(ReadsOracle.checked.rules).toBeGreaterThan(1000);
+    } finally { descends.mockRestore(); }
   }, 30000);
   it('is taken up when an earned instrument shows its place, a lookout climbed, as the world installed whole has it', async () => {
     const eager = await Lazily.start(false), lazy = await Lazily.start(true);

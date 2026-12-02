@@ -21,6 +21,7 @@ import { EngineDeclarations } from './engine-declarations';
 import type { CreatureGenerationContext } from '../content';
 import { JoinedCheck } from './joined-check';
 import { KeyedList } from './keyed-list';
+import { RuleWakes } from './rule-wakes';
 
 export class ModuleInstallations {
   static catalogAmong(...kinds: (Module['catalog'] | undefined)[]) {
@@ -223,6 +224,7 @@ export class ModuleInstallations {
       throw new Error('A pressure must belong to one installed module');
     }
     const joining = base?.live ? base.live.withModule(module) : new World(module, base?.world);
+    if (base?.live) { RuleWakes.joined(base.live.module, module); }
     RoleRequirements.validate(draft.roles ?? [], module, joining, id => this.entity(module, id));
     if (!module.entities.some(e => e.id === 'gold' && e.type === 'good')
       || !module.entities.some(e => e.id === 'clock' && e.type === 'clock')) {

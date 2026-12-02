@@ -12,4 +12,19 @@ export class RuleWakes {
     if (!wakes) { wakes = new ReadDependents(); this.modules.set(module, wakes); }
     return wakes;
   }
+  // A module joined from another (ModuleInstallations.prepare: an installation's, which only adds: its entities,
+  // relations, rules and queries new, what was there kept as it was, its facts written into the world as writes, each
+  // stamped). A rule held idle in the module it was joined from is held in it still, on the same keys, where none of
+  // them has been written since (OR-127: every module a lazy placement took up had asked the country's every rule
+  // afresh as it settled, three times on a1's first way to the tower). Held weakly, so that no module is kept alive
+  // by those joined from it.
+  private static readonly from = new WeakMap<Module, WeakRef<Module>>();
+  static joined(from: Module, to: Module): void { if (from !== to) { this.from.set(to, new WeakRef(from)); } }
+  // Whether a module was joined, at any remove, from this one.
+  static descends(module: Module, from: Module | undefined): boolean {
+    for (let m = this.from.get(module)?.deref(); from && m; m = this.from.get(m)?.deref()) {
+      if (m === from) { return true; }
+    }
+    return false;
+  }
 }
