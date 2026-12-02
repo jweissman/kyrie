@@ -157,7 +157,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
   it('plays the studio mark when asked, a stray key passing it by and Escape going straight to the ways in', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1440, height: 900 }, { site, query: '?ident' });
     await page.waitForSelector('.ident', { timeout: 30000 });
-    expect(await page.textContent('.ident .studio')).toBe(Identity.studio);
+    // The studio's stab is the prismatic wizard alone, no studio's name (OR-4851, 7bd2af995).
+    expect([await page.locator('.ident .game-figure').count(), await page.locator('.ident .studio').count()]).toEqual([1, 0]);
     expect(await page.locator('[data-action="begin"]').isVisible()).toBe(false);
     // A stray key leaves the mark playing (PA-01: it is skipped on purpose only); Escape skips it.
     await page.keyboard.press('Space');
@@ -173,9 +174,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
     // answers nothing the hand does (IG-11): nothing in it runs and its light is the same; the embers go up through
     // it by their own drift (IG-14), the same before and after.
     const before = await Stage.ways(page, true), sky = await Stage.sky(page);
-    await page.hover('[data-action="options"]'); await page.waitForTimeout(400);
+    // Options is the engine's rail at the corner now, no way in (OR-4850): the way pointed at is the last of the rows.
+    const last = before.at(-1)!.way!;
+    await page.hover(`.title-menu .way-in[data-way="${last}"]`); await page.waitForTimeout(400);
     const after = await Stage.ways(page);
-    expect(after.filter(w => w.marked).map(w => w.way)).toEqual(['options']);
+    expect(after.filter(w => w.marked).map(w => w.way)).toEqual([last]);
     expect([after.filter(w => w.gold), before.filter(w => /new tab/i.test(w.said))]).toEqual([[], []]);
     expect(after.map(w => w.box)).toEqual(before.map(w => w.box));
     // The embers one field on one canvas, carried in its wind (OR-1803, OR-2224).
@@ -189,7 +192,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
       { site, pointer: true, query: '?ident' });
     await Stage.pressedAt(page);
     const tapped: string[] = [];
-    for (const [beat, how] of [['ident', 'tap'], ['dark', 'tap'], ['reveal', 'tap'], ['reveal', 'hold']] as const) {
+    // The title cut to whole, no dark beat between the mark and it (OR-4852, 7bd2af995).
+    for (const [beat, how] of [['ident', 'tap'], ['reveal', 'tap'], ['reveal', 'hold']] as const) {
       // Watched from the page's first frame, as a player sees it, not from its load: the mark is in the page.
       if (tapped.length) { await page.reload({ waitUntil: 'commit' }); }
       // As the beat is drawn, not at the next look for it: the dark between the mark and the title is 400 ms, and a
@@ -206,8 +210,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
     // make is the skip's, TitlePage.swallow). Once Play is coming up, a press on it is Play, at once, tapped or held
     // (the owner, 6 November: New game in one click; 23 November, OR-169: no long presses).
     expect(tapped[0]).toBe('ident tap: title');
-    expect(tapped.filter(t => /^(ident|dark) /.test(t) !== t.endsWith(': title'))).toEqual([]);
-    expect(tapped.slice(2).map(t => t.replace(/^(reveal|ready) /, ''))).toEqual(['tap: begin', 'hold: begin']);
+    expect(tapped.filter(t => /^ident /.test(t) !== t.endsWith(': title'))).toEqual([]);
+    expect(tapped.slice(1).map(t => t.replace(/^(reveal|ready) /, ''))).toEqual(['tap: begin', 'hold: begin']);
     // The keys skip the studio's mark by Escape alone (a stray key no more than a stray touch: the owner, 17 November).
     await page.reload(); await page.waitForSelector('.beat-ident', { timeout: 30000 });
     await page.keyboard.press('Escape');
@@ -222,9 +226,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
   it('begins at a held Enter', async () => expect(await Stage.keyed(browser, site)).toEqual(Stage.begun), 120000);
   it('shows the names the address asks for, and spares one who asks for less motion the mark', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 390, height: 844 },
-      { site, pointer: true, query: '?studio=freehaven&name=Seven%20Lamps' });
+      { site, pointer: true, query: '?ident&name=Seven%20Lamps' });
+    // The stab names the game asked for under the wizard; no studio's name is drawn any longer (OR-4851).
     await page.waitForSelector('.ident', { timeout: 30000 });
-    expect(await page.textContent('.ident .studio')).toBe('FREEHAVEN');
+    expect(await page.textContent('.ident .game')).toBe('SEVEN LAMPS');
     await page.touchscreen.tap(30, 30);
     await page.waitForSelector('.ident', { state: 'detached', timeout: 5000 });
     expect([await page.textContent('.title-menu .mark'), await page.title()]).toEqual(['SEVEN LAMPS', 'Seven Lamps']);
@@ -306,13 +311,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
       const title = (await Origins.load(NodeBundleSource.shared)).find(o => o.manifest.id === origin)!.manifest.title;
       expect(await page.textContent('[data-id="chapter"]')).toBe(Typography.curl(title));
       // Then whoever is met on the road (the owner, 7 November), with no way on until they are answered, by one of
-      // play's own choices or its digit; then what came of it, the first aim said once, and Continue.
+      // play's own choices or its digit; then what came of it, and Continue.
       await on('beat');
       await page.waitForSelector('[data-id="meeting"]');
       expect(await page.locator('[data-action="go-on"]').count()).toBe(0);
       await page.waitForSelector('[data-action="answer"]', { state: 'visible' });
       if (touch) { await driver.click('li:first-child > [data-action="answer"]'); } else { await page.keyboard.press('1'); }
-      await page.waitForSelector('[data-id="aim"]', { timeout: 30000 });
+      // What came of it, and Continue: the first aim is the log's note, said on no page of the opening (the
+      // notices to the log, test/features/interface/notices-to-the-log.pin).
       await on('go-on');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 30000 });
       // The place opens without the chapter, either beat (not even the way in's first sentence) or the aim.
