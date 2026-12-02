@@ -38,11 +38,13 @@ export class RouteCard {
           <dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>}
         {!over && RouteCard.warnings(screen, way).map(w => <p key={w} className="rc-warn">{Typography.curl(w)}</p>)}
         {!over && !way.d && !way.here && <p className="rc-how">{Typography.curl(RouteCard.unplanned(screen, chosen, way))}</p>}
-        {!over && way.d && <details className="rc-route"><summary>The way</summary>
+        {/* The way itself, leg by leg, as the map worked it out: told whole on the card, never a fold of the page's own
+            to open (OR-2081). */}
+        {!over && way.d && <div className="rc-route">
           <ol>{way.d.legs.map((l, i) => <li key={i}><span>{Typography.curl(Words.leg(l.way, l.to))}</span>
             <span className="rc-span">{Words.span(l.minutes)}</span></li>)}</ol>
           {title !== way.name && <p className="rc-formal">{Typography.curl(Words.upper(way.name))}</p>}
-        </details>}
+        </div>}
         {!over && <MapMenu.View app={app} screen={screen} chosen={chosen} put={() => RouteCard.put(app)}
           {...view ? { view } : {}} />}
         {clear && !over && <button type="button" className="unchoose" data-action="map-unchoose"

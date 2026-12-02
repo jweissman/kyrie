@@ -4,17 +4,17 @@ import { join, relative } from 'node:path';
 
 // No raw unfold in the telling (OR-71; the owner, 17 November late: "More of the place…" is no act, a web page's
 // details and summary, and "should be forbidden", worst on a phone). Held as a census of the page's source: "More of
-// the place" is nowhere in the engine or the page (the perception lens and Look tell the place whole), and every
-// disclosure element the page draws is one of those counted here, no new one anywhere. The count only falls: a
-// disclosure taken out lowers it here. Those counted (re-checked 28 November) are OR-2081's: the dice's How it fell
-// in a fight, the prologue and a talk (the owner's ruling 1 of 16 November had them a disclosure; whether it survives
-// the 17 November "should be forbidden" is the owner's), the journey's legs (The way here…) and the route card's The
-// way. A talk's Said before…, drawn for none since a conversation became one page (OR-149), is gone (1 December).
+// the place" is nowhere in the engine or the page (the perception lens and Look tell the place whole), and the page
+// draws no disclosure element at all: its count only falls, and it is none. The last went on 1 December (OR-2081,
+// the lead's call: the 17 November "should be forbidden" over ruling 1 of 16 November, and the page invents no
+// controls). The dice's How it fell in a fight, the prologue and a talk, and the place's dice toggle, are gone: the
+// dice are a look's, the engine's, and its log's (the fight's log, blow by blow; the Book's Story). The journey's legs
+// (The way here…) are the journey's own part of the telling, drawn as it went; the route card's The way is told
+// whole on the card. A talk's Said before… went first.
 const web = join(import.meta.dir, '../../web/reader'), src = join(import.meta.dir, '../../src');
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory()
   ? files(join(dir, e.name)) : /\.(tsx?|css|html)$/.test(e.name) ? [join(dir, e.name)] : []);
-const kept: Record<string, number> = { 'route-card.tsx': 1, 'stage/fight-stage.tsx': 1, 'stage/glance.tsx': 1,
-  'stage/prologue-stage.tsx': 1, 'stage/talk-stage.tsx': 1 };
+const kept: Record<string, number> = {};
 
 describe('the telling', () => {
   it('has no "More of the place", in the engine or the page', () => {

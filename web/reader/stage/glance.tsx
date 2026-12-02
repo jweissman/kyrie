@@ -15,7 +15,6 @@ import { Guidance } from '../guidance';
 import { LensFocused } from './lens-focused';
 import { LensRows } from './lens-rows';
 import { Act, type Draw } from './act';
-import { Journey } from './journey';
 import { Moments } from './moments';
 import { PlaceStage } from './place-stage';
 import { Told } from './told';
@@ -155,7 +154,7 @@ export class GlanceStage {
     switch (p.kind) {
       case 'happened': return s.pending && !p.struck ? null : <Told.Happened exchange={p.exchange} ready={ready} app={app}
         {...p.said ? { said: true } : {}} {...p.unsaid ? { unsaid: p.unsaid } : {}} />;
-      case 'came': return <GlanceStage.Came app={app} came={p.text} {...p.legs ? { legs: p.legs } : {}} />;
+      case 'came': return <GlanceStage.Came app={app} came={p.text} />;
       case 'dark': return <p className="dark-note">{p.text}</p>;
       case 'life': return <GlanceStage.Life app={app} life={p} />;
       case 'setting': return <Told.Setting app={app} part={p} brief={!!s.exploring} />;
@@ -454,19 +453,13 @@ export class GlanceStage {
           label={`${place.name}, on the map`} plain="neutral" onClick={() => app.choose(MenuModel.country)} />}</p>
     );
   }
-  // How the company came, in a line; a journey's legs, each as it went, opened from it (they are under Look about too).
-  // The journey's line is told, as the place's lines are; its legs open from a quiet word under it, in the engine's
-  // words (Glance.legs), never from the line itself (OR-246: "By the sea-bank … : Day 1, 11:48 a.m." had been the
-  // disclosure, and read as a line of the log).
-  static Came({ app, came, legs }: { app: ReaderApp; came: string; legs?: string }) {
+  // How the company came, in a line, told as the place's lines are. Its legs, each as it went, are the engine's own
+  // part of the telling, drawn as the journey goes them (ToldPart journey, Frame.travel) and under Look about: never a
+  // fold of the page's own to open (OR-2081; OR-246 had moved the fold off the line, "By the sea-bank … : Day 1, 11:48
+  // a.m.", onto a quiet word, "The way here…", which was still the page's control).
+  static Came({ app, came }: { app: ReaderApp; came: string }) {
     const travel = app.state.frame?.travel, stopped = travel && !travel.arrived ? ' stopped' : '';
-    const line = <p className={`came${stopped}`}>{Typography.curl(came)}</p>;
-    if (!travel || !legs) { return line; }
-    return <>{line}
-      <details className="came-legs" data-region="journey">
-        <summary data-action="journey">{Typography.curl(legs)}</summary>
-        <Journey.View travel={travel} />
-      </details></>;
+    return <p className={`came${stopped}`}>{Typography.curl(came)}</p>;
   }
   // A sign of life now: a danger, as what it is, what it is doing and how a fight would go (what can be done about it
   // is what the glance leads with, and every way of meeting it is under Look about); or someone's words or doings; or

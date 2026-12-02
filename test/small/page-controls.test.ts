@@ -13,7 +13,7 @@ const why: Record<Why, string> = {
   lens: 'a lens\'s instrument: its mark on the rail, a tile of its strip, a likeness of who is here',
   map: 'the map\'s instrument: its mark, its tools (nearer, further, here), a cell let go of, the map put away',
   book: 'the book\'s instrument: its mark and tabs, the way out of it, what is read in it (an ability, an aim, a ware, '
-    + 'an entry, the fight\'s log, the dice)',
+    + 'an entry, the fight\'s log)',
   'before play': 'the title, the choice of a campaign and of a company, creation\'s rail: no engine of play yet',
   notice: 'an error said, put away',
   developer: 'the oracle (OR-1151): a developer\'s, drawn in a dev build or under ?oracle alone, never in a player\'s game',
@@ -40,7 +40,6 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/character-page.tsx': [['ability', 'book']],
   'web/reader/encyclopedia-overlay.tsx': [['close-entry', 'book']],
   'web/reader/stage/fight-stage.tsx': [['fight-log', 'book']],
-  'web/reader/stage/told.tsx': [['dice', 'book']],
   'web/reader/toast.tsx': [['dismiss', 'notice']],
   'web/reader/oracle-mark.tsx': [['oracle', 'developer'], ['oracle-copy', 'developer']],
   'web/reader/game-mark.tsx': [['game-mark', 'way out']],
@@ -166,10 +165,11 @@ describe('the page\'s own controls', () => {
   // 48 with the encyclopedia brought back subtly (OR-2514): the engine's quiet book link on each client's title, and
   // the four cards its page holds up. 50 with the way out of play (OR-4480, the owner, 29 November, night: "resorted to
   // hard-refresh"): the engine's quiet mark, one in each client. 51 with the draw's card (OR-6087, the owner, 1
-  // December: "a clean picker"), the engine's card dealt, face down until a press turns it over.
-  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 51 now', async () => {
+  // December: "a clean picker"), the engine's card dealt, face down until a press turns it over. 50 with the place's
+  // dice toggle gone (OR-2081, 1 December: the dice are the engine's log's).
+  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 50 now', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<button').map(t => Source.button(t)));
-    expect(Object.values(drawn).flat().length).toBe(51);
+    expect(Object.values(drawn).flat().length).toBe(50);
   });
   it('make rows of the one row of no kind not named', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<ChoiceRow.Button').map(t => Source.row(t)));

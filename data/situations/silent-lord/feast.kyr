@@ -20,7 +20,10 @@ Module silent_lord "The silent lord" {
   Observe crypt_fall at crypt as sign when death(fall) "His collar has been undone, and the whole length of his left side is one bruise, from hip to shoulder. A man who went off a horse at a gallop, and was a long while dying of it." teaches lord_dead.
   Observe crypt_fever at crypt as sign when death(fever) "His face has fallen in, and the lips are cracked and black. There is no mark on him. It was the winter fever that took the last of three households in the march, and it took him in nine days, the way it takes the old." teaches lord_dead.
   Observe crypt_seizure at crypt as sign when death(seizure) "The mouth is drawn down on one side and the left hand is closed on nothing. He was struck at table, sitting up, and did not speak again." teaches lord_dead.
-  Observe crypt_candles at crypt as sound when true "The candles gutter in a draught that has no source.".
+  // The candles of the vigil are out: the crypt is dark (keep.kyr: unlit), its candle-ends burned down round the bier,
+  // and only the draught is there to hear (NP-19: "the candles gutter" had told them burning in a crypt the world
+  // keeps dark).
+  Observe crypt_candles at crypt as sound when true "A draught that has no source whispers along the niches, over the cold candle-ends.".
 
   // ---- The deductions the company makes for itself, once it has the facts to make them with.
   Rule seals_matched when knows(party, seal_plain) and knows(party, seal_ears) and not knows(party, herald_false)

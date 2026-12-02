@@ -153,11 +153,10 @@ export interface Glance {
   // What here asks of the player, if anything (the engine's one account of attention: ArrivalAttention.asks), as a
   // journey's leg reads it to stop there.
   asks?: AttentionReason[];
-  // Coming here after a journey: one line of it (the legs stay in Look about); and, where it went by more than one
-  // leg, the words of the control that opens them, a control of its own beside the line, which is told (OR-246: the
-  // line had been the disclosure, and read as a line of the log).
+  // Coming here after a journey: one line of it, told (OR-246: the line had been a disclosure, and read as a line of
+  // the log). Its legs are the journey's own part of the telling, drawn as it went, and in Look about: no control of
+  // their own (OR-2081: "The way here…" had been a fold the page drew).
   came?: string;
-  legs?: string;
   // The place's own distinctive line, at most two sentences; none while staying.
   sight?: { id: string; text: string };
   // A sign of life now: a danger, whoever warns, a person's words or doings, the place's passing life.

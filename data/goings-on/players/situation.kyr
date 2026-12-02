@@ -125,8 +125,14 @@ Module players "The players on the green" {
     Otherwise "He gets his back against the kiln wall and the hat behind him, and you see he would rather be hit than give it up.".
   }
 
-  Event hat_home near gosse when keeps(gosse, hat) "Gosse weighs the hat in his hand, and tips it, and counts what falls out with his lips moving. Then he goes and puts it into the hands of {keeper}, with a bow that is very nearly sincere, and the chain comes off the wheel." teaches freed then {
+  // The hat is the players' takings and Gosse's own hat (GOSSE inside the band): wherever the world holds it, the telling
+  // says it there (NP-19, OR-743's said vs held). Paid with it, the chain comes off; the reckoning already paid, the chain
+  // is off, and it is only his hat again. Until it comes home he has none: he bows bareheaded, the hat goes round as
+  // Pudding's cap, and the wagon leaves with him bareheaded on the tail-board.
+  Event hat_home near gosse when keeps(gosse, hat) and stuck(gosse) "Gosse weighs the hat in his hand, and tips it, and counts what falls out with his lips moving. Then he goes and puts it into the hands of {keeper}, with a bow that is very nearly sincere, and the chain comes off the wheel." teaches freed then {
     Assert hatHome(gosse). Assert reckoned(gosse). Retract stuck(gosse). Assert state(wagon, free). }
+  Event hat_back near gosse when keeps(gosse, hat) and not stuck(gosse) and not hatHome(gosse) "Gosse weighs the hat in his hand, and tips what is in it into Hepzibah's apron for the road. Then he puts the hat on his head, where it belongs, and looks taller." then {
+    Assert hatHome(gosse). }
 
   // ── Paying, or making the money ─────────────────────────────────────────────────────────────────────────────────
   Action pay_reckoning(actor: group, site: place) "Pay {keeper} the players' reckoning, eight coin" {
@@ -135,11 +141,11 @@ Module players "The players on the green" {
       and quantity(actor, gold) >= 8 and (knows(actor, on_green) or toldMatter(keeper, actor)).
     On success { Decrease quantity(actor, gold) by 8. Increase quantity(keeper, gold) by 8. Assert knows(actor, freed). Assert reckoned(gosse). Retract stuck(gosse).
       Assert state(wagon, free). }
-    Result "{keeper} counts the coins twice, as if they might be a trick of the players', and goes out to unlock the chain. Out on {green}, Gosse stands up very slowly from the tail-board and takes off his hat to you.".
+    Result "{keeper} counts the coins twice, as if they might be a trick of the players', and goes out to unlock the chain. Out on {green}, Gosse stands up very slowly from the tail-board and, having no hat to take off, bows to you with his hand on his heart.".
   }
   // In the evening, if the players have a crowd and someone to go round with the hat, the green pays.
   Query evening() means hour(clock) >= 17 and hour(clock) < 21.
-  Action hat_round "Get the players to play in the open this evening, and take the hat round yourself" at green {
+  Action hat_round "Get the players to play in the open this evening, and take Pudding's cap round yourself" at green {
     Time 6.
     Requires at(gosse, green) and stuck(gosse)
       and not gone(gosse) and evening() and not hatRound(actor).
@@ -147,10 +153,10 @@ Module players "The players on the green" {
     On success { Assert hatRound(actor). Assert knows(actor, freed). Assert reckoned(gosse). Retract stuck(gosse). Assert state(wagon, free). Assert knows(actor, seen_show).
       Assert showPlayed(gosse). }
     On failure { Assert hatRound(actor). Assert knows(actor, seen_show). Assert showPlayed(gosse). }
-    Result "Gosse plays the prologue to six people and a dog and finishes it to forty; Pudding plays the shepherd and his own sheep; and when the hat goes round, you take it, and you look each of them in the eye, and you name the ones who have not paid in a voice the whole of {green} can hear. The hat comes back heavy. It is enough for {keeper}, and a coin over for the bear.".
-    Otherwise "They play well. The crowd laughs in the right places. But when you take the hat round, people find they have left their purses at home, and the hat comes back with three coins in it and a button.".
+    Result "Gosse plays the prologue to six people and a dog and finishes it to forty; Pudding plays the shepherd and his own sheep; and when the cap goes round, you take it, and you look each of them in the eye, and you name the ones who have not paid in a voice the whole of {green} can hear. The cap comes back heavy. It is enough for {keeper}, and a coin over for the bear.".
+    Otherwise "They play well. The crowd laughs in the right places. But when you take the cap round, people find they have left their purses at home, and the cap comes back with three coins in it and a button.".
   }
-  Action bear_round "Lead Patience round the crowd on her chain, with the hat on her head" at green {
+  Action bear_round "Lead Patience round the crowd on her chain, with Pudding's cap on her head" at green {
     Time 6.
     Requires at(gosse, green) and stuck(gosse)
       and not gone(gosse) and evening() and not hatRound(actor).
@@ -158,7 +164,7 @@ Module players "The players on the green" {
     On success { Assert hatRound(actor). Assert knows(actor, freed). Assert reckoned(gosse). Retract stuck(gosse). Assert state(wagon, free). Assert knows(actor, seen_show).
       Assert showPlayed(gosse). }
     On failure { Assert hatRound(actor). Assert knows(actor, seen_show). Assert showPlayed(gosse). }
-    Result "Pudding hums, and Patience gets up on her hind legs with a sigh like a bellows and dances, slow, turning, with the hat on her head. You lead her round. Nobody refuses a bear. Children put coins in with both hands; {priest} puts one in and pretends not to have. When Patience sits down again the hat is so heavy it falls off her head.".
+    Result "Pudding hums, and Patience gets up on her hind legs with a sigh like a bellows and dances, slow, turning, with Pudding's cap on her head. You lead her round. Nobody refuses a bear. Children put coins in with both hands; {priest} puts one in and pretends not to have. When Patience sits down again the cap is so heavy it falls off her head.".
     Otherwise "Patience will not go round. She sits down where she is and looks at you with great patience and declines to dance for anyone but Pudding, and the crowd laughs at you, kindly, and pays very little.".
   }
   Action tumble_round "Go on yourself between the scenes, and do what you do" at green {
@@ -167,7 +173,7 @@ Module players "The players on the green" {
       and not gone(gosse) and evening() and not hatRound(actor) and craft(actor, craft_stage).
     On success { Assert hatRound(actor). Assert knows(actor, freed). Assert reckoned(gosse). Retract stuck(gosse). Assert state(wagon, free). Assert knows(actor, seen_show).
       Assert showPlayed(gosse). }
-    Result "Gosse looks at you once, as one of the profession looks at another, and gives you the space between the second scene and the third. You do what you do. The crowd, which has seen the players twice already this week, has not seen you; and when Gosse comes on again he has to wait for them to stop. The hat comes back heavy, and Hepzibah writes something in her book.".
+    Result "Gosse looks at you once, as one of the profession looks at another, and gives you the space between the second scene and the third. You do what you do. The crowd, which has seen the players twice already this week, has not seen you; and when Gosse comes on again he has to wait for them to stop. The cap comes back heavy, and Hepzibah writes something in her book.".
   }
 
   // ── Gosse's offer ───────────────────────────────────────────────────────────────────────────────────────────────
@@ -186,7 +192,8 @@ Module players "The players on the green" {
   // pay and go on in the end, a week late and poorer.
   // Their going is told in the town, and they go then, in sight or not (WM-09: they had left without a line, and
   // waited to be gone until the company was off the green, ruts told while the wagon still stood there).
-  Rule players_go heard within town when reckoned(gosse) and hour(clock) == 6 and not gone(gosse) says "At first light the players' wagon goes out of {town} on the west road, Gosse on the tail-board with his hat raised to the houses, Patience walking behind." { Assert gone(gosse). }
+  Rule players_go heard within town when reckoned(gosse) and hour(clock) == 6 and not gone(gosse) and hatHome(gosse) says "At first light the players' wagon goes out of {town} on the west road, Gosse on the tail-board with his hat raised to the houses, Patience walking behind." { Assert gone(gosse). }
+  Rule players_go_bare heard within town when reckoned(gosse) and hour(clock) == 6 and not gone(gosse) and not hatHome(gosse) says "At first light the players' wagon goes out of {town} on the west road, Gosse bareheaded on the tail-board with a hand raised to the houses, Patience walking behind." { Assert gone(gosse). }
   Rule players_give_up heard within town when watch(clock) >= 1008 and stuck(gosse) and not gone(gosse) says "Gosse's Company go out of {town} on the west road at last, a week late: the reckoning paid with the king's cloak, and the wagon the lighter for it." { Retract stuck(gosse). Assert reckoned(gosse). Assert gone(gosse). }
   Rule players_leave when gone(gosse) and at(gosse, green) {
     Retract at(gosse, green). Retract at(hepzibah, green). Retract at(pudding, green). Retract at(the_bear, green). Retract at(wagon, green).
