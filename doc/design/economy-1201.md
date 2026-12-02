@@ -234,7 +234,12 @@ scene told, as every client plays it. Its walks:
 
 **What it counts:**
 
-- a row in the four turn after turn unchosen;
+- a row in the four turn after turn unchosen, never the followed aim's own step (LedUnchosen.aims, the predicate the
+  rule itself uses): the gold stays continuous to its destination by contract, so its persistence is not repetition
+  (1 December, cards-1201: the s0 wanderer's "To the landing at Oakhythe", the way to the woods' errand from every
+  place in town, had run 13 turns; read without the gold, unchosen 7 → 1 and the longest run 13 → 9, the bands as
+  they were). The longest run is read from the same runs, the same reading, so it leaves the gold out too. That an
+  ignored aim's row should carry news is OR-6163;
 - a line told again;
 - a trip below whose rooms, foes and finds repeat the last;
 - a turn with nothing new.
