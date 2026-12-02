@@ -19,6 +19,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { RunnerOffer } from '../src/cli/runner-offer';
 import { QuestionMenu } from '../src/frame/question-menu';
 import type { Screen } from '../src/ui/screen-types';
+import { EngagedRows } from '../test/support/engaged-rows';
 
 // The three continuity invariants of the alpha acceptance record (mission-22/alpha-acceptance.md), counted over every
 // turn of the golden walks as shipped, before beta changes anything (mission-22-beta/preparation-report.md, Sprint 0).
@@ -33,10 +34,12 @@ import type { Screen } from '../src/ui/screen-types';
 //   before a threat), leaving stays possible (a way off, or standing one's ground), and the page's menu draws nothing
 //   the runner does not offer (OR-177). How the page lays them out is the browser's. And every turn, each talk drawer
 //   as the page renders it, every page of it: leaving drawn on each, nothing drawn not theirs, every topic within reach
-//   (TalkTruth, OR-212).
+//   (TalkTruth, OR-212). And no row of the place's question, on any page, does nothing when taken; an occasion's moves
+//   are the four (EngagedRows, OR-6160); and a way out taken while engaged leaves the occasion, landing where it said.
 //   bun scripts/continuity-census.ts [out.json]
 // lines: the walk's own lines; none, and the walk follows the page's lead (the gold) as HonestPlayer plays it.
-interface Walk { name: string; as: string; lines?: string; steps?: number }
+// world: the world walked, where it is not the golden walks' (GoldenWalk.args).
+interface Walk { name: string; as: string; lines?: string; steps?: number; world?: string }
 interface Breach { walk: string; turn: number; invariant: string; what: string }
 // Where a reply is tried: the walk, the turn, and whose it is.
 interface At { walk: string; turn: number; who: string }
@@ -44,9 +47,11 @@ const walks: Walk[] = [
   { name: 'warrior', as: 'human/warrior/Wenna', lines: 'doc/architecture/mission-22/golden/warrior-walk.txt' },
   { name: 'mage', as: 'elf/mage/Ilse/scholar', lines: 'doc/architecture/mission-22/cold/cold-5-lines.txt' },
   { name: 'gold', as: 'human/warrior/Wenna', steps: 80 }];
-// And an occasion, not a threat, engaged in for the focus invariant (the golden walks hold none): the riddle.
+// And the occasions, not threats, engaged in for the focus invariant (the golden walks hold none): the riddle, and Fog
+// at Morwen Ashlock's table in the reference town (OR-6160).
 const occasions: Walk[] = [{ name: 'riddle', as: 'human/warrior/Wenna',
-  lines: 'doc/architecture/mission-22/golden/riddle-walk.txt' }];
+  lines: 'doc/architecture/mission-22/golden/riddle-walk.txt' },
+{ name: 'table', as: 'human/warrior/Wenna', world: 's0', lines: 'doc/architecture/mission-22/golden/table-walk.txt' }];
 export class ContinuityCensus {
   static readonly walks = walks;
   static readonly occasions = occasions;
@@ -126,10 +131,11 @@ export class ContinuityCensus {
     return { followed: aims.find(a => a.followed)?.id, held: aims.map(a => a.id) };
   }
   static async walk(w: Walk): Promise<{ breaches: Breach[]; turns: number; engaged: number }> {
-    const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args(w.as, w.lines ?? GoldenWalk.file)));
+    const { journey } = await PlayTool.start(PlayTool.parse(w.world ? ['--world', w.world, '--as', w.as]
+      : GoldenWalk.args(w.as, w.lines ?? GoldenWalk.file)));
     const s = journey.session, r = new Runner(s), breaches: Breach[] = [];
     const lines = w.lines ? this.lines(w.lines) : Array.from({ length: w.steps ?? 0 }, () => ''), honest = new HonestPlayer(s);
-    let engaged = 0, played = 0, before = this.aims(s);
+    let engaged = 0, played = 0, before = this.aims(s), held = ScreenModel.build(s.campaign);
     for (const [turn, line] of lines.entries()) {
       breaches.push(...this.opportunity(s, w.name, turn));
       let asked: Said | { error: string } | undefined;
@@ -140,6 +146,8 @@ export class ContinuityCensus {
         engaged++;
         breaches.push(...this.focus(s, asked ?? r.said(), screen, { walk: w.name, turn }));
       }
+      breaches.push(...this.left(held, screen, line, { walk: w.name, turn }));
+      held = screen;
       breaches.push(...this.talks(s, asked, { walk: w.name, turn }));
       breaches.push(...this.undertaking(before, after, { walk: w.name, turn }));
       before = after;
@@ -169,7 +177,18 @@ export class ContinuityCensus {
     const drawn = this.flat(QuestionMenu.drawn(Glanced.of(s).frame(), 'here', []).choices).filter(c => c.command);
     out.push(...drawn.filter(c => !acts.has(c.command!) && !acts.has(c.id))
       .map(c => ({ ...at, what: `the page draws what the runner does not offer: ${c.label}` })));
+    // No row of the place's question does nothing, and an occasion's moves are the four (EngagedRows, OR-6160).
+    out.push(...EngagedRows.idle(Glanced.of(s).frame()).map(what => ({ ...at, what })));
     return out;
+  }
+  // A way out taken while engaged in an occasion: the occasion left, and the company where the way said (OR-6160: the
+  // landing gone to from the table had brought the Spectrum to the character's page).
+  static left(before: Screen, after: Screen, line: string, where: { walk: string; turn: number }): Breach[] {
+    const by = before.warned ? undefined : before.engaged?.id, exit = /"exit:([^"]+)"/.exec(line)?.[1];
+    if (!by || !exit) { return []; }
+    const at = { ...where, invariant: 'focus' };
+    return [...after.engaged?.id === by ? [{ ...at, what: `still engaged in ${by} once gone out` }] : [],
+      ...after.place.id !== exit ? [{ ...at, what: `went out of ${by} toward ${exit}, came to ${after.place.id}` }] : []];
   }
   // Each talk drawer as the page draws it, every page of it, held to the focus contract (TalkTruth, OR-212); not
   // while a fight is fought, whose frame is the fight's.

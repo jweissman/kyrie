@@ -1,0 +1,12 @@
+# Fog at Morwen Ashlock's table in the reference town (OR-6160's occasion, measured by the continuity census): come
+# to Finnan's house, sat down to, a trick played, the hand laid down; sat down to again, and walked out on to the
+# landing, which ends the hand where the way out says. Each line the runner's id for the row (the table's one act,
+# the sitting down, is the cards' own row while nothing else is done at it).
+{"act":"travel:region__s1_taproom"}
+{"act":"region__s1_cards#look"}
+{"look":true}
+{"act":"region__s1_cards/0:Play the trick straight, and hope · unlikely"}
+{"act":"region__s1_cards/0:Lay your cards down, and let her have the penny"}
+{"act":"region__s1_cards#look"}
+{"act":"exit:region__s1_green"}
+{"look":true}
