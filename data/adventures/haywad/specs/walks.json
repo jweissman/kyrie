@@ -1,0 +1,76 @@
+{
+  "arrive": [
+    "^To Ribside Row"
+  ],
+  "hand": [
+    "^To the Dowager",
+    "Take off your boots",
+    "Ask Otty what she is counting",
+    "Ask Otty what the heart",
+    "Ask Otty how she gets",
+    "^To Ribside"
+  ],
+  "taproom": [
+    "Into the Blowhole",
+    "Ask Hesper about the old lodger",
+    "Ask Hesper what is behind"
+  ],
+  "sieve": [
+    "Into the Blowhole",
+    "Ask Hesper about the old lodger",
+    "Ask Hesper what is behind",
+    "^To the Sieve",
+    "Rake through",
+    "^To the Blowhole"
+  ],
+  "letter": [
+    "Give Hesper the postal-kite letter"
+  ],
+  "ledbetter": [
+    "Tell .* you know the name",
+    "Ask .* to come down",
+    "Out to Ribside"
+  ],
+  "moult": [
+    "^To Moult",
+    "Ask Moult what the rope",
+    "Ask Moult about his splices",
+    "Tell Moult the Dowager is alive",
+    "Ask Moult whether"
+  ],
+  "crowbar": [
+    "?Buy \u203a A crowbar",
+    "^To Ribside"
+  ],
+  "marit": [
+    "Into the Trying-Works",
+    "Tell Marit what the lamps burn",
+    "Out to Ribside"
+  ],
+  "inside": [
+    ">haywad__back",
+    "^To the Airs"
+  ],
+  "shut": [
+    "Shut the eleven brass taps",
+    "^To the Hurt"
+  ],
+  "draw": [
+    "?Work the crowbar"
+  ],
+  "wait": [
+    "=276"
+  ],
+  "axe": [
+    "Into the Trying-Works",
+    "?Buy \u203a A handaxe",
+    "Out to Ribside"
+  ],
+  "ride": [
+    ">haywad__back",
+    "Make yourselves fast"
+  ],
+  "row": [
+    "^To Ribside"
+  ]
+}

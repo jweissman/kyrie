@@ -7,6 +7,7 @@ import { Provinces } from '../src/world/provinces';
 import { Terrain } from '../src/world/land/terrain';
 import { RegionGeography } from '../src/world/region-geography';
 import { MapPlay } from './support/map-play';
+import { WorldDrawings } from '../src/world/world-drawings';
 
 // The four provinces placed by integrate3-1201, each as the others are placed: their own specs are their folders'
 // (data/adventures/<id>/specs); where each stands in a world that goes on is the world's, read here.
@@ -173,4 +174,25 @@ describe('The provinces of integrate4-1201, placed', () => {
       expect(MapPlay.at(j)).toBe(`p${id}__road`);
       expect(j.campaign.module.entities.some(e => e.id === `p${id}__${placed4[id]![1]}`)).toBe(true);
     }, 900000);
+});
+
+// The provinces placed beyond2-1201 (OR-5910): placed after the first country filled (countries.json's late), each
+// takes a way in four hexes or more from the first town and off every road, looked for further in on the country's
+// interior land where the edge on its side has no room left (Gates' apart), so that nothing placed before moves and
+// no country beyond is needed (the owner, 1 December: authored stories are laid into one country). The town leads to
+// them after the others (test/features/world/the-town-leads-on walks each to its way in).
+describe('The provinces placed after the first country filled (OR-5910)', () => {
+  it('places each within the first country, four hexes or more from its town and off the roads', async () => {
+    for (const seed of ['s0', 'kite', 'a1', 'debt']) {
+      const { region } = await WorldDrawings.of(seed, NodeBundleSource.shared);
+      const atlas = RegionGeography.atlas(region), town = region.settlements[0]!;
+      const roads = new Set(atlas.ways.flatMap(w => w.cells));
+      const late = (region.provinces ?? []).filter(x => Countries.provinces.find(c => c.id === x.country)!.late);
+      expect(late.map(p => p.country)).toEqual(['glassfall', 'haywad']);
+      for (const p of late) {
+        expect(Terrain.distance(atlas.land, town.cell!, p.gate.cell)).toBeGreaterThanOrEqual(Provinces.apart);
+        expect(roads.has(p.gate.cell)).toBe(false);
+      }
+    }
+  }, 240000);
 });

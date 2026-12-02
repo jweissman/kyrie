@@ -1,0 +1,20 @@
+// What integration mended in the Night of the Glassfall (doc/adventures/glassfall/friction.md).
+Module glassfall_mended "The Night of the Glassfall mended at integration" {
+  // A promise to Ruel had changed only its own row: it is an errand the company carries to the ninth stone.
+  Spec promise "makes the promise to Ruel an errand toward the ninth stone" seed glassfall from arrive {
+    Play "Into the annealing-house", "Talk to Ruel Kettle", "Ask Ruel why he is not allowed",
+      "Promise Ruel to bring him the ninth stone's bead".
+    Expect promisedHolin(party).
+  }
+
+  // Talk whose words were all it did teaches what it tells.
+  Spec stand "teaches what its talk tells: the Stand on the open field" seed glassfall from arrive {
+    Play "Talk to Alderman Haskel Doveton", "Ask Haskel about the Stand".
+    Expect knows(party, stand_known).
+  }
+
+  Spec cabinet_talk "teaches what its talk tells: the Cabinet of Voices" seed glassfall from arrive {
+    Play "Talk to Dorrit Merriot", "Ask Dorrit what the Cabinet does".
+    Expect knows(party, cabinet_known).
+  }
+}

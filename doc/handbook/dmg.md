@@ -3760,6 +3760,15 @@ The worlds that ship with the game.
 
 > Quillet's tide-bell cracked two winters ago, and seven boats did not come home. In three days the silver eels run on the spring tide, and every boat in the fen will be out in the dark. A deaf founder has a pit, a furnace and no one to hear her bell. Cast it, tune it, hang it, and find someone to ring it.
 
+### The Night of the Glassfall
+
+*Kyr* · `campaign:glassfall`
+
+- Regions and sites: glassfall
+- Kits placed: —
+
+> Once in thirty-one years the sky over Cullet lets down every word spoken on its Catchfield last time, as glass. It is tonight. Someone in the town was born in the last one, and wants to know what was said.
+
 ### The Going Bank
 
 *Kyr* · `campaign:goingbank`
@@ -3786,6 +3795,15 @@ The worlds that ship with the game.
 - Kits placed: —
 
 > The drove road climbs out of the lowland hedges onto the Wold, where four hundred people live inside a honeycomb under a cliff and belong to bees as big as hounds by the smell of their queen. The limes are in flower. The old queen is about to swarm, and when she goes, half the town will walk out behind her and never come back. The Searchers who must find them a new home are short of hands, and have sent a notice down to Smoke End: any who can walk and look.
+
+### A Whale on Skelder Moor
+
+*Kyr* · `campaign:haywad`
+
+- Regions and sites: haywad
+- Kits placed: —
+
+> A sky-whale has lain dead on Skelder Moor for eleven years, with a village built against her. She has a heart, and it is quickening.
 
 ### The Banns at Hessel
 

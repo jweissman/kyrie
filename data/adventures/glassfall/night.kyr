@@ -1,0 +1,77 @@
+Module glassfall "The Night of the Glassfall" {
+  // ── After the Fall: what is gathered, and what is heard ───────────────────────────────────────────────────────────
+  Action gather_haul(actor: group) "Gather the beads from the nets" {
+    Requires able(actor) and company(actor) and at(actor, catch) and afterFall() and netted(party) and not hauled(party).
+    Time 60 minutes.
+    On success { Give gl_haul to actor. Assert hauled(party). }
+    Result "You go down the ring on your knees, lifting the black nets like hammocks. The beads roll together in the bottom of each, shell-coloured, warm, {beads()} of them, and whisper as they settle. They are nobody's you know. You could sell the lot to a collector for coin, and nobody would be wronged: they are the voices of the nameless dead and of children who are now middle-aged and do not care.".
+  }
+  Action gather_nine(actor: group) "Lift the bead from the net at the ninth stone" {
+    Requires able(actor) and company(actor) and at(actor, catch) and afterFall() and netted(party) and knows(actor, nine_known) and not holding(actor, vail_bead) and not heardVail(party) and not holinHeard(party) and not soldVail(party).
+    Time 10 minutes.
+    On success { Give vail_bead to actor. }
+    Result "In the net under the ninth stone, alone, a single grey-pink bead the size of a thumb-joint has come to rest as gently as a hen settles. It is warm. It is humming, very slightly, on the edge of a tune.".
+  }
+  Action gather_shards(actor: group) "Pick over the sand at the ninth stone" {
+    Requires able(actor) and company(actor) and at(actor, catch) and afterFall() and not netted(party) and knows(actor, nine_known) and not holding(actor, vail_shards) and not holinShards(party).
+    Time 20 minutes.
+    On success { Give vail_shards to actor. }
+    Result "There is no net, and nothing to catch what fell from the ninth stone's cup. You find it by its colour: a drift of grey-pink grit in the sand, a handful of splinters, each one still faintly warm. The Fall has burst it. It was a beautiful thing, and it fell eleven feet.".
+  }
+  Action gather_ten(actor: group) "Lift the bead from the net at the tenth stone" {
+    Requires able(actor) and company(actor) and at(actor, catch) and afterFall() and netted(party) and knows(actor, tenth_known) and not holding(actor, maugh_bead) and not maughHeard(party).
+    Time 10 minutes.
+    On success { Give maugh_bead to actor. }
+    Result "At the tenth stone, in the black net, a clear bead no bigger than a pea trembles by itself. It has fallen a long way to be this quiet.".
+  }
+  Action gather_four(actor: group) "Lift the bead from the net at the fourth stone" {
+    Requires able(actor) and company(actor) and at(actor, catch) and afterFall() and netted(party) and knows(actor, stones_seen) and not holding(actor, sark_bead) and not tibylHeard(party).
+    Time 10 minutes.
+    On success { Give sark_bead to actor. }
+    Result "At the fourth stone, under the cup that is cut GILLY SARK, a green bead lies with a flaw in it like a laugh. It is the only one on the field that has stopped muttering and is waiting.".
+  }
+
+  Action hear_vail(actor: group) "Put the bead from the ninth stone between your back teeth" {
+    Requires able(actor) and company(actor) and holding(actor, vail_bead) and knows(actor, bone_known) and not heardVail(party).
+    Time 5 minutes.
+    On success { Assert heardVail(party). Assert knows(actor, singer_known). Assert knows(actor, tenth_known). }
+    Result "A woman's voice, low and a little hoarse, is singing. She breaks off in the middle of a line for a short sharp sound you take a moment to know for pain, and goes on, steadier, a tone lower, as one who has found the note under the note. 'Ruel,' she sings, to the tune, 'that is what you are called. I made it up. It is a rotten word. Hold it.' A breath. 'I shall be on a wagon by morning. I cannot stay where I am not singing, and you are better off with a woman who can. But I have told it to the whole sky. They are listening, love. Everything in this field is. You will never be a thing that was not heard.' A young man's voice, close, cracked: 'I'll come. Tomorrow, Hesper. I'll come tomorrow.' 'No you won't,' sings the woman, kindly, in the same tune. 'Hold the lamp higher, Haskel.'".
+  }
+  Action hear_sark(actor: group) "Put the bead from the fourth stone between your back teeth" {
+    Requires able(actor) and company(actor) and holding(actor, sark_bead) and knows(actor, bone_known) and not tibylHeard(party).
+    Time 5 minutes.
+    On success { Assert knows(actor, sark_song). }
+    Result "A girl of thirty is very drunk and singing. The song is about a Warden's hat and what became of it, and it is filthy, and it rhymes. A man says 'Gilly, hush, they'll hear you.' 'Who?' says Gilly. 'The SKY?'".
+  }
+  Action hear_haul(actor: group) "Put one of the beads from the net between your back teeth" {
+    Requires able(actor) and company(actor) and holding(actor, gl_haul) and knows(actor, bone_known) and not knows(actor, haul_strangers).
+    Time 1.
+    On success { Assert knows(actor, haul_strangers). }
+    Result "A man's voice, close to your jaw, says, 'I would like it known that the grey one is lame and it was never my fault,' and breaks off. You put the bead back in the net. Somebody, somewhere, once had to say that.".
+  }
+  Action hear_ear(actor: group) "Hold the bead from the ninth stone to your ear" {
+    Requires able(actor) and company(actor) and holding(actor, vail_bead) and not knows(actor, bone_known).
+    Time 1.
+    On success { Assert knows(actor, bone_known). }
+    Result "A thin hiss, as of the sea in a shell. Nothing more. You remember the old woman at the grindstone, who has not heard anything for twenty years, and who is said to be the one in Cullet who hears best. You try the other way: the glass between your back teeth. It is the same bead, and it begins to speak.".
+  }
+
+  // ── The Wardens' reckoning at dawn ────────────────────────────────────────────────────────────────────────────────
+  Rule stone_cut_name when dawn() and spokeName(party) once says "At the foot of the stone where you stood, Dame Isaut has cut a new ring in the sand with the point of her pole, and in it your name, which she had from nobody. 'Thirty-one years,' she says. 'It is poor work to cut letters and not know the face.'" { }
+  Rule stone_cut_secret when dawn() and spokeSecret(party) once says "Dame Isaut says she did not hear what you said at your stone. She cut nothing in the ring. 'If it wants letters,' she says, 'you will come back and cut it yourself.'" { }
+  Rule stone_cut_listen when dawn() and spokeListen(party) once says "At the stone where you stood and said nothing, the cup is empty and the ring is bare. 'A good listener,' says Dame Isaut, 'is a gap in the record. I have always liked a gap.'" { }
+  Rule nim_cheers when dawn() and nimChose(party) and not nimHurt(party) once says "Nim Sark is at the ninth stone, in her felt, practising something under her breath. She stops when she sees you. 'I have said it,' she says, 'it's gone up, and I am not going to tell you what, because you would only try to improve it.'" { }
+
+  // A promise to Ruel is an errand the company carries (it had changed only its own row).
+  Objective look_at_nine when promisedHolin(party) and not holding(party, vail_bead) and not holinHeard(party) and not holinShards(party) and not soldVail(party) toward catch "You told Ruel Kettle you would check the ninth stone for whatever falls there.".
+
+  Milestone gl_ms_nim "kept a child under the felt" worth 100 when nimSafe(party).
+  Milestone gl_ms_stone "said something to the sky" worth 40 when spoke(party).
+  Milestone gl_ms_stand "kept the Stand's visitors from the Fall" worth 80 when standSafe(party).
+  Milestone gl_ms_nets "spread the Warden's nets" worth 30 when netted(party).
+  Milestone gl_ms_vail "caught the bead from the ninth stone" worth 80 when heardVail(party) or holinShards(party).
+  Milestone gl_ms_holin "put a mother's voice in her son's mouth" worth 150 when holinHeard(party).
+  Milestone gl_ms_maugh "gave the alderman his own voice back" worth 100 when maughHeard(party).
+  Milestone gl_ms_tibyl "gave Gilly Sark her laugh" worth 60 when tibylHeard(party).
+  Milestone gl_ms_dorrit "let a collector hear what she came for" worth 80 when dorritHeard(party).
+}

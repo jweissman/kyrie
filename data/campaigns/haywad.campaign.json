@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "A Whale on Skelder Moor",
+  "pitch": {
+    "heading": "A Whale on Skelder Moor",
+    "text": "A sky-whale has lain dead on Skelder Moor for eleven years, with a village built against her. She has a heart, and it is quickening."
+  },
+  "modules": [
+    {
+      "id": "haywad",
+      "bundle": "../adventures/haywad/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

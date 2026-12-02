@@ -378,6 +378,8 @@ plan. The core city retains a costly fallback for each job, so the siege cannot 
 | Thackrow — Mother Wickes | Counts the runners on the wall before the flag, by name, and says who went up and who came down: an eagle went up the Fells to be counted and came home a cock. If the Ridge went through Dorcas Hollin's house again, the roofs of the poor quarter are a road for the wall's messengers. |
 | the Pellmouth country — Marde Pelter | Rings the bell at the gate three nights running for the families outside the wall, and will not let the gate's rope be kept against them: a rope that keeps out the sea keeps out the drowned. If she went down through the boards with Holin, her cousin rings it by the almanac, late. |
 | Ullamar country — Avert Maugh | Brings a crock of the shared Mother to feed the besieged, and tells the claimants that a thing kept for one house dies of the keeping. If the Mother died on the Pan, the crock he brings is the Weatherwife's, and he says so. |
+| the Lee of the Strewn — Dame Isaut Pyrrh | Spreads the Warden's nets under the council hall's windows, so that what the claimants say in the open is caught and kept: every word said in the open comes down again. If the ninth stone's voice was never heard, she says the name it would have named. |
+| Skelder Moor — Father Cormac Isbister | Preaches to the besieged from the gate that what lies down to heal is not dead, and stands up under whoever built on it. If the Dowager rose whole, he says so from her back, the city under her shadow; if she was kept down, he says nothing about mountains. |
 
 ### The second bell: the offer that almost works
 

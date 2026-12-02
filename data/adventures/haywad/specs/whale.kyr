@@ -1,0 +1,61 @@
+// A Whale on Skelder Moor, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md, "Specs
+// that belong to their adventure"): the company comes in on the first morning (watch 0); the heart races from watch 216
+// and the Dowager rises at watch 276. Its walks are specs/walks.json. Ported from the branch's test/haywad.test.ts, the
+// two endings it had reached by asserting Marit's word played to it instead (by what the lamps burn).
+Module haywad_whale "A Whale on Skelder Moor, the rising" {
+  Spec cellar_shut "keeps the way down shut until Hesper has said where it is" seed haywad from arrive {
+    Play "Into the Blowhole".
+    Expect no choice "To the Sieve".
+  }
+
+  Spec letter "rakes the sieve, and remembers a letter given to Hesper" seed haywad from arrive, hand, sieve, letter {
+    Expect letterGiven(party).
+  }
+
+  Spec splices "has Moult make breaking splices once he knows she is alive" seed haywad from arrive, hand, moult {
+    Play "=160".
+    Expect moultWeak(party).
+  }
+
+  Spec first_light "lifts the Dowager clean when the iron is out, the taps shut and the rope made weak" seed haywad
+    from arrive, hand, sieve, ledbetter, moult, crowbar, marit, inside, shut, draw, wait {
+    Expect reached(first_light).
+  }
+
+  Spec moored "moors her when nobody interferes" seed haywad from arrive, wait {
+    Expect reached(moored).
+  }
+
+  Spec low_sky "leaves her ten feet up when the hawsers are weak but the taps stay open" seed haywad
+    from arrive, hand, moult, wait {
+    Expect reached(low_sky).
+  }
+
+  Spec kept_down "ends her, for good, with an axe in the Airs" seed haywad from arrive, hand, axe, inside {
+    Play "Open the great bladder".
+    Expect reached(kept_down).
+  }
+
+  Spec crooked "lets her rise crooked when the iron stays in" seed haywad
+    from arrive, hand, taproom, ledbetter, moult, row, marit, inside {
+    Play "Shut the eleven brass taps", "=276".
+    Expect reached(crooked_rise).
+  }
+
+  Spec reopened "lets Marit reopen taps that were shut against her" seed haywad from arrive, hand, moult, inside {
+    Play "Shut the eleven brass taps", "=220".
+    Expect state(taps, open).
+  }
+
+  Spec long_fall "carries a company aboard a lame Dowager to the Long Fall" seed haywad
+    from arrive, hand, taproom, ledbetter, moult, row, marit, ride, inside {
+    Play "Shut the eleven brass taps", ">haywad__back", "=276".
+    Expect reached(long_fall).
+  }
+
+  Spec aboard "carries a company aboard a whole Dowager to the view from the Back" seed haywad
+    from arrive, hand, sieve, ledbetter, moult, crowbar, marit, inside, shut, draw, ride {
+    Play "=276".
+    Expect reached(aboard).
+  }
+}
