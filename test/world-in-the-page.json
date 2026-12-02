@@ -1,8 +1,8 @@
 {
  "about": "The ratchet of test/world-in-the-page-browser (OR-1138, OR-23): Play to the first frame of play in the built page, served, the median of four runs, in ms, by case (ahead: a world made ahead; drawn: a world drawn in the page, the parses every world asks taken from the site). A median may pass its baseline by half again. Lowered by hand from a run's log (its IN THE PAGE line) when a number falls; never raised to pass. CI's apart from a machine's; null where none is kept yet.",
  "ci": {
-  "ahead": null,
-  "drawn": null
+  "ahead": 1233,
+  "drawn": 6784
  },
  "local": {
   "ahead": 1230,
