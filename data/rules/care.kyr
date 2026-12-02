@@ -19,6 +19,8 @@ Module care "Rest, mending and lessons" {
   // (Resolve endow(reader, intelligence, by_two)): never past twenty-five.
   Kind degree. Entity by_one: degree "by one". Entity by_two: degree "by two". Entity by_three: degree "by three".
   Kind feat. Relation featOpen(member, feat).
+  // A perk a level gained lets a member take (data/rules/perks.mercy; Advancement.perks, OR-6093).
+  Kind perk. Relation perkOpen(member, perk).
   // One of the player's company who is not the one who plays: a fellow, a recruit, a hireling (kept by the engine). An
   // authored line given to whoever of the company qualifies binds a companion by it, never a slot of a ready-made
   // party: Rule … when memberOf(?m, party) and companion(?m) and awake(?m) and brings(?m, lore) says "{?m} …".
@@ -73,6 +75,12 @@ Module care "Rest, mending and lessons" {
     Requires able(actor) and memberOf(member, actor) and awake(member) and featOpen(member, choice).
     Resolve feat(member, choice).
     Result "{member} takes up {choice}.".
+  }
+  Action take_perk(actor: group, member: member, choice: perk) "Have {member} take {choice}" {
+    Description "Each level gained gives a companion a perk: one of a few, by who they are and where they began.".
+    Requires able(actor) and memberOf(member, actor) and awake(member) and perkOpen(member, choice).
+    Resolve perk(member, choice).
+    Result "{member} takes {choice}.".
   }
   // The dead the company cannot have raised it lays to rest, and goes on without them.
   Action bury_companion(actor: group, lost: member, site: place) "Lay {lost} to rest" {

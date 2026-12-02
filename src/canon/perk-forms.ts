@@ -1,0 +1,87 @@
+import { MercyPerks, type PerkDeclaration, type PerkEffect } from 'kyr-lang';
+import perksText from '../../data/rules/perks.mercy' with { type: 'text' };
+import perksRead from './perks.read.generated.json';
+import arms from '../../data/catalog/items/arms.json';
+import armour from '../../data/catalog/items/armour.json';
+import type { Perk, Trait } from '../rules/catalog-schema';
+
+export type Tone = 'gold' | 'blue' | 'red' | 'green' | 'violet';
+// The perks of data/rules/perks.mercy (OR-6090), lowered to the traits the rules already hold (a skill taught, a check
+// raised, a modifier, a perk that holds only with a kind of weapon or in a type of armour), and read for what each
+// touches: its Atlas colour is never written, only inferred here from what its effects touch, and the perk map
+// (scripts/perk-map.ts) counts every element of the game a perk's effects read or write.
+export class PerkForms {
+  // The catalog domains a perk may be written `for each` of: every kind of weapon, and every type of armour a person
+  // wears (an inherent hide is a body's, not worn).
+  static readonly domains: Readonly<Record<string, readonly string[]>> = {
+    weaponkind: [...new Set(Object.values(arms.items as Record<string, { weapon?: { kind?: string } }>)
+      .flatMap(i => i.weapon?.kind ? [i.weapon.kind] : []))].sort(),
+    armourtype: [...new Set(Object.values(armour.items as Record<string, { armor?: { type?: string } }>)
+      .flatMap(i => i.armor?.type && i.armor.type !== 'inherent' ? [i.armor.type] : []))].sort() };
+  // The Atlas family each thing a perk may touch belongs to (the owner, 26 November: gold wisdom and insight, blue
+  // perception and lore, red tactics, green trade and talk, violet mathematics). A rule of the game's, not a perk's:
+  // a perk's colour is the family its effects touch most, the first touched on a tie; of a trade-off, what it gains
+  // (what it lowers is its price, not its colour).
+  static readonly families: Readonly<Record<Tone, readonly string[]>> = {
+    gold: ['insight', 'rites', 'wisdom', 'will'],
+    blue: ['lore', 'astronomy', 'wayfinding', 'woodcraft', 'reading_the_dead', 'search'],
+    red: ['initiative', 'hits', 'guard', 'strength', 'constitution', 'dexterity', 'fortitude', 'reflex', 'brawn',
+      'climbing', 'tumbling', 'intimidation', 'stealth', 'digging'],
+    green: ['persuasion', 'deception', 'performance', 'charisma'],
+    violet: ['mathematics', 'lockwork', 'trapwork', 'mending', 'intelligence'] };
+  private static expanded?: PerkDeclaration[];
+  // The perks as read, expanded over the catalog. What Mercy reads of the text is kept as its reading
+  // (perks.read.generated.json, written by `bun scripts/perk-map.ts --write` and held to the text by
+  // test/small/perk-map), as the grammars are kept as recipes: reading it with ohm had been some 35 ms of every start.
+  static declared(): PerkDeclaration[] {
+    return this.expanded ??= MercyPerks.expand(perksRead as unknown as PerkDeclaration[], this.domains);
+  }
+  // The perks the text declares, read by Mercy now (for the kept reading, and the spec that holds it to the text).
+  static read(): PerkDeclaration[] { return MercyPerks.read(perksText, 'data/rules/perks.mercy'); }
+  // Every perk as the trait it is held as.
+  static traits(): Record<string, Trait> {
+    return Object.fromEntries(this.declared().map(p => [p.id, this.trait(p)]));
+  }
+  // What an effect touches, by the element it reads or writes: a skill, a save, a quality, a kind of weapon or armour,
+  // the initiative, the search.
+  static touched(effect: PerkEffect): string { return effect.target ?? effect.verb; }
+  static tone(p: Pick<PerkDeclaration, 'effects'>): Tone | undefined {
+    const count = new Map<Tone, number>(), order: Tone[] = [];
+    for (const e of p.effects.filter(f => (f.by ?? 1) > 0)) {
+      const element = e.verb === 'hits' || e.verb === 'guard' ? e.verb : this.touched(e);
+      const tone = (Object.keys(this.families) as Tone[]).find(t => this.families[t].includes(element));
+      if (!tone) { continue; }
+      if (!count.has(tone)) { order.push(tone); }
+      count.set(tone, (count.get(tone) ?? 0) + 1);
+    }
+    return order.reduce<Tone | undefined>((best, t) => !best || count.get(t)! > count.get(best)! ? t : best, undefined);
+  }
+  private static trait(p: PerkDeclaration): Trait {
+    const t: Trait = { name: p.name, category: 'perk', description: p.says ?? p.name, modifiers: {},
+      source: { kyr: true, notes: `A perk declared in Mercy (data/rules/perks.mercy, line ${p.line}; OR-6090).` } };
+    const conditional: Perk[] = [], tone = this.tone(p);
+    for (const e of p.effects) {
+      const m = t.modifiers, n = e.by ?? 0;
+      if (e.verb === 'teach') { t.skills = [...t.skills ?? [], e.target!]; }
+      if (e.verb === 'prove') { t.automaticChecks = [...t.automaticChecks ?? [], e.target!]; }
+      if (e.verb === 'initiative') { m.initiative = (m.initiative ?? 0) + n; }
+      if (e.verb === 'checks') { (t.checks ??= {})[e.target!] = (t.checks[e.target!] ?? 0) + n; }
+      if (e.verb === 'saves') { (m.saves ??= {})[e.target!] = (m.saves[e.target!] ?? 0) + n; }
+      if (e.verb === 'quality') {
+        const a = (m.attributes ??= {}) as Record<string, number>;
+        a[e.target!] = (a[e.target!] ?? 0) + n;
+      }
+      const said = { name: p.name, description: t.description! };
+      if (e.verb === 'search') { conditional.push({ ...said, modifiers: {}, bonuses: { search: n } }); }
+      if (e.verb === 'hits') { conditional.push({ ...said, modifiers: { toHit: n }, weapon: { kind: e.target! } }); }
+      // Armour class is better when lower (Modifiers.ac): a guard raised takes it down.
+      if (e.verb === 'guard') {
+        conditional.push({ ...said, modifiers: { ac: -n }, armor: { type: e.target! } });
+      }
+    }
+    if (conditional.length) { t.perks = conditional; }
+    t.perk = { tier: p.tier, kind: p.kind, ...p.glyph ? { glyph: p.glyph } : {}, ...tone ? { tone } : {},
+      ...p.offered ? { offered: p.offered } : {} };
+    return t;
+  }
+}

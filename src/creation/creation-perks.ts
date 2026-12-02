@@ -1,16 +1,24 @@
+import { Traits } from '../ports/traits';
+
+export type Family = 'gold' | 'blue' | 'red' | 'green' | 'violet';
 // The perks a life may begin with, one of each of the Atlas's five families (the owner, 26 November: "perk selection at
 // startup is very important for character differentiation"; perks organised by the Atlas's tones; OR-153): gold's
 // wisdom and insight, blue's perception and lore, red's tactics, green's trade, violet's mathematics (proof, and the
-// Mathematical Age's relics). Each is a trait of the perk category (data/catalog/traits.json), held as any trait is;
-// the lens each will earn comes with the surfaces compactification earns. The tone is the family's, for the reference
-// to say; no row is coloured by it.
+// Mathematical Age's relics). Each is a perk declared in Mercy and offered at creation (data/rules/perks.mercy,
+// OR-6090), held as a trait of the perk category. Its family is not written: it is read from what its effects touch
+// (PerkForms.tone), for the reference to say; no row is coloured by it. Its emblem is its glyph.
 export class CreationPerks {
-  static readonly offered: readonly (readonly [string, 'gold' | 'blue' | 'red' | 'green' | 'violet'])[] = [
-    ['far_seeing', 'gold'], ['keen_eyed', 'blue'], ['tactician', 'red'], ['haggler', 'green'],
-    ['mathematician', 'violet']];
+  static get offered(): readonly (readonly [string, Family])[] {
+    return Object.entries(Traits.table()).flatMap(([id, t]) => t.perk?.offered === 'creation' && t.perk.tone
+      ? [[id, t.perk.tone as Family] as const] : []);
+  }
   // Each perk's emblem, of those the page draws (data: Emblems).
-  static readonly emblems: Readonly<Record<string, string>> = { far_seeing: 'wise', keen_eyed: 'sight',
-    tactician: 'discipline', haggler: 'life_trade', mathematician: 'craft' };
+  static get emblems(): Readonly<Record<string, string>> {
+    return Object.fromEntries(this.offered.flatMap(([id]) => {
+      const glyph = Traits.of(id)?.perk?.glyph;
+      return glyph ? [[id, glyph]] : [];
+    }));
+  }
   // What a perk is said to be where it is considered: what it is, in its first words, then what it buys in play
   // (OR-1684): "Knows what things are worth and how to talk a price down. Persuasion +2, for talking people round."
   static said(perk: { line: string; buys?: string }): string {

@@ -324,6 +324,12 @@ export class ModuleAssembly {
         ModuleAssembly.declare(module, declared, { id, type: 'feat', name: t.name });
       }
     }
+    // Each perk (data/rules/perks.mercy), where the module takes them up (OR-6093).
+    if (module.kinds.includes('perk')) {
+      for (const [id, t] of Object.entries(Traits.table()).filter(([, t]) => t.category === 'perk')) {
+        ModuleAssembly.declare(module, declared, { id, type: 'perk', name: t.name });
+      }
+    }
     if (module.kinds.includes('ability')) {
       for (const a of Content.abilities) { ModuleAssembly.declare(module, declared, { id: a.id, type: 'ability', name: a.name }); }
     }

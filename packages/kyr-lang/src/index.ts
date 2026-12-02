@@ -70,6 +70,7 @@ export * from './macro-uses';
 export * from './mercy-commands';
 export * from './mercy-macros';
 export * from './mercy-ontology';
+export * from './mercy-perks';
 export * from './mercy-phrases';
 export * from './scene-lowering';
 export * from './scene-modules';

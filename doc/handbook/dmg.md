@@ -1118,7 +1118,7 @@ Also kept, without comment: swappable, improvable, learnable, skillOpen, featOpe
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 6 | 21 | 2 | 0 | 2 | 10 |
+| 7 | 22 | 2 | 0 | 2 | 11 |
 
 #### restsOn
 
@@ -1137,6 +1137,12 @@ How far a companion has come (their level), for what asks it before it will teac
 *Kyr · kind* · `rule:care.degree`
 
 How much a work that reads its reader back (a Manual) raises a quality, outside a level's development (Resolve endow(reader, intelligence, by_two)): never past twenty-five.
+
+#### perk, perkOpen
+
+*Kyr · kind; relation(member, perk)* · `rule:care.perk`
+
+A perk a level gained lets a member take (data/rules/perks.mercy; Advancement.perks, OR-6093).
 
 #### companion
 
@@ -1243,6 +1249,20 @@ Each level gained lets a caster add a spell of their tradition, of a level they 
 At the fifth, tenth and fifteenth levels a companion takes up one of their calling's feats. Some rule others out: a knight is no barbarian.
 
 > Needs: able(actor); memberOf(member, actor); awake(member); featOpen(member, choice)
+
+> Then: nothing changes
+
+#### take perk
+
+*Kyr · action (group, member, perk)* · `rule:care.take_perk`
+
+- Shown as: Have {member} take {choice}
+- Takes: 10 minutes
+- Costs: 1
+
+Each level gained gives a companion a perk: one of a few, by who they are and where they began.
+
+> Needs: able(actor); memberOf(member, actor); awake(member); perkOpen(member, choice)
 
 > Then: nothing changes
 

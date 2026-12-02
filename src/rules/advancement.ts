@@ -8,6 +8,8 @@ import { Fighting } from './fighting';
 import { Spellcasting } from './spellcasting';
 import { RandomStreams } from '../random-streams';
 import { CreatureSchema, type Attribute, type Creature } from '../creature';
+import type { Trait } from './catalog-schema';
+import type { PerkCondition } from 'kyr-lang';
 import { Creation } from './creation';
 import { Perks } from './perks';
 import type { CombatEvent } from '../model';
@@ -61,6 +63,8 @@ export class Advancement {
       const advances = creature.state.advances ??= { qualities: 0, spells: 0 };
       advances.qualities++;
       if (this.specialist(creature)) { advances.spells++; }
+      // A perk at every level gained (the owner, 1 December: "at least one perk per level"; OR-6093).
+      advances.perks = (advances.perks ?? 0) + 1;
       // Orsino's feat at every fifth level short of twentieth, when the class has one left to offer.
       if (level % 5 === 0 && level < 20 && this.offered(creature).length) {
         advances.feats = (advances.feats ?? 0) + 1;
@@ -115,6 +119,50 @@ export class Advancement {
       && t.requires?.class === creature.classId && (t.requires?.level ?? 1) <= creature.base.level && !held.includes(id)
       && !(t.excludes ?? []).some(x => held.includes(x)) && !held.some(h => Traits.of(h)?.excludes?.includes(id)))
       .map(([id]) => id);
+  }
+  // The perks a member with one to take may choose (OR-6093): of those declared in Mercy (data/rules/perks.mercy), not
+  // held, each condition it is offered on holding (a level, a calling, a profession, the country they began in, a
+  // quality, a perk held). At most three, so that the choice is a choice and never a store's list: those that ask more
+  // than a level and a quality first (a conjunction, the second list's "Howdy, Sheriff"), then the rest drawn by who
+  // they are and the level, the same for the same life.
+  static perks(creature: Creature): string[] {
+    return creature.state.advances?.perks && creature.state.hp > 0 ? this.perksOffered(creature) : [];
+  }
+  static readonly perksAtOnce = 3;
+  static perksOffered(creature: Creature): string[] {
+    const held = new Set(creature.traits ?? []);
+    const open = Object.entries(Traits.table()).filter(([id, t]) => t.category === 'perk' && !held.has(id)
+      && Array.isArray(t.perk?.offered) && t.perk.offered.every(c => this.holds(creature, c)));
+    const first = open.filter(([, t]) => this.particular(t)).map(([id]) => id);
+    const rest = open.filter(([, t]) => !this.particular(t)).map(([id]) => id)
+      .sort((a, b) => this.drawKey(creature, a) - this.drawKey(creature, b));
+    return [...first, ...rest].slice(0, this.perksAtOnce);
+  }
+  // A perk offered on more than a level and a quality: a conjunction (a calling, a profession, a country, a perk held).
+  private static particular(t: Trait): boolean {
+    return (t.perk!.offered as PerkCondition[]).some(c => c.kind !== 'level' && c.kind !== 'quality');
+  }
+  private static drawKey(creature: Creature, id: string): number {
+    return [...`${creature.id}|${creature.base.level}|${id}`]
+      .reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0, 2166136261);
+  }
+  // Whether one condition a perk is offered on holds for this member.
+  static holds(creature: Creature, c: PerkCondition): boolean {
+    if (c.kind === 'level') { return this.compared(c, creature.base.level); }
+    if (c.kind === 'quality') { return this.compared(c, creature.base[c.values[0] as Attribute] ?? 0); }
+    if (c.kind === 'calling') { return c.values.includes(creature.classId ?? ''); }
+    if (c.kind === 'profession') {
+      return c.values.includes(creature.professionId ?? '') || c.values.includes(creature.backgroundId ?? '');
+    }
+    if (c.kind === 'terrain') { return c.values.includes(creature.terrain ?? ''); }
+    return (creature.traits ?? []).includes(c.values[0]!);
+  }
+  private static compared(c: PerkCondition, v: number): boolean { return c.compare === '<=' ? v <= c.n! : v >= c.n!; }
+  // Takes a perk with a level's choice of one: the trait, held from then on.
+  static perk(creature: Creature, id: string) {
+    if (!this.perks(creature).includes(id)) { throw new Error(`${creature.id} cannot take ${id}`); }
+    creature.traits = [...creature.traits ?? [], id];
+    creature.state.advances!.perks!--;
   }
   // Takes a feat: the trait, and the abilities it grants.
   static feat(creature: Creature, id: string) {

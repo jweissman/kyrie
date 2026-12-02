@@ -15,7 +15,7 @@ import { Expressions } from '../expressions';
 
 export class Playtext {
   static readonly skip = new RegExp('^(attack|risk|put_item|transfer_item|equip|prepare_spell|raise_quality'
-    + '|learn_spell|take_feat|field_spell|use_item)');
+    + '|learn_spell|take_feat|take_perk|field_spell|use_item)');
   static readonly favoured = /^(go|ask|talk|tell|greet|pet|gather|search|look_closely|change_thing|recruit|lead|buy)/;
   static option(args: string[], name: string, fallback: string): string {
     const i = args.indexOf(`--${name}`);

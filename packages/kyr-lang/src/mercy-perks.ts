@@ -1,0 +1,101 @@
+import * as ohm from 'ohm-js';
+import mercy from './Mercy.recipe.json';
+
+// Mercy's perks (OR-6090; the Perk form of Mercy.ohm): what a character may take that changes what they can do, each
+// declared once with its tier, its kind, its glyph, the conditions it is offered on and its effects. Read here into
+// declarations; a perk written `for each` a catalog domain is expanded by the caller, which knows the catalog
+// (MercyPerks.expand, given the domain's elements). Nothing here knows a skill, a weapon or a colour: what each effect
+// touches is the setting's to name, and its colour the rules' to infer (PerkForms).
+type Node = ohm.Node;
+export type PerkKind = 'boost' | 'tradeoff' | 'rule' | 'grant' | 'lens';
+export type PerkVerb = 'teach' | 'prove' | 'initiative' | 'search' | 'hits' | 'guard' | 'checks' | 'saves' | 'quality';
+// One effect: what it does (its verb), what it touches (a skill, a save, a quality, a kind of weapon or armour), and
+// by how much, signed (Lower is negative).
+export interface PerkEffect { verb: PerkVerb; target?: string; by?: number }
+export interface PerkCondition {
+  kind: 'level' | 'calling' | 'profession' | 'terrain' | 'holding' | 'quality';
+  values: string[]; compare?: '>=' | '<='; n?: number;
+}
+export interface PerkDeclaration {
+  id: string; name: string; tier: number; kind: PerkKind; glyph?: string; says?: string;
+  each?: { domain: string; variable: string };
+  // At creation (a life's first perk), or when every condition holds (at a level gained); none, never offered.
+  offered?: 'creation' | PerkCondition[];
+  effects: PerkEffect[]; line: number;
+}
+export class MercyPerks {
+  static readonly kinds: readonly PerkKind[] = ['boost', 'tradeoff', 'rule', 'grant', 'lens'];
+  private static made?: { grammar: ohm.Grammar; semantics: ohm.Semantics };
+  private static get mercy() {
+    if (this.made) { return this.made; }
+    const grammar = (ohm as unknown as { makeRecipe(recipe: unknown): ohm.Grammar }).makeRecipe(mercy);
+    const semantics = grammar.createSemantics().addOperation<unknown>('value', {
+      PerkText: MercyPerks.all, PerkDefinition: MercyPerks.definition });
+    return this.made = { grammar, semantics };
+  }
+  // The perks a text declares, in its order; a text that is not perks, or a perk of an unknown kind, says where.
+  static read(text: string, file: string): PerkDeclaration[] {
+    const { grammar, semantics } = this.mercy, match = grammar.match(text, 'PerkText');
+    if (match.failed()) { throw new Error(`${file}: ${match.message ?? 'not Mercy perks'}`); }
+    const read = (semantics(match) as unknown as { value(): PerkDeclaration[] }).value();
+    for (const p of read) {
+      if (!this.kinds.includes(p.kind)) { throw new Error(`${file}:${p.line}: perk ${p.id} has no kind ${p.kind}`); }
+    }
+    return read;
+  }
+  // Each perk written `for each` a domain, written once for every element the domain has (its variable replaced in its
+  // id, its name, capitalised, and its effects); the rest as they are. A domain the caller does not know says so.
+  static expand(perks: PerkDeclaration[], domains: Readonly<Record<string, readonly string[]>>): PerkDeclaration[] {
+    return perks.flatMap(p => {
+      if (!p.each) { return [p]; }
+      const elements = domains[p.each.domain], v = p.each.variable;
+      if (!elements) { throw new Error(`perk ${p.id}: no domain ${p.each.domain}`); }
+      return elements.map(e => {
+        const said = e.replace(/_/g, ' '), rest = { ...p };
+        delete rest.each;
+        return { ...rest, id: p.id.replace(v, e), name: p.name.replace(v, said).replace(/^./, c => c.toUpperCase()),
+          effects: p.effects.map(f => f.target === v ? { ...f, target: e } : f) };
+      });
+    });
+  }
+  private static all(this: void, d: Node): unknown[] {
+    return d.children.map(c => (c as Node & { value(): unknown }).value());
+  }
+  private static definition(this: void, word: Node, head: Node, rest: Node): PerkDeclaration {
+    const [name, title, sheet] = head.children as [Node, Node, Node];
+    const [each, offer, says, effects] = rest.children as [Node, Node, Node, Node];
+    const [, tier, , kind, glyph] = sheet.children as Node[];
+    const e = each.children[0]?.children;
+    return { id: name.sourceString, name: JSON.parse(title.sourceString) as string, tier: Number(tier!.sourceString),
+      kind: kind!.sourceString as PerkKind, line: word.source.getLineAndColumn().lineNum,
+      ...glyph!.numChildren ? { glyph: glyph!.children[0]!.children[1]!.sourceString } : {},
+      ...e ? { each: { domain: e[2]!.sourceString, variable: e[3]!.sourceString } } : {},
+      ...offer.numChildren ? { offered: MercyPerks.offer(offer.children[0]!) } : {},
+      ...says.numChildren ? { says: JSON.parse(says.children[0]!.children[1]!.sourceString) as string } : {},
+      effects: effects.children[1]!.children.map(MercyPerks.effect) };
+  }
+  private static offer(offer: Node): 'creation' | PerkCondition[] {
+    const alt = offer.children[0]!;
+    if (alt.ctorName === 'PerkOffer_creation') { return 'creation'; }
+    return alt.children[2]!.asIteration().children.map(c => MercyPerks.condition(c.children[0]!));
+  }
+  private static condition(c: Node): PerkCondition {
+    const kind = c.ctorName.replace('PerkCondition_', '') as PerkCondition['kind'], parts = c.children;
+    if (kind === 'level') { return { kind, values: [], compare: parts[1]!.sourceString as '>=', n: Number(parts[2]!.sourceString) }; }
+    if (kind === 'quality') {
+      return { kind, values: [parts[0]!.sourceString], compare: parts[1]!.sourceString as '>=', n: Number(parts[2]!.sourceString) };
+    }
+    if (kind === 'holding') { return { kind, values: [parts[1]!.sourceString] }; }
+    return { kind, values: parts[1]!.asIteration().children.map(x => x.sourceString) };
+  }
+  private static effect(this: void, node: Node): PerkEffect {
+    const alt = node.children[0]!, verb = alt.ctorName.replace('PerkEffect_', '') as PerkVerb, parts = alt.children;
+    if (verb === 'teach') { return { verb, target: parts[1]!.sourceString }; }
+    if (verb === 'prove') { return { verb, target: parts[1]!.sourceString }; }
+    const sign = parts[0]!.sourceString === 'Lower' ? -1 : 1;
+    const by = sign * Number(parts.find(p => p.ctorName === 'integer')!.sourceString);
+    if (verb === 'initiative' || verb === 'search') { return { verb, by }; }
+    const target = parts.find((p, i) => i > 0 && p.ctorName === 'term')!.sourceString;
+    return { verb, target, by };
+  }
+}

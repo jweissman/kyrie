@@ -35,6 +35,8 @@ export class RuntimeCapabilities {
     { name: 'learn', types: ['member', 'ability'], exclusive: false },
     { name: 'teach', types: ['member', 'ability'], exclusive: false },
     { name: 'feat', types: ['member', 'feat'], exclusive: false },
+    // A perk taken with a level's choice of one (Advancement.perk, OR-6093).
+    { name: 'perk', types: ['member', 'perk'], exclusive: false },
     { name: 'school', types: ['member', 'capability'], exclusive: false },
     // A skill taught by someone, no development spent (Advancement.tutor).
     { name: 'tutor', types: ['member', 'capability'], exclusive: false },
