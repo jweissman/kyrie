@@ -34,6 +34,7 @@ import { Itineraries } from '../../src/ui/itinerary'; import { TravelQuestion } 
 import { BuildStamp } from '../../src/session/build-stamp';
 import { Oracle, type OracleAct } from '../../src/presentation/oracle';
 import { ChoiceList } from '../../src/ui/choice-list'; import { EngineAside } from './engine-aside';
+import { EngineUnderway } from './engine-underway';
 import { Likenesses } from '../../src/presentation/likenesses';
 import { Glance } from '../../src/presentation/glance'; import { DangerAhead } from './danger-ahead'; import { DangerSense } from '../../src/presentation/danger-sense';
 import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere'; import { Scenery } from '../../src/ui/scenery';
@@ -71,7 +72,7 @@ export class EngineHost {
   // see EngineForesight.settled, EngineStarts.settled).
   async idle(): Promise<void> { await this.foresight.settled(); await this.starts.settled(); }
   // The command under way, if any, which a checkpoint waits for.
-  private working: Promise<unknown> = Promise.resolve();
+  private working: Promise<unknown> = Promise.resolve(); private readonly underway = new EngineUnderway();
   // Which game the host plays: one begun or opened is the next. A command that ends after another game has begun
   // writes nothing into it, and a fight it is in is fought on by the game's tactics (the architecture review's A2: a
   // new game took the old command's journal entry). The game a command is under way in, while it is.
@@ -220,7 +221,9 @@ export class EngineHost {
         place: after.location?.id ?? '', placeName: after.location?.name ?? '', elapsed: event.elapsed }));
       // A choice made from an opened list is echoed as the action it was ("You buy a torch for Bran").
       const said = context.named || context.said.includes(' › ') ? feedback.attempt : context.said;
-      const told = this.fought ? EngineHost.unfought(feedback, this.begun()) : feedback;
+      // What the fight opened on as it began, not read again after it, which took what a rule said as it ended for it
+      // (OR-6402: the robbers' running, untold).
+      const told = this.fought ? EngineHost.unfought(feedback, this.opening) : feedback;
       this.told = { event, feedback: told, said, moved };
       this.last = { label: said || this.doing || command, command };
       return after;
@@ -228,10 +231,11 @@ export class EngineHost {
       if (game === this.game) { this.turn = undefined; this.opening = []; this.spent = performance.now() - started; }
     }
   }
-  // One command at a time in a game: another, while one is under way, is refused, and leaves that one as it was (a
-  // fight waiting on the player went unanswerable, and every later command was refused: the review's A2).
+  // One command at a time in a game: another, while one is under way, is not done, and leaves that one as it was (a
+  // fight waiting on the player went unanswerable: the review's A2); nor refused, but answered (EngineUnderway).
   private command<T>(run: () => Promise<T>): Promise<T> {
-    if (this.busy === this.game) { return Promise.reject(new Error('A command is already in progress')); }
+    const busy = this.busy === this.game && this.underway.answer(this.working, this.aside, this.turn && this.frame());
+    if (busy) { return busy as Promise<T>; }
     const game = this.busy = this.game;
     const done = run().finally(() => { if (this.busy === game) { this.busy = undefined; } });
     this.working = done.catch(() => undefined);
@@ -346,6 +350,7 @@ export class EngineHost {
     if (pressed.command) { resolve(pressed.command); return; }
     this.pressing = false;
     this.turn = { battle, resolve }; this.fought = battle; this.post({ kind: 'frame', frame: this.frame() });
+    this.underway.turned();
     // The fight's standing reckoned after the frame has gone (OR-1351), the frame sent again where it moved.
     DangerSense.later(battle, () => { this.post({ kind: 'frame', frame: this.frame() }); }, () => this.turn?.battle === battle);
   });

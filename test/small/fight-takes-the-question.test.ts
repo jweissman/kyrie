@@ -34,7 +34,8 @@ const road = `
   Goal false.`;
 describe('a fight begun from the opening\'s meeting', () => {
   it('asks the fight, never the opening\'s page over it, and the act settles when it ends', async () => {
-    const t = await Tiny.start(road, { party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }] });
+    const t = await Tiny.start(road, { party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }],
+    horizon: ['inhabitants'] });
     const fights: Frame[] = [];
     const host = new EngineHost((m: Message) => { if (m.kind === 'frame' && m.frame.combat) { fights.push(m.frame); } });
     host.adopt(t.session);
