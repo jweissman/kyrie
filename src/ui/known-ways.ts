@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { type Entity, type Module, ObservationText, EntityIndex, Spatial, WorldMemo } from 'kyr-lang';
+import { type Entity, type Module, ObservationText, EntityIndex, Spatial, WorldMemo, Earned } from 'kyr-lang';
 import { VisitedPlaces } from '../presentation/visited-places';
 import { KeptParts } from './kept-parts';
 import { ChartModel } from './chart-model';
@@ -7,6 +7,7 @@ import { LandModel } from './land-model';
 import { Overland } from './overland';
 import { Passages } from './passages';
 import type { WayInfo } from './passage-model';
+import type { Screen } from './screen-types';
 
 // One leg of a journey: by what way, from where to where, and how long it takes.
 export interface Leg { passage: string; way: string; from: string; to: string; minutes: number }
@@ -79,6 +80,13 @@ export class KnownWays {
   static way(campaign: Campaign, from: string, to: (id: string) => boolean, over: Over = {}): Way | undefined {
     const tree = this.tree(campaign, from, over), at = tree.order.find(id => id !== from && to(id));
     return at === undefined ? undefined : tree.best.get(at);
+  }
+  // Whether the places an aim's next step is about lie across the hex while no map of the land is carried, so that
+  // no client draws a way there (DoableJourneys.undrawn) and the map is first to be earned (MapEarned, OR-7280).
+  static across(campaign: Campaign, screen: Pick<Screen, 'place' | 'surfaces' | 'region'>, next: readonly string[]):
+    boolean {
+    return !!screen.region?.land?.tracts && !Earned.has(screen.surfaces, 'the_map')
+      && Passages.leaves(campaign.module, screen.place.id, next);
   }
   // The first place on that way.
   static first(campaign: Campaign, from: string, to: (id: string) => boolean, over: Over = {}): string | undefined {

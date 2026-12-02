@@ -7,6 +7,8 @@ import { Glanced } from './glanced';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { LedAgain } from '../../src/presentation/led-again';
 import { PlayerView } from '../../src/presentation/player-view';
+import { MapEarned } from '../../src/presentation/map-earned';
+import { Walked } from './walked';
 
 // A player who knows nothing but what the page shows (the reviews of 9 November: no teleport, no private ids, no
 // knowledge given): each step is what the page leads with; at someone, the reply it draws in the aim's gold, or else
@@ -35,20 +37,24 @@ export class HonestPlayer {
     if (person && !lead.command?.startsWith('travel:')) {
       const sub = Attending.place(SceneModel.build(g.screen)).subjects.find(x => x.id === person.id);
       const replies = Attending.all(sub?.choices ?? []).filter(c => c.command && !/^(buy|sell)_/.test(c.command));
-      // A sale led for the aim is in Trade, drawn in the aim's gold: opened, and the sale made (see TalkStage.ToTrade).
-      if (lead.for && /^sell_/.test(lead.for)) { this.log.push(`  trades: ${lead.for}`); await g.perform(lead.for); return true; }
+      // A sale led for the aim is in Trade, drawn in the aim's gold: opened, and the sale made (see TalkStage.ToTrade);
+      // and the map of the land bought where it is led for (MapEarned).
+      if (lead.for && (/^sell_/.test(lead.for) || MapEarned.earns(lead.for))) {
+        this.log.push(`  trades: ${lead.for}`); await this.perform(lead.for); return true;
+      }
       // An act on them led for itself (an ask past a danger, an arm-wrestle), as it is led; a talk, for what it is led
       // for: never another of their rows in its place (the man with the black candle had been talked to, and left).
       const want = lead.for ?? (lead.command && !/^talk_to\(/.test(lead.command) ? lead.command : undefined);
       const gold = replies.filter(c => c.command === want);
-      if (want && !gold.length && want === lead.command) { this.log.push(`  does: ${lead.label}`); await g.perform(want); return true; }
+      if (want && !gold.length && want === lead.command) { this.log.push(`  does: ${lead.label}`); await this.perform(want); return true; }
       const shown = TalkFocus.of(replies, { ...lead.for ? { led: lead.for } : {}, asked: [],
         weighty: g.screen.weighty ?? [] }).salient;
       const pick = gold[0] ?? shown[0];
       if (!pick?.command) { this.log.push('  nothing to say'); return false; }
       this.log.push(`  says: ${pick.label}`);
-      await g.perform(pick.command);
+      await this.perform(pick.command);
     } else if (lead.command?.startsWith('travel:')) {
+      Walked.drawn(g.screen, lead.command);
       const done = await Travel.go({ campaign: this.s.campaign, perform: (c: string) => this.s.leg(c) },
         lead.command.slice('travel:'.length));
       this.log.push(`  journey: ${done.arrived ? 'arrived' : done.stopped}`);
@@ -59,18 +65,23 @@ export class HonestPlayer {
       // the page shows them, the next not yet tried: a player who knows nothing guesses, in order.
       this.tried.add(opened);
       this.log.push(`  tries: ${opened}`);
-      await g.perform(opened);
+      await this.perform(opened);
     } else if (!lead.command) {
       // A thing led with (a find, a chest): its first act, as its pane offers it (the reference tour's rule).
       const thing = Attending.place(SceneModel.build(g.screen)).subjects.find(x => x.id === lead.subject);
       const act = Attending.all(thing?.choices ?? []).find(c => c.command && !/#look$/.test(c.id));
       if (!act?.command) { this.log.push('  nothing to do with it'); return false; }
       this.log.push(`  does: ${act.label}`);
-      await g.perform(act.command);
+      await this.perform(act.command);
     } else {
-      await g.perform(lead.command);
+      await this.perform(lead.command);
     }
     return true;
+  }
+  // Every act it takes is one a client draws (Walked): never a way across the hex with no map carried (OR-7280).
+  private perform(command: string) {
+    Walked.drawn(this.g.screen, command);
+    return this.g.perform(command);
   }
   // What a lead with no command of its own opens and is done by: the act within it in the aim's gold, or the first of
   // its rows not yet tried (a focus's, what bars a way said whole: Choice.focus; a risk's, taken as the page leads it).

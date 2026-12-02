@@ -24,7 +24,7 @@ import { AimDemand } from './aim-demand';
 import { AimCare } from './aim-care';
 import { CompanyBed } from './company-bed';
 import { AimStandoff } from './aim-standoff';
-import { DoableJourneys } from './doable-journeys';
+import { MapEarned } from './map-earned';
 
 // How the aim followed goes on from here (the owner's trust contracts, 18 November, B: "Gold must not vanish silently
 // because the route planner and local opportunity projection interpret an objective differently"). Gold had been an
@@ -97,7 +97,7 @@ export class AimContinuity {
     }
     const off = this.astray(campaign, screen, { lead, gold, back, eligible })
       || this.aside(campaign, screen, { lead, gold, back, eligible });
-    if (gold && !off) { return this.mapless(screen, acts, gold) ?? { acts, continuance: { kind: 'step', witness: gold.choice } }; }
+    if (gold && !off) { return { acts, continuance: { kind: 'step', witness: gold.choice } }; }
     if (gold) { return this.of(campaign, screen, { ...at, acts: acts.map(a => a === gold ? this.plain(a) : a) }); }
     // Inside a site with nothing known to lie within (AimLeading.deeper): a frontier, named, its rooms exploration.
     if (lead.source === 'deeper') { return { acts, continuance: { kind: 'frontier', said: this.deeper(campaign, screen) } }; }
@@ -106,10 +106,10 @@ export class AimContinuity {
     const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     const reached = this.acting(campaign, screen, lead, eligible);
     const acting = reached.filter(c => !c.exit || !unlit?.has(ways.get(c.exit) ?? ''));
-    if (!acting.length && reached.length) {
-      return { acts, continuance: { kind: 'frontier', said: this.dark } };
-    }
+    if (!acting.length && reached.length) { return { acts, continuance: { kind: 'frontier', said: this.dark } }; }
     const safe = acting.find(c => !c.marks.some(m => this.grave.includes(m.kind)));
+    // Nothing here acts on it, its next step across the hex, the map's, which no client draws without one (OR-7280).
+    if (!safe && KnownWays.across(campaign, screen, lead.next)) { return this.mapless(campaign, screen, acts, cands); }
     if (safe) {
       const gilded = Promotion.gild(safe), rest = acts.filter(a => a.choice !== safe.choice);
       const kept = Promotion.continued([gilded, ...rest].slice(0, Promotion.all));
@@ -182,8 +182,10 @@ export class AimContinuity {
       acting: this.acting(campaign, screen, at.lead, cands) });
     const bed = at.s.down ? this.bed(campaign, screen, cands) : undefined;
     const care = stand ?? AimCare.of(campaign, screen, { cands, ...bed ? { bed } : {} });
+    // And where the map is earned, the aim's step lying across the hex: earning it (MapEarned, OR-7280).
+    const map = KnownWays.across(campaign, screen, at.lead.next) ? MapEarned.here(campaign, cands) : undefined;
     return (care && this.interim(at.acts, care)) ?? this.early(campaign, at) ?? this.lightward(campaign, screen, at)
-      ?? (demand?.continuance.kind === 'gilded' ? demand : undefined);
+      ?? (demand?.continuance.kind === 'gilded' ? demand : undefined) ?? (map && this.mapped(at.acts, map));
   }
   // An interim step of the aim's, gold, the rest plain; or, with none, what stands said (AimStandoff, AimCare).
   private static interim(acts: Promoted[], at: { step?: Candidate; said: string }):
@@ -193,14 +195,23 @@ export class AimContinuity {
       continuance: { kind: 'gilded', witness: at.step.choice, said: at.said } }
       : { acts: rest, continuance: { kind: 'frontier', said: at.said, need: true } };
   }
-  // A journey across the hex while no map is carried is no row any client draws (DoableJourneys.unmapped): said,
-  // never gold (OR-7112: the s0 gold-follower, told of the Posts' office at Broadrest, had followed a step no row
-  // offered for twenty turns).
-  private static mapless(screen: Screen, acts: Promoted[], gold: Promoted):
-    { acts: Promoted[]; continuance: Continuance } | undefined {
-    return DoableJourneys.unmapped(screen, gold.command) ? { acts: acts.map(a => a === gold ? this.plain(a) : a),
-      continuance: { kind: 'frontier', need: true,
-        said: 'That lies across the country, and you carry no map of the land to find the way by.' } } : undefined;
+  // The aim's step a way across the hex while no map is carried (DoableJourneys.undrawn): no row any client draws, so
+  // never gold, and never among the four (OR-7280; OR-7112 had said it and kept it plain, a row no client drew, which
+  // the walkers walked). Where an act here earns the map (MapEarned: the surveyor's, a library's), that is the step,
+  // gold; else what stands is said.
+  static readonly unmapped = 'That lies across the country, and you carry no map of the land to find the way by.';
+  private static mapless(campaign: Campaign, screen: Screen, acts: Promoted[], cands: Candidate[]):
+    { acts: Promoted[]; continuance: Continuance } {
+    const earn = MapEarned.way(campaign, screen, cands, to => this.nearest(campaign, screen, to));
+    return earn ? this.mapped(acts, earn) : { acts, continuance: { kind: 'frontier', need: true, said: this.unmapped } };
+  }
+  private static nearest(campaign: Campaign, screen: Screen, to: (id: string) => boolean): string | undefined {
+    return KnownWays.first(campaign, screen.place.id, to, { able: true });
+  }
+  private static mapped(acts: Promoted[], earn: Candidate): { acts: Promoted[]; continuance: Continuance } {
+    const rest = acts.filter(a => a.choice !== earn.choice);
+    return { acts: Promotion.continued([Promotion.gild(earn), ...rest].slice(0, Promotion.all)),
+      continuance: { kind: 'gilded', witness: earn.choice, said: this.unmapped } };
   }
   // With no aim followed, one of the company down is cared for all the same, and the care is gold (AimCare:
   // their wounds bound, a rest that rests, else the way to a healer or a bed): the gold never lies with one of the

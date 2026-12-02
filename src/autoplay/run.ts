@@ -17,6 +17,7 @@ import { Widening } from './widening';
 import { DangerSense } from '../presentation/danger-sense';
 import { ScreenModel } from '../ui/screen-model';
 import { Doable } from '../presentation/doable';
+import { DoableJourneys } from '../presentation/doable-journeys';
 import { Engaged } from '../presentation/engaged';
 import { Patience } from '../ui/patience';
 import { Narrator } from '../presentation/narrator';
@@ -120,8 +121,12 @@ export class AutoplayRun {
     const offered = PlayerFrame.of(c).rows.filter(x => (!engaged || engaged.has(x.choice.id))
       && !(AutoplayRun.moving.test(x.choice.id) && s.crosses(x.choice.id)))
       .map(x => ({ id: x.choice.id, name: x.choice.name }));
-    return { offered, destinations: engaged ? []
-      : Itineraries.destinations(c).map(d => ({ id: d.id, name: d.name })),
+    // Nor a journey across the hex with no map carried, which no client draws (DoableJourneys.undrawn, OR-7280): the
+    // cheap players had set out where a player could not.
+    const screen = engaged ? undefined : ScreenModel.build(c);
+    return { offered, destinations: !screen ? []
+      : Itineraries.destinations(c).filter(d => !DoableJourneys.unmapped(screen, `travel:${d.id}`))
+        .map(d => ({ id: d.id, name: d.name })),
       visited: VisitedPlaces.of(c, c.playerActor!), step, dangers: this.dangers(s, offered),
       dark: Travel.dark(c), ...led ? { led: this.led(s, prefer) } : {} };
   }

@@ -14,6 +14,13 @@ import type { CardTable } from '../ui/screen-types';
 // - which things perceived are growing things;
 // - what each observation is, as its author wrote it (its aspect, anchor, what it teaches and who would notice it).
 export class CompanySenses {
+  // Where the map of the land is to be had (MapEarned): where one who draws maps stands, and every library.
+  static mapSources(campaign: Campaign): Set<string> {
+    const w = campaign.world;
+    const drawers = w.relates('drawsMaps') ? w.related('drawsMaps').flatMap(r => w.one('at', r.args[0]!) ?? []) : [];
+    const kept = w.relates('library') ? w.related('library').map(r => r.args[0]!) : [];
+    return new Set([...drawers, ...kept]);
+  }
   // The hand at a card table the company sits at, as it sees it (the arcana's rules keep it: data/rules/arcana.kyr):
   // the tricks each side has taken, the dealer's leader face up, the company's own, and the cards it carries.
   static table(campaign: Campaign, id: string): CardTable | undefined {

@@ -102,6 +102,21 @@ export class DoableJourneys {
     const laid = [...screen.around ?? [], ...screen.destinations ?? []].find(d => d.id === to);
     return laid ? !!laid.crosses : this.crosses(screen, to);
   }
+  // Whether a row of the glance is one no client draws while no map is carried: a journey across the hex (unmapped),
+  // or a way walked into another hex (an exit that crosses, which mark() makes the map's). Such a row is never among
+  // the four, the ways or the lenses, and never what a walker takes (the owner, 2 December: "openings stay in the
+  // hex"; one projection): its gold had been dead, and the walkers had walked it where a player could not (OR-7280).
+  static undrawn(screen: Screen, row: { command?: string; exit?: string }): boolean {
+    if (!screen.region?.land?.tracts || Surfaces.has(screen, 'the_map')) { return false; }
+    if (this.unmapped(screen, row.command)) { return true; }
+    const exit = row.exit ? screen.exits.find(e => e.id === row.exit) : undefined;
+    return !!exit?.crosses
+      || (!!row.command && screen.exits.some(e => e.crosses && e.acts.some(a => a.command === row.command)));
+  }
+  // The rows a client draws (none undrawn).
+  static drawn<T extends { command?: string; exit?: string }>(screen: Screen, rows: T[]): T[] {
+    return rows.some(r => this.undrawn(screen, r)) ? rows.filter(r => !this.undrawn(screen, r)) : rows;
+  }
   // Whether a journey leaves the hex the company is in: not one into a town a way from here walks into without
   // crossing (Millholm's corn-store from Millholm's own stretch of country, by its gate), nor to a place of the
   // country's own hex; every other journey across a country drawn in hexes does.

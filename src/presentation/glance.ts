@@ -20,7 +20,7 @@ import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; 
 import { Perception } from './perception'; import { Companions } from './companions';
 import { Alternatives } from './alternatives'; import { CompanyRecall } from './company-recall';
 import { Acquainted } from './acquainted'; import { DecisionFrame } from './decision-frame';
-import { Charge } from './charge'; import { Surfaces } from './surfaces'; import { Grounds } from './grounds';
+import { Charge } from './charge'; import { Surfaces } from './surfaces'; import { DoableJourneys } from './doable-journeys'; import { Grounds } from './grounds';
 import { GlanceLines } from './glance-lines'; import { Guarded } from './guarded'; import { SiteOutsides } from './site-outsides'; import { LeadsOn } from './leads-on';
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
@@ -56,8 +56,9 @@ export class Glance {
     // And what was led turn after turn and passed over gives its place (OR-5440, see LedUnchosen).
     // Never the page's lead itself, and never leaving the four with nothing (the stair's foot gone back down to).
     // And what was done here with nothing new to give is spent: drawn grey, never in the four (Spent, OR-6700).
+    // And never a row no client draws: a way across the hex with no map carried (DoableJourneys.undrawn, OR-7280).
     const cands = Spent.mark(campaign, screen, { idle: reading.idle, aimed: !!s.aimed }, LedUnchosen.hold(campaign,
-      LedAgain.hold(campaign, here, Affordances.of(scene, screen, reading)), s,
+      LedAgain.hold(campaign, here, DoableJourneys.drawn(screen, Affordances.of(scene, screen, reading))), s,
       c => Promotion.pick(Charge.acts(LedUnchosen.led4(c), screen, Charge.stands(arrival, campaign)), s)[0]?.choice));
     // At the opening the four are the charge's (see Charge); the place's lenses and ways hold the rest as ever.
     const helped = !!reading.help && cands.some(x => x.whys.includes('help'));

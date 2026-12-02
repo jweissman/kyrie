@@ -4,6 +4,7 @@ import { Creation } from '../../web/engine/creation';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import type { Frame } from '../../src/creation/protocol';
 import type { Choice } from '../../src/ui/choice-list';
+import { Walked } from './walked';
 
 // A player who follows the gold and nothing else (the owner, 28 November, afternoon: "I still feel like I'm wandering
 // and can't find a dungeon"; OR-2036, OR-2130): a life begun as the page's creation begins one, by the origin chosen,
@@ -40,6 +41,7 @@ export class GoldFollower {
       }
       log.push(`${acts + 1}. ${f.screen.place.name}${f.question?.talk ? ' (talk)' : ''}: ${pick.label}`);
       const c = pick.command!;
+      Walked.drawn(f.screen, c);
       f = await host.handle(c.startsWith('travel:') ? { kind: 'travel', destination: c.slice(7) }
         : { kind: 'perform', command: c }) as Frame;
     }
