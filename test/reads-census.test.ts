@@ -77,7 +77,9 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // perkmap-1201 (OR-6093): a perk to take at every level (take_perk), a schema more, asked over the walk and giving
 // nothing there: over main's walk it is asked twice, grounded and giving nothing each time (groundings 3,320 -> 3,322,
 // nothing 2,854 -> 2,856, unmet 2,363 -> 2,365).
-const kept = { rules: 3980, held: 597, groundings: 3322, nothing: 2856, unmet: 2365, attackUnmet: 36 };
+// gold2-1202 (OR-6020): binding a fallen one's wounds (bind_wounds) a schema more, asked over the walk where no one is
+// down and giving nothing there: groundings 3,322 -> 3,325, nothing 2,856 -> 2,859, unmet 2,365 -> 2,368.
+const kept = { rules: 3980, held: 597, groundings: 3325, nothing: 2859, unmet: 2368, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
