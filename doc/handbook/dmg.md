@@ -578,7 +578,7 @@ How much coin a dealer keeps in the house: what they pay out, trade brings back 
 
 *Kyr · relation(group, item); relation(group, item, group); relation(group, item)* · `rule:belongings.owns`
 
-Whose a thing is, and to whom they have lent it. An owner, or one who serves them, who sees the company with it unlent (awake, and there to see it), says so once, in their own words if they have them ("Objects" in a person), and is not the company's friend after. One asleep sees nothing.
+Whose a thing is, and to whom they have lent it. An owner, or one who serves them, who sees the company with it unlent (awake, and there to see it), says so once, in their own words if they have them ("Objects" in a person), and is not the company's friend after. One asleep sees nothing. One who serves them tells them only while they live: the hobs had seen the chalice in the company's hands "and gone to tell the Gaffer", the Gaffer lying dead (NP-19, OR-743's said vs held).
 
 #### resentment
 
@@ -628,7 +628,7 @@ Says: "{?w}"
 
 Says: "{?s} sees {?i} in your hands, and goes to tell {?o}."
 
-> When: borrowed(); owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); serves(?s, ?o); perceives(?s, ?c); not (objection(?s, ?w)); not (resentment(?o, ?r))
+> When: borrowed(); owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); serves(?s, ?o); able(?o); perceives(?s, ?c); not (objection(?s, ?w)); not (resentment(?o, ?r))
 
 > Then: Assert objected(?o, ?i). Assert hostile(?o, ?c).
 
@@ -638,7 +638,7 @@ Says: "{?s} sees {?i} in your hands, and goes to tell {?o}."
 
 Says: "{?w}"
 
-> When: borrowed(); owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); serves(?s, ?o); perceives(?s, ?c); objection(?s, ?w); not (resentment(?o, ?r))
+> When: borrowed(); owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); serves(?s, ?o); able(?o); perceives(?s, ?c); objection(?s, ?w); not (resentment(?o, ?r))
 
 > Then: Assert objected(?o, ?i). Assert hostile(?o, ?c).
 
@@ -648,7 +648,7 @@ Says: "{?w}"
 
 Says: "{?s} sees {?i} in your hands, and goes to tell {?o}."
 
-> When: borrowed(); owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); serves(?s, ?o); perceives(?s, ?c); resentment(?o, ?r)
+> When: borrowed(); owns(?o, ?i); company(?c); unlent(?o, ?i, ?c); serves(?s, ?o); able(?o); perceives(?s, ?c); resentment(?o, ?r)
 
 > Then: Assert objected(?o, ?i).
 
@@ -2782,7 +2782,7 @@ Also kept, without comment: passageKind, connects, on, guards, state, blocksWhen
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 11 | 44 | 2 | 26 | 0 | 6 |
+| 11 | 44 | 2 | 28 | 0 | 6 |
 
 #### scenery
 
@@ -2954,11 +2954,17 @@ Someone who moves quietly takes the company past a watcher without a fight or a 
 
 Who last changed a thing by one of its own changes, so that a rule can ask who did it: Bettany opening her own lockbox had been taken for someone at it in front of her (What Tessary Owes' W15).
 
-#### forcing
+#### byHand
 
-*Kyr · query(a: group, c: change, t: entity, o: condition)* · `rule:world_passages.forcing`
+*Kyr · query(a: group, c: change)* · `rule:world_passages.byHand`
 
-Forcing what bars a way, where the company holds its key: a padlock's hasp had been offered to wrench out, and the padlock to pick, to a company with the key in hand (cold play 5, CL-36's 14). A change that needs nothing (a latch lifted) is still anyone's.
+Forcing what bars a way, where the company holds its key: a padlock's hasp had been offered to wrench out, and the padlock to pick, to a company with the key in hand (cold play 5, CL-36's 14). A change that needs nothing (a latch lifted) is still anyone's. Held by a key the company carries as much as by the keyholder's word: the Exchange's cellar door was offered to the shoulder beside "Unlock the cellar door with the black key", the key in hand (NP-19). What the company has in hand that is the thing's own way (byHand) is its unlocking, never forcing.
+
+#### keyed
+
+*Kyr · query(a: group, t: entity, o: condition)* · `rule:world_passages.keyed`
+
+Only a means that opens it (its change leaves the thing barring nothing) is a key: a pole held to bring the cutting down on the howe's face had hidden the picks to break it (bound-howe-week).
 
 #### change thing
 

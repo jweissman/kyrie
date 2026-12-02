@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 459,
+    "kyr": 458,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 397,
+      "kyr": 396,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -15752,20 +15752,6 @@
    "section": "world-rules/rules-care"
   },
   {
-   "id": "rule:care.woundsBound",
-   "title": "woundsBound, bindingTried",
-   "status": "kyr",
-   "book": "dmg",
-   "section": "world-rules/rules-care"
-  },
-  {
-   "id": "rule:care.bind_wounds",
-   "title": "bind wounds",
-   "status": "kyr",
-   "book": "dmg",
-   "section": "world-rules/rules-care"
-  },
-  {
    "id": "rule:care.prepare_spell",
    "title": "prepare spell",
    "status": "kyr",
@@ -17138,8 +17124,15 @@
    "section": "world-rules/rules-passages"
   },
   {
-   "id": "rule:world_passages.forcing",
-   "title": "forcing",
+   "id": "rule:world_passages.byHand",
+   "title": "byHand",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-passages"
+  },
+  {
+   "id": "rule:world_passages.keyed",
+   "title": "keyed",
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-passages"
