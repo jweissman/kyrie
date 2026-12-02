@@ -33,7 +33,8 @@ describe('the sealed vault, after the sixth cold play', () => {
   it('does not call the first exchange a death', async () => {
     const fight = said(await runner.ask('{"act":"attack(region__s1_u_keeper)"}'));
     expect(fight.end).toBeUndefined();
-    expect(fight.scene.lines.join(' ')).toContain('Wenna cannot move.');
+    // Whether the keeper's touch comes in the first exchange is the dice's (OR-6302: on the keyed dice it bares its
+    // teeth first); the exchange it takes her turn in is told blow by blow (test/iscoed-cold-six).
     const look = said(await runner.ask('{"look":true}'));
     expect([look.end, look.ending]).toEqual([undefined, undefined]);
   }, 120000);

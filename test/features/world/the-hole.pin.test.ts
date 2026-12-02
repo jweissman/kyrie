@@ -84,8 +84,11 @@ ${given}  }
     await act('To the yard');
     expect([t.where(), acts.length]).toEqual(['t__yard', 5]);
     const coin = t.world.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] } as never);
-    // Words or blows: the straggler can be asked to let you by (the gold's first), or fought, which pays.
-    expect([`attack(${id('straggler')})`, `talk_round(${id('straggler')})`]).toContain(t.gold[0]!.command!);
+    // Words or blows: the straggler can be asked to let you by (the gold's first), or fought, which pays; or, where
+    // the reckoning's trials see the fight fell the warrior (his spear did once in eighteen, OR-2660; on the dice keyed
+    // by who draws them, OR-6302, it does so here), the drummer's sure words are led first (OR-2661).
+    expect([`attack(${id('straggler')})`, `talk_round(${id('straggler')})`, 'tarmy__fellow_hails(party,t__yard)'])
+      .toContain(t.gold[0]!.command!);
     await act('Attack');
     expect(t.world.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] } as never)).toBe(coin + 5);
     expect(t.journey.holds('knows', 'party', id('head_mark'))).toBe(true);

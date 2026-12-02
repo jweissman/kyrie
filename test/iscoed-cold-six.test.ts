@@ -6,7 +6,7 @@ import { Runner, type Said } from '../src/cli/runner';
 import { BeforeRooms } from './support/before-rooms';
 
 // The sixth cold play of the golden route (mission-22/cold/cold-6-report.md), replayed with the keeper's corrected
-// SRD strike bonuses: Wenna is paralysed and badly hurt, but this exchange no longer ends the fight. Each strike is
+// SRD strike bonuses: Wenna is paralysed and badly hurt, but the exchange no longer ends the fight. Each strike is
 // named in the telling rather than collapsed into one generic hit.
 const lines = readFileSync('doc/architecture/mission-22/cold/cold-6-lines.txt', 'utf8').split('\n').filter(Boolean);
 describe('the golden route, after the sixth cold play', () => {
@@ -23,7 +23,17 @@ describe('the golden route, after the sixth cold play', () => {
       }
       await r.ask(line);
     }
-    const told = last!.scene.lines.join(' ');
+    // Held through the exchanges, on guard, until the keeper's touch takes her turn: on the dice keyed by who draws
+    // them (OR-6302) its first exchange is a bared tooth, not the touch, so the one read is the first she had no turn
+    // in.
+    const text = (s: Said) => s.scene.lines.join(' ');
+    for (let n = 0; n < 12 && last!.moment === 'fight' && !text(last!).includes('Wenna cannot move.'); n++) {
+      const guard = [...last!.offer.primary, ...last!.offer.rest].find(o => o.id.startsWith('fight:defend'));
+      const s = await r.ask(JSON.stringify({ act: guard?.id ?? 'fight:auto' }));
+      if ('error' in s) { throw new Error(s.error); }
+      last = s;
+    }
+    const told = text(last!);
     expect(told).toContain('Wenna cannot move.');
     expect(told).toContain('The claws of the keeper of the vault catch Wenna');
     expect(told).not.toContain('The fight is lost.');

@@ -9,10 +9,10 @@ Feature: Dungeons and sites
     In: the reference journey under Porthalen
     Test: is walked by the offered rows alone, out and back twice, and the town answers
 
-  Scenario: fought at the first level, the vault's keeper kills
+  Scenario: fought at the first level, the vault's keeper can kill
     Spec: test/features/world/the-loop-under-porthalen.pin.test.ts
     In: the reference journey under Porthalen
-    Test: fought at the first level, the vault's keeper kills
+    Test: fought at the first level, the vault's keeper can kill
 
   Scenario: gone all three ways with care, grows to the second level, the dead's book opens the way past the keeper, and what is brought up out of the workings sends the company down again, another way and deeper
     Spec: test/features/world/the-loop-under-porthalen.pin.test.ts
