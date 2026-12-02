@@ -31,3 +31,8 @@ Feature: Levels and growth
     Status: open (24 Nov)
     How: 0 of 1 pins met; open: a level gained opens a way to talk, climb, decipher or slip past that was shut before
     When: M22-beta, feature map
+
+  Scenario: a level gained offers a perk, for every calling, at every level
+    Spec: test/small/perk-forms.test.ts
+    In: a perk at every level
+    Test: offers at least one perk at every level gained, for every calling, and takes it
