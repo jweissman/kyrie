@@ -6,8 +6,6 @@ import { Spellcasting } from '../rules/spellcasting';
 import type { ItemCatalog } from '../item-catalog';
 import { Fighting } from '../rules/fighting';
 import { Creation } from '../rules/creation';
-import { Content } from '../content';
-import { FieldUse } from './field-use';
 import type { CreatureStore } from '../creature-store';
 import { Effects } from '../effects';
 import { ModuleWriter, type Change, type Module, type ArenaAbility, World, Earned, EntityIndex } from 'kyr-lang';
@@ -20,6 +18,9 @@ import { Perks, type PerkContext } from '../rules/perks';
 import { Environment } from './environment';
 import { LevelDrain } from '../rules/level-drain';
 import { Conditions as ConditionSense } from '../ports/conditions';
+import { DeclaredJoined } from './declared-joined';
+import { Content } from '../content';
+import { ModuleLine } from './module-line';
 
 type Entity = Module['entities'][number];
 export interface Declared {
@@ -131,8 +132,10 @@ export class CreatureFacts {
   static words(module: Module): Map<string, string> {
     let words = this.worded.get(module);
     if (!words) {
-      words = new Map();
-      for (const e of module.entities) {
+      const near = CreatureFacts.afresh ? undefined : ModuleLine.nearest(module, m => this.worded.get(m));
+      const added = near && ModuleLine.added(near.from.entities, module.entities);
+      words = added ? new Map(near.was) : new Map();
+      for (const e of added ?? module.entities) {
         const plain = e.id.replace(/^.*__/, '');
         if (e.type === 'temperament' && e.id === plain) { words.set(e.id, e.id); }
         if (plain.startsWith('temper_words_') && !words.has(plain)) { words.set(plain, e.id); }
@@ -149,22 +152,23 @@ export class CreatureFacts {
     const { entities, relations, measures } = module, lengths = `${entities.length}:${relations.length}:${measures.length}`;
     const kept = this.declarations.get(module);
     if (kept?.lengths === lengths) { return kept.declared; }
-    const abilityIds = new Set(entities.filter(e => e.type === 'ability').map(e => e.id));
-    const declared = Content.abilities.filter(a => abilityIds.has(a.id)), items = entities.filter(e => e.type === 'item');
-    const made = { has: new Set(relations.map(r => r.name)), measures: new Set(measures.map(m => m.name)),
-      abilityIds, declared, field: declared.filter(a => FieldUse.safe(a.id)),
-      hostile: declared.filter(a => FieldUse.hostile(a.id) || FieldUse.carries(a.id) || FieldUse.looses(a.id)),
-      capabilities: entities.filter(e => e.type === 'capability'), items, itemIds: new Set(items.map(e => e.id)),
-      kinds: entities.filter(e => e.type === 'itemkind'),
-      // Each calling by its class, under every id an installation gave it (canon__calling_mage,
-      // plongman__calling_mage): a world of many modules has one of each module's, and a module's rules ask for its own
-      // (the Imbar author's calling-portability audit: only the last installed had been given, so every module's voices
-      // but one were silent).
-      callings: CreatureFacts.callings(entities, 'callingkind', 'calling'),
-      ancestries: CreatureFacts.callings(entities, 'ancestrykind', 'ancestry'),
-      references: new Map(entities.filter(e => e.creatureId).map(e => [e.creatureId!, e.id])) };
+    // A module joined from one already read: that one's, with what the join added (OR-127: a placement's every
+    // module joined had read the world's ten thousand entities again, three times on a1's way to the tower).
+    const made = (!kept && !CreatureFacts.afresh && DeclaredJoined.of(module, this.kept.bind(this)))
+      || DeclaredJoined.made(entities, relations, measures);
     this.declarations.set(module, { lengths, declared: made });
     return made;
+  }
+  static { DeclaredJoined.abilities = CreatureFacts.abilitiesAmong.bind(CreatureFacts); }
+  private static abilitiesAmong(ids: ReadonlySet<string>): ArenaAbility[] {
+    return Content.abilities.filter(a => ids.has(a.id));
+  }
+  // Read whole, never carried from a module joined from (see declared): the oracle's (test/small/declared-joined).
+  static afresh = false;
+  // What was read of a module, while its lists are as long as they were.
+  private static kept(module: Module): Declared | undefined {
+    const kept = this.declarations.get(module), { entities, relations, measures } = module;
+    return kept?.lengths === `${entities.length}:${relations.length}:${measures.length}` ? kept.declared : undefined;
   }
   private static scope(world: World, catalog: ItemCatalog): Scope {
     return { ...this.declared(world.module), world, catalog }; }
@@ -287,14 +291,6 @@ export class CreatureFacts {
       value: ModuleWriter.number(Burden.capacity(scope.catalog, c)) }];
   }
   // Each calling (or ancestry) by its class (or race), under every id an installation gave it.
-  private static callings(entities: Entity[], type: string, prefix: string): Map<string, string[]> {
-    const out = new Map<string, string[]>(), named = new RegExp(`^.*__${prefix}_|^${prefix}_`);
-    for (const e of entities.filter(x => x.type === type)) {
-      const id = e.id.replace(named, '');
-      out.set(id, [...out.get(id) ?? [], e.id]);
-    }
-    return out;
-  }
   // A member's calling, and what they have learned of the abilities the world names (the Book of Faces' BOF-13).
   private static calling(c: Creature, reference: string, scope: Scope, learned: string[]): Change[] {
     const callings = (c.classId && scope.callings.get(c.classId)) || [];

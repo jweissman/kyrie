@@ -4,6 +4,8 @@ import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
 import type { ItemCatalog } from '../item-catalog';
 import { PartyCapabilities } from './party-capabilities';
+import { DeclaredJoined } from './declared-joined';
+type Entity = Module['entities'][number];
 
 // What a module joined to the world's (an installation) changes of what a creature's projection reads of the module
 // (CreatureFacts.declared, and the temperaments' words), and so whose facts it can change (OR-5060, OR-4970): a
@@ -27,18 +29,32 @@ export interface Joined {
 interface Standing { world: World; catalog: ItemCatalog; environment?: string }
 export class Redeclared {
   static between(was: Module, is: Module, catalog: ItemCatalog): Joined {
-    const a = CreatureFacts.declared(was), b = CreatureFacts.declared(is);
+    const a = CreatureFacts.declared(was), b = CreatureFacts.declared(is), carried = DeclaredJoined.added(a, b);
     // What is added, and whether anything is gone: in whatever order they are listed, which a fact written as it was
-    // does not change.
-    const kinds = this.added(a.kinds.map(k => k.id), b.kinds.map(k => k.id));
-    const capabilities = this.added(a.capabilities.map(c => c.id), b.capabilities.map(c => c.id));
+    // does not change. Of declarations carried from the others (DeclaredJoined), read off what the join added alone:
+    // nothing is gone, and only what it adds can differ (a world's thousands of things and bindings compared whole at
+    // each join, three times on a1's way to the tower).
+    const kinds = carried ? this.fresh(carried, 'itemkind', a.kinds) : this.added(a.kinds.map(k => k.id), b.kinds.map(k => k.id));
+    const capabilities = carried ? this.fresh(carried, 'capability', a.capabilities)
+      : this.added(a.capabilities.map(c => c.id), b.capabilities.map(c => c.id));
     const relief = (kinds ?? []).flatMap(k => CreatureFacts.relief(catalog, k) ?? []);
     const all = CreatureFacts.reads.some(n => a.has.has(n) !== b.has.has(n) || a.measures.has(n) !== b.measures.has(n))
       || !this.same(a.abilityIds, b.abilityIds) || !capabilities || !kinds || relief.some(r => !CreatureFacts.remedy(r))
       || this.changed(CreatureFacts.words(was), CreatureFacts.words(is)).size > 0;
     return { all, company: !!kinds?.length, remedies: relief, capabilities: capabilities ?? [],
-      items: this.differ(a.itemIds, b.itemIds), callings: this.changed(a.callings, b.callings),
-      ancestries: this.changed(a.ancestries, b.ancestries), references: this.changed(a.references, b.references) };
+      items: carried ? new Set(carried.filter(e => e.type === 'item' && !a.itemIds.has(e.id)).map(e => e.id))
+        : this.differ(a.itemIds, b.itemIds),
+      callings: this.changed(a.callings, b.callings), ancestries: this.changed(a.ancestries, b.ancestries),
+      references: carried ? new Set(carried.filter(e => e.creatureId && a.references.get(e.creatureId) !== e.id
+        && b.references.get(e.creatureId) === e.id).map(e => e.creatureId!))
+        : this.changed(a.references, b.references) };
+  }
+  // The ids of the entities of a type a join added that were not there before, in the order they are listed.
+  private static fresh(added: readonly Entity[], type: string, was: readonly Entity[]): string[] {
+    const ids = added.filter(e => e.type === type).map(e => e.id);
+    if (!ids.length) { return []; }
+    const before = new Set(was.map(e => e.id));
+    return [...new Set(ids.filter(id => !before.has(id)))];
   }
   // Whether an actor's facts read what the installation declares otherwise (see between).
   static reads(joined: Joined, actor: CampaignActor, members: readonly Creature[], at: Standing): boolean {

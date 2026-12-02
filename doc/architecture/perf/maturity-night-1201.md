@@ -92,6 +92,56 @@ where something is said, and a watch's rules where one fires every watch (linger
 rules in the whole of data/, bound-howe's bells and undertown's crypt bats, and written every watch the company
 stands).
 
+## maturity2-1201, slice 1: what a projection reads of a module joined, carried (OR-127's remainder)
+
+**Where the projection's time went at a join.** a1's way to the tower, by layer (scratch profiler over
+Projection.refresh, dirty, stale, Redeclared, CreatureFacts.declared, Environment): of the act's refreshes (30, 55–75
+ms), the dirty scan of all 410 actors at each of the three joins was not the cost (stale 9 ms, Environment.of 6,
+Redeclared.reads 1); Redeclared.between was, 25–35 ms over the three joins, of it CreatureFacts.declared 15–25 ms:
+each module joined read the world's ten thousand entities again for what a projection reads of them, and
+`between` compared the two modules' thousands of things and bindings whole.
+
+**The change.** The module lineage moved to its own class (src/campaign/module-line.ts: ModuleLine.joined, from,
+nearest, added; RuleWakes delegates). What a projection reads of a module joined (DeclaredJoined, from
+CreatureFacts.declared) is carried from the nearest module it was joined from that was read (a batch of installs
+projects only its last), with what the join appended read alone; the temperaments' words likewise. Where the
+declarations of the two modules `between` compares were carried one from the other, the kinds, capabilities, items and
+creature bindings that differ are read off what the join added (nothing is gone).
+
+**Measured** (interleaved A/B, two rounds, two lives each, against maturity-1201 at load 5–6):
+
+| a1's way to the tower | before | after |
+|---|---|---|
+| CreatureFacts.declared (39 asks) | 16.7–24.6 ms | 3.2–3.8 ms |
+| Redeclared.between (3 joins) | 25.3–35.3 ms | 4.5–6.3 ms |
+| the refreshes (30) | 55.7–75.6 ms | 34.1–43.0 ms |
+| the act's creature facts projected (crossing profile's layer) | 57–59 ms | 32–36 ms |
+
+**Held by** test/small/declared-joined (the fells with the outlaws' modules joined: each join's declarations carried,
+none read whole, equal entry for entry and in order to the declarations read whole, and the words and `between` equal
+to theirs with CreatureFacts.afresh; the carry turned off, it fails), with test/small/projection-joined and
+install-batched, test/lazy-placements' oracle.
+
+## OR-4881's leads (maturity2-1201)
+
+- **`lingers`** (the lead's (a)): the costliest rule by its firing over the golden walk, 243 fires for 35.5 ms of the
+  walk's 415 ms of rules fired (about 0.15 ms each), so about 1–1.5 ms of a 35–45 ms leg. Its readers are three
+  (bound-howe's bells, the undertown crypt's bats, the lingering probe), but `lingered(party)` is documented authoring
+  vocabulary (the guide, the probe's spec reading the measure). Making it derived means a measure Kyr computes (a
+  `Measure lingered(g) means watch(clock) - arrivedAt(g)` its readers are keyed through to the clock and arrivedAt,
+  which RuleTimers can hold); having the readers ask the clock means taking the word out of the language. Neither is
+  taken for 3% of a leg; filed as the measure, not built.
+- **The 7–8 ms no layer named** (b), attributed (leg-profile with each part of the command wrapped): within the
+  world's act but outside its watches, what the company perceives and learns (Perceptions.settle 2.7 ms a leg, of it
+  KyrObservations.read 1.8), the act's own completion about 2, the checkpoint 0.6, the digest 0.6, the aims 0.3.
+  Diffuse: no part is a factor.
+- **The attention's asks on telling legs** (c): ArrivalAttention.asks 13–39 ms there is AttentionReads.schemas, which
+  swings 3–35 ms by when it is asked: its parts (AimLeads.schemas, AimAdvances.schemas' scan of every act, the
+  families' first naming and typing of the module's acts, AttentionReads.fixed) are each kept by module, so the first
+  telling leg after a join (a crossing, a placement taken up) reads every act of the world again for each. The same
+  carrying across a join (what was found of the module joined from, with the acts the join appended) is what would
+  cut it: the next slice, if the lead wants it before the frame's.
+
 ## OR-2070
 
 Its status still opened on "open (28 Nov) · closed (29 Nov, perf-1129)", and the 29 November note that read as its
