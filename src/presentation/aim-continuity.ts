@@ -49,8 +49,9 @@ export class AimContinuity {
     if (!Undertakings.followed(campaign) || !lead) { return { acts }; }
     // Where the aim's fight would end the one who goes alone (Outmatched's help), the aim's way is no step: someone to
     // take along is led, and said (OR-412: thorn's lone warrior had been led down to the she-bear and the keeper).
-    const early = this.early(campaign, at) ?? this.lightward(campaign, screen, at)
-      ?? this.demand(campaign, screen, { ...at, lead });
+    // A demand met is the step; one nothing here meets is said only where no keeper beyond nor shut place says more
+    // (the weir route's drain: the centipede there, the old buck rat beyond it, is Guarded's to say).
+    const demand = this.demand(campaign, screen, { ...at, lead }), early = this.first(campaign, screen, at, demand);
     if (early) { return early; }
     // A way gold by the glance's reading is the step only where it goes on the lead's way, when it goes back to a
     // place already been to (AT-14: from the back-stone the gold had led back to the chamber the lead had come from,
@@ -83,6 +84,7 @@ export class AimContinuity {
     if (shut) {
       return { acts: this.besides(campaign, { acts, cands }), continuance: { kind: 'frontier', said: shut, need: true } };
     }
+    if (demand) { return demand; }
     // Where what the aim waits on lies here to be found or learned (AimLeading.lies), no way out is its step: in the
     // ossuary, the lettered flag's ring to be found there, the way on into the crypt had been gold, and in the crypt
     // nothing, and the way back (OR-168).
@@ -166,6 +168,12 @@ export class AimContinuity {
     const rest = at.acts.filter(a => a.choice !== way.choice && !a.continues);
     return { acts: Promotion.continued([Promotion.gild(way), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: way.choice } };
+  }
+  // Help, the way toward a light, or a demand met, before all else.
+  private static first(campaign: Campaign, screen: Screen, at: Led, demand: ReturnType<typeof AimContinuity.demand>):
+    { acts: Promoted[]; continuance: Continuance } | undefined {
+    return this.early(campaign, at) ?? this.lightward(campaign, screen, at)
+      ?? (demand?.continuance.kind === 'gilded' ? demand : undefined);
   }
   // A demand on the aim's way met first (AimDemand, OR-5903: the toll before the road on past it).
   private static demand(campaign: Campaign, screen: Screen, at: Led & { lead: AimLead }):
