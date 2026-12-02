@@ -4,7 +4,7 @@ Kyr's capability audit against Orsino, one family of rules at a time. Each famil
 
 | Family | Entries |
 |---|---|
-| Ancestries, callings, backgrounds and formations | 46 faithful, 257 adapted, 434 kyr, 5 not playable, 4 unreachable, 10 orsino data only |
+| Ancestries, callings, backgrounds and formations | 46 faithful, 257 adapted, 475 kyr, 5 not playable, 4 unreachable, 10 orsino data only |
 | Character creation | 9 faithful, 34 adapted, 9 kyr |
 | Progression, feats and high levels | 210 faithful, 49 adapted, 7 kyr, 33 not playable |
 | Action timing, reactions, conditions, costs and targeting | 173 faithful, 35 adapted, 77 kyr, 21 not playable |
@@ -12,12 +12,12 @@ Kyr's capability audit against Orsino, one family of rules at a time. Each famil
 | Summoning, transformation, domination, movement, divination and travel | 37 faithful, 6 adapted, 7 represented, 12 not playable |
 | Creatures: families, special attacks, resistances, behaviour and difficulty | 126 faithful, 131 adapted, 10 represented, 74 kyr, 4 not playable, 104 orsino data only |
 | Equipment, treasure and magic items | 342 faithful, 117 adapted, 9 represented, 128 kyr, 7 not playable, 6 orsino data only |
-| Environment, world and planar rules | 3 adapted, 7 represented, 392 kyr, 180 orsino data only |
+| Environment, world and planar rules | 3 adapted, 7 represented, 394 kyr, 180 orsino data only |
 | Content authoring and generation | 62 kyr |
 
 ## Ancestries, callings, backgrounds and formations
 
-Entries: 46 faithful, 257 adapted, 434 kyr, 5 not playable, 4 unreachable, 10 orsino data only.
+Entries: 46 faithful, 257 adapted, 475 kyr, 5 not playable, 4 unreachable, 10 orsino data only.
 
 **What Orsino defines.** 25 ancestries (racialModifier, occupationOptions, traits), 7 classes with classModifier gear, gold and proficiencies, 215 backgrounds, 16 party traits recognised from the company's make-up.
 
@@ -177,7 +177,7 @@ Handbook sections: `phb:equipment`, `dmg:orsino-world/orsino-equipment`, `dmg:or
 
 ## Environment, world and planar rules
 
-Entries: 3 adapted, 7 represented, 392 kyr, 180 orsino data only.
+Entries: 3 adapted, 7 represented, 394 kyr, 180 orsino data only.
 
 **What Orsino defines.** Terrain and weather, light, traps with triggers and saves, wonders that grant, ten planes with alignment, terrain, domain and global effects applied to everyone resident.
 
