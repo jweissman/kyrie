@@ -315,3 +315,37 @@ DangerSense's fights, the runner's idle as the page's host reads ahead):
   company's light part of who fights as they stand. Reckoning them ahead would mean guessing the act's outcome; the
   key is the seed of the trials (the dice), so it is not narrowed here.
 - **The median turn** is within the machine's noise in the interleaved runs (97/79 against 84/80 ms). Nothing changed.
+
+## maturity4-1202, slice 3: a world forked without copying what it shares (OR-4881)
+
+**Where the watches' time went, read again.** A CPU profile of the golden walk's legs (leg-profile under `bun
+--cpu-prof`, its windows), the rules woken, solved and fired 226 ms of the walk's 880 ms of legs: of it the rules'
+instances 143 (no rule a lever: the temperaments' twenty rules 37 ms over 354 asks, each asking `faced()` or
+`waylaid()` afresh where the company had moved; the deep's dwellers' wanderings 15 ms over 1,234 asks, solved 9;
+lingers 6), and **the world forked** for every change written: 829 forks over the 17 legs, 69 ms (about 84 µs each,
+4 ms a leg), each copying the world's five maps of names (its facts and measures by name, its stamps by name and by
+first and second argument: some two thousand entries) to write one or two of them.
+
+**The change.** ForkedMap (packages/kyr-lang/src/forked-map.ts): a fork shares its parent's map (never written once
+shared) and keeps what it writes apart, copying those few (at most 64) at the next fork; made whole once it has
+written many, or been read 128 times (a watch's world, read by every rule it wakes; a rule's world, forked again
+after a few reads, never is). It reads as the map copied would: the same entries in the same order (a name kept in
+its place, a new one after those before it; a key of the base deleted makes it whole first). World's facts and
+measures by name and Stamps' three maps are ForkedMaps.
+
+**Measured.** The forks over the walk's legs 69 → 9 ms (the stamps' 33 → 4). The walk's times (scripts/quality's
+WalkTimings, three rounds interleaved with the head before it, load 4–5):
+
+| | leg median | leg p95 | decision p95 | page legs, median / p95 | heap |
+|---|---|---|---|---|---|
+| before | 35.5, 29.8, 28.4; 31.3, 29.2, 29.7 | 146, 140, 131; 131, 133, 135 | 57, 59, 58; 51, 52, 50 | 50–96 / 211–314 | 1963–1964 |
+| after | 40.6, 32.2, 30.5; 28.4, 32.3, 28.3 | 135, 125, 124; 127, 122, 123 | 49, 50, 44; 44, 54, 49 | 49–79 / 208–274 | 1953–1965 |
+
+(the second three rounds with the reads' threshold). The leg's p95 falls about 10 ms in every round; its median and
+the turn's do not move beyond the noise (the reads of a world forked are two lookups until it is made whole: the
+read-heavy legs gain what the forks lose). Not 5 ms: the watches' rules remain most of a leg.
+
+**Held by** test/small/forked-map (forty seeded rounds of sets, deletes and forks in chains and trees, every map
+equal entry for entry and in order to a map copied at every fork, past the few and the reads), the whole of
+test:small, test/reads-oracle, test/reads-census (the walk's counts unchanged), test/lazy-placements and the
+first-hour pins.
