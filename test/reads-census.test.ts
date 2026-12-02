@@ -79,7 +79,10 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // nothing 2,854 -> 2,856, unmet 2,363 -> 2,365).
 // gold2-1202 (OR-6020): binding a fallen one's wounds (bind_wounds) a schema more, asked over the walk where no one is
 // down and giving nothing there: groundings 3,322 -> 3,325, nothing 2,856 -> 2,859, unmet 2,365 -> 2,368.
-const kept = { rules: 3980, held: 597, groundings: 3325, nothing: 2859, unmet: 2368, attackUnmet: 36 };
+// tarot-1201 (OR-6087): core.kyr's two general rules for the Arcana (renounced: a capability its holder cannot use;
+// spares: someone its holder may not strike first) asked over the golden walk: rules 3,980 -> 4,111, and 11 more
+// groundings, nothing and unmet. A cost to win back: they are read where no card is held.
+const kept = { rules: 4111, held: 597, groundings: 3336, nothing: 2870, unmet: 2379, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
