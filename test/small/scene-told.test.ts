@@ -50,7 +50,10 @@ describe('what the scene tells', () => {
     await t.session.perform('focus:place');
     expect(t.session.focus).toEqual({ kind: 'place', opened: { beats: told.beats } });
     const after = asked(t).told!;
-    expect(part(after, 'setting')!.lines).not.toContain(place);
+    // The yard says nothing but the one line the opening told: told again rather than a scene told empty (the lead's
+    // ruling on OR-6602; test/small/scene-never-empty holds the rest, a line told less the opening's sentences).
+    expect(part(after, 'setting')!.lines).toEqual([place]);
+    expect(part(after, 'setting')!.lines).not.toContain(told.beats[0]);
     expect(part(after, 'goal')).toEqual(goal);
     // Gone straight on from the first page (Esc), the same.
     t.session.open({ ...told, title: 'Again' });
