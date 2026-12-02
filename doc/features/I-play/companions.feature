@@ -138,3 +138,13 @@ Feature: Companions and hirelings
     Spec: test/features/character/merchant-along.pin.test.ts
     In: Character › A town's merchant got to know, and asked along
     Test: tells where home was, where next and the trade, then comes along for twenty coin, the counter shut
+
+  @OR-1977 @P2 @requirement
+  Scenario: The character page needs to be made again
+    Wanted: The character page needs to be made again: it reads as a form, not as the life's own page; by the owner's
+      notes of 27 November it should unfold with the life (a scrap of paper of skills, a journal page, a bound book of
+      columns: skills, abilities, perks, then marks of distinction; charms in any slot) and live beneath the diamond |
+      the owner's play, 28 November morning (the deployed page at 37fec5ea4)
+    Status: open (28 Nov): a requirement; acceptance by the owner's eye on a contact sheet, built on
+      doc/design/notes-2026-11-27-book-and-charms.md
+    When: M22-beta, Game

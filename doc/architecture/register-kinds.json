@@ -5358,6 +5358,60 @@
    "was": "defect",
    "pri": "P2",
    "why": "1 Dec (register-1201), split from OR-1217 as a requirement: `kyrie names` suggesting free surnames is a tool for authors to add, not a contract broken"
+  },
+  "OR-1977": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "1 Dec (register-1201): its own status calls it a requirement: the character page made again as the life's own page, by the owner's notes of 27 November, accepted by the owner's eye on a contact sheet; a redesign asked, no contract the page claims broken"
+  },
+  "OR-1094": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "1 Dec (register-1201): a report asked (each portrait whose calling no person of any setting holds, as a worldbuilding list of callings): an instrument to build, no contract broken"
+  },
+  "OR-1095": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "1 Dec (register-1201): a measure and a preference asked (portraits that compose well on a dark field, kept in the registry, preferred among equals): an improvement to the chooser, no contract broken"
+  },
+  "OR-1096": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "1 Dec (register-1201): a commission list asked for the owner, after OR-1093's census: an instrument to build, no contract broken"
+  },
+  "OR-1121": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "1 Dec (register-1201): a design asked (the Book's character sheet set as a ledger in the handbook's typography): no contract the sheet claims broken; the redesign of the character page is OR-1977's"
+  },
+  "MT-21": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "1 Dec (register-1201): an architecture requirement (offices declared as facts a rule, a talk or the lint can read, canon's holdsOffice written): what is missing is a capability of the data, not an observed failure of play"
+  },
+  "AU-47": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "1 Dec (register-1201): an authoring capability asked (a kind's owner for display, the author's proposal): the author worked around it, and no result the engine claims is broken without it"
+  },
+  "AU-52": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "1 Dec (register-1201): a tool asked (verify or lint to say where a step's authored lines exceed what a command tells): no contract broken, an instrument for authors"
+  },
+  "PA-13": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "1 Dec (register-1201): the identity work's design for the name page not yet built (denser lists a screenful at a time, the folk's names first, a kin start's family name and another surname): a requirement, no contract the page claims broken"
   }
  },
  "blockedBy": {

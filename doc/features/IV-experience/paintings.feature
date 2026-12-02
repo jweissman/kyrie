@@ -254,3 +254,31 @@ Feature: Paintings and portraits
       test/small/paintings-fit
     Sources: OA-14 (split from OA-13, 20 November)
     When: M22-beta, World
+
+  @OR-1094 @P2 @requirement
+  Scenario: Portraits whose calling the world never uses
+    Wanted: Portraits whose calling the world never uses: paintings of professions no person of any setting holds
+      (data/catalog/professions.json's 383 derived from the paintings, against those placed), as a worldbuilding list
+      of callings to bring into the world | the owner, 26 November (on the conversation page and the portrait corpus)
+    Status: open (26 Nov): a report: each such portrait with its calling, its station and the kind of place it would
+      belong to
+    When: M22-beta, World
+
+  @OR-1095 @P2 @requirement
+  Scenario: Which portraits compose well
+    Wanted: Which portraits compose well (a clear subject on a dark field): a first measure finds 115 of the 434 with
+      a dark ground and a lit subject, 212 dimmer, 107 on a light ground; the chooser may prefer the first where it
+      has a choice, and the page treat the third | the owner, 26 November (on the conversation page and the portrait
+      corpus)
+    Status: open (26 Nov): acceptance: the measure kept as a field of the registry (scripts/paintings.ts), the chooser
+      preferring a dark-field portrait among equals, and the conversation page composed for a light ground
+    When: M22-beta, Game
+
+  @OR-1096 @P3 @requirement
+  Scenario: A commission list of callings the corpus lacks, never of named people
+    Wanted: A commission list of callings the corpus lacks, never of named people (the owner: portraits are
+      professions, not specific people; a ringleader for Gosse's racket is a calling): the callings the world's people
+      hold with no painting of their sex and station | the owner, 26 November (on the conversation page and the
+      portrait corpus)
+    Status: open (26 Nov): a list, after OR-1093's census, for the owner to commission from
+    When: M22-beta, World

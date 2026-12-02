@@ -598,3 +598,22 @@ Feature: Rows, lenses and the frame
     Spec: test/features/interface/backstage-owns-the-page.pin.test.ts
     In: Interface › The backstage owns the page
     Test: sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type
+
+  @OR-1121 @P3 @requirement
+  Scenario: The Book's character sheet looks like a modern RPG layout where the handbook's leaves are its best…
+    Wanted: The Book's character sheet looks like a modern RPG layout where the handbook's leaves are its best design
+      (serif, ruled tables, justified margins): the sheet as a ledger in the handbook's language | a second design
+      review of the contact sheet, shared by the owner, 26 November
+    Status: open (26 Nov): acceptance: the sheet set in the handbook's typography and tables, its words neutral (the
+      colour grammar) unless the owner rules the handbook's rubric extends to it
+    When: M22-beta, Game
+
+  @PA-13 @P2 @requirement
+  Scenario: The name page as the identity work left it for the page
+    Wanted: The name page as the identity work left it for the page (mission-22/identity/morgren.md): the deeper lists
+      in a denser grid a screenful at a time, the folk's names first; and for a kin start the family name shown before
+      setting out ("Morgran *Strakeln*"), with a way to write another surname
+    Status: open (19 Nov, audit): nothing landed since 17 Nov: the name page's deeper lists a screenful at a time in a
+      denser grid, the folk's names first; for a kin start the family name shown before setting out ("Morgran
+      *Strakeln*") with a way to write another (no surname in web/reader/creation)
+    When: M22
