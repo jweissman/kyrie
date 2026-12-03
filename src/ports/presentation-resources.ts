@@ -7,7 +7,11 @@ export interface Face { id: string; src: string; medium: string; at?: [number, n
 // focus: where the face sits down, across: where it sits across, each a percentage of the painting's height or width.
 export interface Portrait { src: string; large: string; focus: number; across?: number; credit?: string }
 export interface EmblemSet { about?: string; paths: Record<string, string>; text?: Record<string, string> }
-export interface EmblemTable { sets: Record<string, EmblemSet> }
+// The owner's drawn emblems (OR-7170): a sheet of nine cut to ink on nothing, each cell under web/reader/paintings at
+// `path`, its category `set:cell` and said by its word; a sheet of plates (the wonders) is each a singular thing's.
+export interface DrawnSheet { sheet: string; set: string; path: string; kind?: 'emblem' | 'plate'; cells: string[];
+  words?: Record<string, string> }
+export interface EmblemTable { sets: Record<string, EmblemSet>; drawn?: { about?: string; sheets: DrawnSheet[] } }
 export interface PaintingLook { shows?: string; light?: string; season?: string; weather?: string }
 export interface PaintingFitTable { rules: unknown[]; paintings: Record<string, PaintingLook> }
 export interface LikenessResources {
