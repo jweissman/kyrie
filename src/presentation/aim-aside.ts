@@ -34,12 +34,29 @@ export class AimAside {
       const site = to && (SiteOutsides.siteOf(byId, to) ?? outsides.get(to));
       if (site) { sites.add(site); } else if (to && byId.get(to)?.space?.kind === 'room') { rooms.add(to); }
     }
+    const way = this.way(campaign, screen, next);
     for (const [e, site] of sites.size ? SiteOutsides.sited(campaign.module.entities, byId) : []) {
-      if (!sites.has(site) || !w.test(ModuleWriter.call('been', party, e.id))) { continue; }
+      if (!sites.has(site) || !w.test(ModuleWriter.call('been', party, e.id)) || this.off(way, e.id)) { continue; }
       const keeper = Guarded.beyond(campaign, e.id);
       if (keeper) { return { said: `Your aim waits: ${Guarded.said(e.name, keeper)}`, room: e.id }; }
     }
     return this.room(campaign, rooms, names);
+  }
+  // Whether a room of the aim's site lies off its way: the lead's next step is where the company knows it to be, by
+  // a known way from here that does not go through that room (the owner's play, 3 December: in the barrow, the crown's
+  // way on the portal stone's counterweight at the back-stone, the robbers' camp off the forecourt beyond the company
+  // had set the whole aim aside, nothing gold for twenty acts; OR-7351). Unknown, every room may be on it.
+  private static off(way: { here: string; to: string; on?: string[] } | undefined, room: string): boolean {
+    return !!way?.on && room !== way.to && room !== way.here && !way.on.includes(room);
+  }
+  // Where the lead's next step is, and the rooms of the known way there from here (none known: undefined).
+  private static way(campaign: Campaign, screen: Screen, next: string):
+    { here: string; to: string; on?: string[] } | undefined {
+    const to = CompanyRecall.where(campaign, next), here = screen.place.id;
+    if (!to) { return undefined; }
+    const known = to === here ? [] : AimLeading.way(campaign, here, to);
+    const on = to === here || known.length ? known : undefined;
+    return { here, to, ...on ? { on } : {} };
   }
   // Or a room in no site that the aim goes to, where a keeper met bars it (OR-481: the weir route, the conger in the
   // gate-well under Gatesend's gatehouse beyond Ilse at 4 hp, and the sea-gate's aim had led back to the gatehouse from

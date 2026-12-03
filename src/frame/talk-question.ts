@@ -152,7 +152,8 @@ export class TalkQuestion {
     const hidden = traded?.hidden ?? [...order, ...trades && !leads ? ['trade' as const] : []]
       .filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? focused.services : [x]);
     return { ...out, ...traded ? { page: traded.page } : {}, rows,
-      marks: this.marks(rows, replies, { services: focused.services, hidden }) };
+      marks: this.marks(rows, replies, { services: focused.services, hidden,
+        talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] }) };
   }
   // The page of what can be said: Trade among it where it leads; where it does not, after the rest, and never on the
   // first page (where the rest fits there, Trade is a page of its own).
@@ -185,11 +186,14 @@ export class TalkQuestion {
     }
     return out;
   }
-  // Each row's leaves: a reply's own; Trade, the fold of the services; the next page, of what is not in view.
-  private static marks(rows: Choice[], replies: Record<string, Leaf[]>, of: { services: Choice[]; hidden: Choice[] }):
-    Record<string, Leaf[]> {
+  // Each row's leaves: a reply's own; Trade, the fold of the services; the next page, of what is not in view; Back
+  // from trading, of what is to be said beside the trade (the owner's play, 3 December: the debt's coin in hand at the
+  // creditor's counter, "Pay your debt" gold in the talk behind it, and nothing gold in the trade; OR-7352).
+  private static marks(rows: Choice[], replies: Record<string, Leaf[]>,
+    of: { services: Choice[]; hidden: Choice[]; talk: Choice[] }): Record<string, Leaf[]> {
     return Object.fromEntries(rows.map(r => [r.id, r.id === this.trade ? this.fold(replies, of.services)
-      : r.id === this.more || r.id === TradeQuestion.more ? this.fold(replies, of.hidden) : replies[r.id] ?? []]));
+      : r.id === this.more || r.id === TradeQuestion.more ? this.fold(replies, of.hidden)
+        : r.id === TradeQuestion.back ? this.fold(replies, of.talk) : replies[r.id] ?? []]));
   }
   private static fold(replies: Record<string, Leaf[]>, cs: Choice[]): Leaf[] {
     return cs.flatMap(c => replies[c.id] ?? []);

@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
-// Gold goes further into a site only when what the aim waits on is known to lie within it (the lead's ruling, 13
-// November; M21's playability list, PL-23): the debt's gold had walked the hobs' hold room by room into an empty
-// spy-crack, where the debt's coin was nowhere known to be. An aim that names something inside (the brothers' writing
-// further into Neblalac, in test/gold-thread) is still led on to it. A hold of three rooms off its door.
+// Gold inside a site. The lead's ruling of 13 November (M21's playability list, PL-23) had kept it out of the rooms
+// unless what the aim waits on was known to lie within: the debt's gold had walked the hobs' hold into an empty
+// spy-crack. The owner's play of 3 December overruled it (OR-7351, OR-7352: in the barrow nothing was gold for twenty
+// acts): the way on into a room not yet been to is the step, gold, the frontier said beside it, and what would pay the
+// debt, seen, comes first. An aim that names something inside (the brothers' writing further into Neblalac, in
+// test/gold-thread) is led on to it. A hold of three rooms off its door.
 const hold = (aim: string) => `
   Place moor "the moor" is room at 0, 0 outdoors.
   Place hold "the hold" is site at 1, 0.
@@ -21,11 +23,12 @@ const hold = (aim: string) => `
 const golden = (t: Tiny) => t.gold.map(a => a.label);
 
 describe('gold inside a site', () => {
-  it('does not walk its rooms for an aim waiting on what is not known to be there', async () => {
+  it('walks on into a room not yet been to for an aim waiting on what is not known to be there, and says so', async () => {
     const t = await Tiny.start(hold('Objective debt when quantity(party, gold) < 50 toward hold "You owe fifty coin: what is in such places could pay it.".'));
     await t.follow('debt').play('To the hall');
-    expect(golden(t)).toEqual([]);
-    expect(t.glance.acts.some(a => /crack/.test(a.label) && a.aspects.includes('exploration'))).toBe(true);
+    expect(golden(t)).toEqual([expect.stringMatching(/crack/)]);
+    expect((t.glance.continuance as { said?: string }).said)
+      .toMatch(/^Nothing here is known to hold what your aim waits on/);
   });
   it('leads on to what the aim names inside it', async () => {
     const t = await Tiny.start(hold('Relation read(entity). Objective words when not read(writing) toward writing "Copy the old writing in {hold}.".'));

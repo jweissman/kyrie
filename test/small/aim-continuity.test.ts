@@ -28,14 +28,17 @@ describe('how the aim followed goes on', () => {
     expect(t.glance.continuance).toMatchObject({ kind: 'step' });
     expect(t.gold.map(a => a.choice)).toEqual([(t.glance.continuance as { witness: string }).witness]);
   });
-  // The counterexample: the debt's gold may not walk the hold's rooms (PL-23), and it had then said nothing.
-  it('says a frontier, never nothing, where nothing within is known to hold what it waits on', async () => {
-    const t = await Tiny.start(hold(debt), { horizon: ['probing', 'inhabitants'] });
-    await t.follow('debt').play('To the hall');
-    expect(t.gold).toEqual([]);
-    expect(t.glance.continuance).toEqual({ kind: 'frontier',
-      said: 'Nothing here is known to hold what your aim waits on: the hold is still to be explored.' });
-  });
+  // Where nothing within is known to hold what it waits on, the debt's gold had not walked the hold's rooms (PL-23),
+  // and nothing was gold for twenty acts in the barrow (the owner's play, 3 December; OR-7352): the way on into a room
+  // not yet been to is gold, and the frontier said beside it.
+  it('says a frontier, never nothing, where nothing within is known to hold what it waits on, and leads further in',
+    async () => {
+      const t = await Tiny.start(hold(debt), { horizon: ['probing', 'inhabitants'] });
+      await t.follow('debt').play('To the hall');
+      expect(t.gold.map(a => a.command)).toEqual(['go(t__cleft,t__crack)']);
+      expect(t.glance.continuance).toEqual({ kind: 'gilded', witness: t.gold[0]!.choice,
+        said: 'Nothing here is known to hold what your aim waits on: the hold is still to be explored.' });
+    });
   // A bar across the way to the step: what is done to it is the step, gold (b2's strongroom door, with nothing to do
   // to it, says "… bars the way, and nothing here opens it yet": scripts/gold-continuity.ts).
   it('is gold on what bars the way to the step', async () => {
