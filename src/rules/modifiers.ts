@@ -40,12 +40,15 @@ export interface Modifiers {
   flee?: boolean;
   // Orsino's invisible: no one picks it out as the one foe they go for, unless they see the invisible (truesight).
   invisible?: boolean; seeInvisible?: boolean;
+  // A lineage's way with the dice and with learning (Orsino's rerollNaturalOnes and xpMultiplier): a natural 1 on a d20
+  // thrown again, once, the second standing (the SRD's halfling luck); experience gained multiplied (1.1, a tenth more).
+  rerollNaturalOnes?: boolean; xpMultiplier?: number;
 }
 export type DiceModifier = 'bonusDamage' | 'bonusMeleeDamage' | 'bonusHealing';
 export type NumericModifier = 'toHit' | 'ac' | 'hide' | 'evasion' | 'damageReduction' | 'criticalRangeIncrease' | 'initiative'
   | 'allRolls' | 'saveVersusAll' | 'bonusSpellDC' | 'bonusSpellDamage' | 'extraAttacksPerTurn' | 'reflectDamagePercent';
 export type FlagModifier = 'noActions' | 'noSpellcasting' | 'randomActions' | 'changeAllegiance' | 'controlledActions'
-  | 'flee' | 'invisible' | 'seeInvisible';
+  | 'flee' | 'invisible' | 'seeInvisible' | 'rerollNaturalOnes';
 
 export class ModifierSet {
   static readonly numeric: NumericModifier[] = ['toHit', 'ac', 'hide', 'evasion', 'damageReduction', 'criticalRangeIncrease',
@@ -54,9 +57,9 @@ export class ModifierSet {
     'reflectDamagePercent'];
   static readonly dice: DiceModifier[] = ['bonusDamage', 'bonusMeleeDamage', 'bonusHealing'];
   static readonly flags: FlagModifier[] = ['noActions', 'noSpellcasting', 'randomActions', 'changeAllegiance',
-    'controlledActions', 'flee', 'invisible', 'seeInvisible'];
+    'controlledActions', 'flee', 'invisible', 'seeInvisible', 'rerollNaturalOnes'];
   static readonly keys = [...ModifierSet.numeric, ...ModifierSet.dice, ...ModifierSet.flags, 'saves', 'attributes',
-    'resistances', 'immune', 'tempHp', 'onTurnEnd', 'force', 'resist', 'images', 'concealment'];
+    'resistances', 'immune', 'tempHp', 'onTurnEnd', 'force', 'resist', 'images', 'concealment', 'xpMultiplier'];
   // Orsino's gatherEffects: numbers add, maps add per key, flags and lists accumulate.
   static sum(list: Modifiers[]): Modifiers {
     const out: Modifiers = {};
@@ -80,6 +83,8 @@ export class ModifierSet {
       for (const key of ModifierSet.flags) { if (m[key]) { out[key] = true; } }
       if (m.onTurnEnd?.length) { out.onTurnEnd = [...out.onTurnEnd ?? [], ...m.onTurnEnd]; }
       if (m.force !== undefined) { out.force = Math.max(out.force ?? 0, m.force); }
+      // Multipliers of experience compound (two of a tenth more come to 1.21), as Orsino's one would were there two.
+      if (m.xpMultiplier !== undefined) { out.xpMultiplier = (out.xpMultiplier ?? 1) * m.xpMultiplier; }
       if (m.concealment !== undefined) { out.concealment = Math.max(out.concealment ?? 0, m.concealment); }
       for (const [k, v] of Object.entries(m.resist ?? {})) { (out.resist ??= {})[k] = Math.max(out.resist[k] ?? 0, v); }
     }
@@ -96,6 +101,9 @@ export class ModifierSet {
     }
     for (const key of ModifierSet.numeric) {
       if (m[key] !== undefined && !Number.isFinite(m[key])) { throw new Error(`${where}: ${key} must be a number`); }
+    }
+    if (m.xpMultiplier !== undefined && !(Number.isFinite(m.xpMultiplier) && m.xpMultiplier > 0)) {
+      throw new Error(`${where}: xpMultiplier must be a positive number`);
     }
     for (const key of ModifierSet.dice) {
       const v = m[key];

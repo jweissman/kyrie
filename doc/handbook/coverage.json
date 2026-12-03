@@ -698,8 +698,8 @@
     "total": 100,
     "feasible": 85,
     "catalogued": 0,
-    "represented": 21,
-    "executable": 79,
+    "represented": 19,
+    "executable": 81,
     "play-validated": 0
    },
    {
@@ -798,11 +798,11 @@
   "phb": {
    "title": "Player's Handbook",
    "counts": {
-    "faithful": 716,
-    "adapted": 432,
+    "faithful": 718,
+    "adapted": 433,
     "represented": 4,
     "kyr": 768,
-    "unsupported": 66,
+    "unsupported": 63,
     "unreachable": 4,
     "data-only": 11
    },
@@ -876,11 +876,11 @@
      "id": "traits",
      "title": "Traits",
      "counts": {
-      "faithful": 16,
-      "adapted": 3,
+      "faithful": 18,
+      "adapted": 4,
       "represented": 0,
       "kyr": 83,
-      "unsupported": 4,
+      "unsupported": 1,
       "unreachable": 0,
       "data-only": 0
      }
@@ -5982,7 +5982,7 @@
   {
    "id": "trait:adaptable",
    "title": "Fast Learner",
-   "status": "unsupported",
+   "status": "faithful",
    "book": "phb",
    "section": "traits/traits-lineage"
   },
@@ -5996,7 +5996,7 @@
   {
    "id": "trait:curious",
    "title": "Inquisitive Mind",
-   "status": "unsupported",
+   "status": "adapted",
    "book": "phb",
    "section": "traits/traits-lineage"
   },
@@ -6024,7 +6024,7 @@
   {
    "id": "trait:lucky",
    "title": "Not How I Remember It",
-   "status": "unsupported",
+   "status": "faithful",
    "book": "phb",
    "section": "traits/traits-lineage"
   },

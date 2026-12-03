@@ -47,8 +47,13 @@ export class Fighting {
   static thac0(level: number): number { return 20 - Math.floor(level / 2); }
   static maxSpellLevel(level: number): number { return Math.ceil(level / 2); }
   // Orsino rolls through Commands.roll, which adds allRolls to the natural die and floors the result at 1.
+  // A natural 1 is thrown again, once, by one whose luck rerolls it (Modifiers.rerollNaturalOnes).
   static d20(roll: () => number, modifiers: Modifiers): number {
-    return Math.max(1, roll() + (modifiers.allRolls ?? 0));
+    return Math.max(1, this.natural(roll, modifiers) + (modifiers.allRolls ?? 0));
+  }
+  static natural(roll: () => number, modifiers: Modifiers): number {
+    const first = roll();
+    return first === 1 && modifiers.rerollNaturalOnes ? roll() : first;
   }
   // Descending armour class: 10, less the body armour's ac, plus `ac` effects, less the defender's DEX modifier.
   static armorClass(defender: Combatant): number {
@@ -74,7 +79,7 @@ export class Fighting {
     const toHit = this.toHit(attacker);
     const armorClass = this.armorClass(defender);
     const need = this.thac0(attacker.level) - armorClass - toHit;
-    const natural = roll(), die = this.d20(() => natural, attacker.modifiers);
+    const natural = this.natural(roll, attacker.modifiers), die = Math.max(1, natural + (attacker.modifiers.allRolls ?? 0));
     const success = this.lands(natural, die, need, attacker.weapon.attackBonus !== undefined);
     if (!success) { return { die, need, toHit, armorClass, success: false, critical: false }; }
     const critical = success && die >= 20 - (attacker.modifiers.criticalRangeIncrease ?? 0);
@@ -102,10 +107,17 @@ export class Fighting {
     let hits = 0, evades = 0;
     for (let r = 1; r <= 20; r++) {
       const die = Math.max(1, r + (attacker.modifiers.allRolls ?? 0));
-      if (this.lands(r, die, need, attacker.weapon.attackBonus !== undefined)) { hits++; }
-      if (evasion && Math.max(1, r + (defender.modifiers.allRolls ?? 0)) >= 20 - evasion) { evades++; }
+      if (this.lands(r, die, need, attacker.weapon.attackBonus !== undefined)) { hits += this.odds(r, attacker.modifiers); }
+      if (evasion && Math.max(1, r + (defender.modifiers.allRolls ?? 0)) >= 20 - evasion) {
+        evades += this.odds(r, defender.modifiers);
+      }
     }
     return (hits / 20) * (1 - Math.min(100, defender.modifiers.concealment ?? 0) / 100) * (1 - evades / 20);
+  }
+  // How often a natural face comes up, in twentieths: a 1 rerolled comes up once in twenty of its twentieths, and each
+  // other face a twentieth more often.
+  private static odds(face: number, m: Modifiers): number {
+    return !m.rerollNaturalOnes ? 1 : face === 1 ? 1 / 20 : 21 / 20;
   }
   private static lands(natural: number, die: number, need: number, fixed: boolean): boolean {
     if (fixed && natural === 20) { return true; }
