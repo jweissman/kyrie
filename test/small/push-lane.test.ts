@@ -31,3 +31,22 @@ describe('the push lane', () => {
     expect(over.map(s => s.file)).toEqual([]);
   });
 });
+// The night's own (test/lanes.json's night): specs that measure the corpus rather than a change are run by the
+// nightly's `all` lane and never by `branch`, the lane a run asked for on a branch takes (ci.yml; 3 December: the
+// adventures played census's four shards had cost fifty CI-minutes a branch's lane).
+describe('the branch lane', () => {
+  const lane = (name: string) => Bun.spawnSync(['bun', 'scripts/test-lane.ts', name]).stdout.toString().trim()
+    .split('\n');
+  const night = Object.keys((JSON.parse(readFileSync('test/lanes.json', 'utf8')) as {
+    night?: Record<string, string> }).night ?? {});
+  it('is the whole suite but the night\'s own, each of which is there', () => {
+    const all = lane('all'), branch = lane('branch');
+    expect(night.length).toBeGreaterThan(0);
+    expect(night.filter(f => !all.includes(f))).toEqual([]);
+    expect(branch.filter(f => night.includes(f))).toEqual([]);
+    expect(all.filter(f => !branch.includes(f)).sort()).toEqual([...night].sort());
+  });
+  it('is the lane CI runs on a branch asked for by hand', () => {
+    expect(readFileSync('.github/workflows/ci.yml', 'utf8')).toContain("github.event_name == 'push' && 'push' || 'branch'");
+  });
+});
