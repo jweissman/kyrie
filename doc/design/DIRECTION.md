@@ -19,6 +19,23 @@ serves them: performance where the player waits (the fight's forecast prepared b
 way; then the drawn world). Held by this choice (3 December): the script lift and its language work, the prose pass,
 the Deem mission, the music experiment, the persona's wiring, the move of data/, package separation and OR-7212.
 
+**The instruments slot's next item, named so that it is not lost to "held"** (the lead, 4 December, after an external
+review of the three maturity tracks: separation coherent, integrity strong as epistemology and short as product, the
+language "programmatically orphaned"): the turn from cutting edges to semantic identity. When the current performance
+work frees the slot, it takes the Action and Topic binding slice of OR-700/1370/1371: a stable identity for every
+Action and Topic, exact declaration and reference spans, Scene and Mercy expansions with their provenance, the
+installation's namespace, one text-inference consumer moved onto it, no reparsing, the start's budget held. Then, on it,
+one lift: `Action once` and `done(<action>)` with a durable receipt of the committed act, proved by save, resume and
+replay, retiring a bounded set of private latches with the same worlds and offers. An emergency delays it; nothing
+unnames it. OR-7215's second step (ui and presentation apart) waits for its design, and broad edge-cutting stops there.
+
+**The language line,** a trend under Beta readiness's Trust column, reported, never scored: authored references bound
+with exact provenance; generated Kyr writers left (11 on 3 December); high-level forms that keep their semantic records;
+private clauses retired by lifts; pure language specs and a fragment's median check time. **A language change is
+admitted** only if it does two of: removes repeated machinery in the corpus; improves a current situation of the
+product; strengthens semantic tracing; ends generated text or inference from text; makes a proof cheaper; retires a
+breach of a platform boundary.
+
 **Cold play's cadence:** one round with a stated player type; its friction filed and deduplicated; the slice's P1s from
 it closed and its cheap P2s mended on the same pages; the same routes replayed as lower-order tests; only then a fresh
 player type. No broad round while the last round's P1s are open.

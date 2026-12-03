@@ -19,7 +19,7 @@ export interface Reading {
 }
 export interface HealthDoc { written: string; by: string; readings: Record<string, Reading> }
 interface Scored { score: number; why: string }
-interface Meter { name: string; score: number | null; why: string }
+interface Meter { id?: string; name: string; score: number | null; why: string }
 type By = number | number[] | 'five' | { out: number };
 
 export class HealthPage {
@@ -59,7 +59,7 @@ export class HealthPage {
     return this.lines.map(([id, name]) => this.line(name, doc.readings[id], now));
   }
   static markdown(doc: HealthDoc, now = new Date()): string {
-    return ['# Project health', '',
+    return ['# Beta readiness', '',
       `Written ${this.when(doc.written)} by ${doc.by} (scripts/health/page-write.ts); \`scripts/support health\` prints `
         + 'it again from health.json, a stale line said as not measured. Each line is one reading, when and whence it '
         + 'was read; the meter scores only what is fresh.', '',
@@ -139,10 +139,10 @@ export class HealthPage {
     const today = doc ? this.when(doc.written).split(' ').slice(0, 2).join(' ') : '';
     return this.meters.map(([id, name, pattern, by, unread]) => {
       const r = doc?.readings[id];
-      if (!r || this.stale(r, now)) { return { name, score: null, why: r ? `not measured since ${this.when(r.at)}` : 'not measured' }; }
+      if (!r || this.stale(r, now)) { return { id, name, score: null, why: r ? `not measured since ${this.when(r.at)}` : 'not measured' }; }
       const day = this.when(r.at).split(' ').slice(0, 2).join(' '), said = this.score(r.said, pattern, by);
       const got = said && r.score !== undefined ? { score: r.score, why: said.why } : said;
-      const meter = { name, score: got?.score ?? null,
+      const meter = { id, name, score: got?.score ?? null,
         why: !got && unread ? unread : `${got?.why ?? r.said}${day === today ? '' : ` (${day})`}` };
       return id === 'exposure' ? this.grounded(meter, doc?.readings.atlas, now) : meter;
     });
@@ -154,25 +154,49 @@ export class HealthPage {
     const m = /(\d+) coloured claims .*, (\d+) unjustified/.exec(fresh);
     if (!m) { return meter; }
     const bad = Number(m[1]) + Number(m[2]);
-    return bad ? { name: meter.name, score: 0, why: `${bad} coloured claims without a ground` }
+    return bad ? { ...meter, score: 0, why: `${bad} coloured claims without a ground` }
       : { ...meter, why: `${meter.why}; every claim grounded` };
   }
+  // Beta readiness (the owner, 4 December: not "project health", which flattens too many scenarios into one; a north
+  // star as leaders read one, the crunchy gadgets rolled up into columns that reach 100 only on what is cared about):
+  // five columns, each the mean of its fresh meters; the headline the mean of the columns read, its weakest named.
+  static readonly columns: [string, string[]][] = [
+    ['Play', ['verdict', 'cold']], ['Trust', ['parity', 'quality', 'world', 'exposure']], ['Speed', ['performance']],
+    ['Defects', ['defects']], ['Breadth', ['features', 'exit']],
+  ];
+  static mean(meters: Meter[]): number | null {
+    const read = meters.filter(m => m.score !== null);
+    return read.length ? Math.round(read.reduce((t, m) => t + m.score!, 0) / read.length) : null;
+  }
+  // A column's or a meter's line: its name, its bar, its number and why.
+  static row(name: string, at: number | null, why: string, indent: string): string {
+    return `${indent}${name.padEnd(15 - indent.length)} ${at === null ? ' '.repeat(10) : this.bar(at, 10)} `
+      + `${at === null ? '  —' : String(at).padStart(3)}${why ? `  ${why}` : ''}`;
+  }
   static meter(doc: HealthDoc | null, now = new Date()): string[] {
-    const rows = this.scored(doc, now), read = rows.filter((r): r is Meter & { score: number } => r.score !== null);
-    if (!read.length) { return ['Health: nothing measured yet.']; }
-    const mean = Math.round(read.reduce((t, r) => t + r.score, 0) / read.length);
-    const low = [...read].sort((a, b) => a.score - b.score).slice(0, 2), score = low[0]!.score;
+    const rows = this.scored(doc, now), columns = this.columns.map(([name, ids]) => {
+      const meters = ids.flatMap(id => rows.filter(r => r.id === id));
+      return { name, meters, score: this.mean(meters) };
+    });
+    const read = columns.filter(c => c.score !== null);
+    if (!read.length) { return ['Beta readiness: nothing measured yet.']; }
+    const headline = Math.round(read.reduce((t, c) => t + c.score!, 0) / read.length);
+    const weakest = [...read].sort((a, b) => a.score! - b.score!)[0]!;
+    const low = [...weakest.meters].filter(m => m.score !== null).sort((a, b) => a.score! - b.score!)[0]!;
     const reported: string[] = [];
     for (const [id, pattern, words] of this.reported) {
       const r = doc?.readings[id], m = r && !this.stale(r, now) ? pattern.exec(r.said) : null;
       if (m) { reported.push(m[0].replace(pattern, words)); }
     }
-    return [`Health ${String(score).padStart(3)}  ${this.bar(score, 30)}  ${read.length} of ${rows.length} meters read, the mean ${mean}`,
-      `Why: ${low.map(r => `${r.name.toLowerCase()} ${r.score}, ${r.why}`).join('; ')}.`, '',
-      ...rows.map(r => `  ${r.name.padEnd(11)} ${r.score === null ? ' '.repeat(10) : this.bar(r.score, 10)} `
-        + `${r.score === null ? '  —' : String(r.score).padStart(3)}  ${r.why}`),
-      ...reported.length ? ['', `  Not scored: ${reported.join(' · ')}.`] : [],
-      '', '`scripts/support health --detail` says each reading whole.'];
+    return [`Beta readiness ${String(headline).padStart(3)}  ${this.bar(headline, 30)}  ${read.length} of `
+      + `${columns.length} columns read`,
+    `Weakest: ${weakest.name.toLowerCase()} ${weakest.score}`
+      + `${low.name === weakest.name ? '' : `, ${low.name.toLowerCase()} ${low.score}`}, ${low.why}.`,
+    // A column of one meter is said in one line, with its meter's why.
+    ...columns.flatMap(c => c.meters.length === 1 ? ['', this.row(c.name, c.score, c.meters[0]!.why, '')]
+      : ['', this.row(c.name, c.score, '', ''), ...c.meters.map(m => this.row(m.name, m.score, m.why, '  '))]),
+    ...reported.length ? ['', `  Not scored: ${reported.join(' · ')}.`] : [],
+    '', '`scripts/support health --detail` says each reading whole.'];
   }
   static main(root: string, args: string[] = []): number {
     const doc = this.read(root);
