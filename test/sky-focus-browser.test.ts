@@ -147,6 +147,71 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the sky holds its focus, where it s
     await page.close();
   }, 200000);
 
+  // The owner's play of 3 December (OR-7361): "constellations way off their marks/out of frame ... it still feels laggy
+  // and jerky". From one sign drawn up to another the lens had panned the whole sky at its drawn-up scale, the sign
+  // going to out of the window for three frames in four, the sky whipping by; and the canvas behind had drawn its
+  // thirty-three thousand stars every frame, at rest and through every drift. At a laptop's and a desk's sizes: the
+  // sign going to in the window for most of the drift and wholly at its end, its figure on its stars; the canvas not
+  // drawn again while nothing behind moves.
+  for (const [w, h] of [[1280, 800], [1440, 900], [1920, 1080], [1280, 720]] as const) {
+    it(`at ${w} by ${h}: from one sign to another in the window most of the way, its figure on its stars`, async () => {
+      const { page, errors } = await MonoBrowser.page(browser, { width: w, height: h }, { site, query: '?world=kite' });
+      await Sky.sign(page);
+      await page.mouse.move(8, h - 8);
+      await page.waitForTimeout(SkyDrift.ms + 600);
+      // The canvas at rest: how often it is cleared to be drawn again in a second.
+      const cleared = await page.evaluate(() => new Promise<number>(done => {
+        const proto = CanvasRenderingContext2D.prototype, clear = proto.clearRect;
+        let n = 0;
+        proto.clearRect = function (...args: Parameters<typeof clear>) {
+          if (this.canvas.classList.contains('obs-canvas')) { n++; }
+          return clear.apply(this, args);
+        };
+        setTimeout(() => { proto.clearRect = clear; done(n); }, 1000);
+      }));
+      // At most a few times a second, as its slow drift moves the nearest stars a quarter of a pixel (it had been every
+      // frame, sixty a second).
+      expect({ cleared: cleared <= 15 ? 'a few' : cleared }).toEqual({ cleared: 'a few' });
+      const faults: string[] = [];
+      for (const [from, to] of [[2, 6], [6, 9], [9, 1]] as const) {
+        await (await Sky.row(page, from)).row.hover();
+        await page.waitForTimeout(SkyDrift.ms + 600);
+        const { row, id } = await Sky.row(page, to);
+        const frames = page.evaluate(([i, long]) => new Promise<Box[]>(done => {
+          const out: Box[] = [], t0 = performance.now();
+          const read = (t: number) => {
+            const bs = [...document.querySelectorAll(`.obs-sign[data-sign="${i}"] .obs-core`)].map(e => e.getBoundingClientRect());
+            const x = Math.min(...bs.map(b => b.left)), y = Math.min(...bs.map(b => b.top));
+            const r = Math.max(...bs.map(b => b.right)), b = Math.max(...bs.map(q => q.bottom));
+            out.push({ x, y, width: r - x, height: b - y });
+            if (t - t0 < (long as number)) { requestAnimationFrame(read); } else { done(out); }
+          };
+          requestAnimationFrame(read);
+        }), [id, SkyDrift.ms + 400] as const);
+        await row.hover();
+        const seen = await frames, inside = seen.filter(b => Sky.inside(b, w, h)).length / seen.length;
+        if (inside < .5) { faults.push(`${id}: its stars in the window ${Math.round(inside * 100)}% of the drift`); }
+        if (!Sky.inside(seen.at(-1)!, w, h)) { faults.push(`${id}: not in the window at the drift's end`); }
+        // At rest, its figure on its stars: the drawing's middle within an eighth of the field of its stars' middle.
+        const at = await page.evaluate(i => {
+          const sign = document.querySelector(`.obs-sign[data-sign="${i}"]`)!, fig = sign.querySelector('.obs-figure');
+          const bs = [...sign.querySelectorAll('.obs-core')].map(e => e.getBoundingClientRect());
+          const star = [(Math.min(...bs.map(b => b.left)) + Math.max(...bs.map(b => b.right))) / 2,
+            (Math.min(...bs.map(b => b.top)) + Math.max(...bs.map(b => b.bottom))) / 2];
+          const f = fig?.getBoundingClientRect(), hit = sign.querySelector('.obs-hit')!.getBoundingClientRect();
+          return { star, figure: f ? [f.left + f.width / 2, f.top + f.height / 2] : star, field: hit.width / 1.24,
+            box: f ? { x: f.left, y: f.top, width: f.width, height: f.height } : undefined };
+        }, id);
+        const off = Math.hypot(at.figure[0]! - at.star[0]!, at.figure[1]! - at.star[1]!);
+        if (off > at.field / 8) { faults.push(`${id}: its figure ${Math.round(off)} px off its stars`); }
+        if (at.box && !Sky.inside(at.box, w, h, 2)) { faults.push(`${id}: its figure out of the window`); }
+      }
+      expect(faults).toEqual([]);
+      expect(errors).toEqual([]);
+      await page.close();
+    }, 200000);
+  }
+
   it('on a phone: the sign a finger reads stands in the sky\'s window, in view, at its top', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 390, height: 844 }, { site, pointer: true, query: '?world=kite' });
     await Sky.sign(page);

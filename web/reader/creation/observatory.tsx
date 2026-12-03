@@ -88,7 +88,7 @@ export class Observatory {
     const near = shown.near, drawn = near >= 0 ? signs[near] : undefined;
     const aim = drawn && svg.current ? SkyLens.aim(svg.current, Observatory.middle(place(drawn, near) + shown.turn),
       Observatory.field, 2 * Observatory.r * .66) : undefined;
-    SkyLens.use(lensed, drawn && aim ? { id: drawn.id, camera: aim.camera } : undefined, still,
+    SkyLens.use(lensed, drawn && aim ? { id: drawn.id, camera: aim.camera, at: aim.at } : undefined, still,
       id => onArrived?.(id));
     return (
       <div className={`observatory${whole ? ' whole' : ''}${inset ? ' inset' : ''}${near >= 0 ? ' zoomed' : ''}${hand.dragging ? ' turning' : ''}${dipping ? ' dipping' : ''}`}
