@@ -36,6 +36,10 @@ describe('a person\'s persona', () => {
     expect(Persona.valid(a.persona)).toBe(true);
     expect(again.persona).toBe(a.persona);
     expect(b.persona).not.toBe(a.persona);
+    // Someone else made in the same place (another name and calling) is someone else.
+    const other = new Content('persona-a').createCreature(ItemCatalog.canon, 'hero', { raceId: 'human',
+      classId: 'thief', name: 'Nell' });
+    expect(other.persona).not.toBe(a.persona);
     // A creature that is no one's (a wolf) has none.
     expect(new Content('persona-a').createCreature(ItemCatalog.canon, 'w', { raceId: 'wolf' }).persona).toBeUndefined();
   });

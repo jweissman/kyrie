@@ -245,6 +245,14 @@
 :root [data-theme="folio"] .character .kit ul.pack-grid { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 6px; }
 :root [data-theme="folio"] .character .kit .pack-chosen .pack-large { width: 56px; height: 56px; }
 :root [data-theme="folio"] .character .kit .pack-chosen h4 { font-size: var(--fs-body); }
+/* Who they are: the persona's four quarters side by side, each its name small over its words, read as a line of prose. */
+:root [data-theme="folio"] .character .persona { margin-top: 10px; border-top: 1px solid var(--edge); }
+:root [data-theme="folio"] .character .persona .quarters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(18px, 2.4vw, 36px); margin: 0; }
+:root [data-theme="folio"] .character .persona .quarters > div { padding: 4px 0; border-top: 1px solid var(--hair); }
+:root [data-theme="folio"] .character .persona dt { font: 500 var(--fs-caption)/1.5 var(--do); color: var(--dim); }
+:root [data-theme="folio"] .character .persona dd { margin: 2px 0 0; font: 400 var(--fs-body)/1.45 var(--told); color: var(--ink); }
+:root [data-theme="folio"] .character .persona dd span { white-space: nowrap; }
 :root [data-theme="folio"] .character .figures-of { margin-top: 10px; border-top: 1px solid var(--edge); }
 :root [data-theme="folio"] .character .figures-of .rows { columns: 2 22em; column-gap: clamp(18px, 2.4vw, 36px); }
 :root [data-theme="folio"] .character .figures-of .rows div { break-inside: avoid; grid-template-columns: 10em minmax(0, 1fr); }
@@ -253,6 +261,7 @@
 @media (max-width: 1100px) {
   :root [data-theme="folio"] .character .sheet-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   :root [data-theme="folio"] .character .sheet-grid > .kit { grid-column: 1 / -1; }
+  :root [data-theme="folio"] .character .persona .quarters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
   :root [data-theme="folio"] .character .head-of, :root [data-theme="folio"] .character .head-of.faced {
@@ -267,6 +276,7 @@
   :root [data-theme="folio"] .character .values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   :root [data-theme="folio"] .character .sheet-grid { grid-template-columns: minmax(0, 1fr); }
   :root [data-theme="folio"] .character .figures-of .rows div { grid-template-columns: minmax(0, 1fr); }
+  :root [data-theme="folio"] .character .persona .quarters { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---- Typography on the paper (the external review weighed by the lead, 1 December, OR-5145): the strict scale's sizes

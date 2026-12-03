@@ -270,11 +270,15 @@ export class Content {
     return creature;
   }
   // A person is made by the generation setting's person template, the one way (the owner, 4 December): what is
-  // already known of them given, so that the name and qualities drawn as before stand, and their persona drawn fresh.
+  // already known of them given, so that the name and qualities drawn as before stand, and their persona drawn fresh,
+  // keyed by who they are: their place in the world and the name, people and calling they are made with (a life begun
+  // as Nell the thief in a world's first place is not Elen the ranger begun there, as the draws keyed by the place
+  // alone had made them).
   private person(random: string, context: CreatureGenerationContext,
     known: { raceId: string; kind: string; classId?: string }, drawn: DeemValue): Record<string, DeemValue> {
-    return this.stream(random, 'persona').generate('person', { raceId: known.raceId, kind: known.kind,
-      name: String(context.name ?? drawn), ...known.classId ? { classId: known.classId } : {},
+    const name = String(context.name ?? drawn), who = [random, name, known.raceId, known.classId ?? ''].join(':');
+    return this.stream(who, 'persona').generate('person', { raceId: known.raceId, kind: known.kind,
+      name, ...known.classId ? { classId: known.classId } : {},
       ...context.backgroundId ? { backgroundId: context.backgroundId } : {},
       ...context.standing ? { standing: context.standing } : {} });
   }

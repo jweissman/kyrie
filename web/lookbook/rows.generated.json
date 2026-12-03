@@ -501,7 +501,137 @@
          "check": 0
         }
        ],
-       "figures": true
+       "figures": true,
+       "persona": [
+        {
+         "id": "physical",
+         "name": "Physical",
+         "words": [
+          {
+           "id": "verve",
+           "word": "impetuous"
+          },
+          {
+           "id": "brawn",
+           "word": "robust"
+          },
+          {
+           "id": "cunning",
+           "word": "sly"
+          },
+          {
+           "id": "agility",
+           "word": "spry"
+          },
+          {
+           "id": "guile",
+           "word": "convincing"
+          },
+          {
+           "id": "vigor",
+           "word": "flourishing"
+          }
+         ]
+        },
+        {
+         "id": "social",
+         "name": "Social",
+         "words": [
+          {
+           "id": "wealth",
+           "word": "impoverished"
+          },
+          {
+           "id": "sophistication",
+           "word": "urbane"
+          },
+          {
+           "id": "sway",
+           "word": "influential"
+          },
+          {
+           "id": "worldliness",
+           "word": "well-informed"
+          }
+         ]
+        },
+        {
+         "id": "mental",
+         "name": "Mental",
+         "words": [
+          {
+           "id": "acuity",
+           "word": "incisive"
+          },
+          {
+           "id": "gravity",
+           "word": "substantial"
+          },
+          {
+           "id": "education",
+           "word": "tutored"
+          },
+          {
+           "id": "disposition",
+           "word": "propitious"
+          },
+          {
+           "id": "valor",
+           "word": "courageous"
+          },
+          {
+           "id": "presence",
+           "word": "captivating"
+          }
+         ]
+        },
+        {
+         "id": "spiritual",
+         "name": "Spiritual",
+         "words": [
+          {
+           "id": "wit",
+           "word": "sardonic"
+          },
+          {
+           "id": "empathy",
+           "word": "benevolent"
+          },
+          {
+           "id": "integrity",
+           "word": "solid"
+          },
+          {
+           "id": "beauty",
+           "word": "radiant"
+          },
+          {
+           "id": "warmth",
+           "word": "inoffensive"
+          },
+          {
+           "id": "resolve",
+           "word": "steadfast"
+          },
+          {
+           "id": "philosophy",
+           "word": "contemplative"
+          },
+          {
+           "id": "faith",
+           "word": "spiritual"
+          },
+          {
+           "id": "demeanor",
+           "word": "humble"
+          },
+          {
+           "id": "justice",
+           "word": "severe"
+          }
+         ]
+        }
+       ]
       }
      }
     ],
@@ -4798,7 +4928,137 @@
          "check": 0
         }
        ],
-       "figures": true
+       "figures": true,
+       "persona": [
+        {
+         "id": "physical",
+         "name": "Physical",
+         "words": [
+          {
+           "id": "verve",
+           "word": "impetuous"
+          },
+          {
+           "id": "brawn",
+           "word": "robust"
+          },
+          {
+           "id": "cunning",
+           "word": "sly"
+          },
+          {
+           "id": "agility",
+           "word": "spry"
+          },
+          {
+           "id": "guile",
+           "word": "convincing"
+          },
+          {
+           "id": "vigor",
+           "word": "flourishing"
+          }
+         ]
+        },
+        {
+         "id": "social",
+         "name": "Social",
+         "words": [
+          {
+           "id": "wealth",
+           "word": "impoverished"
+          },
+          {
+           "id": "sophistication",
+           "word": "urbane"
+          },
+          {
+           "id": "sway",
+           "word": "influential"
+          },
+          {
+           "id": "worldliness",
+           "word": "well-informed"
+          }
+         ]
+        },
+        {
+         "id": "mental",
+         "name": "Mental",
+         "words": [
+          {
+           "id": "acuity",
+           "word": "incisive"
+          },
+          {
+           "id": "gravity",
+           "word": "substantial"
+          },
+          {
+           "id": "education",
+           "word": "tutored"
+          },
+          {
+           "id": "disposition",
+           "word": "propitious"
+          },
+          {
+           "id": "valor",
+           "word": "courageous"
+          },
+          {
+           "id": "presence",
+           "word": "captivating"
+          }
+         ]
+        },
+        {
+         "id": "spiritual",
+         "name": "Spiritual",
+         "words": [
+          {
+           "id": "wit",
+           "word": "sardonic"
+          },
+          {
+           "id": "empathy",
+           "word": "benevolent"
+          },
+          {
+           "id": "integrity",
+           "word": "solid"
+          },
+          {
+           "id": "beauty",
+           "word": "radiant"
+          },
+          {
+           "id": "warmth",
+           "word": "inoffensive"
+          },
+          {
+           "id": "resolve",
+           "word": "steadfast"
+          },
+          {
+           "id": "philosophy",
+           "word": "contemplative"
+          },
+          {
+           "id": "faith",
+           "word": "spiritual"
+          },
+          {
+           "id": "demeanor",
+           "word": "humble"
+          },
+          {
+           "id": "justice",
+           "word": "severe"
+          }
+         ]
+        }
+       ]
       }
      }
     ],
@@ -5908,7 +6168,7 @@
     "steps": [
      {
       "command": "follow:t__barrow_seen",
-      "digest": "332.60.l961pi.7iztyu.0.jbmfc5"
+      "digest": "332.86.1mz1frq.vhvx0g.0.jbmfc5"
      }
     ],
     "complete": true
@@ -9328,7 +9588,137 @@
          "check": 0
         }
        ],
-       "figures": true
+       "figures": true,
+       "persona": [
+        {
+         "id": "physical",
+         "name": "Physical",
+         "words": [
+          {
+           "id": "verve",
+           "word": "impetuous"
+          },
+          {
+           "id": "brawn",
+           "word": "robust"
+          },
+          {
+           "id": "cunning",
+           "word": "sly"
+          },
+          {
+           "id": "agility",
+           "word": "spry"
+          },
+          {
+           "id": "guile",
+           "word": "convincing"
+          },
+          {
+           "id": "vigor",
+           "word": "flourishing"
+          }
+         ]
+        },
+        {
+         "id": "social",
+         "name": "Social",
+         "words": [
+          {
+           "id": "wealth",
+           "word": "impoverished"
+          },
+          {
+           "id": "sophistication",
+           "word": "urbane"
+          },
+          {
+           "id": "sway",
+           "word": "influential"
+          },
+          {
+           "id": "worldliness",
+           "word": "well-informed"
+          }
+         ]
+        },
+        {
+         "id": "mental",
+         "name": "Mental",
+         "words": [
+          {
+           "id": "acuity",
+           "word": "incisive"
+          },
+          {
+           "id": "gravity",
+           "word": "substantial"
+          },
+          {
+           "id": "education",
+           "word": "tutored"
+          },
+          {
+           "id": "disposition",
+           "word": "propitious"
+          },
+          {
+           "id": "valor",
+           "word": "courageous"
+          },
+          {
+           "id": "presence",
+           "word": "captivating"
+          }
+         ]
+        },
+        {
+         "id": "spiritual",
+         "name": "Spiritual",
+         "words": [
+          {
+           "id": "wit",
+           "word": "sardonic"
+          },
+          {
+           "id": "empathy",
+           "word": "benevolent"
+          },
+          {
+           "id": "integrity",
+           "word": "solid"
+          },
+          {
+           "id": "beauty",
+           "word": "radiant"
+          },
+          {
+           "id": "warmth",
+           "word": "inoffensive"
+          },
+          {
+           "id": "resolve",
+           "word": "steadfast"
+          },
+          {
+           "id": "philosophy",
+           "word": "contemplative"
+          },
+          {
+           "id": "faith",
+           "word": "spiritual"
+          },
+          {
+           "id": "demeanor",
+           "word": "humble"
+          },
+          {
+           "id": "justice",
+           "word": "severe"
+          }
+         ]
+        }
+       ]
       }
      }
     ],
@@ -10513,11 +10903,11 @@
     "steps": [
      {
       "command": "follow:t__barrow_seen",
-      "digest": "332.60.l961pi.7iztyu.0.jbmfc5"
+      "digest": "332.86.1mz1frq.vhvx0g.0.jbmfc5"
      },
      {
       "command": "talk_to(t__wenna)",
-      "digest": "335.60.1mq7te8.17r2tqt.0.jbmfc5"
+      "digest": "335.86.pez5hc.1vpywsf.0.jbmfc5"
      }
     ],
     "complete": true
@@ -13969,7 +14359,137 @@
          "check": 0
         }
        ],
-       "figures": true
+       "figures": true,
+       "persona": [
+        {
+         "id": "physical",
+         "name": "Physical",
+         "words": [
+          {
+           "id": "verve",
+           "word": "impetuous"
+          },
+          {
+           "id": "brawn",
+           "word": "robust"
+          },
+          {
+           "id": "cunning",
+           "word": "sly"
+          },
+          {
+           "id": "agility",
+           "word": "spry"
+          },
+          {
+           "id": "guile",
+           "word": "convincing"
+          },
+          {
+           "id": "vigor",
+           "word": "flourishing"
+          }
+         ]
+        },
+        {
+         "id": "social",
+         "name": "Social",
+         "words": [
+          {
+           "id": "wealth",
+           "word": "impoverished"
+          },
+          {
+           "id": "sophistication",
+           "word": "urbane"
+          },
+          {
+           "id": "sway",
+           "word": "influential"
+          },
+          {
+           "id": "worldliness",
+           "word": "well-informed"
+          }
+         ]
+        },
+        {
+         "id": "mental",
+         "name": "Mental",
+         "words": [
+          {
+           "id": "acuity",
+           "word": "incisive"
+          },
+          {
+           "id": "gravity",
+           "word": "substantial"
+          },
+          {
+           "id": "education",
+           "word": "tutored"
+          },
+          {
+           "id": "disposition",
+           "word": "propitious"
+          },
+          {
+           "id": "valor",
+           "word": "courageous"
+          },
+          {
+           "id": "presence",
+           "word": "captivating"
+          }
+         ]
+        },
+        {
+         "id": "spiritual",
+         "name": "Spiritual",
+         "words": [
+          {
+           "id": "wit",
+           "word": "sardonic"
+          },
+          {
+           "id": "empathy",
+           "word": "benevolent"
+          },
+          {
+           "id": "integrity",
+           "word": "solid"
+          },
+          {
+           "id": "beauty",
+           "word": "radiant"
+          },
+          {
+           "id": "warmth",
+           "word": "inoffensive"
+          },
+          {
+           "id": "resolve",
+           "word": "steadfast"
+          },
+          {
+           "id": "philosophy",
+           "word": "contemplative"
+          },
+          {
+           "id": "faith",
+           "word": "spiritual"
+          },
+          {
+           "id": "demeanor",
+           "word": "humble"
+          },
+          {
+           "id": "justice",
+           "word": "severe"
+          }
+         ]
+        }
+       ]
       }
      }
     ],
@@ -15177,15 +15697,15 @@
     "steps": [
      {
       "command": "follow:t__barrow_seen",
-      "digest": "332.60.l961pi.7iztyu.0.jbmfc5"
+      "digest": "332.86.1mz1frq.vhvx0g.0.jbmfc5"
      },
      {
       "command": "talk_to(t__wenna)",
-      "digest": "335.60.1mq7te8.17r2tqt.0.jbmfc5"
+      "digest": "335.86.pez5hc.1vpywsf.0.jbmfc5"
      },
      {
       "command": "t__road",
-      "digest": "335.60.1mq7te8.17r2tqt.0.jbmfc5"
+      "digest": "335.86.pez5hc.1vpywsf.0.jbmfc5"
      }
     ],
     "complete": true

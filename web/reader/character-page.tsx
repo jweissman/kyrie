@@ -1,5 +1,5 @@
 import type { SkillRow } from '../../src/presentation/character-sheet';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import type { MemberRow, Screen } from '../../src/ui/screen-types';
 import type { Choice } from '../../src/ui/choice-list';
 import type { CharacterSheet, DevelopmentOption } from '../../src/presentation/character-sheet';
@@ -60,6 +60,7 @@ export class CharacterPage {
             {acts.length > 0 && <section><h3>What can be done</h3><Act.List choices={acts} draw={draw} className="column" />
             </section>}</div>
         </div>
+        <CharacterPage.Persona member={m} />
         <CharacterPage.Figures member={m} />
         <CharacterPage.Bonds screen={screen} />
         {!Surfaces.has(screen, 'the_journal') && <CompanyGoals.View app={app} />}
@@ -176,6 +177,18 @@ export class CharacterPage {
     if (!sheet) { return null; }
     return <dl className={`values${sheet.figures ? ' figures' : ''}`} aria-label="Qualities">{sheet.qualities.map(q =>
       <div key={q.id}><dt>{q.name}</dt><dd>{q.said}</dd></div>)}</dl>;
+  }
+  // Who they are (eco's persona): the four quarters of their graded words as the world holds them, each word alone and
+  // in its quarter's order (CharacterSheet.persona), its own name told to a pointer resting on it: a portrait in words,
+  // never a table of figures, with or without the figures earned.
+  static Persona({ member: m }: { member: MemberRow }) {
+    const quarters = m.sheet?.persona;
+    if (!quarters) { return null; }
+    return <section className="persona" aria-label="Who they are"><h3>Who they are</h3>
+      <dl className="quarters">{quarters.map(q => <div key={q.id}><dt>{q.name}</dt>
+        <dd>{q.words.map((w, i) => <Fragment key={w.id}>{i ? ', ' : ''}<span title={w.id}>{w.word}</span></Fragment>)}</dd>
+      </div>)}</dl>
+    </section>;
   }
   // The figures, once earned (act II): what each quality bears on, by its score, as the reference says it.
   static Figures({ member: m }: { member: MemberRow }) {
