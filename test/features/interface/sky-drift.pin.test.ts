@@ -5,6 +5,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { SkyDrift } from '../../../web/reader/creation/sky-drift';
 import { NightSky } from '../../../web/reader/instrument/night-sky';
 import { Observatory } from '../../../web/reader/creation/observatory';
+import { SkyLens } from '../../../web/reader/creation/sky-lens';
+import { SkyCanvas } from '../../../web/reader/creation/sky-canvas';
 import { Creation } from '../../../web/engine/creation';
 import { ColourCensus } from '../../support/colour-census';
 
@@ -104,5 +106,26 @@ describe('Interface › The sky floats', () => {
       /\.observatory > :is\(\.obs-canvas, svg\) \{ transition: opacity 220ms linear; \}/);
     expect(still).toMatch(/\.observatory\.dipping > :is\(\.obs-canvas, svg\) \{ opacity: 0; \}/);
     expect(SkyDrift.fade).toBeLessThanOrEqual(300);
+  });
+  it('goes from one sign drawn up to another drawn back and in again, the one it goes to always nearer its place', () => {
+    // OR-7361: two signs a third of the ring apart, each drawn up at the anchor (800, 500) at the scale the page uses.
+    const a = [800, 500] as const, k = 4.92, s0 = [470, 410] as const, s1 = [1290, 1110] as const;
+    const c0 = SkyLens.at(s0, a, k), c1 = SkyLens.at(s1, a, k);
+    const path = Array.from({ length: 101 }, (_, i) => SkyLens.path(c0, c1, i / 100, a));
+    expect([path[0], path[100]]).toEqual([c0, c1]);
+    // Drawn back on the way (the straight pan had kept the scale, the whole sky whipping by), never past the wheel.
+    expect(Math.min(...path.map(c => c.k))).toBeLessThan(k / 2);
+    expect(Math.min(...path.map(c => c.k))).toBeGreaterThan(1);
+    // The sign going to, on the screen: always nearer its place than the frame before.
+    const off = path.map(c => Math.hypot(c.k * s1[0] + c.x - a[0], c.k * s1[1] + c.y - a[1]));
+    expect(off.every((d, i) => i === 0 || d <= off[i - 1]! + 1e-6)).toBe(true);
+    // From the wheel (not drawn up) the straight path, as before.
+    expect(SkyLens.path(SkyLens.whole, c1, .5, a)).toEqual(SkyLens.between(SkyLens.whole, c1, .5));
+  });
+  it('draws the canvas of the sky again only when its nearest stars have moved a quarter of a pixel', () => {
+    const frame = NightSky.frame(1280, 800, 1);
+    expect(SkyCanvas.moved(undefined, 0, 0, frame)).toBe(Infinity);
+    expect(SkyCanvas.moved({ pan: 0, t: 10 }, 0, 10.016, frame)).toBeLessThan(.25);
+    expect(SkyCanvas.moved({ pan: 0, t: 10 }, 40, 10, frame)).toBeGreaterThan(.25);
   });
 });

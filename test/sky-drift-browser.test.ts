@@ -27,7 +27,7 @@ class Drift {
     expect(await page.getAttribute('.creation', 'data-page')).toBe('sign');
   }
   // Drawn up to the nth sign's row by resting the hand on it, then read frame by frame for a while: each frame's time,
-  // the lens's translation across, and whether the view is out of sight.
+  // where the view's middle stands across the sky, and whether the view is out of sight.
   static async to(page: Page, n: number, ms: number) {
     const row = page.locator('.composed-rows [data-option]').nth(n), box = (await row.boundingBox())!;
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 4 });
@@ -35,8 +35,14 @@ class Drift {
       const frames: { t: number; x: number; scale: number; out: boolean }[] = [], t0 = performance.now();
       const read = (t: number) => {
         const m = new DOMMatrix(getComputedStyle(document.querySelector('.obs-lens')!).transform);
-        const svg = getComputedStyle(document.querySelector('.observatory > svg')!);
-        frames.push({ t: t - t0, x: m.e, scale: m.a, out: Number(svg.opacity) < 0.05 });
+        const el = document.querySelector<SVGSVGElement>('.observatory > svg')!, svg = getComputedStyle(el);
+        // Where the view's middle stands across the sky (the point at the anchor, in the sky's units): between two
+        // signs drawn up the camera is drawn back and in again (SkyLens.wijk, OR-7361), its middle going straight
+        // across.
+        const [ax, ay] = (document.querySelector('.observatory')!.getAttribute('data-anchor') ?? '').split(' ').map(Number);
+        const a = ax === undefined || Number.isNaN(ax) ? undefined
+          : new DOMPoint(ax, ay).matrixTransform(el.getScreenCTM()!.inverse());
+        frames.push({ t: t - t0, x: a ? (a.x - m.e) / m.a : m.e, scale: m.a, out: Number(svg.opacity) < 0.05 });
         if (t - t0 < long) { requestAnimationFrame(read); } else { done(frames); }
       };
       requestAnimationFrame(read);
