@@ -164,7 +164,8 @@ export class OrsinoTranslate {
         else { effects.push(...translated.map(x => x.target === 'random enemies' ? { ...x, count: target.count! } : x)); }
       }
     } else { unsupported.target = target.error; }
-    const counted = 'count' in target && target.count?.kind === 'deem' ? OrsinoTranslate.counted(d.target) : undefined;
+    const counted = [...'count' in target && target.count?.kind === 'deem' ? [OrsinoTranslate.counted(d.target)] : [],
+      ...effects.some(x => 'chain' in x && x.chain) ? [OrsinoEffects.cascaded] : []].join(' ') || undefined;
     for (const id of effects.flatMap(x => x.kind === 'apply' ? [x.status] : [])) {
       const c = this.inline[id] ?? this.family('status').find(s => s.key === id);
       const condition = c && 'modifiers' in c ? c : c ? this.condition((c as RegistryEntry).definition as Raw, c.id) : undefined;

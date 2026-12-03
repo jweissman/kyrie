@@ -46,10 +46,10 @@
     "family": "arcaneSpell",
     "concept": "magic",
     "total": 131,
-    "feasible": 124,
+    "feasible": 127,
     "catalogued": 1,
-    "represented": 20,
-    "executable": 110,
+    "represented": 17,
+    "executable": 113,
     "play-validated": 0
    },
    {
@@ -226,10 +226,10 @@
     "family": "divineSpell",
     "concept": "magic",
     "total": 154,
-    "feasible": 147,
+    "feasible": 149,
     "catalogued": 0,
-    "represented": 13,
-    "executable": 141,
+    "represented": 11,
+    "executable": 143,
     "play-validated": 0
    },
    {
@@ -696,7 +696,7 @@
     "family": "trait",
     "concept": "character",
     "total": 100,
-    "feasible": 85,
+    "feasible": 87,
     "catalogued": 0,
     "represented": 19,
     "executable": 81,
@@ -799,10 +799,10 @@
    "title": "Player's Handbook",
    "counts": {
     "faithful": 718,
-    "adapted": 433,
+    "adapted": 437,
     "represented": 4,
     "kyr": 768,
-    "unsupported": 63,
+    "unsupported": 59,
     "unreachable": 4,
     "data-only": 11
    },
@@ -929,10 +929,10 @@
      "title": "Magic",
      "counts": {
       "faithful": 207,
-      "adapted": 45,
+      "adapted": 49,
       "represented": 0,
       "kyr": 7,
-      "unsupported": 30,
+      "unsupported": 26,
       "unreachable": 0,
       "data-only": 0
      }
@@ -10469,7 +10469,7 @@
   {
    "id": "ability:shock_pulse",
    "title": "Shock Pulse",
-   "status": "unsupported",
+   "status": "adapted",
    "book": "phb",
    "section": "magic/spells-arcane/spells-arcane-0"
   },
@@ -10749,7 +10749,7 @@
   {
    "id": "ability:electric_arc",
    "title": "Electric Arc",
-   "status": "unsupported",
+   "status": "adapted",
    "book": "phb",
    "section": "magic/spells-arcane/spells-arcane-3"
   },
@@ -11428,7 +11428,7 @@
   {
    "id": "ability:static_shock",
    "title": "Static Shock",
-   "status": "unsupported",
+   "status": "adapted",
    "book": "phb",
    "section": "magic/spells-divine/spells-divine-0"
   },
@@ -11491,7 +11491,7 @@
   {
    "id": "ability:bolt",
    "title": "Bolt",
-   "status": "unsupported",
+   "status": "adapted",
    "book": "phb",
    "section": "magic/spells-divine/spells-divine-1"
   },

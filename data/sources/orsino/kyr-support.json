@@ -969,6 +969,10 @@
    "adapted",
    "Lethal excess damage carries to another living enemy, chosen from the seeded stream rather than Math.random."
   ],
+  "flag:cascade": [
+   "adapted",
+   "Kyr's chain (src/rules/chain.ts): the leaps go to living foes in the fight's order, each struck once, each taking its share of what the first was dealt, each saving on its own; Orsino's leap at random, may strike one twice, and each takes its share of the leap before it (at least 1)."
+  ],
   "damage:bleed": [
    "faithful",
    "As fire."

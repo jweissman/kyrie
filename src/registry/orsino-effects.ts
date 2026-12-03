@@ -62,11 +62,12 @@ export class OrsinoEffects {
     switch (raw.type) {
       case 'attack': return [{ kind: 'attack', target, ...raw.spillover ? { spillover: true } : {}, ...extra } as Effect];
       case 'damage': case 'drain': {
-        if (raw.cascade) { return 'Cascading damage is not supported.'; }
         const damageType = this.damageType(raw.kind);
         if (!damageType) { return `Damage kind ${String(raw.kind)} is not a Kyr damage type.`; }
+        const chain = OrsinoEffects.chain(raw.cascade);
+        if (typeof chain === 'string') { return chain; }
         return [{ kind: raw.type, amount: OrsinoEffects.amount(raw.amount), damageType, target,
-          ...onResist ? { onResist } : {}, ...extra } as Effect];
+          ...onResist ? { onResist } : {}, ...chain ? { chain } : {}, ...extra } as Effect];
       }
       case 'heal': return [{ kind: 'heal', amount: OrsinoEffects.amount(raw.amount), target, ...extra } as Effect];
       case 'buff': case 'debuff': {
@@ -103,6 +104,19 @@ export class OrsinoEffects {
       default: return `Effect ${String(raw.type)} is not supported.`;
     }
   }
+  // Orsino's cascade as Kyr's chain (src/rules/chain.ts): its count of leaps and the share each takes. Orsino's leaps
+  // fall at random, may strike one twice, and each takes its share of the leap before it; Kyr's go in the fight's
+  // order, each struck once, each taking its share of the first (OrsinoEffects.cascaded says so in the entry's notes).
+  static chain(cascade: unknown): { count: Amount; ratio: number } | string | undefined {
+    if (cascade === undefined || cascade === null) { return undefined; }
+    const c = cascade as Raw;
+    if (typeof c.damageRatio !== 'number' || !(c.damageRatio > 0 && c.damageRatio <= 1)
+      || (typeof c.count !== 'number' && typeof c.count !== 'string')) { return 'Cascading damage Kyr cannot read.'; }
+    return { count: OrsinoEffects.amount(c.count), ratio: c.damageRatio };
+  }
+  static readonly cascaded = 'Orsino\'s cascade is Kyr\'s chain: its leaps go to foes in the fight\'s order, each struck once, '
+    + 'each taking its share of what the first was dealt (Orsino\'s leap at random, may strike one twice, and each takes its '
+    + 'share of the leap before it).';
   // Orsino's summon: an animal by kind or a companion by the summoner's ancestry, or a monster by class, element or
   // type, at the level its options name. Its rank has no effect in Orsino, and none here.
   summon(raw: Raw, target: Target): Effect[] | string {
