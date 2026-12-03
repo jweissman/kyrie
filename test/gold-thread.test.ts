@@ -138,11 +138,14 @@ describe('the gold\'s thread', () => {
       expect(['danger', 'done', 'going']).toContain((await Thread.walk('kahitude', 'order')).end);
       expect(['danger', 'done', 'going', 'riddle']).toContain((await Thread.walk('a1', 'order')).end);
     }, 240000);
-  // The debt's coin is not known to lie in Ísencepan: the gold goes to its door, and its rooms are exploration, not
-  // the debt's (PL-23; the find taken up and led home with is test/small/gold-site's).
-  it('leads the debt to the old place it was told of, and not on through its rooms', async () => {
+  // The debt's coin is not known to lie in Ísencepan: the gold goes to its door, and then on into its rooms not yet
+  // been to, the frontier said beside it. PL-23 (the lead's ruling of 13 November: its rooms exploration, never the
+  // debt's) is overruled by the owner's play of 3 December (OR-7351, OR-7352: twenty acts in the barrow with nothing
+  // gold); the find taken up and led home with is test/small/gold-site's.
+  it('leads the debt to the old place it was told of, and on into its rooms, never round', async () => {
     const walked = await Thread.walk('a1', 'debt');
-    expect(walked.trail.at(-1)).toMatch(/Set out for/);
-    expect(walked.trail.some(t => /^region__w\d+_/.test(t))).toBe(false);
+    expect(walked.trail.some(t => /Set out for/.test(t))).toBe(true);
+    expect(walked.trail.some(t => /^region__w\d+_/.test(t))).toBe(true);
+    expect(walked.end).not.toBe('circle');
   }, 180000);
 });

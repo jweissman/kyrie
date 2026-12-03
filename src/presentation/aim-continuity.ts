@@ -417,7 +417,7 @@ export class AimContinuity {
       && !c.marks.some(m => this.grave.includes(m.kind)))
       .sort((a, b) => Number(to.get(b.exit!)?.destination.id === next)
         - Number(to.get(a.exit!)?.destination.id === next));
-    const way = into[0] ?? this.onward(campaign, screen, at.eligible);
+    const way = into[0] ?? this.onward(campaign, screen, at.eligible.filter(c => !unlit?.has(to.get(c.exit ?? '')?.destination.id ?? '')));
     if (!way) { return { acts: at.acts, continuance: { kind: 'frontier', said } }; }
     const rest = at.acts.filter(a => a.choice !== way.choice).map(a => this.plain(a));
     return { acts: Promotion.continued([Promotion.gild(way), ...rest].slice(0, Promotion.all)),
