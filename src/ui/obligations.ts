@@ -68,7 +68,8 @@ export class Obligations {
         ? ranked.find(r => !r.c.together && !this.idle(r) && this.duty(r, down) === d && this.free(r, out))
         : this.free(x, out) ? x : undefined;
       if (!y) { continue; }
-      if (out.length < at.all && d !== 'opportunity' && (d !== 'keeper' || !this.held(ranked, out))) {
+      if (out.length < at.all && d !== 'opportunity'
+        && (d !== 'keeper' || out.length + 1 < at.all || !this.held(ranked, out))) {
         out = [...out, y]; continue;
       }
       const victim = d === 'keeper' ? this.yielding(out, down)
@@ -87,7 +88,8 @@ export class Obligations {
     return this.least(open.filter(o => this.way(o.c)), down) ?? this.least(open.filter(o => !o.marked), down);
   }
   // A marked row held out of the four (by the cap of three besides talk, by two ways): while one is, whom the place is
-  // about takes no place left free, only a way's or a bare row's (the lead's ruling, 3 December; OR-7362).
+  // about takes no place left free that would make the four full, only a way's or a bare row's; a place that leaves
+  // the four short of full is theirs (the lead's rulings, 3 December; OR-7362).
   static held<T extends Weighed>(ranked: T[], four: T[]): T | undefined {
     return ranked.find(r => r.marked && this.free(r, four));
   }

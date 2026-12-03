@@ -29,6 +29,13 @@ describe('the four, by obligation', () => {
     expect(led.map(p => p.choice).toSorted()).toEqual(['bench', 'dog', 'notice']);
     const why = FourWhys.of([...busy(), keeper], at, led);
     expect(why.conflict?.map(c => [c.choice, c.said])).toEqual([['aldred#talk', 'a marked act held: door']]);
+    // A free place that leaves the four short of full is theirs, though a marked way is held out (a shop's two ways
+    // led, the third held by the two-ways rule: three rows, the keeper among them).
+    const shop = [cand('lane', 'way', ['unvisited'], { exit: 'lane' }), cand('yard', 'way', ['unvisited'], { exit: 'yard' }),
+      cand('field', 'way', ['unvisited'], { exit: 'field' }), keeper];
+    const three = four(shop);
+    expect(three).toContain('aldred#talk');
+    expect(three).toHaveLength(3);
     // With nothing marked held out, the place left free is theirs.
     const quiet = [cand('notice', 'act', ['own'], { subject: 'notice' }), cand('meal', 'eat', ['hungry']), keeper];
     expect(four(quiet)).toContain('aldred#talk');
