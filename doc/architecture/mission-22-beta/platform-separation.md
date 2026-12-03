@@ -678,3 +678,24 @@ It needs no reorganisation of the data. It is BX-02 with a change to the harness
   needed `CompanyChoices.refused` to allow any calling when canonless).
 - **Faster builds and smaller browser bundles** once the packages' graph is explicit: the page's worker would not
   carry the tools.
+
+## The canon's edges, by what they ask (3 December)
+
+Of the 51 wrong-way edges left (doc/architecture/mission-22/layers-baseline.json), 33 are the runtime and the player
+importing the setting's catalog (src/canon/canon) directly. The ports for abilities, callings, conditions and traits
+exist (src/ports) and the migration to them never finished: perk-text and spell-schools were moved on 3 December (53 →
+51). What each remaining importer asks of Canon decides which port retires it:
+
+| Asked of Canon | Importers | Port |
+|---|---:|---|
+| resolve (a family's alias to its id) | 17 | a `resolve` on each port (Conditions has one), or one Aliases port |
+| traits, abilities, classes, conditions | 10, 9, 9, 5 | exist: Traits, Abilities, Callings, Conditions |
+| creature, isSpecies, isAncestry, isBody, species | 10, 7, 2, 1, 1 | new: Bodies (what a creature is made of and as) |
+| ancestries, backgrounds, skills | 9, 6, 8 | new: Lineages, Backgrounds, Skills (the making of a life) |
+| materials, coins, coinScale, domains, isDevice, temperament, habitats, soul, variations, catalogued | 1–2 each | new: small ones, or kept by the setting's own files |
+
+The order that retires the most edges per port: (1) a `resolve` on the four existing ports, which with them moves
+first-spells, perk-text's kin and the presentation's sheets (about 8 edges); (2) Skills and Backgrounds (with 1, about
+9 more); (3) Bodies (about 10); then the small ones. The data/*.json imports of the player (scenery, quarters, tracts,
+prose-lint) want a setting resource port like PresentationResources. Each move is behaviour-neutral: the composition
+root installs the canon behind the port, and test/small/layers lowers the baseline on purpose.

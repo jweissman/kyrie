@@ -1,4 +1,5 @@
-import { Canon } from '../canon/canon';
+import { Abilities } from '../ports/abilities';
+import { Traits } from '../ports/traits';
 import { Emblems } from './emblems';
 
 type Spell = { tradition: 'arcane' | 'divine'; school?: string; domain?: string };
@@ -12,7 +13,7 @@ export class SpellSchools {
   private static ways?: Map<string, string>;
   // The emblem's id for a spell, by its id or its spell record; none where it has no school or domain drawn.
   static emblem(spell: string | Spell | undefined): string | undefined {
-    const s = typeof spell === 'string' ? Canon.abilities[spell]?.spell : spell;
+    const s = typeof spell === 'string' ? Abilities.of(spell)?.spell : spell;
     if (!s) { return undefined; }
     const ways = SpellSchools.map(), key = s.tradition === 'divine' && s.domain ? `domain:${s.domain}`
       : s.school ? `school:${s.school}` : s.domain ? `domain:${s.domain}` : '';
@@ -30,7 +31,7 @@ export class SpellSchools {
     return [...ids ?? []].reverse().map(id => SpellSchools.emblem(id)).find(Boolean);
   }
   private static map(): Map<string, string> {
-    SpellSchools.ways ??= new Map(Object.entries(Canon.traits).flatMap(([id, t]) => {
+    SpellSchools.ways ??= new Map(Object.entries(Traits.table()).flatMap(([id, t]) => {
       const a = t.spellAccess;
       return a?.domain ? [[`domain:${a.domain}`, id]] : a?.school && a.school !== 'all' ? [[`school:${a.school}`, id]] : [];
     }));
