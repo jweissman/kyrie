@@ -6,15 +6,22 @@ source that rules it; a dated source is history, kept as it was said, and this p
 that bind every change are in [AGENTS.md](../../AGENTS.md) and are not repeated here, only named where an area turns on
 them. Where this page and a dated source differ, the newer source governs and this page is corrected.
 
-**No item is marked active yet: the choice of the two is the owner's.** The candidates are marked *candidate*; the
-lead's recommendation is the first two (§1 and §2), the order the owner gave on 1 and 2 December.
+**Active, the owner's choice (3 December, after an external review: "the project is in greater danger from too many
+simultaneous fronts"):**
 
-| | Candidate for active | Why now |
+| | Active | What it covers now |
 |---|---|---|
-| 1 | The baseline experience repaired (§1) | The owner, 2 December: "Do not allow the broader ambitions to delay the immediate repairs." |
-| 2 | Boredom and the economy of the reference loop (§2) | The owner, 1 December: first in the order of priority, ahead of content and aesthetics. |
-| 3 | Kyr's binding authority, the audit's first step (§5) | The language audit, 2 December: the path's first four items, binding first. |
-| 4 | The start seam (§6) | The critical path, 30 November: gate 1 after the instruments. |
+| 1 | The baseline experience repaired (§1) | The gold continuous to its destination (OR-7350 to OR-7352); the four promoted rows by obligation, not by score (OR-7260); the action and attention lifecycle (OR-7200, OR-7201); the opening read before it goes |
+| 2 | Boredom and the economy of the reference loop (§2) | A return that changes what the player wants and can buy (OR-7354); the first dungeon varied by seed, not known by rote (OR-7353); flight that costs by degrees and companions lost alive (OR-7340, OR-7341) |
+
+Everything else on this page is next or held, and is not commissioned while these two are active. One instruments slot
+serves them: performance where the player waits (the fight's forecast prepared before the fight, OR-7320; the first
+way; then the drawn world). Held by this choice (3 December): the script lift and its language work, the prose pass,
+the Deem mission, the music experiment, the persona's wiring, the move of data/, package separation and OR-7212.
+
+**Cold play's cadence:** one round with a stated player type; its friction filed and deduplicated; the slice's P1s from
+it closed and its cheap P2s mended on the same pages; the same routes replayed as lower-order tests; only then a fresh
+player type. No broad round while the last round's P1s are open.
 
 The tie-breaker for every choice is the doctrine ([DOCTRINE.md](DOCTRINE.md)): does this help the player forget the
 interface and become interested in what happens next? The question that governs the product is in
@@ -22,7 +29,7 @@ interface and become interested in what happens next? The question that governs 
 
 ## 1. The baseline experience and the grammar of the interface
 
-- **next · candidate** The immediate repairs: the title's ways in smaller and composed; the menu's rhythm from
+- **active** The immediate repairs: the title's ways in smaller and composed; the menu's rhythm from
   attention to commitment; the sky instrument's zoom, placement and focus; the class page's layout and material; the
   fight's portraits restored and its rows never over the foes' cards, in the app's own value family. Rows OR-7180 to
   OR-7192, OR-7163, OR-7164. Sources: [the grammar of the interface, 2 December](direction-2026-12-02-grammar.md) §1
@@ -45,7 +52,7 @@ The flagship is the reference game ([25 November](direction-2026-11-25-reference
 woods, one deep. Its question is the fifth expedition. The order of priority (the owner, 1 December, after play):
 boredom and the economy; then content, depth and variation; then aesthetics and playfeel.
 
-- **next · candidate** The economy of the reference loop: what a return gives the player to want.
+- **active** The economy of the reference loop: what a return gives the player to want.
   [The economy, 1 December](economy-1201.md).
 - **next** Spent rows: what is done, seen or exhausted is grey and never among the four; tried things rest about five
   world days. The owner, 1 December; wanted in [scene-acts.feature](../features/I-play/scene-acts.feature).
