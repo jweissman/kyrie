@@ -255,6 +255,8 @@
     "test/fight-told-once.test.ts": 12270,
     "test/fighting-objects.test.ts": 354,
     "test/fighting-odds.test.ts": 504,
+    "test/first-deep-held.test.ts": 27310,
+    "test/first-deep-varies.test.ts": 1353,
     "test/first-goal.test.ts": 132473,
     "test/first-spells-chosen.test.ts": 959,
     "test/first-spells.test.ts": 1217,

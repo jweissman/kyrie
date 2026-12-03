@@ -25,6 +25,7 @@ import { RegionWoods } from './region-woods';
 import { WoodsCounsel } from './deep/woods-counsel';
 import { RegionWeather } from './region-weather';
 import { TownTally } from './town-tally';
+import { FirstDeep } from './deep/first-deep';
 
 // What lies under the town the company begins in: an adventure a step from its door, with no journey to make first
 // (the owner, 1 November: "we shouldn't have to explore to start an adventuring loop"). What it is, the rooms, the
@@ -140,10 +141,12 @@ export class RegionUndertown {
   // dead, its treasure and its way out (the owner, 2 November: the catacombs beneath the church at least four levels
   // deep, more fights and treasure than can be carried out in one go).
   // What the town is built over: the barrow's purpose, or, where the country's own deep work is a barrow, the next of
-  // the deep purposes it is not.
+  // the deep purposes it is not. Under the old woods beside the reference game's town, drawn from the repertoire by
+  // the world's seed (FirstDeep, OR-7353).
   static art(region: Region): string {
     const taken = region.sites.find(x => x.work?.deep)?.work?.art;
-    return ['bone', ...DeepPurposes.order].find(a => a !== taken)!;
+    return ReferenceSettlement.of(region) ? FirstDeep.art(region, taken)
+      : ['bone', ...DeepPurposes.order].find(a => a !== taken)!;
   }
   // The makers of what the town is built over (or the woods beside it are), as the country's history has them.
   static makers(region: Region): NonNullable<Region['history']>['makers'][number] {
@@ -185,7 +188,10 @@ export class RegionUndertown {
     // lies within the town, under it, so that going down into it is going in, not a journey across the country.
     const deep = DeepSites.lines(region, site, { purpose, values, rivals: false, buried: s.name, wooded })
       .filter(l => !(taken && /^\s*Measure deepWater/.test(ModuleSource.text([l])[0]!)));
-    return [...wooded ? RegionWoods.lines(s, { w, site: site.name, old,
+    // Under the woods, the way up to the stones drawn for the world, and the deep's second door off it (its vent).
+    const beside = this.besideDeep(region, site, { purpose, wooded });
+    return [...wooded ? RegionWoods.lines(s, { w, site: site.name, old, approach: FirstDeep.approach(region),
+      ...beside.vent && purpose.woods ? { vent: beside.vent, words: purpose.woods } : {},
       ...region.calendar ? { sky: RegionWeather.kinds(region, region.calendar) } : {} })
       : this.vaulted(s, { w, site: site.name }),
       // The measures every deep site declares are the country's already when it has one of its own.
@@ -193,7 +199,7 @@ export class RegionUndertown {
       // What the shrine-keeper can say of each depth below the first, once the company has been above it.
       ...wooded ? WoodsCounsel.lines({ t, w, priest: `${t}_priest` }, ModuleSource.text(deep), x => DeepSites.defenses(x))
         : [],
-      ...this.below(region, s, { w, site: site.name, deep: this.besideDeep(region, site, { purpose, wooded }) }),
+      ...this.below(region, s, { w, site: site.name, deep: beside }),
       ...this.tally(region, s, { site, deep, purpose, wooded })];
   }
   // The town's tally-board and its Company: work that always pays, all of it down in the deep (TownTally).

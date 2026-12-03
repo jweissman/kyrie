@@ -170,7 +170,15 @@ export interface DeepPurpose {
   // at each depth.
   // The earlier party's camp, the first found, and the same party's further down (later), with each level's notebook.
   camp: { scene: string; later?: string; journal: string[] };
+  // How it is met and told of where it lies under the old woods beside the reference game's town (RegionWoods,
+  // ReferenceOrigins; OR-7353): the ground at the fallen stones over its stair ({old}, its makers); its second door,
+  // the vent's head in the woods (its name, scene, the sign of it and the fact of it, the way down it); and what a
+  // life's reason says of it: its prize (short, the word, where it lies), the shrine-keeper's reading of the brothers'
+  // copies, and what pays a debt.
+  woods?: DeepWoods;
 }
+export interface DeepWoods { mound: string; top: string; topscene: string; topsign: string; topknown: string;
+  slip: string; story: string; short: string; word: string; sought: string; shrine: string; owed: string }
 
 // The deep sites a region's first makers may have left, one for each art that has one
 // (data/generation/deep/<art>.json): the Delvers' mine, the Barrow-Kin's king-barrow, the Water-Wardens' cisterns,

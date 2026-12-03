@@ -5,6 +5,9 @@ import { SettlementWriter } from './settlement-writer';
 import tables from '../../data/origins/tables.json';
 import text from '../../data/origins/reference.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
+import { DeepPurposes } from './deep/deep-purposes';
+import { FirstDeep } from './deep/first-deep';
+import { RegionWoods } from './region-woods';
 import type { OriginBound } from './origins';
 import type { Region, Settlement } from './region-writer';
 
@@ -44,10 +47,19 @@ export class ReferenceOrigins {
   // and of where it is, and the deer-path to the stones known, so that the aim is on the map as far as the stones.
   // at: where what the life looks for lies (the stones themselves, where the way down is found by searching, or the
   // stair below them); door: the way down between the stones known too (told by the shrine-keeper, who knows it).
-  static down(s: Settlement, at: 'stones' | 'stair', door = false): Record<'delving' | 'named' | 'found', [string, string]> {
-    const t = s.id, w = `${t}_ud`;
-    return { delving: [`region.${at === 'stones' ? `${t}_wood_stones` : w}`, 'place'], named: [`region.${w}_named`, 'fact'],
-      found: [`region.${t}_wood_${door ? 'door' : 'stones_known'}`, 'fact'] };
+  // at 'top': the deep's second door, its vent's head in the woods, where the lost sister went in (OR-7353), and its
+  // way known.
+  static down(s: Settlement, at: 'stones' | 'stair' | 'top', door = false): Record<'delving' | 'named' | 'found', [string, string]> {
+    const t = s.id, w = `${t}_ud`, place = { stones: `${t}_wood_stones`, stair: w, top: `${t}_wood_top` }[at];
+    return { delving: [`region.${place}`, 'place'], named: [`region.${w}_named`, 'fact'],
+      found: [`region.${t}_wood_${at === 'top' ? 'top_known' : door ? 'door' : 'stones_known'}`, 'fact'] };
+  }
+  // What the life's reason says of the deep the world drew (DeepPurpose.woods, OR-7353): its prize, the shrine-keeper's
+  // reading, what pays a debt; and the way up through the woods to it (RegionWoods.said).
+  static told(region: Region): Record<string, string> {
+    const words = DeepPurposes.of(RegionUndertown.art(region))?.woods ?? DeepPurposes.of('bone')!.woods!;
+    const { story, short, word, sought, shrine, owed } = words;
+    return { story, short, word, sought, shrine, owed, route: RegionWoods.said(FirstDeep.approach(region)).route ?? '' };
   }
   // Where it is, said after its name: not "the barrow under the old woods, out in the old woods above" a town.
   static where(region: Region, s: Settlement): string {
@@ -55,17 +67,25 @@ export class ReferenceOrigins {
   }
   private static delve(region: Region, s: Settlement, by: Arrive, lost: boolean): OriginBound {
     const { start, approach } = by.arriving(region, s);
-    // The map marks the stones; her letter, the place she went down to.
+    // The map marks the stones over the stair; her letter, the other door she went in by, the deep's vent's head in
+    // the woods (OR-7353: the two had walked the same way to the same stair). Where the deep has no vent, the stones.
     const work = lost ? RegionUndertown.called(region, s) : 'the fallen stones';
-    return { values: { ...by.approach(region, s), work, where: this.where(region, s), then: this.then(lost) }, start,
-      imports: { approach, ...this.down(s, 'stones'), story: [`region.${s.id}_ud_story`, 'fact'],
+    const top = lost && this.door(region);
+    return { values: { ...by.approach(region, s), work, where: this.where(region, s), then: this.then(region, lost) },
+      start, imports: { approach, ...this.down(s, top ? 'top' : 'stones'), story: [`region.${s.id}_ud_story`, 'fact'],
         ...lost ? { keeper: [`region.${s.id}_innkeeper`, 'group'] as [string, string] } : {} } };
   }
   // What a reason's find opens in the reference country (OR-1505: a find decomposed into understanding, not an end):
   // the dead man's box holds his note of what lies with the old king, the sister's pin her mark and what she went
   // down for; either way the story of the crown is known, and the aim to bring it up (the deep's own) is held.
-  private static then(lost: boolean): string {
-    return KyrTemplates.written(this.template, lost ? 'pin' : 'cache', {});
+  private static then(region: Region, lost: boolean): string {
+    return KyrTemplates.written(this.template, lost ? 'pin' : 'cache', this.told(region));
+  }
+  // Whether the deep under the woods has its second door (the woods' `top`: a vent, and its words).
+  private static door(region: Region): boolean {
+    const purpose = DeepPurposes.of(RegionUndertown.art(region));
+    return !!purpose?.woods && !!purpose.mechanisms.vent && purpose.levels.some(l => [...l.spine, ...(l.branches ?? [])
+      .flatMap(b => b.roles)].includes('vent'));
   }
   // The brothers want the makers' marks at the door under the stones copied, which the shrine-keeper shows the way to.
   private static order(region: Region, s: Settlement, by: Arrive): OriginBound {
@@ -73,7 +93,7 @@ export class ReferenceOrigins {
     const cult = RegionFaith.cults(region)[region.settlements.indexOf(s)]!;
     // The copies shown, the shrine-keeper reads in them what the makers feared below (OR-1505), and the way to the
     // stones is told with the letter (OR-1972).
-    const then = KyrTemplates.written(this.template, 'order', {});
+    const then = KyrTemplates.written(this.template, 'order', this.told(region));
     return { values: { ...by.approach(region, s), work: RegionUndertown.called(region, s), cult: cult.name,
       where: this.where(region, s), priestly: SettlementWriter.called(region, s), then }, start: { place: holy },
     imports: { shrine: [`region.${holy}`, 'place'], priest: [`region.${s.id}_priest`, 'group'], ...this.down(s, 'stair', true),
@@ -85,7 +105,7 @@ export class ReferenceOrigins {
   private static debt(region: Region, s: Settlement, by: Arrive): OriginBound {
     // A life of the town knows the house the woods' trade comes in at, and the way to it (OR-2036's walk of every
     // origin); between, the woods' own aims lead, to the shrine-keeper (RegionWoods).
-    const out = KyrTemplates.written(this.template, 'debt', {});
+    const out = KyrTemplates.written(this.template, 'debt', this.told(region));
     return { values: { ...by.approach(region, s), merchant: s.merchant, after: '', out,
       lost: (tables.lost as Record<string, string>)[s.trade] ?? 'a cartload of goods' },
     start: { place: `${s.id}_shop` }, imports: { shop: [`region.${s.id}_shop`, 'place'],
