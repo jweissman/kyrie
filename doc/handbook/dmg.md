@@ -1782,7 +1782,7 @@ The kind of work the company has done (its backgrounds' families): what those wh
 
 *Kyr · kind; relation(group, surface)* · `rule:world_core.surface`
 
-What of the game's own surfaces the company has earned (compactification, the owner, 26 November: "surfaces are earned"): each lens, the map, the encyclopedia and the journal, shown to every client once earned and kept after. The engine writes it (CreatureFacts), never a module, and only by a find (the owner's playtest of 27 November: level alone earns nothing): the map once one of the company carries a map of the land, or has come to the third level (the owner, 2 December: "l. 3 should probably just come with one"); the encyclopedia once it has stood in a library; the journal once one of it has done the work of learning (a scholar, a scribe). No find grants a lens yet, so none is earned.
+What of the game's own surfaces the company has earned (compactification, the owner, 26 November: "surfaces are earned"): each lens, the map, the encyclopedia and the journal, shown to every client once earned and kept after. The engine writes it (CreatureFacts), never a module, and only by a find (the owner's playtest of 27 November: level alone earns nothing): the map once one of the company carries a map of the land, or has come to the third level (the owner, 2 December: "l. 3 should probably just come with one"); the encyclopedia once it has stood in a library; the journal once one of it has done the work of learning (a scholar, a scribe); the figures (the numbers behind the character page's words) once act I is over. No find grants a lens yet, so none is earned.
 
 #### library
 
