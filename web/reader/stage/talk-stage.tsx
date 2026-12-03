@@ -97,10 +97,12 @@ export class TalkStage {
             {/* The way out, always in view at the foot (round 5: under the fade at a long counter, half there): Back
                 from trading, which is the way out while trading; else taking your leave, the last of the four. */}
             <ol className="leave replies">
+              {/* Each marked by the engine's question as the Spectrum's are (TalkQuestion.marks: Back by what is to be said
+                  beside the trade, the leave by the aim's step beyond the talk, OR-7363), never neutral by the page. */}
               {q.trading && back ? <li><ChoiceRow.Button data={{ action: 'trade-back' }} onClick={() => app.choose(back)}
-                plain="neutral" label="Back" /></li>
+                {...ChoiceRow.mark(Fold.mark(drawn(back), gilded))} label="Back" /></li>
                 : <li><ChoiceRow.Act choice={talk.leave} draw={draw} number={a + q.shown.length + 1}
-                  plain="neutral" label={talk.leave.label} /></li>}
+                  {...ChoiceRow.mark(Fold.mark(drawn(talk.leave), gilded))} label={talk.leave.label} /></li>}
               {/* The page turned last, below the acts, which run 1 to 4 without a gap (M22's review: 1, 2, 3, the
                   pager, 4). */}
               {/* Marked by the fold of what it turns to (AT-07 §5 step 3): Trade's services, and the topics not in view. */}
