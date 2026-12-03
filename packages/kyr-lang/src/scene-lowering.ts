@@ -4,6 +4,7 @@ import { ScenePages, type PageWhere } from './scene-pages';
 import { SceneScript } from './scene-script';
 import { SceneMap, type SceneLine } from './scene-map';
 import type { Beat, Seam, SceneFile } from './scene-types';
+import { Wikilinks, type WikiIndex } from './wikilinks';
 
 // The scene script lowered to World Kyr (OR-5630; doc/design/direction-2026-12-01-authoring.md): every .scene file of
 // a module read at once (its cast and sets are the module's), each lowered to a Module of World Kyr, page by page
@@ -19,8 +20,12 @@ export interface SceneCounts { files: number; lines: number; fences: number; fen
 export interface SceneLowered { modules: LoweredScene[]; seams: Seam[]; counts: SceneCounts;
   origins: Record<string, { file: string; line: number }> }
 export class SceneLowering {
-  static lower(texts: readonly SceneText[], phrases: MercyPhrases): SceneLowered {
-    try { return this.lowered(texts, phrases); } catch (error) {
+  // A wikilink in a line (`[[label|Entry]]`) is resolved against the encyclopedia's names (links), before anything is
+  // read, and fails the module at its line where the encyclopedia holds no such entry, or none is given.
+  static lower(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex): SceneLowered {
+    try {
+      return this.lowered(texts.map(t => ({ ...t, text: Wikilinks.lines(t.text, links, t.file) })), phrases);
+    } catch (error) {
       if (!(error instanceof Error)) { throw error; }
       const said = SceneMap.column(error.message, texts);
       throw said === error.message ? error : new Error(said, { cause: error });
@@ -59,8 +64,8 @@ export class SceneLowering {
     at.counts.fences++; at.counts.fenceLines += b.lines;
   }
   // The lowered text of each file, failing where a line cannot be lowered (an act no phrase reads).
-  static texts(texts: readonly SceneText[], phrases: MercyPhrases): LoweredScene[] {
-    const lowered = this.lower(texts, phrases), errors = lowered.seams.filter(s => s.error);
+  static texts(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex): LoweredScene[] {
+    const lowered = this.lower(texts, phrases, links), errors = lowered.seams.filter(s => s.error);
     if (errors.length) {
       throw new Error(errors.map(s => `${s.file}:${s.line}: ${s.text} is no act: wants ${s.wants}`).join('\n'));
     }

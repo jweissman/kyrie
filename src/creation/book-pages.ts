@@ -22,11 +22,14 @@ export class BookPages {
   static at(id: string): string { return `calling:${id}`; }
   static readonly heading = 'The Encyclopedia of Imbar';
   // The four, in the owner's order, each by its words and what it is for; the callings' card opens their pages here.
-  private static readonly chapters: [string, string, string][] = [
-    ['wonders', 'Wonders', 'The things of power found in Imbar, worn and wielded, and the wands and scrolls spent in the using.'],
-    ['peoples', 'Ancestries', 'Who lives in Imbar, and what each people is like to be born among.'],
-    ['callings', 'Callings', 'What a person is trained to: each calling\'s statbox and levels, and who takes it up.'],
-    ['perks', 'Perks', 'The gift a life begins with, and the feats a calling offers as it goes on.']];
+  // Each by its part's drawn emblem (EncyclopediaParts: the ontology's wonder, life, calling and perk; OR-7171).
+  private static readonly chapters: [string, string, string, string][] = [
+    ['wonders', 'Wonders', 'The things of power found in Imbar, worn and wielded, and the wands and scrolls spent in the using.',
+      'ontology:wonder'],
+    ['peoples', 'Ancestries', 'Who lives in Imbar, and what each people is like to be born among.', 'ontology:life'],
+    ['callings', 'Callings', 'What a person is trained to: each calling\'s statbox and levels, and who takes it up.',
+      'ontology:calling'],
+    ['perks', 'Perks', 'The gift a life begins with, and the feats a calling offers as it goes on.', 'ontology:perk']];
   static page(at: string, catalog: Catalog | undefined, now: Settings): EnginePage {
     const hints = { backdrop: 'dark' as const, theme: OpeningPages.theme(now) ?? 'folio' as const };
     const callings = catalog?.callings ?? [];
@@ -39,7 +42,8 @@ export class BookPages {
   }
   // The four cards, then the rest of the book (apart), and back to the title.
   private static cards(callings: Catalog['callings']): Omit<EnginePage, 'hints'> {
-    const rows: PageRow[] = BookPages.chapters.map(([id, label, say]) => ({ id, label, say, group: 'Where to begin',
+    const rows: PageRow[] = BookPages.chapters.map(([id, label, say, emblem]) => ({ id, label, say, emblem,
+      group: 'Where to begin',
       ...id === BookPages.callings ? { act: { kind: 'book', at: BookPages.callings } as const,
         ...callings.length ? { aside: `${callings.length} callings` } : {}, figures: callings.flatMap(c => c.figure ? [c.figure] : []) }
         : { act: { kind: 'read', href: `encyclopedia/${id}.html` } as const, said: `${label}, opens apart` } }));

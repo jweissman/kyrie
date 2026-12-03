@@ -1,3 +1,5 @@
+import { Wikilinks } from 'kyr-lang';
+
 // The page is set as a book is: quotation marks and apostrophes curled the way a compositor would set them (‘ ’ “ ”),
 // whatever the author typed. A mark that opens a quotation follows the start of a line, a space, an opening bracket
 // or dash, or another opening mark; any other is a closing mark or an apostrophe. A word that has lost its head ('em,
@@ -11,7 +13,13 @@ export class Typography {
   // A word set in italics as the author marked it, *so*: the runs of a text, each said plainly or stressed. The page
   // sets a stressed run in italics, and a plain client gives its words alone: "*habit*" had been shown as typed, its
   // stars and all (round 12, B: T24-19). A lone star is no mark, and is left as it is.
-  static spans(text: string): { text: string; stressed?: true }[] {
+  // A wikilink (`[[label|id]]`, resolved as its script was lowered: Wikilinks) is a run of its own, its label and the
+  // entry it opens; a plain client gives its label alone.
+  static spans(text: string): { text: string; stressed?: true; link?: string }[] {
+    if (!Wikilinks.has(text)) { return this.stressed(text); }
+    return Wikilinks.spans(text).flatMap(s => s.link ? [{ text: s.text, link: s.link }] : this.stressed(s.text));
+  }
+  private static stressed(text: string): { text: string; stressed?: true }[] {
     const out: { text: string; stressed?: true }[] = [];
     let at = 0;
     for (const m of text.matchAll(Typography.stress)) {
@@ -22,7 +30,7 @@ export class Typography {
     if (at < text.length || !out.length) { out.push({ text: text.slice(at) }); }
     return out;
   }
-  static plain(text: string): string { return text.replace(Typography.stress, '$1'); }
+  static plain(text: string): string { return Wikilinks.plain(text).replace(Typography.stress, '$1'); }
   private static readonly stress = /\*([^*\s](?:[^*]*[^*\s])?)\*/g;
   // Never a raw asterisk on a page: where a surface does not set stress apart (spans), the marks are dropped and the
   // word stays (CO-10: "*habit*" in the Story, "*written*" in a companion's talk).

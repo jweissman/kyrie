@@ -9,6 +9,7 @@ import { PageActs } from './page-acts';
 import { PressGuard } from './press-guard';
 import { Figures } from './creation/figures';
 import { CreationCards } from './creation/creation-cards';
+import { DrawnEmblems } from '../../src/presentation/drawn-emblems';
 
 // The encyclopedia's own pages in the frame (BookPages, OR-2514), opened from the title's quiet book link: a page of
 // the backstage's folio, as Options is, every part of it the engine's. Its four cards held up where the engine says its
@@ -43,10 +44,12 @@ export class BookPage {
         <ul className="rows">{rows.map(row => <li key={row.id}>{BookPage.row(app, page, row)}</li>)}</ul>
       </>} />;
   }
-  // A card of the four: its words, the figures it holds up, what it is for and how many (the callings'), sending its
+  // A card of the four: its category's drawn emblem, its words, the figures it holds up, what it is for and how many (the callings'), sending its
   // act; a chapter of the encyclopedia apart as a link that says so.
   private static card(app: ReaderApp, row: PageRow) {
+    const emblem = DrawnEmblems.of(row.emblem);
     const inside = <>
+      {emblem && <img className="book-card-emblem" src={emblem.src} alt="" data-emblem={emblem.id} />}
       <h2>{Typography.curl(row.label)}</h2>
       {row.figures?.length ? <span className="book-card-figures" aria-hidden="true">{row.figures.map(f =>
         <Figures.View key={f.at} figure={f} size="icon" apart="card" />)}</span> : null}

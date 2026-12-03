@@ -9,18 +9,29 @@ import { SpellSchools } from '../presentation/spell-schools';
 import { StatBlock } from './stat-block';
 import { CallingPage } from './calling-page';
 import { FigureMark } from '../presentation/figure-mark';
+import { EncyclopediaContents } from './encyclopedia-contents';
+import { EncyclopediaWords } from './encyclopedia-words';
+import { EncyclopediaParts } from './encyclopedia-parts';
+import { DrawnEmblems } from '../presentation/drawn-emblems';
+import animals from '../../data/paintings/animals.json';
 
 // The Encyclopedia as pages of a book in parchment and ink (see css): a title page of chapters and a search over every
 // entry, and a page for each chapter, its contents beside it, each entry a short article with what it is, what it is
 // like, what it does in play, and where to read on.
 export class EncyclopediaHtml {
   private readonly where: ReturnType<Encyclopedia['where']>;
-  constructor(readonly book: Encyclopedia) { this.where = book.where(); }
+  private readonly contents: EncyclopediaContents;
+  constructor(readonly book: Encyclopedia) {
+    this.where = book.where(); this.contents = new EncyclopediaContents(book.chapters);
+  }
   static readonly title = 'The Encyclopedia of Imbar';
+  // The plates laid on a deeper ground by their sheet (data/paintings/animals.json, ground: deep), keyed by it.
+  private static readonly deep = new Set(animals.portraits.filter(p => (p as { ground?: string }).ground === 'deep')
+    .map(p => p.file.replace(/^paintings\//, '').replace(/\.webp$/, '')));
   private static esc(s: string): string { return HandbookHtml.esc(s); }
   private link(id: string): string {
     const w = this.where.get(id);
-    return w ? `<a href="${w.chapter}.html#${HandbookHtml.anchor(id)}">${EncyclopediaHtml.emblem(id, 'emblem inline')}${
+    return w ? `<a href="${w.chapter}.html#${HandbookHtml.anchor(id)}">${EncyclopediaHtml.named(id, 'emblem inline')}${
       EncyclopediaHtml.esc(w.title)}</a>` : '';
   }
   // A page of the book by its tab on the table, the open one marked as the Book's are.
@@ -44,14 +55,13 @@ export class EncyclopediaHtml {
   // The four chapters the book opens on, by their cards (the owner, 29 November: "a nice entrypoint into it which
   // gives you clear entrypoints. Four big cards: wonders, ancestries, classes, perks"; OR-2514).
   static readonly four = ['wonders', 'peoples', 'callings', 'perks'];
-  // The title page: what the book is, its four big cards, a search over everything in it, and the rest of its
-  // chapters, ruled under them. The callings' card shows their figures (FigureMark, at its icon size).
+  // The title page, a composed contents (doc/design/encyclopedia-architecture.md): what the book is, its four big cards
+  // each by its part's emblem, a search over everything in it, and then the whole book's contents, every part by its
+  // emblem, every chapter and every heading and group in it.
   landing(): string {
     const index = [...this.where].map(([id, w]) => [w.title, w.kind ?? '', `${w.chapter}.html#${HandbookHtml.anchor(id)}`]);
     const four = EncyclopediaHtml.four.flatMap(id => this.book.chapters.filter(c => c.id === id))
-      .map(c => this.card(c, true));
-    const cards = this.book.chapters.filter(c => !EncyclopediaHtml.four.includes(c.id)).map(c => this.card(c, false))
-      .join('');
+      .map(c => this.card(c));
     const body = '<main class="landing"><p class="over">A reference for travellers</p>'
       + `<h1>${EncyclopediaHtml.title}</h1><nav class="four" aria-label="Where to begin">${four.join('')}</nav>`
       + '<p class="lede">Imbar is old, and full of people who were there before you: '
@@ -59,14 +69,15 @@ export class EncyclopediaHtml {
       + 'is known of its peoples and callings, its magic, its creatures and the countries spoken of at its inns. What '
       + 'your own protagonist knows is in their notes; this is what anyone might read.</p>'
       + '<input type="search" id="find-all" placeholder="Look something up" aria-label="Look something up">'
-      + `<ol id="found" hidden></ol><p class="over rest">The rest of the book</p><div class="cards">${cards}</div>`
+      + `<ol id="found" hidden></ol>${this.contents.landing(c => EncyclopediaHtml.count(c.sections))}`
       + `<script type="application/json" id="index">${JSON.stringify(index).replace(/</g, '\\u003c')}</script></main>`;
     return this.page(EncyclopediaHtml.title, body);
   }
-  // A chapter's card: its title, its lede and how many entries it has; big, one of the four.
-  private card(c: Chapter, big: boolean): string {
-    return `<a class="card${big ? ' big' : ''}" href="${c.id}.html" data-chapter="${c.id}"><h2>${
-      EncyclopediaHtml.esc(c.title)}</h2>${big && c.id === 'callings' ? this.figures(c) : ''}${
+  // A chapter's card, one of the four: its part's emblem, its title, its lede and how many entries it has.
+  private card(c: Chapter): string {
+    const part = EncyclopediaParts.part(c.id);
+    return `<a class="card big" href="${c.id}.html" data-chapter="${c.id}">${DrawnEmblems.html(part?.emblem, '../',
+      'card-emblem')}<h2>${EncyclopediaHtml.esc(c.title)}</h2>${c.id === 'callings' ? this.figures(c) : ''}${
       c.lede.map(p => `<p>${EncyclopediaHtml.esc(p)}</p>`).join('')}<span class="n">${
       EncyclopediaHtml.count(c.sections)} entries</span></a>`;
   }
@@ -77,19 +88,19 @@ export class EncyclopediaHtml {
       { size: 'icon', root: '../', apart: 'card' })).join('')}</span>`;
   }
   chapter(c: Chapter): string {
-    const contents = c.sections.map(s => `<li><a href="#${HandbookHtml.anchor(s.id)}">${EncyclopediaHtml.esc(s.title)}</a>`
-      + `${s.sections?.length && s.sections.length < 20 ? `<ol>${s.sections.map(x => `<li><a href="#${
-        HandbookHtml.anchor(x.id)}">${EncyclopediaHtml.esc(x.title)}</a></li>`).join('')}</ol>` : ''}</li>`).join('');
     const body = `<div class="layout"><aside class="toc"><input type="search" id="find" placeholder="Search ${
-      EncyclopediaHtml.esc(c.title.toLowerCase())}" aria-label="Search"><nav><ol>${contents}</ol></nav></aside>`
-      + `<main id="book"><h1>${EncyclopediaHtml.esc(c.title)}</h1>${c.lede.map(p => `<p class="lede">${
-        EncyclopediaHtml.esc(p)}</p>`).join('')}${c.sections.map(s => this.section(s, 2)).join('')}`
+      EncyclopediaHtml.esc(c.title.toLowerCase())}" aria-label="Search"><nav aria-label="Contents">${this.contents.toc(c)}`
+      + `</nav></aside><main id="book">${EncyclopediaContents.over(c)}<h1>${EncyclopediaHtml.esc(c.title)}</h1>${
+        c.lede.map(p => `<p class="lede">${EncyclopediaHtml.esc(p)}</p>`).join('')}${
+        c.sections.map(s => this.section(s, 2)).join('')}`
       + '<p id="nothing" hidden>Nothing here by that name.</p></main></div>';
     return this.page(`${c.title} · ${EncyclopediaHtml.title}`, body, c.id);
   }
+  // A section headed by its category's emblem (OR-7171).
   private section(s: Section, depth: number): string {
     const h = `h${Math.min(depth, 4)}`;
-    return `<section id="${HandbookHtml.anchor(s.id)}" class="sec"><${h}>${EncyclopediaHtml.esc(s.title)}</${h}>`
+    return `<section id="${HandbookHtml.anchor(s.id)}" class="sec"><${h}>${EncyclopediaContents.mark(s.category)}${
+      EncyclopediaHtml.esc(s.title)}</${h}>`
       + (s.intro ?? []).map(p => `<p class="intro">${EncyclopediaHtml.esc(p)}</p>`).join('')
       + (s.table ? this.table(s.table) : '') + (s.entries?.length ? `<div class="entries${
         s.entries.some(e => e.levels) ? ' pages' : ''}">${
@@ -98,7 +109,8 @@ export class EncyclopediaHtml {
   }
   private table(t: Table): string {
     const rows = t.rows.map((r, i) => `<tr class="item"${t.ids?.[i] ? ` id="${HandbookHtml.anchor(t.ids[i]!)}"` : ''}>`
-      + r.map(c => `<td>${EncyclopediaHtml.esc(c)}</td>`).join('') + '</tr>').join('');
+      + r.map((c, j) => `<td>${j ? '' : EncyclopediaContents.mark(t.categories?.[i])}${EncyclopediaHtml.esc(c)}</td>`)
+        .join('') + '</tr>').join('');
     return `<div class="scroll"><table><thead><tr>${t.head.map(h => `<th>${EncyclopediaHtml.esc(h)}</th>`).join('')}`
       + `</tr></thead><tbody>${rows}</tbody></table></div>`;
   }
@@ -110,24 +122,45 @@ export class EncyclopediaHtml {
       ?? (spell && SpellSchools.emblem(spell));
     return of ? Emblems.svg(of, className) : '';
   }
+  // An entry's kind line: its category's emblem and word, a link to the group it heads, then what the book says it is
+  // ("[beast] Beast · large"; OR-7171).
+  private kind(e: Entry): string {
+    const d = DrawnEmblems.of(e.category), href = this.contents.group(e.category);
+    if (!d) { return e.kind ? `<p class="kind">${EncyclopediaHtml.esc(e.kind)}</p>` : ''; }
+    const word = `${EncyclopediaContents.mark(d.id)}${EncyclopediaHtml.esc(d.word)}`;
+    const said = e.kind && e.kind.toLowerCase() !== d.word.toLowerCase() ? ` · ${EncyclopediaHtml.esc(e.kind)}` : '';
+    return `<p class="kind">${href ? `<a href="${href}">${word}</a>` : word}${said}</p>`;
+  }
+  // A mark by a name: the owner's drawn emblem where one stands for it (a calling's), where there is room for it, else
+  // its line glyph (OR-7175: the drawing wins wherever it has room; the glyph stays where a mark must be tiny, the
+  // rail's and the Spectrum's).
+  private static named(id: string, className?: string): string {
+    const calling = /^class:(.+)$/.exec(id)?.[1], drawn = calling ? DrawnEmblems.of(`callings:${calling}`) : undefined;
+    return drawn ? EncyclopediaContents.mark(drawn.id)
+      : EncyclopediaHtml.emblem(id, className);
+  }
   private entry(e: Entry): string {
     const see = [...new Set(e.refs ?? [])].filter(id => id !== e.id).map(id => this.link(id)).filter(Boolean);
     const also = see.length ? `<p class="see"><span class="label">See also</span> ${see.join(', ')}</p>` : '';
     // A calling's, a page deep (OR-2513).
-    if (e.levels) { return CallingPage.html(e, EncyclopediaHtml.esc, also, HandbookHtml.anchor(e.id)); }
-    return `<article class="item entry" id="${HandbookHtml.anchor(e.id)}"><h3>${EncyclopediaHtml.emblem(e.id)}${
+    if (e.levels) {
+      // Its figure by its name (OR-2512), its drawn emblem on its kind line.
+      return CallingPage.html(e, EncyclopediaHtml.esc, { see: also, anchor: HandbookHtml.anchor(e.id),
+        kind: this.kind(e) });
+    }
+    return `<article class="item entry" id="${HandbookHtml.anchor(e.id)}"><h3>${EncyclopediaHtml.named(e.id)}${
       EncyclopediaHtml.esc(e.title)}</h3>`
       // A creature by its painting, as play shows it (the owner, 6 November: the bestiary and the menagerie).
-      + (e.painting ? `<img class="painting" src="../paintings/${EncyclopediaHtml.esc(e.painting)}.webp" alt="" loading="lazy">`
-        : '')
-      + (e.kind ? `<p class="kind">${EncyclopediaHtml.esc(e.kind)}</p>` : '')
-      + (e.text ?? []).map(p => `<p class="text">${EncyclopediaHtml.esc(p)}</p>`).join('')
+      + (e.painting ? `<img class="painting" src="../paintings/${EncyclopediaHtml.esc(e.painting)}.webp" alt="" loading="lazy"${
+        EncyclopediaHtml.deep.has(e.painting) ? ' data-ground="deep"' : ''}>` : '')
+      + this.kind(e)
+      + EncyclopediaWords.html(e.text ?? [], this.where, 'text')
       + (e.parts ?? []).map(([h, p]) => `<p class="text part"><b class="run-in">${EncyclopediaHtml.esc(h)}.</b> ${
-        EncyclopediaHtml.esc(p)}</p>`).join('')
+        EncyclopediaWords.inline(p, this.where)}</p>`).join('')
       + (StatBlock.html(e, EncyclopediaHtml.esc) ?? (e.facts?.length ? `<dl>${e.facts.map(([k, v]) => `<dt>${
         EncyclopediaHtml.esc(k)}</dt><dd>${EncyclopediaHtml.esc(v)}</dd>`).join('')}</dl>` : ''))
       + (e.rules?.length ? `<div class="rules"><p class="label">In play</p>${e.rules.map(r => `<p>${
-        EncyclopediaHtml.esc(r)}</p>`).join('')}</div>` : '')
+        EncyclopediaWords.inline(r, this.where)}</p>`).join('')}</div>` : '')
       + also + '</article>';
   }
   private static count(ss: Section[]): number {
@@ -150,7 +183,7 @@ export class EncyclopediaHtml {
 * { box-sizing: border-box; }
 body { color: var(--ink); font: 400 18px/1.6 var(--told); }
 a { color: var(--ink); text-decoration: none; }
-.see a, #found a { text-decoration: underline 1px var(--hair); text-underline-offset: 3px; }
+.see a, #found a, a.wikilink { text-decoration: underline 1px var(--hair); text-underline-offset: 3px; }
 .folio a:hover { text-decoration: underline 1px var(--ink); text-underline-offset: 3px; }
 .over, .label, .kind { font: 500 11.5px/1.3 var(--do); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
 /* A page's name on the paper as the Book's are (Notes, The story so far: folio.css). */
@@ -202,6 +235,7 @@ h3 { font: 600 19px/1.3 var(--told); margin: 0 0 4px; } h4 { font: 500 11.5px/1.
 .emblem { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--sepia); stroke-width: 1.4; stroke-linecap: round;
   stroke-linejoin: round; }
 ${StatBlock.css('var(--ink)')}
+${EncyclopediaContents.css}
 ${CallingPage.css}
 .entry .text { font-style: italic; margin: 8px 0; } .entry .text.part { font-style: normal; }
 /* What is read held to a measure (OR-5145: 45 to 75 characters a line), however wide the leaf. */

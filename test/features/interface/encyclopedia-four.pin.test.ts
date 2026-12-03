@@ -65,6 +65,9 @@ describe('Interface › The encyclopedia, brought back subtly', () => {
     const html = renderToStaticMarkup(createElement(BookPage.View, { app: app('four') }));
     const cards = [...html.matchAll(/class="book-card"[^>]*data-action="(\w+)"/g)].map(m => m[1]);
     expect(cards).toEqual(['wonders', 'peoples', 'callings', 'perks']);
+    // Each by its part's drawn emblem (the owner, 2 December: "only one of which has an image"; OR-7171).
+    expect([...html.matchAll(/<img class="book-card-emblem" src="paintings\/emblems\/ontology\/(\w+)\.webp"/g)]
+      .map(m => m[1])).toEqual(['wonder', 'life', 'calling', 'perk']);
     expect(html).toContain('data-theme="folio"');
     const zx = ZxPages.book(app('four', 'spectrum'));
     expect(zx.rows.map(r => r.id)).toEqual(page.rows.map(r => r.id));
