@@ -92,7 +92,7 @@ export class HealthPage {
   static why(m: RegExpExecArray): string {
     const [, a, b, c] = m, said = m.input;
     if (said.includes('verdict')) { return `the owner's play ${a}/10, ${c === 'with' ? 'a' : 'no'} fifth expedition`; }
-    if (said.includes('round,')) { return `${a} ${b}/100`; }
+    if (said.startsWith('the latest round')) { return `${a} ${b}/100`; }
     if (said.includes(' P0 ')) { return `${a} P0, ${b} P1 in the slice`; }
     if (said.includes('measures within')) { return `${a} of ${b} measures in band`; }
     if (said.includes('BRIEF')) { return `${a} of ${b} speed targets met`; }
