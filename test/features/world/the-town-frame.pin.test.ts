@@ -68,7 +68,8 @@ describe('the first town\'s frame', () => {
         '^Put the grave-goods back']);
       expect(walk.holds('region__s1_u_done', 'region__s1_u_pickers_job')).toBe(true);
       // Its experience the world's, and the Log's: no longer said in the flow (the owner, 29 November).
-      expect(walk.session.campaign.fighters[0]!.experience - before).toBe(150);
+      // A human leads, a Fast Learner: a tenth more than the job's 150 (FieldUse.learned).
+      expect(walk.session.campaign.fighters[0]!.experience - before).toBe(165);
       // Their young are gone from the charnel passage with them, and the way down to the undercroft is open.
       await walk.play(['charnel', 'undercroft|steps']);
       expect(walk.session.campaign.world.one('at', 'party')).toBe('region__s1_u_undercroft');
