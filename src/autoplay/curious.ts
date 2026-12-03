@@ -10,7 +10,8 @@ export interface Reach {
   // Those talked to who had nothing to say the first time, and those who never had.
   mute: Set<string>; spoken: Set<string>;
   // The people seen in each room, at the busiest it was seen; steps spent waiting because nothing was new.
-  crowd: Map<string, number>; idle: number; steps: number;
+  // still: those waits in a row, since anything was last new (what its bound counts).
+  crowd: Map<string, number>; idle: number; still: number; steps: number;
   // The watch the company first met someone, and first had something to ask.
   firstMet?: string; firstAsked?: string;
   // Why play stopped: the book closed, the steps ran out, nothing was left to do, or an error.
@@ -30,7 +31,8 @@ export interface Reach {
 // quarrel; what it reaches is a floor, not a ceiling, of what play can reach. Bounded (Bounds), it keeps to one
 // installation's rooms and acts, as a company come into a placed adventure by its way in plays it, and stops once
 // what it was sent for holds (an ending reached: test/support/adventure-census).
-// idle: the hours it may wait with nothing new before it stops (a day, where its steps would be spent waiting).
+// idle: the hours in a row it may wait with nothing new before it stops (a day, where its steps would be spent waiting);
+// anything new starts the count again.
 export interface Bounds { within: string; until: () => boolean; idle?: number }
 export class Curious {
   static readonly refusing = /^(attack|engage|ambush|assail|drop|set_down|prepare|unequip|equip|douse|steal|threaten)/;
@@ -40,21 +42,29 @@ export class Curious {
   private readonly ops: Map<string, Operator>;
   readonly reach: Reach = { rooms: new Set(), people: new Map(), topicsOffered: new Set(), topicsTaken: new Set(),
     actsOffered: new Set(), actsTaken: new Set(), observed: new Set(), trade: new Map(), buyers: new Map(),
-    mute: new Set(), spoken: new Set(), crowd: new Map(), idle: 0, steps: 0, closed: [] };
+    mute: new Set(), spoken: new Set(), crowd: new Map(), idle: 0, still: 0, steps: 0, closed: [] };
   // avoid: the choices that closed the book on an earlier try, not taken again; reach: an earlier try's, added to.
   constructor(private readonly j: Journey, private readonly avoid = new Set<string>(), reach?: Reach,
     private readonly bounds?: Bounds) {
     if (reach) { this.reach = reach; }
     this.ops = new Map(j.campaign.world.module.actions.map(a => [a.id, a]));
   }
+  // An act that sets someone on whoever does it, as it comes off or as it fails (it asserts assails: Sennet's challenge
+  // in the ring of fire, Raingourd's keeping the gourd from Coss's casks): a fight begun, read from what the act does,
+  // never from its name. The curious player picks no quarrel, so it is not tried.
+  static provokes(op: Operator): boolean {
+    return [...op.success, ...op.failure].some(c => c.kind === 'assert' && c.call.name === 'assails');
+  }
   static named(command: string): string { return command.replace(/\(.*$/, ''); }
   private op(c: Offered): Operator | undefined { return this.ops.get(Curious.named(c.command)); }
   private get watch(): number { return (this.j as unknown as { watch(): number }).watch(); }
   async play(steps: number): Promise<Reach> {
     for (let i = 0; i < steps && this.j.campaign.running; i++) {
-      this.record();
+      // Anything new come upon (a room, someone, a topic, an act, something seen or sold) starts the count of hours
+      // with nothing new again: its bound is so many hours in a row, as it says, not in all.
+      if (this.record()) { this.reach.still = 0; }
       if (this.bounds?.until()) { this.reach.ended = 'what it was sent for holds'; break; }
-      if (this.reach.idle >= (this.bounds?.idle ?? Infinity)) { this.reach.ended = `nothing new in ${this.reach.idle} hours`; break; }
+      if (this.reach.still >= (this.bounds?.idle ?? Infinity)) { this.reach.ended = `nothing new in ${this.reach.still} hours`; break; }
       const pick = this.choose();
       if (!pick) { this.reach.ended = 'nothing to do'; break; }
       this.reach.steps++;
@@ -73,7 +83,15 @@ export class Curious {
     this.record();
     return this.reach;
   }
-  private record() {
+  // What has been come upon, counted: more than before is something new.
+  private get known(): number {
+    const r = this.reach;
+    return r.rooms.size + r.topicsOffered.size + r.actsOffered.size + r.observed.size + r.trade.size + r.buyers.size
+      + [...r.people.values()].reduce((n, rooms) => n + rooms.size, 0);
+  }
+  // Whether anything was new.
+  private record(): boolean {
+    const before = this.known;
     const sc = this.j.screen(), r = this.reach, clock = sc.clock;
     r.rooms.add(sc.place.id); this.been.set(sc.place.id, this.watch);
     r.crowd.set(sc.place.id, Math.max(r.crowd.get(sc.place.id) ?? 0, sc.people.length));
@@ -92,13 +110,14 @@ export class Curious {
       if (op?.speaker) { r.topicsOffered.add(op.id); r.firstAsked ??= clock; }
       else if (op?.id.includes('__')) { r.actsOffered.add(op.id); }
     }
+    return this.known > before;
   }
   // The last choice taken, which closed the book: not to be taken on the next try.
   get closer(): string | undefined { return this.j.campaign.running ? undefined : this.j.taken.at(-1)?.command; }
   private choose(): Offered | undefined {
     const all = this.j.choices().filter(c => !this.avoid.has(c.command) && this.inside(c));
     return this.converse(all) ?? this.greet(all) ?? this.attempt(all) ?? this.wander(all)
-      ?? (this.reach.idle++, all.find(c => c.command === 'wait_hour'));
+      ?? (this.reach.idle++, this.reach.still++, all.find(c => c.command === 'wait_hour'));
   }
   // Within its bounds: a way only to a room of the installation, an act only of it (talk and waiting anywhere).
   private inside(c: Offered): boolean {
@@ -129,7 +148,7 @@ export class Curious {
     const c = all.find(x => {
       const op = this.op(x);
       return op && op.id.includes('__') && !op.speaker && !this.tried.has(x.command)
-        && !Curious.refusing.test(op.id.replace(/^\w+__/, ''));
+        && !Curious.refusing.test(op.id.replace(/^\w+__/, '')) && !Curious.provokes(op);
     });
     if (c) { this.tried.add(c.command); this.reach.actsTaken.add(Curious.named(c.command)); }
     return c;
