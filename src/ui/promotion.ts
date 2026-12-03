@@ -83,8 +83,9 @@ export class Promotion {
     // Whoever is spoken to leads after one who would come along, a payment, what was won (CL-49).
     talking: [3, -1.5], asked: [3, 3],
     unlooked: [3, 4], wonder: [3, 0],
-    // Whom the place is about: first of the place's, and kept among the four by obligation (see Obligations).
-    keeper: [3, -6],
+    // Whom the place is about: after what the place offers, so that the fill never leads them over a marked act, and
+    // kept among the four by obligation in a way's place (see Obligations.yielding).
+    keeper: [4, 3],
     onward: [3, 5], out: [3, 5], leads: [3, 5], entry: [3, -4],
     unvisited: [4, 0], way: [4, 1], present: [4, 2],
   };
@@ -214,7 +215,9 @@ export class Promotion {
     this.fill(fit, s, new Set(fit.map(x => x.c.subject ?? x.c.choice)).size === 1, passed);
     return { weighed: new Map(fit.map(x => [x.c.choice, { ...x, rank: this.ranked(x) }])), passed };
   }
-  private static weight(x: Fit): number { return !this.opportunity(x) ? 0 : this.bears(x) ? 1 : 2; }
+  // Whom the place is about after the marked and before the bare, so that a later step that puts the last out (the
+  // aim's gold come back: AimContinuity) puts the keeper out before any marked act (the lead's ruling, 3 December).
+  private static weight(x: Fit): number { return x.best === 'keeper' ? 1.5 : !this.opportunity(x) ? 0 : this.bears(x) ? 1 : 2; }
   // What is here to be done: below the urgent and the aim, and not whoever the company is speaking with, whose talk
   // leads while it is had (CL-49; the golden route's Gwil Pryce, his boats, the scratch full run of 20 November). The
   // company's needs are among it (the owner, 1 December: "atlas-indicated items should be preferred for recommended

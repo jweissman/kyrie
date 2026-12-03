@@ -67,12 +67,29 @@ describe('the four, by obligation', () => {
       cand('c/shoo', 'act', ['danger'], { subject: 'c' }), cand('step', 'act', ['advance'], { subject: 'clerk' }),
       cand('keeper#talk', 'talk', ['keeper'], { subject: 'keeper' }), cand('stone', 'act', ['sign'], { subject: 'stone' })];
     const led = Promotion.pick(cands, s);
-    expect(led.map(p => p.choice).toSorted()).toEqual(['a/shoo', 'b/shoo', 'c/shoo', 'keeper#talk']);
+    // Every place held by a marked act (three dangers, the aim's step): whom the place is about takes none of them.
+    expect(led.map(p => p.choice).toSorted()).toEqual(['a/shoo', 'b/shoo', 'c/shoo', 'step']);
     const why = FourWhys.of(cands, s, led);
-    expect(why.conflict?.map(c => [c.choice, c.duty])).toEqual([['step', 'purpose'], ['stone', 'opportunity']]);
-    expect(FourWhys.lines(why).filter(l => l.startsWith('!'))).toEqual([
-      '! step [purpose] owed a place and not led: the four held a/shoo (urgent), b/shoo (urgent), c/shoo (urgent), keeper#talk (keeper)',
-      '! stone [opportunity] owed a place and not led: the four held a/shoo (urgent), b/shoo (urgent), c/shoo (urgent), keeper#talk (keeper)']);
+    expect(why.conflict?.map(c => [c.choice, c.duty])).toEqual([['keeper#talk', 'keeper'], ['stone', 'opportunity']]);
+    expect(FourWhys.lines(why).filter(l => l.startsWith('!'))[0]).toBe('! keeper#talk [keeper] owed a place and not '
+      + 'led: the four held step (purpose), a/shoo (urgent), b/shoo (urgent), c/shoo (urgent)');
+  });
+  it('give whom the place is about a way\'s place, never a marked act\'s (the lead\'s ruling, 3 December)', () => {
+    const marked = [cand('notice', 'act', ['own'], { subject: 'notice' }),
+      cand('moll#talk', 'talk', ['asked'], { subject: 'moll' })];
+    const ways = [cand('lane', 'way', ['deeper'], { exit: 'lane' }), cand('yard', 'way', ['deeper'], { exit: 'yard' })];
+    const keeper = cand('aldred#talk', 'talk', ['keeper'], { subject: 'aldred' });
+    expect(four([...marked, ...ways]).toSorted()).toEqual(['lane', 'moll#talk', 'notice', 'yard']);
+    const led = four([...marked, ...ways, keeper]);
+    expect(led).toEqual(expect.arrayContaining(['notice', 'moll#talk', 'aldred#talk']));
+    expect(led.filter(c => c === 'lane' || c === 'yard')).toHaveLength(1);
+    // Four marked acts and no way: the keeper is not led, and is said unmet.
+    const full = [...marked, cand('bench', 'act', ['unlooked'], { subject: 'bench' }),
+      cand('dog', 'act', ['sign'], { subject: 'dog' })];
+    const s = four([...full, keeper]);
+    expect(s).not.toContain('aldred#talk');
+    expect(FourWhys.of([...full, keeper], at, Promotion.pick([...full, keeper], at)).conflict?.map(c => c.duty))
+      .toEqual(['keeper']);
   });
   it('say of every row why it is led or not, and the led rows above it', () => {
     const cands = [...busy(), cand('aldred#talk', 'talk', ['keeper'], { subject: 'aldred' }),
