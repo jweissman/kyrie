@@ -15,9 +15,9 @@
  },
  "carried": {
   "__no_id": true,
-  "things": "=lookup(carriedThings, #kind)",
-  "purse": "=lookup(carriedPurse, #kind)",
-  "tier": "=lookup(carriedTier, #deep)",
-  "coin": "=#purse * (1 + #depth)"
+  "things": "=lookup(carriedThings, #kind ?? any)",
+  "purse": "=lookup(carriedPurse, #kind ?? any)",
+  "tier": "=lookup(carriedTier, #deep ?? d0)",
+  "coin": "=#purse * (1 + (#depth ?? 0))"
  }
 }
