@@ -27,7 +27,7 @@ import { RegionZones } from './region-zones';
 import { RegionSights } from './region-sights';
 import { RegionBorders } from './region-borders';
 import { RegionGates } from './region-gates';
-import { Provinces, type Province } from './provinces';
+import type { Province } from './provinces';
 import type { Atlas } from './land/atlas';
 import type { Side } from './land/borders';
 import type { After } from './countries';
@@ -43,6 +43,8 @@ import { SettlementWriter } from './settlement-writer';
 import { RegionRecruits } from './region-recruits';
 import { KyrTemplates } from './kyr-template';
 import { CommunityWriter } from './community/community-writer';
+import { RegionUntold } from './region-untold';
+import { RegionChart } from './region-chart';
 import { RegionTraffic } from './region-traffic';
 import { RegionTracts } from './region-tracts';
 import { RegionAnimals } from './region-animals';
@@ -205,7 +207,8 @@ export class RegionWriter {
     // installed as a part of the country's (RegionWriter.part); the country names the company it stands in for as
     // the one a country beyond does, after the deep under its woods (deep.kyr).
     const named = [...parts.map((lines, i) => [i ? `region-${i + 1}.kyr` : 'region.kyr', lines] as const),
-      ...company ? [['deep.kyr', [...ModuleSource.written(() => this.deep(region, company)), ...this.told('beyond')]] as
+      ...company ? [['deep.kyr', [...ModuleSource.written(() => this.untoldPart(region, 'deep', { taken, vocabulary },
+        () => this.deep(region, company))), ...this.told('beyond')]] as
         [string, string[]]] : [],
       ['company.kyr', ModuleSource.written(() => this.company(region, company))] as const];
     return Object.fromEntries(named.flatMap(([name, lines]) => RegionWriter.file(head, name, lines)));
@@ -253,8 +256,31 @@ export class RegionWriter {
   }
   // The keeping the files being written are written for (write's `kept`), for as long as they are written.
   private static keeping?: CountryCache;
+  // And what of the country's lines an inn's count leaves as they were (RegionUntold), by its key: kept by the files
+  // written into, which are one world's assembling (WorldAssembler.built writes its country into them twice).
+  private static untold?: RegionUntold;
+  private static untoldKeyed?: string;
+  private static readonly untolds = new WeakMap<Record<string, string>, RegionUntold>();
+  // A part of the country's lines, taken up as it was written where the keeping has it (RegionUntold), else written.
+  private static untoldPart(region: Region, name: string,
+    at: { taken: Record<string, string>; vocabulary: VocabularyContext }, write: () => string[]): string[] {
+    const untold = this.untold;
+    if (!untold) { return write(); }
+    this.untoldKeyed ??= RegionUntold.key(region, at.taken, at.vocabulary.id, ModuleSource.mode);
+    return untold.part(region, this.untoldKeyed, name, write);
+  }
   private static readonly bodies = new CountryWritings<string[]>(lines => [...lines]);
+  // The country's lines: what an inn's count says (RegionRumours) between what it does not change, which is taken up
+  // as it was written where the country is written again for the count alone (RegionUntold).
   private static parts(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {
+    const lines = [...this.untoldPart(region, 'before', { taken, vocabulary }, () => this.before(region, taken)),
+      ...RegionRumours.lines(region),
+      ...this.untoldPart(region, 'after', { taken, vocabulary }, () => this.after(region, taken, vocabulary))];
+    // Each town's quarters, by the places it was written with (see RegionQuarters), a value's by its Kyr.
+    lines.push(...RegionQuarters.lines(region, lines.map(l => ModuleSource.is(l) ? ModuleSource.read(l).kyr : l)));
+    return lines;
+  }
+  private static before(region: Region, taken: Record<string, string>): string[] {
     const q = JSON.stringify, lines: string[] = [];
     lines.push(
       `  Description ${q(`${region.name}: ${this.terrain(region.terrain)} country, home to ${this.peoples(region)}, who keep the faith of ${region.deity}.${this.meaning(region)}`)}.`,
@@ -269,8 +295,12 @@ export class RegionWriter {
       ...RegionGrowth.lines(region),
       ...RegionMarvels.lines(region),
       ...RegionBorders.lines(region), ...RegionGates.lines(region),
-      ...RegionSites.lines(region, taken), ...RegionRumours.lines(region),
-      ...RegionWorks.lines(region, taken, vocabulary), ...RegionBooks.lines(region, taken),
+      ...RegionSites.lines(region, taken));
+    return lines;
+  }
+  private static after(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {
+    const lines: string[] = [];
+    lines.push(...RegionWorks.lines(region, taken, vocabulary), ...RegionBooks.lines(region, taken),
       ...RegionFellows.lines(region), ...RegionTraffic.lines(region),
       // Finding a place is its own reward, once: a makers' work more than a cave (the owner, 1 November: hex
       // crawling encouraged, exploration rewarded).
@@ -283,8 +313,6 @@ export class RegionWriter {
     region.settlements.forEach(s => lines.push(...this.economy(s, region)));
     // Where its ordinary gear and clothing are bought, kept by people named apart from everyone the country has.
     lines.push(...GeneralStores.lines(region, new Set(StoryPeople.country(region))));
-    // Each town's quarters, by the places it was written with (see RegionQuarters), a value's by its Kyr.
-    lines.push(...RegionQuarters.lines(region, lines.map(l => ModuleSource.is(l) ? ModuleSource.read(l).kyr : l)));
     return lines;
   }
   // The notice of the troubles of the town the company begins in, for an origin that sends it there (Origins.unhired).
@@ -368,9 +396,10 @@ export class RegionWriter {
     at: { company: Company | null; taken: Record<string, string>; beyond?: boolean; vocabulary: VocabularyContext;
       kept?: CountryCache }): string | undefined {
     this.keeping = at.kept;
+    this.untold = this.untolds.get(files) ?? this.untolds.set(files, new RegionUntold()).get(files);
     let parts: Record<string, string>, key: string | undefined;
     try { ({ files: parts, key } = this.written(region, at.company, at.taken, at.vocabulary)); }
-    finally { this.keeping = undefined; }
+    finally { this.keeping = undefined; this.untold = undefined; this.untoldKeyed = undefined; }
     const names = Object.keys(parts);
     const country = at.company ? names.filter(n => !n.startsWith('company.kyr')) : names;
     const manifest = this.manifest(region, at.taken, at.beyond, country.filter(n => RegionWriter.readsAsKyr(n)));
@@ -477,30 +506,6 @@ export class RegionWriter {
     return { version: 1, source: sources, rules: RegionWriter.rules, globals: ['party'],
       canon: this.canon(region), ...beyond ? { imports: ['party'], roles: { party: { type: 'group' } } } : {},
       exports: Object.fromEntries([...ids.map(id => [id, id]), ...lands]), assembly: { commitments },
-      chart: this.chart(region, roads) };
-  }
-  // The region's land for its map: the cover of each cell, the rivers and roads, and the cell of each place on it.
-  private static chart(region: Region, roads: ReturnType<typeof RegionGeography.roads>): object {
-    const atlas = RegionGeography.atlas(region), glyphs: Record<string, string> = { sea: '~', lake: 'o', fen: ',',
-      meadow: '.', wood: 'w', heath: 'h', fell: 'f', peak: 'p' };
-    return { width: atlas.land.width, height: atlas.land.height, cover: atlas.land.cover.map(c => glyphs[c]).join(''),
-      rivers: atlas.rivers.map(r => r.cells), springs: atlas.rivers.map(r => r.spring ?? []),
-      falls: atlas.rivers.map(r => r.fall ?? -1),
-      roads: Object.fromEntries([...roads.map(r => [r.way, r.route.cells]),
-        ...atlas.borders.map(b => [RegionBorders.room(b), b.road.cells]),
-        ...(region.provinces ?? []).map(p => [Provinces.room(p.country), p.gate.road.cells])]),
-      rooms: Object.fromEntries(roads.map(r => [r.way, r.route.cells[RegionRoads.room(r)]])),
-      parts: Object.fromEntries(atlas.zones.flatMap(z => z.parts.map((cells, i) => [RegionZones.room(z, i), cells]))),
-      // What each name means, in the tongue it was given in: kept with the chart, not said in the place's description.
-      glosses: Object.fromEntries([...region.settlements, ...region.sites].filter(x => x.gloss && x.tongue)
-        .map(x => [x.id, `${x.tongue}${x.tongue === 'Aenean' ? ', the old tongue,' : ''} for “${x.gloss}”`])),
-      kinds: Object.fromEntries(region.sites.map(w => [w.id, w.kind])),
-      places: Object.fromEntries([...region.settlements.map(s => [s.id, s.cell]),
-        ...atlas.zones.flatMap(z => RegionZones.landmarks(region, z).map(l => [l.id, l.cell])),
-        ...region.sites.filter(w => w.cell !== undefined).map(w => [w.id, w.cell]),
-        ...atlas.borders.map(b => [RegionBorders.room(b), b.cell]),
-        ...(region.provinces ?? []).flatMap(p => [[Provinces.room(p.country), p.gate.cell],
-          ...p.region ? [[p.region, p.gate.cell]] : []]),
-        ...atlas.zones.map(z => [z.id, z.centres[0]]), ...Object.entries(RegionTracts.places(region))]) };
+      chart: RegionChart.of(region, roads) };
   }
 }
