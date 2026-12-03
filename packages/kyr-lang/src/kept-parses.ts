@@ -21,8 +21,9 @@ export class KeptParses {
     return `\u0002${this.version}:${context.id}:${context.verbKey}${context.macroKey ? `:${context.macroKey}` : ''}\u0000${TextHash.of(text)}${declared.length
       ? `\u0000${this.declared(declared)}` : ''}`;
   }
-  // What was declared for a text, by its hash, kept for the declarations read once and shared (ModuleSource.sources).
-  private static declared(declared: readonly Declared[]): string {
+  // What was declared for a text, by its hash, kept for the declarations read once and shared (ModuleSource.sources):
+  // one hash for every key of them (ModuleBundle's too), each written out and hashed once.
+  static declared(declared: readonly Declared[]): string {
     let hash = this.hashes.get(declared);
     if (hash === undefined) { hash = TextHash.of(JSON.stringify(declared)); this.hashes.set(declared, hash); }
     return hash;

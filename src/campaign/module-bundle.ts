@@ -204,13 +204,11 @@ export class ModuleBundle {
     return `${TextHash.of(text)}${declared.length ? `\u0000${this.declaredKey(declared)}` : ''}`;
   }
   // What was declared for a file, by its hash, kept for the declarations read once and shared (ModuleSource.sources):
-  // written out and hashed again at every key of the file, it had been a share of a country's reading (OR-1138).
+  // written out and hashed again at every key of the file, it had been a share of a country's reading (OR-1138); the
+  // parse's own key's hash (KeptParses.declared), not another written out beside it.
   private static declaredKey(declared: NonNullable<FileSource['declared']>): string {
-    let hash = this.declaredKeys.get(declared);
-    if (hash === undefined) { hash = TextHash.of(JSON.stringify(declared)); this.declaredKeys.set(declared, hash); }
-    return hash;
+    return KeptParses.declared(declared);
   }
-  private static readonly declaredKeys = new WeakMap<object, string>();
   private static catalogs(contexts: VocabularyContext[], catalogs: readonly Module['catalog'][]): void {
     for (const context of contexts) { for (const catalog of catalogs) { context.install(catalog); } }
   }
