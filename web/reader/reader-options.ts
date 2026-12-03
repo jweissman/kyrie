@@ -1,4 +1,5 @@
 import { OpeningPages, type Settings } from '../../src/creation/opening-pages';
+import { Channel } from './channel';
 
 // How the page is read: at what size, whether the dice are told, and how it is rendered (painted, or in the
 // Spectrum's dress: OR-2222). The engine's settings (OpeningPages.settings), kept in this browser, and set on the page
@@ -7,7 +8,7 @@ import { OpeningPages, type Settings } from '../../src/creation/opening-pages';
 export type Options = Settings;
 
 export class ReaderOptions {
-  static readonly key = 'kyr-options';
+  static readonly key = Channel.named('kyr-options');
   static readonly usual: Options = { size: 'usual', rolls: 'shown', render: 'spectrum', music: 'off', sound: 'on' };
   static read(query?: URLSearchParams): Options {
     const render = ReaderOptions.asked(query);

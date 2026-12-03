@@ -1,3 +1,5 @@
+import { Channel } from './channel';
+
 // The world a kept game is played in, kept in the browser's IndexedDB where it offers one: a country with its
 // standing scenarios is about 3 MB packed, and with the game's two state slots that was more than localStorage holds
 // (5 MB, counted twice over as UTF-16), so that nothing could be kept from the first command (the owner, 12 November,
@@ -7,7 +9,7 @@ export class WorldVault {
   static available(): boolean { return typeof indexedDB !== 'undefined'; }
   private static open(): Promise<IDBDatabase> {
     return new Promise((done, failed) => {
-      const request = indexedDB.open('kyrie', 1);
+      const request = indexedDB.open(Channel.named('kyrie'), 1);
       request.addEventListener('upgradeneeded', () => { request.result.createObjectStore('worlds'); });
       request.addEventListener('success', () => done(request.result));
       request.addEventListener('error', () => failed(request.error));
