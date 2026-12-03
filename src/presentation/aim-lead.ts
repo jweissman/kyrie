@@ -304,4 +304,26 @@ export class AimLeading {
   static between(campaign: Campaign, from: string, to: string): Set<string> {
     return new Set(this.way(campaign, from, to));
   }
+  // A room the aim names in a site that no way the company knows reaches yet, from outside that site: the first step
+  // toward where the company knows the site is gone into (by a way open now, where there is one), so that the gold
+  // goes there and in; a step, since a place more than two legs off is not walked toward from inside the woods
+  // (Glance's leading). Following the jar of day in the embalmers' room (the halls below the passage-grave not yet
+  // found), or a tally-hand's stick in a chamber of the passage-grave not yet walked, nothing had been gold anywhere
+  // in the town or the woods, though the stair under the fallen stones was known and been down (the owner,
+  // 3 December: "the quests both petered out and I'm just wandering around town with nothing to do").
+  static mouth(campaign: Campaign, screen: Screen, named: Set<string>): string | undefined {
+    const byId = EntityIndex.of(campaign.module.entities).byId, here = screen.place.id;
+    const mine = SiteOutsides.siteOf(byId, here);
+    const rooms = new Set([...named].filter(id => byId.get(id)?.space?.kind === 'room'
+      && !!SiteOutsides.siteOf(byId, id) && SiteOutsides.siteOf(byId, id) !== mine));
+    const sites = new Set([...rooms].map(id => SiteOutsides.siteOf(byId, id)!));
+    if (!sites.size || KnownWays.first(campaign, here, id => rooms.has(id))) { return undefined; }
+    // Into it by a way the company knows (the stair's way into the barrow, seen from the stair), never by one the
+    // world joins and the company has not found (a crawl from a cave not yet gone into).
+    return KnownWays.first(campaign, here, this.into.bind(this, byId, sites), { able: true })
+      ?? KnownWays.first(campaign, here, this.into.bind(this, byId, sites));
+  }
+  private static into(byId: Map<string, Entity>, sites: Set<string>, id: string): boolean {
+    return sites.has(SiteOutsides.siteOf(byId, id) ?? '');
+  }
 }

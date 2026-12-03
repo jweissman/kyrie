@@ -91,7 +91,11 @@ export class AimLeads {
     // Only while what it is toward is not yet come to: gone by it to the inn's garden and off to the shrine, the inn
     // is spent (stones-return).
     const def = Undertakings.followed(campaign), to = def && Stakes.target(campaign, def)?.actionAt;
+    // Nor the place a site the aim names a room of is gone into by, from outside it (AimLeading.mouth): the stair under
+    // the fallen stones, been down, toward the embalmers' room below it.
     const by = new Set(to && been.has(to) ? [] : AimLeading.route(campaign, screen)?.next ?? []);
+    const mouth = AimLeading.mouth(campaign, screen, named);
+    if (mouth) { by.add(mouth); }
     const inside = Itineraries.enclosed(campaign, here);
     return new Set([...named].filter(id => id !== here && been.has(id) && !by.has(id)
       && !(inside && !Itineraries.enclosed(campaign, id)) && !this.there(campaign, id)));

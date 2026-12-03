@@ -20,6 +20,11 @@ Feature: Aims and the gold thread
     In: World › Gold to the deep
     Test: leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
 
+  Scenario: leads the jar of day from the shrine to the fallen stones by gold, at every place on the way
+    Spec: test/features/world/gold-past-the-errand.pin.test.ts
+    In: World › Gold past the errand
+    Test: leads the jar of day from the shrine to the fallen stones by gold, at every place on the way
+
   Scenario: is copied at the stair where it is read, and not offered further in
     Spec: test/features/world/the-writing-copied-where-cut.pin.test.ts
     In: World › The writing copied where it is cut
