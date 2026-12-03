@@ -19,17 +19,26 @@ export class TerminalPlace {
     // Asking the one who last spoke to go on, after the four, as the page draws it (SpeechOwed).
     const asking = place.rows.find(r => r.id === SpeechOwed.id), owed = asking?.command
       ? [{ id: asking.command, name: asking.label, time: 0 } as Listed] : [];
+    // Beside the page shown, what the question's other pages hold (PlaceQuestion.others), as the page reaches it by
+    // Something else… and the runner lists it: none of the terminal's own.
     if (!place.page.at) {
+      const rest = TerminalPlace.others(place, byId, [...at.shown, ...owed]);
       return (next || owed.length) && at.shown.length ? { all: at.all, first: [...at.shown, ...owed],
-        more: at.all.length - at.shown.length, ...next ? { next } : {} } : undefined;
+        ...rest.length ? { rest } : {}, more: at.all.length - at.shown.length, ...next ? { next } : {} } : undefined;
     }
     // Each marked by the leaves the question holds for it, as the page folds them.
     const first = PlaceQuestion.paged(place).map(r => ({ ...byId.get(r.command) ?? { id: r.command, name: r.label,
       time: 0 }, leaves: place.marks[r.id] ?? [], gilded: true, ...r.spent ? { spent: true } : {} }) as Listed);
     if (!first.length) { return undefined; }
-    const on = new Set(first.map(c => c.id));
-    return { all: at.all, first, rest: at.shown.filter(c => !on.has(c.id)), more: at.all.length - first.length,
-      ...next ? { next } : {} };
+    const on = new Set(first.map(c => c.id)), shown = at.shown.filter(c => !on.has(c.id));
+    const rest = [...shown, ...TerminalPlace.others(place, byId, [...first, ...shown])];
+    return { all: at.all, first, rest, more: at.all.length - first.length, ...next ? { next } : {} };
+  }
+  // The question's other pages' rows, each as the turn lists its act, but those listed already.
+  private static others(place: PlaceAsked, byId: Map<string, Listed>, listed: Listed[]): Listed[] {
+    const had = new Set(listed.map(c => c.id));
+    return PlaceQuestion.others(place).flatMap(r => had.has(r.command) || had.has(r.id) ? []
+      : [byId.get(r.command) ?? { id: r.command, name: r.label, time: 0 } as Listed]);
   }
   static said(next: NonNullable<Offered['next']>, depth: Depth = 'none'): string {
     const line = `(${next.label} ${next.at + 1} of ${next.of}: next)`, mark = TerminalMarks.mark(next);

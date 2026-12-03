@@ -1882,6 +1882,43 @@
        }
       ]
      },
+     "others": [
+      {
+       "id": "exit:t__barrow",
+       "label": "To the barrow",
+       "command": "go(t__lane,t__barrow)"
+      },
+      {
+       "id": "t__wenna#talk",
+       "label": "Talk to Wenna",
+       "command": "talk_to(t__wenna)"
+      },
+      {
+       "id": "company/0:Wait a while",
+       "label": "Wait a while",
+       "command": "wait"
+      },
+      {
+       "id": "company/0:Wait an hour",
+       "label": "Wait an hour",
+       "command": "wait_hour"
+      },
+      {
+       "id": "company/0:Wait until dark",
+       "label": "Wait until dark",
+       "command": "wait_for_dark"
+      },
+      {
+       "id": "company/0:Wait and watch, until something changes",
+       "label": "Wait and watch, until something changes",
+       "command": "wait_watch"
+      },
+      {
+       "id": "company/0:Make camp for the night",
+       "label": "Make camp and sleep",
+       "command": "camp(t__green)"
+      }
+     ],
      "depths": {
       "follow:t__barrow_seen": {
        "intent": "Go up to the barrow on the hill",
@@ -6405,6 +6442,38 @@
        }
       ]
      },
+     "others": [
+      {
+       "id": "t__wenna#talk",
+       "label": "Talk to Wenna",
+       "command": "talk_to(t__wenna)"
+      },
+      {
+       "id": "company/0:Wait a while",
+       "label": "Wait a while",
+       "command": "wait"
+      },
+      {
+       "id": "company/0:Wait an hour",
+       "label": "Wait an hour",
+       "command": "wait_hour"
+      },
+      {
+       "id": "company/0:Wait until dark",
+       "label": "Wait until dark",
+       "command": "wait_for_dark"
+      },
+      {
+       "id": "company/0:Wait and watch, until something changes",
+       "label": "Wait and watch, until something changes",
+       "command": "wait_watch"
+      },
+      {
+       "id": "company/0:Make camp for the night",
+       "label": "Make camp and sleep",
+       "command": "camp(t__green)"
+      }
+     ],
      "depths": {
       "exit:t__barrow": {
        "intent": "To the barrow",

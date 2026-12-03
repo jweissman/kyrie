@@ -150,7 +150,7 @@ export class Doable {
       .filter(a => !had.has(a.choice) && !(a.command && had.has(a.command)) && parents.has(a.choice))
       .map(a => ({ ...a, lens: lens as Lens })));
     const own = listed.map(o => this.inPack(this.row(o.choice, this.worded(o, commands), { ...at,
-      lens: lensOf.get(o.choice), led: led.has(o.choice), command: o.command }), o, at.packed));
+      lens: lensOf.get(o.choice), led: led.has(o.choice), command: o.command }), o, at));
     const offered = this.once(this.holders([...own, ...[...new Map(held.map(a => [a.choice, a])).values()]
       .map(a => this.row(a.choice, a.label, { ...at, lens: a.lens, led: false, command: a.command })),
       ...this.ledFor(glance, at, had)], at));
@@ -244,11 +244,19 @@ export class Doable {
   }
   // A row of the company's gear held in the pack (Row.pack): what is done with a thing carried (set down, given across,
   // put in, taken in hand), whose command the pack has under that thing; never one the four lead with, nor a spell
-  // prepared (gear to the offer, but a member's, not the pack's: CL-38's rows had gone with them).
+  // prepared (gear to the offer, but a member's, not the pack's: CL-38's rows had gone with them). A thing's use the
+  // scene does not draw is the pack's too: a light is lit from the scene only in the dark (ChoiceList.lighting), and
+  // the runner alone had offered "Light a torch" at the place by day, where the page and the terminal hold it under
+  // the torch in the pack (the focus-parity baseline's "place row runner only: light_item", 4 December).
   private static readonly packing = /^(put_item|put_in|transfer_item|equip_item)\(/;
-  private static inPack(r: Row, o: { type: string }, packed?: Map<string, string>): Row {
-    return o.type === 'other' && !r.led && !!r.does && this.packing.test(r.does) && !!packed?.has(r.does)
-      ? { ...r, pack: true } : r;
+  // A thing used (ItemUses.using's acts; not imported, which would close a cycle of the folders).
+  private static readonly using = /^(use_item|light_item|light_lamp)\(/;
+  private static inPack(r: Row, o: { type: string },
+    at: { packed?: Map<string, string>; commands: Map<string, Choice> }): Row {
+    const does = r.does;
+    if (r.led || !does || !at.packed?.has(does)) { return r; }
+    const gear = o.type === 'other' && this.packing.test(does), used = this.using.test(does) && !at.commands.has(does);
+    return gear || used ? { ...r, pack: true } : r;
   }
   // A row's words: the offer's, but one question standing for those it folds is said by the scene's words for it
   // ("Ask Kynes for news"), never by the one it asks now (CL-67).
