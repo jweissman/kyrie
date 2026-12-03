@@ -101,3 +101,15 @@ describe('the health meter', () => {
     expect(HealthPage.scored(kept, new Date(kept!.written)).filter(m => m.score === null).map(m => m.name)).toEqual([]);
   });
 });
+
+describe('the speed meter', () => {
+  it('scores how near its targets the speed is, not how many are met', () => {
+    // At twice a target, half; met, whole; a target with no reading counts for nothing.
+    expect(HealthPageWriter.nearness([{ target: 1000, reading: 2000 }, { target: 30, reading: 30 },
+      { target: 5, reading: null }])).toBe(75);
+    const speed = { said: '0 of 2 of BRIEF.md §4\'s targets met; a start 2 s against 1 s', at: '2026-12-01T08:30:00Z',
+      from: 'the experience gate', fresh: 2, score: 40 };
+    expect(HealthPage.meter({ ...doc(), readings: { performance: speed } }, new Date('2026-12-01T12:00:00Z')))
+      .toContain('  Speed       ████░░░░░░  40  0 of 2 speed targets met');
+  });
+});
