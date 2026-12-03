@@ -27,8 +27,16 @@ export class Companions {
   // to her as someone who might join, and nothing there could be done to have her).
   private static askable(world: World, o: Operator, actor: string): boolean {
     const site = world.one('at', o.speaker!);
-    return !!site && world.test(this.there(o.requires), { actor, site });
+    return !!site && world.test(this.apart(o.requires), { actor, site });
   }
+  // The same condition made once for each condition, so that the world's readings of a condition, each kept by the
+  // condition itself (QueryModes), are kept for it: made afresh at each frame, each was worked out again.
+  private static apart(p: Predicate): Predicate {
+    let made = this.parted.get(p);
+    if (!made) { made = this.there(p); this.parted.set(p, made); }
+    return made;
+  }
+  private static readonly parted = new WeakMap<Predicate, Predicate>();
   // A topic's condition, the company's being there aside (at(actor, site)).
   private static there(p: Predicate): Predicate {
     if (p.kind === 'call') {
