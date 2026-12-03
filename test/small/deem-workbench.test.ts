@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { DeemWorkbench } from '../../src/cli/deem-workbench';
 import { WorkbenchSources } from '../../src/cli/workbench-sources';
 import { WorkbenchStudy, type Study } from '../../src/cli/workbench-study';
+import { GenerationSetting } from '../../src/generation-setting';
 
 // The Deem workbench (BRIEF §7): settlements drawn by seed as a player meets them, judged with a reason, drawn again
 // by the same seeds after the data is revised, each verdict said to stand or to have been revised; where a field came
@@ -49,7 +50,9 @@ describe('the Deem workbench', () => {
     const town = (n: number, inn: string) => ({ n, key: `k/${n}`, group: 'one country', fields: { inn } });
     expect(WorkbenchStudy.echoes({ samples: [town(1, 'the Dancing Unicorn'), town(2, 'the Laughing Unicorn'),
       town(3, 'the Blue Boar')] } as unknown as Study)).toEqual(['one country: inn "unicorn" in #1, #2']);
-    expect(WorkbenchSources.blind('settlement')).toMatch(/wants #_index/);
-    expect(WorkbenchSources.blind('wonder')).toBe('runs alone');
+    // Every template of the setting runs alone since its inputs have their defaults (3 December): the settlement
+    // had wanted #_index given.
+    const blind = Object.keys(GenerationSetting.templates).map(t => [t, WorkbenchSources.blind(t)]);
+    expect(blind.filter(([, said]) => said !== 'runs alone')).toEqual([]);
   });
 });
