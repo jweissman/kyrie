@@ -7,13 +7,16 @@ import { join } from 'node:path';
 // evidence, writes its readings into doc/architecture/health.json (scripts/health/page-write.ts), and health.md beside
 // it; `scripts/support health` prints the page from the json and computes nothing. One plain sentence a line, each
 // with when it was read and whence. A reading older than its freshness, or never made, says "not measured since …" or
-// "not measured", never a number; there is no total and no composite, so nothing unread can drag anything.
+// "not measured", never a number. The meter above the sentences (HealthPage.meter) scores only what is fresh, so
+// nothing unread can drag anything.
 // This file imports nothing but node's own, so that printing the page is instant.
 export interface Reading {
   // what the sentence says, after its name; when it was read (an ISO date or time); whence; days it stays fresh.
   said: string; at: string; from: string; fresh: number;
 }
 export interface HealthDoc { written: string; by: string; readings: Record<string, Reading> }
+interface Scored { score: number; why: string }
+interface Meter { name: string; score: number | null; why: string }
 
 export class HealthPage {
   static readonly json = 'doc/architecture/health.json';
@@ -55,13 +58,95 @@ export class HealthPage {
     return ['# Project health', '',
       `Written ${this.when(doc.written)} by ${doc.by} (scripts/health/page-write.ts); \`scripts/support health\` prints `
         + 'it again from health.json, a stale line said as not measured. Each line is one reading, when and whence it '
-        + 'was read; there is no total.', '',
+        + 'was read; the meter scores only what is fresh.', '',
+      '```', ...this.meter(doc, now).slice(0, -2), '```', '',
       ...this.render(doc, now).map(l => `- ${l}`), ''].join('\n');
   }
-  static main(root: string): number {
-    console.log(this.render(this.read(root)).join('\n'));
+  // The meter (the owner, 2 December: "here's the score, here's why … a clean beautiful meter with all the
+  // submeters"): each segment's own number, read from its sentence, out of 100; the headline the mean of the fresh
+  // ones, and why it is so, its two lowest. A stale or missing segment draws no bar and counts for nothing either way.
+  // Each meter: its reading, its name, what its sentence says, and how that scores: the share an "N of M" says (from
+  // the group given), or 100 less each count by its cost.
+  static readonly meters: [string, string, RegExp, number | number[]][] = [
+    ['verdict', 'Fun', /is (\d+) of (10), (with|and no)/, 1],
+    ['cold', 'Cold play', /round, ([\w-]+)'s, scored (\d+) of (100)/, 2],
+    ['defects', 'Defects', /(\d+) P0 and (\d+) P1/, [30, 5]],
+    ['quality', 'Experience', /(\d+) of (\d+) measures/, 1],
+    ['performance', 'Speed', /(\d+) of (\d+) of BRIEF/, 1],
+    ['world', 'World', /(\d+) of (\d+) world-gate/, 1],
+    ['atlas', 'Atlas', /(\d+) coloured claims .*, (\d+) unjustified/, [10, 10]],
+    ['parity', 'Parity', /diverge (\d+) times .* and (\d+)/, [10, 10]],
+    ['features', 'Features', /(\d+) of (\d+) capabilities/, 1],
+    ['exit', 'Exit', /(\d+) of M22-beta's (\d+) .*, (\d+) accepted/, 1],
+  ];
+  static score(said: string, pattern: RegExp, by: number | number[]): Scored | null {
+    const m = pattern.exec(said);
+    if (!m) { return null; }
+    if (Array.isArray(by)) {
+      return { score: Math.max(0, 100 - by.reduce((t, c, i) => t + c * Number(m[i + 1]), 0)), why: this.why(m) };
+    }
+    const whole = Number(m[by + 1]);
+    return whole > 0 ? { score: Math.round(100 * Number(m[by]) / whole), why: this.why(m) } : null;
+  }
+  // The meter's few words, from what its sentence said.
+  static why(m: RegExpExecArray): string {
+    const [, a, b, c] = m, said = m.input;
+    if (said.includes('verdict')) { return `the owner's play ${a}/10, ${c === 'with' ? 'a' : 'no'} fifth expedition`; }
+    if (said.includes('round,')) { return `${a} ${b}/100`; }
+    if (said.includes(' P0 ')) { return `${a} P0, ${b} P1 in the slice`; }
+    if (said.includes('measures within')) { return `${a} of ${b} measures in band`; }
+    if (said.includes('BRIEF')) { return `${a} of ${b} speed targets met`; }
+    if (said.includes('world-gate')) { return `${a} of ${b} world measures hold`; }
+    if (said.includes('coloured claims')) {
+      return a === '0' && b === '0' ? 'every coloured claim grounded' : `${a} ungrounded, ${b} unjustified`;
+    }
+    if (said.includes('diverge')) { return `${Number(a) + Number(b)} divergences between clients`; }
+    if (said.includes('capabilities')) { return `${a} of ${b} capabilities proved`; }
+    return `${a} of ${b} exit conditions proved, ${c} accepted`;
+  }
+  static bar(score: number, width: number): string {
+    const full = Math.round(score * width / 100);
+    return '█'.repeat(full) + '░'.repeat(width - full);
+  }
+  // What is reported beside the meter, not scored: the life's days and the debt, in a few words.
+  static readonly reported: [string, RegExp, string][] = [
+    ['daily', /^([\d.]+) a game day/, '$1 fights a game day'],
+    ['exposure', /^(\d+) of the five/, '$1 of 5 Atlas colours taken'],
+    ['novelty', /^(\d+) words/, '$1 new words in the second hour'],
+    ['debt', /edges (\d+), edges in folder cycles (\d+), closure-lint findings (\d+)/,
+      'debt $1 wrong-way edges, $2 in cycles, $3 lint findings'],
+  ];
+  static scored(doc: HealthDoc | null, now: Date): Meter[] {
+    const today = doc ? this.when(doc.written).split(' ').slice(0, 2).join(' ') : '';
+    return this.meters.map(([id, name, pattern, by]) => {
+      const r = doc?.readings[id];
+      if (!r || this.stale(r, now)) { return { name, score: null, why: r ? `not measured since ${this.when(r.at)}` : 'not measured' }; }
+      const day = this.when(r.at).split(' ').slice(0, 2).join(' '), got = this.score(r.said, pattern, by);
+      return { name, score: got?.score ?? null, why: `${got?.why ?? r.said}${day === today ? '' : ` (${day})`}` };
+    });
+  }
+  static meter(doc: HealthDoc | null, now = new Date()): string[] {
+    const rows = this.scored(doc, now), read = rows.filter((r): r is Meter & { score: number } => r.score !== null);
+    if (!read.length) { return ['Health: nothing measured yet.']; }
+    const score = Math.round(read.reduce((t, r) => t + r.score, 0) / read.length);
+    const low = [...read].sort((a, b) => a.score - b.score).slice(0, 2);
+    const reported: string[] = [];
+    for (const [id, pattern, words] of this.reported) {
+      const r = doc?.readings[id], m = r && !this.stale(r, now) ? pattern.exec(r.said) : null;
+      if (m) { reported.push(m[0].replace(pattern, words)); }
+    }
+    return [`Health ${String(score).padStart(3)}  ${this.bar(score, 30)}  ${read.length} of ${rows.length} meters read`,
+      `Why: ${low.map(r => `${r.name.toLowerCase()} ${r.score}, ${r.why}`).join('; ')}.`, '',
+      ...rows.map(r => `  ${r.name.padEnd(11)} ${r.score === null ? ' '.repeat(10) : this.bar(r.score, 10)} `
+        + `${r.score === null ? '  —' : String(r.score).padStart(3)}  ${r.why}`),
+      ...reported.length ? ['', `  Not scored: ${reported.join(' · ')}.`] : [],
+      '', '`scripts/support health --detail` says each reading whole.'];
+  }
+  static main(root: string, args: string[] = []): number {
+    const doc = this.read(root);
+    console.log((args.includes('--detail') ? this.render(doc) : this.meter(doc)).join('\n'));
     return 0;
   }
 }
 
-if (import.meta.main) { process.exit(HealthPage.main(join(import.meta.dir, '../..'))); }
+if (import.meta.main) { process.exit(HealthPage.main(join(import.meta.dir, '../..'), process.argv.slice(2))); }
