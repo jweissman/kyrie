@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 629 pins (596 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1117 live rows, 373 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 155 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 630 pins (597 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1115 live rows, 371 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -125,7 +125,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Conflict
 
-- **Engagements and warnings** · represented · 13 met · 8 wanted · 13 defects
+- **Engagements and warnings** · represented · 13 met · 8 wanted · 12 defects
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -753,8 +753,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Clues that join places and sources** · represented · 1 met · 1 wanted · 0 defects
   - direction OR-7205 P2: Gather your thoughts as the protagonist's intellectual life: clues that unlock questions and…
 - **Deep places with dwellers, change, renewal and repeated expeditions** · represented · 1 met · 0 wanted · 1 defects
-- **Preparation, light, supplies, wounds and retreat in how exploring goes** · no representative · 0 met · 1 wanted · 2 defects
-  - requirement OR-7354 P1: Coin rises over the first expeditions, so that going on pays: over the first 70 acts of most lives…
+- **Preparation, light, supplies, wounds and retreat in how exploring goes** · represented · 1 met · 1 wanted · 2 defects
+  - ✓ holds the debt and half again on each of the page's seeds, and less than half the second level
+  - requirement OR-7390 P1: A second expedition into the halls brings home more than it cost, as every calling: the world…
 - **New instruments and skills that make known places new** · no representative · 0 met · 0 wanted · 0 defects
 - **Rare ways into older, deeper or other-worldly places** · no representative · 0 met · 0 wanted · 0 defects
 
@@ -989,7 +990,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 - **Things with keepers, owners and rival claims** · represented · 1 met · 0 wanted · 0 defects
 - **Buying, selling, giving, lending, renting and stealing as different changes of right** · no representative · 0 met · 0 wanted · 0 defects
-- **Prices that move with supply, demand, scarcity, quality and circumstance** · represented · 1 met · 0 wanted · 1 defects
+- **Prices that move with supply, demand, scarcity, quality and circumstance** · represented · 1 met · 0 wanted · 0 defects
 - **Traders with real stock, means, tastes and ways to restock** · represented · 1 met · 0 wanted · 0 defects
 - **Markets, caravans and routes joining the work of different towns** · no representative · 0 met · 0 wanted · 0 defects
 - **Knowing prices, shortages and routes as something of worth** · no representative · 0 met · 0 wanted · 0 defects
@@ -1894,7 +1895,7 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
 - **WM-06** :  · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
 
-### Capabilities without a representative (167)
+### Capabilities without a representative (166)
 
 The first principle of housekeeping: every capability has a met scenario whose spec passes (the census:
 `bun scripts/features.ts census`, its ratchet doc/architecture/feature-census.json).
@@ -1915,7 +1916,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Obstacles that need a plausible means across (Exploration and adventure sites) · 0 wanted · 0 defects
 - Sites with purposes, use, abandonment, damage and later dwellers (Exploration and adventure sites) · 0 wanted · 0 defects
 - Rooms holding what their history would leave (Exploration and adventure sites) · 0 wanted · 0 defects
-- Preparation, light, supplies, wounds and retreat in how exploring goes (Exploration and adventure sites) · 1 wanted · 2 defects
 - New instruments and skills that make known places new (Exploration and adventure sites) · 0 wanted · 0 defects
 - Rare ways into older, deeper or other-worldly places (Exploration and adventure sites) · 0 wanted · 0 defects
 - Towns and peoples with histories before the company came (History, civilizations, artifacts and cosmology) · 0 wanted · 0 defects
@@ -2206,14 +2206,13 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds)
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds)
 
-### Capabilities asked for that no scenario proves (31)
+### Capabilities asked for that no scenario proves (30)
 
 - **Charms with identities and properties of their own, fitted or not** (Character development, charms and the Book): 2 wanted, 0 defects
 - **Every power given traced to its source and its terms** (Character development, charms and the Book): 1 wanted, 0 defects
 - **Cities of the canon, seated by rule** (Settlements): 1 wanted, 0 defects
 - **Learning: colleges, libraries, scholars** (Institutions): 2 wanted, 0 defects
 - **Maps that tell known, inferred, reported and walked ground apart** (Exploration and adventure sites): 1 wanted, 0 defects
-- **Preparation, light, supplies, wounds and retreat in how exploring goes** (Exploration and adventure sites): 1 wanted, 2 defects
 - **A tune, a practice or a rite that returns changed in meaning** (Art, music and everyday pleasures): 1 wanted, 0 defects
 - **Differences between peoples that teach and trade, not only colour** (Art, music and everyday pleasures): 1 wanted, 0 defects
 - **Ordinary life with worth of its own, apart from danger and loot** (Art, music and everyday pleasures): 2 wanted, 0 defects
