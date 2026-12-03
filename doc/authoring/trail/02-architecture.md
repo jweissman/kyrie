@@ -30,7 +30,7 @@ authored adventure as a *province* beyond a march, installed lazily the first ti
 (`PlaySession.checkpoint()` and `PlaySession.resume()`, `src/session/play-session.ts`); the browser keeps it locally
 (`web/reader/reader-store.ts`). Randomness is keyed by identity, not by order, so the same seed and the same choices
 give the same history, and a kept trace (`test/fixtures/traces`) proves a change moved nothing it should not
-(`bun scripts/redigest-trace.ts <name>` says whether play itself changed). Known debts: one save format and a single
+(`bun scripts/trace-repin.ts <name>` says whether play itself changed). Known debts: one save format and a single
 autosave path (ARV-A24), process-global caches (ARV-H7, COR-04), determinism verified only by traces (ARV-H6).
 
 **Where the layers leak today** (open obligations, in the [findings index](../../history/findings/index.md)):

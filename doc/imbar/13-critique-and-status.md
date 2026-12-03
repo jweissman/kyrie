@@ -97,7 +97,7 @@ How it got there, because the path matters to a merge: earlier runs were lost to
 edits under them; one stopped on lint, one on a typecheck error in my own test. The first complete run found 29
 failures, and all were consequences of this branch: 24 were a stale page bundle (`bun run web:build` rewrites
 `web/bundles.generated.json`); **adding any province to `countries.json` re-seeds every drawn world** (I tried all
-four sides), which broke one recorded trace (`wren-tower-climbed`, re-recorded with `scripts/redigest-trace.ts`:
+four sides), which broke one recorded trace (`wren-tower-climbed`, re-recorded with `scripts/trace-repin.ts`:
 "it comes where it came") and two tests tied to a seed (`wild-meetings` now draws seed `jade`; `exploration` takes up
 a journey again after a boar stops it). A merge that adds a province on `main` will need the same three steps.
 
@@ -176,6 +176,6 @@ the lieutenant is the only Deem rank with its own table beyond folk and temper.
 **Verification, plainly.** A full `bun test --parallel` on the tree at `880baf7` ran 2940 pass, 115 skip, 6 fail. Five of
 the six were mine (a Mangrow person id that collided with Book of Faces' marker; a Lull fixture missing a new file; the
 lieutenant rolling a dwarf thief), and one was the ring's `one-imbar` break; each has been fixed and its test
-rerun green, as have `all-in-one-world`, `traces` (with `wren-tower-climbed` redigested), `wild-meetings`,
+rerun green, as have `all-in-one-world`, `traces` (with `wren-tower-climbed` re-pinned), `wild-meetings`,
 `exploration` and `factors-handoff`. **I have not rerun the entire suite on the final tree**, so no whole-suite figure is
 claimed for it; lint and typecheck are clean.

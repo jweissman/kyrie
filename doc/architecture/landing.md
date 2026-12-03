@@ -13,7 +13,7 @@ full suite, the browser specs, the long descents) are CI's, by `gh workflow run 
   `KYRIE_LAND_FF=<checkout>` fast-forwards a checkout (the owner's) after.
 - `scripts/landing/fold.sh <since> <branch>` folds an agent's branch onto the lead's, commit by commit. It carries the
   mechanical conflicts: the web bundle and the handbook made again; a kept trace or the laboratory taken from the branch
-  (then `bun scripts/redigest-trace.ts <name>` and `bun scripts/laboratory.ts`); the register's and features' rows
+  (then `bun scripts/trace-repin.ts <name>` and `bun scripts/laboratory.ts`); the register's and features' rows
   unioned by id. Anything else stops it.
 - `scripts/landing/resolve-rows.py <file>` unions conflicted register rows by id; `scripts/landing/set-status.py
   <register> <edits.json>` sets rows' status cells by id (`{"ID": {"status": "fixed (…)"}}`; never a `|` in a cell).

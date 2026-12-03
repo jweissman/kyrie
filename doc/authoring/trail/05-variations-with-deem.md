@@ -53,7 +53,7 @@ each followed:
 2. `bin/kyrie world <seed>` parses and compiles every template with the world: a mistake fails here.
 3. `bin/kyrie play --world <seed> --as … "<label>" "zzqqxx"` to see it offered.
 4. The spec that holds it (`test/undertown-callings.test.ts`, `test/generated-economy.test.ts`), and
-   `bun scripts/redigest-trace.ts wren-tower-climbed` to see whether a kept trace's play moved.
+   `bun scripts/trace-repin.ts wren-tower-climbed` to see whether a kept trace's play moved.
 5. `bun run web:build` so the browser bundles the changed data.
 
 ## A meeting of your own, found and met (journey 5, 7 November)

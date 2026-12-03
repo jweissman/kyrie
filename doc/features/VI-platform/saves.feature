@@ -30,7 +30,7 @@ Feature: Saving and loading
     Wanted: R6: durable command aliases and step-scoped digests for kept transcripts
     Status: open (26 Nov)
     How: whole-world and creature digests move with catalog changes even when play comes to the same place, watch and
-      words; `scripts/redigest-trace.ts` verifies the kept outcome before accepting new digests. Remains: durable
+      words; `scripts/trace-repin.ts` verifies the kept outcome before accepting new digests. Remains: durable
       command aliases and digests narrowed to what a step reads, without hiding meaningful changes
     Sources: R6, H §2.10, UNT-217
     When: M21, lead
