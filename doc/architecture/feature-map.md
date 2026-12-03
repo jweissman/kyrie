@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 617 pins (584 met, 2 missing, 31 unwritten; 65 experience pins in 6 families); 1056 live rows, 330 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 617 pins (584 met, 2 missing, 31 unwritten; 65 experience pins in 6 families); 1058 live rows, 330 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -140,7 +140,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
-- **Fights that cost** · represented · 30 met · 27 wanted · 25 defects
+- **Fights that cost** · represented · 30 met · 27 wanted · 26 defects
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
@@ -573,7 +573,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Places to explore
 
-- **Dungeons and sites** · represented · 20 met · 21 wanted · 12 defects
+- **Dungeons and sites** · represented · 20 met · 21 wanted · 11 defects
   - ✓ leads every life creation offers on s0 to the stair under the fallen stones within twelve moves
   - ✓ is noticed from the first town, prepared for, recruited for, explored, fought, searched and returned from
   - ✓ rolls what newcomers carry on Deem by their kind and depth, more deeper
@@ -887,8 +887,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 ### People's motives, memory and bonds
 
 - **People with lasting interests, commitments, fears, desires and priorities** · no representative · 0 met · 0 wanted · 0 defects
-- **Temperament in how a person acts and speaks, never in what an act means** · represented · 4 met · 1 wanted · 0 defects
+- **Temperament in how a person acts and speaks, never in what an act means** · represented · 4 met · 3 wanted · 0 defects
   - direction OR-2524 P3: Natures, roles and graded features for every person a world draws (beyond the first town's three),…
+  - requirement OR-7330 P2: The persona core's graded words as checks in a scene script: 27 attributes in four dimensions…
+  - requirement OR-7331 P2: The big six a projection of the persona core, not numbers of their own: each of three terms, each…
 - **Mood and the moment apart from settled disposition** · no representative · 0 met · 0 wanted · 0 defects
 - **People who remember what was done to them and with them** · represented · 4 met · 0 wanted · 0 defects
 - **Trust, affection, rivalry, loyalty, resentment and fear grown by experience** · no representative · 0 met · 0 wanted · 0 defects
