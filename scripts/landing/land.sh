@@ -35,14 +35,17 @@ for i in $(seq 1 40); do
     echo "PUSHED $h"
     # The push's run, waited for until it is listed: read 25 seconds after the push, it had not always been, and an
     # empty id watched read as red (roundE, 28 November: a docs landing said "main is red" with its run still going).
-    id=""; for _ in $(seq 1 20); do
+    # Fifteen minutes: GitHub had listed a push's run after more than five (2 December, three landings read as lost).
+    id=""; for _ in $(seq 1 60); do
       sleep 15
       id=$(gh run list --branch main --limit 6 --json databaseId,headSha,name,event \
         -q ".[] | select(.name==\"CI\" and .event==\"push\" and (.headSha|startswith(\"$h\"))) | .databaseId" | head -1)
       [ -n "$id" ] && break
     done
     [ -n "$id" ] || { echo "CI RUN NOT FOUND $h"; exit 1; }
-    green=0; gh run watch "$id" --interval 60 --exit-status > /dev/null 2>&1 && green=1
+    # The run's own conclusion, read after the watch: a watch broken off by the network had read as red.
+    gh run watch "$id" --interval 60 > /dev/null 2>&1
+    green=0; [ "$(gh run view "$id" --json conclusion -q .conclusion)" = success ] && green=1
     [ "$green" = 1 ] && echo "CI GREEN $h" || echo "CI RED $h"
     # The owner's checkout is fast-forwarded only to a green main: a red one is mended or reverted first (25 November:
     # a red main had been brought into the owner's checkout).
