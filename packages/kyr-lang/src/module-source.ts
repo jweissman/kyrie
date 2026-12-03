@@ -1,6 +1,7 @@
 import type { Change, Entity, Observation, Operator, Predicate } from './module';
 import type { PassageSpec } from './world-constructs';
 import { ModuleParser } from './module-parser';
+import { ModuleWriter } from './module-writer';
 import { TemplatedPredicates } from './templated-predicates';
 import { TemplateShapes } from './template-shapes';
 import type { Field } from './module-made';
@@ -90,6 +91,35 @@ export class ModuleSource {
   static asserted(provenance: Provenance, name: string, ...args: string[]): string {
     return ModuleSource.initially(ModuleSource.assert(name, ...args), `  Initially Assert ${name}(${args.join(', ')}).`,
       provenance);
+  }
+  // An Observe made as a value with its Kyr written from it (`Observe <id> at <place>[ as <aspect>] when <condition>
+  // "<text>"[ teaches <fact>].`): a generator that says only the value writes no Kyr of its own (OR-2155).
+  static observed(o: Observation, provenance: Provenance): string {
+    const kyr = `  Observe ${o.id} at ${o.place}${o.aspect ? ` as ${o.aspect}` : ''} when ${ModuleSource.condition(o.when)} `
+      + `${JSON.stringify(o.text)}${o.teaches ? ` teaches ${o.teaches}` : ''}.`;
+    return ModuleSource.observe(o, kyr, provenance);
+  }
+  // A condition as it is written, in brackets only where they are needed (a and (b or c)): not as ModuleWriter
+  // brackets every part.
+  static condition(p: Predicate): string {
+    if (p.kind === 'and' || p.kind === 'or') {
+      return `${ModuleSource.part(p.left, p.kind, true)} ${p.kind} ${ModuleSource.part(p.right, p.kind, false)}`;
+    }
+    if (p.kind === 'not') {
+      const v = p.value, bare = v.kind === 'call' || v.kind === 'boolean' || v.kind === 'not';
+      return `not ${bare ? ModuleSource.condition(v) : `(${ModuleSource.condition(v)})`}`;
+    }
+    return ModuleWriter.predicate(p);
+  }
+  // One side of an and or an or: bare unless it is another (the right of a like one, as the parser groups it, bare).
+  private static part(p: Predicate, kind: 'and' | 'or', left: boolean): string {
+    const bare = (p.kind !== 'and' && p.kind !== 'or') || (!left && p.kind === kind);
+    return bare ? ModuleSource.condition(p) : `(${ModuleSource.condition(p)})`;
+  }
+  // `Entity <id>: <type> "<name>".`, made as the field its line is (a town's quarter: RegionQuarters).
+  static entity(provenance: Provenance, id: string, type: string, name: string): string {
+    return ModuleSource.field({ field: 'entity', value: { id, type, name } },
+      `  Entity ${id}: ${type} ${JSON.stringify(name)}.`, provenance);
   }
   // The lines standing for a Topic made as a value: its condition is the generator's few words, read as the parser
   // reads a predicate, once for each text (each keeper of the country asked of one land beyond has the same: fifteen

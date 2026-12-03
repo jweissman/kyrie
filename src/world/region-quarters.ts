@@ -1,5 +1,6 @@
 import table from '../../data/generation/town/quarters.json';
 import type { Region } from './region-writer';
+import { ModuleSource } from 'kyr-lang';
 
 interface Quarter { name: string; heart: string; roles: string[] }
 interface Laid { quarter: Quarter; places: string[]; heart: string }
@@ -17,16 +18,22 @@ const quarters = table as unknown as { least: number; quarters: Record<string, Q
 // the town calls its heart ("the market-place"), not by the table's word for every town's ("the green"): standing on
 // the market-place of Reedford, the page had called where the company stood "the green", and the shops "the market".
 export class RegionQuarters {
+  // Each quarter declared as values (ModuleSource: the parser's fields for its lines, their Kyr beside them), never
+  // read back as text (3 December).
+  private static by(construct: string): { generator: string; construct: string } {
+    return { generator: 'region-quarters', construct };
+  }
   static lines(region: Region, written: string[]): string[] {
-    const q = JSON.stringify, out: string[] = [];
+    const out: string[] = [];
     for (const s of region.settlements) {
       const roles = this.roles(s.id, written);
       if (roles.length < quarters.least) { continue; }
       const laid = this.laid(roles, this.open(s.id, written));
       for (const [id, { quarter, places, heart }] of Object.entries(laid)) {
-        out.push(`  Entity ${s.id}_q_${id}: quarter ${q(this.named(quarter.name, { town: s, heart, written }))}.`,
-          `  Initially Assert heartOf(${s.id}_q_${id}, ${s.id}_${heart}).`,
-          ...places.map(r => `  Initially Assert inQuarter(${s.id}_${r}, ${s.id}_q_${id}).`));
+        out.push(ModuleSource.entity(this.by('Entity'), `${s.id}_q_${id}`, 'quarter',
+          this.named(quarter.name, { town: s, heart, written })),
+        ModuleSource.asserted(this.by('Initially'), 'heartOf', `${s.id}_q_${id}`, `${s.id}_${heart}`),
+        ...places.map(r => ModuleSource.asserted(this.by('Initially'), 'inQuarter', `${s.id}_${r}`, `${s.id}_q_${id}`)));
       }
     }
     return out;

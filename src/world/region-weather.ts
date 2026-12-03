@@ -91,7 +91,7 @@ export class RegionWeather {
   // roof; and on each green, the season as the calendar turns. Where a kind of weather has nothing to show (a fair day
   // indoors), nothing is said.
   private static seen(region: Region, kinds: string[]): string[] {
-    const q = JSON.stringify, at = this.tables.skyAt.groups;
+    const at = this.tables.skyAt.groups;
     const places: [string, 'green' | 'road' | 'wild' | 'roof'][] = [
       ...region.settlements.map(s => [`${s.id}_green`, 'green'] as [string, 'green']),
       ...region.settlements.filter(s => SettlementWriter.rooms(region, s).taproom)
@@ -101,22 +101,20 @@ export class RegionWeather {
     return [...places.flatMap(([room, kind]) => kinds.filter(k => at[k]?.[kind]).map(k => {
       const sky = ModuleWriter.call('state', 'sky', `weather_${k}`), text = at[k]![kind];
       return this.observe({ id: `${room}_sky_${k}`, place: room, when: kind === 'roof' ? sky
-        : ModuleSource.all(sky, this.light), text, aspect: 'weather' },
-      `  Observe ${room}_sky_${k} at ${room} as weather when state(sky, weather_${k})${kind === 'roof' ? '' : ' and not dark()'} ${q(text)}.`);
+        : ModuleSource.all(sky, this.light), text, aspect: 'weather' });
     })),
     ...region.settlements.flatMap(s => CampaignTick.seasons.flatMap((season, i) => {
       const line = this.tables.seasonLine.groups[season]?.[0];
       const now: Predicate = { kind: 'compare', left: ModuleWriter.call('season', 'clock'),
         right: ModuleWriter.number(i + 1), operator: '==' };
       return line ? [this.observe({ id: `${s.id}_season_${season}`, place: `${s.id}_green`,
-        when: ModuleSource.all(this.light, now), text: line, aspect: 'weather' },
-      `  Observe ${s.id}_season_${season} at ${s.id}_green as weather when not dark() and season(clock) == ${i + 1} ${q(line)}.`)] : [];
+        when: ModuleSource.all(this.light, now), text: line, aspect: 'weather' })] : [];
     }))];
   }
   // What is seen of the weather declared as values (ModuleSource: AX-04, the country's most numerous Observe after its
-  // stretches'), each with its line beside it.
-  private static observe(o: Observation, kyr: string): string {
-    return ModuleSource.observe(o, kyr, { generator: 'region-weather', construct: 'Observe' });
+  // stretches'), each with its line, written from it, beside it.
+  private static observe(o: Observation): string {
+    return ModuleSource.observed(o, { generator: 'region-weather', construct: 'Observe' });
   }
   // not dark(), as the parser makes it (made as the class is, so of nothing imported).
   private static readonly light: Predicate = { kind: 'not', value: { kind: 'call', name: 'dark', args: [] } };
