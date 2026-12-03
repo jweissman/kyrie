@@ -117,6 +117,9 @@ The language audit of 2 December (`packages/kyr-lang/doc/reviews/kyr-lang-consol
 arriving on main; it supersedes as an assessment the two reports beside it) judges Kyr a serious language core whose
 remaining weakness is the compiler's and the author's coherence, not execution. Its path, in order:
 
+- **held** Scene flow made explicit: every page ends `-> page`, `-> next`, `-> back` or `-> roll [Table]`, and
+  markdown tables as Deem tables, first for transitions; after binding authority for pages and acts. (Today no page
+  of 169 uses a link.) [Scene flow, 3 December](direction-2026-12-03-scene-flow.md).
 - **next · candidate** Binding authority: every authored declaration and reference one identity, namespace, type and
   exact span, in the existing pass (OR-700, OR-1370, OR-1371). No parallel parse.
 - **next** `Action once` and `done(<act>)` (OR-6500); `Action … with <person>` (OR-6503); shared phases on two real
