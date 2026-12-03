@@ -1,6 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from '../ui/screen-types';
 import type { ItemCatalog } from '../item-catalog';
+import type { Change } from 'kyr-lang';
 import { SkillReading } from './skill-reading';
 import { CompanyRecall } from './company-recall';
 
@@ -27,12 +28,8 @@ export class Means {
   // Who sells a kind it needs, or a kind that gives a skill it needs (a kind of the catalog kept on a shelf, or a
   // good of the module's own, sold).
   static sources(campaign: Campaign, needs: string[]): Lead['from'] {
-    const w = campaign.world, catalog = campaign.catalog, kinds = new Set([...needs, ...catalog.ids.filter(k => {
-      const item = catalog.find(k);
-      return !!item && needs.some(n => item.capability === n || item.aids?.includes(n));
-    })]);
-    const sold = [...campaign.module.initial.flatMap(c => c.kind === 'set' && c.call.name === 'shelf'
-      && kinds.has(c.call.args[1]!) ? [[c.call.args[0]!, c.call.args[1]!] as const] : []),
+    const w = campaign.world, kinds = this.kinds(campaign.catalog, needs);
+    const sold = [...this.shelves(campaign.module.initial).filter(([, kind]) => kinds.has(kind)),
     ...w.relates('sells') ? w.related('sells').filter(r => kinds.has(r.args[1]!))
       .map(r => [r.args[0]!, r.args[1]!] as const) : []];
     // Where the company knows the seller to be (seen, or the shop it knows they keep), never where they stand unseen
@@ -42,4 +39,33 @@ export class Means {
       return [seller, { seller, kind, ...at ? { at } : {} }];
     })).values()];
   }
+  // The kinds that meet these needs: the needs, and every kind of the catalog that gives one of them or aids it. Found
+  // once for the catalog's kinds as they are and the needs (every kind of the catalog had been gone through for each
+  // frame with a barred way on).
+  private static kinds(catalog: ItemCatalog, needs: string[]): ReadonlySet<string> {
+    const ids = catalog.ids, key = `${ids.length}\u0000${needs.join('\u0000')}`;
+    let kept = this.kinded.get(ids);
+    if (!kept) { kept = new Map(); this.kinded.set(ids, kept); }
+    const had = kept.get(key);
+    if (had) { return had; }
+    const kinds = new Set([...needs, ...ids.filter(k => {
+      const item = catalog.find(k);
+      return !!item && needs.some(n => item.capability === n || item.aids?.includes(n));
+    })]);
+    kept.set(key, kinds);
+    return kinds;
+  }
+  // What the module sets on a shelf at the start, each seller and kind, in its order: read once for its first facts as
+  // they are (a country's are tens of thousands, gone through for each frame with a barred way on).
+  private static shelves(initial: readonly Change[]): readonly (readonly [string, string])[] {
+    const kept = this.shelved.get(initial);
+    if (kept?.length === initial.length) { return kept.shelves; }
+    const shelves = initial.flatMap(c => c.kind === 'set' && c.call.name === 'shelf'
+      ? [[c.call.args[0]!, c.call.args[1]!] as const] : []);
+    this.shelved.set(initial, { length: initial.length, shelves });
+    return shelves;
+  }
+  private static readonly shelved = new WeakMap<readonly Change[], { length: number;
+    shelves: readonly (readonly [string, string])[] }>();
+  private static readonly kinded = new WeakMap<readonly string[], Map<string, ReadonlySet<string>>>();
 }
