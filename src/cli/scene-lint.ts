@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { ModuleParser, SceneLowering, SceneProse, type ScriptLine } from 'kyr-lang';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { ClauseLoad } from '../presentation/clause-load';
@@ -31,12 +31,18 @@ export class SceneLint {
     return [...dirs.flatMap(d => this.compiled(files.filter(f => dirname(f) === d))),
       ...files.flatMap(file => this.prose(file, opts))];
   }
-  // The folder's scripts lowered and read as Kyr: whatever fails, said at the script's place.
+  // The folder's scripts lowered and read as Kyr: whatever fails, said at the script's place. The folder's own Kyr
+  // files (a script's companions: what prose cannot say, its kinds among them) are read first, into the same
+  // vocabulary, as the module reads them; their own faults are the Kyr lint's to say.
   static compiled(files: readonly string[]): Finding[] {
     const texts = files.map(file => ({ file, text: readFileSync(file, 'utf8') }));
+    const context = CanonVocabulary.context(), dir = dirname(files[0]!);
+    for (const kyr of existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.kyr')).sort() : []) {
+      try { ModuleParser.parseWithin(context, readFileSync(join(dir, kyr), 'utf8')); } catch { /* the Kyr lint's */ }
+    }
     try {
       return SceneLowering.lower(texts, SceneTexts.phrases(this.root)).modules.flatMap(m => {
-        try { ModuleParser.parseWithin(CanonVocabulary.context(), m.kyr); return []; } catch (e) {
+        try { ModuleParser.parseWithin(context, m.kyr); return []; } catch (e) {
           return [this.error('compile', m.file, (e as Error).message)];
         }
       });
