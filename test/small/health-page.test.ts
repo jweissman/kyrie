@@ -86,11 +86,15 @@ describe('the health meter', () => {
     expect(lines).toContain('  World                    —  not measured since 1 Dec 08:07');
     expect(lines).toContain('  Fun                      —  not measured');
   });
-  it('says each meter by its own reading: the Atlas census\'s "ground," is no cold-play round', () => {
-    const atlas = { said: 'the strict pass holds: 0 coloured claims of the first act without a ground, 0 unjustified',
-      at: '2026-12-01T08:30:00Z', from: 'Atlas census', fresh: 2 };
-    expect(HealthPage.meter({ ...doc(), readings: { atlas } }, now)).toContain(
-      '  Atlas       ██████████ 100  every coloured claim grounded');
+  it('scores the Atlas by its use, the colours offered and taken, with its census\'s honesty as the floor', () => {
+    const exposure = { said: '4 of the five Atlas colours both offered and taken, the median walk (reported, not held)',
+      at: '2026-12-01T08:30:00Z', from: 'world gate', fresh: 2 };
+    const census = (bare: number) => ({ said: `the strict pass holds: ${bare} coloured claims of the first act without a `
+      + 'ground, 0 unjustified', at: '2026-12-01T08:30:00Z', from: 'Atlas census', fresh: 2 });
+    expect(HealthPage.meter({ ...doc(), readings: { exposure, atlas: census(0) } }, now)).toContain(
+      '  Atlas       ████████░░  80  4 of 5 colours offered and taken; every claim grounded');
+    expect(HealthPage.meter({ ...doc(), readings: { exposure, atlas: census(2) } }, now)).toContain(
+      '  Atlas       ░░░░░░░░░░   0  2 coloured claims without a ground');
   });
   it('reads the committed page whole: every meter scored', () => {
     const kept = HealthPage.read(root);

@@ -67,21 +67,24 @@ export class HealthPage {
   // ones, and why it is so, its two lowest. A stale or missing segment draws no bar and counts for nothing either way.
   // Each meter: its reading, its name, what its sentence says, and how that scores: the share an "N of M" says (from
   // the group given), or 100 less each count by its cost.
-  static readonly meters: [string, string, RegExp, number | number[]][] = [
+  static readonly meters: [string, string, RegExp, number | number[] | 'five'][] = [
     ['verdict', 'Fun', /is (\d+) of (10), (with|and no)/, 1],
     ['cold', 'Cold play', /round, ([\w-]+)'s, scored (\d+) of (100)/, 2],
     ['defects', 'Defects', /(\d+) P0 and (\d+) P1/, [30, 5]],
     ['quality', 'Experience', /(\d+) of (\d+) measures/, 1],
     ['performance', 'Speed', /(\d+) of (\d+) of BRIEF/, 1],
     ['world', 'World', /(\d+) of (\d+) world-gate/, 1],
-    ['atlas', 'Atlas', /(\d+) coloured claims .*, (\d+) unjustified/, [10, 10]],
+    // The Atlas by its use (the owner, 3 December: "atlas distribution/exposure in actual"): the colours a walk is both
+    // offered and takes; its census's honesty is the floor (HealthPage.grounded), not the score.
+    ['exposure', 'Atlas', /^(\d+) of the five Atlas colours/, 'five'],
     ['parity', 'Parity', /diverge (\d+) times .* and (\d+)/, [10, 10]],
     ['features', 'Features', /(\d+) of (\d+) capabilities/, 1],
     ['exit', 'Exit', /(\d+) of M22-beta's (\d+) .*, (\d+) accepted/, 1],
   ];
-  static score(said: string, pattern: RegExp, by: number | number[]): Scored | null {
+  static score(said: string, pattern: RegExp, by: number | number[] | 'five'): Scored | null {
     const m = pattern.exec(said);
     if (!m) { return null; }
+    if (by === 'five') { return { score: Math.round(100 * Number(m[1]) / 5), why: `${m[1]} of 5 colours offered and taken` }; }
     if (Array.isArray(by)) {
       return { score: Math.max(0, 100 - by.reduce((t, c, i) => t + c * Number(m[i + 1]), 0)), why: this.why(m) };
     }
@@ -111,7 +114,6 @@ export class HealthPage {
   // What is reported beside the meter, not scored: the life's days and the debt, in a few words.
   static readonly reported: [string, RegExp, string][] = [
     ['daily', /^([\d.]+) a game day/, '$1 fights a game day'],
-    ['exposure', /^(\d+) of the five/, '$1 of 5 Atlas colours taken'],
     ['novelty', /^(\d+) words/, '$1 new words in the second hour'],
     ['debt', /edges (\d+), edges in folder cycles (\d+), closure-lint findings (\d+)/,
       'debt $1 wrong-way edges, $2 in cycles, $3 lint findings'],
@@ -122,8 +124,19 @@ export class HealthPage {
       const r = doc?.readings[id];
       if (!r || this.stale(r, now)) { return { name, score: null, why: r ? `not measured since ${this.when(r.at)}` : 'not measured' }; }
       const day = this.when(r.at).split(' ').slice(0, 2).join(' '), got = this.score(r.said, pattern, by);
-      return { name, score: got?.score ?? null, why: `${got?.why ?? r.said}${day === today ? '' : ` (${day})`}` };
+      const meter = { name, score: got?.score ?? null, why: `${got?.why ?? r.said}${day === today ? '' : ` (${day})`}` };
+      return id === 'exposure' ? this.grounded(meter, doc?.readings.atlas, now) : meter;
     });
+  }
+  // The Atlas's honesty as its floor: a mark without a ground (the Atlas census's strict pass) makes the meter nothing,
+  // whatever the walks took; held, the meter says so after its use.
+  static grounded(meter: Meter, census: Reading | undefined, now: Date): Meter {
+    const fresh = census && !this.stale(census, now) ? census.said : '';
+    const m = /(\d+) coloured claims .*, (\d+) unjustified/.exec(fresh);
+    if (!m) { return meter; }
+    const bad = Number(m[1]) + Number(m[2]);
+    return bad ? { name: meter.name, score: 0, why: `${bad} coloured claims without a ground` }
+      : { ...meter, why: `${meter.why}; every claim grounded` };
   }
   static meter(doc: HealthDoc | null, now = new Date()): string[] {
     const rows = this.scored(doc, now), read = rows.filter((r): r is Meter & { score: number } => r.score !== null);
