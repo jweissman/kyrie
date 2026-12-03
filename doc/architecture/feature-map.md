@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 155 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 628 pins (595 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1115 live rows, 371 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 155 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 628 pins (595 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1117 live rows, 371 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -463,9 +463,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 - **A life from level zero, little trained, to an exceptional figure** · no representative · 0 met · 0 wanted · 0 defects
 - **Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions** · no representative · 0 met · 0 wanted · 0 defects
-- **Skills as competence, abilities as interventions, perks as exceptional openings** · represented · 3 met · 2 wanted · 0 defects
+- **Skills as competence, abilities as interventions, perks as exceptional openings** · represented · 7 met · 4 wanted · 0 defects
   - requirement OR-6300 P2: Every difference in the engine that makes a difference also makes one on the character sheet (the…
   - requirement OR-6301 P3: Everything that makes a difference on the sheet is carried into the stories and the simulation…
+  - direction OR-7420 P2: The SRD six derived from the persona (the owner, 3 December; memory reference-eco-person): STR…
+  - requirement OR-7421 P2: One way to get a person (the owner, 4 December: "there should be one way to get a person, and it…
 - **Combinations of a life's properties that grant perks of their own** · represented · 1 met · 3 wanted · 0 defects
   - requirement OR-6071 P2: The start terrain held as a fact of the life: creation's terrain (protocol begin.terrain) is the…
   - requirement OR-6072 P2: A second list of perks, unlocked by conjunctions: shown beneath the first only when the life…

@@ -1546,7 +1546,7 @@ Also kept, without comment: memberOf, awake, slain, itemKind, ownedItem, knows, 
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 29 | 66 | 21 | 5 | 6 | 9 |
+| 30 | 66 | 22 | 5 | 6 | 9 |
 
 #### member, item, itemkind, fact
 
@@ -1801,6 +1801,12 @@ The calling each of the company follows (its class): who someone is, not only wh
 *Kyr · kind; relation(member, ancestrykind)* · `rule:world_core.ancestrykind`
 
 The people each of the company is of (their ancestry), for whoever would notice: an elf met by the elf factor had been met as anyone (Mission 20's second round).
+
+#### personaword, persona
+
+*Kyr · kind; measure(member, personaword)* · `rule:world_core.personaword`
+
+Who each of the company is (eco's persona, the owner, 3 December): twenty-six graded words in four quarters, each 1 to 6 and said by its own scale of four (data/generation/tables/persona.json), drawn for them by the person template, keyed by who they are (src/ports/persona.ts). Their wealth is the company's coin and their sway its station, where the world holds one; the rest are as drawn. A script asks `persona(m, persona_valor) >= 4`.
 
 #### manner, manner
 
