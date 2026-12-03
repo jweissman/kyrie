@@ -11247,7 +11247,28 @@
         "witnesses": []
        }
       ],
-      "t__wenna#leave": []
+      "t__wenna#leave": [
+       {
+        "id": "exit:t__barrow",
+        "witnesses": [
+         {
+          "id": "exit:t__barrow",
+          "aspects": [
+           "undertaking"
+          ],
+          "kind": "direct",
+          "grounds": [
+           {
+            "aspect": "undertaking",
+            "source": "memory",
+            "signal": "immediate",
+            "said": "Go up to the barrow on the hill."
+           }
+          ]
+         }
+        ]
+       }
+      ]
      },
      "depths": {
       "t__wenna/0:Talk/0:Ask Wenna about the road": {
@@ -11260,7 +11281,17 @@
       },
       "t__wenna#leave": {
        "intent": "Take your leave",
-       "title": "Take your leave"
+       "title": "Take your leave",
+       "why": [
+        {
+         "aspect": "undertaking",
+         "means": "your aim",
+         "said": "Go up to the barrow on the hill.",
+         "source": "memory",
+         "signal": "immediate"
+        }
+       ],
+       "more": "beside"
       }
      }
     },
@@ -16075,7 +16106,28 @@
        }
       ],
       "t__wenna/0:Talk/0:Ask Wenna about the road": [],
-      "t__wenna#leave": []
+      "t__wenna#leave": [
+       {
+        "id": "exit:t__barrow",
+        "witnesses": [
+         {
+          "id": "exit:t__barrow",
+          "aspects": [
+           "undertaking"
+          ],
+          "kind": "direct",
+          "grounds": [
+           {
+            "aspect": "undertaking",
+            "source": "memory",
+            "signal": "immediate",
+            "said": "Go up to the barrow on the hill."
+           }
+          ]
+         }
+        ]
+       }
+      ]
      },
      "depths": {
       "speech:on": {
@@ -16092,7 +16144,17 @@
       },
       "t__wenna#leave": {
        "intent": "Take your leave",
-       "title": "Take your leave"
+       "title": "Take your leave",
+       "why": [
+        {
+         "aspect": "undertaking",
+         "means": "your aim",
+         "said": "Go up to the barrow on the hill.",
+         "source": "memory",
+         "signal": "immediate"
+        }
+       ],
+       "more": "beside"
       }
      }
     },

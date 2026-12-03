@@ -165,7 +165,25 @@ export class AimLeading {
     // What bars the only way in is the step, as any bar is (AT-14: a winch's wheel had been a 'deeper' lead, and the
     // gold went on elsewhere).
     if (!into && bar) { return { aim, source: 'barred', next: [bar] }; }
-    return into ? { aim, source: 'deeper', next: [into.destination.id] } : undefined;
+    return into ? { aim, source: 'deeper', next: [into.destination.id] } : this.unfinished(campaign, screen, named, aim);
+  }
+  // Every way on from here been along, and a room of the site still to be gone to past them (rest): its first step
+  // there, back through rooms been to, as from anywhere in the site (OR-7363: the robbers' camp a dead end, back in
+  // the barrow's forecourt the lead had read the aim as here, and the long passage on to the cross-chamber was never
+  // gold; at the stair, the workings' adit been in, twelve acts).
+  private static unfinished(campaign: Campaign, screen: Screen, named: Set<string>, aim: string): AimLead | undefined {
+    const byId = EntityIndex.of(campaign.module.entities).byId, here = this.siteOf(byId, screen.place.id);
+    // From a place the aim names, a site gone down into from it (the workings from the stair), never the woods above.
+    const sites = new Set(screen.exits.flatMap(e => {
+      const site = this.siteOf(byId, e.destination.id), under = this.under(byId, e.destination.id);
+      return site && (named.has(site) || site === here || (named.has(screen.place.id) && under)) ? [site] : [];
+    }));
+    for (const site of sites) {
+      // Into the site by its rooms, never out again first (up from the stair to the woods, toward its other door).
+      const first = this.rest(campaign, screen.place.id, site);
+      if (first && this.siteOf(byId, first) === site) { return { aim, source: 'deeper', next: [first] }; }
+    }
+    return undefined;
   }
   // What the aim names lying on another level of the site the company is in, and a room of that level known: the way
   // there, barred ways and all, its first room the step (AT-15: from the barrow's cross-chamber, the back-stone seen
