@@ -5,14 +5,15 @@ import type { DeepPurpose } from './deep-purposes';
 import { DeepRooms } from './deep-rooms';
 import { Stones } from './stones';
 import { KyrTemplates } from '../kyr-template';
+import { LootTables } from '../loot-tables';
 
 // What a band of newcomers to a deep site carries (OR-1622: newcomers moving into emptied rooms had brought nothing to
 // take), rolled on Deem's `possessions` template by what kind of thing they are and how deep their level is
-// (data/generation/templates/treasure.json): how many things, of which of Orsino's treasure tiers, and how much coin.
-// Each thing is Orsino's loot of that tier (a stone, a stone of its own: Stones). It waits with them beyond the
-// workings, and is set down where they fall, in whichever room they had moved into: there to be taken only once they
-// are beaten. Drawn by the band's own key, so that what else the site holds is as it was.
-export interface Carried { things: number; tier: string; coin: number }
+// (data/generation/templates/treasure.json): the things themselves, each Orsino's loot of the level's tier, how many
+// they came to, and how much coin. A thing that is a stone is a stone of its own (Stones). It waits with them beyond
+// the workings, and is set down where they fall, in whichever room they had moved into: there to be taken only once
+// they are beaten. Drawn by the band's own key, so that what else the site holds is as it was.
+export interface Carried { things: { key: string }[]; count: number; tier: string; coin: number }
 export class DeepCarried {
   static readonly q = JSON.stringify;
   static readonly template = KyrTemplates.parse(text);
@@ -28,8 +29,8 @@ export class DeepCarried {
     said?: string }): string[] {
     const { id, beyond, key } = at, roll = this.roll(key, at.kind, at.depth), q = this.q, lines: string[] = [];
     const things: string[] = [];
-    for (let n = 0; n < roll.things; n++) {
-      const kind = Stones.loot(roll.tier, `${key}:${n}`), item = `${id}_carried${n}`;
+    for (const [n, thing] of roll.things.entries()) {
+      const kind = LootTables.unnamable.has(thing.key) ? undefined : thing.key, item = `${id}_carried${n}`;
       if (!kind) { continue; }
       if (Stones.kinds.has(kind)) {
         const g = Stones.drawn(`${key}:${n}`, kind);
