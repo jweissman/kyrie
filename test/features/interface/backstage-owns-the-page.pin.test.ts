@@ -9,7 +9,8 @@ import { ColourCensus } from '../../support/colour-census';
 // we're going to do it at all — it doesn't make sense on top of the existing dark glass UI"; the character page "needs
 // to be massively condensed; it's busy but also too spacey"). The engine hints the Book's theme (Books.theme), the
 // frame applies it: the paper under the whole window, no dark table and no leaf with a shadow laid on it, the head in
-// the paper's inks; and the character a statblock, its parts in small type in one view.
+// the paper's inks; and the character a statblock, its parts in small type in one view (recomposed 4 December, doc/design/character-page.md: the
+// likeness framed by its face in the head, the fight's column the widest).
 const rules = [...ColourCensus.rules(readFileSync('web/reader/folio.css', 'utf8'))];
 const rule = (test: RegExp) => rules.filter(r => test.test(r.selector));
 describe('Interface › The backstage owns the page', () => {
@@ -32,11 +33,11 @@ describe('Interface › The backstage owns the page', () => {
   });
   it('sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type', () => {
     const body = (s: string) => rules.filter(r => r.selector.includes(s)).map(r => r.body).join(' ');
-    expect(body('.character .head-of .sat')).toMatch(/width: 56px/);
+    expect(body('.character .head-of .likeness')).toMatch(/width: clamp\(64px, 7vw, 96px\)/);
     expect(body('.character .head-of .who')).toMatch(/var\(--fs-title\)/);
     expect(rules.find(r => r.selector === ':root [data-theme="folio"] .character .values')?.body)
       .toMatch(/repeat\(6, minmax\(0, 1fr\)\)/);
     expect(rules.find(r => r.selector === ':root [data-theme="folio"] .character .sheet-grid')?.body)
-      .toMatch(/grid-template-columns: minmax\(0, 1\.2fr\) minmax\(0, 1fr\) minmax\(0, \.9fr\)/);
+      .toMatch(/grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1\.15fr\) minmax\(0, \.95fr\)/);
   });
 });
