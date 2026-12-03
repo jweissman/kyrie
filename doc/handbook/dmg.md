@@ -5050,7 +5050,7 @@ Orsino's planes, traps, wonders, treasure and magic items, with how much of each
 | Blurred | saveVersusMagic 2 ac -1 evasion 10 | faithful |
 | Burning | onTurnEnd [{"type":"damage","amount":"=1d3","kind":"fire"}] | faithful |
 | Calm | immuneFear true immuneInsanity true toHit 1 saveVersusWill 2 | faithful |
-| Chanting | saveVersusAll 1 bonusSpellDC 1 bonusSpellSlots 1 toHit 2 onTurnEnd [{"type":"heal","amount":"=1d3 + #level","target":"allies"}] | represented |
+| Chanting | saveVersusAll 1 bonusSpellDC 1 bonusSpellSlots 1 toHit 2 onTurnEnd [{"type":"heal","amount":"=1d3 + #level","target":"allies"}] | adapted |
 | Charmed | changeAllegiance true | faithful |
 | Clarity | allRolls 2 immuneCharm true | faithful |
 | Confused | randomActions true | faithful |
@@ -5083,7 +5083,7 @@ Orsino's planes, traps, wonders, treasure and magic items, with how much of each
 | Feebleminded | int -4 wis -4 cha -4 allRolls -2 mayUseItems false | represented |
 | Fireproof | resistFire 0.5 | adapted |
 | Flight | evasion 20 ac -5 | faithful |
-| Focus | toHit 2 saveVersusMagic 3 bonusSpellDC 2 bonusSpellSlots 1 | represented |
+| Focus | toHit 2 saveVersusMagic 3 bonusSpellDC 2 bonusSpellSlots 1 | adapted |
 | Frozen | noActions true dex -5 | faithful |
 | Ghost Touch | onAttackHit [{"type":"damage","amount":"=1d3","kind":"necrotic","target":"target"}] | faithful |
 | Cat's Grace | dex 2 evasion 5 | faithful |
@@ -5110,8 +5110,8 @@ Orsino's planes, traps, wonders, treasure and magic items, with how much of each
 | Severely Distracted | toHit -2 bonusDamage -2 evasion -10 allRolls -1 | faithful |
 | Mammoth's Endurance | con 6 tempHp 40 | faithful |
 | Major False Life | tempHp =20d6 + 4 * #level resistNecrotic 0.5 saveVersusDeath 2 | faithful |
-| Greater Focus | toHit 4 saveVersusMagic 5 bonusSpellDC 4 bonusSpellSlots 2 | represented |
-| Archmage's Insight | int 6 allRolls 3 saveVersusAll 5 bonusSpellDC 4 bonusSpellSlots 1 | represented |
+| Greater Focus | toHit 4 saveVersusMagic 5 bonusSpellDC 4 bonusSpellSlots 2 | adapted |
+| Archmage's Insight | int 6 allRolls 3 saveVersusAll 5 bonusSpellDC 4 bonusSpellSlots 1 | adapted |
 | Greatly Inspired | toHit 4 bonusDamage 2 tempHp 15 saveVersusAll 2 | faithful |
 | Major Reflect | reflectDamagePercent 0.75 | faithful |
 | Major Spellturn | reflectSpellChance 0.75 | represented |

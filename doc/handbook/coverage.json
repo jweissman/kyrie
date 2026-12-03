@@ -48,8 +48,8 @@
     "total": 131,
     "feasible": 127,
     "catalogued": 1,
-    "represented": 17,
-    "executable": 113,
+    "represented": 13,
+    "executable": 117,
     "play-validated": 0
    },
    {
@@ -228,8 +228,8 @@
     "total": 154,
     "feasible": 149,
     "catalogued": 0,
-    "represented": 11,
-    "executable": 143,
+    "represented": 9,
+    "executable": 145,
     "play-validated": 0
    },
    {
@@ -646,10 +646,10 @@
     "family": "status",
     "concept": "condition",
     "total": 141,
-    "feasible": 129,
+    "feasible": 133,
     "catalogued": 0,
-    "represented": 12,
-    "executable": 127,
+    "represented": 8,
+    "executable": 131,
     "play-validated": 2
    },
    {
@@ -696,10 +696,10 @@
     "family": "trait",
     "concept": "character",
     "total": 100,
-    "feasible": 87,
+    "feasible": 88,
     "catalogued": 0,
-    "represented": 19,
-    "executable": 81,
+    "represented": 18,
+    "executable": 82,
     "play-validated": 0
    },
    {
@@ -798,11 +798,11 @@
   "phb": {
    "title": "Player's Handbook",
    "counts": {
-    "faithful": 718,
-    "adapted": 437,
+    "faithful": 724,
+    "adapted": 442,
     "represented": 4,
     "kyr": 768,
-    "unsupported": 59,
+    "unsupported": 48,
     "unreachable": 4,
     "data-only": 11
    },
@@ -928,11 +928,11 @@
      "id": "magic",
      "title": "Magic",
      "counts": {
-      "faithful": 207,
+      "faithful": 212,
       "adapted": 49,
       "represented": 0,
       "kyr": 7,
-      "unsupported": 26,
+      "unsupported": 21,
       "unreachable": 0,
       "data-only": 0
      }
@@ -941,11 +941,11 @@
      "id": "techniques",
      "title": "Techniques",
      "counts": {
-      "faithful": 52,
+      "faithful": 53,
       "adapted": 4,
       "represented": 0,
       "kyr": 16,
-      "unsupported": 3,
+      "unsupported": 2,
       "unreachable": 0,
       "data-only": 0
      }
@@ -968,10 +968,10 @@
      "title": "Feats",
      "counts": {
       "faithful": 3,
-      "adapted": 4,
+      "adapted": 5,
       "represented": 0,
       "kyr": 0,
-      "unsupported": 3,
+      "unsupported": 2,
       "unreachable": 0,
       "data-only": 0
      }
@@ -981,10 +981,10 @@
      "title": "Conditions",
      "counts": {
       "faithful": 121,
-      "adapted": 31,
+      "adapted": 35,
       "represented": 0,
       "kyr": 61,
-      "unsupported": 18,
+      "unsupported": 14,
       "unreachable": 0,
       "data-only": 0
      }
@@ -1008,9 +1008,9 @@
    "title": "Dungeon Master's Guide",
    "counts": {
     "faithful": 229,
-    "adapted": 38,
-    "represented": 28,
-    "kyr": 487,
+    "adapted": 42,
+    "represented": 24,
+    "kyr": 486,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 422,
+      "kyr": 421,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -1060,8 +1060,8 @@
      "title": "Appendix: Orsino's world material",
      "counts": {
       "faithful": 229,
-      "adapted": 38,
-      "represented": 28,
+      "adapted": 42,
+      "represented": 24,
       "kyr": 0,
       "unsupported": 0,
       "unreachable": 0,
@@ -10434,7 +10434,7 @@
   {
    "id": "ability:minor_foretelling",
    "title": "Minor Foretelling",
-   "status": "unsupported",
+   "status": "faithful",
    "book": "phb",
    "section": "magic/spells-arcane/spells-arcane-0"
   },
@@ -10875,7 +10875,7 @@
   {
    "id": "ability:foretelling",
    "title": "Foretelling",
-   "status": "unsupported",
+   "status": "faithful",
    "book": "phb",
    "section": "magic/spells-arcane/spells-arcane-4"
   },
@@ -11134,7 +11134,7 @@
   {
    "id": "ability:greater_augury",
    "title": "Greater Augury",
-   "status": "unsupported",
+   "status": "faithful",
    "book": "phb",
    "section": "magic/spells-arcane/spells-arcane-7"
   },
@@ -11274,7 +11274,7 @@
   {
    "id": "ability:foresight",
    "title": "Foresight",
-   "status": "unsupported",
+   "status": "faithful",
    "book": "phb",
    "section": "magic/spells-arcane/spells-arcane-9"
   },
@@ -12247,7 +12247,7 @@
   {
    "id": "ability:divine_power",
    "title": "Divine Power",
-   "status": "unsupported",
+   "status": "faithful",
    "book": "phb",
    "section": "magic/spells-divine/spells-divine-8"
   },
@@ -12450,7 +12450,7 @@
   {
    "id": "ability:chant",
    "title": "Chant",
-   "status": "unsupported",
+   "status": "faithful",
    "book": "phb",
    "section": "techniques"
   },
@@ -12954,7 +12954,7 @@
   {
    "id": "trait:mana_focusing",
    "title": "Focused Casting",
-   "status": "unsupported",
+   "status": "adapted",
    "book": "phb",
    "section": "feats"
   },
@@ -13038,7 +13038,7 @@
   {
    "id": "condition:major_insight",
    "title": "Archmage's Insight",
-   "status": "unsupported",
+   "status": "adapted",
    "book": "phb",
    "section": "conditions"
   },
@@ -13199,7 +13199,7 @@
   {
    "id": "condition:chanting",
    "title": "Chanting",
-   "status": "unsupported",
+   "status": "adapted",
    "book": "phb",
    "section": "conditions"
   },
@@ -13619,7 +13619,7 @@
   {
    "id": "condition:focus",
    "title": "Focus",
-   "status": "unsupported",
+   "status": "adapted",
    "book": "phb",
    "section": "conditions"
   },
@@ -13675,7 +13675,7 @@
   {
    "id": "condition:major_focus",
    "title": "Greater Focus",
-   "status": "unsupported",
+   "status": "adapted",
    "book": "phb",
    "section": "conditions"
   },
@@ -16601,13 +16601,6 @@
   {
    "id": "rule:world_core.ancestrykind",
    "title": "ancestrykind, hasAncestry",
-   "status": "kyr",
-   "book": "dmg",
-   "section": "world-rules/rules-core"
-  },
-  {
-   "id": "rule:world_core.personaword",
-   "title": "personaword, persona",
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-core"
@@ -21088,7 +21081,7 @@
   {
    "id": "orsino:status:chanting",
    "title": "Chanting",
-   "status": "represented",
+   "status": "adapted",
    "book": "dmg",
    "section": "orsino-world/orsino-status"
   },
@@ -21319,7 +21312,7 @@
   {
    "id": "orsino:status:focus",
    "title": "Focus",
-   "status": "represented",
+   "status": "adapted",
    "book": "dmg",
    "section": "orsino-world/orsino-status"
   },
@@ -21508,14 +21501,14 @@
   {
    "id": "orsino:status:major_focus",
    "title": "Greater Focus",
-   "status": "represented",
+   "status": "adapted",
    "book": "dmg",
    "section": "orsino-world/orsino-status"
   },
   {
    "id": "orsino:status:major_insight",
    "title": "Archmage's Insight",
-   "status": "represented",
+   "status": "adapted",
    "book": "dmg",
    "section": "orsino-world/orsino-status"
   },

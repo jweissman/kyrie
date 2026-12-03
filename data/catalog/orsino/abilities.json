@@ -2832,10 +2832,6 @@
     "level": 9,
     "school": "divination"
    },
-   "unsupported": {
-    "status:major_focus": "Applies major_focus, which Kyr cannot execute.",
-    "status:major_insight": "Applies major_insight, which Kyr cannot execute."
-   },
    "source": {
     "orsino": "arcaneSpell:foresight",
     "fidelity": "faithful"
@@ -2864,10 +2860,6 @@
     "tradition": "arcane",
     "level": 4,
     "school": "divination"
-   },
-   "unsupported": {
-    "status:major_focus": "Applies major_focus, which Kyr cannot execute.",
-    "status:major_insight": "Applies major_insight, which Kyr cannot execute."
    },
    "source": {
     "orsino": "arcaneSpell:foretelling",
@@ -3011,10 +3003,6 @@
     "tradition": "arcane",
     "level": 7,
     "school": "divination"
-   },
-   "unsupported": {
-    "status:major_focus": "Applies major_focus, which Kyr cannot execute.",
-    "status:major_insight": "Applies major_insight, which Kyr cannot execute."
    },
    "source": {
     "orsino": "arcaneSpell:greater_augury",
@@ -3872,9 +3860,6 @@
     "tradition": "arcane",
     "level": 0,
     "school": "divination"
-   },
-   "unsupported": {
-    "status:focus": "Applies focus, which Kyr cannot execute."
    },
    "source": {
     "orsino": "arcaneSpell:minor_foretelling",
@@ -6255,9 +6240,6 @@
     }
    ],
    "level": 1,
-   "unsupported": {
-    "status:chanting": "Applies chanting, which Kyr cannot execute."
-   },
    "source": {
     "orsino": "divineSpell:chant",
     "fidelity": "faithful"
@@ -7413,9 +7395,6 @@
     "tradition": "divine",
     "level": 8,
     "domain": "law"
-   },
-   "unsupported": {
-    "status:major_insight": "Applies major_insight, which Kyr cannot execute."
    },
    "source": {
     "orsino": "divineSpell:divine_power",

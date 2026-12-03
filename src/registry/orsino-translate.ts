@@ -22,6 +22,8 @@ export interface OrsinoBackground {
 const OMITTED: Record<string, string> = {
   displayClass: 'Presentation only.', searchBonus: 'Kyr skill checks are deterministic.',
   examineBonus: 'Kyr skill checks are deterministic.', pickLockBonus: 'Kyr skill checks are deterministic.',
+  bonusSpellSlots: 'Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the '
+    + 'table\'s.',
   disarmTrapBonus: 'Kyr skill checks are deterministic.', gatherInformationBonus: 'Kyr skill checks are deterministic.',
 };
 const NUMERIC = ['toHit', 'ac', 'evasion', 'damageReduction', 'criticalRangeIncrease', 'initiative', 'allRolls',

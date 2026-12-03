@@ -221,6 +221,10 @@
    "cosmetic",
    "Presentation only."
   ],
+  "modifier:bonusSpellSlots": [
+   "cosmetic",
+   "Orsino declares it (Status.ts) and shows it, but no slot table reads it: a caster's slots are the table's. Kyr omits it, and a feat that is nothing else (Focused Casting) is not offered (Advancement.inert)."
+  ],
   "modifier:displayName": [
    "cosmetic",
    "Presentation only."

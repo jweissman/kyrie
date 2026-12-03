@@ -275,12 +275,12 @@
      }
     ]
    },
-   "unsupported": {
-    "bonusSpellSlots": "Kyr does not execute this Orsino effect yet."
+   "omits": {
+    "bonusSpellSlots": "Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's."
    },
    "source": {
     "orsino": "status:chanting",
-    "fidelity": "faithful"
+    "fidelity": "adapted"
    }
   },
   "charmed": {
@@ -814,12 +814,12 @@
     },
     "bonusSpellDC": 2
    },
-   "unsupported": {
-    "bonusSpellSlots": "Kyr does not execute this Orsino effect yet."
+   "omits": {
+    "bonusSpellSlots": "Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's."
    },
    "source": {
     "orsino": "status:focus",
-    "fidelity": "faithful"
+    "fidelity": "adapted"
    }
   },
   "frozen": {
@@ -1269,12 +1269,12 @@
     },
     "bonusSpellDC": 4
    },
-   "unsupported": {
-    "bonusSpellSlots": "Kyr does not execute this Orsino effect yet."
+   "omits": {
+    "bonusSpellSlots": "Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's."
    },
    "source": {
     "orsino": "status:major_focus",
-    "fidelity": "faithful"
+    "fidelity": "adapted"
    }
   },
   "major_insight": {
@@ -1289,12 +1289,12 @@
     "saveVersusAll": 5,
     "bonusSpellDC": 4
    },
-   "unsupported": {
-    "bonusSpellSlots": "Kyr does not execute this Orsino effect yet."
+   "omits": {
+    "bonusSpellSlots": "Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's."
    },
    "source": {
     "orsino": "status:major_insight",
-    "fidelity": "faithful"
+    "fidelity": "adapted"
    }
   },
   "major_inspired": {
