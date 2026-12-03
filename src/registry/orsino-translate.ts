@@ -22,8 +22,7 @@ export interface OrsinoBackground {
 const OMITTED: Record<string, string> = {
   displayClass: 'Presentation only.', searchBonus: 'Kyr skill checks are deterministic.',
   examineBonus: 'Kyr skill checks are deterministic.', pickLockBonus: 'Kyr skill checks are deterministic.',
-  bonusSpellSlots: 'Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the '
-    + 'table\'s.',
+  bonusSpellSlots: 'Orsino declares it but never executes it: a caster\'s slots are its table\'s.',
   disarmTrapBonus: 'Kyr skill checks are deterministic.', gatherInformationBonus: 'Kyr skill checks are deterministic.',
 };
 const NUMERIC = ['toHit', 'ac', 'evasion', 'damageReduction', 'criticalRangeIncrease', 'initiative', 'allRolls',
@@ -88,8 +87,7 @@ export class OrsinoTranslate {
         (m.resistances ??= {})[kind] = value;
       } else if ((FLAGS as readonly string[]).includes(key) && value === true) {
         m[key as typeof FLAGS[number]] = true;
-      } else if (key === 'xpMultiplier' && typeof value === 'number' && value > 0) {
-        m.xpMultiplier = value;
+      } else if (key === 'xpMultiplier' && typeof value === 'number' && value > 0) { m.xpMultiplier = value;
       } else if (key === 'tempHp' && (typeof value === 'number' || typeof value === 'string')) {
         m.tempHp = OrsinoEffects.expression(value);
       } else if (key === 'onTurnEnd' && Array.isArray(value)) {
@@ -106,8 +104,7 @@ export class OrsinoTranslate {
         else { (hooks.reactions ??= {})[key] = translated.flat() as Effect[]; }
       } else if (key === 'compelNextMove' && typeof value === 'string') { compel = value; }
       else if (key === 'forceTarget' && value === 'you') { forceTarget = true; }
-      else if (OMITTED[key]) { omits[key] = OMITTED[key]; }
-      else { unsupported[key] = 'Kyr does not execute this Orsino effect yet.'; }
+      else if (OMITTED[key]) { omits[key] = OMITTED[key]; } else { unsupported[key] = 'Kyr does not execute this Orsino effect yet.'; }
     }
     return { modifiers: m, hooks, unsupported, omits, ...compel ? { compel } : {},
       ...forceTarget ? { forceTarget } : {} };
@@ -167,7 +164,7 @@ export class OrsinoTranslate {
       }
     } else { unsupported.target = target.error; }
     const counted = [...'count' in target && target.count?.kind === 'deem' ? [OrsinoTranslate.counted(d.target)] : [],
-      ...effects.some(x => 'chain' in x && x.chain) ? [OrsinoEffects.cascaded] : []].join(' ') || undefined;
+      ...effects.some(x => x.chain) ? [OrsinoEffects.cascaded] : []].join(' ') || undefined;
     for (const id of effects.flatMap(x => x.kind === 'apply' ? [x.status] : [])) {
       const c = this.inline[id] ?? this.family('status').find(s => s.key === id);
       const condition = c && 'modifiers' in c ? c : c ? this.condition((c as RegistryEntry).definition as Raw, c.id) : undefined;

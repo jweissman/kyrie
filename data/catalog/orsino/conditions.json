@@ -276,7 +276,7 @@
     ]
    },
    "omits": {
-    "bonusSpellSlots": "Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's."
+    "bonusSpellSlots": "Orsino declares it but never executes it: a caster's slots are its table's."
    },
    "source": {
     "orsino": "status:chanting",
@@ -815,7 +815,7 @@
     "bonusSpellDC": 2
    },
    "omits": {
-    "bonusSpellSlots": "Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's."
+    "bonusSpellSlots": "Orsino declares it but never executes it: a caster's slots are its table's."
    },
    "source": {
     "orsino": "status:focus",
@@ -1269,7 +1269,7 @@
     "bonusSpellDC": 4
    },
    "omits": {
-    "bonusSpellSlots": "Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's."
+    "bonusSpellSlots": "Orsino declares it but never executes it: a caster's slots are its table's."
    },
    "source": {
     "orsino": "status:major_focus",
@@ -1289,7 +1289,7 @@
     "bonusSpellDC": 4
    },
    "omits": {
-    "bonusSpellSlots": "Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's."
+    "bonusSpellSlots": "Orsino declares it but never executes it: a caster's slots are its table's."
    },
    "source": {
     "orsino": "status:major_insight",

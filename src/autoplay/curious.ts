@@ -31,8 +31,8 @@ export interface Reach {
 // quarrel; what it reaches is a floor, not a ceiling, of what play can reach. Bounded (Bounds), it keeps to one
 // installation's rooms and acts, as a company come into a placed adventure by its way in plays it, and stops once
 // what it was sent for holds (an ending reached: test/support/adventure-census).
-// idle: the hours in a row it may wait with nothing new before it stops (a day, where its steps would be spent waiting);
-// anything new starts the count again.
+// idle: the hours in a row it may wait with nothing new before it stops (a day, where its steps would be spent
+// waiting); anything new starts the count again.
 export interface Bounds { within: string; until: () => boolean; idle?: number }
 export class Curious {
   static readonly refusing = /^(attack|engage|ambush|assail|drop|set_down|prepare|unequip|equip|douse|steal|threaten)/;

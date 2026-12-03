@@ -10,7 +10,8 @@ import abilities from '../../../data/catalog/orsino/abilities.json';
 // Static Shock, Shock Pulse, Bolt and Electric Arc had been refused, so a stormcaller and an evoker, who know every
 // cantrip of their domain or school, went without them (the content-wiring audit's second rank, 3 December).
 const c = new Content('storm-leaps');
-const table = (abilities as { abilities: Record<string, { unsupported?: object; effects: { chain?: unknown }[] }> }).abilities;
+type Entry = { unsupported?: object; effects: { chain?: unknown }[] };
+const table = (abilities as { abilities: Record<string, Entry> }).abilities;
 const hardy = (f: Fighter, level: number): Fighter => ({ ...f, level, hp: 900, maxHp: 900 });
 const caster = (level: number): Fighter => ({ ...hardy(c.character('cleric', 'caster', 'fighters'), level),
   abilities: ['static_shock'] });
