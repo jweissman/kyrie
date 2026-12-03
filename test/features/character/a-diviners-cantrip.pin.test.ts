@@ -13,7 +13,8 @@ import conditions from '../../../data/catalog/orsino/conditions.json';
 // is nothing but it, Focused Casting, is then no choice, and is not offered.
 type Entry = { unsupported?: object; omits?: Record<string, string> };
 const spells = (abilities as { abilities: Record<string, Entry> }).abilities;
-const statuses = (conditions as { conditions: Record<string, Entry & { modifiers: Record<string, unknown> }> }).conditions;
+type Status = Entry & { modifiers: Record<string, unknown> };
+const statuses = (conditions as { conditions: Record<string, Status> }).conditions;
 
 describe('a diviner\'s cantrip', () => {
   it('the foretellings, Divine Power and Chant are executable; focus keeps all it does but the slots', () => {

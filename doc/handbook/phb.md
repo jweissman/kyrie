@@ -11135,7 +11135,7 @@ Heavy Handed: +5 to hit, +1 damage, with a heavy weapon.
 
 > Improve spell slots by 2.
 
-*Left out — bonusSpellSlots: Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's.*
+*Left out — bonusSpellSlots: Orsino declares it but never executes it: a caster's slots are its table's.*
 
 ### Animal Companion
 
@@ -11264,7 +11264,7 @@ Spells 1 harder to resist.
 
 > Achieves unparalleled understanding and foresight.
 
-*Left out — bonusSpellSlots: Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's.*
+*Left out — bonusSpellSlots: Orsino declares it but never executes it: a caster's slots are its table's.*
 
 ### Armor Shred
 
@@ -11466,7 +11466,7 @@ Cannot act.
 
 > Singing to invoke magical prowess and healing.
 
-*Left out — bonusSpellSlots: Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's.*
+*Left out — bonusSpellSlots: Orsino declares it but never executes it: a caster's slots are its table's.*
 
 ### Charmed
 
@@ -11980,7 +11980,7 @@ Tries only to get away.
 
 > Enhances concentration and spellcasting.
 
-*Left out — bonusSpellSlots: Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's.*
+*Left out — bonusSpellSlots: Orsino declares it but never executes it: a caster's slots are its table's.*
 
 ### Forewarned
 
@@ -12050,7 +12050,7 @@ Spells -1 harder to resist.
 
 > Greatly enhances concentration and spellcasting.
 
-*Left out — bonusSpellSlots: Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's.*
+*Left out — bonusSpellSlots: Orsino declares it but never executes it: a caster's slots are its table's.*
 
 ### Greater Toxicity
 

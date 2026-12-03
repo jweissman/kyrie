@@ -79,7 +79,8 @@ export class Fighting {
     const toHit = this.toHit(attacker);
     const armorClass = this.armorClass(defender);
     const need = this.thac0(attacker.level) - armorClass - toHit;
-    const natural = this.natural(roll, attacker.modifiers), die = Math.max(1, natural + (attacker.modifiers.allRolls ?? 0));
+    const natural = this.natural(roll, attacker.modifiers);
+    const die = Math.max(1, natural + (attacker.modifiers.allRolls ?? 0));
     const success = this.lands(natural, die, need, attacker.weapon.attackBonus !== undefined);
     if (!success) { return { die, need, toHit, armorClass, success: false, critical: false }; }
     const critical = success && die >= 20 - (attacker.modifiers.criticalRangeIncrease ?? 0);
@@ -107,7 +108,9 @@ export class Fighting {
     let hits = 0, evades = 0;
     for (let r = 1; r <= 20; r++) {
       const die = Math.max(1, r + (attacker.modifiers.allRolls ?? 0));
-      if (this.lands(r, die, need, attacker.weapon.attackBonus !== undefined)) { hits += this.odds(r, attacker.modifiers); }
+      if (this.lands(r, die, need, attacker.weapon.attackBonus !== undefined)) {
+        hits += this.odds(r, attacker.modifiers);
+      }
       if (evasion && Math.max(1, r + (defender.modifiers.allRolls ?? 0)) >= 20 - evasion) {
         evades += this.odds(r, defender.modifiers);
       }

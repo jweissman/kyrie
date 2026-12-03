@@ -9,8 +9,9 @@ import traits from '../../../data/catalog/orsino/traits.json';
 // The lineage gifts shown at creation do what they say (the content-wiring audit's first rank, 3 December): a human's
 // Fast Learner and the Inquisitive Mind of lizardfolk and birdfolk learn a tenth faster; the catfolk's Not How I
 // Remember It throws a natural 1 again. They had been listed as unsupported, shown, and done nothing.
-const life = (ancestry: string) => new Content(`gift-${ancestry}`).character('warrior', 'w', 'company', ancestry);
-const table = (traits as { traits: Record<string, { modifiers: Record<string, unknown>; unsupported?: object }> }).traits;
+const life = (ancestry: string) => new Content(`gift-${ancestry}`).character('warrior', 'w', 'fighters', ancestry);
+type Entry = { modifiers: Record<string, unknown>; unsupported?: object };
+const table = (traits as { traits: Record<string, Entry> }).traits;
 
 describe('the lineage gifts', () => {
   it('are executable, as the catalog generates them', () => {
@@ -32,7 +33,7 @@ describe('the lineage gifts', () => {
     expect(Fighting.d20(thrown([1, 14]), cat.modifiers)).toBe(14);
     expect(Fighting.d20(thrown([1, 1, 14]), cat.modifiers)).toBe(1);
     expect(Fighting.d20(thrown([1, 14]), dwarf.modifiers)).toBe(1);
-    const foe = Effects.combatant(new Content('gift-foe').creature('wolf', 'f', 'wolves', 1));
+    const foe = Effects.combatant(new Content('gift-foe').creature('wolf', 'f', 'goblins', 1));
     let landed = 0;
     for (let a = 1; a <= 20; a++) {
       for (let b = 1; b <= 20; b++) { if (Fighting.attack(cat, foe, thrown([a, b])).success) { landed++; } }
