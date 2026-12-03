@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 621 pins (588 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1114 live rows, 371 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 625 pins (592 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1116 live rows, 371 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -252,7 +252,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Undertakings
 
-- **Aims and the gold thread** · represented · 33 met · 11 wanted · 26 defects
+- **Aims and the gold thread** · represented · 37 met · 11 wanted · 26 defects
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -260,7 +260,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ waits for the day where only the night stands in its way
   - ✓ goes down by the wheel on the gold alone, never twice in one place under one lead
   - ✓ leads back to the room the way down was seen from, not into a recess not yet seen
+  - ✓ gilds the counterweight that opens the aim's way, a keeper met off that way setting nothing aside
+  - ✓ leads further in by gold where nothing within is known to hold what the aim waits on
   - ✓ leads the jar of day from the shrine to the fallen stones by gold, at every place on the way
+  - ✓ leads one alone from the shrine to the stair and to Alma by gold, and she goes along
+  - ✓ goes on from the counter, by Back, to paying the debt
   - ✓ leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
   - ✓ is copied at the stair where it is read, and not offered further in
   - ✓ says of what the makers feared below that it is found on the way down, after the way in
@@ -582,7 +586,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Places to explore
 
-- **Dungeons and sites** · represented · 20 met · 21 wanted · 11 defects
+- **Dungeons and sites** · represented · 20 met · 22 wanted · 11 defects
   - ✓ leads every life creation offers on s0 to the stair under the fallen stones within twelve moves
   - ✓ is noticed from the first town, prepared for, recruited for, explored, fought, searched and returned from
   - ✓ rolls what newcomers carry on Deem by their kind and depth, more deeper
@@ -624,6 +628,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2160 P3: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the…
   - requirement OR-2163 P3: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the…
   - requirement OR-2590 P3: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census)…
+  - direction OR-7353 P1: The first dungeon and the way to it vary from life to life: every page seed (pufopude, talirawe,…
 - **Adventures and their endings** · represented · 83 met · 45 wanted · 37 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
@@ -747,7 +752,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Clues that join places and sources** · represented · 1 met · 1 wanted · 0 defects
   - direction OR-7205 P2: Gather your thoughts as the protagonist's intellectual life: clues that unlock questions and…
 - **Deep places with dwellers, change, renewal and repeated expeditions** · represented · 1 met · 0 wanted · 1 defects
-- **Preparation, light, supplies, wounds and retreat in how exploring goes** · no representative · 0 met · 0 wanted · 2 defects
+- **Preparation, light, supplies, wounds and retreat in how exploring goes** · no representative · 0 met · 1 wanted · 2 defects
+  - requirement OR-7354 P1: Coin rises over the first expeditions, so that going on pays: over the first 70 acts of most lives…
 - **New instruments and skills that make known places new** · no representative · 0 met · 0 wanted · 0 defects
 - **Rare ways into older, deeper or other-worldly places** · no representative · 0 met · 0 wanted · 0 defects
 
@@ -1906,7 +1912,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Obstacles that need a plausible means across (Exploration and adventure sites) · 0 wanted · 0 defects
 - Sites with purposes, use, abandonment, damage and later dwellers (Exploration and adventure sites) · 0 wanted · 0 defects
 - Rooms holding what their history would leave (Exploration and adventure sites) · 0 wanted · 0 defects
-- Preparation, light, supplies, wounds and retreat in how exploring goes (Exploration and adventure sites) · 0 wanted · 2 defects
+- Preparation, light, supplies, wounds and retreat in how exploring goes (Exploration and adventure sites) · 1 wanted · 2 defects
 - New instruments and skills that make known places new (Exploration and adventure sites) · 0 wanted · 0 defects
 - Rare ways into older, deeper or other-worldly places (Exploration and adventure sites) · 0 wanted · 0 defects
 - Towns and peoples with histories before the company came (History, civilizations, artifacts and cosmology) · 0 wanted · 0 defects
@@ -2204,7 +2210,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Cities of the canon, seated by rule** (Settlements): 1 wanted, 0 defects
 - **Learning: colleges, libraries, scholars** (Institutions): 2 wanted, 0 defects
 - **Maps that tell known, inferred, reported and walked ground apart** (Exploration and adventure sites): 1 wanted, 0 defects
-- **Preparation, light, supplies, wounds and retreat in how exploring goes** (Exploration and adventure sites): 0 wanted, 2 defects
+- **Preparation, light, supplies, wounds and retreat in how exploring goes** (Exploration and adventure sites): 1 wanted, 2 defects
 - **A tune, a practice or a rite that returns changed in meaning** (Art, music and everyday pleasures): 1 wanted, 0 defects
 - **Differences between peoples that teach and trade, not only colour** (Art, music and everyday pleasures): 1 wanted, 0 defects
 - **Ordinary life with worth of its own, apart from danger and loot** (Art, music and everyday pleasures): 2 wanted, 0 defects
