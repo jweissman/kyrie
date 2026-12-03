@@ -7708,13 +7708,13 @@ You are minor warded for 10 turns. Minor Warded: +1 against magic, 7 + level mor
 
 ##### Shock Pulse
 
-*Not playable · cantrip arcane spell, evocation* · `ability:shock_pulse`
+*Adapted · cantrip arcane spell, evocation* · `ability:shock_pulse`
+
+1d4 (1–4) lightning damage to one enemy (leaping from them to 1 + floor((level / 2)) other foes, each struck once, each taking half what the first took; halved if resisted; may leave whoever it hurts paralyzed: a Strength save against 15 avoids it). Paralyzed: Strength −5, Dexterity −5, cannot act. An arcane cantrip, cast at will.
 
 > Release a pulse of electrical energy that arcs to additional targets.
 
-*Not playable — effect:damage: Cascading damage is not supported.*
-
-*Not playable — effects: No effect Kyr can execute.*
+*Adapted: Orsino's cascade is Kyr's chain: its leaps go to foes in the fight's order, each struck once, each taking its share of what the first was dealt (Orsino's leap at random, may strike one twice, and each takes its share of the leap before it).*
 
 ##### Soot Cloud
 
@@ -8060,13 +8060,13 @@ One enemy is weakened for 3 turns (a Constitution save against 18 + level + the 
 
 ##### Electric Arc
 
-*Not playable · level 3 arcane spell, evocation* · `ability:electric_arc`
+*Adapted · level 3 arcane spell, evocation* · `ability:electric_arc`
+
+2d8 (2–16) lightning damage to one enemy (leaping from them to 1 + floor((level / 2)) other foes, each struck once, each taking half what the first took; halved if resisted; may leave whoever it hurts paralyzed: a Strength save against 15 avoids it). Paralyzed: Strength −5, Dexterity −5, cannot act. An arcane spell of the third level. Takes a third-level slot.
 
 > An arc of electricity jumps to multiple targets.
 
-*Not playable — effect:damage: Cascading damage is not supported.*
-
-*Not playable — effects: No effect Kyr can execute.*
+*Adapted: Orsino's cascade is Kyr's chain: its leaps go to foes in the fight's order, each struck once, each taking its share of what the first was dealt (Orsino's leap at random, may strike one twice, and each takes its share of the leap before it).*
 
 ##### Fireball
 
@@ -8890,13 +8890,13 @@ Heal every ally for 1d3 + level. A divine cantrip, cast at will.
 
 ##### Static Shock
 
-*Not playable · cantrip divine spell, storm domain* · `ability:static_shock`
+*Adapted · cantrip divine spell, storm domain* · `ability:static_shock`
+
+1d4 + level electric damage to one enemy (leaping from them to 1 + floor((level / 2)) other foes, each struck once, each taking half what the first took; halved if resisted). A divine cantrip, cast at will.
 
 > Deal a small amount of electric damage to an enemy.
 
-*Not playable — effect:damage: Cascading damage is not supported.*
-
-*Not playable — effects: No effect Kyr can execute.*
+*Adapted: Orsino's cascade is Kyr's chain: its leaps go to foes in the fight's order, each struck once, each taking its share of what the first was dealt (Orsino's leap at random, may strike one twice, and each takes its share of the leap before it).*
 
 ##### Sunmark
 
@@ -8970,11 +8970,13 @@ The whole company is blessed for 10 turns at the first casting level, 100 turns 
 
 ##### Bolt
 
-*Not playable · level 1 divine spell, storm domain* · `ability:bolt`
+*Adapted · level 1 divine spell, storm domain* · `ability:bolt`
+
+Thunderclap, at no cost; 2d6 + level electric damage to it (leaping from them to 1 + floor((level / 2)) other foes, each struck once, each taking half what the first took; halved if resisted). A divine spell of the first level. Takes a first-level slot.
 
 > Hurl a bolt of lightning at an enemy.
 
-*Not playable — effect:damage: Cascading damage is not supported.*
+*Adapted: Orsino's cascade is Kyr's chain: its leaps go to foes in the fight's order, each struck once, each taking its share of what the first was dealt (Orsino's leap at random, may strike one twice, and each takes its share of the leap before it).*
 
 ##### Cause Fear
 

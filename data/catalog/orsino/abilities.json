@@ -1714,20 +1714,34 @@
    "name": "Chain Lightning",
    "kind": "spell",
    "description": "Strike multiple enemies with lightning.",
-   "effects": [],
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": {
+      "kind": "deem",
+      "expression": "3d8+#level"
+     },
+     "damageType": "lightning",
+     "target": "enemy",
+     "chain": {
+      "count": {
+       "kind": "deem",
+       "expression": "3+floor(#level/2)"
+      },
+      "ratio": 0.5
+     }
+    }
+   ],
    "cost": 1,
    "spell": {
     "tradition": "arcane",
     "level": 5,
     "school": "evocation"
    },
-   "unsupported": {
-    "effect:damage": "Cascading damage is not supported.",
-    "effects": "No effect Kyr can execute."
-   },
    "source": {
     "orsino": "arcaneSpell:chain_lightning",
-    "fidelity": "faithful"
+    "fidelity": "adapted",
+    "notes": "Orsino's cascade is Kyr's chain: its leaps go to foes in the fight's order, each struck once, each taking its share of what the first was dealt (Orsino's leap at random, may strike one twice, and each takes its share of the leap before it)."
    }
   },
   "chaos_bolt": {
@@ -2507,20 +2521,39 @@
    "name": "Electric Arc",
    "kind": "spell",
    "description": "An arc of electricity jumps to multiple targets.",
-   "effects": [],
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": {
+      "kind": "deem",
+      "expression": "2d8"
+     },
+     "damageType": "lightning",
+     "target": "enemy",
+     "onResist": "half",
+     "chain": {
+      "count": {
+       "kind": "deem",
+       "expression": "1+floor(#level/2)"
+      },
+      "ratio": 0.5
+     }
+    }
+   ],
    "cost": 1,
    "spell": {
     "tradition": "arcane",
     "level": 3,
     "school": "evocation"
    },
-   "unsupported": {
-    "effect:damage": "Cascading damage is not supported.",
-    "effects": "No effect Kyr can execute."
+   "resist": {
+    "kind": "magic",
+    "difficulty": "15 + #bonusSpellDC"
    },
    "source": {
     "orsino": "arcaneSpell:electric_arc",
-    "fidelity": "faithful"
+    "fidelity": "adapted",
+    "notes": "Orsino's cascade is Kyr's chain: its leaps go to foes in the fight's order, each struck once, each taking its share of what the first was dealt (Orsino's leap at random, may strike one twice, and each takes its share of the leap before it)."
    }
   },
   "enlarge": {
@@ -4672,20 +4705,39 @@
    "name": "Shock Pulse",
    "kind": "spell",
    "description": "Release a pulse of electrical energy that arcs to additional targets.",
-   "effects": [],
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": {
+      "kind": "deem",
+      "expression": "1d4"
+     },
+     "damageType": "lightning",
+     "target": "enemy",
+     "onResist": "half",
+     "chain": {
+      "count": {
+       "kind": "deem",
+       "expression": "1+floor(#level/2)"
+      },
+      "ratio": 0.5
+     }
+    }
+   ],
    "cost": 1,
    "spell": {
     "tradition": "arcane",
     "level": 0,
     "school": "evocation"
    },
-   "unsupported": {
-    "effect:damage": "Cascading damage is not supported.",
-    "effects": "No effect Kyr can execute."
+   "resist": {
+    "kind": "magic",
+    "difficulty": "15 + #bonusSpellDC"
    },
    "source": {
     "orsino": "arcaneSpell:shock_pulse",
-    "fidelity": "faithful"
+    "fidelity": "adapted",
+    "notes": "Orsino's cascade is Kyr's chain: its leaps go to foes in the fight's order, each struck once, each taking its share of what the first was dealt (Orsino's leap at random, may strike one twice, and each takes its share of the leap before it)."
    }
   },
   "shocking_grasp": {
@@ -6125,6 +6177,23 @@
      "kind": "cast",
      "ability": "thunderclap",
      "target": "enemy"
+    },
+    {
+     "kind": "damage",
+     "amount": {
+      "kind": "deem",
+      "expression": "2d6+#level"
+     },
+     "damageType": "electric",
+     "target": "enemy",
+     "onResist": "half",
+     "chain": {
+      "count": {
+       "kind": "deem",
+       "expression": "1+floor(#level/2)"
+      },
+      "ratio": 0.5
+     }
     }
    ],
    "cost": 1,
@@ -6133,12 +6202,14 @@
     "level": 1,
     "domain": "storm"
    },
-   "unsupported": {
-    "effect:damage": "Cascading damage is not supported."
+   "resist": {
+    "kind": "magic",
+    "difficulty": "15 + #bonusSpellDC"
    },
    "source": {
     "orsino": "divineSpell:bolt",
-    "fidelity": "faithful"
+    "fidelity": "adapted",
+    "notes": "Orsino's cascade is Kyr's chain: its leaps go to foes in the fight's order, each struck once, each taking its share of what the first was dealt (Orsino's leap at random, may strike one twice, and each takes its share of the leap before it)."
    }
   },
   "calm_emotions": {
@@ -10175,20 +10246,39 @@
    "name": "Static Shock",
    "kind": "spell",
    "description": "Deal a small amount of electric damage to an enemy.",
-   "effects": [],
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": {
+      "kind": "deem",
+      "expression": "1d4+#level"
+     },
+     "damageType": "electric",
+     "target": "enemy",
+     "onResist": "half",
+     "chain": {
+      "count": {
+       "kind": "deem",
+       "expression": "1+floor(#level/2)"
+      },
+      "ratio": 0.5
+     }
+    }
+   ],
    "cost": 1,
    "spell": {
     "tradition": "divine",
     "level": 0,
     "domain": "storm"
    },
-   "unsupported": {
-    "effect:damage": "Cascading damage is not supported.",
-    "effects": "No effect Kyr can execute."
+   "resist": {
+    "kind": "magic",
+    "difficulty": "15 + #bonusSpellDC"
    },
    "source": {
     "orsino": "divineSpell:static_shock",
-    "fidelity": "faithful"
+    "fidelity": "adapted",
+    "notes": "Orsino's cascade is Kyr's chain: its leaps go to foes in the fight's order, each struck once, each taking its share of what the first was dealt (Orsino's leap at random, may strike one twice, and each takes its share of the leap before it)."
    }
   },
   "steelskin": {
