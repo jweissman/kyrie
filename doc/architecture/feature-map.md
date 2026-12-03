@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 627 pins (594 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1117 live rows, 372 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 627 pins (594 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1116 live rows, 371 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -114,7 +114,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1104 P2: Slice 6: revealing and soothing: Try revealing here teaches revealedBy facts (the way under the…
   - direction OR-854 P3: The put question and the spoken answer are readings of existing forms (a question's condition…
   - direction OR-855 P3: Knowledge checks in talk use Kyrie's own skills (woodcraft for what the SRD calls Nature, lore for…
-- **Questions asked on grounds** · represented · 9 met · 0 wanted · 0 defects
+- **Questions asked on grounds** · represented · 4 met · 0 wanted · 0 defects
   - ✓ offers the mill only once it is heard of, and says who told it
   - ✓ writes the reference game's questions with their grounds in their conditions
   - ✓ says where what was known from the first came from
@@ -125,7 +125,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Conflict
 
-- **Engagements and warnings** · represented · 13 met · 8 wanted · 13 defects
+- **Engagements and warnings** · represented · 13 met · 8 wanted · 12 defects
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -142,7 +142,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
   - requirement OR-7340 P1: Fleeing made much better: a flight is played, not rolled once: who runs first, what is dropped,…
-- **Fights that cost** · represented · 30 met · 27 wanted · 25 defects
+- **Fights that cost** · represented · 30 met · 27 wanted · 26 defects
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
@@ -988,7 +988,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 - **Things with keepers, owners and rival claims** · represented · 1 met · 0 wanted · 0 defects
 - **Buying, selling, giving, lending, renting and stealing as different changes of right** · no representative · 0 met · 0 wanted · 0 defects
-- **Prices that move with supply, demand, scarcity, quality and circumstance** · represented · 1 met · 0 wanted · 1 defects
+- **Prices that move with supply, demand, scarcity, quality and circumstance** · represented · 1 met · 0 wanted · 0 defects
 - **Traders with real stock, means, tastes and ways to restock** · represented · 1 met · 0 wanted · 0 defects
 - **Markets, caravans and routes joining the work of different towns** · no representative · 0 met · 0 wanted · 0 defects
 - **Knowing prices, shortages and routes as something of worth** · no representative · 0 met · 0 wanted · 0 defects
@@ -1730,7 +1730,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The engine
 
-- **Incremental computation** · represented · 32 met · 16 wanted · 14 defects
+- **Incremental computation** · represented · 26 met · 16 wanted · 14 defects
   - ✓ keeps each record and the revision
   - ✓ replaces only the record that changed, and moves the revision
   - ✓ is not solved again while the clock moves, and fires once the part that failed holds
