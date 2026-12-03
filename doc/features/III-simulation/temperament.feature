@@ -76,3 +76,14 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
     How: a direction kept whole: its first proofs the scene checks (OR-7330) and the first town's people reacting by
       their own words
     When: M22-beta, Instruments
+
+  @OR-7437 @P2 @requirement
+  Scenario: One Deem person: persona and townsperson as one template, drawn for everyone met
+    Wanted: Two person models: Deem's `person` and `persona` (26 graded attributes, 104 words, drawn only by the CLI)
+      and natures.json's `townsperson` (nature, role and graded features, the first town's three:
+      src/world/town-natures.ts). One `person` template for both, drawn for every person the company meets (OR-2524's
+      reach) | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+    Status: open (4 Dec)
+    How: townsperson's fields folded into persona, the first town's three drawn on it under their keys; acceptance:
+      the workbench samples a whole person, the first town's people reading as before
+    When: M22-beta, World

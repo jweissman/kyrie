@@ -535,3 +535,66 @@ Feature: Generation and tables
     Status: open (4 Dec)
     How: a direction; first the port and the region's affix through it, worlds' names compared by a census
     When: M22-beta, Instruments (with the Deem tree, OR-7431)
+
+  @OR-7430 @P2 @requirement
+  Scenario: A Deem template makes the objects it names, its counts derived after the fact
+    Wanted: A Deem template makes the objects it names, and a count of them is a field after the fact, never a number
+      that TypeScript expands into things (the owner, 4 December: "Templates should generate the objects they are
+      concerned with"). `possessions` does now; still not: `settlement` names its four townsfolk as strings, each
+      made a person by src/world/region-peoples.ts and settlement-writer.ts; `gemstone` leaves its name and worth to
+      src/world/deep/stones.ts:39-50 | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+    Status: open (4 Dec)
+    How: settlement's roles as `gen(person, {role})`, gemstone's name and worth as derived fields; each lands with one
+      re-pin of the kept traces it moves; acceptance: the workbench's sample of a settlement shows whole people
+    When: M22-beta, World
+
+  @OR-7431 @P2 @direction
+  Scenario: The template tree: world, region, settlement and site, deep, person and things
+    Wanted: Kyrie's generation as one tree of Deem templates, world → region (the reference loop's one hex) →
+      settlement / site → deep → person / things, each level absorbing the TypeScript that composes it today (persons:
+      town-natures, region-peoples, story-people; settlement: livelihoods, founding, general-stores; deep:
+      deep-purposes, deep-pacing, deep-rooms, stones; region: region-books, region-faith, compose/*; world: world-grid,
+      world-shape, strategic-atlas, frontier). deem.run.json's `person` is only the CLI's default target, not a root | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+    Status: open (4 Dec)
+    How: in the audit's order: person (OR-7437), settlement's people (OR-7430), deep levels, region, world last; each
+      step a commit that keeps the draws it can and re-pins where it cannot
+    When: M22-beta, World and Instruments
+
+  @OR-7433 @P3 @requirement
+  Scenario: No Deem draw made and thrown away
+    Wanted: The `region` template draws a wonder no one reads (src/world/region-writer.ts:91 only types it) and three
+      sites that the history's works replace (src/world/world-assembler.ts:263); the `settlement` template draws a
+      size, trade and merchant that Livelihoods overrides (src/world/livelihoods.ts:18, 41-44). The `wonder` template,
+      wonderKind and wonderDescription deleted, the sites and trade drawn where they are kept | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+    Status: open (4 Dec)
+    How: removing a draw moves every later draw of the region (its name among them): one commit, every kept trace
+      re-pinned, the world gate's bands read before and after
+    When: M22-beta, World
+
+  @OR-7434 @P2 @direction
+  Scenario: Name tables that carry meanings the engine can read
+    Wanted: placeFeature, placeAffix, regionAffix, innAdjective, innObject and townsfolkName give a word and what it
+      means or bears: a ford, a burnt hill, an inn known for its sign's thing, a name's meaning, so that a place's or a
+      person's name is something the world and the conversation can attach to (an aspect, a secondary meaning) and
+      not a list of words | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+    Status: open (4 Dec)
+    How: rows widened to objects in place, order and weights kept so no draw moves; one reader first (a place's
+      meaning said when it is asked about)
+    When: M22-beta, World
+
+  @OR-7438 @P3 @requirement
+  Scenario: Lookups that no one rolls on kept as plain data
+    Wanted: Tables of one entry a group, or never rolled, moved out of Deem's setting into plain data: musicBassVoice,
+      musicOctave, musicLevel and musicThird (one per mood), folkWord, personaTier, seasonLine, skyAt, tradeMerchant
+      (its first entry taken) and merchantType (a catalog of shops) | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+    Status: open (4 Dec)
+    How: housekeeping; draws unchanged where TS reads them by key
+    When: M22-beta, Instruments
+
+  @OR-7440 @P2 @requirement
+  Scenario: Forenames drawn by a Markov chain in Deem's character template
+    Wanted: `creature_name` draws from 43 forenames in 5 groups; AGENTS.md has names drawn by Markov chain in Deem's
+      character template, as tongue-names.json's NameChain already draws a tongue's names | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+    Status: open (4 Dec)
+    How: a chain trained on townsfolkName's 467 by people, drawn under the creature's key
+    When: M22-beta, World
