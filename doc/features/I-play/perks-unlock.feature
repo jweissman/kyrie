@@ -144,3 +144,19 @@ Feature: Perks that make possible what was impossible
       search) written first, the rest each a seam of its own (darkness unseen, swimming, carrying, the ambush), never
       a fake bonus; a fragment spec for owl, otter, mole, crow and hedgehog; the perk map counting the family
     When: M22-beta, World
+
+  @OR-7422 @P3 @direction
+  Scenario: The mystery attribute, the persona's two highest words together, with an arc and perks of its own
+    Wanted: A mystery attribute each character has but does not see at first. It is named by the combination of their
+      two highest persona attributes (verve and brawn, dash; cunning and agility, stealth; faith and justice,
+      conscience: 325 pairs, data/generation/tables/persona.json personaMystery). It is unlocked by what the
+      character's other skills come to; once known, it has a quest arc and a perk set of its own, as each attribute
+      would | the owner, 4 December ("one mystery attribute that only unlocks based on your other skills … like each
+      of the attributes there should be a whole quest arc and perk set around each one")
+    Status: open (4 Dec): the table holds all 325 pairs in the persona's order; four words are given to two pairs each
+      (persuasion: cunning+empathy, guile+sway; gentleness: agility+warmth, empathy+demeanor; discipline:
+      sophistication+resolve, education+valor; authority: sway+gravity, education+presence), for the owner to keep or
+      tell apart. A tie for the two highest is broken by the persona's order until ruled otherwise
+    How: a direction; first a derivation (the pair from the persona's facts, as world facts, read like any measure),
+      then what unlocks it, then one arc and its perks proved in the reference game before any other
+    When: after the persona's wiring (persona2-1204) and OR-7420, Game and World
