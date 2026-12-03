@@ -19,7 +19,8 @@ import { ParseCache } from './parse-cache';
 // whose field does not hold every hole in its lines is written as its text, as is every declaration that is read
 // with the module's other fields rather than declared alone (a module's own kinds, a capability, an ending, a
 // relation's signature, a situation's place in its file).
-export interface Held { from: number; to: number; field?: Field }
+// together: read with the module's other fields, never filled from its holes, however its lines are read.
+export interface Held { from: number; to: number; field?: Field; together?: true }
 interface Mark { fill: string; number: boolean }
 interface Holed { lines: string[]; marks: Mark[]; used: Set<number>[] }
 export class TemplateShapes {
@@ -28,7 +29,7 @@ export class TemplateShapes {
   private static readonly mark = /qz(\d+)zq/g;
   private static readonly numbered = /90909(\d{4})/g;
   private static readonly base = 909090000;
-  private static readonly key = '\u0001template shapes 1\u0000';
+  private static readonly key = '\u0001template shapes 2\u0000';
   // Of each holed text, its declarations, by their lines; null where its lines are not each a declaration's own.
   static readonly known = new Map<string, Held[] | null>();
   static readonly most = 20000;
@@ -41,12 +42,21 @@ export class TemplateShapes {
   // field where it is filled from its holes; none where the lines are not each a declaration's own.
   // A piece put in as it is that is one whole string ("{!ask}") is read as a value in a string is, its words a hole;
   // where a declaration so read is not filled whole (a hazard's effect is read from its words), as its text.
+  // Read plain again only where it can fill what the worded reading did not: a declaration read with the module's
+  // fields (together) is filled by neither, and each other is read plain on its own lines, never its section whole (a
+  // section's plain text holds its values' words, a world's own, which no other world's reading had kept: some 350
+  // of a fresh s0's 420 sections had been read twice, most for a Relation or a Kind alone, 3 December).
   static declared(lines: readonly string[], values: Record<string, string>): Held[] | undefined {
-    const worded = this.made(lines, values, true), plain = worded?.every(h => h.field) ? undefined
+    const worded = this.made(lines, values, true);
+    const held = worded ? worded.map(h => h.field || h.together ? h : this.alone(lines, values, h) ?? h)
       : this.made(lines, values, false);
-    const held = worded && plain ? worded.map((h, i) => h.field ? h : plain[i]!) : plain ?? worded;
     this.fills += held?.filter(h => h.field).length ?? 0;
     return held;
+  }
+  // One declaration's lines read plain, its field where they are one declaration filled whole.
+  private static alone(lines: readonly string[], values: Record<string, string>, h: Held): Held | undefined {
+    const one = this.made(lines.slice(h.from, h.to + 1), values, false);
+    return one?.length === 1 && one[0]!.field ? { from: h.from, to: h.to, field: one[0]!.field } : undefined;
   }
   private static made(lines: readonly string[], values: Record<string, string>, worded: boolean): Held[] | undefined {
     const holed = this.holed(lines, values, worded);
@@ -54,7 +64,7 @@ export class TemplateShapes {
     const shape = this.shape(holed.lines);
     if (!shape) { return undefined; }
     return shape.map(h => {
-      if (!h.field) { return { from: h.from, to: h.to }; }
+      if (!h.field) { return { from: h.from, to: h.to, ...h.together ? { together: true } : {} }; }
       const used = new Set<number>(), field = this.walk(h.field, holed.marks, used) as Field;
       const wanted = new Set(holed.used.slice(h.from, h.to + 1).flatMap(u => [...u]));
       const whole = used.size === wanted.size && [...used].every(i => wanted.has(i));
@@ -159,6 +169,7 @@ export class TemplateShapes {
     held.forEach((h, i) => {
       const f = fields[i];
       if (f && !this.together.has(f.field) && !this.capability(f)) { h.field = { field: f.field, value: f.value }; }
+      else if (f) { h.together = true; }
     });
     return held;
   }
@@ -184,9 +195,67 @@ export class TemplateShapes {
   private static capability(f: Field): boolean {
     return f.field === 'entity' && (f.value as { type?: string }).type === 'capability';
   }
-  // The declarations' fields, read together, or each alone where together they are not: none for one not read.
+  // The declarations' fields, each by its own holed text with its holes numbered from the first (canon): kept in the
+  // process and with the parses, so that a section unknown whole reads only the declarations no section had (a
+  // section's holes are numbered by which of its values are alike, and its pieces put in as they are vary it: a fresh
+  // s0 had read some 340 sections whole, most of their declarations known by every world, 3 December). Those not kept
+  // are read together, or each alone where together they are not: none for one not read.
   private static fields(head: string, texts: string[]): (Field | undefined)[] {
-    return this.read(head, texts) ?? texts.map(t => this.read(head, [t])?.[0]);
+    const canons = texts.map(t => this.canon(t)), found = canons.map(c => this.declaration(c.text));
+    const missing = found.flatMap((f, i) => f === undefined ? [i] : []);
+    if (missing.length) {
+      const wanted = missing.map(i => canons[i]!.text);
+      const read = this.read(head, wanted) ?? wanted.map(t => this.read(head, [t])?.[0]);
+      missing.forEach((i, j) => { found[i] = read[j] ?? null; this.keep(canons[i]!.text, found[i]!); });
+    }
+    return found.map((f, i) => f ? this.renumbered(f, canons[i]!.back) as Field : undefined);
+  }
+  private static readonly declarationKey = '\u0001template declaration 1\u0000';
+  // Of each declaration's holed text in canon, its field; null where it was not read.
+  static readonly declarations = new Map<string, Field | null>();
+  private static declaration(text: string): Field | null | undefined {
+    const known = this.declarations.get(text);
+    if (known !== undefined) { return known; }
+    const stored = ParseCache.store?.get(this.declarationKey + text) as unknown as { field: Field | null } | undefined;
+    if (stored) { this.remember(text, stored.field); }
+    return stored?.field;
+  }
+  private static keep(text: string, field: Field | null): void {
+    this.remember(text, field);
+    ParseCache.store?.set(this.declarationKey + text, { field } as unknown as Module);
+  }
+  private static remember(text: string, field: Field | null): void {
+    if (this.declarations.size >= this.most) { this.declarations.delete(this.declarations.keys().next().value!); }
+    this.declarations.set(text, field);
+  }
+  // A declaration's holed text with its holes numbered from the first, as they come; back: each one's own number.
+  private static canon(text: string): { text: string; back: number[] } {
+    const back: number[] = [], index = new Map<string, number>();
+    const made = text.replace(this.either, (whole, word: string | undefined, number: string | undefined) => {
+      const key = word !== undefined ? `"${word}` : `#${number}`, i = index.get(key) ?? back.length;
+      if (i === back.length) { index.set(key, i); back.push(Number(word ?? number)); }
+      return word !== undefined ? `qz${i}zq` : String(this.base + i);
+    });
+    return { text: made, back };
+  }
+  private static readonly either = /qz(\d+)zq|90909(\d{4})/g;
+  // A field read in canon with each hole given its own number again (canon's back).
+  private static renumbered(v: unknown, back: readonly number[]): unknown {
+    if (typeof v === 'string') {
+      return v.includes('qz') || v.includes('90909') ? v.replace(this.either, (whole, word: string | undefined,
+        number: string | undefined) => word !== undefined ? `qz${back[+word] ?? word}zq`
+        : String(this.base + (back[+number!] ?? +number!))) : v;
+    }
+    if (typeof v === 'number') {
+      const i = v - this.base;
+      return Number.isInteger(i) && i >= 0 && i < back.length ? this.base + back[i]! : v;
+    }
+    if (Array.isArray(v)) { return v.map(x => this.renumbered(x, back)); }
+    if (v && typeof v === 'object') {
+      return Object.fromEntries(Object.entries(v).map(([k, x]) => [this.renumbered(k, back) as string,
+        this.renumbered(x, back)]));
+    }
+    return v;
   }
   private static read(head: string, texts: string[]): Field[] | undefined {
     try {
