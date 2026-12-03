@@ -55,7 +55,8 @@ describe('The Third Night', () => {
     expect(g.holds('kitBlamed', 'kit')).toBe(true);
     await g.until(440);
     expect(g.ending()).toEqual([w('earth')]);
-    expect(g.page).toMatch(/gains 600 experience: saw the three buried/);
+    // Joan is human, a Fast Learner: a tenth more than the burial's 600 (FieldUse.learned).
+    expect(g.page).toMatch(/gains 660 experience: saw the three buried/);
   }, 240000);
 
   it('by night, and taking Kit\'s place: the reeve lets him go and the company is put out of the lord\'s country', async () => {

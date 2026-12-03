@@ -79,7 +79,8 @@ describe('What Tessary Owes', () => {
     expect(g.measure('held', 'ossel')).toBe(0);
     // A thorough fortnight grows the one who played it.
     expect(g.experience()).toBeGreaterThanOrEqual(3000);
-    expect(g.page).toMatch(/gains 800 experience: put the deeds/);
+    // Ivo is human, a Fast Learner: a tenth more than the deeds' 800 (FieldUse.learned).
+    expect(g.page).toMatch(/gains 880 experience: put the deeds/);
   }, 240000);
 
   it('the Release: Durrance kept from the sea by the drum, and the Muster holding the city quit at the Oath Stone', async () => {
