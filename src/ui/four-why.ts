@@ -19,15 +19,15 @@ export class FourWhys {
     ...cands.map(c => this.row(c, { weighed, passed, held, down }))];
     const ranked = [...weighed.values()].sort((a, b) => a.rank - b.rank);
     const lost = Obligations.unmet(Obligations.duties(ranked, down), held, { all: Promotion.all, down });
-    const conflict = Obligations.conflicts(lost, held, down);
+    const conflict = Obligations.conflicts(lost, held, { down, ranked });
     return { rows, ...conflict.length ? { conflict } : {} };
   }
   // The explanation in lines, as the runner prints it.
   static lines(why: FourWhy): string[] {
     const rows = [...why.rows.filter(r => r.led), ...why.rows.filter(r => !r.led)];
     return [...rows.map(r => this.line(r)),
-      ...(why.conflict ?? []).map(c => `! ${c.label} [${c.duty}] owed a place and not led: the four held ${
-        c.held.map(h => `${h.choice} (${h.duty})`).join(', ')}`)];
+      ...(why.conflict ?? []).map(c => `! ${c.label} [${c.duty}] owed a place and not led: ${c.said ? `${c.said}; ` : ''}`
+        + `the four held ${c.held.map(h => `${h.choice} (${h.duty})`).join(', ')}`)];
   }
   private static line(r: RowWhy): string {
     return `${r.led ? '+' : '-'} ${r.label} [${r.duty}${r.why ? `: ${r.why}` : ''}] ${r.said}`

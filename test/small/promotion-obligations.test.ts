@@ -22,12 +22,16 @@ const busy = () => [cand('notice', 'act', ['own'], { subject: 'notice' }), cand(
   cand('meal', 'eat', ['hungry']), cand('bed', 'camp', ['night'])];
 
 describe('the four, by obligation', () => {
-  it('hold whom the place is about, whose talk has no other reason, over what is merely worth a look', () => {
+  it('take no place the cap left free while a marked act is held out by it (the lead\'s ruling, 3 December)', () => {
     const keeper = cand('aldred#talk', 'talk', ['keeper'], { subject: 'aldred' });
-    expect(four(busy())).not.toContain('aldred#talk');
-    const led = four([...busy(), keeper]);
-    expect(led).toContain('aldred#talk');
-    expect(led.length).toBeLessThanOrEqual(4);
+    // Three of the place's own take the three places besides talk; the untaken door, marked, is held out by them.
+    const led = Promotion.pick([...busy(), keeper], at);
+    expect(led.map(p => p.choice).toSorted()).toEqual(['bench', 'dog', 'notice']);
+    const why = FourWhys.of([...busy(), keeper], at, led);
+    expect(why.conflict?.map(c => [c.choice, c.said])).toEqual([['aldred#talk', 'a marked act held: door']]);
+    // With nothing marked held out, the place left free is theirs.
+    const quiet = [cand('notice', 'act', ['own'], { subject: 'notice' }), cand('meal', 'eat', ['hungry']), keeper];
+    expect(four(quiet)).toContain('aldred#talk');
   });
   it('hold whom the place is about though the four were full before them, in place of a need', () => {
     const full = [cand('rat/shoo', 'act', ['danger'], { subject: 'rat' }), cand('step', 'act', ['advance'], { subject: 'box' }),
@@ -92,7 +96,8 @@ describe('the four, by obligation', () => {
       .toEqual(['keeper']);
   });
   it('say of every row why it is led or not, and the led rows above it', () => {
-    const cands = [...busy(), cand('aldred#talk', 'talk', ['keeper'], { subject: 'aldred' }),
+    const cands = [...busy().filter(c => c.choice !== 'door'),
+      cand('aldred#talk', 'talk', ['keeper'], { subject: 'aldred' }),
       cand('spent#talk', 'talk', ['asked'], { subject: 'moll', spent: true }), cand('wait', 'wait', [])];
     const led = Promotion.pick(cands, at), why = FourWhys.of(cands, at, led);
     const row = (id: string) => why.rows.find(r => r.choice === id)!;

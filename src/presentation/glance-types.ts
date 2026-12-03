@@ -269,7 +269,9 @@ export interface Sensed { to: string; aspect: Aspect; far: number; who?: string 
 // the aim's step, the best of what is marked, anything else.
 export type Duty = 'keeper' | 'urgent' | 'purpose' | 'opportunity' | 'relevance';
 // A duty the four could not meet, and the rows that held them (see Obligations).
-export interface Conflict { duty: Duty; choice: string; label: string; held: { choice: string; duty: Duty }[] }
+// said: why, where it is not the four held full (a keeper's place kept while a marked act is held: OR-7362).
+export interface Conflict { duty: Duty; choice: string; label: string; held: { choice: string; duty: Duty }[];
+  said?: string }
 // Why one row of the scene is led or not (see FourWhys): its duty, its best reason, in words, the led rows above it.
 export interface RowWhy { choice: string; label: string; led: boolean; duty: Duty; why?: Why; said: string;
   over?: string[] }
