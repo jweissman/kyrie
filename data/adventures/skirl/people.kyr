@@ -1,5 +1,5 @@
 Module skirl "The Skirl" {
-  Person hesper "Gwenllian Rennick" at kitchen {
+  Person gwenllian "Gwenllian Rennick" at kitchen {
     Role "the cantor of Gorsedown". Ancestry human. Calling cleric. Level 4. Peaceable. Manner proud. Pronouns she.
     Greets "Gwenllian Rennick does not get up. 'If it is about the wedding,' she says, 'the Span goes up when I am ready, which is not yet.'".
     Greets again "'Well?' says Gwenllian.".
@@ -14,7 +14,7 @@ Module skirl "The Skirl" {
     Greets "'Is it up?' says Philomena Pauncefoot. 'It is not up. I have forty geese to get over, and a harp.' She waves a timetable at the gorge.".
     Greets again "Philomena consults her timetable and does not like it.".
   }
-  Person maudie "Maudie Pauncefoot" at green {
+  Person pauncefoot "Maudie Pauncefoot" at green {
     Role "the bride". Ancestry human. Peaceable. Manner cheerful. Pronouns she.
     Greets "A girl of nineteen sits on a tea-chest with a pie. 'Mother is worried about the bridge,' she says. 'I am worried about the weather. Edmer will have a speech.'".
     Greets again "Maudie offers you some of the pie.".
@@ -36,25 +36,25 @@ Module skirl "The Skirl" {
   }
 
   // Gwenllian
-  Topic h_midsummer with hesper "Ask Gwenllian why the Span sagged at midsummer" when true once {
+  Topic h_midsummer with gwenllian "Ask Gwenllian why the Span sagged at midsummer" when true once {
     Says "'It did not sag. The carters were heavy.' Gwenllian turns her cup a quarter-turn on the table. 'It was thin. I know thin. Thin holds. Ask Haldo Ebbet about weight, he is a great authority.'".
     On discuss { Assert knows(actor, midsummer_known). }
   }
-  Topic h_sing with hesper "Ask Gwenllian about the Crossing" when true once {
+  Topic h_sing with gwenllian "Ask Gwenllian about the Crossing" when true once {
     Says "'It is the Crossing,' says Gwenllian. 'Three phrases. I have sung it nineteen thousand times and every note is where Cantor Ursula put it. It is the finest thing in the guild's hand.' She pauses. 'It is also, I think, shorter than it was.'".
     On discuss { Assert knows(actor, crossing_known). }
   }
-  Topic h_tell with hesper "Tell Gwenllian about the second note under the wind" when knows(actor, old_tuning) and not hesperOpen(actor) once {
+  Topic h_tell with gwenllian "Tell Gwenllian about the second note under the wind" when knows(actor, old_tuning) and not hesperOpen(actor) once {
     Says "Gwenllian goes very still. 'Who has been singing it to you?' she says. Then, more quietly: 'Nobody. It is on the stone. It was always on the stone.' She puts both hands flat on the table. 'I heard it at fifteen. I sang it back from the lip. Cantor Ursula slapped me so hard I saw the note. She said that was the gorge's lie and I was to leave it alone. I left it alone.' She looks at the girl by the sink, who has stopped humming. 'For forty years.'".
     On discuss { Assert hesperOpen(actor). }
   }
-  Topic h_wat with hesper "Ask Gwenllian about Wat Ebbet" when hesperOpen(actor) and knows(actor, wat_hum) and not hesperConfessed(actor) once {
+  Topic h_wat with gwenllian "Ask Gwenllian about Wat Ebbet" when hesperOpen(actor) and knows(actor, wat_hum) and not hesperConfessed(actor) once {
     Says "'He was out in the middle,' says Gwenllian. 'He had paid his penny and he was in the middle of the Span, humming. Flat. I heard it, and I stopped to look at him.' She does not blink. 'I stopped for a breath. I only wanted him to stop. The Span stood for as long as he hummed, you understand? A breath. Then it did not.' She looks at the cup. 'Nine years I have said the Span was thin.'".
     On discuss { Assert hesperConfessed(actor). }
   }
-  Topic h_learn with hesper "Ask Gwenllian to sing it with Corrie, the old way" when hesperOpen(actor) and not hesperWilling(actor) once {
+  Topic h_learn with gwenllian "Ask Gwenllian to sing it with Corrie, the old way" when hesperOpen(actor) and not hesperWilling(actor) once {
     Says "Gwenllian stands up. She is a head shorter than she looked sitting. 'Corrie,' she says. 'Come here. Sing it for me, the way you do at the sink. Do not apologise.'  The girl comes, scarlet. 'Louder,' says Gwenllian. Corrie sings. Somewhere under the floor, as if in a cellar, something very large sings back. Gwenllian shuts her eyes. 'Teach me the wrong note,' she says, 'and I will sing the right one for you.' She takes her cloak off the hook. 'Come. It wants doing at the stone.' The two of them go out ahead of you, not speaking.".
-    On discuss { Assert hesperWilling(actor). Retract at(hesper, kitchen). Assert at(hesper, east_lip). Retract at(corrie, kitchen). Assert at(corrie, east_lip). }
+    On discuss { Assert hesperWilling(actor). Retract at(gwenllian, kitchen). Assert at(gwenllian, east_lip). Retract at(corrie, kitchen). Assert at(corrie, east_lip). }
   }
 
   // Corrie
@@ -76,7 +76,7 @@ Module skirl "The Skirl" {
     Says "'At dusk tomorrow, in Hallamsey,' says Philomena. 'The vicar is booked. So is the pie. Miss it, and Edmer's mother will not speak to anyone for a year. If we are not over by dusk of the second day I will take them all down those steps myself.'".
     On discuss { Assert knows(actor, deadline_known). }
   }
-  Topic m_ask with maudie "Ask Maudie whether she is afraid of the Span" when true once {
+  Topic m_ask with pauncefoot "Ask Maudie whether she is afraid of the Span" when true once {
     Says "Maudie considers it. 'I'd walk it on my hands,' she says. 'It is Mother who needs there to be a bridge. I'd like to be there. Edmer has written a speech.'".
     On discuss { Assert knows(actor, maudie_known). }
   }
@@ -115,7 +115,7 @@ Module skirl "The Skirl" {
   // ── A witness for the Empty Seat (data/goings-on/theemptyseat: the returning succession witnesses) ────────────
   Entity seat_witness: fact "Gwenllian Rennick will tell Dun Rì that a bridge sung by one voice is half a bridge, and the answering note is no lie.".
   Initially Assert established(seat_witness).
-  Topic seat_reflection with hesper "Ask Gwenllian what the Span teaches a king" when hesperOpen(actor) once {
+  Topic seat_reflection with gwenllian "Ask Gwenllian what the Span teaches a king" when hesperOpen(actor) once {
     Says "'One voice is half a bridge,' says Gwenllian. 'Tell Dun Rì to let the answering note be sung. I slapped no one for it, but I was taught to.'".
     On discuss { Assert knows(actor, seat_witness). }
   }

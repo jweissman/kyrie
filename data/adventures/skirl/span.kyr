@@ -17,7 +17,7 @@ Module skirl "The Skirl" {
   Discovery edmer_known "Edmer Quillfeather has waited at the west lip since the lamp was lit, with a speech that has a part about bridges.".
 
   // What the wedding wants of the company, once Philomena has said it.
-  Objective raise_span when knows(party, deadline_known) and state(span, down) and not hesperWilling(party) and not wedGone(party) and not ledRope(party) toward hesper by kitchen "The wedding is at dusk tomorrow, over the Skirl, and the Span goes up when the cantor is ready.".
+  Objective raise_span when knows(party, deadline_known) and state(span, down) and not hesperWilling(party) and not wedGone(party) and not ledRope(party) toward gwenllian by kitchen "The wedding is at dusk tomorrow, over the Skirl, and the Span goes up when the cantor is ready.".
   Objective lead_over when not state(span, down) and partyGathered(party) and not wedGone(party) and not ledThin(party) and not ledOld(party) and not ledWhole(party) and not ledRope(party) toward odile by east_lip "The Span is up, and the wedding is waiting at the lip.".
 
   Hazard span_gives "the Span giving way" means { Deal (3d6) physical damage to ally unless dexterity save against (12). }
@@ -40,13 +40,13 @@ Module skirl "The Skirl" {
     says "At the first note the wedding gets up off its trunks and comes down the lane to the lip, carrying everything." {
     Assert partyGathered(party).
     Retract at(odile, green). Assert at(odile, east_lip).
-    Retract at(maudie, green). Assert at(maudie, east_lip).
+    Retract at(pauncefoot, green). Assert at(pauncefoot, east_lip).
     Retract at(tobin, green). Assert at(tobin, east_lip). }
   Rule wedding_goes when day(clock) >= 2 and hour(clock) >= 18 and not wedGone(party) and not ledThin(party) and not ledOld(party) and not ledWhole(party) and not ledRope(party)
     says "At dusk on the second day Philomena Pauncefoot picks up the cask herself and starts down the Four Hundred Steps. Thirty people follow her. Haldo Ebbet makes the crossing six times." {
     Assert wedGone(party).
     Retract at(odile, green). Assert at(odile, hall_green).
-    Retract at(odile, east_lip). Retract at(maudie, green). Retract at(maudie, east_lip). Assert at(maudie, hall_green).
+    Retract at(odile, east_lip). Retract at(pauncefoot, green). Retract at(pauncefoot, east_lip). Assert at(pauncefoot, hall_green).
     Retract at(tobin, green). Retract at(tobin, east_lip). Assert at(tobin, hall_green). }
 
   // Seeing and hearing the Span.
@@ -90,10 +90,10 @@ Module skirl "The Skirl" {
 
   // Raising it.
   Action hesper_sings(actor: group, site: place) "Ask Gwenllian to sing the Crossing" {
-    Speaker hesper.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hesper, site) and state(span, down) and not wedGone(actor).
+    Speaker gwenllian.
+    Requires able(actor) and company(actor) and at(actor, site) and at(gwenllian, site) and state(span, down) and not wedGone(actor).
     Time 1 hour.
-    On success { Assert state(span, thin). Set singAt(span) to watch(clock). Retract at(hesper, kitchen). Assert at(hesper, east_lip). Retract at(corrie, kitchen). Assert at(corrie, east_lip). }
+    On success { Assert state(span, thin). Set singAt(span) to watch(clock). Retract at(gwenllian, kitchen). Assert at(gwenllian, east_lip). Retract at(corrie, kitchen). Assert at(corrie, east_lip). }
     Result "Gwenllian puts down her cup and walks to the lip with her cloak over her arm. She sings the Crossing: three clean phrases in a high, true voice, every note where the guild put it. The Span comes up under it, and sags.".
   }
   Action corrie_sings(actor: group, site: place) "Ask Corrie to sing the gorge's note, and nothing else" {
@@ -104,10 +104,10 @@ Module skirl "The Skirl" {
     Result "Corrie walks to the lip with her fists shut. She sings the washing-up song, loud and flat and frightened, and the gorge answers it from far below. The Span comes up under her, narrow and level.".
   }
   Action duet(actor: group, site: place) "Ask Gwenllian and Corrie to sing the Crossing together, the old way" {
-    Speaker hesper.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hesper, site) and at(corrie, site) and hesperWilling(actor) and not state(span, whole) and not wedGone(actor).
+    Speaker gwenllian.
+    Requires able(actor) and company(actor) and at(actor, site) and at(gwenllian, site) and at(corrie, site) and hesperWilling(actor) and not state(span, whole) and not wedGone(actor).
     Time 30 minutes.
-    On success { Assert state(span, whole). Retract at(hesper, kitchen). Assert at(hesper, east_lip). Retract at(corrie, kitchen). Assert at(corrie, east_lip). Assert knows(actor, old_tuning). }
+    On success { Assert state(span, whole). Retract at(gwenllian, kitchen). Assert at(gwenllian, east_lip). Retract at(corrie, kitchen). Assert at(corrie, east_lip). Assert knows(actor, old_tuning). }
     Result "Gwenllian takes her old place at the stone, and Corrie takes the place beside her. Gwenllian gives the first note, the guild's. Corrie gives the second, the flat one. For a breath nothing happens. Then, from four hundred feet down, a third voice comes up the gorge and takes the note under the other two. The Span stands up out of the air in one motion, as wide as a cart-road, and does not sag at all. It will not come down when they stop.".
   }
 
@@ -121,19 +121,19 @@ Module skirl "The Skirl" {
   Action lead_old(actor: group, site: place) "Lead the wedding out single file along the narrow Span" {
     Requires able(actor) and company(actor) and at(actor, site) and at(odile, site) and state(span, old).
     Time 2 hours.
-    On success { Assert ledOld(actor). Retract at(odile, east_lip). Assert at(odile, west_lip). Retract at(maudie, east_lip). Assert at(maudie, west_lip). Retract at(tobin, east_lip). Assert at(tobin, west_lip). }
+    On success { Assert ledOld(actor). Retract at(odile, east_lip). Assert at(odile, west_lip). Retract at(pauncefoot, east_lip). Assert at(pauncefoot, west_lip). Retract at(tobin, east_lip). Assert at(tobin, west_lip). }
     Result "They cross one at a time. Corrie sings until she has no voice left, and then Gwenllian stands behind her and holds her up, and the last of the geese goes over.".
   }
   Action lead_whole(actor: group, site: place) "Lead the wedding over the Span" {
     Requires able(actor) and company(actor) and at(actor, site) and at(odile, site) and state(span, whole).
     Time 1 hour.
-    On success { Assert ledWhole(actor). Retract at(odile, east_lip). Assert at(odile, west_lip). Retract at(maudie, east_lip). Assert at(maudie, west_lip). Retract at(tobin, east_lip). Assert at(tobin, west_lip). }
+    On success { Assert ledWhole(actor). Retract at(odile, east_lip). Assert at(odile, west_lip). Retract at(pauncefoot, east_lip). Assert at(pauncefoot, west_lip). Retract at(tobin, east_lip). Assert at(tobin, west_lip). }
     Result "They cross four abreast. The harp goes over in the cart. Philomena walks the whole way with her eyes shut and the cask in her arms, and the Span hums under her feet.".
   }
   Action lead_rope(actor: group, site: place) "Take the wedding down the Four Hundred Steps to Haldo's ferry" {
     Requires able(actor) and company(actor) and at(actor, site) and at(odile, site) and ferryRuns(actor) and not state(span, whole).
     Time 6 hours.
-    On success { Assert ledRope(actor). Retract at(odile, east_lip). Assert at(odile, hall_green). Retract at(maudie, east_lip). Assert at(maudie, hall_green). Retract at(tobin, east_lip). Assert at(tobin, hall_green). }
+    On success { Assert ledRope(actor). Retract at(odile, east_lip). Assert at(odile, hall_green). Retract at(pauncefoot, east_lip). Assert at(pauncefoot, hall_green). Retract at(tobin, east_lip). Assert at(tobin, hall_green). }
     Result "Thirty people go down four hundred steps in their good shoes. The ferry takes eight at a time. Forty geese go into the river and are not consulted.".
   }
 }
