@@ -20,6 +20,7 @@ export interface Reading {
 export interface HealthDoc { written: string; by: string; readings: Record<string, Reading> }
 interface Scored { score: number; why: string }
 interface Meter { name: string; score: number | null; why: string }
+type By = number | number[] | 'five' | { out: number };
 
 export class HealthPage {
   static readonly json = 'doc/architecture/health.json';
@@ -66,17 +67,25 @@ export class HealthPage {
       ...this.render(doc, now).map(l => `- ${l}`), ''].join('\n');
   }
   // The meter (the owner, 2 December: "here's the score, here's why … a clean beautiful meter with all the
-  // submeters"): each segment's own number, read from its sentence, out of 100; the headline the mean of the fresh
-  // ones, and why it is so, its two lowest. A stale or missing segment draws no bar and counts for nothing either way.
-  // Each meter: its reading, its name, what its sentence says, and how that scores: the share an "N of M" says (from
-  // the group given), or 100 less each count by its cost.
-  static readonly meters: [string, string, RegExp, number | number[] | 'five'][] = [
+  // submeters"): each segment's own number, read from its sentence, out of 100; the headline its weakest fresh segment,
+  // the mean beside it, and why it is so, its two lowest. A stale or missing segment draws no bar and counts for
+  // nothing either way.
+  // Rescaled by the distance to beta, not by what is held (the owner, 4 December: "I feel we're at 0-1 on most of these
+  // in fact … re-baselining or re-scaling"): a mean let green segments hide a red one, so the headline is the weakest;
+  // a P1 open in the slice is far from the exit, so five of them leave nothing; a gate's measure out of its band is a
+  // regression, not a share of a whole, so each costs; and cold play reads only the reference loop's rubric, the first
+  // hour's being passed.
+  // Each meter: its reading, its name, what its sentence says, how that scores (the share an "N of M" says, from the
+  // group given; 100 less each count by its cost; 'out', 100 less each of M not among N by its cost) and what it says
+  // when its sentence does not read.
+  static readonly meters: [string, string, RegExp, By, string?][] = [
     ['verdict', 'Fun', /is (\d+) of (10), (with|and no)/, 1],
-    ['cold', 'Cold play', /round, ([\w-]+)'s, scored (\d+) of (100)/, 2],
-    ['defects', 'Defects', /(\d+) P0 and (\d+) P1/, [30, 5]],
-    ['quality', 'Experience', /(\d+) of (\d+) measures/, 1],
+    ['cold', 'Cold play', /round, ([\w-]+)'s, scored (\d+) of (100) on the reference-loop/, 2,
+      'not yet read on the reference loop\'s rubric'],
+    ['defects', 'Defects', /(\d+) P0 and (\d+) P1/, [100, 20]],
+    ['quality', 'Experience', /(\d+) of (\d+) measures/, { out: 15 }],
     ['performance', 'Speed', /(\d+) of (\d+) of BRIEF/, 1],
-    ['world', 'World', /(\d+) of (\d+) world-gate/, 1],
+    ['world', 'World', /(\d+) of (\d+) world-gate/, { out: 15 }],
     // The Atlas by its use (the owner, 3 December: "atlas distribution/exposure in actual"): the colours a walk is both
     // offered and takes; its census's honesty is the floor (HealthPage.grounded), not the score.
     ['exposure', 'Atlas', /^(\d+) of the five Atlas colours/, 'five'],
@@ -84,10 +93,13 @@ export class HealthPage {
     ['features', 'Features', /(\d+) of (\d+) capabilities/, 1],
     ['exit', 'Exit', /(\d+) of M22-beta's (\d+) .*, (\d+) accepted/, 1],
   ];
-  static score(said: string, pattern: RegExp, by: number | number[] | 'five'): Scored | null {
+  static score(said: string, pattern: RegExp, by: By): Scored | null {
     const m = pattern.exec(said);
     if (!m) { return null; }
     if (by === 'five') { return { score: Math.round(100 * Number(m[1]) / 5), why: `${m[1]} of 5 colours offered and taken` }; }
+    if (typeof by === 'object' && !Array.isArray(by)) {
+      return { score: Math.max(0, 100 - by.out * (Number(m[2]) - Number(m[1]))), why: this.why(m) };
+    }
     if (Array.isArray(by)) {
       return { score: Math.max(0, 100 - by.reduce((t, c, i) => t + c * Number(m[i + 1]), 0)), why: this.why(m) };
     }
@@ -125,12 +137,13 @@ export class HealthPage {
   ];
   static scored(doc: HealthDoc | null, now: Date): Meter[] {
     const today = doc ? this.when(doc.written).split(' ').slice(0, 2).join(' ') : '';
-    return this.meters.map(([id, name, pattern, by]) => {
+    return this.meters.map(([id, name, pattern, by, unread]) => {
       const r = doc?.readings[id];
       if (!r || this.stale(r, now)) { return { name, score: null, why: r ? `not measured since ${this.when(r.at)}` : 'not measured' }; }
       const day = this.when(r.at).split(' ').slice(0, 2).join(' '), said = this.score(r.said, pattern, by);
       const got = said && r.score !== undefined ? { score: r.score, why: said.why } : said;
-      const meter = { name, score: got?.score ?? null, why: `${got?.why ?? r.said}${day === today ? '' : ` (${day})`}` };
+      const meter = { name, score: got?.score ?? null,
+        why: !got && unread ? unread : `${got?.why ?? r.said}${day === today ? '' : ` (${day})`}` };
       return id === 'exposure' ? this.grounded(meter, doc?.readings.atlas, now) : meter;
     });
   }
@@ -147,14 +160,14 @@ export class HealthPage {
   static meter(doc: HealthDoc | null, now = new Date()): string[] {
     const rows = this.scored(doc, now), read = rows.filter((r): r is Meter & { score: number } => r.score !== null);
     if (!read.length) { return ['Health: nothing measured yet.']; }
-    const score = Math.round(read.reduce((t, r) => t + r.score, 0) / read.length);
-    const low = [...read].sort((a, b) => a.score - b.score).slice(0, 2);
+    const mean = Math.round(read.reduce((t, r) => t + r.score, 0) / read.length);
+    const low = [...read].sort((a, b) => a.score - b.score).slice(0, 2), score = low[0]!.score;
     const reported: string[] = [];
     for (const [id, pattern, words] of this.reported) {
       const r = doc?.readings[id], m = r && !this.stale(r, now) ? pattern.exec(r.said) : null;
       if (m) { reported.push(m[0].replace(pattern, words)); }
     }
-    return [`Health ${String(score).padStart(3)}  ${this.bar(score, 30)}  ${read.length} of ${rows.length} meters read`,
+    return [`Health ${String(score).padStart(3)}  ${this.bar(score, 30)}  ${read.length} of ${rows.length} meters read, the mean ${mean}`,
       `Why: ${low.map(r => `${r.name.toLowerCase()} ${r.score}, ${r.why}`).join('; ')}.`, '',
       ...rows.map(r => `  ${r.name.padEnd(11)} ${r.score === null ? ' '.repeat(10) : this.bar(r.score, 10)} `
         + `${r.score === null ? '  —' : String(r.score).padStart(3)}  ${r.why}`),
