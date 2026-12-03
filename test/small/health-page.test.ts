@@ -73,18 +73,19 @@ describe('the health meter', () => {
     defects: { said: '1 P0 and 2 P1 open in the supported slice', at: '2026-12-01T08:30:00Z', from: 'the tree', fresh: 2 },
     exit: { said: '3 of M22-beta\'s 7 exit conditions structurally proved, 0 accepted by a human',
       at: '2026-12-01T08:30:00Z', from: 'the tree', fresh: 2 } } });
-  it('gives one score, its weakest segment, the mean beside it, why it is so by its two lowest, and a bar a segment', () => {
+  it('gives beta\'s readiness by five columns, the mean of those read, its weakest named, and a bar a segment', () => {
     const lines = HealthPage.meter(full(), now);
-    // World 100 - 15 × 2 = 70, cold play 80, defects 100 - 100 - 40 = 0, exit 43: the weakest 0, the mean 48.
-    expect(lines[0]).toMatch(/^Health {3}0 {2}░+ {2}4 of 10 meters read, the mean 48$/);
-    expect(lines[1]).toBe('Why: defects 0, 1 P0, 2 P1 in the slice; exit 43, 3 of 7 exit conditions proved, 0 accepted.');
-    expect(lines).toContain('  Cold play   ████████░░  80  careful-reader 80/100 (30 Nov)');
+    // Trust (world 100 - 15 × 2) 70, play (cold play) 80, defects 100 - 100 - 40 = 0, breadth (exit) 43: the mean 48.
+    expect(lines[0]).toMatch(/^Beta readiness {2}48 {2}█+░+ {2}4 of 5 columns read$/);
+    expect(lines[1]).toBe('Weakest: defects 0, 1 P0, 2 P1 in the slice.');
+    expect(lines).toContain('Play            ████████░░  80');
+    expect(lines).toContain('  Cold play     ████████░░  80  careful-reader 80/100 (30 Nov)');
   });
   it('draws no bar for a segment not read or stale, and counts it for nothing', () => {
     const lines = HealthPage.meter(full(), new Date('2026-12-05T12:00:00Z'));
-    expect(lines[0]).toMatch(/^Health {2}80 .* 1 of 10 meters read, the mean 80$/);
-    expect(lines).toContain('  World                    —  not measured since 1 Dec 08:07');
-    expect(lines).toContain('  Fun                      —  not measured');
+    expect(lines[0]).toMatch(/^Beta readiness {2}80 .* 1 of 5 columns read$/);
+    expect(lines).toContain('  World                      —  not measured since 1 Dec 08:07');
+    expect(lines).toContain('  Fun                        —  not measured');
   });
   it('scores the Atlas by its use, the colours offered and taken, with its census\'s honesty as the floor', () => {
     const exposure = { said: '4 of the five Atlas colours both offered and taken, the median walk (reported, not held)',
@@ -92,9 +93,9 @@ describe('the health meter', () => {
     const census = (bare: number) => ({ said: `the strict pass holds: ${bare} coloured claims of the first act without a `
       + 'ground, 0 unjustified', at: '2026-12-01T08:30:00Z', from: 'Atlas census', fresh: 2 });
     expect(HealthPage.meter({ ...doc(), readings: { exposure, atlas: census(0) } }, now)).toContain(
-      '  Atlas       ████████░░  80  4 of 5 colours offered and taken; every claim grounded');
+      '  Atlas         ████████░░  80  4 of 5 colours offered and taken; every claim grounded');
     expect(HealthPage.meter({ ...doc(), readings: { exposure, atlas: census(2) } }, now)).toContain(
-      '  Atlas       ░░░░░░░░░░   0  2 coloured claims without a ground');
+      '  Atlas         ░░░░░░░░░░   0  2 coloured claims without a ground');
   });
   it('reads the committed page whole: every meter scored but cold play, until a round on the reference loop', () => {
     const kept = HealthPage.read(root);
@@ -120,6 +121,6 @@ describe('the speed meter', () => {
     const speed = { said: '0 of 2 of BRIEF.md §4\'s targets met; a start 2 s against 1 s', at: '2026-12-01T08:30:00Z',
       from: 'the experience gate', fresh: 2, score: 40 };
     expect(HealthPage.meter({ ...doc(), readings: { performance: speed } }, new Date('2026-12-01T12:00:00Z')))
-      .toContain('  Speed       ████░░░░░░  40  0 of 2 speed targets met');
+      .toContain('Speed           ████░░░░░░  40  0 of 2 speed targets met');
   });
 });
