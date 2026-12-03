@@ -1,5 +1,6 @@
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
+import type { Reading } from './affordances';
 import { Attending } from './attention';
 import { SceneModel, type Scene, type SceneSubject } from './scene';
 import { TalkFocus } from './talk-focus';
@@ -27,15 +28,31 @@ export class Keeper {
     const house = serving.filter(x => x.does.some(d => this.house.has(d)));
     return house.length === 1 ? house[0]!.id : undefined;
   }
-  // Their talk, led for who they are here (a reason of its own: Promotion's keeper), until the company has spoken with
-  // them: found then, they are in reach under the place's people, and led again only for what they have for it (a bed,
-  // care, the aim's errand). Led every visit, a walker had talked to the keeper for nothing new each time (the
-  // repetition census's turns with nothing new, 63 to 65 a hundred: four-1203's CI, 3 December).
-  static led(scene: Scene, screen: Pick<Screen, 'place' | 'quarters'>, talked: ReadonlySet<string>,
-    cands: Candidate[]): Candidate[] {
-    const keeper = this.of(scene, screen);
-    return keeper && !talked.has(keeper) ? cands.map(c => c.kind === 'talk' && c.subject === keeper
-      && !c.whys.includes('keeper') ? { ...c, whys: [...c.whys, 'keeper' as const] } : c) : cands;
+  // Their talk, led for who they are here (a reason of its own: Promotion's keeper): on a first visit, before the
+  // company has spoken with them; and on every return while they have something for it now, a ware it can pay for and
+  // does not carry (or more light where it has none to burn, more food where it is short), said on their row ("sells
+  // a lantern — 5 coin"): the reference game's loop is coming back to its two traders. Once spoken with, a keeper with
+  // nothing for the company now is not owed a row: led every visit, a walker had talked to them for nothing new each
+  // time (the repetition census's turns with nothing new, 63 to 65 a hundred: four-1203's CI, 3 December). What else
+  // they have for it (a bed, care, the aim's errand) leads them by its own reason (Affordances.opened).
+  static led(scene: Scene, screen: Pick<Screen, 'place' | 'quarters' | 'items'>,
+    r: Pick<Reading, 'talked' | 'needs'>, cands: Candidate[]): Candidate[] {
+    const keeper = this.of(scene, screen), ware = keeper && this.ware(scene, keeper, screen, r);
+    if (!keeper || (r.talked.has(keeper) && !ware)) { return cands; }
+    return cands.map(c => c.kind === 'talk' && c.subject === keeper && !c.whys.includes('keeper')
+      ? { ...c, whys: [...c.whys, 'keeper' as const], ...ware ? { notes: { ...c.notes, keeper: ware } } : {} } : c);
+  }
+  // The first ware of theirs the company can pay for and wants, in their row's words; none, where none is.
+  private static ware(scene: Scene, keeper: string, screen: Pick<Screen, 'items'>, r: Pick<Reading, 'needs'>):
+    string | undefined {
+    const carried = new Set(screen.items.map(i => i.kind));
+    const wares = Attending.all(scene.subjects.find(s => s.id === keeper)?.choices ?? [])
+      .filter(c => (c.does === 'buy_item' || c.does === 'buy_goods') && !c.disabled);
+    const wanted = wares.find(c => {
+      const kind = c.targets?.[1] ?? '';
+      return !carried.has(kind) || !!r.needs.unlit?.has(kind) || (kind === 'rations' && r.needs.rations < 2);
+    });
+    return wanted && `sells ${wanted.label.charAt(0).toLowerCase()}${wanted.label.slice(1)}`;
   }
   private static does(s: SceneSubject): string[] {
     return Attending.all(s.choices).flatMap(c => c.does ? [c.does] : []);
