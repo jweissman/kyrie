@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 617 pins (584 met, 2 missing, 31 unwritten; 65 experience pins in 6 families); 1064 live rows, 330 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 617 pins (584 met, 2 missing, 31 unwritten; 65 experience pins in 6 families); 1072 live rows, 336 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -715,16 +715,15 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Lore and history
 
-- **Lore, history and the codex** · represented · 1 met · 10 wanted · 1 defects
+- **Lore, history and the codex** · represented · 4 met · 9 wanted · 1 defects
   - ○ a proper noun met in play is found in the in-game reference with what the company knows of it
   - requirement OR-354 P2: Lore, history and the codex: the capability as its pins hold it (a proper noun met in play is…
   - direction OR-4019 P3: Whether the Account bible is withdrawn as a corpus-wide authoring mandate and kept as one period's…
-  - requirement OR-7170 P2: The owner's emblem sheets cut into one emblem per category: the nine sheets at assets/emblems/…
-  - requirement OR-7171 P2: The encyclopedia organised by the emblems: each section and entry headed by its category's emblem,…
   - requirement OR-7172 P2: An emblem drawn wherever its category is named: the pack, a store's wares, a thing's own page, a…
   - requirement OR-7173 P2: Legendary items in every category, each with its emblem: several per category, at least one each,…
   - requirement OR-7174 P2: Each world holds one of the nine singular wonders, never two alike: bone armour, the dark crystal,…
-  - direction OR-7175 P3: Whether the owner's drawn emblems replace the line glyphs (data/paintings/emblems.json) or stand…
+  - requirement OR-7300 P2: A wikilink in any told words resolved when its text is compiled: a `[[label|Entry]]` in a .kyr's…
+  - requirement OR-7301 P3: The stag's plate painted on the bestiary's ground: paintings/animals/stag is a full painting (sky,…
   - requirement OR-7202 P1: The encyclopedia note stays with the object of attention until attention moves: soft committing to…
 
 ### Exploration and adventure sites
@@ -894,8 +893,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 ### People's motives, memory and bonds
 
 - **People with lasting interests, commitments, fears, desires and priorities** · no representative · 0 met · 0 wanted · 0 defects
-- **Temperament in how a person acts and speaks, never in what an act means** · represented · 4 met · 2 wanted · 0 defects
+- **Temperament in how a person acts and speaks, never in what an act means** · represented · 4 met · 4 wanted · 0 defects
   - direction OR-2524 P3: Natures, roles and graded features for every person a world draws (beyond the first town's three),…
+  - requirement OR-7330 P2: The persona core's graded words as checks in a scene script: 27 attributes in four dimensions…
+  - requirement OR-7331 P2: The big six a projection of the persona core, not numbers of their own: each of three terms, each…
   - direction OR-7347 P2: The persona's graded words as a whole design system for the conversation side's skill checks and…
 - **Mood and the moment apart from settled disposition** · no representative · 0 met · 0 wanted · 0 defects
 - **People who remember what was done to them and with them** · represented · 4 met · 0 wanted · 0 defects
@@ -1264,7 +1265,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 46 met · 37 wanted · 36 defects
+- **Rows, lenses and the frame** · represented · 46 met · 38 wanted · 37 defects
   - ✓ keeps the direction's rules over random sequences of events, rapid and interrupted, with an instrument and without
   - ✓ goes overview, attention, transition, focused inspection, sustained focus and deliberate return, and nothing else returns it
   - ✓ changes its mind mid-drift: the late arrival of the first focus is not the second's
@@ -1323,6 +1324,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement PA-13 P2: The name page as the identity work left it for the page (mission-22/identity/morgren.md): the…
   - requirement OR-7201 P1: One lifecycle of attention and commitment across every instrument and the rows: available,…
   - requirement OR-7204 P2: A return or reconsider action from the engine's understanding of what the protagonist just did:…
+  - requirement OR-7270 P2: A row's commit speed as its expressive character: contested or ultraslow, and conditional; slow…
 - **Free-form input** · no representative · 0 met · 2 wanted · 0 defects
   - ○ an act typed in the player's own words, outside the four, is understood or refused
   - requirement OR-361 P2: Free-form input: the capability as its pins hold it (an act typed in the player's own words,…
@@ -1458,7 +1460,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 20 met · 22 wanted · 17 defects
+- **Narration** · represented · 20 met · 22 wanted · 20 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1491,7 +1493,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Pictures
 
-- **Paintings and portraits** · represented · 14 met · 19 wanted · 6 defects
+- **Paintings and portraits** · represented · 14 met · 19 wanted · 8 defects
   - ✓ is the same for the same name, whatever the order of the paintings, and spread among them
   - ✓ keeps everyone's portrait when one is painted later, but whoever it is drawn for
   - ✓ sets out in the face creation showed
