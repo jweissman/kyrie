@@ -39,6 +39,8 @@ export type Why =
   // What the company needs: food, mending, a bed for the night, a camp; a lasting ward raised before a way on into a
   // danger it reckons or a level it has not seen (see Wards).
   | 'hungry' | 'hurt' | 'night' | 'exposed' | 'ward'
+  // Whom the place is about: its seller, its host, its keeper (see Keeper; OR-7260), among the four by obligation.
+  | 'keeper'
   // The place: whoever is the life of it, one of its own acts, a sign not seen before, someone with something to ask,
   // something not looked at closely.
   | 'life' | 'own' | 'sign' | 'asked' | 'unlooked' | 'wonder'
@@ -208,6 +210,9 @@ export interface Glance {
   after?: AfterAct;
   // The scene's four, and every other choice of it, for every client (see Offers).
   offer?: import('./offer').Offer;
+  // Why the four are the four, every row of the scene led or not, and every duty they could not meet (see FourWhys):
+  // what cold play and an author's diagnostics read; no client draws it.
+  why?: FourWhy;
   // How the scene's rail of lenses is drawn at rest (OR-1084, the owner, 26 November: "fade the lenses rail in the
   // resting scene, or at least let it be folded into a single icon"): folded to one emblem, the diamond, always
   // there (OR-1880), which unfolds to the lenses had when the engine says so or when taken up, by a pointer or the
@@ -260,3 +265,12 @@ export interface Successor { kind: 'consequence' | 'lead'; text: string; at?: st
 // A kind of opportunity perceived along a way from here, the nearest so many places off (1: where the way comes to).
 // who: the one perceived nearest along it (the first of them), for the way's row to name where the company knows them.
 export interface Sensed { to: string; aspect: Aspect; far: number; who?: string }
+// What a row is owed among the four, before any score (see Obligations): whom the place is about, what will not wait,
+// the aim's step, the best of what is marked, anything else.
+export type Duty = 'keeper' | 'urgent' | 'purpose' | 'opportunity' | 'relevance';
+// A duty the four could not meet, and the rows that held them (see Obligations).
+export interface Conflict { duty: Duty; choice: string; label: string; held: { choice: string; duty: Duty }[] }
+// Why one row of the scene is led or not (see FourWhys): its duty, its best reason, in words, the led rows above it.
+export interface RowWhy { choice: string; label: string; led: boolean; duty: Duty; why?: Why; said: string;
+  over?: string[] }
+export interface FourWhy { rows: RowWhy[]; conflict?: Conflict[] }

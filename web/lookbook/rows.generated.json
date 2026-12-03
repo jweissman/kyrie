@@ -1295,6 +1295,83 @@
        "aspects": []
       }
      },
+     "why": {
+      "rows": [
+       {
+        "choice": "follow:t__barrow_seen",
+        "label": "Go up to the barrow on the hill",
+        "led": true,
+        "duty": "relevance",
+        "why": "present",
+        "said": "led: a thread followed, beside the scene"
+       },
+       {
+        "choice": "t__wenna#talk",
+        "label": "Talk to Wenna",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "t__well#look",
+        "label": "the well",
+        "duty": "opportunity",
+        "why": "own",
+        "led": true,
+        "said": "led: opportunity"
+       },
+       {
+        "choice": "exit:t__barrow",
+        "label": "To the barrow",
+        "duty": "opportunity",
+        "why": "held",
+        "led": false,
+        "said": "given up after the pick, for a row led after it"
+       },
+       {
+        "choice": "exit:t__smithy",
+        "label": "To the smithy",
+        "duty": "opportunity",
+        "led": true,
+        "said": "led: filling the four, of a kind not yet shown"
+       },
+       {
+        "choice": "company/0:Wait a while",
+        "label": "Wait a while",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Wait an hour",
+        "label": "Wait an hour",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Wait until dark",
+        "label": "Wait until dark",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Wait and watch, until something changes",
+        "label": "Wait and watch, until something changes",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Make camp for the night",
+        "label": "Make camp and sleep",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       }
+      ]
+     },
      "aim": "Go up to the barrow on the hill.",
      "rail": {
       "fold": "folded",
@@ -5571,6 +5648,75 @@
         }
        ]
       }
+     },
+     "why": {
+      "rows": [
+       {
+        "choice": "t__wenna#talk",
+        "label": "Talk to Wenna",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "t__well#look",
+        "label": "the well",
+        "duty": "opportunity",
+        "why": "own",
+        "led": true,
+        "said": "led: opportunity"
+       },
+       {
+        "choice": "exit:t__barrow",
+        "label": "To the barrow",
+        "duty": "purpose",
+        "why": "named",
+        "led": true,
+        "said": "led: purpose"
+       },
+       {
+        "choice": "exit:t__smithy",
+        "label": "To the smithy",
+        "duty": "opportunity",
+        "led": true,
+        "said": "led: filling the four, of a kind not yet shown"
+       },
+       {
+        "choice": "company/0:Wait a while",
+        "label": "Wait a while",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Wait an hour",
+        "label": "Wait an hour",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Wait until dark",
+        "label": "Wait until dark",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Wait and watch, until something changes",
+        "label": "Wait and watch, until something changes",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Make camp for the night",
+        "label": "Make camp and sleep",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       }
+      ]
      },
      "aim": "Go up to the barrow on the hill.",
      "rail": {
@@ -10068,6 +10214,76 @@
         }
        ]
       }
+     },
+     "why": {
+      "rows": [
+       {
+        "choice": "t__wenna#talk",
+        "label": "Talk to Wenna",
+        "duty": "relevance",
+        "why": "talking",
+        "led": true,
+        "said": "led: relevance"
+       },
+       {
+        "choice": "t__well#look",
+        "label": "the well",
+        "duty": "opportunity",
+        "why": "own",
+        "led": true,
+        "said": "led: opportunity"
+       },
+       {
+        "choice": "exit:t__barrow",
+        "label": "To the barrow",
+        "duty": "purpose",
+        "why": "named",
+        "led": true,
+        "said": "led: purpose"
+       },
+       {
+        "choice": "exit:t__smithy",
+        "label": "To the smithy",
+        "duty": "opportunity",
+        "led": true,
+        "said": "led: filling the four, of a kind not yet shown"
+       },
+       {
+        "choice": "company/0:Wait a while",
+        "label": "Wait a while",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Wait an hour",
+        "label": "Wait an hour",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Wait until dark",
+        "label": "Wait until dark",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Wait and watch, until something changes",
+        "label": "Wait and watch, until something changes",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Make camp for the night",
+        "label": "Make camp and sleep",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       }
+      ]
      },
      "after": {
       "attempt": "Talk to Wenna",
@@ -14617,6 +14833,76 @@
         }
        ]
       }
+     },
+     "why": {
+      "rows": [
+       {
+        "choice": "t__wenna#talk",
+        "label": "Talk to Wenna",
+        "duty": "relevance",
+        "why": "talking",
+        "led": true,
+        "said": "led: relevance"
+       },
+       {
+        "choice": "t__well#look",
+        "label": "the well",
+        "duty": "opportunity",
+        "why": "own",
+        "led": true,
+        "said": "led: opportunity"
+       },
+       {
+        "choice": "exit:t__barrow",
+        "label": "To the barrow",
+        "duty": "purpose",
+        "why": "named",
+        "led": true,
+        "said": "led: purpose"
+       },
+       {
+        "choice": "exit:t__smithy",
+        "label": "To the smithy",
+        "duty": "opportunity",
+        "led": true,
+        "said": "led: filling the four, of a kind not yet shown"
+       },
+       {
+        "choice": "company/0:Wait a while",
+        "label": "Wait a while",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Wait an hour",
+        "label": "Wait an hour",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Wait until dark",
+        "label": "Wait until dark",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Wait and watch, until something changes",
+        "label": "Wait and watch, until something changes",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       },
+       {
+        "choice": "company/0:Make camp for the night",
+        "label": "Make camp and sleep",
+        "duty": "relevance",
+        "led": false,
+        "said": "no reason to lead it here"
+       }
+      ]
      },
      "after": {
       "attempt": "Ask Wenna about the road",
