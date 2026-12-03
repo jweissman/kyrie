@@ -391,7 +391,8 @@ Feature: Dungeons and sites
       barrow by the hollow way (tazegoze); the world gate's reference lives keep theirs (s0, s7: barrow; s4: workings;
       all by the old ride). Every kind holds the first dungeon's guarantees on the pool (test/first-deep-held: two levels
       held, a companion, a light, food and gear at the stair). The gold probe (4 seeds × 5 origins, 70 acts): four kinds
-      by three ways, the lost sister's first steps never the map's; deaths 14 → 3; gold-less acts while following 135
-      → 148 of the first 35 acts, 256 → 271 of the first 50 (27.1% → 27.4%), 332 → 436 of 70 (lives that had died now
-      play on into second levels: filed OR-7363); longest gold-less stretch 10 → 11
+      by three ways, the lost sister's first steps never the map's (she goes in by the vent); deaths 14 → 3; gold-less
+      acts while following 135 → 153 of the first 35 acts (19.3% → 21.9%), 256 → 284 of the first 50 (27.1% →
+      28.7%), 332 → 452 of 70 (29.3% → 33.6%: lives that had died now play on into second levels, and the cisterns'
+      doorway; filed OR-7363); longest gold-less stretch 10 → 12 (the barrow's robbers' camp, nine before)
 
