@@ -6,6 +6,7 @@ import { QuantityLadder } from './ladder';
 import type { Trip } from './expeditions';
 import { QuantityPainted } from './painted';
 import { QuantityDays } from './days';
+import { QuantityEarnings } from './earnings';
 
 // How each quantity is worked out from what was read (see QuantityMeasures for what each is held to).
 export class Reckon {
@@ -356,4 +357,9 @@ export class Reckon {
       note: `${people.length - unnamed.length} of ${people.length}${unnamed.length ? `; unnamed: ${unnamed.slice(0, 4)
         .map(p => `${p.name} (${p.why})`).join('; ')}` : ''}` };
   }
+  // The purse over a life's first three expeditions, on the page's seeds (QuantityEarnings, OR-7354).
+  static earned(r: Readings): Reading { return QuantityEarnings.earned(r.earnings); }
+  static fresh(r: Readings): Reading { return QuantityEarnings.fresh(r.earnings); }
+  static owed(r: Readings): Reading { return QuantityEarnings.owed(r.earnings); }
+  static purse(r: Readings): Reading { return QuantityEarnings.purse(r.earnings); }
 }

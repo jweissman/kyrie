@@ -6,6 +6,7 @@ import type { Led } from './leads';
 import type { Ladder } from './ladder';
 import type { Painted } from './painted';
 import type { Found } from './origins';
+import type { Earned } from './earnings';
 
 // What the quantity gate reads, over the worlds and the walks (scripts/quantity/quantity.ts gathers them).
 export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; stranded?: Record<string, string[]>;
@@ -18,7 +19,9 @@ export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; 
   heap?: Record<string, number>;
   // The five expeditions on s0 made as each of the core's callings beside the warrior (QuantityExpeditions.callings).
   callings?: Record<string, Trip[]>;
-  takes?: { id: string; take: number }[]; painted?: Painted[] }
+  takes?: { id: string; take: number }[]; painted?: Painted[];
+  // Each life's purse over its first three expeditions, on the page's seeds (QuantityEarnings).
+  earnings?: Earned[] }
 // A number as read: one for the measure, and where it is read per seed or walk, each (a band holds each).
 export interface Reading { value: number | null; each?: Record<string, number>; note: string }
 // band: held between a floor and a ceiling (either may be open); up, down: a ratchet that may only rise, or only
@@ -32,7 +35,7 @@ export type Reckoned = 'fights' | 'places' | 'roads' | 'returned' | 'again' | 'b
   | 'stranded' | 'bestiary' | 'delved' | 'renewed' | 'prepared' | 'routine' | 'answered' | 'kept'
   | 'identity' | 'mouth' | 'strayed' | 'colours' | 'connected' | 'aimless' | 'rungs' | 'rung1' | 'rung2' | 'bought'
   | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'callings' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound'
-  | 'entered' | 'daily' | 'exposure' | 'novelty';
+  | 'entered' | 'daily' | 'exposure' | 'novelty' | 'earned' | 'fresh' | 'owed' | 'purse';
 
 // The measures, each with its kind and why it is held so (doc/architecture/quantity.md says them at length). A band's
 // floor and ceiling here are its first; baseline.json holds them after.
@@ -208,6 +211,22 @@ export class QuantityMeasures {
         + '(OR-2092: the mage had fallen on the first, alone at the forecourt, and the thief turned home hurt on all '
         + 'five, coin unchanged); the coin home from each said beside it, the warrior\'s the expeditions above',
       read: 'callings' },
+    // The purse over a life's first three careful expeditions, on the page's four seeds: each origin creation offers
+    // (the warrior) and the core's other callings (the wanderer): scripts/quantity/earnings.ts, OR-7354 (the owner's
+    // play of 3 December: "nothing was giving me gold anywhere"; the gold probe's coin falling over the first seventy
+    // acts of most lives, the debt's fifty met only by selling the company's own gear).
+    { id: 'earned', label: '3. Lives whose first expedition comes home with more coin than it set out with (%)',
+      kind: 'band', floor: 90, why: 'a first expedition\'s finds and jobs pay more than its costs (a light, rations, a '
+        + 'companion\'s share) on most lives, so that going down pays (OR-7354); each life\'s net said', read: 'earned' },
+    { id: 'fresh', label: '3. Lives whose second return can buy a ware the first could not (%)', kind: 'band',
+      floor: 75, why: 'a second return buys or opens something the first could not (the sprint of 3 December\'s '
+        + 'economy direction: a better light, armour, a hand, a draught); the dearest such ware said', read: 'fresh' },
+    { id: 'owed', label: '3. Debt lives whose first return holds the fifty coin owed (%)', kind: 'band', floor: 75,
+      why: 'the debt is payable from the barrow\'s first level, not only by selling the company\'s own gear '
+        + '(OR-7354)', read: 'owed' },
+    { id: 'purse', label: '3. The first return\'s purse, the median life (coin)', kind: 'band', floor: 26, ceiling: 250,
+      why: 'poor at the start, so that the economy matters (composition by contrast), yet a first return reaches the '
+        + 'first rung (26 to 250) and never the second', read: 'purse' },
     // Painting misses in a new life's first steps (the owner, 27 November: scripts/quantity/painted.ts).
     { id: 'unpainted', label: '11. Frames of a new life\'s first five steps with no painting, one against the sky, or a '
       + 'talk with no portrait (%)', kind: 'band', ceiling: 2, why: 'the painting is the place (the resting scene) and a '

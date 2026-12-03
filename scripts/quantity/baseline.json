@@ -97,6 +97,19 @@
   "daily": {
    "floor": 1,
    "ceiling": 2
+  },
+  "earned": {
+   "floor": 90
+  },
+  "fresh": {
+   "floor": 75
+  },
+  "owed": {
+   "floor": 75
+  },
+  "purse": {
+   "floor": 26,
+   "ceiling": 250
   }
  },
  "ratchets": {

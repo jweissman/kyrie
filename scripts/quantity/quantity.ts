@@ -8,7 +8,7 @@
 // dungeon, and what authored content no world reaches. Each composes the instruments that already read it
 // (doc/architecture/quantity.md).
 //   bun scripts/quantity/quantity.ts [--update | --rebase]
-//     [--only walks,delve,expeditions,callings,leads,origins,countries,stranded,paintings]
+//     [--only walks,delve,expeditions,callings,leads,origins,countries,stranded,paintings,economy]
 //     [--seeds iscoed,a1,thorn] [--lives 100]
 // --lives: how many of the named worlds the paintings group begins a life in (QuantityPainted.lives by default).
 // Bands are written by hand in baseline.json, each with its reason in measures.ts. --update writes a ratchet where it
@@ -27,10 +27,11 @@ import { QuantityCallings } from './callings';
 import { QuantityLeads } from './leads';
 import { QuantityPainted } from './painted';
 import { QuantityOrigins } from './origins';
+import { QuantityEarnings } from './earnings';
 import { Reckon } from './reckon';
 
 type Group = 'walks' | 'delve' | 'expeditions' | 'callings' | 'leads' | 'origins' | 'countries' | 'stranded'
-  | 'paintings';
+  | 'paintings' | 'economy';
 export interface Baseline {
   bands: Record<string, { floor?: number; ceiling?: number }>; ratchets: Record<string, number>;
 }
@@ -70,6 +71,7 @@ export class Quantity {
       for (const seed of seeds) { r.countries.push(await QuantityCountry.read(seed)); console.error(`read ${seed}`); }
     }
     if (groups.includes('stranded')) { r.stranded = await ActivationCensus.stranded(seeds); }
+    if (groups.includes('economy')) { r.earnings = await QuantityEarnings.run(); console.error('economy'); }
     if (groups.includes('paintings')) { r.painted = await QuantityPainted.run(lives); console.error('paintings'); }
     return r;
   }

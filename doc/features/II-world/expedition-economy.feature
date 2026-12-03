@@ -6,12 +6,30 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
 
   @OR-7354 @P1 @requirement
   Scenario: Coin rises over the first expeditions, so that going on pays
-    Wanted: Coin rises over the first expeditions, so that going on pays: over the first 70 acts of most lives the
-      gold probe found coin falling (the debt 21 to 0 on two seeds, the map and lost origins 9 to 3, the wanderer 12
-      to 0 or 1), a tally job paying 7 to 12 coin, and the debt's 55 coin met only by selling the company's own gear;
-      the economy gives no reason to go on. Wanted: a first expedition's finds and jobs pay more than its costs
-      (light, rations, a companion's share), the debt payable from the barrow's first level, held by a measure of
-      coin over the gold walk of every origin on the seed pool (the world gate's economy group) | the owner's play, 3
-      December; the gold probe (gold-1203)
-    Status: open (3 Dec)
+    Spec: test/features/world/the-first-level-pays.pin.test.ts
+    In: World › The first level pays
+    Test: holds the debt and half again on each of the page's seeds, and less than half the second level
+    Status: closed (3 Dec, economy-1203): the barrow's first level held 69 to 107 coin, coin and what a dealer pays
+      together, on three of the page's four seeds (pufopude 222, by a camp's draught and elixir); the debt's fifty
+      came within the first return of two debt lives in four (39 and 44 of 50). Its grave goods (each deep purpose's
+      negligible valuables, 6–10 worth to 14–20), the coin in its rooms (DeepPacing.purse, 1 to 4 before depth and
+      generosity) and the first level's tally jobs (6–12 to 10–16) now make it 94 to 253 (s0 77 to 113, still in
+      take1's 26–250). Held by the world gate's economy group (scripts/quantity/earnings.ts, its own nightly job): 32
+      lives, every origin on the four page seeds and the mage, thief and monk, three careful expeditions each. First
+      expedition home richer: 100% (each life's net +12…+155 before, +15…+168 after); debt lives whose first return
+      holds the fifty: 50% → 75% (talirawe 48); second return buys a ware the first could not: 75% → 78%; the median
+      first return's purse 65 → 72, held 26–250 (poor at the start). The second trip's remainder is OR-7390
+    When: M22-beta, World
 
+  @OR-7390 @P1 @requirement
+  Scenario: A second expedition into the halls brings home more than it cost, as every calling
+    Wanted: A second expedition into the halls brings home more than it cost, as every calling: the world gate's
+      economy group (scripts/quantity/earnings.ts) finds the second return able to buy nothing the first could not
+      on 7 of 32 lives (poorer than the first on 6), the thief on three of the four page seeds (talirawe 55 → 37,
+      nuvabefu 83 → 63, tazegoze 49 → 23), the monk on pufopude (68 → 42, fallen on the third), the lost on
+      talirawe, the order on tazegoze: about 27 coin spent on bandages, a draught, a firebomb and torches before
+      going down, and the halls' first band turning a lone company home with nothing. Wanted: the second level's way
+      in yields something to a company that turns back (a find near its stair, the first level's renewed bounty), or
+      the careful policy prepares by what the last trip used; acceptance: the economy group's "second return buys a
+      ware the first could not" at 90% | the economy measure, 3 December (economy-1203)
+    Status: open (3 Dec)

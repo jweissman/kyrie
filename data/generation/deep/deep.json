@@ -760,9 +760,9 @@
   },
   "valuables": {
     "negligible": [
-      { "id": "delver_token", "name": "a Delver's pay-token", "worth": 8, "weight": 0, "text": "A token of silver stamped with a pick and a star: what a Delver was paid a shift in, and what the paymaster took back for bread." },
-      { "id": "star_beads", "name": "a string of star-iron beads", "worth": 10, "weight": 0, "text": "Beads of the pale ore on a cord gone hard as wire, worn by someone who dug it." },
-      { "id": "bronze_tally", "name": "a bronze tally-board", "worth": 9, "weight": 2, "text": "A board of bronze pegs where a shift's tubs were counted, the last count still in it." }
+      { "id": "delver_token", "name": "a Delver's pay-token", "worth": 16, "weight": 0, "text": "A token of silver stamped with a pick and a star: what a Delver was paid a shift in, and what the paymaster took back for bread." },
+      { "id": "star_beads", "name": "a string of star-iron beads", "worth": 20, "weight": 0, "text": "Beads of the pale ore on a cord gone hard as wire, worn by someone who dug it." },
+      { "id": "bronze_tally", "name": "a bronze tally-board", "worth": 18, "weight": 2, "text": "A board of bronze pegs where a shift's tubs were counted, the last count still in it." }
     ],
     "minor": [
       { "id": "silver_lamp", "name": "a Delver's silver lamp", "worth": 24, "weight": 1, "text": "A miner's lamp of silver, not tin: a foreman's, or a gift. It would still light, with oil in it." },

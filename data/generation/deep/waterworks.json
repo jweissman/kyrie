@@ -205,9 +205,9 @@
   },
   "valuables": {
     "negligible": [
-      { "id": "lead_seal", "name": "a lead gate-seal", "worth": 6, "weight": 0, "text": "A seal of lead stamped with the Wardens' mark, that once sealed a gate shut." },
-      { "id": "pipe_tag", "name": "a bronze pipe-tag", "worth": 8, "weight": 0, "text": "A tag of bronze with a number on it, from a pipe that went somewhere." },
-      { "id": "warden_token", "name": "a Warden's token", "worth": 9, "weight": 0, "text": "A token of silver cut with a wave, that a Warden showed at a gate to be let through." }
+      { "id": "lead_seal", "name": "a lead gate-seal", "worth": 14, "weight": 0, "text": "A seal of lead stamped with the Wardens' mark, that once sealed a gate shut." },
+      { "id": "pipe_tag", "name": "a bronze pipe-tag", "worth": 16, "weight": 0, "text": "A tag of bronze with a number on it, from a pipe that went somewhere." },
+      { "id": "warden_token", "name": "a Warden's token", "worth": 18, "weight": 0, "text": "A token of silver cut with a wave, that a Warden showed at a gate to be let through." }
     ],
     "minor": [
       { "id": "silver_ladle", "name": "a silver ladle", "worth": 24, "weight": 1, "text": "A long silver ladle for drawing still water to read, its bowl worn thin." },

@@ -300,3 +300,36 @@ scene told, as every client plays it. Its walks:
   night's.
 - **No owner play or cold play.** "Rations matter" is shown by the careful player's hunger and the life's depth, not
   by a player's verdict.
+
+## The first level pays (OR-7354, 3 December)
+
+The owner's play of 3 December ("nothing was giving me gold anywhere") and the gold probe found coin falling over the
+first seventy acts of most lives: the gold path's spending (the Company's ten, a lesson's five, Alma's six) took a new
+life's purse to nothing, and the barrow's first level held 69 to 107 coin on three of the page's four seeds, coin and
+what a dealer pays together, its grave goods fetching three or four coin each. The debt's fifty was met only by
+selling the company's own gear.
+
+**The measure** (scripts/quantity/earnings.ts, the world gate's economy group, its own nightly job): 32 lives, every
+origin creation offers on the four page seeds (the warrior) and the mage, thief and monk (the wanderer), three careful
+expeditions each, the purse read at each return.
+
+| | before | after | held |
+|---|---|---|---|
+| lives whose first expedition comes home richer | 100% | 100% | band, at least 90% |
+| debt lives whose first return holds the fifty | 50% (39, 44, 78, 100) | 75% (54, 48, 100, 113) | band, at least 75% |
+| lives whose second return buys a ware the first could not | 75% | 78% | band, at least 75% |
+| the first return's purse, the median life | 65 | 72 | band, 26 to 250 |
+
+**The change**, data first: each deep purpose's lowest grave goods (amber beads, a jet button, a bone flute; the
+Delvers' tokens, the singers', the waterworks') 6–10 worth to 14–20, still under the next tier's 20–30; the coin left
+in a room before its depth and its guide's generosity 1 to 4 (DeepPacing.purse, a constant, drawn as before so that
+nothing else in a world moves); the first level's tally jobs 6–12 to 10–16. A barrow's first level is now 94 to 253
+(s0 77 to 113, inside take1's 26–250), still under half what the second level holds (test/features/world/the-first-level-pays).
+
+**Poor at the start:** the start's purse is unchanged (9 to 21), and the first return's median purse is 72: the first
+rung, not the second.
+
+**What remains (OR-7390):** the second expedition. Careful lives spend some 27 coin on bandages, a draught, a firebomb
+and torches before going into the halls, and the halls' first band turns a lone thief home with nothing: the thief's
+second return is poorer than its first on three seeds in four. The careful players never paid the debt or joined the
+Company, so the gold path's own spending is still to be read by a walk (the gold probe's), not by these lives.
