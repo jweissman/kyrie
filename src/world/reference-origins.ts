@@ -49,10 +49,12 @@ export class ReferenceOrigins {
   // stair below them); door: the way down between the stones known too (told by the shrine-keeper, who knows it).
   // at 'top': the deep's second door, its vent's head in the woods, where the lost sister went in (OR-7353), and its
   // way known.
-  static down(s: Settlement, at: 'stones' | 'stair' | 'top', door = false): Record<'delving' | 'named' | 'found', [string, string]> {
+  // at 'top', the way known is the vent's own finding ({vent}_found), which opens it from either side.
+  static down(s: Settlement, at: 'stones' | 'stair' | 'top', door = false, vent?: string):
+    Record<'delving' | 'named' | 'found', [string, string]> {
     const t = s.id, w = `${t}_ud`, place = { stones: `${t}_wood_stones`, stair: w, top: `${t}_wood_top` }[at];
-    return { delving: [`region.${place}`, 'place'], named: [`region.${w}_named`, 'fact'],
-      found: [`region.${t}_wood_${at === 'top' ? 'top_known' : door ? 'door' : 'stones_known'}`, 'fact'] };
+    const found = at === 'top' && vent ? `${vent}_found` : `${t}_wood_${door ? 'door' : 'stones_known'}`;
+    return { delving: [`region.${place}`, 'place'], named: [`region.${w}_named`, 'fact'], found: [`region.${found}`, 'fact'] };
   }
   // What the life's reason says of the deep the world drew (DeepPurpose.woods, OR-7353): its prize, the shrine-keeper's
   // reading, what pays a debt; and the way up through the woods to it (RegionWoods.said).
@@ -70,9 +72,9 @@ export class ReferenceOrigins {
     // The map marks the stones over the stair; her letter, the other door she went in by, the deep's vent's head in
     // the woods (OR-7353: the two had walked the same way to the same stair). Where the deep has no vent, the stones.
     const work = lost ? RegionUndertown.called(region, s) : 'the fallen stones';
-    const top = lost && this.door(region);
+    const vent = lost ? RegionUndertown.vent(region, s) : undefined;
     return { values: { ...by.approach(region, s), work, where: this.where(region, s), then: this.then(region, lost) },
-      start, imports: { approach, ...this.down(s, top ? 'top' : 'stones'), story: [`region.${s.id}_ud_story`, 'fact'],
+      start, imports: { approach, ...this.down(s, vent ? 'top' : 'stones', false, vent), story: [`region.${s.id}_ud_story`, 'fact'],
         ...lost ? { keeper: [`region.${s.id}_innkeeper`, 'group'] as [string, string] } : {} } };
   }
   // What a reason's find opens in the reference country (OR-1505: a find decomposed into understanding, not an end):
@@ -81,12 +83,7 @@ export class ReferenceOrigins {
   private static then(region: Region, lost: boolean): string {
     return KyrTemplates.written(this.template, lost ? 'pin' : 'cache', this.told(region));
   }
-  // Whether the deep under the woods has its second door (the woods' `top`: a vent, and its words).
-  private static door(region: Region): boolean {
-    const purpose = DeepPurposes.of(RegionUndertown.art(region));
-    return !!purpose?.woods && !!purpose.mechanisms.vent && purpose.levels.some(l => [...l.spine, ...(l.branches ?? [])
-      .flatMap(b => b.roles)].includes('vent'));
-  }
+
   // The brothers want the makers' marks at the door under the stones copied, which the shrine-keeper shows the way to.
   private static order(region: Region, s: Settlement, by: Arrive): OriginBound {
     const makers = RegionUndertown.makers(region), holy = `${s.id}_shrine`;

@@ -167,6 +167,14 @@ export class RegionUndertown {
     return purpose && region.history ? DeepSites.entry(region, `${s.id}_ud`, purpose, ReferenceSettlement.is(region, s))
       : undefined;
   }
+  // The deep's vent under the woods, the room its second door comes down into (RegionWoods' `top`), where it has one:
+  // its id, and the fact of finding it, which opens it from either side (OR-7353).
+  static vent(region: Region, s: Settlement): string | undefined {
+    const purpose = DeepPurposes.of(this.art(region));
+    if (!purpose?.woods || !ReferenceSettlement.is(region, s)) { return undefined; }
+    const site: Site = { id: `${s.id}_ud`, kind: purpose.plan.kind, name: this.called(region, s), hours: 0 };
+    return this.besideDeep(region, site, { purpose, wooded: true }).vent;
+  }
   private static catacombs(region: Region, s: Settlement): string[] {
     const art = this.art(region), purpose = DeepPurposes.of(art), taken = region.sites.find(x => x.work?.deep);
     const history = region.history;

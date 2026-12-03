@@ -15,6 +15,10 @@ export class RegionWoods {
   static readonly template = KyrTemplates.parse(text);
   // The approach written where none is drawn (a fragment of the woods in a spec): the old ride, as it always was.
   static readonly ride = 'ride';
+  // Every approach the template writes.
+  static get approaches(): string[] {
+    return [...new Set(this.template.sections.filter(x => x.group === 'approach').map(x => x.option))];
+  }
   static lines(s: Settlement, at: { w: string; site: string; old: string; sky?: string[]; approach?: string;
     vent?: string; words?: DeepWoods }): string[] {
     const q = JSON.stringify, t = s.id, w = at.w, approach = at.approach ?? this.ride;
@@ -22,7 +26,7 @@ export class RegionWoods {
       ?? 'Under the beeches the ground rises to a long mound. Great mossy stones lie fallen along it, set in a row once by {old}.')
       .replace('{old}', at.old);
     const door = at.vent && at.words ? { vent: at.vent, top: at.words.top, topscene: at.words.topscene,
-      topsign: at.words.topsign, topknown: at.words.topknown, slip: at.words.slip } : undefined;
+      topsign: at.words.topsign, slip: at.words.slip } : undefined;
     // The deep place's name, its way down and its sight of awe, said here of the town (the woods' `stair`).
     const values = { t, town: s.name, w, site: at.site, old: at.old, dealer: `${t}_innkeeper`, mound, ...way,
       ...door,

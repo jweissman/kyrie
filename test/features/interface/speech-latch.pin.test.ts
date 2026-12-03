@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
+import { RegionWoods } from '../../../src/world/region-woods';
 import { Tiny } from '../../support/tiny';
 import { MenuTree } from '../../../src/frame/menu-tree';
 import { QuestionAsked } from '../../../src/frame/question-asked';
@@ -41,14 +42,18 @@ async function heard(id: string, name: string, line: string): Promise<string[]> 
 describe('Interface › A turn says three things or fills five lines, whichever first', () => {
   // Cut to three sentences by the owner's limit of 30 November (test/small/answer-length), Orym's and Aster's answers
   // are each said in one turn within both bounds; a longer turn's cutting is held by the cases below.
-  it('has Orym say the old woods in one turn, within both bounds', async () => {
-    const line = says('wood_asked', 'Orym');
-    const turns = await heard('orym', 'Orym', line);
-    expect(turns).toHaveLength(1);
-    expect(SpeechTurns.said(turns[0]!)).toBeLessThanOrEqual(SpeechMeasure.things);
-    expect(SpeechMeasure.drawn(turns[0]!)).toBeLessThanOrEqual(SpeechMeasure.lines);
-    expect(bare(turns.join(' '))).toBe(bare(line));
-  });
+  // Up whichever way the world drew to the stones (woods.kyrt's approaches, OR-7353), its words put in as the woods
+  // put them (RegionWoods.said).
+  it.each(RegionWoods.approaches.map(a => [a]))('has Orym say the old woods in one turn, within both bounds (%s)',
+    async approach => {
+      const said = RegionWoods.said(approach);
+      const line = says('wood_asked', 'Orym').replace(/\{(\w+)\}/g, (whole, k: string) => said[k] ?? whole);
+      const turns = await heard('orym', 'Orym', line);
+      expect(turns).toHaveLength(1);
+      expect(SpeechTurns.said(turns[0]!)).toBeLessThanOrEqual(SpeechMeasure.things);
+      expect(SpeechMeasure.drawn(turns[0]!)).toBeLessThanOrEqual(SpeechMeasure.lines);
+      expect(bare(turns.join(' '))).toBe(bare(line));
+    });
   it('has Aster tell where the woundwort grows in one turn, within both bounds', async () => {
     const line = says('wood_why_herbs', 'Aster');
     const turns = await heard('aster', 'Aster', line);
