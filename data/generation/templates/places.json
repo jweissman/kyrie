@@ -28,6 +28,12 @@
     "traveller": "=lookup(townsfolkName, (#ancestry ?? human))",
     "calling": "=lookup(travellerCalling, (#terrain ?? forest))"
   },
+  "innStock": {
+    "__no_id": true,
+    "_size": "=#size ?? village",
+    "price": "=#_size == 'hamlet' ? 3 : 2",
+    "stock": "=#_size == 'town' ? 8 : #_size == 'village' ? 5 : #_size == 'hamlet' ? 3 : 6"
+  },
   "site": {
     "__no_id": true,
     "id": "='w' + (defined('_index') ? #_index + 1 : 0)",

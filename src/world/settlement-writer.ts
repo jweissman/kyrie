@@ -1,5 +1,6 @@
 import { ModuleSource, type Predicate } from './kyr-values';
 import { GenerationSetting } from '../generation-setting';
+import { Livelihoods } from './livelihoods';
 import { RegionGeography } from './region-geography';
 import { RegionFaith, type Cult } from './region-faith';
 import { RegionRecruits } from './region-recruits';
@@ -30,7 +31,6 @@ interface MerchantType {
 }
 interface Tables {
   merchantType: { groups: Record<string, MerchantType> };
-  innStock: { groups: Record<string, { price: number; stock: number }> };
 }
 
 // A settlement as Kyr, as its founding made it: its heart (a green, a ford, a pit-head, a gate-yard), and about it only
@@ -162,7 +162,7 @@ export class SettlementWriter {
   // hamlet and has a hayloft; each with what they ask for a night, the food they can spare, and a light for the road
   // (a ranger asked six of a country's people for a candle, and none sold one: the cold evaluation).
   private static keeper(s: Settlement, f: Founding, region: Region): string {
-    const q = this.q, k = Foundings.table.keeping[f.keeping], stock = this.stock(s);
+    const q = this.q, k = Foundings.table.keeping[f.keeping], stock = this.stock(s, region);
     const at = f.keeping === 'none' ? `${s.id}_green` : `${s.id}_taproom`;
     const work = f.keeping === 'inn' ? 'Profession innkeeper.'
       : `Background ${k.background}. Offers lodging ${q(k.lodging![0])} for ${k.lodging![1]} coin.`;
@@ -232,8 +232,8 @@ export class SettlementWriter {
   static of(s: Settlement, role: 'innkeeper' | 'priest' | 'merchant' | 'traveller', region: Region): string {
     return `Ancestry ${s.people?.[role] ?? s.folk ?? region.ancestry}.`;
   }
-  // What a place of its size can spare: plenty in a town, a little in a hamlet, dearer.
-  static stock(s: Settlement): { price: number; stock: number } {
-    return (GenerationSetting.tables as unknown as Tables).innStock.groups[s.size] ?? { price: 2, stock: 6 };
+  // What a place of its size can spare: plenty in a town, a little in a hamlet, dearer (see Livelihoods.larder).
+  static stock(s: Settlement, region: Region): { price: number; stock: number } {
+    return Livelihoods.larder(s, region);
   }
 }

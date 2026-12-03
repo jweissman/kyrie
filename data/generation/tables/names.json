@@ -614,11 +614,5 @@
       "she": ["a", "ah", "elle", "ette", "ine", "ia", "lyn", "wen"],
       "he": ["ic", "ik", "ard", "ald", "bert", "ric", "mund", "ulf", "us", "rod", "ram"]
     }
-  },
-  "draconicWords": {
-    "discriminator": "any",
-    "groups": {
-      "default": ["fire", "fate", "treasure", "dragons", "blood", "gold", "ember", "claws"]
-    }
   }
 }

@@ -165,30 +165,7 @@
    ]
   }
  },
- "treasureWorth": {
-  "discriminator": "tier",
-  "groups": {
-   "basic": [
-    10
-   ],
-   "negligible": [
-    50
-   ],
-   "minor": [
-    200
-   ],
-   "major": [
-    1000
-   ],
-   "grand": [
-    2500
-   ],
-   "legendary": [
-    5000
-   ]
-  }
- },
- "carriedThings": {
+ "possessionCount": {
   "discriminator": "kind",
   "groups": {
    "humanoid": [
@@ -229,7 +206,7 @@
    ]
   }
  },
- "carriedPurse": {
+ "possessionPurse": {
   "discriminator": "kind",
   "groups": {
    "humanoid": [
@@ -268,7 +245,7 @@
    ]
   }
  },
- "carriedTier": {
+ "possessionTier": {
   "discriminator": "depth",
   "groups": {
    "d0": [

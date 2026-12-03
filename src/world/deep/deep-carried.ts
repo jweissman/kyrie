@@ -7,7 +7,7 @@ import { Stones } from './stones';
 import { KyrTemplates } from '../kyr-template';
 
 // What a band of newcomers to a deep site carries (OR-1622: newcomers moving into emptied rooms had brought nothing to
-// take), rolled on Deem's `carried` template by what kind of thing they are and how deep their level is
+// take), rolled on Deem's `possessions` template by what kind of thing they are and how deep their level is
 // (data/generation/templates/treasure.json): how many things, of which of Orsino's treasure tiers, and how much coin.
 // Each thing is Orsino's loot of that tier (a stone, a stone of its own: Stones). It waits with them beyond the
 // workings, and is set down where they fall, in whichever room they had moved into: there to be taken only once they
@@ -16,13 +16,13 @@ export interface Carried { things: number; tier: string; coin: number }
 export class DeepCarried {
   static readonly q = JSON.stringify;
   static readonly template = KyrTemplates.parse(text);
-  static readonly kinds = new Set(Object.keys(treasure.carriedThings.groups));
+  static readonly kinds = new Set(Object.keys(treasure.possessionCount.groups));
   // The depths the template's tiers are written for; deeper is as the deepest.
-  static readonly deepest = Object.keys(treasure.carriedTier.groups).length - 1;
+  static readonly deepest = Object.keys(treasure.possessionTier.groups).length - 1;
   static readonly pairs = table.carried as [string, string][];
   static roll(key: string, kind: string, depth: number): Carried {
     const known = this.kinds.has(kind) ? kind : 'any';
-    return Stones.carried(key, { kind: known, depth, deep: `d${Math.min(depth, this.deepest)}` }) as unknown as Carried;
+    return Stones.possessions(key, { kind: known, depth, deep: `d${Math.min(depth, this.deepest)}` }) as unknown as Carried;
   }
   static lines(at: { id: string; beyond: string; purpose: DeepPurpose; key: string; kind: string; depth: number;
     said?: string }): string[] {
