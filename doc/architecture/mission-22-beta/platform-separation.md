@@ -679,7 +679,7 @@ It needs no reorganisation of the data. It is BX-02 with a change to the harness
 - **Faster builds and smaller browser bundles** once the packages' graph is explicit: the page's worker would not
   carry the tools.
 
-## The canon's edges, by what they ask (3 December)
+## The canon's edges, by what they ask (3 December; with canon-ports.md, stage 3's own plan, and its counts in scripts/canon-ports.ts)
 
 Of the 51 wrong-way edges left (doc/architecture/mission-22/layers-baseline.json), 33 are the runtime and the player
 importing the setting's catalog (src/canon/canon) directly. The ports for abilities, callings, conditions and traits
