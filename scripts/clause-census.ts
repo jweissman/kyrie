@@ -24,7 +24,8 @@ export class ClauseCensus {
     return out;
   }
   private static walk(value: unknown, out: string[]) {
-    if (typeof value === 'string') { if (value.split(/\s+/).length > 6) { out.push(value); } return; }
+    // A string opening with "=" is a Deem expression (data/generation/templates), not prose.
+    if (typeof value === 'string') { if (!value.startsWith('=') && value.split(/\s+/).length > 6) { out.push(value); } return; }
     if (Array.isArray(value)) { value.forEach(v => this.walk(v, out)); return; }
     // A table's own notes (`about`, `note`) are for its author, not the player.
     if (value && typeof value === 'object') {
