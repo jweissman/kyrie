@@ -35,14 +35,18 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
 
   @OR-7330 @P2 @requirement
   Scenario: A script's line opened by a person's graded word
-    Wanted: Eco's graded words as checks in a scene script: the 27 attributes in four dimensions (physical: spirit,
-      strength, cunning, agility, guile; social: wealth, sophistication, power, knowledge; mental: insight, depth,
-      education, disposition, valor, presence; spiritual: wit, empathy, integrity, beauty, charm, resolve, temperament,
-      gender, philosophy, faith, demeanor, justice), each a scale of four words. `[naive]`, a first-column word, opens
-      a line to that tier alone; any higher word is inclusive upward (`Agree with her [contemplative]` is open to the
+    Wanted: The persona core's graded words as checks in a scene script: 27 attributes in four dimensions (physical:
+      verve, brawn, cunning, agility, guile; social: wealth, sophistication, sway, worldliness; mental: acuity,
+      gravity, education, disposition, valor, presence; spiritual: wit, empathy, integrity, beauty, warmth, resolve,
+      temperament, gender, philosophy, faith, demeanor, justice), each a scale of four words (eco's, with the names
+      that collided with the SRD or the engine renamed: strength brawn, insight acuity, charm warmth, health vigor,
+      power sway, knowledge worldliness, depth gravity, spirit verve). `[naive]`, a first-column word, opens a line to
+      that tier alone; any higher word is inclusive upward (`Agree with her [contemplative]` is open to the
       contemplative and the enlightened). The words a Mercy vocabulary in data/rules, the check a condition phrase as
-      `[if …]` is, the tier a world fact of the person, drawn by their own id (middle tiers about 49% each, an extreme
-      about 1%) | the owner, 3 December ("a very rich starting point to design other systems around");
+      `[if …]` is, the tier a world fact of the person drawn by their own id (middle tiers about 49% each, an extreme
+      about 1%); a check's word may not be an SRD ability's or skill's name (the lint says so). Wealth and sway are
+      read from what the world holds (gold, offices), never rolled apart from it | the owner, 3 December ("a very
+      rich starting point to design other systems around"; the persona core distinct from the SRD's projection);
       jweissman/eco src/ecosphere/types/Person.ts
     Status: open (3 Dec)
     How: acceptance: a fragment's scene with a line `[contemplative]` offered to a contemplative and an enlightened
@@ -50,15 +54,16 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
       the same on every replay
     When: M22-beta, Instruments
 
-  @OR-7331 @P3 @direction
-  Scenario: The SRD's six derived from the graded words
-    Wanted: The big six as derivations of the core values, not independent numbers: strength from strength and
-      spirit; dexterity from agility; constitution from health, spirit and resolve; intelligence from insight,
-      education and depth; wisdom from knowledge, philosophy and empathy; charisma from presence, charm, beauty and
-      guile (the lead's first mapping, not yet ruled). The goal is that the heroic attributes matter to the
-      simulation; meanwhile they matter to the fiction and open talk that would not exist otherwise | the owner, 2
-      and 3 December
+  @OR-7331 @P2 @requirement
+  Scenario: The SRD's six derived from the persona core
+    Wanted: The big six a projection of the persona core, not numbers of their own: each of three terms, each term 1
+      to 6 (a first-tier word 1, a second 2 or 3, a third 4 or 5, a fourth 6, keyed by the person's id), so that a
+      score is 3 to 18 by construction. STR: brawn, valor, integrity. DEX: agility, sophistication, guile. CON: vigor,
+      verve, resolve. INT: acuity, education, the higher of gravity and cunning. WIS: worldliness, philosophy,
+      empathy. CHA: the average of verve and cunning (rounded down), the lower of presence and warmth, the higher of
+      beauty and sway | the owner, 3 December (ruled)
     Status: open (3 Dec)
-    How: a direction kept whole; its first proof, a derivation table in Deem and a spec that a rolled person's six
-      fall within the SRD's ranges and move with their words
-    When: M22-gamma
+    How: a Deem template (data/generation) drawing the persona and its six, seen whole in `deem browse`; then
+      creation's and the world's people's scores drawn through it, its spec that every six falls in 3 to 18 and moves
+      with its words
+    When: M22-beta, Instruments
