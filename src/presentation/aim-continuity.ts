@@ -450,11 +450,10 @@ export class AimContinuity {
   // With no room not been to a step from here but one past a danger (the robbers' camp past its glyph), the way back
   // through rooms been to toward one not been to by the ways the company knows (come back into the forecourt, the
   // passage on toward the recesses not yet seen).
-  // From outside the site (the stair over the workings), the site the lead goes on into.
   private static onward(campaign: Campaign, screen: Screen, eligible: Candidate[], next?: string):
     Candidate | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, recall = CompanyRecall.of(campaign);
-    const site = SiteOutsides.siteOf(byId, screen.place.id) ?? (next && SiteOutsides.siteOf(byId, next));
+    const site = SiteOutsides.siteOf(byId, screen.place.id);
     const to = new Map(screen.exits.map(e => [e.id, e]));
     if (!site) { return undefined; }
     const grave = new Set(eligible.filter(c => c.exit && c.marks.some(m => this.grave.includes(m.kind)))
