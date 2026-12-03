@@ -16,15 +16,6 @@ CHAPTER ch_run: The Run when mile() >= 30 and within(party, pan)
 ---
 // ── Arrival: what each of them did, told before the book closes ───────────────────────────────────────────────────
 EVENT fate_ysmay_ears heard within ullamar when arrived() and holinAboard(party) and not fateTold(ysmay)
-// ── What the crossing does for a company ────────────────────────────────────────────────────────────────────────
-```kyr
-Milestone m_listen "learned to hear what the Pan says" worth 40 when listened(party).
-Milestone m_ear "found Ysmay a second ear" worth 120 when ysmayYields(party) or holinAboard(party).
-Milestone m_song "heard the Pan sing" worth 120 when state(song, singing).
-Milestone m_answer "sang the Pan's note back" worth 120 when state(song, answered).
-Milestone m_share "gave the Weatherwife a share of the Mother" worth 250 when cutGiven(party).
-Milestone m_across "carried the Mother across the Pan alive" worth 300 when arrived() and not state(mother, spoiled).
-```
 *Ysmay Dreel brings the Mild Intention in to the Corsey quay at a walking pace, with her head cocked to starboard, and the Weatherwife sitting at her port elbow in a gull-skin coat, saying, 'Further', and 'Now.' When the wheels stop she says, without looking round, 'You are still in my wind.' 'Yes,' says Holin. They sit there until the lamps are lit.*
 (Assert fateTold(ysmay).)
 ---

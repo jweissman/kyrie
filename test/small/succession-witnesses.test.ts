@@ -16,14 +16,19 @@ const witnesses = Countries.provinces.map(country => {
   const scenes = files.filter(f => f.endsWith('.scene')).map(file => ({ file, text: readFileSync(file, 'utf8') }));
   const sources = [...files.filter(f => f.endsWith('.kyr')).map(f => readFileSync(f, 'utf8')),
     ...scenes.length ? SceneLowering.texts(scenes, phrases).map(m => m.kyr) : []];
-  const source = sources.find(text => text.includes('Topic seat_reflection '));
-  const fragment = source?.match(/Entity seat_witness:[\s\S]*?\n {2}}/)?.[0];
+  // The witness's fact and its topic, read wherever the province keeps them: in one Kyr file, or the fact in a script's
+  // companion Kyr and the topic in the script (2 Dec: no fences in a script).
+  const source = sources.join('\n');
+  const held = / {2}Initially Assert established\(seat_witness\)\.\n/.source;
+  const fact = source.match(new RegExp(` {2}Entity seat_witness:[^\\n]*\\n(?:${held})?`))?.[0];
+  const topic = source.match(/ {2}Topic seat_reflection [\s\S]*?\n {2}}/)?.[0];
+  const fragment = fact && topic ? `${fact}${topic}` : undefined;
   if (!fragment) { throw new Error(`No local succession witness in ${country.name}`); }
   const speaker = fragment.match(/Topic seat_reflection with (\w+)/)?.[1];
   const gate = fragment.match(/when ([\s\S]*?) once \{/)?.[1];
-  const name = source?.match(new RegExp(`Person ${speaker} "([^"]+)"`))?.[1];
+  const name = source.match(new RegExp(`Person ${speaker} "([^"]+)"`))?.[1];
   if (!speaker || !gate || !name) { throw new Error(`Invalid succession witness in ${country.name}`); }
-  return { country, fragment, speaker, gate, name, source: sources.join('\n') };
+  return { country, fragment, speaker, gate, name, source };
 });
 const witness = (id: string) => {
   const found = witnesses.find(w => w.country.id === id);

@@ -1,0 +1,17 @@
+Module leaven "The Mild Intention" {
+  Place ullamar "the Ullamar country" is region within imbar.
+  Place maing "Maing" is settlement within ullamar at 0, 0.
+  Place pan "the Pan" is wilderness within ullamar at 1, 0.
+  Place corsey "Corsey" is settlement within ullamar at 2, 0.
+  Place mooring "the Dry Mooring" is building within maing.
+  Place road "the Maing road" is room within maing at 0, 0 outdoors.
+  Place quay "the sloop-quay" is room within maing at 1, 0 outdoors.
+  Place taproom "the taproom of the Dry Mooring" is room within mooring at 1, 1.
+  Place deck "the deck of the Mild Intention" is room within pan at 0, 0 outdoors.
+  Place landing "the Corsey quay" is room within corsey at 0, 0 outdoors.
+  Passage dock_road "the road down to the quay" is road between road and quay taking 10 minutes.
+  Passage mooring_door "the Mooring's door" is door between quay and taproom.
+  Passage west_plank "the gangway" is steps between quay and deck.
+  Passage east_plank "the Corsey gangway" is steps between deck and landing.
+  Passage north_road "the north road round the lake" is road between landing and road taking 2 days.
+}

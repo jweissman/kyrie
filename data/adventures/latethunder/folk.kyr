@@ -1,0 +1,5 @@
+Module latethunder "The Late Thunder" {
+  // ── A witness for the Empty Seat (data/goings-on/theemptyseat: the returning succession witnesses) ────────────
+  Entity seat_witness: fact "Hawin Ashgrove will tell Dun Rì that a wall which hears what comes at it needs no bell sent to it.".
+  Initially Assert established(seat_witness).
+}

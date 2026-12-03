@@ -1,0 +1,47 @@
+Module latethunder "The Late Thunder" {
+  // The Brattle Cleugh: a steep dale of barley and sheep-walk. A midsummer bolt struck the Hanging Oak on Cairn Rise and its
+  // thunder did not follow. Sound has walked down the Long Field since, a yard at a time, and will reach Brattle green on the
+  // third evening. The light of the bolt still stands in the oak, and in it a girl.
+  Place country "the Brattle Cleugh" is region within imbar.
+  Place cleugh_road "the Cleugh road" is wilderness within country at 0, 0.
+  Place brattle "Brattle" is settlement within country at 0, 1.
+  Place long_field_site "the Long Field" is wilderness within country at 1, 1.
+  Place rise "Cairn Rise" is site within country at 1, 2.
+  Place dry_ear "the Dry Ear" is building within brattle.
+  Place mill "Ashgrove's mill" is building within brattle.
+  Place belfry "St Merewen's belfry" is building within brattle.
+  Place road "the end of the Cleugh road" is room within cleugh_road at 0, 0 outdoors.
+  Place green "Brattle green" is room within brattle at 1, 1 outdoors.
+  Place taproom "the taproom of the Dry Ear" is room within dry_ear at 0, 1.
+  Place mill_floor "the mill floor" is room within mill at 2, 1.
+  Place ringing_chamber "the ringing chamber" is room within belfry at 1, 0.
+  Place long_field "the Long Field" is room within long_field_site at 0, 0 outdoors.
+  Place oak "the Hanging Oak" is room within rise at 0, 0 outdoors.
+  Passage coming_in "the last of the Cleugh road" is road between road and green taking 10 minutes.
+  Passage dry_ear_door "the Dry Ear's door" is door between green and taproom.
+  Passage mill_door "the mill door" is door between green and mill_floor.
+  Passage belfry_door "the belfry door" is door between green and ringing_chamber.
+  Passage field_path "up the Long Field" is path between green and long_field taking 20 minutes.
+  Passage oak_path "the sheep-track to the Rise" is path between long_field and oak taking 30 minutes.
+  Observe oak_girl at oak when not freed(party) "In the foot of the light, where the bolt meets the oak, a girl hangs in the climb. Fifteen, barefoot, one arm thrown up to the sky and her head back, mouth open on a word, or on a laugh. Her hair is lifted off her shoulders. A cap has gone out of her hand and has been falling for eleven years." teaches bease_held.
+  Discovery thunder_late "The bolt that struck the Hanging Oak at midsummer eleven years ago never sounded: its thunder has walked down the Long Field at the pace of a slow mourner, and will reach Brattle green on the third evening.".
+  Discovery bease_held "Bease Mirelow, fifteen, is held in the white bolt that still stands in the Hanging Oak, mid-laugh, as she was when it struck.".
+  Discovery twin_halves "A flash and its thunder are one event in two halves: the light on Cairn Rise will not let go of Bease until its thunder is finished.".
+  Discovery ways_known "A thunder can be put to rest three ways: smothered, which buries it alive; taken in by a vessel, such as a bell; or answered by the one it was meant for.".
+  Discovery laugh_known "Inside the edge of the late thunder is a girl's laugh, held down very low, like a bright thing at the bottom of a barrel.".
+  Discovery words_known "The late thunder is one word, said by a girl in a laugh: 'Coming!'".
+  Discovery tea_call "Every evening Gert Mirelow stood at the edge of the green and called her daughter down off the Rise for tea; Bease always answered 'Coming!', and the whole hill said it back.".
+  Discovery gert_afraid "Gert Mirelow has not called since: she was calling when the bolt fell, and believes that whatever is up there heard her and answered.".
+  Discovery bell_takes "A bell does not stop a sound but takes it in: Hawin Ashgrove says that a struck bell and a thunder are the same kind of thing.".
+  Discovery wall_plan "Evert Ashgrove means to stack wool across the Neck of the Long Field before the third noon, to smother the late thunder before it reaches the mill-race.".
+  Discovery ash_wants "Cosmo Tarlow of the Ash's grey board has come to buy Great Tuesday, because a bell that can swallow a thunder might be made to give one back at a wall.".
+  Discovery gert_watches "Gert Mirelow sits on the bench at the top of the green with her back to the village, watching Cairn Rise, where her daughter will come from.".
+  Discovery hawin_deaf "Hawin Ashgrove went into the edge of the late thunder in his twentieth year to hear it, and has heard nothing since except through his hands.".
+  Discovery evert_wronged "Evert Ashgrove's wool-wall was pulled down across the Neck; he says that if the company is wrong, he will say so at the funeral.".
+  Discovery floor_listens "Hawin Ashgrove hears through the belfry floor: he says St Merewen's tower is the best listener in the Cleugh.".
+  Discovery hawin_asks "Hawin Ashgrove will not ring Great Tuesday at the thunder until someone has put an ear to it and told him what it is.".
+  Discovery front_line "Across the Long Field runs a line: below it the barley moves, above it the barley stands still. Odiot Ambrey sells stools to watch it from.".
+  Discovery drice_hears "Drice Mirelow hears something at the edge of the late thunder that is not a roar, and will say what only to one who has listened there.".
+  Discovery gert_counts "Gert Mirelow never asks where the thunder is, but knows the day's count by supper; Drice says she counts the washing.".
+  Discovery brattle_signs "Brattle talks in signs: a cheese-board, a washing-line code, and a choir that does not sing. In eleven years nobody has finished a quarrel.".
+}

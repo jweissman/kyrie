@@ -1,0 +1,32 @@
+Module leaven "The Mild Intention" {
+  Kind mi_flour "a sack of rye flour" is gear worth 2 weighing 2 described "A small sack of coarse grey rye, stamped with the Maing millers' wheat-ear.".
+  Kind mi_water "a skin of sweet water" is gear worth 1 weighing 2 described "A goatskin of water carried from the Maing well. On the Pan it is dearer than beer.".
+  Kind mi_peat "a brick of peat" is gear worth 1 weighing 1 described "A black brick, dry as a book, that will burn a long time and smell of the hill it came off.".
+  Kind mi_canvas "a tarred canvas patch" is gear worth 3 weighing 1 described "A square of sailcloth stiff with tar, with a bone needle through one corner.".
+  Kind mi_heel "the heel of a Corsey loaf" is gear worth 5 weighing 1 described "A crust as dark as a boot, sour and sweet at once, with a crumb that springs back from a thumb. It has the Mother in it.".
+  Measure fedAt(entity). Measure thin1(). Measure thin2(). Measure thin3(). Measure mile().
+  Initially Set thin1() to (1d3). Initially Set thin2() to (1d3). Initially Set thin3() to (1d3).
+  Relation berthed(group). Relation avertHired(group). Relation listened(group). Relation ysmayYields(group). Relation ysmayCold(group).
+  Relation holinAboard(group). Relation holinSettled(group). Relation cutGiven(group). Relation tolled(group). Relation holinFought(group).
+  Relation avertYields(group). Relation wagered(group). Relation hoisted(group). Relation crackedNow(group). Relation fateTold(entity).
+  Relation holinWilling(group).
+  Query wrongNow() means not holinAboard(party) and ((mile() == 0 and thin1() == 1) or (mile() == 10 and thin2() == 1) or (mile() == 20 and thin3() == 1)).
+  Query yours() means listened(party) and ysmayYields(party).
+  Query arrived() means mile() >= 40.
+  Query aloft() means mile() >= 1 and mile() < 40.
+  Discovery avert_known "Avert Maugh, Master Baker of Corsey, crossed the Pan alone to fetch a cutting of Maing's Mother, and has not put it down since.".
+  Discovery ear_known "Ysmay Dreel has lost the hearing of her left ear. She calls the crust from her right, and hears nothing at all to port.".
+  Discovery holin_known "Holin Odiot, the Weatherwife, was Ysmay's apprentice nine years. Her sleds come out of the glare, low and fast, and the cargoes she takes are never seen again.".
+  Discovery hunger_known "The Mother wants feeding, rye and sweet water, before she sulks, and a warm stove when the Pan goes cold.".
+  Discovery guilt_known "Corsey's Mother died of being kept. The bakers' guild would never give a cutting to Maing or anyone, and a Mother that is not shared dies of being clever.".
+  Discovery thieves_known "Maing's Mother is a cutting stolen from Corsey two hundred years ago by a baker's boy. If he had not stolen it, there would have been no Mother left to come back for.".
+  Discovery ring_known "A pan-pilot reads the crust by ear. Where it rings high it holds; where it rings low and hollow, a lid of salt lies over brine.".
+  Discovery quiet_heard "Ysmay Dreel called the crust quiet to port. Nothing on the Pan is ever quiet.".
+  Discovery song_known "On still nights the middle of the Pan sings. The old pilots furl and wait it out.".
+  Discovery odds_known "Hawin Selve gives nine to four against the Mild Intention: ten coin pays thirty-two on the Corsey landing.".
+  Discovery famine_known "The Weatherwife's people have eaten gulls and salt-fish for six years, since the north road was built and the sloops stopped running.".
+  Hazard mi_crack "the crust going under the wheels" means { Deal (1d6) physical damage to ally unless dexterity save against (11). }
+  Initially Set fedAt(mother) to 0.
+  Rule song_answered heard within ullamar when state(song, answered) and not fateTold(stove)
+    says "You hum it, low, the note the deck is making, and for a long moment you cannot tell your voice from the planks. The Mother lifts the cloth off the crock with her own dome. Ysmay has put her left hand flat on the deck, and her face has changed." teaches ear_known { Assert fateTold(stove). Set fedAt(mother) to watch(clock). }
+}
