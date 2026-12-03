@@ -314,3 +314,28 @@ Feature: Aims and the gold thread
       again | cards-1201, 1 December (the repetition census's unchosen measure, which no longer counts the gold)
     Status: open (1 Dec)
     When: M22-beta, Game
+
+  Scenario: leads from a room whose every way has been along on toward a room not yet been to
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold on through a site's rooms been to
+    Test: leads from a room whose every way has been along on toward a room not yet been to
+
+  Scenario: leads out of a dead end by the one way there is
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold on through a site's rooms been to
+    Test: leads out of a dead end by the one way there is
+
+  Scenario: is on the leave where the aim's step lies beyond the talk
+    Spec: test/small/gold-leave.test.ts
+    In: the gold out of a talk
+    Test: is on the leave where the aim's step lies beyond the talk
+
+  Scenario: leads one alone back to Alma by gold where nothing more of the deep is open to her
+    Spec: test/features/world/gold-to-help.pin.test.ts
+    In: World › Gold to the help
+    Test: leads one alone back to Alma by gold where nothing more of the deep is open to her
+
+  Scenario: leads the close look at the carved wall on the way to the choir, never the risk
+    Spec: test/features/world/gold-past-the-snare.pin.test.ts
+    In: World › Gold past the snare
+    Test: leads the close look at the carved wall on the way to the choir, never the risk

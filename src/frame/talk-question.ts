@@ -153,7 +153,8 @@ export class TalkQuestion {
       .filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? focused.services : [x]);
     return { ...out, ...traded ? { page: traded.page } : {}, rows,
       marks: this.marks(rows, replies, { services: focused.services, hidden,
-        talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] }) };
+        talk: traded ? [...focused.answers, ...salient, ...focused.more] : [],
+        leave: { id: talk.leave.id, beyond: this.beyond(g, talk, replies, screen.paying ?? []) } }) };
   }
   // The page of what can be said: Trade among it where it leads; where it does not, after the rest, and never on the
   // first page (where the rest fits there, Trade is a page of its own).
@@ -189,11 +190,26 @@ export class TalkQuestion {
   // Each row's leaves: a reply's own; Trade, the fold of the services; the next page, of what is not in view; Back
   // from trading, of what is to be said beside the trade (the owner's play, 3 December: the debt's coin in hand at the
   // creditor's counter, "Pay your debt" gold in the talk behind it, and nothing gold in the trade; OR-7352).
+  // The leave, the fold of the aim's step beyond the talk (beyond).
   private static marks(rows: Choice[], replies: Record<string, Leaf[]>,
-    of: { services: Choice[]; hidden: Choice[]; talk: Choice[] }): Record<string, Leaf[]> {
+    of: { services: Choice[]; hidden: Choice[]; talk: Choice[]; leave: { id: string; beyond: Leaf[] } }):
+    Record<string, Leaf[]> {
     return Object.fromEntries(rows.map(r => [r.id, r.id === this.trade ? this.fold(replies, of.services)
       : r.id === this.more || r.id === TradeQuestion.more ? this.fold(replies, of.hidden)
-        : r.id === TradeQuestion.back ? this.fold(replies, of.talk) : replies[r.id] ?? []]));
+        : r.id === TradeQuestion.back ? this.fold(replies, of.talk)
+          : r.id === of.leave.id ? [...replies[r.id] ?? [], ...of.leave.beyond] : replies[r.id] ?? []]));
+  }
+  // The aim's step where it lies beyond the talk (a way, a journey, an act of the place's) and nothing to be said here
+  // carries it: its leaves, so that the gold goes on out by the leave (OR-7363: at the shrine, the brothers' errand
+  // taken up and its way on gold outside, five turns of the talk had had nothing gold, the leave plain among them).
+  private static beyond(g: Frame['leaf']['glance'], talk: Talk, replies: Record<string, Leaf[]>,
+    paying: readonly string[]): Leaf[] {
+    const c = g?.continuance, witness = c && c.kind !== 'frontier' && c.kind !== 'led' ? c.witness : undefined;
+    const act = witness ? g?.acts.find(a => a.choice === witness) : undefined;
+    if (!act || act.subject === talk.subject.id || Attending.all(talk.replies).some(r => r.id === act.choice
+      || (!!act.command && r.command === act.command))) { return []; }
+    if (Object.values(replies).some(ls => Fold.mark(ls, true)?.tone === 'gold')) { return []; }
+    return Fold.paid(g, undefined, act.choice, paying);
   }
   private static fold(replies: Record<string, Leaf[]>, cs: Choice[]): Leaf[] {
     return cs.flatMap(c => replies[c.id] ?? []);

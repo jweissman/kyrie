@@ -103,7 +103,7 @@ export class AimContinuity {
     if (gold && !off) { return { acts, continuance: { kind: 'step', witness: gold.choice } }; }
     if (gold) { return this.of(campaign, screen, { ...at, acts: acts.map(a => a === gold ? this.plain(a) : a) }); }
     // Inside a site with nothing known to lie within (AimLeading.deeper): a frontier, named, its way on gold (inward).
-    if (lead.source === 'deeper') { return this.inward(campaign, screen, { acts, eligible, lead }); }
+    if (lead.source === 'deeper') { return this.inward(campaign, screen, { acts, eligible, lead, cands }); }
     // Never a way into the dark with nothing to see by (CompanyLight): said, the need beside it saying why.
     const unlit = CompanyLight.of(campaign, screen).dark, to = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     const reached = this.acting(campaign, screen, lead, eligible);
@@ -122,7 +122,7 @@ export class AimContinuity {
     if (grave) {
       return { acts, continuance: { kind: 'led', witness: grave.choice, said: `${grave.label}: your aim's way, at a risk.` } };
     }
-    const within = this.within(campaign, screen, { acts, eligible, lead }); if (within) { return within; }
+    const within = this.within(campaign, screen, { acts, eligible, lead, cands }); if (within) { return within; }
     // The step just tried here and not come off, where nothing led it again (a fresh try at the aim's step is led, and
     // gold: CompanyRecall.missed, OR-241): never said to be nothing that bears on the aim (cold play 5's 10, CL-33:
     // failed at the windlass, the frontier had said nothing here bore on the aim; the next try shut the gate).
@@ -408,7 +408,8 @@ export class AimContinuity {
   // been exploration alone, PL-23, the debt's gold walked into an empty spy-crack: the frontier still says that nothing
   // within is known to hold it).
   private static inward(campaign: Campaign, screen: Screen,
-    at: { acts: Promoted[]; eligible: Candidate[]; lead: AimLead }): { acts: Promoted[]; continuance: Continuance } {
+    at: { acts: Promoted[]; eligible: Candidate[]; lead: AimLead; cands: Candidate[] }):
+    { acts: Promoted[]; continuance: Continuance } {
     const said = this.deeper(campaign, screen), unlit = CompanyLight.of(campaign, screen).dark;
     const to = new Map(screen.exits.map(e => [e.id, e])), next = at.lead.next[0];
     const into = at.eligible.filter(c => !!c.exit && c.kind === 'way' && !to.get(c.exit)?.visited
@@ -416,11 +417,25 @@ export class AimContinuity {
       && !c.marks.some(m => this.grave.includes(m.kind)))
       .sort((a, b) => Number(to.get(b.exit!)?.destination.id === next)
         - Number(to.get(a.exit!)?.destination.id === next));
-    const way = into[0] ?? this.onward(campaign, screen, at.eligible.filter(c => !unlit?.has(to.get(c.exit ?? '')?.destination.id ?? '')));
+    const way = into[0] ?? this.sprung(at, { to, unlit }) ?? this.onward(campaign, screen,
+      at.eligible.filter(c => !unlit?.has(to.get(c.exit ?? '')?.destination.id ?? '')), next);
     if (!way) { return { acts: at.acts, continuance: { kind: 'frontier', said } }; }
     const rest = at.acts.filter(a => a.choice !== way.choice).map(a => this.plain(a));
     return { acts: Promotion.continued([Promotion.gild(way), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: way.choice, said } };
+  }
+  // A snare on the way on into a room not been to, and nothing else leading there: the safe act at it (a close look,
+  // the pole), never the risk (OR-7363: at the foot of the singing halls' stair, the carved wall on the way to the
+  // choir, nothing was gold, and the way on was the risk alone, red, or a look nothing led).
+  private static sprung(at: { eligible: Candidate[]; cands: Candidate[]; lead: AimLead },
+    on: { to: Map<string, Screen['exits'][number]>; unlit?: Set<string> }): Candidate | undefined {
+    const trapped = new Set(at.cands.filter(c => !!c.exit && c.marks.some(m => m.kind === 'trap')
+      && !c.marks.some(m => m.kind === 'fight')).map(c => c.exit!));
+    return at.eligible.filter(c => !!c.exit && trapped.has(c.exit) && !on.to.get(c.exit)?.visited
+      && !!c.command && !/^(go|risk)\(/.test(c.command) && !c.marks.some(m => this.grave.includes(m.kind))
+      && !on.unlit?.has(on.to.get(c.exit)?.destination.id ?? ''))
+      .sort((a, b) => Number(on.to.get(b.exit!)?.destination.id === at.lead.next[0])
+        - Number(on.to.get(a.exit!)?.destination.id === at.lead.next[0]))[0];
   }
   // In the site the aim names whole, nothing here bearing on it: on into what is not yet seen of it (OR-7351: the
   // portal stone up, the stair down from the back-stone had been plain, "nothing here bears on your aim").
@@ -435,19 +450,27 @@ export class AimContinuity {
   // With no room not been to a step from here but one past a danger (the robbers' camp past its glyph), the way back
   // through rooms been to toward one not been to by the ways the company knows (come back into the forecourt, the
   // passage on toward the recesses not yet seen).
-  private static onward(campaign: Campaign, screen: Screen, eligible: Candidate[]): Candidate | undefined {
+  // From outside the site (the stair over the workings), the site the lead goes on into.
+  private static onward(campaign: Campaign, screen: Screen, eligible: Candidate[], next?: string):
+    Candidate | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, recall = CompanyRecall.of(campaign);
-    const site = SiteOutsides.siteOf(byId, screen.place.id), to = new Map(screen.exits.map(e => [e.id, e]));
+    const site = SiteOutsides.siteOf(byId, screen.place.id) ?? (next && SiteOutsides.siteOf(byId, next));
+    const to = new Map(screen.exits.map(e => [e.id, e]));
     if (!site) { return undefined; }
     const grave = new Set(eligible.filter(c => c.exit && c.marks.some(m => this.grave.includes(m.kind)))
       .map(c => to.get(c.exit!)?.destination.id));
     // The nearest such room by the known ways from here, so that each step comes nearer it; never back the way the
     // company came, which had led to and fro between the forecourt and the long passage (each nearer a room the other
     // saw past a danger).
-    const first = KnownWays.first(campaign, screen.place.id, id => !recall.been(id) && !grave.has(id)
+    // The lead's own step back through a room been to, where it reads the rest of the site (AimLeading.rest).
+    const led = next && recall.been(next) ? next : undefined;
+    const first = led ?? KnownWays.first(campaign, screen.place.id, id => !recall.been(id) && !grave.has(id)
       && SiteOutsides.siteOf(byId, id) === site && !Guarded.beyond(campaign, id), { able: true });
-    return first === undefined || first === recall.came ? undefined : eligible.find(c => c.kind === 'way' && !!c.exit
-      && to.get(c.exit)?.destination.id === first && !c.marks.some(m => this.grave.includes(m.kind)));
+    // Unless it is the only way there is (the robbers' camp, a dead end): back out of it is no round.
+    const only = screen.exits.filter(e => !e.blocked).length === 1;
+    if (first === undefined || (first === recall.came && !only)) { return undefined; }
+    return eligible.find(c => c.kind === 'way' && !!c.exit && to.get(c.exit)?.destination.id === first
+      && !c.marks.some(m => this.grave.includes(m.kind)));
   }
   private static deeper(campaign: Campaign, screen: Screen): string {
     const byId = EntityIndex.of(campaign.module.entities).byId;

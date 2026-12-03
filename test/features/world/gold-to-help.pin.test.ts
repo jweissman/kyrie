@@ -40,4 +40,24 @@ describe('World › Gold to the help', () => {
       'Ask whether she would come down with you']));
     expect(f.screen.party.map(m => m.name)).toContain('Alma');
   }, 120000);
+  // OR-7363: the lost sister's warrior on pufopude, down the cisterns' overflow and round to their doorway, where the
+  // gate-hall's band is beyond one alone and nothing more of the cisterns is open to her: the need had been said for
+  // eleven acts with nothing gold, Alma waiting at the stair behind. The hands the need asks for are the help, in gold.
+  it('leads one alone back to Alma by gold where nothing more of the deep is open to her', async () => {
+    const host = new EngineHost(() => undefined);
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'pufopude', origin: 'lost',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
+    for (const c of ['follow:origin__gone', 'travel:region__s1_wood_top', 'search(region__s1_wood_top)',
+      'take_item(origin__pin,region__member_party_1)', 'follow:region__s1_ud_bring',
+      'go(region__s1_wood_slip,region__s1_ud_gatehouse_vent)', 'go(region__s1_ud_gatehouse_vent_rungs,region__s1_ud)',
+      'go(region__s1_ud_in,region__s1_ud_gatehouse_mouth)']) {
+      f = await host.handle(MenuModel.request(c)) as Frame;
+    }
+    expect(f.screen.place.name).toBe('the doorway');
+    const gold = () => GoldFollower.rows(f).filter(x => x.tone === 'gold').map(x => x.row.label);
+    expect(gold()).toEqual(['Down to the stair under the fallen stones']);
+    expect(f.leaf.glance?.need?.some(n => /ask Alma, at the stair under the fallen stones/.test(n))).toBe(true);
+    f = await host.handle(MenuModel.request('go(region__s1_ud_in,region__s1_ud)')) as Frame;
+    expect(gold()).toContain('Talk to Alma');
+  }, 120000);
 });
