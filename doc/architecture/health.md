@@ -1,6 +1,24 @@
 # Project health
 
-Written 2 Dec 08:31 by nightly run 46838421554 (scripts/health/page-write.ts); `scripts/support health` prints it again from health.json, a stale line said as not measured. Each line is one reading, when and whence it was read; there is no total.
+Written 2 Dec 08:31 by nightly run 46838421554 (scripts/health/page-write.ts); `scripts/support health` prints it again from health.json, a stale line said as not measured. Each line is one reading, when and whence it was read; the meter scores only what is fresh.
+
+```
+Health  57  █████████████████░░░░░░░░░░░░░  10 of 10 meters read
+Why: speed 0, 0 of 5 speed targets met; fun 20, the owner's play 2/10, no fifth expedition (29 Nov).
+
+  Fun         ██░░░░░░░░  20  the owner's play 2/10, no fifth expedition (29 Nov)
+  Cold play   █████████░  85  aim-follower 85/100 (29 Nov)
+  Defects     ███████░░░  70  0 P0, 6 P1 in the slice
+  Experience  █████████░  91  30 of 33 measures in band
+  Speed       ░░░░░░░░░░   0  0 of 5 speed targets met
+  World       █████████░  87  40 of 46 world measures hold
+  Atlas       ██████████ 100  0 0/100
+  Parity      ███░░░░░░░  30  7 divergences between clients
+  Features    █████░░░░░  48  154 of 321 capabilities proved
+  Exit        ████░░░░░░  43  3 of 7 exit conditions proved, 0 accepted
+
+  Not scored: 2.36 fights a game day · 4 of 5 Atlas colours taken · 504 new words in the second hour · debt 62 wrong-way edges, 546 in cycles, 417 lint findings.
+```
 
 - Fun: the owner's last verdict of play is 2 of 10, and no fifth expedition made willingly (doc/architecture/owner-verdicts.jsonl, 29 Nov).
 - Cold play: the latest round, aim-follower's, scored 85 of 100 on the first-hour rubric v1 (doc/cold-play/rounds, 29 Nov).

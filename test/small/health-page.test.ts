@@ -64,3 +64,30 @@ describe('the health page\'s writer', () => {
     expect(HealthPageWriter.atlas(undefined, 'x')).toEqual({});
   });
 });
+
+describe('the health meter', () => {
+  const now = new Date('2026-12-01T12:00:00Z');
+  const full = (): HealthDoc => ({ ...doc(), readings: { ...doc().readings,
+    cold: { said: 'the latest round, careful-reader\'s, scored 80 of 100 on the first-hour rubric v1', at: '2026-11-30',
+      from: 'doc/cold-play/rounds', fresh: 21 },
+    defects: { said: '1 P0 and 2 P1 open in the supported slice', at: '2026-12-01T08:30:00Z', from: 'the tree', fresh: 2 },
+    exit: { said: '3 of M22-beta\'s 7 exit conditions structurally proved, 0 accepted by a human',
+      at: '2026-12-01T08:30:00Z', from: 'the tree', fresh: 2 } } });
+  it('gives one score, why it is so by its two lowest, and a bar a segment', () => {
+    const lines = HealthPage.meter(full(), now);
+    // World 82, cold play 80, defects 100 - 30 - 10 = 60, exit 43: the mean of the four read.
+    expect(lines[0]).toMatch(/^Health {2}66 {2}█+░+ {2}4 of 10 meters read$/);
+    expect(lines[1]).toBe('Why: exit 43, 3 of 7 exit conditions proved, 0 accepted; defects 60, 1 P0, 2 P1 in the slice.');
+    expect(lines).toContain('  Cold play   ████████░░  80  careful-reader 80/100 (30 Nov)');
+  });
+  it('draws no bar for a segment not read or stale, and counts it for nothing', () => {
+    const lines = HealthPage.meter(full(), new Date('2026-12-05T12:00:00Z'));
+    expect(lines[0]).toMatch(/^Health {2}80 .* 1 of 10 meters read$/);
+    expect(lines).toContain('  World                    —  not measured since 1 Dec 08:07');
+    expect(lines).toContain('  Fun                      —  not measured');
+  });
+  it('reads the committed page whole: every meter scored', () => {
+    const kept = HealthPage.read(root);
+    expect(HealthPage.scored(kept, new Date(kept!.written)).filter(m => m.score === null).map(m => m.name)).toEqual([]);
+  });
+});
