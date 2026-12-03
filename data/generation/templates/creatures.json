@@ -53,7 +53,7 @@
     "role": "=lookup(personaRole, #temperament)",
     "srd": "={strength: #_brawn + #_valor + #_integrity, dexterity: #_agility + #_sophistication + #_guile, constitution: #_vigor + #_verve + #_resolve, intelligence: #_acuity + #_education + max(#_gravity, #_cunning), wisdom: #_worldliness + #_philosophy + #_empathy, charisma: floor((#_verve + #_cunning) / 2) + min(#_presence, #_warmth) + max(#_beauty, #_sway)}"
   },
-  "creature": {
+  "person": {
     "__no_id": true,
     "raceId": "=lookup(creaturePopulation, defined('population') ? #population : any)",
     "_kind": "=defined('kind') ? #kind : 'hero'",
