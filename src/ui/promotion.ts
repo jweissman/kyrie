@@ -445,7 +445,14 @@ export class Promotion {
   private static way(c: Candidate): boolean { return ['way', 'travel', 'step'].includes(c.kind); }
   // What it is led with for, and what of it is pressing, aimed, new or only known.
   // A candidate led with as the aim's step, where the lead says it is and nothing promoted was (see AimContinuity).
-  static gild(c: Candidate): Promoted { return this.promoted(c, 'advance', ['advance', ...c.whys]); }
+  // An opener gilded is gilded by the act inside it that it does (its command), where no reason inside it is the
+  // aim's already: the portal stone's counterweight, the crown's way on, had been the step and drawn plain, its lever
+  // inside led only as the place's own; the jar of noonlight in the embalmers' room too (OR-7351).
+  static gild(c: Candidate): Promoted {
+    const opener = !!c.command && c.choice !== c.command && !!c.subject && !c.for && !c.exit;
+    const inner = opener && !c.leaves?.advance ? { ...c, leaves: { ...c.leaves, advance: c.command } } : c;
+    return this.promoted(inner, 'advance', ['advance', ...c.whys]);
+  }
   // Whether it may be led with at all here, for any reason (see allowed): a way into the dark with nothing to see by
   // may not, whatever the aim (test/small/dark-ahead).
   static eligible(c: Candidate, s: Situation): boolean {

@@ -25,6 +25,26 @@ Feature: Aims and the gold thread
     In: World › Gold past the errand
     Test: leads the jar of day from the shrine to the fallen stones by gold, at every place on the way
 
+  Scenario: leads one alone from the shrine to the stair and to Alma by gold, and she goes along
+    Spec: test/features/world/gold-to-help.pin.test.ts
+    In: World › Gold to the help
+    Test: leads one alone from the shrine to the stair and to Alma by gold, and she goes along
+
+  Scenario: gilds the counterweight that opens the aim's way, a keeper met off that way setting nothing aside
+    Spec: test/features/world/gold-in-the-barrow.pin.test.ts
+    In: World › Gold in the barrow
+    Test: gilds the counterweight that opens the aim's way, a keeper met off that way setting nothing aside
+
+  Scenario: leads further in by gold where nothing within is known to hold what the aim waits on
+    Spec: test/features/world/gold-in-the-barrow.pin.test.ts
+    In: World › Gold in the barrow
+    Test: leads further in by gold where nothing within is known to hold what the aim waits on
+
+  Scenario: goes on from the counter, by Back, to paying the debt
+    Spec: test/features/world/gold-to-the-creditor.pin.test.ts
+    In: World › Gold to the creditor
+    Test: goes on from the counter, by Back, to paying the debt
+
   Scenario: is copied at the stair where it is read, and not offered further in
     Spec: test/features/world/the-writing-copied-where-cut.pin.test.ts
     In: World › The writing copied where it is cut

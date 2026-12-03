@@ -373,3 +373,16 @@ Feature: Dungeons and sites
     How: acceptance: the second template's seven staged on the kit, each byte for byte by its digest; the rest staged
       or said why not, one by one; the two unlisted files placed or deleted
     When: M22-beta, World
+
+  @OR-7353 @P1 @direction
+  Scenario: The first dungeon and the way to it vary from life to life
+    Wanted: The first dungeon and the way to it vary from life to life: every page seed (pufopude, talirawe, nuvabefu,
+      tazegoze) puts the same barrow under the fallen stones by the same route (the woods' edge, the old ride, the
+      fallen stones, the stair), and every first-town quest points into it; the map and lost origins play identically.
+      The owner: "I knew where I could go to find a dungeon just by rote … there should be a lot more fundamental
+      variation". Wanted: the first dungeon drawn from a varied repertoire (kind, approach, entrances, what it holds),
+      placed by the seed within the first town's hex or two, its route and the quests into it varying with it, and
+      the origins entering it by different doors; measured by the gold probe's routes over the seed pool | the owner's
+      play, 3 December; the gold probe (gold-1203)
+    Status: open (3 Dec)
+
