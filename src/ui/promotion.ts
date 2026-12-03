@@ -201,17 +201,13 @@ export class Promotion {
     return Obligations.meet(out, fit, { all: this.all, down: !!s.down }).four.map((x, i) => ({ x, i }))
       .sort((a, b) => this.weight(a.x) - this.weight(b.x) || a.i - b.i).map(o => o.x);
   }
-  // Why the four are the four (FourWhys), and in lines, as the runner prints it.
-  static why(cands: Candidate[], s: Situation, four: Parameters<typeof FourWhys.of>[2]): FourWhy {
-    return FourWhys.of(cands, s, four);
-  }
-  static said(why: FourWhy): string[] { return FourWhys.lines(why); }
+  // Why the four are the four (FourWhys), for the glance to carry.
+  static readonly why: (...a: Parameters<typeof FourWhys.of>) => FourWhy = (...a) => FourWhys.of(...a);
   // Every candidate as the four weigh it (see FourWhy): the reasons it may be led with here, its best and its rank, and
   // whether its row is marked; and why the fill passed over each it passed (before any marked act or duty moved it).
   static weigh(cands: Candidate[], s: Situation): { weighed: Map<string, Weighed & { rank: number }>;
     passed: Map<string, string> } {
-    const fit = this.fits(cands, s);
-    const passed = new Map<string, string>();
+    const fit = this.fits(cands, s), passed = new Map<string, string>();
     this.fill(fit, s, new Set(fit.map(x => x.c.subject ?? x.c.choice)).size === 1, passed);
     return { weighed: new Map(fit.map(x => [x.c.choice, { ...x, rank: this.ranked(x) }])), passed };
   }
