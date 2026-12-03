@@ -40,8 +40,8 @@ again. These are numbers because a fight reads them as numbers; they stay on the
 Beneath the columns, before the figures: **who they are**, in eco's twenty-six graded words (the owner, 3 and 4
 December: "according to eco, shouldn't you have four quadrants and tons of attributes?"), in four quarters side by side
 (physical, social, mental, spiritual; two at a tablet, one under another on a phone), each quarter's words read as a
-line of prose: *impetuous, mighty, crafty, nimble, convincing, unwell*. A word's own name (verve, brawn …) is told to
-a pointer resting on it. The words are the world's facts of them (core.kyr's `persona`), drawn by the person template
+line of prose: *impetuous, mighty, crafty, nimble, convincing, unwell*. No hover text tells a word's own name (the page
+has none). The words are the world's facts of them (core.kyr's `persona`), drawn by the person template
 keyed by who they are; their wealth is the company's coin and their sway its station, so those two move with the world.
 A persona word is never said with its figure, before or after the figures are earned: it is a portrait, not a table
 (the figures stay the six qualities'). The six are not yet derived from the persona (OR-7420).

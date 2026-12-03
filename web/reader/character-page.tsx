@@ -179,14 +179,14 @@ export class CharacterPage {
       <div key={q.id}><dt>{q.name}</dt><dd>{q.said}</dd></div>)}</dl>;
   }
   // Who they are (eco's persona): the four quarters of their graded words as the world holds them, each word alone and
-  // in its quarter's order (CharacterSheet.persona), its own name told to a pointer resting on it: a portrait in words,
-  // never a table of figures, with or without the figures earned.
+  // in its quarter's order (CharacterSheet.persona), kept whole at a line's end: a portrait in words, never a table of
+  // figures, with or without the figures earned.
   static Persona({ member: m }: { member: MemberRow }) {
     const quarters = m.sheet?.persona;
     if (!quarters) { return null; }
     return <section className="persona" aria-label="Who they are"><h3>Who they are</h3>
       <dl className="quarters">{quarters.map(q => <div key={q.id}><dt>{q.name}</dt>
-        <dd>{q.words.map((w, i) => <Fragment key={w.id}>{i ? ', ' : ''}<span title={w.id}>{w.word}</span></Fragment>)}</dd>
+        <dd>{q.words.map((w, i) => <Fragment key={w.id}>{i ? ', ' : ''}<span>{w.word}</span></Fragment>)}</dd>
       </div>)}</dl>
     </section>;
   }
