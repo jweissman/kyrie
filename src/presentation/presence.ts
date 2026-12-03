@@ -45,20 +45,24 @@ export class Presence {
   }
   // Whoever and whatever is here to be looked at more closely, in the module's order: not every entity there is.
   static here(campaign: Campaign, actor: string, here: string, dark: boolean): Entity[] {
+    const at = { actor, here, dark, discovery: Discovery.supported(campaign.module) };
     return EntityIndex.of(campaign.module.entities).ordered(this.nearby(campaign.world, here))
-      .filter(e => this.at(campaign, e, { actor, here, dark }));
+      .filter(e => this.at(campaign, e, at));
   }
-  // Whether one of those who could be here is.
-  private static at(campaign: Campaign, e: Entity, { actor, here, dark }: { actor: string; here: string;
-    dark: boolean }): boolean {
-    const world = campaign.world, discovery = Discovery.supported(campaign.module);
+  // Whether one of those who could be here is: where it is asked before whether it is noticed, which asks the
+  // world's query of each, every door and every thing inside something of the world among them (some 500 a turn).
+  private static at(campaign: Campaign, e: Entity, { actor, here, dark, discovery }: { actor: string; here: string;
+    dark: boolean; discovery?: boolean }): boolean {
+    const world = campaign.world;
     return e.id !== actor
-      && e.type !== 'place' && (!dark || e.type === 'group') && KyrObservations.noticed(world, e.id, actor)
+      && e.type !== 'place' && (!dark || e.type === 'group')
       && (this.test(world, 'at', e.id, here) || (world.relates('mounted') && this.test(world, 'mounted', e.id, here))
         || (e.type === 'door' && this.test(world, 'doorHere', e.id, here))
         || (e.type === 'group' && this.guarding(world, e.id, here))
         || Nearby.within(world, e.id, here))
-      && (e.type !== 'source' || !discovery || (this.test(world, 'noticeable', e.id) && !this.spoken(world, e.id)));
+      && KyrObservations.noticed(world, e.id, actor)
+      && (e.type !== 'source' || !(discovery ?? Discovery.supported(campaign.module))
+        || (this.test(world, 'noticeable', e.id) && !this.spoken(world, e.id)));
   }
   // What could be present at a place, to be looked at more closely: whatever is at it or mounted there, any door,
   // anyone guarding a way, and anything inside something.
