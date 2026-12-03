@@ -105,10 +105,9 @@ export class AimContinuity {
     // Inside a site with nothing known to lie within (AimLeading.deeper): a frontier, named, its way on gold (inward).
     if (lead.source === 'deeper') { return this.inward(campaign, screen, { acts, eligible, lead }); }
     // Never a way into the dark with nothing to see by (CompanyLight): said, the need beside it saying why.
-    const unlit = CompanyLight.of(campaign, screen).dark;
-    const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
+    const unlit = CompanyLight.of(campaign, screen).dark, to = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     const reached = this.acting(campaign, screen, lead, eligible);
-    const acting = reached.filter(c => !c.exit || !unlit?.has(ways.get(c.exit) ?? ''));
+    const acting = reached.filter(c => !c.exit || !unlit?.has(to.get(c.exit) ?? ''));
     if (!acting.length && reached.length) { return { acts, continuance: { kind: 'frontier', said: this.dark } }; }
     const safe = acting.find(c => !c.marks.some(m => this.grave.includes(m.kind)));
     // Nothing here acts on it, its next step across the hex, the map's, which no client draws without one (OR-7280).
