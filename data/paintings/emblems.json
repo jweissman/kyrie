@@ -396,5 +396,262 @@
         "sign_wolf": "✶"
       }
     }
+  },
+  "drawn": {
+    "about": "The owner's emblems (doc/design/direction-2026-11-29-emblems.md): nine sheets at assets/emblems, each three by three in reading order, cut by scripts/emblem-cut.py to ink on nothing under web/reader/paintings at `path`. An emblem always stands for a category, never one thing: its id is `set:cell` (ontology:animal, orders:undead, items:ring, weapons:sword, mundane:jar, callings:warrior: a set's name in the plural, so that no emblem's id is a thing's), and the engine names each thing's category (src/presentation/emblem-categories.ts). Near-monochrome ink, drawn inline at text size wherever its category is named; `word` is the category said, for a client drawn in text. Where a line glyph above stands for the same thing (the callings), the drawing is drawn wherever there is room for it and the glyph where a mark must be tiny (OR-7175). The wonders' sheet is not emblems: each of its nine is a singular thing, cut as a plate for its entry (kind: plate).",
+    "sheets": [
+      {
+        "sheet": "ontology.png",
+        "set": "ontology",
+        "path": "emblems/ontology",
+        "kind": "emblem",
+        "cells": [
+          "wonder",
+          "plane",
+          "god",
+          "magic",
+          "perk",
+          "calling",
+          "life",
+          "animal",
+          "plant"
+        ],
+        "words": {
+          "wonder": "Wonder",
+          "plane": "Plane",
+          "god": "God",
+          "magic": "Magic",
+          "perk": "Perk",
+          "calling": "Calling",
+          "life": "Life",
+          "animal": "Animal",
+          "plant": "Plant"
+        }
+      },
+      {
+        "sheet": "classes.png",
+        "set": "callings",
+        "path": "emblems",
+        "kind": "emblem",
+        "cells": [
+          "warrior",
+          "mage",
+          "cleric",
+          "thief",
+          "bard",
+          "ranger",
+          "monk",
+          "mystic",
+          "noble"
+        ],
+        "words": {
+          "warrior": "Warrior",
+          "mage": "Mage",
+          "cleric": "Cleric",
+          "thief": "Thief",
+          "bard": "Bard",
+          "ranger": "Ranger",
+          "monk": "Monk",
+          "mystic": "Mystic",
+          "noble": "Noble"
+        }
+      },
+      {
+        "sheet": "monsters.png",
+        "set": "orders",
+        "path": "emblems/orders",
+        "kind": "emblem",
+        "cells": [
+          "aberration",
+          "beast",
+          "celestial",
+          "construct",
+          "fiend",
+          "dragon",
+          "elemental",
+          "fey",
+          "undead"
+        ],
+        "words": {
+          "aberration": "Aberration",
+          "beast": "Beast",
+          "celestial": "Celestial",
+          "construct": "Construct",
+          "fiend": "Fiend",
+          "dragon": "Dragon",
+          "elemental": "Elemental",
+          "fey": "Fey",
+          "undead": "Undead"
+        }
+      },
+      {
+        "sheet": "items i.png",
+        "set": "items",
+        "path": "emblems/items",
+        "kind": "emblem",
+        "cells": [
+          "shield",
+          "mail",
+          "cloak",
+          "wand",
+          "jewel",
+          "amulet",
+          "mask",
+          "diadem",
+          "crown"
+        ],
+        "words": {
+          "shield": "Shield",
+          "mail": "Mail",
+          "cloak": "Cloak",
+          "wand": "Wand",
+          "jewel": "Jewel",
+          "amulet": "Amulet",
+          "mask": "Mask",
+          "diadem": "Diadem",
+          "crown": "Crown"
+        }
+      },
+      {
+        "sheet": "items ii.png",
+        "set": "items",
+        "path": "emblems/items",
+        "kind": "emblem",
+        "cells": [
+          "belt",
+          "ring",
+          "mantle",
+          "bracers",
+          "gloves",
+          "boots",
+          "helm",
+          "necklace",
+          "charm"
+        ],
+        "words": {
+          "belt": "Belt",
+          "ring": "Ring",
+          "mantle": "Mantle",
+          "bracers": "Bracers",
+          "gloves": "Gloves",
+          "boots": "Boots",
+          "helm": "Helm",
+          "necklace": "Necklace",
+          "charm": "Charm"
+        }
+      },
+      {
+        "sheet": "weapons.png",
+        "set": "weapons",
+        "path": "emblems/weapons",
+        "kind": "emblem",
+        "cells": [
+          "sword",
+          "staff",
+          "axe",
+          "bow",
+          "trident",
+          "flail",
+          "mace",
+          "hammer",
+          "katana"
+        ],
+        "words": {
+          "sword": "Sword",
+          "staff": "Staff",
+          "axe": "Axe",
+          "bow": "Bow",
+          "trident": "Trident",
+          "flail": "Flail",
+          "mace": "Mace",
+          "hammer": "Hammer",
+          "katana": "Katana"
+        }
+      },
+      {
+        "sheet": "mundane.png",
+        "set": "mundane",
+        "path": "emblems/mundane",
+        "kind": "emblem",
+        "cells": [
+          "jar",
+          "talons",
+          "focus_stone",
+          "censer",
+          "book",
+          "scroll",
+          "shirt",
+          "shoes",
+          "overcoat"
+        ],
+        "words": {
+          "jar": "Jar",
+          "talons": "Talons",
+          "focus_stone": "Focus-stone",
+          "censer": "Censer",
+          "book": "Book",
+          "scroll": "Scroll",
+          "shirt": "Shirt",
+          "shoes": "Shoes",
+          "overcoat": "Overcoat"
+        }
+      },
+      {
+        "sheet": "mundane-ii.png",
+        "set": "mundane",
+        "path": "emblems/mundane",
+        "kind": "emblem",
+        "cells": [
+          "fish",
+          "key",
+          "bread",
+          "purse",
+          "open_book",
+          "candle",
+          "mortar",
+          "tankard",
+          "apples"
+        ],
+        "words": {
+          "fish": "Fish",
+          "key": "Key",
+          "bread": "Bread",
+          "purse": "Coin purse",
+          "open_book": "Open book",
+          "candle": "Candle",
+          "mortar": "Mortar and pestle",
+          "tankard": "Ale tankard",
+          "apples": "Basket of apples"
+        }
+      },
+      {
+        "sheet": "wonders.png",
+        "set": "wonder",
+        "path": "plates/wonders",
+        "kind": "plate",
+        "cells": [
+          "bone_armour",
+          "dark_crystal",
+          "oil_lamp",
+          "dragon_helm",
+          "black_armour",
+          "light_crystal",
+          "wizarding_ring",
+          "jeweled_torc",
+          "inner_light_crystal"
+        ],
+        "words": {
+          "bone_armour": "Bone armour",
+          "dark_crystal": "The dark crystal",
+          "oil_lamp": "The oil lamp",
+          "dragon_helm": "The dragon-helm",
+          "black_armour": "Black armour",
+          "light_crystal": "The light crystal",
+          "wizarding_ring": "The wizarding ring",
+          "jeweled_torc": "The jeweled torc",
+          "inner_light_crystal": "The inner-light crystal"
+        }
+      }
+    ]
   }
 }
