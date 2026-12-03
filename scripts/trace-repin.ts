@@ -19,8 +19,10 @@ class TraceRepin {
     await writeFile(file, `${JSON.stringify({ ...t, steps }, null, 1)}\n`);
     const came = await Traces.transcript(file);
     const same = came.at === kept.at && came.watch === kept.watch && came.told === kept.told;
-    console.log(same ? 'rewrote digests; it comes where it came' : `rewrote digests, but it comes elsewhere now: ${
+    console.log(same ? 're-pinned; it comes where it came' : `rewrote digests, but it comes elsewhere now: ${
       JSON.stringify(came)}`);
   }
 }
-await TraceRepin.run(process.argv[2] ?? 'wren-tower-climbed');
+const trace = process.argv[2];
+if (!trace) { console.error('Usage: bun scripts/trace-repin.ts <trace> (a name under test/fixtures/traces)'); process.exit(2); }
+await TraceRepin.run(trace);
