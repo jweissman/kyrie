@@ -110,7 +110,7 @@ export class HealthPageWriter {
     const rounds = ColdPlay.read(root).sort((a, b) => b.date.localeCompare(a.date)), last = rounds[0];
     if (last) {
       out.cold = { said: `the latest round, ${last.kind}'s, scored ${Math.round(last.total)} of 100 on the `
-        + `first-hour rubric v${last.rubric.version}`, at: last.date, from: ColdPlay.directory, fresh: 21 };
+        + `${last.rubric.id} rubric v${last.rubric.version}`, at: last.date, from: ColdPlay.directory, fresh: 21 };
     }
     const rows = PlanningInstruments.placed().filter(r => r.kind === 'defect' && r.slice);
     out.defects = { said: `${rows.filter(r => r.pri === 'P0').length} P0 and ${rows.filter(r => r.pri === 'P1').length} `

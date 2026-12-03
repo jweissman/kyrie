@@ -36,6 +36,30 @@ whatever its other five.
 Add the scores and take their share of the most they could be, times 100, for the 0–100 total. Do not equate an agent's judgment with human
 acceptance. The careful reader, impatient presser, wanderer and aim-follower are examples of agent kinds.
 
+## The reference loop: rubric `reference-loop`, version 1
+
+**Accepted · id `reference-loop` · version `1`** (the owner, 3 December: "don't make humans the gate. If you get three
+cold-play reports in a row at 100, you can think about spinning down work … perhaps we should make the rubric more
+comprehensive/challenging for us"). The first hour shows whether play is legible and pleasant; the product's question
+is the fifth expedition, and what decides it shows only over several. A round on this rubric is one session of at
+least three expeditions from a new life: out from the first town, into the deep, home, and out again. A session that
+ends sooner (a death, a stall) is scored on what it reached, and the criteria it never reached score 0.
+
+It scores version 2's eight criteria over the whole session and six more:
+
+| Criterion | Question |
+|---|---|
+| return | Did coming home change what the player wanted or could do: a second return buying or opening what the first could not? |
+| variety | Did the expeditions differ: new places, situations, foes and finds, not the same rooms and the same fights by rote? |
+| responsiveness | Was any wait felt: a slow start, a turn that lagged, a fight slow to begin, an instrument that stuttered? |
+| danger | Was danger genuine and fair: forewarned, survivable by care, a death that the player could see coming? |
+| prose | Was the writing good: characters with their own voices, the senses beyond sight, no melodrama, nothing told twice? |
+| memory | Did the world keep what happened: people, places and things as the player left them, deeds remembered? |
+
+Score all fourteen without generosity, as version 2's last three. A 4 is excellent, not adequate: a session with no
+complaint on a criterion but nothing remarkable scores it 3. Three reports in a row at 100 on this rubric, by players
+of different kinds, are when the work may spin down; no human acceptance is the gate.
+
 ## Round record
 
 Save each completed round as `doc/cold-play/rounds/YYYY-MM-DD-kind.json`. Its JSON object has `date` (UTC date),
@@ -43,5 +67,5 @@ Save each completed round as `doc/cold-play/rounds/YYYY-MM-DD-kind.json`. Its JS
 (an object whose values contain numeric `score` and `max`), `total` (the sum of scores divided by the sum of maxima,
 times 100), and `evidence` (nonempty repository-relative transcript or contact-sheet paths). Different kinds in the
 same session must not be recorded as separate rounds. The evidence files must be checked in with the record.
-The reader validates this rubric's five integer scores and rejects unknown rubric versions until their rules are
-implemented.
+The reader (scripts/health/cold-play.ts) validates each rubric's integer scores and rejects unknown rubrics and versions
+until their rules are implemented.

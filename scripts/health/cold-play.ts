@@ -21,6 +21,14 @@ export class ColdPlay {
   // the anchors a player can count on, and plain pleasure.
   static readonly versions: Readonly<Record<string, readonly string[]>> = {
     1: ColdPlay.criteria, 2: [...ColdPlay.criteria, 'economy', 'anchors', 'pleasure'] };
+  // The reference loop (the owner, 3 December: "make the rubric more comprehensive/challenging"; three reports in a
+  // row at 100 are when work may spin down, no human the gate): a session of at least three expeditions, scored on the
+  // first hour's eight and on what only shows over time.
+  static readonly rubrics: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
+    'first-hour': ColdPlay.versions,
+    'reference-loop': { 1: [...ColdPlay.versions[2]!, 'return', 'variety', 'responsiveness', 'danger', 'prose',
+      'memory'] },
+  };
 
   static date(value: string): number {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) { return NaN; }
@@ -38,8 +46,8 @@ export class ColdPlay {
         || s.max <= 0 || s.score < 0 || s.score > s.max)) {
       throw new Error(`Invalid cold-play round: ${file}`);
     }
-    const criteria = this.versions[round.rubric.version];
-    if (round.rubric.id !== 'first-hour' || !criteria
+    const criteria = this.rubrics[round.rubric.id]?.[round.rubric.version];
+    if (!criteria
       || Object.keys(round.criteria).length !== criteria.length
       || criteria.some(key => !round.criteria[key] || round.criteria[key]!.max !== 4
         || !Number.isInteger(round.criteria[key]!.score))) {

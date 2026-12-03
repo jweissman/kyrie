@@ -30,6 +30,19 @@ describe('cold-play evidence', () => {
       '2026-11-27-reader.json', '.')).toThrow();
   });
 
+  it('reads the reference loop\'s fourteen criteria, and refuses a round of it missing one', () => {
+    const loop = ColdPlay.rubrics['reference-loop']!['1']!;
+    expect(loop).toHaveLength(14);
+    expect(loop).toEqual(expect.arrayContaining(['return', 'variety', 'responsiveness', 'danger', 'prose', 'memory']));
+    const r: ColdRound = { ...round('2026-12-03', 'loop'), rubric: { id: 'reference-loop', version: '1' },
+      criteria: Object.fromEntries(loop.map(key => [key, { score: 2, max: 4 }])), total: 50 };
+    expect(() => ColdPlay.validate(r, '2026-12-03-reader.json', '.')).not.toThrow();
+    const short = Object.fromEntries(Object.entries(r.criteria).filter(([key]) => key !== 'memory'));
+    expect(() => ColdPlay.validate({ ...r, criteria: short, total: 50 }, '2026-12-03-reader.json', '.')).toThrow();
+    expect(() => ColdPlay.validate({ ...r, rubric: { id: 'reference-loop', version: '2' } },
+      '2026-12-03-reader.json', '.')).toThrow();
+  });
+
   it('refuses to count one session as multiple independent rounds', () => {
     const root = mkdtempSync(join(tmpdir(), 'kyrie-cold-play-'));
     try {
