@@ -57,7 +57,7 @@ Feature: Architecture and layers
       import outside it re-pointed by one codemod at `kyr-lang` (850 files), none into its files (test/small/lang-entry,
       0 kept); its one port, ParseStorage, filled by the composition roots (the runtime's ParseStore on disk, the page's
       ParseKeep in IndexedDB), the package touching no file system; the layers, the cycles and the scanners that read
-      src/lang read the package; its first page of a manual (packages/kyr-lang/README.md, run by test/small/kyr-readme)
+      src/lang read the package; its first page of a manual (packages/kyr-lang/README.md, run by packages/kyr-lang/test/kyr-readme)
     Spec: test/small/lang-entry.test.ts
     In: Kyr's public entry
     Test: gains no deep import into the language
