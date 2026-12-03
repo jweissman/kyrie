@@ -1,0 +1,17 @@
+Module latethunder "The Late Thunder" {
+  Relation gertWilling(group). Relation hawinWilling(group). Relation evertDoubts(group). Relation evertStopped(group).
+  Relation driceSpoke(group). Relation answered(group). Relation rungOut(group). Relation tarlowSatisfied(group). Relation freed(group). Relation broke(group).
+  Query woolWalled() means state(wall, built).
+  Query dusk3() means day(clock) >= 4 or (day(clock) == 3 and hour(clock) >= 18).
+  Kind lt_wax "a plug of hush-wax" is treasure worth 3 weighing 1 described "A plug of tallow-coloured wax, warm from a thumb. It is meant for one ear.".
+  Observe edge_listened near front_edge when tried(front_edge, listening) "You put your ear to the stillness. It is not a roar. Far down inside it, small and bright, held down like something at the bottom of a barrel, a girl is laughing." teaches laugh_known.
+  // ── Objectives ─────────────────────────────────────────────────────────────────────────────────────────────────
+  Objective what_walks when not knows(party, laugh_known) and not freed(party) toward long_field "A thunder eleven years late is walking down the Long Field to Brattle green. Find out what it is before the third evening.".
+  Objective gert_call when knows(party, words_known) and not gertWilling(party) and not freed(party) toward green "The thunder says Coming. Gert Mirelow, on the green, is the one who has to be told.".
+  Objective ring_her_in when hawinWilling(party) and not freed(party) toward ringing_chamber "Hawin Ashgrove will ring Great Tuesday when the front reaches the green.".
+  Milestone lt_ms_laugh "heard what is inside the late thunder" worth 40 when knows(party, laugh_known).
+  Milestone lt_ms_words "learned what the thunder says" worth 60 when knows(party, words_known).
+  Milestone lt_ms_halves "learned why the light still stands" worth 60 when knows(party, twin_halves).
+  Milestone lt_ms_freed "got Bease Mirelow down off the Rise" worth 150 when freed(party) and (answered(party) or rungOut(party)).
+  Milestone lt_ms_answered "answered the thunder" worth 100 when answered(party).
+}

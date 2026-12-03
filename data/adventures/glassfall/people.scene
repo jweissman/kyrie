@@ -1,0 +1,290 @@
+---
+id: glassfall
+title: The Night of the Glassfall
+---
+// ── Dame Isaut Pyrrh, Warden of the Fall ──────────────────────────────────────────────────────────────────────────
+PERSON pyrrh: Dame Isaut Pyrrh, at catch
+Role "Warden of the Fall". Ancestry human. Pronouns she. Manner grim. Peaceable.
+*A tall old woman with a broom in one hand and a hooked pole in the other is sweeping the ruts out of the sand in long strokes, as if combing a large dog.*
+DAME (she says) (before you can speak). Not on the field after dark. I say it to all comers. I said it to the Rì's own envoy.
+AGAIN:
+DAME (says Dame Isaut) (and sweeps). Still here.
+FAREWELL:
+DAME (says Dame Isaut). Under felt. Or below.
+---
+SCENE pyrrh-fall with pyrrh
+> [once] Ask Dame Isaut what the Fall is
+DAME (she says). The sky is a poor listener and a long rememberer. What is said on this field the sky keeps, thirty-one years, and lets back down as glass. It is not our doing. The wind comes off the Room in the Strewn.
+*She leans on the broom.*
+DAME. Midnight to two. Open ground, it will take your face off. Felt, or the cellars. And a bead is not heard with the ear. Between the back teeth. It is the one thing everyone in Cullet knows by the age of six.
+(learn fall_known) (learn bone_known)
+> [once] [if you know fall_known] Ask Dame Isaut about the stones
+DAME (CONT'D). Twelve speakers at each Fall. Each stands at a stone and says their piece, and their kin catch it.
+*She nods at the ring.*
+DAME. The names are cut when they are known. Nine and ten are not. A stranger sang at nine, the two hours through. At ten a boy held a lamp for her. They gave no names. I had a hundred and ten beds in the cellar.
+*She goes on sweeping.*
+DAME. She went on a carter's wagon before light. A baby was born in Cullet in those small hours. I have never put the two together. I am not about to.
+(learn nine_known) (learn holin_born)
+> [once] [if you know fall_known] [when not gotNets(party)] Ask Dame Isaut how a bead is caught whole
+DAME (CONT'D). It drops from the cup, as the sky means it, and on bare sand it bursts like a hailstone.
+*She unhooks a net from the pole and puts it into your hands.*
+DAME. Black horsehair. Peg them under the stones before dark. The Wardens are three, and one of us is dead.
+*She pauses.*
+DAME. The Sarks sell the felt, if you mean to be near it.
+(+1 gl_net) (Assert gotNets(party).) (learn nets_known) (learn felt_known)
+> [once] [if you know fall_known] Ask Dame Isaut about the Stand
+*Her broom stops.*
+DAME (CONT'D). Haskel Doveton's Stand. Forty seats sold to visitors in good coats, on a field I warned him off. An alderman's notion of a view.
+*She eyes the planks as a lump in a pillow.*
+DAME. If he will not take it down, it wants felt. I am short of hands and long on opinions.
+(learn stand_known)
+> [once] [when standCut(party) and afterFall()] Tell Dame Isaut of the thirty cut on the Stand
+*She listens. When you have finished, she goes on listening a while.*
+DAME (she says). Eleven. I have counted. They will be at the alehouse for a week, telling it.
+*She puts the broom against the stone.*
+DAME. Doveton will sell the next Stand to their children.
+(learn stand_cost)
+---
+// ── Alderman Haskel Doveton ───────────────────────────────────────────────────────────────────────────────────────
+PERSON maugh: Alderman Haskel Doveton, at square
+Role "seller of seats". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+*A cheerful man of fifty in a waistcoat the colour of a cut plum is counting crowns into a cash-box on the rim of the pump, and counting them again.*
+ALDERMAN (he says) (brightening). The Fall! Thirty-one years we waited, and you are in good season for the best seats. A crown. Cullet will give you a cushion.
+AGAIN:
+HASKEL (with the manner of a man who has said it a good deal today). Alderman Doveton.
+---
+SCENE maugh-stand with maugh
+> [once] Ask Haskel about the Stand
+ALDERMAN (CONT'D). Forty seats! All sold.
+*He pats the box.*
+ALDERMAN. The Rì's own household have come. To our field!
+*He drops his voice.*
+ALDERMAN. Isaut says it is unsafe. Isaut has said so at each Fall since she was ten. Nobody on the benches was ever cut.
+*A pause.*
+ALDERMAN. That I could prove.
+(learn stand_known)
+> [once] [if you know nine_known] Ask Haskel whether he stood on the Catchfield at the last Fall
+*The cash-box lid comes down a little.*
+ALDERMAN (CONT'D). I was nineteen. I held a lamp for a — for a woman who was cold.
+*He smiles, far off.*
+ALDERMAN. There is nothing at the tenth stone but a lamp-boy's breath. Do not catch it.
+(learn tenth_known)
+> [once] [when heardVail(party) and not maughHeard(party)] Tell Haskel the ninth stone's bead says his name
+*He is silent for so long that the pump drips twice.*
+ALDERMAN (he says) (to nobody, in a voice you know from a bead). Tomorrow.
+*He sits down on the rim of the pump.*
+ALDERMAN. I told myself she was only being kind.
+*He wipes his face and finds he still holds the cash-box.*
+ALDERMAN. There is a bead at ten, then. I was nineteen. Bring it to me, if you would. I will hear alone what a coward I was.
+(learn tenth_known)
+> [once] [if you hold maugh_bead] [when not maughHeard(party)] Give Haskel the bead from the tenth stone
+*He takes it as one takes a coal. He does not put it to his teeth. He walks away across the square, the cash-box forgotten under his arm, and goes down the cellar steps alone. You wait. When he comes up, long after, his face has been washed.*
+ALDERMAN (he says). Thank you. I was braver than I believed. I only ran out of days.
+(Spend maugh_bead from actor.) (Assert maughHeard(party).)
+---
+// ── Ruel Kettle ──────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON holin: Ruel Kettle, at floor
+Role "a gaffer of the annealing-house". Ancestry human. Pronouns he. Manner acerbic. Peaceable.
+*A broad man of thirty-one with a burn on every forearm sets down a pipe the length of a spear.*
+RUEL (he says). I know you. You mean to ask me how it was to be born in a Fall. Buy a glass and I'll tell you.
+*He grins.*
+RUEL. It is my birthday. The whole sky will sing to me, and I am barred from the field.
+AGAIN:
+RUEL (and bows over a pipe). The birthday boy.
+---
+SCENE holin-born-topic with holin
+> [once] Ask Ruel what it is like to be born in a Fall
+RUEL (CONT'D). Loud, I am told.
+*He does not stop turning the pipe.*
+RUEL. The Kettles had me from a basket on the cellar steps. They say my mother was a carter's wife. The Fall was on and the town below. The Wardens heard a baby in the dark and took it for the glass.
+*He shrugs.*
+RUEL. So I was the glass's, a little.
+(learn holin_born)
+> [once] Ask Ruel why he is not allowed on the field
+*'Wardens' rule: only the speaker, or kin who know the stone, stands at a stone.' He tilts the pipe.*
+RUEL (CONT'D). I do not know the stone. Mother Kettle never asked. If my mother spoke on that field I should have to catch it from the sky with my mouth open.
+*He laughs, not much.*
+RUEL. Nobody goes to nine. Nine is unlucky. Nine is where a stranger sang and nobody wrote it down.
+(learn nine_known)
+> [once] [if you know nine_known] [when not promisedHolin(party)] Promise Ruel to bring him the ninth stone's bead
+*He does not answer at once. He wipes his forearm along his apron.*
+RUEL (he says). Don't promise that. Say you'll check. If it is a rhyme about a cow, I'd sooner hear so from a stranger.
+*He holds out the hand that is not burnt.*
+RUEL. Check, then.
+(Assert promisedHolin(party).)
+> [once] [if you hold vail_bead] [when not holinHeard(party)] Give Ruel the bead from the ninth stone
+*He takes it in his scarred palm and closes his fingers.*
+RUEL (he says). You've heard it. You can tell me. No, don't.
+*He goes into the blue back room where the pipe-ends are kept, and shuts the door. For the length of a long song there is no sound. Then there is one you will describe to nobody. When he comes out, he is not laughing, and not not.*
+RUEL (he says). She told me what to be called. She picked it herself. Then she told a boy with a lamp to hold it higher.
+*He stares round the room.*
+RUEL. Thirty-one years furious at a carter's wife. It was worse than that. And better.
+(Spend vail_bead from actor.) (Assert holinHeard(party).)
+> [once] [if you know tenth_known] [when holinHeard(party) and not holinKnows(party)] Tell Ruel whose lamp it was at the tenth stone
+*'Doveton,' he says, as one says a street lived on from birth. 'Haskel Doveton.' He sits on the bench. 'He sat up with me through a fever when I was seven. He sends a ham at Midwinter with no card.' He rubs his jaw where the burn is. 'I'll not go to him. He has known where I was for thirty-one years.' He picks up the pipe. 'I'll leave the latch up.'*
+(Assert holinKnows(party).)
+> [once] [if you hold vail_shards] [when not holinHeard(party) and not holinShards(party)] Give Ruel the shards of the ninth stone's bead
+*He tips them onto his palm, a pinch of grey-pink grit, and puts a splinter between his back teeth like a stranger's soup.*
+RUEL (he says). Ruel.
+*He tries another.*
+RUEL. Higher.
+*Another.*
+RUEL. Tomorrow.
+*He stands with his mouth working, given the last third of a letter.*
+RUEL (he says). It is not nothing. I would have liked the middle.
+*He closes his hand on the rest and does not let go.*
+(Spend vail_shards from actor.) (Assert holinShards(party).)
+---
+// ── Gilly and Nim Sark ────────────────────────────────────────────────────────────────────────────────────────────
+PERSON tibyl: Gilly Sark, at shed
+Role "lens-grinder, deaf". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+Sells gl_felt for 8 coin from 2.
+*A small old woman at a grindstone glances up the moment you come in; she felt the latch in her feet. She watches your mouth.*
+GILLY (she says) (in the flat voice of those who cannot hear themselves). Speak slow. I'm deaf as a post, and twice as rude.
+AGAIN:
+GILLY (reading you off your face). You.
+---
+SCENE tibyl-felt with tibyl
+> [once] [if you know felt_known] Ask Gilly about the felt
+GILLY (CONT'D). Eight coin for the Fall. I'll not haggle.
+*She nods at the bolts.*
+GILLY. One bolt sits one under. For two you must find a second bolt.
+*She drums a finger on the wheel.*
+GILLY. The ear's the least of it. I have heard nothing in thirty years, and everything since. The jaw takes the rest.
+(learn felt_one)
+> [once] [if you know stones_seen] Ask Gilly about her stone
+GILLY (CONT'D). Four.
+*She grins, with the half of her face that works.*
+GILLY. I was thirty and a fool, and I said a thing in front of the sky. I forget what. I cut my letters with my eyes shut.
+*She taps her jaw.*
+GILLY. I lost my ears the next spring. I should like to know it before I die. If you are at four with a net, bring me what drops.
+(learn sark_four)
+> [once] [if you hold sark_bead] [when not tibylHeard(party)] Give Gilly the bead from the fourth stone
+*She puts it into her mouth like a sweet. For a moment her eyes go to the roof. Then she laughs. It is not the flat laugh. It comes up from her chest, and she has to hold the grindstone.*
+GILLY (she says). Oh. Oh, I was a terrible girl.
+*She wipes her eyes with her wrist.*
+GILLY. I sang the whole of the Warden's Hat to the Warden. And at the end I said, who will hear it, the sky? And the sky has. Thirty-one years.
+*She gives you the bead back.*
+GILLY. I have it.
+*She counts eight coins into your hand, for the felt you paid and for the trouble of laughing.*
+(Assert tibylHeard(party).) (+8 gold)
+---
+PERSON nim: Nim Sark, at square
+Role "a child of the Sarks". Ancestry human. Pronouns she. Manner cheerful. Peaceable.
+*A girl of ten in a hood of felt much too big for her is sitting on the square's edge-set glass, daring it to be warm.*
+NIM (she says). Grandmother says I am not to speak to the sky, (beat) in case it is rude. I shall be forty-one. I should like to be rude in a way I will be proud of.
+AGAIN:
+NIM. Well?
+---
+SCENE nim-ask with nim
+> [once] Ask Nim what she will say at the stone
+NIM (CONT'D). I do not know.
+*She has turned it over for a year.*
+NIM. It has to be a word a woman of forty-one is glad a girl told her. Not be good. Not be happy. Everyone says those, and they never helped.
+(learn nim_errand)
+> [once] [when not nimChose(party)] Suggest she tell herself to be brave
+NIM (with disgust). Brave. At what? You cannot know my fears.
+*She chews her hood.*
+NIM. It is not wrong. It is useless. I shall tell her to take the stairs two at a step.
+(Assert nimChose(party).) (Assert nimBrave(party).)
+> [once] [when not nimChose(party)] Suggest she say a rude word about the Wardens
+NIM (CONT'D). Grandmother did. She says it is a family trade.
+*Nim ponders.*
+NIM. Mm. A rude one with a question in it, so that I am asking.
+*She is delighted.*
+NIM. Dame Isaut will be dead. It is safe.
+(Assert nimChose(party).) (Assert nimRude(party).)
+> [once] [when not nimChose(party)] Suggest she say a true thing, however it comes
+*She goes still, for a child. 'That is the worst one,' she says respectfully. 'I will have to grow into it.' She pulls her hood down over her eyes. 'Go away. I'm busy.'*
+(Assert nimChose(party).) (Assert nimTrue(party).)
+---
+// Nim, who has said she will speak to the sky, goes out to the Catchfield at midnight to do it.
+EVENT nim_runs when fallHour() and nimChose(party) and not nimSafe(party) and at(nim, square)
+(Retract at(nim, square).) (nim to catch)
+---
+SITUATION nim-on-field at catch
+[if nim is at catch] [unless nimSafe] [when fallHour()] *Across the open sand, through the falling glass, a felt hood much too big for her is bobbing toward the ring, and under it, very small, a child is running. She has her mouth open already. She has not got a hood on her that will stop a thing.*
+---
+SITUATION nim-bench at fall_cellar
+[if nimChose] [unless nimSafe] [when fallHour()] *Nim Sark's place on the bench is empty. Her grandmother, who cannot hear her not answering, is looking at it with a face like a closed door.*
+---
+SITUATION shelter-nim
+> [if you are at catch] [if nim is at catch] [when hooded(party) and fallHour() and not nimSafe(party)] Pull Nim Sark in under your felt
+*You haul her in by the hood, felt and child, and the felt takes the Fall across your shoulders like a roof of hail. She does not look at you. She puts her mouth to the one gap in the stone, cups her hands, and says what she came to say. It goes up into the Fall without an echo.*
+(time 0) (Assert nimSafe(party).)
+---
+EVENT nim_cut when afterFall() and at(nim, catch) and not nimSafe(party) and not nimHurt(party)
+*Dame Isaut carries Nim off the field in her arms, the felt hood in rags and one small hand wrapped in a Warden's apron.*
+DAME (to nobody). She will have every finger. Her grandmother will not.
+*Gilly's door, when you pass it, is shut.*
+(nimHurt) (Retract at(nim, catch).) (nim to square)
+---
+EVENT nim_home when afterFall() and at(nim, catch) and nimSafe(party)
+(Retract at(nim, catch).) (nim to square)
+---
+SCENE nim-after with nim
+> [once] [when nimSafe(party) and nimBrave(party)] Ask Nim what she said to the sky
+NIM. Stairs. Take them two at a step. It was all I had.
+*She considers it.*
+NIM. It is better than it sounds. Thirty-one years of stairs.
+(learn nim_spoke)
+> [once] [when nimSafe(party) and nimRude(party)] Ask Nim what she said to the sky
+NIM (with immense dignity). I asked Dame Isaut, (beat) whether she was ever wrong, and I put in a goat. I shall be forty-one and glad.
+(learn nim_spoke)
+> [once] [when nimSafe(party) and nimTrue(party)] Ask Nim what she said to the sky
+NIM (CONT'D). No.
+*She does not even turn. Then, to her own feet:*
+NIM. You were under the felt. You heard it. It is yours.
+(learn nim_spoke)
+> [once] [when nimHurt(party)] Ask Nim about her hand
+NIM (CONT'D). It is nothing.
+*She hides it behind her.*
+NIM. I got there. I said it. It was the wrong word, maybe, but it is up there now.
+*She glances at the hand.*
+NIM. Grandmother says nobody will hear it but me. That is what a sky is for.
+(learn nim_hand)
+---
+// ── Dorrit Merriot ───────────────────────────────────────────────────────────────────────────────────────────────
+PERSON dorrit: Dorrit Merriot, at square
+Role "a collector for the Rì's Cabinet of Voices". Ancestry human. Pronouns she. Manner compassionate.
+Peaceable. Buys gl_haul for 25 coin.
+*A woman in a travelling-coat the colour of dry grass is seated on a folding stool in the middle of the square, with a parasol against the glare off the paving and a leather satchel at her feet, lined with wool.*
+DORRIT (she says). Merriot. Dun Rì. I buy beads at honest rates. Please do not eye the satchel like a purse. It is a nest.
+AGAIN:
+DORRIT (to be sure you remember). Merriot.
+---
+SCENE dorrit-cabinet with dorrit
+> [once] Ask Dorrit what the Cabinet does with them
+DORRIT (CONT'D). We hold them. A voice happened once, and nobody else remembers it. That is waste.
+*She turns the parasol.*
+DORRIT. The Cabinet has four hundred and eleven, from forty Falls. I have listened to every one. A farmer's wife counting her hens aloud to an empty kitchen. The Rì's third consort saying no a hundred times in a bath.
+*She smiles.*
+DORRIT. They are well kept. They are not for sale. I only buy.
+(learn cabinet_known)
+> [once] [if you know nine_known] Ask Dorrit what she has really come for
+*She sets the parasol down.*
+DORRIT (she says). Hesper Ravel. Nobody under forty knows her. She was the Rì's singer. She vanished on tour thirty-one years ago this month. She never reached Dun Rì.
+*She studies her hands.*
+DORRIT. My mother heard her once, in a hall in the south. She never spoke of it afterward. She spoke of little afterward. There is a carter's record of a wagon that left Cullet at five, the morning after the Fall.
+*She meets your eye.*
+DORRIT. For a bead from the ninth stone I should pay three hundred crowns. And I should listen to it once, before you decided.
+(learn singer_known)
+> [once] [if you hold vail_bead] [when not soldVail(party) and not holinHeard(party)] Sell Dorrit the bead from the ninth stone
+*She does not touch it at once. She spreads a square of wool from her satchel on her knee, and you lay the bead in it.*
+DORRIT (she says) (quietly). Thank you.
+*Three hundred crowns go into your hand, in a roll, with a brass band.*
+DORRIT (she says). I do not need to hear it here. I shall hear it at home, in the dark, alone.
+*And you remember, too late, a gaffer in the annealing-house who asked after it. She does not.*
+(Spend vail_bead from actor.) (Assert soldVail(party).) (+300 gold)
+> [once] [when holinHeard(party) and not dorritHeard(party)] Tell Dorrit Ruel has heard it, and that he might let her
+*You go to the annealing-house and come back with the bead, Ruel behind you with his arms folded. He puts it into her palm himself.*
+RUEL. Back teeth. Don't bite.
+*She shuts her eyes, and the square is quiet. Ruel watches her listen, and sits down. When she opens her eyes she says nothing for a long while.*
+DORRIT. She was so much better than they said.
+*She gives the bead back, asks for nothing, and walks away across the square, the parasol shut.*
+(Assert dorritHeard(party).) (+40 gold)
+---
+SCENE seat-reflection with pyrrh
+> [id seat_reflection] [once] [if you know nine_known] Ask Dame Isaut what Cullet's Fall teaches a king
+DAME (says Dame Isaut). What is said in the open comes down again. Tell Dun Rì to say nothing in the hall it would not stand under.
+(learn seat_witness)

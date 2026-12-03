@@ -1,0 +1,87 @@
+---
+id: glassfall
+title: The Night of the Glassfall
+description: Cullet, a glass-town on the lee of the Strewn, on the one night in thirty-one years when the sky lets down every word spoken on its Catchfield last time.
+---
+// ── The road ──────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION road-scene at road
+ *The cinder road comes down off the Strewn between banks of green glass slag, and every post along it has a bunting of thread: white, for the Fall. Smoke is going straight up from the town. There is no wind at all.*
+ *Strangers are walking in with their good coats over their arms. Nobody is walking out.*
+---
+// ── The square ────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION square-scene at square
+ *Cullet's square is paved with its own cullet, glass set on edge, so that the light comes up at you. On the north side the annealing-house breathes heat through an open door. A hand-lettered board says THE FALL: TONIGHT, MIDNIGHT. SEATS ON THE STAND, ONE CROWN. FOLK OF CULLET FREE, BELOW.*
+[when fallHour()] *Not a soul on the square. Every shutter is closed, and every door has a thread across it. From the Catchfield comes a sound like a thousand wet fingers drawn round a thousand rims.*
+---
+SITUATION floor-scene at floor
+ *A long floor of sand and glowing mouths. Gaffers turn pipes in the heat and nobody speaks, for the noise, and everyone makes a small gesture of the thumb to the hip when they want a thing handed to them.*
+---
+SITUATION shed-scene at shed
+ *A cold shed lined with pale discs on wooden pegs, lenses in every state between cast and finished, and a grindstone that has not stopped in the time you have been looking. Felt hangs in bolts from the roof beams, as bats do.*
+---
+SITUATION cellar-scene at fall_cellar
+ *A vaulted cellar the length of the square, floored with sand and hung with felt, with benches down both sides and a plain brazier at the end. It is built to hold the whole town and has done so twice.*
+[when fallHour()] [as sound] *Overhead the whole world hums on one note, and under the note, very faint, there are people talking. The people on the benches are listening to them with their eyes shut.*
+---
+SITUATION catch-scene at catch
+[when not fallHour()] *The Catchfield: an acre of swept grey sand ruled by twelve upright stones, each the height of a man and each with a cup worn in its head. Every stone has a name cut in it, in many hands, over and over, a stone's whole life of names, except two. A long board Stand stands at the field's edge, with benches.*
+[when not fallHour()] *The names are cut in a ring round each stone, the newest on top: THIRTY-ONE YEARS, and then the name. At the ninth there is no ring. At the tenth, a ring begun and given up: a P.*
+---
+THING stones: the twelve speaking stones, at catch
+Wonder natural rare for cultural, aesthetic "Twelve stones ring the Catchfield, and what is said aloud among them is remembered by the sky for thirty-one years, and then handed back.".
+STANDING. The twelve stones stand in their ring, cups empty, waiting.
+Tries looking.
+---
+THING fall: the Fall, at catch
+WAITING. The sky over the Catchfield is clear and windless and an unremarkable green.
+FALLING (dangerous). The glass is coming down in threads on the open field, humming, and it opens whatever it touches.
+SHELTERED. The glass is coming down all round the felt in a standing hum.
+OVER. The Fall is over. The sand of the Catchfield is shin-deep in beads and thread, shining like the inside of a shell.
+---
+EVENT glass_flays when state(fall, falling) and at(party, catch)
+(Assert strikes(glass_cut, party).)
+---
+EVENT fall_comes when fallHour() and state(fall, waiting)
+(If hooded(party), Assert state(fall, sheltered).) (If not hooded(party), Assert state(fall, falling).)
+---
+EVENT fall_ends when afterFall() and (state(fall, falling) or state(fall, sheltered) or state(fall, waiting))
+(fall is over)
+---
+SITUATION fall-first at catch
+[if fall is sheltered] [when fallHour()] *At midnight the sky over the field goes the colour of the inside of a shell. Nothing falls for a long moment. Then a thread comes down out of the dark, thin as a hair, humming one low note, and lands in the nearest stone's cup without a sound; and another; and the field is full of them, a slow white rain in no hurry, and every thread sings.*
+[if fall is sheltered] [when fallHour()] *Then, among the singing, you hear people. Not loud. A man says, 'Is that it?' A child says, 'It's cold.' Someone is arguing about a cow. A woman says a name twice, quietly, as one tries a key. They are thirty-one years old, and they are falling all round you, and each one comes down at the stone where it was said, and stops.*
+[if fall is falling] [when fallHour()] *The Fall comes down on the bare field, and it is beautiful, and it is not weather: it is a thousand small knives. There is nothing to be under. You hear voices in it, and cannot stop to listen.*
+[if fall is over] *A silence like the silence after a bell. The beads lie where they fell, each one's last word still in it. Here and there one is still muttering to itself, and goes quiet as you come near.*
+---
+// ── What the player may say to the sky ────────────────────────────────────────────────────────────────────────────
+SITUATION say-name
+> [if you are at catch] [when not spoke(party) and not afterFall()] Stand at a stone and say your own name to the sky
+*You say your name to the open field, once, and it goes up without an echo. The sky takes it. It will be thirty-one years. Somebody you have not met will hold it to their teeth.*
+(10 minutes) (Assert spoke(party).) (Assert spokeName(party).)
+> [if you are at catch] [when not spoke(party) and not afterFall()] Stand at a stone and say a thing never said aloud
+*You say it. It is shorter than you expected and the field is not shocked. It goes up like breath on a cold morning, and the cup of the stone, where it will fall, stays empty and patient.*
+(10 minutes) (Assert spoke(party).) (Assert spokeSecret(party).)
+> [id say_nothing] [if you are at catch] [when not spoke(party) and not afterFall()] Stand at a stone, say nothing, and listen
+*You stand a long time at the stone with your mouth shut. It is the strangest thing you have said to the sky, and the stone, which has heard a great many words, seems almost relieved.*
+(10 minutes) (Assert spoke(party).) (Assert spokeListen(party).)
+---
+// ── Nets, felt, the stand ─────────────────────────────────────────────────────────────────────────────────────────
+THING visitors_stand: the Stand, at catch
+RAISED. Forty seats of plank on trestles, with a rail, under no roof: thirty-odd visitors have already taken their places in their good coats, with cushions.
+STRUCK. The Stand is down, plank by plank, and stacked behind the wall. The visitors are in the cellars, complaining, with their cushions.
+COVERED. The Stand has felt hung along its open side from rail to ground, and the visitors sit under it in the dark smelling of sheep, delighted.
+---
+SITUATION spread-nets
+> [if you are at catch] [when not netted(party) and not afterFall()] Spread the Warden's nets under the stones
+*You peg the black nets out under the ninth, the tenth and the fourth, tight as drums, so that whatever drops from the cup will fall into hair and not onto sand. It is the first honest work you have done in a week and your hands are sore from it.*
+(2 hours) (-1 gl_net) (Assert netted(party).)
+> [if you are at catch] [when not hooded(party) and not afterFall()] Rig the felt into a hood against a stone, and sit under it
+*You lean the felt against the twelfth stone and peg it down on three sides, a tent for one, with the open side turned to the ring. There is just room to sit and see.*
+(30 minutes) (-1 gl_felt) (Assert hooded(party).)
+> [if you are at catch] [if visitors_stand is raised] [when not afterFall()] Hang the felt along the Stand's open side
+*The visitors help, after a fashion, passing the pegs, asking whether it will spoil the view. A matron in lilac says she did not pay a crown to look at a blanket. By the time the last peg is in, she has stopped talking.*
+(30 minutes) (-1 gl_felt) (Assert standSafe(party).) (visitors_stand is covered)
+---
+EVENT fall_cuts_stand when fallHour() and not standSafe(party) and not standCut(party)
+*From the Stand there is a shriek like a kettle, and another, and then a great many. The Wardens run with lanterns. You hear the word 'surgeon' a good many times before the Fall is done.*
+(standCut)

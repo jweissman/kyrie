@@ -1,1 +1,27 @@
-{"version":1,"source":["site.kyr","people.kyr","night.kyr","endings.kyr","company.kyr"],"rules":["world"],"globals":["party"],"canon":["imbar"],"exports":{"party":"party","region":"country","road":"road"}}
+{
+  "version": 1,
+  "source": [
+    "site.scene",
+    "site.kyr",
+    "people.scene",
+    "people.kyr",
+    "night.scene",
+    "night.kyr",
+    "endings.kyr",
+    "company.kyr"
+  ],
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar"
+  ],
+  "exports": {
+    "party": "party",
+    "region": "country",
+    "road": "road"
+  }
+}

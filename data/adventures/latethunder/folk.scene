@@ -244,11 +244,6 @@ AGAIN:
 BEASE MIRELOW (in the tone of a complaint). Drice is *tall*.
 ---
 SCENE seat-reflection with hawin
-// ── A witness for the Empty Seat (data/goings-on/theemptyseat: the returning succession witnesses) ────────────
-```kyr
-Entity seat_witness: fact "Hawin Ashgrove will tell Dun Rì that a wall which hears what comes at it needs no bell sent to it.".
-Initially Assert established(seat_witness).
-```
 > [id seat_reflection] [once] [if you know floor_listens] Ask Hawin what Brattle's thunder teaches a king
 HAWIN (too loud). Listen before you strike. A struck bell answers. A held one only waits.
 *He lays his palm on the stones.*

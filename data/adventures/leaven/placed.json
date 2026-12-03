@@ -2,9 +2,13 @@
   "version": 1,
   "source": [
     "site.scene",
+    "site.kyr",
     "sloop.scene",
+    "sloop.kyr",
     "folk.scene",
+    "folk.kyr",
     "fates.scene",
+    "fates.kyr",
     "placed.kyr"
   ],
   "rules": [

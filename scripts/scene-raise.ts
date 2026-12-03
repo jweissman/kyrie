@@ -2,7 +2,7 @@
 import { readFileSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { SceneNames } from 'kyr-lang';
-import { KyrDeclarations as K, type Declaration } from './scene-raise/kyr-declarations';
+import { KyrDeclarations as K } from './scene-raise/kyr-declarations';
 import { RaisedPages, type RaisedPage } from './scene-raise/raised-pages';
 
 // An adventure's Kyr raised to scene scripts (OR-5632; doc/design/direction-2026-12-01-authoring.md, the experiment):
@@ -38,7 +38,8 @@ export class SceneRaise {
     for (const { i } of chosen) { SceneRaise.add(counted, raised[i]!.c); }
     console.log(JSON.stringify({ sources: chosen.map(x => x.s), keptKyr: sources.filter((_, i) => !raised[i]!.c.pages),
       kyrLines: chosen.reduce((n, { i }) => n + texts[i]!.trimEnd().split('\n').length, 0),
-      sceneLines: chosen.reduce((n, { i }) => n + raised[i]!.script.trimEnd().split('\n').length, 0), ...counted }, null, 1));
+      sceneLines: chosen.reduce((n, { i }) => n + raised[i]!.script.scene.trimEnd().split('\n').length, 0), ...counted },
+      null, 1));
     if (args.includes('--write')) {
       this.write(dir, chosen.map(x => x.s), chosen.map(({ i }) => raised[i]!.script), manifests);
     }
@@ -51,11 +52,18 @@ export class SceneRaise {
     for (const k of ['pages', 'raised', 'fenced', 'fenceLines', 'kyr', 'spoken', 'passages'] as const) { to[k] += c[k]; }
     for (const [k, n] of Object.entries(c.lines)) { to.lines[k] = (to.lines[k] ?? 0) + n; }
   }
-  private static write(dir: string, sources: string[], scripts: string[], manifests: string[]): void {
-    sources.forEach((s, i) => { writeFileSync(join(dir, s.replace(/\.kyr$/, '.scene')), scripts[i]!); rmSync(join(dir, s)); });
+  // Each source a script, and beside it, where some of it stays Kyr, that Kyr under the source's own name.
+  private static write(dir: string, sources: string[], scripts: { scene: string; kyr: string }[], manifests: string[]):
+    void {
+    sources.forEach((s, i) => {
+      writeFileSync(join(dir, s.replace(/\.kyr$/, '.scene')), scripts[i]!.scene);
+      if (scripts[i]!.kyr) { writeFileSync(join(dir, s), scripts[i]!.kyr); } else { rmSync(join(dir, s)); }
+    });
+    const kept = new Set(sources.filter((_, i) => scripts[i]!.kyr));
     for (const f of manifests) {
       const m = JSON.parse(readFileSync(f, 'utf8')) as { source: string[] };
-      m.source = m.source.map(s => sources.includes(s) ? s.replace(/\.kyr$/, '.scene') : s);
+      m.source = m.source.flatMap(s => !sources.includes(s) ? [s]
+        : [s.replace(/\.kyr$/, '.scene'), ...kept.has(s) ? [s] : []]);
       writeFileSync(f, `${JSON.stringify(m, null, 2)}\n`);
     }
   }
@@ -71,7 +79,8 @@ export class SceneRaise {
     }
     return named;
   }
-  private static script(text: string, by: { names: SceneNames; kept: Set<string> }, counted: Counted): string {
+  private static script(text: string, by: { names: SceneNames; kept: Set<string> }, counted: Counted):
+    { scene: string; kyr: string } {
     const { names, kept } = by;
     const { id, title, declarations } = K.split(text);
     const description = declarations.find(d => /^\s*Description "/.test(d.text) && !d.text.includes('\n'));
@@ -80,9 +89,20 @@ export class SceneRaise {
     const lead: string[] = [], pages: { page: RaisedPage; lines: string[] }[] = [];
     // Kyr kept between pages goes with the page after it, where its comments say what it is for.
     let pending: string[] = [];
-    for (const d of declarations.filter(x => x !== description)) {
-      const page = RaisedPages.raise(d, names, kept);
-      if (!page) { pending.push(...this.fenced(d)); counted.fenced++; counted.fenceLines += d.text.split('\n').length; continue; }
+    // What a page cannot say stays Kyr, in a companion file of the same name beside the script (the owner, 2 Dec: no
+    // fences in a script; a scenario's setup is its own Kyr).
+    const kyr: string[] = [];
+    // A file's endings stay together on one side: their order and what one is over are read within one file
+    // (EndingOrder), so where one cannot be a page, none is.
+    const own = declarations.filter(x => x !== description);
+    const endings = own.filter(d => /^(Ending|Chapter)$/.test(d.keyword));
+    const split = endings.some(d => !RaisedPages.raise(d, names, kept));
+    for (const d of own) {
+      const page = split && endings.includes(d) ? undefined : RaisedPages.raise(d, names, kept);
+      if (!page) {
+        kyr.push(...d.comments.map(c => `  // ${c}`), d.text);
+        counted.fenced++; counted.fenceLines += d.text.split('\n').length; continue;
+      }
       counted.raised++; counted.kyr += page.kyr; counted.spoken += page.spoken; counted.passages += page.passages;
       for (const [k, n] of Object.entries(page.marks)) { counted.lines[k] = (counted.lines[k] ?? 0) + n; }
       const comments = d.comments.map(c => `// ${c}`);
@@ -94,11 +114,9 @@ export class SceneRaise {
       pages.push({ page, lines: [...comments, page.header, ...pending, ...page.lines] }); pending = [];
     }
     (pages.at(-1)?.lines ?? lead).push(...pending);
-    return [...front, ...this.merged(lead), ...pages.flatMap((p, i) => [...i || lead.length ? ['---'] : [],
+    const scene = [...front, ...this.merged(lead), ...pages.flatMap((p, i) => [...i || lead.length ? ['---'] : [],
       ...this.merged(p.lines)]), ''].join('\n');
-  }
-  private static fenced(d: Declaration): string[] {
-    return [...d.comments.map(c => `// ${c}`), '```kyr', ...d.text.split('\n').map(l => l.replace(/^ {2}/, '')), '```'];
+    return { scene, kyr: kyr.length ? [`Module ${id} ${JSON.stringify(title)} {`, ...kyr, '}', ''].join('\n') : '' };
   }
   // Fences one after another made one.
   private static merged(lines: readonly string[]): string[] {

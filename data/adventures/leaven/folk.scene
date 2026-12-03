@@ -308,12 +308,6 @@ EVENT holin_goes heard within ullamar when hoisted(party) and at(holin, deck) an
 (Retract at(holin, deck).)
 ---
 SCENE seat-reflection with avert
-// A witness for the Empty Seat (data/goings-on/theemptyseat/NOTES.md, the Act III sketch): the baker whose guild kept
-// its Mother to itself until she died.
-```kyr
-Entity seat_witness: fact "Avert Maugh will tell Dun Rì that a thing kept for one house dies of the keeping, as Corsey's Mother did.".
-Initially Assert established(seat_witness).
-```
 > [id seat_reflection] [once] [when knows(actor, guilt_known)] Ask Avert what the Mother teaches a king
 AVERT. Tell Dun Rì that what one guild hoards dies of it. Our Mother did. Say a baker told you.
 (learn seat_witness)

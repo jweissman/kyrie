@@ -2,14 +2,6 @@
 id: latethunder
 title: The Late Thunder
 ---
-```kyr
-Relation gertWilling(group). Relation hawinWilling(group). Relation evertDoubts(group). Relation evertStopped(group).
-Relation driceSpoke(group). Relation answered(group). Relation rungOut(group). Relation tarlowSatisfied(group). Relation freed(group). Relation broke(group).
-Query woolWalled() means state(wall, built).
-Query dusk3() means day(clock) >= 4 or (day(clock) == 3 and hour(clock) >= 18).
-Kind lt_wax "a plug of hush-wax" is treasure worth 3 weighing 1 described "A plug of tallow-coloured wax, warm from a thumb. It is meant for one ear.".
-```
----
 // ── The front ───────────────────────────────────────────────────────────────────────────────────────────────────
 THING front_edge: the edge of the late thunder, at long_field
 Wonder natural unique for aesthetic, spiritual, scientific "A sound that has not arrived: a standing wall of stillness the height of a barn, walking down a field a yard at a time, laying the barley over in front of it and leaving it upright behind.".
@@ -17,9 +9,6 @@ STANDING. The edge of the late thunder stands across the field as a line where t
 Tries listening.
 ---
 EVENT front_arrives when day(clock) == 3 and hour(clock) >= 15 and not woolWalled() and at(front_edge, long_field)
-```kyr
-Observe edge_listened near front_edge when tried(front_edge, listening) "You put your ear to the stillness. It is not a roar. Far down inside it, small and bright, held down like something at the bottom of a barrel, a girl is laughing." teaches laugh_known.
-```
 (Retract at(front_edge, long_field).) (front_edge to green)
 ---
 SITUATION step-in-waxed
@@ -69,17 +58,6 @@ SITUATION mill-broken at mill_floor
 ---
 // ── Endings ────────────────────────────────────────────────────────────────────────────────────────────────────
 ENDING tea_on: Tea's On when answered(party)
-// ── Objectives ─────────────────────────────────────────────────────────────────────────────────────────────────
-```kyr
-Objective what_walks when not knows(party, laugh_known) and not freed(party) toward long_field "A thunder eleven years late is walking down the Long Field to Brattle green. Find out what it is before the third evening.".
-Objective gert_call when knows(party, words_known) and not gertWilling(party) and not freed(party) toward green "The thunder says Coming. Gert Mirelow, on the green, is the one who has to be told.".
-Objective ring_her_in when hawinWilling(party) and not freed(party) toward ringing_chamber "Hawin Ashgrove will ring Great Tuesday when the front reaches the green.".
-Milestone lt_ms_laugh "heard what is inside the late thunder" worth 40 when knows(party, laugh_known).
-Milestone lt_ms_words "learned what the thunder says" worth 60 when knows(party, words_known).
-Milestone lt_ms_halves "learned why the light still stands" worth 60 when knows(party, twin_halves).
-Milestone lt_ms_freed "got Bease Mirelow down off the Rise" worth 150 when freed(party) and (answered(party) or rungOut(party)).
-Milestone lt_ms_answered "answered the thunder" worth 100 when answered(party).
-```
 *What comes down the field is not loud. The grass leans, the washing leans, the sack on the bell sags and slides off; and out of the still air, a yard above the ground and in no hurry, a girl says Coming! and laughs. It goes through Brattle like a hand through hair. Every cup on every sill rings once. On Cairn Rise the white bar thins as a candle does when somebody finally comes in with the lamp, and a barefoot girl who has been falling out of an oak for eleven years lands on the grass and says, as her first words, 'Did I miss it?' She is down by dusk. Drice has to tell her how long. He does it badly, standing in the road, and is taller than she is, which does not help. Gert Mirelow does not move from the edge of the green until she is there. The dale, which has not heard itself laugh in eleven years, tries it, and finds that it still can. Doors slam up and down the Cleugh for an hour. Nobody minds. By midnight the Dry Ear has put the felt back on the stools, out of habit, and taken it off again.*
 ---
 ENDING bell_kept: Great Tuesday when rungOut(party) and tarlowSatisfied(party)

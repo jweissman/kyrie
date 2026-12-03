@@ -1,0 +1,6 @@
+Module leaven "The Mild Intention" {
+  // A witness for the Empty Seat (data/goings-on/theemptyseat/NOTES.md, the Act III sketch): the baker whose guild kept
+  // its Mother to itself until she died.
+  Entity seat_witness: fact "Avert Maugh will tell Dun Rì that a thing kept for one house dies of the keeping, as Corsey's Mother did.".
+  Initially Assert established(seat_witness).
+}
