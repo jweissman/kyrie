@@ -81,6 +81,10 @@ composition by contrast ([26 November](direction-2026-11-26-composition.md)); th
 and a few traders; no map in play until a led life finds a dungeon and adventuring is engaging (the owner, 1 December:
 a forcing restriction, not the product's shape).
 
+- **held** Worldbuilding, civilization and the architecture of possibility: one engine for several worlds, the
+  profession algebra, circulating resources, the Mathematical Age beneath Westernesse, the windmill above an
+  instrument. Its §25 bounded demonstrations are next once a slot frees; what bears on the active directions now is
+  listed in it. [The owner, 3 December](direction-2026-12-03-possibility.md).
 - **next** Openings: confined beginnings that release onto a world, chosen by cold play.
   [Openings, 28 November](direction-2026-11-28-openings.md).
 - **next** Authored stories laid into one country, and into the starting town without cluttering its menu.
