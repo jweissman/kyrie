@@ -2,6 +2,11 @@
 # Rebase the worktree here onto origin/main, resolving conflicts confined to the register's files (resolve-register.py)
 # and writing the feature map again; any other conflict aborts the rebase and fails (exit 2), for a person to read.
 L=$(cd "$(dirname "$0")" && pwd)
+# Never the owner's checkout (the main worktree) where there are worktrees beside it (2 December: a builder's rebase
+# had been run there); a cloud builder's lone clone has none, and rebases its own.
+owner=$(git worktree list --porcelain | awk 'NR == 1 { print $2 }')
+[ "$(git worktree list | wc -l)" -gt 1 ] && [ "$(git rev-parse --show-toplevel 2> /dev/null)" = "$owner" ] \
+  && { echo "REFUSED: a rebase in the owner's checkout"; exit 9; }
 git fetch -q origin && git rebase origin/main > /dev/null 2>&1
 for i in $(seq 1 80); do
   [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ] || break
