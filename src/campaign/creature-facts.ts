@@ -21,6 +21,7 @@ import { LevelDrain } from '../rules/level-drain';
 import { Conditions as ConditionSense } from '../ports/conditions';
 import { DeclaredJoined } from './declared-joined';
 import { Content } from '../content';
+import { PersonaFacts } from './persona-facts';
 
 type Entity = Module['entities'][number];
 export interface Declared {
@@ -39,7 +40,7 @@ export class CreatureFacts {
   static readonly written = ['capable', 'memberOf', 'companion', 'awake', 'needsCare', 'ownedItem', 'wearing', 'proficient', 'canTrain',
     'treatable', 'relieves', 'canCast', 'able', 'dead', 'quantity', 'swappable', 'company', 'improvable', 'learnable',
     'brings', 'featOpen', 'perkOpen', 'skillOpen', 'temperament', 'fallen', 'slain', 'craft', 'levelOf', 'hasCalling', 'learned', 'levelDrained',
-    'hasAncestry', 'earned', 'keenness'];
+    'hasAncestry', 'earned', 'keenness', 'persona'];
   static readonly crafts = ['wild', 'roads', 'mechanisms', 'shadows', 'healing', 'faith', 'learning', 'earth', 'arms',
     'water', 'stage', 'trade', 'court', 'margins'];
   // Every relation or measure a projection writes or reads besides the creatures (see Projection).
@@ -56,7 +57,8 @@ export class CreatureFacts {
   // lit torch (PL-09). A save that differs only in these is brought up to date, not refused.
   // So too what everyone outside the company could wield, which is no longer said (Mission 21).
   // So too the surfaces a company has earned (Earned), which a save from before them never said.
-  static readonly revised: ReadonlySet<string> = new Set(['needsCare', 'proficient', 'earned', 'keenness']);
+  // So too who each of the company is (PersonaFacts), which a save from before the persona never said.
+  static readonly revised: ReadonlySet<string> = new Set(['needsCare', 'proficient', 'earned', 'keenness', 'persona']);
   // A saved world's creature facts as the creatures project them: the same, or stale; anything else is refused.
   static saved(world: World, actors: CampaignActor[], store: CreatureStore): 'same' | 'stale' {
     const different = this.changes(world, actors, store);
@@ -79,6 +81,7 @@ export class CreatureFacts {
       }
       // The player's company, the one who plays first: everyone else in it a companion.
       if (actor.player && scope.has.has('companion')) { changes.push(...this.companions(world, members, scope)); }
+      if (actor.player) { changes.push(...PersonaFacts.of(world, actor.id, members, scope.references)); }
       if (scope.has.has('swappable')) { changes.push(...this.swaps(world, members, scope.references, scope.abilityIds)); }
       if (scope.has.has('learnable')) { changes.push(...this.lessons(world, members, scope.references)); }
       if (scope.has.has('featOpen')) { changes.push(...this.feats(world, members, scope.references)); }

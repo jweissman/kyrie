@@ -19,5 +19,58 @@
         "wisp"
       ]
     }
+  },
+  "personCalling": {
+    "discriminator": "kind",
+    "groups": {
+      "any": [
+        "warrior",
+        "mage",
+        "thief",
+        "cleric",
+        "bard",
+        "ranger"
+      ]
+    }
+  },
+  "personCraft": {
+    "discriminator": "kind",
+    "groups": {
+      "any": [
+        "wild",
+        "roads",
+        "mechanisms",
+        "shadows",
+        "healing",
+        "faith",
+        "learning",
+        "earth",
+        "arms",
+        "water",
+        "stage",
+        "trade",
+        "court",
+        "margins"
+      ]
+    }
+  },
+  "personStanding": {
+    "discriminator": "kind",
+    "groups": {
+      "any": [
+        {
+          "__weight": 3,
+          "__value": "commoner"
+        },
+        {
+          "__weight": 6,
+          "__value": "hero"
+        },
+        {
+          "__weight": 1,
+          "__value": "aristocrat"
+        }
+      ]
+    }
   }
 }

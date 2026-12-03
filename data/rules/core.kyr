@@ -177,6 +177,24 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Entity ancestry_human: ancestrykind "human". Entity ancestry_elf: ancestrykind "elf".
   Entity ancestry_dwarf: ancestrykind "dwarf". Entity ancestry_catfolk: ancestrykind "catfolk".
   Entity ancestry_birdfolk: ancestrykind "birdfolk". Entity ancestry_lizardfolk: ancestrykind "lizardfolk".
+  // Who each of the company is (eco's persona, the owner, 3 December): twenty-six graded words in four quarters,
+  // each 1 to 6 and said by its own scale of four (data/generation/tables/persona.json), drawn for them by the person
+  // template, keyed by who they are (src/ports/persona.ts). Their wealth is the company's coin and their sway its station,
+  // where the world holds one; the rest are as drawn. A script asks `persona(m, persona_valor) >= 4`.
+  Kind personaword. Measure persona(member, personaword).
+  Entity persona_verve: personaword "verve". Entity persona_brawn: personaword "brawn".
+  Entity persona_cunning: personaword "cunning". Entity persona_agility: personaword "agility".
+  Entity persona_guile: personaword "guile". Entity persona_vigor: personaword "vigor".
+  Entity persona_wealth: personaword "wealth". Entity persona_sophistication: personaword "sophistication".
+  Entity persona_sway: personaword "sway". Entity persona_worldliness: personaword "worldliness".
+  Entity persona_acuity: personaword "acuity". Entity persona_gravity: personaword "gravity".
+  Entity persona_education: personaword "education". Entity persona_disposition: personaword "disposition".
+  Entity persona_valor: personaword "valor". Entity persona_presence: personaword "presence".
+  Entity persona_wit: personaword "wit". Entity persona_empathy: personaword "empathy".
+  Entity persona_integrity: personaword "integrity". Entity persona_beauty: personaword "beauty".
+  Entity persona_warmth: personaword "warmth". Entity persona_resolve: personaword "resolve".
+  Entity persona_philosophy: personaword "philosophy". Entity persona_faith: personaword "faith".
+  Entity persona_demeanor: personaword "demeanor". Entity persona_justice: personaword "justice".
   // How someone carries themselves, which shows in what they say (Orsino's personalities); and the words they are
   // spoken of in. Someone with no manner given has one all the same (see VoiceContext).
   Kind manner. Relation manner(group, manner).

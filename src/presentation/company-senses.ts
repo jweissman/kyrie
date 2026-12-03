@@ -13,6 +13,7 @@ import type { CardTable } from '../ui/screen-types';
 // - which of the company, awake, brings what a sight wants noticing;
 // - which things perceived are growing things;
 // - what each observation is, as its author wrote it (its aspect, anchor, what it teaches and who would notice it).
+// - who each of the company is, in their persona's words as the world holds them (core.kyr's persona).
 export class CompanySenses {
   // Where the map of the land is to be had (MapEarned): where one who draws maps stands, where the company can pay
   // them (buying), and every library.
@@ -36,6 +37,13 @@ export class CompanySenses {
       ...theirs ? { theirs: theirs.replace(/^face_/, '') } : {}, ...yours ? { yours } : {}, carried };
   }
   // Whether someone is capable of something.
+  // A member's persona as the world holds it, each word's value; none where it holds none of them.
+  static persona(campaign: Campaign, member: string, words: readonly string[]): Record<string, number> | undefined {
+    const w = campaign.world;
+    if (!w.measures('persona')) { return undefined; }
+    const held = Object.fromEntries(words.map(a => [a, w.number(ModuleWriter.call('persona', member, `persona_${a}`))]));
+    return Object.values(held).every(v => v > 0) ? held : undefined;
+  }
   static capable(campaign: Campaign, actor: string, capability: string): boolean {
     const w = campaign.world;
     return w.relates('capable') && w.test(ModuleWriter.call('capable', actor, capability));

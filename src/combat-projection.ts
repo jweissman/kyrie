@@ -18,6 +18,7 @@ export class CombatProjection {
         ? { traits: [...new Set([...original?.traits ?? [], ...fighter.traits ?? []])] } : {}),
       ...(original?.backgroundId ? { backgroundId: original.backgroundId } : {}),
       ...(original?.likeness ? { likeness: original.likeness } : {}),
+      ...(original?.persona ? { persona: original.persona } : {}),
       id: fighter.id, name: fighter.name, raceId: fighter.raceId,
       ...fighter.classId ? { classId: fighter.classId } : {},
       base: original ? structuredClone(original.base) : { abilities: [...fighter.abilities],

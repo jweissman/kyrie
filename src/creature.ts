@@ -1,4 +1,5 @@
 import { SettingPort } from './ports/setting-port';
+import { Persona } from './ports/persona';
 import { Callings } from './ports/callings';
 import { ItemCatalog } from './item-catalog';
 import { Canon } from './canon/canon';
@@ -35,6 +36,9 @@ export interface Creature {
   sign?: string;
   // The country a life began in (the terrain its region was rolled with), for a perk offered there (OR-6094).
   terrain?: string;
+  // Who a person is, in eco's twenty-six graded words, as the person template drew them (see Persona): twenty-six
+  // digits of 1 to 6 in the template's order. None of a creature that is not a person.
+  persona?: string;
   // What it is beside its kind (data/catalog/variations.json): old, of iron, of the red lineage; kept as it was made.
   variations?: string[];
   base: Attributes & {
@@ -87,6 +91,9 @@ export class CreatureSchema {
     }
     if (creature.sign !== undefined && !SettingPort.sky.signs.some(x => x.id === creature.sign)) {
       throw new Error(`${creature.id}: a sign is one of Imbar's sky`);
+    }
+    if (creature.persona !== undefined && !Persona.valid(creature.persona)) {
+      throw new Error(`${creature.id}: a persona is twenty-six graded words, each of 1 to 6`);
     }
   }
   static validate(creature: Creature, catalog: ItemCatalog) {

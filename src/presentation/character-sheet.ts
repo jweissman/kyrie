@@ -18,6 +18,8 @@ import { SkyGifts } from '../rules/sky-gifts';
 import { PerkText } from './perk-text';
 import { QualityWords } from './quality-words';
 import { SettingPort } from '../ports/setting-port';
+import { Persona, type Quarter } from '../ports/persona';
+import { CompanySenses } from './company-senses';
 
 export interface QualityRow {
   id: Attribute; name: string; score: number; base: number;
@@ -50,7 +52,11 @@ export interface CharacterSheet {
   born?: { sign: string; gifts: string[] };
   // Whether the figures are earned (act II): the qualities said by their scores, and what each bears on (rests).
   figures?: boolean;
+  // Who they are, in the four quarters of eco's graded words (see Persona), as the world holds them (core.kyr's
+  // persona): a portrait in words, each word alone, never its figure beside it.
+  persona?: PersonaQuarter[];
 }
+export interface PersonaQuarter { id: Quarter; name: string; words: { id: string; word: string }[] }
 // One way to spend a level's development, with what it would change, worked out by doing it to a copy.
 export interface DevelopmentOption {
   kind: 'quality' | 'skill'; id: string; name: string; text?: string; changes: string[];
@@ -94,7 +100,17 @@ export class CharacterSheets {
       ...at, ...developing ? { opens: Openings.of(campaign) } : {}, named,
       why: asleep ? `Not while ${c.name} sleeps` : 'Not just now' });
     const figures = Earned.of(world, campaign.playerActor).includes('the_figures');
-    return { sheet: this.shown(this.sheet(catalog, c), figures), ...development ? { development } : {} };
+    const persona = at.ref ? this.persona(campaign, at.ref) : undefined;
+    const sheet = this.shown(this.sheet(catalog, c), figures);
+    return { sheet: persona ? { ...sheet, persona } : sheet, ...development ? { development } : {} };
+  }
+  // A member's persona as the world holds it (the company's own knowledge of itself: CompanySenses), quarter by
+  // quarter, each word alone (never its figure, with or without the figures: doc/design/character-page.md); none
+  // where it holds none of them.
+  static persona(campaign: Campaign, ref: string): PersonaQuarter[] | undefined {
+    const held = CompanySenses.persona(campaign, ref, Persona.order);
+    return held && Persona.quarters.map(q => ({ id: q, name: q.replace(/^./, x => x.toUpperCase()),
+      words: Persona.of.quarters[q].map(a => ({ id: a, word: Persona.word(a, held[a]!) })) }));
   }
   // The sheet as the page shows it: each quality by its word, or once the figures are earned, by its score and what a
   // check on it adds ("16 · +3"); never both (OR-7410).

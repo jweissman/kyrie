@@ -86,7 +86,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 292 → 294: the gold to the creditor, on services, and in the barrow, on probing and the inhabitants (gold-1203,
 // OR-7351, OR-7352).
 // 294 → 295: a quality said by its word or by its number (sheet-1204, OR-7410), on the kernel.
-const kept = { horizon: 295, rules: 89 };
+// 295 → 296: a member's persona, kept and shown, on the kernel and the station (persona2-1204).
+const kept = { horizon: 296, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

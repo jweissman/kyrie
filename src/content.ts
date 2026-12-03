@@ -23,6 +23,7 @@ import type { Fighter } from './model';
 import { GenerationSetting } from './generation-setting';
 import { CreatureVariants } from './creature-variants';
 import { SkyGifts } from './rules/sky-gifts';
+import { Persona } from './ports/persona';
 const { tables, templates } = GenerationSetting;
 
 export type ClassId = string;
@@ -97,6 +98,7 @@ export class Content {
   private static index?: { of: ArenaAbility[]; length: number; byId: Map<string, ArenaAbility> };
   private static readonly setting = buildSetting(
     tables as unknown as Parameters<typeof buildSetting>[0], templates);
+  static { Persona.give(tables as unknown as Record<string, unknown>, templates.persona); }
   private runtime;
   static settingWith(tables: Parameters<typeof buildSetting>[0], templates: Parameters<typeof buildSetting>[1]) {
     const extra = buildSetting(tables, templates);
@@ -209,6 +211,7 @@ export class Content {
     const kind = ancestry?.nameGroup ?? (Object.hasOwn(tables.forename.groups, raceId) ? raceId : 'hero');
     const generated = { ...stream('attributes').generate('attributes'),
       name: String(stream('name').generate('creature_name', { kind }).name) };
+    const person = species ? undefined : this.person(random, context, { raceId, kind, classId }, generated.name);
     const level = context.level ?? (species ? catalog.creature(raceId).statistics?.level : undefined) ?? 1;
     const chassis = Creation.chassis(catalog, raceId, classId, level);
     // Dice placed at creation are already placed where the calling wants them (Rolls.suited): its bonus is not added
@@ -218,8 +221,8 @@ export class Content {
     const scores = Object.fromEntries(CreatureSchema.attributes.map(key => [key, Math.max(1,
       (chassis.fixed?.[key] ?? context.rolled?.[key] ?? Content.score(generated, key))
         + (chassis.attributes[key] ?? 0) - ((placed as Partial<Record<Attribute, number>>)[key] ?? 0))]));
-    const creature: Creature = { id, name: context.name ?? String(generated.name), raceId,
-      ...classId ? { classId } : {},
+    const creature: Creature = { id, name: String(person?.name ?? context.name ?? generated.name), raceId,
+      ...classId ? { classId } : {}, ...person ? { persona: Persona.pack(person) } : {},
       base: { ...scores as Record<Attribute, number>, level, abilities: [], maxHp: 1, maxMana: 0, speed: 0 },
       state: { hp: 1, mana: 0, gold: 0, experience: 0, learnedAbilities: [], conditions: [] } };
     if (context.backgroundId) { creature.backgroundId = context.backgroundId; }
@@ -265,6 +268,15 @@ export class Content {
       CreatureVariants.vary(catalog, creature, Content.implied(catalog, raceId, context)), catalog,
     );
     return creature;
+  }
+  // A person is made by the generation setting's person template, the one way (the owner, 4 December): what is
+  // already known of them given, so that the name and qualities drawn as before stand, and their persona drawn fresh.
+  private person(random: string, context: CreatureGenerationContext,
+    known: { raceId: string; kind: string; classId?: string }, drawn: DeemValue): Record<string, DeemValue> {
+    return this.stream(random, 'persona').generate('person', { raceId: known.raceId, kind: known.kind,
+      name: String(context.name ?? drawn), ...known.classId ? { classId: known.classId } : {},
+      ...context.backgroundId ? { backgroundId: context.backgroundId } : {},
+      ...context.standing ? { standing: context.standing } : {} });
   }
   private stream(identity: string, domain: string): Content {
     return new Content(RandomStreams.key(this.seed, domain, identity), this.setting);

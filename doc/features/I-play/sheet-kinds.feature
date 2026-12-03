@@ -42,3 +42,50 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
     How: the census reads what a specialty governs (the spells an advance offers: Advancement), and a weapon's or a
       coat's name differs in play only where something reads it (a buyer, a story's condition) or is said as the same
     When: M22-beta, Game
+
+  Scenario: a person's persona is drawn by the person template, keyed by who they are, beside the qualities and name drawn as before
+    Spec: test/small/persona-kept.test.ts
+    In: a person's persona
+    Test: is drawn by the person template, keyed by who they are, beside the qualities and name drawn as before
+
+  Scenario: a member's persona is held by the world and shown in four quarters, each word of its own scale, none with a figure
+    Spec: test/small/persona-kept.test.ts
+    In: a person's persona
+    Test: is held by the world and shown in four quarters, each word of its own scale, none with a figure
+
+  Scenario: a member's persona is the same on replay, and kept and opened again
+    Spec: test/small/persona-kept.test.ts
+    In: a person's persona
+    Test: is the same on replay, and kept and opened again
+
+  Scenario: a member's persona says the company's wealth by its coin, and its sway by its station
+    Spec: test/small/persona-kept.test.ts
+    In: a person's persona
+    Test: says the company's wealth by its coin, and its sway by its station
+
+  @OR-7420 @P2 @direction
+  Scenario: The six qualities are the persona's projection, not a separate draw
+    Wanted: The SRD six derived from the persona (the owner, 3 December; memory reference-eco-person): STR
+      brawn+valor+integrity; DEX agility+sophistication+guile; CON vigor+verve+resolve; INT acuity+education+
+      max(gravity,cunning); WIS worldliness+philosophy+empathy; CHA floor((verve+cunning)/2)+min(presence,warmth)+
+      max(beauty,sway) (the person template's `srd`, already drawn) | the persona slice, 4 Dec (persona2-1204)
+    Status: open (4 Dec)
+    How: a deliberate slice: Content.created takes the person template's `srd` in place of `attributes`' 3d6 where
+      no roll was placed at creation; creation's dice become the persona's; every kept trace re-pinned
+      (scripts/trace-repin.ts) and each said to come where it came; the quantity gate's combat fairness read again
+    When: M22-beta, Game
+
+  @OR-7421 @P2 @requirement
+  Scenario: Every person is made one way, by the person template, and the world holds each one's persona
+    Wanted: One way to get a person (the owner, 4 December: "there should be one way to get a person, and it should be
+      through a Deem template"): the paths that still draw a person's parts beside it routed through `person` with
+      their overrides: the town's three's nature, role and chancery grades (src/world/town-natures.ts:14, from
+      src/world/town-standing.ts:32), the townsfolk's names (src/world/region-peoples.ts:83) and the travellers'
+      callings (src/world/region-recruits.ts:31); and the persona held as world facts for the world's people as for
+      the company (PersonaFacts writes the company's alone), the chancery's five grades (bonds.kyr's grade) read from
+      the persona's empathy, integrity, faith, wit and demeanor | the persona slice, 4 Dec (persona2-1204)
+    Status: open (4 Dec)
+    How: TownNatures draws `person` with the occupation's nature weighting as an override; PersonaFacts for every
+      actor's people, its heap measured against the quality gate's (the heap a turn keeps); BondsShown reads persona
+      in place of grade; the persona's temperament and role kept as natureOf and roleOf
+    When: M22-beta, World

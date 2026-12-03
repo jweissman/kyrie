@@ -1,0 +1,59 @@
+import type { DeemValue } from 'deem';
+
+// A person's persona (eco's, the owner, 3 December; memory reference-eco-person): twenty-six graded words in four
+// quarters (physical, social, mental, spiritual), each drawn from 1 to 6 (the ends one in fifty), said by its own scale
+// of four words (data/generation/tables/persona.json: 1 the first, 2-3 the second, 4-5 the third, 6 the fourth). Drawn
+// by the generation setting's `person` template, the one way a person is made (the owner, 4 December), keyed by the
+// person's own stable identity (see Content.created), and kept on their record as twenty-six digits in the template's
+// order: what the world says of them (CreatureFacts' persona measure) and what their page shows (CharacterSheets) read
+// it. The SRD six are not derived from it yet (OR-7420).
+export type Quarter = 'physical' | 'social' | 'mental' | 'spiritual';
+export interface PersonaScale { words: Record<string, string[]>; tiers: Record<string, number>;
+  quarters: Record<Quarter, string[]> }
+export class Persona {
+  static readonly quarters: readonly Quarter[] = ['physical', 'social', 'mental', 'spiritual'];
+  private static scale?: PersonaScale;
+  // The scale, given by the runtime that holds the generation setting (Content), read from its tables and template.
+  static give(tables: Record<string, unknown>, template: Record<string, unknown>): void {
+    // A quarter's words as its template names them, in order: "={verve: gatherEntries(…), brawn: …}".
+    const quarters = Object.fromEntries(this.quarters.map(q => [q,
+      [...String(template[q]).matchAll(/(?:\{|, )(\w+): /g)].map(m => m[1]!)])) as Record<Quarter, string[]>;
+    this.scale = { words: this.groups(tables, 'personaWords') as Record<string, string[]>,
+      tiers: this.groups(tables, 'personaTier') as Record<string, number>, quarters };
+  }
+  private static groups(tables: Record<string, unknown>, name: string): Record<string, unknown> {
+    return (tables[name] as { groups: Record<string, unknown> }).groups;
+  }
+  static get of(): PersonaScale {
+    if (!this.scale) { throw new Error('The persona scale has not been given (see Content)'); }
+    return this.scale;
+  }
+  // Every word in its order: the quarters' in turn.
+  static get order(): string[] { return this.quarters.flatMap(q => this.of.quarters[q]); }
+  // The values a `person` drawn says (its persona's values), packed as the record keeps them.
+  static pack(drawn: Record<string, DeemValue>): string {
+    const values = (drawn.persona as Record<string, DeemValue> | undefined)?.values as Record<string, DeemValue>;
+    return this.order.map(a => {
+      const v = values?.[a];
+      if (typeof v !== 'number' || !Number.isSafeInteger(v) || v < 1 || v > 6) {
+        throw new Error(`A persona drawn without its ${a}: ${JSON.stringify(values)}`);
+      }
+      return String(v);
+    }).join('');
+  }
+  // Twenty-six digits of 1 to 6 (read without the scale: a record is checked wherever it is read).
+  static valid(packed: unknown): boolean { return typeof packed === 'string' && /^[1-6]{26}$/.test(packed); }
+  // A kept persona, read back: each word's value.
+  static unpack(packed: string): Record<string, number> {
+    return Object.fromEntries(this.order.map((a, i) => [a, Number(packed[i])]));
+  }
+  // The word a value says on its word's own scale.
+  static word(attribute: string, value: number): string {
+    const tier = this.of.tiers[String(Math.min(6, Math.max(1, Math.round(value))))]!;
+    return this.of.words[attribute]![tier]!;
+  }
+  // The quarter a word is in.
+  static quarter(attribute: string): Quarter {
+    return this.quarters.find(q => this.of.quarters[q].includes(attribute))!;
+  }
+}

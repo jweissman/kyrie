@@ -49,6 +49,7 @@
     "social": "={wealth: gatherEntries(personaWords, wealth)[lookup(personaTier, #_wealth)], sophistication: gatherEntries(personaWords, sophistication)[lookup(personaTier, #_sophistication)], sway: gatherEntries(personaWords, sway)[lookup(personaTier, #_sway)], worldliness: gatherEntries(personaWords, worldliness)[lookup(personaTier, #_worldliness)]}",
     "mental": "={acuity: gatherEntries(personaWords, acuity)[lookup(personaTier, #_acuity)], gravity: gatherEntries(personaWords, gravity)[lookup(personaTier, #_gravity)], education: gatherEntries(personaWords, education)[lookup(personaTier, #_education)], disposition: gatherEntries(personaWords, disposition)[lookup(personaTier, #_disposition)], valor: gatherEntries(personaWords, valor)[lookup(personaTier, #_valor)], presence: gatherEntries(personaWords, presence)[lookup(personaTier, #_presence)]}",
     "spiritual": "={wit: gatherEntries(personaWords, wit)[lookup(personaTier, #_wit)], empathy: gatherEntries(personaWords, empathy)[lookup(personaTier, #_empathy)], integrity: gatherEntries(personaWords, integrity)[lookup(personaTier, #_integrity)], beauty: gatherEntries(personaWords, beauty)[lookup(personaTier, #_beauty)], warmth: gatherEntries(personaWords, warmth)[lookup(personaTier, #_warmth)], resolve: gatherEntries(personaWords, resolve)[lookup(personaTier, #_resolve)], philosophy: gatherEntries(personaWords, philosophy)[lookup(personaTier, #_philosophy)], faith: gatherEntries(personaWords, faith)[lookup(personaTier, #_faith)], demeanor: gatherEntries(personaWords, demeanor)[lookup(personaTier, #_demeanor)], justice: gatherEntries(personaWords, justice)[lookup(personaTier, #_justice)]}",
+    "values": "={verve: #_verve, brawn: #_brawn, cunning: #_cunning, agility: #_agility, guile: #_guile, vigor: #_vigor, wealth: #_wealth, sophistication: #_sophistication, sway: #_sway, worldliness: #_worldliness, acuity: #_acuity, gravity: #_gravity, education: #_education, disposition: #_disposition, valor: #_valor, presence: #_presence, wit: #_wit, empathy: #_empathy, integrity: #_integrity, beauty: #_beauty, warmth: #_warmth, resolve: #_resolve, philosophy: #_philosophy, faith: #_faith, demeanor: #_demeanor, justice: #_justice}",
     "temperament": "=lookup(personaTemperament, any)",
     "role": "=lookup(personaRole, #temperament)",
     "srd": "={strength: #_brawn + #_valor + #_integrity, dexterity: #_agility + #_sophistication + #_guile, constitution: #_vigor + #_verve + #_resolve, intelligence: #_acuity + #_education + max(#_gravity, #_cunning), wisdom: #_worldliness + #_philosophy + #_empathy, charisma: floor((#_verve + #_cunning) / 2) + min(#_presence, #_warmth) + max(#_beauty, #_sway)}"
@@ -58,6 +59,9 @@
     "raceId": "=lookup(creaturePopulation, defined('population') ? #population : any)",
     "_kind": "=defined('kind') ? #kind : 'hero'",
     "name": "=lookup(forename, #_kind)",
+    "classId": "=lookup(personCalling, any)",
+    "craft": "=lookup(personCraft, any)",
+    "standing": "=lookup(personStanding, any)",
     "persona": "=gen(persona)"
   }
 }
