@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 618 pins (585 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1071 live rows, 335 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 619 pins (586 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1071 live rows, 335 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -247,7 +247,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Undertakings
 
-- **Aims and the gold thread** · represented · 32 met · 11 wanted · 26 defects
+- **Aims and the gold thread** · represented · 33 met · 11 wanted · 26 defects
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -255,6 +255,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ waits for the day where only the night stands in its way
   - ✓ goes down by the wheel on the gold alone, never twice in one place under one lead
   - ✓ leads back to the room the way down was seen from, not into a recess not yet seen
+  - ✓ leads the jar of day from the shrine to the fallen stones by gold, at every place on the way
   - ✓ leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
   - ✓ is copied at the stair where it is read, and not offered further in
   - ✓ says of what the makers feared below that it is found on the way down, after the way in
@@ -1734,7 +1735,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2791 P2: A schema's groundings asked again for a supposed world kept for two worlds only…
   - requirement OR-4540 P1: A still turn's p95 is the danger reckoned for a foe first met: fifteen fights played out, 60 to…
   - requirement OR-4542 P2: Every person's painting chosen again when a module is joined to the world: 68 to 82 ms (perf5, 30…
-- **Architecture and layers** · represented · 8 met · 34 wanted · 14 defects
+- **Architecture and layers** · represented · 9 met · 34 wanted · 14 defects
   - requirement AX-04 P1: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing the…
   - direction AX-07 P1: Exploring changes what is drawn (a cell drawn first, or after its neighbour, differs): global…
   - requirement MT-16 P1: The layers as logical units, mechanically held (the owner, 19 November, night: "force logical…
@@ -1768,7 +1769,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2285 P3: The strings a world keeps: after OR-2282, 230,000 string cells (22 MB) at an s0 start, 139,000…
   - requirement OR-2560 P2: The engine still writes scenario Kyr as text outside the deep: 38 files of src write 205…
   - direction OR-4006 P3: The review's Stage 0 guardrails, together (Finding L): a dependency-cycle baseline beside the…
-  - requirement OR-7212 P2: The rules a pure leaf: they import nothing above them (the src root, the canon, the campaign), so…
+  - requirement OR-7215 P2: The player layer (session, ui, presentation, narrative) out of the runtime's cycle, and then ui…
 - **Testing instruments** · represented · 9 met · 29 wanted · 11 defects
   - requirement OR-508 P1: Standing rule: every page change lands with a contact sheet at 1280 and 390 that its builder has…
   - direction OR-1080 P2: Cold-testing a fragment alone (the owner): a gauntlet scenario that elides everything but fighting…
