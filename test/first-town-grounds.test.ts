@@ -26,19 +26,24 @@ describe('a fresh life\'s first town', () => {
   // question the first town offers says how the company knows enough to ask it, or is anyone's to ask, or asks after
   // the life's own matter (a sister, a debt). Measured 30 November on s0 and s4: ten lives, none asked of anything
   // unheard of (s4 left to the census by hand, for the suite's time).
-  it('asks nothing unheard of of any life creation offers on the reference seed', async () => {
-    const anyone = new RegExp(['what the matter is', 'news of', 'where (he|she|they) (is|are) going',
-      'the country off the road', 'whether .* would come', 'what (he|she|they) (is|are) carrying',
-      'about your sister', 'where a person finds', 'for (\\w+) days more'].join('|'));
-    const ungrounded: string[] = [];
-    for (const origin of await QuantityOrigins.offered('s0')) {
+  // One test a life (OR-7320: each life's fights are now forecast as its own, its qualities and pack read, where the five
+  // had shared the first life's; together they had come to 94 s on CI's runner against the 90 s bound): the lives in a
+  // literal table, so that the feature file's names are read without running the spec (haystack), held to those
+  // creation offers.
+  const lives = ['order', 'debt', 'wanderer', 'map', 'lost'] as const;
+  it('names every life creation offers on the reference seed', async () => {
+    expect(await QuantityOrigins.offered('s0')).toEqual([...lives]);
+  }, 30000);
+  const anyone = new RegExp(['what the matter is', 'news of', 'where (he|she|they) (is|are) going',
+    'the country off the road', 'whether .* would come', 'what (he|she|they) (is|are) carrying',
+    'about your sister', 'where a person finds', 'for (\\w+) days more'].join('|'));
+  it.each([["order"], ["debt"], ["wanderer"], ["map"], ["lost"]] as const)(
+    'asks nothing unheard of of the %s life creation offers on the reference seed', async origin => {
       const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--origin', origin,
         '--as', 'human/warrior/Wenna']));
-      for (const a of FirstQuestions.census(journey.session)) {
-        const bare = a.grounds.filter(([label, by]) => /^Ask /.test(label) && !by && !anyone.test(label));
-        ungrounded.push(...bare.map(([label]) => `${origin} ${a.name}: ${label}`));
-      }
-    }
-    expect(ungrounded).toEqual([]);
-  }, 90000);
+      const ungrounded = FirstQuestions.census(journey.session).flatMap(a => a.grounds
+        .filter(([label, by]) => /^Ask /.test(label) && !by && !anyone.test(label))
+        .map(([label]) => `${origin} ${a.name}: ${label}`));
+      expect(ungrounded).toEqual([]);
+    }, 90000);
 });

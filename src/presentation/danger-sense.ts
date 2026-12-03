@@ -74,7 +74,7 @@ export class DangerSense {
   // to the foot of the stair, reckoned grave there in the dark and fair from the lit forecourt, had sent the company
   // down to it and back up again).
   static there(campaign: Campaign, group: string): Reckoning | undefined {
-    const set = this.setup(campaign, group, true);
+    const set = this.setup(campaign, group);
     return set && this.forecast(set);
   }
   // Whether a fight is beyond the company (grave or deadly: Outmatched), as reckon would say, by as few of the same
@@ -118,8 +118,12 @@ export class DangerSense {
   }
   static readonly grave: ReadonlySet<Danger> = new Set(['grave', 'deadly']);
   // Who would fight, the key their fights are seeded by, and where; none where either side has no one standing.
-  // ahead: as it would stand were the company where the group is (step): its light, ground and laws there.
-  private static setup(campaign: Campaign, group: string, ahead = false): Sides | undefined {
+  // Always as it would stand were the company where the group is: its light, ground and laws there, whether it is asked
+  // ahead (step), of a band met (reckon) or of one a quest names (advance). One forecast for a band, then, from wherever
+  // the company stands (OR-7320: a band elsewhere had been reckoned by where the company stood, the first place it was
+  // asked from kept for every other; keyed by its place, the first town's census reckoned each band again from each
+  // of fifteen rooms, 11,460 fights where 35 s of the suite had played a few hundred).
+  private static setup(campaign: Campaign, group: string): Sides | undefined {
     this.within(campaign);
     const read = campaign.readout;
     const foes = this.standing(campaign, Beside.members(campaign.world, read.inhabitants, group));
@@ -129,7 +133,7 @@ export class DangerSense {
     // So is the level one stands at (drained of some), and what one has used today.
     // And whether the company has a light to fight by where it stands with them: in the dark it had been "easily won"
     // of what nobody could see. A band elsewhere is not reckoned by the light here, which is not the light there.
-    const actor = campaign.playerActor, w = Environment.where(campaign.world, actor, ahead ? group : undefined);
+    const actor = campaign.playerActor, w = Environment.where(campaign.world, actor, group);
     const together = !!actor && w.one('at', group) === w.one('at', actor);
     const dark = together ? Environment.dark(w, actor, read.partyIds) : {};
     // (The key seeds the trials: a fight in the light is keyed, and so reckoned, as it was before darkness counted.)
@@ -332,7 +336,7 @@ export class DangerSense {
   static step(campaign: Campaign, group: string): boolean {
     this.budget = 1;
     try {
-      const set = this.setup(campaign, group, true);
+      const set = this.setup(campaign, group);
       if (set) { this.forecast(set); this.braced(campaign, group, set); }
       return true;
     } catch (e) {

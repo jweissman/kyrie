@@ -19,7 +19,32 @@ Feature: Questions asked on grounds
     In: Choice › A question asked on grounds
     Test: says where what was known from the first came from
 
-  Scenario: asks nothing unheard of of any life creation offers on the reference seed
+  Scenario: names every life creation offers on the reference seed
     Spec: test/first-town-grounds.test.ts
     In: a fresh life's first town
-    Test: asks nothing unheard of of any life creation offers on the reference seed
+    Test: names every life creation offers on the reference seed
+
+  Scenario: asks nothing unheard of of the order life creation offers on the reference seed
+    Spec: test/first-town-grounds.test.ts
+    In: a fresh life's first town
+    Test: asks nothing unheard of of the order life creation offers on the reference seed
+
+  Scenario: asks nothing unheard of of the debt life creation offers on the reference seed
+    Spec: test/first-town-grounds.test.ts
+    In: a fresh life's first town
+    Test: asks nothing unheard of of the debt life creation offers on the reference seed
+
+  Scenario: asks nothing unheard of of the wanderer life creation offers on the reference seed
+    Spec: test/first-town-grounds.test.ts
+    In: a fresh life's first town
+    Test: asks nothing unheard of of the wanderer life creation offers on the reference seed
+
+  Scenario: asks nothing unheard of of the map life creation offers on the reference seed
+    Spec: test/first-town-grounds.test.ts
+    In: a fresh life's first town
+    Test: asks nothing unheard of of the map life creation offers on the reference seed
+
+  Scenario: asks nothing unheard of of the lost life creation offers on the reference seed
+    Spec: test/first-town-grounds.test.ts
+    In: a fresh life's first town
+    Test: asks nothing unheard of of the lost life creation offers on the reference seed
