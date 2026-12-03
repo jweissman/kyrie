@@ -27,11 +27,15 @@ export class Keeper {
     const house = serving.filter(x => x.does.some(d => this.house.has(d)));
     return house.length === 1 ? house[0]!.id : undefined;
   }
-  // Their talk, led for who they are here (a reason of its own: Promotion's keeper).
-  static led(scene: Scene, screen: Pick<Screen, 'place' | 'quarters'>, cands: Candidate[]): Candidate[] {
+  // Their talk, led for who they are here (a reason of its own: Promotion's keeper), until the company has spoken with
+  // them: found then, they are in reach under the place's people, and led again only for what they have for it (a bed,
+  // care, the aim's errand). Led every visit, a walker had talked to the keeper for nothing new each time (the
+  // repetition census's turns with nothing new, 63 to 65 a hundred: four-1203's CI, 3 December).
+  static led(scene: Scene, screen: Pick<Screen, 'place' | 'quarters'>, talked: ReadonlySet<string>,
+    cands: Candidate[]): Candidate[] {
     const keeper = this.of(scene, screen);
-    return keeper ? cands.map(c => c.kind === 'talk' && c.subject === keeper && !c.whys.includes('keeper')
-      ? { ...c, whys: [...c.whys, 'keeper' as const] } : c) : cands;
+    return keeper && !talked.has(keeper) ? cands.map(c => c.kind === 'talk' && c.subject === keeper
+      && !c.whys.includes('keeper') ? { ...c, whys: [...c.whys, 'keeper' as const] } : c) : cands;
   }
   private static does(s: SceneSubject): string[] {
     return Attending.all(s.choices).flatMap(c => c.does ? [c.does] : []);
