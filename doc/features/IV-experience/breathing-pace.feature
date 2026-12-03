@@ -58,3 +58,15 @@ Feature: Pacing that breathes: quiet, preparation and watching that set up tensi
     How: a third s0 walk in the census, the careful player's five expeditions (scripts/quantity/expeditions.ts) read
       turn by turn as the others are, so that a return's news is counted where it is met
     When: M22-beta, Instruments
+
+  @OR-7424 @P3 @direction
+  Scenario: A wait the engine knows will be long is filled, not blank
+    Wanted: Where the engine knows a preparation will take time (a long journey worked out, a world drawn at an
+      entryway), the page shows the wait as the book would, with an epigraph from
+      data/generation/tables/epigraphs.json, never a spinner over nothing | the owner, 4 December ("a busy-wait screen
+      if we know something will take time to prepare … but I'd rather have the engine fast enough to not need them")
+    Status: open (4 Dec), held: the engine made fast enough to need none comes first (BRIEF's targets: a first frame
+      under 1 s, a turn under 30 ms); this is only for what is left long after that
+    How: a direction; the engine's question says the wait is coming and how long it expects, and the page draws it
+      in the one frame; the epigraphs are the sheet's (OR-7423)
+    When: held, behind the speed targets
