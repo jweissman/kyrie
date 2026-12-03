@@ -75,7 +75,8 @@ export class HealthPageWriter {
           .replace(/ \(baseline [^)]*\)$/, '')}`))}` : ''),
       at, from, fresh: this.nightly },
       performance: { said: `${perf.length - unmet.length} of ${perf.length} of BRIEF.md §4's targets met`
-        + (unmet.length ? `; ${this.list(unmet)}` : ''), at, from, fresh: this.nightly },
+        + (unmet.length ? `; ${this.list(unmet)}` : ''), at, from, fresh: this.nightly,
+      ...perf.length ? { score: this.nearness(perf) } : {} },
     };
   }
   static atlas(path: string | undefined, by: string): Record<string, Reading> {
@@ -131,6 +132,12 @@ export class HealthPageWriter {
     out.exit = { said: `${cs.filter(c => c.proved).length} of M22-beta's ${cs.length} exit conditions structurally `
       + `proved, ${cs.filter(c => c.human).length} accepted by a human`, at, from, fresh: this.nightly };
     return out;
+  }
+  // How near its targets the speed is, out of 100: each target's share met (the target over the reading, at most
+  // one), averaged; a reading at twice its target scores half, so that progress toward one shows before it is met.
+  static nearness(rows: { target: number | null; reading: number | null }[]): number {
+    const shares = rows.filter(r => r.target && r.reading).map(r => Math.min(1, r.target! / r.reading!));
+    return shares.length ? Math.round(100 * shares.reduce((a, b) => a + b, 0) / shares.length) : 0;
   }
   // A measure's label as a sentence carries it: lower case, its unit's aside dropped.
   static label(label: string): string {

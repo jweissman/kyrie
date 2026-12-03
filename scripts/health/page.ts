@@ -13,6 +13,9 @@ import { join } from 'node:path';
 export interface Reading {
   // what the sentence says, after its name; when it was read (an ISO date or time); whence; days it stays fresh.
   said: string; at: string; from: string; fresh: number;
+  // Its own score out of 100, where the writer can give one better than its sentence's "N of M" (Speed: how near each
+  // target the readings are, not how many are met, so that a reading halved toward its target shows).
+  score?: number;
 }
 export interface HealthDoc { written: string; by: string; readings: Record<string, Reading> }
 interface Scored { score: number; why: string }
@@ -125,7 +128,8 @@ export class HealthPage {
     return this.meters.map(([id, name, pattern, by]) => {
       const r = doc?.readings[id];
       if (!r || this.stale(r, now)) { return { name, score: null, why: r ? `not measured since ${this.when(r.at)}` : 'not measured' }; }
-      const day = this.when(r.at).split(' ').slice(0, 2).join(' '), got = this.score(r.said, pattern, by);
+      const day = this.when(r.at).split(' ').slice(0, 2).join(' '), said = this.score(r.said, pattern, by);
+      const got = said && r.score !== undefined ? { score: r.score, why: said.why } : said;
       const meter = { name, score: got?.score ?? null, why: `${got?.why ?? r.said}${day === today ? '' : ` (${day})`}` };
       return id === 'exposure' ? this.grounded(meter, doc?.readings.atlas, now) : meter;
     });
