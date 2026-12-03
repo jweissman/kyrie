@@ -44,7 +44,7 @@ import type { CampaignEvent } from '../campaign/campaign-types';
 import { Obituary } from '../narrative/obituary';
 import { FightBegun } from '../presentation/fight-begun';
 import { ChoiceIds } from '../ui/choice-ids';
-import { PlayCensus } from '../presentation/play-census';
+import { PlayCensus } from '../presentation/play-census'; import { FourWhys } from '../ui/four-why';
 
 // One choice as the runner offers it: its id is the command that does it, the real choice id (PlayerView), so that an
 // agent acts on what the page and the terminal would have it act on.
@@ -323,7 +323,7 @@ export class Runner {
       return { turn: this.n, moment: 'fight', scene: { lines: this.fight.lines(), prose: [] }, offer: this.fight.offer() };
     }
     if ('look' in asked) { return this.said('look'); }
-    if ('why' in asked) { const why = this.glanced()?.why; return { ...this.said('look'), why: why ? Promotion.said(why) : [] }; }
+    if ('why' in asked) { const why = this.glanced()?.why; return { ...this.said('look'), why: why ? FourWhys.lines(why) : [] }; }
     if ('lens' in asked) { return this.lensed(asked.lens); }
     if ('more' in asked) { return this.said(); }
     if ('follow' in asked) { return this.follow(asked.follow); }
