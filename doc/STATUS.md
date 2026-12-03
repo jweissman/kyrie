@@ -74,6 +74,9 @@ Two registers and a record ([architecture/registers.md](architecture/registers.m
 - **the buglist:** defects only, in [architecture/bugs.md](architecture/bugs.md);
 - **the record:** the closed rows.
 
+The work runs in week-long sprints on the two active directions (DIRECTION.md); the current one is
+[the sprint of 3–10 December](architecture/mission-22-beta/sprint-2026-12-03.md).
+
 The generated views say what is current:
 - `bun scripts/planning-views.ts`: the registers, the slice's P0/P1 gate, and the active queue;
 - `bun scripts/haystack.ts verify` (first in check:fast): every met scenario's proof found, every ratchet held;
