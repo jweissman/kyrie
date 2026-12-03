@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: Static Shock strikes the one aimed at, then leaps one and a foe each two levels, never twice
+    Spec: test/features/conflict/the-storm-leaps.pin.test.ts
+    In: Conflict › The storm leaps
+    Test: Static Shock strikes the one aimed at, then leaps one and a foe each two levels, never twice
+
+  Scenario: a diviner begins knowing Minor Foretelling
+    Spec: test/features/character/a-diviners-cantrip.pin.test.ts
+    In: Character › A diviner's cantrip
+    Test: a diviner begins knowing Minor Foretelling
+
   Scenario: a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
     Wanted: a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
     Toward: test/features/conflict/combat-and-stakes.pin.test.ts (Conflict › Spells and abilities with mechanics and

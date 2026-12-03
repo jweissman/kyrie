@@ -27,7 +27,7 @@ const cast = (level: number, foes: number) => {
 };
 const struck = (events: CombatEvent[]) => events.flatMap(e => e.type === 'damage' && e.damageType === 'electric' ? [e.target] : []);
 
-describe('the storm leaps', () => {
+describe('Conflict › The storm leaps', () => {
   it('four lightning spells are executable, each with its chain', () => {
     for (const id of ['static_shock', 'shock_pulse', 'bolt', 'electric_arc']) {
       expect(table[id]!.unsupported).toBeUndefined();

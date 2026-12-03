@@ -16,7 +16,7 @@ const spells = (abilities as { abilities: Record<string, Entry> }).abilities;
 type Status = Entry & { modifiers: Record<string, unknown> };
 const statuses = (conditions as { conditions: Record<string, Status> }).conditions;
 
-describe('a diviner\'s cantrip', () => {
+describe('Character › A diviner\'s cantrip', () => {
   it('the foretellings, Divine Power and Chant are executable; focus keeps all it does but the slots', () => {
     for (const id of ['minor_foretelling', 'foretelling', 'greater_augury', 'foresight', 'divine_power', 'chant']) {
       expect([id, spells[id]!.unsupported]).toEqual([id, undefined]);

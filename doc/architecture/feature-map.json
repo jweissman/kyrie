@@ -214,6 +214,7 @@
        "feature": "fight",
        "pins": [
         "Conflict › Fights that cost",
+        "Conflict › Out of reach",
         "Conflict › Combat with outcomes, costs and consequences",
         "Conflict › Fights foretold",
         "Conflict › Small fights said truly and settled quickly",
@@ -232,6 +233,8 @@
        "feature": "spells",
        "pins": [
         "Conflict › Spells and abilities with mechanics and words",
+        "Conflict › The storm leaps",
+        "Character › A diviner's cantrip",
         "World › Reading by art",
         "World › Fire meets things",
         "World › The spell foreseen"
@@ -2138,6 +2141,7 @@
        "feature": "creation",
        "pins": [
         "Character › Creation with meaningful differentiation",
+        "Character › Lineage gifts that do what they say",
         "three callings in the laboratory",
         "Interface › Creation behind its curtain",
         "Character › Ancestries as cards beside the menu, each a page of the book",

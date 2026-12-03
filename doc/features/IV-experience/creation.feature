@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Character creation
 
+  Scenario: a human, a lizardfolk and a birdfolk learn a tenth more from the same deed; a dwarf does not
+    Spec: test/features/character/lineage-gifts.pin.test.ts
+    In: Character › Lineage gifts that do what they say
+    Test: a human, a lizardfolk and a birdfolk learn a tenth more from the same deed; a dwarf does not
+
+  Scenario: a catfolk throws a natural 1 again, once, and its odds of landing a blow say so
+    Spec: test/features/character/lineage-gifts.pin.test.ts
+    In: Character › Lineage gifts that do what they say
+    Test: a catfolk throws a natural 1 again, once, and its odds of landing a blow say so
+
   Scenario: hints the emblems as the calling's instrument, on the folio, every calling by its picture, all at once
     Spec: test/features/character/calling-instrument.pin.test.ts
     In: Character › The calling as an instrument

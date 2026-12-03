@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Fights that cost
 
+  Scenario: in a fight, no blow is offered at the warded one
+    Spec: test/features/conflict/out-of-reach.pin.test.ts
+    In: Conflict › Out of reach
+    Test: in a fight, no blow is offered at the warded one
+
   Scenario: meets a fight on the golden walk, and it costs the company something past its first round
     Spec: test/features/conflict/fights-cost.pin.test.ts
     In: Conflict › Fights that cost

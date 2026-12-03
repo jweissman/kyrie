@@ -245,7 +245,11 @@ export class CharacterSheets {
     const more = r.filter(([, v]) => v < 0).map(([k]) => this.harm(k));
     return [...less.length ? [{ label: 'Hurt less by', value: this.list(less.sort()) }] : [],
       ...m.immune?.length ? [{ label: 'Not hurt by', value: this.list([...m.immune].sort()) }] : [],
-      ...more.length ? [{ label: 'Hurt more by', value: this.list(more.sort()) }] : []];
+      ...more.length ? [{ label: 'Hurt more by', value: this.list(more.sort()) }] : [],
+      // What their spells are harder to resist by (a focus, an amulet), and being out of reach (invulnerable): the
+      // sheet census found both nowhere on the sheet.
+      ...m.bonusSpellDC ? [{ label: 'Spells resisted', value: `${this.signed(m.bonusSpellDC)} to resist` }] : [],
+      ...m.untargetable ? [{ label: 'Out of reach', value: 'nothing can be aimed at them' }] : []];
   }
   private static harm(kind: string): string { return kind === 'all' ? 'every kind of harm' : kind; }
   // The saves, by the quality each rests on: the die, and the quality's modifier and the member's level added; and

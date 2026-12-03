@@ -116,7 +116,8 @@ export class SheetCensus {
     'Strikes with': /^(weapon|score:strength|score:dexterity|mod:bonusDamage|mod:bonusMeleeDamage)$/, 'To land a blow': /^(toHit|level)$/, Armour: /^ac$/,
     'To be struck': /^ac$/, 'Hit points': /^(hp|maxHp)$/, Drained: /^level$/,
     'Each level adds': /^(hitDie|score:constitution)$/, 'To act first': /^initiative$/,
-    'Hurt less by': /^mod:resistances$/, 'Hurt more by': /^mod:resistances$/, 'Not hurt by': /^mod:immune$/ };
+    'Hurt less by': /^mod:resistances$/, 'Hurt more by': /^mod:resistances$/, 'Not hurt by': /^mod:immune$/,
+    'Spells resisted': /^mod:bonusSpellDC$/, 'Out of reach': /^mod:untargetable$/ };
   private static plus(c: Creature, more: Partial<Creature>): Creature { return { ...c, ...more }; }
   // A thing worn or wielded in place of what was in its slot.
   private static wear(c: Creature, id: string): Creature {
