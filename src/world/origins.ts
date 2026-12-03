@@ -155,7 +155,7 @@ export class Origins {
   }
   // A life begun outside the reference game's country is sent across the hex (the drover's ruts, the makers' works,
   // the next town), where no way is drawn while no map is carried (the owner, 2 December: "openings stay in the hex
-  // ... you could visit a surveyor"): its town's surveyor is known to it from the first, said where it begins, so that
+  // ... you could visit a surveyor"): its town's surveyor's stair is in plain sight, said where it begins, so that
   // its first step is within the hex, to the map that reaches the rest (MapEarned). Not for a life that carries a map.
   private static surveyed(o: OriginManifest, bound: Bound, region: Region): string[] {
     if (ReferenceSettlement.of(region) || o.gear?.some(g => Earned.maps.has(g))) { return []; }

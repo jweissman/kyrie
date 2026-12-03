@@ -11,10 +11,10 @@ const rows = (...commands: string[]) => ({ question: { place: { rows: commands.m
   ({ id: command, label: command, command })) } } }) as unknown as Frame;
 
 describe('the health walk', () => {
-  it('takes a journey for an act, as the page does, and no view, turn of the focus or aim', () => {
+  it('takes a journey for an act, as the page does, and no view, turn of the focus (a talk begun) or aim', () => {
     const shop = rows('travel:region__s1_shrine', 'travel:region__s1_taproom', 'focus:page:1', 'view:character');
     expect(HealthWalk.acts(shop)).toEqual(['travel:region__s1_shrine', 'travel:region__s1_taproom']);
-    expect(HealthWalk.acts(rows('focus:page:1', 'follow:t1', 'view:map'))).toEqual([]);
+    expect(HealthWalk.acts(rows('focus:page:1', 'follow:t1', 'view:map', 'talk_to(region__s1_traveller)'))).toEqual([]);
   });
   it('asks the engine for a row as the page asks it', () => {
     expect(MenuModel.request('travel:x')).toEqual({ kind: 'travel', destination: 'x' });

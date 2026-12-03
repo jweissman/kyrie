@@ -40,9 +40,12 @@ export class HealthWalk {
     return frame;
   }
   // The rows of the place's question that do something in the world: not a view, a turn of its focus (a page of
-  // it, a person), nor an aim followed.
+  // it, a person: a talk begun, whose question is the talk's, not the place's), nor an aim followed. Finnan given
+  // something to tell (the map by his door, OR-7282) had put a talk where the walk's second act fell, and it had
+  // stopped there.
   static acts(frame: Frame): string[] {
-    return (frame.question?.place?.rows ?? []).flatMap(r => r.command && !/^(view:|focus:|follow:)/.test(r.command)
+    return (frame.question?.place?.rows ?? []).flatMap(r => r.command
+      && !/^(view:|focus:|follow:|talk_to\()/.test(r.command)
       ? [r.command] : []);
   }
   static next(frame: Frame, i: number): string | undefined {

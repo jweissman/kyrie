@@ -110,8 +110,10 @@ describe('a journey told leg by leg from its receipts', () => {
     const stops = new Set<string>();
     let [a, b] = [whole.frame, told.frame];
     for (let n = 0; n < 45 && a.screen.running; n++) {
+      // Nor the wanderer's own town's surveyor's loft (OR-7282), a place within the hex the life begins in, which had
+      // moved which place every thirteenth was as the ways in had.
       const offered = [...a.screen.roads ?? [], ...a.screen.destinations ?? [], ...a.screen.mapped ?? []]
-        .filter(p => !p.id.startsWith('region__gate_'));
+        .filter(p => !p.id.startsWith('region__gate_') && p.id !== 'origin__survey');
       const to = a.bound?.id ?? offered[(n * 13) % Math.max(1, offered.length)]?.id;
       if (!to) { break; }
       a = await whole.host.handle({ kind: 'travel', destination: to }) as Frame;

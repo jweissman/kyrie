@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 484,
+    "kyr": 483,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 422,
+      "kyr": 421,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -16076,13 +16076,6 @@
   {
    "id": "rule:belongings.copy_map",
    "title": "copy map",
-   "status": "kyr",
-   "book": "dmg",
-   "section": "world-rules/rules-belongings"
-  },
-  {
-   "id": "rule:belongings.drawn_map",
-   "title": "drawn_map",
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-belongings"

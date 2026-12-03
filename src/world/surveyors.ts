@@ -13,7 +13,8 @@ import type { Region, Settlement } from './region-writer';
 // this binds it.
 // In the reference game's first town they are sought (the map pinned up in Trader 2's house, asked after: the first
 // town's jobs are uncovered by investigation); for a life whose reason lies across the hex, written with its origin in
-// the town it begins in, the life knows them from the first (told), so that its first step is within the hex.
+// the town it begins in, their stair is in plain sight and said where it begins (told), so that its first step is
+// within the hex.
 export class Surveyors {
   static readonly template = KyrTemplates.parse(text);
   // Their name and pronoun, drawn by the town's key as its people's names are (FamilyNames).
@@ -40,7 +41,7 @@ export class Surveyors {
   // A life's origin module, in the town it begins in: the loft (its ids the module's own, within the town; the town
   // and its heart imported) and the surveyor known from the first, said where it begins.
   static told(region: Region, s: Settlement): string[] {
-    const values = this.values(region, s, { loft: 'survey', who: 'mapmaker', known: 'mapmaker_known',
+    const values = this.values(region, s, { loft: 'survey', who: 'mapmaker', known: '',
       green: 'surveygreen', within: ' within surveytown' });
     return KyrTemplates.declared([...this.section('surveyor_imported'), ...this.section('surveyor_loft'),
       ...this.section('surveyor_told')], values, 'surveyor');

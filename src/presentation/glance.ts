@@ -46,8 +46,7 @@ export class Glance {
       : recall.been(here) || telling.known ? 'return' : 'first';
     const lines = GlanceLines.of(campaign, screen, { ...telling, arrival, recall, changes: told?.event.changes }),
       scene = Attending.place(SceneModel.build(screen)), sensed = Perception.sensed(campaign, screen);
-    const life = lines.lived;
-    const reading = this.reading(campaign, screen, { recall, life, pointed: lines.pointed, sensed, told });
+    const reading = this.reading(campaign, screen, { recall, life: lines.lived, pointed: lines.pointed, sensed, told });
     const s: Situation = { threat: scene.subjects.some(x => SceneModel.threat(x)), warned: !!screen.warned,
       dark: !!screen.dark, settled: reading.needs.settled, open: reading.needs.open,
       down: screen.party.some(m => m.hp <= 0), dying: AimCare.dying(campaign, screen),
@@ -57,8 +56,9 @@ export class Glance {
     // Never the page's lead itself, and never leaving the four with nothing (the stair's foot gone back down to).
     // And what was done here with nothing new to give is spent: drawn grey, never in the four (Spent, OR-6700).
     // And never a row no client draws: a way across the hex with no map carried (DoableJourneys.undrawn, OR-7280).
+    const afforded = Affordances.of(scene, screen, reading);
     const cands = Spent.mark(campaign, screen, { idle: reading.idle, aimed: !!s.aimed }, LedUnchosen.hold(campaign,
-      LedAgain.hold(campaign, here, DoableJourneys.drawn(screen, Affordances.of(scene, screen, reading))), s,
+      LedAgain.hold(campaign, here, DoableJourneys.drawn(screen, afforded)), s,
       c => Promotion.pick(Charge.acts(LedUnchosen.led4(c), screen, Charge.stands(arrival, campaign)), s)[0]?.choice));
     // At the opening the four are the charge's (see Charge); the place's lenses and ways hold the rest as ever.
     const helped = !!reading.help && cands.some(x => x.whys.includes('help'));
@@ -70,7 +70,7 @@ export class Glance {
     const leadable = LedUnchosen.led4(led);
     const { acts: picked, continuance } = AimContinuity.of(campaign, screen, { acts: Promotion.pick(leadable, s),
       cands: led.filter(c => !c.held), s, ...helped ? { help: reading.help } : {},
-      ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
+      ...aside ? { aside: aside.said } : {}, ...out ? { out } : {}, across: DoableJourneys.across(screen, afforded) });
     // Nothing led at all, everything here gone round (OR-417): the way toward the town, where the next true lead is.
     const on = picked.length ? picked
       : AimContinuity.townward(campaign, { acts: picked, cands: led.filter(c => !c.held), ...out ? { out } : {} });

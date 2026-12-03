@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { HonestPlayer } from './support/honest-player';
+import { ModuleWriter } from 'kyr-lang';
 
 // A riddle on the way the aim goes (Redkeep's speaking door, iscoed), followed as the page leads it (OR-192): the gold
 // rests on the look at the door, and within it on the next safe try not yet made, push, then listen, then none, for
@@ -10,7 +11,12 @@ import { HonestPlayer } from './support/honest-player';
 describe('a riddle on the way, as the gold leads it', () => {
   it('moves the gold off each try once made, and the gold-follower goes in past the door', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
-    const s = journey.session, p = new HonestPlayer(s), within: string[][] = [];
+    const s = journey.session, within: string[][] = [];
+    // A map of the land carried (the earned stage's, as a surveyor's, a library's or the third level's would give it):
+    // Redkeep lies across the hex from where the life begins, and no way across is drawn without one (OR-7282).
+    s.campaign.commitWorld(s.campaign.world.apply([{ kind: 'assert',
+      call: ModuleWriter.call('earned', s.campaign.playerActor ?? 'party', 'the_map') }]));
+    const p = new HonestPlayer(s);
     for (let i = 0; i < 30 && s.campaign.world.one('at', 'party') !== 'region__w5_bailey'; i++) {
       const lead = p.glanced.glance.acts[0];
       if (lead?.choice === 'exit:region__w5_gate/0:Look at the speaking door') {

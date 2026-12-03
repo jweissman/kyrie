@@ -67,7 +67,10 @@ describe('a way drawn on the map', () => {
       expect(went).toEqual(d.stops!);
       const after = { screen: Charted.screen(s.campaign), travel: { legs: went.map(id => ({ id })) } } as
         unknown as Frame;
-      expect(JourneyCourse.of(before, after)).toEqual(JourneyCourse.planned(before.screen, d.id));
+      // A journey within the hex (up the surveyor's stair in the town, OR-7282) draws no course of hexes walked: the
+      // way drawn before it is the one hex it stays in.
+      const walked = JourneyCourse.of(before, after), drawn = JourneyCourse.planned(before.screen, d.id);
+      expect(walked ?? [before.screen.region!.land!.here!]).toEqual(drawn!);
     }
     expect(arrived).toBeGreaterThan(0);
   }, 400000);

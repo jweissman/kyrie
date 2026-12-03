@@ -608,7 +608,7 @@ Also kept, without comment: wearing, forSale, soldBy, wearable, consumable, canT
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 1 | 34 | 12 | 9 | 12 | 26 |
+| 1 | 34 | 12 | 9 | 11 | 26 |
 
 #### relieves
 
@@ -1160,7 +1160,7 @@ A lesson, for the proof of what the student has done (experience) and, where the
 
 *Kyr · relation(group); relation(group)* · `rule:belongings.mapHad`
 
-The map of the land, earned by an ordinary act (the owner, 2 December: "you could earn a map quickly hopefully: l. 3 should probably just come with one, or you could visit a surveyor, or a library"). Each puts a map of the land in the company's hands, and a map carried is what earns the world map (Earned; CreatureFacts): a way across the hex is the map's alone. mapHad: the company has had one so, and is not given another.
+The map of the land, earned by an ordinary act (the owner, 2 December: "you could earn a map quickly hopefully: l. 3 should probably just come with one, or you could visit a surveyor, or a library"). Each here puts a map of the land in the company's hands, and a map carried is what earns the world map (Earned; CreatureFacts): a way across the hex is the map's alone. mapHad: the company has had one so, and is not given another. The third level's is known by the company's own walking (Earned.drawn), no rule of the world's asked every time someone joins. Neither act is for a company that has the map already, however it came by it (and so neither is asked again as it moves about).
 
 #### buy survey
 
@@ -1174,7 +1174,7 @@ Bought of one who draws them (the first town's surveyor: src/world/surveyors.ts)
 
 A map of the land round about, its roads and landmarks, drawn by one who walks them: five coin.
 
-> Needs: able(actor); company(actor); at(actor, site); able(maker); at(maker, site); drawsMaps(maker); distinct(actor, maker); quantity(actor, gold) >= 5; not (mapHad(actor))
+> Needs: not (earned(actor, the_map)); not (mapHad(actor)); able(actor); company(actor); at(actor, site); able(maker); at(maker, site); drawsMaps(maker); distinct(actor, maker); quantity(actor, gold) >= 5
 
 > Then: Decrease quantity(actor, gold) by 5. Increase quantity(maker, gold) by 5. Assert handed(map, actor). Assert mapHad(actor).
 
@@ -1190,19 +1190,9 @@ Copied out where books are kept (a library: what has stood in one has the encycl
 
 The country's roads and landmarks, traced from the map kept among the books.
 
-> Needs: able(actor); company(actor); at(actor, site); library(site); not (benighted(actor)); not (mapHad(actor))
+> Needs: not (earned(actor, the_map)); not (mapHad(actor)); able(actor); company(actor); at(actor, site); library(site); not (benighted(actor))
 
 > Then: Assert handed(map, actor). Assert mapHad(actor).
-
-#### drawn_map
-
-*Kyr · rule* · `rule:belongings.drawn_map`
-
-Drawn by one's own hand, once any of the company has come to the third level: by then they have walked and been told enough of the country round about to set it down (knowledge is the character's: the reference game's ruling). Said by the map coming into the company's hands (Consequences.hand), not by words of its own, so that it breaks off no wait or rest it falls in.
-
-> When: company(?c); memberOf(?m, ?c); levelOf(?m) >= 3; not (mapHad(?c)); not (holding(?c, map))
-
-> Then: Assert handed(map, ?c). Assert mapHad(?c).
 
 ### Standing with people, and what each of them values
 
@@ -1792,7 +1782,7 @@ The kind of work the company has done (its backgrounds' families): what those wh
 
 *Kyr · kind; relation(group, surface)* · `rule:world_core.surface`
 
-What of the game's own surfaces the company has earned (compactification, the owner, 26 November: "surfaces are earned"): each lens, the map, the encyclopedia and the journal, shown to every client once earned and kept after. The engine writes it (CreatureFacts), never a module, and only by a find (the owner's playtest of 27 November: level alone earns nothing): the map once one of the company carries a map of the land; the encyclopedia once it has stood in a library; the journal once one of it has done the work of learning (a scholar, a scribe). No find grants a lens yet, so none is earned.
+What of the game's own surfaces the company has earned (compactification, the owner, 26 November: "surfaces are earned"): each lens, the map, the encyclopedia and the journal, shown to every client once earned and kept after. The engine writes it (CreatureFacts), never a module, and only by a find (the owner's playtest of 27 November: level alone earns nothing): the map once one of the company carries a map of the land, or has come to the third level (the owner, 2 December: "l. 3 should probably just come with one"); the encyclopedia once it has stood in a library; the journal once one of it has done the work of learning (a scholar, a scribe). No find grants a lens yet, so none is earned.
 
 #### library
 

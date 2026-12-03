@@ -7,11 +7,10 @@ import { CompanySenses } from './company-senses';
 // The acts that earn the map of the land (the owner, 2 December: "you could earn a map quickly hopefully — l. 3 should
 // probably just come with one, or you could visit a surveyor, or a library etc."), each an ordinary act whose
 // consequence is a map carried, which is what earns the world map (Earned, CreatureFacts): one bought of a surveyor
-// (data/rules/belongings.kyr's buy_survey; Surveyors places them), or the country's map
-// copied out at a library (copy_map). The third, a level's own (drawn_map), is no act. Where the aim's step lies across
-// the hex and no map is carried (KnownWays.across), the act here that earns one is the step, else the first known way
-// toward where one is earned (AimContinuity.mapless): the opening re-pointed within the hex, to the map that reaches
-// the rest.
+// (data/rules/belongings.kyr's buy_survey; Surveyors places them), or the country's map copied out at a library
+// (copy_map). The third, a level's own (Earned.drawn), is no act. Where the aim's step lies across the hex and no map
+// is carried (KnownWays.across), the act here that earns one is the step, else the first known way toward where one is
+// earned (AimContinuity.mapless): the opening re-pointed within the hex, to the map that reaches the rest.
 export class MapEarned {
   static readonly acts: readonly string[] = ['buy_survey', 'copy_map'];
   static earns(command?: string): boolean {

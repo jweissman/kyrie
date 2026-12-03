@@ -20,6 +20,7 @@ import { Shut } from './shut';
 import { Unread } from './unread';
 import { AimMeans } from './aim-means';
 import { CompanyRecall } from './company-recall';
+import { CompanySenses } from './company-senses';
 import { AimDemand } from './aim-demand';
 import { AimCare } from './aim-care';
 import { CompanyBed } from './company-bed';
@@ -42,8 +43,10 @@ export type Continuance = { kind: 'step' | 'gilded' | 'led'; witness: string; sa
 
 // What was led with, what could be, and, where the aim's fight would end the one who goes alone, who to take along.
 // out: the ways out of what the aim is about (Threshold.leaving), each a retreat.
+// across: a row the aims went by lay across the hex with no map carried, and no client draws it (DoableJourneys.across,
+// read before such rows are let go).
 type Led = { acts: Promoted[]; cands: Candidate[]; s: Situation; help?: { who: string; at: string }; aside?: string;
-  out?: Set<string> };
+  out?: Set<string>; across?: boolean };
 
 export class AimContinuity {
   static readonly grave = ['grave', 'fight', 'trap', 'one-way'];
@@ -109,7 +112,8 @@ export class AimContinuity {
     if (!acting.length && reached.length) { return { acts, continuance: { kind: 'frontier', said: this.dark } }; }
     const safe = acting.find(c => !c.marks.some(m => this.grave.includes(m.kind)));
     // Nothing here acts on it, its next step across the hex, the map's, which no client draws without one (OR-7280).
-    if (!safe && KnownWays.across(campaign, screen, lead.next)) { return this.mapless(campaign, screen, acts, cands); }
+    const across = at.across || this.across(campaign, screen, lead);
+    if (!safe && across) { return this.mapless(campaign, screen, acts, cands); }
     if (safe) {
       const gilded = Promotion.gild(safe), rest = acts.filter(a => a.choice !== safe.choice);
       const kept = Promotion.continued([gilded, ...rest].slice(0, Promotion.all));
@@ -183,7 +187,7 @@ export class AimContinuity {
     const bed = at.s.down ? this.bed(campaign, screen, cands) : undefined;
     const care = stand ?? AimCare.of(campaign, screen, { cands, ...bed ? { bed } : {} });
     // And where the map is earned, the aim's step lying across the hex: earning it (MapEarned, OR-7280).
-    const map = KnownWays.across(campaign, screen, at.lead.next) ? MapEarned.here(campaign, cands) : undefined;
+    const map = at.across || this.across(campaign, screen, at.lead) ? MapEarned.here(campaign, cands) : undefined;
     return (care && this.interim(at.acts, care)) ?? this.early(campaign, at) ?? this.lightward(campaign, screen, at)
       ?? (demand?.continuance.kind === 'gilded' ? demand : undefined) ?? (map && this.mapped(at.acts, map));
   }
@@ -200,6 +204,16 @@ export class AimContinuity {
   // the walkers walked). Where an act here earns the map (MapEarned: the surveyor's, a library's), that is the step,
   // gold; else what stands is said.
   static readonly unmapped = 'That lies across the country, and you carry no map of the land to find the way by.';
+  // Whether the aim's next step lies across the hex with no map carried (KnownWays.across): someone it names (the
+  // debt's innkeeper) where the company knows them to be (CompanyRecall.whereabouts), else where the aim's words say
+  // they are found (CompanySenses.toldAt), never the world's truth; or where its author says it is gone to by
+  // (AimLeading.route: the debt's inn, in the town the life began in).
+  private static across(campaign: Campaign, screen: Screen, lead: AimLead): boolean {
+    const aim = Undertakings.held(campaign).find(o => o.id === lead.aim);
+    const next = lead.next.map(id => CompanyRecall.whereabouts(campaign, screen, id)
+      ?? (aim && CompanySenses.toldAt(campaign, aim, id)) ?? id);
+    return KnownWays.across(campaign, screen, [...next, ...AimLeading.route(campaign, screen)?.next ?? []]);
+  }
   private static mapless(campaign: Campaign, screen: Screen, acts: Promoted[], cands: Candidate[]):
     { acts: Promoted[]; continuance: Continuance } {
     const earn = MapEarned.way(campaign, screen, cands, to => this.nearest(campaign, screen, to));

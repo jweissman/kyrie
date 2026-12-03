@@ -160,10 +160,10 @@ Feature: Wayfinding and bearings
     In: the map of the land
     Test: is copied out where books are kept, once
 
-  Scenario: is drawn by the company's own hand at the third level, and not before
+  Scenario: is known by the company's own walking at the third level, and not before
     Spec: test/small/map-earned.test.ts
     In: the map of the land
-    Test: is drawn by the company's own hand at the third level, and not before
+    Test: is known by the company's own walking at the third level, and not before
 
   @OR-7284 @P2 @requirement
   Scenario: The first town's surveyor found by play, and the map bought, on the reference seed

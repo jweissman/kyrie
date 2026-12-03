@@ -26,6 +26,10 @@ export class Earned {
   // The end of act I (the owner, 26 November: act II, "level 4-6 at least"): every lens once any of the company
   // reaches it.
   static readonly act = 4;
+  // The map of the land, known by the company's own walking once any of it reaches the third level (the owner, 2
+  // December: "l. 3 should probably just come with one"): by then it has walked and been told enough of the country
+  // round about to find its way across it, as a map carried does (knowledge is the character's).
+  static readonly drawn = 3;
   // The lens a perk grants (data/catalog/traits.json's perks, by the Atlas's tones: OR-1243, OR-1880): the blue keen
   // eye the look lens and the search, the green haggler's the people it trades with.
   static readonly perks: Readonly<Record<string, readonly Lens[]>> = { keen_eyed: ['lens_look', 'lens_search'],
@@ -34,7 +38,7 @@ export class Earned {
   static now(world: World, company: string, at: Earning): Surface[] {
     const lenses = (at.level ?? 0) >= Earned.act ? Earned.lenses
       : Earned.lenses.filter(l => (at.perks ?? []).some(p => Earned.perks[p]?.includes(l)));
-    return [...lenses, ...at.mapped ? ['the_map' as const] : [], ...at.learning ? ['the_journal' as const] : [],
+    return [...lenses, ...at.mapped || (at.level ?? 0) >= Earned.drawn ? ['the_map' as const] : [], ...at.learning ? ['the_journal' as const] : [],
       ...Earned.library(world, company) ? ['the_encyclopedia' as const] : []];
   }
   // Whether the company stands in a library, or has stood in one.

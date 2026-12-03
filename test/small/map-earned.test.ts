@@ -5,9 +5,10 @@ import { PlayerView } from '../../src/presentation/player-view';
 
 // The map of the land earned early, by an ordinary act whose consequence the world keeps (the owner, 2 December:
 // "openings stay in the hex ... But you could earn a map quickly hopefully — l. 3 should probably just come with one,
-// or you could visit a surveyor, or a library etc."; OR-7281): a map bought of one who draws them, one copied out where
-// books are kept, and one drawn by the company's own hand once any of it reaches the third level. Each puts a map of
-// the land in the company's hands (and so earns the world map: Earned), and each is had once (mapHad).
+// or you could visit a surveyor, or a library etc."; OR-7281): a map bought of one who draws them, and one copied out
+// where books are kept, each putting a map of the land in the company's hands (and so earning the world map: Earned),
+// each had once (mapHad); and the country known by the company's own walking once any of it reaches the third level
+// (Earned.drawn), as the lenses are at the fourth, with no rule of the world's asked every time someone joins.
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'care'], ...options });
 const town = `
   Place green "the green" is room at 0, 0 outdoors.
@@ -44,14 +45,14 @@ describe('the map of the land', () => {
     expect({ maps: maps(t), earned: earned(t) }).toEqual({ maps: 1, earned: true });
     expect(act(t, /^copy_map\(/)).toBeUndefined();
   });
-  it('is drawn by the company\'s own hand at the third level, and not before', async () => {
+  it('is known by the company\'s own walking at the third level, and not before', async () => {
     const second = await start(town, warrior(2));
     await second.perform('wait');
     expect({ maps: maps(second), earned: earned(second) }).toEqual({ maps: 0, earned: false });
     const third = await start(town, warrior(3));
     await third.perform('wait');
-    expect({ maps: maps(third), earned: earned(third) }).toEqual({ maps: 1, earned: true });
+    expect(earned(third)).toBe(true);
     await third.perform('wait');
-    expect(maps(third)).toBe(1);
+    expect(earned(third)).toBe(true);
   });
 });

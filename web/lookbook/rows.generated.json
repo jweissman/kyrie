@@ -9281,39 +9281,6 @@
         ]
        }
       ]
-     },
-     {
-      "id": "map_given1",
-      "name": "a map of the district",
-      "kind": "map",
-      "description": "A hand-drawn map of the local roads and landmarks.",
-      "plate": {
-       "src": "paintings/gear/map.webp",
-       "large": "paintings/large/gear/map.webp",
-       "focus": 30,
-       "across": 50
-      },
-      "owner": "t__party_1",
-      "ownerName": "Wenna",
-      "equipped": false,
-      "stow": "carried",
-      "acts": [
-       {
-        "key": "0:Set down here",
-        "label": "Set down here",
-        "command": "put_item(map_given1)",
-        "does": "put_item",
-        "targets": [
-         "map_given1",
-         "t__member_party_1"
-        ],
-        "minutes": 1,
-        "bound": [
-         "a map of the district",
-         "Wenna"
-        ]
-       }
-      ]
      }
     ],
     "camp": [
@@ -9484,8 +9451,7 @@
      "placeName": "the green",
      "said": "Talk to Wenna",
      "lines": [
-      "Wenna lets you speak first, as is plainly her due.",
-      "Wenna takes a map of the district."
+      "Wenna lets you speak first, as is plainly her due."
      ],
      "notes": [],
      "tone": "act",
@@ -9514,10 +9480,6 @@
       {
        "text": "Wenna lets you speak first, as is plainly her due.",
        "kind": "telling"
-      },
-      {
-       "text": "You take a map of the district.",
-       "kind": "event"
       }
      ],
      "notes": [],
@@ -9809,15 +9771,6 @@
         "choice": "put_item(t__party_1__candle)",
         "command": "put_item(t__party_1__candle)",
         "label": "Set down a candle",
-        "type": "other",
-        "aspects": [],
-        "whys": [],
-        "marks": []
-       },
-       {
-        "choice": "put_item(map_given1)",
-        "command": "put_item(map_given1)",
-        "label": "Set down a map of the district",
         "type": "other",
         "aspects": [],
         "whys": [],
@@ -10118,12 +10071,7 @@
      },
      "after": {
       "attempt": "Talk to Wenna",
-      "result": "Wenna takes a map of the district.",
-      "changed": [],
-      "next": {
-       "command": "put_item(map_given1)",
-       "label": "Set down a map of the district"
-      }
+      "changed": []
      },
      "rail": {
       "fold": "folded",
@@ -10187,7 +10135,6 @@
       "put_item(t__party_1__torch)": [],
       "put_item(t__party_1__pole)": [],
       "put_item(t__party_1__candle)": [],
-      "put_item(map_given1)": [],
       "subject:t__well": [
        {
         "aspect": "exploration",
@@ -10226,9 +10173,7 @@
     {
      "at": "Day 1, 8:00 a.m.",
      "text": "Talk to Wenna",
-     "detail": [
-      "Wenna takes a map of the district."
-     ]
+     "detail": []
     }
    ],
    "transcript": {
@@ -10242,7 +10187,7 @@
      },
      {
       "command": "talk_to(t__wenna)",
-      "digest": "337.60.pugg00.rnb8tf.0.jbmfc5"
+      "digest": "334.60.1jmgoal.1t0ye0j.0.jbmfc5"
      }
     ],
     "complete": true
@@ -10334,11 +10279,6 @@
       {
        "kind": "telling",
        "text": "Wenna lets you speak first, as is plainly her due.",
-       "turn": 0
-      },
-      {
-       "kind": "event",
-       "text": "You take a map of the district.",
        "turn": 0
       }
      ],
@@ -10805,18 +10745,6 @@
         "witnesses": [
          {
           "id": "put_item(t__party_1__candle)",
-          "aspects": [],
-          "kind": "direct"
-         }
-        ]
-       }
-      ],
-      "put_item(map_given1)": [
-       {
-        "id": "put_item(map_given1)",
-        "witnesses": [
-         {
-          "id": "put_item(map_given1)",
           "aspects": [],
           "kind": "direct"
          }
@@ -12359,10 +12287,6 @@
       [
        "put_item(t__party_1__candle)",
        "Set down a candle"
-      ],
-      [
-       "put_item(map_given1)",
-       "Set down a map of the district"
       ]
      ],
      "sheets": {
@@ -12518,26 +12442,6 @@
             "does": "put_item",
             "targets": [
              "t__party_1__candle",
-             "t__member_party_1"
-            ]
-           }
-          ]
-         },
-         {
-          "id": "map_given1",
-          "label": "A map of the district",
-          "tone": "item",
-          "about": "A hand-drawn map of the local roads and landmarks.",
-          "children": [
-           {
-            "id": "map_given1/0:Set down here",
-            "label": "Set down here",
-            "tone": "item",
-            "command": "put_item(map_given1)",
-            "minutes": 1,
-            "does": "put_item",
-            "targets": [
-             "map_given1",
              "t__member_party_1"
             ]
            }
@@ -12760,38 +12664,6 @@
          "t__party_1__candle",
          "t__member_party_1"
         ]
-       },
-       {
-        "id": "map_given1",
-        "label": "A map of the district",
-        "tone": "item",
-        "about": "A hand-drawn map of the local roads and landmarks.",
-        "children": [
-         {
-          "id": "map_given1/0:Set down here",
-          "label": "Set down here",
-          "tone": "item",
-          "command": "put_item(map_given1)",
-          "minutes": 1,
-          "does": "put_item",
-          "targets": [
-           "map_given1",
-           "t__member_party_1"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "map_given1/0:Set down here",
-        "label": "Set down here",
-        "tone": "item",
-        "command": "put_item(map_given1)",
-        "minutes": 1,
-        "does": "put_item",
-        "targets": [
-         "map_given1",
-         "t__member_party_1"
-        ]
        }
       ],
       "within": [
@@ -12820,10 +12692,6 @@
        ],
        [
         "t__party_1__candle"
-       ],
-       [],
-       [
-        "map_given1"
        ]
       ]
      },
@@ -12966,26 +12834,6 @@
              "does": "put_item",
              "targets": [
               "t__party_1__candle",
-              "t__member_party_1"
-             ]
-            }
-           ]
-          },
-          {
-           "id": "map_given1",
-           "label": "A map of the district",
-           "tone": "item",
-           "about": "A hand-drawn map of the local roads and landmarks.",
-           "children": [
-            {
-             "id": "map_given1/0:Set down here",
-             "label": "Set down here",
-             "tone": "item",
-             "command": "put_item(map_given1)",
-             "minutes": 1,
-             "does": "put_item",
-             "targets": [
-              "map_given1",
               "t__member_party_1"
              ]
             }
@@ -13208,38 +13056,6 @@
           "t__party_1__candle",
           "t__member_party_1"
          ]
-        },
-        {
-         "id": "map_given1",
-         "label": "A map of the district",
-         "tone": "item",
-         "about": "A hand-drawn map of the local roads and landmarks.",
-         "children": [
-          {
-           "id": "map_given1/0:Set down here",
-           "label": "Set down here",
-           "tone": "item",
-           "command": "put_item(map_given1)",
-           "minutes": 1,
-           "does": "put_item",
-           "targets": [
-            "map_given1",
-            "t__member_party_1"
-           ]
-          }
-         ]
-        },
-        {
-         "id": "map_given1/0:Set down here",
-         "label": "Set down here",
-         "tone": "item",
-         "command": "put_item(map_given1)",
-         "minutes": 1,
-         "does": "put_item",
-         "targets": [
-          "map_given1",
-          "t__member_party_1"
-         ]
         }
        ],
        "within": [
@@ -13268,10 +13084,6 @@
         ],
         [
          "t__party_1__candle"
-        ],
-        [],
-        [
-         "map_given1"
         ]
        ]
       }
@@ -14002,39 +13814,6 @@
         ]
        }
       ]
-     },
-     {
-      "id": "map_given1",
-      "name": "a map of the district",
-      "kind": "map",
-      "description": "A hand-drawn map of the local roads and landmarks.",
-      "plate": {
-       "src": "paintings/gear/map.webp",
-       "large": "paintings/large/gear/map.webp",
-       "focus": 30,
-       "across": 50
-      },
-      "owner": "t__party_1",
-      "ownerName": "Wenna",
-      "equipped": false,
-      "stow": "carried",
-      "acts": [
-       {
-        "key": "0:Set down here",
-        "label": "Set down here",
-        "command": "put_item(map_given1)",
-        "does": "put_item",
-        "targets": [
-         "map_given1",
-         "t__member_party_1"
-        ],
-        "minutes": 1,
-        "bound": [
-         "a map of the district",
-         "Wenna"
-        ]
-       }
-      ]
      }
     ],
     "camp": [
@@ -14205,8 +13984,7 @@
      "placeName": "the green",
      "said": "Talk to Wenna",
      "lines": [
-      "Wenna lets you speak first, as is plainly her due.",
-      "Wenna takes a map of the district."
+      "Wenna lets you speak first, as is plainly her due."
      ],
      "notes": [],
      "tone": "act",
@@ -14541,15 +14319,6 @@
         "choice": "put_item(t__party_1__candle)",
         "command": "put_item(t__party_1__candle)",
         "label": "Set down a candle",
-        "type": "other",
-        "aspects": [],
-        "whys": [],
-        "marks": []
-       },
-       {
-        "choice": "put_item(map_given1)",
-        "command": "put_item(map_given1)",
-        "label": "Set down a map of the district",
         "type": "other",
         "aspects": [],
         "whys": [],
@@ -14915,7 +14684,6 @@
       "put_item(t__party_1__torch)": [],
       "put_item(t__party_1__pole)": [],
       "put_item(t__party_1__candle)": [],
-      "put_item(map_given1)": [],
       "subject:t__well": [
        {
         "aspect": "exploration",
@@ -14954,9 +14722,7 @@
     {
      "at": "Day 1, 8:00 a.m.",
      "text": "Talk to Wenna",
-     "detail": [
-      "Wenna takes a map of the district."
-     ]
+     "detail": []
     },
     {
      "at": "Day 1, 8:00 a.m.",
@@ -14977,11 +14743,11 @@
      },
      {
       "command": "talk_to(t__wenna)",
-      "digest": "337.60.pugg00.rnb8tf.0.jbmfc5"
+      "digest": "334.60.1jmgoal.1t0ye0j.0.jbmfc5"
      },
      {
       "command": "t__road",
-      "digest": "337.60.pugg00.rnb8tf.0.jbmfc5"
+      "digest": "334.60.1jmgoal.1t0ye0j.0.jbmfc5"
      }
     ],
     "complete": true
@@ -15082,11 +14848,6 @@
       {
        "kind": "telling",
        "text": "Wenna lets you speak first, as is plainly her due.",
-       "turn": 0
-      },
-      {
-       "kind": "event",
-       "text": "You take a map of the district.",
        "turn": 0
       },
       {
@@ -15566,18 +15327,6 @@
         "witnesses": [
          {
           "id": "put_item(t__party_1__candle)",
-          "aspects": [],
-          "kind": "direct"
-         }
-        ]
-       }
-      ],
-      "put_item(map_given1)": [
-       {
-        "id": "put_item(map_given1)",
-        "witnesses": [
-         {
-          "id": "put_item(map_given1)",
           "aspects": [],
           "kind": "direct"
          }
@@ -17117,10 +16866,6 @@
       [
        "put_item(t__party_1__candle)",
        "Set down a candle"
-      ],
-      [
-       "put_item(map_given1)",
-       "Set down a map of the district"
       ]
      ],
      "sheets": {
@@ -17276,26 +17021,6 @@
             "does": "put_item",
             "targets": [
              "t__party_1__candle",
-             "t__member_party_1"
-            ]
-           }
-          ]
-         },
-         {
-          "id": "map_given1",
-          "label": "A map of the district",
-          "tone": "item",
-          "about": "A hand-drawn map of the local roads and landmarks.",
-          "children": [
-           {
-            "id": "map_given1/0:Set down here",
-            "label": "Set down here",
-            "tone": "item",
-            "command": "put_item(map_given1)",
-            "minutes": 1,
-            "does": "put_item",
-            "targets": [
-             "map_given1",
              "t__member_party_1"
             ]
            }
@@ -17518,38 +17243,6 @@
          "t__party_1__candle",
          "t__member_party_1"
         ]
-       },
-       {
-        "id": "map_given1",
-        "label": "A map of the district",
-        "tone": "item",
-        "about": "A hand-drawn map of the local roads and landmarks.",
-        "children": [
-         {
-          "id": "map_given1/0:Set down here",
-          "label": "Set down here",
-          "tone": "item",
-          "command": "put_item(map_given1)",
-          "minutes": 1,
-          "does": "put_item",
-          "targets": [
-           "map_given1",
-           "t__member_party_1"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "map_given1/0:Set down here",
-        "label": "Set down here",
-        "tone": "item",
-        "command": "put_item(map_given1)",
-        "minutes": 1,
-        "does": "put_item",
-        "targets": [
-         "map_given1",
-         "t__member_party_1"
-        ]
        }
       ],
       "within": [
@@ -17578,10 +17271,6 @@
        ],
        [
         "t__party_1__candle"
-       ],
-       [],
-       [
-        "map_given1"
        ]
       ]
      },
@@ -17724,26 +17413,6 @@
              "does": "put_item",
              "targets": [
               "t__party_1__candle",
-              "t__member_party_1"
-             ]
-            }
-           ]
-          },
-          {
-           "id": "map_given1",
-           "label": "A map of the district",
-           "tone": "item",
-           "about": "A hand-drawn map of the local roads and landmarks.",
-           "children": [
-            {
-             "id": "map_given1/0:Set down here",
-             "label": "Set down here",
-             "tone": "item",
-             "command": "put_item(map_given1)",
-             "minutes": 1,
-             "does": "put_item",
-             "targets": [
-              "map_given1",
               "t__member_party_1"
              ]
             }
@@ -17966,38 +17635,6 @@
           "t__party_1__candle",
           "t__member_party_1"
          ]
-        },
-        {
-         "id": "map_given1",
-         "label": "A map of the district",
-         "tone": "item",
-         "about": "A hand-drawn map of the local roads and landmarks.",
-         "children": [
-          {
-           "id": "map_given1/0:Set down here",
-           "label": "Set down here",
-           "tone": "item",
-           "command": "put_item(map_given1)",
-           "minutes": 1,
-           "does": "put_item",
-           "targets": [
-            "map_given1",
-            "t__member_party_1"
-           ]
-          }
-         ]
-        },
-        {
-         "id": "map_given1/0:Set down here",
-         "label": "Set down here",
-         "tone": "item",
-         "command": "put_item(map_given1)",
-         "minutes": 1,
-         "does": "put_item",
-         "targets": [
-          "map_given1",
-          "t__member_party_1"
-         ]
         }
        ],
        "within": [
@@ -18026,10 +17663,6 @@
         ],
         [
          "t__party_1__candle"
-        ],
-        [],
-        [
-         "map_given1"
         ]
        ]
       }

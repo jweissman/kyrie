@@ -113,6 +113,13 @@ export class DoableJourneys {
     return !!exit?.crosses
       || (!!row.command && screen.exits.some(e => e.crosses && e.acts.some(a => a.command === row.command)));
   }
+  // Whether a row the aims go by (its whys) is one no client draws: the aim's way lies across the hex, which the map is
+  // first to be earned for (AimContinuity.mapless). Read before such rows are let go (Glance).
+  static across(screen: Screen, rows: readonly { command?: string; exit?: string; whys: readonly string[] }[]):
+    boolean {
+    return rows.some(r => r.whys.some(w => DoableJourneys.aimed.has(w)) && this.undrawn(screen, r));
+  }
+  private static readonly aimed: ReadonlySet<string> = new Set(['advance', 'named', 'toward', 'about', 'bound', 'kin']);
   // The rows a client draws (none undrawn).
   static drawn<T extends { command?: string; exit?: string }>(screen: Screen, rows: T[]): T[] {
     return rows.some(r => this.undrawn(screen, r)) ? rows.filter(r => !this.undrawn(screen, r)) : rows;
