@@ -106,14 +106,26 @@ export class Attest {
     const acts = g?.acts ?? [], index = g ? this.index(g) : new Map<string, Witness>();
     const own = acts.filter(a => a.choice === c.id).flatMap(a => index.get(a.choice) ?? []);
     // What an opener is led for, inside it, whether the four lead with it or a lens does (AT-07: an opener of the
-    // things lens lit, its acts plain).
-    const openers = [...acts, ...Object.values(g?.lenses ?? {}).flatMap(l => l.promoted), ...g?.offer?.rest ?? []];
-    const inside = [...new Set(openers.flatMap(a => (a.inside ?? []).filter(x => Emphasis.is(c, x.command))
-      .flatMap(x => index.get(x.command) ?? [])))];
+    // things lens lit, its acts plain): of every act inside an opener, in their order (gathered once for a glance),
+    // those that are this choice or one under it.
+    const these = new Set([c.command, ...c.children?.map(k => k.command) ?? []]);
+    const inside = [...new Set((g ? this.insides(g) : []).filter(x => these.has(x)).flatMap(x => index.get(x) ?? []))];
     const next = acts.filter(a => a.continues && Emphasis.is(c, a.for))
       .map(a => this.make(a.choice, ['undertaking'], 'direct', { grounds: index.get(a.choice)?.grounds }));
     return [...own.map(w => acts.some(a => a.choice === c.id && a.continues) ? w : this.less(w, 'undertaking')!), ...inside, ...next];
   }
+  // The acts inside every opener of a glance, each once, in the order the openers give them: the four's, the lenses',
+  // then the rest of the offer's. Gathered for each row drawn, they had been gone through again for every one.
+  private static insides(g: Projected): readonly string[] {
+    const kept = this.inside.get(g);
+    if (kept) { return kept; }
+    const openers = [...g.acts ?? [], ...Object.values(g.lenses ?? {}).flatMap(l => l.promoted),
+      ...g.offer?.rest ?? []];
+    const all = [...new Set(openers.flatMap(a => (a.inside ?? []).flatMap(x => x.command ? [x.command] : [])))];
+    this.inside.set(g, all);
+    return all;
+  }
+  private static readonly inside = new WeakMap<object, readonly string[]>();
   // A reply in a conversation, as it stands now (never as the talk was led with when it was turned to: that had kept
   // a promise after it was spent): what the glance finds in it (within), that it teaches something (the choice's own
   // flag, which the engine sets), and that it pays the company (Owed, the screen's paying).
