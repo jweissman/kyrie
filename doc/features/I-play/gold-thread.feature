@@ -325,11 +325,6 @@ Feature: Aims and the gold thread
     In: gold on through a site's rooms been to
     Test: leads out of a dead end by the one way there is
 
-  Scenario: is on the leave where the aim's step lies beyond the talk
-    Spec: test/small/gold-leave.test.ts
-    In: the gold out of a talk
-    Test: is on the leave where the aim's step lies beyond the talk
-
   Scenario: leads one alone back to Alma by gold where nothing more of the deep is open to her
     Spec: test/features/world/gold-to-help.pin.test.ts
     In: World › Gold to the help
