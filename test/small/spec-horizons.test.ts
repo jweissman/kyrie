@@ -83,9 +83,9 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 287 → 288: a lit light told only where the world holds it lit (keeps-1201, NP-19), on the kernel.
 // 290 → 292: the map of the land earned three ways, and no row offered that no client draws (hexmap-1202, OR-7280,
 // OR-7281), each on belongings and care.
-// 292 → 293: the gold to the creditor, on services, and in the barrow, on probing and the inhabitants (gold-1203,
+// 292 → 294: the gold to the creditor, on services, and in the barrow, on probing and the inhabitants (gold-1203,
 // OR-7351, OR-7352).
-const kept = { horizon: 293, rules: 89 };
+const kept = { horizon: 294, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
