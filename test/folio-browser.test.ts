@@ -32,8 +32,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the character as a folio', () => {
         const [r, g, b] = (ground.match(/\d+/g) ?? []).map(Number);
         const ink = getComputedStyle(document.querySelector('.character .who')!).color.match(/\d+/g)!.map(Number);
         const values = [...document.querySelectorAll('.character .values > div')].map(v => ({
-          name: v.querySelector('dt')!.textContent!, word: v.querySelector('dd .quality-word')?.textContent ?? '',
-          score: v.querySelector('dd .quality-score')?.textContent ?? v.querySelector('dd')!.textContent! }));
+          name: v.querySelector('dt')!.textContent!, word: v.querySelector('dd')!.textContent! }));
         // A light paper still, though toned to an aged vellum (OR-1090: its mean channel 191, from 220; the external
         // design review of 1 December, 65e7636c6: one flat tone, #AE9C7C, its mean 151, under ink of 13).
         return { light: (r! + g! + b!) / 3 > 140, dark: ink.slice(0, 3).reduce((a, x) => a + x, 0) / 3 < 80, values,
@@ -43,9 +42,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the character as a folio', () => {
       });
       expect([sheet.light, sheet.dark, sheet.boxes, sheet.signs, sheet.skillSigns]).toEqual([true, true, 0, 0, false]);
       expect(sheet.values.length).toBe(6);
-      // Each by its name, said as its graded word with the score small beside it (the chancery's ratings, 24a1f9d51).
-      const plain = (v: { name: string; word: string; score: string }) => v.name.length > 3 && /^[a-z]+$/i.test(v.word)
-        && /^\d+$/.test(v.score);
+      // Each by its name, said as its graded word (the chancery's ratings, 24a1f9d51), the score no longer beside it
+      // on the ordinary sheet (the owner, 3 December: OR-7410; the figures at act II say it instead).
+      const plain = (v: { name: string; word: string }) => v.name.length > 3 && /^[a-z]+$/i.test(v.word);
       expect(sheet.values.every(plain)).toBe(true);
       if (process.env.KYRIE_SHOTS) { await page.screenshot({ path: `${process.env.KYRIE_SHOTS}/folio-${size.width}.png` }); }
       expect(errors).toEqual([]);

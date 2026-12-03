@@ -819,10 +819,15 @@
 <div class="book-page folio-sheet">
 <section class="sheet view-company" data-region="details" aria-label="company">
 <article class="character" data-region="party" aria-label="Wenna: character">
-<header class="head-of faced pc">
-<img class="sat" src="paintings/pcs/medium/warrior-human-man-humans-i.webp" alt="" decoding="async"/>
+<header class="head-of faced">
+<span class="likeness" aria-hidden="true">
+<img class="sat" src="paintings/pcs/medium/warrior-human-man-humans-i.webp" alt="" decoding="async" style="object-position:50% 36%;transform-origin:50% 8%;transform:scale(1.5)"/>
+</span>
+<div class="who-is">
 <h2 class="who">Wenna</h2>
 <p class="line-of">A human warrior, level 4</p>
+</div>
+<div class="side">
 <div class="gauges">
 <p class="gauge">
 <span class="label">Hit points</span>
@@ -843,117 +848,35 @@
 </span>
 </p>
 </div>
+</div>
 </header>
-<dl class="values" aria-label="Qualities">
+<dl class="values figures" aria-label="Qualities">
 <div>
 <dt>Strength</dt>
-<dd>
-<span class="quality-word">indomitable</span> <span class="quality-score">18</span>
-</dd>
+<dd>18 · +4</dd>
 </div>
 <div>
 <dt>Dexterity</dt>
-<dd>
-<span class="quality-word">nimble</span> <span class="quality-score">11</span>
-</dd>
+<dd>11 · +0</dd>
 </div>
 <div>
 <dt>Intelligence</dt>
-<dd>
-<span class="quality-word">dense</span> <span class="quality-score">7</span>
-</dd>
+<dd>7 · −2</dd>
 </div>
 <div>
 <dt>Wisdom</dt>
-<dd>
-<span class="quality-word">substantial</span> <span class="quality-score">10</span>
-</dd>
+<dd>10 · +0</dd>
 </div>
 <div>
 <dt>Constitution</dt>
-<dd>
-<span class="quality-word">vigorous</span> <span class="quality-score">11</span>
-</dd>
+<dd>11 · +0</dd>
 </div>
 <div>
 <dt>Charisma</dt>
-<dd>
-<span class="quality-word">bland</span> <span class="quality-score">6</span>
-</dd>
+<dd>6 · −2</dd>
 </div>
 </dl>
 <div class="sheet-grid">
-<section class="fighting">
-<h3>Fighting</h3>
-<dl class="rows">
-<div>
-<dt>Strikes with</dt>
-<dd>battleaxe: 1d8 + 4 slashing</dd>
-</div>
-<div>
-<dt>To land a blow</dt>
-<dd>4 or more on the die against someone unarmoured</dd>
-</div>
-<div>
-<dt>Armour</dt>
-<dd>Ring Mail (armour class 5)</dd>
-</div>
-<div>
-<dt>To be struck</dt>
-<dd>a common foe needs 15 or more</dd>
-</div>
-<div>
-<dt>To act first</dt>
-<dd>+1 on the roll</dd>
-</div>
-<div>
-<dt>Hurt less by</dt>
-<dd>every kind of harm</dd>
-</div>
-<div>
-<dt>Each level adds</dt>
-<dd>1d12 +1 hit points</dd>
-</div>
-</dl>
-<h3>Saves</h3>
-<dl class="rows saves">
-<div>
-<dt>Constitution</dt>
-<dd>
-<b>+5 · death +7</b>
-<small>poison, disease, death, stunning, breath, bleeding, the draining of levels</small>
-</dd>
-</div>
-<div>
-<dt>Wisdom</dt>
-<dd>
-<b>+4 · charms +5 · fear +5</b>
-<small>magic, charms, fear, sleep</small>
-</dd>
-</div>
-<div>
-<dt>Intelligence</dt>
-<dd>
-<b>+3</b>
-<small>madness</small>
-</dd>
-</div>
-<div>
-<dt>Strength</dt>
-<dd>
-<b>+8</b>
-<small>paralysis</small>
-</dd>
-</div>
-<div>
-<dt>Dexterity</dt>
-<dd>
-<b>+5</b>
-<small>what can be dodged</small>
-</dd>
-</div>
-</dl>
-</section>
 <section class="can">
 <h3>Can do</h3>
 <ul class="chips">
@@ -996,6 +919,95 @@
 <span>Brawn</span>
 <span> · Intimidation</span>
 </p>
+</section>
+<section class="fighting">
+<h3>Fighting</h3>
+<dl class="rows">
+<div>
+<dt>Strikes with</dt>
+<dd>battleaxe: 1d8 + 4 slashing</dd>
+</div>
+<div>
+<dt>To land a blow</dt>
+<dd>4 or more on the die against someone unarmoured</dd>
+</div>
+<div>
+<dt>Armour</dt>
+<dd>Ring Mail (armour class 5)</dd>
+</div>
+<div>
+<dt>To be struck</dt>
+<dd>a common foe needs 15 or more</dd>
+</div>
+<div>
+<dt>To act first</dt>
+<dd>+1 on the roll</dd>
+</div>
+<div>
+<dt>Hurt less by</dt>
+<dd>every kind of harm</dd>
+</div>
+<div>
+<dt>Each level adds</dt>
+<dd>1d12 +1 hit points</dd>
+</div>
+</dl>
+<h3>Saves</h3>
+<dl class="rows saves">
+<div>
+<dt>Constitution</dt>
+<dd>
+<span class="part">
+<b>+5</b>
+<small>poison, disease, stunning, breath, bleeding and the draining of levels</small>
+</span>
+<span class="part">
+<b>+7</b>
+<small>death</small>
+</span>
+</dd>
+</div>
+<div>
+<dt>Wisdom</dt>
+<dd>
+<span class="part">
+<b>+4</b>
+<small>magic and sleep</small>
+</span>
+<span class="part">
+<b>+5</b>
+<small>charms and fear</small>
+</span>
+</dd>
+</div>
+<div>
+<dt>Intelligence</dt>
+<dd>
+<span class="part">
+<b>+3</b>
+<small>madness</small>
+</span>
+</dd>
+</div>
+<div>
+<dt>Strength</dt>
+<dd>
+<span class="part">
+<b>+8</b>
+<small>paralysis</small>
+</span>
+</dd>
+</div>
+<div>
+<dt>Dexterity</dt>
+<dd>
+<span class="part">
+<b>+5</b>
+<small>what can be dodged</small>
+</span>
+</dd>
+</div>
+</dl>
 </section>
 <div class="kit">
 <section class="carries">
@@ -1073,6 +1085,41 @@
 </section>
 </div>
 </div>
+<section class="figures-of" aria-label="The figures">
+<h3>What the qualities bear on</h3>
+<dl class="rows">
+<div>
+<dt>Strength <b>18 · +4</b>
+</dt>
+<dd>blows struck with a weapon in hand, and what they do; lifting and climbing</dd>
+</div>
+<div>
+<dt>Dexterity <b>11 · +0</b>
+</dt>
+<dd>how hard you are to hit; shots from a bow or a sling; locks, traps and going unseen</dd>
+</div>
+<div>
+<dt>Intelligence <b>7 · −2</b>
+</dt>
+<dd>old histories, scripts and the workings of magic; a mage’s spells</dd>
+</div>
+<div>
+<dt>Wisdom <b>10 · +0</b>
+</dt>
+<dd>reading people and country; tending wounds; holding out against fear and charms; a cleric’s prayers</dd>
+</div>
+<div>
+<dt>Constitution <b>11 · +0</b>
+</dt>
+<dd>hit points at each level; holding out against poison, bleeding and stunning</dd>
+</div>
+<div>
+<dt>Charisma <b>6 · −2</b>
+</dt>
+<dd>talking people round, or down; a lie that holds; a bard’s songs</dd>
+</div>
+</dl>
+</section>
 </article>
 </section>
 </div>
@@ -1124,32 +1171,32 @@
 <p class="zx-gauge" data-gauge="strength">
 <span class="zx-gauge-name">STRENGTH</span>
 <span class="zx-gauge-bar" aria-hidden="true">███████░</span>
-<span class="zx-gauge-value">INDOMITABLE 18</span>
+<span class="zx-gauge-value">18 · +4</span>
 </p>
 <p class="zx-gauge" data-gauge="dexterity">
 <span class="zx-gauge-name">DEXTERITY</span>
 <span class="zx-gauge-bar" aria-hidden="true">████░░░░</span>
-<span class="zx-gauge-value">NIMBLE 11</span>
+<span class="zx-gauge-value">11 · +0</span>
 </p>
 <p class="zx-gauge" data-gauge="intelligence">
 <span class="zx-gauge-name">INTELLIGENCE</span>
 <span class="zx-gauge-bar" aria-hidden="true">███░░░░░</span>
-<span class="zx-gauge-value">DENSE 7</span>
+<span class="zx-gauge-value">7 · −2</span>
 </p>
 <p class="zx-gauge" data-gauge="wisdom">
 <span class="zx-gauge-name">WISDOM</span>
 <span class="zx-gauge-bar" aria-hidden="true">████░░░░</span>
-<span class="zx-gauge-value">SUBSTANTIAL 10</span>
+<span class="zx-gauge-value">10 · +0</span>
 </p>
 <p class="zx-gauge" data-gauge="constitution">
 <span class="zx-gauge-name">CONSTITUTION</span>
 <span class="zx-gauge-bar" aria-hidden="true">████░░░░</span>
-<span class="zx-gauge-value">VIGOROUS 11</span>
+<span class="zx-gauge-value">11 · +0</span>
 </p>
 <p class="zx-gauge" data-gauge="charisma">
 <span class="zx-gauge-name">CHARISMA</span>
 <span class="zx-gauge-bar" aria-hidden="true">██░░░░░░</span>
-<span class="zx-gauge-value">BLAND 6</span>
+<span class="zx-gauge-value">6 · −2</span>
 </p>
 </div>
 </div>

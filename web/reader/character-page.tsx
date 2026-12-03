@@ -4,6 +4,7 @@ import type { MemberRow, Screen } from '../../src/ui/screen-types';
 import type { Choice } from '../../src/ui/choice-list';
 import type { CharacterSheet, DevelopmentOption } from '../../src/presentation/character-sheet';
 import type { ReaderApp } from './reader-app';
+import type { LikenessFrame } from '../../src/ui/likeness-frame';
 import { Typography } from '../../src/presentation/typography';
 import { Counted } from '../../src/counted';
 import { Act, type Draw } from './stage/act';
@@ -13,11 +14,14 @@ import { Surfaces } from '../../src/presentation/surfaces';
 import { CompanyGoals } from './company-goals';
 import { PackGrid } from './pack-grid';
 
-// The character: who they are, how they stand, what they can do and what they could become. Everything on it is
-// worked out by the rules the game plays by (see CharacterSheets), so what it says is what a fight or a check will
-// read. A level's development, when there is one to spend, comes first: each way of spending it with what it would
-// change, chosen here. With more than one in the company, each is a page of their own. A portrait of someone of their
-// calling and people stands small beside their name, as on their card in a fight, where one fits.
+// The character: the kernel of the game (the owner, 4 December), composed by what a player asks of it at a glance
+// (doc/design/character-page.md): who they are and how they stand, a band across the head (their likeness held round
+// by its face, the name and their line, what is changing them, the measures of harm, power and the next level, and the
+// company by their faces beside them); their temper in six words; then what they can do now, how they fight and hold
+// out, and what they carry, side by side; the figures behind the words only once earned (act II: the_figures).
+// Everything on it is worked out by the rules the game plays by (see CharacterSheets), so what it says is what a fight
+// or a check will read. A level's development, when there is one to spend, comes before the columns. With more than
+// one in the company, each is a page of their own, chosen by their faces.
 export class CharacterPage {
   // What is done from the sheet, told on it when done: by the act's name, which the page had read off its words
   // ("Have …", "Raise …", "Take up …": AR-05).
@@ -31,49 +35,55 @@ export class CharacterPage {
     const acts = sections.find(s => s.id === 'acts')?.choices ?? [];
     return (
       <article className="character" data-region="party" aria-label={`${m.name}: character`}>
-        {members.length > 0 && <CharacterPage.Roster members={members} party={screen.party} here={m.id} draw={draw} />}
-        <header className={`head-of${m.portrait ? ' faced' : m.face ? ' faced pc' : ''}`}>
-          {m.portrait ? <img className="sat" src={m.portrait.src} alt="" decoding="async"
-            style={{ objectPosition: `50% ${m.portrait.focus}%` }} />
-            : m.face && <img className="sat" src={m.face.medium} alt="" decoding="async" />}
-          <h2 className="who">{Typography.curl(m.name)}</h2>
-          <p className="line-of">{Words.upper(Words.article(m.line))}, level {m.level}{m.background
-            ? `, once ${Words.article(m.background.toLowerCase())}` : ''}</p>
-          <CharacterPage.Gauges member={m} />
-          {m.sheet?.specialty && <CharacterPage.Specialty who={m.name} specialty={m.sheet.specialty} />}
-          {m.sheet?.born && <CharacterPage.Born born={m.sheet.born} />}
-          <CharacterPage.Standing member={m} />
+        <header className={`head-of${m.likeness ? ' faced' : ''}`}>
+          {m.likeness && <CharacterPage.Likeness frame={m.likeness} className="likeness" img="sat" />}
+          <div className="who-is">
+            <h2 className="who">{Typography.curl(m.name)}</h2>
+            <p className="line-of">{Words.upper(Words.article(m.line))}, level {m.level}{m.background
+              ? `, once ${Words.article(m.background.toLowerCase())}` : ''}</p>
+            <CharacterPage.Standing member={m} />
+            {m.sheet?.specialty && <CharacterPage.Specialty who={m.name} specialty={m.sheet.specialty} />}
+            {m.sheet?.born && <CharacterPage.Born born={m.sheet.born} />}
+          </div>
+          <div className="side">
+            {members.length > 0 && <CharacterPage.Roster members={members} party={screen.party} here={m.id} draw={draw} />}
+            <CharacterPage.Gauges member={m} />
+          </div>
         </header>
         {exchange?.act && CharacterPage.grows.has(exchange.act) && <Told.Happened exchange={exchange} />}
-        {/* A character sheet, compact and in one view (the owner, 5 November): the qualities across the top under who
-            and how they are; then how they fight and save, what they can do and know, what they carry and how they
-            grow, side by side; a development to spend before them all. */}
         <CharacterPage.Qualities member={m} />
         <CharacterPage.Development member={m} draw={draw} choices={sections.find(s => s.id === 'development')?.choices ?? []} />
         <div className="sheet-grid">
-          <CharacterPage.Fighting member={m} />
           <CharacterPage.Can member={m} swaps={sections.find(s => s.id === 'prepare')?.choices ?? []} draw={draw} />
+          <CharacterPage.Fighting member={m} />
           <div className="kit"><CharacterPage.Carries app={app} member={m} screen={screen} />
             {acts.length > 0 && <section><h3>What can be done</h3><Act.List choices={acts} draw={draw} className="column" />
             </section>}</div>
         </div>
+        <CharacterPage.Figures member={m} />
         <CharacterPage.Bonds screen={screen} />
         {!Surfaces.has(screen, 'the_journal') && <CompanyGoals.View app={app} />}
       </article>
     );
   }
+  // A likeness in its round frame, held by its face as the engine frames it (LikenessFrames: the painting covers the
+  // frame at the face's point and is drawn larger about the point that brings the face to the middle).
+  static Likeness({ frame: f, className, img }: { frame: LikenessFrame; className: string; img?: string }) {
+    return <span className={className} aria-hidden="true"><img className={img} src={f.src} alt="" decoding="async"
+      style={{ objectPosition: f.position, transformOrigin: f.origin, transform: `scale(${f.zoom})` }} /></span>;
+  }
   // Who of the company the page is of, chosen by their faces (OR-308, the owner's playtests of 23-24 November: the
-  // roster had taken some 40% of the page to choose among four): a small row of portraits floating at the foot of the
-  // page's right side, the one shown ringed, each its name to a pointer and a reader; one with no portrait painted
-  // their initial. The choices are the menu's own (the members section), drawn by their faces.
+  // roster had taken some 40% of the page to choose among four): a small row of likenesses at the head's right, above
+  // the measures, in the page's own flow (nothing floats over text: it had floated over the pack at the foot), the one
+  // shown ringed; each its name beneath it where there is room, and to a reader; one with no portrait painted their
+  // initial. The choices are the menu's own (the members section), drawn by their faces.
   static Roster({ members, party, here, draw }: { members: Choice[]; party: MemberRow[]; here: string; draw: Draw }) {
     return <nav className="members roster" aria-label="The company">{members.map(c => {
-      const x = party.find(p => p.id === c.id), src = x?.portrait?.src ?? x?.face?.medium;
+      const x = party.find(p => p.id === c.id);
       return <Act.View key={c.id} choice={c} draw={draw} variant="glyph" said={`${c.label}, ${c.note ?? ''}`}
         className={`member${c.id === here ? ' here' : ''}`}>
-        {src ? <img src={src} alt="" decoding="async"
-          style={x?.portrait ? { objectPosition: `50% ${x.portrait.focus}%` } : undefined} />
-          : <span className="initial" aria-hidden="true">{c.label.charAt(0)}</span>}
+        {x?.likeness ? <CharacterPage.Likeness frame={x.likeness} className="face" />
+          : <span className="face initial" aria-hidden="true">{c.label.charAt(0)}</span>}
         <span className="n">{c.label}</span></Act.View>;
     })}</nav>;
   }
@@ -148,43 +158,47 @@ export class CharacterPage {
       </div>
     );
   }
-  // How they are now: hurt or whole, what holds them, what helps them.
+  // How they are now: hurt or whole, what holds them, what helps them; the hit points are the measure's beside it.
   static Standing({ member: m }: { member: MemberRow }) {
-    if (!m.conditions.length && !(m.boons ?? []).length && !m.fallen) { return null; }
+    if (!m.conditions.length && !(m.boons ?? []).length && !m.fallen && m.hp >= m.maxHp) { return null; }
     return (
-      <p className="standing"><span className={m.hp < m.maxHp ? 'hurt' : undefined}>{Words.upper(Words.hurt(m.hp, m.maxHp))}</span>
-        {` · ${m.hp} of ${m.maxHp} hit points`}
-        {m.conditions.length > 0 && <span className="hurt"> · {m.conditions.join(', ')}</span>}
+      <p className="standing"><span>{Words.upper(Words.hurt(m.hp, m.maxHp))}</span>
+        {m.conditions.length > 0 && <span> · {m.conditions.join(', ')}</span>}
         {(m.boons ?? []).length > 0 && <span> · {m.boons!.join(', ')}</span>}
-        {m.fallen && <span className="hurt"> · {Typography.curl(m.fallen)}</span>}</p>
+        {m.fallen && <span> · {Typography.curl(m.fallen)}</span>}</p>
     );
   }
-  // The six qualities in a row, each by its name and its score.
+  // The six qualities in a row, each by its name and what the engine says of it: its graded word on the ordinary sheet,
+  // its score and what a check on it adds once the figures are earned (OR-7410: never both; QualityRow.said). No box,
+  // no abbreviation (OR-307).
   static Qualities({ member: m }: { member: MemberRow }) {
     const sheet = m.sheet;
     if (!sheet) { return null; }
-    // As values, by their names (OR-307: no abbreviation, no box, no modifier beside every score), each said as its
-    // graded word first, the score small beside it (the owner's chancery ratings, 29 November). What a score adds is
-    // the reckoning's, asked for on demand (OR-386), never written beside each.
-    return <dl className="values" aria-label="Qualities">{sheet.qualities.map(q => <div key={q.id}>
-      <dt>{q.name}</dt><dd><span className="quality-word">{q.word}</span> <span className="quality-score">{q.score}</span>
-      </dd></div>)}</dl>;
+    return <dl className={`values${sheet.figures ? ' figures' : ''}`} aria-label="Qualities">{sheet.qualities.map(q =>
+      <div key={q.id}><dt>{q.name}</dt><dd>{q.said}</dd></div>)}</dl>;
   }
-  // How they fight and how they save, as the rules will read them.
+  // The figures, once earned (act II): what each quality bears on, by its score, as the reference says it.
+  static Figures({ member: m }: { member: MemberRow }) {
+    const sheet = m.sheet;
+    if (!sheet?.figures) { return null; }
+    return <section className="figures-of" aria-label="The figures"><h3>What the qualities bear on</h3>
+      <dl className="rows">{sheet.qualities.map(q => <div key={q.id}><dt>{q.name} <b>{q.said}</b></dt>
+        <dd>{Typography.curl(q.rests)}</dd></div>)}</dl></section>;
+  }
+  // How they fight and how they save, as the rules will read them. A save whose kinds differ says each figure once with
+  // the kinds it holds against (Bearing.parts), never the figure, then the kinds again beneath it.
   static Fighting({ member: m }: { member: MemberRow }) {
     const sheet = m.sheet;
     if (!sheet) { return <section className="fighting" />; }
-    const saves = sheet.saves.map(b => {
-      const against = b.against ?? b.label, quality = b.quality ?? '';
-      return { quality, against: against.replace(/ and /, ', '), value: b.value };
-    });
     return <section className="fighting"><h3>Fighting</h3>
       <dl className="rows">{sheet.fighting.filter(b => b.label !== 'Hit points').map(b => <div key={b.label}>
         <dt>{b.label}</dt><dd>{Typography.curl(b.value)}</dd></div>)}</dl>
       <h3>Saves</h3>
-      <dl className="rows saves">{saves.map(x => <div key={x.quality || x.against}>
-        <dt>{x.quality || Words.upper(x.against)}</dt><dd><b>{x.value}</b>
-          {x.quality && <small>{Typography.curl(x.against)}</small>}</dd></div>)}</dl>
+      <dl className="rows saves">{sheet.saves.map(b => <div key={b.quality ?? b.label}>
+        <dt>{b.quality ?? Words.upper(b.against ?? b.label)}</dt>
+        <dd>{(b.parts ?? [{ value: b.value, against: b.quality ? b.against ?? '' : '' }]).map(p => <span key={p.value}
+          className="part"><b>{p.value}</b>{p.against && <small>{Typography.curl(p.against)}</small>}</span>)}</dd>
+      </div>)}</dl>
     </section>;
   }
   // What they can do and know: techniques and spells as names, one read at a time beneath them; what is prepared

@@ -1,0 +1,52 @@
+/// <reference lib="dom" />
+import type { Page } from 'playwright-core';
+import { MonoBrowser } from '../test/support/mono-browser';
+import { CharacterCompanies } from '../test/support/character-companies';
+import { SheetWalks, type SheetRun } from './contact-sheet-walks';
+
+// The character's page, the kernel of the game (the owner, 4 December: "the information architecture and layout and
+// composition of the character page could use work … party member's portraits are aligned with their containers"):
+// a company of one at the first level, whole; of three at the second, hurt and held by conditions; of five at act II
+// (the fourth level, the figures earned: doc/design/character-page.md), each member's page in turn
+// (CharacterCompanies).
+//   bun scripts/contact-sheets.ts --walks character --sizes 1280x800,1440x900,390x844
+export class SheetCharacter {
+  // The page come to rest: every animation on it finished.
+  static async still(page: Page): Promise<void> {
+    await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished)));
+  }
+  static async walk(run: SheetRun): Promise<void> {
+    for (const company of CharacterCompanies.all) {
+      const text = await CharacterCompanies.save(company);
+      const { page, driver: d } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: '',
+        reduced: run.reduced });
+      page.setDefaultTimeout(30000);
+      const cam = SheetWalks.camera(run, page, `character-${company.id}`, d);
+      await cam.step('first', `The character, ${company.caption}`, async () => {
+        await page.waitForFunction(() => 'kyrieMono' in window);
+        await page.evaluate(`window.kyrieMono.resume(${JSON.stringify(text)})`);
+        await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
+        await d.settle();
+        await d.mode('c');
+        await page.waitForSelector('.character');
+        await SheetCharacter.still(page);
+      });
+      // The rest of the first one's page, scrolled to its foot (the figures, at act II, are there).
+      await cam.step('foot', `The character, ${company.caption}: scrolled to the foot of the page`, async () => {
+        await page.evaluate(() => document.querySelectorAll('.folio-leaf, .book-page').forEach(e => {
+          e.scrollTop = e.scrollHeight;
+        }));
+        await d.settle();
+      });
+      await page.evaluate(() => document.querySelectorAll('.folio-leaf, .book-page').forEach(e => { e.scrollTop = 0; }));
+      const faces = page.locator('.character .members.roster > .act');
+      for (let i = 1; i < await faces.count(); i++) {
+        await cam.step(`member-${i + 1}`, `The character, ${company.caption}: the ${['', 'second', 'third', 'fourth',
+          'fifth'][i]} of them`, async () => {
+          await faces.nth(i).click(); await d.settle(); await SheetCharacter.still(page);
+        });
+      }
+      await page.close();
+    }
+  }
+}

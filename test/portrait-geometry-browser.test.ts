@@ -20,7 +20,7 @@ class Faces {
   // A foe's likeness in a fight is a plate on its card, never an oval (the owner's playtest of 27 November, OR-1493):
   // only the company's faces there are measured round.
   static readonly selector = ['.plate .face', '.portraits .portrait .face', '.fight .ours .fighter .face',
-    '.character .head-of .sat', '.lens-face', '.signature .face', '.roster > .act'].join(', ');
+    '.character .head-of .likeness', '.lens-face', '.signature .face', '.roster .face'].join(', ');
   static async measure(page: Page, where: string): Promise<Face[]> {
     return page.evaluate(([sel, at]) => [...document.querySelectorAll(sel)].flatMap(e => {
       const r = e.getBoundingClientRect(), s = getComputedStyle(e);

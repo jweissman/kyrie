@@ -198,6 +198,16 @@
        "human",
        "warrior"
       ],
+      "likeness": {
+       "src": "paintings/pcs/medium/warrior-human-man-humans-i.webp",
+       "position": "50% 36%",
+       "origin": "50% 8%",
+       "zoom": 1.5,
+       "face": [
+        0.5,
+        0.5
+       ]
+      },
       "face": {
        "id": "warrior-human-man-humans-i",
        "src": "paintings/pcs/warrior-human-man-humans-i.webp",
@@ -323,6 +333,7 @@
          "score": 18,
          "base": 18,
          "word": "indomitable",
+         "said": "18 · +4",
          "fight": 4,
          "check": 4,
          "rests": "blows struck with a weapon in hand, and what they do; lifting and climbing"
@@ -334,6 +345,7 @@
          "score": 11,
          "base": 11,
          "word": "nimble",
+         "said": "11 · +0",
          "fight": 1,
          "check": 0,
          "rests": "how hard you are to hit; shots from a bow or a sling; locks, traps and going unseen"
@@ -345,6 +357,7 @@
          "score": 7,
          "base": 7,
          "word": "dense",
+         "said": "7 · −2",
          "fight": -1,
          "check": -2,
          "rests": "old histories, scripts and the workings of magic; a mage's spells"
@@ -356,6 +369,7 @@
          "score": 10,
          "base": 10,
          "word": "substantial",
+         "said": "10 · +0",
          "fight": 0,
          "check": 0,
          "rests": "reading people and country; tending wounds; holding out against fear and charms; a cleric's prayers"
@@ -367,6 +381,7 @@
          "score": 11,
          "base": 11,
          "word": "vigorous",
+         "said": "11 · +0",
          "fight": 1,
          "check": 0,
          "rests": "hit points at each level; holding out against poison, bleeding and stunning"
@@ -378,6 +393,7 @@
          "score": 6,
          "base": 6,
          "word": "bland",
+         "said": "6 · −2",
          "fight": -2,
          "check": -2,
          "rests": "talking people round, or down; a lie that holds; a bard's songs"
@@ -422,13 +438,33 @@
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
          "value": "+5 · death +7",
          "quality": "Constitution",
-         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels"
+         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels",
+         "parts": [
+          {
+           "value": "+5",
+           "against": "poison, disease, stunning, breath, bleeding and the draining of levels"
+          },
+          {
+           "value": "+7",
+           "against": "death"
+          }
+         ]
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
          "value": "+4 · charms +5 · fear +5",
          "quality": "Wisdom",
-         "against": "magic, charms, fear and sleep"
+         "against": "magic, charms, fear and sleep",
+         "parts": [
+          {
+           "value": "+4",
+           "against": "magic and sleep"
+          },
+          {
+           "value": "+5",
+           "against": "charms and fear"
+          }
+         ]
         },
         {
          "label": "Against madness (Intelligence)",
@@ -464,7 +500,8 @@
          "from": "calling",
          "check": 0
         }
-       ]
+       ],
+       "figures": true
       }
      }
     ],
@@ -735,7 +772,8 @@
      "lens_search",
      "the_map",
      "the_encyclopedia",
-     "the_journal"
+     "the_journal",
+     "the_figures"
     ],
     "deadlines": [],
     "capabilities": [
@@ -4457,6 +4495,16 @@
        "human",
        "warrior"
       ],
+      "likeness": {
+       "src": "paintings/pcs/medium/warrior-human-man-humans-i.webp",
+       "position": "50% 36%",
+       "origin": "50% 8%",
+       "zoom": 1.5,
+       "face": [
+        0.5,
+        0.5
+       ]
+      },
       "face": {
        "id": "warrior-human-man-humans-i",
        "src": "paintings/pcs/warrior-human-man-humans-i.webp",
@@ -4582,6 +4630,7 @@
          "score": 18,
          "base": 18,
          "word": "indomitable",
+         "said": "18 · +4",
          "fight": 4,
          "check": 4,
          "rests": "blows struck with a weapon in hand, and what they do; lifting and climbing"
@@ -4593,6 +4642,7 @@
          "score": 11,
          "base": 11,
          "word": "nimble",
+         "said": "11 · +0",
          "fight": 1,
          "check": 0,
          "rests": "how hard you are to hit; shots from a bow or a sling; locks, traps and going unseen"
@@ -4604,6 +4654,7 @@
          "score": 7,
          "base": 7,
          "word": "dense",
+         "said": "7 · −2",
          "fight": -1,
          "check": -2,
          "rests": "old histories, scripts and the workings of magic; a mage's spells"
@@ -4615,6 +4666,7 @@
          "score": 10,
          "base": 10,
          "word": "substantial",
+         "said": "10 · +0",
          "fight": 0,
          "check": 0,
          "rests": "reading people and country; tending wounds; holding out against fear and charms; a cleric's prayers"
@@ -4626,6 +4678,7 @@
          "score": 11,
          "base": 11,
          "word": "vigorous",
+         "said": "11 · +0",
          "fight": 1,
          "check": 0,
          "rests": "hit points at each level; holding out against poison, bleeding and stunning"
@@ -4637,6 +4690,7 @@
          "score": 6,
          "base": 6,
          "word": "bland",
+         "said": "6 · −2",
          "fight": -2,
          "check": -2,
          "rests": "talking people round, or down; a lie that holds; a bard's songs"
@@ -4681,13 +4735,33 @@
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
          "value": "+5 · death +7",
          "quality": "Constitution",
-         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels"
+         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels",
+         "parts": [
+          {
+           "value": "+5",
+           "against": "poison, disease, stunning, breath, bleeding and the draining of levels"
+          },
+          {
+           "value": "+7",
+           "against": "death"
+          }
+         ]
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
          "value": "+4 · charms +5 · fear +5",
          "quality": "Wisdom",
-         "against": "magic, charms, fear and sleep"
+         "against": "magic, charms, fear and sleep",
+         "parts": [
+          {
+           "value": "+4",
+           "against": "magic and sleep"
+          },
+          {
+           "value": "+5",
+           "against": "charms and fear"
+          }
+         ]
         },
         {
          "label": "Against madness (Intelligence)",
@@ -4723,7 +4797,8 @@
          "from": "calling",
          "check": 0
         }
-       ]
+       ],
+       "figures": true
       }
      }
     ],
@@ -4994,7 +5069,8 @@
      "lens_search",
      "the_map",
      "the_encyclopedia",
-     "the_journal"
+     "the_journal",
+     "the_figures"
     ],
     "deadlines": [],
     "capabilities": [
@@ -5832,7 +5908,7 @@
     "steps": [
      {
       "command": "follow:t__barrow_seen",
-      "digest": "331.60.i5ewlv.ssve8k.0.jbmfc5"
+      "digest": "332.60.l961pi.7iztyu.0.jbmfc5"
      }
     ],
     "complete": true
@@ -8949,6 +9025,16 @@
        "human",
        "warrior"
       ],
+      "likeness": {
+       "src": "paintings/pcs/medium/warrior-human-man-humans-i.webp",
+       "position": "50% 36%",
+       "origin": "50% 8%",
+       "zoom": 1.5,
+       "face": [
+        0.5,
+        0.5
+       ]
+      },
       "face": {
        "id": "warrior-human-man-humans-i",
        "src": "paintings/pcs/warrior-human-man-humans-i.webp",
@@ -9074,6 +9160,7 @@
          "score": 18,
          "base": 18,
          "word": "indomitable",
+         "said": "18 · +4",
          "fight": 4,
          "check": 4,
          "rests": "blows struck with a weapon in hand, and what they do; lifting and climbing"
@@ -9085,6 +9172,7 @@
          "score": 11,
          "base": 11,
          "word": "nimble",
+         "said": "11 · +0",
          "fight": 1,
          "check": 0,
          "rests": "how hard you are to hit; shots from a bow or a sling; locks, traps and going unseen"
@@ -9096,6 +9184,7 @@
          "score": 7,
          "base": 7,
          "word": "dense",
+         "said": "7 · −2",
          "fight": -1,
          "check": -2,
          "rests": "old histories, scripts and the workings of magic; a mage's spells"
@@ -9107,6 +9196,7 @@
          "score": 10,
          "base": 10,
          "word": "substantial",
+         "said": "10 · +0",
          "fight": 0,
          "check": 0,
          "rests": "reading people and country; tending wounds; holding out against fear and charms; a cleric's prayers"
@@ -9118,6 +9208,7 @@
          "score": 11,
          "base": 11,
          "word": "vigorous",
+         "said": "11 · +0",
          "fight": 1,
          "check": 0,
          "rests": "hit points at each level; holding out against poison, bleeding and stunning"
@@ -9129,6 +9220,7 @@
          "score": 6,
          "base": 6,
          "word": "bland",
+         "said": "6 · −2",
          "fight": -2,
          "check": -2,
          "rests": "talking people round, or down; a lie that holds; a bard's songs"
@@ -9173,13 +9265,33 @@
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
          "value": "+5 · death +7",
          "quality": "Constitution",
-         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels"
+         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels",
+         "parts": [
+          {
+           "value": "+5",
+           "against": "poison, disease, stunning, breath, bleeding and the draining of levels"
+          },
+          {
+           "value": "+7",
+           "against": "death"
+          }
+         ]
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
          "value": "+4 · charms +5 · fear +5",
          "quality": "Wisdom",
-         "against": "magic, charms, fear and sleep"
+         "against": "magic, charms, fear and sleep",
+         "parts": [
+          {
+           "value": "+4",
+           "against": "magic and sleep"
+          },
+          {
+           "value": "+5",
+           "against": "charms and fear"
+          }
+         ]
         },
         {
          "label": "Against madness (Intelligence)",
@@ -9215,7 +9327,8 @@
          "from": "calling",
          "check": 0
         }
-       ]
+       ],
+       "figures": true
       }
      }
     ],
@@ -9486,7 +9599,8 @@
      "lens_search",
      "the_map",
      "the_encyclopedia",
-     "the_journal"
+     "the_journal",
+     "the_figures"
     ],
     "deadlines": [],
     "capabilities": [
@@ -10399,11 +10513,11 @@
     "steps": [
      {
       "command": "follow:t__barrow_seen",
-      "digest": "331.60.i5ewlv.ssve8k.0.jbmfc5"
+      "digest": "332.60.l961pi.7iztyu.0.jbmfc5"
      },
      {
       "command": "talk_to(t__wenna)",
-      "digest": "334.60.1jmgoal.1t0ye0j.0.jbmfc5"
+      "digest": "335.60.1mq7te8.17r2tqt.0.jbmfc5"
      }
     ],
     "complete": true
@@ -13552,6 +13666,16 @@
        "human",
        "warrior"
       ],
+      "likeness": {
+       "src": "paintings/pcs/medium/warrior-human-man-humans-i.webp",
+       "position": "50% 36%",
+       "origin": "50% 8%",
+       "zoom": 1.5,
+       "face": [
+        0.5,
+        0.5
+       ]
+      },
       "face": {
        "id": "warrior-human-man-humans-i",
        "src": "paintings/pcs/warrior-human-man-humans-i.webp",
@@ -13677,6 +13801,7 @@
          "score": 18,
          "base": 18,
          "word": "indomitable",
+         "said": "18 · +4",
          "fight": 4,
          "check": 4,
          "rests": "blows struck with a weapon in hand, and what they do; lifting and climbing"
@@ -13688,6 +13813,7 @@
          "score": 11,
          "base": 11,
          "word": "nimble",
+         "said": "11 · +0",
          "fight": 1,
          "check": 0,
          "rests": "how hard you are to hit; shots from a bow or a sling; locks, traps and going unseen"
@@ -13699,6 +13825,7 @@
          "score": 7,
          "base": 7,
          "word": "dense",
+         "said": "7 · −2",
          "fight": -1,
          "check": -2,
          "rests": "old histories, scripts and the workings of magic; a mage's spells"
@@ -13710,6 +13837,7 @@
          "score": 10,
          "base": 10,
          "word": "substantial",
+         "said": "10 · +0",
          "fight": 0,
          "check": 0,
          "rests": "reading people and country; tending wounds; holding out against fear and charms; a cleric's prayers"
@@ -13721,6 +13849,7 @@
          "score": 11,
          "base": 11,
          "word": "vigorous",
+         "said": "11 · +0",
          "fight": 1,
          "check": 0,
          "rests": "hit points at each level; holding out against poison, bleeding and stunning"
@@ -13732,6 +13861,7 @@
          "score": 6,
          "base": 6,
          "word": "bland",
+         "said": "6 · −2",
          "fight": -2,
          "check": -2,
          "rests": "talking people round, or down; a lie that holds; a bard's songs"
@@ -13776,13 +13906,33 @@
          "label": "Against poison, disease, death, stunning, breath, bleeding and the draining of levels (Constitution)",
          "value": "+5 · death +7",
          "quality": "Constitution",
-         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels"
+         "against": "poison, disease, death, stunning, breath, bleeding and the draining of levels",
+         "parts": [
+          {
+           "value": "+5",
+           "against": "poison, disease, stunning, breath, bleeding and the draining of levels"
+          },
+          {
+           "value": "+7",
+           "against": "death"
+          }
+         ]
         },
         {
          "label": "Against magic, charms, fear and sleep (Wisdom)",
          "value": "+4 · charms +5 · fear +5",
          "quality": "Wisdom",
-         "against": "magic, charms, fear and sleep"
+         "against": "magic, charms, fear and sleep",
+         "parts": [
+          {
+           "value": "+4",
+           "against": "magic and sleep"
+          },
+          {
+           "value": "+5",
+           "against": "charms and fear"
+          }
+         ]
         },
         {
          "label": "Against madness (Intelligence)",
@@ -13818,7 +13968,8 @@
          "from": "calling",
          "check": 0
         }
-       ]
+       ],
+       "figures": true
       }
      }
     ],
@@ -14089,7 +14240,8 @@
      "lens_search",
      "the_map",
      "the_encyclopedia",
-     "the_journal"
+     "the_journal",
+     "the_figures"
     ],
     "deadlines": [],
     "capabilities": [
@@ -15025,15 +15177,15 @@
     "steps": [
      {
       "command": "follow:t__barrow_seen",
-      "digest": "331.60.i5ewlv.ssve8k.0.jbmfc5"
+      "digest": "332.60.l961pi.7iztyu.0.jbmfc5"
      },
      {
       "command": "talk_to(t__wenna)",
-      "digest": "334.60.1jmgoal.1t0ye0j.0.jbmfc5"
+      "digest": "335.60.1mq7te8.17r2tqt.0.jbmfc5"
      },
      {
       "command": "t__road",
-      "digest": "334.60.1jmgoal.1t0ye0j.0.jbmfc5"
+      "digest": "335.60.1mq7te8.17r2tqt.0.jbmfc5"
      }
     ],
     "complete": true
