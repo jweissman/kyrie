@@ -377,4 +377,25 @@ Feature: Start-up and loading
     Status: open (4 Dec)
     How: acceptance: CI's minutes a lane and the test files that start a world counted and held to fall; the
       interpreter's start and a fragment campaign's start measured in a ratchet
+
+  @OR-7432 @P1 @requirement
+  Scenario: The first country's contents drawn on first read, not at the start
+    Wanted: Of 8,144 entities the golden walk's start writes into the world (2,803 facts, 1,949 items, 1,126
+      passages, 765 places, 453 people, 373 scenery), its 58 turns name 441 (5%), and 448 of 453 people are made as
+      creatures without being met. Drawing a settlement's people, the deep's levels below the first and the far sites
+      when first read, as templates of the tree (OR-7431), would save by estimate 1 to 1.6 s of a warm 4.3 to 5.8 s
+      start: Deem itself is 2 to 5% of the start, Kyr's parse, install and filled templates the rest. SP-02 and
+      OR-2402 are the same case for countries beyond | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+    Status: open (4 Dec)
+    How: measured by scripts/performance/deem-share.ts --reach; first proof a deep level drawn on first descent,
+      the start's `world` and `install` stages falling by its share, the kept traces' play unchanged
+    When: M22-beta, Instruments
+
+  @OR-7439 @P3 @requirement
+  Scenario: Deem.parse cached where the catalog is checked, Kyr template holes kept
+    Wanted: The catalog's amounts are checked by Deem.parse uncached (src/rules/amounts.ts:17, 24;
+      src/rules/stat-expressions.ts:17: 355 parses, about 50 ms of every start) where Amounts.parse caches; Kyr
+      templates' holes are parsed cold at about 1 s with no parse store | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+    Status: open (4 Dec)
+    How: through Amounts.parse; acceptance: the start's Deem.parse under 5 ms in deem-share.ts
     When: M22-beta, Instruments

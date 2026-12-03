@@ -116,3 +116,12 @@ Feature: Religion and devotion
       every client; the encyclopedia's placeholder is nobody's; every god of a pantheon has a likeness or an emblem
       (a census, held only to fall)
     When: M22-beta, Game
+
+  @OR-7435 @P3 @requirement
+  Scenario: A shrine drawn whole by a Deem template
+    Wanted: faith.json's shrineForm, shrineLook, shrineSeat, shrinePractice, shrineHistory and localCult are composed
+      by hand in src/world/region-faith.ts:37-55; a `shrine` template makes the shrine whole (its form, look, seat,
+      practice, history and cult), so the workbench can sample it and the World stream can enrich it | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+    Status: open (4 Dec)
+    How: the template beside the TS first, keyed as the TS draws, so no world moves; then the TS retired
+    When: M22-beta, World
