@@ -89,3 +89,18 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
       actor's people, its heap measured against the quality gate's (the heap a turn keeps); BondsShown reads persona
       in place of grade; the persona's temperament and role kept as natureOf and roleOf
     When: M22-beta, World
+
+  @OR-7423 @P3 @direction
+  Scenario: The character sheet carries an epigraph suited to the character's calling or background
+    Wanted: An epigraph on the character sheet, drawn by the character's background, else their calling, from
+      data/generation/tables/epigraphs.json (41 lines: Butler's Odyssey, Shakespeare, Melville, the King James Version,
+      Spinoza, Pliny, Darwin, Rousseau, the Arabian Nights; epigraphFor fits 115 callings and backgrounds, every
+      calling at least once). Keyed by the character's identity, so the same character always has the same line; the
+      line said with its source, in small type, never in a hue | the owner, 4 December ("more flavor text on the
+      character sheet if you have a certain profession", rather than a screen to wait on)
+    Status: open (4 Dec): the table is in; two lines are held until their translations' licences are checked (the
+      Amarna letter, read as Moran's 1992; Newton's Principia, read as Cohen and Whitman's 1999). Which line, or none,
+      when nothing fits is the sheet's call (doc/design/character-page.md)
+    How: a direction; the engine's sheet model gains the line (CharacterSheets), the page draws it in the head band
+      under the name; contact sheets at 1280 and 390
+    When: after persona2-1204 lands, Game

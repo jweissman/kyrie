@@ -1,0 +1,632 @@
+{
+ "about": "Epigraphs for the character sheet, by the calling or the background they suit (the owner, 4 December: \"flavor text on the character sheet if you have a certain profession\"). Public-domain translations: Butler's Odyssey, the King James Version, Elwes's Spinoza, Bostock and Riley's Pliny. A line marked held is not shown until its translation's licence is checked (the repository is public).",
+ "epigraph": {
+  "discriminator": "id",
+  "groups": {
+   "people": [
+    {
+     "__value": "But tell me, and tell me true, what is the meaning of all this feasting, and who are these people? What is it all about?",
+     "source": "Book I, The Odyssey"
+    }
+   ],
+   "wheel": [
+    {
+     "__value": "…when the gods have made up their minds they do not change them lightly.",
+     "source": "Book III, The Odyssey"
+    }
+   ],
+   "silver": [
+    {
+     "__value": "Look, Pisistratus, man after my own heart, see the gleam of bronze and gold, of amber, ivory, and silver. Everything is so splendid that it is like seeing the palace of Olympian Jove.",
+     "source": "Book IV, The Odyssey"
+    }
+   ],
+   "dream": [
+    {
+     "__value": "Penelope, who was sleeping sweetly at the gates of dreamland, answered, “Sister, why have you come here? You do not come very often, but I suppose that is because you live such a long way off.”",
+     "source": "Book IV, The Odyssey"
+    }
+   ],
+   "sea-king": [
+    {
+     "__value": "Ajax was wrecked, for Neptune drove him on to the great rocks of Gyrae…",
+     "source": "Book IV, The Odyssey"
+    }
+   ],
+   "sphinx": [
+    {
+     "__value": "I was broken hearted when I heard that I must go back all that long and terrible voyage to Egypt; nevertheless, I answered, “I will do all, old man, that you have laid upon me…”",
+     "source": "Book IV, The Odyssey"
+    }
+   ],
+   "bright-eyes": [
+    {
+     "__value": "As the sun was going down they came to the sacred grove of Minerva, and there Ulysses sat down and prayed to the mighty daughter of Jove.",
+     "source": "Book VI, The Odyssey"
+    }
+   ],
+   "dancer": [
+    {
+     "__value": "How proud and delighted they must feel when they see so fair a scion as yourself going out to a dance…",
+     "source": "Book VI, The Odyssey"
+    }
+   ],
+   "dancing-master": [
+    {
+     "__value": "So now, please, some of you who are the best dancers set about dancing, that our guest on his return home may be able to tell his friends how much we surpass all other nations…",
+     "source": "Book VIII, The Odyssey"
+    }
+   ],
+   "harvest": [
+    {
+     "__value": "There are meadows that in some places come right down to the sea shore, well watered and full of luscious grass… there is level land for ploughing, and it would always yield heavily at harvest time, for the soil is deep.",
+     "source": "Book IX, The Odyssey"
+    }
+   ],
+   "nobody": [
+    {
+     "__value": "…my name is Noman; this is what my father and mother and my friends have always called me.",
+     "source": "Book IX, The Odyssey"
+    }
+   ],
+   "cyclops": [
+    {
+     "__value": "Strangers, who are you? Where do sail from? Are you traders, or do you sail the sea as rovers…?",
+     "source": "Book IX, The Odyssey"
+    }
+   ],
+   "aenean": [
+    {
+     "__value": "Take this herb, which is one of great virtue, and keep it about you when you go to Circe’s house…",
+     "source": "Book X, The Odyssey"
+    }
+   ],
+   "maze-minder": [
+    {
+     "__value": "Then I saw Phaedra, and Procris, and fair Ariadne daughter of the magician Minos, whom Theseus was carrying off from Crete to Athens…",
+     "source": "Book XI, The Odyssey"
+    }
+   ],
+   "diplomat": [
+    {
+     "__value": "We will say no more, however, about this, for we can both of us deceive upon occasion…",
+     "source": "Book XIII, The Odyssey"
+    }
+   ],
+   "guide": [
+    {
+     "__value": "Give me your advice therefore, and let me have a good guide to go with me and show me the way.",
+     "source": "Book XV, The Odyssey"
+    }
+   ],
+   "vanity": [
+    {
+     "__value": "I was a rich man once, and did much wrong in the stubbornness of my pride…",
+     "source": "Book XVIII, The Odyssey"
+    }
+   ],
+   "goat": [
+    {
+     "__value": "We will tell Melanthius to bring us in some goats tomorrow, the best he has…",
+     "source": "Book XXI, The Odyssey"
+    }
+   ],
+   "lion": [
+    {
+     "__value": "You would have enjoyed it if you could have seen him standing there all bespattered with blood and filth, and looking just like a lion.",
+     "source": "Book XXIII, The Odyssey"
+    }
+   ],
+   "victory": [
+    {
+     "__value": "Cease shooting for the present and leave the matter to the gods, but in the morning let heaven give victory to whom it will.",
+     "source": "Book XXI, The Odyssey"
+    }
+   ],
+   "king": [
+    {
+     "__value": "I looked this way, and I looked that way, and there was no light. Then I looked towards the king, my lord, and there was light.",
+     "source": "Amarna Letter EA 266",
+     "held": "the translation reads as W. L. Moran’s (1992), not public domain: shown only once its source is checked"
+    }
+   ],
+   "eagle": [
+    {
+     "__value": "It is said that this is the only bird that has never been killed by lightning; hence it is, that usage has pronounced it to be the armour-bearer of Jove.",
+     "source": "Pliny the Elder, Natural History"
+    }
+   ],
+   "pantheist": [
+    {
+     "__value": "Besides God no substance can be granted or conceived.",
+     "source": "Prop. XIV, The Ethics, Spinoza"
+    }
+   ],
+   "biologist": [
+    {
+     "__value": "A man who dares to waste one hour of time has not discovered the value of life.",
+     "source": "The Life and Letters of Charles Darwin"
+    }
+   ],
+   "whale": [
+    {
+     "__value": "At the well known, methodic intervals, the whale’s glittering spout was regularly announced from the manned mast-heads…",
+     "source": "The Chase, First Day, Moby-Dick"
+    }
+   ],
+   "aethiopian": [
+    {
+     "__value": "Every one knows the fine story of Perseus and Andromeda; how the lovely Andromeda, the daughter of a king, was tied to a rock on the sea-coast…",
+     "source": "The Honor and Glory of Whaling, Moby-Dick"
+    }
+   ],
+   "faith": [
+    {
+     "__value": "But Faith, like a jackal, feeds among the tombs, and even from these dead doubts she gathers her most vital hope.",
+     "source": "The Chapel, Moby-Dick"
+    }
+   ],
+   "philosopher": [
+    {
+     "__value": "Top-heavy was the ship as a dinnerless student with all Aristotle in his head.",
+     "source": "Queequeg in His Coffin, Moby-Dick"
+    }
+   ],
+   "fox": [
+    {
+     "__value": "We have seen nothing, we are beastly: subtle as the fox for prey…",
+     "source": "Cymbeline 3.3, Shakespeare"
+    }
+   ],
+   "city": [
+    {
+     "__value": "Let Rome in Tiber melt, and the wide arch of the ranged empire fall! Here is my space.",
+     "source": "Antony and Cleopatra 1.1, Shakespeare"
+    }
+   ],
+   "academy": [
+    {
+     "__value": "Our court shall be a little academe, still and contemplative in living art.",
+     "source": "Love's Labour's Lost 1.1, Shakespeare"
+    }
+   ],
+   "accident": [
+    {
+     "__value": "Thy sin’s not accidental, but a trade.",
+     "source": "Measure for Measure 3.1, Shakespeare"
+    }
+   ],
+   "angel": [
+    {
+     "__value": "O, what may man within him hide, though angel on the outward side!",
+     "source": "Measure for Measure 3.2, Shakespeare"
+    }
+   ],
+   "street": [
+    {
+     "__value": "Here the street is narrow. The throng that follows Caesar at the heels, of Senators, of Praetors, common suitors, will crowd a feeble man almost to death…",
+     "source": "Julius Caesar 2.4, Shakespeare"
+    }
+   ],
+   "street-rat": [
+    {
+     "__value": "“Save my life, genie,” said Aladdin, “and bring my palace back.”",
+     "source": "The Arabian Nights"
+    }
+   ],
+   "the-circle": [
+    {
+     "__value": "When the circle and the writing were finished, she stood in the middle of it and repeated some verses…",
+     "source": "The Arabian Nights"
+    }
+   ],
+   "the-fire": [
+    {
+     "__value": "And thou shalt not let any of thy seed pass through the fire to Moloch…",
+     "source": "Leviticus"
+    }
+   ],
+   "decalogue": [
+    {
+     "__value": "And he was there with the Lord forty days and forty nights; he did neither eat bread, nor drink water. And he wrote upon the tables the words of the covenant…",
+     "source": "Exodus"
+    }
+   ],
+   "tragedian": [
+    {
+     "__value": "For in much wisdom is much grief: and he that increaseth knowledge increaseth sorrow.",
+     "source": "Ecclesiastes"
+    }
+   ],
+   "egoist": [
+    {
+     "__value": "I mean to present my fellow-mortals with a man in all the integrity of nature; and this man shall be myself.",
+     "source": "The Confessions of J. J. Rousseau"
+    }
+   ],
+   "physicist": [
+    {
+     "__value": "The force of matter is the inherent power of resistance, by which any body, so far as it is in itself, persists in its state either of rest or of moving uniformly in a straight direction.",
+     "source": "Principia, Newton",
+     "held": "not Motte’s 1729 wording; it reads as I. B. Cohen and A. Whitman’s (1999), not public domain: shown only once its source is checked"
+    }
+   ]
+  }
+ },
+ "epigraphFor": {
+  "discriminator": "fit",
+  "groups": {
+   "acolyte": [
+    "wheel"
+   ],
+   "alchemist": [
+    "aenean"
+   ],
+   "animal_handler": [
+    "eagle"
+   ],
+   "apothecary": [
+    "aenean"
+   ],
+   "appraiser": [
+    "silver"
+   ],
+   "arcanist": [
+    "the-circle"
+   ],
+   "archaeologist": [
+    "sphinx"
+   ],
+   "archer": [
+    "victory"
+   ],
+   "architect": [
+    "maze-minder"
+   ],
+   "archivist": [
+    "academy"
+   ],
+   "aristocrat": [
+    "dancer"
+   ],
+   "artist": [
+    "egoist"
+   ],
+   "ascetic": [
+    "decalogue"
+   ],
+   "assassin": [
+    "accident"
+   ],
+   "bandit": [
+    "fox"
+   ],
+   "bard": [
+    "dancing-master",
+    "egoist"
+   ],
+   "botanist": [
+    "biologist"
+   ],
+   "burglar": [
+    "accident"
+   ],
+   "caravaner": [
+    "sphinx"
+   ],
+   "cardsharp": [
+    "nobody"
+   ],
+   "champion": [
+    "lion"
+   ],
+   "cleric": [
+    "wheel",
+    "faith"
+   ],
+   "commoner": [
+    "harvest"
+   ],
+   "courtesan": [
+    "city"
+   ],
+   "courtier": [
+    "diplomat"
+   ],
+   "criminal": [
+    "accident"
+   ],
+   "cultist": [
+    "the-fire"
+   ],
+   "cutpurse": [
+    "accident"
+   ],
+   "dancer": [
+    "dancer",
+    "dancing-master"
+   ],
+   "diamantaire": [
+    "silver"
+   ],
+   "diplomat": [
+    "diplomat"
+   ],
+   "dragon_slayer": [
+    "aethiopian"
+   ],
+   "dungeon_delver": [
+    "maze-minder"
+   ],
+   "entertainer": [
+    "dancing-master"
+   ],
+   "exile": [
+    "vanity"
+   ],
+   "explorer": [
+    "sphinx"
+   ],
+   "fabulist": [
+    "nobody"
+   ],
+   "farmer": [
+    "harvest"
+   ],
+   "fisherman": [
+    "whale"
+   ],
+   "fortuneteller": [
+    "wheel"
+   ],
+   "gameskeeper": [
+    "goat"
+   ],
+   "gladiator": [
+    "lion"
+   ],
+   "guard": [
+    "street"
+   ],
+   "herald": [
+    "people"
+   ],
+   "herbalist": [
+    "aenean"
+   ],
+   "herdsman": [
+    "cyclops",
+    "goat"
+   ],
+   "hermit": [
+    "faith",
+    "decalogue"
+   ],
+   "historian": [
+    "academy",
+    "tragedian"
+   ],
+   "hunter": [
+    "eagle",
+    "fox"
+   ],
+   "innkeeper": [
+    "people"
+   ],
+   "inquisitor": [
+    "angel",
+    "the-fire"
+   ],
+   "invoker": [
+    "the-circle"
+   ],
+   "jewelcrafter": [
+    "silver"
+   ],
+   "librarian": [
+    "academy"
+   ],
+   "mage": [
+    "maze-minder",
+    "the-circle"
+   ],
+   "mendicant": [
+    "vanity"
+   ],
+   "mercenary": [
+    "lion"
+   ],
+   "merchant": [
+    "silver"
+   ],
+   "messenger": [
+    "street"
+   ],
+   "miller": [
+    "harvest"
+   ],
+   "missionary": [
+    "bright-eyes"
+   ],
+   "monk": [
+    "pantheist",
+    "decalogue"
+   ],
+   "monster_hunter": [
+    "whale",
+    "aethiopian"
+   ],
+   "mystic": [
+    "dream",
+    "the-circle"
+   ],
+   "navigator": [
+    "sea-king"
+   ],
+   "noble": [
+    "dancer",
+    "city"
+   ],
+   "orchardist": [
+    "harvest"
+   ],
+   "outlander": [
+    "people"
+   ],
+   "outlaw": [
+    "fox"
+   ],
+   "pathfinder": [
+    "guide"
+   ],
+   "performer": [
+    "dancing-master"
+   ],
+   "philosopher": [
+    "pantheist",
+    "philosopher"
+   ],
+   "physician": [
+    "biologist"
+   ],
+   "pickpocket": [
+    "accident",
+    "street-rat"
+   ],
+   "pirate": [
+    "sea-king"
+   ],
+   "playwright": [
+    "egoist"
+   ],
+   "poet": [
+    "dream",
+    "egoist"
+   ],
+   "politician": [
+    "diplomat"
+   ],
+   "priest": [
+    "bright-eyes",
+    "faith"
+   ],
+   "raider": [
+    "cyclops"
+   ],
+   "ranger": [
+    "guide",
+    "eagle"
+   ],
+   "refugee": [
+    "street-rat"
+   ],
+   "royalty": [
+    "city"
+   ],
+   "runner": [
+    "street"
+   ],
+   "sage": [
+    "bright-eyes",
+    "tragedian"
+   ],
+   "sailor": [
+    "sea-king",
+    "whale"
+   ],
+   "scholar": [
+    "philosopher",
+    "academy"
+   ],
+   "scout": [
+    "guide"
+   ],
+   "scribe": [
+    "philosopher",
+    "decalogue"
+   ],
+   "secretkeeper": [
+    "angel"
+   ],
+   "sharpshooter": [
+    "victory"
+   ],
+   "ship_captain": [
+    "sea-king"
+   ],
+   "shipwright": [
+    "sea-king"
+   ],
+   "skinner": [
+    "goat"
+   ],
+   "smuggler": [
+    "cyclops"
+   ],
+   "soldier": [
+    "victory"
+   ],
+   "spy": [
+    "nobody",
+    "diplomat"
+   ],
+   "storyteller": [
+    "aethiopian"
+   ],
+   "street_vendor": [
+    "street"
+   ],
+   "templar": [
+    "the-fire"
+   ],
+   "thief": [
+    "nobody",
+    "accident"
+   ],
+   "town_crier": [
+    "street"
+   ],
+   "tracker": [
+    "guide"
+   ],
+   "trader": [
+    "silver"
+   ],
+   "tragedian": [
+    "tragedian"
+   ],
+   "vagabond": [
+    "vanity",
+    "street-rat"
+   ],
+   "virtuoso": [
+    "egoist"
+   ],
+   "warlord": [
+    "lion"
+   ],
+   "warrior": [
+    "lion"
+   ],
+   "wayfarer": [
+    "people"
+   ],
+   "witch": [
+    "the-circle"
+   ],
+   "witch_hunter": [
+    "angel"
+   ],
+   "wretch": [
+    "vanity"
+   ],
+   "yeoman": [
+    "harvest"
+   ],
+   "zoologist": [
+    "eagle",
+    "biologist"
+   ]
+  }
+ }
+}
