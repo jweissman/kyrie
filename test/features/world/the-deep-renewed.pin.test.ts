@@ -53,8 +53,8 @@ describe('World › The deep renewed', () => {
   it('rolls what newcomers carry on Deem by their kind and depth, more deeper', () => {
     const at = (kind: string, depth: number) => [0, 1, 2, 3, 4, 5, 6, 7].map(n => DeepCarried.roll(`k${n}`, kind, depth));
     // Robbers and their like carry a purse and a thing or two; beasts carry little coin and seldom anything.
-    expect(at('humanoid', 0).every(r => r.things >= 1 && r.coin > 0)).toBe(true);
-    expect(at('beast', 0).reduce((n, r) => n + r.things, 0)).toBeLessThan(at('humanoid', 0).reduce((n, r) => n + r.things, 0));
+    expect(at('humanoid', 0).every(r => r.count >= 1 && r.count === r.things.length && r.coin > 0)).toBe(true);
+    expect(at('beast', 0).reduce((n, r) => n + r.count, 0)).toBeLessThan(at('humanoid', 0).reduce((n, r) => n + r.count, 0));
     // Deeper, a better tier and more coin.
     expect(at('humanoid', 0).every(r => ['negligible', 'minor'].includes(r.tier))).toBe(true);
     expect(at('humanoid', 3).every(r => ['major', 'grand'].includes(r.tier))).toBe(true);

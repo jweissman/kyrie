@@ -15,9 +15,11 @@
  },
  "possessions": {
   "__no_id": true,
-  "things": "=lookup(possessionCount, #kind ?? any)",
+  "_count": "=lookup(possessionCount, #kind ?? any)",
   "purse": "=lookup(possessionPurse, #kind ?? any)",
   "tier": "=lookup(possessionTier, #deep ?? d0)",
+  "things": "=genList(loot, #_count)",
+  "count": "=count(#things)",
   "coin": "=#purse * (1 + (#depth ?? 0))"
  }
 }
