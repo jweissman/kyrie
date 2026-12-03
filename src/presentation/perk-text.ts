@@ -1,4 +1,4 @@
-import { Canon } from '../canon/canon';
+import { Abilities } from '../ports/abilities';
 import type { Perk } from '../rules/catalog-schema';
 import { MechanicsText } from './mechanics-text';
 
@@ -23,7 +23,7 @@ export class PerkText {
     if (b.loot) { out.push(`${b.loot} more common supplies from a good search`); }
     if (b.spellDuration) { out.push(`what they cast lasts ${b.spellDuration} turn${b.spellDuration === 1 ? '' : 's'} longer`); }
     for (const [ability, m] of Object.entries(b.abilityDamage ?? {})) {
-      const name = (Canon.abilities[ability]?.name ?? ability).toLowerCase();
+      const name = (Abilities.of(ability)?.name ?? ability).toLowerCase();
       out.push(m === 1.5 ? `${name} does half again as much damage` : `${name} does ${m}× damage`);
     }
     return out;
