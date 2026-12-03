@@ -34,13 +34,15 @@ describe('surfaces earned', () => {
   // The lenses once act I is over (the owner, 27 November, late, OR-1880: "they unfold after act I"), and early by a
   // perk; and the map at the third level, before them (the owner, 2 December: "l. 3 should probably just come with
   // one"; Earned.drawn), as a map of the land carried earns it at any.
-  it('earns the map at the third level, and every lens at the fourth', async () => {
+  // And the figures with them, the numbers behind the character page's words (the owner, 3 December: "a more advanced
+  // version of the character sheet you get at act II along with the map"; OR-7410).
+  it('earns the map at the third level, and every lens and the figures at the fourth', async () => {
     const third = await Tiny.start(rooms, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 3,
       backgroundId: 'soldier' }] });
     expect(third.screen.surfaces).toEqual(['the_map']);
     const t = await Tiny.start(rooms, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 4,
       backgroundId: 'soldier' }] });
-    expect(t.screen.surfaces).toEqual([...Earned.lenses, 'the_map']);
+    expect(t.screen.surfaces).toEqual([...Earned.lenses, 'the_map', 'the_figures']);
   });
   it('earns a perk\'s lens at the first: the haggler\'s people', async () => {
     const t = await Tiny.start(rooms, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 1,

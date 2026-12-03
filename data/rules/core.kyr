@@ -153,13 +153,14 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // The engine writes it (CreatureFacts), never a module, and only by a find (the owner's playtest of 27 November: level
   // alone earns nothing): the map once one of the company carries a map of the land, or has come to the third level
   // (the owner, 2 December: "l. 3 should probably just come with one"); the encyclopedia once it has stood in a
-  // library; the journal once one of it has done the work of learning (a scholar, a scribe). No find grants a lens yet,
-  // so none is earned.
+  // library; the journal once one of it has done the work of learning (a scholar, a scribe); the figures (the numbers
+  // behind the character page's words) once act I is over. No find grants a lens yet, so none is earned.
   Kind surface. Relation earned(group, surface).
   Entity lens_talk: surface "the talk lens". Entity lens_go: surface "the places lens".
   Entity lens_look: surface "the things lens". Entity lens_wait: surface "the time lens".
   Entity lens_search: surface "the search". Entity the_map: surface "the map".
   Entity the_encyclopedia: surface "the encyclopedia". Entity the_journal: surface "the journal".
+  Entity the_figures: surface "the figures".
   // A place where books are kept to be read: having stood in one, the company has the encyclopedia.
   Relation library(place).
   // The calling each of the company follows (its class): who someone is, not only what they can do. A warrior's arc

@@ -12,13 +12,16 @@ import { ModuleWriter } from './module-writer';
 // only ever asserted: what is earned is kept. Every client reads it the same way (Screen.surfaces), and a world that
 // keeps no earning (a fragment without the shared kernel) shows every surface, as before.
 export type Lens = 'lens_talk' | 'lens_go' | 'lens_look' | 'lens_wait' | 'lens_search';
-export type Surface = Lens | 'the_map' | 'the_encyclopedia' | 'the_journal';
+// The figures (the owner, 3 December: "a more advanced version of the character sheet you get at act II along with the
+// map"): the numbers behind the character page's words, each quality's score and what it adds, once act I is over.
+export type Surface = Lens | 'the_map' | 'the_encyclopedia' | 'the_journal' | 'the_figures';
 // What the company is now, for what it earns: whether one of it does the work of learning, whether one of it carries
 // a map of the land, the highest level among it, and the perks its people hold.
 export interface Earning { learning: boolean; mapped: boolean; level?: number; perks?: readonly string[] }
 export class Earned {
   static readonly lenses: readonly Lens[] = ['lens_talk', 'lens_go', 'lens_look', 'lens_wait', 'lens_search'];
-  static readonly surfaces: readonly Surface[] = [...Earned.lenses, 'the_map', 'the_encyclopedia', 'the_journal'];
+  static readonly surfaces: readonly Surface[] = [...Earned.lenses, 'the_map', 'the_encyclopedia', 'the_journal',
+    'the_figures'];
   // The catalog's maps of the land (data/catalog/items): carried, any of them is a map found. A chart of the stars is
   // not one.
   static readonly maps: ReadonlySet<string> = new Set(['map', 'ancient_map', 'faded_map', 'tattered_map',
@@ -39,7 +42,8 @@ export class Earned {
     const lenses = (at.level ?? 0) >= Earned.act ? Earned.lenses
       : Earned.lenses.filter(l => (at.perks ?? []).some(p => Earned.perks[p]?.includes(l)));
     return [...lenses, ...at.mapped || (at.level ?? 0) >= Earned.drawn ? ['the_map' as const] : [], ...at.learning ? ['the_journal' as const] : [],
-      ...Earned.library(world, company) ? ['the_encyclopedia' as const] : []];
+      ...Earned.library(world, company) ? ['the_encyclopedia' as const] : [],
+      ...(at.level ?? 0) >= Earned.act ? ['the_figures' as const] : []];
   }
   // Whether the company stands in a library, or has stood in one.
   private static library(world: World, company: string): boolean {

@@ -11,7 +11,7 @@ import { PartyCapabilities } from '../rules/party-capabilities';
 import { Overlays } from '../overlays';
 import { CreatureSchema, type Attribute, type Creature } from '../creature';
 import type { Campaign } from '../campaign/campaign';
-import { ModuleWriter } from 'kyr-lang';
+import { Earned, ModuleWriter } from 'kyr-lang';
 import { Openings } from './openings';
 import { MechanicsText } from './mechanics-text';
 import { SkyGifts } from '../rules/sky-gifts';
@@ -25,6 +25,10 @@ export interface QualityRow {
   short: string;
   // The score said as a graded word (QualityWords: mighty, nimble, brilliant).
   word: string;
+  // What the page says of it, one or the other, never both (the owner, 3 December: "We shouldn't present both the
+  // eco-humanized description of the attribute and the number"; OR-7410): its word on the ordinary sheet, its score
+  // and what a check on it adds once the figures are earned (Earned's the_figures, at act II: CharacterSheets.shown).
+  said: string;
   // What a fight reads (Orsino's rounding) and what a check reads (rounded down): the same score, two rules.
   fight: number; check: number;
   rests: string;
@@ -32,7 +36,10 @@ export interface QualityRow {
 export interface SkillRow { id: string; name: string; text: string; from: string; check?: number; means?: boolean }
 // A save says, as fields, the quality it rests on and what it holds out against (OR-5200: the page had read them back
 // out of its label, "Against poison and disease (Constitution)").
-export interface Bearing { label: string; value: string; quality?: string; against?: string }
+// Where some kinds of a save hold out better than the rest (a perk's +2 against charms), each figure with the kinds it
+// holds against, lowest first ("+1 sleep", "+2 magic, charms and fear"), so that no kind is said twice.
+export interface Bearing { label: string; value: string; quality?: string; against?: string;
+  parts?: { value: string; against: string }[] }
 // What a member is, worked out by the rules the game plays by, never written beside them: their qualities as they
 // stand (equipment, wounds and conditions counted), how they fight and are fought, their saves, and their skills.
 export interface CharacterSheet {
@@ -41,6 +48,8 @@ export interface CharacterSheet {
   specialty?: { name: string; about: string; of: string; prayers: boolean };
   // The sign they were born under and every gift of it, each by its rule (OR-117: "Just give them both things").
   born?: { sign: string; gifts: string[] };
+  // Whether the figures are earned (act II): the qualities said by their scores, and what each bears on (rests).
+  figures?: boolean;
 }
 // One way to spend a level's development, with what it would change, worked out by doing it to a copy.
 export interface DevelopmentOption {
@@ -84,7 +93,14 @@ export class CharacterSheets {
     const development = this.development(catalog, c, {
       ...at, ...developing ? { opens: Openings.of(campaign) } : {}, named,
       why: asleep ? `Not while ${c.name} sleeps` : 'Not just now' });
-    return { sheet: this.sheet(catalog, c), ...development ? { development } : {} };
+    const figures = Earned.of(world, campaign.playerActor).includes('the_figures');
+    return { sheet: this.shown(this.sheet(catalog, c), figures), ...development ? { development } : {} };
+  }
+  // The sheet as the page shows it: each quality by its word, or once the figures are earned, by its score and what a
+  // check on it adds ("16 · +3"); never both (OR-7410).
+  static shown(sheet: CharacterSheet, figures: boolean): CharacterSheet {
+    return { ...sheet, figures, qualities: sheet.qualities.map(q => ({ ...q,
+      said: figures ? `${q.score} · ${this.signed(q.check)}` : q.word })) };
   }
   // The module's skills, found once for its entities (again where they grow), not by going through every entity for
   // every member's sheet on every page (OR-863).
@@ -141,6 +157,7 @@ export class CharacterSheets {
     return {
       qualities: CreatureSchema.attributes.map(id => ({ id, name: this.names[id], short: this.shorts[id],
         score: scores[id], base: c.base[id], word: QualityWords.of(id, scores[id]),
+        said: QualityWords.of(id, scores[id]),
         fight: Fighting.statMod(scores[id]), check: Math.floor((catalog.quality(c, id) - 10) / 2),
         rests: this.rests[id] })),
       fighting: this.fighting(catalog, c), saves: this.saves(catalog, c), skills: this.skills(catalog, c),
@@ -231,8 +248,22 @@ export class CharacterSheets {
         .map(([k]) => ({ word: this.harms[k]!, more: Effects.saveModifier(f, k) - all })).filter(x => x.more)
         .map(x => ` · ${x.word} ${this.signed(n + x.more)}`).join('');
       return { label: `Against ${this.list(list)} (${this.names[quality]})`, value: `${this.signed(n)}${more}`,
-        quality: this.names[quality], against: this.list(list) };
+        quality: this.names[quality], against: this.list(list),
+        ...more ? { parts: this.parts(f, quality, n, all) } : {} };
     });
+  }
+  // A save's kinds grouped by what each adds, lowest first: "+1 sleep", "+2 magic, charms and fear".
+  private static parts(f: ReturnType<typeof CombatProjection.fighter>, quality: Attribute, n: number, all: number):
+    { value: string; against: string }[] {
+    const kinds = RuleConstants.saveKinds as Record<string, Attribute>, by = new Map<number, string[]>();
+    for (const [k, q] of Object.entries(kinds)) {
+      const word = this.harms[k];
+      if (q !== quality || !word) { continue; }
+      const total = n + Effects.saveModifier(f, k) - all;
+      if (!(by.get(total) ?? []).includes(word)) { by.set(total, [...by.get(total) ?? [], word]); }
+    }
+    return [...by].sort(([a], [b]) => a - b).map(([total, words]) => ({ value: this.signed(total),
+      against: this.list(words) }));
   }
   // Levels taken by the dead, said plainly: what they stand at now, and what gives the rest back (see LevelDrain).
   static drained(catalog: ItemCatalog, c: Creature, level: number): Bearing[] {

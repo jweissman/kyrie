@@ -1,7 +1,8 @@
-import { PresentationResources, type Face } from '../ports/presentation-resources';
+import { PresentationResources, type Face, type Portrait } from '../ports/presentation-resources';
 import type { Campaign } from '../campaign/campaign';
 import type { TargetRow } from './screen-types';
 import type { MemberRow } from './screen-types';
+import { LikenessFrames } from './likeness-frame';
 
 // The painting each person is met in, the same wherever they are met, and no one else of their country's (see
 // Sittings): small and large, where the face sits, and its credit.
@@ -22,6 +23,12 @@ export class Portraits {
   // The painting one who joined the company was met in (by the group they joined as, as the place they were met in
   // shows them), for their page and for how their portrait presents: Leif, met as a man with a lute in the taproom, had
   // been a woman bard on his own page, his name saying nothing of him (the owner's fresh session, 7 November).
+  // A member's painting, where they have one of their own, and the likeness every client draws them by, held round by
+  // its face (LikenessFrames): their painting's, else their calling's portrait's.
+  static on(portrait: Portrait | undefined, face: Face | undefined): Pick<MemberRow, 'portrait' | 'likeness'> {
+    const likeness = LikenessFrames.of({ ...portrait ? { portrait } : {}, ...face ? { face } : {} });
+    return { ...portrait ? { portrait } : {}, ...likeness ? { likeness } : {} };
+  }
   static met(campaign: Campaign, ref: string | undefined): string | undefined {
     const world = campaign.world, joined = ref && world.relates('joinedAs') ? world.one('joinedAs', ref) : undefined;
     const sittings = PresentationResources.sittings();

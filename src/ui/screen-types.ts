@@ -5,6 +5,7 @@ import type { Counter } from './trade-model';
 import type { Danger } from '../presentation/danger-sense';
 import type { CharacterSheet, Development, Recruit } from '../presentation/character-sheet';
 import type { Face } from '../ports/presentation-resources';
+import type { LikenessFrame } from './likeness-frame';
 
 // Renderer-independent game screen contract. Every executable leaf carries a PlayerView command id; the client
 // never decides what is legal. Rows describe what the party can perceive at its current location.
@@ -199,6 +200,8 @@ export interface MemberRow {
   portrait?: { src: string; large: string; focus: number; across?: number; credit?: string };
   // A portrait of someone of their calling, people and presentation, where one fits (see CompanyPortraits).
   face?: Face;
+  // Either, as a round frame holds it by its face (see LikenessFrames): what every client draws a member's face by.
+  likeness?: LikenessFrame;
   overlays?: { id: string; name: string; role: string; grants: string[] }[];
 }
 // A card table's hand as it stands (data/generation/town/neighbours.kyrt's table): the tricks each side has taken,

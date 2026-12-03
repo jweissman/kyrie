@@ -8,19 +8,21 @@ import { ZxScreen } from '../../../web/reader/spectrum/zx-screen';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's statbox says every name
 // whole (OR-2544, the lookbook's character frame at 390×844: HEAL, LEVE, STRE, DEXT, INTE, WISD, CONS, CHAR, where a
-// desk said them whole). Each quality is one line, its name, its bar and its word and score. At a desk its name is
-// whole and its bar eight cells; on a phone it is the engine's short name for it (STR, DEX: CharacterSheets.shorts, as
-// a stat block says them), the rest whole (HEALTH, LEVEL), and its bar four, so that the longest name beside the bar
-// and the longest word and score fits the box's line: the whole width of a phone's narrowest grid (fifteen cells, at
-// one or two device pixels to one; seventeen at three), a desk's twenty beside the painting, less a character's padding
-// each side and one for the face's measure. Two lines a quality on a phone (tried first) said the names whole but
-// pushed Wisdom and below out of the box; short names with a bar of eight still cut HEALTH on the narrowest grid.
+// desk said them whole). Each quality is one line, its name, its bar and its word (or its score: OR-7410). At a desk
+// its name is whole and its bar eight cells; on a phone it is the engine's short name for it (STR, DEX:
+// CharacterSheets.shorts, as a stat block says them), the rest whole (HEALTH, LEVEL), and its bar four, so that the
+// longest name beside the bar and the longest word fits the box's line: the whole width of a phone's narrowest grid
+// (fifteen cells, at one or two device pixels to one; seventeen at three), a desk's twenty beside the painting, less a
+// character's padding each side and one for the face's measure. Two lines a quality on a phone (tried first) said the
+// names whole but pushed Wisdom and below out of the box; short names with a bar of eight still cut HEALTH on the
+// narrowest grid.
 class Statbox {
-  // A member at their longest: every quality's longest word at a two-figure score.
+  // A member at their longest: every quality said by its longest word (the figures' "18 · +4" is shorter).
   static member(): MemberRow {
     const qualities = (Object.keys(QualityWords.scales) as (keyof typeof QualityWords.scales)[]).map(id => ({ id,
       name: CharacterSheets.names[id], short: CharacterSheets.shorts[id], score: 18,
-      word: [...QualityWords.scales[id]].sort((a, b) => b.length - a.length)[0]! }));
+      word: [...QualityWords.scales[id]].sort((a, b) => b.length - a.length)[0]! }))
+      .map(q => ({ ...q, said: q.word }));
     return { hp: 14, maxHp: 14, level: 1, sheet: { qualities } } as unknown as MemberRow;
   }
   // Characters a line of the box is sure to hold.

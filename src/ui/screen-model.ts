@@ -372,7 +372,7 @@ export class ScreenModel {
       const face = portraits.member(m, { ...pronoun ? { pronoun } : {}, ...likeness ? { likeness } : {} }, taken);
       const emblems = [m.raceId, m.classId].filter((x): x is string => !!x && Emblems.has(x));
       return { id: m.id, ...(ref ? { ref } : {}), name: m.name, line: `${race} ${klass}`.toLowerCase(), emblems,
-        ...met || (own && likenesses.ids.has(own)) ? { portrait: likenesses.portrait(likeness!) } : {},
+        ...Portraits.on(met || (own && likenesses.ids.has(own)) ? likenesses.portrait(likeness!) : undefined, face),
         ...face ? { face } : {}, ...m.classId ? { calling: m.classId } : {},
         ...(background ? { background } : {}), level: m.level, hp: m.hp, maxHp: m.maxHp, mana: m.mana,
         maxMana: m.maxMana, ...(m.maxSlots ? { slots: m.slots, maxSlots: m.maxSlots } : {}),
