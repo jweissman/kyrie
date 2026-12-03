@@ -15,11 +15,6 @@
    "since": "2026-11-27",
    "why": "\"what pulls after an aim > offers the asking that would tell of somewhere\" passes alone (5 of 5) and failed under the machine's load in three unrelated gates in a night (the rules gate twice, a docs-only commit; the combat builder's test:small twice), at 2.9 to 4.0 s: a walk that runs near its time bound when other suites share the machine",
    "lower": "the asking found by AimSuccessor over a Tiny world where nothing known leads anywhere, its offered row asserted directly, without walking the first town"
-  },
-  "test/small/forecast-time.test.ts": {
-   "since": "2026-12-02",
-   "why": "a wall-clock bound (1.2 s locally) that the stable reckoning brought to its edge: about 1.4 s of processor time alone, 1.4-2.0 s at a load of nine; it failed three landings on 2 December for reasons outside the change under test (OR-7320)",
-   "lower": "the quality gate's fight timings (scripts/quality/fight-timings.ts) and a reckoning cost counted in trials, not milliseconds, once OR-7320 reads the reckoning ahead"
   }
  }
 }

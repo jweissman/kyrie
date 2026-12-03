@@ -19,17 +19,12 @@ const world = (lit: boolean) => `
 type Fought = Record<'fought', (...a: unknown[]) => unknown>;
 const sense = DangerSense as unknown as Fought, fought = sense.fought;
 afterEach(() => { sense.fought = fought; });
-// Nothing reckoned before kept: another spec's band of the same ids would otherwise be read as this one.
-const forget = () => {
-  for (const k of ['tried', 'reckoned', 'foreseen', 'verdicts', 'under']) {
-    ((DangerSense as unknown as Record<string, { clear(): void }>)[k]!).clear();
-  }
-};
 // The rats' mark once the company has gone through the arch, and how many fights that turn played.
 const into = async (lit: boolean, ahead: boolean) => {
   const t = await Tiny.start(world(lit), { horizon: ['inhabitants', 'canon'],
     party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
-  forget();
+  // Nothing reckoned before kept: the same tiny world begun again is the same game (OR-7320), and would read it.
+  DangerSense.forget();
   const r = new Runner(t.session), said = r.said(), counted = { n: 0 };
   if (ahead) { r.idle(); }
   sense.fought = (...a: unknown[]) => { counted.n++; return fought.apply(DangerSense, a); };

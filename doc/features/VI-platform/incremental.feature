@@ -385,6 +385,42 @@ Feature: Incremental computation
     Test: is marked as it would be, the turn into its room playing no fight (in the dark)
     Sources: OR-4540; perf5, 30 Nov
 
+  Scenario: A fight's forecast, made while the player read, is joined at once
+    Spec: test/small/forecast-time.test.ts
+    In: a fight reckoned before it is joined
+    Test: is joined at once where it was made while the player read
+    Sources: OR-7320; forecast-1203, 3 Dec
+
+  Scenario: A fight's forecast made afresh plays as few fights as settle it
+    Spec: test/small/forecast-time.test.ts
+    In: a fight reckoned before it is joined
+    Test: is made afresh in as few fights as settle what it says
+    Sources: OR-7320; forecast-1203, 3 Dec
+
+  Scenario: A fight's forecast kept reads as it reads made afresh
+    Spec: test/small/forecast-keyed.test.ts
+    In: a forecast kept by what it depends on
+    Test: reads kept as it reads made afresh, in either order
+    Sources: OR-7320; forecast-1203, 3 Dec
+
+  Scenario: A fight's forecast is made again when what it depends on changes
+    Spec: test/small/forecast-keyed.test.ts
+    In: a forecast kept by what it depends on
+    Test: is made again when what it depends on changes
+    Sources: OR-7320; forecast-1203, 3 Dec
+
+  Scenario: A fight's forecasts are let go when another game is reckoned
+    Spec: test/small/forecast-keyed.test.ts
+    In: a forecast kept by what it depends on
+    Test: is let go when another game is reckoned
+    Sources: OR-7320; forecast-1203, 3 Dec
+
+  Scenario: A fight's forecast names each dependency in its key
+    Spec: test/small/forecast-keyed.test.ts
+    In: a forecast kept by what it depends on
+    Test: names each dependency in its key
+    Sources: OR-7320; forecast-1203, 3 Dec
+
   Scenario: give what grounding afresh gives, a subset or the whole, over seeded walks
     Spec: test/small/grounding-subset.test.ts
     In: some of the schemas asked through the line the whole is

@@ -1,0 +1,77 @@
+import { beforeEach, describe, expect, it } from 'bun:test';
+import { PlaySession } from '../../src/session/play-session';
+import { ForecastTool } from '../../src/cli/forecast-tool';
+import { DangerSense } from '../../src/presentation/danger-sense';
+import { ForecastKeys } from '../../src/presentation/forecast-key';
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { ItemCatalog } from '../../src/item-catalog';
+import type { Campaign } from '../../src/campaign/campaign';
+import type { Creature } from '../../src/creature';
+
+// A fight's forecast is kept by what it depends on (OR-7320; ForecastKey): the band and who fights it, each as they
+// stand (the stable forecast random identity its trials are seeded by), where it is fought, what each can do, and the
+// rules it is fought under. Kept, it reads as it would were it made afresh; any of them changed, it is made again; and
+// one campaign's forecasts are never read in another (campaign isolation).
+const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' },
+  { name: 'Wenna 2', raceId: 'human', classId: 'warrior' }];
+const begun = async (seed = 'forecast') => (await PlaySession.start('test/fixtures/ford-road/campaign.json', seed,
+  NodeBundleSource.shared, party)).campaign;
+// What each band's forecast says, here and in its own room, and how many fights it took to say it.
+const told = (campaign: Campaign, order: 'here first' | 'there first') => {
+  const from = DangerSense.played, out = ForecastTool.bands(campaign).map(band => {
+    const there = order === 'there first' ? DangerSense.there(campaign, band) : undefined;
+    const here = DangerSense.reckon(campaign, band);
+    return { band, here, there: there ?? DangerSense.there(campaign, band) };
+  });
+  return { out, played: DangerSense.played - from };
+};
+
+describe('a forecast kept by what it depends on', () => {
+  // Each begins with nothing kept: another spec's game of the same world and life is the same game.
+  beforeEach(() => { DangerSense.forget(); });
+  it('reads kept as it reads made afresh, in either order', async () => {
+    const a = await begun(), first = told(a, 'here first'), again = told(a, 'here first');
+    expect(first.played).toBeGreaterThan(0);
+    expect(again.played).toBe(0);
+    expect(again.out).toEqual(first.out);
+    // Every forecast let go, they are made again, in the other order, and say the same.
+    DangerSense.forget();
+    const afresh = told(a, 'there first');
+    expect(afresh.played).toBe(first.played);
+    expect(afresh.out).toEqual(first.out);
+  }, 30000);
+
+  it('is let go when another game is reckoned', async () => {
+    const a = await begun(), first = told(a, 'here first');
+    told(await begun('another life'), 'here first');
+    const back = told(a, 'here first');
+    expect(back.played).toBe(first.played);
+    expect(back.out).toEqual(first.out);
+  }, 30000);
+
+  it('is made again when what it depends on changes', async () => {
+    const campaign = await begun(), band = 'world__wolf';
+    const before = DangerSense.reckon(campaign, band)!, from = DangerSense.played;
+    expect(DangerSense.reckon(campaign, band)).toBe(before);
+    expect(DangerSense.played).toBe(from);
+    // A sword put down is another fight.
+    const drop = campaign.offered().find(o => o.id.startsWith('put_item(') && o.id.includes('longsword'))!;
+    campaign.execute(drop.id);
+    DangerSense.reckon(campaign, band);
+    expect(DangerSense.played).toBeGreaterThan(from);
+  }, 30000);
+
+  it('names each dependency in its key', async () => {
+    const campaign = await begun(), fighters = campaign.readout.creatures.slice(0, 2) as Creature[];
+    const key = ForecastKeys.of('seed', { laws: [], ground: 'stair' }, fighters, campaign.catalog);
+    const id = ForecastKeys.id(key), differs = (k: typeof key) => expect(ForecastKeys.id(k)).not.toBe(id);
+    // The same, written in another order, is the same key.
+    const reordered = ForecastKeys.of('seed', { ground: 'stair', laws: [] }, fighters, campaign.catalog);
+    expect(ForecastKeys.id(reordered)).toBe(id);
+    differs(ForecastKeys.of('seed 2', { laws: [], ground: 'stair' }, fighters, campaign.catalog));
+    differs(ForecastKeys.of('seed', { laws: [], ground: 'stair', moment: 'sprung' }, fighters, campaign.catalog));
+    const readied = fighters.map((c, i) => i ? c : { ...c, state: { ...c.state, learnedAbilities: ['sweep'] } });
+    differs(ForecastKeys.of('seed', { laws: [], ground: 'stair' }, readied, campaign.catalog));
+    differs(ForecastKeys.of('seed', { laws: [], ground: 'stair' }, fighters, ItemCatalog.canon));
+  }, 30000);
+});

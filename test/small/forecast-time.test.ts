@@ -2,23 +2,64 @@ import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../../src/session/play-session';
 import { ForecastTool } from '../../src/cli/forecast-tool';
 import { DangerSense } from '../../src/presentation/danger-sense';
+import { ReckonedAhead } from '../../src/presentation/reckoned-ahead';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { Campaign } from '../../src/campaign/campaign';
 
 // What the company makes of a fight before it is joined is a dozen or more fights played out (DangerSense), and the
-// owner felt it, 18 November: "a fight takes a long time to start, and finishing a quest is expensive" (OR-114: taking
-// up the undertown's job had reckoned its band for a second and a half). Reckoned afresh, the ford road's four bands
-// for a pair of novices took 500–600 ms before the forecast's trials were made cheap (19 November), 250–290 ms after.
-// The bound leaves room for a loaded machine and CI's shared runners, and still catches a forecast grown slow again.
+// owner felt it, 18 November: "a fight takes a long time to start, and finishing a quest is expensive" (OR-114). The
+// stable reckoning (OR-6803) plays a fight near a line of its odds to the most, and the ford road's four bands for a
+// pair of novices came to about 1.4 s of processor time, past a wall-clock bound that a loaded machine failed three
+// landings on (OR-7320). So the forecast is made when the threat is known, while the player reads (ReckonedAhead), kept
+// by what it depends on, and the act that joins the fight reads it: what is bounded here is what joining costs once it
+// was made ahead, in fights played (none) and in this process's processor time, not the wall clock; and what a forecast
+// made afresh costs, in fights, not milliseconds.
+const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' },
+  { name: 'Wenna 2', raceId: 'human', classId: 'warrior' }];
+// Begun with nothing kept: another spec's game of the same world and life is the same game, and its forecasts its own.
+const begun = async () => {
+  const campaign = (await PlaySession.start('test/fixtures/ford-road/campaign.json', 'forecast',
+    NodeBundleSource.shared, party)).campaign;
+  DangerSense.forget();
+  return campaign;
+};
+const cpu = (since: NodeJS.CpuUsage) => { const u = process.cpuUsage(since); return (u.user + u.system) / 1000; };
+// The company gone along the way to a place, and what joining the fight there cost: the reckoning of its band as the
+// place's screen shows it, or of the fight it is drawn into on coming (an assault), in fights and in processor time.
+const joined = (campaign: Campaign, place: string) => {
+  const go = campaign.offered().find(o => o.id.startsWith('go(') && o.id.endsWith(`,world__${place})`))!;
+  const cost = { fights: 0, ms: 0, joins: 0 };
+  const join = (reckon: () => unknown) => {
+    const from = DangerSense.played, at = process.cpuUsage();
+    reckon();
+    cost.fights += DangerSense.played - from; cost.ms += cpu(at); cost.joins++;
+  };
+  campaign.execute(go.id, battle => { join(() => DangerSense.of(battle)); Campaign.autofight(battle); });
+  const band = campaign.offered().find(o => o.resolve?.name === 'combat')?.resolve!.args[0];
+  if (band) { join(() => DangerSense.reckon(campaign, band)); }
+  return cost;
+};
+
 describe('a fight reckoned before it is joined', () => {
-  it('plays its trials out in a few hundred milliseconds', async () => {
-    const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' },
-      { name: 'Wenna 2', raceId: 'human', classId: 'warrior' }];
-    const campaign = (await PlaySession.start('test/fixtures/ford-road/campaign.json', 'forecast',
-      NodeBundleSource.shared, party)).campaign;
-    const bands = ForecastTool.bands(campaign), began = performance.now();
-    const said = bands.map(band => DangerSense.reckon(campaign, band)?.text);
-    const spent = performance.now() - began;
+  it('is made afresh in as few fights as settle what it says', async () => {
+    const campaign = await begun(), from = DangerSense.played;
+    const said = ForecastTool.bands(campaign).map(band => DangerSense.reckon(campaign, band)?.text);
     expect(said.filter(Boolean)).toHaveLength(4);
-    expect(spent).toBeLessThan(process.env.CI ? 4000 : 1200);
-  }, 60000);
+    // Thirty fights each for the wolf, the dog and the badger, whose odds are far from every line; the owlbear's sit at
+    // three in five, the line between hard and grave for a pair, and it is played to the most (ReckonSample.most).
+    expect(DangerSense.played - from).toBe(30 * 3 + 192);
+  }, 30000);
+
+  // The dog in the copse falls on the company as it comes (its forecast the fight joined's, made ahead: braced); the
+  // owlbear in the thicket is shown on its room's screen, to be attacked.
+  it('is joined at once where it was made while the player read', async () => {
+    for (const place of ['copse', 'thicket']) {
+      const campaign = await begun(), ahead = ReckonedAhead.of(campaign);
+      while (ReckonedAhead.next(campaign, ahead)) { /* one fight at a time, as the host's idle plays them */ }
+      const cost = joined(campaign, place);
+      expect(cost.joins).toBe(1);
+      expect(cost.fights).toBe(0);
+      expect(cost.ms).toBeLessThan(process.env.CI ? 400 : 100);
+    }
+  }, 30000);
 });

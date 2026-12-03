@@ -326,11 +326,6 @@
     "id": "OR-7215",
     "owner": "the next platform builder",
     "accept": "presentation → ui broken (the cycles baseline 228 → about 181): the screen model's readers split between presentation and ui (drawn-world already moved, 356 → 228)"
-   },
-   {
-    "id": "OR-7320",
-    "owner": "the lead (the instruments slot, 3 Dec)",
-    "accept": "a fight's forecast computed when the threat becomes knowable, keyed by the combatants, their states and gear, the place and the encounter, and reused until one changes; joining the fight pays only the change; test/small/forecast-time out of quarantine and passing under load"
    }
   ],
   "urgent": []
