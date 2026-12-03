@@ -133,7 +133,10 @@ describe('the king-barrow, walked through its halls', () => {
     const gallery = await w.down();
     const before = wentDown(w.fought);
     expect(w.led.some(toEmbalmers)).toBe(false);
-    expect(gallery.going?.kind).toBe('frontier');
+    // Nothing within known to hold the crown, the way on into a room not yet been to is gold, the frontier said beside
+    // it (OR-7351, the owner's play of 3 December, over PL-23's exploration alone), never the embalmers' room.
+    expect(gallery.going).toMatchObject({ kind: 'gilded', said: expect.stringMatching(/still to be explored/) });
+    expect(gallery.going?.act ?? '').not.toMatch(/embalmers/);
     const hall = await w.on();
     expect(w.fought).toEqual([...before, `${halls}_kings_door`]);
     expect(w.been).not.toContain(`${halls}_embalmers`);

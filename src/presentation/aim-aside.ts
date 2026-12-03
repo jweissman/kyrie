@@ -36,16 +36,19 @@ export class AimAside {
     }
     const way = this.way(campaign, screen, next);
     for (const [e, site] of sites.size ? SiteOutsides.sited(campaign.module.entities, byId) : []) {
-      if (!sites.has(site) || !w.test(ModuleWriter.call('been', party, e.id)) || this.off(way, e.id)) { continue; }
+      if (!sites.has(site) || !w.test(ModuleWriter.call('been', party, e.id))
+        || (this.off(way, e.id) && SiteOutsides.siteOf(byId, way!.to) === site)) { continue; }
       const keeper = Guarded.beyond(campaign, e.id);
       if (keeper) { return { said: `Your aim waits: ${Guarded.said(e.name, keeper)}`, room: e.id }; }
     }
     return this.room(campaign, rooms, names);
   }
-  // Whether a room of the aim's site lies off its way: the lead's next step is where the company knows it to be, by
-  // a known way from here that does not go through that room (the owner's play, 3 December: in the barrow, the crown's
-  // way on the portal stone's counterweight at the back-stone, the robbers' camp off the forecourt beyond the company
-  // had set the whole aim aside, nothing gold for twenty acts; OR-7351). Unknown, every room may be on it.
+  // Whether a room of the aim's site lies off its way: the lead's next step is in that site, where the company knows
+  // it to be, by a known way from here that does not go through that room; never a step outside the site, beyond
+  // which the keeper still bars all of it (Windtower's lookouts on its guard-floor). The owner's play, 3 December: in
+  // the barrow, the crown's way on the portal stone's counterweight at the back-stone, the robbers' camp off the
+  // forecourt beyond the company had set the whole aim aside, nothing gold for twenty acts (OR-7351). Unknown, every
+  // room may be on it.
   private static off(way: { here: string; to: string; on?: string[] } | undefined, room: string): boolean {
     return !!way?.on && room !== way.to && room !== way.here && !way.on.includes(room);
   }

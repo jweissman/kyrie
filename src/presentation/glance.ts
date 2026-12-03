@@ -103,8 +103,8 @@ export class Glance {
     LedUnchosen.led(campaign, offer.primary, cands);
     // Each aspect drawn only on the company's grounds for it (Grounds: the Atlas epistemology census).
     return Grounds.apply(campaign, screen, scene, { arrival, ...asks.length ? { asks } : {},
-      ...GlanceLines.said(lines), acts, ways, offer, ...Threshold.leads(campaign, screen, reading.named),
-      ...this.aimed(campaign, screen, reading, { continuance, helped }),
+      ...GlanceLines.said(lines), acts, ways, offer,
+      ...this.aimed(campaign, screen, reading, continuance), ...Threshold.leads(campaign, screen, reading.named),
       ...recall.back(screen, Itineraries.enclosed(campaign, here)), lenses,
       ...reading.idle?.size ? { idle: [...reading.idle] } : {}, ...Spent.said(cands),
       ...sensed.length ? { sensed } : {},
@@ -169,14 +169,14 @@ export class Glance {
   // aim followed first, and said apart (following), so that the page's "your aim" is that aim's and no other's. In
   // Karir's chandlery, following the crypt, the corn-store of another aim had stood alone as "your aim", the
   // churchyard's walk folded into its quarter (the fresh playtest of 7 November).
-  // And the aim followed's next step, and where it was learned (US-07). helped: none while help is the step (OR-7350).
-  private static aimed(campaign: Campaign, screen: Screen, r: Reading, at: { continuance?: View['continuance'];
-    helped: boolean }): Pick<View, 'aimed' | 'following' | 'lead' | 'continuance'> {
+  // And the aim followed's next step, and where it was learned (US-07).
+  private static aimed(campaign: Campaign, screen: Screen, r: Reading, continuance?: View['continuance']):
+    Pick<View, 'aimed' | 'following' | 'lead' | 'continuance'> {
     const byId = EntityIndex.of(campaign.module.entities).byId, lead = AimLeading.of(campaign, screen);
-    const following = at.helped ? [] : [...new Set(this.going({ screen, r, byId }, r.named, 'toward'))];
+    const following = [...new Set(this.going({ screen, r, byId }, r.named, 'toward'))];
     const aimed = [...new Set([...following, ...this.going({ screen, r, byId }, r.held, 'held')])];
     return { aimed, ...following.length ? { following } : {}, ...lead ? { lead } : {},
-      ...at.continuance ? { continuance: at.continuance } : {} };
+      ...continuance ? { continuance } : {} };
   }
   // The ways and journeys to the places some aims name, and the ways toward them.
   private static going(at: { screen: Screen; r: Reading; byId: Map<string, Entity> }, aims: Set<string>,
