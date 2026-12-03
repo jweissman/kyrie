@@ -116,10 +116,16 @@ export class Advancement {
   }
   static offered(creature: Creature): string[] {
     const held = creature.traits ?? [];
-    return Object.entries(Traits.table()).filter(([id, t]) => t.category === 'feat' && !t.unsupported
+    return Object.entries(Traits.table()).filter(([id, t]) => t.category === 'feat' && !t.unsupported && !this.inert(t)
       && t.requires?.class === creature.classId && (t.requires?.level ?? 1) <= creature.base.level && !held.includes(id)
       && !(t.excludes ?? []).some(x => held.includes(x)) && !held.some(h => Traits.of(h)?.excludes?.includes(id)))
       .map(([id]) => id);
+  }
+  // A feat that does nothing Kyr runs (all it says omitted, as Focused Casting's slots, which Orsino never executes) is
+  // no choice: offered, it would be a row that lies.
+  static inert(t: Trait): boolean {
+    const quiet = ['name', 'category', 'description', 'requires', 'source', 'omits', 'excludes', 'modifiers'];
+    return !Object.keys(t.modifiers ?? {}).length && Object.keys(t).every(k => quiet.includes(k));
   }
   // The perks a member with one to take may choose (OR-6093): of those declared in Mercy (data/rules/perks.mercy), not
   // held, each condition it is offered on holding (a level, a calling, a profession, the country they began in, a

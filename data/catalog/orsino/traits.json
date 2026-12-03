@@ -1277,12 +1277,12 @@
     "class": "mage",
     "level": 1
    },
-   "unsupported": {
-    "bonusSpellSlots": "Kyr does not execute this Orsino effect yet."
+   "omits": {
+    "bonusSpellSlots": "Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's."
    },
    "source": {
     "orsino": "trait:mana_focusing",
-    "fidelity": "faithful"
+    "fidelity": "adapted"
    }
   },
   "mysterious": {

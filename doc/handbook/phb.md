@@ -7664,11 +7664,11 @@ One enemy is distracted for a turn (a Wisdom save against 12 + level + the caste
 
 ##### Minor Foretelling
 
-*Not playable · cantrip arcane spell, divination* · `ability:minor_foretelling`
+*Faithful · cantrip arcane spell, divination* · `ability:minor_foretelling`
+
+One ally gains focus for 3 turns. Focus: +2 to hit, +3 against magic, spells 2 harder to resist. An arcane cantrip, cast at will.
 
 > Gain insight into future events, granting advantage on upcoming rolls.
-
-*Not playable — status:focus: Applies focus, which Kyr cannot execute.*
 
 ##### Minor Image
 
@@ -8212,13 +8212,11 @@ You gain false life for 3 turns. False Life: 10d6 + 2 × level more hit points (
 
 ##### Foretelling
 
-*Not playable · level 4 arcane spell, divination* · `ability:foretelling`
+*Faithful · level 4 arcane spell, divination* · `ability:foretelling`
+
+One ally gains greater focus for 3 turns; that ally gains archmage's insight for 3 turns. Greater Focus: +4 to hit, +5 against magic, spells 4 harder to resist. Archmage's Insight: +3 to every roll, +5 to every save, Intelligence +6, spells 4 harder to resist. An arcane spell of the fourth level. Takes a fourth-level slot.
 
 > Gain profound insight into future events, granting significant advantage on upcoming rolls.
-
-*Not playable — status:major_focus: Applies major_focus, which Kyr cannot execute.*
-
-*Not playable — status:major_insight: Applies major_insight, which Kyr cannot execute.*
 
 ##### Major Image
 
@@ -8526,13 +8524,11 @@ Call one of: discerner, grey render, hollow-stalker, mind destroyer, mouther, oo
 
 ##### Greater Augury
 
-*Not playable · level 7 arcane spell, divination* · `ability:greater_augury`
+*Faithful · level 7 arcane spell, divination* · `ability:greater_augury`
+
+You are major augured for 3 turns; you gain greater focus for 3 turns; you gain archmage's insight for 3 turns. Major Augured: +10 initiative, +3 to every roll, +3 to every save, Intelligence +4, Wisdom +4. Greater Focus: +4 to hit, +5 against magic, spells 4 harder to resist. Archmage's Insight: +3 to every roll, +5 to every save, Intelligence +6, spells 4 harder to resist. An arcane spell of the seventh level. Takes a seventh-level slot.
 
 > Receive a powerful omen that grants exceptional perception and insight.
-
-*Not playable — status:major_focus: Applies major_focus, which Kyr cannot execute.*
-
-*Not playable — status:major_insight: Applies major_insight, which Kyr cannot execute.*
 
 ##### Mass Charm
 
@@ -8698,13 +8694,11 @@ Every enemy is insane for 3 turns (a Wisdom save against 19 + level + the caster
 
 ##### Foresight
 
-*Not playable · level 9 arcane spell, divination* · `ability:foresight`
+*Faithful · level 9 arcane spell, divination* · `ability:foresight`
+
+One ally gains greater focus for 3 turns; that ally gains archmage's insight for 3 turns; that ally gains perfect clarity for 3 turns; that ally gains raven's cunning for 3 turns; that ally gains sage's wisdom for 3 turns. Greater Focus: +4 to hit, +5 against magic, spells 4 harder to resist. Archmage's Insight: +3 to every roll, +5 to every save, Intelligence +6, spells 4 harder to resist. Perfect Clarity: +3 to every roll, +2 to every save, Intelligence +2, immune to charm, immune to insanity. Raven's Cunning: +2 to every roll, Intelligence +4. Sage's Wisdom: +2 to every roll, +2 to every save, Wisdom +4. An arcane spell of the ninth level. Takes a ninth-level slot.
 
 > Gain unparalleled insight into future events, granting near-perfect advantage on all rolls.
-
-*Not playable — status:major_focus: Applies major_focus, which Kyr cannot execute.*
-
-*Not playable — status:major_insight: Applies major_insight, which Kyr cannot execute.*
 
 ##### Major False Life
 
@@ -9892,11 +9886,11 @@ You gain raven's cunning for 3 turns; you gain sage's wisdom for 3 turns; you ga
 
 ##### Divine Power
 
-*Not playable · level 8 divine spell, law domain* · `ability:divine_power`
+*Faithful · level 8 divine spell, law domain* · `ability:divine_power`
+
+You gain giant's strength for 3 turns; you gain mammoth's endurance for 3 turns; you gain heroism for 3 turns; you gain archmage's insight for 3 turns. Giant's Strength: +1d3 melee damage, Strength +6. Mammoth's Endurance: Constitution +6, 40 more hit points (spent first). Heroism: +2 to hit, +2 damage, +3 to every save, immune to fear. Archmage's Insight: +3 to every roll, +5 to every save, Intelligence +6, spells 4 harder to resist. A divine spell of the eighth level. Takes an eighth-level slot.
 
 > Empower yourself with divine attributes.
-
-*Not playable — status:major_insight: Applies major_insight, which Kyr cannot execute.*
 
 ##### Doom Spiral
 
@@ -10146,11 +10140,11 @@ Call the beast your people keep company with, to fight for you until the fight e
 
 ### Chant
 
-*Not playable · technique* · `ability:chant`
+*Faithful · technique* · `ability:chant`
+
+You are chanting for 3 turns. Chanting: +2 to hit, +1 to every save, spells 1 harder to resist, heal 1d3 + level each turn.
 
 > Bolster yourself with a holy chant.
-
-*Not playable — status:chanting: Applies chanting, which Kyr cannot execute.*
 
 ### Chaotic Hammer
 
@@ -10880,7 +10874,7 @@ Kyr's experience table runs to level 20, as Orsino's does for feats.
 | 2 | 1000 | 19 | 2 | — |
 | 3 | 3000 | 19 | 2/1 | level 2 spells |
 | 4 | 6200 | 18 | 2/2 | — |
-| 5 | 10900 | 18 | 2/2/1 | level 3 spells |
+| 5 | 10900 | 18 | 2/2/1 | level 3 spells; a feat (Focused Casting, or another) |
 | 6 | 17400 | 17 | 2/2/2 | — |
 | 7 | 26000 | 17 | 3/2/2/1 | level 4 spells |
 | 8 | 37000 | 16 | 3/3/2/2 | — |
@@ -11136,14 +11130,14 @@ Heavy Handed: +5 to hit, +1 damage, with a heavy weapon.
 
 ### Focused Casting
 
-*Not playable · Mage feat* · `trait:mana_focusing`
+*Adapted · Mage feat* · `trait:mana_focusing`
 
 - Calling: Mage
 - From level: 1
 
 > Improve spell slots by 2.
 
-*Not playable — bonusSpellSlots: Kyr does not execute this Orsino effect yet.*
+*Left out — bonusSpellSlots: Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's.*
 
 ### Animal Companion
 
@@ -11266,13 +11260,13 @@ Spells 1 harder to resist.
 
 ### Archmage's Insight
 
-*Not playable · lasts the fight at most* · `condition:major_insight`
+*Adapted · lasts the fight at most* · `condition:major_insight`
 
 +3 to every roll, +5 to every save, Intelligence +6, spells 4 harder to resist.
 
 > Achieves unparalleled understanding and foresight.
 
-*Not playable — bonusSpellSlots: Kyr does not execute this Orsino effect yet.*
+*Left out — bonusSpellSlots: Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's.*
 
 ### Armor Shred
 
@@ -11468,13 +11462,13 @@ Cannot act.
 
 ### Chanting
 
-*Not playable · lasts the fight at most* · `condition:chanting`
+*Adapted · lasts the fight at most* · `condition:chanting`
 
 +2 to hit, +1 to every save, spells 1 harder to resist, heal 1d3 + level each turn.
 
 > Singing to invoke magical prowess and healing.
 
-*Not playable — bonusSpellSlots: Kyr does not execute this Orsino effect yet.*
+*Left out — bonusSpellSlots: Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's.*
 
 ### Charmed
 
@@ -11982,13 +11976,13 @@ Tries only to get away.
 
 ### Focus
 
-*Not playable · lasts the fight at most* · `condition:focus`
+*Adapted · lasts the fight at most* · `condition:focus`
 
 +2 to hit, +3 against magic, spells 2 harder to resist.
 
 > Enhances concentration and spellcasting.
 
-*Not playable — bonusSpellSlots: Kyr does not execute this Orsino effect yet.*
+*Left out — bonusSpellSlots: Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's.*
 
 ### Forewarned
 
@@ -12052,13 +12046,13 @@ Spells -1 harder to resist.
 
 ### Greater Focus
 
-*Not playable · lasts the fight at most* · `condition:major_focus`
+*Adapted · lasts the fight at most* · `condition:major_focus`
 
 +4 to hit, +5 against magic, spells 4 harder to resist.
 
 > Greatly enhances concentration and spellcasting.
 
-*Not playable — bonusSpellSlots: Kyr does not execute this Orsino effect yet.*
+*Left out — bonusSpellSlots: Orsino declares bonusSpellSlots but never executes it (no slot table reads it); its slots are the table's.*
 
 ### Greater Toxicity
 
