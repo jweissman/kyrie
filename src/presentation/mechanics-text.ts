@@ -159,7 +159,8 @@ export class MechanicsText {
     const many = who === 'you' || /^(random enemies|\S+ different enemies)/.test(who);
     const said = new RegExp(`(${['ed', 'en', 'ing', 'lit', 'proof', 'ous', 'ful', 'less', 'ble', 'ive', 'ant', 'ent', 'ane',
       'ic', 'al', 'asleep', 'awake', 'afraid', 'alight', 'ready', 'prone', 'blind', 'deaf'].join('|')})$`);
-    const being = this.conditionName(status).split(/\s+/).some(w => said.test(w));
+    // One named for whose it is (Fox's Cunning) is had, whatever its last word: "gains fox's cunning", never "is".
+    const name = this.conditionName(status), being = !/'s\s/.test(name) && name.split(/\s+/).some(w => said.test(w));
     return being ? `${who} ${many ? 'are' : 'is'}` : `${who} ${many ? 'gain' : 'gains'}`;
   }
   // A duration that grows with its caster is said at the first casting level and the tenth (see Lasting).

@@ -32,7 +32,19 @@ export class ObservationText {
     return { call, said: { words, time, ...forms.length === 2 ? { forms: forms as [string, string] } : {} },
       suffix: `${head.slice(call.length)}${forms.map(f => `|${f}`).join('')}` };
   }
-  private static bare(reference: string): boolean { return /^\??[A-Za-z][A-Za-z0-9_-]*$/.test(reference.trim()); }
+  // A name, as written or as bound: a bound id is any word (a composed kind keeps its variations after a slash,
+  // dagger/small), so a name is read as one word, never as Kyr.
+  private static bare(reference: string): boolean { return /^\??[A-Za-z][^\s(),{}|]*$/.test(reference.trim()); }
+  // A reference's call, its arguments read as the values they are, never as Kyr: a grounded rule's text has its
+  // parameters bound (ActionSchemas.text), and an id bound there need not be one Kyr could write ("{dealerPays(form)}"
+  // of a sized dagger was "dealerPays(dagger/small)", which threw on every press of its Sell row: OR-7365). Anything
+  // else a reference holds is read by the grammar, which says what is wrong with it.
+  static call(text: string): Call {
+    const read = /^\s*([A-Za-z][A-Za-z0-9_-]*)\s*\(([^(){}]*)\)\s*$/.exec(text);
+    const args = read?.[2]?.trim() ? read[2].split(',').map(a => a.trim()) : [];
+    if (read && args.every(a => /^\??[A-Za-z0-9][^\s]*$/.test(a))) { return ModuleWriter.call(read[1]!, ...args); }
+    return ModuleParser.predicate(text) as Call;
+  }
   // Someone's pronoun, by their own (Pronouns she): "{their merchant}" is "her" of a herb-wife, "his" of a smith, and
   // "their" of one with none, so that a line and the row beside it cannot disagree (OR-253: Gek was "her" in one line
   // and "They turn it in the light" in the next). A verb after one does not agree, so it is a possessive or an object
@@ -68,7 +80,7 @@ export class ObservationText {
       .map(match => {
       const { call, said } = this.parts(match[1]!);
       if (match[1]!.includes('|') && !said.forms) { throw new Error(`{${match[1]!.trim()}}: a count agrees by two forms`); }
-      const value = ModuleParser.predicate(call);
+      const value = this.call(call);
       if (value.kind !== 'call') { throw new Error('Observation interpolation requires a measure reference'); }
       return value;
     });
@@ -87,7 +99,7 @@ export class ObservationText {
         return /^\{.*\}$/.test(inner) ? `{${p[1]} ${inner.slice(1, -1)}}` : p[1]!;
       }
       const { call, said, suffix } = this.parts(reference);
-      return transform(ModuleParser.predicate(call) as Call, said, suffix);
+      return transform(this.call(call), said, suffix);
     });
   }
   static scope(text: string, transform: (call: Call) => Call, id?: (value: string) => string): string {

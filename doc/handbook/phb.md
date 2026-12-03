@@ -4564,7 +4564,7 @@ Used: One enemy is oiled for 3 turns (a Dexterity save against 25 avoids it).
 
 - Worth: 100
 
-Used: One ally gains dexterity for 6 turns.
+Used: One ally gains cat's grace for 6 turns.
 
 > A potent brew that temporarily enhances the drinker's agility and reflexes.
 
@@ -4576,7 +4576,7 @@ Used: One ally gains dexterity for 6 turns.
 
 - Worth: 100
 
-Used: One ally gains intelligence for 6 turns.
+Used: One ally gains fox's cunning for 6 turns.
 
 > A potent brew that temporarily enhances the drinker's mental acuity and problem-solving abilities.
 
@@ -4600,7 +4600,7 @@ Used: One ally gains owl's wisdom for 6 turns.
 
 - Worth: 100
 
-Used: One ally gains charisma for 6 turns.
+Used: One ally gains eagle's splendor for 6 turns.
 
 > A potion that temporarily enhances the drinker's charm and persuasiveness.
 
@@ -4636,7 +4636,7 @@ Used: Heal one ally for 3d4 + 3 (6–15).
 
 - Worth: 100
 
-Used: One ally gains constitution for 6 turns.
+Used: One ally gains bear's endurance for 6 turns.
 
 > A potent brew that temporarily enhances the drinker's vitality and resilience.
 
@@ -9066,7 +9066,7 @@ End fear on one ally; that ally is heartened for 100 turns. Heartened: +4 agains
 
 *Faithful · level 1 divine spell, darkness domain* · `ability:shadow_cloak`
 
-You are hidden for 3 turns; you are fox's cunning for 3 turns. Hidden: 4 harder to hit, +10 evasion; and on attacking, it ends. Fox's Cunning: +1 to every roll, Intelligence +2. A divine spell of the first level. Takes a first-level slot.
+You are hidden for 3 turns; you gain fox's cunning for 3 turns. Hidden: 4 harder to hit, +10 evasion; and on attacking, it ends. Fox's Cunning: +1 to every roll, Intelligence +2. A divine spell of the first level. Takes a first-level slot.
 
 > Wrap yourself in shadows, increasing your stealth and cunning.
 
@@ -9870,7 +9870,7 @@ Slay one enemy (a Constitution save against 20 + level + the caster's spell bonu
 
 *Faithful · level 8 divine spell, war domain* · `ability:divine_champion`
 
-You are raven's cunning for 3 turns; you gain sage's wisdom for 3 turns; you gain giant's strength for 3 turns; you gain mammoth's endurance for 3 turns; you gain heroism for 3 turns; you gain phoenix's splendor for 3 turns; you gain divine champion for 3 turns. Raven's Cunning: +2 to every roll, Intelligence +4. Sage's Wisdom: +2 to every roll, +2 to every save, Wisdom +4. Giant's Strength: +1d3 melee damage, Strength +6. Mammoth's Endurance: Constitution +6, 40 more hit points (spent first). Heroism: +2 to hit, +2 damage, +3 to every save, immune to fear. Phoenix's Splendor: +2 to hit, +1 damage, Charisma +4. Divine Champion: +3 to hit, +3 damage, +3 to every save, immune to fear. A divine spell of the eighth level. Takes an eighth-level slot.
+You gain raven's cunning for 3 turns; you gain sage's wisdom for 3 turns; you gain giant's strength for 3 turns; you gain mammoth's endurance for 3 turns; you gain heroism for 3 turns; you gain phoenix's splendor for 3 turns; you gain divine champion for 3 turns. Raven's Cunning: +2 to every roll, Intelligence +4. Sage's Wisdom: +2 to every roll, +2 to every save, Wisdom +4. Giant's Strength: +1d3 melee damage, Strength +6. Mammoth's Endurance: Constitution +6, 40 more hit points (spent first). Heroism: +2 to hit, +2 damage, +3 to every save, immune to fear. Phoenix's Splendor: +2 to hit, +1 damage, Charisma +4. Divine Champion: +3 to hit, +3 damage, +3 to every save, immune to fear. A divine spell of the eighth level. Takes an eighth-level slot.
 
 > Transform into a divine champion, greatly enhancing your combat abilities.
 

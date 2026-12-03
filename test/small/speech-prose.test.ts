@@ -9,9 +9,13 @@ import { SpeechProse, type SpeechRule } from '../../src/presentation/speech-pros
 // held by a ratchet that may only fall (lower `held` as lines are edited, never raise it); a line put into the corpus
 // breaking a rule is counted against it, and taken out again the census is as it was; and `bin/kyrie lint` advises
 // each fault at its line. The first hour's speakers are held to none (test/first-hour-speakers).
+// Raised once, 3 December, where the census had been blind (never to pass a worse corpus): it had not read a
+// template's lines for the generator (">>"), the undertown's notices and the woods' spoken directions, so their words
+// were speech it could not see; read (SpeechCorpus.told), the corpus's clusters were 1436 (1434), its overused words
+// 8765 (8755) and its run-ons 3375 (3374), and the first hour's clusters 103 (101) and run-ons 64 (63).
 const held: { corpus: SpeechCount; firstHour: SpeechCount } = {
-  corpus: { cluster: 1434, overused: 8755, 'run-on': 3374, list: 1337, clutter: 930 },
-  firstHour: { cluster: 101, overused: 516, 'run-on': 63, list: 29, clutter: 22 },
+  corpus: { cluster: 1436, overused: 8765, 'run-on': 3375, list: 1337, clutter: 930 },
+  firstHour: { cluster: 103, overused: 516, 'run-on': 64, list: 29, clutter: 22 },
 };
 const lines = SpeechCorpus.lines(), overused = SpeechLint.overused(lines);
 const faults = SpeechLint.faults(lines, overused);
@@ -52,6 +56,15 @@ describe('the prose rules on dialogue', () => {
       expect(counted([line])[rule], rule).toBeGreaterThan(held.corpus[rule]);
       expect(counted()[rule], rule).toBeLessThanOrEqual(held.corpus[rule]);
     }
+  });
+  it('reads as said a template\'s words for the generator, and no flag', () => {
+    expect(SpeechCorpus.told('>> advice: Go up by the field path and keep to the old ride'))
+      .toEqual(["'Go up by the field path and keep to the old ride'"]);
+    expect(SpeechCorpus.told(">> 'RATS in the old corn-store, a nest of them.'")).toEqual(["'RATS in the old corn-store, a nest of them.'"]);
+    for (const flag of ['>> lead', '>> from: burners', '>> topx: 2', '>> practises {t}_hesper tinkering']) {
+      expect(SpeechCorpus.told(flag), flag).toEqual([]);
+    }
+    expect(lines.some(l => l.file === 'data/generation/town/undertown.kyrt' && l.text.startsWith("'RATS"))).toBe(true);
   });
   it('advises each fault in `bin/kyrie lint`, at its file and line', () => {
     const advice = SpeechLint.findings(faults);
