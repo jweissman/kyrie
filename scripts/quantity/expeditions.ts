@@ -65,6 +65,8 @@ export class QuantityExpeditions {
   static readonly steps = 30;
   // Who makes them: the walks' warrior, or another of the reference game's four callings (the core's callings group).
   static as = 'human/warrior/Wenna';
+  // And the origin its life begins in (QuantityEarnings begins each one creation offers).
+  static origin = 'wanderer';
   // The gear the company goes down with, never sold (QuantityStaging.kept).
   static readonly kept = QuantityStaging.kept;
   static kind(id: string): Kind {
@@ -87,7 +89,7 @@ export class QuantityExpeditions {
     this.policy = policy;
     this.found = new Set();
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', this.as,
-      '--opening', 'none', '--origin', 'wanderer']));
+      '--opening', 'none', '--origin', this.origin]));
     const s = journey.session, out: Trip[] = [], start = this.coin(s), wares = QuantityLadder.wares(s.campaign);
     watch?.start(s);
     this.takes = QuantityDungeon.takes(s.campaign, 'region__s1_ud_site');

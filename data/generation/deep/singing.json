@@ -186,9 +186,9 @@
   },
   "valuables": {
     "negligible": [
-      { "id": "ringing_pebble", "name": "a ringing pebble", "worth": 6, "weight": 0, "text": "A pebble cut hollow, that rings when it is flicked." },
-      { "id": "cantor_token", "name": "a cantor's token", "worth": 8, "weight": 0, "text": "A disc of polished stone with a single line cut across it: a note, for a cantor to carry." },
-      { "id": "stone_reed", "name": "a stone reed", "worth": 9, "weight": 0, "text": "A reed for a pipe, cut in stone so thin the light comes through it." }
+      { "id": "ringing_pebble", "name": "a ringing pebble", "worth": 14, "weight": 0, "text": "A pebble cut hollow, that rings when it is flicked." },
+      { "id": "cantor_token", "name": "a cantor's token", "worth": 16, "weight": 0, "text": "A disc of polished stone with a single line cut across it: a note, for a cantor to carry." },
+      { "id": "stone_reed", "name": "a stone reed", "worth": 18, "weight": 0, "text": "A reed for a pipe, cut in stone so thin the light comes through it." }
     ],
     "minor": [
       { "id": "singing_bowl", "name": "a singing bowl", "worth": 24, "weight": 1, "text": "A bowl of stone that hums when its rim is rubbed with a finger, a note that fills a room." },

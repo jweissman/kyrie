@@ -39,7 +39,7 @@ export class TownTally {
   // What a band of each depth is worth to the standing bounty, the first level first (deeper is as the deepest).
   static readonly fees = [2, 5, 10, 20];
   // What a job pays at each depth (its least and most), and the warden's.
-  static readonly pays: [number, number][] = [[6, 12], [20, 30], [40, 60]];
+  static readonly pays: [number, number][] = [[10, 16], [20, 30], [40, 60]];
   static readonly warden = 150;
   static readonly q = JSON.stringify;
   static company(key: string): string { return new Draw(`${key}:company`).pick(this.companies); }

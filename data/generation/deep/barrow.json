@@ -198,9 +198,9 @@
   },
   "valuables": {
     "negligible": [
-      { "id": "amber_beads", "name": "a string of amber beads", "worth": 8, "weight": 0, "text": "Amber beads on a cord gone to nothing, warm-coloured even in the dark." },
-      { "id": "jet_button", "name": "a jet button", "worth": 6, "weight": 0, "text": "A button of black jet, polished, with a hole drilled through it on the slant." },
-      { "id": "bone_flute", "name": "a bone flute", "worth": 9, "weight": 0, "text": "A flute made from the leg-bone of a crane, with four holes; the Barrow-Kin spoke with their dead through flutes like it." }
+      { "id": "amber_beads", "name": "a string of amber beads", "worth": 18, "weight": 0, "text": "Amber beads on a cord gone to nothing, warm-coloured even in the dark." },
+      { "id": "jet_button", "name": "a jet button", "worth": 14, "weight": 0, "text": "A button of black jet, polished, with a hole drilled through it on the slant." },
+      { "id": "bone_flute", "name": "a bone flute", "worth": 20, "weight": 0, "text": "A flute made from the leg-bone of a crane, with four holes; the Barrow-Kin spoke with their dead through flutes like it." }
     ],
     "minor": [
       { "id": "bronze_mirror", "name": "a bronze mirror", "worth": 24, "weight": 1, "text": "A disc of bronze, its back cast with spirals, its face gone green: you can still see yourself in it, darkly." },

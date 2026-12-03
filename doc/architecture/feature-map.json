@@ -1019,7 +1019,10 @@
       {
        "id": "expedition-economy",
        "title": "Preparation, light, supplies, wounds and retreat in how exploring goes",
-       "feature": "discovery"
+       "feature": "discovery",
+       "pins": [
+        "World › The first level pays"
+       ]
       },
       {
        "id": "new-eyes",

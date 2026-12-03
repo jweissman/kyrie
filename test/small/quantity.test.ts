@@ -168,4 +168,17 @@ describe('the quantity gate', () => {
     const r = Reckon.entered({ ...fixed, entered: { s0: 1, s4: 3, s7: 2 }, heap: { s0: 360, s4: 345, s7: 367 } });
     expect([r.value, r.note]).toEqual([6, 's0 1 (360 MB kept), s4 3 (345 MB kept), s7 2 (367 MB kept)']);
   });
+  it('reads the purse over a life\'s first expeditions: the first pays, the second buys, the debt within reach (OR-7354)', () => {
+    const wares: [string, number][] = [['torch', 1], ['healing_potion', 40], ['chainmail', 75], ['plate', 400]];
+    const life = (origin: string, start: number, coin: number[]) => ({ seed: 's', origin, calling: 'warrior', start,
+      coin, wares, fell: false });
+    const earnings = [life('debt', 21, [58, 120, 300]), life('order', 12, [10, 30, 90]), life('map', 9, [30, 30, 30]),
+      life('lost', 9, [44, 80, 80])];
+    const read = (id: string) => Reckon[QuantityMeasures.all.find(m => m.id === id)!.read]({ ...fixed, earnings });
+    expect([read('earned').value, read('earned').note]).toEqual([75, 's debt +37, s order -2, s map +21, s lost +35']);
+    expect([read('fresh').value, read('fresh').note]).toEqual([50, 's debt chainmail 75, s order —, s map —, s lost chainmail 75']);
+    expect([read('owed').value, read('owed').note]).toEqual([100, 's 21 → 58']);
+    expect(read('purse').value).toBe(44);
+    expect(Reckon.earned(fixed).value).toBeNull();
+  });
 });

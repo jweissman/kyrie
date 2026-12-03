@@ -41,6 +41,10 @@ export class DeepPacing {
   static readonly caps = [10.5, 17.5, 28, 45];
   // Treasure tiers by depth: Orsino's draw (mostly negligible or minor) at the top, a tier better each level down.
   static readonly tiers = ['negligible', 'minor', 'major', 'grand', 'legendary'];
+  // The least a room's coin comes to before its depth and its guide's generosity (OR-7354): a purse that pays a
+  // first level's way. At one, a barrow's first level held some forty coin in seven rooms, and a company owing fifty
+  // could pay it only by selling its own gear.
+  static readonly purse = 4;
   static plan(purpose: DeepPurpose, layout: DeepLayout, key: string): DeepContent[] {
     return layout.levels.flatMap(level => this.level({ purpose, layout, level }, new Draw(`${key}:pace:${level.index}`)));
   }
@@ -239,7 +243,7 @@ export class DeepPacing {
     // uncommon, now and then rare or better.
     const stones = [...drawn.filter(k => Stones.kinds.has(k)).map((k, n) => Stones.drawn(`${at.key}:${n}`, k)),
       ...count && aside.next() < 0.25 ? [Stones.drawn(`${at.key}:besides`)] : []];
-    const coin = Math.round((1 + draw.int(6) + 3 * depth) * generosity);
+    const coin = Math.round((this.purse + draw.int(6) + 3 * depth) * generosity);
     return { items: drawn.filter(k => !Stones.kinds.has(k)), coin, ...stones.length ? { stones } : {} };
   }
 }

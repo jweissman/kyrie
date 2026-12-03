@@ -147,7 +147,7 @@ jobs:
   # strict pass run here. Outside the funnel, allowed to fail, every step too.
   health:
     name: the health meter (a window, never a gate)
-    needs: [quality, quantity, paintings]
+    needs: [quality, quantity, paintings, earnings]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -156,7 +156,7 @@ jobs:
     permissions: { contents: write }
     env:
       QUALITY_READINGS: "${{ github.workspace }}/readings/quality-readings.json"
-      QUANTITY_READINGS: "${{ github.workspace }}/readings/quantity-readings.json,${{ github.workspace }}/readings/quantity-paintings.json"
+      QUANTITY_READINGS: "${{ github.workspace }}/readings/quantity-readings.json,${{ github.workspace }}/readings/quantity-paintings.json,${{ github.workspace }}/readings/quantity-earnings.json"
       ATLAS_READINGS: "${{ github.workspace }}/readings/atlas-readings.json"
       # The long-horizon soak's runs (soak.yml), kept in the actions cache: each calling's longest life.
       SOAK_HISTORY: "${{ github.workspace }}/kyrie/.soak/history.jsonl"
@@ -320,6 +320,36 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         with: { name: "paintings-readings-${{ github.run_attempt }}", path: kyrie/quantity-paintings.json, if-no-files-found: ignore }
+  # The world gate's economy (scripts/quantity/earnings.ts, OR-7354): a life begun on each of the page's four seeds in
+  # every origin (the warrior) and as each of the core's other callings (the wanderer), three careful expeditions each,
+  # its purse read at every return: the first pays, the second buys what the first could not, the debt payable from
+  # the first level, and poor at the start. Its own job, for its thirty-two lives take about as long as the gate.
+  earnings:
+    name: "2 · quantity, the purse over the first expeditions"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: kyrie/node_modules/.cache/kyrie-parse
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - run: bun run quantity -- --only economy
+        env: { QUANTITY_READINGS: quantity-earnings.json }
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with: { name: "earnings-readings-${{ github.run_attempt }}", path: kyrie/quantity-earnings.json, if-no-files-found: ignore }
   # The Kyr lint: every campaign held to errors and recommended content to warnings too; the drawn worlds a1, iscoed
   # and kite held to errors, their warnings told in the log. Then the reference interpreter beside the runtime.
   kyr-lint:
@@ -480,7 +510,7 @@ jobs:
   funnel:
     name: the funnel
     if: always()
-    needs: [suite, quality, quantity, paintings, kyr-lint, play, long, browser, tour]
+    needs: [suite, quality, quantity, paintings, earnings, kyr-lint, play, long, browser, tour]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults: { run: { working-directory: . } }
@@ -488,6 +518,6 @@ jobs:
       - name: Read the stages
         env: { NEEDS: "${{ toJSON(needs) }}" }
         run: |
-          echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif .key == "tour" then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
+          echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","earnings","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif .key == "tour" then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
           bad=$(echo "$NEEDS" | jq -r 'to_entries[] | select((.key | IN("play","tour")) | not) | select(.value.result != "success") | .key')
           test -z "$bad" || { echo "red at: $bad"; exit 1; }
