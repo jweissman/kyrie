@@ -32,3 +32,13 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
       company's own nature a word in the book | doc/design/direction-2026-11-29-concept-algebra.md; OR-2537
     Status: open (29 Nov)
     When: M22-gamma
+
+  @OR-7347 @P2 @direction
+  Scenario: The persona core as the design system of the fiction's checks
+    Wanted: The persona's graded words as a whole design system for the conversation side's skill checks and the
+      fiction: what a person notices, says, refuses and offers, read from their words and the company's; the six
+      remain the fight's honest numbers (OR-7330, OR-7331) | the owner, 3 December
+    Status: open (3 Dec)
+    How: a direction kept whole: its first proofs the scene checks (OR-7330) and the first town's people reacting by
+      their own words
+    When: M22-beta, Instruments

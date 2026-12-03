@@ -74,3 +74,23 @@ Feature: Wonders and traps
     Status: open (2 Dec)
     How: the first proving instrument for OR-7210
     When: the grammar of the interface, filed 2 Dec
+
+  @OR-7344 @P1 @requirement
+  Scenario: A wonder met within the first fifteen minutes
+    Wanted: A wonder in the first fifteen minutes of play, on the ordinary path from the first town: the orrery
+      the obvious one; not resistance from beyond the planes (the opening hours meet little that is extraplanar),
+      but a thing of the world's that is plainly more than it | the owner, 3 December
+    Status: open (3 Dec)
+    How: acceptance: the golden walk and the gold-follower meet a wonder within fifteen minutes of play time, in
+      every seed of the slice
+    When: M22-beta, Game
+
+  @OR-7345 @P1 @requirement
+  Scenario: A find in the first five minutes that changes the page for good
+    Wanted: Within the first five minutes, something found that changes the interface permanently: a lens granted
+      by a thing the character finds or is given (the rail rises only for what is genuinely earned by a find) |
+      the owner, 3 December
+    Status: open (3 Dec)
+    How: acceptance: the golden walk earns a lens by a find within five minutes of play time, and the page draws
+      it from then on, through saves
+    When: M22-beta, Game

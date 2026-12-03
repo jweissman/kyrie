@@ -141,3 +141,14 @@ Feature: Engagements and warnings
     Spec: test/small/threat-bearing.test.ts
     In: a threat's gentle way past
     Test: is never a question whose answer changes nothing of him, nor the talk that only begins
+
+  @OR-7340 @P1 @requirement
+  Scenario: A flight that is a scene of its own, and costs what it costs
+    Wanted: Fleeing made much better: a flight is played, not rolled once: who runs first, what is dropped, who
+      covers the rest, the way back the company knows; it can fail by degrees (a companion left behind, a wound, a
+      pack lost) rather than all or nothing. Combat is the only honest killer; flight is how the fiction lets a
+      company live | the owner, 3 December
+    Status: open (3 Dec)
+    How: acceptance: a fight beyond the company fled from on the golden walk by two routes, one leaving a
+      companion behind alive and one losing a pack; each consequence a world fact read later
+    When: M22-beta, Game

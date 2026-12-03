@@ -27,3 +27,13 @@ Feature: Death that leaves a body, belongings, debts, grief and loose ends
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was SR-05
       (doc/architecture/register-archive.md)
     When: re-heard, 29 Nov
+
+  @OR-7343 @P2 @direction
+  Scenario: The fiction almost never kills the whole company
+    Wanted: There is always a way, even if very difficult: a wipe from the fiction (a trap, a curse, a fall, a verdict)
+      should be rare and almost never used; the fiction wounds, takes, strands and costs, and combat is the honest
+      system that kills irreversibly. A doctrine for authors and a lint for what scripts may do | the owner, 3 December
+    Status: open (3 Dec)
+    How: a direction kept whole: a census of every authored outcome that ends a life outside a fight, each justified
+      or turned into a cost the company survives
+    When: M22-beta, World
