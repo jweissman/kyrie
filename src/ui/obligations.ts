@@ -67,10 +67,25 @@ export class Obligations {
         : this.free(x, out) ? x : undefined;
       if (!y) { continue; }
       if (out.length < at.all && d !== 'opportunity') { out = [...out, y]; continue; }
-      const victim = [...out].reverse().find(o => !o.c.together && this.rank(this.duty(o, down)) > this.rank(d));
+      const victim = d === 'keeper' ? this.yielding(out, down)
+        : [...out].reverse().find(o => !o.c.together && this.rank(this.duty(o, down)) > this.rank(d));
       if (victim) { out = out.map(o => o === victim ? y : o); }
     }
     return { four: out, conflict: this.unmet(duties, out, at) };
+  }
+  // The row whom the place is about takes the place of (the lead's ruling, 3 December, beside the owner's of 1 December
+  // that marked acts are preferred for the four): the way owed least, a place to go; else the unmarked row owed least;
+  // never a marked act, so that where every other row is one, the keeper is said unmet (see Conflict).
+  private static yielding<T extends Weighed>(four: T[], down: boolean): T | undefined {
+    // Never what will not wait nor the aim's step, its way among them: the aim's gold, given up, had come back by the
+    // aim's continuance and put out a marked act in its stead (Kynes's taproom, the census walks, 3 December).
+    const open = four.filter(o => !o.c.together && this.rank(this.duty(o, down)) > this.rank('purpose'));
+    return this.least(open.filter(o => this.way(o.c)), down) ?? this.least(open.filter(o => !o.marked), down);
+  }
+  // The row owed least, the last of those owed alike.
+  private static least<T extends Weighed>(xs: T[], down: boolean): T | undefined {
+    return xs.map((x, i) => ({ x, i })).sort((a, b) => this.rank(this.duty(b.x, down)) - this.rank(this.duty(a.x, down))
+      || b.i - a.i)[0]?.x;
   }
   // The duties the four do not meet where they are full: owed more than four places hold (see Conflict).
   static unmet<T extends Weighed>(duties: T[], four: T[], at: { all: number; down?: boolean }): T[] {
