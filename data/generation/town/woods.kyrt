@@ -251,25 +251,29 @@
   Initially Assert leadsTo({t}_wood_stones_known, {t}_wood_stones).
   Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_hollow).
 // The deep's second door: its vent's head in the woods ({vent}, the room of its first level the vent is; DeepMechanisms),
-// off the room of the woods the approach names. One fact opens it from either side, the vent's own ({vent}_found):
-// found from within by what comes through it, noticed from the woods by one who reads them, or known from the first
-// (the lost sister went in by it: ReferenceOrigins, her letter), so that the company never knows a way to the vent
-// from outside while its way to it from within is still hidden (the first level led on, as a mage: the stair had
-// counted the vent still to go to by the woods, the forecourt nothing, and the gold went round between them). Its
+// off the room of the woods the approach names, out of sight until it is known ({t}_wood_top_known): found by searching
+// that room (never seen in passing: the s0 walks the world gate reads go by it as before), or known from the first (the lost sister went in by it: ReferenceOrigins, her letter). Known from
+// outside, the way to the vent from within is known too ({vent}_found, its finding), so that the company never knows a
+// way to the vent from the woods while its way to it from within is hidden (the first level led on, as a mage: the
+// stair had counted the vent still to go to by the woods, the forecourt nothing, and the gold went round between
+// them). Found from within, the vent shows only its own climb: its head in the woods is still the woods' to find. Its
 // words are the deep's (DeepPurpose.woods): {top} its name, {topscene}, {topsign}, {slip} the way down it. Written
 // only where the deep has a vent.
 --- top
   Place {t}_wood_top "{top}" is room within {t}_wood at {topx}, {topy} outdoors.
-  Passage {t}_wood_topway "a deer-track through the bracken" is path between {t}_wood_{from} and {t}_wood_top taking 20 minutes hidden until {vent}_found.
-  Passage {t}_wood_slip "{slip}" is climb between {t}_wood_top and {vent} taking 6 minutes.
+  Passage {t}_wood_topway "a deer-track through the bracken" is path between {t}_wood_{from} and {t}_wood_top taking 20 minutes hidden until {t}_wood_top_known.
+  Passage {t}_wood_slip "{slip}" is climb between {t}_wood_top and {vent} taking 6 minutes hidden until {t}_wood_top_known.
   Observe {t}_wood_top_scene at {t}_wood_top as fixture when true "{topscene}".
-  Observe {t}_wood_top_sign at {t}_wood_{from} as sign noticed by woodcraft when not knows(party, {vent}_found) "{topsign}" teaches {vent}_found.
-  Initially Assert leadsTo({vent}_found, {t}_wood_top).
-  Initially Assert leadsVia({vent}_found, {t}_wood_path). Initially Assert leadsVia({vent}_found, {t}_wood_into).
-  Initially Assert leadsVia({vent}_found, {t}_wood_topway).
+  Discovery {t}_wood_top_known "{topknown}" {
+    Found by searching {t}_wood_{from} "{topsign}".
+  }
+  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "The way down {top} comes out inside, by a crawl of its own." teaches {vent}_found { }
+  Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
+  Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
+  Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).
 // Where the second door is off the burners' clearing, the way to it is by their track.
 --- topvia ride
-  Initially Assert leadsVia({vent}_found, {t}_wood_burnway).
+  Initially Assert leadsVia({t}_wood_top_known, {t}_wood_burnway).
 // What the deep place under the woods has from being placed (see RegionSites): that it is named ({!named}), and
 // found ({!found}); a discovery, so that a life can begin knowing it (ReferenceOrigins: a dead man's map, a sister's
 // letter). And the one sight of awe ({!awe}), the first time the company comes out on the stair, with nothing to

@@ -177,7 +177,7 @@ export interface DeepPurpose {
   // copies, and what pays a debt.
   woods?: DeepWoods;
 }
-export interface DeepWoods { mound: string; top: string; topscene: string; topsign: string;
+export interface DeepWoods { mound: string; top: string; topscene: string; topsign: string; topknown: string;
   slip: string; story: string; short: string; word: string; sought: string; shrine: string; owed: string }
 
 // The deep sites a region's first makers may have left, one for each art that has one
