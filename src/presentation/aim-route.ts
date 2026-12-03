@@ -26,7 +26,8 @@ export class AimRoute {
     const by = AimLeading.route(campaign, screen)?.next ?? [];
     // Out of an enclosed place toward what it names, or where its author says it is gone to by (the courier's town).
     const toward = by.length ? new Set([...aimed, ...by]) : aimed, out = this.outward(campaign, screen, toward);
-    return out ? new Set([...toward, out]) : toward;
+    const mouth = AimLeading.mouth(campaign, screen, toward);
+    return out || mouth ? new Set([...toward, ...out ? [out] : [], ...mouth ? [mouth] : []]) : toward;
   }
   // From an enclosed place, where what the aim names lies outside it, the first place outside on the way there: no
   // journey is set out on from inside (CN-02), so the way out is the aim's (from the Lucky Phoenix's taproom, the
