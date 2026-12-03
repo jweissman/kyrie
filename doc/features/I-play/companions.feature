@@ -148,3 +148,23 @@ Feature: Companions and hirelings
     Status: open (28 Nov): a requirement; acceptance by the owner's eye on a contact sheet, built on
       doc/design/notes-2026-11-27-book-and-charms.md
     When: M22-beta, Game
+
+  @OR-7341 @P1 @requirement
+  Scenario: A companion lost on the way, alive: left injured, captured, held
+    Wanted: People lost on the way without dying: a companion left wounded where they fell, taken, or held hostage
+      by those who took them, each a world fact with a place and a holder, and a way back to them (a ransom, a
+      rescue, an exchange) the world offers on grounds the company has | the owner, 3 December
+    Status: open (3 Dec)
+    How: acceptance: a companion left behind in a flight is found where the world put them, held or wounded, and
+      brought back by rescue or ransom; a save and a replay keep where they are
+    When: M22-beta, Game
+
+  @OR-7342 @P2 @requirement
+  Scenario: Captives found and freed as a matter of course in hostile places
+    Wanted: Hostages found as an adventurer on duty finds them: hostile dungeon areas hold captives (merchants,
+      pilgrims, a rival's scout) placed as the deep places its bands, each with a name, a home and a reward or a
+      debt of gratitude the world remembers; freeing one is ordinary, not a quest | the owner, 3 December
+    Status: open (3 Dec)
+    How: acceptance: the first dungeon's second level holds a captive drawn by the band that holds them; freed,
+      they walk home and the town knows it
+    When: M22-beta, Game
