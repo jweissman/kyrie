@@ -57,9 +57,10 @@ class Both {
   // and the journeys met nothing but arrivals); picked by id, the journeys are those main took, stop for stop.
   static whither(frame: Frame, n: number): string | undefined {
     // The country's own places, not the provinces' ways in (region__gate_…), as the companion's journeys below: every
-    // adventure placed adds a way in, and had moved which place every eleventh was (integrate3-1201).
+    // adventure placed adds a way in, and had moved which place every eleventh was (integrate3-1201); nor the
+    // wanderer's own town's surveyor's loft, within the hex it begins in (OR-7282), which had moved it too.
     const offered = [...frame.screen.roads ?? [], ...frame.screen.destinations ?? [], ...frame.screen.mapped ?? []]
-      .filter(p => !p.id.startsWith('region__gate_')).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
+      .filter(p => !p.id.startsWith('region__gate_') && p.id !== 'origin__survey').sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
     return frame.bound?.id ?? offered[(n * 11) % Math.max(1, offered.length)]?.id;
   }
 }

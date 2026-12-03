@@ -14,10 +14,12 @@ import type { CardTable } from '../ui/screen-types';
 // - which things perceived are growing things;
 // - what each observation is, as its author wrote it (its aspect, anchor, what it teaches and who would notice it).
 export class CompanySenses {
-  // Where the map of the land is to be had (MapEarned): where one who draws maps stands, and every library.
-  static mapSources(campaign: Campaign): Set<string> {
+  // Where the map of the land is to be had (MapEarned): where one who draws maps stands, where the company can pay
+  // them (buying), and every library.
+  static mapSources(campaign: Campaign, buying: boolean): Set<string> {
     const w = campaign.world;
-    const drawers = w.relates('drawsMaps') ? w.related('drawsMaps').flatMap(r => w.one('at', r.args[0]!) ?? []) : [];
+    const drawers = buying && w.relates('drawsMaps')
+      ? w.related('drawsMaps').flatMap(r => w.one('at', r.args[0]!) ?? []) : [];
     const kept = w.relates('library') ? w.related('library').map(r => r.args[0]!) : [];
     return new Set([...drawers, ...kept]);
   }

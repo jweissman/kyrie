@@ -32,9 +32,9 @@ const fen = `
   Goal false.`;
 const chart = { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: {},
   places: { t0: 0, t1: 1, hythe: 1, barrow: 0 } };
-const start = async () => {
+const start = async (coin = 8) => {
   const t = await Tiny.start(fen, { chart, horizon: ['belongings', 'care'] });
-  t.journey.coin(8);
+  t.journey.coin(coin);
   await t.session.leg('follow:t__mound');
   return t.look();
 };
@@ -59,6 +59,13 @@ describe('a row no client draws', () => {
     expect(t.glance.need ?? []).not.toContain(AimContinuity.unmapped);
     await t.perform('buy_survey(t__kell)');
     expect(t.screen.surfaces).toContain('the_map');
+  });
+  // Never toward one the company cannot pay (the census's gold walk, three coin to the map's five, had gone up the
+  // surveyor's stair and down again, turn after turn): what stands is said.
+  it('leads to no surveyor the company cannot pay, and says why it goes no further', async () => {
+    const t = await start(3);
+    expect(gold(t)).toBeUndefined();
+    expect(t.glance.continuance).toMatchObject({ kind: 'frontier', said: AimContinuity.unmapped });
   });
   it('leads in gold to the map once the map is carried', async () => {
     const t = await start();
