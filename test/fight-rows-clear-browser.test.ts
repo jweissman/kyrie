@@ -142,3 +142,101 @@ describe('a fight\'s rows clear of its cards, its foes in their likenesses', () 
     }, 300000);
   }
 });
+
+// The owner's play of 3 December, after the above had passed (OR-7360): "combat still has overlapping menu action items
+// and enemy cards (the enemy cards are way too large, and they cut the enemy portrait a bit strangely)". The spec above
+// had looked at 1280 by 800 and 390 by 844 alone, at three foes, and asked only that a plate be drawn inside its
+// card: each foe's card had been two of the field's tracks wide (600 px at 1440 by 900, the field's --cols: 2) and its
+// painting enlarged past its plate (a scale of 1.15), the wolf's tail and the banshee's crown cut. At a laptop's and a
+// desk's sizes besides, and a phone's, against one, three and five, as first drawn, a kind opened and aiming: no box of
+// the menu meets a card or the words beside it; on a wide screen no foe's card wider than 26rem; every painting inside
+// its plate, never enlarged past it, with the middle of the painting (a beast's body, a sitter's face) in view; the
+// chance of a blow, while aiming, over no plate and no word of its card.
+const more = [[1440, 900], [1536, 864], [1920, 1080], [1280, 720], [1280, 800], [390, 844]] as const;
+const plates = (page: Page) => page.evaluate(() => {
+  const box = (e: Element) => e.getBoundingClientRect();
+  const meets = (a: DOMRect, b: DOMRect) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1
+    && b.top < a.bottom - 1;
+  const faults: string[] = [], wide = innerWidth >= 900 && innerWidth > innerHeight;
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  for (const card of document.querySelectorAll('.fight .foes .fighter')) {
+    const name = (card.querySelector('.n b')?.textContent ?? '').trim(), c = box(card);
+    if (wide && c.width > 26 * rem + 1) { faults.push(`${name}: a card ${Math.round(c.width)} px wide`); }
+    const face = card.querySelector('.face'), img = face?.querySelector('img');
+    if (face && img && img.naturalWidth) {
+      const f = box(face), i = box(img), st = getComputedStyle(img);
+      if (st.transform !== 'none' || i.left < f.left - 1 || i.right > f.right + 1 || i.top < f.top - 1 || i.bottom > f.bottom + 1) {
+        faults.push(`${name}: the painting enlarged past its plate (${st.transform})`);
+      }
+      // What of the painting is in view, as a fraction of it, by its fit and where it is held.
+      const [w, h] = [img.naturalWidth, img.naturalHeight], k = st.objectFit === 'contain'
+        ? Math.min(i.width / w, i.height / h) : Math.max(i.width / w, i.height / h);
+      const [px, py] = st.objectPosition.split(' ').map(v => parseFloat(v) / 100);
+      const ox = (i.width - w * k) * px!, oy = (i.height - h * k) * py!;
+      const seen = { l: -ox / (w * k), r: (i.width - ox) / (w * k), t: -oy / (h * k), b: (i.height - oy) / (h * k) };
+      if (seen.l > .35 || seen.r < .65 || seen.t > .12 || seen.b < .45) {
+        faults.push(`${name}: the painting's middle cut (${['l', 'r', 't', 'b'].map(e => seen[e as 'l'].toFixed(2)).join(' ')})`);
+      }
+    }
+    const chance = card.querySelector('.chance');
+    if (chance && getComputedStyle(chance).display !== 'none') {
+      const a = box(chance);
+      for (const other of card.querySelectorAll(':scope > .face, .n b, .hurt, :scope > .hp, :scope > .intent')) {
+        if (meets(a, box(other))) { faults.push(`${name}: "${chance.textContent}" over ${other.className || other.tagName}`); }
+      }
+    }
+  }
+  return faults;
+});
+describe('a fight\'s cards at a laptop\'s, a desk\'s and a phone\'s sizes (OR-7360)', () => {
+  let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
+  beforeAll(async () => {
+    if (!asked) { return; }
+    site = await mkdtemp(join(tmpdir(), 'kyrie-fight-cards-'));
+    await SiteBuild.site(site, {});
+    browser = await MonoBrowser.launch();
+  }, 300000);
+  afterAll(async () => { await browser?.close(); if (site) { await rm(site, { recursive: true, force: true }); } });
+  for (const foes of [1, 3, 5]) {
+    it(`against ${foes}, first drawn, a kind opened and aiming`, async () => {
+      if (!asked) { return; }
+      const text = await FightSave.text(2, foes);
+      const { page, driver: d, errors } = await MonoBrowser.page(browser, { width: 1440, height: 900 }, { site, query: '' });
+      await page.waitForFunction(() => 'kyrieMono' in window);
+      await page.evaluate(`window.kyrieMono.resume(${JSON.stringify(text)})`);
+      await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
+      await d.settle();
+      await d.pick(c => /^light:.*candle/.test(c.id), 'a candle');
+      await page.waitForTimeout(400);
+      if (!await page.locator('.fight').count()) { await d.pick(c => /:Attack$/.test(c.id) && !c.id.startsWith('exit:'), 'the attack'); }
+      await page.waitForSelector('.fight .hand-menu > *', { timeout: 30000 });
+      const faults: string[] = [];
+      const look = async (state: string) => {
+        for (const [width, height] of more) {
+          await page.setViewportSize({ width, height }); await d.settle(); await page.waitForTimeout(250);
+          const s = await seen(page), at = `${width}x${height} ${state}`;
+          faults.push(...s.hits.map(h => `${at}: ${h}`), ...s.plates.filter(p => p.endsWith('not drawn')).map(p => `${at}: ${p}`),
+            ...(await plates(page)).map(f => `${at}: ${f}`));
+        }
+        await page.setViewportSize({ width: 1440, height: 900 }); await d.settle(); await page.waitForTimeout(250);
+      };
+      await look('first drawn');
+      const row = (words: RegExp) => page.locator('.fight [data-slot="menu"] .choice-row', { hasText: words }).first();
+      if (await row(/^(Abilities|Spells)/).count()) {
+        await row(/^(Abilities|Spells)/).click(); await page.waitForTimeout(400);
+        await look('a kind opened');
+        await row(/^Back/).click(); await page.waitForTimeout(400);
+      }
+      // Aiming, where the blow asks whom (against one it is struck at once).
+      await page.locator('.fight .hand-menu .choice-row').first().click(); await page.waitForTimeout(600);
+      if (foes > 1) {
+        expect(await page.locator('.fight .fighter.target').count()).toBeGreaterThan(0);
+        await look('aiming');
+      }
+      expect(faults).toEqual([]);
+      expect(errors).toEqual([]);
+      await page.close();
+    }, 300000);
+  }
+});
+

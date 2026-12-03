@@ -343,10 +343,12 @@
 /* Whom to strike, read at a glance (OR-1133's cold reading, 26 November): each foe's chance at the card's foot, never
    over its name or how hurt it is; on a phone, aiming, the target rows are the hand's menu, in its place (they had
    fallen below the fold under the hand). */
-.fight .fighter .chance { top: auto; bottom: 6px; }
+/* The chance is a word of the card's own name line, at its right (FightStage.Card), in the card's flow: never over the
+   plate (the owner, 3 December: "Hits 2 in 5" had been pinned over the painting's foot on an upright screen) nor over
+   the foe's words, and the card's box unmoved when it comes. */
+.fight .fighter .n > .chance { position: static; flex: none; align-self: center; margin-left: 4px; white-space: nowrap; }
 /* On a card with a face, over the face's foot, where no words are (it had lain over the foe's intent). */
-.fight .fighter.faced .chance { left: 4px; right: auto; bottom: 4px; max-width: calc(var(--panel) - 8px);
-  white-space: nowrap; }
+
 @media (max-width: 600px) {
   /* On a phone each target's chance is said in the rows that stand in the hand's place, not over a narrow card. */
   .fight .fighter .chance { display: none; }
@@ -401,6 +403,8 @@
   .fight .fighter > .n > b { grid-column: 1 / -1; grid-row: 1; white-space: normal; overflow: visible; margin-bottom: 4px; }
   .fight .fighter > .n:has(.took) > b { grid-column: 1; }
   .fight .fighter > .n > .took { grid-column: 2; grid-row: 1; }
+  .fight .fighter > .n:has(> .chance) > b { grid-column: 1; }
+  .fight .fighter > .n > .chance { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; margin: 0; }
   .fight .fighter > .hp { grid-column: 1; grid-row: 2; align-self: center; }
   .fight .fighter > .n > .hurt { grid-column: 2; grid-row: 2; align-self: center; line-height: 1; }
   :root .fight .fighter.faced .n b { white-space: normal; overflow: visible; text-overflow: clip; }
@@ -477,11 +481,11 @@
    from 1366 by 650 up and the log keeps its room. The painting fills the plate, held on the creature (its painting is
    the whole creature on its parchment: a little closer than whole, the margin of paper cut), never shown whole and
    small with paper round it. */
-.fight.layout-field { --plate: 112px; }
-.fight.layout-field:has(.foes > .fighter:nth-child(4)) { --plate: 76px; }
+.fight.layout-field { --plate: 96px; }
+.fight.layout-field:has(.foes > .fighter:nth-child(4)) { --plate: 72px; }
 .fight.layout-field:has(.foes > .fighter:nth-child(6)) { --plate: 56px; }
 @media (min-width: 900px) and (orientation: landscape) and (max-height: 780px) {
-  .fight.layout-field { --plate: 84px; }
+  .fight.layout-field { --plate: 80px; }
   .fight.layout-field:has(.foes > .fighter:nth-child(4)) { --plate: 50px; }
   .fight.layout-field:has(.foes > .fighter:nth-child(6)) { --plate: 36px; }
 }
@@ -492,8 +496,11 @@
 :root .fight.layout-field .foes .fighter.faced { padding-left: calc(var(--plate) + 24px); min-height: calc(var(--plate) + 12px);
   align-content: center; }
 :root .fight.layout-field .foes .fighter.faced .face { top: 6px; left: 8px; width: var(--plate); height: var(--plate); }
-:root .fight.layout-field .foes .fighter .face img { object-fit: cover; padding: 0; object-position: 50% 42%;
-  transform: scale(1.15); }
+/* The painting drawn whole in its plate, never enlarged past it: a beast's or a monster's square painting is the whole
+   creature, and the plate shows all of it (the owner, 3 December: the cards "cut the enemy portrait a bit strangely";
+   a scale of 1.15 at 50% 42% had cut the wolf's tail and feet and the banshee's crown). A person's portrait, taller than
+   its plate, is held at its face (FightStage.Face: the painting's own focus, across and down). */
+:root .fight.layout-field .foes .fighter .face img { object-fit: cover; padding: 0; object-position: 50% 30%; }
 :root .fight.layout-field .foes .fighter .tags { display: none; }
 :root .fight.layout-field .foes .fighter .hp { margin: 4px 0 2px; }
 .fight.layout-field .beat .told { margin: 0 0 .35em; font-size: 15.5px; line-height: 1.45; color: var(--faint); }
@@ -509,24 +516,35 @@
      right is the frame's menu column, whose turn over the rows, which take their own row and never share one with
      anything (the owner, 2 December: the rows had been drawn over what was beside them, "More abilities" over whose
      turn, and the reticle's mark over the cards' words). */
-  :root .fight.layout-field.fight { --cols: 2; grid-template-rows: auto auto auto minmax(0, 1fr); }
+  /* The field's column one card wide, and the card no wider than its plate, its name, its bar and its intent need (the
+     owner, 3 December: "the enemy cards are way too large"; --cols: 2 here had made the column two cards' tracks, and
+     the foes, a column of their own, stretched each card across both: 600 px at 1440 by 900, the bar a third of it). */
+  :root .fight.layout-field.fight { --cols: 1; --card-w: clamp(19rem, 24vw, 25rem);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    /* The column as wide as the telling under the cards reads at (a measure, not a card's width). */
+    grid-template-columns: minmax(0, calc(var(--safe-l) + max(var(--card-w), min(34vw, 34rem)) + 12px))
+      minmax(calc(var(--menu-rows) + var(--menu-edge)), 1fr); }
   :root .fight.layout-field > .slot > .sides { display: flex; flex-direction: column; grid-column: 1; grid-row: 3 / span 2;
     min-height: 0; overflow: hidden; padding: 0; }
   :root .fight.layout-field .sides > .field { flex: 0 1 auto; min-height: 0; max-height: 64vh; padding-bottom: 8px; }
   :root .fight.layout-field > .slot > .sides > .beat { flex: 1 1 0; min-height: 6rem; overflow-y: auto;
     padding: 4px 12px var(--safe-b) var(--safe-l); }
-  /* A foe one line: its name, its bar and its hurt across, what it means to do under (a row, as the Spectrum's). */
-  :root .fight.layout-field .foes .fighter { grid-template-columns: minmax(7rem, 13rem) minmax(0, 1fr) auto;
-    column-gap: 12px; padding-top: 6px; padding-bottom: 6px; }
-  :root .fight.layout-field .foes .fighter > .n > b { grid-column: 1; grid-row: 1; margin: 0; }
-  :root .fight.layout-field .foes .fighter > .hp { grid-column: 2; grid-row: 1; margin: 0; }
-  :root .fight.layout-field .foes .fighter > .n > .hurt { grid-column: 3; grid-row: 1; }
-  :root .fight.layout-field .foes .fighter > :is(.intent, .intent-held) { grid-row: 2; margin-top: 2px; }
-  /* Its chance at the card's right foot, under how hurt it is, where no words are: never over its plate or its intent. */
-  :root .fight.layout-field .foes .fighter.faced .chance { left: auto; right: 8px; bottom: 5px; max-width: none; }
+  /* A foe's card as every card is on a wide screen: its name, its bar and how hurt beside it, what it means to do under,
+     beside its plate; and the card no wider than the column's one track. */
+  :root .fight.layout-field .foes .fighter { max-width: var(--card-w); box-sizing: border-box; padding-top: 6px;
+    padding-bottom: 6px; }
+  :root .fight.layout-field .foes { align-items: start; }
+  :root .fight.layout-field .foes > .fighter { width: 100%; }
   :root .fight.layout-field > .slot > .turn { grid-column: 2; grid-row: 3; align-self: end; padding-top: 14px; }
   :root .fight.layout-field > .slot > .moves { grid-column: 2; grid-row: 4; align-self: stretch; min-height: 0;
     overflow-y: auto; padding-top: 0; }
+}
+/* A short stage (a laptop's 1366 by 650, six foes, the larger type): the foes' cards close set, so that six are in view
+   at once, each still its name and how hurt, its bar and what it means to do. */
+@media (min-width: 900px) and (orientation: landscape) and (max-height: 780px) {
+  :root .fight.layout-field .foes { gap: 4px; }
+  :root .fight.layout-field .foes .fighter { padding-top: 4px; padding-bottom: 4px; }
+  :root .fight.layout-field .foes .fighter .hp { margin: 2px 0 1px; }
 }
 @media (max-width: 600px) {
   .fight.layout-field .beat .reckoning { display: block; font-size: 15px; }

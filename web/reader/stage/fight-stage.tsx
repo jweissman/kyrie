@@ -59,7 +59,11 @@ export class FightStage {
     useLayoutEffect(() => {
       const el = told.current as HTMLElement | null;
       if (el && !log && combat.exchanges.length && el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflowY !== 'visible') {
-        el.scrollTop = el.scrollHeight;
+        // At its foot, but never past the newest line's head: what is coming, said under it, may run under the fold
+        // (OR-7360: in the field's narrower column the coming lines had pushed the newest blow above the log's top).
+        const latest = [...el.querySelectorAll<HTMLElement>('.told.latest')].at(0);
+        const head = latest ? latest.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 8 : Infinity;
+        el.scrollTop = Math.min(el.scrollHeight, head);
       }
     }, [combat.exchanges.length, combat.outcome, log]);
     // The side held in view over the hand: the company's cards, or in the field (where the company is a line in the head)
@@ -255,7 +259,10 @@ export class FightStage {
         {/* How hurt, on the name's own line at its right (OR-1133: read at a glance, before the card is read). */}
         <p className="n"><b>{Typography.curl(Words.upper(f.name))}</b>
           {took > 0 && !foe && <span className="took" key={`${f.hp}`}>−{took}</span>}
-          <span className={`hurt ${hurt.replace(' ', '-')}`} data-region="hurt">{hurt}</span></p>
+          <span className={`hurt ${hurt.replace(' ', '-')}`} data-region="hurt">{hurt}</span>
+          {/* Said as what it is, a blow's chance of landing (OR-1133's cold reading: "3 in 5" alone had to be guessed),
+              a word of the name's line: never pinned over the plate or the card's words (OR-7360). */}
+          {target && FightStage.chance(target) && <span className="chance">Hits {FightStage.chance(target)}</span>}</p>
         <span className="hp" aria-hidden="true"><i style={{ width: `${band}%` }} /></span>
         {!foe && <p className="of">{f.hp} of {f.maxHp}</p>}
         <p className="tags"><span className="parts">{FightStage.parts(f).map(([key, part]) =>
@@ -268,8 +275,6 @@ export class FightStage {
         {/* What a foe shrugs off or fears is said against each blow aimed at it, in the row that chooses it (resists,
             vulnerable), and by the company's lore at the fight's start: not on its card, whose size is the company's
             (OR-4282; a list of resistances had made a card a line or two taller than the rest). */}
-        {/* Said as what it is, a blow's chance of landing (OR-1133's cold reading: "3 in 5" alone had to be guessed). */}
-        {target && FightStage.chance(target) && <span className="chance">Hits {FightStage.chance(target)}</span>}
         {/* The reticle over the card: the act's own target, drawn as every choice is (OR-94). */}
         {target && app && <Act.View choice={target} draw={Act.draw(app)} quiet variant="glyph" className="pick"
           said={Typography.curl(target.label)}><></></Act.View>}
