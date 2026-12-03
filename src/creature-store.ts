@@ -95,9 +95,9 @@ export class CreatureStore {
     this.leases.set(lease, [...ids]);
     return lease;
   }
-  // Advancement may change a creature's level, maximum health and spell slots, raise its qualities by the points it
-  // spends (and by what a Manual endows, beside them), and add the feats it spends a feat on with the abilities they
-  // grant; nothing else may alter what was generated.
+  // Advancement may change a creature's level, maximum health, spell slots and power points, raise its qualities by
+  // the points it spends (and by what a Manual endows, beside them), and add the feats it spends a feat on with the
+  // abilities they grant; nothing else may alter what was generated.
   commit(lease: CreatureLease, next: Creature[], options: { advancement?: boolean; endowed?: number } = {}) {
     const ids = this.leases.get(lease);
     if (!ids) { throw new Error('Encounter lease is closed'); }
@@ -132,7 +132,9 @@ export class CreatureStore {
   private static kept(base: Creature['base'], options: { advancement?: boolean }) {
     if (!options.advancement) { return base; }
     const qualities = Object.fromEntries(CreatureSchema.attributes.map(k => [k, 0]));
-    return { ...base, level: 0, maxHp: 0, maxSlots: [], abilities: [], ...qualities };
+    // A psion's power points are its spell slots (Spellcasting.points): a level gives more (a mystic resting at the
+    // shrine into its second level threw here, and every rest and lodging after it: OR-7367).
+    return { ...base, level: 0, maxHp: 0, maxSlots: [], maxMana: 0, abilities: [], ...qualities };
   }
   // Qualities only rise, and by no more than the points of advance spent; feats and perks are only added, one for
   // each feat or perk spent; abilities and traits only by what those feats grant and the calling brings at the levels

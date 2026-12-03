@@ -27,11 +27,22 @@ export class SpeechCorpus {
     if (SceneModules.is(file)) { return SceneProse.lines(text, file).map(l => ({ file, line: l.line, text: l.text })); }
     if (/\.kyrt?$/.test(file)) {
       return rows.flatMap((row, i) => /^\s*(\/\/|#)/.test(row) ? []
+        : /^\s*>>/.test(row) ? this.told(row).map(text => ({ file, line: i + 1, text }))
         : [...row.matchAll(/"([^"\n]*[a-z][^"\n]* [^"\n]*)"/g)].map(m => ({ file, line: i + 1, text: m[1]! })));
     }
     const strings: string[] = [];
     this.walk(JSON.parse(text) as unknown, strings);
     return strings.map(s => ({ file, line: this.lineOf(rows, s), text: s }));
+  }
+  // A template option's line for the generator (">>"), where it is words: one said of the option (">> advice: Go up by
+  // the field path", which the woods' approach speaks as the herb-wife's directions: RegionWoods.said), read as said,
+  // between marks; or words already between them (undertown.kyrt's notices, ">> 'RATS in the old corn-store …'"). A
+  // flag (">> lead", ">> from: burners") is no words. The census had read neither, so that speech moved into these
+  // lines was speech it could not see.
+  static told(row: string): string[] {
+    const line = row.replace(/^\s*>>\s*/, ''), keyed = /^(\w+):\s*(.*)$/.exec(line);
+    if (keyed) { return / /.test(keyed[2]!) && /[a-z]/.test(keyed[2]!) ? [`'${keyed[2]!.trim()}'`] : []; }
+    return /['"‘“]/.test(line) && / /.test(line) ? [line.trim()] : [];
   }
   private static walk(v: unknown, out: string[]) {
     if (typeof v === 'string') { if (v.includes(' ')) { out.push(v); } return; }
