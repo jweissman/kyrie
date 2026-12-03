@@ -142,7 +142,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
   - requirement OR-7340 P1: Fleeing made much better: a flight is played, not rolled once: who runs first, what is dropped,…
-- **Fights that cost** · represented · 30 met · 27 wanted · 25 defects
+- **Fights that cost** · represented · 31 met · 27 wanted · 25 defects
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
@@ -157,6 +157,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ lets a thief steal through the forecourt past the dead of the mound, and not a warrior
   - ✓ unseen, comes out by the far way with no fight, the dead still where they stood
   - ✓ seen, is in the forecourt, and the dead fall on it
+  - ✓ Globe of Invulnerability and Aegis of Faith are executable
+  - ✓ the warded is no one a foe can aim at, nor caught with the rest; it can still aim at itself
+  - ✓ in a fight, no blow is offered at the warded one
   - ✓ does not tell five rats as able to bring down a warrior they cannot bite through
   - ✓ has a band of rats lose heart, and is over sooner for it
   - ✓ says by the third round that the blows barely bite, with Flee under Get away, as the page frames it
@@ -188,8 +191,14 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-6305 P2: The yard's reading (Yard.read, Sparring.words) asked in play, once fights run fast enough (the…
   - direction OR-6303 P2: The yard's ladder is a parameter (Yard.read's ladder: a named run of seeded fights); a constrained…
   - direction OR-7114 P2: To settle whether a1's long swarm fights are the dice or a defect. The world gate's delver (a lone…
-- **Spellcasting** · represented · 4 met · 16 wanted · 7 defects
+- **Spellcasting** · represented · 6 met · 16 wanted · 7 defects
+  - ✓ the foretellings, Divine Power and Chant are executable; focus keeps all it does but the slots
+  - ✓ a diviner begins knowing Minor Foretelling
+  - ✓ a mage is not offered Focused Casting, which would do nothing
   - ○ a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
+  - ✓ four lightning spells are executable, each with its chain
+  - ✓ a stormcaller knows Static Shock and an evoker Shock Pulse from the first
+  - ✓ Static Shock strikes the one aimed at, then leaps one and a foe each two levels, never twice
   - ✓ burns the embalmers' linen by a torch held to it
   - ✓ burns it alike by Fire Bolt cast at it, from its own row
   - ✓ reads the makers' marks under the woods by a scroll bought in the town, where the company has no lore
@@ -1130,7 +1139,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2518 P2: press-1128's ember field (turbulence of a few slow waves, the wind's gusts, sparks thrown up as…
   - direction OR-2901 P3: The encyclopedia's other three cards open pages in the frame, as the callings' does: from the…
   - requirement OR-4855 P2: The game's page keeps a Save and quit a browser has no use for: the title's Quit went for that…
-- **Character creation** · represented · 56 met · 19 wanted · 4 defects
+- **Character creation** · represented · 58 met · 19 wanted · 4 defects
   - ✓ is not offered to a warrior with no mystical life and no difficult choice
   - ✓ deals a mage three of the Major Arcana, face down, and Set the cards aside
   - ✓ deals the same life the same three
@@ -1162,6 +1171,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is the Callings chapter of the encyclopedia, each a page: its statbox, its levels, its account
   - ✓ makes a mage with a school and spells, and a warrior with neither, from the same flow
   - ○ a calling, a people and a past each open a way through one problem the others do not
+  - ✓ are executable, as the catalog generates them
+  - ✓ a human, a lizardfolk and a birdfolk learn a tenth more from the same deed; a dwarf does not
+  - ✓ a catfolk throws a natural 1 again, once, and its odds of landing a blow say so
+  - ✓ is said plainly where its modifiers are told
   - ✓ says of every people where it lives and how many, and of each a life may begin as how it is seen and what that means
   - ✓ says it tersely, in plain words
   - ✓ is the page creation turns a card over to

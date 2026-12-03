@@ -18926,6 +18926,7 @@
       "charisma": 1
      },
      "gifts": [
+      "Fast Learner: learns 10% faster",
       "Jack of All Trades: +1 to search"
      ],
      "entry": {
@@ -18961,6 +18962,7 @@
       ],
       "rules": [
        "+1 against charms, +1 against fear.",
+       "Learns 10% faster.",
        "Jack of All Trades: +1 to searching."
       ],
       "book": "Ancestries",
@@ -19195,7 +19197,8 @@
       "charisma": 0
      },
      "gifts": [
-      "Small and Quick: Improve AC by 2 and gain +2 bonus to evasion"
+      "Small and Quick: Improve AC by 2 and gain +2 bonus to evasion",
+      "Inquisitive Mind: learns 10% faster"
      ],
      "entry": {
       "facts": [
@@ -19226,7 +19229,8 @@
       ],
       "rules": [
        "+1 against charms, +1 against fear.",
-       "2 harder to hit, +2 evasion."
+       "2 harder to hit, +2 evasion.",
+       "Learns 10% faster."
       ],
       "book": "Ancestries",
       "text": [
@@ -19281,7 +19285,8 @@
       "charisma": 1
      },
      "gifts": [
-      "Graceful: 1 harder to hit, +1 against magic"
+      "Graceful: 1 harder to hit, +1 against magic",
+      "Not How I Remember It: You reroll a natural 1 on any roll"
      ],
      "entry": {
       "facts": [
@@ -19312,7 +19317,8 @@
       ],
       "rules": [
        "+1 against charms, +1 against fear.",
-       "1 harder to hit, +1 against magic."
+       "1 harder to hit, +1 against magic.",
+       "Throws a natural 1 again."
       ],
       "book": "Ancestries",
       "text": [
@@ -19368,7 +19374,8 @@
       "charisma": 2
      },
      "gifts": [
-      "Graceful: 1 harder to hit, +1 against magic"
+      "Graceful: 1 harder to hit, +1 against magic",
+      "Inquisitive Mind: learns 10% faster"
      ],
      "entry": {
       "facts": [
@@ -19399,7 +19406,8 @@
       ],
       "rules": [
        "+1 against charms, +1 against fear.",
-       "1 harder to hit, +1 against magic."
+       "1 harder to hit, +1 against magic.",
+       "Learns 10% faster."
       ],
       "book": "Ancestries",
       "text": [
@@ -19787,6 +19795,17 @@
        ],
        "spells": [
         {
+         "id": "minor_foretelling",
+         "name": "Minor Foretelling",
+         "line": "Lays focus on an ally for 3 turns",
+         "does": "Lays focus on an ally for 3 turns",
+         "rules": [
+          "Focus: +2 to hit, +3 against magic, spells 2 harder to resist."
+         ],
+         "level": 0,
+         "kind": "ward"
+        },
+        {
          "id": "conjure_light",
          "name": "Light",
          "line": "Lights an ally’s way for 2 hours",
@@ -20020,7 +20039,7 @@
         "magic_missile",
         "prismatic_spray",
         "mind_blank",
-        "sound_lance"
+        "electric_arc"
        ],
        "spells": [
         {
@@ -20052,6 +20071,15 @@
          ],
          "level": 0,
          "kind": "fire"
+        },
+        {
+         "id": "shock_pulse",
+         "name": "Shock Pulse",
+         "line": "1d4 lightning to one foe",
+         "does": "1d4 lightning to one foe",
+         "rules": [],
+         "level": 0,
+         "kind": "spark"
         },
         {
          "id": "conjure_light",
@@ -20115,13 +20143,13 @@
          "kind": "ward"
         },
         {
-         "id": "sound_lance",
-         "name": "Sound Lance",
-         "line": "2d10 sonic to one foe",
-         "does": "2d10 sonic to one foe",
+         "id": "electric_arc",
+         "name": "Electric Arc",
+         "line": "2d8 lightning to one foe",
+         "does": "2d8 lightning to one foe",
          "rules": [],
          "level": 3,
-         "kind": "thunder"
+         "kind": "spark"
         }
        ],
        "first": []
@@ -21689,9 +21717,9 @@
         "rules": []
        },
        "picks": [
+        "bolt",
         "hornet_swarm",
         "cure",
-        "shield",
         "ion_shield",
         "create_darkness",
         "cloudburst"
@@ -21708,6 +21736,24 @@
          ],
          "level": 0,
          "kind": "thunder"
+        },
+        {
+         "id": "static_shock",
+         "name": "Static Shock",
+         "line": "1d4+1 electric to one foe",
+         "does": "1d4+1 electric to one foe",
+         "rules": [],
+         "level": 0,
+         "kind": "spark"
+        },
+        {
+         "id": "bolt",
+         "name": "Bolt",
+         "line": "2d6+1 electric to one foe, and Thunderclap, at no cost",
+         "does": "2d6+1 electric to one foe, and Thunderclap, at no cost",
+         "rules": [],
+         "level": 1,
+         "kind": "craft"
         },
         {
          "id": "hornet_swarm",
@@ -21729,17 +21775,6 @@
          "rules": [],
          "level": 1,
          "kind": "heal"
-        },
-        {
-         "id": "shield",
-         "name": "Shield of Faith",
-         "line": "Lays shield of faith on an ally for 10 turns at the first casting level, 100 turns at the tenth",
-         "does": "Lays shield of faith on an ally for 10 turns at the first casting level, 100 turns at the tenth",
-         "rules": [
-          "Shield of Faith: 2 harder to hit."
-         ],
-         "level": 1,
-         "kind": "ward"
         },
         {
          "id": "ion_shield",
@@ -28827,7 +28862,7 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. More first spells come with its art, chosen next.",
+         "after": "And Defend, as every calling. More first spells come with its art, chosen next. Later, by level: a feat (Focused Casting, or another) (5).",
          "book": "Callings",
          "text": [
           {
@@ -28950,7 +28985,9 @@
            "level": 5,
            "experience": 10900,
            "casts": "2 of level 1, 2 of level 2, 1 of level 3",
-           "gains": []
+           "gains": [
+            "a feat (Focused Casting, or another)"
+           ]
           }
          ],
          "ways": [
@@ -30763,7 +30800,7 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. More first spells come with its art, chosen next.",
+         "after": "And Defend, as every calling. More first spells come with its art, chosen next. Later, by level: a feat (Focused Casting, or another) (5).",
          "book": "Callings",
          "text": [
           {
@@ -30886,7 +30923,9 @@
            "level": 5,
            "experience": 10900,
            "casts": "2 of level 1, 2 of level 2, 1 of level 3",
-           "gains": []
+           "gains": [
+            "a feat (Focused Casting, or another)"
+           ]
           }
          ],
          "ways": [

@@ -13,7 +13,7 @@ const life = (ancestry: string) => new Content(`gift-${ancestry}`).character('wa
 type Entry = { modifiers: Record<string, unknown>; unsupported?: object };
 const table = (traits as { traits: Record<string, Entry> }).traits;
 
-describe('the lineage gifts', () => {
+describe('Character › Lineage gifts that do what they say', () => {
   it('are executable, as the catalog generates them', () => {
     for (const id of ['adaptable', 'curious', 'lucky']) { expect(table[id]!.unsupported).toBeUndefined(); }
     expect(table.adaptable!.modifiers).toEqual({ xpMultiplier: 1.1 });

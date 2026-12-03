@@ -12,7 +12,7 @@ const c = new Content('out-of-reach');
 const table = (abilities as { abilities: Record<string, { unsupported?: object }> }).abilities;
 const warded = (f: Fighter): Fighter => ({ ...f, statuses: [{ id: 'invulnerable', remaining: 5 }] });
 
-describe('out of reach', () => {
+describe('Conflict › Out of reach', () => {
   it('Globe of Invulnerability and Aegis of Faith are executable', () => {
     expect([table.invulnerability!.unsupported, table.aegis!.unsupported]).toEqual([undefined, undefined]);
   });
