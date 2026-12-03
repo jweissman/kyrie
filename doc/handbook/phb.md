@@ -21,6 +21,8 @@ A companion's ancestry adds to their qualities, decides which callings are open 
 
 +1 against charms, +1 against fear.
 
+Learns 10% faster.
+
 Jack of All Trades: +1 to searching.
 
 > Humans of the settled riverlands: farmers, carters, clerks and soldiers, quick to take up a new trade and to turn a hand to whatever is wanted.
@@ -184,6 +186,8 @@ Enduring: +2 hit points each level.
 
 2 harder to hit, +2 evasion.
 
+Throws a natural 1 again.
+
 1 harder to hit.
 
 > A small, lucky person of the low plains.
@@ -211,6 +215,8 @@ Enduring: +2 hit points each level.
 
 +1 against charms, +1 against fear.
 
+Learns 10% faster.
+
 1 harder to hit.
 
 > A small person, inventive and curious, with a knack for tinkering and illusion.
@@ -237,6 +243,8 @@ Enduring: +2 hit points each level.
 +1 against charms, +1 against fear.
 
 1 harder to hit, +1 against magic.
+
+Learns 10% faster.
 
 > A person of human and elven blood, at home between the two peoples and a bridge between them.
 
@@ -291,6 +299,8 @@ Jack of All Trades: +1 to searching.
 
 2 harder to hit, +2 evasion.
 
+Learns 10% faster.
+
 > A reptilian person of the swamps and the water's edge.
 
 > **How they look.** Scaled in greens and browns, with a blunt snout and a crest along the skull. They keep still a long time, and then are quick.
@@ -320,6 +330,8 @@ Jack of All Trades: +1 to searching.
 +1 against charms, +1 against fear.
 
 1 harder to hit, +1 against magic.
+
+Throws a natural 1 again.
 
 > An agile, stealthy person with feline traits, often a hunter.
 
@@ -398,6 +410,8 @@ Keen Senses: +4 to searching.
 +1 against charms, +1 against fear.
 
 1 harder to hit, +1 against magic.
+
+Learns 10% faster.
 
 > An avian person with keen eyes, who can glide on the wind.
 
@@ -2150,13 +2164,13 @@ What a companion is born with or has become. An ancestry gives its lineage trait
 
 #### Fast Learner
 
-*Not playable · lineage trait* · `trait:adaptable`
+*Faithful · lineage trait* · `trait:adaptable`
 
 - Ancestry: Human
 
-> You acquire new skills rapidly.
+Learns 10% faster.
 
-*Not playable — xpMultiplier: Kyr does not execute this Orsino effect yet.*
+> You acquire new skills rapidly.
 
 #### Graceful
 
@@ -2170,13 +2184,13 @@ What a companion is born with or has become. An ancestry gives its lineage trait
 
 #### Inquisitive Mind
 
-*Not playable · lineage trait* · `trait:curious`
+*Adapted · lineage trait* · `trait:curious`
 
 - Ancestry: Gnome
 
-> +4 to examine checks, +10% XP gain.
+Learns 10% faster.
 
-*Not playable — xpMultiplier: Kyr does not execute this Orsino effect yet.*
+> +4 to examine checks, +10% XP gain.
 
 *Left out — examineBonus: Kyr skill checks are deterministic.*
 
@@ -2212,13 +2226,13 @@ Faerie Charm: what they cast lasts 1 turn longer.
 
 #### Not How I Remember It
 
-*Not playable · lineage trait* · `trait:lucky`
+*Faithful · lineage trait* · `trait:lucky`
 
 - Ancestry: Halfling
 
-> You reroll a natural 1 on any roll.
+Throws a natural 1 again.
 
-*Not playable — rerollNaturalOnes: Kyr does not execute this Orsino effect yet.*
+> You reroll a natural 1 on any roll.
 
 #### Ethereal Form
 

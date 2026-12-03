@@ -29,7 +29,7 @@ const NUMERIC = ['toHit', 'ac', 'evasion', 'damageReduction', 'criticalRangeIncr
 const HOOKS = ['onAttack', 'onAttackHit', 'onAttacked', 'onMissReceived', 'onCombatStart', 'onExpire', 'onOffensiveCasting',
   'onHeal'];
 const FLAGS = ['noActions', 'noSpellcasting', 'randomActions', 'changeAllegiance', 'controlledActions', 'flee', 'invisible',
-  'seeInvisible'] as const;
+  'seeInvisible', 'rerollNaturalOnes'] as const;
 const DICE = ['bonusDamage', 'bonusMeleeDamage', 'bonusHealing'] as const;
 const ATTRIBUTES: Record<string, string> = { str: 'strength', dex: 'dexterity', con: 'constitution',
   int: 'intelligence', wis: 'wisdom', cha: 'charisma' };
@@ -86,6 +86,8 @@ export class OrsinoTranslate {
         (m.resistances ??= {})[kind] = value;
       } else if ((FLAGS as readonly string[]).includes(key) && value === true) {
         m[key as typeof FLAGS[number]] = true;
+      } else if (key === 'xpMultiplier' && typeof value === 'number' && value > 0) {
+        m.xpMultiplier = value;
       } else if (key === 'tempHp' && (typeof value === 'number' || typeof value === 'string')) {
         m.tempHp = OrsinoEffects.expression(value);
       } else if (key === 'onTurnEnd' && Array.isArray(value)) {

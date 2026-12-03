@@ -96,12 +96,11 @@
    "name": "Fast Learner",
    "category": "lineage",
    "description": "You acquire new skills rapidly.",
-   "modifiers": {},
+   "modifiers": {
+    "xpMultiplier": 1.1
+   },
    "requires": {
     "ancestry": "human"
-   },
-   "unsupported": {
-    "xpMultiplier": "Kyr does not execute this Orsino effect yet."
    },
    "source": {
     "orsino": "trait:adaptable",
@@ -427,15 +426,14 @@
    "name": "Inquisitive Mind",
    "category": "lineage",
    "description": "+4 to examine checks, +10% XP gain.",
-   "modifiers": {},
+   "modifiers": {
+    "xpMultiplier": 1.1
+   },
    "requires": {
     "ancestry": "gnome"
    },
    "omits": {
     "examineBonus": "Kyr skill checks are deterministic."
-   },
-   "unsupported": {
-    "xpMultiplier": "Kyr does not execute this Orsino effect yet."
    },
    "source": {
     "orsino": "trait:curious",
@@ -1259,12 +1257,11 @@
    "name": "Not How I Remember It",
    "category": "lineage",
    "description": "You reroll a natural 1 on any roll.",
-   "modifiers": {},
+   "modifiers": {
+    "rerollNaturalOnes": true
+   },
    "requires": {
     "ancestry": "halfling"
-   },
-   "unsupported": {
-    "rerollNaturalOnes": "Kyr does not execute this Orsino effect yet."
    },
    "source": {
     "orsino": "trait:lucky",

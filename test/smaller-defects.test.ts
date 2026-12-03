@@ -64,10 +64,11 @@ describe('the smaller defects', () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, Smaller.files());
     const s = await PlaySession.start(source.resolve('ms.campaign.json'), 'seed', source);
     await s.leg(PlayerView.choices(s.campaign).find(c => c.choice.name === 'Do the deed')!.choice.id);
-    expect(Smaller.xp(s)).toEqual([100, 100]);
+    // Both humans, Fast Learners: a tenth more of the milestone's hundred (FieldUse.learned).
+    expect(Smaller.xp(s)).toEqual([110, 110]);
     for (let i = 0; i < 4; i++) { await s.leg('wait'); }
     expect(s.campaign.world.test({ kind: 'call', name: 'achieved', args: ['b__far_off'] })).toBe(true);
-    expect(Smaller.xp(s)).toEqual([100, 100]);
+    expect(Smaller.xp(s)).toEqual([110, 110]);
   }, 60000);
   it('a group a recruit left is who is in it now, not one laid to rest', () => {
     const module = ModuleParser.parse(`Module m "M" { Place yard "the yard" is room. Entity party: group "You".

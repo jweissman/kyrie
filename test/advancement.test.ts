@@ -37,7 +37,9 @@ describe('advancement', () => {
     const half = Math.floor((2 * Advancement.worth(ItemCatalog.canon, hounds[0]!) + 10 * 2 + 25) / 2);
     FieldUse.award(store, ['a', 'b', 'c'], world, { opponent: 'hounds', members: ['h1', 'h2'], events: [] });
     FieldUse.award(store, ['d'], world, { opponent: 'hounds', members: ['h1', 'h2'], events: [] });
-    expect(['a', 'b', 'c', 'd'].map(id => store.get(id).state.experience)).toEqual([half, half, 0, half]);
+    // Humans, each a Fast Learner: a tenth more of the same share (FieldUse.learned).
+    const learned = Math.round(half * 1.1);
+    expect(['a', 'b', 'c', 'd'].map(id => store.get(id).state.experience)).toEqual([learned, learned, 0, learned]);
   });
   it('a level rolls the hit die, adds Constitution, and moves a caster\'s slot table on, the same way every time', () => {
     const make = () => new Content('train').createCreature(ItemCatalog.canon, 'dori', { raceId: 'dwarf', classId: 'cleric', traits: ['vitalist'],
@@ -64,13 +66,13 @@ describe('advancement', () => {
     }
     const burn = await s.leg('change_thing(brood__webs_burn)');
     expect(burn.combat.filter(e => e.type === 'gain' && e.detail.startsWith('experience')).map(e => 'amount' in e && e.amount))
-      .toEqual([750, 750, 750]);
+      .toEqual([750, 825, 750]); // the second a human, a Fast Learner: a tenth more
     // Experience changes what members may train; a save taken at once must still be consistent.
     expect(PlaySession.resume(JSON.parse(JSON.stringify(s.checkpoint()))).campaign.state.elapsed)
       .toBe(s.campaign.state.elapsed);
     const xp = () => s.campaign.state.creatures.filter(c => c.id.includes('party')).map(c => c.state.experience);
     await s.leg('wait');
-    expect(xp()).toEqual([750, 750, 750]);
+    expect(xp()).toEqual([750, 825, 750]);
   }, 120000);
 });
 describe('experience for a module someone else resolves', () => {

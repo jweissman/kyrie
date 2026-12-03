@@ -1,6 +1,7 @@
 import { RuleConstants } from '../ports/rule-constants';
 import type { Recovery } from '../rules/daily-uses';
 import { Traits } from '../ports/traits';
+import { ModifierSet } from '../rules/modifiers';
 import { Tended } from '../rules/tended';
 import { Advancement } from '../rules/advancement';
 import { LevelDrain } from '../rules/level-drain';
@@ -114,11 +115,18 @@ export class FieldUse {
     const lease = store.acquire(party.filter(id => store.get(id).state.hp > 0));
     try {
       for (const c of lease.creatures) {
-        c.state.experience += amount;
-        events.push({ type: 'gain', turn: 0, actor: c.id, target: c.id, detail: 'experience', amount });
+        const gained = this.learned(c, amount);
+        c.state.experience += gained;
+        events.push({ type: 'gain', turn: 0, actor: c.id, target: c.id, detail: 'experience', amount: gained });
       }
       lease.commit(lease.creatures);
     } finally { lease.release(); }
+  }
+  // Experience as one learns it: multiplied by what their traits say of their learning (Orsino's xpMultiplier: a
+  // human's Fast Learner, a tenth more), rounded as Orsino's reward rounds it.
+  static learned(c: Pick<Creature, 'traits'>, amount: number): number {
+    const multiplier = ModifierSet.sum((c.traits ?? []).map(t => Traits.of(t)?.modifiers ?? {})).xpMultiplier ?? 1;
+    return Math.round(amount * multiplier);
   }
   // World-time conditions run down a watch. A company's own flames (a torch, a lantern, a candle; not a conjured
   // light, which runs its course) burn only while they are wanted: where the company is is unlit, and it is not

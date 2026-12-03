@@ -1025,6 +1025,14 @@
    "faithful",
    "Its holder picks out the invisible as any other foe."
   ],
+  "modifier:xpMultiplier": [
+   "faithful",
+   "Experience gained is multiplied and rounded (FieldUse.learned, at FieldUse.grant), as Orsino's reward multiplies it; two multipliers compound."
+  ],
+  "modifier:rerollNaturalOnes": [
+   "adapted",
+   "A natural 1 on a d20 (a blow, a save, initiative, a check) is thrown again once and the second stands (the SRD's halfling luck); Orsino's Commands.roll rerolls again on another 1, and rerolls every die, not only the d20."
+  ],
   "modifier:randomActions": [
    "faithful",
    "The creature falls on one of the things it could do, at random, whoever controls it."

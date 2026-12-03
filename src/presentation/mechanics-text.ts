@@ -224,6 +224,10 @@ export class MechanicsText {
     if (m.initiative) { out.push(`${signed(m.initiative)} initiative`); }
     if (m.allRolls) { out.push(`${signed(m.allRolls)} to every roll`); }
     if (m.saveVersusAll) { out.push(`${signed(m.saveVersusAll)} to every save`); }
+    if (m.rerollNaturalOnes) { out.push('throws a natural 1 again'); }
+    if (m.xpMultiplier && m.xpMultiplier !== 1) {
+      out.push(`learns ${Math.round(Math.abs(m.xpMultiplier - 1) * 100)}% ${m.xpMultiplier > 1 ? 'faster' : 'slower'}`);
+    }
     // A save bonus helps against its own harm only, said as the character sheet says it ("Against charms and fear").
     for (const [kind, n] of Object.entries(m.saves ?? {})) {
       out.push(this.harms[kind] ? `${signed(n)} against ${this.harms[kind]}` : `${signed(n)} to ${kind} saves`);

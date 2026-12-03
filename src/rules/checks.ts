@@ -107,6 +107,9 @@ export class Checks {
     const b = this.bonus(catalog, c, skill, rests);
     return this.added(b) - this.threshold(skill, difficulty, b.trained > 0);
   }
+  private static lucky(c: Pick<Creature, 'traits'>): boolean {
+    return (c.traits ?? []).some(t => !!Traits.of(t)?.modifiers?.rerollNaturalOnes);
+  }
   private static automatic(c: Creature, skill: string): boolean {
     return (c.traits ?? []).some(t => Traits.of(t)?.automaticChecks?.includes(skill));
   }
@@ -162,7 +165,10 @@ export class Checks {
       return [{ type: 'check', turn: 0, actor: c.id, skill, rolled: sure ? 1 + add : 20 + add, difficulty,
         success: sure, unrolled: true, ...parts }];
     }
-    const die = new Expressions(RandomStreams.key(at.seed, 'check', skill, c.id, at.about ?? '')).number('1d20');
+    const thrown = new Expressions(RandomStreams.key(at.seed, 'check', skill, c.id, at.about ?? '')).number('1d20');
+    // A natural 1 thrown again by one whose luck rerolls it (Modifiers.rerollNaturalOnes), from a stream of its own.
+    const die = thrown === 1 && this.lucky(c)
+      ? new Expressions(RandomStreams.key(at.seed, 'check', skill, c.id, at.about ?? '', 'again')).number('1d20') : thrown;
     return [{ type: 'check', turn: 0, actor: c.id, skill, rolled: die + add, die, difficulty,
       success: die + add >= difficulty || (skill === 'mathematics' && die === 20), ...parts }];
   }
