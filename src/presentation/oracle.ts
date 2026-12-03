@@ -64,7 +64,7 @@ export class Oracle {
     return { ...report, timings: { ...t.start === undefined ? {} : { start: Math.round(t.start) }, decisions: d.length,
       ...d.length ? { median: Math.round(d[Math.floor(d.length / 2)]!), slowest: Math.round(d.at(-1)!) } : {} } };
   }
-  // The game's record: the transcript the replay tools read (Traces, scripts/redigest-trace.ts), as JSON.
+  // The game's record: the transcript the replay tools read (Traces, scripts/trace-repin.ts), as JSON.
   static record(session: PlaySession): string { return `${JSON.stringify(session.transcript, null, 1)}\n`; }
   // The last act's engine timings, once its frame is built (Frame.timing); kept as they were until another act.
   static timed(last: OracleAct | undefined, timing: OracleAct['timing']): OracleAct | undefined {

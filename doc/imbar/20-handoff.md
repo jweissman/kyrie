@@ -26,7 +26,7 @@ watch_tally, and others added by authors: diff it); `data/imbar/events.kyr` and 
 `data/scenarios/factors.scenario.json` (Exchange and ring); `web/bundles.generated.json` (regenerate: `bun run web:build`).
 
 **Integration ritual** (every drawn world re-seeds when a province is added): rebuild the bundle (`bun run web:build`), re-record
-`wren-tower-climbed` (`bun scripts/redigest-trace.ts wren-tower-climbed`), and expect `wild-meetings` and `exploration` seeds to
+`wren-tower-climbed` (`bun scripts/trace-repin.ts wren-tower-climbed`), and expect `wild-meetings` and `exploration` seeds to
 need moving. I did this for `tolleth`; a merge that adds another province on `main` will need it again.
 
 ## 3. What is verified, and what is not

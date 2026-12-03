@@ -318,7 +318,7 @@ dummy first-level evocation):
 **What moved once, and was re-recorded.** The new draw gives every drawn caster other spells once. The full suite,
 the long descents and the browser specs were run on the branch `srd-draw` (CI 44109308782):
 - **the long descents:** passed, nothing re-recorded;
-- **`test/fixtures/traces/wren-tower-climbed.transcript.json`:** its digests (`scripts/redigest-trace`). The same three
+- **`test/fixtures/traces/wren-tower-climbed.transcript.json`:** its digests (`scripts/trace-repin`). The same three
   commands come to the same place, watch and words; the drawn world's casters hold other spells.
 - **`test/tend-here`:** the cleric Dori's drawn spells now hold Cure Light Wounds, so Tend offers it before Cure Minor
   Wounds.
@@ -1482,7 +1482,7 @@ three rounds on every foe against 15 + the caster's level, at the third level. T
   hostile one against a lone warrior is as deadly as Orsino's (33–35 %): −1 to hit for a minute weighs about what −1 to
   every score weighed for three rounds.
 - **A kept trace re-digested:** `test/fixtures/traces/wren-tower-climbed.transcript.json`, three digests
-  (scripts/redigest-trace): wren's keep chaplain now knows Bane, so the drawn world underneath is other from the first
+  (scripts/trace-repin): wren's keep chaplain now knows Bane, so the drawn world underneath is other from the first
   step; the same commands come to the same place, watch and words. test/traces passes (3), as before the slice.
 
 ### 40. Mirror Image, and figments that take blows (19 November): adapted
@@ -1665,7 +1665,7 @@ level. The census grades it S✓ R✓ I✓: 31 of 119 pass in resolution, 40 in 
   and after alike, the raiser 95/5 % for a lone warrior, 100/2 % a warrior and cleric, 55/45 % a thief, 18/82 % a
   mage; the iv mage 92/8, 98/2, 52/48 and 25/75 %. The battle's tactics spend a hostile caster's turns on its other
   spells, so a free 1d3 shot moves none of them.
-- **A kept trace re-digested:** `test/fixtures/traces/wren-tower-climbed.transcript.json` (scripts/redigest-trace):
+- **A kept trace re-digested:** `test/fixtures/traces/wren-tower-climbed.transcript.json` (scripts/trace-repin):
   wren's casters who gain the cantrip make the drawn world underneath other from the first step; the same commands
   come to the same place, watch and words. test/small/spell-school-glyphs reads the evoker's cantrips (Frostbite,
   Ray of Frost, Scald), and test/srd-fidelity Ray of Frost's ranged touch.

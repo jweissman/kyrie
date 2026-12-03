@@ -318,7 +318,7 @@ not shore-eligible and with no `--coast`). CI: `seeds-load`, `traces`, `digest`,
 
 **(e) Risk/effort.** Adding `shore` to Tolleth **re-seeds the worlds where an east sea exists** (Tolleth's gate cell moves;
 the road to it and `web/bundles.generated.json` move). That is the documented three-step ritual (`friction.md` #9:
-`bun run web:build`, `bun scripts/redigest-trace.ts` for `wren-tower-climbed`, and any seeded test, `wild-meetings`,
+`bun run web:build`, `bun scripts/trace-repin.ts` for `wren-tower-climbed`, and any seeded test, `wild-meetings`,
 `exploration`). **M** and **medium** risk. If that is unacceptable, ship only the forced-coast option (re-seeds nothing)
 and leave `shore` off Tolleth until the maintainers choose to re-record.
 

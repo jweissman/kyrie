@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fold a branch's commits onto the branch checked out here, one by one (an agent's work onto the lead's), carrying the
 # conflicts that are always mechanical: the generated web bundle and handbook made again, a kept trace or the
-# laboratory taken from the branch (redigest or regenerate after), the register's and features' rows unioned by id
+# laboratory taken from the branch (re-pin or regenerate after), the register's and features' rows unioned by id
 # (resolve-rows.py). Any other conflict stops it, for a person to read (Mission 22, 19 November).
 #   scripts/landing/fold.sh <since> <branch>       e.g. fold.sh origin/main burn-7
 set -u

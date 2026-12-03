@@ -27,7 +27,7 @@ switch-over** (the one call in `WorldAssembler.assemble`) and the specs that wal
    entity-card, land-knowing, long-expedition, marks-kept, order-rope, town-plan, town-return, travel, vantage; all
    passed with the switch on, three at a time).
 2. The kept trace `wren-tower-climbed` (test/traces) replays otherwise with the switch on, at step 1: run
-   `bun scripts/redigest-trace.ts wren-tower-climbed` and see whether it comes where it came (its told text names what
+   `bun scripts/trace-repin.ts wren-tower-climbed` and see whether it comes where it came (its told text names what
    is seen from the tower, which now says Common names); if it does, keep the new digests and told; if not, find why.
    The other two traces were not checked.
 3. The rest of the specs that name old places (39 run; the 23 others passed with the switch on as they were), the
