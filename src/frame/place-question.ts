@@ -194,7 +194,10 @@ export class PlaceQuestion {
   // only in the dark), among the company's own: the runner alone had offered them at the place (the focus-parity
   // baseline's "place row runner only: light_item", 4 December), where they belong to every client.
   private static readonly using = /^(use_item|light_item|light_lamp)\(/;
-  private static used(frame: Pick<Frame, 'leaf'>, menu: MenuNode): Choice[] {
+  // None while the company is engaged in an occasion (the old woman's riddle), whose question is its moves and the ways
+  // off, as the runner offers it.
+  private static used(frame: Pick<Frame, 'leaf' | 'screen'>, menu: MenuNode): Choice[] {
+    if (frame.screen.engaged && !frame.screen.warned) { return []; }
     const offer = frame.leaf.glance?.offer, had = new Set([...Attending.all(menu.choices),
       ...Attending.all(menu.scene.subjects.flatMap(x => x.choices))].flatMap(c => [c.id, c.command ?? '']));
     return [...offer?.primary ?? [], ...offer?.rest ?? []]
