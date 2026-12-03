@@ -6,7 +6,7 @@
 # push lane takes the adventures kept under its budget (test/lanes.json); every other run takes them all.
 #   scripts/test-adventures.sh push|all <k>/<n>
 set -euo pipefail
-lane=${1:?usage: scripts/test-adventures.sh push|all k/n}
+lane=${1:?usage: scripts/test-adventures.sh push|branch|all k/n}
 shard=${2:?usage: scripts/test-adventures.sh push|all k/n}
 case "$lane" in push) chosen=push ;; *) chosen=all ;; esac
 KYRIE_LANE=$chosen KYRIE_SHARD=$shard bun test --timeout=30000 --reporter=junit --reporter-outfile=junit-adventures.xml \

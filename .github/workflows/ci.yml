@@ -185,7 +185,7 @@ jobs:
       - name: Run tests
         run: |
           # Quarantined specs (test/quarantine.json) are in neither lane; quarantine.yml runs them, optionally.
-          lane=${{ github.event_name == 'push' && 'push' || 'all' }}
+          lane=${{ github.event_name == 'push' && 'push' || 'branch' }}
           files=$(bun scripts/test-lane.ts $lane | tr '\n' ' ')
           test -n "$files" || { echo "the $lane lane is empty"; exit 1; }
           status=0

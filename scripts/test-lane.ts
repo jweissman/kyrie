@@ -1,17 +1,22 @@
 #!/usr/bin/env bun
 // The spec files of a lane of the suite (test/lanes.json), one to a line, for CI's shards to run: `push`, what every
 // push runs (the files under its budget by their kept times, test/small, the specs not yet timed, the sentinels), or
-// `rest`, everything else; `all`, the full suite, which CI runs nightly and on demand; `browser`, the browser specs;
+// `rest`, everything else; `all`, the full suite, which CI runs nightly; `branch`, the full suite but the night's own
+// (test/lanes.json's night), which a run asked for on a branch runs; `browser`, the browser specs;
 // `images`, the specs that read the image bytes in assets/ (named *-images.test.ts), which CI's images job alone runs,
 // on a full checkout, every other job and a builder's worktree being without assets/ (tools/worktree.sh);
 // `quarantine`, the specs held out of all of them (test/quarantine.json), run only by the optional quarantine workflow.
 // The adventures' own specs (test/adventures.test.ts) are in none of them: scripts/test-adventures.sh shards them.
-//   bun scripts/test-lane.ts push|rest|all|browser|images|quarantine [--sum]
+//   bun scripts/test-lane.ts push|rest|all|branch|browser|images|quarantine [--sum]
 import { Glob } from 'bun';
 import { readFileSync } from 'node:fs';
 
 interface Held { files: Record<string, { since: string; why: string; lower: string }> }
-interface Lanes { push: { under: number; sentinels: Record<string, string>; away?: Record<string, string> } }
+interface Lanes {
+  push: { under: number; sentinels: Record<string, string>; away?: Record<string, string> };
+  // The night's alone: in `all`, not in `branch`, the lane a branch's run asked for by hand runs (test/lanes.json).
+  night?: Record<string, string>;
+}
 class TestLane {
   static run(args: string[]): number {
     const lane = args.find(a => !a.startsWith('--')) ?? 'push';
@@ -33,7 +38,8 @@ class TestLane {
     const missing = Object.keys(lanes.push.sentinels).filter(s => !specs.includes(s));
     if (missing.length) { console.error(`test/lanes.json names specs that are not there: ${missing.join(' ')}`); return 1; }
     const pushed = specs.filter(s => this.pushed(s, kept, lanes));
-    const chosen = lane === 'all' ? specs : lane === 'rest' ? specs.filter(s => !pushed.includes(s)) : pushed;
+    const chosen = lane === 'all' ? specs : lane === 'branch' ? specs.filter(s => !(s in (lanes.night ?? {})))
+      : lane === 'rest' ? specs.filter(s => !pushed.includes(s)) : pushed;
     return this.print(chosen, lane, kept, args);
   }
   static readonly adventures = 'test/adventures.test.ts';
