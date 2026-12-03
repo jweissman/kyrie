@@ -80,7 +80,7 @@ describe('the screen, as kept or afresh', () => {
       return told;
     };
     try {
-      await o.play('^To the Customs Steps', '>ombra__umbrella_row', '=day 3 14:10', "Take the Judge's stool");
+      await o.play('^To the Customs Steps', '>ombra__umbrella_row', '=!day 3 14:10', "Take the Judge's stool");
     } finally { proto.perform = perform; }
     expect(hours).toBeGreaterThan(40);
   }, 400000);

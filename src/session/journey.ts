@@ -3,11 +3,11 @@ import { NodeBundleSource } from '../campaign/node-bundle-source';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { CampaignEvent } from '../campaign/campaign';
 import type { CreatureGenerationContext } from '../content';
-import { ModuleWriter, ModuleParser, type World, type Predicate, ObservationText, EndingOrder } from 'kyr-lang';
+import { ModuleWriter, ModuleParser, type World, type Predicate, ObservationText, EndingOrder, Chapters } from 'kyr-lang';
 import { ScreenModel } from '../ui/screen-model';
 import type { Screen } from '../ui/screen-types';
 import { ChoiceList, type Choice } from '../ui/choice-list';
-import { PlayerView } from '../presentation/player-view';
+import { PlayerView, type PlayerSnapshot } from '../presentation/player-view';
 import { Narrator } from '../presentation/narrator';
 import { Narration } from '../presentation/narration';
 import { ActionFeedbackView } from '../presentation/action-feedback';
@@ -28,6 +28,8 @@ export interface Offered { label: string; full: string; command: string; grave?:
 // lines, set as a book is, its quotes curled). JOURNEY_TRACE=1 prints each step as the page told it.
 export interface Taken {
   label: string; command: string; told: string; page: string; event: CampaignEvent; grave?: string; chapter?: string;
+  // An hour between of a long wait, its screen not built: its page is what it told (see untold).
+  untold?: true;
 }
 
 // A game played by the labels a player sees, as every adventure's journeys are (Thrume, The House That Grows, The
@@ -175,8 +177,7 @@ export class Journey {
   }
   async step(step: string): Promise<string> {
     if (step.startsWith('?')) { return this.optional(step.slice(1)); }
-    if (step.startsWith('==')) { return this.waitedAs('quiet', step.slice(1)); }
-    if (step.startsWith('=!')) { return this.waitedAs('paged', '=' + step.slice(2)); }
+    if (/^=[=!]/.test(step)) { return this.waitedAs(step[1] === '=' ? 'quiet' : 'paged', '=' + step.slice(2)); }
     if (step.startsWith('=until ')) { return this.untilHolds(step.slice(7)); }
     const named = /^=(?:day (\d+) )?(\d{1,2}):(\d{2})$/.exec(step);
     if (named) { return this.until(Journey.watchAt(this.watch(), named.slice(1)), false); }
@@ -229,7 +230,10 @@ export class Journey {
   }
   async perform(command: string, label = command, grave?: string, how?: CombatController): Promise<string> {
     const before = PlayerView.observe(this.campaign);
-    const event = await this.session.leg(command, how);
+    return this.paged(before, await this.session.leg(command, how), { label, command, grave });
+  }
+  // What the page told of a command done, from what the company perceived before it.
+  private paged(before: PlayerSnapshot, event: CampaignEvent, { command, label, grave }: Omit<Offered, 'full'>) {
     const moved = before.location?.id !== this.at(this.campaign.playerActor ?? 'party');
     const leaf = Narrator.leaf(this.campaign, this.screen(),
       { event, feedback: ActionFeedbackView.read(this.campaign, event, before), said: label, moved });
@@ -350,10 +354,9 @@ export class Journey {
   }
   private static watchOf(day: number, minutes: number): number { return ((day - 1) * 1440 + minutes - 8 * 60) / 10; }
   private async until(watch: number, long: boolean): Promise<string> {
-    let told = '', hour: Offered | undefined;
+    let told = '', hour: Offered | undefined; const untold = this.hoursUntold ?? Journey.untoldHours;
     while (this.campaign.running && this.watch() < watch) {
       const here = this.at(this.campaign.playerActor ?? 'party');
-      const untold = this.waiting === 'quiet' || (Journey.untoldHours && this.waiting !== 'paged');
       const between = hour && untold && watch - this.watch() >= 12 ? await this.untold(hour) : undefined;
       if (between !== undefined) {
         told += between;
@@ -374,22 +377,27 @@ export class Journey {
   // A wait told only as it ends (==), or with every hour's page built (=!, for a spec that reads one from within it):
   // the flag held while it is waited. Every long wait's hours between are untold unless paged (untoldHours: a two
   // days' wait had built its page 55 times, three fifths of its time).
-  static untoldHours = true;
-  private waiting: 'quiet' | 'paged' | undefined;
+  static untoldHours = true; private hoursUntold: boolean | undefined;
   private async waitedAs(how: 'quiet' | 'paged', step: string): Promise<string> {
-    this.waiting = how; try { return await this.step(step); } finally { this.waiting = undefined; }
+    this.hoursUntold = how === 'quiet'; try { return await this.step(step); } finally { this.hoursUntold = undefined; }
   }
   // An hour between, waited by the choice the page last offered for it while the company stands where it was: what it
   // told kept, its page not built. The rules still take or refuse the command (PlayerView.resolve); an hour that
-  // moves the company, or a wait they refuse, has the next hour told and the page asked again.
+  // moves the company, or a wait they refuse, has the next hour told and the page asked again. An hour in which
+  // a chapter opens, or the book closes, is paged all the same: a chapter's title heads its page, its words first,
+  // and an ending is told as the page tells it (a wait had lost the day's opening, and closed the Warmwall on the
+  // hour's raw words). What the company perceived before each hour is kept for it (an observe, a fifth of a page's
+  // cost).
   private async untold(hour: Offered): Promise<string | undefined> {
-    let event: CampaignEvent;
+    let event: CampaignEvent; const before = PlayerView.observe(this.campaign);
     try { event = await this.session.leg(hour.command); } catch (error) {
       if (error instanceof Error && error.message.startsWith('Unavailable command')) { return undefined; }
       throw error;
     }
+    const paged = !this.campaign.running || Chapters.opened(this.campaign.module, event.perceptions);
+    if (paged) { return this.paged(before, event, hour); }
     const told = ' ' + [...(event.perceptions ?? []).map(p => p.text), event.response ?? ''].join(' ');
-    this.taken.push({ label: hour.label, command: hour.command, told, page: told.trim(), event });
+    this.taken.push({ label: hour.label, command: hour.command, told, page: told.trim(), event, untold: true });
     this.contests(event);
     return told;
   }
