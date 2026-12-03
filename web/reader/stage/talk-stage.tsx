@@ -64,6 +64,7 @@ export class TalkStage {
     const o = q.owed ? 1 : 0, opened = new Set(q.opened), a = o + q.answers.length, trade = row(TalkQuestion.trade);
     const more = row(q.trading ? TradeQuestion.more : TalkQuestion.more);
     const back = row(TalkQuestion.back);
+    const backMark = back && Fold.mark(drawn(back), gilded), leaveMark = Fold.mark(drawn(talk.leave), gilded);
     // Four acts in view (the owner's ruling 2): taking your leave always, and in the three rows before it any answer
     // owed, then what can be said and Trade, a page at a time; each row's key is its place, 1 to 4.
     // No × beside the menu: taking your leave is its last row, and Escape (the owner, 16 November night: every
@@ -99,10 +100,11 @@ export class TalkStage {
             <ol className="leave replies">
               {/* Each marked by the engine's question as the Spectrum's are (TalkQuestion.marks: Back by what is to be said
                   beside the trade, the leave by the aim's step beyond the talk, OR-7363), never neutral by the page. */}
-              {q.trading && back ? <li><ChoiceRow.Button data={{ action: 'trade-back' }} onClick={() => app.choose(back)}
-                {...ChoiceRow.mark(Fold.mark(drawn(back), gilded))} label="Back" /></li>
-                : <li><ChoiceRow.Act choice={talk.leave} draw={draw} number={a + q.shown.length + 1}
-                  {...ChoiceRow.mark(Fold.mark(drawn(talk.leave), gilded))} label={talk.leave.label} /></li>}
+              {q.trading && back ? <li className={backMark?.tone ? 'marked' : undefined}><ChoiceRow.Button
+                data={{ action: 'trade-back' }} onClick={() => app.choose(back)} {...ChoiceRow.mark(backMark)} label="Back" />
+              </li>
+                : <li className={leaveMark?.tone ? 'marked' : undefined}><ChoiceRow.Act choice={talk.leave} draw={draw}
+                  number={a + q.shown.length + 1} {...ChoiceRow.mark(leaveMark)} label={talk.leave.label} /></li>}
               {/* The page turned last, below the acts, which run 1 to 4 without a gap (M22's review: 1, 2, 3, the
                   pager, 4). */}
               {/* Marked by the fold of what it turns to (AT-07 §5 step 3): Trade's services, and the topics not in view. */}
