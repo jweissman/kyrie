@@ -19,7 +19,7 @@ class TraceRepin {
     await writeFile(file, `${JSON.stringify({ ...t, steps }, null, 1)}\n`);
     const came = await Traces.transcript(file);
     const same = came.at === kept.at && came.watch === kept.watch && came.told === kept.told;
-    console.log(same ? 're-pinned; it comes where it came' : `rewrote digests, but it comes elsewhere now: ${
+    console.log(same ? 're-pinned; it comes where it came' : `re-pinned, but it comes elsewhere now: ${
       JSON.stringify(came)}`);
   }
 }
