@@ -10,6 +10,8 @@ import { PlaySession } from '../../../src/session/play-session';
 // and back: the thing is where it was left, the keeper and the room say so, and the night is the room's own, the
 // company weary six hours later than after a common bed.
 const curl = (t: string) => t.replace(/[‘’]/g, "'");
+// Kynes's talk by whom it opens, whatever it is led for: "Talk to Kynes", or, led, by what is first to ask him
+// ("Kynes: the country round", since the keeper of the house is led in it: OR-7260).
 describe('a room of one\'s own at the inn', () => {
   it('is rented, keeps what is left in its chest two days, greets the company back, and gives the room\'s night', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
@@ -17,7 +19,7 @@ describe('a room of one\'s own at the inn', () => {
     const n = (name: string, ...args: string[]) => c.world.number(ModuleWriter.call(name, ...args));
     await journey.play('>s1_taproom');
     const coin = n('quantity', 'party', 'gold');
-    await RunnerFind.act(r, r.said(), /^Talk to Kynes$/);
+    await RunnerFind.act(r, r.said(), /^(Talk to Kynes|Kynes: .+)$/);
     expect(curl((await RunnerFind.act(r, r.said(), /for a room of your own, by the week/)).scene.lines.join(' ')))
       .toContain("'Four coin the week, bed and board,'");
     expect(n('quantity', 'party', 'gold')).toBe(coin - 4);
@@ -45,7 +47,7 @@ describe('a room of one\'s own at the inn', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     const r = new Runner(journey.session), look = () => curl(r.said('look').scene.lines.join(' '));
     await journey.play('>s1_taproom');
-    await RunnerFind.act(r, r.said(), /^Talk to Kynes$/);
+    await RunnerFind.act(r, r.said(), /^(Talk to Kynes|Kynes: .+)$/);
     await RunnerFind.act(r, r.said(), /for a room of your own, by the week/);
     await journey.play('>s1_scriv');
     await RunnerFind.act(r, r.said(), /^Have the scrivener write a letter home/);
@@ -63,7 +65,7 @@ describe('a room of one\'s own at the inn', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     const r = new Runner(journey.session);
     await journey.play('>s1_taproom');
-    await RunnerFind.act(r, r.said(), /^Talk to Kynes$/);
+    await RunnerFind.act(r, r.said(), /^(Talk to Kynes|Kynes: .+)$/);
     await RunnerFind.act(r, r.said(), /for a room of your own, by the week/);
     await journey.play('>s1_room');
     const put = [...r.said().offer.primary, ...r.said().offer.rest].flatMap(o => [o, ...o.opens ?? []])

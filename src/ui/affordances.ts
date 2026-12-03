@@ -92,7 +92,7 @@ export class Affordances {
     const back = losing || !!screen.warned, lightless = !!screen.dark && !scene.you.some(c => this.kind(c, r) === 'light');
     const threats = new Set(scene.subjects.filter(s => SceneModel.threat(s)).map(s => s.id));
     // Whom the place is about is led for that (see Keeper; OR-7260), their talk owed a place among the four.
-    return Keeper.led(scene, screen, [
+    return Keeper.led(scene, screen, r.talked, [
       ...scene.subjects.flatMap(s => this.warning(this.subject(s, screen, r), s, screen)),
       ...scene.subjects.flatMap(s => this.ending(s, r, threats)),
       ...[...scene.near, ...scene.far].flatMap(c => this.way(c, screen, { r, back, lightless })),
