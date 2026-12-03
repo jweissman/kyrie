@@ -1032,9 +1032,8 @@
    "name": "Invulnerable",
    "description": "Temporarily immune to harm.",
    "lifetime": "encounter",
-   "modifiers": {},
-   "unsupported": {
-    "untargetable": "Kyr does not execute this Orsino effect yet."
+   "modifiers": {
+    "untargetable": true
    },
    "source": {
     "orsino": "status:invulnerable",
@@ -1430,10 +1429,8 @@
    "description": "Trapped in a labyrinthine dimension.",
    "lifetime": "encounter",
    "modifiers": {
-    "noActions": true
-   },
-   "unsupported": {
-    "untargetable": "Kyr does not execute this Orsino effect yet."
+    "noActions": true,
+    "untargetable": true
    },
    "source": {
     "orsino": "status:mazed",
@@ -2207,12 +2204,10 @@
    "description": "Temporarily stepping outside the flow of time.",
    "lifetime": "encounter",
    "modifiers": {
+    "untargetable": true,
     "ac": -5,
     "evasion": 20,
     "extraAttacksPerTurn": 4
-   },
-   "unsupported": {
-    "untargetable": "Kyr does not execute this Orsino effect yet."
    },
    "source": {
     "orsino": "status:timewalk",

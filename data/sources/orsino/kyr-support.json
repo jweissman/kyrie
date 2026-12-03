@@ -1037,6 +1037,10 @@
    "faithful",
    "Experience gained is multiplied and rounded (FieldUse.learned, at FieldUse.grant), as Orsino's reward multiplies it; two multipliers compound."
   ],
+  "modifier:untargetable": [
+   "adapted",
+   "No one but its holder aims anything at it or catches it in what falls on many (Targeting.candidates); Orsino lets whoever aims at it save against magic (15 + its Wisdom modifier) to reach it after all."
+  ],
   "modifier:rerollNaturalOnes": [
    "adapted",
    "A natural 1 on a d20 (a blow, a save, initiative, a check) is thrown again once and the second stands (the SRD's halfling luck); Orsino's Commands.roll rerolls again on another 1, and rerolls every die, not only the d20."

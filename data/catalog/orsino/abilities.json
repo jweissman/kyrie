@@ -3299,9 +3299,6 @@
     "level": 8,
     "school": "abjuration"
    },
-   "unsupported": {
-    "status:invulnerable": "Applies invulnerable, which Kyr cannot execute."
-   },
    "source": {
     "orsino": "arcaneSpell:invulnerability",
     "fidelity": "faithful"
@@ -3706,7 +3703,6 @@
     "school": "conjuration"
    },
    "unsupported": {
-    "status:mazed": "Applies mazed, which Kyr cannot execute.",
     "condition:notTrait": "Kyr does not check this ability condition."
    },
    "source": {
@@ -5834,9 +5830,6 @@
     "tradition": "divine",
     "level": 8,
     "domain": "law"
-   },
-   "unsupported": {
-    "status:invulnerable": "Applies invulnerable, which Kyr cannot execute."
    },
    "source": {
     "orsino": "divineSpell:aegis",

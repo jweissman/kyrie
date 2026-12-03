@@ -31,7 +31,7 @@ const NUMERIC = ['toHit', 'ac', 'evasion', 'damageReduction', 'criticalRangeIncr
 const HOOKS = ['onAttack', 'onAttackHit', 'onAttacked', 'onMissReceived', 'onCombatStart', 'onExpire', 'onOffensiveCasting',
   'onHeal'];
 const FLAGS = ['noActions', 'noSpellcasting', 'randomActions', 'changeAllegiance', 'controlledActions', 'flee', 'invisible',
-  'seeInvisible', 'rerollNaturalOnes'] as const;
+  'seeInvisible', 'rerollNaturalOnes', 'untargetable'] as const;
 const DICE = ['bonusDamage', 'bonusMeleeDamage', 'bonusHealing'] as const;
 const ATTRIBUTES: Record<string, string> = { str: 'strength', dex: 'dexterity', con: 'constitution',
   int: 'intelligence', wis: 'wisdom', cha: 'charisma' };
