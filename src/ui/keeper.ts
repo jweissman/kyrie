@@ -29,28 +29,27 @@ export class Keeper {
     return house.length === 1 ? house[0]!.id : undefined;
   }
   // Their talk, led for who they are here (a reason of its own: Promotion's keeper): on a first visit, before the
-  // company has spoken with them; and on every return while they have something for it now, a ware it can pay for and
-  // does not carry (or more light where it has none to burn, more food where it is short), said on their row ("sells
-  // a lantern — 5 coin"): the reference game's loop is coming back to its two traders. Once spoken with, a keeper with
-  // nothing for the company now is not owed a row: led every visit, a walker had talked to them for nothing new each
-  // time (the repetition census's turns with nothing new, 63 to 65 a hundred: four-1203's CI, 3 December). What else
-  // they have for it (a bed, care, the aim's errand) leads them by its own reason (Affordances.opened).
-  static led(scene: Scene, screen: Pick<Screen, 'place' | 'quarters' | 'items'>,
+  // company has spoken with them; and on every return while they sell what it is short of now and can pay for, light
+  // where it has none to burn, rations under two, said on their row ("sells a torch — 1 coin"): the reference game's
+  // loop is coming back to its two traders (the lead's ruling, 3 December: what it is short of, not any ware). Once
+  // spoken with, a keeper with nothing it is short of is not owed a row: led every visit, a walker had talked to them
+  // for nothing new each time (the repetition census's turns with nothing new, 63 to 65 a hundred: four-1203's CI, 3
+  // December). What else they have for it (a bed, care, the aim's errand) leads them by its own reason (Affordances).
+  static led(scene: Scene, screen: Pick<Screen, 'place' | 'quarters'>,
     r: Pick<Reading, 'talked' | 'needs'>, cands: Candidate[]): Candidate[] {
-    const keeper = this.of(scene, screen), ware = keeper && this.ware(scene, keeper, screen, r);
+    const keeper = this.of(scene, screen), ware = keeper && this.ware(scene, keeper, r);
     if (!keeper || (r.talked.has(keeper) && !ware)) { return cands; }
     return cands.map(c => c.kind === 'talk' && c.subject === keeper && !c.whys.includes('keeper')
       ? { ...c, whys: [...c.whys, 'keeper' as const], ...ware ? { notes: { ...c.notes, keeper: ware } } : {} } : c);
   }
-  // The first ware of theirs the company can pay for and wants, in their row's words; none, where none is.
-  private static ware(scene: Scene, keeper: string, screen: Pick<Screen, 'items'>, r: Pick<Reading, 'needs'>):
+  // The first ware of theirs the company can pay for and is short of, in their row's words; none, where none is.
+  private static ware(scene: Scene, keeper: string, r: Pick<Reading, 'needs'>):
     string | undefined {
-    const carried = new Set(screen.items.map(i => i.kind));
     const wares = Attending.all(scene.subjects.find(s => s.id === keeper)?.choices ?? [])
       .filter(c => (c.does === 'buy_item' || c.does === 'buy_goods') && !c.disabled);
     const wanted = wares.find(c => {
       const kind = c.targets?.[1] ?? '';
-      return !carried.has(kind) || !!r.needs.unlit?.has(kind) || (kind === 'rations' && r.needs.rations < 2);
+      return !!r.needs.unlit?.has(kind) || (kind === 'rations' && r.needs.rations < 2);
     });
     return wanted && `sells ${wanted.label.charAt(0).toLowerCase()}${wanted.label.slice(1)}`;
   }

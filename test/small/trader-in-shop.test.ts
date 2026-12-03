@@ -26,7 +26,8 @@ describe('a trader in their own shop', () => {
     expect(four.some(c => /aldred/.test(c))).toBe(true);
   });
   // Come back to after a word with them (the reference game's loop, two traders come back to): led while they have a
-  // ware the company can pay for and does not carry, their row saying it; not, with nothing for it now.
+  // ware the company is short of and can pay for (rations, with none left), their row saying it; not, with nothing it
+  // is short of now.
   const back = (wares: string) => `
     Place shop "the herb-shop" is room at 1, 1.
     Place lane "the lane" is room at 0, 1.
@@ -42,13 +43,13 @@ describe('a trader in their own shop', () => {
     const row = t.glance.offer!.primary.find(o => /aldred/.test(o.command ?? o.choice));
     return row && { ...row, note: t.glance.acts.find(a => a.choice === row.choice)?.note };
   };
-  it('is led again on a return while they have a ware the company can pay for, and says it', async () => {
-    const row = await again('Sells torch for 1 coin from 6. Sells lantern for 5 coin from 1.');
+  it('is led again on a return while they sell what the company is short of, and says it', async () => {
+    const row = await again('Sells torch for 1 coin from 6. Sells rations for 1 coin from 6.');
     expect(row).toBeDefined();
     expect(row!.whys).toContain('keeper');
-    expect(row!.note).toMatch(/^sells a lantern/);
+    expect(row!.note).toMatch(/^sells .*ration/);
   });
-  it('is not led again on a return with nothing for the company now (a torch carried, a rope beyond the purse)', async () => {
-    expect(await again('Sells torch for 1 coin from 6. Sells rope for 900 coin from 1.')).toBeUndefined();
+  it('is not led again on a return with nothing the company is short of (a torch, a lantern, light carried)', async () => {
+    expect(await again('Sells torch for 1 coin from 6. Sells lantern for 5 coin from 1.')).toBeUndefined();
   });
 });
