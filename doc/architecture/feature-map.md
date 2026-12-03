@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 625 pins (592 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1076 live rows, 336 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 625 pins (592 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1116 live rows, 372 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -209,7 +209,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Travel
 
-- **Journeys over known ways** · represented · 5 met · 10 wanted · 13 defects
+- **Journeys over known ways** · represented · 5 met · 10 wanted · 14 defects
   - ○ the land is revealed as a journey crosses it, hex by hex, not after it
   - ○ exploring a region is an act of its own, rolled on the region's table of finds
   - ○ crossing into a new hex draws from what that hex may hold
@@ -628,7 +628,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2163 P3: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the…
   - requirement OR-2590 P3: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census)…
   - direction OR-7353 P1: The first dungeon and the way to it vary from life to life: every page seed (pufopude, talirawe,…
-- **Adventures and their endings** · represented · 62 met · 42 wanted · 4 defects
+- **Adventures and their endings** · represented · 83 met · 45 wanted · 37 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -688,6 +688,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-5908 P3: A kit from Act Three at Lowlight: a wonder with a clock (a night the sea is out, an hour the door…
   - requirement OR-6021 P3: The Night of the Glassfall's thin parts: no approach to the Fall but the clock (everything done in…
   - requirement OR-6022 P3: A Whale on Skelder Moor's thin parts: the heart's quickening told only by the Row's signs and…
+  - requirement OR-7220 P3: The Candlewing Road's thin parts: the amber route's three payoffs (the Fete of Amber, Pennet's…
+  - requirement OR-7221 P3: A Face for the Whale's thin parts: nothing in the world remembers what came of the whale (freed,…
+  - requirement OR-7222 P3: The Skirl's thin parts: the company never stands on the far side, every ending told at the east…
 - **Wonders and traps** · represented · 9 met · 4 wanted · 0 defects
   - ✓ is the thing, whence it comes, how rare and what for, each a fact of its own
   - ✓ is discovered by meeting it in a light, known from then on, and the same on a return and in a replay
@@ -1472,7 +1475,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 20 met · 22 wanted · 20 defects
+- **Narration** · represented · 20 met · 22 wanted · 21 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1587,7 +1590,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Kyr and Deem
 
-- **Authoring forms and their lint** · represented · 29 met · 45 wanted · 13 defects
+- **Authoring forms and their lint** · represented · 29 met · 45 wanted · 14 defects
   - requirement OR-1370 P1: A reference in the symbol table has only its containing declaration's position, not the…
   - requirement OR-1371 P1: The symbol table's reference walker does not yet inventory every name-bearing field or bind every…
   - requirement OR-700 P1: Kyr's compiler as binding authority: every declaration and reference has one identity, kind,…
@@ -1633,7 +1636,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-6506 P3: `teaches <fact>` on Topic, as Rule, Observe and Riddle have it, for the 1,612 topics that teach by…
   - requirement OR-6507 P3: the 325 of 8,002 relations and measures that no module, template, Deem table, scene script or…
   - requirement OR-7213 P2: A measure indexed by a thing, or a sequence, in place of numbered declarations: authors write…
-- **Generation and tables** · represented · 2 met · 37 wanted · 0 defects
+- **Generation and tables** · represented · 2 met · 38 wanted · 0 defects
   - direction AB-12 P2: A Deem template that invokes Kyr (a drawn fact selecting an authored section)
   - direction AU-04 P2: Kyr time and state forms: State … when / Retract; a die rolled once; Reset; named clocks and table…
   - direction AU-10 P2: Deem: module-local tables, weighted and conditional choice, generated families; draw order…
@@ -1671,6 +1674,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-5906 P3: The Ridge Race's Kyr proposals: a `Contest` (rivals with a pace, legs, a start flag and an arrival…
   - direction OR-5909 P3: Act Three at Lowlight's Kyr proposals: a start hour for a campaign or an Occasion that moves the…
   - direction OR-6023 P3: The Kyr proposals of the Night of the Glassfall and A Whale on Skelder Moor: a room in a dangerous…
+  - direction OR-7223 P3: The Kyr proposals of the adventures integrated on 2 December: a night staged from the company's…
 
 ### Generation and coherent worlds
 
