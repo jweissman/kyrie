@@ -43,12 +43,15 @@ export interface Modifiers {
   // A lineage's way with the dice and with learning (Orsino's rerollNaturalOnes and xpMultiplier): a natural 1 on a d20
   // thrown again, once, the second standing (the SRD's halfling luck); experience gained multiplied (1.1, a tenth more).
   rerollNaturalOnes?: boolean; xpMultiplier?: number;
+  // Orsino's untargetable (invulnerable, mazed, time-walking): no one but its holder aims anything at it, nor catches it
+  // in what falls on many (see Targeting.candidates).
+  untargetable?: boolean;
 }
 export type DiceModifier = 'bonusDamage' | 'bonusMeleeDamage' | 'bonusHealing';
 export type NumericModifier = 'toHit' | 'ac' | 'hide' | 'evasion' | 'damageReduction' | 'criticalRangeIncrease' | 'initiative'
   | 'allRolls' | 'saveVersusAll' | 'bonusSpellDC' | 'bonusSpellDamage' | 'extraAttacksPerTurn' | 'reflectDamagePercent';
 export type FlagModifier = 'noActions' | 'noSpellcasting' | 'randomActions' | 'changeAllegiance' | 'controlledActions'
-  | 'flee' | 'invisible' | 'seeInvisible' | 'rerollNaturalOnes';
+  | 'flee' | 'invisible' | 'seeInvisible' | 'rerollNaturalOnes' | 'untargetable';
 
 export class ModifierSet {
   static readonly numeric: NumericModifier[] = ['toHit', 'ac', 'hide', 'evasion', 'damageReduction', 'criticalRangeIncrease',
@@ -57,7 +60,7 @@ export class ModifierSet {
     'reflectDamagePercent'];
   static readonly dice: DiceModifier[] = ['bonusDamage', 'bonusMeleeDamage', 'bonusHealing'];
   static readonly flags: FlagModifier[] = ['noActions', 'noSpellcasting', 'randomActions', 'changeAllegiance',
-    'controlledActions', 'flee', 'invisible', 'seeInvisible', 'rerollNaturalOnes'];
+    'controlledActions', 'flee', 'invisible', 'seeInvisible', 'rerollNaturalOnes', 'untargetable'];
   static readonly keys = [...ModifierSet.numeric, ...ModifierSet.dice, ...ModifierSet.flags, 'saves', 'attributes',
     'resistances', 'immune', 'tempHp', 'onTurnEnd', 'force', 'resist', 'images', 'concealment', 'xpMultiplier'];
   // Orsino's gatherEffects: numbers add, maps add per key, flags and lists accumulate.

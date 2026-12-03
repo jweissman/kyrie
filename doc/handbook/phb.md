@@ -8610,11 +8610,11 @@ On every enemy, one of these, drawn at random: 6d6 (6–36) fire damage to it (h
 
 ##### Globe of Invulnerability
 
-*Not playable · level 8 arcane spell, abjuration* · `ability:invulnerability`
+*Faithful · level 8 arcane spell, abjuration* · `ability:invulnerability`
+
+You are invulnerable for 5 turns. Invulnerable: beyond the reach of anything aimed at them. An arcane spell of the eighth level. Takes an eighth-level slot.
 
 > Become nearly impervious to all damage for a short duration.
-
-*Not playable — status:invulnerable: Applies invulnerable, which Kyr cannot execute.*
 
 ##### Greater Contagion
 
@@ -8653,8 +8653,6 @@ Every ally gains mind blank for 20 turns. Mind Blank: +2 to will saves, resists 
 *Not playable · level 8 arcane spell, conjuration* · `ability:maze`
 
 > Banish an enemy to a labyrinthine demiplane for up to 10 minutes.
-
-*Not playable — status:mazed: Applies mazed, which Kyr cannot execute.*
 
 *Not playable — condition:notTrait: Kyr does not check this ability condition.*
 
@@ -9862,11 +9860,11 @@ Call a lich, of level 10, to fight for you until the fight ends. A divine spell 
 
 ##### Aegis of Faith
 
-*Not playable · level 8 divine spell, law domain* · `ability:aegis`
+*Faithful · level 8 divine spell, law domain* · `ability:aegis`
+
+You are invulnerable for 3 turns. Invulnerable: beyond the reach of anything aimed at them. A divine spell of the eighth level. Takes an eighth-level slot.
 
 > Ward against all effects.
-
-*Not playable — status:invulnerable: Applies invulnerable, which Kyr cannot execute.*
 
 ##### Death
 
@@ -12134,13 +12132,11 @@ Spells -1 harder to resist.
 
 ### In Maze
 
-*Not playable · lasts the fight at most* · `condition:mazed`
+*Faithful · lasts the fight at most* · `condition:mazed`
 
-Cannot act.
+Cannot act, beyond the reach of anything aimed at them.
 
 > Trapped in a labyrinthine dimension.
-
-*Not playable — untargetable: Kyr does not execute this Orsino effect yet.*
 
 ### In the dark
 
@@ -12194,11 +12190,11 @@ Cannot act.
 
 ### Invulnerable
 
-*Not playable · lasts the fight at most* · `condition:invulnerable`
+*Faithful · lasts the fight at most* · `condition:invulnerable`
+
+Beyond the reach of anything aimed at them.
 
 > Temporarily immune to harm.
-
-*Not playable — untargetable: Kyr does not execute this Orsino effect yet.*
 
 ### Ion Shield
 
@@ -13020,13 +13016,11 @@ Takes 1 cold damage each turn.
 
 ### Time Walk
 
-*Not playable · lasts the fight at most* · `condition:timewalk`
+*Faithful · lasts the fight at most* · `condition:timewalk`
 
-5 harder to hit, +20 evasion, 4 more blows a turn.
+5 harder to hit, +20 evasion, 4 more blows a turn, beyond the reach of anything aimed at them.
 
 > Temporarily stepping outside the flow of time.
-
-*Not playable — untargetable: Kyr does not execute this Orsino effect yet.*
 
 ### Torchlit
 

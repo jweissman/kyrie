@@ -256,6 +256,7 @@ export class MechanicsText {
     if (m.randomActions) { out.push('acts at random'); }
     if (m.controlledActions) { out.push('does as whoever gave it bids'); }
     if (m.flee) { out.push('tries only to get away'); }
+    if (m.untargetable) { out.push('beyond the reach of anything aimed at them'); }
     for (const p of m.onTurnEnd ?? []) {
       const amount = this.amount(/^\d+$/.test(String(p.amount)) ? { kind: 'literal', value: Number(p.amount) }
         : { kind: 'deem', expression: String(p.amount) }, actor);

@@ -15,6 +15,9 @@ export class Targeting {
       if (target === 'dead ally') { return f.hp === 0 && friend; }
       if (f.hp === 0) { return false; }
       if (target === 'self') { return f.id === actor.id; }
+      // One out of reach (Orsino's untargetable: invulnerable, mazed, time-walking) is aimed at by no one but itself.
+      // Orsino lets whoever aims at it save to reach it after all; Kyr's is beyond reach while it lasts.
+      if (f.id !== actor.id && Effecting.given.modifiers(f).untargetable) { return false; }
       if (target === 'all') { return true; }
       const enemy = ['enemy', 'enemies', 'random enemy', 'random enemies'].includes(target);
       // The one foe gone for is never one unseen (Orsino's invisible), unless the invisible are seen; what falls on

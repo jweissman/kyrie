@@ -48,8 +48,8 @@
     "total": 131,
     "feasible": 127,
     "catalogued": 1,
-    "represented": 13,
-    "executable": 117,
+    "represented": 12,
+    "executable": 118,
     "play-validated": 0
    },
    {
@@ -228,8 +228,8 @@
     "total": 154,
     "feasible": 149,
     "catalogued": 0,
-    "represented": 9,
-    "executable": 145,
+    "represented": 8,
+    "executable": 146,
     "play-validated": 0
    },
    {
@@ -646,10 +646,10 @@
     "family": "status",
     "concept": "condition",
     "total": 141,
-    "feasible": 133,
+    "feasible": 136,
     "catalogued": 0,
-    "represented": 8,
-    "executable": 131,
+    "represented": 5,
+    "executable": 134,
     "play-validated": 2
    },
    {
@@ -798,11 +798,11 @@
   "phb": {
    "title": "Player's Handbook",
    "counts": {
-    "faithful": 724,
+    "faithful": 729,
     "adapted": 442,
     "represented": 4,
     "kyr": 768,
-    "unsupported": 48,
+    "unsupported": 43,
     "unreachable": 4,
     "data-only": 11
    },
@@ -928,11 +928,11 @@
      "id": "magic",
      "title": "Magic",
      "counts": {
-      "faithful": 212,
+      "faithful": 214,
       "adapted": 49,
       "represented": 0,
       "kyr": 7,
-      "unsupported": 21,
+      "unsupported": 19,
       "unreachable": 0,
       "data-only": 0
      }
@@ -980,11 +980,11 @@
      "id": "conditions",
      "title": "Conditions",
      "counts": {
-      "faithful": 121,
+      "faithful": 124,
       "adapted": 35,
       "represented": 0,
       "kyr": 61,
-      "unsupported": 14,
+      "unsupported": 11,
       "unreachable": 0,
       "data-only": 0
      }
@@ -1007,9 +1007,9 @@
   "dmg": {
    "title": "Dungeon Master's Guide",
    "counts": {
-    "faithful": 229,
+    "faithful": 232,
     "adapted": 42,
-    "represented": 24,
+    "represented": 21,
     "kyr": 486,
     "unsupported": 0,
     "unreachable": 0,
@@ -1059,9 +1059,9 @@
      "id": "orsino-world",
      "title": "Appendix: Orsino's world material",
      "counts": {
-      "faithful": 229,
+      "faithful": 232,
       "adapted": 42,
-      "represented": 24,
+      "represented": 21,
       "kyr": 0,
       "unsupported": 0,
       "unreachable": 0,
@@ -11204,7 +11204,7 @@
   {
    "id": "ability:invulnerability",
    "title": "Globe of Invulnerability",
-   "status": "unsupported",
+   "status": "faithful",
    "book": "phb",
    "section": "magic/spells-arcane/spells-arcane-8"
   },
@@ -12226,7 +12226,7 @@
   {
    "id": "ability:aegis",
    "title": "Aegis of Faith",
-   "status": "unsupported",
+   "status": "faithful",
    "book": "phb",
    "section": "magic/spells-divine/spells-divine-8"
   },
@@ -13745,7 +13745,7 @@
   {
    "id": "condition:mazed",
    "title": "In Maze",
-   "status": "unsupported",
+   "status": "faithful",
    "book": "phb",
    "section": "conditions"
   },
@@ -13794,7 +13794,7 @@
   {
    "id": "condition:invulnerable",
    "title": "Invulnerable",
-   "status": "unsupported",
+   "status": "faithful",
    "book": "phb",
    "section": "conditions"
   },
@@ -14480,7 +14480,7 @@
   {
    "id": "condition:timewalk",
    "title": "Time Walk",
-   "status": "unsupported",
+   "status": "faithful",
    "book": "phb",
    "section": "conditions"
   },
@@ -21396,7 +21396,7 @@
   {
    "id": "orsino:status:invulnerable",
    "title": "Invulnerable",
-   "status": "represented",
+   "status": "faithful",
    "book": "dmg",
    "section": "orsino-world/orsino-status"
   },
@@ -21571,7 +21571,7 @@
   {
    "id": "orsino:status:mazed",
    "title": "In Maze",
-   "status": "represented",
+   "status": "faithful",
    "book": "dmg",
    "section": "orsino-world/orsino-status"
   },
@@ -21893,7 +21893,7 @@
   {
    "id": "orsino:status:timewalk",
    "title": "Time Walk",
-   "status": "represented",
+   "status": "faithful",
    "book": "dmg",
    "section": "orsino-world/orsino-status"
   },

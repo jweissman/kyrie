@@ -5095,7 +5095,7 @@ Orsino's planes, traps, wonders, treasure and magic items, with how much of each
 | Sage's Insight | int 4 allRolls 2 saveVersusAll 3 bonusSpellDC 2 | faithful |
 | Inspired | toHit 2 tempHp 5 saveVersusAll 1 | faithful |
 | Invisible | invisible true onAttack [{"type":"removeStatus","statusName":"Invisible"}] onOffensiveCasting [{"type":"removeStatus","statusName":"Invisible"}] | faithful |
-| Invulnerable | untargetable true | represented |
+| Invulnerable | untargetable true | faithful |
 | Ironskin | ac -5 | faithful |
 | Keen Weapon | toHit 2 bonusDamage 2 criticalRangeIncrease 2 | faithful |
 | Keen Senses | toHit 2 evasion 5 bonusDamage 1 saveVersusAll 1 | faithful |
@@ -5120,7 +5120,7 @@ Orsino's planes, traps, wonders, treasure and magic items, with how much of each
 | Major Warded | saveVersusMagic 2 saveVersusAll 1 resistFire 0.25 resistCold 0.25 resistLightning 0.25 resistForce 0.75 resistAcid 0.25 resistSonic 0.25 resistNecrotic 0.25 tempHp =21 + 3 * #level | faithful |
 | Major Weakened | str -4 bonusDamage -4 | faithful |
 | Sage's Wisdom | wis 4 allRolls 2 saveVersusAll 2 | faithful |
-| In Maze | noActions true untargetable true | represented |
+| In Maze | noActions true untargetable true | faithful |
 | Meditating | noActions true saveVersusMagic 2 resistForce 0.25 onTurnEnd [{"type":"heal","amount":"=1d2 + #level","target":"self"}] | faithful |
 | Migraine | resistRadiant -2 resistSonic -2 | faithful |
 | Mind Blank | resistPsychic 0.5 saveVersusWill 2 immuneCharm true immuneInsanity true immuneFear true immuneSleep true | faithful |
@@ -5166,7 +5166,7 @@ Orsino's planes, traps, wonders, treasure and magic items, with how much of each
 | Taunted | forceTarget you | faithful |
 | Thirst | con -2 saveVersusAll -1 resistFire -1 | faithful |
 | Time Stopped | extraTurns 3 triggerReactions false | represented |
-| Time Walk | untargetable true ac -5 evasion 20 extraAttacksPerTurn 4 | represented |
+| Time Walk | untargetable true ac -5 evasion 20 extraAttacksPerTurn 4 | faithful |
 | True Sight | seeInvisible true | faithful |
 | Vigorous | toHit 1 criticalRangeIncrease 2 con 2 tempHp 10 saveVersusAll 1 bonusDamage 1 | faithful |
 | Vital Boost | con 4 tempHp 20 saveVersusAll 2 | faithful |
