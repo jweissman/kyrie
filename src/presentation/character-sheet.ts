@@ -248,7 +248,8 @@ export class CharacterSheets {
       ...more.length ? [{ label: 'Hurt more by', value: this.list(more.sort()) }] : [],
       // What their spells are harder to resist by (a focus, an amulet), and being out of reach (invulnerable): the
       // sheet census found both nowhere on the sheet.
-      ...m.bonusSpellDC ? [{ label: 'Spells resisted', value: `${this.signed(m.bonusSpellDC)} to resist` }] : [],
+      ...m.bonusSpellDC ? [{ label: 'Their spells', value: `${Math.abs(m.bonusSpellDC)} ${m.bonusSpellDC > 0 ? 'harder'
+        : 'easier'} to resist` }] : [],
       ...m.untargetable ? [{ label: 'Out of reach', value: 'nothing can be aimed at them' }] : []];
   }
   private static harm(kind: string): string { return kind === 'all' ? 'every kind of harm' : kind; }
