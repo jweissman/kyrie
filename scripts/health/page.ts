@@ -198,8 +198,20 @@ export class HealthPage {
     ...reported.length ? ['', `  Not scored: ${reported.join(' · ')}.`] : [],
     '', '`scripts/support health --detail` says each reading whole.'];
   }
+  // The headline alone, or null where nothing is read.
+  static readiness(doc: HealthDoc | null, now = new Date()): number | null {
+    const m = /^Beta readiness +(\d+)/.exec(this.meter(doc, now)[0]!);
+    return m ? Number(m[1]) : null;
+  }
   static main(root: string, args: string[] = []): number {
     const doc = this.read(root);
+    // --gate N: the release's gate (pages.yml), passing only where beta's readiness is read and at least N.
+    const gate = args.indexOf('--gate');
+    if (gate >= 0) {
+      const at = this.readiness(doc), needed = Number(args[gate + 1]);
+      console.log(`Beta readiness ${at ?? 'not read'} against ${needed}: ${at !== null && at >= needed ? 'released' : 'held'}`);
+      return at !== null && at >= needed ? 0 : 1;
+    }
     console.log((args.includes('--detail') ? this.render(doc) : this.meter(doc)).join('\n'));
     return 0;
   }
