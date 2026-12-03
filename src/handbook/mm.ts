@@ -38,7 +38,7 @@ export class MonsterManual {
   }
   species(): Section {
     const types = [...new Set(Canon.catalogued.map(id => Canon.creature(id).type ?? 'monster'))].sort();
-    const sections = types.map((type): Section => ({ id: `species-${type}`, title: `${HandbookText.capital(type)}s`,
+    const sections = types.map((type): Section => ({ id: `species-${type}`, title: /^(undead|fey)$/.test(type) ? HandbookText.capital(type) : `${HandbookText.capital(type)}s`,
       entries: Canon.catalogued.filter(id => (Canon.creature(id).type ?? 'monster') === type)
         .sort((a, b) => Canon.creature(a).name.localeCompare(Canon.creature(b).name)).map(id => this.creature(id)) }));
     return { id: 'species', title: 'Creatures', intro: ['Each kind, with what it fights with, by type. Habitat says where '

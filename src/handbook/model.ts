@@ -40,11 +40,18 @@ export interface Entry {
   rulesOf?: string[];
   // A calling's levels as its page sets them out, its ways, and its figure (CallingPage, FigureMark: OR-2512, OR-2513).
   levels?: CallingLevel[]; ways?: CallingWay[]; figure?: Figure;
+  // The category it is of, by the owner's emblems (EmblemCategories: orders:beast, items:ring, ontology:magic),
+  // where one is drawn: its kind line begins with that emblem and its word (OR-7171).
+  category?: string;
 }
 // A table may stand for entries too many and too alike to read one by one: ids and statuses then run with its rows.
-export interface Table { head: string[]; rows: string[][]; ids?: string[]; statuses?: Status[] }
+// Each row's category may run with them too (a weapon's kind: weapons:axe), its emblem drawn in its first cell.
+export interface Table { head: string[]; rows: string[][]; ids?: string[]; statuses?: Status[];
+  categories?: (string | undefined)[] }
 export interface Section {
   id: string; title: string; intro?: string[]; table?: Table; entries?: Entry[]; sections?: Section[];
+  // The category its head is marked by (EmblemCategories: the creatures' orders, the wonders' kinds; OR-7171).
+  category?: string;
 }
 export interface Book { id: 'phb' | 'dmg' | 'mm'; title: string; intro: string[]; sections: Section[] }
 // Something a book found wrong while it was being made: a definition it could not read, a rule it cannot explain.

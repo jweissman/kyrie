@@ -1,0 +1,135 @@
+import { describe, expect, it } from 'bun:test';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import emblems from '../../data/paintings/emblems.json';
+import { DrawnEmblems } from '../../src/presentation/drawn-emblems';
+import { EmblemCategories } from '../../src/presentation/emblem-categories';
+import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
+import { CatalogContext } from '../../src/item-catalog';
+import { Handbooks } from '../../src/handbook/handbooks';
+import { HandbookPublisher } from '../../src/handbook/publish';
+import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
+import { EncyclopediaParts } from '../../src/handbook/encyclopedia-parts';
+import { HandbookHtml } from '../../src/handbook/render-html';
+import { Folio } from '../../src/handbook/folio';
+import type { Section } from '../../src/handbook/model';
+
+// The encyclopedia organised by the owner's emblems (doc/design/encyclopedia-architecture.md; OR-7170, OR-7171,
+// OR-7175): the nine sheets cut, each cell an emblem of a category in one registry (the wonders' plates apart);
+// the book read by nine parts, the ontology's; its contents every chapter and every heading and group; each section
+// and entry named its category; and its creatures' plates printed whole, never faded at an edge.
+const web = join(import.meta.dir, '../../web/reader');
+const book = HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon));
+const html = new EncyclopediaHtml(book);
+class Walk {
+  static all(sections: readonly Section[]): Section[] {
+    return sections.flatMap(s => [s, ...Walk.all(s.sections ?? [])]);
+  }
+}
+
+describe('the owner\'s emblems, cut and registered (OR-7170)', () => {
+  const sheets = emblems.drawn.sheets;
+  it('cuts every cell of the nine sheets to ink on nothing, each where the registry says', () => {
+    expect(sheets.map(s => s.sheet).sort()).toEqual(['classes.png', 'items i.png', 'items ii.png', 'monsters.png',
+      'mundane-ii.png', 'mundane.png', 'ontology.png', 'weapons.png', 'wonders.png']);
+    for (const s of sheets) {
+      expect([s.sheet, s.cells.length, Object.keys(s.words).length]).toEqual([s.sheet, 9, 9]);
+      for (const cell of s.cells) {
+        const file = join(web, 'paintings', s.path, `${cell}.webp`);
+        expect([cell, existsSync(file)]).toEqual([cell, true]);
+        const bytes = readFileSync(file), riff = bytes.subarray(0, 4).toString();
+        const kind = bytes.subarray(12, 16).toString();
+        // An emblem is ink on nothing: a WebP with its alpha (lossy with an ALPH chunk, or lossless).
+        const alpha = kind === 'VP8L' || bytes.includes(Buffer.from('ALPH'));
+        expect([cell, riff, s.kind === 'plate' || alpha]).toEqual([cell, 'RIFF', true]);
+      }
+    }
+  });
+  it('lets no emblem stand for a single thing: every one a category, the wonders plates apart', () => {
+    const sets = new Set(['ontology', 'callings', 'orders', 'items', 'weapons', 'mundane']);
+    expect(DrawnEmblems.ids().length).toBe(72);
+    expect(DrawnEmblems.ids().filter(id => !sets.has(id.split(':')[0]!))).toEqual([]);
+    // The nine wonders are each one thing: plates, never an emblem.
+    expect(DrawnEmblems.plates().map(p => p.id)).toHaveLength(9);
+    expect(DrawnEmblems.ids().filter(id => id.startsWith('wonder:'))).toEqual([]);
+    // No emblem's id is an entry's: none names one thing of the book.
+    const where = book.where();
+    expect(DrawnEmblems.ids().filter(id => where.has(id))).toEqual([]);
+    // Each category the book names is one a drawn emblem stands for, and those it names hold several things or a kind.
+    const named = Walk.all(book.chapters.flatMap(c => c.sections)).flatMap(s => [s.category,
+      ...(s.entries ?? []).map(e => e.category)]).filter((c): c is string => !!c);
+    expect([...new Set(named)].filter(c => !DrawnEmblems.of(c))).toEqual([]);
+  });
+  it('names a thing\'s kind by a word of its name, and a creature\'s order by its type', () => {
+    expect(['Ring of Thorns', 'Longsword of Flames', 'Darkwood Staff', 'Cloak of Invisibility', 'Ring Mail', 'Fish hook',
+      'Belt of Giant Strength'].map(n => EmblemCategories.thing(n))).toEqual(['items:ring', 'weapons:sword',
+      'weapons:staff', 'items:cloak', 'items:mail', undefined, 'items:belt']);
+    expect(['beast', 'demon', 'undead', 'giant'].map(t => EmblemCategories.order(t))).toEqual(['orders:beast',
+      'orders:fiend', 'orders:undead', 'ontology:animal']);
+  });
+});
+
+describe('the encyclopedia organised by them (OR-7171)', () => {
+  const landing = html.landing();
+  it('reads the book by nine parts, the ontology\'s, every chapter in one', () => {
+    expect(EncyclopediaParts.parts.map(p => p.emblem).sort()).toEqual(emblems.drawn.sheets
+      .find(s => s.set === 'ontology')!.cells.map(c => `ontology:${c}`).sort());
+    const placed = EncyclopediaParts.parts.flatMap(p => p.chapters);
+    expect(book.chapters.map(c => c.id).filter(id => !placed.includes(id))).toEqual([]);
+    expect(new Set(placed).size).toBe(placed.length);
+  });
+  it('opens on a contents that holds every part, chapter, heading and group, each part by its emblem', () => {
+    for (const p of EncyclopediaParts.parts) {
+      expect(landing).toContain(`<section class="part" id="part-${p.id}"><h3><img class="mark part-mark"`);
+    }
+    const contents = /<section class="contents"[^]*?<\/section><\/div><\/section>/.exec(landing)![0];
+    for (const c of book.chapters) {
+      expect([c.id, contents.includes(`href="${c.id}.html" data-chapter="${c.id}"`)]).toEqual([c.id, true]);
+      // Every top-level section and each of its groups, unless it is the chapter's own name.
+      const heads = c.sections.flatMap(s => [s, ...s.sections ?? []]).filter(s => s.title !== c.title);
+      const missing = heads.filter(s => !contents.includes(`href="${c.id}.html#${HandbookHtml.anchor(s.id)}"`));
+      expect([c.id, missing.map(s => s.id)]).toEqual([c.id, []]);
+    }
+  });
+  it('gives each of the four its part\'s emblem, and a chapter\'s contents every group, no group dropped for being many', () => {
+    const four = /<nav class="four"[^]*?<\/nav>/.exec(landing)![0];
+    expect([...four.matchAll(/<img class="card-emblem" src="\.\.\/paintings\/emblems\/ontology\/(\w+)\.webp"/g)]
+      .map(m => m[1])).toEqual(['wonder', 'life', 'calling', 'perk']);
+    const lives = book.chapters.find(c => c.id === 'lives')!, page = html.chapter(lives);
+    const toc = /<aside class="toc">[^]*?<\/aside>/.exec(page)![0];
+    for (const s of Walk.all(lives.sections).filter(x => lives.sections.includes(x)
+      || lives.sections.some(t => t.sections?.includes(x)))) {
+      expect([s.id, toc.includes(`href="#${HandbookHtml.anchor(s.id)}"`)]).toEqual([s.id, true]);
+    }
+  });
+  it('heads the creatures\' orders and the wonders\' kinds by their emblems, and an entry\'s kind line by its own', () => {
+    const creatures = book.chapters.find(c => c.id === 'creatures')!;
+    const orders = Walk.all(creatures.sections).filter(s => s.id.startsWith('species-'));
+    expect(orders.find(s => s.id === 'species-beast')!.category).toBe('orders:beast');
+    expect(orders.find(s => s.id === 'species-demon')!.category).toBe('orders:fiend');
+    const page = html.chapter(creatures);
+    expect(page).toContain('<h3><img class="mark" src="../paintings/emblems/orders/beast.webp" alt="" title="Beast" '
+      + 'data-emblem="orders:beast">Beasts</h3>');
+    expect(page).toMatch(new RegExp('<p class="kind"><a href="creatures\\.html#species-beast"><img class="mark" [^>]*'
+      + 'data-emblem="orders:beast">Beast</a>'));
+    const wonders = book.chapters.find(c => c.id === 'wonders')!;
+    const kinds = wonders.sections.find(s => s.id === 'wonders-kept')!.sections!.map(s => s.category);
+    expect(kinds).toEqual(expect.arrayContaining(['items:ring', 'items:amulet', 'items:cloak', 'weapons:staff', 'weapons:sword']));
+  });
+  it('draws the owner\'s drawing where it has room, the line glyph only where none stands for the thing (OR-7175)', () => {
+    const peoples = html.chapter(book.chapters.find(c => c.id === 'peoples')!);
+    expect(peoples).toContain('<a href="callings.html#class-warrior"><img class="mark" '
+      + 'src="../paintings/emblems/warrior.webp"');
+    expect(peoples).not.toMatch(/<a href="callings\.html#class-[a-z]+"><svg/);
+    // A people has no drawing: its line glyph by its name.
+    expect(peoples).toMatch(/<h3><svg class="emblem"[^>]*><path[^>]*\/><\/svg>Human<\/h3>/);
+  });
+  it('prints a creature\'s plate whole, keyed into the paper, never masked or faded at its edge', () => {
+    const plates = /\.entry \.painting \{[^}]*\}/.exec(Folio.plates)![0];
+    expect(plates).not.toMatch(/mask|gradient|opacity/);
+    expect(Folio.plates + EncyclopediaHtml.css).not.toMatch(/\.painting[^{]*\{[^}]*mask-image/);
+    expect(Folio.keys).toContain('<filter id="plate-deep"');
+    expect(html.chapter(book.chapters.find(c => c.id === 'creatures')!))
+      .toContain('src="../paintings/animals/tyrant.webp" alt="" loading="lazy" data-ground="deep"');
+  });
+});

@@ -1,5 +1,6 @@
 import { MercyPhrases } from './mercy-phrases';
 import { SceneLowering } from './scene-lowering';
+import { Wikilinks, type WikiIndex } from './wikilinks';
 
 // A module's own files, a scene script (.scene, OR-5630) read as the World Kyr it lowers to: every .scene of the
 // module lowered at once (its cast and sets are the module's), by the phrases the shared rules give
@@ -22,12 +23,22 @@ export class SceneModules {
     const key = scenes.map(s => `${s.file}\u0000${s.text}`).join('\u0001');
     let kyr = this.lowered.get(key);
     if (!kyr) {
-      kyr = SceneLowering.texts(scenes, await this.phrases(source)).map(m => m.kyr);
+      const links = scenes.some(s => Wikilinks.has(s.text)) ? await this.links(source) : undefined;
+      kyr = SceneLowering.texts(scenes, await this.phrases(source), links).map(m => m.kyr);
       this.lowered.set(key, kyr);
     }
     const out = [...texts];
     scenes.forEach((s, j) => { out[s.i] = kyr[j]!; });
     return out;
+  }
+  // The encyclopedia's names a wikilink is resolved against (data/rules/encyclopedia-names.json, written by
+  // scripts/encyclopedia-names.ts), read only where a script has one.
+  static readonly namesPath = 'data/rules/encyclopedia-names.json';
+  static async links(source: SceneReader): Promise<WikiIndex> {
+    return this.index(await source.read(source.resolve(this.namesPath)));
+  }
+  static index(text: string): WikiIndex {
+    return new Map(Object.entries((JSON.parse(text) as { names: Record<string, string> }).names));
   }
   static async phrases(source: SceneReader): Promise<MercyPhrases> {
     const text = await source.read(source.resolve(this.phrasesPath));

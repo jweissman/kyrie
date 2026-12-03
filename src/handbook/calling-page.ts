@@ -130,7 +130,9 @@ export class CallingPage {
   }
   // As the encyclopedia sets it, a page deep (OR-2513): its figure by its name, what it is, the statbox (its six, then
   // its lines), its levels, what it is in play, its definition, its place among folk under their heads, its ways.
-  static html(e: Entry, esc: (s: string) => string, see: string, anchor: string): string {
+  // Its kind line as the encyclopedia sets it (its category's drawn emblem and word: OR-7171).
+  static html(e: Entry, esc: (s: string) => string, own: { see: string; anchor: string; kind?: string }): string {
+    const { see, anchor } = own;
     const figure = e.figure ? FigureMark.svg(e.figure, { size: 'icon', root: '../', own: 'entry-figure' }) : '';
     const levels = (e.levels ?? []).map(l => `<tr><td>${l.level}</td><td>${l.experience}</td>${
       e.levels!.some(x => x.casts) ? `<td>${esc(l.casts ?? '')}</td>` : ''}<td>${esc(l.gains.join('; ') || '—')}</td></tr>`).join('');
@@ -140,7 +142,7 @@ export class CallingPage {
     const ways = e.ways?.length ? `<div class="ways"><p class="label">Its ways</p>${e.ways.map(w => `<p><b>${esc(w.name)}.</b> ${
       esc(w.line)}</p>`).join('')}</div>` : '';
     return `<article class="item entry calling-page" id="${anchor}"><h3>${figure}${esc(e.title)}</h3>`
-      + (e.kind ? `<p class="kind">${esc(e.kind)}</p>` : '') + (StatBlock.html(e, esc) ?? '')
+      + (own.kind ?? (e.kind ? `<p class="kind">${esc(e.kind)}</p>` : '')) + (StatBlock.html(e, esc) ?? '')
       + `<div class="scroll"><table class="levels"><thead><tr><th>Level</th><th>Experience</th>${casts}<th>Brings</th></tr>`
       + `</thead><tbody>${levels}</tbody></table></div>`
       + (e.rules?.length ? `<div class="rules"><p class="label">In play</p>${e.rules.map(r => `<p>${esc(r)}</p>`).join('')}</div>` : '')

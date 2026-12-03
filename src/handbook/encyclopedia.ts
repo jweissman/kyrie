@@ -4,6 +4,7 @@ import { ModuleParser, type Entity, type VocabularyContext } from 'kyr-lang';
 import type { Handbooks } from './handbooks';
 import type { Book, Entry, Section, Status } from './model';
 import { EncyclopediaLore } from './encyclopedia-lore';
+import { EncyclopediaParts } from './encyclopedia-parts';
 import { Canon } from '../canon/canon';
 
 export interface Chapter { id: string; title: string; lede: string[]; sections: Section[] }
@@ -76,7 +77,9 @@ export class Encyclopedia {
       { id: 'lands', title: 'Lands of rumour', sections: [Encyclopedia.lands(lands)], lede: [
         'Countries spoken of in the inns of Imbar, as the people who live near them tell it. What is true of them is '
         + 'for whoever goes.'] },
-    ].map(c => ({ ...c, sections: c.sections.flatMap(s => Encyclopedia.kept(s) ?? []) }))
+    ].map(c => ({ ...c, sections: c.sections.flatMap(s => Encyclopedia.kept(s) ?? [])
+      // Each section and entry named its category by the owner's emblems, the wonders worn grouped by kind (OR-7171).
+      .map(s => EncyclopediaParts.named(s.id === 'wonders-kept' ? EncyclopediaParts.grouped(s) : s)) }))
       .filter(c => c.sections.length);
   }
   private static take(book: Book, ids: string[]): Section[] {
@@ -134,7 +137,7 @@ export class Encyclopedia {
       ...e.refs ? { refs: e.refs } : {},
       ...e.painting ? { painting: e.painting } : {},
       ...e.levels ? { levels: e.levels } : {}, ...e.ways?.length ? { ways: e.ways } : {},
-      ...e.figure ? { figure: e.figure } : {} };
+      ...e.figure ? { figure: e.figure } : {}, ...e.category ? { category: e.category } : {} };
   }
   private static tongues(tongues: Tongue[]): Section {
     return { id: 'tongues-all', title: 'The tongues', entries: tongues.map(t => ({ id: `tongue:${t.id}`, title: t.name,

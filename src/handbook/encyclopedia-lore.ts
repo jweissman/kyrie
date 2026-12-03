@@ -39,7 +39,9 @@ export class EncyclopediaLore {
       facts: d.domains.map(x => [domains[x]?.name ?? x, domains[x]?.alignment ?? ''] as [string, string]) })) },
     { id: 'domains-all', title: 'The domains', entries: Object.entries(domains).map(([id, x]) => ({
       id: `domain:${id}`, title: x.name, status: 'kyr' as const, kind: x.alignment,
-      text: [`Prayed to through ${this.list(deities.filter(d => d.domains.includes(id)).map(d => d.name))}.`] })) }];
+      // Each god a wikilink into its own entry (OR-7171's cross-references).
+      text: [`Prayed to through ${this.list(deities.filter(d => d.domains.includes(id)).map(d => `[[${d.name}]]`))}.`]
+    })) }];
   }
   // The wonders of Imbar (data/catalog/items/wonders.json: rings, amulets, cloaks, staves and blades of power, and the
   // wands, scrolls and deck that are used up), each as the reference has a thing carried: what it does while worn or

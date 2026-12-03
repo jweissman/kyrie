@@ -51,6 +51,9 @@ export type PageAct = { kind: 'continue' } | { kind: 'new'; letGo?: true } | { k
 export interface PageRow {
   id: string; label: string; act: PageAct; said?: string; say?: string; aside?: string; group?: string;
   glyph?: string; every?: true; figure?: Figure; figures?: Figure[];
+  // The category it stands for, by the owner's drawn emblem (DrawnEmblems: ontology:wonder), drawn on its card in the
+  // page's ink (OR-7171).
+  emblem?: string;
   // How it is taken (Press, OR-1975): held where it cannot be undone (a new life at once, over a game kept here).
   press?: Press;
 }

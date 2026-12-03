@@ -520,3 +520,7 @@
    square of knowledge's deep blue in the margin, an indicator and never the words' colour. */
 .sure-mark { display: inline-block; width: .42em; height: .42em; margin: 0 .58em 0 -1em; vertical-align: .14em;
   border-radius: 1px; background: var(--shade-deep-blue); }
+/* An encyclopedia link within told words (Told.Link, OR-7171): the words' own ink, underlined with a hair, never a hue. */
+a.wikilink { color: inherit; text-decoration: underline 1px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 3px; }
+a.wikilink:hover, a.wikilink:focus-visible { text-decoration-color: currentColor; outline: none; }

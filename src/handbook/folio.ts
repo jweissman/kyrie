@@ -99,11 +99,23 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-col
   // own: the beasts' and monsters' apricot (253, 207, 140 at the median of their edges), the plants' cream (249, 229,
   // 193), each even across its family (scripts/animal-portraits.py cuts them whole, ground and all). Keyed by that
   // ground (each channel raised by the ground's inverse, so the ground goes to white), then multiplied, the ground
-  // becomes the page's paper and the subject keeps its colours; its edge feathered into the paper, no frame.
+  // becomes the page's paper and the subject keeps its colours; no frame, and no fade at its edge.
+  // No feathering at the plate's edge (the owner, 2 December: "should never be faded out/feathered on top"): the
+  // ground is lifted a little past white (lift), so that a ground a few points off its family's still goes to the paper
+  // and no box shows where the plate ends; the one family laid on a deeper ground (menagerie viii's, a darker margin
+  // about a lighter card: data/paintings/animals.json, ground: deep) keyed by that ground. Emblems are the paper's ink
+  // itself (emblem-ink: every pixel the sepia, its alpha the drawing).
+  private static readonly lift = 1.04;
   static readonly keys = '<svg class="keys" width="0" height="0" aria-hidden="true" focusable="false">'
-    + Folio.key('plate-warm', [253, 207, 140]) + Folio.key('plate-cream', [249, 229, 193]) + '</svg>';
+    + Folio.key('plate-warm', [253, 207, 140]) + Folio.key('plate-cream', [249, 229, 193])
+    + Folio.key('plate-deep', [222, 168, 102]) + Folio.inked() + '</svg>';
+  private static inked(): string {
+    const [r, g, b] = [1, 3, 5].map(i => (parseInt(Folio.ink.sepia.slice(i, i + 2), 16) / 255).toFixed(3));
+    return `<filter id="emblem-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 ${r} `
+      + `0 0 0 0 ${g} 0 0 0 0 ${b} 0 0 0 1 0"/></filter>`;
+  }
   private static key(id: string, ground: [number, number, number]): string {
-    const [r, g, b] = ground.map(c => (255 / c).toFixed(3));
+    const [r, g, b] = ground.map(c => (255 * Folio.lift / c).toFixed(3));
     // Then one ink for every plate (the owner: "a uniform monochrome treatment of illustrations"): its lightness
     // drawn from the page's sepia (dark) to white (the paper, once multiplied), a duotone printed in the book's ink.
     const [ir, ig, ib] = [1, 3, 5].map(i => (parseInt(Folio.ink.sepia.slice(i, i + 2), 16) / 255).toFixed(3));
@@ -118,10 +130,9 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-col
   static readonly plates = `
 .keys { position: absolute; width: 0; height: 0; overflow: hidden; }
 .entry .painting { float: right; width: 168px; height: 168px; margin: -2px -10px 6px 14px; padding: 0; border: 0;
-  background: none; mix-blend-mode: multiply; filter: url(#plate-warm);
-  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
+  background: none; mix-blend-mode: multiply; filter: url(#plate-warm); }
 .entry .painting[src*="/plants/"] { filter: url(#plate-cream); }
+.entry .painting[data-ground="deep"] { filter: url(#plate-deep); }
 @media (max-width: 560px) { .entry .painting { width: 112px; height: 112px; margin: 0 -6px 4px 10px; } }
 `;
   // A book built beside the game, the handbooks: on the paper across the whole page, as the encyclopedia is (the owner,

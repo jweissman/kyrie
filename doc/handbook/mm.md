@@ -2599,7 +2599,7 @@ Earth Affinity: Resists 50% of bludgeoning, takes 100% more lightning, immune to
 
 > Clay that water has worked loose and set moving: slow, heavy, and hard to hurt with a blunt blow. It holds its ground, and falls back into mud when the water leaves it.
 
-### Feys
+### Fey
 
 #### Dryad
 
@@ -2921,7 +2921,7 @@ Flee: Try to get away from the fight (1 in 2, then 3 in 4, then sure).
 
 > A drifting mote of light that answers a summoner's call.
 
-### Undeads
+### Undead
 
 #### Banshee
 

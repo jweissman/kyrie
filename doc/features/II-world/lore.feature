@@ -33,23 +33,32 @@ Feature: Lore, history and the codex
     When: re-heard, 29 Nov
 
   @OR-7170 @P2 @requirement
-  Scenario: The owner's emblem sheets cut into one emblem per category
-    Wanted: The owner's emblem sheets cut into one emblem per category: the nine sheets at assets/emblems/ (3×3, reading
-      order), each cell cut as ink on a transparent ground and tied to its category's id in one registry; the wonders'
-      nine cut as plates, not emblems | the owner, 29 November (doc/design/direction-2026-11-29-emblems.md)
-    Status: open (2 Dec)
-    How: a cutting script beside the library's, the registry (data/paintings/emblems.json) taking a drawn emblem per
-      category; a spec that every cell is cut and mapped and no emblem stands for a single thing
+  Scenario: cuts every cell of the nine sheets to ink on nothing, each where the registry says
+    Spec: test/small/encyclopedia-emblems.test.ts
+    In: the owner's emblems, cut and registered (OR-7170)
+    Test: cuts every cell of the nine sheets to ink on nothing, each where the registry says
+    Status: closed (2 Dec, encyc-1202): the owner's nine sheets at assets/emblems cut by scripts/emblem-cut.py (its
+      rules found as the player characters' sheets' are, each cell keyed from its parchment to ink on nothing, 256 px
+      WebP) under web/reader/paintings/emblems; one registry, data/paintings/emblems.json's `drawn`, each cell an
+      emblem of a category `set:cell` (ontology, callings, orders, items, weapons, mundane: 72) and its word; the
+      wonders' nine cut as plates (paintings/plates/wonders, their parchment kept: two are drawn in light), never
+      emblems. Also proved by › lets no emblem stand for a single thing: every one a category, the wonders plates
+      apart
     When: the encyclopedia's emblems, filed 2 Dec
 
   @OR-7171 @P2 @requirement
-  Scenario: The encyclopedia organised by the emblems
-    Wanted: The encyclopedia organised by the emblems: each section and entry headed by its category's emblem, the
-      groups' emblems on its contents and on the entry page's four cards, an entry's kind line its emblem and name |
-      the owner, 29 November: "Add them as category headers/markers to encyclopedia"
-    Status: open (2 Dec)
-    How: the engine names each entry's category; the page draws the registry's emblem inline at text size in the
-      parchment ink; contact sheets at 1280 and 390
+  Scenario: opens on a contents that holds every part, chapter, heading and group, each part by its emblem
+    Spec: test/small/encyclopedia-emblems.test.ts
+    In: the encyclopedia organised by them (OR-7171)
+    Test: opens on a contents that holds every part, chapter, heading and group, each part by its emblem
+    Status: closed (2 Dec, encyc-1202): doc/design/encyclopedia-architecture.md. The book read by nine parts, the
+      ontology's emblems (EncyclopediaParts); its opening page a composed contents, the four each by its part's
+      emblem (in the game's book too), then every part, chapter, heading and group, linked; a chapter's contents
+      every group; the engine names each section's and entry's category (EmblemCategories: the creatures' orders,
+      the wonders worn grouped by kind, the weapons and armour by theirs), drawn at text size in the paper's ink
+      (emblem-ink) on section heads, kind lines (a link to the group) and table rows. Also proved by › heads the
+      creatures' orders and the wonders' kinds by their emblems, and an entry's kind line by its own; › gives each
+      of the four its part's emblem; test/features/interface/encyclopedia-four.pin.test.ts
     When: the encyclopedia's emblems, filed 2 Dec
 
   @OR-7172 @P2 @requirement
@@ -80,11 +89,39 @@ Feature: Lore, history and the codex
     When: the encyclopedia's emblems, filed 2 Dec
 
   @OR-7175 @P3 @direction
-  Scenario: Whether the owner's drawn emblems replace the line glyphs or stand beside them
-    Wanted: Whether the owner's drawn emblems replace the line glyphs (data/paintings/emblems.json) or stand beside
-      them, the glyphs kept only where a mark must be tiny | the lead, 2 December
-    Status: open (2 Dec)
-    How: decided on contact sheets once OR-7170 cuts the sheets
+  Scenario: draws the owner's drawing where it has room, the line glyph only where none stands for the thing (OR-7175)
+    Spec: test/small/encyclopedia-emblems.test.ts
+    In: the encyclopedia organised by them (OR-7171)
+    Test: draws the owner's drawing where it has room, the line glyph only where none stands for the thing (OR-7175)
+    Status: closed (2 Dec, encyc-1202), decided on the contact sheets: the drawing wins wherever it has room (20 px and
+      up: a section's head, a kind line, the contents, a card, a calling named in a "See also"); the line glyph stays
+      where a mark must be tiny or is drawn in text (the rail's 16 px, the Spectrum's cells, the terminal's
+      characters) and where no drawing stands for the thing (a people, a life, a school). A calling's page keeps its
+      figure by its name (OR-2512), its drawn emblem on its kind line. Asked: whether the owner's drawn emblems
+      replace the line glyphs or stand beside them (the lead, 2 December)
+    When: the encyclopedia's emblems, filed 2 Dec
+
+  @OR-7300 @P2 @requirement
+  Scenario: A wikilink in any told words resolved when its text is compiled
+    Wanted: A wikilink in any told words resolved when its text is compiled: a `[[label|Entry]]` in a .kyr's says, a
+      rule's line or a template's is resolved against the encyclopedia's names as the module compiles and fails at its
+      line where none is named, as a scene script's is (Wikilinks.lines, SceneModules.links); today only scene scripts
+      and the encyclopedia's own text resolve, and a .kyr's passes through as written | the owner, 2 December
+      (`SONYA. So you want to visit [[the big city|Dun Rierdan, City of Seven Gates]]`)
+    Status: open (2 Dec, encyc-1202)
+    How: the module compiler's string literals through Wikilinks.resolve with the names file; the page and the plain
+      clients already draw them (Typography.spans, Told.Link)
+    When: the encyclopedia's emblems, filed 2 Dec
+
+  @OR-7301 @P3 @requirement
+  Scenario: The stag's plate painted on the bestiary's ground
+    Wanted: The stag's plate painted on the bestiary's ground: paintings/animals/stag is a full painting (sky, trees,
+      no parchment), the one of 190 plates that no key takes to the paper; with the feathering gone (2 December) it
+      would print as a hard dark square wherever an entry names it. No entry does today | encyc-1202's measure of the
+      plates' grounds
+    Status: open (2 Dec, encyc-1202)
+    How: a reshoot on the menagerie's parchment, or a plate cut from a sheet of the owner's; test/small/
+      encyclopedia-emblems holds the plates unfaded
     When: the encyclopedia's emblems, filed 2 Dec
 
   @OR-7202 @P1 @requirement

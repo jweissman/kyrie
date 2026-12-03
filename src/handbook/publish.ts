@@ -19,11 +19,25 @@ export class HandbookPublisher {
     await writeFile(join(out, 'coverage.json'), `${JSON.stringify(coverage)}\n`);
   }
   // The Encyclopedia of Imbar beside them: the same entries, as a reader's book (see Encyclopedia).
+  static book(handbooks: Handbooks): Encyclopedia {
+    const countries = Handbooks.read(handbooks.root, 'data/adventures/countries.json') as { countries: Land[] };
+    return new Encyclopedia(handbooks, countries.countries.filter(c => c.heard),
+      Encyclopedia.canon(handbooks.root, handbooks.vocabulary), HandbookPublisher.tongues());
+  }
+  // The names a wikilink in a scene script is resolved against (SceneModules.namesPath): each entry's name,
+  // lower-cased, to the id a page opens it at (its anchor: encyclopedia/index.html?id=), the first of each name kept.
+  static names(book: Encyclopedia): string {
+    const names: Record<string, string> = {};
+    for (const [id, w] of book.where()) { names[w.title.toLowerCase()] ??= HandbookHtml.anchor(id); }
+    const sorted = Object.fromEntries(Object.entries(names).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
+    return `${JSON.stringify({ about: 'The encyclopedia\'s entries by name (lower-cased), each to the id a page '
+      + 'opens it at: what a wikilink ([[label|Entry]]) in a scene script is resolved against as it is lowered. '
+      + 'Written by bun scripts/encyclopedia-names.ts; test/small/wikilinks holds it to the book.', names: sorted },
+    null, 1)}\n`;
+  }
   static async encyclopedia(handbooks: Handbooks, out: string) {
     await mkdir(out, { recursive: true });
-    const countries = Handbooks.read(handbooks.root, 'data/adventures/countries.json') as { countries: Land[] };
-    const html = new EncyclopediaHtml(new Encyclopedia(handbooks, countries.countries.filter(c => c.heard),
-      Encyclopedia.canon(handbooks.root, handbooks.vocabulary), HandbookPublisher.tongues()));
+    const html = new EncyclopediaHtml(HandbookPublisher.book(handbooks));
     for (const c of html.book.chapters) { await writeFile(join(out, `${c.id}.html`), html.chapter(c)); }
     await writeFile(join(out, 'index.html'), html.landing());
   }

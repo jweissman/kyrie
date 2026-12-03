@@ -75,7 +75,15 @@ export class Told {
   static Said({ text }: { text: string }) {
     // (A piece after a stressed word that begins with an apostrophe closes it: *Anselm*'s.)
     const word = (t: string, i: number) => i > 0 && t.startsWith("'") ? `’${Typography.curl(t.slice(1))}` : Typography.curl(t);
-    return <>{Typography.spans(text).map((r, i) => r.stressed ? <em key={i}>{word(r.text, 0)}</em> : word(r.text, i))}</>;
+    // A wikilink a link into the encyclopedia's entry, in the words' own ink (Told.Link).
+    return <>{Typography.spans(text).map((r, i) => r.link ? <Told.Link key={i} id={r.link} label={word(r.text, 0)} />
+      : r.stressed ? <em key={i}>{word(r.text, 0)}</em> : word(r.text, i))}</>;
+  }
+  // An encyclopedia link from within told words (`[[label|Entry]]`, resolved as the script was lowered): opens the
+  // entry apart, as the book's other ways in do; ink, underlined with a hair, never a hue.
+  static Link({ id, label }: { id: string; label: string }) {
+    return <a className="wikilink" href={`encyclopedia/index.html?id=${encodeURIComponent(id)}`} target="_blank"
+      rel="noopener">{label}</a>;
   }
   // The chapter a place opens (a country come into, a story's chapter), the place's name, and where and when.
   static Heading({ frame, app }: { frame: Frame; app?: ReaderApp }) {
