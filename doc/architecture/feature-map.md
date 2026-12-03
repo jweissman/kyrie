@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 627 pins (594 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1115 live rows, 370 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 627 pins (594 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1117 live rows, 372 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -125,7 +125,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Conflict
 
-- **Engagements and warnings** · represented · 13 met · 8 wanted · 12 defects
+- **Engagements and warnings** · represented · 13 met · 8 wanted · 13 defects
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -988,7 +988,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 - **Things with keepers, owners and rival claims** · represented · 1 met · 0 wanted · 0 defects
 - **Buying, selling, giving, lending, renting and stealing as different changes of right** · no representative · 0 met · 0 wanted · 0 defects
-- **Prices that move with supply, demand, scarcity, quality and circumstance** · represented · 1 met · 0 wanted · 0 defects
+- **Prices that move with supply, demand, scarcity, quality and circumstance** · represented · 1 met · 0 wanted · 1 defects
 - **Traders with real stock, means, tastes and ways to restock** · represented · 1 met · 0 wanted · 0 defects
 - **Markets, caravans and routes joining the work of different towns** · no representative · 0 met · 0 wanted · 0 defects
 - **Knowing prices, shortages and routes as something of worth** · no representative · 0 met · 0 wanted · 0 defects
@@ -1787,7 +1787,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2560 P2: The engine still writes scenario Kyr as text outside the deep: 38 files of src write 205…
   - direction OR-4006 P3: The review's Stage 0 guardrails, together (Finding L): a dependency-cycle baseline beside the…
   - requirement OR-7215 P2: The player layer (session, ui, presentation, narrative) out of the runtime's cycle, and then ui…
-- **Testing instruments** · represented · 9 met · 29 wanted · 11 defects
+- **Testing instruments** · represented · 10 met · 29 wanted · 11 defects
   - requirement OR-508 P1: Standing rule: every page change lands with a contact sheet at 1280 and 390 that its builder has…
   - direction OR-1080 P2: Cold-testing a fragment alone (the owner): a gauntlet scenario that elides everything but fighting…
   - requirement OR-1442 P2: Not every expedition after the first opens an option and changes the loop: three of four do, the…
