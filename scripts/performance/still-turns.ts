@@ -1,0 +1,70 @@
+#!/usr/bin/env bun
+import { PlayTool } from '../../src/cli/play-tool';
+import { Runner } from '../../src/cli/runner';
+import { Travel } from '../../src/session/travel';
+import { AsMeant } from '../../test/support/as-meant';
+import { GoldenWalk } from '../../test/support/golden-walk';
+
+// The golden walk's still turns (no leg of a journey taken), each timed whole and unwrapped, the runner's idle between
+// turns untimed as the quality walk's: the median and p95 of WALKS walks (default 3), each its own start. PARTS names
+// static methods to time too, each whole where it is outermost: its mean a still turn. Run a base and a branch
+// interleaved, on the same machine, and read the parts, which a loaded machine moves less than the whole.
+//   [WALKS=n] [PARTS=<file>:<Class>:<static method>[,…]] bun scripts/performance/still-turns.ts
+type Fn = (...a: unknown[]) => unknown;
+interface Part { ms: number; open: number }
+class StillTurns {
+  private readonly parts = new Map<string, Part>();
+  private legs = 0;
+  private still = 0;
+  async wrap(spec: string): Promise<void> {
+    const [file, cls, name] = spec.split(':') as [string, string, string];
+    const owner = (await import(`${process.cwd()}/${file}`) as Record<string, Record<string, Fn>>)[cls]!;
+    const at = { ms: 0, open: 0 }, f = owner[name]!;
+    this.parts.set(`${cls}.${name}`, at);
+    owner[name] = Object.defineProperty(StillTurns.timed.bind(null, at, f, owner), 'length', { value: f.length }) as Fn;
+  }
+  private static timed(at: Part, f: Fn, that: unknown, ...a: unknown[]): unknown {
+    if (at.open) { return f.apply(that, a); }
+    const t0 = performance.now();
+    at.open++;
+    try { return f.apply(that, a); } finally { at.open--; at.ms += performance.now() - t0; }
+  }
+  private static q(xs: number[], p: number): number {
+    return [...xs].sort((a, b) => a - b)[Math.floor(p * (xs.length - 1))]!;
+  }
+  private said(xs: number[]): string {
+    return `p50 ${StillTurns.q(xs, 0.5).toFixed(1)} p95 ${StillTurns.q(xs, 0.95).toFixed(1)}`;
+  }
+  async walk(): Promise<number[]> {
+    const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
+    const r = new Runner(journey.session), still: number[] = [];
+    r.said();
+    for (const line of GoldenWalk.lines()) {
+      const was = this.legs, t0 = performance.now(), had = [...this.parts.values()].map(p => p.ms);
+      await AsMeant.ask(r, line);
+      const ms = performance.now() - t0;
+      r.idle();
+      if (this.legs === was) { still.push(ms); this.still++; } else {
+        [...this.parts.values()].forEach((p, i) => { p.ms = had[i]!; });
+      }
+    }
+    return still;
+  }
+  private stepped(step: Fn, ...a: unknown[]): unknown { this.legs++; return step.apply(Travel, a); }
+  static async main(): Promise<number> {
+    const s = new StillTurns(), t = Travel as unknown as Record<'step', Fn>, step = t.step, all: number[] = [];
+    for (const spec of (process.env.PARTS ?? '').split(',').filter(Boolean)) { await s.wrap(spec); }
+    t.step = s.stepped.bind(s, step);
+    for (let w = 0; w < Number(process.env.WALKS ?? 3); w++) {
+      const still = await s.walk();
+      console.log(`walk ${w}: ${still.length} still turns, ${s.said(still)} ms`);
+      all.push(...still);
+    }
+    t.step = step;
+    console.log(`all: ${s.said(all)} mean ${(all.reduce((a, b) => a + b, 0) / all.length).toFixed(1)} ms`);
+    for (const [k, p] of s.parts) { console.log(`${k}: ${(p.ms / s.still).toFixed(2)} ms a still turn`); }
+    return 0;
+  }
+}
+
+if (import.meta.main) { process.exit(await StillTurns.main()); }
