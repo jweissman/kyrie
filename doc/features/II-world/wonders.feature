@@ -94,3 +94,16 @@ Feature: Wonders and traps
     How: acceptance: the golden walk earns a lens by a find within five minutes of play time, and the page draws
       it from then on, through saves
     When: M22-beta, Game
+
+  @OR-7400 @P2 @requirement
+  Scenario: A wonder whose gift is a lasting raise of a quality, or a granted passive, is drawn and gives it
+    Wanted: 21 Orsino wonders are never drawn because their effect is a lasting raise of a quality ("upgrade") and 2
+      because it is a granted passive (seeing_stone, life_tree, whispering_tree, soul_mirror, phoenix_heart,
+      starfall_crystal, storm_core…): 34 of 80 wonders unused (src/registry/orsino-world.ts:168,
+      RegionMarvels.wonders) | the content-wiring audit's ninth rank, 3 December
+      (doc/architecture/audits/content-wiring-2026-12-03.md)
+    Status: open (3 Dec)
+    How: a wonder's upgrade expressed as a perk granted at the wonder (Mercy's legendary and legend tiers, declared
+      and unused); a world act or effect that grants a perk; each wonder its met-line in scenes/wonders.json;
+      acceptance: RegionMarvels draws them, and a spec meets one and finds the perk held after, through a save
+    When: M22-beta, World

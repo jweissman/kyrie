@@ -1080,3 +1080,31 @@ Feature: Adventures and their endings
     Spec: test/features/world/the-room-in-the-barley.pin.test.ts
     In: the room in the barley
     Test: on s0, grows between the company's visits, and each return sees it grown
+
+  @OR-7401 @P2 @requirement
+  Scenario: The adventures census's curious company eats from its pack and buys what a province sells for its way
+    Wanted: The vanilla census never buys or eats: Muster's life starved at Day 6 13:46, about 18 h before
+      ending_turned (data/adventures/muster/gauntlet.kyr hunger, road.kyr cold); Woadsel's ridge needs a 1-coin rope
+      (woadsel/site.kyr, people.kyr) | the content-wiring audit's eighth rank, 3 December
+      (doc/architecture/audits/content-wiring-2026-12-03.md)
+    Status: open (3 Dec)
+    How: Curious eats from its pack when hungry and buys a provision or a tool the province sells, as the quantity
+      careful policy does (scripts/quantity/expeditions); acceptance: muster no longer starves in the census, and
+      woadsel's rope is bought
+    When: M22-beta, Instruments
+
+  @OR-7404 @P2 @requirement
+  Scenario: The adventures census waits out an adventure's own horizon once its province has nothing new
+    Wanted: Counted in a row as its words say (wiring-1203, Curious's Reach.still), "nothing new in 72 hours" still
+      stops the census's curious company short of endings that come with the days: goingbank (the Plait parts at
+      local day 4 06:00), weatherdrove (day ≥4), woadsel, skeel, hessel, quittance; re-run 3 December on 18 stalled
+      provinces after the reset, one mended (windfall, OR-7251), the rest still nothing new in 72 hours in a row, or
+      their steps | the content-wiring
+      audit's fifth rank, 3 December (doc/architecture/audits/content-wiring-2026-12-03.md)
+    Status: open (3 Dec)
+    How: when the province is exhausted, wait out to its horizon (local day 10, or until an ending is reached) rather
+      than 72 quiet hours, its steps counted apart from its waits (AdventureCensus.steps 240); acceptance: the time-
+      gated stalls (OR-7253, OR-7255, OR-7257, OR-7254, OR-7230, OR-7237) end in the census or are named true
+      defects
+    When: M22-beta, Instruments
+

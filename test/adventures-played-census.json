@@ -2,7 +2,7 @@
  "about": "The adventures played census's ratchet (test/support/adventure-census; test/adventures-played-census-1…4 play it, test/small/adventures-played-held reads it whole): of every province the first town leads to, how many a life led by its lead enters and how many it plays from the way in to one of its endings; each it does not end named with its row in doc/architecture/bugs.md and its stall as last read. The counts only rise: one mended comes off the list, and its count goes up.",
  "adventures": 58,
  "entered": 58,
- "ended": 23,
+ "ended": 24,
  "stalls": {
   "calamy": {
    "row": "OR-7250",
@@ -117,7 +117,7 @@
   "sennet": {
    "row": "OR-7227",
    "entered": true,
-   "stall": "the book closed at Day 2, 8:58 a.m. at lists"
+   "stall": "steps at servants_hall (Talk to Jem Tuttle | To the drawing room of Halyard House | Into the cellars of Halyard House by the cellar stair — push and pull at the cellar door)"
   },
   "skeel": {
    "row": "OR-7254",
@@ -137,17 +137,17 @@
   "tallow": {
    "row": "OR-7232",
    "entered": true,
-   "stall": "nothing new in 72 hours at road (To Swallet lane | To the way into Tallow Edge | a longsword: Set down here | chain mail: Set down here | a torch: Light)"
+   "stall": "steps at road (To Swallet lane | To the way into Tallow Edge | Lie back and watch the sky | a longsword: Set down here | chain mail: Set down here)"
   },
   "tessary": {
    "row": "OR-7227",
    "entered": true,
-   "stall": "the book closed at Day 2, 1:22 a.m. at plunge"
+   "stall": "steps at oath_court (Out to the Drowned Forum | Wenna: light a torch | Wenna: light a candle | a longsword: Set down here | chain mail: Set down here)"
   },
   "thrume": {
    "row": "OR-7234",
    "entered": true,
-   "stall": "nothing new in 72 hours at salt_road (To the market square | To the way into Thrume | Make camp and sleep | a longsword: Set down here | chain mail: Set down here)"
+   "stall": "steps at salt_road (To the market square | To the way into Thrume | Make camp for the night | a longsword: Set down here | chain mail: Set down here)"
   },
   "tolleth": {
    "row": "OR-7228",
@@ -158,11 +158,6 @@
    "row": "OR-7253",
    "entered": true,
    "stall": "nothing new in 72 hours at road (To the cistern square | To the way into the Sere country | Lie back and watch the sky | a longsword: Set down here | chain mail: Set down here)"
-  },
-  "windfall": {
-   "row": "OR-7251",
-   "entered": true,
-   "stall": "nothing new in 72 hours at road (To Hythe commons | To the way into the Saltings | a longsword: Set down here | chain mail: Set down here | a torch: Light)"
   },
   "winnard": {
    "row": "OR-7242",
