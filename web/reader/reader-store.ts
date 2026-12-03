@@ -1,6 +1,7 @@
 import { FictionalTime } from '../../src/campaign/fictional-time';
 import type { SaveSummary } from '../../src/creation/protocol';
 import { WorldVault } from './world-vault';
+import { Channel } from './channel';
 
 // A kept game: its state, and the world it was played in when that is kept apart from it (see KeptGame).
 // vaulted: the world is kept in IndexedDB by this key (see WorldVault), to be fetched when the game is taken up.
@@ -18,11 +19,11 @@ type Slot = 'a' | 'b';
 // the summary that names the slots in use is written last: a write that fails part-way (the browser's quota, reached
 // by a growing world) leaves the game as it was last kept, whole, and never a new world beside an old state.
 export class ReaderStore {
-  static readonly key = 'kyrie.mono.v1';
+  static readonly key = Channel.named('kyrie.mono.v1');
   // What the kept game says about itself, beside it, so the title page need not open it; and which slots it is in.
-  static readonly about = 'kyrie.mono.v1.summary';
+  static readonly about = `${ReaderStore.key}.summary`;
   // The world the kept game is played in: kept once, and again only when it changes.
-  static readonly world = 'kyrie.mono.world';
+  static readonly world = Channel.named('kyrie.mono.world');
   static read(): SavedGame | undefined {
     try {
       const about = localStorage.getItem(this.about);
@@ -127,7 +128,7 @@ export class ReaderStore {
     } catch { /* storage may be refused */ }
   }
   // The seeds of the worlds let go from here (New world), the latest last: a world let go is kept by its seed alone.
-  static readonly letGo = 'kyrie.mono.worlds';
+  static readonly letGo = Channel.named('kyrie.mono.worlds');
   static forget(seed: string) {
     try {
       const was = JSON.parse(localStorage.getItem(this.letGo) ?? '[]') as string[];

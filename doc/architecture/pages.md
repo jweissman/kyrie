@@ -16,6 +16,23 @@ Until 2026-10-22 every run failed at `bun install`: the `languages` package was 
 tests the workflow named no longer existed. Both are fixed, and the build was also reproduced from fresh clones of
 all three repositories. The first successful deploy was of 7c83327.
 
+## Two channels: the release and next
+
+The owner, 4 December: nothing is released unless beta's readiness reads at least 80 and the smoke passes, so that a
+red main or a page broken for a day never reaches the player. One site holds two channels:
+
+- **The root** is the release: the commit the `release` tag names, built as it was. Without a tag it is main, as before.
+- **/next/** is main at every deploy, for the lead, the builders and cold play.
+- **The promote job** runs after both smokes pass. It reads the readiness the tree holds (`bun scripts/health/page.ts
+  --gate 80`, from doc/architecture/health.json, written nightly). Where the gate passes, it moves `release` to the
+  commit and runs Pages again, which publishes it at the root. Where it does not, the root stays.
+- **Saves are kept apart** (web/reader/channel.ts): under /next/ every name the page keeps in the browser carries
+  `.next`, since there is no save-compatibility promise between versions. The parse cache is shared, keyed by what it
+  parsed.
+
+To hold the root at a release, tag it: `git tag release <sha> && git push origin refs/tags/release`. To release by
+hand, move the tag the same way and run Pages (`gh workflow run Pages --ref main`).
+
 ## Checked on the published site
 
 At iPad size (820×1180, touch, an iPad user agent) on 2026-10-22, against the deploy of 7c83327, and again against
