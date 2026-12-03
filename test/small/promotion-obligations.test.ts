@@ -1,0 +1,115 @@
+import { describe, expect, it } from 'bun:test';
+import { Promotion, type Candidate, type Situation } from '../../src/ui/promotion';
+import { FourWhys } from '../../src/ui/four-why';
+import { Keeper } from '../../src/ui/keeper';
+import type { Scene, SceneSubject } from '../../src/ui/scene';
+import type { Why } from '../../src/presentation/glance-types';
+
+// The four are filled by obligation before any score (the architecture review the owner adopted, 3 December; OR-7260):
+// whom the place is about, then what will not wait, then the aim's next step, then the best of what is marked, then
+// anything else; a duty the four cannot hold is said as a conflict, never buried; and the engine says why each row is
+// led or not (FourWhys). Each obligation proved on the fewest candidates that show it, at the pure seam
+// (Promotion.pick, the one every client's four come from: Glance, Offers); the shop itself is
+// test/small/trader-in-shop.
+const at: Situation = { threat: false, warned: false, dark: false, settled: true, open: false };
+let n = 0;
+const cand = (choice: string, kind: Candidate['kind'], whys: Why[], more: Partial<Candidate> = {}): Candidate =>
+  ({ choice, label: choice, kind, whys, order: n++, marks: [], ...more });
+const four = (cands: Candidate[], s = at) => Promotion.pick(cands, s).map(p => p.choice);
+// Four of the place's own, each worth a look (marked), and two needs (unmarked).
+const busy = () => [cand('notice', 'act', ['own'], { subject: 'notice' }), cand('dog', 'act', ['sign'], { subject: 'dog' }),
+  cand('bench', 'act', ['unlooked'], { subject: 'bench' }), cand('door', 'way', ['unvisited'], { exit: 'door' }),
+  cand('meal', 'eat', ['hungry']), cand('bed', 'camp', ['night'])];
+
+describe('the four, by obligation', () => {
+  it('hold whom the place is about, whose talk has no other reason, over what is merely worth a look', () => {
+    const keeper = cand('aldred#talk', 'talk', ['keeper'], { subject: 'aldred' });
+    expect(four(busy())).not.toContain('aldred#talk');
+    const led = four([...busy(), keeper]);
+    expect(led).toContain('aldred#talk');
+    expect(led.length).toBeLessThanOrEqual(4);
+  });
+  it('hold whom the place is about though the four were full before them, in place of a need', () => {
+    const full = [cand('rat/shoo', 'act', ['danger'], { subject: 'rat' }), cand('step', 'act', ['advance'], { subject: 'box' }),
+      cand('meal', 'eat', ['hungry']), cand('brother#talk', 'talk', ['kin'], { subject: 'brother' })];
+    const s = { ...at, threat: true };
+    expect(four(full, s).toSorted()).toEqual(['brother#talk', 'meal', 'rat/shoo', 'step']);
+    const led = four([...full, cand('aldred#talk', 'talk', ['keeper'], { subject: 'aldred' })], s);
+    expect(led.toSorted()).toEqual(['aldred#talk', 'brother#talk', 'rat/shoo', 'step']);
+  });
+  it('hold what will not wait, a danger, and the aim\'s step, before the place\'s own', () => {
+    const danger = cand('rat/shoo', 'act', ['danger'], { subject: 'rat' });
+    const step = cand('ask/key', 'act', ['advance'], { subject: 'clerk' });
+    const led = four([...busy(), danger, step], { ...at, threat: true });
+    expect(led).toEqual(expect.arrayContaining(['rat/shoo', 'ask/key']));
+  });
+  it('hold the aim\'s step though three urgent acts took the three places besides talk', () => {
+    const s = { ...at, threat: true }, urgent = [cand('a/shoo', 'act', ['danger'], { subject: 'a' }),
+      cand('b/shoo', 'act', ['danger'], { subject: 'b' }), cand('back', 'way', ['retreat'], { exit: 'back' })];
+    const named = cand('ledger', 'act', ['named'], { subject: 'ledger' }), life = cand('wat#talk', 'talk', ['life'], { subject: 'wat' });
+    const led = four([...urgent, named, life], s);
+    expect(led.toSorted()).toEqual(['a/shoo', 'b/shoo', 'back', 'ledger']);
+  });
+  it('hold a hurt seen to while someone of the company lies senseless, as urgent, over what is marked', () => {
+    const tend = cand('tend', 'tend', ['hurt']);
+    const marked = [cand('a', 'act', ['sign'], { subject: 'a' }), cand('b', 'act', ['unlooked'], { subject: 'b' }),
+      cand('c', 'act', ['own'], { subject: 'c' }), cand('d', 'act', ['wonder'], { subject: 'd' })];
+    expect(four([...marked, tend], { ...at, down: true })).toContain('tend');
+  });
+  it('hold the best marked act over a need with no mark (the owner, 1 December)', () => {
+    const needs = [cand('meal', 'eat', ['hungry']), cand('bed', 'camp', ['night']), cand('dry', 'rest', ['exposed'])];
+    const life = cand('wat#talk', 'talk', ['life'], { subject: 'wat' });
+    expect(four([...needs, life, cand('stone', 'act', ['sign'], { subject: 'stone' })])).toContain('stone');
+  });
+  it('report the duties four places cannot hold, and never give up one owed more for one owed less', () => {
+    const s = { ...at, threat: true };
+    const cands = [cand('a/shoo', 'act', ['danger'], { subject: 'a' }), cand('b/shoo', 'act', ['danger'], { subject: 'b' }),
+      cand('c/shoo', 'act', ['danger'], { subject: 'c' }), cand('step', 'act', ['advance'], { subject: 'clerk' }),
+      cand('keeper#talk', 'talk', ['keeper'], { subject: 'keeper' }), cand('stone', 'act', ['sign'], { subject: 'stone' })];
+    const led = Promotion.pick(cands, s);
+    expect(led.map(p => p.choice).toSorted()).toEqual(['a/shoo', 'b/shoo', 'c/shoo', 'keeper#talk']);
+    const why = FourWhys.of(cands, s, led);
+    expect(why.conflict?.map(c => [c.choice, c.duty])).toEqual([['step', 'purpose'], ['stone', 'opportunity']]);
+    expect(FourWhys.lines(why).filter(l => l.startsWith('!'))).toEqual([
+      '! step [purpose] owed a place and not led: the four held a/shoo (urgent), b/shoo (urgent), c/shoo (urgent), keeper#talk (keeper)',
+      '! stone [opportunity] owed a place and not led: the four held a/shoo (urgent), b/shoo (urgent), c/shoo (urgent), keeper#talk (keeper)']);
+  });
+  it('say of every row why it is led or not, and the led rows above it', () => {
+    const cands = [...busy(), cand('aldred#talk', 'talk', ['keeper'], { subject: 'aldred' }),
+      cand('spent#talk', 'talk', ['asked'], { subject: 'moll', spent: true }), cand('wait', 'wait', [])];
+    const led = Promotion.pick(cands, at), why = FourWhys.of(cands, at, led);
+    const row = (id: string) => why.rows.find(r => r.choice === id)!;
+    expect(row('aldred#talk')).toMatchObject({ led: true, duty: 'keeper', said: 'led: keeper' });
+    expect(row('spent#talk')).toMatchObject({ led: false, said: 'spent: nothing new to give for now' });
+    expect(row('wait')).toMatchObject({ led: false, duty: 'relevance', said: 'no reason to lead it here' });
+    const out = why.rows.filter(r => !r.led && r.why);
+    expect(out.length).toBeGreaterThan(0);
+    for (const r of out) { expect(r.over?.length).toBeGreaterThan(0); }
+    expect(why.conflict).toBeUndefined();
+  });
+});
+
+// Whom a place is about, read from what is had of them there (Choice.does), never from words or an author's priority.
+const person = (id: string, does: string[]): SceneSubject => ({ id, kind: 'person', name: id,
+  choices: [{ id: `${id}#talk`, label: `Talk to ${id}`, tone: 'person', opens: 'talk', does: 'talk_to',
+    children: does.map((d, i) => ({ id: `${id}/${i}`, label: d, tone: 'person', command: `${d}(${id})`, does: d })) }] });
+const scene = (...subjects: SceneSubject[]): Scene => ({ subjects, near: [], far: [], you: [] });
+const shop = { place: { id: 'shop', name: 'the shop', kind: 'room' } }, green = { place: { id: 'green', name: 'the green',
+  kind: 'room' }, quarters: [{ id: 'q', name: 'the green', heart: 'green', places: ['green', 'shop'], here: true }] };
+describe('whom a place is about', () => {
+  it('is the one who serves there: a seller, a host, a keeper of rites', () => {
+    expect(Keeper.of(scene(person('aldred', ['buy_item']), person('wat', [])), shop)).toBe('aldred');
+    expect(Keeper.of(scene(person('eogan', ['take_healing'])), shop)).toBe('eogan');
+  });
+  it('is no one under the open sky, on the heart of a quarter, nor where no one serves', () => {
+    expect(Keeper.of(scene(person('pedlar', ['buy_item'])), { place: { ...shop.place, open: true } })).toBeUndefined();
+    expect(Keeper.of(scene(person('tinker', ['buy_item'])), green)).toBeUndefined();
+    expect(Keeper.of(scene(person('tinker', ['buy_item'])), { ...green, place: shop.place })).toBe('tinker');
+    expect(Keeper.of(scene(person('wat', []), person('moll', [])), shop)).toBeUndefined();
+  });
+  it('of several who serve, the one who keeps the house (a bed, care, rites); else no one, never a guess', () => {
+    expect(Keeper.of(scene(person('pedlar', ['buy_item']), person('host', ['buy_item', 'take_lodging'])), shop))
+      .toBe('host');
+    expect(Keeper.of(scene(person('a', ['buy_item']), person('b', ['buy_item'])), shop)).toBeUndefined();
+  });
+});

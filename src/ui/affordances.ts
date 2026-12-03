@@ -3,7 +3,7 @@ import { ThreatBearing } from './threat-bearing';
 import { Attending } from './attention';
 import type { Choice } from './choice-list'; import { TalkFocus } from './talk-focus';
 import { AimRoute } from '../presentation/aim-route';
-import { Leaves } from './leaves';
+import { Leaves } from './leaves'; import { Keeper } from './keeper';
 import type { Candidate, Kind } from './promotion';
 import { Marks } from './marks';
 import { ChoicePrice } from './choice-price';
@@ -88,16 +88,17 @@ export class Affordances {
     // The way back is led from danger only: from the dark it had led straight back into the ossuary the company had
     // just left its raiser in, and the follower went to and fro between them a hundred and fifty times. In the dark,
     // light is led with (see Promotion's dark); with nothing to light, the way up or out, toward the light.
-    const back = losing || !!screen.warned;
     // In the dark, nothing gives light when no one can light one (see ChoiceList.lighting).
-    const lightless = !!screen.dark && !scene.you.some(c => this.kind(c, r) === 'light');
+    const back = losing || !!screen.warned, lightless = !!screen.dark && !scene.you.some(c => this.kind(c, r) === 'light');
     const threats = new Set(scene.subjects.filter(s => SceneModel.threat(s)).map(s => s.id));
-    return [...scene.subjects.flatMap(s => this.warning(this.subject(s, screen, r), s, screen)),
+    // Whom the place is about is led for that (see Keeper; OR-7260), their talk owed a place among the four.
+    return Keeper.led(scene, screen, [
+      ...scene.subjects.flatMap(s => this.warning(this.subject(s, screen, r), s, screen)),
       ...scene.subjects.flatMap(s => this.ending(s, r, threats)),
       ...[...scene.near, ...scene.far].flatMap(c => this.way(c, screen, { r, back, lightless })),
       ...this.around(screen, r), ...this.journeys(screen, r),
       ...scene.you.flatMap(c => this.yours(c, screen, { r, threat, lightless, threats }))]
-      .map((c, order, all) => ({ ...this.unled(c, all), order }));
+      .map((c, order, all) => ({ ...this.unled(c, all), order })));
   }
   // Where the aim's fight would end the one who goes alone and someone to take along is led from here (Outmatched's
   // help), the ways toward the fight lead no more, and stay plain rows (OR-412). So too where a ward is to be raised

@@ -20,7 +20,7 @@ const shop = `
   Goal false.`;
 
 describe('a trader in their own shop', () => {
-  it.failing('is among the shop\'s four', async () => {
+  it('is among the shop\'s four', async () => {
     const t = await Tiny.start(shop, { horizon: ['belongings', 'services'] });
     const four = t.glance.offer!.primary.map(o => o.command ?? o.choice);
     expect(four.some(c => /aldred/.test(c))).toBe(true);

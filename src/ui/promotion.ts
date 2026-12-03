@@ -1,9 +1,11 @@
-import type { Aspect, Facet, Lens, LensAct, Lensed, Mark, Promoted, Tier, Why } from '../presentation/glance-types';
+import type { Aspect, Facet, FourWhy, Lens, LensAct, Lensed, Mark, Promoted, Tier, Why } from '../presentation/glance-types';
 import type { Scene } from './scene';
 import type { Choice } from './choice-list';
 import { Attending } from './attention';
 import { Aspects } from '../presentation/aspects';
 import { Emphasis } from '../presentation/emphasis';
+import { Obligations, type Weighed } from './obligations';
+import { FourWhys } from './four-why';
 
 // What a choice is, as far as leading with it goes: talking to someone, an act on someone or something, an attack, a
 // way (a step across the open country apart), a journey about the town, lighting a light, waiting, studying (preparing
@@ -58,7 +60,7 @@ export interface Situation { threat: boolean; warned: boolean; dark: boolean; se
 // at most one for each subject
 // (a danger may take two and the way back), two ways, and one of the place's own acts. Pure and deterministic.
 // A candidate as it is weighed: every reason it is drawn by (all), those it may be led with for (whys), the best.
-interface Fit { c: Candidate; all: Why[]; whys: Why[]; best: Why }
+interface Fit { c: Candidate; all: Why[]; whys: Why[]; best: Why; marked: boolean }
 // What the four have taken so far: ways, the place's own acts, talks (plates), rows past one of a choice's ways
 // (extra), and places by subject.
 interface Taken { ways: number; own: number; plates: number; extra: number; by: Map<string, number> }
@@ -81,27 +83,33 @@ export class Promotion {
     // Whoever is spoken to leads after one who would come along, a payment, what was won (CL-49).
     talking: [3, -1.5], asked: [3, 3],
     unlooked: [3, 4], wonder: [3, 0],
+    // Whom the place is about: first of the place's, and kept among the four by obligation (see Obligations).
+    keeper: [3, -6],
     onward: [3, 5], out: [3, 5], leads: [3, 5], entry: [3, -4],
     unvisited: [4, 0], way: [4, 1], present: [4, 2],
   };
   static pick(cands: Candidate[], s: Situation): Promoted[] {
+    const fit = this.fits(cands, s), lone = new Set(fit.map(x => x.c.subject ?? x.c.choice)).size === 1;
+    const picked = this.obliged(this.marked(fit, s, lone), fit, s).map(x => this.promoted(x.c, x.best, x.all));
+    return this.continued(this.lit(picked.length ? picked : this.bare(cands), s));
+  }
+  // What may be led here, ranked.
+  private static fits(cands: Candidate[], s: Situation): Fit[] {
     // Someone perceived along a way is the places lens's to rank (Go…), not a reason to lead the place with going to
     // look (the scene's four keep what is here: the notice, the dog's sign); a town entered from its country keeps it.
     // But a way led with for another reason still bears whoever is perceived along it (the owner, 19 November: a way
     // led with in Explore, a companion there, and no companion on its row): all, the reasons it is drawn by.
     const eligible = cands.filter(c => !c.barred && !c.held && !c.spent).map(c => ({ c, all: this.allowed(c, s) }))
       .map(x => ({ ...x, whys: x.all.filter(w => w !== 'companion' || !this.way(x.c) || x.c.whys.includes('entry')) }))
-      .filter(x => x.whys.length).map(x => ({ ...x, best: this.best(x.whys) }));
+      .filter(x => x.whys.length).map(x => ({ ...x, best: this.best(x.whys) }))
+      .map(x => ({ ...x, marked: this.bears(x) }));
     // A risk of the place's own (skittles) is led with only when there is nothing else.
     const choices = new Set(eligible.map(x => x.c.choice));
     const fit = eligible.filter(x => !(x.c.own && x.c.risk && x.best === 'own' && choices.size > 1));
     // Of the place's own acts, its own (the notice of jobs on the well-post) before a thing's found in it (a forged
     // seal's receipt): the town's offer to everyone first (the integration of the adventure branch).
-    fit.sort((a, b) => this.ranked(a) - this.ranked(b) || Number(a.c.kind === 'attack') - Number(b.c.kind === 'attack')
-      || this.found(a) - this.found(b) || a.c.order - b.c.order);
-    const lone = new Set(fit.map(x => x.c.subject ?? x.c.choice)).size === 1;
-    const picked = this.marked(fit, s, lone).map(x => this.promoted(x.c, x.best, x.all));
-    return this.continued(this.lit(picked.length ? picked : this.bare(cands), s));
+    return fit.sort((a, b) => this.ranked(a) - this.ranked(b) || Number(a.c.kind === 'attack')
+      - Number(b.c.kind === 'attack') || this.found(a) - this.found(b) || a.c.order - b.c.order);
   }
   // Someone to talk to is led with as well, two at most, and they take none of the three places (after the notice at
   // Millholm the three job-givers had taken them all, and only the map was led: M19-24); four in all, never padded
@@ -109,21 +117,30 @@ export class Promotion {
   // And the aim's own next step, by type (see AimAdvances), has a place though the three are taken: at
   // Gefeohtgaet's door the hobs' two acts and the way back had filled them, the search under the door-stone the
   // dead man's map marks was only under `all`, and the gold went to the parley (M21's playability list, PL-19).
-  private static fill(fit: Fit[], s: Situation, lone: boolean): Fit[] {
+  // trace: why each row the four passed over was passed, by its choice, for the explanation (FourWhy).
+  private static fill(fit: Fit[], s: Situation, lone: boolean, trace?: Map<string, string>): Fit[] {
     const picked: Fit[] = [], taken: Taken = { ways: 0, own: 0, plates: 0, extra: 0, by: new Map<string, number>() };
     let stepped = false;
     for (const x of fit) {
-      if (picked.length >= this.all) { break; }
+      if (picked.length >= this.all) { this.skip(trace, x, 'the four were full'); continue; }
       const step = !stepped && x.whys.includes('advance');
       // The ways of one choice are led side by side, or none of them: one place of the three, a row each (OR-242).
       const ways = this.choice(x, fit, picked);
-      if (ways === null || (ways.length && !this.together(x, ways, picked, { taken, s, lone }))) { continue; }
+      if (ways === null || (ways.length && !this.together(x, ways, picked, { taken, s, lone }))) {
+        this.skip(trace, x, 'the ways of its choice could not all be led'); continue;
+      }
       if (ways.length) { continue; }
-      if (x.c.kind !== 'talk' && picked.length - taken.plates - taken.extra >= this.cap && !step) { continue; }
+      if (x.c.kind !== 'talk' && picked.length - taken.plates - taken.extra >= this.cap && !step) {
+        this.skip(trace, x, 'three besides talk were led'); continue;
+      }
       // Not the one spoken to, whose talk leads while it is had: Owain's word and the hand on the green had held both
       // plates, and the reeve's questions stood in the rest while she was spoken to (cold play 4, CL-49; MT-15).
-      if (x.c.kind === 'talk' && taken.plates >= 2 && x.best !== 'talking') { continue; }
-      if (!this.room(x, picked.map(p => p.c), { taken, s, lone })) { continue; }
+      if (x.c.kind === 'talk' && taken.plates >= 2 && x.best !== 'talking') {
+        this.skip(trace, x, 'two talks were led'); continue;
+      }
+      if (!this.room(x, picked.map(p => p.c), { taken, s, lone })) {
+        this.skip(trace, x, 'no room: one row a subject or a way, two ways, one of the place\'s own'); continue;
+      }
       if (x.c.kind === 'talk') { taken.plates++; }
       const subject = x.c.subject ?? x.c.choice;
       taken.by.set(subject, (taken.by.get(subject) ?? 0) + 1);
@@ -133,6 +150,9 @@ export class Promotion {
       picked.push(x);
     }
     return picked;
+  }
+  private static skip(trace: Map<string, string> | undefined, x: Fit, why: string): void {
+    if (trace && !trace.has(x.c.choice)) { trace.set(x.c.choice, why); }
   }
   // Of one of the ways of a choice, all of them, as eligible, in their order; none where it is no choice's (empty), and
   // null where they are not all to be had here, or are led already.
@@ -174,6 +194,26 @@ export class Promotion {
     // And among what is here to be done, the marked first; the urgent, the aim and need where they rank.
     return out.map((x, i) => ({ x, i })).sort((a, b) => this.weight(a.x) - this.weight(b.x) || a.i - b.i).map(o => o.x);
   }
+  // Then what is owed a place before any score (see Obligations): whom the place is about, what will not wait, the
+  // aim's step, the best of what is marked, each where the four had left it out, in place of a row owed less.
+  private static obliged(out: Fit[], fit: Fit[], s: Situation): Fit[] {
+    return Obligations.meet(out, fit, { all: this.all, down: !!s.down }).four.map((x, i) => ({ x, i }))
+      .sort((a, b) => this.weight(a.x) - this.weight(b.x) || a.i - b.i).map(o => o.x);
+  }
+  // Why the four are the four (FourWhys), and in lines, as the runner prints it.
+  static why(cands: Candidate[], s: Situation, four: Parameters<typeof FourWhys.of>[2]): FourWhy {
+    return FourWhys.of(cands, s, four);
+  }
+  static said(why: FourWhy): string[] { return FourWhys.lines(why); }
+  // Every candidate as the four weigh it (see FourWhy): the reasons it may be led with here, its best and its rank, and
+  // whether its row is marked; and why the fill passed over each it passed (before any marked act or duty moved it).
+  static weigh(cands: Candidate[], s: Situation): { weighed: Map<string, Weighed & { rank: number }>;
+    passed: Map<string, string> } {
+    const fit = this.fits(cands, s);
+    const passed = new Map<string, string>();
+    this.fill(fit, s, new Set(fit.map(x => x.c.subject ?? x.c.choice)).size === 1, passed);
+    return { weighed: new Map(fit.map(x => [x.c.choice, { ...x, rank: this.ranked(x) }])), passed };
+  }
   private static weight(x: Fit): number { return !this.opportunity(x) ? 0 : this.bears(x) ? 1 : 2; }
   // What is here to be done: below the urgent and the aim, and not whoever the company is speaking with, whose talk
   // leads while it is had (CL-49; the golden route's Gwil Pryce, his boats, the scratch full run of 20 November). The
@@ -181,11 +221,14 @@ export class Promotion {
   // action slots as a general matter"): an unmarked need gives its place to a marked act, and stays in reach under
   // More. The mage's cold walk had led "Tend Gesk" unmarked for its last twenty turns while the Hall's ways deeper
   // were left out (41 of the census walks' 119 resting pages left a mark out for a bare row, 25 of them a need).
-  private static opportunity(x: Fit): boolean { return this.tiers[x.best][0] >= 2 && x.best !== 'talking'; }
+  // Not whom the place is about, owed a place of its own (see Obligations).
+  private static opportunity(x: Fit): boolean {
+    return this.tiers[x.best][0] >= 2 && x.best !== 'talking' && x.best !== 'keeper';
+  }
   // Marked as its row will show it: by every reason it is drawn by (all), as promoted draws its aspects, so that a way
   // to a bed bearing who is perceived along it (kite's taproom at nightfall, companionship on its row) is not weighed
   // bare and given up for a padlock.
-  private static bears(x: Fit): boolean { return this.aspects(x.c, x.best, x.all).length > 0; }
+  private static bears(x: Pick<Fit, 'c' | 'best' | 'all'>): boolean { return this.aspects(x.c, x.best, x.all).length > 0; }
   private static borne(xs: Fit[]): number { return xs.filter(x => this.bears(x)).length; }
   // In the dark with an aim followed, the light is the aim's next step: nothing else can be done until it is made, and
   // the gold had gone out on every dark threshold the aim led over (the laboratory's blind walks: 89 turns of 2,520

@@ -89,7 +89,9 @@ export interface Said { turn: number; moment: 'arrive' | 'outcome' | 'inspect' |
   led?: string[];
   // Instruments (the experience measures): where the company stands, what the act just done changed beyond time and
   // position, and, come back where a bond was made or a fact learned, how much of it still holds.
-  at?: string; changed?: string[]; kept?: { held: number; of: number } }
+  at?: string; changed?: string[]; kept?: { held: number; of: number };
+  // Asked for ({"why": true}): why the four are the four, row by row, and every duty not met (FourWhys.lines).
+  why?: string[] }
 // What pulls once an aim is seen through (Succession): its words, and the act that takes it up, or the aim to follow.
 export interface Next { text: string; act?: string; label?: string; follow?: string }
 // An aim held, as the Notes list it: following one (as Follow this does) takes no time.
@@ -99,7 +101,7 @@ export interface Aim { id: string; text: string; story?: string; followed?: true
 // to follow (none, to follow none).
 // follow: an aim by its id, or by the number the scene says it by ("· follow 1": cold play 2, CL-11).
 export type Asked = { act: string } | { lens: Lens | 'journeys' | 'pack' } | { look: true } | { more: true }
-  | { follow: string | number | null };
+  | { follow: string | number | null } | { why: true };
 
 // A runner for agents playing blind (the owner, 14 November: TB-05): the terminal's own projection (the leaf, the
 // glance, the terminal's scene) as JSON lines, one per turn, and acts taken by their real ids. Nothing of the world is
@@ -321,6 +323,7 @@ export class Runner {
       return { turn: this.n, moment: 'fight', scene: { lines: this.fight.lines(), prose: [] }, offer: this.fight.offer() };
     }
     if ('look' in asked) { return this.said('look'); }
+    if ('why' in asked) { const why = this.glanced()?.why; return { ...this.said('look'), why: why ? Promotion.said(why) : [] }; }
     if ('lens' in asked) { return this.lensed(asked.lens); }
     if ('more' in asked) { return this.said(); }
     if ('follow' in asked) { return this.follow(asked.follow); }
