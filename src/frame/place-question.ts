@@ -21,10 +21,14 @@ import type { Owed } from '../presentation/speech-turns';
 // first page's); marks: each row's leaves (the four's as the glance leads them, every other as the scene's drawer
 // marks it, Something else… the fold of what is not in view); depths: each row's intent, title and why, by its id and
 // each of the four by its act's choice too (RowDepths, OR-2223), set as the question is asked (MenuTree.question).
+// others: what the question's other pages hold that does something by a command, in their order (PlaceQuestion.others),
+// which every client lists beside the page shown (the terminal's rest, the runner's) and none of its own.
 export interface PlaceAsked {
   rows: Choice[]; promoted: number; page: { at: number; of: number; top?: number }; marks: Record<string, Leaf[]>;
-  depths?: Record<string, Depth>;
+  depths?: Record<string, Depth>; others?: Elsewhere[];
 }
+// A row of another page of the question, as a client lists it: by its id, its words and its command.
+export interface Elsewhere { id: string; label: string; command: string }
 // A page of the question: its rows, the page Something else… (or Back) turns to, and its words.
 interface Page { rows: Choice[]; next: number; label: string }
 // A kind of row folded into pages of its own (OR-1495), named for what it holds.
@@ -103,8 +107,19 @@ export class PlaceQuestion {
       .flatMap(c => marks[c.id] ?? this.marks(menu, [c])[c.id] ?? []);
     return { rows: [...shown.rows, more], promoted: n ? 0 : at.four.length,
       page: { at: n, of: pages.length, top: 1 + top.length },
-      marks: { ...marks, [more.id]: n > top.length ? [] : hidden } };
+      marks: { ...marks, [more.id]: n > top.length ? [] : hidden }, others: this.elsewhere(pages, n) };
   }
+  // The rows the other pages hold that do something by a command (not a page turned, not the company's own page), each
+  // once, in the pages' order: the waits and the ways a page after the four holds had been the page's alone, the
+  // terminal listing only the page shown (the focus-parity baseline's "place row page, not terminal", 4 December).
+  private static elsewhere(pages: Page[], n: number): Elsewhere[] {
+    const on = new Set(pages[n]!.rows.map(c => c.id)), seen = new Set<string>();
+    return pages.filter((_, i) => i !== n).flatMap(p => p.rows).flatMap(c => !c.command || on.has(c.id)
+      || /^(focus|view):/.test(c.command) || seen.has(c.command) || !seen.add(c.command) ? []
+      : [{ id: c.id, label: c.label, command: c.command }]);
+  }
+  // What a client lists beside the page shown (PlaceAsked.others), none where the question is one page.
+  static others(place: PlaceAsked): Elsewhere[] { return place.others ?? []; }
   // The rest by reason, then by kind: the first pages' rows (each kind of two or more its one row), the kinds folded,
   // and the page each kind's own pages begin at.
   // bumped: one of the four put off to the next page (a speaker's rest asked for among them), at its head.

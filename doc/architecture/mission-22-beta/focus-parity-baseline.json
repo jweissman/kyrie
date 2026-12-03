@@ -1,11 +1,3 @@
 {
- "apart": [
-  "place row page, not terminal: go(region__s1_approach_way,region__s1_green)",
-  "place row page, not terminal: wait",
-  "place row page, not terminal: wait_for_dark",
-  "place row page, not terminal: wait_hour",
-  "place row page, not terminal: wait_watch",
-  "place row runner only: light_item(region__party_1__candle)",
-  "place row runner only: light_item(region__party_1__torch)"
- ]
+ "apart": []
 }

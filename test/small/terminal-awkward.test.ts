@@ -62,7 +62,11 @@ describe('the terminal\'s human mode, in the awkward world', () => {
     const k = await Keyed.play(t.session, ['down', 'down', 'down', 'return', 'down', 'left']);
     expect(k.frames[0]!.menu.rows.map(r => r.id)).toEqual(four);
     expect(k.frames[0]!.lines).toContain(`   ${k.frames[0]!.menu.rest!.length} more`);
-    expect(k.frames[0]!.menu.rest!.length).toBeGreaterThan(10);
+    // More holds what the place's question holds on its other pages (PlaceQuestion.others), as the page reaches it by
+    // Something else… and the runner lists it, not every legal act (typed by `all`): the terminal's More had held every
+    // one, the gear's uses and the journeys among them, which the place's question does not (the focus-parity
+    // baseline, 4 December).
+    expect(k.frames[0]!.menu.rest!.length).toBeGreaterThan(4);
     // Unfolded on More, the focus on the first of the rest; folded, on More again.
     expect(k.frames[3]!.focused).toBe(TerminalPicker.more);
     // The rest by kind of act, each kind folded: the focus on the first kind's own row.
