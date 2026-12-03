@@ -56,13 +56,5 @@
         "buys": []
       }
     }
-  },
-  "innStock": {
-    "discriminator": "size",
-    "groups": {
-      "town": { "price": 2, "stock": 8 },
-      "village": { "price": 2, "stock": 5 },
-      "hamlet": { "price": 3, "stock": 3 }
-    }
   }
 }

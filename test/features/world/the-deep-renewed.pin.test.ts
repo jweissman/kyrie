@@ -14,7 +14,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // The deep renewed (OR-1622): a level emptied is not emptied for good. Bands wait beyond the workings one after
 // another; the first moves into a room the company emptied, the first dawn after it is gone off the level, and once
 // it is killed the next comes, a rank stronger, into the room where it fell. Each brings what such dwellers carry,
-// rolled on Deem's `carried` template by their kind and the level (DeepCarried), set down where they fall: a return
+// rolled on Deem's `possessions` template by their kind and the level (DeepCarried), set down where they fall: a return
 // finds danger and reward both.
 const room = (id: string): DeepRoom => ({ id, level: 0, role: id, x: 0, y: 0, name: id, scene: '', lit: true });
 const top = [room('mouth'), room('hall')];

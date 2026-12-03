@@ -4,6 +4,7 @@ import { GenerationSetting } from '../generation-setting';
 import type { Atlas } from './land/atlas';
 import type { Seat as Seated } from './land/settling';
 import type { Region, Settlement } from './region-writer';
+import { RegionKey } from './region-key';
 import { StrategicAtlas } from './strategic-atlas';
 
 // Where a region's people live and what they live by: a settlement on each seat its atlas found (the first the
@@ -18,6 +19,12 @@ export class Livelihoods {
       return { ...drawn, id: `s${i + 1}`, size: seat.size, cell: seat.cell, ...this.livelihood(region, seat, { drawn, used }) };
     });
     return { ...region, atlas, settlements };
+  }
+  // What an inn can spare, by the settlement's size: Deem's innStock template, drawn by the settlement's own key, so
+  // that what it draws can vary by place without moving any other draw.
+  static larder(s: Settlement, region: Region): { price: number; stock: number } {
+    return new Content(RandomStreams.key(RegionKey.of(region), 'innStock', s.id)).generate('innStock', { size: s.size }) as
+      unknown as { price: number; stock: number };
   }
   // What a settlement lives by, from what lies around it: the sea, a fen, the fells, woods, moor or fields.
   static readonly livelihoods: Record<string, Partial<Record<Seated['lie'][number], string>>> = {
