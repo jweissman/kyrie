@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 617 pins (584 met, 2 missing, 31 unwritten; 65 experience pins in 6 families); 1056 live rows, 330 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 618 pins (585 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1056 live rows, 330 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -803,6 +803,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ under the ground has no sky
   - ✓ leaves the world as the wait told hour by hour does, every hour, and tells the same
   - ✓ narrates its last hour, and only the hours between are left untold
+  - ✓ pages the hour the book closes in, as a wait told hour by hour pages it
   - requirement BO-11 P1: Wonders still not found in play: no rumour of a wonder in the first town; deep sites' wonders…
 
 ### Things and their properties
