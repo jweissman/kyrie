@@ -29,7 +29,7 @@ const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading:
   party: [Creation.protagonist('human', 'flow', names)] };
 const app = (state: Record<string, unknown>) => ({ state: { options: { size: 'usual', rolls: 'shown' }, ...state },
   props: { query: new URLSearchParams() }, opening: { way: () => undefined, kept: () => kept, beginAs: () => undefined,
-    where: () => ({ kept: kept.seed }), apart: () => true } }) as unknown as ReaderApp;
+    where: () => ({ kept: kept.seed }), apart: () => true, origin: () => state.origin as string | undefined } }) as unknown as ReaderApp;
 const rows = (html: string) => [...html.matchAll(/data-action="([\w-]+)"/g)].map(m => m[1]);
 describe('Interface › The beginning says how to go on', () => {
   it('asks every page of the beginning with a row, or says that it waits', () => {
