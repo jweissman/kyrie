@@ -13,9 +13,10 @@ import { SpeechProse, type SpeechRule } from '../../src/presentation/speech-pros
 // template's lines for the generator (">>"), the undertown's notices and the woods' spoken directions, so their words
 // were speech it could not see; read (SpeechCorpus.told), the corpus's clusters were 1436 (1434), its overused words
 // 8765 (8755) and its run-ons 3375 (3374), and the first hour's clusters 103 (101) and run-ons 64 (63).
+// Then lowered as the first deep's three approaches said their way in fewer words (overused 8762, first hour 506).
 const held: { corpus: SpeechCount; firstHour: SpeechCount } = {
-  corpus: { cluster: 1436, overused: 8765, 'run-on': 3375, list: 1337, clutter: 930 },
-  firstHour: { cluster: 103, overused: 516, 'run-on': 64, list: 29, clutter: 22 },
+  corpus: { cluster: 1436, overused: 8762, 'run-on': 3375, list: 1337, clutter: 930 },
+  firstHour: { cluster: 103, overused: 506, 'run-on': 64, list: 29, clutter: 22 },
 };
 const lines = SpeechCorpus.lines(), overused = SpeechLint.overused(lines);
 const faults = SpeechLint.faults(lines, overused);

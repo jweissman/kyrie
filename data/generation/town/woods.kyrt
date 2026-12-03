@@ -200,11 +200,11 @@
 // shrine-keeper draws on the brothers' letter ({route}), and which room of the woods the deep's second door is off
 // ({from}: the `top` group).
 --- approach ride
->> lie: up the old ride
->> advice: Go up by the field path and keep to the old ride
->> keep: keep to the ride
+>> lie: up the ride
+>> advice: Go up by the field path and stay on the ride
+>> keep: stay on the ride
 >> slope: The slope goes up to them where the beeches start.
->> route: the old ride, then the slope up to the fallen stones where the beeches start
+>> route: the ride, then the slope up to the stones where the beeches start
 >> from: burners
 >> topx: 2
 >> topy: 0
@@ -219,10 +219,10 @@
   Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_into). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_slope).
 --- approach burners
 >> lie: past the charcoal-burners' clearing
->> advice: Go up the old ride to the burners' clearing
->> keep: keep to the ride as far as the burners' clearing
+>> advice: Go up the ride to the burners' clearing
+>> keep: stay on the ride as far as the burners' clearing
 >> slope: A deer-path goes up to them from the clearing, into the beeches.
->> route: the old ride to the burners' clearing, then the deer-path up to the fallen stones under the beeches
+>> route: the ride to the burners' clearing, then the deer-path up into the beeches
 >> from: ride
 >> topx: 1
 >> topy: 0
@@ -236,10 +236,10 @@
   Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_burnway). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_beeches).
 --- approach hollow
 >> lie: at the head of the hollow way
->> advice: Go up the hollow way from the edge of the woods
->> keep: take the hollow way from the edge of the woods
+>> advice: Go up the hollow way past the last field
+>> keep: take the hollow way
 >> slope: It goes straight up to them, between its banks.
->> route: the hollow way from the edge of the woods, straight up between its banks to the fallen stones
+>> route: the hollow way, straight up between its banks
 >> from: ride
 >> topx: 1
 >> topy: 0
