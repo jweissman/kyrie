@@ -1,0 +1,245 @@
+{
+ "personaValue": {
+  "discriminator": "kind",
+  "groups": {
+   "any": [
+    {
+     "__weight": 2,
+     "__value": 1
+    },
+    {
+     "__weight": 49,
+     "__value": 2
+    },
+    {
+     "__weight": 49,
+     "__value": 3
+    },
+    {
+     "__weight": 49,
+     "__value": 4
+    },
+    {
+     "__weight": 49,
+     "__value": 5
+    },
+    {
+     "__weight": 2,
+     "__value": 6
+    }
+   ]
+  }
+ },
+ "personaTier": {
+  "discriminator": "value",
+  "groups": {
+   "1": 0,
+   "2": 1,
+   "3": 1,
+   "4": 2,
+   "5": 2,
+   "6": 3
+  }
+ },
+ "personaWords": {
+  "discriminator": "attribute",
+  "groups": {
+   "verve": [
+    "languorous",
+    "vigorous",
+    "impetuous",
+    "ferocious"
+   ],
+   "brawn": [
+    "weak",
+    "robust",
+    "mighty",
+    "indomitable"
+   ],
+   "cunning": [
+    "foolish",
+    "sly",
+    "crafty",
+    "manipulative"
+   ],
+   "agility": [
+    "clumsy",
+    "nimble",
+    "spry",
+    "balletic"
+   ],
+   "guile": [
+    "transparent",
+    "convincing",
+    "beguiling",
+    "insidious"
+   ],
+   "vigor": [
+    "dying",
+    "unwell",
+    "flourishing",
+    "triumphant"
+   ],
+   "wealth": [
+    "impoverished",
+    "well-off",
+    "luxuriant",
+    "decadent"
+   ],
+   "sophistication": [
+    "unpretentious",
+    "savvy",
+    "urbane",
+    "sleek"
+   ],
+   "sway": [
+    "inconsequential",
+    "marginal",
+    "influential",
+    "sovereign"
+   ],
+   "worldliness": [
+    "clueless",
+    "well-informed",
+    "wise",
+    "prescient"
+   ],
+   "acuity": [
+    "dense",
+    "intuitive",
+    "incisive",
+    "brilliant"
+   ],
+   "gravity": [
+    "superficial",
+    "substantial",
+    "profound",
+    "inscrutable"
+   ],
+   "education": [
+    "unlettered",
+    "literate",
+    "tutored",
+    "well-read"
+   ],
+   "disposition": [
+    "dismal",
+    "hopeful",
+    "propitious",
+    "roseate"
+   ],
+   "valor": [
+    "timid",
+    "bold",
+    "courageous",
+    "fearless"
+   ],
+   "presence": [
+    "bland",
+    "charismatic",
+    "captivating",
+    "magnetic"
+   ],
+   "wit": [
+    "grim",
+    "droll",
+    "sardonic",
+    "acerbic"
+   ],
+   "empathy": [
+    "sadistic",
+    "generous",
+    "benevolent",
+    "selfless"
+   ],
+   "integrity": [
+    "uncertain",
+    "sound",
+    "solid",
+    "incorruptible"
+   ],
+   "beauty": [
+    "ugly",
+    "fair",
+    "radiant",
+    "resplendent"
+   ],
+   "warmth": [
+    "repulsive",
+    "inoffensive",
+    "affable",
+    "likeable"
+   ],
+   "resolve": [
+    "vacillating",
+    "steadfast",
+    "intrepid",
+    "relentless"
+   ],
+   "philosophy": [
+    "naive",
+    "narrow",
+    "contemplative",
+    "enlightened"
+   ],
+   "faith": [
+    "materialistic",
+    "spiritual",
+    "devout",
+    "militant"
+   ],
+   "demeanor": [
+    "arrogant",
+    "proud",
+    "humble",
+    "serene"
+   ],
+   "justice": [
+    "arbitrary",
+    "severe",
+    "harsh",
+    "firm"
+   ]
+  }
+ },
+ "personaTemperament": {
+  "discriminator": "kind",
+  "groups": {
+   "any": [
+    "guardian",
+    "artisan",
+    "rational",
+    "idealist"
+   ]
+  }
+ },
+ "personaRole": {
+  "discriminator": "temperament",
+  "groups": {
+   "idealist": [
+    "champion",
+    "healer",
+    "teacher",
+    "counselor"
+   ],
+   "rational": [
+    "inventor",
+    "architect",
+    "fieldmarshal",
+    "mastermind"
+   ],
+   "artisan": [
+    "performer",
+    "composer",
+    "persuader",
+    "crafter"
+   ],
+   "guardian": [
+    "provider",
+    "protector",
+    "supervisor",
+    "inspector"
+   ]
+  }
+ }
+}
