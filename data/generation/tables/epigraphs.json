@@ -1,6 +1,6 @@
 {
- "about": "Epigraphs for the character sheet, by the calling or the background they suit (the owner, 4 December: \"flavor text on the character sheet if you have a certain profession\"). Public-domain translations: Butler's Odyssey, the King James Version, Elwes's Spinoza, Bostock and Riley's Pliny. A line marked held is not shown until its translation's licence is checked (the repository is public).",
  "epigraph": {
+  "about": "Epigraphs for the character sheet, by the calling or the background they suit (the owner, 4 December: \"flavor text on the character sheet if you have a certain profession\"). Public-domain translations: Butler's Odyssey, the King James Version, Elwes's Spinoza, Bostock and Riley's Pliny. A line marked held is not shown until its translation's licence is checked (the repository is public).",
   "discriminator": "id",
   "groups": {
    "people": [
@@ -254,6 +254,7 @@
   }
  },
  "epigraphFor": {
+  "about": "The epigraphs that suit each calling and background kind (data/catalog/classes.json, backgrounds.json), a held line never among them.",
   "discriminator": "fit",
   "groups": {
    "acolyte": [
