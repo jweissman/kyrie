@@ -14,19 +14,14 @@
   Place {t}_wood_ride "the old ride" is room within {t}_wood at 1, 1 outdoors.
   Place {t}_wood_burners "the charcoal-burners' clearing" is room within {t}_wood at 2, 1 outdoors.
   Place {t}_wood_wallow "the boar's wallow" is room within {t}_wood at 0, 1 outdoors.
-  Place {t}_wood_stones "the fallen stones under the beeches" is room within {t}_wood at 1, 0 outdoors.
   Passage {t}_wood_path "the path up into the old woods" is path between {t}_green and {t}_wood_edge taking 15 minutes.
   Passage {t}_wood_into "the old ride under the trees" is path between {t}_wood_edge and {t}_wood_ride taking 30 minutes.
   Passage {t}_wood_burnway "the burners' track" is path between {t}_wood_ride and {t}_wood_burners taking 20 minutes.
   Passage {t}_wood_runs "the boar-runs through the holly" is path between {t}_wood_ride and {t}_wood_wallow taking 30 minutes hidden until {t}_wood_tracks.
-  Passage {t}_wood_beeches "the deer-path up under the beeches" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
-  Passage {t}_wood_slope "the slope up to the stones" is path between {t}_wood_ride and {t}_wood_stones taking 30 minutes.
   Passage {t}_wood_down "the dark slot between the fallen stones" is stair between {t}_wood_stones and {w} hidden until {t}_wood_door.
   Observe {t}_wood_edge_scene at {t}_wood_edge as fixture when not dark() "Oak and holly come down to the last field of {town}. A track goes in under the trees, once a cart's width, now a walker's.".
   Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The trees are a black wall above the field. The track under them is lost without a light.".
   Observe {t}_wood_ride_scene at {t}_wood_ride as fixture when not dark() "The old ride runs straight between the oaks, grassed over, holly closing in on both sides.".
-  // The stones are in sight from the ride by day: grey shapes up the slope under the beeches, a deer-path going up.
-  Observe {t}_wood_ride_stones at {t}_wood_ride as fixture when not dark() "Up the slope ahead the oaks give way to beeches. Grey stones lie in a broken row among them." teaches {t}_wood_stones_known.
   Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "Under the trees the dark is complete. A heavy beast moves off through the holly, unhurried.".
   Observe {t}_wood_ride_mist at {t}_wood_ride as ambience when hour(clock) >= 5 and hour(clock) < 7 "Knee-deep mist lies in the ride. Three deer stand in it, watch you, and are gone.".
   Observe {t}_wood_ride_tracks at {t}_wood_ride as sign noticed by woodcraft when not knows(party, {t}_wood_tracks) "Where the ride is wet, cloven feet bigger than a pig's have churned the ground. A hip-high run, rubbed with mud and bristle, goes off through the holly." teaches {t}_wood_tracks.
@@ -37,7 +32,7 @@
   // Told only to a keen eye (OR-4912): noticed against a difficulty by the company's watch, and sure where it beats it well.
   Observe {t}_wood_wallow_bristles at {t}_wood_wallow as sign against dc_fair when true "Black bristles hang in the alder bark at waist height. The boar is big.".
   Observe {t}_wood_wallow_bed at {t}_wood_wallow as sign against dc_hard when true "Bracken lies pressed flat under the far alders, a bed the boar keeps by day.".
-  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "Under the beeches the ground rises to a long mound. Great mossy stones lie fallen along it, set in a row once by {old}. Between two of them, steps of dressed stone go down into the dark. Cold air comes up them." teaches {t}_wood_door.
+  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} Between two of them, steps of dressed stone go down into the dark. Cold air comes up them." teaches {t}_wood_door.
   Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "On one fallen stone beside the steps, {old} cut a mark: a door, drawn shut." teaches {t}_wood_mark.
   Entity {t}_wood_mark: fact "On a fallen stone beside the steps, {old} cut a door drawn shut.".
   // The door-stone, the woods' one marvel (OR-1506: the Atlas's violet met above ground, where the first hour had met
@@ -54,17 +49,6 @@
   Item {t}_wood_lamp "a burner's old lamp" is lantern at {t}_wood_burners hidden until {t}_wood_hut.
   // The oil the finding says is in it is there to burn (OR-685).
   Item {t}_wood_oil "the burner's lamp-oil, in a stoppered flask" is lamp_oil at {t}_wood_burners hidden until {t}_wood_hut.
-  Discovery {t}_wood_stones_known "The old stones lie under the beeches, up the slope from the old ride.".
-  // Known, it says the way as it is walked: into the woods by the old ride, and up the slope to the stones (OR-1972: a
-  // life told of the stones in the town, by the shrine-keeper or a letter, had no way there it knew of, and nothing in
-  // the town was gold toward them).
-  Initially Assert leadsTo({t}_wood_stones_known, {t}_wood_stones).
-  // And the field path up from the town's heart, as the shrine-keeper draws it and the woods' dealer says it ("Go up by
-  // the field path"): told only from the woods' edge on, a life told of the stones anywhere in the town but its heart
-  // had no way there it knew of, and nothing gold led on (OR-2036, the Atlas census: the brothers' errand followed at
-  // the shrine; the lost sister, followed on the road in).
-  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path).
-  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_into). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_slope).
   Discovery {t}_wood_hut "A lamp lies under the turf bench in the burners' hut. Scratched in the bench above it is a door drawn shut." {
     Found by searching {t}_wood_burners "Under the turf bench in the hut is a lamp with oil still in it. Scratched into the bench above it are a row of standing stones and a mark like a shut door.".
   }
@@ -84,7 +68,7 @@
   Observe {t}_wood_above at {t}_green as fixture when true "Above the last field the old woods come down, dark under the hill." teaches {t}_wood_seen.
   // Asked, the one who buys what the woods give asks back, and tells what they know of the woods.
   Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about the old woods" when knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge) once {
-    Says "'Go up by the field path and keep to the old ride,' says {{dealer}}. 'Bring back woundwort: there's a price for it here. Keep out of the holly, where a boar has had two dogs this year.'".
+    Says "'{advice},' says {{dealer}}. 'Bring back woundwort: there's a price for it here. Keep out of the holly, where a boar has had two dogs this year.'".
     On discuss { Assert knows(actor, {t}_wood_stones_known). }
   }
   // The one who buys what the woods give asks the company in turn (OR-850; packages/kyr-lang/src/put-questions.ts):
@@ -100,7 +84,7 @@
     On discuss { Assert knows(actor, {t}_wood_wort). }
   }
   Topic {t}_wood_why_stones with {dealer} "Say you are going up to the old stones" answering {t}_wood_why when true {
-    Says "'Then keep to the ride,' says {{dealer}}. 'The slope goes up to them where the beeches start. Go to the shrine first: {{t}_priest} knows what is under the stones.'".
+    Says "'Then {keep},' says {{dealer}}. '{slope} Go to the shrine first: {{t}_priest} knows what is under the stones.'".
     On discuss { Assert knows(actor, {t}_wood_stones_known). }
   }
   Action {t}_wood_why_lie(actor: group, site: place) "Say you are only passing through" {
@@ -111,7 +95,7 @@
     On success { Assert knows(actor, {t}_wood_tracks). }
     On failure { Assert knows(actor, {t}_wood_stones_known). }
     Result "'Then keep out of the holly,' says {{dealer}}. 'A boar has had two dogs in it this year. Where the ground is churned, that's its run.'".
-    Otherwise "'Passing through,' says {{dealer}}, and laughs. 'You've the stones in your face. The slope goes up to them where the beeches start. See the shrine first.'".
+    Otherwise "'Passing through,' says {{dealer}}, and laughs. 'You've the stones in your face. {slope} See the shrine first.'".
   }
   Topic {t}_wood_plant with {dealer} "{{dealer}} asks about the herbs you carry" when addressed({dealer}, actor) and holding(actor, herbs) and {t}_wood_met(actor) once {
     Says "{{dealer}} has seen the green in your pack. 'Show me that. Do you know what you've got there?'".
@@ -169,7 +153,7 @@
   // and once it is known, down it. The shrine-keeper's question (what is cut on them) is answered on the way or not at
   // all: it tells what is under them (the place's name, which the herb-wife's old sayings and the shrine-keeper's own
   // grief about the king's door are asked by), not the way down, which no one needs telling once they stand there.
-  Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie up the old ride, under the beeches. Nobody in {town} goes there.".
+  Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, under the beeches. Nobody in {town} goes there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} asks what the old ones cut on the fallen stones.".
   Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones in the old woods a stair goes down into the dark. Take more light than you think you need.".
   // The woods go on without the company (OR-641), by the world's own clock: woundwort grows back on the ride a few
@@ -208,6 +192,85 @@
     deep bound to {w}.
     buyer bound to {dealer}.
   }
+// The way up to the stones, drawn for each world (FirstDeep.approach, OR-7353: every seed had gone up the same old
+// ride to the same slope). Each option places the stones and the ways up to them; says how the stones are first seen,
+// and, known, the way as it is walked (OR-1972: a life told of the stones in the town had no way there it knew of; and
+// the field path up from the town's heart, OR-2036, told from the woods' edge on); and lines said of it for the
+// generator (">>"): where the stones lie ({lie}), the herb-wife's word ({advice}, {keep}, {slope}), the way the
+// shrine-keeper draws on the brothers' letter ({route}), and which room of the woods the deep's second door is off
+// ({from}: the `top` group).
+--- approach ride
+>> lie: up the old ride
+>> advice: Go up by the field path and keep to the old ride
+>> keep: keep to the ride
+>> slope: The slope goes up to them where the beeches start.
+>> route: the old ride, then the slope up to the fallen stones where the beeches start
+>> from: burners
+>> topx: 2
+>> topy: 0
+  Place {t}_wood_stones "the fallen stones under the beeches" is room within {t}_wood at 1, 0 outdoors.
+  Passage {t}_wood_beeches "the deer-path up under the beeches" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
+  Passage {t}_wood_slope "the slope up to the stones" is path between {t}_wood_ride and {t}_wood_stones taking 30 minutes.
+  // The stones are in sight from the ride by day: grey shapes up the slope under the beeches, a deer-path going up.
+  Observe {t}_wood_ride_stones at {t}_wood_ride as fixture when not dark() "Up the slope ahead the oaks give way to beeches. Grey stones lie in a broken row among them." teaches {t}_wood_stones_known.
+  Discovery {t}_wood_stones_known "The old stones lie under the beeches, up the slope from the old ride.".
+  Initially Assert leadsTo({t}_wood_stones_known, {t}_wood_stones).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_into). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_slope).
+--- approach burners
+>> lie: past the charcoal-burners' clearing
+>> advice: Go up by the field path and the old ride to the burners' clearing
+>> keep: keep to the ride as far as the burners' clearing
+>> slope: A deer-path goes up to them from the clearing, into the beeches.
+>> route: the old ride to the burners' clearing, then the deer-path up to the fallen stones under the beeches
+>> from: ride
+>> topx: 1
+>> topy: 0
+  Place {t}_wood_stones "the fallen stones under the beeches" is room within {t}_wood at 2, 0 outdoors.
+  Passage {t}_wood_beeches "the deer-path up under the beeches" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
+  // The stones are in sight from the burners' clearing by day, up the deer-path; from the ride the holly hides them.
+  Observe {t}_wood_burners_stones at {t}_wood_burners as fixture when not dark() "Past the cold hearths a deer-path climbs into beeches. Grey stones lie in a broken row up there among them." teaches {t}_wood_stones_known.
+  Discovery {t}_wood_stones_known "The old stones lie under the beeches, up the deer-path from the charcoal-burners' clearing.".
+  Initially Assert leadsTo({t}_wood_stones_known, {t}_wood_stones).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_into).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_burnway). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_beeches).
+--- approach hollow
+>> lie: at the head of the hollow way
+>> advice: Go up by the field path and take the hollow way from the edge of the woods
+>> keep: take the hollow way from the edge of the woods
+>> slope: It goes straight up to them, between its banks.
+>> route: the hollow way from the edge of the woods, straight up between its banks to the fallen stones
+>> from: ride
+>> topx: 1
+>> topy: 0
+  Place {t}_wood_stones "the fallen stones under the beeches" is room within {t}_wood at 0, 2 outdoors.
+  Passage {t}_wood_hollow "the hollow way up under the beeches" is path between {t}_wood_edge and {t}_wood_stones taking 40 minutes.
+  // The hollow way is in sight from the woods' edge by day, and the stones at its head; nothing of them from the ride.
+  Observe {t}_wood_edge_stones at {t}_wood_edge as fixture when not dark() "A hollow way goes off up the hill, sunk deep between banks of beech roots. At its head grey stones lie in a broken row." teaches {t}_wood_stones_known.
+  Discovery {t}_wood_stones_known "The old stones lie under the beeches, at the head of the hollow way from the edge of the woods.".
+  Initially Assert leadsTo({t}_wood_stones_known, {t}_wood_stones).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_hollow).
+// The deep's second door: its vent's head in the woods ({vent}, the room of its first level the vent is; DeepMechanisms),
+// off the room of the woods the approach names, out of sight until it is known or noticed by one who reads the woods.
+// The lost sister went in by it (ReferenceOrigins: her letter tells it), not down the stair the dead man's map marks; a
+// company that comes up the vent from below knows it then. Its words are the deep's (DeepPurpose.woods): {top} its
+// name, {topscene}, {topsign}, {topknown}, {slip} the way down it. Written only where the deep has a vent.
+--- top
+  Place {t}_wood_top "{top}" is room within {t}_wood at {topx}, {topy} outdoors.
+  Passage {t}_wood_topway "a deer-track through the bracken" is path between {t}_wood_{from} and {t}_wood_top taking 20 minutes hidden until {t}_wood_top_known.
+  Passage {t}_wood_slip "{slip}" is climb between {t}_wood_top and {vent} taking 6 minutes.
+  Observe {t}_wood_top_scene at {t}_wood_top as fixture when true "{topscene}".
+  Observe {t}_wood_top_sign at {t}_wood_{from} as sign noticed by woodcraft when not knows(party, {t}_wood_top_known) "{topsign}" teaches {t}_wood_top_known.
+  Discovery {t}_wood_top_known "{topknown}".
+  Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
+  Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
+  Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).
+  // Come in by it, the company sees the way on from the vent; come to it from below, the way up it to the woods.
+  Rule {t}_wood_slipped when at(party, {vent}) and not knows(party, {vent}_found) says "From in here the way on into the dark is plain." teaches {vent}_found { }
+  Rule {t}_wood_topseen when at(party, {vent}) and not knows(party, {t}_wood_top_known) says "Above you the way goes up to the old woods, by {top}." teaches {t}_wood_top_known { }
+// Where the second door is off the burners' clearing, the way to it is by their track.
+--- topvia ride
+  Initially Assert leadsVia({t}_wood_top_known, {t}_wood_burnway).
 // What the deep place under the woods has from being placed (see RegionSites): that it is named ({!named}), and
 // found ({!found}); a discovery, so that a life can begin knowing it (ReferenceOrigins: a dead man's map, a sister's
 // letter). And the one sight of awe ({!awe}), the first time the company comes out on the stair, with nothing to

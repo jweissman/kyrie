@@ -376,13 +376,22 @@ Feature: Dungeons and sites
 
   @OR-7353 @P1 @direction
   Scenario: The first dungeon and the way to it vary from life to life
-    Wanted: The first dungeon and the way to it vary from life to life: every page seed (pufopude, talirawe, nuvabefu,
-      tazegoze) puts the same barrow under the fallen stones by the same route (the woods' edge, the old ride, the
-      fallen stones, the stair), and every first-town quest points into it; the map and lost origins play identically.
-      The owner: "I knew where I could go to find a dungeon just by rote … there should be a lot more fundamental
-      variation". Wanted: the first dungeon drawn from a varied repertoire (kind, approach, entrances, what it holds),
-      placed by the seed within the first town's hex or two, its route and the quests into it varying with it, and
-      the origins entering it by different doors; measured by the gold probe's routes over the seed pool | the owner's
-      play, 3 December; the gold probe (gold-1203)
-    Status: open (3 Dec)
+    Spec: test/first-deep-varies.test.ts
+    In: the first dungeon over the page's seed pool
+    Test: is of three kinds or more, up two ways or more
+    Status: closed (3 Dec, vary-1203): what lies under the old woods is drawn by the world's seed from the deep
+      repertoire (FirstDeep: the Barrow-Kin's barrow, the Delvers' workings, the Water-Wardens' cisterns, the
+      Stone-Singers' halls, each never of the country's own deep work's art), and the way up through the woods from its
+      approaches (woods.kyrt's `approach`: the old ride and the slope, the burners' clearing and the deer-path, the
+      hollow way from the woods' edge), the herb-wife's word, the shrine-keeper's letter and the aims saying it; the
+      deep's second door, its vent's head in the woods (woods.kyrt's `top`), is where the lost sister went in, while the
+      dead man's map marks the stones over the stair; what the reasons say of it (its prize, the shrine-keeper's
+      reading, what pays the debt) is the drawn deep's (DeepPurpose.woods). The pool draws cisterns by the burners'
+      clearing (pufopude), workings by the old ride (talirawe), halls by the burners' clearing (nuvabefu) and the
+      barrow by the hollow way (tazegoze); the world gate's reference lives keep theirs (s0, s7: barrow; s4: workings;
+      all by the old ride). Every kind holds the first dungeon's guarantees on the pool (test/first-deep-held: two levels
+      held, a companion, a light, food and gear at the stair). The gold probe (4 seeds × 5 origins, 70 acts): four kinds
+      by three ways, the lost sister's first steps never the map's; deaths 14 → 3; gold-less acts while following 135
+      → 148 of the first 35 acts, 256 → 271 of the first 50 (27.1% → 27.4%), 332 → 436 of 70 (lives that had died now
+      play on into second levels: filed OR-7363); longest gold-less stretch 10 → 11
 

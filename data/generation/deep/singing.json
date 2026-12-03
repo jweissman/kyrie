@@ -312,5 +312,19 @@
     "picklabel": "Feel under the bone keys for the catch",
     "pick": "Under the keys the catch is a peg of bone. You work it free, and the lid comes up.",
     "pickno": "The peg will not come for you. The keys snap back up with a note that goes on sounding down the halls."
+  },
+  "woods": {
+    "story": "What hums in the last hall",
+    "mound": "Under the beeches a bare outcrop rises, smooth as a pebble. Great mossy stones lie fallen at its foot, set in a row once by {old}.",
+    "top": "the sounding-shaft",
+    "topscene": "A round hole goes down into the rock, smooth as the inside of a shell. A long clean note comes up out of it.",
+    "topsign": "Up on the bare rock a long clean note sounds, like wind across the mouth of a jar. It comes out of a round hole.",
+    "topknown": "Up on the bare rock above the woods, the singing halls' sounding-shaft goes down, round and smooth.",
+    "slip": "the smooth flue of the sounding-shaft",
+    "short": "the Singers' tuning-stone",
+    "word": "the stone",
+    "sought": "the tuning-stone, in the last hall",
+    "shrine": "‘The makers kept a bell for their own knell,’ she says. ‘Against what they sang into the hill.’",
+    "owed": "the old halls: what the Singers left below would pay it"
   }
 }
