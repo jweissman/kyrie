@@ -99,11 +99,11 @@ export class AutoplayRun {
     return { spec, steps: s.transcript.steps, metrics, ended: !c.running, ...failure ? { failure, kept } : {} };
   }
   static watch(s: PlaySession): number { return s.campaign.world.number(ModuleWriter.call('watch', 'clock')); }
-  private static minutes(s: PlaySession): number {
+  static minutes(s: PlaySession): number {
     return s.campaign.readout.elapsed * 10 + (s.campaign.readout.minutes ?? 0);
   }
   // How long the page says a command takes, as it offers it.
-  private static said(s: PlaySession, command: string): number | undefined {
+  static said(s: PlaySession, command: string): number | undefined {
     const screen = ScreenModel.build(s.campaign);
     return this.leaves([...ChoiceList.explore(screen), ...ChoiceList.pack(screen)].flatMap(x => x.choices))
       .find(x => x.command === command)?.minutes;

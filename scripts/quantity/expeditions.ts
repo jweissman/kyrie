@@ -57,6 +57,7 @@ export interface Trip {
   fights?: number; minutes?: number;
   changed: { options: number; world: number; learned: number; risk: number; memory: number };
 }
+export interface Watch { start(s: PlaySession): void; on(s: PlaySession, trips: readonly Trip[]): boolean }
 export class QuantityExpeditions {
   static readonly seed = 's0';
   // The lives the ladder is read over (QuantityLadder.median): the reference seeds whose town is the reference game's.
@@ -80,16 +81,19 @@ export class QuantityExpeditions {
     return 'decision';
   }
   static policy: Policy = { grammar: true };
-  static async run(trips = 5, policy: Policy = { grammar: true }, seed = this.seed): Promise<Trip[]> {
+  // watch: a long-horizon runner's (scripts/soak), given the life as it begins and asked before each expedition
+  // whether to go on (OR-7364: expeditions until the life ends or its cap).
+  static async run(trips = 5, policy: Policy = { grammar: true }, seed = this.seed, watch?: Watch): Promise<Trip[]> {
     this.policy = policy;
     this.found = new Set();
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', this.as,
       '--opening', 'none', '--origin', 'wanderer']));
     const s = journey.session, out: Trip[] = [], start = this.coin(s), wares = QuantityLadder.wares(s.campaign);
+    watch?.start(s);
     this.takes = QuantityDungeon.takes(s.campaign, 'region__s1_ud_site');
     let last = QuantityReturns.snapshot(s);
     const seen = new Map<string, Set<string>>();
-    for (let n = 1; n <= trips && s.campaign.running && this.standing(s); n++) {
+    for (let n = 1; n <= trips && s.campaign.running && this.standing(s) && (watch?.on(s, out) ?? true); n++) {
       const trip = await this.trip(s, n, seen), now = QuantityReturns.snapshot(s);
       trip.changed = { ...trip.changed, ...QuantityReturns.compare(last, now) };
       out.push(trip);

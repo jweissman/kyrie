@@ -158,6 +158,8 @@ jobs:
       QUALITY_READINGS: "${{ github.workspace }}/readings/quality-readings.json"
       QUANTITY_READINGS: "${{ github.workspace }}/readings/quantity-readings.json,${{ github.workspace }}/readings/quantity-paintings.json"
       ATLAS_READINGS: "${{ github.workspace }}/readings/atlas-readings.json"
+      # The long-horizon soak's runs (soak.yml), kept in the actions cache: each calling's longest life.
+      SOAK_HISTORY: "${{ github.workspace }}/kyrie/.soak/history.jsonl"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -178,6 +180,12 @@ jobs:
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with: { pattern: "*-readings-${{ github.run_attempt }}", path: readings, merge-multiple: true }
+      - uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: kyrie/.soak/history.jsonl
+          key: soak-history-${{ github.run_id }}
+          restore-keys: soak-history-
       - name: The Atlas census, strict
         continue-on-error: true
         timeout-minutes: 10

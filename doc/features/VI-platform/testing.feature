@@ -423,3 +423,21 @@ Feature: Testing instruments
       sequences; the adventures' pinned draws (29 spec files assert measures) rewritten as properties; the test
       doctrine for adventures (the owner, 1 Dec) states it
     When: the language lane, filed 2 Dec
+
+  @OR-7364 @P2 @requirement
+  Scenario: Long-horizon runners: each calling's vanilla life played until it dies
+    Spec: test/soak-life.test.ts
+    In: The long-horizon soak
+    Test: plays one life to its cap or its death and records it
+    Status: closed (3 Dec, soak-1203): the owner, 3 December ("leave a few 'long horizon' runners going continuously
+      … see which one can stay alive the longest"). scripts/soak/soak.ts plays each calling creation offers
+      (making.json: warrior, mage, thief, monk, ranger, mystic) vanilla, alone, by the world gate's careful expedition
+      policy (QuantityExpeditions, given a Watch), expedition after expedition until it dies, is stuck, or reaches its
+      cap (sixty game days or sixty expeditions; twenty minutes' budget), its seed drawn from s0, s4, s7 by the run's
+      number. Every command is read against the autoplay laboratory's invariants (SoakWatch: creatures, offered,
+      party, faces, told, time; a round trip once an expedition), and a throw is kept with its turn before the policy
+      swallows it. Each life records days, expeditions, deepest level, cause of death, coin and a per-expedition
+      curve of coin, level, hit points and gear. .github/workflows/soak.yml runs one job a calling every six hours,
+      its history in the actions cache; the nightly's health page reports the longest lives, not scored. Its first
+      local lives (s4, twelve expeditions) flushed OR-7365 and OR-7366
+    When: M22-beta, Instruments

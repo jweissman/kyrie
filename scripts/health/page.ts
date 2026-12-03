@@ -28,7 +28,7 @@ export class HealthPage {
     ['verdict', 'Fun'], ['cold', 'Cold play'], ['defects', 'Defects'], ['quality', 'Experience gate'],
     ['performance', 'Performance'], ['world', 'World'], ['daily', 'Combats per game day'],
     ['exposure', 'Atlas colours'], ['novelty', 'New words'], ['atlas', 'Atlas census'], ['parity', 'Parity'],
-    ['features', 'Features'], ['debt', 'Debt'], ['exit', 'Exit'],
+    ['features', 'Features'], ['debt', 'Debt'], ['exit', 'Exit'], ['soak', 'Long lives'],
   ];
   static read(root: string): HealthDoc | null {
     const path = join(root, this.json);
@@ -111,12 +111,14 @@ export class HealthPage {
     const full = Math.round(score * width / 100);
     return '█'.repeat(full) + '░'.repeat(width - full);
   }
-  // What is reported beside the meter, not scored: the life's days and the debt, in a few words.
+  // What is reported beside the meter, not scored: the life's days, the debt and the long lives, in a few words.
   static readonly reported: [string, RegExp, string][] = [
     ['daily', /^([\d.]+) a game day/, '$1 fights a game day'],
     ['novelty', /^(\d+) words/, '$1 new words in the second hour'],
     ['debt', /edges (\d+), edges in folder cycles (\d+), closure-lint findings (\d+)/,
       'debt $1 wrong-way edges, $2 in cycles, $3 lint findings'],
+    // Each calling's longest life in the long-horizon runs (scripts/soak, OR-7364).
+    ['soak', /^longest life: ([^;]+)/, 'longest life: $1'],
   ];
   static scored(doc: HealthDoc | null, now: Date): Meter[] {
     const today = doc ? this.when(doc.written).split(' ').slice(0, 2).join(' ') : '';

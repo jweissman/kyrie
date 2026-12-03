@@ -1,0 +1,91 @@
+# The long-horizon soak (OR-7364; the owner, 3 December: "leave a few 'long horizon' runners going continuously … it
+# flushes out a lot of bugs in complex simulations like this. However it would also just be interesting to do a
+# vanilla version of each class and see which one can stay alive the longest"). Each calling creation offers, begun
+# vanilla and played by the world gate's careful expedition policy, expedition after expedition until it dies or its
+# cap (sixty game days or sixty expeditions), every turn read against the autoplay laboratory's invariants
+# (scripts/soak). One job a calling, side by side, so that a run takes one life's time; each life's seed drawn from a
+# stable list by the run's number, so that a breach is played again exactly by the line its summary prints.
+# A breach or a throw fails its calling's job, here alone: this workflow never runs on a push, and main's push CI
+# (ci.yml, whose minutes the experience gate holds) never waits on it.
+# Its history is kept in the actions cache (soak-history-*), never committed: a commit every six hours would be noise
+# in main's log and race the landings. The nightly's health job restores it and reads its line (SOAK_HISTORY).
+name: Soak
+on:
+  schedule: [{ cron: '30 */6 * * *' }]
+  workflow_dispatch:
+    inputs:
+      callings: { description: "the callings, a JSON list (all six, unsaid)", required: false, default: "" }
+      trips: { description: "the expeditions' cap", required: false, default: "60" }
+      days: { description: "the game days' cap", required: false, default: "60" }
+permissions: { contents: read }
+# One run at a time, a run due meanwhile waiting its turn (never cancelling a life half lived).
+concurrency: { group: "soak-${{ github.ref }}", cancel-in-progress: false }
+defaults:
+  run: { working-directory: kyrie }
+jobs:
+  life:
+    name: "a ${{ matrix.calling }}'s life"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      # Every calling creation offers (data/origins/making.json), or those a dispatch names.
+      matrix:
+        calling: ${{ fromJSON(inputs.callings || '["warrior","mage","thief","monk","ranger","mystic"]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile
+      - uses: actions/cache/restore@v4
+        with:
+          path: kyrie/node_modules/.cache/kyrie-parse
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - name: The life
+        run: >-
+          bun scripts/soak/soak.ts --callings ${{ matrix.calling }} --run ${{ github.run_number }}
+          --trips ${{ inputs.trips || '60' }} --days ${{ inputs.days || '60' }} --out "../soak/${{ matrix.calling }}"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: "soak-${{ matrix.calling }}", path: "soak/${{ matrix.calling }}/soak.json", retention-days: 30, if-no-files-found: ignore }
+  # The run's lives as one line of the history, the survival table over every run kept, in the run's summary.
+  history:
+    name: the survival table
+    needs: [life]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /scripts/soak/
+            /package.json
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { pattern: "soak-*", path: soak }
+      - uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: kyrie/.soak/history.jsonl
+          key: soak-history-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: soak-history-
+      - name: Merge the run into the history
+        run: bun scripts/soak/reading.ts --merge ../soak --history .soak/history.jsonl
+      - uses: actions/cache/save@v4
+        with:
+          path: kyrie/.soak/history.jsonl
+          key: soak-history-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        with: { name: soak-history, path: kyrie/.soak/history.jsonl, retention-days: 90 }

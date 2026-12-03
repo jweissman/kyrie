@@ -4,13 +4,15 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { HealthPage, type HealthDoc, type Reading } from './page';
 import { StatusBlock } from './status-block';
+import { SoakReading } from '../soak/reading';
 
 // The health page's writer (scripts/health/page.ts reads it): each reading the evidence gives, merged into
 // doc/architecture/health.json, and health.md written from it. What the tree itself holds is read every time (the
 // owner's last verdict, the cold-play rounds, the register's defects, the feature files, the parity and the ratchets'
 // kept counts, the exit conditions); the gates' readings only where they are given: QUALITY_READINGS (the experience
 // gate's), QUANTITY_READINGS (the world gate's verdicts, comma-separated files), ATLAS_READINGS (the Atlas census's
-// strict pass). A reading not given tonight keeps its last line and its date, and so ages into "not measured since".
+// strict pass), SOAK_HISTORY (the long-horizon runs kept, scripts/soak). A reading not given tonight keeps its last
+// line and its date, and so ages into "not measured since".
 //   bun scripts/health/page-write.ts [--by "nightly run 123"] [--at <ISO time the readings were made>]
 interface Row { id: string; label: string; kind?: string; value: number | null; ok: boolean }
 interface Kept { at?: string; rows?: Row[] }
@@ -85,6 +87,13 @@ export class HealthPageWriter {
         + `without a ground, ${a.unjustified} unjustified`;
     return { atlas: { said, at: this.stamp, from: `Atlas census, ${by}`, fresh: this.nightly } };
   }
+  // The long-horizon runs kept (SOAK_HISTORY, the soak workflow's history: scripts/soak), the longest life of each
+  // calling read over them, dated by the last run: a reading, never scored.
+  static soak(path: string | undefined): Record<string, Reading> {
+    const runs = path ? SoakReading.read(path) : [], said = SoakReading.said(runs), last = runs.at(-1);
+    return said && last ? { soak: { said, at: last.at, from: `the soak's runs to run ${last.run}`, fresh: this.nightly } }
+      : {};
+  }
   // What the tree holds, read now.
   static async tree(root: string): Promise<Record<string, Reading>> {
     const at = new Date().toISOString(), sha = this.git(root), from = `the tree at ${sha}`;
@@ -138,7 +147,7 @@ export class HealthPageWriter {
     const was = HealthPage.read(root), files = (env.QUANTITY_READINGS ?? '').split(',').filter(Boolean);
     const doc: HealthDoc = { written: new Date().toISOString(), by, readings: { ...was?.readings ?? {},
       ...await this.tree(root), ...await this.quality(env.QUALITY_READINGS, root, by, env),
-      ...this.world(files, by), ...this.atlas(env.ATLAS_READINGS, by) } };
+      ...this.world(files, by), ...this.atlas(env.ATLAS_READINGS, by), ...this.soak(env.SOAK_HISTORY) } };
     writeFileSync(join(root, HealthPage.json), `${JSON.stringify(doc, null, 1)}\n`);
     writeFileSync(join(root, HealthPage.md), HealthPage.markdown(doc));
     StatusBlock.write(root, doc);
