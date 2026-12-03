@@ -58,7 +58,9 @@ export class Obligations {
   static meet<T extends Weighed>(four: T[], ranked: T[], at: { all: number; down?: boolean }):
     { four: T[]; conflict: T[] } {
     const down = !!at.down, duties = this.duties(ranked, down);
-    let out = [...four];
+    // Whom the place is about, led for that alone, only by their duty, never by the fill's place left (see held); led
+    // for the aim or a danger besides (the creditor's shop, the herbs the fever wants), as the fill led them.
+    let out = four.filter(o => o.best !== 'keeper');
     for (const x of duties) {
       const d = this.duty(x, down);
       if (this.met(x, out, down)) { continue; }
@@ -66,7 +68,9 @@ export class Obligations {
         ? ranked.find(r => !r.c.together && !this.idle(r) && this.duty(r, down) === d && this.free(r, out))
         : this.free(x, out) ? x : undefined;
       if (!y) { continue; }
-      if (out.length < at.all && d !== 'opportunity') { out = [...out, y]; continue; }
+      if (out.length < at.all && d !== 'opportunity' && (d !== 'keeper' || !this.held(ranked, out))) {
+        out = [...out, y]; continue;
+      }
       const victim = d === 'keeper' ? this.yielding(out, down)
         : [...out].reverse().find(o => !o.c.together && this.rank(this.duty(o, down)) > this.rank(d));
       if (victim) { out = out.map(o => o === victim ? y : o); }
@@ -81,6 +85,11 @@ export class Obligations {
     // aim's continuance and put out a marked act in its stead (Kynes's taproom, the census walks, 3 December).
     const open = four.filter(o => !o.c.together && this.rank(this.duty(o, down)) > this.rank('purpose'));
     return this.least(open.filter(o => this.way(o.c)), down) ?? this.least(open.filter(o => !o.marked), down);
+  }
+  // A marked row held out of the four (by the cap of three besides talk, by two ways): while one is, whom the place is
+  // about takes no place left free, only a way's or a bare row's (the lead's ruling, 3 December; OR-7362).
+  static held<T extends Weighed>(ranked: T[], four: T[]): T | undefined {
+    return ranked.find(r => r.marked && this.free(r, four));
   }
   // The row owed least, the last of those owed alike.
   private static least<T extends Weighed>(xs: T[], down: boolean): T | undefined {
@@ -97,8 +106,12 @@ export class Obligations {
     return !four.some(f => f.c.choice === x.c.choice || (f.c.subject ?? f.c.choice) === subject
       || (!!x.c.exit && f.c.exit === x.c.exit));
   }
-  static conflicts<T extends Weighed>(lost: T[], four: T[], down = false): Conflict[] {
+  // ranked: what was weighed, for the marked act a keeper's place was held for.
+  static conflicts<T extends Weighed>(lost: T[], four: T[], at: { down?: boolean; ranked?: T[]; all?: number } = {}):
+    Conflict[] {
+    const down = !!at.down, held = at.ranked && four.length < (at.all ?? 4) && this.held(at.ranked, four);
     return lost.map(x => ({ duty: this.duty(x, down), choice: x.c.choice, label: x.c.label,
+      ...this.duty(x, down) === 'keeper' && held ? { said: `a marked act held: ${held.c.label}` } : {},
       held: four.map(f => ({ choice: f.c.choice, duty: this.duty(f, down) })) }));
   }
   private static idle(x: Weighed): boolean { return x.whys.every(w => w === 'unvisited' || w === 'way'); }

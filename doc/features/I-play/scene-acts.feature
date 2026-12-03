@@ -122,3 +122,23 @@ Feature: Acts offered in a scene
       world changes there (a change of the story made there, or naming the place), and come back fresh; they rest in
       grey, still to be chosen, never in the four
     When: M22-beta, Game
+
+  Scenario: a trader in their own shop is among the shop's four
+    Spec: test/small/trader-in-shop.test.ts
+    In: a trader in their own shop
+    Test: is among the shop's four
+
+  Scenario: whom the place is about takes a way's place, never a marked act's
+    Spec: test/small/promotion-obligations.test.ts
+    In: the four, by obligation
+    Test: give whom the place is about a way's place, never a marked act's (the lead's ruling, 3 December)
+
+  @OR-7362 @P2 @direction
+  Scenario: The keeper's place against marked acts held by the cap
+    Wanted: The keeper's place against marked acts held by the cap: the ratchet "marked acts left out of a full four"
+      counts a keeper led into a place no marked act could take; the owner to rule whether that measure should exempt
+      obligation rows (the 3 Dec review's order) — the lead kept the measure and narrowed the keeper meanwhile
+      (Obligations.held: while a marked act is held out by the cap, whom the place is about takes no place left free,
+      only a way's or a bare row's, and is said unmet in Glance.why) | the lead, 3 December (four-1203)
+    Status: open (3 Dec)
+    When: M22-beta, Game
