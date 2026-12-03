@@ -10,8 +10,6 @@ import { DangerSense } from './danger-sense';
 import { CompanyRecall } from './company-recall';
 import { PlayerView } from './player-view';
 import { CharacterSheets } from './character-sheet';
-import { AimLeading } from './aim-lead';
-import { SiteOutsides } from './site-outsides';
 
 // A fight an aim leads to that is beyond the company, as the company itself reckons it (DangerSense: grave or
 // deadly), for a company going alone (OR-64, the owner, 17 November: "way too easy for a starting mage to die …
@@ -58,19 +56,8 @@ export class Outmatched {
   static reading(campaign: Campaign, screen: Screen): { help?: { who: string; at: string } } {
     const followed = screen.aims?.find(a => a.followed);
     const o = followed && (campaign.module.objectives ?? []).find(x => x.id === followed.id);
-    const help = o && (this.band(campaign, o) || this.spent(campaign, screen)) ? this.helper(campaign) : undefined;
+    const help = o && this.band(campaign, o) ? this.helper(campaign) : undefined;
     return help ? { help } : {};
-  }
-  // Or, one alone, where nothing more of the site the aim goes into is open to them as they stand, every way on past
-  // what they reckon beyond them (AimLeading.spent: "more hands, or more seasoning, first"): the hands are the help.
-  // The probe of the varied first dungeon (OR-7353): at the cisterns' doorway, the gate-hall's band beyond a lone
-  // warrior, the need had been said for eleven acts with nothing gold, Alma waiting at the stair behind.
-  private static spent(campaign: Campaign, screen: Screen): boolean {
-    if (campaign.readout.partyIds.length > 1) { return false; }
-    const lead = AimLeading.of(campaign, screen), next = lead?.next[0];
-    if (!lead || !next || !['toward', 'deeper'].includes(lead.source)) { return false; }
-    const site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, next);
-    return !!site && AimLeading.goneInto(campaign, site) && !AimLeading.rest(campaign, screen.place.id, site);
   }
   // Who to take along, and where, said as a need ("ask Arlen, at the taproom of the Laughing Flame, to go with you"):
   // where the company knows them to be (OR-881).
