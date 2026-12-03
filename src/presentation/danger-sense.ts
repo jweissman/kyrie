@@ -118,11 +118,11 @@ export class DangerSense {
   }
   static readonly grave: ReadonlySet<Danger> = new Set(['grave', 'deadly']);
   // Who would fight, the key their fights are seeded by, and where; none where either side has no one standing.
-  // Always as it would stand were the company where the group is: its light, ground and laws there, whether it is asked
-  // ahead (step), of a band met (reckon) or of one a quest names (advance). One forecast for a band, then, from wherever
-  // the company stands (OR-7320: a band elsewhere had been reckoned by where the company stood, the first place it was
-  // asked from kept for every other; keyed by its place, the first town's census reckoned each band again from each
-  // of fifteen rooms, 11,460 fights where 35 s of the suite had played a few hundred).
+  // Always as it would stand were the company where the group is: its light, ground and laws there, whether it is
+  // asked ahead (step), of a band met (reckon) or of one a quest names (advance). One forecast for a band, then, from
+  // wherever the company stands (OR-7320: a band elsewhere had been reckoned by where the company stood, the first
+  // place it was asked from kept for every other; keyed by its place, the first town's census reckoned each band
+  // again from each room it was asked in).
   private static setup(campaign: Campaign, group: string): Sides | undefined {
     this.within(campaign);
     const read = campaign.readout;

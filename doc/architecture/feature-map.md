@@ -5,16 +5,17 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 625 pins (592 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1115 live rows, 371 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 627 pins (594 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1115 live rows, 370 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
 ### Scenes and their acts
 
-- **Acts offered in a scene** · represented · 12 met · 3 wanted · 3 defects
+- **Acts offered in a scene** · represented · 14 met · 4 wanted · 3 defects
   - requirement OR-1102 P2: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target>…
   - requirement OR-2966 P2: In someone's own store or house, they are among the four: standing in Cedric's store (s0) the four…
   - requirement OR-5446 P2: The aim to take up gives its place when passed over turn after turn: "Ask Finnan" stood first in…
+  - direction OR-7362 P2: The keeper's place against marked acts held by the cap: the ratchet "marked acts left out of a…
 - **Looking, searching and reading a place** · represented · 1 met · 8 wanted · 4 defects
   - ○ a second look or search at a place gives something its first look did not
   - ○ every layer (world, country, region, hex, building) has its icon, shown where it is named
@@ -113,7 +114,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1104 P2: Slice 6: revealing and soothing: Try revealing here teaches revealedBy facts (the way under the…
   - direction OR-854 P3: The put question and the spoken answer are readings of existing forms (a question's condition…
   - direction OR-855 P3: Knowledge checks in talk use Kyrie's own skills (woodcraft for what the SRD calls Nature, lore for…
-- **Questions asked on grounds** · represented · 4 met · 0 wanted · 0 defects
+- **Questions asked on grounds** · represented · 9 met · 0 wanted · 0 defects
   - ✓ offers the mill only once it is heard of, and says who told it
   - ✓ writes the reference game's questions with their grounds in their conditions
   - ✓ says where what was known from the first came from
@@ -1177,6 +1178,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ drifts the canvas's far field and a turn settling by the same time and ease, from wherever they stand
   - ✓ draws one night sky for every instrument that shows it: one catalogue, one projection, no glow
   - ✓ cross-fades one who asks for less motion, the view going out and coming back changed, nothing sliding
+  - ✓ goes from one sign drawn up to another drawn back and in again, the one it goes to always nearer its place
+  - ✓ draws the canvas of the sky again only when its nearest stars have moved a quarter of a pixel
   - ✓ each see acts the others do not
   - requirement OR-1211 P1: One path to a protagonist (the owner, 26 November: "the engine should be the only way to generate…
   - requirement OR-153 P1: Perk selection as the last stage of character creation: the owner, "I do think adding perk…
@@ -1280,7 +1283,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 46 met · 38 wanted · 37 defects
+- **Rows, lenses and the frame** · represented · 46 met · 38 wanted · 36 defects
   - ✓ keeps the direction's rules over random sequences of events, rapid and interrupted, with an instrument and without
   - ✓ goes overview, attention, transition, focused inspection, sustained focus and deliberate return, and nothing else returns it
   - ✓ changes its mind mid-drift: the late arrival of the first focus is not the second's

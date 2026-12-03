@@ -26,10 +26,10 @@ describe('a fresh life\'s first town', () => {
   // question the first town offers says how the company knows enough to ask it, or is anyone's to ask, or asks after
   // the life's own matter (a sister, a debt). Measured 30 November on s0 and s4: ten lives, none asked of anything
   // unheard of (s4 left to the census by hand, for the suite's time).
-  // One test a life (OR-7320: each life's fights are now forecast as its own, its qualities and pack read, where the five
-  // had shared the first life's; together they had come to 94 s on CI's runner against the 90 s bound): the lives in a
-  // literal table, so that the feature file's names are read without running the spec (haystack), held to those
-  // creation offers.
+  // One test a life (OR-7320: each life's fights are now forecast as its own, its qualities and pack read, where
+  // the five had shared the first life's; together they had come to 94 s on CI's runner against the 90 s bound): the
+  // lives in a literal table, so that the feature file's names are read without running the spec (haystack), held to
+  // those creation offers.
   const lives = ['order', 'debt', 'wanderer', 'map', 'lost'] as const;
   it('names every life creation offers on the reference seed', async () => {
     expect(await QuantityOrigins.offered('s0')).toEqual([...lives]);
