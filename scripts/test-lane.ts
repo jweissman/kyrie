@@ -26,7 +26,10 @@ class TestLane {
     const held = Object.keys((JSON.parse(readFileSync('test/quarantine.json', 'utf8')) as Held).files);
     // The adventures' own specs' runner is sharded by adventure, not by file, and is in no lane: each of CI's shards
     // runs its share (scripts/test-adventures.sh).
-    const every = [...new Glob('test/**/*.test.ts').scanSync('.')].sort().filter(s => s !== this.adventures);
+    // A package's own specs (packages/*/test: what the language proves of itself, needing nothing outside it) are the
+    // suite's too, and on every push as test/small is.
+    const every = [...new Glob('test/**/*.test.ts').scanSync('.'), ...new Glob('packages/*/test/**/*.test.ts').scanSync('.')]
+      .sort().filter(s => s !== this.adventures);
     const gone = held.filter(s => !every.includes(s));
     if (gone.length) { console.error(`test/quarantine.json names specs that are not there: ${gone.join(' ')}`); return 1; }
     if (lane === 'quarantine') { return this.print(held, lane, kept, args); }
@@ -57,7 +60,8 @@ class TestLane {
     const ms = kept[spec];
     // Kept off the push lane by name, with the reason (a measure of time that a loaded runner fails): nightly only.
     if (spec in (lanes.push.away ?? {})) { return false; }
-    return spec.startsWith('test/small/') || ms === undefined || ms < lanes.push.under || spec in lanes.push.sentinels;
+    return spec.startsWith('test/small/') || /^packages\/[^/]+\/test\//.test(spec) || ms === undefined
+      || ms < lanes.push.under || spec in lanes.push.sentinels;
   }
 }
 process.exit(TestLane.run(process.argv.slice(2)));

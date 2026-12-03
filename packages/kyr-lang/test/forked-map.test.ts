@@ -7,8 +7,7 @@ import { ForkedMap } from 'kyr-lang';
 // reads after which it is.
 describe('a forked map', () => {
   it('holds, in order, what a map copied at every fork holds', () => {
-    let seed = 7;
-    const rand = (n: number) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; };
+    const draws = new Draws(7), rand = draws.next.bind(draws);
     const was = [ForkedMap.few, ForkedMap.reads];
     ForkedMap.few = 6; ForkedMap.reads = 40;
     try {
@@ -33,3 +32,8 @@ describe('a forked map', () => {
     } finally { [ForkedMap.few, ForkedMap.reads] = was as [number, number]; }
   });
 });
+// A seeded linear-congruential draw, the same sequence every run.
+class Draws {
+  constructor(private seed: number) {}
+  next(n: number): number { this.seed = (this.seed * 1103515245 + 12345) & 0x7fffffff; return this.seed % n; }
+}

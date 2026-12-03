@@ -7,10 +7,7 @@ import { ModuleParser, TemplatedPredicates } from 'kyr-lang';
 // is put nothing (OR-524).
 describe('A templated predicate', () => {
   const s = TemplatedPredicates.stand;
-  const along = (who: string) => `travelsWith(${who}, actor) and not (joinedAs(?m, ${who}) and not awake(?m))`;
-  const reach = (who: string) => `able(actor) and distinct(actor, ${who}) and at(actor, site)`
-    + ` and ((able(${who}) and not asleep(${who}) and at(${who}, site) and not unseen(${who}, actor))`
-    + ` or (${along(who)}))`;
+  const along = Reached.along.bind(Reached), reach = Reached.reach.bind(Reached);
   it('is the parse of its text with the id written in', () => {
     for (const who of ['wren', 's5_traveller', 'old-hob', 'z9', 'and', 'true', 'site']) {
       expect(TemplatedPredicates.of(reach(s), who, ModuleParser.predicate)).toEqual(ModuleParser.predicate(reach(who)));
@@ -41,3 +38,14 @@ describe('A templated predicate', () => {
       left: ModuleParser.predicate(`able(actor) and distinct(actor, wren) and at(actor, site) and ${along('wren')}`) });
   });
 });
+// The predicates a template's two stands are held to, written out by hand.
+class Reached {
+  static along(who: string): string {
+    return `travelsWith(${who}, actor) and not (joinedAs(?m, ${who}) and not awake(?m))`;
+  }
+  static reach(who: string): string {
+    return `able(actor) and distinct(actor, ${who}) and at(actor, site)`
+      + ` and ((able(${who}) and not asleep(${who}) and at(${who}, site) and not unseen(${who}, actor))`
+      + ` or (${this.along(who)}))`;
+  }
+}

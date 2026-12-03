@@ -6,7 +6,7 @@
 # still, and forecast-time, quarantined, failed three landings after it (3 December).
 n=${KYRIE_SMALL_SHARDS:-3}; dir=$(mktemp -d); pids=()
 held=$(bun -e "console.log(Object.keys(require('./test/quarantine.json').files).join('\\n'))")
-mapfile -t specs < <(find test/small -name '*.test.ts' | sort | grep -vxF -f <(echo "$held"))
+mapfile -t specs < <(find test/small packages/*/test -name '*.test.ts' | sort | grep -vxF -f <(echo "$held"))
 for i in $(seq 1 "$n"); do
   bun test --no-isolate --timeout 20000 --shard="$i/$n" "${specs[@]}" > "$dir/$i.log" 2>&1 & pids+=($!)
 done

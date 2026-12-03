@@ -268,7 +268,7 @@ Feature: Testing instruments
     When: M22, testing
 
   Scenario: An adventure's own specs are read in Kyr and held to the doctrine
-    Spec: test/small/adventure-specs.test.ts
+    Spec: packages/kyr-lang/test/adventure-specs.test.ts
     In: an adventure's spec, read
     Test: reads each statement into its own kind, a measure as a measure
 

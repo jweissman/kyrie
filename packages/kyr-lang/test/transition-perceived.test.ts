@@ -12,13 +12,17 @@ const m = ModuleParser.parse(`Module p "p" {
   Relation dropped(place). Relation shut(place).
   Goal true.
 }`);
-const act = (id: string, change: string, perceived?: Transition['perceived']): Transition => ({ id, name: id,
-  parameters: [{ name: 'site', type: 'place' }], requires: { kind: 'boolean', value: true },
-  steps: [{ kind: 'write', change: { kind: 'assert', call: { kind: 'call', name: change, args: ['site'] } } }],
-  source: { form: 'Operator', id }, ...perceived ? { perceived } : {} });
-const lever = act('lever', 'dropped', ['sound', 'sight']), door = act('door', 'shut', ['sight']);
+// An act at a place that asserts one change of it, perceived by the senses given.
+class Acts {
+  static of(id: string, change: string, perceived?: Transition['perceived']): Transition {
+    return { id, name: id, parameters: [{ name: 'site', type: 'place' }], requires: { kind: 'boolean', value: true },
+      steps: [{ kind: 'write', change: { kind: 'assert', call: { kind: 'call', name: change, args: ['site'] } } }],
+      source: { form: 'Operator', id }, ...perceived ? { perceived } : {} };
+  }
+}
+const lever = Acts.of('lever', 'dropped', ['sound', 'sight']), door = Acts.of('door', 'shut', ['sight']);
 // An act that says no senses is told whatever the company can sense (OR-4920: the doer knows what it did).
-const bare = act('bare', 'shut');
+const bare = Acts.of('bare', 'shut');
 describe('a transition perceived by its senses', () => {
   it('names in its event the senses it is perceived by', () => {
     const { trace } = Transitions.run(new World(m), lever, { site: 'hall' });

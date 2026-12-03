@@ -10,50 +10,61 @@ const things = Array.from({ length: 24 }, (_, i) => `t${i}`), places = ['p0', 'p
 const m = ModuleParser.parse(`Module w "W" { Kind thing. Kind place.
   Relation at(thing, place) exclusive. Relation tag(thing, thing). Relation lit(thing). Measure count(thing).
   ${things.map(t => `Entity ${t}: thing "${t}".`).join(' ')} ${places.map(p => `Entity ${p}: place "${p}".`).join(' ')} }`);
-const call = (name: string, ...args: string[]) => ModuleWriter.call(name, ...args);
-class Draws {
+// The walk's seeded draws (an instance), and its helpers: a call written, a random change, a line of worlds walked, a
+// world read, and what differs between two worlds.
+class Lineage {
   private n = 7;
   next(k: number): number { this.n = (this.n * 1103515245 + 12345) % 2147483648; return this.n % k; }
   pick<T>(xs: readonly T[]): T { return xs[this.next(xs.length)]!; }
+  static readonly names = ['at', 'tag', 'lit', 'count'];
+  static call(name: string, ...args: string[]) { return ModuleWriter.call(name, ...args); }
+  static change(d: Lineage): Change {
+    const t = d.pick(things), kind = d.next(7), call = this.call.bind(this);
+    if (kind < 3) { return { kind: 'assert', call: call('at', t, d.pick(places)) }; }
+    if (kind === 3) { return { kind: d.next(2) ? 'assert' : 'retract', call: call('tag', t, d.pick(things)) }; }
+    if (kind === 4) { return { kind: d.next(2) ? 'assert' : 'retract', call: call('lit', t) }; }
+    if (kind === 5) { return { kind: 'retract', call: call('at', t, d.pick(places)) }; }
+    return { kind: d.next(3) ? 'increase' : 'set', call: call('count', t), value: ModuleWriter.number(d.next(3)) };
+  }
+  static walk(afresh: boolean): World[] {
+    // Its stamps kept to an earlier one only while two names are written since, so that two worlds are often of one
+    // earlier stamps, or one the other's, or of neither (see Stamps.written).
+    FactLineage.afresh = afresh; Stamps.few = 2;
+    try {
+      const d = new Lineage(), worlds = [new World(m)];
+      for (let i = 0; i < 160; i++) {
+        const from = worlds[i > 8 && d.next(5) === 0 ? i - d.next(8) : i]!;
+        worlds.push(from.apply(Array.from({ length: 1 + d.next(i % 17 === 0 ? 120 : 6) }, () => this.change(d))));
+      }
+      return worlds;
+    } finally { FactLineage.afresh = false; Stamps.few = 64; }
+  }
+  static read(w: World) {
+    return {
+      at: things.map(t => w.related('at', t).map(World.format)),
+      in: places.map(p => w.relatedTo('at', p).map(World.format)),
+      tag: things.map(t => w.related('tag', t).map(World.format)), by: things.map(t => w.relatedTo('tag', t).length),
+      lit: w.related('lit').map(World.format), count: things.map(t => w.measuresOf(t).map(x => `${x.value}`)),
+    };
+  }
+  static differ(a: World, b: World) { return b.differing(a, this.names).map(World.format).sort(); }
+  // Who is at a place and with what, read afresh: what a kept reading of the key must give.
+  static fresh(w: World, key: { t: string; p: string }) {
+    return [...w.related('at', key.t).map(World.format), w.relatedTo('tag', key.t).length,
+      ...w.relatedTo('at', key.p).map(World.format)];
+  }
 }
-const change = (d: Draws): Change => {
-  const t = d.pick(things), kind = d.next(7);
-  if (kind < 3) { return { kind: 'assert', call: call('at', t, d.pick(places)) }; }
-  if (kind === 3) { return { kind: d.next(2) ? 'assert' : 'retract', call: call('tag', t, d.pick(things)) }; }
-  if (kind === 4) { return { kind: d.next(2) ? 'assert' : 'retract', call: call('lit', t) }; }
-  if (kind === 5) { return { kind: 'retract', call: call('at', t, d.pick(places)) }; }
-  return { kind: d.next(3) ? 'increase' : 'set', call: call('count', t), value: ModuleWriter.number(d.next(3)) };
-};
-const walk = (afresh: boolean): World[] => {
-  // Its stamps kept to an earlier one only while two names are written since, so that two worlds are often of one
-  // earlier stamps, or one the other's, or of neither (see Stamps.written).
-  FactLineage.afresh = afresh; Stamps.few = 2;
-  try {
-    const d = new Draws(), worlds = [new World(m)];
-    for (let i = 0; i < 160; i++) {
-      const from = worlds[i > 8 && d.next(5) === 0 ? i - d.next(8) : i]!;
-      worlds.push(from.apply(Array.from({ length: 1 + d.next(i % 17 === 0 ? 120 : 6) }, () => change(d))));
-    }
-    return worlds;
-  } finally { FactLineage.afresh = false; Stamps.few = 64; }
-};
-const read = (w: World) => ({
-  at: things.map(t => w.related('at', t).map(World.format)), in: places.map(p => w.relatedTo('at', p).map(World.format)),
-  tag: things.map(t => w.related('tag', t).map(World.format)), by: things.map(t => w.relatedTo('tag', t).length),
-  lit: w.related('lit').map(World.format), count: things.map(t => w.measuresOf(t).map(x => `${x.value}`)),
-});
-const names = ['at', 'tag', 'lit', 'count'];
-const differ = (a: World, b: World) => b.differing(a, names).map(World.format).sort();
+const call = Lineage.call.bind(Lineage), names = Lineage.names;
 
 describe('a world read off its lists\' lines', () => {
-  const lined = walk(false), whole = walk(true);
+  const lined = Lineage.walk(false), whole = Lineage.walk(true);
   it('holds and reads every list as the whole list does', () => {
-    for (const [i, w] of lined.entries()) { expect(read(w)).toEqual(read(whole[i]!)); }
+    for (const [i, w] of lined.entries()) { expect(Lineage.read(w)).toEqual(Lineage.read(whole[i]!)); }
   });
   it('tells what differs between two worlds, and their change lines, as going through every fact does', () => {
     for (let i = 1; i < lined.length; i++) {
       for (const j of [i - 1, Math.max(0, i - 5), Math.floor(i / 2)]) {
-        expect(differ(lined[j]!, lined[i]!)).toEqual(differ(whole[j]!, whole[i]!));
+        expect(Lineage.differ(lined[j]!, lined[i]!)).toEqual(Lineage.differ(whole[j]!, whole[i]!));
         expect(lined[i]!.changes(lined[j]!)).toEqual(whole[i]!.changes(whole[j]!));
       }
     }
@@ -69,6 +80,9 @@ describe('a world read off its lists\' lines', () => {
       }
     }
   });
+});
+describe('a world\'s lines, kept and rooted again', () => {
+  const lined = Lineage.walk(false);
   it('tells two worlds each written since one earlier one apart by what each wrote', () => {
     const w = new World(m), a = w.apply([{ kind: 'assert', call: call('at', 't0', 'p0') }]);
     const b = w.apply([{ kind: 'assert', call: call('lit', 't1') }]);
@@ -83,12 +97,10 @@ describe('a world read off its lists\' lines', () => {
     let kept = 0;
     for (const w of lined) {
       for (const key of keys) {
-        const fresh = () => [...w.related('at', key.t).map(World.format), w.relatedTo('tag', key.t).length,
-          ...w.relatedTo('at', key.p).map(World.format)];
         let ran = false;
-        const value = KeptReading.memo(w, key, () => { ran = true; return fresh(); });
+        const value = KeptReading.memo(w, key, () => { ran = true; return Lineage.fresh(w, key); });
         if (!ran) { kept++; }
-        expect(value).toEqual(fresh());
+        expect(value).toEqual(Lineage.fresh(w, key));
       }
     }
     expect(kept).toBeGreaterThan(100);

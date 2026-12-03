@@ -338,7 +338,7 @@ Feature: Narration
 
   @OR-4919 @P3 @requirement
   Scenario: A transition names the senses it is perceived by, and what is told of an act is filtered by them
-    Spec: test/small/transition-perceived.test.ts
+    Spec: packages/kyr-lang/test/transition-perceived.test.ts
     In: a transition perceived by its senses
     Test: is told by the senses the company has: in the dark the counterweight heard, the silent door not
     Status: closed (1 Dec, lang3-1201): the transition IR carries perception, its smallest form: a Transition may say
