@@ -64,7 +64,8 @@ export class PlaceQuestion {
     const offered = offer.primary.map(o => this.alone(frame, menu, this.chosen(all, o), o));
     const led = new Set(offered.flatMap(c => [c.id, c.command ?? '']));
     const four = offered.slice(0, this.room - reserved), bumped = offered.slice(this.room - reserved);
-    const rest = [...bumped, ...[this.yourself, ...this.top(menu), ...this.lensed(frame, menu)]
+    const own = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu), ...this.used(frame, menu)];
+    const rest = [...bumped, ...own
       .filter(c => !led.has(c.id) && !(c.command && led.has(c.command)) && !this.idle(frame, menu, c, led))];
     // All of it on one page where it fits there.
     if (four.length + rest.length <= this.room - reserved) {
@@ -187,6 +188,19 @@ export class PlaceQuestion {
       .filter(({ a }, i, all) => all.findIndex(x => x.a.choice === a.choice) === i)
       .map(({ a, lens }) => ({ id: a.choice, label: a.label, command: a.command!,
         tone: tones[lens as keyof typeof tones] ?? 'company', ...'disabled' in a && a.disabled ? { disabled: a.disabled } : {} }));
+  }
+  // What the engine offers to be done with a thing carried that the scene's rows do not hold (a torch lit by day,
+  // before going down; a scroll read on one of the company: the glance's offer, ChoiceList.lighting drawing a light
+  // only in the dark), among the company's own: the runner alone had offered them at the place (the focus-parity
+  // baseline's "place row runner only: light_item", 4 December), where they belong to every client.
+  private static readonly using = /^(use_item|light_item|light_lamp)\(/;
+  private static used(frame: Pick<Frame, 'leaf'>, menu: MenuNode): Choice[] {
+    const offer = frame.leaf.glance?.offer, had = new Set([...Attending.all(menu.choices),
+      ...Attending.all(menu.scene.subjects.flatMap(x => x.choices))].flatMap(c => [c.id, c.command ?? '']));
+    return [...offer?.primary ?? [], ...offer?.rest ?? []]
+      .filter(o => !!o.command && this.using.test(o.command) && !had.has(o.command) && !had.has(o.choice))
+      .filter((o, i, all) => all.findIndex(x => x.command === o.command) === i)
+      .map(o => ({ id: o.command!, label: o.label, command: o.command!, tone: 'company' as const }));
   }
   private static rank(c: Choice): number {
     return c.tone === 'way' ? 0 : ['person', 'creature'].includes(c.tone) ? 1 : c.tone === 'thing' ? 2 : 3;

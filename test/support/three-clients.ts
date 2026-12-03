@@ -123,9 +123,17 @@ export class ThreeClients {
     const place = this.page.frame.question?.place;
     const kinds = place ? PlaceQuestion.paged(place).filter(r => r.command.startsWith('focus:'))
       .map(r => [r.command, [...r.aspects].sort()]) : [];
-    return Object.fromEntries([...kinds, ...ThreeClients.flat(m.choices).map(c => [c.command ?? c.id,
+    // And what the question's other pages hold beyond the resting scene's rows (PlaceQuestion.others: a gear's use the
+    // scene draws only in the dark), which the page reaches by Something else….
+    const drawn = ThreeClients.flat(m.choices).map(c => [c.command ?? c.id,
       [...new Set((talk ? talk.marks[c.id] : marks.replies[c.id] ?? marks.rows[c.id] ?? [])
-        ?.flatMap(l => l.witnesses.flatMap(w => w.aspects)) ?? [])].map(String).sort()])]);
+        ?.flatMap(l => l.witnesses.flatMap(w => w.aspects)) ?? [])].map(String).sort()] as const);
+    const had = new Set(drawn.map(([k]) => k));
+    const aspects = (id: string) => [...new Set((marks.rows[id] ?? [])
+      .flatMap(l => l.witnesses.flatMap(w => w.aspects)))];
+    const others = place ? PlaceQuestion.others(place).filter(r => !had.has(r.command))
+      .map(r => [r.command, aspects(r.id).map(String).sort()]) : [];
+    return Object.fromEntries([...kinds, ...drawn, ...others]);
   }
   private terminalRows(at: ReturnType<ThreeClients['terminalAsked']>): Record<string, string[]> {
     const offered = Terminal.foreground(this.terminal, at.glance, at.screen, { question: at.question });

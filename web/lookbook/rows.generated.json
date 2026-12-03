@@ -1789,6 +1789,26 @@
           "kind": "direct"
          }
         ]
+       },
+       {
+        "id": "light_item(t__party_1__torch)",
+        "witnesses": [
+         {
+          "id": "light_item(t__party_1__torch)",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
+       },
+       {
+        "id": "light_item(t__party_1__candle)",
+        "witnesses": [
+         {
+          "id": "light_item(t__party_1__candle)",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "place:more": [
@@ -1879,6 +1899,26 @@
           "kind": "direct"
          }
         ]
+       },
+       {
+        "id": "light_item(t__party_1__torch)",
+        "witnesses": [
+         {
+          "id": "light_item(t__party_1__torch)",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
+       },
+       {
+        "id": "light_item(t__party_1__candle)",
+        "witnesses": [
+         {
+          "id": "light_item(t__party_1__candle)",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ]
      },
@@ -1917,6 +1957,16 @@
        "id": "company/0:Make camp for the night",
        "label": "Make camp and sleep",
        "command": "camp(t__green)"
+      },
+      {
+       "id": "light_item(t__party_1__torch)",
+       "label": "Light a torch",
+       "command": "light_item(t__party_1__torch)"
+      },
+      {
+       "id": "light_item(t__party_1__candle)",
+       "label": "Light a candle",
+       "command": "light_item(t__party_1__candle)"
       }
      ],
      "depths": {
@@ -6369,6 +6419,26 @@
           "kind": "direct"
          }
         ]
+       },
+       {
+        "id": "light_item(t__party_1__torch)",
+        "witnesses": [
+         {
+          "id": "light_item(t__party_1__torch)",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
+       },
+       {
+        "id": "light_item(t__party_1__candle)",
+        "witnesses": [
+         {
+          "id": "light_item(t__party_1__candle)",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ],
       "place:more": [
@@ -6439,6 +6509,26 @@
           "kind": "direct"
          }
         ]
+       },
+       {
+        "id": "light_item(t__party_1__torch)",
+        "witnesses": [
+         {
+          "id": "light_item(t__party_1__torch)",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
+       },
+       {
+        "id": "light_item(t__party_1__candle)",
+        "witnesses": [
+         {
+          "id": "light_item(t__party_1__candle)",
+          "aspects": [],
+          "kind": "direct"
+         }
+        ]
        }
       ]
      },
@@ -6472,6 +6562,16 @@
        "id": "company/0:Make camp for the night",
        "label": "Make camp and sleep",
        "command": "camp(t__green)"
+      },
+      {
+       "id": "light_item(t__party_1__torch)",
+       "label": "Light a torch",
+       "command": "light_item(t__party_1__torch)"
+      },
+      {
+       "id": "light_item(t__party_1__candle)",
+       "label": "Light a candle",
+       "command": "light_item(t__party_1__candle)"
       }
      ],
      "depths": {
