@@ -39,3 +39,37 @@
   Objective work when not been(party, inn) and not genteel(party) toward inn "Go to {inn} and ask after the work in {home} that others will not do.".
   Rule work_told when at(party, inn) and not knows(party, stones) and not genteel(party) once says "‘Work?’ says {keeper}. ‘Hiring on pays coppers. The tally-board pays better, and all of it is under the woods.’" { }
   Objective work_woods when been(party, inn) and not knows(party, stones) and not genteel(party) toward inn "Ask {keeper} about the old woods: what pays in {home} comes out of them.".
+// The one who draws the maps of the country (the owner, 2 December: "openings stay in the hex ... you could visit a
+// surveyor"; src/world/surveyors.ts places them): in the reference game's first town, found by asking after the map
+// pinned up in Trader 2's house (surveyor_loft, surveyor_sought); for a life begun outside the reference country,
+// whose reason lies across the hex, known from the first in the town it begins in (surveyor_loft, surveyor_told).
+// {loft} is the surveyor's room, {who} the surveyor, {known} the fact that says where they are, {green} the town's
+// heart and {within} the town the loft is within; {name} the surveyor's name, {as} their pronoun, {home} the town's
+// name, {heart} its heart's. What they sell is the map of the land (data/rules/belongings.kyr's buy_survey), which
+// earns the world map.
+--- surveyor_imported
+  // The town, its heart and where the life begins, imported from the country (Origins.surveyed), declared first.
+  Place surveytown "{home}" is settlement. Place surveygreen "{heart}" is room. Place surveystart "where you begin" is room.
+--- surveyor_loft
+  Place {loft} "{name}'s loft" is room{within}.
+  Passage {loft}_stair "the outside stair up to {name}'s loft" is stair between {green} and {loft} hidden until {known}.
+  Discovery {known} "{name}, who walks the bounds and draws the maps of the country, has a loft up an outside stair by {heart}.".
+  Initially Assert leadsTo({known}, {loft}). Initially Assert leadsVia({known}, {loft}_stair).
+  Observe {loft}_scene at {loft} as fixture when true "A long table under the skylight, weighted sheets on it, and rolls of them in racks along the wall. The roads of the country are inked on the sheet on top, and the woods washed in green.".
+  Person {who} "{name}" at {loft} {
+    Role "who walks the bounds of the country round {home} and draws its maps". Peaceable. Pronouns {as}.
+  }
+  Initially Assert drawsMaps({who}).
+--- surveyor_sought
+  // The map by the door, which whoever looks about the house sees; asked after, the one who drew it is told.
+  Entity {loft}_seen: fact "A map of the country round {home} is pinned up by the door of {{dealer}}'s house, in a careful hand.".
+  Observe {loft}_pinned at {house} as feature when not knows(party, {known}) "A map of the country is pinned up by the door, drawn in a careful hand." teaches {loft}_seen.
+  Topic {loft}_asked with {dealer} "Ask {{dealer}} who drew the map by the door" when knows(actor, {loft}_seen) once {
+    Says "'{name} did,' says {{dealer}}. 'Walks the bounds for anyone who pays, and draws what they walk. Up the outside stair by {heart}: they'll draw you one for five coin.'".
+    On discuss { Assert knows(actor, {known}). }
+  }
+--- surveyor_told
+  // A life whose reason lies across the hex knows its own town's surveyor from the first: it is where they come from,
+  // or where they have come to on their errand (and is said so where they begin, the first time they look about).
+  Initially Assert knows(party, {known}).
+  Observe {loft}_told at surveystart as feature when watch(clock) < 1 "{name} still draws the maps of the country, up the outside stair by {heart}. The way you have to go lies across the country, and a map of the land would find it.".

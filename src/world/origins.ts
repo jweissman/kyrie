@@ -3,7 +3,8 @@ import { FamilyNames } from './family-names';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleRequest } from '../campaign/module-bundle';
 import type { CreatureGenerationContext } from '../content';
-import type { VocabularyContext } from 'kyr-lang';
+import { Earned, type VocabularyContext } from 'kyr-lang';
+import { Surveyors } from './surveyors';
 import type { Company, Region, Settlement } from './region-writer';
 import type { Placement } from './world-assembler';
 import { RegionFaith } from './region-faith';
@@ -131,6 +132,7 @@ export class Origins {
     const values = { ...bound.values, protagonist: Origins.said(at.protagonist) };
     const prologue = this.prologue(bound, at.region, this.meeting(at.region, o.manifest.id, at.life));
     if (prologue) { bound.imports.inn = prologue.inn; }
+    const surveyed = this.surveyed(o.manifest, bound, at.region);
     const names = Object.keys(bound.imports), dir = `${at.root}/origin`;
     at.files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: 'origin.kyr', rules: ['world'],
       globals: ['party'], imports: ['party', ...names], ...o.manifest.experience ? { experience: o.manifest.experience } : {},
@@ -140,7 +142,8 @@ export class Origins {
     // The inn, wherever whoever was met on the road goes on to or the origin's aim sends the company, is the origin's
     // once, however many ask for it.
     const more = at.opening ? StockOpenings.after(at.opening, o.manifest.id, values) : [];
-    const lines = [...bound.imports.inn ? ['  Place inn "the inn" is room.'] : [], ...prologue?.lines ?? [], ...more];
+    const lines = [...bound.imports.inn ? ['  Place inn "the inn" is room.'] : [], ...prologue?.lines ?? [], ...more,
+      ...surveyed];
     // A life begun elsewhere first knows nothing yet of what its origin begins knowing: it learns it as it is told
     // (an opening's after-template teaches it), not under the fallen roof of the opening.
     const filled = this.fill(o.source, values);
@@ -149,6 +152,20 @@ export class Origins {
     return { request: { id: 'origin', bundle: `${dir}/module.json`,
       imports: { party: 'region.party', ...Object.fromEntries(names.map(n => [n, bound.imports[n]![0]])) } },
     start: bound.start, coin: o.manifest.coin ?? 10 };
+  }
+  // A life begun outside the reference game's country is sent across the hex (the drover's ruts, the makers' works,
+  // the next town), where no way is drawn while no map is carried (the owner, 2 December: "openings stay in the hex
+  // ... you could visit a surveyor"): its town's surveyor is known to it from the first, said where it begins, so that
+  // its first step is within the hex, to the map that reaches the rest (MapEarned). Not for a life that carries a map.
+  private static surveyed(o: OriginManifest, bound: Bound, region: Region): string[] {
+    if (ReferenceSettlement.of(region) || o.gear?.some(g => Earned.maps.has(g))) { return []; }
+    const place = bound.start.place;
+    const s = region.settlements.find(x => x.id === bound.start.approach?.settlement || place === x.id
+      || place.startsWith(`${x.id}_`));
+    if (!s) { return []; }
+    Object.assign(bound.imports, { surveytown: [`region.${s.id}`, 'place'], surveygreen: [`region.${s.id}_green`, 'place'],
+      surveystart: [`region.${place}`, 'place'] });
+    return Surveyors.told(region, s);
   }
   // A life that begins on the way into a town meets something going on there first (see OriginPrologue), its people
   // going on to the town's inn.

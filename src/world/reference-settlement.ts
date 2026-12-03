@@ -17,6 +17,7 @@ import making from '../../data/origins/making.json';
 import neighbours from '../../data/generation/town/neighbours.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
 import { TownStanding } from './town-standing';
+import { Surveyors } from './surveyors';
 import uneasy from '../../data/generation/town/uneasy.kyrt' with { type: 'text' };
 
 // The reference game's settlement (the owner, 25 November: doc/design/direction-2026-11-25-reference-game.md §2;
@@ -149,6 +150,9 @@ export class ReferenceSettlement {
       // And one table, at the fire in Trader 2's house: the arcana's card game (OR-2582; doc/design/
       // arcana-2026-11-29.md).
       ...ReferenceSettlement.table(t),
+      // And one who draws the maps of the country, found by asking after the map pinned up in Trader 2's house: the map
+      // of the land earned within the hex (the owner, 2 December; Surveyors).
+      ...Surveyors.sought(region, s),
     ];
   }
   // What Trader 2 keeps back, for one who reads feeling (a telepath's Empathy: data/rules/minds.kyr's feels): unease
