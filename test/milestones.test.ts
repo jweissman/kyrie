@@ -13,11 +13,12 @@ describe('a milestone', () => {
     expect(xp()).toBe(0);
     await j.play('Haul the bucket');
     const told = j.taken.map(t => `${t.page} ${t.told}`).join(' ');
-    expect(told).toContain('120 experience: drew water from the old well');
+    // Ama is human, a Fast Learner: a tenth more than the milestone's 120 (FieldUse.learned).
+    expect(told).toContain('132 experience: drew water from the old well');
     expect(j.holds('achieved', 'p__hauled')).toBe(true);
-    expect(xp()).toBe(120);
+    expect(xp()).toBe(132);
     await j.play('Wait a while', 'Wait a while');
-    expect(xp()).toBe(120);
+    expect(xp()).toBe(132);
   }, 60000);
 });
 

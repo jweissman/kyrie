@@ -47,13 +47,14 @@ describe('a field nothing reads', () => {
 });
 
 // An ability whose record has nothing Kyr can execute is reference only: in the catalog (the Encyclopedia says what
-// it is), never learned, prepared, granted or offered. Electric Arc and Goodberry are two of the ten (Plane Shift left
-// them for the travel effect: GT-02; Chain Lightning for the chain, srd-proving-cases.md case 15).
+// it is), never learned, prepared, granted or offered. Minor Image and Goodberry are two of the seven (Plane Shift left
+// them for the travel effect: GT-02; Chain Lightning for the chain, srd-proving-cases.md case 15; Electric Arc, Shock
+// Pulse and Static Shock for the same chain, Orsino's cascade read as it, wiring-1203).
 describe('a reference-only ability', () => {
   const referenceOnly = Object.keys(Canon.abilities).filter(id => CanonRuntime.referenceOnly(id)).sort();
   it('is every ability with no effect but the moves the rules resolve themselves', () => {
-    expect(referenceOnly).toEqual(['create_poison', 'dispel_magic', 'electric_arc', 'goodberry',
-      'image', 'minor_image', 'shock_pulse', 'static_shock', 'weird', 'zephyrwild']);
+    expect(referenceOnly).toEqual(['create_poison', 'dispel_magic', 'goodberry', 'image', 'minor_image', 'weird',
+      'zephyrwild']);
     expect(CanonRuntime.referenceOnly('wait')).toBe(false);
   });
   it('is not offered in a fight, learned, granted or prepared', () => {
@@ -64,8 +65,8 @@ describe('a reference-only ability', () => {
       if (spell) { expect(Creation.spellbook(spell.tradition, spell.level)).not.toContain(id); }
     }
     const taught = new Content('reference-only').createCreature(ItemCatalog.canon, 'm', { raceId: 'human', classId: 'mage',
-      abilities: ['electric_arc', 'goodberry'] });
-    expect(taught.base.abilities).not.toContain('electric_arc');
+      abilities: ['minor_image', 'goodberry'] });
+    expect(taught.base.abilities).not.toContain('minor_image');
     expect(taught.base.abilities).not.toContain('goodberry');
   });
 });

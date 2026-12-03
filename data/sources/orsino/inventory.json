@@ -84,8 +84,8 @@
    "status": "integrated",
    "rule": "ledger",
    "counts": {
-    "integrated": 110,
-    "represented": 20,
+    "integrated": 118,
+    "represented": 12,
     "reference": 0,
     "blocked": 1
    }
@@ -391,8 +391,8 @@
    "status": "integrated",
    "rule": "ledger",
    "counts": {
-    "integrated": 141,
-    "represented": 13,
+    "integrated": 146,
+    "represented": 8,
     "reference": 0,
     "blocked": 0
    }
@@ -1099,8 +1099,8 @@
    "status": "integrated",
    "rule": "ledger",
    "counts": {
-    "integrated": 129,
-    "represented": 12,
+    "integrated": 136,
+    "represented": 5,
     "reference": 0,
     "blocked": 0
    }
@@ -1181,8 +1181,8 @@
    "status": "integrated",
    "rule": "ledger",
    "counts": {
-    "integrated": 79,
-    "represented": 21,
+    "integrated": 82,
+    "represented": 18,
     "reference": 0,
     "blocked": 0
    }
@@ -2582,13 +2582,10 @@
   },
   {
    "id": "arcaneSpell:chain_lightning",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "ability:chain_lightning"
-   ],
-   "blockers": [
-    "Generated; not executable: effect:damage, effects."
    ]
   },
   {
@@ -2765,13 +2762,10 @@
   },
   {
    "id": "arcaneSpell:electric_arc",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "ability:electric_arc"
-   ],
-   "blockers": [
-    "Generated; not executable: effect:damage, effects."
    ]
   },
   {
@@ -2840,24 +2834,18 @@
   },
   {
    "id": "arcaneSpell:foresight",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "ability:foresight"
-   ],
-   "blockers": [
-    "Generated; not executable: status:major_focus, status:major_insight."
    ]
   },
   {
    "id": "arcaneSpell:foretelling",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "ability:foretelling"
-   ],
-   "blockers": [
-    "Generated; not executable: status:major_focus, status:major_insight."
    ]
   },
   {
@@ -2895,13 +2883,10 @@
   },
   {
    "id": "arcaneSpell:greater_augury",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "ability:greater_augury"
-   ],
-   "blockers": [
-    "Generated; not executable: status:major_focus, status:major_insight."
    ]
   },
   {
@@ -2981,13 +2966,10 @@
   },
   {
    "id": "arcaneSpell:invulnerability",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "ability:invulnerability"
-   ],
-   "blockers": [
-    "Generated; not executable: status:invulnerable."
    ]
   },
   {
@@ -3103,7 +3085,7 @@
     "ability:maze"
    ],
    "blockers": [
-    "Generated; not executable: status:mazed, condition:notTrait."
+    "Generated; not executable: condition:notTrait."
    ]
   },
   {
@@ -3145,13 +3127,10 @@
   },
   {
    "id": "arcaneSpell:minor_foretelling",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "ability:minor_foretelling"
-   ],
-   "blockers": [
-    "Generated; not executable: status:focus."
    ]
   },
   {
@@ -3366,13 +3345,10 @@
   },
   {
    "id": "arcaneSpell:shock_pulse",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "ability:shock_pulse"
-   ],
-   "blockers": [
-    "Generated; not executable: effect:damage, effects."
    ]
   },
   {
@@ -7806,13 +7782,10 @@
   },
   {
    "id": "divineSpell:aegis",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "ability:aegis"
-   ],
-   "blockers": [
-    "Generated; not executable: status:invulnerable."
    ]
   },
   {
@@ -7890,13 +7863,10 @@
   },
   {
    "id": "divineSpell:bolt",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "ability:bolt"
-   ],
-   "blockers": [
-    "Generated; not executable: effect:damage."
    ]
   },
   {
@@ -7909,13 +7879,10 @@
   },
   {
    "id": "divineSpell:chant",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "ability:chant"
-   ],
-   "blockers": [
-    "Generated; not executable: status:chanting."
    ]
   },
   {
@@ -8181,13 +8148,10 @@
   },
   {
    "id": "divineSpell:divine_power",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "ability:divine_power"
-   ],
-   "blockers": [
-    "Generated; not executable: status:major_insight."
    ]
   },
   {
@@ -8862,13 +8826,10 @@
   },
   {
    "id": "divineSpell:static_shock",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "ability:static_shock"
-   ],
-   "blockers": [
-    "Generated; not executable: effect:damage, effects."
    ]
   },
   {
@@ -15727,13 +15688,10 @@
   },
   {
    "id": "status:chanting",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "condition:chanting"
-   ],
-   "blockers": [
-    "Generated; not executable: bonusSpellSlots."
    ]
   },
   {
@@ -16004,13 +15962,10 @@
   },
   {
    "id": "status:focus",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "condition:focus"
-   ],
-   "blockers": [
-    "Generated; not executable: bonusSpellSlots."
    ]
   },
   {
@@ -16103,13 +16058,10 @@
   },
   {
    "id": "status:invulnerable",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "condition:invulnerable"
-   ],
-   "blockers": [
-    "Generated; not executable: untargetable."
    ]
   },
   {
@@ -16226,24 +16178,18 @@
   },
   {
    "id": "status:major_focus",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "condition:major_focus"
-   ],
-   "blockers": [
-    "Generated; not executable: bonusSpellSlots."
    ]
   },
   {
    "id": "status:major_insight",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "condition:major_insight"
-   ],
-   "blockers": [
-    "Generated; not executable: bonusSpellSlots."
    ]
   },
   {
@@ -16315,13 +16261,10 @@
   },
   {
    "id": "status:mazed",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "condition:mazed"
-   ],
-   "blockers": [
-    "Generated; not executable: untargetable."
    ]
   },
   {
@@ -16692,13 +16635,10 @@
   },
   {
    "id": "status:timewalk",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "condition:timewalk"
-   ],
-   "blockers": [
-    "Generated; not executable: untargetable."
    ]
   },
   {
@@ -17311,13 +17251,10 @@
   },
   {
    "id": "trait:curious",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "trait:curious"
-   ],
-   "blockers": [
-    "modifier:examineBonus: Kyr skill checks are deterministic."
    ]
   },
   {
@@ -17651,24 +17588,18 @@
   },
   {
    "id": "trait:lucky",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "trait:lucky"
-   ],
-   "blockers": [
-    "Generated; not executable: rerollNaturalOnes."
    ]
   },
   {
    "id": "trait:mana_focusing",
-   "status": "represented",
-   "mechanics": "represented",
+   "status": "integrated",
+   "mechanics": "executable",
    "kyr": [
     "trait:mana_focusing"
-   ],
-   "blockers": [
-    "Generated; not executable: bonusSpellSlots."
    ]
   },
   {

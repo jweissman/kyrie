@@ -154,7 +154,7 @@ value taken; E the SRD's needs what the engine lacks; ≈ converted by a named r
 | dispel_magic | dispel-magic | S✗ RU I– | ✗ 2 → 3 | ✓ | – | – | – | – | ✓ | – | ✗ · → one | ✓ |
 | divine_favor | divine-favor | S✓ R✓ I✓ | ≈ Orsino's, a War cantrip, kept by the lead's decision and the owner's word (srd-proving-cases.md, case 23) | ✓ | – | – | – | – | ✓ | – | ✓ | ≈ a minute, ten rounds, at every casting level: Kyr's durations do not grow with the caster (srd-proving-cases.md, case 14) |
 | disrupt_undead | disrupt-undead | S✓ R✓ I✓ | ✓ | ✓ | ✓ | – | – | – | ✓ | ✓ | ✓ | ✓ |
-| divine_power | divine-power | S✗ RU I– | ✗ 8 → 4 | ✗ · → evocation | – | – | – | – | ✓ | – | ✓ | ✗ 3 rounds → 5 rounds |
+| divine_power | divine-power | S✗ R✗ I– | ✗ 8 → 4 | ✗ · → evocation | – | – | – | – | ✓ | – | ✓ | ✗ 3 rounds → 5 rounds |
 | dominate_person | dominate-person | S✗ R✗ I– | ✓ | ✗ necromancy → enchantment | – | – | ✗ · → wisdom negates | ✗ · → 18 | ✓ | ✗ · → yes | ✓ | ✗ 10 rounds → long |
 | domination | dominate-monster | S✗ R✗ I– | ✗ 7 → not on Clr list | ✗ · → enchantment | – | – | ✓ | ✗ 38 → not on Clr list | ✓ | ✗ · → yes | ✓ | ✗ 3 rounds → long |
 | earthquake | earthquake | S✗ R✗ I– | ✗ 4 → not on Sor/Wiz list | ✓ | ✗ 13.5/13.5/13.5/13.5 → 28/28/28/28 | – | ✗ wisdom negates → · | ✗ 15 → not on Sor/Wiz list | ✓ | – | ✓ | ✗ 3 rounds → 1 rounds |
@@ -166,7 +166,7 @@ value taken; E the SRD's needs what the engine lacks; ≈ converted by a named r
 | fireball | fireball | S✓ R✓ I✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ≈ the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7) | ✓ | ✓ | ✓ | ✓ |
 | flesh_to_stone | flesh-to-stone | S✓ R✗ I✓ | ✓ | ✓ | – | – | ✗ · → constitution negates | ≈ the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7) | ✓ | ✓ | ✗ · → one | ✓ |
 | flight | fly | S✓ R✗ I– | ✓ | ✓ | ✗ · → 3.5/3.5/3.5/3.5 | – | ✗ · → wisdom negates | ✗ · → 16 | ✓ | – | ✓ | ✗ 3 rounds → long |
-| foresight | foresight | S✓ RU I– | ✓ | ✓ | – | – | – | – | ✓ | – | ✗ one → self | ✗ 3 rounds → long |
+| foresight | foresight | S✓ R✗ I– | ✓ | ✓ | – | – | – | – | ✓ | – | ✗ one → self | ✗ 3 rounds → long |
 | glyph_of_warding | glyph-of-warding | S✗ R✗ I– | ✗ 5 → not on Sor/Wiz list | ✗ illusion → abjuration | – | – | – | – | ✗ none → melee touch | – | ✗ self → one | ✗ 3 rounds → long |
 | goodberry | goodberry | S✗ RU I– | ✗ 0 → not on Clr list | ✗ · → transmutation | – | – | – | – | ✗ none → melee touch | ✗ · → yes | ✗ · → one | ✗ instant → long |
 | harm | harm | S✗ R✗ I– | ✓ | ✗ · → necromancy | ✗ 23/31/41/61 → · | – | ✓ | ✗ 15 → 19 | ✗ none → melee touch | ✗ · → yes | ✓ | ✓ |
@@ -180,7 +180,7 @@ value taken; E the SRD's needs what the engine lacks; ≈ converted by a named r
 | implosion | implosion | S✗ R✗ I– | ✓ | ✗ · → evocation | ✗ 35/35/35/35 → · | – | ✗ wisdom half → constitution negates | ✗ 15 → 22 | ✓ | ✗ · → yes | ✓ | ✗ instant → long |
 | insanity | insanity | S✗ R✗ I– | ✗ 5 → 7 | ✗ necromancy → enchantment | – | – | ✓ | ✗ 31 → 20 | ✓ | ✗ · → yes | ✓ | ✗ 3 rounds → instant |
 | invisibility | invisibility | S✗ R✗ I– | ✗ 6 → 2 | ✓ | – | – | ✗ · → wisdom negates | ✗ · → 15 | ✓ | – | ✗ one → self | ✗ 3 rounds → long |
-| invulnerability | globe-of-invulnerability | S✗ RU I– | ✗ 8 → 6 | ✓ | – | – | – | – | ✓ | – | ✗ self → one | ✗ 5 rounds → long |
+| invulnerability | globe-of-invulnerability | S✗ R✗ I– | ✗ 8 → 6 | ✓ | – | – | – | – | ✓ | – | ✗ self → one | ✗ 5 rounds → long |
 | knock | knock | S✓ R✗ I– | ✓ | ✓ | – | – | – | – | ✓ | – | ✗ · → several | ✓ |
 | life_drain | vampiric-touch | S✗ R✓ I✓ | ✗ 3 → not on Clr list | ✓ | ✓ | – | – | – | ✓ | ✓ | ✓ | ✓ |
 | lightning_bolt | lightning-bolt | S✓ R✓ I✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ≈ the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7) | ✓ | ✓ | ✓ | ✓ |
