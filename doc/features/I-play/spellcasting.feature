@@ -173,3 +173,25 @@ Feature: Spellcasting
     Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: a review of the 52 calling-gated actions and a
       lint to follow; the casting audit's ratchet holds; no contract broken
     When: M21, authoring
+
+  @OR-7402 @P3 @requirement
+  Scenario: The phantasmal spells (Minor Image, Image, Weird) do what they say, over statuses Kyr has
+    Wanted: minor_image (an arcane illusion cantrip), image and weird are refused: "Summoning with the phantasmal
+      aspect is not modelled" (src/registry/orsino-effects.ts, OrsinoEffects.summon), so an illusionist has one cantrip
+      fewer | the content-wiring audit's twelfth rank, 3 December (doc/architecture/audits/content-wiring-2026-12-03.md)
+    Status: open (3 Dec)
+    How: hand entries in data/catalog naming the same source.orsino, as SRD adaptations: minor_image → distracted on
+      one foe, image → mirror_images or concealed, weird → fear on the foes; acceptance: each executable and an
+      illusionist's cantrips include Minor Image
+    When: M22-beta, Instruments
+
+  @OR-7403 @P3 @requirement
+  Scenario: Maze banishes a foe, never an inanimate one, and the last foe mazed is a fight won
+    Wanted: Maze stays unsupported for its condition notTrait: inanimate (OrsinoTranslate.requires) although its
+      status, mazed, now runs (untargetable and no actions: Targeting.candidates); and a fight whose last foe is mazed
+      for its hundred turns would be waited out to the turn limit | the content-wiring work, 3 December (wiring-1203)
+    Status: open (3 Dec)
+    How: a negative trait condition on an ability's target (Kyr's targetTrait has only the positive); a fighter out of
+      reach who cannot act counted out of the fight (Battle.finishIfEliminated); acceptance: Maze executable, a spec
+      mazes the last goblin and the fight ends won
+    When: M22-beta, Instruments
