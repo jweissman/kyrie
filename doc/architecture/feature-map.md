@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 625 pins (592 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1116 live rows, 371 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 154 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 627 pins (594 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1116 live rows, 371 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1178,6 +1178,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ drifts the canvas's far field and a turn settling by the same time and ease, from wherever they stand
   - ✓ draws one night sky for every instrument that shows it: one catalogue, one projection, no glow
   - ✓ cross-fades one who asks for less motion, the view going out and coming back changed, nothing sliding
+  - ✓ goes from one sign drawn up to another drawn back and in again, the one it goes to always nearer its place
+  - ✓ draws the canvas of the sky again only when its nearest stars have moved a quarter of a pixel
   - ✓ each see acts the others do not
   - requirement OR-1211 P1: One path to a protagonist (the owner, 26 November: "the engine should be the only way to generate…
   - requirement OR-153 P1: Perk selection as the last stage of character creation: the owner, "I do think adding perk…
