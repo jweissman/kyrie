@@ -35,10 +35,19 @@ describe('a wait told only as it ends', () => {
     const full = await waited('=!60'), quiet = await waited('==60');
     expect(full.t.journey.page).toMatch(/bell is rung/);
     // Its hours between keep what they told as their page, their screens not built.
-    expect(quiet.t.journey.taken.some(x => x.page && x.page === x.told.trim())).toBe(true);
+    expect(quiet.t.journey.taken.some(x => x.untold && x.page === x.told.trim())).toBe(true);
     expect(quiet.told).toMatch(/bell is rung/);
     expect(quiet.t.journey.taken.at(-1)!.page).toBe(full.t.journey.taken.at(-1)!.page);
     expect(quiet.t.journey.latest).toMatch(/wool cart comes in/);
-    expect(quiet.t.journey.taken.filter(x => x.page).length).toBeLessThan(full.t.journey.taken.length);
+    expect(full.t.journey.taken.some(x => x.untold)).toBe(false);
+    expect(quiet.t.journey.taken.filter(x => !x.untold).length).toBeLessThan(full.t.journey.taken.length);
+  });
+  it('pages the hour the book closes in, as a wait told hour by hour pages it', async () => {
+    const ended = yard.replace('Goal false.', 'Ending mourned "The Gaffer Mourned" when dead(gaffer) "They carry the Gaffer in.".\n  Goal false.');
+    const run = async (step: string) => { const t = await start(ended); await t.journey.play(step); return t.journey; };
+    const full = await run('=!60'), quiet = await run('==60');
+    expect(quiet.watch()).toBeLessThan(40);
+    expect(quiet.taken.at(-1)!.untold).toBeUndefined();
+    expect(quiet.taken.at(-1)!.page).toBe(full.taken.at(-1)!.page);
   });
 });
