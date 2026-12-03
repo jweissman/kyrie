@@ -30,7 +30,9 @@ describe('World › The first level led on', () => {
   it('as a mage: led on from the first level, never twice between two rooms with nothing changed', async () => {
     led(await FirstHour.walk('mage', 80));
   }, 120000);
+  // The monk's walk the longer: since the first level pays (OR-7354), the debt is met from it, and the walk goes
+  // home to pay it before it has seen the level whole (its back-stone at the 91st move, not the 79th), then led on.
   it('as a monk: led on from the first level, never twice between two rooms with nothing changed', async () => {
-    led(await FirstHour.walk('monk', 80));
+    led(await FirstHour.walk('monk', 110));
   }, 120000);
 });

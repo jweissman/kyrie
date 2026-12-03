@@ -37,10 +37,16 @@ describe('something in the first town worth saving for', () => {
     expect(a[k + 1]!.spent.hand).toBe(price);
     expect(b[k + 1]!.spent.hand ?? 0).toBe(0);
     expect(Math.max(...a.slice(0, k + 1).map(r => EconomyLoop.total(r.earned)))).toBeLessThan(price);
-    // And the trip after otherwise: with her, it fights more, and goes round no more than it did alone.
-    const [x, y] = [hired.trips[k + 2]!.approach, alone.trips[k + 2]!.approach];
-    expect(x.attacks).toBeGreaterThan(y.attacks);
-    expect(x.avoided).toBeLessThanOrEqual(y.avoided);
+    // And the expeditions after otherwise: with her, they fight more, and go round no more than they did alone. Read
+    // over every trip from her hire on, not one fixed trip: since the first level pays (OR-7354) the third return holds
+    // her price, she goes down from the fourth, and the fourth and fifth go as they did alone (the third level's
+    // bands met and gone round alike); the sixth, alone, fights nothing and turns home, with her it fights twice.
+    const after = (l: typeof hired) => l.trips.slice(k + 1).map(t => t.approach);
+    const sum = (xs: ReturnType<typeof after>, f: (a: ReturnType<typeof after>[number]) => number) =>
+      xs.reduce((n, a) => n + f(a), 0);
+    const [x, y] = [after(hired), after(alone)];
+    expect(sum(x, a => a.attacks)).toBeGreaterThan(sum(y, a => a.attacks));
+    expect(sum(x, a => a.avoided)).toBeLessThanOrEqual(sum(y, a => a.avoided));
   }, 400_000);
   // The economy's flatness, a reading that only improves (scripts/economy-loop.json): read on one seed at a fixed
   // return, it moved with the dice alone (OR-6800: piled at the fifth return 315 to 628, a 509-coin fifth trip; spent

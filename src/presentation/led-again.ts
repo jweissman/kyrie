@@ -90,8 +90,13 @@ export class LedAgain {
   // now that it was not led for then.
   // A way, once, where the page led the company back here (see the mark), unless it was the aim's: once round is
   // allowed the aim's way (fled back up from the rats, the way down to them: test/weir-route).
+  // And a walk led on to somewhere for nothing of the aim's (travel:, LeadsOn), once, nothing having happened since,
+  // however the company came back (a journey's last leg is no step the page led): a weary commoner, nothing at the
+  // store she could do, had been led out to the woods' edge and the aim led her straight back, over and over
+  // (gold-rounds, 3 December).
   again(place: string, command: string, whys: readonly Why[]): boolean {
-    const round = LedAgain.way(command) && this.r.came.get(place) === this.r.mark;
+    const round = (LedAgain.way(command) && this.r.came.get(place) === this.r.mark)
+      || (command.startsWith('travel:') && !whys.some(w => LedAgain.aimed.has(w)));
     return [...this.r.done.get(place) ?? []].some(([led, d]) => d.mark === this.r.mark
       && d.times >= (round && d.aim === this.aim && !d.aimed ? 1 : 2)
       && whys.every(w => d.whys.has(w)) && CompanyRecall.same(command, led));
