@@ -86,6 +86,12 @@ describe('the health meter', () => {
     expect(lines).toContain('  World                    —  not measured since 1 Dec 08:07');
     expect(lines).toContain('  Fun                      —  not measured');
   });
+  it('says each meter by its own reading: the Atlas census\'s "ground," is no cold-play round', () => {
+    const atlas = { said: 'the strict pass holds: 0 coloured claims of the first act without a ground, 0 unjustified',
+      at: '2026-12-01T08:30:00Z', from: 'Atlas census', fresh: 2 };
+    expect(HealthPage.meter({ ...doc(), readings: { atlas } }, now)).toContain(
+      '  Atlas       ██████████ 100  every coloured claim grounded');
+  });
   it('reads the committed page whole: every meter scored', () => {
     const kept = HealthPage.read(root);
     expect(HealthPage.scored(kept, new Date(kept!.written)).filter(m => m.score === null).map(m => m.name)).toEqual([]);
