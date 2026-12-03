@@ -393,6 +393,6 @@ Feature: Dungeons and sites
       held, a companion, a light, food and gear at the stair). The gold probe (4 seeds × 5 origins, 70 acts): four kinds
       by three ways, the lost sister's first steps never the map's (she goes in by the vent); deaths 14 → 3; gold-less
       acts while following 135 → 153 of the first 35 acts (19.3% → 21.9%), 256 → 284 of the first 50 (27.1% →
-      28.7%), 332 → 452 of 70 (29.3% → 33.6%: lives that had died now play on into second levels, and the cisterns'
+      28.8%), 332 → 455 of 70 (29.3% → 33.7%: lives that had died now play on into second levels, and the cisterns'
       doorway; filed OR-7363); longest gold-less stretch 10 → 12 (the barrow's robbers' camp, nine before)
 

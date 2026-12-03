@@ -49,11 +49,11 @@ export class ReferenceOrigins {
   // stair below them); door: the way down between the stones known too (told by the shrine-keeper, who knows it).
   // at 'top': the deep's second door, its vent's head in the woods, where the lost sister went in (OR-7353), and its
   // way known.
-  // at 'top', the way known is the vent's own finding ({vent}_found), which opens it from either side.
+  // at 'top', the way known is the vent's head (woods.kyrt's top_known), which teaches the vent's way within too.
   static down(s: Settlement, at: 'stones' | 'stair' | 'top', door = false, vent?: string):
     Record<'delving' | 'named' | 'found', [string, string]> {
     const t = s.id, w = `${t}_ud`, place = { stones: `${t}_wood_stones`, stair: w, top: `${t}_wood_top` }[at];
-    const found = at === 'top' && vent ? `${vent}_found` : `${t}_wood_${door ? 'door' : 'stones_known'}`;
+    const found = `${t}_wood_${at === 'top' && vent ? 'top_known' : door ? 'door' : 'stones_known'}`;
     return { delving: [`region.${place}`, 'place'], named: [`region.${w}_named`, 'fact'], found: [`region.${found}`, 'fact'] };
   }
   // What the life's reason says of the deep the world drew (DeepPurpose.woods, OR-7353): its prize, the shrine-keeper's

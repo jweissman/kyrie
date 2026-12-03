@@ -26,7 +26,7 @@ export class RegionWoods {
       ?? 'Under the beeches the ground rises to a long mound. Great mossy stones lie fallen along it, set in a row once by {old}.')
       .replace('{old}', at.old);
     const door = at.vent && at.words ? { vent: at.vent, top: at.words.top, topscene: at.words.topscene,
-      topsign: at.words.topsign, slip: at.words.slip } : undefined;
+      topsign: at.words.topsign, topknown: at.words.topknown, slip: at.words.slip } : undefined;
     // The deep place's name, its way down and its sight of awe, said here of the town (the woods' `stair`).
     const values = { t, town: s.name, w, site: at.site, old: at.old, dealer: `${t}_innkeeper`, mound, ...way,
       ...door,

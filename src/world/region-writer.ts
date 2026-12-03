@@ -462,10 +462,10 @@ export class RegionWriter {
     return [...approach ? [`${approach.settlement}_approach`] : [], ...this.notice(region, company),
       ...this.workings(region, company), ...StockOpenings.ids(company?.start?.opening)];
   }
-  // The finding of the woods' deep's vent, the fact opening its second door (RegionUndertown.vent), where it has one.
+  // The fact of the woods' deep's second door, its vent's head (RegionUndertown.vent), where it has one.
   private static vented(region: Region, s: Settlement): string[] {
     const vent = RegionUndertown.vent(region, s);
-    return vent ? [`${vent}_found`] : [];
+    return vent ? [`${s.id}_wood_top_known`] : [];
   }
   // The country's manifest (its company's own written apart, with its part: partManifest).
   static manifest(region: Region, taken: Record<string, string> = {}, beyond = false, sources = ['region.kyr']): object {
