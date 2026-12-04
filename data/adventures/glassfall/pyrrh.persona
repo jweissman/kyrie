@@ -1,0 +1,58 @@
+// Dame Isaut Pyrrh, Warden of the Fall, who sweeps the Catchfield and keeps the town off it after dark: who she is,
+// what she tells of the Fall, the stones and the Stand, the net she gives and what a king might learn of her, in one
+// file (doc/design/persona-form.md). Nim carried off the field (nim.persona) and the Fall itself are not hers.
+---
+person: pyrrh
+name: Dame Isaut Pyrrh
+at: catch
+role: Warden of the Fall
+people: human
+pronouns: she
+manner: grim
+peaceable: yes
+persona: wit 1, justice 6, worldliness 4
+---
+*A tall old woman with a broom in one hand and a hooked pole in the other is sweeping the ruts out of the sand in long strokes, as if combing a large dog.*
+DAME (she says) (before you can speak). Not on the field after dark. I say it to all comers. I said it to the Rì's own envoy.
+AGAIN:
+DAME (says Dame Isaut) (and sweeps). Still here.
+FAREWELL:
+DAME (says Dame Isaut). Under felt. Or below.
+---
+SCENE pyrrh-fall
+> [once] Ask Dame Isaut what the Fall is
+DAME (she says). The sky is a poor listener and a long rememberer. What is said on this field the sky keeps, thirty-one years, and lets back down as glass. It is not our doing. The wind comes off the Room in the Strewn.
+*She leans on the broom.*
+DAME. Midnight to two. Open ground, it will take your face off. Felt, or the cellars. And a bead is not heard with the ear. Between the back teeth. It is the one thing everyone in Cullet knows by the age of six.
+(learn fall_known) (learn bone_known)
+> [once] [if you know fall_known] Ask Dame Isaut about the stones
+DAME (CONT'D). Twelve speakers at each Fall. Each stands at a stone and says their piece, and their kin catch it.
+*She nods at the ring.*
+DAME. The names are cut when they are known. Nine and ten are not. A stranger sang at nine, the two hours through. At ten a boy held a lamp for her. They gave no names. I had a hundred and ten beds in the cellar.
+*She goes on sweeping.*
+DAME. She went on a carter's wagon before light. A baby was born in Cullet in those small hours. I have never put the two together. I am not about to.
+(learn nine_known) (learn holin_born)
+> [once] [if you know fall_known] [when not gotNets(party)] Ask Dame Isaut how a bead is caught whole
+DAME (CONT'D). It drops from the cup, as the sky means it, and on bare sand it bursts like a hailstone.
+*She unhooks a net from the pole and puts it into your hands.*
+DAME. Black horsehair. Peg them under the stones before dark. The Wardens are three, and one of us is dead.
+*She pauses.*
+DAME. The Sarks sell the felt, if you mean to be near it.
+(+1 gl_net) (Assert gotNets(party).) (learn nets_known) (learn felt_known)
+> [once] [if you know fall_known] Ask Dame Isaut about the Stand
+*Her broom stops.*
+DAME (CONT'D). Haskel Doveton's Stand. Forty seats sold to visitors in good coats, on a field I warned him off. An alderman's notion of a view.
+*She eyes the planks as a lump in a pillow.*
+DAME. If he will not take it down, it wants felt. I am short of hands and long on opinions.
+(learn stand_known)
+> [once] [when standCut(party) and afterFall()] Tell Dame Isaut of the thirty cut on the Stand
+*She listens. When you have finished, she goes on listening a while.*
+DAME (she says). Eleven. I have counted. They will be at the alehouse for a week, telling it.
+*She puts the broom against the stone.*
+DAME. Doveton will sell the next Stand to their children.
+(learn stand_cost)
+---
+SCENE seat-reflection
+> [id seat_reflection] [once] [if you know nine_known] Ask Dame Isaut what Cullet's Fall teaches a king
+DAME (says Dame Isaut). What is said in the open comes down again. Tell Dun Rì to say nothing in the hall it would not stand under.
+(learn seat_witness)
