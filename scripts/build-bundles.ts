@@ -28,3 +28,5 @@ const { FeatureMap } = await import('./feature-map');
 await FeatureMap.run(['--write']);
 const { SrdManifest } = await import('./srd-manifest');
 if (SrdManifest.main([])) { throw new Error('SRD manifest build failed'); }
+const { DocInventory } = await import('./doc-inventory');
+await AtomicFile.write(DocInventory.out, DocInventory.render());

@@ -4,6 +4,7 @@ node_modules
 # output
 out
 /doc/architecture/feature-map.md
+/doc/INVENTORY.md
 /doc/architecture/feature-pins.md
 /web/bundles.generated.json
 /web/lookbook/rows.generated.json
