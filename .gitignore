@@ -12,6 +12,7 @@ out
 /doc/architecture/perk-map.md
 /doc/handbook/
 /doc/architecture/capability-audit.md
+/doc/architecture/mission-21/rules/srd-fidelity.md
 # the old places of out/site and out/kyrie, kept ignored where a checkout still has them
 /site
 dist
