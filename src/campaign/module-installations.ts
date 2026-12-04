@@ -49,7 +49,7 @@ export class ModuleInstallations {
   // projection, when it next asks (Campaign.install): a world assembled from forty modules had projected each one's
   // newcomers as it came in, then everyone twice over at the end (0.5 s of a new life's start).
   // part: a part joined among its host's own (ModuleExtension), its creatures where its campaign keeps them.
-  static populate(next: CampaignInstance & { live?: World }, creatures: CreatureStore,
+  static populate(next: InstalledInstance, creatures: CreatureStore,
     current: Parameters<typeof Membership.live>[1], part = false) {
     const had = new Set(Object.keys(current.inhabitants)), held = new Set(creatures.live.map(c => c.id));
     const actors = next.campaign!.actors.filter(a => !had.has(a.id));
@@ -57,7 +57,7 @@ export class ModuleInstallations {
     const catalog = CreatureStore.catalogOf(next.module.catalog);
     const store = creatures.with(catalog, added.map(entry => this.creature(catalog, entry)),
       part ? next.campaign!.creatures.map(c => c.id) : undefined);
-    const world = next.live ?? new World(next.module, next.world);
+    const world = next.live;
     CreatureFacts.initialize(world, actors, store);
     Progression.outcomes(world, next.campaign!);
     for (const actor of next.campaign!.actors) {
