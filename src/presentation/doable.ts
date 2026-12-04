@@ -1,7 +1,7 @@
-import { ChoiceList, type Choice } from '../ui/choice-list';
+import { ChoiceList, type Choice } from './choice-list';
 import type { Act, Screen } from './screen-types';
-import { Attending } from '../ui/attention';
-import { SceneModel } from '../ui/scene';
+import { Attending } from './attending';
+import { SceneModel } from './scene';
 import { Attest, type Witness } from './attest';
 import type { Aspect, Glance, Lens, Promoted } from './glance-types';
 import { Fold } from './fold';

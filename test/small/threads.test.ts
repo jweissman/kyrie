@@ -3,8 +3,8 @@ import { Atlas, type Kind, type Where } from '../support/atlas';
 import { Glanced } from '../support/glanced';
 import { Threads } from '../../src/frame/threads';
 import { Fold } from '../../src/presentation/fold';
-import { TalkFocus } from '../../src/ui/talk-focus';
-import type { Choice } from '../../src/ui/choice-list';
+import { TalkFocus } from '../../src/presentation/talk-focus';
+import type { Choice } from '../../src/presentation/choice-list';
 import type { Frame } from '../../src/creation/protocol';
 
 // The Atlas's threads over one frame (Threads; the owner, 30 November: "the indicator threads should never lie or be

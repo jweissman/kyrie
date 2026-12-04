@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
-import { ChoiceList, type Choice } from '../../../src/ui/choice-list';
+import { ChoiceList, type Choice } from '../../../src/presentation/choice-list';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Conflict › Words that could cost a life (OR-2091,
 // OR-2092; the owner's rulings: danger is genuine, an unwarned fight is rarely lethal, the place forebodes it). In the

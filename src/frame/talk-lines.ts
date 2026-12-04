@@ -1,6 +1,6 @@
-import type { Choice } from '../ui/choice-list';
-import { Attending, type Attention } from '../ui/attention';
-import { SceneModel } from '../ui/scene';
+import type { Choice } from '../presentation/choice-list';
+import { Attending, type Attention } from '../presentation/attending';
+import { SceneModel } from '../presentation/scene';
 import type { Frame } from '../creation/protocol';
 import { Words } from '../presentation/words';
 import { Noted } from '../presentation/noted';

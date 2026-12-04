@@ -4,7 +4,7 @@ import '../support/tiny';
 import { createElement, isValidElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { FightMoves, type Aiming } from '../../web/reader/stage/fight-moves';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import type { ReaderApp } from '../../web/reader/reader-app';
 
 // Whom to strike, asked in place of the hand's rows (the owner's playtest, 26 November, OR-1296: choosing a target had

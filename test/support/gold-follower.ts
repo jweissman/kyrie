@@ -4,7 +4,7 @@ import { Fold } from '../../src/presentation/fold';
 import { Creation } from '../../web/engine/creation';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import type { Frame } from '../../src/creation/protocol';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import { Walked } from './walked';
 
 // A player who follows the gold and nothing else (the owner, 28 November, afternoon: "I still feel like I'm wandering

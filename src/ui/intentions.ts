@@ -1,4 +1,4 @@
-import { ChoiceList, type Choice, type Section } from './choice-list';
+import { ChoiceList, type Choice, type Section } from '../presentation/choice-list';
 import type { Screen } from '../presentation/screen-types';
 
 // What the player might do, grouped by the kind of attention it takes rather than by everything the rules allow:

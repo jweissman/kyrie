@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ChoiceList } from '../src/ui/choice-list';
-import type { Choice } from '../src/ui/choice-list';
+import { ChoiceList } from '../src/presentation/choice-list';
+import type { Choice } from '../src/presentation/choice-list';
 import { Tiny } from './support/tiny';
 
 // Nothing that may hurt is done unasked, and the asking gives nothing away: every word on a speaking door asks first,

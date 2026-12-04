@@ -1,4 +1,4 @@
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import { MenuModel } from '../../src/frame/menu-model';
 import type { ReaderApp } from './reader-app';
 

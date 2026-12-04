@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from './support/tiny';
 import { QuestionMenu } from '../src/frame/question-menu';
 import type { Frame } from '../src/creation/protocol';
-import type { Choice } from '../src/ui/choice-list';
+import type { Choice } from '../src/presentation/choice-list';
 import { MenuTree } from '../src/frame/menu-tree';
 
 // An act that exposes one of the company to a hazard is asked about before it is done, as any act that may hurt is

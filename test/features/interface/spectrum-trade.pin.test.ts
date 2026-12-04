@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { ReaderApp } from '../../../web/reader/reader-app';
-import type { Choice } from '../../../src/ui/choice-list';
+import type { Choice } from '../../../src/presentation/choice-list';
 import type { Ware } from '../../../src/frame/wares';
 import { TradeQuestion } from '../../../src/frame/trade-question';
 import { ZxScreen } from '../../../web/reader/spectrum/zx-screen';

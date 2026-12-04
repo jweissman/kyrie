@@ -5,7 +5,7 @@ import { TalkStage } from '../../web/reader/stage/talk-stage';
 import { TalkLines } from '../../src/frame/talk-lines';
 import { LineMoments } from '../../src/presentation/line-moments';
 import type { Frame } from '../../src/creation/protocol';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 
 // A check's dice in a conversation are never a line of what was said (the owner's ruling 1; M22's deployed recording:
 // "Nest makes the persuasion check (d20 17 + charisma 0 = 17 against 13)." among the words), nor a fold of the page's

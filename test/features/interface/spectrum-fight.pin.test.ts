@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { ReaderApp } from '../../../web/reader/reader-app';
 import type { CombatScreen, CombatantRow } from '../../../src/presentation/screen-types';
-import { ChoiceList } from '../../../src/ui/choice-list';
+import { ChoiceList } from '../../../src/presentation/choice-list';
 import { ZxSides } from '../../../web/reader/spectrum/zx-sides';
 import { ZxGrids } from '../../../web/reader/spectrum/zx-grid';
 import { ZxTree } from '../../../web/reader/spectrum/zx-tree';

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import { Typography } from '../../src/presentation/typography';
-import type { SceneSubject } from '../../src/ui/scene';
+import type { SceneSubject } from '../../src/presentation/scene';
 import type { Frame } from '../../src/creation/protocol';
 import type { Offer } from './offer';
 import type { ProtoState, Recorded } from './proto';

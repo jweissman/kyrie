@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ChoiceList } from '../src/ui/choice-list';
+import { ChoiceList } from '../src/presentation/choice-list';
 
 // A way into a place that more than one way leads into is told by its own name, so that the page says which way it
 // is: What Tessary Owes' two ways into the Strongrooms, through the black wall and up the drowned city's drain, were

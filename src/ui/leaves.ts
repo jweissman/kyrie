@@ -1,10 +1,10 @@
 import type { Why } from '../presentation/glance-types';
 import { Aspects } from '../presentation/aspects';
-import { Attending } from './attention';
-import type { Choice } from './choice-list';
+import { Attending } from '../presentation/attending';
+import type { Choice } from '../presentation/choice-list';
 import type { Reading } from './affordances';
 import type { Candidate, Kind } from './promotion';
-import type { SceneSubject } from './scene';
+import type { SceneSubject } from '../presentation/scene';
 import type { Screen } from '../presentation/screen-types';
 
 // Whether the company is warned off, or engaged in an occasion, where it stands.

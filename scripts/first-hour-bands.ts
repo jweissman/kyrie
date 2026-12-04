@@ -2,7 +2,7 @@ import type { Campaign } from '../src/campaign/campaign';
 import type { Creature } from '../src/creature';
 import type { CombatEvent } from '../src/model';
 import { DangerSense, type Danger } from '../src/presentation/danger-sense';
-import { Marks } from '../src/ui/marks';
+import { Marks } from '../src/presentation/marks';
 import { Environment } from '../src/campaign/environment';
 import { ModuleWriter } from 'kyr-lang';
 import { NoviceCountry, type Band } from './novice-country';

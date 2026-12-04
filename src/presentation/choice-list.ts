@@ -1,12 +1,12 @@
-import type { Act, CombatScreen, ExitRow, ItemRow, MemberRow, Screen, TargetRow, Transition } from '../presentation/screen-types';
-import { Patience } from '../presentation/patience'; import { Tending } from './tending'; import { Marks } from './marks';
-import { Counted } from '../counted'; import { OutOf } from '../presentation/out-of';
-import { SpellSchools } from '../presentation/spell-schools'; import { ChoicePrice } from './choice-price';
-import type { Mark } from '../presentation/glance-types';
+import type { Act, CombatScreen, ExitRow, ItemRow, MemberRow, Screen, TargetRow, Transition } from './screen-types';
+import { Patience } from './patience'; import { Tending } from './tending'; import { Marks } from './marks';
+import { Counted } from '../counted'; import { OutOf } from './out-of';
+import { SpellSchools } from './spell-schools'; import { ChoicePrice } from './choice-price';
+import type { Mark } from './glance-types';
 import { ChoiceWords } from './choice-words';
 import { ChoiceTries } from './choice-tries';
 import { TradeModel } from './trade-model';
-import { WayNames } from './way-names'; import { ChoiceIds } from '../presentation/choice-ids'; import { Wards } from './wards';
+import { WayNames } from './way-names'; import { ChoiceIds } from './choice-ids'; import { Wards } from './wards';
 
 export type Tone = 'way' | 'person' | 'creature' | 'thing' | 'company' | 'item' | 'member' | 'ability' | 'spell';
 // One thing the player can choose. A choice either performs its command when chosen or opens a short list of

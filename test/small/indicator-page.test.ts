@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import type { Aspect, Promoted } from '../../src/presentation/glance-types';
 import { Indicator, type Carrying } from '../../src/presentation/indicator';
 import { Signs } from '../../src/presentation/signs';

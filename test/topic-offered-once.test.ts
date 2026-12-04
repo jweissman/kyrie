@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ChoiceList } from '../src/ui/choice-list';
+import { ChoiceList } from '../src/presentation/choice-list';
 
 // Quittance's ll 10 (QTC-A21): a topic had been offered under "Talk to Hob" and again, once met, at the top level of
 // the page. It is offered once, under the one it is said to, in the talk and out of it; asked from outside a talk, it

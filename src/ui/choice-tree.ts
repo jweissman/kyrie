@@ -1,4 +1,4 @@
-import type { Choice, Section } from './choice-list';
+import type { Choice, Section } from '../presentation/choice-list';
 
 // What opening a choice closes: the choices beside it (one open thing per subject at a time). One opened inside
 // another (Guard, in a fight's other abilities, opening whom to guard) is beside only those in the same list, and

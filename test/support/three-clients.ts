@@ -17,7 +17,7 @@ import { PlayerView } from '../../src/presentation/player-view';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Narrator } from '../../src/presentation/narrator';
 import { Digest } from '../../src/session/digest';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import type { Frame } from '../../src/creation/protocol';
 
 // What one client shows at a step (OR-1450, engine-focus.md §6): the world (its digest) and where the company is;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { WorldStage } from '../../web/reader/stage/world-stage';
 import type { ReaderApp } from '../../web/reader/reader-app';
-import type { SceneSubject } from '../../src/ui/scene';
+import type { SceneSubject } from '../../src/presentation/scene';
 import type { Glance, Promoted } from '../../src/presentation/glance-types';
 import { Likenesses } from '../../src/presentation/likenesses';
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ChoiceList, type Choice } from '../src/ui/choice-list';
+import { ChoiceList, type Choice } from '../src/presentation/choice-list';
 
 // Low Water's 5 and the Liberty of the Ice's 10 (AUT-03, ICE-10): a topic could not take an answer, so a question put
 // to the company was a topic that opened three more, and the page could not show them as answers to it. A topic

@@ -1,5 +1,5 @@
-import type { Scene } from '../ui/scene';
-import type { Choice } from '../ui/choice-list';
+import type { Scene } from './scene';
+import type { Choice } from './choice-list';
 import { GroundRules, type GroundsAt } from './ground-rules';
 import type { Unjustified } from './glance-types';
 

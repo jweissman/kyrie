@@ -3,7 +3,7 @@ import '../../src/canon/setting-install';
 import '../../src/paintings/presentation-install';
 import { Component } from 'react';
 import { createRoot } from 'react-dom/client';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import { Moments } from './moments';
 import type { Offer } from './offer';
 import type { Kit } from './parts';

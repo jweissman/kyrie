@@ -1,6 +1,6 @@
 import { Attest, type Attested, type Projected, type Witness } from './attest';
-import type { Choice } from '../ui/choice-list';
-import { Attending } from '../ui/attention';
+import type { Choice } from './choice-list';
+import { Attending } from './attending';
 
 // A container's mark (an opener's row, a thing gathered by focus, the row that turns a page, a rail mark over its
 // lens, a likeness, a place on the map) is the fold of what its leaves bear, and can be made no other way (the

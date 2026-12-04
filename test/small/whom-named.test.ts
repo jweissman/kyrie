@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { Glanced } from '../support/glanced';
-import { SceneModel } from '../../src/ui/scene';
+import { SceneModel } from '../../src/presentation/scene';
 
 // Whom an open job names, found (the owner's play, 6 November: the merchant who gives the corn-store's key was one of
 // many equal faces, and nothing on the green led to him; M19-86). The aim followed that names a person leads the page

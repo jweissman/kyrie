@@ -1,8 +1,8 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Frame } from '../../src/creation/protocol';
-import { SceneModel } from '../../src/ui/scene';
-import { Attending } from '../../src/ui/attention';
+import { SceneModel } from '../../src/presentation/scene';
+import { Attending } from '../../src/presentation/attending';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { TalkStage } from '../../web/reader/stage/talk-stage';

@@ -6,7 +6,7 @@ import type { CreatureGenerationContext } from '../content';
 import { ModuleWriter, ModuleParser, type World, type Predicate, ObservationText, EndingOrder, Chapters } from 'kyr-lang';
 import { ScreenModel } from '../ui/screen-model';
 import type { Screen } from '../presentation/screen-types';
-import { ChoiceList, type Choice } from '../ui/choice-list';
+import { ChoiceList, type Choice } from '../presentation/choice-list';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view';
 import { Narrator } from '../presentation/narrator';
 import { Narration } from '../presentation/narration';

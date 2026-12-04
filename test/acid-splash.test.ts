@@ -7,7 +7,7 @@ import { ItemCatalog } from '../src/item-catalog';
 import { MechanicsText } from '../src/presentation/mechanics-text';
 import { SpellSelection } from '../src/rules/spell-selection';
 import { SpellResistance } from '../src/rules/spell-resistance';
-import { ChoiceList } from '../src/ui/choice-list';
+import { ChoiceList } from '../src/presentation/choice-list';
 import { CombatModel } from '../src/ui/combat-model';
 import { Creation } from '../web/engine/creation';
 import { Laboratory } from '../scripts/laboratory';

@@ -2,9 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
-import { Attending } from '../src/ui/attention';
-import { SceneModel } from '../src/ui/scene';
-import { TalkFocus } from '../src/ui/talk-focus';
+import { Attending } from '../src/presentation/attending';
+import { SceneModel } from '../src/presentation/scene';
+import { TalkFocus } from '../src/presentation/talk-focus';
 import { Glanced } from './support/glanced';
 
 // A mark keeps its promise (the owner's play of 10 November): a likeness marked green as having something for the

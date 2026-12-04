@@ -1,7 +1,7 @@
 import type { SkillRow } from '../../src/presentation/character-sheet';
 import { Fragment, useState } from 'react';
 import type { MemberRow, Screen } from '../../src/presentation/screen-types';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import type { CharacterSheet, DevelopmentOption } from '../../src/presentation/character-sheet';
 import type { ReaderApp } from './reader-app';
 import type { LikenessFrame } from '../../src/ui/likeness-frame';

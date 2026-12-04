@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Glyphs } from '../creation/glyphs';
-import type { Choice } from '../../../src/ui/choice-list';
+import type { Choice } from '../../../src/presentation/choice-list';
 import { ChoiceIds } from '../../../src/presentation/choice-ids';
-import type { SceneSubject } from '../../../src/ui/scene';
+import type { SceneSubject } from '../../../src/presentation/scene';
 import type { ExitRow, Screen } from '../../../src/presentation/screen-types';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';

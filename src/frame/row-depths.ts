@@ -1,5 +1,5 @@
 import type { Frame } from '../creation/protocol';
-import type { Choice } from '../ui/choice-list';
+import type { Choice } from '../presentation/choice-list';
 import type { Leaf } from '../presentation/fold';
 import { FourWords } from './four-words';
 import type { Menu } from './menu-model';

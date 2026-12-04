@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
-import type { Choice } from '../../../src/ui/choice-list';
+import type { Choice } from '../../../src/presentation/choice-list';
 import type { ReaderApp } from '../reader-app';
-import { SceneModel, type SceneSubject } from '../../../src/ui/scene';
+import { SceneModel, type SceneSubject } from '../../../src/presentation/scene';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
 import { Act, type Draw } from './act';

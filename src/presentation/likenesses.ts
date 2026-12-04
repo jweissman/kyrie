@@ -1,7 +1,7 @@
 import type { Aspect, Glance, Likeness } from './glance-types';
 import type { Screen } from './screen-types';
-import { SceneModel, type Scene } from '../ui/scene';
-import type { Choice } from '../ui/choice-list';
+import { SceneModel, type Scene } from './scene';
+import type { Choice } from './choice-list';
 import { Attest, type Projected } from './attest';
 
 // What each likeness here is to the company, said once by the engine for the page to draw as it is (M21's PL-32): the

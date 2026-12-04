@@ -3,7 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ChoiceList, type Choice } from '../src/ui/choice-list';
+import { ChoiceList, type Choice } from '../src/presentation/choice-list';
 
 // Preparing a spell takes an hour of study or prayer, and each spell offered to prepare says so beside it, as a
 // journey says how long it is (the register's CMB-11: a spell's hour of preparing went unsaid).

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Affordances, type Reading } from '../../src/ui/affordances';
-import type { Scene } from '../../src/ui/scene';
+import type { Scene } from '../../src/presentation/scene';
 import type { Screen } from '../../src/presentation/screen-types';
 
 // A question asked again, which changes nothing, is never the gentle way led with past a danger (OR-416: a walk that

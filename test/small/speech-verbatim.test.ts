@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { SceneTold } from '../../src/frame/scene-told';
-import { SceneModel } from '../../src/ui/scene';
+import { SceneModel } from '../../src/presentation/scene';
 import { TerminalScene } from '../../src/cli/terminal-scene';
 import { Typography } from '../../src/presentation/typography';
 import { ZxPlay } from '../../web/reader/spectrum/zx-play';

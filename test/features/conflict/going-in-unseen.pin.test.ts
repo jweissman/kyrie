@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
 import { PlayerView } from '../../../src/presentation/player-view';
-import { ChoiceList, type Choice } from '../../../src/ui/choice-list';
+import { ChoiceList, type Choice } from '../../../src/presentation/choice-list';
 import { Checks } from '../../../src/rules/checks';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Conflict › Going in unseen (OR-2095). In the

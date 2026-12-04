@@ -1,4 +1,4 @@
-import type { Act } from '../presentation/screen-types';
+import type { Act } from './screen-types';
 
 // An act's words and its one way of doing it, said as one: run on where the words lead into it ("Take for Bran",
 // "Buy a ration"), else apart ("Lift it — Bran takes the weight"). A choice's name of parts ("Lift it; Bran takes the

@@ -1,10 +1,10 @@
 import type { Campaign } from '../../src/campaign/campaign';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Narrator } from '../../src/presentation/narrator';
-import { SceneModel } from '../../src/ui/scene';
-import { Attending } from '../../src/ui/attention';
-import type { Choice } from '../../src/ui/choice-list';
-import { TalkFocus } from '../../src/ui/talk-focus';
+import { SceneModel } from '../../src/presentation/scene';
+import { Attending } from '../../src/presentation/attending';
+import type { Choice } from '../../src/presentation/choice-list';
+import { TalkFocus } from '../../src/presentation/talk-focus';
 import { Emphasis } from '../../src/presentation/emphasis';
 
 // What someone's likeness is drawn for is found again inside: a person drawn blue has a question to ask drawn blue and

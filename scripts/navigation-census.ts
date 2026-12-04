@@ -9,7 +9,7 @@ import { readdirSync } from 'node:fs';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ChoiceList } from '../src/ui/choice-list';
+import { ChoiceList } from '../src/presentation/choice-list';
 import { ModuleWriter } from 'kyr-lang';
 import type { Campaign } from '../src/campaign/campaign';
 import { DrawnWorld } from '../src/composition/drawn-world';

@@ -1,4 +1,4 @@
-import type { Choice } from '../ui/choice-list';
+import type { Choice } from '../presentation/choice-list';
 import type { Leaf } from '../presentation/fold';
 import { Emphasis } from '../presentation/emphasis';
 import type { Projected } from '../presentation/attest';

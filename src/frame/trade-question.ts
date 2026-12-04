@@ -1,5 +1,5 @@
-import type { Choice } from '../ui/choice-list';
-import type { Counter } from '../ui/trade-model';
+import type { Choice } from '../presentation/choice-list';
+import type { Counter } from '../presentation/trade-model';
 import { Words } from '../presentation/words';
 import type { Ware } from './wares';
 import { Paging } from './paging';

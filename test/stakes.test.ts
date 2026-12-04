@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { ScreenModel } from '../src/ui/screen-model';
-import { SceneModel } from '../src/ui/scene';
+import { SceneModel } from '../src/presentation/scene';
 import { Narrator } from '../src/presentation/narrator';
 
 // The place by salience: whoever the company has a stake in is met first, and the way its aim names is gone by

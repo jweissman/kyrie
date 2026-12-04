@@ -1,4 +1,4 @@
-import { Marks } from '../ui/marks';
+import { Marks } from './marks';
 import type { Screen } from './screen-types';
 import { AimSaid } from './aim-said';
 import { Engaged } from './engaged';

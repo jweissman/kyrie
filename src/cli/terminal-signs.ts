@@ -1,4 +1,4 @@
-import { ChoiceList, type Choice } from '../ui/choice-list';
+import { ChoiceList, type Choice } from '../presentation/choice-list';
 import { Signs } from '../presentation/signs';
 import { Grave } from '../presentation/grave';
 import type { Glance } from '../presentation/glance-types';

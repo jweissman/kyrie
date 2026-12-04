@@ -1,7 +1,7 @@
 import { Content } from '../content';
-import { ItemUses } from '../presentation/item-uses';
+import { ItemUses } from './item-uses';
 import type { Choice } from './choice-list';
-import type { Act, Screen } from '../presentation/screen-types';
+import type { Act, Screen } from './screen-types';
 
 // Whoever of the company is hurt, or has something on them a remedy lifts, can be tended where the company stands:
 // under their name, each spell and each thing carried that would mend them, said by who would do it. Play 9's bard

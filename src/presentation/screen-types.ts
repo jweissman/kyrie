@@ -1,7 +1,7 @@
 import type { BondRow } from '../ui/bonds-shown';
 import type { QuarterRow } from '../ui/quarters';
 import type { Surface } from 'kyr-lang';
-import type { Counter } from '../ui/trade-model';
+import type { Counter } from './trade-model';
 import type { Danger } from './danger-sense';
 import type { CharacterSheet, Development, Recruit } from './character-sheet';
 import type { Face } from '../ports/presentation-resources';

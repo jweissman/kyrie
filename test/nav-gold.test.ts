@@ -2,7 +2,7 @@ import { SceneRail } from '../web/reader/stage/scene-rail';
 import { beforeAll, describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import type { Choice } from '../src/ui/choice-list';
+import type { Choice } from '../src/presentation/choice-list';
 import { QuestionMenu } from '../src/frame/question-menu';
 import { Act } from '../web/reader/stage/act';
 import { GlanceStage } from '../web/reader/stage/glance';

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
 import { ScreenModel } from '../../../src/ui/screen-model';
-import { ChoiceList, type Choice } from '../../../src/ui/choice-list';
-import { Marks } from '../../../src/ui/marks';
+import { ChoiceList, type Choice } from '../../../src/presentation/choice-list';
+import { Marks } from '../../../src/presentation/marks';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Conflict › A band heard below, reckoned on the way
 // down (OR-2662). At the barrow's back-stone the halls' restless dead were heard below ("a breath let out, and out,

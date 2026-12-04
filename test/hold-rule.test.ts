@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ChoiceList } from '../src/ui/choice-list';
+import { ChoiceList } from '../src/presentation/choice-list';
 import type { Act } from '../src/presentation/screen-types';
 
 // Nothing is held (the owner, 23 November, OR-185: "No long presses"; a night's rest, a camp and a journey had been

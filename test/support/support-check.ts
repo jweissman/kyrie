@@ -2,9 +2,9 @@ import { Attest } from '../../src/presentation/attest';
 import { Doable } from '../../src/presentation/doable';
 import { Emphasis } from '../../src/presentation/emphasis';
 import type { Aspect, Glance } from '../../src/presentation/glance-types';
-import { Attending } from '../../src/ui/attention';
-import type { Choice } from '../../src/ui/choice-list';
-import { SceneModel } from '../../src/ui/scene';
+import { Attending } from '../../src/presentation/attending';
+import type { Choice } from '../../src/presentation/choice-list';
+import { SceneModel } from '../../src/presentation/scene';
 import type { Screen } from '../../src/presentation/screen-types';
 
 // What a container promises is borne by something inside it (the opportunity architecture, AT-07 §5 step 1; AT-05,

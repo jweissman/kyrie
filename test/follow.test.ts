@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { SceneModel } from '../src/ui/scene';
+import { SceneModel } from '../src/presentation/scene';
 
 // One who follows the company goes where it goes. The Liberty of the Ice's Callow, in custody, was announced in every
 // room over a day's walking (its friction 14); the Banns at Hessel's Rupert, asked to come and tell his mother,

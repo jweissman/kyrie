@@ -6,7 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { MenuModel } from '../src/frame/menu-model';
 import { QuestionMenu } from '../src/frame/question-menu';
 import { MenuTree } from '../src/frame/menu-tree';
-import { Attending } from '../src/ui/attention';
+import { Attending } from '../src/presentation/attending';
 import { Wares } from '../src/frame/wares';
 import { Glanced } from './support/glanced';
 import { MapView } from '../web/reader/map-view';

@@ -1,5 +1,5 @@
 import type { MouseEvent, ReactNode } from 'react';
-import type { Choice } from '../../../src/ui/choice-list';
+import type { Choice } from '../../../src/presentation/choice-list';
 import type { Mark } from '../../../src/presentation/glance-types';
 import type { ReaderApp } from '../reader-app';
 import type { View } from '../../../src/frame/menu-model';

@@ -3,7 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ChoiceList, type Choice } from '../src/ui/choice-list';
+import { ChoiceList, type Choice } from '../src/presentation/choice-list';
 import type { CampaignEvent } from '../src/campaign/campaign';
 
 // The Long Man, played by the labels a player sees: the wall, the keeper that walks it, the steward's bronze, and the

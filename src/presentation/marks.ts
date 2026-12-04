@@ -1,8 +1,8 @@
 import { FictionalTime } from '../campaign/fictional-time';
-import type { Mark } from '../presentation/glance-types';
+import type { Mark } from './glance-types';
 import { ChoiceList, type Choice, type Section } from './choice-list';
-import { Patience } from '../presentation/patience';
-import type { Act, ExitRow, Screen, TargetRow } from '../presentation/screen-types';
+import { Patience } from './patience';
+import type { Act, ExitRow, Screen, TargetRow } from './screen-types';
 
 // What a choice risks, said on it before it is chosen, wherever it is drawn (the glance, every way, More): a way with
 // no coming back, what cannot be undone, a fight and how it would go, a trap, a risk on something not looked at

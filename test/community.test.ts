@@ -6,7 +6,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
-import { SceneModel } from '../src/ui/scene';
+import { SceneModel } from '../src/presentation/scene';
 import { Communities } from '../src/world/community/community';
 import { RegionGrowth } from '../src/world/region-growth';
 import { GeneratedWorld } from './support/generated';

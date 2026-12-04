@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { SceneModel } from '../../src/ui/scene';
-import type { Choice } from '../../src/ui/choice-list';
+import { SceneModel } from '../../src/presentation/scene';
+import type { Choice } from '../../src/presentation/choice-list';
 import { GlanceStage } from '../../web/reader/stage/glance';
 import type { ReaderApp } from '../../web/reader/reader-app';
 

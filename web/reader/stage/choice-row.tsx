@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, MouseEvent, ReactNode, Ref } from 'react';
-import type { Choice } from '../../../src/ui/choice-list';
+import type { Choice } from '../../../src/presentation/choice-list';
 import { Act, type Draw } from './act';
 import type { Attested } from '../../../src/presentation/attest';
 import { Presses } from '../../../src/presentation/press';

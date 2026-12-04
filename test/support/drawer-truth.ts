@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { Frame } from '../../src/creation/protocol';
 import { Emphasis } from '../../src/presentation/emphasis';
 import { Indicator } from '../../src/presentation/indicator';
-import { SceneModel } from '../../src/ui/scene';
+import { SceneModel } from '../../src/presentation/scene';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { TalkStage } from '../../web/reader/stage/talk-stage';

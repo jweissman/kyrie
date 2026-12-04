@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ModuleWriter } from 'kyr-lang';
-import { Attending } from '../../src/ui/attention';
-import { SceneModel } from '../../src/ui/scene';
+import { Attending } from '../../src/presentation/attending';
+import { SceneModel } from '../../src/presentation/scene';
 
 // Someone dangerous is talked to only when there is something to be said to them now, not because something is
 // written for them for later (M21's playability list, PL-20): the hobs' Gaffer, whose terms wait on a parley, had been

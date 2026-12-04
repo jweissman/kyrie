@@ -4,7 +4,7 @@ import { RepeatGuard } from '../../src/session/repeat-guard';
 import { EngineRepeat } from '../../web/engine/engine-repeat';
 import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 
 // The engine refuses a duplicate (the owner, 28 November, evening, OR-2226: "the engine itself should also reject
 // duplicate back to back commands within a certain timeframe (could be hinted to presentation layer as 'this must be

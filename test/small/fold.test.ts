@@ -3,7 +3,7 @@ import { Glob } from 'bun';
 import { Attest, type Projected, type Witness } from '../../src/presentation/attest';
 import { Fold, type Leaf } from '../../src/presentation/fold';
 import type { Promoted } from '../../src/presentation/glance-types';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 
 // A container's mark is the fold of its leaves, and can be made no other way (AT-07 §4 I1, I2; the owner, 19
 // November: a container lit by its own reasons must not be constructible). On a synthetic choice hierarchy: an opener

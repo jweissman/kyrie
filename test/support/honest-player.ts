@@ -1,8 +1,8 @@
 import type { PlaySession } from '../../src/session/play-session';
 import { Travel } from '../../src/session/travel';
-import { SceneModel } from '../../src/ui/scene';
-import { Attending } from '../../src/ui/attention';
-import { TalkFocus } from '../../src/ui/talk-focus';
+import { SceneModel } from '../../src/presentation/scene';
+import { Attending } from '../../src/presentation/attending';
+import { TalkFocus } from '../../src/presentation/talk-focus';
 import { Glanced } from './glanced';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { LedAgain } from '../../src/presentation/led-again';

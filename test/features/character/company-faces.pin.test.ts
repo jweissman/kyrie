@@ -4,7 +4,7 @@ import { EngineHost } from '../../../web/engine/engine-host';
 import type { Frame, Message } from '../../../src/creation/protocol';
 import type { PlaySession } from '../../../src/session/play-session';
 import { CompanyFaces } from '../../../src/autoplay/company-faces';
-import { SceneModel } from '../../../src/ui/scene';
+import { SceneModel } from '../../../src/presentation/scene';
 import { Foregone } from '../../../src/ui/foregone';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts.

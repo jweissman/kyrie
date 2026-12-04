@@ -2,7 +2,7 @@ import { Fold, type Leaf } from '../presentation/fold';
 import type { Attested } from '../presentation/attest';
 import type { Question } from '../frame/talk-question';
 import type { Glance, Promoted } from '../presentation/glance-types';
-import type { Choice } from '../ui/choice-list';
+import type { Choice } from '../presentation/choice-list';
 import type { Signed } from './terminal-signs';
 
 // What a row the terminal lists is marked by: the leaves the engine's question holds for it, read as the page reads

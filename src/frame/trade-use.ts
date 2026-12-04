@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Choice } from '../ui/choice-list';
-import { Attending } from '../ui/attention';
+import type { Choice } from '../presentation/choice-list';
+import { Attending } from '../presentation/attending';
 import type { Ware } from './wares';
 
 // Whether trading with someone is worth leading with (the owner's play, 30 November: "Trade is promoted when nothing

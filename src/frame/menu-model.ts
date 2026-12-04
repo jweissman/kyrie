@@ -1,8 +1,8 @@
-import type { Choice, Section } from '../ui/choice-list';
+import type { Choice, Section } from '../presentation/choice-list';
 import { ChoiceTree } from '../ui/choice-tree';
 import { ChoiceIds } from '../presentation/choice-ids';
-import { SceneModel, type Scene } from '../ui/scene';
-import type { Examined, Talk } from '../ui/attention';
+import { SceneModel, type Scene } from '../presentation/scene';
+import type { Examined, Talk } from '../presentation/attending';
 import type { Frame, Request } from '../creation/protocol';
 import type { Glance, Promoted } from '../presentation/glance-types';
 import { Words } from '../presentation/words';

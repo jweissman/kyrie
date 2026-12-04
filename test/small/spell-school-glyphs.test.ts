@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { SpellSchools } from '../../src/presentation/spell-schools';
 import { Emblems } from '../../src/presentation/emblems';
-import { ChoiceList } from '../../src/ui/choice-list';
+import { ChoiceList } from '../../src/presentation/choice-list';
 import { AbilityRows } from '../../src/ui/ability-rows';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import type { CombatScreen } from '../../src/presentation/screen-types';

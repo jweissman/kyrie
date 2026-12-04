@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import type { Ware } from '../../src/frame/wares';
 import { TradeQuestion, type Trading } from '../../src/frame/trade-question';
 import { Focusing, type Focus } from '../../src/session/focus';

@@ -3,7 +3,7 @@ import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
 import { Battle } from '../src/battle';
 import { CombatModel } from '../src/ui/combat-model';
-import { ChoiceList } from '../src/ui/choice-list';
+import { ChoiceList } from '../src/presentation/choice-list';
 import { ItemCatalog } from '../src/item-catalog';
 import { ItemUses } from '../src/presentation/item-uses';
 

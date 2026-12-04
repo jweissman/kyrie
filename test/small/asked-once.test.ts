@@ -7,7 +7,7 @@ import { MenuTree } from '../../src/frame/menu-tree';
 import { TalkQuestion } from '../../src/frame/talk-question';
 import { Grave } from '../../src/presentation/grave';
 import type { Frame } from '../../src/creation/protocol';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 import { Act } from '../../web/reader/stage/act';

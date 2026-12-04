@@ -4,7 +4,7 @@ import { ToldLines } from '../../src/presentation/told-lines';
 import { ScreenEconomy } from '../../src/presentation/screen-economy';
 import type { Exchange, ExchangeLine } from '../../src/presentation/narrator';
 import type { Frame } from '../../src/creation/protocol';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import { Act } from '../../web/reader/stage/act';
 import type { ReaderApp } from '../../web/reader/reader-app';
 

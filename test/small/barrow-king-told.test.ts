@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { ChoiceList } from '../../src/ui/choice-list';
+import { ChoiceList } from '../../src/presentation/choice-list';
 
 // The great barrow's last king (data/generation/works/great_barrow.kyrt), more than a fresh warrior alone can take now
 // that a blow for nothing no longer makes him bleed (R9-06, the lead's ruling of 13 November), must be told and

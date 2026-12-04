@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Marks } from '../../src/ui/marks';
+import { Marks } from '../../src/presentation/marks';
 
 // A fight that can end the life of the one who plays asks before it is begun (OR-322): one that could be lost, or one
 // in which the reckoning's own fights felled the one who plays, however often the company won them. The quantity

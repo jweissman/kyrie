@@ -7,8 +7,8 @@ import { QuestionMenu } from '../../src/frame/question-menu';
 import { Act } from '../../web/reader/stage/act';
 import { PlaceStage } from '../../web/reader/stage/place-stage';
 import { GlanceStage } from '../../web/reader/stage/glance';
-import { SceneModel } from '../../src/ui/scene';
-import { Attending } from '../../src/ui/attention';
+import { SceneModel } from '../../src/presentation/scene';
+import { Attending } from '../../src/presentation/attending';
 import type { AppState, ReaderApp } from '../../web/reader/reader-app';
 
 // What an opener is led for is drawn on the row inside it that bears it, and the row that turns a lens's page is

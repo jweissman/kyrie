@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Battle } from '../../src/arena';
 import { Content } from '../../src/content';
 import { CombatModel } from '../../src/ui/combat-model';
-import { ChoiceList } from '../../src/ui/choice-list';
+import { ChoiceList } from '../../src/presentation/choice-list';
 import type { Fighter } from '../../src/model';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';

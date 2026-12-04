@@ -1,6 +1,6 @@
-import type { Attention } from '../../src/ui/attention';
-import type { Choice } from '../../src/ui/choice-list';
-import { SceneModel } from '../../src/ui/scene';
+import type { Attention } from '../../src/presentation/attending';
+import type { Choice } from '../../src/presentation/choice-list';
+import { SceneModel } from '../../src/presentation/scene';
 import type { Frame } from '../../src/creation/protocol';
 import { Moments, type Beat } from './moments';
 import { Offers, type Offer } from './offer';

@@ -1,4 +1,4 @@
-import type { Choice } from '../../../src/ui/choice-list';
+import type { Choice } from '../../../src/presentation/choice-list';
 import type { ExitRow, Screen } from '../../../src/presentation/screen-types';
 import { Scenery } from '../../../src/ui/scenery';
 import type { ReaderApp } from '../reader-app';

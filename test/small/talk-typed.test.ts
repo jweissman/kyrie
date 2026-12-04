@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { ChoiceList } from '../../src/ui/choice-list';
-import type { Choice } from '../../src/ui/choice-list';
-import { SceneModel } from '../../src/ui/scene';
+import { ChoiceList } from '../../src/presentation/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
+import { SceneModel } from '../../src/presentation/scene';
 import { Noted } from '../../src/presentation/noted';
 import { Told } from '../../web/reader/stage/told';
 import { TalkStage } from '../../web/reader/stage/talk-stage';

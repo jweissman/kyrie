@@ -3,7 +3,7 @@ import { Drawn } from './support/drawn';
 import { EngineHost } from '../web/engine/engine-host';
 import { MenuModel } from '../src/frame/menu-model';
 import { TalkLines, type TalkLine } from '../src/frame/talk-lines';
-import type { Choice } from '../src/ui/choice-list';
+import type { Choice } from '../src/presentation/choice-list';
 import type { Frame } from '../src/creation/protocol';
 import { Sentences } from '../src/presentation/sentences';
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ScreenModel } from '../../src/ui/screen-model';
-import { Marks } from '../../src/ui/marks';
-import { ChoiceList, type Choice } from '../../src/ui/choice-list';
+import { Marks } from '../../src/presentation/marks';
+import { ChoiceList, type Choice } from '../../src/presentation/choice-list';
 
 // What may find the company while an act takes its time, said on its row (OR-1857; cold round D4: "Lever the small
 // stones out of the wall, one by one" took the best part of an hour in the hall of the bones, and the banshees of the

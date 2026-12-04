@@ -315,7 +315,7 @@
   "src/ui/quarters.ts": {
    "facts": 5
   },
-  "src/ui/scene.ts": {
+  "src/presentation/scene.ts": {
    "facts": 1
   },
   "src/ui/screen-model.ts": {
@@ -342,7 +342,7 @@
   "src/ui/town-plan.ts": {
    "facts": 2
   },
-  "src/ui/trade-model.ts": {
+  "src/presentation/trade-model.ts": {
    "facts": 24
   },
   "src/ui/waylaid.ts": {

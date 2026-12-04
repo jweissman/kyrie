@@ -11,7 +11,7 @@ import { SceneRail } from './stage/scene-rail';
 import { Act } from './stage/act';
 import { PressGuard } from './press-guard';
 import { DigitSettle } from './digit-settle';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import { Surfaces } from '../../src/presentation/surfaces';
 
 // The keyboard. In play, arrows move the highlight through what can be done now (raising the sheet a choice is on, at

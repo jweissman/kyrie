@@ -14,7 +14,7 @@ import { EngineHost } from '../web/engine/engine-host';
 import { Fold, type Leaf } from '../src/presentation/fold';
 import { Grounds, type GroundsMode } from '../src/presentation/grounds';
 import type { Frame } from '../src/creation/protocol';
-import type { Choice } from '../src/ui/choice-list';
+import type { Choice } from '../src/presentation/choice-list';
 import type { Aspect, Ground, Unjustified } from '../src/presentation/glance-types';
 
 export interface Traced {

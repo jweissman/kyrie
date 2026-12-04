@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { ChoiceTree } from '../src/ui/choice-tree';
-import type { Choice } from '../src/ui/choice-list';
+import type { Choice } from '../src/presentation/choice-list';
 
 // Opening one thing closes what is beside it, never what it is in. Found by an independent review of the deployed
 // game: in a fight, Guard, inside the other abilities, opens whom to guard, and opening it closed the other abilities

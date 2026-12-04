@@ -1,6 +1,6 @@
-import type { Choice } from '../ui/choice-list';
-import type { Scene } from '../ui/scene';
-import { Attending } from '../ui/attention';
+import type { Choice } from '../presentation/choice-list';
+import type { Scene } from '../presentation/scene';
+import { Attending } from '../presentation/attending';
 import { Fold, type Chosen, type Leaf } from '../presentation/fold';
 import type { Projected } from '../presentation/attest';
 import type { Menu } from './menu-model';

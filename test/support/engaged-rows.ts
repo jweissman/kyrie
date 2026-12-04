@@ -1,6 +1,6 @@
 import { MenuTree, type Told } from '../../src/frame/menu-tree';
-import { Attending } from '../../src/ui/attention';
-import type { Choice } from '../../src/ui/choice-list';
+import { Attending } from '../../src/presentation/attending';
+import type { Choice } from '../../src/presentation/choice-list';
 
 // The class of OR-6160 (the owner's play, 1 December: at Morwen Ashlock's table "Look at the Cards" and "Your
 // Character" did nothing): every row of the place's question, on every page of it, does something when taken: it

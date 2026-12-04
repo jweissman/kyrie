@@ -4,7 +4,7 @@ import { join, relative } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
-import type { Choice } from '../src/ui/choice-list';
+import type { Choice } from '../src/presentation/choice-list';
 import type { ReaderApp } from '../web/reader/reader-app';
 import { Act, type Draw } from '../web/reader/stage/act';
 

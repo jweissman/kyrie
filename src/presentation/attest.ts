@@ -1,6 +1,6 @@
 import { Indicator, type Icon } from './indicator';
 import type { Aspect, Glance, Ground } from './glance-types';
-import type { Choice } from '../ui/choice-list';
+import type { Choice } from './choice-list';
 import { Emphasis } from './emphasis';
 
 // What a semantic indicator is made of, and nothing else (the owner's trust contracts, 18 November: "no semantic pip

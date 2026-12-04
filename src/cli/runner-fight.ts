@@ -7,7 +7,7 @@ import { ItemCatalog } from '../item-catalog';
 import { ItemNames } from 'kyr-lang';
 import { CombatChoices } from '../ui/combat-choices';
 import { CombatTelling } from '../ui/combat-telling';
-import { ChoiceList } from '../ui/choice-list';
+import { ChoiceList } from '../presentation/choice-list';
 import { FightTurn } from '../fight-turn';
 import type { ActType } from '../presentation/offer';
 import { ActionFeedbackView, type ActionFeedback } from '../presentation/action-feedback';

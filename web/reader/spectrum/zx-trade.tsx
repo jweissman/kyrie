@@ -1,5 +1,5 @@
 import type { ReaderApp } from '../reader-app';
-import type { Choice } from '../../../src/ui/choice-list';
+import type { Choice } from '../../../src/presentation/choice-list';
 import { Words } from '../../../src/presentation/words';
 import type { ZxLine, ZxParts } from './zx-screen';
 import type { ZxRow, Depths } from './zx-rows';

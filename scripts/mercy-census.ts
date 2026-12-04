@@ -15,7 +15,7 @@ import { MercyCommands } from 'kyr-lang';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Offered, type Said } from '../src/cli/runner';
 import { RunnerOffer } from '../src/cli/runner-offer';
-import { ChoiceList, type Choice } from '../src/ui/choice-list';
+import { ChoiceList, type Choice } from '../src/presentation/choice-list';
 import { GoldenWalk } from '../test/support/golden-walk';
 import { AsMeant } from '../test/support/as-meant';
 

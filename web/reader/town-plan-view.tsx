@@ -1,5 +1,5 @@
 import type { KeyboardEvent } from 'react';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import { ChoiceIds } from '../../src/presentation/choice-ids';
 import type { Plan, Screen } from '../../src/presentation/screen-types';
 import { Typography } from '../../src/presentation/typography';

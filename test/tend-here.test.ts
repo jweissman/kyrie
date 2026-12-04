@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ScreenModel } from '../src/ui/screen-model';
-import { SceneModel } from '../src/ui/scene';
+import { SceneModel } from '../src/presentation/scene';
 import type { CreatureStore } from '../src/creature-store';
 import companies from '../data/campaigns/companies.json';
 import type { CreatureGenerationContext } from '../src/content';

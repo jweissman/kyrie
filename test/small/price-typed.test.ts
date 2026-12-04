@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ScreenModel } from '../../src/ui/screen-model';
-import { ChoiceList, type Choice } from '../../src/ui/choice-list';
-import { ChoicePrice } from '../../src/ui/choice-price';
+import { ChoiceList, type Choice } from '../../src/presentation/choice-list';
+import { ChoicePrice } from '../../src/presentation/choice-price';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 

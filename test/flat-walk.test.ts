@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
-import { ChoiceList, type Choice } from '../src/ui/choice-list';
-import { ChoiceWords } from '../src/ui/choice-words';
+import { ChoiceList, type Choice } from '../src/presentation/choice-list';
+import { ChoiceWords } from '../src/presentation/choice-words';
 import { GoldenWalk } from './support/golden-walk';
 
 // Only a fight, a store and creation unfold (the owner's ruling of 20 November, PB-29). At every turn of the warrior's

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ChoiceList } from '../../src/ui/choice-list';
+import { ChoiceList } from '../../src/presentation/choice-list';
 import type { CombatScreen } from '../../src/presentation/screen-types';
 
 // The fight's pace is acts like any other, with ids and commands (CN-04, CN-06): "Let … fight this turn" and "Press on

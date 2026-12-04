@@ -3,7 +3,7 @@ import { Battle } from '../../../src/arena';
 import { Content } from '../../../src/content';
 import { Tactics } from '../../../src/tactics';
 import { CombatModel } from '../../../src/ui/combat-model';
-import { ChoiceList } from '../../../src/ui/choice-list';
+import { ChoiceList } from '../../../src/presentation/choice-list';
 import { FightTurn } from '../../../src/fight-turn';
 import type { CombatEvent, Fighter } from '../../../src/model';
 

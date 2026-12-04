@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
-import { SceneModel } from '../src/ui/scene';
+import { SceneModel } from '../src/presentation/scene';
 
 // Someone known as something until their name is learned is called that everywhere the page names them: in "Talk
 // to …", in an author's own labels, in a {who} in their words (the Book of Faces' BOF-01, BOF-35: in a book about

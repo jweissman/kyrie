@@ -10,7 +10,7 @@ import { LensFocus, type Unit } from './lens-focus';
 import { Guidance } from '../guidance';
 import { PageFrame } from '../page-frame';
 import { Paging } from '../../../src/frame/paging';
-import { Attending } from '../../../src/ui/attention';
+import { Attending } from '../../../src/presentation/attending';
 import { LensRows } from './lens-rows';
 
 // A lens whose acts do not fit its four, drawn by focus (see LensFocus): each thing with more than one act one row,

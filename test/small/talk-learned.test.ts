@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { TalkLines } from '../../src/frame/talk-lines';
 import type { Frame } from '../../src/creation/protocol';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 
 // What the company learns in a talk is set apart on the page as learned, by what the narrator says it is (the
 // exchange's noted, by kind), not by the words its note begins with ("Noted: ", "Borne out: "): AR-05, text

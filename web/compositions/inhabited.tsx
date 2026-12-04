@@ -1,6 +1,6 @@
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import type { CombatScreen, TargetRow } from '../../src/presentation/screen-types';
-import type { SceneSubject } from '../../src/ui/scene';
+import type { SceneSubject } from '../../src/presentation/scene';
 import { Typography } from '../../src/presentation/typography';
 import { Words } from '../../src/presentation/words';
 import { Stage } from '../reader/stage/stage';

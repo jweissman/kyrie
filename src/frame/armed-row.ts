@@ -1,4 +1,4 @@
-import type { Choice, Section } from '../ui/choice-list';
+import type { Choice, Section } from '../presentation/choice-list';
 import { Grave } from '../presentation/grave';
 import type { Armed, Question } from './talk-question';
 

@@ -1,7 +1,7 @@
 import { PresentationResources } from '../ports/presentation-resources';
 import { AtlasRead, type Atlas, type Shade } from './atlas-read';
 import type { Aspect, Promoted } from './glance-types';
-import type { Choice } from '../ui/choice-list';
+import type { Choice } from './choice-list';
 
 // How an opportunity's aspects are drawn (amendment 6, C): the page's one reading of them. Meaning is the engine's
 // (see Aspects); this is presentation only, and the only place a colour stands for an aspect. The aspects, their

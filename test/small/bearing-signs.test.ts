@@ -5,7 +5,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { Narrator } from '../../src/presentation/narrator';
 import { Signs } from '../../src/presentation/signs';
 import { TerminalSigns } from '../../src/cli/terminal-signs';
-import { ChoiceList } from '../../src/ui/choice-list';
+import { ChoiceList } from '../../src/presentation/choice-list';
 
 // EX-02 drawn: in a site, a way's bearing is signed by its direction and said in a plain word, the same in both
 // clients: the terminal's row says "unexplored" or "back" (text only), and the page's way row takes the sign and the

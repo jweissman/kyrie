@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Frame } from '../../src/creation/protocol';
 import { Indicator } from '../../src/presentation/indicator';
-import { SceneModel } from '../../src/ui/scene';
+import { SceneModel } from '../../src/presentation/scene';
 import type { PlaySession } from '../../src/session/play-session';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { MenuTree } from '../../src/frame/menu-tree';

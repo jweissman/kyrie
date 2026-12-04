@@ -5,7 +5,7 @@ import { RegionGeography } from '../src/world/region-geography';
 import { RegionRoads } from '../src/world/region-roads';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ChoiceList } from '../src/ui/choice-list';
+import { ChoiceList } from '../src/presentation/choice-list';
 import { ModuleWriter } from 'kyr-lang';
 
 // Play 10 (M17-100): two roads out of a town went to fords of one river, "To the ford of the Nûrnellë" and "… by

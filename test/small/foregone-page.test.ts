@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import { FightStage } from '../../web/reader/stage/fight-stage';
 import { Told } from '../../web/reader/stage/told';

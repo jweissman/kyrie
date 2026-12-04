@@ -10,7 +10,7 @@ import { AbilityRows } from './ability-rows'; import { SpellSchools } from '../p
 import { Portraits } from './portraits'; import { Treasure } from './treasure'; import { Owed } from './owed'; import { BackgroundCatalog } from '../rules/background-catalog';
 import { Conditions as ConditionSense } from '../ports/conditions'; import { Advancement } from '../rules/advancement';
 import { Canon } from '../canon/canon'; import { Content } from '../content';
-import { Illumination } from './illumination'; import { Wards } from './wards'; import { Standing } from './standing'; import { Patience } from '../presentation/patience';
+import { Illumination } from './illumination'; import { Wards } from '../presentation/wards'; import { Standing } from './standing'; import { Patience } from '../presentation/patience';
 import type { ItemCatalog } from '../item-catalog';
 import { FictionalTime } from '../campaign/fictional-time'; import { ScreenPurse } from './screen-purse';
 import { Calendar } from '../campaign/calendar';
@@ -23,7 +23,7 @@ import { ChoiceGrouping, type Grouped } from './choice-grouping';
 import { ChartModel } from './chart-model'; import { Carriers } from '../presentation/carriers';
 import { CarriedFlame } from './carried-flame';
 import { Overlays } from '../overlays'; import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { Exposure } from './exposure';
-import { Services } from './services'; import { Headings } from '../presentation/headings'; import { TradeModel } from './trade-model'; import { ItemUses } from '../presentation/item-uses'; import { Skies } from './skies';
+import { Services } from './services'; import { Headings } from '../presentation/headings'; import { TradeModel } from '../presentation/trade-model'; import { ItemUses } from '../presentation/item-uses'; import { Skies } from './skies';
 import { Seats } from '../world/seats'; import { TalkWeight } from '../presentation/talk-weight';
 import { Stakes } from '../presentation/stakes'; import { Quarters } from './quarters'; import { TownPlan } from './town-plan'; import { Undertakings } from '../presentation/undertakings';
 import type { Act, ItemRow, MemberRow, Screen, TargetRow } from '../presentation/screen-types';

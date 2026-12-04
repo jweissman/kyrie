@@ -1,9 +1,9 @@
 import { PlayTool } from '../../src/cli/play-tool';
 import type { PlaySession } from '../../src/session/play-session';
-import { Attending } from '../../src/ui/attention';
-import { SceneModel } from '../../src/ui/scene';
+import { Attending } from '../../src/presentation/attending';
+import { SceneModel } from '../../src/presentation/scene';
 import { ScreenModel } from '../../src/ui/screen-model';
-import { TalkFocus } from '../../src/ui/talk-focus';
+import { TalkFocus } from '../../src/presentation/talk-focus';
 import { StockOpenings } from '../../src/world/stock-openings';
 import { Journey } from '../../src/session/journey';
 

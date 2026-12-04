@@ -1,11 +1,11 @@
 import { PlaceQuestion, type PlaceAsked } from '../frame/place-question';
 import type { Act, Screen } from '../presentation/screen-types';
-import { TalkFocus } from '../ui/talk-focus';
-import { TradeModel } from '../ui/trade-model';
+import { TalkFocus } from '../presentation/talk-focus';
+import { TradeModel } from '../presentation/trade-model';
 import type { Offered } from './runner';
 import { Doable, type Row } from '../presentation/doable';
 import type { Question } from '../frame/talk-question';
-import type { Choice } from '../ui/choice-list';
+import type { Choice } from '../presentation/choice-list';
 
 // What can be said to each of the people here, as the engine holds it (MT-18, mt18-grouping.md): a row within a
 // person's talk (Doable's within) is drawn when the company turns to them, by their talk (talk_to, the engine's own

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { SceneModel } from '../../src/ui/scene';
+import { SceneModel } from '../../src/presentation/scene';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { PlayerView } from '../../src/presentation/player-view';
 import type { CreatureStore } from '../../src/creature-store';

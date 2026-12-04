@@ -4,7 +4,7 @@ import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { Grave } from '../../src/presentation/grave';
 import { Focusing } from '../../src/session/focus';
-import { Attending } from '../../src/ui/attention';
+import { Attending } from '../../src/presentation/attending';
 import type { Frame } from '../../src/creation/protocol';
 
 // Which grave act has been chosen once is the session's (OR-2802), never a client's memory (the page's

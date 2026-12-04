@@ -3,8 +3,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Tiny } from '../support/tiny';
 import { ScreenModel } from '../../src/ui/screen-model';
-import { SceneModel } from '../../src/ui/scene';
-import { Attending } from '../../src/ui/attention';
+import { SceneModel } from '../../src/presentation/scene';
+import { Attending } from '../../src/presentation/attending';
 import { TalkStage } from '../../web/reader/stage/talk-stage';
 import { Attested_ } from '../support/attested';
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import type { ReaderApp } from '../../../web/reader/reader-app';
-import type { Choice } from '../../../src/ui/choice-list';
+import type { Choice } from '../../../src/presentation/choice-list';
 import { Presses, type Repeat } from '../../../src/presentation/press';
 import { RepeatGuard } from '../../../src/session/repeat-guard';
 import { ZxPlay } from '../../../web/reader/spectrum/zx-play';

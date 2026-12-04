@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { FirstQuestions } from './support/first-questions';
 import { GeneratedWorld } from './support/generated';
-import { SceneModel } from '../src/ui/scene';
+import { SceneModel } from '../src/presentation/scene';
 import { ScreenModel } from '../src/ui/screen-model';
-import { Attending } from '../src/ui/attention';
+import { Attending } from '../src/presentation/attending';
 
 // The player knows too much (OR-423, the owner's playtest of 25 November): the first innkeeper a new life met offered
 // some seventeen questions about things it had never heard of. A census, by seed, of what the first people met offer

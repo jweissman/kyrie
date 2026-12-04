@@ -1,7 +1,7 @@
 import { PlayTool } from '../../src/cli/play-tool';
 import { StockOpenings } from '../../src/world/stock-openings';
 import { PaintedSky } from '../../src/ui/painted-sky';
-import { SceneModel } from '../../src/ui/scene';
+import { SceneModel } from '../../src/presentation/scene';
 import { SceneKinds } from '../../src/ui/scene-kinds';
 import { Scenery } from '../../src/ui/scenery';
 import { ScreenModel } from '../../src/ui/screen-model';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ChoiceList } from '../../src/ui/choice-list';
+import { ChoiceList } from '../../src/presentation/choice-list';
 import type { CombatScreen } from '../../src/presentation/screen-types';
 
 // A dangerous fight offers a response that is no attack beside the blow (the economy review, OR-1391, OR-1431): where

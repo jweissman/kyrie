@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { Environment } from '../src/campaign/environment';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ChoiceList, type Choice } from '../src/ui/choice-list';
+import { ChoiceList, type Choice } from '../src/presentation/choice-list';
 import { KyrLint } from '../src/cli/kyr-lint';
 
 // What an independent author met writing The House That Grows (doc/adventures/house-that-grows/ledger.md, on the

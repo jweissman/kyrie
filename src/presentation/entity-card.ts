@@ -4,7 +4,7 @@ import { PlayerView } from './player-view';
 import { PlayerFrame } from './player-frame';
 import { Knowing } from './knowing';
 import { ScreenModel } from '../ui/screen-model';
-import { SceneModel } from '../ui/scene';
+import { SceneModel } from './scene';
 import { Narrator } from './narrator';
 
 // One thing in the world as a card: whoever or whatever it is, as the company knows it, or as the engine holds it.

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ReaderApp } from '../reader-app';
-import type { Choice } from '../../../src/ui/choice-list';
+import type { Choice } from '../../../src/presentation/choice-list';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
 import { Act, type Draw } from './act';

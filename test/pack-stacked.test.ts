@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ChoiceList } from '../src/ui/choice-list';
+import { ChoiceList } from '../src/presentation/choice-list';
 import { Counted } from '../src/counted';
 import type { ItemRow, Screen } from '../src/presentation/screen-types';
 

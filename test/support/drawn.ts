@@ -2,7 +2,7 @@ import type { Frame } from '../../src/creation/protocol';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import type { Menu, View } from '../../src/frame/menu-model';
-import type { Attention } from '../../src/ui/attention';
+import type { Attention } from '../../src/presentation/attending';
 
 // The menu a client draws of a frame as attention would have it (OR-2803: the page draws the question alone): a person
 // is the question asked of a talk with them (its page and its trade the session's to ask), a thing is examined, the

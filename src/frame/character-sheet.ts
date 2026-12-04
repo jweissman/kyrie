@@ -1,4 +1,4 @@
-import { ChoiceList, type Choice, type Section } from '../ui/choice-list';
+import { ChoiceList, type Choice, type Section } from '../presentation/choice-list';
 import type { Screen } from '../presentation/screen-types';
 
 // One of the company's own page, as the frame holds it (SheetTree.books, OR-2062): moved out of the page's menu

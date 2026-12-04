@@ -3,8 +3,8 @@ import { resolve } from 'node:path';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
-import { Attending } from '../src/ui/attention';
-import { SceneModel } from '../src/ui/scene';
+import { Attending } from '../src/presentation/attending';
+import { SceneModel } from '../src/presentation/scene';
 
 // A thing to be had is seen for what it is. Found by the follow-up independent review: a singer's token in the
 // singing halls offered nothing but its name and Take, though its kind is described. The jar of the day is seen in

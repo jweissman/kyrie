@@ -6,7 +6,7 @@ import { Doable, type Row } from '../presentation/doable';
 import { Typography } from '../presentation/typography';
 import { RunnerTalks } from './runner-talks';
 import type { Offered, Said } from './runner';
-import { ChoiceWords } from '../ui/choice-words';
+import { ChoiceWords } from '../presentation/choice-words';
 import { Leaving } from '../presentation/leaving';
 import { TerminalMarks } from './terminal-marks';
 

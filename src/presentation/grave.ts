@@ -1,4 +1,4 @@
-import type { Choice } from '../ui/choice-list';
+import type { Choice } from './choice-list';
 import type { Armed } from '../frame/talk-question';
 
 // What a choice asks before it is done (GRAMMAR.md: a grave act asks once): what it cannot undo, or how a fight would

@@ -1,4 +1,4 @@
-import { ChoiceList, type Choice, type Section } from '../ui/choice-list';
+import { ChoiceList, type Choice, type Section } from '../presentation/choice-list';
 import type { CombatScreen, Screen } from '../presentation/screen-types';
 import { CharacterSheet } from './character-sheet';
 import { Notebook, type Notes } from './notebook';

@@ -21,7 +21,7 @@ import { DoableJourneys } from '../presentation/doable-journeys';
 import { Engaged } from '../presentation/engaged';
 import { Patience } from '../presentation/patience';
 import { Narrator } from '../presentation/narrator';
-import { ChoiceList, type Choice } from '../ui/choice-list';
+import { ChoiceList, type Choice } from '../presentation/choice-list';
 import type { Aspect } from '../presentation/glance-types';
 
 export interface Protagonist { name: string; raceId: string; classId: string }

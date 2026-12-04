@@ -1,5 +1,5 @@
 import type { ReaderApp } from '../reader-app';
-import type { Choice } from '../../../src/ui/choice-list';
+import type { Choice } from '../../../src/presentation/choice-list';
 import type { Frame } from '../../../src/creation/protocol';
 import type { Leaf } from '../../../src/presentation/fold';
 import { Fold } from '../../../src/presentation/fold';

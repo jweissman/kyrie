@@ -3,7 +3,7 @@ import { Tiny } from '../support/tiny';
 import { EngineHost } from '../../web/engine/engine-host';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { SheetTree } from '../../src/frame/sheet-tree';
-import type { Choice, Section } from '../../src/ui/choice-list';
+import type { Choice, Section } from '../../src/presentation/choice-list';
 import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 import type { Battle } from '../../src/battle';

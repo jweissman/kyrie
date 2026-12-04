@@ -1,4 +1,4 @@
-import type { Choice } from '../ui/choice-list';
+import type { Choice } from '../presentation/choice-list';
 import type { Focus } from '../session/focus';
 import { Focusing } from '../session/focus';
 import type { Told } from '../presentation/prologue';

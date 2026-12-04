@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { Attending } from '../src/ui/attention';
-import type { Scene, SceneSubject } from '../src/ui/scene';
+import { Attending } from '../src/presentation/attending';
+import type { Scene, SceneSubject } from '../src/presentation/scene';
 
 // Grave-robbers in a barrow's forecourt were offered to be talked to, drew back and said nothing, and nothing could
 // be put to them (the cold evaluation's 14; play 13). A danger is offered to be talked to only where something is

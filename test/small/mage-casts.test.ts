@@ -5,12 +5,12 @@ import { CreatureStore } from '../../src/creature-store';
 import { Battle } from '../../src/battle';
 import { Tactics } from '../../src/tactics';
 import { CombatModel } from '../../src/ui/combat-model';
-import { ChoiceList } from '../../src/ui/choice-list';
+import { ChoiceList } from '../../src/presentation/choice-list';
 import { TerminalFight } from '../../src/cli/terminal-fight';
 import { Creation } from '../../web/engine/creation';
 import { CreationFlow } from '../../src/creation/creation-flow';
 import type { Setting } from '../../src/creation/protocol';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import type { Asking } from '../../src/cli/terminal-input';
 
 // A mage casts what the calling promised (the owner, 15 November, P0: a mage made at creation, of the warding school,

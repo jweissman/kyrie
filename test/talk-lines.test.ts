@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { TalkLines } from '../src/frame/talk-lines';
 import { Words } from '../src/presentation/words';
 import type { Frame } from '../src/creation/protocol';
-import type { Choice } from '../src/ui/choice-list';
+import type { Choice } from '../src/presentation/choice-list';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TalkStage } from '../web/reader/stage/talk-stage';

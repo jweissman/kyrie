@@ -2,8 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Runner, type Said } from '../../src/cli/runner';
 import { ScreenModel } from '../../src/ui/screen-model';
-import { Marks } from '../../src/ui/marks';
-import { ChoiceList, type Choice } from '../../src/ui/choice-list';
+import { Marks } from '../../src/presentation/marks';
+import { ChoiceList, type Choice } from '../../src/presentation/choice-list';
 import { DeepSounds } from '../../src/world/deep/deep-sounds';
 import type { DeepLayout, DeepRoom } from '../../src/world/deep/deep-layout';
 

@@ -1,7 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
-import type { Scene } from '../ui/scene';
-import type { Choice } from '../ui/choice-list';
+import type { Scene } from './scene';
+import type { Choice } from './choice-list';
 import { GroundRules, type Claim, type GroundsAt } from './ground-rules';
 import { GroundWords } from './ground-words';
 import { Surfaces } from './surfaces';

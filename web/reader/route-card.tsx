@@ -8,7 +8,7 @@ import { HexLand } from './hex-land';
 import { Words } from '../../src/presentation/words';
 import { Typography } from '../../src/presentation/typography';
 import { FictionalTime } from '../../src/campaign/fictional-time';
-import { Marks } from '../../src/ui/marks';
+import { Marks } from '../../src/presentation/marks';
 
 type Way = ReturnType<typeof MapView.way>;
 type Fact = [label: string, value: string];

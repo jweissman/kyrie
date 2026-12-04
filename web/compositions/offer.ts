@@ -1,6 +1,6 @@
-import { Attending, type Attention } from '../../src/ui/attention';
-import type { Choice } from '../../src/ui/choice-list';
-import { SceneModel, type Scene, type SceneSubject } from '../../src/ui/scene';
+import { Attending, type Attention } from '../../src/presentation/attending';
+import type { Choice } from '../../src/presentation/choice-list';
+import { SceneModel, type Scene, type SceneSubject } from '../../src/presentation/scene';
 import type { Frame } from '../../src/creation/protocol';
 
 // What a beat offers, the same for every composition: who and what is here, what is being attended to, and what can

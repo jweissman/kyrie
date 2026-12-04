@@ -1,6 +1,6 @@
 import type { Screen } from '../../src/presentation/screen-types';
 import type { ReaderApp } from './reader-app';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import { MapRows, type MapRow } from '../../src/presentation/map-rows';
 import { MapView } from './map-view';
 import { RouteCard } from './route-card';

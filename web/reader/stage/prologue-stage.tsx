@@ -5,7 +5,7 @@ import { PageFrame } from '../page-frame';
 import { PressGuard } from '../press-guard';
 import type { Meeting } from '../../../src/presentation/prologue';
 import type { OpeningAsked, OpeningPage } from '../../../src/frame/opening-question';
-import type { Choice } from '../../../src/ui/choice-list';
+import type { Choice } from '../../../src/presentation/choice-list';
 import { Focusing } from '../../../src/session/focus';
 import { Scenery } from '../../../src/ui/scenery';
 import { Typography } from '../../../src/presentation/typography';

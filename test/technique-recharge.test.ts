@@ -4,7 +4,7 @@ import { Battle } from '../src/battle';
 import { Canon } from '../src/canon/canon';
 import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
-import { ChoiceList, type Choice } from '../src/ui/choice-list';
+import { ChoiceList, type Choice } from '../src/presentation/choice-list';
 import { CombatModel } from '../src/ui/combat-model';
 
 // Orsino rests every skill that names no cooldown for three turns after use (Combat.ts: action.cooldown || 3), all but

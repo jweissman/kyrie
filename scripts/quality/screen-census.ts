@@ -20,7 +20,7 @@ import { Sentences } from '../../src/presentation/sentences';
 import { AimSaid } from '../../src/presentation/aim-said';
 import { ScreenEconomy } from '../../src/presentation/screen-economy';
 import { TalkLines } from '../../src/frame/talk-lines';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import type { Reading } from './walk-timings';
 
 export interface Screened { at: string; lines: string[]; words: number; clauses: number; doubled: string[];

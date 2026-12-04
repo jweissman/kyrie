@@ -3,7 +3,7 @@ import { Tiny } from '../support/tiny';
 import { Attest } from '../../src/presentation/attest';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Fold } from '../../src/presentation/fold';
-import { SceneModel } from '../../src/ui/scene';
+import { SceneModel } from '../../src/presentation/scene';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });

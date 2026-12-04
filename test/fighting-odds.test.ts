@@ -4,7 +4,7 @@ import { Content } from '../src/content';
 import { Effects } from '../src/effects';
 import { Fighting } from '../src/rules/fighting';
 import { CombatTelling } from '../src/ui/combat-telling';
-import { ChoiceList } from '../src/ui/choice-list';
+import { ChoiceList } from '../src/presentation/choice-list';
 import type { BattleState, CombatEvent, Fighter } from '../src/model';
 
 // What a fight shows the company must be true of it: the chance shown on a blow is the chance the dice give; a

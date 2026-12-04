@@ -32,7 +32,7 @@ import { ScreenModel } from '../ui/screen-model';
 import { Narrator, type Told } from '../presentation/narrator';
 import { ActionFeedbackView } from '../presentation/action-feedback';
 import type { Screen } from '../presentation/screen-types';
-import { SceneModel } from '../ui/scene';
+import { SceneModel } from '../presentation/scene';
 import { Focusing } from '../session/focus';
 import type { Question } from '../frame/talk-question';
 import { QuestionAsked } from '../frame/question-asked';

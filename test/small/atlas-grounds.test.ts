@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Grounds } from '../../src/presentation/grounds';
 import { Attest } from '../../src/presentation/attest';
-import { SceneModel } from '../../src/ui/scene';
+import { SceneModel } from '../../src/presentation/scene';
 import type { Promoted } from '../../src/presentation/glance-types';
 
 // Each colour the company is shown stands on its grounds (the owner's commission, 28 November: "Can the engine explain,

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Journey } from '../src/session/journey';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ChoiceList, type Choice } from '../src/ui/choice-list';
+import { ChoiceList, type Choice } from '../src/presentation/choice-list';
 import { Tiny } from './support/tiny';
 
 // Nothing that cannot be undone is done by a slip (Mission 15's brief; the Road's F12: telling the Grounders' hall was

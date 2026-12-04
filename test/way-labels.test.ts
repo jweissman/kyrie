@@ -3,7 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ChoiceList } from '../src/ui/choice-list';
+import { ChoiceList } from '../src/presentation/choice-list';
 
 // What a way says of where it goes, in the place's own words. A place whose name says where it is had been gone to
 // "To among the trees of …" (the navigation review's march-stone, NVR-05); and a way into an enclosure named for it

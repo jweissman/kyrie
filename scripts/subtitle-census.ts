@@ -12,7 +12,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import type { Runner } from '../src/cli/runner';
 import type { Question } from '../src/frame/talk-question';
 import { RowDepth, type Depth } from '../src/frame/row-depth';
-import type { Choice } from '../src/ui/choice-list';
+import type { Choice } from '../src/presentation/choice-list';
 import { ThreadWalks, type Player } from '../test/support/thread-walks';
 
 export interface Repeat { label: string; said: string; walk: string; turn: number }

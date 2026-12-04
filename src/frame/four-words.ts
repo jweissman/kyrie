@@ -1,7 +1,7 @@
 import type { Glance, Promoted } from '../presentation/glance-types';
 import type { Screen } from '../presentation/screen-types';
-import type { Choice } from '../ui/choice-list';
-import { Attending } from '../ui/attention';
+import type { Choice } from '../presentation/choice-list';
+import { Attending } from '../presentation/attending';
 import { Doable, type Row } from '../presentation/doable';
 import { Words } from '../presentation/words';
 import { MenuModel, type Menu } from './menu-model';

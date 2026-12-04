@@ -4,7 +4,7 @@ import { Content } from '../../src/content';
 import { Tactics } from '../../src/tactics';
 import { CombatTelling } from '../../src/ui/combat-telling';
 import { CombatModel } from '../../src/ui/combat-model';
-import { ChoiceList } from '../../src/ui/choice-list';
+import { ChoiceList } from '../../src/presentation/choice-list';
 import type { Fighter } from '../../src/model';
 
 // Words in a fight (Parley): once a fight has turned against a band that can understand it, the company may call on it

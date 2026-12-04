@@ -1,6 +1,6 @@
-import type { Choice } from '../ui/choice-list';
-import { SceneModel, type Scene } from '../ui/scene';
-import { Attending } from '../ui/attention';
+import type { Choice } from '../presentation/choice-list';
+import { SceneModel, type Scene } from '../presentation/scene';
+import { Attending } from '../presentation/attending';
 import type { Frame } from '../creation/protocol';
 import { MenuTree } from './menu-tree';
 import { TalkQuestion } from './talk-question';

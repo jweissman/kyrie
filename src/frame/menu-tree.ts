@@ -1,6 +1,6 @@
-import type { Choice, Section } from '../ui/choice-list';
-import { SceneModel, type Scene } from '../ui/scene';
-import { Attending } from '../ui/attention';
+import type { Choice, Section } from '../presentation/choice-list';
+import { SceneModel, type Scene } from '../presentation/scene';
+import { Attending } from '../presentation/attending';
 import type { Frame } from '../creation/protocol';
 import type { Lens, Promoted } from '../presentation/glance-types';
 import { Fold, type Leaf } from '../presentation/fold';

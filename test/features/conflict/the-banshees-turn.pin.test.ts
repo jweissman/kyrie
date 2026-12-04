@@ -4,7 +4,7 @@ import type { Battle } from '../../../src/battle';
 import { PlaySession } from '../../../src/session/play-session';
 import { Pressing } from '../../../src/pressing';
 import { CombatModel } from '../../../src/ui/combat-model';
-import { ChoiceList } from '../../../src/ui/choice-list';
+import { ChoiceList } from '../../../src/presentation/choice-list';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Conflict › The banshees' fight turns (OR-1971; cold
 // round F6, 28 November, on the deployed page: Ulf, a warrior alone, fought the hall of the bones' three swift banshees

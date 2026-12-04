@@ -1,6 +1,6 @@
-import type { Choice } from '../../../src/ui/choice-list';
+import type { Choice } from '../../../src/presentation/choice-list';
 import type { ReaderApp } from '../reader-app';
-import { SceneModel } from '../../../src/ui/scene';
+import { SceneModel } from '../../../src/presentation/scene';
 import { Act, type Draw } from './act';
 import { Told } from './told';
 

@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { type Entity, Spatial, type World, EntityIndex } from 'kyr-lang';
-import { TradeModel, type Counter } from './trade-model';
+import { TradeModel, type Counter } from '../presentation/trade-model';
 import type { Screen } from '../presentation/screen-types';
 import type { Names } from './known-names';
 import { KeptParts } from '../presentation/kept-parts';

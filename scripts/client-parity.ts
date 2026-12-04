@@ -3,7 +3,7 @@ import { Drawn as DrawnMenu } from '../test/support/drawn';
 import { Serve } from '../src/cli/serve';
 import { Doable, type Row } from '../src/presentation/doable';
 import type { Lens, Promoted, LensAct } from '../src/presentation/glance-types';
-import type { Choice } from '../src/ui/choice-list';
+import type { Choice } from '../src/presentation/choice-list';
 import { ScreenModel } from '../src/ui/screen-model';
 import type { Menu } from '../src/frame/menu-model';
 import { QuestionMenu } from '../src/frame/question-menu';

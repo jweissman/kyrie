@@ -1,6 +1,6 @@
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
-import { SceneModel } from '../../../src/ui/scene';
+import { SceneModel } from '../../../src/presentation/scene';
 import { Act, type Draw } from './act';
 import { Words } from '../../../src/presentation/words';
 

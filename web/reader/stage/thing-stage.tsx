@@ -1,7 +1,7 @@
 import { EncyclopediaEntry } from '../../../src/ui/encyclopedia-entry';
 import { Surfaces } from '../../../src/presentation/surfaces';
-import type { Examined } from '../../../src/ui/attention';
-import type { Choice } from '../../../src/ui/choice-list';
+import type { Examined } from '../../../src/presentation/attending';
+import type { Choice } from '../../../src/presentation/choice-list';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';

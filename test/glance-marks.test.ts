@@ -2,8 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
-import { ChoiceList } from '../src/ui/choice-list';
-import { Attending } from '../src/ui/attention';
+import { ChoiceList } from '../src/presentation/choice-list';
+import { Attending } from '../src/presentation/attending';
 import { Glanced } from './support/glanced';
 import { Undertakings } from '../src/presentation/undertakings';
 

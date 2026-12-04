@@ -1,9 +1,9 @@
-import type { Choice } from '../ui/choice-list';
+import type { Choice } from '../presentation/choice-list';
 import type { Frame } from '../creation/protocol';
 import type { Offered } from '../presentation/offer';
 import type { LensAct, Lensed } from '../presentation/glance-types';
 import type { Leaf } from '../presentation/fold';
-import { Attending } from '../ui/attention';
+import { Attending } from '../presentation/attending';
 import type { MenuNode } from './menu-tree';
 import type { Depth } from './row-depth';
 import { SpeechOwed } from '../presentation/speech-owed';

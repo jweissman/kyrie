@@ -1,7 +1,7 @@
 import type { Frame } from '../creation/protocol';
 import type { PlaySession } from '../session/play-session';
-import type { Choice } from '../ui/choice-list';
-import { SceneModel } from '../ui/scene';
+import type { Choice } from '../presentation/choice-list';
+import { SceneModel } from '../presentation/scene';
 import { MenuTree, type Told } from './menu-tree';
 import { TalkLines, type TalkLine } from './talk-lines';
 import type { Question } from './talk-question';

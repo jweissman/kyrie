@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
 import { ScreenModel } from '../../../src/ui/screen-model';
-import { ChoiceList, type Choice } from '../../../src/ui/choice-list';
+import { ChoiceList, type Choice } from '../../../src/presentation/choice-list';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Choice › Asked in turn (the owner, 26 November:
 // "enabling interlocutors to ask you things, pose puzzles, let you make use of skill checks"; OR-165, OR-850). A

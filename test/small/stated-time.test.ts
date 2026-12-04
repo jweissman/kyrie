@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { ChoiceList, type Choice } from '../../src/ui/choice-list';
+import { ChoiceList, type Choice } from '../../src/presentation/choice-list';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ActionTime } from '../../src/campaign/action-time';
 

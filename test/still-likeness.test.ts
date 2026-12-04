@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { WorldStage } from '../web/reader/stage/world-stage';
-import type { SceneSubject } from '../src/ui/scene';
+import type { SceneSubject } from '../src/presentation/scene';
 
 // A likeness with nothing to open says why when it is touched, rather than nothing (round 6: three taps on the factor's
 // hands, and on an enemy, did nothing, and nothing said why).

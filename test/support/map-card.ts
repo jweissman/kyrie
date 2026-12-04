@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type { ReactElement } from 'react';
 import type { Screen } from '../../src/presentation/screen-types';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import { RouteCard } from '../../web/reader/route-card';
 import { MenuTree } from '../../src/frame/menu-tree';

@@ -1,4 +1,4 @@
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 import type { Chart } from '../../src/presentation/screen-types';
 import { Typography } from '../../src/presentation/typography';
 import { Words } from '../../src/presentation/words';

@@ -6,7 +6,7 @@ import { CreatureStore } from '../../../src/creature-store';
 import { Runner } from '../../../src/cli/runner';
 import { RunnerOffer } from '../../../src/cli/runner-offer';
 import { ScreenModel } from '../../../src/ui/screen-model';
-import { ChoiceList } from '../../../src/ui/choice-list';
+import { ChoiceList } from '../../../src/presentation/choice-list';
 import { Doable } from '../../../src/presentation/doable';
 import { GeneratedWorld } from '../../support/generated';
 

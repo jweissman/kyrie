@@ -4,8 +4,8 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
-import { SceneModel } from '../src/ui/scene';
-import { Attending } from '../src/ui/attention';
+import { SceneModel } from '../src/presentation/scene';
+import { Attending } from '../src/presentation/attending';
 import { ModuleWriter, type Change } from 'kyr-lang';
 
 // What is looked at stays in view when nothing more can be done with it. Found by the follow-up independent review:

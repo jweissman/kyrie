@@ -1,7 +1,7 @@
 import { Fold, type Leaf } from '../../src/presentation/fold';
 import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
-import { SceneModel } from '../../src/ui/scene';
+import { SceneModel } from '../../src/presentation/scene';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { Glanced } from './glanced';

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Entry } from '../src/creation/protocol';
-import { ChoiceList } from '../src/ui/choice-list';
+import { ChoiceList } from '../src/presentation/choice-list';
 import type { Screen } from '../src/presentation/screen-types';
 
 // What was done is worded by the engine (the architecture review's H2): the page sends only what it chose, and the

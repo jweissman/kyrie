@@ -14,8 +14,8 @@ import { Exposure } from './exposure';
 import { Carriers } from '../presentation/carriers';
 import { Leaders } from './leaders';
 import { ChoiceIds } from '../presentation/choice-ids';
-import { ChoiceWords } from './choice-words';
-import { ChoiceTries } from './choice-tries';
+import { ChoiceWords } from '../presentation/choice-words';
+import { ChoiceTries } from '../presentation/choice-tries';
 import { ArcanaRows } from './arcana-rows';
 
 type Slot = 'exit' | 'target' | 'item' | 'member' | 'camp';

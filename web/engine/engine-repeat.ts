@@ -2,7 +2,7 @@ import type { Frame, Request } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 import { RepeatGuard } from '../../src/session/repeat-guard';
 import { Presses } from '../../src/presentation/press';
-import type { Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/presentation/choice-list';
 
 // The engine's side of a repeat (OR-2226; RepeatGuard): a hand's press of the act just answered, again back to back,
 // is not taken, and the frame is told again saying so; and every frame says of the act just done, where its menu

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { SceneModel } from '../src/ui/scene';
+import { SceneModel } from '../src/presentation/scene';
 
 // A choice said beside whom or what it is done to need not name them again; but what is told someone, or asked of
 // them, still says whom (play 8: "Tell the dead can rest", "Tell to leave and never come back").

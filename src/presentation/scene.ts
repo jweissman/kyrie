@@ -1,5 +1,5 @@
 import { ChoiceList, type Choice, type Section } from './choice-list';
-import type { Screen, TargetRow } from '../presentation/screen-types';
+import type { Screen, TargetRow } from './screen-types';
 import { TalkFocus } from './talk-focus';
 
 // One subject on the page: someone or something here, with what can be done with it said beside it.

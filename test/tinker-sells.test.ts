@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
-import { TradeModel } from '../src/ui/trade-model';
+import { TradeModel } from '../src/presentation/trade-model';
 
 // A tinker sitting with wares spread on a blanket sells from it: a ten-foot pole, a crowbar, candles, a whetstone
 // (play 7: the tinker sold nothing, though the page said the wares were there); and a merchant's shop has words of its

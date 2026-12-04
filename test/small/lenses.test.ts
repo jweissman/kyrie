@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
-import { SceneModel } from '../../src/ui/scene';
-import { Attending } from '../../src/ui/attention';
+import { SceneModel } from '../../src/presentation/scene';
+import { Attending } from '../../src/presentation/attending';
 import type { Lens } from '../../src/presentation/glance-types';
 
 // The attention lenses over the one resting scene (the owner, 14 November: CN-01, CN-05): things, people, places and

@@ -1,4 +1,4 @@
-import type { Choice } from '../ui/choice-list';
+import type { Choice } from './choice-list';
 import type { ExchangeLine } from './narrator';
 import { SpeechTurns, type Owed } from './speech-turns';
 import { Words } from './words';

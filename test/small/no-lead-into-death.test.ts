@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Affordances, type Reading } from '../../src/ui/affordances';
-import type { Scene } from '../../src/ui/scene';
+import type { Scene } from '../../src/presentation/scene';
 import type { Screen } from '../../src/presentation/screen-types';
 import type { Danger } from '../../src/presentation/danger-sense';
 

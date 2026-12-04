@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
-import { ChoiceList } from '../../src/ui/choice-list';
+import { ChoiceList } from '../../src/presentation/choice-list';
 import { ScreenModel } from '../../src/ui/screen-model';
 
 // A way named for where it goes is not told twice: "Take the road to the Lull to the way into the Lull" had stood on

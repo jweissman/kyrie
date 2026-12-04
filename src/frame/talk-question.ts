@@ -1,8 +1,8 @@
-import type { Choice } from '../ui/choice-list';
-import { Attending, type Talk } from '../ui/attention';
-import { SceneModel } from '../ui/scene';
-import { TalkFocus } from '../ui/talk-focus';
-import type { Counter } from '../ui/trade-model';
+import type { Choice } from '../presentation/choice-list';
+import { Attending, type Talk } from '../presentation/attending';
+import { SceneModel } from '../presentation/scene';
+import { TalkFocus } from '../presentation/talk-focus';
+import type { Counter } from '../presentation/trade-model';
 import type { Frame } from '../creation/protocol';
 import { Fold, type Leaf } from '../presentation/fold';
 import { Emphasis } from '../presentation/emphasis';
