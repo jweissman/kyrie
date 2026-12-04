@@ -82,72 +82,10 @@ SITUATION lay-wager with hawin
 HAWIN. Thirty-two on the Corsey landing, (beat) if you have the baker's face to show me.
 (-10 gold) (wagered)
 ---
-// ── Holin Odiot, the Weatherwife ─────────────────────────────────────────────────────────────────────────────────
-PERSON holin: Holin Odiot, nowhere
-Role "called the Weatherwife". Ancestry human. Pronouns she. Manner proud. Peaceable.
-Arrives at deck when state(song, singing).
-ARRIVES:
-*Out of the singing, over the side, without a sound, comes a woman in a coat of gull-skins. There is a sled alongside that nobody heard arrive, with a square sail furled on it, and a face at its tiller. She stands on the deck with her weight on her heels, looking down into the basket.*
-HOLIN ODIOT. Is that bread?
-GREETS:
-*She wears twelve small rings in her ears, each of a different note, and she stands with her head tilted to take the sound of the sloop.*
-HOLIN (she says). You are not the pilot. I would know her breathing. She has not changed her step in nine years.
-AGAIN:
-HOLIN. Well?
-FAREWELL:
-HOLIN. I am in no hurry. It is only that I am hungry.
----
 PERSON reavers: a hand off the Weatherwife's sled, nowhere
 Role "the Weatherwife's sled-hand". Ancestry human. Calling warrior. Level 1. Temperament savage.
 COMES:
 *The sled-hand comes over the rail with a knife out, thin as a rake, quiet as a cat, and does not stop to ask whether you are the right kind.*
----
-SCENE holin-want with holin
-> [once] Ask Holin what she wants
-HOLIN. Not the pot. Not you, not the hull.
-*She takes her hand out of the basket.*
-HOLIN. There are eighty of us on the south shore. We have eaten gull and salt-fish since the carters came round the lake. In the spring I took a cargo of flour at the Reach: forty bags. We made cakes of it, with no leaven. They lay in us like cannonballs.
-*She looks at the cloth over the crock, which breathes.*
-HOLIN. When did you last eat bread that rose?
-(learn famine_known)
-> [once] Ask Holin about the pilots she has sunk
-HOLIN. Two. Both walked to Corsey in four days, and I put water on their sleds. Both are drinking at the Cask, and telling it better each year.
-*She tilts her head.*
-HOLIN. I have never sunk a thing I could not feed. Eighty of us eat gull on the south shore.
-(learn famine_known)
-> [once] [when knows(party, holin_known)] Ask Holin about Ysmay
-HOLIN. Nine years on the planks. She would say, What do you hear? And I would tell her. And she would say, Wrong. Until she stopped saying it.
-*She looks aft, where Ysmay is studying the sky with great attention.*
-YSMAY (CONT'D). She never once said so, when I was. In the spring I came up alongside her at the Reach and called from the left. She did not answer. She has never in her life not answered me.
-(learn ear_known)
-> [once] [when knows(party, thieves_known) and avertYields(party) and not holinWilling(party)] Tell Holin whose bread the Mother is
-YOU. Maing's Mother was stolen. From Corsey, two hundred years ago, by a baker's boy. Every pot on this Pan is a thief's pot. If he had not stolen it there would be nothing for the baker to come back for.
-*Holin Odiot says nothing. Then she laughs, once, shortly, like a woman who has been hit with something soft.*
-HOLIN. A thief's bread. Well. I can eat that. I could not have eaten charity.
-(holinWilling)
----
-SITUATION holin-proud with holin
-> [when avertYields(actor) and not holinWilling(actor) and not holinSettled(actor)] "Press the share on Holin: say it is a gift, and she may give it back"
-HOLIN (slowly, as though turning the words over to find what is under them). Give it back. If I can.
-*She nods.*
-HOLIN. Yes. Then I can take it.
-(check persuasion fair) (holinWilling)
-OTHERWISE:
-HOLIN. I do not take what is given. I take what is put in front of me and cannot be stopped.
-*Her ears are very still. She is not saying no. She is not saying anything.*
-> [when avertYields(actor) and holinWilling(actor) and not holinSettled(actor)] Offer the Weatherwife a share of the Mother
-*Avert Maugh fills a little clay pot with his own spoon, a cupful of grey cream, and puts a plate over it, and gives it into Holin Odiot's hands like a man handing over a child. She holds it for as long as it takes to breathe in twice.*
-HOLIN (she says). It is warm.
-*She sounds like a woman who has been told her mother is alive.*
-AVERT. It is. Rye, and sweet water, every twelve hours. She will want talking to.
-HOLIN. I have eighty mouths, (beat) who have not been talked to in six years.
-*Then she says nothing at all.*
-(time 2) (cutGiven) (holinSettled)
-> [id pay_toll] [when not holinSettled(actor)] Pay the Weatherwife thirty coin to let the sloop pass
-*Holin counts it with her thumb, once, and does not look pleased.*
-HOLIN. I cannot eat this. But I can buy a cargo of flour for it, if anyone will sell me a cargo.
-*She goes over the rail the way she came, and the sled goes away across the Pan with no more sound than a cloud.*
-(-30 gold) (tolled) (holinSettled) (holin leaves)
 ---
 SITUATION fight-holin
 > [when at(holin, site) and not holinSettled(actor) and not holinFought(actor)] Draw steel on the Weatherwife
@@ -158,18 +96,3 @@ HOLIN (quite softly, and over the rail comes the sled's one hand, thin as a rake
 EVENT reavers_down heard within ullamar when holinFought(party) and dead(reavers) and not holinSettled(party)
 *When the hand is down, Holin Odiot has not moved. She looks at him, and at you, and at the basket, and something goes out of her shoulders. 'Well,' she says. 'Eighty,' and walks to the rail, and does not look back at the sled she goes down to.*
 (holinSettled) (Retract at(holin, deck).)
----
-SITUATION ask-ears with holin
-> [when cutGiven(actor) and knows(actor, ear_known) and not holinAboard(actor)] Ask Holin to be Ysmay's left ear as far as Corsey
-*Holin looks aft.*
-HOLIN. She will not have it from me. It would be like being handed a plate by a guest.
-*She hands the pot to her sled-hand over the rail, and takes off her gull-skin coat, and puts it on the hatch.*
-HOLIN (she says) (and goes aft, and sits down on the deck beside the tiller, a little to Ysmay's left, with her legs crossed and her head on one side). You will tell her I was bored.
-*Ysmay does not turn. After a while she says,*
-YSMAY. You are sitting in my wind.
-HOLIN. Yes.
-(holinAboard) (no longer ysmayCold)
----
-EVENT holin_goes heard within ullamar when hoisted(party) and at(holin, deck) and not holinAboard(party)
-*Holin steps over the rail to her sled with the sail drawing, and the sled falls away behind, smaller and smaller on the white. She does not wave. At the last she lifts the hand without the pot, flat, and holds it still, as one does to a horse.*
-(Retract at(holin, deck).)
