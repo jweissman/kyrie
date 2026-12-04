@@ -168,3 +168,14 @@ Feature: Companions and hirelings
     How: acceptance: the first dungeon's second level holds a captive drawn by the band that holds them; freed,
       they walk home and the town knows it
     When: M22-beta, Game
+
+  @OR-7452 @P2 @requirement
+  Scenario: Every companion has stories, a paragon quest, an arc's turn and an exit
+    Wanted: Each companion has three or four stories of their own, a paragon quest that grants a perk, a turn in a
+      personal arc, and a dramatic death or exit from the stage; or, where the company intervenes, a quiet life in
+      its safehouse. A companion audit counts what each has; the author's lint and suggest say what one lacks | the
+      owner, 4 December ("companions should be more interesting too, and always have at least a few stories")
+    Status: open (4 Dec)
+    How: acceptance: a census of every hireable companion's stories, paragon quest, turn and exit, held only to fall;
+      the .persona form (OR-7445) carries the four as its sections, and the lint names what is missing
+    When: M22-beta, World

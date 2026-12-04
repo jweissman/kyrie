@@ -33,3 +33,16 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       the careful policy prepares by what the last trip used; acceptance: the economy group's "second return buys a
       ware the first could not" at 90% | the economy measure, 3 December (economy-1203)
     Status: open (3 Dec)
+
+  @OR-7451 @P1 @requirement
+  Scenario: A poorer start, by standing, on a wealth-by-level chart
+    Wanted: Starting wealth by standing and level, on one chart (the owner's play, 4 December: "you need a much poorer
+      start by default"): a commoner begins with nothing at all; a hero with perhaps 5 gold at level 0; an aristocrat
+      with 10,000, so that the economy at that level can be tested; a prince with no purse to count, his constraints
+      those of kingdoms (banks, taxes, the council). The chart rises by level as a wealth-by-level table does, held in
+      Deem. With so little, only a few mediocre companions can be hired at first | the owner, 4 December
+    Status: open (4 Dec)
+    How: acceptance: each standing's new life starts with its chart's purse, the first town's hires priced so a
+      commoner or hero can afford one mediocre companion at most after a first expedition; the world gate's economy
+      bands hold or are re-reasoned
+    When: M22-beta, Game (active direction 2)

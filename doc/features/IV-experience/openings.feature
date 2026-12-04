@@ -214,3 +214,13 @@ Feature: Openings
     Spec: test/features/world/the-ravine.pin.test.ts
     In: the ravine, staged
     Test: by the light, the way out gold once taken up
+
+  @OR-7453 @P2 @direction
+  Scenario: A life begins in the wake of a catastrophe, and its first act is sheltering the helpless
+    Wanted: The game begins dramatically, not on a sunny day in a settled town: in the wake of a catastrophe, with
+      people who need help and shelter. Finding them and bringing them to shelter is a baseline activity; the
+      shelter becomes the company's safehouse, and from it the character is a level 0 adventurer leading a free
+      company to protect the innocent. Companions who survive their arcs may live quietly there | the owner, 4 December
+    Status: open (4 Dec)
+    How: a direction; first proved as one opening of the reference game, the safehouse a place the world keeps
+    When: M23, Game and World
