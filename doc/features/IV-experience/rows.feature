@@ -678,3 +678,15 @@ Feature: Rows, lenses and the frame
     How: Press grows its kinds (contested, deliberate, quick, very fast, tap) and the act's reckoning chooses among
       them (a check contested, a sale of worth); each client draws its fill by the engine's ms
     When: filed 2 Dec
+
+  @OR-7454 @P2 @direction
+  Scenario: The row and its cursor made joyful: legible on any painting, responsive, alive
+    Wanted: The cursor is often too dim against the painting. Reconceive how a row and its cursor look and answer:
+      legible on any painting; responsive, organic, fluid, liquid, crystal; a long press that imparts a prismatic
+      shimmer; perhaps a triple tap that knocks on a door. The Atlas indicator carries different energies (a flame
+      where something very powerful is met, a dragon). three.js is welcome where it adds juice and the speed targets
+      leave the headroom: it is the interaction the player does most | the owner, 4 December
+    Status: open (4 Dec)
+    How: a direction; a prototype behind the lookbook first, its contact sheets and its cost per frame measured
+      before it reaches the page
+    When: M22-beta, Game

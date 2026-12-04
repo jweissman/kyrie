@@ -523,3 +523,15 @@ Feature: Generation and tables
     Status: open (2 Dec)
     How: direction
     When: M22-beta, Instruments
+
+  @OR-7480 @P2 @direction
+  Scenario: Every name through the languages library, its corpora passed as tables
+    Wanted: Names made one way, through the languages library, even the common tongue's: a region's affix and
+      feature are today flat lookups (regionAffix["forest"] => "weald"), Kyrie's own Markov chain
+      (src/world/name-chain.ts) beside the languages package's five uses. One Names port in Kyrie, backed by
+      languages; the Markov chain lifted into languages behind a small container with a high-level API (a corpus in,
+      names back); corpora passed to it as Deem tables | the owner, 4 December ("we should try harder to use the
+      languages library for its own sake, since it will be easier to switch to using the other languages")
+    Status: open (4 Dec)
+    How: a direction; first the port and the region's affix through it, worlds' names compared by a census
+    When: M22-beta, Instruments (with the Deem tree, OR-7431)

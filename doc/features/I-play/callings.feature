@@ -120,3 +120,11 @@ Feature: Each calling with something of its own
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Role & Perspective
       Shifts on the Same World: "Asymmetric capabilities and limits"
     Note: crosses IV vantage
+
+  @OR-7481 @P3 @requirement
+  Scenario: The mystic's emblem as strong as the other callings'
+    Wanted: The mystic's emblem is weak beside the other callings'; find or draw a nicer one in the emblem language
+      (the encyclopedia's, the class page's) | the owner's play, 4 December
+    Status: open (4 Dec)
+    How: acceptance: the class page's contact sheet with the new emblem, looked at beside the other five
+    When: M22-beta, Game
