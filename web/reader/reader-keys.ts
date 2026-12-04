@@ -1,4 +1,6 @@
 import type { ReaderApp } from './reader-app';
+import { PageActs } from './page-acts';
+import { OpeningPages } from '../../src/creation/opening-pages';
 import type { View } from '../../src/frame/menu-model';
 import { Stage } from './stage/stage';
 import { PrologueStage } from './stage/prologue-stage';
@@ -192,7 +194,8 @@ export class ReaderKeys {
       // Back from the game's page is to the game as it stood; from Options over a game, to the game's page, which it
       // was opened from (OR-4480); else to the title.
       if (this.app.state.phase === 'game') { this.app.setState({ phase: this.app.state.frame ? 'play' : 'title' }); return true; }
-      if (this.app.state.phase === 'ball') { this.app.setState({ phase: 'game' }); return true; }
+      // Back from the crystal ball is its Back row's act: the page it was opened from (OR-7620).
+      if (this.app.state.phase === 'ball') { PageActs.send(this.app, OpeningPages.backTo(this.app.state.ball?.from ?? 'game')); return true; }
       if (this.app.state.phase === 'options') {
         if (this.app.state.frame) { this.app.pause(); } else { this.app.opening.title(); }
         return true;

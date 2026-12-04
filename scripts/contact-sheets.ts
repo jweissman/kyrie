@@ -31,6 +31,7 @@ import { SheetCallings } from './contact-sheet-callings';
 import { SheetClasses } from './contact-sheet-classes';
 import { SheetStandings } from './contact-sheet-standings';
 import { SheetWayOut } from './contact-sheet-wayout';
+import { SheetBallBack } from './contact-sheet-ballback';
 import { SheetBackstage } from './contact-sheet-backstage';
 import { SheetEncyclopedia } from './contact-sheet-encyclopedia';
 import { SheetCharacter } from './contact-sheet-character';
@@ -53,7 +54,7 @@ export class ContactSheets {
   static readonly asked: [string, (run: SheetRun) => Promise<void>][] = [['rail', SheetRail.walk],
     ['turn', SheetTurn.walk], ['fight', SheetFight.walk], ['undercroft', SheetUndercroft.walk],
     ['hole', SheetOpenings.walkHole], ['ravine', SheetOpenings.walkRavine], ['coast', SheetOpenings.walkCoast], ['callings', SheetCallings.walk],
-    ['standings', SheetStandings.walk], ['wayout', SheetWayOut.walk], ['backstage', SheetBackstage.walk],
+    ['standings', SheetStandings.walk], ['wayout', SheetWayOut.walk], ['ballback', SheetBallBack.walk], ['backstage', SheetBackstage.walk],
     ['sure', SheetSure.walk], ['classes', SheetClasses.walk], ['encyclopedia', SheetEncyclopedia.walk],
     ['character', SheetCharacter.walk]];
   // --core: the core pages alone, each at its full resolution, at a desk's, an upright tablet's and a phone's size, for

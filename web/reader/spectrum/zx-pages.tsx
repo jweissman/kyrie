@@ -69,7 +69,7 @@ export class ZxPages {
       ...r.press ? { press: r.press } : {}, ...r.say ? { say: ZxPages.plain(r.say) } : {} }));
     // Back from the game's page is to the game as it stood (OR-4480); from the others, to the title.
     const back = page.id === 'game' && app.state.frame ? () => app.setState({ phase: 'play' })
-      : page.id === 'ball' ? () => app.setState({ phase: 'game' }) : app.opening.title;
+      : page.id === 'ball' ? () => PageActs.send(app, OpeningPages.backTo(app.state.ball?.from ?? 'game')) : app.opening.title;
     // The game's own page and the crystal ball's drawn whole, never paged (five rows since the ball joined the way
     // out: Save and quit had gone behind a More…).
     return { kind: 'page', id: page.id, title: ZxPages.plain(page.ask), rows, lit: 0, back,
