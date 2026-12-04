@@ -4,6 +4,7 @@ import { ModuleExports, type ExportEntry } from './module-exports';
 import type { InstalledModule } from './definition';
 import type { ModuleDraft } from './module-namespace';
 import type { BundleSource } from './bundle-source';
+import { Costs } from '../costs';
 
 type Unit = SymbolInstallation['modules'][number];
 export interface InstalledSymbols {
@@ -40,7 +41,11 @@ export class ModuleSymbols {
     const id = source.identity?.(path) ?? path;
     return /^(?:\/|[A-Za-z]:[\\/]|\\\\)/.test(id) ? fallback : id;
   }
-  static bind(at: { id: string; context: VocabularyContext; own: SymbolSource[]; shared: SymbolSource[];
+  // An installation's symbols bound, timed as the binding (Costs' bind: the language track's budget, gate 0).
+  static bind(at: Parameters<typeof ModuleSymbols.bound>[0]): InstalledSymbols {
+    return Costs.time('bind', () => this.bound(at), { id: at.id });
+  }
+  private static bound(at: { id: string; context: VocabularyContext; own: SymbolSource[]; shared: SymbolSource[];
     imports: Record<string, string>; requested: Record<string, string> | undefined;
     exports: Record<string, ExportEntry> | undefined; installed: InstalledModule[] | undefined }): InstalledSymbols {
     const imports: Record<string, SymbolImport> = {};

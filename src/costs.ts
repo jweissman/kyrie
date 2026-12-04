@@ -15,6 +15,8 @@ export type Stage =
   | 'parse match' | 'parse lower' | 'parse clone' | 'parse store'
   // A module's own files compiled before (joined and shadowed), taken from where its parses are kept.
   | 'compiled kept'
+  // An installation's symbols bound (ModuleSymbols.bind: its imports and exports resolved on the symbol table).
+  | 'bind'
   // A module bundle loaded and compiled, by its id (the canon, data/imbar, is `canon`).
   | 'install'
   // Deem: a creature generated; a country drawn; a whole world composed around it; a campaign's kits composed into

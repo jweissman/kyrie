@@ -55,6 +55,8 @@
   "unsensed": 326,
   "mixed": 27,
   "fight": 7.5,
-  "duel": 0.85
+  "duel": 0.85,
+  "compile": 941,
+  "bind": 8.1
  }
 }

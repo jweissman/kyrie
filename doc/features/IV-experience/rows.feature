@@ -642,16 +642,54 @@ Feature: Rows, lenses and the frame
 
   @OR-7201 @P1 @requirement
   Scenario: One lifecycle of attention and commitment across every instrument and the rows
-    Wanted: One lifecycle of attention and commitment across every instrument and the rows: available, attended,
-      soft-committed, transitioning to focus, focus sustained, committed, consequence presented, next situation
-      available; an animation ending never changes what the engine holds attended, a note appearing never resets an
-      instrument, a recomposition keeps a valid focus, narration never cuts off the previous consequence; rapid acts,
-      changed minds, resizes and interrupted animations held | the owner, 2 December
-      (doc/design/direction-2026-12-02-grammar.md)
-    Status: open (2 Dec)
-    How: a state machine the engine and the page share, held by a model-based spec over random event sequences
-      (sky-1202 begins it)
+    Spec: test/features/interface/attention-lifecycle.pin.test.ts
+    In: Interface › The lifecycle of attention and commitment
+    Test: keeps the direction's rules over random sequences of events, rapid and interrupted, with an instrument and without
+    Status: closed (5 Dec, gate0-1205), split: one machine (src/presentation/attention: available, attended,
+      soft-committed, transitioning, focused, sustained, committed, consequence presented, next available), held by a
+      model-based spec over random event sequences that catches a page undoing its own focus; the creation's
+      instruments and rows send it the same events (Attending.use in ComposedCreation.Step: the sky, the wheel, the
+      figures, the draw, the cards), the painted page's rows keep their second look by it (Considering), and whom
+      each client attends to is held equal step by step (test/focus-parity, baseline empty). The remainder: the map on
+      the machine (OR-7612); the machine's state held by the engine for every client, the Spectrum's and the
+      terminal's rows on it (OR-7613)
     When: the grammar of the interface, filed 2 Dec
+
+  @OR-7611 @P2 @requirement
+  Scenario: The opening's way straight on is the engine's row, never a command the page writes
+    Wanted: The opening's way straight on is the engine's row, never a command the page writes: Esc on the opening
+      (PrologueStage.done, web/reader/stage/prologue-stage.tsx) sends `focus:place`, a command the page composes, with
+      the place's label; the engine's question offers no row for it, so the terminal and the Spectrum have no such
+      way | split from OR-7200 (gate 0 of the language track, 5 December)
+    Status: open (5 Dec)
+    How: the opening's question carries its way straight on as a row (its command and a key hint), and Esc plays
+      that row. Cheapest acceptance: test/small/instrument-commands' count for prologue-stage.tsx falls from 1 to 0
+    When: filed 5 Dec
+
+  @OR-7612 @P2 @requirement
+  Scenario: The map's attention is the one machine's
+    Wanted: The map's attention is the one machine's: the page's map (map-view.tsx, map-menu.tsx, the board) keeps
+      what is chosen and viewed in its own state, not in src/presentation/attention, so a place hovered, viewed and
+      set out for is not the same semantic operation as a row's | split from OR-7201 (gate 0 of the language track,
+      5 December)
+    Status: open (5 Dec)
+    How: MapView's chosen and the board's ringed mark read Attending.use over MapRows' ids. Cheapest acceptance: an
+      attention-lifecycle case driving the map's events (view, choose, recompose as the company moves, return), and
+      no `useState` of the chosen place left in map-view.tsx
+    When: filed 5 Dec
+
+  @OR-7613 @P2 @requirement
+  Scenario: The engine holds the attention every client draws
+    Wanted: The engine holds the attention every client draws: the machine (src/presentation/attention) is pure and
+      shared, but only the painted page runs it; the session never holds what is attended, soft-committed or
+      committed, and the Spectrum (zx-screen.tsx: its lit row its own) and the terminal keep their own, so the
+      lifecycle is one in rule but not in state | split from OR-7201 (gate 0 of the language track, 5 December)
+    Status: open (5 Dec)
+    How: the session keeps an AttentionState beside its question and steps it by the clients' events (attend, read,
+      commit, return); each client draws it. Cheapest acceptance: ThreeClients (test/support/three-clients) sends the
+      same attention events to the three and reads one state from the session, and the Spectrum's lit row is that
+      state's attended
+    When: filed 5 Dec
 
   @OR-7204 @P2 @requirement
   Scenario: A return or reconsider action from the engine's understanding of what the protagonist just did

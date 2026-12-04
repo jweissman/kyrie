@@ -114,6 +114,7 @@
    "OR-125",
    "OR-126",
    "OR-127",
+   "OR-7614",
    "CL-01",
    "CL-67",
    "CL-31",
@@ -217,14 +218,21 @@
    "OR-7126",
    "OR-7160",
    "OR-7200",
+   "OR-7610",
    "OR-7201",
+   "OR-7613",
    "OR-7202",
    "OR-7203",
    "OR-7183",
    "OR-6803",
    "OR-7320",
    "OR-7260",
-   "OR-7269", "OR-7365", "OR-7366", "OR-7367", "OR-7410", "OR-7412"
+   "OR-7269",
+   "OR-7365",
+   "OR-7366",
+   "OR-7367",
+   "OR-7410",
+   "OR-7412"
   ],
   "outside": {
    "OR-6020": "the gold on the roads to the late provinces (Sennow, Skelder Moor), met after the first return: not a first-hour route",
@@ -306,19 +314,19 @@
   },
   "blockers": [
    {
-    "id": "OR-7200",
-    "owner": "sky-1202 and classes-1202 (the owner's grammar, 2 Dec)",
-    "accept": "every instrument's targets are the engine's rows and its commit their command; a spec over every instrument that no target lacks a row"
+    "id": "OR-7610",
+    "owner": "lead (split from OR-7200 at gate 0, 5 Dec)",
+    "accept": "the map's ways across country are MapRows' rows: test/small/instrument-commands' count for map-view.tsx 3 to 0, and a MapRows spec on a Tiny region giving the three rows the page had composed"
    },
    {
-    "id": "OR-7201",
-    "owner": "sky-1202",
-    "accept": "one attention lifecycle the engine and the page share, held by a model-based spec over random event sequences (rapid, interrupted, resized); the sky never undoes its own focus"
+    "id": "OR-7613",
+    "owner": "lead (split from OR-7201 at gate 0, 5 Dec)",
+    "accept": "the session holds the attention state every client draws: ThreeClients sends the same attention events and reads one state from the session; the Spectrum's lit row is its attended"
    },
    {
-    "id": "OR-127",
-    "owner": "lead (feel-1202 landed: queued p95 8-11 ms; remainder the first way's cold readings)",
-    "accept": "an ordinary act settled in the browser under 300 ms p95 at 1280 and 390, acknowledged within 100 ms; 2 Dec: p95 431/411-432 ms"
+    "id": "OR-7614",
+    "owner": "lead (split from OR-127 at gate 0, 5 Dec; blocked by OR-5350)",
+    "accept": "test/input-answered-browser's FEEL line asserts settled p95 under 300 ms at 1280 and 390 on the CI lane; 2 Dec: p95 431/411-432 ms"
    }
   ],
   "platform": [
