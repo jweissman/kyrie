@@ -11,6 +11,11 @@ import { QualityBaseline } from './quality/baseline';
 import { QuantityBaseline } from './quantity/baseline';
 import { KnowledgeDoor } from './knowledge-door';
 import { KnowledgeRatchets } from './knowledge-ratchets';
+import { ClauseCensus } from './clause-census';
+import { EmptyWords } from './empty-words';
+import { SpeechCorpus } from '../src/cli/speech-corpus';
+import { SpeechLint } from '../src/cli/speech-lint';
+import { SpeechTurns } from '../src/presentation/speech-turns';
 
 if (import.meta.main) {
   const [command, ...args] = process.argv.slice(2);
@@ -19,13 +24,20 @@ if (import.meta.main) {
     Ratchets.write(ours, RatchetMerge.merge(Ratchets.read(base), Ratchets.read(ours), Ratchets.read(theirs)));
   } else if (command === 'update' && args.length === 0) {
     const counts = SpecHorizons.census();
+    const speech = SpeechLint.census(), empty = EmptyWords.count();
     const measured: RatchetLedger = { ...Ratchets.falling('canon-ports', CanonPorts.count()),
       ...Ratchets.falling('canon-reads', CanonReads.count()),
+      ...Ratchets.falling('speech.corpus', speech.corpus), ...Ratchets.falling('speech.firstHour', speech.firstHour),
+      ...Ratchets.falling('empty-words', { indeterminate: empty.indeterminate.length, similes: empty.similes.length,
+        stock: empty.stock.length }),
       ...Ratchets.falling('layers', RatchetEdges.measure(Ratchets.group('layers'), Layers.edges())),
       ...Ratchets.falling('cycles', RatchetEdges.measure(Ratchets.group('cycles'), Cycles.edges())),
       ...KnowledgeRatchets.improvements(Ratchets.read('ratchets.json'), KnowledgeDoor.count()),
       'spec-horizons.horizon': { direction: 'max' as const, value: counts.horizon },
       'spec-horizons.rules': { direction: 'min' as const, value: counts.rules },
+      'clause-load.heavy': { direction: 'min' as const, value: ClauseCensus.count(true).reduce((n, c) => n + c.heavy.length, 0) },
+      'clause-load.pages': { direction: 'min' as const, value: ClauseCensus.pages(10).length },
+      'speech.turns': { direction: 'min' as const, value: SpeechCorpus.lines(true).filter(l => SpeechTurns.over(l.text)).length },
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
       'world-starters': { direction: 'min' as const, value: WorldStarters.list().length } };
     Ratchets.update(measured);

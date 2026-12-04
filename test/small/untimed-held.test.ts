@@ -7,7 +7,7 @@ import kept from '../../ratchets.json';
 // seven minutes), and the push lane had grown to 85 CI-minutes against its 20 kept (OR-7494). Their times are kept from
 // a run (`bun scripts/timings-from-ci.ts <run id>`) before they pass this many.
 describe('the spec files with no time kept', () => {
-  it('are at most 120 outside test/small and the packages', () => {
+  it('stay within the kept ceiling outside test/small and the packages', () => {
     expect(Ratchets.untimed()).toBeLessThanOrEqual(kept['untimed-specs'].value);
   });
 });

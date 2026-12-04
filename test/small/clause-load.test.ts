@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { ClauseLoad } from '../../src/presentation/clause-load';
 import { ClauseCensus } from '../../scripts/clause-census';
+import kept from '../../ratchets.json';
 
 // What a sentence makes the reader carry (the owner, 14 November: empty words are an obstacle, and the long compound
 // sentence is the engine's tic, which a count of sentences does not see). And a ratchet: the prose every first hour
@@ -14,15 +15,13 @@ describe('the clause load', () => {
     expect(ClauseLoad.heavy('Between you and the horse, the cart comes out of the ditch.')).toBe(false);
   });
   it('is no heavier in what every first hour meets than it was', () => {
-    const held = 875;
     const heavy = ClauseCensus.count(true).reduce((n, c) => n + c.heavy.length, 0);
-    expect(heavy).toBeLessThanOrEqual(held);
+    expect(heavy).toBeLessThanOrEqual(kept['clause-load.heavy'].value);
   });
   // And by the page (the owner, 29 November: "penalize pages not just with long sentences but too many clauses"): an
   // authored string past a screen's ten clauses (ScreenCensus.bounds) is a screen crowded by itself. Lower `held` as
   // they are cut; `bun -e` ClauseCensus.pages(10) lists them.
   it('crowds no more screens by one page than it did', () => {
-    const held = 98;
-    expect(ClauseCensus.pages(10).length).toBeLessThanOrEqual(held);
+    expect(ClauseCensus.pages(10).length).toBeLessThanOrEqual(kept['clause-load.pages'].value);
   });
 });
