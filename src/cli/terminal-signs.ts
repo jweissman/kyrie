@@ -2,7 +2,7 @@ import { ChoiceList, type Choice } from '../ui/choice-list';
 import { Signs } from '../presentation/signs';
 import { Grave } from '../presentation/grave';
 import type { Glance } from '../presentation/glance-types';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from '../presentation/screen-types';
 import type { Leaf } from '../presentation/fold';
 import type { WayNode } from '../frame/place-ways';
 

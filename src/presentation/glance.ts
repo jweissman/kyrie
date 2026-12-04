@@ -12,7 +12,7 @@ import { Itineraries } from '../ui/itinerary'; import { Headings } from '../ui/h
 import { KnownWays } from '../ui/known-ways'; import { LandModel } from '../ui/land-model';
 import { Promotion, type Situation } from '../ui/promotion';
 import { SceneModel, type Scene } from '../ui/scene';
-import type { Act, Screen } from '../ui/screen-types';
+import type { Act, Screen } from './screen-types';
 import { Engaged } from './engaged'; import { AimCare } from './aim-care'; import { Stakes } from '../ui/stakes';
 import { Undertakings } from './undertakings'; import { TalkWeight } from './talk-weight';
 import { AimRoute } from './aim-route'; import { AimLeading } from './aim-lead'; import { AimContinuity } from './aim-continuity';

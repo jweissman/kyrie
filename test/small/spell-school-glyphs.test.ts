@@ -4,7 +4,7 @@ import { Emblems } from '../../src/presentation/emblems';
 import { ChoiceList } from '../../src/ui/choice-list';
 import { AbilityRows } from '../../src/ui/ability-rows';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
-import type { CombatScreen } from '../../src/ui/screen-types';
+import type { CombatScreen } from '../../src/presentation/screen-types';
 import { Creation } from '../../web/engine/creation';
 import { CreationFlow } from '../../src/creation/creation-flow';
 import type { Setting } from '../../src/creation/protocol';

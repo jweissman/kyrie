@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Affordances, type Reading } from '../../src/ui/affordances';
 import type { Scene } from '../../src/ui/scene';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // A threat's gentle way past is an act that bears on it, never a talk that does not (OR-6902). In the undertown's
 // ossuary the man with the black candle warns the company off; "Ask the man with the black candle who he is" and

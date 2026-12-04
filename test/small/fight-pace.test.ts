@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { ChoiceList } from '../../src/ui/choice-list';
-import type { CombatScreen } from '../../src/ui/screen-types';
+import type { CombatScreen } from '../../src/presentation/screen-types';
 
 // The fight's pace is acts like any other, with ids and commands (CN-04, CN-06): "Let … fight this turn" and "Press on
 // to the end" had been the page's own buttons, outside the contract, so they could not go in the hand as rows. Press on

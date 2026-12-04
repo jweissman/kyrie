@@ -1,4 +1,4 @@
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 
 // What the company carries, said as the page's pack draws it: each of the company, what they wear or hold, what they
 // carry, and the supplies a journey uses up (OR-688, cold plays 1, 3 and 4: the things lens had said nothing of the

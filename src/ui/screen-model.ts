@@ -26,7 +26,7 @@ import { Overlays } from '../overlays'; import { ItemStow } from './item-stow'; 
 import { Services } from './services'; import { Headings } from './headings'; import { TradeModel } from './trade-model'; import { ItemUses } from './item-uses'; import { Skies } from './skies';
 import { Seats } from '../world/seats'; import { TalkWeight } from '../presentation/talk-weight';
 import { Stakes } from './stakes'; import { Quarters } from './quarters'; import { TownPlan } from './town-plan'; import { Undertakings } from '../presentation/undertakings';
-import type { Act, ItemRow, MemberRow, Screen, TargetRow } from './screen-types';
+import type { Act, ItemRow, MemberRow, Screen, TargetRow } from '../presentation/screen-types';
 import { ScreenKnowledge } from './screen-knowledge';
 import { Deeds } from '../presentation/deeds';
 import { BondsShown } from './bonds-shown';

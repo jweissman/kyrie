@@ -11,7 +11,7 @@ import { AyAir } from '../../../web/reader/spectrum/ay-air';
 import { AyDesk } from '../../../web/reader/spectrum/ay-desk';
 import type { Frame } from '../../../src/creation/protocol';
 import type { PlaySession } from '../../../src/session/play-session';
-import type { Screen } from '../../../src/ui/screen-types';
+import type { Screen } from '../../../src/presentation/screen-types';
 import { Scenery } from '../../../src/ui/scenery';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's weather and night (the

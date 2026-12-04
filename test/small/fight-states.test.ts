@@ -5,7 +5,7 @@ import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { CombatModel } from '../../src/ui/combat-model';
-import type { CombatScreen } from '../../src/ui/screen-types';
+import type { CombatScreen } from '../../src/presentation/screen-types';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['inhabitants'], ...options });

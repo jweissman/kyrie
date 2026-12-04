@@ -1,5 +1,5 @@
 import type { Frame } from '../../src/creation/protocol';
-import type { RegionChart } from '../../src/ui/screen-types';
+import type { RegionChart } from '../../src/presentation/screen-types';
 import { HexGrid } from './board/hex-grid';
 
 // The way a journey went over the land, hex by hex, as the engine made it: from where the company stood, by each place

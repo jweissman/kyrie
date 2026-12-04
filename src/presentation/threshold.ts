@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import { EntityIndex, Spatial, ItemNames } from 'kyr-lang';
 import { Means, type Lead } from './means';
 import { CompanyRecall } from './company-recall';

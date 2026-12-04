@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Narrator } from '../src/presentation/narrator';
-import type { Screen } from '../src/ui/screen-types';
+import type { Screen } from '../src/presentation/screen-types';
 
 // Someone with a line of their own beside them is still said to be here, unless that line names them (the Grand
 // Tour's X02, GTR-X02: Aubrey's line of the letters on his desk had left him unsaid in his own rooms).

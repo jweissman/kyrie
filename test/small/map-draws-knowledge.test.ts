@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { KnowledgeDoor } from '../../scripts/knowledge-door';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { RegionRoads } from '../../src/world/region-roads';
 import { RegionGeography } from '../../src/world/region-geography';

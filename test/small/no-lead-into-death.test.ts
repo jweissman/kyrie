@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Affordances, type Reading } from '../../src/ui/affordances';
 import type { Scene } from '../../src/ui/scene';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 import type { Danger } from '../../src/presentation/danger-sense';
 
 // The page never leads into a fight that can end the life of the one who plays (OR-412; the creative director's call

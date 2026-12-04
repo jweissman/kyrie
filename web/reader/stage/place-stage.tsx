@@ -3,7 +3,7 @@ import { Glyphs } from '../creation/glyphs';
 import type { Choice } from '../../../src/ui/choice-list';
 import { ChoiceIds } from '../../../src/ui/choice-ids';
 import type { SceneSubject } from '../../../src/ui/scene';
-import type { ExitRow, Screen } from '../../../src/ui/screen-types';
+import type { ExitRow, Screen } from '../../../src/presentation/screen-types';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
 import { Scenery } from '../../../src/ui/scenery';

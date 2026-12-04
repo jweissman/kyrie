@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import { FightStage } from '../../web/reader/stage/fight-stage';
-import type { CombatantRow } from '../../src/ui/screen-types';
+import type { CombatantRow } from '../../src/presentation/screen-types';
 
 // A foe with a painting is drawn by it on its card (the owner's play, 2 December: "the portraits/images on the foe
 // cards were removed … These are very important"; OR-7163). The field's layout (bcbcc48d9) had kept the plate in the

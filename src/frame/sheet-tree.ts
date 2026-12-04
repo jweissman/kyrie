@@ -1,5 +1,5 @@
 import { ChoiceList, type Choice, type Section } from '../ui/choice-list';
-import type { CombatScreen, Screen } from '../ui/screen-types';
+import type { CombatScreen, Screen } from '../presentation/screen-types';
 import { CharacterSheet } from './character-sheet';
 import { Notebook, type Notes } from './notebook';
 import type { Theme } from '../creation/opening-pages';

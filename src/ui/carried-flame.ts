@@ -1,6 +1,6 @@
 import { FictionalTime } from '../campaign/fictional-time';
 import type { PlayerSnapshot } from '../presentation/player-view';
-import type { Screen } from './screen-types';
+import type { Screen } from '../presentation/screen-types';
 
 // The flame the company goes by somewhere unlit, for the stage's own glow (Friday's surprise, the flame you carry):
 // the brightest that burns, a lantern before a torch, a torch before a candle, a flame before a light conjured, and of

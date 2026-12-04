@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { TerminalScene } from '../../src/cli/terminal-scene';
 import type { Leaf } from '../../src/presentation/narrator';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // One calendar in the terminal and the runner (cold play 4, CL-47's 6): a look said "Day 1, 12:18 p.m." where every
 // other turn said "17 Smoke, afternoon", and the two read as two clocks that disagreed. A look says the hour on the

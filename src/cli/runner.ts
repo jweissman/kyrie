@@ -8,7 +8,7 @@ import { Narrator, type Exchange, type Leaf, type Told } from '../presentation/n
 import type { Lens, Successor } from '../presentation/glance-types';
 import type { ActType, Bearing } from '../presentation/offer';
 import { ScreenModel } from '../ui/screen-model';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from '../presentation/screen-types';
 import { Typography } from '../presentation/typography';
 import { AimSaid } from '../presentation/aim-said';
 import { ReckonedAhead } from '../presentation/reckoned-ahead';

@@ -1,4 +1,4 @@
-import type { MemberRow } from './screen-types';
+import type { MemberRow } from '../presentation/screen-types';
 
 // What is said of one of the company who is down: no cure reaches the senseless, who come round at the next rest or
 // die where they fell (FieldUse.shock), and the dead come back only by a raising. A healer could not heal one who was

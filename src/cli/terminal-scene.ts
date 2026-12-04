@@ -10,7 +10,7 @@ import type { Campaign } from '../campaign/campaign';
 import { TerminalColour, type Depth } from './terminal-colour';
 import { TerminalWidth } from './terminal-width';
 import { Narrator, type Leaf, type Told } from '../presentation/narrator';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from '../presentation/screen-types';
 
 // How a turn is come to: arriving somewhere, doing something where the company stands, or looking deliberately.
 export type Turned = 'arrive' | 'act' | 'look';

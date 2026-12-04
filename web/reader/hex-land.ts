@@ -1,4 +1,4 @@
-import type { Knowing, RegionChart } from '../../src/ui/screen-types';
+import type { Knowing, RegionChart } from '../../src/presentation/screen-types';
 import { Typography } from '../../src/presentation/typography';
 
 type Land = NonNullable<RegionChart['land']>;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { MapView } from '../web/reader/map-view';
-import type { Screen } from '../src/ui/screen-types';
+import type { Screen } from '../src/presentation/screen-types';
 
 // What a journey costs of food and rest, said before setting out (the owner's play of 10 November): a ration at each
 // mealtime it passes, a day apart; going hungry where there are too few; going on weary.

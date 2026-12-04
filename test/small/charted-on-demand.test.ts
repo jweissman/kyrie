@@ -6,7 +6,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { Narrator } from '../../src/presentation/narrator';
 import { Doable } from '../../src/presentation/doable';
 import { TravelQuestion } from '../../src/presentation/travel-question';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 import type { Campaign } from '../../src/campaign/campaign';
 
 // Routes on demand (platform-separation.md's immediate queue, step 3; OR-632, OR-633): in a country drawn in hexes the

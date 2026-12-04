@@ -1,4 +1,4 @@
-import type { Screen } from './screen-types';
+import type { Screen } from '../presentation/screen-types';
 import { Fits } from './fits';
 import { Scenery } from './scenery';
 

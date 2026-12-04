@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { Fits, type Seen } from '../../src/ui/fits';
 import { PaintedSky } from '../../src/ui/painted-sky';
 import { Scenery } from '../../src/ui/scenery';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // A painting is not chosen for a place it contradicts (data/paintings/fit.json, against what each painting shows in
 // seen.json): the cold rounds' paintings against the text (R9-12, R10-08, R11-09, CP-01): an intact sunlit castle for

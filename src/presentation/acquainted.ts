@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import type { CompanyRecall } from './company-recall';
 
 // Whom the company has met (spoken with, or answered by; its family), or has by name in the words of an aim it holds

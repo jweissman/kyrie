@@ -10,7 +10,7 @@ import { CombatModel } from '../../src/ui/combat-model';
 import { Tactics } from '../../src/tactics'; import { Pressing } from '../../src/pressing'; import { FoeIntents } from '../../src/foe-intents';
 import type { Battle } from '../../src/battle'; import { Travel } from '../../src/session/travel';
 import type { Command } from '../../src/model'; import { PlayTranscript } from './transcript';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 import { Creation } from './creation'; import { EngineRepeat } from './engine-repeat';
 import { EngineCreation, type CreationState } from './engine-creation';
 import type { CreationChoice } from '../../src/creation/creation-flow'; import { Foregone } from '../../src/ui/foregone';

@@ -7,7 +7,7 @@ import { LandModel } from './land-model';
 import { Overland } from './overland';
 import { Passages } from './passages';
 import type { WayInfo } from './passage-model';
-import type { Screen } from './screen-types';
+import type { Screen } from '../presentation/screen-types';
 
 // One leg of a journey: by what way, from where to where, and how long it takes.
 export interface Leg { passage: string; way: string; from: string; to: string; minutes: number }

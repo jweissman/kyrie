@@ -1,4 +1,4 @@
-import type { Screen } from './screen-types';
+import type { Screen } from '../presentation/screen-types';
 import type { Candidate } from './promotion';
 import type { Reading } from './affordances';
 import { Attending } from './attention';

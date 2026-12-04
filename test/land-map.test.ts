@@ -6,7 +6,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
-import type { RegionChart } from '../src/ui/screen-types';
+import type { RegionChart } from '../src/presentation/screen-types';
 
 // The map draws what the company knows of the land, as land: each known cell its land's tone, water as water, the
 // rest of the country fading to a trace; a name beside each place, never across another; and the company, the places

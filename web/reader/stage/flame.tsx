@@ -1,4 +1,4 @@
-import type { Screen } from '../../../src/ui/screen-types';
+import type { Screen } from '../../../src/presentation/screen-types';
 import type { ReaderApp } from '../reader-app';
 
 // The flame the company carries somewhere unlit, as the stage's own light: a warm glow rising from its foot once a

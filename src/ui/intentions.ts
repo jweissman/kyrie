@@ -1,5 +1,5 @@
 import { ChoiceList, type Choice, type Section } from './choice-list';
-import type { Screen } from './screen-types';
+import type { Screen } from '../presentation/screen-types';
 
 // What the player might do, grouped by the kind of attention it takes rather than by everything the rules allow:
 // whatever stands against the company first, then speaking, looking, going, and seeing to the company itself. A

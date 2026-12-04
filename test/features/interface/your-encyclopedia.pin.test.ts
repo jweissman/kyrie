@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Notebook } from '../../../src/frame/notebook';
 import { Sheet } from '../../../web/reader/sheet';
-import type { Screen } from '../../../src/ui/screen-types';
+import type { Screen } from '../../../src/presentation/screen-types';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › Your notes, your encyclopedia (the
 // owner's play, 1 December, OR-5141: "Notes is incomprehensible. The first action is 'Follow this' but — follow what?

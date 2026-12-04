@@ -1,5 +1,5 @@
 import type { Choice } from '../../../src/ui/choice-list';
-import type { ExitRow, Screen } from '../../../src/ui/screen-types';
+import type { ExitRow, Screen } from '../../../src/presentation/screen-types';
 import { Scenery } from '../../../src/ui/scenery';
 import type { ReaderApp } from '../reader-app';
 import { PlaceStage } from './place-stage';

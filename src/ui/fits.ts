@@ -1,6 +1,6 @@
 import { PresentationResources } from '../ports/presentation-resources';
 import type { PaintingLook } from '../ports/presentation-resources';
-import type { Screen } from './screen-types';
+import type { Screen } from '../presentation/screen-types';
 
 // What a painting may not show of a place (data/paintings/fit.json), read against what the painting shows (seen.json):
 // a ruin is not painted with banners flying, a stormy evening not as a sunny square, a crypt four storeys down not as

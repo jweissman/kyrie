@@ -1,4 +1,4 @@
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import type { Aspect } from './glance-types';
 import { Attest, type Projected } from './attest';
 import { Emphasis } from './emphasis';

@@ -1,4 +1,4 @@
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 
 // The aim as a client says it at rest, one rule for the page and the terminal: the aim followed, said as followed;
 // with none followed, the company's own errand (or the first aim held), offered to follow by its title, and never

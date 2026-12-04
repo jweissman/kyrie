@@ -1,5 +1,5 @@
 import type { Glance, Promoted } from '../presentation/glance-types';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from '../presentation/screen-types';
 import type { Choice } from '../ui/choice-list';
 import { Attending } from '../ui/attention';
 import { Doable, type Row } from '../presentation/doable';

@@ -1,7 +1,7 @@
 import { Tending } from './tending';
 import { Marks } from './marks';
 import type { Choice } from './choice-list';
-import type { Act, ExitRow, Screen } from './screen-types';
+import type { Act, ExitRow, Screen } from '../presentation/screen-types';
 
 // A lasting ward a member can raise between fights (OR-2662): a field spell that lays only a condition that lasts (as
 // FieldUse.safe has it: persistent, on an ally, no save) and makes its bearer harder to hit (Tending.ward), whatever

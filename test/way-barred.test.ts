@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { ChoiceList } from '../src/ui/choice-list';
-import type { ExitRow } from '../src/ui/screen-types';
+import type { ExitRow } from '../src/presentation/screen-types';
 
 // A way barred, with something to try on what bars it, is offered as the way, barred, saying what bars it and what
 // another way there would want, and then the tries (play 8: "Into the bailey" opened on looking closely, pushing and

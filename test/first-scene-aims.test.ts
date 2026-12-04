@@ -4,7 +4,7 @@ import { Runner } from '../src/cli/runner';
 import { ScreenModel } from '../src/ui/screen-model';
 import { AimSaid } from '../src/presentation/aim-said';
 import { HeldActs } from '../src/presentation/held-acts';
-import type { Screen } from '../src/ui/screen-types';
+import type { Screen } from '../src/presentation/screen-types';
 // A row of the four: the glance's (Promoted) or the offer the page draws (Offered).
 type Row = { choice: string; label: string; command?: string; exit?: string; aim?: string };
 // The first scene of every origin (OR-6900, OR-6901): its four (the glance's, and the offer the page draws) say

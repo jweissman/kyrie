@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { ExitRow, Screen } from '../ui/screen-types';
+import type { ExitRow, Screen } from './screen-types';
 import { Undertakings } from './undertakings';
 import { Stakes } from '../ui/stakes';
 import { Itineraries } from '../ui/itinerary';

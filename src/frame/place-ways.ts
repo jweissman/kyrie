@@ -1,5 +1,5 @@
 import type { Choice } from '../ui/choice-list';
-import type { ExitRow, Screen } from '../ui/screen-types';
+import type { ExitRow, Screen } from '../presentation/screen-types';
 import type { Aspect, Glance } from '../presentation/glance-types';
 import type { Frame } from '../creation/protocol';
 import { Attest, type Projected } from '../presentation/attest';

@@ -1,5 +1,5 @@
 import type { Aspect, Glance, Likeness } from './glance-types';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import { SceneModel, type Scene } from '../ui/scene';
 import type { Choice } from '../ui/choice-list';
 import { Attest, type Projected } from './attest';

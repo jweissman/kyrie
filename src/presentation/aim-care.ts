@@ -1,6 +1,6 @@
 import { CompanySenses } from './company-senses';
 import type { Campaign } from '../campaign/campaign';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import type { Candidate } from '../ui/promotion';
 
 // The aim's step while one of the company lies senseless and not dead (OR-6020; the lead's ruling, 2 December). On s0

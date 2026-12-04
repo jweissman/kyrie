@@ -1,5 +1,5 @@
 import { DoableJourneys } from '../../src/presentation/doable-journeys';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // What a walker takes is a row some client draws (the owner, 2 December: one projection; OR-7280): never a journey
 // across the hex nor a way walked into another hex while no map is carried, which no client draws (DoableJourneys:

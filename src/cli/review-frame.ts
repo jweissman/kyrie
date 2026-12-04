@@ -7,7 +7,7 @@ import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { Digest } from '../session/digest';
 import type { ExchangeLine, Leaf } from '../presentation/narrator';
 import type { Promoted } from '../presentation/glance-types';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from '../presentation/screen-types';
 import type { Offered, Said } from './runner';
 import { PlayerFrame } from '../presentation/player-frame';
 import { ReviewProvenance, type Unit } from './review-provenance';

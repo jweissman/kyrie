@@ -1,7 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { SeenThrough } from '../ui/seen-through';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import type { PlayerSnapshot } from './player-view';
 
 // Deeds (the owner, 15 November: achievements): what the world already records of the company, said as things done,

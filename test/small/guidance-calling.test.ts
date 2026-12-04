@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Guidance } from '../../web/reader/guidance';
 import type { ReaderApp } from '../../web/reader/reader-app';
-import type { MemberRow } from '../../src/ui/screen-types';
+import type { MemberRow } from '../../src/presentation/screen-types';
 
 // In the quiet game the aim's next step is shown only to a company with a cleric, whose prayers show the way; the page
 // had known a cleric by the word in a member's line ("human cleric"), so a calling called otherwise was missed and a

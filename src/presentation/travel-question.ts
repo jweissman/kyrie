@@ -1,6 +1,6 @@
 // Layer: the generic player (presentation). Knows no setting; reads the glance and the screen the engine made, never a
 // client's state. TB-09's first activity: travel as an engine question.
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import type { Campaign } from '../campaign/campaign';
 import type { Glance } from './glance-types';
 import { MapRows } from './map-rows';

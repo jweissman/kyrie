@@ -1,5 +1,5 @@
 import { Marks } from '../ui/marks';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import { AimSaid } from './aim-said';
 import { Engaged } from './engaged';
 import type { Promoted } from './glance-types';

@@ -1,4 +1,4 @@
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from '../presentation/screen-types';
 import type { Leaf } from '../presentation/narrator';
 import type { Lens } from '../presentation/glance-types';
 import { Offers, type Offered as Glanced } from '../presentation/offer';

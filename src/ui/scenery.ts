@@ -1,5 +1,5 @@
 import table from '../../data/paintings/scenery.json';
-import type { Screen } from './screen-types';
+import type { Screen } from '../presentation/screen-types';
 import { SceneKinds, type Named } from './scene-kinds';
 import { Fits } from './fits';
 import { Commissioned } from './commissioned';

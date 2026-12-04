@@ -1,4 +1,4 @@
-import type { Screen } from './screen-types';
+import type { Screen } from '../presentation/screen-types';
 
 export type Side = 'n' | 'e' | 's' | 'w';
 

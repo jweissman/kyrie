@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import { type Entity, type Objective, type Operator, EntityIndex, Spatial, ObservationText } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
 import { Stakes } from '../ui/stakes';

@@ -1,5 +1,5 @@
 import { PlaceQuestion, type PlaceAsked } from '../frame/place-question';
-import type { Act, Screen } from '../ui/screen-types';
+import type { Act, Screen } from '../presentation/screen-types';
 import { TalkFocus } from '../ui/talk-focus';
 import { TradeModel } from '../ui/trade-model';
 import type { Offered } from './runner';

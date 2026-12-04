@@ -1,4 +1,4 @@
-import type { RegionChart } from '../../src/ui/screen-types';
+import type { RegionChart } from '../../src/presentation/screen-types';
 
 type Land = NonNullable<RegionChart['land']>;
 type Rgb = [number, number, number];

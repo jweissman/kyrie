@@ -5,7 +5,7 @@ import type { Aspect, Glance } from '../../src/presentation/glance-types';
 import { Attending } from '../../src/ui/attention';
 import type { Choice } from '../../src/ui/choice-list';
 import { SceneModel } from '../../src/ui/scene';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // What a container promises is borne by something inside it (the opportunity architecture, AT-07 §5 step 1; AT-05,
 // AT-06): an opener led with is drawn in the aspects of its reasons, and each of them must be the witness of an act

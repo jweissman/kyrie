@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { CombatScreen, Screen } from '../ui/screen-types';
+import type { CombatScreen, Screen } from '../presentation/screen-types';
 import { Portraits } from '../ui/portraits';
 
 // The company's faces, one per member in every frame of a life (OR-1070; AGENTS.md, one projection): whoever has

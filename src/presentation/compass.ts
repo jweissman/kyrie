@@ -2,7 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import { ObservationText } from 'kyr-lang';
 import { Itineraries } from '../ui/itinerary';
 import { KnownWays } from '../ui/known-ways';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import type { WayInfo } from '../ui/passage-model';
 import type { Glance, Route } from './glance-types';
 import { Offers, type Offered } from './offer';

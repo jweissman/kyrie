@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { CanonInstall } from '../campaign/canon-install';
-import type { Screen } from './screen-types';
+import type { Screen } from '../presentation/screen-types';
 
 type Resource = { id: string; name: string; amount: number };
 

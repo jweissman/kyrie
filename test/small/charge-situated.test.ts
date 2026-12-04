@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Charge } from '../../src/presentation/charge';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // The company's charge at the opening is its origin's and the world's situation it comes into (first-hour-beats,
 // 0–30 s): the weir life's, its aunt's weir and the sea-gate that will drown it. With the weir's own errand held as the

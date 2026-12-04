@@ -1,4 +1,4 @@
-import type { ExitRow, Screen } from './screen-types';
+import type { ExitRow, Screen } from '../presentation/screen-types';
 
 export interface Band { cover: string; label: string; from: number; to: number }
 export interface Route { from: ExitRow; to: ExitRow; bands: Band[]; branches: ExitRow[] }

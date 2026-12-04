@@ -1,5 +1,5 @@
 import { Spatial, type Entity, type World, EntityIndex, ObservationText } from 'kyr-lang';
-import type { Plan, Screen } from './screen-types';
+import type { Plan, Screen } from '../presentation/screen-types';
 import type { CompanyRecall } from '../presentation/company-recall';
 import { KeptParts } from './kept-parts';
 

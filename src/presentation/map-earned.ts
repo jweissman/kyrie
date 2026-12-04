@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import type { Candidate } from '../ui/promotion';
 import type { Predicate } from 'kyr-lang';
 import { PlayerFrame } from './player-frame';

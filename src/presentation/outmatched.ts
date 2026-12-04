@@ -3,7 +3,7 @@ import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { type Call, type Objective, type Predicate, World, EntityIndex, ModuleWriter,
   ObservationText } from 'kyr-lang';
 import { Undertakings } from './undertakings';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import { Stakes } from '../ui/stakes';
 import { Companions } from './companions';
 import { DangerSense } from './danger-sense';

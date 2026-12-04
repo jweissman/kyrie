@@ -1,4 +1,4 @@
-import type { Act, Screen, TargetRow } from '../ui/screen-types';
+import type { Act, Screen, TargetRow } from './screen-types';
 
 // What a screen promises that the game does not keep: someone shown at the place with nothing at all to be done
 // toward them (the cold playtest's road pedlar, "someone is here", who could not be spoken to: CO-07), a way shown

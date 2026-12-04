@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Introduced } from '../../src/presentation/introduced';
 import type { Exchange } from '../../src/presentation/narrator';
 import type { Glance } from '../../src/presentation/glance-types';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // A danger named by the glance as the company comes is not named again by what it does (cold play 5, CL-37's 19:
 // "The rats under the corn-store are here, each a brown rat … / The rats under the corn-store stand their ground").

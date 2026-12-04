@@ -1,4 +1,4 @@
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // Whether an aim is to hand in the town the company is in (its places hold what they lie in: see
 // Undertakings.places), or told of further off: the page says the near ones as aims taken up, and the far ones

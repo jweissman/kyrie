@@ -15,7 +15,7 @@ import { Focusing } from '../../src/session/focus';
 import { Grave } from '../../src/presentation/grave';
 import type { Attention } from '../../src/ui/attention';
 import { Surfaces } from '../../src/presentation/surfaces'; import { Earned } from 'kyr-lang';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 import { ReaderStore, type SavedGame } from './reader-store';
 import { WorldVault } from './world-vault';
 import { ReaderKeys } from './reader-keys';

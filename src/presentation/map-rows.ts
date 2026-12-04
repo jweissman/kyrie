@@ -1,4 +1,4 @@
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import type { Glance } from './glance-types';
 import { Doable, type Row } from './doable';
 import { JourneyFold } from './journey-fold';

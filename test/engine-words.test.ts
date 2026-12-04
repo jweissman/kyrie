@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Entry } from '../src/creation/protocol';
 import { ChoiceList } from '../src/ui/choice-list';
-import type { Screen } from '../src/ui/screen-types';
+import type { Screen } from '../src/presentation/screen-types';
 
 // What was done is worded by the engine (the architecture review's H2): the page sends only what it chose, and the
 // story keeps the engine's words for it, a way by the label the engine's own screen gave it.

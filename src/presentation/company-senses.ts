@@ -2,7 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import { ModuleWriter, ObservationText, type Entity, type Objective, type Observation, type World } from 'kyr-lang';
 import type { PassageModel } from '../ui/passage-model';
 import { AimWords } from './aim-words';
-import type { CardTable } from '../ui/screen-types';
+import type { CardTable } from './screen-types';
 
 // What the company perceives of itself and of what is about it, for the narrator and the glance's perception (OR-741,
 // the knowledge door's slice of narration and perception): a part of the one door (see Knowing), read of the world

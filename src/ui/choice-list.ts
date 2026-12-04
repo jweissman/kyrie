@@ -1,4 +1,4 @@
-import type { Act, CombatScreen, ExitRow, ItemRow, MemberRow, Screen, TargetRow, Transition } from './screen-types';
+import type { Act, CombatScreen, ExitRow, ItemRow, MemberRow, Screen, TargetRow, Transition } from '../presentation/screen-types';
 import { Patience } from './patience'; import { Tending } from './tending'; import { Marks } from './marks';
 import { Counted } from '../counted'; import { OutOf } from '../presentation/out-of';
 import { SpellSchools } from '../presentation/spell-schools'; import { ChoicePrice } from './choice-price';

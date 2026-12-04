@@ -4,7 +4,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PrologueStage } from '../../../web/reader/stage/prologue-stage';
 import { Prologue, type Told } from '../../../src/presentation/prologue';
-import type { Screen } from '../../../src/ui/screen-types';
+import type { Screen } from '../../../src/presentation/screen-types';
 import { ColourCensus } from '../../support/colour-census';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › Notices go to the log (the owner's play,

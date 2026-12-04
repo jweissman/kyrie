@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { RunnerLed } from '../../src/cli/runner-led';
 import type { Offered } from '../../src/cli/runner';
 import type { PlayerFrame } from '../../src/presentation/player-frame';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 import type { AimLead } from '../../src/presentation/aim-lead';
 
 // A way out led toward the aim is led wherever it stands (OR-930). Since OR-800 the runner puts a way out of a

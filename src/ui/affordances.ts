@@ -8,7 +8,7 @@ import type { Candidate, Kind } from './promotion';
 import { Marks } from './marks';
 import { ChoicePrice } from './choice-price';
 import { SceneModel, type Scene, type SceneSubject } from './scene';
-import type { ExitRow, Screen } from './screen-types';
+import type { ExitRow, Screen } from '../presentation/screen-types';
 
 // What the glance reads the page's choices with, besides the screen: each command's action as the rules declare it
 // (its kind, what it is done to, whether it is written to be asked of someone), what the company's aims name, the way

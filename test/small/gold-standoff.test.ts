@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { AimStandoff } from '../../src/presentation/aim-standoff';
 import { AimContinuity } from '../../src/presentation/aim-continuity';
 import type { Candidate } from '../../src/ui/promotion';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 import type { Promoted } from '../../src/presentation/glance-types';
 
 // The aim's gold while a threat stands the company off (OR-6020; the lead's ruling, 2 December: the gold never lies).

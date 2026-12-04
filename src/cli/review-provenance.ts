@@ -16,7 +16,7 @@ import { SecondPerson } from '../presentation/second-person';
 import { Sentences } from '../presentation/sentences';
 import { Typography } from '../presentation/typography';
 import type { ExchangeLine, Leaf } from '../presentation/narrator';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from '../presentation/screen-types';
 import type { Offered } from './runner';
 import type { Exactness, SourceRef } from './review-types';
 

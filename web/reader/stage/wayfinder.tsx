@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Choice } from '../../../src/ui/choice-list';
-import type { Screen } from '../../../src/ui/screen-types';
+import type { Screen } from '../../../src/presentation/screen-types';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';

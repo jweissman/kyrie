@@ -1,4 +1,4 @@
-import type { Act, Screen } from './screen-types';
+import type { Act, Screen } from '../presentation/screen-types';
 
 // What the company's light will not last through, said beside it (CO-12: a search burned out a torch and then a
 // candle with no word before, though a search the light gives out on is not made). An act longer than the minutes

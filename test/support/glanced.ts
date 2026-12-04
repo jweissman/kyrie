@@ -9,7 +9,7 @@ import { Glance } from '../../src/presentation/glance';
 import type { Glance as View } from '../../src/presentation/glance-types';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Itineraries } from '../../src/ui/itinerary';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 import { SceneModel } from '../../src/ui/scene';
 import { Attending } from '../../src/ui/attention';
 import { ChoiceList } from '../../src/ui/choice-list';

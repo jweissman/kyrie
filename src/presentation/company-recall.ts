@@ -3,7 +3,7 @@ import { VisitedPlaces } from './visited-places';
 import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 
 // What the company remembers of its own story, for the glance (see Glance): where it has been, whom it has spoken
 // with, what it has done where, and what it has seen, as of the command before the last (so that what the last one

@@ -1,5 +1,5 @@
 import { memo, useLayoutEffect, useRef } from 'react';
-import type { CombatScreen } from '../../src/ui/screen-types';
+import type { CombatScreen } from '../../src/presentation/screen-types';
 import { Typography } from '../../src/presentation/typography';
 
 // The fight so far, round by round, newest last: shown in place of what just happened when asked for. It scrolls on

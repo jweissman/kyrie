@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { PlaceFacets } from '../../src/presentation/place-facets';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 import type { Lensed } from '../../src/presentation/glance-types';
 import { MapMenu } from '../../web/reader/map-menu';
 import type { Projected } from '../../src/presentation/attest';

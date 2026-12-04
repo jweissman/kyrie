@@ -2,7 +2,7 @@ import type { CreatureGenerationContext } from '../content';
 import type { Transcript } from '../session/play-session';
 import type { Repeat } from '../presentation/press';
 import type { Atmosphere } from '../presentation/atmosphere';
-import type { CombatScreen, Screen } from '../ui/screen-types';
+import type { CombatScreen, Screen } from '../presentation/screen-types';
 import type { Exchange, Leaf } from '../presentation/narrator';
 import type { Memorial } from '../memorial';
 import type { Question } from '../frame/talk-question';

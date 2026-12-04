@@ -4,7 +4,7 @@ import type { Campaign } from '../campaign/campaign';
 import { type Module, type Observation, type Predicate, ModuleWriter, EntityIndex, ObservationText,
   Senses } from 'kyr-lang';
 import { FictionalTime } from '../campaign/fictional-time';
-import type { Screen, TargetRow } from '../ui/screen-types';
+import type { Screen, TargetRow } from './screen-types';
 import { Typography } from './typography';
 import { Charge } from './charge';
 import { PlayerView } from './player-view';

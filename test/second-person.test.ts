@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { SecondPerson } from '../src/presentation/second-person';
 import { Scenery } from '../src/ui/scenery';
-import type { Screen } from '../src/ui/screen-types';
+import type { Screen } from '../src/presentation/screen-types';
 
 // One who has come alone is "you" in the telling of their own acts (Mission 17's fresh play heard "Ilse pays Dain,
 // and takes a torch"); and the country a chapter opens on is painted for the season it is.

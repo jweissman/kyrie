@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import type { RegionChart, Screen } from '../../src/ui/screen-types';
+import type { RegionChart, Screen } from '../../src/presentation/screen-types';
 import { Scrolled } from './stage/scrolled';
 import type { ReaderApp } from './reader-app';
 import { MapView } from './map-view';

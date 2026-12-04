@@ -1,6 +1,6 @@
 import type { Entity, Module } from 'kyr-lang';
 import type { LandModel } from './land-model';
-import type { Chart, RegionChart } from './screen-types';
+import type { Chart, RegionChart } from '../presentation/screen-types';
 
 // Where the company stands, as its chart is drawn from it (see ChartModel.standing): the place, the plan it is on (a
 // level of a site, or its area), whether below ground there, the place it is at on the land (aboard a vessel, where

@@ -1,5 +1,5 @@
 import type { Entry, Frame } from '../../src/creation/protocol';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 import type { ReaderApp } from './reader-app';
 import { useEffect, useState } from 'react';
 import { ChoiceRow } from './stage/choice-row';

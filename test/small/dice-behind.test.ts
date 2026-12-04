@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { ToldLines } from '../../src/presentation/told-lines';
 import { TerminalScene } from '../../src/cli/terminal-scene';
 import type { Leaf } from '../../src/presentation/narrator';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // The dice behind an outcome are kept for a deliberate look (the first blind playtest: "1 on the die, needing 11"
 // beside a success the prose had made plain; BP-03): told, the outcome is prose alone; looked at, the roll is there.

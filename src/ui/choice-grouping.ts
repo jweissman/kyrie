@@ -8,7 +8,7 @@ import { Provocation } from '../campaign/provocation';
 import { ChoiceFight, type Reckoned } from './choice-fight';
 import type { PublicChoice } from '../presentation/action-presentation';
 import type { ExitActs } from './passages';
-import type { Act, Passage } from './screen-types';
+import type { Act, Passage } from '../presentation/screen-types';
 import type { Names } from './known-names';
 import { Exposure } from './exposure';
 import { Carriers } from './carriers';

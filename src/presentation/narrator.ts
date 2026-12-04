@@ -4,7 +4,7 @@ import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-w
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { SecondPerson } from './second-person';
 import { type Entity, type Observation, type Operator, type Shelter, EntityIndex, Chapters } from 'kyr-lang';
-import type { Screen, TargetRow } from '../ui/screen-types';
+import type { Screen, TargetRow } from './screen-types';
 import { ActionFeedbackView, type ActionFeedback } from './action-feedback';
 import { FictionalTime } from '../campaign/fictional-time';
 import { Typography } from './typography';

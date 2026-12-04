@@ -1,6 +1,6 @@
 import type { Exchange, ExchangeLine, Leaf } from '../presentation/narrator';
 import type { SceneSubject } from '../ui/scene';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from '../presentation/screen-types';
 import type { Focus } from '../session/focus';
 import { Illumination } from '../ui/illumination';
 import { Typography } from '../presentation/typography';

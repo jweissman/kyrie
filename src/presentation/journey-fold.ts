@@ -1,4 +1,4 @@
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import type { Route } from './glance-types';
 
 type Destination = NonNullable<Screen['destinations']>[number];

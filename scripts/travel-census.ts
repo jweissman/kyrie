@@ -21,7 +21,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { Itineraries } from '../src/ui/itinerary';
 import { JourneyCourse } from '../web/reader/journey-course';
 import type { Campaign, CampaignEvent } from '../src/campaign/campaign';
-import type { Screen } from '../src/ui/screen-types';
+import type { Screen } from '../src/presentation/screen-types';
 
 type Class = 'mandatory' | 'discovery' | 'incident' | 'background';
 interface LegRow { to: string; minutes: number; cell?: number; from?: number; span: number; known: number; grew: number;

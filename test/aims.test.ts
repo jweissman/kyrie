@@ -7,7 +7,7 @@ import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Aims } from '../web/reader/aims';
-import type { Screen } from '../src/ui/screen-types';
+import type { Screen } from '../src/presentation/screen-types';
 import { ModuleWriter } from 'kyr-lang';
 
 // Your own errand comes first among your aims, and an aim that arises is said when it does: the page's aim had wandered

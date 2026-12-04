@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ModuleWriter } from 'kyr-lang';
 import type { Campaign } from '../src/campaign/campaign';
-import type { Plan } from '../src/ui/screen-types';
+import type { Plan } from '../src/presentation/screen-types';
 
 // The plan of the town the company is in (TownPlan): each place a cell of its own on the town's grid, a building one
 // cell gone into by its door, the lanes between, and where the company is; from inside a building of a room or two,

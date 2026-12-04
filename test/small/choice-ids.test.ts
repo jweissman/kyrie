@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { ChoiceGrouping } from '../../src/ui/choice-grouping';
 import { ChoiceIds } from '../../src/ui/choice-ids';
-import type { Act } from '../../src/ui/screen-types';
+import type { Act } from '../../src/presentation/screen-types';
 import { MenuModel } from '../../src/frame/menu-model';
 
 // A row's id is its own, not its place among its siblings (the integration's CI, 20 November: the notice on the

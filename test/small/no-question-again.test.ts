@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Affordances, type Reading } from '../../src/ui/affordances';
 import type { Scene } from '../../src/ui/scene';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // A question asked again, which changes nothing, is never the gentle way led with past a danger (OR-416: a walk that
 // had taken no job of the dead asked the man with the black candle who he is six times running). Nor the first asking,

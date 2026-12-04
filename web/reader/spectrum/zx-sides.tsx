@@ -1,5 +1,5 @@
 import type { ReaderApp } from '../reader-app';
-import type { CombatantRow, MemberRow } from '../../../src/ui/screen-types';
+import type { CombatantRow, MemberRow } from '../../../src/presentation/screen-types';
 import { Words } from '../../../src/presentation/words';
 import type { Frame } from '../../../src/creation/protocol';
 import { ZxScreen, type ZxGauge, type ZxLine } from './zx-screen';

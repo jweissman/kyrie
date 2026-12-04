@@ -1,4 +1,4 @@
-import type { Act, Screen } from './screen-types';
+import type { Act, Screen } from '../presentation/screen-types';
 import { Content } from '../content';
 import { Conditions } from '../ports/conditions';
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import scenery from '../data/paintings/scenery.json';
 import { Scenery } from '../src/ui/scenery';
-import type { PlaceRef, Screen } from '../src/ui/screen-types';
+import type { PlaceRef, Screen } from '../src/presentation/screen-types';
 
 // A scene's painting is of the kind of place it is (the owner and two fresh playtests, 7 November): a taproom had
 // been a vaulted cathedral library, a spider nest the same library, a tower a log cabin, the rat-runs a tropical palm

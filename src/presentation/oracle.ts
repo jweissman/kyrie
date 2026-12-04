@@ -1,5 +1,5 @@
 import type { PlaySession } from '../session/play-session';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import { PlayCensus } from './play-census';
 
 // The oracle (OR-1151, the owner, 26 November: "an oracle ball somewhere in dev builds that shows the world seed, the

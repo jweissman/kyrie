@@ -7,7 +7,7 @@ import { AimAdvances } from './aim-advances';
 import { AimMeans } from './aim-means';
 import type { FrameRows } from './player-frame';
 import { Undertakings } from './undertakings';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import { AimLeading } from './aim-lead';
 import { CompanyRecall } from './company-recall';
 import { CampaignReading } from './campaign-reading';

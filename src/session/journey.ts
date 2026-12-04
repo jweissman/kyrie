@@ -5,7 +5,7 @@ import type { CampaignEvent } from '../campaign/campaign';
 import type { CreatureGenerationContext } from '../content';
 import { ModuleWriter, ModuleParser, type World, type Predicate, ObservationText, EndingOrder, Chapters } from 'kyr-lang';
 import { ScreenModel } from '../ui/screen-model';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from '../presentation/screen-types';
 import { ChoiceList, type Choice } from '../ui/choice-list';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view';
 import { Narrator } from '../presentation/narrator';

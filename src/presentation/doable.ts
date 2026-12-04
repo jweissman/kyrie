@@ -1,5 +1,5 @@
 import { ChoiceList, type Choice } from '../ui/choice-list';
-import type { Act, Screen } from '../ui/screen-types';
+import type { Act, Screen } from './screen-types';
 import { Attending } from '../ui/attention';
 import { SceneModel } from '../ui/scene';
 import { Attest, type Witness } from './attest';

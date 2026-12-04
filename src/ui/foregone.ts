@@ -1,4 +1,4 @@
-import type { Act, Screen } from './screen-types';
+import type { Act, Screen } from '../presentation/screen-types';
 
 // A fight as good as won before it begins (its reckoning: easily won). It is one act, not a page of rounds: begun, it
 // is fought through by the company's own tactics, each turn, unless it turns against it (one of the company brought

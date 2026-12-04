@@ -1,4 +1,4 @@
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 import { Typography } from '../../src/presentation/typography';
 import { Atlas } from '../reader/atlas';
 import type { Frame } from '../../src/creation/protocol';

@@ -18,7 +18,7 @@ import { EntityIndex } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
 import { RunnerOffer } from '../src/cli/runner-offer';
 import { QuestionMenu } from '../src/frame/question-menu';
-import type { Screen } from '../src/ui/screen-types';
+import type { Screen } from '../src/presentation/screen-types';
 import { EngagedRows } from '../test/support/engaged-rows';
 
 // The three continuity invariants of the alpha acceptance record (mission-22/alpha-acceptance.md), counted over every

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import type { Choice } from '../../../src/ui/choice-list';
-import type { CombatantRow, CombatScreen } from '../../../src/ui/screen-types';
+import type { CombatantRow, CombatScreen } from '../../../src/presentation/screen-types';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';

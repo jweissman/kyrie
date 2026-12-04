@@ -6,7 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { Itineraries } from '../src/ui/itinerary';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Obituary } from '../src/narrative/obituary';
-import type { Act } from '../src/ui/screen-types';
+import type { Act } from '../src/presentation/screen-types';
 import { GeneratedWorld } from './support/generated';
 
 // A price on the raiders' chief says where the raiders are: the widow on her town's green looks toward their hold as

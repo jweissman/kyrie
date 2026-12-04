@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { EntityIndex, ModuleWriter } from 'kyr-lang';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import type { Candidate } from '../ui/promotion';
 import { AimLeading } from './aim-lead';
 import { Guarded } from './guarded';

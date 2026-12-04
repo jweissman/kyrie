@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from '../presentation/screen-types';
 import { Undertakings } from '../presentation/undertakings';
 import { Stakes } from '../ui/stakes';
 import { EntityIndex, Spatial } from 'kyr-lang';

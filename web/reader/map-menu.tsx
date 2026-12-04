@@ -1,4 +1,4 @@
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 import type { ReaderApp } from './reader-app';
 import type { Choice } from '../../src/ui/choice-list';
 import { MapRows, type MapRow } from '../../src/presentation/map-rows';

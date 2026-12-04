@@ -3,7 +3,7 @@ import { ModuleWriter, type World } from 'kyr-lang';
 import { Burden } from '../rules/burden';
 import { ItemUses } from './item-uses';
 import type { Filling, Row } from './choice-grouping';
-import type { Act } from './screen-types';
+import type { Act } from '../presentation/screen-types';
 import type { Campaign } from '../campaign/campaign';
 
 // Who in the company takes something it picks up or buys, so that taking is one choice rather than a list of hands:

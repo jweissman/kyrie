@@ -1,6 +1,6 @@
 import type { Operator } from 'kyr-lang';
 import type { Danger } from '../presentation/danger-sense';
-import type { Act } from './screen-types';
+import type { Act } from '../presentation/screen-types';
 
 export type Reckoned = NonNullable<Act['reckoned']>;
 // The fight a choice begins, as the company reckons it (DangerSense, by the reckon it is given): one its success sets

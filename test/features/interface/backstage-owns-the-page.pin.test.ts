@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { SheetTree } from '../../../src/frame/sheet-tree';
-import type { Screen } from '../../../src/ui/screen-types';
+import type { Screen } from '../../../src/presentation/screen-types';
 import { ColourCensus } from '../../support/colour-census';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The backstage owns the page (the owner's

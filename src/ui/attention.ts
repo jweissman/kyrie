@@ -1,6 +1,6 @@
 import type { Choice } from './choice-list';
 import type { Scene, SceneSubject } from './scene';
-import type { Screen } from './screen-types';
+import type { Screen } from '../presentation/screen-types';
 
 // What the player's attention is on: the place as a whole, one person being spoken with, or one thing being looked
 // at. The engine says what can be done; this says which of it belongs to the present attention, and in what order.

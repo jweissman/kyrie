@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { MemberRow } from '../../../src/ui/screen-types';
+import type { MemberRow } from '../../../src/presentation/screen-types';
 import { CharacterSheets } from '../../../src/presentation/character-sheet';
 import { QualityWords } from '../../../src/presentation/quality-words';
 import { ZxSides } from '../../../web/reader/spectrum/zx-sides';

@@ -1,7 +1,7 @@
 import { LandCrossing } from './land-crossing';
 import { Spatial, type Entity, type LandChart } from 'kyr-lang';
 import type { WayInfo } from './passage-model';
-import type { Knowing, RegionChart } from './screen-types';
+import type { Knowing, RegionChart } from '../presentation/screen-types';
 
 type Land = NonNullable<RegionChart['land']>;
 // What the company has looked out over (see RegionTracts): the stretches of open country it surveyed, those it

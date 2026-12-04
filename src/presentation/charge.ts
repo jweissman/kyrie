@@ -1,6 +1,6 @@
 import type { Candidate } from '../ui/promotion';
 import { SceneBudget, type BudgetLine, type Budgeted } from './scene-budget';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 
 // The company's charge at the opening (doc/design/first-hour-beats.md, 0–30 s, "the image and the wrong"): the first
 // turn tells only the incident, what the company has come into and has in its hands, and leads only with what answers

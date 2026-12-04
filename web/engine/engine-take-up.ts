@@ -1,7 +1,7 @@
 import type { Expander, PlaySession } from '../../src/session/play-session';
 import type { Frontier } from '../../src/world/frontier';
 import type { Campaign } from '../../src/campaign/campaign';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 import { AttentionReads } from '../../src/presentation/attention-reads';
 
 // What the world held back that the company has come within reach of, taken up between frames (OR-6680), while the

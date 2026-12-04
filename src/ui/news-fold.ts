@@ -1,4 +1,4 @@
-import type { Act } from './screen-types';
+import type { Act } from '../presentation/screen-types';
 import { ChoiceIds } from './choice-ids';
 import type { World } from 'kyr-lang';
 

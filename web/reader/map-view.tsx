@@ -4,7 +4,7 @@ import { Aims } from './aims';
 import { Followed } from './followed';
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
-import type { Knowing, RegionChart, Screen } from '../../src/ui/screen-types';
+import type { Knowing, RegionChart, Screen } from '../../src/presentation/screen-types';
 import type { Choice } from '../../src/ui/choice-list';
 import type { ReaderApp } from './reader-app';
 import { HexLand } from './hex-land';

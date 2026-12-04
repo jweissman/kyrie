@@ -5,7 +5,7 @@ import { SceneKinds } from '../../src/ui/scene-kinds';
 import { Commissioned } from '../../src/ui/commissioned';
 import { CreaturePortraits } from '../../src/paintings/creature-portraits';
 import { ItemCatalog } from '../../src/item-catalog';
-import type { PlaceRef, Screen } from '../../src/ui/screen-types';
+import type { PlaceRef, Screen } from '../../src/presentation/screen-types';
 
 // The owner's ruling (25 November): "I wonder if we shouldn't forbid using the old masters painting for backgrounds;
 // only commissioned pieces … they should only be for tarot cards and ofc the portraits." A scene's or a room's

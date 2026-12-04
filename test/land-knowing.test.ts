@@ -6,7 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { LandModel } from '../src/ui/land-model';
 import { Travel } from '../src/session/travel';
-import type { Knowing as Known, RegionChart } from '../src/ui/screen-types';
+import type { Knowing as Known, RegionChart } from '../src/presentation/screen-types';
 import { HexLand } from '../web/reader/hex-land';
 import { BoardField } from '../web/reader/board-field';
 import { GeneratedWorld } from './support/generated';

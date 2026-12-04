@@ -5,7 +5,7 @@ import type { Choice } from './choice-list';
 import type { Reading } from './affordances';
 import type { Candidate, Kind } from './promotion';
 import type { SceneSubject } from './scene';
-import type { Screen } from './screen-types';
+import type { Screen } from '../presentation/screen-types';
 
 // Whether the company is warned off, or engaged in an occasion, where it stands.
 type Engagement = Pick<Screen, 'warned' | 'engaged'>;

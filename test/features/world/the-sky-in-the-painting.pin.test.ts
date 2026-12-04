@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { SceneCensus, type Turn } from '../../../scripts/scene-census';
 import { PaintedSky } from '../../../src/ui/painted-sky';
-import type { Screen } from '../../../src/ui/screen-types';
+import type { Screen } from '../../../src/presentation/screen-types';
 
 // The painting is the place (the doctrine's resting scene), so it keeps to the world's sky (BRIEF §3.4: "Do not depict
 // a sunny day when the world is in a storm"). The warrior's golden walk of Iscoed is played headless and the scene's

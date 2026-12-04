@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Act, Screen } from '../ui/screen-types';
+import type { Act, Screen } from './screen-types';
 import { FictionalTime } from '../campaign/fictional-time';
 import { Typography } from './typography';
 

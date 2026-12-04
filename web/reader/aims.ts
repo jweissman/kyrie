@@ -1,4 +1,4 @@
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // The place your aim names, among the places you know: by the ids of the places the engine says the aim is about (see
 // Undertakings.places), the most particular first (the barrow before the country it stands in). It had been found by

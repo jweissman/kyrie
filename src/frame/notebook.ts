@@ -1,4 +1,4 @@
-import type { Named, Screen } from '../ui/screen-types';
+import type { Named, Screen } from '../presentation/screen-types';
 import { AimSaid } from '../presentation/aim-said';
 import { Surfaces } from '../presentation/surfaces';
 import { Words } from '../presentation/words';

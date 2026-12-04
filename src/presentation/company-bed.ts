@@ -3,7 +3,7 @@ import type { Campaign } from '../campaign/campaign';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import type { Candidate } from '../ui/promotion';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import { VisitedPlaces } from './visited-places';
 
 // Where help is for one of the company who lies senseless (OR-6020): the first town, where the notice on the well-post

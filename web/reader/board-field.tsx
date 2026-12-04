@@ -1,6 +1,6 @@
 import type { Courses } from './board/board-types';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { RegionChart } from '../../src/ui/screen-types';
+import type { RegionChart } from '../../src/presentation/screen-types';
 import type { BoardApi, BoardLand, BoardModule, Dress } from './board/board-types';
 import { HexLand } from './hex-land';
 import { BoardModel } from './board/board-model';

@@ -1,7 +1,7 @@
 import type { KeyboardEvent } from 'react';
 import type { Choice } from '../../src/ui/choice-list';
 import { ChoiceIds } from '../../src/ui/choice-ids';
-import type { Plan, Screen } from '../../src/ui/screen-types';
+import type { Plan, Screen } from '../../src/presentation/screen-types';
 import { Typography } from '../../src/presentation/typography';
 import type { ReaderApp } from './reader-app';
 

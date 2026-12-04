@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { ChoiceList } from '../src/ui/choice-list';
-import type { Act } from '../src/ui/screen-types';
+import type { Act } from '../src/presentation/screen-types';
 
 // Nothing is held (the owner, 23 November, OR-185: "No long presses"; a night's rest, a camp and a journey had been
 // held to be done, 16 and 18 November): every act is one press, for every client, and what one spends is said on its

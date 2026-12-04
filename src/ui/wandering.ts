@@ -1,5 +1,5 @@
 import { Goers, type World } from 'kyr-lang';
-import type { Act } from './screen-types';
+import type { Act } from '../presentation/screen-types';
 
 // What may find the company while an act takes its time, said beside it before it is chosen (OR-1857: "Lever the small
 // stones out of the wall, one by one" took the best part of an hour in the barrow's hall of the bones, and the banshees

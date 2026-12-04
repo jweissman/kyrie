@@ -14,7 +14,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { Itineraries } from '../../src/ui/itinerary';
 import type { Tally } from '../../src/costs';
 import { CostScope } from './cost-scope';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 import { Horizon } from './horizon';
 import { KyrOracle } from './kyr-oracle';
 

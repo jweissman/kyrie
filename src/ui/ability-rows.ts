@@ -2,7 +2,7 @@ import { Content } from '../content';
 import { MechanicsText } from '../presentation/mechanics-text';
 import { SpellSchools } from '../presentation/spell-schools';
 import type { ArenaAbility } from 'kyr-lang';
-import type { MemberRow } from './screen-types';
+import type { MemberRow } from '../presentation/screen-types';
 
 // A member's techniques and spells as the company's book shows them: what each does at their level, what it costs,
 // and what it needs in hand ("Set Spear" was listed for a ranger with a bow, and said nothing of a spear: the cold

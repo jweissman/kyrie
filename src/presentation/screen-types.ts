@@ -1,11 +1,11 @@
-import type { BondRow } from './bonds-shown';
-import type { QuarterRow } from './quarters';
+import type { BondRow } from '../ui/bonds-shown';
+import type { QuarterRow } from '../ui/quarters';
 import type { Surface } from 'kyr-lang';
-import type { Counter } from './trade-model';
-import type { Danger } from '../presentation/danger-sense';
-import type { CharacterSheet, Development, Recruit } from '../presentation/character-sheet';
+import type { Counter } from '../ui/trade-model';
+import type { Danger } from './danger-sense';
+import type { CharacterSheet, Development, Recruit } from './character-sheet';
 import type { Face } from '../ports/presentation-resources';
-import type { LikenessFrame } from './likeness-frame';
+import type { LikenessFrame } from '../ui/likeness-frame';
 
 // Renderer-independent game screen contract. Every executable leaf carries a PlayerView command id; the client
 // never decides what is legal. Rows describe what the party can perceive at its current location.

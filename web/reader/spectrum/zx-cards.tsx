@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { ReaderApp } from '../reader-app';
 import type { CreationStep } from '../../../src/creation/creation-flow';
-import type { CardTable } from '../../../src/ui/screen-types';
+import type { CardTable } from '../../../src/presentation/screen-types';
 import faces from '../../../data/arcana/faces.json';
 import { Shell } from '../shell';
 import { Stage } from '../stage/stage';

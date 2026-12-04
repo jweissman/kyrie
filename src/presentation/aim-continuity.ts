@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { Knowing } from './knowing';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import type { Candidate, Situation } from '../ui/promotion';
 import { Promotion } from '../ui/promotion';
 import { PlayerFrame } from './player-frame';

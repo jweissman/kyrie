@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Screen } from './screen-types';
+import type { Screen } from '../presentation/screen-types';
 import { ModuleWriter, ObservationText } from 'kyr-lang';
 import { Engagement } from './engagement';
 

@@ -22,7 +22,7 @@ import { DangerSense } from '../presentation/danger-sense';
 import { FoeLore } from './foe-lore';
 import { RoundsTold } from './rounds-told';
 import { ItemCatalog } from '../item-catalog';
-import type { CombatantRow, CombatScreen } from './screen-types';
+import type { CombatantRow, CombatScreen } from '../presentation/screen-types';
 import { PresentationResources, type Face } from '../ports/presentation-resources';
 
 // Encounter projection for the game screen. Abilities and targets come from Battle.legalCommands only. Who is in the

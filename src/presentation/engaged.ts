@@ -1,4 +1,4 @@
-import type { Act, Screen, TargetRow } from '../ui/screen-types';
+import type { Act, Screen, TargetRow } from './screen-types';
 import type { Operator } from 'kyr-lang';
 import type { Row } from './doable';
 import type { Campaign } from '../campaign/campaign';

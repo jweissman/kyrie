@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { ChoiceList } from '../../src/ui/choice-list';
-import type { CombatScreen } from '../../src/ui/screen-types';
+import type { CombatScreen } from '../../src/presentation/screen-types';
 
 // A dangerous fight offers a response that is no attack beside the blow (the economy review, OR-1391, OR-1431): where
 // the fight is reckoned grave or deadly, its way out stands as a section of its own after the blow (the hand draws it

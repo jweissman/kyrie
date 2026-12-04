@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { DoableJourneys } from '../../src/presentation/doable-journeys';
 import type { Row } from '../../src/presentation/doable';
 import type { Witness } from '../../src/presentation/attest';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // Cross-hex travel only by the map (the owner, 31 October; the lead's ruling of 20 November on the parity measure's
 // page pressed): in a country drawn in hexes, a journey the four lead with across it opens the map at where it goes,

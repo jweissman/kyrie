@@ -1,5 +1,5 @@
 import table from '../../data/paintings/scenery.json';
-import type { PlaceRef, Screen } from './screen-types';
+import type { PlaceRef, Screen } from '../presentation/screen-types';
 import { Commissioned } from './commissioned';
 
 // What kind of place a scene is, for its painting: a taproom, a crypt, a market, a road (data/paintings/scenery.json,

@@ -1,7 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import { EntityIndex, ObservationText } from 'kyr-lang';
 import { PassageModel } from '../ui/passage-model';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import type { Glance, Lens, Lensed } from './glance-types';
 
 // Who or what a lens's act is about, where that is no one the scene draws (a thing on a way, the way itself): its name

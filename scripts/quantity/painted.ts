@@ -5,7 +5,7 @@ import { SceneModel } from '../../src/ui/scene';
 import { SceneKinds } from '../../src/ui/scene-kinds';
 import { Scenery } from '../../src/ui/scenery';
 import { ScreenModel } from '../../src/ui/screen-model';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 import type { PlaySession } from '../../src/session/play-session';
 import { HonestPlayer } from '../../test/support/honest-player';
 import type { Reading } from './measures';

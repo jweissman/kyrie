@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Call, Operator, Predicate } from 'kyr-lang';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import { Knowing } from './knowing';
 import { Undertakings } from './undertakings';
 import { CompanySenses } from './company-senses';

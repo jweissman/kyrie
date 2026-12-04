@@ -1,4 +1,4 @@
-import type { Act, Screen } from '../ui/screen-types';
+import type { Act, Screen } from './screen-types';
 import type { Glance } from './glance-types';
 import { Doable, type Row } from './doable';
 

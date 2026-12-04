@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { JourneyFold } from '../../src/presentation/journey-fold';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // CL-33: which journeys the rest keeps (the others behind the journeys lens): one road for each way leaving, where an
 // aim names, where gone before, the way out, and the nearest three others.

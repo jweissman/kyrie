@@ -1,6 +1,6 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { Candidate } from '../ui/promotion';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import { LedAgain } from './led-again';
 import { LedUnchosen } from './led-unchosen';
 import { VisitedPlaces } from './visited-places';

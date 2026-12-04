@@ -1,5 +1,5 @@
 import type { Choice } from '../../src/ui/choice-list';
-import type { Chart } from '../../src/ui/screen-types';
+import type { Chart } from '../../src/presentation/screen-types';
 import { Typography } from '../../src/presentation/typography';
 import { Words } from '../../src/presentation/words';
 import type { Entry, Frame } from '../../src/creation/protocol';

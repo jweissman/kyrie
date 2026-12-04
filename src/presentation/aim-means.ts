@@ -4,7 +4,7 @@ import { KnownWays } from '../ui/known-ways';
 import { VisitedPlaces } from './visited-places';
 import { Means } from './means';
 import type { AimLead } from './aim-lead';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import { Shut } from './shut';
 import { Waits } from './waits';
 import { CompanyRecall } from './company-recall';

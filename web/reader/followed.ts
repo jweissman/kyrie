@@ -1,4 +1,4 @@
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // The aim the player follows (the owner, 3 November: "a clearer currently selected quest"): one of what the company
 // means to do, said on every page and opened on by the map. The engine keeps it, by the aim's id, with the game

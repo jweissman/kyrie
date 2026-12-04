@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { RegionWriter } from '../../src/world/region-writer';
 import { NewsFold } from '../../src/ui/news-fold';
-import type { Act } from '../../src/ui/screen-types';
+import type { Act } from '../../src/presentation/screen-types';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 
 // The first town knows less (the owner's playtest, 25 November: "First town still feels incredibly busy and like the

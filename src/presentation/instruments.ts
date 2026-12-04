@@ -4,7 +4,7 @@ import { Calendar } from '../campaign/calendar';
 import { PartyCapabilities } from '../rules/party-capabilities';
 import type { Campaign } from '../campaign/campaign';
 import { CompanySenses } from './company-senses';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import { Narrator } from './narrator';
 
 // An instrument of observation, as the company has it now (the owner, 14 November: earned, contextual, optional,

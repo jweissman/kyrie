@@ -1,4 +1,4 @@
-import type { Knowing } from '../../../src/ui/screen-types';
+import type { Knowing } from '../../../src/presentation/screen-types';
 import type { BoardDrawn } from './board-model';
 
 // What the map's board is given, and what it gives back. The board is its own script, loaded only when the map is

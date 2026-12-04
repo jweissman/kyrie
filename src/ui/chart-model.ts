@@ -6,7 +6,7 @@ import { ActionTime } from '../campaign/action-time';
 import { PassageModel, type WayInfo } from './passage-model';
 import { KnownCountry } from './known-country';
 import { LandModel, type Surveys } from './land-model';
-import type { Chart, RegionChart } from './screen-types';
+import type { Chart, RegionChart } from '../presentation/screen-types';
 import { ChartHere, type Standing } from './chart-here';
 
 // Maps from canonical geography at two scales. Local: the rooms of the settlement, wilderness or site the company is

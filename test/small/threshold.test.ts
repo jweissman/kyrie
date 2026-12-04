@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Threshold } from '../../src/presentation/threshold';
-import type { ExitRow, Screen } from '../../src/ui/screen-types';
+import type { ExitRow, Screen } from '../../src/presentation/screen-types';
 
 // A way on that only something barred would cross is said with what the company needs: a ranger alone at Ironkeep
 // had found push, pull, listen and search empty, and only the way out (the terminal's human session, 15 November).

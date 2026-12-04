@@ -1,4 +1,4 @@
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 
 // The weather and the light of the moment as a frame's hint (the owner, 29 November, night: "atmospheric effects
 // (pixel value dragging for dripping rain) ... especially with audio we could really make a storm come in or night

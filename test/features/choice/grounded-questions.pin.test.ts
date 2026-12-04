@@ -4,7 +4,7 @@ import { WorldAssembler } from '../../../src/world/world-assembler';
 import { RegionWriter } from '../../../src/world/region-writer';
 import { ReferenceSettlement } from '../../../src/world/reference-settlement';
 import { CanonVocabulary } from '../../../src/canon/canon-vocabulary';
-import type { Act } from '../../../src/ui/screen-types';
+import type { Act } from '../../../src/presentation/screen-types';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });

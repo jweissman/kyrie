@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import type { Chart, Screen } from '../../src/ui/screen-types';
+import type { Chart, Screen } from '../../src/presentation/screen-types';
 import { Typography } from '../../src/presentation/typography';
 
 interface Point { x: number; y: number }

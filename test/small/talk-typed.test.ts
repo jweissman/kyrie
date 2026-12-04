@@ -7,7 +7,7 @@ import { Noted } from '../../src/presentation/noted';
 import { Told } from '../../web/reader/stage/told';
 import { TalkStage } from '../../web/reader/stage/talk-stage';
 import type { ReaderApp } from '../../web/reader/reader-app';
-import type { Screen } from '../../src/ui/screen-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // AR-05's talk roles: what a talk's rows and notes are is the engine's field, never their words. A question asked once
 // more is the choice's own `again` (the language's copy of a topic), not its command's "_again" nor a label "Ask …

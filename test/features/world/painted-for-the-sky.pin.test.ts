@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Fits } from '../../../src/ui/fits';
 import { PaintedSky } from '../../../src/ui/painted-sky';
 import { Scenery } from '../../../src/ui/scenery';
-import type { PlaceRef, Screen } from '../../../src/ui/screen-types';
+import type { PlaceRef, Screen } from '../../../src/presentation/screen-types';
 
 // The painting is the place (the resting scene: a painting is never replaced by text), and it keeps to the sky
 // (BRIEF §3.4). A new life's first steps had shown no painting one frame in five (the quantity gate's painting misses,

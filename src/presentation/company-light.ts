@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { ModuleWriter } from 'kyr-lang';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import { CompanyRecall } from './company-recall';
 
 // What the company has to see by: where none of it carries a light or has one going, the kinds of thing that light

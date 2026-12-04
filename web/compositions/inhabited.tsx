@@ -1,5 +1,5 @@
 import type { Choice } from '../../src/ui/choice-list';
-import type { CombatScreen, TargetRow } from '../../src/ui/screen-types';
+import type { CombatScreen, TargetRow } from '../../src/presentation/screen-types';
 import type { SceneSubject } from '../../src/ui/scene';
 import { Typography } from '../../src/presentation/typography';
 import { Words } from '../../src/presentation/words';

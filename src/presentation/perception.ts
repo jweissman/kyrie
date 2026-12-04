@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { PresentationResources } from '../ports/presentation-resources';
-import type { Screen } from '../ui/screen-types';
+import type { Screen } from './screen-types';
 import type { Aspect, Sensed } from './glance-types';
 import { AtlasRead } from './atlas-read';
 import { Companions } from './companions';

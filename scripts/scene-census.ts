@@ -6,7 +6,7 @@ import { PaintedSky, type Judged } from '../src/ui/painted-sky';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Scenery } from '../src/ui/scenery';
 import { SceneKinds } from '../src/ui/scene-kinds';
-import type { Screen } from '../src/ui/screen-types';
+import type { Screen } from '../src/presentation/screen-types';
 import { AsMeant } from '../test/support/as-meant';
 import { GoldenWalk } from '../test/support/golden-walk';
 

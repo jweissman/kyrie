@@ -1,4 +1,4 @@
-import type { RegionChart } from '../../src/ui/screen-types';
+import type { RegionChart } from '../../src/presentation/screen-types';
 import { Typography } from '../../src/presentation/typography';
 
 interface Pt { x: number; y: number }

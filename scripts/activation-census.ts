@@ -22,7 +22,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { WorldShape } from '../src/world/world-shape';
 import { StrategicAtlas } from '../src/world/strategic-atlas';
 import type { Trait } from '../src/rules/catalog-schema';
-import type { PlaceRef } from '../src/ui/screen-types';
+import type { PlaceRef } from '../src/presentation/screen-types';
 import countries from '../data/adventures/countries.json';
 import scenery from '../data/paintings/scenery.json';
 import registry from '../data/paintings/registry.json';
