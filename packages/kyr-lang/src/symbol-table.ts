@@ -6,7 +6,11 @@ import { ComputedRelations } from './computed-relations';
 import { EngineOwned } from './engine-owned';
 
 // One file of an installation, parsed (ModuleParser.parseWithin), and its path.
-export interface SymbolSource { module: Module; file: string }
+// lowered: where the file is a script's lowering (a .scene, a .persona: SceneLowering), the script's line for each of
+// its Kyr's lines, so that each name it declares or reads keeps the authored line that made it (its provenance).
+export interface SymbolSource { module: Module; file: string; lowered?: readonly { line: number }[] }
+// The authored line a lowered declaration or reference came of: the script's file and line (OR-700's provenance).
+export interface SymbolAuthored { file: string; line: number }
 // What a table is built of: the shared rules an installation is read with, and each module installed in it, by its
 // installed id, of its files.
 export interface SymbolImport {
@@ -24,7 +28,7 @@ export type SymbolOrigin = 'authored' | 'lowered' | 'generated' | 'unplaced';
 export interface SymbolDeclaration {
   // unit: the installed module's id, or the shared rules file's module id; module: the id its text declares.
   id: string; namespace: SymbolNamespace; name: string; unit: string; module: string; file: string;
-  scope: 'own' | 'shared'; origin: SymbolOrigin; span?: SymbolSpan;
+  scope: 'own' | 'shared'; origin: SymbolOrigin; span?: SymbolSpan; authored?: SymbolAuthored;
   // What an entity is (place, group, situation…), or that an act is a topic.
   type?: string; meaning?: string; types?: string[]; verb?: VerbDeclaration;
 }
@@ -34,7 +38,7 @@ export interface SymbolReference {
   unit: string; file: string; name: string; sought: SymbolSought; role: SymbolRole;
   // What it is written in (act:light_lamp, fact 3), and where that is: a reference is placed by the declaration that
   // holds it, not yet by its own column.
-  within: string; span?: SymbolSpan; binding: SymbolBinding;
+  within: string; span?: SymbolSpan; authored?: SymbolAuthored; binding: SymbolBinding;
 }
 interface DeclarationInput {
   source: SymbolSource; unit: string; scope: 'own' | 'shared'; namespace: SymbolNamespace; name: string;
@@ -90,6 +94,15 @@ export class SymbolTable {
     let refs = this.read.get(unit);
     if (!refs) { refs = Object.freeze(this.bind(unit)); this.read.set(unit, refs); }
     return refs;
+  }
+  // An Action's or a Topic's one identity in a unit (its id: unit:act:name), as a reference from that unit binds it.
+  act(unit: string, name: string): SymbolDeclaration | undefined {
+    const b = this.resolve(unit, name, 'act');
+    return b.status === 'bound' ? b.to : undefined;
+  }
+  // The references that bind to a declaration (each with its exact span where the parse kept one).
+  referencesTo(d: SymbolDeclaration): SymbolReference[] {
+    return this.references(d.unit).filter(r => r.binding.status === 'bound' && r.binding.to.id === d.id);
   }
   unresolved(unit: string): SymbolReference[] { return this.references(unit).filter(r => r.binding.status === 'unresolved'); }
   // What a unit declares as its own that the shared rules declare too, of the namespaces given: what it shadows.
@@ -202,11 +215,17 @@ export class SymbolTable {
       : site.span.generator ? 'generated' : site.lowered ? 'lowered' : 'authored';
     const n = this.lookup(name, scope, [namespace], unit).length;
     const d: SymbolDeclaration = { id: `${unit}:${namespace}:${name}${n ? `~${n}` : ''}`, namespace, name, unit,
-      module: source.module.id, file: source.file, scope, origin, ...site ? { span: site.span } : {}, ...extra };
+      module: source.module.id, file: source.file, scope, origin, ...site ? { span: site.span } : {},
+      ...SymbolTable.authored(source, site?.span), ...extra };
     this.all.push(d);
     this.byUnit.get(unit)!.push(d);
     const same = this.named.get(name);
     if (same) { same.push(d); } else { this.named.set(name, [d]); }
+  }
+  // The script line a lowered file's span came of, where the file is a script's lowering.
+  private static authored(source: SymbolSource, span?: SiteSpan): { authored?: SymbolAuthored } {
+    const line = span?.line && source.lowered?.[span.line - 1]?.line;
+    return line ? { authored: { file: source.file, line } } : {};
   }
   // Where each name of a file was declared: the first of each, by namespace and name.
   private sites(source: SymbolSource): Map<string, DeclarationSite> {
@@ -235,7 +254,7 @@ export class SymbolTable {
         const at = facts?.references?.[index] ?? declaration;
         const span = at ? { ...at, file: source.file } : undefined;
         return { unit, file: source.file, name: o.name, sought: o.sought, role: o.role, within,
-          ...span ? { span } : {},
+          ...span ? { span } : {}, ...SymbolTable.authored(source, span),
           binding: o.lexical ? { status: 'lexical' } : this.resolve(unit, o.name, o.sought) };
       });
     });

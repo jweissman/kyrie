@@ -170,13 +170,12 @@ Module hollins "Behind the Wainscot" {
   Rule lady_finds_jammed at clock_foot when state(long_clock, jammed) and at(lady, clock_foot) and hour(clock) >= 18 and not clockTrapped(pye) and not pyeTurned(pye) and not pyeGone(pye)
     says "The Lady stops at the clock with the key in her hand, and stands, and listens. 'Dorothea, it has stopped.' A small dry voice from her shoulder: 'Mice in the works, I expect, Miss Whitbread. I shall see to it.'" { Assert clockTrapped(pye). }
   Relation priorHurt(group).
-  Rule clock_trap_springs when clockTrapped(pye) and dayN(hollins) >= 5 and not priorHurt(tobit) and not trapsCleared(clock_case)
+  Rule clock_trap_springs when clockTrapped(pye) and dayN(hollins) >= 5 and not priorHurt(tobit) and not done(clear_clock_trap)
     { Assert priorHurt(tobit). }
   Observe case_hurt at clock_case as sign when priorHurt(tobit) "Somebody has put a spring-trap inside the plinth, in the dark at the foot of the weights, and it has gone off; there is blood on the boards, and the benches have been pushed back, and nobody is sitting on them.".
-  Relation trapsCleared(place).
-  Action clear_clock_trap "Spring Mrs Pyecroft's trap inside the clock with a candle-end on a stick" at clock_case {
-    Requires clockTrapped(pye) and not priorHurt(tobit) and not trapsCleared(clock_case).
-    On success { Assert trapsCleared(clock_case). }
+  Action clear_clock_trap "Spring Mrs Pyecroft's trap inside the clock with a candle-end on a stick" once at clock_case {
+    Requires clockTrapped(pye) and not priorHurt(tobit).
+    On success { }
     Result "You find it by feel, in the dark under the weights where the Prior sets his candles: iron jaws, open, with a crust of cheese on the plate. You touch the plate with a candle-end on a stick, and the jaws come together with a crack like a shot that brings the Winders up off their benches, and take the candle-end in half.".
   }
 

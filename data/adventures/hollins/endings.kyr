@@ -46,7 +46,7 @@ Module hollins "Behind the Wainscot" {
   Milestone m_honor "brought Honor Lacey before her" worth 100 when honorMet(honor).
   Milestone m_mother "gave the Lady her mother's letter" worth 100 when motherDelivered(lady).
   Milestone m_letter "delivered the letter with the black seal" worth 75 when letterRead(lady).
-  Milestone m_stone "carried her answer to the stone" worth 75 when replyLaid(party).
+  Milestone m_stone "carried her answer to the stone" worth 75 when done(lay_reply).
   Milestone m_verity "kept the Clock going" worth 75 when verityRelents(verity).
   Milestone m_under "had the Under-folk counted" worth 75 when underfolkEntered(annet).
   Milestone m_vault "opened the Whitbreads' strongbox" worth 100 when state(strongbox, open).

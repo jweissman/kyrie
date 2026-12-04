@@ -120,11 +120,11 @@ Module hollins "Behind the Wainscot" {
     Temperament ambush.
     Lair pantry_back.
   }
-  Relation ratted(group). Relation ratsPaid(group). Relation tailsCut(group).
+  Relation ratted(group). Relation ratsPaid(group).
   Rule rats_cleared when (dead(rats) or routed(rats)) and not ratted(party) { Assert ratted(party). }
-  Action cut_tails "Cut the tails off the dead rats" at pantry_back {
-    Requires ratted(party) and not tailsCut(party).
-    On success { Assert tailsCut(party). Give real_tails to actor. }
+  Action cut_tails "Cut the tails off the dead rats" once at pantry_back {
+    Requires ratted(party).
+    On success { Give real_tails to actor. }
     Result "It is not pleasant work, and you do it properly, a dozen tails on a string, the way Mrs Pyecroft will want them.".
   }
   Item real_tails "a string of rat-tails" is tail_kind at nowhere.

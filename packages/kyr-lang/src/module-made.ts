@@ -1,3 +1,5 @@
+import { SceneMap } from './scene-map';
+import { WorldReceipts } from './world-receipts';
 import type { Module } from './module';
 import { CatalogParser } from './catalog-parser';
 import { DeclaredValues } from './declared-values';
@@ -47,13 +49,16 @@ export class ModuleMade {
     const calls = new Map<Call, { field: string; start: number; spans: CallSpans }>();
     fields.forEach((f, i) => f.callSpans?.forEach(spans =>
       calls.set(spans.call, { field: f.field, start: starts[i]!, spans })));
-    const references = SymbolReferences.of(module).flatMap((ref, index) => {
+    let occurrences = SymbolReferences.of(module);
+    if (WorldReceipts.settle(module, occurrences)) { occurrences = SymbolReferences.of(module); }
+    const references = occurrences.flatMap((ref, index) => {
       const found = ref.call && calls.get(ref.call);
       const span = found && (ref.argIndex === undefined ? found.spans.name : found.spans.args[ref.argIndex]);
       return found && span ? [{ index, span: { field: found.field, at: found.start + span.at,
         end: found.start + span.end } }] : [];
     });
     module.sites = sites.finish(at.text, references);
+    SceneMap.made(at.text, module, context);
     // A module that never says what would end it goes on: Goal false is the default, and one file of a module in
     // several files says it for all of them.
     return module;

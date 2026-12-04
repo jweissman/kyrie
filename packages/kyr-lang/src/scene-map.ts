@@ -3,17 +3,38 @@
 // finds) is said at the line and column the author wrote, `folk.scene:42:7`, and never at the lowered text's line.
 // A fenced line is the script's own, its column the script's less the module's indent; a written one (a choice
 // lowered to an Action) is said at its script line, at the column where the words the Kyr stops on are found there.
+import type { Module } from './module';
+import type { VocabularyContext } from './vocabulary';
+import { SymbolReferences } from './symbol-references';
+
 export interface SceneLine { line: number; fence: boolean }
 export interface ScenePlace { file: string; line: number; column: number; text: string }
-interface Kept { file: string; map: SceneLine[]; rows: string[]; ids: Set<string> }
+interface Kept { file: string; map: SceneLine[]; rows: string[]; module?: Module; context?: VocabularyContext }
 export class SceneMap {
   private static readonly kept = new Map<string, Kept>();
   static keep(kyr: string, file: string, map: SceneLine[], script: string): void {
     // A long process lowering many scripts (a spec run) keeps the last few hundred.
     if (this.kept.size > 400) { this.kept.delete(this.kept.keys().next().value!); }
-    const ids = new Set([...kyr.matchAll(/^ {2}(?:Action|Topic|Rule|Observe|Ending|Chapter) (\w+)/gm)].map(m => m[1]!));
-    this.kept.set(kyr, { file, map, rows: script.split('\n'), ids });
+    this.kept.set(kyr, { file, map, rows: script.split('\n') });
   }
+  // How a kept Kyr is read again for its records (DeclarationSites: where its names were declared and its calls
+  // written, the symbol table's ground) when a fault must be placed: the parser's syntax alone, set by ModuleParser as
+  // it loads (it imports this, so is not imported here). Read only on that path, so a start pays nothing for it.
+  static reread?: (kyr: string, context?: VocabularyContext) => Module;
+  // A kept Kyr's parse as it was made, with its records (ModuleMade): kept to place a fault by, never read again.
+  static made(kyr: string, module: Module, context: VocabularyContext): void {
+    const kept = this.kept.size ? this.kept.get(kyr) : undefined;
+    if (kept) { kept.module = module; kept.context = context; this.last = context; }
+  }
+  // The vocabulary a kept Kyr was read within (its kinds' catalog), for reading it again.
+  // A Kyr the process read some other way (a start's own cache) is read again within the last vocabulary a script
+  // was read within.
+  static within(kyr: string, context: VocabularyContext): void {
+    if (!this.kept.size) { return; }
+    const kept = this.kept.get(kyr);
+    if (kept) { kept.context = context; this.last = context; }
+  }
+  private static last?: VocabularyContext;
   static of(kyr: string): Kept | undefined { return this.kept.get(kyr); }
   // The script's place of the Kyr's line and column (1-based), where the Kyr is a lowered script.
   static at(kyr: string, line: number, column = 1): ScenePlace | undefined {
@@ -46,15 +67,29 @@ export class SceneMap {
   }
   // A fault the compiler finds in a module joined of several files (an unknown name: `knowz(party, ledger)`), which
   // has no line of its own: said at the script line that wrote it, where a script lowered into that module did (its
-  // acts' ids among the module's, by their local names) and wrote it once.
+  // acts and rules declared among the module's, by their local names, as its parse declared them) and called it at one
+  // place, as its parse placed that call (OR-700's references, exact spans; no reading of the Kyr's text).
   static placed(message: string, ids: readonly string[]): string {
     if (/^\S+:\d+:\d+: |Line \d+, col \d+/.test(message)) { return message; }
-    const fragment = /: (\w+\()/.exec(message)?.[1];
-    if (!fragment) { return message; }
+    const name = /: (\w+)\(/.exec(message)?.[1];
+    if (!name) { return message; }
     const local = new Set(ids.map(id => id.split('__').at(-1)!));
-    const found = [...this.kept].filter(([, k]) => [...k.ids].some(id => local.has(id))).flatMap(([kyr]) =>
-      kyr.split('\n').flatMap((row, i) => row.includes(fragment) ? [{ kyr, line: i + 1, column: row.indexOf(fragment) + 1 }] : []));
-    const one = found.length === 1 ? found[0]! : undefined, place = one && this.at(one.kyr, one.line, one.column);
+    const found = new Map<string, { kyr: string; line: number; column: number }>();
+    for (const [kyr, k] of this.kept) {
+      if (!k.module) { try { k.module = this.reread?.(kyr, k.context ?? this.last); } catch { /* not this one */ } }
+      const sites = k.module?.sites;
+      if (!sites || !sites.declared.some(d => (d.namespace === 'act' || d.namespace === 'rule') && local.has(d.name))) {
+        continue;
+      }
+      SymbolReferences.of(k.module!).forEach((r, i) => {
+        const at = sites.references?.[i];
+        if (r.name === name && r.sought === 'function' && at?.line) {
+          found.set(`${kyr}\u0000${at.line}:${at.column}`, { kyr, line: at.line, column: at.column! });
+        }
+      });
+    }
+    const one = found.size === 1 ? [...found.values()][0]! : undefined;
+    const place = one && this.at(one.kyr, one.line, one.column);
     return place ? `${place.file}:${place.line}:${place.column}: ${message}\n  ${place.line} | ${place.text}` : message;
   }
   // What the lowering says of a script (`folk.scene:12: [when …] is not a Kyr condition`, or its grammar's `Line 4,

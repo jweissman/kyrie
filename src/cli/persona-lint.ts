@@ -24,8 +24,11 @@ export class PersonaLint {
     const files = this.sources(dir).flatMap(file => {
       const kyr = mine.get(resolve(file))?.kyr ?? (SceneModules.is(file) ? undefined : readFileSync(file, 'utf8'));
       if (kyr === undefined) { return []; }
-      try { return [{ file: mine.get(resolve(file))?.file ?? file, module: ModuleParser.parseWithin(context, kyr) }]; }
-      catch { return []; }
+      const own = mine.get(resolve(file));
+      try {
+        const module = ModuleParser.parseWithin(context, kyr);
+        return [{ file: own?.file ?? file, module, ...own ? { lowered: own.map } : {} }];
+      } catch { return []; }
     });
     const shared = [...this.shared(context), ...this.canon(dir, context)];
     const table = SymbolTable.of(context, { shared, modules: [{ id: dir, files }] });

@@ -73,25 +73,24 @@ Module hollins "Behind the Wainscot" {
   // She writes a reply, and leaves it where the letter came, for whoever brings her letters.
   Kind reply_kind "the Lady's reply" is gear worth 0 weighing 3 described "A sheet of a giant's paper folded small, which is to say the size of a door, sealed with a plain wafer. On the outside, in her big fine slanting hand: To Corwen Ashgrove, at the stone on the moor. And under it, smaller: To whoever brought my letter: I cannot carry this. Would you?".
   Item reply "the Lady's reply" is reply_kind at nowhere.
-  Relation replyLaid(group). Relation stoneTurned(group). Measure laidOn(entity).
+  Relation stoneTurned(group). Measure laidOn(entity).
   Rule reply_written when letterRead(lady) and dayN(hollins) > letterReadOn(lady) and not ladyDead(lady) once { Assert at(reply, chart_table). }
   Observe reply_seen at chart_table as feature when at(reply, chart_table) "On the corner of the chart, held down by her glass, a folded sheet with a wafer seal, addressed in her hand.".
-  Action lay_reply "Lay the Lady's reply in the heather at the foot of the Waiting Stone" at waiting_stone {
-    Requires carries(actor, reply) and not replyLaid(party).
-    On success { Spend reply from actor. Assert replyLaid(party). Set laidOn(reply_kind) to dayN(hollins). }
+  Action lay_reply "Lay the Lady's reply in the heather at the foot of the Waiting Stone" once at waiting_stone {
+    Requires carries(actor, reply).
+    On success { Spend reply from actor. Set laidOn(reply_kind) to dayN(hollins). }
     Result "You lay it in the heather at the stone's knees, and put a flint on it against the wind, and step back. Nothing happens. It is a stone. The wind goes over the moor and the paper lifts at its corners under the flint and settles. You stand a while anyway.".
   }
-  Rule stone_turns when replyLaid(party) and dayN(hollins) > laidOn(reply_kind) and hour(clock) >= 18 and not stoneTurned(party) { Assert stoneTurned(party). }
-  Action open_c_letter(actor: group, site: place) "Break the black seal and read the letter yourself" {
+  Rule stone_turns when done(lay_reply) and dayN(hollins) > laidOn(reply_kind) and hour(clock) >= 18 and not stoneTurned(party) { Assert stoneTurned(party). }
+  Action open_c_letter(actor: group, site: place) "Break the black seal and read the letter yourself" once {
     Grave "It is hers, and the Post's oath was to deliver it whole.".
-    Requires able(actor) and company(actor) and at(actor, site) and carries(actor, c_letter) and not letterOpened(party).
+    Requires able(actor) and company(actor) and at(actor, site) and carries(actor, c_letter).
     Time 2.
-    On success { Assert letterOpened(party). Assert knows(actor, corwen_letter). }
+    On success { Assert knows(actor, corwen_letter). }
     Result "The wax cracks like a plate. The sheet is the size of a sail and you have to walk it: E. They tell me you are sent away tomorrow, to the sea. I will wait for you at the stone on the moor where we said, every evening, until you come home. However long. Don't laugh. You know I am slow. C.".
   }
-  Relation letterOpened(group).
   Discovery corwen_letter "The letter with the black seal is from Corwen, who swore to wait for Ermengarde at the stone on the moor every evening until she came home, however long.".
-  Observe faith_broken at letterdrift as sign when letterOpened(party) and letterDelivered(party) "Faith Penny has struck a line through an entry in the register, and written beside it in red: DELIVERED, OPENED. She does not look up when you come in.".
+  Observe faith_broken at letterdrift as sign when done(open_c_letter) and letterDelivered(party) "Faith Penny has struck a line through an entry in the register, and written beside it in red: DELIVERED, OPENED. She does not look up when you come in.".
 
   // ── Mrs Pyecroft's hatbox ──────────────────────────────────────────────────────────────────────────────────────────────
   Observe hatbox_scene at hatbox when true "Inside the hatbox, a room: our size, plainly furnished from a town shop, a narrow bed, a washstand, a writing desk with a ledger on it, a chair, a little stove. On the wall a sampler: GOD BLESS OUR HOME, worked in black thread. Through the curtained window the Lady's room goes away enormous, and the bed, and the fire.".

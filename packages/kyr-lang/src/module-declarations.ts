@@ -1,3 +1,4 @@
+import { WorldReceipts } from './world-receipts';
 import { Durings } from './during';
 import { Spatial } from './spatial';
 import type { DiscoveryDefinition } from './discovery';
@@ -21,6 +22,9 @@ type Field = { field: string; value: unknown };
 type During = { when: Predicate; fields: Field[] };
 // Each declaration of a module, as the parser hands it over, joined to the module: a person, a passage, an item made
 // into the entities, facts, observations and rules it stands for; anything else kept as it is.
+// An act as declared, with what its form latches (see the action case of declare).
+type Latched = Operator & { once?: boolean; only?: boolean; tried?: boolean; again?: string; latched?: true;
+  done?: true };
 export class ModuleDeclarations {
   // A spatial exit is an entity and the action that takes it.
   static exit(module: Module, entity: Module['entities'][number]) {
@@ -117,8 +121,7 @@ export class ModuleDeclarations {
       case 'action': {
         // latched: its transition holds its own latch (Transitions.latched: a Riddle's acts, OR-4923), which is not
         // added again here, nor asked again by a recall (the form says its own again).
-        type Latched = Operator & { once?: boolean; only?: boolean; tried?: boolean; again?: string; latched?: true };
-        const { once: put, only, tried, again: answer, latched, ...action } = value as Latched;
+        const { once: put, only, tried, again: answer, latched, done, ...action } = value as Latched;
         const topic = action.topic, once = put || answer !== undefined;
         // A question put once can be put again, for the same answer and nothing more (M16: topics vanished once asked);
         // one put once only cannot (The Third Night's friction 6). One that says something else again (Says "…" again
@@ -127,7 +130,7 @@ export class ModuleDeclarations {
         Milestones.talked(module, action);
         const again = once && topic && !only && !latched ? WorldConstructs.recall(action, answer) : [];
         if (once && !latched) { WorldConstructs.once(module, action); }
-        if (tried) { WorldConstructs.tried(module, action); }
+        if (tried) { WorldConstructs.tried(module, action); } if (done) { WorldReceipts.lower(module, action); }
         if (action.answers && !latched) { WorldConstructs.answer(module, action, action.answers); }
         if (action.speaker && !topic) { ModuleDeclarations.spoken(action, action.speaker); }
         module.actions.push(action, ...again); break;
