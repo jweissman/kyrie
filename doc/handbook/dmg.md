@@ -2768,6 +2768,10 @@ A lie instead of either (OR-1392, the thinking inhabitants' grammar): told you a
 
 *Kyr · rule* · `rule:inhabitants.lie_remembered`
 
+Met again, the break is told and its cause with it: a peace made in talk that falls on the company unsaid had read as a broken promise (RL1, T192: the robbers' captain taken in at T51 attacked a day later; OR-7531).
+
+Says: "A night has gone by since you told {?g} you were after the same thing, and the lie is known. There is no more talking now."
+
 > When: seenThrough(?g, ?c); together(?g, ?c); able(?g); not (assails(?g, ?c))
 
 > Then: Assert assails(?g, ?c).
@@ -3600,6 +3604,8 @@ A host who owes the company a night for what it did (it brought up what a deep s
 - Takes: the untilMorning of the way
 - Costs: 1
 
+A night under a roof: sleep ends weariness, and the company wakes mended and fed.
+
 > Needs: able(actor); able(host); distinct(actor, host); at(actor, site); at(host, site); not (refusesService(host, actor)); not (onTheHouse(host, actor)); offers(host, service); serviceOf(service, lodging); quantity(actor, gold) >= fee(service)
 
 > Then: Decrease quantity(actor, gold) by fee(service). Increase quantity(host, gold) by fee(service). Retract hungry(actor). Increase nextMeal(actor) by 144. Set lastSlept(actor) to (watch(clock) + untilMorning(clock)). Retract weary(actor).
@@ -3611,6 +3617,8 @@ A host who owes the company a night for what it did (it brought up what a deep s
 - Shown as: Take {service} from {host}, on the house
 - Takes: the untilMorning of the way
 - Costs: 1
+
+A night under a roof: sleep ends weariness, and the company wakes mended and fed.
 
 > Needs: able(actor); able(host); distinct(actor, host); at(actor, site); at(host, site); onTheHouse(host, actor); offers(host, service); serviceOf(service, lodging)
 
