@@ -63,8 +63,8 @@
     "build": "bun build --compile ./src/cli/kyrie.ts --outfile out/kyrie",
     "docs:build": "bun scripts/feature-map.ts --write",
     "web:bundle": "bun scripts/build-bundles.ts",
-    "web:build": "bun run scripts/build-web.ts",
-    "web:dev": "bun run scripts/build-web.ts --serve"
+    "web:build": "bun scripts/generation-stones.ts --write && bun run scripts/build-web.ts",
+    "web:dev": "bun scripts/generation-stones.ts --write && bun run scripts/build-web.ts --serve"
   },
   "bin": {
     "kyrie": "./bin/kyrie"

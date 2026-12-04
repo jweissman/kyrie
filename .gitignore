@@ -7,6 +7,7 @@ out
 /web/bundles.generated.json
 /web/lookbook/rows.generated.json
 /doc/lookbook/specimens.html
+/data/generation/tables/stones.generated.json
 # the old places of out/site and out/kyrie, kept ignored where a checkout still has them
 /site
 dist

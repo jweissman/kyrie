@@ -22,6 +22,7 @@ const term = (p: Person, a: string) => {
 };
 describe('the generation setting, as the Deem CLI reads it', () => {
   it('holds the gem tables the catalog makes, written again by scripts/generation-stones.ts --write', () => {
+    GenerationStones.write(root);
     expect(readFileSync(join(root, GenerationStones.file), 'utf8')).toBe(GenerationStones.text(root));
   });
   it('draws every template alone without an error', () => {

@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
-import { readFileSync, writeFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
+import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Orsino's gemstone tables, from the catalog's stones (data/catalog/items/gems.json): the stones by rank, and the
@@ -18,10 +19,15 @@ export class GenerationStones {
   }
   static any(of: object) { return { discriminator: 'any', groups: { any: Object.keys(of) } }; }
   static text(root: string): string { return `${JSON.stringify(this.tables(root), null, 1)}\n`; }
+  static write(root: string): void {
+    const target = join(root, this.file), temporary = `${target}.${randomUUID()}.tmp`;
+    try { writeFileSync(temporary, this.text(root)); renameSync(temporary, target); }
+    finally { rmSync(temporary, { force: true }); }
+  }
 }
 
 if (import.meta.main) {
   const root = join(import.meta.dir, '..');
-  if (process.argv.includes('--write')) { writeFileSync(join(root, GenerationStones.file), GenerationStones.text(root)); }
+  if (process.argv.includes('--write')) { GenerationStones.write(root); }
   else { process.stdout.write(GenerationStones.text(root)); }
 }
