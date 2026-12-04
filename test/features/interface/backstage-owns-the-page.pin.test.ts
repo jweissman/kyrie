@@ -23,13 +23,13 @@ describe('Interface › The backstage owns the page', () => {
   it('lays the paper under the whole window, no dark table, no glass and no leaf laid on it', () => {
     const frame = rule(/^:root \.shell \.frame > \[data-theme="folio"\]/);
     expect(frame.some(r => /width: var\(--vw\)/.test(r.body) && /height: var\(--vh\)/.test(r.body))).toBe(true);
-    expect(frame.some(r => /background:[^;]*#AE9C7C/.test(r.body))).toBe(true);
+    expect(frame.some(r => /background:[^;]*#978668/.test(r.body))).toBe(true);
     expect(rules.filter(r => /data-theme="folio"/.test(r.selector) && /#0A0B0E|backdrop-filter: blur/.test(r.body))
       .map(r => r.selector)).toEqual([]);
     const sheet = rule(/^:root \[data-theme="folio"\] \.folio-sheet\.folio-sheet$/)[0]!;
     expect(sheet.body).toMatch(/background: none/);
     expect(sheet.body).toMatch(/box-shadow: none/);
-    expect(rule(/^\.shell:has\(\[data-theme="folio"\]\)$/)[0]!.body).toMatch(/#AE9C7C/);
+    expect(rule(/^\.shell:has\(\[data-theme="folio"\]\)$/)[0]!.body).toMatch(/#978668/);
   });
   it('sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type', () => {
     const body = (s: string) => rules.filter(r => r.selector.includes(s)).map(r => r.body).join(' ');
