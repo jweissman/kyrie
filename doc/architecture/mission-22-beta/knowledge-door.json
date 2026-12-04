@@ -101,10 +101,18 @@
   "src/presentation/aim-words.ts": {
    "facts": 5
   },
+  "src/presentation/carriers.ts": {
+   "facts": 10,
+   "creatures": 1
+  },
   "src/presentation/character-sheet.ts": {
    "world": 2,
    "facts": 4,
    "creatures": 2
+  },
+  "src/presentation/chart-model.ts": {
+   "facts": 16,
+   "rules": 1
   },
   "src/presentation/choice-wording.ts": {
    "world": 6,
@@ -136,9 +144,12 @@
    "facts": 2,
    "creatures": 1
   },
-  "src/ui/entity-card.ts": {
-   "world": 2,
-   "facts": 5
+  "src/presentation/depth.ts": {
+   "facts": 2
+  },
+  "src/presentation/engagement.ts": {
+   "world": 1,
+   "facts": 2
   },
   "src/presentation/fight-help.ts": {
    "world": 2,
@@ -167,6 +178,17 @@
   "src/presentation/instruments.ts": {
    "creatures": 2
   },
+  "src/presentation/itinerary.ts": {
+   "world": 14,
+   "facts": 10
+  },
+  "src/presentation/known-names.ts": {
+   "world": 1,
+   "creatures": 1
+  },
+  "src/presentation/known-ways.ts": {
+   "world": 4
+  },
   "src/presentation/led-again.ts": {
    "world": 1,
    "facts": 1
@@ -186,6 +208,25 @@
    "world": 3,
    "facts": 6
   },
+  "src/presentation/overland.ts": {
+   "world": 5
+  },
+  "src/presentation/owed.ts": {
+   "world": 1,
+   "facts": 1,
+   "rules": 1
+  },
+  "src/presentation/passage-model.ts": {
+   "facts": 17,
+   "rules": 3
+  },
+  "src/presentation/passages.ts": {
+   "facts": 3
+  },
+  "src/presentation/patience.ts": {
+   "world": 1,
+   "facts": 15
+  },
   "src/presentation/prologue.ts": {
    "rules": 2
   },
@@ -194,12 +235,18 @@
    "facts": 7,
    "rules": 1
   },
+  "src/presentation/quarters.ts": {
+   "facts": 5
+  },
   "src/presentation/readings.ts": {
    "rules": 1
   },
   "src/presentation/refusal-reading.ts": {
    "world": 1,
    "facts": 2
+  },
+  "src/presentation/scene.ts": {
+   "facts": 1
   },
   "src/presentation/second-person.ts": {
    "creatures": 1
@@ -222,6 +269,10 @@
   "src/presentation/spoken.ts": {
    "world": 2
   },
+  "src/presentation/stakes.ts": {
+   "world": 2,
+   "facts": 4
+  },
   "src/presentation/succession.ts": {
    "world": 5,
    "facts": 15
@@ -229,6 +280,9 @@
   "src/presentation/talk-weight.ts": {
    "world": 3,
    "facts": 7
+  },
+  "src/presentation/trade-model.ts": {
+   "facts": 24
   },
   "src/presentation/undertakings.ts": {
    "world": 7,
@@ -247,60 +301,19 @@
    "world": 2,
    "facts": 3
   },
-  "src/presentation/carriers.ts": {
-   "facts": 10,
-   "creatures": 1
-  },
-  "src/presentation/chart-model.ts": {
-   "facts": 16,
-   "rules": 1
-  },
   "src/ui/choice-grouping.ts": {
    "world": 9,
    "facts": 1
   },
-  "src/presentation/depth.ts": {
-   "facts": 2
-  },
-  "src/presentation/engagement.ts": {
-   "world": 1,
-   "facts": 2
+  "src/ui/entity-card.ts": {
+   "world": 2,
+   "facts": 5
   },
   "src/ui/exposure.ts": {
    "facts": 4
   },
-  "src/presentation/itinerary.ts": {
-   "world": 14,
-   "facts": 10
-  },
-  "src/presentation/known-names.ts": {
-   "world": 1,
-   "creatures": 1
-  },
-  "src/presentation/known-ways.ts": {
-   "world": 4
-  },
   "src/ui/news-fold.ts": {
    "facts": 1
-  },
-  "src/presentation/overland.ts": {
-   "world": 5
-  },
-  "src/presentation/owed.ts": {
-   "world": 1,
-   "facts": 1,
-   "rules": 1
-  },
-  "src/presentation/passage-model.ts": {
-   "facts": 17,
-   "rules": 3
-  },
-  "src/presentation/passages.ts": {
-   "facts": 3
-  },
-  "src/presentation/patience.ts": {
-   "world": 1,
-   "facts": 15
   },
   "src/ui/portraits.ts": {
    "world": 1,
@@ -311,12 +324,6 @@
   },
   "src/ui/purchase-compare.ts": {
    "facts": 4
-  },
-  "src/presentation/quarters.ts": {
-   "facts": 5
-  },
-  "src/presentation/scene.ts": {
-   "facts": 1
   },
   "src/ui/screen-model.ts": {
    "world": 6,
@@ -335,15 +342,8 @@
   "src/ui/skies.ts": {
    "facts": 2
   },
-  "src/presentation/stakes.ts": {
-   "world": 2,
-   "facts": 4
-  },
   "src/ui/town-plan.ts": {
    "facts": 2
-  },
-  "src/presentation/trade-model.ts": {
-   "facts": 24
   },
   "src/ui/waylaid.ts": {
    "facts": 1,
