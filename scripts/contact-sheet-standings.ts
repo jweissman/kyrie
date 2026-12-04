@@ -7,7 +7,7 @@ import type { SheetCamera } from './contact-sheet-camera';
 
 // The standings as the owner asked for them on 29 November, evening (doc/design/direction-2026-11-29-standing.md): the
 // making on the reference country, its standing's page with each of the four read at a press, and then each standing
-// set out once, its first screen pictured: the commoner's knife and three coin, the hero's start as it is today, the
+// set out once, its first screen pictured: the commoner's knife and no coin, the hero's start as it is today, the
 // aristocrat's purse and known name, the prince's.
 //   bun scripts/contact-sheets.ts --walks standings --sizes 1280x800,390x844
 export class SheetStandings {
@@ -21,6 +21,8 @@ export class SheetStandings {
       if (await cam.step(`${id}-first`, `Creation on the reference country, to be ${id}`, () =>
         page.waitForSelector('[data-mode="create"]', { timeout: 120000 }))) {
         await SheetStandings.making(cam, page, id, i === 0);
+        // The character's page, its purse as the wealth chart set it (OR-7451): a prince's not counted.
+        await cam.step(`${id}-character`, `The ${id}'s character page, its purse`, () => driver.mode('c'));
       }
       await page.close();
     }
