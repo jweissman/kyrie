@@ -46,8 +46,19 @@ export class TownReturn {
   static readonly fee = 200;
   private static veteran(at: ReturnTown, values: Record<string, string>): string[] {
     const v = at.veteran;
-    return v ? this.put(values, 'veteran', { vet: `${at.t}_veteran`, vetname: v.name, vethe: v.he ? 'he' : 'she',
-      vetfee: String(this.fee), beyond: `${at.layout.levels[0]!.id}_beyond` }) : [];
+    if (!v) { return []; }
+    const vet = { vet: `${at.t}_veteran`, vetname: v.name, vethe: v.he ? 'he' : 'she', vetfee: String(this.fee),
+      beyond: `${at.layout.levels[0]!.id}_beyond` };
+    return [...this.put(values, 'veteran', vet), ...this.arc(values, { ...vet, vethis: v.he ? 'his' : 'her' })];
+  }
+  private static given(name: string): string { return name.split(' ')[0] ?? name; }
+  // The Pendles' arcs (OR-7452): the family's stories, paragon quests and turns, and each one's exit.
+  private static arc(values: Record<string, string>, vet: Record<string, string>): string[] {
+    const shared = { ...vet, lostfirst: this.given(values.lostname!), handfirst: this.given(values.handname!) };
+    const people = [{ p: values.lost!, pname: values.lostname!, phe: 'he', phis: 'his' },
+      { p: values.hand!, pname: values.handname!, phe: 'she', phis: 'her' },
+      { p: vet.vet!, pname: vet.vetname!, phe: vet.vethe!, phis: vet.vethis! }];
+    return [...this.put(values, 'arc', shared), ...people.flatMap(x => this.put(values, 'arcexit', { ...shared, ...x }))];
   }
   // Who comes in on the first level while the company is up (DeepTime's first newcomers): what the second expedition
   // meets on the way down, told in the town before it goes (OR-4291).
@@ -66,7 +77,7 @@ export class TownReturn {
     // The far room of the second level: where the way on down goes from, else its last.
     const on = at.layout.links.find(l => l.between && second.rooms.some(r => r.id === l.a) && l.b !== link.a);
     const far = on?.a ?? second.rooms.at(-1)!.id;
-    return { t: at.t, keeper: at.keeper, keepername: at.keeperName, house: at.house, priest: at.priest,
+    return { t: at.t, far, keeper: at.keeper, keepername: at.keeperName, house: at.house, priest: at.priest,
       priestname: at.priestName, co: at.co, fromroom: link.a, fromname: this.room(at, link.a), stair: link.name,
       foot: link.b, footname: this.room(at, link.b), farname: this.room(at, far), firstname: first.name,
       lost: `${at.t}_overdue`, lostname: at.overdue, hand: `${at.t}_cohand`, handname: at.hand,

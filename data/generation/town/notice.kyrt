@@ -232,6 +232,8 @@
   Person {lost} "{lostname}" at {foot} { Role "delver". Ancestry {folk}. Calling warrior. Level 2. Peaceable. Pronouns he. Uses go. Plans 14 steps. }
   // Led out only once he is found (the escort's row had been offered of him unmet: test/first-town-grounds).
   Initially Assert hobbled({lost}). Initially Set hire({lost}) to 0.
+  // What he tells once brought up, a fact the company keeps (his arc: returnarc).
+  Entity {t}_sw_story1: fact "{lostname}'s party went on to {farname} without him, and did not come back.".
   Pursuit {lost}_close for {lost} "staying close to you" priority 30 when following({lost}, party) seeks together({lost}, party).
   // The Company's hand, at the fire: hired, she asks more than a first return pays.
   Person {hand} "{handname}" at {house} { Role "tally-hand of {co}". Ancestry {folk}. Calling {handcalling}. Peaceable. Pronouns she. }
@@ -289,6 +291,7 @@
   Rule {t}_mended when {t}_saved(party) and hobbled({lost}) and watch(clock) >= {t}_saved_at(party) + 144 { Retract hobbled({lost}). Assert willing({lost}, party). }
   Topic {t}_owed with {lost} "Ask {{lost}} about {farname}" when {t}_saved(actor) once {
     Says "'The others went on to {farname}, and did not come back,' says {lostname}. 'When my leg mends, I go down with you, for nothing.'".
+    On discuss { Assert knows(actor, {t}_sw_story1). }
   }
 // Something worth saving for (OR-5443; doc/design/economy-1201.md): the Company's old hand, up from {farname} on the
 // night the company first comes back, who goes down again only for real money. Her price is said at the fire once the
@@ -351,3 +354,127 @@
     On discuss { Assert knows(actor, {beyond}). Assert {id}_led(actor).{gives} }
   }
   Objective {id}_aim when {id}_led(party) and not been(party, {room}) toward {room} {!aim}.
+// The Pendles' arcs (OR-7452; the owner, 4 December: "always have at least a few stories … a paragon quest that grants
+// a perk, a turn in a personal arc quest, a dramatic death or exit from the stage — although if you intervene they can
+// live a quiet life"). The Company's own are a family: {vetname} the mother, {lostname} the son who was overdue below,
+// {handname} the daughter who keeps the tally. Each, travelling with the company, tells three stories, kept as facts;
+// what one told finds their paragon quest, which gives them a perk (bestow); their turn is read from the world: the
+// daughter's from how her brother came up, the mother's from whether her daughter went on, the son's from whether his
+// mother did. Bound below, at the brink they go on into {beyond} and are not the company's again, unless talked out of
+// it; bound home, or talked round, they keep a quiet life at the Company's house. Written with the old hand
+// (TownReturn.veteran): {far} the second level's far room, {lostfirst} and {handfirst} the son's and daughter's own
+// names.
+--- returnarc
+  Relation {t}_pd_found(group, group). Relation {t}_pd_bound(group, group). Relation {t}_pd_deep(group, group).
+  Relation {t}_pd_home(group, group). Relation {t}_pd_parting(group, group). Relation {t}_pd_gone(group, group).
+  Relation {t}_pd_settled(group, group). Relation {t}_pd_perk(member, perk). Measure {t}_pd_at(group, group).
+  // The son: the camp his mother's old crew made at {farname}, by her mark; it teaches him to stand (Bearing).
+  Entity {t}_sw_story2: fact "{vetname} cut three nicks over a cross at every camp she made below.".
+  Entity {t}_sw_story3: fact "{lostname}'s leg mended crooked at the foot of {stair}.".
+  Entity {t}_sw_camp: fact "{vetname}'s old camp at {farname}, under three nicks over a cross.".
+  Topic {t}_sw_tell2 with {lost} "Ask {{lost}} who led his party on" when travelsWith({lost}, actor) and knows(actor, {t}_sw_story1) once {
+    Says "'Nobody led them. They went after a camp of my mother's,' says {lostfirst}. 'She cut three nicks over a cross wherever she slept below.'".
+    On discuss { Assert knows(actor, {t}_sw_story2). }
+  }
+  Topic {t}_sw_tell3 with {lost} "Ask {{lost}} about his leg" when travelsWith({lost}, actor) once {
+    Says "'It set crooked,' says {lostfirst}. 'I will not run again. I can still stand.'".
+    On discuss { Assert knows(actor, {t}_sw_story3). }
+  }
+  Action {t}_sw_quest(actor: group, member: member, site: place) "Look for the three nicks with {lostname}" {
+    Speaker {lost}.
+    Requires able(actor) and at(actor, site) and at(actor, {far}) and travelsWith({lost}, actor) and memberOf(member, actor) and joinedAs(member, {lost}) and awake(member) and knows(actor, {t}_sw_story2) and not {t}_pd_found(actor, {lost}).
+    Time 30 minutes.
+    Resolve bestow(member, bearing).
+    On success { Assert {t}_pd_found(actor, {lost}). Assert {t}_pd_perk(member, bearing). Assert knows(actor, {t}_sw_camp). }
+    Result "Three nicks over a cross are cut low on the wall, over a cold hearth. {lostfirst} stands there a long while on his crooked leg.".
+  }
+  Topic {t}_sw_turn_home with {lost} "Ask {{lost}} what he means to do now" when travelsWith({lost}, actor) and {t}_pd_found(actor, {lost}) and not {t}_pd_gone(actor, {vet}) and not {t}_pd_bound(actor, {lost}) once {
+    Says "'I have seen her camp,' says {lostfirst}. 'When we are next at the Company's fire, I stop there.'".
+    On discuss { Assert {t}_pd_bound(actor, {lost}). Assert {t}_pd_home(actor, {lost}). }
+  }
+  Topic {t}_sw_turn_deep with {lost} "Ask {{lost}} what he means to do now" when travelsWith({lost}, actor) and {t}_pd_found(actor, {lost}) and {t}_pd_gone(actor, {vet}) and not {t}_pd_bound(actor, {lost}) once {
+    Says "'My mother went into {beyond} and did not come out,' says {lostfirst}. 'Next time we pass it, I go after her.'".
+    On discuss { Assert {t}_pd_bound(actor, {lost}). Assert {t}_pd_deep(actor, {lost}). }
+  }
+  // The daughter: the Company's first tally, chalked on the wall of {fromname}; reading it teaches her to see the
+  // pattern in marks (Pattern-seer).
+  Entity {t}_ju_story1: fact "{handname} keeps the Company's tally, as {vetname} kept it before her.".
+  Entity {t}_ju_story2: fact "The Company's first tally was chalked on the wall of {fromname}, before there was a board.".
+  Entity {t}_ju_story3: fact "{handname} let {lostfirst} go down with a party she had not counted.".
+  Entity {t}_ju_wall: fact "The Company's first tally is chalked on the wall of {fromname}: every party that went down.".
+  Topic {t}_ju_tell1 with {hand} "Ask {{hand}} about the tally" when travelsWith({hand}, actor) once {
+    Says "'My mother kept it thirty years,' says {handfirst}. 'Then her eyes went, and it was mine.'".
+    On discuss { Assert knows(actor, {t}_ju_story1). }
+  }
+  Topic {t}_ju_tell2 with {hand} "Ask {{hand}} where the tally began" when travelsWith({hand}, actor) and knows(actor, {t}_ju_story1) once {
+    Says "'On the wall of {fromname},' says {handfirst}. 'Before the board. Nobody has looked at it since.'".
+    On discuss { Assert knows(actor, {t}_ju_story2). }
+  }
+  Topic {t}_ju_tell3 with {hand} "Ask {{hand}} about her brother" when travelsWith({hand}, actor) once {
+    Says "'I let him go with a party I had not counted,' says {handfirst}. 'That is on me.'".
+    On discuss { Assert knows(actor, {t}_ju_story3). }
+  }
+  Action {t}_ju_quest(actor: group, member: member, site: place) "Read the old tally on the wall with {handname}" {
+    Speaker {hand}.
+    Requires able(actor) and at(actor, site) and at(actor, {fromroom}) and travelsWith({hand}, actor) and memberOf(member, actor) and joinedAs(member, {hand}) and awake(member) and knows(actor, {t}_ju_story2) and not {t}_pd_found(actor, {hand}).
+    Time 30 minutes.
+    Resolve bestow(member, pattern_seer).
+    On success { Assert {t}_pd_found(actor, {hand}). Assert {t}_pd_perk(member, pattern_seer). Assert knows(actor, {t}_ju_wall). }
+    Result "Under the soot, rows of strokes in old chalk. {handfirst} reads them with a finger, party by party, down to the last.".
+  }
+  Topic {t}_ju_turn_home with {hand} "Ask {{hand}} what she means to do now" when travelsWith({hand}, actor) and {t}_pd_found(actor, {hand}) and {t}_saved(actor) and not {t}_pd_bound(actor, {hand}) once {
+    Says "'You brought him up yourselves,' says {handfirst}. 'When we are next at the fire, I go back to the board.'".
+    On discuss { Assert {t}_pd_bound(actor, {hand}). Assert {t}_pd_home(actor, {hand}). }
+  }
+  Topic {t}_ju_turn_deep with {hand} "Ask {{hand}} what she means to do now" when travelsWith({hand}, actor) and {t}_pd_found(actor, {hand}) and not {t}_saved(actor) and not {t}_pd_bound(actor, {hand}) once {
+    Says "'The rest of his party is not on any tally,' says {handfirst}. 'Next time we pass {beyond}, I go in to count them.'".
+    On discuss { Assert {t}_pd_bound(actor, {hand}). Assert {t}_pd_deep(actor, {hand}). }
+  }
+  // The mother: the Company's shrine-niche at the foot of {stair}, where she lit a lamp for every party; lit again, it
+  // teaches her to read the signs (Omen-reader).
+  Entity {t}_op_story1: fact "{vetname} took the Company's first party down to {farname}.".
+  Entity {t}_op_story2: fact "{vetname} lit a lamp for every party in a niche at the foot of {stair}.".
+  Entity {t}_op_story3: fact "{vetname}'s husband went into {beyond} and did not come out.".
+  Entity {t}_op_niche: fact "The Company's lamp-niche at the foot of {stair}, lit again.".
+  Topic {t}_op_tell1 with {vet} "Ask {{vet}} about the first party" when travelsWith({vet}, actor) once {
+    Says "'Six of us, and one lamp,' says {vetname}. 'We got to {farname} and back. Nobody had before.'".
+    On discuss { Assert knows(actor, {t}_op_story1). }
+  }
+  Topic {t}_op_tell2 with {vet} "Ask {{vet}} what she did for luck below" when travelsWith({vet}, actor) and knows(actor, {t}_op_story1) once {
+    Says "'There is a niche at the foot of {stair},' says {vetname}. 'I lit a lamp there for every party. Nobody has since.'".
+    On discuss { Assert knows(actor, {t}_op_story2). }
+  }
+  Topic {t}_op_tell3 with {vet} "Ask {{vet}} about the children's father" when travelsWith({vet}, actor) once {
+    Says "'He went into {beyond} for a sound he heard,' says {vetname}. 'I waited two days at its mouth.'".
+    On discuss { Assert knows(actor, {t}_op_story3). }
+  }
+  Action {t}_op_quest(actor: group, member: member, site: place) "Light the lamp in the niche with {vetname}" {
+    Speaker {vet}.
+    Requires able(actor) and at(actor, site) and at(actor, {foot}) and travelsWith({vet}, actor) and memberOf(member, actor) and joinedAs(member, {vet}) and awake(member) and knows(actor, {t}_op_story2) and not {t}_pd_found(actor, {vet}).
+    Time 30 minutes.
+    Resolve bestow(member, omen_reader).
+    On success { Assert {t}_pd_found(actor, {vet}). Assert {t}_pd_perk(member, omen_reader). Assert knows(actor, {t}_op_niche). }
+    Result "The niche is black with old smoke. {vetname} trims a wick, lights it and watches how the flame leans.".
+  }
+  Topic {t}_op_turn_home with {vet} "Ask {{vet}} what she means to do now" when travelsWith({vet}, actor) and {t}_pd_found(actor, {vet}) and not {t}_pd_gone(actor, {hand}) and not {t}_pd_bound(actor, {vet}) once {
+    Says "'The lamp is lit,' says {vetname}. 'When we are next at the fire, I stop there, and the children can find me.'".
+    On discuss { Assert {t}_pd_bound(actor, {vet}). Assert {t}_pd_home(actor, {vet}). }
+  }
+  Topic {t}_op_turn_deep with {vet} "Ask {{vet}} what she means to do now" when travelsWith({vet}, actor) and {t}_pd_found(actor, {vet}) and {t}_pd_gone(actor, {hand}) and not {t}_pd_bound(actor, {vet}) once {
+    Says "'{handfirst} went into {beyond}, as her father did,' says {vetname}. 'Next time we pass it, I go in after her.'".
+    On discuss { Assert {t}_pd_bound(actor, {vet}). Assert {t}_pd_deep(actor, {vet}). }
+  }
+--- returnarcexit
+  // Bound below, at {fromroom}, the mouth of {beyond}: an hour on, unless talked out of it, they go in and are not the
+  // company's again. Talked round, or bound home and come to the fire, a quiet life at the Company's house.
+  Rule {t}_pd_brink_{p} when {t}_pd_deep(party, {p}) and travelsWith({p}, party) and at(party, {fromroom}) and not {t}_pd_parting(party, {p}) says "{pname} looks into the dark of {beyond}. 'Here is where I go in,' {phe} says." { Assert {t}_pd_parting(party, {p}). Set {t}_pd_at(party, {p}) to watch(clock). }
+  Action {t}_pd_stay_{p}(actor: group, site: place) "Talk {pname} out of going in" {
+    Speaker {p}.
+    Requires able(actor) and at(actor, site) and {t}_pd_parting(actor, {p}) and travelsWith({p}, actor) and not {t}_pd_gone(actor, {p}).
+    Time 10 minutes.
+    On success { Retract travelsWith({p}, actor). Assert at({p}, {house}). Assert {t}_pd_settled(actor, {p}). }
+    Result "{pname} hears you out, then nods once, and turns for the way up to the Company's fire.".
+  }
+  Rule {t}_pd_goes_{p} when {t}_pd_parting(party, {p}) and travelsWith({p}, party) and not {t}_pd_settled(party, {p}) and watch(clock) >= {t}_pd_at(party, {p}) + 6 says "{pname} takes a lamp into {beyond}, and does not look back." { Retract travelsWith({p}, party). Assert at({p}, {beyond}). Assert {t}_pd_gone(party, {p}). }
+  Rule {t}_pd_home_{p} when {t}_pd_home(party, {p}) and travelsWith({p}, party) and at(party, {house}) and not {t}_pd_settled(party, {p}) says "{pname} sets down {phis} pack by the Company's fire. 'This is where I stop,' {phe} says." { Retract travelsWith({p}, party). Assert at({p}, {house}). Assert {t}_pd_settled(party, {p}). }
+  Observe {t}_pd_settled_{p}_seen at {house} as fixture when {t}_pd_settled(party, {p}) "{pname} keeps a quiet life at the Company's fire now.".
