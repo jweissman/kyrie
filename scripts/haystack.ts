@@ -154,6 +154,7 @@ export class Haystack {
     const paths = [join(RegisterTickets.root, 'ratchets.json'), ...roots.flatMap(root => this.walk(join(RegisterTickets.root, root)))]
       .filter(path => /(?:baseline|ratchets?|census)\.json$/.test(path))
       .filter(path => !path.endsWith('/scripts/quality/baseline.json') && !path.endsWith('/scripts/quantity/baseline.json'))
+      .filter(path => !path.endsWith('/doc/lookbook/frame-census.json'))
       .map(path => path.slice(RegisterTickets.root.length + 1)).sort();
     return paths.map(path => {
       try {

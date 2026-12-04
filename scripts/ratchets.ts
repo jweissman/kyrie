@@ -16,6 +16,8 @@ import { EmptyWords } from './empty-words';
 import { SpeechCorpus } from '../src/cli/speech-corpus';
 import { SpeechLint } from '../src/cli/speech-lint';
 import { SpeechTurns } from '../src/presentation/speech-turns';
+import { LabelLint } from './label-lint';
+import { AnswerCensus } from './answer-census';
 
 if (import.meta.main) {
   const [command, ...args] = process.argv.slice(2);
@@ -38,6 +40,8 @@ if (import.meta.main) {
       'clause-load.heavy': { direction: 'min' as const, value: ClauseCensus.count(true).reduce((n, c) => n + c.heavy.length, 0) },
       'clause-load.pages': { direction: 'min' as const, value: ClauseCensus.pages(10).length },
       'speech.turns': { direction: 'min' as const, value: SpeechCorpus.lines(true).filter(l => SpeechTurns.over(l.text)).length },
+      'answer-census.mean': { direction: 'min' as const, value: AnswerCensus.read().mean },
+      'label-lint': { direction: 'min' as const, value: LabelLint.read().length },
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
       'world-starters': { direction: 'min' as const, value: WorldStarters.list().length } };
     Ratchets.update(measured);
