@@ -366,3 +366,15 @@ Feature: Start-up and loading
     Status: open (4 Dec)
     Sources: OR-7494: the times had last been kept by hand, and 744 specs had none
     When: M22-beta, instruments
+
+  @OR-7494 @P1 @requirement
+  Scenario: The inner loop fast at every layer: tests as low as they can go, run only when their package changes
+    Wanted: CI's wall time is creeping up again: find whether loading campaigns is quadratic somewhere, and move
+      tests as low as they can go: into a package, run only when something in it or its dependencies changes, the
+      layers isolated. Testing, verifying, deploying, spinning up a case and running it fast at every layer: the
+      headless interpreter starting in microseconds, a headless campaign in milliseconds, the browser in what it
+      needs | the owner, 4 December ("inner loop performance has got to be absolutely optimized for us")
+    Status: open (4 Dec)
+    How: acceptance: CI's minutes a lane and the test files that start a world counted and held to fall; the
+      interpreter's start and a fragment campaign's start measured in a ratchet
+    When: M22-beta, Instruments
