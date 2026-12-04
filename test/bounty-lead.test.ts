@@ -50,12 +50,25 @@ describe('a price on a power', () => {
   it('is told of by a traveller by its name, as the note of it names it', async () => {
     const w = await WorldAssembler.assemble('ember', NodeBundleSource.shared, { origin: 'herbs',
       party: [{ name: 'Aud', raceId: 'elf', classId: 'ranger' }] });
-    const s = await PlaySession.start(w.path, 'ember', w.source), c = s.campaign;
-    await GeneratedWorld.travel(s, 's5_green');
-    // Whichever traveller the country draws (their names change as the country's people do), one of them tells it.
-    const asks = PlayerView.choices(c).filter(x => /^Ask \S+ about the country off the road/.test(x.choice.name));
-    const told: string[] = [];
-    for (const ask of asks) { told.push((await s.leg(ask.choice.id)).response ?? ''); }
-    expect(told.join(' ')).toContain('Princeport, a toll-house by the water in Thornholt');
+    // Whichever traveller the country draws (their names change as the country's people do), one of them tells it:
+    // each asked first, in a life of its own, since the time one answer takes can see another gone on down the road.
+    const arrive = async () => {
+      const s = await PlaySession.start(w.path, 'ember', w.source);
+      await GeneratedWorld.travel(s, 's5_green');
+      return s;
+    };
+    const first = await arrive(), told: string[] = [];
+    const asks = PlayerView.choices(first.campaign)
+      .filter(x => /^Ask \S+ about the country off the road/.test(x.choice.name));
+    const notes: string[] = [];
+    for (const [n, ask] of asks.entries()) {
+      const s = n ? await arrive() : first;
+      told.push((await s.leg(ask.choice.id)).response ?? '');
+      notes.push(...ScreenModel.build(s.campaign).knowledge.map(k => k.text));
+    }
+    // Each place told of by its name, as the note of it (its Discovery) names it: never a name nobody has.
+    const named = [...told.join(' ').matchAll(/(?:There's|now:) ([A-Z][\w' -]+), the /g)].map(m => m[1]!);
+    expect(named.length).toBeGreaterThan(0);
+    expect(named.filter(n => !notes.some(k => k.includes(n)))).toEqual([]);
   }, 120000);
 });

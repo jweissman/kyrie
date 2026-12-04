@@ -12,7 +12,9 @@ import type { Asking } from '../src/cli/terminal-input';
 // the page's worker is asked, by the cards' ids. Each choice goes to the engine (world, creation, set-out); neither
 // client decides a step, a card's place or what a choice settles. The lives made, the starts, the places come to and
 // the four each first page leads with, and what each of them is, are the same.
-const seed = 'conform';
+// A mountain country, whose first life may be an elf (conform's frost country now begins in the coast's first town,
+// whose lives are human, as the woods' are: OR-7590).
+const seed = 'high30';
 // What is chosen, by step: a card by its id; and the name written. Where the life begins is not asked (OB-16).
 // An elf mage, of the four callings every drawn country offers (the owner, 28 November, evening; OR-2250): a dwarf
 // cleric had been made here, and a dwarf, who may be only a warrior of the four, is now asked no calling.

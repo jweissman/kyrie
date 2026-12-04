@@ -8,12 +8,14 @@ import { VoiceContext } from '../src/narrative/voice-context';
 import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 
-// The brothers' errand in Palewold (heron), as a newcomer met it in Mission 13's first playthrough: the priest has
+// The brothers' errand out in the country (s12, a mountain country: heron's frost country now begins in the coast's
+// first town, whose errand is the deep beside it, test/errand-teaches; OR-7590), as a newcomer met it in Mission 13's
+// first playthrough: the priest has
 // never seen you and does not greet you as a friend; the bed the letter asks for is given; the way to the tower is told
 // landmark by landmark and the tower is on the map from then on; the tablets under it are the old writing, and copying
 // them sends you home, where the priest pays for them.
 class Errand {
-  static async start(seed = 'heron') {
+  static async start(seed = 's12') {
     const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared,
       { origin: 'order', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     return PlaySession.start(w.path, seed, w.source);
