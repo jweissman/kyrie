@@ -15,7 +15,7 @@ describe('the quiet game\'s guidance', () => {
     const t = await Tiny.start(`
       Place yard "the yard" is room at 0, 0 outdoors.
       Company party "You" of 1 at yard.
-      Goal false.`, { party: [{ name: 'Wenna', raceId: 'human', classId: 'cleric' }] });
+      Goal false.`, { horizon: [], party: [{ name: 'Wenna', raceId: 'human', classId: 'cleric' }] });
     expect(t.screen.party.map(m => m.calling)).toEqual(['cleric']);
     expect(quiet(t.screen.party)).toBe(true);
     expect(quiet([{ line: 'human cleric', calling: 'warrior' }])).toBe(false);
