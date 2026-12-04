@@ -386,7 +386,7 @@
     Time 30 minutes.
     Resolve bestow(member, bearing).
     On success { Assert {t}_pd_found(actor, {lost}). Assert {t}_pd_perk(member, bearing). Assert knows(actor, {t}_sw_camp). }
-    Result "Three nicks over a cross are cut low on the wall, over a cold hearth. {lostfirst} stands there a long while on his crooked leg.".
+    Result "Three nicks over a cross are cut low above a cold hearth. {lostfirst} stands there a long while on his crooked leg.".
   }
   Topic {t}_sw_turn_home with {lost} "Ask {{lost}} what he means to do now" when travelsWith({lost}, actor) and {t}_pd_found(actor, {lost}) and not {t}_pd_gone(actor, {vet}) and not {t}_pd_bound(actor, {lost}) once {
     Says "'I have seen her camp,' says {lostfirst}. 'When we are next at the Company's fire, I stop there.'".
