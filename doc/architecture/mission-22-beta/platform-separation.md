@@ -707,3 +707,31 @@ The folders' cycle edges fell from 228 to 112 by five edges, none of them a desi
 - the root reached down into three data-reading leaves: `family-names` and `loot-tables` (now in `src/canon`, beside the data they read) and `item-traits` (now in `src`, since it reads only the language).
 
 Every cycle through the root, campaign, world and canon went with them. What remains is the player layer's own knot: presentation ↔ ui (83 edges), narrative's few, world ↔ campaign (11) and paintings ↔ canon (5). The layer census holds at 51 wrong-way edges; one of them was renamed, `fantasy-rules → family-names`.
+
+## Presentation beneath ui (5 December)
+
+OR-7215's step (2), done by moves: the folders' cycle edges fell from 112 to 28, and presentation ↔ ui from 83 to none.
+The boundary is now one way. ui composes the screen (ScreenModel.build and what reads the built screen). presentation
+computes what the screen is made from, and it imports nothing from ui, not even a type.
+- **Contracts first.** The screen's types (`src/ui/screen-types` → `src/presentation/screen-types`) and the choice
+  grouping's rules, rows and context (`src/presentation/grouping-types`, cut from ui's `choice-grouping`) sit beneath
+  both.
+- **The ui modules that compute, not compose, moved down into `src/presentation`,** leaf-first and with their closures:
+  - stakes, objective-target, seen-through, choice-ids, patience, engagement, kept-parts, asked-names, passage-model,
+    land-model, land-crossing, headings, combat-presenter, defense-telling, carriers, item-uses;
+  - choice-list, wards, marks, tending, way-names, trade-model, choice-tries, choice-words, choice-price, scene,
+    talk-focus, and ui's `attention` as `presentation/attending` (presentation already had an `attention`, the
+    lifecycle);
+  - known-ways, passages, depth, overland, chart-model, chart-here, known-country, ways-into, itinerary, descents,
+    site-scale;
+  - promotion, four-why, obligations, affordances, keeper, leaves, threat-bearing;
+  - owed and treasure (narrative's voice context read `Owed`, which closed presentation → narrative → ui);
+  - known-names, bonds-shown, quarters, likeness-frame (the screen's types name their rows).
+- **Two readers of the built screen went up.** `entity-card` moved to `src/ui`; its clients are the server and specs.
+  `Undertakings.open` built the screen to ask whether an aim leads anywhere. It is now `AimOpen.open` in `src/ui`,
+  and the session passes it to `Undertakings.resume`. That is the one change that is not a move: a default argument
+  became an argument the session supplies, with the same body.
+
+What remains is the runtime's and narrative's: world ↔ campaign (11), presentation ↔ narrative (12) and paintings ↔
+canon (5). The layer census holds at 51 wrong-way edges, the same edges under new paths; the knowledge door's count
+holds at 618.

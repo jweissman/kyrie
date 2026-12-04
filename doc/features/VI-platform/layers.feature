@@ -650,7 +650,8 @@ Feature: Architecture and layers
       scripts/layers.ts), 356 → 228. Step (2) is not a move: the 19 ui modules presentation imports reach 76 ui files
       (7,890 lines, the screen model among them), and those import presentation 32 times (screen-model 13 of them,
       withheld 3, choice-list, ability-rows, itinerary, promotion 2 each). It wants a design: which of the screen
-      model's readers are presentation's and which ui's, split where a file does both
+      model's readers are presentation's and which ui's, split where a file does both. (5 Dec) Step (2) done by moves
+      (platform-separation.md, "Presentation beneath ui"): presentation imports nothing from ui, 112 → 28
     How: (1) one import ties the player into the runtime's cycle: src/world/drawn-world.ts → src/session/play-session
       (drawn-world is already a client by scripts/layers.ts, imported only by src/cli, web/engine/creation.ts and
       scripts). Moved out of src/world into a client folder (a composition folder beside src/cli), 127 edges fall
