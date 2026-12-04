@@ -281,6 +281,8 @@ export class Affordances {
       ...this.spokenWhys({ learned, next, unmet: person ? !!s.asked && !talked : true }),
       ...feature && looked ? ['unlooked' as const] : [], ...this.wonder(s.id, { person: !!person, leaves, r }),
       ...person && joining ? this.joins(s.id, r) : []];
+    // A talk is never led for a sale (OR-7530), nor coloured for one it holds no witness to inside (a hurt company at
+    // Uriel's with a gem had drawn his row payoff, and no row it opened was).
     const needs = this.served(leaves, r), leading = needs.filter(n => !/^sell_/.test(n.choice?.does ?? ''));
     const asked = named ? serving[0] ?? (talked ? undefined : fresh.find(c => !r.done.has(c.command!)))
       : this.unasked(fresh, r, fresh_);
@@ -297,7 +299,7 @@ export class Affordances {
       ...Leaves.own(leaves, r), ...Leaves.swaying(s, fresh).leaves,
       ...Object.fromEntries(leading.flatMap(n => n.choice?.command ? [[n.why, n.choice.command]] : [])) };
     const base = { subject: s.id, kind: person ? 'talk' as const : 'act' as const, r };
-    return [this.candidate(opener, { ...base, whys: [...whys, ...needs.map(n => n.why)], leaves: within, notes: {
+    return [this.candidate(opener, { ...base, whys: [...whys, ...leading.map(n => n.why)], leaves: within, notes: {
       ...answer ? { answer: answer.label } : {}, ...kin || named ? { kin: word?.startsWith('your ') ? word : 'your aim' } : {},
       ...held ? { held: word?.startsWith('your ') ? word : this.held(r) } : {}, companion: 'might come along',
       ...Object.fromEntries(needs.map(n => [n.why, n.note])) }, ...answer?.command ? { command: answer.command } : {},
