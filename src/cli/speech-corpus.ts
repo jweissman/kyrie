@@ -14,7 +14,7 @@ export class SpeechCorpus {
   static readonly firstHour = /^data\/(origins|generation|voice)\//;
   private static readonly tables = 'data/{voice,generation,origins,goings-on,kits,situations,openings}/**/*.json';
   static files(firstHour = false): string[] {
-    return [...new Glob('data/**/*.{kyr,kyrt,scene}').scanSync('.'), ...new Glob(this.tables).scanSync('.')]
+    return [...new Glob('data/**/*.{kyr,kyrt,scene,persona}').scanSync('.'), ...new Glob(this.tables).scanSync('.')]
       .filter(f => !f.startsWith('data/assembly/') && !f.endsWith('.ir.json') && (!firstHour || this.firstHour.test(f)))
       .sort();
   }

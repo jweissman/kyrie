@@ -891,7 +891,8 @@ Feature: Authoring forms and their lint
   Scenario: The people with the most to say are still written across several files
     Wanted: The people with the most to say are still written across several files; each moved to a .persona with the
       world unchanged | the persona form, 4 December (doc/design/persona-form.md)
-    Status: open (4 Dec)
+    Status: open (4 Dec); 5 Dec: Avert, Holin, Nim, Pyrrh, Ruel, Gert, Evert and Hawin moved, each
+      with leaven's, glassfall's or latethunder's lowered declarations the same bar their Person; Ennor and Wenna remain
     How: in order: leaven's Avert Maugh and Holin Odiot; glassfall's Nim Sark, Dame Isaut Pyrrh and Ruel Kettle;
       latethunder's Gert, Evert and Hawin; candlewing's Ennor Tillet once her movement leaves its fenced block; then
       each lifted adventure's people, the Lull's Wenna first. Each move proved as Ysmay's was: the lowered declarations
@@ -899,14 +900,10 @@ Feature: Authoring forms and their lint
     When: the language lane, filed 4 Dec
 
   @OR-7448 @P2 @requirement
-  Scenario: A scene script passes a place, relation or discovery that binds to nothing
-    Wanted: A scene script passes a place, relation or discovery that binds to nothing: of four names planted unbound
-      in leaven's folk.scene, the script lint said only the speaker | the persona form, 4 December
-    Status: open (4 Dec)
-    How: PersonaLint's binding (the module's files and the shared rules in one symbol table, each unbound reference
-      said at the script's line) run on every scripted folder, not only one with a persona; the corpus's findings
-      mended or held by a ratchet that only falls
-    When: the language lane, filed 4 Dec
+  Scenario: says a .scene's unbound relation where it is written
+    Spec: test/small/script-binding.test.ts
+    In: the binding of every script
+    Test: says a .scene's unbound relation where it is written
 
   @OR-7449 @P2 @direction
   Scenario: A script's page does not say where play goes when it is done
