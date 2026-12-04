@@ -1010,7 +1010,7 @@
     "faithful": 232,
     "adapted": 42,
     "represented": 21,
-    "kyr": 487,
+    "kyr": 488,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 422,
+      "kyr": 423,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -17714,6 +17714,13 @@
   {
    "id": "rule:world_people.waitsHere",
    "title": "waitsHere",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-people"
+  },
+  {
+   "id": "rule:world_people.companyFull",
+   "title": "companyFull",
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-people"

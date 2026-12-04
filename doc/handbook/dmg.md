@@ -3224,7 +3224,7 @@ Also kept, without comment: acceptsEscort, dismissed, thanks.
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 0 | 25 | 3 | 1 | 5 | 8 |
+| 0 | 26 | 3 | 1 | 5 | 8 |
 
 #### freedBy, home, cameHome, grateful
 
@@ -3270,6 +3270,12 @@ Someone who would join the company, once they are willing, for their hire (which
 
 Someone who joined and was told to wait where they are (see hold_here): theirs to be called on again, for nothing.
 
+#### companyFull
+
+*Kyr · relation(group)* · `rule:world_people.companyFull`
+
+A company of the one who plays and three companions has no room for another (the owner's ruling, 5 December): kept by the engine as its members come and go (see Membership.sized).
+
 #### joinedAs
 
 *Kyr · relation(member, group)* · `rule:world_people.joinedAs`
@@ -3312,7 +3318,7 @@ The painting shown beside someone in conversation (Likeness "fisherman"): one of
 
 They come with you from now on: they fight beside you, and what they can do, you can.
 
-> Needs: able(actor); company(actor); able(recruit); distinct(actor, recruit); at(actor, site); at(recruit, site); willing(recruit, actor); quantity(actor, gold) >= hire(recruit)
+> Needs: able(actor); company(actor); able(recruit); distinct(actor, recruit); at(actor, site); at(recruit, site); willing(recruit, actor); quantity(actor, gold) >= hire(recruit); not (companyFull(actor))
 
 > Then: Decrease quantity(actor, gold) by hire(recruit). Retract willing(recruit, actor). Retract at(recruit, site). Assert travelsWith(recruit, actor).
 
@@ -3346,7 +3352,7 @@ They stay where they are, and wait for you.
 
 They take their place with you again.
 
-> Needs: able(actor); company(actor); able(retainer); at(actor, site); at(retainer, site); waitsHere(retainer, actor)
+> Needs: able(actor); company(actor); able(retainer); at(actor, site); at(retainer, site); waitsHere(retainer, actor); not (companyFull(actor))
 
 > Then: Retract waitsHere(retainer, actor). Assert travelsWith(retainer, actor). Retract at(retainer, site).
 
