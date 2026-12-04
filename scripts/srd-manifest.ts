@@ -8,9 +8,10 @@
 // nothing the engine lacks). A family is a proposal, never an approval (the strategy's §9). Writes
 // doc/architecture/mission-21/rules/srd-manifest.md and .json.
 //   bun scripts/srd-manifest.ts [--check]
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import srd from '../data/sources/srd35/spells.json';
 import { SpellFidelity, type SrdSpell } from '../src/cli/srd-spell-fidelity';
+import { AtomicFile } from '../src/cli/atomic-file';
 
 type Grade = 'E0' | 'E1' | 'E2' | 'E3';
 interface Entry { id: string; name: string; levels: string; school: string; family: string; needs: string[];
@@ -121,7 +122,7 @@ export class SrdManifest {
       console.log(same ? 'srd-manifest: current' : 'srd-manifest: stale (bun scripts/srd-manifest.ts)');
       return same ? 0 : 1;
     }
-    writeFileSync(`${base}.md`, md); writeFileSync(`${base}.json`, json);
+    AtomicFile.writeSync(`${base}.md`, md); AtomicFile.writeSync(`${base}.json`, json);
     console.log(md.split('\n').slice(6, 9).join('\n'));
     return 0;
   }

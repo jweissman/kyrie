@@ -24,6 +24,8 @@ out
 /doc/handbook/
 /doc/architecture/capability-audit.md
 /doc/architecture/mission-21/rules/srd-fidelity.md
+/doc/architecture/mission-21/rules/srd-manifest.md
+/doc/architecture/mission-21/rules/srd-manifest.json
 /scripts/quality/baseline.json
 /scripts/quantity/baseline.json
 /scripts/**/*.last.json

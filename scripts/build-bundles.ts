@@ -26,3 +26,5 @@ if (await OrsinoRegistryTool.main(['report'])) { throw new Error('Orsino report 
 if (await OrsinoRegistryTool.main(['inventory'])) { throw new Error('Orsino inventory failed'); }
 const { FeatureMap } = await import('./feature-map');
 await FeatureMap.run(['--write']);
+const { SrdManifest } = await import('./srd-manifest');
+if (SrdManifest.main([])) { throw new Error('SRD manifest build failed'); }
