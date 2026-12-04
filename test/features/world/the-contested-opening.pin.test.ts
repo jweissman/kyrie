@@ -7,13 +7,14 @@ import type { Journey } from '../../../src/session/journey';
 // doc/design/teleplays/oubliette.md): the oubliette under the mill at the ford, begun on two reference seeds. Its
 // properties, never a transcript: the life begins in the pitch dark and the first act offered makes a light; the
 // inciting event (the captain's threat through the grate) is known within five acts; Wenna is won against her will
-// and joins; and an untied knot (the alarm-bell rope) puts a rider in the yard beside the captain, where a cut one
-// leaves him alone. Whole drawn lives, about thirty seconds: CI's suite and the night's (test/lanes.json).
+// and joins in the same act; and an untied knot (the alarm-bell rope) puts a rider in the yard beside the captain,
+// where a cut one leaves him alone. Whole drawn lives, about thirty seconds: CI's suite and the night's
+// (test/lanes.json).
 const begin = async (world: string): Promise<Journey> =>
   (await PlayTool.start(PlayTool.parse(['--world', world, '--as', 'human/warrior/Aud', '--opening', 'oubliette']))).journey;
 const pit = (j: Journey) => j.holds('at', 'party', 'region__s1_oubliette_pit');
 const into = ['Strike your flint over the dry straw', 'Feel through the straw', "Throw the straw rope at Wenna's feet",
-  'Ask Wenna Hale to join the company', 'To the wheel-race cellar', 'Attack'];
+  'To the wheel-race cellar', 'Attack'];
 
 const opened = async (world: string): Promise<void> => {
   const j = await begin(world);
@@ -21,15 +22,17 @@ const opened = async (world: string): Promise<void> => {
   expect(j.holds('benighted', 'party')).toBe(true);
   expect(j.takes('wheel-race')).toBe(false);
   let acts = 0;
-  for (const step of into.slice(0, 4)) {
+  for (const step of into.slice(0, 3)) {
     await j.play(step); acts++;
     if (acts === 1) { expect(j.holds('benighted', 'party')).toBe(false); }
     if (j.holds('knows', 'party', 'oubliette__threat')) { break; }
   }
   expect(acts).toBeLessThanOrEqual(5);
   expect(j.holds('knows', 'party', 'oubliette__threat')).toBe(true);
-  await j.play(...into.slice(1, 4));
+  await j.play(...into.slice(1, 3));
+  // Won, she joins in the same act: no second "Ask to join".
   expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
+  expect(j.offers('Ask Wenna Hale to join the company')).toBe(false);
 };
 
 describe('the contested opening, the oubliette under the mill', () => {

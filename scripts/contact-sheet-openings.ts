@@ -54,6 +54,16 @@ export class SheetOpenings {
     ['edge', 'Out along the strand to the foot of the headland'],
     ['cliff', 'Up the cliff path']] };
   static walkCoast(run: SheetRun): Promise<void> { return SheetOpenings.walk(run, SheetOpenings.coast); }
+  // The contested opening (doc/design/teleplays/oubliette.md): its first five clicks, the pit in the dark to the
+  // cellar with Wenna beside you.
+  static readonly oubliette: Opening = { id: 'oubliette', begun: { campaign: 'world', seed: 's0', origin: 'order', opening: 'oubliette',
+    party: SheetOpenings.party }, steps: [
+    ['pit', 'The pit in the dark: a grey square far above'],
+    ['flint', 'The flint struck over the straw: Wenna, the nail, and the threat through the grate'],
+    ['straw', 'The straw felt through: the rope the last prisoner plaited'],
+    ['rope', 'The rope thrown at Wenna\'s feet: she is won, and joins'],
+    ['cellar', 'Up the rope to the wheel-race cellar: the rats on the race-edge']] };
+  static walkOubliette(run: SheetRun): Promise<void> { return SheetOpenings.walk(run, SheetOpenings.oubliette); }
   private readonly began = performance.now();
   constructor(readonly page: Page, readonly d: MonoDriver, readonly cam: SheetCamera,
     readonly at: { size: string; opening: Opening }) {}
@@ -76,7 +86,11 @@ export class SheetOpenings {
   private async act(name: string): Promise<void> {
     const { d } = this;
     switch (name) {
-      case 'dark': case 'arrive': return this.begin();
+      case 'dark': case 'arrive': case 'pit': return this.begin();
+      case 'flint': return d.choose('Strike your flint');
+      case 'straw': return d.choose('Feel through the straw');
+      case 'rope': return d.choose('Throw the straw rope');
+      case 'cellar': return d.choose('To the wheel-race cellar');
       case 'strand': return d.go('region__s1_green');
       case 'house': return d.go('region__s1_taproom');
       case 'shrine': await d.go('region__s1_green'); return d.go('region__s1_shrine');
