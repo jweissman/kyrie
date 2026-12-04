@@ -19,7 +19,7 @@ import { QuestionMenu } from '../../src/frame/question-menu';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Frame } from '../../src/creation/protocol';
 import { Undertakings } from '../../src/presentation/undertakings';
-import { Forming } from '../../src/ui/forming';
+import { Forming } from '../../src/presentation/forming';
 
 // A game played for its glance (OWN-18, OWN-19): each command as the page does it, and the page told of it, with
 // what the glance led with and what the page draws to choose among.
@@ -98,7 +98,8 @@ export class Glanced {
   }
   // The moments of the life's forming are the opening's to ask, never the place's (Forming).
   legal(): string[] {
-    return PlayerView.choices(this.s.campaign).map(r => r.choice.id).filter(id => !Forming.is(id));
+    const c = this.s.campaign;
+    return PlayerView.choices(c).map(r => r.choice.id).filter(id => !Forming.is(c.module, id));
   }
   // How long the glance takes to work out where the company stands, at its quickest of several.
   timed(): number {

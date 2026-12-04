@@ -32,7 +32,6 @@ import { Deeds } from '../presentation/deeds';
 import { BondsShown } from '../presentation/bonds-shown';
 import { ScreenPrices } from './screen-prices';
 import { TopicGrounds } from './topic-grounds';
-import { Forming } from './forming';
 
 // Builds the renderer-independent game screen from the authoritative campaign. Pure: same campaign, same screen.
 export class ScreenModel {
@@ -63,9 +62,7 @@ export class ScreenModel {
     const present = new Set(view.present.map(p => p.id)), foresight = knowing.foresight;
     const passageOf = this.passageOf(world, view.location?.id ?? ''), fees = ScreenPrices.fees(campaign), catalog = campaign.catalog;
     const ground = TopicGrounds.said.bind(TopicGrounds, view, names, view.actor), bearer = knowing.whole.bind(knowing);
-    // A moment of the life's forming is the opening's to ask (Prologue.moments), never a row of the place.
-    const placed = frame.rows.filter(r => !Forming.is(r.action.id));
-    const grouped = ChoiceGrouping.group(Withheld.rows(campaign, placed), { present, names, prices, passageOf, fees,
+    const grouped = ChoiceGrouping.group(Withheld.rows(campaign, frame.rows), { present, names, prices, passageOf, fees,
       tell: ScreenModel.tell, ground, bearer, ...Exposure.of(world), ...view.party.length === 1 ? { solo: true } : {},
       world, reckon: DangerSense.reckon.bind(DangerSense, campaign), worn: Carriers.worn(campaign), ...foresight,
       catalog, ...(view.actor ? { carrier: Carriers.carrier.bind(null, catalog, world, view.actor) } : {}) });

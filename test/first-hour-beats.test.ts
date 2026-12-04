@@ -3,6 +3,8 @@ import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
+import { SettingPort } from '../src/ports/setting-port';
+import { OriginPrologue } from '../src/world/origin-prologue';
 
 // The first hour's first beats on the drove road (doc/design/first-hour-beats.md), through the runner as a player
 // plays it. 0–30 s, the image and the wrong: the first turn tells only the incident (Bran taken, the stick at your
@@ -19,13 +21,20 @@ class Road {
   static async act(r: Runner, act: string): Promise<Said> { return Road.said(await r.ask(JSON.stringify({ act }))); }
   static text(s: Said): string { return s.scene.lines.join(' ').replace(/[‘’]/g, "'"); }
   static labels(s: Said): string[] { return [...s.offer.primary, ...s.offer.rest].map(o => o.label); }
+  // The turn's own lines: not the setting's pages told before every new life (SettingPort.introduction), nor the
+  // questions of the life's forming (OriginPrologue.formation), which the opening asks before the road's incident.
+  static own(s: Said): string[] {
+    const before = new Set([...SettingPort.introduction, ...OriginPrologue.formation()
+      .map(l => /formation "(.*)"\.$/.exec(l)?.[1]).filter((t): t is string => !!t)].map(t => t.replace(/[‘’]/g, "'")));
+    return s.scene.lines.filter(l => !before.has(l.replace(/[‘’]/g, "'")));
+  }
   static readonly town = /salter|notice is nailed|caulking|tinker has set|Hesper Lowe|every dog/i;
 }
 describe('the drove road\'s first turn', () => {
   it('tells only the incident, in six lines at most, and leads with the stick, Owain and the customs-house', async () => {
     const { r, c } = await Road.start();
     const first = r.said();
-    expect(first.scene.lines.length).toBeLessThanOrEqual(6);
+    expect(Road.own(first).length).toBeLessThanOrEqual(6);
     expect(Road.text(first)).toContain('They counted, and they took Bran.');
     expect(Road.text(first)).toContain('tally-stick');
     expect(Road.text(first)).not.toMatch(Road.town);

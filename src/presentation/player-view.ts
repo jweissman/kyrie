@@ -1,3 +1,4 @@
+import { Forming } from './forming';
 import { Crossing } from '../campaign/crossing';
 import { OwnWords } from './own-words';
 import { Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText,
@@ -140,7 +141,9 @@ export class PlayerView {
     const world = campaign.world, unnamed = Masked.unnamed(world), actor = campaign.playerActor ?? '';
     const here = ChoiceWording.here(campaign);
     // Nothing can be done to someone the company does not see.
-    const seen = world.module.seen ? offered.filter(a => this.sees(world, actor, a)) : offered;
+    // A moment of the life's forming is the opening's to ask (Prologue.moments), never a row of a place.
+    const unformed = offered.filter(a => !Forming.is(campaign.module, a.id));
+    const seen = world.module.seen ? unformed.filter(a => this.sees(world, actor, a)) : unformed;
     const visible = OwnWords.unasked(world.module, seen);
     // A row whose wording throws is dropped and counted, the rest drawn (the soft prune: PlayCensus.row).
     const rows = ActionPresentation.choices(visible, campaign.schemaList).flatMap(row => PlayCensus.row(() => {
@@ -196,6 +199,10 @@ export class PlayerView {
     const match = id === undefined ? undefined : rows.find(c => c.choice.id === id);
     if (match) { return match.action.id; }
     if (campaign.offered().some(a => a.id === command)) { return command; }
+    // A moment of the life's forming, asked by the opening alone (Prologue.moments), never a row: by its schema.
+    const formed = Forming.is(campaign.module, command)
+      ? campaign.offered().find(a => a.id.replace(/\(.*$/, '') === command) : undefined;
+    if (formed) { return formed.id; }
     throw Crossing.withheld(campaign, command) ?? new Error(`Unavailable command: ${command}`);
   }
   // The entities a relation holds between the actor and, in the module's order.
