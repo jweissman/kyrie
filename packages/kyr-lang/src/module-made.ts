@@ -13,6 +13,7 @@ import { DeclarationSites } from './declaration-sites';
 import { SymbolReferences } from './symbol-references';
 import type { Call } from './module';
 import type { CallSpans } from './reference-spans';
+import { ModulePhases, type ParsedUnit, type BoundUnit, type ConformedModule } from './module-phases';
 
 // A module made of its header and its declarations' fields, as a whole parse makes it (ModuleParser.Module) and a
 // text parsed a declaration at a time does (DeclarationParses): the one way either is made.
@@ -23,8 +24,12 @@ export class ModuleMade {
   // A module's header and its declarations' fields, each where it begins (by the character) in the text it was read
   // in, made one module; an error in one said where it is (locate). Where each name came from is kept beside it
   // (DeclarationSites).
-  static of(context: VocabularyContext, at: { id: string; name: string; fields: Field[]; starts: number[];
-    text: string }, locate: <T>(i: number, run: () => T) => T): Module {
+  static of(context: VocabularyContext, at: ParsedUnit,
+    locate: <T>(i: number, run: () => T) => T): ConformedModule {
+    return this.conform(this.bind(context, at, locate));
+  }
+  private static bind(context: VocabularyContext, at: ParsedUnit,
+    locate: <T>(i: number, run: () => T) => T): BoundUnit {
     const { fields, starts } = at;
     const module: Module = { id: at.id, name: at.name, description: '', kinds: [],
       entities: [], relations: [], measures: [], queries: [], initial: [], actions: [],
@@ -39,6 +44,10 @@ export class ModuleMade {
         fields[i]!.typeSpans,
         () => locate(i, () => ModuleDeclarations.declare(context, module, fields[i]!, into))),
       (d, place) => sites.during({ field: d.kind, at: d.at, generator: d.generator }, d.name, undefined, place));
+    return ModulePhases.bound({ parsed: at, module, information, sites });
+  }
+  private static conform(bound: BoundUnit): ConformedModule {
+    const { parsed: at, module, information, sites } = bound, { fields, starts } = at;
     const expanded = Discovery.describe(information);
     module.entities.push(...expanded.entities); module.initial.push(...expanded.initial);
     if (expanded.observations.length) { (module.observations ??= []).push(...expanded.observations); }
@@ -56,7 +65,7 @@ export class ModuleMade {
     module.sites = sites.finish(at.text, references);
     // A module that never says what would end it goes on: Goal false is the default, and one file of a module in
     // several files says it for all of them.
-    return module;
+    return ModulePhases.conformed(module);
   }
   // The module's own kinds of thing and of creature, each where it is declared.
   private static kinds(fields: Field[], starts: number[]) {
