@@ -18,7 +18,6 @@ for i in $(seq 1 80); do
       # migration's ids unioned (resolve-register.py); the census taken and written again below, only ever falling.
       doc/architecture/bugs.md|doc/features/*.feature|doc/architecture/registers-migration.json) ;;
       doc/architecture/feature-census.json) git checkout --theirs "$f" && features=1 ;;
-      doc/architecture/feature-map.md) git checkout --theirs "$f" ;;
       doc/architecture/feature-map.json) python3 "$L/feature-map-merge.py" || { git rebase --abort; exit 2; } ;;
       doc/architecture/mission-22/planning.json) python3 "$L/planning-merge.py" || { git rebase --abort; exit 2; } ;;
       # Generated (fold.sh's mechanical set): either side, written again below from the tree as it stands.
