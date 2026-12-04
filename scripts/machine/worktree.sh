@@ -21,14 +21,16 @@ if [ -n "$branch" ]; then
 else
   git -C "$REPO" worktree add -q --no-checkout --detach "$P" "$base"
 fi
+git -C "$REPO" config extensions.worktreeConfig true
 if [ -z "${FULL:-}" ]; then
-  git -C "$REPO" config extensions.worktreeConfig true
   git -C "$P" config --worktree core.sparseCheckout true
   git -C "$P" config --worktree core.sparseCheckoutCone false
   f=$(git -C "$P" rev-parse --path-format=absolute --git-path info/sparse-checkout)
   mkdir -p "$(dirname "$f")" && printf '/*\n!/assets/\n' > "$f"
 fi
 git -C "$P" read-tree -mu HEAD
+git -C "$P" config --worktree merge.ratchets.name 'direction-aware ratchet ledger'
+git -C "$P" config --worktree merge.ratchets.driver 'bun scripts/ratchets.ts merge %O %A %B'
 (cd "$P" && bun install --frozen-lockfile > /dev/null)
 "$here/cache-seed.sh" in "$P"
 if [ -n "${FULL:-}" ]; then echo "$P (full)"; else echo "$P (without assets/)"; fi
