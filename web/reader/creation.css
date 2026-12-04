@@ -2,7 +2,15 @@
    them nothing of its own but the field a name is written in. ---- */
 .composed-write { cursor: text; }
 .composed-write > input { all: unset; flex: 1 1 auto; min-width: 0; font: var(--t-choice); color: var(--ivory); }
-.composed-write > input::placeholder { color: var(--dim); }
+.composed-write > input::placeholder { color: var(--dim); font-style: italic; }
+/* A name is written on a ledger's line, not typed into a web form's box (the external critique of 3 December,
+   OR-7501): the row's ground given up for a ruled line in the ink under where the name goes, the pen's caret on it;
+   the line firmer while it is written on. The field is the browser's own, so the keys, a screen reader and a phone's
+   keyboard reach it as ever. */
+:root .composed .choice-row.choice-row.composed-write:not(.shut) { background-color: transparent; box-shadow: none; }
+.composed-write > input { padding: 4px 2px 5px; border-bottom: 1px solid var(--dim);
+  font-family: var(--told); font-size: 18px; letter-spacing: .01em; caret-color: var(--ivory); }
+.composed-write > input:focus { border-bottom-color: var(--ivory); box-shadow: 0 1px 0 var(--ivory); }
 /* The reference's entry for the option considered, in the room beside the question (PA-05): its words, a few facts, its
    rules, quiet under the question; on an upright screen, none (the question and the four have the room). */
 .composed .creation-entry { position: absolute; left: 10%; top: calc(max(72px, 9vh) + 84px); width: 34%; max-width: 480px;
@@ -231,7 +239,12 @@
 .stages-rail .stage-ticks i { display: block; box-sizing: border-box; width: 5px; height: 5px; border-radius: 50%;
   border: 1px solid var(--faint); background: none; }
 .stages-rail .stage-ticks i[data-step="done"] { border-color: var(--dim); background: var(--dim); }
-.stages-rail .stage-ticks i[data-step="here"] { width: 7px; height: 7px; border-color: var(--ivory); background: var(--ivory); }
+.stages-rail .stage-ticks { height: 9px; }
+.stages-rail .stage-ticks i { border-width: 1.5px; width: 6px; height: 6px; }
+.stages-rail .stage-ticks i[data-step="here"] { width: 9px; height: 9px; border-color: var(--ivory); background: var(--ivory); }
+/* Where the making stands, said plainly (the external critique of 3 December, OR-7503: a small dot had been all of it):
+   the stage's name ruled under in its ink, neutral, never an Atlas colour. */
+.stages-rail li[data-stage="here"] .stage-name { box-shadow: 0 2px 0 var(--ivory); padding-bottom: 3px; }
 .stages-rail .stage-name { display: flex; align-items: center; gap: 6px; min-height: 16px; }
 .stages-rail .stage-figure { color: inherit; }
 .stages-rail li[data-stage="done"] > * { color: var(--dim); }
@@ -605,3 +618,17 @@
   .calling-note { margin-top: 10px; padding-top: 8px; }
   .calling-note .note-title { font-size: 24px; }
 }
+/* The sign's rows and its entry belong to the night they stand over (the external critique of 3 December, OR-7506:
+   flat grey cards over the stars): a deep night ground, opaque, and a fine edge of the ink; no glow, no blur. Lit and
+   pressed deepen in the same night's ink; the words the page's ivory. */
+.composed[data-page="sign"] { --sign-night: #0B0E18; --sign-night-lit: #182033; --sign-night-press: #222B42; }
+:root .composed[data-page="sign"] .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"]) {
+  background-color: var(--sign-night); box-shadow: inset 0 0 0 1px rgba(236, 230, 217, .16); }
+:root .composed[data-page="sign"] .choice-row.choice-row:is(.sel, :focus-visible, [data-considered]):not(.shut, [disabled]) {
+  background-color: var(--sign-night-lit); box-shadow: inset 0 0 0 1px rgba(236, 230, 217, .32); }
+:root .composed[data-page="sign"] .choice-row.choice-row:is(:active, [data-taken]):not(.shut, [disabled]) {
+  background-color: var(--sign-night-press); }
+:root .composed[data-page="sign"] .creation-entry { box-sizing: border-box; padding: 12px 14px;
+  background: var(--sign-night); border: 1px solid rgba(236, 230, 217, .16); border-radius: var(--choice-radius); }
+:root .composed[data-page="sign"] .choice-row.choice-row[aria-current="true"]:not(.shut, [disabled]) {
+  background-color: var(--sign-night-lit); box-shadow: inset 0 0 0 1.5px rgba(236, 230, 217, .6); }
