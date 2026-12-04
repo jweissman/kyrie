@@ -344,10 +344,11 @@
 }
 /* A lens on: its mark brighter, with a short line under it, not a filled circle (the owner, 12 November: "more
    subtle at least"). */
-.rail-mark.pressed, .rail-mark[aria-expanded="true"] { color: var(--ivory); background: rgba(236, 230, 217, .12); }
+.rail-mark.pressed, .rail-mark[aria-expanded="true"] { color: var(--ivory); background: rgba(236, 230, 217, .18);
+  box-shadow: inset 0 0 0 1.5px rgba(236, 230, 217, .55); }
 /* Which lens is on is said by the mark itself, plainly (the owner, 17 November, FM-05: the rail had not shown it). */
-.rail-mark:is(.pressed, [aria-expanded="true"])::after { content: ''; position: absolute; left: 13px; right: 13px; bottom: 5px; height: 1.5px;
-  border-radius: 1px; background: rgba(236, 230, 217, .75); }
+.rail-mark:is(.pressed, [aria-expanded="true"])::after { content: ''; position: absolute; left: 11px; right: 11px; bottom: 4px; height: 2.5px;
+  border-radius: 2px; background: var(--ivory); }
 .scene-rail .rail-gap { width: 1px; height: 22px; margin: 0 6px; background: var(--edge-strong); }
 /* The lenses folded at rest (Folded, OR-1084): the diamond in their place on the rail, and the lenses in a strip of
    the rail's own beside it, where they stood, never over the menu's column. Folded, the strip is not there to be
@@ -364,9 +365,10 @@
   clip-path: polygon(33.3% 18.75%, 66.7% 18.75%, 83.3% 39.6%, 50% 83.3%, 16.7% 39.6%); opacity: .9; }
 .rail-mark.lenses-mark .facets { position: relative; stroke-width: 1.2; }
 .rail-mark { all: unset; box-sizing: border-box; position: relative; display: inline-grid; place-items: center; width: 40px;
-  height: 40px; border-radius: 50%; cursor: pointer; color: rgba(236, 230, 217, .82);
+  height: 40px; border-radius: 50%; cursor: pointer; color: rgba(236, 230, 217, .94);
   transition: color var(--quick), background var(--quick), opacity var(--quick); }
-.rail-mark .rail-glyph { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5;
+/* Thick enough to read at a glance over a painting (the external critique of 3 December, OR-7503: thin and faint). */
+.rail-mark .rail-glyph { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2;
   stroke-linecap: round; stroke-linejoin: round; }
 /* A hover lights only a mark with an active pip in it (the owner's play of 28 November, OR-2108): lit, the diamond
    glinting, or a pip or the book's unread mark within; one with none is not lit as if it held something. The keys'
