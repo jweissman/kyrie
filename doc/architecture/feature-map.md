@@ -1285,7 +1285,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 46 met · 38 wanted · 36 defects
+- **Rows, lenses and the frame** · represented · 54 met · 38 wanted · 36 defects
   - ✓ keeps the direction's rules over random sequences of events, rapid and interrupted, with an instrument and without
   - ✓ goes overview, attention, transition, focused inspection, sustained focus and deliberate return, and nothing else returns it
   - ✓ changes its mind mid-drift: the late arrival of the first focus is not the second's
