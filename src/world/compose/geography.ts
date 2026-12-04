@@ -1,6 +1,7 @@
 import type { Entity, Module } from 'kyr-lang';
 import type { Ledger, Provenance } from './ledger';
-import { MinHeap } from '../land/min-heap';
+import { RoomGraph } from './room-graph';
+import { Distances } from './distances';
 import { ExportedPairs } from './exported-pairs';
 
 // A region module as the assembler sees it: its installation id, its parsed source, what it exports (only exported
@@ -51,12 +52,16 @@ export class Geography {
     if (area && ref.get(area.id)) { ledger.commit('areaOf', [id, ref.get(area.id)!], by); }
   }
   // The settlement, wild country or site a room belongs to, through buildings and levels.
-  private static owner(places: Entity[], place: Entity): Entity | undefined {
-    let parent = places.find(p => p.id === place.space?.parent);
+  // (by: the places by their ids, where a caller asks of many.)
+  private static owner(places: Entity[], place: Entity, by?: Map<string, Entity>): Entity | undefined {
+    let parent = this.place(places, place.space?.parent, by);
     while (parent && !['settlement', 'wilderness', 'site'].includes(parent.space!.kind)) {
-      parent = places.find(p => p.id === parent!.space?.parent);
+      parent = this.place(places, parent.space?.parent, by);
     }
     return parent;
+  }
+  private static place(places: Entity[], id: string | undefined, by?: Map<string, Entity>): Entity | undefined {
+    return by ? id === undefined ? undefined : by.get(id) : places.find(p => p.id === id);
   }
   // A ledger id for an exported entity, and the import reference that installs a module against it.
   static id(install: string, name: string): string { return `${install}__${name}`; }
@@ -92,57 +97,38 @@ export class Geography {
     }
   }
   // Hours between exported places by the quickest known way (rounded up); an area is as near as its nearest room.
+  // Each place by a number (RoomGraph), each pair by two, and the least watches of each pair in one flat table; the
+  // pairs come out in the order they were first met, as before.
   private static distances(ledger: Ledger, at: { places: Entity[]; ref: Map<string, string>; edges: Edges },
     by: Provenance) {
     const { places, ref, edges } = at;
     const rooms = places.filter(p => p.space!.kind === 'room');
-    const owner = new Map(rooms.map(r => [r.id, this.owner(places, r)?.id]));
-    // Each pair keyed by a number (a string per pair had been most of a start's distances, the lead's profile of 27
-    // November); the pairs come out in the order they were first met, as before.
-    const pairs = new ExportedPairs(ref), best = new Map<number, number>();
-    for (const room of rooms.filter(r => ref.get(r.id) || ref.get(owner.get(r.id) ?? ''))) {
-      const from = [room.id, owner.get(room.id)];
-      for (const [other, ticks] of this.reach(room.id, edges)) {
-        for (const a of from) {
-          for (const b of [other, owner.get(other)]) {
-            if (!a || !b || a === b) { continue; }
-            const key = pairs.key(a, b);
-            if (key < 0) { continue; }
-            const had = best.get(key);
-            if (had === undefined || ticks < had) { best.set(key, ticks); }
-          }
-        }
-      }
-    }
-    // Places with no way between them are a world apart.
+    const graph = new RoomGraph(rooms.map(r => r.id), edges), pairs = new ExportedPairs(ref);
+    // Of each place of the graph, its own pair index and its area's (-1 where either is not exported or has none).
+    const byId = new Map([...places].reverse().map(p => [p.id, p]));
+    const owners = new Map(rooms.map(r => [r.id, this.owner(places, r, byId)?.id]));
+    const self = Int32Array.from(graph.names, n => pairs.of(n));
+    const area = Int32Array.from(graph.names, n => { const o = owners.get(n); return o ? pairs.of(o) : -1; });
     const exported = [...new Set([...rooms, ...places.filter(p => p.space!.kind !== 'room')].map(p => pairs.of(p.id))
       .filter(i => i >= 0))];
+    const best = new Distances(ref.size);
+    for (const room of rooms.filter(r => ref.get(r.id) || ref.get(owners.get(r.id) ?? ''))) {
+      const r = graph.of(room.id), from = [self[r]!, area[r]!];
+      graph.reach(r, (other, ticks) => {
+        for (const a of from) {
+          for (const b of [self[other]!, area[other]!]) {
+            // (Two that are one place are no pair: a room and itself, two rooms' one area.)
+            if (a < 0 || b < 0 || a === b) { continue; }
+            best.least(a, b, ticks);
+          }
+        }
+      });
+    }
+    // Places with no way between them are a world apart.
     for (const a of exported) {
-      for (const b of exported) {
-        const key = pairs.joined(a, b);
-        if (a !== b && !best.has(key)) { best.set(key, Geography.apart * 6); }
-      }
+      for (const b of exported) { if (a !== b) { best.unless(a, b, Geography.apart * 6); } }
     }
-    ledger.measures([...best].map(([key, ticks]) => ({ fact: 'hours', args: pairs.ids(key), value: Math.ceil(ticks / 6) })),
-      by);
-  }
-  // Watches from one room to every room reachable from it (Dijkstra), in the order they are reached: the nearest
-  // first, and of rooms as near, the one first seen. A heap: going through the whole frontier for each room reached
-  // was about 1.2 s of every start of a1 (the architecture review, 14 November).
-  private static reach(from: string, edges: Edges): Map<string, number> {
-    const done = new Map<string, number>(), seen = new Map([[from, 0]]), names = [from], heap = new MinHeap();
-    heap.push(0, 0, 0);
-    for (let top = heap.pop(); top; top = heap.pop()) {
-      const room = names[top.cell]!;
-      if (done.has(room)) { continue; }
-      done.set(room, top.priority);
-      for (const next of edges.get(room) ?? []) {
-        if (done.has(next.to)) { continue; }
-        let cell = seen.get(next.to);
-        if (cell === undefined) { cell = names.push(next.to) - 1; seen.set(next.to, cell); }
-        heap.push(cell, top.priority + next.ticks, cell);
-      }
-    }
-    return done;
+    ledger.measures(best.pairs().map(([a, b, ticks]) => ({ fact: 'hours', args: [...pairs.ids(pairs.joined(a, b))],
+      value: Math.ceil(ticks / 6) })), by);
   }
 }
