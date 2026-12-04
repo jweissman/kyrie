@@ -122,10 +122,18 @@ describe('Interface › The sky floats', () => {
     // From the wheel (not drawn up) the straight path, as before.
     expect(SkyLens.path(SkyLens.whole, c1, .5, a)).toEqual(SkyLens.between(SkyLens.whole, c1, .5));
   });
-  it('draws the canvas of the sky again only when its nearest stars have moved a quarter of a pixel', () => {
-    const frame = NightSky.frame(1280, 800, 1);
-    expect(SkyCanvas.moved(undefined, 0, 0, frame)).toBe(Infinity);
-    expect(SkyCanvas.moved({ pan: 0, t: 10 }, 0, 10.016, frame)).toBeLessThan(.25);
-    expect(SkyCanvas.moved({ pan: 0, t: 10 }, 40, 10, frame)).toBeGreaterThan(.25);
+  it('lays each depth of the sky as a strip drawn once, drawn again only past its margin', () => {
+    // The owner's play, 5 December ("cheap/laggy"): the stars had been drawn afresh at every frame of a turn.
+    const scale = NightSky.frame(1280, 800, 1).scale;
+    const slides = NightSky.layers().map(l => NightSky.slide(l.depth, 0, 10));
+    expect(SkyCanvas.shifts([], 0, 10, scale, 640).every(d => d.again)).toBe(true);
+    // A frame later at rest, nothing has slid a whole pixel: the frame already drawn stands.
+    expect(SkyCanvas.shifts(slides, 0, 10.016, scale, 640).map(d => d.shift)).toEqual([0, 0, 0, 0]);
+    // A turn slides the strips, the near most, and draws none of them again within the margin.
+    const turned = SkyCanvas.shifts(slides, 40, 10, scale, 640);
+    expect(turned.some(d => d.again)).toBe(false);
+    expect(Math.abs(turned[3]!.shift)).toBeGreaterThan(Math.abs(turned[0]!.shift));
+    // Past its margin a strip is drawn again.
+    expect(SkyCanvas.shifts(slides, 2000, 10, scale, 640)[3]!.again).toBe(true);
   });
 });
