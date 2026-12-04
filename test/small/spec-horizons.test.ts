@@ -99,7 +99,7 @@ import kept from '../../ratchets.json';
 // 306 → 307: the ledge companion's and the traveller's arcs on their horizon, met on main (companions-1205).
 // 307 → 308: a company of four (ui-1205), on a fragment.
 // 308 → 309: the Pendles' arcs on the tally's horizon (pendles-1205).
-// 309 → 312: the ledger counts the Pendles' specs with the spec-horizons ledger of the generated-artifacts change (#91).
+// 309 → 312: the Pendles' specs as the ratchet ledger of #91 counts them.
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
