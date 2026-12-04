@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { LabelLint } from '../../scripts/label-lint';
+import kept from '../../ratchets.json';
 
 // No circumlocution in a row's words (the owner, 30 November, night: "We should avoid this quasi-mysterious
 // circumlocutory style 'what is X', 'what grows there' … Just say 'the local plants' or better yet, something actually
@@ -19,7 +20,6 @@ describe('a row\'s words', () => {
     expect(LabelLint.read(true).map(c => `${c.file}:${c.line} ${c.label}`)).toEqual([]);
   });
   it('hold no more of them across data/ than the ratchet keeps', () => {
-    const held = 652;
-    expect(LabelLint.read().length).toBeLessThanOrEqual(held);
+    expect(LabelLint.read().length).toBeLessThanOrEqual(kept['label-lint'].value);
   });
 });

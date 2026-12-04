@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { SpeechCorpus, type SpeechLine } from '../../src/cli/speech-corpus';
 import { SpeechLint, type SpeechCount } from '../../src/cli/speech-lint';
 import { SpeechProse, type SpeechRule } from '../../src/presentation/speech-prose';
+import { Ratchets } from '../../scripts/ratchet-ledger';
 
 // The prose rules on dialogue (OR-2502, the owner's play of 29 November: "No cluster words, avoid overused words in the
 // corpus, avoid sentences with clutter and flotsam and run-ons and endless lists"): each rule finds what it names and
@@ -15,8 +16,8 @@ import { SpeechProse, type SpeechRule } from '../../src/presentation/speech-pros
 // 8765 (8755) and its run-ons 3375 (3374), and the first hour's clusters 103 (101) and run-ons 64 (63).
 // Then lowered as the first deep's three approaches said their way in fewer words (overused 8762, first hour 506).
 const held: { corpus: SpeechCount; firstHour: SpeechCount } = {
-  corpus: { cluster: 1436, overused: 8762, 'run-on': 3375, list: 1337, clutter: 930 },
-  firstHour: { cluster: 103, overused: 506, 'run-on': 64, list: 29, clutter: 22 },
+  corpus: Ratchets.group('speech.corpus') as SpeechCount,
+  firstHour: Ratchets.group('speech.firstHour') as SpeechCount,
 };
 const lines = SpeechCorpus.lines(), overused = SpeechLint.overused(lines);
 const faults = SpeechLint.faults(lines, overused);

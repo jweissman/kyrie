@@ -6,9 +6,9 @@
 // its intent where the measure is narrow, its title where there is room, and under it what a second look says
 // (RowDepth.look), and its note beside it. Words under a row that begin with its words or hold most of them
 // (RowDepth.repeats) are a breach; each distinct one is counted once, and the count is held by a ratchet that may only
-// fall (doc/architecture/mission-22-beta/subtitle-census.json; test/small/subtitle-census).
+// fall (ratchets.json; test/subtitle-census).
 //   bun scripts/subtitle-census.ts [--only golden|players|lives] [--write]
-import { readFileSync, writeFileSync } from 'node:fs';
+import { Ratchets } from './ratchet-ledger';
 import type { Runner } from '../src/cli/runner';
 import type { Question } from '../src/frame/talk-question';
 import { RowDepth, type Depth } from '../src/frame/row-depth';
@@ -17,7 +17,6 @@ import { ThreadWalks, type Player } from '../test/support/thread-walks';
 
 export interface Repeat { label: string; said: string; walk: string; turn: number }
 export class SubtitleCensus {
-  static readonly file = 'doc/architecture/mission-22-beta/subtitle-census.json';
   static readonly kinds: Player[] = ['gold', 'wanderer', 'adversary'];
   readonly rows = new Set<string>();
   readonly found = new Map<string, Repeat>();
@@ -54,19 +53,19 @@ export class SubtitleCensus {
     return census;
   }
   static kept(): number {
-    return (JSON.parse(readFileSync(this.file, 'utf8')) as { repeats: number }).repeats;
+    const entry = Ratchets.read('ratchets.json')['subtitle-census.repeats'];
+    if (!entry || entry.direction !== 'min') { throw new Error('Missing subtitle-census ratchet'); }
+    return entry.value;
   }
   static async main(args: string[]): Promise<number> {
     const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : undefined;
+    if (args.includes('--write') && only) { throw new Error('A partial subtitle walk cannot update the ratchet'); }
     const census = await this.walked(only), found = [...census.found.values()];
     for (const f of found) { console.log(`${f.walk}#${f.turn}  ${f.label}\n      under: ${f.said}`); }
     console.log(`${census.rows.size} rows drawn; ${found.length} said again under them`);
     if (args.includes('--write')) {
-      writeFileSync(this.file, `${JSON.stringify({ about: 'Rows whose words are said again under them, over the census '
-        + 'walks (scripts/subtitle-census.ts); the count may only fall (test/small/subtitle-census).',
-      rows: census.rows.size, repeats: found.length, found: found.map(f => `${f.label} | ${f.said}`).sort() },
-      null, 1)}\n`);
-      console.log(`written: ${this.file}`);
+      Ratchets.update({ 'subtitle-census.repeats': { direction: 'min', value: found.length } });
+      console.log('written: ratchets.json');
     }
     return 0;
   }

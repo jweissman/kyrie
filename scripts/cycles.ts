@@ -4,16 +4,17 @@
 // 33 value imports one way and 49 the other). Beside the layers' upward edges (scripts/layers.ts), the cycles within
 // a layer: each folder of src (and web/engine) a unit, joined by the value imports between them (a type's import is
 // erased and joins nothing at run time); folders that reach each other make a cycle, and every import from one of its
-// folders to another is an edge of it. Today's are kept in doc/architecture/mission-22/cycles-baseline.json, which
+// folders to another is an edge of it. Today's are kept in ratchets.json, which
 // test/small/cycles lets only shrink, as the layers' baseline does.
 //   bun scripts/cycles.ts            the cycles, each by its folders, with the imports between them counted
 //   bun scripts/cycles.ts --write    the baseline written from today's edges
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, normalize, relative } from 'node:path';
+import { Ratchets } from './ratchet-ledger';
+import { RatchetEdges } from './ratchet-edges';
 
 export class Cycles {
   static readonly root = join(import.meta.dir, '..');
-  static readonly baseline = 'doc/architecture/mission-22/cycles-baseline.json';
   static readonly seen = ['src', 'web/engine'];
   // The unit a file is of: its folder under src (a file directly in src is the runtime's root, "src"), or web/engine.
   static unit(path: string): string | undefined {
@@ -79,9 +80,7 @@ export class Cycles {
   static main(argv: string[]): number {
     const edges = this.edges();
     if (argv.includes('--write')) {
-      writeFileSync(join(this.root, this.baseline), `${JSON.stringify({ about: 'Value imports within a cycle between '
-        + 'folders (MT-29, scripts/cycles.ts), kept so that none is added; each removed is taken off.',
-      kinds: this.kinds(edges), edges }, null, 1)}\n`);
+      Ratchets.update(Ratchets.falling('cycles', RatchetEdges.measure(Ratchets.group('cycles'), edges)));
     }
     console.log(Object.entries(this.kinds(edges)).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n}\t${k}`).join('\n'));
     console.log(`${edges.length} edges in cycles`);

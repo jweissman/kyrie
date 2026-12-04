@@ -1,5 +1,6 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { AtomicFile } from './atomic-file';
 
 // The authored files a campaign reads through its bundle source, for the browser. The catalogs are imported by the
 // engine directly, and the Orsino sources are only for the registry tools, so neither is bundled again; an adventure's
@@ -22,6 +23,6 @@ export class AssetCatalog {
     return files;
   }
   static async write(root: string) {
-    await writeFile(join(root, 'web/bundles.generated.json'), JSON.stringify(await this.files(root)));
+    await AtomicFile.write(join(root, 'web/bundles.generated.json'), JSON.stringify(await this.files(root)));
   }
 }

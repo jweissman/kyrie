@@ -6,10 +6,10 @@
 // perk can raise), and for each the perks whose effects or conditions read or write it (data/rules/perks.mercy, never a
 // tag), counted by kind and tier. Then the gaps: what no perk touches, the perks of a tier that want a glyph (a major
 // and above) and have none, and glyphs that are no emblem. Its coverage (elements with a boost, elements with a
-// trade-off) is held by a ratchet that only rises (doc/architecture/perk-map.json).
+// trade-off) is held by a ratchet that only rises (ratchets.json).
 //   bun scripts/perk-map.ts            the census and its gaps, printed
 //   bun scripts/perk-map.ts --write    doc/architecture/perk-map.md written, and the ratchet raised where it rose
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { MercyPerks, type PerkDeclaration } from 'kyr-lang';
 import { PerkForms } from '../src/canon/perk-forms';
 import skills from '../data/catalog/skills.json';
@@ -20,13 +20,13 @@ import ancestries from '../data/catalog/ancestries.json';
 import standings from '../data/standing/standings.json';
 import orsinoTraits from '../data/catalog/orsino/traits.json';
 import emblems from '../data/paintings/emblems.json';
+import { Ratchets } from './ratchet-ledger';
 
 type Group = { name: string; elements: string[] };
 export interface Touch { perk: string; kind: string; tier: string }
 export interface Coverage { elements: number; boosted: number; tradedOff: number }
 export class PerkMap {
   static readonly out = 'doc/architecture/perk-map.md';
-  static readonly ratchet = 'doc/architecture/perk-map.json';
   // Mercy's reading of data/rules/perks.mercy, kept (PerkForms.declared).
   static readonly reading = 'src/canon/perks.read.generated.json';
   static groups(): Group[] {
@@ -102,7 +102,11 @@ export class PerkMap {
   private static count(ts: Touch[], by: (t: Touch) => string): string {
     return [...new Set(ts.map(by))].sort().map(k => `${k} ${ts.filter(t => by(t) === k).length}`).join(', ');
   }
-  static held(): Coverage { return JSON.parse(readFileSync(this.ratchet, 'utf8')) as Coverage; }
+  static held(): Coverage {
+    const kept = Ratchets.read('ratchets.json');
+    return { elements: this.coverage().elements, boosted: kept['perk-map.boosted']!.value,
+      tradedOff: kept['perk-map.tradedOff']!.value };
+  }
 }
 
 if (import.meta.main) {
@@ -111,8 +115,8 @@ if (import.meta.main) {
   if (process.argv.includes('--write')) {
     writeFileSync(PerkMap.reading, `${JSON.stringify(PerkForms.read())}\n`);
     writeFileSync(PerkMap.out, `${PerkMap.markdown()}\n`);
-    writeFileSync(PerkMap.ratchet, `${JSON.stringify({ elements: c.elements, boosted: Math.max(c.boosted, held.boosted),
-      tradedOff: Math.max(c.tradedOff, held.tradedOff) }, null, 2)}\n`);
+    Ratchets.update({ 'perk-map.boosted': { direction: 'max', value: Math.max(c.boosted, held.boosted) },
+      'perk-map.tradedOff': { direction: 'max', value: Math.max(c.tradedOff, held.tradedOff) } });
     console.log(`${PerkMap.out} written`);
   } else {
     console.log(PerkMap.markdown());

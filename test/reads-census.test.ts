@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { ReadsCensus } from '../scripts/performance/reads-census';
+import kept from '../ratchets.json';
 
 // The work the world's rules and the kept groundings do over the warrior's golden walk (scripts/performance/
 // reads-census.ts), held as it falls (OR-1436, OR-1700): the rules solved (past their idle check), the rules that held
@@ -86,17 +87,17 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // times, not 15 in the passage: rules 4,111 -> 4,109.
 // companions-1205 (OR-7452): the ledge companion's and the traveller's arcs, their turns and exits as rules, three
 // woken over the walk where the company meets them: rules 4,109 -> 4,112.
-const kept = { rules: 4112, held: 597, groundings: 3336, nothing: 2870, unmet: 2379, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
     await ReadsCensus.walk();
     const now = ReadsCensus.counts();
-    expect(now.held).toBe(kept.held);
-    expect(now.rules).toBeLessThanOrEqual(kept.rules);
-    expect(now.groundings).toBeLessThanOrEqual(kept.groundings);
-    expect(now.nothing).toBeLessThanOrEqual(kept.nothing);
-    expect(now.unmet).toBeGreaterThanOrEqual(kept.unmet);
-    expect(now.attackUnmet).toBeGreaterThanOrEqual(kept.attackUnmet);
+    expect(now.held).toBeLessThanOrEqual(kept['reads-census.held.min'].value);
+    expect(now.held).toBeGreaterThanOrEqual(kept['reads-census.held.max'].value);
+    expect(now.rules).toBeLessThanOrEqual(kept['reads-census.rules'].value);
+    expect(now.groundings).toBeLessThanOrEqual(kept['reads-census.groundings'].value);
+    expect(now.nothing).toBeLessThanOrEqual(kept['reads-census.nothing'].value);
+    expect(now.unmet).toBeGreaterThanOrEqual(kept['reads-census.unmet'].value);
+    expect(now.attackUnmet).toBeGreaterThanOrEqual(kept['reads-census.attackUnmet'].value);
   }, 300000);
 });

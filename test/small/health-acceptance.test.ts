@@ -6,6 +6,7 @@ import { Acceptance } from '../../scripts/health/acceptance';
 import { HealthScoreModel, type HealthInput } from '../../scripts/health/score';
 import { HealthTrees } from '../../scripts/health/trees';
 import { QualityBands } from '../../scripts/quality/bands';
+import { QualityBaseline } from '../../scripts/quality/baseline';
 
 // The health meter's acceptance component (the owner, 28 November: "10% for any similar measurements we have
 // already"): each instrument's measures as the instrument itself judges them, each instrument weighted alike.
@@ -16,6 +17,10 @@ const input = (): HealthInput => ({
 });
 
 describe('the health meter\'s acceptance component', () => {
+  it('only writes quality measurements that improve their existing limits', () => {
+    expect(QualityBaseline.improvements('ci', { start: 100, leg: 10 }, { start: 120, leg: 8, turn: 20, heap: null }))
+      .toEqual({ 'quality.ci.leg': { direction: 'min', value: 8 }, 'quality.ci.turn': { direction: 'min', value: 20 } });
+  });
   it('reads the experience gate\'s readings by its own bands, never re-timed', () => {
     const q = Acceptance.ofQuality({ turn: 141, leg: 107, slice: 33, start: null }, { turn: 94, leg: 53, slice: 32 },
       'tonight');

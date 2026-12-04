@@ -29,7 +29,7 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
     Status: open (1 Dec)
     How: a Bearing per reading (Under: what each condition held does, said as MechanicsText says it; Spells: their
       difficulty; Carries: up to N), and a skill row for a check a trait moves though untrained; the ratchet
-      (doc/architecture/sheet-census.json) lowered with each
+      (ratchets.json) lowered with each
     When: M22-beta, Game
 
   @OR-6301 @P3 @requirement

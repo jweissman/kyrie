@@ -18,9 +18,11 @@ describe('the lookbook', () => {
   it('builds: its rows are the engine\'s answers now, and its specimens what the components draw of them now', async () => {
     // In a process of its own: what another spec of the lane left drawn (a composition, a touch screen, the hour last
     // said) is never drawn into the record.
-    const run = Bun.spawn(['bun', join(root, 'bin/kyrie'), 'lookbook', '--check'], { cwd: root, stdout: 'pipe' });
+    const run = Bun.spawn(['bun', join(root, 'bin/kyrie'), 'lookbook', '--build-only'], { cwd: root, stdout: 'pipe' });
     const said = await new Response(run.stdout).text();
     expect(await run.exited, said).toBe(0);
+    expect(JSON.parse(read('web/lookbook/rows.generated.json')).frames.scene).toBeDefined();
+    expect(read(LookbookSite.snapshot)).toContain('data-specimen=');
     // Its page holds every specimen, each client's page or why the client draws none.
     const page = LookbookSite.page(LookbookSite.facts());
     for (const s of Specimens.all) {
@@ -49,8 +51,7 @@ describe('the lookbook', () => {
     const found = FrameCensus.divergences(), kept = FrameCensus.kept();
     expect(found.length, 'a page made outside the frame, or drawn by one client alone, is new: draw it by '
       + 'PageFrame.View (or both clients), or say why and hold it with bin/kyrie lookbook --census').toBeLessThanOrEqual(kept.count);
-    expect(FrameCensus.text() === read(FrameCensus.file), 'the census has fallen: write it with bin/kyrie lookbook')
-      .toBe(true);
+    expect(found.length, 'the census has fallen: write it with bin/kyrie lookbook').toBe(kept.count);
     // The resting scene is drawn outside the frame today: the census sees it.
     expect(found.some(d => d.at === 'web/reader/stage/world-stage.tsx')).toBe(true);
   });

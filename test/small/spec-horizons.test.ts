@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { SpecHorizons } from '../../scripts/spec-horizons';
+import kept from '../../ratchets.json';
 
 // The specs by horizon, held toward the cheapest (OR-407; the owner, 24 November: "just testing a tiny rule doesn't
 // pull in the universe"): by the dearest thing each spec file starts (scripts/spec-horizons.ts: none, a tiny world on a
@@ -97,15 +98,14 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 305 → 306: the ledge's companion and the woods' traveller, their arcs on care (companions-1205, OR-7452).
 // 306 → 307: the ledge companion's and the traveller's arcs on their horizon, met on main (companions-1205).
 // 307 → 308: a company of four (ui-1205), on a fragment.
-const kept = { horizon: 308, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
-    expect(now.horizon).toBeGreaterThanOrEqual(kept.horizon);
-    expect(now.rules).toBeLessThanOrEqual(kept.rules);
+    expect(now.horizon).toBeGreaterThanOrEqual(kept['spec-horizons.horizon'].value);
+    expect(now.rules).toBeLessThanOrEqual(kept['spec-horizons.rules'].value);
   });
   it('keeps its counts as they move toward the cheapest', () => {
-    expect(kept.horizon).toBeGreaterThanOrEqual(now.horizon);
-    expect(kept.rules).toBeLessThanOrEqual(now.rules);
+    expect(kept['spec-horizons.horizon'].value).toBeGreaterThanOrEqual(now.horizon);
+    expect(kept['spec-horizons.rules'].value).toBeLessThanOrEqual(now.rules);
   });
 });

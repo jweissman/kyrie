@@ -26,6 +26,13 @@ const worlds = async (seeds: string[]) => Promise.all(seeds.map(async seed => {
 }));
 
 describe('the bestiary', () => {
+  it('writes recorded challenges in stable, one-kind-per-line order', () => {
+    const kinds: Record<string, [number, number]> = { wolf: [1, 2], badger: [0.25, 1] };
+    const text = BestiaryTool.text(kinds);
+    expect(JSON.parse(text).kinds).toEqual(kinds);
+    expect(text).toContain('  "badger": [0.25,1],\n  "wolf": [1,2]');
+    expect(BestiaryTool.text({ badger: kinds.badger!, wolf: kinds.wolf! })).toBe(text);
+  });
   it('makes a qualified kind from its base and what varies it, keeping the ids content uses', () => {
     const base = (id: string) => [Canon.creature(id).variantOf, Canon.creature(id).variations ?? []];
     // Each a base with what varies it, and never a record of its own (the owner, 6 November: great is a variation);

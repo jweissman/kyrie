@@ -10,6 +10,7 @@ import { OrsinoRegistry, type Ledger } from '../src/registry/orsino-registry';
 import { OrsinoReport } from '../src/registry/orsino-report';
 import { KyrLinks } from '../src/registry/kyr-links';
 import { Canon } from '../src/canon/canon';
+import { OrsinoRegistryTool } from '../src/cli/orsino-registry';
 
 const registry = new OrsinoRegistry(snapshot as unknown as RegistrySnapshot, CatalogLedger.combined(ledger as Ledger));
 const orsino = '../orsino';
@@ -94,7 +95,8 @@ describe('Orsino registry', () => {
     }
   });
 
-  it('commits a compatibility report that matches the registry, support table and ledger', () => {
+  it('builds a compatibility report that matches the registry, support table and ledger', async () => {
+    expect(await OrsinoRegistryTool.main(['report'])).toBe(0);
     expect(OrsinoReport.render(registry)).toBe(readFileSync('doc/architecture/orsino-coverage.md', 'utf8'));
   });
 });

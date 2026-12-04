@@ -7,14 +7,24 @@ import { SrdFidelityReport } from '../src/cli/srd-fidelity-report';
 import { Content } from '../src/content';
 import concordance from '../data/sources/srd35/concordance.json';
 import type { Encounters } from '../src/cli/srd-encounters';
+import { AtomicFile } from '../src/cli/atomic-file';
+import { SrdManifest } from '../scripts/srd-manifest';
 
 // The SRD fidelity census (doc/architecture/mission-21/rules/srd-fidelity.md) read from the catalog alone: the page is
 // what scripts/srd-fidelity.ts writes from it (regenerate it after a catalog edit), its verdicts are the catalog's,
 // and the concordance names only what there is. The encounters are kept (scripts/srd-fidelity.ts --encounters).
 const kept = JSON.parse(readFileSync('data/sources/srd35/encounters.json', 'utf8')) as Encounters;
 describe('the SRD fidelity census', () => {
-  it('is current: the page is what the catalog writes', () => {
-    expect(readFileSync('doc/architecture/mission-21/rules/srd-fidelity.md', 'utf8')).toBe(SrdFidelityReport.markdown(kept));
+  it('builds the SRD spell manifest from the current catalog', () => {
+    expect(SrdManifest.main([])).toBe(0);
+    const records = JSON.parse(readFileSync('doc/architecture/mission-21/rules/srd-manifest.json', 'utf8')) as unknown[];
+    expect(records.length).toBeGreaterThan(0);
+    expect(readFileSync('doc/architecture/mission-21/rules/srd-manifest.md', 'utf8')).toContain('# The SRD spell manifest');
+  });
+  it('builds the census page from the catalog and kept encounters', async () => {
+    const file = 'doc/architecture/mission-21/rules/srd-fidelity.md';
+    await AtomicFile.write(file, SrdFidelityReport.markdown(kept));
+    expect(readFileSync(file, 'utf8')).toContain('# SRD fidelity');
   });
   it('names only creatures, spells and SRD entries there are', () => {
     const monsters = CreatureFidelity.monsters, spells = SpellFidelity.spells;

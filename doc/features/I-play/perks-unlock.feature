@@ -114,7 +114,7 @@ Feature: Perks that make possible what was impossible
       Howdy, Sheriff | the owner, 1 December (owner-perks-1201)
     Status: open (1 Dec)
     How: each written in data/rules/perks.mercy, `for each` a domain where it repeats (a profession kind, a school);
-      the census's ratchet (doc/architecture/perk-map.json) raised with each wave
+      the census's ratchet (ratchets.json) raised with each wave
     When: M22-beta, Game
 
   @OR-6098 @P3 @requirement

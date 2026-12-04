@@ -1,0 +1,70 @@
+import { SpecHorizons } from './spec-horizons';
+import { RatchetMerge, type RatchetLedger } from './ratchet-merge';
+import { Ratchets } from './ratchet-ledger';
+import { WorldStarters } from './world-starters';
+import { CanonPorts } from './canon-ports';
+import { CanonReads } from './canon-reads';
+import { Layers } from './layers';
+import { Cycles } from './cycles';
+import { RatchetEdges } from './ratchet-edges';
+import { QualityBaseline } from './quality/baseline';
+import { QuantityBaseline } from './quantity/baseline';
+import { KnowledgeDoor } from './knowledge-door';
+import { KnowledgeRatchets } from './knowledge-ratchets';
+import { ClauseCensus } from './clause-census';
+import { EmptyWords } from './empty-words';
+import { SpeechCorpus } from '../src/cli/speech-corpus';
+import { SpeechLint } from '../src/cli/speech-lint';
+import { SpeechTurns } from '../src/presentation/speech-turns';
+import { LabelLint } from './label-lint';
+import { AnswerCensus } from './answer-census';
+import { SheetCensus } from './sheet-census';
+import { PerkMap } from './perk-map';
+import { PerkForms } from '../src/canon/perk-forms';
+import { KyrWriters } from './kyr-writers';
+import { KyrModern } from './kyr-modern';
+import { KyrCensus } from './kyr-modern/census';
+
+if (import.meta.main) {
+  const [command, ...args] = process.argv.slice(2);
+  if (command === 'merge' && args.length === 3) {
+    const [base, ours, theirs] = args as [string, string, string];
+    Ratchets.write(ours, RatchetMerge.merge(Ratchets.read(base), Ratchets.read(ours), Ratchets.read(theirs)));
+  } else if (command === 'update' && args.length === 0) {
+    const counts = SpecHorizons.census();
+    const speech = SpeechLint.census(), empty = EmptyWords.count();
+    PerkForms.reread();
+    const sheet = SheetCensus.count(SheetCensus.census()), perks = PerkMap.coverage();
+    const writers = KyrWriters.census(), writersKept = KyrWriters.kept();
+    if (writers.templates > writersKept.templates || Object.entries(writers.files)
+      .some(([file, value]) => value > (writersKept.files[file] ?? 0))) { throw new Error('Kyr writers increased'); }
+    const measured: RatchetLedger = { ...Ratchets.falling('canon-ports', CanonPorts.count()),
+      ...Ratchets.falling('canon-reads', CanonReads.count()),
+      ...Ratchets.falling('speech.corpus', speech.corpus), ...Ratchets.falling('speech.firstHour', speech.firstHour),
+      ...Ratchets.falling('empty-words', { indeterminate: empty.indeterminate.length, similes: empty.similes.length,
+        stock: empty.stock.length }),
+      ...Ratchets.falling('sheet-census', { ...sheet }),
+      ...Ratchets.falling('kyr-writers.files', writers.files),
+      ...KyrModern.improvements(KyrModern.counted(KyrCensus.run())),
+      ...Ratchets.falling('layers', RatchetEdges.measure(Ratchets.group('layers'), Layers.edges())),
+      ...Ratchets.falling('cycles', RatchetEdges.measure(Ratchets.group('cycles'), Cycles.edges())),
+      ...KnowledgeRatchets.improvements(Ratchets.read('ratchets.json'), KnowledgeDoor.count()),
+      'spec-horizons.horizon': { direction: 'max' as const, value: counts.horizon },
+      'spec-horizons.rules': { direction: 'min' as const, value: counts.rules },
+      'clause-load.heavy': { direction: 'min' as const, value: ClauseCensus.count(true).reduce((n, c) => n + c.heavy.length, 0) },
+      'clause-load.pages': { direction: 'min' as const, value: ClauseCensus.pages(10).length },
+      'speech.turns': { direction: 'min' as const, value: SpeechCorpus.lines(true).filter(l => SpeechTurns.over(l.text)).length },
+      'answer-census.mean': { direction: 'min' as const, value: AnswerCensus.read().mean },
+      'label-lint': { direction: 'min' as const, value: LabelLint.read().length },
+      'perk-map.boosted': { direction: 'max' as const, value: perks.boosted },
+      'perk-map.tradedOff': { direction: 'max' as const, value: perks.tradedOff },
+      'kyr-writers.templates': { direction: 'min' as const, value: writers.templates },
+      'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
+      'world-starters': { direction: 'min' as const, value: WorldStarters.list().length } };
+    Ratchets.update(measured);
+    await QualityBaseline.write();
+    await QuantityBaseline.write();
+  } else {
+    throw new Error('Usage: bun scripts/ratchets.ts merge <base> <ours> <theirs> | update');
+  }
+}

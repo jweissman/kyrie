@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { readFileSync } from 'node:fs';
-import { KyrWriters, type Writers } from '../../scripts/kyr-writers';
+import { KyrWriters } from '../../scripts/kyr-writers';
 
 // The engine's files that write World Kyr as text for the parser to read back (OR-2155, the writers' census: see
 // scripts/kyr-writers.ts), held to a baseline that may only fall: no file starts writing Kyr as text, none writes more
@@ -8,7 +7,7 @@ import { KyrWriters, type Writers } from '../../scripts/kyr-writers';
 // (`bun scripts/kyr-writers.ts --write`). 29 November, the first reading: 52 files, 292 declarations (35 files in
 // src/world, 14 in src/world/deep), 39 templates; a new world on s0 parses 2 709 KB of Kyr as it begins, the shared
 // rules with it.
-const kept = JSON.parse(readFileSync(KyrWriters.baseline, 'utf8')) as Writers;
+const kept = KyrWriters.kept();
 describe('the engine\'s writers of Kyr as text', () => {
   const now = KyrWriters.census();
   it('finds a declaration written in a string, and nothing else', () => {

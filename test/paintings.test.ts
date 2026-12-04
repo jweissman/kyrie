@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import registry from '../data/paintings/registry.json';
 import occupations from '../data/generation/scenes/occupations.json';
 import { Likeness } from '../src/paintings/likeness';
@@ -7,10 +7,23 @@ import { Credits } from '../src/paintings/credits';
 import { Portraits } from '../src/paintings/portraits';
 import { CommunityWriter } from '../src/world/community/community-writer';
 import type { Region } from '../src/world/region-writer';
+import { PaintingReport } from '../src/cli/painting-report';
+import { PaintingRegistryFormat } from '../scripts/painting-registry-format';
 
 // The painting corpus as the game holds it: every image read and copied, each attribution only what the image itself
 // says, and every occupation's painting one the game can show.
 describe('the painting corpus', () => {
+  it('formats recorded paintings in source-file order, one per line', () => {
+    const text = PaintingRegistryFormat.text(registry);
+    expect(JSON.parse(text)).toEqual(registry);
+    expect(readFileSync('data/paintings/registry.json', 'utf8')).toBe(text);
+    expect(registry.paintings.map(painting => painting.file)).toEqual(
+      [...registry.paintings.map(painting => painting.file)].sort());
+  });
+  it('builds its report from the recorded painting metadata', async () => {
+    await PaintingReport.write(process.cwd());
+    expect(readFileSync('doc/paintings/registry.md', 'utf8')).toContain('# ');
+  });
   const paintings = registry.paintings as { id: string; source: string; artist?: string; title?: string; copy: string;
     width: number; height: number; sha1: string }[];
   it('holds every image, read as an image, with a copy the game can show', () => {

@@ -7,9 +7,8 @@ owner=$(git worktree list --porcelain | awk 'NR == 1 { print $2 }')
 [ "$(git worktree list | wc -l)" -gt 1 ] && [ "$(git rev-parse --show-toplevel)" = "$owner" ] \
   && { echo "REFUSED: the owner's checkout"; exit 9; }
 br=$(git rev-parse --abbrev-ref HEAD); log=${TMPDIR:-/tmp}/kyrie-finish-$br.log
-bun -e "import { AssetCatalog } from './src/cli/asset-catalog'; await AssetCatalog.write(process.cwd());" > /dev/null
-bun scripts/feature-map.ts --write > /dev/null; bin/kyrie handbook > /dev/null 2>&1; bin/kyrie lookbook > /dev/null 2>&1
-git add -A; git diff --cached --quiet || git commit -qm "Generated files written again over main"
+bash scripts/bootstrap-artifacts.sh > /dev/null 2>&1
+bun run web:build > /dev/null 2>&1
 scripts/machine/heavy.sh bun run check:fast > "$log" 2>&1 || { echo "$br FAST FAILED ($log)"; exit 1; }
 scripts/machine/heavy.sh bun run test:small >> "$log" 2>&1 || { echo "$br SMALL FAILED ($log)"; grep "(fail)" "$log" | head -5; exit 1; }
 git push -q -f origin "HEAD:$br"

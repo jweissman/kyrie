@@ -5,27 +5,34 @@
 // `bin/kyrie lookbook --check` writes nothing and says where the rows or the specimens kept differ from those made now
 // (test/small/lookbook runs it in a process of its own, so that nothing another spec left drawn is drawn into them).
 import { readFileSync } from 'node:fs';
-import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { LookbookRows } from './lookbook-rows';
 import { LookbookSite } from './lookbook-site';
 import { FrameCensus } from './frame-census';
+import { AtomicFile } from './atomic-file';
+import { Ratchets } from '../../scripts/ratchet-ledger';
 
 export class LookbookTool {
   static readonly root = resolve(import.meta.dir, '../..');
   static async main(args: string[]): Promise<number> {
     const rows = await LookbookRows.make();
     if (args.includes('--check')) { return LookbookTool.check(rows); }
-    await writeFile(resolve(this.root, LookbookRows.file), LookbookRows.text(rows));
-    await writeFile(resolve(this.root, LookbookSite.snapshot), LookbookSite.specimens(rows));
+    await AtomicFile.write(resolve(this.root, LookbookRows.file), LookbookRows.text(rows));
+    await AtomicFile.write(resolve(this.root, LookbookSite.snapshot), LookbookSite.specimens(rows));
+    if (args.includes('--build-only')) {
+      await AtomicFile.write(resolve(this.root, FrameCensus.file), FrameCensus.text());
+      return 0;
+    }
     const found = FrameCensus.divergences().length, held = FrameCensus.kept().count;
-    // The census written only where it has fallen (or with --census, to hold a new one): it never rises unseen.
-    if (found <= held || args.includes('--census')) { await writeFile(resolve(this.root, FrameCensus.file), FrameCensus.text()); }
+    if (found <= held) {
+      Ratchets.update({ 'frame-census': { direction: 'min', value: found } }, resolve(this.root, 'ratchets.json'));
+      await AtomicFile.write(resolve(this.root, FrameCensus.file), FrameCensus.text());
+    }
     const at = args.indexOf('--html');
     if (at >= 0) { await LookbookSite.site(resolve(args[at + 1] ?? 'out/site/lookbook')); }
     console.log(`The lookbook: ${rows ? Object.keys(rows.frames).length : 0} frames of rows; ${found} divergences `
       + `from the one frame (held at ${held})`);
-    return found > held && !args.includes('--census') ? 1 : 0;
+    return found > held ? 1 : 0;
   }
   // Each record kept against the one made now: where it differs first, said, and whether any does.
   static check(rows: Awaited<ReturnType<typeof LookbookRows.make>>): number {

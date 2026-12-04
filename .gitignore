@@ -3,6 +3,38 @@ node_modules
 
 # output
 out
+/doc/architecture/feature-map.md
+/doc/INVENTORY.md
+/doc/architecture/feature-pins.md
+/doc/architecture/performance-map.md
+/web/bundles.generated.json
+/web/lookbook/rows.generated.json
+/doc/lookbook/specimens.html
+/doc/lookbook/frame-census.json
+/data/generation/tables/stones.generated.json
+/data/generation/scenes/orsino-world.json
+/data/sources/orsino/inventory.json
+/doc/architecture/orsino-inventory.md
+/doc/architecture/orsino-coverage.md
+/doc/paintings/registry.md
+/src/canon/perks.read.generated.json
+/data/catalog/orsino/abilities.json
+/data/catalog/orsino/backgrounds.json
+/data/catalog/orsino/blessings.json
+/data/catalog/orsino/conditions.json
+/data/catalog/orsino/traits.json
+/data/catalog/orsino/variants.json
+/doc/architecture/perk-map.md
+/doc/handbook/
+/doc/architecture/capability-audit.md
+/doc/architecture/mission-21/rules/srd-fidelity.md
+/doc/architecture/mission-21/rules/srd-manifest.md
+/doc/architecture/mission-21/rules/srd-manifest.json
+/doc/architecture/mission-21/spec-audit.md
+/doc/architecture/mission-22-beta/exit.md
+/scripts/quality/baseline.json
+/scripts/quantity/baseline.json
+/scripts/**/*.last.json
 # the old places of out/site and out/kyrie, kept ignored where a checkout still has them
 /site
 dist

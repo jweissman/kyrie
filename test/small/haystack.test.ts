@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'bun:test';
 import { Haystack } from '../../scripts/haystack';
 import { FeatureCoverage } from '../../scripts/features/coverage';
+import { SpecAudit } from '../../scripts/spec-audit';
+import { readFileSync } from 'node:fs';
 
 describe('haystack', () => {
+  it('builds the expensive-spec audit from recorded timings', () => {
+    expect(SpecAudit.main([])).toBe(0);
+    expect(readFileSync('doc/architecture/mission-21/spec-audit.md', 'utf8')).toContain('# The expensive specs, audited');
+  });
   it('selects the same canonical issues and can filter them', () => {
     const all = Haystack.rows();
     expect(all.length).toBeGreaterThan(0);
@@ -36,8 +42,8 @@ describe('haystack', () => {
 
   it('finds and parses every JSON ratchet source', () => {
     const sources = Haystack.ratchetSources();
-    expect(sources.some(r => r.path === 'scripts/quality/baseline.json')).toBe(true);
-    expect(sources.some(r => r.path === 'scripts/quantity/baseline.json')).toBe(true);
+    expect(sources.some(r => r.path === 'ratchets.json')).toBe(true);
+    expect(sources.some(r => r.path === 'scripts/quantity/baseline.json')).toBe(false);
     expect(sources.some(r => r.path === 'doc/architecture/feature-census.json')).toBe(true);
     expect(sources.every(r => r.valid)).toBe(true);
   });

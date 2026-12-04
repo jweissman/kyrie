@@ -17,7 +17,8 @@ import type { TreeId } from './trees';
 import { HealthScoreModel, type AspectInput, type HealthInput, type HealthScore, type Ratchet,
   type StartReading } from './score';
 
-interface Target { id: string; name: string; path: string; field: string; why: string; tree?: TreeId; engine?: boolean }
+interface Target { id: string; name: string; path: string; field: string; why: string; tree?: TreeId; engine?: boolean;
+  sumPrefix?: boolean }
 interface Reference { sha: string; ids: Set<string>; rows: Row[]; kinds: ReturnType<typeof RegisterKinds.read>;
   sources: Record<string, string> }
 export interface Snapshot {
@@ -89,6 +90,14 @@ export class HealthRead {
     }
     return value;
   }
+  static sumPrefix(value: unknown, prefix: string): number {
+    const entries = Object.entries(value as Record<string, { value: number }>)
+      .filter(([key]) => key.startsWith(`${prefix}.`));
+    if (!entries.length || entries.some(([, entry]) => !entry || !Number.isFinite(entry.value) || entry.value < 0)) {
+      throw new Error(`Missing or invalid ratchet family ${prefix}`);
+    }
+    return entries.reduce((sum, [, entry]) => sum + entry.value, 0);
+  }
   static ratchets(targets: Target[]): Ratchet[] {
     if (new Set(targets.map(t => t.id)).size !== targets.length
       || new Set(targets.map(t => t.name)).size !== targets.length
@@ -98,7 +107,8 @@ export class HealthRead {
     return targets.map(t => {
       if (!t.id || !t.name || !t.why || !t.path) { throw new Error('Incomplete zero-target ratchet'); }
       const json: unknown = JSON.parse(readFileSync(join(this.root, t.path), 'utf8'));
-      const value = this.field(json, t.field), count = Array.isArray(value) ? value.length : value;
+      const value = t.sumPrefix ? this.sumPrefix(json, t.field) : this.field(json, t.field);
+      const count = Array.isArray(value) ? value.length : value;
       if (typeof count !== 'number' || !Number.isFinite(count) || count < 0) {
         throw new Error(`Invalid ratchet ${t.id} in ${t.path}`);
       }

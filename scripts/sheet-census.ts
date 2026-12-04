@@ -11,8 +11,8 @@
 // (a) a reading moved whose rows on the sheet (SheetCensus.shows) did not: hidden; (b) a row that never moves together
 // with a reading it shows, under any variation: dead.
 //   bun scripts/sheet-census.ts            the census: what is hidden and dead, by input
-//   bun scripts/sheet-census.ts --write    the ratchet (doc/architecture/sheet-census.json) lowered where it fell
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+//   bun scripts/sheet-census.ts --write    the ratchet in ratchets.json lowered where it fell
+import { Ratchets } from './ratchet-ledger';
 import { Content } from '../src/content';
 import { ItemCatalog } from '../src/item-catalog';
 import { Canon } from '../src/canon/canon';
@@ -44,7 +44,6 @@ export interface Census {
   unread: { input: string; rows: string[] }[];
 }
 export class SheetCensus {
-  static readonly ratchet = 'doc/architecture/sheet-census.json';
   private static readonly catalog = ItemCatalog.canon;
   // The small life every variation is made of: a first-level human warrior as creation makes one.
   static subject(): Creature {
@@ -174,7 +173,11 @@ export class SheetCensus {
     const rows = Object.keys(s0);
     return { inputs, moving, hidden, dead: rows.filter(r => !live.has(r)), rows: rows.length, unread };
   }
-  static held(): Counts { return JSON.parse(readFileSync(this.ratchet, 'utf8')) as Counts; }
+  static held(): Counts {
+    const kept = Ratchets.read('ratchets.json');
+    return { hidden: kept['sheet-census.hidden']!.value, dead: kept['sheet-census.dead']!.value,
+      unread: kept['sheet-census.unread']!.value };
+  }
   // The hidden differences counted by reading: a perk's initiative hidden once for every perk that moves it.
   static count(c: Census): Counts {
     return { hidden: c.hidden.reduce((n, h) => n + h.readings.length, 0), dead: c.dead.length,
@@ -195,8 +198,8 @@ if (import.meta.main) {
   }
   console.log('dead:', c.dead.join(', '));
   if (process.argv.includes('--write')) {
-    const held = existsSync(SheetCensus.ratchet) ? SheetCensus.held() : n;
-    writeFileSync(SheetCensus.ratchet, `${JSON.stringify({ hidden: Math.min(n.hidden, held.hidden),
-      dead: Math.min(n.dead, held.dead), unread: Math.min(n.unread, held.unread) }, null, 2)}\n`);
+    const held = SheetCensus.held();
+    Ratchets.update(Ratchets.falling('sheet-census', { hidden: Math.min(n.hidden, held.hidden),
+      dead: Math.min(n.dead, held.dead), unread: Math.min(n.unread, held.unread) }));
   }
 }

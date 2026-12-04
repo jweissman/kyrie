@@ -3,6 +3,7 @@ import { Companions } from '../presentation/companions';
 import { VisitedPlaces } from '../presentation/visited-places';
 import { KnownWays } from '../presentation/known-ways';
 import type { Aspect, Glance, Promoted } from '../presentation/glance-types';
+import { Knowing } from '../presentation/knowing';
 
 // Whether each facet a glance draws is kept by what its act does (promise fidelity: the owner, 15 November). The act
 // is done in a fresh copy of the world, and an opener's facet by the act within it that it is for; what came of it is
@@ -44,7 +45,7 @@ export class RunnerFidelity {
         const session = await fork(), checked = this.checked(session, act, aspect);
         const before = aspect === 'exploration' && act.why === 'leads' ? this.unseen(session) : undefined;
         const changes = await this.done(session, act, aspect);
-        if (!changes.some(c => this.brings[aspect]!.test(c) || (aspect === 'exploration' && this.seen(c, act, session)))
+        if (!changes.some(c => this.brings[aspect]!.test(c) || (aspect === 'exploration' && this.seen(c, act)))
           && !(aspect === 'companionship' && this.met(session))
           && !(before !== undefined && this.unseen(session) < before)) {
           if (checked) { chance.push(`${act.label}: drawn ${aspect}, not on this roll`); continue; }
@@ -58,7 +59,7 @@ export class RunnerFidelity {
   // How many legs, by the ways known and open to the company, to the nearest place it has not been: a way onward keeps
   // its promise by bringing the company nearer the unseen it leads on to (OR-1502; see LeadsOn).
   private static unseen(session: PlaySession): number {
-    const c = session.campaign, actor = c.playerActor ?? 'party', here = c.world.one('at', actor) ?? '';
+    const c = session.campaign, actor = c.playerActor ?? 'party', here = Knowing.here(c) ?? '';
     const been = VisitedPlaces.of(c, actor);
     return KnownWays.way(c, here, id => !been.has(id), { able: true })?.legs.length ?? Infinity;
   }
@@ -66,8 +67,8 @@ export class RunnerFidelity {
   // coming to where they stand, to be asked: it had been judged by a joining that only asking does (the weir's errand,
   // walked back to the gate-yard where Gesk sits, OR-247).
   private static met(session: PlaySession): boolean {
-    const c = session.campaign, here = c.world.one('at', c.playerActor ?? 'party');
-    return !!here && [...Companions.possible(c)].some(w => c.world.one('at', w) === here);
+    const c = session.campaign, knowing = Knowing.of(c);
+    return [...Companions.possible(c)].some(w => knowing.present.has(w));
   }
   // Whether what the facet is for is a check (its action resolves by one), as against an act that does what it does.
   private static checked(session: PlaySession, act: Promoted, aspect: Aspect): boolean {
@@ -77,10 +78,9 @@ export class RunnerFidelity {
   // A change to what the act is done to (its command's own arguments): its state, or a try at it.
   // (Or what it is about: change_thing's argument is the way of changing, the cairn mended is its subject, and the
   // thing it is a change of: the padlock's hasp wrenched out, once the hand on the green would lend the brawn, MT-15.)
-  private static seen(change: string, act: Promoted, session: PlaySession): boolean {
+  private static seen(change: string, act: Promoted): boolean {
     const on = /\((.*)\)/.exec(act.command ?? '')?.[1]?.split(',').map(a => a.trim()) ?? [];
-    const of = on.flatMap(a => session.campaign.world.related('changeOf', a).map(f => f.args[1]!));
-    return [...on, ...of, ...act.subject ? [act.subject] : []].some(a => change.startsWith(`+ state(${a},`) || change.startsWith(`+ tried(${a},`)
+    return [...on, ...act.subject ? [act.subject] : []].some(a => change.startsWith(`+ state(${a},`) || change.startsWith(`+ tried(${a},`)
       || change.startsWith(`+ changedBy(${a},`));
   }
   // The act done, and, where it opens onto others, the one within it that the facet is for.

@@ -59,7 +59,7 @@ this help the player forget the interface and become interested in what happens 
   - Its tree is doc/architecture/feature-map.json: aspects (I, II, III…), sections, and capabilities titled as
     features. Each capability holds its feature and experience pins, and the layers its code is in. Its coverage is
     read from its feature file and its bugs from the buglist.
-  - `bun scripts/feature-map.ts --write` generates doc/architecture/feature-map.md. Its negative space shows:
+  - `bash scripts/bootstrap-artifacts.sh` regenerates install outputs, including doc/architecture/feature-map.md. Generated files are not committed. `bun scripts/feature-map.ts --write` is available for a focused regeneration. Its negative space shows:
     - capabilities without a representative;
     - those neither built nor asked for;
     - those asked for that no scenario proves;

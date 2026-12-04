@@ -10,7 +10,7 @@ import { CharacterSheets } from '../../src/presentation/character-sheet';
 // The sheet census (scripts/sheet-census.ts; the owner, 1 December: "character sheets out"): (a) every difference in
 // the engine that makes a difference also makes one on the character sheet; (b) everything on the sheet is read by
 // something. Both counted over one small life varied an input at a time, each count held by its ratchet
-// (doc/architecture/sheet-census.json), which only falls.
+// (ratchets.json), which only falls.
 describe('the sheet census', () => {
   const census = SheetCensus.census(), now = SheetCensus.count(census), held = SheetCensus.held();
   it('hides no more differences the rules make than it did (a), nor shows more that nothing reads (b)', () => {

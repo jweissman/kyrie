@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { readFileSync } from 'node:fs';
-import { KyrModern, type Counted } from '../../scripts/kyr-modern';
+import { KyrModern } from '../../scripts/kyr-modern';
 import { KyrCensus } from '../../scripts/kyr-modern/census';
 import { KyrScan } from '../../scripts/kyr-modern/scan';
 import { KyrConvert } from '../../scripts/kyr-modern/convert';
@@ -11,7 +10,7 @@ import { KyrConvert } from '../../scripts/kyr-modern/convert';
 // rise. Where one falls, `bun scripts/kyr-modern.ts --write` lowers the baseline.
 describe('the Kyr corpus, as plainly as the language says it', () => {
   it('writes by hand no more than the baseline, by kind or by file', () => {
-    const kept = JSON.parse(readFileSync(KyrModern.baseline, 'utf8')) as Counted;
+    const kept = KyrModern.kept();
     const now = KyrModern.counted(KyrCensus.run());
     const rose = [...KyrModern.kinds.flatMap(k => [
       ...now.kinds[k].all > kept.kinds[k].all ? [`${k}: ${now.kinds[k].all} > ${kept.kinds[k].all}`] : [],
