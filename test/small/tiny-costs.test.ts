@@ -21,3 +21,23 @@ describe('a tiny world', () => {
     console.log(`  a tiny world: ${Costs.said(t.costs)}`);
   });
 });
+
+// And how long it takes (OR-7494; the owner, 4 December: "the headless campaign in millis"): a tiny world begun on the
+// kernel, once the process has begun one (its code imported, the kernel parsed and kept), about 25 ms on the owner's
+// machine (4 December), held under a hundred (on the whole of the shared rules about 60 ms: scripts/load-costs.ts). The
+// slack is a loaded CI runner's, never widened to pass; the first start of a process (its imports and the
+// parse store read, about half a second) is scripts/load-costs.ts's to measure.
+describe('a tiny world, again in a process', () => {
+  const yard = 'Place timeyard "the time-yard" is room at 0, 0 outdoors. Company party "You" of 1 at timeyard.';
+  const median = async (f: () => Promise<unknown>) => {
+    await f();
+    const times: number[] = [];
+    for (let i = 0; i < 5; i++) { const began = performance.now(); await f(); times.push(performance.now() - began); }
+    return times.sort((a, b) => a - b)[2]!;
+  };
+  it('starts on the kernel in milliseconds', async () => {
+    const ms = await median(() => start(yard));
+    console.log(`  a tiny world on the kernel, again: ${ms.toFixed(1)} ms`);
+    expect(ms).toBeLessThan(100);
+  });
+});

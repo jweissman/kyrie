@@ -96,7 +96,7 @@ not from the player's eventual conversation about it.
 unanswered window; an event starts news delivery; the enemy fixes its support
 independently. Saved state retains those clocks.
 
-**Proof:** [pressure](../../../test/small/theemptyseat-pressure.test.ts),
+**Proof:** [pressure](../../../test/theemptyseat-pressure.test.ts),
 [news](../../../test/small/theemptyseat-news.test.ts) and
 [expedition](../../../test/small/theemptyseat-expedition.test.ts).
 
@@ -118,7 +118,7 @@ companion out of employment. Admitted refugees occupy the palace kitchen
 inside the ward, not the safehouse outside it.
 
 **Proof:** [court conversations](../../../test/small/theemptyseat-conversations.test.ts)
-and [pressure](../../../test/small/theemptyseat-pressure.test.ts).
+and [pressure](../../../test/theemptyseat-pressure.test.ts).
 
 **Remaining boundary:** this repair does not solve ES-F02's full-cast identity.
 
@@ -170,7 +170,7 @@ stand-down while the interface continued bargaining with the same threat.
 removes the payment and explicit surrender choices. Public return has a
 different aftermath from private return.
 
-**Proof:** [corpus aftercare](../../../test/small/corpus-aftercare.test.ts).
+**Proof:** [corpus aftercare](../../../test/corpus-aftercare.test.ts).
 
 **Editorial correction:** write the actual four-line verse. Let a child's
 question expose Bess's privacy rather than append an explanatory verdict.

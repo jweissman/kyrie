@@ -1,5 +1,5 @@
 {
- "about": "The world canary (the lead, 24 November: what CI found red over nine batches, most of it a change that moved every world, found 20 minutes after a push): the world-level walks that catch a province, kit, generator, rule or name moving every world, run by scripts/test-changed.ts whatever their speed when a change can move every world, and alone by `bun run test:canary`. Chosen from the specs CI found red on 24 November, the heaviest few (whole adventures' long plays) left to CI. Held to about two minutes on six workers (the owner, 24 November: seven had been too long for a local lane): its kept CPU at most budget.cpuSeconds, no file over budget.fileSeconds (test/small/push-lane). Kept by what caught a change moving every world; the heaviest walks and the old sentinels are the night's. Its cheaper replacements, when they land, take places here: names apart by identity (OR-418) for story-names, no lead goes round (OR-417) for honest-start. Run on ten workers (the machine has sixteen cores); glance-kite left out, its timing check failing under local load.",
+ "about": "The world canary (the lead, 24 November: what CI found red over nine batches, most of it a change that moved every world, found 20 minutes after a push): the world-level walks that catch a province, kit, generator, rule or name moving every world, run by scripts/test-changed.ts whatever their speed when a change can move every world, and alone by `bun run test:canary`. Chosen from the specs CI found red on 24 November, the heaviest few (whole adventures' long plays) left to CI. Held to about two minutes on six workers (the owner, 24 November: seven had been too long for a local lane): its kept CPU at most budget.cpuSeconds, no file over budget.fileSeconds (test/small/push-lane). Kept by what caught a change moving every world; the heaviest walks and the old sentinels are the night's. Its cheaper replacements, when they land, take places here: names apart by identity (OR-418) for story-names, no lead goes round (OR-417) for honest-start. Run on ten workers (the machine has sixteen cores); glance-kite left out, its timing check failing under local load. Left to CI and the night (4 December, OR-7494): mark-truth-walk (154 s) and first-questions (79 s), whose times had never been kept, over the file budget and the whole; their rules held by test/small/aspect-truth and test/small/first-questions.",
  "specs": [
   {
    "file": "test/all-in-one-world.test.ts",
@@ -32,10 +32,6 @@
   {
    "file": "test/weir-route.test.ts",
    "why": "the mage's weir route, walked"
-  },
-  {
-   "file": "test/mark-truth-walk.test.ts",
-   "why": "every mark true over the golden walk"
   },
   {
    "file": "test/traces.test.ts",
@@ -84,10 +80,6 @@
   {
    "file": "test/world-starts.test.ts",
    "why": "generated worlds start, across seeds and origins (a push sentinel until 24 November)"
-  },
-  {
-   "file": "test/first-questions.test.ts",
-   "why": "what the first people met offer before anything is learnt, by seed (OR-423): a generator, kit or goings-on that gives a townsperson a question about what the company has not heard of"
   },
   {
    "file": "test/reference-campaign-isolation.test.ts",

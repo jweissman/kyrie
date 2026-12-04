@@ -319,3 +319,50 @@ Feature: Start-up and loading
       | start2-1201, 1 Dec
     Status: open (1 Dec)
     When: M22-beta, startup
+
+  Scenario: The pure interpreter begins a world in microseconds, and parses a small module in under five milliseconds
+    Spec: packages/kyr-lang/test/interpreter-start.test.ts
+    In: the interpreter, headless
+    Test: begins a world in microseconds
+    Sources: OR-7494, the owner, 4 Dec: "the pure headless interpreter should start in microseconds, and the headless
+      campaign in millis" (doc/architecture/audits/inner-loop-2026-12-04.md: about 4 µs, held under 50; a parse about
+      0.4 ms, held under 5)
+
+  Scenario: A tiny headless campaign starts again in a process in milliseconds
+    Spec: test/small/tiny-costs.test.ts
+    In: a tiny world, again in a process
+    Test: starts on the kernel in milliseconds
+    Sources: OR-7494 (about 25 ms on the kernel, held under 100)
+
+  Scenario: The spec files that start a whole world are counted, and held to fall
+    Spec: test/small/world-starters.test.ts
+    In: the spec files that start a whole world
+    Test: are no more than the count kept
+    Sources: OR-7494, the owner, 4 Dec: "why so many tests would need the full power of the campaign"; 731 to 721,
+      ten moved to fragments and the language's package (inner-loop-2026-12-04.md)
+
+  Scenario: The spec files with no time kept are few, so that the push lane keeps only what is quick
+    Spec: test/small/untimed-held.test.ts
+    In: the spec files with no time kept
+    Test: are at most 120 outside test/small and the packages
+    Sources: OR-7494: 744 untimed specs, 87 over ten seconds, had grown the push lane to 85 CI-minutes against its 20
+      kept; their times kept from run 47226956519 (scripts/timings-from-ci.ts)
+
+  @OR-7495 @P1 @requirement
+  Scenario: The whole-world specs left on the push lane moved down to fragments, a dozen a week
+    Wanted: The 103 spec files on the push lane that still start a whole world (inner-loop-2026-12-04.md, its plan)
+      moved to a fragment with its horizon or into their package where pure, each proving the same behaviour, broken
+      and restored; content-specific ones (an adventure's own lines) to the adventure's specs, run by
+      scripts/test-adventures.sh; test/world-starters.json lowered with each
+    Status: open (4 Dec)
+    How: the audit's plan, ordered by kept time; test/support/tiny.ts and Horizon
+    Sources: OR-7494, the owner, 4 Dec
+    When: M22-beta, instruments
+
+  @OR-7496 @P1 @requirement
+  Scenario: The night keeps the suite's times, so that a new spec never runs untimed for long
+    Wanted: The nightly run writes the times of the specs it timed that have none (scripts/timings-from-ci.ts on its
+      own run) as a pull request or a commit the lead lands, so that test/small/untimed-held never needs a hand
+    Status: open (4 Dec)
+    Sources: OR-7494: the times had last been kept by hand, and 744 specs had none
+    When: M22-beta, instruments

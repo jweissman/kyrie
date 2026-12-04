@@ -1,19 +1,19 @@
 import { expect, it } from 'bun:test';
-import meetings from '../../data/generation/wild/meetings.kyrt' with { type: 'text' };
-import lovers from '../../data/adventures/quiet-in-the-sky/lovers.kyr' with { type: 'text' };
-import folk from '../../data/adventures/wrongboat/folk.kyr' with { type: 'text' };
-import box from '../../data/adventures/wrongboat/box.kyr' with { type: 'text' };
-import sides from '../../data/adventures/wrongboat/sides.kyr' with { type: 'text' };
-import clock from '../../data/adventures/wrongboat/clock.kyr' with { type: 'text' };
-import wake from '../../data/adventures/wrongboat/wake.kyr' with { type: 'text' };
-import { KyrTemplates } from '../../src/world/kyr-template';
-import { WorldAssembler } from '../../src/world/world-assembler';
-import { RegionMeetings } from '../../src/world/region-meetings';
+import meetings from '../data/generation/wild/meetings.kyrt' with { type: 'text' };
+import lovers from '../data/adventures/quiet-in-the-sky/lovers.kyr' with { type: 'text' };
+import folk from '../data/adventures/wrongboat/folk.kyr' with { type: 'text' };
+import box from '../data/adventures/wrongboat/box.kyr' with { type: 'text' };
+import sides from '../data/adventures/wrongboat/sides.kyr' with { type: 'text' };
+import clock from '../data/adventures/wrongboat/clock.kyr' with { type: 'text' };
+import wake from '../data/adventures/wrongboat/wake.kyr' with { type: 'text' };
+import { KyrTemplates } from '../src/world/kyr-template';
+import { WorldAssembler } from '../src/world/world-assembler';
+import { RegionMeetings } from '../src/world/region-meetings';
 import { Consequence } from 'kyr-lang';
-import { PlaySession } from '../../src/session/play-session';
-import { Journey } from '../../src/session/journey';
-import { KyrLint } from '../../src/cli/kyr-lint';
-import { Tiny } from '../support/tiny';
+import { PlaySession } from '../src/session/play-session';
+import { Journey } from '../src/session/journey';
+import { KyrLint } from '../src/cli/kyr-lint';
+import { Tiny } from './support/tiny';
 
 function between(text: string, start: string, end: string): string {
   const from = text.indexOf(start), to = text.indexOf(end, from);

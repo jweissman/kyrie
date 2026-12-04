@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'bun:test';
-import { Journey } from '../../src/session/journey';
+import { Journey } from '../src/session/journey';
 import { Endings } from 'kyr-lang';
-import { PlaySession } from '../../src/session/play-session';
-import { Undertakings } from '../../src/presentation/undertakings';
-import { Narrator } from '../../src/presentation/narrator';
-import { ScreenModel } from '../../src/ui/screen-model';
-import steps from '../fixtures/theemptyseat/journey.json';
+import { PlaySession } from '../src/session/play-session';
+import { Undertakings } from '../src/presentation/undertakings';
+import { Narrator } from '../src/presentation/narrator';
+import { ScreenModel } from '../src/ui/screen-model';
+import steps from './fixtures/theemptyseat/journey.json';
 
 const campaign = 'data/campaigns/theemptyseat.campaign.json';
 const ward = 'seatcity__ward';

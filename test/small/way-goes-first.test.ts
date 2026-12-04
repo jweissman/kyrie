@@ -1,16 +1,14 @@
 import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { WorldAssembler } from '../src/world/world-assembler';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { PlaySession } from '../src/session/play-session';
-import { ModuleWriter, type Change } from 'kyr-lang';
-import { QuestionMenu } from '../src/frame/question-menu';
-import { Act } from '../web/reader/stage/act';
-import { Grave } from '../src/presentation/grave';
-import { Wayfinder } from '../web/reader/stage/wayfinder';
-import type { AppState, ReaderApp } from '../web/reader/reader-app';
-import { Glanced } from './support/glanced';
+import { ModuleWriter } from 'kyr-lang';
+import { Tiny } from '../support/tiny';
+import { Glanced } from '../support/glanced';
+import { QuestionMenu } from '../../src/frame/question-menu';
+import { Act } from '../../web/reader/stage/act';
+import { Grave } from '../../src/presentation/grave';
+import { Wayfinder } from '../../web/reader/stage/wayfinder';
+import type { AppState, ReaderApp } from '../../web/reader/reader-app';
 
 // The page as Go… sees it, with a way chosen.
 class Page {
@@ -27,16 +25,24 @@ class Page {
 // water in the drift, and its "Go there" did nothing. Two went together, so the water asked first who of them goes
 // under first; the one Go had opened that question out of sight. Each of them is a going of its own now, and what
 // going risks is said under it when it is chosen once, as anywhere else.
+// The unquiet tower's drowned cellar and its flooded drift (OR-7494: kite had drawn a whole country for it).
+const cellar = `
+  Place cistern "the drowned cellar" is room at 1, 1 underground.
+  Place strongroom "the garrison strongroom" is room at 0, 1 underground.
+  Passage drift "the flooded drift" is crawl between cistern and strongroom.
+  Company party "You" of 2 at cistern.
+  Hazard black_water "Black water" means { Deal (1d6) physical damage to ally unless constitution save against (12). }
+  Thing flood "the black water in the drift" on drift {
+    State deep dangerous "Black water fills the drift to within a hand of its roof. Whoever goes through goes under.".
+    State lined "A line runs through the black water from end to end.".
+    Hurts with black_water when deep then lined.
+  }
+  Goal false.`;
 describe('a way that asks who goes first', () => {
   it('is gone by each of the company, by name, from Go…', async () => {
-    const w = await WorldAssembler.assemble('kite', NodeBundleSource.shared,
-      { party: [{ name: 'Wenna', raceId: 'human', classId: 'cleric' }, { name: 'Brand', raceId: 'human', classId: 'warrior' }] });
-    const s = await PlaySession.start(w.path, 'kite', w.source), g = Glanced.of(s);
-    const held = s.campaign as unknown as { world: { apply(c: Change[]): unknown; one(r: string, a: string): string };
-      commit(x: unknown): void };
-    held.commit(held.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', held.world.one('at', 'party')) },
-      { kind: 'assert', call: ModuleWriter.call('at', 'party', 'tower__cistern') },
-      { kind: 'retract', call: ModuleWriter.call('unlit', 'tower__cistern') }]));
+    const t = await Tiny.start(cellar, { party: [{ name: 'Wenna', raceId: 'human', classId: 'cleric' },
+      { name: 'Brand', raceId: 'human', classId: 'warrior' }] }), g = Glanced.of(t.session);
+    t.campaign.commitWorld(t.world.apply([{ kind: 'retract', call: ModuleWriter.call('unlit', 't__cistern') }]));
     await g.perform('wait');
     const page = new Page({ frame: g.frame(), view: 'here', open: [], cursor: 0, member: '' } as unknown as AppState);
     const way = Wayfinder.ways(page.app).find(x => x.name === 'the garrison strongroom')!;
@@ -54,5 +60,5 @@ describe('a way that asks who goes first', () => {
     page.state = { ...page.state, frame: { ...page.state.frame!, question } };
     expect(Act.asks(goings[0]!)).toBeDefined();
     expect(page.preview()).toContain('Choose it again to do it.');
-  }, 120000);
+  });
 });

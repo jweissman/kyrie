@@ -54,7 +54,7 @@ the later difficulty is intelligibly the earlier choice coming back.
 
 [The court gathering](../../../data/goings-on/theemptyseat/gathering.kyr)
 expresses this with facts, locations, resources and an Occasion. The
-[pressure proofs](../../../test/small/theemptyseat-pressure.test.ts) exercise
+[pressure proofs](../../../test/theemptyseat-pressure.test.ts) exercise
 the different paths. No client needs a separate act machine.
 
 ### A change need not be new information
@@ -75,7 +75,7 @@ The smaller vignettes sharpen that lesson:
   human reason to stop. The real buried stair repays the help without becoming
   the whole meaning of the encounter.
 
-The [native vignette proof](../../../test/small/corpus-aftercare.test.ts)
+The [native vignette proof](../../../test/corpus-aftercare.test.ts)
 checks those consequences, not whether the writing is affecting.
 
 ### The world can remain larger than the protagonist's knowledge
