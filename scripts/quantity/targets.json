@@ -1,0 +1,12 @@
+{
+ "about": "The world gate's targets (OR-7493): the measures of scripts/quantity/measures.ts that have a real goal, each scored by the health page's World meter by its nearness to it, linearly from `zero` (the reading that scores nothing: 0 for a measure that rises; for one that falls, its whole range or its first reading) to `goal`, at most whole. Every other measure the world gate holds is a guard: a status-quo band or ratchet, held pass or fail under Trust. Each goal's source is said beside it.",
+ "targets": {
+  "places": { "goal": 2, "zero": 0, "source": "AGENTS.md, the starting world: fights dense in specific, easy-to-find combat places; OR-321's band is a fight every two hours at least and every quarter hour at most, and the goal is the dense half of it, one every half hour (the lead's call, 5 December)" },
+  "delved": { "goal": 4, "zero": 0, "source": "the owner, 26 November: \"3-10x more combat\" in the first dungeon, the reference game's whole point; the goal is OR-321's densest, one every quarter hour" },
+  "recurrence": { "goal": 0, "zero": 100, "source": "AGENTS.md: situations come from a varied repertoire, not shallow errands (OR-310, OR-311); the same aim in every seed is sameness" },
+  "nowhere": { "goal": 0, "zero": 100, "source": "the owner's playtest, 27 November: pointless wandering among thin, unconnected fetch quests; a fetch to a place with nothing to do there (OR-310)" },
+  "handed": { "goal": 0, "zero": 100, "source": "AGENTS.md, the starting world: the first town's jobs are uncovered by investigation, not handed out (the owner, 24 November)" },
+  "colours": { "goal": 5, "zero": 0, "source": "OR-1500: opportunities of each of the five Atlas kinds where the company can find them, the town and the woods too" },
+  "aimless": { "goal": 0, "zero": 14, "source": "OR-1502: every place shows what in reach is worth going to, no stretch blank; zero at its first reading, 14 (27 November)" }
+ }
+}

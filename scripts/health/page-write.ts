@@ -5,17 +5,20 @@ import { join } from 'node:path';
 import { HealthPage, type HealthDoc, type Reading } from './page';
 import { StatusBlock } from './status-block';
 import { SoakReading } from '../soak/reading';
+import { RegisterTickets } from '../register-tickets';
 
 // The health page's writer (scripts/health/page.ts reads it): each reading the evidence gives, merged into
 // doc/architecture/health.json, and health.md written from it. What the tree itself holds is read every time (the
 // owner's last verdict, the cold-play rounds, the register's defects, the feature files, the parity and the ratchets'
 // kept counts, the exit conditions); the gates' readings only where they are given: QUALITY_READINGS (the experience
 // gate's), QUANTITY_READINGS (the world gate's verdicts, comma-separated files), ATLAS_READINGS (the Atlas census's
-// strict pass), SOAK_HISTORY (the long-horizon runs kept, scripts/soak). A reading not given tonight keeps its last
-// line and its date, and so ages into "not measured since".
+// strict pass), OPENING_READINGS (the first quarter hour's walks, scripts/health/opening.ts), SOAK_HISTORY (the
+// long-horizon runs kept, scripts/soak). A reading not given tonight keeps its last line and its date, and so ages
+// into "not measured since".
 //   bun scripts/health/page-write.ts [--by "nightly run 123"] [--at <ISO time the readings were made>]
 interface Row { id: string; label: string; kind?: string; value: number | null; ok: boolean }
 interface Kept { at?: string; rows?: Row[] }
+interface Goal { goal: number; zero: number; source: string }
 type Env = Record<string, string | undefined>;
 
 export class HealthPageWriter {
@@ -31,17 +34,28 @@ export class HealthPageWriter {
     const shown = xs.slice(0, most), rest = xs.length - shown.length;
     return shown.join('; ') + (rest > 0 ? `; and ${rest} more` : '');
   }
-  // The world gate's held measures (its reports aside), and the three it reports of a life's days.
-  static world(files: string[], by: string): Record<string, Reading> {
+  // The world gate's held measures (its reports aside), split (OR-7493): its targets (scripts/quantity/targets.json),
+  // each with a real goal, scored together by how near their goals they are (World); and its guards, every other
+  // band or ratchet, the status quo held pass or fail (Guards, under Trust). And the three it reports of a life's days.
+  static readonly targets = 'scripts/quantity/targets.json';
+  static world(files: string[], by: string, root = join(import.meta.dir, '../..')): Record<string, Reading> {
     const kept = files.map(f => this.json(f) as Kept | null).filter((k): k is Kept => !!k?.rows);
     if (!kept.length) { return {}; }
     const at = kept.map(k => k.at ?? new Date().toISOString()).sort()[0]!, from = `world gate, ${by}`;
     const rows = new Map<string, Row>();
     for (const r of kept.flatMap(k => k.rows!)) { if (r.value !== null || !rows.has(r.id)) { rows.set(r.id, r); } }
+    const goals = (this.json(join(root, this.targets)) as { targets: Record<string, Goal> } | null)?.targets ?? {};
     const all = [...rows.values()], held = all.filter(r => r.kind !== 'report' && r.value !== null);
-    const out = held.filter(r => !r.ok).map(r => `${this.label(r.label)} at ${r.value}`);
-    const readings: Record<string, Reading> = { world: { said: `${held.length - out.length} of ${held.length} world-gate `
-      + `measures hold${out.length ? `; out: ${this.list(out)}` : ''}`, at, from, fresh: this.nightly } };
+    const guards = held.filter(r => !goals[r.id]), aimed = held.filter(r => goals[r.id]);
+    const out = guards.filter(r => !r.ok).map(r => `${this.label(r.label)} at ${r.value}`);
+    const near = aimed.map(r => ({ r, n: this.toward(r.value!, goals[r.id]!) }));
+    const readings: Record<string, Reading> = {
+      guards: { said: `${guards.length - out.length} of ${guards.length} world-gate guards hold`
+        + `${out.length ? `; out: ${this.list(out)}` : ''}`, at, from, fresh: this.nightly },
+      ...near.length ? { world: { said: `${near.length} world-gate targets at ${this.mean(near.map(x => x.n))} of 100 `
+        + `toward their goals; ${this.list([...near].sort((a, b) => a.n - b.n).map(({ r, n }) =>
+          `${this.label(r.label)} ${r.value}, its goal ${goals[r.id]!.goal} (${n})`))}`, at, from, fresh: this.nightly,
+      score: this.mean(near.map(x => x.n)) } } : {} };
     for (const id of ['daily', 'exposure', 'novelty']) {
       const r = rows.get(id);
       if (r && r.value !== null) {
@@ -49,6 +63,23 @@ export class HealthPageWriter {
       }
     }
     return readings;
+  }
+  // A target's nearness to its goal out of 100: linear from the reading that scores nothing to the goal, at most whole.
+  static toward(value: number, g: Goal): number {
+    const span = g.goal - g.zero;
+    return span ? Math.round(100 * Math.min(1, Math.max(0, (value - g.zero) / span))) : value === g.goal ? 100 : 0;
+  }
+  static mean(xs: number[]): number { return xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : 0; }
+  // No gamebreaker in the first quarter hour (scripts/health/opening.ts): its walks' count of P0/P1-class failures.
+  static opening(path: string | undefined, by: string): Record<string, Reading> {
+    const o = this.json(path) as { at: string; presses: number; walks: string[];
+      broken: { walk: string; press: number; kind: string }[] } | null;
+    if (!o?.walks) { return {}; }
+    const kinds = [...new Set(o.broken.map(b => b.kind))], bad = new Set(o.broken.map(b => b.walk));
+    return { opening: { said: `${o.walks.length - bad.size} of ${o.walks.length} walks free of gamebreakers in their `
+      + `first ${o.presses} presses; ${o.broken.length} found${kinds.length ? ` (${kinds.join(', ')}: `
+        + `${this.list(o.broken.map(b => `${b.walk} at ${b.press}`))})` : ''}`, at: o.at,
+    from: `the opening walks, ${by}`, fresh: this.nightly } };
   }
   static said(id: string, r: Row): string {
     const held = r.kind === 'report' ? 'reported, not held' : r.ok ? 'within its band' : 'out of its band';
@@ -116,9 +147,12 @@ export class HealthPageWriter {
     const rows = PlanningInstruments.placed().filter(r => r.kind === 'defect' && r.slice);
     out.defects = { said: `${rows.filter(r => r.pri === 'P0').length} P0 and ${rows.filter(r => r.pri === 'P1').length} `
       + 'P1 open in the supported slice', at, from, fresh: this.nightly };
-    const covered = Features.covered(), represented = covered.filter(c => c.represented).length;
-    out.features = { said: `${represented} of ${covered.length} capabilities have a met scenario whose proof holds, `
-      + 'which says they can be tested, not that they are good', at, from, fresh: this.nightly };
+    // Breadth (OR-7493): the map's capabilities with a representative and no P0 or P1 open against them, of all.
+    const covered = Features.covered(), grave = this.grave();
+    const clear = covered.filter(c => c.represented && !grave.has(c.id));
+    out.features = { said: `${clear.length} of ${covered.length} capabilities have a met scenario whose proof holds `
+      + `and no P0 or P1 open against them (${covered.filter(c => c.represented).length} represented, `
+      + `${covered.filter(c => grave.has(c.id)).length} with one open)`, at, from, fresh: this.nightly };
     const targets = JSON.parse(readFileSync(join(root, HealthRead.targets), 'utf8')) as Parameters<
       typeof HealthRead.ratchets>[0];
     const ratchets = HealthRead.ratchets(targets);
@@ -132,6 +166,11 @@ export class HealthPageWriter {
     out.exit = { said: `${cs.filter(c => c.proved).length} of M22-beta's ${cs.length} exit conditions structurally `
       + `proved, ${cs.filter(c => c.human).length} accepted by a human`, at, from, fresh: this.nightly };
     return out;
+  }
+  // The capabilities a P0 or P1 is open against.
+  static grave(): Set<string> {
+    return new Set(RegisterTickets.rows(RegisterTickets.text()).filter(r => r.capability
+      && RegisterTickets.live.includes(r.state) && /^P[01]$/.test(r.pri)).map(r => r.capability!));
   }
   // How near its targets the speed is, out of 100: each target's share met (the target over the reading, at most
   // one), averaged; a reading at twice its target scores half, so that progress toward one shows before it is met.
@@ -154,7 +193,8 @@ export class HealthPageWriter {
     const was = HealthPage.read(root), files = (env.QUANTITY_READINGS ?? '').split(',').filter(Boolean);
     const doc: HealthDoc = { written: new Date().toISOString(), by, readings: { ...was?.readings ?? {},
       ...await this.tree(root), ...await this.quality(env.QUALITY_READINGS, root, by, env),
-      ...this.world(files, by), ...this.atlas(env.ATLAS_READINGS, by), ...this.soak(env.SOAK_HISTORY) } };
+      ...this.world(files, by, root), ...this.atlas(env.ATLAS_READINGS, by),
+      ...this.opening(env.OPENING_READINGS, by), ...this.soak(env.SOAK_HISTORY) } };
     writeFileSync(join(root, HealthPage.json), `${JSON.stringify(doc, null, 1)}\n`);
     writeFileSync(join(root, HealthPage.md), HealthPage.markdown(doc));
     StatusBlock.write(root, doc);

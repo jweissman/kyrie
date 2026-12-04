@@ -10,8 +10,8 @@ import { HealthPageWriter } from '../../scripts/health/page-write';
 // old, said as not measured, never a number; no total.
 const root = join(import.meta.dir, '../..');
 const doc = (): HealthDoc => ({ written: '2026-12-01T08:30:00Z', by: 'nightly run 1', readings: {
-  world: { said: '9 of 11 world-gate measures hold', at: '2026-12-01T08:07:00Z', from: 'world gate, nightly run 1',
-    fresh: 2 },
+  world: { said: '3 world-gate targets at 70 of 100 toward their goals', at: '2026-12-01T08:07:00Z',
+    from: 'world gate, nightly run 1', fresh: 2, score: 70 },
   cold: { said: 'the latest round, careful-reader\'s, scored 80 of 100', at: '2026-11-01', from: 'doc/cold-play/rounds',
     fresh: 21 },
 } });
@@ -19,7 +19,7 @@ const doc = (): HealthDoc => ({ written: '2026-12-01T08:30:00Z', by: 'nightly ru
 describe('the health page', () => {
   it('says each fresh reading in one line with when and whence', () => {
     const lines = HealthPage.render(doc(), new Date('2026-12-01T12:00:00Z'));
-    expect(lines).toContain('World: 9 of 11 world-gate measures hold (world gate, nightly run 1, 1 Dec 08:07).');
+    expect(lines).toContain('World: 3 world-gate targets at 70 of 100 toward their goals (world gate, nightly run 1, 1 Dec 08:07).');
     expect(lines).toHaveLength(HealthPage.lines.length);
   });
   it('says a stale reading "not measured since", and a missing one "not measured", never a number', () => {
@@ -41,17 +41,23 @@ describe('the health page', () => {
 });
 
 describe('the health page\'s writer', () => {
-  it('reads the world gate\'s verdicts, its reports aside, and the three measures of a life\'s days', () => {
+  it('reads the world gate\'s guards pass or fail and its targets by nearness, its reports aside, and a life\'s days', () => {
     const dir = mkdtempSync(join(tmpdir(), 'kyrie-health-page-')), file = join(dir, 'q.json');
     try {
       writeFileSync(file, JSON.stringify({ at: '2026-12-01T08:15:00Z', rows: [
         { id: 'a', label: '1. A band', kind: 'band', value: 1, ok: true },
         { id: 'b', label: '2. A ratchet', kind: 'down', value: 3, ok: false },
+        { id: 'places', label: '1. Fights per game hour at combat places, walked', kind: 'band', value: 1, ok: true },
+        { id: 'handed', label: '8. Handed', kind: 'down', value: 25, ok: false },
         { id: 'daily', label: 'Combats', kind: 'band', value: 1.5, ok: true },
         { id: 'novelty', label: 'Words', kind: 'report', value: 40, ok: true },
         { id: 'exposure', label: 'Colours', kind: 'report', value: null, ok: true }] }));
       const r = HealthPageWriter.world([file], 'nightly run 1');
-      expect(r.world!.said).toBe('2 of 3 world-gate measures hold; out: a ratchet at 3');
+      // The guards: every held measure without a goal; the targets (scripts/quantity/targets.json) by nearness: fights
+      // at combat places 1 of 2, half; aims handed out 25 from 100 toward 0, three quarters.
+      expect(r.guards!.said).toBe('2 of 3 world-gate guards hold; out: a ratchet at 3');
+      expect(r.world!.score).toBe(63);
+      expect(r.world!.said).toStartWith('2 world-gate targets at 63 of 100 toward their goals; fights per game hour');
       expect(r.world!.at).toBe('2026-12-01T08:15:00Z');
       expect(r.daily!.said).toContain('1.5 a game day');
       expect(r.daily!.said).toContain('within its band');
@@ -61,6 +67,7 @@ describe('the health page\'s writer', () => {
   });
   it('gives nothing for a gate that gave no reading, so that its last line ages', () => {
     expect(HealthPageWriter.world([], 'x')).toEqual({});
+    expect(HealthPageWriter.opening(undefined, 'x')).toEqual({});
     expect(HealthPageWriter.atlas(undefined, 'x')).toEqual({});
   });
 });
@@ -73,19 +80,19 @@ describe('the health meter', () => {
     defects: { said: '1 P0 and 2 P1 open in the supported slice', at: '2026-12-01T08:30:00Z', from: 'the tree', fresh: 2 },
     exit: { said: '3 of M22-beta\'s 7 exit conditions structurally proved, 0 accepted by a human',
       at: '2026-12-01T08:30:00Z', from: 'the tree', fresh: 2 } } });
-  it('gives beta\'s readiness by five columns, the mean of those read, its weakest named, and a bar a segment', () => {
+  it('gives beta\'s readiness by six columns, the mean of those read, its weakest named, and a bar a segment', () => {
     const lines = HealthPage.meter(full(), now);
-    // Trust (world 100 - 15 × 2) 70, play (cold play) 80, defects 100 - 100 - 40 = 0, breadth (exit) 43: the mean 48.
-    expect(lines[0]).toMatch(/^Beta readiness {2}48 {2}█+░+ {2}4 of 5 columns read$/);
+    // World (its targets' nearness) 70, play (cold play) 80, defects 100 - 100 - 40 = 0; the exit is said, not scored.
+    expect(lines[0]).toMatch(/^Beta readiness {2}50 {2}█+░+ {2}3 of 6 columns read$/);
     expect(lines[1]).toBe('Weakest: defects 0, 1 P0, 2 P1 in the slice.');
     expect(lines).toContain('Play            ████████░░  80');
     expect(lines).toContain('  Cold play     ████████░░  80  careful-reader 80/100 (30 Nov)');
   });
   it('draws no bar for a segment not read or stale, and counts it for nothing', () => {
     const lines = HealthPage.meter(full(), new Date('2026-12-05T12:00:00Z'));
-    expect(lines[0]).toMatch(/^Beta readiness {2}80 .* 1 of 5 columns read$/);
-    expect(lines).toContain('  World                      —  not measured since 1 Dec 08:07');
-    expect(lines).toContain('  Fun                        —  not measured');
+    expect(lines[0]).toMatch(/^Beta readiness {2}80 .* 1 of 6 columns read$/);
+    expect(lines).toContain('World                        —  not measured since 1 Dec 08:07');
+    expect(lines).toContain('  Opening                    —  not measured');
   });
   it('scores the Atlas by its use, the colours offered and taken, with its census\'s honesty as the floor', () => {
     const exposure = { said: '4 of the five Atlas colours both offered and taken, the median walk (reported, not held)',
@@ -102,12 +109,20 @@ describe('the health meter', () => {
     expect(HealthPage.scored(kept, new Date(kept!.written)).filter(m => m.score === null).map(m => m.name)
       .filter(n => n !== 'Cold play')).toEqual([]);
   });
-  it('scores by the distance to beta: a P1 in the slice dear, a gate\'s measure out of band a regression', () => {
+  it('scores objectively: a P1 in the slice dear, a gate by its share held, the owner\'s fun said beside', () => {
     const at = '2026-12-01T08:30:00Z', r = (said: string) => ({ said, at, from: 'the tree', fresh: 2 });
     const of = (readings: HealthDoc['readings']) => HealthPage.scored({ ...doc(), readings }, now)
       .filter(m => m.score !== null).map(m => `${m.name} ${m.score}`);
     expect(of({ defects: r('0 P0 and 3 P1 open in the supported slice') })).toEqual(['Defects 40']);
-    expect(of({ quality: r('30 of 33 measures within their bands') })).toEqual(['Experience 55']);
+    // Objective (OR-7493): a gate's measures and the world's guards by the share held; the opening by its walks free of
+    // a gamebreaker; breadth by the capabilities proved with no P0 or P1 against them; the owner's fun not scored.
+    expect(of({ quality: r('30 of 33 measures within their bands') })).toEqual(['Experience 91']);
+    expect(of({ guards: r('35 of 39 world-gate guards hold') })).toEqual(['Guards 90']);
+    expect(of({ opening: r('5 of 6 walks free of gamebreakers in their first 30 presses; 1 found') })).toEqual(['Opening 83']);
+    expect(of({ features: r('142 of 321 capabilities have a met scenario whose proof holds and no P0 or P1 open') }))
+      .toEqual(['Features 44']);
+    expect(of({ verdict: r('the owner\'s last verdict of play is 2 of 10, and no fifth expedition made willingly') }))
+      .toEqual([]);
     expect(of({ cold: r('the latest round, aim-follower\'s, scored 85 of 100 on the first-hour rubric v2') }))
       .toEqual([]);
   });
