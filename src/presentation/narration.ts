@@ -24,6 +24,12 @@ export class Narration {
     return this.told(lines, fight ? lines.length : 0, l => l.kind !== 'fight') as L[];
   }
   // The words alone, tidied (a fight's page, the story's entry, which give no kinds): see told.
+  // Each line once; but a fight's blows told alike are each a blow (two of a kind said by their kind, OR-7456): never
+  // one dropped for another's words, so the blow that felled is told (the end is said once all the same).
+  static once<L extends { text: string; kind: string }>(lines: L[]): L[] {
+    return lines.filter((l, i) => (l.kind === 'fight' && !this.ends.test(l.text))
+      || lines.findIndex(o => o.text === l.text) === i);
+  }
   static tidy(lines: Tidied[], blows = 0): string[] { return this.told(lines, blows).map(l => l.text); }
   // Experience gained, as its event says it, where its line says it so (CombatPresenter.format: the line it is told
   // in, given by what tells it).
