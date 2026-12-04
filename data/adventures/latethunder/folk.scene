@@ -2,54 +2,6 @@
 id: latethunder
 title: The Late Thunder
 ---
-// ── Gert Mirelow, who sits with her back to the village ───────────────────────────────────────────────────────────
-PERSON gert: Gert Mirelow, at green
-Role "who keeps the bench on the green". Ancestry human. Pronouns she. Manner stoic. Peaceable.
-Greets again "'Still here,' says Gert, to the hill." when not gertWilling(party).
-Greets again "Gert has stood up. It looks like a thing she is learning." when gertWilling(party).
-*A woman of fifty sits on the bench at the green's upper edge, her back to the houses, watching the hill. A shawl, a flask, and beside her an upturned cup, kept clean.*
-GERT (she says). If you've come to stare at it, (beat) stare from elsewhere.
-FAREWELL:
-GERT (and then, to nobody). Mind the step, (beat) It's what I say.
----
-SCENE gert-bench with gert
-> [once] Ask Gert why she sits with her back to the village
-GERT (without turning). Because that's where she'll come from. The hill. I know it's eleven years. I've had a good stare at what the village believes. I'd sooner watch the hill.
-(learn gert_watches)
-> [once] Ask Gert what is coming down the field
-GERT. The thunder. From the midsummer. It's late.
-*She says it as one speaks of a lodger.*
-GERT. Drice has pegged it since he could hold a mallet. A yard a morning, near enough. It'll be on the green the third dusk. Evert Ashgrove will tell you it will bring the dam down. Evert has a great deal to say about a sound.
-(learn thunder_late)
-> [once] Ask Gert about her daughter
-GERT (CONT'D). Bease. Fifteen. She herded the goats on the Rise.
-*Gert turns the clean cup a quarter turn on the bench.*
-GERT. Every evening I stood at the edge of the green and called her down. Down, you weather-hen, tea's on. The whole hill said it back. Coming! Coming! The dale learned it. The rooks do it.
-(learn tea_call)
-> [once] [if you know tea_call] Ask Gert why she has not called since
-*She does not answer for a good while.*
-GERT (she says). I was calling. She'd got to the Com- when it came down.
-*Gert studies her own two palms.*
-GERT. It heard me call her. It came for what it heard. I shall not feed it another.
-(learn gert_afraid)
-> [once] [if you know words_known] [when driceSpoke(party) and not gertWilling(party)] Tell Gert, with Drice beside you, that the thunder says 'Coming'
-*Drice has come down the field behind you and stands at the end of the bench with the mallet hanging from his hand.*
-DRICE. It says Coming, Ma. It's said it every morning. I never told you. You'd have stood in its path.
-*Gert Mirelow does not move at all. Then she takes the clean cup off the bench and holds it in her lap in both hands.*
-GERT. Third dusk. I'll want my good shawl.
-(Assert gertWilling(party).)
----
-SITUATION gert-persuade with gert
-> [if you are at green] [if gert is at green] [if you know words_known] [when not driceSpoke(party) and not gertWilling(party)] Tell Gert that you have stood in the front, and it says 'Coming'
-*You tell it badly, and she lets you.*
-GERT. Say it again.
-*You say it again. She nods once, as at a sum that has come out.*
-GERT (she says). Third dusk. I'll want my good shawl.
-(check persuasion hard) (30 minutes) (Assert gertWilling(party).)
-OTHERWISE:
-GERT. You heard a wind. Or you were sorry for me.
-*She turns her face to the hill, and the interview is over. Perhaps one she trusts could say it, or perhaps another hour.*
----
 // ── Evert Ashgrove, who has the wool ─────────────────────────────────────────────────────────────────────────────
 PERSON evert: Evert Ashgrove, at mill_floor
 Role "miller and fuller". Ancestry human. Pronouns he. Manner grim. Peaceable.
