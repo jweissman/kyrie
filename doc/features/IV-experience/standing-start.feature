@@ -109,3 +109,25 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
       as a people refuses a calling), and the aristocrat's pin re-cut for the noble: a crew hired with the house's coin
       and armour it can wear, its debt met or lost as now
     When: M22-beta, Game
+
+  @OR-7490 @P2 @direction
+  Scenario: A prince begins constrained, captive, with strategy points to make incredible offers
+    Wanted: A prince's (or king's) start is constrained, arguably more hardly than a commoner's: kidnapped, sharing a
+      cell with a thief who hates royals and the prince's family in particular ("THIEF. Pah! Baughwa! I hate the name
+      of Alarion! / PRINCE ORDYS OF ALERIA. Well, I am no Alarion I to be sure. For good or for ill."). A strategy
+      point wins over a recalcitrant ally; the prince works out of a complex with a little fighting and mostly by
+      commanding a retinue, upgraded as a troupe | the owner, 4 December
+    Status: open (4 Dec)
+    How: a direction; proved first as the prince's opening in the reference game
+    When: M23, Game
+
+  @OR-7491 @P2 @direction
+  Scenario: Three orders of points: leadership for a troupe, command for a region, strategy for the world
+    Wanted: The higher orders of play improve the population rather than the hero: leadership points configure,
+      upgrade and specialize a small group (a venturing unit as the guild organizes them); command points bestow
+      benefits on the whole region the safehouse's aura reaches; strategy points are story points on the global
+      stage, wish-like transformations or major deployments. A troupe upgraded as one is the emerging idea | the
+      owner, 4 December
+    Status: open (4 Dec)
+    How: a direction; with the standings' points pages (owner-entrypoints-1202) and the wealth chart (OR-7451)
+    When: M23, Game

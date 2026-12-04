@@ -441,3 +441,25 @@ Feature: Testing instruments
       its history in the actions cache; the nightly's health page reports the longest lives, not scored. Its first
       local lives (s4, twelve expeditions) flushed OR-7365 and OR-7366
     When: M22-beta, Instruments
+
+  @OR-7492 @P3 @direction
+  Scenario: An arena of lives: several headless runners watched at once, and joined
+    Wanted: Several simple strategies walking the world as headless runners, realised as views one can watch (first
+      in the terminal) and at the limit intervene in; their lives unfolding at once, and when the company gathers,
+      the view collapses to one. Or begin as now, companions coming one at a time and staying near where they were
+      left | the owner, 4 December ("I just love the idea of watching multiple lives unfolding at once"; deferred)
+    Status: open (4 Dec), deferred
+    When: later, Instruments
+
+  @OR-7493 @P1 @requirement
+  Scenario: Beta readiness made objective, and the reasons for a bad hour encoded as its components
+    Wanted: The readiness meter measures as objectively as it can: the owner's fun verdict weighs little or nothing;
+      World is the share of its measures held, not 100 less 15 a breach ("37 of 46 world measures hold" read 0);
+      breadth is the feature map covered against the defects open on it; and the reasons for a subpar play become
+      components that a machine reads: no gamebreaker (no P0 or P1) in the first fifteen minutes of play, ratcheted
+      down by class of violation as the kernel and Kyr make them enforceable | the owner, 4 December ("this whole
+      metric should be as objective as possible")
+    Status: open (4 Dec)
+    How: acceptance: scripts/health/page.ts's columns rescored so; the first fifteen minutes' gamebreakers counted
+      by the golden walk and the cold-play rubric, held only to fall
+    When: M22-beta, Instruments
