@@ -1,0 +1,63 @@
+// Ruel Kettle, a gaffer of the annealing-house, born in a Fall thirty-one years ago and barred from the field: who he
+// is, what he tells of his birth and the ninth stone, and what the bead from it gives him, in one file
+// (doc/design/persona-form.md). His id is holin, as the adventure's relations (promisedHolin, holinHeard) read it.
+---
+person: holin
+name: Ruel Kettle
+at: floor
+role: a gaffer of the annealing-house
+people: human
+pronouns: he
+manner: acerbic
+peaceable: yes
+persona: wit 5, warmth 4
+---
+*A broad man of thirty-one with a burn on every forearm sets down a pipe the length of a spear.*
+RUEL (he says). I know you. You mean to ask me how it was to be born in a Fall. Buy a glass and I'll tell you.
+*He grins.*
+RUEL. It is my birthday. The whole sky will sing to me, and I am barred from the field.
+AGAIN:
+RUEL (and bows over a pipe). The birthday boy.
+---
+SCENE holin-born-topic
+> [once] Ask Ruel what it is like to be born in a Fall
+RUEL (CONT'D). Loud, I am told.
+*He does not stop turning the pipe.*
+RUEL. The Kettles had me from a basket on the cellar steps. They say my mother was a carter's wife. The Fall was on and the town below. The Wardens heard a baby in the dark and took it for the glass.
+*He shrugs.*
+RUEL. So I was the glass's, a little.
+(learn holin_born)
+> [once] Ask Ruel why he is not allowed on the field
+*'Wardens' rule: only the speaker, or kin who know the stone, stands at a stone.' He tilts the pipe.*
+RUEL (CONT'D). I do not know the stone. Mother Kettle never asked. If my mother spoke on that field I should have to catch it from the sky with my mouth open.
+*He laughs, not much.*
+RUEL. Nobody goes to nine. Nine is unlucky. Nine is where a stranger sang and nobody wrote it down.
+(learn nine_known)
+> [once] [if you know nine_known] [when not promisedHolin(party)] Promise Ruel to bring him the ninth stone's bead
+*He does not answer at once. He wipes his forearm along his apron.*
+RUEL (he says). Don't promise that. Say you'll check. If it is a rhyme about a cow, I'd sooner hear so from a stranger.
+*He holds out the hand that is not burnt.*
+RUEL. Check, then.
+(Assert promisedHolin(party).)
+> [once] [if you hold vail_bead] [when not holinHeard(party)] Give Ruel the bead from the ninth stone
+*He takes it in his scarred palm and closes his fingers.*
+RUEL (he says). You've heard it. You can tell me. No, don't.
+*He goes into the blue back room where the pipe-ends are kept, and shuts the door. For the length of a long song there is no sound. Then there is one you will describe to nobody. When he comes out, he is not laughing, and not not.*
+RUEL (he says). She told me what to be called. She picked it herself. Then she told a boy with a lamp to hold it higher.
+*He stares round the room.*
+RUEL. Thirty-one years furious at a carter's wife. It was worse than that. And better.
+(Spend vail_bead from actor.) (Assert holinHeard(party).)
+> [once] [if you know tenth_known] [when holinHeard(party) and not holinKnows(party)] Tell Ruel whose lamp it was at the tenth stone
+*'Doveton,' he says, as one says a street lived on from birth. 'Haskel Doveton.' He sits on the bench. 'He sat up with me through a fever when I was seven. He sends a ham at Midwinter with no card.' He rubs his jaw where the burn is. 'I'll not go to him. He has known where I was for thirty-one years.' He picks up the pipe. 'I'll leave the latch up.'*
+(Assert holinKnows(party).)
+> [once] [if you hold vail_shards] [when not holinHeard(party) and not holinShards(party)] Give Ruel the shards of the ninth stone's bead
+*He tips them onto his palm, a pinch of grey-pink grit, and puts a splinter between his back teeth like a stranger's soup.*
+RUEL (he says). Ruel.
+*He tries another.*
+RUEL. Higher.
+*Another.*
+RUEL. Tomorrow.
+*He stands with his mouth working, given the last third of a letter.*
+RUEL (he says). It is not nothing. I would have liked the middle.
+*He closes his hand on the rest and does not let go.*
+(Spend vail_shards from actor.) (Assert holinShards(party).)
