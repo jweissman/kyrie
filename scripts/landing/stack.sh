@@ -20,7 +20,7 @@ for c in "$@"; do
   echo "$files" | grep -qx doc/architecture/feature-census.json && git checkout --theirs doc/architecture/feature-census.json \
     && bun scripts/features.ts census --write > /dev/null 2>&1
   for f in web/bundles.generated.json; do
-    echo "$files" | grep -qx "$f" && git checkout --theirs "$f"
+    echo "$files" | grep -qx "$f" && git rm -f --cached "$f"
   done
   git add -A doc test web data 2> /dev/null
   GIT_EDITOR=true git cherry-pick --continue > /dev/null 2>&1 || { echo "STOP continue at $c"; exit 2; }

@@ -1,4 +1,5 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 // The authored files a campaign reads through its bundle source, for the browser. The catalogs are imported by the
@@ -22,6 +23,11 @@ export class AssetCatalog {
     return files;
   }
   static async write(root: string) {
-    await writeFile(join(root, 'web/bundles.generated.json'), JSON.stringify(await this.files(root)));
+    const target = join(root, 'web/bundles.generated.json');
+    const temporary = join(root, `web/.bundles-${randomUUID()}.tmp`);
+    try {
+      await writeFile(temporary, JSON.stringify(await this.files(root)));
+      await rename(temporary, target);
+    } finally { await rm(temporary, { force: true }); }
   }
 }

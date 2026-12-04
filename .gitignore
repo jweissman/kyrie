@@ -4,6 +4,7 @@ node_modules
 # output
 out
 /doc/architecture/feature-map.md
+/web/bundles.generated.json
 # the old places of out/site and out/kyrie, kept ignored where a checkout still has them
 /site
 dist
