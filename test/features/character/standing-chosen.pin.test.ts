@@ -34,9 +34,11 @@ describe('Character › A standing chosen at the start', () => {
       ['standing', ['standing']], ['calling', ['calling']], ['name', ['name']], ['go', ['go']]]);
     expect([s.ask, s.present, s.press]).toEqual(['Choose your standing', 'rows',
       { kind: 'hold', ms: expect.any(Number), take: 'Be born to this' }]);
-    expect(s.cards.map(c => [c.name, c.line])).toEqual([['Commoner', 'Three coin, a knife, and a living to make.'],
+    // Each line says the wealth chart's purse (OR-7451): a commoner none, an aristocrat ten thousand, a prince's not
+    // counted.
+    expect(s.cards.map(c => [c.name, c.line])).toEqual([['Commoner', 'No coin, a knife, and a living to make.'],
       ['Hero', 'Your calling\'s kit, a little coin, and the road.'],
-      ['Aristocrat', 'Three hundred coin, a known name, and a debt.'], ['Prince', 'Six hundred coin, a claim, and a rival.']]);
+      ['Aristocrat', 'Ten thousand coin, a known name, and a debt.'], ['Prince', 'A seat, a claim, and a rival.']]);
     // What each holds and owes, as the reference says it beside the card.
     expect(s.cards[0]!.entry!.facts.map(([h]) => h)).toEqual(['Purse', 'Carries', 'Known to', 'Owes', 'Reaches', 'Rises']);
     expect(s.cards[2]!.entry!.facts).toContainEqual(['Owes',
