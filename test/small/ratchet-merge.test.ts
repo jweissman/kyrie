@@ -3,6 +3,7 @@ import { RatchetMerge } from '../../scripts/ratchet-merge';
 import { Ratchets } from '../../scripts/ratchet-ledger';
 import { RatchetEdges } from '../../scripts/ratchet-edges';
 import { ReadsRatchets } from '../../scripts/performance/reads-ratchets';
+import { KnowledgeRatchets } from '../../scripts/knowledge-ratchets';
 
 describe('ratchet ledger merge', () => {
   const base = { falling: { direction: 'min' as const, value: 10 }, rising: { direction: 'max' as const, value: 10 } };
@@ -37,5 +38,12 @@ describe('ratchet ledger merge', () => {
       'reads-census.unmet': { direction: 'max', value: 2380 },
     });
     expect(() => ReadsRatchets.improvements(ledger, { ...now, held: 598 })).toThrow();
+  });
+  it('refuses new or restored knowledge reads', () => {
+    const key = KnowledgeRatchets.key('src/example.ts', 'world');
+    const kept = { [key]: { direction: 'min' as const, value: 1 } };
+    expect(KnowledgeRatchets.improvements(kept, {})[key]).toEqual({ direction: 'min', value: 0 });
+    expect(() => KnowledgeRatchets.improvements(kept, { 'src/example.ts': { world: 2 } })).toThrow();
+    expect(() => KnowledgeRatchets.improvements({}, { 'src/example.ts': { world: 1 } })).toThrow();
   });
 });

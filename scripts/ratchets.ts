@@ -9,6 +9,8 @@ import { Cycles } from './cycles';
 import { RatchetEdges } from './ratchet-edges';
 import { QualityBaseline } from './quality/baseline';
 import { QuantityBaseline } from './quantity/baseline';
+import { KnowledgeDoor } from './knowledge-door';
+import { KnowledgeRatchets } from './knowledge-ratchets';
 
 if (import.meta.main) {
   const [command, ...args] = process.argv.slice(2);
@@ -21,6 +23,7 @@ if (import.meta.main) {
       ...Ratchets.falling('canon-reads', CanonReads.count()),
       ...Ratchets.falling('layers', RatchetEdges.measure(Ratchets.group('layers'), Layers.edges())),
       ...Ratchets.falling('cycles', RatchetEdges.measure(Ratchets.group('cycles'), Cycles.edges())),
+      ...KnowledgeRatchets.improvements(Ratchets.read('ratchets.json'), KnowledgeDoor.count()),
       'spec-horizons.horizon': { direction: 'max' as const, value: counts.horizon },
       'spec-horizons.rules': { direction: 'min' as const, value: counts.rules },
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
