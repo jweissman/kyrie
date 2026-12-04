@@ -11,6 +11,7 @@ import { Attending } from './attending';
 import { Itineraries } from './itinerary'; import { Headings } from './headings';
 import { KnownWays } from './known-ways'; import { LandModel } from './land-model';
 import { Promotion, type Situation } from './promotion';
+import { CompanyLodging } from './company-lodging';
 import { SceneModel, type Scene } from './scene';
 import type { Act, Screen } from './screen-types';
 import { Engaged } from './engaged'; import { AimCare } from './aim-care'; import { Stakes } from './stakes';
@@ -72,8 +73,9 @@ export class Glance {
       cands: led.filter(c => !c.held), s, ...helped ? { help: reading.help } : {},
       ...aside ? { aside: aside.said } : {}, ...out ? { out } : {}, across: DoableJourneys.across(screen, afforded) });
     // Nothing led at all, everything here gone round (OR-417): the way toward the town, where the next true lead is.
-    const on = picked.length ? picked
-      : AimContinuity.townward(campaign, { acts: picked, cands: led.filter(c => !c.held), ...out ? { out } : {} });
+    // And hurt in a town with still nothing led: a rest here, or the way out it came by (HurtRest).
+    const on = [picked, AimContinuity.townward(campaign, { acts: picked, cands: led.filter(c => !c.held),
+      ...out ? { out } : {} }), CompanyLodging.rest(led, reading.needs, Promotion)].find(x => x.length) ?? [];
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led }, HeldActs.follow(screen));
     const acts = Charge.once(LedWords.with(campaign, HeldActs.with(folded.acts, folded.pull, screen)),
@@ -240,7 +242,7 @@ export class Glance {
         night: screen.expedition.daylight === 'night',
         settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
         open: screen.exits.some(e => !!e.bearing), alone: screen.party.length === 1,
-        ...this.bed(campaign, screen, schema), ...light } };
+        ...CompanyLodging.bed(campaign, screen, schema), ...light } };
   }
   // What the company has done here: not the aim's step only tried and not come off, whose fresh try is still the step
   // (OR-241; see CompanyRecall.missed).
@@ -251,21 +253,6 @@ export class Glance {
   }
   private static sells(campaign: Campaign, place: string, sellers: Set<string> | undefined): boolean { // OR-881
     return !!sellers && [...sellers].some(p => CompanyRecall.shop(campaign, p) === place);
-  }
-  // Where a bed is to be had from here, in a settlement at night or weary, when no one here offers one: whoever offers
-  // lodging, where they are, through a door or across the town (RL1, T176: OR-7534).
-  private static bed(campaign: Campaign, screen: Screen, schema: Map<string, string>): { bed?: string } {
-    const w = campaign.world;
-    if (!(screen.expedition.daylight === 'night' || screen.expedition.weary) || !w.relates('offers')
-      || !w.relates('serviceOf') || [...schema.values()].some(k => k.startsWith('take_lodging'))) { return {}; }
-    // Only a bed the company can pay for: one too dear had been led to as "a bed for the night", and nothing there to
-    // take (round 8, M: a hayloft at a hamlet's yard, the purse short).
-    const purse = w.number(ModuleWriter.call('quantity', campaign.playerActor ?? 'party', 'gold'));
-    const hosts = w.related('offers').filter(r => w.test(ModuleWriter.call('serviceOf', r.args[1]!, 'lodging'))
-      && w.number(ModuleWriter.call('fee', r.args[1]!)) <= purse);
-    const rooms = new Set(hosts.map(r => w.one('at', r.args[0]!)).filter(Boolean));
-    const bed = [...screen.exits.filter(e => e.local).map(e => e.destination), ...screen.around ?? []]
-      .find(d => rooms.has(d.id))?.id; return bed ? { bed } : {};
   }
   // What the aim followed names (see Undertakings): "your aim" is that one's, and no other's.
   private static named(campaign: Campaign): Set<string> {
