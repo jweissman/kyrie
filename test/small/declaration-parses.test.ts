@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, expectTypeOf, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ModuleParser, DeclarationParses } from 'kyr-lang';
+import { ModuleParser, DeclarationParses, type BoundUnit, type ConformedModule, type ParsedUnit } from 'kyr-lang';
 
 // A text parsed a declaration at a time, each declaration's field kept by its text and the kinds it names, makes the
 // module its whole parse makes (AX-04: a new world's declarations, half of them written as a world before had them,
@@ -29,6 +29,14 @@ class Texts {
 }
 
 describe('a module parsed a declaration at a time', () => {
+  it('keeps phase types distinct without adding serialized fields', () => {
+    const text = 'Module m "M" { Goal false. }';
+    const whole = ModuleParser.whole(text), fresh = ModuleParser.parse(text), cached = ModuleParser.parse(text);
+    expectTypeOf(fresh).toEqualTypeOf<ConformedModule>();
+    expectTypeOf<ParsedUnit>().not.toMatchTypeOf<BoundUnit>();
+    expect(JSON.stringify(fresh)).toBe(JSON.stringify(whole));
+    expect(JSON.stringify(cached)).toBe(JSON.stringify(whole));
+  });
   it('is the module its whole parse is, split and again from what was kept', () => {
     const texts = Texts.all();
     expect(texts.length).toBeGreaterThan(30);

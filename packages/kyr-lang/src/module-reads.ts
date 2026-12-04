@@ -9,20 +9,21 @@ import { DeclaredValues } from './declared-values';
 import { DeclarationParses, type Parts } from './declaration-parses';
 import { Grammars } from './grammars';
 import { parseAbility } from './parse';
+import { ModulePhases, type ParsedFields, type ConformedModule } from './module-phases';
 
 export class ModuleReads {
   static parse(parser: typeof ModuleParser, context: VocabularyContext, text: string,
-    declared: readonly Declared[]): Module {
+    declared: readonly Declared[]): ConformedModule {
     const key = KeptParses.key(context, text, declared);
     const known = ParseCache.get(context, key, text.length);
     const began = performance.now();
     if (known) {
       context.install(known.catalog);
       const copy = structuredClone(known);
-      this.abilities(context, copy, text); return copy;
+      this.abilities(context, copy, text); return ModulePhases.cached(copy);
     }
     const split = context.reading(() => this.chunked(parser, context, text, declared)), matched = performance.now();
-    const reading = split.value ? split as ReadAmong<Module>
+    const reading = split.value ? split as ReadAmong<ConformedModule>
       : context.reading(() => this.whole(parser, context, text, declared)), lowered = performance.now();
     const bytes = ParseCache.costs ? new TextEncoder().encode(text).byteLength : text.length;
     ParseCache.costs?.note('parse match', matched - began, { bytes });
@@ -31,7 +32,7 @@ export class ModuleReads {
     ParseCache.set(context, key, reading, { ms: lowered - began, bytes, size: text.length });
     return reading.value;
   }
-  static syntax(parser: typeof ModuleParser, text: string, declared: readonly Declared[] = []): Module {
+  static syntax(parser: typeof ModuleParser, text: string, declared: readonly Declared[] = []): ConformedModule {
     return this.parse(parser, VocabularyContext.none, text, declared);
   }
   // Each hazard's effect read with the verbs the module is read among (one table: OR-2231), and refused where its
@@ -49,26 +50,26 @@ export class ModuleReads {
     }
   }
   static whole(parser: typeof ModuleParser, context: VocabularyContext, text: string,
-    declared: readonly Declared[]): Module {
+    declared: readonly Declared[]): ConformedModule {
     const match = parser.grammar.match(text);
     if (match.failed()) { throw new Error(`Invalid Kyr module: ${Grammars.why(text)}`); }
-    const made = parser.semantics(match).ast() as Omit<Parameters<typeof ModuleMade.of>[1], 'text'>;
-    return DeclaredValues.during(declared, () => ModuleMade.of(context, { ...made, text },
+    const made = parser.semantics(match).ast() as Omit<ParsedFields, 'text'>;
+    return DeclaredValues.during(declared, () => ModuleMade.of(context, ModulePhases.parsed({ ...made, text }),
       (i, run) => parser.locatedByStart(made.starts[i]!, text, run)));
   }
-  static wholeSyntax(parser: typeof ModuleParser, text: string, declared: readonly Declared[] = []): Module {
+  static wholeSyntax(parser: typeof ModuleParser, text: string, declared: readonly Declared[] = []): ConformedModule {
     const module = this.whole(parser, VocabularyContext.none, text, declared);
     this.abilities(VocabularyContext.none, module, text); return module;
   }
   static chunked(parser: typeof ModuleParser, context: VocabularyContext, text: string,
-    declared: readonly Declared[]): Module | undefined {
+    declared: readonly Declared[]): ConformedModule | undefined {
     return DeclarationParses.module(context, text, declared, t => {
       const match = parser.grammar.match(t);
       return match.failed() ? undefined : parser.semantics(match).parts() as Parts;
     });
   }
   static chunkedSyntax(parser: typeof ModuleParser, text: string, declared: readonly Declared[] = []):
-    Module | undefined {
+    ConformedModule | undefined {
     const module = this.chunked(parser, VocabularyContext.none, text, declared);
     if (module) { this.abilities(VocabularyContext.none, module, text); }
     return module;

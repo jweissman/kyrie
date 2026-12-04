@@ -1,7 +1,7 @@
 import { AbilityParser } from './parse'; import type { DiscoveryDefinition } from './discovery';
 import type { Declared } from './module-source'; import * as ohm from 'ohm-js';
 import { Grammars } from './grammars'; import { ModuleActions } from './module-actions';
-import type { Call, Change, Module, Operator, Predicate } from './module';
+import type { Call, Change, Operator, Predicate } from './module';
 import type { PassageSpec } from './world-constructs'; import { PersonParser } from './person-parser';
 import { ObjectParser } from './object-parser'; import { InformationParser } from './information-parser';
 import { VocabularyContext } from './vocabulary'; import { type Parts } from './declaration-parses';
@@ -9,6 +9,7 @@ import { ObjectiveParser } from './objective-parser';
 import { TemplatedPredicates } from './templated-predicates'; import { ModuleReads } from './module-reads';
 import { ReferenceSpans } from './reference-spans'; import { SceneMap } from './scene-map';
 import { Guards } from './guards'; import { ActPlace } from './act-place';
+import type { ConformedModule } from './module-phases';
 
 type Node = ohm.Node; type AstNode = ohm.Node & { ast(): unknown }; type Field = { field: string; value: unknown };
 interface UnmadeModule { id: string; name: string; fields: Field[]; starts: number[] }
@@ -28,31 +29,31 @@ export class ModuleParser {
   // declared: what a generator declared for the text as values, each declared where its line was (ModuleSource,
   // AX-04), and kept with the text (the same text with other values is another module).
   // A lowered script's (SceneMap) is said at the script's line where it fails.
-  static parse(text: string, declared: readonly Declared[] = []): Module {
+  static parse(text: string, declared: readonly Declared[] = []): ConformedModule {
     return SceneMap.located(text, () => ModuleReads.syntax(this, text, declared));
   }
-  static parseWithin(context: VocabularyContext, text: string, declared: readonly Declared[] = []): Module {
+  static parseWithin(context: VocabularyContext, text: string, declared: readonly Declared[] = []): ConformedModule {
     SceneMap.within(text, context);
     return SceneMap.located(text, () => ModuleReads.parse(this, context, text, declared));
   }
-  static whole(text: string, declared: readonly Declared[] = []): Module {
+  static whole(text: string, declared: readonly Declared[] = []): ConformedModule {
     return SceneMap.located(text, () => ModuleReads.wholeSyntax(this, text, declared));
   }
   // A kept script's Kyr read again for its records (SceneMap.placed), within a fork of the vocabulary it was read in.
-  static reread(text: string, context?: VocabularyContext): Module {
+  static reread(text: string, context?: VocabularyContext): ConformedModule {
     return context ? this.parseWithin(context.fork(), text) : this.parse(text);
   }
-  static wholeWithin(context: VocabularyContext, text: string, declared: readonly Declared[] = []): Module {
+  static wholeWithin(context: VocabularyContext, text: string, declared: readonly Declared[] = []): ConformedModule {
     SceneMap.within(text, context);
     return SceneMap.located(text, () => ModuleReads.whole(this, context, text, declared));
   }
   // The text's declarations, each its kept field where it was parsed before, the rest matched (DeclarationParses),
   // read as its header and each declaration's field and text.
-  static chunked(text: string, declared: readonly Declared[] = []): Module | undefined {
+  static chunked(text: string, declared: readonly Declared[] = []): ConformedModule | undefined {
     return ModuleReads.chunkedSyntax(this, text, declared);
   }
   static chunkedWithin(context: VocabularyContext, text: string, declared: readonly Declared[] = []):
-    Module | undefined {
+    ConformedModule | undefined {
     return ModuleReads.chunked(this, context, text, declared);
   }
   static Parts(_m: Node, id: Node, name: Node, _o: Node, declarations: Node, _c: Node): Parts {
