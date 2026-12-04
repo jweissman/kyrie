@@ -97,7 +97,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 305 → 306: the ledge's companion and the woods' traveller, their arcs on care (companions-1205, OR-7452).
 // 306 → 307: the ledge companion's and the traveller's arcs on their horizon, met on main (companions-1205).
 // 307 → 308: a company of four (ui-1205), on a fragment.
-const kept = { horizon: 308, rules: 89 };
+// 308 → 309: the Pendles' arcs on the tally's horizon (pendles-1205).
+const kept = { horizon: 309, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

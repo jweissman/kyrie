@@ -86,7 +86,9 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // times, not 15 in the passage: rules 4,111 -> 4,109.
 // companions-1205 (OR-7452): the ledge companion's and the traveller's arcs, their turns and exits as rules, three
 // woken over the walk where the company meets them: rules 4,109 -> 4,112.
-const kept = { rules: 4112, held: 597, groundings: 3336, nothing: 2870, unmet: 2379, attackUnmet: 36 };
+// pendles-1205 (OR-7452): the Pendles' stories, quests, turns and exits, their topics grounded over the walk where
+// the company meets them at the board: groundings 3,336 -> 3,346, nothing 2,870 -> 2,880, unmet 2,379 -> 2,389.
+const kept = { rules: 4112, held: 597, groundings: 3346, nothing: 2880, unmet: 2389, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
