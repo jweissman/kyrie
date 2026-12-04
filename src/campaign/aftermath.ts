@@ -62,7 +62,11 @@ export class Aftermath {
   }
   private static yielded(world: World, company: string | undefined, opponent: string): World {
     if (!company || !world.relates('yielded')) { return world; }
-    return world.apply([{ kind: 'assert', call: ModuleWriter.call('yielded', company, opponent) },
-      ...world.relates('assails') ? [{ kind: 'retract' as const, call: ModuleWriter.call('assails', opponent, company) }] : []]);
+    // The yield ends the fight: the warning given before it is spent with it, so that its patience run out does not
+    // fall on the company again in the same act (the oubliette's yard told "You are beaten, and yield" twice, the
+    // fight going on, then won).
+    const spent = ['assails', 'warned', 'halts'].filter(r => world.relates(r))
+      .map(r => ({ kind: 'retract' as const, call: ModuleWriter.call(r, opponent, company) }));
+    return world.apply([{ kind: 'assert', call: ModuleWriter.call('yielded', company, opponent) }, ...spent]);
   }
 }
