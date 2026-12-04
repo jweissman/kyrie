@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 155 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 641 pins (608 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1158 live rows, 370 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 155 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 643 pins (610 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1159 live rows, 370 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -263,7 +263,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Undertakings
 
-- **Aims and the gold thread** · represented · 37 met · 11 wanted · 27 defects
+- **Aims and the gold thread** · represented · 41 met · 11 wanted · 27 defects
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -275,6 +275,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ leads further in by gold where nothing within is known to hold what the aim waits on
   - ✓ leads the jar of day from the shrine to the fallen stones by gold, at every place on the way
   - ✓ leads one alone from the shrine to the stair and to Alma by gold, and she goes along
+  - ✓ leads one alone back to Alma by gold where nothing more of the deep is open to her
+  - ✓ leads the close look at the carved wall on the way to the choir, never the risk
   - ✓ goes on from the counter, by Back, to paying the debt
   - ✓ leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
   - ✓ is copied at the stair where it is read, and not offered further in
@@ -1548,7 +1550,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Pictures
 
-- **Paintings and portraits** · represented · 14 met · 19 wanted · 8 defects
+- **Paintings and portraits** · represented · 14 met · 20 wanted · 8 defects
   - ✓ is the same for the same name, whatever the order of the paintings, and spread among them
   - ✓ keeps everyone's portrait when one is painted later, but whoever it is drawn for
   - ✓ sets out in the face creation showed
@@ -1576,6 +1578,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-4020 P3: Paintings the first hour lacks (toll-house hall and counting-house, a warehouse, a muck pit, cave…
   - requirement OR-4511 P2: A census of painted subjects against what each place is, in every country (OA-14's remainder,…
   - requirement OR-1094 P2: Portraits whose calling the world never uses: paintings of professions no person of any setting…
+  - requirement OR-7510 P1: The item art freed from its warm parchment ground: each plate of arms, armour, gear, consumables,…
   - requirement OR-1095 P2: Which portraits compose well (a clear subject on a dark field): a first measure finds 115 of the…
   - requirement OR-1096 P3: A commission list of callings the corpus lacks, never of named people (the owner: portraits are…
   - direction OR-6083 P3: Glyphs for the major perks, and spells drawn by sub-school: every major perk a glyph unique among…
