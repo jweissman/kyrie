@@ -44,6 +44,41 @@ Feature: Companions and hirelings
     In: Conflict › A recruit's own arms
     Test: her weapon's sale is asked about first, in the runner as on the page
 
+  Scenario: tells three stories, and its mother's face, found by the mark it told of, teaches the Searcher perk
+    Spec: test/ledge-companion.test.ts
+    In: the companion on the ledge above the first deep
+    Test: tells three stories, and its mother's face, found by the mark it told of, teaches the Searcher perk
+
+  Scenario: once the company has seen the bottom, goes on into the dark, or is talked out of it
+    Spec: test/ledge-companion.test.ts
+    In: the companion on the ledge above the first deep
+    Test: once the company has seen the bottom, goes on into the dark, or is talked out of it
+
+  Scenario: tells of the boar, and laying its tusk where a friend lies teaches the Tactician perk
+    Spec: test/woods-traveller.test.ts
+    In: the reference town's traveller
+    Test: tells of the boar, and laying its tusk where a friend lies teaches the Tactician perk
+
+  Scenario: not having been below, takes the road from the green, unless asked to stay
+    Spec: test/woods-traveller.test.ts
+    In: the reference town's traveller
+    Test: not having been below, takes the road from the green, unless asked to stay
+
+  Scenario: Juliana tells three stories, reads the old tally for a perk, and goes in after her brother's party
+    Spec: test/pendles.test.ts
+    In: the Pendles, the Company's people
+    Test: Juliana tells three stories, reads the old tally for a perk, and goes in after her brother's party
+
+  Scenario: Old Pendle tells three stories, lights the lamp for a perk, and goes in after her daughter
+    Spec: test/pendles.test.ts
+    In: the Pendles, the Company's people
+    Test: Old Pendle tells three stories, lights the lamp for a perk, and goes in after her daughter
+
+  Scenario: Swein tells three stories, finds his mother's camp for a perk, and keeps the Company's fire
+    Spec: test/pendles.test.ts
+    In: the Pendles, the Company's people
+    Test: Swein tells three stories, finds his mother's camp for a perk, and keeps the Company's fire
+
   @OR-1200 @P1 @requirement
   Scenario: Fatigue as the engine's pacing
     Wanted: Fatigue as the engine's pacing: a few points refreshed daily (by a night's rest), in the kernel for every

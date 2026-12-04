@@ -32,14 +32,16 @@ export class TallyTown {
   // fragment: in the workings beyond, or come in (to the far room).
   static readonly comers = { id: 'oak_ud_one_newcomers', name: 'the gnolls', room: 'oak_ud_one_beyond', level: 0,
     rank: 12 };
-  static town(key: string, second = false): Town {
+  static town(key: string, second = false, veteran = false): Town {
     return { t: 'oak', town: 'Oakhythe', key, site: 'the barrow', wooded: true, keeper: 'oak_innkeeper',
       keeperName: 'Finnan', house: 'oak_taproom', priest: 'oak_priest', priestName: 'Samwise', merchant: 'oak_merchant',
       merchantName: 'Levan', ledge: 'oak_ud', layout: second ? this.stairs : this.layout,
       bands: second ? [...this.bands, this.comers] : this.bands,
       lost: ['Gervase', 'Jennet'],
       // The second expedition's people (TownReturn), where it is asked for.
-      ...second ? { overdue: { lost: 'Swein Pendle', hand: 'Juliana Pendle', folk: 'human', calling: 'warrior' } } : {} };
+      ...second ? { overdue: { lost: 'Swein Pendle', hand: 'Juliana Pendle', folk: 'human', calling: 'warrior',
+        // The Company's old hand, and with her the family's arcs (OR-7452), where asked.
+        ...veteran ? { veteran: { name: 'Old Pendle', he: false } } : {} } } : {} };
   }
   // The deep with its ways between levels laid (the stair from the far room down to the stair foot, and on), as the
   // second expedition reads it (TownReturn.stair).
@@ -50,7 +52,9 @@ export class TallyTown {
   // looking: the draw is the generator's, never set by hand.
   static readonly quiet = Array.from({ length: 60 }, (_, i) => `k${i}`)
     .find(k => !TownTally.jobs(TallyTown.town(k)).slice(0, 3).some(j => j.kind === 'slay'))!;
-  static kyr(key = TallyTown.quiet, coin = 30, extra: string[] = [], second: boolean | 'comers' = false): string {
+  // second: the second expedition's people, with its comers come in, or with the Company's old hand (veteran).
+  static kyr(key = TallyTown.quiet, coin = 30, extra: string[] = [], second: boolean | 'comers' | 'veteran' = false):
+    string {
     const places = this.layout.levels.flatMap(l => l.rooms.map(r =>
       `Place ${r.id} "${r.name}" is room within oak at ${r.x + 1}, ${l.index + 3} underground.\nInitially Assert deepLevelOf(${r.id}, ${l.id}).`));
     const ways = this.layout.levels.flatMap(l => l.rooms.slice(1).map((r, i) =>
@@ -85,7 +89,7 @@ export class TallyTown {
       ...second ? ['Place oak_ud_one_beyond "the workings beyond" is room within oak_ud_one.',
         `Person oak_ud_one_newcomers "the gnolls" at ${second === 'comers' ? 'oak_ud_c' : 'oak_ud_one_beyond'} { Role "a pack`
         + ' of gnolls". Species rat. Numbers 2. Level 1. }'] : [],
-      ...TownTally.lines(this.town(key, !!second)),
+      ...TownTally.lines(this.town(key, !!second, second === 'veteran')),
       ...extra, 'Company party "You" of 1 at oak_taproom.', `Initially Set quantity(party, gold) to ${coin}.`, 'Goal false.',
     ].join('\n');
   }
@@ -99,6 +103,14 @@ export class TallyTown {
   static second(o: { hailed?: boolean; comers?: boolean } = {}): Promise<Tiny> {
     return this.start(TallyTown.quiet, 30, o.hailed ? ['Initially Assert oak_hail(party).',
       'Initially Assert oak_stake(party).', 'Initially Set oak_stake_by(party) to 432.'] : [], o.comers ? 'comers' : true);
+  }
+  // The second expedition with the Company's old hand and the Pendles' arcs (OR-7452): met already, with coin enough
+  // for her price, and whatever the spec asserts of the world besides.
+  static pendles(extra: string[] = []): Promise<Tiny> {
+    return Tiny.start(this.kyr(TallyTown.quiet, 200, ['Initially Assert oak_hail(party).',
+      'Initially Assert oak_stake(party).', 'Initially Set oak_stake_by(party) to 4320.', ...extra], 'veteran'),
+    { horizon: [...this.horizon, 'people'], seed: 'tally',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', gear: ['torch'] } as never] });
   }
   static n(t: Tiny, name: string, ...args: string[]): number {
     return t.world.number(ModuleWriter.call(name, ...args));
