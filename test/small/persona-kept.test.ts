@@ -43,6 +43,15 @@ describe('a person\'s persona', () => {
     // A creature that is no one's (a wolf) has none.
     expect(new Content('persona-a').createCreature(ItemCatalog.canon, 'w', { raceId: 'wolf' }).persona).toBeUndefined();
   });
+  it('keeps the words an author gave them (a Person\'s Persona, OR-7445) over the draw, and draws the rest as before', () => {
+    const made = (persona?: Record<string, number>) => new Content('persona-a').createCreature(ItemCatalog.canon, 'pilot',
+      { raceId: 'human', classId: 'thief', ...persona ? { persona } : {} });
+    const drawn = Persona.unpack(made().persona!), given = Persona.unpack(made({ wit: 6, demeanor: 2 }).persona!);
+    expect([given.wit, given.demeanor]).toEqual([6, 2]);
+    expect(Object.entries(given).filter(([w]) => !['wit', 'demeanor'].includes(w)))
+      .toEqual(Object.entries(drawn).filter(([w]) => !['wit', 'demeanor'].includes(w)));
+    expect(() => made({ wiit: 6 })).toThrow('No persona word wiit');
+  });
   it('is held by the world and shown in four quarters, each word of its own scale, none with a figure', async () => {
     const t = await Tiny.start(place(3), { horizon: [], party: [['Ada', 'warrior'], ['Bel', 'mage'], ['Cor', 'cleric']]
       .map(([name, classId]) => ({ name, raceId: 'human', classId })) });

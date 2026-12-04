@@ -237,7 +237,7 @@ Kyr <: KyrEffect {
               | "nowhere" -- nowhere
   PersonArrival = "Arrives" ArrivalAt RoleWhen "."
   ArrivalAt = "at" ident
-  PersonPart = PersonArrival | PersonRole | PersonKnown | PersonRace | PersonSpecies | PersonVariant | PersonSeen | PersonCreature | PersonCount | PersonCalled | PersonWants | PersonTrait | PersonCarries | PersonClass | PersonLevel | PersonUses | PersonHorizon | StatePart | ChangePart | GuardsPart | PersonPeaceable | PersonProfession | PersonBackground | OffersPart | SellsPart | BuysPart | PersonTemperament | PersonManner | PersonPronouns | PersonAgain | PersonLeavesTo | PersonWords | PersonHaunt | PersonRemarks
+  PersonPart = PersonArrival | PersonRole | PersonKnown | PersonRace | PersonSpecies | PersonVariant | PersonSeen | PersonCreature | PersonCount | PersonCalled | PersonWants | PersonTrait | PersonCarries | PersonClass | PersonLevel | PersonUses | PersonHorizon | StatePart | ChangePart | GuardsPart | PersonPeaceable | PersonProfession | PersonBackground | OffersPart | SellsPart | BuysPart | PersonTemperament | PersonManner | PersonPronouns | PersonAgain | PersonLeavesTo | PersonWords | PersonHaunt | PersonRemarks | PersonPersona
   PersonTemperament = "Temperament" ident "."
   PersonManner = "Manner" ident "."
   PersonPronouns = "Pronouns" ident "."
@@ -255,6 +255,10 @@ Kyr <: KyrEffect {
   BuysPart = "Buys" ident "for" integer "coin" "."
   PersonHorizon = "Plans" integer "steps" "."
   PersonPeaceable = "Peaceable" "."
+  // Who they are, where the author says it (OR-7445): persona words graded 1 to 6 (core.kyr's personaword), the rest
+  // drawn by the person template. "Persona wit 6, demeanor 2."
+  PersonPersona = "Persona" NonemptyListOf<PersonaGrade, ","> "."
+  PersonaGrade = ident integer
   PersonRole = "Role" string RoleWhen? "."
   PersonKnown = "Known as" string RoleWhen "."
   RoleWhen = "when" Predicate

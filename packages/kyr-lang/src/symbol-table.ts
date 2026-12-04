@@ -111,10 +111,13 @@ export class SymbolTable {
     if (sought === 'kind' && this.context.kind(name)) { return { status: 'catalog' }; }
     return { status: 'unresolved' };
   }
-  // Several declarations of one meaning (a relation declared alike in two files) are one; of several, ambiguous.
+  // Several declarations of one meaning (a relation declared alike in two files) are one; so are the names one
+  // declaration makes in two namespaces (a Person is an entity and a person: OR-7445); of several, ambiguous.
   private static one(found: SymbolDeclaration[]): SymbolBinding {
     const meanings = new Set(found.map(d => `${d.namespace}\u0000${d.meaning ?? ''}`));
-    return meanings.size === 1 ? { status: 'bound', to: found[0]! } : { status: 'ambiguous', candidates: found };
+    const sites = new Set(found.map(d => d.span ? `${d.file}\u0000${d.span.at}` : `${d.file}\u0000${d.id}`));
+    return meanings.size === 1 || sites.size === 1 ? { status: 'bound', to: found[0]! }
+      : { status: 'ambiguous', candidates: found };
   }
   private import(unit: string, name: string, stack: string[]): SymbolDeclaration {
     const saved = this.imports.get(unit)?.get(name);

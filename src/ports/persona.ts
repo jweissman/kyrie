@@ -30,9 +30,13 @@ export class Persona {
   }
   // Every word in its order: the quarters' in turn.
   static get order(): string[] { return this.quarters.flatMap(q => this.of.quarters[q]); }
-  // The values a `person` drawn says (its persona's values), packed as the record keeps them.
-  static pack(drawn: Record<string, DeemValue>): string {
-    const values = (drawn.persona as Record<string, DeemValue> | undefined)?.values as Record<string, DeemValue>;
+  // The values a `person` drawn says (its persona's values), packed as the record keeps them; any word an author gave
+  // (given) in place of its draw, the draws themselves unchanged.
+  static pack(drawn: Record<string, DeemValue>, given: Record<string, number> = {}): string {
+    const unknown = Object.keys(given).filter(a => !this.order.includes(a));
+    if (unknown.length) { throw new Error(`No persona word ${unknown.join(', ')} (the words: ${this.order.join(', ')})`); }
+    const values = { ...(drawn.persona as Record<string, DeemValue> | undefined)?.values as Record<string, DeemValue>,
+      ...given };
     return this.order.map(a => {
       const v = values?.[a];
       if (typeof v !== 'number' || !Number.isSafeInteger(v) || v < 1 || v > 6) {

@@ -32,7 +32,7 @@ export class SceneLowering {
     }
   }
   private static lowered(texts: readonly SceneText[], phrases: MercyPhrases): SceneLowered {
-    const files = texts.map(t => SceneScript.read(t.text, t.file)), names = SceneNames.of(files);
+    const files = this.joined(texts.map(t => SceneScript.read(t.text, t.file))), names = SceneNames.of(files);
     const { open, done } = this.flags(files), seams: Seam[] = [], declared = new Map<string, string>();
     const origins: SceneLowered['origins'] = {};
     const counts: SceneCounts = { files: files.length, lines: texts.reduce((n, t) => n + t.text.trimEnd().split('\n').length, 0),
@@ -56,6 +56,16 @@ export class SceneLowering {
     });
     this.linked(files);
     return { modules, seams, counts, origins };
+  }
+  // A person's own file (.persona) joins the module its folder's scripts are (their id and title), unless it names one.
+  private static joined(files: SceneFile[]): SceneFile[] {
+    const host = files.find(f => !f.persona);
+    return files.map(f => {
+      if (!f.persona || f.front.id) { return f; }
+      if (!host) { throw new Error(`${f.file}:1: a persona with no script beside it names its module (module: <id>)`); }
+      const id = host.front.module ?? host.front.id, title = f.front.title ?? host.front.title;
+      return { ...f, front: { ...id ? { id } : {}, ...title ? { title } : {} } };
+    });
   }
   // World Kyr in place, as written, from its line on.
   private static fenced(b: Beat, at: PageWhere & { counts: SceneCounts }): void {

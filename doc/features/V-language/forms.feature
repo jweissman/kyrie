@@ -861,3 +861,68 @@ Feature: Authoring forms and their lint
     How: a measure of a thing (thin of leg) or an ordered sequence a Deem table fills, read and written by index or by
       every; the numbered families converted by codemod, proved by the corpus digest and their adventures' specs
     When: the language lane, filed 2 Dec
+
+  @OR-7445 @P1 @requirement
+  Scenario: A person with much to say is written in one file, and every name it writes binds or is said at its line
+    Wanted: A person with much to say is written in one file (.persona), lowered to the Person, Topics and Actions a
+      script writes, every name it writes bound to one identity or an error at its line | the owner, 4 December: "spike
+      into a '.persona' script form for a companion/npc with lots of dialogue and scenes to make it easier to include
+      them"; the opening of the script lift (doc/design/persona-form.md)
+    Status: closed (4 Dec, persona-form-1204): Scene.ohm's persona rule reads the file into the script it stands for
+      (PersonaScript: front matter a PERSON page at the line of person:, each key a part at its own line, a page with
+      neither with nor at is with them); SceneLowering lowers it with the module's scripts; PersonaBinding binds its
+      references on the symbol table and bin/kyrie lint says each unbound one at its line and column (script bind).
+      Kyr's Person takes `Persona wit 6, demeanor 2.`, kept over the draw on the creature. Ysmay Dreel moved from
+      leaven's folk.scene to ysmay.persona: 188 of leaven's 189 declarations the same, the kept traces unchanged
+    Spec: packages/kyr-lang/test/persona-form.test.ts
+    In: a person's own file
+    Test: binds every name it writes, and says the one that binds to nothing at its line and column
+
+  @OR-7446 @P3 @requirement
+  Scenario: A Person cannot say its standing, so a persona cannot either
+    Wanted: A Person cannot say its standing (commoner, aristocrat, prince), so a persona's `standing:` is refused at its
+      line | the persona form, 4 December (doc/design/persona-form.md)
+    Status: open (4 Dec)
+    How: a `Standing <id>.` part of a Person, bound against data/standing/standings.json and carried by the cast to the
+      creature's context as a life's standing is; then PersonaScript reads `standing:` as that part
+    When: the language lane, filed 4 Dec
+
+  @OR-7447 @P2 @requirement
+  Scenario: The people with the most to say are still written across several files
+    Wanted: The people with the most to say are still written across several files; each moved to a .persona with the
+      world unchanged | the persona form, 4 December (doc/design/persona-form.md)
+    Status: open (4 Dec)
+    How: in order: leaven's Avert Maugh and Holin Odiot; glassfall's Nim Sark, Dame Isaut Pyrrh and Ruel Kettle;
+      latethunder's Gert, Evert and Hawin; candlewing's Ennor Tillet once her movement leaves its fenced block; then
+      each lifted adventure's people, the Lull's Wenna first. Each move proved as Ysmay's was: the lowered declarations
+      compared, the adventure's specs and the kept traces passing without a re-pin
+    When: the language lane, filed 4 Dec
+
+  @OR-7448 @P2 @requirement
+  Scenario: A scene script passes a place, relation or discovery that binds to nothing
+    Wanted: A scene script passes a place, relation or discovery that binds to nothing: of four names planted unbound
+      in leaven's folk.scene, the script lint said only the speaker | the persona form, 4 December
+    Status: open (4 Dec)
+    How: PersonaLint's binding (the module's files and the shared rules in one symbol table, each unbound reference
+      said at the script's line) run on every scripted folder, not only one with a persona; the corpus's findings
+      mended or held by a ratchet that only falls
+    When: the language lane, filed 4 Dec
+
+  @OR-7449 @P2 @direction
+  Scenario: A script's page does not say where play goes when it is done
+    Wanted: A script's page does not say where play goes when it is done: `-> page`, `-> next`, `-> back` and
+      `-> roll [Table]`, each an ordinary Kyr transition and each link bound | the owner, 3 December
+      (doc/design/direction-2026-12-03-scene-flow.md)
+    Status: open (4 Dec)
+    How: as the scene-flow design orders it: endings with `-> back` the migration default and a ratchet on pages
+      without one, then markdown tables for transitions
+    When: the language lane, after OR-7448, filed 4 Dec
+
+  @OR-7450 @P2 @direction
+  Scenario: A script's phrases read words by pattern, not by the type of what fills them
+    Wanted: A script's phrases read words by pattern, not by the type of what fills them, so two phrases can read the
+      same words (test/small/phrase-collisions holds thirty such sites) | an external review, 3 December
+    Status: open (4 Dec)
+    How: a phrase's holes typed by what they bind to on the symbol table, the reading the one whose holes bind; the
+      collisions' ratchet then falls to none
+    When: the language lane, filed 4 Dec

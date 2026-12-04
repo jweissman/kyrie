@@ -170,6 +170,8 @@ export interface Person { role?: string; roles?: { role: string; when: Predicate
   variations?: string[];
   // Seen only by a viewer for whom this holds (?viewer is whoever is looking).
   seen?: Predicate;
+  // The persona words the author gives them, each graded 1 to 6 (Persona wit 6.): the person template draws the rest.
+  persona?: Record<string, number>;
   offers?: { kind: string; text: string; fee: number }[]; sells?: { what: string; fee: number; stock: number }[];
   // What the person will pay for each kind of thing brought to them.
   buys?: { what: string; fee: number }[] }

@@ -11,11 +11,12 @@ import { MercyPhrases } from 'kyr-lang';
 // Held, by the pair of phrases, only ever to fall: a new phrase that reads words another reads already fails here,
 // naming the line, before a script changes meaning unseen. The first readings (3 December): 30 sites, placed / here 16
 // (both "at"), stateOf / placed 8, gold / given 5, moves / state 1. Typed phrases (the language's next step) end them.
+// A person's own file (.persona, OR-7445) is a script, its acts read alike.
 const held: Record<string, number> = { 'placed / here': 16, 'stateOf / placed': 8, 'gold / given': 5, 'moves / state': 1 };
 const library = MercyPhrases.library(readFileSync('data/rules/scene.mercy', 'utf8'), 'data/rules/scene.mercy');
 const catchAll = new Set(['flag', 'flagged']);
 const collisions = new Map<string, string[]>();
-for (const file of [...new Glob('data/adventures/**/*.scene').scanSync('.')].sort()) {
+for (const file of [...new Glob('data/adventures/**/*.{scene,persona}').scanSync('.')].sort()) {
   for (const [i, line] of readFileSync(file, 'utf8').split('\n').entries()) {
     for (const m of line.matchAll(/\(([^()]+)\)|\[(if|unless) ([^\]]+)\]/g)) {
       const text = m[1] ?? m[3]!, guard = m[3] !== undefined;

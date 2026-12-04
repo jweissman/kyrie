@@ -7,6 +7,7 @@ import { SpeechMeasure } from '../presentation/speech-measure';
 import { SpeechProse } from '../presentation/speech-prose';
 import { Sentences } from '../presentation/sentences';
 import type { Finding } from './kyr-lint';
+import { PersonaLint } from './persona-lint';
 import { SceneTexts } from './scene-texts';
 
 // A scene script read as its author wrote it (OR-5635): each fault said at the script's own line and column
@@ -41,11 +42,14 @@ export class SceneLint {
       try { ModuleParser.parseWithin(context, readFileSync(join(dir, kyr), 'utf8')); } catch { /* the Kyr lint's */ }
     }
     try {
-      return SceneLowering.lower(texts, SceneTexts.phrases(this.root)).modules.flatMap(m => {
+      const lowered = SceneLowering.lower(texts, SceneTexts.phrases(this.root)).modules;
+      const compiled = lowered.flatMap(m => {
         try { ModuleParser.parseWithin(context, m.kyr); return []; } catch (e) {
           return [this.error('compile', m.file, (e as Error).message)];
         }
       });
+      // A person's own file binds every name it writes, or says where it does not (OR-7445).
+      return [...compiled, ...compiled.length ? [] : PersonaLint.findings(lowered, texts, context)];
     } catch (e) { return [this.error('lower', files[0]!, (e as Error).message)]; }
   }
   // A file of the game's own named from its root, wherever the command is run; any other as given.
