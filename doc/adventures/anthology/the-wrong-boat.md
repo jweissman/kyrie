@@ -61,7 +61,7 @@ The pursuit, timetable, fares, checks and existing escapes stay. Three local con
 
 The intimate cost is not a coin price. Publishing protects an object while changing what it means to its owner. Keeping it private leaves the old payment, escort, evasion and force routes available. This episode needs no Empty Seat state or other campaign installed.
 
-The focused proof is [corpus-aftercare.test.ts](../../../test/small/corpus-aftercare.test.ts): actual authored fragments on shared rules, including a hidden route, a guard before and after performance, restored memory and the distinct aftermath. Full pursuit walks and rendered-page acceptance remain separate; the new proof does not rerun them.
+The focused proof is [corpus-aftercare.test.ts](../../../test/corpus-aftercare.test.ts): actual authored fragments on shared rules, including a hidden route, a guard before and after performance, restored memory and the distinct aftermath. Full pursuit walks and rendered-page acceptance remain separate; the new proof does not rerun them.
 
 ## Faces
 

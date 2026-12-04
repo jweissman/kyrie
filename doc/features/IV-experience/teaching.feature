@@ -10,7 +10,7 @@ Feature: What an act would teach
     Test: is blue where the company would know something after it, and what it said is what is learned
 
   Scenario: is typed by what it teaches, and drawn so among the replies
-    Spec: test/teaches-marked.test.ts
+    Spec: test/small/teaches-marked.test.ts
     In: what someone would tell
     Test: is typed by what it teaches, and drawn so among the replies
 

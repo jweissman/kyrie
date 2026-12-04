@@ -52,7 +52,7 @@ not an unused sympathy flag. She admits fear while accepting help, with a joke
 about Ansel's courtesy. The scar stays. Care neither changes the world's death law
 nor calls off the Testing, and it cannot be repeated to farm trust.
 
-[The focused proof](../../../test/small/corpus-aftercare.test.ts) spends a real
+[The focused proof](../../../test/corpus-aftercare.test.ts) spends a real
 bandage, reaches the existing conversation and restores the one-time memory.
 This mitigates the review's underdeveloped fear through conduct rather than
 another explanation. It does not repair every uneven middle day or replace

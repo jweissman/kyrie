@@ -227,7 +227,7 @@
     "test/talk-focus": "talk",
     "test/lens-rows-valid": "page-ui",
     "test/marks-kept": "atlas",
-    "test/teaches-marked": "atlas"
+    "test/small/teaches-marked": "atlas"
    }
   },
   {

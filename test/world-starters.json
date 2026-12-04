@@ -1,0 +1,4 @@
+{
+  "about": "The spec files that start a whole world (a drawn country, an authored campaign of data/, the golden walk, a life begun through the page's engine), counted by scripts/world-starters.ts and held to fall by test/small/world-starters.test.ts (OR-7494; the owner, 4 December: \"why so many tests would need the full power of the campaign\"). Lower it with the count when a spec moves down to a fragment; never raise it: a new behaviour is proved on a fragment (test/support/tiny.ts) or in its package.",
+  "count": 721
+}

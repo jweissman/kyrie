@@ -44,7 +44,7 @@ wedding ribbon was lost. Native template selection supplies variation, and the
 existing generation binds the lead to a real site. This is a small repair-and-
 discovery situation, not yet the Eel Bell's full two-quality craft-trial kit.
 
-The cheap proof is [corpus-aftercare.test.ts](../../../test/small/corpus-aftercare.test.ts).
+The cheap proof is [corpus-aftercare.test.ts](../../../test/corpus-aftercare.test.ts).
 The large decompositions, Scarth Holm's reusable isolation template, fuller
 dungeon ecology and Eel Bell placement remain separate work. AU-60 still needs
 its golden-walk migration; this pass does not silently place the Eel Bell or
