@@ -27,6 +27,9 @@ for i in $(seq 1 80); do
     esac; done
     reg=$(echo "$files" | grep -E "open-register.md|bugs.md|\.feature$|registers-migration.json|features.json|register-kinds.json|test/timings.json")
     [ -z "$reg" ] || python3 "$L/resolve-register.py" $reg || { git rebase --abort; exit 2; }
+    if echo "$files" | grep -qx doc/architecture/features.json; then
+      bun scripts/features-format.ts --write || { git rebase --abort; exit 2; }
+    fi
     bun scripts/feature-map.ts --write > /dev/null 2>&1
     [ -z "${regen:-}" ] || bun -e "import { AssetCatalog } from './src/cli/asset-catalog'; await AssetCatalog.write(process.cwd());"
     [ -z "${features:-}" ] || bun scripts/features.ts census --write > /dev/null 2>&1

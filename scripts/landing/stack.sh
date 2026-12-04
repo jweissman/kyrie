@@ -15,6 +15,9 @@ for c in "$@"; do
   other=$(echo "$files" | grep -vE "open-register.md|bugs.md|\.feature$|registers-migration.json|feature-census.json|features.json|register-kinds.json|test/timings.json|feature-map.md|feature-map.json|bundles.generated.json|mission-22/planning.json")
   [ -n "$other" ] && { echo "STOP at $c: $other"; exit 2; }
   [ -z "$reg" ] || python3 "$L/resolve-register.py" $reg || { echo "STOP register at $c"; exit 2; }
+  if echo "$files" | grep -qx doc/architecture/features.json; then
+    bun scripts/features-format.ts --write || { echo "STOP feature format at $c"; exit 2; }
+  fi
   echo "$files" | grep -q planning.json && python3 "$L/planning-merge.py"
   echo "$files" | grep -qx doc/architecture/feature-map.json && python3 "$L/feature-map-merge.py"
   echo "$files" | grep -qx doc/architecture/feature-census.json && git checkout --theirs doc/architecture/feature-census.json \
