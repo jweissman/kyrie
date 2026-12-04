@@ -16,7 +16,7 @@ const herbwife = `
   Goal false.`;
 describe('a healer\'s price', () => {
   it('is in the words of asking for it', async () => {
-    const t = await Tiny.start(herbwife);
+    const t = await Tiny.start(herbwife, { horizon: ['belongings', 'services'] });
     const asked = PlayerView.choices(t.campaign).map(r => r.choice.name).filter(n => /stitching/.test(n));
     expect(asked).toEqual(['Ask Ruth Coll for stitching and a poultice, 2 coin']);
   });
