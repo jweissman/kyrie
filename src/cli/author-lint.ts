@@ -6,6 +6,7 @@ import { CampaignLint } from './campaign-lint';
 import { ModuleWriter, type Change, type Module, type Predicate, Situations, Consequence } from 'kyr-lang';
 import { LintSource } from './lint-source';
 import { CampaignTick } from '../campaign/campaign-tick';
+import { CompanionAudit } from './companion-audit';
 
 // What an author would want to know of a campaign and is not told by its play (the Grand Tour's friction X06, X15 and
 // X17): a tame one's own greeting said on arrival, a first place with nothing said of it, a module that gives the
@@ -18,7 +19,7 @@ export class AuthorLint {
     this.goods(lint); this.unbound(lint); this.scenery(lint); this.untried(lint); this.latched(lint);
     this.nearWay(lint); this.unheard(lint); this.untied(lint); this.neverThere(lint); this.unpaid(lint);
     this.everywhere(lint); this.situations(lint);
-    this.inert(lint);
+    this.inert(lint); CompanionAudit.run(lint);
     if (lint.module.entities.some(e => e.type === 'ending')) { this.opening(lint); this.growth(lint); }
   }
   // A Situation with no turn, no core, or an incident nothing can resolve (AU-55's first check, see Situations.lint).
