@@ -1,0 +1,21 @@
+// Moved from test/reach-liberty-of-the-ice.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module ice_reach "The Liberty of the Ice, under the count" {
+  Spec cellar_coin "the loose brick behind the Starling cellar shelf gives up the count's coin" seed "reach-ice" {
+    Put party at starling_cellar.
+    Play "Lift the loose brick behind the Starling cellar shelf".
+    Expect iceCoinFound(party).
+  }
+
+  Spec pellow_read "the war brings Pellow to the Exchange floor, and his second wool ledger is read before the Court"
+    seed "reach-ice-war" {
+    Given befell(ash_count_begun).
+    Put party at exchange_floor.
+    Play "=+1".
+    Expect at(ice_pellow, exchange_floor).
+    Expect at(ice_pellow_guards, exchange_floor).
+    Put party at counting_house.
+    Play "Search Pellow's counting-house for the second wool ledger", "Show Master Harker Pellow's second wool ledger".
+    Expect befell(councillor_broken).
+  }
+}

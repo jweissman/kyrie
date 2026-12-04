@@ -1,0 +1,20 @@
+// Moved from test/reach-hessel.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module hessel_reach "Hessel, under the count" {
+  Spec lovers_coin "the loose stone behind the Sham Castle gives up a lovers' coin" seed "reach-hessel-coin" {
+    Put party at sham_castle.
+    Play "=+1", "Ease the loose stone behind the Sham Castle".
+    Expect hsCoinFound(party).
+    Expect holding(party, count_coin).
+  }
+
+  Spec banns_turn "Mr Pyne's banns read through the Ash's count turn the press aside" seed "reach-hessel-ash" {
+    Given befell(ash_count_begun).
+    Put party at vestry.
+    Play "=+1".
+    Expect at(hs_reader, vestry).
+    Play "Ask Mr Pyne to read the banns through the Ash's count".
+    Expect hsPyneHolds(party).
+    Expect not at(hs_reader, vestry).
+  }
+}

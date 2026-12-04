@@ -1,0 +1,21 @@
+// Quittance under the count (the Ash count, OR-7495: moved from test/reach-quittance.test.ts, a whole spec file on the
+// push lane, into the adventure's own). The company set down in the Old Exchange's arcade, the war given where it says.
+Module quittance_reach "Quittance, under the count" {
+  Spec queue_coin "the loose queue-stone in the Old Exchange gives up the count's coin" seed "reach-quittance" {
+    Put party at cellar_arcade.
+    Play "Turn the loose queue-stone in the Old Exchange".
+    Expect quCoinFound(party).
+    Expect holding(party, count_coin).
+  }
+
+  Spec quorn_read_out "the war brings Quorn and her fence to the arcade, and Tench reads her out by the Exchange's first roll"
+    seed "reach-quittance" {
+    Given befell(ash_count_begun).
+    Put party at cellar_arcade.
+    Play "=+1".
+    Expect at(qu_mother, cellar_arcade).
+    Expect at(qu_fence, cellar_arcade).
+    Play "Search the coal ledger for the Exchange's first roll", "Show Tench the Exchange's first roll".
+    Expect befell(quorn_broken).
+  }
+}

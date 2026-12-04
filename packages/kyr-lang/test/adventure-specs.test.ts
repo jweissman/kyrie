@@ -68,3 +68,15 @@ describe('an adventure\'s opening and its later claims, read', () => {
       expect.objectContaining({ kind: 'holds', written: 'count(at(bg_girl, ?place)) == 0' })]);
   });
 });
+
+// What the old specs set by hand before they played (OR-7495: Placed.at, j.assert, j.give): a fact given, someone put
+// somewhere, a thing handed over, so that a spec of a room's contents moves into its adventure.
+describe('an adventure\'s spec, given its ground', () => {
+  const m = ModuleParser.parse(`Module x_specs "x" {
+    Spec ground "set down by hand" seed s { Given befell(ash). Put party at yard. Give crown to party. Expect at(party, yard). }
+  }`);
+  it('reads Given, Put and Give into their own statements', () => {
+    expect(m.specs![0]!.steps.slice(0, 3)).toEqual([{ kind: 'given', name: 'befell', args: ['ash'] },
+      { kind: 'put', who: 'party', place: 'yard' }, { kind: 'give', item: 'crown', to: 'party' }]);
+  });
+});

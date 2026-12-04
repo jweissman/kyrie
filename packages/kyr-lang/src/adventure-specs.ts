@@ -21,6 +21,9 @@ export type SpecStep =
   | { kind: 'roll'; die: 'pass' | 'fail' | 'free' }
   | { kind: 'coin'; amount: number }
   | { kind: 'mark'; name: string; args: string[] }
+  | { kind: 'given'; name: string; args: string[] }
+  | { kind: 'put'; who: string; place: string }
+  | { kind: 'give'; item: string; to: string }
   | { kind: 'page' }
   | { kind: 'expect'; claim: SpecClaim };
 // A measure's bound, where a claim says one rather than its figure (Expect measure minutes >= 180 more).
@@ -51,6 +54,7 @@ export class AdventureSpecs {
     SpecMove_step: AdventureSpecs.step,
     SpecMove_walk: AdventureSpecs.walk, SpecFight: AdventureSpecs.fight, SpecRoll: AdventureSpecs.roll,
     SpecCoin: AdventureSpecs.coin, SpecMark_measure: AdventureSpecs.mark, SpecMark_page: AdventureSpecs.page,
+    SpecGiven: AdventureSpecs.given, SpecPut: AdventureSpecs.put, SpecGive: AdventureSpecs.give,
     SpecExpect: AdventureSpecs.expect, Opening: AdventureSpecs.opening,
     SpecClaim_toldsince: AdventureSpecs.toldSince, SpecClaim_untoldsince: AdventureSpecs.untoldSince,
     SpecClaim_count: AdventureSpecs.count, SpecClaim_asked: AdventureSpecs.asked,
@@ -129,6 +133,16 @@ export class AdventureSpecs {
     return { kind: 'choices', label: AdventureSpecs.ast(label) as string, count: Number(n.sourceString) };
   }
   static asked(_asked: Node, words: Node): SpecClaim { return { kind: 'asked', words: AdventureSpecs.ast(words) as string }; }
+  static given(_given: Node, call: Node, _dot: Node): SpecStep {
+    const { name, args } = AdventureSpecs.ast(call) as { name: string; args: string[] };
+    return { kind: 'given', name, args };
+  }
+  static put(_put: Node, who: Node, where: Node, _dot: Node): SpecStep {
+    return { kind: 'put', who: who.sourceString, place: where.children[1]!.sourceString };
+  }
+  static give(_give: Node, item: Node, whom: Node, _dot: Node): SpecStep {
+    return { kind: 'give', item: item.sourceString, to: whom.children[1]!.sourceString };
+  }
   static mark(_mark: Node, measured: Node, _dot: Node): SpecStep { return { kind: 'mark', ...AdventureSpecs.measured(measured) }; }
   private static measured(measured: Node): { name: string; args: string[] } {
     const call = measured.children[0]!;

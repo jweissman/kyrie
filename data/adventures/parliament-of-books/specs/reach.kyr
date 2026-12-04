@@ -1,0 +1,24 @@
+// Moved from test/reach-parliament-of-books.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module parliament_reach "Calamy, under the count" {
+  Spec binder_coin "the printer's type at the end of Gutter Lane gives up the count's coin" seed "reach-parliament" {
+    Put party at gutter_lane.
+    Play "Lift the printer's type at the end of Gutter Lane".
+    Expect pbCoinFound(party).
+    Expect holding(party, count_coin).
+  }
+
+  Spec mott_overturns "the war brings Fell to the chamber, and Mott overturns his table by the suppressed first one"
+    seed "reach-parliament" {
+    Given befell(ash_count_begun).
+    Put party at chamber.
+    Play "=+1".
+    Expect at(pb_fell, chamber).
+    Expect at(pb_readers, chamber).
+    Put party at hall_floor.
+    Play "for the suppressed first table".
+    Put party at chamber.
+    Play "Show Warden Mott the suppressed first table".
+    Expect befell(heretic_broken).
+  }
+}

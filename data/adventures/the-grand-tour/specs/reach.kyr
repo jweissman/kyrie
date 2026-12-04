@@ -1,0 +1,20 @@
+// Moved from test/reach-the-grand-tour.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module tour_reach "The Grand Tour, under the count" {
+  Spec harbour_coin "the new nail on the Harbourmaster's ledger shelf gives up the count's coin" seed "reach-tour" {
+    Put party at pumphrey_office.
+    Play "Lift the new nail from the Harbourmaster's ledger shelf".
+    Expect tourCoinFound(party).
+  }
+
+  Spec false_tide "the war brings the Blue Cords to Pumphrey's office, and the false tide mark exposes them"
+    seed "reach-tour-war" {
+    Given befell(ash_count_begun).
+    Put party at pumphrey_office.
+    Play "=+1".
+    Expect at(tour_spymaster, pumphrey_office).
+    Expect at(tour_couriers, pumphrey_office).
+    Play "Compare the two tide marks in Pumphrey's ledger", "Show Pumphrey the false tide mark".
+    Expect befell(spymaster_broken).
+  }
+}

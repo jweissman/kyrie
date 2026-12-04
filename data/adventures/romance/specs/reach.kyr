@@ -1,0 +1,42 @@
+// Moved from test/reach-romance.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs.
+// The company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module romance_reach "The Rose of Orlane, under the count" {
+  Spec hoard_coin "a First Count coin in the hoard is offered only once the dragon is dead" seed "reach-romance-coin" {
+    Put party at tower.
+    Play "=+1".
+    Expect no choice "Pick the green disc out of the pilgrim coin".
+    Given dead(avarrax).
+    Play "Pick the green disc out of the pilgrim coin".
+    Expect holding(party, count_coin).
+  }
+
+  Spec bell_home "the bell brought home brings Orlane down to stand on the bridge, and the armourers go"
+    seed "reach-romance-bell" {
+    Given befell(ash_count_begun).
+    Put party at bridge.
+    Play "=+1".
+    Expect at(rl_sergeant, bridge).
+    Put party at rose_road.
+    Given bellReturned(party).
+    Play "=+1".
+    Expect rlBridgeKept(party).
+    Expect not at(rl_sergeant, bridge).
+  }
+
+  Spec crown_buys "the dragon's crown buys the rest of the swords" seed "reach-romance-crown" {
+    Given befell(ash_count_begun).
+    Put party at bridge.
+    Play "=+1".
+    Expect at(rl_sergeant, bridge).
+    Give briar_crown to party.
+    Play "Offer Galt the briar crown".
+    Expect rlBridgeKept(party).
+    Expect not holding(party, briar_crown).
+  }
+
+  Spec sword_given "Maelin works a sword loose for a company sworn to the Ri" seed "reach-romance-ri" {
+    Given befell(company_sworn_ri).
+    Play "=+1", "Tell Maelin the company is sworn to the Rì".
+    Expect rlSwordGiven(party).
+  }
+}

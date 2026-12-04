@@ -1,0 +1,22 @@
+// Moved from test/reach-half-the-hive.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module hive_reach "Half the Hive, under the count" {
+  Spec swarm_coin "the wax seal in the Gallowtree's hollow gives up the count's coin" seed "reach-hive-coin" {
+    Put party at gallow_hollow.
+    Play "=+1", "Lift the wax seal in the Gallowtree's hollow".
+    Expect hhCoinFound(party).
+    Expect holding(party, count_coin).
+  }
+
+  Spec drewes_way "the Drewes, paid, hide the company past the Ash tithe" seed "reach-hive-ash" {
+    Given befell(ash_count_begun).
+    Put party at leavers_yard.
+    Play "=+1".
+    Expect at(hh_factor, leavers_yard).
+    Play "Pay the Drewes what the candles are worth, six coin".
+    Expect drewesPaid(party).
+    Play "Ask the Drewes to hide you among the candle-moulds".
+    Expect hhSheltered(party).
+    Expect not at(hh_factor, leavers_yard).
+  }
+}

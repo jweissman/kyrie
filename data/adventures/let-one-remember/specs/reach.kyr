@@ -1,0 +1,24 @@
+// Moved from test/reach-let-one-remember.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module corrow_reach "Corrow, under the count" {
+  Spec chain_coin "the old bolt in the hoist-house beam gives up the count's coin" seed "reach-corrow" {
+    Put party at hoist_house.
+    Play "Ease the old bolt out of the hoist-house beam".
+    Expect lrCoinFound(party).
+    Expect holding(party, count_coin).
+  }
+
+  Spec hooks_refused "the war brings Brann to the Chain, and the charge-holders refuse her hooks by its first survey"
+    seed "reach-corrow" {
+    Given befell(ash_count_begun).
+    Put party at chain.
+    Play "=+1".
+    Expect at(lr_engineer, chain).
+    Expect at(lr_riggers, chain).
+    Put party at hoist_house.
+    Play "Search the hoist-house for the Chain's first survey".
+    Put party at chain.
+    Play "Show the charge-holders the Chain's first survey".
+    Expect befell(engineer_broken).
+  }
+}

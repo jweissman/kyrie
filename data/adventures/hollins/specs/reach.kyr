@@ -1,0 +1,21 @@
+// Moved from test/reach-hollins.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module hollins_reach "Hollins, under the count" {
+  Spec stone_coin "the Waiting Stone's bent hand hides the count's coin" seed "reach-hollins-coin" {
+    Put party at waiting_stone.
+    Play "=+1", "Feel under the Waiting Stone's bent hand".
+    Expect hlCoinFound(party).
+    Expect holding(party, count_coin).
+  }
+
+  Spec jory_diverts "Jory's knowledge sends the Ash scouts to the empty traps" seed "reach-hollins-ash" {
+    Given befell(ash_count_begun).
+    Put party at mat_tap.
+    Play "=+1".
+    Expect at(hl_scout, mat_tap).
+    Play "Ask Jory Mudge about the house", "Ask Jory Mudge why Bootscrape is not glad",
+      "Ask Jory Mudge to send the scouts to the empty traps".
+    Expect hlJoryDiversion(party).
+    Expect not at(hl_scout, mat_tap).
+  }
+}
