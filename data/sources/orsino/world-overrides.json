@@ -1,0 +1,13 @@
+{
+ "about": "Preserve the world table's recorded wonder and shop stock while the current catalog and translator differ; revisit each adaptation deliberately.",
+ "wonders": {
+  "mystic_conduit": {"name":"mystic conduit","text":"a conduit that channels mystical energies from other planes of existence","omits":{"learn":"The ability plane_shift is not one Kyr has."},"source":"wonder:mystic_conduit"}
+ },
+ "shops": {
+  "apothecary": {"remove":["foxglove"]},
+  "emporium": {"remove":["oil_flask","foxglove"]},
+  "herbs": {"remove":["foxglove"]},
+    "magic_items": {"remove":["oil_flask","foxglove"],"after":[["helm_of_intellect","ironglass_dagger",150]]},
+  "variety": {"remove":["oil_flask"],"after":[["wand_of_cure_minor_wounds","ironglass_dagger",150]]}
+ }
+}

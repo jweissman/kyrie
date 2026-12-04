@@ -9,6 +9,7 @@ out
 /doc/lookbook/specimens.html
 /doc/lookbook/frame-census.json
 /data/generation/tables/stones.generated.json
+/data/generation/scenes/orsino-world.json
 /src/canon/perks.read.generated.json
 /data/catalog/orsino/abilities.json
 /data/catalog/orsino/backgrounds.json
