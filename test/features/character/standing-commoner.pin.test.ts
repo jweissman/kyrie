@@ -57,7 +57,9 @@ describe('Character › The commoner lives in the engine', () => {
       expect(holds('weary', 'party')).toBe(true);
       expect(labels().some(l => /^Split wood/.test(l))).toBe(false);
       await act('^To the landing'); await act('^To the shrine');
-      await act('^Take .*pallet');
+      // Weary, as at night, the shrine's keeper is led for the bed, the row doing it and saying so
+      // ("Talk to Samwise — take a pallet…": TB-01, CL-45; OR-7534).
+      await act('^(Talk to Samwise — )?Take .*pallet');
       expect(holds('weary', 'party')).toBe(false);
       await act('^To the landing');
     }
