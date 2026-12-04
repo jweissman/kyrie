@@ -75,8 +75,7 @@ export class StatsCounts {
       this.listed('Wrong-way layer edges', 'doc/architecture/mission-22/layers-baseline.json', 'edges', 'kinds'),
       this.listed('Edges in folder cycles', 'doc/architecture/mission-22/cycles-baseline.json', 'edges'),
       this.summed('Canon reads outside the setting', 'doc/architecture/mission-22-beta/canon-reads.json', 'counts'),
-      this.summed('  by the port each should come through', 'doc/architecture/mission-22-beta/canon-ports.json', 'counts',
-        true),
+      this.ledger('  by the port each should come through', 'canon-ports'),
       this.listed('Focus parity divergences', 'doc/architecture/mission-22-beta/focus-parity-baseline.json', 'apart'),
       this.listed('Offer parity divergences', 'doc/architecture/mission-22/offer-parity-baseline.json', 'divergences'),
       this.listed('Closure-lint findings', 'doc/architecture/mission-22/closure-lint-baseline.json', 'findings', 'kinds'),
@@ -99,6 +98,14 @@ export class StatsCounts {
     if (!by) { return null; }
     return { label, value: Object.values(by).reduce((n, x) => n + x, 0), unit: '', at: Recorded.day(path), source: path,
       note: this.parts(by, all ? 8 : 3) };
+  }
+  private static ledger(label: string, prefix: string): StatLine | null {
+    const path = 'ratchets.json', rows = Recorded.json<Record<string, { value: number }>>(path);
+    if (!rows) { return null; }
+    const by = Object.fromEntries(Object.entries(rows).filter(([key]) => key.startsWith(`${prefix}.`))
+      .map(([key, entry]) => [key.slice(prefix.length + 1), entry.value]));
+    return { label, value: Object.values(by).reduce((sum, value) => sum + value, 0), unit: '',
+      at: Recorded.day(path), source: path, note: this.parts(by, 8) };
   }
   private static parts(by: Record<string, number>, n = 3): string {
     return Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => `${k} ${v}`).join(', ');

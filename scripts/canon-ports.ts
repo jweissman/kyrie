@@ -3,16 +3,16 @@
 // doc/architecture/mission-22-beta/canon-ports.md): the runtime and the player (scripts/layers.ts) reach for the
 // Westernesse canon where they should be given a domain. Each of Canon's members is classed under one of the three
 // ports the design names, or as the fantasy rules' own (creatures, materials, coins, wonders: later groups), and each
-// port's count may only fall (test/small/canon-ports, against doc/architecture/mission-22-beta/canon-ports.json). A
+// port's count may only fall (test/small/canon-ports, against ratchets.json). A
 // member no class names is counted as unclassified, which holds at none: classify a new read before it lands.
 //   bun scripts/canon-ports.ts [--write]
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { Layers } from './layers';
+import { Ratchets } from './ratchets';
 
 export type Port = 'rule constants' | 'resolution' | 'character ontology' | 'fantasy rules' | 'unclassified';
 export class CanonPorts {
-  static readonly file = 'doc/architecture/mission-22-beta/canon-ports.json';
   static readonly ports: Record<Exclude<Port, 'unclassified'>, readonly string[]> = {
     // The numbers and named ids the mechanics turn on (src/ports/rule-constants.ts).
     'rule constants': ['rules'],
@@ -67,9 +67,7 @@ export class CanonPorts {
     }
     console.log(`${Object.values(counts).reduce((a, b) => a + b, 0)} in all`);
     if (args.includes('--write')) {
-      writeFileSync(this.file, `${JSON.stringify({ about: 'The generic layers\' direct Canon reads, by the port each '
-        + 'is meant to come through (scripts/canon-ports.ts; doc/architecture/mission-22-beta/canon-ports.md); each '
-        + 'may only fall (test/small/canon-ports).', counts }, null, 1)}\n`);
+      Ratchets.update(Ratchets.falling('canon-ports', counts));
     }
     return 0;
   }

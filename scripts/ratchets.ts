@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { SpecHorizons } from './spec-horizons';
 import { RatchetMerge, type RatchetLedger } from './ratchet-merge';
 import { WorldStarters } from './world-starters';
+import { CanonPorts } from './canon-ports';
 
 export class Ratchets {
   static read(file: string): RatchetLedger { return JSON.parse(readFileSync(file, 'utf8')) as RatchetLedger; }
@@ -15,6 +16,18 @@ export class Ratchets {
     const rows = Object.entries(ledger).sort(([first], [second]) => first.localeCompare(second));
     writeFileSync(file, `{\n${rows.map(([key, value]) => `  ${JSON.stringify(key)}: ${JSON.stringify(value)}`).join(',\n')}\n}\n`);
   }
+  static group(prefix: string): Record<string, number> {
+    return Object.fromEntries(Object.entries(this.read('ratchets.json')).filter(([key]) => key.startsWith(`${prefix}.`))
+      .map(([key, entry]) => [key.slice(prefix.length + 1), entry.value]));
+  }
+  static update(measurements: RatchetLedger): void {
+    const file = 'ratchets.json', kept = this.read(file);
+    this.write(file, RatchetMerge.merge(kept, kept, { ...kept, ...measurements }));
+  }
+  static falling(prefix: string, counts: Record<string, number>): RatchetLedger {
+    return Object.fromEntries(Object.entries(counts).map(([key, value]) =>
+      [`${prefix}.${key}`, { direction: 'min', value }]));
+  }
 }
 
 if (import.meta.main) {
@@ -23,13 +36,13 @@ if (import.meta.main) {
     const [base, ours, theirs] = args as [string, string, string];
     Ratchets.write(ours, RatchetMerge.merge(Ratchets.read(base), Ratchets.read(ours), Ratchets.read(theirs)));
   } else if (command === 'update' && args.length === 0) {
-    const file = 'ratchets.json', kept = Ratchets.read(file), counts = SpecHorizons.census();
-    const measured = { ...kept,
+    const counts = SpecHorizons.census();
+    const measured: RatchetLedger = { ...Ratchets.falling('canon-ports', CanonPorts.count()),
       'spec-horizons.horizon': { direction: 'max' as const, value: counts.horizon },
       'spec-horizons.rules': { direction: 'min' as const, value: counts.rules },
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
       'world-starters': { direction: 'min' as const, value: WorldStarters.list().length } };
-    Ratchets.write(file, RatchetMerge.merge(kept, kept, measured));
+    Ratchets.update(measured);
   } else {
     throw new Error('Usage: bun scripts/ratchets.ts merge <base> <ours> <theirs> | update');
   }

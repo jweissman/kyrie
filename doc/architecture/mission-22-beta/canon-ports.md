@@ -18,7 +18,7 @@ blocker's two rulings:
 `bun scripts/canon-ports.ts` counts every `Canon.` read in the generic layers. These are the runtime and the player of
 scripts/layers.ts: campaign, rules, ports and the engine's root files; session, presentation, ui, frame, narrative
 and creation. Each read is classed by the member it names. `test/small/canon-ports` holds each class's count, kept in
-[canon-ports.json](canon-ports.json), to fall. It also fails on a read of a member no class names, so a new member is
+[ratchets.json](../../../ratchets.json), to fall. It also fails on a read of a member no class names, so a new member is
 classified before it lands.
 
 | Port | Members | 28 Nov, before | After the first cut | Where |
@@ -208,5 +208,5 @@ no calling, no ancestry of the catalog's and no abilities, alternating with a We
 4. **The fantasy rules' own:** bodies and creatures, then materials, coins and wonders, by the third review's order,
    into gamma where they block neither the supported loop nor the two domains' proof.
 
-Each lands alone, writes its counts back to canon-ports.json, canon-reads.json and the layers baseline, and changes
+Each lands alone, writes its counts back to ratchets.json, canon-reads.json and the layers baseline, and changes
 nothing in play: every world and game the same, by the golden walk's traces and the census specs.

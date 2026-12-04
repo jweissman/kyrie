@@ -1,4 +1,9 @@
 {
+  "canon-ports.character ontology": {"direction":"min","value":53},
+  "canon-ports.fantasy rules": {"direction":"min","value":24},
+  "canon-ports.resolution": {"direction":"min","value":30},
+  "canon-ports.rule constants": {"direction":"min","value":1},
+  "canon-ports.unclassified": {"direction":"min","value":0},
   "spec-horizons.horizon": {"direction":"max","value":310},
   "spec-horizons.rules": {"direction":"min","value":86},
   "untimed-specs": {"direction":"min","value":120},
