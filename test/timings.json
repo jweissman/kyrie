@@ -1428,6 +1428,7 @@
     "test/features/conflict/engaged.pin.test.ts": 41885,
     "test/features/conflict/fights-cost.pin.test.ts": 43705,
     "test/features/interface/crystal-ball-back.pin.test.ts": 169,
+    "test/pendles.test.ts": 2610,
     "test/features/interface/drawer-truth.pin.test.ts": 1122,
     "test/features/interface/persistence.pin.test.ts": 1070,
     "test/features/interface/play.pin.test.ts": 947,
