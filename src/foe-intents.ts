@@ -3,6 +3,7 @@ import type { Fighter } from './model';
 import { Peril } from './peril';
 import { Telegraph } from './telegraph';
 import type { ItemCatalog } from './item-catalog';
+import { AlikeLines } from './alike-lines';
 
 type ArenaAbility = Battle['repertoire'][number];
 
@@ -42,7 +43,8 @@ export class FoeIntents {
       const together = foes.length > 1 && Peril.material(battle, target, foes);
       out.push(together ? `${line} Together they could bring ${whom} down.` : line);
     }
-    return out;
+    // Several of one kind meaning the same, said once (they are each "the banshee": OR-7456).
+    return AlikeLines.said(out);
   }
   private static one(foe: Readonly<Fighter>, ability: ArenaAbility, target: Readonly<Fighter>,
     at: { catalog: ItemCatalog; name: (f: { id: string; name: string }) => string }): string {

@@ -21,8 +21,6 @@ describe('a word that fails and starts a fight', () => {
     expect(failed).toBeGreaterThanOrEqual(0);
     expect(lines.findIndex(l => /fails the intimidation check/.test(l))).toBe(failed - 1);
     expect(lines[failed]).toEndWith('The footpads come at you!');
-    // The blows after it (a foe is said by its kind since OR-7456, so a blow told on the way, "The human hits Aud.", is
-    // not told twice in the same words: what it did to Aud is).
-    expect(lines.findIndex(l => / hits Aud\.$| misses Aud\.$|^Aud takes /.test(l))).toBeGreaterThan(failed);
+    expect(lines.findIndex(l => / hits Aud\.$| misses Aud\.$/.test(l))).toBeGreaterThan(failed);
   });
 });
