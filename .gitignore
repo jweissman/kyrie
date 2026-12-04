@@ -15,6 +15,7 @@ out
 /data/sources/orsino/inventory.json
 /doc/architecture/orsino-inventory.md
 /doc/architecture/orsino-coverage.md
+/doc/paintings/registry.md
 /src/canon/perks.read.generated.json
 /data/catalog/orsino/abilities.json
 /data/catalog/orsino/backgrounds.json

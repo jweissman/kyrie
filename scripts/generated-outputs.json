@@ -26,6 +26,7 @@
     {"path":"doc/handbook/phb.md","producer":"src/cli/handbook.ts","when":"install"},
     {"path":"doc/lookbook/frame-census.json","producer":"src/cli/lookbook.ts","when":"install"},
     {"path":"doc/lookbook/specimens.html","producer":"src/cli/lookbook.ts","when":"install"},
+   {"path":"doc/paintings/registry.md","producer":"src/cli/painting-report.ts","when":"install"},
     {"path":"scripts/performance/frame-parts.last.json","producer":"scripts/performance/frame-parts.ts","when":"on-demand"},
     {"path":"scripts/performance/reads-census.last.json","producer":"scripts/performance/reads-census.ts","when":"on-demand"},
     {"path":"scripts/quality/baseline.json","producer":"scripts/quality/baseline.ts","when":"install"},
