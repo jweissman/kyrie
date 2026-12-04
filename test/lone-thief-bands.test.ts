@@ -55,8 +55,11 @@ describe('a first-level thief alone against the bands away from a town', () => {
       .toEqual(leaders.map(b => [b.id, 'lets be']));
   }, 60000);
   it('wins what the reckoning calls fair or slight', () => {
+    // Six, where there had been eight: since a beast strikes at the SRD's rate (FixedStatBlock.natural) the reckoning
+    // reads more of the wild's beasts as hard, and every one it still calls fair or slight she wins (read 5 December:
+    // a ticking charge, two otters, a badger and two curlews, 28 to 30 of 30).
     const easy = stand.filter(b => b.said === 'fair' || b.said === 'slight');
-    expect(easy.length).toBeGreaterThanOrEqual(8);
+    expect(easy.length).toBeGreaterThanOrEqual(6);
     expect(easy.filter(b => b.won * 10 < b.trials * 8).map(b => b.name)).toEqual([]);
   });
   it('loses most fights that stand, and running saves her in many', () => {

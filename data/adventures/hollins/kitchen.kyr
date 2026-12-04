@@ -114,7 +114,9 @@ Module hollins "Behind the Wainscot" {
 
   // ── The back of the Pantry: rats, and Mrs Pyecroft's trap ──────────────────────────────────────────────────────────────
   Observe back_scene at pantry_back when true "The back of the Pantry is dark: sacks gnawed open and bled out into dunes of meal, crocks with their lids off, and the droppings of rats everywhere, each the size of a plum stone, which for a rat is what they are. The honey-crocks the Jarmen live by stand along the back wall, and something has been at the nearest one.".
-  Species pantry_rat "a pantry rat" like cave_hound temperament ambush described "A brown rat of the back pantry, fat on three hundred years of a giant's stores: as big as a terrier, yellow-toothed, red-eyed, fearless of anything its own size.".
+  // A great rat, not a cave hound: since a beast strikes at the SRD's rate (FixedStatBlock.natural) two hounds took a
+  // lone first-level warrior in 9 of 16 walks, for a job the Jarl pays three coin for (5 December).
+  Species pantry_rat "a pantry rat" like great_rat temperament ambush described "A brown rat of the back pantry, fat on three hundred years of a giant's stores: as big as a terrier, yellow-toothed, red-eyed, fearless of anything its own size.".
   Person rats "rats" at pantry_back {
     Role "brown, as big as terriers, with eyes red in the dark". Species pantry_rat. Level 1. Numbers 2. Pronouns they.
     Temperament ambush.
