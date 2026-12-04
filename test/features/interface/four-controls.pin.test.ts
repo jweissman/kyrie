@@ -23,14 +23,14 @@ const yard = `
     Change dip "Dip the pail" from dry to wet. }
   Thing bench "a bench" at yard { State bare "A bench.". State swept "A swept bench.".
     Change sweep "Sweep the bench" from bare to swept. }
-  Thing hatch "a hatch" at yard { State shut "A hatch, shut.". State open "A hatch, open.".
-    Change lift "Lift the hatch" from shut to open. }
+  Thing hatch "a hatch" at yard { State closed "A hatch, closed.". State open "A hatch, open.".
+    Change lift "Lift the hatch" from closed to open. }
   Person dog "Fly" at yard { Role "the yard dog". Species dog. Peaceable. }
   Person wat "Wat" at yard { Role "the carter". Ancestry human. Peaceable. Pronouns he. }
   Company party "You" of 1 at yard.`;
 describe('Interface › The question\'s controls', () => {
   it('holds four acts on the first page, see more and Back apart, drawn in one place by every client', async () => {
-    const t = await Tiny.start(yard);
+    const t = await Tiny.start(yard, { horizon: ['probing'] });
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const page = (n: number) => ({ ...framed, question: MenuTree.question(framed, { kind: 'place', page: n }) }) as Frame;
     const first = page(0).question!.place!, second = page(1).question!.place!;

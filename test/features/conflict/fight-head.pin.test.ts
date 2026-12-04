@@ -14,7 +14,7 @@ import { Emblems } from '../../../src/presentation/emblems';
 // fight page draws no red that is not an Atlas indicator on a row: no ember diamond, no red ground, no foe's card
 // edged or its bar filled in red.
 const fight = async (kyr: string): Promise<Frame> => {
-  const t = await Tiny.start(kyr, { party: [{ name: 'Ilse', raceId: 'human', classId: 'warrior' }] });
+  const t = await Tiny.start(kyr, { horizon: ['inhabitants'], party: [{ name: 'Ilse', raceId: 'human', classId: 'warrior' }] });
   const posts: Frame[] = [], host = new EngineHost(m => { if (m.kind === 'frame') { posts.push(m.frame); } });
   (host as unknown as { session: PlaySession }).session = t.session;
   void host.handle({ kind: 'perform', command: 'attack(t__band)' });
