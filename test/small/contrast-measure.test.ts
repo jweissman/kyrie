@@ -2,6 +2,10 @@ import { describe, expect, it } from 'bun:test';
 import { SheetContrast, type ContrastLine } from '../../scripts/contact-sheet-contrast';
 import { SheetRatchet } from '../../scripts/contact-sheet-ratchet';
 import type { SheetShot } from '../../scripts/contact-sheet-camera';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { Ratchets } from '../../scripts/ratchet-ledger';
 
 // The contact sheets' contrast of a line of text against what is behind it (UI-19): WCAG 2's ratio, a line read by the
 // worst tenth of the pixels behind it (not their median), and the text's own alpha laid over each.
@@ -31,5 +35,19 @@ describe('a place\'s head', () => {
     expect(SheetRatchet.heads([shot(), shot()])).toBe(true);
     const purse: ContrastLine = { text: '8 coin', where: 'p.stage-purse', ratio: 1.51, large: false, pass: false, head: true };
     expect(SheetRatchet.heads([shot(), shot([purse])])).toBe(false);
+  });
+});
+describe('the contrast ratchet', () => {
+  it('only updates a whole run when it improves, and refuses a regression', () => {
+    const directory = mkdtempSync(join(tmpdir(), 'kyrie-contrast-')), file = join(directory, 'ratchets.json');
+    try {
+      Ratchets.write(file, { 'contrast.390': { direction: 'min', value: 4 } });
+      expect(SheetRatchet.hold('390', 8, { whole: false, update: true, ledger: file })).toBe(true);
+      expect(SheetRatchet.hold('390', 5, { whole: true, update: true, ledger: file })).toBe(false);
+      expect(SheetRatchet.hold('390', 3, { whole: true, update: false, ledger: file })).toBe(true);
+      expect(SheetRatchet.kept(file)['390']).toBe(4);
+      expect(SheetRatchet.hold('390', 3, { whole: true, update: true, ledger: file })).toBe(true);
+      expect(SheetRatchet.kept(file)['390']).toBe(3);
+    } finally { rmSync(directory, { recursive: true }); }
   });
 });

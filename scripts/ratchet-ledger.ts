@@ -13,8 +13,8 @@ export class Ratchets {
     const rows = Object.entries(ledger).sort(([first], [second]) => first.localeCompare(second));
     writeFileSync(file, `{\n${rows.map(([key, value]) => `  ${JSON.stringify(key)}: ${JSON.stringify(value)}`).join(',\n')}\n}\n`);
   }
-  static group(prefix: string): Record<string, number> {
-    return Object.fromEntries(Object.entries(this.read('ratchets.json')).filter(([key]) => key.startsWith(`${prefix}.`))
+  static group(prefix: string, file = 'ratchets.json'): Record<string, number> {
+    return Object.fromEntries(Object.entries(this.read(file)).filter(([key]) => key.startsWith(`${prefix}.`))
       .map(([key, entry]) => [key.slice(prefix.length + 1), entry.value]));
   }
   static update(measurements: RatchetLedger, file = 'ratchets.json'): void {
