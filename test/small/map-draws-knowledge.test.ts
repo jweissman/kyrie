@@ -161,12 +161,12 @@ describe('wild country named for a town', () => {
 });
 
 describe('the map\'s reads of the world', () => {
-  // Through the knowledge door (src/ui/known-country.ts), not of the world: 35 and 33 before the map was
+  // Through the knowledge door (src/presentation/known-country.ts), not of the world: 35 and 33 before the map was
   // drawn from what the company knows (25 November), each only to fall (test/small/knowledge-door).
   it('fall, the company\'s knowledge of the country asked of the door', () => {
     const kept = KnowledgeDoor.read(), now = KnowledgeDoor.count('.', kept.manifest);
-    expect(KnowledgeDoor.total({ m: now['src/ui/chart-model.ts'] ?? {} })).toBeLessThanOrEqual(17);
-    expect(KnowledgeDoor.total({ m: now['src/ui/itinerary.ts'] ?? {} })).toBeLessThanOrEqual(24);
-    expect(kept.manifest['src/ui/known-country.ts']).toBeTruthy();
+    expect(KnowledgeDoor.total({ m: now['src/presentation/chart-model.ts'] ?? {} })).toBeLessThanOrEqual(17);
+    expect(KnowledgeDoor.total({ m: now['src/presentation/itinerary.ts'] ?? {} })).toBeLessThanOrEqual(24);
+    expect(kept.manifest['src/presentation/known-country.ts']).toBeTruthy();
   });
 });

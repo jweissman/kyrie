@@ -8,7 +8,7 @@ import { Narrator, type Leaf, type Told } from '../../src/presentation/narrator'
 import { Glance } from '../../src/presentation/glance';
 import type { Glance as View } from '../../src/presentation/glance-types';
 import { ScreenModel } from '../../src/ui/screen-model';
-import { Itineraries } from '../../src/ui/itinerary';
+import { Itineraries } from '../../src/presentation/itinerary';
 import type { Screen } from '../../src/presentation/screen-types';
 import { SceneModel } from '../../src/presentation/scene';
 import { Attending } from '../../src/presentation/attending';

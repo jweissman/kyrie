@@ -23,7 +23,7 @@ import { OpenCommand } from '../src/session/open-command';
 import { RuleWords } from '../src/narrative/rule-words';
 import { Telling } from '../src/narrative/telling';
 import { Glance } from '../src/presentation/glance';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 import { Travel } from '../src/session/travel';
 
 type Part = string;

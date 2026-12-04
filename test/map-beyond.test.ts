@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import type { Journey } from '../src/session/journey';
 import { MapPlay } from './support/map-play';
-import { SiteScale } from '../src/ui/site-scale';
+import { SiteScale } from '../src/presentation/site-scale';
 
 // What the map offers about where the company stands, as a player would pick it: a hex of land beside it, a stretch
 // of country a road runs through, a town, and a site.

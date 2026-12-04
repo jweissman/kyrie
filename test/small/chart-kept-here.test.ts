@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { ChartModel } from '../../src/ui/chart-model';
+import { ChartModel } from '../../src/presentation/chart-model';
 import { KeptParts } from '../../src/presentation/kept-parts';
 import { ScreenModel } from '../../src/ui/screen-model';
 

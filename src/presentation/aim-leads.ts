@@ -2,7 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import { Knowing } from './knowing';
 import { type Entity, type Module, type Operator, ModuleLine, ModuleWriter, EntityIndex, Spatial } from 'kyr-lang';
 import { Stakes } from './stakes';
-import { Itineraries } from '../ui/itinerary';
+import { Itineraries } from './itinerary';
 import { AimAdvances } from './aim-advances';
 import { AimMeans } from './aim-means';
 import type { FrameRows } from './player-frame';

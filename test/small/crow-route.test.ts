@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { Itineraries } from '../../src/ui/itinerary';
+import { Itineraries } from '../../src/presentation/itinerary';
 import { LandModel } from '../../src/presentation/land-model';
 import { JourneyCourse } from '../../web/reader/journey-course';
 

@@ -8,8 +8,8 @@ import { AimAdvances } from './aim-advances'; import { AimLeads } from './aim-le
 import { Affordances, type Reading } from '../ui/affordances';
 import { Knowing } from './knowing';
 import { Attending } from './attending';
-import { Itineraries } from '../ui/itinerary'; import { Headings } from './headings';
-import { KnownWays } from '../ui/known-ways'; import { LandModel } from './land-model';
+import { Itineraries } from './itinerary'; import { Headings } from './headings';
+import { KnownWays } from './known-ways'; import { LandModel } from './land-model';
 import { Promotion, type Situation } from '../ui/promotion';
 import { SceneModel, type Scene } from './scene';
 import type { Act, Screen } from './screen-types';

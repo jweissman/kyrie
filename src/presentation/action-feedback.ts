@@ -14,7 +14,7 @@ import { FictionalTime } from '../campaign/fictional-time';
 import { type Operator, type Predicate, ObservationText } from 'kyr-lang';
 import { PartyCapabilities } from '../rules/party-capabilities';
 import { Canon } from '../canon/canon';
-import { Itineraries } from '../ui/itinerary';
+import { Itineraries } from './itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';
 import { RuleWords } from '../narrative/rule-words';
 type Observed = NonNullable<Campaign['module']['observations']>[number];

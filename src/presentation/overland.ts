@@ -1,10 +1,10 @@
 import type { Campaign } from '../campaign/campaign';
 import { type LandChart, ObservationText, Spatial, WorldMemo } from 'kyr-lang';
 import { ActionTime } from '../campaign/action-time';
-import { VisitedPlaces } from '../presentation/visited-places';
+import { VisitedPlaces } from './visited-places';
 import { ChartModel } from './chart-model';
-import { LandModel } from '../presentation/land-model';
-import type { WayInfo } from '../presentation/passage-model';
+import { LandModel } from './land-model';
+import type { WayInfo } from './passage-model';
 import tables from '../../data/generation/scenes/tracts.json';
 
 interface Reckoned {

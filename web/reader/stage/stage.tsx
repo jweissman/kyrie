@@ -14,7 +14,7 @@ import { FightStage } from './fight-stage';
 import { BookStage } from './book-stage';
 import { Held } from './held';
 import { PrologueStage } from './prologue-stage';
-import { Depth } from '../../../src/ui/depth';
+import { Depth } from '../../../src/presentation/depth';
 
 export type Mode = 'prologue' | 'explore' | 'talk' | 'examine' | 'combat' | 'book' | 'fallen';
 

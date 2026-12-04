@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ModuleWriter, type Change, type Entity, Spatial } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 import { QuestionMenu } from '../src/frame/question-menu';
 import { Glanced } from './support/glanced';
 import { Travel } from '../src/session/travel';

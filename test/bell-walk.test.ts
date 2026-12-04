@@ -3,7 +3,7 @@ import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { ScreenModel } from '../src/ui/screen-model';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 
 // The expedition the diagnosis of 30 October chose to repair, walked in by the default company from the bridge-foot
 // of Brightbridge in kite, coming home, and played only by what the aims say and the page offers: the empty frame

@@ -2,7 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import type { ExitRow, Screen } from './screen-types';
 import { Undertakings } from './undertakings';
 import { Stakes } from './stakes';
-import { Itineraries } from '../ui/itinerary';
+import { Itineraries } from './itinerary';
 import { EntityIndex, Spatial } from 'kyr-lang';
 import { AimLeading } from './aim-lead';
 import { CompanyRecall } from './company-recall';

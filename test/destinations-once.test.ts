@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 import { ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
 import { GeneratedWorld } from './support/generated';

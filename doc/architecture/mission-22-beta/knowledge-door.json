@@ -6,7 +6,7 @@
   "src/presentation/presence.ts": "the projector's perception: who and what is here, and what is sensed here (PlayerView.perceive's, moved out of it: Presence), asked alone where a leg's attention reads a sign (OR-5412)",
   "src/presentation/company-knowledge.ts": "the projector's record of what was learnt, and how (CompanyKnowledge.of)",
   "src/presentation/company-map.ts": "the projector's memory of places: perceived before and remembered (CompanyMap.of)",
-  "src/ui/known-country.ts": "the projector's knowledge of the country: places told of and seen from afar, ways told, land looked out over, wayfinding, the places aims name (KnownCountry.of; OR-741's first slice, ways and destinations)",
+  "src/presentation/known-country.ts": "the projector's knowledge of the country: places told of and seen from afar, ways told, land looked out over, wayfinding, the places aims name (KnownCountry.of; OR-741's first slice, ways and destinations)",
   "src/presentation/company-senses.ts": "the projector's senses: what the company is capable of, where those it could perceive along its ways stand and the ways on as it would find them, whom it knows by name, which of it brings what a sight wants noticing, which things perceived grow, and each observation as written (CompanySenses; OR-741's slice of narration and perception)",
   "src/presentation/outcome.ts": "the projector's prospective reading: what an offered act would teach (Outcome.foreseen, asked through Knowing; Outcome.taught, the whole world's, for the diagnostic tools)",
   "src/presentation/telling.ts": "the projector's prospective reading of a telling: whom a thing the company learned would move to act, and what rule of the world it wakes (Telling.moved, asked through Knowing.moved and Knowing.sways; CL-31)",
@@ -251,7 +251,7 @@
    "facts": 10,
    "creatures": 1
   },
-  "src/ui/chart-model.ts": {
+  "src/presentation/chart-model.ts": {
    "facts": 16,
    "rules": 1
   },
@@ -259,7 +259,7 @@
    "world": 9,
    "facts": 1
   },
-  "src/ui/depth.ts": {
+  "src/presentation/depth.ts": {
    "facts": 2
   },
   "src/presentation/engagement.ts": {
@@ -269,7 +269,7 @@
   "src/ui/exposure.ts": {
    "facts": 4
   },
-  "src/ui/itinerary.ts": {
+  "src/presentation/itinerary.ts": {
    "world": 14,
    "facts": 10
   },
@@ -277,13 +277,13 @@
    "world": 1,
    "creatures": 1
   },
-  "src/ui/known-ways.ts": {
+  "src/presentation/known-ways.ts": {
    "world": 4
   },
   "src/ui/news-fold.ts": {
    "facts": 1
   },
-  "src/ui/overland.ts": {
+  "src/presentation/overland.ts": {
    "world": 5
   },
   "src/ui/owed.ts": {
@@ -295,7 +295,7 @@
    "facts": 17,
    "rules": 3
   },
-  "src/ui/passages.ts": {
+  "src/presentation/passages.ts": {
    "facts": 3
   },
   "src/presentation/patience.ts": {

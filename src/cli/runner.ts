@@ -29,7 +29,7 @@ import { Promotion } from '../ui/promotion';
 import { TerminalMarks } from './terminal-marks';
 import { RunnerOffer, type Kept } from './runner-offer';
 import { DoableJourneys } from '../presentation/doable-journeys';
-import { Itineraries } from '../ui/itinerary';
+import { Itineraries } from '../presentation/itinerary';
 import { RunnerTalks } from './runner-talks';
 import { MenuTree } from '../frame/menu-tree';
 import { PlaceQuestion } from '../frame/place-question';

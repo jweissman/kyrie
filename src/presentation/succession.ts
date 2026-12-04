@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { type Entity, type Operator, ModuleWriter, EntityIndex, ObservationText, Spatial } from 'kyr-lang';
-import { Itineraries } from '../ui/itinerary';
+import { Itineraries } from './itinerary';
 import type { Screen } from './screen-types';
 import type { Successor } from './glance-types';
 import { PlayerView } from './player-view'; import { PlayerFrame } from './player-frame';

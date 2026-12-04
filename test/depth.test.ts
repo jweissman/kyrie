@@ -3,7 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { EntityIndex, ModuleParser, ModuleWriter } from 'kyr-lang';
-import { Depth } from '../src/ui/depth';
+import { Depth } from '../src/presentation/depth';
 
 // How deep under the ground the company is, said at the head of the page (the owner, 4 November): as the undertown's
 // author says, and below its sealed vault reckoned level by level from it.

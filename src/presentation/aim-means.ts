@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { type Entity, type Objective, EntityIndex, Spatial } from 'kyr-lang';
-import { KnownWays } from '../ui/known-ways';
+import { KnownWays } from './known-ways';
 import { VisitedPlaces } from './visited-places';
 import { Means } from './means';
 import type { AimLead } from './aim-lead';

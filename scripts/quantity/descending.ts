@@ -1,7 +1,7 @@
 import type { PlaySession } from '../../src/session/play-session';
 import { Journey } from '../../src/session/journey';
 import { Narrator } from '../../src/presentation/narrator';
-import { Itineraries } from '../../src/ui/itinerary';
+import { Itineraries } from '../../src/presentation/itinerary';
 import { ScreenModel } from '../../src/ui/screen-model';
 
 // What the delver does with it (QuantityExpeditions): act, a command pressed; ids, the rows the page offers; depth,

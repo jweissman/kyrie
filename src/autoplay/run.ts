@@ -5,7 +5,7 @@ import { PlaySession, type SessionCheckpoint, type TranscriptStep } from '../ses
 import { Frontier } from '../world/frontier';
 import { PlayerFrame } from '../presentation/player-frame';
 import { VisitedPlaces } from '../presentation/visited-places';
-import { Itineraries } from '../ui/itinerary';
+import { Itineraries } from '../presentation/itinerary';
 import { Travel } from '../session/travel';
 import { Focusing } from '../session/focus';
 import { ModuleWriter } from 'kyr-lang';

@@ -5,7 +5,7 @@ import { PlaySession } from '../../src/session/play-session';
 import { Frontier } from '../../src/world/frontier';
 import { Travel } from '../../src/session/travel';
 import { MapCard } from './map-card';
-import { Itineraries } from '../../src/ui/itinerary';
+import { Itineraries } from '../../src/presentation/itinerary';
 
 // A generated world played from its map: begun with one ranger from an origin, a set-out pressed on the map's card,
 // and gone on with as the page's "Go on to" would.

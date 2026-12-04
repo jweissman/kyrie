@@ -1,6 +1,6 @@
 import { Charted } from './support/charted';
 import { describe, expect, it } from 'bun:test';
-import { SiteScale } from '../src/ui/site-scale';
+import { SiteScale } from '../src/presentation/site-scale';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';

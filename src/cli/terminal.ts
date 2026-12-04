@@ -5,7 +5,7 @@ import { TerminalBooks } from './terminal-books';
 import { TerminalWidth } from './terminal-width';
 import { TerminalSlots } from './terminal-slots';
 import { TravelQuestion, type Asked } from '../presentation/travel-question';
-import { Itineraries } from '../ui/itinerary';
+import { Itineraries } from '../presentation/itinerary';
 import { TerminalMenus, type Journeyed } from './terminal-menus';
 import { TerminalScene } from './terminal-scene';
 import { TerminalColour } from './terminal-colour';

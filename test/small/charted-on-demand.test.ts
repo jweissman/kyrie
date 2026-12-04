@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
-import { Itineraries } from '../../src/ui/itinerary';
+import { Itineraries } from '../../src/presentation/itinerary';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Narrator } from '../../src/presentation/narrator';
 import { Doable } from '../../src/presentation/doable';

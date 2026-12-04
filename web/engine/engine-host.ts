@@ -29,7 +29,7 @@ import { Prologue } from '../../src/presentation/prologue';
 import { FightBegun } from '../../src/presentation/fight-begun';
 import { Obituary } from '../../src/narrative/obituary';
 import { BandNames } from '../../src/narrative/band-names';
-import { Itineraries } from '../../src/ui/itinerary'; import { TravelQuestion } from '../../src/presentation/travel-question';
+import { Itineraries } from '../../src/presentation/itinerary'; import { TravelQuestion } from '../../src/presentation/travel-question';
 import { BuildStamp } from '../../src/session/build-stamp';
 import { Oracle, type OracleAct } from '../../src/presentation/oracle';
 import { ChoiceList } from '../../src/presentation/choice-list'; import { EngineAside } from './engine-aside';

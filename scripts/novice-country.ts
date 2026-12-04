@@ -1,6 +1,6 @@
 import type { Campaign } from '../src/campaign/campaign';
 import { type Entity, EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 import { RegionWriter } from '../src/world/region-writer';
 
 // A band of the first country that a company could meet: who they are, where they stand (the site they are in, if

@@ -14,7 +14,7 @@ import { ActionFeedbackView } from '../presentation/action-feedback';
 import { Consequences } from '../campaign/consequences';
 import type { TickHost } from '../campaign/campaign-tick';
 import { RegionIds } from '../region-ids';
-import { Itineraries } from '../ui/itinerary';
+import { Itineraries } from '../presentation/itinerary';
 
 // A choice the page offers, as an author names it in a step: its label ("Push and pull at it", "Pack › A torch ›
 // Light", "a torch: Light"), and the same under the heading it is offered beneath ("the Sleeper's left eyelid: Push and

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ScreenModel } from '../src/ui/screen-model';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 import { JourneyCourse } from '../web/reader/journey-course';
 
 // Every way the map lays from a generated country's first town, against the straight way there over the hexes (the

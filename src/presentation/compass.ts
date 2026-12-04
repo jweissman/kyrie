@@ -1,7 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import { ObservationText } from 'kyr-lang';
-import { Itineraries } from '../ui/itinerary';
-import { KnownWays } from '../ui/known-ways';
+import { Itineraries } from './itinerary';
+import { KnownWays } from './known-ways';
 import type { Screen } from './screen-types';
 import type { WayInfo } from './passage-model';
 import type { Glance, Route } from './glance-types';

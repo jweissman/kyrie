@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { Itineraries } from '../../src/ui/itinerary';
-import { KnownWays } from '../../src/ui/known-ways';
+import { Itineraries } from '../../src/presentation/itinerary';
+import { KnownWays } from '../../src/presentation/known-ways';
 import { AimLeading } from '../../src/presentation/aim-lead';
 import { AimRoute } from '../../src/presentation/aim-route';
 import { JourneyCourse } from '../../web/reader/journey-course';

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ModuleWriter } from 'kyr-lang';
-import { Itineraries } from '../../src/ui/itinerary';
+import { Itineraries } from '../../src/presentation/itinerary';
 import type { Campaign } from '../../src/campaign/campaign';
 
 // A walk about the town is said to take what it takes: the town's walks had counted every step as ten minutes, and

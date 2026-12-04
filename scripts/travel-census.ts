@@ -18,7 +18,7 @@ import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 import { JourneyCourse } from '../web/reader/journey-course';
 import type { Campaign, CampaignEvent } from '../src/campaign/campaign';
 import type { Screen } from '../src/presentation/screen-types';

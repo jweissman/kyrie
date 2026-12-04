@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { VisitedPlaces } from '../src/presentation/visited-places';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 import { Travel } from '../src/session/travel';
 
 // Mission 16's way in, by someone who knows nothing of the game and sees only the page. They read what can be read;

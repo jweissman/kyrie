@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
-import { Itineraries } from '../../../src/ui/itinerary';
+import { Itineraries } from '../../../src/presentation/itinerary';
 import { AimWords } from '../../../src/presentation/aim-words';
 
 // Each probe on the kernel and the packages it reads (OR-407).

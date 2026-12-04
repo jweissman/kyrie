@@ -5,7 +5,7 @@ import { DrawnWorld } from '../composition/drawn-world';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { ScreenModel } from '../ui/screen-model';
 import { LandCrossing } from '../presentation/land-crossing';
-import { Itineraries } from '../ui/itinerary';
+import { Itineraries } from '../presentation/itinerary';
 import { Narrator, type Told } from '../presentation/narrator';
 import { ActionFeedbackView } from '../presentation/action-feedback';
 import { PlayerView } from '../presentation/player-view';

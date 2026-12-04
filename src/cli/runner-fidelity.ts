@@ -1,7 +1,7 @@
 import type { PlaySession } from '../session/play-session';
 import { Companions } from '../presentation/companions';
 import { VisitedPlaces } from '../presentation/visited-places';
-import { KnownWays } from '../ui/known-ways';
+import { KnownWays } from '../presentation/known-ways';
 import type { Aspect, Glance, Promoted } from '../presentation/glance-types';
 
 // Whether each facet a glance draws is kept by what its act does (promise fidelity: the owner, 15 November). The act

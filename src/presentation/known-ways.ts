@@ -1,13 +1,13 @@
 import type { Campaign } from '../campaign/campaign';
 import { type Entity, type Module, ObservationText, EntityIndex, Spatial, WorldMemo, Earned } from 'kyr-lang';
-import { VisitedPlaces } from '../presentation/visited-places';
-import { KeptParts } from '../presentation/kept-parts';
+import { VisitedPlaces } from './visited-places';
+import { KeptParts } from './kept-parts';
 import { ChartModel } from './chart-model';
-import { LandModel } from '../presentation/land-model';
+import { LandModel } from './land-model';
 import { Overland } from './overland';
 import { Passages } from './passages';
-import type { WayInfo } from '../presentation/passage-model';
-import type { Screen } from '../presentation/screen-types';
+import type { WayInfo } from './passage-model';
+import type { Screen } from './screen-types';
 
 // One leg of a journey: by what way, from where to where, and how long it takes.
 export interface Leg { passage: string; way: string; from: string; to: string; minutes: number }

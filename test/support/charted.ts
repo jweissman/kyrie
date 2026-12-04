@@ -1,5 +1,5 @@
 import type { Campaign } from '../../src/campaign/campaign';
-import { Itineraries } from '../../src/ui/itinerary';
+import { Itineraries } from '../../src/presentation/itinerary';
 import { ScreenModel } from '../../src/ui/screen-model';
 import type { Screen } from '../../src/presentation/screen-types';
 

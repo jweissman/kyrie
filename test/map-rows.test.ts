@@ -5,7 +5,7 @@ import { Runner } from '../src/cli/runner';
 import { Doable } from '../src/presentation/doable';
 import { MapRows } from '../src/presentation/map-rows';
 import { ScreenModel } from '../src/ui/screen-model';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 import { MapMenu } from '../web/reader/map-menu';
 import { GoldenWalk } from './support/golden-walk';
 import { Heard } from './support/heard';

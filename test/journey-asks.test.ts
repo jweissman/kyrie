@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ModuleWriter } from 'kyr-lang';
 import { Travel } from '../src/session/travel';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 
 // A journey goes by ways: the roads, tracks and paths the company has walked or been told of, and across the open
 // country where that is the quicker. Toward a place in wild country whose way in it does not know, it had gone as far

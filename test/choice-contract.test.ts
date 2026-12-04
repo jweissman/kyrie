@@ -11,7 +11,7 @@ import { Wares } from '../src/frame/wares';
 import { Glanced } from './support/glanced';
 import { MapView } from '../web/reader/map-view';
 import { Travel } from '../src/session/travel';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 
 // What the page shows is what the engine can do (the architecture review's P0): every choice drawn either executes, its
 // command one the engine offers now, or is an explicit refusal, saying why; each says what kind of act it is, and the

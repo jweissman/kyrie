@@ -6,7 +6,7 @@ import { Journey } from '../src/session/journey';
 import { JourneyCourse } from '../web/reader/journey-course';
 import { Glanced } from './support/glanced';
 import { Travel } from '../src/session/travel';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 import type { Frame } from '../src/creation/protocol';
 import { AutoplayRun } from '../src/autoplay/run';
 

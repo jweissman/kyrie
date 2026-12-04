@@ -3,7 +3,7 @@ import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { ScreenModel } from '../src/ui/screen-model';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 
 // The start town's own hook leads somewhere (the expedition diagnosis of 30 October, change 1). In kite a company
 // coming home to Brightbridge finds the bell gone from its frame at the bridge-foot, and is told there, without a word

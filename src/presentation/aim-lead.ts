@@ -6,7 +6,7 @@ import type { ResolvedTarget } from './objective-target';
 import { AimAdvances } from './aim-advances';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
-import { KnownWays } from '../ui/known-ways';
+import { KnownWays } from './known-ways';
 import { AimMeans } from './aim-means';
 import { AimPlaced } from './aim-placed';
 import { Guarded } from './guarded';

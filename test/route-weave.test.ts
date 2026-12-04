@@ -3,7 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { JourneyCourse } from '../web/reader/journey-course';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 
 // The way a journey goes over a country is the way it would go, not a weave (the owner, 11 November: routes on the
 // map zigzagged and doubled back). Two causes, both in what was planned, not in the drawing: a road's time was halved

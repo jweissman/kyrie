@@ -5,7 +5,7 @@ import { Draw } from '../src/autoplay/draw';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { PlayerView } from '../src/presentation/player-view';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 import { Undertakings } from '../src/presentation/undertakings';
 
 // The gold is honest (the architecture risk review's R9, and its gate: a corpus of the cold rounds' false promises).

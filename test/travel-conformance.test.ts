@@ -5,7 +5,7 @@ import type { Frame } from '../src/creation/protocol';
 import { PlaySession, type SessionCheckpoint } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 import { TravelQuestion } from '../src/presentation/travel-question';
 import { Narrator, type Told } from '../src/presentation/narrator';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';

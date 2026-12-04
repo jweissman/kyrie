@@ -5,11 +5,11 @@ import { PlayerView } from '../../../src/presentation/player-view';
 import { Undertakings } from '../../../src/presentation/undertakings';
 import { Narrator } from '../../../src/presentation/narrator';
 import { ScreenModel } from '../../../src/ui/screen-model';
-import { Itineraries } from '../../../src/ui/itinerary';
+import { Itineraries } from '../../../src/presentation/itinerary';
 import { Doable } from '../../../src/presentation/doable';
 import { MapRows } from '../../../src/presentation/map-rows';
 import { HexBoundary } from '../../../src/hex-boundary';
-import { Passages } from '../../../src/ui/passages';
+import { Passages } from '../../../src/presentation/passages';
 import { Earned } from 'kyr-lang';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Ways to another hex appear only on the map (the

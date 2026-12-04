@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { MenuTree } from '../../src/frame/menu-tree';
-import { Itineraries } from '../../src/ui/itinerary';
+import { Itineraries } from '../../src/presentation/itinerary';
 import type { Frame } from '../../src/creation/protocol';
 
 // One flat level outside a fight (AGENTS.md: "Unfolding menus only in a fight. Elsewhere rows are one flat level"; the

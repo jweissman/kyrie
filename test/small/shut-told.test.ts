@@ -2,7 +2,7 @@ import { describe, expect, it, spyOn } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { AimMeans } from '../../src/presentation/aim-means';
 import { Shut } from '../../src/presentation/shut';
-import { KnownWays } from '../../src/ui/known-ways';
+import { KnownWays } from '../../src/presentation/known-ways';
 import { Tiny } from '../support/tiny';
 
 // The acts that open an aim's shut place are looked for only where something bars a way now and wants what someone

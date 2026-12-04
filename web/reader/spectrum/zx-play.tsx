@@ -7,7 +7,7 @@ import { Surfaces } from '../../../src/presentation/surfaces';
 import type { ToldPart } from '../../../src/frame/scene-told';
 import { Words } from '../../../src/presentation/words';
 import { Scenery } from '../../../src/ui/scenery';
-import { Depth } from '../../../src/ui/depth';
+import { Depth } from '../../../src/presentation/depth';
 import { Guidance } from '../guidance';
 import { Shell } from '../shell';
 import { Grave } from '../../../src/presentation/grave';

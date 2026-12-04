@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Travel } from '../src/session/travel';
-import { Itineraries, type Leg } from '../src/ui/itinerary';
+import { Itineraries, type Leg } from '../src/presentation/itinerary';
 import { ScreenModel } from '../src/ui/screen-model';
 import { PlaySession, type SessionCheckpoint } from '../src/session/play-session';
 import { TravelCensus } from '../scripts/travel-census';

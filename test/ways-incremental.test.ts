@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
-import { KnownWays, type Tree } from '../src/ui/known-ways';
+import { KnownWays, type Tree } from '../src/presentation/known-ways';
 import type { Campaign } from '../src/campaign/campaign';
 import { AsMeant } from './support/as-meant';
 import { HonestPlayer } from './support/honest-player';

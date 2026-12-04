@@ -14,7 +14,7 @@ import { AsMeant } from './support/as-meant';
 import { GoldenWalk } from './support/golden-walk';
 import type { Campaign } from '../src/campaign/campaign';
 import { Journey } from '../src/session/journey';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 import { Ombra } from './support/ombra';
 
 // The screen as the game builds it, with every part it keeps and carries from one revision to the next and every part

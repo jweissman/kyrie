@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import type { Frame } from '../../src/creation/protocol';
-import { Depth } from '../../src/ui/depth';
+import { Depth } from '../../src/presentation/depth';
 import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 
 // How deep, as every client says it (OR-2750): the Spectrum's head says the engine's words (Depth.said), the painted

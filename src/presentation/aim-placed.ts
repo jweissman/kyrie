@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { type Module, type Objective, type WorldRule, ModuleWriter } from 'kyr-lang';
-import { KnownWays } from '../ui/known-ways';
+import { KnownWays } from './known-ways';
 
 // Where what the aim followed waits on comes true by the company standing somewhere (CL-65: the barrow's crown, held,
 // is "brought up" by a rule that wants only the company in daylight with it: Rule _brought when at(party, ?p) and not

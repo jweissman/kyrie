@@ -3,7 +3,7 @@ import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
 import { MapRows } from '../src/presentation/map-rows';
 import { ScreenModel } from '../src/ui/screen-model';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 
 // A journey from indoors begins by going out of doors (OR-151, the lead's page walk of 20 November: at Porthalen's
 // customs-house the map drew the whole country and set out for none of it; at the green it did). A house of a town,

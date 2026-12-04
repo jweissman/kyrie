@@ -160,9 +160,9 @@
   "PlaceDefinition": {
     "kind": {"tier": "host-only", "by": ["src/campaign/environment.ts", "src/world/compose/geography.ts"]},
     "parent": {"tier": "reference", "by": ["packages/kyr-lang/src/computed-relations.ts"]},
-    "grid": {"tier": "host-only", "by": ["src/world/authored-land.ts", "src/ui/chart-model.ts"]},
+    "grid": {"tier": "host-only", "by": ["src/world/authored-land.ts", "src/presentation/chart-model.ts"]},
     "shelter": {"tier": "host-only", "by": ["src/campaign/module-drafts.ts", "src/ui/quarters.ts"]},
-    "depth": {"tier": "host-only", "by": ["src/ui/depth.ts", "src/ui/passages.ts"]}
+    "depth": {"tier": "host-only", "by": ["src/presentation/depth.ts", "src/presentation/passages.ts"]}
   },
   "ExitDefinition": {
     "passage": {"tier": "host-only", "by": ["src/ui/choice-grouping.ts", "src/presentation/player-view.ts"]},

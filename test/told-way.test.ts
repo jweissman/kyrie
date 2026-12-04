@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
-import { Itineraries } from '../src/ui/itinerary';
+import { Itineraries } from '../src/presentation/itinerary';
 
 // A place the company has been told the way to is somewhere it can set out for, over the open country as it was told:
 // the debt's next old place in a1, Marsh Howe, known by name and by its way, had no journey to it, and the gold was

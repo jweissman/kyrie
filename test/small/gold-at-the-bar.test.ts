@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Alone } from '../support/alone';
 import type { Journey } from '../../src/session/journey';
 import { Undertakings } from '../../src/presentation/undertakings';
-import { Itineraries } from '../../src/ui/itinerary';
+import { Itineraries } from '../../src/presentation/itinerary';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Narrator } from '../../src/presentation/narrator';
 import { Knowing } from '../../src/presentation/knowing';

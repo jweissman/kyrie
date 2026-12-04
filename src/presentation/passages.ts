@@ -1,7 +1,7 @@
 import { Spatial, type Entity, type Module, type World, EntityIndex } from 'kyr-lang';
-import type { SpatialScene } from '../presentation/player-view';
-import type { Act, ExitRow, Passage, PlaceRef, Transition } from '../presentation/screen-types';
-import { PassageModel } from '../presentation/passage-model';
+import type { SpatialScene } from './player-view';
+import type { Act, ExitRow, Passage, PlaceRef, Transition } from './screen-types';
+import { PassageModel } from './passage-model';
 import { ModuleCanon } from '../campaign/module-canon';
 import { Depth } from './depth';
 import { HexBoundary } from '../hex-boundary';

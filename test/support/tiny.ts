@@ -11,7 +11,7 @@ import { Narrator, type Leaf } from '../../src/presentation/narrator';
 import type { Glance } from '../../src/presentation/glance-types';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { ScreenModel } from '../../src/ui/screen-model';
-import { Itineraries } from '../../src/ui/itinerary';
+import { Itineraries } from '../../src/presentation/itinerary';
 import type { Tally } from '../../src/costs';
 import { CostScope } from './cost-scope';
 import type { Screen } from '../../src/presentation/screen-types';
