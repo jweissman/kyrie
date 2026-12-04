@@ -8,6 +8,8 @@ import { ZxSides } from '../../../web/reader/spectrum/zx-sides';
 import { ZxGrids } from '../../../web/reader/spectrum/zx-grid';
 import { ZxTree } from '../../../web/reader/spectrum/zx-tree';
 import { ZxScreen } from '../../../web/reader/spectrum/zx-screen';
+import { ZxColour } from '../../../web/reader/spectrum/zx-colour';
+import { RoundsTold } from '../../../src/ui/rounds-told';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The fight in the Spectrum, broken apart
 // (the owner, 29 November: "Certainly combat is the least interesting page in it so far. The combat window needs to be
@@ -65,9 +67,24 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
       'actions left:576px;top:64px;width:640px;height:352px', 'log left:32px;top:480px;width:1184px;height:224px']);
     // No box of words besides them; the status line keeps the round and the company's hurt; the diamond its cell.
     expect(html).not.toContain('data-region="box"');
-    expect(html).toMatch(/<span class="zx-where">ROUND 2 · The stair under the fallen stones<\/span>/);
+    expect(html).toMatch(/<span class="zx-where">Round two · The stair under the fallen stones<\/span>/);
     expect(html).toContain('<span class="zx-status" data-region="status">WENNA HOLT 12/14</span>');
     expect([...html.matchAll(/data-action="diamond"/g)]).toHaveLength(1);
+  });
+  it('heads the fight with the engine\'s head, its sword a cell of the machine\'s graphics, and no red (OR-7457)', () => {
+    // The engine's head as the painted page draws it (CombatScreen.head, RoundsTold.head): its words, never the
+    // client's own "ROUND 1"; its emblem the fight's UDG; the screen's ink the place's, never the danger's red.
+    const head = RoundsTold.head(1), html = Fight.html({ ...Fight.screen(), round: 1, head });
+    expect(head).toEqual({ emblem: 'fight', title: 'Round one' });
+    expect(html).toContain(`<span class="zx-where">${head.title} · The stair under the fallen stones</span>`);
+    expect(html).not.toMatch(/ROUND \d/);
+    expect(ZxScreen.udg[head.emblem]).toBeDefined();
+    expect(html).toContain(`<svg class="zx-emblem"`);
+    expect(html).toContain(ZxScreen.cells(ZxScreen.udg[head.emblem]!));
+    expect(html).not.toMatch(/#FF0000|#D70000|tone-red|--zx-tone-red/i);
+    for (const mode of ZxColour.modes) {
+      expect(ZxColour.ink(mode, { depth: 2 }, 'fight')).toEqual(ZxColour.ink(mode, { depth: 2 }, 'scene'));
+    }
   });
   it('fixes each region by the grid, never by its words: more foes, a longer log and a lit row move no box', () => {
     for (const size of [[1280, 800, 1], [390, 844, 3]] as [number, number, number][]) {

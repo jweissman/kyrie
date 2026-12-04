@@ -16,7 +16,8 @@ import { ZxFilter, type ZxScreen } from './zx-filter';
 //   or at dusk, the rain's cyan in the open, else white;
 // - land: the region alone: the woods green, the marsh and the coast cyan, the dry lands yellow, else white;
 // - plain: white ink, whatever the moment.
-// A fight is red in every mode but plain: the danger, the one colour that says it.
+// A fight is inked as its place is, never red (OR-7457: the danger is said by the engine's head, a sword and the round
+// in words; red belongs to the Atlas indicators on rows alone).
 export type ZxColourMode = 'world' | 'plain' | 'light' | 'land';
 // What the ink is read from: the moment's air, and how deep the place stands (none above ground).
 export interface ZxColourAt { air?: Pick<Atmosphere, 'light' | 'sky' | 'terrain' | 'weather'>; depth?: number }
@@ -41,7 +42,6 @@ export class ZxColour {
   static ink(mode: ZxColourMode, at: ZxColourAt, kind: string): ZxInk {
     const place = kind === 'scene' || kind === 'fight';
     if (mode === 'plain' || !(place || kind === 'talk' || kind === 'trade')) { return ZxColour.white; }
-    if (kind === 'fight') { return { ink: 2, bright: false }; }
     const sky = mode === 'land' ? undefined : ZxColour.sky(at, place);
     return sky ?? (mode === 'light' || !place ? undefined : ZxColour.land(at)) ?? ZxColour.white;
   }

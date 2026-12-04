@@ -32,13 +32,20 @@ export class ZxSides {
     const turn = combat.outcome ? '' : combat.ours ? `${combat.actorName}'s turn` : `${combat.actorName} acts`;
     const rows = s.pending ? [] : ZxTree.rows(app, app.menu.sections, { path, go });
     return <ZxScreen.View parts={{ kind: 'fight', id: `fight:${combat.turn}:${combat.exchanges.length}:${path.join('/')}`,
-      // The round first: the border's red already says a fight, and on a phone the head is clipped from its end.
-      head: [`ROUND ${Math.max(1, combat.round)}`, ZxPages.plain(frame.screen.place.name)],
+      // The engine's head first (CombatScreen.head, OR-7457): its sword in a cell of the machine's graphics and the
+      // round in words, as the painted page has it; on a phone the head is clipped from its end.
+      ...ZxSides.head(combat, frame.screen.place.name),
       status: combat.allies.map(a => `${ZxPages.plain(Words.short(a.name)).toUpperCase()} ${a.down ? 'DOWN' : `${a.hp}/${a.maxHp}`}`).join('  '),
       ...ZxPlay.picture(frame), diamond: ZxPlay.head(app, frame).diamond, ...turn ? { title: ZxPages.plain(turn) } : {},
       lines: [], rows, lit: 0, field: ZxSides.field(frame), ...ZxSides.shake(frame),
       ...path.length ? { back: () => go(path.slice(0, -1)) } : {},
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
+  }
+  // The fight's head as the engine names it (RoundsTold.head): its emblem a UDG, its title the words, the place after.
+  static head(combat: { round: number; head?: { emblem: string; title: string } }, place: string)
+    : { head: string[]; emblem?: string } {
+    const head = combat.head ?? RoundsTold.head(combat.round);
+    return { head: [ZxPages.plain(head.title), ZxPages.plain(place)], emblem: head.emblem };
   }
   // The foes and the telling, from the engine's rows: each foe as the fight's own row of it, and under them what the
   // other side means to do (while the company's turn waits); how the fight began, each exchange as the company saw it,

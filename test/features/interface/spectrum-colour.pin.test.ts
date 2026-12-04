@@ -12,7 +12,7 @@ import { Atmospheres, type Light, type Weather } from '../../../src/presentation
 // the engine's moment alone (Frame.atmosphere: the light, the sky, the weather, the terrain; the place's depth; a fight
 // the danger), by Options' Colour (by the world, the default; by the sky; by the land; plain): the same moment the same
 // ink every time, so that it changes only when the moment does and never flashes; a lamp's yellow under the ground,
-// the rain's cyan in the open, the woods' green, a fight's red; and no mode gives the words a hue (the colour grammar):
+// the rain's cyan in the open, the woods' green; and no mode gives the words a hue (the colour grammar):
 // the stylesheet reads no mode at all.
 class Moment {
   static at(light: Light, more: { sky?: 'open' | 'roofed' | 'under'; terrain?: string; weather?: Weather;
@@ -66,9 +66,11 @@ describe('Interface › The Spectrum\'s colour from the moment', () => {
     expect(Moment.ink('world', Moment.at('day', { terrain: 'forest' })).ink).toBe(4);
     expect(Moment.ink('land', Moment.at('day', { terrain: 'marsh', weather: 'rain' })).ink).toBe(5);
     expect(Moment.ink('light', Moment.at('day', { terrain: 'forest' })).ink).toBe(7);
-    // A fight: red, the danger, in every mode but plain.
+    // A fight: inked as its place is, never red (OR-7457: red is the Atlas indicators' alone).
     for (const mode of ['world', 'light', 'land'] as const) {
-      expect(Moment.ink(mode, Moment.at('night', { sky: 'under' }), 'fight')).toEqual({ ink: 2, bright: false });
+      const at = Moment.at('night', { sky: 'under' });
+      expect(Moment.ink(mode, at, 'fight')).toEqual(Moment.ink(mode, at, 'scene'));
+      expect(Moment.ink(mode, at, 'fight').ink).not.toBe(2);
     }
     // A likeness by its light alone: a lamp's or the dusk's, never the weather's or the land's.
     expect(Moment.ink('world', Moment.at('dusk'), 'talk').ink).toBe(6);

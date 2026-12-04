@@ -43,6 +43,8 @@
    on a phone). */
 .zx-where, .zx-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .zx-where { min-width: 0; flex: 1 1 auto; }
+/* The head's emblem (the fight's sword): one character cell, in the words' white ink. */
+.zx-emblem { flex: none; width: var(--zx-font); height: var(--zx-font); fill: currentColor; margin-right: 1ch; }
 .zx-status { flex: none; max-width: 60%; }
 /* The box of words: solid paper on whole cells (its place and height the frame's, ZxGrids.place). */
 .zx-box { position: absolute; background: var(--zx-paper); overflow: hidden; }
