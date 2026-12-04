@@ -15,6 +15,7 @@ out
 /doc/architecture/mission-21/rules/srd-fidelity.md
 /scripts/quality/baseline.json
 /scripts/quantity/baseline.json
+/scripts/**/*.last.json
 # the old places of out/site and out/kyrie, kept ignored where a checkout still has them
 /site
 dist
