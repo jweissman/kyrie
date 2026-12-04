@@ -1,3 +1,4 @@
+import { PlaceQuestion } from '../../src/frame/place-question';
 import { EngineHost } from '../../web/engine/engine-host';
 import { Fold } from '../../src/presentation/fold';
 import { Creation } from '../../web/engine/creation';
@@ -49,7 +50,8 @@ export class GoldFollower {
   }
   // The rows the question draws, each with the tone of its mark, an opener's rows as the menu holds them.
   static rows(f: Frame): { row: Choice; tone?: string }[] {
-    const q = f.question, talk = q?.talk, rows = talk ? talk.rows : q?.place?.rows ?? [];
+    // The place's rows and its controls (see more, Back), as every client draws them (PlaceQuestion.drawn).
+    const q = f.question, talk = q?.talk, rows = talk ? talk.rows : q?.place ? PlaceQuestion.drawn(q.place) : [];
     const marks = talk ? talk.marks : q?.place?.marks ?? {};
     // An opener's rows as the menu holds them: in its sections and the scene's subjects (a thing to look at).
     const all = [...f.question!.resting!.choices, ...f.question!.resting!.sections.flatMap(x => x.choices),

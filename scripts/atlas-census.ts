@@ -8,6 +8,7 @@
 // (Grounds), the signal's class, and the words the interface is entitled to; and every claim the engine could make
 // and the company has no grounds for (Glance.unjustified), with why.
 //   bun scripts/atlas-census.ts [--strict] [--more step...]
+import { PlaceQuestion } from '../src/frame/place-question';
 import { writeFileSync } from 'node:fs';
 import { EngineHost } from '../web/engine/engine-host';
 import { Fold, type Leaf } from '../src/presentation/fold';
@@ -74,7 +75,7 @@ export class AtlasCensus {
   static rows(f: Frame): { rows: Choice[]; marks: Record<string, Leaf[]> } {
     const q = f.question;
     return q?.talk ? { rows: q.talk.rows, marks: q.talk.marks }
-      : q?.place ? { rows: q.place.rows, marks: q.place.marks }
+      : q?.place ? { rows: PlaceQuestion.drawn(q.place), marks: q.place.marks }
       : { rows: [], marks: {} };
   }
   private static read(f: Frame, step: number, did: string, out: Walked): void {

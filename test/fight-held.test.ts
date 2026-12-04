@@ -71,9 +71,11 @@ describe('a fight that has ended', () => {
     expect(frame.combat!.foes.every(f => f.down)).toBe(true);
     // Its page calls the hounds as the place did, and the account afterwards does: never by their number in the fight.
     // (How many the den draws is the den's: two before the standing scenarios, three since.)
-    const names = frame.combat!.foes.map(f => f.name), nth = ['first', 'second', 'third', 'fourth', 'fifth'];
+    // By their kind, as the owner ruled (4 December, OR-7456): "the skeletal hound", told apart only as targets.
+    const names = frame.combat!.foes.map(f => f.name), apart = frame.combat!.foes.map(f => f.told);
     expect(names.length).toBeGreaterThan(1);
-    expect(names).toEqual(names.map((_, i) => `the ${nth[i]} skeletal hound`));
+    expect(names).toEqual(names.map(() => 'the skeletal hound'));
+    expect(apart).toEqual(names.map((_, i) => `Skeletal hound ${i + 1}`));
     expect(frame.combat!.exchanges.filter(e => /hound \d/.test(e.text))).toEqual([]);
     // Going on is all there is to do; the place it goes on to does not tell the blows over again.
     expect(ChoiceList.all(ChoiceList.combat(frame.combat!)).map(c => c.label)).toEqual(['Go on']);
