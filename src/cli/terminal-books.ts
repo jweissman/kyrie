@@ -29,7 +29,7 @@ export class TerminalBooks {
       if (m.conditions.length || m.boons?.length) { console.log(`Conditions: ${[...m.conditions, ...m.boons ?? []].join(', ')}`); }
       if (m.spells?.length) { console.log(`Spells: ${m.spells.map(s => `${s.name}${s.ready ? '' : ' (spent)'}`).join(', ')}`); }
     }
-    console.log(`Coin ${screen.purse.coin} · rations ${screen.purse.rations}`);
+    console.log(`${screen.purse.uncounted ? 'Purse not counted' : `Coin ${screen.purse.coin}`} · rations ${screen.purse.rations}`);
   }
   // A journey's legs, one line each, and why it stopped short, as the page's map tells them.
   static legs(session: PlaySession) {

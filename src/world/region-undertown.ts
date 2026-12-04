@@ -26,6 +26,7 @@ import { WoodsCounsel } from './deep/woods-counsel';
 import { RegionWeather } from './region-weather';
 import { TownTally } from './town-tally';
 import { FirstDeep } from './deep/first-deep';
+import { Hires } from './hires';
 
 // What lies under the town the company begins in: an adventure a step from its door, with no journey to make first
 // (the owner, 1 November: "we shouldn't have to explore to start an adventuring loop"). What it is, the rooms, the
@@ -261,7 +262,7 @@ export class RegionUndertown {
         ...Object.values(this.hand(region, s.id))]), reserved: region.reserved });
     const calling = RegionRecruits.fighting(ancestry);
     const values = { ...at.deep, w: at.w, site: at.site, name, he: pronoun, his: pronoun === 'she' ? 'her' : 'his',
-      him: pronoun === 'she' ? 'her' : 'him', calling, fee: '6', town: s.name, folk: ancestry };
+      him: pronoun === 'she' ? 'her' : 'him', calling, fee: String(Hires.mediocre), town: s.name, folk: ancestry };
     return KyrTemplates.choose(this.ledge, key, values)
       .flatMap(x => KyrTemplates.declared(x.lines, values, 'undertown below'));
   }

@@ -1,18 +1,17 @@
 {
-  "why": "The standings a life may begin in, the easiest first (doc/design/direction-2026-11-29-standing.md). Each is a station of the world (data/rules/station.kyr). Each sets the coin in the purse; unsaid, the origin's. Each sets the kit carried; unsaid, the calling's. A calling it names is the only one it takes, in place of the heroic callings (the aristocrat's noble: the owner, 30 November). Known is how well the first town's three know the name. The Kyr of its clocks and its work is standing.kyrt's group of its id. The hero is today's start, what a life set out at once is.",
+  "why": "The standings a life may begin in, the easiest first (doc/design/direction-2026-11-29-standing.md). Each is a station of the world (data/rules/station.kyr). The coin in the purse is the wealth chart's, by standing and level (data/generation/tables/wealth.json: OR-7451). Each sets the kit carried; unsaid, the calling's. A calling it names is the only one it takes, in place of the heroic callings (the aristocrat's noble: the owner, 30 November). Known is how well the first town's three know the name. The Kyr of its clocks and its work is standing.kyrt's group of its id. The hero is today's start, what a life set out at once is.",
   "default": "hero",
   "standings": [
     {
       "id": "commoner",
       "name": "Commoner",
       "difficult": "low birth",
-      "line": "Three coin, a knife, and a living to make.",
+      "line": "No coin, a knife, and a living to make.",
       "say": "Nobody knows your name and nobody is waiting on you. You work for your bread, and the heroic work is not offered to you until you have earned a name.",
-      "coin": 3,
       "kit": ["dagger", "candle"],
       "carries": "a knife",
       "facts": [
-        ["Purse", "3 coin"],
+        ["Purse", "Nothing"],
         ["Carries", "A knife and a candle: your calling's arms and armour are not yours yet"],
         ["Known to", "Nobody"],
         ["Owes", "Nothing but your bed and your bread"],
@@ -26,7 +25,7 @@
       "line": "Your calling's kit, a little coin, and the road.",
       "say": "You have come for the work no one else will do. Every undertaking is open to you, and no one owns your time.",
       "facts": [
-        ["Purse", "What you came with"],
+        ["Purse", "5 coin"],
         ["Carries", "Your calling's arms and armour"],
         ["Known to", "Nobody"],
         ["Owes", "Nothing"],
@@ -36,13 +35,12 @@
     {
       "id": "aristocrat",
       "name": "Aristocrat",
-      "line": "Three hundred coin, a known name, and a debt.",
+      "line": "Ten thousand coin, a known name, and a debt.",
       "say": "Your house's name opens doors and its coin buys widely. You were raised to be obeyed, not to fight: you hire those who do. On the fifth day its creditor calls for a hundred.",
-      "coin": 300,
       "known": 1,
       "calling": "noble",
       "facts": [
-        ["Purse", "300 coin"],
+        ["Purse", "10,000 coin"],
         ["Calling", "None: a house. Others fight and delve for you, for coin"],
         ["Carries", "A dagger, and the purse that hires the rest"],
         ["Known to", "The town's people know your house"],
@@ -54,12 +52,11 @@
     {
       "id": "prince",
       "name": "Prince",
-      "line": "Six hundred coin, a claim, and a rival.",
+      "line": "A seat, a claim, and a rival.",
       "say": "You are heir to a seat, and the town speaks well of you. A claimant disputes it. Do a deed below the ground by the tenth day, or the claim passes.",
-      "coin": 600,
       "known": 2,
       "facts": [
-        ["Purse", "600 coin"],
+        ["Purse", "Not counted: a seat's means are reckoned between kingdoms, not in coin"],
         ["Carries", "Your calling's arms and armour"],
         ["Known to", "The town speaks well of you"],
         ["Owes", "A deed below the ground by the tenth day: the deep under the town gone down into. Undone, the claim passes"],

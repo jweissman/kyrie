@@ -59,7 +59,8 @@ export class ZxCards {
     // The engine's pages, drawn as they are, never paged again.
     return <ZxScreen.View parts={{ ...unpictured, paged: !!asked, kind: 'cards', id: `cards:${frame.screen.elapsed}:${table.mine}:${table.hers}`,
       head: ['FOG', ...scene.head ?? []], rows, lit: 0,
-      status: `${frame.screen.purse.coin} ${(frame.screen.purse.currency ?? 'coin').toUpperCase()}`,
+      status: frame.screen.purse.uncounted ? 'PURSE NOT COUNTED'
+        : `${frame.screen.purse.coin} ${(frame.screen.purse.currency ?? 'coin').toUpperCase()}`,
       title: 'The window table', lines, body: <ZxCards.Spread cards={ZxCards.table(table)} label="the table" /> }} />;
   }
   // The tricks as pips: two to win, filled for each taken.

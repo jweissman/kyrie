@@ -32,7 +32,7 @@ export class References {
   static Pack({ screen }: { screen: Screen }) {
     const owners = [...new Set(screen.items.map(i => i.ownerName))];
     return <div className="pack">
-      <p>{screen.purse.coin} coin · {screen.purse.rations} {screen.purse.rations === 1 ? 'ration' : 'rations'}</p>
+      <p>{screen.purse.uncounted ? 'Purse not counted' : `${screen.purse.coin} coin`} · {screen.purse.rations} {screen.purse.rations === 1 ? 'ration' : 'rations'}</p>
       {owners.map(o => <section key={o}><h3>{o} carries</h3>
         <p>{screen.items.filter(i => i.ownerName === o).map(i => `${i.name}${i.equipped ? ' (in hand)' : ''}`)
           .join(', ')}</p></section>)}
