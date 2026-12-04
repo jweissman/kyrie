@@ -34,8 +34,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the character as a folio', () => {
         const values = [...document.querySelectorAll('.character .values > div')].map(v => ({
           name: v.querySelector('dt')!.textContent!, word: v.querySelector('dd')!.textContent! }));
         // A light paper still, though toned to an aged vellum (OR-1090: its mean channel 191, from 220; the external
-        // design review of 1 December, 65e7636c6: one flat tone, #AE9C7C, its mean 151, under ink of 13).
-        return { light: (r! + g! + b!) / 3 > 140, dark: ink.slice(0, 3).reduce((a, x) => a + x, 0) / 3 < 80, values,
+        // design review of 1 December, 65e7636c6: one flat tone, #AE9C7C, its mean 151, under ink of 13; the night
+        // vellum of 4 December, OR-7510: #978668, its mean 130).
+        return { light: (r! + g! + b!) / 3 > 120, dark: ink.slice(0, 3).reduce((a, x) => a + x, 0) / 3 < 80, values,
           boxes: document.querySelectorAll('.character .stat-row, .character .mod').length,
           signs: document.querySelectorAll('.character .line-of svg, .character .spell-glyph').length,
           skillSigns: [...document.querySelectorAll('.character .skill-line')].some(l => /[+−-]\d/.test(l.textContent ?? '')) };
