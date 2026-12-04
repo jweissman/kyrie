@@ -44,7 +44,7 @@ export interface ZxParts {
   // focus and across: where the face sits in it (percentages of its height and width); sitter: a likeness, held with
   // its face in the middle of the cells the boxes leave (ZxGrids.clear), not the painting's middle.
   picture?: ZxPicture;
-  head?: string[]; status?: string; diamond?: { tone?: string; words: string[] };
+  head?: string[]; emblem?: string; status?: string; diamond?: { tone?: string; words: string[] };
   title?: string; lines: ZxLine[]; rows: ZxRow[];
   // What a template lays out under the words (a spread of cards, a table): its own, drawn in the box.
   body?: ReactNode;
@@ -106,6 +106,8 @@ export class ZxScreen {
         {...shaken ? { shaken: [shaken[0] * grid.cell, shaken[1] * grid.cell] as [number, number] } : {}} />}
       {parts.backdrop === 'embers' && <ZxEmbers.View grid={grid} />}
       <header className="zx-head" {...PageFrame.slot('header')}>
+        {parts.emblem && ZxScreen.udg[parts.emblem] && <svg className="zx-emblem" viewBox="0 0 8 8" aria-hidden="true"
+          focusable="false" shapeRendering="crispEdges"><path d={ZxScreen.cells(ZxScreen.udg[parts.emblem]!)} /></svg>}
         <span className="zx-where">{(parts.head ?? []).join(' · ')}</span>
         {parts.status && <span className="zx-status" data-region="status">{parts.status}</span>}
       </header>
@@ -140,6 +142,8 @@ export class ZxScreen {
   // claw split at the right, its handle under it.
   static readonly udg: Readonly<Record<string, readonly string[]>> = {
     the_book: ['........', '.##..##.', '###..###', '###..###', '###..###', '###..###', '.######.', '........'],
+    // The fight's sword (RoundsTold.head's emblem), point up and to the right: blade, guard, grip and pommel.
+    fight: ['......##', '.....###', '....###.', '#..###..', '.####...', '..##....', '.#.##...', '#...#...'],
     the_tools: ['........', '#####.#.', '######..', '#####.#.', '..##....', '..##....', '..##....', '..##....'] };
   // A cell's lit pixels as one path of unit squares.
   static cells(rows: readonly string[]): string {
