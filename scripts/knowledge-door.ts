@@ -56,7 +56,20 @@ export class KnowledgeDoor {
       'web/engine/kept-game.ts': 'kept player revision persistence',
       'src/cli/runner-fidelity.ts': 'promise-fidelity replay instrumentation',
     };
-    return { about: 'knowledge reads held by ratchets.json', manifest, crossing: [],
+    // The calls the projection crosses by (kept from the census of OR-527 when its JSON became generated).
+    const crossing = [
+      "Knowing.of(campaign): the projection of one player revision (here, present, inView, visited, marvels, knows, foresees, taught, teaches); Knowing.here(campaign), where the company stands, for what works the rows out",
+      "PlayerView.observe(campaign): what is perceived now (the snapshot)",
+      "PlayerView.chronicle(campaign): what has happened, as the company has it",
+      "PlayerFrame.of(campaign): the rows, legal by the runtime and worded and warranted by the projection",
+      "CompanyKnowledge.of(campaign, actor, labels): what was learnt",
+      "CompanyMap.of(campaign, actor, travel): the places remembered and the ways known",
+      "KnownCountry.of(world, actor): what the company knows of the country, for its map and its journeys (told, sighted, directions, looked, wayfinding, aimed)",
+      "CompanySenses (capable, standing, passages, acquainted, toldAt, family, label, noticer, growing, observations): what the company perceives of itself and about it, for the narrator and the glance's perception",
+      "PlayerFrame.knowing: the revision's projection, as the frame's consumers read it",
+      "BondsShown.of(campaign): whom the company holds a bond with, for the book's bonds on the character's page (Screen.bonds)",
+    ];
+    return { about: 'knowledge reads held by ratchets.json', manifest, crossing,
       counts: KnowledgeRatchets.counts(Ratchets.read(join(root, 'ratchets.json'))) };
   }
   // Each file's reads outside comments, by kind: "src/presentation/glance.ts" → { world: 12, facts: 3 }.
