@@ -54,9 +54,10 @@ export class Membership {
     current.inhabitants[company] = [...current.partyIds];
     current.inhabitants[recruit] = [];
     current.enlisted = { ...current.enlisted, [recruit]: company };
+    const world = Membership.sized(at.world, current, company);
     // Their creatures are no longer their group's members; who they now are among the company's is kept.
     const references = members.flatMap(id => at.module.entities.filter(e => e.creatureId === id).map(e => e.id));
-    return at.world.apply(references.flatMap(r => [
+    return world.apply(references.flatMap(r => [
       { kind: 'retract' as const, call: ModuleWriter.call('memberOf', r, recruit) },
       { kind: 'assert' as const, call: ModuleWriter.call('joinedAs', r, recruit) }]));
   }
@@ -88,7 +89,15 @@ export class Membership {
         { kind: 'assert' as const, call: ModuleWriter.call('memberOf', r, recruit) }]),
         ...here ? [{ kind: 'assert' as const, call: ModuleWriter.call('at', recruit, here) }] : []]);
     }
-    return world;
+    return Membership.sized(world, current, company);
+  }
+  // The company is the one who plays and at most three companions (the owner's ruling, 5 December): full, it can take
+  // no one more, and a recruit's offer says so (FullReading) rather than dropping anyone.
+  static readonly most = 4;
+  static sized(world: World, current: Current, company: string): World {
+    if (!world.module.relations.some(r => r.name === 'companyFull')) { return world; }
+    const call = ModuleWriter.call('companyFull', company), full = current.partyIds.length >= Membership.most;
+    return full === world.test(call) ? world : world.apply([{ kind: full ? 'assert' : 'retract', call }]);
   }
   // What each who leaves had put by when they joined is theirs again.
   private static repay(current: Current, bodies: string[], creatures?: CreatureStore) {
@@ -108,7 +117,7 @@ export class Membership {
     current.partyIds = current.partyIds.filter(id => id !== member);
     current.inhabitants[at.company] = [...current.partyIds];
     current.released = [...current.released ?? [], member];
-    return at.world.apply(['memberOf', 'fallen', 'awake', 'needsCare'].map(name => ({ kind: 'retract' as const,
+    return Membership.sized(at.world, current, at.company).apply(['memberOf', 'fallen', 'awake', 'needsCare'].map(name => ({ kind: 'retract' as const,
       call: name === 'memberOf' ? ModuleWriter.call(name, reference, at.company!) : ModuleWriter.call(name, reference) })));
   }
 }

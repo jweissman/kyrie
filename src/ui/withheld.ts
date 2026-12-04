@@ -3,6 +3,7 @@ import type { Row } from '../presentation/grouping-types';
 import { SkillReading, type Wanting } from '../presentation/skill-reading';
 import { CoinReading } from '../presentation/coin-reading';
 import { RefusalReading } from '../presentation/refusal-reading';
+import { FullReading } from '../presentation/full-reading';
 
 // The choices, with who makes each skilled one possible; and what the company could do, and why not now: a skill or
 // a thing nobody in it has (SkillReading), the coin for a ware on a counter (CoinReading), someone's will to serve it
@@ -23,7 +24,9 @@ export class Withheld {
     ...CoinReading.read(campaign).filter(s => Withheld.browsed.has(s.action.schema ?? ''))
       .map(s => ({ choice: { ...s.choice, time: s.choice.time ?? 1 }, action: s.action, wanting: CoinReading.why(s) })),
     ...RefusalReading.read(campaign).map(r => ({ choice: { ...r.choice, time: r.choice.time ?? 1 }, action: r.action,
-      wanting: RefusalReading.why(campaign, r) }))];
+      wanting: RefusalReading.why(campaign, r) })),
+    ...FullReading.read(campaign).map(r => ({ choice: { ...r.choice, time: r.choice.time ?? 1 }, action: r.action,
+      wanting: FullReading.why }))];
   }
   // "Can use it now", not "has": a bard senseless after a fight had been said not to have persuasion (round 8, N).
   static wanting(w: Wanting): string {
