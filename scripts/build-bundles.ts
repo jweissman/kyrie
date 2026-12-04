@@ -28,6 +28,8 @@ const { FeatureMap } = await import('./feature-map');
 await FeatureMap.run(['--write']);
 const { SrdManifest } = await import('./srd-manifest');
 if (SrdManifest.main([])) { throw new Error('SRD manifest build failed'); }
+const { SpecAudit } = await import('./spec-audit');
+if (SpecAudit.main([])) { throw new Error('Spec audit build failed'); }
 const { DocInventory } = await import('./doc-inventory');
 const { PaintingReport } = await import('../src/cli/painting-report');
 await PaintingReport.write(process.cwd());

@@ -29,6 +29,7 @@ out
 /doc/architecture/mission-21/rules/srd-fidelity.md
 /doc/architecture/mission-21/rules/srd-manifest.md
 /doc/architecture/mission-21/rules/srd-manifest.json
+/doc/architecture/mission-21/spec-audit.md
 /scripts/quality/baseline.json
 /scripts/quantity/baseline.json
 /scripts/**/*.last.json

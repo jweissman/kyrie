@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'bun:test';
 import { Haystack } from '../../scripts/haystack';
 import { FeatureCoverage } from '../../scripts/features/coverage';
+import { SpecAudit } from '../../scripts/spec-audit';
+import { readFileSync } from 'node:fs';
 
 describe('haystack', () => {
+  it('builds the expensive-spec audit from recorded timings', () => {
+    expect(SpecAudit.main([])).toBe(0);
+    expect(readFileSync('doc/architecture/mission-21/spec-audit.md', 'utf8')).toContain('# The expensive specs, audited');
+  });
   it('selects the same canonical issues and can filter them', () => {
     const all = Haystack.rows();
     expect(all.length).toBeGreaterThan(0);

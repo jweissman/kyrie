@@ -7,7 +7,8 @@
 // country itself stays. A keyword reading of the source, to steer the migration, not to decide it: the counts are
 // the plan's measure (Mission 21's completion plan, §1).
 //   bun scripts/spec-audit.ts [--over=15]
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { AtomicFile } from '../src/cli/atomic-file';
 
 type Kind = 'generated world' | 'authored campaign' | 'tiny world' | 'browser' | 'unit';
 interface Audited { file: string; seconds: number; kind: Kind; cases: number; local: number; classes: Set<string> }
@@ -30,7 +31,7 @@ export class SpecAudit {
   static main(args: string[]): number {
     const over = Number(args.find(a => a.startsWith('--over='))?.slice(7) ?? 15) * 1000;
     const times = (JSON.parse(readFileSync('test/timings.json', 'utf8')) as { files: Record<string, number> }).files;
-    const rows = Object.entries(times).filter(([f, ms]) => ms > over && existsSync(f))
+    const rows = Object.entries(times).filter(([f, ms]) => ms > over && existsSync(f) && statSync(f).isFile())
       .map(([f, ms]) => this.audit(f, ms)).sort((a, b) => b.seconds - a.seconds);
     const cases = rows.reduce((n, r) => n + r.cases, 0), local = rows.reduce((n, r) => n + r.local, 0);
     const migrated = rows.filter(r => r.kind === 'tiny world' || r.kind === 'unit').length;
@@ -46,7 +47,7 @@ export class SpecAudit {
       '| file | s | starts | cases | local | about |', '|---|---|---|---|---|---|',
       ...rows.map(r => `| ${r.file.replace('test/', '')} | ${Math.round(r.seconds)} | ${r.kind} | ${r.cases} | `
         + `${r.local} | ${[...r.classes].join(', ')} |`)];
-    writeFileSync('doc/architecture/mission-21/spec-audit.md', `${lines.join('\n')}\n`);
+    AtomicFile.writeSync('doc/architecture/mission-21/spec-audit.md', `${lines.join('\n')}\n`);
     console.log(lines.slice(4, 7).join('\n'));
     return 0;
   }
