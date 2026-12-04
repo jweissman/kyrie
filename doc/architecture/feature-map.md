@@ -1243,7 +1243,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ draws one night sky for every instrument that shows it: one catalogue, one projection, no glow
   - ✓ cross-fades one who asks for less motion, the view going out and coming back changed, nothing sliding
   - ✓ goes from one sign drawn up to another drawn back and in again, the one it goes to always nearer its place
-  - ✓ draws the canvas of the sky again only when its nearest stars have moved a quarter of a pixel
+  - ✓ lays each depth of the sky as a strip drawn once, drawn again only past its margin
   - ✓ each see acts the others do not
   - requirement OR-1211 P1: One path to a protagonist (the owner, 26 November: "the engine should be the only way to generate…
   - requirement OR-153 P1: Perk selection as the last stage of character creation: the owner, "I do think adding perk…
