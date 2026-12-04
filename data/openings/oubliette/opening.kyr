@@ -64,9 +64,11 @@ Module oubliette "The mill at the ford" {
   Action rope_to_wenna(actor: group) "Throw the straw rope at Wenna's feet" {
     Speaker wenna.
     Requires able(actor) and at(actor, pit) and at(wenna, pit) and ropeFound(actor) and not benighted(actor)
-      and not willing(wenna, actor) and not travelsWith(wenna, actor).
+      and not willing(wenna, actor) and not travelsWith(wenna, actor) and not companyFull(actor).
     Time 1 minute.
-    On success { Assert willing(wenna, actor). }
+    // Won, she comes: one act, never a second "Ask to join" (the teleplay's gap list).
+    Resolve enlist(wenna, actor).
+    On success { Retract at(wenna, pit). Assert travelsWith(wenna, actor). }
     Result "Wenna looks at the rope, then at you. 'A spy would have climbed,' she says. She picks up the end.".
   }
 

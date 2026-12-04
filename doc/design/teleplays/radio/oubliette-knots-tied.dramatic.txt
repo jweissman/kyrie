@@ -14,16 +14,13 @@ NARRATOR. The straw rope reaches the grate. A bar of it is rusted through.
 NARRATOR. Wenna looks at the rope, then at you.
 WENNA HALE. A spy would have climbed.
 [She picks up the end.]
-
--- SCENE. the oubliette under the mill --
-[chooses: Ask Wenna Hale to join the company]
-VOICE. Then we go up together. You lead. I still don’t like your face.
+WENNA HALE. Then we go up together. You lead. I still don’t like your face.
 [and puts the nail in her belt.]
 
 -- SCENE. the wheel-race cellar --
 [chooses: To the wheel-race cellar]
 NARRATOR. Along the race-edge the dark moves. Three rats the size of cats come up out of the water and stand their ground, squealing.
-NARRATOR. The race rats are watching you. In 6 minutes they will be on you.
+NARRATOR. The race rats are watching you. In a few minutes they will be on you.
 
 -- SCENE. the wheel-race cellar: a fight --
 [chooses: Attack the race rats]
@@ -44,8 +41,7 @@ NARRATOR. The bell-rope hangs cut, a yard above the floor.
 [chooses: Cut Aled Hale loose from the grain-post]
 NARRATOR. The ropes fall. Aled takes down his threshing-flail from the wall.
 ALED HALE. Morrow sleeps his riders in my barn. He keeps the yard himself. I’ll stand there with you.
-NARRATOR. Aled Hale thinks about it, then nods.
-ALED HALE. For a while, then.
+ALED HALE. Why not. It’s not as if anything is keeping me here.
 
 -- SCENE. the wheel-race cellar --
 [chooses: Down to the wheel-race cellar]
@@ -54,31 +50,26 @@ ALED HALE. For a while, then.
 -- SCENE. the mill yard at the ford above Oakhythe --
 [chooses: Up to the mill yard at the ford above Oakhythe]
 NARRATOR. Captain Morrow turns from the wheel with his axe already out. ‘The miller’s girl and the stranger,’ he says. ‘I did say noon.’
-NARRATOR. Captain Morrow will give you a few minutes, no more.
+NARRATOR. Captain Morrow will give you 10 minutes, no more.
 
 -- SCENE. the mill yard at the ford above Oakhythe: a fight --
 [chooses: Attack Captain Morrow]
-[EDITOR: nothing is told here.]
 NARRATOR. Aled Hale uses Sweeping Strike on Captain Morrow, and misses.
 NARRATOR. Wenna Hale uses Sweeping Strike on Captain Morrow, and misses.
 NARRATOR. Aud uses Sweeping Strike on Captain Morrow, and it lands, for 9. Captain Morrow turns the worst of it aside.
 NARRATOR. Captain Morrow hits Wenna Hale with the battleaxe, for 12. Wenna Hale falls. Wenna Hale is beaten, and yields.
 NARRATOR. You are beaten, and yield.
-NARRATOR. Morrow comes at you across the cobbles.
+[chooses: Attack Captain Morrow]
+NARRATOR. Captain Morrow hits Aud.
+NARRATOR. Aud falls.
+NARRATOR. Aud fails to resist (death).
+NARRATOR. Aud is beaten, and yields.
+NARRATOR. You are beaten, and yield.
 [chooses: Attack Captain Morrow]
 NARRATOR. Wenna Hale uses Guard on Aud. Until their guard acts again, blows aimed at Aud meet the guard instead.
 NARRATOR. Aled Hale uses Second Wind. Aled Hale recovers 3.
 NARRATOR. Wenna Hale steps in front of Aud. Captain Morrow uses Cleave on Aud, and it lands, for 11. Wenna Hale falls. Wenna Hale is beaten, and yields.
 NARRATOR. You are beaten, and yield.
-[chooses: Attack Captain Morrow]
-VOICE. You know where to find me.
-NARRATOR. Aled Hale will not forget what you did.
-NARRATOR. Aud uses Sweeping Strike on Captain Morrow, and it lands, for 8. Captain Morrow falls. Captain Morrow is beaten, and yields. Aud looks away solemnly.
-NARRATOR. The fight is won.
-NARRATOR. Morrow throws down his axe. ‘Enough! Take the mill.’
-NARRATOR. Morrow’s riders saddle in a hurry and splash away over the ford. Aled pulls the toll-chest out from under the wheel-house floor and opens it. ‘Half is yours,’ he says. ‘Wenna goes where she likes. She always did.’
-NARRATOR. Aled cuts the noose down from the wheel and stays by his mill.
-NARRATOR. The wheel turns again over the ford. The ford road goes down into Oakhythe.
 
 -- SCENE. the road into Oakhythe --
 [chooses: To the road into Oakhythe]
