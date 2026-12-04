@@ -1,4 +1,5 @@
 {
   "spec-horizons.horizon": {"direction":"max","value":310},
-  "spec-horizons.rules": {"direction":"min","value":86}
+  "spec-horizons.rules": {"direction":"min","value":86},
+  "world-starters": {"direction":"min","value":702}
 }

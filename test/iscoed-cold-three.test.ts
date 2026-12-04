@@ -43,7 +43,7 @@ describe('the drove road, after the third cold play', () => {
 // And the first reference-loop cold round (RL1: Hawise, a human warrior, three expeditions on s0), its moves replayed
 // (test/fixtures/cold/rl1-lines.txt: the player's lines, each sale they made by pressing Levan's talk written as the
 // sale it did), each defect held where it was met (OR-7530 to OR-7535); kept here among the cold plays' replays, so
-// that no new spec file starts a whole world (test/world-starters.json).
+// that no new spec file starts a whole world (ratchets.json).
 const lines = readFileSync(new URL('./fixtures/cold/rl1-lines.txt', import.meta.url), 'utf8').split('\n').filter(Boolean);
 const rlRows = (s: Said) => [...s.offer.primary, ...s.offer.rest];
 describe('the first reference-loop cold round', () => {

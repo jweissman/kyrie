@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { SpecHorizons } from './spec-horizons';
 import { RatchetMerge, type RatchetLedger } from './ratchet-merge';
+import { WorldStarters } from './world-starters';
 
 class Ratchets {
   static read(file: string): RatchetLedger { return JSON.parse(readFileSync(file, 'utf8')) as RatchetLedger; }
@@ -19,7 +20,8 @@ if (import.meta.main) {
     const file = 'ratchets.json', kept = Ratchets.read(file), counts = SpecHorizons.census();
     const measured = { ...kept,
       'spec-horizons.horizon': { direction: 'max' as const, value: counts.horizon },
-      'spec-horizons.rules': { direction: 'min' as const, value: counts.rules } };
+      'spec-horizons.rules': { direction: 'min' as const, value: counts.rules },
+      'world-starters': { direction: 'min' as const, value: WorldStarters.list().length } };
     Ratchets.write(file, RatchetMerge.merge(kept, kept, measured));
   } else {
     throw new Error('Usage: bun scripts/ratchets.ts merge <base> <ours> <theirs> | update');
