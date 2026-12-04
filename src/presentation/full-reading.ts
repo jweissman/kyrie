@@ -1,5 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
-import { type Operator, ModuleWriter } from 'kyr-lang';
+import type { Operator } from 'kyr-lang';
+import { Membership } from '../campaign/membership';
 import type { PublicChoice } from './action-presentation';
 import { PlayerView } from './player-view';
 import { PlayerRevision } from './player-revision';
@@ -14,14 +15,7 @@ export class FullReading {
     return PlayerRevision.of(campaign).reading('company full', () => this.crowded(campaign));
   }
   private static crowded(campaign: Campaign): Crowded[] {
-    const world = campaign.world, actor = campaign.playerActor;
-    const full = actor && ModuleWriter.call('companyFull', actor);
-    if (!actor || !full || !world.module.relations.some(r => r.name === 'companyFull') || !world.test(full)) { return []; }
-    const joining = new Set(campaign.module.actions.filter(a => a.resolve?.name === 'enlist').map(a => a.id));
-    const roomy = world.apply([{ kind: 'retract', call: full }]);
-    const legal = new Set(campaign.offered().map(a => a.id));
-    const opened = campaign.operators.applicable(roomy, actor, joining).filter(op => !legal.has(op.id));
-    return PlayerView.offer(campaign, opened);
+    return PlayerView.offer(campaign, Membership.crowded(campaign));
   }
   static readonly why = 'The company is full: you and three companions. Someone must stay behind first.';
 }
