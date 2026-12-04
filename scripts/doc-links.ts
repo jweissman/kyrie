@@ -7,6 +7,7 @@
 //   bun scripts/doc-links.ts [--list]
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
+import generated from './generated-outputs.json';
 
 export interface Broken { file: string; link: string }
 export class DocLinks {
@@ -20,7 +21,8 @@ export class DocLinks {
     return files.flatMap(file => [...readFileSync(file, 'utf8').matchAll(/\]\(([^)\s]+)\)/g)]
       .map(m => decodeURI(m[1]!.split('#')[0]!))
       .filter(link => link && !/^[a-z]+:/i.test(link) && !link.startsWith('/') && /^[\w./-]+$/.test(link))
-      .filter(link => !existsSync(normalize(join(dirname(file), link))) && !this.record(file, link))
+      .filter(link => !existsSync(normalize(join(dirname(file), link))) && !this.record(file, link)
+        && !this.generated(normalize(join(dirname(file), link))))
       .map(link => ({ file, link })));
   }
   // Every path into doc/ that the code cites and finds nothing at: the repository's, or a package's own
@@ -44,7 +46,10 @@ export class DocLinks {
   }
   // A script's own output: a directory it writes, in a place that is there.
   private static output(file: string, link: string): boolean {
-    return file.startsWith('scripts/') && !/\.\w+$/.test(link) && existsSync(dirname(link));
+    return this.generated(link) || file.startsWith('scripts/') && !/\.\w+$/.test(link) && existsSync(dirname(link));
+  }
+  private static generated(path: string): boolean {
+    return generated.outputs.some(output => output.when === 'on-demand' && output.path === path && existsSync(output.producer));
   }
   static main(args: string[]): number {
     const broken = [...this.broken(), ...this.uncited()];

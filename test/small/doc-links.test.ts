@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { DocLinks } from '../../scripts/doc-links';
+import generated from '../../scripts/generated-outputs.json';
 
 // The documentation stays findable (the owner, 14 November: the README a mess, still naming old missions, and earlier
 // consolidations had not reached the cause). Every link in it and every doc/ path the code cites finds what it names;
@@ -10,6 +11,16 @@ const months = 'January|February|March|April|May|June|July|August|September|Octo
 const dated = new RegExp(`\\b[Mm]ission[- ]\\d+|\\b20\\d\\d-\\d\\d-\\d\\d\\b|\\b\\d{1,2} (${months})\\b`);
 
 describe('the documentation', () => {
+  it('builds declared install outputs and keeps generated outputs out of Git', () => {
+    const outputs = generated.outputs, tracked = Bun.spawnSync(['git', 'ls-files', '-z']);
+    expect(tracked.exitCode).toBe(0);
+    const files = new Set(tracked.stdout.toString().split('\0'));
+    expect(new Set(outputs.map(output => output.path)).size).toBe(outputs.length);
+    expect(outputs.filter(output => !existsSync(output.producer)).map(output => output.producer)).toEqual([]);
+    expect(outputs.filter(output => output.when === 'install' && !existsSync(output.path)).map(output => output.path))
+      .toEqual([]);
+    expect(outputs.filter(output => files.has(output.path)).map(output => output.path)).toEqual([]);
+  });
   it('finds what every link names, and every path the code cites', () => {
     expect([...DocLinks.broken(), ...DocLinks.uncited()]).toEqual([]);
   });
