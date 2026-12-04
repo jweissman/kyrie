@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 322 capabilities, 157 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 665 pins (633 met, 1 missing, 31 unwritten; 66 experience pins in 6 families); 1177 live rows, 374 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 322 capabilities, 157 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 669 pins (637 met, 1 missing, 31 unwritten; 66 experience pins in 6 families); 1178 live rows, 374 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -142,7 +142,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
   - requirement OR-7340 P1: Fleeing made much better: a flight is played, not rolled once: who runs first, what is dropped,…
-- **Fights that cost** · represented · 35 met · 29 wanted · 26 defects
+- **Fights that cost** · represented · 39 met · 30 wanted · 26 defects
+  - ✓ matches the band to a company of one, two and three: the same for one, more of its kind for more
+  - ✓ never sets a band past deadly for the company's size and level
+  - ✓ is the same band in a replay and in a fight of another seed: nothing is drawn
+  - ✓ leaves a fight not read against its company (an arena's) as it was
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ is a sword and the round in words, and the fight page draws no red of its own
@@ -172,6 +176,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ tells a lone mage, by the sound of it, that what she would draw out could end her, and leads her neither in nor at it
   - ✓ offers words to the bands that would hear them, each at a turn it gives, and none to a band that comes at once
   - requirement OR-7545 P1: The reference expedition (the cold round RL1's play, s0, a warrior with the two warriors the…
+  - requirement OR-7546 P2: OR-7545 matched each band to the company at the fight's start (BandMatch, by the SRD's budget,…
   - requirement CP-19 P1: Split from CP-18: the first hour's fights on the representative route (the content thread's 3x to…
   - direction R10-01 P1: Combat as a mode of the scene (amendment 6 E, amendment 7 (1)): the fight is still its own page;…
   - direction OR-1077 P2: The lenses' rail carries into a fight (the owner: "we could retain some of our idioms into combat;…

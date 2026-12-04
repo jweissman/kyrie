@@ -2380,7 +2380,7 @@ Also kept, without comment: arrival, plea, greeting, greeted, petted, warned, yi
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 1 | 32 | 3 | 6 | 23 | 7 |
+| 1 | 33 | 3 | 6 | 23 | 7 |
 
 #### temperament
 
@@ -2405,6 +2405,12 @@ Where it lives and what it defends; where it goes when beaten or frightened off.
 *Kyr · relation(group, group)* · `rule:inhabitants.beside`
 
 One of a party that fights beside another (a chief's guards, his shaman, his wolf): a fight with any of them where they stand together is with all of them (src/campaign/beside.ts).
+
+#### matchedBand
+
+*Kyr · relation(group)* · `rule:inhabitants.matchedBand`
+
+A band the deep composed for a company of one (data/generation/deep/rooms.kyrt), read against the company that comes (src/rules/band-match.ts, OR-7545): an author's own fight is met as it was written.
 
 #### warning, onslaught, flinch
 

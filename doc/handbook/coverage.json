@@ -1010,7 +1010,7 @@
     "faithful": 232,
     "adapted": 42,
     "represented": 21,
-    "kyr": 488,
+    "kyr": 489,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 423,
+      "kyr": 424,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -17035,6 +17035,13 @@
   {
    "id": "rule:inhabitants.beside",
    "title": "beside",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-inhabitants"
+  },
+  {
+   "id": "rule:inhabitants.matchedBand",
+   "title": "matchedBand",
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-inhabitants"
