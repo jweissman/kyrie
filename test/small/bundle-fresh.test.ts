@@ -17,6 +17,6 @@ describe('the page\'s bundle', () => {
     await Promise.all([AssetCatalog.write(root), AssetCatalog.write(root)]);
     expect(JSON.parse(readFileSync(join(root, 'web/bundles.generated.json'), 'utf8'))['data/rules/core.kyr'])
       .toBe(readFileSync(join(root, 'data/rules/core.kyr'), 'utf8'));
-    expect(readdirSync(join(root, 'web')).filter(file => /^\.bundles-.*\.tmp$/.test(file))).toEqual([]);
+    expect(readdirSync(join(root, 'web')).filter(file => /^bundles\.generated\.json\..*\.tmp$/.test(file))).toEqual([]);
   });
 });

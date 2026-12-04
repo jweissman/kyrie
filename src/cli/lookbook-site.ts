@@ -85,6 +85,8 @@ export class LookbookSite {
     + '{return;}document.querySelectorAll("iframe.lb-element").forEach(function(f){if(f.contentWindow===e.source)'
     + '{f.style.height=Math.max(60,d.height)+"px";}});});})();</script>';
   static async site(out: string) {
+    const { LookbookTool } = await import('./lookbook');
+    await LookbookTool.main(['--build-only']);
     await mkdir(out, { recursive: true });
     await writeFile(join(out, 'index.html'), LookbookSite.page(LookbookSite.facts()));
     await writeFile(join(out, 'specimen.html'), LookbookSite.document('<div id="specimen"></div>',

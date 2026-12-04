@@ -10,14 +10,16 @@ import { resolve } from 'node:path';
 import { LookbookRows } from './lookbook-rows';
 import { LookbookSite } from './lookbook-site';
 import { FrameCensus } from './frame-census';
+import { AtomicFile } from './atomic-file';
 
 export class LookbookTool {
   static readonly root = resolve(import.meta.dir, '../..');
   static async main(args: string[]): Promise<number> {
     const rows = await LookbookRows.make();
     if (args.includes('--check')) { return LookbookTool.check(rows); }
-    await writeFile(resolve(this.root, LookbookRows.file), LookbookRows.text(rows));
-    await writeFile(resolve(this.root, LookbookSite.snapshot), LookbookSite.specimens(rows));
+    await AtomicFile.write(resolve(this.root, LookbookRows.file), LookbookRows.text(rows));
+    await AtomicFile.write(resolve(this.root, LookbookSite.snapshot), LookbookSite.specimens(rows));
+    if (args.includes('--build-only')) { return 0; }
     const found = FrameCensus.divergences().length, held = FrameCensus.kept().count;
     // The census written only where it has fallen (or with --census, to hold a new one): it never rises unseen.
     if (found <= held || args.includes('--census')) { await writeFile(resolve(this.root, FrameCensus.file), FrameCensus.text()); }

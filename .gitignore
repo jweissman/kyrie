@@ -5,6 +5,8 @@ node_modules
 out
 /doc/architecture/feature-map.md
 /web/bundles.generated.json
+/web/lookbook/rows.generated.json
+/doc/lookbook/specimens.html
 # the old places of out/site and out/kyrie, kept ignored where a checkout still has them
 /site
 dist
