@@ -7,7 +7,6 @@ import travellers from '../../data/generation/scenes/travellers.json';
 import text from '../../data/generation/scenes/travellers.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
 import { RegionKey } from './region-key';
-import { Hires } from './hires';
 
 // Who in a generated region would go along with a company: the traveller at each inn, whose calling is a class (a
 // drover can fight, a pilgrim pray, a tinker open locks). Asked whether they would come along, they say what brings
@@ -104,10 +103,8 @@ export class RegionRecruits {
       : (wanted ? this.near[wanted] ?? [] : []).find(c => allowed.includes(c))
         ?? allowed.find(c => Canon.classes[c]?.adventuring !== false) ?? 'commoner';
     // A real price beside what a newcomer has and owes: at three coin a sellsword was no decision, and fought every
-    // fight of the first hour for a debtor fifty in debt (Mission 20's cold rounds: "no fight cost a hit point"). At
-    // six a hero's first return hired the whole town; at forty-five and up one, and not two (the wealth chart's poor
-    // start, OR-7451: "only being able to hire a few mediocre companions to start").
-    const hire = Hires.mediocre + 5 * (i % 3), brings = this.brings[s.calling] ?? this.table.passing;
+    // fight of the first hour for a debtor fifty in debt (Mission 20's cold rounds: "no fight cost a hit point").
+    const hire = 6 + (i % 3), brings = this.brings[s.calling] ?? this.table.passing;
     const pronoun = s.pronouns?.traveller, they = { he: 'he', she: 'she' }[pronoun ?? ''] ?? 'they';
     return KyrTemplates.group(this.template, 'traveller', { id, name: q(s.traveller), at, role: q(s.calling), ancestry,
       calling, pronouns: pronoun ? ` Pronouns ${pronoun}.` : '', hire: String(hire), they, brings }, 'recruits');

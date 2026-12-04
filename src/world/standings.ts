@@ -33,15 +33,22 @@ export class Standings {
   // calling's arms and armour; what the origin gives them besides (a letter, a token) is still theirs. Their purse is
   // the wealth chart's alone (started), not their trade's coin besides.
   static kit(member: CreatureGenerationContext): CreatureGenerationContext {
-    const kit = this.of(member.standing).kit, charted = { ...member, charted: true as const };
+    const kit = this.of(member.standing).kit;
+    const charted = this.chosen(member.standing) ? { ...member, charted: true as const } : member;
     return kit ? { ...charted, outfit: 'own', gear: [...kit, ...member.gear ?? []], weapon: kit[0] } : charted;
   }
-  // Where the company begins, as the origin told them, and the coin it sets out with: the wealth chart's for the
-  // standing at the life's level (Wealth: OR-7451), whatever the origin; a prince's not counted.
+  // Where the company begins, as the origin told them, and the coin it sets out with: for a standing chosen, the
+  // wealth chart's at the life's level (Wealth: OR-7451), whatever the origin, a prince's not counted; for a hero's,
+  // today's start, the origin's still, until the hero's own five coin comes with the walks and hires that answer it
+  // (OR-7518).
   static started<T>(told: { start: T; coin: number } | undefined, member: CreatureGenerationContext | undefined)
     : { start?: T; coin?: number } {
-    return told ? { start: told.start, coin: Wealth.coin(this.of(member?.standing).id, member?.level ?? 0) } : {};
+    if (!told) { return {}; }
+    const standing = this.of(member?.standing).id;
+    return { start: told.start, coin: this.chosen(standing) ? Wealth.coin(standing, member?.level ?? 0) : told.coin };
   }
+  // A standing other than the hero's, today's start.
+  static chosen(id: string | undefined): boolean { return this.of(id).id !== this.default; }
   // The day's work of the town (data/standing/labour) and the standing's own module, bound to the town the life
   // begins in. A prince where the town has no deep under it has no deed to do: a hero's start stands in.
   static modules(region: Region, home: Settlement | undefined, at: { base: BundleSource;

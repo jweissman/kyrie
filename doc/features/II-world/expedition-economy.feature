@@ -43,14 +43,10 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       Hero has maybe 5gp at level 0 ... Aristocrat can start with 10k gp ... Prince should not have monetary
       constraints"). One Deem table, data/generation/tables/wealth.json, by standing and level 0–20 (the rise the
       DMG's "Starting at Higher Level", low-magic column, at its dice's mean): commoner 0, hero 5, aristocrat 10,000,
-      prince uncounted (a purse of 1,000,000 no price reaches, said "Purse not counted" by every client). Every origin
-      life's coin is the chart's (Standings.started), its trade's coin not added (charted); a mediocre hire in the
-      first town is 45 coin and up (Hires.mediocre), one within a first return and not two. The one waiting on the
-      deep's ledge comes down for a share of the take, 10 coin owed and taken from the first found (Hires.share), not
-      paid before: alone at five coin the careful policy had fallen on 14 of 32 lives (talirawe on every first trip).
-      The world gate's economy group, before → after, no band widened: first expedition richer 100% → 100%; second
-      return buys a new ware 69% → 69% (OR-7390); debt lives holding the fifty 100% → 100%; median first return
-      86 → 76; lives fallen 0 → 0. The aristocrat's debt clock is OR-7517; the prince's means between kingdoms OR-7516
+      prince uncounted (a purse of 1,000,000 no price reaches, said "Purse not counted" by every client). A life that
+      chooses its standing sets out with the chart's coin (Standings.started), its trade's coin not added (charted).
+      The hero's own five coin, today's default start, is OR-7518; the aristocrat's debt clock OR-7517; the prince's
+      means between kingdoms OR-7516
     When: M22-beta, World
 
   @OR-7516 @P2 @direction
@@ -67,4 +63,18 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       fifth day (data/standing/aristocrat): a debt paid without a thought, its clock no pressure. Wanted: a debt
       sized to the house (a share of its wealth, or what coin cannot settle: a marriage, a favour, a name), so that
       the fifth day is still a decision | purse-1204, 4 December
+    Status: open (4 Dec)
+
+  @OR-7518 @P1 @requirement
+  Scenario: The hero, today's start, sets out with the wealth chart's five coin, and the world answers it
+    Wanted: The chart's hero row (5 coin at level 0–1, OR-7451) for the default start, with the first town's hires
+      priced so a hero affords one mediocre companion after a first expedition and not two, and a way through the poor
+      start. Tried on purse-1204 (CI run 47263294838): with travellers at 45 and the ledge's companion come down for a
+      10-coin share of the take, owed and not paid before, the world gate's economy group held unwidened (first
+      expedition richer 100%, second return a new ware 69% as on main, debt lives holding the fifty 100%, median
+      first return 76, no life fallen; alone at five coin 14 of 32 had fallen). But about 80 specs in 35 files script
+      a hero's start on the origin's coin and a six-coin hire (the golden walks and their kept traces, the iscoed,
+      weir and sea-gate cold-play routes, lantern, store wares, the first dungeon, the reference loop): each to be
+      walked again on five coin and re-pinned, or given its purse by the spec. Acceptance: the default start's purse
+      the chart's, those specs green, and the economy bands held unwidened | purse-1204, 4 December
     Status: open (4 Dec)

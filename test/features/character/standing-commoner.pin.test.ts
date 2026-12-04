@@ -40,8 +40,9 @@ describe('Character › The commoner lives in the engine', () => {
       expect(n('quantity', 'party', 'gold')).toBeGreaterThanOrEqual(0);
     };
     const aims = () => (s.aims ?? []).map(a => a.id);
-    // Three coin and a knife; nobody's; the living to make the one aim of the standing.
-    expect([n('quantity', 'party', 'gold'), holds('stationOf', 'party', 'station_commoner')]).toEqual([3, true]);
+    // No coin and a knife (the wealth chart, OR-7451: "commoner should start with literally nothing"); nobody's; the
+    // living to make the one aim of the standing.
+    expect([n('quantity', 'party', 'gold'), holds('stationOf', 'party', 'station_commoner')]).toEqual([0, true]);
     await act('^To the landing');
     expect(aims()).toContain('standing__living');
     let days = 0;

@@ -32,11 +32,9 @@ describe('the reference game\'s start', () => {
     // Its keeper counts off none of the country's old places, nor tells of the countries beyond.
     expect(text).not.toContain(`Topic ${t}_country_asked `);
     expect(text).not.toMatch(new RegExp(`_told_${t} with`));
-    // Inside, on the ledge at the foot of the stair, someone who would come down with the company for a share of the
-    // take, owed and not paid before (OR-7451: a hero's five coin hires no one, and a lone first descent had fallen).
+    // Inside, on the ledge at the foot of the stair, someone who would come down with the company, for a fee.
     expect(text).toMatch(new RegExp(`Person ${t}_ud_waiting .* at ${t}_ud `));
-    expect(text).toMatch(new RegExp(`Initially Set hire\\(${t}_ud_waiting\\) to 0`));
-    expect(text).toMatch(new RegExp(`Rule ${t}_ud_waiting_paid when ${t}_ud_waiting_owed\\(party\\)`));
+    expect(text).toMatch(new RegExp(`Initially Set hire\\(${t}_ud_waiting\\) to [1-9]`));
     // What it knows of the stones leads to the shrine-keeper, then down.
     expect(text).toContain(`Objective ${t}_wood_go `);
     expect(text).toContain(`Objective ${t}_wood_below `);
