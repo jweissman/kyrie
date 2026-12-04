@@ -22,12 +22,12 @@ describe('a company of four', () => {
       expect(act?.command).toBeDefined();
       await t.perform(act!.command!);
     }
-    expect(t.campaign.current.partyIds).toHaveLength(4);
+    expect(t.campaign.fighters).toHaveLength(4);
     const fourth = recruit(ScreenModel.build(t.campaign), 'Fenn');
     expect(fourth?.command).toBeUndefined();
     expect(fourth?.disabled).toMatch(/company is full/);
     expect(t.campaign.offered().some(a => a.schema === 'recruit')).toBe(false);
-    expect(t.campaign.current.partyIds).toHaveLength(4);
+    expect(t.campaign.fighters).toHaveLength(4);
     // One told to stay behind makes room, and the fourth can be asked again.
     const stay = t.campaign.offered().find(a => a.schema === 'hold_here');
     expect(stay).toBeDefined();
