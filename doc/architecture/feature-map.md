@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 322 capabilities, 156 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 665 pins (633 met, 1 missing, 31 unwritten; 66 experience pins in 6 families); 1174 live rows, 374 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 322 capabilities, 156 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 659 pins (626 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1172 live rows, 374 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -142,7 +142,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
   - requirement OR-7340 P1: Fleeing made much better: a flight is played, not rolled once: who runs first, what is dropped,…
-- **Fights that cost** · represented · 35 met · 29 wanted · 26 defects
+- **Fights that cost** · represented · 33 met · 28 wanted · 26 defects
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ is a sword and the round in words, and the fight page draws no red of its own
@@ -159,8 +159,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ lets a thief steal through the forecourt past the dead of the mound, and not a warrior
   - ✓ unseen, comes out by the far way with no fight, the dead still where they stood
   - ✓ seen, is in the forecourt, and the dead fall on it
-  - ✓ lets the first barrow's beasts and dead strike a warrior in mail at the SRD's rate, none one blow in twenty
-  - ✓ keeps a person of no calling to the blows its scores give it
   - ✓ Globe of Invulnerability and Aegis of Faith are executable
   - ✓ the warded is no one a foe can aim at, nor caught with the rest; it can still aim at itself
   - ✓ in a fight, no blow is offered at the warded one
@@ -171,7 +169,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ says a parley whose failure is a fight that could end a lone thief is one, asks, and leads the way back
   - ✓ tells a lone mage, by the sound of it, that what she would draw out could end her, and leads her neither in nor at it
   - ✓ offers words to the bands that would hear them, each at a turn it gives, and none to a band that comes at once
-  - requirement OR-7545 P1: The reference expedition (the cold round RL1's play, s0, a warrior with the two warriors the…
   - requirement CP-19 P1: Split from CP-18: the first hour's fights on the representative route (the content thread's 3x to…
   - direction R10-01 P1: Combat as a mode of the scene (amendment 6 E, amendment 7 (1)): the fight is still its own page;…
   - direction OR-1077 P2: The lenses' rail carries into a fight (the owner: "we could retain some of our idioms into combat;…
@@ -236,7 +233,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is on the map alone, its aim leading there in gold, and the map sets out on it
   - ✓ takes a second expedition down to where the first made sure, in one act, by the same legs
   - ✓ tells the frontier from the retreat underground, and sees an aim through
-  - ✓ never draws a retreat as worth a look
+  - ✗ never draws a retreat as worth a look
   - ✓ never draws a way back as worth a look for another aim, and says which aim
   - requirement NM-01 P1: No road junctions: a road out goes into a town and back out (16–23 ways a seed, at most 2 hexes);…
   - requirement OR-344 P2: Journeys over known ways: the capability as its pins hold it (the land is revealed as a journey…
@@ -352,7 +349,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The company
 
-- **Companions and hirelings** · represented · 9 met · 15 wanted · 3 defects
+- **Companions and hirelings** · represented · 9 met · 13 wanted · 3 defects
   - ✓ walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
   - ✓ draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
   - ✓ tells where home was, where next and the trade, then comes along for twenty coin, the counter shut
@@ -373,8 +370,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-7341 P1: People lost on the way without dying: a companion left wounded where they fell, taken, or held…
   - requirement OR-7342 P2: Hostages found as an adventurer on duty finds them: hostile dungeon areas hold captives…
   - requirement OR-7452 P2: Each companion has three or four stories of their own, a paragon quest that grants a perk, a turn…
-  - requirement OR-7600 P2: An adventure binds to whoever plays and one sidekick; its helpers are people met and recruited…
-  - requirement OR-7601 P2: `{{Sidekick.name}}` and the protagonist's members beyond the name (nickname, lastName, calling,…
 - **Each calling with something of its own** · represented · 21 met · 2 wanted · 0 defects
   - ✓ as a warrior: down under the stones, sweeping and cleaving
   - ✓ as a mage: down under the stones, with Light to see by
@@ -629,13 +624,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Places to explore
 
-- **Dungeons and sites** · represented · 25 met · 21 wanted · 11 defects
+- **Dungeons and sites** · represented · 22 met · 22 wanted · 11 defects
   - ✓ leads every life creation offers on s0 to the stair under the fallen stones within twelve moves
   - ✓ is noticed from the first town, prepared for, recruited for, explored, fought, searched and returned from
-  - ✓ goes down six floors or more on every kind and seed, each reached from the way in, two floors drawn per seed
-  - ✓ keeps on every floor below the makers' a warden on a hoard, a riddle, a forewarned trap, a camp and a lead
-  - ✓ is more dangerous floor by floor below the makers', each warden a level stronger than the one above
-  - ✓ is the same by the same key, and leaves the makers' levels as they were
   - ✓ rolls what newcomers carry on Deem by their kind and depth, more deeper
   - ✓ sends one band after another into the room emptied, each leaving what it carried where it fell
   - ✓ moves in where the dwellers were put to flight, as where they died, and so lets them lose heart
@@ -675,6 +666,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2160 P3: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the…
   - requirement OR-2163 P3: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the…
   - requirement OR-2590 P3: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census)…
+  - direction OR-7591 P2: The mountain, the marsh and the river have first towns of their own
 - **Adventures and their endings** · represented · 83 met · 47 wanted · 36 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
@@ -2334,7 +2326,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 ### Proofs that do not hold (0)
 
 
-### Pins not yet met (32)
+### Pins not yet met (33)
 
 - ○ a calling, a people and a past each open a way through one problem the others do not (Character › Creation with meaningful differentiation)
 - ○ a level gained opens a way to talk, climb, decipher or slip past that was shut before (Character › Skill and attribute progression)
@@ -2368,4 +2360,5 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - ○ a Cartographers' guild pays for and honours what the company has mapped (World › Non-linear traversal)
 - ○ a puzzle of reasoning other than a riddle, its solution read from the world (World › Environmental interaction and puzzles)
 - ○ a strategic map of countries above the hex map, and a hex view of the places within a hex (World › Navigation aid)
+- ✗ never draws a retreat as worth a look (the laboratory walked straight at its aim)
 
