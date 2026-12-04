@@ -2,7 +2,7 @@ import { ItemNames, type Instance, ModuleWriter } from 'kyr-lang';
 import { Callings } from './ports/callings';
 import { Canon } from './canon/canon';
 import { ItemCatalog, type ItemDefinition } from './item-catalog';
-import { ItemTraits } from './campaign/item-traits';
+import { ItemTraits } from './item-traits';
 import { PartyCapabilities } from './rules/party-capabilities';
 import type { Attribute, Creature } from './creature';
 import type { CampaignInstance } from './campaign/definition';

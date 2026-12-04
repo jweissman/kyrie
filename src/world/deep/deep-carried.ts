@@ -5,7 +5,7 @@ import type { DeepPurpose } from './deep-purposes';
 import { DeepRooms } from './deep-rooms';
 import { Stones } from './stones';
 import { KyrTemplates } from '../kyr-template';
-import { LootTables } from '../loot-tables';
+import { LootTables } from '../../canon/loot-tables';
 
 // What a band of newcomers to a deep site carries (OR-1622: newcomers moving into emptied rooms had brought nothing to
 // take), rolled on Deem's `possessions` template by what kind of thing they are and how deep their level is

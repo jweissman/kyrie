@@ -2,7 +2,6 @@ import { VocabularyContext, type KindsMade, type LocalKindSpec, type LocalSpecie
   MercyMacros } from 'kyr-lang';
 import { LocalKinds, type LocalCatalog } from './local-catalog';
 import { Canon } from './canon';
-import { ItemCatalog } from '../item-catalog';
 import { FantasyVerbs } from './fantasy-verbs';
 import voices from '../../data/rules/voices.mercy' with { type: 'text' };
 
@@ -23,7 +22,7 @@ export class CanonVocabulary implements Vocabulary {
   fork(): Vocabulary { return new CanonVocabulary(this.local.fork()); }
   fingerprint(): string { return this.local.fingerprint(); }
   kind(id: string): { name: string; use?: unknown } | undefined {
-    const item = this.local.kind(id) ?? ItemCatalog.canon.find(id);
+    const item = this.local.kind(id) ?? Canon.item(id);
     return item ? { name: item.name, ...item.use ? { use: item.use } : {} } : undefined;
   }
   item(module: string, spec: LocalKindSpec, capabilities: ReadonlySet<string>):

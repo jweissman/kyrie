@@ -699,3 +699,11 @@ first-spells, perk-text's kin and the presentation's sheets (about 8 edges); (2)
 9 more); (3) Bodies (about 10); then the small ones. The data/*.json imports of the player (scenery, quarters, tracts,
 prose-lint) want a setting resource port like PresentationResources. Each move is behaviour-neutral: the composition
 root installs the canon behind the port, and test/small/layers lowers the baseline on purpose.
+
+## The root's cycle broken (5 December)
+
+The folders' cycle edges fell from 228 to 112 by five edges, none of them a design change:
+- canon read the root twice: `canon-vocabulary` looked items up through `ItemCatalog.canon` (now `Canon.item`), and `canon-validation` read `CreatureVariants.variations` (now the catalog's variations file);
+- the root reached down into three data-reading leaves: `family-names` and `loot-tables` (now in `src/canon`, beside the data they read) and `item-traits` (now in `src`, since it reads only the language).
+
+Every cycle through the root, campaign, world and canon went with them. What remains is the player layer's own knot: presentation ↔ ui (83 edges), narrative's few, world ↔ campaign (11) and paintings ↔ canon (5). The layer census holds at 51 wrong-way edges; one of them was renamed, `fantasy-rules → family-names`.

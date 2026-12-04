@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter, type Module } from 'kyr-lang';
-import { ItemTraits } from '../../src/campaign/item-traits';
+import { ItemTraits } from '../../src/item-traits';
 import { FieldUse } from '../../src/campaign/field-use';
 import { ItemCatalog } from '../../src/item-catalog';
 import { Content } from '../../src/content';

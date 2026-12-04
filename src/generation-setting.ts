@@ -14,7 +14,7 @@ import personaTables from '../data/generation/tables/persona.json';
 import encounterTables from '../data/generation/tables/encounters.json';
 import treasureTemplates from '../data/generation/templates/treasure.json';
 import stoneTables from '../data/generation/tables/stones.generated.json';
-import { LootTables } from './world/loot-tables';
+import { LootTables } from './canon/loot-tables';
 
 // Kyr's Deem setting, split by domain (who a creature is drawn as, names, places) as the Deem CLI reads the folder:
 // each file adds tables or templates, and no name may be defined twice.

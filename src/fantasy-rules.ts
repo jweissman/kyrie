@@ -1,5 +1,5 @@
 import folk from '../data/generation/scenes/folk.json';
-import { FamilyNames } from './world/family-names';
+import { FamilyNames } from './canon/family-names';
 import { Fighting } from './rules/fighting';
 import { Expressions } from './rules/expressions';
 

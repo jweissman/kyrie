@@ -28,7 +28,7 @@
   "src/creature.ts -> src/canon/canon",
   "src/effects.ts -> src/canon/canon",
   "src/fantasy-rules.ts -> data/generation/scenes/folk.json",
-  "src/fantasy-rules.ts -> src/world/family-names",
+  "src/fantasy-rules.ts -> src/canon/family-names",
   "src/gathered-modifiers.ts -> src/canon/canon-runtime",
   "src/item-catalog.ts -> src/canon/canon",
   "src/item-catalog.ts -> src/canon/canon-runtime",

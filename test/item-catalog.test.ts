@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { Canon } from '../src/canon/canon';
-import { LootTables } from '../src/world/loot-tables';
+import { LootTables } from '../src/canon/loot-tables';
 
 // One authored catalog of the kinds of thing there are (data/catalog/items/; the owner, 6 November: the main catalog
 // holds only global item types, what one adventure or one generator alone uses is declared there, as a local Kind).

@@ -11,7 +11,7 @@ import { Content, type CreatureGenerationContext } from '../content';
 import { Expressions } from '../rules/expressions';
 import { CountedDice } from './counted-dice';
 import { Cast } from './cast';
-import { ItemTraits } from './item-traits';
+import { ItemTraits } from '../item-traits';
 import type { CampaignActor, CampaignDefinition, CampaignInstance } from './definition';
 
 interface GoalSource {

@@ -5,7 +5,7 @@ import type { LocalCatalog } from '../src/canon/local-catalog';
 import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
 import { ItemCatalog } from '../src/item-catalog';
-import { LootTables } from '../src/world/loot-tables';
+import { LootTables } from '../src/canon/loot-tables';
 
 describe('the SRD scroll of Protection from Evil', () => {
   it('keeps distinct caster levels for the same kind in separate catalog uses', () => {

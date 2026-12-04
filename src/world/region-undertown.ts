@@ -10,7 +10,7 @@ import { RegionMarket } from './region-market';
 import { StrategicAtlas } from './strategic-atlas';
 import type { Region, Settlement, Site } from './region-writer';
 import { RegionKey } from './region-key';
-import { FamilyNames } from './family-names';
+import { FamilyNames } from '../canon/family-names';
 import { StoryPeople } from './story-people';
 import below from '../../data/generation/town/below.kyrt' with { type: 'text' };
 import vault from '../../data/generation/town/vault.kyrt' with { type: 'text' };

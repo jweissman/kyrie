@@ -1,4 +1,4 @@
-import type { ItemCatalog } from '../item-catalog';
+import type { ItemCatalog } from './item-catalog';
 import { ModuleWriter, type Module } from 'kyr-lang';
 
 // What the rules need to know of each kind of thing a module holds: worn, used up, a light, a light's fuel, and what

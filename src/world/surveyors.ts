@@ -2,7 +2,7 @@ import text from '../../data/origins/reference.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
 import { Foundings } from './founding';
 import { RegionKey } from './region-key';
-import { FamilyNames } from './family-names';
+import { FamilyNames } from '../canon/family-names';
 import { StoryPeople } from './story-people';
 import type { Region, Settlement } from './region-writer';
 

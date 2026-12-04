@@ -19,13 +19,16 @@ import { StatBlockCheck } from './stat-block-check';
 import { CatalogFields } from './catalog-fields';
 import { CanonRuntime } from './canon-runtime';
 import { ModifierSet } from '../rules/modifiers';
-import { CreatureVariants } from '../creature-variants';
+import variationsData from '../../data/catalog/variations.json';
+import type { Variation } from '../creature-variants';
 import { PaintingConcepts } from '../paintings/painting-concepts';
 
 // Category and reference checks over the canonical catalogs. A creature species cannot be a class, a natural attack
 // cannot be a class technique, a specialization must belong to a real class and open a real school or domain, a
 // variant must name a species, and so on. Run when content loads and by `kyrie lint`.
 export class CanonValidation {
+  // The variations as the catalog writes them (CreatureVariants.variations reads the same file).
+  static readonly variationTable = variationsData.variations as Record<string, Variation>;
   static readonly creatureTypes = ['beast', 'humanoid', 'undead', 'construct', 'dragon', 'giant', 'demon', 'elemental',
     'aberration', 'celestial', 'fey', 'spirit'];
   static readonly deviceTypes = ['engine', 'ward', 'barrier', 'charge', 'vessel'];
@@ -143,7 +146,7 @@ export class CanonValidation {
   // A variation's kinds and types are kinds and types, its weapon a weapon, its material a material, and what it adds
   // abilities and traits there are.
   private variations() {
-    for (const [id, v] of Object.entries(CreatureVariants.variations)) {
+    for (const [id, v] of Object.entries(CanonValidation.variationTable)) {
       const where = `variation ${id}`;
       for (const t of (v.types ?? []).filter(t => !CanonValidation.creatureTypes.includes(t))) {
         this.fail(where, `unknown type ${t}`);
@@ -166,7 +169,7 @@ export class CanonValidation {
   }
   // A variation that is a stat block (see Overlay.hitDice): its Hit Dice dice, its defenses well formed, its routine
   // natural weapons, its hide armour, and what it goes without its base's to go without.
-  private stated(where: string, v: (typeof CreatureVariants.variations)[string]) {
+  private stated(where: string, v: (typeof CanonValidation.variationTable)[string]) {
     if (v.hitDice !== undefined) { this.hitDice(where, { hitDice: v.hitDice } as NonNullable<Species['statistics']>); }
     this.defenses(where, v.defenses);
     for (const a of (v.attacks ?? []).filter(a => !Canon.items[a]?.weapon?.natural)) { this.fail(where, `${a} is no natural weapon`); }

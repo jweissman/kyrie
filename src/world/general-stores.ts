@@ -1,4 +1,4 @@
-import { LootTables } from './loot-tables';
+import { LootTables } from '../canon/loot-tables';
 import { Herbals } from './herbals';
 import { Draw } from './land/draw';
 import { Foundings } from './founding';

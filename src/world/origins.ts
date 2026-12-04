@@ -1,5 +1,5 @@
 import { RegionLetters } from './region-letters';
-import { FamilyNames } from './family-names';
+import { FamilyNames } from '../canon/family-names';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleRequest } from '../campaign/module-bundle';
 import type { CreatureGenerationContext } from '../content';

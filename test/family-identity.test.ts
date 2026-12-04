@@ -3,7 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ProtagonistNames } from '../src/world/protagonist-names';
-import { FamilyNames } from '../src/world/family-names';
+import { FamilyNames } from '../src/canon/family-names';
 import type { CampaignManifest } from '../src/campaign/module-bundle';
 import folk from '../data/generation/scenes/folk.json';
 import naming from '../data/generation/scenes/naming.json';
