@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-05",
+  "sha": "09c0146711a55158d6f54ba1e73f3680e9d81d29",
+  "kind": "careful-reader",
+  "session": "cold-RL1-2026-12-05",
+  "rubric": {
+    "id": "reference-loop",
+    "version": "1"
+  },
+  "criteria": {
+    "beginning": {
+      "score": 4,
+      "max": 4
+    },
+    "agency": {
+      "score": 3,
+      "max": 4
+    },
+    "trust": {
+      "score": 3,
+      "max": 4
+    },
+    "discovery": {
+      "score": 4,
+      "max": 4
+    },
+    "continuation": {
+      "score": 3,
+      "max": 4
+    },
+    "economy": {
+      "score": 3,
+      "max": 4
+    },
+    "anchors": {
+      "score": 4,
+      "max": 4
+    },
+    "pleasure": {
+      "score": 3,
+      "max": 4
+    },
+    "return": {
+      "score": 3,
+      "max": 4
+    },
+    "variety": {
+      "score": 3,
+      "max": 4
+    },
+    "responsiveness": {
+      "score": 4,
+      "max": 4
+    },
+    "danger": {
+      "score": 2,
+      "max": 4
+    },
+    "prose": {
+      "score": 4,
+      "max": 4
+    },
+    "memory": {
+      "score": 4,
+      "max": 4
+    }
+  },
+  "total": 84,
+  "clarity": 8,
+  "wantingToGoOn": 7,
+  "moves": 240,
+  "evidence": [
+    "doc/cold-play/rounds/2026-12-05-careful-reader/report.md",
+    "doc/cold-play/rounds/2026-12-05-careful-reader/log.md",
+    "doc/cold-play/rounds/2026-12-05-careful-reader/lines.txt"
+  ]
+}

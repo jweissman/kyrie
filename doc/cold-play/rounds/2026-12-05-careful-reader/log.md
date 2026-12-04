@@ -1,0 +1,12 @@
+# RL1 log (Hawise, warrior)
+- T0-2: Helped wagoner (meal+coin), went to Finnan's. Hired Thea (6c). Finnan points to old woods; stair under stones.
+- T7-18: Levan's store (only "Sell" rows seen). Stair: hired Lambert (6c), searched, found oilcloth bundle: lantern, rope, bell.
+- T19-37: Barrow: zombies fight via "draw out" (3 allies, fine), robbers' camp, dark vessel w/ countdown "In 9 minutes it will be on you", killed.
+- T44 mural taught Lambert Haste; T47 rune set off by pole; T51 told robbers' captain "after the same thing", got a tip about the ossuary tunnel.
+- T57-82 beetles, spirits ("Your blows barely bite them... you could fall back"), won.
+- T83 Swein Pendle at stair foot; chest puzzle hare/salmon/owl solved by trial (hare+owl wrong, resets with a crack, no penalty except Wisdom fading which was the mural/wall buff ending). Got ring of minor strength.
+- T96 home: 20c from Company box, Finnan chalks my deeds on the tally-board. 12c bounty for beetles. Job 2: Gosling's tally-stick.
+- T102-118 sold loot at Levan (Talk row actually sells next find: label mismatch); glass case in his shop keeps what I sold, later "grown a room". Bought rations/oil.
+- T119-165 expedition 2: tally-stick, casket riddle (neck no head: Bottle) after frieze clue; banshees, centipedes.
+- T172-186 home, rested at shrine (28 hp, level up), lit Company lamp.
+- T187-239 expedition 3: captain re-ambushed despite earlier "taken at your word"; ghouls (gnolls rumour), ossuary trap, treasury, glyph needs lore. Home: map + Lull lead.
