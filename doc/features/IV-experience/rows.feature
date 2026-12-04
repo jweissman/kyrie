@@ -678,3 +678,73 @@ Feature: Rows, lenses and the frame
     How: Press grows its kinds (contested, deliberate, quick, very fast, tap) and the act's reckoning chooses among
       them (a check contested, a sale of worth); each client draws its fill by the engine's ms
     When: filed 2 Dec
+
+  @OR-7500 @P2 @defect
+  Scenario: Body text on the parchment and in the books is set ragged right, to a reading measure
+    Spec: test/small/page-look-1204.test.ts
+    In: the page's look (OR-7500..7507)
+    Test: justifies no text, on the page, in the books or the encyclopedia
+    Status: closed (4 Dec, look-1204): no rule on the page, in the books or the encyclopedia justifies text (none did on
+      main; the critique's rivers are held off by the spec), what is read on the parchment keeps its 45 to 75 character
+      measure (test 2), and the folio's side margins are wider (--folio-x clamp(20px, 5vw, 72px))
+
+  @OR-7501 @P2 @defect
+  Scenario: Creation asks with the book's own rows and writes a name on a ledger line, no web form's controls
+    Spec: test/small/page-look-1204.test.ts
+    In: the page's look (OR-7500..7507)
+    Test: asks nothing in creation by a native dropdown, and writes a name on a ledger line
+    Status: closed (4 Dec, look-1204): creation has no select (its skill and standing were already the engine's
+      choosing rows on main); the one written field, Or write your own, is a ruled ledger line in the told face, the
+      row's ground given up for it, the browser's field kept for the keys, a reader and a phone's keyboard
+
+  @OR-7502 @P2 @defect
+  Scenario: A talk's leave and the folio's rows read as pressable, not as floating text
+    Spec: test/small/page-look-1204.test.ts
+    In: the page's look (OR-7500..7507)
+    Test: gives the leave and the folio's rows a ground and an edge
+    Status: closed (4 Dec, look-1204): Take your leave and Something else… carry a fine edge; every row on the folio
+      (Options' Back to the game and Return to title among them) an ink ground and an edge, lit and pressed deeper in
+      the paper's ink
+
+  @OR-7503 @P2 @defect
+  Scenario: The rail's marks and creation's stages are legible, and their active state plain
+    Spec: test/small/page-look-1204.test.ts
+    In: the page's look (OR-7500..7507)
+    Test: draws the rail's glyphs at a stroke of 2
+    Status: closed (4 Dec, look-1204): the rail's glyphs 24 px at a stroke of 2 and brighter; a lens on, a ring and a
+      full-ink bar under it; creation's stage here ruled under its name and its tick larger; all neutral ink
+
+  @OR-7504 @P3 @defect
+  Scenario: The pack's things are drawn large and firm enough to read
+    Spec: test/small/page-look-1204.test.ts
+    In: the page's look (OR-7500..7507)
+    Test: sets what is read on the parchment to a measure of 75 characters at most
+    Status: closed (4 Dec, look-1204, by contact sheet hour/pack at 1280 and 390): plates 84 px (the folio's grid
+      88 px, from 56), the drawing's contrast 1.22 from 1.04, a firmer frame. The spec named holds the page's look;
+      the plate's size is the sheet's to show
+
+  @OR-7505 @P3 @defect
+  Scenario: The notes' group heads stand apart from their body
+    Spec: test/small/page-look-1204.test.ts
+    In: the page's look (OR-7500..7507)
+    Test: sets what is read on the parchment to a measure of 75 characters at most
+    Status: closed (4 Dec, look-1204, by contact sheet backstage/notes): a group's head at the subtitle's size and
+      weight, sentence case, ruled under, neutral ink. The handbooks' own subheads were already distinct; no Rumours or
+      Notions head exists on main, so the Notes groups are taken to be what the critique saw
+
+  @OR-7506 @P2 @defect
+  Scenario: The sign's rows and its entry stand on the night, not flat grey over the stars
+    Spec: test/small/page-look-1204.test.ts
+    In: the page's look (OR-7500..7507)
+    Test: stands the sign's rows on the night, opaque, never a glow
+    Status: closed (4 Dec, look-1204): a deep night ground, opaque, with a fine ivory edge; the entry the same; lit and
+      chosen a lighter night
+
+  @OR-7507 @P3 @defect
+  Scenario: The encyclopedia's contents set its marks centred on their labels, its emblems large enough
+    Spec: test/small/page-look-1204.test.ts
+    In: the page's look (OR-7500..7507)
+    Test: justifies no text, on the page, in the books or the encyclopedia
+    Status: closed (4 Dec, look-1204, by contact sheets encyclopedia/contents and books/encyclopedia): a head's mark
+      and label one inline-flex row, centred; the parts' emblems 64 px, the four cards' 88 px (56 on a phone), more
+      room under them
