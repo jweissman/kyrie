@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 155 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 646 pins (613 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1149 live rows, 370 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 155 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 647 pins (614 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1149 live rows, 370 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -779,10 +779,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Preparation, light, supplies, wounds and retreat in how exploring goes** · represented · 2 met · 4 wanted · 2 defects
   - ✓ holds the debt and half again on each of the page's seeds, and less than half the second level
   - ✓ sets a commoner out with nothing at level 0 or 1
-  - ✓ charts a hero five coin, and keeps today's start the origin's until the hero's own comes (OR-7518)
+  - ✓ sets a hero out with five coin, the origin's purse not added
   - ✓ sets an aristocrat out with ten thousand
   - ✓ counts no purse for a prince: the world holds more than anything costs, said as uncounted
   - ✓ rises by level as the Dungeon Master's Guide's starting wealth does
+  - ✓ lets a commoner or hero hire one mediocre companion after a first expedition, and not two
   - requirement OR-7390 P1: A second expedition into the halls brings home more than it cost, as every calling: the world…
   - direction OR-7516 P2: The prince's purse is not counted (OR-7451); its constraints are inter-kingdom (the owner, 4…
   - requirement OR-7517 P2: The aristocrat now sets out with 10,000 coin (OR-7451), and the house's creditor still calls for…

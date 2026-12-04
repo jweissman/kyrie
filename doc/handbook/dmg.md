@@ -3220,7 +3220,7 @@ Also kept, without comment: acceptsEscort, dismissed, thanks.
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 0 | 25 | 3 | 1 | 5 | 8 |
+| 0 | 26 | 4 | 1 | 7 | 8 |
 
 #### freedBy, home, cameHome, grateful
 
@@ -3297,6 +3297,32 @@ The painting shown beside someone in conversation (Likeness "fisherman"): one of
 > When: hushed(?c); not (dark())
 
 > Then: Retract hushed(?c).
+
+#### share, owesShare
+
+*Kyr · measure(group); relation(group, group)* · `rule:world_people.share`
+
+One who would come along for a share of the take where the company cannot pay their hire (OR-7518: a hero sets out with five coin, and the town's hires ask forty-five and up; the owner, 4 December, "only being able to hire a few mediocre companions to start"): said once they have said what brings them, the hire let go and the share owed, and taken from the first coin found while they travel with the company. Their share is theirs to name (share).
+
+#### share_offered
+
+*Kyr · rule* · `rule:world_people.share_offered`
+
+Says: "'Then pay me {share(?t)} later, out of the take.'"
+
+> When: toldMatter(?t, ?c); share(?t) > 0; quantity(?c, gold) < hire(?t); not (owesShare(?t, ?c)); not (travelsWith(?t, ?c))
+
+> Then: Set hire(?t) to 0. Assert owesShare(?t, ?c).
+
+#### share_paid
+
+*Kyr · rule* · `rule:world_people.share_paid`
+
+Says: "{?t} takes the share owed, {share(?t)} coin."
+
+> When: owesShare(?t, ?c); travelsWith(?t, ?c); quantity(?c, gold) >= share(?t)
+
+> Then: Decrease quantity(?c, gold) by share(?t). Retract owesShare(?t, ?c).
 
 #### recruit
 
