@@ -22,6 +22,9 @@ Module world_people "Company and intention" {
   Relation willing(group, group). Measure hire(group). Relation travelsWith(group, group).
   // Someone who joined and was told to wait where they are (see hold_here): theirs to be called on again, for nothing.
   Relation waitsHere(group, group).
+  // A company of the one who plays and three companions has no room for another (the owner's ruling, 5 December):
+  // kept by the engine as its members come and go (see Membership.sized).
+  Relation companyFull(group).
   // Who someone who has joined now is among the company's members: they answer on the way only while that member is
   // awake (not fallen, not asleep, not laid to rest).
   Relation joinedAs(member, group).
@@ -39,7 +42,7 @@ Module world_people "Company and intention" {
     Time 5 minutes.
     Description "They come with you from now on: they fight beside you, and what they can do, you can.".
     Requires able(actor) and company(actor) and able(recruit) and distinct(actor, recruit) and at(actor, site)
-      and at(recruit, site) and willing(recruit, actor) and quantity(actor, gold) >= hire(recruit).
+      and at(recruit, site) and willing(recruit, actor) and quantity(actor, gold) >= hire(recruit) and not companyFull(actor).
     Resolve enlist(recruit, actor).
     On success { Decrease quantity(actor, gold) by hire(recruit). Retract willing(recruit, actor). Retract at(recruit, site).
       Assert travelsWith(recruit, actor). }
@@ -59,7 +62,8 @@ Module world_people "Company and intention" {
   Action call_on(actor: group, retainer: group, site: place) "Ask {retainer} to come on again" {
     Time 1 minute.
     Description "They take their place with you again.".
-    Requires able(actor) and company(actor) and able(retainer) and at(actor, site) and at(retainer, site) and waitsHere(retainer, actor).
+    Requires able(actor) and company(actor) and able(retainer) and at(actor, site) and at(retainer, site) and waitsHere(retainer, actor)
+      and not companyFull(actor).
     Resolve enlist(retainer, actor).
     On success { Retract waitsHere(retainer, actor). Assert travelsWith(retainer, actor). Retract at(retainer, site). }
   }
