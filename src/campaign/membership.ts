@@ -1,5 +1,5 @@
 import type { CreatureStore } from '../creature-store';
-import { ModuleWriter, type Module, type World } from 'kyr-lang';
+import { ModuleWriter, type Module, type Operator, type World } from 'kyr-lang';
 import type { CampaignActor } from './definition';
 
 export interface LiveCache { base: CampaignActor[]; key: string; actors: CampaignActor[] }
@@ -98,6 +98,17 @@ export class Membership {
     if (!world.module.relations.some(r => r.name === 'companyFull')) { return world; }
     const call = ModuleWriter.call('companyFull', company), full = current.partyIds.length >= Membership.most;
     return full === world.test(call) ? world : world.apply([{ kind: full ? 'assert' : 'retract', call }]);
+  }
+  // What would open for the company were it not full: the commands that join someone to it, grounded once in a world
+  // where it has room, that are not offered here (read as a refused service is: FullReading).
+  static crowded(at: { world: World; playerActor?: string; module: Module; offered(): readonly Operator[];
+    operators: { applicable(w: World, actor: string, schemas: Set<string>): Operator[] } }): Operator[] {
+    const { world, playerActor: actor } = at, full = actor && ModuleWriter.call('companyFull', actor);
+    if (!actor || !full || !world.module.relations.some(r => r.name === 'companyFull') || !world.test(full)) { return []; }
+    const joining = new Set(at.module.actions.filter(a => a.resolve?.name === 'enlist').map(a => a.id));
+    const legal = new Set(at.offered().map(a => a.id));
+    return at.operators.applicable(world.apply([{ kind: 'retract', call: full }]), actor, joining)
+      .filter(op => !legal.has(op.id));
   }
   // What each who leaves had put by when they joined is theirs again.
   private static repay(current: Current, bodies: string[], creatures?: CreatureStore) {
