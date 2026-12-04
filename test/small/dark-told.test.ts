@@ -12,7 +12,7 @@ describe('the dark', () => {
   it('sends to the chandler only a company with nothing to light', async () => {
     const t = await Tiny.start(`Place cellar "the cellar" is room at 0, 0 indoors.
       Initially Assert unlit(cellar).
-      Company party "You" of 1 at cellar.`);
+      Company party "You" of 1 at cellar.`, { horizon: ['belongings'] });
     expect(t.screen.dark).toBe(true);
     expect(t.glance.need).toContain('Dark, a light to hand');
     expect(SceneTold.dark(t.screen, t.glance.need)).toBeUndefined();
