@@ -1,5 +1,6 @@
 import data from '../../data/standing/standings.json';
 import { SettlementWriter } from './settlement-writer';
+import { Wealth } from './wealth';
 import { FirstAims } from './first-aims';
 import { RegionUndertown } from './region-undertown';
 import type { BundleRequest } from '../campaign/module-bundle';
@@ -7,11 +8,11 @@ import type { BundleSource } from '../campaign/bundle-source';
 import type { CreatureGenerationContext } from '../content';
 import type { Region, Settlement } from './region-writer';
 
-// A standing as its table has it (data/standing/standings.json): its words for creation, the coin it sets out with
-// (unsaid, the origin's), the kit it carries in place of the calling's (unsaid, the calling's), and the reference's
-// facts of it; and why it is a difficult choice, where it is one (the commoner's "low birth": CardDraw).
+// A standing as its table has it (data/standing/standings.json): its words for creation, the kit it carries in place
+// of the calling's (unsaid, the calling's), and the reference's facts of it; and why it is a difficult choice, where
+// it is one (the commoner's "low birth": CardDraw). Its coin is the wealth chart's (Wealth).
 export interface Standing {
-  id: string; name: string; line: string; say: string; coin?: number; kit?: string[]; carries?: string;
+  id: string; name: string; line: string; say: string; kit?: string[]; carries?: string;
   calling?: string; facts: string[][]; difficult?: string;
 }
 
@@ -29,16 +30,17 @@ export class Standings {
     return this.all.find(s => s.id === id) ?? this.all.find(s => s.id === this.default)!;
   }
   // The protagonist as their standing outfits them: a commoner carries their own (a knife and a candle), never the
-  // calling's arms and armour; what the origin gives them besides (a letter, a token) is still theirs.
+  // calling's arms and armour; what the origin gives them besides (a letter, a token) is still theirs. Their purse is
+  // the wealth chart's alone (started), not their trade's coin besides.
   static kit(member: CreatureGenerationContext): CreatureGenerationContext {
-    const kit = this.of(member.standing).kit;
-    return kit ? { ...member, outfit: 'own', gear: [...kit, ...member.gear ?? []], weapon: kit[0] } : member;
+    const kit = this.of(member.standing).kit, charted = { ...member, charted: true as const };
+    return kit ? { ...charted, outfit: 'own', gear: [...kit, ...member.gear ?? []], weapon: kit[0] } : charted;
   }
-  // Where the company begins and the coin it sets out with, as the origin told them: the standing's coin, else the
-  // origin's.
+  // Where the company begins, as the origin told them, and the coin it sets out with: the wealth chart's for the
+  // standing at the life's level (Wealth: OR-7451), whatever the origin; a prince's not counted.
   static started<T>(told: { start: T; coin: number } | undefined, member: CreatureGenerationContext | undefined)
     : { start?: T; coin?: number } {
-    return told ? { start: told.start, coin: this.of(member?.standing).coin ?? told.coin } : {};
+    return told ? { start: told.start, coin: Wealth.coin(this.of(member?.standing).id, member?.level ?? 0) } : {};
   }
   // The day's work of the town (data/standing/labour) and the standing's own module, bound to the town the life
   // begins in. A prince where the town has no deep under it has no deed to do: a hero's start stands in.

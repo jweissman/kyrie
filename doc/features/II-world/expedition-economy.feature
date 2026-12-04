@@ -34,15 +34,37 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       ware the first could not" at 90% | the economy measure, 3 December (economy-1203)
     Status: open (3 Dec)
 
-  @OR-7451 @P1 @requirement
-  Scenario: A poorer start, by standing, on a wealth-by-level chart
-    Wanted: Starting wealth by standing and level, on one chart (the owner's play, 4 December: "you need a much poorer
-      start by default"): a commoner begins with nothing at all; a hero with perhaps 5 gold at level 0; an aristocrat
-      with 10,000, so that the economy at that level can be tested; a prince with no purse to count, his constraints
-      those of kingdoms (banks, taxes, the council). The chart rises by level as a wealth-by-level table does, held in
-      Deem. With so little, only a few mediocre companions can be hired at first | the owner, 4 December
+
+  Scenario: A new life's purse is the wealth chart's, by standing and level
+    Spec: test/features/world/the-purse-by-standing.pin.test.ts
+    In: World › The purse by standing
+    Test: sets a commoner out with nothing at level 0 or 1
+    Status: closed (4 Dec, purse-1204): the owner's play, 4 December ("commoner should start with literally nothing.
+      Hero has maybe 5gp at level 0 ... Aristocrat can start with 10k gp ... Prince should not have monetary
+      constraints"). One Deem table, data/generation/tables/wealth.json, by standing and level 0–20 (the rise the
+      DMG's "Starting at Higher Level", low-magic column, at its dice's mean): commoner 0, hero 5, aristocrat 10,000,
+      prince uncounted (a purse of 1,000,000 no price reaches, said "Purse not counted" by every client). Every origin
+      life's coin is the chart's (Standings.started), its trade's coin not added (charted); a mediocre hire in the
+      first town is 45 coin and up (Hires.mediocre), one within a first return and not two. The world gate's economy
+      group moved with it, held, not widened: the remainder is OR-7515; the prince's means between kingdoms OR-7516
+    When: M22-beta, World
+
+  @OR-7515 @P1 @requirement
+  Scenario: A lone hero at five coin survives a careful first expedition and comes home able to hire one
+    Wanted: The poor start (OR-7451) turned the economy group (scripts/quantity/earnings.ts, 32 lives) from 0 lives
+      fallen to 14 (talirawe falls on its first trip in every life); second return buys a ware the first could not
+      69% → 9% (held at 75: it already failed on main); debt lives holding the fifty at the first return 100% → 50%
+      (held at 75); the first return's median purse 86 → 57 (in 26–250); first expedition richer 100% → 100%. A
+      careful policy had hired a six-coin companion before going down; at five coin it goes alone. Wanted: a first
+      descent a lone company survives (the ledge's waiting delver comes for a share of the take, not coin up front;
+      the gold leads to the first level's safe rooms), and the careful policy reads its purse; acceptance: the economy
+      group's bands hold unwidened | the economy measure, 4 December (purse-1204)
     Status: open (4 Dec)
-    How: acceptance: each standing's new life starts with its chart's purse, the first town's hires priced so a
-      commoner or hero can afford one mediocre companion at most after a first expedition; the world gate's economy
-      bands hold or are re-reasoned
-    When: M22-beta, Game (active direction 2)
+
+  @OR-7516 @P2 @direction
+  Scenario: A prince is limited by what passes between kingdoms, not by coin
+    Wanted: The prince's purse is not counted (OR-7451); its constraints are inter-kingdom (the owner, 4 December:
+      "Prince should not have monetary constraints (or rather they are inter-kingdom … constraints)"): favours,
+      treaties, levies and a rival's claim, measured as world facts the engine shows in place of a purse. The owner's
+      OR-7490 and OR-7491 hold the prince's direction; this row joins them when they land
+    Status: open (4 Dec)

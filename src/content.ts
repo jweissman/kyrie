@@ -66,6 +66,8 @@ export type CreatureGenerationContext = Partial<Record<Attribute, number>> & {
   // The persona words an author gave them (Persona wit 6.: a module's Person, OR-7445), each 1 to 6, kept over what
   // the person template draws for the rest.
   persona?: Record<string, number>;
+  // Its purse is the company's, set by the wealth chart (Wealth, OR-7451): its trade's coin is not added to it.
+  charted?: true;
   // A kind with Hit Dice has their listed average, unless its dice are rolled from its own seed (the SRD adaptation
   // briefing, §1: an optional rolled-monster mode, the same expression thrown).
   hitPoints?: 'listed' | 'rolled';
@@ -232,7 +234,7 @@ export class Content {
     for (const k of ['likeness', 'sign', 'terrain'] as const) { if (context[k]) { creature[k] = context[k]; } }
     if (context.professionId) { creature.professionId = context.professionId; }
     Overlays.validate({ classId, backgroundId: context.backgroundId, professionId: context.professionId }, id, catalog);
-    Overlays.apply(creature);
+    Overlays.apply(creature, context.charted);
     for (const key of CreatureSchema.attributes) {
       if (context[key] !== undefined) { creature.base[key] = context[key]!; }
     }

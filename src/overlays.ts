@@ -59,12 +59,13 @@ export class Overlays {
       for (const kind of o.gear ?? []) { catalog.get(kind); }
     }
   }
-  static apply(creature: Creature) {
+  // A life whose purse the wealth chart sets (charted: Wealth) keeps none of its trade's coin besides.
+  static apply(creature: Creature, charted?: boolean) {
     for (const [, o] of this.of(creature)) {
       for (const [k, v] of Object.entries(o.attributes)) {
         creature.base[k as Attribute] = Math.max(1, creature.base[k as Attribute] + v);
       }
-      creature.state.gold += this.coins(o);
+      if (!charted) { creature.state.gold += this.coins(o); }
       for (const kind of o.gear ?? []) {
         const id = this.gearId(creature.id, kind);
         const inventory = creature.state.inventory ??= [];

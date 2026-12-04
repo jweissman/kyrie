@@ -228,7 +228,8 @@ export interface Screen {
   exits: ExitRow[]; people: TargetRow[]; things: TargetRow[];
   party: MemberRow[]; items: ItemRow[]; camp: Act[];
   // currency: the word for its money where the campaign names its own (BX-01's L4), else coin.
-  purse: { coin: number; rations: number; other: string[]; currency?: string };
+  // A prince's purse is not counted (the wealth chart, OR-7451): no client says its coin.
+  purse: { coin: number; rations: number; other: string[]; currency?: string; uncounted?: true };
   // The people whose standing with the company the world has raised, the book's fifth tier (see BondsShown).
   bonds?: BondRow[];
   // What the company knows, newest first, each with how it came to know it ("Agnes told you", "you saw it") and when.

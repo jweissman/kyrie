@@ -12,7 +12,7 @@ import { Conditions as ConditionSense } from '../ports/conditions'; import { Adv
 import { Canon } from '../canon/canon'; import { Content } from '../content';
 import { Illumination } from './illumination'; import { Wards } from './wards'; import { Standing } from './standing'; import { Patience } from './patience';
 import type { ItemCatalog } from '../item-catalog';
-import { FictionalTime } from '../campaign/fictional-time'; import { CanonInstall } from '../campaign/canon-install';
+import { FictionalTime } from '../campaign/fictional-time'; import { ScreenPurse } from './screen-purse';
 import { Calendar } from '../campaign/calendar';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view'; import { PlayerFrame } from '../presentation/player-frame';
 import type { Campaign } from '../campaign/campaign';
@@ -90,10 +90,7 @@ export class ScreenModel {
       people: Portraits.joined([...rows.filter(r => ['person', 'creature', 'animal'].includes(r.kind)), ...companions],
         campaign, party, Emblems.has.bind(Emblems)),
       things: rows.filter(r => r.kind === 'thing' || r.kind === 'feature'), party, items, camp: grouped.camp,
-      purse: { coin: view.resources?.find(r => r.id === 'gold')?.amount ?? 0,
-        rations: view.resources?.find(r => r.id === 'rations')?.amount ?? 0,
-        other: (view.resources ?? []).filter(r => !['gold', 'rations'].includes(r.id) && r.amount > 0)
-          .map(r => `${r.amount} ${r.name}`), ...CanonInstall.currency(campaign.module) },
+      purse: ScreenPurse.of(campaign, view.resources),
       knowledge: this.knowledge(view, world, names), ...Deeds.seen(campaign, view), ...BondsShown.shown(campaign),
       surfaces: Earned.of(world, campaign.playerActor),
       deadlines: view.deadlines.map(d => `${d.pressure}: ${FictionalTime.at(d.at)}${d.passed ? ' (passed)' : ''}`),

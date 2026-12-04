@@ -27997,12 +27997,12 @@
     {
      "id": "commoner",
      "name": "Commoner",
-     "line": "Three coin, a knife, and a living to make.",
+     "line": "No coin, a knife, and a living to make.",
      "say": "Nobody knows your name and nobody is waiting on you. You work for your bread, and the heroic work is not offered to you until you have earned a name.",
      "facts": [
       [
        "Purse",
-       "3 coin"
+       "Nothing"
       ],
       [
        "Carries",
@@ -28036,7 +28036,7 @@
      "facts": [
       [
        "Purse",
-       "What you came with"
+       "5 coin"
       ],
       [
        "Carries",
@@ -28059,12 +28059,12 @@
     {
      "id": "aristocrat",
      "name": "Aristocrat",
-     "line": "Three hundred coin, a known name, and a debt.",
+     "line": "Ten thousand coin, a known name, and a debt.",
      "say": "Your house's name opens doors and its coin buys widely. You were raised to be obeyed, not to fight: you hire those who do. On the fifth day its creditor calls for a hundred.",
      "facts": [
       [
        "Purse",
-       "300 coin"
+       "10,000 coin"
       ],
       [
        "Calling",
@@ -28096,12 +28096,12 @@
     {
      "id": "prince",
      "name": "Prince",
-     "line": "Six hundred coin, a claim, and a rival.",
+     "line": "A seat, a claim, and a rival.",
      "say": "You are heir to a seat, and the town speaks well of you. A claimant disputes it. Do a deed below the ground by the tenth day, or the claim passes.",
      "facts": [
       [
        "Purse",
-       "600 coin"
+       "Not counted: a seat's means are reckoned between kingdoms, not in coin"
       ],
       [
        "Carries",
