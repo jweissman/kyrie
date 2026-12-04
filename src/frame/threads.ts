@@ -55,7 +55,7 @@ export class Threads {
   }
   // A row that turns a page, or folds a kind of row: its mark is the fold of rows the place draws on other pages.
   private static paging(id: string): boolean {
-    return id === PlaceQuestion.more || id.startsWith('place:kind:') || id === 'talk:more';
+    return id === PlaceQuestion.more || id === PlaceQuestion.back || id.startsWith('place:kind:') || id === 'talk:more';
   }
   // Each talk the place's page offers, opened: its colours against what the talk draws.
   private static talks(frame: Framed, q: Question): ThreadBreach[] {
@@ -104,13 +104,13 @@ export class Threads {
   private static all(cs: readonly Choice[]): Choice[] {
     return cs.flatMap(c => [c, ...this.all(c.children ?? [])]);
   }
-  // Each row of the place's page that turns to another page of it (Something else…, a kind of row), turned: its
-  // colours on that page, on a row or on what turns on from it.
+  // Each row or control of the place's page that turns to another page of it (a kind of row, Something else…, Back),
+  // turned: its colours on that page, on a row or on what turns on from it.
   private static pages(frame: Framed, q: Question): ThreadBreach[] {
-    return q.place!.rows.filter(r => this.paging(r.id) && r.command?.startsWith('focus:page:')).flatMap(r => {
+    return PlaceQuestion.drawn(q.place!).filter(r => this.paging(r.id) && r.command?.startsWith('focus:page:')).flatMap(r => {
       const n = Number(r.command!.slice('focus:page:'.length)), drawn = this.colours(q.place!.marks[r.id]);
       const next = MenuTree.question(frame, { kind: 'place', page: n }).place;
-      const all = this.colours(next?.rows.flatMap(x => next.marks[x.id] ?? []));
+      const all = this.colours(next && PlaceQuestion.drawn(next).flatMap(x => next.marks[x.id] ?? []));
       return drawn.filter(c => !all.includes(c)).map(c => ({ kind: 'holds' as const, row: r.id,
         said: `${c}, and page ${n} draws it nowhere` }));
     });

@@ -199,3 +199,14 @@
    gap, the width of the column (the owner, 17 November: an act that is not a full-width row is a P0). */
 ol.led { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: var(--row-gap); }
 ol.led > li { list-style: none; min-width: 0; }
+/* The question's own controls (PlaceAsked.controls: see more and Back; doc/design/four-controls.md): never a fifth act,
+   the menu's foot, in one fixed place on every page of the question: Back at its left, see more at its right, as a
+   pager's, plain words on no ground of a row's (their words dim, never a hue; a control's one indicator its fold's, as
+   any row's). */
+ol.led > li.question-controls { display: flex; justify-content: space-between; gap: var(--row-gap); margin-top: 2px; }
+ol.led > li.question-controls > * { flex: 0 1 auto; min-width: 0; }
+ol.led > li.question-controls > [data-choice="place:more"] { margin-left: auto; }
+ol.led > li.question-controls > [data-choice="place:back"] { order: -1; }
+:root :is(.shell, .world-page) ol.led > li.question-controls .choice-row.choice-row.quiet-row { width: auto;
+  min-height: 44px; color: var(--dim); background-color: transparent; }
+:root :is(.shell, .world-page) ol.led > li.question-controls .choice-row.choice-row.quiet-row:hover { color: var(--ivory); }

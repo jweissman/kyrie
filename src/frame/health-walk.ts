@@ -1,3 +1,4 @@
+import { PlaceQuestion } from './place-question';
 import { MenuModel } from './menu-model';
 import type { Frame, Request } from '../creation/protocol';
 
@@ -33,7 +34,9 @@ export class HealthWalk {
   // The question's pages turned until one holds an act, or there are none left to turn.
   private static async turned(ask: (r: Request) => Promise<Frame>, frame: Frame): Promise<Frame> {
     for (let n = 0; n < this.pages && !this.acts(frame).length; n++) {
-      const more = frame.question?.place?.rows.find(r => r.command?.startsWith('focus:page:'))?.command;
+      const place = frame.question?.place;
+      const more = place && (place.rows.find(r => r.command?.startsWith('focus:page:'))?.command
+        ?? PlaceQuestion.next(place)?.command);
       if (!more) { break; }
       frame = await ask({ kind: 'perform', command: more });
     }

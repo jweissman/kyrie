@@ -68,9 +68,10 @@ export interface Said { turn: number; moment: 'arrive' | 'outcome' | 'inspect' |
   // rest that, flat, in the same order.
   // more: how many of a lens are folded out of the rest, there to be looked at through it ({"lens":"journeys"}: CL-33;
   // {"lens":"pack"}, what is done with the things carried: CL-67).
-  // page: at the place, the page of its question offered and Something else… (OR-1494), its act the command next.
+  // page: at the place, the page of its question offered, Something else… (OR-1494), its act the command next, and
+  // Back, its act the command back.
   offer: { primary: Offered[]; rest: Offered[]; lenses?: Partial<Record<Kept, Offered[]>>;
-    more?: Partial<Record<Kept, number>>; page?: { at: number; of: number; next: string } };
+    more?: Partial<Record<Kept, number>>; page?: { at: number; of: number; next?: string; back?: string } };
   aim?: string; aims?: Aim[]; need?: string[]; next?: Next;
   amid?: true; broken?: string[]; end?: true; ending?: { title: string; lines: string[] };
   // How the aim followed goes on from here (Glance.continuance): its step, or what stands, in words, never nothing.
@@ -230,10 +231,10 @@ export class Runner {
     const greyed = RunnerOffer.greyed(out, g ?? undefined);
     return question?.marks ? RunnerOffer.marked(greyed, new TerminalMarks(question, g ?? undefined)) : greyed;
   }
-  // The place's page and Something else… (PlaceQuestion.next), where there is more than one.
-  private paging(question?: Question): { page?: { at: number; of: number; next: string } } {
-    const next = question?.place && PlaceQuestion.next(question.place);
-    return next ? { page: { at: next.at, of: next.of, next: next.command } } : {};
+  // The place's page, Something else… and Back (PlaceQuestion.turns), where it has more.
+  private paging(question?: Question): { page?: { at: number; of: number; next?: string; back?: string } } {
+    const page = question?.place && PlaceQuestion.turns(question.place);
+    return page ? { page } : {};
   }
   // A row by its id, by what it does, or by the id an older build kept it by (its place among its siblings: ChoiceIds).
   private static row<T extends { id: string; does?: string }>(all: T[], id: string): T | undefined {

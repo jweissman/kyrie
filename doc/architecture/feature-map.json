@@ -2256,6 +2256,7 @@
        "feature": "page-ui",
        "pins": [
         "Interface › The backstage owns the page",
+        "Interface › The question's controls",
         "Interface › The lifecycle of attention and commitment",
         "every row a lens draws has words and a target",
         "Interface › Choices with clear feedback",

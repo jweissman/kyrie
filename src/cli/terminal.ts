@@ -57,9 +57,11 @@ export interface Listed {
 // What a turn offers: every act, the few led with (or said to whoever is spoken with), and the lens they come through.
 // rest: where the few are a surface's own (a lens, a talk), the rest of its own, as the page's All or Something
 // else… has them.
-// next: at the place, Something else… (PlaceQuestion.next): its command, typed as next.
+// next: at the place, Something else… (PlaceQuestion.next): its command, typed as next; back: Back
+// (PlaceQuestion.previous), typed as back.
 export interface Offered { all: Listed[]; first: Listed[]; talk?: boolean; more?: number; rest?: Listed[];
   next?: { command: string; label: string; at: number; of: number; leaves: Leaf[] };
+  back?: { command: string; label: string; at: number; of: number; leaves: Leaf[] };
   lens?: { name: Lens; more: number }; opened?: string; says?: string }
 // How a play is shown: its scene (a walk keeps its own), with profile, and saved as asked.
 interface Played { scene?: TerminalScene; profile?: boolean; saveAs?: boolean }
@@ -285,6 +287,7 @@ export class Terminal {
     this.choices(offered.first);
     if (offered.more) { console.log(this.more(glance, offered.all, offered.more)); }
     if (offered.next) { console.log(TerminalPlace.said(offered.next, TerminalColour.depth())); }
+    if (offered.back) { console.log(TerminalPlace.said(offered.back, TerminalColour.depth(), 'back')); }
     // The commands when asked, and a word of where they are once: a line said the same after every act, and a
     // heading over the choices, are static context (the owner, 14 November: TM-02).
     if (!turn.helped) { console.log('(? for commands)'); turn.helped = true; }

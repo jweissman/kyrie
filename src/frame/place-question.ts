@@ -16,6 +16,7 @@ import type { Owed } from '../presentation/speech-turns';
 // the scene, one flat level (each way, each thing at hand by its look, each person by a talk, each wait), is on the
 // pages after it, four at a time, turned by Something else… (focus:page:<n>, a step of the session's focus that takes
 // no time), so that nothing the lenses gave is out of reach and nothing stands in a second menu or a block of its own.
+<<<<<<< HEAD
 // The company's own page (the character, save and Options: the backstage) is the first of them, its own row.
 // rows: this page's, in the order drawn, Something else… last; promoted: how many of them lead are the four (the
 // first page's); marks: each row's leaves (the four's as the glance leads them, every other as the scene's drawer
@@ -31,10 +32,29 @@ export interface PlaceAsked {
 export interface Elsewhere { id: string; label: string; command: string }
 // A page of the question: its rows, the page Something else… (or Back) turns to, and its words.
 interface Page { rows: Choice[]; next: number; label: string }
+=======
+// The company's own page (the character, save and Options: the backstage) is the first of them, its own row. rows: this
+// page's acts, in the order drawn; promoted: how many of them lead are the four (the first page's); controls: the
+// question's own, never among the acts and never counted in the four (the owner's play, 4 December: five rows on the
+// first page, "Something else…" among them; doc/design/four-controls.md): see more (Something else…, More of…) where
+// there is a page after this one, and Back where there is one before it, each drawn by every client in one fixed place;
+// marks: each row's leaves and each control's (the four's as the glance leads them, every other as the scene's drawer
+// marks it, see more the fold of what is ahead, Back of what is behind); depths: each row's intent, title and why, by
+// its id and each of the four by its act's choice too (RowDepths, OR-2223), set as the question is asked
+// (MenuTree.question).
+export interface PlaceAsked {
+  rows: Choice[]; promoted: number; page: { at: number; of: number; top?: number }; marks: Record<string, Leaf[]>;
+  controls: Choice[]; depths?: Record<string, Depth>;
+}
+// A page of the question: its rows, the pages see more and Back turn to (none where there is none), and see more's
+// words.
+interface Page { rows: Choice[]; next?: number; back?: number; label: string }
+>>>>>>> 0674e7ec3 (See more and Back are the place's question's own controls, never a fifth act: the first page is the engine's four, and Something else… and Back are carried apart from the rows (PlaceAsked.controls), each marked by the fold of the pages it turns to, drawn by the page on the menu's foot, by the terminal as next and back, the runner as page.next and page.back and the Spectrum at its rows' foot; a page no longer comes round to the first, Back turns back; yes and no a stated direction (doc/design/four-controls.md; OR-7458, OR-7459))
 // A kind of row folded into pages of its own (OR-1495), named for what it holds.
 interface Kind { id: string; label: string; tone: Choice['tone']; rows: Choice[] }
 export class PlaceQuestion {
   static readonly more = 'place:more';
+  static readonly back = 'place:back';
   static readonly room = 4;
   static readonly yourself: Choice = { id: 'view:company', label: 'Your character', tone: 'company',
     command: 'view:company' };
@@ -70,7 +90,8 @@ export class PlaceQuestion {
     // All of it on one page where it fits there.
     if (four.length + rest.length <= this.room - reserved) {
       const rows = [...four, ...rest];
-      return { rows, promoted: four.length, page: { at: 0, of: 1, top: 1 }, marks: this.marks(menu, rows) };
+      return { rows, promoted: four.length, page: { at: 0, of: 1, top: 1 }, marks: this.marks(menu, rows),
+        controls: [] };
     }
     return this.turned(frame, menu, { four, rest, bumped }, page);
   }
@@ -89,26 +110,48 @@ export class PlaceQuestion {
   // worth doing here leads, each row whose mark bears an opportunity and each way to somewhere not yet seen; the rest
   // folds by what it is, each kind of two rows or more one row that turns to its own pages, named for what it holds
   // (the other ways from here, the others here, the things at hand, yourself). Something else… turns the first pages
-  // and comes round; a kind's own pages turn among themselves and come back to the page its row stands on.
+  // on, Back turns them back; a kind's own pages turn among themselves (More of…), and Back from the first of them
+  // comes to the page its row stands on.
   private static turned(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, at: { four: Choice[]; rest: Choice[]; bumped: Choice[] },
     page: number): PlaceAsked {
     const { top, folded, starts } = this.folded(frame, menu, at.rest, at.bumped);
-    const pages: Page[] = [{ rows: at.four, next: top.length ? 1 : 0, label: 'Something else…' },
-      ...top.map((p, i) => ({ rows: p, next: i + 1 < top.length ? i + 2 : 0,
-        label: i + 1 < top.length ? 'Something else…' : 'Back to the first' })),
+    const pages: Page[] = [{ rows: at.four, ...top.length ? { next: 1 } : {}, label: 'Something else…' },
+      ...top.map((p, i) => ({ rows: p, ...i + 1 < top.length ? { next: i + 2 } : {}, back: i, label: 'Something else…' })),
       ...folded.flatMap(k => this.chunk(k.rows).map((rows, i, all) => ({ rows,
-        next: i + 1 < all.length ? starts[k.id]! + i + 1 : 1 + top.findIndex(p => p.some(c => c.id === `place:kind:${k.id}`)),
-        label: i + 1 < all.length ? `More of ${k.label.toLowerCase()}…` : 'Back' })))];
+        ...i + 1 < all.length ? { next: starts[k.id]! + i + 1 } : {}, back: i ? starts[k.id]! + i - 1 : this.on(top, k),
+        label: `More of ${k.label.toLowerCase()}…` })))];
     const n = ((page % pages.length) + pages.length) % pages.length, shown = pages[n]!;
-    const more: Choice = { id: this.more, label: shown.label, tone: 'way', command: `focus:page:${shown.next}` };
     const marks = { ...this.marks(menu, shown.rows),
       ...Object.fromEntries(folded.map(k => [`place:kind:${k.id}`, Object.values(this.marks(menu, k.rows)).flat()])) };
+<<<<<<< HEAD
     // Something else… the fold of what the first pages hold out of view; Back, of nothing.
     const hidden = pages.filter((_, i) => i !== n && i <= top.length).flatMap(p => p.rows)
       .flatMap(c => marks[c.id] ?? this.marks(menu, [c])[c.id] ?? []);
     return { rows: [...shown.rows, more], promoted: n ? 0 : at.four.length,
       page: { at: n, of: pages.length, top: 1 + top.length },
       marks: { ...marks, [more.id]: n > top.length ? [] : hidden }, others: this.elsewhere(pages, n) };
+=======
+    // See more the fold of what the first pages hold ahead of this one, Back of what they hold behind it; a kind's own
+    // pages, of nothing.
+    const ahead = this.held(menu, marks, pages.slice(n + 1, n > top.length ? n + 1 : top.length + 1));
+    const behind = this.held(menu, marks, n > top.length ? [] : pages.slice(0, n));
+    const more: Choice[] = shown.next === undefined ? [] : [{ id: this.more, label: shown.label, tone: 'way',
+      command: `focus:page:${shown.next}` }];
+    const back: Choice[] = shown.back === undefined ? [] : [{ id: this.back, label: 'Back', tone: 'way',
+      command: `focus:page:${shown.back}` }];
+    return { rows: shown.rows, promoted: n ? 0 : at.four.length, page: { at: n, of: pages.length, top: 1 + top.length },
+      controls: [...more, ...back],
+      marks: { ...marks, ...more.length ? { [this.more]: ahead } : {},
+        ...back.length ? { [this.back]: behind } : {} } };
+  }
+  // The page a kind's row stands on.
+  private static on(top: Choice[][], k: Kind): number {
+    return 1 + top.findIndex(p => p.some(c => c.id === `place:kind:${k.id}`));
+  }
+  // The fold of what these pages hold.
+  private static held(menu: MenuNode, marks: Record<string, Leaf[]>, pages: Page[]): Leaf[] {
+    return pages.flatMap(p => p.rows).flatMap(c => marks[c.id] ?? this.marks(menu, [c])[c.id] ?? []);
+>>>>>>> 0674e7ec3 (See more and Back are the place's question's own controls, never a fifth act: the first page is the engine's four, and Something else… and Back are carried apart from the rows (PlaceAsked.controls), each marked by the fold of the pages it turns to, drawn by the page on the menu's foot, by the terminal as next and back, the runner as page.next and page.back and the Spectrum at its rows' foot; a page no longer comes round to the first, Back turns back; yes and no a stated direction (doc/design/four-controls.md; OR-7458, OR-7459))
   }
   // The rows the other pages hold that do something by a command (not a page turned, not the company's own page), each
   // once, in the pages' order: the waits and the ways a page after the four holds had been the page's alone, the
@@ -229,19 +272,35 @@ export class PlaceQuestion {
     return thing;
   }
   // The page shown as every client does it (OR-1494: one projection): each row that does something by a command, with
-  // the Atlas aspects its mark bears, Something else… apart (next); a thing's page (opened, not done) and the
-  // company's own page (the page's view) are the page's alone to open, the terminal and the runner listing them under
-  // all.
+  // the Atlas aspects its mark bears, the question's controls apart (next, back); a thing's page (opened, not done) and
+  // the company's own page (the page's view) are the page's alone to open, the terminal and the runner listing them
+  // under all.
   static paged(place: PlaceAsked): { id: string; label: string; command: string; aspects: string[]; note?: string;
     spent?: true }[] {
-    return place.rows.flatMap(r => !r.command || r.command.startsWith('view:') || r.id === this.more ? [] : [{
+    return place.rows.flatMap(r => !r.command || r.command.startsWith('view:') ? [] : [{
       id: r.id, label: r.label, command: r.command, aspects: this.aspects(place, r.id),
       ...r.note ? { note: r.note } : {}, ...r.spent ? { spent: r.spent } : {} }]);
   }
-  // Something else…, the page turned: its command and words, as every client offers it apart from the rows (the
-  // terminal's next, the runner's page.next), none where there is one page.
+  // The rows and then the controls, as a client that lists everything in one column draws them (the Spectrum).
+  static drawn(place: PlaceAsked): Choice[] { return [...place.rows, ...place.controls]; }
+  // See more, the page turned on: its command and words, as every client offers it apart from the rows (the terminal's
+  // next, the runner's page.next), none where no page is after this one.
   static next(place: PlaceAsked): { command: string; label: string; at: number; of: number } | undefined {
-    const r = place.rows.find(x => x.id === this.more);
+    return this.control(place, this.more);
+  }
+  // Back, the page turned back (the terminal's back, the runner's page.back), none on the first page.
+  static previous(place: PlaceAsked): { command: string; label: string; at: number; of: number } | undefined {
+    return this.control(place, this.back);
+  }
+  // The page, and the commands of see more and Back, as a client given commands takes them (the runner's page), none
+  // where neither is offered.
+  static turns(place: PlaceAsked): { at: number; of: number; next?: string; back?: string } | undefined {
+    const next = this.next(place), back = this.previous(place);
+    return next || back ? { at: place.page.at, of: place.page.of, ...next ? { next: next.command } : {},
+      ...back ? { back: back.command } : {} } : undefined;
+  }
+  private static control(place: PlaceAsked, id: string) {
+    const r = place.controls.find(x => x.id === id);
     return r?.command ? { command: r.command, label: r.label, at: place.page.at, of: place.page.of } : undefined;
   }
   private static aspects(place: PlaceAsked, id: string): string[] {

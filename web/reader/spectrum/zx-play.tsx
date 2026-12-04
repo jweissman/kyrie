@@ -14,6 +14,7 @@ import { Grave } from '../../../src/presentation/grave';
 import { Presses } from '../../../src/presentation/press';
 import type { ZxLine, ZxParts } from './zx-screen';
 import { ZxRows, type Depths, type ZxRow } from './zx-rows';
+import { PlaceQuestion } from '../../../src/frame/place-question';
 import { ZxPages } from './zx-pages';
 import { ZxPainting } from './zx-painting';
 
@@ -56,10 +57,10 @@ export class ZxPlay {
   static scene(app: ReaderApp): ZxParts {
     const s = app.state, frame = s.frame!, asked = frame.question?.place;
     const depths = (asked as { depths?: Depths } | undefined)?.depths;
-    const rows = (asked?.rows ?? app.menu.choices).map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {},
-      depths }));
-    const armed = frame.question?.armed, lit = armed ? Math.max(0, (asked?.rows ?? app.menu.choices)
-      .findIndex(c => c.command === armed.command)) : 0;
+    // Its acts, then its controls (see more, Back) at the list's foot, where they always stand (PlaceQuestion.drawn).
+    const listed = asked ? PlaceQuestion.drawn(asked) : app.menu.choices;
+    const rows = listed.map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {}, depths }));
+    const armed = frame.question?.armed, lit = armed ? Math.max(0, listed.findIndex(c => c.command === armed.command)) : 0;
     // The place's question a page at a time, the engine's (PlaceQuestion): drawn as it is, never paged again.
     return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}`,
       ...asked ? { paged: true } : {},
