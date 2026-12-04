@@ -18,6 +18,7 @@ import neighbours from '../../data/generation/town/neighbours.kyrt' with { type:
 import { KyrTemplates } from './kyr-template';
 import { TownStanding } from './town-standing';
 import { Surveyors } from './surveyors';
+import { SettlementArchetypes, type SettlementArchetype } from './settlement-archetypes';
 import uneasy from '../../data/generation/town/uneasy.kyrt' with { type: 'text' };
 
 // The reference game's settlement (the owner, 25 November: doc/design/direction-2026-11-25-reference-game.md §2;
@@ -28,9 +29,14 @@ import uneasy from '../../data/generation/town/uneasy.kyrt' with { type: 'text' 
 // errands: the old woods are beside it (see RegionWoods), and what lies under the woods is found there.
 //
 // One terrain done thoroughly first (§6: "implement one terrain thoroughly, with contracts that let a second be tried
-// cheaply"): the forest, the terrain the first country draws most often. A second terrain is one more entry here.
+// cheaply"): the forest, the terrain the first country draws most often. A second terrain is one more archetype
+// (SettlementArchetypes, OR-7590: the coast's, on the frost country), each with its own town, wild and deep.
 export class ReferenceSettlement {
-  static readonly terrains = new Set(['forest']);
+  static readonly terrains = SettlementArchetypes.terrains;
+  // The archetype a country's first town is written as, by its terrain: the woods' where none is written for it.
+  static archetype(region: Region): SettlementArchetype {
+    return SettlementArchetypes.of(region.terrain) ?? SettlementArchetypes.woods;
+  }
   // Whether a settlement is the reference game's: the first town of the first country of a world, of a terrain done.
   static is(region: Region, s: Settlement): boolean {
     const at = (region as Region & { at?: [number, number] }).at;
@@ -127,20 +133,20 @@ export class ReferenceSettlement {
       `  Place ${t}_shop ${q(`${s.merchant}'s store`)} is room within ${t} at 2, 1.`,
       `  Passage ${t}_shop_door ${q(`${s.merchant}'s door`)} is door between ${t}_shop and ${t}_green.`,
       SettlementWriter.observe(`${t}_shop_scene`, `${t}_shop`, { aspect: 'fixture', when: 'true',
-        text: `A long low room under the eaves, sacks and coils of rope along one wall and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.` }),
+        text: this.archetype(region).words.shop }),
       `  Place ${t}_taproom ${q(this.house(s))} is room within ${t} at 1, 0.`,
       `  Passage ${t}_inn_door ${q(`${s.innkeeper}'s door`)} is door between ${t}_taproom and ${t}_green.`,
       SettlementWriter.observe(`${t}_tap`, `${t}_taproom`, { aspect: 'fixture', when: 'true',
-        text: `A fire in the middle of the floor, and the smoke going up through the thatch. Bunches of herbs hang from the rafters, and skins are stretched on frames by the door. Whoever comes out of the woods comes here first, to sell what they found and say what they saw. What the house has bought of them is kept in an iron-bound chest under the bench.` }),
+        text: this.archetype(region).words.tap }),
       `  Place ${t}_shrine ${q(`the shrine of ${cult.name}`)} is room within ${t} at 0, 1.`,
       `  Passage ${t}_shrine_door ${q('the shrine\'s doorway')} is doorway between ${t}_shrine and ${t}_green.`,
       `  Initially Assert restful(${t}_shrine).`,
       this.trader(s, f, region), this.dealer(s, f, region), this.keeper(s, f, region),
-      ...TownMatters.plain(s), ...this.uneasy(s),
+      ...TownMatters.plain(s, this.archetype(region).words.matters), ...this.uneasy(s),
       // Someone at the fire who would come along: the country's own traveller, at Trader 2's.
       ...RegionRecruits.traveller(s, i, region, `${t}_taproom`),
       SettlementWriter.observe(`${t}_day`, `${t}_green`, { aspect: 'fixture', when: 'not dark()',
-        text: SettlementScenes.green(region, i, cult.name), teaches: `${t}_why` }),
+        text: [SettlementScenes.green(region, i, cult.name), this.archetype(region).words.green].filter(Boolean).join(' '), teaches: `${t}_why` }),
       SettlementWriter.observe(`${t}_night`, `${t}_green`, { aspect: 'fixture', when: 'dark()',
         text: SettlementScenes.night(region, i) }),
       `  Entity ${t}_why: fact ${q(`${f.why} ${this.oldest(region, s)}`.trim())}.`,
@@ -183,8 +189,8 @@ export class ReferenceSettlement {
   // and whatever of value comes up out of the ground, as far as their purse goes.
   private static trader(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string {
     const q = JSON.stringify, t = s.id;
-    return `  Person ${t}_merchant ${q(s.merchant)} at ${t}_shop { Role "keeper of the store at ${s.name}, who sells what the woods`
-      + ` ask for and buys what comes out of them". ${SettlementWriter.of(s, 'merchant', region)}`
+    return `  Person ${t}_merchant ${q(s.merchant)} at ${t}_shop { Role "keeper of the store at ${s.name}, who`
+      + ` ${this.archetype(region).words.merchant}". ${SettlementWriter.of(s, 'merchant', region)}`
       + ` Peaceable.${SettlementWriter.pronoun(s, 'merchant', f)} ${this.sells([...this.provisions, ...this.arms, ...this.dearer])}`
       + ` Buys grave_rings for 8 coin. Buys chapel_plate for 12 coin. }\n`
       + `  Initially Assert buysValuables(${t}_merchant). Initially Set purse(${t}_merchant) to 600.`
@@ -196,13 +202,13 @@ export class ReferenceSettlement {
   // wonders that come up out of the old places are bought here too, at half their worth, for the chest (OR-1621: a
   // ring of protection carried up out of the grave had sold nowhere in the town).
   private static dealer(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string {
-    const q = JSON.stringify, t = s.id, own = SettlementWriter.trade(s);
+    const q = JSON.stringify, t = s.id, own = SettlementWriter.trade(s), words = this.archetype(region).words;
     const have = new Set(this.remedies.map(([w]) => w));
     const local = own.stock.filter(([w]) => !have.has(w) && !this.provisions.some(([p]) => p === w));
     const buys = [...new Map([...own.buys, ...Herbals.buys()]).entries()]
       .map(([what, fee]) => `Buys ${what} for ${fee} coin.`).join(' ');
-    return `  Person ${t}_innkeeper ${q(s.innkeeper)} at ${t}_taproom { Role "${own.role} at ${s.name}, who trades in what`
-      + ` the woods give and hears what is seen in them". ${SettlementWriter.of(s, 'innkeeper', region)}`
+    return `  Person ${t}_innkeeper ${q(s.innkeeper)} at ${t}_taproom { Role "${words.role ?? own.role} at ${s.name}, who`
+      + ` ${words.dealer}". ${SettlementWriter.of(s, 'innkeeper', region)}`
       + ` Profession herbalist. Peaceable.${SettlementWriter.pronoun(s, 'innkeeper', f)} ${this.sells([...local, ...this.remedies, ...this.chest])}${buys ? ` ${buys}` : ''} }\n`
       + `  Initially Assert buysValuables(${t}_innkeeper). Initially Set purse(${t}_innkeeper) to 200.`
       + ` Initially Set quantity(${t}_innkeeper, gold) to 200.${RegionShops.dealsIn(`${t}_innkeeper`, 'remedies')}`

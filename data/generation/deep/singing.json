@@ -326,5 +326,6 @@
     "sought": "the tuning-stone, in the last hall",
     "shrine": "‘The makers kept a bell for their own knell,’ she says. ‘Against what they sang into the hill.’",
     "owed": "the old halls: what the Singers left below would pay it"
-  }
+  },
+  "coast": {"plan": {"wooded": "the sea-halls in the headland"}, "wooded": "The stair ends at a round mouth in the rock, older than the headland above it. It is as smooth as the inside of a shell, and no chisel made it. Over it, cut in the old script: {oldup}.", "land": {"wooded": {"blight": "When the wind is up off the sea, the rock of the ledge gives out a note, low and long. No bat roosts within sound of it."}}, "woods": {"mound": "On the headland a bare outcrop rises, smooth as a pebble. Great grey stones lie fallen at its foot, set in a row once by {old}.", "topknown": "Up on the bare rock of the headland, the singing halls' sounding-shaft goes down, round and smooth."}}
 }

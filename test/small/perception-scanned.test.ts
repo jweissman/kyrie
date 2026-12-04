@@ -18,7 +18,8 @@ import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 // Perception, projected from the creatures) meets it, its difficulty swung by the line's own identity; beaten by five,
 // it is sure, and the leaf names it for every client to mark. Proved on the first hour's old woods: the boar's wallow,
 // its lines read from the template the towns are drawn from.
-const wallow = readFileSync('data/generation/town/woods.kyrt', 'utf8').split('\n')
+// (The woods' own groups: the coast's, under its prefix, write the same ids for its conger's ledge.)
+const wallow = readFileSync('data/generation/town/woods.kyrt', 'utf8').split('--- coastbase')[0]!.split('\n')
   .filter(l => /Observe \{t\}_wood_wallow_/.test(l)).map(l => l.replaceAll('{t}_', '')).join('\n');
 const kyr = `Place wood_wallow "the boar's wallow" is room at 0, 0 outdoors. Company party "You" of 1 at wood_wallow.
 ${wallow}`;

@@ -3,6 +3,7 @@ import { Expressions } from '../rules/expressions';
 import { GenerationSetting } from '../generation-setting';
 import { RegionGeography } from './region-geography';
 import type { Region, Settlement } from './region-writer';
+import { ReferenceSettlement } from './reference-settlement';
 import { RegionKey } from './region-key';
 import { KyrTemplates } from './kyr-template';
 import settlement from '../../data/generation/town/settlement.kyrt' with { type: 'text' };
@@ -36,7 +37,10 @@ export class RegionFaith {
     const rng = new Expressions(`${RegionKey.of(region)}:${s.id}:faith`), land = this.land(region, i);
     const local = i > 0 && land ? this.tables.localCult.groups[land] : undefined;
     const pick = local && rng.number('1d100') <= 60 ? this.pick(local, rng) : undefined;
-    const deity = pick?._key ?? this.id(region.deity), domain = pick?.domain ?? region.domain;
+    // The archetype's own god, where the first town's archetype keeps one (the coast's sea-god: SettlementArchetypes).
+    const god = i === 0 && ReferenceSettlement.is(region, s) ? ReferenceSettlement.archetype(region).god : undefined;
+    const deity = god?.deity ?? pick?._key ?? this.id(region.deity);
+    const domain = god?.domain ?? pick?.domain ?? region.domain;
     const form = this.pick(this.tables.shrineForm.groups[domain] ?? this.tables.shrineForm.groups.default!, rng);
     const named = { land: this.landName(region, land), town: s.name,
       country: RegionGeography.country[region.terrain] ?? 'country' };

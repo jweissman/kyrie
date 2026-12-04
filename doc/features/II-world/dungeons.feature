@@ -416,3 +416,26 @@ Feature: Dungeons and sites
       28.8%), 332 → 455 of 70 (29.3% → 33.7%: lives that had died now play on into second levels, and the cisterns'
       doorway; filed OR-7363); longest gold-less stretch 10 → 12 (the barrow's robbers' camp, nine before)
 
+
+  @OR-7590 @P1 @direction
+  Scenario: The first town is one of several archetypes, chosen by the first country's terrain
+    Spec: test/small/fresh-seeds.test.ts
+    In: the coast's first town, over a pool of seeds
+    Test: has its two traders, a chandler and a net-maker, and a shrine to the sea's god to rest at
+    Status: closed (5 Dec, coast-1205): the reference settlement is one template among archetypes
+      (SettlementArchetypes): the woods' on a forest, as it was, and the coast's on the frost country: a fishing town
+      (the strand at its heart), a chandler and a net-maker and fishmonger, a shrine of Lir, its own matters and
+      witness, and the headland beyond the strand (woods.kyrt's `coast` groups, the woods' ids): the cliff path, the old salt-pans in
+      the cove, the conger's ledge, the fallen stones on the headland's back and the stair down between them, its way
+      out drawn among the cliff path, the cove (a strand under the cliff open only at low tide) and the gully. The deep
+      under it is the repertoire's, told in the headland's words (each purpose's `coast`). A fresh life draws either.
+      Proved over six coast seeds by properties (test/small/fresh-seeds) and walks (test/features/world/gold-to-the-deep:
+      every life led by gold into the deep within twelve acts, a first expedition home; test/first-deep-held: the first
+      dungeon's guarantees)
+
+  @OR-7591 @P2 @direction
+  Scenario: The mountain, the marsh and the river have first towns of their own
+    Status: open: the next archetypes after the coast (SettlementArchetypes): a mountain town (a pass-fort or a mining
+      village, the deep its old workings), a marsh town (stilts and eels, a drowned barrow), a river town (a ford and a
+      mill, a weir's undercroft); each its two traders, its shrine, its wild beside it within the hex and its deep's
+      words, proved over a pool of seeds

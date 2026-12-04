@@ -42,6 +42,18 @@ export class SheetOpenings {
     ['governor', 'Up the long stair to the Landing, and the governor in the rat\'s hoard'],
     ['back', 'Back down the stair and the ladder to the wheel, the governor carried'],
     ['wheel', 'The governor set: the wheel counting, mathematics, the Last Number']] };
+  // The coast's first town (settlement archetypes, OR-7590): a life come over the hills into a coast seed's fishing
+  // town, its strand, its house, its shrine and its store, and the way out to the headland its dungeon is under.
+  static readonly coast: Opening = { id: 'coast', begun: { campaign: 'world', seed: 'coast2', origin: 'wanderer',
+    party: SheetOpenings.party }, steps: [
+    ['arrive', 'Come over the hills: the road into the fishing town'],
+    ['strand', 'The strand: boats, the sea, the headland beyond'],
+    ['house', 'The net-maker\'s house, where the catch is sold and work heard of'],
+    ['shrine', 'The shrine of Lir, the sea\'s god'],
+    ['shop', 'The chandler\'s store'],
+    ['edge', 'Out along the strand to the foot of the headland'],
+    ['cliff', 'Up the cliff path']] };
+  static walkCoast(run: SheetRun): Promise<void> { return SheetOpenings.walk(run, SheetOpenings.coast); }
   private readonly began = performance.now();
   constructor(readonly page: Page, readonly d: MonoDriver, readonly cam: SheetCamera,
     readonly at: { size: string; opening: Opening }) {}
@@ -64,7 +76,13 @@ export class SheetOpenings {
   private async act(name: string): Promise<void> {
     const { d } = this;
     switch (name) {
-      case 'dark': return this.begin();
+      case 'dark': case 'arrive': return this.begin();
+      case 'strand': return d.go('region__s1_green');
+      case 'house': return d.go('region__s1_taproom');
+      case 'shrine': await d.go('region__s1_green'); return d.go('region__s1_shrine');
+      case 'shop': await d.go('region__s1_green'); return d.go('region__s1_shop');
+      case 'edge': await d.go('region__s1_green'); return d.go('region__s1_wood_edge');
+      case 'cliff': return d.go('region__s1_wood_ride');
       case 'light': return d.pick(c => /^light:.*torch/.test(c.id), 'a torch');
       case 'aim': return d.pick(c => c.id.startsWith('follow:'), 'the aim to take up');
       case 'drummer': return this.join('drummer#talk');

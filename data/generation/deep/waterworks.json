@@ -363,5 +363,6 @@
     "sought": "the Wardens' reading-glass, in the still water at the bottom",
     "shrine": "‘The makers kept an oath on a tablet,’ she says. ‘Against what reads back from the water below.’",
     "owed": "the old cisterns: what the Wardens left below would pay it"
-  }
+  },
+  "coast": {"plan": {"wooded": "the drowned cisterns in the headland"}, "wooded": "The stair ends at a square doorway cut in the rock, older than the headland above it. Water runs out from under its sill and over the lip of the ledge, salt to the taste. On the lintel, cut in the old script: {oldup}.", "woods": {"mound": "On the headland a spring comes out of the turf and runs off among great grey stones, set in a row once by {old}.", "topscene": "Water comes out of a square culvert in the cliff and falls away to the rocks. Inside, it is dark, and the water is shallow over cut stone.", "topsign": "A square culvert lets water out of the cliff-face, down to the rocks. It is cut stone, and older than the town.", "topknown": "Under the cliff a square culvert lets the old cisterns' overflow out. A body could go in by it."}}
 }

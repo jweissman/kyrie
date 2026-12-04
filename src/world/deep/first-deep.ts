@@ -2,6 +2,7 @@ import { Draw } from '../land/draw';
 import { RegionKey } from '../region-key';
 import { DeepPurposes } from './deep-purposes';
 import type { Region } from '../region-writer';
+import { SettlementArchetypes } from '../settlement-archetypes';
 
 // The first dungeon of the reference game, drawn (the owner's play of 3 December, OR-7353: "I knew where I could go to
 // find a dungeon just by rote … there should be a lot more fundamental variation"). Every seed had put the same barrow
@@ -19,15 +20,16 @@ export class FirstDeep {
   // The kinds the woods may hold, each of the repertoire's, none excluded: every one carries the woods' words (wooded,
   // land.wooded, marks), a vent to the hillside for the second door, and the told words the origins say of it.
   static readonly arts = DeepPurposes.order;
-  static readonly approaches = ['ride', 'burners', 'hollow'];
+  static readonly approaches = SettlementArchetypes.woods.approaches;
   static readonly salts = { art: 'the-first-deep:27', approach: 'approach:227' };
   private static key(region: Region): string { return region.world ?? RegionKey.of(region); }
   // The art of what lies under the woods: drawn among those the country's own deep work is not.
   static art(region: Region, taken?: string): string {
     return new Draw(`${this.key(region)}:${this.salts.art}`).pick(this.arts.filter(a => a !== taken));
   }
-  // The way up through the woods to its mouth.
+  // The way up through the woods to its mouth (or out over the headland, for the coast's town: SettlementArchetypes).
   static approach(region: Region): string {
-    return new Draw(`${this.key(region)}:${this.salts.approach}`).pick(this.approaches);
+    const kind = SettlementArchetypes.of(region.terrain) ?? SettlementArchetypes.woods;
+    return new Draw(`${this.key(region)}:${this.salts.approach}`).pick(kind.approaches);
   }
 }

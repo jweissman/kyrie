@@ -347,3 +347,298 @@
   Rule {t}_tr_goes when {t}_tr_parting(party) and travelsWith({t}_traveller, party) and not {t}_tr_settled(party) and watch(clock) >= {t}_tr_at(party) + 6 says "{{t}_traveller} lifts a hand from the bend of the road, and is gone." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, elsewhere). Assert {t}_tr_gone(party). }
   Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} takes the bench nearest the Company's fire. 'This is where I stop,' says {{t}_traveller}." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
   Observe {t}_tr_settled_seen at {t}_taproom as fixture when {t}_tr_settled(party) "{{t}_traveller} keeps the bench by the Company's fire now, and tells newcomers about the boar.".
+// The coast's wild beside its first town (settlement archetypes, OR-7590): the headland beyond the strand, its
+// groups the woods' own under the prefix "coast" (SettlementArchetypes.coast), the same ids written.
+// A Kyr template (see src/world/kyr-template.ts), the coast's counterpart of woods.kyrt, written for the coast
+// archetype's first town only (SettlementArchetypes). Its ids are the woods' ({t}_wood_*: the wild beside the reference
+// town, whatever it is), so that what reads them (the origins, the tally, the counsel, the second door) reads either.
+// {t} is the town's id, {town} its name, {w} the deep place under the headland and {site} its name, {old} the first
+// makers as the folk call them, {dealer} the net-maker who buys what the shore gives and hears what is seen on it;
+// {!wet} and {!windy} are the country's wet and windy weathers. Several places of their own on the headland, none on
+// the way to another: two known from the first (the cliff path and the salt-boilers' cove), one found by its signs
+// (the conger's pool), and the fallen stones on the headland's back, seen from the path; between them the way down,
+// in plain sight once the company stands there. What is under it is still found out by asking. Every way on the
+// headland takes time, the cliff is dark at night, and there is a beast in the pool that will fight for it. Nothing
+// here is an errand.
+--- coastbase
+  Place {t}_wood "the headland above {town}" is site within {t} at 0, 4.
+  Place {t}_wood_edge "the foot of the headland" is room within {t}_wood at 1, 2 outdoors.
+  Place {t}_wood_ride "the cliff path" is room within {t}_wood at 1, 1 outdoors.
+  Place {t}_wood_burners "the old salt-pans in the cove" is room within {t}_wood at 2, 1 outdoors.
+  Place {t}_wood_wallow "the conger's ledge under the cliff" is room within {t}_wood at 0, 1 outdoors.
+  Passage {t}_wood_path "the strand out to the headland" is path between {t}_green and {t}_wood_edge taking 15 minutes.
+  Passage {t}_wood_into "the cliff path up the headland" is path between {t}_wood_edge and {t}_wood_ride taking 30 minutes.
+  Passage {t}_wood_burnway "the steps down to the cove" is path between {t}_wood_ride and {t}_wood_burners taking 20 minutes.
+  Passage {t}_wood_runs "the ledges round to the pool" is path between {t}_wood_ride and {t}_wood_wallow taking 30 minutes hidden until {t}_wood_tracks.
+  Passage {t}_wood_down "the dark slot between the fallen stones" is stair between {t}_wood_stones and {w} hidden until {t}_wood_door.
+  Observe {t}_wood_edge_scene at {t}_wood_edge as fixture when not dark() "The strand ends at black rock. A path goes up the side of the headland, worn into steps where it is steep.".
+  Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The headland is a black shape against the sky. The sea is loud, and the path up is lost without a light.".
+  Observe {t}_wood_ride_scene at {t}_wood_ride as fixture when not dark() "The path runs along the cliff-top in short turf and thrift. Far below, the sea works at the rocks.".
+  Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "On the cliff-top the dark is complete. Below you the sea booms in a cave you cannot see.".
+  Observe {t}_wood_ride_mist at {t}_wood_ride as ambience when hour(clock) >= 5 and hour(clock) < 7 "A sea-fret lies on the headland. Gulls go over in it, crying, and are gone.".
+  Observe {t}_wood_ride_tracks at {t}_wood_ride as sign noticed by woodcraft when not knows(party, {t}_wood_tracks) "Gull feathers and fish-heads lie on a ledge below the path. A beast drags its kills up out of a pool there." teaches {t}_wood_tracks.
+  Entity {t}_wood_tracks: fact "Ledges go round from the cliff path to a deep pool where a big beast feeds.".
+  Observe {t}_wood_burners_scene at {t}_wood_burners as fixture when true "A shingle cove under the cliff, rusted salt-pans on stone hearths, a turf hut at its back. Nobody has boiled salt here for years.".
+  Observe {t}_wood_wallow_scene at {t}_wood_wallow as fixture when true "A deep pool among the rocks, black-green, filled by every tide. Weed sways in it.".
+  Observe {t}_wood_wallow_reek at {t}_wood_wallow as ambience by smell when true "It smells of weed, and of old fish.".
+  // Told only to a keen eye (OR-4912): noticed against a difficulty by the company's watch.
+  Observe {t}_wood_wallow_bristles at {t}_wood_wallow as sign against dc_fair when true "A gull's wing floats at the pool's edge. The weed under it is torn.".
+  Observe {t}_wood_wallow_bed at {t}_wood_wallow as sign against dc_hard when true "Under the far ledge the pool goes back into the rock, darker than the rest.".
+  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} A slot opens between the two biggest, with cut steps falling away into the black. Cold air comes up them, and the sound of the sea." teaches {t}_wood_door.
+  Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "Salt-worn on the stone by the slot is a mark {old} cut there: an eye, closed." teaches {t}_wood_mark.
+  Entity {t}_wood_mark: fact "Beside the slot on the headland, {old} cut a closed eye in the stone.".
+  // The door-stone, the headland's one marvel: it hums under the ear like a struck bell.
+  Thing {t}_wood_doorstone "the humming stone" at {t}_wood_stones {
+    Marvel.
+    Tries listening.
+    State still "One stone lies apart from the rest, on its back, and lichen will not grow on its face.".
+  }
+  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "With your ear on it, the stone hums low, the way a bell goes on after the stroke. Under your cheek its face is cut with a closed eye." teaches {t}_wood_mark.
+  Discovery {t}_wood_door "A stepped slot runs down into the dark between the two biggest stones on the headland.".
+  // The salt-boilers' hut: what they left, found by searching, or told by the net-maker once trusted.
+  Item {t}_wood_lamp "a salt-boiler's old lamp" is lantern at {t}_wood_burners hidden until {t}_wood_hut.
+  Item {t}_wood_oil "the salt-boiler's lamp-oil, in a stoppered flask" is lamp_oil at {t}_wood_burners hidden until {t}_wood_hut.
+  Discovery {t}_wood_hut "A lamp lies under the turf bench in the salt-boilers' hut. Above it, an eye is scratched into the bench, closed." {
+    Found by searching {t}_wood_burners "A lamp with oil still in it lies under the hut's turf bench. A row of stones is scratched into the bench above it, and a closed eye.".
+  }
+  Item {t}_wood_herbs "a bunch of scurvy-grass" is herbs at {t}_wood_ride hidden until {t}_wood_wort.
+  Discovery {t}_wood_wort "Scurvy-grass grows along the cliff path where the gulls nest." {
+    Found by searching {t}_wood_ride "Scurvy-grass grows thick on a ledge under the path, among the gulls' old nests. You pick what you can carry.".
+  }
+  // The beast of the headland: it fights for its pool, and another comes in a season later.
+  Person {t}_wood_boar "the old conger of the pool" at {t}_wood_wallow {
+    Role "a conger eel as thick as a man's thigh, grey-backed, one eye milky". Species eel. Numbers 1. Level 2. Temperament territorial. Lair {t}_wood_wallow.
+    Warns "The weed parts, and a grey head the size of a dog's comes up out of the pool, jaws open.".
+  }
+  Initially Set encounterXp({t}_wood_boar) to 100.
+  // Seen from the strand: the ground for asking after the headland.
+  Entity {t}_wood_seen: fact "The headland stands out into the sea beyond the strand at {town}.".
+  Observe {t}_wood_above at {t}_green as fixture when true "Beyond the last boat the headland stands out into the sea, grey stones along its back." teaches {t}_wood_seen.
+  Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about the headland" when knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge) once {
+    Says "'{advice},' says {{dealer}}. 'Bring back scurvy-grass: there's a price for it here. Stay off the ledges by the pool: a conger took a man's arm there last spring.'".
+    On discuss { Assert knows(actor, {t}_wood_stones_known). }
+  }
+  Relation {t}_wood_met(group). Relation {t}_wood_shown(group).
+  Topic {t}_wood_why with {dealer} "{{dealer}} asks what brings you to the headland" when addressed({dealer}, actor) once {
+    Says "{{dealer}} looks at your hands before your face. 'You're no fisher. What brings you out to the headland?'".
+    On discuss { Assert {t}_wood_met(actor). }
+  }
+  Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when true {
+    Says "'Scurvy-grass, then,' says {{dealer}}. 'It grows along the cliff path, on the ledges where the gulls nest. Bring it here for a price.'".
+    On discuss { Assert knows(actor, {t}_wood_wort). }
+  }
+  Topic {t}_wood_why_stones with {dealer} "Say you are going out to the old stones" answering {t}_wood_why when true {
+    Says "'Then {keep},' says {{dealer}}. '{slope} Ask at the shrine before you go: {{t}_priest} knows what is under the stones.'".
+    On discuss { Assert knows(actor, {t}_wood_stones_known). }
+  }
+  Action {t}_wood_why_lie(actor: group, site: place) "Say you are only passing through" {
+    Speaker {dealer}.
+    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_met(actor).
+    Time 1 minute.
+    Resolve check(actor, deception, dc_fair).
+    On success { Assert knows(actor, {t}_wood_tracks). }
+    On failure { Assert knows(actor, {t}_wood_stones_known). }
+    Result "'Then stay off the ledges,' says {{dealer}}. 'There's a conger in the pool round the point. Where the gulls' bones are, that's its ground.'".
+    Otherwise "'Passing through,' says {{dealer}}, and laughs. 'You've the stones in your face. {slope} Ask at the shrine before you go.'".
+  }
+  Topic {t}_wood_plant with {dealer} "{{dealer}} asks about the herbs you carry" when addressed({dealer}, actor) and holding(actor, herbs) and {t}_wood_met(actor) once {
+    Says "{{dealer}} has noticed the leaves in your pack. 'Show me that. Do you know what you've got there?'".
+    On discuss { Assert {t}_wood_shown(actor). }
+  }
+  Action {t}_wood_plant_named(actor: group, site: place) "Name the plant" {
+    Speaker {dealer}.
+    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_shown(actor).
+    Time 1 minute.
+    Resolve check(actor, woodcraft, dc_fair).
+    On success { Give yarrow_poultice to actor. }
+    Result "Scurvy-grass: the fleshy leaf gives it away. {{dealer}} nods, and gives you a poultice. 'For the next one of you that bleeds.'".
+    Otherwise "You call it sea-kale. 'Scurvy-grass,' says {{dealer}}. 'Taste the bite of it? I could teach you the shore's signs. Five coin.'".
+  }
+  Topic {t}_wood_plant_unknown with {dealer} "Say you do not know" answering {t}_wood_plant when true {
+    Says "'Scurvy-grass, for the gums and the long winter,' says {{dealer}}. 'I could teach you the shore's signs. Five coin.'".
+  }
+  Action {t}_wood_lesson(actor: group, pupil: member, site: place) "Pay {{dealer}} 5 coin to teach {pupil} to read the shore" {
+    Speaker {dealer}.
+    Requires able(actor) and at(actor, site) and at({dealer}, site) and {t}_wood_met(actor) and memberOf(pupil, actor) and awake(pupil) and not brings(pupil, woodcraft) and quantity(actor, gold) >= 5.
+    Time 6.
+    Resolve tutor(pupil, woodcraft).
+    On success { Decrease quantity(actor, gold) by 5. Increase quantity({dealer}, gold) by 5. }
+    Result "{{dealer}} takes {pupil} along the tideline for an hour: where an otter ate, and weed torn an hour ago.".
+  }
+  // The scurvy-grass shown, the net-maker trusts the company with why the salt-boilers left the cove, which opens the
+  // hut there and tells what the old ones cut on the stones, which the shrine-keeper asks.
+  Topic {t}_wood_burners_told with {dealer} "Ask {{dealer}} why the salt-boilers left the cove" when {t}_wood_shown(actor) and not knows(actor, {t}_wood_hut) once {
+    Says "{{dealer}} puts the scurvy-grass down. 'My father left his lamp under the bench in the salt-boilers' hut. There's an eye cut on the stone, he said, shut.'".
+    On discuss { Assert knows(actor, {t}_wood_hut). Assert knows(actor, {t}_wood_mark). }
+  }
+  Entity {t}_rite_asks: fact "{{t}_priest} tells what is under the headland's stones only to one who can name the mark cut on them.".
+  Entity {t}_rite_look: fact "{{t}_priest} will say what is under the fallen stones to one who has been out and seen what is cut on them.".
+  Riddle {t}_rite with {t}_priest "Ask {{t}_priest} what is under the stones on the headland" when knows(actor, {t}_wood_stones_known) until knows(actor, {w}_named) {
+    Asks "'So you know where the stones are,' says {{t}_priest}. 'Every child on the strand knows that. Tell me the mark cut on them, and I'll tell you what is under them.'" teaches {t}_rite_asks.
+    Answer {t}_rite_sun "Say a wave, breaking" "'A wave?' says {{t}_priest}. 'Then you haven't been out there. Go out there, then come back.'".
+    Answer {t}_rite_door "Say a closed eye" rightly "{{t}_priest} lets out a breath. 'Then you've seen it: between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
+    Answer {t}_rite_hand "Say a fish" "'Then you haven't looked,' says {{t}_priest}. 'Go out to them. Come back when you have.'".
+    Recall {t}_rite_recall "Call to mind what the makers cut over their dead" by check(actor, lore, dc_fair) "The makers cut a closed eye over a way down, so the dead below would not see out. You say so. 'Then you know,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'" otherwise "Nothing comes to you. 'Then go out to them,' says {{t}_priest}. 'Come back when you have.'".
+    Again {t}_rite_again "Tell {{t}_priest} a closed eye is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) "'So it is,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
+    Wrong teaches {t}_rite_look.
+    Solved { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
+  }
+  Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, on the headland. Nobody in {town} goes out there.".
+  Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the headland's stones.".
+  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones on the headland a stair goes down into the dark. Take more light than seems sensible.".
+  // The headland goes on without the company, by the world's own clock: scurvy-grass grows back, twice, and not in
+  // winter; some nights after the conger is killed a young one comes in on the tide; rain shows the ledges to anyone;
+  // and once the company has been down under the stones, the next gale brings a piece of the cliff-edge down, with
+  // something in it.
+  Measure {t}_wood_regrow(place). Relation {t}_wood_picked(place). Measure {t}_wood_boarless(place).
+  Initially Set {t}_wood_boarless({t}_wood) to 5.
+  Item {t}_wood_herbs2 "scurvy-grass grown back" is herbs at elsewhere.
+  Item {t}_wood_herbs3 "scurvy-grass grown back" is herbs at elsewhere.
+  Rule {t}_wood_bare when not at({t}_wood_herbs, {t}_wood_ride) and not at({t}_wood_herbs2, {t}_wood_ride) and not at({t}_wood_herbs3, {t}_wood_ride) and knows(party, {t}_wood_wort) and not {t}_wood_picked({t}_wood) and (at({t}_wood_herbs2, elsewhere) or at({t}_wood_herbs3, elsewhere)) { Assert {t}_wood_picked({t}_wood). Set {t}_wood_regrow({t}_wood) to 3. }
+  Rule {t}_wood_growing when {t}_wood_picked({t}_wood) and untilLight(clock) == 1 and {t}_wood_regrow({t}_wood) > 0 { Decrease {t}_wood_regrow({t}_wood) by 1. }
+  Rule {t}_wood_grown when {t}_wood_picked({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 and at({t}_wood_herbs2, elsewhere) { Retract {t}_wood_picked({t}_wood). Retract at({t}_wood_herbs2, elsewhere). Assert at({t}_wood_herbs2, {t}_wood_ride). }
+  Rule {t}_wood_grown3 when {t}_wood_picked({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 and not at({t}_wood_herbs2, elsewhere) and at({t}_wood_herbs3, elsewhere) { Retract {t}_wood_picked({t}_wood). Retract at({t}_wood_herbs3, elsewhere). Assert at({t}_wood_herbs3, {t}_wood_ride). }
+  Observe {t}_wood_regrown at {t}_wood_ride as sign when at({t}_wood_herbs2, {t}_wood_ride) or at({t}_wood_herbs3, {t}_wood_ride) "Where you picked the scurvy-grass, it has come up again on the gulls' ledge.".
+  Person {t}_wood_young "a young conger" at elsewhere {
+    Role "a young conger, black and quick, come in on the tide to the old one's pool". Species eel. Numbers 1. Level 1. Temperament territorial. Lair {t}_wood_wallow.
+  }
+  Initially Set encounterXp({t}_wood_young) to 50.
+  Rule {t}_wood_boar_days when not able({t}_wood_boar) and untilLight(clock) == 1 and {t}_wood_boarless({t}_wood) > 0 { Decrease {t}_wood_boarless({t}_wood) by 1. }
+  Rule {t}_wood_boar_back when not able({t}_wood_boar) and {t}_wood_boarless({t}_wood) == 0 and at({t}_wood_young, elsewhere) and not at(party, {t}_wood_wallow) { Retract at({t}_wood_young, elsewhere). Assert at({t}_wood_young, {t}_wood_wallow). }
+  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh fish-heads lie on the ledge below the path. A new beast has taken the old conger's pool.".
+  Topic {t}_wood_young_news with {dealer} "Ask {{dealer}} what is out on the headland now" when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) once {
+    Says "'There's a young conger come in where the big one lived,' says {{dealer}}. 'And the scurvy-grass is back on the cliff.'".
+  }
+  Observe {t}_wood_ride_rain at {t}_wood_ride as sign when {!wet} and not knows(party, {t}_wood_tracks) "The rain runs off the cliff-top in streams. Below the path it shows a line of ledges, going round the point to a pool." teaches {t}_wood_tracks.
+  Item {t}_wood_windfall_ring "a ring of green bronze from the fallen cliff-edge" is grave_rings at elsewhere.
+  Rule {t}_wood_windfall when been(party, {w}) and {!windy} and at({t}_wood_windfall_ring, elsewhere) and not at(party, {t}_wood_ride) { Retract at({t}_wood_windfall_ring, elsewhere). Assert at({t}_wood_windfall_ring, {t}_wood_ride). }
+  Observe {t}_wood_windfall_seen at {t}_wood_ride as fixture when at({t}_wood_windfall_ring, {t}_wood_ride) "A piece of the cliff-edge has come down in the gale. The torn turf beside the path is full of old stones.".
+// The way out to the stones, drawn for each world (FirstDeep.approach): up the cliff path, round by the salt-boilers'
+// cove, or up the gully from the strand. The cove's way is the strand under the cliff, tide-bound (the sea covers it
+// but for the day's low water), with the goat-track up from the cove always open beside it; the gold leads by the goat-track.
+--- coastapproach cliff
+>> lie: along the cliff path
+>> advice: Go out along the strand and up the cliff path
+>> keep: stay on the cliff path
+>> slope: The path goes along the cliff-top to them.
+>> route: the strand, then the cliff path along the top to the stones
+>> from: burners
+>> topx: 2
+>> topy: 0
+  Place {t}_wood_stones "the fallen stones on the headland" is room within {t}_wood at 1, 0 outdoors.
+  Passage {t}_wood_beeches "the goat-track up from the cove" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
+  Passage {t}_wood_slope "the cliff-top out to the stones" is path between {t}_wood_ride and {t}_wood_stones taking 30 minutes.
+  Observe {t}_wood_ride_stones at {t}_wood_ride as fixture when not dark() "Out along the cliff-top grey stones lie in a broken row, black against the sea." teaches {t}_wood_stones_known.
+  Discovery {t}_wood_stones_known "The old stones lie on the headland's back, along the cliff path.".
+  Initially Assert leadsTo({t}_wood_stones_known, {t}_wood_stones).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_into). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_slope).
+--- coastapproach strand
+>> lie: above the salt-boilers' cove
+>> advice: Go up the cliff path and down to the salt-boilers' cove
+>> keep: go as far as the salt-boilers' cove
+>> slope: A goat-track goes up to them from the cove; at low tide the strand under the cliff is quicker.
+>> route: the cliff path to the salt-boilers' cove, then the goat-track up the headland
+>> from: ride
+>> topx: 1
+>> topy: 0
+  Place {t}_wood_stones "the fallen stones on the headland" is room within {t}_wood at 2, 0 outdoors.
+  Passage {t}_wood_beeches "the goat-track up from the cove" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
+  // The tide's way: the strand under the cliff, from the foot of the headland to the cove, dry only at low water.
+  Passage {t}_wood_tideway "the strand under the cliff" is path between {t}_wood_edge and {t}_wood_burners taking 15 minutes opening when hour(clock) >= 8 and hour(clock) < 16 "The tide is in: the sea fills the strand under the cliff to the rocks.".
+  Observe {t}_wood_burners_stones at {t}_wood_burners as fixture when not dark() "Above the salt-pans a goat-track climbs the headland. Grey stones lie in a broken row along the top." teaches {t}_wood_stones_known.
+  Discovery {t}_wood_stones_known "The old stones lie on the headland, up the goat-track from the salt-boilers' cove.".
+  Initially Assert leadsTo({t}_wood_stones_known, {t}_wood_stones).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_into).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_burnway). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_beeches).
+--- coastapproach gully
+>> lie: at the head of the gully
+>> advice: Go up the gully from the foot of the headland
+>> keep: take the gully
+>> slope: It goes straight up to them, between its walls.
+>> route: the gully, straight up from the strand between its walls
+>> from: ride
+>> topx: 1
+>> topy: 0
+  Place {t}_wood_stones "the fallen stones on the headland" is room within {t}_wood at 0, 2 outdoors.
+  Passage {t}_wood_hollow "the gully up the headland" is path between {t}_wood_edge and {t}_wood_stones taking 40 minutes.
+  Observe {t}_wood_edge_stones at {t}_wood_edge as fixture when not dark() "A gully cuts up into the headland, its walls white with gulls. Grey stones lie broken along the top where it ends." teaches {t}_wood_stones_known.
+  Discovery {t}_wood_stones_known "The old stones lie on the headland, at the head of the gully from the strand.".
+  Initially Assert leadsTo({t}_wood_stones_known, {t}_wood_stones).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_hollow).
+// The deep's second door: its vent's head on the headland, as in the woods (woods.kyrt's `top`).
+--- coasttop
+  Place {t}_wood_top "{top}" is room within {t}_wood at {topx}, {topy} outdoors.
+  Passage {t}_wood_topway "a sheep-track along the cliff" is path between {t}_wood_{from} and {t}_wood_top taking 20 minutes hidden until {t}_wood_top_known.
+  Passage {t}_wood_slip "{slip}" is climb between {t}_wood_top and {vent} taking 6 minutes hidden until {t}_wood_top_known.
+  Observe {t}_wood_top_scene at {t}_wood_top as fixture when true "{topscene}".
+  Discovery {t}_wood_top_known "{topknown}" {
+    Found by searching {t}_wood_{from} "{topsign}".
+  }
+  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "Inside, {top} comes out by its own crawl." teaches {vent}_found { }
+  Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
+  Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
+  Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).
+--- coasttopvia cliff
+  Initially Assert leadsVia({t}_wood_top_known, {t}_wood_burnway).
+--- coaststair
+  Discovery {w}_named {!named}.
+  Entity {w}_found: fact {!found}.
+  Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 4 down.
+  Initially Assert unlit({w}).
+  Relation {w}_beheld(group).
+  Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) and not benighted(party) says {!awe} { Assert {w}_beheld(party). }
+  Observe {w}_dark at {w} as sound when benighted(party) "Your boot stops at the lip of a ledge. Far below, the sea sucks and booms in the rock.".
+// The town's traveller, met at the fire (OR-7452): what the conger did to a friend of theirs, told on the way; the
+// conger put down with them along and its jaw laid on the friend's cairn in the cove, which gives them a perk; a turn
+// by whether the company has been below the stones; and an exit the world keeps.
+--- coastcompanion
+  Relation {t}_tr_stood(group). Relation {t}_tr_laid(group). Relation {t}_tr_bound(group).
+  Relation {t}_tr_bound_stay(group). Relation {t}_tr_bound_road(group). Relation {t}_tr_parting(group).
+  Relation {t}_tr_gone(group). Relation {t}_tr_settled(group). Relation {t}_tr_perk_given(member, perk).
+  Measure {t}_tr_at(group).
+  Entity {t}_tr_story1: fact "Two springs ago the old conger took the traveller's friend by the arm at the pool and pulled him under.".
+  Entity {t}_tr_story2: fact "The salt-boilers raised a cairn for the traveller's friend in their cove, the winter before they left.".
+  Entity {t}_tr_story3: fact "The traveller came to {town} to see the old conger dead, and has not dared the pool alone.".
+  Entity {t}_tr_tusk: fact "The old conger's jaw lies on the cairn in the salt-boilers' cove, over the traveller's friend.".
+  Topic {t}_tr_tell1 with {t}_traveller "Ask {{t}_traveller} about the headland" when travelsWith({t}_traveller, actor) once {
+    Says "'It took my friend by the arm at the pool,' says {{t}_traveller}. 'Two springs ago. He went under and did not come up.'".
+    On discuss { Assert knows(actor, {t}_tr_story1). }
+  }
+  Topic {t}_tr_tell2 with {t}_traveller "Ask {{t}_traveller} where the friend lies" when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
+    Says "'The salt-boilers raised a cairn for him in their cove,' says {{t}_traveller}. 'The sea gave him back a week later.'".
+    On discuss { Assert knows(actor, {t}_tr_story2). }
+  }
+  Topic {t}_tr_tell3 with {t}_traveller "Ask {{t}_traveller} about {town}" when travelsWith({t}_traveller, actor) once {
+    Says "'The conger,' says {{t}_traveller}. 'I wanted to see it dead. Then I stood at the edge of the pool and could not go down alone.'".
+    On discuss { Assert knows(actor, {t}_tr_story3). }
+  }
+  Rule {t}_tr_boar_down when travelsWith({t}_traveller, party) and not able({t}_wood_boar) and at(party, {t}_wood_wallow) and not {t}_tr_stood(party) says "{{t}_traveller} stands over the old conger a long time, then cuts its jaw free with a knife." { Assert {t}_tr_stood(party). }
+  Action {t}_tr_quest(actor: group, member: member, site: place) "Lay the conger's jaw on the cairn with {{t}_traveller}" {
+    Speaker {t}_traveller.
+    Requires able(actor) and at(actor, site) and at(actor, {t}_wood_burners) and travelsWith({t}_traveller, actor) and memberOf(member, actor) and joinedAs(member, {t}_traveller) and awake(member) and knows(actor, {t}_tr_story2) and {t}_tr_stood(actor) and not {t}_tr_laid(actor).
+    Time 30 minutes.
+    Resolve bestow(member, tactician).
+    On success { Assert {t}_tr_laid(actor). Assert {t}_tr_perk_given(member, tactician). Assert knows(actor, {t}_tr_tusk). }
+    Result "{{t}_traveller} finds the cairn above the tideline and sets the jaw on it. 'There,' says {{t}_traveller}, and walks back up the steps lighter.".
+  }
+  Observe {t}_tr_tusk_seen at {t}_wood_burners as fixture when {t}_tr_laid(party) "A conger's jaw lies on the cairn above the tideline, white against the grey.".
+  Topic {t}_tr_turn_stay with {t}_traveller "Ask {{t}_traveller} what comes next" when travelsWith({t}_traveller, actor) and {t}_tr_laid(actor) and been(actor, {w}) and not {t}_tr_bound(actor) once {
+    Says "'You go down under the stones and come back,' says {{t}_traveller}. 'The Company could use a fellow at its fire who knows the shore. Next time we are by its fire, I stay.'".
+    On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_stay(actor). }
+  }
+  Topic {t}_tr_turn_road with {t}_traveller "Ask {{t}_traveller} what comes next" when travelsWith({t}_traveller, actor) and {t}_tr_laid(actor) and not been(actor, {w}) and not {t}_tr_bound(actor) once {
+    Says "'Onward,' says {{t}_traveller}. 'I came for the conger. Next time we are on the strand, I go.'".
+    On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_road(actor). }
+  }
+  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack on the strand. 'This is me,' says {{t}_traveller}, looking down the coast road." { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
+  Action {t}_tr_stay(actor: group, site: place) "Ask {{t}_traveller} to stay in {town}" {
+    Speaker {t}_traveller.
+    Requires able(actor) and at(actor, site) and {t}_tr_parting(actor) and travelsWith({t}_traveller, actor) and not {t}_tr_gone(actor).
+    Time 10 minutes.
+    On success { Retract travelsWith({t}_traveller, actor). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(actor). }
+    Result "{{t}_traveller} looks down the coast road a long while. 'A bed by the Company's fire, then,' says {{t}_traveller}.".
+  }
+  Rule {t}_tr_goes when {t}_tr_parting(party) and travelsWith({t}_traveller, party) and not {t}_tr_settled(party) and watch(clock) >= {t}_tr_at(party) + 6 says "{{t}_traveller} lifts a hand from the bend of the coast road, and is gone." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, elsewhere). Assert {t}_tr_gone(party). }
+  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} sits down on the bench by the Company's fire. 'Here I stay,' says {{t}_traveller}." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
+  Observe {t}_tr_settled_seen at {t}_taproom as fixture when {t}_tr_settled(party) "{{t}_traveller} keeps the bench by the Company's fire now, and tells newcomers about the conger.".

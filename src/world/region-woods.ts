@@ -1,7 +1,7 @@
-import text from '../../data/generation/town/woods.kyrt' with { type: 'text' };
 import { KyrTemplates, type KyrSection } from './kyr-template';
 import type { Settlement } from './region-writer';
 import type { DeepWoods } from './deep/deep-purposes';
+import { SettlementArchetypes, type SettlementArchetype } from './settlement-archetypes';
 
 // The old woods beside the reference game's settlement (the owner, 25 November: "Have you been into the old woods?";
 // doc/design/direction-2026-11-25-reference-game.md §3; register OR-611): entered at once from the town's heart, with
@@ -12,17 +12,19 @@ import type { DeepWoods } from './deep/deep-purposes';
 // the way up to the stones the world drew (FirstDeep.approach: the old ride, the burners' clearing, the hollow way;
 // OR-7353), and the deep's second door, its vent's head in the woods ({vent}, its words the deep's own).
 export class RegionWoods {
-  static readonly template = KyrTemplates.parse(text);
+  static readonly template = SettlementArchetypes.woods.template;
   // The approach written where none is drawn (a fragment of the woods in a spec): the old ride, as it always was.
   static readonly ride = 'ride';
   // Every approach the template writes.
   static get approaches(): string[] {
-    return [...new Set(this.template.sections.filter(x => x.group === 'approach').map(x => x.option))];
+    return SettlementArchetypes.woods.approaches;
   }
   static lines(s: Settlement, at: { w: string; site: string; old: string; sky?: string[]; approach?: string;
-    vent?: string; words?: DeepWoods }): string[] {
-    const q = JSON.stringify, t = s.id, w = at.w, approach = at.approach ?? this.ride;
-    const way = this.said(approach), mound = (at.words?.mound
+    vent?: string; words?: DeepWoods; archetype?: SettlementArchetype }): string[] {
+    const kind = at.archetype ?? SettlementArchetypes.woods;
+    const q = JSON.stringify, t = s.id, w = at.w, approach = at.approach ?? kind.approaches[0]!;
+    const way = this.said(approach, kind);
+    const mound = (at.words?.mound
       ?? 'Under the beeches the ground rises to a long mound. Great mossy stones lie fallen along it, set in a row once by {old}.')
       .replace('{old}', at.old);
     const door = at.vent && at.words ? { vent: at.vent, top: at.words.top, topscene: at.words.topscene,
@@ -31,26 +33,34 @@ export class RegionWoods {
     const values = { t, town: s.name, w, site: at.site, old: at.old, dealer: `${t}_innkeeper`, mound, ...way,
       ...door,
       wet: this.weather(at.sky, ['rainy', 'stormy']), windy: this.weather(at.sky, ['windy', 'stormy', 'rainy']),
-      named: q(`Under the fallen stones in the old woods above ${s.name} a stair goes down, into ${at.site}.`),
-      found: q(`The way down into ${at.site} is between the fallen stones under the beeches, in the old woods.`),
-      awe: q(`The steps come out on a ledge over a hall that could hold the whole of ${s.name}. Its pillars go down past your light, and far down water lies still.`) };
+      named: q(this.fill(kind.words.named, s.name, at.site)), found: q(this.fill(kind.words.found, s.name, at.site)),
+      awe: q(this.fill(kind.words.awe, s.name, at.site)) };
     // The traveller's arc (the `companion` section, OR-7452) only where the town has a traveller at its fire.
-    return this.sections(approach, !!door).filter(x => x.group !== 'companion' || s.traveller)
+    return this.sections(kind, approach, !!door).filter(x => x.group !== `${kind.prefix}companion` || s.traveller)
       .flatMap(x => KyrTemplates.declared(x.lines, values, 'woods'));
+  }
+  private static fill(x: string, town: string, site: string): string {
+    return x.replaceAll('{town}', town).replaceAll('{site}', site);
   }
   // The template's sections for an approach: every one of its own groups, the approach's option, and the second door's
   // where the deep has one.
-  private static sections(approach: string, door: boolean): KyrSection[] {
-    const drawn = new Set(['approach', 'top', 'topvia']);
-    return this.template.sections.filter(x => !drawn.has(x.group)
-      || (x.group === 'approach' && x.option === approach) || (door && x.group === 'top')
-      || (door && x.group === 'topvia' && x.option === approach));
+  private static sections(kind: SettlementArchetype, approach: string, door: boolean): KyrSection[] {
+    const p = kind.prefix, own = kind.template.sections.filter(x => this.own(x.group, p));
+    const drawn = new Set([`${p}approach`, `${p}top`, `${p}topvia`]);
+    return own.filter(x => !drawn.has(x.group)
+      || (x.group === `${p}approach` && x.option === approach) || (door && x.group === `${p}top`)
+      || (door && x.group === `${p}topvia` && x.option === approach));
+  }
+  // Whether a group of the template is an archetype's: under its prefix, or, for the woods, under none of another's.
+  private static own(group: string, prefix: string): boolean {
+    return prefix ? group.startsWith(prefix)
+      : !SettlementArchetypes.all.some(a => a.prefix && group.startsWith(a.prefix));
   }
   // What an approach says of itself for the generator (">> name: words"): where the stones lie, the herb-wife's word,
   // the way drawn on the brothers' letter, where the second door is off.
-  static said(approach: string): Record<string, string> {
-    const section = this.template.sections.find(x => x.group === 'approach' && x.option === approach);
-    if (!section) { throw new Error(`The woods have no approach ${approach}`); }
+  static said(approach: string, kind = SettlementArchetypes.woods): Record<string, string> {
+    const section = kind.template.sections.find(x => x.group === `${kind.prefix}approach` && x.option === approach);
+    if (!section) { throw new Error(`The ${kind.id} have no approach ${approach}`); }
     const lines = section.said.map(l => /^(\w+):\s*(.*)$/.exec(l)).filter(m => !!m);
     return Object.fromEntries(lines.map(m => [m![1]!, m![2]!]));
   }

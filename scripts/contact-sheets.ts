@@ -52,7 +52,7 @@ export class ContactSheets {
   // character's page with a company of one, three and five, hurt and at act II (OR-7410, OR-7412).
   static readonly asked: [string, (run: SheetRun) => Promise<void>][] = [['rail', SheetRail.walk],
     ['turn', SheetTurn.walk], ['fight', SheetFight.walk], ['undercroft', SheetUndercroft.walk],
-    ['hole', SheetOpenings.walkHole], ['ravine', SheetOpenings.walkRavine], ['callings', SheetCallings.walk],
+    ['hole', SheetOpenings.walkHole], ['ravine', SheetOpenings.walkRavine], ['coast', SheetOpenings.walkCoast], ['callings', SheetCallings.walk],
     ['standings', SheetStandings.walk], ['wayout', SheetWayOut.walk], ['backstage', SheetBackstage.walk],
     ['sure', SheetSure.walk], ['classes', SheetClasses.walk], ['encyclopedia', SheetEncyclopedia.walk],
     ['character', SheetCharacter.walk]];
