@@ -444,7 +444,7 @@ export class ModuleBundle {
       ModuleSymbols.prepare(draft, { id: draft.id, context: vocabulary, imports, source, module: instance.module,
         requested: request.imports, exports: { ...exports, ...manifest.exports }, installed: options.installed,
         unbound: options.unbound,
-        mine, files: own, rules, declared: sources, parse: this.parsed.bind(this), parseOwn: this.own.bind(this) });
+        mine, files: own, rules, declared: sources, parse: this.uncopied.bind(this), parseOwn: this.own.bind(this) });
     } catch (error) {
       throw Diagnostics.explain(error, own, rules);
     }
