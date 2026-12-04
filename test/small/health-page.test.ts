@@ -132,8 +132,8 @@ describe('the release\'s gate', () => {
   it('passes only where beta\'s readiness is read and at least the bar', () => {
     const now = new Date('2026-12-01T12:00:00Z');
     expect(HealthPage.readiness({ ...doc(), readings: {} }, now)).toBeNull();
-    const world = { said: '11 of 11 world-gate measures hold', at: '2026-12-01T08:07:00Z', from: 'world gate', fresh: 2 };
-    expect(HealthPage.readiness({ ...doc(), readings: { world } }, now)).toBe(100);
+    const quality = { said: '33 of 33 measures within their bands', at: '2026-12-01T08:07:00Z', from: 'gate', fresh: 2 };
+    expect(HealthPage.readiness({ ...doc(), readings: { quality } }, now)).toBe(100);
   });
 });
 
