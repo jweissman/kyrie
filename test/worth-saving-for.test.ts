@@ -51,8 +51,10 @@ describe('something in the first town worth saving for', () => {
   }, 400_000);
   // The economy's flatness, a reading that only improves (scripts/economy-loop.json): read on one seed at a fixed
   // return, it moved with the dice alone (OR-6800: piled at the fifth return 315 to 628, a 509-coin fifth trip; spent
-  // 43 to 5 hundredths, the hire a trip later), so it waits on a reading over several lives.
-  it.failing('keeps the economy no flatter than its ratchet (OR-6800)', async () => {
+  // 43 to 5 hundredths, the hire a trip later), so it waits on a reading over several lives. Held again on this one
+  // seed since the old hand's price is 200 (5 December): no longer failing, but OR-6800 stays open until the reading
+  // is over several lives.
+  it('keeps the economy no flatter than its ratchet (OR-6800)', async () => {
     const [hired] = await runs();
     const flat = EconomyLoop.flat(hired.returns), held = EconomyLoop.held();
     expect(flat.piled).toBeLessThanOrEqual(held.piled);

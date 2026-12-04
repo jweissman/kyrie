@@ -62,7 +62,7 @@ export interface Reading {
   // Where someone or something the aim names stands, still able (see Glance.occupied).
   occupied?: Set<string>;
   needs: { hungry: boolean; rations: number; hurt: Set<string>; night: boolean; weary: boolean; settled: boolean;
-    open: boolean;
+    open: boolean; abed?: boolean;
     // Where in the settlement a bed is to be had, a step from here, when there is none here.
     bed?: string;
     // When the company carries nothing to make light by: the kinds of thing that light, any of them worth buying.
@@ -336,9 +336,8 @@ export class Affordances {
       && !this.talkish.test(r.schema.get(c.command!) ?? ''))));
   }
   private static served(leaves: Choice[], r: Reading): { why: Why; note: string; choice?: Choice }[] {
-    // A bed at night, weary or hurt (a hurt mage in a spent shop had been led nothing).
-    const n = r.needs, bed = (n.night || n.weary || !!n.hurt.size) && n.settled
-      && this.offered(leaves, r, [...TalkFocus.lodging]);
+    // A bed at night, weary or hurt (abed: a hurt mage in a spent shop had been led nothing).
+    const bed = r.needs.abed && r.needs.settled && this.offered(leaves, r, TalkFocus.lodging);
     const cure = r.needs.hurt.size > 0 && this.offered(leaves, r, ['take_healing']);
     // Something to make light by, from one who sells it, for a company that has none (a cleric whose job lay under
     // the ground had walked from the quarry to the chandler's and back without ever being told a torch was a coin).
@@ -364,8 +363,8 @@ export class Affordances {
   // An aim held and not followed: "another aim" beside one followed, else only an aim (with nothing followed yet, the
   // priest the brothers' letter is for had been "another aim": round 11, T).
   private static held(r: Reading): string { return r.aim ? 'another aim' : 'an aim'; }
-  private static offered(leaves: Choice[], r: Reading, schemas: string[]): Choice | undefined {
-    return leaves.find(c => schemas.includes(r.schema.get(c.command!) ?? ''));
+  private static offered(leaves: Choice[], r: Reading, schemas: Iterable<string>): Choice | undefined {
+    return leaves.find(c => new Set(schemas).has(r.schema.get(c.command!) ?? ''));
   }
   // A way: the one the aim names, one toward it, the way back when there is something to get away from, a way about
   // the place not yet taken, the first thing to try on a way barred.
