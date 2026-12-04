@@ -27,10 +27,10 @@
 // shrine-keeper, who knows what is under the stones (RegionWoods).
 --- debt
   Entity door: fact "The way down".
-  Entity house: fact "{keeper} buys what comes out of the old woods, at {inn}". Entity indoor: passage "The way in".
+  Entity house: fact "{keeper} buys what comes out of {wild}, at {inn}". Entity indoor: passage "The way in".
   Initially Assert established(house). Initially Assert knows(party, house).
   Initially Assert leadsTo(house, inn). Initially Assert leadsVia(house, indoor).
-  Objective owing_work when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and not knows(party, told) toward keeper "You owe {creditor} {owed(loan)} coin by market day. What pays that comes out of the old woods: ask {keeper} at {inn} about them.".
+  Objective owing_work when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and not knows(party, told) toward keeper "You owe {creditor} {owed(loan)} coin by market day. What pays that comes out of {wild}: ask {keeper} at {inn} about them.".
   Place near "the old place" is room.
   Objective owing_out when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and knows(party, door) toward near "You owe {creditor} {owed(loan)} coin by market day. Under the fallen stones a stair goes down into {owed}.".
 // Come over the hills: where work is heard of is known from the first, and the way to it from the landing (OR-1689).
@@ -41,8 +41,8 @@
   Initially Assert established(heard). Initially Assert knows(party, heard).
   Initially Assert leadsTo(heard, inn). Initially Assert leadsVia(heard, indoor).
   Objective work when not been(party, inn) and not genteel(party) toward inn "Go to {inn} and ask after the work in {home} that others will not do.".
-  Rule work_told when at(party, inn) and not knows(party, stones) and not genteel(party) once says "‘Work?’ says {keeper}. ‘Hiring on pays coppers. The tally-board pays better, and all of it is under the woods.’" { }
-  Objective work_woods when been(party, inn) and not knows(party, stones) and not genteel(party) toward inn "Ask {keeper} about the old woods: what pays in {home} comes out of them.".
+  Rule work_told when at(party, inn) and not knows(party, stones) and not genteel(party) once says "‘Work?’ says {keeper}. ‘Hiring on pays coppers. The tally-board pays better, and all of it is under {wilds}.’" { }
+  Objective work_woods when been(party, inn) and not knows(party, stones) and not genteel(party) toward inn "Ask {keeper} about {wild}: what pays in {home} comes out of them.".
 // The one who draws the maps of the country (the owner, 2 December: "openings stay in the hex ... you could visit a
 // surveyor"; src/world/surveyors.ts places them): in the reference game's first town, found by asking after the map
 // pinned up in Trader 2's house (surveyor_loft, surveyor_sought); for a life begun outside the reference country,

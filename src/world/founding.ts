@@ -77,6 +77,11 @@ export class Foundings {
     if (came >= 0) { out[came] = 'migration'; }
     const quiet = region.settlements.map((s, i) => i).filter(i => !out[i] && region.settlements[i]!.size !== 'town');
     if (quiet.length && draw.chance(0.5)) { out[quiet.at(-1)!] = 'monastery'; }
+    // The first town of an archetype that says what made it (the coast's, a fishing town: SettlementArchetypes).
+    const first = region.settlements[0];
+    if (first && ReferenceSettlement.is(region, first) && ReferenceSettlement.archetype(region).founding) {
+      out[0] = ReferenceSettlement.archetype(region).founding;
+    }
     return region.settlements.map((s, i) => out[i] ?? this.living(region, s, draw));
   }
   // What a settlement no circumstance made lives by: the town by its market or its harbour; the rest by their trade,

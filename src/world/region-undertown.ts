@@ -26,6 +26,7 @@ import { WoodsCounsel } from './deep/woods-counsel';
 import { RegionWeather } from './region-weather';
 import { TownTally } from './town-tally';
 import { FirstDeep } from './deep/first-deep';
+import { SettlementArchetypes } from './settlement-archetypes';
 
 // What lies under the town the company begins in: an adventure a step from its door, with no journey to make first
 // (the owner, 1 November: "we shouldn't have to explore to start an adventuring loop"). What it is, the rooms, the
@@ -148,6 +149,13 @@ export class RegionUndertown {
     return ReferenceSettlement.of(region) ? FirstDeep.art(region, taken)
       : ['bone', ...DeepPurposes.order].find(a => a !== taken)!;
   }
+  // What the town is built over, as told beside it: the purpose in its archetype's words where the town is the
+  // reference game's (the headland's, not the woods', for the coast: SettlementArchetypes.dress).
+  static purpose(region: Region): DeepPurpose | undefined {
+    const purpose = DeepPurposes.of(this.art(region));
+    return purpose && ReferenceSettlement.of(region)
+      ? SettlementArchetypes.dress(purpose, ReferenceSettlement.archetype(region)) : purpose;
+  }
   // The makers of what the town is built over (or the woods beside it are), as the country's history has them.
   static makers(region: Region): NonNullable<Region['history']>['makers'][number] {
     const art = this.art(region), history = region.history!;
@@ -157,26 +165,26 @@ export class RegionUndertown {
   // dead", a barrow: SI-02), under the old woods where the town is the reference game's; and named as it is seen, a
   // barrow, never "the old dead" (a place that read as walking into corpses: OR-2760).
   static called(region: Region, s: Settlement): string {
-    const plan = DeepPurposes.of(this.art(region))?.plan;
+    const plan = this.purpose(region)?.plan;
     return (ReferenceSettlement.is(region, s) ? plan?.wooded ?? 'the barrow under the old woods'
       : plan?.buried ?? 'the barrow under {town}').replace('{town}', s.name);
   }
   // The way into the deep under the town: its first level's mouth, and the room the mouth opens on (DeepSites.entry).
   static entry(region: Region, s: Settlement): { mouth: string; in: string } | undefined {
-    const purpose = DeepPurposes.of(this.art(region));
+    const purpose = this.purpose(region);
     return purpose && region.history ? DeepSites.entry(region, `${s.id}_ud`, purpose, ReferenceSettlement.is(region, s))
       : undefined;
   }
   // The deep's vent under the woods, the room its second door comes down into (RegionWoods' `top`), where it has one:
   // its id, and the fact of finding it, which opens it from either side (OR-7353).
   static vent(region: Region, s: Settlement): string | undefined {
-    const purpose = DeepPurposes.of(this.art(region));
+    const purpose = this.purpose(region);
     if (!purpose?.woods || !ReferenceSettlement.is(region, s)) { return undefined; }
     const site: Site = { id: `${s.id}_ud`, kind: purpose.plan.kind, name: this.called(region, s), hours: 0 };
     return this.besideDeep(region, site, { purpose, wooded: true }).vent;
   }
   private static catacombs(region: Region, s: Settlement): string[] {
-    const art = this.art(region), purpose = DeepPurposes.of(art), taken = region.sites.find(x => x.work?.deep);
+    const purpose = this.purpose(region), taken = region.sites.find(x => x.work?.deep);
     const history = region.history;
     if (!purpose || !history) { return []; }
     const t = s.id, w = `${t}_ud`, makers = this.makers(region);
@@ -191,7 +199,7 @@ export class RegionUndertown {
       kingdomup: k.name.toUpperCase(), kingdomkind: k.kind, fallen: k.fallen, fate: makers.fate, town: t,
       townname: s.name,
       keeper: `${t}_innkeeper`, priest: `${t}_priest`, merchant: `${t}_merchant`, holy: Foundings.holyPlace(region, s),
-      where: ReferenceSettlement.is(region, s) ? `under the old woods above ${s.name}` : `under ${s.name}`, keeperat: SettlementWriter.standing(region, s, 'innkeeper') };
+      where: ReferenceSettlement.is(region, s) ? `under ${ReferenceSettlement.archetype(region).words.wild} above ${s.name}` : `under ${s.name}`, keeperat: SettlementWriter.standing(region, s, 'innkeeper') };
     // What a site placed in the country has from being placed (see RegionSites): that it is named, and found. It
     // lies within the town, under it, so that going down into it is going in, not a journey across the country.
     const deep = DeepSites.lines(region, site, { purpose, values, rivals: false, buried: s.name, wooded })
@@ -199,6 +207,7 @@ export class RegionUndertown {
     // Under the woods, the way up to the stones drawn for the world, and the deep's second door off it (its vent).
     const beside = this.besideDeep(region, site, { purpose, wooded });
     return [...wooded ? RegionWoods.lines(s, { w, site: site.name, old, approach: FirstDeep.approach(region),
+      archetype: ReferenceSettlement.archetype(region),
       ...beside.vent && purpose.woods ? { vent: beside.vent, words: purpose.woods } : {},
       ...region.calendar ? { sky: RegionWeather.kinds(region, region.calendar) } : {} })
       : this.vaulted(s, { w, site: site.name }),
@@ -220,7 +229,8 @@ export class RegionUndertown {
     const party = this.named(`${key}:overdue`, [...StoryPeople.country(region), lost.handhe, lost.handshe]);
     // (Human, as the names drawn for them are.)
     const folk = 'human';
-    return TownTally.lines({ t, town: s.name, key, site: at.site.name, wooded: at.wooded, keeper: `${t}_innkeeper`,
+    return TownTally.lines({ t, town: s.name, key, site: at.site.name, wooded: at.wooded,
+      ...at.wooded ? { witness: ReferenceSettlement.archetype(region).words.witness } : {}, keeper: `${t}_innkeeper`,
       keeperName: s.innkeeper, house: at.wooded ? `${t}_taproom` : SettlementWriter.standing(region, s, 'innkeeper'),
       priest: `${t}_priest`, priestName: s.priest, merchant: `${t}_merchant`, merchantName: s.merchant,
       ledge: at.site.id, layout, bands: TownTally.bands(ModuleSource.text(at.deep), layout),

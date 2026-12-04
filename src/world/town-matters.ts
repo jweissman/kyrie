@@ -21,15 +21,11 @@ export class TownMatters {
   // In the reference game's town, thin and mundane (the owner, 26 November: "extremely simple and mostly mundane, and
   // very thin for the first town, so that plot hooks stand out as you uncover them"): there is no lodger, debt or
   // cellar to ask after, and its three say so in their own words (OR-1082).
-  static plain(s: Settlement): string[] {
+  // Each archetype's three say it in their own words (SettlementArchetypes: the woods' and the coast's).
+  static plain(s: Settlement, said: [string, string, string]): string[] {
     const town = s.name, keeper = `${s.id}_innkeeper`, merchant = `${s.id}_merchant`, priest = `${s.id}_priest`;
-    return [
-      TownMatters.topic(keeper, `Ask {${keeper}} what the matter is in ${town}`, `'Rain on the thatch, and the price of `
-        + `skins,' says {${keeper}}. 'What comes out of the woods comes through here.'`),
-      TownMatters.topic(merchant, `Ask {${merchant}} what the matter is in ${town}`, `'Trade is slow,' says {${merchant}}. `
-        + `'Folk buy rope and lamp-oil to go up the hill, and sell me what they bring down.'`),
-      TownMatters.topic(priest, `Ask {${priest}} what the matter is in ${town}`, `'Births and burials,' says {${priest}}. `
-        + `'Now and then a sprain from the woods.'`)];
+    return [keeper, merchant, priest].map((who, i) => TownMatters.topic(who, `Ask {${who}} what the matter is in ${town}`,
+      said[i]!.replace('{keeper}', `{${keeper}}`).replace('{merchant}', `{${merchant}}`).replace('{priest}', `{${priest}}`)));
   }
   private static topic(who: string, label: string, says: string): string {
     const q = TownMatters.q;

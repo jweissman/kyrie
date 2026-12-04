@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { GoldFollower } from '../../support/gold-follower';
+import { QuantityExpeditions } from '../../../scripts/quantity/expeditions';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › Gold to the deep (the owner's play of 28
 // November, afternoon, the third time that day: "I still feel like I'm wandering and can't find a dungeon"; OR-2036,
@@ -23,4 +24,26 @@ describe('World › Gold to the deep', () => {
     expect(walked.filter(w => !w.reached || w.acts > 12).map(w => `${w.origin} ${w.acts}: ${w.stopped ?? ''}`))
       .toEqual([]);
   }, 300000);
+});
+
+// The coast's first town (settlement archetypes, OR-7590), walked over a pool of coast seeds, never one world pinned:
+// every life creation offers is led by the gold alone into the deep under the headland within a dozen acts, never led
+// round nor left with nothing to follow (no softlock); and a first expedition by the quantity gate's careful player
+// goes down and comes home to the house, standing. Its texts' properties are test/small/fresh-seeds's.
+const coasts = ['coast2', 'coast6', 'coast9', 'coast12', 'coast18', 'coast21'];
+describe('World › Gold to the deep, on the coast', () => {
+  it.each(coasts.map(s => [s]))('leads every life on %s by gold into the deep, and a first expedition home', async seed => {
+    const offered = await GoldFollower.offered(seed);
+    expect(offered.length).toBeGreaterThanOrEqual(4);
+    const walked = [];
+    for (const origin of offered) { walked.push(await GoldFollower.walk(seed, origin)); }
+    // In the deep: on its stair, or inside it by its second door (the lost sister's way in).
+    const inside = (w: Awaited<ReturnType<typeof GoldFollower.walk>>) => w.reached
+      || (w.acts <= 12 && /^\d+\. .*: (Into|Down to) /m.test(w.log.join('\n')));
+    expect(walked.filter(w => !inside(w) || w.acts > 12).map(w => `${w.origin} ${w.acts}: ${w.stopped ?? ''}`)).toEqual([]);
+    const [trip] = await QuantityExpeditions.run(1, { grammar: true }, seed);
+    const s = QuantityExpeditions.session!;
+    expect([trip!.fell, trip!.rooms > 0, s.campaign.world.related('at').find(r => r.args[0] === 'party')?.args[1]])
+      .toEqual([false, true, 'region__s1_taproom']);
+  }, 600_000);
 });

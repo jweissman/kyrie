@@ -1079,5 +1079,6 @@
     "sought": "the heart of the vein, below the Delvers' last gallery",
     "shrine": "‘The makers kept noon in a jar,’ she says. ‘Against what they walled in below.’",
     "owed": "old workings: what the Delvers left below would pay it"
-  }
+  },
+  "coast": {"plan": {"wooded": "the old workings in the headland"}, "wooded": "The stair ends at a timbered mouth cut square into the rock, older than the headland's turf above it. Cut into the beam in the old script, worn but whole: {oldup}.", "woods": {"mound": "On the headland grey spoil lies in old heaps the thrift has taken. Great dressed stones lie fallen about them, set in a row once by {old}.", "topscene": "A square shaft goes down through the cliff-top among the thrift, iron rungs set in its side. Air comes up it, cold and steady.", "topsign": "Out along the cliff, air moves where no wind is: a square mouth in the rock, rungs going down its side.", "topknown": "Out on the cliff-top, the old workings' air shaft goes down, with rungs in its side."}}
 }

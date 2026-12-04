@@ -18,6 +18,8 @@ export interface TallyJob { id: string; kind: TallyKind | 'warden'; level: numbe
   room: string; band?: TallyBand; lost?: string }
 export interface TallyTown {
   t: string; town: string; key: string; site: string; wooded: boolean;
+  // Who in the town sees a band go down while the company is up (the archetype's: SettlementArchetypes).
+  witness?: string;
   // Who keeps the board and where; the shrine-keeper and the store's keeper, by id and by name.
   keeper: string; keeperName: string; house: string; priest: string; priestName: string; merchant: string;
   merchantName: string;

@@ -59,12 +59,20 @@ export class ReferenceOrigins {
   // What the life's reason says of the deep the world drew (DeepPurpose.woods, OR-7353): its prize, the shrine-keeper's
   // reading, what pays a debt; and the way up through the woods to it (RegionWoods.said).
   static told(region: Region): Record<string, string> {
-    const words = DeepPurposes.of(RegionUndertown.art(region))?.woods ?? DeepPurposes.of('bone')!.woods!;
+    const words = RegionUndertown.purpose(region)?.woods ?? DeepPurposes.of('bone')!.woods!;
     const { story, short, word, sought, shrine, owed } = words;
-    return { story, short, word, sought, shrine, owed, route: RegionWoods.said(FirstDeep.approach(region)).route ?? '' };
+    return { story, short, word, sought, shrine, owed, route: RegionWoods.said(FirstDeep.approach(region), ReferenceSettlement.archetype(region)).route ?? '',
+      ...this.wild(region) };
+  }
+  // The wild beside the town, as the reasons say it: the old woods (under the woods), or the headland.
+  static wild(region: Region): Record<'wild' | 'wilds', string> {
+    const wild = ReferenceSettlement.archetype(region).words.wild;
+    return { wild, wilds: wild === 'the old woods' ? 'the woods' : wild };
   }
   // Where it is, said after its name: not "the barrow under the old woods, out in the old woods above" a town.
   static where(region: Region, s: Settlement): string {
+    const wild = ReferenceSettlement.archetype(region).words.wild;
+    if (wild !== 'the old woods') { return `${wild} above ${s.name}`; }
     return `${/woods/.test(RegionUndertown.called(region, s)) ? 'the' : 'the old'} woods above ${s.name}`;
   }
   private static delve(region: Region, s: Settlement, by: Arrive, lost: boolean): OriginBound {
@@ -115,10 +123,10 @@ export class ReferenceOrigins {
   private static wanderer(region: Region, s: Settlement, by: Arrive): OriginBound {
     const { start, approach } = by.arriving(region, s), keeper = `${s.id}_innkeeper`;
     // Where work is heard of is known from the first, and the way to it from the landing (OR-1689).
-    const incident = KyrTemplates.written(this.template, 'wanderer', {}).replace(/\n$/, '');
+    const incident = KyrTemplates.written(this.template, 'wanderer', this.wild(region)).replace(/\n$/, '');
     // The town has no inn: where work is heard of is said as the aim says it, the house the woods' trade comes in at,
     // by its name (OR-1688: the opening had said the inn, and the aim Finnan's house).
-    const hear = ` ${s.name} has no inn. Work is heard of at {inn}, where what the woods give is bought.`;
+    const hear = ` ${s.name} has no inn. Work is heard of at {inn}, where what ${this.wild(region).wilds} ${ReferenceSettlement.archetype(region).id === 'woods' ? 'give is' : 'gives is'} bought.`;
     return { values: { ...by.approach(region, s), incident, hear }, start,
       imports: { approach, inn: [`region.${s.id}_taproom`, 'place'], keeper: [`region.${keeper}`, 'group'],
         indoor: [`region.${s.id}_inn_door`, 'passage'],
