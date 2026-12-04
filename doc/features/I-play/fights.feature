@@ -39,7 +39,7 @@ Feature: Fights that cost
     In: Conflict › Fights that cost
     Test: keeps a person of no calling to the blows its scores give it
 
-  @OR-7531 @P1 @requirement
+  @OR-7545 @P1 @requirement
   Scenario: The first dungeon's bands are a match for the company that comes, so a careful expedition is hurt
     Wanted: The reference expedition (the cold round RL1's play, s0, a warrior with the two warriors the barrow and the
       road offer) comes below 60% of the life's hit points at least once and nobody dies; the miss streaks shorter.
