@@ -91,8 +91,9 @@ export class FightMoves {
           label={Typography.curl(Words.upper(FightMoves.whom(t)))} aside={Typography.curl(t.note?.split(' · ')[0] ?? '')} />)}
       </div>
       <div className="hand-detail" aria-live="polite">
-        <div className="aiming" role="status">
-          <p className="hand-say">{Typography.curl(`${Words.upper(FightMoves.verb(aiming.choice))}: whom?`)}</p>
+        {/* No question said over the targets (the owner's playtest, 5 December: "who do you strike?" is implicit from
+            the structure of the form, and pushed the rows down): Not now alone, in the region kept for it. */}
+        <div className="aiming" role="status" aria-label={`${Words.upper(FightMoves.verb(aiming.choice))}: whom?`}>
           <FightMoves.Quiet action="unaim" go={() => aim()} label="Not now" />
         </div>
       </div>

@@ -58,7 +58,9 @@ describe('whom to strike', () => {
     const menu = new RegExp('^<div class="hand aiming"><div class="hand-menu whom" role="toolbar" '
       + 'aria-label="Whom" style="grid-template-rows:repeat\\(2, var\\(--choice-h\\)\\)"');
     expect(asked).toMatch(menu);
-    const beside = /<div class="hand-detail"[^>]*><div class="aiming" role="status"><p class="hand-say">[^<]*whom/;
+    // No question said over them (the owner's playtest, 5 December: the form implies it); Not now beside them.
+    const beside = /<div class="hand-detail"[^>]*><div class="aiming" role="status" aria-label="[^"]*whom\?">/;
+    expect(asked).not.toContain('hand-say');
     expect(asked).toMatch(beside);
     expect(asked.match(/class="hand-menu/g)).toHaveLength(1);
     expect(asked).not.toContain('data-action="panel"');

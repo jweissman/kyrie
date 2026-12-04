@@ -577,3 +577,21 @@
   .fight .turn .fresh .after { font: 500 13.5px/1.45 var(--do); color: var(--dim); }
   .fight .turn .fresh .aftermath { margin: 6px 0 0; padding: 6px 0 0; font-size: 13.5px; }
 }
+
+/* The hand's rows never move once placed (the owner's playtest, 5 December: "menu action items kept getting pushed
+   down by question text … menu action items need to never move once their position in a layout is determined"). The
+   fight's turn over them (the turn's words, what just passed, whose turn) is a region of a fixed height, whatever it
+   holds, and scrolls within itself where it holds more; the details region under the rows on a phone (Not now) is kept
+   whether or not it holds anything. test/fight-rows-hold-browser. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .fight > .slot > .turn, :root .fight.layout-field > .slot > .turn { box-sizing: border-box; height: 104px;
+    align-content: start; overflow: hidden; }
+  .fight .turn .grind { max-height: 64px; overflow-y: auto; }
+}
+@media (max-width: 899px), (orientation: portrait) {
+  .fight > .slot > .turn, :root .fight.layout-field > .slot > .turn { box-sizing: border-box; height: 150px;
+    flex: none; align-content: flex-end; overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 600px) {
+  .fight .hand-detail, .fight .hand-detail:not(:has(.aiming, .whom)) { display: grid; min-height: 40px; }
+}
