@@ -16,5 +16,6 @@ describe('the spec files that start a whole world', () => {
     const w = new WorldStarters();
     expect(w.starts('test/small/tiny-costs.test.ts')).toBe(false);
     expect(w.starts('test/no-lead-round.test.ts')).toBe(true);
+    expect(w.starts('test/marked-left.test.ts')).toBe(true);
   });
 });

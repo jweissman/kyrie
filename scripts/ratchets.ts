@@ -18,6 +18,9 @@ import { SpeechLint } from '../src/cli/speech-lint';
 import { SpeechTurns } from '../src/presentation/speech-turns';
 import { LabelLint } from './label-lint';
 import { AnswerCensus } from './answer-census';
+import { SheetCensus } from './sheet-census';
+import { PerkMap } from './perk-map';
+import { PerkForms } from '../src/canon/perk-forms';
 
 if (import.meta.main) {
   const [command, ...args] = process.argv.slice(2);
@@ -27,11 +30,14 @@ if (import.meta.main) {
   } else if (command === 'update' && args.length === 0) {
     const counts = SpecHorizons.census();
     const speech = SpeechLint.census(), empty = EmptyWords.count();
+    PerkForms.reread();
+    const sheet = SheetCensus.count(SheetCensus.census()), perks = PerkMap.coverage();
     const measured: RatchetLedger = { ...Ratchets.falling('canon-ports', CanonPorts.count()),
       ...Ratchets.falling('canon-reads', CanonReads.count()),
       ...Ratchets.falling('speech.corpus', speech.corpus), ...Ratchets.falling('speech.firstHour', speech.firstHour),
       ...Ratchets.falling('empty-words', { indeterminate: empty.indeterminate.length, similes: empty.similes.length,
         stock: empty.stock.length }),
+      ...Ratchets.falling('sheet-census', { ...sheet }),
       ...Ratchets.falling('layers', RatchetEdges.measure(Ratchets.group('layers'), Layers.edges())),
       ...Ratchets.falling('cycles', RatchetEdges.measure(Ratchets.group('cycles'), Cycles.edges())),
       ...KnowledgeRatchets.improvements(Ratchets.read('ratchets.json'), KnowledgeDoor.count()),
@@ -42,6 +48,8 @@ if (import.meta.main) {
       'speech.turns': { direction: 'min' as const, value: SpeechCorpus.lines(true).filter(l => SpeechTurns.over(l.text)).length },
       'answer-census.mean': { direction: 'min' as const, value: AnswerCensus.read().mean },
       'label-lint': { direction: 'min' as const, value: LabelLint.read().length },
+      'perk-map.boosted': { direction: 'max' as const, value: perks.boosted },
+      'perk-map.tradedOff': { direction: 'max' as const, value: perks.tradedOff },
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
       'world-starters': { direction: 'min' as const, value: WorldStarters.list().length } };
     Ratchets.update(measured);

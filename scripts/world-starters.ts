@@ -11,7 +11,8 @@ import { readFileSync } from 'node:fs';
 export class WorldStarters {
   static readonly starters = new RegExp([/DrawnWorld\.start\(|WorldAssembler\.assemble\(|Kept\.drawn\(/,
     /handle\(\{ kind: '(?:begin|set-out|resume)'|'--world'|'data\/[^']*campaign\.json'/,
-    /\.start\(\s*\w+\.path\b|QuantityStaging\.|import \{ campaign \} from/].map(r => r.source).join('|'));
+    /\.start\(\s*\w+\.path\b|QuantityStaging\.|MarkedLeft\.measure\(|import \{ campaign \} from/]
+    .map(r => r.source).join('|'));
   private calls?: RegExp;
   // The `Class.method` of test/support whose bodies start a whole world, to a fixed point over their calls.
   private starting(): RegExp {
