@@ -4,10 +4,14 @@ import { ThreadCensus } from '../scripts/thread-census';
 
 // The Atlas's threads at every turn of the warrior's golden walk and of the cheap automated players on s0 (the
 // gold-follower, the wanderer and the adversary: ThreadWalks), each breach by its kind no more than the ratchet keeps
-// (doc/architecture/mission-22-beta/thread-census.json, which may only fall). The world canary's: a province, kit or
+// (ratchets.json, which may only fall). The world canary's: a province, kit or
 // rule that moves every world can break a thread anywhere. Its fragment is test/small/threads; s4 and the lives
 // creation offers are test/thread-census-wide's, the night's.
 describe('the Atlas threads across the walks', () => {
+  it('refuses to update its ratchets from a partial walk', async () => {
+    await expect(ThreadCensus.main(['--only', 'golden', '--write'])).rejects.toThrow('partial thread walk');
+    await expect(ThreadCensus.main(['--turns', '1', '--write'])).rejects.toThrow('partial thread walk');
+  });
   it('break no more than the ratchet keeps, on the golden walk and the three players on s0', async () => {
     const found = ThreadCensus.distinct([...await ThreadCensus.walked('golden'),
       ...await ThreadCensus.players('s0')]);
