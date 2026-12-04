@@ -12,6 +12,8 @@ import { Traces, type Kept } from '../src/cli/traces';
 // said, rule firings and outcomes, came out the same with only those ids read alike.
 // Re-pinned again, 2 December (integrate-1202): the three provinces placed late (the Candlewood, Ostrel Mere, the
 // Skirl) move the world's key; the replay comes where it came.
+// Re-pinned, 5 December (hero-1205): the hero's poorer start (OR-7518), five coin and the travellers' share of the
+// take, moves the world's key; the replay comes where it came.
 describe('kept traces', () => {
   const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
   for (const file of kept) {

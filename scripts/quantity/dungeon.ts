@@ -95,13 +95,16 @@ export class QuantityDungeon {
       .flatMap(r => r.effects).reduce((t, e) => t + (e.kind === 'increase' && e.call.name === 'quantity'
         && e.call.args[0] === 'party' && e.value.kind === 'number' ? e.value.value : 0), 0);
   }
-  // Someone with a hire who stands at the dungeon's way in, or within reach of it (the ledge above its first level).
+  // Someone with a hire who stands at the dungeon's way in, or within reach of it (the ledge above its first level):
+  // or one who comes for a share of the take, whose hire is nothing and is kept as no value (OR-7518: the ledge's
+  // companion, owed the first coin found: the reading had missed them), read by the share they name.
   private static companion(c: Campaign, entry: string): boolean {
     const w = c.world, near = NoviceCountry.distances(c, entry);
-    return w.measured('hire').some(m => {
-      const at = m.call.args[0] && w.one('at', m.call.args[0]);
-      return !!at && (near.get(at) ?? Infinity) <= this.near;
-    });
+    return [...w.measured('hire'), ...w.measured('share')].some(m => this.within(c, near, m.call.args[0]));
+  }
+  private static within(c: Campaign, near: Map<string, number>, id?: string): boolean {
+    const at = id && c.world.one('at', id);
+    return !!at && (near.get(at) ?? Infinity) <= this.near;
   }
   // What lies hidden to be found by searching (revealedBy) within reach of the way in: a light, provisions, gear
   // (arms, armour, tools, gear).

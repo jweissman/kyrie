@@ -42,10 +42,11 @@ describe('World › The start is the dungeon', () => {
     expect([...been].filter(p => !/^region__s1_(approach|green|taproom|shop|shrine|wood|ud)/.test(p))).toEqual([]);
     expect(been.has('region__s1_taproom') && been.has('region__s1_wood_stones')).toBe(true);
     expect([...been].some(p => p.startsWith('region__s1_ud_'))).toBe(true);
-    // Someone on the ledge, inside, to take on for a fee, and talked to there.
+    // Someone on the ledge, inside, to take on for a share of the take, owed and not paid before (OR-7451, OR-7518:
+    // a hero's five coin pays no fee), and talked to there.
     const waiting = c.module.entities.find(e => e.id === 'region__s1_ud_waiting')!;
     expect(c.world.one('at', waiting.id)).toBe('region__s1_ud');
-    expect(c.world.number({ kind: 'call', name: 'hire', args: [waiting.id] })).toBeGreaterThan(0);
+    expect(c.world.number({ kind: 'call', name: 'hire', args: [waiting.id] })).toBe(0);
     expect(ledge.some(l => l.includes(waiting.name.split(', ')[0]!))).toBe(true);
     expect(fights).toBeGreaterThan(0);
   });

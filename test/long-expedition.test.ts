@@ -18,12 +18,13 @@ import { WrenRecord } from './support/wren-record';
 // Fargrim and Ulfgar first.) (Re-recorded 27 November for the denser deep, OR-1230 to OR-1236: the smithy's coins,
 // the crossing's beads, a wire hooked and a switch pushed in where a glyph was, the shaft head's tanzanite, the ore
 // pass's shifting wall; the beads and the stone sold beside the star-iron; the adit level's other new bands taken out
-// of it, WrenRecord.)
+// of it, WrenRecord.) (OR-7518, the hero's poorer start: five coin, Thoradin come for a share of the take, and the
+// crowbar, which nothing in the mine asked for, left on Ulfgar's shelf: a ration and a torch are what five coin buys.)
 class Expedition {
   static readonly steps = [
     'bailey', 'Wooden.Wolf', '^Ask Fargrim what the matter is', 'old.workings', 'Ask.Thoradin.whether',
     'Ask.Thoradin.to.join', 'Buy.one.ration', 'door.of.the.Wooden', "Ulfgar's.door",
-    '^Ask Ulfgar what the matter is', 'what.the.old.workings', 'Buy.a.torch.for.Wenna', 'Buy.a.crowbar.for.Wenna',
+    '^Ask Ulfgar what the matter is', 'what.the.old.workings', 'Buy.a.torch.for.Wenna',
     "Ulfgar's.door", 'path.up.onto.Barzelrehes.to.the.foot', 'to.the.foot.of.Barzelrehes$', 'track.to.Goldhold$',
     'way.in', 'passage.to.the.adit$', 'Light.a.torch', 'Darkness', 'Take .* out of the stone casket for Wenna',
     'gallery to the smithy', 'Gather up the coins', 'gallery to the adit$', 'gallery to the crossing',

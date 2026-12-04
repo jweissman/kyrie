@@ -192,13 +192,15 @@ describe('World › The reference loop', () => {
     // The rope first, the purse all but empty (the halls bring nothing home to sell): the other pole pays for it, the
     // rune long sprung, and Thea's scale mail is hers to fight in.
     await to('green'); await store(); await maybe('^Sell a ten-foot pole'); await act('^Buy .*rope');
-    // And a ration to go down with, the club sold for it: a company gone down hungry is stopped on the way home.
-    await act('^Sell a club'); await act('^Buy one ration');
+    // And a ration to go down with, the club sold for it: a company gone down hungry is stopped on the way home. (And a
+    // spare candle with it, OR-7518: the hero's five coin left the purse a coin short where an origin's dozen had not.)
+    await act('^Sell a club'); await maybe('^Sell a candle'); await act('^Buy one ration');
     await maybe('^Buy a torch'); await maybe('^Buy an oil firebomb');
     await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
     // The third trip begins at the depth reached: from the way in, down the rope to the halls in one act, where the
     // first two had walked the whole first level (the mouth, the passage, the chamber, the back-stone, the stair).
-    await act('^Light a torch'); await to('ud');
+    // A candle where no torch was bought (OR-7518: the hero's five coin bought none for this trip).
+    await act('^Light a (torch|candle)'); await to('ud');
     moves = 0; await to('ud_halls_stair_foot'); await lit();
     expect(at()).toBe(P('ud_halls_stair_foot'));
     expect(moves).toBeLessThan(walked);
@@ -223,7 +225,7 @@ describe('World › The reference loop', () => {
     await lit();
     await act(`^Out to ${heart}`);
     await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
-    await act('^Light a torch'); await to('ud');
+    await act('^Light a (torch|candle)'); await to('ud');
     moves = 0; await to('ud_grave_antechamber');
     expect([at(), moves]).toEqual([P('ud_grave_antechamber'), 1]);
   }, 600000);

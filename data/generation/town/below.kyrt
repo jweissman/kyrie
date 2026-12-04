@@ -23,16 +23,20 @@
 --- waiting delver 2
   // One who came down by the stair for what is below, and lost their nerve on the ledge alone.
   Person {w}_waiting "{name}" at {w} { Role "a digger's child of {town}, come down for the old ore". Ancestry {folk}. Calling {calling}. Peaceable. Pronouns {he}. }
-  Initially Set hire({w}_waiting) to {fee}.
+  // No coin asked at the ledge: a share, the first {share} of what is found below (OR-7451's poor start: a hero's five
+  // coin hires no one, and a lone first descent had fallen; the town's hires ask {fee} and up).
+  Initially Set hire({w}_waiting) to 0.
+  Initially Set share({w}_waiting) to {share}.
   Topic {w}_waiting_ask with {w}_waiting "Ask {name} whether {he} would come down with you" when true once {
-    Says "'I got this far alone,' says {name}. 'Not further. Take me down with you: {fee} coin.'".
-    On discuss { Assert willing({w}_waiting, actor). }
+    Says "'I got this far alone,' says {name}. 'Not further. Take me down with you, for a share: {share} coin.'".
+    On discuss { Assert willing({w}_waiting, actor). Assert owesShare({w}_waiting, actor). }
   }
 --- waiting mourner 1
   // One who came down after someone who went below and did not come up.
   Person {w}_waiting "{name}" at {w} { Role "come down after a brother who went below". Ancestry {folk}. Calling {calling}. Peaceable. Pronouns {he}. }
-  Initially Set hire({w}_waiting) to {fee}.
+  Initially Set hire({w}_waiting) to 0.
+  Initially Set share({w}_waiting) to {share}.
   Topic {w}_waiting_ask with {w}_waiting "Ask {name} whether {he} would come down with you" when true once {
-    Says "'My brother went down at the turn of the year,' says {name}. 'I will come for {fee} coin. If we find him, we bring him up.'".
-    On discuss { Assert willing({w}_waiting, actor). }
+    Says "'My brother went down at the turn of the year,' says {name}. 'I will come for a share, {share} coin. If we find him, we bring him up.'".
+    On discuss { Assert willing({w}_waiting, actor). Assert owesShare({w}_waiting, actor). }
   }

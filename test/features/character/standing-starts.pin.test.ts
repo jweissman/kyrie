@@ -9,7 +9,7 @@ import { ModuleWriter } from 'kyr-lang';
 // landing: the purse, the station, what is worn and wielded, how well the shrine's keeper knows the name, and what the
 // standing owes from the first (its aims), as a digest. The hero's is today's start. The purse is the wealth chart's
 // (OR-7451: a commoner nothing, an
-// aristocrat ten thousand, a prince's 1,000,000 not counted); the hero's is the origin's until OR-7518.
+// aristocrat ten thousand, a prince's 1,000,000 not counted; a hero five, OR-7518).
 class Start {
   static async of(standing: string) {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
@@ -30,7 +30,7 @@ describe('Character › Each standing\'s start', () => {
       .map(s => Start.of(s)));
     expect(commoner).toEqual({ purse: 0, station: 'station_commoner', weapon: 'dagger', armour: 0, known: 0,
       aims: ['standing__living'] });
-    expect(hero).toEqual({ purse: 12, station: undefined, weapon: hero!.weapon, armour: 5, known: 0,
+    expect(hero).toEqual({ purse: 5, station: undefined, weapon: hero!.weapon, armour: 5, known: 0,
       aims: [] });
     expect(hero!.weapon).not.toBe('dagger');
     const kit = { weapon: hero!.weapon, armour: hero!.armour };

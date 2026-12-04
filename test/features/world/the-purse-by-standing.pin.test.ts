@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Wealth } from '../../../src/world/wealth';
 import { Standings } from '../../../src/world/standings';
+import { Hires } from '../../../src/world/hires';
 import { ScreenPurse } from '../../../src/ui/screen-purse';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The purse by standing (OR-7451; the owner's
@@ -22,10 +23,9 @@ describe('World › The purse by standing', () => {
     expect(Start.coin('commoner', 1)).toBe(0);
     expect(Standings.kit({ standing: 'commoner' }).charted).toBe(true);
   });
-  it('charts a hero five coin, and keeps today\'s start the origin\'s until the hero\'s own comes (OR-7518)', () => {
-    expect(Wealth.coin('hero', 0)).toBe(5);
-    expect(Start.coin(undefined)).toBe(12);
-    expect(Standings.kit({}).charted).toBeUndefined();
+  it('sets a hero out with five coin, the origin\'s purse not added', () => {
+    expect(Start.coin(undefined)).toBe(5);
+    expect(Start.coin('hero', 1)).toBe(5);
   });
   it('sets an aristocrat out with ten thousand', () => {
     expect(Start.coin('aristocrat')).toBe(10_000);
@@ -44,5 +44,18 @@ describe('World › The purse by standing', () => {
     expect(Wealth.coin('hero', 5)).toBe(637);
     expect(Wealth.coin('hero', 11)).toBe(6375);
     expect(Wealth.coin('hero', 17)).toBe(21_375);
+  });
+  it('lets a commoner or hero hire one mediocre companion after a first expedition, and not two', () => {
+    // The one waiting on the deep's ledge comes for a share of the take, owed, not coin before going down: a lone hero
+    // is not sent down alone (talirawe's first descent had fallen).
+    expect(Hires.share).toBeLessThan(Hires.mediocre);
+    // The first level holds more than seventy-five on every page seed (the-first-level-pays); the median first return
+    // the world gate reads is about eighty.
+    const firstReturn = 80;
+    for (const s of ['commoner', 'hero']) {
+      expect(Start.coin(s)).toBeLessThan(Hires.mediocre);
+      expect(Start.coin(s)! + firstReturn).toBeGreaterThanOrEqual(Hires.mediocre);
+      expect(Start.coin(s)! + firstReturn).toBeLessThan(2 * Hires.mediocre);
+    }
   });
 });

@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ModuleWriter, type Change } from 'kyr-lang';
+import type { CreatureStore } from '../src/creature-store';
 
 // A lantern burns a flask of lamp oil at a time, and a company may carry more than one flask: each is offered by
 // name, and filling from one spends that one. (A second flask once made two choices of one name, and play stopped.)
@@ -14,6 +15,16 @@ class Lamp {
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'wren', w.source);
     this.put(s, 'region__s1_shop');
+    // A purse for the lamp and its flasks, as the company is put at the smith's (OR-7518: a hero sets out with five
+    // coin, which buys no lantern; the purse is not what this spec is about).
+    const store = (s.campaign as unknown as { creatures: CreatureStore }).creatures;
+    const lease = store.acquire(s.campaign.readout.partyIds);
+    try {
+      lease.creatures.forEach(x => { x.state.gold = 40; });
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
+    const c = s.campaign as unknown as { world: { apply(c: Change[]): unknown }; commit(w: unknown): void };
+    c.commit(c.world.apply([{ kind: 'set', call: ModuleWriter.call('quantity', 'party', 'gold'), value: ModuleWriter.number(40) }]));
     return s;
   }
   static put(s: PlaySession, place: string) {

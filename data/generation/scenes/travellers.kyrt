@@ -34,6 +34,8 @@ Module arrival "Why the company came" {
     Says "'{brings} If you are going anywhere, I would come along. {hire} coin, and my board.'".
     On discuss { Assert willing({id}, actor). Assert toldMatter({id}, actor). }
   }
+  // A company that cannot pay the fee has them for a share of the take instead (share: data/rules/people.kyr, OR-7518).
+  Initially Set share({id}) to {share}.
 // Who comes into the country, and where, in the company's own module (src/world/region-writer.ts): a `tie` for each
 // contact, {n} in turn, at {room}, what they had sent word of ({!text}, which names them as Kyr does: {s1_traveller}); the `approach` to {t} the company begins on,
 // {name} and its way {way}, and what life of the town is going on there as they come ({now}); the `company` itself,

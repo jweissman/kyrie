@@ -77,4 +77,10 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       weir and sea-gate cold-play routes, lantern, store wares, the first dungeon, the reference loop): each to be
       walked again on five coin and re-pinned, or given its purse by the spec. Acceptance: the default start's purse
       the chart's, those specs green, and the economy bands held unwidened | purse-1204, 4 December
-    Status: open (4 Dec)
+    Status: open (5 Dec, hero-1205): the chart's five coin is the default start's (Standings.started), the
+      travellers at 45 and up, and anyone whose fee the company cannot pay comes for a share of the take, owed and
+      taken from the first coin found (share, owesShare: data/rules/people.kyr, the ledge's companion too). The
+      scripted walks recruit as they did, for the share; specs whose subject is not the purse changed only where a
+      ware is now beyond five coin. Left: the Quiet in the Sky's guide asks six coin of a hero with five
+      (test/quiet-in-the-sky-placed), the marked-left census 12 against 4 (a marked journey to the chandlery left out
+      while a talk leads, now the lantern is within the purse), and the reads census's rules 4,121 against 4,109
