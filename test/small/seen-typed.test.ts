@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { Progression } from '../../src/campaign/progression';
 import { CreatureStore } from '../../src/creature-store';
 import { SeenThrough } from '../../src/presentation/seen-through';
-import { Promotion } from '../../src/ui/promotion';
+import { Promotion } from '../../src/presentation/promotion';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { CombatEvent } from '../../src/model';
 import { Content } from '../../src/content';

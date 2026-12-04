@@ -1,4 +1,4 @@
-import type { Conflict, Duty, Why } from '../presentation/glance-types';
+import type { Conflict, Duty, Why } from './glance-types';
 import type { Candidate } from './promotion';
 
 // What a row is owed among the four, before any score (the architecture review the owner adopted, 3 December; OR-7260:

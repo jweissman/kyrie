@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Promotion } from '../src/ui/promotion';
+import { Promotion } from '../src/presentation/promotion';
 import { MenuModel } from '../src/frame/menu-model';
 import { Emphasis } from '../src/presentation/emphasis';
 import type { Promoted } from '../src/presentation/glance-types';

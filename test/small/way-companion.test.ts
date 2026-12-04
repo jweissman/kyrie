@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Promotion, type Candidate, type Situation } from '../../src/ui/promotion';
+import { Promotion, type Candidate, type Situation } from '../../src/presentation/promotion';
 import type { Why } from '../../src/presentation/glance-types';
 
 // A way led with for another reason bears whoever is perceived along it (the owner's playtest, 19 November, night,

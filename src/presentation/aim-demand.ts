@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Candidate } from '../ui/promotion';
+import type { Candidate } from './promotion';
 import { EntityIndex, type Change } from 'kyr-lang';
 import type { Promoted } from './glance-types';
 import { PlayerFrame, type FrameRow } from './player-frame';

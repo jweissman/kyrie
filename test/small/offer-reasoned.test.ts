@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Offers } from '../../src/presentation/offer';
-import { Promotion, type Candidate } from '../../src/ui/promotion';
+import { Promotion, type Candidate } from '../../src/presentation/promotion';
 import type { Promoted, Why } from '../../src/presentation/glance-types';
 
 // The four fill only from what has a reason to be led, and are fewer rather than made up (GRAMMAR: "where there are

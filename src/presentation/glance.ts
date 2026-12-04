@@ -5,12 +5,12 @@ export type { Host };
 import { type Call, type Entity, type Module, type Objective, type Predicate, Spatial, ModuleWriter,
   EntityIndex } from 'kyr-lang';
 import { AimAdvances } from './aim-advances'; import { AimLeads } from './aim-leads';
-import { Affordances, type Reading } from '../ui/affordances';
+import { Affordances, type Reading } from './affordances';
 import { Knowing } from './knowing';
 import { Attending } from './attending';
 import { Itineraries } from './itinerary'; import { Headings } from './headings';
 import { KnownWays } from './known-ways'; import { LandModel } from './land-model';
-import { Promotion, type Situation } from '../ui/promotion';
+import { Promotion, type Situation } from './promotion';
 import { SceneModel, type Scene } from './scene';
 import type { Act, Screen } from './screen-types';
 import { Engaged } from './engaged'; import { AimCare } from './aim-care'; import { Stakes } from './stakes';

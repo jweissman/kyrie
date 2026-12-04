@@ -2,7 +2,7 @@ import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import type { Campaign } from '../campaign/campaign';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
-import type { Candidate } from '../ui/promotion';
+import type { Candidate } from './promotion';
 import type { Screen } from './screen-types';
 import { VisitedPlaces } from './visited-places';
 

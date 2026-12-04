@@ -2,7 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import type { Operator } from '../campaign/planner';
 import { AimAdvances } from './aim-advances';
 import type { Promoted } from './glance-types';
-import type { Candidate } from '../ui/promotion';
+import type { Candidate } from './promotion';
 import { HeldActs } from './held-acts';
 import { PlayerView } from './player-view'; import { PlayerFrame } from './player-frame';
 import { Undertakings } from './undertakings';

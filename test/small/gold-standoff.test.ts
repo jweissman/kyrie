@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { AimStandoff } from '../../src/presentation/aim-standoff';
 import { AimContinuity } from '../../src/presentation/aim-continuity';
-import type { Candidate } from '../../src/ui/promotion';
+import type { Candidate } from '../../src/presentation/promotion';
 import type { Screen } from '../../src/presentation/screen-types';
 import type { Promoted } from '../../src/presentation/glance-types';
 

@@ -1,7 +1,7 @@
 import { CompanySenses } from './company-senses';
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
-import type { Candidate } from '../ui/promotion';
+import type { Candidate } from './promotion';
 
 // The aim's step while one of the company lies senseless and not dead (OR-6020; the lead's ruling, 2 December). On s0
 // the boar put Thea down in the woods of Bearhurst on the road to Skelder Moor; the gold leads no way on while someone

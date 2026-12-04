@@ -73,7 +73,7 @@ describe('the page\'s reads of words', () => {
   // row's own field (Operator.recalls, Act.lesson).
   it('in the engine, know no question asked again by "_again" and no lesson by a row\'s words', () => {
     const root = join(import.meta.dir, '../..');
-    const read = ['src/ui/promotion.ts', 'src/ui/affordances.ts', 'src/presentation/choice-ids.ts', 'src/presentation/choice-price.ts']
+    const read = ['src/presentation/promotion.ts', 'src/presentation/affordances.ts', 'src/presentation/choice-ids.ts', 'src/presentation/choice-price.ts']
       .map(f => readFileSync(join(root, f), 'utf8')).join('\n');
     for (const gone of ["endsWith('_again')", '/_again', 'static lesson(', '^Train ']) {
       expect(read).not.toContain(gone);

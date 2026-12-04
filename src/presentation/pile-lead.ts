@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { Knowing } from './knowing';
-import type { Candidate } from '../ui/promotion';
+import type { Candidate } from './promotion';
 import type { Offered } from './offer';
 
 // A pile leads in place of its finds (OR-1870, the cold-play review's Wave 2: "collect an unambiguous pile in one act

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { Promotion, type Candidate, type Situation } from '../../src/ui/promotion';
-import { FourWhys } from '../../src/ui/four-why';
-import { Keeper } from '../../src/ui/keeper';
+import { Promotion, type Candidate, type Situation } from '../../src/presentation/promotion';
+import { FourWhys } from '../../src/presentation/four-why';
+import { Keeper } from '../../src/presentation/keeper';
 import type { Scene, SceneSubject } from '../../src/presentation/scene';
 import type { Why } from '../../src/presentation/glance-types';
 

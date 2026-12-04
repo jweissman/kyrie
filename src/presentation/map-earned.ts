@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
-import type { Candidate } from '../ui/promotion';
+import type { Candidate } from './promotion';
 import type { Predicate } from 'kyr-lang';
 import { PlayerFrame } from './player-frame';
 import { CompanySenses } from './company-senses';

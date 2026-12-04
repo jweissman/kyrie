@@ -6,7 +6,7 @@ import { Spent } from '../../src/presentation/spent';
 import { Runner } from '../../src/cli/runner';
 import { RunnerOffer } from '../../src/cli/runner-offer';
 import { TerminalColour } from '../../src/cli/terminal-colour';
-import type { Candidate } from '../../src/ui/promotion';
+import type { Candidate } from '../../src/presentation/promotion';
 import { readFileSync } from 'node:fs';
 
 // Done, seen, exhausted: grey, and never in the four (the owner, 1 December, night: "in general we should always show

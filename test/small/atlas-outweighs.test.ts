@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Promotion, type Candidate, type Situation } from '../../src/ui/promotion';
+import { Promotion, type Candidate, type Situation } from '../../src/presentation/promotion';
 import type { Why } from '../../src/presentation/glance-types';
 
 // What the Atlas marks outweighs what it does not (the owner, 19 November, AT-11: "if there's a matching opportunity

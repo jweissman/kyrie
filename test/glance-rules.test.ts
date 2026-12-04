@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Promotion, type Candidate, type Situation } from '../src/ui/promotion';
+import { Promotion, type Candidate, type Situation } from '../src/presentation/promotion';
 import type { Why } from '../src/presentation/glance-types';
 
 // The glance's ranking, on candidates made up for it (OWN-18, OWN-19): urgent before the aim, the aim before need,

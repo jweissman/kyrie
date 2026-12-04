@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Promotion, type Candidate, type Situation } from '../../src/ui/promotion';
+import { Promotion, type Candidate, type Situation } from '../../src/presentation/promotion';
 import type { Why } from '../../src/presentation/glance-types';
 
 // Being someone is no opportunity (the owner, 14 November: CN-07): a person led with only for being the life of the

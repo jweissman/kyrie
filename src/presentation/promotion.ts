@@ -1,9 +1,9 @@
-import type { Aspect, Facet, FourWhy, Lens, LensAct, Lensed, Mark, Promoted, Tier, Why } from '../presentation/glance-types';
-import type { Scene } from '../presentation/scene';
-import type { Choice } from '../presentation/choice-list';
-import { Attending } from '../presentation/attending';
-import { Aspects } from '../presentation/aspects';
-import { Emphasis } from '../presentation/emphasis';
+import type { Aspect, Facet, FourWhy, Lens, LensAct, Lensed, Mark, Promoted, Tier, Why } from './glance-types';
+import type { Scene } from './scene';
+import type { Choice } from './choice-list';
+import { Attending } from './attending';
+import { Aspects } from './aspects';
+import { Emphasis } from './emphasis';
 import { Obligations, type Weighed } from './obligations';
 import { FourWhys } from './four-why';
 

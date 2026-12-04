@@ -1,5 +1,5 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import type { Candidate, Situation } from '../ui/promotion';
+import type { Candidate, Situation } from './promotion';
 import type { Why } from './glance-types';
 import { CompanyRecall } from './company-recall';
 

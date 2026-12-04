@@ -1,8 +1,8 @@
 import type { Campaign } from '../campaign/campaign';
 import { Knowing } from './knowing';
 import type { Screen } from './screen-types';
-import type { Candidate, Situation } from '../ui/promotion';
-import { Promotion } from '../ui/promotion';
+import type { Candidate, Situation } from './promotion';
+import { Promotion } from './promotion';
 import { PlayerFrame } from './player-frame';
 import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import { SiteOutsides } from './site-outsides';

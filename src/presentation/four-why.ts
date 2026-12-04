@@ -1,6 +1,6 @@
 import { Promotion, type Candidate, type Situation } from './promotion';
 import { Obligations, type Weighed } from './obligations';
-import type { FourWhy, RowWhy, Why } from '../presentation/glance-types';
+import type { FourWhy, RowWhy, Why } from './glance-types';
 
 // Why the four are the four (the architecture review the owner adopted, 3 December): for every row of the scene, led or
 // not, what it is owed (its duty, see Obligations), its best reason, and in words why it is led or why it is not, with

@@ -1,14 +1,14 @@
-import type { Mark, Why } from '../presentation/glance-types';
+import type { Mark, Why } from './glance-types';
 import { ThreatBearing } from './threat-bearing';
-import { Attending } from '../presentation/attending';
-import type { Choice } from '../presentation/choice-list'; import { TalkFocus } from '../presentation/talk-focus';
-import { AimRoute } from '../presentation/aim-route';
+import { Attending } from './attending';
+import type { Choice } from './choice-list'; import { TalkFocus } from './talk-focus';
+import { AimRoute } from './aim-route';
 import { Leaves } from './leaves'; import { Keeper } from './keeper';
 import type { Candidate, Kind } from './promotion';
-import { Marks } from '../presentation/marks';
-import { ChoicePrice } from '../presentation/choice-price';
-import { SceneModel, type Scene, type SceneSubject } from '../presentation/scene';
-import type { ExitRow, Screen } from '../presentation/screen-types';
+import { Marks } from './marks';
+import { ChoicePrice } from './choice-price';
+import { SceneModel, type Scene, type SceneSubject } from './scene';
+import type { ExitRow, Screen } from './screen-types';
 
 // What the glance reads the page's choices with, besides the screen: each command's action as the rules declare it
 // (its kind, what it is done to, whether it is written to be asked of someone), what the company's aims name, the way

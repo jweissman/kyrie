@@ -25,7 +25,7 @@ import { RunnerAmid } from './runner-amid';
 import { RunnerPayoff } from './runner-payoff';
 import { RunnerLed } from './runner-led';
 import { Glance } from '../presentation/glance';
-import { Promotion } from '../ui/promotion';
+import { Promotion } from '../presentation/promotion';
 import { TerminalMarks } from './terminal-marks';
 import { RunnerOffer, type Kept } from './runner-offer';
 import { DoableJourneys } from '../presentation/doable-journeys';
@@ -44,7 +44,7 @@ import type { CampaignEvent } from '../campaign/campaign-types';
 import { Obituary } from '../narrative/obituary';
 import { FightBegun } from '../presentation/fight-begun';
 import { ChoiceIds } from '../presentation/choice-ids';
-import { PlayCensus } from '../presentation/play-census'; import { FourWhys } from '../ui/four-why';
+import { PlayCensus } from '../presentation/play-census'; import { FourWhys } from '../presentation/four-why';
 
 // One choice as the runner offers it: its id is the command that does it, the real choice id (PlayerView), so that an
 // agent acts on what the page and the terminal would have it act on.

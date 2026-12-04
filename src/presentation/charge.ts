@@ -1,4 +1,4 @@
-import type { Candidate } from '../ui/promotion';
+import type { Candidate } from './promotion';
 import { SceneBudget, type BudgetLine, type Budgeted } from './scene-budget';
 import type { Screen } from './screen-types';
 

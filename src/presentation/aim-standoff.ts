@@ -1,5 +1,5 @@
 import type { Screen } from './screen-types';
-import type { Candidate } from '../ui/promotion';
+import type { Candidate } from './promotion';
 import { Engaged } from './engaged';
 import type { Promoted } from './glance-types';
 

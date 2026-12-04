@@ -1,6 +1,6 @@
-import { Attending } from '../presentation/attending';
-import type { Choice } from '../presentation/choice-list';
-import type { SceneSubject } from '../presentation/scene';
+import { Attending } from './attending';
+import type { Choice } from './choice-list';
+import type { SceneSubject } from './scene';
 
 // The acts that bear on a threat, for its gentle way past (Affordances.threat): those whose success changes it
 // (settles, avoids or answers it: the raising ended, the hobs let be), by what their effects name. Never a talk that

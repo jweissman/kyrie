@@ -1,9 +1,9 @@
-import type { Screen } from '../presentation/screen-types';
+import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import type { Reading } from './affordances';
-import { Attending } from '../presentation/attending';
-import { SceneModel, type Scene, type SceneSubject } from '../presentation/scene';
-import { TalkFocus } from '../presentation/talk-focus';
+import { Attending } from './attending';
+import { SceneModel, type Scene, type SceneSubject } from './scene';
+import { TalkFocus } from './talk-focus';
 
 // Whom a place is about (OR-7260; the architecture review the owner adopted, 3 December: promotion obligations before
 // score): a shop's seller, a shrine's keeper, an inn's host, whoever serves there. Read from what the world lets the

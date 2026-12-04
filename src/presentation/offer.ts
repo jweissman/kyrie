@@ -1,6 +1,6 @@
 import { Transitions } from 'kyr-lang';
 import { Headings } from './headings';
-import { Promotion, type Candidate, type Kind } from '../ui/promotion';
+import { Promotion, type Candidate, type Kind } from './promotion';
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
 import { Patience } from './patience';

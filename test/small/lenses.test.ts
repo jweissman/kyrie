@@ -180,7 +180,7 @@ describe('the time lens\'s openers and its bounds', () => {
     expect([...time.promoted, ...time.rest].some(a => /^(Anoint|Cure Light Wounds)$/.test(a.label))).toBe(false);
   }, 60000);
   it('puts a look at something of no one here among things, never time', async () => {
-    const { Promotion } = await import('../../src/ui/promotion');
+    const { Promotion } = await import('../../src/presentation/promotion');
     const look = { choice: 'look:ferry', label: 'Look at Wren\'s ferry', command: 'look_closely(ferry)',
       kind: 'other' as const, whys: ['own' as const], order: 0, marks: [] };
     const scene = { subjects: [], near: [], far: [], you: [] };

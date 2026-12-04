@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Offers } from '../../src/presentation/offer';
-import type { Candidate } from '../../src/ui/promotion';
+import type { Candidate } from '../../src/presentation/promotion';
 import { TerminalDoable } from '../../src/cli/terminal-doable';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Doable } from '../../src/presentation/doable';
