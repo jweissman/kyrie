@@ -59,3 +59,21 @@ describe('the kinds a campaign declares for itself', () => {
     expect(worths.sort()).toEqual([2, 99]);
   });
 });
+
+// Two campaigns of one start in one process share their first world's facts until one of them acts (Campaign.fork
+// copies the facts no longer: a commit replaces them, never writes into them): the act is the actor's alone, and the
+// start kept for later loads is the start as it was.
+describe('two campaigns of one start in one process', () => {
+  it('keep their worlds apart when one acts', async () => {
+    const path = 'test/fixtures/probes/local-kind/probe.campaign.json';
+    const facts = (s: PlaySession) => JSON.stringify(s.campaign.state.world);
+    const one = await PlaySession.start(path, 'twins', source), two = await PlaySession.start(path, 'twins', source);
+    const before = facts(two);
+    expect(facts(one)).toBe(before);
+    const take = PlayerView.choices(one.campaign).find(c => c.choice.id.startsWith('take_item(p__ox'))!.choice.id;
+    expect((await one.perform(take)).result).toBe('success');
+    expect(facts(one)).not.toBe(before);
+    expect(facts(two)).toBe(before);
+    expect(facts(await PlaySession.start(path, 'twins', source))).toBe(before);
+  });
+});
