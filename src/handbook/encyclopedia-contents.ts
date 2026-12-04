@@ -84,17 +84,19 @@ td img.mark { width: 22px; height: 22px; vertical-align: -6px; }
 .part { padding: 16px 0 14px; border-bottom: 1px solid var(--hair); }
 .part h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font: 600 15px/1.2 var(--do);
   letter-spacing: .16em; text-transform: uppercase; }
-.part img.part-mark { width: 52px; height: 52px; margin: 0; vertical-align: middle; }
+.part img.part-mark { width: 64px; height: 64px; margin: 0; vertical-align: middle; }
+.part h3 { margin-bottom: 14px; }
 .chapters { list-style: none; padding: 0; margin: 0; } .chapters > li { margin: 0 0 10px; }
 .chapters .chapter { display: flex; align-items: baseline; gap: 10px; font: 400 21px/1.25 var(--told); }
 .chapters .chapter:hover { text-decoration: underline 1px var(--ink); text-underline-offset: 3px; }
 .chapters .n { font: 500 11px/1 var(--do); letter-spacing: .18em; color: var(--dim); }
-.heads { margin: 4px 0 0; font: 400 14.5px/1.75 var(--do); color: var(--dim); }
-.heads a { color: var(--dim); white-space: nowrap; } .heads a:hover { color: var(--ink); }
-.heads img.mark { width: 20px; height: 20px; vertical-align: -5px; margin-right: 3px; }
-.card.big .card-emblem { width: 72px; height: 72px; margin: -4px 0 2px -6px; }
+.heads { margin: 6px 0 0; font: 400 14.5px/2 var(--do); color: var(--dim); }
+.heads a { display: inline-flex; align-items: center; gap: 5px; color: var(--dim); white-space: nowrap; vertical-align: middle; }
+.heads .sep { vertical-align: middle; } .heads a:hover { color: var(--ink); }
+.heads img.mark { width: 22px; height: 22px; vertical-align: 0; margin: 0; flex: none; }
+.card.big .card-emblem { width: 88px; height: 88px; margin: -4px 0 10px -6px; }
 @media (max-width: 640px) { .parts { grid-template-columns: 1fr; }
   .card.big { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 12px; }
-  .card.big .card-emblem { width: 44px; height: 44px; margin: 0; } .card.big :is(.n, .figures) { flex-basis: 100%; } }
+  .card.big .card-emblem { width: 56px; height: 56px; margin: 0; } .card.big :is(.n, .figures) { flex-basis: 100%; } }
 `;
 }

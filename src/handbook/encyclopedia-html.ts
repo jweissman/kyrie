@@ -207,7 +207,7 @@ input[type=search]::placeholder { color: var(--dim); } input[type=search]:focus-
 .card .n { font: 500 11.5px/1.3 var(--do); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
 /* The four the book opens on: big cards, two to a line, one on a phone; ruled in ink on the paper, never a hue. */
 .four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 30px 0 8px; }
-.card.big { display: flex; flex-direction: column; gap: 4px; min-height: 168px; padding: 22px 24px 18px;
+.card.big { display: flex; flex-direction: column; gap: 8px; min-height: 168px; padding: 22px 24px 18px;
   border: 1px solid var(--rule); border-radius: 2px; background: rgba(42, 33, 25, .035); }
 .card.big h2 { font-size: 30px; } .card.big p { flex: 1 1 auto; }
 .card.big:hover { background: rgba(42, 33, 25, .07); }
