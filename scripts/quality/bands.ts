@@ -16,7 +16,7 @@ export class QualityBands {
     still95: 2, decision95: 2, leg95: 2, page: 2, page95: 2, begun: 1.1, plateau: 1.1 };
   static readonly slackOf = 1.5;
   static readonly walked = ['start', 'first', 'ahead', 'aheadFirst', 'turn', 'still', 'still95', 'decision', 'decision95', 'leg', 'leg95',
-    'page', 'page95', 'heap', 'wide', 'begun', 'plateau'] as const;
+    'page', 'page95', 'heap', 'wide', 'begun', 'plateau', 'toFight'] as const;
   // What each measure is, as the gate's table says it.
   static readonly labels = { slice: 'Supported slice P0/P1 defects',
     start: 'New life to first frame (headless ms)', first: 'New life to first act answered (headless ms)',
@@ -32,6 +32,7 @@ export class QualityBands {
     case: 'Corpus case, six steps of Ombra (headless ms)',
     fight: 'Rehearsed fight, three against three gnolls (headless ms)',
     duel: 'Rehearsed fight, a warrior against a rat (headless ms)', case80: 'Corpus case, eighty watches waited (headless ms)',
+    toFight: 'The act that begins the first fight, to its first turn, warrior walk (headless ms)',
     begun: 'Heap after the start and first act, warrior walk (MB)',
     plateau: 'Heap after the last turn, warrior walk (MB)',
     words: 'Words a first hour reads, warrior on the reference seed',
