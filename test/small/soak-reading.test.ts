@@ -28,7 +28,7 @@ describe('the long-horizon soak, read', () => {
     expect(SoakReading.said([])).toBeUndefined();
     const doc: HealthDoc = { written: '2026-12-03T08:30:00Z', by: 'nightly', readings: {
       soak: { said, at: '2026-12-03T06:30:00Z', from: 'the soak', fresh: 2 },
-      exit: { said: '3 of M22-beta\'s 7 exit conditions structurally proved, 0 accepted by a human', at: '2026-12-03T08:00:00Z',
+      defects: { said: '0 P0 and 0 P1 open in the supported slice', at: '2026-12-03T08:00:00Z',
         from: 'the tree', fresh: 2 } } };
     expect(HealthPage.meter(doc, new Date('2026-12-03T12:00:00Z')))
       .toContain('  Not scored: longest life: warrior 23 days, mage 4 days.');

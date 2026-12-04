@@ -29,8 +29,8 @@ export class HealthPage {
   static readonly months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   // Every line the page has, in its order, with its name: a line not yet read says so.
   static readonly lines: [string, string][] = [
-    ['verdict', 'Fun'], ['cold', 'Cold play'], ['defects', 'Defects'], ['quality', 'Experience gate'],
-    ['performance', 'Performance'], ['world', 'World'], ['daily', 'Combats per game day'],
+    ['verdict', 'Fun'], ['cold', 'Cold play'], ['opening', 'First quarter hour'], ['defects', 'Defects'],
+    ['quality', 'Experience gate'], ['performance', 'Performance'], ['world', 'World'], ['guards', 'World guards'], ['daily', 'Combats per game day'],
     ['exposure', 'Atlas colours'], ['novelty', 'New words'], ['atlas', 'Atlas census'], ['parity', 'Parity'],
     ['features', 'Features'], ['debt', 'Debt'], ['exit', 'Exit'], ['soak', 'Long lives'],
   ];
@@ -72,26 +72,29 @@ export class HealthPage {
   // nothing either way.
   // Rescaled by the distance to beta, not by what is held (the owner, 4 December: "I feel we're at 0-1 on most of these
   // in fact … re-baselining or re-scaling"): a mean let green segments hide a red one, so the headline is the weakest;
-  // a P1 open in the slice is far from the exit, so five of them leave nothing; a gate's measure out of its band is a
-  // regression, not a share of a whole, so each costs; and cold play reads only the reference loop's rubric, the first
-  // hour's being passed.
+  // a P1 open in the slice is far from the exit, so five of them leave nothing; and cold play reads only the reference
+  // loop's rubric, the first hour's being passed.
   // Each meter: its reading, its name, what its sentence says, how that scores (the share an "N of M" says, from the
   // group given; 100 less each count by its cost; 'out', 100 less each of M not among N by its cost) and what it says
   // when its sentence does not read.
+  // Objective (the owner, 4 December, OR-7493: "this whole metric should be as objective as possible … encode the
+  // reasons for any subpar experiences I have as components"): the owner's fun is said beside the meter, not scored; a
+  // gate's measures score the share held; the world's targets their nearness to their goals, its guards the share
+  // held; the opening the walks free of a gamebreaker; breadth the capabilities proved with no P0 or P1 against them.
   static readonly meters: [string, string, RegExp, By, string?][] = [
-    ['verdict', 'Fun', /is (\d+) of (10), (with|and no)/, 1],
     ['cold', 'Cold play', /round, ([\w-]+)'s, scored (\d+) of (100) on the reference-loop/, 2,
       'not yet read on the reference loop\'s rubric'],
+    ['opening', 'Opening', /^(\d+) of (\d+) walks free of gamebreakers/, 1],
     ['defects', 'Defects', /(\d+) P0 and (\d+) P1/, [100, 20]],
-    ['quality', 'Experience', /(\d+) of (\d+) measures/, { out: 15 }],
+    ['quality', 'Experience', /(\d+) of (\d+) measures/, 1],
     ['performance', 'Speed', /(\d+) of (\d+) of BRIEF/, 1],
-    ['world', 'World', /(\d+) of (\d+) world-gate/, { out: 15 }],
+    ['world', 'Targets', /targets at (\d+) of (100) toward/, 1],
+    ['guards', 'Guards', /(\d+) of (\d+) world-gate guards/, 1],
     // The Atlas by its use (the owner, 3 December: "atlas distribution/exposure in actual"): the colours a walk is both
-    // offered and takes; its census's honesty is the floor (HealthPage.grounded), not the score.
+    // offered and taken; its census's honesty is the floor (HealthPage.grounded), not the score.
     ['exposure', 'Atlas', /^(\d+) of the five Atlas colours/, 'five'],
     ['parity', 'Parity', /diverge (\d+) times .* and (\d+)/, [10, 10]],
     ['features', 'Features', /(\d+) of (\d+) capabilities/, 1],
-    ['exit', 'Exit', /(\d+) of M22-beta's (\d+) .*, (\d+) accepted/, 1],
   ];
   static score(said: string, pattern: RegExp, by: By): Scored | null {
     const m = pattern.exec(said);
@@ -108,19 +111,20 @@ export class HealthPage {
   }
   // The meter's few words, from what its sentence said.
   static why(m: RegExpExecArray): string {
-    const [, a, b, c] = m, said = m.input;
-    if (said.includes('verdict')) { return `the owner's play ${a}/10, ${c === 'with' ? 'a' : 'no'} fifth expedition`; }
+    const [, a, b] = m, said = m.input;
     if (said.startsWith('the latest round')) { return `${a} ${b}/100`; }
+    if (said.includes('capabilities')) { return `${a} of ${b} capabilities proved, no P0/P1 against them`; }
     if (said.includes(' P0 ')) { return `${a} P0, ${b} P1 in the slice`; }
     if (said.includes('measures within')) { return `${a} of ${b} measures in band`; }
     if (said.includes('BRIEF')) { return `${a} of ${b} speed targets met`; }
-    if (said.includes('world-gate')) { return `${a} of ${b} world measures hold`; }
+    if (said.includes('world-gate guards')) { return `${a} of ${b} guards hold`; }
+    if (said.includes('world-gate targets')) { return `${said.split(' ')[0]} targets ${a}/100 toward their goals`; }
+    if (said.includes('walks free')) { return `${a} of ${b} opening walks free of gamebreakers`; }
     if (said.includes('coloured claims')) {
       return a === '0' && b === '0' ? 'every coloured claim grounded' : `${a} ungrounded, ${b} unjustified`;
     }
     if (said.includes('diverge')) { return `${Number(a) + Number(b)} divergences between clients`; }
-    if (said.includes('capabilities')) { return `${a} of ${b} capabilities proved`; }
-    return `${a} of ${b} exit conditions proved, ${c} accepted`;
+    return `${a} of ${b}`;
   }
   static bar(score: number, width: number): string {
     const full = Math.round(score * width / 100);
@@ -128,6 +132,8 @@ export class HealthPage {
   }
   // What is reported beside the meter, not scored: the life's days, the debt and the long lives, in a few words.
   static readonly reported: [string, RegExp, string][] = [
+    ['verdict', /is (\d+) of 10, (with|and no)/, "the owner's fun $1/10"],
+    ['exit', /^(\d+) of M22-beta's (\d+) exit conditions structurally proved, (\d+)/, 'exit $1 of $2 proved, $3 accepted'],
     ['daily', /^([\d.]+) a game day/, '$1 fights a game day'],
     ['novelty', /^(\d+) words/, '$1 new words in the second hour'],
     ['debt', /edges (\d+), edges in folder cycles (\d+), closure-lint findings (\d+)/,
@@ -159,10 +165,10 @@ export class HealthPage {
   }
   // Beta readiness (the owner, 4 December: not "project health", which flattens too many scenarios into one; a north
   // star as leaders read one, the crunchy gadgets rolled up into columns that reach 100 only on what is cared about):
-  // five columns, each the mean of its fresh meters; the headline the mean of the columns read, its weakest named.
+  // six columns, each the mean of its fresh meters; the headline the mean of the columns read, its weakest named.
   static readonly columns: [string, string[]][] = [
-    ['Play', ['verdict', 'cold']], ['Trust', ['parity', 'quality', 'world', 'exposure']], ['Speed', ['performance']],
-    ['Defects', ['defects']], ['Breadth', ['features', 'exit']],
+    ['Play', ['cold', 'opening']], ['Trust', ['parity', 'quality', 'guards', 'exposure']], ['World', ['world']],
+    ['Speed', ['performance']], ['Defects', ['defects']], ['Breadth', ['features']],
   ];
   static mean(meters: Meter[]): number | null {
     const read = meters.filter(m => m.score !== null);

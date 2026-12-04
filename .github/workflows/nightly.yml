@@ -158,6 +158,8 @@ jobs:
       QUALITY_READINGS: "${{ github.workspace }}/readings/quality-readings.json"
       QUANTITY_READINGS: "${{ github.workspace }}/readings/quantity-readings.json,${{ github.workspace }}/readings/quantity-paintings.json,${{ github.workspace }}/readings/quantity-earnings.json"
       ATLAS_READINGS: "${{ github.workspace }}/readings/atlas-readings.json"
+      # No gamebreaker in the first quarter hour (scripts/health/opening.ts, OR-7493).
+      OPENING_READINGS: "${{ github.workspace }}/readings/opening-readings.json"
       # The long-horizon soak's runs (soak.yml), kept in the actions cache: each calling's longest life.
       SOAK_HISTORY: "${{ github.workspace }}/kyrie/.soak/history.jsonl"
     steps:
@@ -192,6 +194,12 @@ jobs:
         run: |
           mkdir -p ../readings
           bun scripts/atlas-census.ts --strict | tail -n 5
+      - name: The first quarter hour's walks, for gamebreakers
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          mkdir -p ../readings
+          bun scripts/health/opening.ts "$OPENING_READINGS" | tail -n 20
       - uses: actions/cache/restore@v4
         continue-on-error: true
         with:
