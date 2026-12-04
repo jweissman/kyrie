@@ -111,24 +111,5 @@
    "floor": 26,
    "ceiling": 250
   }
- },
- "ratchets": {
-  "routine": 76,
-  "fair": 100,
-  "unwitnessed": 0,
-  "variety": 6,
-  "recurrence": 0,
-  "errand": 12,
-  "nowhere": 20,
-  "stranded": 17,
-  "handed": 14,
-  "bestiary": 49,
-  "delved": 3.33,
-  "answered": 6,
-  "mouth": 15,
-  "strayed": 0,
-  "colours": 3,
-  "aimless": 1,
-  "entered": 6
  }
 }

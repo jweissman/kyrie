@@ -7,6 +7,8 @@ import { CanonReads } from './canon-reads';
 import { Layers } from './layers';
 import { Cycles } from './cycles';
 import { RatchetEdges } from './ratchet-edges';
+import { QualityBaseline } from './quality/baseline';
+import { QuantityBaseline } from './quantity/baseline';
 
 if (import.meta.main) {
   const [command, ...args] = process.argv.slice(2);
@@ -24,6 +26,8 @@ if (import.meta.main) {
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
       'world-starters': { direction: 'min' as const, value: WorldStarters.list().length } };
     Ratchets.update(measured);
+    await QualityBaseline.write();
+    await QuantityBaseline.write();
   } else {
     throw new Error('Usage: bun scripts/ratchets.ts merge <base> <ours> <theirs> | update');
   }
