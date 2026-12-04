@@ -4,7 +4,7 @@ import { GenerationSetting } from '../generation-setting';
 import { RegionLand, type Landmark } from './region-land';
 import { CommonNames } from './common-names';
 import { TongueNames } from './tongue-names';
-import { NameChain } from './name-chain';
+import { Names } from '../ports/names';
 import { OldPlaces } from './old-places';
 import { Foundings } from './founding';
 import { WorldShape } from './world-shape';
@@ -151,8 +151,8 @@ export class PlaceNames {
     Partial<Named> | undefined {
     const once = TongueNames.placed(tongue), rng = new Expressions(`${at.seed}:${s.id}:chained`);
     if (!once || rng.number(`1d${once}`) !== 1) { return undefined; }
-    const drawn = TongueNames.places(tongue).draw(12, NameChain.random(`${at.seed}:${s.id}:chain`),
-      new Set(at.taken.map(t => t.toLowerCase())), TongueNames.english());
+    const drawn = TongueNames.places(tongue).draw(12, { random: Names.seeded(`${at.seed}:${s.id}:chain`),
+      excluded: new Set(at.taken.map(t => t.toLowerCase())), words: TongueNames.english() });
     const free = drawn.filter(n => at.taken.every(t => !RegionLand.confusable(n, t)));
     if (!free.length) { return undefined; }
     const name = free[rng.number(`1d${free.length}`) - 1]!;

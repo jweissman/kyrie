@@ -23,7 +23,7 @@
     "deem": "git+https://github.com:443/jweissman/deem.git#0327e1111e8db782a2857b27e3852e3f70f5ad51",
     "eslint": "^10.13.0",
     "kyr-lang": "workspace:*",
-    "languages": "git+https://github.com:443/jweissman/languages.git#f0456fab886d5e0f3f5d4776178d700452b9ceb6",
+    "languages": "git+https://github.com:443/jweissman/languages.git#5251e821399d1d5a2f38921126291067c97a37c5",
     "ohm-js": "^17.5.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",

@@ -4,7 +4,7 @@ import folk from '../../data/generation/scenes/folk.json';
 import naming from '../../data/generation/scenes/naming.json';
 import places from '../../data/generation/tables/places.json';
 import names from '../../data/generation/tables/names.json';
-import { NameChain } from './name-chain';
+import { Names, type Chain } from '../ports/names';
 
 interface Tongue {
   modifiers: string[]; heads: string[]; chained: number; places: number; stands?: Record<string, string>;
@@ -24,7 +24,7 @@ export class TongueNames {
   static readonly peoples = data.peoples as Record<string, string>;
   private static readonly own = data.tongues as Record<string, Tongue>;
   private static readonly made = new Map<string, string[]>();
-  private static readonly chains = new Map<string, NameChain>();
+  private static readonly chains = new Map<string, Chain>();
   // The tongue a people's own names are in, where it has one.
   static of(people: string): string | undefined { return this.peoples[people]; }
   // A people's names: the compounds, then the chain's, the same every time.
@@ -34,8 +34,8 @@ export class TongueNames {
     let names = this.made.get(tongue);
     if (!names) {
       const compounds = this.compounds(tongue, own);
-      const drawn = new NameChain(compounds).draw(own.chained, NameChain.random(`tongue-names:${tongue}`),
-        new Set([...compounds, ...this.given()].map(n => n.toLowerCase())));
+      const drawn = Names.chain(compounds).draw(own.chained, { random: Names.seeded(`tongue-names:${tongue}`),
+        excluded: new Set([...compounds, ...this.given()].map(n => n.toLowerCase())) });
       names = [...compounds, ...drawn];
       this.made.set(tongue, names);
     }
@@ -54,7 +54,7 @@ export class TongueNames {
   static placed(tongue: string): number | undefined { return this.own[tongue]?.places; }
   // The chain of a tongue's place names: learnt from what its dictionary says for every meaning a country's places
   // are drawn to have (placeFeature and placeAffix, of every kind of country).
-  static places(tongue: string): NameChain {
+  static places(tongue: string): Chain {
     let chain = this.chains.get(tongue);
     if (!chain) {
       const t = { ...places, ...names } as unknown as Tables, dictionary = tongues.getDictionary(tongue);
@@ -63,7 +63,7 @@ export class TongueNames {
           try { return [this.say(dictionary, [...new Set([f, a])])]; } catch { return []; }
         })));
       // What the dictionary passes through as it is (a word it lacks) is no name of the tongue's.
-      chain = new NameChain(said.filter(n => !this.english().has(n.toLowerCase())));
+      chain = Names.chain(said.filter(n => !this.english().has(n.toLowerCase())));
       this.chains.set(tongue, chain);
     }
     return chain;
