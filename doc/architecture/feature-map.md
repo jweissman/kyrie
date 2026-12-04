@@ -352,7 +352,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The company
 
-- **Companions and hirelings** · represented · 9 met · 15 wanted · 3 defects
+- **Companions and hirelings** · represented · 16 met · 15 wanted · 3 defects
   - ✓ walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
   - ✓ draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
   - ✓ tells where home was, where next and the trade, then comes along for twenty coin, the counter shut
