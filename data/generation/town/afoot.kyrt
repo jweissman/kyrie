@@ -76,3 +76,127 @@
   }
   Observe {s}_af_three at {s}_green as sign when watch(clock) >= 576 and not {s}_af_helped(party) "The new boat is still on its trestles, its bad seam stuffed with rags.".
   Observe {s}_af_three_helped at {s}_green as sign when watch(clock) >= 576 and {s}_af_helped(party) "The trestles at the lane's end are empty: the new boat is in the water, and the old man in it.".
+//
+// ---- Rare happenings, uncovered by asking (the owner, 4 December): one group for each situation of the settled-encounter table
+// (data/generation/tables/encounters.json), written for a settlement whose draw, keyed by place and day, comes up
+// with it (src/world/region-encounters.ts). {s} is the settlement's id, {town} its name, {start} the watch of the day
+// it begins (a day is 144 watches), {moon} the watch the full moon rises, two nights later. Nothing is handed out:
+// the town shows a sign, and what it means is had by asking. What happens is the world's, never the prose's alone.
+//
+// ---- The watchman's bite (encounter guard): a town guard says a wolf bit him and asks for help before the full
+// moon. He lies as easily as he breathes; whether he lies now is the world's (bitten, a section of its own), and a
+// careful look at his face tells which. Uncured and truly bitten, he is gone from his post when the moon rises, and
+// a grey wolf hunts the green by night.
+--- guard
+  Place {s}_enc_away "elsewhere" is room.
+  Relation {s}_enc_came(). Relation {s}_enc_bitten(group). Relation {s}_enc_cured(group).
+  Relation {s}_enc_turned(group). Relation {s}_enc_exposed(group).
+  Entity {s}_enc_bandage: fact "The watchman at the well hides a bandaged forearm under his sleeve.".
+  Entity {s}_enc_claim: fact "The watchman says a wolf bit him on the moor road. He fears the full moon.".
+  Entity {s}_enc_liar: fact "The watchman lies as easily as he breathes: about dice, debts and the weather.".
+  Entity {s}_enc_true: fact "The watchman is not lying this time. The bite is a wolf's, and it festers.".
+  Entity {s}_enc_lie: fact "The watchman is lying. The bite is a dog's, and he wants a night off his watch.".
+  Person {s}_enc_guard "the watchman" at {s}_enc_away { Role "a watchman of {town}, with a bandaged forearm". Ancestry human. Peaceable. }
+  Person {s}_enc_wolf "a grey wolf" at {s}_enc_away {
+    Role "a grey wolf the size of a pony, with a watchman's belt still about its middle". Species wolf.
+    Temperament savage.
+  }
+  Rule {s}_enc_comes when watch(clock) >= {start} and not {s}_enc_came() { Assert {s}_enc_came(). Assert at({s}_enc_guard, {s}_green). }
+  Observe {s}_enc_sign at {s}_green as sign when {s}_enc_came() and at({s}_enc_guard, {s}_green) and not knows(party, {s}_enc_bandage) "The watchman by the well keeps his sleeve pulled down over a bandage, and winces when he lifts his pike." teaches {s}_enc_bandage.
+  Topic {s}_enc_ask with {s}_enc_guard "Ask the watchman about his bandaged arm" when knows(actor, {s}_enc_bandage) and watch(clock) < {moon} once {
+    Says "'A wolf bit me out on the moor. The moon is full after tomorrow. Help me, and there's ten in silver for you.'".
+    On discuss { Assert knows(actor, {s}_enc_claim). }
+  }
+  Topic {s}_enc_rumour with {s}_innkeeper "Ask {{s}_innkeeper} about the watchman" when knows(actor, {s}_enc_claim) once {
+    Says "'Him? He'd lie about the weather while it rained on him. He owes half the town at dice.'".
+    On discuss { Assert knows(actor, {s}_enc_liar). }
+  }
+  Action {s}_enc_unmask(actor: group, site: place) "Tell the watchman his bite is a dog's" {
+    Requires able(actor) and at(actor, site) and at({s}_enc_guard, site) and knows(actor, {s}_enc_lie) and not {s}_enc_exposed(actor).
+    Time 10 minutes.
+    On success { Assert {s}_enc_exposed(actor). Increase quantity(actor, gold) by 3. }
+    Result "He laughs, then stops. 'Three in silver, and the captain hears nothing.' He pays you.".
+  }
+  Observe {s}_enc_gone at {s}_green as sign when {s}_enc_turned({s}_enc_guard) "The watchman's pike leans against the well where he left it. Nobody has taken his post.".
+--- guard bitten if bitten
+  Initially Assert {s}_enc_bitten({s}_enc_guard).
+  Action {s}_enc_read(actor: group, site: place) "Watch the watchman's face while he tells it again" {
+    Requires able(actor) and at(actor, site) and at({s}_enc_guard, site) and knows(actor, {s}_enc_claim) and not knows(actor, {s}_enc_true) and not dark().
+    Time 10 minutes.
+    Resolve check(actor, insight, dc_fair).
+    On success { Assert knows(actor, {s}_enc_true). }
+    Result "His hands shake, and the smell from under the bandage is sweet and wrong. He is telling the truth.".
+    Otherwise "He meets your eye and does not blink. He might be telling the truth.".
+  }
+  Action {s}_enc_cure(actor: group, site: place) "Bind wolfsbane into the watchman's wound before the moon" {
+    Requires able(actor) and at(actor, site) and at({s}_enc_guard, site) and knows(actor, {s}_enc_claim) and {s}_enc_bitten({s}_enc_guard) and watch(clock) < {moon}.
+    Time 1 hours.
+    Resolve check(actor, woodcraft, dc_fair).
+    On success { Retract {s}_enc_bitten({s}_enc_guard). Assert {s}_enc_cured(actor). Increase quantity(actor, gold) by 10. }
+    Result "The wound weeps black, then red, then clean. He counts out the ten coin he swore to you.".
+    Otherwise "The wolfsbane wilts on the wound and does nothing that you can see.".
+  }
+  Rule {s}_enc_turns when watch(clock) >= {moon} and {s}_enc_bitten({s}_enc_guard) and not {s}_enc_turned({s}_enc_guard) { Assert {s}_enc_turned({s}_enc_guard). Retract at({s}_enc_guard, {s}_green). }
+  Rule {s}_enc_hunts when {s}_enc_turned({s}_enc_guard) and dark() and able({s}_enc_wolf) and not at({s}_enc_wolf, {s}_green) { Assert at({s}_enc_wolf, {s}_green). }
+  Rule {s}_enc_slinks when {s}_enc_turned({s}_enc_guard) and not dark() and at({s}_enc_wolf, {s}_green) { Retract at({s}_enc_wolf, {s}_green). }
+--- guard lying unless bitten
+  Action {s}_enc_read(actor: group, site: place) "Watch the watchman's face while he tells it again" {
+    Requires able(actor) and at(actor, site) and at({s}_enc_guard, site) and knows(actor, {s}_enc_claim) and not knows(actor, {s}_enc_lie) and not dark().
+    Time 10 minutes.
+    Resolve check(actor, insight, dc_fair).
+    On success { Assert knows(actor, {s}_enc_lie). }
+    Result "This time the moor road is the mill lane. The bite is a dog's.".
+    Otherwise "He meets your eye and does not blink. He might be telling the truth.".
+  }
+  Observe {s}_enc_after at {s}_green as sign when watch(clock) >= {moon} and at({s}_enc_guard, {s}_green) and not {s}_enc_exposed(party) "The watchman is at the well, with no bandage on, telling a girl how he once wrestled a bear.".
+//
+// ---- The broken pendant (encounter pendant): a stranger collides with the company on the green, a glass pendant
+// breaks, and the two swap bodies, as the SRD's magic jar sets a soul in another's body, for a day by the stranger's
+// word. The pendant is an artifact of the town's own; while its halves are apart, the swap holds: the company has the
+// pedlar's tongue (deception) and not its own strength (brawn). She wants ten coin for it. Her claim that the crack
+// was the company's fault is hers; a look at the halves tells the truth (the crack is old: she meant it to break).
+// Unpaid when the day is up, she tells the house, and the house serves the company no more until it is paid.
+--- pendant
+  Place {s}_enc_away "elsewhere" is room.
+  Relation {s}_enc_came(). Relation {s}_enc_swapped(group). Relation {s}_enc_owes(group). Relation {s}_enc_paid(group).
+  Relation {s}_enc_called(group). Relation {s}_enc_told(group). Measure {s}_enc_until(group).
+  Entity {s}_enc_claim: fact "The pedlar says the pendant cost her ten coin, and that the company broke it.".
+  Entity {s}_enc_old: fact "The crack in the pendant is old and was filed. The pedlar meant it to break.".
+  Kind {s}_enc_halves "the two halves of a glass pendant" is treasure worth 0 weighing 0 described "Two halves of a bead of green glass, each with a hair of light in it, turning toward the other.".
+  Item {s}_enc_pendant "the halves of the pedlar's pendant" is {s}_enc_halves at {s}_green hidden until {s}_enc_claim.
+  Person {s}_enc_pedlar "the pedlar" at {s}_enc_away { Role "a pedlar of charms, wearing your face". Ancestry human. Peaceable. }
+  Rule {s}_enc_comes when watch(clock) >= {start} and not {s}_enc_came() { Assert {s}_enc_came(). Assert at({s}_enc_pedlar, {s}_green). }
+  Rule {s}_enc_collides when {s}_enc_came() and at(party, {s}_green) and at({s}_enc_pedlar, {s}_green) and not dark() and not {s}_enc_swapped(party) and not {s}_enc_owes(party) and not {s}_enc_paid(party) says "A hurrying pedlar walks into you. A glass bead breaks between you with a clear note. You are looking at your own face." {
+    Assert {s}_enc_swapped(party). Assert {s}_enc_owes(party). Set {s}_enc_until(party) to watch(clock) + 144.
+    Assert granted(party, deception). Set grantedUntil(party, deception) to watch(clock) + 144. Assert renounced(party, brawn).
+    Give {s}_enc_pendant to party.
+  }
+  Topic {s}_enc_demand with {s}_enc_pedlar "Ask the pedlar what has happened to you" when {s}_enc_swapped(actor) once {
+    Says "'See what you did,' says your own mouth. 'It wears off by tomorrow. You owe me ten for the pendant.'".
+    On discuss { Assert knows(actor, {s}_enc_claim). }
+  }
+  Action {s}_enc_look(actor: group, site: place) "Look closely at the break in the pendant" {
+    Requires able(actor) and at(actor, site) and knows(actor, {s}_enc_claim) and not knows(actor, {s}_enc_old) and carries(actor, {s}_enc_pendant).
+    Time 10 minutes.
+    Resolve check(actor, lore, dc_fair).
+    On success { Assert knows(actor, {s}_enc_old). }
+    Result "One face of the break is clean. The other is dull, filed thin long before today.".
+    Otherwise "Green glass, broken. You see nothing else in it.".
+  }
+  Action {s}_enc_pay(actor: group, site: place) "Pay the pedlar ten coin for her pendant" {
+    Requires able(actor) and at(actor, site) and at({s}_enc_pedlar, site) and {s}_enc_owes(actor) and quantity(actor, gold) >= 10.
+    Time 10 minutes.
+    On success { Decrease quantity(actor, gold) by 10. Retract {s}_enc_owes(actor). Assert {s}_enc_paid(actor). Retract refusesService({s}_innkeeper, actor). }
+    Result "Your own hand takes the coin from you and counts it twice.".
+  }
+  Action {s}_enc_callout(actor: group, site: place) "Show the pedlar the filed crack" {
+    Requires able(actor) and at(actor, site) and at({s}_enc_pedlar, site) and {s}_enc_owes(actor) and knows(actor, {s}_enc_old).
+    Time 10 minutes.
+    On success { Retract {s}_enc_owes(actor). Assert {s}_enc_called(actor). Retract refusesService({s}_innkeeper, actor). }
+    Result "Your own face goes red, which you have never seen from outside. 'Hush,' she says. 'Call it quits.'".
+  }
+  Rule {s}_enc_returns when {s}_enc_swapped(party) and watch(clock) >= {s}_enc_until(party) says "You are back in your own body. It is stiff, and smells of onions." {
+    Retract {s}_enc_swapped(party). Retract renounced(party, brawn). Retract granted(party, deception).
+  }
+  Rule {s}_enc_tells when not {s}_enc_swapped(party) and {s}_enc_owes(party) and not {s}_enc_told(party) { Assert {s}_enc_told(party). Assert refusesService({s}_innkeeper, party). }
+  Observe {s}_enc_unpaid at {keep} as sign when {s}_enc_told(party) and {s}_enc_owes(party) "The pedlar has been talking here. The house will not look at you.".

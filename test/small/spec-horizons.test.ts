@@ -88,7 +88,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 294 → 295: a quality said by its word or by its number (sheet-1204, OR-7410), on the kernel.
 // 295 → 296: a member's persona, kept and shown, on the kernel and the station (persona2-1204).
 // 296 → 301: five whole-world specs moved down to fragments on their horizons (inner-loop-1204, OR-7494).
-const kept = { horizon: 301, rules: 89 };
+// 301 → 302: the watchman's bite and the broken pendant (encounters-1205), on the inhabitants and belongings.
+const kept = { horizon: 302, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

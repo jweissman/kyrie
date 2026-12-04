@@ -443,3 +443,15 @@ Feature: Fights that cost
       December (scripts/quantity/delver.ts a1 --trace)
     Status: open (2 Dec)
     When: M22-beta, Game
+
+  @OR-7522 @P2 @requirement
+  Scenario: A fight won by reasoning, not damage: the library's books, animated, talked down
+    Wanted: The owner's fourth encounter (4 December): a spell has animated every book in the region's city's
+      library, and they attack patrons; they are too valuable to destroy and must be reasoned with. The
+      settled-encounter table draws it (library) and writes nothing until it is built
+    Status: open (5 Dec)
+    How: waits on a fight whose foes are beaten by argument (a persuasion or lore check as a fight's move that
+      lowers a foe's resolve until it yields, with damage that costs the company something it values: a book
+      destroyed is a loss written to the world), and a library in the region's city; then an afoot.kyrt group
+      `library`, with a fragment spec that wins the fight with no book destroyed
+    When: M22-beta, Game
