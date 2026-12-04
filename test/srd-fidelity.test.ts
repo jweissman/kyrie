@@ -81,7 +81,9 @@ describe('the SRD fidelity census', () => {
     expect(SpellFidelity.row('cloudkill', 'cloudkill', coned).target.verdict).toBe('differs');
   });
   it('measures a blow\'s chance to hit SRD AC 15, and grades a row in structure, resolution and play identity', () => {
-    expect(CreatureFidelity.row('rat').hit).toEqual({ verdict: 'differs', ours: '20%', theirs: '50%' });
+    // 40 %, where it had been 20 %: a beast strikes at its proficiency and the better of its Strength and Dexterity
+    // (FixedStatBlock.natural), nearer the SRD's rat.
+    expect(CreatureFidelity.row('rat').hit).toEqual({ verdict: 'differs', ours: '40%', theirs: '50%' });
     const rows = [...SpellFidelity.rows(), ...CreatureFidelity.rows()];
     // Proved only where the concordance names a focused test: the SRD rat's, the long centipede's and the midden rat's
     // (cases 63, 64), and the spells moved by cases 7, 9, 12, 14 to 24, 31 to 33, 35, 36, 38 to 40, 42, 44, 45, 48 to
