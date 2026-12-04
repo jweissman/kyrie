@@ -7,8 +7,7 @@
    motion. ---- */
 /* The fight page's own rules are the page's (:where(.page-frame), no weight added): a narration line of a fight's kind
    (<p class="fight">) had taken the page's height and, wide, its grid, a word to a line (test/small/line-kinds-apart). */
-.fight:where(.page-frame) { height: var(--frame-h); display: flex; flex-direction: column; padding: 0;
-  background: radial-gradient(ellipse 80% 50% at 50% 40%, rgba(255, 107, 69, .05), transparent 70%); }
+.fight:where(.page-frame) { height: var(--frame-h); display: flex; flex-direction: column; padding: 0; }
 .fight > .slot > .status { flex: none; display: flex; gap: 10px 18px; flex-wrap: wrap; align-items: center; margin: 0;
   padding: var(--safe-t) var(--safe-r) 14px var(--safe-l); font: 500 11px var(--do);
   letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
@@ -22,8 +21,10 @@
    closes still says how it is reckoned). */
 @media (max-width: 600px) { .fight > .slot > .status .standing { display: none; } }
 
-.fight > .slot > .status span:first-child::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 10px;
-  background: var(--ember); transform: rotate(45deg); box-shadow: 0 0 10px var(--ember); }
+/* The head: a sword in the words' own ink and the round in words (the owner, 4 December: no red but the Atlas's
+   indicators on rows; the ember diamond here had said nothing). */
+.fight > .slot > .status .fight-head { display: inline-flex; align-items: center; gap: 8px; }
+.fight > .slot > .status .head-glyph { width: 22px; height: 22px; margin: -4px 0; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .fight > .slot > .law { flex: none; margin: 10px var(--safe-r) 0 var(--safe-l); font: 400 14px/1.45 var(--do); color: var(--dim); }
 .fight > .slot > .law b { color: var(--dim); font-weight: 600; }
 /* The sides take what the hand of acts leaves them, and never less than a fifth of the stage: every act is in view
@@ -41,17 +42,17 @@
 .fight .side::before { font: 500 10.5px/1 var(--do); letter-spacing: .22em; text-transform: uppercase; color: var(--dim);
   margin-bottom: 2px; }
 .fight .side.ours::before { content: 'The company'; }
-/* Words, in the ink of the company's (the colour grammar; OR-1832): the danger is the fight's diamond's to say. */
+/* Words, in the ink of the company's (the colour grammar; OR-1832): the danger is the standing's words to say. */
 .fight .side.foes::before { content: 'Against you'; }
 /* Each fighter: a card, the name and what is left, the bar, what they are and are under, a foe's intent. */
 .fight .fighter { position: relative; margin: 0; padding: 12px 14px 12px; background: var(--raised); border: 1px solid var(--edge);
   transition: border-color var(--quick), box-shadow var(--settle) var(--ease); }
-.fight .foes .fighter { border-color: rgba(255, 107, 69, .28); background: linear-gradient(270deg, rgba(255, 107, 69, .06), transparent 70%), var(--raised); }
+.fight .foes .fighter { border-color: var(--edge); background: var(--raised); }
 /* Whose turn it is: the card's own edge lit, and a soft glow; no second ring round it (the owner, 12 November: "weird
    borders around combatants"). */
 /* Down: the name struck through and its words dimmed, the face grey; never the card made see-through (OR-115). */
 .fight .fighter.down :is(.n, .tags, .of) { color: var(--dim); }
-.fight .fighter.down .n b { text-decoration: line-through; text-decoration-color: var(--ember); }
+.fight .fighter.down .n b { text-decoration: line-through; text-decoration-color: var(--dim); }
 .fight .fighter .n { display: flex; align-items: baseline; gap: 8px; font: 500 16px/1.25 var(--do); margin: 0 0 8px; }
 .fight .fighter .n b { font-weight: 500; flex: 1; min-width: 0; }
 .fight .fighter .of { font: 400 12.5px var(--do); color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -59,7 +60,7 @@
 @keyframes took { from { opacity: 0; transform: translateY(-6px); } 20% { opacity: 1; transform: none; } }
 .fight .fighter .hp { display: block; height: 4px; background: rgba(236, 230, 217, .08); overflow: hidden; }
 .fight .fighter .hp i { display: block; height: 100%; background: var(--life); transition: width var(--settle) var(--ease); }
-.fight .foes .fighter .hp i { background: var(--ember); }
+.fight .foes .fighter .hp i { background: var(--dim); }
 /* A foe's card no taller than it needs (OR-115, the owner's play of 18 November: the foes' cards too tall): closer set,
    its intent under what it is with no rule between. */
 .fight .foes .fighter { padding-top: 9px; padding-bottom: 9px; }
@@ -313,13 +314,13 @@
 
 /* ---- A fight's state at a glance (OR-1133, the third design review: "combat UIs should communicate game state in
    under two seconds"): who is hurt and how badly, whose turn it is, and what they can do, each read from the frame
-   before anything is read closely. Within the colour grammar (no new hue: the bars keep their green and ember, words
+   before anything is read closely. Within the colour grammar (no new hue: the company's bars green, a foe's neutral, words
    stay neutral) and no glass: every card opaque, the hierarchy by weight, size and edge.
    - How hurt: the word ("unhurt", "badly hurt") on the name's own line at its right, in the card's ink and weight
      (unhurt quieter), and the bar under it thicker, ruled in quarters, so that the bars alone say how each stands;
    - whose turn: the acting card edged in the neutral accent and labelled "Acting" over its edge, no glow;
    - what they can do: the hand under "Hamo Holt's turn", the column's width on a phone, as every menu is. ---- */
-.fight .foes .fighter { background: var(--raised); border-color: rgba(255, 107, 69, .34); }
+.fight .foes .fighter { background: var(--raised); border-color: var(--edge); }
 .fight .fighter .n .hurt { flex: none; font: 600 13px/1.2 var(--do); color: var(--ivory); white-space: nowrap; }
 .fight .fighter .n .hurt.unhurt { font-weight: 500; color: var(--dim); }
 .fight .fighter p.of { margin: 5px 0 0; font: 400 12.5px/1.3 var(--do); color: var(--dim); }

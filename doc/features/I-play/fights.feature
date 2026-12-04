@@ -448,3 +448,8 @@ Feature: Fights that cost
     Spec: test/features/conflict/foes-by-kind.pin.test.ts
     In: Conflict › Foes by their kind
     Test: calls each of a band by its kind, and numbers them only as targets
+
+  Scenario: is a sword and the round in words, and the fight page draws no red of its own
+    Spec: test/features/conflict/fight-head.pin.test.ts
+    In: Conflict › The fight's head
+    Test: is a sword and the round in words, and the fight page draws no red of its own

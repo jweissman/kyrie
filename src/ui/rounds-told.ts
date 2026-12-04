@@ -1,3 +1,5 @@
+import { Counted } from '../counted';
+
 // A fight's exchanges as every client tells them, in one grammar (the combat study, 29 November: a log that ran the
 // rounds together, so that whose blow fell when, and what was new since the player last chose, had to be worked out):
 // in order, a round said where it begins, and what has happened since the company last acted told as new. The
@@ -24,4 +26,10 @@ export class RoundsTold {
     return 0;
   }
   static heading(round: number): string { return `Round ${round}`; }
+  // The fight's head, as every client names it (the owner's play, 4 December: "A Fight" and a red square had said
+  // nothing): a sword, and the round it is in, its number in words ("Round one").
+  static head(round: number): { emblem: string; title: string } {
+    const n = Math.max(1, round);
+    return { emblem: 'fight', title: `Round ${Counted.words[n] ?? n}` };
+  }
 }
