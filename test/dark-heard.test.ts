@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
-import { PassageModel } from '../src/ui/passage-model';
+import { PassageModel } from '../src/presentation/passage-model';
 
 // In the pitch dark who is there is heard, not seen: not their kind, nor the role their author gave them, nor what
 // they are doing (play 8's crypt read "The risen dead · Revenant" and "The knitted hound · the necromancer's

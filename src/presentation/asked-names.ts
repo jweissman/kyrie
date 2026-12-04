@@ -1,4 +1,4 @@
-import type { Names } from './known-names';
+import type { Names } from '../ui/known-names';
 
 // Names asked through, each noted with what it was: a part kept from one world to the next that words its rows by
 // the names the company knows (KeptParts.named) holds while each is still what it was (a member's own name is the

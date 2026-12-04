@@ -1,5 +1,5 @@
 import type { Entity, Module } from 'kyr-lang';
-import type { LandModel } from './land-model';
+import type { LandModel } from '../presentation/land-model';
 import type { Chart, RegionChart } from '../presentation/screen-types';
 
 // Where the company stands, as its chart is drawn from it (see ChartModel.standing): the place, the plan it is on (a

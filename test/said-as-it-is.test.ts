@@ -9,7 +9,7 @@ import { ModuleWriter, World, type Change } from 'kyr-lang';
 import { CreatureFacts } from '../src/campaign/creature-facts';
 import { CreatureStore } from '../src/creature-store';
 import { Narration, type Tidied } from '../src/presentation/narration';
-import { CombatPresenter } from '../src/ui/combat-presenter';
+import { CombatPresenter } from '../src/presentation/combat-presenter';
 import type { BattleState, CombatEvent } from '../src/model';
 import { ScreenModel } from '../src/ui/screen-model';
 

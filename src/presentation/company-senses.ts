@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { ModuleWriter, ObservationText, type Entity, type Objective, type Observation, type World } from 'kyr-lang';
-import type { PassageModel } from '../ui/passage-model';
+import type { PassageModel } from './passage-model';
 import { AimWords } from './aim-words';
 import type { CardTable } from './screen-types';
 

@@ -1,5 +1,5 @@
 import { ModuleLine } from 'kyr-lang';
-import { Carriers } from '../ui/carriers';
+import { Carriers } from './carriers';
 import type { Campaign } from '../campaign/campaign';
 import { type Call, type Module, type Objective, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 import { Undertakings } from './undertakings';

@@ -1,6 +1,6 @@
 import type { Choice, Section } from '../ui/choice-list';
 import { ChoiceTree } from '../ui/choice-tree';
-import { ChoiceIds } from '../ui/choice-ids';
+import { ChoiceIds } from '../presentation/choice-ids';
 import { SceneModel, type Scene } from '../ui/scene';
 import type { Examined, Talk } from '../ui/attention';
 import type { Frame, Request } from '../creation/protocol';

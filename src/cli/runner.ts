@@ -43,7 +43,7 @@ import { RunnerEnding } from './runner-ending';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { Obituary } from '../narrative/obituary';
 import { FightBegun } from '../presentation/fight-begun';
-import { ChoiceIds } from '../ui/choice-ids';
+import { ChoiceIds } from '../presentation/choice-ids';
 import { PlayCensus } from '../presentation/play-census'; import { FourWhys } from '../ui/four-why';
 
 // One choice as the runner offers it: its id is the command that does it, the real choice id (PlayerView), so that an

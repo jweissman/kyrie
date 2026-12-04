@@ -1,4 +1,4 @@
-import type { RegionChart, Screen } from '../presentation/screen-types';
+import type { RegionChart, Screen } from './screen-types';
 
 type Land = NonNullable<RegionChart['land']>;
 

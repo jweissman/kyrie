@@ -1,5 +1,5 @@
 import { ScreenModel } from '../ui/screen-model';
-import { LandCrossing } from '../ui/land-crossing';
+import { LandCrossing } from '../presentation/land-crossing';
 import { Itineraries } from '../ui/itinerary';
 import type { PlaySession } from '../session/play-session';
 import { Typography } from '../presentation/typography';

@@ -4,7 +4,7 @@ import type { Screen } from './screen-types';
 import type { Aspect, Sensed } from './glance-types';
 import { AtlasRead } from './atlas-read';
 import { Companions } from './companions';
-import { PassageModel } from '../ui/passage-model';
+import { PassageModel } from './passage-model';
 import { CompanySenses } from './company-senses';
 
 // What a company perceives beyond where it stands, apart from what it can do here (the owner, 11 November: perception

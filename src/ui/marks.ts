@@ -1,7 +1,7 @@
 import { FictionalTime } from '../campaign/fictional-time';
 import type { Mark } from '../presentation/glance-types';
 import { ChoiceList, type Choice, type Section } from './choice-list';
-import { Patience } from './patience';
+import { Patience } from '../presentation/patience';
 import type { Act, ExitRow, Screen, TargetRow } from '../presentation/screen-types';
 
 // What a choice risks, said on it before it is chosen, wherever it is drawn (the glance, every way, More): a way with

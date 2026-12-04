@@ -3,7 +3,7 @@ import type { PlayerSnapshot } from '../../src/presentation/player-view';
 import { FictionalTime } from '../../src/campaign/fictional-time';
 import { ObservationText } from 'kyr-lang';
 import { Passages } from '../../src/ui/passages';
-import { Patience } from '../../src/ui/patience';
+import { Patience } from '../../src/presentation/patience';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { Narrator, type Told } from '../../src/presentation/narrator';
 import { Typography } from '../../src/presentation/typography';

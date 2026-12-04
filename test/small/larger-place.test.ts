@@ -8,7 +8,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Undertakings } from '../../src/presentation/undertakings';
-import { SeenThrough } from '../../src/ui/seen-through';
+import { SeenThrough } from '../../src/presentation/seen-through';
 
 // After the town's jobs, the larger place (T24-18, review A: every notice job a small dungeon, and after each the
 // game moved on to the next notice): once two jobs are seen through, a site something known leads to is offered

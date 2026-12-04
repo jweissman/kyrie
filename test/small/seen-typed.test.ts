@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Progression } from '../../src/campaign/progression';
 import { CreatureStore } from '../../src/creature-store';
-import { SeenThrough } from '../../src/ui/seen-through';
+import { SeenThrough } from '../../src/presentation/seen-through';
 import { Promotion } from '../../src/ui/promotion';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { CombatEvent } from '../../src/model';
@@ -40,6 +40,6 @@ describe('what was seen through, typed', () => {
     const page = ['stage/glance.tsx', 'sheet.tsx'].map(f => readFileSync(join(import.meta.dir, '../../web/reader', f),
       'utf8')).join('\n');
     for (const gone of ['aimWords', 'In the journal']) { expect(page).not.toContain(gone); }
-    expect(readFileSync(join(import.meta.dir, '../../src/ui/seen-through.ts'), 'utf8')).not.toContain('.exec(');
+    expect(readFileSync(join(import.meta.dir, '../../src/presentation/seen-through.ts'), 'utf8')).not.toContain('.exec(');
   });
 });

@@ -72,7 +72,7 @@ Feature: Companions and hirelings
       only support 200 gold in purchases is not a serious adventuring economy")
     Status: open (26 Nov)
     How: acceptance: a pin where a deep run's take is left in part without the mule and brought up whole with it; the
-      carrying model (src/ui/carriers.ts) the engine's, every client alike; 27 Nov: carrying is not what holds the
+      carrying model (src/presentation/carriers.ts) the engine's, every client alike; 27 Nov: carrying is not what holds the
       take back: the five expeditions carried up all they took (OR-1520)
     When: M22-beta, World
 

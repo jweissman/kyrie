@@ -1,6 +1,6 @@
 import { type Module, type World, KeptReading, type Kept, ObservationText, type Asked } from 'kyr-lang';
 import { AskedNames } from './asked-names';
-import type { Names } from './known-names';
+import type { Names } from '../ui/known-names';
 
 type Part = Kept<unknown> & { from: string; shape: string; asked?: ReadonlyMap<string, string | undefined>;
   entities?: Asked };

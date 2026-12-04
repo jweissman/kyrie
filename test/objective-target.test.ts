@@ -4,7 +4,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
-import { Stakes } from '../src/ui/stakes';
+import { Stakes } from '../src/presentation/stakes';
 
 // An aim's target, said by its author and resolved once (the quest-intent and travel-contract review, 9 November): its
 // subject, where what it asks is done, and where a way toward it leads; an aim with none read as before, said to be a

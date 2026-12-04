@@ -1,6 +1,6 @@
 import type { ItemCatalog } from '../item-catalog';
 import { Conditions as ConditionSense } from '../ports/conditions';
-import type { Act } from '../presentation/screen-types';
+import type { Act } from './screen-types';
 
 // What a thing carried is kept for, when its use is not offered now: a salve when none of the company needs it, a
 // flask of fire outside a fight (PT-18: moss that "binds a wound better than linen" could not be used, and nothing

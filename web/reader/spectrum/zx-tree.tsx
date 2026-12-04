@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReaderApp } from '../reader-app';
 import type { Choice, Section } from '../../../src/ui/choice-list';
-import { ChoiceIds } from '../../../src/ui/choice-ids';
+import { ChoiceIds } from '../../../src/presentation/choice-ids';
 import { ZxPages } from './zx-pages';
 import type { ZxRow } from './zx-rows';
 import { Grave } from '../../../src/presentation/grave';

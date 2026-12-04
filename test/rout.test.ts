@@ -3,7 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
-import { CombatPresenter } from '../src/ui/combat-presenter';
+import { CombatPresenter } from '../src/presentation/combat-presenter';
 import type { Battle } from '../src/battle';
 
 class Rout {

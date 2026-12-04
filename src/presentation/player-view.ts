@@ -15,7 +15,7 @@ import { Masked } from './masked';
 import { Frozen } from './frozen'; import { Costs } from '../costs'; import { Chronicle } from './chronicle';
 import { CompanyKnowledge } from './company-knowledge';
 import { CompanyMap } from './company-map'; import { Undertakings } from './undertakings';
-import { ChoiceIds } from '../ui/choice-ids';
+import { ChoiceIds } from './choice-ids';
 import { PlayerFrame, type FrameRows } from './player-frame';
 import { PlayerRevision, type SessionHolder } from './player-revision';
 import { Presence } from './presence';

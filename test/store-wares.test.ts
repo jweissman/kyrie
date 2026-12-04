@@ -5,7 +5,7 @@ import { RunnerOffer } from '../src/cli/runner-offer';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
-import { Carriers } from '../src/ui/carriers';
+import { Carriers } from '../src/presentation/carriers';
 import { Runner, type Said } from '../src/cli/runner';
 
 // The general store at Porthalen (cold play 4, CL-50): its wares had been folded under Marjory Ashby's talk, so that

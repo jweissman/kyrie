@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../../src/session/play-session';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { ScreenModel } from '../../src/ui/screen-model';
-import { PassageModel } from '../../src/ui/passage-model';
+import { PassageModel } from '../../src/presentation/passage-model';
 import { ObservationText, ModuleWriter, WorldReads, type Change } from 'kyr-lang';
 import type { Campaign } from '../../src/campaign/campaign';
 

@@ -8,7 +8,7 @@ import type { PlaySession } from '../src/session/play-session';
 import { Draw } from '../src/autoplay/draw';
 import { Narrator } from '../src/presentation/narrator';
 import { LedUnchosen } from '../src/presentation/led-unchosen';
-import { Engagement } from '../src/ui/engagement';
+import { Engagement } from '../src/presentation/engagement';
 import { AsMeant } from '../test/support/as-meant';
 import { GoldenWalk } from '../test/support/golden-walk';
 import { ContinuityCensus } from './continuity-census';

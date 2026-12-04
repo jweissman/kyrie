@@ -6,7 +6,7 @@ import type { BattleState, CombatEvent } from '../model';
 import { ItemCatalog } from '../item-catalog';
 import { ItemNames } from 'kyr-lang';
 import { Counted } from '../counted';
-import { Words } from '../presentation/words';
+import { Words } from './words';
 import { DefenseTelling } from './defense-telling';
 
 export class CombatPresenter {

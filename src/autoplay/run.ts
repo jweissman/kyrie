@@ -19,7 +19,7 @@ import { ScreenModel } from '../ui/screen-model';
 import { Doable } from '../presentation/doable';
 import { DoableJourneys } from '../presentation/doable-journeys';
 import { Engaged } from '../presentation/engaged';
-import { Patience } from '../ui/patience';
+import { Patience } from '../presentation/patience';
 import { Narrator } from '../presentation/narrator';
 import { ChoiceList, type Choice } from '../ui/choice-list';
 import type { Aspect } from '../presentation/glance-types';

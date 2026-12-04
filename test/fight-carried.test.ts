@@ -5,7 +5,7 @@ import { Battle } from '../src/battle';
 import { CombatModel } from '../src/ui/combat-model';
 import { ChoiceList } from '../src/ui/choice-list';
 import { ItemCatalog } from '../src/item-catalog';
-import { ItemUses } from '../src/ui/item-uses';
+import { ItemUses } from '../src/presentation/item-uses';
 
 // What the company carries to use up can be used in a fight (the play-structure investigation's PT-07: a fight offered
 // no use of a carried thing, though the foe was vulnerable to fire and the pack held alchemist's fire): a flask of fire

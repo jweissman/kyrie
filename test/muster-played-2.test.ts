@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Patience } from '../src/ui/patience';
+import { Patience } from '../src/presentation/patience';
 import { start, steps, ford, toEagle, toForum, interview, homeFromForum, homeNoRope, ended } from './muster-walks';
 
 // The Long Muster's Road, played from the Ford by its labels: no position and no fact is staged; only the clock

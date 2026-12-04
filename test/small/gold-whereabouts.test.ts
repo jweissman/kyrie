@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { Stakes } from '../../src/ui/stakes';
+import { Stakes } from '../../src/presentation/stakes';
 import { Outmatched } from '../../src/presentation/outmatched';
 import { CompanyLight } from '../../src/presentation/company-light';
 import { CompanyRecall } from '../../src/presentation/company-recall';

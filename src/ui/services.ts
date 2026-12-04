@@ -3,7 +3,7 @@ import { type Entity, Spatial, type World, EntityIndex } from 'kyr-lang';
 import { TradeModel, type Counter } from './trade-model';
 import type { Screen } from '../presentation/screen-types';
 import type { Names } from './known-names';
-import { KeptParts } from './kept-parts';
+import { KeptParts } from '../presentation/kept-parts';
 import type { ItemCatalog } from '../item-catalog';
 
 // Where in the settlement the company is in it can find what it needs (Mission 18, the owner's fifth priority:

@@ -11,7 +11,7 @@ import { PlayerRevision } from '../../src/presentation/player-revision';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ChoiceGrouping } from '../../src/ui/choice-grouping';
 import { Itineraries } from '../../src/ui/itinerary';
-import { KeptParts } from '../../src/ui/kept-parts';
+import { KeptParts } from '../../src/presentation/kept-parts';
 import { Quarters } from '../../src/ui/quarters';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { ScreenPrices } from '../../src/ui/screen-prices';

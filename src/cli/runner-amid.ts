@@ -1,7 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from '../presentation/screen-types';
 import { Undertakings } from '../presentation/undertakings';
-import { Stakes } from '../ui/stakes';
+import { Stakes } from '../presentation/stakes';
 import { EntityIndex, Spatial } from 'kyr-lang';
 
 // Whether the company stands in, or at the door of, the site its followed aim is about: what the aim names, or where

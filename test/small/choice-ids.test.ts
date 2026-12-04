@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { ChoiceGrouping } from '../../src/ui/choice-grouping';
-import { ChoiceIds } from '../../src/ui/choice-ids';
+import { ChoiceIds } from '../../src/presentation/choice-ids';
 import type { Act } from '../../src/presentation/screen-types';
 import { MenuModel } from '../../src/frame/menu-model';
 

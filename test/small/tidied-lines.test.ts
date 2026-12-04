@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Narration, type Tidied } from '../../src/presentation/narration';
 import { LineMoments } from '../../src/presentation/line-moments';
-import { CombatPresenter } from '../../src/ui/combat-presenter';
+import { CombatPresenter } from '../../src/presentation/combat-presenter';
 import type { BattleState, CombatEvent } from '../../src/model';
 
 // An act's lines are tidied as they were made, each with what it is and what it gained from its event (OR-5203): two

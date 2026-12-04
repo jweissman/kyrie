@@ -14,7 +14,7 @@ import type { BattleState, CombatEvent, Fighter } from '../model';
 import { type ArenaAbility, ItemNames } from 'kyr-lang';
 import { CombatChoices } from './combat-choices';
 import { Unusable } from './unusable';
-import { CombatPresenter } from './combat-presenter';
+import { CombatPresenter } from '../presentation/combat-presenter';
 import { CombatTelling } from './combat-telling';
 import { Tactics } from '../tactics';
 import { Positions } from '../rules/positions';

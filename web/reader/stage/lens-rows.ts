@@ -1,7 +1,7 @@
 import type { Lens, LensAct, Lensed, Promoted } from '../../../src/presentation/glance-types';
 import type { ReaderApp } from '../reader-app';
 import type { Choice } from '../../../src/ui/choice-list';
-import { ChoiceIds } from '../../../src/ui/choice-ids';
+import { ChoiceIds } from '../../../src/presentation/choice-ids';
 import type { Screen } from '../../../src/presentation/screen-types';
 import type { QuarterRow } from '../../../src/ui/quarters';
 import { LensFocus, type Part } from './lens-focus';

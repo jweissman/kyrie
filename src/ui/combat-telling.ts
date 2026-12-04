@@ -1,8 +1,8 @@
 import { Content } from '../content';
 import { BlowWeight } from '../blows/blow-weight';
 import { Conditions as ConditionSense } from '../ports/conditions';
-import { CombatPresenter } from './combat-presenter';
-import { DefenseTelling } from './defense-telling';
+import { CombatPresenter } from '../presentation/combat-presenter';
+import { DefenseTelling } from '../presentation/defense-telling';
 import { Barks } from '../narrative/barks';
 import type { BattleState, CombatEvent, Fighter } from '../model';
 import { ItemCatalog } from '../item-catalog';

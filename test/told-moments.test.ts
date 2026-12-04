@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Moments } from '../web/reader/stage/moments';
 import { LineMoments } from '../src/presentation/line-moments';
-import { CombatPresenter } from '../src/ui/combat-presenter';
+import { CombatPresenter } from '../src/presentation/combat-presenter';
 import type { BattleState, CombatEvent } from '../src/model';
 
 // Moments the page sets apart from the run of what happened (Mission 16's brief: vary the rhythm and intensity for

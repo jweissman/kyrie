@@ -4,7 +4,7 @@ import { Undertakings } from '../src/presentation/undertakings';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Itineraries } from '../src/ui/itinerary';
 import { Narrator } from '../src/presentation/narrator';
-import { Stakes } from '../src/ui/stakes';
+import { Stakes } from '../src/presentation/stakes';
 import { EntityIndex, Spatial } from 'kyr-lang';
 
 // Every origin's premise is pursuable from the first page (the blind playtest, 13 November: BP-05). "A dead man's

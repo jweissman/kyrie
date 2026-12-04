@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import voiced from '../../data/voice/conditions.json';
 import { Canon } from '../../src/canon/canon';
-import { CombatPresenter } from '../../src/ui/combat-presenter';
+import { CombatPresenter } from '../../src/presentation/combat-presenter';
 import { ClauseLoad } from '../../src/presentation/clause-load';
 
 // A condition's beginning and ending told as what happens, never as the mechanic's name and duration (the cold

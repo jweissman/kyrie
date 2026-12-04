@@ -4,7 +4,7 @@ import { RunnerOffer } from '../../src/cli/runner-offer';
 import { Attest } from '../../src/presentation/attest';
 import { Indicator } from '../../src/presentation/indicator';
 import { Undertakings } from '../../src/presentation/undertakings';
-import { Stakes } from '../../src/ui/stakes';
+import { Stakes } from '../../src/presentation/stakes';
 import { StockOpenings } from '../../src/world/stock-openings';
 import type { Aspect } from '../../src/presentation/glance-types';
 import { type Objective, type Predicate, ModuleWriter } from 'kyr-lang';

@@ -1,5 +1,5 @@
 import { ActionSchemas } from '../campaign/action-schemas';
-import { Stakes } from '../ui/stakes';
+import { Stakes } from '../presentation/stakes';
 import { PlaySession } from '../session/play-session';
 import { ItemCatalog } from '../item-catalog';
 import { Canon } from '../canon/canon';

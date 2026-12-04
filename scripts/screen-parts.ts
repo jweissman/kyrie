@@ -26,7 +26,7 @@ import { Glance } from '../src/presentation/glance';
 import { Narrator } from '../src/presentation/narrator';
 import { MenuTree } from '../src/frame/menu-tree';
 import { ScreenModel } from '../src/ui/screen-model';
-import { KeptParts } from '../src/ui/kept-parts';
+import { KeptParts } from '../src/presentation/kept-parts';
 
 type Fn = (...a: unknown[]) => unknown;
 interface Count { n: number; ms: number }

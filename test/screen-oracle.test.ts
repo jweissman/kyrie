@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
 import { PlayerRevision } from '../src/presentation/player-revision';
-import { KeptParts } from '../src/ui/kept-parts';
+import { KeptParts } from '../src/presentation/kept-parts';
 import { Outcome } from '../src/presentation/outcome';
 import { WorldMemo } from 'kyr-lang';
 import { CharacterSheets } from '../src/presentation/character-sheet';

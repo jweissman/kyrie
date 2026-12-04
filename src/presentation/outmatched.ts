@@ -4,7 +4,7 @@ import { type Call, type Objective, type Predicate, World, EntityIndex, ModuleWr
   ObservationText } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import type { Screen } from './screen-types';
-import { Stakes } from '../ui/stakes';
+import { Stakes } from './stakes';
 import { Companions } from './companions';
 import { DangerSense } from './danger-sense';
 import { CompanyRecall } from './company-recall';

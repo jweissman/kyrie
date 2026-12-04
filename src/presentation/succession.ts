@@ -7,7 +7,7 @@ import { PlayerView } from './player-view'; import { PlayerFrame } from './playe
 import { Sentences } from './sentences';
 import type { Told } from './narrator';
 import { Undertakings } from './undertakings';
-import { SeenThrough } from '../ui/seen-through';
+import { SeenThrough } from './seen-through';
 import { CompanyRecall } from './company-recall';
 
 // What pulls once an aim followed is seen through (M21's playability list, PL-06; the lead's ruling, 13 November:

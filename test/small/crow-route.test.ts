@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Itineraries } from '../../src/ui/itinerary';
-import { LandModel } from '../../src/ui/land-model';
+import { LandModel } from '../../src/presentation/land-model';
 import { JourneyCourse } from '../../web/reader/journey-course';
 
 // Each probe on the kernel and the packages it reads (OR-407).

@@ -2,7 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
 import { type Entity, type Objective, type Operator, EntityIndex, Spatial, ObservationText } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
-import { Stakes } from '../ui/stakes';
+import { Stakes } from './stakes';
 import { FictionalTime } from '../campaign/fictional-time';
 import { AimWords } from './aim-words'; import { SiteOutsides } from './site-outsides';
 import type { Promoted } from './glance-types';

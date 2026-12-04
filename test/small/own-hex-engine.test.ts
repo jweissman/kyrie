@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { LandCrossing } from '../../src/ui/land-crossing';
+import { LandCrossing } from '../../src/presentation/land-crossing';
 import { Itineraries } from '../../src/ui/itinerary';
 import { Serve } from '../../src/cli/serve';
 import { MapView } from '../../web/reader/map-view';

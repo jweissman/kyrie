@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Content } from '../../src/content';
 import { Effects } from '../../src/effects';
 import { Expressions } from '../../src/rules/expressions';
-import { CombatPresenter } from '../../src/ui/combat-presenter';
+import { CombatPresenter } from '../../src/presentation/combat-presenter';
 import type { CombatEvent, Fighter } from '../../src/model';
 
 // A foe brought to nothing is dead, as the telling says it falls (CO-05: "5 was all it had left", then "The cold below

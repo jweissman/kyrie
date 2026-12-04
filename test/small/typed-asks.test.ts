@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { WorldConstructs, type Operator } from 'kyr-lang';
-import { ChoiceIds } from '../../src/ui/choice-ids';
+import { ChoiceIds } from '../../src/presentation/choice-ids';
 import { Lessons } from '../../src/ui/lessons';
 
 // What a row is, said by the engine as a field of it, never read back out of its id or its words (OR-5201): a

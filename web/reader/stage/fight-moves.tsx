@@ -1,6 +1,6 @@
 import { useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import type { Choice, Section } from '../../../src/ui/choice-list';
-import { ChoiceIds } from '../../../src/ui/choice-ids';
+import { ChoiceIds } from '../../../src/presentation/choice-ids';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';

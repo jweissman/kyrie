@@ -2,7 +2,7 @@ import { AuthoredLand } from '../world/authored-land';
 import { Vantage } from '../world/vantage';
 import { LandModel } from './land-model';
 import type { Entity, Module } from 'kyr-lang';
-import type { ExitRow, PlaceRef } from '../presentation/screen-types';
+import type { ExitRow, PlaceRef } from './screen-types';
 
 // Which way a step across the open country goes (see RegionTracts): north-east into the next stretch, as the land is
 // set out in hexes, every other row half a hex to the east. Six stretches about one were all "among the trees of

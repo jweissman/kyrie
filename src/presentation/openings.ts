@@ -1,7 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import { ObservationText, type Entity, ModuleWriter } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
-import { KeptParts } from '../ui/kept-parts';
+import { KeptParts } from './kept-parts';
 
 // What a skill would open that the company has come to and cannot do now: a way it has stood at the end of that
 // wants it (the gauge shaft, climbing or a rope), and a change to something it has seen that wants it (the spade-cuts

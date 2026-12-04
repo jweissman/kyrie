@@ -1,5 +1,5 @@
 import type { Act } from '../presentation/screen-types';
-import { ChoiceIds } from './choice-ids';
+import { ChoiceIds } from '../presentation/choice-ids';
 import type { World } from 'kyr-lang';
 
 // Someone who has heard a good deal is asked once, for news (the owner, 15 November: "I shouldn't open a topic to

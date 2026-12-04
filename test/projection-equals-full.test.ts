@@ -6,7 +6,7 @@ import { Nearby } from '../src/campaign/nearby';
 import { Anchoring } from '../src/campaign/anchoring';
 import { Tiny } from './support/tiny';
 import { Twins } from './support/twins';
-import { KeptParts } from '../src/ui/kept-parts';
+import { KeptParts } from '../src/presentation/kept-parts';
 import { Openings } from '../src/presentation/openings';
 
 // What is kept from one world to the next (OR-91: the offered actions, the ways, what is told, each kept while nothing

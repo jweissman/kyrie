@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { CombatPresenter } from '../src/ui/combat-presenter';
+import { CombatPresenter } from '../src/presentation/combat-presenter';
 import { Content } from '../src/content';
 import type { CombatEvent } from '../src/model';
 

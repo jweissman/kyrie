@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { CombatPresenter } from '../../src/ui/combat-presenter';
+import { CombatPresenter } from '../../src/presentation/combat-presenter';
 import type { CombatEvent } from '../../src/model';
 
 // What a company member gains is said as the thing it is (S3-0's mage run, step 48, GR-10: "Ilse gains 1 Lantern"

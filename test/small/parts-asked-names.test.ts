@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'bun:test';
 // The campaign's tick first: Kyr's entry, loaded first, meets the language's inner cycle half-made (OR-542).
 import '../../src/campaign/campaign-tick';
 import { ModuleParser, ModuleWriter, ObservationText, World, WorldMemo, WorldReads, type Change } from 'kyr-lang';
-import { KeptParts } from '../../src/ui/kept-parts';
+import { KeptParts } from '../../src/presentation/kept-parts';
 
 // A part of the page is kept by the names it asks of things, not by what naming them read (OR-1362, AskedEntities):
 // who someone is now turns on their roles, which read where everyone is (and in Ombra the hour), and a part that read

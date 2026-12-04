@@ -8,7 +8,7 @@ import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import { SiteOutsides } from './site-outsides';
 import { Itineraries } from '../ui/itinerary';
 import { Undertakings } from './undertakings';
-import { Stakes } from '../ui/stakes';
+import { Stakes } from './stakes';
 import { CompanyLight } from './company-light';
 import { AimLeading, type AimLead } from './aim-lead';
 import type { Promoted } from './glance-types';

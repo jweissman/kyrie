@@ -247,7 +247,7 @@
    "world": 2,
    "facts": 3
   },
-  "src/ui/carriers.ts": {
+  "src/presentation/carriers.ts": {
    "facts": 10,
    "creatures": 1
   },
@@ -262,7 +262,7 @@
   "src/ui/depth.ts": {
    "facts": 2
   },
-  "src/ui/engagement.ts": {
+  "src/presentation/engagement.ts": {
    "world": 1,
    "facts": 2
   },
@@ -291,14 +291,14 @@
    "facts": 1,
    "rules": 1
   },
-  "src/ui/passage-model.ts": {
+  "src/presentation/passage-model.ts": {
    "facts": 17,
    "rules": 3
   },
   "src/ui/passages.ts": {
    "facts": 3
   },
-  "src/ui/patience.ts": {
+  "src/presentation/patience.ts": {
    "world": 1,
    "facts": 15
   },
@@ -335,7 +335,7 @@
   "src/ui/skies.ts": {
    "facts": 2
   },
-  "src/ui/stakes.ts": {
+  "src/presentation/stakes.ts": {
    "world": 2,
    "facts": 4
   },

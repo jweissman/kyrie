@@ -1,6 +1,6 @@
 import { EntityIndex, ModuleWriter, type World } from 'kyr-lang';
 import type { Campaign } from '../campaign/campaign';
-import { KeptParts } from './kept-parts';
+import { KeptParts } from '../presentation/kept-parts';
 
 // What the screen's rows are priced at (ScreenModel's), each map kept while no read it rests on is written.
 export class ScreenPrices {

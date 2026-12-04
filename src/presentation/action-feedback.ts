@@ -5,7 +5,7 @@ import { Sentences } from './sentences';
 import { BandNames } from '../narrative/band-names';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { PlayerView, type PlayerSnapshot } from './player-view';
-import { CombatPresenter } from '../ui/combat-presenter';
+import { CombatPresenter } from './combat-presenter';
 import { CombatProjection } from '../combat-projection';
 import { Fought } from './fought';
 import { Outmatched } from './outmatched';

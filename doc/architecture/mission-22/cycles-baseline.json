@@ -87,7 +87,7 @@
   "src/ui/combat-model.ts -> src/presentation/danger-sense",
   "src/ui/combat-model.ts -> src/presentation/mechanics-text",
   "src/ui/combat-model.ts -> src/presentation/narration",
-  "src/ui/combat-presenter.ts -> src/presentation/words",
+  "src/presentation/combat-presenter.ts -> src/presentation/words",
   "src/ui/combat-telling.ts -> src/narrative/barks",
   "src/ui/itinerary.ts -> src/presentation/undertakings",
   "src/ui/itinerary.ts -> src/presentation/visited-places",

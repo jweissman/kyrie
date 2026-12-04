@@ -3,7 +3,7 @@ import { ModuleWriter, ObservationText, EntityIndex } from 'kyr-lang';
 import { FictionalTime } from '../campaign/fictional-time';
 import { PlayerFrame } from '../presentation/player-frame';
 import { Itineraries, type Leg } from '../ui/itinerary';
-import { PassageModel } from '../ui/passage-model';
+import { PassageModel } from '../presentation/passage-model';
 import { Overland } from '../ui/overland';
 import { RuleWords } from '../narrative/rule-words';
 import { ArrivalAttention, type Attention, type AttentionReason } from '../presentation/arrival-attention';

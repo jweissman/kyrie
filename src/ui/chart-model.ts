@@ -1,11 +1,11 @@
 import { AuthoredLand } from '../world/authored-land';
 import { Spatial, EntityIndex, WorldMemo, ObservationText, type Entity, type LandChart, type World } from 'kyr-lang';
 import { WaysInto } from './ways-into';
-import { KeptParts } from './kept-parts';
+import { KeptParts } from '../presentation/kept-parts';
 import { ActionTime } from '../campaign/action-time';
-import { PassageModel, type WayInfo } from './passage-model';
+import { PassageModel, type WayInfo } from '../presentation/passage-model';
 import { KnownCountry } from './known-country';
-import { LandModel, type Surveys } from './land-model';
+import { LandModel, type Surveys } from '../presentation/land-model';
 import type { Chart, RegionChart } from '../presentation/screen-types';
 import { ChartHere, type Standing } from './chart-here';
 

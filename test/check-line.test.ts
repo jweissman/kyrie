@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { CombatPresenter } from '../src/ui/combat-presenter';
+import { CombatPresenter } from '../src/presentation/combat-presenter';
 import type { BattleState, CombatEvent } from '../src/model';
 import type { ExchangeLine } from '../src/presentation/narrator';
 import { LineMoments } from '../src/presentation/line-moments';

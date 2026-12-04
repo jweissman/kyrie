@@ -4,7 +4,7 @@ import { PlaySession as Session } from '../session/play-session';
 import { DrawnWorld } from '../composition/drawn-world';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { ScreenModel } from '../ui/screen-model';
-import { LandCrossing } from '../ui/land-crossing';
+import { LandCrossing } from '../presentation/land-crossing';
 import { Itineraries } from '../ui/itinerary';
 import { Narrator, type Told } from '../presentation/narrator';
 import { ActionFeedbackView } from '../presentation/action-feedback';

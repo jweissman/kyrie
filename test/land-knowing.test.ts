@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
-import { LandModel } from '../src/ui/land-model';
+import { LandModel } from '../src/presentation/land-model';
 import { Travel } from '../src/session/travel';
 import type { Knowing as Known, RegionChart } from '../src/presentation/screen-types';
 import { HexLand } from '../web/reader/hex-land';

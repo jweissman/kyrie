@@ -1,7 +1,7 @@
 import { Spatial, type Entity, type World, EntityIndex, ObservationText } from 'kyr-lang';
 import type { Plan, Screen } from '../presentation/screen-types';
 import type { CompanyRecall } from '../presentation/company-recall';
-import { KeptParts } from './kept-parts';
+import { KeptParts } from '../presentation/kept-parts';
 
 type Cell = Plan['cells'][number];
 // What of the screen a plan is drawn from: where the company stands, the ways out it knows and its walks about the

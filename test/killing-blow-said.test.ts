@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { CombatPresenter } from '../src/ui/combat-presenter';
+import { CombatPresenter } from '../src/presentation/combat-presenter';
 import type { CombatEvent } from '../src/model';
 
 // A killing blow is told by its weight ("for 13"), and the dice line under it says what it took and why the two

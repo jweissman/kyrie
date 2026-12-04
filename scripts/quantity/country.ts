@@ -2,7 +2,7 @@ import type { Campaign } from '../../src/campaign/campaign';
 import { PlayTool } from '../../src/cli/play-tool';
 import { HexBoundary } from '../../src/hex-boundary';
 import { ModuleWriter } from 'kyr-lang';
-import { LandModel } from '../../src/ui/land-model';
+import { LandModel } from '../../src/presentation/land-model';
 import { StockOpenings } from '../../src/world/stock-openings';
 import { FirstHourBands } from '../first-hour-bands';
 import { NoviceCountry, type Country } from '../novice-country';

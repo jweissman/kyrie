@@ -5,7 +5,7 @@ import { Content } from '../src/content';
 import { Effects, type EffectContext } from '../src/effects';
 import { Expressions } from '../src/rules/expressions';
 import { Defenses } from '../src/rules/defenses';
-import { DefenseTelling } from '../src/ui/defense-telling';
+import { DefenseTelling } from '../src/presentation/defense-telling';
 import { ModifierSet } from '../src/rules/modifiers';
 import type { CombatEvent, Fighter } from '../src/model';
 

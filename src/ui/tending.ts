@@ -1,5 +1,5 @@
 import { Content } from '../content';
-import { ItemUses } from './item-uses';
+import { ItemUses } from '../presentation/item-uses';
 import type { Choice } from './choice-list';
 import type { Act, Screen } from '../presentation/screen-types';
 

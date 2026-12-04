@@ -3,7 +3,7 @@ import { AimSaid } from '../../../src/presentation/aim-said';
 import { useRef, type ReactNode } from 'react';
 import type { Glance, Lens, LensAct, Promoted } from '../../../src/presentation/glance-types';
 import type { Choice } from '../../../src/ui/choice-list';
-import { ChoiceIds } from '../../../src/ui/choice-ids';
+import { ChoiceIds } from '../../../src/presentation/choice-ids';
 import { Wares } from '../../../src/frame/wares';
 import type { SceneSubject } from '../../../src/ui/scene';
 import type { ReaderApp } from '../reader-app';

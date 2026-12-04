@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
-import { SeenThrough } from '../src/ui/seen-through';
+import { SeenThrough } from '../src/presentation/seen-through';
 import type { Campaign } from '../src/campaign/campaign';
 
 // An aim's successor may be a new verb within reach (BX-01's progression gap; OR-60): an aim seen through, with a

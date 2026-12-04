@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import type { CampaignEvent } from '../campaign/campaign-types';
-import { SeenThrough } from '../ui/seen-through';
+import { SeenThrough } from './seen-through';
 import type { Screen } from './screen-types';
 import type { PlayerSnapshot } from './player-view';
 

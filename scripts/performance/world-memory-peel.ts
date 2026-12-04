@@ -11,7 +11,7 @@ import { DeclarationParses, KeptPredicates, KeptReading, ParseCache, TemplatedPr
 import { WorldGrid } from '../../src/world/world-grid';
 import { WorldDrawings } from '../../src/world/world-drawings';
 import { Composition } from '../../src/world/compose/composition';
-import { KeptParts } from '../../src/ui/kept-parts';
+import { KeptParts } from '../../src/presentation/kept-parts';
 import { Deem } from 'deem';
 
 export interface Peeled { label: string; kb: number }

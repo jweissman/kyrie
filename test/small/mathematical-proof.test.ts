@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Checks } from '../../src/rules/checks';
-import { CombatPresenter } from '../../src/ui/combat-presenter';
+import { CombatPresenter } from '../../src/presentation/combat-presenter';
 import { LineMoments } from '../../src/presentation/line-moments';
 import { MathematicalTraces } from '../../src/world/mathematical-traces';
 

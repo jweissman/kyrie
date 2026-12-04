@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Arrivals } from '../support/arrivals';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { PlayerView } from '../../src/presentation/player-view';
-import { ChoiceIds } from '../../src/ui/choice-ids';
+import { ChoiceIds } from '../../src/presentation/choice-ids';
 import type { Campaign } from '../../src/campaign/campaign';
 
 // The rows of a few schemas alone (PlayerView.only), as a journey's leg asks for them: its way, whether the company is

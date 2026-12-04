@@ -5,7 +5,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { Undertakings } from '../src/presentation/undertakings';
-import { Carriers } from '../src/ui/carriers';
+import { Carriers } from '../src/presentation/carriers';
 
 // Selling what someone of the company has on or in hand is asked about first: a bard's only crossbow had gone at one
 // key, and a companion's armour sat on the counter with the rest (round 7).

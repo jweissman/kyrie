@@ -1,9 +1,9 @@
 import { Transitions } from 'kyr-lang';
-import { Headings } from '../ui/headings';
+import { Headings } from './headings';
 import { Promotion, type Candidate, type Kind } from '../ui/promotion';
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
-import { Patience } from '../ui/patience';
+import { Patience } from './patience';
 import { PlayerFrame } from './player-frame';
 import { Aspects } from './aspects';
 import { PileLead } from './pile-lead';
