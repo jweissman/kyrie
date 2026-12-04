@@ -12,7 +12,8 @@ for i in $(seq 1 60); do
   for f in $(git diff --name-only --diff-filter=U); do
     case $f in
       web/bundles.generated.json) git rm -f --cached "$f" ;;
-      doc/handbook/*|test/fixtures/traces/*|test/fixtures/laboratory/*)
+      doc/handbook/*|doc/architecture/capability-audit.md) git rm -f --cached "$f" ;;
+      test/fixtures/traces/*|test/fixtures/laboratory/*)
         git checkout --theirs "$f" && git add "$f" ;;
       doc/architecture/open-register.md|doc/architecture/bugs.md|doc/architecture/features.json|doc/architecture/*/current-sprint.md)
         python3 "$here/resolve-rows.py" "$f" && git add "$f" ;;

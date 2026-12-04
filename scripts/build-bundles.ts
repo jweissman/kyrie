@@ -10,3 +10,5 @@ const { PerkMap } = await import('./perk-map');
 await AtomicFile.write(PerkMap.out, `${PerkMap.markdown()}\n`);
 const { LookbookTool } = await import('../src/cli/lookbook');
 await LookbookTool.main(['--build-only']);
+const { HandbookTool } = await import('../src/cli/handbook');
+await HandbookTool.main([]);
