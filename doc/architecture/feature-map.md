@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 322 capabilities, 157 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 665 pins (633 met, 1 missing, 31 unwritten; 66 experience pins in 6 families); 1177 live rows, 374 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 322 capabilities, 157 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 668 pins (636 met, 1 missing, 31 unwritten; 66 experience pins in 6 families); 1177 live rows, 374 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1915,6 +1915,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-7492 P3: Several simple strategies walking the world as headless runners, realised as views one can watch…
   - requirement OR-7493 P1: The readiness meter measures as objectively as it can: the owner's fun verdict weighs little or…
 - **The oracle: what is seen, for a developer** · represented · 4 met · 0 wanted · 0 defects
+  - ✓ Back returns to the page it came from: walks the hammer, the ball and Back, each Back landing on the page before, never one unseen
+  - ✓ from the game's page, the ball goes back to the game's page
+  - ✓ in the browser, the ball keeps where it was opened from and its Back goes there
   - ✓ is within two presses of every page, the title, a life's making and play, in the page's two clients
   - ✓ names the seed, the life, the place and the last acts, saves a record that replays to the same digests, 
   - ✓ is the engine's report: the seed, the commit, the place and the last act's command and timings
