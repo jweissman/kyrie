@@ -3,10 +3,8 @@
 # lockfile. Publishing needs Pages enabled for this repository with GitHub Actions as its source (Settings > Pages),
 # which a private repository can only have on a paid plan. See doc/architecture/pages.md.
 # Deployed only once CI has passed on the push to main (the whole suite is its gate), never ahead of it.
-# Two channels in one site (the owner, 4 December: no release unless beta's readiness reads 80 and the smoke passes):
-# /next/ is main, every deploy; the root is the commit the `release` tag names, moved by the promote job only when the
-# readiness the tree holds reads at least 80 and both smokes pass. Until it does, the root stays where it was. The two
-# keep their games apart (web/reader/channel.ts). See doc/architecture/pages.md.
+# One site, main at its root (the owner, 6 December: the only playtester always sees the latest; a second channel
+# returns only once a readiness gate has passed and a release is worth freezing). See doc/architecture/pages.md.
 name: Pages
 on:
   workflow_run: { workflows: [CI], types: [completed], branches: [main] }
@@ -32,32 +30,8 @@ jobs:
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile && bun test test/play-session.test.ts test/save-codec.test.ts test/frontier.test.ts && bun run web:build
         working-directory: kyrie
-      # The release: the commit the `release` tag names, built as it was (its own lockfile); main's own build where the
-      # tag names this commit, or where there is no tag yet.
-      - id: release
-        working-directory: kyrie
-        run: |
-          sha=$(git ls-remote origin refs/tags/release | cut -f1)
-          echo "sha=${sha}" >> "$GITHUB_OUTPUT"
-          echo "the release: ${sha:-none yet}; main: $(git rev-parse HEAD)"
-      - if: steps.release.outputs.sha != '' && steps.release.outputs.sha != github.event.workflow_run.head_sha && steps.release.outputs.sha != github.sha
-        uses: actions/checkout@v4
-        with:
-          path: release
-          ref: ${{ steps.release.outputs.sha }}
-          sparse-checkout: |
-            /*
-            !/assets/
-          sparse-checkout-cone-mode: false
-      - name: The site, the release at its root and main under next/
-        run: |
-          if [ -d release ]; then
-            (cd release && bun install --frozen-lockfile && bun run web:build)
-            mv release/out/site site
-          else
-            cp -r kyrie/out/site site
-          fi
-          rm -rf site/next && cp -r kyrie/out/site site/next
+      - name: The site
+        run: cp -r kyrie/out/site site
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
   deploy:
@@ -93,32 +67,5 @@ jobs:
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile && bunx playwright-core install --with-deps chromium
         working-directory: kyrie
-      - run: bun scripts/health-smoke.ts "${{ needs.deploy.outputs.page_url }}next/health.html"
-        working-directory: kyrie
       - run: bun scripts/health-smoke.ts "${{ needs.deploy.outputs.page_url }}health.html"
         working-directory: kyrie
-  # The release's gate: main's commit becomes the release only where the readiness its tree holds reads at least 80
-  # (scripts/health/page.ts --gate) and both smokes passed; then Pages runs again to publish it at the root.
-  promote:
-    needs: smoke
-    if: github.event_name == 'workflow_run'
-    runs-on: ubuntu-latest
-    permissions: { contents: write, actions: write }
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: kyrie
-          ref: "${{ github.event.workflow_run.head_sha }}"
-          sparse-checkout: |
-            /*
-            !/assets/
-          sparse-checkout-cone-mode: false
-      - uses: oven-sh/setup-bun@v2
-        with: { bun-version: 1.4.3 }
-      - working-directory: kyrie
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: |
-          if ! bun --config=/dev/null scripts/health/page.ts --gate 80; then exit 0; fi
-          [ "$(git ls-remote origin refs/tags/release | cut -f1)" = "$(git rev-parse HEAD)" ] && exit 0
-          git tag -f release HEAD && git push -f origin refs/tags/release
-          gh workflow run Pages --ref main

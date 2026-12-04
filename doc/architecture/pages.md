@@ -16,22 +16,16 @@ Until 2026-10-22 every run failed at `bun install`: the `languages` package was 
 tests the workflow named no longer existed. Both are fixed, and the build was also reproduced from fresh clones of
 all three repositories. The first successful deploy was of 7c83327.
 
-## Two channels: the release and next
+## One site, main at its root
 
-The owner, 4 December: nothing is released unless beta's readiness reads at least 80 and the smoke passes, so that a
-red main or a page broken for a day never reaches the player. One site holds two channels:
+The owner, 6 December: the only playtester should always see the latest, so the site is main at every deploy, at its
+root. The two-channel arrangement of 4 December (a `release` tag at the root, moved only when readiness read 80, and
+/next/ following main) is retired: the gate had never passed, the root sat on an old build, and two copies at one URL
+doubled the build and confused. Readiness is reported per gate (scripts/health/page.ts), not used to hold the deploy.
+A second channel returns only once a gate has passed and a release is worth freezing. web/reader/channel.ts stays, a
+no-op at the root, keeping a /next/ game's saves apart should that channel return.
 
-- **The root** is the release: the commit the `release` tag names, built as it was. Without a tag it is main, as before.
-- **/next/** is main at every deploy, for the lead, the builders and cold play.
-- **The promote job** runs after both smokes pass. It reads the readiness the tree holds (`bun scripts/health/page.ts
-  --gate 80`, from doc/architecture/health.json, written nightly). Where the gate passes, it moves `release` to the
-  commit and runs Pages again, which publishes it at the root. Where it does not, the root stays.
-- **Saves are kept apart** (web/reader/channel.ts): under /next/ every name the page keeps in the browser carries
-  `.next`, since there is no save-compatibility promise between versions. The parse cache is shared, keyed by what it
-  parsed.
-
-To hold the root at a release, tag it: `git tag release <sha> && git push origin refs/tags/release`. To release by
-hand, move the tag the same way and run Pages (`gh workflow run Pages --ref main`).
+After each deploy the smoke job opens /health.html in Chromium and reads its verdict (scripts/health-smoke.ts).
 
 ## Checked on the published site
 
