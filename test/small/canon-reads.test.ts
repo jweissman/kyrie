@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { CanonReads } from '../../scripts/canon-reads';
-import { Ratchets } from '../../scripts/ratchets';
+import { Ratchets } from '../../scripts/ratchet-ledger';
 
 // The runtime and the player reach for Canon directly (platform-separation.md, the root blocker): each layer's reads
 // of each of its members may only fall, each moved to the owner it is classed for, and a fall is written back

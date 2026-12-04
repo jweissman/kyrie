@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { CanonPorts } from '../../scripts/canon-ports';
-import { Ratchets } from '../../scripts/ratchets';
+import { Ratchets } from '../../scripts/ratchet-ledger';
 
 // The generic layers reach for the Westernesse canon where they should be given a domain (platform separation's stage
 // 3, doc/architecture/mission-22-beta/canon-ports.md): each port's reads may only fall, a fall written back

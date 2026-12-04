@@ -6,7 +6,7 @@
 //   bun scripts/canon-reads.ts [--write]
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
-import { Ratchets } from './ratchets';
+import { Ratchets } from './ratchet-ledger';
 
 type Layer = 'runtime' | 'player' | 'client' | 'tools';
 export class CanonReads {

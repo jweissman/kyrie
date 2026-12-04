@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Ratchets } from '../../scripts/ratchets';
+import { Ratchets } from '../../scripts/ratchet-ledger';
 import kept from '../../ratchets.json';
 
 // A spec file with no time kept (test/timings.json) is in the push lane whatever it costs (scripts/test-lane.ts), and

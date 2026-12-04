@@ -110,12 +110,15 @@ export class MissionExit {
       .map(f => `${dir}/${f}`).sort();
   }
   static platform(): Condition {
-    const edges = this.count('doc/architecture/mission-22/layers-baseline.json', 'edges');
+    const ledger = this.json('ratchets.json');
+    const entries = Object.entries(ledger ?? {}).filter(([key]) => key.startsWith('layers.'));
+    const edges = entries.length
+      ? entries.reduce((sum, [, entry]) => sum + (entry as { value: number }).value, 0) : NaN;
     const tethys = 'test/small/boundary-tethys.test.ts', allot = 'test/small/boundary-allotment.test.ts';
     return { n: 6, name: 'Portable platform', implemented: this.has(tethys), proved: this.has(tethys) && edges >= 0,
       cold: null, human: null, evidence: [`a non-Westernesse scenario: ${[tethys, allot].filter(f => this.has(f))
         .join(', ')} (the Tethys expedition without Imbar; the allotment society on the platform alone)`,
-      `the debt enumerated: ${edges} wrong-way layer edges (doc/architecture/mission-22/layers-baseline.json; the `
+      `the debt enumerated: ${edges} wrong-way layer edges (ratchets.json; the `
         + 'target 0, unmet while any is left)'] };
   }
   static acceptance(today: string): Condition {

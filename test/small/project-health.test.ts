@@ -134,6 +134,11 @@ describe('project health calculation', () => {
     expect(() => HealthRead.ratchets([target, { ...target, id: 'b', name: 'Second' }]))
       .toThrow('Duplicate zero-target ratchet');
   });
+  it('counts ledger edge families and refuses a missing or invalid family', () => {
+    expect(HealthRead.sumPrefix({ 'layers.first': { value: 1 }, 'layers.gone': { value: 0 } }, 'layers')).toBe(1);
+    expect(() => HealthRead.sumPrefix({}, 'layers')).toThrow();
+    expect(() => HealthRead.sumPrefix({ 'layers.bad': { value: -1 } }, 'layers')).toThrow();
+  });
   it('explains expired rounds, a P1 leaving grace, and a rising ratchet', () => {
     const before = input(), after = input();
     before.date = '2026-11-26';

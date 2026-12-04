@@ -9,7 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { Layers } from './layers';
-import { Ratchets } from './ratchets';
+import { Ratchets } from './ratchet-ledger';
 
 export type Port = 'rule constants' | 'resolution' | 'character ontology' | 'fantasy rules' | 'unclassified';
 export class CanonPorts {

@@ -3,6 +3,8 @@ import { QuantityMeasures } from '../quantity/measures';
 import { Nightly } from './nightly';
 import { Recorded } from './recorded';
 import { StatsReadings, type StatGroup, type StatLine } from './readings';
+import { Layers } from '../layers';
+import { Cycles } from '../cycles';
 
 // The counts the instruments last recorded besides the times: the suite's specs by tier and their kept costs
 // (test/timings.json, the lanes, the canary, the quarantine) and CI's minutes; the world gate's ratchets and its last
@@ -72,8 +74,8 @@ export class StatsCounts {
   // The architecture's counts, each from the baseline its lint or census keeps.
   static architecture(): StatGroup {
     const lines: StatLine[] = [
-      this.listed('Wrong-way layer edges', 'doc/architecture/mission-22/layers-baseline.json', 'edges', 'kinds'),
-      this.listed('Edges in folder cycles', 'doc/architecture/mission-22/cycles-baseline.json', 'edges'),
+      this.edges('Wrong-way layer edges', 'layers'),
+      this.edges('Edges in folder cycles', 'cycles'),
       this.ledger('Canon reads outside the setting', 'canon-reads'),
       this.ledger('  by the port each should come through', 'canon-ports'),
       this.listed('Focus parity divergences', 'doc/architecture/mission-22-beta/focus-parity-baseline.json', 'apart'),
@@ -106,6 +108,14 @@ export class StatsCounts {
       .map(([key, entry]) => [key.slice(prefix.length + 1), entry.value]));
     return { label, value: Object.values(by).reduce((sum, value) => sum + value, 0), unit: '',
       at: Recorded.day(path), source: path, note: this.parts(by, 8) };
+  }
+  private static edges(label: string, prefix: 'layers' | 'cycles'): StatLine | null {
+    const path = 'ratchets.json', rows = Recorded.json<Record<string, { value: number }>>(path);
+    if (!rows) { return null; }
+    const edges = Object.entries(rows).filter(([key, entry]) => key.startsWith(`${prefix}.`) && entry.value === 1)
+      .map(([key]) => key.slice(prefix.length + 1));
+    const kinds = prefix === 'layers' ? Layers.kinds(edges) : Cycles.kinds(edges);
+    return { label, value: edges.length, unit: '', at: Recorded.day(path), source: path, note: this.parts(kinds) };
   }
   private static parts(by: Record<string, number>, n = 3): string {
     return Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => `${k} ${v}`).join(', ');
