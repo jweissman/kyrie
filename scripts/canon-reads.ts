@@ -2,14 +2,14 @@
 // Direct reads of Canon outside the setting, by the layer that makes them and what each reads, classed by the owner it
 // is meant to have (an external analysis adopted by the lead, 24 November, platform-separation.md: the runtime and the
 // player reach for an ambient domain; each read is classified before any is moved, and the count only falls). Held by
-// test/small/canon-reads against doc/architecture/mission-22-beta/canon-reads.json.
+// test/small/canon-reads against ratchets.json.
 //   bun scripts/canon-reads.ts [--write]
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
+import { Ratchets } from './ratchets';
 
 type Layer = 'runtime' | 'player' | 'client' | 'tools';
 export class CanonReads {
-  static readonly file = 'doc/architecture/mission-22-beta/canon-reads.json';
   // What each of Canon's members is, so its readers know where it is meant to come from.
   static readonly owners: Record<string, string> = {
     traits: 'fantasy-rules', classes: 'fantasy-rules', abilities: 'fantasy-rules', conditions: 'fantasy-rules',
@@ -46,8 +46,7 @@ export class CanonReads {
     }
     console.log(Object.entries(by).map(([l, n]) => `${l} ${n}`).join(', '));
     if (args.includes('--write')) {
-      writeFileSync(this.file, `${JSON.stringify({ about: 'Direct Canon reads outside the setting, by layer and '
-        + 'member (scripts/canon-reads.ts); each may only fall (test/small/canon-reads).', counts }, null, 1)}\n`);
+      Ratchets.update(Ratchets.falling('canon-reads', counts));
     }
     return 0;
   }

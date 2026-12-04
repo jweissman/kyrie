@@ -208,5 +208,5 @@ no calling, no ancestry of the catalog's and no abilities, alternating with a We
 4. **The fantasy rules' own:** bodies and creatures, then materials, coins and wonders, by the third review's order,
    into gamma where they block neither the supported loop nor the two domains' proof.
 
-Each lands alone, writes its counts back to ratchets.json, canon-reads.json and the layers baseline, and changes
+Each lands alone, writes its counts back to ratchets.json and the layers baseline, and changes
 nothing in play: every world and game the same, by the golden walk's traces and the census specs.

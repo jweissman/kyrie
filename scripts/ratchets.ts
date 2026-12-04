@@ -3,6 +3,7 @@ import { SpecHorizons } from './spec-horizons';
 import { RatchetMerge, type RatchetLedger } from './ratchet-merge';
 import { WorldStarters } from './world-starters';
 import { CanonPorts } from './canon-ports';
+import { CanonReads } from './canon-reads';
 
 export class Ratchets {
   static read(file: string): RatchetLedger { return JSON.parse(readFileSync(file, 'utf8')) as RatchetLedger; }
@@ -25,8 +26,8 @@ export class Ratchets {
     this.write(file, RatchetMerge.merge(kept, kept, { ...kept, ...measurements }));
   }
   static falling(prefix: string, counts: Record<string, number>): RatchetLedger {
-    return Object.fromEntries(Object.entries(counts).map(([key, value]) =>
-      [`${prefix}.${key}`, { direction: 'min', value }]));
+    const keys = new Set([...Object.keys(this.group(prefix)), ...Object.keys(counts)]);
+    return Object.fromEntries([...keys].map(key => [`${prefix}.${key}`, { direction: 'min', value: counts[key] ?? 0 }]));
   }
 }
 
@@ -38,6 +39,7 @@ if (import.meta.main) {
   } else if (command === 'update' && args.length === 0) {
     const counts = SpecHorizons.census();
     const measured: RatchetLedger = { ...Ratchets.falling('canon-ports', CanonPorts.count()),
+      ...Ratchets.falling('canon-reads', CanonReads.count()),
       'spec-horizons.horizon': { direction: 'max' as const, value: counts.horizon },
       'spec-horizons.rules': { direction: 'min' as const, value: counts.rules },
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },

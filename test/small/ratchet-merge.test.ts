@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { RatchetMerge } from '../../scripts/ratchet-merge';
+import { Ratchets } from '../../scripts/ratchets';
 
 describe('ratchet ledger merge', () => {
   const base = { falling: { direction: 'min' as const, value: 10 }, rising: { direction: 'max' as const, value: 10 } };
@@ -16,5 +17,8 @@ describe('ratchet ledger merge', () => {
   it('unions independently added keys', () => {
     expect(RatchetMerge.merge({}, { a: base.falling }, { b: base.rising }))
       .toEqual({ a: base.falling, b: base.rising });
+  });
+  it('measures a removed category at zero', () => {
+    expect(Ratchets.falling('canon-ports', {})['canon-ports.resolution']).toEqual({ direction: 'min', value: 0 });
   });
 });

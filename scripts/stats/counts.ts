@@ -74,7 +74,7 @@ export class StatsCounts {
     const lines: StatLine[] = [
       this.listed('Wrong-way layer edges', 'doc/architecture/mission-22/layers-baseline.json', 'edges', 'kinds'),
       this.listed('Edges in folder cycles', 'doc/architecture/mission-22/cycles-baseline.json', 'edges'),
-      this.summed('Canon reads outside the setting', 'doc/architecture/mission-22-beta/canon-reads.json', 'counts'),
+      this.ledger('Canon reads outside the setting', 'canon-reads'),
       this.ledger('  by the port each should come through', 'canon-ports'),
       this.listed('Focus parity divergences', 'doc/architecture/mission-22-beta/focus-parity-baseline.json', 'apart'),
       this.listed('Offer parity divergences', 'doc/architecture/mission-22/offer-parity-baseline.json', 'divergences'),
