@@ -281,9 +281,10 @@ export class Undertakings {
     }
   }
   // Back to the aim last set aside, once the command that ended the one chosen over it has ended, where that aim has a
-  // step now (open, read from the frame: see AimOpen in src/ui, which composes the screen and so is the session's to pass); one the page would say is beyond the company is passed over
-  // (the first quarter hour's gold walks: the Hall's seal, set aside at the landing for the oak because it was beyond
-  // the company there, had been taken up again at once, and the walk led away from the Hall).
+  // step now (open, read from the frame: AimOpen in src/ui, which builds the screen, so the session passes it); one the
+  // page would say is beyond the company is passed over (the first quarter hour's gold walks: the Hall's seal, set
+  // aside at the landing for the oak because it was beyond the company there, had been taken up again at once, and the
+  // walk led away from the Hall).
   static resume(campaign: Campaign, open: (id: string) => boolean) {
     const current = campaign.tickState.current, aside = current.resume;
     if (!aside) { return; }

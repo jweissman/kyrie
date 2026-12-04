@@ -21,7 +21,7 @@ describe('the folders\' cycles', () => {
   it('join folders by value imports only, and count an edge only where the folders reach each other', () => {
     const imports = ['src/a/x.ts -> src/b/y', 'src/b/y.ts -> src/a/z', 'src/c/w.ts -> src/a/x'];
     expect(Cycles.edges(imports)).toEqual(imports.slice(0, 2));
-    expect(['src/presentation/scene.ts', 'src/battle.ts', 'web/engine/engine-host.ts'].map(p => Cycles.unit(p)))
+    expect(['src/ui/screen-model.ts', 'src/battle.ts', 'web/engine/engine-host.ts'].map(p => Cycles.unit(p)))
       .toEqual(['src/ui', 'src', 'web/engine']);
   });
 });

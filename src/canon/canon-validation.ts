@@ -10,8 +10,7 @@ import consumablePaintings from '../../data/paintings/consumables.json';
 import pcPaintings from '../../data/paintings/pcs.json';
 import geology from '../../data/catalog/geology.json';
 import weather from '../../data/generation/tables/weather.json';
-import { Canon } from './canon';
-import { CastingLevel } from '../rules/casting-level';
+import { Canon } from './canon'; import { CastingLevel } from '../rules/casting-level';
 import type { Modifiers, Species } from '../rules/catalog-schema';
 import { Amounts } from '../rules/amounts';
 import { StatExpressions } from '../rules/stat-expressions';
@@ -19,8 +18,7 @@ import { StatBlockCheck } from './stat-block-check';
 import { CatalogFields } from './catalog-fields';
 import { CanonRuntime } from './canon-runtime';
 import { ModifierSet } from '../rules/modifiers';
-import variationsData from '../../data/catalog/variations.json';
-import type { Variation } from '../creature-variants';
+import variationsData from '../../data/catalog/variations.json'; import type { Variation } from '../creature-variants';
 import { PaintingConcepts } from '../paintings/painting-concepts';
 
 // Category and reference checks over the canonical catalogs. A creature species cannot be a class, a natural attack
