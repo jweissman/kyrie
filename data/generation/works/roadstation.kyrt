@@ -15,7 +15,7 @@
 // one person at one desk knew (the owner's mandate: the Empire's end is a problem left open).
 --- outside
   Observe {w}_road_seen at {w} when true "The road comes out of {{land}} as a strip of kerbed stone, straighter than anything the folk have built. It runs through a gate-arch into a walled yard. Thirty paces short of the arch stands a squat numbered post, a worn dish on its top.".
-  Observe {w}_cut at {w} when true "Over the arch, in letters a hand high, is the name and office: {oldup}. Under it is the mark of the Posts, a wheel with a wing." teaches {w}_named.
+  Observe {w}_cut at {w} when true "The arch carries the name and office: {oldup}. Below it, the Posts mark a wheel with a wing." teaches {w}_named.
   Thing {w}_milestone "the numbered post by the road" at {w} {
     State unread "A squat stone post stands by the kerb with a count cut in it in the old numerals. The dish worn into its top holds rainwater, and in the water, three small coins.".
     State read "The numerals count the miles from the sea-port the road starts from, and under the count: a stage's distance to the next post, and the next, down the road in both directions. The Posts counted every mile they laid, and told you the count at every one. In the dish are three coins, left by whoever last passed: the folk of {townname} still pay the stone before they go on.".

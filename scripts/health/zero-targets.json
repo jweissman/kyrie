@@ -1,8 +1,8 @@
 [
   { "id": "slice", "name": "Supported-slice P1 defects", "path": "scripts/quality/baseline.json", "field": "ci.slice", "why": "The slice gate targets zero P0/P1 defects; the score excludes P0 and P1s filed today.", "tree": "game" },
   { "id": "breaches", "name": "Continuity census breaches", "path": "scripts/quality/baseline.json", "field": "ci.breaches", "why": "Every continuity contract must hold.", "tree": "game" },
-  { "id": "layers", "name": "Wrong-way layer edges", "path": "doc/architecture/mission-22/layers-baseline.json", "field": "edges", "why": "Each forbidden layer import is to be removed.", "tree": "game", "engine": true },
-  { "id": "cycles", "name": "Edges in folder cycles", "path": "doc/architecture/mission-22/cycles-baseline.json", "field": "edges", "why": "Value-import cycles between folders are to be removed.", "tree": "game", "engine": true },
+  { "id": "layers", "name": "Wrong-way layer edges", "path": "ratchets.json", "field": "layers", "sumPrefix": true, "why": "Each forbidden layer import is to be removed.", "tree": "game", "engine": true },
+  { "id": "cycles", "name": "Edges in folder cycles", "path": "ratchets.json", "field": "cycles", "sumPrefix": true, "why": "Value-import cycles between folders are to be removed.", "tree": "game", "engine": true },
   { "id": "offer-parity", "name": "Offer parity divergences", "path": "doc/architecture/mission-22/offer-parity-baseline.json", "field": "divergences", "why": "The clients must offer the same engine actions.", "tree": "game", "engine": true },
   { "id": "focus-parity", "name": "Focus parity divergences", "path": "doc/architecture/mission-22-beta/focus-parity-baseline.json", "field": "apart", "why": "The clients must agree on focus and questions.", "tree": "game", "engine": true },
   { "id": "closure", "name": "Closure-lint findings", "path": "doc/architecture/mission-22/closure-lint-baseline.json", "field": "findings", "why": "Closed rows must have complete, valid evidence.", "tree": "game", "engine": true },

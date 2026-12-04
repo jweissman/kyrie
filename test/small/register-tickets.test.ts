@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { RegisterTickets } from '../../scripts/register-tickets';
+import { FeatureCatalogFormat } from '../../scripts/features-format';
+import { readFileSync } from 'node:fs';
 
 // The register is read as tickets and its rows placed on features (the owner, 15 November: register items as specific
 // issues, and a formal feature map from the defects, reports and requests). The map is held to the register and to the
@@ -9,6 +11,11 @@ const root = RegisterTickets.root, map = RegisterTickets.map();
 // The record, the buglist and the feature files' scenarios with ids, read as one (doc/architecture/registers.md).
 const rows = RegisterTickets.every(map);
 describe('the register as tickets', () => {
+  it('formats keyed placements without reordering priority rules', () => {
+    const text = readFileSync(FeatureCatalogFormat.file, 'utf8');
+    expect(JSON.parse(FeatureCatalogFormat.format(text))).toEqual(JSON.parse(text));
+    expect(text).toBe(FeatureCatalogFormat.format(text));
+  });
   it('reads both of its table layouts, each id once', () => {
     expect(rows.length).toBeGreaterThan(540);
     expect(rows.find(r => r.id === 'HP-01')).toMatchObject({ pri: 'P1', feature: 'undertakings' });

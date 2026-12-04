@@ -3,15 +3,14 @@
 // threads should never lie or be broken"): the warrior's golden walk, the gold-follower, the wanderer and the
 // adversary on s0 and s4, and each life creation offers on s0. Prints each breach once by kind, row and what was
 // drawn, with the first walk and turn it was found at, and the count by kind; --write keeps the count as the
-// ratchet (doc/architecture/mission-22-beta/thread-census.json), which may only fall (test/thread-census,
+// ratchet (ratchets.json), which may only fall (test/thread-census,
 // test/thread-census-wide).
 //   bun scripts/thread-census.ts [--only golden|players:s0|players:s4|lives] [--turns n] [--write]
-import { readFileSync, writeFileSync } from 'node:fs';
+import { Ratchets } from './ratchet-ledger';
 import { Threads, type ThreadKind } from '../src/frame/threads';
 import { ThreadWalks, type Found, type Player } from '../test/support/thread-walks';
 
 export class ThreadCensus {
-  static readonly file = 'doc/architecture/mission-22-beta/thread-census.json';
   static readonly seeds = ['s0', 's4'];
   static readonly kinds: Player[] = ['gold', 'wanderer', 'adversary'];
   // The walks, by part: the golden walk; the players on a seed; the lives creation offers on s0.
@@ -33,7 +32,11 @@ export class ThreadCensus {
   }
   // The ratchet kept: the breaches by kind, each of which may only fall.
   static kept(): Record<ThreadKind, number> {
-    return (JSON.parse(readFileSync(this.file, 'utf8')) as { counts: Record<ThreadKind, number> }).counts;
+    const kept = Ratchets.group('thread-census');
+    if (Threads.kinds.some(kind => !Number.isSafeInteger(kept[kind]) || kept[kind]! < 0)) {
+      throw new Error('Missing or invalid thread-census ratchet');
+    }
+    return kept as Record<ThreadKind, number>;
   }
   // Each breach once, by kind, row and what was drawn.
   static distinct(found: readonly Found[]): Found[] {
@@ -42,6 +45,9 @@ export class ThreadCensus {
   }
   static async main(args: string[]): Promise<number> {
     const only = args[args.indexOf('--only') + 1], at = args.indexOf('--turns');
+    if (args.includes('--write') && (args.includes('--only') || at >= 0)) {
+      throw new Error('A partial thread walk cannot update the ratchet');
+    }
     const found = await this.walked(args.includes('--only') ? only : undefined,
       at >= 0 ? Number(args[at + 1]) : undefined);
     const distinct = this.distinct(found);
@@ -49,8 +55,7 @@ export class ThreadCensus {
     const counts = Threads.counted(distinct);
     console.log(JSON.stringify({ turns: ThreadWalks.read$, counts }));
     if (args.includes('--write')) {
-      writeFileSync(this.file, `${JSON.stringify({ about: 'The Atlas threads broken over the walks, by kind, each '
-        + 'distinct breach once (scripts/thread-census.ts); each may only fall (test/thread-census, test/thread-census-wide).', counts }, null, 1)}\n`);
+      Ratchets.update(Ratchets.falling('thread-census', counts));
     }
     return 0;
   }

@@ -1,13 +1,11 @@
 import { Canon } from '../canon/canon';
-import { CreatureVariants } from '../creature-variants';
 import { Creation } from '../rules/creation';
 import type { Attribute, Omissions, Species } from '../rules/catalog-schema';
 import type { RegistryEntry } from './orsino-extract';
 import { OrsinoMonsters } from './orsino-monsters';
 import { OrsinoTranslate } from './orsino-translate';
 import type { Bestiary } from './orsino-effects';
-import animals from '../../data/catalog/animals.json';
-import monsters from '../../data/catalog/monsters.json';
+import { OrsinoVocabulary } from './orsino-vocabulary';
 
 type Raw = Record<string, unknown>;
 const SCORES: [string, Attribute][] = [['str', 'strength'], ['dex', 'dexterity'], ['con', 'constitution'],
@@ -110,38 +108,7 @@ export class OrsinoBestiary {
   // What a summon can call, from the species catalogs as they stand (hand-written first): run the bestiary before the
   // catalog, so the summons see every species.
   static vocabulary(entries: RegistryEntry[]): Bestiary {
-    const all = { ...animals.species, ...monsters.species } as unknown as Record<string, Species>;
-    const ids = Object.keys(all).sort();
-    const byOrsino = Object.fromEntries(ids.filter(id => all[id]!.source.orsino)
-      .map(id => [all[id]!.source.orsino!, id]));
-    // A base always of something (the Elemental, the Golem, the Dragon) is each of the things it can be of, by that
-    // variation's own Orsino source (elemental:fire is elemental/fire_element), never a record of its own.
-    const composed = ids.filter(id => all[id]!.requires).flatMap(id =>
-      CreatureVariants.structuralsFor(all[id]!).map(v =>
-        [id, `${id}/${v}`, CreatureVariants.variations[v] as { source?: { orsino?: string } }] as const));
-    for (const [, kind, v] of composed) { if (v.source?.orsino) { byOrsino[v.source.orsino] = kind; } }
-    // What a summoning calls is a creature, of the beasts, the magical kinds or another plane; a fighting object (a
-    // bomb, a turret, a barrier, a phylactery) is set where it stands by an ability of its own, and is not called by a
-    // summoning of its type (COR-20: regenerated, a summoning of constructs would have called up bombs and turrets).
-    const byType: Record<string, string[]> = {};
-    for (const id of ids.filter(id => OrsinoBestiary.of(all, id, 'kind') === 'monster' && OrsinoBestiary.whole(all, id)
-      && !all[id]!.source.orsino?.startsWith('combatEntity:'))) {
-      (byType[OrsinoBestiary.of(all, id, 'type') ?? 'monster'] ??= []).push(id);
-    }
-    for (const [base, kind] of composed) { (byType[all[base]!.type ?? 'monster'] ??= []).push(kind); }
-    const companions = Object.fromEntries(entries.filter(e => e.family === 'companion').map(e =>
-      [e.key, (e.definition as string[]).map(k => byOrsino[`animal:${k}`]).filter((x): x is string => !!x)]));
-    return { byOrsino, byType, companions };
-  }
-  // A kind of a base that is never made bare (an elemental of fire) is called by its own name; that base is not.
-  private static whole(all: Record<string, Species>, id: string): boolean {
-    const s = all[id]!;
-    return !s.variantOf ? !s.requires : !!all[s.variantOf]?.requires && !!s.variations?.length;
-  }
-  // A kind's kind and type are its base's where it does not say its own.
-  private static of(all: Record<string, Species>, id: string, k: 'kind' | 'type'): string | undefined {
-    const s = all[id]!;
-    return s[k] ?? (s.variantOf ? all[s.variantOf]?.[k] : undefined);
+    return OrsinoVocabulary.of(entries);
   }
   static scores(s: Record<string, number>): Record<Attribute, number> {
     return Object.fromEntries(SCORES.map(([k, name]) => [name, s[k]!])) as Record<Attribute, number>;

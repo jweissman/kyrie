@@ -40,6 +40,21 @@ export class Knowing {
   static here(campaign: Campaign): string | undefined {
     return campaign.playerActor ? campaign.world.one('at', campaign.playerActor) : undefined;
   }
+  static standingWith(campaign: Campaign, company: string) {
+    const world = campaign.world;
+    return world.measures('standingWith')
+      ? world.measured('standingWith').filter(m => m.call.args[1] === company && m.value > 0) : [];
+  }
+  static grades(campaign: Campaign, id: string): Partial<Record<string, number>> {
+    const world = campaign.world;
+    return world.measures('grade') ? Object.fromEntries(world.measured('grade')
+      .filter(m => m.call.args[0] === id && m.value > 0)
+      .map(m => [/feature_(\w+)$/.exec(m.call.args[1] ?? '')?.[1] ?? '', m.value])) : {};
+  }
+  static coin(campaign: Campaign, id: string): number | undefined {
+    const world = campaign.world;
+    return world.measures('quantity') ? world.number(ModuleWriter.call('quantity', id, 'gold')) : undefined;
+  }
   // Whoever and whatever is in view where the company stands (PlayerView.present), by id: someone there unseen is not.
   get present(): ReadonlySet<string> { return this.sights.present ??= new Set(this.perceived.present.map(e => e.id)); }
   // The marvels among what is in view (`Marvel.`: marvel(thing)), by id: the Atlas's uncanny, of what the company sees

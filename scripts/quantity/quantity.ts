@@ -14,7 +14,7 @@
 // Bands are written by hand in baseline.json, each with its reason in measures.ts. --update writes a ratchet where it
 // has moved the right way (or has no baseline yet), so the ratchet holds the gain; --rebase writes every ratchet as
 // read, for when a change is meant to move one the wrong way (say why in the commit).
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { ActivationCensus } from '../activation-census';
 import { QuantityCountry } from './country';
@@ -29,6 +29,8 @@ import { QuantityPainted } from './painted';
 import { QuantityOrigins } from './origins';
 import { QuantityEarnings } from './earnings';
 import { Reckon } from './reckon';
+import { QuantityBaseline } from './baseline';
+import { Ratchets } from '../ratchet-ledger';
 
 type Group = 'walks' | 'delve' | 'expeditions' | 'callings' | 'leads' | 'origins' | 'countries' | 'stranded'
   | 'paintings' | 'economy';
@@ -97,17 +99,17 @@ export class Quantity {
     return m.kind === 'report' ? 'said' : `${m.kind === 'down' ? '≤' : '≥'} ${was ?? '—'}`;
   }
   static baseline(): Baseline {
-    const read = existsSync(this.file) ? JSON.parse(readFileSync(this.file, 'utf8')) as Partial<Baseline> : {};
+    const read = QuantityBaseline.read();
     const bands = { ...Object.fromEntries(QuantityMeasures.all.filter(m => m.kind === 'band')
       .map(m => [m.id, { ...m.floor !== undefined ? { floor: m.floor } : {}, ...m.ceiling !== undefined
         ? { ceiling: m.ceiling } : {} }])), ...read.bands ?? {} };
     return { bands, ratchets: read.ratchets ?? {} };
   }
   // A ratchet written where it moved the right way or was never written; every one, rebased.
-  static update(base: Baseline, m: Measure, read: Reading, rebase: boolean): void {
+  static update(base: Baseline, m: Measure, read: Reading, _rebase: boolean): void {
     if (read.value === null || (m.kind !== 'up' && m.kind !== 'down')) { return; }
     const was = base.ratchets[m.id];
-    if (rebase || was === undefined || (m.kind === 'down' ? read.value < was : read.value > was)) {
+    if (was === undefined || (m.kind === 'down' ? read.value < was : read.value > was)) {
       base.ratchets[m.id] = read.value;
     }
   }
@@ -147,8 +149,16 @@ export class Quantity {
       appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Quantity\n\n${out.join('\n')}\n`);
     }
     if (args.includes('--update') || rebase) {
+      if (rebase && rows.some(x => (x.m.kind === 'up' || x.m.kind === 'down') && !x.ok)) {
+        console.error('Cannot rebase a quantity ratchet backwards'); return 1;
+      }
       for (const x of rows) { this.update(base, x.m, x.read, rebase); }
-      writeFileSync(this.file, `${JSON.stringify(base, null, 1)}\n`);
+      Ratchets.update(Object.fromEntries(QuantityMeasures.all.flatMap(m => {
+        const value = base.ratchets[m.id];
+        return value === undefined || (m.kind !== 'up' && m.kind !== 'down') ? []
+          : [[`quantity.${m.id}`, { direction: m.kind === 'up' ? 'max' : 'min', value }]];
+      })));
+      await QuantityBaseline.write();
       return 0;
     }
     return rows.some(x => !x.ok) ? 1 : 0;

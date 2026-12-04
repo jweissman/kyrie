@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { EmptyWords } from '../../scripts/empty-words';
+import kept from '../../ratchets.json';
 
 // Empty words in what every first hour meets (DN-06, the owner's "garlands of whatever is in flower": attention
 // economy). Three ratchets over the first hour's tables, held at their honest baselines (15 November) and lowered as
@@ -18,9 +19,9 @@ describe('empty words', () => {
     expect(said.some(s => s.startsWith('A wire catches the light'))).toBe(true);
   });
   it('is no worse in what every first hour meets than it was', () => {
-    const held = { indeterminate: 241, similes: 71, stock: 9 }, c = EmptyWords.count();
-    expect(c.indeterminate.length).toBeLessThanOrEqual(held.indeterminate);
-    expect(c.similes.length).toBeLessThanOrEqual(held.similes);
-    expect(c.stock.length).toBeLessThanOrEqual(held.stock);
+    const c = EmptyWords.count();
+    expect(c.indeterminate.length).toBeLessThanOrEqual(kept['empty-words.indeterminate'].value);
+    expect(c.similes.length).toBeLessThanOrEqual(kept['empty-words.similes'].value);
+    expect(c.stock.length).toBeLessThanOrEqual(kept['empty-words.stock'].value);
   });
 });

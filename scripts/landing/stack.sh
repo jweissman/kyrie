@@ -15,17 +15,19 @@ for c in "$@"; do
   other=$(echo "$files" | grep -vE "open-register.md|bugs.md|\.feature$|registers-migration.json|feature-census.json|features.json|register-kinds.json|test/timings.json|feature-map.md|feature-map.json|bundles.generated.json|mission-22/planning.json")
   [ -n "$other" ] && { echo "STOP at $c: $other"; exit 2; }
   [ -z "$reg" ] || python3 "$L/resolve-register.py" $reg || { echo "STOP register at $c"; exit 2; }
+  if echo "$files" | grep -qx doc/architecture/features.json; then
+    bun scripts/features-format.ts --write || { echo "STOP feature format at $c"; exit 2; }
+  fi
   echo "$files" | grep -q planning.json && python3 "$L/planning-merge.py"
   echo "$files" | grep -qx doc/architecture/feature-map.json && python3 "$L/feature-map-merge.py"
   echo "$files" | grep -qx doc/architecture/feature-census.json && git checkout --theirs doc/architecture/feature-census.json \
     && bun scripts/features.ts census --write > /dev/null 2>&1
-  for f in doc/architecture/feature-map.md web/bundles.generated.json; do
-    echo "$files" | grep -qx "$f" && git checkout --theirs "$f"
+  for f in web/bundles.generated.json; do
+    echo "$files" | grep -qx "$f" && git rm -f --cached "$f"
   done
   git add -A doc test web data 2> /dev/null
   GIT_EDITOR=true git cherry-pick --continue > /dev/null 2>&1 || { echo "STOP continue at $c"; exit 2; }
 done
-bun scripts/feature-map.ts --write > /dev/null 2>&1; bun run web:build > /dev/null 2>&1
-git add -A doc web 2> /dev/null
-git diff --cached --quiet || git commit -q -m "The feature map and the page's bundle written again for the stack"
+bash scripts/bootstrap-artifacts.sh > /dev/null 2>&1
+bun run web:build > /dev/null 2>&1
 echo "stacked $(git rev-parse --short HEAD)"

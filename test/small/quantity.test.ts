@@ -72,13 +72,13 @@ describe('the quantity gate', () => {
     expect(Quantity.holds(m('stranded'), read('stranded'), base)).toBe(true);
     expect(Quantity.holds(m('stranded'), { value: 5, note: '' }, base)).toBe(false);
     expect(Quantity.holds(m('fair'), { value: 40, note: '' }, base)).toBe(false);
-    // --update keeps a gain and never a loss; --rebase writes what was read.
+    // Both update modes keep a gain and never a loss.
     Quantity.update(base, m('stranded'), { value: 6, note: '' }, false);
     expect(base.ratchets.stranded).toBe(4);
     Quantity.update(base, m('stranded'), { value: 2, note: '' }, false);
     expect(base.ratchets.stranded).toBe(2);
     Quantity.update(base, m('stranded'), { value: 6, note: '' }, true);
-    expect(base.ratchets.stranded).toBe(6);
+    expect(base.ratchets.stranded).toBe(2);
   });
   it('keeps a baseline for every band and ratchet it names, each with its reason', () => {
     const base = JSON.parse(readFileSync(Quantity.file, 'utf8')) as Baseline;

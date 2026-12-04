@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'bun:test';
 import { MissionExit, type Condition } from '../../scripts/health/exit';
+import { readFileSync } from 'node:fs';
 
 // M22-beta's exit conditions (BRIEF.md §11; scripts/health/exit.ts), read from the instruments that measure them:
 // all seven, in order, each told at the four levels §11 asks a closeout to keep apart; a budget over its target said
 // unmet, never met; and human acceptance outstanding wherever no human's acceptance is recorded, never inferred from
 // the cold rounds or a structural proof.
 describe('the exit conditions', () => {
+  it('builds the exit report from its current instruments', () => {
+    expect(MissionExit.run(true)).toBe(0);
+    expect(readFileSync(MissionExit.page, 'utf8')).toContain('# M22-beta: the exit conditions');
+  });
   const cs = MissionExit.conditions('2026-11-29');
   it('are the seven of BRIEF.md §11, each told implemented, proved, cold-agent verified and human accepted', () => {
     expect(cs.map(c => c.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);

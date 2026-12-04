@@ -3,16 +3,18 @@
 // on 25 November): only the projector reads the authoritative world for what the company knows and perceives
 // (src/presentation/knowing.ts, with the parts the manifest names), and the player, the presentation, the page and
 // the terminal read what it gives them. Every other read of the world as it is, from those layers, is counted here
-// by file and by kind, and each count may only fall (test/small/knowledge-door, against
-// doc/architecture/mission-22-beta/knowledge-door.json):
+// by file and by kind, and each count may only fall (test/small/knowledge-door, against ratchets.json):
 //   world      the campaign's world reached for (`campaign.world`, `c.world`, `context.world`)
 //   facts      a world asked a question (`world.test(…)`, `w.related(…)`, `world.one(…)`)
 //   creatures  the creature store read (`tickState.creatures`, `readout.creatures`)
 //   rules      the module's rules read back (`module.rules`, `.observations`, `.pursuits`, `.relations`)
 // Comments are not counted. A fall is written back with --write so that the count holds the gain.
 //   bun scripts/knowledge-door.ts [--write] [--kinds]
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { Glob } from 'bun';
+import { Ratchets } from './ratchet-ledger';
+import { KnowledgeRatchets } from './knowledge-ratchets';
 
 export type DoorKind = 'world' | 'facts' | 'creatures' | 'rules';
 export type DoorCounts = Record<string, Partial<Record<DoorKind, number>>>;
@@ -25,7 +27,7 @@ export interface DoorFile {
   counts: DoorCounts;
 }
 export class KnowledgeDoor {
-  static readonly file = 'doc/architecture/mission-22-beta/knowledge-door.json';
+  static readonly file = 'ratchets.json';
   // The player layer: the presentation, the screen's model, the terminal's client parts and the page.
   static readonly scope = ['src/presentation/**/*.ts', 'src/ui/**/*.ts', 'src/cli/runner*.ts', 'src/cli/play-*.ts',
     'src/cli/playtext.ts', 'web/**/*.{ts,tsx}'];
@@ -35,7 +37,28 @@ export class KnowledgeDoor {
     creatures: /\b(?:tickState|readout)\.creatures\b/g,
     rules: /\bmodule\.(?:rules|observations|pursuits|relations)\b/g,
   };
-  static read(root = '.'): DoorFile { return JSON.parse(readFileSync(`${root}/${this.file}`, 'utf8')) as DoorFile; }
+  static read(root = '.'): DoorFile {
+    const manifest = {
+      'src/presentation/knowing.ts': 'the one knowledge projector',
+      'src/presentation/player-view.ts': 'perceived state',
+      'src/presentation/player-revision.ts': 'the one projected revision',
+      'src/presentation/company-knowledge.ts': 'what the company knows',
+      'src/presentation/company-map.ts': 'what the company remembers',
+      'src/presentation/outcome.ts': 'what an action foretells',
+      'src/presentation/bonds-shown.ts': 'bonds derived by the projector',
+      'src/presentation/campaign-reading.ts': 'the revision cache identity',
+      'src/presentation/company-lodging.ts': 'lodging projection',
+      'src/presentation/company-senses.ts': 'perceived company senses',
+      'src/presentation/known-country.ts': 'projected country knowledge',
+      'src/presentation/presence.ts': 'projected presence',
+      'src/presentation/telling.ts': 'projected telling and moved consequences',
+      'src/presentation/known-ways.ts': 'projected known ways',
+      'web/engine/kept-game.ts': 'kept player revision persistence',
+      'src/cli/runner-fidelity.ts': 'promise-fidelity replay instrumentation',
+    };
+    return { about: 'knowledge reads held by ratchets.json', manifest, crossing: [],
+      counts: KnowledgeRatchets.counts(Ratchets.read(join(root, 'ratchets.json'))) };
+  }
   // Each file's reads outside comments, by kind: "src/presentation/glance.ts" → { world: 12, facts: 3 }.
   static count(root = '.', manifest = this.read(root).manifest): DoorCounts {
     const out: DoorCounts = {};
@@ -65,8 +88,8 @@ export class KnowledgeDoor {
     const by = (Object.keys(this.kinds) as DoorKind[]).map(k => `${k} ${this.total(counts, k)}`).join(', ');
     console.log(`outside the door: ${this.total(counts)} (${by}); was ${this.total(kept.counts)}`);
     if (args.includes('--write')) {
-      writeFileSync(this.file, `${JSON.stringify({ ...kept, counts }, null, 1)}\n`);
-      console.log(`written: ${this.file}`);
+      Ratchets.update(KnowledgeRatchets.improvements(Ratchets.read('ratchets.json'), counts));
+      console.log('written: ratchets.json');
     }
     return 0;
   }

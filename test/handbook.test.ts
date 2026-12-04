@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { resolve } from 'node:path';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { Canon } from '../src/canon/canon';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 import { CatalogContext } from '../src/item-catalog';
@@ -7,6 +9,7 @@ import { Handbooks } from '../src/handbook/handbooks';
 import { PlayChapters } from '../src/handbook/phb-play';
 import { HandbookStatus } from '../src/handbook/model';
 import { CapabilityAudit } from '../src/handbook/audit';
+import { HandbookPublisher } from '../src/handbook/publish';
 
 // The handbooks are views of the definitions the game plays from: every definition appears once with the status the
 // catalog gives it, a spell nobody can cast says so, and nothing points at an entry that is in no book.
@@ -15,6 +18,14 @@ const index = handbooks.index();
 const coverage = handbooks.coverage();
 
 describe('the handbooks', () => {
+  it('builds the handbook and coverage from the current definitions', async () => {
+    const out = mkdtempSync(join(tmpdir(), 'kyrie-handbook-'));
+    try {
+      await HandbookPublisher.markdown(handbooks, out);
+      expect(JSON.parse(readFileSync(join(out, 'coverage.json'), 'utf8'))).toEqual(coverage);
+      expect(readFileSync(join(out, 'README.md'), 'utf8')).toContain('Handbook coverage');
+    } finally { rmSync(out, { recursive: true }); }
+  });
   it('list every playable definition the game has', () => {
     const expected = [
       ...Object.keys(Canon.ancestries).map(id => `ancestry:${id}`),

@@ -344,7 +344,7 @@ Feature: Start-up and loading
   Scenario: The spec files with no time kept are few, so that the push lane keeps only what is quick
     Spec: test/small/untimed-held.test.ts
     In: the spec files with no time kept
-    Test: are at most 120 outside test/small and the packages
+    Test: stay within the kept ceiling outside test/small and the packages
     Sources: OR-7494: 744 untimed specs, 87 over ten seconds, had grown the push lane to 85 CI-minutes against its 20
       kept; their times kept from run 47226956519 (scripts/timings-from-ci.ts)
 

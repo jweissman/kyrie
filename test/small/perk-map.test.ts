@@ -1,10 +1,17 @@
-import { describe, expect, it } from 'bun:test';
+import { beforeAll, describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { PerkMap } from '../../scripts/perk-map';
 import { PerkForms } from '../../src/canon/perk-forms';
+import { PerkReading } from '../../scripts/perk-reading';
+import { AtomicFile } from '../../src/cli/atomic-file';
 
 // The perk map (OR-6091): its coverage only rises, and its page is what the census says now.
 describe('the perk map', () => {
+  beforeAll(async () => {
+    await PerkReading.write(process.cwd());
+    PerkForms.reread();
+    await AtomicFile.write(PerkMap.out, `${PerkMap.markdown()}\n`);
+  });
   it('holds its coverage: elements with a boost and elements with a trade-off never fall', () => {
     const now = PerkMap.coverage(), held = PerkMap.held();
     expect(now.boosted).toBeGreaterThanOrEqual(held.boosted);

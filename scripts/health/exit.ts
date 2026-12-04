@@ -1,10 +1,11 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PlanningViews } from '../planning-views';
 import { RegisterTickets, type Row } from '../register-tickets';
 import { ColdPlay, type ColdRound } from './cold-play';
 import { PerformanceSynthesis, type PerformanceRow } from './performance';
+import { AtomicFile } from '../../src/cli/atomic-file';
 
 // M22-beta's exit conditions (doc/architecture/mission-22-beta/BRIEF.md §11), each read from the instruments that
 // already measure it, never kept by hand: the slice's gate (1); the parity and separation censuses, the Atlas census
@@ -95,7 +96,11 @@ export class MissionExit {
         ? `: ${pri.map(r => r.id).join(', ')}` : ''}`] };
   }
   static language(): Condition {
-    const writers = (this.json('test/small/kyr-writers.baseline.json')?.files ?? {}) as Record<string, number>;
+    const ledger = this.json('ratchets.json') ?? {};
+    const writers: Record<string, number> = Object.fromEntries(Object.entries(ledger)
+      .filter(([key]) => key.startsWith('kyr-writers.files.'))
+      .map(([key, entry]) => [key.slice('kyr-writers.files.'.length), (entry as { value: number }).value] as const)
+      .filter(([, value]) => value > 0));
     const written = Object.values(writers).reduce((a, b) => a + b, 0);
     const forms = this.files('data', '.mercy'), uses = this.files('data', '.kyr')
       .reduce((n, f) => n + (readFileSync(join(this.root, f), 'utf8').match(/^\s*Use [a-z]/gm)?.length ?? 0), 0);
@@ -103,19 +108,22 @@ export class MissionExit {
       cold: null, human: null, evidence: [`Mercy's forms: ${forms.length} (${forms.join(', ')})`,
         `macro uses in World Kyr: ${uses} (test/small/mercy-macros)`,
         `the engine's Kyr writers left: ${Object.keys(writers).length} files, ${written} declarations at most `
-        + '(test/small/kyr-writers.baseline.json; the direction: none)'] };
+        + '(ratchets.json; the direction: none)'] };
   }
   static files(dir: string, ext: string): string[] {
     return (readdirSync(join(this.root, dir), { recursive: true }) as string[]).filter(f => f.endsWith(ext))
       .map(f => `${dir}/${f}`).sort();
   }
   static platform(): Condition {
-    const edges = this.count('doc/architecture/mission-22/layers-baseline.json', 'edges');
+    const ledger = this.json('ratchets.json');
+    const entries = Object.entries(ledger ?? {}).filter(([key]) => key.startsWith('layers.'));
+    const edges = entries.length
+      ? entries.reduce((sum, [, entry]) => sum + (entry as { value: number }).value, 0) : NaN;
     const tethys = 'test/small/boundary-tethys.test.ts', allot = 'test/small/boundary-allotment.test.ts';
     return { n: 6, name: 'Portable platform', implemented: this.has(tethys), proved: this.has(tethys) && edges >= 0,
       cold: null, human: null, evidence: [`a non-Westernesse scenario: ${[tethys, allot].filter(f => this.has(f))
         .join(', ')} (the Tethys expedition without Imbar; the allotment society on the platform alone)`,
-      `the debt enumerated: ${edges} wrong-way layer edges (doc/architecture/mission-22/layers-baseline.json; the `
+      `the debt enumerated: ${edges} wrong-way layer edges (ratchets.json; the `
         + 'target 0, unmet while any is left)'] };
   }
   static acceptance(today: string): Condition {
@@ -161,7 +169,7 @@ export class MissionExit {
   static run(write: boolean): number {
     const cs = this.conditions();
     console.log(this.said(cs).join('\n'));
-    if (write) { writeFileSync(join(this.root, this.page), this.markdown(cs)); }
+    if (write) { AtomicFile.writeSync(join(this.root, this.page), this.markdown(cs)); }
     return 0;
   }
 }

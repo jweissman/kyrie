@@ -3,6 +3,7 @@ import { SpeechCorpus } from '../../src/cli/speech-corpus';
 import { SpeechMeasure } from '../../src/presentation/speech-measure';
 import { SpeechTurns } from '../../src/presentation/speech-turns';
 import { Typography } from '../../src/presentation/typography';
+import kept from '../../ratchets.json';
 
 // A speaker's turn says three things at most and fills five lines of the talk page on a phone at most, whichever comes
 // first (OR-2500, the owner's play of 29 November: "Orym told me five different things"; before it OR-2103, three
@@ -54,7 +55,7 @@ describe('speech in turns', () => {
     expect(all.filter(s => bare(SpeechTurns.turns(s).join(' ')) !== bare(s))).toEqual([]);
   });
   it('is written past a turn no more often than it was', () => {
-    const held = 315;
-    expect(SpeechCorpus.lines(true).filter(l => SpeechTurns.over(l.text)).length).toBeLessThanOrEqual(held);
+    expect(SpeechCorpus.lines(true).filter(l => SpeechTurns.over(l.text)).length)
+      .toBeLessThanOrEqual(kept['speech.turns'].value);
   });
 });

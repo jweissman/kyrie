@@ -6,8 +6,9 @@
 // with a recommendation. Removing images is the owner's call: nothing here deletes.
 //   bun scripts/doc-inventory.ts [--write]     (writes doc/INVENTORY.md; without it, prints)
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
+import { AtomicFile } from '../src/cli/atomic-file';
 
 interface Folder { path: string; md: number; files: number; bytes: number; images: number; imageBytes: number }
 interface Citers { code: Set<string>; specs: Set<string>; docs: Set<string> }
@@ -39,6 +40,7 @@ export class DocInventory {
   static walk(dir: string): string[] {
     return readdirSync(dir).flatMap(f => {
       const p = join(dir, f);
+      if (p === this.out) { return []; }
       if (f === 'node_modules' || f.startsWith('.') && f !== '.github') { return []; }
       return statSync(p).isDirectory() ? this.walk(p) : [p];
     });
@@ -194,7 +196,7 @@ export class DocInventory {
   }
   static main(args: string[]): number {
     const text = this.render();
-    if (args.includes('--write')) { writeFileSync(this.out, text); console.log(`wrote ${this.out}`); return 0; }
+    if (args.includes('--write')) { AtomicFile.writeSync(this.out, text); console.log(`wrote ${this.out}`); return 0; }
     console.log(text);
     return 0;
   }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { AnswerCensus } from '../../scripts/answer-census';
+import kept from '../../ratchets.json';
 
 // A talk's answer is short (the owner, 29 November: "just asking someone what they were doing turned into CLOVIS
 // telling / the engine narrating 10 sentences of content. We really need to prune things back"). Over every topic's
@@ -12,9 +13,9 @@ describe('the length of a talk\'s answer', () => {
     expect(AnswerCensus.sentences('\'Up at three,\' says Wat. \'Every day of my life.\'')).toBe(2);
   });
   it('is no longer, over what every first hour meets, than it was', () => {
-    const held = { mean: 2.62 }, r = AnswerCensus.read();
+    const r = AnswerCensus.read();
     expect(r.answers).toBeGreaterThan(300);
-    expect(r.mean).toBeLessThanOrEqual(held.mean);
+    expect(r.mean).toBeLessThanOrEqual(kept['answer-census.mean'].value);
   });
   it('tells no answer past three sentences', () => {
     expect(AnswerCensus.read().long.map(a => `${a.file} ${a.topic}: ${a.text}`)).toEqual([]);

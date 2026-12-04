@@ -452,7 +452,7 @@
     Resolve check(actor, woodcraft, dc_fair).
     On success { Give yarrow_poultice to actor. }
     Result "Scurvy-grass: the fleshy leaf gives it away. {{dealer}} nods, and gives you a poultice. 'For the next one of you that bleeds.'".
-    Otherwise "You call it sea-kale. 'Scurvy-grass,' says {{dealer}}. 'Taste the bite of it? I could teach you the shore's signs. Five coin.'".
+    Otherwise "You call it sea-kale. 'Scurvy-grass,' says {{dealer}}. 'I can teach you the shore's signs. Five coin.'".
   }
   Topic {t}_wood_plant_unknown with {dealer} "Say you do not know" answering {t}_wood_plant when true {
     Says "'Scurvy-grass, for the gums and the long winter,' says {{dealer}}. 'I could teach you the shore's signs. Five coin.'".
@@ -478,7 +478,7 @@
     Answer {t}_rite_sun "Say a wave, breaking" "'A wave?' says {{t}_priest}. 'Then you haven't been out there. Go out there, then come back.'".
     Answer {t}_rite_door "Say a closed eye" rightly "{{t}_priest} lets out a breath. 'Then you've seen it: between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
     Answer {t}_rite_hand "Say a fish" "'Then you haven't looked,' says {{t}_priest}. 'Go out to them. Come back when you have.'".
-    Recall {t}_rite_recall "Call to mind what the makers cut over their dead" by check(actor, lore, dc_fair) "The makers cut a closed eye over a way down, so the dead below would not see out. You say so. 'Then you know,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'" otherwise "Nothing comes to you. 'Then go out to them,' says {{t}_priest}. 'Come back when you have.'".
+    Recall {t}_rite_recall "Call to mind what the makers cut over their dead" by check(actor, lore, dc_fair) "The makers cut a closed eye over a way down. You say so. 'Then you know,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take more light.'" otherwise "Nothing comes to you. 'Then go out to them,' says {{t}_priest}. 'Come back when you have.'".
     Again {t}_rite_again "Tell {{t}_priest} a closed eye is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) "'So it is,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
     Wrong teaches {t}_rite_look.
     Solved { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
 import { FeatureMap } from '../../scripts/feature-map';
 
 // The feature map (scripts/feature-map.ts; the owner, 24 November: the features and the pins one tree, read
@@ -27,6 +28,8 @@ describe('the feature map', () => {
   });
   it('reads every experience family\'s specs, and draws the tree, then the negative space', () => {
     const d = FeatureMap.data(), page = FeatureMap.page();
+    expect(FeatureMap.run(['--write'])).toBe(0);
+    expect(readFileSync(FeatureMap.out, 'utf8')).toBe(`${page}\n`);
     expect(d.families.every(f => f.specs > 0)).toBe(true);
     for (const a of d.aspects) { expect(page).toContain(`## ${a.n}. ${a.name}`); }
     expect(page).toContain('## Negative space');

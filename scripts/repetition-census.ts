@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Offered, type Said } from '../src/cli/runner';
 import { RunnerFight } from '../src/cli/runner-fight';
@@ -12,6 +12,7 @@ import { Engagement } from '../src/presentation/engagement';
 import { AsMeant } from '../test/support/as-meant';
 import { GoldenWalk } from '../test/support/golden-walk';
 import { ContinuityCensus } from './continuity-census';
+import { Ratchets } from './ratchet-ledger';
 
 // The repetition census of the reference loop (the owner, 1 December, morning: boredom and the economy first; the
 // question is the fifth expedition: what makes a return the same). Walked as every client plays it, by the runner's
@@ -244,24 +245,31 @@ export class RepetitionCensus {
   // The ratchet (test/repetition-census): each count no higher than the baseline; --update writes a count that fell.
   // Lines told again and turns with nothing new are held per hundred turns: a walk ended early (the wanderer fallen
   // to the gnolls) is not fewer of them.
-  static readonly baseline = 'scripts/repetition-census.json';
   static held(counts: Counts): Record<Ratchet, number> {
     return { unchosen: counts.unchosen, longest: counts.worst[0]?.run ?? 0, told: this.per(counts.told, counts.turns),
       empty: this.per(counts.empty, counts.turns), same: counts.same };
   }
   static per(n: number, turns: number): number { return Math.round(100 * n / Math.max(1, turns)); }
-  static read(): Record<Ratchet, number> { return JSON.parse(readFileSync(this.baseline, 'utf8')).counts; }
+  static read(): Record<Ratchet, number> {
+    const kept = Ratchets.group('repetition-census');
+    for (const key of ['unchosen', 'longest', 'told', 'empty', 'same']) {
+      if (!Number.isSafeInteger(kept[key]) || kept[key]! < 0) { throw new Error(`Missing repetition ratchet ${key}`); }
+    }
+    return kept as Record<Ratchet, number>;
+  }
   static update(counts: Counts) {
     const was = this.read(), now = this.held(counts);
     const kept = Object.fromEntries(Object.entries(was).map(([k, v]) => [k, Math.min(v, now[k as Ratchet])]));
-    writeFileSync(this.baseline, `${JSON.stringify({ about: 'The repetition census\'s ratchet (scripts/repetition-census.ts'
-      + ', test/repetition-census): each count only falls; written by --update. told and empty are per hundred turns.', counts: kept }, null, 1)}\n`);
+    Ratchets.update(Ratchets.falling('repetition-census', kept));
   }
   static flag(argv: string[], f: string): string | undefined {
     const i = argv.indexOf(f);
     return i < 0 ? undefined : argv[i + 1];
   }
   static async main(argv: string[]): Promise<number> {
+    if (argv.includes('--update') && argv.includes('--steps')) {
+      throw new Error('A shortened repetition walk cannot update the ratchet');
+    }
     const t0 = performance.now(), { walked, counts } = await this.run(Number(this.flag(argv, '--steps') ?? this.steps));
     for (const w of walked) {
       const empty = w.turns.filter(t => !t.fresh).length;

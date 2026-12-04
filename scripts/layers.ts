@@ -5,18 +5,19 @@
 // rules, the engine's own files); a generic player that knows no setting or scenario (session, presentation, ui,
 // narrative, creation); and the setting's modules (world, canon, paintings, handbook, registry, data). The clients
 // (src/cli, src/autoplay, web/engine, web/reader) stand over them all. Every import that goes the wrong way is an edge;
-// today's are kept in doc/architecture/mission-22/layers-baseline.json, and test/small/layers fails on a new one, or on
+// today's are kept in ratchets.json, and test/small/layers fails on a new one, or on
 // one gone that the baseline still lists (so that it only shrinks, and on purpose).
 //   bun scripts/layers.ts            the edges by kind, with counts
 //   bun scripts/layers.ts --write    the baseline written from today's edges
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, normalize, relative } from 'node:path';
+import { Ratchets } from './ratchet-ledger';
+import { RatchetEdges } from './ratchet-edges';
 
 export type Layer = 'lang' | 'runtime' | 'player' | 'setting' | 'client';
 
 export class Layers {
   static readonly root = join(import.meta.dir, '..');
-  static readonly baseline = 'doc/architecture/mission-22/layers-baseline.json';
   static readonly rank: Record<Layer, number> = { lang: 0, runtime: 1, player: 2, setting: 3, client: 4 };
   static readonly seen = ['packages/kyr-lang/src', 'src', 'web/engine'];
   // Which unit a path is of, or none (a test, a script, a type stub).
@@ -92,9 +93,7 @@ export class Layers {
   static main(argv: string[]): number {
     const edges = this.edges();
     if (argv.includes('--write')) {
-      writeFileSync(join(this.root, this.baseline), `${JSON.stringify({ about: 'Imports that go the wrong way between '
-        + 'the layers (MT-16, scripts/layers.ts), kept so that none is added; each removed is taken off.',
-      kinds: this.kinds(edges), edges }, null, 1)}\n`);
+      Ratchets.update(Ratchets.falling('layers', RatchetEdges.measure(Ratchets.group('layers'), edges)));
     }
     console.log(Object.entries(this.kinds(edges)).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n}\t${k}`).join('\n'));
     console.log(`${edges.length} edges`);

@@ -39,7 +39,7 @@
 // that a night on the runner lowers the runner's ratchet as a local run lowers the local one.
 //   bun scripts/quality/quality.ts [--update [--from=<run id>]] [--only=slice,turn,…]
 import { execSync } from 'node:child_process';
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ContinuityCensus } from '../continuity-census';
 import { PlanningInstruments } from '../planning-instruments';
@@ -52,6 +52,8 @@ import { type Cased, CaseTimings } from './case-timings';
 import { WordsRead } from './words-read';
 import { ScreenCensus } from './screen-census';
 import { type Fought, FightTimings } from './fight-timings';
+import { QualityBaseline } from './baseline';
+import { Ratchets } from '../ratchet-ledger';
 
 type Measure = 'slice' | Walked | Cased | Fought | Worded | Screened | 'breaches' | 'ci';
 type Worded = 'words' | 'answer';
@@ -171,8 +173,7 @@ export class Quality {
     }
     const env = process.env.CI || from ? 'ci' : 'local';
     const read = from ? this.ran(from) : await this.read(only);
-    const baseline: Baseline = existsSync(this.file) ? JSON.parse(readFileSync(this.file, 'utf8')) as Baseline
-      : { ci: {}, local: {} };
+    const baseline: Baseline = QualityBaseline.read();
     const { rows, failed } = this.table(read, baseline[env]);
     console.log(rows.join('\n'));
     console.log(`${this.said}${JSON.stringify(Object.fromEntries(Object.entries(read).map(([m, r]) => [m, r.value])))}`);
@@ -186,10 +187,9 @@ export class Quality {
         .map(([m, r]) => [m, r.value]))));
     }
     if (update) {
-      for (const [m, r] of Object.entries(read) as [Measure, Reading][]) {
-        if (r.value !== null) { baseline[env][m] = r.value; }
-      }
-      writeFileSync(this.file, `${JSON.stringify(baseline, null, 1)}\n`);
+      Ratchets.update(QualityBaseline.improvements(env, baseline[env],
+        Object.fromEntries(Object.entries(read).map(([m, r]) => [m, r.value]))));
+      await QualityBaseline.write();
     }
     // Cold play is the health scorecard's (scripts/health): reported here, never failing the gate (the owner).
     return failed && !update ? 1 : 0;
