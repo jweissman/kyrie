@@ -59,10 +59,11 @@ export class NightSky {
   static slide(depth: number, pan: number, t: number): number {
     return pan * (.12 + depth * .88) + t * 2.2 * (.3 + depth);
   }
-  // A star where a surface draws it (device pixels, and its size there), or none where it is out of view.
-  static at(s: SkyStar, slide: number, f: SkyFrame): [number, number, number] | undefined {
-    const vx = ((s.x - slide) % this.tile + this.tile) % this.tile - 200;
-    if (vx > NightSky.view[0] + 200) { return undefined; }
+  // A star where a surface draws it (device pixels, and its size there), or none where it is out of view. reach: how
+  // far past the view's sides, in the sky's units, a surface wider than the view draws (SkyCanvas's strips).
+  static at(s: SkyStar, slide: number, f: SkyFrame, reach = 200): [number, number, number] | undefined {
+    const vx = ((s.x - slide - 200 + reach) % this.tile + this.tile) % this.tile - reach;
+    if (vx > NightSky.view[0] + reach) { return undefined; }
     return [(f.ox + vx * f.scale) * f.dpr, (f.oy + s.y * f.scale) * f.dpr, s.size * f.scale * f.dpr];
   }
 }

@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { SkyRng } from './sky-rng';
-import { NightSky, type SkyStar } from '../instrument/night-sky';
+import { NightSky, type SkyStar, type SkyLayer } from '../instrument/night-sky';
 import { SkyDrift } from './sky-drift';
+
+interface Strip { canvas: HTMLCanvasElement; slide: number }
 
 // The sky behind the sign's page, drawn live (the owner, 17 November: "pixellated; jerky; not dynamic or suggestive enough
 // of spatial depth"; 29 November, "the sky should just be the sky", OR-2517): Imbar's one night sky (NightSky, the
@@ -65,40 +67,61 @@ export class SkyCanvas {
     if (!ink) { const rgb = NightSky.rgb(s); ink = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; this.inks.set(s.colour, ink); }
     return ink;
   }
-  // How far the nearest of the sky's depths has moved since it was last drawn, in device pixels: under a quarter of
-  // one, the frame is the one already drawn (OR-7361: the canvas drew its thirty-three thousand stars every frame, at
-  // rest and through every drift of the lens, which never pans it, and the page's frames fell to 20 to 30 a second).
-  static moved(was: { pan: number; t: number } | undefined, pan: number, t: number, frame: { scale: number; dpr: number }):
-  number {
-    if (!was) { return Infinity; }
-    const near = NightSky.layers().reduce((d, l) => Math.max(d, l.depth), 0);
-    return Math.abs(NightSky.slide(near, pan, t) - NightSky.slide(near, was.pan, was.t)) * frame.scale * frame.dpr;
-  }
-
-  // One frame: every layer at its own share of the pan, the near ones drawn last.
-  private static draw(g: CanvasRenderingContext2D, w: number, h: number, dpr: number, pan: number, t: number) {
-    g.clearRect(0, 0, w, h);
-    const frame = NightSky.frame(w, h, dpr);
-    for (const layer of NightSky.layers()) {
-      const slide = NightSky.slide(layer.depth, pan, t);
-      if (layer.depth === .22) { this.hazeAt(g, slide, frame); }
-      for (const s of layer.stars) {
-        const at = NightSky.at(s, slide, frame);
-        if (!at) { continue; }
-        const [x, y, k] = at;
-        g.fillStyle = SkyCanvas.ink(s);
-        if (k < 1.6 && !layer.bright) {
-          // Fainter than a pixel is a pixel at its own strength, never a larger one.
-          g.globalAlpha = Math.min(1, s.alpha * Math.min(1, k));
-          g.fillRect(Math.round(x), Math.round(y), 1 * dpr, 1 * dpr);
-        } else {
-          // A bright star by its size alone, its magnitude, in its colour: a disc, crisp.
-          g.globalAlpha = Math.min(1, s.alpha);
-          g.beginPath(); g.arc(x, y, Math.max(.7 * dpr, k * (layer.bright ? .45 : .5)), 0, 6.283); g.fill();
-        }
+  // Each depth drawn once into a strip of its own, wider than the screen by a margin each side (Strip), and laid on the
+  // screen at its slide, a whole device pixel at a time: a turn of the ring or the sky's slow drift moves the strips,
+  // and a strip is drawn again only when its depth has slid past its margin (the owner's play, 5 December: the sky
+  // "feels cheap/laggy"; it had drawn its thirty-three thousand stars afresh at every frame of a turn, and ten times a
+  // second at rest).
+  private static strip(layer: SkyLayer, slide: number, at: { w: number; h: number; dpr: number; margin: number },
+    into?: HTMLCanvasElement): Strip {
+    const c = into ?? document.createElement('canvas'), { w, h, dpr, margin } = at;
+    if (c.width !== w + 2 * margin || c.height !== h) { c.width = w + 2 * margin; c.height = h; }
+    const g = c.getContext('2d')!, sky = NightSky.frame(w, h, dpr), frame = { ...sky, ox: sky.ox + margin / dpr };
+    const reach = 200 + margin / (sky.scale * dpr) + Math.abs(sky.ox) / sky.scale;
+    g.clearRect(0, 0, c.width, c.height);
+    if (layer.depth === .22) { this.hazeAt(g, slide, frame); }
+    for (const s of layer.stars) {
+      const at = NightSky.at(s, slide, frame, reach);
+      if (!at) { continue; }
+      const [x, y, k] = at;
+      g.fillStyle = SkyCanvas.ink(s);
+      if (k < 1.6 && !layer.bright) {
+        // Fainter than a pixel is a pixel at its own strength, never a larger one.
+        g.globalAlpha = Math.min(1, s.alpha * Math.min(1, k));
+        g.fillRect(Math.round(x), Math.round(y), 1 * dpr, 1 * dpr);
+      } else {
+        // A bright star by its size alone, its magnitude, in its colour: a disc, crisp.
+        g.globalAlpha = Math.min(1, s.alpha);
+        g.beginPath(); g.arc(x, y, Math.max(.7 * dpr, k * (layer.bright ? .45 : .5)), 0, 6.283); g.fill();
       }
     }
     g.globalAlpha = 1;
+    return { canvas: c, slide };
+  }
+  // How far each depth's strip is laid from where it was drawn, in whole device pixels (scale: the sky's units to
+  // them), and whether it must be drawn again: never drawn, or slid past its margin.
+  static shifts(drawn: readonly (number | undefined)[], pan: number, t: number, scale: number, margin: number):
+  { shift: number; again: boolean }[] {
+    return NightSky.layers().map((layer, i) => {
+      const slide = NightSky.slide(layer.depth, pan, t), was = drawn[i];
+      const shift = was === undefined ? 0 : Math.round((slide - was) * scale);
+      return { shift, again: was === undefined || Math.abs(shift) > margin };
+    });
+  }
+  // One frame: each depth's strip where its slide puts it now (drawn again past its margin), the near ones last; or
+  // nothing, where no strip has moved a whole pixel since the frame before.
+  static frame(g: CanvasRenderingContext2D, strips: Strip[], at: { w: number; h: number; dpr: number; margin: number },
+    pan: number, t: number, was: number[]): number[] {
+    const scale = NightSky.frame(at.w, at.h, at.dpr).scale * at.dpr, layers = NightSky.layers();
+    const shifts = SkyCanvas.shifts(strips.map(x => x?.slide), pan, t, scale, at.margin).map((d, i) => {
+      if (!d.again) { return d.shift; }
+      strips[i] = SkyCanvas.strip(layers[i]!, NightSky.slide(layers[i]!.depth, pan, t), at, strips[i]?.canvas);
+      return 0;
+    });
+    if (shifts.length === was.length && shifts.every((d, i) => d === was[i])) { return was; }
+    g.clearRect(0, 0, at.w, at.h);
+    strips.forEach((strip, i) => g.drawImage(strip.canvas, -at.margin - shifts[i]!, 0));
+    return shifts;
   }
 
   // The canvas, filling what it is in; pan: where the ring has turned to, in the page's units, which it drifts to as the
@@ -112,9 +135,9 @@ export class SkyCanvas {
       const el = canvas.current, g = el?.getContext('2d');
       if (!el || !g) { return undefined; }
       const begun = performance.now();
-      let frame = 0, w = 0, h = 0, dpr = 1, drawn: { pan: number; t: number } | undefined;
+      let frame = 0, w = 0, h = 0, dpr = 1, strips: Strip[] = [], was: number[] = [];
       const size = () => {
-        drawn = undefined;
+        strips = []; was = [];
         dpr = Math.min(2.5, window.devicePixelRatio || 1);
         const box = el.getBoundingClientRect();
         w = Math.max(1, Math.round(box.width * dpr)); h = Math.max(1, Math.round(box.height * dpr));
@@ -124,10 +147,7 @@ export class SkyCanvas {
         // Drifted by time, not by frame: the same drift at any rate of frames.
         const pan = SkyDrift.toward(at, drift.current, target.current, still) + hand.current;
         const t = still ? 0 : (at - begun) / 1000;
-        if (SkyCanvas.moved(drawn, pan, t, NightSky.frame(w, h, dpr)) >= .25) {
-          SkyCanvas.draw(g, w, h, dpr, pan, t);
-          drawn = { pan, t };
-        }
+        was = SkyCanvas.frame(g, strips, { w, h, dpr, margin: Math.ceil(w / 2) }, pan, t, was);
         frame = document.hidden ? 0 : requestAnimationFrame(tick);
       };
       const resume = () => { if (!frame) { frame = requestAnimationFrame(tick); } };

@@ -86,7 +86,7 @@ export class Observatory {
     const [shown, dipping] = SkyDrift.useShown(asks, `${asked}:${Math.round(hand.turn * 10)}:${Math.round(turned.current)}`,
       still && !hand.dragging);
     const near = shown.near, drawn = near >= 0 ? signs[near] : undefined;
-    const aim = drawn && svg.current ? SkyLens.aim(svg.current, Observatory.middle(place(drawn, near) + shown.turn),
+    const aim = drawn && svg.current ? SkyLens.aim(svg.current, Observatory.centred(drawn, place(drawn, near) + shown.turn),
       Observatory.field, 2 * Observatory.r * .66) : undefined;
     SkyLens.use(lensed, drawn && aim ? { id: drawn.id, camera: aim.camera, at: aim.at } : undefined, still,
       id => onArrived?.(id));
@@ -126,6 +126,17 @@ export class Observatory {
     const { cx, cy, r } = Observatory, a = angle * Math.PI / 180;
     return [cx + r * Math.sin(a), cy - r * Math.cos(a)];
   }
+  // Where a sign drawn up is centred (the owner's play, 5 December: "the sky had issues centering the constellations"):
+  // the middle of what is drawn of it, its stars and its name beneath them, not its field's middle, which a figure low
+  // or to one side in its field had left off the view's middle. Upright, as the whole wheel stands its signs.
+  static centred(sign: Sign, angle: number): [number, number] {
+    const [mx, my] = Observatory.middle(angle), f = Observatory.field, xs = sign.stars.map(s => s[0] ?? .5);
+    const ys = sign.stars.map(s => s[1] ?? .5), top = (Math.min(...ys) - .5) * f;
+    const foot = Math.max((Math.max(...ys) - .5) * f, Observatory.foot(sign) * f + Observatory.named);
+    return [mx + ((Math.min(...xs) + Math.max(...xs)) / 2 - .5) * f, my + (top + foot) / 2];
+  }
+  // How far below its lowest star a sign's name reaches when drawn up (its baseline 46 under it, and its descent).
+  static readonly named = 54;
   // Where a sign stands round the ring, in degrees from overhead: the engine's (PageHints.sky), else a month apart.
   static place(at: Sky, sign: Sign, k: number, n: number): number {
     return at?.signs.find(s => s.id === sign.id)?.at ?? k * 360 / Math.max(1, n);
