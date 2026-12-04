@@ -1,6 +1,6 @@
 {
- "written": "2026-12-04T04:11:14.584Z",
- "by": "nightly run 47063753929, rescored by OR-7493",
+ "written": "2026-12-04T08:33:36.710Z",
+ "by": "nightly run 47294479790",
  "readings": {
   "verdict": {
    "said": "the owner's last verdict of play is 2 of 10, and no fifth expedition made willingly",
@@ -9,95 +9,101 @@
    "fresh": 14
   },
   "cold": {
-   "said": "the latest round, aim-follower's, scored 85 of 100 on the first-hour rubric v1",
-   "at": "2026-11-29",
+   "said": "the latest round, careful-reader's, scored 84 of 100 on the reference-loop rubric v1",
+   "at": "2026-12-05",
    "from": "doc/cold-play/rounds",
    "fresh": 21
   },
   "defects": {
    "said": "0 P0 and 6 P1 open in the supported slice",
-   "at": "2026-12-04T04:11:14.584Z",
-   "from": "the tree at 74eab1a3b",
+   "at": "2026-12-04T08:33:36.710Z",
+   "from": "the tree at 2d2993307",
    "fresh": 2
   },
   "features": {
-   "said": "142 of 321 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (155 represented, 13 with one open)",
-   "at": "2026-12-04T04:11:14.584Z",
-   "from": "the tree at 74eab1a3b",
+   "said": "143 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (156 represented, 13 with one open)",
+   "at": "2026-12-04T08:33:36.710Z",
+   "from": "the tree at 2d2993307",
    "fresh": 2
   },
   "parity": {
    "said": "the clients diverge 0 times on what they offer and 0 on focus and questions, of zero allowed",
-   "at": "2026-12-04T04:11:14.584Z",
-   "from": "the tree at 74eab1a3b",
+   "at": "2026-12-04T08:33:36.710Z",
+   "from": "the tree at 2d2993307",
    "fresh": 2
   },
   "debt": {
    "said": "wrong-way layer edges 51, edges in folder cycles 228, closure-lint findings 417, stranded authored content 17, moves without a worthwhile lead 1",
-   "at": "2026-12-04T04:11:14.584Z",
-   "from": "the tree at 74eab1a3b",
+   "at": "2026-12-04T08:33:36.710Z",
+   "from": "the tree at 2d2993307",
    "fresh": 2
   },
   "exit": {
-   "said": "3 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human",
-   "at": "2026-12-04T04:11:14.584Z",
-   "from": "the tree at 74eab1a3b",
+   "said": "4 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human",
+   "at": "2026-12-04T08:33:36.710Z",
+   "from": "the tree at 2d2993307",
    "fresh": 2
   },
   "quality": {
-   "said": "30 of 33 measures within their bands; out: most clauses on one screen, four first hours 28 against ≤ 26; aims narrated that the menu offers, four first hours 3 against ≤ 0; continuity census breaches 1 against ≤ 0",
-   "at": "2026-12-03T08:31:56.319Z",
-   "from": "experience gate, nightly run 47063753929, rescored by OR-7493",
+   "said": "30 of 33 measures within their bands; out: most clauses on one screen, four first hours 38 against ≤ 26; aims narrated that the menu offers, four first hours 4 against ≤ 0; continuity census breaches 1 against ≤ 0",
+   "at": "2026-12-04T08:33:36.710Z",
+   "from": "experience gate, nightly run 47294479790",
    "fresh": 2
   },
   "performance": {
-   "said": "0 of 5 of BRIEF.md §4's targets met; new life to first frame 6.33 s against 1 s; new life to first act answered 6.47 s against 1.5 s; median decision, act and legal actions 21 ms against 15 ms; and 2 more",
-   "at": "2026-12-03T08:31:56.319Z",
-   "from": "experience gate, nightly run 47063753929, rescored by OR-7493",
+   "said": "0 of 5 of BRIEF.md §4's targets met; new life to first frame 7.14 s against 1 s; new life to first act answered 7.32 s against 1.5 s; median decision, act and legal actions 27 ms against 15 ms; and 2 more",
+   "at": "2026-12-04T08:33:36.710Z",
+   "from": "experience gate, nightly run 47294479790",
    "fresh": 2,
-   "score": 34
+   "score": 27
   },
   "world": {
-   "said": "7 world-gate targets at 72 of 100 toward their goals; fights per game hour at combat places, walked 0.82, its goal 2 (41); atlas colours met above ground in the first hour (median, of 5) 3, its goal 5 (60); first-town aims handed out, not uncovered (%) 31, its goal 0 (69); and 4 more",
-   "at": "2026-12-03T08:14:31.857Z",
-   "from": "world gate, nightly run 47063753929, rescored by OR-7493",
+   "said": "7 world-gate targets at 78 of 100 toward their goals; atlas colours met above ground in the first hour (median, of 5) 3, its goal 5 (60); first-town aims handed out, not uncovered (%) 29, its goal 0 (71); fights per game hour at combat places, walked 1.45, its goal 2 (73); and 4 more",
+   "at": "2026-12-04T08:13:36.915Z",
+   "from": "world gate, nightly run 47294479790",
    "fresh": 2,
-   "score": 72
+   "score": 78
   },
   "daily": {
-   "said": "2.2 a game day off the core loop, the census walks pooled (out of its band)",
-   "at": "2026-12-03T08:14:31.857Z",
-   "from": "world gate, nightly run 47063753929, rescored by OR-7493",
+   "said": "2.48 a game day off the core loop, the census walks pooled (out of its band)",
+   "at": "2026-12-04T08:13:36.915Z",
+   "from": "world gate, nightly run 47294479790",
    "fresh": 2
   },
   "exposure": {
    "said": "4 of the five Atlas colours both offered and taken, the median walk (reported, not held)",
-   "at": "2026-12-03T08:14:31.857Z",
-   "from": "world gate, nightly run 47063753929, rescored by OR-7493",
+   "at": "2026-12-04T08:13:36.915Z",
+   "from": "world gate, nightly run 47294479790",
    "fresh": 2
   },
   "novelty": {
-   "said": "504 words not seen before in the second hour of play, the median walk (reported, not held)",
-   "at": "2026-12-03T08:14:31.857Z",
-   "from": "world gate, nightly run 47063753929, rescored by OR-7493",
+   "said": "498 words not seen before in the second hour of play, the median walk (reported, not held)",
+   "at": "2026-12-04T08:13:36.915Z",
+   "from": "world gate, nightly run 47294479790",
    "fresh": 2
   },
   "atlas": {
    "said": "the strict pass holds: 0 coloured claims of the first act without a ground, 0 unjustified",
-   "at": "2026-12-03T08:31:56.319Z",
-   "from": "Atlas census, nightly run 47063753929",
+   "at": "2026-12-04T08:33:36.710Z",
+   "from": "Atlas census, nightly run 47294479790",
    "fresh": 2
   },
   "guards": {
-   "said": "35 of 39 world-gate guards hold; out: rounds of a fight with a swarm of beasts (three or more of a kind), delved (median) at 3; expeditions to afford the second rung (its first ware) at 7; what the fifth expedition brings home (coin) at 21; and 1 more",
-   "at": "2026-12-03T08:14:31.857Z",
-   "from": "world gate, nightly run 47063753929, rescored by OR-7493",
+   "said": "37 of 43 world-gate guards hold; out: rounds of a fight with a swarm of beasts (three or more of a kind), delved (median) at 3; coin and what a dealer pays for the level below the makers' works at 1485; what the fifth expedition brings home (coin) at -1; and 3 more",
+   "at": "2026-12-04T08:13:36.915Z",
+   "from": "world gate, nightly run 47294479790",
    "fresh": 2
   },
   "opening": {
    "said": "6 of 6 walks free of gamebreakers in their first 30 presses; 0 found",
-   "at": "2026-12-04T04:09:28.107Z",
-   "from": "the opening walks, nightly run 47063753929, rescored by OR-7493",
+   "at": "2026-12-04T08:17:18.149Z",
+   "from": "the opening walks, nightly run 47294479790",
+   "fresh": 2
+  },
+  "soak": {
+   "said": "longest life: ranger 61 days, warrior 61 days, monk 60 days, thief 27 days, mystic 18 days, mage 17 days; 24 lives over 4 runs, 3 with a broken invariant",
+   "at": "2026-12-04T06:43:32.887Z",
+   "from": "the soak's runs to run 4",
    "fresh": 2
   }
  }
