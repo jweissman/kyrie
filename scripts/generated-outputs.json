@@ -17,6 +17,7 @@
     {"path":"doc/architecture/mission-21/rules/srd-manifest.json","producer":"scripts/srd-manifest.ts","when":"install"},
     {"path":"doc/architecture/mission-21/rules/srd-manifest.md","producer":"scripts/srd-manifest.ts","when":"install"},
    {"path":"doc/architecture/mission-21/spec-audit.md","producer":"scripts/spec-audit.ts","when":"install"},
+   {"path":"doc/architecture/mission-22-beta/exit.md","producer":"scripts/health/exit.ts","when":"install"},
     {"path":"doc/architecture/orsino-coverage.md","producer":"src/cli/orsino-registry.ts","when":"install"},
     {"path":"doc/architecture/orsino-inventory.md","producer":"src/cli/orsino-registry.ts","when":"install"},
     {"path":"doc/architecture/perk-map.md","producer":"scripts/perk-map.ts","when":"install"},

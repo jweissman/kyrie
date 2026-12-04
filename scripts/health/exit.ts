@@ -1,10 +1,11 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PlanningViews } from '../planning-views';
 import { RegisterTickets, type Row } from '../register-tickets';
 import { ColdPlay, type ColdRound } from './cold-play';
 import { PerformanceSynthesis, type PerformanceRow } from './performance';
+import { AtomicFile } from '../../src/cli/atomic-file';
 
 // M22-beta's exit conditions (doc/architecture/mission-22-beta/BRIEF.md §11), each read from the instruments that
 // already measure it, never kept by hand: the slice's gate (1); the parity and separation censuses, the Atlas census
@@ -164,7 +165,7 @@ export class MissionExit {
   static run(write: boolean): number {
     const cs = this.conditions();
     console.log(this.said(cs).join('\n'));
-    if (write) { writeFileSync(join(this.root, this.page), this.markdown(cs)); }
+    if (write) { AtomicFile.writeSync(join(this.root, this.page), this.markdown(cs)); }
     return 0;
   }
 }
