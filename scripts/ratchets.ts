@@ -22,6 +22,8 @@ import { SheetCensus } from './sheet-census';
 import { PerkMap } from './perk-map';
 import { PerkForms } from '../src/canon/perk-forms';
 import { KyrWriters } from './kyr-writers';
+import { KyrModern } from './kyr-modern';
+import { KyrCensus } from './kyr-modern/census';
 
 if (import.meta.main) {
   const [command, ...args] = process.argv.slice(2);
@@ -43,6 +45,7 @@ if (import.meta.main) {
         stock: empty.stock.length }),
       ...Ratchets.falling('sheet-census', { ...sheet }),
       ...Ratchets.falling('kyr-writers.files', writers.files),
+      ...KyrModern.improvements(KyrModern.counted(KyrCensus.run())),
       ...Ratchets.falling('layers', RatchetEdges.measure(Ratchets.group('layers'), Layers.edges())),
       ...Ratchets.falling('cycles', RatchetEdges.measure(Ratchets.group('cycles'), Cycles.edges())),
       ...KnowledgeRatchets.improvements(Ratchets.read('ratchets.json'), KnowledgeDoor.count()),

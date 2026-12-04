@@ -2,21 +2,21 @@
 // The modernity census of the Kyr corpus (the owner, 28 November: "modernizing old Kyr code if things could be
 // expressed more nicely"): where data/'s Kyr and templates write by hand what the language now says plainly, by kind
 // (scripts/kyr-modern/census.ts), ready to write so or left with why, and by file. Held as a ratchet that may only
-// fall (test/small/kyr-modern.test.ts, test/small/kyr-modern.baseline.json).
+// fall (test/small/kyr-modern.test.ts, ratchets.json).
 //   bun scripts/kyr-modern.ts                 the counts, by kind and by the files with most
 //   bun scripts/kyr-modern.ts --left          each one left, and why
 //   bun scripts/kyr-modern.ts --write         the baseline written again (it may only fall)
 //   bun scripts/kyr-modern.ts --convert=once  the ready ones of those kinds written so, each file proved the same
 //     [--under=data/adventures,…]             module but for its latch against HEAD (scripts/kyr-modern/verify.ts);
 //                                             only those under the paths given, if any
-import { writeFileSync } from 'node:fs';
 import { KyrCensus, type Found, type Kind } from './kyr-modern/census';
 import { KyrConvert } from './kyr-modern/convert';
 import { KyrVerify } from './kyr-modern/verify';
+import { Ratchets } from './ratchet-ledger';
+import type { RatchetLedger } from './ratchet-merge';
 
 export interface Counted { kinds: Record<Kind, { all: number; ready: number }>; files: Record<string, number> }
 export class KyrModern {
-  static readonly baseline = 'test/small/kyr-modern.baseline.json';
   static readonly kinds: Kind[] = ['once', 'double', 'pair', 'legacy'];
   static counted(found: Found[]): Counted {
     const kinds = Object.fromEntries(this.kinds.map(k => [k, { all: 0, ready: 0 }])) as Counted['kinds'];
@@ -28,6 +28,32 @@ export class KyrModern {
     }
     return { kinds, files: Object.fromEntries(Object.entries(files).sort(([a], [b]) => a.localeCompare(b))) };
   }
+  static kept(): Counted {
+    const ledger = Ratchets.read('ratchets.json');
+    const kinds = Object.fromEntries(this.kinds.map(kind => {
+      const all = ledger[`kyr-modern.kinds.${kind}.all`], ready = ledger[`kyr-modern.kinds.${kind}.ready`];
+      if (!all || !ready || all.direction !== 'min' || ready.direction !== 'min') {
+        throw new Error(`Missing Kyr modernity ratchet ${kind}`);
+      }
+      return [kind, { all: all.value, ready: ready.value }];
+    })) as Counted['kinds'];
+    const files = Object.fromEntries(Object.entries(Ratchets.group('kyr-modern.files')).filter(([, value]) => value > 0));
+    return { kinds, files };
+  }
+  static improvements(now: Counted): RatchetLedger {
+    const kept = this.kept();
+    if (this.kinds.some(kind => now.kinds[kind].all > kept.kinds[kind].all
+      || now.kinds[kind].ready > kept.kinds[kind].ready)
+      || Object.entries(now.files).some(([file, value]) => value > (kept.files[file] ?? 0))) {
+      throw new Error('Kyr modernity counts increased');
+    }
+    const kinds = Object.fromEntries(this.kinds.flatMap(kind => [
+      [`kyr-modern.kinds.${kind}.all`, { direction: 'min' as const, value: now.kinds[kind].all }],
+      [`kyr-modern.kinds.${kind}.ready`, { direction: 'min' as const, value: now.kinds[kind].ready }],
+    ]));
+    return { ...Ratchets.falling('kyr-modern.files', now.files), ...kinds };
+  }
+  static update(now: Counted): void { Ratchets.update(this.improvements(now)); }
   private static report(found: Found[]) {
     const { kinds, files } = this.counted(found);
     for (const k of this.kinds) { console.log(`${k.padEnd(7)} ${kinds[k].all} (${kinds[k].ready} ready)`); }
@@ -58,7 +84,7 @@ export class KyrModern {
       for (const f of found.filter(x => x.left)) { console.log(`${f.kind}\t${f.file}:${f.line}\t${f.id}\t${f.left}`); }
       return 0;
     }
-    if (args.includes('--write')) { writeFileSync(this.baseline, JSON.stringify(this.counted(found), null, 1) + '\n'); }
+    if (args.includes('--write')) { this.update(this.counted(found)); }
     this.report(found);
     return 0;
   }
