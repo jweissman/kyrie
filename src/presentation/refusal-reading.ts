@@ -3,6 +3,8 @@ import { type Operator, type Predicate, ModuleWriter, EntityIndex } from 'kyr-la
 import type { PublicChoice } from './action-presentation';
 import { PlayerView } from './player-view';
 import { PlayerRevision } from './player-revision';
+// A full company's offer, read beside a refused service (Withheld reads both from here).
+export { FullReading } from './full-reading';
 
 // A service someone will not give the company: a bed, a cure, goods. What it is, and who refuses.
 export interface Refused { choice: PublicChoice; action: Operator; host: string }

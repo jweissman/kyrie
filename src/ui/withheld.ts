@@ -2,8 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import type { Row } from '../presentation/grouping-types';
 import { SkillReading, type Wanting } from '../presentation/skill-reading';
 import { CoinReading } from '../presentation/coin-reading';
-import { RefusalReading } from '../presentation/refusal-reading';
-import { FullReading } from '../presentation/full-reading';
+import { RefusalReading, FullReading } from '../presentation/refusal-reading';
 
 // The choices, with who makes each skilled one possible; and what the company could do, and why not now: a skill or
 // a thing nobody in it has (SkillReading), the coin for a ware on a counter (CoinReading), someone's will to serve it
