@@ -3,6 +3,7 @@
   "source": [
     "site.scene",
     "site.kyr",
+    "pyrrh.persona",
     "nim.persona",
     "people.scene",
     "people.kyr",
