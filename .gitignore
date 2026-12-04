@@ -8,6 +8,8 @@ out
 /web/lookbook/rows.generated.json
 /doc/lookbook/specimens.html
 /data/generation/tables/stones.generated.json
+/src/canon/perks.read.generated.json
+/doc/architecture/perk-map.md
 # the old places of out/site and out/kyrie, kept ignored where a checkout still has them
 /site
 dist

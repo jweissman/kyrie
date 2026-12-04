@@ -30,7 +30,7 @@
     "three": "0.169.0"
   },
   "scripts": {
-    "postinstall": "bun scripts/build-bundles.ts",
+    "postinstall": "bun --cwd ${TMPDIR:-/tmp} \"$PWD/scripts/perk-reading.ts\" \"$PWD\" && bun scripts/build-bundles.ts",
     "arena": "bun run scripts/arena.ts",
     "test": "bun test --parallel --timings=test/timings.json",
     "test:quick": "bun scripts/test-quick.ts",
@@ -62,9 +62,9 @@
     "check:quick:run": "bun run typecheck:fast && bun run lint:fast && bun run test:quick",
     "build": "bun build --compile ./src/cli/kyrie.ts --outfile out/kyrie",
     "docs:build": "bun scripts/feature-map.ts --write",
-    "web:bundle": "bun scripts/build-bundles.ts",
-    "web:build": "bun scripts/generation-stones.ts --write && bun run scripts/build-web.ts",
-    "web:dev": "bun scripts/generation-stones.ts --write && bun run scripts/build-web.ts --serve"
+    "web:bundle": "bun --cwd ${TMPDIR:-/tmp} \"$PWD/scripts/perk-reading.ts\" \"$PWD\" && bun scripts/build-bundles.ts",
+    "web:build": "bun run web:bundle && bun run scripts/build-web.ts",
+    "web:dev": "bun run web:bundle && bun run scripts/build-web.ts --serve"
   },
   "bin": {
     "kyrie": "./bin/kyrie"
