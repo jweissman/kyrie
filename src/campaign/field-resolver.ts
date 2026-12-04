@@ -50,7 +50,7 @@ export class FieldResolver {
       return FieldUse.perform(creatures, [call.args[1]!], { ability: call.args[0]!, caster: call.args[1]!,
         target: call.args[1]!, seed, service: 'reward' });
     }
-    if (['prepare', 'improve', 'endow', 'learn', 'teach', 'feat', 'perk', 'school', 'tutor'].includes(call.name)) {
+    if (['prepare', 'improve', 'endow', 'learn', 'teach', 'feat', 'perk', 'bestow', 'school', 'tutor'].includes(call.name)) {
       return FieldUse.study(creatures, call.name, call.args);
     }
     if (call.name === 'invoke' && FieldUse.carries(call.args[0]!)) {

@@ -1,0 +1,88 @@
+import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { KyrTemplates } from '../src/world/kyr-template';
+import { Tiny } from './support/tiny';
+import { ModuleWriter, World } from 'kyr-lang';
+
+// The one who waits on the ledge above the first deep is a companion with a story of their own (OR-7452; the owner,
+// 4 December: "always have at least a few stories … a paragon quest that grants a perk, a turn in a personal arc
+// quest, a dramatic death or exit from the stage — although if you intervene they can live a quiet life"). Proved on
+// data/generation/town/below.kyrt's own sections, filled for a tiny deep: the ledge, the first level's far room, the
+// last level's, and the Company's house, a step apart.
+class Ledge {
+  static readonly template = KyrTemplates.parse(readFileSync('data/generation/town/below.kyrt', 'utf8'));
+  static async start(kind: 'delver' | 'mourner') {
+    const values = { w: 'ledge', site: 'the old workings', name: 'Lambert', he: 'he', his: 'his', him: 'him',
+      calling: 'warrior', fee: '0', town: 'Oakhythe', folk: 'human', t: 'oak', first: 'far', last: 'bottom',
+      house: 'house' };
+    const lines = KyrTemplates.choose(this.template, 'ledge', values, { waiting: kind })
+      .filter(s => s.group !== 'left').flatMap(s => KyrTemplates.fill(s.lines, values));
+    const kyr = `Module p "The ledge" {
+      Place field "Field" is wilderness.
+      Place house "the Company's house" is room within field at 0, 0.
+      Place ledge "the ledge" is room within field at 1, 0.
+      Place far "the far gallery" is room within field at 2, 0.
+      Place bottom "the bottom" is room within field at 3, 0.
+      Passage stair "the stair" between house and ledge. Passage on "a gallery" between ledge and far.
+      Passage down "a shaft" between far and bottom. Place elsewhere "somewhere else" is room.
+      Company party "You" of 1 at ledge.
+      ${lines.join('\n')}
+    }`;
+    return Tiny.start(kyr, { seed: 'ledge', horizon: ['care'], party: [{ name: 'Hawise', raceId: 'human', classId: 'warrior' }] });
+  }
+  static traits(t: Tiny, name: string): string[] {
+    const store = (t.campaign as unknown as { tickState: { creatures: { peek(id: string): { name?: string;
+      traits?: string[] } }; definition: { actors: { id: string; members: string[] }[] } } }).tickState;
+    const members = store.definition.actors.find(a => a.id === 'party')!.members.map(id => store.creatures.peek(id));
+    return members.find(m => m.name === name)?.traits ?? [];
+  }
+  // A fact of the module's own ids (p__…), the company's by default.
+  static holds(t: Tiny, name: string, ...args: string[]): boolean {
+    return t.world.holds(World.key(ModuleWriter.call(`p__${name}`, ...(args.length ? args.map(a => `p__${a}`) : ['party']))));
+  }
+}
+
+describe('the companion on the ledge above the first deep', () => {
+  it('tells three stories, and its mother\'s face, found by the mark it told of, teaches the Searcher perk', async () => {
+    const t = await Ledge.start('delver'), j = t.journey;
+    await t.play('Ask Lambert whether he would come down with you', 'Ask Lambert to join');
+    await t.play('Ask Lambert about the old ore', 'Ask Lambert about his mother', 'Ask Lambert why he came alone');
+    for (const n of [1, 2, 3]) { expect(t.world.holds(World.key(ModuleWriter.call('knows', 'party', `p__ledge_wt_story${n}`)))).toBe(true); }
+    expect(j.offers('Search the far wall')).toBe(false);
+    await t.play('>p__far', 'Search the far wall for the hammer and star with Lambert');
+    expect(Ledge.traits(t, 'Lambert')).toContain('searcher');
+    expect(Ledge.holds(t, 'ledge_wt_found')).toBe(true);
+    // Not having seen the bottom, he turns for home, and at the Company's house keeps a quiet life.
+    await t.play('Ask Lambert what he means to do now');
+    expect(Ledge.holds(t, 'ledge_wt_bound_home')).toBe(true);
+    await t.play('>p__ledge', '>p__house');
+    expect(Ledge.holds(t, 'ledge_wt_settled')).toBe(true);
+    expect(t.world.holds(World.key(ModuleWriter.call('travelsWith', 'p__ledge_waiting', 'party')))).toBe(false);
+    expect(t.where('p__ledge_waiting')).toBe('p__house');
+  }, 60000);
+
+  it('once the company has seen the bottom, goes on into the dark, or is talked out of it', async () => {
+    for (const stay of [false, true]) {
+      const t = await Ledge.start('mourner');
+      await t.play('Ask Lambert whether he would come down with you', 'Ask Lambert to join',
+        'Ask Lambert about his brother', 'Ask Lambert what his brother carried', '>p__far',
+        'Look for the blue glass with Lambert');
+      expect(Ledge.traits(t, 'Lambert')).toContain('watchful');
+      expect(Ledge.holds(t, 'ledge_wt_found')).toBe(true);
+      await t.play('>p__bottom', '>p__far', 'Ask Lambert what he means to do now');
+      expect(Ledge.holds(t, 'ledge_wt_bound_deep')).toBe(true);
+      await t.play('>p__bottom');
+      expect(Ledge.holds(t, 'ledge_wt_parting')).toBe(true);
+      if (stay) {
+        await t.play('Talk Lambert out of going on');
+        expect(Ledge.holds(t, 'ledge_wt_settled')).toBe(true);
+        expect(t.where('p__ledge_waiting')).toBe('p__house');
+      } else {
+        await t.play('Wait an hour');
+        expect(Ledge.holds(t, 'ledge_wt_gone')).toBe(true);
+        expect(t.where('p__ledge_waiting')).toBe('p__elsewhere');
+        expect(t.world.holds(World.key(ModuleWriter.call('travelsWith', 'p__ledge_waiting', 'party')))).toBe(false);
+      }
+    }
+  }, 60000);
+});

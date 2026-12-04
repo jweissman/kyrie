@@ -8,6 +8,11 @@
 // (DeepSites.beside, OR-2134): a section may be written for what it is or its art ("--- … if barrow", "if bone"), and
 // may name its rooms by role, run together ({vent}, the barrow's light-box; {stairfoot}). Change what is said or left
 // here; nothing in the engine needs to change.
+// The one who waits is a companion with a story of their own (OR-7452; the owner, 4 December: "always have at least a
+// few stories"): three told on the way, each a fact the company keeps; a paragon quest at the far room of the first
+// level ({first}) that only what they told finds, and that gives them a perk; a turn once it is done, read from
+// whether the company has been down to the last level ({last}); and an exit the world keeps: gone on into the dark
+// below, or, talked out of it, a quiet life at the Company's house in {town} ({house}). {t} is the town's id.
 --- left
   // An earlier party's cache on the ledge, under a slab: a lantern with oil in it, food, a rope.
   Discovery {w}_ledge_cache "Under a loose slab at the back of the ledge, an earlier party's cache." {
@@ -28,6 +33,42 @@
     Says "'I got this far alone,' says {name}. 'Not further. Take me down with you: {fee} coin.'".
     On discuss { Assert willing({w}_waiting, actor). }
   }
+  // What {he} tells on the way: the vein, the mark on its face, and that it goes on below.
+  Entity {w}_wt_story1: fact "The diggers of {town} shut the old vein of {site} when its roof came down on six of them.".
+  Entity {w}_wt_story2: fact "{name}'s mother cut a hammer and a star into every face she worked in {site}.".
+  Entity {w}_wt_story3: fact "{name}'s mother swore the vein runs on under the last level of {site}, where nobody dug.".
+  Entity {w}_wt_face: fact "The hammer and star on the far wall of the first level of {site}: {name}'s mother's last face.".
+  Topic {w}_wt_tell1 with {w}_waiting "Ask {name} about the old ore" when travelsWith({w}_waiting, actor) once {
+    Says "'The roof came down on six of them,' says {name}. 'After that {town} shut the vein and dug turnips.'".
+    On discuss { Assert knows(actor, {w}_wt_story1). }
+  }
+  Topic {w}_wt_tell2 with {w}_waiting "Ask {name} about {his} mother" when knows(actor, {w}_wt_story1) and travelsWith({w}_waiting, actor) once {
+    Says "'She was one of the six,' says {name}. 'She cut a hammer and a star at every face she worked. I want to find her last one.'".
+    On discuss { Assert knows(actor, {w}_wt_story2). }
+  }
+  Topic {w}_wt_tell3 with {w}_waiting "Ask {name} why {he} came alone" when travelsWith({w}_waiting, actor) once {
+    Says "'The others laughed at me,' says {name}. 'My mother swore the vein runs on under the bottom of it all. Nobody believed her.'".
+    On discuss { Assert knows(actor, {w}_wt_story3). }
+  }
+  // The paragon quest: {his} mother's last face, found only by the mark {he} told of; reading it teaches {him} to find
+  // what was put away (the Searcher perk).
+  Action {w}_wt_quest(actor: group, member: member, site: place) "Search the far wall for the hammer and star with {name}" {
+    Speaker {w}_waiting.
+    Requires able(actor) and at(actor, site) and at(actor, {first}) and travelsWith({w}_waiting, actor) and memberOf(member, actor) and joinedAs(member, {w}_waiting) and awake(member) and knows(actor, {w}_wt_story2) and not {w}_wt_found(actor).
+    Time 30 minutes.
+    Resolve bestow(member, searcher).
+    On success { Assert {w}_wt_found(actor). Assert {w}_perk_given(member, searcher). Assert knows(actor, {w}_wt_face). }
+    Result "Under the soot is a hammer and a star. {name} puts a hand flat on it, then reads every seam around it.".
+  }
+  // The turn: what {he} means to do, once the face is found, by whether the company has seen the bottom of it all.
+  Topic {w}_wt_turn_deep with {w}_waiting "Ask {name} what {he} means to do now" when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and been(actor, {last}) and not {w}_wt_bound(actor) once {
+    Says "'You have been to the bottom,' says {name}. 'The vein goes on under it. Next time we are down there, I go on.'".
+    On discuss { Assert {w}_wt_bound(actor). Assert {w}_wt_bound_deep(actor). }
+  }
+  Topic {w}_wt_turn_home with {w}_waiting "Ask {name} what {he} means to do now" when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and not been(actor, {last}) and not {w}_wt_bound(actor) once {
+    Says "'I found her,' says {name}. 'When we are next up at the Company's fire, I stop there. {town} should know where the vein is.'".
+    On discuss { Assert {w}_wt_bound(actor). Assert {w}_wt_bound_home(actor). }
+  }
 --- waiting mourner 1
   // One who came down after someone who went below and did not come up.
   Person {w}_waiting "{name}" at {w} { Role "come down after a brother who went below". Ancestry {folk}. Calling {calling}. Peaceable. Pronouns {he}. }
@@ -36,3 +77,57 @@
     Says "'My brother went down at the turn of the year,' says {name}. 'I will come for {fee} coin. If we find him, we bring him up.'".
     On discuss { Assert willing({w}_waiting, actor). }
   }
+  // What {he} tells on the way: the party {his} brother went with, the lamp he carried, and where he meant to go.
+  Entity {w}_wt_story1: fact "{name}'s brother went down into {site} at the turn of the year, with a party of the Company.".
+  Entity {w}_wt_story2: fact "{name}'s brother carried their father's lamp, the one with the blue glass.".
+  Entity {w}_wt_story3: fact "{name}'s brother meant to reach the bottom of {site}, and said so in {town}.".
+  Entity {w}_wt_face: fact "The blue-glassed lamp on the far side of the first level of {site}: {name}'s brother went on past it.".
+  Topic {w}_wt_tell1 with {w}_waiting "Ask {name} about {his} brother" when travelsWith({w}_waiting, actor) once {
+    Says "'He went with the Company at the turn of the year,' says {name}. 'The rest came up. He did not.'".
+    On discuss { Assert knows(actor, {w}_wt_story1). }
+  }
+  Topic {w}_wt_tell2 with {w}_waiting "Ask {name} what {his} brother carried" when knows(actor, {w}_wt_story1) and travelsWith({w}_waiting, actor) once {
+    Says "'Our father's lamp,' says {name}. 'It has a blue glass. You would see it a long way off in the dark.'".
+    On discuss { Assert knows(actor, {w}_wt_story2). }
+  }
+  Topic {w}_wt_tell3 with {w}_waiting "Ask {name} where {his} brother meant to go" when travelsWith({w}_waiting, actor) once {
+    Says "'The bottom,' says {name}. 'He told the whole taproom so. That is why the rest came up without him.'".
+    On discuss { Assert knows(actor, {w}_wt_story3). }
+  }
+  // The paragon quest: the lamp, found by its blue glass; keeping watch where he last stood teaches {him} the Watchful
+  // perk.
+  Action {w}_wt_quest(actor: group, member: member, site: place) "Look for the blue glass with {name}" {
+    Speaker {w}_waiting.
+    Requires able(actor) and at(actor, site) and at(actor, {first}) and travelsWith({w}_waiting, actor) and memberOf(member, actor) and joinedAs(member, {w}_waiting) and awake(member) and knows(actor, {w}_wt_story2) and not {w}_wt_found(actor).
+    Time 30 minutes.
+    Resolve bestow(member, watchful).
+    On success { Assert {w}_wt_found(actor). Assert {w}_perk_given(member, watchful). Assert knows(actor, {w}_wt_face). }
+    Result "The lamp stands cold in a niche, its blue glass whole. {name} sits beside it a long while, listening to the dark.".
+  }
+  // The turn: what {he} means to do, once the lamp is found, by whether the company has seen the bottom of it all.
+  Topic {w}_wt_turn_deep with {w}_waiting "Ask {name} what {he} means to do now" when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and been(actor, {last}) and not {w}_wt_bound(actor) once {
+    Says "'He is not at the bottom you reached,' says {name}. 'So there is more of it. Next time we are down there, I go on.'".
+    On discuss { Assert {w}_wt_bound(actor). Assert {w}_wt_bound_deep(actor). }
+  }
+  Topic {w}_wt_turn_home with {w}_waiting "Ask {name} what {he} means to do now" when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and not been(actor, {last}) and not {w}_wt_bound(actor) once {
+    Says "'The lamp is enough,' says {name}. 'When we are next up at the Company's fire, I stop there.'".
+    On discuss { Assert {w}_wt_bound(actor). Assert {w}_wt_bound_home(actor). }
+  }
+// The ledge companion's arc, whichever waits there (OR-7452): what the turn bound them to, played out. Bound for the
+// deep, at the last level {he} says so; an hour on, unless talked out of it, {he} goes on alone into the dark and is
+// not the company's again. Talked out of it, or bound for home, {he} keeps a quiet life at the Company's house.
+--- arc
+  Relation {w}_wt_found(group). Relation {w}_wt_bound(group). Relation {w}_wt_bound_deep(group). Relation {w}_wt_bound_home(group).
+  Relation {w}_wt_parting(group). Relation {w}_wt_gone(group). Relation {w}_wt_settled(group).
+  Relation {w}_perk_given(member, perk). Measure {w}_wt_at(group).
+  Rule {w}_wt_brink when {w}_wt_bound_deep(party) and travelsWith({w}_waiting, party) and at(party, {last}) and not {w}_wt_parting(party) says "{name} looks past the last of the lamplight. 'Here is where I go on,' {he} says." { Assert {w}_wt_parting(party). Set {w}_wt_at(party) to watch(clock). }
+  Action {w}_wt_stay(actor: group, site: place) "Talk {name} out of going on" {
+    Speaker {w}_waiting.
+    Requires able(actor) and at(actor, site) and {w}_wt_parting(actor) and travelsWith({w}_waiting, actor) and not {w}_wt_gone(actor).
+    Time 10 minutes.
+    On success { Retract travelsWith({w}_waiting, actor). Assert at({w}_waiting, {house}). Assert {w}_wt_settled(actor). }
+    Result "{name} hears you out, then laughs once. 'Then I will tend the Company's lamp for you instead,' {he} says, and turns for the stair.".
+  }
+  Rule {w}_wt_goes_on when {w}_wt_parting(party) and travelsWith({w}_waiting, party) and not {w}_wt_settled(party) and watch(clock) >= {w}_wt_at(party) + 6 says "{name} takes a lamp and goes on into the dark below, and does not look back." { Retract travelsWith({w}_waiting, party). Assert at({w}_waiting, elsewhere). Assert {w}_wt_gone(party). }
+  Rule {w}_wt_home when {w}_wt_bound_home(party) and travelsWith({w}_waiting, party) and at(party, {house}) and not {w}_wt_settled(party) says "{name} sets down {his} pack by the Company's fire. 'This is where I stop,' {he} says." { Retract travelsWith({w}_waiting, party). Assert at({w}_waiting, {house}). Assert {w}_wt_settled(party). }
+  Observe {w}_wt_settled_seen at {house} as fixture when {w}_wt_settled(party) "{name} keeps the Company's fire now, and asks after every party that comes up.".

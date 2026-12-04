@@ -171,6 +171,15 @@ export class Advancement {
     creature.traits = [...creature.traits ?? [], id];
     creature.state.advances!.perks!--;
   }
+  // Given a perk for a deed (Resolve bestow: a companion's paragon quest done, OR-7452), no level's choice spent; one
+  // already held, or a member senseless, is given nothing. The perk is named as the module that gives it names it,
+  // under its installation's prefix where it has one (a perk is the rules', declared after the module is namespaced).
+  static bestow(creature: Creature, named: string): boolean {
+    const id = Traits.of(named) ? named : named.replace(/^\w*?__/, '');
+    if (creature.state.hp === 0 || creature.traits?.includes(id) || Traits.of(id)?.category !== 'perk') { return false; }
+    creature.traits = [...creature.traits ?? [], id];
+    return true;
+  }
   // Takes a feat: the trait, and the abilities it grants.
   static feat(creature: Creature, id: string) {
     if (!this.feats(creature).includes(id)) { throw new Error(`${creature.id} cannot take ${id}`); }

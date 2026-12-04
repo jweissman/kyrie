@@ -207,7 +207,9 @@ export class RegionUndertown {
       // What the shrine-keeper can say of each depth below the first, once the company has been above it.
       ...wooded ? WoodsCounsel.lines({ t, w, priest: `${t}_priest` }, ModuleSource.text(deep), x => DeepSites.defenses(x))
         : [],
-      ...this.below(region, s, { w, site: site.name, deep: beside }),
+      ...this.below(region, s, { w, site: site.name, deep: { ...beside,
+        ...this.depths(region, site, { purpose, wooded }),
+        house: wooded ? `${t}_taproom` : SettlementWriter.standing(region, s, 'innkeeper') } }),
       ...this.tally(region, s, { site, deep, purpose, wooded })];
   }
   // The town's tally-board and its Company: work that always pays, all of it down in the deep (TownTally).
@@ -246,6 +248,16 @@ export class RegionUndertown {
     const { purpose, layout } = DeepSites.laid(region, site, at);
     return DeepSites.beside(purpose, layout);
   }
+  // Where the ledge's companion's own matter lies below (OR-7452): the far room of the first level ({first}) and of the
+  // last ({last}), each the room furthest along its level from the way in, as the tally's marks are.
+  private static depths(region: Region, site: Site, at: { purpose: DeepPurpose; wooded: boolean }):
+    Record<string, string> {
+    const levels = DeepSites.laid(region, site, at).layout.levels;
+    return { first: this.farthest(levels[0]!.rooms), last: this.farthest(levels.at(-1)!.rooms) };
+  }
+  private static farthest(rooms: { id: string; x: number; y: number }[]): string {
+    return [...rooms].sort((a, b) => b.x - a.x || a.y - b.y)[0]!.id;
+  }
   // The stair below the vault made ready to go on from (data/generation/town/below.kyrt): what an earlier party left
   // on its ledge, and someone waiting there who would come down for a fee (OR-311).
   // Its template chosen and filled with the deep place's purpose and rooms beside the ledge's own values, so that a
@@ -261,7 +273,7 @@ export class RegionUndertown {
         ...Object.values(this.hand(region, s.id))]), reserved: region.reserved });
     const calling = RegionRecruits.fighting(ancestry);
     const values = { ...at.deep, w: at.w, site: at.site, name, he: pronoun, his: pronoun === 'she' ? 'her' : 'his',
-      him: pronoun === 'she' ? 'her' : 'him', calling, fee: '6', town: s.name, folk: ancestry };
+      him: pronoun === 'she' ? 'her' : 'him', calling, fee: '6', town: s.name, folk: ancestry, t: s.id };
     return KyrTemplates.choose(this.ledge, key, values)
       .flatMap(x => KyrTemplates.declared(x.lines, values, 'undertown below'));
   }

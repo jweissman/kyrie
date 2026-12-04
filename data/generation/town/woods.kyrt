@@ -287,3 +287,63 @@
   // Beheld only by a light: in the pitch dark the ledge is heard, not seen (the narration's senses, 29 November).
   Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) and not benighted(party) says {!awe} { Assert {w}_beheld(party). }
   Observe {w}_dark at {w} as sound when benighted(party) "Your foot finds the edge of a ledge. Far below, water drips into water.".
+// The town's traveller, met at the fire, is a companion with a story of their own (OR-7452; the owner, 4 December:
+// "always have at least a few stories"): what the old boar did to a friend of theirs, told only on the way; a paragon
+// quest, the boar put down with them along and its tusk laid where the friend lies, that gives them a perk; a turn
+// once it is done, read from whether the company has been below the stones; and an exit the world keeps: gone down the
+// road out of {town}, or, asked to stay, a quiet life at the Company's fire in the taproom.
+--- companion
+  Relation {t}_tr_stood(group). Relation {t}_tr_laid(group). Relation {t}_tr_bound(group).
+  Relation {t}_tr_bound_stay(group). Relation {t}_tr_bound_road(group). Relation {t}_tr_parting(group).
+  Relation {t}_tr_gone(group). Relation {t}_tr_settled(group). Relation {t}_tr_perk_given(member, perk).
+  Measure {t}_tr_at(group).
+  Entity {t}_tr_story1: fact "Two winters ago the old boar broke its tusk on the spear of the traveller's friend. The friend died of the wound.".
+  Entity {t}_tr_story2: fact "The charcoal-burners buried the traveller's friend under a cold hearth in their clearing, the winter before they left.".
+  Entity {t}_tr_story3: fact "The traveller came to {town} to see the old boar dead, and has not dared the holly alone.".
+  Entity {t}_tr_tusk: fact "The old boar's tusk lies on the cold hearth in the burners' clearing, over the traveller's friend.".
+  Topic {t}_tr_tell1 with {t}_traveller "Ask {{t}_traveller} about the old boar" when travelsWith({t}_traveller, actor) once {
+    Says "'It broke a tusk on my friend's spear,' says {{t}_traveller}. 'Two winters ago. He walked home holding his side and was dead by the morning.'".
+    On discuss { Assert knows(actor, {t}_tr_story1). }
+  }
+  Topic {t}_tr_tell2 with {t}_traveller "Ask {{t}_traveller} where the friend lies" when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
+    Says "'The burners put him under a cold hearth in their clearing,' says {{t}_traveller}. 'Nobody has burned there since.'".
+    On discuss { Assert knows(actor, {t}_tr_story2). }
+  }
+  Topic {t}_tr_tell3 with {t}_traveller "Ask {{t}_traveller} about coming to {town}" when travelsWith({t}_traveller, actor) once {
+    Says "'The boar,' says {{t}_traveller}. 'I wanted to see it dead. Then I stood at the edge of the holly and could not go in alone.'".
+    On discuss { Assert knows(actor, {t}_tr_story3). }
+  }
+  // The boar put down with the traveller along: the first half of the undertaking.
+  Rule {t}_tr_boar_down when travelsWith({t}_traveller, party) and not able({t}_wood_boar) and at(party, {t}_wood_wallow) and not {t}_tr_stood(party) says "{{t}_traveller} stands over the old boar a long time, then works the broken stump of its tusk free with a knife." { Assert {t}_tr_stood(party). }
+  // The paragon quest: the tusk laid on the friend's hearth, which only the story told finds; standing to the boar and
+  // laying it to rest teaches the traveller to see the shape of a fight (the Tactician perk).
+  Action {t}_tr_quest(actor: group, member: member, site: place) "Lay the boar's tusk on the cold hearth with {{t}_traveller}" {
+    Speaker {t}_traveller.
+    Requires able(actor) and at(actor, site) and at(actor, {t}_wood_burners) and travelsWith({t}_traveller, actor) and memberOf(member, actor) and joinedAs(member, {t}_traveller) and awake(member) and knows(actor, {t}_tr_story2) and {t}_tr_stood(actor) and not {t}_tr_laid(actor).
+    Time 30 minutes.
+    Resolve bestow(member, tactician).
+    On success { Assert {t}_tr_laid(actor). Assert {t}_tr_perk_given(member, tactician). Assert knows(actor, {t}_tr_tusk). }
+    Result "{{t}_traveller} finds the hearth by its ring of stones and sets the tusk on it. 'There,' says {{t}_traveller}, and walks back to the ride lighter.".
+  }
+  Observe {t}_tr_tusk_seen at {t}_wood_burners as fixture when {t}_tr_laid(party) "A boar's broken tusk lies on one cold hearth, yellow against the black.".
+  // The turn: what the traveller means to do with the boar dead, by whether the company has been below the stones.
+  Topic {t}_tr_turn_stay with {t}_traveller "Ask {{t}_traveller} what comes next" when travelsWith({t}_traveller, actor) and {t}_tr_laid(actor) and been(actor, {w}) and not {t}_tr_bound(actor) once {
+    Says "'You go down under the stones and come back,' says {{t}_traveller}. 'The Company could use a fellow at its fire who knows the woods. Next time we are in the taproom, I stay.'".
+    On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_stay(actor). }
+  }
+  Topic {t}_tr_turn_road with {t}_traveller "Ask {{t}_traveller} what comes next" when travelsWith({t}_traveller, actor) and {t}_tr_laid(actor) and not been(actor, {w}) and not {t}_tr_bound(actor) once {
+    Says "'Onward,' says {{t}_traveller}. 'I came for the boar. Next time we are on the green, I go.'".
+    On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_road(actor). }
+  }
+  // The exit: on the green, bound for the road, the traveller says goodbye; an hour on, unless asked to stay, gone.
+  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack on the green. 'This is me,' says {{t}_traveller}, looking down the road." { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
+  Action {t}_tr_stay(actor: group, site: place) "Ask {{t}_traveller} to stay in {town}" {
+    Speaker {t}_traveller.
+    Requires able(actor) and at(actor, site) and {t}_tr_parting(actor) and travelsWith({t}_traveller, actor) and not {t}_tr_gone(actor).
+    Time 10 minutes.
+    On success { Retract travelsWith({t}_traveller, actor). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(actor). }
+    Result "{{t}_traveller} looks down the road a long while. 'A bed by the Company's fire, then,' says {{t}_traveller}.".
+  }
+  Rule {t}_tr_goes when {t}_tr_parting(party) and travelsWith({t}_traveller, party) and not {t}_tr_settled(party) and watch(clock) >= {t}_tr_at(party) + 6 says "{{t}_traveller} lifts a hand from the bend of the road, and is gone." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, elsewhere). Assert {t}_tr_gone(party). }
+  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} takes the bench nearest the Company's fire. 'This is where I stop,' says {{t}_traveller}." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
+  Observe {t}_tr_settled_seen at {t}_taproom as fixture when {t}_tr_settled(party) "{{t}_traveller} keeps the bench by the Company's fire now, and tells newcomers about the boar.".

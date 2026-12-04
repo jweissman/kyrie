@@ -37,6 +37,8 @@ export class RuntimeCapabilities {
     { name: 'feat', types: ['member', 'feat'], exclusive: false },
     // A perk taken with a level's choice of one (Advancement.perk, OR-6093).
     { name: 'perk', types: ['member', 'perk'], exclusive: false },
+    // A perk given for a deed, no level's choice spent (Advancement.bestow; a companion's paragon quest, OR-7452).
+    { name: 'bestow', types: ['member', 'perk'], exclusive: false },
     { name: 'school', types: ['member', 'capability'], exclusive: false },
     // A skill taught by someone, no development spent (Advancement.tutor).
     { name: 'tutor', types: ['member', 'capability'], exclusive: false },

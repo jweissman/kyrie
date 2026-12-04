@@ -4,7 +4,7 @@ import type { ItemCatalog } from './item-catalog';
 
 export class CreatureLease {
   constructor(private owner: CreatureStore, readonly creatures: Creature[]) {}
-  commit(creatures: Creature[], options: { advancement?: boolean; endowed?: number } = {}) {
+  commit(creatures: Creature[], options: { advancement?: boolean; endowed?: number; bestowed?: number } = {}) {
     this.owner.commit(this, creatures, options);
   }
   release() { this.owner.release(this); }

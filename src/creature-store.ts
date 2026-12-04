@@ -98,7 +98,8 @@ export class CreatureStore {
   // Advancement may change a creature's level, maximum health, spell slots and power points, raise its qualities by
   // the points it spends (and by what a Manual endows, beside them), and add the feats it spends a feat on with the
   // abilities they grant; nothing else may alter what was generated.
-  commit(lease: CreatureLease, next: Creature[], options: { advancement?: boolean; endowed?: number } = {}) {
+  commit(lease: CreatureLease, next: Creature[],
+    options: { advancement?: boolean; endowed?: number; bestowed?: number } = {}) {
     const ids = this.leases.get(lease);
     if (!ids) { throw new Error('Encounter lease is closed'); }
     if (next.length !== ids.length || new Set(next.map(c => c.id)).size !== ids.length
@@ -110,7 +111,7 @@ export class CreatureStore {
         || c.base.level < previous.base.level
         || c.name !== previous.name || c.classId !== previous.classId || c.raceId !== previous.raceId
         || c.backgroundId !== previous.backgroundId
-        || (options.advancement && !CreatureStore.spent(previous, c, options.endowed ?? 0))) {
+        || (options.advancement && !CreatureStore.spent(previous, c, options.endowed ?? 0, options.bestowed ?? 0))) {
         throw new Error('Combat cannot replace generated characteristics');
       }
     });
@@ -137,9 +138,9 @@ export class CreatureStore {
     return { ...base, level: 0, maxHp: 0, maxSlots: [], maxMana: 0, abilities: [], ...qualities };
   }
   // Qualities only rise, and by no more than the points of advance spent; feats and perks are only added, one for
-  // each feat or perk spent; abilities and traits only by what those feats grant and the calling brings at the levels
-  // gained.
-  private static spent(previous: Creature, next: Creature, endowed = 0): boolean {
+  // each feat or perk spent (or a perk given for a deed: bestowed); abilities and traits only by what those feats
+  // grant and the calling brings at the levels gained.
+  private static spent(previous: Creature, next: Creature, endowed = 0, bestowed = 0): boolean {
     const raised = CreatureSchema.attributes.map(k => next.base[k] - previous.base[k]);
     const points = (previous.state.advances?.qualities ?? 0) - (next.state.advances?.qualities ?? 0);
     const features = Creation.features(next.classId, previous.base.level, next.base.level);
@@ -151,7 +152,7 @@ export class CreatureStore {
       ...taken.flatMap(t => Traits.of(t)?.grants?.abilities ?? [])]);
     return raised.every(n => n >= 0) && raised.reduce((a, b) => a + b, 0) <= Math.max(0, points) + endowed
       && (previous.traits ?? []).every(t => next.traits?.includes(t)) && takenFeats.length <= Math.max(0, feats)
-      && taken.length - takenFeats.length <= Math.max(0, perks)
+      && taken.length - takenFeats.length <= Math.max(0, perks) + bestowed
       && taken.every(t => ['feat', 'perk'].includes(Traits.of(t)?.category ?? ''))
       && previous.base.abilities.every(a => next.base.abilities.includes(a))
       && next.base.abilities.every(a => granted.has(a));

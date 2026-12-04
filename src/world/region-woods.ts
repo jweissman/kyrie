@@ -34,7 +34,9 @@ export class RegionWoods {
       named: q(`Under the fallen stones in the old woods above ${s.name} a stair goes down, into ${at.site}.`),
       found: q(`The way down into ${at.site} is between the fallen stones under the beeches, in the old woods.`),
       awe: q(`The steps come out on a ledge over a hall that could hold the whole of ${s.name}. Its pillars go down past your light, and far down water lies still.`) };
-    return this.sections(approach, !!door).flatMap(x => KyrTemplates.declared(x.lines, values, 'woods'));
+    // The traveller's arc (the `companion` section, OR-7452) only where the town has a traveller at its fire.
+    return this.sections(approach, !!door).filter(x => x.group !== 'companion' || s.traveller)
+      .flatMap(x => KyrTemplates.declared(x.lines, values, 'woods'));
   }
   // The template's sections for an approach: every one of its own groups, the approach's option, and the second door's
   // where the deep has one.
