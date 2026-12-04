@@ -15,25 +15,26 @@ const pit = (j: Journey) => j.holds('at', 'party', 'region__s1_oubliette_pit');
 const into = ['Strike your flint over the dry straw', 'Feel through the straw', "Throw the straw rope at Wenna's feet",
   'Ask Wenna Hale to join the company', 'To the wheel-race cellar', 'Attack'];
 
-describe('the contested opening, the oubliette under the mill', () => {
-  for (const world of ['s0', 'fresh1']) {
-    it(`on ${world}: light first, the threat within five acts, and Wenna won`, async () => {
-      const j = await begin(world);
-      expect(pit(j)).toBe(true);
-      expect(j.holds('benighted', 'party')).toBe(true);
-      expect(j.takes('wheel-race')).toBe(false);
-      let acts = 0;
-      for (const step of into.slice(0, 4)) {
-        await j.play(step); acts++;
-        if (acts === 1) { expect(j.holds('benighted', 'party')).toBe(false); }
-        if (j.holds('knows', 'party', 'oubliette__threat')) { break; }
-      }
-      expect(acts).toBeLessThanOrEqual(5);
-      expect(j.holds('knows', 'party', 'oubliette__threat')).toBe(true);
-      await j.play(...into.slice(1, 4));
-      expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
-    }, 60000);
+const opened = async (world: string): Promise<void> => {
+  const j = await begin(world);
+  expect(pit(j)).toBe(true);
+  expect(j.holds('benighted', 'party')).toBe(true);
+  expect(j.takes('wheel-race')).toBe(false);
+  let acts = 0;
+  for (const step of into.slice(0, 4)) {
+    await j.play(step); acts++;
+    if (acts === 1) { expect(j.holds('benighted', 'party')).toBe(false); }
+    if (j.holds('knows', 'party', 'oubliette__threat')) { break; }
   }
+  expect(acts).toBeLessThanOrEqual(5);
+  expect(j.holds('knows', 'party', 'oubliette__threat')).toBe(true);
+  await j.play(...into.slice(1, 4));
+  expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
+};
+
+describe('the contested opening, the oubliette under the mill', () => {
+  it('on s0: light first, the threat within five acts, and Wenna won', () => opened('s0'), 60000);
+  it('on fresh1: light first, the threat within five acts, and Wenna won', () => opened('fresh1'), 60000);
   it('changes the yard by the bell-rope: cut, the captain stands alone', async () => {
     const rider = async (cut: boolean) => {
       const j = await begin('s0');
