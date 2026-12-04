@@ -438,7 +438,7 @@ export interface CombatScreen {
 export interface CombatantRow {
   id: string; name: string; line: string; hp: number; maxHp: number; mana: number; maxMana: number;
   // told: how it is told apart from others called alike ("Beetle 2"), said only while a target is chosen
-  // (BandNames.told).
+  // (CombatModel.told).
   told?: string; slots?: number[]; maxSlots?: number[];
   // Conditions by name: those that hurt, and those that help (a guard, a blessing).
   statuses: string[]; boons?: string[]; acting: boolean; down: boolean;

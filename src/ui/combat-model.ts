@@ -20,7 +20,6 @@ import { Tactics } from '../tactics';
 import { Positions } from '../rules/positions';
 import { DangerSense } from '../presentation/danger-sense';
 import { FoeLore } from './foe-lore';
-import { BandNames } from '../narrative/band-names';
 import { RoundsTold } from './rounds-told';
 import { ItemCatalog } from '../item-catalog';
 import type { CombatantRow, CombatScreen } from './screen-types';
@@ -29,7 +28,7 @@ import { PresentationResources, type Face } from '../ports/presentation-resource
 // Encounter projection for the game screen. Abilities and targets come from Battle.legalCommands only. Who is in the
 // fight is called as the company knows them (called, from BandNames): "the agile bone hound", as the place and the
 // account afterwards call it, never "the second of the agile bone hounds"; told apart ("Agile bone hound 2") only as
-// a target to choose (BandNames.told). The company's own are shown by their
+// a target to choose (CombatModel.told). The company's own are shown by their
 // portraits (faces, by id: see CompanyPortraits), where they have one.
 export class CombatModel {
   // said: the words each of the company is spoken of in (he, she, they), where the world says them (see Barks).
@@ -43,7 +42,7 @@ export class CombatModel {
     const state = this.called(battle.state, called), actor = state.combatants.find(f => f.id === state.actor);
     const ours = !!actor && battle.playerControls(actor.id), portraits = PresentationResources.creaturePortraits();
     const choices = ours && !state.outcome ? CombatChoices.actions(battle.legalCommands(), battle.repertoire) : [];
-    const told = BandNames.told(state.combatants);
+    const told = CombatModel.told(state.combatants);
     const foes = state.combatants.filter(f => f.team !== 'fighters')
       .map(f => this.row(battle.catalog, f, state,
         { face: portraits.face(battle.catalog, f.raceId), told: told.get(f.id) }));
@@ -122,6 +121,16 @@ export class CombatModel {
     if (ability.spell || ability.effects.some(e => e.kind === 'flee')) { return {}; }
     const gist = MechanicsText.gist(ability, actor && Effects.context(actor));
     return gist ? { gist } : {};
+  }
+  // Each of those called alike told apart, where the player must choose between them (whom to strike): "Beetle 1",
+  // "Beetle 2", in the order given; one called as no other is, as called.
+  static told<T extends { id: string; name: string }>(fighters: readonly T[]): Map<string, string> {
+    const alike = new Map<string, string[]>();
+    for (const f of fighters) { alike.set(f.name.toLowerCase(), [...alike.get(f.name.toLowerCase()) ?? [], f.id]); }
+    return new Map(fighters.map(f => {
+      const ids = alike.get(f.name.toLowerCase())!, bare = f.name.replace(/^(the|a|an|one of the) /i, '');
+      return [f.id, ids.length > 1 ? `${bare.charAt(0).toUpperCase()}${bare.slice(1)} ${ids.indexOf(f.id) + 1}` : f.name];
+    }));
   }
   private static called(state: BattleState, called?: ReadonlyMap<string, string>): BattleState {
     if (!called) { return state; }
