@@ -131,7 +131,8 @@ export class DeepPacing {
   // level leaves from), by the level's own ways.
   private static way(layout: DeepLayout, level: DeepLevel, arrival?: string): Set<string> {
     const ids = new Set(level.rooms.map(r => r.id));
-    const down = new Set(layout.links.filter(l => l.between).flatMap(l => [[l.a, l.b], [l.b, l.a]])
+    const down = new Set(layout.links.filter(l => l.between)
+      .flatMap(l => l.oneWay ? [[l.a, l.b]] : [[l.a, l.b], [l.b, l.a]])
       .filter(([from, to]) => ids.has(from!) && layout.levels.some(v => v.index > level.index
         && v.rooms.some(r => r.id === to)))
       .map(([from]) => from!));

@@ -1,5 +1,5 @@
 {
-  "about": "What lies under the reference game's deep place, below the bottom of what its makers made: the old dark they dug down to, or that came up to meet them (OR-1622: no level below the grave). One level more, of natural caves, written by the deep sites' own generator as the makers' levels are (src/world/deep/deep-below.ts): its rooms by role, its dwellers and its worst drawn for its depth, its treasure of the depth's tier, and in its den a warden lying on a hoard rolled on Deem's carried template. Each deep purpose says from which room of its bottom level the way down goes, in its own words (its `below`). Add a role, a scene or a warden to add a way; nothing in the engine needs to change. Below the old dark, the deep goes on (the owner's play of 5 December: six floors or more of combat, caches, puzzles and traps): two floors more, drawn per world from the `floors` repertoire by the site's key and in a drawn order, each a level of its own roles, its own dwellers and worst, a warden on a hoard, a camp no band keeps, a riddle and a trap it is sure to hold (`assured`), a lead at its way down, and a climb from its camp back up to the way in, a shortcut once found.",
+  "about": "What lies under the reference game's deep place, below the bottom of what its makers made: the old dark they dug down to, or that came up to meet them (OR-1622: no level below the grave). One level more, of natural caves, written by the deep sites' own generator as the makers' levels are (src/world/deep/deep-below.ts): its rooms by role, its dwellers and its worst drawn for its depth, its treasure of the depth's tier, and in its den a warden lying on a hoard rolled on Deem's carried template. Each deep purpose says from which room of its bottom level the way down goes, in its own words (its `below`). Add a role, a scene or a warden to add a way; nothing in the engine needs to change. Below the old dark, the deep goes on (the owner's play of 5 December: six floors or more of combat, caches, puzzles and traps): two floors more, drawn per world from the `floors` repertoire by the site's key and in a drawn order, each a level of its own roles, its own dwellers and worst, a warden on a hoard, a camp no band keeps, a riddle and a trap it is sure to hold (`assured`), a lead at its way down, and a climb from its camp back up to the foot of the first stair, a shortcut once found.",
   "level": {
     "id": "below",
     "names": [
@@ -257,7 +257,7 @@
         ]
       },
       "climb": [
-        "the old root-shaft up to the way in"
+        "the old root-shaft up to the first stair"
       ],
       "heard": "A soft, wet smell comes up from below, and a pale light that is no fire.",
       "walks": [
@@ -407,7 +407,7 @@
         ]
       },
       "climb": [
-        "the old flue up to the way in"
+        "the old flue up to the first stair"
       ],
       "heard": "Heat comes up from below in slow breaths, and with it a red glow and the smell of hot stone.",
       "walks": [
@@ -575,7 +575,7 @@
         ]
       },
       "climb": [
-        "the road-builders' shaft up to the way in"
+        "the road-builders' shaft up to the first stair"
       ],
       "heard": "From below comes a steady tapping, like a staff on paving, and a breath of air from far off.",
       "walks": [
@@ -724,7 +724,7 @@
         ]
       },
       "climb": [
-        "the dry chimney up to the way in"
+        "the dry chimney up to the first stair"
       ],
       "heard": "Below, water moves in the dark, slow and heavy. A great beast breathes in it.",
       "walks": [

@@ -16,7 +16,7 @@ import { DeepSounds } from './deep-sounds';
 // worst drawn for its depth, its treasure of that depth's tier, a riddle and a trap it is sure of. Its den is its
 // warden's, a band of serious resistance a level stronger each floor down, lying on a hoard rolled on Deem's `carried`
 // template (DeepCarried, the `hoard` kind), set down where the warden falls; past the den, the way down and what is
-// heard from it (the reason to go on); off its spine, a camp no band keeps, with a climb back up to the way in.
+// heard from it (the reason to go on); off its spine, a camp no band keeps, with a climb back up to the first stair.
 // Drawn by keys of their own, apart from the levels above, so that they are as they were.
 // A warden: its kind of creature said with it (the sound it makes), as the deep's sounds read it.
 export interface Warden extends DeepGroup { level: number; kind: string }
@@ -53,9 +53,11 @@ export class DeepBelow {
     const above: Spec[] = [f.level, ...specs];
     const downs: DeepConnector[] = floors.map((fl, n) => ({ kind: fl.way.kind, from: [above[n]!.id, above[n]!.down!],
       to: [fl.id, fl.spine[0]!], minutes: fl.way.minutes, names: fl.way.names }));
-    // The climb from each floor's camp back up to the makers' way in: one way, up only, a shortcut once found.
+    // The climb from each floor's camp back up to the foot of the makers' first stair: one way, up only, a shortcut
+    // once found. Not into the first level, whose way in is kept secure from its stair (DeepPacing.secured).
+    const top = purpose.levels[1] ?? purpose.levels[0]!;
     const climbs: DeepConnector[] = floors.map(fl => ({ kind: 'climb', from: [fl.id, fl.safe!],
-      to: [purpose.levels[0]!.id, purpose.levels[0]!.spine[0]!], minutes: 30, names: fl.climb, oneWay: true }));
+      to: [top.id, top.spine[0]!], minutes: 30, names: fl.climb, oneWay: true }));
     return { ...purpose, levels: [...purpose.levels, f.level, ...specs],
       connectors: [...purpose.connectors, { kind: way.kind, from: [bottom.id, way.from],
         to: [f.level.id, f.level.spine[0]!], minutes: way.minutes, names: way.names }, ...downs, ...climbs],
