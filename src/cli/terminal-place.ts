@@ -8,7 +8,7 @@ import { TerminalColour, type Depth } from './terminal-colour';
 
 // The place's page as the terminal draws it (OR-1494: one projection): the page's rows, from the same question the
 // page and the runner read (PlaceQuestion), each as the turn lists its act and marked as the question marks it; what
-// the turn would have led with beside it in the rest, every act under all; Something else… typed as next.
+// the turn would have led with beside it in the rest, every act under all; Something else… typed as next, Back as back.
 export class TerminalPlace {
   static offered(place: PlaceAsked, byId: Map<string, Listed>, at: { all: Listed[]; shown: Listed[] }):
     Offered | undefined {
@@ -16,6 +16,8 @@ export class TerminalPlace {
     // beside them.
     // Something else… marked as the page marks it: the fold of what the pages hold out of view.
     const turn = PlaceQuestion.next(place), next = turn && { ...turn, leaves: place.marks[PlaceQuestion.more] ?? [] };
+    const prior = PlaceQuestion.previous(place);
+    const back = prior && { ...prior, leaves: place.marks[PlaceQuestion.back] ?? [] };
     // Asking the one who last spoke to go on, after the four, as the page draws it (SpeechOwed).
     const asking = place.rows.find(r => r.id === SpeechOwed.id), owed = asking?.command
       ? [{ id: asking.command, name: asking.label, time: 0 } as Listed] : [];
@@ -32,7 +34,8 @@ export class TerminalPlace {
     if (!first.length) { return undefined; }
     const on = new Set(first.map(c => c.id)), shown = at.shown.filter(c => !on.has(c.id));
     const rest = [...shown, ...TerminalPlace.others(place, byId, [...first, ...shown])];
-    return { all: at.all, first, rest, more: at.all.length - first.length, ...next ? { next } : {} };
+    return { all: at.all, first, rest, more: at.all.length - first.length, ...next ? { next } : {},
+      ...back ? { back } : {} };
   }
   // The question's other pages' rows, each as the turn lists its act, but those listed already.
   private static others(place: PlaceAsked, byId: Map<string, Listed>, listed: Listed[]): Listed[] {
@@ -40,15 +43,18 @@ export class TerminalPlace {
     return PlaceQuestion.others(place).flatMap(r => had.has(r.command) || had.has(r.id) ? []
       : [byId.get(r.command) ?? { id: r.command, name: r.label, time: 0 } as Listed]);
   }
-  static said(next: NonNullable<Offered['next']>, depth: Depth = 'none'): string {
-    const line = `(${next.label} ${next.at + 1} of ${next.of}: next)`, mark = TerminalMarks.mark(next);
+  // typed: the word that turns it (next, back).
+  static said(next: NonNullable<Offered['next']>, depth: Depth = 'none', typed = 'next'): string {
+    const line = typed === 'next' ? `(${next.label} ${next.at + 1} of ${next.of}: next)` : `(${next.label}: ${typed})`;
+    const mark = TerminalMarks.mark(next);
     if (depth === 'none') { return mark?.said.length && !mark.faint ? `${line}  [${mark.said.join(', ')}]` : line; }
     return mark?.tone ? `${TerminalColour.pip(mark, { depth, unicode: true })}   ${line}` : line;
   }
-  // The place's next page, as the page's Something else… turns it: no time.
+  // The place's next page, as the page's Something else… turns it, or the page before, as its Back does: no time.
   static async next(session: PlaySession, answer: string, turn: { current?: { question?: Question } }):
     Promise<boolean> {
-    const place = answer === 'next' ? turn.current?.question?.place : undefined, next = place && PlaceQuestion.next(place);
+    const place = answer === 'next' || answer === 'back' ? turn.current?.question?.place : undefined;
+    const next = place && (answer === 'next' ? PlaceQuestion.next(place) : PlaceQuestion.previous(place));
     if (!next) { return false; }
     await session.perform(next.command);
     turn.current = undefined;

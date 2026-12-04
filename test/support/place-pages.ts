@@ -1,12 +1,19 @@
 import type { Page } from 'playwright-core';
 
-// The place at rest is one menu (OR-1490): its four, then the rest of the scene's rows a page at a time, turned by
-// Something else… (the place's question: PlaceQuestion). A spec looks for a row there as a player does, turning the
-// pages round to the first; true once the selector has something on it, false where no page holds it.
+// The place at rest is one menu (OR-1490): its four, then the rest of the scene's rows a page at a time, turned by the
+// question's controls, Something else… on and Back (the place's question: PlaceQuestion; doc/design/four-controls.md).
+// A spec looks for a row there as a player does, back to the first page, then turning the pages on; true once the
+// selector has something on it, false where no page holds it.
 export class PlacePages {
   static readonly more = '[data-choice="place:more"]';
+  static readonly back = '[data-choice="place:back"]';
+  static readonly turn = `${PlacePages.more}, ${PlacePages.back}`;
   static async seek(page: Page, find: string, settle: () => Promise<unknown>): Promise<boolean> {
-    // Round every first page twice at most (the pages after the four are few: OR-1495).
+    // Back to the first page (the pages after the four are few: OR-1495).
+    for (let turns = 0; turns < 8 && !await page.locator(find).count() && await page.locator(PlacePages.back).count();
+      turns++) {
+      await page.locator(PlacePages.back).click(); await settle();
+    }
     for (let turns = 0; turns < 8; turns++) {
       if (await page.locator(find).count()) { return true; }
       // A kind folded into pages of its own (OR-1495), opened where it may hold what is sought.
@@ -21,13 +28,17 @@ export class PlacePages {
     }
     return false;
   }
-  // Through a kind's own pages until it is there, else back to the first page after the four.
+  // Through a kind's own pages until it is there, else back, page by page, to the page its row stands on.
   private static async kindHolds(page: Page, find: string, settle: () => Promise<unknown>): Promise<boolean> {
-    for (let turns = 0; turns < 12; turns++) {
+    let on = 0;
+    for (; on < 12; on++) {
       if (await page.locator(find).count()) { return true; }
-      const more = page.locator(PlacePages.more), back = /^\s*Back/.test(await more.innerText());
+      const more = page.locator(PlacePages.more);
+      if (!await more.count()) { break; }
       await more.click(); await settle();
-      if (back) { return false; }
+    }
+    for (let i = 0; i <= on && await page.locator(PlacePages.back).count(); i++) {
+      await page.locator(PlacePages.back).click(); await settle();
     }
     return false;
   }

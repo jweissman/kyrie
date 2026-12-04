@@ -5,6 +5,7 @@ import { TerminalMarks } from '../../../src/cli/terminal-marks';
 import { TerminalScene } from '../../../src/cli/terminal-scene';
 import { TerminalColour } from '../../../src/cli/terminal-colour';
 import { MenuTree } from '../../../src/frame/menu-tree';
+import { PlaceQuestion } from '../../../src/frame/place-question';
 import { QuestionAsked } from '../../../src/frame/question-asked';
 import type { Question } from '../../../src/frame/talk-question';
 import { Fold } from '../../../src/presentation/fold';
@@ -28,8 +29,8 @@ class Both {
     const c = this.t.campaign, screen = ScreenModel.build(c), leaf = new TerminalScene().leaf(c, screen);
     const question = QuestionAsked.settle(this.t.session, MenuTree.framed({ screen, leaf } as unknown as Frame));
     const o = Terminal.foreground(this.t.session, leaf.glance, screen, { question });
-    // Something else…, typed as next.
-    const next = o.next ? [{ id: o.next.command, name: o.next.label, time: 0, leaves: o.next.leaves }] : [];
+    // Something else…, typed as next, and Back, typed as back: the question's controls.
+    const next = [o.next, o.back].flatMap(x => x ? [{ id: x.command, name: x.label, time: 0, leaves: x.leaves }] : []);
     return { question, listed: [...o.first, ...o.rest ?? [], ...o.all, ...next] };
   }
   // Each row the page draws now, by the command it submits and its mark as the page folds it; and the terminal's.
@@ -42,7 +43,7 @@ class Both {
         page.push([r.command!, drawn(Fold.mark(talk.marks[r.id] ?? [], true)), listedBy(r.command!)]);
       }
     }
-    for (const [i, r] of (place?.rows ?? []).entries()) {
+    for (const [i, r] of (place ? PlaceQuestion.drawn(place) : []).entries()) {
       if (!r.command || r.command.startsWith('view:')) { continue; }
       // The four as the page draws them (GlanceStage.marked): gold only on the one that carries the aim on.
       const four = !place!.page.at && i < place!.promoted, act = glance.acts.find(a => a.choice === r.id);

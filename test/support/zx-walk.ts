@@ -38,7 +38,8 @@ export class ZxWalk {
   // each: called as each page is come to (a contact sheet's picture of it).
   async toTheStair(each?: (i: number, template: string) => Promise<void>): Promise<string[]> {
     const seen: string[] = [];
-    let taken = false;
+    // backing: turning back to the first page (Back, until there is none), as the question comes round no more.
+    let taken = false, backing = false;
     for (let i = 0; i < 24; i++) {
       await this.page.waitForSelector('.zx:not([aria-busy]) .zx-row', { timeout: 60000 });
       const place = await this.place(), rows = await this.rows(), template = await this.template();
@@ -47,12 +48,15 @@ export class ZxWalk {
       if (/stair/i.test(place)) { return seen; }
       const aim: ZxWalkRow | undefined = taken ? undefined : rows.find(r => /old writing/i.test(r.text));
       taken ||= !!aim;
-      const pick = aim ?? rows.find(r => r.gold)
-        ?? ZxWalk.ways.map(w => rows.find(r => w.test(r.text))).find(Boolean)
-        ?? rows.find(r => template === 'talk' && /leave/i.test(r.text)) ?? rows.find(r => /Something else/.test(r.text))
-        // The question's own pages before the Spectrum's (a fold of the company's own left open, as after its book).
-        ?? rows.find(r => /^Back to the first|^More of /.test(r.text))
-        ?? rows.at(-1)!;
+      const back = rows.find(r => /^Back$/.test(r.text));
+      backing &&= !!back;
+      const lead = aim ?? rows.find(r => r.gold) ?? ZxWalk.ways.map(w => rows.find(r => w.test(r.text))).find(Boolean)
+        ?? rows.find(r => template === 'talk' && /leave/i.test(r.text));
+      // The question's own pages before the Spectrum's: on by Something else…, and at the last of them back to the
+      // first by Back (doc/design/four-controls.md), never into a kind's own pages (a fold of the company's own).
+      const more: ZxWalkRow | undefined = backing ? undefined : rows.find(r => /Something else/.test(r.text));
+      const pick: ZxWalkRow = lead ?? more ?? back ?? rows.at(-1)!;
+      backing = !lead && pick === back;
       await this.take(pick.n);
       await this.page.waitForTimeout(900);
     }

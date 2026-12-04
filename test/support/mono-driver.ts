@@ -132,7 +132,7 @@ export class MonoDriver {
       await this.click('[data-action="more-talk"]');
     }
     // At a place at rest, what is not among its four is on a page after them, turned by Something else… (OR-1490).
-    if (!await has(shown) && await has(PlacePages.more)) {
+    if (!await has(shown) && await has(PlacePages.turn)) {
       await PlacePages.seek(this.page, shown, () => this.settle());
       if (await has(shown)) { await this.click(shown); return; }
     }
@@ -384,7 +384,7 @@ export class MonoDriver {
   // A row of the engine's question pressed where the page draws it, its pages turned by Something else… to it.
   private async pressAsked(id: string) {
     const drawn = `.intentions [data-choice="${id.replace(/["\\]/g, '\\$&')}"] >> visible=true >> nth=0`;
-    if (!await this.page.locator(drawn).count() && await this.page.locator(PlacePages.more).count()) {
+    if (!await this.page.locator(drawn).count() && await this.page.locator(PlacePages.turn).count()) {
       await PlacePages.seek(this.page, drawn, () => this.settle());
     }
     await this.click(drawn);

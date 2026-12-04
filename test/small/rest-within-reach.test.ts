@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { PlaceQuestion } from '../../src/frame/place-question';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Frame } from '../../src/creation/protocol';
 
@@ -30,7 +31,7 @@ const reached = (t: Tiny): Set<string> => {
     const n = next.pop()!;
     if (seen.has(n)) { continue; }
     seen.add(n);
-    for (const r of MenuTree.question(framed, { kind: 'place', page: n })!.place!.rows) {
+    for (const r of PlaceQuestion.drawn(MenuTree.question(framed, { kind: 'place', page: n })!.place!)) {
       const turn = /^focus:page:(\d+)$/.exec(r.command ?? '');
       if (turn) { next.push(Number(turn[1])); } else if (r.command) { commands.add(r.command); }
     }

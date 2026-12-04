@@ -50,7 +50,7 @@ export class MercyCensus {
     for (const o of RunnerOffer.flat([...s.offer.primary, ...s.offer.rest, ...lensed])) {
       this.take(out, o.id, o.does);
     }
-    this.take(out, s.next?.act, s.going?.act, s.offer.page?.next);
+    this.take(out, s.next?.act, s.going?.act, s.offer.page?.next, s.offer.page?.back);
   }
   private static take(out: Set<string>, ...commands: (string | undefined)[]) {
     for (const c of commands) { if (c) { out.add(c); } }

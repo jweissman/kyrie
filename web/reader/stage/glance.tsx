@@ -34,7 +34,6 @@ import { Look } from '../look';
 import { Signs } from '../../../src/presentation/signs';
 import { PageFrame } from '../page-frame';
 import { HeldPlace } from '../held-place';
-import { PlaceQuestion } from '../../../src/frame/place-question';
 import { FourWords, type FourAt } from '../../../src/frame/four-words';
 import type { Depth } from '../../../src/frame/row-depth';
 import { RowDepths } from './row-depths';
@@ -175,10 +174,23 @@ export class GlanceStage {
     const asked = app.state.frame?.question?.place;
     // The engine's four where it offers them, drawn whole; else the glance's own foreground.
     const four = Foreground.fit(GlanceStage.offered(app) ?? GlanceStage.foreground(app, acts), 0);
-    if (asked && asked.page.at > 0) { return <GlanceStage.Paged app={app} draw={draw} rows={asked.rows} />; }
+    const controls = asked?.controls ?? [];
+    if (asked && asked.page.at > 0) {
+      return <GlanceStage.Paged app={app} draw={draw} rows={asked.rows} controls={controls} />;
+    }
     const after = asked?.rows.slice(asked.promoted) ?? [];
     return four.length + after.length > 0
-      ? <GlanceStage.Acts app={app} draw={draw} acts={four} top={top} after={after} /> : null;
+      ? <GlanceStage.Acts app={app} draw={draw} acts={four} top={top} after={after} controls={controls} /> : null;
+  }
+  // The question's own controls (PlaceAsked.controls: see more and Back, never among the acts nor counted in the
+  // four; doc/design/four-controls.md), in one fixed place: the menu's last line, side by side, each marked by the fold
+  // of the pages it turns to. Drawn because the engine asks them; the page invents none.
+  static Controls({ app, draw, controls }: { app: ReaderApp; draw: Draw; controls: Choice[] }) {
+    if (!controls.length) { return null; }
+    const marks = app.state.frame?.question?.place?.marks ?? {};
+    return <li className="question-controls" data-question="controls">{controls.map(c =>
+      <ChoiceRow.Act key={c.id} choice={c} draw={draw} className="led-act asked control quiet-row"
+        {...ChoiceRow.mark(Fold.mark(marks[c.id] ?? [], Guidance.shown(app)))} label={Typography.curl(c.label)} />)}</li>;
   }
   // A row of the place's question that is not one of the four (a page's rows, Something else…): plain, its mark the
   // fold of its leaves as the question holds them, numbered by its place on the page.
@@ -188,21 +200,21 @@ export class GlanceStage {
     const words = RowDepths.words(depth, () => row.label);
     const seen = SecondLook.parts(open, app.state.frame, row.id, { depth, drawn: words, gilded: Guidance.shown(app) });
     // Done here with nothing new to give (Spent, OR-6700): its words grey, as every client draws it.
-    return <li data-question={row.id === PlaceQuestion.more ? 'more' : 'row'}
-      data-condition={Pip.condition({ spent: !!row.spent })}>
-      <ChoiceRow.Act choice={row} draw={draw} {...row.id === PlaceQuestion.more ? {} : { shown: n }} className="led-act asked"
+    return <li data-question="row" data-condition={Pip.condition({ spent: !!row.spent })}>
+      <ChoiceRow.Act choice={row} draw={draw} shown={n} className="led-act asked"
         {...ChoiceRow.mark(Fold.mark(leaves, Guidance.shown(app)))} {...seen.look ? { look: seen.look } : {}}
         more={seen.more} label={Typography.curl(words)} {...row.note ? { aside: Typography.curl(row.note) } : {}} /></li>;
   }
   // A row's three depths as the engine's question at the place holds them (OR-2223: RowDepths), by its id or, of the
   // four, by the act the glance leads with.
   static depth(app: ReaderApp, id: string): Depth | undefined { return app.state.frame?.question?.place?.depths?.[id]; }
-  // A page of the place's question past its four: its rows, and Something else….
-  static Paged({ app, draw, rows }: { app: ReaderApp; draw: Draw; rows: Choice[] }) {
+  // A page of the place's question past its four: its rows, and its controls (Something else…, Back).
+  static Paged({ app, draw, rows, controls }: { app: ReaderApp; draw: Draw; rows: Choice[]; controls: Choice[] }) {
     const open = SecondLook.use(app);
     return <ol {...PageFrame.slot('menu')} className="led asked-page" aria-label="What you could do now"
       {...SecondLook.considering(app)}>
       {rows.map((r, i) => <GlanceStage.Asked key={r.id} app={app} draw={draw} row={r} n={i + 1} open={open} />)}
+      <GlanceStage.Controls app={app} draw={draw} controls={controls} />
       <SecondLook.Line app={app} /></ol>;
   }
   // The lens turned on at the rail (CN-01, CN-05; the owner, 14 November: "A lens is a change of attention, not a game
@@ -502,8 +514,8 @@ export class GlanceStage {
   // What the glance leads with, best first: each as the player would say it, why beside it (your brother, your aim,
   // the way you came), and under it what it risks, in words; whatever it opens, open under it.
   // after: the rows of the place's question drawn under the four in the same list (Something else…).
-  static Acts({ app, draw, acts, top, after = [] }: { app: ReaderApp; draw: Draw; acts: Promoted[]; top?: string;
-    after?: Choice[] }) {
+  static Acts({ app, draw, acts, top, after = [], controls = [] }: { app: ReaderApp; draw: Draw; acts: Promoted[];
+    top?: string; after?: Choice[]; controls?: Choice[] }) {
     // An act offered with no choice of the menu's own (talking to someone here, which the page otherwise draws by their
     // likeness) is drawn as its own row and done by its command, so that the four are the engine's four.
     const shown = acts.flatMap(a => {
@@ -558,7 +570,7 @@ export class GlanceStage {
           <PlaceStage.Opened choice={c} draw={draw} />
         </li>;
       })}{after.map((r, i) => <GlanceStage.Asked key={r.id} app={app} draw={draw} row={r} n={shown.length + i + 1}
-        open={open} />)}<SecondLook.Line app={app} /></ol>
+        open={open} />)}<GlanceStage.Controls app={app} draw={draw} controls={controls} /><SecondLook.Line app={app} /></ol>
     );
   }
   // What a row says under its words: what it adds (whom it is done with, what it opens); but what kind of thing it is

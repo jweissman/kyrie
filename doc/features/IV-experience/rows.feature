@@ -689,6 +689,19 @@ Feature: Rows, lenses and the frame
     Status: open (4 Dec)
     How: a direction; a prototype behind the lookbook first, its contact sheets and its cost per frame measured
       before it reaches the page
+
+  Scenario: holds four acts on the first page, see more and Back apart, drawn in one place by every client
+    Spec: test/features/interface/four-controls.pin.test.ts
+    In: Interface › The question's controls
+    Test: holds four acts on the first page, see more and Back apart, drawn in one place by every client
+
+  @OR-7459 @P2 @direction
+  Scenario: Yes and no as the question's controls
+    Wanted: Yes (accept the act armed, or the positive answer) and no (put the armed act down, or the negative answer)
+      carried by the question as controls beside see more and Back, never among the four acts; and the talk's, the
+      trade's and the fight's see more and back moved from their rows to their questions' controls, one question at a
+      time, each with its parity specs at zero (doc/design/four-controls.md) | the owner's play, 4 December
+    Status: open (4 Dec)
     When: M22-beta, Game
 
   @OR-7500 @P2 @defect

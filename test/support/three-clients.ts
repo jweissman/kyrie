@@ -101,18 +101,18 @@ export class ThreeClients {
     const place = this.page.frame.question?.place;
     // The first page's four are the glance's offer, held alike by the rows above (test/small/one-projection).
     return place ? [...place.page.at ? PlaceQuestion.paged(place).map(r => r.command) : [],
-      PlaceQuestion.next(place)?.command ?? ''] : [];
+      PlaceQuestion.next(place)?.command ?? '', PlaceQuestion.previous(place)?.command ?? ''] : [];
   }
   private terminalPaged(at: ReturnType<ThreeClients['terminalAsked']>): string[] {
     if (!at.question.place) { return []; }
     const o = Terminal.foreground(this.terminal, at.glance, at.screen, { question: at.question });
-    return [...at.question.place.page.at ? o.first.map(l => l.id) : [], o.next?.command ?? ''];
+    return [...at.question.place.page.at ? o.first.map(l => l.id) : [], o.next?.command ?? '', o.back?.command ?? ''];
   }
   private runnerPaged(): string[] {
     const o = this.said?.offer;
     const turned = !!o?.page?.at;
     return this.runner.session.focus.kind === 'place' ? [...turned ? (o?.primary ?? []).map(x => x.does ?? x.id) : [],
-      o?.page?.next ?? ''] : [];
+      o?.page?.next ?? '', o?.page?.back ?? ''] : [];
   }
   private terminalOf(host: EngineHost) { return (host as unknown as { session: PlaySession }).session.campaign; }
   // A focus as the harness compares it: the place, or whom the company talks with.
@@ -192,7 +192,7 @@ export class ThreeClients {
     // (The leave is the question's last row but the next page; taken by its command.)
     if (leave?.command) { await t.act(leave.command); look(); }
     await t.act('wait'); look();
-    // The place's pages (OR-1494): turned twice by Something else…, and back to the first.
+    // The place's pages (OR-1494): turned twice by Something else…, and back to the first (as Back does, page by page).
     for (const n of [1, 2, 0]) { await t.act(`focus:page:${n}`); look(); }
     return { steps: worlds.length, worlds, apart: [...apart].sort() };
   }
