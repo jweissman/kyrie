@@ -21,13 +21,15 @@ import { StartSnapshotPlan } from '../start-snapshots';
 
 export interface Reading { value: number | null; note: string }
 export type Walked = 'start' | 'first' | 'ahead' | 'aheadFirst' | 'turn' | 'still' | 'still95' | 'decision' | 'decision95' | 'leg' | 'leg95'
-  | 'page' | 'page95' | 'heap' | 'wide' | 'begun' | 'plateau';
+  | 'page' | 'page95' | 'heap' | 'wide' | 'begun' | 'plateau' | 'toFight';
 // What one turn of the walk took: whole, its decision (the engine's act and the legal actions after it, Costs' act and
 // legal), and the journey's legs within it (each Travel.step whole, as the page takes a leg).
 type Stepped = Record<'step', (...a: unknown[]) => Promise<unknown>>;
 // spent: the receipts of its commands (each leg's its own), read as the walk ends: where its time went, as each
 // command's receipt says (PlaySession.receipts' timings), the frame after it and what is reckoned ahead included.
-interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; spent: Timings[]; legSpent: Timings[][] }
+// fights: the turn's act began a fight (the runner's fight was not on before it and is after).
+interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; spent: Timings[]; legSpent: Timings[][];
+  fights?: true }
 
 // The experience gate's times, read from one replay of the warrior's golden walk through the runner (scripts/quality):
 // the world started and its first frame told, then every turn timed whole and by its parts. One walk serves them all,
@@ -51,6 +53,8 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; sp
 //   begun:      the heap after the start and its first act, collected, in MB: what a world holds (OR-2287)
 //   plateau:    the heap after the walk's last turn, collected, in MB: one life's plateau, which later lives hold
 //               within a few MB of (doc/architecture/mission-22-beta/retention-2026-11-28.md; OR-2287)
+//   toFight:    the act that begins the walk's first fight (the badger in the adit), to the fight's first turn offered:
+//               the owner's play, 4 December, "it took a perceptually long time for a fight to start" (OR-7460)
 export class WalkTimings {
   private static legs: number[] = [];
   static async played(): Promise<Record<Walked, Reading>> {
@@ -77,7 +81,7 @@ export class WalkTimings {
     held.push(this.heap());
     const wide = depths.read();
     return { ...this.started(begun, turns), ...this.takenAhead(ahead.dir), ...this.turned(turns),
-      ...this.decided(turns), ...this.legged(turns),
+      ...this.decided(turns), ...this.legged(turns), ...this.toFight(turns),
       heap: this.kept(held, turns.length), ...this.held(held), ...await this.hosted(),
       wide: { value: wide.intents, note: `of ${wide.rows} rows, ${wide.titles} titles wider than ${wide.width}` } };
   }
@@ -93,10 +97,21 @@ export class WalkTimings {
   private static legSpent: Timings[][] = [];
   private static async turn(r: Runner, line: string): Promise<Turn> {
     const t = performance.now(), mark = Costs.mark(), from = this.legs.length, receipts = r.session.receipts.length;
+    const fighting = this.fighting(r);
     await AsMeant.ask(r, line);
     const ms = performance.now() - t, { act, legal } = Costs.since(mark);
     return { ms, legs: this.legs.slice(from), spent: r.session.receipts.slice(receipts).map(x => x.timings),
-      legSpent: this.legSpent.slice(from), ...act ? { act: { n: act.n, ms: act.ms + (legal?.ms ?? 0) } } : {} };
+      legSpent: this.legSpent.slice(from), ...act ? { act: { n: act.n, ms: act.ms + (legal?.ms ?? 0) } } : {},
+      ...!fighting && this.fighting(r) ? { fights: true as const } : {} };
+  }
+  private static fighting(r: Runner): boolean {
+    return (r as unknown as { fight: { fighting: boolean } }).fight.fighting;
+  }
+  // The turn that began the walk's first fight, whole, and where its time went (its act, by its receipts).
+  private static toFight(turns: Turn[]): Pick<Record<Walked, Reading>, 'toFight'> {
+    const at = turns.findIndex(t => t.fights), turn = turns[at];
+    return { toFight: turn ? { value: Math.round(turn.ms), note: `the walk's turn ${at + 1}; its act ${Math.round(
+      turn.act?.ms ?? 0)} ms; by its receipts: ${this.where([turn.spent])}` } : { value: null, note: 'no fight met' } };
   }
   // Where the time of some commands went, part by part, as their receipts say: the mean a turn (or a leg), the
   // largest first ("execute 21.4 · project 9.0 · narrate 3.2"), parts under a tenth of a millisecond left out.
