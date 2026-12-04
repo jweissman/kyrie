@@ -1,0 +1,307 @@
+{"act":"origin__carter/0:Help him, for a share of the load"}
+{"follow":"origin__work"}
+{"follow":"origin__work"}
+{"act":"travel:region__s1_taproom"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"region__s1_innkeeper/0:Talk/0:Say you have come for herbs"}
+{"act":"region__s1_traveller#talk"}
+{"act":"region__s1_traveller#talk"}
+{"follow":"region__s1_wood_go"}
+{"act":"travel:region__s1_wood_stones"}
+{"act":"region__s1_wood_doorstone#look"}
+{"act":"travel:region__s1_shop"}
+{"act":"region__s1_merchant#talk"}
+{"act":"focus:page:1"}
+{"act":"focus:trade:on"}
+{"act":"focus:page:1"}
+{"act":"focus:trade:off"}
+{"act":"take_leave(region__s1_merchant)"}
+{"follow":"region__s1_wood_below"}
+{"act":"travel:region__s1_wood_stones"}
+{"act":"exit:region__s1_ud"}
+{"act":"light:region__party_1__torch"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"company/0:Search here"}
+{"act":"company/0:Gather up what lies here, for Hawise"}
+{"act":"region__s1_shrine_bell#look"}
+{"act":"exit:region__s1_ud_barrow_mouth"}
+{"act":"company/0:Search here"}
+{"act":"exit:region__s1_ud_barrow_robbers/0:Draw out what is in there, and wait for it here"}
+{"act":"fight:sweep:region__s1_ud_barrow_robbers_dwellers_person"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"exit:region__s1_ud_barrow_robbers"}
+{"act":"region__s1_ud_barrow_robbers_find0#look"}
+{"act":"region__s1_ud_barrow_robbers_coins/0:Gather up the coins"}
+{"act":"region__s1_ud_barrow_robbers_device/0:Attack"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"company/0:Search here"}
+{"act":"light:lamp"}
+{"act":"company/0:Search here"}
+{"act":"exit:region__s1_ud_barrow_mouth"}
+{"act":"exit:region__s1_ud_barrow_passage"}
+{"act":"company/0:Gather up what lies here, for Hawise"}
+{"act":"region__s1_ud_barrow_passage_wonder_living_mural#look"}
+{"act":"region__s1_ud_barrow_passage_coins#look"}
+{"act":"exit:region__s1_ud_barrow_chamber/0:Look at the glowing rune/0:Look closely"}
+{"act":"region__s1_ud_barrow_passage_coins#look"}
+{"act":"region__s1_ud_barrow_passage_coins/0:Gather up the coins"}
+{"act":"exit:region__s1_ud_barrow_chamber/0:Lay the pole's end on the rune from as far off as it allows"}
+{"act":"exit:region__s1_ud_barrow_chamber"}
+{"act":"region__s1_ud_barrow_chamber_find0#look"}
+{"act":"exit:region__s1_ud_barrow_recess/0:Draw out what is in there, and wait for it here"}
+{"act":"pass_off(region__s1_ud_barrow_recess_dwellers)"}
+{"act":"exit:region__s1_ud_barrow_recess2"}
+{"act":"region__s1_ud_barrow_recess2_find0#look"}
+{"act":"region__s1_ud_barrow_recess2_wonder_whispering_voices#look"}
+{"act":"exit:region__s1_ud_barrow_chamber/0:Go"}
+{"act":"exit:region__s1_ud_barrow_back_stone"}
+{"act":"region__s1_ud_barrow_back_stone_dwellers/0:Attack"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"region__s1_ud_barrow_back_stone_coins/0:Gather up the coins"}
+{"act":"region__s1_ud_barrow_back_stone_find0#look"}
+{"act":"region__s1_ud_barrow_back_stone__s1_ud_halls_stair_foot_wheel#look"}
+{"act":"exit:region__s1_ud_halls_stair_foot/0:Draw out what is in there, and wait for it here"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"exit:region__s1_ud_halls_stair_foot"}
+{"act":"region__s1_overdue#talk"}
+{"act":"region__s1_ud_halls_stair_foot_order/0:Listen at it"}
+{"act":"region__s1_ud_halls_stair_foot_order/0:Press the boss carved as the hare"}
+{"follow":"region__s1_stake_home"}
+{"act":"region__s1_ud_halls_stair_foot_order/0:Press the boss carved as the owl"}
+{"act":"region__s1_ud_halls_stair_foot_order/0:Press the boss carved as the hare"}
+{"act":"region__s1_ud_halls_stair_foot_order/0:Press the boss carved as the salmon"}
+{"act":"region__s1_ud_halls_stair_foot_order/0:Press the boss carved as the owl"}
+{"act":"region__s1_ud_halls_stair_foot_order_gift#look"}
+{"follow":"region__s1_stake_home"}
+{"act":""}
+{"act":"exit:region__s1_ud_barrow_back_stone/0:Go by the stair behind the portal stone"}
+{"follow":"region__s1_stake_home"}
+{"act":"exit:region__s1_ud_barrow_mouth"}
+{"act":"exit:region__s1_ud"}
+{"act":"exit:region__s1_wood_stones"}
+{"act":"travel:region__s1_taproom"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"region__s1_veteran#talk"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"travel:region__s1_shop"}
+{"act":"region__s1_merchant#talk"}
+{"act":"focus:trade:on"}
+{"act":"region__s1_merchant#talk"}
+{"act":"region__s1_merchant#talk"}
+{"act":"region__s1_merchant#talk"}
+{"act":"region__s1_merchant#talk"}
+{"act":"region__s1_merchant#talk"}
+{"act":"region__s1_merchant#talk"}
+{"act":"region__s1_merchant#talk"}
+{"act":"focus:page:1"}
+{"act":"focus:trade:on"}
+{"act":"focus:page:1"}
+{"act":"focus:page:2"}
+{"act":"focus:page:3"}
+{"act":"focus:page:4"}
+{"act":"focus:page:5"}
+{"act":"focus:page:1"}
+{"act":"focus:page:2"}
+{"act":"focus:page:3"}
+{"act":"focus:page:4"}
+{"act":"focus:page:5"}
+{"act":"focus:page:6"}
+{"act":"focus:page:3"}
+{"act":"region__s1_merchant/0:Buy/0:A ration — 2 coin"}
+{"act":"region__s1_merchant/0:Buy/0:A ration — 2 coin"}
+{"act":"region__s1_merchant/0:Buy/0:A ration — 2 coin"}
+{"act":"region__s1_merchant/0:Buy/0:A ration — 2 coin"}
+{"act":"focus:page:4"}
+{"act":"region__s1_merchant/0:Buy/0:A flask of lamp oil — 1 coin"}
+{"act":"region__s1_merchant/0:Buy/0:A flask of lamp oil — 1 coin"}
+{"act":"region__s1_merchant/0:Buy/0:A flask of lamp oil — 1 coin"}
+{"act":"take_leave(region__s1_merchant)"}
+{"follow":"region__s1_job2_aim"}
+{"act":"travel:region__s1_ud_barrow_back_stone"}
+{"act":"company/0:Search here"}
+{"act":"region__s1_job2_stick#look"}
+{"act":"exit:region__s1_ud_halls_stair_foot/0:Go by the stair behind the portal stone"}
+{"act":"exit:region__s1_ud_halls_bone_hall/0:Draw out what is in there, and wait for it here"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"exit:region__s1_ud_halls_bone_hall"}
+{"act":"region__s1_ud_halls_bone_hall_find0#look"}
+{"act":"region__s1_ud_halls_bone_hall_casket/0:Listen at it"}
+{"act":"region__s1_ud_halls_bone_hall_casket/0:Prod it with the pole"}
+{"look":true}
+{"act":"region__s1_ud_halls_bone_hall_casket/0:Press the word “Bottle” on the casket"}
+{"act":"region__s1_ud_halls_bone_hall_casket_gift#look"}
+{"act":"exit:region__s1_ud_halls_mourners"}
+{"act":"region__s1_ud_halls_mourners_after0_doc#look"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"region__s1_ud_halls_mourners_dwellers/0:Attack"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"company/0:Gather up what lies here, for Hawise"}
+{"act":"region__s1_ud_halls_mourners_coins#look"}
+{"act":"region__s1_ud_halls_mourners_coins/0:Gather up the coins"}
+{"follow":"region__s1_job2_owed"}
+{"act":"exit:region__s1_ud_halls_bone_hall"}
+{"follow":"region__s1_job2_owed"}
+{"act":"exit:region__s1_ud_halls_stair_foot"}
+{"follow":"region__s1_job2_owed"}
+{"act":"exit:region__s1_ud_barrow_back_stone/0:Go by the stair behind the portal stone"}
+{"follow":"region__s1_job2_owed"}
+{"act":"exit:region__s1_ud_barrow_mouth"}
+{"act":"exit:region__s1_ud"}
+{"act":"exit:region__s1_wood_stones"}
+{"act":"travel:region__s1_taproom"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"region__s1_innkeeper/0:Pay Finnan 5 coin to teach Hawise to read the woods"}
+{"act":"company/0:Wait until first light"}
+{"act":"travel:region__s1_shrine"}
+{"act":"region__s1_priest#talk"}
+{"act":"region__s1_priest#talk"}
+{"act":"region__s1_priest/0:Talk/0:Ask Samwise what lies past the passage-grave"}
+{"act":"region__s1_priest/0:Talk/0:Ask Samwise what the matter is in Oakhythe"}
+{"act":"region__s1_priest#talk"}
+{"act":"region__s1_priest/0:Talk/0:Ask Samwise what lies past the halls of the dead"}
+{"act":"take_leave(region__s1_priest)"}
+{"act":"travel:region__s1_ud"}
+{"act":"company/0:Fill and light the Company's lamp on the ledge"}
+{"act":"light:lamp"}
+{"act":"exit:region__s1_ud_barrow_mouth"}
+{"act":"advance:region__party_1/0:Advance/0:Raise a quality/0:Strength"}
+{"act":"advance:region__s1_traveller_person/0:Advance/0:Raise a quality/0:Strength"}
+{"act":"advance:region__s1_ud_waiting_person/0:Advance/0:Raise a quality/0:Strength"}
+{"act":"exit:region__s1_ud_barrow_passage"}
+{"act":"exit:region__s1_ud_barrow_chamber"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"region__s1_ud_barrow_recess_dwellers_person__ring#look"}
+{"act":"light:lamp"}
+{"act":"company/0:Fill a hooded lantern, oil still in it from a flask of lamp oil and light it"}
+{"act":"travel:region__s1_ud_halls_stair_foot"}
+{"act":"exit:region__s1_ud_barrow_back_stone"}
+{"act":"exit:region__s1_ud_halls_stair_foot"}
+{"act":"region__s1_ud_halls_newcomers/0:Attack"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"exit:region__s1_ud_halls_bone_hall"}
+{"act":"exit:region__s1_ud_halls_ossuary/0:Look at the carved wall/0:Look closely"}
+{"act":"exit:region__s1_ud_halls_ossuary/0:Look at the hidden switch"}
+{"act":"exit:region__s1_ud_halls_ossuary/0:Risk the hidden switch — Lambert goes first"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"company/0:Search here"}
+{"act":"exit:region__s1_ud_grave_treasury"}
+{"act":"company/0:Search here"}
+{"act":"exit:region__s1_ud_grave_antechamber/0:Look at the shimmering glyph/0:Look closely"}
+{"act":"exit:region__s1_ud_halls_ossuary"}
+{"follow":"region__s1_job3_owed"}
+{"act":"exit:region__s1_ud_halls_bone_hall"}
+{"act":"exit:region__s1_ud_halls_stair_foot"}
+{"act":"exit:region__s1_ud_barrow_back_stone/0:Go by the stair behind the portal stone"}
+{"act":"exit:region__s1_ud_barrow_mouth"}
+{"act":"exit:region__s1_ud"}
+{"act":"exit:region__s1_wood_stones"}
+{"act":"travel:region__s1_taproom"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"region__s1_innkeeper#talk"}
