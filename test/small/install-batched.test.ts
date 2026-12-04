@@ -1,4 +1,4 @@
-import { describe, expect, it, spyOn } from 'bun:test';
+import { describe, expect, expectTypeOf, it, spyOn } from 'bun:test';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { CreatureFacts } from '../../src/campaign/creature-facts';
 import { CampaignTick } from '../../src/campaign/campaign-tick';
@@ -6,6 +6,9 @@ import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { PlaySession } from '../../src/session/play-session';
 import { Digest } from '../../src/session/digest';
 import { Content } from '../../src/content';
+import type { CampaignInstance } from '../../src/campaign/definition';
+import type { InstalledInstance } from '../../src/campaign/installed-instance';
+import type { ModuleInstallations } from '../../src/campaign/module-installations';
 
 // Modules joined to the world as one batch (OR-5060: a crossing into the country beyond installs its modules so, the
 // road in last): those before the last neither project nor settle as they come, and the last projects once, over the
@@ -28,6 +31,10 @@ async function joined(batched: boolean) {
   } finally { projected.mockRestore(); settled.mockRestore(); }
 }
 describe('modules joined as one batch', () => {
+  it('populates only an installed instance', () => {
+    expectTypeOf<Parameters<typeof ModuleInstallations.populate>[0]>().toEqualTypeOf<InstalledInstance>();
+    expectTypeOf<CampaignInstance>().not.toMatchTypeOf<InstalledInstance>();
+  });
   it('project and settle once, coming to the world installed one by one comes to', async () => {
     const one = await joined(false), batch = await joined(true);
     expect(one.projections).toBe(2);
