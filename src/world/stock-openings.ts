@@ -3,6 +3,7 @@ import type { BundleRequest } from '../campaign/module-bundle';
 import type { Company, Region } from './region-writer';
 import { KyrTemplates } from './kyr-template';
 import { StrategicAtlas } from './strategic-atlas';
+import { FreshSeeds } from './fresh-seeds';
 import { RegionUndertown } from './region-undertown';
 import { RegionKey } from './region-key';
 import { StoryPeople } from './story-people';
@@ -51,7 +52,17 @@ export class StockOpenings {
   static readonly none = 'none';
   static chosen(seed: string, asked?: string): string | undefined {
     if (asked) { return asked === this.none ? undefined : asked; }
-    return StrategicAtlas.at(seed, 0, 0)?.opening;
+    return StrategicAtlas.at(seed, 0, 0)?.opening ?? this.drawn(seed);
+  }
+  // The contested openings a new life in the reference game is drawn among (the owner, 6 December: "openings are
+  // drawn across a range"; doc/design/direction-2026-12-06-contested.md), keyed by the seed alone; none, the life
+  // begun where its origin begins, as it always was, is one of the draws.
+  static readonly drawable: readonly (string | undefined)[] = ['oubliette', undefined];
+  static drawn(seed: string): string | undefined {
+    if (!FreshSeeds.referenced(seed)) { return undefined; }
+    let h = 0;
+    for (const c of `opening:${seed}`) { h = (h * 31 + c.charCodeAt(0)) >>> 0; }
+    return this.drawable[h % this.drawable.length];
   }
   static async load(base: BundleSource, id: string): Promise<StockOpening> {
     const index = base.resolve(this.library);

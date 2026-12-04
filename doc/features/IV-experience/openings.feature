@@ -271,3 +271,23 @@ Feature: Openings
     Status: open (7 Dec, register-1207)
     How: the teleplays played again
     When: M22-beta, World
+
+  Scenario: on s0: light first, the threat within five acts, and Wenna won
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: on s0: light first, the threat within five acts, and Wenna won
+
+  Scenario: on fresh1: light first, the threat within five acts, and Wenna won
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: on fresh1: light first, the threat within five acts, and Wenna won
+
+  Scenario: changes the yard by the bell-rope: cut, the captain stands alone
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: changes the yard by the bell-rope: cut, the captain stands alone
+
+  Scenario: is drawn among the openings for a new life in the reference game, never for a kept or named world
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: is drawn among the openings for a new life in the reference game, never for a kept or named world
