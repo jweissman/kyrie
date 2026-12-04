@@ -11,6 +11,7 @@ import { PlayerView } from '../presentation/player-view';
 import { Telling, type Voiced } from '../narrative/telling';
 import { Barks } from '../narrative/barks'; import { RuleWords } from '../narrative/rule-words';
 import { CombatTelling } from '../ui/combat-telling';
+import { AimOpen } from '../ui/aim-open';
 import type { Memorial } from '../memorial';
 import { Crossing } from '../campaign/crossing';
 import { Travel, type Journeyed } from './travel';
@@ -390,7 +391,7 @@ export class PlaySession {
       combat: [], response: '' };
   }
   // An aim set aside, gone back to where it has a step, read from the frame now the command has ended.
-  private resumed() { this.spend('settle', () => Costs.time('aims', () => Undertakings.resume(this.campaign))); }
+  private resumed() { this.spend('settle', () => Costs.time('aims', () => Undertakings.resume(this.campaign, id => AimOpen.open(this.campaign, id)))); }
   // A fight's turn put to the player's controller: while it waits, the fight's page may be drawn (Campaign.fighting).
   private async asked(controller: CombatController, battle: Battle): Promise<Command> {
     this.campaign.fighting = true;

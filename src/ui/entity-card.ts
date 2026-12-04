@@ -1,11 +1,11 @@
 import type { Campaign } from '../campaign/campaign';
 import { type Entity, ObservationText, World } from 'kyr-lang';
-import { PlayerView } from './player-view';
-import { PlayerFrame } from './player-frame';
-import { Knowing } from './knowing';
-import { ScreenModel } from '../ui/screen-model';
-import { SceneModel } from './scene';
-import { Narrator } from './narrator';
+import { PlayerView } from '../presentation/player-view';
+import { PlayerFrame } from '../presentation/player-frame';
+import { Knowing } from '../presentation/knowing';
+import { ScreenModel } from './screen-model';
+import { SceneModel } from '../presentation/scene';
+import { Narrator } from '../presentation/narrator';
 
 // One thing in the world as a card: whoever or whatever it is, as the company knows it, or as the engine holds it.
 // A prototype after Mission 20 (the forward-design record's first): the card, the act the page leads with, and a

@@ -10,7 +10,7 @@ import { Narrator, type Told } from '../presentation/narrator';
 import { ActionFeedbackView } from '../presentation/action-feedback';
 import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
-import { EntityCard } from '../presentation/entity-card';
+import { EntityCard } from '../ui/entity-card';
 import { Doable, type Row } from '../presentation/doable';
 import type { Promoted } from '../presentation/glance-types';
 import type { CampaignEvent } from '../campaign/campaign';

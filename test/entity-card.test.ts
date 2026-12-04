@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { EntityCard } from '../src/presentation/entity-card';
+import { EntityCard } from '../src/ui/entity-card';
 import { ModuleWriter } from 'kyr-lang';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';

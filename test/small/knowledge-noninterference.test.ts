@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Runner } from '../../src/cli/runner';
-import { EntityCard } from '../../src/presentation/entity-card';
+import { EntityCard } from '../../src/ui/entity-card';
 
 // Knowledge integrity's negative test (OR-524, the opening move of the knowledge boundary): two worlds that differ
 // only in something the company neither knows nor perceives give the same player frame, the screen and the leaf as
