@@ -42,7 +42,7 @@ describe('a row\'s price, typed', () => {
     });
   it('is parsed out of no words in the choice\'s own code', () => {
     const read = ['choice-list.ts', 'choice-price.ts']
-      .map(f => readFileSync(join(import.meta.dir, '../../src/ui', f), 'utf8')).join('\n');
+      .map(f => readFileSync(join(import.meta.dir, '../../src/presentation', f), 'utf8')).join('\n');
     for (const gone of ['(\\d+ coin)$/', '/coin$/']) { expect(read).not.toContain(gone); }
   });
 });
