@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
 import { RunnerOffer } from '../src/cli/runner-offer';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
@@ -37,4 +38,43 @@ describe('the drove road, after the third cold play', () => {
     // the way back to the pens is the aim's; nothing else is led with for being untaken.
     expect(primary.filter(id => id.startsWith('travel:') && id !== 'travel:drove__pens')).toEqual([]);
   }, 180000);
+});
+
+// And the first reference-loop cold round (RL1: Hawise, a human warrior, three expeditions on s0), its moves replayed
+// (test/fixtures/cold/rl1-lines.txt: the player's lines, each sale they made by pressing Levan's talk written as the
+// sale it did), each defect held where it was met (OR-7530 to OR-7535); kept here among the cold plays' replays, so
+// that no new spec file starts a whole world (test/world-starters.json).
+const lines = readFileSync(new URL('./fixtures/cold/rl1-lines.txt', import.meta.url), 'utf8').split('\n').filter(Boolean);
+const rlRows = (s: Said) => [...s.offer.primary, ...s.offer.rest];
+describe('the first reference-loop cold round', () => {
+  it('keeps its peace, its talk and its words honest along the replay', async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Hawise']));
+    const r = new Runner(journey.session);
+    const at = new Map<number, Said>();
+    for (const [n, line] of lines.entries()) {
+      const s = await r.ask(line);
+      if (!('error' in s)) { at.set(n + 1, s); }
+    }
+    const said = (n: number) => at.get(n)!;
+    // OR-7532: the bounty claimed at the board is the standing bounty on bands put down, said so, beside the job just
+    // taken (the tally-stick, not yet found), which it had read as.
+    expect(rlRows(said(124)).map(o => o.label)).toContain('Claim from Finnan the bounty on the bands you put down');
+    // OR-7530: at Levan's, his talk is a talk; what the company would sell is inside it, never done by talking.
+    const levan = rlRows(said(125)).find(o => o.id === 'region__s1_merchant#talk')!;
+    expect([levan.label, levan.does ?? '']).toEqual(['Talk to Levan', expect.not.stringMatching(/^sell_/)]);
+    // OR-7534: weary in town, the shrine's pallet is led with, and taken it ends the weariness.
+    const shrine = said(235);
+    expect(shrine.offer.primary.map(o => o.label)).toContain(
+      "Talk to Samwise — take a pallet by the shrine's fire, and a bowl of what is in the pot");
+    // OR-7535: the way through the barrow shut says why.
+    expect(said(246).scene.lines.join(' ')).toContain('dwellers on it now will not let you by');
+    // OR-7531: the captain lied to at T51 falls on the company a day later, and the break is told with its cause.
+    expect(said(251).scene.lines.join(' ')).toContain("since you told the robbers' captain you were after the same thing");
+    // OR-7533: the chest's bosses say before a press what a wrong order does, and a wrong press what it cost; a gift of
+    // wisdom ending reads as that, not as a penalty.
+    const told = [...at.values()].flatMap(x => x.scene.lines).join(' ');
+    expect([told.includes('Pressed out of their order, they would all spring back'),
+      told.includes('Nothing else comes of it: the order begins again'), told.includes('wisdom fades'),
+      told.includes('The wisdom that came to Hawise wears off')]).toEqual([true, true, false, true]);
+  }, 240000);
 });

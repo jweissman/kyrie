@@ -163,7 +163,8 @@
   // every turn and says nothing of the order (the cold plays: a right and a wrong act for each mark, offered by turns,
   // had given the order away by their ids, and had refused the press a player read off the turn before: CL-43). Rules
   // then hold it down, if it is the mark that comes next ({k}: how many have gone before it), or spring them all back;
-  // the last mark held opens the chest in the same breath ({opens}: rules make one pass).
+  // the last mark held opens the chest in the same breath ({opens}: rules make one pass). A wrong press says plainly
+  // that all it costs is the order (RL1, T86: a wrong press had given no measure of its harm; OR-7533).
   Relation {id}_pressed{n}().
   Action {id}_m{n} "{press}" at {room} {
     Requires state({id}, sealed) and not {id}_pressed{n}().
@@ -171,7 +172,7 @@
     On success { Assert {id}_pressed{n}(). }
   }
   Rule {id}_held{n} heard at {room} when {id}_pressed{n}() and {id}_n({id}) == {k} says "{saidheld}" { Retract {id}_pressed{n}(). Increase {id}_n({id}) by 1.{opens} }
-  Rule {id}_back{n} heard at {room} when {id}_pressed{n}() and {id}_n({id}) != {k} says "{wrong}" { Retract {id}_pressed{n}(). Set {id}_n({id}) to 0. }
+  Rule {id}_back{n} heard at {room} when {id}_pressed{n}() and {id}_n({id}) != {k} says "{wrong} Nothing else comes of it: the order begins again." { Retract {id}_pressed{n}(). Set {id}_n({id}) to 0. }
 --- dwellers
   // Whoever lives in a room ({room}): {!who} their kind or their people and calling; {!aspect} and {!varied} as Kyr,
   // or nothing.
