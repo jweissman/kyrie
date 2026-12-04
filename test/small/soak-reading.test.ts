@@ -8,7 +8,7 @@ import { HealthPage, type HealthDoc } from '../../scripts/health/page';
 import { HealthPageWriter } from '../../scripts/health/page-write';
 
 // What the long-horizon runs say (OR-7364): each calling's longest life over the runs kept, the survival table, the
-// lives of a run's jobs merged into one line of the history, and the health page's line beside its meter, not scored.
+// lives of a run's jobs merged into one line of the history, and the health page's line beside its gates, not gated.
 const life = (calling: string, days: number, end: Life['end'] = 'died', broken = 0): Life => ({ calling, seed: 's0',
   days, expeditions: Math.round(days), deepest: 1, coin: 10, level: 2, end, ...end === 'died' ? { cause: 'gnoll (attack)' }
     : {}, turns: 100, ms: 1000, curve: [], breaches: broken ? [{ kind: 'told', message: 'silent', turn: 7, trip: 1,
@@ -22,7 +22,7 @@ describe('the long-horizon soak, read', () => {
     expect(SoakReading.longest(runs).map(l => [l.calling, l.days])).toEqual([['warrior', 23], ['mage', 4]]);
     expect(SoakReading.table(runs)).toContain('| warrior | 23 days | s0 | 23 | 2 | 1 |');
   });
-  it('says one line for the health page, which reports it beside the meter, not scored', () => {
+  it('says one line for the health page, which reports it beside the gates, not gated', () => {
     const said = SoakReading.said(runs)!;
     expect(said).toBe('longest life: warrior 23 days, mage 4 days; 4 lives over 2 runs, 1 with a broken invariant');
     expect(SoakReading.said([])).toBeUndefined();
@@ -30,8 +30,7 @@ describe('the long-horizon soak, read', () => {
       soak: { said, at: '2026-12-03T06:30:00Z', from: 'the soak', fresh: 2 },
       defects: { said: '0 P0 and 0 P1 open in the supported slice', at: '2026-12-03T08:00:00Z',
         from: 'the tree', fresh: 2 } } };
-    expect(HealthPage.meter(doc, new Date('2026-12-03T12:00:00Z')))
-      .toContain('  Not scored: longest life: warrior 23 days, mage 4 days.');
+    expect(HealthPage.said(doc, new Date('2026-12-03T12:00:00Z'))).toContain('longest life: warrior 23 days, mage 4 days');
     expect(HealthPage.render(doc, new Date('2026-12-03T12:00:00Z')).at(-1)).toStartWith('Long lives: longest life: warrior');
   });
   it('names each breach with its turn and the line that plays the life again', () => {

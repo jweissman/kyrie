@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { HealthPage, type HealthDoc } from '../../scripts/health/page';
+import { HealthPage, type Gate, type GateCriterion, type HealthDoc } from '../../scripts/health/page';
 import { HealthPageWriter } from '../../scripts/health/page-write';
 
 // The health page (the owner, 1 December: "sharper, shorter and human-facing, and return immediately: a query of
@@ -72,79 +72,64 @@ describe('the health page\'s writer', () => {
   });
 });
 
-describe('the health meter', () => {
-  const now = new Date('2026-12-01T12:00:00Z');
-  const full = (): HealthDoc => ({ ...doc(), readings: { ...doc().readings,
-    cold: { said: 'the latest round, careful-reader\'s, scored 80 of 100 on the reference-loop rubric v1', at: '2026-11-30',
-      from: 'doc/cold-play/rounds', fresh: 21 },
-    defects: { said: '1 P0 and 2 P1 open in the supported slice', at: '2026-12-01T08:30:00Z', from: 'the tree', fresh: 2 },
-    exit: { said: '3 of M22-beta\'s 7 exit conditions structurally proved, 0 accepted by a human',
-      at: '2026-12-01T08:30:00Z', from: 'the tree', fresh: 2 } } });
-  it('gives beta\'s readiness by six columns, the mean of those read, its weakest named, and a bar a segment', () => {
-    const lines = HealthPage.meter(full(), now);
-    // World (its targets' nearness) 70, play (cold play) 80, defects 100 - 100 - 40 = 0; the exit is said, not scored.
-    expect(lines[0]).toMatch(/^Beta readiness {2}50 {2}█+░+ {2}3 of 6 columns read$/);
-    expect(lines[1]).toBe('Weakest: defects 0, 1 P0, 2 P1 in the slice.');
-    expect(lines).toContain('Play            ████████░░  80');
-    expect(lines).toContain('  Cold play     ████████░░  80  careful-reader 80/100 (30 Nov)');
+describe('the gates', () => {
+  const criterion = (name: string, met: boolean | null, blockers: string[] = []): GateCriterion => ({ name,
+    reading: met ? '0' : '2', target: '0', met, blockers });
+  const gate = (id: string, track: string, criteria: GateCriterion[]): Gate => {
+    const aimed = criteria.filter(c => c.met !== null), met = aimed.filter(c => c.met).length;
+    return { id, name: `Gate ${id}`, track, source: 'a test', criteria, met: aimed.length > 0 && met === aimed.length,
+      readiness: aimed.length ? Math.round(100 * met / aimed.length) : null };
+  };
+  const gated = (): HealthDoc => ({ ...doc(), gatesAt: '2026-12-01T08:30:00Z', gates: [
+    gate('exit-1', 'mission', [criterion('P0 and P1 in the slice', false, ['OR-1', 'OR-2'])]),
+    gate('exit-2', 'mission', [criterion('parity', true), criterion('traces', true)]),
+    gate('language-1', 'language', [criterion('identity', true), criterion('spans', false, ['OR-3'])]),
+    gate('content', 'content', [criterion('the handbook played', null)])] });
+  it('gives readiness for M22-beta\'s exit as the share of its conditions met, and none where no gate is read', () => {
+    expect(HealthPage.readiness(gated())).toBe(50);
+    expect(HealthPage.headline(gated())).toBe('Readiness for M22-beta\'s exit: 1 of 2 conditions met (50%).');
+    expect(HealthPage.readiness(doc())).toBeNull();
   });
-  it('draws no bar for a segment not read or stale, and counts it for nothing', () => {
-    const lines = HealthPage.meter(full(), new Date('2026-12-05T12:00:00Z'));
-    expect(lines[0]).toMatch(/^Beta readiness {2}80 .* 1 of 6 columns read$/);
-    expect(lines).toContain('World                        —  not measured since 1 Dec 08:07');
-    expect(lines).toContain('  Opening                    —  not measured');
+  it('gives readiness for a named gate as the share of its criteria met, and none where no target is set', () => {
+    expect(HealthPage.readiness(gated(), 'language-1')).toBe(50);
+    expect(HealthPage.readiness(gated(), 'content')).toBeNull();
+    expect(HealthPage.readiness(gated(), 'no-such-gate')).toBeNull();
   });
-  it('scores the Atlas by its use, the colours offered and taken, with its census\'s honesty as the floor', () => {
-    const exposure = { said: '4 of the five Atlas colours both offered and taken, the median walk (reported, not held)',
-      at: '2026-12-01T08:30:00Z', from: 'world gate', fresh: 2 };
-    const census = (bare: number) => ({ said: `the strict pass holds: ${bare} coloured claims of the first act without a `
-      + 'ground, 0 unjustified', at: '2026-12-01T08:30:00Z', from: 'Atlas census', fresh: 2 });
-    expect(HealthPage.meter({ ...doc(), readings: { exposure, atlas: census(0) } }, now)).toContain(
-      '  Atlas         ████████░░  80  4 of 5 colours offered and taken; every claim grounded');
-    expect(HealthPage.meter({ ...doc(), readings: { exposure, atlas: census(2) } }, now)).toContain(
-      '  Atlas         ░░░░░░░░░░   0  2 coloured claims without a ground');
+  it('says each gate in a line by its track, met or not, with the rows that block it', () => {
+    const lines = HealthPage.report(gated());
+    expect(lines).toContain('  Gate exit-1: not met, 0 of 1; blocked by OR-1, OR-2.');
+    expect(lines).toContain('  Gate exit-2: met, 2 of 2.');
+    expect(lines).toContain('  Gate content: no target set.');
+    expect(HealthPage.report(gated(), true)).toContain('    not met — spans: 2, against 0; blocked by OR-3.');
   });
-  it('reads the committed page whole: every meter scored but cold play, until a round on the reference loop', () => {
-    const kept = HealthPage.read(root);
-    expect(HealthPage.scored(kept, new Date(kept!.written)).filter(m => m.score === null).map(m => m.name)
-      .filter(n => n !== 'Cold play')).toEqual([]);
+  it('writes each gate as a section of the page: its criteria, readings, targets, met and blockers', () => {
+    const md = HealthPage.markdown(gated(), new Date('2026-12-01T12:00:00Z'));
+    expect(md).toContain('### Gate language-1');
+    expect(md).toContain('Readiness for this gate: 50% (not met, 1 of 2).');
+    expect(md).toContain('| spans | 2 | 0 | not met | OR-3 |');
+    expect(md).toContain('| the handbook played | 2 | 0 | — |  |');
   });
-  it('scores objectively: a P1 in the slice dear, a gate by its share held, the owner\'s fun said beside', () => {
-    const at = '2026-12-01T08:30:00Z', r = (said: string) => ({ said, at, from: 'the tree', fresh: 2 });
-    const of = (readings: HealthDoc['readings']) => HealthPage.scored({ ...doc(), readings }, now)
-      .filter(m => m.score !== null).map(m => `${m.name} ${m.score}`);
-    expect(of({ defects: r('0 P0 and 3 P1 open in the supported slice') })).toEqual(['Defects 40']);
-    // Objective (OR-7493): a gate's measures and the world's guards by the share held; the opening by its walks free of
-    // a gamebreaker; breadth by the capabilities proved with no P0 or P1 against them; the owner's fun not scored.
-    expect(of({ quality: r('30 of 33 measures within their bands') })).toEqual(['Experience 91']);
-    expect(of({ guards: r('35 of 39 world-gate guards hold') })).toEqual(['Guards 90']);
-    expect(of({ opening: r('5 of 6 walks free of gamebreakers in their first 30 presses; 1 found') })).toEqual(['Opening 83']);
-    expect(of({ features: r('142 of 321 capabilities have a met scenario whose proof holds and no P0 or P1 open') }))
-      .toEqual(['Features 44']);
-    expect(of({ verdict: r('the owner\'s last verdict of play is 2 of 10, and no fifth expedition made willingly') }))
-      .toEqual([]);
-    expect(of({ cold: r('the latest round, aim-follower\'s, scored 85 of 100 on the first-hour rubric v2') }))
-      .toEqual([]);
+  it('passes --gate only for a gate named and met', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'kyrie-health-gate-'));
+    try {
+      mkdirSync(join(dir, 'doc/architecture'), { recursive: true });
+      writeFileSync(join(dir, HealthPage.json), JSON.stringify(gated()));
+      expect(HealthPage.main(dir, ['--gate', 'exit-2'])).toBe(0);
+      expect(HealthPage.main(dir, ['--gate', 'exit-1'])).toBe(1);
+      expect(HealthPage.main(dir, ['--gate', '80'])).toBe(1);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+  it('the committed page has its gates, the mission\'s seven among them', () => {
+    const kept = HealthPage.read(root)!;
+    expect(kept.gates?.filter(g => g.track === 'mission')).toHaveLength(7);
+    expect(kept.gates?.every(g => g.criteria.length > 0)).toBe(true);
   });
 });
 
-describe('the release\'s gate', () => {
-  it('passes only where beta\'s readiness is read and at least the bar', () => {
-    const now = new Date('2026-12-01T12:00:00Z');
-    expect(HealthPage.readiness({ ...doc(), readings: {} }, now)).toBeNull();
-    const quality = { said: '33 of 33 measures within their bands', at: '2026-12-01T08:07:00Z', from: 'gate', fresh: 2 };
-    expect(HealthPage.readiness({ ...doc(), readings: { quality } }, now)).toBe(100);
-  });
-});
-
-describe('the speed meter', () => {
+describe('the speed reading', () => {
   it('scores how near its targets the speed is, not how many are met', () => {
     // At twice a target, half; met, whole; a target with no reading counts for nothing.
     expect(HealthPageWriter.nearness([{ target: 1000, reading: 2000 }, { target: 30, reading: 30 },
       { target: 5, reading: null }])).toBe(75);
-    const speed = { said: '0 of 2 of BRIEF.md §4\'s targets met; a start 2 s against 1 s', at: '2026-12-01T08:30:00Z',
-      from: 'the experience gate', fresh: 2, score: 40 };
-    expect(HealthPage.meter({ ...doc(), readings: { performance: speed } }, new Date('2026-12-01T12:00:00Z')))
-      .toContain('Speed           ████░░░░░░  40  0 of 2 speed targets met');
   });
 });

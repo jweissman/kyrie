@@ -18,7 +18,12 @@ import { PerformanceSynthesis, type PerformanceRow } from './performance';
 export interface Condition {
   n: number; name: string; implemented: boolean; proved: boolean; cold: boolean | null; human: string | null;
   evidence: string[];
+  // The condition's criteria as the health page reads a gate (scripts/health/gates.ts): each its reading against its
+  // target, met or not, and the rows that block it. Human acceptance is never one (BRIEF.md §11.7).
+  criteria: Criterion[];
 }
+// One criterion of a gate: its name, its reading now, its target, met (null where no target is set) and its blockers.
+export interface Criterion { name: string; reading: string; target: string; met: boolean | null; blockers: string[] }
 type Json = Record<string, unknown>;
 
 export class MissionExit {
@@ -51,6 +56,10 @@ export class MissionExit {
     return rows.filter(r => PlanningViews.live(r) && /the owner'?s (play|playtest|evening play|reading)/i
       .test(`${r.what} ${r.status}`));
   }
+  static criterion(name: string, reading: string | number, target: string, met: boolean | null): Criterion {
+    return { name, reading: String(reading), target, met, blockers: [] };
+  }
+  static blocked(c: Criterion, blockers: string[]): Criterion { return { ...c, blockers }; }
   static gate(): Condition {
     const p = PlanningViews.planning(), rows = PlanningViews.rows();
     const members = p.slice.members.map(id => rows.get(id)).filter((r): r is Row => !!r && !r.wanted);
@@ -58,7 +67,9 @@ export class MissionExit {
     const p0 = open.filter(r => r.pri === 'P0');
     return { n: 1, name: 'Defect gate', implemented: true, proved: open.length === 0, cold: null, human: null,
       evidence: [`the slice's gate (bun scripts/planning-views.ts): ${open.length} P0/P1 live of ${members.length} `
-        + `declared, ${p0.length} P0${open.length ? `: ${open.map(r => r.id).join(', ')}` : ''}`] };
+        + `declared, ${p0.length} P0${open.length ? `: ${open.map(r => r.id).join(', ')}` : ''}`],
+      criteria: [this.blocked(this.criterion('P0 and P1 defects live in the supported slice', `${open.length} `
+        + `(${p0.length} P0) of ${members.length} declared`, '0', open.length === 0), open.map(r => r.id))] };
   }
   static trust(): Condition {
     const focus = this.count(`${this.beta}/focus-parity-baseline.json`, 'apart');
@@ -74,25 +85,47 @@ export class MissionExit {
         `client decisions: ${decisions} (${this.beta}/client-decisions.json; the target 0)`,
         `the Atlas census (scripts/atlas-census.ts --strict): ${atlas ? atlas.passed ? 'passed' : 'failed'
           : 'not read tonight (ATLAS_READINGS, the nightly\'s health job)'}`,
-        `kept traces replayed: ${traces} (test/traces, CI's suite)`] };
+        `kept traces replayed: ${traces} (test/traces, CI's suite)`],
+      criteria: [this.criterion('focus parity, the clients apart', focus, '0', focus === 0),
+        this.criterion('decisions a client makes for itself', decisions, '0', decisions === 0),
+        this.criterion('the Atlas census\'s strict pass', atlas ? atlas.passed ? 'passes' : 'fails' : 'not read here',
+          'passes', atlas?.passed === true),
+        this.criterion('kept traces replayed', traces, 'at least 1', traces > 0)] };
   }
   static budgets(): Condition {
     const ids = ['start', 'first', 'decision', 'still', 'leg', 'fresh-start', 'settled', 'play-first-act'];
     const rows = PerformanceSynthesis.rows(this.root).filter(r => ids.includes(r.id) && r.target !== null);
     return { n: 3, name: 'Responsive play', implemented: rows.length > 0, proved: rows.length > 0 && rows.every(r => this.met(r)),
       cold: null, human: null, evidence: rows.map(r => `${r.label}: ${PerformanceSynthesis.said(r)} against `
-        + `${PerformanceSynthesis.target(r)}, ${this.met(r) ? 'met' : `unmet (${r.status})`} (${r.source})`) };
+        + `${PerformanceSynthesis.target(r)}, ${this.met(r) ? 'met' : `unmet (${r.status})`} (${r.source})`),
+      criteria: rows.map(r => this.criterion(r.label, PerformanceSynthesis.said(r), PerformanceSynthesis.target(r),
+        this.met(r))) };
   }
   static met(r: PerformanceRow): boolean { return r.status === 'met'; }
+  // The departure comparison (the external review of the reference loop, 4 December; OR-2053): each return names a
+  // causally linked change in the next departure's preparation, route, company, capability, danger or interpretation.
+  static readonly departure = 'OR-2053';
   static played(today: string, rows: Row[]): Condition {
     const loop = 'test/features/world/the-reference-loop.pin.test.ts', owners = this.owners(rows);
-    const pri = owners.filter(r => r.pri === 'P0' || r.pri === 'P1');
-    return { n: 4, name: 'Played quality', implemented: this.has(loop), proved: this.has(loop) && pri.length === 0,
-      cold: this.rounds(today).above, human: null,
+    const pri = owners.filter(r => r.pri === 'P0' || r.pri === 'P1'), { counting, above } = this.rounds(today);
+    const departure = rows.find(r => r.id === this.departure), compared = !!departure && !PlanningViews.live(departure);
+    return { n: 4, name: 'Played quality', implemented: this.has(loop),
+      proved: this.has(loop) && pri.length === 0 && compared,
+      criteria: [this.criterion('the reference loop walked', this.has(loop) ? loop : 'no spec', 'its spec kept',
+        this.has(loop)),
+      this.blocked(this.criterion('the owner\'s reports open at P0 or P1', pri.length, '0', pri.length === 0),
+        pri.map(r => r.id)),
+      this.blocked(this.criterion('each return names a causally linked change in the next departure', compared
+        ? `${this.departure} closed` : `${this.departure} open`, `${this.departure} closed`, compared),
+      compared ? [] : [this.departure]),
+      this.criterion('cold rounds counting, each above 60 of 100', counting.map(r => Math.round(r.total)).join(', ')
+        || 'none', 'three, each above 60', above)],
+      cold: above, human: null,
       evidence: [`the reference loop walked (${loop}: trades, finds the way down, descends, retreats, recovers, `
         + 'sells and descends again)', this.cold(today),
       `the owner's reports still open: ${owners.length}, ${pri.length} of them P0/P1${pri.length
-        ? `: ${pri.map(r => r.id).join(', ')}` : ''}`] };
+        ? `: ${pri.map(r => r.id).join(', ')}` : ''}`, `the departure comparison (${this.departure}): `
+        + `${compared ? 'closed' : 'open'}`] };
   }
   static language(): Condition {
     const writers = (this.json('test/small/kyr-writers.baseline.json')?.files ?? {}) as Record<string, number>;
@@ -103,7 +136,11 @@ export class MissionExit {
       cold: null, human: null, evidence: [`Mercy's forms: ${forms.length} (${forms.join(', ')})`,
         `macro uses in World Kyr: ${uses} (test/small/mercy-macros)`,
         `the engine's Kyr writers left: ${Object.keys(writers).length} files, ${written} declarations at most `
-        + '(test/small/kyr-writers.baseline.json; the direction: none)'] };
+        + '(test/small/kyr-writers.baseline.json; the direction: none)'],
+      criteria: [this.criterion('Mercy\'s forms', forms.length, 'at least 1', forms.length > 0),
+        this.criterion('macro uses in World Kyr', uses, 'at least 1', uses > 0),
+        this.criterion('declarations the engine still writes as Kyr', written, 'none (a direction, not this gate\'s)',
+          null)] };
   }
   static files(dir: string, ext: string): string[] {
     return (readdirSync(join(this.root, dir), { recursive: true }) as string[]).filter(f => f.endsWith(ext))
@@ -116,12 +153,17 @@ export class MissionExit {
       cold: null, human: null, evidence: [`a non-Westernesse scenario: ${[tethys, allot].filter(f => this.has(f))
         .join(', ')} (the Tethys expedition without Imbar; the allotment society on the platform alone)`,
       `the debt enumerated: ${edges} wrong-way layer edges (doc/architecture/mission-22/layers-baseline.json; the `
-        + 'target 0, unmet while any is left)'] };
+        + 'target 0, unmet while any is left)'],
+      criteria: [this.criterion('a non-Westernesse scenario through the public lifecycle', this.has(tethys)
+        ? tethys : 'no spec', 'its spec kept', this.has(tethys)),
+      this.criterion('the remaining debt enumerated (wrong-way layer edges)', edges, 'counted', edges >= 0)] };
   }
   static acceptance(today: string): Condition {
     const { all, above } = this.rounds(today);
     return { n: 7, name: 'Independent acceptance', implemented: all.length > 0, proved: all.length >= 3, cold: above,
-      human: null, evidence: [this.cold(today)] };
+      human: null, evidence: [this.cold(today)],
+      criteria: [this.criterion('blind cold rounds kept', all.length, 'at least 3', all.length >= 3),
+        this.criterion('the counting rounds each above 60 of 100', above ? 'yes' : 'no', 'three above 60', above)] };
   }
   static conditions(today = new Date().toISOString().slice(0, 10)): Condition[] {
     const human = (this.json(this.human) ?? {}) as Record<string, string>, rows = [...PlanningViews.rows().values()];

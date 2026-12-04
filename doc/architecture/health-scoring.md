@@ -1,4 +1,24 @@
-# How beta readiness is scored
+# Readiness by gate
+
+health.md is generated (scripts/health/page-write.ts). Since 6 December (the owner: "readiness for a particular mission
+gate, not a generic metric") it reports gates, not one blended number. Each gate is a section: its criteria, each
+criterion's reading against its target, met or not, and the rows that block it. A gate's readiness is the share of its
+criteria with a target that are met; the headline is readiness for M22-beta's exit, the share of its seven conditions
+met. `scripts/support health --gate <id>` gives one gate's readiness and passes only where it is met.
+
+- **M22-beta's exit** (exit-1 to exit-7): BRIEF.md §11's conditions, as scripts/health/exit.ts reads them. The play
+  gate (exit-4) includes the external review's departure comparison (OR-2053): each return names a causally linked
+  change in the next departure. Human acceptance is never a criterion: it is recorded apart (exit.md).
+- **The language track** (language-0 to language-6) and **the platform** (layers, folder cycles, packages): declared in
+  doc/architecture/mission-22-beta/gates.json, each criterion read from the register's rows or a kept baseline. A gate
+  with no row filed says so, unmet.
+- **Content** (the SRD, active): the handbooks' entries played faithfully or adapted, Orsino's entries executable or
+  better, the fidelity census's spells; no target is set (BRIEF.md §8: SRD completeness is not beta's exit condition).
+
+The readings below the gates are kept as they were. What follows is the retired meter of 4 December, kept for its
+history.
+
+## The retired meter (4 December)
 
 health.md is generated (scripts/health/page-write.ts); this note says how its meter scores (scripts/health/page.ts,
 OR-7493, the owner, 4 December: "this whole metric should be as objective as possible"). The headline is the mean of

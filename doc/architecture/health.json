@@ -1,6 +1,6 @@
 {
- "written": "2026-12-04T08:33:36.710Z",
- "by": "nightly run 47294479790",
+ "written": "2026-12-04T22:28:29.713Z",
+ "by": "a local run",
  "readings": {
   "verdict": {
    "said": "the owner's last verdict of play is 2 of 10, and no fifth expedition made willingly",
@@ -16,32 +16,32 @@
   },
   "defects": {
    "said": "0 P0 and 6 P1 open in the supported slice",
-   "at": "2026-12-04T08:33:36.710Z",
-   "from": "the tree at 2d2993307",
+   "at": "2026-12-04T22:28:29.713Z",
+   "from": "the tree at a01e0354a",
    "fresh": 2
   },
   "features": {
-   "said": "143 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (156 represented, 13 with one open)",
-   "at": "2026-12-04T08:33:36.710Z",
-   "from": "the tree at 2d2993307",
+   "said": "144 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (157 represented, 13 with one open)",
+   "at": "2026-12-04T22:28:29.713Z",
+   "from": "the tree at a01e0354a",
    "fresh": 2
   },
   "parity": {
    "said": "the clients diverge 0 times on what they offer and 0 on focus and questions, of zero allowed",
-   "at": "2026-12-04T08:33:36.710Z",
-   "from": "the tree at 2d2993307",
+   "at": "2026-12-04T22:28:29.713Z",
+   "from": "the tree at a01e0354a",
    "fresh": 2
   },
   "debt": {
-   "said": "wrong-way layer edges 51, edges in folder cycles 228, closure-lint findings 417, stranded authored content 17, moves without a worthwhile lead 1",
-   "at": "2026-12-04T08:33:36.710Z",
-   "from": "the tree at 2d2993307",
+   "said": "wrong-way layer edges 51, edges in folder cycles 28, closure-lint findings 417, stranded authored content 17, moves without a worthwhile lead 1",
+   "at": "2026-12-04T22:28:29.713Z",
+   "from": "the tree at a01e0354a",
    "fresh": 2
   },
   "exit": {
-   "said": "4 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human",
-   "at": "2026-12-04T08:33:36.710Z",
-   "from": "the tree at 2d2993307",
+   "said": "3 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human",
+   "at": "2026-12-04T22:28:29.713Z",
+   "from": "the tree at a01e0354a",
    "fresh": 2
   },
   "quality": {
@@ -106,5 +106,495 @@
    "from": "the soak's runs to run 4",
    "fresh": 2
   }
- }
+ },
+ "gates": [
+  {
+   "id": "exit-1",
+   "name": "Exit 1: Defect gate",
+   "track": "mission",
+   "source": "doc/architecture/mission-22-beta/BRIEF.md §11",
+   "criteria": [
+    {
+     "name": "P0 and P1 defects live in the supported slice",
+     "reading": "6 (0 P0) of 170 declared",
+     "target": "0",
+     "met": false,
+     "blockers": [
+      "OR-23",
+      "OR-7614",
+      "OR-1138",
+      "OR-7110",
+      "OR-5201",
+      "OR-5203"
+     ]
+    }
+   ],
+   "met": false,
+   "readiness": 0
+  },
+  {
+   "id": "exit-2",
+   "name": "Exit 2: Trust and integrity",
+   "track": "mission",
+   "source": "doc/architecture/mission-22-beta/BRIEF.md §11",
+   "criteria": [
+    {
+     "name": "focus parity, the clients apart",
+     "reading": "0",
+     "target": "0",
+     "met": true,
+     "blockers": []
+    },
+    {
+     "name": "decisions a client makes for itself",
+     "reading": "0",
+     "target": "0",
+     "met": true,
+     "blockers": []
+    },
+    {
+     "name": "the Atlas census's strict pass",
+     "reading": "not read here",
+     "target": "passes",
+     "met": false,
+     "blockers": []
+    },
+    {
+     "name": "kept traces replayed",
+     "reading": "5",
+     "target": "at least 1",
+     "met": true,
+     "blockers": []
+    }
+   ],
+   "met": false,
+   "readiness": 75
+  },
+  {
+   "id": "exit-3",
+   "name": "Exit 3: Responsive play",
+   "track": "mission",
+   "source": "doc/architecture/mission-22-beta/BRIEF.md §11",
+   "criteria": [
+    {
+     "name": "New life to first frame (headless ms)",
+     "reading": "5.36 s",
+     "target": "< 1 s",
+     "met": false,
+     "blockers": []
+    },
+    {
+     "name": "New life to first act answered (headless ms)",
+     "reading": "5.48 s",
+     "target": "< 1.5 s",
+     "met": false,
+     "blockers": []
+    },
+    {
+     "name": "Median decision, act and legal actions (headless ms)",
+     "reading": "28 ms",
+     "target": "< 15 ms",
+     "met": false,
+     "blockers": []
+    },
+    {
+     "name": "Median turn setting out on no journey (headless ms)",
+     "reading": "88 ms",
+     "target": "< 30 ms",
+     "met": false,
+     "blockers": []
+    },
+    {
+     "name": "Median journey leg (headless ms)",
+     "reading": "53 ms",
+     "target": "< 5 ms",
+     "met": false,
+     "blockers": []
+    },
+    {
+     "name": "A fresh world's start on s0, a new player's",
+     "reading": "3.87 s to 4 s",
+     "target": "< 1 s",
+     "met": false,
+     "blockers": []
+    },
+    {
+     "name": "An ordinary act settled in the browser",
+     "reading": "414 ms to 592 ms",
+     "target": "< 300 ms",
+     "met": false,
+     "blockers": []
+    },
+    {
+     "name": "Play to the first act in the browser, returning",
+     "reading": "10.9 s to 12.3 s",
+     "target": "< 1.5 s",
+     "met": false,
+     "blockers": []
+    }
+   ],
+   "met": false,
+   "readiness": 0
+  },
+  {
+   "id": "exit-4",
+   "name": "Exit 4: Played quality",
+   "track": "mission",
+   "source": "doc/architecture/mission-22-beta/BRIEF.md §11",
+   "criteria": [
+    {
+     "name": "the reference loop walked",
+     "reading": "test/features/world/the-reference-loop.pin.test.ts",
+     "target": "its spec kept",
+     "met": true,
+     "blockers": []
+    },
+    {
+     "name": "the owner's reports open at P0 or P1",
+     "reading": "12",
+     "target": "0",
+     "met": false,
+     "blockers": [
+      "OR-310",
+      "OR-678",
+      "OR-173",
+      "OR-75",
+      "OR-4570",
+      "OR-149",
+      "OR-2082",
+      "OR-677",
+      "AX-04",
+      "OR-1071",
+      "OR-144",
+      "OR-508"
+     ]
+    },
+    {
+     "name": "each return names a causally linked change in the next departure",
+     "reading": "OR-2053 open",
+     "target": "OR-2053 closed",
+     "met": false,
+     "blockers": [
+      "OR-2053"
+     ]
+    },
+    {
+     "name": "cold rounds counting, each above 60 of 100",
+     "reading": "85, 80, 75",
+     "target": "three, each above 60",
+     "met": true,
+     "blockers": []
+    }
+   ],
+   "met": false,
+   "readiness": 50
+  },
+  {
+   "id": "exit-5",
+   "name": "Exit 5: Authorial leverage",
+   "track": "mission",
+   "source": "doc/architecture/mission-22-beta/BRIEF.md §11",
+   "criteria": [
+    {
+     "name": "Mercy's forms",
+     "reading": "4",
+     "target": "at least 1",
+     "met": true,
+     "blockers": []
+    },
+    {
+     "name": "macro uses in World Kyr",
+     "reading": "134",
+     "target": "at least 1",
+     "met": true,
+     "blockers": []
+    },
+    {
+     "name": "declarations the engine still writes as Kyr",
+     "reading": "11",
+     "target": "none (a direction, not this gate's)",
+     "met": null,
+     "blockers": []
+    }
+   ],
+   "met": true,
+   "readiness": 100
+  },
+  {
+   "id": "exit-6",
+   "name": "Exit 6: Portable platform",
+   "track": "mission",
+   "source": "doc/architecture/mission-22-beta/BRIEF.md §11",
+   "criteria": [
+    {
+     "name": "a non-Westernesse scenario through the public lifecycle",
+     "reading": "test/small/boundary-tethys.test.ts",
+     "target": "its spec kept",
+     "met": true,
+     "blockers": []
+    },
+    {
+     "name": "the remaining debt enumerated (wrong-way layer edges)",
+     "reading": "51",
+     "target": "counted",
+     "met": true,
+     "blockers": []
+    }
+   ],
+   "met": true,
+   "readiness": 100
+  },
+  {
+   "id": "exit-7",
+   "name": "Exit 7: Independent acceptance",
+   "track": "mission",
+   "source": "doc/architecture/mission-22-beta/BRIEF.md §11",
+   "criteria": [
+    {
+     "name": "blind cold rounds kept",
+     "reading": "7",
+     "target": "at least 3",
+     "met": true,
+     "blockers": []
+    },
+    {
+     "name": "the counting rounds each above 60 of 100",
+     "reading": "yes",
+     "target": "three above 60",
+     "met": true,
+     "blockers": []
+    }
+   ],
+   "met": true,
+   "readiness": 100
+  },
+  {
+   "id": "language-0",
+   "name": "Gate 0: one action system and one attention lifecycle, the binding budget held",
+   "track": "language",
+   "source": "doc/architecture/mission-22-beta/gates.json",
+   "criteria": [
+    {
+     "name": "the instruments' one action system and one attention lifecycle",
+     "reading": "3 of 3 rows closed",
+     "target": "OR-7200, OR-7201, OR-127 closed",
+     "met": true,
+     "blockers": []
+    },
+    {
+     "name": "the compile budget kept by the experience gate",
+     "reading": "941 (scripts/quality/baseline.json)",
+     "target": "kept",
+     "met": true,
+     "blockers": []
+    },
+    {
+     "name": "the bind budget kept by the experience gate",
+     "reading": "8.1 (scripts/quality/baseline.json)",
+     "target": "kept",
+     "met": true,
+     "blockers": []
+    }
+   ],
+   "met": true,
+   "readiness": 100
+  },
+  {
+   "id": "language-1",
+   "name": "Gate 1: declaration identity",
+   "track": "language",
+   "source": "doc/architecture/mission-22-beta/gates.json",
+   "criteria": [
+    {
+     "name": "every declaration and reference has one identity and its own source span",
+     "reading": "0 of 2 rows closed",
+     "target": "OR-700, OR-1370 closed",
+     "met": false,
+     "blockers": [
+      "OR-700",
+      "OR-1370"
+     ]
+    }
+   ],
+   "met": false,
+   "readiness": 0
+  },
+  {
+   "id": "language-2",
+   "name": "Gate 2: references bound, and one inference from words deleted",
+   "track": "language",
+   "source": "doc/architecture/mission-22-beta/gates.json",
+   "criteria": [
+    {
+     "name": "every name-bearing field bound to a declaration identity",
+     "reading": "0 of 1 rows closed",
+     "target": "OR-1371 closed",
+     "met": false,
+     "blockers": [
+      "OR-1371"
+     ]
+    },
+    {
+     "name": "the page and the engine read no meaning from words",
+     "reading": "0 of 1 rows closed",
+     "target": "OR-5201 closed",
+     "met": false,
+     "blockers": [
+      "OR-5201"
+     ]
+    }
+   ],
+   "met": false,
+   "readiness": 0
+  },
+  {
+   "id": "language-3",
+   "name": "Gate 3: phase views",
+   "track": "language",
+   "source": "doc/architecture/mission-22-beta/gates.json",
+   "criteria": [
+    {
+     "name": "phase views (with the owner's own system)",
+     "reading": "no row filed",
+     "target": "a row filed and closed",
+     "met": false,
+     "blockers": []
+    }
+   ],
+   "met": false,
+   "readiness": 0
+  },
+  {
+   "id": "language-4",
+   "name": "Gate 4: once and done as committed-action receipts",
+   "track": "language",
+   "source": "doc/architecture/mission-22-beta/gates.json",
+   "criteria": [
+    {
+     "name": "an act's once and done read a receipt keyed by its identity, the latch deleted",
+     "reading": "0 of 1 rows closed",
+     "target": "OR-6500 closed",
+     "met": false,
+     "blockers": [
+      "OR-6500"
+     ]
+    }
+   ],
+   "met": false,
+   "readiness": 0
+  },
+  {
+   "id": "language-5",
+   "name": "Gate 5: the next form, by product pressure",
+   "track": "language",
+   "source": "doc/architecture/mission-22-beta/gates.json",
+   "criteria": [
+    {
+     "name": "the next form (with a person, for an amount of gold)",
+     "reading": "no row filed",
+     "target": "a row filed and closed",
+     "met": false,
+     "blockers": []
+    }
+   ],
+   "met": false,
+   "readiness": 0
+  },
+  {
+   "id": "language-6",
+   "name": "Gate 6: one direct silver constructor",
+   "track": "language",
+   "source": "doc/architecture/mission-22-beta/gates.json",
+   "criteria": [
+    {
+     "name": "one silver form, written by the compiler and the generators alone",
+     "reading": "0 of 1 rows closed",
+     "target": "OR-2153 closed",
+     "met": false,
+     "blockers": [
+      "OR-2153"
+     ]
+    }
+   ],
+   "met": false,
+   "readiness": 0
+  },
+  {
+   "id": "platform",
+   "name": "Separation: layers, folders and packages",
+   "track": "platform",
+   "source": "doc/architecture/mission-22-beta/gates.json",
+   "criteria": [
+    {
+     "name": "wrong-way layer edges",
+     "reading": "51",
+     "target": "at most 0",
+     "met": false,
+     "blockers": []
+    },
+    {
+     "name": "edges in folder cycles",
+     "reading": "28",
+     "target": "at most 0",
+     "met": false,
+     "blockers": []
+    },
+    {
+     "name": "packages made of the three (kyr-lang, kyrie-runtime, kyrie-player)",
+     "reading": "1 (kyr-lang)",
+     "target": "3",
+     "met": false,
+     "blockers": []
+    }
+   ],
+   "met": false,
+   "readiness": 0
+  },
+  {
+   "id": "content",
+   "name": "The SRD, active",
+   "track": "content",
+   "source": "doc/handbook/coverage.json, doc/architecture/mission-21/rules/srd-fidelity.md",
+   "criteria": [
+    {
+     "name": "Player's Handbook: entries played faithfully or adapted",
+     "reading": "1171 of 1233 (95%)",
+     "target": "none set",
+     "met": null,
+     "blockers": []
+    },
+    {
+     "name": "Dungeon Master's Guide: entries played faithfully or adapted",
+     "reading": "274 of 492 (56%)",
+     "target": "none set",
+     "met": null,
+     "blockers": []
+    },
+    {
+     "name": "Monster Manual: entries played faithfully or adapted",
+     "reading": "269 of 387 (70%)",
+     "target": "none set",
+     "met": null,
+     "blockers": []
+    },
+    {
+     "name": "Orsino's entries executable or better",
+     "reading": "1265 of 2651 (48%)",
+     "target": "none set",
+     "met": null,
+     "blockers": []
+    },
+    {
+     "name": "catalog spells passing the SRD in resolution",
+     "reading": "30 of 289 (122 with an SRD counterpart)",
+     "target": "none set",
+     "met": null,
+     "blockers": []
+    }
+   ],
+   "met": false,
+   "readiness": null
+  }
+ ],
+ "gatesAt": "2026-12-04T22:28:29.713Z"
 }

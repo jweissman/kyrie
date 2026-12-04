@@ -195,6 +195,9 @@ export class HealthPageWriter {
       ...await this.tree(root), ...await this.quality(env.QUALITY_READINGS, root, by, env),
       ...this.world(files, by, root), ...this.atlas(env.ATLAS_READINGS, by),
       ...this.opening(env.OPENING_READINGS, by), ...this.soak(env.SOAK_HISTORY) } };
+    const { MissionGates } = await import('./gates');
+    doc.gates = MissionGates.all();
+    doc.gatesAt = doc.written;
     writeFileSync(join(root, HealthPage.json), `${JSON.stringify(doc, null, 1)}\n`);
     writeFileSync(join(root, HealthPage.md), HealthPage.markdown(doc));
     StatusBlock.write(root, doc);
