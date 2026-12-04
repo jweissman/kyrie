@@ -5,6 +5,7 @@
    "character/merchant-along": "company",
    "choice/offered-afforded": "trade",
    "conflict/fights-cost": "fight",
+   "conflict/natural-blows": "fight",
    "conflict/out-of-reach": "fight",
    "character/a-diviners-cantrip": "spells",
    "conflict/the-storm-leaps": "spells",

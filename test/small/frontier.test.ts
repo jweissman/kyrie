@@ -26,9 +26,10 @@ describe('the laboratory walked straight at its aim', () => {
   });
   // Never a retreat drawn as worth a look. On the dice keyed by who draws them (OR-6302) the walk comes up from the
   // centipede's nest onto its shelf, and the way back down into the nest is drawn as the retreat (the way it came) and
-  // worth a look at once (OR-6308: the way back from a danger's room is the danger, not the way out). Fails until it is
-  // not.
-  it.failing('never draws a retreat as worth a look', async () => {
+  // worth a look at once (OR-6308: the way back from a danger's room is the danger, not the way out). Holds since the
+  // danger round of 5 December, the beasts striking at the SRD's rate, because the walk no longer comes up that way:
+  // OR-6308 itself is not mended, and a walk that meets it again fails here.
+  it('never draws a retreat as worth a look', async () => {
     const walk = await walked;
     const ways = walk.turns.map(t => [...t.offer.primary, ...t.offer.rest].filter(o => o.bearing));
     expect(ways.flat().filter(o => o.bearing === 'retreat' && o.aspects.includes('exploration'))).toEqual([]);

@@ -29,6 +29,30 @@ Feature: Fights that cost
     In: Conflict › Fights that cost
     Test: keeps a boss on its feet past the first round
 
+  Scenario: lets the first barrow's beasts and dead strike a warrior in mail at the SRD's rate, none one blow in twenty
+    Spec: test/features/conflict/natural-blows.pin.test.ts
+    In: Conflict › Fights that cost
+    Test: lets the first barrow's beasts and dead strike a warrior in mail at the SRD's rate, none one blow in twenty
+
+  Scenario: keeps a person of no calling to the blows its scores give it
+    Spec: test/features/conflict/natural-blows.pin.test.ts
+    In: Conflict › Fights that cost
+    Test: keeps a person of no calling to the blows its scores give it
+
+  @OR-7531 @P1 @requirement
+  Scenario: The first dungeon's bands are a match for the company that comes, so a careful expedition is hurt
+    Wanted: The reference expedition (the cold round RL1's play, s0, a warrior with the two warriors the barrow and the
+      road offer) comes below 60% of the life's hit points at least once and nobody dies; the miss streaks shorter.
+      Measured 5 December (scripts/fight-reading.ts): ten fights, the life's low 89%, foes landing 6 blows in 30; the
+      barrow's dwellers are written for a company of one (DeepPacing, Parties company 1) and met by three warriors
+      who draw each band out and wait for it (ready: +10 initiative), so the band is mostly dead before it swings. A
+      lone delver at its own 13 hit points (scripts/quantity/delver.ts) falls in the same barrow, before and after.
+    Status: open (5 Dec)
+    How: a band's strength read against the company at the fight's start (its challenge against the company's
+      levels, the forecast seeing it through Battle.encounter), not the generator's company of one; then the pin over
+      fight-reading's replay, in the nightly lane (26 s)
+    When: M22-beta, Game
+
   Scenario: a fight won costs something kept after it (wounds, a spell spent) and changes what follows
     Wanted: a fight won costs something kept after it (wounds, a spell spent) and changes what follows
     Toward: test/features/conflict/combat-and-stakes.pin.test.ts (Conflict › Combat with outcomes, costs and
