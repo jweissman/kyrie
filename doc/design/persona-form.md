@@ -101,11 +101,24 @@ to anyone ambiguous. The table now counts the names one declaration makes as one
    hers); latethunder's Gert, Evert and Hawin; candlewing's Ennor Tillet, once her movement rules leave their fenced
    block for a form of their own. Then the unlifted adventures' people, as the raiser lifts each adventure to scripts.
    The Lull's Wenna is first: she is named in nineteen files of it and others.
-2. **Binding for every script** (OR-7448): PersonaLint's binding is run only where a folder holds a persona. A
-   `.scene` still passes an unbound place, relation or discovery. The same binding run on every scripted folder
-   ends that.
+   On 5 December the eight of leaven, glassfall and latethunder moved (avert, holin, nim, pyrrh, ruel, gert, evert
+   and hawin .persona), each module's lowered declarations the same bar each Person's parts, one a line, and
+   persona words. What a person does with nobody (pulling Nim under the felt), the fight with Holin's sled-hand and
+   the call at the third dusk stay with their adventures: a page in a persona with neither `with` nor `at` is theirs.
+2. **Binding for every script** (OR-7448, 5 December): PersonaLint's binding runs on every scripted folder, a
+   `.scene`'s names bound as a persona's are, with the canon its manifest names (candlewing's region is within
+   imbar) among the shared declarations. It found that one name, and nothing else unbound
+   (test/small/script-binding).
 3. **A standing** (OR-7446): a Person cannot say its standing yet. A `Standing <id>.` part, carried to the creature as
    a life's standing is, would let a persona say `standing: aristocrat`.
+
+## The companion audit
+
+A hireable companion (one whose Joins says how they join, or whom an act makes willing to) is owed three stories, a
+paragon quest, a turn in their arc and an exit (OR-7452). Kyr has no form for these yet, so the author's lint reads
+them off what the module does, and advises (never errs) on what one lacks: their own topics, an act of theirs that
+opens a perk, an act offered only once they travel with the company, their Leaves or an act that parts them
+(src/cli/companion-audit.ts). On 5 December it advised on 71 companions: every one lacks a paragon quest, 48 a turn, 29 an exit and 12 a third story.
 
 ## The rest of the script lift
 
