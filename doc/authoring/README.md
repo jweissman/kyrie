@@ -29,6 +29,12 @@ any adventure, `bin/kyrie suggest paintings` lists the paintings of places that 
 adventure` says what kind of adventure the world has least of ([the
 guide, §9](guide.md#9-check-it)).
 
+**To hear a play as a script,** `bun scripts/teleplay.ts <steps> --world <seed> --as <race/calling/Name> [--opening id]
+[--out dir/name]` replays a run (a cold run's lines.txt, or labels one a line) and writes it three ways: the full
+transcript, the dialogue by the engine's own speakers, and a dramatic script cut into scenes
+([doc/design/teleplays/radio](../design/teleplays/radio/README.md)). Compare it with the teleplay the scene was written
+from ([direction-2026-12-06-contested.md](../design/direction-2026-12-06-contested.md)).
+
 **The reference behind the trail.** The [authoring guide](guide.md) is the full manual of the language: every
 construct, with the adventure friction that shaped it; its examples are played by `test/authoring-guide.test.ts`.
 [narrative.md](narrative.md) is how the page's words should read. [data/README.md](../../data/README.md) says where
