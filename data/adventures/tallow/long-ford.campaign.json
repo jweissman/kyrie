@@ -18,7 +18,6 @@
   ],
   "party": [
     { "name": "Elen", "raceId": "elf", "classId": "ranger", "backgroundId": "hunter" },
-    { "name": "Bran", "raceId": "human", "classId": "warrior", "backgroundId": "locksmith", "traits": ["toughness"] },
-    { "name": "Dori", "raceId": "dwarf", "classId": "cleric", "backgroundId": "medic", "traits": ["vitalist"] }
+    { "name": "Bran", "raceId": "human", "classId": "warrior", "backgroundId": "locksmith", "traits": ["toughness"] }
   ]
 }

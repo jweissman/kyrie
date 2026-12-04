@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 322 capabilities, 156 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 659 pins (626 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1171 live rows, 374 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 322 capabilities, 156 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 659 pins (626 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1173 live rows, 374 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -349,7 +349,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The company
 
-- **Companions and hirelings** · represented · 9 met · 13 wanted · 3 defects
+- **Companions and hirelings** · represented · 9 met · 15 wanted · 3 defects
   - ✓ walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
   - ✓ draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
   - ✓ tells where home was, where next and the trade, then comes along for twenty coin, the counter shut
@@ -370,6 +370,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-7341 P1: People lost on the way without dying: a companion left wounded where they fell, taken, or held…
   - requirement OR-7342 P2: Hostages found as an adventurer on duty finds them: hostile dungeon areas hold captives…
   - requirement OR-7452 P2: Each companion has three or four stories of their own, a paragon quest that grants a perk, a turn…
+  - requirement OR-7600 P2: An adventure binds to whoever plays and one sidekick; its helpers are people met and recruited…
+  - requirement OR-7601 P2: `{{Sidekick.name}}` and the protagonist's members beyond the name (nickname, lastName, calling,…
 - **Each calling with something of its own** · represented · 21 met · 2 wanted · 0 defects
   - ✓ as a warrior: down under the stones, sweeping and cleaving
   - ✓ as a mage: down under the stones, with Light to see by

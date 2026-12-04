@@ -1,3 +1,4 @@
+import { PartyNames } from './party-names';
 import type { LoweredScene } from './scene-lowering';
 import type { PersonaWritten } from './scene-types';
 import type { SymbolReference, SymbolTable } from './symbol-table';
@@ -44,6 +45,8 @@ export class PersonaBinding {
           message: `${w.key}: ${w.name} binds to nothing: no ${w.key === 'likeness' ? 'painting' : w.key} is called that` });
       }
     }
+    // The protagonist and the sidekick, and their members, bound by the well-known names (PartyNames).
+    for (const u of PartyNames.unbound(b.text, b.table)) { this.add(out, { file: b.lowered.file, ...u }); }
     return [...out.values()].sort((x, y) => x.line - y.line || x.column - y.column);
   }
   private static add(out: Map<string, Unbound>, u: Unbound): void { out.set(`${u.line}:${u.column}:${u.name}`, u); }

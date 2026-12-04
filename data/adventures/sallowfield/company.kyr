@@ -1,4 +1,4 @@
 Module sallowfield "Three Nights at Sallowfield" {
-  Company party "Your company" of 3 at east_road.
+  Company party "Your company" of 2 at east_road.
   Initially Set quantity(party, gold) to 14. Initially Set quantity(party, rations) to 3.
 }

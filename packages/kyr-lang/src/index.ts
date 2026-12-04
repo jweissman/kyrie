@@ -85,6 +85,7 @@ export * from './scene-map';
 export * from './scene-prose';
 export * from './persona-script';
 export * from './persona-binding';
+export * from './party-names';
 export * from './wikilinks';
 export * from './kyr-bound';
 export * from './kyr-command';

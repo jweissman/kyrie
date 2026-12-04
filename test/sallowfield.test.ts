@@ -52,6 +52,9 @@ describe("Three Nights at Sallowfield", () => {
     const j = await start();
     await j.play(...steps.muster, ...steps.wallAndCut, 'To Sallowfield green', ...steps.reeds, ...steps.sendTruth, ...steps.afterTruth, ...steps.parley, ...steps.refuse,
       ...steps.hobToTheMill);
+    // The company is the protagonist and at most three companions (the owner, 5 December): one sidekick, and two of
+    // the village's met and asked (Davy Pinn and Father Mowbray; Ellen Cragg is asked, not taken).
+    expect(j.campaign.readout.partyIds.length).toBeLessThanOrEqual(4);
     await toDawn(j, argue);
     expect(held(j, 'heldScout', 'lowes')).toBe(true);
     expect(held(j, 'barricadeUp', 'party')).toBe(true);
@@ -101,7 +104,7 @@ describe("Three Nights at Sallowfield", () => {
       expect(thrust(j)).toEqual([6, 12, 3]);
     }, 300000);
     it('does not know what is built after the boy has gone', async () => {
-      const j = await run(toReeds, ['=day 2 19:00', 'To the ford meadow', 'To the ford stones', ...steps.wall, ...built]);
+      const j = await run(toReeds, ['=day 2 20:00', 'To the ford meadow', 'To the ford stones', ...steps.wall, ...built]);
       expect(thrust(j)).toEqual([12, 7, 3]);
     }, 300000);
   });
@@ -262,6 +265,8 @@ describe("Three Nights at Sallowfield", () => {
   it('leaves nobody: every villager posted, steadied where they would not stand, the posts held to the last, and the company alive', async () => {
     const j = await start();
     await j.play(...steps.muster,
+      // Ellen Cragg no longer travels with the company (three companions at most): she is posted as the others are.
+      'Into the chapel of Saint Eadred', "Ask Ellen Cragg to hold Quarmby's mill yard", 'Out to Sallowfield green',
       'Steady Aldred Stansfield with a word', 'Ask Aldred Stansfield to hold the ford stones',
       'Into the Ploughshare', 'Ask Hob Wadsworth to hold the ford stones', 'Out to Sallowfield green',
       "Into Kersey's forge", 'Ask Peg Kersey to hold the ford stones', 'Out to Sallowfield green',
