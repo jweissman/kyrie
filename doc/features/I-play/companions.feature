@@ -179,3 +179,24 @@ Feature: Companions and hirelings
     How: acceptance: a census of every hireable companion's stories, paragon quest, turn and exit, held only to fall;
       the .persona form (OR-7445) carries the four as its sections, and the lint names what is missing
     When: M22-beta, World
+
+  @OR-7600 @P2 @requirement
+  Scenario: Adventures bind to the protagonist and one sidekick, and declare no company
+    Wanted: An adventure binds to whoever plays and one sidekick; its helpers are people met and recruited within the
+      cap of three companions, never a declared company. Ten campaigns still start a stock company of three
+      (let-one-remember, low-water, quittance, romance, skerrow, tallow, the-dorothea, the-long-man, thrume,
+      wrongboat); Sallowfield and the Long Muster's Road are refitted | the owner, 5 December
+      (doc/design/adventures-bind.md)
+    Status: open (5 Dec)
+    How: acceptance: no campaign's party exceeds two, and each refitted adventure's specs play to their endings with
+      the company never over four
+    When: M22-beta, World
+
+  @OR-7601 @P2 @requirement
+  Scenario: The sidekick and the protagonist's members bound by the engine
+    Wanted: `{{Sidekick.name}}` and the protagonist's members beyond the name (nickname, lastName, calling, people,
+      pronouns, the persona words, the formation facts) told by the engine from the life that plays; the lint binds
+      them already (PartyNames), the lowering keeps each a seam | the owner, 5 December
+    Status: open (5 Dec)
+    How: acceptance: a script's `{{Sidekick.name}}` reads as the sidekick's name on the page
+    When: M22-beta, Instruments

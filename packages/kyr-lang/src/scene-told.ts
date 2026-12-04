@@ -75,14 +75,17 @@ export class SceneTold {
     const tag = caps && who ? at.names.speaker(caps)?.tag : undefined;
     return this.names(tag ? `${tag}${text.slice(caps!.length)}` : text, at, line);
   }
-  // The protagonist named as the engine names the company; a part of them it does not hold (a nickname) is a seam.
+  // The protagonist named as the engine names the company; a member of theirs it does not yet hold (a nickname), and
+  // the sidekick, whom it does not yet bind, are seams (the names and members are PartyNames', bound by the lint).
   private static names(text: string, at: SceneWhere, line: number): string {
-    return text.replace(/\{\{\s*Protagonist(?:\.(\w+))?\s*\}\}/gi, (_all, part: string | undefined) => {
-      if (part && part !== 'name') {
-        at.seams.push({ file: at.file, line, kind: 'name', text: `{{Protagonist.${part}}}`,
-          wants: `the protagonist's ${part}: the engine names the company, not a ${part}` });
+    return text.replace(/\{\{\s*(Protagonist|Sidekick)(?:\.(\w+))?\s*\}\}/gi, (all, who: string, part?: string) => {
+      const sidekick = who.toLowerCase() === 'sidekick';
+      if (sidekick || (part && part !== 'name')) {
+        at.seams.push({ file: at.file, line, kind: 'name', text: all,
+          wants: sidekick ? 'the sidekick bound by the engine: it names the company, not its members'
+            : `the protagonist's ${part}: the engine names the company, not a ${part}` });
       }
-      return '{party}';
+      return sidekick ? 'your companion' : '{party}';
     });
   }
 }

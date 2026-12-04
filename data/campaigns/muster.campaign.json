@@ -4,14 +4,13 @@
   "calendar": { "year": 1312, "month": 9, "day": 4 },
   "pitch": {
     "heading": "A company for the Hesper Fells",
-    "text": "Thirty miles of road the Aeneans built in a season and the mountains have taken back in eleven hundred years: bridges down, galleries fallen, mansios roofless. At its far end, they say, someone still lights the lamps. Choose three companions, and decide what to carry."
+    "text": "Thirty miles of road the Aeneans built in a season and the mountains have taken back in eleven hundred years: bridges down, galleries fallen, mansios roofless. At its far end, they say, someone still lights the lamps. You come with one companion; who else comes is met on the road. Decide what to carry."
   },
   "modules": [
     { "id": "muster", "bundle": "../adventures/muster/module.json" }
   ],
   "party": [
     { "name": "Elen", "raceId": "elf", "classId": "ranger", "backgroundId": "hunter" },
-    { "name": "Bran", "raceId": "human", "classId": "warrior", "backgroundId": "locksmith", "traits": ["toughness"] },
-    { "name": "Dori", "raceId": "dwarf", "classId": "cleric", "backgroundId": "medic", "traits": ["vitalist"] }
+    { "name": "Bran", "raceId": "human", "classId": "warrior", "backgroundId": "locksmith", "traits": ["toughness"] }
   ]
 }
