@@ -2,42 +2,6 @@
 id: latethunder
 title: The Late Thunder
 ---
-// ── Hawin Ashgrove, who hears through his palms ──────────────────────────────────────────────────────────────────
-PERSON hawin: Hawin Ashgrove, at ringing_chamber
-Role "ringer of Great Tuesday". Ancestry human. Pronouns he. Manner compassionate. Peaceable.
-*A big man sits against the wall under the rope with his palm flat on the stones, eyes shut, like one taking a pulse. When your shadow falls on him he opens them.*
-HAWIN (he says) (a good deal too loud). You come down heavy on the left. I can't hear you. I'll watch your mouth.
-AGAIN:
-HAWIN (pleased with himself). Left foot.
----
-SCENE hawin-ear with hawin
-> [once] Ask Hawin what he heard in the field
-HAWIN. Everything.
-*He smiles, as people do who have told it before and not been believed.*
-HAWIN. It was like the whole inside of a person. Then a long nothing. Then there was the floor. The floor has talked to me ever since. This tower is the best listener in the Cleugh.
-(learn floor_listens)
-> [once] Ask Hawin about the bell under the sack
-HAWIN (CONT'D). Great Tuesday. Cast for a flood, rung for a funeral, hung for good. Nobody has rung her since the thunder came, by the Reeve's order.
-*He lays his palm on the wall.*
-HAWIN. She doesn't stop a sound, mind. She takes it in. A struck bell is a sound asked indoors. If a thunder came to her, she would hold it.
-(learn bell_takes)
-> [once] [if you know bell_takes] [unless you know laugh_known] [when not hawinWilling(party)] Ask Hawin to ring Great Tuesday when the thunder comes
-HAWIN. I ring no bell at a thing I've not seen the face of. Go and put your ear to it. Then tell me what it is.
-(learn hawin_asks)
-> [once] [if you know bell_takes] [if you know laugh_known] [when not hawinWilling(party)] Ask Hawin to ring Great Tuesday when the thunder comes
-HAWIN (CONT'D). A girl.
-*He watches your mouth a second time.*
-HAWIN. Then I'll take the sack off her myself. I shall have to be quick. The bell that takes a thing knocks the ringer down.
-*He grins.*
-HAWIN. I should like to hear once more with my whole body.
-(Assert hawinWilling(party).)
----
-SITUATION ring-bell with hawin
-> [id ring_bell] [if you are at ringing_chamber] [if hawin is at ringing_chamber] [if front_edge is at green] [when hawinWilling(party) and not answered(party) and not rungOut(party)] Cut the sack from Great Tuesday and ring her into the Hush
-*Hawin has the rope in both fists, and the sack drops from Great Tuesday's mouth like a shed skin. The stillness comes in through the trap and the floor. The bell strikes her own note, once, on nothing, and the Hush goes into her like water into a jar. The tower hums to its footings. A word is said, high and glad, from far inside it: Coming! Hawin lies on the floor with his arms spread.*
-HAWIN (loudly). Oh. Oh. It is a girl.
-(10 minutes) (Assert rungOut(party).) (Assert freed(party).) (Retract at(front_edge, green).) (bease to green)
----
 // ── Odiot Ambrey, who sells quiet ────────────────────────────────────────────────────────────────────────────────
 PERSON odiot: Odiot Ambrey, at taproom
 Role "hush-wax pedlar and seller of front seats". Ancestry human. Pronouns he. Manner jovial. Peaceable.
@@ -150,10 +114,3 @@ Role "the goat-girl, back from the Rise". Ancestry human. Pronouns she. Manner c
 BEASE (she says). Is it still tea? I'd got to Coming. I reckoned I'd best come.
 AGAIN:
 BEASE MIRELOW (in the tone of a complaint). Drice is *tall*.
----
-SCENE seat-reflection with hawin
-> [id seat_reflection] [once] [if you know floor_listens] Ask Hawin what Brattle's thunder teaches a king
-HAWIN (too loud). Listen before you strike. A struck bell answers. A held one only waits.
-*He lays his palm on the stones.*
-HAWIN. Tell Dun Rì the deaf ringer said so.
-(learn seat_witness)
