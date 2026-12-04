@@ -128,7 +128,10 @@ export class TalkQuestion {
     // valuable they would buy: thread-1130); else what the company lacks and needs stands in its place, and the counter
     // waits a page down (TradeUse). Where Trade bears a colour, it stands among the few that bear one.
     const use = TradeUse.of(campaign, wares, sales), bearing = TalkFocus.marked.bind(TalkFocus, new Set(coloured));
-    const bears = focused.services.some(bearing), leads = trades && (use.useful || bears);
+    // What is had of them for coin, the trade's own rows: their services, and each ware's buying (the owner's play, 4
+    // December: the gold had led to Falkor for his herbs, and Trade over them bore nothing, the buying gold inside).
+    const counted = [...focused.services, ...wares.flatMap(w => w.buy ? [w.buy] : [])];
+    const bears = Attending.all(counted).some(bearing), leads = trades && (use.useful || bears);
     const salient = [...focused.salient, ...trades && !leads ? use.wanted : []];
     const order: (Choice | 'trade')[] = leads && bears
       ? [...salient.filter(bearing), 'trade', ...salient.filter(c => !bearing(c)), ...focused.more]
@@ -150,9 +153,9 @@ export class TalkQuestion {
       return name ? { ...row, label: name } : row;
     });
     const hidden = traded?.hidden ?? [...order, ...trades && !leads ? ['trade' as const] : []]
-      .filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? focused.services : [x]);
+      .filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
     return { ...out, ...traded ? { page: traded.page } : {}, rows,
-      marks: this.marks(rows, replies, { services: focused.services, hidden,
+      marks: this.marks(rows, replies, { services: counted, hidden,
         talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] }) };
   }
   // The page of what can be said: Trade among it where it leads; where it does not, after the rest, and never on the
@@ -186,17 +189,18 @@ export class TalkQuestion {
     }
     return out;
   }
-  // Each row's leaves: a reply's own; Trade, the fold of the services; the next page, of what is not in view; Back
-  // from trading, of what is to be said beside the trade (the owner's play, 3 December: the debt's coin in hand at the
-  // creditor's counter, "Pay your debt" gold in the talk behind it, and nothing gold in the trade; OR-7352).
+  // Each row's leaves: a reply's own; Trade, the fold of the services and wares; the next page, of what is not in view;
+  // Back from trading, of what is to be said beside the trade (the owner's play, 3 December: the debt's coin in hand at
+  // the creditor's counter, "Pay your debt" gold in the talk behind it, and nothing gold in the trade; OR-7352).
   private static marks(rows: Choice[], replies: Record<string, Leaf[]>,
     of: { services: Choice[]; hidden: Choice[]; talk: Choice[] }): Record<string, Leaf[]> {
     return Object.fromEntries(rows.map(r => [r.id, r.id === this.trade ? this.fold(replies, of.services)
       : r.id === this.more || r.id === TradeQuestion.more ? this.fold(replies, of.hidden)
         : r.id === TradeQuestion.back ? this.fold(replies, of.talk) : replies[r.id] ?? []]));
   }
+  // A ware bought for each of the company in turn is folded by each of its buyings.
   private static fold(replies: Record<string, Leaf[]>, cs: Choice[]): Leaf[] {
-    return cs.flatMap(c => replies[c.id] ?? []);
+    return Attending.all(cs).filter(c => !c.children?.length || c.command).flatMap(c => replies[c.id] ?? []);
   }
   // A reply put already, or asked again.
   private static spent(asked: string[], c: Choice): boolean {

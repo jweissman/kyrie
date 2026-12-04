@@ -45,6 +45,11 @@ Feature: Aims and the gold thread
     In: World › Gold to the creditor
     Test: goes on from the counter, by Back, to paying the debt
 
+  Scenario: gilds Trade where the aim's next step is a ware, and the ware inside it
+    Spec: test/features/world/gold-to-the-counter.pin.test.ts
+    In: World › Gold to the counter
+    Test: gilds Trade where the aim's next step is a ware, and the ware inside it
+
   Scenario: is copied at the stair where it is read, and not offered further in
     Spec: test/features/world/the-writing-copied-where-cut.pin.test.ts
     In: World › The writing copied where it is cut
