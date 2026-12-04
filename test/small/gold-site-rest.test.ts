@@ -7,7 +7,8 @@ import { Tiny } from '../support/tiny';
 // now") while the long passage led on to the cross-chamber not yet been in: twelve acts with nothing gold. In the dead
 // end itself the way back out was never gold, being the way the company came. Now, every way from here been along,
 // the rest of the site (AimLeading.rest) is the lead's, its first step gold; and out of a dead end, the one way there
-// is (no round: nothing beyond it to go back for). The snare's safe handling: test/features/world/gold-past-the-snare.
+// is (no round: nothing beyond it to go back for). The snare's safe handling: test/features/world/gold-to-help, its
+// snare.
 // A hold off its door: its hall, a dead-end crack, a passage on to a store, and the aim's jar in a deep under it not
 // yet found (as the jar of day lies in the halls below the barrow).
 const hold = () => `

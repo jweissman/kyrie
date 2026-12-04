@@ -331,6 +331,6 @@ Feature: Aims and the gold thread
     Test: leads one alone back to Alma by gold where nothing more of the deep is open to her
 
   Scenario: leads the close look at the carved wall on the way to the choir, never the risk
-    Spec: test/features/world/gold-past-the-snare.pin.test.ts
+    Spec: test/features/world/gold-to-help.pin.test.ts
     In: World › Gold past the snare
     Test: leads the close look at the carved wall on the way to the choir, never the risk

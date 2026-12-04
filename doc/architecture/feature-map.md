@@ -274,9 +274,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ gilds the counterweight that opens the aim's way, a keeper met off that way setting nothing aside
   - ✓ leads further in by gold where nothing within is known to hold what the aim waits on
   - ✓ leads the jar of day from the shrine to the fallen stones by gold, at every place on the way
-  - ✓ leads the close look at the carved wall on the way to the choir, never the risk
   - ✓ leads one alone from the shrine to the stair and to Alma by gold, and she goes along
   - ✓ leads one alone back to Alma by gold where nothing more of the deep is open to her
+  - ✓ leads the close look at the carved wall on the way to the choir, never the risk
   - ✓ goes on from the counter, by Back, to paying the debt
   - ✓ leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
   - ✓ is copied at the stair where it is read, and not offered further in
