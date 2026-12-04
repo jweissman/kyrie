@@ -312,7 +312,7 @@
       "the salmon"
     ],
     "chest": "a stone chest with three carved bosses",
-    "chestseen": "A stone chest stands against the wall, its lid one piece with it. Three bosses are carved along its front: {a}, {b} and {c}. Each gives a little under the thumb.",
+    "chestseen": "A stone chest stands against the wall, its lid one piece with it. Three bosses are carved along its front: {a}, {b} and {c}. Each gives a little under the thumb. Pressed out of their order, they would all spring back.",
     "chestopen": "The stone chest stands open, its lid turned back on a pivot.",
     "frieze": "the painted frieze",
     "friezeseen": "A frieze is painted along the wall: the dead carried to their barrow. First, leading the bearers, goes {first}. Among them walks {second}. Last comes {third}.",

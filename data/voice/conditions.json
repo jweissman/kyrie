@@ -551,11 +551,11 @@
   },
   "wisdom": {
    "begins": "{target} grows wise.",
-   "ends": "{target}'s wisdom fades."
+   "ends": "The wisdom that came to {target} wears off, and leaves {target} as before."
   },
   "major_wisdom": {
    "begins": "{target} grows very wise.",
-   "ends": "{target}'s wisdom fades."
+   "ends": "The wisdom that came to {target} wears off, and leaves {target} as before."
   },
   "mind_blank": {
    "begins": "{target}'s mind is closed.",

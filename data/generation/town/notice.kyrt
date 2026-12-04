@@ -117,7 +117,7 @@
   Topic {t}_shirked_ask with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and {t}_co_shirked(actor) {
     Says "'Not while the duty you left stands on the board,' says {{keeper}}.".
   }
-  Topic {t}_bounty_claim with {keeper} "Claim the bounty from {{keeper}}" when {t}_owed(actor) > 0 and not lowly(actor) {
+  Topic {t}_bounty_claim with {keeper} "Claim from {{keeper}} the bounty on the bands you put down" when {t}_owed(actor) > 0 and not lowly(actor) {
     Says "{{keeper}} counts the bounty out of the Company's box.".
     On discuss { If rankIn(actor, {t}_co) >= 3, Increase quantity(actor, gold) by {t}_owed(actor). Increase quantity(actor, gold) by {t}_owed(actor). Set {t}_owed(actor) to 0. }
   }

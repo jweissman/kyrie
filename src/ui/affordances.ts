@@ -281,7 +281,7 @@ export class Affordances {
       ...this.spokenWhys({ learned, next, unmet: person ? !!s.asked && !talked : true }),
       ...feature && looked ? ['unlooked' as const] : [], ...this.wonder(s.id, { person: !!person, leaves, r }),
       ...person && joining ? this.joins(s.id, r) : []];
-    const needs = this.served(leaves, r);
+    const needs = this.served(leaves, r), leading = needs.filter(n => !/^sell_/.test(n.choice?.does ?? ''));
     const asked = named ? serving[0] ?? (talked ? undefined : fresh.find(c => !r.done.has(c.command!)))
       : this.unasked(fresh, r, fresh_);
     // The act within that each reason is for, so that the page finds it again inside (see Promotion.inside).
@@ -295,7 +295,7 @@ export class Affordances {
       ...Leaves.sign(s, { opener: this.command(opener), looked, leaves, r }),
       // The place's own act within (AT-07: the cart in the ditch lit worth a look, and nothing inside it).
       ...Leaves.own(leaves, r), ...Leaves.swaying(s, fresh).leaves,
-      ...Object.fromEntries(needs.flatMap(n => n.choice?.command ? [[n.why, n.choice.command]] : [])) };
+      ...Object.fromEntries(leading.flatMap(n => n.choice?.command ? [[n.why, n.choice.command]] : [])) };
     const base = { subject: s.id, kind: person ? 'talk' as const : 'act' as const, r };
     return [this.candidate(opener, { ...base, whys: [...whys, ...needs.map(n => n.why)], leaves: within, notes: {
       ...answer ? { answer: answer.label } : {}, ...kin || named ? { kin: word?.startsWith('your ') ? word : 'your aim' } : {},
@@ -306,7 +306,7 @@ export class Affordances {
     // company needs of them.
     ...!answer && (kin || named || held) && asked ? { for: asked.command! }
       : !answer && moving[0] ? { for: moving[0].command! } : !answer && within.sways ? { for: within.sways }
-        : !answer && needs[0]?.choice?.command ? { for: needs[0].choice.command } : {} })];
+        : !answer && leading[0]?.choice?.command ? { for: leading[0].choice.command } : {} })];
   }
   // What pays the company, said to someone with something for it now (see Owed): the act inside their talk's payoff.
   private static owes(s: SceneSubject, leaves: Choice[], screen: Screen): Choice | undefined {
@@ -316,9 +316,9 @@ export class Affordances {
     const owes = this.owes(s, leaves, screen);
     return owes ? { owed: owes.command! } : {};
   }
-  // What someone here offers that the company needs now: a bed at night in a settlement, healing for one hurt; and
-  // what it has won, put to use: a treasure it carries bought, a lesson or a spell it can pay for (a company back in
-  // town was shown nothing to do with what it had won: the owner, 31 October).
+  // What someone here offers that the company needs now: a bed at night or weary in a settlement, healing for one
+  // hurt; and what it has won, put to use: a treasure bought, a lesson or a spell (a company back in town was shown
+  // nothing to do with what it had won: the owner, 31 October). A talk is never led for a sale (RL1, T103: OR-7530).
   // The first thing not yet asked; for an aim held (newest), what serves it, else that act, never merely the first
   // question unasked, which promised exploration and brought none (a1's Eogan).
   private static unasked(fresh: Choice[], r: Reading, held?: Choice): Choice | undefined {
@@ -336,7 +336,7 @@ export class Affordances {
       && !this.talkish.test(r.schema.get(c.command!) ?? ''))));
   }
   private static served(leaves: Choice[], r: Reading): { why: Why; note: string; choice?: Choice }[] {
-    const bed = r.needs.night && r.needs.settled && this.offered(leaves, r, [...TalkFocus.lodging]);
+    const bed = (r.needs.night || r.needs.weary) && r.needs.settled && this.offered(leaves, r, [...TalkFocus.lodging]);
     const cure = r.needs.hurt.size > 0 && this.offered(leaves, r, ['take_healing']);
     // Something to make light by, from one who sells it, for a company that has none (a cleric whose job lay under
     // the ground had walked from the quarry to the chandler's and back without ever being told a torch was a coin).
@@ -346,7 +346,7 @@ export class Affordances {
     // jobs, and never been told the traveller at the inn would come for a few coin).
     const hand = r.needs.alone && this.offered(leaves, r, ['recruit']);
     const sale = this.offered(leaves, r, ['sell_valuable']), lesson = this.offered(leaves, r, ['train_member', 'learn_spell']);
-    return [...bed ? [{ why: 'night' as const, note: `for the night: ${ChoicePrice.priced(bed)}`, choice: bed }] : [],
+    return [...bed ? [{ why: 'night' as const, note: `${r.needs.night ? 'for the night' : 'a rest for the weary'}: ${ChoicePrice.priced(bed)}`, choice: bed }] : [],
       // Before the aim: going on with nothing to see by is going on into the dark.
       ...light ? [{ why: 'dark' as const, note: `a light: ${ChoicePrice.priced(light)}`, choice: light }] : [],
       ...hand ? [{ why: 'companion' as const, note: `would join you${ChoicePrice.fee(hand)}`, choice: hand }] : [],
@@ -402,7 +402,7 @@ export class Affordances {
       ...(r.named.has(dest) || r.occupied?.has(dest)) && !r.needs.dark?.has(dest) && !turned
         && !(r.named.has(r.here) && exit.visited && !r.occupied?.has(dest)) && !r.idle?.has(dest) ? ['named' as const] : [],
       ...toward ? [toward] : [], ...r.held.has(dest) && !r.idle?.has(dest) ? ['held' as const] : [],
-      ...r.on?.has(exit.id) && c.id === exit.id ? ['leads' as const] : [], ...this.inward(c, exit.id, r), ...r.needs.night && dest === r.needs.bed ? ['night' as const] : [],
+      ...r.on?.has(exit.id) && c.id === exit.id ? ['leads' as const] : [], ...this.inward(c, exit.id, r), ...dest === r.needs.bed ? ['night' as const] : [],
       ...exit.local && !exit.visited && !r.needs.night ? ['unvisited' as const] : [], ...first ? ['unlooked' as const] : [],
       // An author's own way through what bars it, open to this company (a thief's pick of the corn-store padlock had
       // been only under Every way: Mission 19).
@@ -438,7 +438,7 @@ export class Affordances {
       notes: { retreat: dest === r.back ? 'the way you came' : 'up, toward the light', named: 'your aim', toward: 'toward your aim', held: this.held(r),
         help: 'someone who would go with you', ...r.sensed?.has(dest) ? { companion: r.sensed.get(dest)! } : {},
         deeper: 'further in', onward: 'toward the rest of it', out: 'back out', leads: r.on?.get(exit.id) ?? '',
-        night: 'a bed for the night', unlooked: exit.blocked ?? '' }, visited: exit.visited,
+        night: (r.needs.night ? 'a bed for the night' : 'a bed, against weariness'), unlooked: exit.blocked ?? '' }, visited: exit.visited,
       pointed: r.pointed.has(dest) }), ...Marks.dreaded(exit.acts) ? { held: true as const } : {} }];
   }
   // Someone who could join: a companion, and the help the aim's fight wants (see Outmatched).
@@ -481,7 +481,7 @@ export class Affordances {
         ? ['named' as const] : [], ...r.toward.has(`travel:${d.id}`) ? [r.toward.get(`travel:${d.id}`)!] : [],
         ...r.held.has(d.id) && !r.idle?.has(d.id) ? ['held' as const] : [], ...visited.has(d.id) ? [] : ['unvisited' as const],
         // And to whoever would go along, across the town (OR-417); or on to the unseen (OR-1502: see LeadsOn).
-        ...r.help?.at === d.id ? ['help' as const] : [], ...r.on?.has(`travel:${d.id}`) ? ['leads' as const] : []], notes: { named: 'your aim', held: this.held(r), toward: 'toward your aim', help: 'someone who would go with you', leads: r.on?.get(`travel:${d.id}`) ?? '' } }));
+        ...r.help?.at === d.id ? ['help' as const] : [], ...r.on?.has(`travel:${d.id}`) ? ['leads' as const] : [], ...d.id === r.needs.bed ? ['night' as const] : []], notes: { named: 'your aim', held: this.held(r), toward: 'toward your aim', help: 'someone who would go with you', leads: r.on?.get(`travel:${d.id}`) ?? '', night: (r.needs.night ? 'a bed for the night' : 'a bed, against weariness') } }));
   }
   // A journey to where the aim shown is, further than the ways from here, by the way the company knows (as far as it
   // is known), unless it goes only as far as here: a far aim had been set out for from the map alone (the owner, 31

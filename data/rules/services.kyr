@@ -9,6 +9,7 @@ Module world_services "Lodging, goods and camping" {
   // as a guest once: the next bed and supper are on the house. (Not "guest": an adventure of its own may say that.)
   Relation onTheHouse(group, group).
   Action take_lodging(actor: group, host: group, service: service, site: place) "Take {service} from {host}" {
+    Description "A night under a roof: sleep ends weariness, and the company wakes mended and fed.".
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
       and not refusesService(host, actor) and not onTheHouse(host, actor) and offers(host, service)
       and serviceOf(service, lodging) and quantity(actor, gold) >= fee(service).
@@ -19,6 +20,7 @@ Module world_services "Lodging, goods and camping" {
     Result "You eat what is put in front of you, and sleep long, under a roof.".
   }
   Action take_lodging_guest(actor: group, host: group, service: service, site: place) "Take {service} from {host}, on the house" {
+    Description "A night under a roof: sleep ends weariness, and the company wakes mended and fed.".
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
       and onTheHouse(host, actor) and offers(host, service) and serviceOf(service, lodging).
     Time untilMorning(clock). Resolve recover(actor). Meanwhile asleep(actor).

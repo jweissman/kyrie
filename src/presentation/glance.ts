@@ -252,20 +252,20 @@ export class Glance {
   private static sells(campaign: Campaign, place: string, sellers: Set<string> | undefined): boolean { // OR-881
     return !!sellers && [...sellers].some(p => CompanyRecall.shop(campaign, p) === place);
   }
-  // Where a bed is to be had a step from here, in a settlement at night, when no one here offers one: whoever offers
-  // lodging, where they are.
+  // Where a bed is to be had from here, in a settlement at night or weary, when no one here offers one: whoever offers
+  // lodging, where they are, through a door or across the town (RL1, T176: OR-7534).
   private static bed(campaign: Campaign, screen: Screen, schema: Map<string, string>): { bed?: string } {
     const w = campaign.world;
-    if (screen.expedition.daylight !== 'night' || !w.relates('offers') || !w.relates('serviceOf')
-      || [...schema.values()].some(k => k.startsWith('take_lodging'))) { return {}; }
+    if (!(screen.expedition.daylight === 'night' || screen.expedition.weary) || !w.relates('offers')
+      || !w.relates('serviceOf') || [...schema.values()].some(k => k.startsWith('take_lodging'))) { return {}; }
     // Only a bed the company can pay for: one too dear had been led to as "a bed for the night", and nothing there to
     // take (round 8, M: a hayloft at a hamlet's yard, the purse short).
     const purse = w.number(ModuleWriter.call('quantity', campaign.playerActor ?? 'party', 'gold'));
     const hosts = w.related('offers').filter(r => w.test(ModuleWriter.call('serviceOf', r.args[1]!, 'lodging'))
       && w.number(ModuleWriter.call('fee', r.args[1]!)) <= purse);
     const rooms = new Set(hosts.map(r => w.one('at', r.args[0]!)).filter(Boolean));
-    const bed = screen.exits.find(e => e.local && rooms.has(e.destination.id))?.destination.id;
-    return bed ? { bed } : {};
+    const bed = [...screen.exits.filter(e => e.local).map(e => e.destination), ...screen.around ?? []]
+      .find(d => rooms.has(d.id))?.id; return bed ? { bed } : {};
   }
   // What the aim followed names (see Undertakings): "your aim" is that one's, and no other's.
   private static named(campaign: Campaign): Set<string> {

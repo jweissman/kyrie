@@ -14,7 +14,9 @@ export class DeepKnown {
   static readonly said = {
     name: 'the way you know',
     known: 'You know this level now. Until it changes, you can cross it without stopping.',
-    shut: 'The way you know has changed since you came through. You must go room by room.',
+    // Its cause told (RL1, T187: the shortcut undone with no reason given; OR-7535): what {clear} asks, said plainly.
+    shut: 'The way you know has changed since you came through: dwellers on it now will not let you by, or a trap on it'
+      + ' is set again. You must go room by room.',
   };
   static lines(layout: DeepLayout): string[] {
     return layout.levels.flatMap(level => {
