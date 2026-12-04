@@ -135,7 +135,7 @@ RUEL (he says). It is not nothing. I would have liked the middle.
 *He closes his hand on the rest and does not let go.*
 (Spend vail_shards from actor.) (Assert holinShards(party).)
 ---
-// ── Gilly and Nim Sark ────────────────────────────────────────────────────────────────────────────────────────────
+// ── Gilly Sark ────────────────────────────────────────────────────────────────────────────────────────────────────
 PERSON tibyl: Gilly Sark, at shed
 Role "lens-grinder, deaf". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
 Sells gl_felt for 8 coin from 2.
@@ -169,80 +169,10 @@ GILLY. I have it.
 *She counts eight coins into your hand, for the felt you paid and for the trouble of laughing.*
 (Assert tibylHeard(party).) (+8 gold)
 ---
-PERSON nim: Nim Sark, at square
-Role "a child of the Sarks". Ancestry human. Pronouns she. Manner cheerful. Peaceable.
-*A girl of ten in a hood of felt much too big for her is sitting on the square's edge-set glass, daring it to be warm.*
-NIM (she says). Grandmother says I am not to speak to the sky, (beat) in case it is rude. I shall be forty-one. I should like to be rude in a way I will be proud of.
-AGAIN:
-NIM. Well?
----
-SCENE nim-ask with nim
-> [once] Ask Nim what she will say at the stone
-NIM (CONT'D). I do not know.
-*She has turned it over for a year.*
-NIM. It has to be a word a woman of forty-one is glad a girl told her. Not be good. Not be happy. Everyone says those, and they never helped.
-(learn nim_errand)
-> [once] [when not nimChose(party)] Suggest she tell herself to be brave
-NIM (with disgust). Brave. At what? You cannot know my fears.
-*She chews her hood.*
-NIM. It is not wrong. It is useless. I shall tell her to take the stairs two at a step.
-(Assert nimChose(party).) (Assert nimBrave(party).)
-> [once] [when not nimChose(party)] Suggest she say a rude word about the Wardens
-NIM (CONT'D). Grandmother did. She says it is a family trade.
-*Nim ponders.*
-NIM. Mm. A rude one with a question in it, so that I am asking.
-*She is delighted.*
-NIM. Dame Isaut will be dead. It is safe.
-(Assert nimChose(party).) (Assert nimRude(party).)
-> [once] [when not nimChose(party)] Suggest she say a true thing, however it comes
-*She goes still, for a child. 'That is the worst one,' she says respectfully. 'I will have to grow into it.' She pulls her hood down over her eyes. 'Go away. I'm busy.'*
-(Assert nimChose(party).) (Assert nimTrue(party).)
----
-// Nim, who has said she will speak to the sky, goes out to the Catchfield at midnight to do it.
-EVENT nim_runs when fallHour() and nimChose(party) and not nimSafe(party) and at(nim, square)
-(Retract at(nim, square).) (nim to catch)
----
-SITUATION nim-on-field at catch
-[if nim is at catch] [unless nimSafe] [when fallHour()] *Across the open sand, through the falling glass, a felt hood much too big for her is bobbing toward the ring, and under it, very small, a child is running. She has her mouth open already. She has not got a hood on her that will stop a thing.*
----
-SITUATION nim-bench at fall_cellar
-[if nimChose] [unless nimSafe] [when fallHour()] *Nim Sark's place on the bench is empty. Her grandmother, who cannot hear her not answering, is looking at it with a face like a closed door.*
----
 SITUATION shelter-nim
 > [if you are at catch] [if nim is at catch] [when hooded(party) and fallHour() and not nimSafe(party)] Pull Nim Sark in under your felt
 *You haul her in by the hood, felt and child, and the felt takes the Fall across your shoulders like a roof of hail. She does not look at you. She puts her mouth to the one gap in the stone, cups her hands, and says what she came to say. It goes up into the Fall without an echo.*
 (time 0) (Assert nimSafe(party).)
----
-EVENT nim_cut when afterFall() and at(nim, catch) and not nimSafe(party) and not nimHurt(party)
-*Dame Isaut carries Nim off the field in her arms, the felt hood in rags and one small hand wrapped in a Warden's apron.*
-DAME (to nobody). She will have every finger. Her grandmother will not.
-*Gilly's door, when you pass it, is shut.*
-(nimHurt) (Retract at(nim, catch).) (nim to square)
----
-EVENT nim_home when afterFall() and at(nim, catch) and nimSafe(party)
-(Retract at(nim, catch).) (nim to square)
----
-SCENE nim-after with nim
-> [once] [when nimSafe(party) and nimBrave(party)] Ask Nim what she said to the sky
-NIM. Stairs. Take them two at a step. It was all I had.
-*She considers it.*
-NIM. It is better than it sounds. Thirty-one years of stairs.
-(learn nim_spoke)
-> [once] [when nimSafe(party) and nimRude(party)] Ask Nim what she said to the sky
-NIM (with immense dignity). I asked Dame Isaut, (beat) whether she was ever wrong, and I put in a goat. I shall be forty-one and glad.
-(learn nim_spoke)
-> [once] [when nimSafe(party) and nimTrue(party)] Ask Nim what she said to the sky
-NIM (CONT'D). No.
-*She does not even turn. Then, to her own feet:*
-NIM. You were under the felt. You heard it. It is yours.
-(learn nim_spoke)
-> [once] [when nimHurt(party)] Ask Nim about her hand
-NIM (CONT'D). It is nothing.
-*She hides it behind her.*
-NIM. I got there. I said it. It was the wrong word, maybe, but it is up there now.
-*She glances at the hand.*
-NIM. Grandmother says nobody will hear it but me. That is what a sky is for.
-(learn nim_hand)
 ---
 // ── Dorrit Merriot ───────────────────────────────────────────────────────────────────────────────────────────────
 PERSON dorrit: Dorrit Merriot, at square

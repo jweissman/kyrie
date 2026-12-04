@@ -3,6 +3,7 @@
   "source": [
     "site.scene",
     "site.kyr",
+    "nim.persona",
     "people.scene",
     "people.kyr",
     "night.scene",
