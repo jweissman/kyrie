@@ -138,8 +138,21 @@
 :root .composed .choice-row.choice-row:not([aria-current="true"]):is(.sel, :focus-visible, [data-considered]) {
   box-shadow: none; }
 /* A conversation's replies are said, not pressed as tiles (OR-149): no ground at rest. */
-:root .talk :is(.replies, .leave) .choice-row.choice-row:not(.sel, :focus-visible, [data-considered], :active) {
+:root .talk .replies .choice-row.choice-row:not(.sel, :focus-visible, [data-considered], :active) {
   background-color: transparent; }
+/* Taking one's leave is pressed, not said (the external critique of 3 December, OR-7502: it had read as floating
+   text): the row's own ground and a fine edge, as every row the game is played by; quieter words, never dashed. */
+:root .talk .leave .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"]) {
+  box-shadow: inset 0 0 0 1px var(--choice-edge-hot); }
+/* On the folio a row's ground is ink, not light (OR-7502: Options' Return to title had read as floating text on the
+   parchment, the ivory tint at 4% invisible there): a ground of the paper's own ink and a fine edge, the same weight
+   at rest on every row of it; lit and pressed deepen it, the words staying the ink. */
+:root [data-theme="folio"] .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"], .quiet-row) {
+  background-color: rgba(42, 33, 25, .08); box-shadow: inset 0 0 0 1px var(--choice-edge-hot); }
+:root [data-theme="folio"] .choice-row.choice-row:is(.sel, :focus-visible, [data-considered]):not(.shut, [disabled]) {
+  background-color: rgba(42, 33, 25, .15); color: var(--ink); }
+:root [data-theme="folio"] .choice-row.choice-row:is(:active, [data-taken]):not(.shut, [disabled]) {
+  background-color: rgba(42, 33, 25, .22); color: var(--ink); }
 
 /* ---- A held press (the engine's Press, OR-1975: a press reads a consequential choice, a hold takes it): the browser's
    own long press kept from it (no callout, no selection, no menu: HeldPress), and while it is held a fill crossing the
