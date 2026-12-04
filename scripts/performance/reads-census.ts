@@ -10,6 +10,8 @@ import { SchemaAsks } from '../../src/campaign/schema-asks';
 import { KeyedReads, type Operator, type World, type WorldRule } from 'kyr-lang';
 import { AsMeant } from '../../test/support/as-meant';
 import { GoldenWalk } from '../../test/support/golden-walk';
+import { Ratchets } from '../ratchet-ledger';
+import { ReadsRatchets } from './reads-ratchets';
 
 // The work the world's rules and the kept groundings do over the warrior's golden walk, counted (OR-1436, OR-1700):
 // how many rules were solved (asked past their idle check: CampaignTick.found, or read for a part that keeps them from
@@ -158,4 +160,7 @@ if (import.meta.main) {
   const turns = await ReadsCensus.walk();
   ReadsCensus.report(turns, top);
   ReadsCensus.keep(turns);
+  if (process.argv.includes('--update')) {
+    Ratchets.update(ReadsRatchets.improvements(Ratchets.read('ratchets.json'), ReadsCensus.counts()));
+  }
 }

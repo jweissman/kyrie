@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { RatchetMerge } from '../../scripts/ratchet-merge';
 import { Ratchets } from '../../scripts/ratchet-ledger';
 import { RatchetEdges } from '../../scripts/ratchet-edges';
+import { ReadsRatchets } from '../../scripts/performance/reads-ratchets';
 
 describe('ratchet ledger merge', () => {
   const base = { falling: { direction: 'min' as const, value: 10 }, rising: { direction: 'max' as const, value: 10 } };
@@ -27,5 +28,14 @@ describe('ratchet ledger merge', () => {
     expect(RatchetEdges.measure(kept, [])).toEqual({ first: 0, removed: 0 });
     expect(() => RatchetEdges.measure(kept, ['new'])).toThrow();
     expect(() => RatchetEdges.measure(kept, ['removed'])).toThrow();
+  });
+  it('updates census improvements while holding the exact rule count', () => {
+    const ledger = Ratchets.read('ratchets.json');
+    const now = { held: 597, rules: 4000, groundings: 3336, nothing: 2871, unmet: 2380, attackUnmet: 36 };
+    expect(ReadsRatchets.improvements(ledger, now)).toEqual({
+      'reads-census.rules': { direction: 'min', value: 4000 },
+      'reads-census.unmet': { direction: 'max', value: 2380 },
+    });
+    expect(() => ReadsRatchets.improvements(ledger, { ...now, held: 598 })).toThrow();
   });
 });
