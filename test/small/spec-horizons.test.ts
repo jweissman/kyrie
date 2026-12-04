@@ -92,7 +92,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // (deeper-1203, OR-7363).
 // 302 → 303: the gold to the counter and the question's controls (play-1204), on the kernel and probing; the foes
 // by their kind and the fight's head (play-1204), on the inhabitants.
-const kept = { horizon: 303, rules: 89 };
+// 303 → 304: the gold on through a site's rooms (deeper-1203) beside this branch's two, met on main.
+const kept = { horizon: 304, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
