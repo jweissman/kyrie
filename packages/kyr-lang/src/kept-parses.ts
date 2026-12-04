@@ -1,3 +1,4 @@
+import { SceneMap } from './scene-map';
 import type { Module } from './module';
 import type { Declared } from './module-source';
 import { ParseCache } from './parse-cache';
@@ -32,6 +33,7 @@ export class KeptParses {
   // The kept parse, or the text parsed (ModuleParser.parse keeps a copy of its own).
   static of(context: VocabularyContext, text: string, declared: readonly Declared[],
     parse: (t: string, d: readonly Declared[]) => Module): Module {
+    SceneMap.within(text, context);
     const known = ParseCache.get(context, this.key(context, text, declared), text.length);
     if (known) { context.install(known.catalog); return known; }
     return parse(text, declared);

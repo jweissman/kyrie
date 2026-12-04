@@ -54,7 +54,7 @@ YSMAY. There's a hammock under the boom.
     const parse = ModuleParser.parseWithin.bind(ModuleParser, ctx);
     const table = SymbolTable.of(ctx, { shared: [{ file: 'rules.kyr', module: parse(this.shared) }], modules: [{
       id: 'leaven', files: [{ file: 'site.kyr', module: parse(this.companion) },
-        ...lowered.map(m => ({ file: m.file, module: parse(m.kyr) }))] }] });
+        ...lowered.map(m => ({ file: m.file, module: parse(m.kyr), lowered: m.map }))] }] });
     return PersonaBinding.unbound({ table, unit: 'leaven', lowered: mine, text,
       written: SceneScript.read(text, 'ysmay.persona').persona!.written })
       .map(u => `${u.line}:${u.column} ${u.message}`);

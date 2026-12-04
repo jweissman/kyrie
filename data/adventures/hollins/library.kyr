@@ -37,13 +37,12 @@ Module hollins "Behind the Wainscot" {
     On discuss { Assert knows(actor, copy_offered). }
   }
   Discovery copy_offered "The Readers keep a fair copy of the Child's diary, from the winter she hid the Laceys, and will let it be read on their shelf.".
-  Action read_copy "Read the Readers' fair copy of the Child's diary" at readers_shelf {
-    Requires knows(actor, copy_offered) and not readCopy(party).
+  Action read_copy "Read the Readers' fair copy of the Child's diary" once at readers_shelf {
+    Requires knows(actor, copy_offered).
     Time 3.
-    On success { Assert readCopy(party). Assert knows(actor, diary_laceys). Assert knows(actor, diary_clock). }
+    On success { Assert knows(actor, diary_laceys). Assert knows(actor, diary_clock). }
     Result "It is a child's book, copied fair in a careful grown-up hand that keeps the child's spelling. Most of it is about ponies and an aunt. Then, in the winter: I have found some little people in the coal-hole. They are called the Laceys, a father, a mother, Honor who is nine, and two small ones. They were starving. I have put them in my dolls house which is EXACTLY their size, Mama would say that is a coincidence but I think it was meant. Then weeks of them: what they eat (a crumb is a loaf), the song she taught them, Honor who is her best friend, Ned the father who mended the dolls house clock. Then: Mama has found the bed. Mama says there are no little people and I am a liar or ill, and Doctor Hume says ill. They are sending me to Aunt Sabine. I have told Honor to hide in the walls till I come home. And the last page, in bigger letters, pressed hard: I have stopped the hall clock with my finger so that it will still be today when I come home.".
   }
-  Relation readCopy(group).
   Discovery diary_laceys "In her diary the Child wrote that she found the Laceys starving in the coal-hole and hid them in her doll's house, which was exactly their size; that Honor Lacey, who was nine, was her best friend; that she taught them a song; and that when her mother found the doll's bed, Doctor Hume said she was ill, and she was sent to her Aunt Sabine.".
   Discovery diary_clock "The last page of the Child's diary says: I have stopped the hall clock with my finger so that it will still be today when I come home.".
 

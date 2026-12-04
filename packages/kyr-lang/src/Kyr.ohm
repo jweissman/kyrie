@@ -380,7 +380,10 @@ Kyr <: KyrEffect {
   // An act of the company where it stands, at a place of the module (OR-2601): "Action lift_trap "Lift the trap" at
   // weir { … }" requires able(actor), company(actor), at(actor, site) and at(actor, weir) before its own Requires, its
   // parameters (actor: group, site: place) where none are written.
-  Action = "Action" ident ActionParameters? string ActionPlace? "{" ActionPart* "}"
+  // An act done once (`Action mend_roof "Mend the roof" once {…}`): offered until it succeeds, and its success kept as
+  // the world's receipt, read by `done(mend_roof)` anywhere a condition is written.
+  Action = "Action" ident ActionParameters? string ActionOnce? ActionPlace? "{" ActionPart* "}"
+  ActionOnce = "once"
   ActionParameters = "(" ListOf<Parameter, ","> ")"
   ActionPlace = "at" ident
   ActionPart = Requires | Success | Failure | Cost | Time | Resolve | Description | Result | Otherwise | Speaker | Seen | Grave

@@ -1,3 +1,5 @@
+import { WorldReceipts } from './world-receipts';
+import type { Call } from './module';
 import type * as ohm from 'ohm-js';
 import { ModuleParser } from './module-parser';
 import { KyrText } from './kyr-text';
@@ -123,7 +125,11 @@ export class StatementParser {
   }
   static Call(name: Node, _open: Node, args: Node, _close: Node) {
     const children = args.asIteration().children;
-    const call = { kind: 'call' as const, name: name.sourceString, args: children.map(ModuleParser.text) };
+    const written = children.map(ModuleParser.text);
+    // done(<act>): the receipt an act written once keeps of its success (WorldReceipts), settled as the module is
+    // made: a module that declares a relation done of its own reads that instead.
+    const call: Call = { kind: 'call' as const, name: name.sourceString, args: written,
+      ...WorldReceipts.read(name.sourceString, written) };
     ReferenceSpans.call(call, name, children);
     return call;
   }

@@ -175,6 +175,8 @@ export class SymbolReferences {
     }
   }
   private call(c: Call, role: 'read' | 'write', within: SymbolWithin, own: ReadonlySet<string>) {
+    // A receipt read (done(mend_roof)) names the act, at the column its name was written.
+    if (c.of) { this.add({ name: c.of, sought: 'act', role, within, lexical: false, call: c, argIndex: 0 }); return; }
     this.add({ name: c.name, sought: 'function', role, within, lexical: false, call: c });
     for (const [argIndex, arg] of c.args.entries()) {
       if (/^-?\d/.test(arg)) { continue; }

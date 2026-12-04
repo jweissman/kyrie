@@ -58,7 +58,7 @@ export class PersonaBinding {
       return { file: b.lowered.file, line: written.line, column: written.column, name: r.name,
         message: `${written.key}: ${name} ${what}` };
     }
-    const from = b.lowered.map[(r.span?.line ?? 1) - 1]?.line || 1, word = new RegExp(`\\b${r.name}\\b`);
+    const from = r.authored?.line ?? 1, word = new RegExp(`\\b${r.name}\\b`);
     for (let at = from; at <= rows.length; at++) {
       if (at > from && /^---/.test(rows[at - 1]!)) { break; }
       const found = word.exec(rows[at - 1]!);

@@ -176,7 +176,7 @@ describe('Behind the Wainscot: builds and smaller stories', () => {
   it('the letter with the black seal delivered, answered, and carried to the stone on the moor', async () => {
     const g = await Hollins.start();
     await g.fixture('stone');
-    expect(g.holds('replyLaid', 'party')).toBe(true);
+    expect(g.holds('done_lay_reply')).toBe(true);
     expect(g.holds('stoneTurned', 'party')).toBe(true);
     expect(g.page).toMatch(/single dried flower/);
   }, 300000);

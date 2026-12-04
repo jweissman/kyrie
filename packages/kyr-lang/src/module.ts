@@ -1,4 +1,5 @@
-export interface Call { kind: 'call'; name: string; args: string[] }
+// of: a receipt read (`done(mend_roof)`): the act whose success it is, the call its lowering (done_mend_roof()).
+export interface Call { kind: 'call'; name: string; args: string[]; of?: string }
 export type NumberValue = { kind: 'number'; value: number } | { kind: 'deem'; expression: string };
 export type Value = NumberValue | Call | Arithmetic | Count;
 // How many ways a condition holds as it is read: count(memberOf(?m, party)) (HTH-06). Its variables are its own, but
