@@ -69,9 +69,10 @@ describe('a module installed late', () => {
   it('counts its own time from when it was installed', async () => {
     const s = await Late.beyond('h2', 'north'), fixed = Late.fixed;
     // What was installed with the campaign keeps the times it was written with (what the home country began later,
-    // its renewals, counts its own, as the country beyond does).
+    // its renewals, counts its own, as the country beyond does). A settled encounter's day is drawn over the first four
+    // weeks (RegionEncounters.days), written as its own, so it is no install's time.
     const home = (s.campaign.module.rules ?? [])
-      .filter(r => !/^(x0ym1|link|renewal\d)/.test(r.id) && fixed.test(JSON.stringify(r.when)));
+      .filter(r => !/^(x0ym1|link|renewal\d)/.test(r.id) && !/_enc_/.test(r.id) && fixed.test(JSON.stringify(r.when)));
     expect(home.length).toBeGreaterThan(0);
     for (const rule of home) { expect(Number(fixed.exec(JSON.stringify(rule.when))![1])).toBeLessThan(18 * 144); }
     // And a measure it starts, which the clock is compared with, is compared with its own watch: the watches since
