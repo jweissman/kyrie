@@ -188,8 +188,11 @@ export class EngineHost {
     // first act of play had told nothing, the rows only reshuffling and one turning gold (M22's second review, OR-41).
     // Told on the frame alone, not as an act's telling: what the page leads with is the terminal's and the runner's
     // (test/action-identity), which no telling of what came before decides.
+    // Play has begun with it: the opening is not told again over the frame it asks (the owner's play, 4 December: an
+    // aim taken up as the first act after an opening with no act of its own, the order's and the debt's, put the whole
+    // opening back up, prologue and all; "I genuinely thought the game was broken").
     if (command.startsWith('follow:')) {
-      const event = await session.perform(command); this.told = undefined; this.saving();
+      const event = await session.perform(command); this.told = undefined; this.crossed = true; this.saving();
       // Its question asked again over the line (what the scene tells: SceneTold, OR-2413).
       return this.asked(EngineAside.followed(this.settled(), event.response));
     }
