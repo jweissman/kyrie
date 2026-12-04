@@ -138,7 +138,8 @@ export class TalkQuestion {
     // it unchosen for ten turns.
     const spent = !salient.length && !trades && !focused.answers.length && !on && order.length > 0
       && order.every(c => c !== 'trade' && this.spent(asked, c));
-    const paged = spent ? this.rested(order, room, focus.page) : this.paged(order, trades && !leads, room, focus.page);
+    const spread = this.spread(order, room, c => this.hues(replies, c), c => c !== 'trade' && TalkFocus.pays(c, screen.paying ?? []));
+    const paged = spent ? this.rested(order, room, focus.page) : this.paged(spread, trades && !leads, room, focus.page);
     const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading, ...on ? { owed: on } : {}, asked,
       opened: [...focused.opened],
       answers: focused.answers, shown: paged.shown, page: { at: paged.at, of: paged.pages }, trades, sales, services,
@@ -154,6 +155,28 @@ export class TalkQuestion {
     return { ...out, ...traded ? { page: traded.page } : {}, rows,
       marks: this.marks(rows, replies, { services: focused.services, hidden,
         talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] }) };
+  }
+  // Every colour the talk bears on its first page where it can be: one past the page's More… takes the place of the
+  // last plain row before it, never what pays (s0's gold-follower at Finnan's, rl1fix-1205: the bounty and his plain
+  // question about the matter on the page, the blue question of who drew the map past it, his talk's row blue at the
+  // place). A colour already on the page leaves the order as it was (the rats the notice sent the company to Holgar
+  // about, plain, before the first of his blue questions).
+  private static hues(replies: Record<string, Leaf[]>, c: Choice | 'trade'): string[] {
+    return c === 'trade' ? [] : Emphasis.ranked((replies[c.id] ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)), true);
+  }
+  private static spread<T>(order: readonly T[], room: number, hues: (c: T) => string[], kept: (c: T) => boolean): T[] {
+    if (order.length <= room) { return [...order]; }
+    const first = Math.max(1, room - 1), head = order.slice(0, first), tail = order.slice(first);
+    const shown = new Set(head.flatMap(hues));
+    for (const t of [...tail]) {
+      const hue = hues(t);
+      if (!hue.length || hue.some(h => shown.has(h))) { continue; }
+      const i = head.map((c, n) => ({ c, n })).reverse().find(x => typeof x.c === 'object' && !hues(x.c).length && !kept(x.c))?.n;
+      if (i === undefined) { break; }
+      const out = head[i]!;
+      head[i] = t; tail.splice(tail.indexOf(t), 1, out); hue.forEach(h => shown.add(h));
+    }
+    return [...head, ...tail];
   }
   // The page of what can be said: Trade among it where it leads; where it does not, after the rest, and never on the
   // first page (where the rest fits there, Trade is a page of its own).
