@@ -11,7 +11,7 @@
 #   scripts/support guard                                   the reverts guard, after a rebase
 #   scripts/support cache-seed in|out <worktree>            seed a worktree's caches, or keep a warm one's as the seed
 #   scripts/support red                                     is main's last push run red? (exit 0 if it is)
-#   scripts/support health [--detail | --full | --sources]  the health meter (instant; --detail its sentences; the old: flags)
+#   scripts/support health [--detail | --readings | --gate <id> | --full | --sources]  the gates (instant; --detail their criteria; --readings the sentences)
 #   scripts/support stats [--fetch] | metrics               every instrument's last reading and the project's counts
 #   scripts/support status                                  where the work stands (doc/NEWS.md) and what is left to burn down
 D=$(cd "$(dirname "$0")" && pwd)

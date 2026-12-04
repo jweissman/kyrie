@@ -15,6 +15,6 @@ describe('where the work stands', () => {
   it('says what is left to burn down, from the readings and the sprint', () => {
     const burn = WorkStatus.burn(root);
     expect(burn).toMatch(/^To burn down: (\d+ of \d+ exit conditions unmet|the exit not read) · /);
-    expect(burn).toMatch(/ · \d+ of \d+ sprint rows open · beta readiness (\d+|not read)\.$/);
+    expect(burn).toMatch(/ · \d+ of \d+ sprint rows open · readiness for M22-beta's exit (\d+|not read)\.$/);
   });
 });

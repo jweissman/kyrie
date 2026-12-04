@@ -7,8 +7,8 @@ import { join } from 'node:path';
 // evidence, writes its readings into doc/architecture/health.json (scripts/health/page-write.ts), and health.md beside
 // it; `scripts/support health` prints the page from the json and computes nothing. One plain sentence a line, each
 // with when it was read and whence. A reading older than its freshness, or never made, says "not measured since …" or
-// "not measured", never a number. The meter above the sentences (HealthPage.meter) scores only what is fresh, so
-// nothing unread can drag anything.
+// "not measured", never a number. Above the sentences, the gates (scripts/health/gates.ts): each a section, its
+// criteria read against their targets.
 // This file imports nothing but node's own, so that printing the page is instant.
 export interface Reading {
   // what the sentence says, after its name; when it was read (an ISO date or time); whence; days it stays fresh.
@@ -17,10 +17,18 @@ export interface Reading {
   // target the readings are, not how many are met, so that a reading halved toward its target shows).
   score?: number;
 }
-export interface HealthDoc { written: string; by: string; readings: Record<string, Reading> }
-interface Scored { score: number; why: string }
-interface Meter { id?: string; name: string; score: number | null; why: string }
-type By = number | number[] | 'five' | { out: number };
+// One criterion of a gate (scripts/health/exit.ts's Criterion): its reading against its target, met (null where no
+// target is set) and the rows that block it.
+export interface GateCriterion {
+  name: string; reading: string; target: string; met: boolean | null; blockers: string[];
+}
+export interface Gate {
+  id: string; name: string; track: string; source: string; criteria: GateCriterion[]; met: boolean;
+  readiness: number | null;
+}
+export interface HealthDoc {
+  written: string; by: string; readings: Record<string, Reading>; gates?: Gate[]; gatesAt?: string;
+}
 
 export class HealthPage {
   static readonly json = 'doc/architecture/health.json';
@@ -59,78 +67,17 @@ export class HealthPage {
     return this.lines.map(([id, name]) => this.line(name, doc.readings[id], now));
   }
   static markdown(doc: HealthDoc, now = new Date()): string {
-    return ['# Beta readiness', '',
-      `Written ${this.when(doc.written)} by ${doc.by} (scripts/health/page-write.ts); \`scripts/support health\` prints `
-        + 'it again from health.json, a stale line said as not measured. Each line is one reading, when and whence it '
-        + 'was read; the meter scores only what is fresh.', '',
-      '```', ...this.meter(doc, now).slice(0, -2), '```', '',
-      ...this.render(doc, now).map(l => `- ${l}`), ''].join('\n');
+    const also = this.said(doc, now);
+    return ['# Readiness by gate', '',
+      `Written ${this.when(doc.written)} by ${doc.by} (scripts/health/page-write.ts; the gates by scripts/health/gates.ts, `
+        + 'declared in doc/architecture/mission-22-beta/gates.json and BRIEF.md §11). `scripts/support health` prints '
+        + 'it again from health.json; `--gate <id>` gives readiness for one gate.', '',
+      `**${this.headline(doc)}**`, '', ...this.gates(doc),
+      '## Readings', '', 'Each line is one reading, when and whence it was read; a stale one is said as not measured.',
+      '', ...this.render(doc, now).map(l => `- ${l}`), ...also.length ? ['', `Also read: ${also.join(' · ')}.`] : [],
+      ''].join('\n');
   }
-  // The meter (the owner, 2 December: "here's the score, here's why … a clean beautiful meter with all the
-  // submeters"): each segment's own number, read from its sentence, out of 100; the headline its weakest fresh segment,
-  // the mean beside it, and why it is so, its two lowest. A stale or missing segment draws no bar and counts for
-  // nothing either way.
-  // Rescaled by the distance to beta, not by what is held (the owner, 4 December: "I feel we're at 0-1 on most of these
-  // in fact … re-baselining or re-scaling"): a mean let green segments hide a red one, so the headline is the weakest;
-  // a P1 open in the slice is far from the exit, so five of them leave nothing; and cold play reads only the reference
-  // loop's rubric, the first hour's being passed.
-  // Each meter: its reading, its name, what its sentence says, how that scores (the share an "N of M" says, from the
-  // group given; 100 less each count by its cost; 'out', 100 less each of M not among N by its cost) and what it says
-  // when its sentence does not read.
-  // Objective (the owner, 4 December, OR-7493: "this whole metric should be as objective as possible … encode the
-  // reasons for any subpar experiences I have as components"): the owner's fun is said beside the meter, not scored; a
-  // gate's measures score the share held; the world's targets their nearness to their goals, its guards the share
-  // held; the opening the walks free of a gamebreaker; breadth the capabilities proved with no P0 or P1 against them.
-  static readonly meters: [string, string, RegExp, By, string?][] = [
-    ['cold', 'Cold play', /round, ([\w-]+)'s, scored (\d+) of (100) on the reference-loop/, 2,
-      'not yet read on the reference loop\'s rubric'],
-    ['opening', 'Opening', /^(\d+) of (\d+) walks free of gamebreakers/, 1],
-    ['defects', 'Defects', /(\d+) P0 and (\d+) P1/, [100, 20]],
-    ['quality', 'Experience', /(\d+) of (\d+) measures/, 1],
-    ['performance', 'Speed', /(\d+) of (\d+) of BRIEF/, 1],
-    ['world', 'Targets', /targets at (\d+) of (100) toward/, 1],
-    ['guards', 'Guards', /(\d+) of (\d+) world-gate guards/, 1],
-    // The Atlas by its use (the owner, 3 December: "atlas distribution/exposure in actual"): the colours a walk is both
-    // offered and taken; its census's honesty is the floor (HealthPage.grounded), not the score.
-    ['exposure', 'Atlas', /^(\d+) of the five Atlas colours/, 'five'],
-    ['parity', 'Parity', /diverge (\d+) times .* and (\d+)/, [10, 10]],
-    ['features', 'Features', /(\d+) of (\d+) capabilities/, 1],
-  ];
-  static score(said: string, pattern: RegExp, by: By): Scored | null {
-    const m = pattern.exec(said);
-    if (!m) { return null; }
-    if (by === 'five') { return { score: Math.round(100 * Number(m[1]) / 5), why: `${m[1]} of 5 colours offered and taken` }; }
-    if (typeof by === 'object' && !Array.isArray(by)) {
-      return { score: Math.max(0, 100 - by.out * (Number(m[2]) - Number(m[1]))), why: this.why(m) };
-    }
-    if (Array.isArray(by)) {
-      return { score: Math.max(0, 100 - by.reduce((t, c, i) => t + c * Number(m[i + 1]), 0)), why: this.why(m) };
-    }
-    const whole = Number(m[by + 1]);
-    return whole > 0 ? { score: Math.round(100 * Number(m[by]) / whole), why: this.why(m) } : null;
-  }
-  // The meter's few words, from what its sentence said.
-  static why(m: RegExpExecArray): string {
-    const [, a, b] = m, said = m.input;
-    if (said.startsWith('the latest round')) { return `${a} ${b}/100`; }
-    if (said.includes('capabilities')) { return `${a} of ${b} capabilities proved, no P0/P1 against them`; }
-    if (said.includes(' P0 ')) { return `${a} P0, ${b} P1 in the slice`; }
-    if (said.includes('measures within')) { return `${a} of ${b} measures in band`; }
-    if (said.includes('BRIEF')) { return `${a} of ${b} speed targets met`; }
-    if (said.includes('world-gate guards')) { return `${a} of ${b} guards hold`; }
-    if (said.includes('world-gate targets')) { return `${said.split(' ')[0]} targets ${a}/100 toward their goals`; }
-    if (said.includes('walks free')) { return `${a} of ${b} opening walks free of gamebreakers`; }
-    if (said.includes('coloured claims')) {
-      return a === '0' && b === '0' ? 'every coloured claim grounded' : `${a} ungrounded, ${b} unjustified`;
-    }
-    if (said.includes('diverge')) { return `${Number(a) + Number(b)} divergences between clients`; }
-    return `${a} of ${b}`;
-  }
-  static bar(score: number, width: number): string {
-    const full = Math.round(score * width / 100);
-    return '█'.repeat(full) + '░'.repeat(width - full);
-  }
-  // What is reported beside the meter, not scored: the life's days, the debt and the long lives, in a few words.
+  // What is reported beside the gates, not gated: the life's days, the debt and the long lives, in a few words.
   static readonly reported: [string, RegExp, string][] = [
     ['verdict', /is (\d+) of 10, (with|and no)/, "the owner's fun $1/10"],
     ['exit', /^(\d+) of M22-beta's (\d+) exit conditions structurally proved, (\d+)/, 'exit $1 of $2 proved, $3 accepted'],
@@ -141,84 +88,94 @@ export class HealthPage {
     // Each calling's longest life in the long-horizon runs (scripts/soak, OR-7364).
     ['soak', /^longest life: ([^;]+)/, 'longest life: $1'],
   ];
-  static scored(doc: HealthDoc | null, now: Date): Meter[] {
-    const today = doc ? this.when(doc.written).split(' ').slice(0, 2).join(' ') : '';
-    return this.meters.map(([id, name, pattern, by, unread]) => {
-      const r = doc?.readings[id];
-      if (!r || this.stale(r, now)) { return { id, name, score: null, why: r ? `not measured since ${this.when(r.at)}` : 'not measured' }; }
-      const day = this.when(r.at).split(' ').slice(0, 2).join(' '), said = this.score(r.said, pattern, by);
-      const got = said && r.score !== undefined ? { score: r.score, why: said.why } : said;
-      const meter = { id, name, score: got?.score ?? null,
-        why: !got && unread ? unread : `${got?.why ?? r.said}${day === today ? '' : ` (${day})`}` };
-      return id === 'exposure' ? this.grounded(meter, doc?.readings.atlas, now) : meter;
-    });
+  // The gates (the owner, 6 December: "readiness for a particular mission gate, not a generic metric"; the six blended
+  // columns of 4 December retired): each gate a section, its criteria each a reading against its target, met or not,
+  // and the rows that block it (scripts/health/gates.ts writes them). A gate's readiness is the share of its criteria
+  // with a target that are met; the headline is readiness for M22-beta's exit, the share of its conditions met.
+  static readonly tracks: [string, string][] = [['mission', 'M22-beta\'s exit'],
+    ['language', 'The language track'], ['platform', 'The platform'], ['content', 'Content']];
+  static exit(doc: HealthDoc | null): { met: number; of: number } | null {
+    const gates = doc?.gates?.filter(g => g.track === 'mission') ?? [];
+    return gates.length ? { met: gates.filter(g => g.met).length, of: gates.length } : null;
   }
-  // The Atlas's honesty as its floor: a mark without a ground (the Atlas census's strict pass) makes the meter nothing,
-  // whatever the walks took; held, the meter says so after its use.
-  static grounded(meter: Meter, census: Reading | undefined, now: Date): Meter {
-    const fresh = census && !this.stale(census, now) ? census.said : '';
-    const m = /(\d+) coloured claims .*, (\d+) unjustified/.exec(fresh);
-    if (!m) { return meter; }
-    const bad = Number(m[1]) + Number(m[2]);
-    return bad ? { ...meter, score: 0, why: `${bad} coloured claims without a ground` }
-      : { ...meter, why: `${meter.why}; every claim grounded` };
+  static headline(doc: HealthDoc | null): string {
+    const e = this.exit(doc);
+    return e ? `Readiness for M22-beta's exit: ${e.met} of ${e.of} conditions met (${this.readiness(doc)}%).`
+      : 'Readiness for M22-beta\'s exit: not read.';
   }
-  // Beta readiness (the owner, 4 December: not "project health", which flattens too many scenarios into one; a north
-  // star as leaders read one, the crunchy gadgets rolled up into columns that reach 100 only on what is cared about):
-  // six columns, each the mean of its fresh meters; the headline the mean of the columns read, its weakest named.
-  static readonly columns: [string, string[]][] = [
-    ['Play', ['cold', 'opening']], ['Trust', ['parity', 'quality', 'guards', 'exposure']], ['World', ['world']],
-    ['Speed', ['performance']], ['Defects', ['defects']], ['Breadth', ['features']],
-  ];
-  static mean(meters: Meter[]): number | null {
-    const read = meters.filter(m => m.score !== null);
-    return read.length ? Math.round(read.reduce((t, m) => t + m.score!, 0) / read.length) : null;
+  static stands(g: Gate): string {
+    if (g.readiness === null) { return 'no target set'; }
+    const aimed = g.criteria.filter(c => c.met !== null);
+    return `${g.met ? 'met' : 'not met'}, ${aimed.filter(c => c.met).length} of ${aimed.length}`;
   }
-  // A column's or a meter's line: its name, its bar, its number and why.
-  static row(name: string, at: number | null, why: string, indent: string): string {
-    return `${indent}${name.padEnd(15 - indent.length)} ${at === null ? ' '.repeat(10) : this.bar(at, 10)} `
-      + `${at === null ? '  —' : String(at).padStart(3)}${why ? `  ${why}` : ''}`;
+  static blockers(g: Gate): string[] { return [...new Set(g.criteria.flatMap(c => c.blockers))]; }
+  // A gate in one line: its name, where it stands, and its blockers.
+  static brief(g: Gate): string {
+    const b = this.blockers(g);
+    return `${g.name}: ${this.stands(g)}${b.length ? `; blocked by ${b.slice(0, 6).join(', ')}`
+      + `${b.length > 6 ? ` and ${b.length - 6} more` : ''}` : ''}.`;
   }
-  static meter(doc: HealthDoc | null, now = new Date()): string[] {
-    const rows = this.scored(doc, now), columns = this.columns.map(([name, ids]) => {
-      const meters = ids.flatMap(id => rows.filter(r => r.id === id));
-      return { name, meters, score: this.mean(meters) };
-    });
-    const read = columns.filter(c => c.score !== null);
-    if (!read.length) { return ['Beta readiness: nothing measured yet.']; }
-    const headline = Math.round(read.reduce((t, c) => t + c.score!, 0) / read.length);
-    const weakest = [...read].sort((a, b) => a.score! - b.score!)[0]!;
-    const low = [...weakest.meters].filter(m => m.score !== null).sort((a, b) => a.score! - b.score!)[0]!;
+  static criterion(c: GateCriterion): string {
+    return `${c.met === null ? '·' : c.met ? 'met' : 'not met'} — ${c.name}: ${c.reading}, against ${c.target}`
+      + `${c.blockers.length ? `; blocked by ${c.blockers.join(', ')}` : ''}.`;
+  }
+  static said(doc: HealthDoc | null, now = new Date()): string[] {
     const reported: string[] = [];
     for (const [id, pattern, words] of this.reported) {
       const r = doc?.readings[id], m = r && !this.stale(r, now) ? pattern.exec(r.said) : null;
       if (m) { reported.push(m[0].replace(pattern, words)); }
     }
-    return [`Beta readiness ${String(headline).padStart(3)}  ${this.bar(headline, 30)}  ${read.length} of `
-      + `${columns.length} columns read`,
-    `Weakest: ${weakest.name.toLowerCase()} ${weakest.score}`
-      + `${low.name === weakest.name ? '' : `, ${low.name.toLowerCase()} ${low.score}`}, ${low.why}.`,
-    // A column of one meter is said in one line, with its meter's why.
-    ...columns.flatMap(c => c.meters.length === 1 ? ['', this.row(c.name, c.score, c.meters[0]!.why, '')]
-      : ['', this.row(c.name, c.score, '', ''), ...c.meters.map(m => this.row(m.name, m.score, m.why, '  '))]),
-    ...reported.length ? ['', `  Not scored: ${reported.join(' · ')}.`] : [],
-    '', '`scripts/support health --detail` says each reading whole.'];
+    return reported;
   }
-  // The headline alone, or null where nothing is read.
-  static readiness(doc: HealthDoc | null, now = new Date()): number | null {
-    const m = /^Beta readiness +(\d+)/.exec(this.meter(doc, now)[0]!);
-    return m ? Number(m[1]) : null;
+  // The terminal's report: the headline, then each track's gates a line each (with --detail, their criteria).
+  static report(doc: HealthDoc | null, detail = false): string[] {
+    if (!doc?.gates?.length) { return ['No gates read yet: `bun scripts/health/page-write.ts` reads them.']; }
+    const out = [this.headline(doc), `Gates read ${this.when(doc.gatesAt ?? doc.written)}.`];
+    for (const [track, title] of this.tracks) {
+      out.push('', `${title}`, ...doc.gates.filter(g => g.track === track).flatMap(g => [`  ${this.brief(g)}`,
+        ...detail ? g.criteria.map(c => `    ${this.criterion(c)}`) : []]));
+    }
+    const also = this.said(doc);
+    return [...out, ...also.length ? ['', `Also read: ${also.join(' · ')}.`] : []];
+  }
+  // A gate's section of the markdown page: its name and standing, then a table of its criteria.
+  static cell(s: string): string { return s.replace(/\|/g, '\\|'); }
+  static section(g: Gate): string[] {
+    return [`### ${g.name}`, '', `${g.readiness === null ? 'No target set.' : `Readiness for this gate: `
+      + `${g.readiness}% (${this.stands(g)}).`} Read from ${g.source}.`, '',
+    '| Criterion | Reading | Target | Met | Blocked by |', '|---|---|---|---|---|',
+    ...g.criteria.map(c => `| ${this.cell(c.name)} | ${this.cell(c.reading)} | ${this.cell(c.target)} | `
+      + `${c.met === null ? '—' : c.met ? 'met' : 'not met'} | ${c.blockers.join(', ')} |`), ''];
+  }
+  static gates(doc: HealthDoc): string[] {
+    if (!doc.gates?.length) { return ['No gates read yet.', '']; }
+    return this.tracks.flatMap(([track, title]) => [`## ${title}`, '',
+      ...doc.gates!.filter(g => g.track === track).flatMap(g => this.section(g))]);
+  }
+  // Readiness for a gate, the share of its criteria met; without a gate named, for M22-beta's exit (the share of its
+  // conditions met); null where it is not read or no target is set.
+  static readiness(doc: HealthDoc | null, gate?: string): number | null {
+    if (gate) { return doc?.gates?.find(g => g.id === gate)?.readiness ?? null; }
+    const e = this.exit(doc);
+    return e ? Math.round(100 * e.met / e.of) : null;
   }
   static main(root: string, args: string[] = []): number {
     const doc = this.read(root);
-    // --gate N: the release's gate (pages.yml), passing only where beta's readiness is read and at least N.
-    const gate = args.indexOf('--gate');
-    if (gate >= 0) {
-      const at = this.readiness(doc), needed = Number(args[gate + 1]);
-      console.log(`Beta readiness ${at ?? 'not read'} against ${needed}: ${at !== null && at >= needed ? 'released' : 'held'}`);
-      return at !== null && at >= needed ? 0 : 1;
+    // --gate <id>: readiness for that gate (scripts/health/gates.ts names them: exit-1 … exit-7, language-0 …
+    // language-6, platform, content), its criteria, and passing only where every one is met.
+    const at = args.indexOf('--gate');
+    if (at >= 0) {
+      const id = args[at + 1] ?? '', g = doc?.gates?.find(x => x.id === id);
+      if (!g) {
+        console.log(`No gate named ${id || '(none)'}; the gates: ${(doc?.gates ?? []).map(x => x.id).join(', ')}.`);
+        return 1;
+      }
+      console.log([`Readiness for ${g.name}: ${g.readiness ?? 'no target set'}${g.readiness === null ? '' : '%'}.`,
+        ...g.criteria.map(c => `  ${this.criterion(c)}`)].join('\n'));
+      return g.met ? 0 : 1;
     }
-    console.log((args.includes('--detail') ? this.render(doc) : this.meter(doc)).join('\n'));
+    if (args.includes('--readings')) { console.log(this.render(doc).join('\n')); return 0; }
+    console.log(this.report(doc, args.includes('--detail')).join('\n'));
     return 0;
   }
 }

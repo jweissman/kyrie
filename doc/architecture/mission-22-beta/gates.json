@@ -1,0 +1,44 @@
+{
+ "about": "The gates the health page reads (scripts/health/gates.ts), besides M22-beta's exit conditions (scripts/health/exit.ts): the language track's gates 0 to 6 (the external architecture review of 5 December), and the platform's. Each criterion names where its reading is kept; nothing is counted here. A criterion of rows is met when each row is closed; a gate without a row filed says so, unmet.",
+ "language": [
+  { "id": "language-0", "name": "Gate 0: one action system and one attention lifecycle, the binding budget held",
+   "criteria": [
+    { "name": "the instruments' one action system and one attention lifecycle", "rows": ["OR-7200", "OR-7201", "OR-127"] },
+    { "name": "the compile budget kept by the experience gate", "path": "ratchets.json", "field": "quality.local.compile", "kept": true },
+    { "name": "the bind budget kept by the experience gate", "path": "ratchets.json", "field": "quality.local.bind", "kept": true }
+   ] },
+  { "id": "language-1", "name": "Gate 1: declaration identity",
+   "criteria": [
+    { "name": "every declaration and reference has one identity and its own source span", "rows": ["OR-700", "OR-1370"] }
+   ] },
+  { "id": "language-2", "name": "Gate 2: references bound, and one inference from words deleted",
+   "criteria": [
+    { "name": "every name-bearing field bound to a declaration identity", "rows": ["OR-1371"] },
+    { "name": "the page and the engine read no meaning from words", "rows": ["OR-5201"] }
+   ] },
+  { "id": "language-3", "name": "Gate 3: phase views",
+   "criteria": [
+    { "name": "phase views (with the owner's own system)", "rows": [] }
+   ] },
+  { "id": "language-4", "name": "Gate 4: once and done as committed-action receipts",
+   "criteria": [
+    { "name": "an act's once and done read a receipt keyed by its identity, the latch deleted", "rows": ["OR-6500"] }
+   ] },
+  { "id": "language-5", "name": "Gate 5: the next form, by product pressure",
+   "criteria": [
+    { "name": "the next form (with a person, for an amount of gold)", "rows": [] }
+   ] },
+  { "id": "language-6", "name": "Gate 6: one direct silver constructor",
+   "criteria": [
+    { "name": "one silver form, written by the compiler and the generators alone", "rows": ["OR-2153"] }
+   ] }
+ ],
+ "platform": [
+  { "id": "platform", "name": "Separation: layers, folders and packages",
+   "criteria": [
+    { "name": "wrong-way layer edges", "path": "ratchets.json", "field": "layers", "most": 0 },
+    { "name": "edges in folder cycles", "path": "ratchets.json", "field": "cycles", "most": 0 },
+    { "name": "packages made of the three (kyr-lang, kyrie-runtime, kyrie-player)", "packages": ["kyr-lang", "kyrie-runtime", "kyrie-player"] }
+   ] }
+ ]
+}
