@@ -10,6 +10,11 @@ out
 /doc/lookbook/frame-census.json
 /data/generation/tables/stones.generated.json
 /src/canon/perks.read.generated.json
+/data/catalog/orsino/abilities.json
+/data/catalog/orsino/backgrounds.json
+/data/catalog/orsino/blessings.json
+/data/catalog/orsino/conditions.json
+/data/catalog/orsino/traits.json
 /doc/architecture/perk-map.md
 /doc/handbook/
 /doc/architecture/capability-audit.md

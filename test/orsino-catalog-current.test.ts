@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { OrsinoTranslate } from '../src/registry/orsino-translate';
 import { OrsinoBestiary } from '../src/registry/orsino-bestiary';
+import { OrsinoCatalog } from '../src/cli/orsino-catalog';
 import type { RegistryEntry } from '../src/registry/orsino-extract';
 
 // COR-20: the generated Orsino catalog had fallen behind its generator, so that a regeneration would bring what nobody
@@ -18,7 +19,8 @@ describe('the generated Orsino catalog', () => {
     const called = Object.values(OrsinoBestiary.vocabulary(entries).byType).flat();
     expect(called.filter(id => objects.includes(id))).toEqual([]);
   });
-  it('is what its generator makes of the snapshot', () => {
+  it('builds the catalog from the snapshot', async () => {
+    await OrsinoCatalog.write(process.cwd());
     const vocabulary = read('data/catalog/vocabulary.json') as { saveKinds: Record<string, string>; damageTypes: string[] };
     const generated = new OrsinoTranslate(entries, { saveKinds: Object.keys(vocabulary.saveKinds),
       damageTypes: vocabulary.damageTypes, bestiary: OrsinoBestiary.vocabulary(entries) }).generate();
