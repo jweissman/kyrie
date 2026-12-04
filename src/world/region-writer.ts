@@ -20,6 +20,7 @@ import { RegionOutskirts } from './region-outskirts';
 import { RegionPractitioners } from './region-practitioners';
 import { RegionPleasures } from './region-pleasures';
 import { RegionAfoot } from './region-afoot';
+import { RegionEncounters } from './region-encounters';
 import { RegionRoom } from './region-room';
 import { RegionTies } from './region-ties';
 import { RegionThreads } from './region-threads';
@@ -358,6 +359,8 @@ export class RegionWriter {
       ...ReferenceSettlement.others(region).flatMap(t => RegionPleasures.lines(region, t, home.id)),
       // And something going on there that moves on by the days, with or without the company (see RegionAfoot).
       ...ReferenceSettlement.others(region).flatMap(t => RegionAfoot.lines(region, t)),
+      // And, rarely, a happening on a drawn day, uncovered by asking, the first town's too (see RegionEncounters).
+      ...region.settlements.flatMap(t => RegionEncounters.lines(region, t)),
       ...RegionTies.lines(region), ...RegionThreads.lines(region), ...RegionMarket.letters(region));
     lines.push(...this.told('company', { name: company.size > 1 ? 'Your company' : 'You', size: `${company.size}`,
       at: company.start ? StockOpenings.place(company.start) : `${region.settlements[0]!.id}_green`,

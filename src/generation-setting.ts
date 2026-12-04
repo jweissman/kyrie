@@ -11,6 +11,7 @@ import faithTables from '../data/generation/tables/faith.json';
 import weatherTables from '../data/generation/tables/weather.json';
 import treasureTables from '../data/generation/tables/treasure.json';
 import personaTables from '../data/generation/tables/persona.json';
+import encounterTables from '../data/generation/tables/encounters.json';
 import treasureTemplates from '../data/generation/templates/treasure.json';
 import stoneTables from '../data/generation/tables/stones.generated.json';
 import { LootTables } from './world/loot-tables';
@@ -32,6 +33,7 @@ export class GenerationSetting {
   // background of a kind: lookup(backgroundKind, wild).
   static readonly tables = GenerationSetting.merge<Record<string, unknown>>(creatureTables, nameTables,
     placeTables, tradeTables, peopleTables, ecologyTables, faithTables, weatherTables, personaTables,
+    encounterTables,
     GenerationSetting.orsino(), LootTables.table(), stoneTables,
     GenerationSetting.tablesOf(backgroundTables)) as typeof creatureTables
     & typeof nameTables & typeof placeTables & typeof tradeTables;

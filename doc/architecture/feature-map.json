@@ -700,6 +700,23 @@
        ]
       },
       {
+       "id": "settled-encounters",
+       "title": "Rare happenings in a settled place",
+       "feature": "time",
+       "pins": [
+        "the watchman's bite",
+        "the broken pendant",
+        "the settled-encounter table"
+       ],
+       "words": [
+        "encounter",
+        "watchman",
+        "pendant",
+        "bounty hunter"
+       ],
+       "rows": []
+      },
+      {
        "id": "threads",
        "title": "Threads tying a town to its country",
        "feature": "world",

@@ -11,6 +11,7 @@ import type { Region, Settlement } from './region-writer';
 // data/generation/town/afoot.kyrt for each settlement, drawn by its own key from those no other settlement of the
 // country has while any are left (three weddings in one country had been drawn); three stages told on its heart by
 // the country's clock, and one point where the company may step in, which the last stage remembers.
+// Its group is afoot: the file's other groups are the rare happenings RegionEncounters draws.
 export class RegionAfoot {
   static readonly template = KyrTemplates.parse(text);
   private static readonly drawnIn = new WeakMap<Region, Map<string, string>>();
@@ -21,7 +22,7 @@ export class RegionAfoot {
     const out = new Map<string, string>(), used = new Set<string>();
     for (const s of region.settlements) {
       const values = this.values(region, s);
-      const fit = this.template.sections.filter(x => (!x.when || values[x.when]) && (!x.unless || !values[x.unless]));
+      const fit = this.template.sections.filter(x => x.group === 'afoot' && (!x.when || values[x.when]) && (!x.unless || !values[x.unless]));
       const fresh = fit.filter(x => !used.has(x.option)), pool = fresh.length ? fresh : fit;
       const pick = pool.length ? new Draw(`${RegionKey.of(region)}:${s.id}:afoot`).pick(pool).option : undefined;
       if (pick) { out.set(s.id, pick); used.add(pick); }
@@ -31,7 +32,7 @@ export class RegionAfoot {
   }
   static lines(region: Region, s: Settlement): string[] {
     const values = this.values(region, s), option = this.drawn(region).get(s.id);
-    return this.template.sections.filter(x => x.option === option).flatMap(x => KyrTemplates.declared(x.lines, values, 'afoot'));
+    return this.template.sections.filter(x => x.group === 'afoot' && x.option === option).flatMap(x => KyrTemplates.declared(x.lines, values, 'afoot'));
   }
   private static values(region: Region, s: Settlement): Record<string, string> {
     return { s: s.id, town: s.name, ...Communities.water(region, s) ? { water: 'yes' } : {} };

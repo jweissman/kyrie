@@ -88,3 +88,15 @@ Feature: Towns and their frames
       title on one person
     Status: open (20 Nov)
     When: M23
+
+  @OR-7523 @P3 @requirement
+  Scenario: Five books that madden their readers, hidden by an evil librarian in the city
+    Wanted: The owner's fifth encounter (4 December): an evil librarian has hidden five books that drive their
+      readers mad (depictions of the forbidden tarot images or goddesses) about the region's city; find and secure
+      them. The settled-encounter table draws it (madbooks) and writes nothing until it is built
+    Status: open (5 Dec)
+    How: waits on the region's city having a library and a librarian, and on a search across several places of a
+      town for hidden things counted toward a whole (five of five); a book that changes its reader exists (guide
+      "A book that changes its reader"), madness as an affliction (III afflictions); the arcana's images
+      (data/rules/arcana.kyr) for what they depict; then an afoot.kyrt group `madbooks`, with a fragment spec
+    When: M22-beta, World

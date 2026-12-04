@@ -1,0 +1,60 @@
+{
+  "settledEncounter": {
+    "about": "Rare happenings in inhabited places (the owner, 4 December), drawn for a settlement on each day by its key and the day's (src/world/region-encounters.ts): a row is a situation of data/generation/town/afoot.kyrt by its group, and quiet is nothing at all. Any inhabited place draws from inhabited; the region's city from city as well. A situation not yet written there draws nothing (its wanted scenario names what it waits on).",
+    "discriminator": "tier",
+    "groups": {
+      "inhabited": [
+        {
+          "_key": "quiet",
+          "__weight": 240
+        },
+        {
+          "_key": "guard",
+          "__weight": 2
+        },
+        {
+          "_key": "pendant",
+          "__weight": 1
+        },
+        {
+          "_key": "hunter",
+          "__weight": 1
+        }
+      ],
+      "city": [
+        {
+          "_key": "quiet",
+          "__weight": 200
+        },
+        {
+          "_key": "guard",
+          "__weight": 2
+        },
+        {
+          "_key": "pendant",
+          "__weight": 1
+        },
+        {
+          "_key": "hunter",
+          "__weight": 1
+        },
+        {
+          "_key": "councillor",
+          "__weight": 2
+        },
+        {
+          "_key": "gnomes",
+          "__weight": 2
+        },
+        {
+          "_key": "library",
+          "__weight": 1
+        },
+        {
+          "_key": "madbooks",
+          "__weight": 1
+        }
+      ]
+    }
+  }
+}
