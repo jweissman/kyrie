@@ -3,7 +3,8 @@ import { EconomyLoop } from '../scripts/economy-loop';
 import { QuantityStaging } from '../scripts/quantity/staging';
 
 // Something worth saving for (OR-5443; doc/design/economy-1201.md): the Company's old hand, at the board's fire from
-// the first return, says her price (150 coin), and is taken on only once the purse holds it. The reference life on s0,
+// the first return, says her price (200 coin, TownReturn.fee: 150 until a beast struck at the SRD's rate, and a
+// fourth trip brought home 158), and is taken on only once the purse holds it. The reference life on s0,
 // seven expeditions by the quantity gate's careful player, played twice: once taking her on when it can, once never.
 // The property: the trips are the same until the purse first holds her price, at a return within the first five; she
 // is taken on at the next, which then spends more than a third of what it brought home; and the trip after goes
@@ -12,7 +13,7 @@ import { QuantityStaging } from '../scripts/quantity/staging';
 // fourth return holds 142 and the fifth 628, so she is taken on before the sixth; on the reckoning stable under them
 // (OR-6803) the fourth holds 152, and she is taken on before the fifth. About a hundred seconds: CI's suite
 // and the night's.
-const price = 150;
+const price = 200;
 let played: Promise<[Awaited<ReturnType<typeof EconomyLoop.trips>>, Awaited<ReturnType<typeof EconomyLoop.trips>>]>;
 const runs = () => played ??= (async () => {
   const hired = await EconomyLoop.trips('s0', 7);

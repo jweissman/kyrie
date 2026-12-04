@@ -46,7 +46,8 @@ describe('a spell that fells, over a blow that might miss', () => {
     expect(Tactics.choose(state, [swing, cast]).ability).toBe('melee');
   });
   // Her one first-level slot cast at the first rat, the staff for the second: 73 of 100 seeded fights won, where the
-  // staff for both had won 51.
+  // staff for both had won 51. 58 since a beast strikes at the SRD's rate (FixedStatBlock.natural: a plain rat at +1,
+  // where its Strength had given it -3): still most, and the spell still cast first.
   it('wins most fights against two rats of one by the tactics alone, over seeded fights', () => {
     let won = 0;
     for (let i = 0; i < 100; i++) {
@@ -55,6 +56,6 @@ describe('a spell that fells, over a blow that might miss', () => {
       while (!b.state.outcome) { b.step(b.chosen()); }
       if (b.state.outcome === 'fighters') { won++; }
     }
-    expect(won).toBeGreaterThanOrEqual(65);
+    expect(won).toBeGreaterThanOrEqual(55);
   });
 });
