@@ -84,7 +84,9 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // groundings, nothing and unmet. A cost to win back: they are read where no card is held.
 // entry-1202 (OR-7113): the king-barrow's long passage secure, its dead in the recess, their wandering asked after 14
 // times, not 15 in the passage: rules 4,111 -> 4,109.
-const kept = { rules: 4109, held: 597, groundings: 3336, nothing: 2870, unmet: 2379, attackUnmet: 36 };
+// companions-1205 (OR-7452): the ledge companion's and the traveller's arcs, their turns and exits as rules, three
+// woken over the walk where the company meets them: rules 4,109 -> 4,112.
+const kept = { rules: 4112, held: 597, groundings: 3336, nothing: 2870, unmet: 2379, attackUnmet: 36 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

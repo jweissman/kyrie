@@ -47,8 +47,8 @@ class Woods {
 describe('the reference town\'s traveller', () => {
   it('tells of the boar, and laying its tusk where a friend lies teaches the Tactician perk', async () => {
     const t = await Woods.start();
-    await t.play('Ask Thea to join', 'Ask Thea about the old boar', 'Ask Thea where the friend lies',
-      'Ask Thea about coming to Oakhythe');
+    await t.play('Ask Thea to join', 'Ask Thea about the old woods', 'Ask Thea where the friend lies',
+      'Ask Thea about Oakhythe');
     for (const n of [1, 2, 3]) { expect(Woods.holds(t, 'knows', 'party', `p__oak_tr_story${n}`)).toBe(true); }
     await t.play('>p__oak_green', '>p__oak_wood_wallow');
     expect(Woods.holds(t, 'p__oak_tr_stood')).toBe(true);
@@ -66,7 +66,7 @@ describe('the reference town\'s traveller', () => {
   it('not having been below, takes the road from the green, unless asked to stay', async () => {
     for (const stay of [false, true]) {
       const t = await Woods.start();
-      await t.play('Ask Thea to join', 'Ask Thea about the old boar', 'Ask Thea where the friend lies',
+      await t.play('Ask Thea to join', 'Ask Thea about the old woods', 'Ask Thea where the friend lies',
         '>p__oak_green', '>p__oak_wood_wallow', '>p__oak_wood_burners',
         'Lay the boar\'s tusk on the cold hearth with Thea', 'Ask Thea what comes next');
       expect(Woods.holds(t, 'p__oak_tr_bound_road')).toBe(true);

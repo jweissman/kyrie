@@ -301,7 +301,7 @@
   Entity {t}_tr_story2: fact "The charcoal-burners buried the traveller's friend under a cold hearth in their clearing, the winter before they left.".
   Entity {t}_tr_story3: fact "The traveller came to {town} to see the old boar dead, and has not dared the holly alone.".
   Entity {t}_tr_tusk: fact "The old boar's tusk lies on the cold hearth in the burners' clearing, over the traveller's friend.".
-  Topic {t}_tr_tell1 with {t}_traveller "Ask {{t}_traveller} about the old boar" when travelsWith({t}_traveller, actor) once {
+  Topic {t}_tr_tell1 with {t}_traveller "Ask {{t}_traveller} about the old woods" when travelsWith({t}_traveller, actor) once {
     Says "'It broke a tusk on my friend's spear,' says {{t}_traveller}. 'Two winters ago. He walked home holding his side and was dead by the morning.'".
     On discuss { Assert knows(actor, {t}_tr_story1). }
   }
@@ -309,7 +309,7 @@
     Says "'The burners put him under a cold hearth in their clearing,' says {{t}_traveller}. 'Nobody has burned there since.'".
     On discuss { Assert knows(actor, {t}_tr_story2). }
   }
-  Topic {t}_tr_tell3 with {t}_traveller "Ask {{t}_traveller} about coming to {town}" when travelsWith({t}_traveller, actor) once {
+  Topic {t}_tr_tell3 with {t}_traveller "Ask {{t}_traveller} about {town}" when travelsWith({t}_traveller, actor) once {
     Says "'The boar,' says {{t}_traveller}. 'I wanted to see it dead. Then I stood at the edge of the holly and could not go in alone.'".
     On discuss { Assert knows(actor, {t}_tr_story3). }
   }
