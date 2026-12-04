@@ -136,6 +136,10 @@
    "world": 2,
    "facts": 15
   },
+  "src/presentation/company-lodging.ts": {
+   "world": 1,
+   "facts": 7
+  },
   "src/presentation/compass.ts": {
    "world": 2
   },
@@ -164,8 +168,8 @@
    "rules": 2
   },
   "src/presentation/glance.ts": {
-   "world": 4,
-   "facts": 9
+   "world": 3,
+   "facts": 2
   },
   "src/presentation/guarded.ts": {
    "world": 3,
