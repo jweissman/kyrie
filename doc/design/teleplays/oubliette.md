@@ -67,9 +67,13 @@ of the barn, and the company is beaten twice before it wins.
   - Light is one bit (benighted). Partial and secondary light exist only in the prose.
   - A creation-made life carries a torch, so "light a torch" competes with the authored flint. Nothing can take the
     gear away from a prisoner honestly.
-  - A bout continues after "You are beaten, and yield": the yard told the company yielded twice, then fought on and
-    won. The narration says the fight ended; the simulation did not end it.
-  - Recruiting Wenna takes two acts (win her, then "Ask to join"); the brief wants one.
+  - Mended (contest-1206): a bout went on after "You are beaten, and yield". The yield left the captain's warning
+    standing, and its patience run out fell on the company again in the same act (Aftermath.yielded now spends the
+    warning, the halt and the assault; test/a-yield-ends-the-fight). Still open: the company may attack again at once
+    the one it yielded to, and a first act beaten by the rider tells "Aud is beaten, and yields" without the company's
+    own yield line.
+  - Mended (contest-1206): the straw rope wins Wenna and she joins in the same act. Sworn to instead, she is still
+    won first and asked after, since a check and an enlistment are two resolutions.
   - `protagonist` and `sidekick` are not bindings an opening module has: it binds `party`.
   - Summon Vermin (data/catalog/orsino/abilities.json) draws from a fixed list (rat, spider, centipede), not from the
     terrain or a family.
