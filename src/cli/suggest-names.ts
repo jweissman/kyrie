@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import folk from '../../data/generation/scenes/folk.json';
 import naming from '../../data/generation/scenes/naming.json';
 import { AdventureNames } from './adventure-names';
-import { NameChain } from '../world/name-chain';
+import { Names } from '../ports/names';
 
 type ByPeople = Record<string, Record<string, string[]> | string[]>;
 export interface NameAsk { kind: 'given' | 'family' | 'place'; people: string; sex?: string; like?: string }
@@ -81,11 +81,11 @@ export class SuggestNames {
   static draw(ask: NameAsk, at: { count: number; seed: string; order?: number }): string[] {
     return this.ranked(ask, at).map(([name]) => name);
   }
-  // The same, best first, each with how well it sounds (NameChain.score).
+  // The same, best first, each with how well it sounds (the chain's score).
   static ranked(ask: NameAsk, at: { count: number; seed: string; order?: number }): [string, number][] {
-    const corpus = this.corpus(ask), chain = new NameChain(corpus, at.order ?? 2);
+    const corpus = this.corpus(ask), chain = Names.chain(corpus, at.order ?? 2);
     // A given name or a place's is no word of the language ("Mice", "Got"); a family's may be (Holt, Brook, Crane).
     const words = ask.kind === 'family' ? new Set<string>() : this.words();
-    return chain.ranked(at.count, NameChain.random(at.seed), this.read().excluded, words);
+    return chain.ranked(at.count, { random: Names.seeded(at.seed), excluded: this.read().excluded, words });
   }
 }

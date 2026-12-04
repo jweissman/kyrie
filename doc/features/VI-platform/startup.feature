@@ -270,7 +270,7 @@ Feature: Start-up and loading
       contacts written as a module of their own), so that any life on a seed made ahead assembles only that; proved by
       the start's digests and the golden walk's equal to the whole assembly's | perf6-1130, 30 Nov
     Status: open (30 Nov) · done: a name drawn held apart from the names given by lookup, not each in turn
-      (test/small/name-chain-apart against the old reading), the start's names 183 -> 133 ms
+      (name-chain-apart against the old reading, now the languages library's test/Namer.test.ts), the start's names 183 -> 133 ms
     When: M22-beta, startup
 
   @OR-4544 @P1 @requirement

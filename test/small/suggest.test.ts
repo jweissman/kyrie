@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { NameChain } from '../../src/world/name-chain';
+import { Names } from '../../src/ports/names';
 import { SuggestNames } from '../../src/cli/suggest-names';
 import { SuggestPaintings } from '../../src/cli/suggest-paintings';
 import { SuggestAdventures } from '../../src/cli/suggest-adventures';
@@ -11,15 +11,15 @@ import { SuggestAdventures } from '../../src/cli/suggest-adventures';
 // for an author, none is a name an adventure or the setting gives already.
 describe('kyrie suggest', () => {
   it('draws new names from a chain, none learnt or excluded, the same by its seed', () => {
-    const learnt = SuggestNames.corpus({ kind: 'given', people: 'human', sex: 'she' }), chain = new NameChain(learnt);
-    const names = chain.draw(6, NameChain.random('x'), new Set(['abel']));
+    const learnt = SuggestNames.corpus({ kind: 'given', people: 'human', sex: 'she' }), chain = Names.chain(learnt);
+    const names = chain.draw(6, { random: Names.seeded('x'), excluded: new Set(['abel']) });
     expect(names.length).toBe(6);
     expect(names.filter(n => [...learnt, 'Abel'].some(l => l.toLowerCase() === n.toLowerCase()))).toEqual([]);
-    expect(chain.draw(6, NameChain.random('x'), new Set(['abel']))).toEqual(names);
+    expect(chain.draw(6, { random: Names.seeded('x'), excluded: new Set(['abel']) })).toEqual(names);
   });
   it('offers no beginning or part of a name given, nor one that holds one, and the shorter and smoother first', () => {
-    const learnt = SuggestNames.corpus({ kind: 'given', people: 'human' }), chain = new NameChain(learnt);
-    const given = [...learnt.map(n => n.toLowerCase()), 'abel'], ranked = chain.ranked(12, NameChain.random('y'));
+    const learnt = SuggestNames.corpus({ kind: 'given', people: 'human' }), chain = Names.chain(learnt);
+    const given = [...learnt.map(n => n.toLowerCase()), 'abel'], ranked = chain.ranked(12, { random: Names.seeded('y') });
     expect(ranked.filter(([n]) => given.some(e => e.startsWith(n.toLowerCase()) || e.includes(n.toLowerCase())
       || e.length >= 4 && n.toLowerCase().includes(e))).map(([n]) => n)).toEqual([]);
     expect(ranked.map(([, s]) => s)).toEqual(ranked.map(([, s]) => s).sort((a, b) => b - a));
