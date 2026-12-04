@@ -1678,12 +1678,6 @@
        "moves": true,
        "about": "The smithy, a few steps away by the smithy door.",
        "minutes": 1
-      },
-      {
-       "id": "place:more",
-       "label": "Something else…",
-       "tone": "way",
-       "command": "focus:page:1"
       }
      ],
      "promoted": 3,
@@ -1692,6 +1686,14 @@
       "of": 4,
       "top": 2
      },
+     "controls": [
+      {
+       "id": "place:more",
+       "label": "Something else…",
+       "tone": "way",
+       "command": "focus:page:1"
+      }
+     ],
      "marks": {
       "follow:t__barrow_seen": [
        {
@@ -1981,10 +1983,6 @@
       "exit:t__smithy": {
        "intent": "To the smithy",
        "title": "To the smithy"
-      },
-      "place:more": {
-       "intent": "Something else…",
-       "title": "Something else…"
       }
      }
     },
@@ -6298,12 +6296,6 @@
        "moves": true,
        "about": "The smithy, a few steps away by the smithy door.",
        "minutes": 1
-      },
-      {
-       "id": "place:more",
-       "label": "Something else…",
-       "tone": "way",
-       "command": "focus:page:1"
       }
      ],
      "promoted": 3,
@@ -6312,6 +6304,14 @@
       "of": 4,
       "top": 2
      },
+     "controls": [
+      {
+       "id": "place:more",
+       "label": "Something else…",
+       "tone": "way",
+       "command": "focus:page:1"
+      }
+     ],
      "marks": {
       "exit:t__barrow": [
        {
@@ -6596,10 +6596,6 @@
       "exit:t__smithy": {
        "intent": "To the smithy",
        "title": "To the smithy"
-      },
-      "place:more": {
-       "intent": "Something else…",
-       "title": "Something else…"
       }
      }
     },
