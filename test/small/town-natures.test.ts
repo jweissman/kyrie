@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { TownNatures } from '../../src/world/town-natures';
 import { TownStanding } from '../../src/world/town-standing';
 import { PersonWords } from '../../src/ports/person-words';
-import { BondsShown } from '../../src/ui/bonds-shown';
+import { BondsShown } from '../../src/presentation/bonds-shown';
 import { SpeechProse } from '../../src/presentation/speech-prose';
 import { SpeechTurns } from '../../src/presentation/speech-turns';
 import { StandingTown as S, even } from '../support/standing-town';

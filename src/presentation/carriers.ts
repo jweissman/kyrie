@@ -2,7 +2,7 @@ import type { ItemCatalog } from '../item-catalog';
 import { ModuleWriter, type World } from 'kyr-lang';
 import { Burden } from '../rules/burden';
 import { ItemUses } from './item-uses';
-import type { Filling, Row } from '../ui/choice-grouping';
+import type { Filling, Row } from './grouping-types';
 import type { Act } from './screen-types';
 import type { Campaign } from '../campaign/campaign';
 

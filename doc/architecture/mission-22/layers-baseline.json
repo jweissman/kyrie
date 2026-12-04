@@ -51,7 +51,7 @@
   "src/presentation/headings.ts -> src/world/vantage",
   "src/ui/item-stow.ts -> src/canon/canon",
   "src/presentation/overland.ts -> data/generation/scenes/tracts.json",
-  "src/ui/quarters.ts -> data/generation/town/quarters.json",
+  "src/presentation/quarters.ts -> data/generation/town/quarters.json",
   "src/ui/scene-kinds.ts -> data/paintings/scenery.json",
   "src/ui/scenery.ts -> data/paintings/scenery.json",
   "src/ui/screen-model.ts -> src/canon/canon",

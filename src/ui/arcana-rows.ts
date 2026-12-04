@@ -1,4 +1,4 @@
-import type { Rule } from './choice-grouping';
+import type { Rule } from '../presentation/grouping-types';
 
 // A card of the arcana set in a tier of its bearer's book, taken out of it, or its lesson kept (data/rules/arcana.kyr;
 // doc/design/arcana-2026-11-29.md): the character's own page, one flat row each, under the bearer.

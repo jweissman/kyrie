@@ -4,7 +4,7 @@ import type { MemberRow, Screen } from '../../src/presentation/screen-types';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { CharacterSheet, DevelopmentOption } from '../../src/presentation/character-sheet';
 import type { ReaderApp } from './reader-app';
-import type { LikenessFrame } from '../../src/ui/likeness-frame';
+import type { LikenessFrame } from '../../src/presentation/likeness-frame';
 import { Typography } from '../../src/presentation/typography';
 import { Counted } from '../../src/counted';
 import { Act, type Draw } from './stage/act';

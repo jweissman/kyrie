@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Row } from './choice-grouping';
+import type { Row } from '../presentation/grouping-types';
 import { SkillReading, type Wanting } from '../presentation/skill-reading';
 import { CoinReading } from '../presentation/coin-reading';
 import { RefusalReading } from '../presentation/refusal-reading';

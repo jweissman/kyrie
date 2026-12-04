@@ -14,7 +14,7 @@
   "src/presentation/campaign-reading.ts": "the campaign reading's key (the player revision's campaign part): the world compared by identity, never read (CampaignReading.of)",
   "src/cli/runner-fidelity.ts": "diagnostic: promise fidelity, an act tried in a copy of the world; nothing of it is shown",
   "web/engine/kept-game.ts": "persistence: the save writes the whole world, which is never shown",
-  "src/ui/bonds-shown.ts": "the projector's record of the company's bonds (OR-2520): whom it stands with and how far (bonds.kyr's standingWith, the company's own relation to each, which it knows as it knows its purse), each said by the one word the narration already says them by (BondsShown.of)"
+  "src/presentation/bonds-shown.ts": "the projector's record of the company's bonds (OR-2520): whom it stands with and how far (bonds.kyr's standingWith, the company's own relation to each, which it knows as it knows its purse), each said by the one word the narration already says them by (BondsShown.of)"
  },
  "crossing": [
   "Knowing.of(campaign): the projection of one player revision (here, present, inView, visited, marvels, knows, foresees, taught, teaches); Knowing.here(campaign), where the company stands, for what works the rows out",
@@ -273,7 +273,7 @@
    "world": 14,
    "facts": 10
   },
-  "src/ui/known-names.ts": {
+  "src/presentation/known-names.ts": {
    "world": 1,
    "creatures": 1
   },
@@ -312,7 +312,7 @@
   "src/ui/purchase-compare.ts": {
    "facts": 4
   },
-  "src/ui/quarters.ts": {
+  "src/presentation/quarters.ts": {
    "facts": 5
   },
   "src/presentation/scene.ts": {

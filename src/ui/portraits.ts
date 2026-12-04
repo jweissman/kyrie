@@ -2,7 +2,7 @@ import { PresentationResources, type Face, type Portrait } from '../ports/presen
 import type { Campaign } from '../campaign/campaign';
 import type { TargetRow } from '../presentation/screen-types';
 import type { MemberRow } from '../presentation/screen-types';
-import { LikenessFrames } from './likeness-frame';
+import { LikenessFrames } from '../presentation/likeness-frame';
 
 // The painting each person is met in, the same wherever they are met, and no one else of their country's (see
 // Sittings): small and large, where the face sits, and its credit.

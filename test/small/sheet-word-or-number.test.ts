@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import pcs from '../../data/paintings/pcs.json';
 import { Tiny } from '../support/tiny';
-import { LikenessFrames } from '../../src/ui/likeness-frame';
+import { LikenessFrames } from '../../src/presentation/likeness-frame';
 
 // The character page says each quality by its word or by its number, never both (the owner, 3 December: "We
 // shouldn't present both the eco-humanized description of the attribute and the number here. Maybe there's a more

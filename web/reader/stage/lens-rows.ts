@@ -3,7 +3,7 @@ import type { ReaderApp } from '../reader-app';
 import type { Choice } from '../../../src/presentation/choice-list';
 import { ChoiceIds } from '../../../src/presentation/choice-ids';
 import type { Screen } from '../../../src/presentation/screen-types';
-import type { QuarterRow } from '../../../src/ui/quarters';
+import type { QuarterRow } from '../../../src/presentation/quarters';
 import { LensFocus, type Part } from './lens-focus';
 import type { Leaf } from '../../../src/presentation/fold';
 import { Selection } from './lens-selection';

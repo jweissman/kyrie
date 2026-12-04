@@ -1,4 +1,4 @@
-import type { Rule } from '../ui/choice-grouping';
+import type { Rule } from './grouping-types';
 
 // The tries anything might be given, each a row of its own under the thing, in whole words (PB-29: an "Examine" opener
 // had held them as fragments). On a way they gather under a look at the thing (see ChoiceList.tries), where the

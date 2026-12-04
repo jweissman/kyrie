@@ -1,4 +1,4 @@
-import type { GroupingContext, Row } from './choice-grouping';
+import type { GroupingContext, Row } from '../presentation/grouping-types';
 
 // Who goes first, asked only where it matters (OR-1873, the cold-play review's Wave 2: "ask which member leads only
 // where the member changes odds or consequence"): a hazard risked on a way is offered once where what it would do is

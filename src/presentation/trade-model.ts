@@ -1,5 +1,5 @@
 import type { World } from 'kyr-lang';
-import type { Names } from '../ui/known-names';
+import type { Names } from './known-names';
 import type { Screen } from './screen-types';
 
 // One merchant's side of the counter, as the world has it: what they sell (goods by the measure, and things laid

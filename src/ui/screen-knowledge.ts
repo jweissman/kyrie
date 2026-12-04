@@ -1,5 +1,5 @@
 import { EntityIndex, ObservationText, type World } from 'kyr-lang';
-import type { KnownNames } from './known-names';
+import type { KnownNames } from '../presentation/known-names';
 import type { Named } from '../presentation/screen-types';
 
 // Whom and where what the company knows names, as a screen says it (ScreenModel.knowledge).

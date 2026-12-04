@@ -12,7 +12,7 @@ import { PlayerView } from '../../src/presentation/player-view';
 import { ChoiceGrouping } from '../../src/ui/choice-grouping';
 import { Itineraries } from '../../src/presentation/itinerary';
 import { KeptParts } from '../../src/presentation/kept-parts';
-import { Quarters } from '../../src/ui/quarters';
+import { Quarters } from '../../src/presentation/quarters';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { ScreenPrices } from '../../src/ui/screen-prices';
 import { Services } from '../../src/ui/services';

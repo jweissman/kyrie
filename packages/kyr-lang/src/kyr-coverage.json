@@ -161,7 +161,7 @@
     "kind": {"tier": "host-only", "by": ["src/campaign/environment.ts", "src/world/compose/geography.ts"]},
     "parent": {"tier": "reference", "by": ["packages/kyr-lang/src/computed-relations.ts"]},
     "grid": {"tier": "host-only", "by": ["src/world/authored-land.ts", "src/presentation/chart-model.ts"]},
-    "shelter": {"tier": "host-only", "by": ["src/campaign/module-drafts.ts", "src/ui/quarters.ts"]},
+    "shelter": {"tier": "host-only", "by": ["src/campaign/module-drafts.ts", "src/presentation/quarters.ts"]},
     "depth": {"tier": "host-only", "by": ["src/presentation/depth.ts", "src/presentation/passages.ts"]}
   },
   "ExitDefinition": {

@@ -1,6 +1,6 @@
 import type { ItemCatalog, ItemDefinition } from '../item-catalog';
 import type { World } from 'kyr-lang';
-import type { Names } from './known-names';
+import type { Names } from '../presentation/known-names';
 
 // What a thing for sale is beside what its buyer has on in the same place (body, hand): armour that turns less than
 // the scale mail worn, a weapon lighter than the longsword carried, said on the purchase before it is made (the cold

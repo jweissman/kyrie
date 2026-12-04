@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { CityResidents } from '../src/world/city-residents';
 import { Countries } from '../src/world/countries';
-import { Quarters } from '../src/ui/quarters';
+import { Quarters } from '../src/presentation/quarters';
 
 // One city shared by two adventures (the owner, 6 November: one persistent metropolis, never a copy). The quarrel
 // over the boundary stones, a goings-on any generated town may have, is set in Hessel by naming it (city:hessel,
