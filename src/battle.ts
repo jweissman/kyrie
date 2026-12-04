@@ -86,7 +86,7 @@ export class Battle {
   static encounter(store: CreatureStore, participants: Pick<EncounterParticipant, 'creatureId' | 'team'>[],
     options: { seed: string; abilities?: ArenaAbility[]; maxTurns?: number; environment?: string; laws?: string[];
       weary?: string[]; ready?: string[]; dark?: string[]; moment?: Moment; terms?: Scenario['terms']; ground?: string;
-      rehearsed?: boolean }): Battle {
+      rehearsed?: boolean; match?: (fighters: Fighter[]) => Fighter[] }): Battle {
     const lease = store.acquire(participants.map(p => p.creatureId), !!options.rehearsed);
     try {
       // The laws of the place hold for everyone in the fight, for as long as it lasts.
@@ -103,9 +103,9 @@ export class Battle {
         return { ...f, statuses: [...f.statuses, ...fresh], abilities: CombatProjection.at(f.abilities, options.ground),
           ...options.environment ? { environment: options.environment } : {} };
       });
-      return new Battle({ id: 'encounter', combatants, abilities: options.abilities ?? Content.abilities,
-        ...options.moment ? { moment: options.moment } : {}, ...options.terms ? { terms: options.terms } : {},
-        ...options.rehearsed ? { rehearsed: true } : {} },
+      return new Battle({ id: 'encounter', combatants: options.match?.(combatants) ?? combatants,
+        abilities: options.abilities ?? Content.abilities, ...options.moment ? { moment: options.moment } : {},
+        ...options.terms ? { terms: options.terms } : {}, ...options.rehearsed ? { rehearsed: true } : {} },
       options.seed, options.maxTurns ?? 500, lease);
     } catch (error) { lease.release(); throw error; }
   }

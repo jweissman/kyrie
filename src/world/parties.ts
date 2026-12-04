@@ -18,7 +18,7 @@ export interface Party { members: Member[]; overwhelming?: boolean }
 // places), as Orsino composed its parties: a budget of twice the place's challenge, spent on its members, two to five
 // of them, each at the highest level its share allows; a second kind beside the first one time in three, with a third
 // of the budget. The kinds are those whose records say they live in the place's habitats, by how common they are,
-// drawn by that, and within the budget by their measured challenge (src/world/challenge.ts); one time in twelve the
+// drawn by that, and within the budget by their measured challenge (src/canon/challenge.ts); one time in twelve the
 // draw is of a kind beyond it (up to four times the budget), alone: the OSR's rare danger to be gone round, never
 // scaled down to the company. Nothing here names a kind: a record with its habitats and abundance takes part.
 export class Parties {

@@ -25,6 +25,7 @@ import atlas from '../../data/rules/atlas.mercy' with { type: 'text' };
 import { SettingPort, type SettingTelegraphs } from '../ports/setting-port';
 import { PresentationResources, type EmblemTable, type PaintingFitTable } from '../ports/presentation-resources';
 import { Canon } from './canon';
+import { Challenge } from './challenge';
 import { CanonOntology } from './canon-ontology';
 import { EffectsRead } from './effects-read';
 
@@ -35,7 +36,8 @@ import { EffectsRead } from './effects-read';
 export class SettingInstall {
   static install(): void {
     SettingPort.install({ reckoning, sky,
-      telegraphs: { ...telegraphs as unknown as SettingTelegraphs, type: SettingInstall.type } });
+      telegraphs: { ...telegraphs as unknown as SettingTelegraphs, type: SettingInstall.type },
+      challenge: SettingInstall.challenge });
     PresentationResources.provide({
       atlas,
       voiceIds: SettingInstall.tableIds,
@@ -46,6 +48,7 @@ export class SettingInstall {
     // And the rules what they ask of the setting (OR-7212).
     CanonOntology.give();
   }
+  private static challenge(this: void, kind: string, level: number): number { return Challenge.of(kind, level); }
   private static voice<T>(this: void, id: string): T | undefined {
     return SettingInstall.voices.get(id) as T | undefined;
   }

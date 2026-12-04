@@ -23,6 +23,12 @@ export class FightReading {
         if (!e.combat.some(x => x.type === 'initiative')) { continue; }
         const at = c.world.one('at', 'party') ?? '';
         fights.push(this.fight(e.combat, new Set(c.readout.partyIds), c.history.length, at));
+        // Its lowest within the fight, from the blows' own reckoning (healed after it, a second wind, it is gone by
+        // the line's end).
+        const life = c.readout.creatures.find(k => k.id === c.readout.partyIds[0]);
+        const within = this.within(e.combat, life?.id ?? '', life?.base.maxHp ?? 0);
+        fights[fights.length - 1]!.low = Math.min(fights[fights.length - 1]!.low, within);
+        low = Math.min(low, within);
       }
       const now = this.share(c.readout.creatures.find(k => k.id === c.readout.partyIds[0]));
       if (fights.length) { fights[fights.length - 1]!.low = Math.min(fights[fights.length - 1]!.low, now); }
@@ -33,6 +39,11 @@ export class FightReading {
   // The life's own hit points, as a share of its most (none: fallen).
   static share(k?: { state: { hp: number }; base: { maxHp: number } }): number {
     return k?.base.maxHp ? Math.max(0, k.state.hp) / k.base.maxHp : 0;
+  }
+  // The life's lowest share of its most through a fight's blows.
+  static within(combat: readonly CombatEvent[], id: string, most: number): number {
+    const hps = combat.flatMap(x => x.type === 'damage' && x.target === id ? [x.hp] : []);
+    return most && hps.length ? Math.max(0, Math.min(...hps)) / most : 1;
   }
   private static hits(xs: { success: boolean }[]): [number, number] {
     return [xs.filter(a => a.success).length, xs.length];

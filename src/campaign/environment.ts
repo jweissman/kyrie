@@ -1,5 +1,6 @@
+import { BandMatch } from '../rules/band-match';
 import { type World, DeclaredReads, type Entity, ModuleWriter } from 'kyr-lang';
-import type { Terms } from '../model';
+import type { Fighter, Terms } from '../model';
 import { FallAwaited } from './fall-awaited';
 
 // Orsino's environment for a combatant (a dungeon's terrain: urban, forest, cave, desert), read from where it stands:
@@ -11,12 +12,12 @@ export class Environment {
   // whether the members fighting are weary, or ready for what they fight, and what it is for (see Terms).
   static encounter(world: World, actor: string | undefined, members: string[] = [], against?: string):
     { environment?: string; laws: string[]; weary?: string[]; ready?: string[]; dark?: string[]; terms?: Terms;
-      ground?: string } {
+      ground?: string; match?: (fighters: Fighter[]) => Fighter[] } {
     const environment = Environment.of(world, actor), terms = Environment.terms(world, against);
     return { ...environment ? { environment } : {}, laws: Environment.laws(world, actor),
       ...Environment.weary(world, actor, members), ...Environment.ready(world, { actor, against }, members),
       ...Environment.dark(world, actor, members), ...Environment.ground(world, actor),
-      ...terms ? { terms } : {} };
+      ...terms ? { terms } : {}, match: BandMatch.matched };
   }
   // The height of where an actor stands, a fight's one bit of ground to take (the owner, 29 November, night: the
   // fight stays abstract, one height, never a grid): the head or the foot of a stair, a ladder, a shaft, a climb or

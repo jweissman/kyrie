@@ -47,10 +47,37 @@ Feature: Fights that cost
       barrow's dwellers are written for a company of one (DeepPacing, Parties company 1) and met by three warriors
       who draw each band out and wait for it (ready: +10 initiative), so the band is mostly dead before it swings. A
       lone delver at its own 13 hit points (scripts/quantity/delver.ts) falls in the same barrow, before and after.
+
+  Scenario: matches the band to a company of one, two and three: the same for one, more of its kind for more
+    Spec: test/features/conflict/bands-matched.pin.test.ts
+    In: Conflict › Fights that cost
+    Test: matches the band to a company of one, two and three: the same for one, more of its kind for more
+
+  Scenario: never sets a band past deadly for the company's size and level
+    Spec: test/features/conflict/bands-matched.pin.test.ts
+    In: Conflict › Fights that cost
+    Test: never sets a band past deadly for the company's size and level
+
+  Scenario: is the same band in a replay and in a fight of another seed: nothing is drawn
+    Spec: test/features/conflict/bands-matched.pin.test.ts
+    In: Conflict › Fights that cost
+    Test: is the same band in a replay and in a fight of another seed: nothing is drawn
+
+  Scenario: leaves a fight not read against its company (an arena's) as it was
+    Spec: test/features/conflict/bands-matched.pin.test.ts
+    In: Conflict › Fights that cost
+    Test: leaves a fight not read against its company (an arena's) as it was
+
+  @OR-7546 @P2 @requirement
+  Scenario: The cold round RL1's replay is kept as a pin: the life hurt below 60% and nobody dies
+    Wanted: OR-7545 matched each band to the company at the fight's start (BandMatch, by the SRD's budget, never past
+      deadly). Measured 5 December over RL1's 307 lines (scripts/fight-reading.ts, the life's low now read within each
+      fight from the blows): before, the low 79% (89% read between lines), foes landing 6 blows in 28; after, 43%,
+      foes landing 29 in 88, nobody fell. The longest run of the company's misses is still 4. Wanted: the play kept
+      as a fixture (test/fixtures/cold/rl1-lines.txt) and its reading pinned in the nightly lane; the miss streaks
+      shorter.
     Status: open (5 Dec)
-    How: a band's strength read against the company at the fight's start (its challenge against the company's
-      levels, the forecast seeing it through Battle.encounter), not the generator's company of one; then the pin over
-      fight-reading's replay, in the nightly lane (26 s)
+    How: fight-reading's replay over the kept lines, in the nightly lane (about 80 s)
     When: M22-beta, Game
 
   Scenario: a fight won costs something kept after it (wounds, a spell spent) and changes what follows

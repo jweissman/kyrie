@@ -22,7 +22,10 @@ export interface SettingTelegraphs {
   spells: { harm: Record<string, string>; school: Record<string, string>; tradition: Record<string, string> };
   type(raceId: string): string | undefined;
 }
-export interface SettingParts { reckoning: SettingReckoning; sky: SettingSky; telegraphs?: SettingTelegraphs }
+// challenge: how dangerous one creature of a kind is at a level, as levels of a lone warrior (Westernesse's measured
+// bestiary, src/canon/challenge.ts), by which a band is read against the company that comes (BandMatch).
+export interface SettingParts { reckoning: SettingReckoning; sky: SettingSky; telegraphs?: SettingTelegraphs;
+  challenge?: (kind: string, level: number) => number }
 
 export class SettingPort {
   private static given?: SettingParts;
@@ -33,6 +36,8 @@ export class SettingPort {
   static get sky(): SettingSky { return this.parts().sky; }
   // A setting may give none: every foe's intent is then said plainly.
   static get telegraphs(): SettingTelegraphs | undefined { return this.given?.telegraphs; }
+  // A setting may give none: every band is then met as it was written.
+  static get challenge(): SettingParts['challenge'] { return this.given?.challenge; }
   private static parts(): SettingParts {
     if (!this.given) {
       throw new Error('The setting has given the runtime nothing yet: import src/canon/setting-install at the '
