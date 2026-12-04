@@ -21,3 +21,5 @@ await HandbookTool.main([]);
 const { SrdFidelityReport } = await import('../src/cli/srd-fidelity-report');
 const encounters = JSON.parse(await readFile('data/sources/srd35/encounters.json', 'utf8')) as Encounters;
 await AtomicFile.write('doc/architecture/mission-21/rules/srd-fidelity.md', SrdFidelityReport.markdown(encounters));
+const { FeatureMap } = await import('./feature-map');
+await FeatureMap.run(['--write']);
