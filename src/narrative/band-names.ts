@@ -6,7 +6,7 @@ import { Content } from '../content';
 // kind ("the beetle"), a band of one by the band ("the curious ooze"), anyone else by their own name. Never by its
 // place in the band nor its number in the fight (the owner's play, 4 December: "weird to call things 'The First
 // Beetle'… for most player-facing things we should avoid naming them"): only where the player must tell two of a kind
-// apart, choosing whom to strike, is one "Beetle 2" (BandNames.told, CombatModel's targets).
+// apart, choosing whom to strike, is one "Beetle 2" (CombatModel.told, its targets).
 export class BandNames {
   static of(campaign: Campaign): Map<string, string> {
     const party = new Set(campaign.readout.partyIds);
@@ -30,17 +30,6 @@ export class BandNames {
       if (!kinds.has(band.id)) { kinds.set(band.id, this.kind(campaign.catalog, creatures, band.members)); }
       const kind = kinds.get(band.id) ?? this.kind(campaign.catalog, creatures, [c.id]);
       return [c.id, kind ? `the ${kind}` : `one of ${label.replace(/^(a|an) /i, 'the ')}`];
-    }));
-  }
-  // Each of those called alike told apart, where the player must choose between them (whom to strike): "Beetle 1",
-  // "Beetle 2", in the order given; one called as no other is, as called.
-  static told<T extends { id: string; name: string }>(fighters: readonly T[]): Map<string, string> {
-    const alike = new Map<string, string[]>();
-    for (const f of fighters) { alike.set(f.name.toLowerCase(), [...alike.get(f.name.toLowerCase()) ?? [], f.id]); }
-    return new Map(fighters.map(f => {
-      const ids = alike.get(f.name.toLowerCase())!, bare = f.name.replace(/^(the|a|an|one of the) /i, '');
-      const word = `${bare.charAt(0).toUpperCase()}${bare.slice(1)}`;
-      return [f.id, ids.length > 1 ? `${word} ${ids.indexOf(f.id) + 1}` : f.name];
     }));
   }
   private static kind(catalog: Campaign['catalog'], creatures: Map<string, { raceId?: string }>,
