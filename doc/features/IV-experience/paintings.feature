@@ -264,6 +264,17 @@ Feature: Paintings and portraits
       belong to
     When: M22-beta, World
 
+  @OR-7510 @P1 @requirement
+  Scenario: The item art keyed off its warm parchment, served with alpha
+    Wanted: The item art freed from its warm parchment ground: each plate of arms, armour, gear, consumables,
+      valuables, stones and plants keyed off the sheet (shadows neutral, black at the alpha of their darkening; metal
+      highlights kept; the sheet's rules painted out at the cut) and served as WebP with alpha, drawn in the pack with
+      no square of paper behind it | the owner, 4 December (the plates' bright ground forced the backstage parchment
+      bright to match, against the dark glass of play)
+    Status: closed (4 Dec, items-1204): scripts/item-key.py, 387 plates, proved by test/item-keyed-images (the images
+      lane: every served plate has alpha and clear corners); looked at on contact sheets, the pale things hand-fixed
+      (PALE, FILLED, HULLED); candle wax drips, a few botanical plates' pale stems and the battleaxe's edge flagged
+
   @OR-1095 @P2 @requirement
   Scenario: Which portraits compose well
     Wanted: Which portraits compose well (a clear subject on a dark field): a first measure finds 115 of the 434 with
