@@ -5,13 +5,13 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 322 capabilities, 156 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 656 pins (624 met, 1 missing, 31 unwritten; 66 experience pins in 6 families); 1167 live rows, 370 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 322 capabilities, 156 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 661 pins (629 met, 1 missing, 31 unwritten; 66 experience pins in 6 families); 1172 live rows, 374 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
 ### Scenes and their acts
 
-- **Acts offered in a scene** · represented · 14 met · 4 wanted · 3 defects
+- **Acts offered in a scene** · represented · 14 met · 4 wanted · 4 defects
   - requirement OR-1102 P2: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target>…
   - requirement OR-2966 P2: In someone's own store or house, they are among the four: standing in Cedric's store (s0) the four…
   - requirement OR-5446 P2: The aim to take up gives its place when passed over turn after turn: "Ask Finnan" stood first in…
@@ -125,7 +125,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Conflict
 
-- **Engagements and warnings** · represented · 13 met · 8 wanted · 12 defects
+- **Engagements and warnings** · represented · 13 met · 8 wanted · 13 defects
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -142,9 +142,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
   - requirement OR-7340 P1: Fleeing made much better: a flight is played, not rolled once: who runs first, what is dropped,…
-- **Fights that cost** · represented · 33 met · 29 wanted · 25 defects
+- **Fights that cost** · represented · 35 met · 29 wanted · 26 defects
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
+  - ✓ is a sword and the round in words, and the fight page draws no red of its own
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
   - ✓ costs the company something in most fights that stand: hit in most trials, in nearly every band
   - ✓ can kill where the company's reckoning says grave or deadly, and is won where it says fair or slight
@@ -154,6 +155,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ says after three rounds that the blows barely bite the banshees, and offers the way out beside the blow
   - ✓ counts a blow missed where it was likelier to miss as one that does not bite (OR-1971: cold round F6)
   - ✓ says nothing of it where the blows bite (zombies), nor before the third round
+  - ✓ calls each of a band by its kind, and numbers them only as targets
   - ✓ lets a thief steal through the forecourt past the dead of the mound, and not a warrior
   - ✓ unseen, comes out by the far way with no fight, the dead still where they stood
   - ✓ seen, is in the forecourt, and the dead fall on it
@@ -267,7 +269,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Undertakings
 
-- **Aims and the gold thread** · represented · 41 met · 11 wanted · 27 defects
+- **Aims and the gold thread** · represented · 42 met · 11 wanted · 27 defects
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -281,6 +283,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ leads one alone from the shrine to the stair and to Alma by gold, and she goes along
   - ✓ leads one alone back to Alma by gold where nothing more of the deep is open to her
   - ✓ leads the close look at the carved wall on the way to the choir, never the risk
+  - ✓ gilds Trade where the aim's next step is a ware, and the ware inside it
   - ✓ goes on from the counter, by Back, to paying the debt
   - ✓ leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
   - ✓ is copied at the stair where it is read, and not offered further in
@@ -450,7 +453,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-4500 P3: Aphrodite's first price (no one joins while a companion travels with the company:…
   - direction OR-4501 P3: The five black cards' prices and gifts drawn from a few hooks, so that three repeat: Aphrodite's…
   - requirement OR-4502 P3: Aphrodite's and Winter's daily prices (a ration spoiled, none joining) are asked each day over the…
-- **Lodging and rest** · represented · 6 met · 2 wanted · 4 defects
+- **Lodging and rest** · represented · 6 met · 2 wanted · 5 defects
   - ✓ is rented, keeps what is left in its chest two days, greets the company back, and gives the room's night
   - ✓ has the answer to a letter home sent up to the room's pillow
   - ✓ keeps what is in the chest through a save and resume
@@ -1344,7 +1347,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 54 met · 39 wanted · 36 defects
+- **Rows, lenses and the frame** · represented · 55 met · 40 wanted · 36 defects
   - ✓ keeps the direction's rules over random sequences of events, rapid and interrupted, with an instrument and without
   - ✓ goes overview, attention, transition, focused inspection, sustained focus and deliberate return, and nothing else returns it
   - ✓ changes its mind mid-drift: the late arrival of the first focus is not the second's
@@ -1359,6 +1362,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ lets one take go as another is held, never two at once
   - ✓ drops the click of a hand still down as the screen changes, as the making goes on to its next step
   - ✓ draws the taken full, at once, and the held page faded and taking no press
+  - ✓ holds four acts on the first page, see more and Back apart, drawn in one place by every client
   - ✓ draws one indicator to a row and no number, its keys unseen shortcuts said in Help
   - ✓ lays the place at rest on its whole painting, its words on solid ground
   - ✓ says a considered row's second look in one reserved line of fixed height, never under the row
@@ -1405,6 +1409,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-7204 P2: A return or reconsider action from the engine's understanding of what the protagonist just did:…
   - requirement OR-7270 P2: A row's commit speed as its expressive character: contested or ultraslow, and conditional; slow…
   - direction OR-7454 P2: The cursor is often too dim against the painting. Reconceive how a row and its cursor look and…
+  - direction OR-7459 P2: Yes (accept the act armed, or the positive answer) and no (put the armed act down, or the negative…
 - **Free-form input** · no representative · 0 met · 2 wanted · 0 defects
   - ○ an act typed in the player's own words, outside the four, is understood or refused
   - requirement OR-361 P2: Free-form input: the capability as its pins hold it (an act typed in the player's own words,…
@@ -1449,6 +1454,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ draws the backdrop it is hinted: the embers where the engine says embers, none elsewhere
   - ✓ rises a whole cell a tick, slowly, between the status line and the console line, never on the words' lines
   - ✓ draws three regions, the foes at the top left, the actions at the top right, the log along the foot
+  - ✓ heads the fight with the engine's head, its sword a cell of the machine's graphics, and no red (OR-7457)
   - ✓ fixes each region by the grid, never by its words: more foes, a longer log and a lit row move no box
   - ✓ draws the foes, the actions and the log each from the engine's rows
   - ✓ lights the foe the lit row is aimed at, as the engine's row names it
