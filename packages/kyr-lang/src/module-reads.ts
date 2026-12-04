@@ -20,7 +20,7 @@ export class ModuleReads {
     if (known) {
       context.install(known.catalog);
       const copy = structuredClone(known);
-      this.abilities(context, copy, text); return ModulePhases.conformed(copy);
+      this.abilities(context, copy, text); return ModulePhases.cached(copy);
     }
     const split = context.reading(() => this.chunked(parser, context, text, declared)), matched = performance.now();
     const reading = split.value ? split as ReadAmong<ConformedModule>

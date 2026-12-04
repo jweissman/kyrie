@@ -15,5 +15,6 @@ export type ConformedModule = Brand<Module, 'conformed'>;
 export class ModulePhases {
   static parsed(fields: ParsedFields): ParsedUnit { return fields as ParsedUnit; }
   static bound(value: Omit<BoundUnit, typeof phase>): BoundUnit { return value as BoundUnit; }
-  static conformed(module: Module): ConformedModule { return module as ConformedModule; }
+  static conformed(bound: BoundUnit): ConformedModule { return bound.module as ConformedModule; }
+  static cached(module: Module): ConformedModule { return module as ConformedModule; }
 }

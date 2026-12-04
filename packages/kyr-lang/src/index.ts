@@ -35,7 +35,7 @@ export * from './adventure-specs';
 export * from './module';
 export * from './module-compiler';
 export * from './module-parser';
-export * from './module-phases';
+export type { ParsedUnit, BoundUnit, ConformedModule } from './module-phases';
 export * from './module-source';
 export * from './module-writer';
 export * from './observation-text';

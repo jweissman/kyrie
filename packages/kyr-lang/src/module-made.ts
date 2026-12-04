@@ -65,7 +65,7 @@ export class ModuleMade {
     module.sites = sites.finish(at.text, references);
     // A module that never says what would end it goes on: Goal false is the default, and one file of a module in
     // several files says it for all of them.
-    return ModulePhases.conformed(module);
+    return ModulePhases.conformed(bound);
   }
   // The module's own kinds of thing and of creature, each where it is declared.
   private static kinds(fields: Field[], starts: number[]) {
