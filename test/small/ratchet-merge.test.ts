@@ -12,6 +12,11 @@ describe('ratchet ledger merge', () => {
     const theirs = { falling: { direction: 'min' as const, value: 9 }, rising: { direction: 'max' as const, value: 12 } };
     expect(RatchetMerge.merge(base, ours, theirs)).toEqual({ falling: ours.falling, rising: theirs.rising });
   });
+  it('writes one key per line in locale-independent order', () => {
+    const text = Ratchets.text({ z: base.falling, A: base.rising, a: base.falling });
+    expect(text.split('\n').slice(1, 4).map(line => JSON.parse(`{${line.replace(/,$/, '')}}`)))
+      .toEqual([{ A: base.rising }, { a: base.falling }, { z: base.falling }]);
+  });
   it('rejects weakening, deletion and incompatible directions', () => {
     expect(() => RatchetMerge.merge(base, { ...base, falling: { direction: 'min', value: 11 } }, base)).toThrow();
     expect(() => RatchetMerge.merge(base, { rising: base.rising }, base)).toThrow();

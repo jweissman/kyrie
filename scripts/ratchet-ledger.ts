@@ -10,8 +10,11 @@ export class Ratchets {
     return specs.filter(s => kept[s] === undefined).length;
   }
   static write(file: string, ledger: RatchetLedger): void {
-    const rows = Object.entries(ledger).sort(([first], [second]) => first.localeCompare(second));
-    writeFileSync(file, `{\n${rows.map(([key, value]) => `  ${JSON.stringify(key)}: ${JSON.stringify(value)}`).join(',\n')}\n}\n`);
+    writeFileSync(file, this.text(ledger));
+  }
+  static text(ledger: RatchetLedger): string {
+    const rows = Object.entries(ledger).sort(([first], [second]) => first < second ? -1 : first > second ? 1 : 0);
+    return `{\n${rows.map(([key, value]) => `  ${JSON.stringify(key)}: ${JSON.stringify(value)}`).join(',\n')}\n}\n`;
   }
   static group(prefix: string, file = 'ratchets.json'): Record<string, number> {
     return Object.fromEntries(Object.entries(this.read(file)).filter(([key]) => key.startsWith(`${prefix}.`))
