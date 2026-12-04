@@ -30,10 +30,21 @@ export class BandNames {
       if (!kinds.has(band.id)) { kinds.set(band.id, this.kind(campaign.catalog, creatures, band.members)); }
       // A band of persons by the role it was numbered by ("Footpad 2": the footpad, never the human), else by its kind.
       const person = Content.playableRaces.includes(c.raceId ?? '');
-      const role = person ? /^(.+?) \d+$/.exec(c.name ?? '')?.[1]?.toLowerCase() : undefined;
+      const numbered = person ? /^(.+?) \d+$/.exec(c.name ?? '')?.[1]?.toLowerCase() : undefined;
+      // Numbered by its people where its role named the whole band ("cask-haulers"): one of them, by the band's name.
+      const race = Content.race(campaign.catalog, c.raceId ?? '')?.name.toLowerCase();
+      const role = numbered && numbered === race ? this.one(label) ?? numbered : numbered;
       const kind = role ?? kinds.get(band.id) ?? this.kind(campaign.catalog, creatures, [c.id]);
       return [c.id, kind ? `the ${kind}` : `one of ${label.replace(/^(a|an) /i, 'the ')}`];
     }));
+  }
+  // One of a band by its name: "the three Ebb cask-haulers" → "Ebb cask-hauler"; none where it names no plural.
+  private static one(label: string): string | undefined {
+    const words = label.replace(/^(the|a|an) /i, '').replace(/^(two|three|four|five|six|seven|eight|nine|ten|\d+) /i, '')
+      .replace(/ (of|from|on|in|at|under|by) .*$/, '').split(' '), last = words.at(-1) ?? '';
+    const single = /men$/.test(last) ? last.replace(/men$/, 'man') : /ies$/.test(last) ? last.replace(/ies$/, 'y')
+      : /(ches|shes|sses|xes)$/.test(last) ? last.slice(0, -2) : /[^s]s$/.test(last) ? last.slice(0, -1) : undefined;
+    return single ? [...words.slice(0, -1), single].join(' ') : undefined;
   }
   private static kind(catalog: Campaign['catalog'], creatures: Map<string, { raceId?: string }>,
     members: string[]): string | undefined {
