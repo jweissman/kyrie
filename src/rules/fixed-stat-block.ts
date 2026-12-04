@@ -37,9 +37,27 @@ export class FixedStatBlock {
     if (!block || !attribute) { return 0; }
     return block[this.families[attribute]!] - Fighting.statMod(scores[attribute]!) - f.level;
   }
-  // A blow's to-hit from the block's bonus, in place of its score's modifier; undefined for any other creature.
-  static toHit(f: Pick<Fighter, 'classId' | 'equipment' | 'level'>): number | undefined {
+  // A blow's to-hit from the block's bonus, in place of its score's modifier; for a beast or monster without one, its
+  // natural blows at the SRD's rate (natural); undefined for any other creature.
+  static toHit(f: Pick<Fighter, 'classId' | 'equipment' | 'level'>, scores?: { strength: number; dexterity: number }):
+    number | undefined {
     const bonus = this.fixed(f)?.attackBonus;
-    return bonus === undefined ? undefined : bonus - 1 - Math.floor(f.level / 2);
+    if (bonus !== undefined) { return this.converted(bonus, f.level); }
+    return scores ? this.natural(f, scores) : undefined;
+  }
+  private static converted(bonus: number, level: number): number { return bonus - 1 - Math.floor(level / 2); }
+  // A beast or monster of no calling strikes with its natural weapons as the SRD's stat blocks do (the danger round of
+  // 5 December): its proficiency for its level (2, one more each four levels) and the better of its Strength and
+  // Dexterity, never below the score's modifier Orsino's level gives it. Without it a zombie of Strength 10 struck a
+  // warrior in mail (AC 18) on 17 or more, a fifth of the time, where the SRD's zombie (+3) hits on 15; a banshee or a
+  // spirit, struck by a Strength it has not got, on 18. A person of no calling (a townsman) keeps the blows its
+  // scores give it.
+  static natural(f: Pick<Fighter, 'classId' | 'equipment' | 'level'>, scores: { strength: number; dexterity: number }):
+    number | undefined {
+    const body = f.equipment?.body;
+    if (f.classId || !body || (body.kind !== 'monster' && body.kind !== 'animal')) { return undefined; }
+    const best = Math.max(Fighting.statMod(scores.strength), Fighting.statMod(scores.dexterity));
+    const proficiency = 2 + Math.floor((Math.max(1, f.level) - 1) / 4);
+    return Math.max(Fighting.statMod(scores.strength), this.converted(proficiency + best, f.level));
   }
 }

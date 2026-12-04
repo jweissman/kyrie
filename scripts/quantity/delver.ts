@@ -26,9 +26,10 @@ import type { CombatEvent } from '../../src/model';
 // last steps in the dark is not reading the dungeon's fights an hour, so that reading was unsound (thorn's, its candle
 // out at three hours, had walked the halls past the way down to the grave for its last sixty steps: OR-7113's branch).
 // The fights an hour are read over the lit delve alone.
-// rounds: each fight's, one initiative a round; beasts: those of the fights with a swarm of beasts (see beasts).
+// rounds: each fight's, one initiative a round; beasts: those of the fights with a swarm of beasts (see beasts); low:
+// the life's lowest hit points through the delve, as a share of its most.
 export interface Delved { name: string; seed: string; site: string; minutes: number; fights: number; levels: number;
-  rooms: number; fell: boolean; rounds?: number[]; beasts?: number[] }
+  rooms: number; fell: boolean; rounds?: number[]; beasts?: number[]; low?: number }
 export class QuantityDelver {
   static readonly as = 'human/warrior/Wenna';
   static readonly steps = 60;
@@ -43,6 +44,7 @@ export class QuantityDelver {
     const s = this.hardy(journey.session, dungeon.entry), c = s.campaign, r = new Runner(s);
     const place = QuantityPlaces.place(c, dungeon.entry), been = new Map<string, number>(), tried = new Set<string>();
     const levels = new Set<string>(), start = BoredomCensus.minutes(s), from = c.history.length;
+    let low = 1;
     await this.act(r, this.offers(r.said()).find(id => id.startsWith('light_item(')));
     for (let i = 0; i < steps && c.running && this.standing(s); i++) {
       const here = BoredomCensus.here(s);
@@ -58,10 +60,12 @@ export class QuantityDelver {
       tried.add(next);
       if (QuantityDelver.trace) { console.error(here, '->', next); }
       await this.act(r, next);
+      low = Math.min(low, this.share(s));
     }
     const events = c.history.slice(from), fought = events.filter(e => e.combat.some(x => x.type === 'initiative'));
     return { ...out, minutes: BoredomCensus.minutes(s) - start, levels: levels.size, rooms: been.size,
-      fights: fought.length, fell: !this.standing(s), rounds: fought.map(e => this.rounds(e.combat)),
+      fights: fought.length, fell: !this.standing(s), low: Math.round(low * 100) / 100,
+      rounds: fought.map(e => this.rounds(e.combat)),
       beasts: fought.filter(e => this.beasts(c, e.combat)).map(e => this.rounds(e.combat)) };
   }
   // Set down at the way in (the journey there is the gold walk's to measure, not this one's), and made hard to kill
@@ -128,6 +132,11 @@ export class QuantityDelver {
     const kind = races.length === 1 ? Content.race(c.catalog, races[0]!) as { kind?: string; type?: string }
       : undefined;
     return foes.length >= 3 && kind?.kind === 'animal' && kind.type !== 'undead';
+  }
+  // The life's own hit points as a share of its most: how near the delve came to costing it.
+  private static share(s: PlaySession): number {
+    const c = s.campaign, k = c.readout.creatures.find(x => x.id === c.readout.partyIds[0]);
+    return k?.base.maxHp ? Math.max(0, k.state.hp) / k.base.maxHp : 0;
   }
   private static standing(s: PlaySession): boolean {
     const c = s.campaign;

@@ -57,7 +57,7 @@ export class Effects {
       Record<Attribute, number>;
   }
   static combatant(fighter: Fighter): Combatant {
-    const scores = Effects.scores(fighter), fixedToHit = FixedStatBlock.toHit(fighter);
+    const scores = Effects.scores(fighter), fixedToHit = FixedStatBlock.toHit(fighter, scores);
     return { level: fighter.level, strength: scores.strength, dexterity: scores.dexterity,
       armorAc: fighter.equipment?.armorAc ?? 0, hide: fighter.equipment?.hide ?? 0,
       weapon: fighter.equipment?.weapon ?? { ...RuleConstants.combat.fist },

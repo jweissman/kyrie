@@ -95,7 +95,7 @@
       { "species": "frog", "count": 4, "label": "the frogs", "role": "white frogs that have never seen the sun", "temperament": "wary" },
       { "species": "snake", "count": 2, "label": "the snakes", "role": "pale snakes that hunt along the channels", "temperament": "wary" },
       { "species": "bat", "count": 4, "label": "the bats", "role": "bats that roost in the gate-hall's roof", "temperament": "wary" },
-      { "species": "eel", "count": 3, "label": "the eels", "role": "eels thick as an arm, in the race below the gate", "temperament": "territorial" }
+      { "species": "eel", "count": 2, "label": "the eels", "role": "eels thick as an arm, in the race below the gate", "temperament": "territorial" }
     ] },
     { "depth": 1, "groups": [
       { "species": "elemental/mud_element", "count": 2, "label": "the mud", "role": "silt that has learned to move", "temperament": "territorial" },

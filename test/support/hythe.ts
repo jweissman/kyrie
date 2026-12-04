@@ -31,7 +31,7 @@ export class Hythe {
   Topic dunn_hand with dunn "Offer Dunn a hand with the wheel" when true {
     Says "'I've got it,' says Dunn. He hasn't.".
   }
-  Person rats "the rats" at cellar { Role "rats, fat and bold". Species rat. Numbers 3. Level 1. Lair cellar. }
+  Person rats "the rats" at cellar { Role "rats, fat and bold". Species rat. Numbers 2. Level 1. Lair cellar. }
   Observe cellar_cleared at cellar when not able(rats) "Nothing scuttles in the cellar now.".
   Observe green_scene at green when true "A green by the river, and a wagon with a wheel off.".
   Objective ford when not knows(party, ford_known) toward green "Find out where the old ford is.".
