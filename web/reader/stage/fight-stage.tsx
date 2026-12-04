@@ -257,7 +257,9 @@ export class FightStage {
       <li className={`fighter${marks.join('')}`} data-fighter={f.id}>
         {(!foe || f.face) && <FightStage.Face fighter={f} />}
         {/* How hurt, on the name's own line at its right (OR-1133: read at a glance, before the card is read). */}
-        <p className="n"><b>{Typography.curl(Words.upper(f.name))}</b>
+        {/* Called by its kind ("The beetle"); told apart ("Beetle 2") only while whom to strike is asked (the owner, 4
+            December), as the hand's targets are. */}
+        <p className="n"><b>{Typography.curl(Words.upper(target && f.told ? f.told : f.name))}</b>
           {took > 0 && !foe && <span className="took" key={`${f.hp}`}>−{took}</span>}
           <span className={`hurt ${hurt.replace(' ', '-')}`} data-region="hurt">{hurt}</span>
           {/* Said as what it is, a blow's chance of landing (OR-1133's cold reading: "3 in 5" alone had to be guessed),

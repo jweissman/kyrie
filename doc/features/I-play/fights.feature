@@ -443,3 +443,8 @@ Feature: Fights that cost
       December (scripts/quantity/delver.ts a1 --trace)
     Status: open (2 Dec)
     When: M22-beta, Game
+
+  Scenario: calls each of a band by its kind, and numbers them only as targets
+    Spec: test/features/conflict/foes-by-kind.pin.test.ts
+    In: Conflict › Foes by their kind
+    Test: calls each of a band by its kind, and numbers them only as targets
