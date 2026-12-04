@@ -7,6 +7,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { Canon } from '../src/canon/canon';
 import type { CreatureStore } from '../src/creature-store';
 import { GeneratedWorld } from './support/generated';
+import { FieldUse } from '../src/campaign/field-use';
 
 // Treasure as Orsino has it and old games paid for it: a makers' work holds things of worth (Orsino's junk and gems),
 // any merchant who deals in valuables buys them at that worth, and the first time a treasure is sold half its worth
@@ -46,7 +47,8 @@ describe('treasure', () => {
     await Hoard.choose(s, /^Light a torch$/);
     const before = xp();
     await Hoard.choose(s, /^Collect .* for Elen$/);
-    expect(xp()).toEqual(before.map(x => x + Math.floor(worth / 4)));
+    // Each learns it as their traits say (FieldUse.learned: a human, a Fast Learner, a tenth more).
+    expect(xp()).toEqual(before.map((x, i) => x + FieldUse.learned(s.campaign.state.party[i]!, Math.floor(worth / 4))));
     GeneratedWorld.put(s, `${region.settlements[0]!.id}_shop`);
     await s.leg('wait');
     const [gold, experience] = [s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold')), xp()];
