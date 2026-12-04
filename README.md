@@ -1,93 +1,46 @@
 # Westernesse
 [![main CI](https://img.shields.io/github/actions/workflow/status/jweissman/kyrie/ci.yml?branch=main&event=push&label=main%20CI)](https://github.com/jweissman/kyrie/actions/workflows/ci.yml)
-[![nightly funnel](https://img.shields.io/github/actions/workflow/status/jweissman/kyrie/nightly.yml?branch=main&event=schedule&label=nightly%20funnel)](https://github.com/jweissman/kyrie/actions/workflows/nightly.yml)
 [![cold start](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjweissman%2Fkyrie%2Fbadges%2Fstart.json)](scripts/health/start-shield.ts)
 [![page deploys](https://img.shields.io/github/actions/workflow/status/jweissman/kyrie/pages.yml?branch=main&event=workflow_run&label=page%20deploys)](https://github.com/jweissman/kyrie/actions/workflows/pages.yml)
 
-*A History of Emprise.* A literary fantasy RPG set in the world of Imbar, a Seventh Star game. It runs in the
-browser, with a book's look and a persistent world underneath. Someone sets out, alone or with companions found on
-the way, explores, decides, survives, comes back, recovers, grows, and goes out again. The world does not wait: people
-pursue their own ends, deadlines pass, and what the company did stays done. Danger is not scaled to the company;
-going round, talking, or turning back are often the better choice.
+*Westernesse: A History of Emprise* is a fantasy role-playing game played in a web browser. It is set in Imbar, a
+world of old empires and older ruins. You make a character, find companions, explore a town and the dungeon beneath
+it, fight, talk, trade and come back stronger. The rules follow the fifth-edition SRD, and the presentation borrows
+from illuminated books and old adventure games.
 
-**Kyrie** is the engine, **Kyr** the language the world is written in, **Deem** the library that generates what no one
-wrote by hand. Influences: BBS door games (LORD), old-school dungeon RPGs (descending armour class, prepared spells,
-experience for what you resolve), JRPG party combat without a battle grid, and Orsino's content and generators.
+**Play it at [jweissman.github.io/kyrie](https://jweissman.github.io/kyrie/).** The site is rebuilt from the `main`
+branch each time its tests pass, so it is always the latest version.
 
-**Where it stands now:** [doc/STATUS.md](doc/STATUS.md).
+## The parts
 
-## Where to start
+- **Kyrie** is the game engine, written in TypeScript and run with [Bun](https://bun.sh). It holds the world's state,
+  applies the rules, and decides which choices the player has at each moment. The browser page and the terminal both
+  draw what the engine gives them and add no rules of their own.
+- **Kyr** is a small language for describing a world: its places, people, items and the rules for what happens when
+  someone acts. Adventures, towns and rules modules are written in Kyr files under `data/`. Its parser and compiler
+  are in [packages/kyr-lang](packages/kyr-lang/README.md).
+- **Deem** ([github.com/jweissman/deem](https://github.com/jweissman/deem)) rolls dice, evaluates expressions, rolls on
+  random tables, and fills in templates to produce structured data. The game uses it to generate towns, people,
+  treasure and names.
 
-| You want | Read |
+## Documentation
+
+| For | Start with |
 |---|---|
-| what it is meant to be | [the creative vision](doc/design/VISION.md) |
-| to write something for it | [the authoring trail](doc/authoring/README.md) |
-| how it is built | [the map of the code](doc/architecture/README.md), then [the project contract](doc/CONTRACT.md) |
-| to work on it: worktrees, gates, landing, the register | [ways of working](doc/architecture/ways-of-working.md) |
-| what is promised, open or broken | [the register](doc/architecture/open-register.md) |
-| everything else | [the documentation index](doc/README.md) |
+| the current state of the project | [doc/STATUS.md](doc/STATUS.md) and the running log in [doc/NEWS.md](doc/NEWS.md) |
+| the design and where it is heading | [doc/design/DIRECTION.md](doc/design/DIRECTION.md), [the vision](doc/design/VISION.md), [the doctrine](doc/design/DOCTRINE.md) |
+| writing adventures and content | [the authoring guide](doc/authoring/README.md) and [data/README.md](data/README.md) |
+| how the code is organised | [the architecture overview](doc/architecture/README.md) and [the contract](doc/CONTRACT.md) |
+| contributing (people and agents) | [AGENTS.md](AGENTS.md) and [ways of working](doc/architecture/ways-of-working.md) |
+| known bugs and open work | [the buglist](doc/architecture/bugs.md) and [the register](doc/architecture/open-register.md) |
+| everything else | [the full documentation index](doc/README.md) |
 
-## Play
-
-```sh
-bun install            # Deem and the languages package, pinned by commit (doc/architecture/verification.md)
-bun run web:build      # writes out/site/; nothing else is needed
-open out/site/mono.html  # or serve out/site/ anywhere; the whole game runs in the page
-```
-
-The title page names the country you are in and offers to go on, or to begin again. Beginning, you choose why you
-have come, who you are and what you did before, and a country is drawn for you from a seed. It has its land, rivers
-and roads, its towns and the people who live in them, its faiths, the works of those who built there before, its wild
-country, its troubles and its wonders. Its towns are named in Common, and its old places keep older names to be
-learned. Nothing in it waits for you. What you do there stays done; if you die, the country remembers you, and you
-can begin again in it.
-
-Arrow keys move among the choices, Enter or Space takes one, Escape or Backspace goes back, and `?` shows the keys.
-The terminal plays the same worlds:
+## Running it locally
 
 ```sh
-bin/kyrie adventure --world a1               # make someone and play, in colour (a1 is the reference seed); --profile times it
-bin/kyrie world a1                           # describe a generated country
-bin/kyrie play --world a1 --as human/thief/Wat "To the landing at Lowmouth"   # play into it by the page's labels
-bin/kyrie replay <transcript.json>           # replay a browser transcript; prints the canonical state
-bin/kyrie help                               # every command
+bun install
+bun run web:build                  # builds the site into out/site/; open out/site/mono.html
+bin/kyrie adventure --world a1     # play the same game in the terminal
+bin/kyrie help                     # list every command
+bun run check:fast                 # the quick check to run before committing
 ```
-
-## How it is built
-
-Four layers with fixed responsibilities:
-- **Deem** generates: regions, towns, people, the meanings of names.
-- **Kyr**, a small declarative language, says what things mean: places, passages, people, states, actions and their
-  consequences.
-- **Kyrie** is the authoritative runtime: one world state, a planner for every person, Orsino-derived combat, and
-  identity-keyed randomness, so the same seed and choices always give the same history.
-- **The presentation** has no rules of its own. Every choice on screen is a legal command of the runtime, and the
-  page and the terminal draw from one projection of it.
-
-Start with [the map of the code](doc/architecture/README.md); [the index](doc/README.md) lists the rest by subject.
-
-## Write for it
-
-Start with [the authoring trail](doc/authoring/README.md). The [authoring guide](doc/authoring/guide.md) is the full
-manual of the language; [data/README.md](data/README.md) says where each kind of content lives.
-
-```sh
-bin/kyrie new <id> "Title"     # an adventure that lints, plays and tests as written
-bin/kyrie lint                 # every recommended campaign must load clean
-bin/kyrie verify <adventure>   # its lint, specs and kept traces
-bun run web:build              # after any .kyr or data change: the browser bundles the authored files
-```
-
-## Develop
-
-```sh
-bun run check:fast       # the routine check: incremental types, cached lint, the quick lane (seconds)
-bun run test:changed     # then the specs a change touches, by its code and by the data it names
-bun test test/small/     # the rules on tiny Kyr worlds (test/support/tiny.ts), a tenth of a second a spec
-```
-
-CI runs the push lane (the faster specs, all the small ones and a few sentinels) on every push and pull request, and the whole suite nightly, and the page is published from `main` only once that run
-has passed. The long descents and the browser specs run nightly, or on a branch on demand. Which check answers which
-question, what each costs, and how to make a slow spec cheap are in
-[doc/architecture/verification.md](doc/architecture/verification.md). `bin/kyrie` is the one executable; development
-tools (benchmarks, recorders, census and report scripts) live in `scripts/`.
