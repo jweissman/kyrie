@@ -67,7 +67,8 @@ describe('The Long Man', () => {
     // bell-teeth taken from the cellar are Venn's, taken and no find (CL-39: what is someone else's is no experience;
     // they had been two more); the keeper is gone into the hill, not still standing by the company.
     const r = s.campaign.readout;
-    expect(r.creatures.filter(c => r.partyIds.includes(c.id)).map(c => c.state.experience)).toEqual([1000, 1000, 1000]);
+    // The second is human, a Fast Learner: a tenth more (FieldUse.learned).
+    expect(r.creatures.filter(c => r.partyIds.includes(c.id)).map(c => c.state.experience)).toEqual([1000, 1100, 1000]);
     expect(Dale.holds(s, 'at', 'longman__mower', 'longman__leak')).toBe(true);
     // The evening after, the Ox talks of the springs running clear, not of the low field going under.
     await Dale.act(s, '^To Merrow green', '^Into the Drowned Ox');
