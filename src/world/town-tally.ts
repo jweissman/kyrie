@@ -3,7 +3,6 @@ import { KyrTemplates } from './kyr-template';
 import { Draw } from './land/draw';
 import type { DeepLayout, DeepLevel, DeepRoom } from './deep/deep-layout';
 import { TownReturn } from './town-return';
-import { Counted } from '../counted';
 
 // The town's tally-board and its Company (data/generation/town/notice.kyrt's tally groups;
 // doc/design/direction-2026-11-29-anchors.md;
@@ -116,9 +115,10 @@ export class TownTally {
     return out;
   }
   // The board as it hangs: its depths ruled down it, the lowest bare, and the lost cut above it, struck through.
+  private static readonly counted = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
   static seen(at: TallyTown, depths: number): string {
     const lost = at.lost.slice(0, 2).join(' and ');
-    return `A board on the wall is ruled into ${Counted.words[depths] ?? depths} depths, one under another, the lower`
+    return `A board on the wall is ruled into ${this.counted[depths] ?? depths} depths, one under another, the lower`
       + ` ones bare of chalk. Above it ${lost ? `${lost} are` : 'names are'} cut and struck through: hands ${at.site} kept.`;
   }
   static lines(at: TallyTown): string[] {

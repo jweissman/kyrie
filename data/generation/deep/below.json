@@ -354,7 +354,7 @@
           "count": 1,
           "level": 9,
           "label": "the mould-mother",
-          "role": "a grey ooze grown through the heart of the mould, that eats whatever lies still",
+          "role": "a grey ooze grown through the heart of the mould, that eats the dead where they lie",
           "temperament": "ambush"
         },
         {
@@ -577,7 +577,7 @@
       "climb": [
         "the road-builders' shaft up to the way in"
       ],
-      "heard": "From below comes a steady tapping, like a staff on paving, and a breath of air that has been somewhere else.",
+      "heard": "From below comes a steady tapping, like a staff on paving, and a breath of air from far off.",
       "walks": [
         "the paved road",
         "the road under the world"
@@ -726,7 +726,7 @@
       "climb": [
         "the dry chimney up to the way in"
       ],
-      "heard": "Below, water moves in the dark, slow and heavy, and something in it breathes.",
+      "heard": "Below, water moves in the dark, slow and heavy. A great beast breathes in it.",
       "walks": [
         "the wet ledge",
         "the waterside"

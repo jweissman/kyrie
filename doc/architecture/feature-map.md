@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 322 capabilities, 156 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 659 pins (626 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1171 live rows, 374 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 322 capabilities, 156 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 663 pins (630 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1171 live rows, 374 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -624,9 +624,13 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Places to explore
 
-- **Dungeons and sites** · represented · 21 met · 21 wanted · 11 defects
+- **Dungeons and sites** · represented · 25 met · 21 wanted · 11 defects
   - ✓ leads every life creation offers on s0 to the stair under the fallen stones within twelve moves
   - ✓ is noticed from the first town, prepared for, recruited for, explored, fought, searched and returned from
+  - ✓ goes down six floors or more on every kind and seed, each reached from the way in, two floors drawn per seed
+  - ✓ keeps on every floor below the makers' a warden on a hoard, a riddle, a forewarned trap, a camp and a lead
+  - ✓ is more dangerous floor by floor below the makers', each warden a level stronger than the one above
+  - ✓ is the same by the same key, and leaves the makers' levels as they were
   - ✓ rolls what newcomers carry on Deem by their kind and depth, more deeper
   - ✓ sends one band after another into the room emptied, each leaving what it carried where it fell
   - ✓ moves in where the dwellers were put to flight, as where they died, and so lets them lose heart

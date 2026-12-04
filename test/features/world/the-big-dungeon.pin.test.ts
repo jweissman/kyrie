@@ -7,7 +7,8 @@ import { DeepPurposes } from '../../../src/world/deep/deep-purposes';
 // The Big Dungeon (the owner's play of 5 December: "There's not a clear 'dungeon' location that's obviously trouble,
 // [with] 6+ floors of combat and caches and puzzles and traps"). The first deep goes down six floors or more: the
 // makers' levels, the old dark, and two floors of the deep drawn per world from below.json's repertoire. A walk down
-// its ways over a pool of eight seeds on every kind of deep (properties, never one world pinned): every floor is reached from the way in; every floor below the makers' holds
+// its ways over a pool of eight seeds on every kind of deep (properties, never one world pinned): every floor is
+// reached from the way in; every floor below the makers' holds
 // its warden on a hoard rolled on Deem, a riddle casket, a trap forewarned by its sign, a camp no band keeps with a
 // climb back up to the way in, and at its way down a lead heard once its warden is fallen; danger rises floor by floor.
 // The census below is held only to rise. No world is started: the site's generator alone, by its key.
