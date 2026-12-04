@@ -57,6 +57,8 @@ export interface PageRow {
   // How it is taken (Press, OR-1975): held where it cannot be undone (a new life at once, over a game kept here).
   press?: Press;
 }
+// The pages the crystal ball is opened from (OpeningPages.ball's Back).
+export type BallFrom = 'game' | 'options';
 export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting' | 'book' | 'game' | 'ball';
 export interface EnginePage {
   id: PageId; ask: string; chosen: string; rows: PageRow[]; hints: PageHints;
@@ -174,14 +176,19 @@ export class OpeningPages {
     say: 'What a bug report needs: the build, the world and its seed, the life, the last acts.' };
   // Its page: the report (CrystalBall.report) under its question, copied as one block of text, the game's record saved
   // for the replay tools where a game is in play, and back to where it was opened from. Nothing leaves the client.
-  static ball(report: string[], playing: boolean, done?: 'copy' | 'record'): EnginePage {
+  // Back is the engine's record of the page the ball was opened from (from: Options or the game's page), never a page
+  // assumed (the owner's play, 5 December, OR-7620: Options' hammer, then the ball, then Back had opened the game's
+  // page, never seen from the title).
+  static ball(report: string[], playing: boolean, done?: 'copy' | 'record', from: BallFrom = 'game'): EnginePage {
     return { id: 'ball', ask: 'The crystal ball', chosen: 'copy', hints: { backdrop: 'dark' }, report,
       ...done ? { line: done === 'copy' ? 'The report is copied.' : 'The game\'s record is saved.' } : {}, rows: [
       { id: 'copy', label: 'Copy the report', act: { kind: 'copy' }, say: 'The report, as one block of text.' },
       ...playing ? [{ id: 'record', label: 'Save the game\'s record', act: { kind: 'record' } as const,
         say: 'The transcript the replay tools read, to play this turn again.' }] : [],
-      { id: 'back', label: 'Back', glyph: 'back', act: { kind: 'game' } }] };
+      { id: 'back', label: 'Back', glyph: 'back', act: OpeningPages.backTo(from) }] };
   }
+  // The act that goes back to the page the ball was opened from.
+  static backTo(from: BallFrom): PageAct { return from === 'options' ? { kind: 'options' } : { kind: 'game' }; }
   // The quiet way to the game's page, always in view in play (OR-4480): the engine's row, drawn apart from the page's
   // rows in a corner of the frame and never one of the four.
   static readonly mark: PageRow = { id: 'game', label: 'Game', said: 'The game: Continue, Options, A new life, Save and quit',
