@@ -94,6 +94,7 @@
   "cycles.src/world/renewal.ts -> src/campaign/overlay-bundle-source": {"direction":"min","value":1},
   "cycles.src/world/world-assembler.ts -> src/campaign/overlay-bundle-source": {"direction":"min","value":1},
   "cycles.src/world/world-audit.ts -> src/campaign/engine-writes": {"direction":"min","value":1},
+  "frame-census": {"direction":"min","value":13},
   "layers.src/ability-use.ts -> src/canon/canon": {"direction":"min","value":1},
   "layers.src/campaign/cast.ts -> src/canon/canon": {"direction":"min","value":1},
   "layers.src/campaign/company-choices.ts -> src/canon/canon": {"direction":"min","value":1},

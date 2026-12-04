@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { Specimens } from '../../web/lookbook/specimens';
+import { Ratchets } from '../../scripts/ratchet-ledger';
 
 // What does not go through the one frame (OR-543, the lookbook's census; AGENTS.md: "every screen is an engine page",
 // drawn "in one fixed, simple frame"): every page the clients draw that PageFrame.View (web/reader/page-frame.tsx) does
@@ -65,14 +66,15 @@ export class FrameCensus {
     return readdirSync(join(FrameCensus.root, dir), { withFileTypes: true }).flatMap(e => e.isDirectory()
       ? FrameCensus.files(`${dir}/${e.name}`) : e.name.endsWith('.tsx') ? [`${dir}/${e.name}`] : []).sort();
   }
-  static kept(): { count: number; divergences: Divergence[] } {
-    return JSON.parse(readFileSync(join(FrameCensus.root, FrameCensus.file), 'utf8')) as { count: number;
-      divergences: Divergence[] };
+  static kept(): { count: number } {
+    const entry = Ratchets.read(join(FrameCensus.root, 'ratchets.json'))['frame-census'];
+    if (!entry || entry.direction !== 'min') { throw new Error('Missing frame-census ratchet'); }
+    return { count: entry.value };
   }
   static text(): string {
     const divergences = FrameCensus.divergences();
     return `${JSON.stringify({ about: 'What does not go through the one frame (src/cli/frame-census.ts): written by '
-      + '`bin/kyrie lookbook`; its count only falls (test/small/lookbook).', count: divergences.length, divergences },
+      + '`bin/kyrie lookbook`; its count only falls (test/small/lookbook).', count: this.kept().count, divergences },
     null, 1)}\n`;
   }
 }

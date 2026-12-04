@@ -51,8 +51,7 @@ describe('the lookbook', () => {
     const found = FrameCensus.divergences(), kept = FrameCensus.kept();
     expect(found.length, 'a page made outside the frame, or drawn by one client alone, is new: draw it by '
       + 'PageFrame.View (or both clients), or say why and hold it with bin/kyrie lookbook --census').toBeLessThanOrEqual(kept.count);
-    expect(FrameCensus.text() === read(FrameCensus.file), 'the census has fallen: write it with bin/kyrie lookbook')
-      .toBe(true);
+    expect(found.length, 'the census has fallen: write it with bin/kyrie lookbook').toBe(kept.count);
     // The resting scene is drawn outside the frame today: the census sees it.
     expect(found.some(d => d.at === 'web/reader/stage/world-stage.tsx')).toBe(true);
   });

@@ -17,8 +17,8 @@ export class Ratchets {
     return Object.fromEntries(Object.entries(this.read('ratchets.json')).filter(([key]) => key.startsWith(`${prefix}.`))
       .map(([key, entry]) => [key.slice(prefix.length + 1), entry.value]));
   }
-  static update(measurements: RatchetLedger): void {
-    const file = 'ratchets.json', kept = this.read(file);
+  static update(measurements: RatchetLedger, file = 'ratchets.json'): void {
+    const kept = this.read(file);
     this.write(file, RatchetMerge.merge(kept, kept, { ...kept, ...measurements }));
   }
   static falling(prefix: string, counts: Record<string, number>): RatchetLedger {
