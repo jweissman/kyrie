@@ -4153,7 +4153,7 @@ The worlds that ship with the game.
 - Regions and sites: muster
 - Kits placed: —
 
-> Thirty miles of road the Aeneans built in a season and the mountains have taken back in eleven hundred years: bridges down, galleries fallen, mansios roofless. At its far end, they say, someone still lights the lamps. Choose three companions, and decide what to carry.
+> Thirty miles of road the Aeneans built in a season and the mountains have taken back in eleven hundred years: bridges down, galleries fallen, mansios roofless. At its far end, they say, someone still lights the lamps. You come with one companion; who else comes is met on the road. Decide what to carry.
 
 ### When the Moths Are Late
 
@@ -4243,7 +4243,7 @@ The worlds that ship with the game.
 - Regions and sites: sallowfield
 - Kits placed: —
 
-> The coach has cracked its axle at a ford, and the smith says three days. A company of unpaid soldiers has been seen on the east road. Choose three companions, and decide what a stranded passenger owes a village.
+> The coach has cracked its axle at a ford, and the smith says three days. A company of unpaid soldiers has been seen on the east road. You come with one companion; who else comes is met on the road. Decide what a stranded passenger owes a village.
 
 ### The Looking-Water
 
