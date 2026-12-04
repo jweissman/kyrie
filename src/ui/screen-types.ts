@@ -386,6 +386,8 @@ export interface CombatScreen {
   layout?: 'field';
   // The round the fight is in: each begins with everyone's order drawn again.
   round: number;
+  // The fight's head as every client names it: its emblem (a sword) and the round in words (RoundsTold.head).
+  head?: { emblem: string; title: string };
   // That the company's blows barely bite its foes, by the third round, in words (see FightTurn): the way out offered
   // beside the blow.
   grind?: string;

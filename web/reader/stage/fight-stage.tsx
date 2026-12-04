@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import type { Choice } from '../../../src/ui/choice-list';
-import type { CombatantRow } from '../../../src/ui/screen-types';
+import type { CombatantRow, CombatScreen } from '../../../src/ui/screen-types';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
@@ -12,6 +12,7 @@ import { FightMoves, type Aiming } from './fight-moves';
 import { Act } from './act';
 import { ChoiceRow } from './choice-row';
 import { RoundsTold } from '../../../src/ui/rounds-told';
+import { Glyphs } from '../creation/glyphs';
 
 // A fight. The company on one side and what it fights on the other, each with how hurt they are, what they are under
 // and (for a foe) what it means to do; between them what has just happened, large, the latest last, the blows just
@@ -76,7 +77,7 @@ export class FightStage {
     // the telling one log, no queue; a heavy blow taken shakes the field once (keyed by the blow, as the Spectrum's).
     const asField = combat.layout === 'field', shake = asField ? FightStage.shaken(combat) : undefined;
     return (
-      <PageFrame.View kind="fight" className={`fight${aiming ? ' aiming' : ''}${combat.stage ? ` ${combat.stage}` : ''}${asField ? ' layout-field' : ''}`} header={<p className="status"><span>A fight</span><span>Round {Math.max(1, combat.round)}</span>
+      <PageFrame.View kind="fight" className={`fight${aiming ? ' aiming' : ''}${combat.stage ? ` ${combat.stage}` : ''}${asField ? ' layout-field' : ''}`} header={<p className="status"><FightStage.Head combat={combat} />
           <span data-id="place">{Typography.curl(frame.screen.place.name)}</span>
           {asField && <FightStage.Company allies={combat.allies} />}
           {/* Said once: in the beat where it is told whole at the start, not again in the head. */}
@@ -246,6 +247,15 @@ export class FightStage {
   // A foe by how it looks, never its hit points (the owner, 7 November: what one can see, not what one counts): its
   // hurt in words and a bar of four bands; in the dark only whether it stands.
   // Aimed at, the card is the choice: lit, with how likely it is, chosen by clicking it (see FightMoves).
+  // The fight's head as the engine names it (CombatScreen.head): a sword and the round in words, "Round one" (the
+  // owner's play, 4 December: "A Fight" beside an inscrutable red square). Neutral ink: the Atlas's colours are its
+  // rows' indicators alone.
+  static Head({ combat }: { combat: CombatScreen }) {
+    const head = combat.head;
+    if (!head) { return null; }
+    return <span className="fight-head" data-region="round">
+      <Glyphs.View id={head.emblem} className="head-glyph" />{head.title}</span>;
+  }
   static Card({ fighter: f, took, foe, dark, app, target }: { fighter: CombatantRow; took: number; foe?: boolean;
     dark?: boolean; app?: ReaderApp; target?: Choice }) {
     const hurt = foe && dark ? (f.hp > 0 ? 'standing' : 'down') : Words.hurt(f.hp, f.maxHp);

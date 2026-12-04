@@ -21,6 +21,7 @@ import { Positions } from '../rules/positions';
 import { DangerSense } from '../presentation/danger-sense';
 import { FoeLore } from './foe-lore';
 import { BandNames } from '../narrative/band-names';
+import { RoundsTold } from './rounds-told';
 import { ItemCatalog } from '../item-catalog';
 import type { CombatantRow, CombatScreen } from './screen-types';
 import { PresentationResources, type Face } from '../ports/presentation-resources';
@@ -81,6 +82,7 @@ export class CombatModel {
         .map(id => ({ name: ConditionSense.name(id), text: ConditionSense.exact(id)!.description })),
       log: battle.events.map(e => this.line(e, state)).filter(line => !!line).slice(-40),
       round: battle.events.filter(e => e.type === 'initiative').length,
+      head: RoundsTold.head(battle.events.filter(e => e.type === 'initiative').length),
       exchanges: CombatTelling.exchanges(battle.events, state, said).map((t, n) => ({ n, ...t,
         ...t.struck ? { struck: this.struck(t.struck, state) } : {} })),
     };
