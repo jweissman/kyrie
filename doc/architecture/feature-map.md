@@ -5,13 +5,13 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 322 capabilities, 156 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 654 pins (621 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1166 live rows, 370 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 155 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 641 pins (608 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1150 live rows, 373 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
 ### Scenes and their acts
 
-- **Acts offered in a scene** · represented · 14 met · 4 wanted · 3 defects
+- **Acts offered in a scene** · represented · 14 met · 4 wanted · 4 defects
   - requirement OR-1102 P2: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target>…
   - requirement OR-2966 P2: In someone's own store or house, they are among the four: standing in Cedric's store (s0) the four…
   - requirement OR-5446 P2: The aim to take up gives its place when passed over turn after turn: "Ask Finnan" stood first in…
@@ -125,7 +125,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Conflict
 
-- **Engagements and warnings** · represented · 13 met · 8 wanted · 12 defects
+- **Engagements and warnings** · represented · 13 met · 8 wanted · 13 defects
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -142,7 +142,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
   - requirement OR-7340 P1: Fleeing made much better: a flight is played, not rolled once: who runs first, what is dropped,…
-- **Fights that cost** · represented · 31 met · 28 wanted · 25 defects
+- **Fights that cost** · represented · 31 met · 27 wanted · 25 defects
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
@@ -191,7 +191,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-6305 P2: The yard's reading (Yard.read, Sparring.words) asked in play, once fights run fast enough (the…
   - direction OR-6303 P2: The yard's ladder is a parameter (Yard.read's ladder: a named run of seeded fights); a constrained…
   - direction OR-7114 P2: To settle whether a1's long swarm fights are the dice or a defect. The world gate's delver (a lone…
-  - requirement OR-7522 P2: The owner's fourth encounter (4 December): a spell has animated every book in the region's city's…
 - **Spellcasting** · represented · 6 met · 16 wanted · 7 defects
   - ✓ the foretellings, Divine Power and Chant are executable; focus keeps all it does but the slots
   - ✓ a diviner begins knowing Minor Foretelling
@@ -264,7 +263,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Undertakings
 
-- **Aims and the gold thread** · represented · 41 met · 11 wanted · 27 defects
+- **Aims and the gold thread** · represented · 37 met · 11 wanted · 27 defects
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -276,8 +275,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ leads further in by gold where nothing within is known to hold what the aim waits on
   - ✓ leads the jar of day from the shrine to the fallen stones by gold, at every place on the way
   - ✓ leads one alone from the shrine to the stair and to Alma by gold, and she goes along
-  - ✓ leads one alone back to Alma by gold where nothing more of the deep is open to her
-  - ✓ leads the close look at the carved wall on the way to the choir, never the risk
   - ✓ goes on from the counter, by Back, to paying the debt
   - ✓ leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
   - ✓ is copied at the stair where it is read, and not offered further in
@@ -447,7 +444,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-4500 P3: Aphrodite's first price (no one joins while a companion travels with the company:…
   - direction OR-4501 P3: The five black cards' prices and gifts drawn from a few hooks, so that three repeat: Aphrodite's…
   - requirement OR-4502 P3: Aphrodite's and Winter's daily prices (a ration spoiled, none joining) are asked each day over the…
-- **Lodging and rest** · represented · 6 met · 2 wanted · 4 defects
+- **Lodging and rest** · represented · 6 met · 2 wanted · 5 defects
   - ✓ is rented, keeps what is left in its chest two days, greets the company back, and gives the room's night
   - ✓ has the answer to a letter home sent up to the room's pillow
   - ✓ keeps what is in the chest through a save and resume
@@ -559,7 +556,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Settlements
 
-- **Towns and their frames** · represented · 7 met · 4 wanted · 1 defects
+- **Towns and their frames** · represented · 7 met · 3 wanted · 1 defects
   - ✓ under the churchyard, the sexton's selling and the bone-pickers, laid by putting back what was taken
   - ✓ talks at the inn of the sexton found out, once the bone-pickers are laid by what he gave back
   - ✓ in the quarry, the she-bear's den and her wolves, a real fight, and the house pays
@@ -570,19 +567,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-370 P1: The first town's jobs handed out, not uncovered: the owner, 24 November, "initial quests folded…
   - requirement OR-645 P2: The forest worlds the repository's specs walk by name keep the generated first town (declared in…
   - direction MT-22 P3: An office nobody holds, and institutions beyond one office (split from MT-10): a town with no…
-  - requirement OR-7523 P3: The owner's fifth encounter (4 December): an evil librarian has hidden five books that drive their…
 - **Townsfolk with lives** · represented · 1 met · 0 wanted · 0 defects
   - ✓ have moved on by the days, keep their hours, and greet the company by what it did with them
 - **A town's own goings-on** · represented · 1 met · 0 wanted · 0 defects
   - ✓ is seen at three stages on three returns to Wrackham, and remembers the word carried over the wall
-- **Rare happenings in a settled place** · represented · 6 met · 1 wanted · 0 defects
-  - ✓ comes on its day, is asked into, read as true, and turns him to a wolf when the moon rises uncured
-  - ✓ is cured before the moon for ten coin, and the moon passes with the watchman at his post
-  - ✓ when he lies, the rumour and a careful look tell so, and the lie exposed is paid for
-  - ✓ swaps a body for a day, held as world facts, and an unpaid debt closes the house
-  - ✓ a look at the break shows it was filed, and the debt is called off
-  - ✓ draws by place and day, the same each time, and draws nothing unwritten
-  - requirement OR-7525 P2: The watchman's bite or the broken pendant met in a generated country by a seeded walk that goes to…
 - **Threads tying a town to its country** · represented · 1 met · 0 wanted · 0 defects
   - ✓ names the hobs and Holyking in the word of the bell, and Holyking holds the hobs and the bell
 - **Settlements by terrain and scale** · represented · 1 met · 1 wanted · 1 defects
@@ -592,7 +580,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Institutions
 
-- **Religion and devotion** · represented · 7 met · 8 wanted · 0 defects
+- **Religion and devotion** · represented · 7 met · 7 wanted · 0 defects
   - direction WB-04 P3: The ten-year present history: countries affecting one another (rivalry, migration, trade, war,…
   - requirement OR-2523 P2: The coin of an offering at an altar (devotion's make_offering) goes to the shrine it is left at,…
   - direction OR-7425 P2: The world holds several pantheons, each the faith of the peoples whose culture it is: a Greek one,…
@@ -600,7 +588,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-7427 P2: Fervor as a measure of a place's people, raised by a feast, an observance, a miracle seen or a…
   - direction OR-7428 P3: Rapture as a rare, singular experience (a vision at a holy place, an oracle answering, the god's…
   - requirement OR-7429 P2: The owner's portraits (assets/portraits, 1,322) used beyond people met. Gods and heroes each have…
-  - requirement OR-7435 P3: faith.json's shrineForm, shrineLook, shrineSeat, shrinePractice, shrineHistory and localCult are…
 - **Learning: colleges, libraries, scholars** · no representative · 0 met · 2 wanted · 0 defects
   - direction OR-366 P3: Learning: colleges, libraries and scholars as institutions a company can use (study, a book to…
   - direction OR-4007 P3: Philosophical schools that argue in good faith, teach by dialectic (for a fee, improving speech…
@@ -789,18 +776,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Clues that join places and sources** · represented · 1 met · 1 wanted · 0 defects
   - direction OR-7205 P2: Gather your thoughts as the protagonist's intellectual life: clues that unlock questions and…
 - **Deep places with dwellers, change, renewal and repeated expeditions** · represented · 1 met · 0 wanted · 1 defects
-- **Preparation, light, supplies, wounds and retreat in how exploring goes** · represented · 2 met · 5 wanted · 2 defects
+- **Preparation, light, supplies, wounds and retreat in how exploring goes** · represented · 1 met · 2 wanted · 2 defects
   - ✓ holds the debt and half again on each of the page's seeds, and less than half the second level
-  - ✓ sets a commoner out with nothing at level 0 or 1
-  - ✓ charts a hero five coin, and keeps today's start the origin's until the hero's own comes (OR-7518)
-  - ✓ sets an aristocrat out with ten thousand
-  - ✓ counts no purse for a prince: the world holds more than anything costs, said as uncounted
-  - ✓ rises by level as the Dungeon Master's Guide's starting wealth does
   - requirement OR-7390 P1: A second expedition into the halls brings home more than it cost, as every calling: the world…
-  - direction OR-7516 P2: The prince's purse is not counted (OR-7451); its constraints are inter-kingdom (the owner, 4…
-  - requirement OR-7436 P2: innStock is a template now (rations' price and count by the settlement's size, as the table had…
-  - requirement OR-7517 P2: The aristocrat now sets out with 10,000 coin (OR-7451), and the house's creditor still calls for…
-  - requirement OR-7518 P1: The chart's hero row (5 coin at level 0–1, OR-7451) for the default start, with the first town's…
+  - requirement OR-7451 P1: Starting wealth by standing and level, on one chart (the owner's play, 4 December: "you need a…
 - **New instruments and skills that make known places new** · no representative · 0 met · 0 wanted · 0 defects
 - **Rare ways into older, deeper or other-worldly places** · no representative · 0 met · 0 wanted · 0 defects
 
@@ -931,8 +910,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-4017 P3: Remains as entities (the owner, 19 November: "there needs to be a clear corpse entity if you're…
   - direction OR-7343 P2: There is always a way, even if very difficult: a wipe from the fiction (a trap, a curse, a fall, a…
 - **Healing and change that keep their history** · no representative · 0 met · 0 wanted · 0 defects
-- **Other bodies and changed forms acting in the world as they are able** · no representative · 0 met · 1 wanted · 0 defects
-  - requirement OR-7524 P3: The broken pendant (the owner's sixth encounter, 4 December; data/generation/town/afoot.kyrt)…
+- **Other bodies and changed forms acting in the world as they are able** · no representative · 0 met · 0 wanted · 0 defects
 
 ### Perception, evidence and knowledge
 
@@ -957,12 +935,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 ### People's motives, memory and bonds
 
 - **People with lasting interests, commitments, fears, desires and priorities** · no representative · 0 met · 0 wanted · 0 defects
-- **Temperament in how a person acts and speaks, never in what an act means** · represented · 4 met · 5 wanted · 0 defects
+- **Temperament in how a person acts and speaks, never in what an act means** · represented · 4 met · 4 wanted · 0 defects
   - direction OR-2524 P3: Natures, roles and graded features for every person a world draws (beyond the first town's three),…
   - requirement OR-7330 P2: The persona core's graded words as checks in a scene script: 27 attributes in four dimensions…
   - requirement OR-7331 P2: The big six a projection of the persona core, not numbers of their own: each of three terms, each…
   - direction OR-7347 P2: The persona's graded words as a whole design system for the conversation side's skill checks and…
-  - requirement OR-7437 P2: Two person models: Deem's `person` and `persona` (26 graded attributes, 104 words, drawn only by…
 - **Mood and the moment apart from settled disposition** · no representative · 0 met · 0 wanted · 0 defects
 - **People who remember what was done to them and with them** · represented · 4 met · 0 wanted · 0 defects
 - **Trust, affection, rivalry, loyalty, resentment and fear grown by experience** · no representative · 0 met · 0 wanted · 0 defects
@@ -1035,8 +1012,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Commerce, property and livelihoods
 
-- **Things with keepers, owners and rival claims** · represented · 1 met · 1 wanted · 0 defects
-  - requirement OR-7521 P3: The owner's second encounter (4 December): a troupe of gnome inventors took over an abandoned pier…
+- **Things with keepers, owners and rival claims** · represented · 1 met · 0 wanted · 0 defects
 - **Buying, selling, giving, lending, renting and stealing as different changes of right** · no representative · 0 met · 0 wanted · 0 defects
 - **Prices that move with supply, demand, scarcity, quality and circumstance** · represented · 1 met · 0 wanted · 0 defects
 - **Traders with real stock, means, tastes and ways to restock** · represented · 1 met · 0 wanted · 0 defects
@@ -1072,8 +1048,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Witnesses who remember faces, names and what happened, imperfectly** · no representative · 0 met · 0 wanted · 0 defects
 - **Suspicion leading to searches, investigations, accusations, bounties, arrests and trials** · no representative · 0 met · 0 wanted · 0 defects
 - **Justice with degrees of authority, evidence, duty and punishment** · no representative · 0 met · 0 wanted · 0 defects
-- **Officials, rivals, criminals and ordinary folk each with their own ends** · no representative · 0 met · 1 wanted · 0 defects
-  - requirement OR-7520 P3: The owner's first encounter (4 December): a bounty hunter comes to the region's city for an elf of…
+- **Officials, rivals, criminals and ordinary folk each with their own ends** · no representative · 0 met · 0 wanted · 0 defects
 - **Towns and bodies in alliance, rivalry, tribute and claims to land** · no representative · 0 met · 1 wanted · 0 defects
   - direction OR-3991 P3: Strategy: the same world and action system supports every standing; a substantial overstory (the…
 - **Raids, sieges, defence, occupation, parley and surrender between groups** · represented · 1 met · 0 wanted · 0 defects
@@ -1570,7 +1545,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Pictures
 
-- **Paintings and portraits** · represented · 14 met · 20 wanted · 8 defects
+- **Paintings and portraits** · represented · 14 met · 19 wanted · 8 defects
   - ✓ is the same for the same name, whatever the order of the paintings, and spread among them
   - ✓ keeps everyone's portrait when one is painted later, but whoever it is drawn for
   - ✓ sets out in the face creation showed
@@ -1598,7 +1573,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-4020 P3: Paintings the first hour lacks (toll-house hall and counting-house, a warehouse, a muck pit, cave…
   - requirement OR-4511 P2: A census of painted subjects against what each place is, in every country (OA-14's remainder,…
   - requirement OR-1094 P2: Portraits whose calling the world never uses: paintings of professions no person of any setting…
-  - requirement OR-7510 P1: The item art freed from its warm parchment ground: each plate of arms, armour, gear, consumables,…
   - requirement OR-1095 P2: Which portraits compose well (a clear subject on a dark field): a first measure finds 115 of the…
   - requirement OR-1096 P3: A commission list of callings the corpus lacks, never of named people (the owner: portraits are…
   - direction OR-6083 P3: Glyphs for the major perks, and spells drawn by sub-school: every major perk a glyph unique among…
@@ -1654,7 +1628,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Kyr and Deem
 
-- **Authoring forms and their lint** · represented · 31 met · 49 wanted · 14 defects
+- **Authoring forms and their lint** · represented · 30 met · 50 wanted · 14 defects
   - requirement OR-1370 P1: A reference in the symbol table has only its containing declaration's position, not the…
   - requirement OR-1371 P1: The symbol table's reference walker does not yet inventory every name-bearing field or bind every…
   - requirement OR-700 P1: Kyr's compiler as binding authority: every declaration and reference has one identity, kind,…
@@ -1702,9 +1676,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-7213 P2: A measure indexed by a thing, or a sequence, in place of numbered declarations: authors write…
   - requirement OR-7446 P3: A Person cannot say its standing (commoner, aristocrat, prince), so a persona's `standing:` is…
   - requirement OR-7447 P2: The people with the most to say are still written across several files; each moved to a .persona…
+  - requirement OR-7448 P2: A scene script passes a place, relation or discovery that binds to nothing: of four names planted…
   - direction OR-7449 P2: A script's page does not say where play goes when it is done: `-> page`, `-> next`, `-> back` and…
   - direction OR-7450 P2: A script's phrases read words by pattern, not by the type of what fills them, so two phrases can…
-- **Generation and tables** · represented · 2 met · 45 wanted · 0 defects
+- **Generation and tables** · represented · 2 met · 39 wanted · 0 defects
   - direction AB-12 P2: A Deem template that invokes Kyr (a drawn fact selecting an authored section)
   - direction AU-04 P2: Kyr time and state forms: State … when / Retract; a die rolled once; Reset; named clocks and table…
   - direction AU-10 P2: Deem: module-local tables, weighted and conditional choice, generated families; draw order…
@@ -1744,12 +1719,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-6023 P3: The Kyr proposals of the Night of the Glassfall and A Whale on Skelder Moor: a room in a dangerous…
   - direction OR-7223 P3: The Kyr proposals of the adventures integrated on 2 December: a night staged from the company's…
   - direction OR-7480 P2: Names made one way, through the languages library, even the common tongue's: a region's affix and…
-  - requirement OR-7430 P2: A Deem template makes the objects it names, and a count of them is a field after the fact, never a…
-  - direction OR-7431 P2: Kyrie's generation as one tree of Deem templates, world → region (the reference loop's one hex) →…
-  - requirement OR-7433 P3: The `region` template draws a wonder no one reads (src/world/region-writer.ts:91 only types it)…
-  - direction OR-7434 P2: placeFeature, placeAffix, regionAffix, innAdjective, innObject and townsfolkName give a word and…
-  - requirement OR-7438 P3: Tables of one entry a group, or never rolled, moved out of Deem's setting into plain data:…
-  - requirement OR-7440 P2: `creature_name` draws from 43 forenames in 5 groups; AGENTS.md has names drawn by Markov chain in…
 
 ### Generation and coherent worlds
 
@@ -1777,7 +1746,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ keeps where the company stands, the hour and what it has done, across a save
   - requirement PR-02 P2: R6: durable command aliases and step-scoped digests for kept transcripts
   - direction OR-4005 P3: Saves carry the compiled module rather than chiefly state (Finding F: a 2.8 MB checkpoint, 1.6 MB…
-- **Start-up and loading** · represented · 10 met · 23 wanted · 9 defects
+- **Start-up and loading** · represented · 10 met · 21 wanted · 9 defects
   - ✓ keeps the game once, however many legs it goes
   - requirement OR-126 P1: The first fifteen seconds as four clicks in about 4 s: new game, accept the world, generate a…
   - requirement OR-137 P1: The start itself to about a second, and kept: restored across loads rather than drawn again (9-17…
@@ -1800,8 +1769,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-7495 P1: The 103 spec files on the push lane that still start a whole world (inner-loop-2026-12-04.md, its…
   - requirement OR-7496 P1: The nightly run writes the times of the specs it timed that have none (scripts/timings-from-ci.ts…
   - requirement OR-7494 P1: CI's wall time is creeping up again: find whether loading campaigns is quadratic somewhere, and…
-  - requirement OR-7432 P1: Of 8,144 entities the golden walk's start writes into the world (2,803 facts, 1,949 items, 1,126…
-  - requirement OR-7439 P3: The catalog's amounts are checked by Deem.parse uncached (src/rules/amounts.ts:17, 24;…
 - **Starts that agree: fresh, made ahead or resumed, on the same facts and rules** · represented · 1 met · 0 wanted · 0 defects
 - **State that does not fit refused or mended cleanly: an old save, a stale act, a mismatched module set** · represented · 5 met · 0 wanted · 0 defects
 
@@ -2042,7 +2009,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Wounds that take a limb or a power, not only a number (Bodies, health and death) · 0 wanted · 0 defects
 - Death that leaves a body, belongings, debts, grief and loose ends (Bodies, health and death) · 3 wanted · 0 defects
 - Healing and change that keep their history (Bodies, health and death) · 0 wanted · 0 defects
-- Other bodies and changed forms acting in the world as they are able (Bodies, health and death) · 1 wanted · 0 defects
+- Other bodies and changed forms acting in the world as they are able (Bodies, health and death) · 0 wanted · 0 defects
 - Senses with their reach, keenness and limits (Perception, evidence and knowledge) · 1 wanted · 0 defects
 - Knowing how a thing is known: seen, taught, remembered, told, inferred, read (Perception, evidence and knowledge) · 0 wanted · 0 defects
 - Knowledge passed by talk, letters, books, maps and instruments (Perception, evidence and knowledge) · 0 wanted · 0 defects
@@ -2114,7 +2081,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Witnesses who remember faces, names and what happened, imperfectly (Law, crime and politics) · 0 wanted · 0 defects
 - Suspicion leading to searches, investigations, accusations, bounties, arrests and trials (Law, crime and politics) · 0 wanted · 0 defects
 - Justice with degrees of authority, evidence, duty and punishment (Law, crime and politics) · 0 wanted · 0 defects
-- Officials, rivals, criminals and ordinary folk each with their own ends (Law, crime and politics) · 1 wanted · 0 defects
+- Officials, rivals, criminals and ordinary folk each with their own ends (Law, crime and politics) · 0 wanted · 0 defects
 - Towns and bodies in alliance, rivalry, tribute and claims to land (Law, crime and politics) · 1 wanted · 0 defects
 - Changes of rule that change the lives of those under it (Law, crime and politics) · 0 wanted · 0 defects
 - Magic learnt, inherited, granted, held in things or got by wonder (Religion, magic and transformation) · 0 wanted · 0 defects
@@ -2144,7 +2111,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds) · 0 wanted · 0 defects
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds) · 0 wanted · 0 defects
 
-### Capabilities neither built nor asked for (134)
+### Capabilities neither built nor asked for (136)
 
 - A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book)
 - Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book)
@@ -2197,6 +2164,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Fatigue, hunger, thirst, cold, sleep and exposure that matter without chores (Bodies, health and death)
 - Wounds that take a limb or a power, not only a number (Bodies, health and death)
 - Healing and change that keep their history (Bodies, health and death)
+- Other bodies and changed forms acting in the world as they are able (Bodies, health and death)
 - Knowing how a thing is known: seen, taught, remembered, told, inferred, read (Perception, evidence and knowledge)
 - Knowledge passed by talk, letters, books, maps and instruments (Perception, evidence and knowledge)
 - Knowledge that opens what could not be done before (Perception, evidence and knowledge)
@@ -2257,6 +2225,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Witnesses who remember faces, names and what happened, imperfectly (Law, crime and politics)
 - Suspicion leading to searches, investigations, accusations, bounties, arrests and trials (Law, crime and politics)
 - Justice with degrees of authority, evidence, duty and punishment (Law, crime and politics)
+- Officials, rivals, criminals and ordinary folk each with their own ends (Law, crime and politics)
 - Changes of rule that change the lives of those under it (Law, crime and politics)
 - Magic learnt, inherited, granted, held in things or got by wonder (Religion, magic and transformation)
 - Magic that changes things, bodies, minds, bonds and places (Religion, magic and transformation)
@@ -2281,7 +2250,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds)
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds)
 
-### Capabilities asked for that no scenario proves (32)
+### Capabilities asked for that no scenario proves (30)
 
 - **Charms with identities and properties of their own, fitted or not** (Character development, charms and the Book): 2 wanted, 0 defects
 - **Every power given traced to its source and its terms** (Character development, charms and the Book): 1 wanted, 0 defects
@@ -2297,7 +2266,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Ground that sets the pace: speed, sight, fatigue, burden and shelter** (Land, weather and the turning year): 1 wanted, 0 defects
 - **Near things simulated closely, far things advanced in aggregate** (Land, weather and the turning year): 1 wanted, 0 defects
 - **Death that leaves a body, belongings, debts, grief and loose ends** (Bodies, health and death): 3 wanted, 0 defects
-- **Other bodies and changed forms acting in the world as they are able** (Bodies, health and death): 1 wanted, 0 defects
 - **Senses with their reach, keenness and limits** (Perception, evidence and knowledge): 1 wanted, 0 defects
 - **Instruments that extend the senses and observe as they are made to** (Perception, evidence and knowledge): 2 wanted, 0 defects
 - **A page that shows only what the character may know, uncertainty included** (Perception, evidence and knowledge): 2 wanted, 0 defects
@@ -2309,7 +2277,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Many hands on work beyond one** (Work, production and logistics): 1 wanted, 0 defects
 - **Groups with identities, members, roles, means and purposes that outlast their people** (Households, companies and institutions): 1 wanted, 0 defects
 - **Status won or lost by birth, service, appointment, purchase, recognition or strife** (Law, crime and politics): 1 wanted, 0 defects
-- **Officials, rivals, criminals and ordinary folk each with their own ends** (Law, crime and politics): 1 wanted, 0 defects
 - **Towns and bodies in alliance, rivalry, tribute and claims to land** (Law, crime and politics): 1 wanted, 0 defects
 - **Situations of participants, circumstances, interests, tensions and ways on** (Situations, occasions and stories): 1 wanted, 0 defects
 - **Stories that keep their participants, stakes, pressures and continuations analysable** (Situations, occasions and stories): 1 wanted, 0 defects
