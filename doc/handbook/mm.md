@@ -1550,7 +1550,7 @@ Flee: Try to get away from the fight (1 in 2, then 3 in 4, then sure).
 - Type: beast (animal)
 - Hit points: d2 a level
 - Qualities: strength 4, dexterity 10, constitution 6, intelligence 3, wisdom 10, charisma 3
-- Attack: gnawing bite, 1d3 piercing
+- Attack: gnawing bite, 1d1 piercing
 - Hide: Fur Armor, armour 0
 - Temperament: wary
 - Found in: settlement, cave, river
