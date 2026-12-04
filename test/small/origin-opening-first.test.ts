@@ -1,3 +1,4 @@
+import { SettingPort } from '../../src/ports/setting-port';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -23,6 +24,7 @@ describe('the opening shown while the world is made', () => {
   });
   it('begins where the opening begins, its why, where that is known', () => {
     const lost = Origin.read('lost', { work: 'the barrow', where: 'the old woods', scene: 'The road comes out.' });
-    expect(lost?.beats[0]).toMatch(/^Her last letter is in your coat/);
+    // The setting's introduction first (5 December), then the origin's why.
+    expect(lost?.beats[SettingPort.introduction.length]).toMatch(/^Her last letter is in your coat/);
   });
 });

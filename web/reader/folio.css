@@ -188,7 +188,7 @@
   color: var(--dim); }
 :root [data-theme="folio"] .character .head-of .standing { margin: 4px 0 0; font: 500 var(--fs-body)/1.4 var(--do);
   color: var(--ink); }
-:root [data-theme="folio"] .character .head-of :is(.specialty, .born) { margin: 6px 0 0; max-width: 62ch;
+:root [data-theme="folio"] .character .head-of :is(.specialty, .born, .past) { margin: 6px 0 0; max-width: 62ch;
   font: 400 var(--fs-body)/1.45 var(--told); }
 :root [data-theme="folio"] .character .head-of .side { grid-area: side; display: grid; gap: 10px; align-self: center;
   min-width: 0; }
@@ -292,5 +292,5 @@
 [data-theme="folio"] .story h3 { font: 500 var(--fs-caption)/1.3 var(--do); letter-spacing: .2em; color: var(--dim); }
 [data-theme="folio"] .story p, [data-theme="folio"] .story .none { font: 400 var(--fs-body)/1.55 var(--told); }
 [data-theme="folio"] .story :is(.logged, .again) { font-size: var(--fs-caption); color: var(--dim); }
-[data-theme="folio"] :is(.story p, .note-facts p, .note-parts, .book-line, .book-sheet p, .born, .specialty, .read,
+[data-theme="folio"] :is(.story p, .note-facts p, .note-parts, .book-line, .book-sheet p, .born, .past, .specialty, .read,
   .company-goals li) { max-width: 66ch; }

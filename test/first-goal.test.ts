@@ -54,12 +54,13 @@ describe('the first goal of every reason for having come', () => {
 });
 
 describe('the three new origins', () => {
-  // Each begins on the way into the first town, where someone is met on the road, and its aim is the place it names.
+  // Each begins on the way into the first town, where someone is met on the road (in the place since 5 December, not
+  // set apart in the opening), and its aim is the place it names.
   it.each([['map', /dead man.s map marks/], ['lost', /Your sister went into/], ['courier', /Carry the sealed letter to/]])(
     '%s begins on the road in, with its aim', async (origin, said) => {
       const { frame } = await Begun.begin(origin as string);
       expect(frame.screen.place.id).toMatch(/_approach$/);
-      expect(frame.leaf.prologue?.meeting).toBeDefined();
+      expect(frame.screen.observed.some(o => o.id === 'origin__meeting')).toBe(true);
       expect(frame.screen.objectives[0]).toMatch(said as RegExp);
     }, 120000);
   it('a dead man\'s map is seen through by going there, searching, and taking what is under the door-stone',

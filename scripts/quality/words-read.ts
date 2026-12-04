@@ -39,7 +39,7 @@ export class WordsRead {
   // What the page tells of the move just made, as the terminal's scene says it: the opening's pages first, once.
   private static tell(r: Read, h: HonestPlayer, scene: TerminalScene, turned: Turned): string[] {
     const g = h.glanced, leaf = scene.leaf(h.s.campaign, g.screen, g.told), p = leaf.prologue;
-    const opening = p ? [...p.beats, ...p.meeting ? [p.meeting.text] : []] : [];
+    const opening = p ? [...p.beats, ...(p.moments ?? []).map(m => m.text)] : [];
     scene.lines(g.screen, leaf, turned);
     const lines = [...opening, ...scene.told.at(-1)!.lines].map(l => Typography.plain(l)).filter(l => l.trim());
     r.told.push(...lines);

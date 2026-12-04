@@ -22,7 +22,9 @@ export interface SettingTelegraphs {
   spells: { harm: Record<string, string>; school: Record<string, string>; tradition: Record<string, string> };
   type(raceId: string): string | undefined;
 }
-export interface SettingParts { reckoning: SettingReckoning; sky: SettingSky; telegraphs?: SettingTelegraphs }
+// introduction: the setting's few pages told before a new life's first place (data/imbar/introduction.json), if any.
+export interface SettingParts { reckoning: SettingReckoning; sky: SettingSky; telegraphs?: SettingTelegraphs;
+  introduction?: string[] }
 
 export class SettingPort {
   private static given?: SettingParts;
@@ -33,6 +35,8 @@ export class SettingPort {
   static get sky(): SettingSky { return this.parts().sky; }
   // A setting may give none: every foe's intent is then said plainly.
   static get telegraphs(): SettingTelegraphs | undefined { return this.given?.telegraphs; }
+  // A setting may tell none: the opening then begins with its origin.
+  static get introduction(): string[] { return this.given?.introduction ?? []; }
   private static parts(): SettingParts {
     if (!this.given) {
       throw new Error('The setting has given the runtime nothing yet: import src/canon/setting-install at the '

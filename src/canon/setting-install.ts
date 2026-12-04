@@ -1,5 +1,6 @@
 import reckoning from '../../data/imbar/calendar.json';
 import sky from '../../data/imbar/sky.json';
+import introduction from '../../data/imbar/introduction.json';
 import telegraphs from '../../data/catalog/telegraphs.json';
 import emblems from '../../data/paintings/emblems.json';
 import fit from '../../data/paintings/fit.json';
@@ -34,7 +35,7 @@ import { EffectsRead } from './effects-read';
 // for what loading it does, at each composition root and by bunfig.toml's preload.
 export class SettingInstall {
   static install(): void {
-    SettingPort.install({ reckoning, sky,
+    SettingPort.install({ reckoning, sky, introduction: introduction.pages,
       telegraphs: { ...telegraphs as unknown as SettingTelegraphs, type: SettingInstall.type } });
     PresentationResources.provide({
       atlas,

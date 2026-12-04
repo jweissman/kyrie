@@ -55,6 +55,9 @@ export interface CharacterSheet {
   // Who they are, in the four quarters of eco's graded words (see Persona), as the world holds them (core.kyr's
   // persona): a portrait in words, each word alone, never its figure beside it.
   persona?: PersonaQuarter[];
+  // The life's past as its forming settled it before the first place (data/origins/prologue.kyrt's formation), the
+  // protagonist's alone: once (the trade, said where the line under the name says the background) and the rest.
+  past?: { once?: string; lines: string[] };
 }
 export interface PersonaQuarter { id: Quarter; name: string; words: { id: string; word: string }[] }
 // One way to spend a level's development, with what it would change, worked out by doing it to a copy.
@@ -101,8 +104,18 @@ export class CharacterSheets {
       why: asleep ? `Not while ${c.name} sleeps` : 'Not just now' });
     const figures = Earned.of(world, campaign.playerActor).includes('the_figures');
     const persona = at.ref ? this.persona(campaign, at.ref) : undefined;
-    const sheet = this.shown(this.sheet(catalog, c), figures);
+    const shown = this.shown(this.sheet(catalog, c), figures), past = this.past(campaign, id);
+    const sheet = past ? { ...shown, past } : shown;
     return { sheet: persona ? { ...sheet, persona } : sheet, ...development ? { development } : {} };
+  }
+  // What the company knows of the protagonist's past, settled in the opening (formed_…): written to the world as facts,
+  // read back here. The trade's fact says "Once a …"; said as the line under the name says a background.
+  static past(campaign: Campaign, id: string): CharacterSheet['past'] {
+    const known = CompanySenses.past(campaign, id);
+    if (!known.length) { return undefined; }
+    const trade = known.find(t => /^Once an? /.test(t));
+    return { ...trade ? { once: trade.replace(/^Once an? /, '').replace(/\.$/, '') } : {},
+      lines: known.filter(t => t !== trade) };
   }
   // A member's persona as the world holds it (the company's own knowledge of itself: CompanySenses), quarter by
   // quarter, each word alone (never its figure, with or without the figures: doc/design/character-page.md); none

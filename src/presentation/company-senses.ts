@@ -78,6 +78,14 @@ export class CompanySenses {
     const w = campaign.world;
     return w.relates('kin') && w.test(ModuleWriter.call('kin', campaign.playerActor ?? 'party', who));
   }
+  // The protagonist's past as the company knows it, settled in the opening (formed_…, data/origins/prologue.kyrt's
+  // formation): each fact's words, for the first of the company alone.
+  static past(campaign: Campaign, member: string): string[] {
+    if (campaign.readout.creatures[0]?.id !== member) { return []; }
+    const who = campaign.playerActor ?? 'party', world = campaign.world;
+    return campaign.module.entities.filter(e => /(^|__)formed_/.test(e.id)
+      && world.test(ModuleWriter.call('knows', who, e.id))).map(e => e.name);
+  }
   static label(campaign: Campaign, who: string): string { return ObservationText.label(campaign.world, who); }
   // The one of the company, awake, who brings what a sight wants noticing (see Narrator.noticed): a companion and a
   // member, never a traveller of the country not yet joined.

@@ -6,6 +6,7 @@ import { LoadingPage } from '../web/reader/loading-page';
 import type { ReaderApp } from '../web/reader/reader-app';
 import type { Frame, Setting } from '../src/creation/protocol';
 import { Typography } from '../src/presentation/typography';
+import { SettingPort } from '../src/ports/setting-port';
 
 // The prologue as the loading screen (OR-23): while the world is made after Set out now, the page shows the opening's
 // first page, the chapter and why the company came, in the origin's own words read from its own module before any
@@ -17,7 +18,8 @@ describe('the opening while the world is made', () => {
     const setting = await host.handle({ kind: 'world', seed: 'iscoed' } as never) as Setting;
     const opening = setting.origins?.find(o => o.id === 'drove')?.opening;
     expect(opening?.title).toBe('Down the drove road');
-    expect(opening?.beats[0]).toBe("Eleven days you have walked Bran ap Ifor's drove down from the fells to sell. The last "
+    // The setting's introduction first (5 December), then the origin's own words.
+    expect(opening?.beats[SettingPort.introduction.length]).toBe("Eleven days you have walked Bran ap Ifor's drove down from the fells to sell. The last "
       + 'mile, in the dark, was the worst.');
     // Drawn while the world is made: that page, no steps of the engine's.
     const app = { state: { phase: 'loading', leaving: true, approach: 'plate', setting, origin: 'drove', stage: 'Setting out' },

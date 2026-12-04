@@ -91,7 +91,9 @@ export class SheetWalks {
   // OR-1975): the calling a mage's (the first spells' page then comes), the spells the page offers taken as they are,
   // the rest the first card shown; a people's page and a sign read on the way; the review before setting out.
   static async creation(run: SheetRun): Promise<void> {
-    const { page, driver } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: '?world=a1', reduced: run.reduced });
+    // Its opening told apart, as a player has it (?opening: automation otherwise goes straight to the place).
+    const { page, driver } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: '?world=a1&opening',
+      reduced: run.reduced });
     page.setDefaultTimeout(30000);
     const cam = SheetWalks.camera(run, page, 'make', driver);
     if (!await cam.step('first', 'Creation: its first page', () =>
@@ -109,11 +111,26 @@ export class SheetWalks {
       });
     }
     await cam.step('ready', 'Creation: the life made, ready to set out', () => page.waitForSelector('[data-option="set-out"]'));
-    await cam.step('opening', 'The first place, as the life just made', async () => {
-      await MonoDriver.enter(page, '[data-option="set-out"]');
-      await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
-    });
+    await MonoDriver.enter(page, '[data-option="set-out"]').catch(() => undefined);
+    await SheetWalks.opening(cam, page);
+    await cam.step('opening', 'The first place, as the life just made', () =>
+      page.waitForSelector('[data-mode="explore"]', { timeout: 120000 }));
     await page.close();
+  }
+  // Each page of the opening (the setting's introduction, the origin's beats, the moments of the life's forming and
+  // what came of each), shot as it stands and gone on from by its first row, until the first place.
+  private static async opening(cam: SheetCamera, page: Page): Promise<void> {
+    const at = '.prologue-page';
+    if (!await page.waitForSelector(at, { timeout: 120000 }).catch(() => undefined)) { return; }
+    for (let n = 0; n < 24 && !cam.broken && await page.locator(at).count(); n++) {
+      const beat = await page.getAttribute(at, 'data-beat') ?? String(n);
+      await page.waitForTimeout(1500);
+      await cam.shot(`opening-${String(n).padStart(2, '0')}-${beat}`, `The opening: page ${n + 1} (${beat})`);
+      const answer = page.locator(`${at} [data-action="answer"]`);
+      await (await answer.count() ? answer.first() : page.locator(`${at} .go-on:not([disabled])`).first())
+        .click({ timeout: 30000 }).catch(() => undefined);
+      await page.waitForTimeout(500);
+    }
   }
   // What a press reads before a hold takes it (OR-1975): a people's card turned to its page and the page turned on
   // (OR-1973, OR-1974), and a sign read in the sky (OR-1976); then let go, as a player goes back to the menu.

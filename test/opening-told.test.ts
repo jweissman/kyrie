@@ -39,7 +39,10 @@ describe('a new game\'s opening', () => {
   });
   it.each(Opened.origins)('of %s is its chapter and its own first lines, and the place opens on what is there',
     async origin => {
-      const frame = await Opened.begin(origin, true), told = frame.leaf.prologue!;
+      const frame = await Opened.begin(origin, true), opened = frame.leaf.prologue!;
+      // The setting's introduction first (5 December); then the origin's own.
+      const told = { ...opened, beats: opened.beats.slice(opened.setting ?? 0) };
+      expect(opened.setting).toBeGreaterThan(0);
       const title = (await Origins.load(NodeBundleSource.shared)).find(o => o.manifest.id === origin)!.manifest.title;
       // Its chapter heads the opening, and not the place again.
       expect([told.title, frame.leaf.heading]).toEqual([title, undefined]);

@@ -19,13 +19,15 @@ describe('the reference opening, over the hills', () => {
     const c = j.session.campaign, screen = ScreenModel.build(c);
     const opening = Prologue.of(c, screen, Prologue.title(c, screen))!;
     const glance = Narrator.leaf(c, screen, undefined, opening.opening).glance!;
-    const told = [...opening.told.beats, opening.told.meeting?.text ?? ''].map(t => Typography.plain(t));
+    const told = opening.told.beats.map(t => Typography.plain(t));
     const placed = [glance.sight?.text, glance.life?.text, glance.contents?.text].filter((t): t is string => !!t);
     expect(placed.filter(t => told.includes(Typography.plain(t)))).toEqual([]);
-    expect(glance.contents).toBeUndefined();
+    // Only what the road meeting brings (met in the place since 5 December, no longer set apart in the opening).
+    const road = /^origin__(cart|carter|poacher|pedlar|robbers)/;
+    expect((glance.contents?.subjects ?? []).filter(x => !road.test(x))).toEqual([]);
     // Why the house: the town has no inn; the opening names the house the aim names.
     const house = c.module.entities.find(e => e.id === 'region__s1_taproom')!.name;
-    expect(opening.told.beats[0]!.replace(/’/g, "'")).toContain(`has no inn. Work is heard of at ${house}`);
+    expect(opening.told.beats[opening.told.setting ?? 0]!.replace(/’/g, "'")).toContain(`has no inn. Work is heard of at ${house}`);
     expect(screen.objectives[0]).toContain(`Go to ${house}`);
     // Followed from the road, the gold is the way to the house.
     Undertakings.follow(c, 'origin__work');

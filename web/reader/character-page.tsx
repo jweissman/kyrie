@@ -39,11 +39,11 @@ export class CharacterPage {
           {m.likeness && <CharacterPage.Likeness frame={m.likeness} className="likeness" img="sat" />}
           <div className="who-is">
             <h2 className="who">{Typography.curl(m.name)}</h2>
-            <p className="line-of">{Words.upper(Words.article(m.line))}, level {m.level}{m.background
-              ? `, once ${Words.article(m.background.toLowerCase())}` : ''}</p>
+            <p className="line-of">{Words.upper(Words.article(m.line))}, level {m.level}{CharacterPage.once(m)}</p>
             <CharacterPage.Standing member={m} />
             {m.sheet?.specialty && <CharacterPage.Specialty who={m.name} specialty={m.sheet.specialty} />}
             {m.sheet?.born && <CharacterPage.Born born={m.sheet.born} />}
+            {!!m.sheet?.past?.lines.length && <p className="past">{Typography.curl(m.sheet.past.lines.join(' '))}</p>}
           </div>
           <div className="side">
             {members.length > 0 && <CharacterPage.Roster members={members} party={screen.party} here={m.id} draw={draw} />}
@@ -101,6 +101,11 @@ export class CharacterPage {
       ? 'prayers' : 'spells'} are of ${s.of}.`)}</p>;
   }
   // The sign they were born under and all its gifts: "Born under the Fox. Hard to pin: … Sly: …" (OR-117).
+  // What the life was before: the trade its forming settled, else the background chosen at creation.
+  static once(m: MemberRow): string {
+    const once = m.sheet?.past?.once ?? m.background?.toLowerCase();
+    return once ? `, once ${Words.article(once)}` : '';
+  }
   static Born({ born: b }: { born: NonNullable<CharacterSheet['born']> }) {
     return <p className="born"><b>Born under {b.sign.replace(/^The /, 'the ')}.</b> {Typography.curl(b.gifts.join(' '))}</p>;
   }

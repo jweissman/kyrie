@@ -1,4 +1,5 @@
 import { ModuleParser, type VocabularyContext } from 'kyr-lang';
+import { SettingPort } from '../ports/setting-port';
 
 // An origin's opening, as its own module tells it, before any world is read (OR-23: the prologue as the loading
 // screen): the chapter it names and its first beats, why the company came and how it came in, filled with the words
@@ -24,7 +25,9 @@ export class OriginOpenings {
     if (!why || OriginOpenings.unfilled(why.text)) { return undefined; }
     const way = said.find(o => o.id === this.arrival);
     // A word the world has yet to give (someone's name, read from it) is not said before it is: the pages stop there.
-    return { title, beats: [why.text, ...way && !OriginOpenings.unfilled(way.text) ? [way.text] : []] };
+    // The setting's introduction first, as the opening's pages tell it (Prologue.of).
+    return { title, beats: [...SettingPort.introduction, why.text,
+      ...way && !OriginOpenings.unfilled(way.text) ? [way.text] : []] };
   }
   static unfilled(text: string): boolean { return /\{\w+\}/.test(text); }
 }

@@ -129,8 +129,13 @@ export class Focusing {
     if (c.kind === 'place') { return { focus: focus.kind === 'opening' ? this.opened(focus) : this.place }; }
     // The opening's next page (OR-2412); with no opening told (a replay), nothing.
     if (c.kind === 'opening') {
-      return focus.kind === 'opening' && !focus.answered ? { focus: { ...focus, page: c.page } }
-        : { focus, ...at.conversation ? { conversation: at.conversation } : {} };
+      // A moment answered, on to the next (the page after it); else only while nothing is answered.
+      if (focus.kind === 'opening' && (!focus.answered || c.page > focus.page)) {
+        const on = { ...focus, page: c.page };
+        delete on.answered;
+        return { focus: on };
+      }
+      return { focus, ...at.conversation ? { conversation: at.conversation } : {} };
     }
     // A grave act chosen once: armed where the company is attending, nothing else changed.
     if (c.kind === 'arm') {

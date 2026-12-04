@@ -100,7 +100,7 @@ export class TerminalScene {
     if (!p) { return []; }
     const d = this.depth;
     return ['', TerminalColour.bold(TerminalColour.ink('ivory', p.title, d), d),
-      ...[...p.beats, ...p.meeting ? [p.meeting.text] : []].map(l => Typography.plain(l))];
+      ...[...p.beats, ...(p.moments ?? []).map(m => m.text)].map(l => Typography.plain(l))];
   }
   // The aim, said once for each change, never by comparing its words: when the glance says it (Glance.aim: on a first
   // arrival, where no act serves it, when it has changed), when the aim followed has changed (Follow this, or let go),

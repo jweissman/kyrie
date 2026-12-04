@@ -41,9 +41,8 @@ describe('a fight begun from the opening\'s meeting', () => {
     host.adopt(t.session);
     const stand = t.journey.find('Stand up to the robbers')!.command;
     // The opening at its meeting, as an origin's road tells it (Prologue): the answer is an act of the world.
-    t.session.open({ title: 'On the road', beats: [], on: Prologue.onward, meeting: { who: 't__robbers',
-      name: 'the two robbers', text: 'Two men are robbing a pedlar.', choices: [{ label: 'Stand up to the robbers',
-        command: stand }] } });
+    t.session.open({ title: 'On the road', beats: [], on: Prologue.onward, moments: [{ id: 't__robbers',
+      text: 'Two men are robbing a pedlar.', choices: [{ label: 'Stand up to the robbers', command: stand }] }] });
     expect(t.session.focus.kind).toBe('opening');
     t.journey.roll('fail');
     let settled = false;

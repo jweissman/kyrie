@@ -219,3 +219,79 @@
     On discuss { Retract hungry(actor). }
   }
   Observe pedlar_tells near pedlar when at(pedlar, {inn}) and wayIn(pack_shared) "The pedlar from the road is at a table by the door. He sees you come in, and says something to the people with him. They all turn and look at you.".
+--- formation
+  // What a new life settles of itself before its first place (the owner, 5 December: "single-shot interactions in
+  // the prologue ... explicitly designed to reveal things character creation didn't fix"). Written into every
+  // origin's module (OriginPrologue.formation), not drawn.
+  // A Kyr template (see src/world/kyr-template.ts), written into every origin's module (see Origins.write). Each moment
+  // is a `formation` entity (form_<moment>), the question its page asks, and the acts whose ids begin with its own
+  // (form_<moment>_…), its answers, in the order written (see Prologue.moments). Each answer writes the world a fact the
+  // company knows of itself (formed_…), which the character sheet reads back as the life's past (CharacterSheets.past),
+  // and some a little more (a sister's coin). Offered only in the first watch, taking no time, once each.
+  Kind formation. Relation formedTrade(group). Relation formedBond(group). Relation formedMark(group).
+  Entity form_trade: formation "Before the road, one trade fed you.".
+  Entity formed_levy: fact "Once a spearman in a lord's levy.".
+  Entity formed_ledger: fact "Once a clerk at a merchant's ledger.".
+  Entity formed_barge: fact "Once a hand on the river barges.".
+  Action form_trade_levy(actor: group) "A spear in a lord's levy" {
+    Requires company(actor) and not formedTrade(actor) and watch(clock) < 1.
+    Time 0.
+    On success { Assert formedTrade(actor). Assert knows(actor, formed_levy). }
+    Result "You held a spear for a lord whose face you never saw. Your feet still keep the pace.".
+  }
+  Action form_trade_ledger(actor: group) "A merchant's ledger" {
+    Requires company(actor) and not formedTrade(actor) and watch(clock) < 1.
+    Time 0.
+    On success { Assert formedTrade(actor). Assert knows(actor, formed_ledger). }
+    Result "You kept a merchant's ledger for six winters. You still add up a price before it is finished.".
+  }
+  Action form_trade_barge(actor: group) "Poling the river barges" {
+    Requires company(actor) and not formedTrade(actor) and watch(clock) < 1.
+    Time 0.
+    On success { Assert formedTrade(actor). Assert knows(actor, formed_barge). }
+    Result "You poled barges against the current from thaw to frost. Your shoulders remember it.".
+  }
+  Entity form_bond: formation "One name still pulls you back.".
+  Entity formed_sister: fact "You owe your sister the two coins that paid your way.".
+  Entity formed_owed: fact "A friend at home owes you money, and has not paid.".
+  Entity formed_clean: fact "You left home owing nobody.".
+  Action form_bond_sister(actor: group) "A sister's two coins" {
+    Requires company(actor) and not formedBond(actor) and watch(clock) < 1.
+    Time 0.
+    On success { Assert formedBond(actor). Assert knows(actor, formed_sister). Increase quantity(actor, gold) by 2. }
+    Result "Your sister pressed two coins into your hand at the gate. You mean to pay them back.".
+  }
+  Action form_bond_owed(actor: group) "A friend's unpaid debt" {
+    Requires company(actor) and not formedBond(actor) and watch(clock) < 1.
+    Time 0.
+    On success { Assert formedBond(actor). Assert knows(actor, formed_owed). }
+    Result "He swore he would pay you by harvest. That was two harvests ago.".
+  }
+  Action form_bond_clean(actor: group) "No one. You left clean" {
+    Requires company(actor) and not formedBond(actor) and watch(clock) < 1.
+    Time 0.
+    On success { Assert formedBond(actor). Assert knows(actor, formed_clean). }
+    Result "You settled every account before you left. Nothing calls you back.".
+  }
+  Entity form_mark: formation "Your body keeps one old lesson.".
+  Entity formed_burn: fact "A burn across your palm, from a forge you were too quick at.".
+  Entity formed_wall: fact "You sleep with your back to a wall.".
+  Entity formed_doors: fact "You count the doors of every room you enter.".
+  Action form_mark_burn(actor: group) "A burn across the palm" {
+    Requires company(actor) and not formedMark(actor) and watch(clock) < 1.
+    Time 0.
+    On success { Assert formedMark(actor). Assert knows(actor, formed_burn). }
+    Result "The skin is shiny and tight where the iron caught you. You reach for hot things slowly now.".
+  }
+  Action form_mark_wall(actor: group) "A wall at your back" {
+    Requires company(actor) and not formedMark(actor) and watch(clock) < 1.
+    Time 0.
+    On success { Assert formedMark(actor). Assert knows(actor, formed_wall). }
+    Result "You learnt it in a bad winter. You still wake if the wall is not there.".
+  }
+  Action form_mark_doors(actor: group) "Counting the doors" {
+    Requires company(actor) and not formedMark(actor) and watch(clock) < 1.
+    Time 0.
+    On success { Assert formedMark(actor). Assert knows(actor, formed_doors). }
+    Result "You count them without meaning to. A room with one door is a room you leave early.".
+  }

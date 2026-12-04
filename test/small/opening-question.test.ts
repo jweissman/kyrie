@@ -23,8 +23,8 @@ const opening = async (meeting: boolean) => {
   const t = await Tiny.start(yard, { horizon: [] });
   const answer = asked(t).resting!.choices.find(c => c.command && !Focusing.is(c.command))!;
   const told: Told = { title: 'Coming home', beats: ['The letter is in your coat.', 'The yard opens before you.'],
-    on: Prologue.onward, ...meeting ? { meeting: { who: 'ostler', name: 'the ostler', text: 'The ostler waves you over.',
-      choices: [{ label: answer.label, command: answer.command! }] } } : {} };
+    on: Prologue.onward, ...meeting ? { moments: [{ id: 'ostler', text: 'The ostler waves you over.',
+      choices: [{ label: answer.label, command: answer.command! }] }] } : {} };
   t.session.open(told);
   return { t, told, answer };
 };
@@ -46,13 +46,13 @@ describe('a new game\'s opening', () => {
     expect(q.focus.kind).toBe('place');
     expect(q.resting?.choices.length).toBeGreaterThan(0);
   });
-  it('asks whoever is met on the road, and then what came of the answer, the answer an act of the world', async () => {
-    const { t, answer } = await opening(true);
+  it('asks a moment of the opening, and then what came of the answer, the answer an act of the world', async () => {
+    const { t, told, answer } = await opening(true);
     await t.session.perform('focus:opening:1');
     expect(asked(t).opening?.page).toEqual({ kind: 'beat', at: 1, last: false });
     await t.session.perform('focus:opening:2');
     let q = asked(t);
-    expect(q.opening?.page).toEqual({ kind: 'meeting' });
+    expect(q.opening?.page).toEqual({ kind: 'meeting', moment: told.moments![0]! });
     expect(q.opening?.rows.map(r => r.command)).toEqual([answer.command]);
     await t.session.perform(answer.command!);
     q = asked(t);

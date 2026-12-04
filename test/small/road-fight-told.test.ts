@@ -42,9 +42,8 @@ const stood = async (opening: boolean) => {
   host.adopt(t.session);
   const stand = t.journey.find('Stand up to the robbers')!.command;
   if (opening) {
-    t.session.open({ title: 'On the road', beats: [], on: Prologue.onward, meeting: { who: 't__robbers',
-      name: 'the two robbers', text: 'Two men are robbing a pedlar.', choices: [{ label: 'Stand up to the robbers',
-        command: stand }] } });
+    t.session.open({ title: 'On the road', beats: [], on: Prologue.onward, moments: [{ id: 't__robbers',
+      text: 'Two men are robbing a pedlar.', choices: [{ label: 'Stand up to the robbers', command: stand }] }] });
   }
   t.journey.roll('fail');
   let settled = false;

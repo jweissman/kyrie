@@ -15,7 +15,7 @@ export class ZxOpening {
   static parts(app: ReaderApp): ZxParts {
     const s = app.state, { told, page, rows } = PrologueStage.asked(app)!, plate = Shell.plate(app);
     const picture = plate ? { picture: { src: Shell.url(plate) } } : {};
-    const on: ZxRow = { id: 'on', label: ZxPages.plain(told.on.label), go: () => page.kind === 'beat' && !page.last
+    const on: ZxRow = { id: 'on', label: ZxPages.plain(told.on.label), go: () => PrologueStage.onward(page)
       ? PrologueStage.next(app) : PrologueStage.done(app, true) };
     const base = { kind: 'page' as const, head: [ZxPages.plain(told.title)], back: () => PrologueStage.done(app) };
     if (page.kind === 'beat') {
@@ -24,7 +24,7 @@ export class ZxOpening {
     }
     if (page.kind === 'meeting') {
       // Narration, prose of what is perceived (OR-6401): the way in's painting, no likeness or name set over it.
-      const met = told.meeting!;
+      const met = page.moment;
       return { ...base, ...picture, id: 'opening:meeting', lines: [{ text: ZxPages.plain(met.text) }],
         rows: rows.map(c => ({ id: c.command!, label: ZxPages.plain(c.label), go: () => PrologueStage.answer(app, c) })) };
     }

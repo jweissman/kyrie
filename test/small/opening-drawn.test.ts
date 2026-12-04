@@ -64,7 +64,7 @@ describe('the opening, drawn', () => {
   // the inn, willing to come, only for one who got him out of the ditch), or what the company holds; and no two of
   // its answers change the same things.
   it('makes every answer of every meeting a choice that later play reads', () => {
-    const meetings = OriginPrologue.template.sections.filter(s => s.group !== 'base');
+    const meetings = OriginPrologue.template.sections.filter(s => s.group !== 'base' && s.group !== OriginPrologue.forming);
     expect(meetings.map(m => m.option).sort()).toEqual(['carter', 'pedlar', 'poacher']);
     for (const m of meetings) {
       const statements = m.lines.join('\n').split(/\n(?= {2}(?:Topic|Action|Rule|Observe|Person|Thing|Entity|Initially|\/\/) )/);

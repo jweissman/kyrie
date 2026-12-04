@@ -3,7 +3,7 @@ import type { ReaderApp } from '../reader-app';
 import { ChoiceRow } from './choice-row';
 import { PageFrame } from '../page-frame';
 import { PressGuard } from '../press-guard';
-import type { Meeting } from '../../../src/presentation/prologue';
+import type { Moment } from '../../../src/presentation/prologue';
 import type { OpeningAsked, OpeningPage } from '../../../src/frame/opening-question';
 import type { Choice } from '../../../src/presentation/choice-list';
 import { Focusing } from '../../../src/session/focus';
@@ -45,7 +45,7 @@ export class PrologueStage {
       header={page.kind !== 'after' && <p className="kicker chapter kind-opening" data-id="chapter">{Typography.curl(told.title)}</p>}
       narrative={page.kind === 'beat' ? <><p key={page.at} className="beat" data-id="beat" aria-live="polite">
         {told.beats[page.at]}</p></>
-        : page.kind === 'meeting' ? <PrologueStage.Met meeting={told.meeting!} /> : <PrologueStage.After app={app} />}
+        : page.kind === 'meeting' ? <PrologueStage.Met meeting={page.moment} /> : <PrologueStage.After app={app} />}
       menu={PrologueStage.menu(app, page)}
       over={credit && <p className="credit" aria-hidden="true">{credit}</p>} />;
   }
@@ -58,8 +58,8 @@ export class PrologueStage {
   private static menu(app: ReaderApp, page: OpeningPage): ReactNode {
     const asked = PrologueStage.asked(app)!, on = asked.rows[0]!;
     if (page.kind === 'meeting') { return <PrologueStage.Answers app={app} rows={asked.rows} />; }
-    if (page.kind === 'beat' && !page.last) {
-      return <PrologueStage.Continue key={`on${page.at}`} action="beat" label={on.label}
+    if (PrologueStage.onward(page)) {
+      return <PrologueStage.Continue key={page.kind === 'beat' ? `on${page.at}` : `after${page.next}`} action="beat" label={on.label}
         then={() => PrologueStage.next(app)} />;
     }
     return <PrologueStage.Continue action={on.id} label={on.label} waiting={!!app.state.pending}
@@ -89,9 +89,14 @@ export class PrologueStage {
     return performance.now() - PrologueStage.shown.at >= PrologueStage.held();
   }
   static page(app: ReaderApp): OpeningPage { return PrologueStage.asked(app)!.page; }
+  // Whether a page goes on to another of the opening's (a beat not the last, what came of a moment with another
+  // after it), not into the place.
+  static onward(page: OpeningPage): boolean {
+    return page.kind === 'beat' ? !page.last : page.kind === 'after' && page.next !== undefined;
+  }
   // What is going on with whoever is met, as narration: prose, no portrait or name set over it (OR-6401); the answers
   // under it, the keys' digits theirs, as in play.
-  private static Met({ meeting }: { meeting: Meeting }) {
+  private static Met({ meeting }: { meeting: Moment }) {
     return <p className="beat meeting" data-id="meeting" aria-live="polite">{meeting.text}</p>;
   }
   private static Answers({ app, rows }: { app: ReaderApp; rows: Choice[] }) {
@@ -149,7 +154,7 @@ export class PrologueStage {
       return;
     }
     PrologueStage.waited = false;
-    if (page?.kind === 'beat' && !page.last) {
+    if (page && PrologueStage.onward(page)) {
       app.setState({ beat: performance.now() });
       app.act(asked.rows[0]!.command!, asked.rows[0]!.label);
     } else { PrologueStage.done(app, true); }

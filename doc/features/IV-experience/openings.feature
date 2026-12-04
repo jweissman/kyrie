@@ -224,3 +224,27 @@ Feature: Openings
     Status: open (4 Dec)
     How: a direction; first proved as one opening of the reference game, the safehouse a place the world keeps
     When: M23, Game and World
+
+  Scenario: tells the setting first, then forms the life, each answer a fact the sheet reads
+    Spec: test/opening-formation.test.ts
+    In: the opening
+    Test: tells the setting first, then forms the life, each answer a fact the sheet reads
+
+  @OR-7570 @P2 @requirement
+  Scenario: One in-media-res arc as a life enters the country
+    Wanted: One origin's way in as a dramatic arc with beats (at least three, a turn, a consequence the world keeps),
+      never a single exchange (the owner, 5 December: "if we do want in media res incidents as you enter the country
+      … they need to be dramatic arcs with beats, not single-shot interactions"). The road meetings (wagoner, poacher's
+      boy, pedlar) are met in the first place since 5 December, no longer the opening's spine; they stay single-shot.
+    Status: open
+    How: an Occasion in one origin's module (the lost sister's, at the causeway) with three phases kept as facts, its
+      turn read by a later topic in the town; proved on a fragment.
+
+  @OR-7571 @P2 @requirement
+  Scenario: The life's forming answered by its calling and standing
+    Wanted: The forming's moments (data/origins/prologue.kyrt's formation: trade, bond, mark) offered by what the
+      life is: a scribe's trades are not a warrior's; a trade settled grants what it says (a skill, a tool), and the
+      bond is asked after by someone in the first town (the sister's coins, the friend's debt).
+    Status: open
+    How: Requires on the answers by calling and standing; a Topic in the reference town reading formed_sister and
+      formed_owed; a skill granted by the trade's fact.

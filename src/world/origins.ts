@@ -143,7 +143,7 @@ export class Origins {
     // once, however many ask for it.
     const more = at.opening ? StockOpenings.after(at.opening, o.manifest.id, values) : [];
     const lines = [...bound.imports.inn ? ['  Place inn "the inn" is room.'] : [], ...prologue?.lines ?? [], ...more,
-      ...surveyed];
+      ...surveyed, ...OriginPrologue.formation()];
     // A life begun elsewhere first knows nothing yet of what its origin begins knowing: it learns it as it is told
     // (an opening's after-template teaches it), not under the fallen roof of the opening.
     const filled = this.fill(o.source, values);

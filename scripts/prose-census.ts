@@ -58,7 +58,7 @@ export class ProseCensus {
   // The opening as the page tells it before the first place: its beats, whoever is met on the road, the first aim.
   static opening(j: Journey): string {
     const o = Prologue.of(j.campaign, j.screen(), 'The opening')?.told;
-    return o ? [...o.beats, o.meeting?.text ?? '', o.aim ?? ''].filter(Boolean).join(' ') : '';
+    return o ? [...o.beats, ...(o.moments ?? []).map(m => m.text), o.aim ?? ''].filter(Boolean).join(' ') : '';
   }
   // Each answer to whoever is met on the road in, taken in a world drawn fresh for it: every player meets the meeting
   // and takes one of them, so they are the first hour's commonest act results.
@@ -66,7 +66,7 @@ export class ProseCensus {
     const spec = { seed, origin, policy: 'investigate' as PolicyName, steps: 1, frontier: false,
       protagonist: { name: 'Wenna', raceId: 'human', classId: 'thief' } };
     const first = Journey.of(await AutoplayRun.start(spec, AutoplayRun.empty()));
-    const answers = Prologue.of(first.campaign, first.screen(), 'The opening')?.told.meeting?.choices ?? [];
+    const answers = Prologue.of(first.campaign, first.screen(), 'The opening')?.told.moments?.[0]?.choices ?? [];
     const told: Told[] = [];
     for (const [i, a] of answers.entries()) {
       const j = i ? Journey.of(await AutoplayRun.start(spec, AutoplayRun.empty())) : first;

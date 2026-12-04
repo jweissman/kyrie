@@ -11,9 +11,11 @@ describe('an aim taken up as the first act', () => {
     const host = new EngineHost(() => undefined), ask = (r: Request) => host.handle(r) as Promise<Frame>;
     let frame = await ask({ kind: 'begin', campaign: 'world', seed: 'kite', origin, apart: true,
       party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }] } as Request);
-    for (let i = 0; i < 8 && frame.question?.focus.kind === 'opening'; i++) {
+    // Its pages read, and each moment of the life's forming answered by its first answer (5 December).
+    for (let i = 0; i < 24 && frame.question?.focus.kind === 'opening'; i++) {
       const rows = frame.question.opening?.rows ?? [];
-      frame = await ask({ kind: 'perform', command: rows.find(r => r.command?.startsWith('focus:'))!.command! } as Request);
+      const row = rows.find(r => r.command?.startsWith('focus:')) ?? rows[0]!;
+      frame = await ask({ kind: 'perform', command: row.command! } as Request);
     }
     const follow = frame.question?.place?.rows.find(r => r.command?.startsWith('follow:'));
     expect(follow).toBeDefined();

@@ -47,7 +47,7 @@ export class ScreenCensus {
   private static screen(h: HonestPlayer, scene: TerminalScene,
     { turned, at, talked }: { turned: Turned; at: string; talked: boolean }): Screened {
     const g = h.glanced, leaf = scene.leaf(h.s.campaign, g.screen, g.told), p = leaf.prologue;
-    const opening = p ? [...p.beats, ...p.meeting ? [p.meeting.text] : []] : [];
+    const opening = p ? [...p.beats, ...(p.moments ?? []).map(m => m.text)] : [];
     scene.lines(g.screen, leaf, turned);
     const told = [...opening, ...scene.told.at(-1)!.lines];
     // What a talk's page draws under the answer besides it: what is known now, an aim.
