@@ -22,7 +22,8 @@ export class DocLinks {
       .map(m => decodeURI(m[1]!.split('#')[0]!))
       .filter(link => link && !/^[a-z]+:/i.test(link) && !link.startsWith('/') && /^[\w./-]+$/.test(link))
       .filter(link => !existsSync(normalize(join(dirname(file), link))) && !this.record(file, link)
-        && !this.generated(normalize(join(dirname(file), link))))
+        && !this.generated(normalize(join(dirname(file), link)))
+        && !(file.startsWith('doc/architecture/reviews/') && this.generated(link)))
       .map(link => ({ file, link })));
   }
   // Every path into doc/ that the code cites and finds nothing at: the repository's, or a package's own
