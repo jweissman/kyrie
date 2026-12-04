@@ -21,6 +21,9 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // One of a party that fights beside another (a chief's guards, his shaman, his wolf): a fight with any of them where
   // they stand together is with all of them (src/campaign/beside.ts).
   Relation beside(group, group).
+  // A band the deep composed for a company of one (data/generation/deep/rooms.kyrt), read against the company that
+  // comes (src/rules/band-match.ts, OR-7545): an author's own fight is met as it was written.
+  Relation matchedBand(group).
   // What it does, in the place's own words: its warning, its onslaught, what makes it flinch, how it yields; and how it
   // comes where the company is, said as it comes, before it warns (Arrives).
   Relation warning(group, entity). Relation onslaught(group, entity). Relation flinch(group, entity).

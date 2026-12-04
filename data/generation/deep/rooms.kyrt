@@ -177,10 +177,12 @@
   // Whoever lives in a room ({room}): {!who} their kind or their people and calling; {!aspect} and {!varied} as Kyr,
   // or nothing.
   Person {id} {!label} at {room} { Role {!role}. {!who} Numbers {count}. Level {level}. Temperament {temperament}.{!aspect}{!varied} Lair {room}. }
+  Initially Assert matchedBand({id}).
 --- beside
   // A party's second kind stands beside the first ({by}), and is fought with it (data/rules/inhabitants.kyr, beside).
   Person {id} {!label} at {room} { Role {!role}. Species {species}. Numbers {count}. Level {level}.{!varied} Lair {room}. }
   Initially Assert beside({id}, {by}).
+  Initially Assert matchedBand({id}).
 --- device
   // A device among the dwellers, of the kind the place keeps, set where it stands.
   Person {room}_device {!label} at {room} { Role {!role}. Device {device}. Level {level}. Temperament obedient. Lair {room}. }

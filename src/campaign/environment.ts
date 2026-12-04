@@ -17,7 +17,12 @@ export class Environment {
     return { ...environment ? { environment } : {}, laws: Environment.laws(world, actor),
       ...Environment.weary(world, actor, members), ...Environment.ready(world, { actor, against }, members),
       ...Environment.dark(world, actor, members), ...Environment.ground(world, actor),
-      ...terms ? { terms } : {}, match: BandMatch.matched };
+      ...terms ? { terms } : {}, ...Environment.matched(world, against) ? { match: BandMatch.matched } : {} };
+  }
+  // Whether the band fought is one the deep composed for a company of one (matchedBand, data/rules/inhabitants.kyr),
+  // and so read against the company that comes (OR-7545); an author's fight, its boss or its brood, is as written.
+  private static matched(world: World, against?: string): boolean {
+    return !!against && world.relates('matchedBand') && world.test(ModuleWriter.call('matchedBand', against));
   }
   // The height of where an actor stands, a fight's one bit of ground to take (the owner, 29 November, night: the
   // fight stays abstract, one height, never a grid): the head or the foot of a stair, a ladder, a shaft, a climb or

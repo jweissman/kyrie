@@ -51,7 +51,13 @@ describe('the first reference-loop cold round', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Hawise']));
     const r = new Runner(journey.session);
     const at = new Map<number, Said>();
+    // Each fight fought through, however many blows it now takes (a band is read against the company: OR-7545), before
+    // the player's next line that is not a blow: the replay keeps its moves, not the count of blows they were met in.
+    const fight = JSON.stringify({ act: 'fight:auto' });
     for (const [n, line] of lines.entries()) {
+      if (!line.includes('"fight:')) {
+        for (let blows = 0; blows < 80 && !('error' in await r.ask(fight)); blows++) { /* the fight goes on */ }
+      }
       const s = await r.ask(line);
       if (!('error' in s)) { at.set(n + 1, s); }
     }
