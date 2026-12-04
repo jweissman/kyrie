@@ -455,3 +455,8 @@ Feature: Fights that cost
       destroyed is a loss written to the world), and a library in the region's city; then an afoot.kyrt group
       `library`, with a fragment spec that wins the fight with no book destroyed
     When: M22-beta, Game
+
+  Scenario: calls each of a band by its kind, and numbers them only as targets
+    Spec: test/features/conflict/foes-by-kind.pin.test.ts
+    In: Conflict › Foes by their kind
+    Test: calls each of a band by its kind, and numbers them only as targets
