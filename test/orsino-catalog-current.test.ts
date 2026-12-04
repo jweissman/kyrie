@@ -3,6 +3,10 @@ import { readFileSync } from 'node:fs';
 import { OrsinoTranslate } from '../src/registry/orsino-translate';
 import { OrsinoBestiary } from '../src/registry/orsino-bestiary';
 import { OrsinoCatalog } from '../src/cli/orsino-catalog';
+import { OrsinoVariantsBuild } from '../src/cli/orsino-variants-build';
+import { OrsinoVariants } from '../src/registry/orsino-variants';
+import { Canon } from '../src/canon/canon';
+import { Content } from '../src/content';
 import type { RegistryEntry } from '../src/registry/orsino-extract';
 
 // COR-20: the generated Orsino catalog had fallen behind its generator, so that a regeneration would bring what nobody
@@ -18,6 +22,14 @@ describe('the generated Orsino catalog', () => {
     expect(objects.length).toBeGreaterThan(3);
     const called = Object.values(OrsinoBestiary.vocabulary(entries).byType).flat();
     expect(called.filter(id => objects.includes(id))).toEqual([]);
+  });
+  it('builds variants from the snapshot and current canon', async () => {
+    const expected = new OrsinoVariants(entries, { abilities: new Set(Content.abilities.map(ability => ability.id)),
+      traits: new Set(Object.keys(Canon.traits)) }).generate();
+    await OrsinoVariantsBuild.write(process.cwd());
+    const actual = read('data/catalog/orsino/variants.json') as { aspects: unknown; rarity: unknown };
+    expect(actual.aspects).toEqual(expected.aspects);
+    expect(actual.rarity).toEqual(expected.rarity);
   });
   it('builds the catalog from the snapshot', async () => {
     await OrsinoCatalog.write(process.cwd());
