@@ -32,62 +32,6 @@ RABIN (and spits over the side, carefully, downwind). Odiot. Ysmay's apprentice 
 RABIN. She has never killed anybody. They say she has. She lets them walk it, mind, forty miles. Some of them never forgave her for the blisters.
 (learn holin_known)
 ---
-// ── Avert Maugh, Master Baker of Corsey ─────────────────────────────────────────────────────────────────────────
-PERSON avert: Avert Maugh, at quay
-Role "Corsey's Master Baker". Ancestry human. Pronouns he. Manner proud. Peaceable.
-AVERT (says the man on the bollard). Do not jolt her.
-*He has not looked up.*
-AVERT. I am Avert Maugh, Master Baker of Corsey. This is the Mother. She has not been fed since the second bell.
-AGAIN:
-AVERT (and moves the basket a half-inch). Quietly.
-FAREWELL:
-AVERT (to the basket and to you). Quietly.
----
-SCENE avert-corsey with avert
-> [once] Ask Avert why he has come
-AVERT. Corsey's Mother died in the frost. Two hundred years in the crock. Nineteen days of flat cakes. A city of sixty thousand sulks without its bread, and loudly.
-*He moves the basket a half-inch.*
-AVERT. Maing's Mother is her sister. Orla Selve gave me this with her own hands, and wept on the crock. I came across the Pan on a sled and did not enjoy it. I shall enjoy the sloop less.
-(learn avert_known)
-> [once] [when knows(party, avert_known) and not avertHired(party)] Offer to guard the Mother on the crossing
-AVERT (CONT'D). Guard her?
-*Avert looks at you for the first time, and then at your hands, as a man looks who would like to know what they have held.*
-AVERT. Forty on the Corsey landing if she is breathing when you set her down. Ysmay Dreel carries whoever I vouch for. I vouch for you. Do not make me sorry. I have a poor way of being sorry.
-(avertHired)
-> [once] [when avertHired(party)] Ask Avert how to keep the Mother
-AVERT. Rye and sweet water, a cupful of each, every twelve hours at the outside. She is sluggish by sixteen hours. She is dead by thirty-six, and so am I. A warm stove when the Pan goes cold. A brick of peat in the stove. She was bred in a cellar. She does not hold with weather.
-(learn hunger_known)
-> [once] [when berthed(party) and knows(party, avert_known)] Ask Avert how Corsey's Mother really died
-AVERT. The frost. I have said the frost.
-*He is quiet while the crock ticks.*
-AVERT. The cellars were warm. It was not the frost. We had a rule in the guild that no cutting left the hill: not to Maing, not to anyone. Pure, they said. Do you know what a Mother is? She is a thing that goes on because she is shared. We kept one pot for two hundred years. When it failed there was nothing left to take a spoon from.
-*He looks at the basket.*
-AVERT. Orla's pot is the grandchild of a cutting a baker's boy stole from us, long ago. We have burned that boy in effigy every Lady Fair since. He is the reason I am here.
-(learn guilt_known) (learn thieves_known)
----
-EVENT avert_boards heard within ullamar when berthed(party) and at(avert, quay)
-*Avert Maugh comes up the gangway sideways, like a man carrying a full bath, and wedges the basket between the stove and the sacks.*
-AVERT. There. Do not breathe on her.
-(Retract at(avert, quay).) (avert to deck) (mother to deck)
----
-SITUATION cut-ask with avert
-> [when at(holin, site) and knows(actor, guilt_known) and knows(actor, famine_known) and not avertYields(actor)] Ask Avert to cut a share of the Mother for the Weatherwife
-*Avert is looking at the Weatherwife, who is looking at the basket with the face of someone seeing a window lit in a house she was born in.*
-AVERT (to nobody). Six years. Eating gulls.
-*He lifts the cloth.*
-AVERT (he says). The spoon. A cupful. Not a drop more. And she is to be fed every twelve hours, on rye, and she is to be talked to.
-*He does not look at you.*
-AVERT. Say it was a thief's bread. I would rather that.
-(avertYields)
-> [when at(holin, site) and not avertYields(actor) and not (knows(actor, guilt_known) and knows(actor, famine_known))] Ask Avert to cut a share of the Mother for the Weatherwife
-*Avert Maugh looks at the sky, and the Pan, and the woman on his deck, and finally at the basket.*
-AVERT. It is a great deal to ask. It is a great deal.
-*He takes the spoon out of his pocket and holds it a long time.*
-AVERT (he says). A cupful. Not a drop more.
-(check persuasion hard) (avertYields)
-OTHERWISE:
-AVERT (and holds the basket as one holds a child in a crowd). No. She is Corsey's. She is not for pirates.
----
 // ── Gert Undery, chandler ────────────────────────────────────────────────────────────────────────────────────────
 PERSON gert: Gert Undery, at quay
 Role "sailmaker and chandler". Ancestry human. Pronouns she. Manner jovial. Peaceable.
@@ -229,8 +173,3 @@ HOLIN. Yes.
 EVENT holin_goes heard within ullamar when hoisted(party) and at(holin, deck) and not holinAboard(party)
 *Holin steps over the rail to her sled with the sail drawing, and the sled falls away behind, smaller and smaller on the white. She does not wave. At the last she lifts the hand without the pot, flat, and holds it still, as one does to a horse.*
 (Retract at(holin, deck).)
----
-SCENE seat-reflection with avert
-> [id seat_reflection] [once] [when knows(actor, guilt_known)] Ask Avert what the Mother teaches a king
-AVERT. Tell Dun Rì that what one guild hoards dies of it. Our Mother did. Say a baker told you.
-(learn seat_witness)
