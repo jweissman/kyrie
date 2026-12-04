@@ -74,8 +74,8 @@ export class Glance {
       ...aside ? { aside: aside.said } : {}, ...out ? { out } : {}, across: DoableJourneys.across(screen, afforded) });
     // Nothing led at all, everything here gone round (OR-417): the way toward the town, where the next true lead is.
     // And hurt in a town with still nothing led: a rest here, or the way out it came by (HurtRest).
-    const on = [picked, AimContinuity.townward(campaign, { acts: picked, cands: led.filter(c => !c.held),
-      ...out ? { out } : {} }), CompanyLodging.rest(led, reading.needs, Promotion)].find(x => x.length) ?? [];
+    const free = led.filter(c => !c.held), on = [picked, AimContinuity.townward(campaign, { acts: picked, cands: free,
+      ...out ? { out } : {} }), CompanyLodging.rest(free, reading.needs, Promotion)].find(x => x.length) ?? [];
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led }, HeldActs.follow(screen));
     const acts = Charge.once(LedWords.with(campaign, HeldActs.with(folded.acts, folded.pull, screen)),
