@@ -138,7 +138,7 @@ Module lab "The undercroft at Lowmouth" {
   Observe low_u_cellar_scene at low_u_cellar as fixture when true "A low brick cellar under the corn-store, damp to the touch. Spilled grain is trodden black on the floor, among the droppings of something bigger than mice.".
   Observe low_u_warren_scene at low_u_warren as fixture when true "A crawlway of earth and old brick runs behind the cellar wall, gnawed wider than any rat should need. It is littered with husks and bones, and stinks of a nest.".
   Person low_u_rats "the rats under the corn-store" at low_u_warren {
-    Role "rats, fat and bold, that have eaten their way into the corn-store from below". Species rat. Variant runt. Numbers 2. Level 1. Temperament territorial. Lair low_u_warren.
+    Role "rats, fat and bold, that have eaten their way into the corn-store from below". Species rat. Variant cellar. Numbers 2. Level 1. Temperament territorial. Lair low_u_warren.
   }
   Initially Set encounterXp(low_u_rats) to 60.
   Person low_u_buck "the old buck rat" at low_u_nest {
@@ -513,19 +513,19 @@ Module lab "The undercroft at Lowmouth" {
   Rule low_u_restock_charnel_in when low_u_restocked() and low_u_onward_by(low_u_ossuary) and not low_u_came(low_u_charnel_rats) { Assert low_u_came(low_u_charnel_rats). Assert at(low_u_charnel_rats, low_u_charnel). Assert at(low_u_charnel_lead, low_u_charnel). }
   Rule low_u_restock_face_in when low_u_restocked() and low_u_onward_by(low_u_gallery) and not low_u_came(low_u_face_rats) { Assert low_u_came(low_u_face_rats). Assert at(low_u_face_rats, low_u_face). Assert at(low_u_face_lead, low_u_face). }
   Person low_u_drain_rats "the rats in the drain" nowhere {
-    Role "rats come up out of the deep work after what the old ways' first troubles left, lean and bold". Species rat. Variant runt. Numbers 1. Level 1. Temperament territorial. Lair low_u_drain.
+    Role "rats come up out of the deep work after what the old ways' first troubles left, lean and bold". Species rat. Variant cellar. Numbers 1. Level 1. Temperament territorial. Lair low_u_drain.
   }
   Person low_u_drain_lead "the old rat that leads them" nowhere {
     Role "a rat grey to the tail, scarred, that the others give way to". Species rat. Numbers 1. Level 1. Temperament territorial. Lair low_u_drain.
   }
   Person low_u_charnel_rats "the rats in the charnel passage" nowhere {
-    Role "rats come up out of the deep work after what the old ways' first troubles left, lean and bold". Species rat. Variant runt. Numbers 1. Level 1. Temperament territorial. Lair low_u_charnel.
+    Role "rats come up out of the deep work after what the old ways' first troubles left, lean and bold". Species rat. Variant cellar. Numbers 1. Level 1. Temperament territorial. Lair low_u_charnel.
   }
   Person low_u_charnel_lead "the old rat that leads them" nowhere {
     Role "a rat grey to the tail, scarred, that the others give way to". Species rat. Numbers 1. Level 1. Temperament territorial. Lair low_u_charnel.
   }
   Person low_u_face_rats "the rats at the working face" nowhere {
-    Role "rats come up out of the deep work after what the old ways' first troubles left, lean and bold". Species rat. Variant runt. Numbers 1. Level 1. Temperament territorial. Lair low_u_face.
+    Role "rats come up out of the deep work after what the old ways' first troubles left, lean and bold". Species rat. Variant cellar. Numbers 1. Level 1. Temperament territorial. Lair low_u_face.
   }
   Person low_u_face_lead "the old rat that leads them" nowhere {
     Role "a rat grey to the tail, scarred, that the others give way to". Species rat. Numbers 1. Level 1. Temperament territorial. Lair low_u_face.

@@ -9,7 +9,7 @@ kind passes in structure and resolution); 61 of them have an SRD counterpart for
 (level, school), 30 in resolution (harm, kind, save and its difficulty, aim, spell resistance,
 target, duration), 39 proved in play identity.** Creatures with one (80):
 9 in structure (Hit
-Dice, armour), 7 in resolution (blow dice, each strike's chance to hit AC 15 and noncritical
+Dice, armour), 8 in resolution (blow dice, each strike's chance to hit AC 15 and noncritical
 weapon damage before other bonuses or defenses, defences, saves), 3 proved in
 play identity. A grade passes when none of its measured fields differs; it is not full SRD fidelity. Play
 identity means the concordance names a focused test; for creatures, the special-attacks field also passes.
@@ -19,7 +19,7 @@ from another class or domain. Other classes and domains are not assessed by this
 In six generated countries' dens (kite, thorn, wren, kahitude, mere, ember), 60 % of meetings are with a
 kind that has an SRD counterpart and 2 % with one passing these fields (541 groups).
 
-| creatures, field exact or converted | hitDice 10 | armour 11 | attacks 26 | hit 11 | damage 10 | defences 5 | specials 2 | saves 9 | of 80 |
+| creatures, field exact or converted | hitDice 10 | armour 11 | attacks 28 | hit 11 | damage 11 | defences 5 | specials 2 | saves 9 | of 80 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | spells, field exact or converted | level 56 | school 87 | dice 12 | type 14 | save 35 | dc 26 | attack 113 | resist 20 | target 69 | duration 58 | of 122 |
 
@@ -33,7 +33,7 @@ value taken; E the SRD's needs what the engine lacks; ≈ converted by a named r
 | ghoul | ghoul | 12/49 | S✗ R✗ I– | O | ✗ 9 → 7 | ✗ 1d4 → 1d3 1d3 1d6 | ✗ 45% → 40% / 30% / 30% | ✗ 1d4+1 → 1d6+1 / 1d3 / 1d3 | – | O | ✗ +1/+2/+1 → +0/+2/+5 |
 | zombie | human-commoner-zombie | 12/34 | S✗ R✗ I– | O | ✓ | ✗ 1d4 → 1d6 | ✗ 50% → 40% | ✗ 1d4+2 → 1d6+1 | ✗ · → reduction 5/slashing | O | ✗ +2/+1/+1 → +0/-1/+3 |
 | spider/great/cave | monstrous-spider-medium | 3/35 | S✗ R✗ I– | O | ✗ 8 → 7 | ✓ | ✗ 45% → 50% | ✗ 1d6+1 → 1d6 | – | O | ✗ +5/+1/+2 → +4/+3/+0 |
-| rat | rat | 5/29 | S✗ R✗ I– | O | ✗ 10 → 7 | ✗ 1d1 → 1d3 | ✗ 40% → 50% | ✗ 1d1 → 1d3-4 | – | – | ✗ -1/+1/+1 → +2/+4/+1 |
+| rat | rat | 5/29 | S✗ R✗ I– | O | ✗ 10 → 7 | ✓ | ✗ 40% → 50% | ✗ 1d3 → 1d3-4 | – | – | ✗ -1/+1/+1 → +2/+4/+1 |
 | wolf | wolf | 2/17 | S✗ R✗ I– | O | ✗ 12 → 7 | ✓ | ✗ 35% → 45% | ✗ 1d6 → 1d6+1 | – | O | ✗ +2/-1/+1 → +5/+5/+1 |
 | beetle | giant-fire-beetle | 3/15 | S✗ R✗ I– | O | ✗ 10 → 5 | ✗ 1d6 → 2d4 | ✗ 30% → 35% | ✗ 1d6 → 2d4 | – | – | ✗ -1/-1/-1 → +2/+0/+0 |
 | bat | bat | 2/14 | S✗ R✗ I– | O | ✗ 12 → 5 | ✗ 1d6 → · | – | – | – | – | ✗ -2/-1/-1 → +2/+4/+2 |
@@ -51,7 +51,7 @@ value taken; E the SRD's needs what the engine lacks; ≈ converted by a named r
 | tyrant | tyrannosaurus | 1/6 | S✗ R✗ I– | O | ✗ 8 → 7 | ✗ 1d6 → 3d6 | ✗ 60% → 95% | ✗ 1d6+4 → 3d6+13 | – | O | ✗ +3/-1/+3 → +16/+12/+8 |
 | bear | bear-black | 1/5 | S✗ R✗ I– | O | ✗ 9 → 8 | ✗ 1d4 → 1d4 1d4 1d6 | ✗ 45% → 60% / 60% / 35% | ✗ 1d4 → 1d4+4 / 1d4+4 / 1d6+2 | – | O | ✗ +0/+2/+3 → +5/+4/+2 |
 | frog | toad | 1/5 | S✗ R✗ I– | O | ✗ 11 → 6 | ✗ 1d4 → · | – | – | – | – | ✗ -1/-1/-1 → +2/+3/+2 |
-| rat/great | dire-rat | 1/5 | S✗ R✗ I– | O | ✗ 11 → 6 | ✗ 1d1 → 1d4 | ✗ 35% → 50% | ✗ 1d1 → 1d4 | – | ✗ · → disease | ✗ +0/+0/+1 → +3/+5/+3 |
+| rat/great | dire-rat | 1/5 | S✗ R✗ I– | O | ✗ 11 → 6 | ✗ 1d3 → 1d4 | ✗ 35% → 50% | ✗ 1d3 → 1d4 | – | ✗ · → disease | ✗ +0/+0/+1 → +3/+5/+3 |
 | elemental/water_element | water-elemental-medium | 1/4 | S✗ R✗ I– | O | ✗ 1 → 2 | ✗ 1d6 → 1d8 | ✗ 65% → 60% | ✗ 1d6+3 → 1d8+4 | – | ✗ · → drench, vortex, water mastery | ✗ +4/+6/+3 → +7/+2/+1 |
 | mummy | mummy | 0/5 | S✗ R✗ I– | O | ✗ 11 → 1 | ✓ | ✗ 45% → 85% | ✗ 1d6+1 → 1d6+10 | ✗ · → reduction 5/- | O | ✗ +2/+0/+2 → +4/+2/+8 |
 | wraith | wraith | 0/5 | S✗ R✗ I– | O | ✗ 8 → 6 | ✓ | ✗ 50% → 55% | ✓ | – | O | ✗ -1/+3/+3 → +1/+4/+6 |
@@ -97,7 +97,7 @@ value taken; E the SRD's needs what the engine lacks; ≈ converted by a named r
 | pixie | pixie | 0/0 | S✗ R✗ I– | O | ✗ 4 → 5 | ✓ | ✗ 60% → 55% | ✗ 1d4 → 1d4-2 | ✗ SR 15 → SR 15, reduction 10/cold_iron | O | ✗ +1/+5/+2 → +0/+6/+4 |
 | pony | pony | 0/0 | S✗ R✗ I– | O | ✗ 11 → 8 | ✗ 1d2 → 1d3 1d3 | ✗ 35% → 15% / 15% | ✗ 1d2 → 1d3 / 1d3 | – | – | ✗ +0/-1/-1 → +4/+4/+0 |
 | pseudodragon | pseudodragon | 0/0 | S✗ R✗ I– | O | ✗ 7 → 3 | ✗ 1d6 → 1d3 | ✗ 35% → 50% | ✗ 1d6 → 1d3-2 | ✓ | ✗ · → poison | ✗ +0/+0/+0 → +4/+5/+4 |
-| rat/cellar | rat | 0/0 | S✓ R✗ I✓ | ✓ | ✓ | ✗ 1d1 → 1d3 | ✓ | ✗ 1d1-4 → 1d3-4 | – | – | ✓ |
+| rat/cellar | rat | 0/0 | S✓ R✓ I✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ |
 | rat/midden | dire-rat | 0/0 | S✓ R✓ I✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
 | raven | raven | 0/0 | S✗ R✗ I– | O | ✗ 11 → 7 | ✗ 1d4 → 1d2 | ✗ 35% → 50% | ✗ 1d4 → 1d2-5 | – | – | ✗ -1/+0/-1 → +2/+4/+2 |
 | rhino | rhinoceros | 0/0 | S✗ R✗ I– | O | ✗ 7 → 5 | ✗ 1d4 → 2d6 | ✗ 50% → 95% | ✗ 1d4 → 2d6+12 | – | O | ✗ -1/+3/+0 → +11/+6/+3 |

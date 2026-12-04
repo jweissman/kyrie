@@ -41,7 +41,9 @@ export class TownReturn {
       ...at.leads ?? []];
   }
   // Something worth saving for (OR-5443): the Company's old hand, at the fire from the first return, for her price.
-  static readonly fee = 150;
+  // 200, where it had been 150: since a beast strikes at the SRD's rate its bands are worth more, and the reference
+  // life's fourth trip brought home 158 (test/worth-saving-for).
+  static readonly fee = 200;
   private static veteran(at: ReturnTown, values: Record<string, string>): string[] {
     const v = at.veteran;
     return v ? this.put(values, 'veteran', { vet: `${at.t}_veteran`, vetname: v.name, vethe: v.he ? 'he' : 'she',
