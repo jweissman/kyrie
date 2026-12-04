@@ -96,7 +96,11 @@ export class MissionExit {
         ? `: ${pri.map(r => r.id).join(', ')}` : ''}`] };
   }
   static language(): Condition {
-    const writers = (this.json('test/small/kyr-writers.baseline.json')?.files ?? {}) as Record<string, number>;
+    const ledger = this.json('ratchets.json') ?? {};
+    const writers: Record<string, number> = Object.fromEntries(Object.entries(ledger)
+      .filter(([key]) => key.startsWith('kyr-writers.files.'))
+      .map(([key, entry]) => [key.slice('kyr-writers.files.'.length), (entry as { value: number }).value] as const)
+      .filter(([, value]) => value > 0));
     const written = Object.values(writers).reduce((a, b) => a + b, 0);
     const forms = this.files('data', '.mercy'), uses = this.files('data', '.kyr')
       .reduce((n, f) => n + (readFileSync(join(this.root, f), 'utf8').match(/^\s*Use [a-z]/gm)?.length ?? 0), 0);
@@ -104,7 +108,7 @@ export class MissionExit {
       cold: null, human: null, evidence: [`Mercy's forms: ${forms.length} (${forms.join(', ')})`,
         `macro uses in World Kyr: ${uses} (test/small/mercy-macros)`,
         `the engine's Kyr writers left: ${Object.keys(writers).length} files, ${written} declarations at most `
-        + '(test/small/kyr-writers.baseline.json; the direction: none)'] };
+        + '(ratchets.json; the direction: none)'] };
   }
   static files(dir: string, ext: string): string[] {
     return (readdirSync(join(this.root, dir), { recursive: true }) as string[]).filter(f => f.endsWith(ext))

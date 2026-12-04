@@ -3,20 +3,20 @@
 // reads or writes Kyr text"): the engine's files that write World Kyr as text for the parser to read back (a
 // generator's `Relation …`, `Observe … at …`, `  Topic … with …` in a string), by how many declarations each writes,
 // and the templates (.kyrt) it fills. A generator should declare its values (ModuleSource), the silver form, not text.
-// Held as a ratchet that may only fall (test/small/kyr-writers, test/small/kyr-writers.baseline.json): no new writer,
+// Held as a ratchet that may only fall (test/small/kyr-writers, ratchets.json): no new writer,
 // no writer writing more. The language's own files (kyr-lang) and the authoring tools that write a module for an
 // author to keep (src/cli: kyrie new, the lints' advice) are not the engine's writers. And, beside it, what a new world
 // on s0 writes and parses at its start (--start: the parse store set aside, so that every text is read afresh).
 //   bun scripts/kyr-writers.ts                the counts, by folder and by the files with most
 //   bun scripts/kyr-writers.ts --write        the baseline written again (it may only fall)
 //   bun scripts/kyr-writers.ts --start        and the bytes a new world on s0 parses as it begins
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { Glob } from 'bun';
+import { Ratchets } from './ratchet-ledger';
 
 export interface Writers { files: Record<string, number>; templates: number }
 export class KyrWriters {
-  static readonly baseline = 'test/small/kyr-writers.baseline.json';
   static readonly words = ['Relation', 'Measure', 'Rule', 'Topic', 'Place', 'Passage', 'Observe', 'Initially', 'Entity',
     'Person', 'Thing', 'Action', 'Event', 'Discovery', 'Objective', 'Kind', 'Query', 'Exit', 'Item', 'Hazard', 'Promise',
     'Occasion', 'Situation', 'Company', 'Pursuit', 'Route', 'Ending', 'Chapter', 'Milestone', 'During', 'Verb'];
@@ -42,6 +42,21 @@ export class KyrWriters {
     }
     return { files, templates: [...new Glob('data/**/*.kyrt').scanSync(root)].length };
   }
+  static kept(): Writers {
+    const ledger = Ratchets.read('ratchets.json'), templates = ledger['kyr-writers.templates'];
+    if (!templates || templates.direction !== 'min') { throw new Error('Missing Kyr writer template ratchet'); }
+    const files = Object.fromEntries(Object.entries(Ratchets.group('kyr-writers.files')).filter(([, value]) => value > 0));
+    return { files, templates: templates.value };
+  }
+  static update(now: Writers): void {
+    const kept = this.kept();
+    if (now.templates > kept.templates || Object.entries(now.files)
+      .some(([file, value]) => value > (kept.files[file] ?? 0))) {
+      throw new Error('Kyr writers increased');
+    }
+    Ratchets.update({ ...Ratchets.falling('kyr-writers.files', now.files),
+      'kyr-writers.templates': { direction: 'min', value: now.templates } });
+  }
   private static async started(): Promise<string> {
     const { ParseCache } = await import('kyr-lang');
     const { Costs } = await import('../src/costs');
@@ -55,7 +70,7 @@ export class KyrWriters {
   }
   static async main(args: string[]): Promise<number> {
     const now = this.census();
-    if (args.includes('--write')) { writeFileSync(this.baseline, `${JSON.stringify(now, null, 1)}\n`); }
+    if (args.includes('--write')) { this.update(now); }
     const by = new Map<string, number>();
     for (const f of Object.keys(now.files)) { by.set(dirname(f), (by.get(dirname(f)) ?? 0) + 1); }
     const all = Object.values(now.files).reduce((a, b) => a + b, 0);
