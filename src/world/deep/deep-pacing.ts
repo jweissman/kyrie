@@ -38,7 +38,7 @@ export class DeepPacing {
   static readonly fights: Readonly<Record<string, number>> = { entrance: 0.35, trap: 0.6, treasure: 0.75,
     puzzle: 0.5, special: 0.5, empty: 0.6, wonder: 0.4 };
   // The most harm a trap may do on an average roll, by depth: a short fall at the top, a long one at the bottom.
-  static readonly caps = [10.5, 17.5, 28, 45];
+  static readonly caps = [10.5, 17.5, 28, 45, 45, 60, 75];
   // Treasure tiers by depth: Orsino's draw (mostly negligible or minor) at the top, a tier better each level down.
   static readonly tiers = ['negligible', 'minor', 'major', 'grand', 'legendary'];
   // The least a room's coin comes to before its depth and its guide's generosity (OR-7354): a purse that pays a
@@ -55,13 +55,14 @@ export class DeepPacing {
     const elites = draw.shuffle(this.groups(purpose.elites ?? purpose.dwellers, level.index));
     // The keeper's rooms are its own: nothing else lives where it does, or where it goes to ground; nor in a level's
     // warden's den (DeepBelow).
-    const kept = new Set(['heart', purpose.keeper.refuge, purpose.levels[level.index]?.warden]), laid = new Set<string>();
+    const spec = purpose.levels[level.index];
+    const kept = new Set(['heart', purpose.keeper.refuge, spec?.warden, spec?.safe]), laid = new Set<string>();
     // The first band a level holds, from where it is entered, is one that stands (the way in meets resistance: the
     // reference game's town sends a new life down into it, and a level of bats, beetles and robbers who all slink off
     // had given it none); the rest come in their drawn turn.
     let stood = false;
     const path = level.index === 0 ? this.way(layout, level, order[0]?.room.id) : new Set<string>();
-    return this.secured(DeepPlacement.settled(order.map(({ room, way }, i) => {
+    return this.assured(spec, this.secured(DeepPlacement.settled(order.map(({ room, way }, i) => {
       const guide = i === 0 ? 'entrance' : sequence[i % sequence.length]!, odds = this.tables.overlays[guide]!;
       const content: DeepContent = { room, guide };
       if (draw.next() < Math.max(odds.encounter, this.fights[guide] ?? 0) && groups.length && !kept.has(room.role)) {
@@ -79,7 +80,22 @@ export class DeepPacing {
       content.treasure = this.treasure({ purpose, depth: level.index, key: room.id }, odds.treasure, draw);
       if (guide === 'special') { content.special = true; }
       return content;
-    }), layout, level), path);
+    }), layout, level), path), { depth: level.index, draw: new Draw(`${level.id}:assured`), kept, order, laid });
+  }
+  // A level below the makers' works is sure of a riddle and a trap (the owner's play of 5 December: every floor with
+  // its puzzle and its trap): where its run drew none, the first room past where it is entered that is no keeper's or
+  // camp's holds the riddle, and the first way on that is no stair the trap. Drawn by the level's own key, so that a
+  // level whose run drew both is as it was.
+  private static assured(spec: { assured?: boolean } | undefined, contents: DeepContent[],
+    at: { depth: number; draw: Draw; kept: Set<string | undefined>; order: { room: DeepRoom; way?: DeepLink }[];
+      laid: Set<string> }): DeepContent[] {
+    if (!spec?.assured) { return contents; }
+    const open = contents.slice(1).filter(c => !at.kept.has(c.room.role));
+    if (!contents.some(c => c.riddle) && open[0]) { open[0].riddle = this.riddle(at.depth, at.draw); }
+    const ways = at.order.filter(o => o.way && !o.way.between);
+    const room = ways[0] && contents.find(c => c.room.id === ways[0]!.room.id);
+    if (!contents.some(c => c.trap) && room) { room.trap = this.trap(ways[0]!.way!, at.depth, at.draw, at.laid); }
+    return contents;
   }
   // A secure entry (AGENTS.md's starting world: the first dungeon has gear to find near a secure entry, its serious
   // resistance deeper): on the first level, the way from where it is entered to its way down holds no band that falls

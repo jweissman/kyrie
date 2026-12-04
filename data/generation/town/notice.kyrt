@@ -60,6 +60,9 @@
   Query {t}_heard(a: group) means toldMatter({keeper}, a) or knows(a, {t}_site_named).
   Entity {t}_site_named: fact "{coup} goes down into {site}. Its work is chalked on the board at {keepername}'s.".
   // The board itself is the keeper's: whatever is chalked on it is said when they are asked what work there is.
+  // Seen where it hangs from the first look (the owner's play of 5 December: a dungeon "obviously trouble" from the
+  // town): how many depths are ruled on it, how few are chalked, and the names of those the deep took.
+  Observe {t}_board_seen at {house} as fixture when true "{boardseen}".
 --- level
   // How deep the company has been: set as each level is first entered, said on the board, and what lies below it
   // asked of the keeper by the Company's own ({below}: what the old hands say of the next level, or that none has

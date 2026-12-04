@@ -106,6 +106,26 @@ Feature: Dungeons and sites
     In: World › The old dark below the makers' works
     Test: holds its depth's dwellers and treasure, its den kept for its warden and the hoard under it
 
+  Scenario: goes down six floors or more on every kind and seed, each reached from the way in, two floors drawn per seed
+    Spec: test/features/world/the-big-dungeon.pin.test.ts
+    In: World › The Big Dungeon under the old woods
+    Test: goes down six floors or more on every kind and seed, each reached from the way in, two floors drawn per seed
+
+  Scenario: keeps on every floor below the makers' a warden on a hoard, a riddle, a forewarned trap, a camp and a lead
+    Spec: test/features/world/the-big-dungeon.pin.test.ts
+    In: World › The Big Dungeon under the old woods
+    Test: keeps on every floor below the makers' a warden on a hoard, a riddle, a forewarned trap, a camp and a lead
+
+  Scenario: is more dangerous floor by floor below the makers', each warden a level stronger than the one above
+    Spec: test/features/world/the-big-dungeon.pin.test.ts
+    In: World › The Big Dungeon under the old woods
+    Test: is more dangerous floor by floor below the makers', each warden a level stronger than the one above
+
+  Scenario: is the same by the same key, and leaves the makers' levels as they were
+    Spec: test/features/world/the-big-dungeon.pin.test.ts
+    In: World › The Big Dungeon under the old woods
+    Test: is the same by the same key, and leaves the makers' levels as they were
+
   @HP-03 @P1 @requirement
   Scenario: One complete emotional expedition, in Gone under
     Wanted: One complete emotional expedition, in Gone under: image, preparation with a person, a companion's

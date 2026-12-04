@@ -3,6 +3,7 @@ import { KyrTemplates } from './kyr-template';
 import { Draw } from './land/draw';
 import type { DeepLayout, DeepLevel, DeepRoom } from './deep/deep-layout';
 import { TownReturn } from './town-return';
+import { Counted } from '../counted';
 
 // The town's tally-board and its Company (data/generation/town/notice.kyrt's tally groups;
 // doc/design/direction-2026-11-29-anchors.md;
@@ -48,7 +49,7 @@ export class TownTally {
   static bands(deep: string[], layout: DeepLayout): TallyBand[] {
     const level = new Map<string, number>();
     for (const l of layout.levels) {
-      level.set(`${l.id}_beyond`, l.index);
+      level.set(`${l.id}_beyond`, l.index); level.set(`${l.id}_hoard`, l.index);
       for (const r of l.rooms) { level.set(r.id, l.index); }
     }
     const out: TallyBand[] = [];
@@ -114,6 +115,12 @@ export class TownTally {
     for (let i = out.length - 1; i > 0; i--) { const k = draw.int(i + 1); [out[i], out[k]] = [out[k]!, out[i]!]; }
     return out;
   }
+  // The board as it hangs: its depths ruled down it, the lowest bare, and the lost cut above it, struck through.
+  static seen(at: TallyTown, depths: number): string {
+    const lost = at.lost.slice(0, 2).join(' and ');
+    return `A board on the wall is ruled into ${Counted.words[depths] ?? depths} depths, one under another, the lower`
+      + ` ones bare of chalk. Above it ${lost ? `${lost} are` : 'names are'} cut and struck through: hands ${at.site} kept.`;
+  }
   static lines(at: TallyTown): string[] {
     const co = this.company(at.key), levels = at.layout.levels, jobs = this.jobs(at);
     const rooms = new Map(levels.flatMap(l => l.rooms.map(r => [r.id, r.name] as const)));
@@ -124,7 +131,7 @@ export class TownTally {
       bounty: this.bounty(levels.length), ...at.wooded ? { wooded: 'yes' } : {} };
     const second = levels[1] ?? levels[0]!;
     const duty = second.rooms[Math.floor(second.rooms.length / 2)] ?? second.rooms[0]!;
-    return [...this.put(shared, 'base', {}),
+    return [...this.put(shared, 'base', { boardseen: this.seen(at, levels.length) }),
       ...levels.flatMap((l, i) => this.put(shared, 'level', { n: String(i + 1), level: l.id, levelname: l.name,
         below: levels[i + 1] ? `'Below ${l.name} is ${levels[i + 1]!.name}, the old hands say,' says ${at.keeperName}.`
           : `'Nobody of ours has chalked anything below ${l.name},' says ${at.keeperName}.` })),

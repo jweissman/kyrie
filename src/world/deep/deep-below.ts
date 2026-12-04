@@ -2,57 +2,103 @@ import below from '../../../data/generation/deep/below.json';
 import text from '../../../data/generation/deep/below.kyrt' with { type: 'text' };
 import { KyrTemplates } from '../kyr-template';
 import { Draw } from '../land/draw';
-import type { DeepLayout } from './deep-layout';
-import type { DeepGroup, DeepLevelSpec, DeepPurpose, DeepRole } from './deep-purposes';
+import type { DeepLayout, DeepLevel } from './deep-layout';
+import type { DeepConnector, DeepGroup, DeepLevelSpec, DeepPurpose, DeepRole } from './deep-purposes';
 import { DeepCarried } from './deep-carried';
 import { DeepSounds } from './deep-sounds';
 
-// The level below the bottom of a deep site's makers' works (data/generation/deep/below.json; OR-1622: the reference
+// The levels below the bottom of a deep site's makers' works (data/generation/deep/below.json; OR-1622: the reference
 // dungeon had no level below the grave, and was spent by the fourth expedition). The reference game's deep place is
-// one dungeon of descents: past its makers' last level, the old dark they dug down to. Its level is written as theirs
-// are, by the same generator (DeepLayouts, DeepPacing, DeepRooms): its rooms by role, a way down from the room of the
-// bottom level the purpose names (its `below`), its dwellers and its worst drawn for its depth, its treasure of that
-// depth's tier. Its den is its warden's, drawn from the file's wardens by the site's key: a band of serious
-// resistance lying on a hoard rolled on Deem's `carried` template (DeepCarried, the `hoard` kind), set down where the
-// warden falls. Drawn by its own key, apart from the levels above, so that they are as they were.
-// It is written with its site, eagerly, as the rest of the country is until SP-02's lazy materialization; nothing in
-// it depends on the order the site is gone through.
+// one dungeon of descents: past its makers' last level, the old dark they dug down to, and below that the floors of
+// the deep itself (the owner's play of 5 December: "6+ floors of combat and caches and puzzles and traps"), two drawn
+// per world from the file's repertoire of floors, in a drawn order, by the site's key. Each is written as the makers'
+// levels are, by the same generator (DeepLayouts, DeepPacing, DeepRooms): its rooms by role, its dwellers and its
+// worst drawn for its depth, its treasure of that depth's tier, a riddle and a trap it is sure of. Its den is its
+// warden's, a band of serious resistance a level stronger each floor down, lying on a hoard rolled on Deem's `carried`
+// template (DeepCarried, the `hoard` kind), set down where the warden falls; past the den, the way down and what is
+// heard from it (the reason to go on); off its spine, a camp no band keeps, with a climb back up to the way in.
+// Drawn by keys of their own, apart from the levels above, so that they are as they were.
 // A warden: its kind of creature said with it (the sound it makes), as the deep's sounds read it.
 export interface Warden extends DeepGroup { level: number; kind: string }
+type Spec = DeepLevelSpec & { warden: string };
+interface Floor extends Spec {
+  way: { kind: string; minutes: number; names: string[] }; climb: string[]; heard: string; walks: string[];
+  roles: Record<string, DeepRole>; dwellers: DeepGroup[]; elites: DeepGroup[]; wardens: Warden[];
+}
 interface Below {
-  level: DeepLevelSpec & { warden: string }; walks: string[]; roles: Record<string, DeepRole>;
+  level: Spec; walks: string[]; roles: Record<string, DeepRole>; lead: string;
   dwellers: DeepGroup[]; elites: DeepGroup[]; wardens: Warden[]; hoard: { seen: string; said: string };
+  floors: Floor[];
 }
 export class DeepBelow {
   static readonly file = below as unknown as Below;
   static readonly q = JSON.stringify;
   static readonly template = KyrTemplates.parse(text);
-  // The purpose with its level below: the file's level after the makers' last, reached from the room the purpose
-  // names, its dwellers and its worst at the new depth. A purpose that names no way down is as it was.
-  static extend(purpose: DeepPurpose): DeepPurpose {
+  // How many of the repertoire's floors lie below the old dark.
+  static readonly deeper = 2;
+  // The floors below the old dark, for a site's key, in their order down; none without a key.
+  static floors(key?: string): Floor[] {
+    return key ? new Draw(`${key}:below:floors`).shuffle([...this.file.floors]).slice(0, this.deeper) : [];
+  }
+  // The purpose with its levels below: the file's level after the makers' last, reached from the room the purpose
+  // names, then the site's floors, each reached from the den of the one above; their dwellers and their worst at their
+  // depths. A purpose that names no way down is as it was.
+  static extend(purpose: DeepPurpose, key?: string): DeepPurpose {
     const way = purpose.below, bottom = purpose.levels.at(-1);
     if (!way || !bottom) { return purpose; }
-    const f = this.file, depth = purpose.levels.length;
-    return { ...purpose, levels: [...purpose.levels, f.level],
+    const f = this.file, depth = purpose.levels.length, floors = this.floors(key);
+    const specs = floors.map(({ id, names, spine, branches, loops, warden, down, safe, assured }) => ({ id, names,
+      spine, warden, ...branches ? { branches } : {}, ...loops ? { loops } : {}, ...down ? { down } : {},
+      ...safe ? { safe } : {}, ...assured ? { assured } : {} }));
+    const above: Spec[] = [f.level, ...specs];
+    const downs: DeepConnector[] = floors.map((fl, n) => ({ kind: fl.way.kind, from: [above[n]!.id, above[n]!.down!],
+      to: [fl.id, fl.spine[0]!], minutes: fl.way.minutes, names: fl.way.names }));
+    // The climb from each floor's camp back up to the makers' way in: one way, up only, a shortcut once found.
+    const climbs: DeepConnector[] = floors.map(fl => ({ kind: 'climb', from: [fl.id, fl.safe!],
+      to: [purpose.levels[0]!.id, purpose.levels[0]!.spine[0]!], minutes: 30, names: fl.climb, oneWay: true }));
+    return { ...purpose, levels: [...purpose.levels, f.level, ...specs],
       connectors: [...purpose.connectors, { kind: way.kind, from: [bottom.id, way.from],
-        to: [f.level.id, f.level.spine[0]!], minutes: way.minutes, names: way.names }],
-      roles: { ...f.roles, ...purpose.roles },
-      dwellers: [...purpose.dwellers, { depth, groups: f.dwellers }],
-      elites: [...purpose.elites ?? [], { depth, groups: f.elites }] };
+        to: [f.level.id, f.level.spine[0]!], minutes: way.minutes, names: way.names }, ...downs, ...climbs],
+      roles: { ...Object.assign({}, ...floors.map(fl => fl.roles)) as Record<string, DeepRole>, ...f.roles,
+        ...purpose.roles },
+      dwellers: [...purpose.dwellers, { depth, groups: f.dwellers },
+        ...floors.map((fl, n) => ({ depth: depth + 1 + n, groups: fl.dwellers }))],
+      elites: [...purpose.elites ?? [], { depth, groups: f.elites },
+        ...floors.map((fl, n) => ({ depth: depth + 1 + n, groups: fl.elites }))],
+      ...floors.length ? { rest: [...purpose.rest ?? [], ...floors.map(fl => fl.safe!)] } : {} };
   }
-  // The level's warden, in its den, and the hoard it lies on.
+  // Each level's warden, in its den, the hoard it lies on, and what is heard from its way down.
   static lines(purpose: DeepPurpose, layout: DeepLayout, key: string): string[] {
-    const level = layout.levels.find(l => l.id === `${layout.site}_${this.file.level.id}`);
-    const den = level?.rooms.find(r => r.role === this.file.level.warden);
-    if (!purpose.below || !level || !den) { return []; }
-    const w = new Draw(`${key}:below:warden`).pick(this.file.wardens), id = `${level.id}_warden`;
+    if (!purpose.below) { return []; }
+    const floors = this.floors(key), f = this.file;
+    const first = this.warden({ purpose, layout, spec: f.level, wardens: f.wardens, key, salt: 'below' });
+    return [...first, ...floors.flatMap((fl, n) => [
+      ...this.warden({ purpose, layout, spec: fl, wardens: fl.wardens, key, salt: `below:${fl.id}`, stronger: n + 1 }),
+      ...this.lead(layout, [f.level, ...floors][n]!, fl.heard)])];
+  }
+  static level(layout: DeepLayout, spec: DeepLevelSpec): DeepLevel | undefined {
+    return layout.levels.find(l => l.id === `${layout.site}_${spec.id}`);
+  }
+  private static warden(at: { purpose: DeepPurpose; layout: DeepLayout; spec: Spec; wardens: Warden[]; key: string;
+    salt: string; stronger?: number }): string[] {
+    const { layout, spec, key, salt } = at, level = this.level(layout, spec);
+    const den = level?.rooms.find(r => r.role === spec.warden);
+    if (!level || !den) { return []; }
+    const w = new Draw(`${key}:${salt}:warden`).pick(at.wardens), id = `${level.id}_warden`;
     const hoard = `${level.id}_hoard`, varied = (w.variations ?? []).map(v => ` Variant ${v}.`).join('');
     return [...KyrTemplates.group(this.template, 'warden', { id, label: w.label, den: den.id, role: w.role,
-      species: String(w.species), varied, count: String(w.count), rank: String(w.level), temperament: w.temperament,
-      hoard, within: level.id, seen: this.file.hoard.seen }, 'deep below'),
-    ...DeepSounds.lines(layout, { id, room: den.id, temperament: w.temperament, elite: true,
-      kind: w.kind }),
-    ...DeepCarried.lines({ id, beyond: hoard, purpose, key: `${key}:below:hoard`, kind: 'hoard', depth: level.index,
-      said: this.file.hoard.said })];
+      species: String(w.species), varied, count: String(w.count),
+      rank: String(w.level + (at.stronger ?? 1) - 1),
+      temperament: w.temperament, hoard, within: level.id, seen: this.file.hoard.seen }, 'deep below'),
+    ...DeepSounds.lines(layout, { id, room: den.id, temperament: w.temperament, elite: true, kind: w.kind }),
+    ...DeepCarried.lines({ id, beyond: hoard, purpose: at.purpose,
+      key: `${key}:${salt}:hoard`, kind: 'hoard', depth: level.index, said: this.file.hoard.said })];
+  }
+  // What is seen and heard at a level's way down once its warden is fallen: the floor below calling.
+  private static lead(layout: DeepLayout, spec: Spec, heard: string): string[] {
+    const level = this.level(layout, spec), room = level?.rooms.find(r => r.role === spec.down);
+    if (!level || !room) { return []; }
+    return KyrTemplates.group(this.template, 'lead', { id: `${level.id}_lead`, room: room.id,
+      warden: `${level.id}_warden`, said: this.file.lead.replace('{lead}', heard) }, 'deep below');
   }
 }

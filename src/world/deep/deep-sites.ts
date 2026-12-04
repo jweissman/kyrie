@@ -85,8 +85,8 @@ export class DeepSites {
   // opens on, where a way from outside comes in (the undercroft's old way: StockOpenings, OR-2320).
   static entry(region: Region, site: string, purpose: DeepPurpose, wooded: boolean)
     : { mouth: string; in: string } | undefined {
-    const laid = DeepLayouts.make(wooded ? DeepBelow.extend(purpose) : purpose, site,
-      `${RegionKey.of(region)}:${site}:deep`);
+    const key = `${RegionKey.of(region)}:${site}:deep`;
+    const laid = DeepLayouts.make(wooded ? DeepBelow.extend(purpose, key) : purpose, site, key);
     const [mouth, next] = laid.levels[0]?.rooms ?? [];
     return mouth && next ? { mouth: mouth.id, in: next.id } : undefined;
   }
@@ -94,7 +94,7 @@ export class DeepSites {
   // more below the makers' last (DeepBelow).
   static laid(region: Region, site: Site, at: { purpose: DeepPurpose; wooded?: boolean }):
     { purpose: DeepPurpose; layout: DeepLayout; key: string } {
-    const purpose = at.wooded ? DeepBelow.extend(at.purpose) : at.purpose, key = `${RegionKey.of(region)}:${site.id}:deep`;
+    const key = `${RegionKey.of(region)}:${site.id}:deep`, purpose = at.wooded ? DeepBelow.extend(at.purpose, key) : at.purpose;
     return { purpose, layout: DeepLayouts.make(purpose, site.id, key), key };
   }
   // What a template written beside a deep site may name of it (OR-2134): what it is and its purpose's art, as values

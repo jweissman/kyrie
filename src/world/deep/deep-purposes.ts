@@ -30,6 +30,9 @@ export interface DeepLevelSpec {
   id: string; names: string[]; spine: string[]; flooded?: boolean;
   // The role of the room its warden keeps, which no other band shares (DeepBelow).
   warden?: string;
+  // Below the makers' works (DeepBelow's floors): the role whose room the way down leaves from, the role of a camp no
+  // band keeps, and whether the level is sure to hold a riddle and a trap whatever its run draws.
+  down?: string; safe?: string; assured?: boolean;
   branches?: { at: string; roles: string[] }[];
   loops?: { from: string; to: string; kind: string; chance: number; names: string[] }[];
 }

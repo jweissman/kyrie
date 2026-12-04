@@ -7,3 +7,6 @@
   Person {id} "{label}" at {den} { Role "{role}". Species {species}.{!varied} Numbers {count}. Level {rank}. Temperament {temperament}. Lair {den}. }
   Place {hoard} "under the hoard" is room within {within}.
   Observe {id}_hoard_seen at {den} when able({id}) "{seen}".
+--- lead
+  // What is heard from a level's way down once its warden ({warden}) is fallen, at the room it leaves from.
+  Observe {id} at {room} when dead({warden}) "{said}".
