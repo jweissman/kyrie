@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { ReadsOracle } from '../src/campaign/reads-oracle';
 import { ReadsCensus } from '../scripts/performance/reads-census';
 import { ArrivalAttention } from '../src/presentation/arrival-attention';
-import { Owed } from '../src/ui/owed';
+import { Owed } from '../src/presentation/owed';
 
 // The warrior's golden walk with the full computation as the oracle (OR-1436, OR-1700): every rule passed over
 // unsolved (asleep in a pass, nothing it is held on written since, the part it is held on failing still) is solved

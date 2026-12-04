@@ -136,7 +136,7 @@
    "facts": 2,
    "creatures": 1
   },
-  "src/presentation/entity-card.ts": {
+  "src/ui/entity-card.ts": {
    "world": 2,
    "facts": 5
   },
@@ -286,7 +286,7 @@
   "src/presentation/overland.ts": {
    "world": 5
   },
-  "src/ui/owed.ts": {
+  "src/presentation/owed.ts": {
    "world": 1,
    "facts": 1,
    "rules": 1
