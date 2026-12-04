@@ -51,7 +51,7 @@ export class MissionGates {
     }
     return MissionExit.criterion(d.name, count ?? 'not read', `at most ${d.most}`, count !== null && count <= d.most!);
   }
-  // The ratchet ledger (ratchets.json) keeps one entry a key: a field names an entry, or a prefix whose live entries count.
+  // The ratchet ledger (ratchets.json): a field names one entry, or a prefix counting its live entries.
   static field(path: string, field: string): unknown {
     try {
       if (path !== 'ratchets.json') { return HealthRead.field(this.read(path), field); }
