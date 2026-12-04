@@ -1,0 +1,21 @@
+// Moved from test/reach-gosses-company.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module gosses_reach "Gosse's Company, under the count" {
+  Spec press_coin "the loose screw beside the blank forme gives up the count's coin" seed "reach-gosses-coin" {
+    Put party at press_room.
+    Play "=+1", "Lift the loose screw beside the blank forme".
+    Expect gcCoinFound(party).
+    Expect holding(party, count_coin).
+  }
+
+  Spec bailiff_way "the bailiff who came for the costumes takes the Ash count out of the Soke" seed "reach-gosses-ash" {
+    Given befell(ash_count_begun).
+    Given bailiffWarned(grimsditch).
+    Put party at westgate.
+    Play "=+1".
+    Expect at(gc_sergeant, westgate).
+    Play "Ask Grimsditch to take the Ash count outside the Soke".
+    Expect gcBailiffWay(party).
+    Expect not at(gc_sergeant, westgate).
+  }
+}

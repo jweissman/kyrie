@@ -1,0 +1,22 @@
+// Moved from test/reach-house-that-grows.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module hhg_reach "The House That Grows, under the count" {
+  Spec well_coin "the reset stone beside Haddo's well gives up the count's coin" seed "reach-hhg" {
+    Put party at haddo_well.
+    Play "Lift the reset stone beside Haddo's well".
+    Expect htgCoinFound(party).
+  }
+
+  Spec sabine_sent "the war brings Sabine to the barley, and Haddo's evidence sends her away" seed "reach-hhg-war" {
+    Given befell(ash_count_begun).
+    Put party at barley.
+    Play "=+1".
+    Expect at(htg_sabine, barley).
+    Expect at(htg_panes, barley).
+    Put party at root_cellar.
+    Play "Read the backward tally scratched inside the glass room".
+    Put party at barley.
+    Play "Show Haddo Sabine's backward tally".
+    Expect befell(glass_mage_broken).
+  }
+}

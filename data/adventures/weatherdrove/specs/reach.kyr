@@ -1,0 +1,24 @@
+// Moved from test/reach-weatherdrove.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module weatherdrove_reach "Weatherdrove, under the count" {
+  Spec pen_coin "the turf at the rim of the empty pen hides the count's coin" seed "reach-weatherdrove" {
+    Put party at pen.
+    Play "Cut the turf at the rim of the empty pen".
+    Expect wdCoinFound(party).
+    Expect holding(party, count_coin).
+  }
+
+  Spec tallymen_broken "the war brings the Tallymen to the heaps, and Ysolde breaks their account by the erased roster"
+    seed "reach-weatherdrove" {
+    Given befell(ash_count_begun).
+    Put party at heaps.
+    Play "=+1".
+    Expect at(wd_tallymen, heaps).
+    Expect at(wd_coffle, heaps).
+    Put party at pan_house.
+    Play "Search the pan-house for the first salt-hands' roster".
+    Put party at heaps.
+    Play "Show Ysolde the erased salt-hands' roster".
+    Expect befell(tallymen_broken).
+  }
+}

@@ -1,0 +1,24 @@
+// Moved from test/reach-goingbank.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module goingbank_reach "Goingbank, under the count" {
+  Spec board_coin "the loose peg in the newest knot-board gives up the count's coin" seed "reach-goingbank" {
+    Put party at loft.
+    Play "Pull the loose peg from the newest knot-board".
+    Expect gbCoinFound(party).
+    Expect holding(party, count_coin).
+  }
+
+  Spec riders_turned "the war brings Redhand to the west plait, and Osbel turns his riders by the old gap-cord"
+    seed "reach-goingbank" {
+    Given befell(ash_count_begun).
+    Put party at plait_west.
+    Play "=+1".
+    Expect at(gb_redhand, plait_west).
+    Expect at(gb_riders, plait_west).
+    Put party at loft.
+    Play "Search the plaiters' loft for Sabra's oldest gap-cord".
+    Put party at plait_west.
+    Play "Show Osbel the old cord's account of the moving bank".
+    Expect befell(redhand_broken).
+  }
+}

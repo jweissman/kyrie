@@ -1,0 +1,22 @@
+// Moved from test/reach-eelbell.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module eelbell_reach "Eelbell, under the count" {
+  Spec warden_coin "the old tide-mark under the tower wall hides the Warden coin" seed "reach-eelbell-coin" {
+    Put party at gate_foot.
+    Play "=+1", "Probe the old tide-mark under the tower wall".
+    Expect elCoinFound(party).
+    Expect holding(party, count_coin).
+  }
+
+  Spec smoke_turn "Wickens's smoke, turned, loses the collectors' tally" seed "reach-eelbell-ash" {
+    Given befell(ash_count_begun).
+    Put party at clearing.
+    Play "=+1".
+    Expect at(el_factor, clearing).
+    Play "Mind the clamp's vents for Wickens while he walks his legs".
+    Expect helpedWickens(party).
+    Play "Turn Wickens's vents and lose the tally in the smoke".
+    Expect elSmokeTurn(party).
+    Expect not at(el_factor, clearing).
+  }
+}

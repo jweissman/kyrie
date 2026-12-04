@@ -1,0 +1,24 @@
+// Moved from test/reach-muster.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module muster_reach "Muster, under the count" {
+  Spec road_coin "the loose stone under the XLI milestone gives up the count's coin" seed "reach-muster" {
+    Put party at causeway2.
+    Play "Lift the loose stone under the XLI milestone".
+    Expect muCoinFound(party).
+    Expect holding(party, count_coin).
+  }
+
+  Spec column_broken "the war brings Hask to the green, and the reeve breaks his column by the cohort's sealed order"
+    seed "reach-muster" {
+    Given befell(ash_count_begun).
+    Put party at green.
+    Play "=+1".
+    Expect at(mu_general, green).
+    Expect at(mu_column, green).
+    Put party at causeway2.
+    Play "Search the unnumbered mile for the cohort's sealed order".
+    Put party at green.
+    Play "Show Cattermole the Cohort's sealed road order".
+    Expect befell(general_broken).
+  }
+}

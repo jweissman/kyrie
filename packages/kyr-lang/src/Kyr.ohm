@@ -112,7 +112,16 @@ Kyr <: KyrEffect {
   SpecSeed = "seed" (string | ident)
   SpecFrom = "from" NonemptyListOf<ident, ",">
   SpecIn = "in" string
-  SpecStep = SpecPlay | SpecFight | SpecRoll | SpecCoin | SpecMark | SpecExpect
+  SpecStep = SpecPlay | SpecFight | SpecRoll | SpecCoin | SpecMark | SpecGiven | SpecPut | SpecGive | SpecExpect
+  // A fact made so, or someone set down somewhere (the company with the place's darkness lifted), without the steps
+  // that would: for a spec of a room's contents, not of the way to it (OR-7495; the old specs' Placed.at, j.assert).
+  // And a thing handed to someone, as the hand-over consequence hands it (Give briar_crown to party.).
+  //   Given befell(ash_count_begun). Put party at cellar_arcade.
+  SpecGiven = "Given" Call "."
+  SpecPut = "Put" ident SpecWhere "."
+  SpecWhere = "at" ident
+  SpecGive = "Give" ident SpecWhom "."
+  SpecWhom = "to" ident
   // A measure's figure kept, for a claim of how it changes after: `Mark quantity(party, gold).` … `Expect measure
   // quantity(party, gold) = 20 more.`
   // `Mark page.` keeps where the page stands, for words told since (Expect told since "…").

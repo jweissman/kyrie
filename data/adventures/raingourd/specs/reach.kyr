@@ -1,0 +1,40 @@
+// Moved from test/reach-raingourd.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module raingourd_reach "The Rain-Gourd, under the count" {
+  Spec lip_coin "the coin in the lip of the fall is offered only to whoever has been behind it" seed "reach-raingourd-coin" {
+    Put party at pool.
+    Play "=+1".
+    Expect no choice "Reach back in behind the fall for the green glint in the lip".
+    Given firstWater(party).
+    Play "=+1".
+    Expect choice "Reach back in behind the fall for the green glint in the lip".
+  }
+
+  Spec factor_seizes "the Ash factor seizes the full gourd for his casks at the waterfront" seed "reach-raingourd-factor" {
+    Given befell(ash_count_begun).
+    Play "To the waterfront at Palla".
+    Expect at(rg_factor, waterfront).
+    Mark page.
+    Play "To Oyelle's door", "Ask Oyelle about the gourd", "Offer to carry the gourd", "To the waterfront at Palla",
+      "To the long beach", "To the cane valley", "To the path through the cane", "To the pool under the falls",
+      "Fill the gourd from the pool", "To the path through the cane", "To the cane valley", "To the long beach",
+      "To the waterfront at Palla".
+    Expect rgSeized(party).
+    Expect told since "Two coppers, since it is cold".
+  }
+
+  Spec rain_sends "the rain Oyelle brings down sends the Ash factor away" seed "reach-raingourd-oyelle" {
+    Given befell(ash_count_begun).
+    Play "To the waterfront at Palla", "To Oyelle's door", "Ask Oyelle about the gourd", "Offer to carry the gourd",
+      "Ask Oyelle whether she would come down", "To the waterfront at Palla", "To the bathing cove",
+      "Ask Tobi about the ledge", "Ask him to come with you", "To the waterfront at Palla", "To the long beach",
+      "To the cane valley", "To the path through the cane", "To the pool under the falls", "Follow Tobi in along the ledge",
+      "To the path through the cane", "To the cane valley", "To the long beach", "To the waterfront at Palla",
+      "To Oyelle's door", "Help Oyelle down the goat-track".
+    Expect not rgSeized(party).
+    Play "Hold the gourd for Oyelle", "Wait and watch", "Wait and watch".
+    Expect state(sky, rain_sky).
+    Expect rgFactorGone(party).
+    Expect not at(rg_factor, waterfront).
+  }
+}

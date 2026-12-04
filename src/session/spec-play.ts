@@ -1,4 +1,5 @@
 import type { AdventureSpec, Bound, SpecClaim, SpecOpening, SpecStep } from 'kyr-lang';
+import { ModuleWriter } from 'kyr-lang';
 import { Journey } from './journey';
 
 // An adventure's spec played (AdventureSpecs; doc/design/direction-2026-12-01-authoring.md, "Specs that belong to their
@@ -46,6 +47,9 @@ export class SpecPlay {
       case 'roll': j.roll(step.die === 'free' ? undefined : step.die); return;
       case 'coin': j.coin(step.amount); return;
       case 'mark': this.marks.set(SpecPlay.key(step), this.measure(step)); return;
+      case 'given': j.assert(step.name, ...step.args); return;
+      case 'put': SpecPlay.put(j, step.who, step.place); return;
+      case 'give': j.give(step.item, step.to); return;
       case 'page': this.since = j.taken.length; return;
       case 'expect': this.claim(step.claim); return;
     }
@@ -105,6 +109,16 @@ export class SpecPlay {
   }
   // What the player was told: each step's page, and the words the module wrote for it (since a step, if one is given).
   private told(from = 0): string { return this.journey.taken.slice(from).map(t => `[${t.label}] ${t.page} ${t.told}`).join('\n'); }
+  // Someone set down somewhere, and where it is the company, the place's darkness lifted (Put: the room's contents
+  // tested, not the way to it, as the old specs' Placed.at set it).
+  private static put(j: Journey, who: string, place: string): void {
+    j.put(who, place);
+    const world = j.campaign.world, at = world.one('at', 'party');
+    if (who !== 'party' || !at || !world.module.relations.some(r => r.name === 'unlit')) { return; }
+    if (world.test(ModuleWriter.call('unlit', at))) {
+      j.campaign.commitWorld(world.apply([{ kind: 'retract', call: ModuleWriter.call('unlit', at) }]));
+    }
+  }
   // A measure's figure: `minutes` alone is the clock's, in minutes (the watch's ten and the readout's own).
   private measure(m: { name: string; args: string[] }): number {
     return m.name === 'minutes' && !m.args.length ? this.journey.minutes() : this.journey.measure(m.name, ...m.args);

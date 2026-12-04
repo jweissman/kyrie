@@ -1,0 +1,20 @@
+// Moved from test/reach-cleave.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module cleave_reach "Cleave, under the count" {
+  Spec crossing_coin "the old anchor-stone at the Stub hides the count's coin" seed "reach-cleave-coin" {
+    Put party at stub.
+    Play "=+1", "Lift the old anchor-stone at the Stub".
+    Expect clCoinFound(party).
+    Expect holding(party, count_coin).
+  }
+
+  Spec levy_diverted "Ned's basket sent under the Ash board diverts the levy" seed "reach-cleave-ash" {
+    Given befell(ash_count_begun).
+    Put party at shed.
+    Play "=+1".
+    Expect at(cl_counter, shed).
+    Play "Ask Ned what he makes of the old bridge", "Send Ned's basket under the Ash board".
+    Expect clDiversion(party).
+    Expect not at(cl_counter, shed).
+  }
+}

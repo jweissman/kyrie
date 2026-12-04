@@ -1,0 +1,22 @@
+// Moved from test/reach-leaving.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module leaving_reach "The Leaving Supper, under the count" {
+  Spec weir_coin "the reversed nail in the eel-smokehouse plank gives up the count's coin" seed "reach-leaving" {
+    Put party at weir.
+    Play "Pull the reversed nail from the eel-smokehouse plank".
+    Expect leaCoinFound(party).
+  }
+
+  Spec colours_returned "the war brings Drey to the camp, and his false colours go back to Gannick" seed "reach-leaving-war" {
+    Given befell(ash_count_begun).
+    Put party at camp.
+    Play "=+1".
+    Expect at(lea_drey, camp).
+    Expect at(lea_drey_guards, camp).
+    Put party at kitchen.
+    Play "Search under the Bell and Barrow's old table for the real colours".
+    Put party at camp.
+    Play "Show Captain Gannick the colours Drey sold".
+    Expect befell(turncoat_broken).
+  }
+}

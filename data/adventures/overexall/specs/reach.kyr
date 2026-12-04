@@ -1,0 +1,41 @@
+// Moved from test/reach-overexall.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
+// company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
+Module overexall_reach "Over Exall, under the count" {
+  Spec fleece_coin "a coin is bound into the fleece on the bell's clapper" seed "reach-overexall-coin" {
+    Put party at bell_chamber.
+    Play "=+1", "Unwind the fleece from the bell".
+    Expect holding(party, count_coin).
+  }
+
+  Spec shamed "a shamed Saley will not sell the Lodger to the Ash's engineer" seed "reach-overexall-shamed" {
+    Given befell(ash_count_begun).
+    Put party at field.
+    Play "=+1".
+    Expect at(ox_sleat, field).
+    Given saleyShamed(party).
+    Play "=+1".
+    Expect oxSleatGone(party).
+    Expect not at(ox_sleat, field).
+  }
+
+  Spec struck "a whale struck while he waits goes east on his carts" seed "reach-overexall-struck" {
+    Given befell(ash_count_begun).
+    Put party at field.
+    Play "=+1".
+    Expect at(ox_sleat, field).
+    Given struck(party).
+    Play "=+1".
+    Expect oxSold(party).
+  }
+
+  Spec paid "a company on the Ash board can take his silver, and the Tarpaulin knows it" seed "reach-overexall-paid" {
+    Given befell(ash_count_begun).
+    Put party at field.
+    Play "=+1".
+    Expect at(ox_sleat, field).
+    Given befell(company_sworn_ash).
+    Play "=+1", "Take Sleat's silver".
+    Expect oxPaid(party).
+    Expect choice "Cut the cable on Sleat".
+  }
+}
