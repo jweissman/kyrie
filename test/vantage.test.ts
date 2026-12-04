@@ -77,9 +77,11 @@ describe('somewhere high', () => {
       .toEqual(['Palelake']);
   }, 120000);
   // Through a spyglass, nothing past a hex or two either (OR-1253): the climb shows the place's neighbourhood alone.
+  // On a mountain country's first town, whose shrine has a tower (pine's frost country now begins in the coast's town,
+  // which has none: OR-7590).
   it('shows nothing past a hex or two, even through a spyglass', async () => {
-    const w = await WorldAssembler.assemble('pine', NodeBundleSource.shared, { standing: [] });
-    const s = await PlaySession.start(w.path, 'pine', w.source), c = s.campaign;
+    const w = await WorldAssembler.assemble('high30', NodeBundleSource.shared, { standing: [] });
+    const s = await PlaySession.start(w.path, 'high30', w.source), c = s.campaign;
     await GeneratedWorld.travel(s, 's1_shop');
     const buy = PlayerView.choices(c).find(x => x.choice.name === 'Buy a spyglass for Elen · 15 coin')!;
     await s.leg(buy.choice.id);

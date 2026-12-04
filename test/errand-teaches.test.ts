@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../src/world/world-assembler';
-import { RegionWorks } from '../src/world/region-works';
+import { RegionWriter } from '../src/world/region-writer';
 import { Origins } from '../src/world/origins';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 
@@ -23,7 +23,10 @@ class Errand {
     if (!bound) { return undefined; }
     const delving = bound.imports.delving![0].replace(/^region\./, '');
     const waits = [bound.imports.history![0], bound.imports.fate![0]].map(x => x.replace(/^region\./, ''));
-    const teaches = RegionWorks.lines(region, {}, CanonVocabulary.context()).flatMap(l => {
+    // The country's whole Kyr: a work of the makers out in it (RegionWorks), or, in a first town's country (the woods'
+    // or the coast's: SettlementArchetypes), the deep beside the town, where the errand is sent (ReferenceOrigins).
+    const text = RegionWriter.source(region, { size: 1, contacts: [] }, {}, CanonVocabulary.context());
+    const teaches = text.split('\n').flatMap(l => {
       const m = new RegExp(`^\\s*Observe \\S+ at (${delving}\\S*) .* teaches (\\S+)\\.$`).exec(l);
       return m ? [m[2]!] : [];
     });
