@@ -11,7 +11,7 @@
    existing dark glass UI"): no dark table and no leaf laid on it, the paper under the whole window from edge to edge,
    as the Encyclopedia's own pages are (Folio.book), its head on the same paper in its inks, its words inside the safe
    zone. The theme is the engine's hint (Question.books.theme, PageHints.theme), the frame's to apply. */
-[data-theme="folio"] { --folio-paper: #AE9C7C; --folio-x: clamp(18px, 3.4vw, 48px);
+[data-theme="folio"] { --folio-paper: #AE9C7C; --folio-x: clamp(20px, 5vw, 72px);
   /* One strict type scale on the paper (OR-5145): a page's title, a card's or a section's subtitle, the body, and the
      caption every label, kicker and how is set in; no other size. */
   --fs-title: 34px; --fs-subtitle: 21px; --fs-body: 16px; --fs-caption: 12px;
@@ -140,7 +140,12 @@
    heading and line, its cards), a group of cards to a kind, each card a note's kicker, heading and line, smaller than
    the four's; a note's page its words a reading measure wide, how each was learned a caption under it. */
 [data-theme="folio"] .notes-book .notes-group { margin: 0 0 6px; }
-[data-theme="folio"] .notes-book .notes-group > .book-running { margin: 18px 0 10px; }
+/* A group's head stands apart from what it holds (the external critique of 3 December, OR-7505: the groups' heads had
+   blended into the body in the caption's size): the subtitle's size and weight, in sentence case, ruled under by a
+   hairline, the paper's own ink; no hue. */
+[data-theme="folio"] .notes-book .notes-group > .book-running { margin: 26px 0 12px; padding-bottom: 6px;
+  font: 500 var(--fs-subtitle)/1.2 var(--do); letter-spacing: 0; text-transform: none; color: var(--ink);
+  border-bottom: 1px solid var(--edge); }
 .notes-book .book-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 12px; margin: 0 0 12px; }
 .notes-book .note-card { min-height: 0; gap: 4px; padding: 14px 18px 12px; }
 .notes-book .note-card h2 { font: 400 var(--fs-subtitle)/1.2 var(--do); }
@@ -242,7 +247,7 @@
 :root [data-theme="folio"] .character .can .chips button { font-size: var(--fs-body); }
 :root [data-theme="folio"] .character .can .read { margin: 6px 0 0; font-size: var(--fs-body); max-width: 62ch; }
 :root [data-theme="folio"] .character .skill-line { margin: 0; font-size: var(--fs-body); line-height: 1.5; }
-:root [data-theme="folio"] .character .kit ul.pack-grid { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 6px; }
+:root [data-theme="folio"] .character .kit ul.pack-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
 :root [data-theme="folio"] .character .kit .pack-chosen .pack-large { width: 56px; height: 56px; }
 :root [data-theme="folio"] .character .kit .pack-chosen h4 { font-size: var(--fs-body); }
 /* Who they are: the persona's four quarters side by side, each its name small over its words, read as a line of prose. */
