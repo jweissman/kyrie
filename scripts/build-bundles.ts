@@ -4,8 +4,10 @@ import { PerkReading } from './perk-reading';
 import { AtomicFile } from '../src/cli/atomic-file';
 import { readFile } from 'node:fs/promises';
 import type { Encounters } from '../src/cli/srd-encounters';
+import { QualityBaseline } from './quality/baseline';
 
 GenerationStones.write(process.cwd());
+await QualityBaseline.write();
 await PerkReading.write(process.cwd());
 await AssetCatalog.write(process.cwd());
 const { PerkMap } = await import('./perk-map');

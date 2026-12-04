@@ -36,7 +36,7 @@ describe('haystack', () => {
 
   it('finds and parses every JSON ratchet source', () => {
     const sources = Haystack.ratchetSources();
-    expect(sources.some(r => r.path === 'scripts/quality/baseline.json')).toBe(true);
+    expect(sources.some(r => r.path === 'ratchets.json')).toBe(true);
     expect(sources.some(r => r.path === 'scripts/quantity/baseline.json')).toBe(true);
     expect(sources.some(r => r.path === 'doc/architecture/feature-census.json')).toBe(true);
     expect(sources.every(r => r.valid)).toBe(true);
