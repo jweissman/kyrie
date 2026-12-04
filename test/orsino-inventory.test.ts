@@ -4,6 +4,7 @@ import { OrsinoRegistry } from '../src/registry/orsino-registry';
 import { CatalogLedger } from '../src/registry/catalog-ledger';
 import { OrsinoInventory } from '../src/registry/orsino-inventory';
 import { OrsinoInventoryReport } from '../src/registry/orsino-inventory-report';
+import { OrsinoRegistryTool } from '../src/cli/orsino-registry';
 
 // Every entry of Orsino's corpus has a place in the inventory: where its family goes in Kyr, and its own status read
 // off what Kyr has and draws. Nothing is integrated without a destination that exists; nothing short of integrated is
@@ -45,7 +46,8 @@ describe('the Orsino inventory', () => {
     }
   });
 
-  it('is committed as computed', () => {
+  it('builds the inventory as computed', async () => {
+    expect(await OrsinoRegistryTool.main(['inventory'])).toBe(0);
     expect(JSON.parse(readFileSync('data/sources/orsino/inventory.json', 'utf8'))).toEqual(JSON.parse(JSON.stringify(inventory)));
     expect(readFileSync('doc/architecture/orsino-inventory.md', 'utf8')).toBe(OrsinoInventoryReport.render(inventory));
   });

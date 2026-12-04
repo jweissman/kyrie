@@ -10,6 +10,9 @@ out
 /doc/lookbook/frame-census.json
 /data/generation/tables/stones.generated.json
 /data/generation/scenes/orsino-world.json
+/data/sources/orsino/inventory.json
+/doc/architecture/orsino-inventory.md
+/doc/architecture/orsino-coverage.md
 /src/canon/perks.read.generated.json
 /data/catalog/orsino/abilities.json
 /data/catalog/orsino/backgrounds.json
