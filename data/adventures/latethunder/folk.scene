@@ -2,50 +2,6 @@
 id: latethunder
 title: The Late Thunder
 ---
-// ── Evert Ashgrove, who has the wool ─────────────────────────────────────────────────────────────────────────────
-PERSON evert: Evert Ashgrove, at mill_floor
-Role "miller and fuller". Ancestry human. Pronouns he. Manner grim. Peaceable.
-*Flour to the elbows and a face the same colour. Behind him bales of wool stand to the rafters.*
-EVERT ASHGROVE (before you have spoken). No. Not unless it's lifting.
-AGAIN:
-EVERT (with a bale on his shoulder). Well?
----
-SCENE evert-wool with evert
-> [once] Ask Evert what the wool is for
-EVERT (CONT'D). To put across the Neck of the field, where it narrows. Forty yards, head-high, packed hard. Wool eats sound.
-*He sets the bale down.*
-EVERT. It took the roof off Over-Cleugh's dairy in a breath. The farmer's wife has not heard her children since. When that reaches my race it will bring the wheel down, then the dam. The dam is Brattle. Third noon, I shall have it stacked. Help, or stand clear.
-(learn wall_plan)
-> [once] Ask Evert about his brother
-EVERT (CONT'D). Hawin went out to the edge in his twentieth year, to hear what the Listeners said they heard.
-*Evert wipes his palms, which changes nothing.*
-EVERT. He heard it. He's heard nothing since. I will not have the dale go the same way. Call me hard after.
-(learn hawin_deaf)
-> [once] [if you know laugh_known] Tell Evert a girl is laughing in the edge of it
-*He sits down on a bale, slowly.*
-EVERT (CONT'D). A girl laughing.
-*He says it twice, as one tries a foreign word.*
-EVERT. Gert's girl.
-*His face does what flour does not hide.*
-EVERT. Don't tell Gert it is laughing. She will want to stand in front of it.
-(Assert evertDoubts(party).)
-> [once] [if you know twin_halves] [if you know bease_held] Tell Evert the wool will bury a girl alive
-EVERT (CONT'D). Say that plainly.
-*You do. Evert Ashgrove turns to the bales he has sheared and sold and carried for thirty years.*
-EVERT. A sound smothered doesn't stop. It lies down inside the wool and goes on.
-*He turns away.*
-EVERT. Find me another thing to put in front of my dam. Bring me better, and the wool stays where it lies.
-(Assert evertDoubts(party).)
-> [once] [if wall is pulled] Ask Evert about the wool across the Neck
-EVERT. You pulled it down. Forty yards of fleece. I dried that.
-*He does not shout, but the flour comes off his sleeves in a little cloud.*
-EVERT. If you are wrong, I shall say so at the funeral.
-(learn evert_wronged)
----
-EVENT evert_holds once when evertDoubts(party) and (gertWilling(party) or hawinWilling(party)) and not evertStopped(party) and not state(wall, built)
-*Word goes round the dale by the washing-lines that the thunder is to be answered. Evert Ashgrove has taken his wool-carts off the Neck, put them back in the mill-yard, and sat on one.*
-(evertStopped)
----
 // ── Hawin Ashgrove, who hears through his palms ──────────────────────────────────────────────────────────────────
 PERSON hawin: Hawin Ashgrove, at ringing_chamber
 Role "ringer of Great Tuesday". Ancestry human. Pronouns he. Manner compassionate. Peaceable.
