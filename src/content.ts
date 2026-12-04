@@ -189,6 +189,21 @@ export class Content {
     randomIdentity = id): Creature {
     return Costs.time('creature', () => this.created(catalog, id, asked, randomIdentity), { id: asked.raceId ?? asked.classId ?? id });
   }
+  // The same creature, its persona drawn only when it is first read (OR-7432: of a world's four hundred people, the
+  // golden walk meets five, and the persona's draw was half of making each). The draw is keyed by who they are (see
+  // person), never by when it is made, so the persona read first or last is the same. persona: undefined where a
+  // person's is deferred (the key kept where it lies, so the record reads as it did), and the draw to fill it.
+  createDeferred(catalog: ItemCatalog, id: string, asked: CreatureGenerationContext = {},
+    randomIdentity = id): { creature: Creature; persona?: () => string } {
+    const deferred: { persona?: () => string } = {};
+    this.deferring = deferred;
+    try {
+      const creature = this.createCreature(catalog, id, asked, randomIdentity);
+      return { creature, ...deferred };
+    } finally { this.deferring = undefined; }
+  }
+  // Where the creature being made keeps its persona's draw for later (createDeferred).
+  private deferring?: { persona?: () => string };
   private created(catalog: ItemCatalog, id: string, asked: CreatureGenerationContext, random: string): Creature {
     // A kind by a name it was once known by (organisms.json's grey wolf is the wolf: data/catalog/aliases.json).
     const context = asked.raceId ? { ...asked, raceId: Canon.resolve('species', asked.raceId) as RaceId } : asked;
@@ -214,7 +229,7 @@ export class Content {
     const kind = ancestry?.nameGroup ?? (Object.hasOwn(tables.forename.groups, raceId) ? raceId : 'hero');
     const generated = { ...stream('attributes').generate('attributes'),
       name: String(stream('name').generate('creature_name', { kind }).name) };
-    const person = species ? undefined : this.person(random, context, { raceId, kind, classId }, generated.name);
+    const persona = species ? undefined : this.persona(random, context, { raceId, kind, classId }, generated.name);
     const level = context.level ?? (species ? catalog.creature(raceId).statistics?.level : undefined) ?? 1;
     const chassis = Creation.chassis(catalog, raceId, classId, level);
     // Dice placed at creation are already placed where the calling wants them (Rolls.suited): its bonus is not added
@@ -224,8 +239,9 @@ export class Content {
     const scores = Object.fromEntries(CreatureSchema.attributes.map(key => [key, Math.max(1,
       (chassis.fixed?.[key] ?? context.rolled?.[key] ?? Content.score(generated, key))
         + (chassis.attributes[key] ?? 0) - ((placed as Partial<Record<Attribute, number>>)[key] ?? 0))]));
-    const creature: Creature = { id, name: String(person?.name ?? context.name ?? generated.name), raceId,
-      ...classId ? { classId } : {}, ...person ? { persona: Persona.pack(person, context.persona) } : {},
+    // The person template keeps the name it is given (person), so a person's name is the one drawn here.
+    const creature: Creature = { id, name: String(context.name ?? generated.name), raceId,
+      ...classId ? { classId } : {}, ...persona !== undefined || this.deferring?.persona ? { persona } : {},
       base: { ...scores as Record<Attribute, number>, level, abilities: [], maxHp: 1, maxMana: 0, speed: 0 },
       state: { hp: 1, mana: 0, gold: 0, experience: 0, learnedAbilities: [], conditions: [] } };
     if (context.backgroundId) { creature.backgroundId = context.backgroundId; }
@@ -277,6 +293,17 @@ export class Content {
   // keyed by who they are: their place in the world and the name, people and calling they are made with (a life begun
   // as Nell the thief in a world's first place is not Elen the ranger begun there, as the draws keyed by the place
   // alone had made them).
+  // Its persona packed, or none yet where it is deferred (createDeferred), its draw kept to be made when first read.
+  private persona(random: string, context: CreatureGenerationContext,
+    known: { raceId: string; kind: string; classId?: string }, drawn: DeemValue): string | undefined {
+    const draw = this.packed.bind(this, random, context, known, drawn);
+    if (this.deferring) { this.deferring.persona = draw; return undefined; }
+    return draw();
+  }
+  private packed(random: string, context: CreatureGenerationContext,
+    known: { raceId: string; kind: string; classId?: string }, drawn: DeemValue): string {
+    return Persona.pack(this.person(random, context, known, drawn), context.persona);
+  }
   private person(random: string, context: CreatureGenerationContext,
     known: { raceId: string; kind: string; classId?: string }, drawn: DeemValue): Record<string, DeemValue> {
     const name = String(context.name ?? drawn), who = [random, name, known.raceId, known.classId ?? ''].join(':');

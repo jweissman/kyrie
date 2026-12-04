@@ -51,12 +51,15 @@ export class ModuleInstallations {
   // part: a part joined among its host's own (ModuleExtension), its creatures where its campaign keeps them.
   static populate(next: CampaignInstance & { live?: World }, creatures: CreatureStore,
     current: Parameters<typeof Membership.live>[1], part = false) {
-    const had = new Set(Object.keys(current.inhabitants)), held = new Set(creatures.live.map(c => c.id));
+    const had = new Set(Object.keys(current.inhabitants)), held = new Set(creatures.ids);
     const actors = next.campaign!.actors.filter(a => !had.has(a.id));
     const added = next.campaign!.creatures.filter(c => !held.has(c.id));
     const catalog = CreatureStore.catalogOf(next.module.catalog);
-    const store = creatures.with(catalog, added.map(entry => this.creature(catalog, entry)),
-      part ? next.campaign!.creatures.map(c => c.id) : undefined);
+    // Their personas drawn as each is first read (OR-7432; see CreatureStore's deferred).
+    const made = added.map(entry => this.deferred(catalog, entry));
+    const store = creatures.with(catalog, made.map(m => m.creature),
+      part ? next.campaign!.creatures.map(c => c.id) : undefined,
+      new Map(made.flatMap(m => m.persona ? [[m.creature.id, m.persona] as const] : [])));
     const world = next.live ?? new World(next.module, next.world);
     CreatureFacts.initialize(world, actors, store);
     Progression.outcomes(world, next.campaign!);
@@ -74,6 +77,12 @@ export class ModuleInstallations {
     const creature = maker.createCreature(catalog, entry.id, entry.context, entry.seed ? 'self' : entry.id);
     creature.state.gold += entry.gold;
     return creature;
+  }
+  // The same, its persona's draw kept for its first reading (see Content.createDeferred).
+  private static deferred(catalog: ItemCatalog, entry: CampaignDefinition['creatures'][number]) {
+    const made = new Content(entry.seed!).createDeferred(catalog, entry.id, entry.context, entry.seed ? 'self' : entry.id);
+    made.creature.state.gold += entry.gold;
+    return made;
   }
   // What two installations both declare is kept once. Definitions are never changed after they are joined, so the
   // result shares them rather than copying. Shared definitions all come from one edition of the rules, and a module's

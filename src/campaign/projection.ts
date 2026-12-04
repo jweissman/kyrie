@@ -43,7 +43,7 @@ export class Projection {
     if (this.seen !== world || this.store !== was || this.revision !== was.version) { return copy; }
     copy.seen = to.world; copy.store = store; copy.revision = store.version;
     for (const [id, input] of this.inputs) {
-      const members = input.members.map(c => store.peek(c.id));
+      const members = input.members.map(c => input.actor.player ? store.peek(c.id) : store.bare(c.id));
       if (members.every((c, i) => JSON.stringify(c) === JSON.stringify(input.members[i]))) {
         copy.inputs.set(id, { ...input, members });
       }
@@ -118,7 +118,9 @@ export class Projection {
   }
   private stale(actor: CampaignActor, at: Scan, keep = true) {
     const was = this.inputs.get(actor.id), kept = was?.actor === actor ? was : undefined;
-    const members = at.records || !kept ? actor.members.map(id => at.store.peek(id)) : kept.members;
+    // No one's persona outside the company is drawn to project them (OR-7432; CreatureFacts).
+    const members = at.records || !kept
+      ? actor.members.map(id => actor.player ? at.store.peek(id) : at.store.bare(id)) : kept.members;
     const environment = at.places || !kept || at.moved.has(actor.id) ? Environment.of(at.world, actor.id)
       : kept.environment;
     if (keep) { this.inputs.set(actor.id, { actor, members, environment }); }

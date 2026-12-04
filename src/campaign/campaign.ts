@@ -104,7 +104,7 @@ export class Campaign implements WatchHost {
     const copy = Object.create(Campaign.prototype) as Campaign, arrays = CampaignCopies.arrays, world = this.world;
     const vocabulary = this.vocabulary.fork();
     const compiled = JoinedCheck.copied(this.compiled, arrays(this.compiled)), current = structuredClone(this.current);
-    const creatures = new CreatureStore(this.catalog, this.creatures.snapshot), committed = new CommittedWorld();
+    const creatures = this.creatures.copied(), committed = new CommittedWorld();
     const projection = this.projection.forked(world, this.creatures,
       { world: committed.share(current, compiled, world), store: creatures });
     Object.assign(copy, {
@@ -182,7 +182,7 @@ export class Campaign implements WatchHost {
     // Its schemas are its module's actions, written once (SavedSchemas: MT-27).
     const save = { version: 1 as const, actionFormat: 'schemas' as const, module: SemanticRecords.unwritten(this.module),
       ...SavedSchemas.of(this.definition, this.module), state: this.current,
-      creatures: live ? this.creatures.live as Creature[] : this.creatures.snapshot, events: this.log,
+      creatures: live ? this.creatures.settled as Creature[] : this.creatures.snapshot, events: this.log,
       encounter: this.encounter, observations: this.observations };
     return live ? save : structuredClone(save);
   }

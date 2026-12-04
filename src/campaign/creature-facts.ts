@@ -69,7 +69,9 @@ export class CreatureFacts {
   private static changes(world: World, actors: CampaignActor[], store: CreatureStore, partly?: Partly): Change[] {
     const scope = this.scope(world, store.catalog), changes: Change[] = [];
     for (const actor of actors) {
-      const members = actor.members.map(id => store.peek(id)), environment = Environment.of(world, actor.id);
+      // Only the company's persona is said (PersonaFacts): no one else's is drawn to project them (OR-7432).
+      const members = actor.members.map(id => actor.player ? store.peek(id) : store.bare(id));
+      const environment = Environment.of(world, actor.id);
       const placed: Scope = { ...scope, ...environment ? { at: { environment } } : {} };
       const part = actor === partly?.actor
         ? [...partly.environment ? CreatureCapabilities.of(actor, members, placed) : [],

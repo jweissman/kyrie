@@ -18,6 +18,9 @@ export class CreatureStore {
     return new CreatureStore(this.catalogOf(kinds), creatures);
   }
   private records = new Map<string, Creature>();
+  // The personas not yet drawn, by whose they are (OR-7432): filled in the record where it lies when it is first read
+  // (forced), the same draw whenever that is. A record shared with another store is filled for both.
+  private deferred = new Map<string, () => string>();
   private occupied = new Set<string>();
   private leases = new Map<CreatureLease, string[]>();
   // Incremented by every write, so derived views can tell when they are stale.
@@ -28,8 +31,9 @@ export class CreatureStore {
     for (const creature of creatures) { this.insert(creature); }
   }
   // One kept from before every gift of a sign was given holds them all (SkyGifts.borne).
-  insert(creature: Creature) {
+  insert(creature: Creature, persona?: () => string) {
     creature = SkyGifts.borne(Spellcasting.equip(structuredClone(creature)));
+    if (persona && creature.persona === undefined) { this.deferred.set(creature.id, persona); }
     CreatureSchema.validate(creature, this.catalog);
     if (this.records.has(creature.id)) { throw new Error(`Duplicate creature ${creature.id}`); }
     const owned = this.owned();
@@ -50,10 +54,13 @@ export class CreatureStore {
   // Of a campaign's kinds as they are now (a module installed brings its own, and creatures who carry them).
   // order: the ids in the order their campaign keeps them, where a module joins among others' rather than after them
   // (a part among its host's own: CompanyFirst); any other after them, as they were.
-  with(catalog: ItemCatalog, added: Creature[], order?: readonly string[]): CreatureStore {
+  // personas: those of the added whose draw is deferred (see deferred).
+  with(catalog: ItemCatalog, added: Creature[], order?: readonly string[],
+    personas?: ReadonlyMap<string, () => string>): CreatureStore {
     const next = new CreatureStore(catalog);
     next.records = new Map(this.records);
-    for (const creature of added) { next.insert(creature); }
+    next.deferred = new Map(this.deferred);
+    for (const creature of added) { next.insert(creature, personas?.get(creature.id)); }
     if (order) {
       const listed = order.filter(id => next.records.has(id)), seen = new Set(listed);
       next.records = new Map([...listed, ...[...next.records.keys()].filter(id => !seen.has(id))]
@@ -61,19 +68,48 @@ export class CreatureStore {
     }
     return next;
   }
-  get(id: string): Creature {
+  // The ids it holds, in order, none of their personas drawn (see deferred).
+  get ids(): string[] { return [...this.records.keys()]; }
+  // Whether a person's persona is still to be drawn (for the spec that proves it the same read first or last).
+  undrawn(id: string): boolean { return this.deferred.has(id) && this.records.get(id)?.persona === undefined; }
+  private forced(creature: Creature | undefined): Creature | undefined {
+    const draw = creature && this.deferred.get(creature.id);
+    if (draw) {
+      if (creature!.persona === undefined) { creature!.persona = draw(); }
+      this.deferred.delete(creature!.id);
+    }
+    return creature;
+  }
+  private forceAll(): void { for (const id of [...this.deferred.keys()]) { this.forced(this.records.get(id)); } }
+  // The live record without its persona drawn, for a reader that never reads one (CreatureFacts of everyone outside
+  // the company): never changed by the caller.
+  bare(id: string): Creature {
     const creature = this.records.get(id);
+    if (!creature) { throw new Error(`Unknown creature ${id}`); }
+    return creature;
+  }
+  get(id: string): Creature {
+    const creature = this.forced(this.records.get(id));
     if (!creature) { throw new Error(`Unknown creature ${id}`); }
     return structuredClone(creature);
   }
   // The live record, for reading only: no copy is made, so a caller must never change it.
   peek(id: string): Creature {
-    const creature = this.records.get(id);
+    const creature = this.forced(this.records.get(id));
     if (!creature) { throw new Error(`Unknown creature ${id}`); }
     return creature;
   }
   get hasActiveLeases(): boolean { return this.leases.size > 0; }
-  get snapshot(): Creature[] { return structuredClone([...this.records.values()]); }
+  // Another store of copies of its records, as one made of its snapshot would hold, the personas still to be drawn
+  // left to each store's first reading (a campaign forked: Campaign.fork).
+  copied(): CreatureStore {
+    const next = new CreatureStore(this.catalog);
+    next.records = new Map([...this.records].map(([id, c]) => [id, structuredClone(c)]));
+    next.deferred = new Map(this.deferred);
+    next.revision = next.records.size;
+    return next;
+  }
+  get snapshot(): Creature[] { this.forceAll(); return structuredClone([...this.records.values()]); }
   // The live records, for reading only: no copy is made, so a caller must never change them.
   // One list for a revision (frozen: never changed), not a copy at every ask: a turn asked for it about a hundred
   // times, each a copy of every record (OR-863).
@@ -84,6 +120,9 @@ export class CreatureStore {
     return this.listed.live;
   }
   private listed?: { at: number; live: readonly Creature[] };
+  // The live records with every persona drawn, as a save keeps them (live leaves a persona not yet read undrawn: a
+  // frame's every reading of who is where read them all, OR-7432).
+  get settled(): readonly Creature[] { this.forceAll(); return this.live; }
   // lent: the live records, uncopied, for a fight that only reads them and commits nothing (a rehearsal: Battle's
   // rehearsed), whose copies had been a twentieth of a reckoning's every fight.
   acquire(ids: string[], lent = false): CreatureLease {
