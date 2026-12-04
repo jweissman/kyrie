@@ -90,8 +90,7 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 296 → 301: five whole-world specs moved down to fragments on their horizons (inner-loop-1204, OR-7494).
 // 301 → 302: the gold on through a site's rooms been to, on probing, and out of a talk by its leave, on the kernel
 // (deeper-1203, OR-7363).
-// 302 → 303: the gold on through a site's rooms been to, on probing (deeper-1203, OR-7363).
-const kept = { horizon: 303, rules: 89 };
+const kept = { horizon: 302, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
