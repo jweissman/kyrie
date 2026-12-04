@@ -21,7 +21,7 @@ import { StartSnapshotPlan } from '../start-snapshots';
 
 export interface Reading { value: number | null; note: string }
 export type Walked = 'start' | 'first' | 'ahead' | 'aheadFirst' | 'turn' | 'still' | 'still95' | 'decision' | 'decision95' | 'leg' | 'leg95'
-  | 'page' | 'page95' | 'heap' | 'wide' | 'begun' | 'plateau' | 'toFight';
+  | 'page' | 'page95' | 'heap' | 'wide' | 'begun' | 'plateau' | 'toFight' | 'compile' | 'bind';
 // What one turn of the walk took: whole, its decision (the engine's act and the legal actions after it, Costs' act and
 // legal), and the journey's legs within it (each Travel.step whole, as the page takes a leg).
 type Stepped = Record<'step', (...a: unknown[]) => Promise<unknown>>;
@@ -55,12 +55,15 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; sp
 //               within a few MB of (doc/architecture/mission-22-beta/retention-2026-11-28.md; OR-2287)
 //   toFight:    the act that begins the walk's first fight (the badger in the adit), to the fight's first turn offered:
 //               the owner's play, 4 December, "it took a perceptually long time for a fight to start" (OR-7460)
+//   compile:    within the start, the modules installed (Costs' install: each loaded and compiled, parses kept), the
+//               language track's compile budget (its gate 0, 5 December)
+//   bind:       within the start, the installations' symbols bound (Costs' bind, ModuleSymbols.bind): binding's budget
 export class WalkTimings {
   private static legs: number[] = [];
   static async played(): Promise<Record<Walked, Reading>> {
     const t0 = performance.now(), o = PlayTool.parse(GoldenWalk.args());
     // Its world made ahead as it began, before --earned (which is done after a start), the keeping not counted.
-    const { journey } = await PlayTool.start({ ...o, earned: false });
+    const mark = Costs.mark(), { journey } = await PlayTool.start({ ...o, earned: false }), costs = Costs.since(mark);
     const ahead = await this.madeAhead(o, journey.session);
     Earned.grant(journey.session.campaign);
     const r = new Runner(journey.session);
@@ -82,7 +85,7 @@ export class WalkTimings {
     const wide = depths.read();
     return { ...this.started(begun, turns), ...this.takenAhead(ahead.dir), ...this.turned(turns),
       ...this.decided(turns), ...this.legged(turns), ...this.toFight(turns),
-      heap: this.kept(held, turns.length), ...this.held(held), ...await this.hosted(),
+      ...this.compiled(costs), heap: this.kept(held, turns.length), ...this.held(held), ...await this.hosted(),
       wide: { value: wide.intents, note: `of ${wide.rows} rows, ${wide.titles} titles wider than ${wide.width}` } };
   }
   // Between turns, as the page's host between frames while the player reads (DangerAhead): the fights an act here
@@ -106,6 +109,14 @@ export class WalkTimings {
   }
   private static fighting(r: Runner): boolean {
     return (r as unknown as { fight: { fighting: boolean } }).fight.fighting;
+  }
+  // What the start spent installing and binding the reference world's modules (gate 0, 5 December).
+  private static compiled(c: ReturnType<typeof Costs.since>): Pick<Record<Walked, Reading>, 'compile' | 'bind'> {
+    return { compile: { value: Math.round(c.install?.ms ?? 0), note: `installs ${this.over(c.install)}` },
+      bind: { value: Number((c.bind?.ms ?? 0).toFixed(1)), note: `bindings ${this.over(c.bind)}` } };
+  }
+  private static over(c?: { n: number; ms: number }): string {
+    return `${c?.n ?? 0} over the start, ${this.tenth(c?.ms ?? 0)} ms`;
   }
   // The turn that began the walk's first fight, whole, and where its time went (its act, by its receipts).
   private static toFight(turns: Turn[]): Pick<Record<Walked, Reading>, 'toFight'> {

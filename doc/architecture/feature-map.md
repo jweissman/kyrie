@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 322 capabilities, 156 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 663 pins (630 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1173 live rows, 374 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 322 capabilities, 157 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 663 pins (630 met, 2 missing, 31 unwritten; 66 experience pins in 6 families); 1175 live rows, 374 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1008,8 +1008,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Mechanisms whose parts explain what they do** · no representative · 0 met · 0 wanted · 0 defects
 - **Locks, springs, gears, counterweights, traps and barriers bound by their physics** · no representative · 0 met · 0 wanted · 0 defects
 - **Mechanisms inspected, worked, broken, mended, bypassed or turned to other use** · no representative · 0 met · 0 wanted · 0 defects
-- **Instruments with their own controls, without every thing modelled in three dimensions** · no representative · 0 met · 1 wanted · 0 defects
-  - requirement OR-7200 P1: An instrument is another way into the same authoritative actions, never a second action system: An…
+- **Instruments with their own controls, without every thing modelled in three dimensions** · represented · 1 met · 1 wanted · 0 defects
+  - requirement OR-7610 P1: The map's ways across country are the engine's rows, never composed by the page: on the page's map…
 - **A body's and a mind's powers deciding what can be worked** · no representative · 0 met · 0 wanted · 0 defects
 - **A skilled hand inventing what no beginner is offered** · no representative · 0 met · 0 wanted · 0 defects
 
@@ -1350,7 +1350,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 55 met · 40 wanted · 36 defects
+- **Rows, lenses and the frame** · represented · 56 met · 42 wanted · 36 defects
   - ✓ keeps the direction's rules over random sequences of events, rapid and interrupted, with an instrument and without
   - ✓ goes overview, attention, transition, focused inspection, sustained focus and deliberate return, and nothing else returns it
   - ✓ changes its mind mid-drift: the late arrival of the first focus is not the second's
@@ -1408,7 +1408,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2540 P2: Fourteen pages and parts are drawn outside the one frame (the lookbook's census,…
   - requirement OR-1121 P3: The Book's character sheet looks like a modern RPG layout where the handbook's leaves are its best…
   - requirement PA-13 P2: The name page as the identity work left it for the page (mission-22/identity/morgren.md): the…
-  - requirement OR-7201 P1: One lifecycle of attention and commitment across every instrument and the rows: available,…
+  - requirement OR-7611 P2: The opening's way straight on is the engine's row, never a command the page writes: Esc on the…
+  - requirement OR-7612 P2: The map's attention is the one machine's: the page's map (map-view.tsx, map-menu.tsx, the board)…
+  - requirement OR-7613 P2: The engine holds the attention every client draws: the machine (src/presentation/attention) is…
   - requirement OR-7204 P2: A return or reconsider action from the engine's understanding of what the protagonist just did:…
   - requirement OR-7270 P2: A row's commit speed as its expressive character: contested or ultraslow, and conditional; slow…
   - direction OR-7454 P2: The cursor is often too dim against the painting. Reconceive how a row and its cursor look and…
@@ -1971,10 +1973,10 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
   - CO-03 (Countries and regions), BO-12 (Markets and prices), WD-17 (The title and Play), US-04 (Aims and the gold thread)
 - **OR-521** :  · blocks 4 (0 P0/P1) over 3 capabilities
   - OR-532 (Aims and the gold thread), TB-12 (Playing in the terminal), GR-09 (Aims and the gold thread), OR-219 (Architecture and layers)
-- **AX-04** :  · blocks 3 (3 P0/P1) over 1 capabilities
-  - OR-144 (Start-up and loading), OR-137 (Start-up and loading), OR-127 (Start-up and loading)
 - **OR-442** :  · blocks 3 (0 P0/P1) over 2 capabilities
   - OR-454 (Paintings by terrain, subject, season, weather and light), CP-04 (Paintings and portraits), OR-46 (Paintings and portraits)
+- **AX-04** :  · blocks 2 (2 P0/P1) over 1 capabilities
+  - OR-144 (Start-up and loading), OR-137 (Start-up and loading)
 - **OR-2402** :  · blocks 1 (1 P0/P1) over 1 capabilities
   - OR-23 (Openings)
 - **OR-451** :  · blocks 1 (0 P0/P1) over 1 capabilities
@@ -1984,7 +1986,7 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
 - **WM-06** :  · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
 
-### Capabilities without a representative (166)
+### Capabilities without a representative (165)
 
 The first principle of housekeeping: every capability has a met scenario whose spec passes (the census:
 `bun scripts/features.ts census`, its ratchet doc/architecture/feature-census.json).
@@ -2084,7 +2086,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Mechanisms whose parts explain what they do (Skills, tools, craft and mechanisms) · 0 wanted · 0 defects
 - Locks, springs, gears, counterweights, traps and barriers bound by their physics (Skills, tools, craft and mechanisms) · 0 wanted · 0 defects
 - Mechanisms inspected, worked, broken, mended, bypassed or turned to other use (Skills, tools, craft and mechanisms) · 0 wanted · 0 defects
-- Instruments with their own controls, without every thing modelled in three dimensions (Skills, tools, craft and mechanisms) · 1 wanted · 0 defects
 - A body's and a mind's powers deciding what can be worked (Skills, tools, craft and mechanisms) · 0 wanted · 0 defects
 - A skilled hand inventing what no beginner is offered (Skills, tools, craft and mechanisms) · 0 wanted · 0 defects
 - Fighters who see threats imperfectly and act from where they stand, with what they have (Combat, danger and survival) · 0 wanted · 0 defects
@@ -2293,7 +2294,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds)
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds)
 
-### Capabilities asked for that no scenario proves (32)
+### Capabilities asked for that no scenario proves (31)
 
 - **Charms with identities and properties of their own, fitted or not** (Character development, charms and the Book): 2 wanted, 0 defects
 - **Every power given traced to its source and its terms** (Character development, charms and the Book): 1 wanted, 0 defects
@@ -2317,7 +2318,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Lies and concealment that keep what is said, believed and true apart** (Speech and social action): 1 wanted, 0 defects
 - **Gesture, signs, writing and ritual as ways to speak** (Speech and social action): 1 wanted, 0 defects
 - **Tools that change what can be done, how well and how fast** (Skills, tools, craft and mechanisms): 1 wanted, 0 defects
-- **Instruments with their own controls, without every thing modelled in three dimensions** (Skills, tools, craft and mechanisms): 1 wanted, 0 defects
 - **Many hands on work beyond one** (Work, production and logistics): 1 wanted, 0 defects
 - **Groups with identities, members, roles, means and purposes that outlast their people** (Households, companies and institutions): 1 wanted, 0 defects
 - **Status won or lost by birth, service, appointment, purchase, recognition or strife** (Law, crime and politics): 1 wanted, 0 defects
