@@ -83,6 +83,8 @@ export * from './scene-types';
 export * from './scene-voice';
 export * from './scene-map';
 export * from './scene-prose';
+export * from './persona-script';
+export * from './persona-binding';
 export * from './wikilinks';
 export * from './kyr-bound';
 export * from './kyr-command';

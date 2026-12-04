@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { Countries } from '../../src/world/countries';
-import { MercyPhrases, ModuleParser, SceneLowering, VocabularyContext } from 'kyr-lang';
+import { MercyPhrases, ModuleParser, SceneLowering, SceneModules, VocabularyContext } from 'kyr-lang';
 import { Knowing } from '../../src/presentation/knowing';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { Tiny } from '../support/tiny';
@@ -11,9 +11,10 @@ const phrases = MercyPhrases.library(readFileSync('data/rules/scene.mercy', 'utf
 const witnesses = Countries.provinces.map(country => {
   const manifest = join('data/adventures', country.bundle);
   const bundle = JSON.parse(readFileSync(manifest, 'utf8')) as { source: string | string[] };
-  // A province written as scene scripts is read as the Kyr they lower to (OR-5632: the Mild Intention).
+  // A province written as scene scripts is read as the Kyr they lower to (OR-5632: the Mild Intention), a person's own
+  // file among them (.persona, OR-7445).
   const files = (typeof bundle.source === 'string' ? [bundle.source] : bundle.source).map(f => join(dirname(manifest), f));
-  const scenes = files.filter(f => f.endsWith('.scene')).map(file => ({ file, text: readFileSync(file, 'utf8') }));
+  const scenes = files.filter(f => SceneModules.is(f)).map(file => ({ file, text: readFileSync(file, 'utf8') }));
   const sources = [...files.filter(f => f.endsWith('.kyr')).map(f => readFileSync(f, 'utf8')),
     ...scenes.length ? SceneLowering.texts(scenes, phrases).map(m => m.kyr) : []];
   // The witness's fact and its topic, read wherever the province keeps them: in one Kyr file, or the fact in a script's

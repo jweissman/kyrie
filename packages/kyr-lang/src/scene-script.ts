@@ -1,6 +1,7 @@
 import * as ohm from 'ohm-js';
 import scene from './Scene.recipe.json';
-import type { Beat, PageKind, SceneAct, SceneFile, ScenePage } from './scene-types';
+import { PersonaScript } from './persona-script';
+import type { Beat, PageKind, PersonaParts, SceneAct, SceneFile, ScenePage } from './scene-types';
 
 // The scene script read (Scene.ohm; doc/design/direction-2026-12-01-authoring.md): front matter and pages, each page a
 // run of beats as written, with its line. What a beat means is SceneLowering's; a text that is not a script is said
@@ -16,16 +17,41 @@ export class SceneScript {
       script: SceneScript.script, front: SceneScript.front, frontEntries: SceneScript.entries, page: SceneScript.page,
       blank: SceneScript.blank, comment: SceneScript.comment, fence: SceneScript.fence, choice: SceneScript.choice,
       slug: SceneScript.slug, transition: SceneScript.transition, speech: SceneScript.speech,
-      narration: SceneScript.narration, acts: SceneScript.acts, plain: SceneScript.plain, _iter: SceneScript.iter });
+      narration: SceneScript.narration, acts: SceneScript.acts, plain: SceneScript.plain, _iter: SceneScript.iter,
+      persona: SceneScript.persona, personaFront: SceneScript.personaFront, personaPages: SceneScript.personaPages });
     return this.made = { grammar, semantics };
   }
   static get grammar(): ohm.Grammar { return this.scene.grammar; }
+  // A script, or a person's own file (.persona) read as the script it is (PersonaScript).
   static read(text: string, file = 'scene'): SceneFile {
+    if (PersonaScript.is(file)) { return PersonaScript.read(this.parts(text, file), file); }
     const { grammar, semantics } = this.scene;
     const match = grammar.match(text.endsWith('\n') ? text : `${text}\n`, 'script');
     if (match.failed()) { throw new Error(`${file}: not a scene script: ${match.shortMessage ?? match.message}`); }
     const read = (semantics(match) as unknown as { read(): Omit<SceneFile, 'file'> }).read();
     return { file, ...read };
+  }
+  // A .persona's parts as written (Scene.ohm's persona): what they mean is PersonaScript's.
+  static parts(text: string, file: string): PersonaParts {
+    const { grammar, semantics } = this.scene;
+    const match = grammar.match(text.endsWith('\n') ? text : `${text}\n`, 'persona');
+    if (match.failed()) { throw new Error(`${file}: not a scene script: ${match.shortMessage ?? match.message}`); }
+    return (semantics(match) as unknown as { read(): PersonaParts }).read();
+  }
+  private static persona(this: void, front: Node, lines: Node, pages: Node): PersonaParts {
+    return { entries: SceneScript.value(front) as PersonaParts['entries'], lines: SceneScript.beats(lines),
+      pages: SceneScript.value(pages) as ScenePage[] };
+  }
+  private static personaPages(this: void, _s: Node, pages: Node, _b: Node, _e: Node): unknown {
+    return SceneScript.value(pages);
+  }
+  // Each entry of the front matter, at its line, and the column its value begins at.
+  private static personaFront(this: void, _lead: Node, front: Node): PersonaParts['entries'] {
+    return front.children[2]!.children[0]!.children.map(e => {
+      const [, key, value] = e.children as [Node, Node, Node], text = value.children[2]!, words = text.sourceString;
+      return { key: key.sourceString, value: words.trim(), line: SceneScript.at(e),
+        column: text.source.getLineAndColumn().colNum + (words.length - words.trimStart().length) };
+    });
   }
   private static value(this: void, n: Node): unknown { return (n as Node & { read(): unknown }).read(); }
   private static at(this: void, n: Node): number { return n.source.getLineAndColumn().lineNum; }

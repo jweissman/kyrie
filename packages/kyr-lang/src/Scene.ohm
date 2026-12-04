@@ -18,6 +18,12 @@
 //   > [when knows(party, ledger)] Show her the ledger: She reads it twice. (+1 Clue [The Wayworn Cult]) -> shown
 Scene {
   script = head pages blank* end
+  // A person's own file (.persona, OR-7445; doc/design/persona-form.md): who they are as front matter (person, name,
+  // at, role…), then what they say on meeting (and AGAIN:, FAREWELL:…), then their pages, each `---` apart.
+  persona = personaFront personaLines personaPages
+  personaFront = (blank | comment)* front
+  personaLines = pageLine*
+  personaPages = (separator page)* blank* end
   head = blank* front? lead
   pages = page? (separator page)*
   // Before any page, World Kyr of the whole file (fences) and comments.

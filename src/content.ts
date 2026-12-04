@@ -63,6 +63,9 @@ export type CreatureGenerationContext = Partial<Record<Attribute, number>> & {
   // The standing chosen at creation (data/standing/standings.json): the lot the life begins in, its station
   // a fact of the world (see Standings). Unsaid, a hero's.
   standing?: string;
+  // The persona words an author gave them (Persona wit 6.: a module's Person, OR-7445), each 1 to 6, kept over what
+  // the person template draws for the rest.
+  persona?: Record<string, number>;
   // A kind with Hit Dice has their listed average, unless its dice are rolled from its own seed (the SRD adaptation
   // briefing, §1: an optional rolled-monster mode, the same expression thrown).
   hitPoints?: 'listed' | 'rolled';
@@ -222,7 +225,7 @@ export class Content {
       (chassis.fixed?.[key] ?? context.rolled?.[key] ?? Content.score(generated, key))
         + (chassis.attributes[key] ?? 0) - ((placed as Partial<Record<Attribute, number>>)[key] ?? 0))]));
     const creature: Creature = { id, name: String(person?.name ?? context.name ?? generated.name), raceId,
-      ...classId ? { classId } : {}, ...person ? { persona: Persona.pack(person) } : {},
+      ...classId ? { classId } : {}, ...person ? { persona: Persona.pack(person, context.persona) } : {},
       base: { ...scores as Record<Attribute, number>, level, abilities: [], maxHp: 1, maxMana: 0, speed: 0 },
       state: { hp: 1, mana: 0, gold: 0, experience: 0, learnedAbilities: [], conditions: [] } };
     if (context.backgroundId) { creature.backgroundId = context.backgroundId; }

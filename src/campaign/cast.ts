@@ -40,6 +40,8 @@ export class Cast {
       && !ancestry.classes.includes(context.classId as string)) {
       context.raceId = (p as unknown as Record<string, unknown>).raceId ?? 'human'; provenance.raceId = 'default';
     }
+    // The persona words the author gave them, over what the person template draws (OR-7445).
+    if (p.persona) { context.persona = p.persona; provenance.persona = 'authored'; }
     // People of a module are Orsino NPCs: they prepare spells rather than choosing them as a player character does.
     context.prepared = true;
     // Creature constraints: generation may fill them in (a scenario's terrain or body); authored ones win. A species

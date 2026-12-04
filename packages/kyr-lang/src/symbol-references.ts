@@ -70,6 +70,10 @@ export class SymbolReferences {
       for (const trade of [...(p.sells ?? []), ...(p.buys ?? [])]) {
         this.add({ name: trade.what, sought: 'kind', role: 'mention', within, lexical: false });
       }
+      // Each persona word given them names a personaword of the shared rules (core.kyr's persona_wit).
+      for (const word of Object.keys(p.persona ?? {})) {
+        this.add({ name: `persona_${word}`, sought: 'entity', role: 'mention', within, lexical: false });
+      }
       for (const role of p.roles ?? []) { this.predicate(role.when, within, new Set()); }
       if (p.arrives) { this.predicate(p.arrives.when, within, new Set()); }
       if (p.seen) { this.predicate(p.seen, within, new Set(['?viewer'])); }

@@ -12,7 +12,8 @@ export class SceneModules {
   static readonly phrasesPath = 'data/rules/scene.mercy';
   private static readonly libraries = new Map<string, MercyPhrases>();
   private static readonly lowered = new Map<string, string[]>();
-  static is(path: string): boolean { return path.endsWith('.scene'); }
+  // A scene script, or a person's own file (.persona, OR-7445), which is read as one.
+  static is(path: string): boolean { return path.endsWith('.scene') || path.endsWith('.persona'); }
   // The texts of the files named (paths as read), each a scene lowered to Kyr.
   static async texts(paths: readonly string[], source: SceneReader): Promise<string[]> {
     return this.lower(paths, await Promise.all(paths.map(p => source.read(p))), source);

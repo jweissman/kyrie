@@ -53,6 +53,7 @@ export class PersonParser {
       if (part.field === 'offers' || part.field === 'sells' || part.field === 'buys') {
         ((p as unknown as Record<string, unknown[]>)[part.field] ??= []).push(part.value); continue;
       }
+      if (part.field === 'persona') { p.persona = PersonParser.graded(p.id, p.persona, part.value as [string, number][]); continue; }
       if (part.field === 'wants') { (p.wants ??= []).push(part.value as string); continue; }
       if (part.field === 'roles') { (p.roles ??= []).push(part.value as NonNullable<Person['roles']>[number]); continue; }
       if (part.field === 'words' || part.field === 'haunt') { manner.push(part.value as Manner); continue; }
@@ -267,6 +268,22 @@ export class PersonParser {
     return { field: 'horizon', value: Number(n.sourceString) };
   }
   static PersonPeaceable(_p: Node, _dot: Node): Field { return { field: 'peaceable', value: true }; }
+  static PersonPersona(_p: Node, list: Node, _dot: Node): Field {
+    return { field: 'persona', value: list.asIteration().children.map(g =>
+      [g.children[0]!.sourceString, Number(g.children[1]!.sourceString)]) };
+  }
+  // Each word once, each of 1 to 6 (a persona's scale: src/ports/persona.ts); which words there are is the symbol
+  // table's to say (each a personaword of the shared rules: SymbolReferences).
+  static graded(id: string, had: Record<string, number> | undefined,
+    grades: [string, number][]): Record<string, number> {
+    const out = { ...had };
+    for (const [word, grade] of grades) {
+      if (word in out) { throw new Error(`${id}: Persona ${word} given twice`); }
+      if (!Number.isSafeInteger(grade) || grade < 1 || grade > 6) { throw new Error(`${id}: Persona ${word} ${grade}: a word is graded 1 to 6`); }
+      out[word] = grade;
+    }
+    return out;
+  }
   static PersonProfession(_p: Node, id: Node, _dot: Node): Field { return { field: 'professionId', value: id.sourceString }; }
   static PersonBackground(_p: Node, id: Node, _dot: Node): Field { return { field: 'backgroundId', value: id.sourceString }; }
   // OffersPart = "Offers" ident string "for" integer "coin" "."

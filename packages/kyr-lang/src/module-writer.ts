@@ -146,6 +146,7 @@ export class ModuleWriter {
       !species && authored.has('classId') ? `Calling ${p.classId}.` : '', authored.has('level') ? `Level ${p.level}.` : '',
       ...(p.traits ?? []).map(t => `Trait ${t}.`), ...(p.gear ?? []).map(g => `Carries ${g}.`),
       p.professionId ? `Profession ${p.professionId}.` : '', p.backgroundId ? `Background ${p.backgroundId}.` : '',
+      p.persona ? `Persona ${Object.entries(p.persona).map(([w, g]) => `${w} ${g}`).join(', ')}.` : '',
       p.actions.length ? `Uses ${p.actions.join(', ')}.` : '', p.horizon ? `Plans ${p.horizon} steps.` : '']
       .filter(Boolean).join(' ');
   }

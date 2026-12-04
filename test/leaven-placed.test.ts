@@ -45,19 +45,20 @@ describe('The Mild Intention, placed', () => {
 });
 
 // Leaven's own scripts, as the scene tools read them (scene2-1201): played in the campaign that installs them, its
-// speech read line by line, a declaration found at the script line that wrote it. Leaven's, so here, with its other
+// speech read line by line, a declaration found at the script line that wrote it. Ysmay Dreel's are her own file's
+// (ysmay.persona, OR-7445), read by every tool as the script it is. Leaven's, so here, with its other
 // test the spec dialect cannot yet say (test/small/adventure-bound).
 describe('the Mild Intention as scripts', () => {
   const root = join(import.meta.dir, '..');
   it('plays an adventure\'s script in the campaign that installs it, at the script\'s place', async () => {
     const lines: string[] = [];
-    expect(await ScenePlay.main(['data/adventures/leaven/folk.scene'], l => lines.push(l))).toBe(0);
+    expect(await ScenePlay.main(['data/adventures/leaven/ysmay.persona'], l => lines.push(l))).toBe(0);
     expect(lines[0]).toStartWith('-- at leaven__deck: The Mild Intention lies at her quay');
     expect(lines).toContain('  Ysmay Dreel, who pilots the Mild Intention: Ask Ysmay for a berth');
   });
   it('is read by the speech ratchets line by line, at the script\'s own lines', () => {
-    const lines = SpeechCorpus.read('data/adventures/leaven/folk.scene');
-    const rows = readFileSync(join(root, 'data/adventures/leaven/folk.scene'), 'utf8').split('\n');
+    const lines = SpeechCorpus.read('data/adventures/leaven/ysmay.persona');
+    const rows = readFileSync(join(root, 'data/adventures/leaven/ysmay.persona'), 'utf8').split('\n');
     const pan = lines.find(l => l.text.startsWith("'It rings. Where it rings high"))!;
     expect(rows[pan.line - 1]).toStartWith('YSMAY. It rings.');
     // A line with a beat is read as the two sayings it is told as.
@@ -65,6 +66,6 @@ describe('the Mild Intention as scripts', () => {
   });
   it('names a lint finding\'s declaration at the script line that wrote it', () => {
     expect(LintSource.at('data/campaigns/leaven.campaign.json', 'leaven__ysmay_pan_1', 'Topic'))
-      .toBe('data/adventures/leaven/folk.scene:16:1: ');
+      .toBe('data/adventures/leaven/ysmay.persona:23:1: ');
   });
 });

@@ -8,7 +8,7 @@ disagreement is a row to file, not a reason to change the page quietly.*
 
 | Language | Its job | Where it lives | Who writes it |
 |---|---|---|---|
-| **Scene** (script) | Stories: scenes, speakers' lines, what a place shows, acts and their consequences, guards and endings, in prose | `data/adventures/<id>/*.scene` | Authors |
+| **Scene** (script) | Stories: scenes, speakers' lines, what a place shows, acts and their consequences, guards and endings, in prose; a person with much to say in a file of their own (`.persona`: doc/design/persona-form.md) | `data/adventures/<id>/*.scene`, `*.persona` | Authors |
 | **Mercy** | Ontology first: values, kinds, weights and measures, universal constants and types. Second, the runtime's internal command language, which is also the action language of menu rows, with reflection. Last, macros and a standard library, which also serve Scene's phrases | `data/rules/*.mercy` | Authors of a setting and of the engine |
 | **Kyr** | Mechanisms: entities, relations, rules, kinds, endings, occasions; the world's state and how it changes | `data/rules/*.kyr`, a script's companion `*.kyr`, `packages/kyr-lang` | The engine's authors; an author only for what prose cannot say |
 | **Deem** | Variation: tables and templates drawn by stable seeds, the "header files" for procedural generation | `data/generation/{tables,templates}`, Kyr templates `*.kyrt` | Authors of a setting |
@@ -48,6 +48,8 @@ Each layer imports only from those below; the import lint keeps its counted base
 ## Where it stands (3 December)
 
 - Scene: 3 of 56 adventures are scripts (glassfall, latethunder, leaven). The raiser lifts the rest one at a time.
+- Persona (4 December): one person in a file of their own, leaven's Ysmay Dreel; every name it writes is bound on the
+  symbol table or said at its line (OR-7445). The next people to move are OR-7447's.
 - Mercy: four files today (atlas, perks, scene, voices), mostly phrase libraries; its ontology (kinds, measures,
   constants, types) and its command language are the larger work ahead. The owner, 3 December: Mercy began as the
   engine's internal command language, doubling as the action language of menu items; it is above all the ontology.

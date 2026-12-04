@@ -111,7 +111,7 @@
     "device": {"tier": "host-only", "by": ["src/campaign/cast.ts"], "note": "a claim the catalog checks: a Device is one of its devices, a Species never is"},
     "id": {"tier": "host-only", "by": ["src/campaign/cast.ts", "src/campaign/module-assembly.ts"]},
     "name": {"tier": "projection", "by": ["src/campaign/cast.ts"]},
-    "place": {"tier": "host-only", "by": ["src/campaign/cast.ts"]},
+    "place": {"tier": "lowered", "by": ["packages/kyr-lang/src/person-parser.ts"], "note": "at(id, place), an initial fact of the module (PersonParser), which is what the reference and the host run"},
     "raceId": {"tier": "host-only", "by": ["src/campaign/cast.ts", "src/campaign/module-assembly.ts"]},
     "classId": {"tier": "host-only", "by": ["src/campaign/cast.ts"]},
     "arrives": {"tier": "lowered", "by": ["packages/kyr-lang/src/person-parser.ts"]},
@@ -131,6 +131,7 @@
     "template": {"tier": "host-only", "by": ["src/campaign/cast.ts"]},
     "variations": {"tier": "host-only", "by": ["src/campaign/cast.ts"]},
     "seen": {"tier": "host-only", "by": ["src/campaign/module-assembly.ts"]},
+    "persona": {"tier": "host-only", "by": ["src/campaign/cast.ts", "src/content.ts"], "note": "the persona words an author gives, kept over the person template's draw on the creature (OR-7445)"},
     "offers": {"tier": "host-only", "by": ["src/campaign/cast.ts"]},
     "sells": {"tier": "lowered", "by": ["packages/kyr-lang/src/world-constructs.ts"]},
     "buys": {"tier": "lowered", "by": ["packages/kyr-lang/src/world-constructs.ts"]}
