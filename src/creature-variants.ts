@@ -7,6 +7,7 @@ import { Creation } from './rules/creation';
 import type { Defense } from './rules/defenses';
 import type { Species } from './rules/catalog-schema';
 import type { Effect } from 'kyr-lang';
+import { CreatureStructural } from './creature-structural';
 
 // A way a creature can be other than its kind, as the runtime reads it (data/catalog/orsino/variants.json): what it
 // adds to the attributes, the abilities it gives and the traits it brings. The shape is the runtime's, the setting's
@@ -112,11 +113,7 @@ export class CreatureVariants {
     return this.structuralsFor(catalog.creature(kind));
   }
   static structuralsFor(s: Species): string[] {
-    if (s.variantOf || !s.requires) { return []; }
-    // One met only where an author names it (golem/flesh) is no kind a country draws.
-    return Object.entries(this.variations).filter(([, v]) => v.axis === s.requires && !v.unplaced
-      && v.kinds.includes(s.kind ?? 'animal')
-      && (!v.types || v.types.includes(s.type ?? ''))).map(([id]) => id);
+    return CreatureStructural.for(s, this.variations);
   }
   // A kind with the variations given it that are stat blocks of their own (Hit Dice, defenses, a routine: see the
   // canon's Overlay) as one composed kind, golem/flesh, whose record says them; any other variation stays the
