@@ -3,4 +3,7 @@
 // five coin and a commoner none, so that no one is hired before the first trip pays).
 export class Hires {
   static readonly mediocre = 45;
+  // What the one waiting on the deep's ledge asks instead: the first coin found below, owed and taken from the take,
+  // not paid before going down. The way through the poor start: a lone hero is not sent down alone.
+  static readonly share = 10;
 }

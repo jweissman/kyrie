@@ -248,7 +248,7 @@ export class RegionUndertown {
     return DeepSites.beside(purpose, layout);
   }
   // The stair below the vault made ready to go on from (data/generation/town/below.kyrt): what an earlier party left
-  // on its ledge, and someone waiting there who would come down for a fee (OR-311).
+  // on its ledge, and someone waiting there who would come down for a share of the take (OR-311, OR-7451).
   // Its template chosen and filled with the deep place's purpose and rooms beside the ledge's own values, so that a
   // section may be written for a purpose ("if barrow") and name its rooms ({vent}).
   private static below(region: Region, s: Settlement,
@@ -262,7 +262,7 @@ export class RegionUndertown {
         ...Object.values(this.hand(region, s.id))]), reserved: region.reserved });
     const calling = RegionRecruits.fighting(ancestry);
     const values = { ...at.deep, w: at.w, site: at.site, name, he: pronoun, his: pronoun === 'she' ? 'her' : 'his',
-      him: pronoun === 'she' ? 'her' : 'him', calling, fee: String(Hires.mediocre), town: s.name, folk: ancestry };
+      him: pronoun === 'she' ? 'her' : 'him', calling, fee: String(Hires.mediocre), share: String(Hires.share), town: s.name, folk: ancestry };
     return KyrTemplates.choose(this.ledge, key, values)
       .flatMap(x => KyrTemplates.declared(x.lines, values, 'undertown below'));
   }
