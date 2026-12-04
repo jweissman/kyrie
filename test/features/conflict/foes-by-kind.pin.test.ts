@@ -4,6 +4,7 @@ import { EngineHost } from '../../../web/engine/engine-host';
 import type { Frame } from '../../../src/creation/protocol';
 import type { PlaySession } from '../../../src/session/play-session';
 import type { Battle } from '../../../src/battle';
+import { AlikeLines } from '../../../src/alike-lines';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Conflict › Foes by their kind (the owner's play of
 // 4 December, OR-7456: "weird to call things 'The First Beetle'… for most player-facing things we should avoid naming
@@ -35,5 +36,9 @@ describe('Conflict › Foes by their kind', () => {
     const targets = c.abilities.flatMap(a => a.targets.map(t => t.name));
     expect(targets.length).toBeGreaterThan(0);
     expect([...new Set(targets)].filter(n => /rat/i.test(n))).toEqual(['Rat 1', 'Rat 2']);
+    // Several of one kind meaning the same are said once, in the plural (AlikeLines): never "The rat …" twice over.
+    expect(new Set(c.coming ?? []).size).toBe((c.coming ?? []).length);
+    expect(AlikeLines.said(['The banshee squares up to Naivara.', 'The banshee squares up to Naivara.']))
+      .toEqual(['The banshees square up to Naivara.']);
   });
 });

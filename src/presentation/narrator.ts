@@ -497,7 +497,10 @@ export class Narrator {
     // What someone says, whether answering or of their own accord (a companion's word on coming somewhere), is speech.
     ].map(l => ({ ...l, kind: ['telling', 'event'].includes(l.kind) && /^['‘"“]/.test(l.text) ? 'speech' as const : l.kind }));
     // Going somewhere is told by the place it brings you to: "You arrive at the old bank" adds nothing to it.
-    const unique = lines.filter((l, i) => lines.findIndex(o => o.text === l.text) === i)
+    // A fight's blows told alike are each a blow (two of a kind said by their kind, OR-7456): never one dropped for
+    // another's words, so the blow that felled is told (the end is said once all the same).
+    const unique = lines.filter((l, i) => (l.kind === 'fight' && !Narration.ends.test(l.text))
+      || lines.findIndex(o => o.text === l.text) === i)
       .filter(l => !(told.moved && /^You arrive at /.test(l.text)));
     // What was learned is noted, unless it has just been said.
     const said = new Set(unique.map(l => l.text));

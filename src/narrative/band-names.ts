@@ -28,7 +28,10 @@ export class BandNames {
       // A band all of one kind by the kind: "the great rat", not "one of the rats under the corn-store" (Mission 19's
       // play: the band's whole name on every line of the fight); a band of kinds, each by its own.
       if (!kinds.has(band.id)) { kinds.set(band.id, this.kind(campaign.catalog, creatures, band.members)); }
-      const kind = kinds.get(band.id) ?? this.kind(campaign.catalog, creatures, [c.id]);
+      // A band of persons by the role it was numbered by ("Footpad 2": the footpad, never the human), else by its kind.
+      const person = Content.playableRaces.includes(c.raceId ?? '');
+      const role = person ? /^(.+?) \d+$/.exec(c.name ?? '')?.[1]?.toLowerCase() : undefined;
+      const kind = role ?? kinds.get(band.id) ?? this.kind(campaign.catalog, creatures, [c.id]);
       return [c.id, kind ? `the ${kind}` : `one of ${label.replace(/^(a|an) /i, 'the ')}`];
     }));
   }
