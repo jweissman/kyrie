@@ -12,6 +12,8 @@ import { Traces, type Kept } from '../src/cli/traces';
 // said, rule firings and outcomes, came out the same with only those ids read alike.
 // Re-pinned again, 2 December (integrate-1202): the three provinces placed late (the Candlewood, Ostrel Mere, the
 // Skirl) move the world's key; the replay comes where it came.
+// Re-pinned again, 7 December (common-1207, OR-7704): the first country and its first town are named in Common now
+// (Gothgiba is Highburgh, Barzelrehes Ironedge), variety over pins; the replay comes where it came.
 describe('kept traces', () => {
   const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
   for (const file of kept) {

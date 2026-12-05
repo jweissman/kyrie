@@ -5,7 +5,7 @@ import { Tiny } from '../support/tiny';
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
 
 // At the place an aim is about, a door off it is not the aim's for being a door not yet gone through (M21's
-// playability list, PL-12): at Gothgiba's bailey, where the fevered child is, the gold had gone through every door on
+// playability list, PL-12): at Highburgh's bailey, where the fevered child is, the gold had gone through every door on
 // the green in turn, the general store, the chandlery and back, and none had herbs. An aim gone to by a place on the
 // way to what it is about is another matter: the stair down from the churchyard to the crypt the dead are in is its
 // way on (`toward … by …`, AimRoute.onward).

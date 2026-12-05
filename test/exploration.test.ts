@@ -10,7 +10,7 @@ import { LineMoments } from '../src/presentation/line-moments';
 import { LandModel } from '../src/presentation/land-model';
 
 // Leaving a town simply to explore (the owner's correction of Mission 18: exploration as one of the game's central
-// pleasures). b2's Ramavor stands in woods under the fells: out into the country about it, up onto the fells by the
+// pleasures). b2's Broadmeet stands in woods under the fells: out into the country about it, up onto the fells by the
 // way each stretch lies, looking out from there and seeing what stands up from the land a long way off, and going to
 // it across the country between, by what is now known; and what was learned is kept.
 describe('exploring the open country', () => {

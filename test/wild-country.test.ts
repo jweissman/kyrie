@@ -47,16 +47,16 @@ describe('wild country', () => {
       const lines = RegionZones.lines(region);
       expect(region.atlas!.zones.filter(z => !reached(lines, z.id)).map(z => `${seed} ${z.naming.name}`)).toEqual([]);
       if (seed !== 'wren') { continue; }
-      // In wren the foot of Barzelrehes by Muzgkom is two hours up from Muzgkom, with no road by it.
-      const zone = region.atlas!.zones.find(z => z.naming.name === 'Barzelrehes')!;
-      const muzgkom = region.settlements.find(s => s.name === 'Muzgkom')!;
-      expect(reached(lines, zone.id, `${muzgkom.id}_green`)).toBe(true);
+      // In wren the foot of Ironedge by Selanof is two hours up from Selanof, with no road by it.
+      const zone = region.atlas!.zones.find(z => z.naming.name === 'Ironedge')!;
+      const selanof = region.settlements.find(s => s.name === 'Selanof')!;
+      expect(reached(lines, zone.id, `${selanof.id}_green`)).toBe(true);
     }
   }, 120000);
   it('has its trails run between neighbours, however far it stretches', async () => {
     const { region } = (await WorldAssembler.assemble('wren', NodeBundleSource.shared, { scenarios: 0, towns: 0,
       framework: null, origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] })).report;
-    const zone = region.atlas!.zones.find(z => z.naming.name === 'Barzelrehes')!;
+    const zone = region.atlas!.zones.find(z => z.naming.name === 'Ironedge')!;
     const trails = RegionZones.lines(region).filter(l => l.startsWith(`  Passage ${zone.id}_trail`));
     // The fells run nearly the width of the country; walked between neighbours, no trail is more than half a day's
     // walking, and every landmark is on one.

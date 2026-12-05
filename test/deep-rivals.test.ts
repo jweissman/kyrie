@@ -8,7 +8,7 @@ import { ModuleWriter, type Change } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
 
 // Someone else is after the deep site's prize (data/generation/deep/powers.json, data/rules/ambitions.kyr). In wren
-// the kingdom after the Delvers was an order of monks, and their brothers are still at Gothgiba: the prior wants the
+// the kingdom after the Delvers was an order of monks, and their brothers are still at Highburgh: the prior wants the
 // heart of the vein put where it can do no harm, pays for it, and stands the company an advance. On the second
 // morning the brothers go up to Aurumtener themselves, and go down a level every two days, leaving their mark. At
 // the bottom the keeper breaks them, if it is still there, and what they carried is left lying; if it is not, they
@@ -114,7 +114,7 @@ describe('rivals for a deep site\'s prize', () => {
     await s.leg('wait');
     expect([Rivals.test(s, 'won', Rivals.id), Rivals.test(s, 'keeps', 'region__w9_head', 'region__w9_heart'),
       Rivals.test(s, 'region__w9_raised')]).toEqual([true, true, true]);
-    expect(Rivals.seen(s)).toContain('The heart of the vein lies in Gothgiba now, under a cloth');
+    expect(Rivals.seen(s)).toContain('The heart of the vein lies in Highburgh now, under a cloth');
   }, 60000);
   it('take the prize from the company for what their head said, and say what becomes of it', async () => {
     const s = await Rivals.start();
@@ -130,7 +130,7 @@ describe('rivals for a deep site\'s prize', () => {
   it('are the heirs of whatever kingdom came after the makers: in b2, the warlords\' castellan at their fort', async () => {
     const s = await Rivals.start('b2'), head = s.campaign.module.entities.find(e => e.id === 'region__w8_head')!;
     expect([head.name, s.campaign.world.one('at', head.id)])
-      .toEqual(['the castellan, who holds Ramavor for the house of Aergodríce', 'region__s1_green']);
-    expect(s.campaign.module.entities.find(e => e.id === 'region__s1')!.name).toBe('Ramavor');
+      .toEqual(['the castellan, who holds Broadmeet for the house of Aergodríce', 'region__s1_green']);
+    expect(s.campaign.module.entities.find(e => e.id === 'region__s1')!.name).toBe('Broadmeet');
   }, 60000);
 });

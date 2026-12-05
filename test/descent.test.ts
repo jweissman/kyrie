@@ -9,7 +9,7 @@ import type { CreatureStore } from '../src/creature-store';
 
 // The principal demonstration, kept four times over: deep sites played to their hearts by the page's own choices
 // (test/fixtures/descent/<seed>.choices, one choice's words a line, matched as test/long-expedition matches them). In
-// wren, five expeditions into the Delvers' mine by a warrior and a cleric, from the road into Gothgiba to the heart of
+// wren, five expeditions into the Delvers' mine by a warrior and a cleric, from the road into Highburgh to the heart of
 // the vein brought up into daylight on the sixth day: the pump-room's shift-boss, a wraith whose touch takes levels,
 // left alone until the warrior has her second level and a second warrior is fetched from the burners' clearing, then
 // fought by the three, the bucket-chain set on the axle, and the water waited out at the foot of the stair. In thorn,

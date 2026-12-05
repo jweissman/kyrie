@@ -7,7 +7,7 @@ import { RunnerFind } from '../../support/runner-find';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. The corn-store's second cause (the variety study's
 // experiment, doc/architecture/mission-22/variety-study/experiment.md): the same trouble on the notice, but no rat. The
-// merchant's apprentice lets a buyer's men up the drain by night. w5's first town draws it (Shayavor, Caw's
+// merchant's apprentice lets a buyer's men up the drain by night. w5's first town draws it (Coldton, Caw's
 // chandlery; m1's until keyed draws, MT-14). What is shown first is the swept path; the crux is a night's watch and a
 // word, never a fight; the word chosen is what the house comes to; and left alone, the lad runs, said wherever the
 // company is.
@@ -75,7 +75,7 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
       await given.journey.step(wait);
     }
     expect(given.journey.campaign.events.map(e => e.response).join(' '))
-      .toContain('Word goes round Shayavor: the apprentice of Caw is gone in the night');
+      .toContain('Word goes round Coldton: the apprentice of Caw is gone in the night');
     expect(given.journey.holds('region__s1_u_apprentice_fled', job)).toBe(true);
   }, 240000);
 });

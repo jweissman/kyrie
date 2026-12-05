@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Glanced } from './support/glanced';
 import type { Glance } from '../src/presentation/glance-types';
 
-// The glance across other generated countries (OWN-18, OWN-19): b2's bailey of Ramavor and thorn's causeway into
+// The glance across other generated countries (OWN-18, OWN-19): b2's bailey of Broadmeet and thorn's causeway into
 // Sedgeminster. Wherever the company stands, at most three things are led with, each a choice the page draws and each
 // with why; the place's line is two sentences at most; a first arrival says far less than the full telling, and a
 // return less again; and every command the company could give is still to be had.
@@ -52,7 +52,7 @@ class Seen {
   }
 }
 describe('the glance in other countries', () => {
-  it('b2: the bailey of Ramavor, a way about it, and back', async () => {
+  it('b2: the bailey of Broadmeet, a way about it, and back', async () => {
     const { g } = await Seen.walk('b2');
     expect(g.glance.acts.length).toBeGreaterThan(0);
   }, 180000);

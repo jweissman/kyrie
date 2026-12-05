@@ -6,7 +6,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 
 // A place the aim followed names, been to already, is the aim's only while something there would bring the aim about
 // with what the company has; otherwise the gold is on the next lead, an act that tells where what the aim waits on is
-// to be had (review-mitigations U1, the lead's ruling of 13 November; M21's playability list, PL-13). On Gothgiba's
+// to be had (review-mitigations U1, the lead's ruling of 13 November; M21's playability list, PL-13). On Highburgh's
 // waterside the gold had gone back to the fevered child's bailey, with no herbs to give, beside "Ask Harbek where
 // willow grows". The fever in miniature (data/goings-on/fever, data/generation/town/errands.kyrt): a mother on the
 // green who wants willow bark, a waterman who knows where it grows, and the willows at the ford.

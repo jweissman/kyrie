@@ -103,7 +103,7 @@ describe('a settlement is the people who live in it', () => {
 });
 
 describe('names', () => {
-  // Found in a1, where an Avice kept geese at Murkstede and cut wood at Wǽttún, and in wren, where Gothgiba had two
+  // Found in a1, where an Avice kept geese at Murkstede and cut wood at Wǽttún, and in wren, where Highburgh had two
   // Rangrims. Nobody in a country shares a name: townsfolk, the people of each settlement, its shopkeepers and the
   // travellers on its roads; when a people's names have all been given, a name given again comes with a family's.
   it('are not shared by two people in one country', async () => {

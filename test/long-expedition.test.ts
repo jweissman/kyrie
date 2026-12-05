@@ -7,7 +7,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { WrenRecord } from './support/wren-record';
 
 // A whole first expedition, as it was played by the words on the page (doc/history/missions/14/expedition.md):
-// from the road into Gothgiba, the inn and the smith, out over the fell to the mine; the adit level's riddles, its
+// from the road into Highburgh, the inn and the smith, out over the fell to the mine; the adit level's riddles, its
 // goblins, the glyph made safe, the air shaft found by its draft and climbed out of; home to sell what was carried
 // up, a night at the inn. Its record replays it to the same world, and a game saved halfway and taken up again ends
 // where the unbroken game ends. (Half the star-iron lies in the mine since OR-323, 24 November: three lumps carried up
@@ -24,7 +24,7 @@ class Expedition {
     'bailey', 'Wooden.Wolf', '^Ask Fargrim what the matter is', 'old.workings', 'Ask.Thoradin.whether',
     'Ask.Thoradin.to.join', 'Buy.one.ration', 'door.of.the.Wooden', "Ulfgar's.door",
     '^Ask Ulfgar what the matter is', 'what.the.old.workings', 'Buy.a.torch.for.Wenna', 'Buy.a.crowbar.for.Wenna',
-    "Ulfgar's.door", 'path.up.onto.Barzelrehes.to.the.foot', 'to.the.foot.of.Barzelrehes$', 'track.to.Goldhold$',
+    "Ulfgar's.door", 'path.up.onto.Ironedge.to.the.foot', 'to.the.foot.of.Ironedge$', 'track.to.Goldhold$',
     'way.in', 'passage.to.the.adit$', 'Light.a.torch', 'Darkness', 'Take .* out of the stone casket for Wenna',
     'gallery to the smithy', 'Gather up the coins', 'gallery to the adit$', 'gallery to the crossing',
     'Attack the goblins', 'Gather up the coins', 'Collect a string of star-iron beads for Wenna',
@@ -37,7 +37,7 @@ class Expedition {
     'Collect a lump of star-iron', 'Lay a hand on the shifting wall',
     'Collect a string of star-iron beads for Wenna', 'drift to the shaft head', 'drift to the old stope',
     'gap behind the rubble to the air shaft', 'iron rungs', 'track to the foot',
-    'to the foot of Barzelrehes by Gothgiba$', 'path up onto Barzelrehes to the bailey', "Ulfgar's door",
+    'to the foot of Ironedge by Highburgh$', 'path up onto Ironedge to the bailey', "Ulfgar's door",
     'Sell a lump of star-iron', 'Sell a lump of star-iron', 'Sell a lump of star-iron',
     'Sell a string of star-iron beads', 'Sell a string of star-iron beads', 'Sell a large heart-cut tanzanite',
     "Ulfgar's door", 'door of the Wooden Wolf', 'Take a bed and supper'];

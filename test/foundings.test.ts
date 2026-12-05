@@ -9,7 +9,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import type { Region } from '../src/world/region-writer';
 
 // A settlement is what made it. Thorn's country (Faennmeós, a fen) has a harbour town, a village built round the
-// makers' well, a village at a ford, a reed-yard and a house of brothers; b2's (Karkatzeh, mountains) a fort holding
+// makers' well, a village at a ford, a reed-yard and a house of brothers; b2's (Coldedge, mountains) a fort holding
 // the pass, a crossing, a monastery and a camp of newcomers. Not every place has an inn, a shrine or a shop; each has
 // someone who keeps travellers, someone who keeps the god, and someone who sells, wherever they stand.
 class Founded {

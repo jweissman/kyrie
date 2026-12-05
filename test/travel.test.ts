@@ -82,7 +82,7 @@ describe('the way into Merrowdale', () => {
     const s = await PlaySession.start(w.path, 'f1', w.source), c = s.campaign;
     await GeneratedWorld.travel(s, 's1_s4_way');
     const bridge = PlayerView.choices(c).find(x => x.choice.id.includes('region__road_s1_s4_on'))!;
-    expect(bridge.choice.name).toStartWith('Take the bridge over the Alquarant');
+    expect(bridge.choice.name).toStartWith('Take the bridge over the Swanwater');
     const land = ((await s.leg(bridge.choice.id)).voiced ?? []).filter(v => v.kind === 'journey-land');
     expect(land.map(v => v.id)).toEqual([expect.stringMatching(/^journey-land\.river\.bridge\./)]);
   }, 120000);

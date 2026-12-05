@@ -46,8 +46,8 @@ class Delve {
   }
   static readonly inn = [/^Take the road to the bailey/, /^Take the door of the Wooden Wolf/,
     /^Ask Fargrim what the matter is/];
-  static readonly road = [/^Take the door of the Wooden Wolf/, /^Take the path up onto Barzelrehes to the foot/,
-    /^Take .+ to the foot of Barzelrehes$/, /^Take the track to Goldhold$/,
+  static readonly road = [/^Take the door of the Wooden Wolf/, /^Take the path up onto Ironedge to the foot/,
+    /^Take .+ to the foot of Ironedge$/, /^Take the track to Goldhold$/,
     /^Take the way in to the adit mouth/, /^Take the passage to the adit$/];
 }
 
@@ -60,7 +60,7 @@ describe('a deep site, from the inn', () => {
     await Delve.walk(s, Delve.inn);
     const told = await Delve.take(s, /^Ask Fargrim about the old workings$/);
     expect(told).toContain('Goldhold');
-    expect(told).toMatch(/The way to .+: to the foot of Barzelrehes, where the track to it starts/);
+    expect(told).toMatch(/The way to .+: to the foot of Ironedge, where the track to it starts/);
   }, 90000);
   it('is walked to by the way told, gone into by torchlight, a few minutes at a time', async () => {
     const { s } = await Delve.start('warrior');

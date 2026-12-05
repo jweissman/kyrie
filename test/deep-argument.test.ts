@@ -10,7 +10,7 @@ import { ModuleWriter, type Change } from 'kyr-lang';
 import { DeepArgument } from '../src/world/deep/deep-argument';
 import { TopicGrounds } from '../src/ui/topic-grounds';
 
-// An argument with consequences (Proof B): Gothgiba's priest holds that the Delvers' wall must stay shut, and will not
+// An argument with consequences (Proof B): Highburgh's priest holds that the Delvers' wall must stay shut, and will not
 // pray for, heal or raise whoever opens it. The company can argue it out, each way once, at odds the page states:
 // with the makers' own words as evidence, by reading the grief behind the doctrine and speaking to it, by lying, by
 // threatening. Won over, the priest tells what the shrine has kept of what is below; a promise to wall the stair
@@ -23,7 +23,7 @@ class Shrine {
     const s = await PlaySession.start(w.path, 'wren', w.source);
     await this.walk(s, [/^Take the road to the bailey/, /^Take the door of the Wooden Wolf/,
       /^Ask Fargrim what the matter is/, /^Ask Fargrim about the old workings$/, /^Take the door of the Wooden Wolf/,
-      /^Take the shrine porch in Gothgiba/]);
+      /^Take the shrine porch in Highburgh/]);
     // The wall seen, from the room above it, as asking after it needs (OR-1680: the walled stair is asked of by one
     // who has stood at it, never on the place's name alone).
     const ask = s.campaign.module.actions.find(a => a.topic && /_wall$/.test(a.id))!;
