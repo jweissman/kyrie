@@ -41,6 +41,9 @@ export type Why =
   | 'hungry' | 'hurt' | 'night' | 'exposed' | 'ward'
   // Whom the place is about: its seller, its host, its keeper (see Keeper; OR-7260), among the four by obligation.
   | 'keeper'
+  // The company's own place, kept by it: an act on its things, a night in it, the talk of a companion left waiting
+  // there (see Home; OR-7794).
+  | 'home'
   // The place: whoever is the life of it, one of its own acts, a sign not seen before, someone with something to ask,
   // something not looked at closely.
   | 'life' | 'own' | 'sign' | 'asked' | 'unlooked' | 'wonder'

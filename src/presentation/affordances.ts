@@ -3,7 +3,7 @@ import { ThreatBearing } from './threat-bearing';
 import { Attending } from './attending';
 import type { Choice } from './choice-list'; import { TalkFocus } from './talk-focus';
 import { AimRoute } from './aim-route';
-import { Leaves } from './leaves'; import { Keeper } from './keeper';
+import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { Home, type HomeReading } from './home';
 import type { Candidate, Kind } from './promotion';
 import { Marks } from './marks';
 import { ChoicePrice } from './choice-price';
@@ -43,8 +43,8 @@ export interface Reading {
   life?: string; pointed: Set<string>; done: Set<string>; talked: Set<string>;
   // Whom the company has met, or has by name (see Acquainted): anyone else is led as talking to them (Doable.called).
   known?: Set<string>;
-  // Whom the last act, done where the company stands, spoke to (see TalkingWith).
-  talking?: string;
+  // Whom the last act, done where the company stands, spoke to (see TalkingWith); its own room, standing in it (Home).
+  talking?: string; home?: HomeReading;
   // Who could join the company (see Companions); the places one way off where the company perceives someone who might
   // (see Perception).
   // sensed: each way along which someone who might join is perceived, with the words its row says of them.
@@ -92,13 +92,13 @@ export class Affordances {
     const back = losing || !!screen.warned, lightless = !!screen.dark && !scene.you.some(c => this.kind(c, r) === 'light');
     const threats = new Set(scene.subjects.filter(s => SceneModel.threat(s)).map(s => s.id));
     // Whom the place is about is led for that (see Keeper; OR-7260), their talk owed a place among the four.
-    return Keeper.led(scene, screen, r, [
+    return Keeper.led(scene, screen, r, Home.led(r.home, r.args, [
       ...scene.subjects.flatMap(s => this.warning(this.subject(s, screen, r), s, screen)),
       ...scene.subjects.flatMap(s => this.ending(s, r, threats)),
       ...[...scene.near, ...scene.far].flatMap(c => this.way(c, screen, { r, back, lightless })),
       ...this.around(screen, r), ...this.journeys(screen, r),
       ...scene.you.flatMap(c => this.yours(c, screen, { r, threat, lightless, threats }))]
-      .map((c, order, all) => ({ ...this.unled(c, all), order })));
+      .map((c, order, all) => ({ ...this.unled(c, all), order }))));
   }
   // Where the aim's fight would end the one who goes alone and someone to take along is led from here (Outmatched's
   // help), the ways toward the fight lead no more, and stay plain rows (OR-412). So too where a ward is to be raised

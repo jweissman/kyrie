@@ -10,7 +10,7 @@ import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 
 // The home (OR-7713, the found family): the loft over the herb-wife's house in s0's reference town, bought outright,
 // as the save a player opens (the company put up in it, the loft its own: the walk would otherwise be an expedition),
-// and the loft's page as it is drawn: the shelf, the chest, the night in one's own bed.
+// and the loft's page as it is drawn: the shelf (a find set on it), the chest, the night in one's own bed.
 //   bun scripts/contact-sheets.ts --walks home --sizes 1280x800,390x844
 export class SheetHome {
   private static kept?: Promise<string>;
@@ -43,10 +43,19 @@ export class SheetHome {
     const world = before.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', room) },
       { kind: 'assert', call: ModuleWriter.call(`${t}_rented`, 'party') },
       { kind: 'assert', call: ModuleWriter.call('keepsRoom', 'party', room) },
-      { kind: 'assert', call: ModuleWriter.call(home, 'party') }]);
+      { kind: 'assert', call: ModuleWriter.call(home, 'party') },
+      // Bought, the rent never lapses (as the buying sets it): unset, it lapsed at once, and the room was kept no more.
+      { kind: 'set', call: ModuleWriter.call(`${t}_rent_until`, 'party'), value: ModuleWriter.number(1000000) }]);
     save.state.world = CreatureFacts.project(world, save.definition!.actors,
       new CreatureStore(ItemCatalog.of(save.module.catalog), save.creatures)).snapshot;
     held.session = PlaySession.resume(JSON.parse(JSON.stringify(kept)) as typeof kept);
+    // A find set on the shelf over the bed, as a player sets it, so that the shelf shows its keeping.
+    const w = held.session.campaign.world;
+    const owned = w.related('ownedItem').filter(r => w.test(ModuleWriter.call('memberOf', r.args[1]!, 'party')))
+      .map(r => r.args[0]!);
+    const find = owned.find(i => /axe|sword|mace|spear|bow/.test(i)) ?? owned[0];
+    const shelf = `${t}_room_shelf`;
+    if (find) { await host.handle({ kind: 'perform', command: `put_in(${find},${shelf})` }); }
     return await host.handle({ kind: 'checkpoint' }) as string;
   }
 }

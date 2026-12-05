@@ -108,7 +108,8 @@ export class Told {
     );
   }
   // brief: a lens on (Go, Look, Wait), whose acts want the room: the place by its first paragraph alone, the rest of
-  // it there again when the lens is put away.
+  // it there again when the lens is put away. The place's lines are the engine's, within its budget, at every width:
+  // a phone had held back all but the first, and the bought loft's own line was told at 1280 alone (OR-7795).
   // How many sentences a turn tells here: the budget's three (ToldLines), two on a phone, where three stood over four
   // rows would scroll (the owner, 17 November: two or three, never scrolling; OR-69).
   static room(): number {
@@ -122,7 +123,7 @@ export class Told {
     brief?: boolean }) {
     const looking = app.state.exploring === 'look';
     return <div className="setting" data-region="setting" data-held={p.held.length || undefined}>
-      {(brief && !looking || !looking && Told.room() < ToldLines.sentences ? p.lines.slice(0, 1) : p.lines).map((l, i) =>
+      {(brief && !looking ? p.lines.slice(0, 1) : p.lines).map((l, i) =>
         <p key={i} className={i ? undefined : 'lead'}><Told.Sure sure={p.sure} text={l} /><Told.Said text={l} /></p>)}
       {!brief && <Told.Presence lines={p.presence} quiet={false} />}
       {looking && p.held.map((h, i) => <p key={`h${i}`} className="held"><Told.Sure sure={p.sure} text={h} />

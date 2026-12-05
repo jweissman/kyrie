@@ -1,4 +1,8 @@
-import { describe, expect, it } from 'bun:test';
+import { afterEach, describe, expect, it } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Told } from '../../../web/reader/stage/told';
+import type { ReaderApp } from '../../../web/reader/reader-app';
 import { Tiny } from '../../support/tiny';
 import { RegionRoom } from '../../../src/world/region-room';
 import { ModuleWriter } from 'kyr-lang';
@@ -77,5 +81,25 @@ describe('World › The loft kept', () => {
     expect(holds(ModuleWriter.call('inside', find, 't__n_room_shelf'))).toBe(true);
     expect(holds(ModuleWriter.call('keepsRoom', 'party', 't__n_room'))).toBe(true);
     expect(t.journey.choices().some(c => /^Ask Thea to come on again/.test(c.label))).toBe(true);
+    // The home's own acts lead in it (OR-7794): the bed, the chest, the shelf and the friend waiting up there.
+    const four = t.glance.acts.map(a => a.label);
+    expect(four).toContain('Sleep in your own room (the loft over Finnan\'s house)');
+    expect(four).toContain('the chest at the foot of your bed');
+    expect(four).toContain('the shelf over the bed');
+    expect(four).toContain('Talk to Thea');
+  });
+  // One projection (OR-7795): the loft at rest is told by the engine's lines, within its budget, at a phone's width as
+  // at a desk's. Its own line had been drawn at 1280 and held back at 390, the page keeping the place's first alone.
+  afterEach(() => { delete (globalThis as { matchMedia?: unknown }).matchMedia; });
+  it('is told alike at every width: the hasp that takes the company\'s own lock at 390 as at 1280', () => {
+    const part = { kind: 'setting' as const, presence: [], held: [], lines: [
+      'A loft under the thatch, a straw bed on the boards and a chest with a hasp.',
+      'The loft is yours now: the hasp on the chest takes your own lock.'] };
+    const drawn = (phone: boolean) => {
+      (globalThis as { matchMedia?: unknown }).matchMedia = () => ({ matches: phone });
+      return renderToStaticMarkup(createElement(Told.Setting, { app: { state: {} } as unknown as ReaderApp, part }));
+    };
+    expect(drawn(true)).toBe(drawn(false));
+    expect(drawn(true)).toContain('takes your own lock');
   });
 });
