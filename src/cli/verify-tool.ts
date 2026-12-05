@@ -24,6 +24,7 @@ import { AdventureNames } from './adventure-names';
 import { CanonicalNames } from './canonical-names';
 import { Repeats } from './repeats';
 import { ReachTool } from './reach-tool';
+import { SceneTexts } from './scene-texts';
 
 type Print = (line: string) => void;
 // What each check came to: held or not, and what it found, in a word.
@@ -194,11 +195,12 @@ export class VerifyTool {
       : `${adventure}: every check holds (see ${this.checklist} for what none of them proves)`);
     return failed.length ? 1 : 0;
   }
-  // The names an adventure's own .kyr files declare: its places, people, topics, acts and observations.
+  // The names an adventure's own Kyr declares, its scene scripts lowered (OR-7826): its places, people, topics, acts
+  // and observations.
   private static declared(root: string, adventure: string): Set<string> {
     const dir = join(root, 'data/adventures', adventure), out = new Set<string>();
-    for (const file of existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.kyr')) : []) {
-      for (const m of readFileSync(join(dir, file), 'utf8').matchAll(/^\s*(?:Place|Person|Topic|Action|Observe)\s+(\w+)/gm)) {
+    for (const text of existsSync(dir) ? SceneTexts.read(dir, root) : []) {
+      for (const m of text.matchAll(/^\s*(?:Place|Person|Topic|Action|Observe)\s+(\w+)/gm)) {
         out.add(m[1]!);
       }
     }

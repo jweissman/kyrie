@@ -1,0 +1,27 @@
+---
+id: seventhdark
+title: The Seventh Dark
+---
+ENDING stubble: The Stubble when state(bloom, cut) and (been(party, row))
+*The hooks go in at midnight, unseen. Dawn shows a meadow of stubble. The lampwings rise at three, find nothing to stand among, and go out over the mere in a ragged smoke. The oil goes to Dun Rì and burns white. Ilsabet Quard walks the cut stems all morning, counting them.*
+---
+ENDING scattering: The Scattering when state(bloom, scattered) and (been(party, row))
+*The light is a small one, but it shows over the roofs. The lampwings go to it and break across the Row like hail. The lilies close at dawn on nothing, and Selve will wait seven years more. Ilsabet Quard sits alone in her kitchen with the keys.*
+---
+ENDING drowned_gleaned: What the Lamps Were For when dawn() and described(party) and gleaned(party)
+*At six Master Notler kneels last in the gleaners' line. The meadow gives forty pounds of oil, and the Rì is lit out nine nights in blue. Cressida Fender stays three weeks, and sleeps with her door open on a black room. Under the water off the jetty forty lamps still burn.*
+ILSABET. Say it again. From the beginning.
+---
+ENDING drowned_lamps: The Drowned Lamps when dawn() and described(party) and not gleaned(party)
+*The moths are gone over the mere and the seed is set. Cressida Fender stays three weeks, and sleeps with her door open. Forty lamps burn under the water off the jetty; on summer evenings the village rows out to look down at them. Every Dimming, Ilsabet makes Cressida describe them again.*
+---
+ENDING column_gleaned: The Gleaning when dawn() and gleaned(party) and not described(party)
+*The moths go out at three, and the seed is set. At six Master Notler kneels last in the gleaners' line, and forty pounds of oil go to Dun Rì from a meadow that was not cut. Each winter he writes to Ilsabet to ask after the lilies. She keeps the letters.*
+---
+ENDING column: The Column when dawn() and been(party, rise) and not gleaned(party) and not described(party)
+*The moths go out over the mere at three. In the morning Selve gathers the seed; the valley is fed for seven years. Master Notler rides for Dun Rì with only a letter. Ilsabet Quard stands at the stile, face turned up.*
+MASTER (CONT'D). Well done, whoever it was.
+---
+ENDING quiet_meadow: The Quiet Meadow when dawn() and not been(party, rise)
+*You come out of the dark at dawn with your hand on someone's shoulder. The lilies are shut behind you; it was the best in thirty years, they say, and you did not see the Rise. Mattock puts his boots on.*
+MATTOCK (CONT'D). Seven years. Ask again.

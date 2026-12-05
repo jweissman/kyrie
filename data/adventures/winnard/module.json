@@ -1,7 +1,16 @@
 {
   "version": 1,
   "source": [
-    "site.kyr","fair.kyr","folk.kyr","nursery.kyr","endings.kyr","company.kyr"
+    "site.scene",
+    "site.kyr",
+    "fair.scene",
+    "fair.kyr",
+    "folk.scene",
+    "folk.kyr",
+    "nursery.scene",
+    "nursery.kyr",
+    "endings.kyr",
+    "company.kyr"
   ],
   "rules": [
     "world"

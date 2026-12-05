@@ -15,155 +15,9 @@ Module seventhdark "The Seventh Dark" {
   Discovery bet_stubborn "Bet Ibbotson will not put her horn lamp out because a stranger asks.".
   Discovery lodgers_known "Hester Gaskin's lodgers are the herald upstairs and the lamp-maker's daughter in the yard.".
   Discovery nan_hand "Nan Brisley tells the lilies' hour by laying her palm on a stalk.".
-
-  // ── Ilsabet Quard, Warden of the Dark ────────────────────────────────────────────────────────────────────────────
-  Person ilsabet "Ilsabet Quard" at kitchen {
-    Role "the Warden of the Dark". Ancestry human. Pronouns she. Manner stoic. Peaceable.
-    Greets "A broad woman in a grey apron rubs a key on her sleeve, looking a little to your left. 'You paid Hester,' she says. 'I have one use for you: eyes.'".
-    Greets again "'Well?' says Ilsabet Quard, to the air beside you.".
-    Farewell "'Mind your feet after nine,' says Ilsabet.".
-  }
-  Rule ilsabet_door when dimmed() and not opening_hour() { Retract at(ilsabet, kitchen). Assert at(ilsabet, row). }
-  Rule ilsabet_up when opening_hour() and not state(lamps, drowned) { Retract at(ilsabet, kitchen). Retract at(ilsabet, row). Assert at(ilsabet, rise). }
-  Rule ilsabet_up_drowned when opening_hour() and state(lamps, drowned) and not state(bloom, lifted) { Retract at(ilsabet, kitchen). Retract at(ilsabet, row). Assert at(ilsabet, rise). }
-  Topic ilsabet_dimming with ilsabet "Ask Ilsabet what the Dimming is" when true once {
-    Says "'A dark kept for moths. Every light out from nine; past midnight the lilies open, and the lampwings rise.' She hangs the key. 'One lamp in the village then, and the moths turn for it. I saw it happen at Wennock when I was nine.'".
-    On discuss { Assert knows(actor, moths_known). }
-  }
-  Topic ilsabet_use with ilsabet "Ask Ilsabet what she wants of you" when true once {
-    Says "'I feel a candle at six paces. An oil lamp behind horn I miss. After nine, walk the Row and tell me what is lit. Don't be kind about it.'".
-    On discuss { Assert knows(actor, eyes_wanted). }
-  }
-  Topic ilsabet_failed with ilsabet "Ask Ilsabet which Dimmings have failed" when true once {
-    Says "'Wennock, for a carter's lantern. Lowe, for a bride's candle. Corrin Ford, nobody knows.' Her face does not move. 'The Ash does not hate the dark. It counts what is left in it.'".
-    On discuss { Assert knows(actor, dimmings_failed). }
-  }
-  Topic ilsabet_report with ilsabet "Tell Ilsabet what still burns in the Row" when knows(actor, lights_known) and not wardenTold(actor) once {
-    Says "She hears it with her head down. 'Hester's lantern Hester can be shouted at for. Notler's candle I will see to myself.' A pause. 'Forty lamps that cannot go out. That girl is yours, until dawn.'".
-    On discuss { Assert wardenTold(actor). }
-  }
-  Topic ilsabet_glean with ilsabet "Ask Ilsabet whether a stranger from Dun Rì may glean at dawn" when knows(actor, funeral_known) and knows(actor, spent_oil_known) and not gleaningOpen(party) once {
-    Says "'The Gleaning is Selve's. But I will not have a king lit out by a cut meadow.' Her hand goes flat on the table. 'Your herald may kneel in the line, barefoot, last. If he has a hook in my meadow, I will hear it.'".
-    On discuss { Assert gleaningOpen(party). }
-  }
-
-  // ── Cressida Fender, lamp-maker's daughter ───────────────────────────────────────────────────────────────────────
-  Person cressida "Cressida Fender" at yard {
-    Role "a lamp-maker's daughter". Ancestry human. Pronouns she. Manner cheerful. Peaceable.
-    Greets "A young woman in very good boots sits on a wagon-shaft with a bucket upside down over a light. White threads of it leak through the seams. 'Don't ask,' she says.".
-    Greets again "'Still here,' says Cressida Fender, watching the bucket.".
-  }
-  Topic cressida_lamps with cressida "Ask Cressida what the lamps are" when true once {
-    Says "'Everbright. Father's glass drinks the sun and gives it back till dawn, and it never goes out.' She laughs too much. 'Felt holds it a while. Nothing else does.'".
-    On discuss { Assert knows(actor, lamps_cant). }
-  }
-  Topic cressida_why with cressida "Ask Cressida why she has come to Selve" when true once {
-    Says "'He died in spring. He said the Selve dark was the only dark worth sitting in.' She turns the bucket. 'I wanted to see if it was true.'".
-    On discuss { Assert knows(actor, father_known). Assert cressidaOpen(party). }
-  }
-  Topic cressida_dark with cressida "Ask Cressida whether she has ever sat in the dark" when knows(actor, father_known) once {
-    Says "'No. There has been a lamp in every room I slept in since I was nine.' She tries to laugh. 'Don't tell the Warden.'".
-    On discuss { Assert knows(actor, fear_known). }
-  }
-  Topic cressida_sit with cressida "Tell Cressida you will sit the dark with her" when knows(actor, fear_known) and not cressidaMoved(party) once {
-    Says "She looks at you a long time. 'If they can't go out, they can go under. Under the Selve Water.' She sets the bucket down. 'I said that to him once, as a joke.'".
-    On discuss { Assert cressidaMoved(party). }
-  }
-
-  // ── Master Orlo Notler, herald-apothecary of Dun Rì ──────────────────────────────────────────────────────────────
-  Person notler "Master Orlo Notler" at taproom {
-    Role "herald-apothecary of Dun Rì". Ancestry human. Pronouns he. Manner compassionate. Peaceable.
-    Greets "A tired man in a travelling cloak sits with a green seal beside his candle. 'I'll put it out when the hour comes,' he says. 'Better you hear it from me than from the cutters.'".
-    Greets again "'Ah,' says Master Notler, and caps his pen.".
-  }
-  Topic notler_writ with notler "Ask Notler about the cutters" when true once {
-    Says "'Two hired hooks on the downs. The Rì is dead, and a Rì is lit out nine nights with wake-lily oil.' He touches the seal. 'The regency gives me this meadow to cut at midnight.'".
-    On discuss { Assert knows(actor, funeral_known). Assert knows(actor, cutters_known). }
-  }
   Topic notler_rì with notler "Ask Notler about the Rì" when knows(actor, funeral_known) once {
     Says "'Kind to horses. He left no heir who is not a faction's pretext, and the Ash is in the south.'".
     On discuss { Assert knows(actor, ri_heirless). }
-  }
-  Topic notler_candle with notler "Ask Notler to put out his candle" when dimmed() and state(candle, lit) once {
-    Says "He pinches it out. 'There. A herald in the dark with a pen.'".
-    On discuss { Assert state(candle, out). }
-  }
-  Topic notler_wait with notler "Tell Notler the Warden will let him glean at dawn" when gleaningOpen(party) and not notlerWaits(party) once {
-    Says "He is quiet a while. 'Pressed by seven. At Dun Rì late.' He pockets the seal. 'I will call my men off at the stile myself. Tell her I will be barefoot.'".
-    On discuss { Assert notlerWaits(party). }
-  }
-
-  // ── Mattock Ibbotson, leadsman ───────────────────────────────────────────────────────────────────────────────────
-  Person mattock "Mattock Ibbotson" at stile {
-    Role "a leadsman". Ancestry human. Pronouns he. Manner cheerful. Peaceable.
-    Greets "A young man sits barefoot on the stile, his face turned to the sound of you. 'I'm Mattock,' he says. 'I lead.'".
-    Greets again "'Mind the rail,' says Mattock, 'I'm sitting on it.'".
-  }
-  Topic mattock_lead with mattock "Ask Mattock what a leadsman does" when true once {
-    Says "'After nine no lantern shows a thing in there. I see with my feet and take you through.' He grins. 'Tonight every sighted person is a child.'".
-    On discuss { Assert knows(actor, leadsmen_known). }
-  }
-  Topic mattock_mother with mattock "Ask Mattock about his mother" when true once {
-    Says "'Every Dimming Bet lights a lamp behind horn, so I'll know where home is. I can't see it. She says it isn't for seeing.'".
-    On discuss { Assert knows(actor, mother_known). }
-  }
-  Topic mattock_boots with mattock "Ask Mattock whether he has heard anything on the downs road" when dimmed() and not notlerWaits(party) once {
-    Says "'Two pair of cheap hobnails, keeping step. Hired hands with a hook between them. Shall I go and ask?'".
-    On discuss { Assert knows(actor, cutters_known). }
-  }
-
-  // ── Bet Ibbotson, Mattock's mother ───────────────────────────────────────────────────────────────────────────────
-  Person bet "Bet Ibbotson" at ib_kitchen {
-    Role "Mattock's mother". Ancestry human. Pronouns she. Manner grim. Peaceable.
-    Greets "A small woman dusts a shelf of clay dogs. 'Mind the dogs,' she says.".
-    Greets again "'The dogs are fine,' says Bet Ibbotson.".
-  }
-  Topic bet_lamp with bet "Ask Bet about the lamp in her window" when state(horn_lamp, lit) and dimmed() once {
-    Says "'It's behind horn. The Warden won't feel it.' She does not turn round. 'I'm not putting it out because you ask.'".
-    On discuss { Assert knows(actor, bet_stubborn). }
-  }
-  Topic bet_out with bet "Tell Bet that Mattock says the lamp is not for seeing" when knows(actor, mother_known) and state(horn_lamp, lit) once {
-    Says "She puts down the cloth. 'No. It was for me.' She turns the wick down to nothing. 'I'll be at the stile, talking. He'll know where I am.'".
-    On discuss { Assert state(horn_lamp, out). Assert betEased(party). Retract at(bet, ib_kitchen). Assert at(bet, stile). }
-  }
-  Observe bet_talks at stile as sound when betEased(party) and dimmed() and not dark_broken() "A woman at the stile names every dog in Selve, low and steady. Out in the reeds a man laughs.".
-
-  // ── Hester Gaskin, who keeps the Snuffed Candle ──────────────────────────────────────────────────────────────────
-  Person gaskin "Hester Gaskin" at taproom {
-    Role "who keeps the Snuffed Candle". Ancestry human. Pronouns she. Manner grim. Peaceable.
-    Greets "A woman built like a cask stands behind the counter. 'Two coin deposit, lost for a match. Wet felt for sale.'".
-    Greets again "'Mind the chalk,' says Hester Gaskin.".
-    Sells sd_felt for 2 coin from 2.
-  }
-  Topic gaskin_lodgers with gaskin "Ask Hester who is lodging" when true once {
-    Says "'The herald upstairs, who pretends he isn't one. The girl with the wagon, who won't come in.'".
-    On discuss { Assert knows(actor, lodgers_known). }
-  }
-  Topic gaskin_lantern with gaskin "Tell Hester a light shows at her cellar hatch" when state(lantern, lit) and dimmed() once {
-    Says "'Ah, hell.' She goes down, and the seam at the hatch goes dark.".
-    On discuss { Assert state(lantern, out). }
-  }
-
-  // ── Nan Brisley, the gleaner ────────────────────────────────────────────────────────────────────────────────────────
-  Person nan "Nan Brisley" at nan_door {
-    Role "the gleaner". Ancestry human. Pronouns she. Manner stoic. Peaceable.
-    Greets "An old woman with hands like roots presses dried petals under a stone. 'The last bloom,' she says. 'Don't touch.'".
-    Greets again "'Still here,' says Nan Brisley.".
-  }
-  Rule nan_to_stones when dimmed() and not state(bloom, faded) { Retract at(nan, nan_door). Assert at(nan, stones). }
-  Rule nan_to_rise when state(bloom, faded) { Retract at(nan, stones). Assert at(nan, rise). }
-  Topic nan_lilies with nan "Ask Nan about the lilies" when not dimmed() once {
-    Says "'A bud is warm as a cheek an hour before it opens. I lay my palm on the stalk and know the hour.' She smiles. 'The Warden knows it by ear. I am never wrong.'".
-    On discuss { Assert knows(actor, nan_hand). }
-  }
-  Topic nan_oil with nan "Ask Nan what the spent lilies are good for" when not dimmed() once {
-    Says "'Oil, pressed in the hour after, with the honey in. It burns blue nine nights.' She sets the stone down. 'The Gleaning is Selve's.'".
-    On discuss { Assert knows(actor, spent_oil_known). }
-  }
-  // The cycle with Ombry Steps (When the Moths Are Late), as Selve tells it: the same moths, one flight.
-  Topic nan_whither with nan "Ask Nan where the lampwings go" when not dimmed() and knows(actor, moths_known) once {
-    Says "'To the thorn at Ombry Steps, in the hills. They sing on its scarp. They lay in the thorn and die.' She presses a petal flat. 'What hatches comes down the streams to us and sleeps seven years. Ombry calls them lampmoths.'".
-    On discuss { Assert knows(actor, cycle_known). }
   }
   Discovery cycle_known "Nan Brisley says the lampwings fly on to Ombry Steps, lay in its thorn and die. What hatches comes down the streams to Selve's meadow and sleeps seven years.".
   Action touch_bud(actor: group, site: place) "Lay your hand where Nan Brisley lays hers" {
@@ -173,11 +27,6 @@ Module seventhdark "The Seventh Dark" {
     On success { Assert knows(actor, warm_known). }
     Result "A dry hand draws yours down to a stem in the dark. The bud is warm, and moving slightly, like a sleeper breathing.".
   }
-
   Entity seat_witness: fact "Ilsabet Quard will tell Dun Rì that the Ash counts what is left in the dark, and that a crown is lit out by what it spares.".
   Initially Assert established(seat_witness).
-  Topic seat_reflection with ilsabet "Ask Ilsabet what the Dimming teaches a king" when knows(actor, dimmings_failed) once {
-    Says "'Tell Dun Rì the Ash counts what is left in the dark.' She turns the key. 'A king should know what he leaves there.'".
-    On discuss { Assert knows(actor, seat_witness). }
-  }
 }

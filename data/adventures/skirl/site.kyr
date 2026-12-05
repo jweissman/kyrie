@@ -1,12 +1,9 @@
 Module skirl "The Skirl" {
-  Description "A gorge with a wind in it that does not stop, and a bridge that stands only while someone sings it. A wedding is waiting on the near side. The cantor who raises the bridge is sure her voice is not the trouble, and she is right.".
-
   Place country "the Skirl country" is region within imbar.
   Place gorsedown "Gorsedown" is settlement within country at 0, 0.
   Place skirl "the Skirl" is wilderness within country at 1, 0.
   Place hallamsey "Hallamsey" is settlement within country at 2, 0.
   Place house "the cantor's house" is building within gorsedown.
-
   Place road "the road into Gorsedown" is room within gorsedown at 0, 0 outdoors.
   Place green "Gorsedown green" is room within gorsedown at 1, 0 outdoors.
   Place kitchen "the cantor's kitchen" is room within house at 1, 1.
@@ -16,7 +13,6 @@ Module skirl "The Skirl" {
   Place stage_west "the west ferry landing" is room within skirl at 2, 1 outdoors.
   Place west_lip "the west lip of the Skirl" is room within skirl at 2, 0 outdoors.
   Place hall_green "Hallamsey green" is room within hallamsey at 0, 0 outdoors.
-
   Passage road_to_green "the street" is road between road and green taking 5 minutes.
   Passage kitchen_door "the cantor's door" is door between green and kitchen.
   Passage green_to_lip "the lane to the lip" is path between green and east_lip taking 10 minutes.
@@ -27,14 +23,4 @@ Module skirl "The Skirl" {
   Passage west_steps "the western steps" is steps between stage_west and west_lip taking 40 minutes.
   Passage the_span "the Span" is bridge between east_lip and west_lip taking 20 minutes.
   Passage west_lane "the lane to Hallamsey" is path between west_lip and hall_green taking 10 minutes.
-
-  Observe road_scene at road when true "The road comes down off the downs to a grey village of low roofs, and past it the ground stops. The wind is already talking: a long climbing note, and under it, now and then, a second one, so low you take it for your own blood.".
-  Observe green_scene at green when not state(span, whole) "Gorsedown's green is full of luggage. Thirty people in their good clothes sit on trunks, a harp lies in a hay-cart, and the wind blows every hat a little to one side.".
-  Observe green_whole at green when state(span, whole) "Gorsedown's green is quiet. Somebody has left a wedding ribbon on the pump.".
-  Observe lip_scene at east_lip when state(span, down) "The land ends at a standing stone, carved on every side. Beyond it is the Skirl: four hundred feet of air, a quarter-mile of it, and a river like a thread at the bottom. Across, a pale stone like this one stands in the afternoon light. Nothing joins them.".
-  Observe lip_up at east_lip when not state(span, down) "The Span runs out from the foot of the standing stone across the gorge.".
-  Observe stage_scene at stage_east when true "A rope ferry waits on a shingle stage under the cliff. The river is loud here, and the wind much less; it goes over the top of the gorge like a cart on a roof.".
-  Observe hole_scene at sounding when true "A mouth of dark rock in the cliff foot, taller than a man, rounded like a throat. The air goes in and out of it, slowly.".
-  Observe west_scene at west_lip when true "The western stone stands at the head of a lane, paler than the eastern one. Anyone coming over would see it from the middle of the gorge, and the lamp beside it, which someone has trimmed for a night and a day.".
-  Observe hall_scene at hall_green when true "Hallamsey's green has been swept. Bunting hangs from the lych-gate, and a trestle table stands under it with nothing on it.".
 }

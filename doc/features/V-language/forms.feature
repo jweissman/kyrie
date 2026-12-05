@@ -932,3 +932,19 @@ Feature: Authoring forms and their lint
     Status: open (7 Dec, register-1207)
     How: with the Deem mission; held
     When: M23, Instruments
+
+  Scenario: Adventures are raised into scene scripts, and the number raised only rises
+    Spec: test/small/adventures-raised.test.ts
+    In: the adventures of data/adventures with a scene script
+    Test: are counted, and the count is at least its floor
+
+  @OR-7825 @P2 @requirement
+  Scenario: Most adventures in scene form
+    Wanted: "Have most of the adventures been lifted into script form?" (the owner, 5 December): 7 of 59 adventures
+      have scene scripts after raise-1209 (skirl, seventhdark and winnard raised by scripts/scene-raise.ts, each with
+      its scene lint clean and `bin/kyrie verify` reaching what it reached before); the rest wait on the raise's
+      defects OR-7826–7834
+    Status: open (9 Dec, raise-1209)
+    How: mend the raise's defects, then raise the rest in batches, each held by verify's reach line unchanged; the
+      floor in test/small/adventures-raised rises with each batch
+    When: M22-beta, Instruments

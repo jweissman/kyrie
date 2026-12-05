@@ -1,0 +1,136 @@
+---
+id: seventhdark
+title: The Seventh Dark
+---
+CHAPTER dimming: The Dimming when dimmed() and day(clock) == 1 and been(party, row)
+*At nine someone in the Row begins to hum, one low note taken up door by door. Where it comes, the lamps go out.*
+---
+// ── The lilies ───────────────────────────────────────────────────────────────────────────────────────────────────
+THING bloom: the wake-lilies, at rise
+Wonder natural unique for aesthetic, spiritual "A hundred buds the size of a fist on stems as tall as a man, packed close. They are warm.".
+BUD. The wake-lilies stand shut. The air smells of cold honey.
+UNFURLING. The buds are loosening, with a sound like a crowd unfastening its coats.
+OPEN. The lilies are open, each a cup of silver light. You can see your own hands.
+LIFTED. The lilies are open and empty. Their light fades from the edges in.
+FADED. The lilies have shut, brown at the lip and wet with honey.
+SCATTERED. The lilies stand open in the dark, and nothing comes. The moths have gone the wrong way.
+CUT. The meadow is stubble, the stems in rows.
+Tries listening.
+---
+EVENT bloom_opens when opening_hour() and state(bloom, bud)
+(bloom is unfurling)
+---
+EVENT bloom_opened when day(clock) >= 2 and state(bloom, unfurling)
+(bloom is open)
+---
+EVENT bloom_lifts when day(clock) >= 2 and hour(clock) >= 3 and state(bloom, open)
+(bloom is lifted)
+---
+EVENT bloom_spends when day(clock) >= 2 and hour(clock) >= 4 and state(bloom, lifted)
+(bloom is faded)
+---
+EVENT bloom_scatters when state(bloom, open) and lightBurns()
+(bloom is scattered)
+---
+EVENT bloom_cut when state(bloom, open) and at(cutters, stile)
+(bloom is cut)
+---
+EVENT everbright_leaks when state(bloom, open) and state(lamps, muffled) and temper() != 2 and dice(clock) <= 8
+(bloom is scattered)
+---
+EVENT everbright_leaks_wind when state(bloom, open) and state(lamps, muffled) and temper() == 2 and dice(clock) <= 20
+(bloom is scattered)
+---
+SITUATION bud-sound at stones
+[if bloom is unfurling] [as sound] *All round the Stones the buds are unfastening with a long soft sound.*
+---
+SITUATION bud-smell at reedbed
+[if bloom is bud] [when dimmed()] [as felt] *Cold honey on the air, and wet reeds against your hand.*
+---
+SITUATION open-scene at stones
+[when glows()] *The Stones stand in a ring of silver light. Every face is lit from below.*
+---
+SITUATION open-rise at rise
+[if bloom is open] *The Rise is a hill of light. The first lampwings crawl up the stems.*
+[if bloom is lifted] *The lampwings rise in a rope of light a mile into the sky. Their dust falls on your sleeves.*
+[if bloom is faded] *The meadow is grey. Nan Brisley's gleaners come up from the Row, barefoot, with baskets.*
+---
+SITUATION still-night at stile
+[when temper() == 1 and dimmed() and not dark_broken()] [as sound] *No wind. A cart creaks on the downs a mile off.*
+[when temper() == 2 and dimmed() and not dark_broken()] [as sound] *A small warm wind blows from the Row.*
+[when temper() == 3 and dimmed() and not dark_broken()] [as sound] *A mist off the mere muffles every sound.*
+[when temper() == 4 and dimmed() and not dark_broken()] [as sound] *The dew falls thick enough to hear, ticking on the leaves.*
+---
+CHAPTER the_opening: The Opening when day(clock) >= 2 and state(bloom, open) and at(party, meadow)
+*The first lily opens, then the whole meadow, and the dark comes apart into silver. You see each other's faces. Ilsabet stands with her blind face turned to the light.*
+---
+CHAPTER the_lift: The Lift when state(bloom, lifted) and at(party, meadow)
+*The lampwings come up from under the lilies, each as big as a hand. They rise in a rope of light and go out over the mere.*
+---
+THING lantern: the cellar lantern, at taproom
+LIT. A lantern burns in the cellar; its light shows between the boards.
+OUT. The cellar hatch is dark.
+Change pinch "Pinch out the cellar lantern" from lit to out.
+---
+THING candle: Master Notler's candle, at taproom
+LIT. A tallow candle burns beside a green seal.
+OUT. A candle-end smokes, out.
+---
+// Mended at integration: Ilsabet told what burns says she will see to Notler's candle herself, and does.
+EVENT warden_snuffs when wardenTold(party) and dimmed() and state(candle, lit)
+*Ilsabet Quard goes into the taproom. The candle behind the shutters goes out.*
+(candle is out)
+---
+THING horn_lamp: the lamp behind the horn, at ib_kitchen
+LIT. An oil lamp burns in the window behind scraped horn.
+OUT. The window is dark.
+---
+THING lamps: the Everbright lamps, at yard
+BLAZING. Forty glass lamps stand in straw in the wagon, bright through the tarpaulin.
+MUFFLED. The lamps are wrapped in wet felt. White threads still show at the seams.
+CARTED. The wagon is gone from the yard.
+DROWNED. The lamps are gone from the yard.
+Change muffle "Wrap the Everbright lamps in wet felt" from blazing to muffled needing sd_felt.
+Change cart "Send the wagon up the downs road, out of sight" from blazing to carted when cressidaOpen(party) .
+Change drown "Carry the lamps to the Selve Water and lower them in" from blazing to drowned when cressidaMoved(party) .
+Marvel.
+---
+EVENT felt_spent when state(lamps, muffled) and holding(party, sd_felt)
+(Spend sd_felt from party.)
+---
+EVENT lamps_gone when state(lamps, carted)
+(Retract at(cressida, yard).) (cressida to road)
+---
+THING ditch: the drainage ditch, on rise_path
+PLAIN. A ditch a stride wide crosses the path, with a plank over it.
+BLACK (dangerous). In the dark the ditch is found with a foot. The plank is somewhere to the left.
+Hurts with ditch_fall when black then black.
+---
+EVENT ditch_black when dimmed() and not glows() and not led(party)
+(ditch is black)
+---
+EVENT ditch_plain when not dimmed() or glows() or led(party)
+(ditch is plain)
+---
+// ── The cutters ──────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON cutters: two cutters from Dun Rì, nowhere
+Role "Master Notler's hired hands, with shuttered lanterns and long hooks". Ancestry human. Calling warrior.
+Numbers 2. Peaceable.
+Arrives at stile when day(clock) == 1 and hour(clock) >= 23 and not notlerWaits(party) and not cuttersLost(party).
+ARRIVES:
+*Two men with long hooks come down the downs road and wait at the stile.*
+---
+EVENT cutters_called_off when notlerWaits(party)
+(Retract at(cutters, stile).)
+---
+EVENT cutters_led_off when cuttersLost(party)
+(Retract at(cutters, stile).)
+---
+SITUATION cutters-heard at row
+[if on day 1] [if from 22 o'clock] [unless notlerWaits] [when temper() != 3] [as sound] *Far off on the downs road, two pairs of boots keep step.*
+---
+EVENT ilsabet_to_shore when state(lamps, drowned) and state(bloom, lifted) and not at(ilsabet, shore)
+(Retract at(ilsabet, rise).) (ilsabet to shore) (cressida to shore)
+---
+EVENT notler_to_rise when notlerWaits(party) and state(bloom, open) and not at(notler, rise)
+(Retract at(notler, taproom).) (notler to rise)

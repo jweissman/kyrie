@@ -1,0 +1,206 @@
+---
+id: seventhdark
+title: The Seventh Dark
+---
+// ── Ilsabet Quard, Warden of the Dark ────────────────────────────────────────────────────────────────────────────
+PERSON ilsabet: Ilsabet Quard, at kitchen
+Role "the Warden of the Dark". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*A broad woman in a grey apron rubs a key on her sleeve, looking a little to your left.*
+ILSABET (she says). You paid Hester. I have one use for you: eyes.
+AGAIN:
+ILSABET QUARD (to the air beside you). Well?
+FAREWELL:
+ILSABET. Mind your feet after nine.
+---
+EVENT ilsabet_door when dimmed() and not opening_hour()
+(Retract at(ilsabet, kitchen).) (ilsabet to row)
+---
+EVENT ilsabet_up when opening_hour() and not state(lamps, drowned)
+(Retract at(ilsabet, kitchen).) (Retract at(ilsabet, row).) (ilsabet to rise)
+---
+EVENT ilsabet_up_drowned when opening_hour() and state(lamps, drowned) and not state(bloom, lifted)
+(Retract at(ilsabet, kitchen).) (Retract at(ilsabet, row).) (ilsabet to rise)
+---
+SCENE ilsabet-dimming with ilsabet
+> [once] Ask Ilsabet what the Dimming is
+ILSABET (CONT'D). A dark kept for moths. Every light out from nine; past midnight the lilies open, and the lampwings rise.
+*She hangs the key.*
+ILSABET. One lamp in the village then, and the moths turn for it. I saw it happen at Wennock when I was nine.
+(learn moths_known)
+> [once] Ask Ilsabet what she wants of you
+ILSABET (CONT'D). I feel a candle at six paces. An oil lamp behind horn I miss. After nine, walk the Row and tell me what is lit. Don't be kind about it.
+(learn eyes_wanted)
+> [once] Ask Ilsabet which Dimmings have failed
+ILSABET (CONT'D). Wennock, for a carter's lantern. Lowe, for a bride's candle. Corrin Ford, nobody knows.
+*Her face does not move.*
+ILSABET. The Ash does not hate the dark. It counts what is left in it.
+(learn dimmings_failed)
+> [once] [if you know lights_known] [unless wardenTold] Tell Ilsabet what still burns in the Row
+*She hears it with her head down.*
+ILSABET (CONT'D). Hester's lantern Hester can be shouted at for. Notler's candle I will see to myself.
+*A pause.*
+ILSABET. Forty lamps that cannot go out. That girl is yours, until dawn.
+(wardenTold)
+> [once] [if you know funeral_known] [if you know spent_oil_known] [when not gleaningOpen(party)] Ask Ilsabet whether a stranger from Dun Rì may glean at dawn
+ILSABET (CONT'D). The Gleaning is Selve's. But I will not have a king lit out by a cut meadow.
+*Her hand goes flat on the table.*
+ILSABET. Your herald may kneel in the line, barefoot, last. If he has a hook in my meadow, I will hear it.
+(Assert gleaningOpen(party).)
+---
+// ── Cressida Fender, lamp-maker's daughter ───────────────────────────────────────────────────────────────────────
+PERSON cressida: Cressida Fender, at yard
+Role "a lamp-maker's daughter". Ancestry human. Pronouns she. Manner cheerful. Peaceable.
+*A young woman in very good boots sits on a wagon-shaft with a bucket upside down over a light. White threads of it leak through the seams.*
+CRESSIDA (she says). Don't ask.
+AGAIN:
+CRESSIDA FENDER (watching the bucket). Still here.
+---
+SCENE cressida-lamps with cressida
+> [once] Ask Cressida what the lamps are
+CRESSIDA (CONT'D). Everbright. Father's glass drinks the sun and gives it back till dawn, and it never goes out.
+*She laughs too much.*
+CRESSIDA. Felt holds it a while. Nothing else does.
+(learn lamps_cant)
+> [once] Ask Cressida why she has come to Selve
+CRESSIDA (CONT'D). He died in spring. He said the Selve dark was the only dark worth sitting in.
+*She turns the bucket.*
+CRESSIDA. I wanted to see if it was true.
+(learn father_known) (Assert cressidaOpen(party).)
+> [once] [if you know father_known] Ask Cressida whether she has ever sat in the dark
+CRESSIDA (CONT'D). No. There has been a lamp in every room I slept in since I was nine.
+*She tries to laugh.*
+CRESSIDA. Don't tell the Warden.
+(learn fear_known)
+> [once] [if you know fear_known] [when not cressidaMoved(party)] Tell Cressida you will sit the dark with her
+*She looks at you a long time.*
+CRESSIDA (CONT'D). If they can't go out, they can go under. Under the Selve Water.
+*She sets the bucket down.*
+CRESSIDA. I said that to him once, as a joke.
+(Assert cressidaMoved(party).)
+---
+// ── Master Orlo Notler, herald-apothecary of Dun Rì ──────────────────────────────────────────────────────────────
+PERSON notler: Master Orlo Notler, at taproom
+Role "herald-apothecary of Dun Rì". Ancestry human. Pronouns he. Manner compassionate. Peaceable.
+*A tired man in a travelling cloak sits with a green seal beside his candle.*
+MASTER (he says). I'll put it out when the hour comes. Better you hear it from me than from the cutters.
+AGAIN:
+MASTER (says Master Notler) (and caps his pen). Ah.
+---
+SCENE notler-writ with notler
+> [once] Ask Notler about the cutters
+MASTER (CONT'D). Two hired hooks on the downs. The Rì is dead, and a Rì is lit out nine nights with wake-lily oil.
+*He touches the seal.*
+MASTER. The regency gives me this meadow to cut at midnight.
+(learn funeral_known) (learn cutters_known)
+> [once] [if candle is lit] [when dimmed()] Ask Notler to put out his candle
+*He pinches it out.*
+MASTER (CONT'D). There. A herald in the dark with a pen.
+(candle is out)
+> [id notler_wait] [once] [when gleaningOpen(party) and not notlerWaits(party)] Tell Notler the Warden will let him glean at dawn
+*He is quiet a while.*
+MASTER (CONT'D). Pressed by seven. At Dun Rì late.
+*He pockets the seal.*
+MASTER. I will call my men off at the stile myself. Tell her I will be barefoot.
+(Assert notlerWaits(party).)
+---
+// ── Mattock Ibbotson, leadsman ───────────────────────────────────────────────────────────────────────────────────
+PERSON mattock: Mattock Ibbotson, at stile
+Role "a leadsman". Ancestry human. Pronouns he. Manner cheerful. Peaceable.
+*A young man sits barefoot on the stile, his face turned to the sound of you.*
+MATTOCK (he says). I'm Mattock. I lead.
+AGAIN:
+MATTOCK. Mind the rail, (beat) I'm sitting on it.
+---
+SCENE mattock-lead with mattock
+> [once] Ask Mattock what a leadsman does
+MATTOCK (CONT'D). After nine no lantern shows a thing in there. I see with my feet and take you through.
+*He grins.*
+MATTOCK. Tonight every sighted person is a child.
+(learn leadsmen_known)
+> [once] Ask Mattock about his mother
+MATTOCK (CONT'D). Every Dimming Bet lights a lamp behind horn, so I'll know where home is. I can't see it. She says it isn't for seeing.
+(learn mother_known)
+> [once] [when dimmed() and not notlerWaits(party)] Ask Mattock whether he has heard anything on the downs road
+MATTOCK (CONT'D). Two pair of cheap hobnails, keeping step. Hired hands with a hook between them. Shall I go and ask?
+(learn cutters_known)
+---
+// ── Bet Ibbotson, Mattock's mother ───────────────────────────────────────────────────────────────────────────────
+PERSON bet: Bet Ibbotson, at ib_kitchen
+Role "Mattock's mother". Ancestry human. Pronouns she. Manner grim. Peaceable.
+*A small woman dusts a shelf of clay dogs.*
+BET (she says). Mind the dogs.
+AGAIN:
+BET IBBOTSON. The dogs are fine.
+---
+SCENE bet-lamp with bet
+> [once] [if horn_lamp is lit] [when dimmed()] Ask Bet about the lamp in her window
+BET (CONT'D). It's behind horn. The Warden won't feel it.
+*She does not turn round.*
+BET. I'm not putting it out because you ask.
+(learn bet_stubborn)
+> [once] [if you know mother_known] [if horn_lamp is lit] Tell Bet that Mattock says the lamp is not for seeing
+*She puts down the cloth.*
+BET (CONT'D). No. It was for me.
+*She turns the wick down to nothing.*
+BET. I'll be at the stile, talking. He'll know where I am.
+(horn_lamp is out) (Assert betEased(party).) (Retract at(bet, ib_kitchen).) (bet to stile)
+---
+SITUATION bet-talks at stile
+[if betEased] [when dimmed() and not dark_broken()] [as sound] *A woman at the stile names every dog in Selve, low and steady. Out in the reeds a man laughs.*
+---
+// ── Hester Gaskin, who keeps the Snuffed Candle ──────────────────────────────────────────────────────────────────
+PERSON gaskin: Hester Gaskin, at taproom
+Role "who keeps the Snuffed Candle". Ancestry human. Pronouns she. Manner grim. Peaceable.
+Sells sd_felt for 2 coin from 2.
+*A woman built like a cask stands behind the counter.*
+HESTER (CONT'D). Two coin deposit, lost for a match. Wet felt for sale.
+AGAIN:
+HESTER GASKIN. Mind the chalk.
+---
+SCENE gaskin-lodgers with gaskin
+> [once] Ask Hester who is lodging
+HESTER (CONT'D). The herald upstairs, who pretends he isn't one. The girl with the wagon, who won't come in.
+(learn lodgers_known)
+> [once] [if lantern is lit] [when dimmed()] Tell Hester a light shows at her cellar hatch
+HESTER (CONT'D). Ah, hell.
+*She goes down, and the seam at the hatch goes dark.*
+(lantern is out)
+---
+// ── Nan Brisley, the gleaner ────────────────────────────────────────────────────────────────────────────────────────
+PERSON nan: Nan Brisley, at nan_door
+Role "the gleaner". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*An old woman with hands like roots presses dried petals under a stone.*
+NAN (she says). The last bloom. Don't touch.
+AGAIN:
+NAN BRISLEY. Still here.
+---
+EVENT nan_to_stones when dimmed() and not state(bloom, faded)
+(Retract at(nan, nan_door).) (nan to stones)
+---
+EVENT nan_to_rise when state(bloom, faded)
+(Retract at(nan, stones).) (nan to rise)
+---
+SCENE nan-lilies with nan
+> [once] [when not dimmed()] Ask Nan about the lilies
+NAN (CONT'D). A bud is warm as a cheek an hour before it opens. I lay my palm on the stalk and know the hour.
+*She smiles.*
+NAN. The Warden knows it by ear. I am never wrong.
+(learn nan_hand)
+> [once] [when not dimmed()] Ask Nan what the spent lilies are good for
+NAN (CONT'D). Oil, pressed in the hour after, with the honey in. It burns blue nine nights.
+*She sets the stone down.*
+NAN. The Gleaning is Selve's.
+(learn spent_oil_known)
+// The cycle with Ombry Steps (When the Moths Are Late), as Selve tells it: the same moths, one flight.
+> [once] [if you know moths_known] [when not dimmed()] Ask Nan where the lampwings go
+NAN (CONT'D). To the thorn at Ombry Steps, in the hills. They sing on its scarp. They lay in the thorn and die.
+*She presses a petal flat.*
+NAN. What hatches comes down the streams to us and sleeps seven years. Ombry calls them lampmoths.
+(learn cycle_known)
+---
+SCENE seat-reflection with ilsabet
+> [id seat_reflection] [once] [if you know dimmings_failed] Ask Ilsabet what the Dimming teaches a king
+ILSABET (CONT'D). Tell Dun Rì the Ash counts what is left in the dark.
+*She turns the key.*
+ILSABET. A king should know what he leaves there.
+(learn seat_witness)

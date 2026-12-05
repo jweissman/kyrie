@@ -1,0 +1,81 @@
+---
+id: winnard
+title: The Fair on Old Winnard
+---
+// ── How the fair keeps its days ───────────────────────────────────────────────────────────────────────────────
+CHAPTER second_day: The Second Day when watch(clock) >= 144 and at(party, winnard)
+*On the second morning the Winnard has moved a little in its sleep, and every stall on the Fairway has shifted six inches to the left. Nobody has the heart to put them back.*
+---
+CHAPTER lantern_night: Lantern Night when watch(clock) >= 354 and at(party, winnard)
+*At dusk every lamp on the Winnard is lit at once, a thousand of them, and eight hundred people stop talking, and the Great Brass draws a breath.*
+---
+EVENT bywad_buys heard within winnard when watch(clock) >= 168 and not pitchShut(party) and not bywadBought(party)
+*At noon a neat man in a good coat counts coin on Thorne's velvet, and the tray of pearls goes into a ventilated crate on a handcart. Thorne waves to the crate.*
+(bywadBought)
+---
+EVENT hatch_nears heard within winnard when watch(clock) >= 330 and watch(clock) < 354 and not hatchBegun(party) and not knows(party, hatch_known)
+*For a moment every stall in the fair rings, softly, like a plate rung with a fingernail.*
+---
+// The procession steps off at six bells of the evening: seaward if the lamps were hung, or the bride asked, and else
+// down the Fairway to the Foot and the town, as the handbills say.
+EVENT procession_seaward heard within winnard when watch(clock) >= 360 and lamps() and not procession(party)
+*Down the Hilltop steps comes the wedding, Merrin Prisk in a man's coat with the bride's lamp held out in front of her at arm's length like something that might spill, and Jos beside her counting his paces under his breath, and behind them eight hundred lanterns turning, one after another, to the Brow.*
+(procession) (Retract at(merrin, crown).) (merrin to brow) (Retract at(jos, crown).) (jos to brow)
+---
+EVENT procession_landward heard within winnard when watch(clock) >= 360 and not lamps() and not procession(party)
+*Down the Hilltop steps comes the wedding, Merrin Prisk in a man's coat with Jos on her arm, and the Great Brass strikes up The Ebbscar Quickstep, and the whole fair turns and flows down the Fairway toward the Foot and the causeway and the lights of the town.*
+(procession) (Retract at(merrin, crown).) (merrin to foot) (Retract at(jos, crown).) (jos to foot)
+---
+// ── The hatch ────────────────────────────────────────────────────────────────────────────────────────────────
+CHAPTER the_hatch: The Hatch when watch(clock) >= 366 and at(party, winnard)
+*Then, all over the hill, with a sound like fat in a pan, the pearls begin to crack.*
+---
+EVENT hatch_begins when watch(clock) >= 366 and not hatchBegun(party)
+(hatchBegun)
+---
+EVENT hatch_lamps_yes heard within winnard when hatchBegun(party) and lamps() and not hLamps(party)
+*They come up out of the Nursery in a river, glass-coloured, thumb-sized, wet, and the lamps are all at the Brow, and so they go to the Brow: over the boots of the wedding guests, who hold very still, down the scrambling-stair and out onto the flat, in their thousands, toward the shining line of the sea.*
+(hLamps) (brood +1)
+---
+EVENT hatch_lamps_no heard within winnard when hatchBegun(party) and not lamps() and not hLamps(party)
+*They come up out of the Nursery in a river, glass-coloured, thumb-sized, wet, and the lamps are all down the Fairway, and so they go down the Fairway: over the boots of the fair, in a stream, toward the Foot and the causeway and the lights of Ebbscar, and there are gulls in the dark above them already, and the Brass is playing.*
+(hLamps)
+---
+EVENT hatch_tray_yes heard within winnard when hatchBegun(party) and trayHome(party) and not hTray(party)
+*In the warm hollows of the Nursery the twelve that were carried back crack together, and are away up the ladder after the others with their legs going, a little late and very fast.*
+(hTray) (brood +1)
+---
+EVENT hatch_tray_no heard within winnard when hatchBegun(party) and not trayHome(party) and not hTray(party)
+*Somewhere out on the fair's edges, in a ventilated crate and a good many pockets, the pearls that were sold crack, and the thing inside each finds itself in the dark, a long way from anywhere warm.*
+(hTray)
+---
+EVENT hatch_quiet_yes heard within winnard when hatchBegun(party) and quietMade(party) and not hQuiet(party)
+*And the Brass has stopped. Fourteen horns are lowered. On the Fairway eight hundred people, who did not agree to this, stand in the lamplight with their mouths a little open, and nobody speaks, and from far under their feet the hill says its one note.*
+(hQuiet) (brood +1)
+---
+EVENT hatch_quiet_no heard within winnard when hatchBegun(party) and not quietMade(party) and not hQuiet(party)
+*And the Great Brass plays on, because it is written in the part, and under it, very faintly, the hill says its one note and nobody hears it.*
+(hQuiet)
+---
+EVENT hatch_note_yes heard within winnard when hatchBegun(party) and quietMade(party) and noteGiven(party) and not hNote(party)
+*At the end of the Brow, Evey stands and puts the bag under her arm and blows, and the note she makes is the note the hill is making, and the hill hears it. It answers. Every brass bell and tin cup and cracked pot on every stall rings back, a quarter-tone flat, until the whole fair hums like a struck bowl, and the small bright things in the lamplight turn together and go the one way, down, to the water.*
+(hNote) (brood +1)
+---
+EVENT hatch_note_no heard within winnard when hatchBegun(party) and not (quietMade(party) and noteGiven(party)) and not hNote(party)
+*Not many of them find the sea.*
+(hNote)
+---
+// ── The ebb, and what is left of the night ───────────────────────────────────────────────────────────────────
+EVENT ebb_turns heard within winnard once when watch(clock) >= 384
+*The wind drops, and the Slake goes quiet, and far out across the flat the sea has stopped going out. It stands, shining, a long way off; and then, with no sound at all, it begins to come back.*
+---
+EVENT scute_gift heard within winnard once when brood() >= 3 and watch(clock) >= 388 and not trayLost(party)
+*Wink finds you in the crowd with a scrap of shell in his fist, and presses it into your hand without a word. He has stopped chewing. It is the first time you have seen it.*
+(+1 wn_scute)
+---
+// Each thing the company let go of, told at the last.
+EVENT coda_bywad_jar heard within winnard when watch(clock) >= 390 and bywadBought(party) and not bywadSeat(party) and not bywadSold(party) and not trayHome(party)
+*A handcart goes up the causeway in the last of the lamplight with a ventilated crate on it, and a man walking beside it with his hand on the lid, like a man with a sleeping child.*
+---
+EVENT coda_bywad_seat heard within winnard when watch(clock) >= 390 and bywadSeat(party)
+*Lucan Bywad sits at the end of the Brow with his notebook on his knee and the pencil not moving. He has been there for hours. 'I have been wrong,' he says to nobody, quite happily, 'about nearly everything.' One pearl is missing from the tray, and a green oilcloth pocket-book is buttoned over his heart, and ticking.*

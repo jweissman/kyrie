@@ -1,10 +1,13 @@
 {
   "version": 1,
   "source": [
+    "site.scene",
     "site.kyr",
+    "night.scene",
     "night.kyr",
+    "people.scene",
     "people.kyr",
-    "endings.kyr",
+    "endings.scene",
     "company.kyr"
   ],
   "rules": [

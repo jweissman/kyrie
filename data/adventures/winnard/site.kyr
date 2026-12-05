@@ -1,17 +1,13 @@
 Module winnard "The Fair on Old Winnard" {
-  Description "The Hexam Slakes at the lowest ebb of the autumn springs, and a hill of ribbed shell come up out of the mud for the first time in sixty-one years, with a fair on its back, and a wedding, and three nights.".
-
   Place slakes "the Hexam Slakes" is region within imbar.
   Place ebbscar "Ebbscar" is settlement within slakes at 0, 0.
   Place mud "the Slake" is wilderness within slakes at 1, 0.
   Place winnard "Old Winnard" is site within slakes at 2, 0.
   Place nursery "the underside" is level within winnard.
-
   Place road "the Ebbscar road" is room within ebbscar at 0, 0 outdoors.
   Place hard "the Ebbscar hard" is room within ebbscar at 1, 0 outdoors.
   Place stakes "the stake causeway" is room within mud at 0, 0 outdoors.
   Place flat "the seaward flat" is room within mud at 1, 0 outdoors.
-
   Place foot "the Foot" is room within winnard at 0, 1 outdoors.
   Place fairway "the Fairway" is room within winnard at 1, 1 outdoors.
   Place pitch "Thorne's pearl pitch" is room within winnard at 1, 0 outdoors.
@@ -20,7 +16,6 @@ Module winnard "The Fair on Old Winnard" {
   Place crown "the Hilltop" is room within winnard at 3, 1 outdoors.
   Place brow "the Brow" is room within winnard at 4, 1 outdoors.
   Place gullet "the Nursery" is room within nursery at 1, 1.
-
   Passage hard_way "the shingle to the hard" is path between road and hard taking 5 minutes.
   Passage causeway "the stake causeway" is path between hard and stakes taking 20 minutes.
   Passage stake_end "the foot of the causeway" is path between stakes and foot taking 10 minutes.
@@ -32,48 +27,5 @@ Module winnard "The Fair on Old Winnard" {
   Passage brow_path "the ridge to the Brow" is path between crown and brow taking 5 minutes.
   Passage gullet_ladder "the rope ladder into the Nursery" is ladder between fairway and gullet hidden until gullet_known.
   Passage brow_down "the scrambling-stair down the Brow" is steps between brow and flat.
-
   Entity tide: scenery "the ebb".
-
-  Thing causeway_water "the stake causeway" on causeway is scenery {
-    State dry "The causeway is a double row of black stakes with planks lashed between, and the mud on either side is wet and shining and trembles a little, as if breathing.".
-    State drowned blocking "The ebb has stopped, and turned, and the causeway lies under a foot of fast water.".
-  }
-  Rule causeway_floods when watch(clock) >= 390 and state(causeway_water, dry) { Assert state(causeway_water, drowned). }
-  // Mended at integration: in a world that goes on, the hill's going down is the country's from then. Whoever is still
-  // on the shell, under it, on the flat or out on the causeway is taken off by Teasel Rogot's boat and set on the hard
-  // (the causeway drowned, nothing had led back, and a company stood on a hill the endings said was gone); and from the
-  // hard the hill is seen gone.
-  Rule hill_down_taken when watch(clock) >= 396 and (within(party, winnard) or at(party, flat) or at(party, stakes))
-    says "In the grey, Teasel Rogot's boat comes nosing over the place where the Fairway was, and takes off whoever is left. He sets you down on the Ebbscar hard without a word." {
-    Assert at(party, hard).
-  }
-  Observe hard_after at hard when watch(clock) >= 396 "Where Old Winnard stood there is only the sea, grey and flat, and the stakes of the causeway going down into it.".
-
-  // ── What the places look like ─────────────────────────────────────────────────────────────────────────────────
-  Observe road_scene at road when true "The Ebbscar road runs out onto the shingle and stops. Beyond it there is no sea: only a plain of grey mud, a mile and more of it, steaming a little, and at the far side of the plain a hill that was not there in the spring.".
-  Observe road_crowd at road as ambience when true "The road is full of people walking out onto the mud in their best boots, in a mood like a funeral that has been told the dead man is coming.".
-  Observe hard_scene at hard when true "A plank hard at the foot of Ebbscar, where the boats lie on their sides in the mud like sleeping dogs. The causeway starts here: two lines of black stakes striding away across the Slake toward a hill of shell, and lamp-poles on it, and bunting, and a smell of hot sugar coming back on the wind.".
-  Observe hard_boats at hard as ambience when true "Nobody has sailed from Ebbscar in eleven days. The tide has gone and taken the sea with it, and the boatmen sit and look at where it was.".
-  Observe stakes_scene at stakes when true "Halfway out on the causeway the town is small behind you, and the hill is large in front. There is no sound but the planks, and the mud ticking, and now and then a long slow note from somewhere ahead that comes up through your boots instead of your ears.".
-  Observe foot_scene at foot when true "The causeway ends in a ramp of barnacle plates as broad as a street, and the plates are warm. Above it the hill goes up in ribs, each one a house high, streaming with the sea it has brought up with it, and strung with lamps. A banner says THE LANDING FAIR, and under it, in smaller letters, WELCOME BACK.".
-  Observe foot_warm at foot as ambience when true "Children are lying face-down on the plates with their ears on the shell. The mothers have given up.".
-  Observe fairway_scene at fairway when true "The Fairway runs up the Winnard's spine between two rows of booths: pies, ribbons, a hoop-la, a man with a bear that is mostly rug, and a hundred pitches that have come a hundred miles. The ground is a ribbed grey shell, polished by water, and it is faintly, definitely warm.".
-  Observe fairway_hum at fairway as sound when true "Under the barkers and the brass and the pies, the ground hums: one long note, rising, held, and let go, once a minute, like a ship breathing.".
-  Observe pitch_scene at pitch when true "A striped booth with a counter of black velvet, and on the velvet, in rows, a hundred pale stones the size of hen's eggs, each in its own dimple. A hand-lettered card says SLEEPER-PEARLS: FOR LUCK, FOR LOVE, FOR THE BURNING OF GOUT. THREE COIN.".
-  Observe tents_scene at tents when true "The showfolk's tents lie in the lee of a rib: canvas, wagons, a goat in a bonnet, a woman mending a tumbler's tights with a fishhook. Children shoot between the guy-ropes. In a ring of chalk on the shell a dozen of them kneel round a board, shouting.".
-  Observe brass_scene at brass when true "The bandstand is a drum of striped canvas on a swell of the shell, and in it fourteen brass instruments stand on stands in the sun, and glare. Sheets of music are weighted with beer bottles.".
-  Observe crown_scene at crown when true "The Hilltop is the Winnard's flat top: an acre of ridged grey shell with a rail round it, and over it a wedding-arch of bleached withies, hung with ribbons that are not yet tied on. From here the whole Slake lies round you like a bowl, and the sea is a bright line at the very edge of it.".
-  Observe brow_scene at brow when true "The Brow is where the hill ends: a prow of shell standing out over the Slake, with the long wet flat falling away below it and the sea at the end of the flat, a mile off and shining. The wind comes straight up from the water and smells of it. It is the first place on the Winnard that is quiet.".
-  Observe gullet_scene at gullet when true "A long warm hollow under the shell, lit green from the cracks above. The floor is a hundred dimples, each the size of a bowl, each with its own sleeping weight of pale stone, and the whole place keeps a beat: a slow one, enormous, a long way off, felt in your teeth and the soles of your feet.".
-  Observe flat_scene at flat when true "A mile of grey mud, shining wet, lying out from the Brow to a line of surf. Small cold pools lie in it like dropped coins. It is very large and quite empty.".
-  Observe flat_sound at flat as sound when true "Out on the flat you can hear the sea, far off and patient, and behind you the fair, like a party in another country.".
-
-  // ── Looking closely: the Winnard itself ───────────────────────────────────────────────────────────────────────
-  Thing shell "the Winnard's shell" at fairway {
-    Wonder natural unique for aesthetic, scientific "A shell as big as a village, ribbed and barnacled and warm, up out of the mud for the first time in sixty-one years: the largest living thing anyone in Ebbscar can name, and it is breathing.".
-    State quiet "The shell under the booths is grey and ribbed and warm, and wet where the tide has left it.".
-    State answered "The shell under your hand is warm, and has answered: a slow knock from far below, once, as if somebody had been told you were here.".
-    Change lay_hand "Lay your palm flat on the shell and wait" from quiet to answered.
-  }
 }
