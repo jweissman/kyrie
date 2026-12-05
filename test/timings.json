@@ -608,6 +608,7 @@
     "test/quittance-voices.test.ts": 47164,
     "test/quittance-wake.test.ts": 69868,
     "test/quittance-world.test.ts": 17402,
+    "test/radio-script.test.ts": 200,
     "test/raider-hold-clues.test.ts": 8887,
     "test/raised.test.ts": 383,
     "test/raising.test.ts": 38805,

@@ -41,12 +41,15 @@ Feature: Voices and dialogue
       (doc/architecture/register-archive.md)
     When: re-heard, 29 Nov
 
-  @OR-7724 @P3 @direction
+  @OR-7724
   Scenario: Westernesse Radio: a cold run read as a script, then heard
-    Wanted: A desk-check of the literary substance: a real cold run in three versions (the full transcript; dialogue
-      only with minimal events; a dramatic script with inferred scenes, no invented dialogue, any connective narrator
-      marked); later, text-to-speech radio, then a /tv route with portraits, fades and musical stabs | the owner, an
-      earlier ask resurfaced 6 December
-    Status: open (7 Dec, register-1207)
-    How: the teleplay tool (scripts/teleplay.ts, on contest-1206) first
+    Spec: test/radio-script.test.ts
+    In: Westernesse Radio
+    Test: parses speakers, keeps the first sentence of narration and lifts its quoted speech
+
+  @OR-7792 @P3 @direction
+  Scenario: Westernesse on television: the radio script with portraits, fades and musical stabs
+    Wanted: a /tv route playing the radio's track and cue sheet with the speakers' portraits, fades and musical
+      stabs (Cosmopolite) | the owner, OR-7724's remainder
+    Status: open (5 Dec)
     When: M23, World

@@ -35,6 +35,13 @@ transcript, the dialogue by the engine's own speakers, and a dramatic script cut
 ([doc/design/teleplays/radio](../design/teleplays/radio/README.md)). Compare it with the teleplay the scene was written
 from ([direction-2026-12-06-contested.md](../design/direction-2026-12-06-contested.md)).
 
+**To hear it as radio,** `bun scripts/radio.ts <script.dialogue.txt|script.dramatic.txt> --out /var/tmp/kyrie/radio
+[--narration full|brief|none]` reads the script aloud with a free, local TTS: Piper (`pip3 install --user piper-tts`,
+its voices' .onnx in /var/tmp/kyrie/radio/voices, `--voices` to move them), else espeak-ng. Each speaker keeps one
+voice by a hash of the name; the narrator reads quieter, by default only a telling's first sentence; choices and the
+editor's notes are pauses, scenes and acts longer ones. It writes one WAV (and OGG where ffmpeg is) and a cue sheet
+of each line's speaker, start and end. Run without an engine, it says what to install. The audio is never checked in.
+
 **The reference behind the trail.** The [authoring guide](guide.md) is the full manual of the language: every
 construct, with the adventure friction that shaped it; its examples are played by `test/authoring-guide.test.ts`.
 [narrative.md](narrative.md) is how the page's words should read. [data/README.md](../../data/README.md) says where
