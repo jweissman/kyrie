@@ -6,10 +6,12 @@ import { ItemCatalog } from '../item-catalog';
 
 // A life drawn into an opening that takes its gear (the oubliette: the captain's men took everything but the flint in
 // a boot): it begins with nothing in hand, and what it had carried, as its calling, standing and own gear outfit it,
-// lies in the opening's world, in the room the opening names (the granary, in a heap by the grain-post), to be taken back.
+// lies in the opening's world, in the room the opening names (the granary, in a heap by the grain-post), to be taken
+// back.
 // A prisoner had lit a torch and a candle in the pit, against the authored flint (the oubliette's sheets, 6 December).
 export class OpeningHeld {
-  // What the life carried, by catalog kind, its arms first (held_1, the weapon the opening's aim leads back to): its own gear, its calling's arms, armour and gear, and a light.
+  // What the life carried, by catalog kind, its arms first (held_1): its own gear, its calling's arms, armour and gear,
+  // and a light.
   static gear(member: CreatureGenerationContext): string[] {
     const catalog = ItemCatalog.of(undefined), klass = member.classId && member.outfit !== 'own'
       ? Callings.of(Canon.resolve('classes', member.classId)) : undefined;
