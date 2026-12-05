@@ -239,7 +239,7 @@
    "OR-7708",
    "OR-7709",
    "OR-7711",
-   "OR-7713",
+   "OR-7792",
    "OR-7767",
    "OR-7769"
   ],
@@ -328,9 +328,9 @@
     "accept": "the quality gate's start line reports its stages beside the 5.4 s headline, each a ratchet"
    },
    {
-    "id": "OR-7713",
+    "id": "OR-7792",
     "owner": "the next Game builder after the contested opening (sprint intake 5)",
-    "accept": "a led life finds a home of its own, a companion, an adventure, and returns home to a consequence the world keeps; one cold round"
+    "accept": "a led life in the reference world buys the loft, goes down with a companion, shelves a find and hears the return (OR-7713's rules met in the-loft-kept); one cold round"
    },
    {
     "id": "OR-7614",

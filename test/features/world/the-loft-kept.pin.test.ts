@@ -23,6 +23,12 @@ const town = [
   ...RegionRoom.reference({ id: 'n', name: 'Oakhythe', innkeeper: 'Finnan' } as Settlement),
   'Company party "You" of 1 at n_taproom.', 'Initially Set quantity(party, gold) to 20.', 'Goal false.',
 ].join('\n');
+// The found family's home (OR-7713): the loft bought outright, two friends met in the house, one left waiting up there.
+const home = town.replace('to 20.', 'to 40.') + '\n' + [
+  'Person n_lambert "Lambert" at n_taproom { Role "carter". Ancestry human. Peaceable. }',
+  'Person n_thea "Thea" at n_taproom { Role "carter". Ancestry human. Peaceable. }',
+  'Initially Assert willing(n_lambert, party). Initially Assert willing(n_thea, party).',
+].join('\n');
 describe('World › The loft kept', () => {
   it('is let once the company has been below, and keeps what is left in its chest through an expedition', async () => {
     const t = await Tiny.start(town, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' } as never] });
@@ -50,5 +56,26 @@ describe('World › The loft kept', () => {
     // And a safe night: the loft's own.
     await t.play('^Sleep in your own room');
     expect(told()).toMatch(/rested as you have not been since the road/);
+  });
+  it('is bought outright: a home that keeps a find on its shelf and a friend waiting, and counts the return', async () => {
+    const t = await Tiny.start(home, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' } as never] });
+    const told = () => t.journey.taken.at(-1)?.told ?? '';
+    const holds = (q: Parameters<typeof t.world.test>[0]) => t.world.test(q);
+    await t.play('?^Ask Lambert to join', '?^Ask Thea to join', '>t__n_ud', '>t__n_taproom', '^Talk to Finnan',
+      '^Ask Finnan for the loft, by the week', '^Ask Finnan to sell you the loft outright');
+    expect(told()).toMatch(/Fifteen coin, and it is yours/);
+    expect(holds(ModuleWriter.call('t__n_home', 'party'))).toBe(true);
+    await t.play('?^Take your leave', '>t__n_room', '^Ask Thea to stay here');
+    const put = t.journey.choices().find(c => /^put_in\([^,]*battleaxe,t__n_room_shelf\)$/.test(c.command));
+    const find = /^put_in\(([^,]+),/.exec(put?.command ?? '')?.[1] ?? '';
+    await t.perform(put!.command);
+    expect(holds(ModuleWriter.call('t__n_shelved', find))).toBe(true);
+    // Down under the stones a week, past the old rent, and home.
+    await t.play('>t__n_ud', '==+1100', '>t__n_taproom', '>t__n_room');
+    expect(told()).toMatch(/Lambert drops a pack on the boards and cuts a notch in the beam/);
+    expect(t.world.number(ModuleWriter.call('t__n_returns', 'party'))).toBe(1);
+    expect(holds(ModuleWriter.call('inside', find, 't__n_room_shelf'))).toBe(true);
+    expect(holds(ModuleWriter.call('keepsRoom', 'party', 't__n_room'))).toBe(true);
+    expect(t.journey.choices().some(c => /^Ask Thea to come on again/.test(c.label))).toBe(true);
   });
 });

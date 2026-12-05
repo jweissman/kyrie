@@ -59,14 +59,19 @@ Feature: Lodging and rest
     Note: the inn's night is met; downtime's choices are this row
     When: M22-beta, feature map
 
-  @OR-7713 @P1 @direction
-  Scenario: The found-family loop: a home, a companion, an adventure, a return
-    Wanted: "I want to find some friends, have somewhere to live, go on an exciting adventure with them, come home, and
-      want to do it again." A home of the protagonist's own (belonging and real control, not a hostel) where companions
-      gather and discoveries accumulate; the eight steps (a home found, a compelling companion, a clear adventure, its
-      place found and entered, a fight, something significant found, home again with a meaningful consequence,
-      anticipation for the next) played as real engine play | the owner, an earlier directive resurfaced 6 December
-      (doc/design/teleplays/, the found family)
-    Status: open (7 Dec, register-1207)
-    How: after the contested opening releases into it; one home in the reference game first
+  Scenario: is bought outright: a home that keeps a find on its shelf and a friend waiting, and counts the return
+    Spec: test/features/world/the-loft-kept.pin.test.ts
+    In: World › The loft kept
+    Test: is bought outright: a home that keeps a find on its shelf and a friend waiting, and counts the return
+    Sources: OR-7713 (closed 7 Dec on this spec), the owner's found family
+      (doc/architecture/mission-22/beta/asks/2026-12-06-found-family-home.md)
+
+  @OR-7792 @P1 @direction
+  Scenario: The found-family loop played whole by a led life in the reference game, and one cold round
+    Wanted: OR-7713's remainder: the home's rules are met in a fragment (the loft bought outright, its shelf, a friend
+      waiting, the return notched and said); a led life in the reference world from the oubliette's release (Wenna or
+      Aled beside it) buys the loft, goes down, fights, brings up a find, shelves it and hears the return; one cold round
+    Status: open (7 Dec)
+    How: extend the-second-expedition's walk with the loft bought and the return home; the companion's line grounded in
+      what the expedition met (a foe beaten, a find), not only its place
     When: M22-beta, Game
