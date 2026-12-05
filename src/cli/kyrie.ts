@@ -6,6 +6,7 @@ import '../paintings/presentation-install';
 import './installed-carried';
 import { TerminalCreation } from './terminal-creation';
 import { TerminalPlay } from './terminal-play';
+import { TerminalAhead } from './terminal-ahead';
 import { EngineHost } from '../../web/engine/engine-host';
 import { SetOut } from './set-out';
 import { TerminalMode } from './terminal-mode';
@@ -168,6 +169,7 @@ export class KyrieCli {
     // where someone is at the keyboard and has not said who (--as), or a blind player asks (--create): the start is
     // the page's own Begin, and the session played the one it began (the owner, 14 November: no second creator).
     const { input, ...played } = TerminalMode.play(all);
+    TerminalAhead.countries();
     const create = !!options.world && !options.as && (!!process.stdin.isTTY || args.includes('--create'));
     if (create) {
       const host = new EngineHost(() => undefined);

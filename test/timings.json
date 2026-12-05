@@ -1506,6 +1506,7 @@
     "test/ombry-placed.test.ts": 20000,
     "test/sennow.test.ts": 14000,
     "test/sennow-placed.test.ts": 20000,
+    "test/country-snapshot.test.ts": 16000,
     "test/start-snapshot-world.test.ts": 25450,
     "test/engine-ahead.test.ts": 30000,
     "test/thread-census.test.ts": 51000,

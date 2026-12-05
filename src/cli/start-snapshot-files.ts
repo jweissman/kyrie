@@ -33,6 +33,12 @@ export class StartSnapshotFiles implements SnapshotStore {
     const bytes = await readFile(path);
     return (this.zipped ? gunzipSync(bytes) : bytes).toString('utf8');
   }
+  readNow(key: string): string | undefined {
+    const path = this.path(key);
+    if (!existsSync(path)) { return undefined; }
+    const bytes = readFileSync(path);
+    return (this.zipped ? gunzipSync(bytes) : bytes).toString('utf8');
+  }
   async write(key: string, text: string): Promise<void> {
     mkdirSync(this.dir, { recursive: true });
     const path = this.path(key), part = `${path}.${process.pid}`;

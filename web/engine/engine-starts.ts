@@ -5,7 +5,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { StockOpenings } from '../../src/world/stock-openings';
 import type { Message, Request } from '../../src/creation/protocol';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
-import { CountryCache } from '../../src/campaign/country-cache';
+import { CountryCache, type CountryStore } from '../../src/campaign/country-cache';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { Scenarios } from '../scenarios';
 import { EngineAhead } from './engine-ahead';
@@ -26,7 +26,10 @@ export class EngineStarts {
   phases: { texts?: number; draw?: number; place?: number } = {};
   // The countries this player's starts come into, each made once and kept for the lives after it (OR-4544): this
   // engine's own, never another's nor the process's.
-  readonly countries = new CountryCache();
+  // On disk too, where the process's composition root gives a store (the terminal's: TerminalAhead.countries, OR-7774),
+  // so that a life made at creation in a new process comes into its country made before.
+  static countryStore?: CountryStore;
+  readonly countries = new CountryCache(EngineStarts.countryStore);
   constructor(private readonly creation: Creation, private readonly post: (message: Message) => void) {}
   // The rules read while the title is up: from what the site's build parsed (ParsePack) where it has, and only then,
   // so that their verbs, parsed afresh, are not a fifth of a second of the engine's start before the title's first

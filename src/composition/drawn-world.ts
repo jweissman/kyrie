@@ -3,6 +3,7 @@ import { Stopwatch } from '../stopwatch';
 import { PlaySession, type Drawn } from '../session/play-session';
 import { WorldAssembler } from '../world/world-assembler';
 import { Frontier } from '../world/frontier';
+import type { CountryCache } from '../campaign/country-cache';
 
 // A generated world drawn again from its seed and what it was drawn for (the company, the country's terrain, the
 // origin, someone who died there before): the same world, so that a transcript of play in it can be replayed in the
@@ -20,13 +21,18 @@ export class DrawnWorld {
   }
   // The session, and the world as the assembler made it: its campaign's path, the source its generated modules are
   // read from, and its report (what `kyrie inspect --why` reads of where a thing came from).
-  static async drawn(seed: string, drawn: Drawn, source: BundleSource, watch?: Stopwatch)
+  // at: a watch, or one with the countries this player's starts keep (CountryCache), where a host keeps them: the
+  // country made once and each life installed into a copy of it (OR-7774).
+  static async drawn(seed: string, drawn: Drawn, source: BundleSource, at?: Stopwatch | {
+    watch?: Stopwatch | undefined; countries?: CountryCache | undefined })
     : Promise<{ session: PlaySession; world: Awaited<ReturnType<typeof WorldAssembler.assemble>> }> {
+    const { watch, countries } = at instanceof Stopwatch ? { watch: at, countries: undefined } : at ?? {};
+    const kept = countries ? { countries } : {};
     const world = await Stopwatch.in(watch, 'Drawing the country', () =>
-      WorldAssembler.assemble(seed, source, this.options(drawn)));
+      WorldAssembler.assemble(seed, source, { ...this.options(drawn), ...kept }));
     const session = await Stopwatch.in(watch, 'Composing the world', () =>
       PlaySession.start(world.path, seed, world.source,
-        { ...drawn.origin ? {} : { party: drawn.party }, ...drawn.lazy ? { lazy: true } : {} }));
+        { ...drawn.origin ? {} : { party: drawn.party }, ...drawn.lazy ? { lazy: true } : {}, ...kept }));
     return { world, session: await Stopwatch.in(watch, 'Readying the borders', () =>
       session.drawnFor(drawn).extend(new Frontier(seed, source, this.options(drawn)))) };
   }

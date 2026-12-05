@@ -28,7 +28,7 @@ export class TerminalPlay {
     const { input, ...played } = TerminalMode.play(all), { session, kept } = TerminalPlay.kept();
     const page = TerminalPlay.page(OpeningPages.title(kept)), creation = new TerminalCreation(input, say);
     if (page.told) { say(page.told); }
-    TerminalAhead.open();
+    TerminalAhead.open(); TerminalAhead.countries();
     const host = new EngineHost(() => undefined);
     let begun: { rolled: boolean } | undefined;
     while (!begun) {

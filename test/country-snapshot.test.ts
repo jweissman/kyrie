@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'bun:test';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+// A life begun into a country kept on disk (CountryCache's store, OR-7774) is the life drawn whole: the country made
+// for one company (an elf ranger) in one process, and the golden walk's own life installed into a copy of it in
+// another, its first frame and the walk's first lines answered as a cold start answers them, the game's digest (the
+// world's key, its hour, each creature) the same after each. And it is the country taken up: far fewer installs.
+const walk = 'test/support/country-walk.ts', lines = 30;
+const run = (...args: string[]) => {
+  const r = Bun.spawnSync(['bun', walk, String(lines), ...args], { stderr: 'inherit' });
+  expect(r.exitCode).toBe(0);
+  return JSON.parse(r.stdout.toString().trim().split('\n').at(-1)!) as { installs: number; said: string[] };
+};
+
+describe('a life begun into a country kept', () => {
+  it('is the same world, act by act, as one drawn whole', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'kyrie-countries-'));
+    try {
+      const cold = run(), other = run('--dir', dir, '--as', 'elf/ranger/Bera'), warm = run('--dir', dir);
+      expect(other.installs).toBe(cold.installs);
+      expect(warm.installs).toBeLessThan(cold.installs / 2);
+      expect(warm.said[0]).toBe(cold.said[0]!);
+      expect(warm.said).toEqual(cold.said);
+      expect(warm.said).toHaveLength(lines + 1);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  }, 120000);
+});

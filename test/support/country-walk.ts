@@ -1,0 +1,34 @@
+// The golden walk's first lines played by a life whose country is kept (CountryCache, OR-7774): drawn whole with no
+// keeping, or begun into the country kept on disk in a directory (--dir), as the terminal's play begins a life; each
+// line's answer and the game's digest after it, as JSON (test/country-snapshot compares them, each run a process).
+//   bun test/support/country-walk.ts <lines> [--dir <dir>] [--as race/calling/Name]
+import { Costs } from '../../src/costs';
+import { CountryCache } from '../../src/campaign/country-cache';
+import { PlayTool } from '../../src/cli/play-tool';
+import { Runner } from '../../src/cli/runner';
+import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
+import { Digest } from '../../src/session/digest';
+import { AsMeant } from './as-meant';
+import { GoldenWalk } from './golden-walk';
+import { SnapshotWalk } from './snapshot-walk';
+
+export class CountryWalk {
+  static async walked(lines: number, dir?: string, as = GoldenWalk.as)
+    : Promise<{ composed: number; installs: number; said: string[] }> {
+    const countries = dir ? new CountryCache(StartSnapshotFiles.open(process.cwd(), dir)) : undefined;
+    PlayTool.countries = countries;
+    const mark = Costs.mark(), o = PlayTool.parse(GoldenWalk.args(as)), { journey } = await PlayTool.start(o);
+    const c = Costs.since(mark);
+    await countries?.written();
+    const r = new Runner(journey.session), said = [JSON.stringify(r.said())];
+    for (const line of GoldenWalk.lines().slice(0, lines)) {
+      said.push(`${line} -> ${JSON.stringify(await AsMeant.ask(r, line))} @ ${Digest.of(journey.session.campaign)}`);
+    }
+    return { composed: Math.round(c.campaign?.ms ?? 0), installs: c.install?.n ?? 0, said };
+  }
+}
+if (import.meta.main) {
+  const args = process.argv.slice(2);
+  console.log(JSON.stringify(await CountryWalk.walked(Number(args[0] ?? 12), SnapshotWalk.flag(args, '--dir'),
+    SnapshotWalk.flag(args, '--as'))));
+}

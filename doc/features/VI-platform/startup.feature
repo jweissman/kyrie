@@ -440,9 +440,38 @@ Feature: Start-up and loading
       Play, 3.2-3.6 s headless to the first frame: the reference country built once ahead, and at Play only the
       company, standing, origin and opening installed on a versioned prepared snapshot of it; distant placements and
       take-ups (OR-7702) deferred past the first frame | split from OR-7712, 7 December (start-1207)
-    Status: open (7 Dec, start-1207)
-    How: the country's snapshot keyed by seed alone (EngineAhead.settingAsk's, with the campaign before the company
-      is placed), the company placed on a copy; draws keyed by stable identity, so the same seed gives the same world
+    Status: open (9 Dec, snap-1209; proved by test/country-snapshot.test.ts, "a life begun into a country kept": to be
+      closed by the lead, with planning.json's active queue): the country a player's lives come into (CountryCache:
+      the campaign before who comes, and the region's lines and files as written, CountryWritings) is kept on disk under the tree's content
+      hash where a composition root gives a store (the terminal's play and New Game: TerminalAhead.countries;
+      start-stages --countries), and each life installs only its company's part, start, origin and kits into a
+      restored copy (7 installs, not 37). The same seed and choices give the same world: the golden walk's life begun
+      into a country made for an elf ranger answers its first 30 lines with the cold start's every digest. A life
+      named with no past reads only the origins the country offers (Creation.origins), not its protagonist's names:
+      the unattributed half second was that reading (408 ms, now 138). Take-ups (OR-7702) already wait for the
+      frames after the first (PlaySession.takeUp): the first frame needs none. Golden walk to the first frame
+      (start-stages.ts, a process a run, three runs, p50): cold 3312 ms before, 2983 after (the quality gate's start,
+      three runs); into a kept country 1973 ms. The sub-second remainder is OR-7850; the store's pruning OR-7851
+    When: M22-beta, Instruments
+
+  @OR-7850 @P1 @requirement
+  Scenario: A life set out into a kept country to its first frame under a second
+    Wanted: Into a country kept on disk the golden walk's life reaches its first frame in about 1.97 s (asking where
+      it begins 138 ms, the country's drawing and writing taken up 390, composed 1059: the country restored and
+      copied about 115, the company's part installed about 340, the last kit and settling about 220, the joined check
+      130; the first frame told 274); the target is under 1 s | split from OR-7774, 9 December (snap-1209)
+    Status: open (9 Dec, snap-1209)
+    How: the region's drawing kept on disk beside the country (WorldDrawings); the joined check of a restored country
+      only over what was installed since; the company's part installed without settling the whole projection twice
+    When: M22-beta, Instruments
+
+  @OR-7851 @P3 @requirement
+  Scenario: The countries kept on disk let go when the tree moves on
+    Wanted: Each country kept is some 1.7 MB (the campaign and the region's writings, gzipped) under the tree's content
+      hash, and every edit to src or data keys them afresh, so node_modules/.cache/kyrie-snapshots only grows; those of
+      another content hash should be let go | split from OR-7774, 9 December (snap-1209)
+    Status: open (9 Dec, snap-1209)
+    How: StartSnapshotFiles prunes files whose content prefix is not the tree's when it opens, past a few
     When: M22-beta, Instruments
 
   @OR-7775 @P2 @requirement

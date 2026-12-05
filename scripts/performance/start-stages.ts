@@ -5,8 +5,15 @@
 // (install, compile kept, bind, kits, campaign, session, screen), then the first frame and the first act.
 //   scripts/machine/heavy.sh bun scripts/performance/start-stages.ts [--runs 5] [--json]
 //   bun scripts/performance/start-stages.ts once        (one run, its stages as JSON: what each process prints)
+//   ... --countries: the life begun into its country kept on disk (CountryCache's store, OR-7774), made first in a
+//   process of its own for another company (an elf ranger), as a player's earlier life had made it
 //   ... --title: the terminal's New Game, Set out now at once (from the worlds made ahead where they are)
 import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { CountryCache } from '../../src/campaign/country-cache';
+import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner } from '../../src/cli/runner';
 import { Costs } from '../../src/costs';
@@ -19,11 +26,12 @@ import { TerminalAhead } from '../../src/cli/terminal-ahead';
 export type Stages = Record<string, number>;
 export class StartStages {
   // Costs' stages read within the start (each includes those within it: an install its parses).
-  static readonly tallied = ['install', 'compiled kept', 'parse', 'bind', 'kits', 'world', 'campaign', 'session',
+  static readonly tallied = ['install', 'compiled kept', 'parse', 'parse kept', 'creature', 'region', 'bind', 'kits', 'world', 'campaign', 'session',
     'screen', 'leaf', 'menu', 'observe', 'rows'] as const;
   // One start, its stages in ms.
-  static async once(): Promise<Stages> {
-    const o = PlayTool.parse(GoldenWalk.args()), watch = new Stopwatch(undefined, true);
+  static async once(countries?: string, as?: string): Promise<Stages> {
+    if (countries) { PlayTool.countries = new CountryCache(StartSnapshotFiles.open(process.cwd(), countries)); }
+    const o = PlayTool.parse(GoldenWalk.args(as)), watch = new Stopwatch(undefined, true);
     const t0 = performance.now(), mark = Costs.mark();
     const { journey } = await PlayTool.start({ ...o, earned: false }, watch);
     const started = performance.now() - t0, tally = Costs.since(mark), r = new Runner(journey.session);
@@ -32,6 +40,7 @@ export class StartStages {
     const framed = performance.now() - t1, t2 = performance.now();
     await AsMeant.ask(r, GoldenWalk.lines()[0]!);
     const acted = performance.now() - t2, out: Stages = {};
+    await PlayTool.countries?.written();
     for (const p of watch.phases) { out[`phase: ${p.label}`] = (out[`phase: ${p.label}`] ?? 0) + p.ms; }
     for (const s of this.tallied) { if (tally[s]) { out[`cost: ${s}`] = tally[s].ms; } }
     return { ...out, 'start (PlayTool.start)': started, 'first frame told': framed, 'first act answered': acted,
@@ -54,9 +63,9 @@ export class StartStages {
     const s = [...xs].sort((a, b) => a - b);
     return s[Math.min(s.length - 1, Math.floor(q * s.length))]!;
   }
-  static runs(n: number, how = 'once'): Stages[] {
+  static runs(n: number, how = 'once', extra: string[] = []): Stages[] {
     return Array.from({ length: n }, () => {
-      const p = spawnSync('bun', [import.meta.path, how], { encoding: 'utf8', maxBuffer: 1 << 26 });
+      const p = spawnSync('bun', [import.meta.path, how, ...extra], { encoding: 'utf8', maxBuffer: 1 << 26 });
       const line = p.stdout.split('\n').reverse().find(l => l.startsWith('{'));
       if (!line) { throw new Error(`a run printed no stages: ${p.stderr.slice(-2000)}`); }
       return JSON.parse(line) as Stages;
@@ -74,11 +83,14 @@ export class StartStages {
 if (import.meta.main) {
   const a = process.argv.slice(2);
   if (a[0] === 'once' || a[0] === 'title') {
-    console.log(JSON.stringify(await (a[0] === 'once' ? StartStages.once() : StartStages.title())));
+    console.log(JSON.stringify(await (a[0] === 'once' ? StartStages.once(a[1], a[2]) : StartStages.title())));
     process.exit(0);
   }
   const i = a.indexOf('--runs'), n = i >= 0 ? Number(a[i + 1]) : 5;
-  const runs = a.includes('--title') ? StartStages.runs(n, 'title') : StartStages.runs(n);
+  const dir = a.includes('--countries') ? mkdtempSync(join(tmpdir(), 'kyrie-countries-')) : undefined;
+  if (dir) { StartStages.runs(1, 'once', [dir, 'elf/ranger/Bera']); }
+  const runs = a.includes('--title') ? StartStages.runs(n, 'title') : StartStages.runs(n, 'once', dir ? [dir] : []);
+  if (dir) { rmSync(dir, { recursive: true, force: true }); }
   console.log(a.includes('--json') ? JSON.stringify(runs) : `${'stage'.padEnd(44)} ${'p50'.padStart(6)} ${
     'p95'.padStart(6)}\n${StartStages.table(runs)}`);
 }

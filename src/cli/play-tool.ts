@@ -19,7 +19,8 @@
 import { Grounds } from '../presentation/grounds';
 import { readFile } from 'node:fs/promises';
 import type { CreatureGenerationContext } from '../content';
-import type { Stopwatch } from '../stopwatch';
+import { Stopwatch } from '../stopwatch';
+import type { CountryCache } from '../campaign/country-cache';
 import { Journey } from '../session/journey';
 import { SingleModule } from '../campaign/single-module';
 import { DrawnWorld } from '../composition/drawn-world';
@@ -67,6 +68,10 @@ export class PlayTool {
   // made: who the player chose to be, where they were asked (see TerminalCreation), in place of --as.
   // --earned: every surface earned as play begins (Earned.every: the lenses, the map, the encyclopedia, the journal),
   // the stage a walk across the country, or a spec of an earned surface, plays on (compactification, OR-1245).
+  // The countries this process's lives come into, kept (CountryCache, on disk where its composition root gives a store:
+  // the terminal's play, the instruments that time a start): a life's country made once and each life installed into
+  // a copy of it (OR-7774). None, and every world is drawn whole, as a spec's is.
+  static countries?: CountryCache;
   static async start(o: ReturnType<typeof PlayTool.parse>, watch?: Stopwatch, made?: CreatureGenerationContext)
     : Promise<{ journey: Journey; lead: string[]; source?: BundleSource; report?: WorldReport }> {
     // --strict-atlas: every glance fails on a coloured claim the company has no grounds for (Grounds, OR-2033).
@@ -104,9 +109,12 @@ export class PlayTool {
     // kept in its transcript as Drawn.lazy, so that a replay draws it so again, and one kept before draws it whole.
     // --whole: the world installed whole, for an instrument that reads the world's truth rather than plays a life (the
     // world gate's census of every band a country holds; the reads census's per-turn work).
-    const drawn = { party: [made ?? one], origin: o.origin ?? await PlayTool.given(o.world, made ?? one, !!made),
+    const origin = o.origin ?? await Stopwatch.in(watch, 'Asking where it begins',
+      () => PlayTool.given(o.world!, made ?? one, !!made));
+    const drawn = { party: [made ?? one], origin,
       ...o.chain ? { chain: o.chain } : {}, ...opening ? { opening } : {}, ...o.whole ? {} : { lazy: true } };
-    const { session, world } = await DrawnWorld.drawn(o.world, drawn, NodeBundleSource.shared, watch);
+    const { session, world } = await DrawnWorld.drawn(o.world, drawn, NodeBundleSource.shared,
+      { watch, countries: PlayTool.countries });
     // An origin whose premise this world has not placed is not offered (creation leaves its card out: Origins.choices),
     // nor begun by name: --as herbs on a1 had set out with "No aim is held".
     if (!session.campaign.module.entities.some(e => e.id.startsWith('origin__'))) {
@@ -133,6 +141,11 @@ export class PlayTool {
   // Where the world gives a life to begin, by the engine's own creation flow: the country drawn as the page draws it,
   // the past named in --as chosen as its kind, and the circumstance it asks for (see CreationFlow.circumstance).
   static async given(seed: string, member: CreatureGenerationContext, made = false): Promise<string | undefined> {
+    // Begun by name, with no past named: only the reasons it offers are read (Creation.origins).
+    if (!made && !member.backgroundId) {
+      const origins = await Creation.origins(seed, NodeBundleSource.shared);
+      return origins?.find(o => o.id === 'wanderer')?.id ?? origins?.[0]?.id;
+    }
     const setting = await new Creation().generate(seed, undefined, NodeBundleSource.shared);
     // The tools' and recorded walks' own starting point where the world has it (the wanderer); a world without one
     // (iscoed: the drove, the pans, the weir) gives its own. A client with nothing named does not come here: the

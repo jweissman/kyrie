@@ -226,7 +226,7 @@ export class RegionWriter {
     const key = TextHash.of(JSON.stringify([region, company, taken, vocabulary.id, ModuleSource.mode]));
     return { files: this.wholes.take(kept, key, region, () => this.files(region, company, taken, vocabulary)), key };
   }
-  private static readonly wholes = new CountryWritings<Record<string, string>>(files => ({ ...files }));
+  private static readonly wholes = new CountryWritings<Record<string, string>>('files', files => ({ ...files }));
   // One file of the module: its text, and what was declared beside it as values (with their Kyr, for inspection).
   private static file(head: string, name: string, lines: string[]): [string, string][] {
     const { text, source } = ModuleSource.parted(name, lines, head.length + 1);
@@ -270,7 +270,7 @@ export class RegionWriter {
     this.untoldKeyed ??= RegionUntold.key(region, at.taken, at.vocabulary.id, ModuleSource.mode);
     return untold.part(region, this.untoldKeyed, name, write);
   }
-  private static readonly bodies = new CountryWritings<string[]>(lines => [...lines]);
+  private static readonly bodies = new CountryWritings<string[]>('lines', lines => [...lines]);
   // The country's lines: what an inn's count says (RegionRumours) between what it does not change, which is taken up
   // as it was written where the country is written again for the count alone (RegionUntold).
   private static parts(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {

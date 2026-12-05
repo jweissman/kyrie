@@ -12,6 +12,13 @@ export class Portraits {
     if (id) { this.taken.add(id); }
     return id;
   }
+  // As kept on disk with a country's lines (CountryWritings, OR-7774), and read back.
+  toJSON(): { held: string[]; taken: string[] } { return { held: [...this.held], taken: [...this.taken] }; }
+  static from(kept: { held: string[]; taken: string[] }): Portraits {
+    const portraits = new Portraits(kept.held);
+    for (const id of kept.taken) { portraits.taken.add(id); }
+    return portraits;
+  }
   // The same paintings given, to give on from apart (a country's lines kept, and written again: RegionWriter.body).
   copy(): Portraits {
     const copy = new Portraits(this.held);
