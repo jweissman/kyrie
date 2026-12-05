@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { GoldFollower } from '../../support/gold-follower';
 import type { Frame } from '../../../src/creation/protocol';
-import type { Choice } from '../../../src/presentation/choice-list';
 import { QuantityExpeditions } from '../../../scripts/quantity/expeditions';
+import type { Choice } from '../../../src/presentation/choice-list';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › Gold to the deep (the owner's play of 28
 // November, afternoon, the third time that day: "I still feel like I'm wandering and can't find a dungeon"; OR-2036,
@@ -22,7 +22,7 @@ describe('World › Gold to the deep', () => {
     const offered = await GoldFollower.offered('s0');
     expect(offered.length).toBeGreaterThanOrEqual(5);
     const walked = [];
-    // And at every frame of the way, no row opens the map before one is found (OR-7814: Unmapped, below).
+    // And at every frame of the way, no row opens the map before one is found (OR-7814: Unmapped).
     const breaches: string[] = [];
     for (const origin of offered) {
       const each = (f: Frame) => { breaches.push(...Unmapped.at('s0', origin, f)); };
@@ -60,11 +60,12 @@ describe('World › Gold to the deep, on the coast', () => {
 // just the compass, since all POIs should be accessible within the current hex"; OR-7814). At a frame no row the
 // engine offers opens the map (view:map, a chart, a way across the hex) while the map is not among the surfaces
 // earned, and in the reference country it is never earned on the way. Held at every frame of every s0 life followed
-// by its gold (above), and at the opening frame of every life creation offers on a pool of other seeds (below). That
-// a dead man's map marks a door in the woods, not the land, and that no level draws the map, are
-// test/small/map-earned's and surfaces-earned's, on a fragment.
+// by its gold (test/features/world/gold-to-the-deep), and before any world, by test/small/map-earned's census: no
+// origin, calling or background begins a life with a map of the land. (The openings of every life on s1 and s2, a
+// world each, three minutes on CI, are retired for that census: what had earned the map at an opening was the gear
+// a life began with.) That a dead man's map marks a door in the woods, not the land, and that no level draws the
+// map, are test/small/map-earned's and surfaces-earned's, on a fragment.
 class Unmapped {
-  static readonly pool = ['s1', 's2'];
   static readonly reference = new Set(['s0', 's1']);
   static flat(cs: readonly Choice[]): Choice[] { return cs.flatMap(c => [c, ...Unmapped.flat(c.children ?? [])]); }
   static offered(f: Frame): Choice[] {
@@ -80,14 +81,3 @@ class Unmapped {
     return Unmapped.offered(f).filter(Unmapped.opens).map(c => `${seed} ${origin} at ${f.screen.place.name}: ${c.label}`);
   }
 }
-describe('World › Gold to the deep, with no map', () => {
-  it('offers no row that opens the map at the opening of every life on a pool of seeds', async () => {
-    const breaches: string[] = [];
-    for (const seed of Unmapped.pool) {
-      for (const origin of await GoldFollower.offered(seed)) {
-        await GoldFollower.walk(seed, origin, 0, f => breaches.push(...Unmapped.at(seed, origin, f)));
-      }
-    }
-    expect(breaches).toEqual([]);
-  }, 180_000);
-});

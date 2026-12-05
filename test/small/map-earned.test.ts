@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { ModuleWriter } from 'kyr-lang';
+import { Earned, ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Items } from '../../src/campaign/items';
 import type { CreatureStore } from '../../src/creature-store';
+import { readFileSync } from 'node:fs';
 
 // The map of the land earned early, by an ordinary act whose consequence the world keeps (the owner, 2 December:
 // "openings stay in the hex ... But you could earn a map quickly hopefully — l. 3 should probably just come with one,
@@ -58,5 +59,27 @@ describe('the map of the land', () => {
     const fifth = await start(town, warrior(5));
     await fifth.perform('wait');
     expect({ maps: maps(fifth), earned: earned(fifth) }).toEqual({ maps: 0, earned: false });
+  });
+});
+
+// No life begins with the map earned (OR-7814): what every origin, calling and background gives a life to carry at its
+// beginning, read from the data alone (no world), holds no item Earned counts as a map of the land. The rule the
+// multi-seed opening walk had proved, at the cost of a world a life (that walk is the night's: test/canary.json).
+const kit = (node: unknown): string[] => {
+  if (Array.isArray(node)) { return node.flatMap(kit); }
+  if (!node || typeof node !== 'object') { return []; }
+  return Object.entries(node).flatMap(([k, v]) => ['gear', 'startingGear', 'otherwise'].includes(k) && Array.isArray(v)
+    ? v.filter((g): g is string => typeof g === 'string') : kit(v));
+};
+const json = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'));
+describe('a life begun', () => {
+  it('carries no map of the land, from any origin, calling or background', () => {
+    const library = json('data/origins/library.json') as { origins: string[] };
+    const files = [...library.origins.map(f => `data/origins/${f}`), 'data/catalog/classes.json',
+      'data/catalog/backgrounds.json'];
+    const carried = files.flatMap(f => kit(json(f)).map(g => `${f}: ${g}`));
+    expect(carried.length).toBeGreaterThan(10);
+    expect(carried.some(c => c.endsWith(': dead_mans_map'))).toBe(true);
+    expect(carried.filter(c => Earned.maps.has(c.split(': ')[1]!))).toEqual([]);
   });
 });
