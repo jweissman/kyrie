@@ -607,10 +607,20 @@ Feature: Generation and tables
       in fantasy languages?"); 4 December, the names through languages
     Status: closed (7 Dec, common-1207): the first country of a world (0, 0) is named in Common whatever its folk
       (CommonNames.first), its land and old places with it, and its first town too; its other settlements keep their
-      folk's own tongue. The world is Imbar, the canon's, not drawn. Held over a pool of two dozen seeds
+      folk's own tongue. The world is Imbar, the canon's, not drawn. Held over a pool of two dozen seeds. The
+      first dungeon's name is split to OR-7773
     Spec: test/place-names.test.ts
     In: the first country and its first town are named in Common
     Test: over a pool of worlds, of every folk
+    When: M22-beta, World
+
+  @OR-7773 @P2 @requirement
+  Scenario: The first dungeon named in plain Common
+    Wanted: The first dungeon a new life meets is named in plain Common, as its region and first town are (OR-7704's
+      remainder: its old places are drawn by OldPlaces, which should already be Common, but no spec proves the first
+      dungeon's name) | the owner, 6 December; split from OR-7704 by the lead, 7 December
+    Status: open (7 Dec)
+    How: extend test/place-names.test.ts's pool: the first dungeon's name is Common's rendering of its drawn words
     When: M22-beta, World
 
   @OR-7705 @P2 @requirement
