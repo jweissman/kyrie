@@ -1,0 +1,27 @@
+---
+id: skirl
+title: The Skirl
+description: A gorge with a wind in it that does not stop, and a bridge that stands only while someone sings it. A wedding is waiting on the near side. The cantor who raises the bridge is sure her voice is not the trouble, and she is right.
+---
+SITUATION road-scene at road
+ *The road comes down off the downs to a grey village of low roofs, and past it the ground stops. The wind is already talking: a long climbing note, and under it, now and then, a second one, so low you take it for your own blood.*
+---
+SITUATION green-scene at green
+[unless span is whole] *Gorsedown's green is full of luggage. Thirty people in their good clothes sit on trunks, a harp lies in a hay-cart, and the wind blows every hat a little to one side.*
+[if span is whole] *Gorsedown's green is quiet. Somebody has left a wedding ribbon on the pump.*
+---
+SITUATION lip-scene at east_lip
+[if span is down] *The land ends at a standing stone, carved on every side. Beyond it is the Skirl: four hundred feet of air, a quarter-mile of it, and a river like a thread at the bottom. Across, a pale stone like this one stands in the afternoon light. Nothing joins them.*
+[unless span is down] *The Span runs out from the foot of the standing stone across the gorge.*
+---
+SITUATION stage-scene at stage_east
+ *A rope ferry waits on a shingle stage under the cliff. The river is loud here, and the wind much less; it goes over the top of the gorge like a cart on a roof.*
+---
+SITUATION hole-scene at sounding
+ *A mouth of dark rock in the cliff foot, taller than a man, rounded like a throat. The air goes in and out of it, slowly.*
+---
+SITUATION west-scene at west_lip
+ *The western stone stands at the head of a lane, paler than the eastern one. Anyone coming over would see it from the middle of the gorge, and the lamp beside it, which someone has trimmed for a night and a day.*
+---
+SITUATION hall-scene at hall_green
+ *Hallamsey's green has been swept. Bunting hangs from the lych-gate, and a trestle table stands under it with nothing on it.*

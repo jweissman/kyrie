@@ -1,22 +1,10 @@
 Module winnard "The Fair on Old Winnard" {
-
-  // ── The Gullet: where the pearls come from ──────────────────────────────────────────────────────────────────────
-  Thing hollows "the hollows of the Nursery" at gullet {
-    Wonder natural unique for aesthetic, scientific, spiritual "A hundred warm hollows in the underside of a hill, each with its clutch of pale stones asleep in it, and over all of it, a long way off, the slow beat of the largest heart in the world.".
-    State sleeping "Every hollow holds its pearls, packed close, pale as hen's eggs. They tick, very faintly, all together, like a roomful of clocks that have begun to agree.".
-    State touched "Your hand lies in a hollow of warm pearls, and the whole nursery has gone still around it, and the beat overhead has missed once, and caught up.".
-    Change lay_hand_in "Lay your hand among the pearls in a hollow" from sleeping to touched.
-  }
-
-  Observe gullet_ear at gullet as sound when true "A long way off, and enormous, the heart: one beat, a rest, one beat.".
-
   Action return_tray(actor: group, site: place) "Set the tray of pearls back in the warm hollows" {
     Requires able(actor) and at(actor, site) and at(actor, gullet) and holding(actor, wn_tray) and not hatchBegun(party).
     Time 10 minutes.
     On success { Spend wn_tray from actor. Assert trayHome(party). }
     Result "You tip the pearls out of the velvet one at a time, into three empty hollows that seem to have been waiting. The ticking in the nearest one changes pitch, and settles. When you look up the green light overhead has not changed, but you have the distinct sense of having been looked at, and forgiven.".
   }
-
   // ── Turning the lamps, by night ─────────────────────────────────────────────────────────────────────────────────
   Action rehang_lamps(actor: group, site: place) "Re-hang the Fairway's lanterns on their poles so they face the Brow" at fairway {
     Requires able(actor) and at(actor, site) and at(actor, fairway) and knows(actor, light_known) and not lamps() and not thorneCross(party) and watch(clock) < 354.
@@ -27,19 +15,11 @@ Module winnard "The Fair on Old Winnard" {
     Result "A thousand lanterns hang on a hundred and four poles and each has to be turned on its hook, one at a time, quietly, under the nose of a goat. You do the last at dusk. From the Hilltop steps, now, the whole Fairway faces the water: and nobody has noticed except the goat, who has the look of an accessory.".
     Otherwise "'That,' says a voice from behind you, 'is a pole I paid for.' Ludo Thorne stands in the lamplight with his hand on the nearest hook. He does not shout; it is worse. 'I have not asked you to touch a lantern on this hill. Go away and consider what you have done to my fair.' He turns them all back himself, slowly, one by one, while you stand and watch.".
   }
-
   // ── What the places show, to those who can see it ───────────────────────────────────────────────────────────────
   Observe pitch_shut at pitch instead of pitch_scene when pitchShut(party) "The card that says THREE COIN is turned to the wall. The velvet is bare. Thorne leans on the counter beside it with his arms folded, a man at a graveside he did not expect to attend.".
   Observe pitch_bare at pitch instead of pitch_scene when bywadBought(party) and not pitchShut(party) "The velvet counter is bare, with a hundred dimples in it where the pearls were. Thorne is straightening the card. He has the look of someone who has sold a dog.".
-  Observe tents_crate at tents when bywadBought(party) and not bywadSold(party) and not trayLost(party) "On the shaft of a handcart a ventilated crate sits, with a green oilcloth notebook on the lid, and a man's good coat folded over the latch.".
   Observe pearls_look at pitch as sign noticed by lore when not knows(party, pearls_known) "The pearls are stippled like a bird's egg, and each lies in a dimple that has been warmed by what's under it. A rock does not keep that kind of heat, and does not tick when you hold it to your ear." teaches pearls_known.
   Observe gullet_sign at fairway as sign noticed by woodcraft when not knows(party, gullet_known) "Behind the tripe stall the shell is worn smooth in a path as wide as a child, and goes down a crack, and there is a rope tied to a peg. The air coming up it is warmer than the air round it, and smells of a hen-house." teaches gullet_known.
-  Observe fairway_lamps at fairway as sign when knows(party, light_known) and not lamps() "Every lantern on every pole along the Fairway hangs facing the same way: down the ramp, to the Foot, to the town. You count them, and give it up at a hundred.".
-  Observe fairway_lamps_turned at fairway as sign when lamps() "The Fairway's lanterns have been turned on their hooks, every one, to face the Brow.".
-  Observe brow_quiet at brow as sign when quietMade(party) and not hatchBegun(party) "At the foot of the Hilltop steps Bandmaster Folle stands with his baton down, and the Brass beside him, as quiet as fourteen suits of armour.".
-  Observe brass_sedged at brass as sign when brassSedged(party) and not hatchBegun(party) "Every bell of every horn on the bandstand has been stuffed with sedge: pale green tufts, like the whiskers of an old man.".
-  Observe brass_cross at brass as sign when folleCross(party) and not quietMade(party) "Folle will not look at you, and the Brass will not look at Folle.".
-
   // ── The bride's lamp: the company's own part in the Walk ─────────────────────────────────────────────────────
   Action carry_lamp(actor: group, site: place) "Take Merrin's lamp down the scrambling-stair to the water's edge" at brow {
     Requires able(actor) and at(actor, site) and at(actor, brow) and hatchBegun(party) and lamps() and procession(party) and not lampCarried(party) and watch(clock) < 390.

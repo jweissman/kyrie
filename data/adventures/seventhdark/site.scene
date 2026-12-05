@@ -1,0 +1,51 @@
+---
+id: seventhdark
+title: The Seventh Dark
+description: Selve keeps a dark for the moths, once in seven years. The company has bought a place at it.
+---
+SITUATION road-scene at road
+ *The road comes off the downs to a black mere and thirty chimneys.*
+---
+SITUATION row-scene at row
+[when not dimmed()] *One muddy street, every door open. Lamps are lit early in every window.*
+[when dimmed() and not dark_broken()] *Selve is dark. Doors stand open on black rooms, and the Row is silent.*
+---
+SITUATION taproom-scene at taproom
+ *A long table, a hatch to the cellar, and a rule chalked over the hearth: LIGHT A MATCH, LOSE YOUR DEPOSIT.*
+---
+SITUATION yard-scene at yard
+ *A cart-yard with a pump and a covered wagon whose tarpaulin glows from inside.*
+---
+SITUATION kitchen-scene at kitchen
+ *A scrubbed table, a banked stove, a ring of keys on every hook. No lamp.*
+---
+SITUATION ib-scene at ib_kitchen
+ *A narrow kitchen with a window onto the Row. A shelf of clay dogs faces the door.*
+---
+SITUATION nan-scene at nan_door
+ *A cottage no taller than a haystack. Flat baskets and a stone press stand on the step.*
+---
+SITUATION shore-scene at shore
+ *Black water flat as slate, and a jetty on thin legs.*
+---
+SITUATION stile-scene at stile
+ *The Row ends at a stile. Beyond lies the water-meadow, mown short, with tall green buds in its middle.*
+---
+SITUATION reed-scene at reedbed
+ *Reeds, an upturned boat, a cold wind off the mere.*
+---
+SITUATION stones-scene at stones
+ *Seven flat stones in a ring, worn into seats. The buds stand close around them.*
+---
+SITUATION rise-scene at rise
+ *A low bare hump. The buds stand thickest on its flank.*
+---
+// The meadow keeps the night for itself: no flame shows there until the lilies are open.
+EVENT meadow_dark when dimmed() and not glows()
+(Assert lightless(stile).) (Assert lightless(reedbed).) (Assert lightless(stones).) (Assert lightless(rise).)
+---
+EVENT meadow_glows when glows()
+(Retract lightless(stile).) (Retract lightless(reedbed).) (Retract lightless(stones).) (Retract lightless(rise).)
+---
+EVENT meadow_day when not dimmed()
+(Retract lightless(stile).) (Retract lightless(reedbed).) (Retract lightless(stones).) (Retract lightless(rise).)

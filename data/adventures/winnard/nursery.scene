@@ -1,0 +1,27 @@
+---
+id: winnard
+title: The Fair on Old Winnard
+---
+// ── The Gullet: where the pearls come from ──────────────────────────────────────────────────────────────────────
+THING hollows: the hollows of the Nursery, at gullet
+Wonder natural unique for aesthetic, scientific, spiritual "A hundred warm hollows in the underside of a hill, each with its clutch of pale stones asleep in it, and over all of it, a long way off, the slow beat of the largest heart in the world.".
+SLEEPING. Every hollow holds its pearls, packed close, pale as hen's eggs. They tick, very faintly, all together, like a roomful of clocks that have begun to agree.
+TOUCHED. Your hand lies in a hollow of warm pearls, and the whole nursery has gone still around it, and the beat overhead has missed once, and caught up.
+Change lay_hand_in "Lay your hand among the pearls in a hollow" from sleeping to touched.
+---
+SITUATION gullet-ear at gullet
+[as sound] *A long way off, and enormous, the heart: one beat, a rest, one beat.*
+---
+SITUATION tents-crate at tents
+[if bywadBought] [unless bywadSold] [unless trayLost] *On the shaft of a handcart a ventilated crate sits, with a green oilcloth notebook on the lid, and a man's good coat folded over the latch.*
+---
+SITUATION fairway-lamps at fairway
+[if you know light_known] [when not lamps()] [as sign] *Every lantern on every pole along the Fairway hangs facing the same way: down the ramp, to the Foot, to the town. You count them, and give it up at a hundred.*
+[when lamps()] [as sign] *The Fairway's lanterns have been turned on their hooks, every one, to face the Brow.*
+---
+SITUATION brow-quiet at brow
+[if quietMade] [unless hatchBegun] [as sign] *At the foot of the Hilltop steps Bandmaster Folle stands with his baton down, and the Brass beside him, as quiet as fourteen suits of armour.*
+---
+SITUATION brass-sedged at brass
+[if brassSedged] [unless hatchBegun] [as sign] *Every bell of every horn on the bandstand has been stuffed with sedge: pale green tufts, like the whiskers of an old man.*
+[if folleCross] [unless quietMade] [as sign] *Folle will not look at you, and the Brass will not look at Folle.*
