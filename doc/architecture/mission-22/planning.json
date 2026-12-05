@@ -239,7 +239,7 @@
    "OR-7704",
    "OR-7708",
    "OR-7709",
-   "OR-7711",
+   "OR-7774",
    "OR-7713",
    "OR-7767",
    "OR-7769"
@@ -329,9 +329,9 @@
     "accept": "the world, region, first town and first dungeon of the reference seeds named in plain Common, held by a spec"
    },
    {
-    "id": "OR-7711",
-    "owner": "the next Instruments builder (sprint intake 4)",
-    "accept": "the quality gate's start line reports its stages beside the 5.4 s headline, each a ratchet"
+    "id": "OR-7774",
+    "owner": "the next Instruments builder (split from OR-7712, 7 Dec)",
+    "accept": "a life built in creation to its first frame under 1 s headless, by start-stages.ts and the quality gate's start"
    },
    {
     "id": "OR-7713",

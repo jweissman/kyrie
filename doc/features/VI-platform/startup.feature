@@ -401,19 +401,57 @@ Feature: Start-up and loading
     When: M22-beta, Instruments
 
   @OR-7711 @P1 @requirement
-  Scenario: The start's time broken down beside its headline
+  Scenario: names each stage the start spent, with its milliseconds
+    Spec: test/small/start-stages.test.ts
+    In: the start broken down beside its headline
+    Test: names each stage the start spent, with its milliseconds
     Wanted: The start reads 5.4 s to the first frame against a 1 s target; its breakdown (worker, world read, install,
       first question, first paint) is reported beside the headline, with staged targets (an acknowledgement under 100
       ms, the first question under 500 ms) | the sprint's intake, 6 December; the external recommendation report the
       lead took the same day
-    Status: open (7 Dec, register-1207)
-    How: the quality gate's start line reports its stages, each a ratchet
+    Status: closed (7 Dec, start-1207): the quality gate's start line names its stages (the country drawn, the
+      campaign composed, its installs, their binding), and two of them are ratchets of their own beside compile and
+      bind (country 846 ms, compose 1793 ms locally); scripts/performance/start-stages.ts repeats the start in a
+      process a run, median and p95 by stage (seven runs, warm: the country 707/716 ms, the campaign composed
+      1739/1765 ms with its installs 796/819, bind 6, the first frame told 270/294, the first act 163/216; to the
+      first frame 3213/3241 ms). No one stage is most of it: the composition outside its installs is some 0.9 s
+      spread thin (the region's texts written then read again, the projection refreshed, the people placed)
     When: M22-beta, Instruments
 
   @OR-7712 @P1 @requirement
-  Scenario: A prepared snapshot taken at Play
+  Scenario: asks the engine for a new life's seed, and sets out in the country of that seed
+    Spec: test/small/terminal-ahead.test.ts
+    In: the terminal takes up the worlds made ahead
+    Test: asks the engine for a new life's seed, and sets out in the country of that seed
     Wanted: Play starts from a prepared snapshot of the world, so that the first frame comes near its 1 s target | the
       sprint's intake, 6 December
-    Status: open (7 Dec, register-1207)
-    How: after OR-7711's breakdown names the stage to cut; blocked by OR-7711
+    Status: closed (7 Dec, start-1207): the page took up the site's worlds made ahead already (OR-2711); the
+      terminal's New Game, which drew every world ("Wait a moment: the world is being made"), now asks the engine
+      for its seed and takes up a world of the pool made in the checkout (TerminalAhead:
+      `bun scripts/site-snapshots.ts node_modules/.cache/kyrie-ahead`). Set out now at once to the first frame
+      (start-stages.ts --title, one process a run): drawn 5020 ms p50, 7057 p95 (five runs); made ahead 932 ms p50,
+      1001 p95 (seven runs). The remainder is OR-7774 (a life built in creation, or no pool made) and OR-7775 (the
+      pool made without asking, and the title's start a ratchet)
     When: M22-beta, Instruments
+
+  @OR-7774 @P1 @requirement
+  Scenario: A life built in creation set out near a second
+    Wanted: A life built step by step (or any start with no world made ahead) still draws and composes its world at
+      Play, 3.2-3.6 s headless to the first frame: the reference country built once ahead, and at Play only the
+      company, standing, origin and opening installed on a versioned prepared snapshot of it; distant placements and
+      take-ups (OR-7702) deferred past the first frame | split from OR-7712, 7 December (start-1207)
+    Status: open (7 Dec, start-1207)
+    How: the country's snapshot keyed by seed alone (EngineAhead.settingAsk's, with the campaign before the company
+      is placed), the company placed on a copy; draws keyed by stable identity, so the same seed gives the same world
+    When: M22-beta, Instruments
+
+  @OR-7775 @P2 @requirement
+  Scenario: The worlds made ahead without asking, and the title's start held
+    Wanted: The terminal's worlds made ahead are made only when someone runs site-snapshots (28 s, once for each
+      state of the tree); they should be made without asking (after install, or in the idle time of a session), and
+      the title's Set out now to its first frame from them a quality ratchet beside start and ahead | split from
+      OR-7712, 7 December (start-1207)
+    Status: open (7 Dec, start-1207)
+    How: start-stages.ts --title's reading taken by the quality gate where the pool is made
+    When: M22-beta, Instruments
+

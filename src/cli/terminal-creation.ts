@@ -6,8 +6,7 @@ import { Signs } from '../presentation/signs';
 import { Typography } from '../presentation/typography';
 import { TerminalInput, type Asking, type Picking } from './terminal-input';
 import type { Menu, Row } from './terminal-picker';
-import { FirstChoice, type FirstStep, type Where } from '../creation/first-choice';
-import { FreshSeeds } from '../world/fresh-seeds';
+import { type FirstStep, type Where } from '../creation/first-choice';
 import { OpeningPages, type EnginePage, type PageRow } from '../creation/opening-pages';
 
 // A step as it is asked: creation's (CreationFlow), or how the game begins (FirstChoice).
@@ -29,8 +28,9 @@ export class TerminalCreation {
   // replace (OR-1271); a new life always begins in a country never seen. Back is the title again (undefined).
   async begin(host: EngineHost, named?: string, kept?: string): Promise<{ rolled: boolean } | undefined> {
     const where: Where = kept ? { kept } : {};
-    const seed = named ?? FreshSeeds.seed(FirstChoice.seed);
-    await host.handle({ kind: 'ahead', seed });
+    // A new life's seed is the engine's (a world made ahead where there is one: TerminalAhead), drawn ahead as asked.
+    const seed = named ?? await host.handle({ kind: 'seed' }) as string;
+    if (named) { await host.handle({ kind: 'ahead', seed }); }
     // The card taken is the engine's row of New Game, and what it does that row's act (PageAct, OR-2410).
     const id = (await this.card(await host.handle({ kind: 'beginning', ...where }) as FirstStep)).id;
     const act = OpeningPages.begin(where).rows.find(r => r.id === id)?.act;
