@@ -86,6 +86,8 @@ export class Promotion {
     // Whom the place is about: after what the place offers, so that the fill never leads them over a marked act, and
     // kept among the four by obligation in a way's place (see Obligations.yielding).
     keeper: [4, 3],
+    // In the company's own room its acts lead before any place's offer (see Home).
+    home: [3, -0.5],
     onward: [3, 5], out: [3, 5], leads: [3, 5], entry: [3, -4],
     unvisited: [4, 0], way: [4, 1], present: [4, 2],
   };
@@ -131,7 +133,8 @@ export class Promotion {
         this.skip(trace, x, 'the ways of its choice could not all be led'); continue;
       }
       if (ways.length) { continue; }
-      if (x.c.kind !== 'talk' && picked.length - taken.plates - taken.extra >= this.cap && !step) {
+      // In the company's own room its acts are the four, as many as there are (see Home).
+      if (x.c.kind !== 'talk' && picked.length - taken.plates - taken.extra >= this.cap && !step && x.best !== 'home') {
         this.skip(trace, x, 'three besides talk were led'); continue;
       }
       // Not the one spoken to, whose talk leads while it is had: Owain's word and the hand on the green had held both

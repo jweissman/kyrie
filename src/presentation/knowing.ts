@@ -65,6 +65,16 @@ export class Knowing {
     const w = campaign.world;
     return new Set(w.relates('marvel') ? [...inView].filter(id => w.test(ModuleWriter.call('marvel', id))) : []);
   }
+  // The room the company stands in, where it keeps it (the rules' keepsRoom: see Home), with the things standing in it
+  // and those of the company left waiting there (waitsHere), of the people and things in view.
+  static kept(campaign: Campaign, at: { here: string; people: string[]; things: string[] }):
+    { fixtures: Set<string>; waiting: Set<string> } | undefined {
+    const w = campaign.world, company = campaign.playerActor ?? 'party';
+    if (!w.relates('keepsRoom') || !w.test(ModuleWriter.call('keepsRoom', company, at.here))) { return undefined; }
+    const waits = w.relates('waitsHere');
+    return { fixtures: new Set(at.things.filter(id => w.one('at', id) === at.here)),
+      waiting: new Set(at.people.filter(id => waits && w.test(ModuleWriter.call('waitsHere', id, company)))) };
+  }
   // Perceived now, by id: the place and the places it is within, those in view there, the company, its members and
   // what they carry.
   get inView(): ReadonlySet<string> {
