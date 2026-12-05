@@ -106,7 +106,8 @@ export class Glance {
     // Each aspect drawn only on the company's grounds for it (Grounds: the Atlas epistemology census).
     return Grounds.apply(campaign, screen, scene, { arrival, ...asks.length ? { asks } : {},
       ...GlanceLines.said(lines), acts, ways, offer,
-      ...this.aimed(campaign, screen, reading, continuance), ...Threshold.leads(campaign, screen, reading.named),
+      ...this.aimed(campaign, screen, reading, { continuance, helped }),
+      ...Threshold.leads(campaign, screen, reading.named),
       ...recall.back(screen, Itineraries.enclosed(campaign, here)), lenses,
       ...reading.idle?.size ? { idle: [...reading.idle] } : {}, ...Spent.said(cands),
       ...sensed.length ? { sensed } : {}, why: Promotion.why(leadable, s, offer.primary),
@@ -172,10 +173,15 @@ export class Glance {
   // Karir's chandlery, following the crypt, the corn-store of another aim had stood alone as "your aim", the
   // churchyard's walk folded into its quarter (the fresh playtest of 7 November).
   // And the aim followed's next step, and where it was learned (US-07).
-  private static aimed(campaign: Campaign, screen: Screen, r: Reading, continuance?: View['continuance']):
+  // Where the aim's step is help (its fight beyond the company: AimContinuity.helped), the help alone is gold, never
+  // the ways on toward the fight as well: from the woods' edge, following the spider in the pump-room, the way back
+  // to Thamior at the inn had been gold and the way on into the woods gold beside it, and the owner went round
+  // (OR-7700).
+  private static aimed(campaign: Campaign, screen: Screen, r: Reading,
+    { continuance, helped }: { continuance?: View['continuance']; helped: boolean }):
     Pick<View, 'aimed' | 'following' | 'lead' | 'continuance'> {
     const byId = EntityIndex.of(campaign.module.entities).byId, lead = AimLeading.of(campaign, screen);
-    const following = [...new Set(this.going({ screen, r, byId }, r.named, 'toward'))];
+    const following = helped ? [] : [...new Set(this.going({ screen, r, byId }, r.named, 'toward'))];
     const aimed = [...new Set([...following, ...this.going({ screen, r, byId }, r.held, 'held')])];
     return { aimed, ...following.length ? { following } : {}, ...lead ? { lead } : {},
       ...continuance ? { continuance } : {} };

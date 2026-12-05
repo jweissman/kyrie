@@ -3,6 +3,9 @@ import { EngineHost } from '../../../web/engine/engine-host';
 import { MenuModel } from '../../../src/frame/menu-model';
 import type { Frame } from '../../../src/creation/protocol';
 import { GoldFollower } from '../../support/gold-follower';
+import { Attest } from '../../../src/presentation/attest';
+import { Undertakings } from '../../../src/presentation/undertakings';
+import { ModuleWriter } from 'kyr-lang';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › Gold to the help (the owner's play of 3
 // December: "I accepted two quests but nothing was giving me gold anywhere"; OR-7350). A lone warrior come with the
@@ -90,5 +93,54 @@ describe('World › Gold past the snare', () => {
     expect(f.screen.place.name).toBe('the foot of the stair');
     const gold = GoldFollower.rows(f).filter(x => x.tone === 'gold').map(x => x.row.command ?? '');
     expect(gold).toEqual([expect.stringMatching(/^look_closely\(region__s1_ud_choir_choir_hall_snare/)]);
+  }, 120000);
+});
+
+// World › One thread of gold to the help (the owner's play of 6 December; OR-7700, OR-7701). A lone thief come over
+// the hills to talirawe's town, following the tally's "Put down the spider in the pump-room": the fight is beyond one
+// alone, so the help (Thamior at the inn) is the step, and the way back to the inn was gold; but the way on into the
+// woods was gold too, folded on the menu's next page, and the owner went round between them and got lost at the
+// woods' edge. While an aim is followed, the gilded ways all go one way: here, to the help first, then by the woods to
+// the stair. And the eleven modules taken up between frames on the way (take-up:) are placements, never aims: the
+// aim followed and the aims held are the same after them.
+describe('World › One thread of gold to the help', () => {
+  it('gilds one way at a time toward the pump-room spider, by the help, to the stair', async () => {
+    const host = new EngineHost(() => undefined);
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'talirawe', origin: 'wanderer',
+      party: [{ name: 'Orm', raceId: 'human', classId: 'thief' }] }) as Frame;
+    const s = host.played!, c = s.campaign;
+    const go = async (x: string) => { f = await host.handle(MenuModel.request(x)) as Frame; };
+    for (const x of ['follow:origin__work', 'travel:region__s1_taproom', 'talk_to(region__s1_innkeeper)',
+      'region__s1_wood_why_stones', 'focus:place', 'follow:region__s1_wood_go', 'travel:region__s1_wood_stones',
+      'go(region__s1_wood_down,region__s1_ud)', 'travel:region__s1_taproom']) { await go(x); }
+    // The job taken as the board's keeper gives it (its own pin is the tally's); then followed, as the owner did.
+    c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('region__s1_taken', 'region__s1_job4') }]));
+    await go('follow:region__s1_job4_aim');
+    await go('go(region__s1_inn_door,region__s1_green)');
+    const aims = () => [Undertakings.followed(c)?.id, Undertakings.held(c).map(o => o.id)];
+    const before = aims();
+    expect(await s.takeUp()).toBe(true);
+    expect([s.transcript.steps.at(-1)!.command.startsWith('take-up:'), aims()]).toEqual([true, before]);
+    await go('go(region__s1_wood_path,region__s1_wood_edge)');
+    // The ways gilded, every page of the menu at once (the glance's witnesses of the aim's gold).
+    const ways = () => [...Attest.index(f.leaf.glance!)].filter(([id, w]) => /^(exit|travel):/.test(id)
+      && w.aspects.includes('undertaking')).map(([id]) => id);
+    const walked: string[] = [];
+    for (let acts = 0; acts < 30 && f.screen.place.id !== 'region__s1_ud_adit_mouth'; acts++) {
+      expect([f.screen.place.id, ways().length <= 1]).toEqual([f.screen.place.id, true]);
+      const rows = GoldFollower.rows(f), gilt = rows.filter(x => x.tone === 'gold');
+      const gold = gilt.find(x => x.row.command && !x.row.command.startsWith('focus:page'))?.row
+        ?? gilt.flatMap(x => x.row.children ?? []).find(k => k.command) ?? gilt.find(x => x.row.command)?.row;
+      const leave = f.question?.talk ? rows.find(x => x.row.label === 'Take your leave')?.row : undefined;
+      const pick = gold ?? leave;
+      if (!pick?.command) { break; }
+      walked.push(`${f.screen.place.name}: ${pick.label}`);
+      await go(pick.command);
+    }
+    expect(walked[0]).toBe('the edge of the old woods: To Arannis\'s house');
+    expect(walked).toEqual(expect.arrayContaining([
+      expect.stringMatching(/: Ask Thamior to join the company$/), 'the edge of the old woods: To the old ride',
+      expect.stringMatching(/: Down to the stair under the fallen stones$/)]));
+    expect(f.screen.place.id).toBe('region__s1_ud_adit_mouth');
   }, 120000);
 });
