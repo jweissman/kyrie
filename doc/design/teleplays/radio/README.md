@@ -10,6 +10,11 @@ fight and day; the only added words are the headings and `[EDITOR: …]` lines).
   later main can drift; every act was still offered.
 - `oubliette-knots-tied.*`, `oubliette-knots-untied.*`: the contested opening (../oubliette.md), played with both
   knots untied by the player, and with neither.
+- `home-loop.*` (OR-7792): the owner's basic fantasy played once on s0, Aud the warrior: the oubliette, Wenna won,
+  the loft bought of Finnan, down to the back-stone, its beetles fought and a broken dagger taken up, home, Wenna's
+  line naming both, the dagger on the shelf. Its acts are `home-loop.acts.txt` (the runner's ids, chosen by a walker
+  that knew the way, not by gold): `bun scripts/teleplay.ts doc/design/teleplays/radio/home-loop.acts.txt --world s0
+  --as human/warrior/Aud --opening oubliette --out doc/design/teleplays/radio/home-loop`.
 
 ## An honest reading of RL1, by the owner's questions
 

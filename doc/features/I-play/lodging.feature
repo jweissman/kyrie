@@ -66,12 +66,22 @@ Feature: Lodging and rest
     Sources: OR-7713 (closed 7 Dec on this spec), the owner's found family
       (doc/architecture/mission-22/beta/asks/2026-12-06-found-family-home.md)
 
+  Scenario: comes home with Wenna to the loft, by what the trip met, and looks to the level below
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: comes home with Wenna to the loft, by what the trip met, and looks to the level below
+    Sources: OR-7792 (met on this spec, home2-1209: the return said by what the world recorded of the trip, a band
+      put down and a find taken up, each kept and counted; the loft points at a level of the deep not yet walked; the
+      teleplay doc/design/teleplays/radio/home-loop.*), the owner's found family
+
   @OR-7792 @P1 @direction
-  Scenario: The found-family loop played whole by a led life in the reference game, and one cold round
-    Wanted: OR-7713's remainder: the home's rules are met in a fragment (the loft bought outright, its shelf, a friend
-      waiting, the return notched and said); a led life in the reference world from the oubliette's release (Wenna or
-      Aled beside it) buys the loft, goes down, fights, brings up a find, shelves it and hears the return; one cold round
-    Status: open (7 Dec)
-    How: extend the-second-expedition's walk with the loft bought and the return home; the companion's line grounded in
-      what the expedition met (a foe beaten, a find), not only its place
+  Scenario: The home loop led by gold alone, and one cold round
+    Wanted: OR-7713's remainder, its walk met by named steps (the scenario above); what is left: a gold-follower plays
+      it whole from the oubliette's release (the loft's purchase and the descent each gold where they are the next
+      thing), and one cold round of the loop asks whether a player wants a second trip
+    Status: open (9 Dec)
+    Note: close the walk's half when the row leaves the active queue (planning.json, the lead's), and file this
+      remainder as OR-7860
+    How: GoldFollower from the release, as the contested opening's led walk; the home's buy made an aim once the
+      company has been below and holds its price
     When: M22-beta, Game

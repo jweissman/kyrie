@@ -49,7 +49,7 @@
 --- home if homeprice
   Relation {t}_home(group). Measure {t}_returns(group). Relation {t}_shelved(item).
   Topic {t}_home_buy with {t}_innkeeper "Ask {{t}_innkeeper} to sell you {roomask} outright" when {t}_rented(actor) and not {t}_home(actor) and quantity(actor, gold) >= {homeprice} {
-    Says "{hometerms}".
+    Says "{!hometerms}".
     On discuss { Decrease quantity(actor, gold) by {homeprice}. Assert {t}_home(actor). Set {t}_rent_until(actor) to watch(clock) + 1000000. }
   }
   Thing {t}_room_shelf "the shelf over the bed" at {t}_room {
@@ -62,6 +62,26 @@
   Rule {t}_home_shelves heard at {t}_room when {t}_home(party) and inside(?i, {t}_room_shelf) and not {t}_shelved(?i) says "You set {?i} on the shelf over the bed." { Assert {t}_shelved(?i). }
   Relation {t}_home_down(group).
   Rule {t}_home_below when {t}_home(party) and within(party, {t}_ud) and not {t}_home_down(party) { Assert {t}_home_down(party). }
+  // What an expedition met below is the world's record of it (a band dead or driven off, a find taken up), read while
+  // the company is down; what was so before it set out is tallied quietly at home, never the expedition's.
+  Relation {t}_tallied(entity). Relation {t}_met_below(entity). Relation {t}_found_below(entity).
+  Relation {t}_home_remembers(entity). Measure {t}_foes_home(group). Measure {t}_finds_home(group).
+  Rule {t}_home_old_dead when {t}_home(party) and not {t}_home_down(party) and dead(?b) and not {t}_tallied(?b) { Assert {t}_tallied(?b). }
+  Rule {t}_home_old_routed when {t}_home(party) and not {t}_home_down(party) and routed(?b) and not {t}_tallied(?b) { Assert {t}_tallied(?b). }
+  Rule {t}_home_old_find when {t}_home(party) and not {t}_home_down(party) and recovered(?i) and not {t}_tallied(?i) { Assert {t}_tallied(?i). }
+  Rule {t}_below_dead when {t}_home_down(party) and dead(?b) and not {t}_tallied(?b) { Assert {t}_tallied(?b). Assert {t}_met_below(?b). }
+  Rule {t}_below_routed when {t}_home_down(party) and routed(?b) and not {t}_tallied(?b) { Assert {t}_tallied(?b). Assert {t}_met_below(?b). }
+  Rule {t}_below_find when {t}_home_down(party) and recovered(?i) and not {t}_tallied(?i) { Assert {t}_tallied(?i). Assert {t}_found_below(?i). }
+  // Home again, said by a companion by what the expedition met: a band put down, a find brought up, or both.
+  Rule {t}_home_back_both heard at {t}_room when {t}_home_down(party) and at(party, {t}_room) and travelsWith(?m, party) and {t}_met_below(?b) and {t}_found_below(?i) says "{?m} drops a pack on the boards and cuts a notch in the beam by the ladder. 'We put down {?b} and came up with {?i},' {?m} says. 'We will go again.'" { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
+  Rule {t}_home_back_foe heard at {t}_room when {t}_home_down(party) and at(party, {t}_room) and travelsWith(?m, party) and {t}_met_below(?b) and not {t}_found_below(?i) says "{?m} drops a pack on the boards and cuts a notch in the beam by the ladder. 'We put down {?b},' {?m} says. 'We will go again.'" { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
+  Rule {t}_home_back_find heard at {t}_room when {t}_home_down(party) and at(party, {t}_room) and travelsWith(?m, party) and {t}_found_below(?i) and not {t}_met_below(?b) says "{?m} drops a pack on the boards and cuts a notch in the beam by the ladder. 'We came up with {?i},' {?m} says. 'We will go again.'" { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
   Rule {t}_home_back heard at {t}_room when {t}_home_down(party) and at(party, {t}_room) and travelsWith(?m, party) says "{?m} drops a pack on the boards and cuts a notch in the beam by the ladder. 'Down under the stones and home again,' {?m} says. 'We will go again.'" { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
   Rule {t}_home_notch when {t}_home_down(party) and at(party, {t}_room) { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
+  // Kept once home: each band and find of the expedition remembered, and counted.
+  Rule {t}_home_keeps_foe when not {t}_home_down(party) and at(party, {t}_room) and {t}_met_below(?b) { Retract {t}_met_below(?b). Assert {t}_home_remembers(?b). Increase {t}_foes_home(party) by 1. }
+  Rule {t}_home_keeps_find when not {t}_home_down(party) and at(party, {t}_room) and {t}_found_below(?i) { Retract {t}_found_below(?i). Assert {t}_home_remembers(?i). Increase {t}_finds_home(party) by 1. }
   Observe {t}_home_notches at {t}_room as sign when {t}_home(party) and {t}_returns(party) > 0 "Notches are cut in the beam by the ladder, one for each return from under the stones.".
+  // The next undertaking, from the world: a level of the deep under the stones (deepLevelOf) not yet walked.
+  Query {t}_level_walked(level: place) means deepLevelOf(?r, level) and been(party, ?r).
+  Observe {t}_home_next at {t}_room as sign when {t}_home(party) and {t}_returns(party) > 0 and deepLevelOf(?r, ?l) and not {t}_level_walked(?l) "The stair under the stones goes on down, past the deepest level you have walked.".

@@ -62,7 +62,7 @@
    "test/adventures-played-census-3.test.ts": "the adventures played census, shard 3 of 4: a landholder's life on s0, every fourth province the first town leads to walked to by its lead and played from its way in by a curious player to one of its endings (test/support/adventure-census; minutes): CI's suite and the night's, never the push lane's ten seconds; its ratchet is read whole by test/small/adventures-played-held",
    "test/adventures-played-census-4.test.ts": "the adventures played census, shard 4 of 4: a landholder's life on s0, every fourth province the first town leads to walked to by its lead and played from its way in by a curious player to one of its endings (test/support/adventure-census; minutes): CI's suite and the night's, never the push lane's ten seconds; its ratchet is read whole by test/small/adventures-played-held",
    "test/soak-life.test.ts": "one short life of the long-horizon runner (OR-7364): a mage on s0, a whole drawn life and two expeditions with the invariants read at every turn (about thirty seconds): CI's suite and the night's, never the push lane's ten seconds; the soak workflow plays every calling's whole life",
-   "test/features/world/the-contested-opening.pin.test.ts": "the oubliette begun on s0 and fresh1, its light, threat, companion and the bell-rope's knot (about twenty seconds, four drawn lives): CI's suite and the night's, never the push lane's ten seconds"
+   "test/features/world/the-contested-opening.pin.test.ts": "the oubliette begun on s0 and fresh1, its light, threat, companion and the bell-rope's knot, and the life home to the loft (about thirty seconds, five drawn lives): CI's suite and the night's, never the push lane's ten seconds"
   }
  },
  "night": {
