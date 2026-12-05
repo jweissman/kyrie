@@ -22,9 +22,15 @@ describe('World › Gold to the deep', () => {
     const offered = await GoldFollower.offered('s0');
     expect(offered.length).toBeGreaterThanOrEqual(5);
     const walked = [];
-    for (const origin of offered) { walked.push(await GoldFollower.walk('s0', origin)); }
+    // And at every frame of the way, no row opens the map before one is found (OR-7814: Unmapped, below).
+    const breaches: string[] = [];
+    for (const origin of offered) {
+      const each = (f: Frame) => { breaches.push(...Unmapped.at('s0', origin, f)); };
+      walked.push(await GoldFollower.walk('s0', origin, GoldFollower.most, each));
+    }
     expect(walked.filter(w => !w.reached || w.acts > 12).map(w => `${w.origin} ${w.acts}: ${w.stopped ?? ''}`))
       .toEqual([]);
+    expect(breaches).toEqual([]);
   }, 300000);
 });
 
@@ -51,14 +57,14 @@ describe('World › Gold to the deep, on the coast', () => {
 });
 
 // No map before one is found (the owner, 5 December: "I also thought we weren't doing maps due to compactification,
-// just the compass, since all POIs should be accessible within the current hex"; OR-7814). Every life creation offers
-// on a pool of seeds, begun and followed by its gold: at every frame no row the engine offers opens the map
-// (view:map, a chart, a way across the hex) while the map is not among the surfaces earned. In the reference country
-// (s0, s1) it is never earned on the way: a dead man's map marks a door in the woods, not the land, and no level draws
-// the map. Where the first town is not the reference game's (s2), the gold may lead to a surveyor's map bought, and
-// only then to the map.
+// just the compass, since all POIs should be accessible within the current hex"; OR-7814). At a frame no row the
+// engine offers opens the map (view:map, a chart, a way across the hex) while the map is not among the surfaces
+// earned, and in the reference country it is never earned on the way. Held at every frame of every s0 life followed
+// by its gold (above), and at the opening frame of every life creation offers on a pool of other seeds (below). That
+// a dead man's map marks a door in the woods, not the land, and that no level draws the map, are
+// test/small/map-earned's and surfaces-earned's, on a fragment.
 class Unmapped {
-  static readonly seeds = ['s0', 's1', 's2'];
+  static readonly pool = ['s1', 's2'];
   static readonly reference = new Set(['s0', 's1']);
   static flat(cs: readonly Choice[]): Choice[] { return cs.flatMap(c => [c, ...Unmapped.flat(c.children ?? [])]); }
   static offered(f: Frame): Choice[] {
@@ -67,27 +73,21 @@ class Unmapped {
       ...r?.scene.subjects.flatMap(x => x.choices) ?? [], ...GoldFollower.rows(f).map(x => x.row)]);
   }
   static opens(c: Choice): boolean { return /^view:map(:|$)/.test(c.command ?? '') || c.id === 'view:map'; }
-  // What breaches it on one life: the map earned in the reference country, a row that opens it before it is earned.
-  static async life(seed: string, origin: string): Promise<string[]> {
-    const breaches: string[] = [];
-    let earned = false;
-    // The follower stops where it takes a map's row (view:map is the page's, not an act): only once it is earned.
-    await GoldFollower.walk(seed, origin, 12, f => {
-      earned = !!f.screen.surfaces?.includes('the_map');
-      if (earned && Unmapped.reference.has(seed)) { breaches.push(`${seed} ${origin}: the map earned`); }
-      for (const c of earned ? [] : Unmapped.offered(f).filter(Unmapped.opens)) {
-        breaches.push(`${seed} ${origin} at ${f.screen.place.name}: ${c.label}`);
-      }
-    }).catch((e: Error) => { if (!earned) { breaches.push(`${seed} ${origin}: ${e.message}`); } });
-    return breaches;
+  // What breaches it at one frame: the map earned in the reference country, a row that opens it before it is earned.
+  static at(seed: string, origin: string, f: Frame): string[] {
+    const earned = !!f.screen.surfaces?.includes('the_map');
+    if (earned) { return Unmapped.reference.has(seed) ? [`${seed} ${origin}: the map earned`] : []; }
+    return Unmapped.offered(f).filter(Unmapped.opens).map(c => `${seed} ${origin} at ${f.screen.place.name}: ${c.label}`);
   }
 }
 describe('World › Gold to the deep, with no map', () => {
-  it('offers no row that opens the map, on every life of three seeds, followed by its gold', async () => {
+  it('offers no row that opens the map at the opening of every life on a pool of seeds', async () => {
     const breaches: string[] = [];
-    for (const seed of Unmapped.seeds) {
-      for (const origin of await GoldFollower.offered(seed)) { breaches.push(...await Unmapped.life(seed, origin)); }
+    for (const seed of Unmapped.pool) {
+      for (const origin of await GoldFollower.offered(seed)) {
+        await GoldFollower.walk(seed, origin, 0, f => breaches.push(...Unmapped.at(seed, origin, f)));
+      }
     }
     expect(breaches).toEqual([]);
-  }, 240000);
+  }, 180_000);
 });

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../../src/presentation/player-view';
+import { Items } from '../../src/campaign/items';
+import type { CreatureStore } from '../../src/creature-store';
 
 // The map of the land earned early, by an ordinary act whose consequence the world keeps (the owner, 2 December:
 // "openings stay in the hex ... But you could earn a map quickly hopefully — l. 3 should probably just come with one,
@@ -43,6 +45,14 @@ describe('the map of the land', () => {
     await t.perform(act(t, /^copy_map\(/)!);
     expect({ maps: maps(t), earned: earned(t) }).toEqual({ maps: 1, earned: true });
     expect(act(t, /^copy_map\(/)).toBeUndefined();
+  });
+  // A dead man's map (the dice origin's gear) marks one door in the woods of the hex, not the land (OR-7814).
+  it('is not earned by a dead man\'s map carried', async () => {
+    const t = await start(town, warrior(1));
+    Items.take((t.campaign as unknown as { creatures: CreatureStore }).creatures, 't__party_1',
+      { id: 'dead_map', definition: 'dead_mans_map' });
+    await t.perform('wait');
+    expect(earned(t)).toBe(false);
   });
   it('is earned by no level, the fifth included', async () => {
     const fifth = await start(town, warrior(5));
