@@ -148,10 +148,18 @@ export class ActionSchemas {
       ...(action.duration ? { duration: this.value(action.duration, bindings) } : {}) };
   }
   // A label that names none of its parameters is told apart by what they are bound to, by name, less the actor and
-  // the site: the site is where the company already stands, so it tells nothing apart.
+  // where it stands: the site, or a place it requires the actor to be at, is where the company already is, so it
+  // tells nothing apart ("Sleep in your own room", never "(the loft over Finnan's house)": OR-7798).
   private static named(action: Operator, bindings: Record<string, string>, labels: Map<string, string>): string {
-    return (action.parameters ?? []).filter(p => p.name !== 'actor' && p.name !== 'site')
+    const stood = this.stood(action.requires);
+    return (action.parameters ?? []).filter(p => p.name !== 'actor' && p.name !== 'site' && !stood.has(p.name))
       .map(p => labels.get(bindings[p.name]!) ?? bindings[p.name]).join(', ');
+  }
+  // The parameters a requirement puts the actor at, in its conjunction (at(actor, keptroom)).
+  private static stood(p: Predicate): Set<string> {
+    if (p.kind === 'and') { return new Set([...this.stood(p.left), ...this.stood(p.right)]); }
+    const at = p.kind === 'call' && p.name === 'at' && p.args[0] === 'actor' ? p.args[1] : undefined;
+    return new Set(at ? [at] : []);
   }
   private static constantTruth(p: Predicate, binding: Record<string, string>, context: {
     parameters: Set<string>; constants: Set<string>; facts: Set<string>;

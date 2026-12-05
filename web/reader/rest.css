@@ -442,6 +442,16 @@
     height: 1px; overflow: hidden; clip-path: inset(50%); }
   .shell.scene-full .world-page.scale-scene .surface .portraits.crowd .portrait > .pip-icon { left: -4px; }
 }
+/* On a phone the head yields before the telling does (OR-7798: the bought loft's two-line name had left its column
+   96px, its first line scrolled up toward the card): the place's name a size smaller, on one line where it can be;
+   and a column that still holds more fades at its head by a line's height, not two, so that what is cut reads. */
+@media (max-width: 599px) {
+  .shell.scene-full .world-page.scale-scene > .world-bar h1.place { font-size: 22px; }
+  .world-page.scale-scene .focus > .glance > .told-col[data-above] {
+    mask-image: linear-gradient(0deg, #000 calc(100% - 22px), transparent); }
+  .world-page.scale-scene .focus > .glance > .told-col[data-above][data-more] {
+    mask-image: linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 44px), transparent); }
+}
 /* Nothing of the place's own to touch, in the scene first: no empty row, and no rule over it. */
 .shell.scene-full .openers:empty { display: none; }
 /* In the scene's panel, Look and Go read as talk with the place: one column, what is at hand (or the ways) as things
