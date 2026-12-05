@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
-import { type Entity, type Objective, type Operator, EntityIndex, Spatial, ObservationText } from 'kyr-lang';
+import { type Entity, type Objective, type Operator, EntityIndex, Spatial, ObservationText, Chapters } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
 import { Stakes } from './stakes';
 import { FictionalTime } from '../campaign/fictional-time';
@@ -9,6 +9,7 @@ import type { Promoted } from './glance-types';
 import { Stories } from './stories';
 import { AimParts } from './aim-parts';
 import { CompanyRecall } from './company-recall';
+import { ContestedOpening } from '../campaign/contested-opening';
 
 // The aim the player follows (the owner's "a clearer currently selected quest"; Mission 19, journal and intentions):
 // one of the aims the company holds, by its id, kept with the game in its save, and the one every page's "your aim"
@@ -28,9 +29,13 @@ export class Undertakings {
   static held(campaign: Campaign): Objective[] {
     const w = campaign.world, of = campaign.module.objectives ?? [], kept = this.holding.get(w);
     if (kept?.of === of) { return [...kept.held]; }
-    const held = of.filter(o => w.test(o.when));
+    const held = ContestedOpening.holds(campaign) ? [] : of.filter(o => w.test(o.when));
     this.holding.set(w, { of, held });
     return [...held];
+  }
+  // The chapter an event opens, none in a contested opening: its drama heads the page, not the origin's errand.
+  static chapter(campaign: Campaign, perceptions: Parameters<typeof Chapters.opened>[1]) {
+    return ContestedOpening.holds(campaign) ? undefined : Chapters.opened(campaign.module, perceptions);
   }
   // Only what the player chose to follow (the owner, 12 November: gold only after Follow this; with none followed, no
   // gold at all). The company's own errand is no longer followed for them: it is held, and offered to be followed.

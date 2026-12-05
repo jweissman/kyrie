@@ -47,9 +47,12 @@ export class SceneTold {
   static readonly unlit = 'It is dark here. You have no light to see by. A torch or a candle is a coin at a chandler’s or a general store.';
   // The dark is the engine's to say (its own line, or what is heard and felt in it): the page's own "It is dark here."
   // had stood in italic over the undercroft's one sentence heard (OR-2310). Said only where a light is had, to a
-  // company the engine says has none to hand (its need, "No light"), and none it can make.
-  static dark(screen: Pick<Screen, 'items' | 'party'>, need: readonly string[] | undefined): string | undefined {
-    return need?.includes('No light') && !Illumination.kindles(screen) ? this.unlit : undefined;
+  // company the engine says has none to hand (its need, "No light"), and none it can make. Not where the place says
+  // its own dark (what is felt and heard in it): the oubliette's pit, its gear taken, had been told of a chandler's
+  // over its one felt sentence, which the frame then scrolled out of sight at 390.
+  static dark(screen: Pick<Screen, 'items' | 'party'>, need: readonly string[] | undefined,
+    own: readonly string[] = []): string | undefined {
+    return need?.includes('No light') && !Illumination.kindles(screen) && !own.length ? this.unlit : undefined;
   }
   // Something that could be fought, among the place's subjects.
   static danger(this: void, s: SceneSubject): boolean {
@@ -94,7 +97,8 @@ export class SceneTold {
   // happened before all of it (Exchange.struck; Narration.placeFirst).
   private static glanced(at: ToldOf, focus?: Focus): ToldPart[] {
     const { leaf, screen } = at, g = leaf.glance!, told = this.exchange(leaf), stayed = !!leaf.glanced?.stayed;
-    const struck = !!leaf.moved && !!told?.struck, dark = screen.dark ? this.dark(screen, g.need) : undefined;
+    const struck = !!leaf.moved && !!told?.struck, dark = screen.dark
+      ? this.dark(screen, g.need, leaf.situation) : undefined;
     const life = this.life(at), opened = focus?.kind === 'place' ? focus.opened : undefined;
     const before = !!g.life?.danger;
     return [
@@ -194,7 +198,7 @@ export class SceneTold {
     const situation = leaf.situation.filter(p => !beside.has(Typography.curl(p)));
     // Taken up again, the aim is recalled only where the foot does not say it (on the road).
     const recap = leaf.recap && { ...leaf.recap, aim: at.bound ? leaf.recap.aim : undefined };
-    const dark = screen.dark ? this.dark(screen, leaf.glance?.need) : undefined;
+    const dark = screen.dark ? this.dark(screen, leaf.glance?.need, leaf.situation) : undefined;
     const presence = this.presence(at, leaf.presence);
     const placeLines = stayed && situation.length ? [this.first(situation[0]!)] : situation;
     return [

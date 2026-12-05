@@ -23,4 +23,14 @@ export class Readings {
     return { seen: [...seen.filter(l => !later.includes(l)), ...later],
       result: result.filter(l => !later.some(x => x.text === l.text)) };
   }
+  // Where an act reveals something (an inciting event: the captain's threat through the grate), what else it made
+  // seen (the pit by firelight, a way's shut words, Wenna's nail) is held for a look, so that the turn keeps to its
+  // budget and the revelation is read whole, at 390 as at 1280: the oubliette's flint had told five paragraphs, and
+  // the frame faded the threat out under the rows.
+  // And each line revealed marked as a revelation.
+  static revealing<L extends { text: string; kind: string }>(lines: L[], revealed: ReadonlySet<string>,
+    plain: (text: string) => string): (L | L & { kind: 'revelation' })[] {
+    return lines.map(l => revealed.has(plain(l.text)) ? { ...l, kind: 'revelation' as const } : l)
+      .filter(l => l.kind !== 'change' || !revealed.size);
+  }
 }
