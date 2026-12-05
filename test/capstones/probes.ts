@@ -15,10 +15,14 @@ import type { Status } from './features';
 // never reads the claim: the claim is held equal to it (test/small/capstones.test.ts).
 export interface Seen { status: Status; evidence: string }
 const root = join(import.meta.dir, '..', '..');
+// Entries are read by their dirents, never stat'd: another spec's atomic write (a *.tmp renamed into place) may
+// vanish between the listing and a stat. A file gone before it is read is skipped.
 const walk = (path: string): string[] => statSync(path).isDirectory()
-  ? readdirSync(path).flatMap(n => walk(join(path, n))) : [path];
+  ? readdirSync(path, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(path, e.name))
+    : [join(path, e.name)]) : [path];
+const read = (f: string): string => { try { return readFileSync(f, 'utf8'); } catch { return ''; } };
 const text = (...dirs: string[]) => dirs.flatMap(d => existsSync(join(root, d)) ? walk(join(root, d)) : [])
-  .filter(f => /\.(kyrt?|tsx?|json|css)$/.test(f)).map(f => readFileSync(f, 'utf8')).join('\n');
+  .filter(f => /\.(kyrt?|tsx?|json|css)$/.test(f)).map(read).join('\n');
 const found = (re: RegExp, ...dirs: string[]) => re.test(text(...dirs));
 
 const hall = `
