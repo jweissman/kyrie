@@ -95,3 +95,13 @@ Feature: Looking, searching and reading a place
     How: a use given by a rule or a catalog fact (aids, tool), never prose alone; the census in
       test/small/things-say-their-use.test.ts falls
     When: M22-beta, Game
+
+  @OR-7791 @P2 @requirement
+  Scenario: A thing reads by its owner's calling where it is a tool of their trade
+    Wanted: The scythe in Arranis's house reads "a polearm, for fighting" (the catalog's weapon kind), where the owner
+      asked "scythe, used for farming": a thing kept by someone whose work uses it says that work first (a farmer's
+      scythe, a fisher's net, a smith's hammer), and it makes that work go better where the rules say so | the owner,
+      6 December (asks: the scythe in Arranis's house); split from OR-7709 by the lead, 7 December
+    Status: open (7 Dec)
+    How: a tool relation between a profession's work and its things, read by Knowing.use before the weapon kind
+    When: M22-beta, Game
