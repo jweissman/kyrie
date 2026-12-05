@@ -6,7 +6,7 @@
 > **Superseded, 23 November:** the owner's commission, [BRIEF.md](BRIEF.md), governs beta, and its execution plan
 > ([execution-plan.md](execution-plan.md)) replaces §F's table. This report is evidence.
 > **Revised again 23 November:** act cost is the wave's first priority. A pure, incremental headless decision under
-> 15 ms (mission-22-beta/act-cost-profile.md) comes before the 90-second opening.
+> 15 ms (mission-22/beta/act-cost-profile.md) comes before the 90-second opening.
 
 A preliminary investigation, architectural reconciliation and sprint plan for M22-beta. It was not, when written, an authorization to
 start implementation; execution-plan.md now is. It draws on the alpha documents (closeout, retrospective, acceptance record, hand-off), six

@@ -10,7 +10,7 @@ import { HealthPage } from './page';
 // but node's own and the health page.
 export class WorkStatus {
   static readonly news = 'doc/NEWS.md';
-  static readonly sprint = 'doc/architecture/mission-22-beta/sprint-2026-12-03.md';
+  static readonly sprint = 'doc/architecture/mission-22/beta/sprint-2026-12-03.md';
   // The sprint's rows by their state, the table's last cell: closed, or not yet.
   static rows(sprint: string): { closed: number; open: number } {
     const rows = sprint.split('\n').filter(l => /^\| (OR-|[a-z]+-\d{4} )/.test(l));

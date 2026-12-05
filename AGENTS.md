@@ -2,7 +2,7 @@
 
 For every agent and builder in this repository. It collects the owner's standing rulings: what the project is
 committed to, and how work is done. Where a mission brief says otherwise, the brief wins. Today that is
-[doc/architecture/mission-22-beta/BRIEF.md](doc/architecture/mission-22-beta/BRIEF.md). What is current is
+[doc/architecture/mission-22/beta/BRIEF.md](doc/architecture/mission-22/beta/BRIEF.md). What is current is
 [doc/STATUS.md](doc/STATUS.md).
 
 The tie-breaker for every design choice is the doctrine ([doc/design/DOCTRINE.md](doc/design/DOCTRINE.md)): **does
@@ -105,7 +105,7 @@ this help the player forget the interface and become interested in what happens 
   - Assembly speaks in medallion layers: bronze sources, a silver conformed module, gold facts and views. Each
     boundary is a contract (OR-408).
   - Extract repeated obligations, not repeated shapes, and enforce a boundary before moving a directory.
-  - The order is in doc/architecture/mission-22-beta/platform-separation.md. Packages never interrupt the streams.
+  - The order is in doc/architecture/mission-22/beta/platform-separation.md. Packages never interrupt the streams.
 - **Standing rulings:**
   - Random draws are keyed by stable identity, not one sequential stream. Replays go by semantic id, and cold
     captures are immutable.
@@ -175,7 +175,7 @@ this help the player forget the interface and become interested in what happens 
 ## Design and experience
 
 - **The doctrine governs.** Invitation, not inventory; attention repaid; a quiet, stable, game-native interface.
-- **What the world keeps** (the owner, 29 November; doc/architecture/mission-22-beta/review-2026-11-29-fiction.md):
+- **What the world keeps** (the owner, 29 November; doc/architecture/mission-22/beta/review-2026-11-29-fiction.md):
   prose may enrich how an event felt, but it must not be the only place where a consequential event exists. A
   private flag may remember a scene; it may not stand in for the world change the scene claims. Told things (the
   past, rumour, myth, a claim, an ending's aftermath) may exceed the simulation when framed as told; a present-tense
@@ -289,7 +289,7 @@ this help the player forget the interface and become interested in what happens 
 - **Directions kept whole, not commissioned:**
   - the seven programs (doc/design/directions-2026-11-20.md);
   - the civilizational atlas (doc/design/direction-2026-11-24-civilization.md): gamma's commission
-    (doc/architecture/mission-22-gamma/COMMISSION.md); beta builds only its six proving cases;
+    (doc/architecture/mission-22/gamma/COMMISSION.md); beta builds only its six proving cases;
   - adventure → career;
   - a middle scale inside a hex;
   - books and practices as perception instruments.
@@ -304,7 +304,7 @@ this help the player forget the interface and become interested in what happens 
   sources. A campaign installs modules in order; ids are namespaced per installation.
   The direction (the owner, 24 November): two top-level parts an author can latch onto, `settings/` (campaign-level
   metadata and tables) and `scenarios/` (specific adventures and stories), with a small global part for rule modules
-  and catalogs. It is researched before anything moves (doc/architecture/mission-22-beta/data-layout.md).
+  and catalogs. It is researched before anything moves (doc/architecture/mission-22/beta/data-layout.md).
 - **Orsino:**
   - `data/catalog/orsino/` is generated (`bin/kyrie orsino catalog`);
   - a hand entry may replace a generated one only by naming the same `source.orsino`;

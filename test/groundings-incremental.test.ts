@@ -7,7 +7,7 @@ import { AsMeant } from './support/as-meant';
 import { HonestPlayer } from './support/honest-player';
 import { ContinuityCensus } from '../scripts/continuity-census';
 
-// Incremental equals full (OR-183, mission-22-beta/execution-plan.md task 2): what the kept groundings give an actor
+// Incremental equals full (OR-183, mission-22/beta/execution-plan.md task 2): what the kept groundings give an actor
 // for every world they are asked in, on every turn of the census's three walks (the warrior's golden walk, the cold
 // mage's, eighty steps of the gold-follower), is what grounding every schema afresh in that world gives, in order.
 // Each answer is taken as it is given and checked after the turn, when no reading is under way, so that grounding

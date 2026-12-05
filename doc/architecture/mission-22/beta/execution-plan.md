@@ -204,8 +204,8 @@ with IDs follows.
 
 ## The owner's civilizational direction (24 November): beta's six proving cases
 
-The direction ([doc/design/direction-2026-11-24-civilization.md](../../design/direction-2026-11-24-civilization.md)) is
-gamma's ([mission-22-gamma/COMMISSION.md](../mission-22-gamma/COMMISSION.md), OR-450 to OR-457, deferred). It does not
+The direction ([doc/design/direction-2026-11-24-civilization.md](../../../design/direction-2026-11-24-civilization.md)) is
+gamma's ([mission-22/gamma/COMMISSION.md](../gamma/COMMISSION.md), OR-450 to OR-457, deferred). It does not
 enlarge the active queue or change the order above. Beta implements six narrow cases in the sprints they belong to:
 
 | Case | Sprint | Rows |

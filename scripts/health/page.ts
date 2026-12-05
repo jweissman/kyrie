@@ -70,7 +70,7 @@ export class HealthPage {
     const also = this.said(doc, now);
     return ['# Readiness by gate', '',
       `Written ${this.when(doc.written)} by ${doc.by} (scripts/health/page-write.ts; the gates by scripts/health/gates.ts, `
-        + 'declared in doc/architecture/mission-22-beta/gates.json and BRIEF.md §11). `scripts/support health` prints '
+        + 'declared in doc/architecture/mission-22/beta/gates.json and BRIEF.md §11). `scripts/support health` prints '
         + 'it again from health.json; `--gate <id>` gives readiness for one gate.', '',
       `**${this.headline(doc)}**`, '', ...this.gates(doc),
       '## Readings', '', 'Each line is one reading, when and whence it was read; a stale one is said as not measured.',

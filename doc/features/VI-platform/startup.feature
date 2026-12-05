@@ -47,12 +47,12 @@ Feature: Start-up and loading
     Status: open (19 Nov, re-checked)
     How: a first country 230k → 33k facts and a kept start 28.5 → 14.2 MB (Experiment B, M21); no commit since 13 Nov
       touches lazy materialization: distant content is still instantiated eagerly, its steps 4–5 (deterministic lazy
-      materialization proven against eager) not begun; re-measured 27 Nov (mission-22-beta/memory-2026-11-27.md):
+      materialization proven against eager) not begun; re-measured 27 Nov (mission-22/beta/memory-2026-11-27.md):
       provinces and countries beyond are already installed only when first reached, and what a start installs eagerly
       is the first country's placed stories and their words, every one four or more hexes from an s0 start: held back,
       the start falls 5.3 to 3.2 s, the heap kept 198 to 136 MB, the peak 625 to 457 MB. The design, a pending request
       installed when first neared or revealed and proven against eager at each first touch, is
-      mission-22-beta/lazy-provinces.md; its precondition OR-418 is closed, OR-1745 closed. Its second slice built (27
+      mission-22/beta/lazy-provinces.md; its precondition OR-418 is closed, OR-1745 closed. Its second slice built (27
       Nov, behind KYRIE_LAZY_PLACEMENTS=1, off by default): PendingPlacements holds back a first-country placement and
       its word that its scenario lets wait, two hexes or more from the start and imported by nothing installed, takes
       it up within one hex (or when a country beyond, a renewal or a herald needs it) as at the world's start, and
@@ -125,7 +125,7 @@ Feature: Start-up and loading
       of which drawing the country is about 1.6 s and composing it 2.0 s, against the owner's second |
       horizons-plan.md, stage 4; horizons2-1129, 29 Nov
     Status: open (29 Nov). Wanted. 29 Nov (start-1129), its design note and census:
-      doc/architecture/mission-22-beta/hexes-on-approach.md, writer by writer, from scripts/performance/hex-census.ts
+      doc/architecture/mission-22/beta/hexes-on-approach.md, writer by writer, from scripts/performance/hex-census.ts
       (each writer's declarations counted by the farthest hex they name): of the 3.0 MB s0's region writers write,
       2.08 MB (69%) names places two hexes or more from the start (RegionGates 596 KB, RegionWorks 491, RegionTracts
       291, RegionGrowth 161, the settlements 136), 0.6 MB the start's hex and the next, 0.28 MB no place. The unit held
@@ -276,7 +276,7 @@ Feature: Start-up and loading
   @OR-4544 @P1 @requirement
   Scenario: The start's seam: what of the country is written from who comes, moved to the company's own module
     Wanted: The start's seam: what of the country is written from who comes, moved to the company's own module
-      (OR-4543's lever, perf7, 30 Nov: doc/architecture/mission-22-beta/start-seam.md). A second life on the same seed
+      (OR-4543's lever, perf7, 30 Nov: doc/architecture/mission-22/beta/start-seam.md). A second life on the same seed
       in one process still takes 3.2 to 3.3 s headless (the world written 0.85 s, the campaign 2.2 s, 36 installs 0.95):
       what is left is written and installed for the company. Seven crossings found: the region module's company.kyr
       (with the undertown and outskirts under the home town, sized by the company), the region's letter and origin,

@@ -44,7 +44,7 @@ Its honest successor is the plateau: the heap at each life's end, and what each 
 
 The plateau itself: a live world is about 150 to 200 MB of heap (47 MB before any life, 200 at its first turn), plus
 the process's caches (CompiledModules about 35 MB, ParseCache about 18 MB: OR-1742). That is what limits how many
-workers and builders run at once, and it is the horizons plan's stage 4 (doc/architecture/mission-22-beta/horizons-plan.md):
+workers and builders run at once, and it is the horizons plan's stage 4 (doc/architecture/mission-22/beta/horizons-plan.md):
 88–95% of a world's places and creatures lie outside the start hex and are built anyway.
 
 ## What follows

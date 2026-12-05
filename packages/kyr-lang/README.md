@@ -80,6 +80,6 @@ oracle (scripts/kyr-oracle.ts).
   [doc/authoring/kyr-tutorial.md](../../doc/authoring/kyr-tutorial.md) (its example `src/examples/cell.kyr`).
 - How to write Kyr: [doc/authoring](../../doc/authoring).
 - The three levels (Effect, World and Mercy): [doc/design/direction-2026-11-28-two-kyrs.md](../../doc/design/direction-2026-11-28-two-kyrs.md).
-- The package's place among Kyrie's: [platform-separation.md](../../doc/architecture/mission-22-beta/platform-separation.md).
+- The package's place among Kyrie's: [platform-separation.md](../../doc/architecture/mission-22/beta/platform-separation.md).
 
 The rest of the manual (a reference generated from the grammars, and the tutorial's later chapters) comes later.

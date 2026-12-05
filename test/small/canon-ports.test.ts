@@ -3,7 +3,7 @@ import { CanonPorts } from '../../scripts/canon-ports';
 import { Ratchets } from '../../scripts/ratchet-ledger';
 
 // The generic layers reach for the Westernesse canon where they should be given a domain (platform separation's stage
-// 3, doc/architecture/mission-22-beta/canon-ports.md): each port's reads may only fall, a fall written back
+// 3, doc/architecture/mission-22/beta/canon-ports.md): each port's reads may only fall, a fall written back
 // (`bun scripts/canon-ports.ts --write`) so that the count holds the gain, and no read of a member left unclassified.
 describe('the generic layers\' reads of Canon, by port', () => {
   const kept = Ratchets.group('canon-ports');

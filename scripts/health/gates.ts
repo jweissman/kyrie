@@ -7,7 +7,7 @@ import { HealthRead } from './read';
 import type { Gate } from './page';
 
 // The gates the health page reports (the owner, 6 December: readiness for a named gate, not one blended number; how
-// each track stands): the language track's gates 0 to 6 and the platform's, as doc/architecture/mission-22-beta/
+// each track stands): the language track's gates 0 to 6 and the platform's, as doc/architecture/mission-22/beta/
 // gates.json declares them; the content's standing against the SRD, with no target (BRIEF.md §8: SRD completeness is
 // not beta's exit condition); and M22-beta's seven exit conditions (MissionExit). Each criterion's reading is read
 // where it is already kept: the register's rows, the ratchets' baselines, the handbooks' and Orsino's coverage, the
@@ -23,7 +23,7 @@ interface Coverage {
 }
 
 export class MissionGates {
-  static readonly file = 'doc/architecture/mission-22-beta/gates.json';
+  static readonly file = 'doc/architecture/mission-22/beta/gates.json';
   static readonly coverage = 'doc/handbook/coverage.json';
   static readonly fidelity = 'doc/architecture/mission-21/rules/srd-fidelity.md';
   static root = RegisterTickets.root;
@@ -95,7 +95,7 @@ export class MissionGates {
   }
   static exit(c: Condition): Gate {
     return this.gate({ id: `exit-${c.n}`, name: `Exit ${c.n}: ${c.name}`, track: 'mission',
-      source: 'doc/architecture/mission-22-beta/BRIEF.md §11' }, c.criteria);
+      source: 'doc/architecture/mission-22/beta/BRIEF.md §11' }, c.criteria);
   }
   // Every gate, in the page's order: the mission's exit first, then the language track, the platform, the content.
   static all(today?: string): Gate[] {

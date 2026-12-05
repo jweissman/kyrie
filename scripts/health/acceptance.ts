@@ -23,7 +23,7 @@ export class Acceptance {
     { id: 'offer-parity', label: 'Offer parity: the clients offer the engine\'s acts', field: 'divergences',
       path: 'doc/architecture/mission-22/offer-parity-baseline.json' },
     { id: 'focus-parity', label: 'Focus parity: the clients agree on focus and questions', field: 'apart',
-      path: 'doc/architecture/mission-22-beta/focus-parity-baseline.json' },
+      path: 'doc/architecture/mission-22/beta/focus-parity-baseline.json' },
   ];
   // Each instrument's share held; the component, their mean, each instrument weighted alike (as the aspects are).
   static score(instruments: Instrument[]): AcceptanceScore {

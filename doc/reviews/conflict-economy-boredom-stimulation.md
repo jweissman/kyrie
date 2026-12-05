@@ -17,7 +17,7 @@ This report addresses four connected concerns:
 
 The scope is the supported settlement, wilderness and dungeon loop, not the full world. It follows the
 [reference-game direction](../design/direction-2026-11-25-reference-game.md), the
-[M22-beta brief](../architecture/mission-22-beta/BRIEF.md), and the instruction to hold the first part of the world low
+[M22-beta brief](../architecture/mission-22/beta/BRIEF.md), and the instruction to hold the first part of the world low
 so that later depth is noticed in [Composition by contrast](../design/direction-2026-11-26-composition.md).
 
 ## Executive judgment
@@ -812,7 +812,7 @@ That is more likely to improve excitement than another content layer, another sh
 
 ## Evidence index
 
-- [M22-beta brief](../architecture/mission-22-beta/BRIEF.md): supported experience, conflict, trust and acceptance ladder.
+- [M22-beta brief](../architecture/mission-22/beta/BRIEF.md): supported experience, conflict, trust and acceptance ladder.
 - [Reference-game direction](../design/direction-2026-11-25-reference-game.md): fifth-expedition criterion and economy
   hypothesis.
 - [Composition by contrast](../design/direction-2026-11-26-composition.md): sparse start, grounded knowledge and

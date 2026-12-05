@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// Horizons stage 4's census (OR-2402, OR-2715; doc/architecture/mission-22-beta/hexes-on-approach.md): what a drawn
+// Horizons stage 4's census (OR-2402, OR-2715; doc/architecture/mission-22/beta/hexes-on-approach.md): what a drawn
 // country's region writers write, by writer and by the hexes it names. Each writer's lines are kept as the world is
 // assembled; once the world is started, every region id a declaration names is placed on its hex (a place by its land's
 // cell, HexBoundary; someone or something by the place it stands at), and the declaration counted by how far from the

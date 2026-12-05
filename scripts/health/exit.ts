@@ -7,15 +7,15 @@ import { ColdPlay, type ColdRound } from './cold-play';
 import { PerformanceSynthesis, type PerformanceRow } from './performance';
 import { AtomicFile } from '../../src/cli/atomic-file';
 
-// M22-beta's exit conditions (doc/architecture/mission-22-beta/BRIEF.md §11), each read from the instruments that
+// M22-beta's exit conditions (doc/architecture/mission-22/beta/BRIEF.md §11), each read from the instruments that
 // already measure it, never kept by hand: the slice's gate (1); the parity and separation censuses, the Atlas census
 // and the kept traces (2); the experience gate's budgets against BRIEF.md §4's targets (3); the cold rounds and the
 // owner's reports still open (4, 7); the language's measures (5); the layers' wrong-way edges and the non-Westernesse
 // scenario's spec (6). §11 asks a closeout to tell four things apart, so each condition says each: implemented,
 // structurally proved, cold-agent verified, human accepted. An unmet target is said unmet, and human acceptance is
 // outstanding until one is recorded (BRIEF.md §11.7: never asserted on proxy evidence): a human's acceptance of a
-// condition is written in doc/architecture/mission-22-beta/human-acceptance.json ({ "<n>": "who, when, what" }).
-//   bun scripts/planning-instruments.ts exit [--write]   the view (--write: doc/architecture/mission-22-beta/exit.md)
+// condition is written in doc/architecture/mission-22/beta/human-acceptance.json ({ "<n>": "who, when, what" }).
+//   bun scripts/planning-instruments.ts exit [--write]   the view (--write: doc/architecture/mission-22/beta/exit.md)
 export interface Condition {
   n: number; name: string; implemented: boolean; proved: boolean; cold: boolean | null; human: string | null;
   evidence: string[];
@@ -28,9 +28,9 @@ export interface Criterion { name: string; reading: string; target: string; met:
 type Json = Record<string, unknown>;
 
 export class MissionExit {
-  static readonly page = 'doc/architecture/mission-22-beta/exit.md';
-  static readonly human = 'doc/architecture/mission-22-beta/human-acceptance.json';
-  static readonly beta = 'doc/architecture/mission-22-beta';
+  static readonly page = 'doc/architecture/mission-22/beta/exit.md';
+  static readonly human = 'doc/architecture/mission-22/beta/human-acceptance.json';
+  static readonly beta = 'doc/architecture/mission-22/beta';
   static root = RegisterTickets.root;
   static json(path: string): Json | null {
     const p = join(this.root, path);

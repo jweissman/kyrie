@@ -52,7 +52,7 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; sp
 //               phone (scripts/row-depths.ts, OR-2223), each title once, read after each turn is timed
 //   begun:      the heap after the start and its first act, collected, in MB: what a world holds (OR-2287)
 //   plateau:    the heap after the walk's last turn, collected, in MB: one life's plateau, which later lives hold
-//               within a few MB of (doc/architecture/mission-22-beta/retention-2026-11-28.md; OR-2287)
+//               within a few MB of (doc/architecture/mission-22/beta/retention-2026-11-28.md; OR-2287)
 //   toFight:    the act that begins the walk's first fight (the badger in the adit), to the fight's first turn offered:
 //               the owner's play, 4 December, "it took a perceptually long time for a fight to start" (OR-7460)
 //   compile:    within the start, the modules installed (Costs' install: each loaded and compiled, parses kept), the

@@ -10,12 +10,12 @@ Everything is in `bin/kyrie deem` (src/cli/deem-workbench.ts):
 
 ```
 bin/kyrie deem browse
-bin/kyrie deem sample settlement doc/architecture/mission-22-beta/workbench/settlements --n 50 --seed bench
-bin/kyrie deem compare doc/architecture/mission-22-beta/workbench/settlements
-bin/kyrie deem inspect doc/architecture/mission-22-beta/workbench/settlements 5 came
-bin/kyrie deem reject  doc/architecture/mission-22-beta/workbench/settlements 5 "why"   (and select)
+bin/kyrie deem sample settlement doc/architecture/mission-22/beta/workbench/settlements --n 50 --seed bench
+bin/kyrie deem compare doc/architecture/mission-22/beta/workbench/settlements
+bin/kyrie deem inspect doc/architecture/mission-22/beta/workbench/settlements 5 came
+bin/kyrie deem reject  doc/architecture/mission-22/beta/workbench/settlements 5 "why"   (and select)
   (data/generation/tables/peoples.json revised)
-bin/kyrie deem replay  doc/architecture/mission-22-beta/workbench/settlements
+bin/kyrie deem replay  doc/architecture/mission-22/beta/workbench/settlements
 ```
 
 - **The sample.** Ten worlds' first countries (`bench-0` to `bench-9`), five towns each. They are drawn by Deem, laid

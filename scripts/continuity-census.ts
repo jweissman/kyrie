@@ -22,7 +22,7 @@ import type { Screen } from '../src/presentation/screen-types';
 import { EngagedRows } from '../test/support/engaged-rows';
 
 // The three continuity invariants of the alpha acceptance record (mission-22/alpha-acceptance.md), counted over every
-// turn of the golden walks as shipped, before beta changes anything (mission-22-beta/preparation-report.md, Sprint 0).
+// turn of the golden walks as shipped, before beta changes anything (mission-22/beta/preparation-report.md, Sprint 0).
 // A measure, not a gate: each breach is named with its turn, so that beta's Sprint 1 and 2 can be judged by the count.
 // - opportunity: a reply of someone here is blue (its witness says knowledge) exactly when asking it teaches: each
 //   reply asked, what the company knows compared, and the act undone (Campaign.undo); and each person's likeness

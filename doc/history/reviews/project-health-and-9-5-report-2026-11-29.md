@@ -80,7 +80,7 @@ import or broad content expansion.
 
 The principal evidence is:
 
-- `doc/architecture/mission-22-beta/BRIEF.md`: beta's purpose, acceptance ladder, performance targets and trust
+- `doc/architecture/mission-22/beta/BRIEF.md`: beta's purpose, acceptance ladder, performance targets and trust
   contracts;
 - `doc/STATUS.md`: the declared state of the product and its outstanding acceptance;
 - `doc/architecture/health-measured-2026-11-28.md`: the audited 26.2 health reading;

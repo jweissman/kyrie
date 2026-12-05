@@ -220,7 +220,7 @@ class Answered {
     const [receipts, sent] = [await Answered.receipts(page), await Answered.sent(page)];
     await Answered.reset(page);
     // Settled: from the press until the page is idle again, the answer drawn (measured from here, so a little over;
-    // logged as a baseline for beta's 300 ms budget, not asserted: mission-22-beta/sprint-0-baseline.md).
+    // logged as a baseline for beta's 300 ms budget, not asserted: mission-22/beta/sprint-0-baseline.md).
     const began = performance.now();
     await go();
     await Answered.idle(page);

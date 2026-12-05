@@ -31,7 +31,7 @@ Feature: Paintings by terrain, subject, season, weather and light
       kept; a coverage report naming holes; agents organizing, the owner curating (builds on OR-442) | the owner's
       direction, 24 Nov (doc/design/direction-2026-11-24-civilization.md)
     Status: deferred (24 Nov)
-    How: M22-gamma (doc/architecture/mission-22-gamma/COMMISSION.md); beta prepares only its proving cases
+    How: M22-gamma (doc/architecture/mission-22/gamma/COMMISSION.md); beta prepares only its proving cases
     When: M22-gamma, World
 
   @OR-7203 @P1 @requirement

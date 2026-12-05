@@ -3,7 +3,7 @@
 The one page that says where things stand now. Its head is the product verdict, then whether play can be trusted, then
 whether delivery is healthy, all three generated from one reading at one revision: the nightly writes
 [architecture/health.json](architecture/health.json), [health.md](architecture/health.md), this page's head and
-[exit.md](architecture/mission-22-beta/exit.md) in the same commit. Nothing below the head repeats a count. What is
+[exit.md](architecture/mission-22/beta/exit.md) in the same commit. Nothing below the head repeats a count. What is
 ruled now, by area, is [design/DIRECTION.md](design/DIRECTION.md); what the documentation holds is
 [INVENTORY.md](INVENTORY.md).
 
@@ -45,12 +45,12 @@ Read by a local run, written 4 Dec 22:28 UTC; what the tree holds read at a01e03
 
 Each reading names its source; one the nightly did not make tonight says "not measured since", never a stale number.
 The exit conditions are told at four levels (implemented, structurally proved, cold-agent verified, human accepted) in
-[exit.md](architecture/mission-22-beta/exit.md), which states the revision it was written at.
+[exit.md](architecture/mission-22/beta/exit.md), which states the revision it was written at.
 
 ## The mission
 
 **M22-beta is building**, under the owner's commission
-([mission-22-beta/BRIEF.md](architecture/mission-22-beta/BRIEF.md)).
+([mission-22/beta/BRIEF.md](architecture/mission-22/beta/BRIEF.md)).
 
 **One target governs the work now: a five-expedition life on the reference town, made fun** (the owner's focus
 strike, 29 November). The flagship is the reference game: one small town with its tally-board and the Company, the old
@@ -75,7 +75,7 @@ Two registers and a record ([architecture/registers.md](architecture/registers.m
 - **the record:** the closed rows.
 
 The work runs in week-long sprints on the two active directions (DIRECTION.md); the current one is
-[the sprint of 3–10 December](architecture/mission-22-beta/sprint-2026-12-03.md).
+[the sprint of 3–10 December](architecture/mission-22/beta/sprint-2026-12-03.md).
 
 The generated views say what is current:
 - `bun scripts/planning-views.ts`: the registers, the slice's P0/P1 gate, and the active queue;

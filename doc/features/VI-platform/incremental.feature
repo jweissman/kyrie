@@ -274,7 +274,7 @@ Feature: Incremental computation
       readings, the projection, the screen model, the quantity and feature-map analytics). Each boundary a contract:
       generators emit silver, not text parsed again (AX-04); the runtime reads only silver and gold, never the raw
       catalog (the setting port, Canon's 65 edges); the player reads only gold (TB-09, AR-05, AP-03). The vocabulary
-      of doc/architecture/mission-22-beta/platform-separation.md's assembly | the owner's conversation, 24 Nov
+      of doc/architecture/mission-22/beta/platform-separation.md's assembly | the owner's conversation, 24 Nov
     Status: open (24 Nov)
     When: M22-beta, maturity
 

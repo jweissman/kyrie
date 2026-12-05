@@ -3,7 +3,7 @@
 **29 November, the owner's direction,** with the lead's design for it: what Mercy is for beyond the command language,
 how a declaration made in it reaches the compiler and the engine, and the two cases that prove it. It extends the three
 Kyrs (direction-2026-11-28-two-kyrs.md), Kyr as a product (direction-2026-11-28-kyr-product.md) and the platform
-separation (doc/architecture/mission-22-beta/platform-separation.md).
+separation (doc/architecture/mission-22/beta/platform-separation.md).
 
 ## The owner's words
 

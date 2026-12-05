@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // The generic layers' direct reads of Canon, by the port each is meant to come through (platform separation's stage 3,
-// doc/architecture/mission-22-beta/canon-ports.md): the runtime and the player (scripts/layers.ts) reach for the
+// doc/architecture/mission-22/beta/canon-ports.md): the runtime and the player (scripts/layers.ts) reach for the
 // Westernesse canon where they should be given a domain. Each of Canon's members is classed under one of the three
 // ports the design names, or as the fantasy rules' own (creatures, materials, coins, wonders: later groups), and each
 // port's count may only fall (test/small/canon-ports, against ratchets.json). A

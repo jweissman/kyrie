@@ -8,7 +8,7 @@ true of the product is [STATUS.md](STATUS.md); what is ruled is [design/DIRECTIO
 
 ## The mission: M22 beta
 
-The beta's exit is in [exit.md](architecture/mission-22-beta/exit.md): seven conditions, three proved structurally and
+The beta's exit is in [exit.md](architecture/mission-22/beta/exit.md): seven conditions, three proved structurally and
 none accepted. Beta readiness (`scripts/support health`, internal) reads 21; its columns are being made objective
 (OR-7493: the world gate's guards apart from its targets; no gamebreaker in the first fifteen minutes as a component;
 the owner's verdict weighed down). The release at the site's root waits for 80 and a passing smoke; /next/ follows
@@ -16,7 +16,7 @@ main (landed 4 December).
 
 ## The sprint: 3 to 10 December
 
-[sprint-2026-12-03.md](architecture/mission-22-beta/sprint-2026-12-03.md). Two active directions and one instruments slot.
+[sprint-2026-12-03.md](architecture/mission-22/beta/sprint-2026-12-03.md). Two active directions and one instruments slot.
 
 - **The baseline repaired.** The gold continuous (OR-7350, 7351, 7352, 7260 closed); parity's focus divergences at
   zero (landed); the owner's play of 4 December: the P0 of an aim taken up putting the opening back up (landed); the

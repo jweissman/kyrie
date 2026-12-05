@@ -112,7 +112,7 @@
    "id": "exit-1",
    "name": "Exit 1: Defect gate",
    "track": "mission",
-   "source": "doc/architecture/mission-22-beta/BRIEF.md §11",
+   "source": "doc/architecture/mission-22/beta/BRIEF.md §11",
    "criteria": [
     {
      "name": "P0 and P1 defects live in the supported slice",
@@ -136,7 +136,7 @@
    "id": "exit-2",
    "name": "Exit 2: Trust and integrity",
    "track": "mission",
-   "source": "doc/architecture/mission-22-beta/BRIEF.md §11",
+   "source": "doc/architecture/mission-22/beta/BRIEF.md §11",
    "criteria": [
     {
      "name": "focus parity, the clients apart",
@@ -174,7 +174,7 @@
    "id": "exit-3",
    "name": "Exit 3: Responsive play",
    "track": "mission",
-   "source": "doc/architecture/mission-22-beta/BRIEF.md §11",
+   "source": "doc/architecture/mission-22/beta/BRIEF.md §11",
    "criteria": [
     {
      "name": "New life to first frame (headless ms)",
@@ -240,7 +240,7 @@
    "id": "exit-4",
    "name": "Exit 4: Played quality",
    "track": "mission",
-   "source": "doc/architecture/mission-22-beta/BRIEF.md §11",
+   "source": "doc/architecture/mission-22/beta/BRIEF.md §11",
    "criteria": [
     {
      "name": "the reference loop walked",
@@ -293,7 +293,7 @@
    "id": "exit-5",
    "name": "Exit 5: Authorial leverage",
    "track": "mission",
-   "source": "doc/architecture/mission-22-beta/BRIEF.md §11",
+   "source": "doc/architecture/mission-22/beta/BRIEF.md §11",
    "criteria": [
     {
      "name": "Mercy's forms",
@@ -324,7 +324,7 @@
    "id": "exit-6",
    "name": "Exit 6: Portable platform",
    "track": "mission",
-   "source": "doc/architecture/mission-22-beta/BRIEF.md §11",
+   "source": "doc/architecture/mission-22/beta/BRIEF.md §11",
    "criteria": [
     {
      "name": "a non-Westernesse scenario through the public lifecycle",
@@ -348,7 +348,7 @@
    "id": "exit-7",
    "name": "Exit 7: Independent acceptance",
    "track": "mission",
-   "source": "doc/architecture/mission-22-beta/BRIEF.md §11",
+   "source": "doc/architecture/mission-22/beta/BRIEF.md §11",
    "criteria": [
     {
      "name": "blind cold rounds kept",
@@ -372,7 +372,7 @@
    "id": "language-0",
    "name": "Gate 0: one action system and one attention lifecycle, the binding budget held",
    "track": "language",
-   "source": "doc/architecture/mission-22-beta/gates.json",
+   "source": "doc/architecture/mission-22/beta/gates.json",
    "criteria": [
     {
      "name": "the instruments' one action system and one attention lifecycle",
@@ -403,7 +403,7 @@
    "id": "language-1",
    "name": "Gate 1: declaration identity",
    "track": "language",
-   "source": "doc/architecture/mission-22-beta/gates.json",
+   "source": "doc/architecture/mission-22/beta/gates.json",
    "criteria": [
     {
      "name": "every declaration and reference has one identity and its own source span",
@@ -423,7 +423,7 @@
    "id": "language-2",
    "name": "Gate 2: references bound, and one inference from words deleted",
    "track": "language",
-   "source": "doc/architecture/mission-22-beta/gates.json",
+   "source": "doc/architecture/mission-22/beta/gates.json",
    "criteria": [
     {
      "name": "every name-bearing field bound to a declaration identity",
@@ -451,7 +451,7 @@
    "id": "language-3",
    "name": "Gate 3: phase views",
    "track": "language",
-   "source": "doc/architecture/mission-22-beta/gates.json",
+   "source": "doc/architecture/mission-22/beta/gates.json",
    "criteria": [
     {
      "name": "phase views (with the owner's own system)",
@@ -468,7 +468,7 @@
    "id": "language-4",
    "name": "Gate 4: once and done as committed-action receipts",
    "track": "language",
-   "source": "doc/architecture/mission-22-beta/gates.json",
+   "source": "doc/architecture/mission-22/beta/gates.json",
    "criteria": [
     {
      "name": "an act's once and done read a receipt keyed by its identity, the latch deleted",
@@ -487,7 +487,7 @@
    "id": "language-5",
    "name": "Gate 5: the next form, by product pressure",
    "track": "language",
-   "source": "doc/architecture/mission-22-beta/gates.json",
+   "source": "doc/architecture/mission-22/beta/gates.json",
    "criteria": [
     {
      "name": "the next form (with a person, for an amount of gold)",
@@ -504,7 +504,7 @@
    "id": "language-6",
    "name": "Gate 6: one direct silver constructor",
    "track": "language",
-   "source": "doc/architecture/mission-22-beta/gates.json",
+   "source": "doc/architecture/mission-22/beta/gates.json",
    "criteria": [
     {
      "name": "one silver form, written by the compiler and the generators alone",
@@ -523,7 +523,7 @@
    "id": "platform",
    "name": "Separation: layers, folders and packages",
    "track": "platform",
-   "source": "doc/architecture/mission-22-beta/gates.json",
+   "source": "doc/architecture/mission-22/beta/gates.json",
    "criteria": [
     {
      "name": "wrong-way layer edges",

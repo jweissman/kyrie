@@ -12,7 +12,7 @@
 //   health:   the project health score: the overall numbers, performance and the largest drivers (--full: the trees
 //             in full, the ratchets, gains and trend; --sources: the evidence), recorded unless --no-record.
 //   exit:     M22-beta's exit conditions (BRIEF.md §11), each from the instruments that measure it, at its four
-//             levels (scripts/health/exit.ts; --write: doc/architecture/mission-22-beta/exit.md).
+//             levels (scripts/health/exit.ts; --write: doc/architecture/mission-22/beta/exit.md).
 //   bun scripts/planning-instruments.ts [defects|atlas|roadmap|trend|next|exit [--write]
 //     |health [--no-record] [--full | --sources]]
 import { execSync } from 'node:child_process';

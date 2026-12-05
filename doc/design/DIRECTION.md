@@ -111,7 +111,7 @@ a forcing restriction, not the product's shape).
   [the intervention matrix](direction-2026-11-28-intervention-matrix.md), 28 November.
 - **held** The civilizational atlas: Gamma's commission; beta builds only its six proving cases.
   [24 November](direction-2026-11-24-civilization.md);
-  [the commission](../architecture/mission-22-gamma/COMMISSION.md).
+  [the commission](../architecture/mission-22/gamma/COMMISSION.md).
 - **held** The peoples' wheel and their homelands (beta plays humans only).
   [Peoples, 28 November](direction-2026-11-28-peoples.md).
 - **held** Generation that reads true. [Procgen, 27 November](../history/directions/direction-2026-11-27-procgen.md).
@@ -165,13 +165,13 @@ Every maturity landing deletes something, and no new architecture stream opens u
 
 - **next · candidate** The start seam: the country built once, the company installed at Play, a created character's
   first act under one and a half seconds (OR-4543, OR-4544).
-  [The start seam](../architecture/mission-22-beta/start-seam.md).
+  [The start seam](../architecture/mission-22/beta/start-seam.md).
 - **next** Incremental execution: one dependency vocabulary, incremental equal to full every turn (OR-1700, OR-1436).
-  [One authoritative player model, 28 November](../architecture/mission-22-beta/platform-separation.md).
+  [One authoritative player model, 28 November](../architecture/mission-22/beta/platform-separation.md).
 - **next** One consequence made durable and one return changed by it: the census, then one typed effect with two
-  consumers. [What the world keeps, 29 November](../architecture/mission-22-beta/review-2026-11-29-fiction.md).
+  consumers. [What the world keeps, 29 November](../architecture/mission-22/beta/review-2026-11-29-fiction.md).
 - **held** Packages and the platform's separation: they never interrupt the streams.
-  [Platform separation](../architecture/mission-22-beta/platform-separation.md).
+  [Platform separation](../architecture/mission-22/beta/platform-separation.md).
 - **held** Tethys, the second game, as the platform's proof. [Tethys, 26 November](direction-2026-11-26-tethys.md).
 
 ## 7. Earlier directions, kept whole

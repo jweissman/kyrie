@@ -14,7 +14,7 @@ Feature: Settlements by terrain and scale
       Bowerhold, Aelen, Thornwold); terrains beyond the eight wanted (tundra, jungle, marsh, archipelago first) | the
       owner's direction, 24 Nov (doc/design/direction-2026-11-24-civilization.md)
     Status: deferred (24 Nov)
-    How: M22-gamma (doc/architecture/mission-22-gamma/COMMISSION.md); beta prepares only its proving cases
+    How: M22-gamma (doc/architecture/mission-22/gamma/COMMISSION.md); beta prepares only its proving cases
     When: M22-gamma, World
 
   Scenario: Local character: two towns of different trades stock and price differently

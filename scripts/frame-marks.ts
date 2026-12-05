@@ -5,13 +5,13 @@
 // read as it is; each place in a client (web/reader, src/cli) that composes one from its own inputs is a parallel
 // derivation: leaves made from the client's own lookups (Fold's constructors), witnesses or indicators read directly
 // (Attest, Indicator, Emphasis), and faces chosen from the paintings (the portrait readers). Counted by file; each
-// count may only fall. Held by test/small/frame-marks against doc/architecture/mission-22-beta/frame-marks.json.
+// count may only fall. Held by test/small/frame-marks against doc/architecture/mission-22/beta/frame-marks.json.
 //   bun scripts/frame-marks.ts [--write]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Glob } from 'bun';
 
 export class FrameMarks {
-  static readonly file = 'doc/architecture/mission-22-beta/frame-marks.json';
+  static readonly file = 'doc/architecture/mission-22/beta/frame-marks.json';
   static readonly scope = ['web/reader/**/*.{ts,tsx}', 'src/cli/**/*.ts'];
   static readonly derived = new RegExp(['\\bFold\\.(of|leaf|likeness|step|led)\\(', '\\bAttest\\.\\w+\\(',
     '\\bIndicator\\.(of|tells|words)\\(', '\\bEmphasis\\.\\w+\\(',

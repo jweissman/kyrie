@@ -11,7 +11,7 @@ aa85de40a:
 - a sample checked against the code and `git log` (§5).
 
 The architecture steps are those of
-[platform-separation.md](mission-22-beta/platform-separation.md): the fifth review's ten steps ("Seams or
+[platform-separation.md](mission-22/beta/platform-separation.md): the fifth review's ten steps ("Seams or
 authorities?"), its immediate queue, and the trust thread.
 
 ## 1. The headline

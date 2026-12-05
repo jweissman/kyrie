@@ -85,7 +85,7 @@ Feature: Rows, lenses and the frame
       (ReaderApp's state, the Runner's own conversation), not by the engine: a session-owned focus, one Question on
       the frame, so that page, terminal and runner cannot diverge (TB-09; the owner's question engine) |
       doc/architecture/reviews/arch-insights.md (27 November)
-    Status: open (27 Nov; designed 27 Nov, doc/architecture/mission-22-beta/engine-focus.md, for review: a
+    Status: open (27 Nov; designed 27 Nov, doc/architecture/mission-22/beta/engine-focus.md, for review: a
       session-owned Focus and Conversation, focus commands as transcript steps taking no watch, one Question on the
       frame; its steps OR-1450 to OR-1455)
     When: M22-beta, Instruments

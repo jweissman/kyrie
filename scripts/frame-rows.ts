@@ -3,13 +3,13 @@
 // November): one row set per player revision, built by the frame (src/presentation/player-frame.ts) and read by every
 // consumer, so that player-facing meaning is derived once. Each other place that asks PlayerView.choices for itself
 // derives its own; they are counted by file, product code (src, web) and tools (scripts) apart, and each count may
-// only fall. Held by test/small/frame-rows against doc/architecture/mission-22-beta/frame-rows.json.
+// only fall. Held by test/small/frame-rows against doc/architecture/mission-22/beta/frame-rows.json.
 //   bun scripts/frame-rows.ts [--write]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Glob } from 'bun';
 
 export class FrameRows {
-  static readonly file = 'doc/architecture/mission-22-beta/frame-rows.json';
+  static readonly file = 'doc/architecture/mission-22/beta/frame-rows.json';
   // The one builder: where the rows are asked for, once per revision.
   static readonly builder = 'src/presentation/player-frame.ts';
   static readonly asked = /\bPlayerView\.choices\(/g;

@@ -229,7 +229,7 @@ jobs:
         continue-on-error: true
         run: |
           bun scripts/planning-instruments.ts exit --write
-          cat doc/architecture/mission-22-beta/exit.md >> "$GITHUB_STEP_SUMMARY"
+          cat doc/architecture/mission-22/beta/exit.md >> "$GITHUB_STEP_SUMMARY"
       # The health page (the owner, 1 December: honest, short, human-facing and instant; scripts/health/page-write.ts):
       # tonight's readings and what the tree holds, a line each, dated and whence, written to doc/architecture/health.md
       # and health.json, which `scripts/support health` prints without computing anything, and STATUS.md's head from
@@ -247,7 +247,7 @@ jobs:
         continue-on-error: true
         run: |
           git add doc/architecture/health.md doc/architecture/health.json doc/STATUS.md \
-            doc/architecture/mission-22-beta/exit.md
+            doc/architecture/mission-22/beta/exit.md
           if git diff --cached --quiet; then echo "the page is unchanged"; exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -q -m "Health page from nightly run ${{ github.run_id }} [skip ci]"

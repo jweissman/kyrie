@@ -18,7 +18,7 @@ blocker's two rulings:
 `bun scripts/canon-ports.ts` counts every `Canon.` read in the generic layers. These are the runtime and the player of
 scripts/layers.ts: campaign, rules, ports and the engine's root files; session, presentation, ui, frame, narrative
 and creation. Each read is classed by the member it names. `test/small/canon-ports` holds each class's count, kept in
-[ratchets.json](../../../ratchets.json), to fall. It also fails on a read of a member no class names, so a new member is
+[ratchets.json](../../../../ratchets.json), to fall. It also fails on a read of a member no class names, so a new member is
 classified before it lands.
 
 | Port | Members | 28 Nov, before | After the first cut | Where |

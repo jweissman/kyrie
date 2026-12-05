@@ -2,7 +2,7 @@ import { Installed } from './installed';
 import type { Combat } from '../rules/catalog-schema';
 
 // The numbers and named ids a rules domain's mechanics turn on, as the runtime asks for them (platform separation's
-// stage 3, doc/architecture/mission-22-beta/canon-ports.md: the rule constants, the first of the canon's three ports).
+// stage 3, doc/architecture/mission-22/beta/canon-ports.md: the rule constants, the first of the canon's three ports).
 // The runtime had read them from the canon's vocabulary (Canon.rules); it asks here, of the installation in scope
 // (src/ports/installed.ts), and the fantasy rules answer from data/catalog/vocabulary.json (src/canon/canon.ts). Only
 // what the runtime reads is asked: what each kind of harm, resource and save is, and a fight's numbers. Asked of with

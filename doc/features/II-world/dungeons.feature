@@ -221,7 +221,7 @@ Feature: Dungeons and sites
       brothers' writing a durable entity with a keeper and a claimant, taken by goblins who mean to sell it, evidenced
       by tracks and witnesses, won back by buying, stealing, fighting or bargaining, a yielding goblin a prisoner or
       guide, its history readable | an external review shared by the owner, 28 November, night
-      (doc/architecture/mission-22-beta/review-2026-11-28-middle.md)
+      (doc/architecture/mission-22/beta/review-2026-11-28-middle.md)
     Status: open (29 Nov)
     How: a direction: the first proof of OR-2330 to OR-2333 in the reference game **29 Nov, the chronicle review:**
       its acceptance gains the six accounts from one settled event graph, every factual sentence supported by state,

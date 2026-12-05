@@ -1,6 +1,6 @@
 # M22-gamma: the civilizational atlas (a commission, 24 November 2026)
 
-The owner's direction of 24 November ([doc/design/direction-2026-11-24-civilization.md](../../design/direction-2026-11-24-civilization.md),
+The owner's direction of 24 November ([doc/design/direction-2026-11-24-civilization.md](../../../design/direction-2026-11-24-civilization.md),
 kept whole) organised into gamma's work. It is not beta's work. Beta implements only its six narrow proving cases (§7),
 in the sprints they belong to, and its active queue is not enlarged by them.
 

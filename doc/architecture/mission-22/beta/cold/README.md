@@ -7,7 +7,7 @@ results. The method of M22's cold plays is in ../../mission-22/cold/.
 ## Starting a session (the lead)
 
     bun scripts/cold-play/blind-page.ts /var/tmp/kyrie-cold/<date>-<kind>-<n> \
-      --world iscoed --size 1280x800 --brief doc/architecture/mission-22-beta/cold/briefs/<kind>.md
+      --world iscoed --size 1280x800 --brief doc/architecture/mission-22/beta/cold/briefs/<kind>.md
 
 It builds the current page, serves it over http as Pages does, opens it in one headless Chromium at the given size
 (390x844 is a phone, by touch) and waits. The session folder gets `play.sh`, `brief.md`, `about.txt` (revision,

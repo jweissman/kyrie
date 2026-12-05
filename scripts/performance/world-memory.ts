@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// What a world start holds, and what it spends its time on (doc/architecture/mission-22-beta/memory-2026-11-27.md): a
+// What a world start holds, and what it spends its time on (doc/architecture/mission-22/beta/memory-2026-11-27.md): a
 // new life on a drawn world begun as the terminal begins one (PlayTool.start, then the runner's first frame), timed
 // phase by phase and install by install, and the heap it keeps afterwards taken apart by peeling (world-memory-peel).
 // Each module's own share is also read as the heap it added as it was installed (--heap: collected before and after

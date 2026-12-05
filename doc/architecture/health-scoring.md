@@ -10,7 +10,7 @@ met. `scripts/support health --gate <id>` gives one gate's readiness and passes 
   gate (exit-4) includes the external review's departure comparison (OR-2053): each return names a causally linked
   change in the next departure. Human acceptance is never a criterion: it is recorded apart (exit.md).
 - **The language track** (language-0 to language-6) and **the platform** (layers, folder cycles, packages): declared in
-  doc/architecture/mission-22-beta/gates.json, each criterion read from the register's rows or a kept baseline. A gate
+  doc/architecture/mission-22/beta/gates.json, each criterion read from the register's rows or a kept baseline. A gate
   with no row filed says so, unmet.
 - **Content** (the SRD, active): the handbooks' entries played faithfully or adapted, Orsino's entries executable or
   better, the fidelity census's spells; no target is set (BRIEF.md §8: SRD completeness is not beta's exit condition).

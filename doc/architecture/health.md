@@ -1,6 +1,6 @@
 # Readiness by gate
 
-Written 4 Dec 22:28 by a local run (scripts/health/page-write.ts; the gates by scripts/health/gates.ts, declared in doc/architecture/mission-22-beta/gates.json and BRIEF.md §11). `scripts/support health` prints it again from health.json; `--gate <id>` gives readiness for one gate.
+Written 4 Dec 22:28 by a local run (scripts/health/page-write.ts; the gates by scripts/health/gates.ts, declared in doc/architecture/mission-22/beta/gates.json and BRIEF.md §11). `scripts/support health` prints it again from health.json; `--gate <id>` gives readiness for one gate.
 
 **Readiness for M22-beta's exit: 3 of 7 conditions met (43%).**
 
@@ -8,7 +8,7 @@ Written 4 Dec 22:28 by a local run (scripts/health/page-write.ts; the gates by s
 
 ### Exit 1: Defect gate
 
-Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/mission-22-beta/BRIEF.md §11.
+Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/mission-22/beta/BRIEF.md §11.
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/missio
 
 ### Exit 2: Trust and integrity
 
-Readiness for this gate: 75% (not met, 3 of 4). Read from doc/architecture/mission-22-beta/BRIEF.md §11.
+Readiness for this gate: 75% (not met, 3 of 4). Read from doc/architecture/mission-22/beta/BRIEF.md §11.
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ Readiness for this gate: 75% (not met, 3 of 4). Read from doc/architecture/missi
 
 ### Exit 3: Responsive play
 
-Readiness for this gate: 0% (not met, 0 of 8). Read from doc/architecture/mission-22-beta/BRIEF.md §11.
+Readiness for this gate: 0% (not met, 0 of 8). Read from doc/architecture/mission-22/beta/BRIEF.md §11.
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
@@ -42,7 +42,7 @@ Readiness for this gate: 0% (not met, 0 of 8). Read from doc/architecture/missio
 
 ### Exit 4: Played quality
 
-Readiness for this gate: 50% (not met, 2 of 4). Read from doc/architecture/mission-22-beta/BRIEF.md §11.
+Readiness for this gate: 50% (not met, 2 of 4). Read from doc/architecture/mission-22/beta/BRIEF.md §11.
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
@@ -53,7 +53,7 @@ Readiness for this gate: 50% (not met, 2 of 4). Read from doc/architecture/missi
 
 ### Exit 5: Authorial leverage
 
-Readiness for this gate: 100% (met, 2 of 2). Read from doc/architecture/mission-22-beta/BRIEF.md §11.
+Readiness for this gate: 100% (met, 2 of 2). Read from doc/architecture/mission-22/beta/BRIEF.md §11.
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
@@ -63,7 +63,7 @@ Readiness for this gate: 100% (met, 2 of 2). Read from doc/architecture/mission-
 
 ### Exit 6: Portable platform
 
-Readiness for this gate: 100% (met, 2 of 2). Read from doc/architecture/mission-22-beta/BRIEF.md §11.
+Readiness for this gate: 100% (met, 2 of 2). Read from doc/architecture/mission-22/beta/BRIEF.md §11.
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
@@ -72,7 +72,7 @@ Readiness for this gate: 100% (met, 2 of 2). Read from doc/architecture/mission-
 
 ### Exit 7: Independent acceptance
 
-Readiness for this gate: 100% (met, 2 of 2). Read from doc/architecture/mission-22-beta/BRIEF.md §11.
+Readiness for this gate: 100% (met, 2 of 2). Read from doc/architecture/mission-22/beta/BRIEF.md §11.
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
@@ -83,7 +83,7 @@ Readiness for this gate: 100% (met, 2 of 2). Read from doc/architecture/mission-
 
 ### Gate 0: one action system and one attention lifecycle, the binding budget held
 
-Readiness for this gate: 100% (met, 3 of 3). Read from doc/architecture/mission-22-beta/gates.json.
+Readiness for this gate: 100% (met, 3 of 3). Read from doc/architecture/mission-22/beta/gates.json.
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
@@ -93,7 +93,7 @@ Readiness for this gate: 100% (met, 3 of 3). Read from doc/architecture/mission-
 
 ### Gate 1: declaration identity
 
-Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/mission-22-beta/gates.json.
+Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/mission-22/beta/gates.json.
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
@@ -101,7 +101,7 @@ Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/missio
 
 ### Gate 2: references bound, and one inference from words deleted
 
-Readiness for this gate: 0% (not met, 0 of 2). Read from doc/architecture/mission-22-beta/gates.json.
+Readiness for this gate: 0% (not met, 0 of 2). Read from doc/architecture/mission-22/beta/gates.json.
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
@@ -110,7 +110,7 @@ Readiness for this gate: 0% (not met, 0 of 2). Read from doc/architecture/missio
 
 ### Gate 3: phase views
 
-Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/mission-22-beta/gates.json.
+Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/mission-22/beta/gates.json.
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
@@ -118,7 +118,7 @@ Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/missio
 
 ### Gate 4: once and done as committed-action receipts
 
-Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/mission-22-beta/gates.json.
+Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/mission-22/beta/gates.json.
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
@@ -126,7 +126,7 @@ Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/missio
 
 ### Gate 5: the next form, by product pressure
 
-Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/mission-22-beta/gates.json.
+Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/mission-22/beta/gates.json.
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
@@ -134,7 +134,7 @@ Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/missio
 
 ### Gate 6: one direct silver constructor
 
-Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/mission-22-beta/gates.json.
+Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/mission-22/beta/gates.json.
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
@@ -144,7 +144,7 @@ Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/missio
 
 ### Separation: layers, folders and packages
 
-Readiness for this gate: 0% (not met, 0 of 3). Read from doc/architecture/mission-22-beta/gates.json.
+Readiness for this gate: 0% (not met, 0 of 3). Read from doc/architecture/mission-22/beta/gates.json.
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|

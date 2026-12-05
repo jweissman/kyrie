@@ -1,7 +1,7 @@
 # A causal world composing one next question: an architecture to aim at
 
 **28 November.** The external reviewer's "dream architecture", shared by the owner beside the seventh review
-(doc/architecture/mission-22-beta/review-2026-11-28-questions.md). It is kept whole: a direction to think with, not a
+(doc/architecture/mission-22/beta/review-2026-11-28-questions.md). It is kept whole: a direction to think with, not a
 commission. The lead's note at the end says where it meets work in hand.
 
 ---

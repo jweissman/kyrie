@@ -11,7 +11,7 @@ import { GenerationSetting } from '../../src/generation-setting';
 // by the same seeds after the data is revised, each verdict said to stand or to have been revised; where a field came
 // from (the template's expression, the tables and the group it was drawn in, the Kyr template's options); and the
 // echoes a country's towns make of one another. The settlements study under
-// doc/architecture/mission-22-beta/workbench is the demonstration.
+// doc/architecture/mission-22/beta/workbench is the demonstration.
 const dir = mkdtempSync(join(tmpdir(), 'kyrie-deem-'));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 describe('the Deem workbench', () => {

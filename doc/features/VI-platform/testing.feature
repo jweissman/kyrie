@@ -96,7 +96,7 @@ Feature: Testing instruments
     Wanted: Determinism is proved by seeded replay only, not by schedule independence: no suite proves that inspecting
       an Outcome, a warm cache, running a campaign beside another or realising in the background leaves every later
       observation unchanged | the seventh review, 28 November
-      (doc/architecture/mission-22-beta/review-2026-11-28-questions.md)
+      (doc/architecture/mission-22/beta/review-2026-11-28-questions.md)
     Status: open (28 Nov)
     How: acceptance: a suite holding A then inspect then B equal to A then B, warm equal to cold, X interleaved with Y
       equal to X alone (test/boundary-coexist is one), and background realisation equal to foreground (the horizons
@@ -159,7 +159,7 @@ Feature: Testing instruments
       entering and using the principal settlements and pinned content with no developer shortcut | the owner's
       direction, 24 Nov (doc/design/direction-2026-11-24-civilization.md)
     Status: deferred (24 Nov)
-    How: M22-gamma (doc/architecture/mission-22-gamma/COMMISSION.md); beta prepares only its proving cases
+    How: M22-gamma (doc/architecture/mission-22/gamma/COMMISSION.md); beta prepares only its proving cases
     When: M22-gamma, Instruments
 
   @OR-465 @P2 @requirement

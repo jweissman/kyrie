@@ -2,7 +2,7 @@
 
 **23 November 2026 · Westernesse / Kyrie / Kyr / Deem**
 
-**Status:** Canonical mission brief for M22-beta. Place at `doc/architecture/mission-22-beta/BRIEF.md`. Preserve the original alpha commission at `doc/history/missions/22/brief.md` as history. Where prior beta proposals conflict with this commission, this brief governs. Technical findings in earlier reports remain evidence, not binding implementation prescriptions.
+**Status:** Canonical mission brief for M22-beta. Place at `doc/architecture/mission-22/beta/BRIEF.md`. Preserve the original alpha commission at `doc/history/missions/22/brief.md` as history. Where prior beta proposals conflict with this commission, this brief governs. Technical findings in earlier reports remain evidence, not binding implementation prescriptions.
 
 ## 1. The purpose
 
@@ -192,7 +192,7 @@ A mission closeout must distinguish **implemented**, **structurally proved**, **
 
 ## 12. Start immediately and communicate concisely
 
-Read the current source of truth in this order: `doc/STATUS.md`, `doc/architecture/mission-22/closeout.md`, `doc/architecture/mission-22/handoff-beta.md`, `doc/architecture/mission-22-beta/preparation-report.md`, `doc/architecture/mission-22-beta/owner-direction-2026-11-23.md`, `doc/architecture/mission-22-beta/sprint-0-baseline.md`, and `doc/architecture/mission-22-beta/act-cost-profile.md`. Preserve the alpha historical record. Where prior beta planning disagrees with this brief, follow this brief and document meaningful reconciliations without turning them into another study.
+Read the current source of truth in this order: `doc/STATUS.md`, `doc/architecture/mission-22/closeout.md`, `doc/architecture/mission-22/handoff-beta.md`, `doc/architecture/mission-22/beta/preparation-report.md`, `doc/architecture/mission-22/beta/owner-direction-2026-11-23.md`, `doc/architecture/mission-22/beta/sprint-0-baseline.md`, and `doc/architecture/mission-22/beta/act-cost-profile.md`. Preserve the alpha historical record. Where prior beta planning disagrees with this brief, follow this brief and document meaningful reconciliations without turning them into another study.
 
 **First step:** select the smallest measured performance repair—turn-cost ratchet, incremental legal-action grounding or journey-leg truth-preserving optimization as appropriate to the current checkout—implement and benchmark it; then move directly to the immediate opening and integrated small-world loop. Do not request new approval for routine engineering decisions within this commission.
 

@@ -129,7 +129,7 @@ Feature: Authoring forms and their lint
     Wanted: Learning and promising are not checked against what they write: a successful learn or teach that changes
       no repertoire or knowledge, and an NPC's "I will" that makes no promise or intention, acts at once in the future
       tense, or is not marked as talk | an external review shared by the owner, 29 November
-      (doc/architecture/mission-22-beta/review-2026-11-29-fiction.md)
+      (doc/architecture/mission-22/beta/review-2026-11-29-fiction.md)
     How: acceptance: two lints in bin/kyrie lint, their counts over the corpus held as ratchets that only fall
     When: M22-beta, World
     Status: closed (29 Nov, lang-4-1129, landed with the language batch): src/cli/claim-lint.ts, two lints told by
@@ -146,7 +146,7 @@ Feature: Authoring forms and their lint
     Wanted: No consequence census: the prose claims of an act are not compared with its settled writes. A strict mode,
       like the Atlas census, over the reference country first, classifying each claimed change as represented, shared,
       private, opaque or absent | an external review shared by the owner, 29 November
-      (doc/architecture/mission-22-beta/review-2026-11-29-fiction.md)
+      (doc/architecture/mission-22/beta/review-2026-11-29-fiction.md)
     How: acceptance: the census over the reference country's acts, its counts by class held as a ratchet
     When: M22-beta, World
     Status: closed (1 Dec, consequence-1201): src/cli/consequence-census.ts reads each act's present-tense claims in
@@ -312,7 +312,7 @@ Feature: Authoring forms and their lint
     Wanted: The planes' prose asserts laws of place (crushing weight, no ground, warmth as strength) that hold only in
       combat, and some endings narrate world-scale changes their aftermath does not write: each made real or reworded
       as told | an external review shared by the owner, 29 November
-      (doc/architecture/mission-22-beta/review-2026-11-29-fiction.md)
+      (doc/architecture/mission-22/beta/review-2026-11-29-fiction.md)
     Status: open (29 Nov)
     How: acceptance: each plane's laws real or reworded; an endings lint reporting narrated changes not represented
     When: M22-gamma, World
@@ -341,7 +341,7 @@ Feature: Authoring forms and their lint
   @OR-522 @P3 @direction
   Scenario: data/ has nineteen top-level folders, read by literal paths
     Wanted: data/ has nineteen top-level folders, read by literal paths; for beta an inventory of each folder's
-      readers, logical identities and provenance in place of paths (mission-22-beta/data-layout.md), so that gamma's
+      readers, logical identities and provenance in place of paths (mission-22/beta/data-layout.md), so that gamma's
       move to settings/ and scenarios/ is mechanical | the owner, 24 and 25 Nov; the third review
     Status: open (25 Nov)
     When: M22-beta, data

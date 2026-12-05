@@ -27,5 +27,5 @@ Feature: First Aims, nested and optional
       executable (find Dun Rìerdan, the southern continent, a free company, the Dark Lord), achieved by any route and
       recognized so | the owner's direction, 24 Nov (doc/design/direction-2026-11-24-civilization.md)
     Status: deferred (24 Nov)
-    How: M22-gamma (doc/architecture/mission-22-gamma/COMMISSION.md); beta prepares only its proving cases
+    How: M22-gamma (doc/architecture/mission-22/gamma/COMMISSION.md); beta prepares only its proving cases
     When: M22-gamma, Game

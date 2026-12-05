@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-// Where the country still depends on who comes (OR-4543, OR-4544; doc/architecture/mission-22-beta/start-seam.md's
+// Where the country still depends on who comes (OR-4543, OR-4544; doc/architecture/mission-22/beta/start-seam.md's
 // seven crossings), counted, with a ratchet that only falls: a country written from who comes cannot be made once a
 // seed and kept for every life (CountryCache), only for lives alike in that crossing. Each crossing still open is held
 // by the line that makes it, found in its file; moved, its line is gone and this fails until the crossing is closed

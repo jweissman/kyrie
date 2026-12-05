@@ -10,7 +10,7 @@ Feature: Wonders declared, discovered and afforded
       each, discoverable without its story, never a quota of interchangeable glowing objects (builds on OR-440) | the
       owner's direction, 24 Nov (doc/design/direction-2026-11-24-civilization.md)
     Status: deferred (24 Nov)
-    How: M22-gamma (doc/architecture/mission-22-gamma/COMMISSION.md); beta prepares only its proving cases
+    How: M22-gamma (doc/architecture/mission-22/gamma/COMMISSION.md); beta prepares only its proving cases
     When: M22-gamma, World
 
   Scenario: declares its wonder, the Candle Ice's airless heart, unknown in the town and discovered on the Ridge

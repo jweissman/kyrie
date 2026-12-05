@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // The performance map (the owner, 24 November: "a big report that generates a nice markdown of our performance
 // measurements, distance from targets, anything else we can think of; synthesize our instruments and start to draw
-// useful conclusions"). Gate one's first step too (doc/architecture/mission-22-beta/execution-plan.md: the command path
+// useful conclusions"). Gate one's first step too (doc/architecture/mission-22/beta/execution-plan.md: the command path
 // rebaselined by stage and by class of command). One fresh world started and the warrior's golden walk played through
 // the runner, as the quality gate plays it, every turn timed whole and by the stages it crossed (src/costs.ts); then
 // the targets and how far each is, each class of turn by its spread, where a turn's time goes, what a new world's start

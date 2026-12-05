@@ -1,7 +1,7 @@
 # Three Kyrs: Effect, World and Mercy, in medallion layers
 
 **28 November, the owner's direction,** with what the code holds today, how the levels should interoperate, and the
-first steps. It sits under the platform separation (doc/architecture/mission-22-beta/platform-separation.md) and beside
+first steps. It sits under the platform separation (doc/architecture/mission-22/beta/platform-separation.md) and beside
 the sagas (doc/design/direction-2026-11-28-sagas.md). The file keeps its first name, under which the register cites it.
 
 ## The owner's words

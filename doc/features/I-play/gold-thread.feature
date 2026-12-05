@@ -266,7 +266,7 @@ Feature: Aims and the gold thread
     Wanted: The reference loop is not modelled as transitions: nothing tests that each expedition's return changes the
       decision topology of the next departure (preparation, route, inhabitants, knowledge, recovery), only that five
       expeditions happen | the seventh review, 28 November
-      (doc/architecture/mission-22-beta/review-2026-11-28-questions.md)
+      (doc/architecture/mission-22/beta/review-2026-11-28-questions.md)
     Status: open (28 Nov)
     How: acceptance: a state-transition test over the five expeditions naming, for each return, at least one
       preparation decision, route, relationship, capability, danger or interpretation that differs because of the last

@@ -93,7 +93,7 @@ Feature: Engagements and warnings
     Wanted: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,
       restraint, custody after), morale derived from wounds, odds, leadership, loyalty, escape and stakes, capture and
       its prisoner situation | an external review shared by the owner, 28 November, night
-      (doc/architecture/mission-22-beta/review-2026-11-28-middle.md)
+      (doc/architecture/mission-22/beta/review-2026-11-28-middle.md)
     Status: open (29 Nov)
     How: a direction, the first extension of combat after "fights that cost"
     When: M22-gamma, Game

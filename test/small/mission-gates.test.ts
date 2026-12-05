@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { MissionGates } from '../../scripts/health/gates';
 
 // The gates the health page reports (the owner, 6 December: readiness for a named gate, how each track stands), each
-// criterion read where its number is already kept (doc/architecture/mission-22-beta/gates.json, BRIEF.md §11).
+// criterion read where its number is already kept (doc/architecture/mission-22/beta/gates.json, BRIEF.md §11).
 describe('the mission\'s gates', () => {
   const gates = MissionGates.all('2026-12-06');
   it('names the mission\'s seven exit conditions, the language track\'s gates 0 to 6, the platform and the content', () => {

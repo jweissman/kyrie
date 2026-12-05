@@ -78,10 +78,10 @@ export class StatsCounts {
       this.edges('Edges in folder cycles', 'cycles'),
       this.ledger('Canon reads outside the setting', 'canon-reads'),
       this.ledger('  by the port each should come through', 'canon-ports'),
-      this.listed('Focus parity divergences', 'doc/architecture/mission-22-beta/focus-parity-baseline.json', 'apart'),
+      this.listed('Focus parity divergences', 'doc/architecture/mission-22/beta/focus-parity-baseline.json', 'apart'),
       this.listed('Offer parity divergences', 'doc/architecture/mission-22/offer-parity-baseline.json', 'divergences'),
       this.listed('Closure-lint findings', 'doc/architecture/mission-22/closure-lint-baseline.json', 'findings', 'kinds'),
-      this.summed('Marks a client derives for itself', 'doc/architecture/mission-22-beta/frame-marks.json', 'counts'),
+      this.summed('Marks a client derives for itself', 'doc/architecture/mission-22/beta/frame-marks.json', 'counts'),
       this.listed('Compound kind uses', 'doc/architecture/mission-22/compound-kinds-baseline.json', ''),
     ].filter((l): l is StatLine => !!l);
     return { title: 'The architecture\'s counts', lines };

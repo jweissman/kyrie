@@ -4,14 +4,14 @@
 // composes, pages or remembers for itself what its rows, their prices or their pages are is a separation finding
 // (doc/architecture/bugs.md, the Spectrum's first run: OR-2410 to OR-2418, OR-2551, OR-1455). Counted by kind and by
 // file; each count may only fall, and a kind burnt down to nothing stays at nothing. Held by
-// test/small/client-decisions against doc/architecture/mission-22-beta/client-decisions.json.
+// test/small/client-decisions against doc/architecture/mission-22/beta/client-decisions.json.
 //   bun scripts/client-decisions.ts [--write]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Glob } from 'bun';
 
 export type Counts = Record<string, Record<string, number>>;
 export class ClientDecisions {
-  static readonly file = 'doc/architecture/mission-22-beta/client-decisions.json';
+  static readonly file = 'doc/architecture/mission-22/beta/client-decisions.json';
   static readonly scope = ['web/**/*.{ts,tsx}'];
   // Each kind of decision, by what a client writes to make it.
   // in: the files a kind is counted in, where not every file of web/ (the two clients' own, web/reader).

@@ -26,7 +26,7 @@ Feature: What an act would teach
     How: the author-side form once proposed (a `Facet <aspect>.` part on Thing, Person and Action) is withdrawn; the
       teaching outcome is already inferred (test/features/interface/teaching-outcome: blue exactly where the company
       would know something after the act), the rest of the facets to be derived as it is
-      (doc/architecture/mission-22-beta/platform-separation.md) · Checked 17 Nov (round 7): violet is drawn now, as
+      (doc/architecture/mission-22/beta/platform-separation.md) · Checked 17 Nov (round 7): violet is drawn now, as
       wonder's hue (Indicator.of; test/small/indicator-condition)
     Sources: H §2.2, opportunities gaps 1–2, design-opp 13
     When: M21, lead

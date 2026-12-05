@@ -8,7 +8,7 @@ import { Flight } from '../../src/rules/flight';
 import { LevelDrain } from '../../src/rules/level-drain';
 
 // The runtime asks a rules domain's numbers and named ids through a port the domain answers (platform separation's
-// stage 3, doc/architecture/mission-22-beta/canon-ports.md): the fantasy rules answer from the canon's vocabulary where
+// stage 3, doc/architecture/mission-22/beta/canon-ports.md): the fantasy rules answer from the canon's vocabulary where
 // the canon is loaded; a made-up domain (a ship's, with its own odds of breaking off and its own word for a crew member
 // worn down) answers the same rules within its own scope, and the canon's answer is untouched after.
 const fantasy = FantasyRules.ruleConstants!;

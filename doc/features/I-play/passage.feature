@@ -16,7 +16,7 @@ Feature: Passage arranged between cities
       arranged in Aline toward Dun Rìerdan; teleportation only as the supported rules allow, never for a city merely
       known | the owner's direction, 24 Nov (doc/design/direction-2026-11-24-civilization.md)
     Status: deferred (24 Nov)
-    How: M22-gamma (doc/architecture/mission-22-gamma/COMMISSION.md); beta prepares only its proving cases
+    How: M22-gamma (doc/architecture/mission-22/gamma/COMMISSION.md); beta prepares only its proving cases
     When: M22-gamma, World
 
   @OR-2634 @P2 @requirement

@@ -15,7 +15,7 @@ rounds and the owner's reports still open; Mercy's forms, its macro uses and the
 non-Westernesse scenarios and the wrong-way layer edges; the cold rounds and human acceptance. Each condition is said at
 §11's four levels (implemented, structurally proved, cold-agent verified, human accepted); an unmet target is said
 unmet, and human acceptance stays outstanding until a human's is recorded in human-acceptance.json. `--write` writes
-doc/architecture/mission-22-beta/exit.md; the nightly's health job writes it from tonight's readings into its summary.
+doc/architecture/mission-22/beta/exit.md; the nightly's health job writes it from tonight's readings into its summary.
 Held by test/small/mission-exit.
 
 ## Project health
@@ -42,7 +42,7 @@ Fewer than three independent rounds dated within
 21 UTC calendar days (today and the preceding 20) gives an unverified provisional score; with no rounds its
 provisional cold component is zero. A date-only record from 21 days ago is conservatively expired: its completion
 time cannot prove it is still within 21 days.
-The [proposed rubric](../../cold-play/rubric.md) defines the round record; no agent score is inferred from old reports.
+The [proposed rubric](../../../cold-play/rubric.md) defines the round record; no agent score is inferred from old reports.
 The quality gate requires three qualifying records even though the score itself never gates a landing.
 
 The aspects asked anything have equal weight. For each, the denominator is capabilities with a request at least seven days old;

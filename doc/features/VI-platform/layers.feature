@@ -260,7 +260,7 @@ Feature: Architecture and layers
       stand: a Deem amount in an act is settled once at compile, so a dice amount needs a draw keyed by the act, its
       bindings and the turn (the Deem-owns-expressions work); and an ability's `Deal` runs over the creature store
       while a world change runs over facts, so the target-resolver spike comes before slices 2 and 3
-      (doc/architecture/mission-22-beta/one-effect-sentence-spike.md, quad-1127) | OR-1333, split on its first slice
+      (doc/architecture/mission-22/beta/one-effect-sentence-spike.md, quad-1127) | OR-1333, split on its first slice
       (28 Nov, if-1128)
     Status: open (28 Nov)
     How: direction
@@ -353,7 +353,7 @@ Feature: Architecture and layers
     Wanted: Retained state has no causal model: the quality baseline records about 921 MB of heap a turn keeps, and no
       map says which objects belong to the process, an installation, a campaign, a revision, a command or a request,
       nor what bounds each cache, nor what stays after ten expeditions rather than one walk | the seventh review, 28
-      November (doc/architecture/mission-22-beta/review-2026-11-28-questions.md)
+      November (doc/architecture/mission-22/beta/review-2026-11-28-questions.md)
     Status: open (28 Nov)
     How: acceptance: a retention map beside the performance map (each lifetime, its examples and its bound), and a
       repeated-turn and repeated-expedition heap plateau held by a spec, with retained-object attribution when it
@@ -364,7 +364,7 @@ Feature: Architecture and layers
   Scenario: The engine cannot say why nothing happened
     Wanted: The engine cannot say why nothing happened: an absent act, a rule that did not wake, a journey that went
       on, a mark not given, an undertaking that did not advance leave no evidence, though most of the game's failures
-      are absences | the seventh review, 28 November (doc/architecture/mission-22-beta/review-2026-11-28-questions.md)
+      are absences | the seventh review, 28 November (doc/architecture/mission-22/beta/review-2026-11-28-questions.md)
     Status: open (28 Nov)
     How: acceptance: bounded refusals recorded on demand at each boundary (a missing fact, unknown to the player, an
       unmet capability, out of the question's scope, an unchanged dependency), read by the dev oracle and a spec;
@@ -375,7 +375,7 @@ Feature: Architecture and layers
   Scenario: Optional instruments are not subtractable
     Wanted: Optional instruments are not subtractable: an absent map, journal, encyclopedia or lens can still be
       computed and hidden, thread empty values or bring its dependencies | the seventh review, 28 November
-      (doc/architecture/mission-22-beta/review-2026-11-28-questions.md)
+      (doc/architecture/mission-22/beta/review-2026-11-28-questions.md)
     Status: open (28 Nov)
     How: acceptance: for each optional instrument, three properties held by a spec: it contributes no controls, its
       projection is not computed, its dependencies need not be installed (the owner's ruling that a life begins with
@@ -388,7 +388,7 @@ Feature: Architecture and layers
       form in its family: callings 8, conditions 5, traits 4, species 3, abilities 1, items 1) and of what kind of
       body an id is (`isSpecies`, `isDevice`, `isAncestry`, `isBody`, `soul`), in the fight engine, the screen, the
       voice and creation, so a setting with its own kinds of body or none of the canon's names cannot answer them |
-      the canon's reads classified, 28 November (doc/architecture/mission-22-beta/canon-ports.md, §2)
+      the canon's reads classified, 28 November (doc/architecture/mission-22/beta/canon-ports.md, §2)
     Status: open (28 Nov)
     How: acceptance: resolution's count at zero in the generic layers (scripts/canon-ports.ts); each family's aliases
       resolved by its own port (the conditions' resolve exists; abilities, traits and callings take the same optional
@@ -403,7 +403,7 @@ Feature: Architecture and layers
       traits (10), callings (9), skills (9), abilities (9), backgrounds (6) and conditions (5), 28 of them
       presentation's, 13 creation's and 8 the screen's, so the kernel needs a fantasy character sheet where it should
       need only a playable actor | the canon's reads classified, 28 November
-      (doc/architecture/mission-22-beta/canon-ports.md, §3)
+      (doc/architecture/mission-22/beta/canon-ports.md, §3)
     Status: open (28 Nov)
     How: acceptance: the ontology's count at zero in the generic layers (scripts/canon-ports.ts); the 33 reads of
       callings, traits, abilities and conditions on the ports that exist (src/ports); peoples, pasts and skills on
@@ -418,7 +418,7 @@ Feature: Architecture and layers
     Wanted: The middle architecture's ground: no causal world-event ledger (cause, command or process, participants,
       place and time, changes, witnesses, visibility) and no durable entity contract (identity, form, state,
       provenance, causal history) that receipts, history, threads, news and institutional memory share | an external
-      review shared by the owner, 28 November, night (doc/architecture/mission-22-beta/review-2026-11-28-middle.md)
+      review shared by the owner, 28 November, night (doc/architecture/mission-22/beta/review-2026-11-28-middle.md)
     Status: open (29 Nov)
     How: a direction (Gamma's platform), the review's first step; invariant: every consequential change to identity,
       form, custody, condition or rights attributable to one committed command or event and traceable after save and
@@ -430,7 +430,7 @@ Feature: Architecture and layers
     Wanted: No epistemic model: assertions as a proposition plus provenance (holder, attitude, source, time, strength,
       visibility), and recognition on the same model, so that rumour, testimony, lies, disguise and bounties do not
       silently become true as plain knows facts | an external review shared by the owner, 28 November, night
-      (doc/architecture/mission-22-beta/review-2026-11-28-middle.md)
+      (doc/architecture/mission-22/beta/review-2026-11-28-middle.md)
     Status: open (29 Nov)
     How: a direction, after OR-2330
     When: M22-gamma, Instruments
@@ -440,7 +440,7 @@ Feature: Architecture and layers
     Wanted: No rights model: possession, control and custody, ownership, claims with grounds, permissions and
       obligations apart, as installed vocabulary over a small typed graph, proved first through one artifact | an
       external review shared by the owner, 28 November, night
-      (doc/architecture/mission-22-beta/review-2026-11-28-middle.md)
+      (doc/architecture/mission-22/beta/review-2026-11-28-middle.md)
     Status: open (29 Nov)
     How: a direction, after OR-2330
     When: M22-gamma, Instruments
@@ -450,7 +450,7 @@ Feature: Architecture and layers
     Wanted: No autonomous agency: intentions (actor, condition, grounds, means, constraints, resources, next
       reconsideration, step, status) and a bounded agenda woken by the keyed reads' change set, by time and by news,
       budgeted, deterministic and explainable | an external review shared by the owner, 28 November, night
-      (doc/architecture/mission-22-beta/review-2026-11-28-middle.md)
+      (doc/architecture/mission-22/beta/review-2026-11-28-middle.md)
     Status: open (29 Nov)
     How: a direction, after OR-2330; builds on OR-1436 and OR-2159
     When: M22-gamma, Instruments
@@ -500,7 +500,7 @@ Feature: Architecture and layers
   Scenario: Attention has no shared contract
     Wanted: Attention has no shared contract: journey stopping, the four promoted rows, Atlas witnesses, what changed
       after an act, journal pips and continuation after a talk each decide what matters by their own means | the
-      seventh review, 28 November (doc/architecture/mission-22-beta/review-2026-11-28-questions.md)
+      seventh review, 28 November (doc/architecture/mission-22/beta/review-2026-11-28-questions.md)
     Status: open (28 Nov)
     How: an investigation; acceptance: witnessed attention claims (subject, reason, witness, urgency) read by at least
       two of those consumers, each keeping its own simple policy, with no generic scoring
@@ -511,7 +511,7 @@ Feature: Architecture and layers
     Wanted: No type says what kind of data it is: compiled modules, projected facts, revisions, screens, charts,
       groundings, narration and resources have no stated owner, lifetime, persistence, reconstruction, invalidation,
       identity or sharing | the seventh review, 28 November
-      (doc/architecture/mission-22-beta/review-2026-11-28-questions.md)
+      (doc/architecture/mission-22/beta/review-2026-11-28-questions.md)
     Status: open (28 Nov)
     How: acceptance: each major type declares the seven, a census lists them, and its classification as durable
       authority, historical evidence, reconstructible artifact, disposable projection or cache

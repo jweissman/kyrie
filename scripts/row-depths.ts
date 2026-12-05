@@ -4,7 +4,7 @@
 // them, and a talk's rows), each distinct title once, with the intent the engine gives it (RowDepth.intent). An intent
 // wider than one of the four holds on a line on a phone (RowDepth.width) is counted, and that count may only fall: the
 // experience gate reads it nightly from its one replay of the walk (scripts/quality: wide), against its baseline.
-// Today's is kept in doc/architecture/mission-22-beta/row-depths.json, with the titles a row's own words left as wide.
+// Today's is kept in doc/architecture/mission-22/beta/row-depths.json, with the titles a row's own words left as wide.
 //   bun scripts/row-depths.ts [--write] [--all]
 import { writeFileSync } from 'node:fs';
 import type { Question } from '../src/frame/talk-question';
@@ -12,7 +12,7 @@ import { RowDepth, type Depth } from '../src/frame/row-depth';
 
 export interface DepthCensus { width: number; rows: number; titles: number; intents: number; wide: string[] }
 export class RowDepths {
-  static readonly file = 'doc/architecture/mission-22-beta/row-depths.json';
+  static readonly file = 'doc/architecture/mission-22/beta/row-depths.json';
   private readonly seen = new Map<string, Depth>();
   // Each row of a question once, by its title.
   take(question: Question | undefined): void {
