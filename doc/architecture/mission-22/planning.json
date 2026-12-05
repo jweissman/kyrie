@@ -239,10 +239,10 @@
    "OR-7708",
    "OR-7709",
    "OR-7711",
-   "OR-7713",
    "OR-7767",
    "OR-7769",
-   "OR-7774"
+   "OR-7774",
+   "OR-7792"
   ],
   "outside": {
    "OR-6020": "the gold on the roads to the late provinces (Sennow, Skelder Moor), met after the first return: not a first-hour route",
@@ -324,11 +324,6 @@
   },
   "blockers": [
    {
-    "id": "OR-7713",
-    "owner": "the next Game builder after the contested opening (sprint intake 5)",
-    "accept": "a led life finds a home of its own, a companion, an adventure, and returns home to a consequence the world keeps; one cold round"
-   },
-   {
     "id": "OR-7614",
     "owner": "lead (split from OR-127 at gate 0, 5 Dec; blocked by OR-5350)",
     "accept": "test/input-answered-browser's FEEL line asserts settled p95 under 300 ms at 1280 and 390 on the CI lane; 2 Dec: p95 431/411-432 ms"
@@ -337,6 +332,11 @@
     "id": "OR-7774",
     "owner": "the next Instruments builder (OR-7711's remainder, start-1207)",
     "accept": "a life built in creation, or any start with no pool, reaches its first frame under 1 s: a country snapshot keyed by seed, only the company installed at Play, the take-ups deferred (OR-7702)"
+   },
+   {
+    "id": "OR-7792",
+    "owner": "the next Game builder after the contested opening (sprint intake 5)",
+    "accept": "a led life in the reference world buys the loft, goes down with a companion, shelves a find and hears the return (OR-7713's rules met in the-loft-kept); one cold round"
    }
   ],
   "platform": [
