@@ -63,13 +63,17 @@ The forecast counts whom the knots leave in the yard, the rider the uncut bell w
 the captain reads deadly to a life alone, grave with Wenna, and hard once Aled stands with them; with the bell cut,
 before the yard, "Wenna reckons you would likely beat them, but someone could fall" (on pufopude: fair). Untied, the
 same forecast reads grave before the yard, and the attack is asked before it is joined. Tied, Aud fells Morrow with
-one blow, Aled cuts the noose down, and the ford road opens. Untied, Morrow and the rider beat Aud twice.
+one blow, Aled cuts the noose down, and the ford road opens. Untied, Morrow and the rider beat Aud three times.
 
 ## Gap analysis
 
-- **Found again (allies-1207).** Untied, the third attack on Morrow is won with no blow struck, after two bouts
-  lost (the yielded-to attacked again at once, below). And mill_won has Aled open the toll-chest while he is still
-  bound in the granary: the event's prose asserts an ally the untied path never freed.
+- **Found again (allies-1207), mended (told-1207).** Untied, the third attack on Morrow was won after two bouts
+  lost: the captain's blow brought Aud to nothing, a save against death stood her up, and the bout never saw her
+  fall (OR-7769). In a bout the fall now stands, and the third bout is lost like the first two. And mill_won had Aled
+  open the toll-chest while he was still bound in the granary (OR-7770): the riders' going is told alone now, the
+  chest and Wenna's line only where the life freed Aled and won her.
+- **Still open.** Untied, a company at one hit point is offered the attack on the captain again at once, bout
+  after bout; and the ford road into town is offered while Morrow still holds the yard.
 - **Content missing.** No violet; no ration need (the pit is the need); the toll-silver Morrow asks for is never
   found or used. The knots do not interconnect (the miller does not tell of the bell-rope before it is cut).
 - **Weak prose.** The fight lines are the engine's ("uses Sweeping Strike on Rat 1"), flat against the pulp above

@@ -332,7 +332,7 @@ export class Battle {
   flight(): number { return this.opening ? 1 : Flight.odds(this.held); }
   private context(actor?: Fighter): EffectContext {
     return { ...actor ? { actor } : {}, ...actor?.team === 'fighters' ? { sure: !!this.opening, tries: this.held } : {},
-      fighters: this.fighters, turn: this.turn, events: this.history,
+      fighters: this.fighters, turn: this.turn, events: this.history, ...this.terms.yields ? { bout: true } : {},
       content: this.content, abilities: this.kit.ids, retreat: false, location: null,
       expressions: this.expressions, hook: AbilityUse.hooks.bind(AbilityUse),
       lapse: AbilityUse.lapse.bind(AbilityUse) };

@@ -54,11 +54,10 @@ NARRATOR. Aud uses Second Wind. Aud recovers 6.
 NARRATOR. Captain Morrow uses Cleave on Aud, and it lands, for 10. Aud falls. Aud is beaten, and yields.
 NARRATOR. You are beaten, and yield.
 [chooses: Attack Captain Morrow]
-NARRATOR. Aud hits Morrow’s rider with the longsword, for 9. Morrow’s rider falls. Morrow’s rider is beaten, and yields. Aud looks away solemnly.
-NARRATOR. The fight is won.
-NARRATOR. Morrow throws down his axe. ‘Enough! Take the mill.’
-NARRATOR. Morrow’s riders saddle in a hurry and splash away over the ford. Aled pulls the toll-chest out from under the wheel-house floor and opens it. ‘Half is yours,’ he says. ‘Wenna goes where she likes. She always did.’
-NARRATOR. The wheel turns again over the ford. The ford road goes down into Oakhythe.
+NARRATOR. Captain Morrow critically hits Aud.
+NARRATOR. Aud falls.
+NARRATOR. Aud is beaten, and yields.
+NARRATOR. You are beaten, and yield.
 
 -- SCENE. the road into Oakhythe --
 [chooses: To the road into Oakhythe]

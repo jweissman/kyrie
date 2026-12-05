@@ -135,7 +135,12 @@ Module oubliette "The mill at the ford" {
 
   // ── The resolution: the riders gone, the toll-chest opened, the road down to {town} ─────────────────────────────
   Entity freed_mill: fact "The mill at the ford is the Hales' again, and Morrow's riders are gone.".
-  Event mill_won at yard when beaten(party) and at(party, yard) and not knows(party, freed_mill) "Morrow's riders saddle in a hurry and splash away over the ford. Aled pulls the toll-chest out from under the wheel-house floor and opens it. 'Half is yours,' he says. 'Wenna goes where she likes. She always did.'" teaches freed_mill then {
+  Event mill_won at yard when beaten(party) and at(party, yard) and not knows(party, freed_mill) "Morrow's riders saddle in a hurry and splash away over the ford." teaches freed_mill.
+  // What is told of the allies is what the life did (OR-7770): Aled opens his chest only if he was cut loose, and
+  // speaks of Wenna only if she climbed out with the company. Left bound, he is not in the yard to open it.
+  Event chest_shared at yard when beaten(party) and at(party, yard) and freed(party) and not travelsWith(wenna, party) "Aled pulls the toll-chest out from under the wheel-house floor and opens it. 'Half is yours,' he says." then {
+    Increase quantity(party, gold) by 30. }
+  Event chest_shared_wenna at yard when beaten(party) and at(party, yard) and freed(party) and travelsWith(wenna, party) "Aled pulls the toll-chest out from under the wheel-house floor and opens it. 'Half is yours,' he says. 'Wenna goes where she likes. She always did.'" then {
     Increase quantity(party, gold) by 30. }
   Event miller_parts at yard when beaten(party) and travelsWith(miller, party) "Aled cuts the noose down from the wheel and stays by his mill." then {
     Retract travelsWith(miller, party). Assert grateful(miller, party). Assert at(miller, yard). }

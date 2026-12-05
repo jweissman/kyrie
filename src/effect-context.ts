@@ -34,6 +34,8 @@ export interface EffectContext {
   free?: boolean;
   // A spell that allows spell resistance being cast: whom it has got past, or not, checked once each (SpellResistance).
   resisting?: Map<string, boolean>;
+  // A bout (Terms.yields): whoever falls in it is beaten, not saved against death (see Morale.yielded).
+  bout?: boolean;
   // Outside a fight (a hazard met, a shrine's touch, a thing used in the field): what lasts a fight does not begin.
   field?: boolean;
   // Runs a lapsing condition's effects (set by the battle, which knows how to resolve them).

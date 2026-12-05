@@ -140,6 +140,21 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(['grave', 'deadly']).toContain(forecast.danger);
     expect(Marks.asks(forecast)).toBe(true);
   }, 60000);
+  // What the yard tells of the allies is what the life did (OR-7770): on s0, Wenna won and the bell-rope cut, Aled
+  // left bound, the yard is won, and no line has Aled open his chest or speak of Wenna, nor is its coin paid.
+  it('tells the yard won without Aled where the life left him bound', async () => {
+    const j = await begin('s0');
+    await j.play(...into.slice(0, 4), 'Up to the mill granary');
+    const held = j.choices().filter(x => x.command.startsWith('take_item(oubliette__held_'));
+    for (const c of held) { await j.perform(c.command); }
+    await j.play('Down to the wheel-race cellar', 'Attack', 'Cut the bell-rope', 'Up to the mill yard');
+    const gold = j.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
+    await j.play('Attack');
+    expect([j.holds('oubliette__beaten', 'party'), j.holds('oubliette__freed', 'party')]).toEqual([true, false]);
+    expect(j.latest).toContain('splash away over the ford');
+    expect(j.latest).not.toMatch(/Aled|toll-chest|Half is yours/);
+    expect(j.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'))).toBe(gold);
+  }, 60000);
   it('is drawn among the openings for a new life in the reference game, never for a kept or named world', () => {
     expect(StockOpenings.drawable).toContain('oubliette');
     expect(StockOpenings.drawable).toContain(undefined);

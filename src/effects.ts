@@ -202,8 +202,9 @@ export class Effects {
   // The rest of handleHit. A creature brought to 0 saves vs death at DC 25 and stays at 1 hit point if it succeeds.
   // A survivor of damage of a triggering kind saves (DC 15) against each condition that kind triggers (piercing:
   // bleed, slashing: shred, fire: burning…), and its onAttacked hooks answer damage from another creature.
+  // In a bout the fall stands, unsaved: it is the bout's decision (OR-7769: one saved at 0 was told won).
   private static aftermath(target: Fighter, type: string, context: EffectContext, wounded: boolean) {
-    if (!context.expressions) { return; }
+    if (!context.expressions || (context.bout && target.hp === 0)) { return; }
     if (target.hp === 0) {
       const death = context.events.findLastIndex(e => e.type === 'death' && e.actor === target.id);
       // The company keeps Orsino's save; a foe brought to 0 is dead unless its kind rises again (CO-05: "falls",

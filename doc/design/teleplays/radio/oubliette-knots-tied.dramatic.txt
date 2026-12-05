@@ -66,7 +66,8 @@ NARRATOR. Aled Hale will not forget what you did.
 NARRATOR. Aud uses Cleave on Captain Morrow, and it lands, for 9. Captain Morrow falls. Captain Morrow is beaten, and yields.
 NARRATOR. The fight is won.
 NARRATOR. Morrow throws down his axe. ‘Enough! Take the mill.’
-NARRATOR. Morrow’s riders saddle in a hurry and splash away over the ford. Aled pulls the toll-chest out from under the wheel-house floor and opens it. ‘Half is yours,’ he says. ‘Wenna goes where she likes. She always did.’
+NARRATOR. Morrow’s riders saddle in a hurry and splash away over the ford.
+NARRATOR. Aled pulls the toll-chest out from under the wheel-house floor and opens it. ‘Half is yours,’ he says. ‘Wenna goes where she likes. She always did.’
 NARRATOR. Aled cuts the noose down from the wheel and stays by his mill.
 NARRATOR. The wheel turns again over the ford. The ford road goes down into Oakhythe.
 
