@@ -1,3 +1,4 @@
+import { ContestedOpening } from '../campaign/contested-opening';
 import { Undertakings } from './undertakings';
 import { NarratorWords } from './narrator-words';
 import { FightSeen } from './fight-seen';
@@ -517,7 +518,8 @@ export class Narrator {
     // Condensed only where the one who plays had a turn in it, and so saw it blow by blow: paralysed by the first blow
     // of the keeper of the vault, Wenna never moved, and was told only the last of four rounds (cold play 6, CL-51).
     const turned = Readings.revealing(Narration.tidied(unique, fight && FightSeen.acted(campaign, event)).map(l => me && ['telling', 'event', 'change'].includes(l.kind)
-      ? Narration.said(l, SecondPerson.turn(l.text, me)) : Narration.said(l)), revealed, NarratorWords.plain);
+      ? Narration.said(l, SecondPerson.turn(l.text, me)) : Narration.said(l)), revealed, NarratorWords.plain,
+      ContestedOpening.holds(campaign));
     // Each speech its own paragraph, a speaker's turn three sentences, the rest owed (OR-2103: SpeechOwed).
     const { lines: out, owed } = this.spoken(campaign, turned, operator, { ...event, informant, fight });
     return { ...told.said ? { said: begun ? Narrator.begun(begun) : Spoken.said(operator, told.said) } : {},

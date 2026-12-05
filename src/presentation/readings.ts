@@ -27,10 +27,11 @@ export class Readings {
   // seen (the pit by firelight, a way's shut words, Wenna's nail) is held for a look, so that the turn keeps to its
   // budget and the revelation is read whole, at 390 as at 1280: the oubliette's flint had told five paragraphs, and
   // the frame faded the threat out under the rows.
+  // Only in a contested opening (held), whose page is its drama: elsewhere what the act made seen is told with it.
   // And each line revealed marked as a revelation.
   static revealing<L extends { text: string; kind: string }>(lines: L[], revealed: ReadonlySet<string>,
-    plain: (text: string) => string): (L | L & { kind: 'revelation' })[] {
+    plain: (text: string) => string, held = false): (L | L & { kind: 'revelation' })[] {
     return lines.map(l => revealed.has(plain(l.text)) ? { ...l, kind: 'revelation' as const } : l)
-      .filter(l => l.kind !== 'change' || !revealed.size);
+      .filter(l => !held || l.kind !== 'change' || !revealed.size);
   }
 }
