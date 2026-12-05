@@ -183,7 +183,7 @@ Feature: Wayfinding and bearings
     How: a town template group and a placement within the first hex; a pin that a life copies the map there
     When: M22-beta, World
 
-  Scenario: offers no row that opens the map at the opening of every life on a pool of seeds
-    Spec: test/features/world/gold-to-the-deep.pin.test.ts
-    In: World › Gold to the deep, with no map
-    Test: offers no row that opens the map at the opening of every life on a pool of seeds
+  Scenario: a life begun carries no map of the land, from any origin, calling or background
+    Spec: test/small/map-earned.test.ts
+    In: a life begun
+    Test: carries no map of the land, from any origin, calling or background
