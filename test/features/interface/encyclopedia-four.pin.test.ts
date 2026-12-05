@@ -78,7 +78,7 @@ describe('Interface › The encyclopedia, brought back subtly', () => {
       .matchAll(/<a class="card big" href="(\w+)\.html"/g)].map(m => m[1]);
     expect(big).toEqual(['wonders', 'peoples', 'callings', 'perks']);
     expect(site.chapter(book.chapters.find(c => c.id === 'perks')!)).toContain('id="trait-far-seeing"');
-    expect(site.chapter(book.chapters.find(c => c.id === 'wonders')!)).toContain('id="item-amulet-of-focus"');
+    expect(site.chapter(book.chapters.find(c => c.id === 'wonders')!)).toContain('id="wonder-celestial-observatory"');
   });
   it('gives each calling its page a page deep in the frame, drawn by both clients', () => {
     const list = BookPages.page('callings', catalog, settings('painted'));

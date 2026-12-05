@@ -112,8 +112,9 @@ describe('the encyclopedia organised by them (OR-7171)', () => {
       + 'data-emblem="orders:beast">Beasts</h3>');
     expect(page).toMatch(new RegExp('<p class="kind"><a href="creatures\\.html#species-beast"><img class="mark" [^>]*'
       + 'data-emblem="orders:beast">Beast</a>'));
-    const wonders = book.chapters.find(c => c.id === 'wonders')!;
-    const kinds = wonders.sections.find(s => s.id === 'wonders-kept')!.sections!.map(s => s.category);
+    // The things of power are treasure, with the arms, since the owner's browse of 5 December (OR-7782).
+    const arms = book.chapters.find(c => c.id === 'arms')!;
+    const kinds = arms.sections.find(s => s.id === 'wonders-kept')!.sections!.map(s => s.category);
     expect(kinds).toEqual(expect.arrayContaining(['items:ring', 'items:amulet', 'items:cloak', 'weapons:staff', 'weapons:sword']));
   });
   it('draws the owner\'s drawing where it has room, the line glyph only where none stands for the thing (OR-7175)', () => {

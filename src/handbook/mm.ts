@@ -85,7 +85,8 @@ export class MonsterManual {
         ...(s.traits ?? []).flatMap(t => HandbookText.trait(t).map(line => `${Canon.traits[t]?.name ?? t}: ${line}`))],
       rulesOf: [...(s.abilities ?? []).map(a => `ability:${a}`),
         ...(s.traits ?? []).flatMap(t => HandbookText.trait(t).map(() => `trait:${t}`))],
-      text: [s.description], notes: HandbookStatus.notes(s as Parameters<typeof HandbookStatus.notes>[0]),
+      text: [s.description, ...s.looks && !s.description?.includes(s.looks) ? [s.looks] : []].filter(Boolean),
+      notes: HandbookStatus.notes(s as Parameters<typeof HandbookStatus.notes>[0]),
       refs: [...(s.abilities ?? []).map(a => `ability:${a}`), ...(s.traits ?? []).filter(t => MonsterManual.natured(t))
         .map(t => `trait:${t}`), ...s.variantOf ? [`species:${Canon.resolve('species', s.variantOf).split('/')[0]}`] : []],
       ...this.painted(id) };

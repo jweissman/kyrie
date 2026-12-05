@@ -16,7 +16,10 @@ export class SheetEncyclopedia {
     ['calling', 'callings.html#class-warrior', 'The encyclopedia: a calling\'s page'],
     ['creature', 'creatures.html#species-tyrant', 'The encyclopedia: a creature, its plate whole'],
     ['order', 'creatures.html#species-beast', 'The encyclopedia: an order of creatures by its emblem'],
-    ['items', 'wonders.html#wonders-kept-items-ring', 'The encyclopedia: a kind of wonder, the rings']];
+    ['items', 'arms.html#wonders-kept-items-ring', 'The encyclopedia: a kind of thing of power, the rings'],
+    ['weapons', 'arms.html#weapons', 'The encyclopedia: the weapons, each variant under its base'],
+    ['wonders', 'wonders.html', 'The encyclopedia: the wonders, by their kinds'],
+    ['people', 'peoples.html#species-locatah', 'The encyclopedia: a people met abroad, the Locatah']];
   static async walk(run: SheetRun): Promise<void> {
     for (const render of SheetEncyclopedia.renders) { await SheetEncyclopedia.book(run, render); }
     const page = await run.browser.newPage({ viewport: run.size, ...run.reduced ? { reducedMotion: 'reduce' } : {} });
