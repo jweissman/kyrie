@@ -45,7 +45,8 @@ export class EncyclopediaHtml {
     // game's head holds the way back (.within).
     return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
       + `<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${Folio.ink.table}">`
-      + `<title>${EncyclopediaHtml.esc(title)}</title><style>${Folio.book}${EncyclopediaHtml.css}${Folio.plates}</style>`
+      + `<title>${EncyclopediaHtml.esc(title)}</title><style>${Folio.book}${EncyclopediaHtml.css}${Folio.plates}${
+        EncyclopediaHtml.glass}</style>`
       + '<script>if (self !== top) { document.documentElement.classList.add(\'within\'); }</script></head><body>' + Folio.keys
       + `<header class="head"><a class="back-to" href="../index.html"><span class="back-sign" aria-hidden="true">${
         Signs.whither.Out}</span>${Identity.spoken()}</a><nav class="sheets" aria-label="Chapters">${nav}</nav></header>`
@@ -261,10 +262,38 @@ th { color: var(--dim); font-weight: 500; border-bottom: 1px solid var(--rule); 
 @media (max-width: 1024px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .toc { position: static; max-height: none; padding: 0; font-size: 16px; } .toc a { display: inline-block; padding: 10px 0; }
   table { font-size: 16px; } th, td { padding: 10px 16px 10px 0; } body { font-size: 19px; }
-  .head { flex-wrap: nowrap; } .head .sheets { flex: 1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); } }
+  }
+/* The chapters' tabs one line at every width (the owner's browse, 5 December: the rail spilt onto two rows; OR-7786),
+   scrolling past the head's width, the open one brought into view. */
+.head { flex-wrap: nowrap; } .head .sheets { flex: 1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 28px), transparent); }
+.head .sheets::-webkit-scrollbar { display: none; }
+.head .sheet-key { padding: 0 11px; } .head .sheet-key::after { left: 11px; right: 11px; }
+@media (max-width: 640px) { .head { gap: 4px 8px; } td:first-child { white-space: nowrap; } .head .back-to { padding-right: 10px; margin-right: 0; } }
 @media (max-width: 760px) { .entries { columns: 1; } }
+`;
+  // Dark glass (the owner, 6 December: "parchment is a trap … move fully into dark glass"; OR-7721, OR-7786): the
+  // game's dark table under the whole book, its words in the table's inks (Folio.table), its rules hairlines of light;
+  // the plates, printed for paper, turned to light lines on the dark (their full conversion is OR-7722's).
+  static readonly glass = `
+:root { color-scheme: dark; --paper: #101317; --paper-deep: #15191E; --ink: ${Folio.table.ivory};
+  --dim: ${Folio.table.dim}; --faint: #9C968C; --rule: rgba(236, 230, 217, .22); --hair: rgba(236, 230, 217, .11);
+  --sepia: ${Folio.table.accent}; --choice-ground: rgba(236, 230, 217, .05); --choice-edge: rgba(236, 230, 217, .18); }
+html, body { background: #0D1014; }
+body { color: var(--ink); background: linear-gradient(180deg, rgba(255, 255, 255, .025), rgba(255, 255, 255, 0) 40%),
+  #0D1014; color-scheme: dark; }
+.head .back-to { color: var(--ink); border-right-color: var(--rule); } .head .sheet-key { color: var(--dim); }
+.head .sheet-key:hover, .head .sheet-key:focus-visible, .head .sheet-key[aria-current] { color: var(--ink); }
+.head .sheet-key::after { background: var(--ink); }
+.leaf { border-top-color: var(--hair); scrollbar-color: var(--rule) transparent; }
+.card.big { background: rgba(236, 230, 217, .035); } .card.big:hover { background: rgba(236, 230, 217, .07); }
+.entry:target, tr:target td { background: rgba(236, 230, 217, .07); }
+.entry .painting, .entry .painting[src*="/plants/"], .entry .painting[data-ground="deep"] { mix-blend-mode: screen; }
+.entry .painting { filter: url(#plate-warm) invert(1); }
+.entry .painting[src*="/plants/"] { filter: url(#plate-cream) invert(1); }
+.entry .painting[data-ground="deep"] { filter: url(#plate-deep) invert(1); }
+img.mark, .card-emblem { filter: url(#emblem-ink) invert(1); }
 `;
   // The search: on a chapter page, entries and rows hide as you type; on the title page, every entry by its name.
   static readonly script = `

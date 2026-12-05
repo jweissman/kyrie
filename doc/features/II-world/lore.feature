@@ -161,3 +161,40 @@ Feature: Lore, history and the codex
     Status: open (7 Dec, register-1207)
     How: a census of entries without a page or flavour, held to fall
     When: M23, World
+
+  @OR-7782 @P2 @requirement
+  Scenario: holds as wonders only instruments, engines, phenomena and marked relics (OR-7782)
+    Spec: test/small/encyclopedia-kinds.test.ts
+    In: the encyclopedia files each thing by its kind
+    Test: holds as wonders only instruments, engines, phenomena and marked relics (OR-7782)
+    Status: closed (8 Dec, cyclo-1208): the wonders are the countries' (data/generation/scenes/wonders.json), each
+      filed by kind in data/rules/encyclopedia-kinds.json (9 instruments, 17 engines, 20 phenomena) and told as one
+      who meets it sees it; six relics by explicit mark; every other thing of power is treasure, with the arms.
+      Misfiled before 60 of 67 (every catalog magic item but the relics), after 0
+    Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md)
+    When: M22-beta, cyclo-1208
+
+  @OR-7794 @P2 @requirement
+  Scenario: Every creature told with a description of its own
+    Wanted: every creature in the encyclopedia told with a description and its looks, from what exists (the
+      catalog's flavour, Orsino, the bestiary handbook); where none exists, the gap filed by creature, never invented.
+      Now: the turret has none; four have under 120 characters
+    Status: open (8 Dec, split from OR-7787)
+    Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md)
+    When: M22-beta, cyclo-1208
+
+  @OR-7788 @P2 @requirement
+  Scenario: The encyclopedia ordered as three books
+    Wanted: the encyclopedia ordered as three tomes (a players', a bestiary, a keeper's: PHB, MM, DMG), at most nine
+      top kinds, a page for each entity with its flavour, not single entries in long chapters. A separate pass
+    Status: open (8 Dec)
+    Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md)
+    When: M22-beta, cyclo-1208
+
+  @OR-7789 @P3 @direction
+  Scenario: The encyclopedia goes deeper
+    Wanted: the encyclopedia goes deeper and presents its material more richly ("still pretty miserable"): more of
+      each thing's place in the world, its lore and its uses, not a statline
+    Status: open (8 Dec)
+    Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md)
+    When: M22-beta, cyclo-1208

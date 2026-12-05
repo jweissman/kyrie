@@ -5,6 +5,7 @@ import type { Handbooks } from './handbooks';
 import type { Book, Entry, Section, Status } from './model';
 import { EncyclopediaLore } from './encyclopedia-lore';
 import { EncyclopediaParts } from './encyclopedia-parts';
+import { EncyclopediaKinds } from './encyclopedia-kinds';
 import { Canon } from '../canon/canon';
 
 export interface Chapter { id: string; title: string; lede: string[]; sections: Section[] }
@@ -35,9 +36,11 @@ export class Encyclopedia {
     this.chapters = [
       // The four the encyclopedia opens on (the owner, 29 November: "Four big cards: wonders, ancestries, classes,
       // perks"; OR-2514), then the rest.
-      { id: 'wonders', title: 'Wonders', sections: EncyclopediaLore.wonders(handbooks.items), lede: [
-        'The things of power that are found in Imbar: rings and amulets, staves and blades, and the wands and scrolls '
-        + 'that are spent in the using. What each does, worn or wielded, and what it is worth to a dealer in rare things.'] },
+      // Wonders by kind, never by worth (the owner, 5 December; OR-7782): singular things pointing past the story.
+      { id: 'wonders', title: 'Wonders', sections: EncyclopediaKinds.wonders(handbooks.items), lede: [
+        'The singular things of Imbar, met once and never forgotten: instruments and engines the old makers left, '
+        + 'lights and weathers that keep to one place, and the few relics told of by name. What each looks like, and '
+        + 'what befalls whoever meets it.'] },
       { id: 'peoples', title: 'Ancestries', sections: Encyclopedia.take(phb, ['ancestries']), lede: [
         'Who lives in Imbar, and what each people is like to be born among: what they are good at, what they are slow '
         + 'to, and which lives they most often take up.'] },
@@ -54,9 +57,10 @@ export class Encyclopedia {
         'The spells learnt by study and the prayers granted by the gods, level by level, and the techniques of those '
         + 'who fight without them. Each says what it does when it is used.'] },
       { id: 'arms', title: 'Arms, gear and treasure', sections: [...Encyclopedia.take(phb, ['equipment']),
+        ...EncyclopediaKinds.treasure(handbooks.items),
         ...EncyclopediaLore.making(handbooks.vocabulary.fork(), handbooks.items)], lede: [
         'What can be carried, bought and sold: weapons and armour, the gear an expedition lives by, and the things '
-        + 'worth bringing back.'] },
+        + 'of power worth bringing back.'] },
       { id: 'creatures', title: 'Creatures', sections: mm.sections.filter(x => x.id !== 'plants'), lede: [
         'The beasts, monsters and strange folk of Imbar: what each is, how it fights, and what it is born with.'] },
       { id: 'plants', title: 'Plants', sections: mm.sections.filter(x => x.id === 'plants'), lede: [
@@ -77,10 +81,37 @@ export class Encyclopedia {
       { id: 'lands', title: 'Lands of rumour', sections: [Encyclopedia.lands(lands)], lede: [
         'Countries spoken of in the inns of Imbar, as the people who live near them tell it. What is true of them is '
         + 'for whoever goes.'] },
-    ].map(c => ({ ...c, sections: c.sections.flatMap(s => Encyclopedia.kept(s) ?? [])
+    ].map(c => ({ ...c, sections: c.sections.flatMap(s => Encyclopedia.kept(s) ?? []).map(s => Encyclopedia.filed(s))
       // Each section and entry named its category by the owner's emblems, the wonders worn grouped by kind (OR-7171).
       .map(s => EncyclopediaParts.named(s.id === 'wonders-kept' ? EncyclopediaParts.grouped(s) : s)) }))
       .filter(c => c.sections.length);
+    Encyclopedia.peoples(this.chapters);
+  }
+  // A section with its weapons as base weapons and their variants (OR-7783), all the way down.
+  private static filed(s: Section): Section {
+    const t = s.id === 'weapons' ? EncyclopediaKinds.weapons(s) : s;
+    return t.sections ? { ...t, sections: t.sections.map(x => this.filed(x)) } : t;
+  }
+  private static strip(s: Section, met: Entry[]): Section {
+    return { ...s, ...s.entries ? { entries: s.entries.filter(e =>
+      !EncyclopediaKinds.people(e) || !met.push(Encyclopedia.person(e))) } : {},
+    ...s.sections ? { sections: s.sections.map(x => this.strip(x, met)) } : {} };
+  }
+  // A creature that is a people, said as one (a people of the coast, not a beast).
+  private static person(e: Entry): Entry {
+    const people = EncyclopediaKinds.people(e)!.replaceAll('_', ' ');
+    return { ...e, category: 'ontology:life', kind: `a people, of the ${people}`,
+      ...e.facts ? { facts: e.facts.map(([k, v]) => k === 'Type' ? [k, `a people, of the ${people}`] : [k, v]) } : {} };
+  }
+  // The bestiary's peoples moved from the creatures to the ancestries (OR-7784), as met abroad.
+  private static peoples(chapters: Chapter[]) {
+    const creatures = chapters.find(c => c.id === 'creatures'), peoples = chapters.find(c => c.id === 'peoples');
+    if (!creatures || !peoples) { return; }
+    const met: Entry[] = [];
+    creatures.sections = creatures.sections.map(s => this.strip(s, met));
+    if (met.length) { peoples.sections.push({ id: 'peoples-met', title: 'Peoples met abroad', category: 'ontology:life',
+      intro: ['Folk who keep apart from the towns: no one is born among them who sets out, but they are met, and '
+        + 'they are people, not beasts.'], entries: met }); }
   }
   private static take(book: Book, ids: string[]): Section[] {
     return ids.flatMap(id => this.find(book.sections, id) ?? []);
@@ -95,11 +126,13 @@ export class Encyclopedia {
   }
   // How many of the catalog's kinds have each ability and trait.
   private static counted?: Map<string, number>;
+  private static kinds = 0;
   private static get shared(): Map<string, number> {
     if (this.counted) { return this.counted; }
     const counts = new Map<string, number>();
     this.counted = counts;
     for (const id of Canon.catalogued) {
+      this.kinds++;
       const s = Canon.creature(id);
       for (const ref of [...(s.abilities ?? []).map(a => `ability:${a}`), ...(s.traits ?? []).map(t => `trait:${t}`)]) {
         counts.set(ref, (counts.get(ref) ?? 0) + 1);
@@ -127,17 +160,29 @@ export class Encyclopedia {
   // An entry without the making of it: its notes (why it was adapted) are the handbooks'. A creature's is brief (the
   // owner, 6 November): what it does that is its own is told there, and what others do too (a bite, a fear, what the
   // dead are) is a link to where that is told once.
+  // Since the owner's browse of 5 December (OR-7785): a creature's abilities are told in its body, every one, but those
+  // nearly every kind has (flee, defend), which need not be said; its see-also keeps only what is not told.
   private static entry(e: Entry): Entry {
-    const rules = (e.rules ?? []).filter((_, i) => !e.rulesOf?.[i]
-      || (Encyclopedia.shared.get(e.rulesOf[i]!) ?? 0) < 2);
+    const told = (e.rulesOf ?? []).filter(r => r.startsWith('ability:'));
+    const rules = (e.rules ?? []).filter((_, i) => !e.rulesOf?.[i] || (e.rulesOf[i]!.startsWith('ability:')
+      ? !Encyclopedia.universal(e.rulesOf[i]!) : (Encyclopedia.shared.get(e.rulesOf[i]!) ?? 0) < 2));
+    const refs = e.refs?.filter(r => !told.includes(r));
     return { id: e.id, title: e.title, status: e.status, ...e.kind ? { kind: e.kind } : {},
       ...e.facts?.length ? { facts: e.facts } : {}, ...e.abilities ? { abilities: e.abilities } : {},
       ...rules.length ? { rules } : {},
-      ...e.text?.length ? { text: e.text.filter(p => !this.making.test(p)) } : {}, ...e.parts ? { parts: e.parts } : {},
-      ...e.refs ? { refs: e.refs } : {},
+      ...e.text?.length ? { text: Encyclopedia.unmade(e.text) } : {}, ...e.parts ? { parts: e.parts } : {},
+      ...refs?.length ? { refs } : {},
       ...e.painting ? { painting: e.painting } : {},
       ...e.levels ? { levels: e.levels } : {}, ...e.ways?.length ? { ways: e.ways } : {},
       ...e.figure ? { figure: e.figure } : {}, ...e.category ? { category: e.category } : {} };
+  }
+  // An action nearly every kind has (a third or more of the catalog's): flee, defend.
+  static universal(ref: string): boolean {
+    return (this.shared.get(ref) ?? 0) * 3 >= this.kinds;
+  }
+  // Paragraphs without the sentences that tell of the making of the game, never the whole paragraph lost for one.
+  private static unmade(text: string[]): string[] {
+    return text.map(p => p.split(/(?<=\.)\s+/).filter(x => !this.making.test(x)).join(' ')).filter(Boolean);
   }
   private static tongues(tongues: Tongue[]): Section {
     return { id: 'tongues-all', title: 'The tongues', entries: tongues.map(t => ({ id: `tongue:${t.id}`, title: t.name,

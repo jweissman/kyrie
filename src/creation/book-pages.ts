@@ -24,7 +24,7 @@ export class BookPages {
   // The four, in the owner's order, each by its words and what it is for; the callings' card opens their pages here.
   // Each by its part's drawn emblem (EncyclopediaParts: the ontology's wonder, life, calling and perk; OR-7171).
   private static readonly chapters: [string, string, string, string][] = [
-    ['wonders', 'Wonders', 'The things of power found in Imbar, worn and wielded, and the wands and scrolls spent in the using.',
+    ['wonders', 'Wonders', 'The singular things of Imbar: instruments, engines, strange lights and weathers, and relics.',
       'ontology:wonder'],
     ['peoples', 'Ancestries', 'Who lives in Imbar, and what each people is like to be born among.', 'ontology:life'],
     ['callings', 'Callings', 'What a person is trained to: each calling\'s statbox and levels, and who takes it up.',

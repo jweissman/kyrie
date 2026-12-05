@@ -1,0 +1,17 @@
+{
+ "about": "How the encyclopedia files what is not plain by its record (the owner's browse, 5 December; OR-7782 to OR-7784). A wonder is a singular thing pointing past the story: an instrument, an engine, a phenomenon, or a relic by explicit mark here; every other thing of power is treasure. The wonders are the countries' (data/generation/scenes/wonders.json), each by its kind. A creature of the bestiary that is a people is filed with the peoples, by the ancestry it is. Held by test/small/encyclopedia-kinds.test.ts.",
+ "wonders": {
+  "instrument": ["arcane_clock", "celestial_map", "celestial_observatory", "magical_sundial", "living_book",
+   "enchanted_mirror", "enchanted_flute", "arcane_lantern", "magical_lantern"],
+  "engine": ["floating_disk", "levitating_objects", "shifting_walls", "arcane_symbols", "glowing_runes",
+   "enchanted_tapestry", "living_mural", "enchanted_statues", "enchanted_statue_garden", "whispering_voices",
+   "singing_crystal", "celestial_fountain", "ethereal_fountain", "magical_fountain", "eternal_candle", "phantom_flame",
+   "glowing_crystals"],
+  "phenomenon": ["ancient_trees", "arcane_well", "celestial_glow", "color_shifts", "dancing_lights", "eerie_chimes",
+   "enchanted_aura", "enchanted_grove", "ethereal_music", "floating_lights", "glowing_pool", "illusory_visions",
+   "magical_weather", "mystical_fog", "oathstone_circle", "phantom_garden", "shimmering_veil", "spectral_figures",
+   "time_dilation", "unearthly_silence"]
+ },
+ "relics": ["tirions_fury", "sword_of_ages", "aeon_stone", "phoenix_talon", "staff_of_power", "aegis_of_eternity"],
+ "peoples": {"locatah": "fishfolk"}
+}
