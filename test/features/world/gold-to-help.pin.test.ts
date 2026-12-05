@@ -139,5 +139,24 @@ describe('World › One thread of gold to the help', () => {
       expect.stringMatching(/: Ask Thamior to join the company$/), 'the edge of the old woods: To the old ride',
       expect.stringMatching(/: Down to the stair under the fallen stones$/)]));
     expect(f.screen.place.id).toBe('region__s1_ud_adit_mouth');
+    // OR-7767: on by gold alone to the pump room. In the adit, the goblins there met unfought, the way on to the
+    // crossing behind its hidden switch had been nothing gold (the aim set aside for the keeper of the room the company
+    // stood in): the switch's safe handling is the step; and at the pump-room's door its quieting, never the risk.
+    const deep: string[] = [];
+    for (let acts = 0; acts < 30 && f.screen.place.id !== 'region__s1_ud_haulage_pump'; acts++) {
+      const rows = GoldFollower.rows(f), gilt = rows.filter(x => x.tone === 'gold');
+      const gold = gilt.find(x => x.row.command && !x.row.command.startsWith('focus:page'))?.row
+        ?? gilt.flatMap(x => x.row.children ?? []).find(k => k.command);
+      const leave = f.question?.talk ? rows.find(x => x.row.label === 'Take your leave')?.row : undefined;
+      const pick = gold ?? leave;
+      if (!pick?.command) { break; }
+      deep.push(pick.command);
+      await go(pick.command);
+    }
+    expect(deep.filter(x => x.startsWith('risk('))).toEqual([]);
+    expect(deep).toEqual(expect.arrayContaining([
+      expect.stringMatching(/^change_thing\(region__s1_ud_adit_crossing_snare/),
+      'go(region__s1_ud_adit_adit__s1_ud_adit_crossing,region__s1_ud_adit_crossing)']));
+    expect(f.screen.place.id).toBe('region__s1_ud_haulage_pump');
   }, 120000);
 });

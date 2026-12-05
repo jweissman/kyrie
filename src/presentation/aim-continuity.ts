@@ -98,7 +98,8 @@ export class AimContinuity {
     if (gold && back && AimLeading.lies(campaign, screen)) {
       return this.of(campaign, screen, { ...at, acts: acts.map(a => a === gold ? this.plain(a) : a) });
     }
-    const off = this.astray(campaign, screen, { lead, gold, back, eligible })
+    // Nor a risk taken at a snare (OR-7768: the pump-room's enchanted object, Orm going first, had been the step).
+    const off = /^risk\(/.test(gold?.command ?? '') || this.astray(campaign, screen, { lead, gold, back, eligible })
       || this.aside(campaign, screen, { lead, gold, back, eligible });
     if (gold && !off) { return { acts, continuance: { kind: 'step', witness: gold.choice } }; }
     if (gold) { return this.of(campaign, screen, { ...at, acts: acts.map(a => a === gold ? this.plain(a) : a) }); }
