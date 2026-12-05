@@ -218,32 +218,45 @@ export class CampaignTick {
     const awake = this.afresh ? undefined
       : RulePass.ahead(rules, again, { wakes, asleep, timed: this.timed.get(world.module) }, -1);
     if (!awake) { this.each(host, this.passed(rules, again), { happenings, began }); return; }
+    // fired: those that wrote this pass, each once; a write wakes any other, before it as after (OR-7793).
     let next = awake, last = -1;
+    const fired = new Set<number>();
     for (let i = next.shift(); ; i = next.shift()) {
-      if (this.oracle) { this.passedOver(rules, again, { wakes, asleep, world }, [last, i ?? rules.length]); }
+      if (this.oracle && (i ?? rules.length) > last) {
+        this.passedOver(rules, again, { wakes, asleep, world }, [last, i ?? rules.length]);
+      }
       if (i === undefined) { break; }
-      const rule = rules[last = i]!;
+      const rule = rules[i]!;
+      last = Math.max(last, i);
       if (wakes.sleeps(asleep, rule) && !this.due(rule, world)) { this.oracle?.(rule, world, 'asleep'); continue; }
       this.fire(host, rule, happenings, { began });
       if (host.world === world) { continue; }
+      fired.add(i);
       const was = { wakes, n: asleep.n };
       world = host.world; wakes = RuleWakes.of(world.module); asleep = wakes.asleep(world);
       next = wakes === was.wakes && asleep.fresh?.after === was.n && wakes.awake(asleep)
-        ? RulePass.woke(rules, again, next, { fresh: asleep.fresh.of, after: i })
-        : RulePass.ahead(rules, again, { wakes, asleep, timed: this.timed.get(world.module) }, i)
-          ?? RulePass.rest(rules, again, i);
+        ? RulePass.woke(rules, again, next, { fresh: asleep.fresh.of, after: i, fired })
+        : RulePass.ahead(rules, again, { wakes, asleep, timed: this.timed.get(world.module), fired }, i)
+          ?? RulePass.rest(rules, again, -1).filter(n => !fired.has(n));
     }
   }
   // Every rule of a pass asked as it comes (the oracle's afresh, or where the wakes cannot say what is awake).
   private static each(host: TickHost, passed: readonly WorldRule[], at: { happenings: Happening[]; began: World }) {
     let world = host.world, wakes = RuleWakes.of(world.module), asleep = wakes.asleep(world);
-    for (const rule of passed) {
-      if (!this.afresh && wakes.sleeps(asleep, rule) && !this.due(rule, world)) {
-        this.oracle?.(rule, world, 'asleep'); continue;
+    // Swept again while a sweep wrote, each rule writing once a pass: to the pass's fixed point (OR-7793).
+    const fired = new Set<WorldRule>();
+    for (let wrote = true; wrote;) {
+      wrote = false;
+      for (const rule of passed) {
+        if (fired.has(rule)) { continue; }
+        if (!this.afresh && wakes.sleeps(asleep, rule) && !this.due(rule, world)) {
+          this.oracle?.(rule, world, 'asleep'); continue;
+        }
+        this.fire(host, rule, at.happenings, { began: at.began });
+        if (host.world === world) { continue; }
+        fired.add(rule); wrote = true;
+        world = host.world; wakes = RuleWakes.of(world.module); asleep = wakes.asleep(world);
       }
-      this.fire(host, rule, at.happenings, { began: at.began });
-      if (host.world === world) { continue; }
-      world = host.world; wakes = RuleWakes.of(world.module); asleep = wakes.asleep(world);
     }
   }
   // Where the oracle watches: the rules of the pass between two asked, told to it as passed over.
