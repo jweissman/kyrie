@@ -160,3 +160,11 @@ Feature: Perks that make possible what was impossible
     How: a direction; first a derivation (the pair from the persona's facts, as world facts, read like any measure),
       then what unlocks it, then one arc and its perks proved in the reference game before any other
     When: after the persona's wiring (persona2-1204) and OR-7420, Game and World
+
+  @OR-7738 @P2 @requirement
+  Scenario: Perks and feats migrated, with SRD closure or its blockers named
+    Wanted: "Where are the perks?" A whole set of perks and feats modelled and migrated, closing an SRD migration around
+      them or naming its blockers | the owner, 5 December
+    Status: open (7 Dec, register-1207)
+    How: an audit first (beside OR-6097), then a migration by proof slices
+    When: M22-beta, Game

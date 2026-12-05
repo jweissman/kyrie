@@ -235,3 +235,20 @@ Feature: Companions and hirelings
     Status: open (5 Dec)
     How: acceptance: a script's `{{Sidekick.name}}` reads as the sidekick's name on the page
     When: M22-beta, Instruments
+
+  @OR-7752 @P2 @requirement
+  Scenario: A companion introduced, and won by a contest, not bought
+    Wanted: A companion is introduced before being met in play, and recruiting is contested (a long press overcoming
+      their resistance or will), not a purchase; their abilities shown by the sheet, not dumped as prose | the owner's
+      terminal play and the contested addendum, 6 December (Carric Liadon's 6-coin hire)
+    Status: open (7 Dec, register-1207)
+    How: the oubliette's Wenna first
+    When: M22-beta, Game
+
+  @OR-7760 @P3 @requirement
+  Scenario: A companion sworn to is won in one resolution
+    Wanted: Wenna sworn to is still won first and asked after, since a check and an enlistment are two resolutions | the
+      oubliette's gap analysis (pit-1206)
+    Status: open (7 Dec, register-1207)
+    How: with OR-7752
+    When: M22-beta, Game

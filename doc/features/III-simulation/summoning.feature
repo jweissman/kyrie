@@ -8,3 +8,12 @@ Feature: Summoned and planar comers who keep who and whence they are
     Spec: test/summoning.test.ts
     In: summoning
     Test: calls vermin that fight for their summoner, as many as the dice say
+
+  @OR-7757 @P2 @requirement
+  Scenario: Vermin as a batch from the terrain
+    Wanted: Summon Vermin draws from a fixed list (rat, spider, centipede); wanted, a vermin batch (rats, spiders,
+      beetles) drawn by terrain and family, and abilities centred on it | the owner's addendum, 6 December; the
+      oubliette's gap analysis
+    Status: open (7 Dec, register-1207)
+    How: a Deem table by terrain
+    When: M22-beta, World

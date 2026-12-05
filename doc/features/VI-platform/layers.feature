@@ -646,7 +646,13 @@ Feature: Architecture and layers
     Wanted: The player layer (session, ui, presentation, narrative) out of the runtime's cycle, and then ui and
       presentation no longer reaching each other, so that the folders' cycle edges fall from 356 toward 181 | OR-7212's
       remainder, measured 2 Dec (scripts/cycles.ts with edges dropped by hand)
-    Status: open (2 Dec): step (1) done, src/world/drawn-world.ts moved to src/composition (a client by
+    Spec: test/small/cycles.test.ts
+    In: the folders' cycles
+    Test: gain no import within a cycle
+    Status: closed (7 Dec, register-1207): the folders' cycle edges 28 (scripts/cycles.ts), past the 181 the row
+      aimed at, held by the cycles spec's baseline; the player out of the runtime's cycle (356 → 228) and ui and
+      presentation apart (the knot, 6176cba6b, 228 → 28) · before: open (2 Dec): step (1) done,
+      src/world/drawn-world.ts moved to src/composition (a client by
       scripts/layers.ts), 356 → 228. Step (2) is not a move: the 19 ui modules presentation imports reach 76 ui files
       (7,890 lines, the screen model among them), and those import presentation 32 times (screen-model 13 of them,
       withheld 3, choice-list, ability-rows, itinerary, promotion 2 each). It wants a design: which of the screen
@@ -662,3 +668,11 @@ Feature: Architecture and layers
       presentation's readers moved up into ui) takes 229 → 181; breaking ui → presentation instead takes 229 → 194.
       The rest (181) is the runtime's own: src ↔ canon ↔ world ↔ campaign ↔ paintings, canon behind the Ontology next
     When: the platform's cycles, filed 2 Dec
+
+  @OR-7747 @P3 @requirement
+  Scenario: The source root a Kyrie.ts and folders; specs beside their adventures
+    Wanted: The src root holds Kyrie.ts and folders only, the kernel boundary visible; tests organised by feature and
+      adventure, an adventure's specs with it, pure Kyr specs in kyr-lang | the owner, 2 and 3 December
+    Status: open (7 Dec, register-1207)
+    How: kyr-lang's pure specs moved (kyrtests-1203); the root and the adventures remain
+    When: M23, Instruments

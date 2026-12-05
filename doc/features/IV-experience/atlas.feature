@@ -200,3 +200,11 @@ Feature: The Atlas: marks and their witnesses
       world gives it | the meter-1201 builder, 1 December (scripts/quantity/days.ts)
     Status: open (1 Dec)
     When: M22-beta, World
+
+  @OR-7746 @P3 @direction
+  Scenario: The adversarial dreamer: the opposite of what the player seeks
+    Wanted: Read the player's behaviour by Atlas colour as the run unfolds (drawn to, avoided), then offer the opposite,
+      with spaced repetition of the familiar | the owner, 2 December
+    Status: open (7 Dec, register-1207)
+    How: after OR-7730's census
+    When: M23, Game

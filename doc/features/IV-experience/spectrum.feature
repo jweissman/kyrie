@@ -769,3 +769,13 @@ Feature: The Spectrum: the player descaled, a rendering option
     Status: open (2 Dec)
     How: after OR-7207 finds treatments worth keeping
     When: the grammar of the interface, filed 2 Dec
+
+  @OR-7707 @P2 @requirement
+  Scenario: The renderer a quality of the world, and the world the one choice
+    Wanted: The renderer belongs to the world (Westernesse the mono page, Tethys the Spectrum, Cosmopolite the
+      text-focused player); the player's one choice is the world to be part of. URL keys (?world, ?stock, ?renderer and
+      the rest) are test hooks, documented as such, never player options or feature flags | the owner, 6 December ("be
+      opinionated; avoid options")
+    Status: open (7 Dec, register-1207)
+    How: an audit of the page's URL keys, each documented as a test hook, and the renderer read from the world
+    When: M22-beta, Game

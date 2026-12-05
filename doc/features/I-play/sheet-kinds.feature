@@ -104,3 +104,20 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
     How: a direction; the engine's sheet model gains the line (CharacterSheets), the page draws it in the head band
       under the name; contact sheets at 1280 and 390
     When: after persona2-1204 lands, Game
+
+  @OR-7717 @P2 @direction
+  Scenario: A constellation glyph and a mini character card
+    Wanted: Glyphs for the constellations (points of connected light), so a character's typed values show as a set: the
+      calling's hand-drawn icon, the constellation's glyph, the ancestry's glyph and emblem; drawn as a mini character
+      card | the owner, 6 December
+    Status: open (7 Dec, register-1207)
+    How: with the encyclopedia's work; held for the next sprint
+    When: M23, Game
+
+  @OR-7745 @P2 @direction
+  Scenario: One ontology on the sheet: skills, perks, abilities, legends and senses
+    Wanted: Skills as ratings; perks as small distinctions, mostly not stat boosts; abilities and spells usable outside
+      combat; legends from achievements; senses on the sheet and in the top rail | the owner, 2 December
+    Status: open (7 Dec, register-1207)
+    How: a design note first, against scripts/sheet-census.ts
+    When: M23, Game

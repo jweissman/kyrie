@@ -46,3 +46,13 @@ Feature: Paintings by terrain, subject, season, weather and light
     How: the material an engine hint for the whole page (AGENTS: themes are set globally); a material check spec at
       1280 and 390
     When: the grammar of the interface, filed 2 Dec
+
+  @OR-7721 @P2 @direction
+  Scenario: Dark glass for Westernesse: the backstage, Options and the encyclopedia
+    Wanted: "We should consider the parchment a trap ... move fully into dark glass and absorb whatever visual
+      consequences that has for the encyclopedia." The backstage, Options and the encyclopedia in the app's dark glass;
+      parchment only as another world's theme. Supersedes OR-7203's parchment where the encyclopedia surfaces, and the
+      AGENTS.md folio once the owner confirms it | the owner, 6 December (asks/2026-12-06-dark-glass.md)
+    Status: open (7 Dec, register-1207)
+    How: contact sheets at 1280 and 390 of every backstage page, the contrast ratchet held
+    When: M22-beta, Game

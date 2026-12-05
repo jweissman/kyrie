@@ -11,5 +11,5 @@ red belongs to the Atlas indicator alone (an oxblood for errors only if one is n
 - The wait line is painted in the dim ink, so a host that tints standard error no longer shows it red.
 - "Following: …" is bold ivory, not gold: words never take a hue.
 
-**Rows:** to be filed by the register builder (the terminal's colour grammar, held by a spec over every hue the
-terminal paints).
+**Rows:** OR-7703 (the terminal's colour grammar held by a spec). The restated aim of the owner's terminal play
+is OR-7761 (2026-12-06-terminal-play.md).

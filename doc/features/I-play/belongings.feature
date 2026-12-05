@@ -433,3 +433,12 @@ Feature: Belongings with a history
     Status: open (30 Nov)
     How: the rule held idle on the card's holding (RuleTimers or the rule's own condition)
     When: M22-beta, Instruments
+
+  @OR-7756 @P2 @requirement
+  Scenario: A prisoner's gear taken honestly, and a made life's torch
+    Wanted: A creation-made life carries a torch, so lighting it competes with the authored flint; the gear is taken
+      from a prisoner only by a world change (OpeningHeld on pit-1206), wanted general | the oubliette's gap analysis
+      (pit-1206)
+    Status: open (7 Dec, register-1207)
+    How: a spec over an opening that holds the gear
+    When: M22-beta, Game

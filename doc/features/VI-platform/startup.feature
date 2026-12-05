@@ -399,3 +399,21 @@ Feature: Start-up and loading
     Status: open (4 Dec)
     How: through Amounts.parse; acceptance: the start's Deem.parse under 5 ms in deem-share.ts
     When: M22-beta, Instruments
+
+  @OR-7711 @P1 @requirement
+  Scenario: The start's time broken down beside its headline
+    Wanted: The start reads 5.4 s to the first frame against a 1 s target; its breakdown (worker, world read, install,
+      first question, first paint) is reported beside the headline, with staged targets (an acknowledgement under 100
+      ms, the first question under 500 ms) | the sprint's intake, 6 December; the external recommendation report the
+      lead took the same day
+    Status: open (7 Dec, register-1207)
+    How: the quality gate's start line reports its stages, each a ratchet
+    When: M22-beta, Instruments
+
+  @OR-7712 @P1 @requirement
+  Scenario: A prepared snapshot taken at Play
+    Wanted: Play starts from a prepared snapshot of the world, so that the first frame comes near its 1 s target | the
+      sprint's intake, 6 December
+    Status: open (7 Dec, register-1207)
+    How: after OR-7711's breakdown names the stage to cut; blocked by OR-7711
+    When: M22-beta, Instruments

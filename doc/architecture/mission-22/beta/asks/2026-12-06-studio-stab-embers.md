@@ -9,4 +9,4 @@
 - The embers should cleanly become stars or dust for the sky instrument, tilting all to blue, then become embers again
   on the next page or instrument.
 
-**Rows:** to be filed (a wanted scenario under the title and opening pages, and one under the sky instrument).
+**Rows:** OR-7765 (the stab and the title one field of embers), OR-7766 (the embers become the sky's stars).

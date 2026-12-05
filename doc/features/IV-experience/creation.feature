@@ -491,3 +491,20 @@ Feature: Character creation
     How: a direction; the Gladiator first, after the encounter laboratory (the owner's order: content first);
       acceptance per start: a fragment where its constraint refuses an act and its way out lifts it
     When: M23, Game
+
+  @OR-7708 @P2 @requirement
+  Scenario: The callings' names fade in beneath their emblems, with no harsh black on parchment
+    Wanted: On creation's callings, each name fades in slowly beneath its emblem, if at all; no harsh black lies
+      directly on the parchment: the ink matches the emblem's shade, and the emblem may be darkened | the owner, 6
+      December
+    Status: open (7 Dec, register-1207)
+    How: a contact sheet of the calling page at 1280 and 390, its contrast held by the ratchet
+    When: M22-beta, Game
+
+  @OR-7766 @P2 @direction
+  Scenario: The embers become the sky's stars, and embers again
+    Wanted: On the sky instrument the embers cleanly become stars or dust, tilting all to blue, then become embers again
+      on the next page or instrument | the owner, 6 December (asks/2026-12-06-studio-stab-embers.md)
+    Status: open (7 Dec, register-1207)
+    How: after the sky's centring (5ff14316d)
+    When: M22-beta, Game

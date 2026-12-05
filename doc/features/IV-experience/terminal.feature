@@ -102,3 +102,13 @@ Feature: Playing in the terminal
     Spec: test/features/interface/terminal-draws-the-question.pin.test.ts
     In: the page and the terminal draw one question
     Test: in a talk, each thing to say the same command and the same mark
+
+  @OR-7703 @P2 @requirement
+  Scenario: The terminal's colour grammar held by a spec over every hue it paints
+    Wanted: The terminal paints a hue only on an Atlas indicator: its words in neutral inks, focus by ink and weight, no
+      red wait line and no gold "Following", held by a spec that collects every colour the terminal writes over a walk
+      and refuses any off an indicator (an oxblood for an error only where one is needed) | the owner, 6 December
+      (asks/2026-12-06-terminal-arrow.md); the fix landed as term-1206
+    Status: open (7 Dec, register-1207)
+    How: a spec over a seeded terminal walk, its ANSI colour codes read against the indicator's rows
+    When: M22-beta, Game

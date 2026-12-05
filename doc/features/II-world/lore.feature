@@ -134,3 +134,30 @@ Feature: Lore, history and the codex
     How: the note keyed to the engine's attended object, not to hover; a browser spec through pointer-leave,
       animation end and recomposition
     When: the grammar of the interface, filed 2 Dec
+
+  @OR-7716 @P2 @requirement
+  Scenario: The encyclopedia as three tomes over at most nine kinds
+    Wanted: The encyclopedia is three tomes (the Game Manual; the Menagerie of creatures and ancestries; the Design
+      Manual, the lore bible and the planes), its rail at most nine top kinds, each able to appear in each tome; the
+      tomes differ by depth and kind of knowledge | the owner, 4 and 5 December
+    Status: open (7 Dec, register-1207)
+    How: the contents' kinds counted by a spec, nine or fewer
+    When: M23, Game
+
+  @OR-7718 @P3 @direction
+  Scenario: One query layer over the known
+    Wanted: A query layer over the company's known facts, perhaps an existing layer (the command script with Mercy)
+      rather than a new language, and around it the encyclopedia, every detail not in the narration, the cards and hover
+      details | the owner, 6 December
+    Status: open (7 Dec, register-1207)
+    How: a design note first; held for the next sprint
+    When: M23, Instruments
+
+  @OR-7719 @P2 @requirement
+  Scenario: A page for every entry, with its flavour, organised by kind
+    Wanted: Every entity has a page of its own: "if worth a custom emblem, worth a few lines of description and flavor
+      text"; the entries organised (plants within Life, their life cycle, agriculture, commerce and alchemy), not lists
+      | the owner, 5 December
+    Status: open (7 Dec, register-1207)
+    How: a census of entries without a page or flavour, held to fall
+    When: M23, World

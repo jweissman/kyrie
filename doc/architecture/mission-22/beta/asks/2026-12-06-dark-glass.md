@@ -12,4 +12,5 @@ as its own theme (perhaps Cosmopolite's). This ask settles it: dark glass for We
 **Supersedes:** the backstage as "one folio, a parchment page framed on the dark table" (AGENTS.md, Design), once the
 owner confirms the AGENTS.md change.
 
-**Rows:** to be filed (the backstage, Options and the encyclopedia in dark glass; the plates' 1–2 bit conversion).
+**Rows:** OR-7721 (the backstage, Options and the encyclopedia in dark glass), OR-7722 (the plates converted
+for a dark page).

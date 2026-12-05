@@ -131,3 +131,21 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
     Status: open (4 Dec)
     How: a direction; with the standings' points pages (owner-entrypoints-1202) and the wealth chart (OR-7451)
     When: M23, Game
+
+  @OR-7725 @P2 @direction
+  Scenario: An aristocrat founds a house, placed in a high city
+    Wanted: An aristocrat founds a house, choosing its elements (insignia, animal sign); it is placed in the world as an
+      institution in a high city, so it exists, and countrymen know the character by it | the owner, 6 December
+    Status: open (7 Dec, register-1207)
+    How: held for the next sprint
+    When: M23, World
+
+  @OR-7726 @P2 @direction
+  Scenario: A king chooses a house and the character of the realm
+    Wanted: Kings choose from a few predefined houses and the character of their realm, as scenarios: (a) poor but
+      exuberant, young and lively; (b) great and populous, on the verge of seven catastrophes, its council deaf to the
+      lich; (c) a desert kingdom of nomads where only the capital stays put; (d) a scholastic kingdom whose towers
+      squabble as the warlord approaches. The arc: unite city and region, unseat the dark lord | the owner, 6 December
+    Status: open (7 Dec, register-1207)
+    How: held for the next sprint; beside OR-7490 and OR-7516
+    When: M23, World

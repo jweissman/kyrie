@@ -87,3 +87,12 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
     How: townsperson's fields folded into persona, the first town's three drawn on it under their keys; acceptance:
       the workbench samples a whole person, the first town's people reading as before
     When: M22-beta, World
+
+  @OR-7727 @P2 @requirement
+  Scenario: Status colours how people respond
+    Wanted: A table of temperaments by statuses for baseline moods, and of intent categories by statuses for
+      responsiveness: politesse for nobles, camaraderie among middlings, spite toward those below unless curdled into
+      noble magnanimity, so that many builds meet a sensible response | the owner, 6 December
+    Status: open (7 Dec, register-1207)
+    How: two Deem tables read by the persona's response; held for the next sprint
+    When: M23, World

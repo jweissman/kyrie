@@ -78,3 +78,12 @@ Feature: Looking, searching and reading a place
     Status: open (26 Nov)
     How: a direction, with the wonders' instruments (OR-1139) and books as perception instruments
     When: M22-beta, Game
+
+  @OR-7709 @P2 @requirement
+  Scenario: A thing in a place explained where the engine knows it
+    Wanted: A thing drawn in a place says its use and its owner where the engine knows them ("scythe: used for farming",
+      Arranis's own or the house's), without meters, unless perception forbids it (dark, no darkvision) | the owner, 6
+      December (the scythe in Arranis's house)
+    Status: open (7 Dec, register-1207)
+    How: a spec over the reference town's things, each with its known use told
+    When: M22-beta, Game

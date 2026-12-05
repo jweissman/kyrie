@@ -58,3 +58,15 @@ Feature: Lodging and rest
       Active Pressure: "Downtime that actually means something"
     Note: the inn's night is met; downtime's choices are this row
     When: M22-beta, feature map
+
+  @OR-7713 @P1 @direction
+  Scenario: The found-family loop: a home, a companion, an adventure, a return
+    Wanted: "I want to find some friends, have somewhere to live, go on an exciting adventure with them, come home, and
+      want to do it again." A home of the protagonist's own (belonging and real control, not a hostel) where companions
+      gather and discoveries accumulate; the eight steps (a home found, a compelling companion, a clear adventure, its
+      place found and entered, a fight, something significant found, home again with a meaningful consequence,
+      anticipation for the next) played as real engine play | the owner, an earlier directive resurfaced 6 December
+      (doc/design/teleplays/, the found family)
+    Status: open (7 Dec, register-1207)
+    How: after the contested opening releases into it; one home in the reference game first
+    When: M22-beta, Game

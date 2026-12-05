@@ -224,3 +224,50 @@ Feature: Openings
     Status: open (4 Dec)
     How: a direction; first proved as one opening of the reference game, the safehouse a place the world keeps
     When: M23, Game and World
+
+  @OR-7729 @P2 @requirement
+  Scenario: Captain Morrow a warrior again in the oubliette
+    Wanted: Morrow was reduced to a first-level commoner so that the forecast would lead the fight; restore him to a
+      warrior once Wenna and Aled join the gold chain (OR-7728), so that the untied knots make him beatable | the lead,
+      6 December (doc/design/teleplays/oubliette.md, landing as pit-1206)
+    Status: open (7 Dec, register-1207)
+    How: blocked by OR-7728
+    When: M22-beta, Game
+
+  @OR-7763 @P2 @requirement
+  Scenario: The forecast's caution before the oubliette's yard
+    Wanted: Before the yard's fight the forecast cautions as the fight truly stands: a warrior Morrow with the knots
+      tied against the company reads grave and asks before it is joined, the knots untied read kinder | the lead, 6
+      December (pit-1206)
+    Status: open (7 Dec, register-1207)
+    How: a spec over both teleplays' forecasts; after OR-7729
+    When: M22-beta, Game
+
+  @OR-7744 @P1 @requirement
+  Scenario: The screens to each first milestone counted
+    Wanted: Within 2 screens an Atlas indicator; within 3 something valuable costing a point; within 5 combat or a deep
+      conversation; within 10 a situation turned against the character; within 20 open-ended exploration | the owner, 2
+      December (the pacing targets)
+    Status: open (7 Dec, register-1207)
+    How: a walk counting screens to each milestone, per standing
+    When: M22-beta, Game
+
+  @OR-7750 @P1 @direction
+  Scenario: The opening contested: an inciting event within two minutes
+    Wanted: "Give them an adventure first. Give them the world afterward." A strong contested premise; the inciting
+      event within 2 minutes and fewer than 5 meaningful clicks; light the first act, a contested companion the second,
+      a fight the third; the adversary a set of knots whose untying transforms the culminating fight; then release into
+      the world; openings drawn across a range, constrained to expansive | the owner, 6 December
+      (doc/design/direction-2026-12-06-contested.md, contest-1206)
+    Status: open (7 Dec, register-1207)
+    How: the oubliette first (contest-1206, pit-1206), played cold; then further openings
+    When: M22-beta, Game
+
+  @OR-7759 @P2 @requirement
+  Scenario: The oubliette's knots connected and its toll-silver used
+    Wanted: No violet means; the toll-silver Morrow asks for is never found or used; the knots do not interconnect (the
+      miller does not tell of the bell-rope before it is cut); the fight's lines are the engine's, flat against the pulp
+      above them | the oubliette's gap analysis (pit-1206)
+    Status: open (7 Dec, register-1207)
+    How: the teleplays played again
+    When: M22-beta, World

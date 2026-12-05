@@ -52,3 +52,12 @@ Feature: Saving and loading
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was MT-27
       (doc/architecture/register-archive.md)
     When: re-heard, 29 Nov
+
+  @OR-7740 @P3 @direction
+  Scenario: A play server and character accounts, after beta
+    Wanted: A play server once performance and memory are under control (it would trim the start and permit character
+      accounts); productization (free to play, gems for cosmetics) hypothetical, wanting a services layer | the owner, 4
+      December: held for M25 or later
+    Status: open (7 Dec, register-1207)
+    How: held
+    When: M25

@@ -40,3 +40,13 @@ Feature: Voices and dialogue
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was PP-05
       (doc/architecture/register-archive.md)
     When: re-heard, 29 Nov
+
+  @OR-7724 @P3 @direction
+  Scenario: Westernesse Radio: a cold run read as a script, then heard
+    Wanted: A desk-check of the literary substance: a real cold run in three versions (the full transcript; dialogue
+      only with minimal events; a dramatic script with inferred scenes, no invented dialogue, any connective narrator
+      marked); later, text-to-speech radio, then a /tv route with portraits, fades and musical stabs | the owner, an
+      earlier ask resurfaced 6 December
+    Status: open (7 Dec, register-1207)
+    How: the teleplay tool (scripts/teleplay.ts, on contest-1206) first
+    When: M23, World

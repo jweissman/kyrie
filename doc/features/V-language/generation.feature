@@ -598,3 +598,30 @@ Feature: Generation and tables
     Status: open (4 Dec)
     How: a chain trained on townsfolkName's 467 by people, drawn under the creature's key
     When: M22-beta, World
+
+  @OR-7704 @P1 @requirement
+  Scenario: The world, the region and the first town named in plain Common
+    Wanted: The names a new life meets first (the world, its region, the first town, the first dungeon) are plain
+      Common: words a reader understands, drawn from the languages module's concept dictionary by round trip; further
+      places and people of another ancestry are named in their own fashion | the owner, 6 December ("why are names still
+      in fantasy languages?"); 4 December, the names through languages
+    Status: open (7 Dec, register-1207)
+    How: the first frame's names read against the Common dictionary on the reference seeds, held by a spec
+    When: M22-beta, World
+
+  @OR-7705 @P2 @requirement
+  Scenario: A generic place given a name of its own
+    Wanted: A place a life goes to has a name, never only a kind ("the edge of the old woods"): in a large generated
+      world places deserve names, drawn by the same namer as the towns | the owner, 6 December
+    Status: open (7 Dec, register-1207)
+    How: a census of the reference loop's places told by a kind alone, held at zero
+    When: M22-beta, World
+
+  @OR-7741 @P2 @requirement
+  Scenario: Names made structured, tested for their sound, and the world warmed
+    Wanted: Every corpus fed to the Markov chain validated as made by the languages module; important roots passed into
+      it; phonaesthetic tests that the chain makes interesting forms; names made at assembly structured as concept parts
+      with their translations; a warming flow adding many named people to the world | the owner, 4 December
+    Status: open (7 Dec, register-1207)
+    How: beside OR-7480
+    When: M22-beta, World

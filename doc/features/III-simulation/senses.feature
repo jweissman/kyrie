@@ -11,3 +11,11 @@ Feature: Senses with their reach, keenness and limits
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was AP-12
       (doc/architecture/register-archive.md)
     When: re-heard, 29 Nov
+
+  @OR-7755 @P2 @requirement
+  Scenario: Light in degrees: pitch dark, partial, secondary and daylight
+    Wanted: Light is one bit (benighted); partial and secondary light exist only in prose. The degrees modelled, each
+      with its effects on a company | the oubliette's gap analysis (pit-1206), the owner's addendum of 6 December
+    Status: open (7 Dec, register-1207)
+    How: a fragment spec
+    When: M22-beta, Game

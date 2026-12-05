@@ -923,3 +923,12 @@ Feature: Authoring forms and their lint
     How: a phrase's holes typed by what they bind to on the symbol table, the reading the one whose holes bind; the
       collisions' ratchet then falls to none
     When: the language lane, filed 4 Dec
+
+  @OR-7743 @P2 @requirement
+  Scenario: A scene's line that makes treasure: Make loot at here
+    Wanted: "There is treasure here" in a scene script lowers to Kyr `Make loot at here`, its template's inputs from the
+      place, the draw keyed by the scene and line id, the items written to the world; the lint lists the narration lines
+      that carried an effect (the lead's OR-7348, never filed) | the owner, 3 December
+    Status: open (7 Dec, register-1207)
+    How: with the Deem mission; held
+    When: M23, Instruments

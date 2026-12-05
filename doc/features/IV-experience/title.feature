@@ -425,3 +425,12 @@ Feature: The title and Play
     How: drop it from the game's page in the browser (the terminal keeps its own way out); the closed page with it if
       nothing else leads there; test/features/interface/way-out.pin holds the page's rows
     When: M22-beta, Game
+
+  @OR-7765 @P2 @direction
+  Scenario: The studio stab and the title one continuous field of embers
+    Wanted: The studio stab and the title continuous, the embers begun on the stab and kept; a tiny first stab as the
+      studio's identity (a player's default "made with <3 in kyrie"); a tiny wizard icon replays the stab; the embers
+      intensified, transformed and varied | the owner, 6 December (asks/2026-12-06-studio-stab-embers.md)
+    Status: open (7 Dec, register-1207)
+    How: a contact sheet of the stab into the title
+    When: M22-beta, Game

@@ -100,3 +100,11 @@ Feature: Towns and their frames
       "A book that changes its reader"), madness as an affliction (III afflictions); the arcana's images
       (data/rules/arcana.kyr) for what they depict; then an afoot.kyrt group `madbooks`, with a fragment spec
     When: M22-beta, World
+
+  @OR-7706 @P2 @direction
+  Scenario: A very small first settlement
+    Wanted: The first settlement after the opening is very small: a hamlet, a fishing village or a nomad encampment,
+      perhaps mobile by territory; the design tables revisited for it | the owner, 6 December
+    Status: open (7 Dec, register-1207)
+    How: one archetype first, beside the first-town archetypes (OR-7590)
+    When: M23, World

@@ -16,3 +16,11 @@ Feature: Officials, rivals, criminals and ordinary folk each with their own ends
       for them does not), a bounty as a world fact (wanted, its price, who pays), and the region's city having a
       council; then an afoot.kyrt group `hunter` and `councillor`, with a fragment spec
     When: M22-beta, World
+
+  @OR-7742 @P3 @requirement
+  Scenario: A guard bitten by a werewolf, two days before the full moon
+    Wanted: A guard swears a werewolf bit him; the full moon is in two days; he is a known liar (the owner's third
+      encounter for a city) | the owner, 4 December (the six city encounters; the others are OR-7520 to OR-7524)
+    Status: open (7 Dec, register-1207)
+    How: a situation drawn in a town
+    When: M23, World

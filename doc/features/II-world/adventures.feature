@@ -1108,3 +1108,11 @@ Feature: Adventures and their endings
       defects
     When: M22-beta, Instruments
 
+  @OR-7751 @P2 @direction
+  Scenario: A repertoire of episodic procedurals
+    Wanted: Treasure hunts, imperilled villages, haunted houses, tournaments, mysteries, intrigues, expeditions, sieges
+      and wonders, each written backwards from a teleplay; direct, extravagant exposition through speech welcome | the
+      owner, 6 December
+    Status: open (7 Dec, register-1207)
+    How: after the contested opening
+    When: M23, World

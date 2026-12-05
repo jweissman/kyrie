@@ -87,3 +87,11 @@ Feature: Interlocutors who ask, test and teach
     Status: open (26 Nov)
     How: a question of the rules' fidelity, for a proof slice
     When: M22-beta, rules
+
+  @OR-7714 @P2 @requirement
+  Scenario: An exhausted conversation renews after half a cycle
+    Wanted: People need new things to tell: a conversation spent renews after half a cycle (a return from the dungeon or
+      from afar, day to night), from the world's changes since | the owner, 6 December
+    Status: open (7 Dec, register-1207)
+    How: a spec: a person spent, a return made, a new topic offered from a fact of the return
+    When: M22-beta, Game

@@ -316,3 +316,12 @@ Feature: Paintings and portraits
     How: a previewer page and a handful of treatments, judged on contact sheets; then their places (title,
       exploration, combat, sleep, planes, magic, weather, wonders, transitions)
     When: the grammar of the interface, filed 2 Dec
+
+  @OR-7722 @P2 @requirement
+  Scenario: The encyclopedia's plates converted for a dark page
+    Wanted: The encyclopedia's images are down-converted to 1 or 2 bits, which suits a light page; on dark glass they
+      want their ground keyed out and their ink lightened, beside OR-7510 | the owner, 6 December
+      (asks/2026-12-06-dark-glass.md)
+    Status: open (7 Dec, register-1207)
+    How: a sample keyed first, judged on a contact sheet
+    When: M22-beta, Game

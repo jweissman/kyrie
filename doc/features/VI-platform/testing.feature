@@ -463,3 +463,53 @@ Feature: Testing instruments
     How: acceptance: scripts/health/page.ts's columns rescored so; the first fifteen minutes' gamebreakers counted
       by the golden walk and the cold-play rubric, held only to fall
     When: M22-beta, Instruments
+
+  @OR-7710 @P2 @requirement
+  Scenario: Desktop contact sheets of the core pages
+    Wanted: The contact sheets take desktop shots of the core pages: the title, creation, the resting scene, a fight, a
+      conversation, the world map and the character sheet | the owner, 6 December
+    Status: open (7 Dec, register-1207)
+    How: scripts/contact-sheet gains the seven pages at a desktop size
+    When: M22-beta, Instruments
+
+  @OR-7730 @P2 @requirement
+  Scenario: Colour-craving and colour-averse walkers, and a census of their games
+    Wanted: Bots between walkers and frontier models: walkers that crave or avoid an Atlas colour, with a census of the
+      distance between their games (places, fights, endings), so that variety is measured by play | the owner, 6
+      December
+    Status: open (7 Dec, register-1207)
+    How: five craving walkers and five averse on the reference seeds; the census in the world gate
+    When: M22-beta, Instruments
+
+  @OR-7731 @P2 @direction
+  Scenario: A system-one player: a small model on the headless runner
+    Wanted: A cheap player driven by a small model, reading the engine's question on the headless runner and choosing by
+      it | the owner, 6 December
+    Status: open (7 Dec, register-1207)
+    How: on the play log (OR-7733)
+    When: M23, Instruments
+
+  @OR-7732 @P2 @direction
+  Scenario: A cheap bot rescues the princess and slays a dragon in 200 steps
+    Wanted: The target: a cheap bot rescues the princess and slays a dragon within 200 steps, with many outcomes at that
+      scale | the owner, 6 December
+    Status: open (7 Dec, register-1207)
+    How: a fixture world first; then the reference game
+    When: M23, Instruments
+
+  @OR-7733 @P2 @requirement
+  Scenario: A durable play log, one line per decision
+    Wanted: Play kept as training data: one JSON line per decision, keyed by engine ids (the run, the character's brief,
+      the scene's rows with their ids, labels, Atlas tone and promotion, the choice, the world's change) | the owner, 6
+      December
+    Status: open (7 Dec, register-1207)
+    How: written by the runner and the walkers; a schema spec
+    When: M22-beta, Instruments
+
+  @OR-7734 @P3 @direction
+  Scenario: A play day, once the game is varied
+    Wanted: A day of many plays logged (OR-7733) once the game is varied enough to be worth learning from | the owner, 6
+      December
+    Status: open (7 Dec, register-1207)
+    How: after OR-7733 and the variety ratchet
+    When: M23, Instruments

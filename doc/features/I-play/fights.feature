@@ -489,3 +489,11 @@ Feature: Fights that cost
     Spec: test/features/conflict/fight-head.pin.test.ts
     In: Conflict › The fight's head
     Test: is a sword and the round in words, and the fight page draws no red of its own
+
+  @OR-7739 @P2 @direction
+  Scenario: Asperity: tactics and terrain in a fight
+    Wanted: "Combat unsatisfying, partly challengelessness and zero asperity": tactics and terrain that make a fight's
+      choices matter | the owner, 5 December
+    Status: open (7 Dec, register-1207)
+    How: after the danger and match work (OR-7545)
+    When: M23, Game

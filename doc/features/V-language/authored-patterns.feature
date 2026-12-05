@@ -21,3 +21,12 @@ Feature: Generated stories that play authored patterns with local people, places
     Status: open (29 Nov)
     Sources: the owner, 19 Nov (doc/design/directions-2026-11-19.md), §4 (kept whole; filed by the asks audit of 29 Nov)
     When: a direction kept whole
+
+  @OR-7723 @P2 @direction
+  Scenario: The Mercy demonstration: a small adventure enriched densely
+    Wanted: Enrichment made cheap in Mercy (gifts, checks, discoveries, constitution-specific responses), a separately
+      editable literary layer still grounded in the world's semantics; shown on a small real adventure, the five
+      colours' settlement | the owner, 5 December (doc/design/direction-2026-12-05-mercy.md, on dirs-1205)
+    Status: open (7 Dec, register-1207)
+    How: held for the next sprint
+    When: M23, Instruments

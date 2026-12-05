@@ -94,3 +94,14 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       walked again on five coin and re-pinned, or given its purse by the spec. Acceptance: the default start's purse
       the chart's, those specs green, and the economy bands held unwidened | purse-1204, 4 December
     Status: open (4 Dec)
+
+  @OR-7715 @P2 @direction
+  Scenario: The five colours as economies, shown in one settlement
+    Wanted: Five countable, spendable resources, one per colour (meat, gold, herbs, rumours, ancient coins); action
+      points a productive budget; a five-way tournament of conversions; wondrous things only for ancient coins;
+      settlements as networks of productive institutions; the demo one settlement, a daily budget, a safe house and a
+      findable dungeon | the owner, 5 December (doc/design/direction-2026-12-05-five-colours.md, on dirs-1205); beside
+      OR-1206
+    Status: open (7 Dec, register-1207)
+    How: a design note mapping it to the engine first, then stages; held for the next sprint
+    When: M23, Game

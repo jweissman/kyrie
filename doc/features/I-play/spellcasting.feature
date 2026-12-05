@@ -205,3 +205,12 @@ Feature: Spellcasting
       reach who cannot act counted out of the fight (Battle.finishIfEliminated); acceptance: Maze executable, a spec
       mazes the last goblin and the fight ends won
     When: M22-beta, Instruments
+
+  @OR-7737 @P2 @requirement
+  Scenario: The fragile callings helped: their perks and cantrips
+    Wanted: The mystic's Cosmic attunement (+1 to all rolls), the mage's +2 to saves and against spell DCs, other perks
+      for fragile callings, and problem-answering cantrips (boneskin, a lesser barkskin; lights: charming lights,
+      blinding lights); the psion's arsenal built out | the owner, 5 December
+    Status: open (7 Dec, register-1207)
+    How: measured by the soak table: the mage's and the mystic's longest lives rise
+    When: M22-beta, Game
