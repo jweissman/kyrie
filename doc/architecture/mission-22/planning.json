@@ -245,7 +245,8 @@
    "OR-7769",
    "OR-7793",
    "OR-7794",
-   "OR-7795"
+   "OR-7795",
+   "OR-7797"
   ],
   "outside": {
    "OR-6020": "the gold on the roads to the late provinces (Sennow, Skelder Moor), met after the first return: not a first-hour route",
@@ -345,6 +346,11 @@
     "id": "OR-7614",
     "owner": "lead (split from OR-127 at gate 0, 5 Dec; blocked by OR-5350)",
     "accept": "test/input-answered-browser's FEEL line asserts settled p95 under 300 ms at 1280 and 390 on the CI lane; 2 Dec: p95 431/411-432 ms"
+   },
+   {
+    "id": "OR-7797",
+    "owner": "the lead (OR-7795's remainder, 5 Dec)",
+    "accept": "an act's telling is drawn alike at 390 and 1280: a spec renders the exchange both ways and expects the same lines"
    }
   ],
   "platform": [
