@@ -113,7 +113,7 @@ export class TerminalScene {
     if (!whole && !glanced && !turned) { return []; }
     const d = this.depth;
     if (followed) {
-      return [TerminalColour.paint('gold', TerminalColour.bold(`Following: ${Typography.plain(followed.text)}`, d), d)];
+      return [TerminalColour.bold(TerminalColour.ink('ivory', `Following: ${Typography.plain(followed.text)}`, d), d)];
     }
     const aim = AimSaid.of(screen, glanced);
     if (!aim) { return []; }

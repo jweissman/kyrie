@@ -50,8 +50,9 @@ export class TerminalPickerView {
   // The focus mark, a thin mark in the row's tone, and its words.
   private static row(p: TerminalPicker, row: Row, at: { focused: boolean; width: number; shows: Shows }): string {
     const { focused, width, shows } = at, d = shows.depth;
-    // No ring for a held act any more (IG-07): its kind's icon (⧗) says it.
-    const tone = row.mark?.tone, mark = focused ? TerminalColour.ink('ivory', shows.unicode ? '▸' : '>', d) : ' ';
+    // No ring for a held act any more (IG-07): its kind's icon (⧗) says it. No arrow where there is colour (the owner,
+    // 6 December): the focused row's words in bold ivory say it; without colour a mark must.
+    const tone = row.mark?.tone, mark = focused && d === 'none' ? (shows.unicode ? '▸' : '>') : ' ';
     const thin = tone && TerminalColour.paint(tone, '▎', d);
     const bar = d === 'none' ? TerminalColour.pip(row.mark, shows) : !thin ? ' '
       : row.mark?.faint ? TerminalColour.dim(thin, d) : thin;
@@ -60,9 +61,10 @@ export class TerminalPickerView {
     const icon = row.header ? TerminalColour.ink('dim', p.opened.has(row.group ?? '') ? '−' : '+', d) : '';
     const words = TerminalWidth.cut(row.label, width - 5);
     const quiet = row.info || row.header || row.id === TerminalPicker.more || row.shut || row.signed?.idle;
-    const lit = quiet ? TerminalColour.ink('dim', words, d) : focused
+    // Focus by ink alone, all neutral: the row in hand bold ivory, the others dim, the quiet ones faint.
+    const lit = quiet ? TerminalColour.ink('faint', words, d) : focused
       ? TerminalColour.bold(TerminalColour.ink('ivory', words, d), d)
-      : words;
+      : TerminalColour.ink('dim', words, d);
     return `${mark}${bar}${icon ? `${icon} ` : ' '}${lit}`;
   }
   // The row in hand, said in one area of fixed height: its words whole where the list cut them, what it costs or

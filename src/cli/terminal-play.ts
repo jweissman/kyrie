@@ -1,3 +1,4 @@
+import { TerminalColour } from './terminal-colour';
 import { EngineHost } from '../../web/engine/engine-host';
 import { CheckpointStore } from '../session/checkpoint-store';
 import { PlaySession, type SessionCheckpoint } from '../session/play-session';
@@ -63,7 +64,9 @@ export class TerminalPlay {
   // start's phases are, so that a pipe's output is only the game's.
   static waiting(say: (line: string) => void = console.error): void {
     const page = OpeningPages.waiting();
-    if (page.waits) { say(page.waits); }
+    // In the neutral dim ink, never the host's colour for standard error (the owner saw it red, 6 December).
+    const ink = TerminalColour.depth(process.env, !!process.stderr.isTTY);
+    if (page.waits) { say(TerminalColour.ink('dim', page.waits, ink)); }
   }
   // A way in, asked of the title's rows as the page draws them (OpeningPages.title, OR-382), with the terminal's Quit.
   // The title's rail (Options, the encyclopedia) is the page's, in a browser, and not asked here. A title of one way in
