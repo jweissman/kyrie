@@ -15,7 +15,11 @@ export class ContestedOpening {
   // The opening's own title, which heads its first page in place of the origin's chapter (its rooms are the town's,
   // the opening's and their own: region__s1_oubliette_pit).
   static title(campaign: Pick<Campaign, 'world' | 'installations'>): string | undefined {
+    return this.installed(campaign)?.name;
+  }
+  // The opening's installation, whose own aims are the company's while it stands in it.
+  static installed(campaign: Pick<Campaign, 'world' | 'installations'>) {
     const room = this.room(campaign);
-    return room && campaign.installations.find(i => room.includes(`_${i.id}_`))?.name;
+    return room ? campaign.installations.find(i => room.includes(`_${i.id}_`)) : undefined;
   }
 }

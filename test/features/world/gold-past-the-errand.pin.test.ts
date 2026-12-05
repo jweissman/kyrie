@@ -17,7 +17,8 @@ import { GoldFollower } from '../../support/gold-follower';
 describe('World › Gold past the errand', () => {
   it('leads the jar of day from the shrine to the fallen stones by gold, at every place on the way', async () => {
     const host = new EngineHost(() => undefined);
-    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'pufopude', origin: 'order',
+    // The town's gold thread; contested openings are proved by the-contested-opening pin.
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'pufopude', origin: 'order', opening: 'none',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
     const jar = (x: Frame) => x.screen.aims?.find(a => a.id.endsWith('_ud_bane_aim'));
     const walked: string[] = [];

@@ -110,6 +110,8 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // A room of a contested opening (StockOpenings): while the company stands in one, the opening's drama is its aim,
   // and no aim it holds besides is offered or headed (Undertakings.held).
   Relation contested(place).
+  // A life's own gear an opening took from it (OpeningHeld): taken back, it goes back into its own slot.
+  Relation restores(item).
   // Where a company has been: once it has stood somewhere, it knows the place and can find it again.
   Relation been(group, place).
   Rule been_there when company(?c) and at(?c, ?p) and not been(?c, ?p) { Assert been(?c, ?p). }

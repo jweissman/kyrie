@@ -28,7 +28,7 @@ export interface OpeningManifest {
   id: string; title: string; source: string; after?: string; start: string;
   // contested: its drama is the life's aim until it is left for the town (ContestedOpening).
   contested?: boolean;
-  // holds: the thing of its module the company's gear is taken into ({held} in its source: OpeningHeld).
+  // holds: the room of its module the company's gear is taken to ({held} in its source: OpeningHeld).
   holds?: string;
   rooms: { id: string; name: string; under?: boolean; unlit?: boolean;
     within?: { scenario: string; place: string; part?: string } }[];
@@ -82,7 +82,7 @@ export class StockOpenings {
   // The opening written against this world, ahead of the start its origin gives: its module, and the start with the
   // opening in it (the life in its first room; the way out to where the origin begins).
   static write(o: StockOpening, at: { region: Region; start: Start; root: string; files: Record<string, string>;
-    placements?: Placement[]; held?: string[] }): { request: BundleRequest; start: Start } {
+    placements?: Placement[]; held?: string[]; lying?: string }): { request: BundleRequest; start: Start } {
     const s = at.start.approach?.settlement ?? /^(s\d+)_/.exec(at.start.place)?.[1] ?? at.region.settlements[0]!.id;
     const town = at.region.settlements.find(x => x.id === s)?.name ?? '', m = o.manifest, dir = `${at.root}/opening`;
     const names = m.rooms.map(r => r.id), binds = Object.entries(m.binds ?? {});
@@ -99,7 +99,8 @@ export class StockOpenings {
       roles: Object.fromEntries([['party', { type: 'group' }], ...names.map(n => [n, { type: 'place' }]),
         ...binds.map(([n, b]) => [n, { type: b.type }])]) });
     at.files[`${dir}/opening.kyr`] = this.filled(this.town(o.source, town), at.region, s, m.id)
-      .replace(/^ *\{held\}\n/m, (at.held ?? []).map(l => `${l}\n`).join(''));
+      .replace(/^ *\{held\}\n/m, (at.held ?? []).map(l => `${l}\n`).join(''))
+      .replace(/\{held_lying\}/g, at.lying ?? 'false');
     return { request: { id: m.id, bundle: `${dir}/module.json`,
       imports: { party: 'region.party', ...Object.fromEntries(names.map(n => [n, `region.${this.own(s, m, n)}`])),
         ...Object.fromEntries(binds.map(([n, b]) => [n, b.module ?? `region.${this.bound(b.region!, at.region, s)}`])) } },

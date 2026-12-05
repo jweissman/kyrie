@@ -152,7 +152,8 @@ export class FieldResolver {
   private static take(call: Call, host: FieldHost): CombatEvent[] {
     const [id, definition, owner] = call.args as [string, string, string], world = host.world;
     const label = ObservationText.label(world, id);
-    const events = Items.take(host.creatures, owner, { id, definition, label });
+    const worn = world.relates('restores') && world.test(ModuleWriter.call('restores', id));
+    const events = Items.take(host.creatures, owner, { id, definition, label }, worn);
     // Not what is someone else's: the Hall's silver music box, taken off its shelf, had been "found" for 12 experience
     // (cold play 5, CL-39's 33). Theirs as Treasure.theirs has it: owned outside the company, its owner not routed.
     const company = host.actors.find(a => a.members.includes(owner)), mine = [company?.id, ...company?.members ?? []];

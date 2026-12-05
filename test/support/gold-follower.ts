@@ -25,7 +25,8 @@ export class GoldFollower {
   static stair(f: Frame): boolean { return /_ud$/.test(f.screen.place.id); }
   static async walk(seed: string, origin: string, most = this.most): Promise<Followed> {
     const host = new EngineHost(() => undefined), log: string[] = [], seen = new Map<string, number>();
-    let f = await host.handle({ kind: 'begin', campaign: 'world', seed, origin,
+    // The town's gold thread; contested openings are proved by the-contested-opening pin.
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed, origin, opening: 'none',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
     for (let acts = 0; acts <= most; acts++) {
       if (this.stair(f)) { return { origin, reached: true, acts, log }; }

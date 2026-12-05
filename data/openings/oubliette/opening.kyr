@@ -68,15 +68,17 @@ Module oubliette "The mill at the ford" {
     Time 1 minute.
     // Won, she comes: one act, never a second "Ask to join" (the teleplay's gap list).
     Resolve enlist(wenna, actor).
-    On success { Retract at(wenna, pit). Assert travelsWith(wenna, actor). }
+    On success { Assert travelsWith(wenna, actor). }
     Result "Wenna looks at the rope, then at you. 'A spy would have climbed,' she says. She picks up the end.".
   }
 
   // ── The vermin: the race rats, fought in the cellar by the light through the wheel-slot ────────────────────────
   Observe cellar_seen at cellar when true "A long vault where the millrace runs black under the floor. Grey daylight comes through the slot for the wheel-shaft. A bell-rope runs up through a hole in the vault.".
-  Person rats "the race rats" at cellar {
-    Role "the rats of the millrace". Species rat. Numbers 3. Level 1. Temperament territorial. Lair cellar.
-    Warns "Along the race-edge the dark moves. Three rats the size of cats come up out of the water and stand their ground, squealing.".
+  // Come up out of the race once the company comes back down from the granary, its arms in hand:  // flail beside it): to a prisoner with bare hands they had been a fight beyond one alone, the way on held by them.
+  Person rats "the race rats" nowhere {
+    Role "the rats of the millrace". Species rat. Numbers 2. Level 1. Temperament territorial. Lair cellar.
+    Arrives at cellar when gearBack(party).
+    Warns "Along the race-edge the dark moves. Two rats the size of cats come up out of the water and stand their ground, squealing.".
     Comes "The rats come at your ankles, all together.".
     Pleads "The rats slide back into the race and are gone.".
   }
@@ -95,12 +97,9 @@ Module oubliette "The mill at the ford" {
   Person miller "Aled Hale" at granary {
     Role "the miller at the ford, bound to his own grain-post". Ancestry human. Calling warrior. Pronouns he. Peaceable. Manner stoic.
   }
-  // What Morrow's men took off the company when they threw it down: its own gear, kept in his strongbox by the
+  // What Morrow's men took off the company when they threw it down: its own gear, thrown in a heap by the
   // grain-post (OpeningHeld: the life begins with nothing in hand), to be taken back when the granary is reached.
-  Thing strongbox "Captain Morrow's strongbox" at granary {
-    Holds.
-    State open "An iron-bound box stands by the grain-post, its hasp hanging. Your own gear is in it, where his men threw it.".
-  }
+  Observe gear_heap at granary when {held_lying} "Your own gear lies in a heap by the grain-post, where Morrow's men threw it.".
   {held}
   Observe miller_bound near miller of miller when not freed(party) "Aled Hale is roped to the grain-post, his face swollen. 'Wenna?' he says. 'Is she alive?'".
   Action free_miller(actor: group) "Cut Aled Hale loose from the grain-post" {
@@ -108,7 +107,7 @@ Module oubliette "The mill at the ford" {
     Requires able(actor) and at(actor, granary) and at(miller, granary) and not freed(actor) and not companyFull(actor).
     Time 2 minutes.
     Resolve enlist(miller, actor).
-    On success { Assert freed(actor). Retract at(miller, granary). Assert travelsWith(miller, actor). }
+    On success { Assert freed(actor). Assert travelsWith(miller, actor). }
     Result "The ropes fall. Aled takes down his threshing-flail from the wall. 'Morrow sleeps his riders in my barn,' he says. 'He keeps the yard himself. I'll stand there with you.'".
   }
 
@@ -116,7 +115,7 @@ Module oubliette "The mill at the ford" {
   Passage cellar_yard "the stone steps up into the yard" is stair between cellar and yard.
   Observe yard_seen at yard when not beaten(party) "Full daylight. The wheel stands still over the ford. A noose hangs from its rim.".
   Person captain "Captain Morrow" at yard {
-    Role "the captain of the riders who took the mill, in a red coat gone brown with road dirt". Ancestry human. Calling warrior. Level 2. Pronouns he. Temperament territorial. Lair yard.
+    Role "the captain of the riders who took the mill, in a red coat gone brown with road dirt". Ancestry human. Calling commoner. Level 1. Pronouns he. Temperament territorial. Lair yard.
     Warns "Captain Morrow turns from the wheel with his axe already out. 'The miller's girl and the stranger,' he says. 'I did say noon.'".
     Comes "Morrow comes at you across the cobbles.".
     Pleads "Morrow throws down his axe. 'Enough! Take the mill.'".
@@ -141,5 +140,22 @@ Module oubliette "The mill at the ford" {
   Event miller_parts at yard when beaten(party) and travelsWith(miller, party) "Aled cuts the noose down from the wheel and stays by his mill." then {
     Retract travelsWith(miller, party). Assert grateful(miller, party). Assert at(miller, yard). }
   Observe yard_after at yard when beaten(party) "The wheel turns again over the ford. The ford road goes down into {town}.".
+  // ── The drama as the aim (ContestedOpening): followed without being taken up, each leading the next by gold; won,
+  // the opening lets go, and the origin's errand is the company's again ──────────────────────────────────────────
+  // Who joins comes along: their standing place let go by a rule, so that the act that wins them is not a way gone.
+  Rule wenna_comes when travelsWith(wenna, party) and at(wenna, pit) { Retract at(wenna, pit). }
+  Rule miller_comes when travelsWith(miller, party) and at(miller, granary) { Retract at(miller, granary). }
+  Relation gearBack(group).
+  Rule gear_back when not {held_lying} and not gearBack(party) { Assert gearBack(party). }
+  Objective o_dark when unlit(pit) and at(party, pit) "Pitch dark. Make a light.".
+  Objective o_rope when not unlit(pit) and not ropeFound(party) and not travelsWith(wenna, party) "Noon, and Aled Hale hangs from his own wheel. Find a way up out of the pit.".
+  Objective o_pit when (ropeFound(party) or travelsWith(wenna, party)) and not been(party, cellar) toward cellar "Climb out of the pit, up to the grate.".
+  Objective o_granary when been(party, cellar) and not been(party, granary) and {held_lying} toward granary "Morrow's men took your gear up to the granary. Go up the ladder after it.".
+  Objective o_gear when been(party, granary) and {held_lying} and not beaten(party) toward granary "Your own gear lies in a heap by the grain-post. Take it back.".
+  Objective o_rats when gearBack(party) and not clear(party) and not dead(rats) and not routed(rats) toward cellar "Rats the size of cats stand on the race-edge, between you and the bell-rope. Drive them off.".
+  Objective o_bell when clear(party) and not state(bellrope, cut) and not beaten(party) toward bellrope "The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.".
+  Objective o_yard when state(bellrope, cut) and not been(party, yard) and not beaten(party) toward yard "Captain Morrow keeps the mill yard. Stop him before noon.".
+  Objective o_morrow when been(party, yard) and not beaten(party) and not routed(captain) and not dead(captain) toward yard "Captain Morrow stands in the mill yard, under the noose on the wheel. Beat him.".
+  Rule released when beaten(party) and contested(?p) { Retract contested(?p). }
   Goal false.
 }

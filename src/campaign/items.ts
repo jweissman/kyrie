@@ -21,7 +21,9 @@ export interface ItemRef { id: string; label?: string }
 export class Items {
   private static readonly consumables = new Map<string, ArenaAbility>();
   // An item is named in events by its world label (an authored instance name) when it has one, else by its kind.
-  static take(store: CreatureStore, owner: string, item: ItemRef & { definition: string }): CombatEvent[] {
+  // worn: back into its own slot where that is free, as a life's own gear taken back (OpeningHeld: restores).
+  static take(store: CreatureStore, owner: string, item: ItemRef & { definition: string }, worn = false)
+    : CombatEvent[] {
     const { id, definition, label } = item;
     store.catalog.get(definition);
     if (store.snapshot.some(c => c.state.inventory?.some(i => i.id === id))) { throw new Error('Item already owned'); }
@@ -29,7 +31,9 @@ export class Items {
     try {
       const creature = lease.creatures[0]!;
       if (!creature.state.hp) { throw new Error('Dead creatures cannot collect items'); }
-      (creature.state.inventory ??= []).push({ id, definition });
+      const inventory = (creature.state.inventory ??= []), slot = worn ? store.catalog.get(definition).slot : undefined;
+      const free = !!slot && !inventory.some(i => i.equipped && store.catalog.get(i.definition).slot === slot);
+      inventory.push({ id, definition, ...free ? { equipped: true } : {} });
       lease.commit(lease.creatures);
       return [{ type: 'gain', turn: 0, actor: owner, target: owner, detail: label ?? store.catalog.get(definition).name, amount: 1 }];
     } finally { lease.release(); }
