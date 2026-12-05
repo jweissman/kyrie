@@ -1,0 +1,21 @@
+import type { Campaign } from './campaign';
+
+// Whether the company stands in a contested opening, not yet released into the town (StockOpenings: its rooms are
+// contested(room)): there the opening's own drama is the aim, and the origin's errand is neither offered nor headed
+// (the oubliette's pit had been headed "The brothers' errand" and offered "Take up this aim" from the flint on).
+export class ContestedOpening {
+  static holds(campaign: Pick<Campaign, 'world'>): boolean { return !!this.room(campaign); }
+  // The contested room the company stands in, if any.
+  static room(campaign: Pick<Campaign, 'world'>): string | undefined {
+    const w = campaign.world;
+    if (!w.relates('contested') || !w.relates('company')) { return undefined; }
+    const rooms = new Set(w.related('contested').map(r => r.args[0]!));
+    return w.related('company').map(c => w.one('at', c.args[0]!) ?? '').find(p => rooms.has(p));
+  }
+  // The opening's own title, which heads its first page in place of the origin's chapter (its rooms are the town's,
+  // the opening's and their own: region__s1_oubliette_pit).
+  static title(campaign: Pick<Campaign, 'world' | 'installations'>): string | undefined {
+    const room = this.room(campaign);
+    return room && campaign.installations.find(i => room.includes(`_${i.id}_`))?.name;
+  }
+}

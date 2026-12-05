@@ -1,4 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
+import { ContestedOpening } from '../campaign/contested-opening';
 import type { Act, Screen } from './screen-types';
 import { FictionalTime } from '../campaign/fictional-time';
 import { Typography } from './typography';
@@ -46,7 +47,7 @@ export class Prologue {
   static readonly goal = 'Your first goal: ';
   // The opening's heading: the chapter its origin names ("Coming home"), or the country's name.
   static title(campaign: Campaign, screen: Screen): string {
-    return campaign.module.entities.find(e => /(^|__)chapter$/.test(e.type))?.name ?? screen.title.split(' — ')[0]!;
+    return ContestedOpening.title(campaign) ?? campaign.module.entities.find(e => /(^|__)chapter$/.test(e.type))?.name ?? screen.title.split(' — ')[0]!;
   }
   static of(campaign: Campaign, screen: Screen, title: string): { told: Told; opening: Opening } | undefined {
     const seen = new Map(screen.observed.map(o => [o.id, o.text]));

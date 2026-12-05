@@ -21,6 +21,10 @@ const opened = async (world: string): Promise<void> => {
   expect(pit(j)).toBe(true);
   expect(j.holds('benighted', 'party')).toBe(true);
   expect(j.takes('wheel-race')).toBe(false);
+  // A prisoner holds nothing: no torch or candle beside the authored flint, and the origin's errand neither offered
+  // nor headed until the opening is left for the town.
+  expect(j.choices().some(c => /^light_\w*\(|^use_item\(/.test(c.command))).toBe(false);
+  expect(j.choices().some(c => c.command?.startsWith('follow:'))).toBe(false);
   let acts = 0;
   for (const step of into.slice(0, 3)) {
     await j.play(step); acts++;
@@ -33,6 +37,8 @@ const opened = async (world: string): Promise<void> => {
   // Won, she joins in the same act: no second "Ask to join".
   expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
   expect(j.offers('Ask Wenna Hale to join the company')).toBe(false);
+  expect(j.choices().some(c => c.command?.startsWith('follow:'))).toBe(false);
+  expect(j.screen().aims ?? []).toEqual([]);
 };
 
 describe('the contested opening, the oubliette under the mill', () => {
@@ -46,6 +52,12 @@ describe('the contested opening, the oubliette under the mill', () => {
     };
     expect(await rider(false)).toBe(true);
     expect(await rider(true)).toBe(false);
+  }, 60000);
+  it("takes the company's gear into Morrow's strongbox in the granary, to be taken back there", async () => {
+    const j = await begin('s0');
+    expect(j.holds('inside', 'oubliette__held_1', 'oubliette__strongbox')).toBe(true);
+    await j.play(...into, 'Up to the mill granary');
+    expect(j.offers('from Captain Morrow')).toBe(true);
   }, 60000);
   it('is drawn among the openings for a new life in the reference game, never for a kept or named world', () => {
     expect(StockOpenings.drawable).toContain('oubliette');

@@ -23,7 +23,7 @@ Module oubliette "The mill at the ford" {
   Observe pit_dark at pit as felt when benighted(party) "Pitch dark. Wet straw under you, and stone on every side. Far above, the grate is a square of grey that lights nothing. Close by, a breath is held.".
   Observe pit_lit at pit when not benighted(party) "A bottle-shaped pit of wet stone, twice a man's height, with a bed of old straw. The iron grate above is shut on the mill floor.".
   Action strike_light(actor: group) "Strike your flint over the dry straw" {
-    Description "Flint and steel, kept in your boot. Dry straw lies on the ledge.".
+    Description "Flint and steel, kept in your boot, where Morrow's men did not look. Dry straw lies on the ledge.".
     Requires able(actor) and at(actor, pit) and unlit(pit).
     Time 1 minute.
     On success { Retract unlit(pit). }
@@ -95,6 +95,13 @@ Module oubliette "The mill at the ford" {
   Person miller "Aled Hale" at granary {
     Role "the miller at the ford, bound to his own grain-post". Ancestry human. Calling warrior. Pronouns he. Peaceable. Manner stoic.
   }
+  // What Morrow's men took off the company when they threw it down: its own gear, kept in his strongbox by the
+  // grain-post (OpeningHeld: the life begins with nothing in hand), to be taken back when the granary is reached.
+  Thing strongbox "Captain Morrow's strongbox" at granary {
+    Holds.
+    State open "An iron-bound box stands by the grain-post, its hasp hanging. Your own gear is in it, where his men threw it.".
+  }
+  {held}
   Observe miller_bound near miller of miller when not freed(party) "Aled Hale is roped to the grain-post, his face swollen. 'Wenna?' he says. 'Is she alive?'".
   Action free_miller(actor: group) "Cut Aled Hale loose from the grain-post" {
     Speaker miller.

@@ -1,9 +1,10 @@
+import { Undertakings } from './undertakings';
 import { NarratorWords } from './narrator-words';
 import { FightSeen } from './fight-seen';
 import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-words';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { SecondPerson } from './second-person';
-import { type Entity, type Observation, type Operator, type Shelter, EntityIndex, Chapters } from 'kyr-lang';
+import { type Entity, type Observation, type Operator, type Shelter, EntityIndex } from 'kyr-lang';
 import type { Screen, TargetRow } from './screen-types';
 import { ActionFeedbackView, type ActionFeedback } from './action-feedback';
 import { FictionalTime } from '../campaign/fictional-time';
@@ -140,7 +141,7 @@ export class Narrator {
     // nor when it is told with the place as seen on coming and gone since (a sign whose seeing taught what it says).
     const fresh = changed.filter(c => !echoed.has(Narration.sentence(c)) && !presence.includes(c) && !gone.includes(c));
     const journey = (told?.event.voiced ?? []).filter(v => v.kind.startsWith('journey')).map(v => Typography.curl(v.text));
-    const chapter = told && Chapters.opened(campaign.module, told.event.perceptions);
+    const chapter = told && Undertakings.chapter(campaign, told.event.perceptions);
     // At a glance, three sentences (Mission 21): typed by what each observation is; what came of coming here counts;
     // at the opening only the company's charge, the rest of the place held (see Charge).
     const arrival = told?.moved ? (exchange?.lines ?? []).filter(l => l.kind !== 'roll' && l.kind !== 'fight') : [];
@@ -467,7 +468,7 @@ export class Narrator {
     const result = feedback.ended ? [] : telling;
     const outcome = feedback.ended ? telling.map(l => ({ ...l, kind: 'fight' as const })) : [];
     // A chapter opened is told first of all, in its own paragraph, under its title (see Chapters and leaf).
-    const chapter = Chapters.opened(campaign.module, event.perceptions);
+    const chapter = Undertakings.chapter(campaign, event.perceptions);
     // A question someone puts as they are greeted is told after the greeting, as they would say it (RuleWords.askers),
     // and what came to the purse with the world's words is a change, said whatever the room (OR-696).
     const [put, events] = RuleWords.parted(campaign.module, event.perceptions, feedback.events,
@@ -515,9 +516,8 @@ export class Narrator {
     const revealed = this.revealed(campaign, event);
     // Condensed only where the one who plays had a turn in it, and so saw it blow by blow: paralysed by the first blow
     // of the keeper of the vault, Wenna never moved, and was told only the last of four rounds (cold play 6, CL-51).
-    const turned = Narration.tidied(unique, fight && FightSeen.acted(campaign, event)).map(l => me && ['telling', 'event', 'change'].includes(l.kind)
-      ? Narration.said(l, SecondPerson.turn(l.text, me)) : Narration.said(l))
-      .map(l => revealed.has(NarratorWords.plain(l.text)) ? { ...l, kind: 'revelation' as const } : l);
+    const turned = Readings.revealing(Narration.tidied(unique, fight && FightSeen.acted(campaign, event)).map(l => me && ['telling', 'event', 'change'].includes(l.kind)
+      ? Narration.said(l, SecondPerson.turn(l.text, me)) : Narration.said(l)), revealed, NarratorWords.plain);
     // Each speech its own paragraph, a speaker's turn three sentences, the rest owed (OR-2103: SpeechOwed).
     const { lines: out, owed } = this.spoken(campaign, turned, operator, { ...event, informant, fight });
     return { ...told.said ? { said: begun ? Narrator.begun(begun) : Spoken.said(operator, told.said) } : {},

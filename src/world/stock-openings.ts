@@ -26,6 +26,10 @@ import type { Placement } from './world-assembler';
 // exit: the road from its last room to where the origin begins; none where the module makes its own ways out.
 export interface OpeningManifest {
   id: string; title: string; source: string; after?: string; start: string;
+  // contested: its drama is the life's aim until it is left for the town (ContestedOpening).
+  contested?: boolean;
+  // holds: the thing of its module the company's gear is taken into ({held} in its source: OpeningHeld).
+  holds?: string;
   rooms: { id: string; name: string; under?: boolean; unlit?: boolean;
     within?: { scenario: string; place: string; part?: string } }[];
   binds?: Record<string, { region?: string; module?: string; type: string }>;
@@ -35,7 +39,7 @@ type Room = Omit<OpeningManifest['rooms'][number], 'within'> & { within?: string
 // The opening as the region writes it: its rooms (ids the region's own), the one the life begins in, and the way from
 // the last of them to where the origin begins.
 export interface Opened {
-  settlement: string; start: string; to: string; rooms: Room[];
+  settlement: string; start: string; to: string; rooms: Room[]; contested?: boolean;
   exit?: { id: string; from: string; way: string; minutes: number };
   // The region's own it binds besides its rooms, for the region to export.
   bound?: string[];
@@ -78,11 +82,12 @@ export class StockOpenings {
   // The opening written against this world, ahead of the start its origin gives: its module, and the start with the
   // opening in it (the life in its first room; the way out to where the origin begins).
   static write(o: StockOpening, at: { region: Region; start: Start; root: string; files: Record<string, string>;
-    placements?: Placement[] }): { request: BundleRequest; start: Start } {
+    placements?: Placement[]; held?: string[] }): { request: BundleRequest; start: Start } {
     const s = at.start.approach?.settlement ?? /^(s\d+)_/.exec(at.start.place)?.[1] ?? at.region.settlements[0]!.id;
     const town = at.region.settlements.find(x => x.id === s)?.name ?? '', m = o.manifest, dir = `${at.root}/opening`;
     const names = m.rooms.map(r => r.id), binds = Object.entries(m.binds ?? {});
     const opening: Opened = { settlement: s, start: this.own(s, m, m.start), to: at.start.place,
+      ...m.contested ? { contested: true } : {},
       rooms: m.rooms.map(({ within, ...r }) => ({ ...r, id: this.own(s, m, r.id), name: this.town(r.name, town),
         ...within ? { within: this.placed(within, at.placements ?? [], m.id) } : {} })),
       ...m.exit ? { exit: { id: this.own(s, m, 'exit'), from: this.own(s, m, m.exit.from),
@@ -93,7 +98,8 @@ export class StockOpenings {
       globals: ['party'], imports: ['party', ...names, ...binds.map(([n]) => n)],
       roles: Object.fromEntries([['party', { type: 'group' }], ...names.map(n => [n, { type: 'place' }]),
         ...binds.map(([n, b]) => [n, { type: b.type }])]) });
-    at.files[`${dir}/opening.kyr`] = this.filled(this.town(o.source, town), at.region, s, m.id);
+    at.files[`${dir}/opening.kyr`] = this.filled(this.town(o.source, town), at.region, s, m.id)
+      .replace(/^ *\{held\}\n/m, (at.held ?? []).map(l => `${l}\n`).join(''));
     return { request: { id: m.id, bundle: `${dir}/module.json`,
       imports: { party: 'region.party', ...Object.fromEntries(names.map(n => [n, `region.${this.own(s, m, n)}`])),
         ...Object.fromEntries(binds.map(([n, b]) => [n, b.module ?? `region.${this.bound(b.region!, at.region, s)}`])) } },
@@ -139,6 +145,7 @@ export class StockOpenings {
     return [...o.rooms.map(r => `  Place ${r.id} ${q(r.name)} is room within ${r.within ?? o.settlement} `
       + `${r.under ? 'underground' : 'outdoors'}.`),
     ...o.rooms.filter(r => r.unlit).map(r => `  Initially Assert unlit(${r.id}).`),
+    ...o.contested ? o.rooms.map(r => `  Initially Assert contested(${r.id}).`) : [],
     ...o.exit ? [`  Passage ${o.exit.id} ${q(o.exit.way)} is road between ${o.exit.from} and ${o.to} taking `
       + `${o.exit.minutes} minutes.`] : []];
   }

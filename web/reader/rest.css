@@ -85,6 +85,9 @@
 .world-page .surface .portraits .portrait .face img.whole { object-fit: contain; background: #e9cf9c; padding: 6%; box-sizing: border-box; }
 .world-page .surface .portraits .animal .portrait .face { width: min(44px, calc(100% - 14px)); }
 .world-page .surface .portraits .portrait .pn { max-width: 100%; }
+/* A name said whole, on two lines where it must, never cut to "Wenn…" (the oubliette's cellar at 390). */
+.world-page .surface .portraits .portrait .pn { white-space: normal; overflow: visible; text-overflow: clip;
+  overflow-wrap: anywhere; }
 /* The fallen, drawn fallen: the likeness greyed and sunk, and said under the name (see WorldStage.Portrait). */
 .world-page .surface .portraits .portrait.fallen .face { filter: grayscale(1) brightness(.45); transform: rotate(-8deg); }
 .world-page .surface .portraits .portrait.fallen .pn { color: var(--dim); text-decoration: line-through; }
@@ -239,6 +242,9 @@
   /* The frame's menu column at the foot: the screen within its safe zone (OR-305), which the sheet already keeps; the
      telling over it in the same, neither inset again. */
   .shell.scene-full .world-page.scale-scene .focus > .glance :is(.told-col, .do-list) { padding-left: 0; padding-right: 0; }
+  /* The panel's own head room is the telling's: a second 25px over it had cut a revelation's last line under the rows
+     (the oubliette's flint at 390). */
+  .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col { padding-top: 0; }
   /* Who is here, over the painting under the place's name, not under the sheet. */
   .shell.scene-full .world-page.scale-scene .surface .portraits { top: 150px; bottom: auto; }
 }

@@ -292,3 +292,6 @@
 .hex-card .go { margin: 0; }
 .world-page .surface .portraits li.danger:not(.danger ~ .danger) { margin-left: auto; }
 
+/* A rail with no mark to hold (the pit in the dark: no compass, no book yet) is not drawn: an empty oval had stood at
+   the foot of the page (the oubliette's sheets, 6 December). */
+.scene-rail:empty { display: none; }
