@@ -43,7 +43,8 @@ export class WorldStart {
     // town's landing): its way out leads to the reference town's green, the start a life without an origin has.
     const opened = stock && StockOpenings.write(stock, { region: at.region, start: written ? written.start
       : { place: `${(ReferenceSettlement.of(at.region) ?? at.region.settlements[0]!).id}_green` },
-      root: at.root, files: at.files, placements: at.placements, held: box ? OpeningHeld.lines(held, box) : [] });
+      root: at.root, files: at.files, placements: at.placements, held: box ? OpeningHeld.lines(held, box) : [],
+      lying: OpeningHeld.lying(held.length, box ?? '') });
     const told: Told | undefined = opened ? { ...written ?? { coin: 12 }, start: opened.start } : written;
     const career = Career.first(at.seed, at.region, { root: at.root, files: at.files, start: told?.start });
     const home = FirstAims.home(at.region, told?.start), aims = told && FirstAims.write(at.region, home,

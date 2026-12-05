@@ -14,7 +14,8 @@ import { GoldFollower } from '../../support/gold-follower';
 describe('World › Gold to the help', () => {
   it('leads one alone from the shrine to the stair and to Alma by gold, and she goes along', async () => {
     const host = new EngineHost(() => undefined);
-    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'pufopude', origin: 'order',
+    // The town's gold thread; contested openings are proved by the-contested-opening pin.
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'pufopude', origin: 'order', opening: 'none',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
     const jar = (x: Frame) => x.screen.aims?.find(a => a.id.endsWith('_ud_bane_aim'));
     const walked: string[] = [], helped: string[] = [];
@@ -45,7 +46,8 @@ describe('World › Gold to the help', () => {
   // eleven acts with nothing gold, Alma waiting at the stair behind. The hands the need asks for are the help, in gold.
   it('leads one alone back to Alma by gold where nothing more of the deep is open to her', async () => {
     const host = new EngineHost(() => undefined);
-    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'pufopude', origin: 'lost',
+    // The town's gold thread; contested openings are proved by the-contested-opening pin.
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'pufopude', origin: 'lost', opening: 'none',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
     for (const c of ['follow:origin__gone', 'travel:region__s1_wood_top', 'search(region__s1_wood_top)',
       'take_item(origin__pin,region__member_party_1)', 'follow:region__s1_ud_bring',
@@ -71,7 +73,8 @@ describe('World › Gold to the help', () => {
 describe('World › Gold past the snare', () => {
   it('leads the close look at the carved wall on the way to the choir, never the risk', async () => {
     const host = new EngineHost(() => undefined);
-    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'nuvabefu', origin: 'map',
+    // The town's gold thread; contested openings are proved by the-contested-opening pin.
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'nuvabefu', origin: 'map', opening: 'none',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
     for (const c of ['follow:origin__marked', 'travel:region__s1_wood_stones', 'search(region__s1_wood_stones)',
       'take_item(origin__cache,region__member_party_1)', 'follow:region__s1_wood_below', 'go(region__s1_wood_down,region__s1_ud)',

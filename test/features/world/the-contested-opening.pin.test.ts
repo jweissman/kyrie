@@ -2,6 +2,25 @@ import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { StockOpenings } from '../../../src/world/stock-openings';
 import type { Journey } from '../../../src/session/journey';
+import { EngineHost } from '../../../web/engine/engine-host';
+import type { Frame } from '../../../src/creation/protocol';
+import { GoldFollower } from '../../support/gold-follower';
+
+// A walker's act through the page's host: a fight it opens is fought on by the company's tactics, a turn at a time as
+// the page answers them ({kind: 'fight'} with no choice), and the place drawn again once it has ended. The host's
+// perform waits on the page through a fight, as the protocol says; a walker that sent nothing had waited forever.
+class Walked {
+  static async fought(host: EngineHost, command: string): Promise<Frame> {
+    let done = false;
+    const act = (host.handle({ kind: 'perform', command }) as Promise<Frame>).then(x => { done = true; return x; });
+    for (let n = 0; n < 500 && !done; n++) {
+      await new Promise(r => setTimeout(r, 5));
+      if (!done) { await host.handle({ kind: 'fight' }); }
+    }
+    const f = await act;
+    return GoldFollower.rows(f).length ? f : await host.handle({ kind: 'unbind' }) as Frame;
+  }
+}
 
 // The contested opening (the owner, 6 December: doc/design/direction-2026-12-06-contested.md; its teleplay,
 // doc/design/teleplays/oubliette.md): the oubliette under the mill at the ford, begun on two reference seeds. Its
@@ -38,27 +57,59 @@ const opened = async (world: string): Promise<void> => {
   expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
   expect(j.offers('Ask Wenna Hale to join the company')).toBe(false);
   expect(j.choices().some(c => c.command?.startsWith('follow:'))).toBe(false);
-  expect(j.screen().aims ?? []).toEqual([]);
+  expect((j.screen().aims ?? []).every(a => a.id.startsWith('oubliette__'))).toBe(true);
 };
 
 describe('the contested opening, the oubliette under the mill', () => {
   it('on s0: light first, the threat within five acts, and Wenna won', () => opened('s0'), 60000);
   it('on fresh1: light first, the threat within five acts, and Wenna won', () => opened('fresh1'), 60000);
+  // Through the granary for the gear Morrow's men took (the race rats come up once it is back in hand), the rats
+  // fought, and to the yard by the cellar's steps.
+  const armed = async (j: Journey) => {
+    await j.play('Strike your flint over the dry straw', 'Feel through the straw', 'To the wheel-race cellar',
+      'Up to the mill granary');
+    for (const c of j.choices().filter(x => x.command.startsWith('take_item(oubliette__held_'))) { await j.perform(c.command); }
+    await j.play('Down to the wheel-race cellar', 'Attack');
+  };
   it('changes the yard by the bell-rope: cut, the captain stands alone', async () => {
     const rider = async (cut: boolean) => {
       const j = await begin('s0');
-      await j.play(...into, ...cut ? ['Cut the bell-rope'] : [], 'Up to the mill yard');
+      await armed(j);
+      await j.play(...cut ? ['Cut the bell-rope'] : [], 'Up to the mill yard');
       return j.holds('at', 'oubliette__riders', 'region__s1_oubliette_yard');
     };
     expect(await rider(false)).toBe(true);
     expect(await rider(true)).toBe(false);
   }, 60000);
-  it("takes the company's gear into Morrow's strongbox in the granary, to be taken back there", async () => {
+  it("takes the company's gear up to the granary, to be taken back there", async () => {
     const j = await begin('s0');
-    expect(j.holds('inside', 'oubliette__held_1', 'oubliette__strongbox')).toBe(true);
-    await j.play(...into, 'Up to the mill granary');
-    expect(j.offers('from Captain Morrow')).toBe(true);
+    expect(j.holds('at', 'oubliette__held_1', 'region__s1_oubliette_granary')).toBe(true);
+    expect(j.holds('at', 'oubliette__rats', 'region__s1_oubliette_cellar')).toBe(false);
+    await j.play(...into.slice(0, 2), 'To the wheel-race cellar', 'Up to the mill granary');
+    expect(j.choices().some(c => c.command?.startsWith('take_item(oubliette__held_1'))).toBe(true);
   }, 60000);
+  // The drama is the aim: led by its gold alone, a fight answered by the company's tactics as the page's turns are,
+  // from the flint through the gear, the rats, the bell-rope and the yard to Morrow beaten, and the opening let go:
+  // the origin's errand the company's again, to be taken up in the town (GoldFollower's walks begin with none).
+  it.each([['s0'], ['pufopude']])('leads every step by gold on %s, to Morrow beaten and the release', async world => {
+    const host = new EngineHost(() => undefined);
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: world, origin: 'order', opening: 'oubliette',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
+    const aims: string[] = [];
+    for (let acts = 0; acts < 30; acts++) {
+      const aim = f.screen.aims?.find(a => a.followed)?.id;
+      if (!aim?.startsWith('oubliette__')) { break; }
+      const step = aim.replace('oubliette__', '');
+      if (aims.at(-1) !== step) { aims.push(step); }
+      const gilt = GoldFollower.rows(f).filter(x => x.tone === 'gold');
+      const gold = gilt.find(x => x.row.command)?.row ?? gilt.flatMap(x => x.row.children ?? []).find(c => c.command);
+      expect(gold?.command, `nothing gold at ${f.screen.place.name} under ${aim}`).toBeDefined();
+      f = await Walked.fought(host, gold!.command!);
+    }
+    expect(aims).toEqual(['o_dark', 'o_rope', 'o_pit', 'o_granary', 'o_gear', 'o_rats', 'o_bell', 'o_yard', 'o_morrow']);
+    expect(f.screen.aims?.some(a => a.id.startsWith('oubliette__'))).toBeFalsy();
+    expect(GoldFollower.rows(f).some(x => x.row.command?.startsWith('follow:'))).toBe(true);
+  }, 120000);
   it('is drawn among the openings for a new life in the reference game, never for a kept or named world', () => {
     expect(StockOpenings.drawable).toContain('oubliette');
     expect(StockOpenings.drawable).toContain(undefined);

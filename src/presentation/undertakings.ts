@@ -29,7 +29,9 @@ export class Undertakings {
   static held(campaign: Campaign): Objective[] {
     const w = campaign.world, of = campaign.module.objectives ?? [], kept = this.holding.get(w);
     if (kept?.of === of) { return [...kept.held]; }
-    const held = ContestedOpening.holds(campaign) ? [] : of.filter(o => w.test(o.when));
+    // In a contested opening only its own aims, its drama (ContestedOpening): the origin's errand waits for the town.
+    const own = ContestedOpening.installed(campaign)?.id;
+    const held = of.filter(o => (!own || o.id.startsWith(`${own}__`)) && w.test(o.when));
     this.holding.set(w, { of, held });
     return [...held];
   }
@@ -41,6 +43,8 @@ export class Undertakings {
   // gold at all). The company's own errand is no longer followed for them: it is held, and offered to be followed.
   static followed(campaign: Campaign, held = this.held(campaign)): Objective | undefined {
     const kept = campaign.tickState.current.following;
+    // A contested opening's aim is followed without being taken up: its drama leads by gold, never "Take up this aim".
+    if (ContestedOpening.holds(campaign)) { return held[0]; }
     return kept?.chosen ? held.find(o => o.id === kept.id) : undefined;
   }
   // The company's own errand: the aim its origin sets (see Stakes.own); in an adventure with no origin, any it holds.
@@ -231,8 +235,12 @@ export class Undertakings {
       .filter(e => ['settlement', 'site'].includes(e.space?.kind ?? '')).map(e => e.id) : [];
     // And the places its words say, which the company has been told ("the child at the market-place").
     const told = [...Stakes.said(campaign, o)].filter(id => byId.get(id)?.space);
-    return [...new Set([...target.routeTo ? [target.routeTo] : [], ...named, ...joined, ...around, ...sought,
+    const all = [...new Set([...target.routeTo ? [target.routeTo] : [], ...named, ...joined, ...around, ...sought,
       ...addressed, ...told])];
+    // A contested opening's aim lies in its own rooms, never the town they stand within: the town's ways had taken
+    // the oubliette's gold out by the yard, past the rats and the captain.
+    const own = /^(\w+?)__/.exec(o.id)?.[1], opening = own && ContestedOpening.installed(campaign)?.id === own;
+    return opening ? all.filter(id => id.includes(`_${own}_`)) : all;
   }
   // Those an aim names who are someone (said with a he, a she or a they), by the names the company knows them by: who
   // might know where it is, when the map cannot show it (the product-design review's PD-12).

@@ -1,4 +1,5 @@
 import { Crossing } from '../campaign/crossing';
+import { ContestedOpening } from '../campaign/contested-opening';
 import { OwnWords } from './own-words';
 import { Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText,
   EntityIndex, KyrObservations } from 'kyr-lang';
@@ -250,6 +251,8 @@ export class PlayerView {
     const entities = campaign.module.entities, read = campaign.readout;
     const state = { elapsed: read.elapsed, creatures: read.creatures, partyIds: read.partyIds };
     const standing = Presence.stand(campaign, actor), { location, perceiving, dark } = standing;
+    // A contested opening's aim is held in its dark too: its first step is the light (ContestedOpening).
+    const aiming = perceiving || ContestedOpening.holds(campaign);
     const situations = campaign.installations.length ?
       campaign.installations.map(m => ({ name: m.name, description: m.description ?? '' })) :
       [{ name: campaign.module.name, description: campaign.module.description }];
@@ -285,9 +288,9 @@ export class PlayerView {
         providers: PartyCapabilities.providers(campaign.catalog, e.id,
           state.creatures.filter(c => state.partyIds.includes(c.id)))
           .map(c => `${c.name} (${c.raceId} ${c.classId})`) })),
-      choices: publicChoices.map(c => c.choice), followed: perceiving ? Undertakings.followed(campaign)?.id : undefined,
+      choices: publicChoices.map(c => c.choice), followed: aiming ? Undertakings.followed(campaign)?.id : undefined,
       // The aims held by the one test every client counts by (Undertakings.held), each in its words.
-      ...(campaign.module.objectives?.length ? { objectives: perceiving ? Undertakings.held(campaign)
+      ...(campaign.module.objectives?.length ? { objectives: aiming ? Undertakings.held(campaign)
         .map(o => ({ id: o.id, text: AimWords.render(world, o) }))
         .toSorted((a, b) => PlayerView.own(a.id) - PlayerView.own(b.id)) : [] } : {}),
       map: CompanyMap.of(campaign, actor, publicChoices.filter(c => c.choice.category === 'travel').map(c => c.action)) };
