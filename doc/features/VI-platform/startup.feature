@@ -440,8 +440,9 @@ Feature: Start-up and loading
       Play, 3.2-3.6 s headless to the first frame: the reference country built once ahead, and at Play only the
       company, standing, origin and opening installed on a versioned prepared snapshot of it; distant placements and
       take-ups (OR-7702) deferred past the first frame | split from OR-7712, 7 December (start-1207)
-    Status: open (9 Dec, snap-1209; proved by test/country-snapshot.test.ts, "a life begun into a country kept": to be
-      closed by the lead, with planning.json's active queue): the country a player's lives come into (CountryCache:
+    Status: closed (9 Dec, snap-1209, by the lead; proved by test/country-snapshot.test.ts, "a life begun into a
+      country kept"; first frame 3.31 s to 1.97 s kept, a cold start 3.60 s to 2.98 s; the sub-second target is
+      OR-7850): the country a player's lives come into (CountryCache:
       the campaign before who comes, and the region's lines and files as written, CountryWritings) is kept on disk under the tree's content
       hash where a composition root gives a store (the terminal's play and New Game: TerminalAhead.countries;
       start-stages --countries), and each life installs only its company's part, start, origin and kits into a
