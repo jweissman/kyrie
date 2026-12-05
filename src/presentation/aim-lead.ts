@@ -256,7 +256,7 @@ export class AimLeading {
     return site ?? (under && `${under}:under`);
   }
   // What stands on the way from one place to the next and bars it now (the speaking door, sealed).
-  private static bar(campaign: Campaign, from: string, to: string): string | undefined {
+  static bar(campaign: Campaign, from: string, to: string): string | undefined {
     const w = campaign.world, ways = new Set(w.related('connects').filter(l => l.args[1] === from && l.args[2] === to)
       .map(l => l.args[0]!));
     const on = w.relates('on') ? w.related('on').filter(r => ways.has(r.args[1]!)).map(r => r.args[0]!) : [];

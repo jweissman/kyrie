@@ -34,9 +34,12 @@ export class AimAside {
       const site = to && (SiteOutsides.siteOf(byId, to) ?? outsides.get(to));
       if (site) { sites.add(site); } else if (to && byId.get(to)?.space?.kind === 'room') { rooms.add(to); }
     }
-    const way = this.way(campaign, screen, next);
+    // Nor the room the company stands in: come in among its keeper unfought, the way on out of it is no way past it
+    // (OR-7767: in the adit, the goblins there, the switch on the way to the pump-room's spider had been nothing gold).
+    // And what bars a way on from here, the step (AimLeading's barred): the known way runs through that way alone.
+    const way = lead!.source === 'barred' ? this.barred(campaign, screen, next) : this.way(campaign, screen, next);
     for (const [e, site] of sites.size ? SiteOutsides.sited(campaign.module.entities, byId) : []) {
-      if (!sites.has(site) || !w.test(ModuleWriter.call('been', party, e.id))
+      if (!sites.has(site) || !w.test(ModuleWriter.call('been', party, e.id)) || e.id === screen.place.id
         || (this.off(way, e.id) && SiteOutsides.siteOf(byId, way!.to) === site)) { continue; }
       const keeper = Guarded.beyond(campaign, e.id);
       if (keeper) { return { said: `Your aim waits: ${Guarded.said(e.name, keeper)}`, room: e.id }; }
@@ -51,6 +54,16 @@ export class AimAside {
   // room may be on it.
   private static off(way: { here: string; to: string; on?: string[] } | undefined, room: string): boolean {
     return !!way?.on && room !== way.to && room !== way.here && !way.on.includes(room);
+  }
+  // The way on from here its bar the lead's step: here, and the room beyond that way.
+  private static barred(campaign: Campaign, screen: Screen, bar: string): { here: string; to: string; on: string[] } {
+    const here = screen.place.id;
+    const on = screen.exits.filter(e => AimLeading.bar(campaign, here, e.destination.id) === bar
+      || e.acts.some(a => this.targets(a, bar))).map(e => e.destination.id);
+    return { here, to: here, on };
+  }
+  private static targets(a: Screen['exits'][number]['acts'][number], bar: string): boolean {
+    return !!a.targets?.includes(bar) || (a.children ?? []).some(k => this.targets(k, bar));
   }
   // Where the lead's next step is, and the rooms of the known way there from here (none known: undefined).
   private static way(campaign: Campaign, screen: Screen, next: string):
