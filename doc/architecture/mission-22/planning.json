@@ -241,7 +241,7 @@
    "OR-7711",
    "OR-7767",
    "OR-7769",
-   "OR-7792",
+   "OR-7860",
    "OR-7793",
    "OR-7794",
    "OR-7795",
@@ -333,9 +333,9 @@
     "accept": "test/input-answered-browser's FEEL line asserts settled p95 under 300 ms at 1280 and 390 on the CI lane; 2 Dec: p95 431/411-432 ms"
    },
    {
-    "id": "OR-7792",
-    "owner": "the next Game builder after the contested opening (sprint intake 5)",
-    "accept": "a led life in the reference world buys the loft, goes down with a companion, shelves a find and hears the return (OR-7713's rules met in the-loft-kept); one cold round"
+    "id": "OR-7860",
+    "owner": "the next Game builder (OR-7792's remainder)",
+    "accept": "a gold-follower plays the home loop whole from the oubliette's release (the loft and the descent gilded when next), and one cold round asks whether a player wants a second trip"
    },
    {
     "id": "OR-7850",
