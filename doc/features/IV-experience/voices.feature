@@ -47,7 +47,7 @@ Feature: Voices and dialogue
     In: Westernesse Radio
     Test: parses speakers, keeps the first sentence of narration and lifts its quoted speech
 
-  @OR-7792 @P3 @direction
+  @OR-7815 @P3 @direction
   Scenario: Westernesse on television: the radio script with portraits, fades and musical stabs
     Wanted: a /tv route playing the radio's track and cue sheet with the speakers' portraits, fades and musical
       stabs (Cosmopolite) | the owner, OR-7724's remainder
