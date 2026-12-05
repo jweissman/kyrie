@@ -110,12 +110,9 @@ export class Told {
   // brief: a lens on (Go, Look, Wait), whose acts want the room: the place by its first paragraph alone, the rest of
   // it there again when the lens is put away. The place's lines are the engine's, within its budget, at every width:
   // a phone had held back all but the first, and the bought loft's own line was told at 1280 alone (OR-7795).
-  // How many sentences a turn tells here: the budget's three (ToldLines), two on a phone, where three stood over four
-  // rows would scroll (the owner, 17 November: two or three, never scrolling; OR-69).
-  static room(): number {
-    const narrow = typeof matchMedia !== 'undefined' && matchMedia('(max-width: 599px)').matches;
-    return narrow ? ToldLines.sentences - 1 : ToldLines.sentences;
-  }
+  // How many sentences a turn tells here: the engine's budget (ToldLines, three), at every width. A phone had cut it
+  // to two, a client's own trim of the engine's telling (OR-7797, as OR-7795 for the setting): one projection.
+  static room(): number { return ToldLines.sentences; }
   // The place at rest, as the engine tells it (a setting part): its lines, who and what is about, and, looked about
   // (the Look lens), the place whole, what its glance holds back the perception lens's, never a fold to open (the
   // owner, 17 November: "a raw unfold details prompt … should be forbidden").

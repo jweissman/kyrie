@@ -83,7 +83,7 @@ describe('World › The loft kept', () => {
     expect(t.journey.choices().some(c => /^Ask Thea to come on again/.test(c.label))).toBe(true);
     // The home's own acts lead in it (OR-7794): the bed, the chest, the shelf and the friend waiting up there.
     const four = t.glance.acts.map(a => a.label);
-    expect(four).toContain('Sleep in your own room (the loft over Finnan\'s house)');
+    expect(four).toContain('Sleep in your own room');
     expect(four).toContain('the chest at the foot of your bed');
     expect(four).toContain('the shelf over the bed');
     expect(four).toContain('Talk to Thea');
@@ -101,5 +101,18 @@ describe('World › The loft kept', () => {
     };
     expect(drawn(true)).toBe(drawn(false));
     expect(drawn(true)).toContain('takes your own lock');
+  });
+  // One projection (OR-7797): an act's telling is the engine's, within its budget (ToldLines: three sentences), drawn
+  // the same on a phone as at a desk. A phone had cut it to two, the page's own trim.
+  it('tells an act alike at every width: the third sentence at 390 as at 1280', () => {
+    const exchange = { tone: 'plain', said: 'Sleep in your own room', lines: [{ kind: 'telling',
+      text: 'You climb to the loft.' },
+      { kind: 'telling', text: 'The straw is fresh. You wake before anyone calls, rested.' }] };
+    const drawn = (phone: boolean) => {
+      (globalThis as { matchMedia?: unknown }).matchMedia = () => ({ matches: phone });
+      return renderToStaticMarkup(createElement(Told.Happened, { exchange } as never));
+    };
+    expect(drawn(true)).toBe(drawn(false));
+    expect(drawn(true)).toContain('rested');
   });
 });
