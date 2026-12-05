@@ -61,19 +61,19 @@ EVE (and shuts the lid on the lip). A failure kept in the open.
 ---
 // What Sount reads in the charge. She cannot hear, but she can see.
 SCENE charge-read-low with sount
-> [when temper(furnace) <= 12] Ask Sount how the charge looks
+> [id charge_read_low] [when temper(furnace) <= 12] Ask Sount how the charge looks
 SOUNT (scowling into the crucible). Red. Red as a fox. Copper, copper, copper, and no voice in it. It would give you a bell like a pot-lid. More tin, or less of the red.
-> [when temper(furnace) >= 13 and temper(furnace) <= 16] Ask Sount how the charge looks
+> [id charge_read_flat] [when temper(furnace) >= 13 and temper(furnace) <= 16] Ask Sount how the charge looks
 SOUNT. Gold, going to orange. A little heavy on the copper. It would cast a flat bell, and a flat bell can be pared, if you have patience.
-> [when temper(furnace) >= 17 and temper(furnace) <= 20] Ask Sount how the charge looks
+> [id charge_read_true] [when temper(furnace) >= 17 and temper(furnace) <= 20] Ask Sount how the charge looks
 SOUNT (and for the first time she smiles). Straw. Pale straw. That is the colour of a bell.
-> [when temper(furnace) >= 21 and temper(furnace) <= 23] Ask Sount how the charge looks
+> [id charge_read_sharp] [when temper(furnace) >= 21 and temper(furnace) <= 23] Ask Sount how the charge looks
 SOUNT. Lemon. Getting white at the edge. Too much tin, a little. It will ring high, and it will not take being pared; you cannot pare a bell lower. I'd put in a kettle.
-> [when temper(furnace) >= 24] Ask Sount how the charge looks
+> [id charge_read_brittle] [when temper(furnace) >= 24] Ask Sount how the charge looks
 SOUNT (flatly). White. A white as a boiled egg. That bell would crack the first time a pigeon sat on it. Copper, now, before the fire.
-> [when leaded(furnace)] Ask Sount about the grey bloom on the melt
+> [id charge_read_lead] [when leaded(furnace)] Ask Sount about the grey bloom on the melt
 SOUNT (and lifts a rake of the skin off the pool, grey and soft). Lead. Somebody's pewter was not tin. It will make the bell soft and flat. More tin, if you have clean tin, or be ready to pare.
-> [when inIron(furnace)] Ask Sount about the grey scum on the crucible
+> [id charge_read_iron] [when inIron(furnace)] Ask Sount about the grey scum on the crucible
 SOUNT (and spits, carefully, to one side). Iron. Who put iron in my pot?
 *She looks at you, then at the crucible, then at the sky.*
 PERPETUA. That bell will ring once. It will ring beautifully, once.
