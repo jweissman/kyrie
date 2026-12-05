@@ -7,8 +7,7 @@ import { PlayerView } from '../../src/presentation/player-view';
 // "openings stay in the hex ... But you could earn a map quickly hopefully — l. 3 should probably just come with one,
 // or you could visit a surveyor, or a library etc."; OR-7281): a map bought of one who draws them, and one copied out
 // where books are kept, each putting a map of the land in the company's hands (and so earning the world map: Earned),
-// each had once (mapHad); and the country known by the company's own walking once any of it reaches the third level
-// (Earned.drawn), as the lenses are at the fourth, with no rule of the world's asked every time someone joins.
+// each had once (mapHad). No level earns it (the owner, 5 December, OR-7814: under compactification the map is found).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'care'], ...options });
 const town = `
   Place green "the green" is room at 0, 0 outdoors.
@@ -45,14 +44,9 @@ describe('the map of the land', () => {
     expect({ maps: maps(t), earned: earned(t) }).toEqual({ maps: 1, earned: true });
     expect(act(t, /^copy_map\(/)).toBeUndefined();
   });
-  it('is known by the company\'s own walking at the third level, and not before', async () => {
-    const second = await start(town, warrior(2));
-    await second.perform('wait');
-    expect({ maps: maps(second), earned: earned(second) }).toEqual({ maps: 0, earned: false });
-    const third = await start(town, warrior(3));
-    await third.perform('wait');
-    expect(earned(third)).toBe(true);
-    await third.perform('wait');
-    expect(earned(third)).toBe(true);
+  it('is earned by no level, the fifth included', async () => {
+    const fifth = await start(town, warrior(5));
+    await fifth.perform('wait');
+    expect({ maps: maps(fifth), earned: earned(fifth) }).toEqual({ maps: 0, earned: false });
   });
 });

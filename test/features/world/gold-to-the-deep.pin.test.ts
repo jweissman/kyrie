@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { GoldFollower } from '../../support/gold-follower';
+import type { Frame } from '../../../src/creation/protocol';
+import type { Choice } from '../../../src/presentation/choice-list';
 import { QuantityExpeditions } from '../../../scripts/quantity/expeditions';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › Gold to the deep (the owner's play of 28
@@ -46,4 +48,46 @@ describe('World › Gold to the deep, on the coast', () => {
     expect([trip!.fell, trip!.rooms > 0, s.campaign.world.related('at').find(r => r.args[0] === 'party')?.args[1]])
       .toEqual([false, true, 'region__s1_taproom']);
   }, 600_000);
+});
+
+// No map before one is found (the owner, 5 December: "I also thought we weren't doing maps due to compactification,
+// just the compass, since all POIs should be accessible within the current hex"; OR-7814). Every life creation offers
+// on a pool of seeds, begun and followed by its gold: at every frame no row the engine offers opens the map
+// (view:map, a chart, a way across the hex) while the map is not among the surfaces earned. In the reference country
+// (s0, s1) it is never earned on the way: a dead man's map marks a door in the woods, not the land, and no level draws
+// the map. Where the first town is not the reference game's (s2), the gold may lead to a surveyor's map bought, and
+// only then to the map.
+class Unmapped {
+  static readonly seeds = ['s0', 's1', 's2'];
+  static readonly reference = new Set(['s0', 's1']);
+  static flat(cs: readonly Choice[]): Choice[] { return cs.flatMap(c => [c, ...Unmapped.flat(c.children ?? [])]); }
+  static offered(f: Frame): Choice[] {
+    const r = f.question?.resting;
+    return Unmapped.flat([...r?.choices ?? [], ...r?.sections.flatMap(x => x.choices) ?? [],
+      ...r?.scene.subjects.flatMap(x => x.choices) ?? [], ...GoldFollower.rows(f).map(x => x.row)]);
+  }
+  static opens(c: Choice): boolean { return /^view:map(:|$)/.test(c.command ?? '') || c.id === 'view:map'; }
+  // What breaches it on one life: the map earned in the reference country, a row that opens it before it is earned.
+  static async life(seed: string, origin: string): Promise<string[]> {
+    const breaches: string[] = [];
+    let earned = false;
+    // The follower stops where it takes a map's row (view:map is the page's, not an act): only once it is earned.
+    await GoldFollower.walk(seed, origin, 12, f => {
+      earned = !!f.screen.surfaces?.includes('the_map');
+      if (earned && Unmapped.reference.has(seed)) { breaches.push(`${seed} ${origin}: the map earned`); }
+      for (const c of earned ? [] : Unmapped.offered(f).filter(Unmapped.opens)) {
+        breaches.push(`${seed} ${origin} at ${f.screen.place.name}: ${c.label}`);
+      }
+    }).catch((e: Error) => { if (!earned) { breaches.push(`${seed} ${origin}: ${e.message}`); } });
+    return breaches;
+  }
+}
+describe('World › Gold to the deep, with no map', () => {
+  it('offers no row that opens the map, on every life of three seeds, followed by its gold', async () => {
+    const breaches: string[] = [];
+    for (const seed of Unmapped.seeds) {
+      for (const origin of await GoldFollower.offered(seed)) { breaches.push(...await Unmapped.life(seed, origin)); }
+    }
+    expect(breaches).toEqual([]);
+  }, 240000);
 });
