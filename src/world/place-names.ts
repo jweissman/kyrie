@@ -110,11 +110,14 @@ export class PlaceNames {
   // In the human heartland the rest are named in plain Common, but for one built round the makers' work (see
   // Foundings), which keeps the name it had in the old kingdom's day, in Westron.
   private static settled(region: Region, tongue: string, kinds?: string[]): string[] {
-    const heartland = CommonNames.heartland(region);
+    // A first country of another folk is called in Common, but its other settlements keep their folk's own tongue.
+    const heartland = CommonNames.human(region);
     return region.settlements.map((s, i) => {
       // In the heartland a people of a tongue of its own (TongueNames: the lizardfolk) is named in Common like its
       // neighbours, as the half-orcs are: only the old kingdoms' peoples, the elves and the dwarves, keep their own.
       const own = heartland && TongueNames.of(s.folk ?? '') ? undefined : this.tongues[s.folk ?? ''];
+      // The first town of the first country is the first a life meets, and is named in Common whoever built it.
+      if (i === 0 && CommonNames.first(region)) { return 'common'; }
       if (!heartland || (own && own !== tongue)) { return own ?? tongue; }
       return kinds?.[i] === 'ancient' ? tongue : 'common';
     });

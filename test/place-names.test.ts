@@ -19,12 +19,13 @@ class Regions {
         affix: 'cave', hours: 1 }], wonder: { kind: 'stone', description: 'a standing stone.' } };
   }
   private static drawn?: Region[];
-  // The human countries among two dozen worlds' first regions, drawn as a world draws them.
-  static heartland(): Region[] {
-    this.drawn ??= Array.from({ length: 24 }, (_, i) => WorldAssembler.region(`heartland${i}`, [0, 0]))
-      .filter(r => r.ancestry === 'human');
+  // Two dozen worlds' first regions, drawn as a world draws them.
+  static first(): Region[] {
+    this.drawn ??= Array.from({ length: 24 }, (_, i) => WorldAssembler.region(`heartland${i}`, [0, 0]));
     return this.drawn;
   }
+  // The human countries among them.
+  static heartland(): Region[] { return this.first().filter(r => r.ancestry === 'human'); }
 }
 
 describe('generated places are named in their folk\'s tongue', () => {
@@ -114,9 +115,36 @@ describe('generated places are named in their folk\'s tongue', () => {
       expect(foreign.filter(x => !['elf', 'dwarf', ...Object.keys(TongueNames.peoples)].includes(x.s.folk!)
         && x.kind !== 'ancient')).toEqual([]);
     }
-    // A dwarf country is named as it was, its birdfolk hamlet too.
+    // A dwarf country is named in its own tongue, but for the first town of a world's first country (OR-7704).
     const b2 = WorldAssembler.region('b2', [0, 0]);
-    expect(b2.settlements.map(s => s.name)).toEqual(['Ramavor', 'Barzelmizela', 'Gebaglornof', 'Harrehes', 'Shaygabar']);
-    expect(b2.settlements.every(s => s.tongue === 'Khuzdul')).toBe(true);
+    expect(b2.settlements[0]!.tongue).toBeUndefined();
+    expect(b2.settlements.slice(1).every(s => s.tongue === 'Khuzdul')).toBe(true);
   }, 60000);
+});
+
+// The names a new life meets first are plain Common (the owner, 6 December: OR-7704): the first country and its first
+// town, whatever its folk, each said by the languages library's Common from the words it means; beyond it each
+// people names its own. Held as properties over a pool of seeds, not pinned names (variety over pins).
+describe('the first country and its first town are named in Common', () => {
+  // Its words said in Common, a word drawn twice said once (Fen), an "h" after "sh" dropped (Ashurst).
+  const say = (...w: string[]) => CommonNames.tongue.translate(...w as Parameters<typeof CommonNames.tongue.translate>);
+  const common = (p: { name: string; feature?: string; affix?: string }) => !!p.feature && !!p.affix
+    && [say(...new Set([p.feature, p.affix])), say(p.feature, p.affix.replace(/^h/, ''))].includes(p.name);
+  it('over a pool of worlds, of every folk', () => {
+    const first = Regions.first();
+    expect(first.some(r => r.ancestry !== 'human')).toBe(true);
+    for (const r of first) {
+      const town = r.settlements[0]!;
+      expect([r.name, town.name, town.tongue ?? 'Common']).toEqual([r.name, town.name, 'Common']);
+      expect(common({ ...r, name: r.name.replace(/ of .*/, '') })).toBe(true);
+      expect(common(town) || CommonNames.meant(town).some(c => c.name === town.name)
+        || !!r.seat).toBe(true);
+    }
+    expect(new Set(first.map(r => r.settlements[0]!.name)).size).toBeGreaterThan(first.length / 2);
+    expect(new Set(first.map(r => r.name)).size).toBeGreaterThan(first.length / 3);
+  }, 60000);
+  it('beyond its first town, a people of a first country keeps its own tongue', () => {
+    const others = Regions.first().filter(r => r.ancestry !== 'human').flatMap(r => r.settlements.slice(1));
+    expect(others.some(s => s.tongue)).toBe(true);
+  });
 });

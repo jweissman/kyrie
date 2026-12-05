@@ -605,8 +605,12 @@ Feature: Generation and tables
       Common: words a reader understands, drawn from the languages module's concept dictionary by round trip; further
       places and people of another ancestry are named in their own fashion | the owner, 6 December ("why are names still
       in fantasy languages?"); 4 December, the names through languages
-    Status: open (7 Dec, register-1207)
-    How: the first frame's names read against the Common dictionary on the reference seeds, held by a spec
+    Status: closed (7 Dec, common-1207): the first country of a world (0, 0) is named in Common whatever its folk
+      (CommonNames.first), its land and old places with it, and its first town too; its other settlements keep their
+      folk's own tongue. The world is Imbar, the canon's, not drawn. Held over a pool of two dozen seeds
+    Spec: test/place-names.test.ts
+    In: the first country and its first town are named in Common
+    Test: over a pool of worlds, of every folk
     When: M22-beta, World
 
   @OR-7705 @P2 @requirement

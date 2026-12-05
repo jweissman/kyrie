@@ -236,7 +236,6 @@
    "OR-7700",
    "OR-7701",
    "OR-7728",
-   "OR-7704",
    "OR-7708",
    "OR-7709",
    "OR-7711",
@@ -323,11 +322,6 @@
    "platform": 3
   },
   "blockers": [
-   {
-    "id": "OR-7704",
-    "owner": "the first-hour builder (sprint intake 3)",
-    "accept": "the world, region, first town and first dungeon of the reference seeds named in plain Common, held by a spec"
-   },
    {
     "id": "OR-7711",
     "owner": "the next Instruments builder (sprint intake 4)",

@@ -24,8 +24,13 @@ interface Lexicon {
 // meaning, said in Common, comes last.
 export class CommonNames {
   static readonly lexicon = data as Lexicon;
-  // Whether a region is the human heartland, whose folk name their settlements in Common.
-  static heartland(region: Region): boolean { return this.lexicon.heartland.includes(region.ancestry); }
+  // Whether a region is named in Common: the human heartland, and the first country of a world whatever its folk, for
+  // the names a new life meets first are plain words (the owner, 6 December: OR-7704). Beyond it, each people's own.
+  static heartland(region: Region): boolean {
+    return this.lexicon.heartland.includes(region.ancestry) || this.first(region);
+  }
+  static human(region: Region): boolean { return this.lexicon.heartland.includes(region.ancestry); }
+  static first(region: { at?: [number, number] }): boolean { return region.at?.[0] === 0 && region.at[1] === 0; }
   static candidates(region: Region, i: number, at: { seed: string; founding?: string }): Common[] {
     const s = region.settlements[i]!, draw = new Draw(`${at.seed}:common:${s.id}`);
     const marks = this.marks(region, i, at.founding);

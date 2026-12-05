@@ -178,7 +178,8 @@ export class WorldAssembler {
   private static drew(seed: string, at: [number, number], drawn?: Record<string, DeemValue>,
     { taken = [], first }: { taken?: string[]; first?: string } = {}): Region {
     const own = WorldGrid.seed(seed, ...at);
-    const d = WorldGrid.land(seed, at, drawn);
+    // Where it lies is known before it is named: the first country is named in Common (CommonNames.first).
+    const d = { ...WorldGrid.land(seed, at, drawn), at };
     const laid = this.lay(d, own, { world: seed, taken, clear: ReferenceSettlement.country(seed, at, d.terrain) });
     const region = { ...StrategicAtlas.named(PlaceNames.render(RegionPeoples.settle(laid, RandomStreams.key(own, 'world')))),
       at, beyond: WorldGrid.beyond(seed, at) };
