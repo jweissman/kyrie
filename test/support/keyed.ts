@@ -9,7 +9,7 @@ import type { PlaySession } from '../../src/session/play-session';
 // picker drawn as the terminal would draw it, at a width and in a colour depth of the spec's choosing, and kept. A key
 // is its name (down, return, right, left, escape, tab) or the character typed; a line asked for is `=` and its words.
 // What Terminal.play printed between pickers is kept too, in order.
-export interface Frame { lines: string[]; menu: Menu; focused?: string }
+export interface Frame { lines: string[]; raw: string[]; menu: Menu; focused?: string }
 export class Keyed implements Picking {
   readonly frames: Frame[] = [];
   readonly said: string[] = [];
@@ -30,7 +30,8 @@ export class Keyed implements Picking {
   async pick(menu: Menu): Promise<Picked> {
     const picker = new TerminalPicker(menu);
     for (;;) {
-      this.frames.push({ lines: TerminalPickerView.lines(picker, this.room).map(l => TerminalWidth.plain(l)), menu,
+      const raw = TerminalPickerView.lines(picker, this.room);
+      this.frames.push({ lines: raw.map(l => TerminalWidth.plain(l)), raw, menu,
         ...picker.focused ? { focused: picker.focused.id } : {} });
       const key = this.keys.shift();
       if (key === undefined || key.startsWith('=')) { this.picked.push(null); return null; }

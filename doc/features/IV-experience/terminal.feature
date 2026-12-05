@@ -105,10 +105,9 @@ Feature: Playing in the terminal
 
   @OR-7703 @P2 @requirement
   Scenario: The terminal's colour grammar held by a spec over every hue it paints
-    Wanted: The terminal paints a hue only on an Atlas indicator: its words in neutral inks, focus by ink and weight, no
-      red wait line and no gold "Following", held by a spec that collects every colour the terminal writes over a walk
-      and refuses any off an indicator (an oxblood for an error only where one is needed) | the owner, 6 December
-      (asks/2026-12-06-terminal-arrow.md); the fix landed as term-1206
-    Status: open (7 Dec, register-1207)
-    How: a spec over a seeded terminal walk, its ANSI colour codes read against the indicator's rows
-    When: M22-beta, Game
+    Spec: test/small/terminal-hues.test.ts
+    In: the terminal's hues (OR-7703)
+    Test: paints a hue only on an indicator, played by keys in true colour
+    Status: closed (7 Dec, small-1207): every SGR colour of a seeded walk, by keys in true and 256 colour and
+      headless, read with the characters it paints; a hue only on the thin mark, the pip and the sure mark's shade,
+      the words in the stage's inks. None found off an indicator after term-1206

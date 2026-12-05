@@ -9,22 +9,14 @@ import { DangerSense } from '../../../src/presentation/danger-sense';
 import { Marks } from '../../../src/presentation/marks';
 import type { Campaign } from '../../../src/campaign/campaign';
 import { ModuleWriter } from 'kyr-lang';
+import { Walked } from '../../support/walked';
 
-// A walker's act through the page's host: a fight it opens is fought on by the company's tactics, a turn at a time as
-// the page answers them ({kind: 'fight'} with no choice), and the place drawn again once it has ended. The host's
-// perform waits on the page through a fight, as the protocol says; a walker that sent nothing had waited forever.
-class Walked {
-  static async fought(host: EngineHost, command: string): Promise<Frame> {
-    let done = false;
-    const act = (host.handle({ kind: 'perform', command }) as Promise<Frame>).then(x => { done = true; return x; });
-    for (let n = 0; n < 500 && !done; n++) {
-      await new Promise(r => setTimeout(r, 5));
-      if (!done) { await host.handle({ kind: 'fight' }); }
-    }
-    const f = await act;
-    return GoldFollower.rows(f).length ? f : await host.handle({ kind: 'unbind' }) as Frame;
-  }
-}
+// A walker's act through the page's host, a fight it opens fought by the company's tactics (Walked.fought); a fight
+// ended, the place drawn again once its page is let go.
+const fought = async (host: EngineHost, command: string): Promise<Frame> => {
+  const f = await Walked.fought(host, command);
+  return GoldFollower.rows(f).length ? f : await host.handle({ kind: 'unbind' }) as Frame;
+};
 
 // The contested opening (the owner, 6 December: doc/design/direction-2026-12-06-contested.md; its teleplay,
 // doc/design/teleplays/oubliette.md): the oubliette under the mill at the ford, begun on two reference seeds. Its
@@ -111,7 +103,7 @@ describe('the contested opening, the oubliette under the mill', () => {
       const gilt = GoldFollower.rows(f).filter(x => x.tone === 'gold');
       const gold = gilt.find(x => x.row.command)?.row ?? gilt.flatMap(x => x.row.children ?? []).find(c => c.command);
       expect(gold?.command, `nothing gold at ${f.screen.place.name} under ${aim}`).toBeDefined();
-      f = await Walked.fought(host, gold!.command!);
+      f = await fought(host, gold!.command!);
     }
     expect(aims).toEqual(['o_dark', 'o_rope', 'o_pit', 'o_granary', 'o_gear', 'o_rats', 'o_bell', 'o_yard', 'o_morrow']);
     // The knots tied by gold alone (OR-7728): Wenna won by the rope, Aled cut loose, the bell-rope cut; the captain a

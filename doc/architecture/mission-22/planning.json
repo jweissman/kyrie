@@ -236,7 +236,6 @@
    "OR-7700",
    "OR-7701",
    "OR-7728",
-   "OR-7703",
    "OR-7704",
    "OR-7708",
    "OR-7709",
@@ -325,11 +324,6 @@
   },
   "blockers": [
    {
-    "id": "OR-7703",
-    "owner": "the next Game builder (sprint intake 2)",
-    "accept": "a spec over a seeded terminal walk refuses any hue off an Atlas indicator"
-   },
-   {
     "id": "OR-7704",
     "owner": "the first-hour builder (sprint intake 3)",
     "accept": "the world, region, first town and first dungeon of the reference seeds named in plain Common, held by a spec"
@@ -370,11 +364,6 @@
     "id": "OR-7613",
     "owner": "lead (split from OR-7201 at gate 0, 5 Dec)",
     "accept": "the session holds the attention state every client draws: ThreeClients sends the same attention events and reads one state from the session; the Spectrum's lit row is its attended"
-   },
-   {
-    "id": "OR-7735",
-    "owner": "the next Instruments builder",
-    "accept": "a walker facing a fight question it cannot answer fails at once with the seed and turn, held by a fragment spec"
    }
   ],
   "urgent": []

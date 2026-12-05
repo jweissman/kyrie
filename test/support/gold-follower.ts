@@ -44,8 +44,7 @@ export class GoldFollower {
       log.push(`${acts + 1}. ${f.screen.place.name}${f.question?.talk ? ' (talk)' : ''}: ${pick.label}`);
       const c = pick.command!;
       Walked.drawn(f.screen, c);
-      f = await host.handle(c.startsWith('travel:') ? { kind: 'travel', destination: c.slice(7) }
-        : { kind: 'perform', command: c }) as Frame;
+      f = await Walked.fought(host, c);
     }
     return { origin, reached: false, acts: most, log };
   }
