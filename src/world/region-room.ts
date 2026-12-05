@@ -55,7 +55,7 @@ export class RegionRoom {
       roomask: 'the loft', price: '8',
       terms: `'Eight coin the week, and your supper,' says ${k}. 'You will be going down there again. What you leave up here stays where you leave it.'`,
       homeprice: '15',
-      hometerms: `'Fifteen coin, and it is yours,' says ${k}. 'My mother slept up there. Better it holds someone who comes back.'` });
+      hometerms: `'Fifteen coin, and it is yours,' says ${k}. 'My mother slept up there. Let it keep a traveller who comes home.'` });
   }
   // The template's sections for these values: each that is written always, and each whose value it asks for is given.
   private static fill(values: Record<string, string>): string[] {
