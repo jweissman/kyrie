@@ -62,6 +62,6 @@
   Rule {t}_home_shelves heard at {t}_room when {t}_home(party) and inside(?i, {t}_room_shelf) and not {t}_shelved(?i) says "You set {?i} on the shelf over the bed." { Assert {t}_shelved(?i). }
   Relation {t}_home_down(group).
   Rule {t}_home_below when {t}_home(party) and within(party, {t}_ud) and not {t}_home_down(party) { Assert {t}_home_down(party). }
+  Rule {t}_home_notch when {t}_home_down(party) and at(party, {t}_room) and not travelsWith(?m, party) { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
   Rule {t}_home_back heard at {t}_room when {t}_home_down(party) and at(party, {t}_room) and travelsWith(?m, party) says "{?m} drops a pack on the boards and cuts a notch in the beam by the ladder. 'Down under the stones and home again,' {?m} says. 'We will go again.'" { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
-  Rule {t}_home_notch when {t}_home_down(party) and at(party, {t}_room) { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
   Observe {t}_home_notches at {t}_room as sign when {t}_home(party) and {t}_returns(party) > 0 "Notches are cut in the beam by the ladder, one for each return from under the stones.".

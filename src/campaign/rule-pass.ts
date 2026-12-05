@@ -17,9 +17,11 @@ export class RulePass {
     return out;
   }
   // The places after `after` in a pass's rules of those that may be awake: filed nowhere, woken, or held to the clock
-  // (timed); none, where the wakes cannot say (some filed in another line), for each to be asked as it comes.
+  // (timed); none, where the wakes cannot say (some filed in another line), for each to be asked as it comes. Given
+  // those fired this pass, every place but theirs, before `after` too: a pass comes to its fixed point (OR-7793).
   static ahead(rules: readonly WorldRule[], again: boolean,
-    { wakes, asleep, timed }: { wakes: Wakes; asleep: Asleep; timed?: ReadonlySet<WorldRule> },
+    { wakes, asleep, timed, fired }: { wakes: Wakes; asleep: Asleep; timed?: ReadonlySet<WorldRule>;
+      fired?: ReadonlySet<number> },
     after: number): number[] | undefined {
     const awake = this.known(rules, wakes) ? wakes.awake(asleep) : undefined;
     if (!awake) { return undefined; }
@@ -27,21 +29,29 @@ export class RulePass {
     for (const set of [...awake, timed ?? []]) {
       for (const rule of set) {
         const i = this.rank.get(rule);
-        if (i !== undefined && i > after && rules[i] === rule && this.of(rule, again)) { picked.add(i); }
+        if (i !== undefined && this.toCome(i, after, fired) && rules[i] === rule && this.of(rule, again)) {
+          picked.add(i);
+        }
       }
     }
     return [...picked].sort((a, b) => a - b);
+  }
+  // Whether a place is still to be asked: after the one asked, or, given those fired this pass, any but theirs.
+  private static toCome(i: number, after: number, fired?: ReadonlySet<number>): boolean {
+    return fired ? !fired.has(i) : i > after;
   }
   // Those found awake before a write (next, the places still to come), with those the write woke (fresh) after
   // `after`: what the pass would read again whole, read off what changed (the woken are all that a write adds; what is
   // filed nowhere and what is timed change only for the rule asked).
   static woke(rules: readonly WorldRule[], again: boolean, next: readonly number[],
-    { fresh, after }: { fresh: readonly WorldRule[]; after: number }): number[] {
+    { fresh, after, fired }: { fresh: readonly WorldRule[]; after: number; fired?: ReadonlySet<number> }): number[] {
     if (!fresh.length) { return [...next]; }
     const picked = new Set(next);
     for (const rule of fresh) {
       const i = this.rank.get(rule);
-      if (i !== undefined && i > after && rules[i] === rule && this.of(rule, again)) { picked.add(i); }
+      if (i !== undefined && this.toCome(i, after, fired) && rules[i] === rule && this.of(rule, again)) {
+        picked.add(i);
+      }
     }
     return [...picked].sort((a, b) => a - b);
   }
