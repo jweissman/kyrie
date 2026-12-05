@@ -120,7 +120,7 @@ Module hume "Half the Hive" {
   }
   Promise carry_hannet "to see Hannet Coke carried wherever the Mother goes" to hannet
     kept when leavingBegun() and goes(hannet) "Somewhere in the Leaving, Hannet Coke is being carried, and is complaining about it, and is there."
-    broken when leavingBegun() and not goes(hannet) "Hannet Coke is not in the Leaving. You promised." { Assert failedHannet(party). }.
+    broken when leavingBegun() and decided(hannet) and not goes(hannet) "Hannet Coke is not in the Leaving. You promised." { Assert failedHannet(party). }.
   Relation failedHannet(group).
   Topic hannet_promise with hannet "Promise Hannet she will be carried, wherever the Mother goes" when hannetStopped(hannet) and not promiseMade(carry_hannet) and not leavingBegun() once {
     Grave "A promise to an old woman that she will go: if the Leaving goes without her, you broke it.".

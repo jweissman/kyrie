@@ -144,7 +144,7 @@ Module hessel "The Banns at Hessel" {
     Greets "The little widow in lavender turns to you with the whole of her face, as a sunflower turns. 'You're new,' she says. 'How delightful. Sit by me. Tell me everything. I never repeat anything, except to my particular friends.'".
     Greets again "Mrs Scrope pats the seat beside her.".
   }
-  Rule scrope_pump when hour(clock) >= 8 and hour(clock) < 12 and not at(scrope, pump_room) { Assert at(scrope, pump_room). }
+  Rule scrope_pump when hour(clock) >= 8 and hour(clock) < 12 and not at(scrope, pump_room) and not readingNow() { Assert at(scrope, pump_room). }
   Rule scrope_cards when hour(clock) >= 19 and hour(clock) < 23 and not at(scrope, card_room) { Assert at(scrope, card_room). }
   Rule scrope_home when (hour(clock) >= 12 and hour(clock) < 19 or hour(clock) >= 23 or hour(clock) < 8) and not at(scrope, kings_bath) { Assert at(scrope, kings_bath). }
   // What she has been told, and what is public: the rumour goes round at three, the hour Hessel dines.
@@ -238,7 +238,7 @@ Module hessel "The Banns at Hessel" {
     Greets again "Lady Wenlock raises her glass.".
   }
   Rule wenlock_pump when pumpHour() and not at(lady_wenlock, pump_room) and not wenlockGone(wenlock) { Assert at(lady_wenlock, pump_room). }
-  Rule wenlock_home when (hour(clock) >= 10 and hour(clock) < 19 or hour(clock) >= 23 or hour(clock) < 8) and not at(lady_wenlock, wenlock_room) and not wenlockGone(wenlock) and not atBall(lady_wenlock) { Assert at(lady_wenlock, wenlock_room). }
+  Rule wenlock_home when (hour(clock) >= 10 and hour(clock) < 19 or hour(clock) >= 23 or hour(clock) < 8) and not at(lady_wenlock, wenlock_room) and not wenlockGone(wenlock) and not atBall(lady_wenlock) and not readingNow() { Assert at(lady_wenlock, wenlock_room). }
   Rule wenlock_cards when evening() and not at(lady_wenlock, card_room) and not wenlockGone(wenlock) and not scandal(wenlock) and not atBall(lady_wenlock) { Assert at(lady_wenlock, card_room). }
   Entity wenlock: group "the Wenlocks".
   Relation wenlockGone(group). Relation wenlockSponsor(group). Relation grandmother(group).
@@ -265,7 +265,7 @@ Module hessel "The Banns at Hessel" {
   // Mornings with his mother; at noon to Quay Lane, to his wife and son; the afternoons on the King's Bath gallery; the
   // evenings at the Rooms, or, on the second, drinking at the Two Poles with the chairmen, who do not know he is anyone.
   Relation rupertAway(group).
-  Rule rupert_morning when hour(clock) >= 8 and hour(clock) < 12 and not at(rupert, wenlock_room) and not rupertAway(rupert) and not following(rupert, party) and not travelsWith(rupert, party) { Assert at(rupert, wenlock_room). }
+  Rule rupert_morning when hour(clock) >= 8 and hour(clock) < 12 and not at(rupert, wenlock_room) and not rupertAway(rupert) and not following(rupert, party) and not travelsWith(rupert, party) and not readingNow() { Assert at(rupert, wenlock_room). }
   Rule rupert_noon when hour(clock) >= 12 and hour(clock) < 14 and not at(rupert, hetty_shop) and not rupertAway(rupert) and not following(rupert, party) and not travelsWith(rupert, party) { Assert at(rupert, hetty_shop). }
   Rule rupert_afternoon when hour(clock) >= 14 and hour(clock) < 19 and not at(rupert, kings_bath) and not rupertAway(rupert) and not following(rupert, party) and not travelsWith(rupert, party) { Assert at(rupert, kings_bath). }
   Rule rupert_evening when evening() and not secondDay() and not at(rupert, card_room) and not rupertAway(rupert) and not atBall(rupert) and not following(rupert, party) and not travelsWith(rupert, party) { Assert at(rupert, card_room). }

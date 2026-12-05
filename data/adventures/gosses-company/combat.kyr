@@ -29,10 +29,14 @@ Module pentrice_danger "Gosse's Company: the dogs and the weir" {
   Rule dogs_kennelled when not bearNight() and at(mastiffs, bear_pen) and not dogsLoosed(mastiffs) and not assails(mastiffs, party) {
     Retract at(mastiffs, bear_pen). Assert at(mastiffs, kennels). }
   Observe bear_pen_night at bear_pen when bearNight() and at(mastiffs, bear_pen) and able(mastiffs) "The ring is dark but for a lantern on the stake, and in the dark something is moving round the edge of the sand, and then three things, close together.".
-  // Opening the pen under Bowle's nose.
+  // Opening the pen under Bowle's nose: he looses the dogs once for it, not again when they are kennelled with the gate
+  // still open (OR-7793: the kennelling's retraction woke this rule in the same watch).
+  Relation dogsSent(group).
+  Rule dogs_unsent when dogsSent(mastiffs) and not state(bear_pen_gate, open) { Retract dogsSent(mastiffs). }
   Rule dogs_loosed at bear_pen when state(bear_pen_gate, open) and at(bowle, bear_pen) and not bowleLet(bowle) and not dogsLoosed(mastiffs)
+    and not dogsSent(mastiffs)
     says "Bowle sees the pen open, and doesn't shout. He walks to the kennels, very quickly for a short man, and draws the bolt." {
-    Assert dogsLoosed(mastiffs). Retract at(mastiffs, kennels). Assert at(mastiffs, bear_pen). }
+    Assert dogsLoosed(mastiffs). Assert dogsSent(mastiffs). Retract at(mastiffs, kennels). Assert at(mastiffs, bear_pen). }
   Rule dogs_done when dogsLoosed(mastiffs) and (routed(mastiffs) or tolerates(mastiffs, party) or not at(party, bear_pen)) and at(mastiffs, bear_pen) {
     Retract dogsLoosed(mastiffs). Retract at(mastiffs, bear_pen). Assert at(mastiffs, kennels). }
   // Ways round them.
