@@ -9,6 +9,7 @@ import { Costs } from '../../src/costs';
 import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
 import { EngineAhead } from '../../web/engine/engine-ahead';
 import { EngineHost } from '../../web/engine/engine-host';
+import { Walked } from './walked';
 import type { Frame } from '../../src/creation/protocol';
 import { PlayerView } from '../../src/presentation/player-view';
 
@@ -24,7 +25,7 @@ export class AheadWalk {
     for (let n = 0; n < acts && frame.screen.running; n++) {
       const offered = PlayerView.choices(host.played!.campaign), row = offered[(n * 7) % Math.max(1, offered.length)];
       if (!row) { break; }
-      frame = await host.handle({ kind: 'perform', command: row.choice.id }) as Frame;
+      frame = await Walked.fought(host, row.choice.id);
       frames.push(`${row.choice.id} -> ${this.said(frame)}`);
     }
     return { took, ms, frames };

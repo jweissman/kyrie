@@ -513,3 +513,8 @@ Feature: Testing instruments
     Status: open (7 Dec, register-1207)
     How: after OR-7733 and the variety ratchet
     When: M23, Instruments
+
+  Scenario: A walker that meets a fight fights it through, never hanging
+    Spec: test/small/walker-fights.test.ts
+    In: a walker that meets a fight
+    Test: fights it through by the company's tactics and returns, never hanging
