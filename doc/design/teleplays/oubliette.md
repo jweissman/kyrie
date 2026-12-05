@@ -73,7 +73,7 @@ one blow, Aled cuts the noose down, and the ford road opens. Untied, Morrow and 
   open the toll-chest while he was still bound in the granary (OR-7770): the riders' going is told alone now, the
   chest and Wenna's line only where the life freed Aled and won her.
 - **Still open.** Untied, a company at one hit point is offered the attack on the captain again at once, bout
-  after bout; and the ford road into town is offered while Morrow still holds the yard.
+  after bout (OR-7771); and the ford road into town is offered while Morrow still holds the yard (OR-7772).
 - **Content missing.** No violet; no ration need (the pit is the need); the toll-silver Morrow asks for is never
   found or used. The knots do not interconnect (the miller does not tell of the bell-rope before it is cut).
 - **Weak prose.** The fight lines are the engine's ("uses Sweeping Strike on Rat 1"), flat against the pulp above
